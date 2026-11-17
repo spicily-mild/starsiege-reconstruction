@@ -169,10 +169,10 @@ thunks come from the original libraries. What had to be solved, in the order fou
 **Uninitialised bytes** (mask, 540 bytes here): PE timestamp, section-header pointer fields, import descriptor timestamp/forwarder and name pad bytes, resource directory
 timestamps (4 bytes x 39 directories), thunk padding (2 bytes in 8-byte thunks + the byte after the last), the 8 bytes between the startup tables and `c0ntw`'s data, and
 `LEDATA`-gap bytes inside library modules (retail has junk where the library has zeros).
-**`.reloc` order:** the table lists, per page, the entries in the order the linker processed the fixups, i.e. object by object (library modules when they were pulled in).
-A single object cannot reproduce it. Retail's order is therefore a record of the **objects' processing order**: consecutive runs inside a page are objects, which gives file
-boundaries and link order independent of names. Stage 4 uses it to split the game object into per-TU objects; the table then matches too.
-Not yet done: running the relinked exe (needs a retail install and the owner's go-ahead), per-TU objects (stage 4), the original `.res` ordering/flags (the rebuilt `.rsrc` matches).
+**`.reloc` order:** a single object cannot reproduce retail's order inside pages. The stage 3 hypothesis (the table lists fixups object by object, so runs inside a
+page are objects and give file boundaries) was **disproved on 2026-11-17**: only 706 of 1,712 split-map cuts are consistent with it, and a control link of 5 known objects
+(`work/reloc_ctl/`) splits each object into 2+ blocks per page (`STATUS.md`, `HANDOFF_MATCHING.md` §6). The rule is open; `.reloc` order is a weak signal only.
+Not yet done: running the relinked exe (retail install files are now in `data/install1000/`; needs the owner's go-ahead), per-TU objects (stage 4), the original `.res` ordering/flags (the rebuilt `.rsrc` matches).
 
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by

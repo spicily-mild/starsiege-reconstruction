@@ -160,7 +160,7 @@ Borland quirks to expect and document as they're found: template and inline-func
 | M4 | first engine TU fully matching | one `.obj` swapped in; exe still identical |
 | M5 | all Tribes-derived TUs attempted | % matching reported per directory |
 | M6 | understood Starsiege systems matching | reactor, shields, weapons, AI nets, orders, saves |
-| M7 | 100% `.text` matching, then data/resources | final sha256 == `42569d34…` |
+| M7 | 100% `.text` matching, then data/resources | identical to `42569d34…` outside the documented uninitialised-byte mask (ILINK32 leaks memory into 540 bytes, so the raw sha256 needs a documented post-link patch of those bytes; `.reloc` order likewise unless its rule is found) |
 | M8 | carry forward to official 1.004 | needs open problem 4 done first |
 
 ## 8. Honest scale
