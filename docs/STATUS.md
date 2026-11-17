@@ -13,7 +13,7 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
 
 **Next (in order):**
-1. Re-run `compile_coverage.py 72 -j 6` and `tu_report.py`, then keep back-porting closest first: `ts_material` (resolveRender pairs,
+1. Coverage tables are current as of 183ac94; re-run `compile_coverage.py 72 -j 6` and `tu_report.py` only if recon changed since. Keep back-porting closest first: `ts_material` (resolveRender pairs,
    prepareRender statics), `ircClient`, `simTreeView`, `gwCanvas` (out-of-line `surfaceChanged`, 0x569954), `simBase`, `gOGLDev`, ...
 2. **Big lever: the 1999 `TS::Camera`** (444 B vs 400; layout notes in `PROGRESS_LOG.md`) blocks `itrinstance`, `ts_PointArray`,
    `ts_camera` and most TS rendering files.
