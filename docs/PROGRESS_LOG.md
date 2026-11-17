@@ -103,3 +103,27 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - `SimGui::Control` (51 virtual slots, 1.004 53): two scroll virtuals returning `hLineScroll`/`vLineScroll` (0x5baf30/38), no page
     variants; both amounts 10 in the ctor (Tribes 5); `setCanvas` (0x5ba864) called `root->invalidateControl(this)` when the canvas went
     away. Explains the 8-byte vtable shift in `simGuiSimpleText` and other SimGui controls.
+  - `UDPTransport` had no static `STgetStringFromAddress`/`STgetAddressFromString` helpers (bodies in the virtuals, 0x669504/0x6695f0)
+    and accepted `IP:` addresses only (no `IPX:`/`LOOPBACK:` test, length checked with the prefix on).
+  - `SimPath::onAdd` failed for an empty path (0x5a7fcc; Tribes: "allow for an empty path"); `onSimEditEvent` did not forward the
+    edit event to the markers (0x5a85e0).
+  - `Net::PacketStream::handlePacket` did not `return` after reporting a connection error (0x66e270); `disconnect` did not clear
+    `connection->userData` (0x66e8f4).
+  - `GridBlock` had no cover bitmap (RTTI 268 B, 1.004 272; `materialList` at +0xe8): `m_pCoverBitmap`, `buildCoverBitmap`,
+    `getCoverBitmap` came later (recon header keeps them under `GRD_COVER_BITMAP`).
+  - `GWCanvas::surfaceChanged` was out of line with a body (0x569954, re-applies the canvas size), not an empty inline; `SimCanvas`
+    created its window with `WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN` only (0x02cf0000; Tribes adds `WS_POPUP | WS_CLIPSIBLINGS`).
+  - `TS::Material::write` wrote all 64 bytes of `Params`; the default-props getters index with `fType & 0xff`; `MaterialList::version()`
+    returned 4 (Tribes returns 3 on purpose for the old show tool). Open: 1999 `resolveRender` pairs and `prepareRender` (caches three
+    surface values in new statics 0x75db04..0x75db0d).
+  - **Open lever, `TS::Camera`** (RTTI 444 B, Tribes 400): `fTCW` +0x70 as Tribes; +0xa4 a plain object-to-world `TMat3F`; `fTOC` is a
+    stack at +0x10c (Tribes 0xcc) pushed through a small object with a vtable at +0x11c; a flag byte at +0x132 is cleared by
+    `pushTransform` and the derived matrices are recomputed lazily (`getTOW()` = `fTOC.last() * fTCW`, seen inline in
+    `ITRInstance::startRender` 0x5f6528 and `fxRenderImage::render`); `fVisibility` and everything after +44. Blocks `itrinstance`,
+    `ts_PointArray`, `ts_camera` and likely most TS rendering files.
+  - **Parked, `simGuiTextWrap`:** code exact, but retail has no `_DATA` for it: the `".sae"` literal (an unreferenced default argument in
+    `simAction.h`, reached via `simCanvas.h`) starts most SimGui files' data in retail, yet TextWrap, Slider and ComboBox have none
+    (one copy between ScrollCtrl's and TestCheck's data, at 0x6f98f0, owned by TextList). Untested idea: those files were built with a
+    precompiled header. Its vtable is at 0x6f9a68 (give that as `_DATA` once the literal is gone).
+  - Tooling: `check_state` matched "124130 of them outside .reloc" as a pass (fixed: `, 0 of them`); `delink_retail.py` picked the wrong
+    one of two byte-identical communals for MissionSelect (fixed: nearest in the object's communal order).

@@ -39,3 +39,6 @@ recon/console/code/consoleInternal.cpp  5d4d5c 6fb8b8
 recon/simgui/code/simGuiCtrl.cpp        5b92e0 6f62f8
 recon/simgui/code/simGuiSimpleText.cpp  5c0924 6f6e04
 recon/simobjects/code/MissionSelect.cpp 5aa1c4 6f5170
+recon/dnet/code/UDPNet.cpp              6692f8 71386c
+recon/simobjects/code/simPath.cpp       5a7f50 6f4f0c
+recon/sim/code/netPacketStream.cpp      66deec 714338
