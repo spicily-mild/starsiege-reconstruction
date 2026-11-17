@@ -1,6 +1,6 @@
 # Delink / shim rebuild (plan §3): design and measured facts — 2026-11-16
 
-**Status: stages 1 and 2 PASSED (below); `scripts/delink.py` exists for one TU; stages 3-5 open.**
+**Status: stages 1 and 2 PASSED (below); `scripts/delink.py` exists for one TU; stage 3 (retail) reconnaissance done, delinker for retail not written.**
 
 Goal of M2: turn the retail exe back into relinkable objects and relink them with ILINK32 into the same bytes (except the
 timestamp, `TOOLCHAIN.md`), so a compiled TU can later replace its delinked original. **No delinker exists yet.** This
@@ -119,6 +119,28 @@ Not exercised yet (stage 3, retail): the TU's symbol names for externals (here t
 library scans plus the name tables), import thunk order, BSS ranges (here from the SEGDEF length; retail: from references and link
 order), large TUs (LEDATA chunking, 64 KB+ segments in the 32-bit record forms: stage 1 showed the linker accepts them), TUs with
 exception tables or `_EXIT_` entries, several TUs at once (shared vtables defined by exactly one TU), the original startup-table order across TUs.
+
+## Stage 3 reconnaissance on retail (2026-11-16, `.venv/bin/python scripts/retail_recon.py`)
+Goal of stage 3: delink the retail exe's game part and relink everything with c0w32 + the BC5 libraries. The cheapest first form is **one giant
+object** (all game code, data and BSS) instead of 1,600 TUs: it needs no split-map accuracy, only the boundaries between game and library parts.
+Measured:
+- **Startup table** = 316 records of 6 bytes at 0x6b4000-0x6b4768: two groups, as the objects' `_INIT_` (class INITDATA) then `_EXIT_` (class
+  EXITDATA) segments are concatenated in link order, the library's entries at the end of each group: records 0-158 game INIT (priority 32, strictly
+  increasing function addresses), 159-177 RTL INIT, 178-307 game EXIT (priority 34), 308-315 RTL EXIT. Checked: a priority-32 target stores constants
+  into globals (static initializer), a priority-34 target is `mov eax,<obj>; mov edx,2; call <dtor>; ret` (static destructor). So the call type byte is 0
+  for both and the group is the segment class. A delinked object needs one `_INIT_` segment (159 entries) and one `_EXIT_` segment (130), each
+  synthesised from the table (record bytes + a fixup to the function), not a byte range.
+- **`.data` layout:** startup table 0x6b4000-0x6b4768, then `c0ntw` data (115 B at 0x6b4770), then the game data (code references span 0x6b47e4-0x71d3fc, 23,318
+  references), the RTL's data at the end (library `_DATA` segments found uniquely: 65, 10.4 KB, e.g. `TZSET.C`, `UTIME.C`, `XXV.CPP` near 0x71abfc-0x71d384; a
+  44-byte `TREE.CPP` hit at 0x6c4a3c is probably a coincidence). RTL code refers into `.data` from 0x6b512c; the exact start of the RTL data block is still to be fixed.
+- **BSS** (no bytes in the file; `.data` file-backed part ends at 0x71d400): game code refers to 0x71d400-0x845f58 (5,602 references), RTL code to 0x845f5c-0x849458 (215),
+  the startup code to 0x849464 (1): so game BSS = [0x71d400, 0x845f5c), then RTL BSS, then c0w32's BSS last (as in the test exe, where `tbody` is first).
+- **Imports:** 309 thunks at 0x6b301c-0x6b3764, all 309 named from the IAT (1 IAT slot has no thunk); game code reaches 321 distinct thunks (2,151 rel32 references).
+- **Runtime library calls from game code:** 65 distinct rel32 targets in the RTL block (5,534 references), 50 of them inside a uniquely found module (so a public name
+  is available), 15 not yet; 2 absolute references into RTL/startup; no rel32 into the startup code. 848,350 instructions in game code swept function by function.
+Needs before a retail relink: names for the 15 RTL targets and for symbols the library modules need from game code (`WinMain` for c0w32: its call target), the
+RTL data/BSS boundaries, data-in-code (type descriptors, switch tables) so the sweep does not invent calls, synthetic `_INIT_`/`_EXIT_` segments in `delink.py`,
+the thunk order, and a decision on LEDATA chunking for a 2.8 MB segment (stage 1: the linker accepts the 32-bit record forms).
 
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by

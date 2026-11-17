@@ -42,7 +42,8 @@
   object and the libs it equals the original except 77 bytes ILINK32 leaves uninitialised (mask = 130 bytes, 0.22%; control-verified).
   `.venv/bin/python scripts/delink_test/run_stage2.py`. Findings (`DELINK.md`): type descriptors live in `.text` after the TU's code, `.reloc`
   order = fixup order, export dir stores the output name, import-table junk bytes. ILINK32 needs a response file.
-- **Next step:** stage 3 on retail: external symbol names (library scans + name tables), import thunk order, BSS ranges, large TUs; delink
-  one real TU (start with an exact asm module such as `m_matf`, then a small C++ TU) and relink the whole exe. Also: compile coverage;
-  rest of M3; finish data split; `rn_filln.asm` (48%); pair 846 unpaired names.
+- **Retail delink reconnaissance (2026-11-16):** `scripts/retail_recon.py`; `DELINK.md` "Stage 3 reconnaissance": startup table = INIT group + EXIT group
+  (game, RTL, game, RTL; checked on targets), game BSS 0x71d400-0x845f5c, 309 thunks named, 65 RTL call targets (50 nameable).
+- **Next step:** retail giant-object delink: synthetic `_INIT_`/`_EXIT_` segments, RTL data/BSS boundaries, names for the 15 unresolved RTL targets and for lib->game symbols
+  (`WinMain`), data-in-code ranges; relink with c0w32 + libs and compare (mask 0.2%). Also: compile coverage; rest of M3; finish data split; `rn_filln.asm`; 846 unpaired names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.
