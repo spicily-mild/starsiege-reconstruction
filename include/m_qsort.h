@@ -1,0 +1,16 @@
+//
+// m_qsort.h
+//
+
+#ifndef _M_QSORT_H_
+#define _M_QSORT_H_
+
+#include <stdlib.h>
+
+// extern AngleF DLLAPI m_reduce( const AngleF a );
+
+// reconstruction: no __cdecl. Retail 1.000 calls m_qsort with the register convention (eax/edx/ecx + one push), docs/TOOLCHAIN.md
+extern void m_qsort(void *base, size_t nelem, size_t width, 
+   int (_USERENTRY *fcmp)(const void *, const void *));
+
+#endif
