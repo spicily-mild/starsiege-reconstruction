@@ -1347,7 +1347,9 @@ darkstar/Terrain/Code/grdFile.cpp,.text,0x5e0854,0x5e122c,engine,anchored,22 anc
 class:ResourceTypeGridFile,.text,0x5e1c8c,0x5e1cac,engine,class-run,2 functions
 ?gap,.text,0x5e1cac,0x5e4070,unknown,none,no class evidence after the last run; inside ?gap(grdFile.cpp .. grdRender.cpp)
 darkstar/Terrain/Code/grdRender.cpp,.text,0x5e4070,0x5e4484,engine,anchored,4 anchor functions
-?gap,.text,0x5e4484,0x5ea858,unknown,none,no class evidence after the last run; inside ?gap(grdRender.cpp .. LS_Cmplx.cpp)
+?gap,.text,0x5e4484,0x5e9380,unknown,none,no class evidence after the last run; inside ?gap(grdRender.cpp .. LS_Cmplx.cpp)
+darkstar/Terrain/Code/mipBlit.asm,.text,0x5e9380,0x5e93f7,engine,exact,"segment _TEXT, 119 B, byte-identical to retail (TASM 5.2)"
+?gap,.text,0x5e93f7,0x5ea858,unknown,none,no class evidence after the last run; inside ?gap(grdRender.cpp .. LS_Cmplx.cpp)
 darkstar/Landscape/code/LS_Cmplx.cpp,.text,0x5ea858,0x5ead54,engine,anchored,3 anchor functions
 ?gap,.text,0x5ead54,0x5eb68c,unknown,none,no class evidence after the last run; inside ?gap(LS_Cmplx.cpp .. LS_Fill.cpp)
 darkstar/Landscape/code/LS_Fill.cpp,.text,0x5eb68c,0x5ebf84,engine,anchored,1 anchor functions
@@ -1384,7 +1386,9 @@ class:Persistent::TaggedClass<ITRLighting>::Persistent,.text,0x5fcd44,0x5fcd60,e
 class:Persistent::TaggedClass<ITRLighting>,.text,0x5fcd60,0x600ca0,engine,class-run,37 functions
 class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent,.text,0x600ca0,0x601628,engine,class-merged,21 functions
 class:Persistent::TaggedClass<ITRShape>,.text,0x601628,0x601658,engine,class-run,1 functions
-class:PolyBSPClip,.text,0x601658,0x603398,engine,class-run,20 functions
+class:PolyBSPClip,.text,0x601658,0x602e18,engine,class-run,20 functions
+darkstar/Ts3/code/ts_fast.asm,.text,0x602e18,0x60331b,engine,exact,"segment _TEXT, 1283 B, byte-identical to retail (TASM 5.2)"
+class:PolyBSPClip,.text,0x60331b,0x603398,engine,class-run,20 functions
 class:TS::BoundingBox,.text,0x603398,0x605144,engine,class-run,8 functions
 class:TS::PerspectiveCamera,.text,0x605144,0x6054fc,engine,class-run,1 functions
 class:TS::PerspectiveCamera::TS,.text,0x6054fc,0x605a90,engine,class-run,4 functions
@@ -1441,14 +1445,35 @@ darkstar/Dgfx/code/g_cds.cpp,.text,0x6365d0,0x637398,engine,anchored,16 anchor f
 class:GFXCDSSurface,.text,0x637410,0x637418,engine,class-run,1 functions
 ?gap,.text,0x637418,0x63754c,unknown,none,no class evidence after the last run; inside ?gap(g_cds.cpp .. g_ddraw.cpp)
 darkstar/Dgfx/code/g_ddraw.cpp,.text,0x63754c,0x638270,engine,anchored,12 anchor functions
-?gap,.text,0x638270,0x63965c,unknown,none,no class evidence (before/between runs); inside ?gap(g_ddraw.cpp .. p_funcs.cpp)
-class:GFXDeviceManager,.text,0x63965c,0x643bd0,engine,class-run,86 functions
+?gap,.text,0x638270,0x638404,unknown,none,no class evidence (before/between runs); inside ?gap(g_ddraw.cpp .. p_funcs.cpp)
+darkstar/Dgfx/code/p_scane.asm,.text,0x638404,0x6393df,engine,exact,"segment _TEXT, 4059 B, byte-identical to retail (TASM 5.2)"
+?gap,.text,0x6393df,0x6393e0,unknown,none,no class evidence (before/between runs); inside ?gap(g_ddraw.cpp .. p_funcs.cpp)
+darkstar/Dgfx/code/p_txrc.asm,.text,0x6393e0,0x639659,engine,exact,"segment _TEXT, 633 B, byte-identical to retail (TASM 5.2)"
+?gap,.text,0x639659,0x63965c,unknown,none,no class evidence (before/between runs); inside ?gap(g_ddraw.cpp .. p_funcs.cpp)
+class:GFXDeviceManager,.text,0x63965c,0x63a4e4,engine,class-run,86 functions
+darkstar/Dgfx/code/g_cleara.asm,.text,0x63a4e4,0x63a52e,engine,exact,"segment _TEXT, 74 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63a52e,0x63a530,engine,class-run,86 functions
+darkstar/Dgfx/code/b_blit.asm,.text,0x63a530,0x63b214,engine,exact,"segment _TEXT, 3300 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63b214,0x63be1c,engine,class-run,86 functions
+darkstar/Dgfx/code/rn_fill.asm,.text,0x63be1c,0x63c2c8,engine,exact,"segment _TEXT, 1196 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63c2c8,0x63c2e4,engine,class-run,86 functions
+darkstar/Dgfx/code/rn_nontx.asm,.text,0x63c2e4,0x63c529,engine,exact,"segment _TEXT, 581 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63c529,0x63c52c,engine,class-run,86 functions
+darkstar/Dgfx/code/rn_nptex.asm,.text,0x63c52c,0x63d562,engine,exact,"segment _TEXT, 4150 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63d562,0x63d564,engine,class-run,86 functions
+darkstar/Dgfx/code/rn_persp.asm,.text,0x63d564,0x63fb0e,engine,exact,"segment _TEXT, 9642 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x63fb0e,0x63fb10,engine,class-run,86 functions
+darkstar/Dgfx/code/p_rastdc.asm,.text,0x63fb10,0x6415aa,engine,exact,"segment _TEXT, 6810 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x6415aa,0x643bd0,engine,class-run,86 functions
 darkstar/Dgfx/code/p_funcs.cpp,.text,0x643bd0,0x643c84,engine,anchored,1 anchor functions
 class:GFXDeviceManager,.text,0x643c84,0x643cd0,engine,class-run,6 functions
 ?gap,.text,0x643cd0,0x644cd4,unknown,none,no class evidence after the last run; inside ?gap(p_funcs.cpp .. p_txcach.cpp)
 darkstar/Dgfx/code/p_txcach.cpp,.text,0x644cd4,0x6454e4,engine,anchored,20 anchor functions
 ?gap,.text,0x6454e4,0x645530,unknown,none,no class evidence (before/between runs); inside ?gap(p_txcach.cpp .. gOGLDev.cpp)
-class:GFXDeviceManager,.text,0x645530,0x645af8,engine,class-run,9 functions
+class:GFXDeviceManager,.text,0x645530,0x645680,engine,class-run,9 functions
+darkstar/Dgfx/code/l_raster.asm,.text,0x645680,0x645838,engine,exact,"segment _TEXT, 440 B, byte-identical to retail (TASM 5.2)"
+darkstar/Dgfx/code/g_timer.asm,.text,0x645838,0x645878,engine,exact,"segment _TEXT, 64 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.text,0x645878,0x645af8,engine,class-run,9 functions
 class:OGLDevice,.text,0x645af8,0x645b30,engine,class-run,1 functions
 darkstar/Dgfx/code/gOGLDev.cpp,.text,0x645b30,0x645ef4,engine,anchored,16 anchor functions
 ?gap,.text,0x645ef4,0x646844,unknown,none,no class evidence (before/between runs); inside ?gap(gOGLDev.cpp .. gRSfc.cpp)
@@ -1465,11 +1490,28 @@ class:Persistent::TaggedClass<GFXObsoleteFont>::Persistent,.text,0x64974c,0x6497
 class:Persistent::TaggedClass<GFXObsoleteFont>,.text,0x649768,0x6497f8,engine,class-run,2 functions
 class:Persistent::TaggedClass<GFXFont>::Persistent,.text,0x6497f8,0x649814,engine,class-run,1 functions
 class:Persistent::TaggedClass<GFXFont>,.text,0x649814,0x64986c,engine,class-run,1 functions
-?gap,.text,0x64986c,0x6498dc,unknown,none,no class evidence after the last run; inside ?gap(g_bitmap.cpp .. g_pal.cpp)
+darkstar/Dgfx/code/g_bm.asm,.text,0x64986c,0x64989d,engine,exact,"segment _TEXT, 49 B, byte-identical to retail (TASM 5.2)"
+?gap,.text,0x64989d,0x6498dc,unknown,none,no class evidence after the last run; inside ?gap(g_bitmap.cpp .. g_pal.cpp)
 darkstar/Dgfx/code/g_pal.cpp,.text,0x6498dc,0x64a890,engine,anchored,11 anchor functions
 ?gap,.text,0x64a890,0x64a930,unknown,none,no class evidence after the last run; inside ?gap(g_pal.cpp .. gfxRes.cpp)
 darkstar/Dgfx/code/gfxRes.cpp,.text,0x64a930,0x64a9f0,engine,anchored,3 anchor functions
-class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64a9f0,0x64f788,engine,class-merged,62 functions
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64a9f0,0x64add8,engine,class-merged,62 functions
+darkstar/Ml/Code/m_base.asm,.text,0x64add8,0x64ae98,engine,exact,"segment _TEXT, 192 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64ae98,0x64d3ec,engine,class-merged,62 functions
+darkstar/Ml/Code/m_dot.asm,.text,0x64d3ec,0x64d52a,engine,exact,"segment _TEXT, 318 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64d52a,0x64d68c,engine,class-merged,62 functions
+darkstar/Ml/Code/m_fpuCW.asm,.text,0x64d68c,0x64d6ad,engine,exact,"segment _TEXT, 33 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64d6ad,0x64d6b0,engine,class-merged,62 functions
+darkstar/Ml/Code/m_matf.asm,.text,0x64d6b0,0x64dbe5,engine,exact,"segment _TEXT, 1333 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64dbe5,0x64dbe8,engine,class-merged,62 functions
+darkstar/Ml/Code/m_mdiv.asm,.text,0x64dbe8,0x64dc0b,engine,exact,"segment _TEXT, 35 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64dc0b,0x64f34c,engine,class-merged,62 functions
+darkstar/Ml/Code/m_quatf.asm,.text,0x64f34c,0x64f3b7,engine,exact,"segment _TEXT, 107 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64f3b7,0x64f3b8,engine,class-merged,62 functions
+darkstar/Ml/Code/m_sqrt.asm,.text,0x64f3b8,0x64f40a,engine,exact,"segment _TEXT, 82 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64f40a,0x64f40c,engine,class-merged,62 functions
+darkstar/Ml/Code/m_trig.asm,.text,0x64f40c,0x64f4b1,engine,exact,"segment _TEXT, 165 B, byte-identical to retail (TASM 5.2)"
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.text,0x64f4b1,0x64f788,engine,class-merged,62 functions
 class:SimTed,.text,0x64f788,0x64f874,engine,class-run,1 functions
 ?gap,.text,0x64f874,0x64fa84,unknown,none,no class evidence after the last run; inside ?gap(gfxRes.cpp .. simTed.cpp)
 darkstar/Ted/Code/simTed.cpp,.text,0x64fa84,0x6558e8,engine,anchored,69 anchor functions

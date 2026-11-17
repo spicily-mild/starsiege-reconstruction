@@ -138,3 +138,22 @@ Also equal everywhere: image base 0x400000, section alignment 0x1000, file align
 **Timestamp:** the PE timestamp is a time-dependent garbage value (retail 0x75892657 = 2032; two ILINK32 runs of the same
 input differ in exactly 2 bytes, the timestamp). Every other byte of the output is deterministic, so a relink can only be
 "identical except the timestamp"; patch the field to 0x75892657 as a last step.
+
+## Assembler: TASM32 5.2 (2026-11-16)
+`darkstar/makes/BORLAND.MAK` assembles `.asm` files with `tasm32.exe /t /m /ml /z /zi /w-MCP /DBORLAND`. BC5.02 does not include TASM32.
+Provided by the owner: `GUI Turbo Assembler v5.1.msi` (a 2023 third-party IDE installer that bundles Borland TASM/TLINK/TD tools). The
+installer was **not run**; its embedded cabinet was unpacked with 7z in a scratch directory and only `TASM32.EXE` was kept (sha256
+`efcd055c...`, "Turbo Assembler Version 5.2, Copyright (c) 1988, 1999 Inprise Corporation", Win32 console, imports only `kernel32.dll`).
+It lives in `~/.wine-bc5/drive_c/TASM/` (`tasm32.exe` and `BIN/TASM32.EXE`); wrapper `tools/tasm32`. Switch syntax: `/` starts a switch, so
+use backslash paths (`'/i..\..\tribes\darkstar\Ml\Inc'`). **TASM crashes with more than ~13 `/i` directories.**
+**Version note:** `Core/inc/types.inc` was written for an assembler where `EXTERNDEF` is not a keyword (TASM 5.0); in 5.2 it is, and the line
+`EXTERNDEF equ GLOBAL` fails. `scripts/calibrate_asm.py` uses a patched copy (that one line removed) in `work/asm/shim/`; the Tribes tree is not edited.
+**Calibration** (`scripts/calibrate_asm.py` -> `tables/asm_scan_retail.csv`): the 38 Tribes `.asm` files (without Tools/obs) all assemble; the
+code/data segments of each are searched in retail with relocation holes wildcarded. **26 segments are found byte-identical, once each,
+52,552 bytes** (22 code segments = 34,665 B = 1.25% of `.text`, and 4 data segments = 17,887 B). Examples: `m_matf.asm` (1,333 B at 0x64d6b0, the
+exported `_m_Point3F_*` functions), `rn_persp.asm` (9,642 B code at 0x63d564 + 15,765 B data at 0x7099f4), `p_rastdc.asm` 6,810 B, `b_blit.asm` 3,300 B,
+`rn_nptex.asm`, `p_scane.asm`, `ts_fast.asm` 1,283 B, `m_dot`, `m_base`, `m_trig` (code + 2,050 B data), `mipBlit`. So TASM 5.2 reproduces Dynamix's
+object code for these modules (the 5.0/5.2 difference does not matter for them). Segments not found (19): 12 of 14 code segments have no
+16-byte anchor anywhere in retail (probably modules the Starsiege link does not contain: `c_raster`, `p_rastn`, `r_raster`, `m_atan`, `m_atrig`, `m_bscan`,
+`m_div`, `m_fix`, `m_log`, `m_map`, `m_mul`, `cpuid`, `stdlib`), and `rn_filln` matches 48% (a changed or different version); small `_DATA`
+segments are ambiguous. These 22 code ranges are the first complete translation units confirmed byte for byte: split map rows with confidence `exact`.

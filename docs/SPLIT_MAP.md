@@ -101,6 +101,14 @@ of the section's virtual size is BSS (uninitialised, not in the file).
 - **Not done:** BSS split, `.rdata`/`.tls`, vtables as owned data (their TU is known from the class), the RTL's data
   (scan the `_DATA` segments of the CW32MT modules like the code), uncertain zones.
 
+## Exact assembly modules (`scripts/calibrate_asm.py`, `scripts/apply_asm_ranges.py`)
+Assembling the Tribes `.asm` files with TASM 5.2 (`TOOLCHAIN.md`) finds 26 segments byte-identical to retail: 22 code ranges (34,665 B =
+1.25% of `.text`) and 4 data ranges (17,887 B). `apply_asm_ranges.py` carves them into `split_map.csv` / `split_map_data.csv` as rows
+named after the `.asm` file with confidence **`exact`**, the strongest tier (file ranges verified by bytes, not inferred), and marks
+the retail functions inside as `matching` in `match_status.csv`. Run order: `split_text.py`, `split_gaps.py`, `split_data.py`,
+`calibrate_asm.py`, `apply_asm_ranges.py`. Caveat: analyze_binary's function list is coarse around assembly (one "function" of 13,993 B
+spans several modules), so the function-level matching bytes (13,992 B) under-count; `ssdiff status` prints the exact-module bytes too.
+
 ## Next
 1. Still over-split in places (about 54 of 155 in-file boundaries not merged): try string-pool order within a merged
    segment, `ordered-fit` candidate counts for engine files; shared globals and inheritance each cost 3-4 more wrong merges.

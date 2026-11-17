@@ -372,7 +372,9 @@ darkstar/Core/code/base.cpp,.data,0x6e91e8,0x6e923f,engine,core,"1 owned strings
 program/code/f_base.cpp,.data,0x6e923f,0x6e928b,game,core,"3 owned strings, 1 owned globals before them"
 ?zone,.data,0x6e928b,0x6e98c8,unknown,zone,between f_base.cpp and registry.cpp
 darkstar/Core/code/registry.cpp,.data,0x6e98c8,0x6e991d,engine,core,"5 owned strings, 1 owned globals before them"
-?zone,.data,0x6e991d,0x6e9968,unknown,zone,between registry.cpp and class:BlockStream+BlockRWStream+BlockRStream
+?zone,.data,0x6e991d,0x6e9948,unknown,zone,between registry.cpp and class:BlockStream+BlockRWStream+BlockRStream
+darkstar/Core/code/types.asm,.data,0x6e9948,0x6e995c,engine,exact,"segment _DATA, 20 B, byte-identical to retail (TASM 5.2)"
+?zone,.data,0x6e995c,0x6e9968,unknown,zone,between registry.cpp and class:BlockStream+BlockRWStream+BlockRStream
 class:BlockStream+BlockRWStream+BlockRStream,.data,0x6e9968,0x6e99a8,engine,core,"2 owned strings, 0 owned globals before them"
 ?zone,.data,0x6e99a8,0x6e9a4c,unknown,zone,between class:BlockStream+BlockRWStream+BlockRStream and filwstrm.cpp
 darkstar/Core/code/filwstrm.cpp,.data,0x6e9a4c,0x6e9a9f,engine,core,"2 owned strings, 0 owned globals before them"
@@ -605,7 +607,10 @@ darkstar/Dgfx/code/g_cds.cpp,.data,0x703fbc,0x7040da,engine,core,"10 owned strin
 ?zone,.data,0x7040da,0x704128,unknown,zone,between g_cds.cpp and g_ddraw.cpp
 darkstar/Dgfx/code/g_ddraw.cpp,.data,0x704128,0x704557,engine,core,"2 owned strings, 6 owned globals before them"
 ?zone,.data,0x704557,0x7045a4,unknown,zone,between g_ddraw.cpp and class:GFXDeviceManager
-class:GFXDeviceManager,.data,0x7045a4,0x70e315,engine,core,"10 owned strings, 154 owned globals before them"
+class:GFXDeviceManager,.data,0x7045a4,0x7099c0,engine,core,"10 owned strings, 154 owned globals before them"
+darkstar/Dgfx/code/rn_nptex.asm,.data,0x7099c0,0x7099f4,engine,exact,"segment _DATA, 52 B, byte-identical to retail (TASM 5.2)"
+darkstar/Dgfx/code/rn_persp.asm,.data,0x7099f4,0x70d789,engine,exact,"segment _DATA, 15765 B, byte-identical to retail (TASM 5.2)"
+class:GFXDeviceManager,.data,0x70d789,0x70e315,engine,core,"10 owned strings, 154 owned globals before them"
 ?zone,.data,0x70e315,0x70e388,unknown,zone,between class:GFXDeviceManager and p_funcs.cpp
 darkstar/Dgfx/code/p_funcs.cpp,.data,0x70e388,0x70e3b6,engine,core,"3 owned strings, 0 owned globals before them"
 ?zone,.data,0x70e3b6,0x70e4dc,unknown,zone,between p_funcs.cpp and gOGLDev.cpp
@@ -619,7 +624,9 @@ class:Persistent::TaggedClass<GFXObsoleteFont>::Persistent,.data,0x70e740,0x70e7
 class:Persistent::TaggedClass<GFXFont>::Persistent,.data,0x70e748,0x70e750,engine,core,"1 owned strings, 0 owned globals before them"
 ?zone,.data,0x70e750,0x70e820,unknown,zone,between class:Persistent::TaggedClass<GFXFont>::Persistent and class:ResourceTypeGFXPalette+ResourceTypeGFXFont
 class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.data,0x70e820,0x70e8f1,engine,core,"9 owned strings, 36 owned globals before them"
-?zone,.data,0x70e8f1,0x70f164,unknown,zone,between class:ResourceTypeGFXPalette+ResourceTypeGFXFont and simTed.cpp
+?zone,.data,0x70e8f1,0x70e950,unknown,zone,between class:ResourceTypeGFXPalette+ResourceTypeGFXFont and simTed.cpp
+darkstar/Ml/Code/m_trig.asm,.data,0x70e950,0x70f152,engine,exact,"segment _DATA, 2050 B, byte-identical to retail (TASM 5.2)"
+?zone,.data,0x70f152,0x70f164,unknown,zone,between class:ResourceTypeGFXPalette+ResourceTypeGFXFont and simTed.cpp
 darkstar/Ted/Code/simTed.cpp,.data,0x70f164,0x70f78d,engine,core,"79 owned strings, 17 owned globals before them"
 ?zone,.data,0x70f78d,0x70f81c,unknown,zone,between simTed.cpp and tedPlugin.cpp
 darkstar/Ted/Code/tedPlugin.cpp,.data,0x70f81c,0x711d59,engine,core,"444 owned strings, 226 owned globals before them"

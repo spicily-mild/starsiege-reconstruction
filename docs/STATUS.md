@@ -34,6 +34,11 @@
 - **Delink stage 1 passed (2026-11-16):** `scripts/omf.py` (OMF reader/writer, re-encodes bcc32's records byte for byte) and
   `scripts/omf_smoketest.py` (hand-written objects, incl. a 128 KB segment in the 32-bit forms, link with ILINK32 and check the PE:
   13 checks pass). Startup `_INIT_`/`_EXIT_` tables sit at the start of `.data` (`DELINK.md`).
-- **Next step:** DELINK.md stage 2 (delink a toolchain-built exe, relink identical except timestamp), then stage 3 on retail;
-  then compile coverage (generated `*.strings.h`, DirectX 8), rest of M3, finish the data split. Pending: pair 846 unpaired names.
+- **TASM32 5.2 installed (2026-11-16, from the owner's MSI):** `tools/tasm32`; 38 Tribes `.asm` files assemble; **26 segments (52,552 B) are
+  byte-identical to retail**, incl. whole modules `m_matf`, `rn_persp` (code+data), `p_rastdc`, `b_blit`, `ts_fast`. 22 code ranges
+  (34,665 B = 1.25% of `.text`) are now `exact` rows in `split_map.csv`; `match_status.csv` marks 50 more functions matching (54 total,
+  13,992 B by function; 34,665 B by whole module). First real byte matches of the project. `docs/TOOLCHAIN.md` "Assembler".
+- **Next step:** DELINK.md stage 2 (delink a toolchain-built exe, relink identical except timestamp), then stage 3 on retail; compile
+  coverage (generated `*.strings.h` are in `tribes/.../data`, DirectX headers in `tribes/darkstar/DirectX/inc`); rest of M3; finish data
+  split. `rn_filln.asm` (48%) is a changed module worth a look. Pending: pair 846 unpaired names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

@@ -129,6 +129,10 @@ def headline(st):
           % (nb['matching'], work, 100 * nb['matching'] / work, nb['lib']))
     print('  call-target-only matches not counted (status wip, calls_only=1): %d B (%.3f%%)' % (co, 100 * co / work))
     print('  function count matching: %d of %d' % (by['matching'], sum(v for k, v in by.items() if k != 'lib')))
+    sm = ROOT + '/tables/split_map.csv'
+    if os.path.exists(sm):   # byte-identical modules (assembly sources assembled with TASM32): exact file ranges, not function-based
+        ex = sum(int(r['end'], 16) - int(r['start'], 16) for r in csv.DictReader(open(sm)) if r['confidence'] == 'exact')
+        print('  byte-identical whole modules (split map confidence=exact; the function-level count above misses functions that straddle them): %d B (%.3f%% of reconstructable)' % (ex, 100 * ex / work))
 
 # ------------------------------------------------------------------ commands
 def cmd_diff(a):

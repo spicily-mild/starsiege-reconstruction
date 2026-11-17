@@ -1,0 +1,5 @@
+#!/bin/sh
+# Borland Turbo Assembler 5.2 (Win32) under Wine; the assembler BORLAND.MAK expects at C:\TASM\tasm32.exe.
+# usage: tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND [/iINCDIR] file.asm, out.obj
+: "${WINEPREFIX:=$HOME/.wine-bc5}"; export WINEPREFIX WINEDEBUG=-all
+exec wine 'C:\TASM\BIN\TASM32.EXE' "$@"
