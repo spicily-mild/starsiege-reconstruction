@@ -1,26 +1,24 @@
 # Status (keep this short; update at the end of every task)
 
-**State (2026-11-17, end of session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md`. Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history: `PROGRESS_LOG.md`.
+**State (2026-11-17, end of second session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
+Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and every 1999 difference with its evidence: `PROGRESS_LOG.md`.
 - **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte
-  uninitialised-byte mask and the order of `.reloc` entries; the relinked exe **runs to the main menu under Wine** (like retail).
-- **M4** met, **M5 in progress: 29 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
-  `tools/check_state --full`, ~3 min, must print `ALL CHECKS PASSED`). That is 108,290 B = **3.90% of game code** and 2.28% of game data
-  built from source. 25 are Tribes files unchanged; 4 are back-ported to 1999 (`m_matf.asm`, `gwDeviceManager`, `stringTable`, and
-  `tagDictionary` via the 1999 header `recon/include/m_qsort.h`).
-- **Compile coverage:** 65 of the 72 most-populated Tribes TUs compile (`scripts/compile_coverage.py`, `tables/compile_coverage.csv`).
-- **Work queue:** `scripts/tu_report.py` ranks the compiling files by bytes still to fix; `--file NAME` shows the first difference per
-  function (`HARNESS.md`). 1,713 of 1,979 functions exact over the 65 files.
+  uninitialised-byte mask and the order of `.reloc` entries; the relinked exe runs to the main menu under Wine (like retail).
+- **M4** met, **M5 in progress: 46 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
+  `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). `scripts/swap_coverage.py`: 46 files, 218,790 B = **7.89% of game code**, 16,492 B = 3.94% of game data from source.
+  Session start was 29 files / 3.90% of game code.
+- **1999 headers** (private `recon/include/`, searched first): `m_qsort.h`, `persist.h`, `streamio.h`, `bitstream.h`, `fxRenderImage.h`,
+  `ts_material.h`, `simGuiCanvas.h`, `simGuiCtrl.h`, `gwCanvas.h`, `grdBlock.h`. Sizes now equal retail RTTI for the classes they define.
+- **Compile coverage:** 63 of the 72 most-populated Tribes TUs compile against the 1999 headers (Tribes `streamio` and `simGuiCtrl`
+  originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
 
 **Next (in order):**
-1. Keep back-porting from the top of `tu_report.py` (after re-running `compile_coverage.py` so objects use the current compile path):
-   `simShape` 120 B, `simPreLoadManager`, `simTrigger`, `simVolume`, `resManager`, `consoleInternal`, ... Each fix: edit the copy in
-   `recon/<library>/code/`, `scripts/recon_build.py`, `tu_report.py work/m4 --file NAME`, then `find_whole.py work/m4`, add a line to
-   `tools/swaps.txt`, run `tools/check_state --full`. Record each 1999 difference (it is developer history) in `PROGRESS_LOG.md`.
-2. **1999 class layouts in `recon/include/`** (the big lever): `simGuiTextWrap` shows a member at 0x26c in retail vs 0x25c compiled, so a
-   SimGui base class differs by 16 bytes; fixing a shared header unblocks many files. Use RTTI sizes (`class_diff_retail_1004.csv`, RETAIL layouts).
-3. Parked: `streamio` (retail has a type descriptor + ctor + dtor where Tribes has `writeString(const char*,int)`); the 7 TUs that do not
-   compile (DirectInput 8 / later Win32 code: post-1999, not worth shimming).
-4. Later: M3 tooling (auto-fixer, briefs), `.reloc` order rule (or a post-link rewrite), Starsiege-only code (~43% of `.text`, no source).
+1. Re-run `compile_coverage.py 72 -j 6` and `tu_report.py`, then keep back-porting closest first: `ts_material` (resolveRender pairs,
+   prepareRender statics), `ircClient`, `simTreeView`, `gwCanvas` (out-of-line `surfaceChanged`, 0x569954), `simBase`, `gOGLDev`, ...
+2. **Big lever: the 1999 `TS::Camera`** (444 B vs 400; layout notes in `PROGRESS_LOG.md`) blocks `itrinstance`, `ts_PointArray`,
+   `ts_camera` and most TS rendering files.
+3. Parked: `simGuiTextWrap` (code exact; retail has no `_DATA` for it, open why), `streamio` (other code where `writeString` was).
+4. Later: M3 tooling, `.reloc` order rule (or a post-link rewrite), Starsiege-only code (~43% of `.text`, no source).
 
 **Pending owner questions:** commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private).
 **Disk:** about 2 GB free on `/`; the CD image is still in `~/claude/STARSIEGE1 - English.zip`, install files in `data/install1000/`.

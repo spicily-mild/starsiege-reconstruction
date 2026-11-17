@@ -66,11 +66,16 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 `.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
 (code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
 -> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
-**Queue:** `tu_report.py` closest first: `simShape` (120 B), `simPreLoadManager`, `simTrigger`, `simVolume`, `resManager`, `simGuiCtrl`, `consoleInternal`, ...
-(re-run `compile_coverage.py` first: `work/cov/cov` objects predate the `code\\<file>` compile path). **Big lever:** 1999 class layouts (`simGuiTextWrap`:
-member at 0x26c in retail vs 0x25c compiled, a SimGui base class 16 B bigger), from RTTI sizes (`class_diff_retail_1004.csv`, RETAIL layouts).
-**1999 differences found so far** (developer history, keep recording them): `m_matf.asm` had no `FLOAT_2PI`; `gwDeviceManager` had no `gfxDll` (outside
-`GFX_DLL`); `m_qsort` was not `__cdecl`; `~DataChunker`/`~StringTable` had no heap check; `streamio` has other code where Tribes has `writeString(const char*,int)` (open).
+**Queue (after this session):** re-run `compile_coverage.py` + `tu_report.py`; next by size: `ts_material` (1999 `resolveRender` pairs +
+`prepareRender` statics), `ircClient`, `simTreeView`, `gwCanvas` (needs the out-of-line `surfaceChanged` body, 0x569954), `simBase`, `gOGLDev`.
+**Big levers:** `TS::Camera` 1999 layout (444 B; see PROGRESS_LOG: one TOC stack at +0x10c, lazy TOW at +0xa4, flag +0x132) blocks
+`itrinstance`, `ts_PointArray`, `ts_camera` and most TS files. Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
+[--members]`, `objdis.py`, `swap_coverage.py`. Parked: `simGuiTextWrap` (no `_DATA` in retail, see PROGRESS_LOG), `streamio`.
+**1999 differences found so far** (developer history; details and addresses in `PROGRESS_LOG.md`): `m_matf.asm` no `FLOAT_2PI`;
+`gwDeviceManager` no `gfxDll`; `m_qsort` and `convertClassName` not `__cdecl`; `~DataChunker`/`~StringTable` no heap check; `writeString`
+without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers; `SimGui::Canvas` 3 update rects + 2 members;
+`SimGui::Control` two scroll virtuals; `GridBlock` no cover bitmap; `GWCanvas::surfaceChanged` out of line; behaviour changes in
+`resManager`, `consoleInternal`, `simVolume`, `simGuiCtrl`, `UDPNet`, `simPath`, `netPacketStream`, `simCanvas`.
 **Old stage-4 idea** (a verified per-file split before swapping) is superseded: boundaries are verified by the files that swap in; the `.reloc` order rule is still open.
 
 ## 7. Other open work
@@ -92,6 +97,12 @@ member at 0x26c in retail vs 0x25c compiled, a SimGui base class 16 B bigger), f
 9. ILINK32 misorders objects when their file names add up past a limit (seen at 57 objects named `swap_<name>.obj`/`game_NN.obj`): keep object file names short (`delink_retail.py` uses `g00.obj`/`s00.obj`).
 10. Compile from the library folder as `code\\<file>.cpp` (`calibrate.compile_at`): `__FILE__` strings are part of `_DATA`.
 11. Never run `work/bin/*.codeonly.exe`. Running a relinked game exe needs the owner's go-ahead. Everything derived from Tribes stays out of anything that could be published.
+12. A VERDICT test must match `, 0 of them outside .reloc` (with the comma): plain `0 of them` also matches `124130 of them` (cost one false
+    PASS). When a relink fails, run `scripts/anchor_shift.py` (first misplaced `anc_<addr>`): the shift points at the culprit.
+13. Communals with identical bytes (e.g. `Vector<T>::~Vector` for different T) can be swapped by the byte-fill; the linker then drops a
+    copy defined earlier and everything after moves. `delink_retail.py` now picks the one nearest in the object's own communal order.
+14. Tribes originals that need a 1999 header change stop compiling against `recon/include` (streamio, simGuiCtrl): compile coverage counts
+    Tribes originals, the `recon/` copies are what build.
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);

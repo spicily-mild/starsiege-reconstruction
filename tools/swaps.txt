@@ -42,3 +42,6 @@ recon/simobjects/code/MissionSelect.cpp 5aa1c4 6f5170
 recon/dnet/code/UDPNet.cpp              6692f8 71386c
 recon/simobjects/code/simPath.cpp       5a7f50 6f4f0c
 recon/sim/code/netPacketStream.cpp      66deec 714338
+recon/sim/code/simCanvas.cpp            5894c8 6eca2c
+recon/terrain/code/grdBlock.cpp         5d8898 6fd638
+recon/terrain/code/grdFile.cpp          5e0754 6fd800

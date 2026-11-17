@@ -127,3 +127,6 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     precompiled header. Its vtable is at 0x6f9a68 (give that as `_DATA` once the literal is gone).
   - Tooling: `check_state` matched "124130 of them outside .reloc" as a pass (fixed: `, 0 of them`); `delink_retail.py` picked the wrong
     one of two byte-identical communals for MissionSelect (fixed: nearest in the object's communal order).
+- **End of second session (2026-11-17):** 46 files swap in at once (`check_state --full` passes; `swap_coverage.py`: 218,790 B = 7.89%
+  of game code, 16,492 B = 3.94% of game data from source; session start 29 files / 3.90%). Last batch: `simCanvas`, `grdBlock`, `grdFile`
+  with `recon/include/gwCanvas.h` and `grdBlock.h`.
