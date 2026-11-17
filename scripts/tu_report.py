@@ -1,0 +1,143 @@
+"""Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).
+
+usage: .venv/bin/python scripts/tu_report.py [OBJDIR=work/cov/cov]            ranked summary of every object in OBJDIR
+       .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME            one file, function by function, with the first difference
+Writes tables/tu_report.csv (one row per compiled function).
+
+For each object, every public function of its _TEXT (extent = up to the next public; static functions without a public are counted in
+the function before them) is placed in retail in three ways, best first:
+  exact  - its bytes (fixups as wildcards) occur exactly once in the game code;
+  name   - the retail names table (tables/function_names_retail.csv, demangled names) has a function whose mangled prefix matches;
+  next/prev - contiguity: after (before) a matching function, the next (previous) one is at the same distance as in the object (settle;
+           backwards only when it is at least 50% similar there);
+  order  - Borland emits a file's functions in source order: between two placed neighbours, the unplaced functions take the retail
+           functions (work/out1000/functions.csv) of the gap in order, when the counts agree.
+Then each placed function is compared (retail extent: up to the next placed function of the file, so both sides hold the same static
+functions) with calibrate.compare (fixups masked): EXACT, CALLS (equal apart from call targets inside the
+file), or a similarity % with the size on both sides. Communals (inline functions, template members) are not covered yet.
+Summary columns: functions, placed, exact, exact bytes / compiled bytes, mean similarity of the rest, retail code span.
+Files are ranked by the bytes still to fix, smallest first (the closest files first)."""
+import sys, os, re, csv, bisect, collections
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT + '/scripts')
+import calibrate as c
+
+TEXT0, TEXT1 = 0x401108, 0x6a6684
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+objdir = args[0] if args and os.path.isdir(args[0]) else ROOT + '/work/cov/cov'
+one = sys.argv[sys.argv.index('--file') + 1] if '--file' in sys.argv else None
+
+exe = c.load_exe(); d, secs = exe
+reg = {b: (sz, rp) for b, sz, rp in secs}
+text = d[reg[0x401000][1]:reg[0x401000][1] + reg[0x401000][0]]
+sizes = c.retail_sizes()
+starts = sorted(a for a in sizes if TEXT0 <= a < TEXT1)
+byname = collections.defaultdict(list)
+for r in csv.DictReader(open(ROOT + '/tables/function_names_retail.csv')):
+    if r['best_name']:
+        p = c.mangle_prefix(r['best_name'])
+        if p: byname[p].append(int(r['addr'], 16))
+
+def functions(obj):
+    pubs, segs, fix, names = c.parse_omf(obj)
+    out = []
+    for si, sn in names.items():
+        if sn != '_TEXT': continue
+        lst = sorted((o, n) for n, (s, o) in pubs.items() if s == si)
+        for k, (off, nm) in enumerate(lst):
+            end = lst[k + 1][0] if k + 1 < len(lst) else len(segs[si])
+            cb = bytearray(segs[si][off:end]); mask = {x - off for x in fix[si] if off <= x < end}
+            while cb and cb[-1] in (0xCC, 0x90, 0) and len(cb) - 1 not in mask: cb.pop()
+            out.append(dict(sym=nm, off=off, cb=bytes(cb), mask=mask))
+    return out
+
+def place(fs):
+    for f in fs:                                                       # exact, unique
+        cb, m = f['cb'], f['mask']
+        if len(cb) < 6: continue
+        pat = b''.join(b'.' if i in m else re.escape(cb[i:i + 1]) for i in range(len(cb)))
+        h = [0x401000 + x.start() for x in re.finditer(b'(?=' + pat + b')', text, re.S)]
+        h = [a for a in h if TEXT0 <= a < TEXT1]
+        if len(h) == 1: f['addr'], f['how'] = h[0], 'exact'
+    for f in fs:                                                       # by name
+        if 'addr' in f: continue
+        cand = [a for p, al in byname.items() if f['sym'].startswith(p) for a in al]
+        if len(cand) == 1: f['addr'], f['how'] = cand[0], 'name'
+    # order: keep only placements that increase with the source order (drop outliers), then fill gaps with equal counts
+    placed = [k for k, f in enumerate(fs) if 'addr' in f]
+    keep = set(); last = -1
+    for k in placed:
+        if fs[k]['addr'] > last: keep.add(k); last = fs[k]['addr']
+        else: del fs[k]['addr'], fs[k]['how']
+    idx = sorted(keep)
+    for a_, b_ in zip([-1] + idx, idx + [None]):
+        lo = fs[a_]['addr'] + 1 if a_ >= 0 else None
+        hi = fs[b_]['addr'] if b_ is not None else None
+        gap = list(range(a_ + 1, b_ if b_ is not None else len(fs)))
+        if not gap or lo is None or hi is None: continue
+        rs = starts[bisect.bisect_left(starts, lo):bisect.bisect_left(starts, hi)]
+        if len(rs) == len(gap):
+            for k, a in zip(gap, rs): fs[k]['addr'], fs[k]['how'] = a, 'order'
+    return fs
+
+def judge(f, nxt):
+    """Retail extent: up to the next function of the file if that one is placed right after (so static functions without a public,
+    which the compiled extent also contains, are on both sides); else retail's own function size, at least the compiled length."""
+    if 'addr' not in f: f.update(verdict='UNPLACED', pct=0.0, rsize=0); return f
+    if nxt is not None and 'addr' in nxt and 0 < nxt['addr'] - f['addr'] < 0x10000: n = nxt['addr'] - f['addr']
+    elif nxt is not None: n = nxt['off'] - f['off']                     # next not placed: the compiled extent (provisional, see settle)
+    else: n = (len(f['cb']) + 3) & ~3                                  # last function: retail's size may run into the next file
+    ret = c.retail_bytes(exe, f['addr'], n)
+    pct, ex, exc = c.compare(f['cb'], f['mask'], ret)
+    f.update(pct=pct, rsize=len(c.strip_pad(ret)), verdict='EXACT' if ex else 'CALLS' if exc else 'DIFF')
+    return f
+
+def settle(fs):
+    """Judge, then place by contiguity: a file's functions are laid out back to back, so when function k matches, function k+1 starts at
+    the same distance in retail as in the object (placed_by 'next'); repeat until nothing changes (catches short functions that occur
+    many times in the exe, and fixes extents)."""
+    for _ in range(len(fs) + 1):
+        for k, f in enumerate(fs): judge(f, fs[k + 1] if k + 1 < len(fs) else None)
+        grew = False
+        for k in range(len(fs) - 1):
+            f, g = fs[k], fs[k + 1]
+            a = f['addr'] + g['off'] - f['off'] if 'addr' in f else None
+            if f['verdict'] in ('EXACT', 'CALLS') and ('addr' not in g or (g.get('how') in ('name', 'order') and g['addr'] != a)):
+                g['addr'], g['how'] = a, 'next'; grew = True                   # contiguity beats a name or order placement
+            if g['verdict'] in ('EXACT', 'CALLS') and 'addr' not in f:     # backwards: the function before a match, if it fits exactly
+                a = g['addr'] - (g['off'] - f['off'])
+                ret = c.retail_bytes(exe, a, g['off'] - f['off'])
+                if c.compare(f['cb'], f['mask'], ret)[0] > 50: f['addr'], f['how'] = a, 'prev'; grew = True
+        if not grew: break
+    return fs
+
+rows = []; summ = []
+for obj in sorted(os.path.join(objdir, x) for x in os.listdir(objdir) if x.endswith('.obj')):
+    name = os.path.basename(obj)[:-4]
+    if one and name != one: continue
+    fs = settle(place(functions(obj)))
+    if not fs: continue
+    tot = sum(len(f['cb']) for f in fs); exb = sum(len(f['cb']) for f in fs if f['verdict'] in ('EXACT', 'CALLS'))
+    rest = [f['pct'] for f in fs if f['verdict'] == 'DIFF']
+    ad = [f['addr'] for f in fs if 'addr' in f]
+    summ.append((tot - exb, name, len(fs), len(ad), sum(f['verdict'] in ('EXACT', 'CALLS') for f in fs), exb, tot,
+                 sum(rest) / len(rest) if rest else 100.0, '%x-%x' % (min(ad), max(ad)) if ad else '-'))
+    for f in fs:
+        rows.append([name, f['sym'], '%#x' % f['addr'] if 'addr' in f else '', f.get('how', ''), len(f['cb']), f['rsize'], f['verdict'], '%.1f' % f['pct']])
+    if one:
+        from ssdiff import first_diff
+        print('%-60s %-9s %-6s %5s %5s  %-8s %6s  %s' % ('function', 'retail', 'how', 'size', 'ret', 'verdict', 'sim%', 'first difference'))
+        for f in fs:
+            fd = first_diff(f['cb'], f['mask'], c.strip_pad(c.retail_bytes(exe, f['addr'], f['rsize']))) if f['verdict'] == 'DIFF' else ''
+            print('%-60s %-9s %-6s %5d %5d  %-8s %6.1f  %s' % (f['sym'][:60], '%x' % f['addr'] if 'addr' in f else '-', f.get('how', ''),
+                                                             len(f['cb']), f['rsize'], f['verdict'], f['pct'], fd[:110]))
+if not one:
+    with open(ROOT + '/tables/tu_report.csv', 'w', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(['file', 'symbol', 'retail_addr', 'placed_by', 'size', 'retail_size', 'verdict', 'similarity'])
+        w.writerows(rows)
+    print('%-22s %5s %6s %5s %8s %8s %8s %6s  %s' % ('file (closest first)', 'funcs', 'placed', 'exact', 'exact B', 'total B', 'to fix', 'sim%', 'retail span'))
+    for todo, name, n, npl, nex, exb, tot, sim, span in sorted(summ):
+        print('%-22s %5d %6d %5d %8d %8d %8d %6.1f  %s' % (name[:22], n, npl, nex, exb, tot, todo, sim, span))
+    T = sum(s[6] for s in summ); E = sum(s[5] for s in summ)
+    print('all: %d files, %d functions, %d exact (%d of %d B = %.1f%%)' % (len(summ), sum(s[2] for s in summ), sum(s[4] for s in summ), E, T, 100 * E / max(T, 1)))

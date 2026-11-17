@@ -31,3 +31,18 @@ differences (`StringTable::resize` has another length: 180 B compiled vs 149 B r
 the brief generator, the auto-fixer (missing includes, renamed types, `__fastcall` spelling, forward declarations), the
 size-sorted work queue, the integration build (whole TU, in link order), and a diff of the first mismatch that handles
 reordered basic blocks. objdiff conversion is optional.
+
+## Per-file report: `scripts/tu_report.py` (2026-11-17)
+The work queue for back-porting Tribes files to the 1999 version. `.venv/bin/python scripts/tu_report.py [OBJDIR]` (default `work/cov/cov`,
+the objects of `scripts/compile_coverage.py`) ranks every compiled file by the bytes still to fix (closest first) and writes
+`tables/tu_report.csv` (one row per function: retail address, how it was placed, sizes, verdict, similarity). `--file NAME` prints one file
+function by function with the first differing instruction (`ssdiff.first_diff`). About 50 s for 65 files.
+**Placing functions** (no dependence on `verified_matches.csv`): a unique exact byte match (fixups as wildcards); contiguity (after a
+matching function the next one starts at the same distance as in the object; before one, if at least 50% similar there), which also
+beats the next method; the retail names table (`function_names_retail.csv`, carried names, can be wrong: `ContinueStmtNode::execute`
+was placed on a near-identical neighbour); source order between placed functions when the counts agree. Compiled extents run to the next
+public, so static functions are counted with the function before them; the retail extent is taken to the next placed function to match.
+**Validation:** all 24 C++ files that swap in identically (`tools/swaps.txt`) report 100% exact.
+**Result 2026-11-17:** 65 files, 1,979 functions, 1,713 exact (289,495 of 408,310 compiled bytes = 70.9%). Closest non-swapped files:
+`filwstrm` and `gwDeviceManager` (all functions exact, data differs), `simGuiTextWrap` (35 B to fix), `tagDictionary` (52), `streamio` (72),
+`stringTable` (95), `simShape` (120). Not covered: communals (inline/template functions), data differences (use `find_whole.py`).
