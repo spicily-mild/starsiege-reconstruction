@@ -25,6 +25,10 @@
   Exit test (every range labelled with a TU or library) NOT met in the strict sense.
 - **Data split stage A (2026-11-16):** `scripts/split_data.py` -> `tables/split_map_data.csv`: 416 per-file data cores = 61.2% of the
   initialised `.data` (zones 36.3%); layout model checked against compiled objects (7 of 8 within 30%). BSS, `.rdata`, vtables, RTL data open.
-- **Next step:** finish data ownership (vtables, RTL data, BSS), name TUs (labels only), then delink (plan §3).
-  Also pending: sync `function_names_master.csv` dtor names; pair the 846 unpaired verified names.
+- **Harness M3 first version (2026-11-16):** `tools/ssdiff diff|status`, `tables/match_status.csv` (13,376 functions), `docs/HARNESS.md`.
+  Headline now: 188 of 2,774,280 reconstructable bytes matching (0.007%, baseline Tribes `stringTable.cpp`); no recon code yet.
+  Master table dtor names synced (`fix_dtor_names.py --sync-master`).
+- **Next step:** M2 round trip: single-object delink of the retail exe through TLINK32 (retires the biggest risk); then compile
+  coverage (generated `*.strings.h`, DirectX 8 headers), the rest of M3 (auto-fixer, queue, integration build), finish data split.
+  Also pending: pair the 846 unpaired verified names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

@@ -1,0 +1,33 @@
+# Matching harness (plan §4) — first version, 2026-11-16
+
+`tools/ssdiff` (`scripts/ssdiff.py`) is the per-function diff; `tables/match_status.csv` is the status table it fills in.
+
+    tools/ssdiff diff --src <file.cpp> [--as darkstar/Core/code/stringTable.cpp] [--flags base] [-v] [--update --model NAME]
+    tools/ssdiff status [--init]
+
+**diff.** Compiles the file with `tools/bcc32` (flag set `base` = the Tribes makefile flags, others from `scripts/calibrate.py`;
+`--flags raw:<flags>` for anything else), parses the OMF object, and compares every function that the tables pair with a retail
+address against its retail bytes with relocation holes masked. The functions to check are the `verified_matches.csv` rows of
+the file named by `--as` (default: the file's path below `tribes/darkstar/`), translated to retail addresses through the
+crossbuild pairs, with the retail extents from `work/out1000/functions.csv`. A reconstruction in `recon/` passes `--as`.
+Verdicts: `EXACT`, `EXACT+calls` (identical apart from the rel32 targets of calls to functions in the same file, which depend
+on layout), `DIFF n%` with the first differing instruction on both sides (call targets skipped; a length difference is said as
+such), `NOSYM`, `COMPILE-FAIL (include | blueprint-gap | syntax)` (heuristic class: a missing header, a header that lacks a
+type/member, anything else). Exit info: counts, and bytes exact.
+
+**match_status.csv** (13,376 retail functions): `addr, name, tu, size, status, byte_match, calls_only, last_fail_class, model,
+attempts`. `status` = `unstarted | wip | matching | lib` (`functional` is reserved for behaviour checked in play). `lib` = in a
+library range of the split map (linked from the original `.lib`, not reconstructed, excluded from the headline). `--update`
+sets `matching` only for `EXACT`. `EXACT+calls` stays `wip` with `calls_only=1`, because a match counts only after integration
+(the whole TU compiled and linked in order); "almost right counts as zero". `last_fail_class` is `compile-error:<class>`,
+`no-symbol`, `length`, `codegen` or `calls-only`. `ssdiff status` prints the headline the plan asks for: **bytes matching /
+reconstructable bytes**, the function count second, and the call-target-only bytes separately.
+
+**State (2026-11-16):** no reconstruction exists yet (`recon/` is empty). As a harness test the unmodified Tribes
+`stringTable.cpp` is recorded (model `baseline-tribes`): 4 functions exact (188 B, 0.007%), 3 more call-target-only, 2 real
+differences (`StringTable::resize` has another length: 180 B compiled vs 149 B retail; `~DataChunker` differs in its body).
+
+**Not built yet (plan §4 / M3 test):** distance and vtable-slot verdicts, per-TU flag sets and stamps from the split map,
+the brief generator, the auto-fixer (missing includes, renamed types, `__fastcall` spelling, forward declarations), the
+size-sorted work queue, the integration build (whole TU, in link order), and a diff of the first mismatch that handles
+reordered basic blocks. objdiff conversion is optional.

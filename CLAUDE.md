@@ -56,4 +56,4 @@ Scripts expect to run from `work/` with `bin/` and `out/` beside them (see `docs
 Teammates each own a separate set of files (one TU, one tool, or one doc). Only the `headers`
 owner edits shared headers in `recon/include/`; others send it change requests. A task is done when
 `tools/ssdiff` reports the claimed match %, not when the code compiles. (`tools/ssdiff`, the
-per-function diff, is milestone M3 and does not exist yet.) Report figures exactly.
+per-function diff, exists as a first version: see `docs/HARNESS.md`.) Report figures exactly.

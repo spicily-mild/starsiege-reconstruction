@@ -1,0 +1,3 @@
+#!/bin/sh
+# Per-function byte diff against retail 1.000 (M3 harness). usage: tools/ssdiff diff --src <file.cpp> [...] | tools/ssdiff status [--init]
+exec python3 -I "$(dirname "$0")/../scripts/ssdiff.py" "$@"

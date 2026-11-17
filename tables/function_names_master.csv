@@ -3187,7 +3187,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x56cb8c,sub_56CB8C,,file-boundary,25,program/code/FearMissionPlugin.cpp | darkstar/Core/code/base.cpp,candidates: isWriteable;boolify
 0x56cbc4,sub_56CBC4,,file-boundary,25,program/code/FearMissionPlugin.cpp | darkstar/Core/code/base.cpp,candidates: isWriteable;boolify
 0x56cbf0,Phoenix_Assert__Phoenix_Assert,Phoenix_Assert::Phoenix_Assert,verified,77,darkstar/Core/code/base.cpp:47,
-0x56cc70,Phoenix_Assert__Phoenix_Assert_0,Phoenix_Assert::Phoenix_Assert,verified,23,darkstar/Core/code/base.cpp:47,source strings missing
+0x56cc70,Phoenix_Assert__Phoenix_Assert_0,Phoenix_Assert::~Phoenix_Assert,verified,23,darkstar/Core/code/base.cpp:47,source strings missing
 0x56cc94,Phoenix_Assert__atExit,Phoenix_Assert::atExit,verified,23,darkstar/Core/code/base.cpp:100,source strings missing
 0x56cc98,Phoenix_Assert__setFlags,Phoenix_Assert::setFlags,verified,50,darkstar/Core/code/base.cpp:133,
 0x56cc9c,Phoenix_Assert__installCallback,Phoenix_Assert::installCallback,verified,50,darkstar/Core/code/base.cpp:156,
@@ -3264,10 +3264,10 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x56f16c,sub_56F16C,,file-boundary,25,darkstar/Core/code/registry.cpp | darkstar/Core/code/stringTable.cpp,candidates: Registry::close;Registry::remove;Registry::remove;Registry::enumerateKeys
 0x56f1a4,sub_56F1A4,,file-boundary,25,darkstar/Core/code/registry.cpp | darkstar/Core/code/stringTable.cpp,candidates: Registry::close;Registry::remove;Registry::remove;Registry::enumerateKeys
 0x56f1b4,DataChunker__DataChunker,DataChunker::DataChunker,verified,77,darkstar/Core/code/stringTable.cpp:23,
-0x56f1f0,DataChunker__DataChunker_0,DataChunker::DataChunker,verified,50,darkstar/Core/code/stringTable.cpp:23,
+0x56f1f0,DataChunker__DataChunker_0,DataChunker::~DataChunker,verified,50,darkstar/Core/code/stringTable.cpp:23,
 0x56f214,DataChunker__alloc,DataChunker::alloc,verified,77,darkstar/Core/code/stringTable.cpp:43,
 0x56f270,DataChunker__DataBlock__DataBlock,DataChunker::DataBlock::DataBlock,verified,50,darkstar/Core/code/stringTable.cpp:58,
-0x56f288,DataChunker__DataBlock__DataBlock_0,DataChunker::DataBlock::DataBlock,verified,50,darkstar/Core/code/stringTable.cpp:58,
+0x56f288,DataChunker__DataBlock__DataBlock_0,DataChunker::DataBlock::~DataBlock,verified,50,darkstar/Core/code/stringTable.cpp:58,
 0x56f2b0,DataChunker__freeBlocks,DataChunker::freeBlocks,verified,50,darkstar/Core/code/stringTable.cpp:68,
 0x56f370,StringTable__insert,StringTable::insert,verified,77,darkstar/Core/code/stringTable.cpp:120,
 0x56f474,StringTable__lookup,StringTable::lookup,verified,50,darkstar/Core/code/stringTable.cpp:147,
@@ -3349,7 +3349,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x57206c,ResourceObject__destruct,ResourceObject::destruct,verified,50,darkstar/Core/code/resManager.cpp:51,
 0x57208c,ResourceType__typeof,ResourceType::typeof,verified,77,darkstar/Core/code/resManager.cpp:65,
 0x5720d8,ResourceManager__ResourceManager,ResourceManager::ResourceManager,verified,68,darkstar/Core/code/resManager.cpp:86,
-0x572164,ResourceManager__ResourceManager_0,ResourceManager::ResourceManager,verified,32,darkstar/Core/code/resManager.cpp:86,
+0x572164,ResourceManager__ResourceManager_0,ResourceManager::~ResourceManager,verified,32,darkstar/Core/code/resManager.cpp:86,
 0x572214,ResourceManager__setOutsideSearch,ResourceManager::setOutsideSearch,verified,50,darkstar/Core/code/resManager.cpp:114,
 0x57221c,ResourceManager__isValidWriteFileName,ResourceManager::isValidWriteFileName,verified,95,darkstar/Core/code/resManager.cpp:119,
 0x572304,ResourceManager__setWriteablePath,ResourceManager::setWriteablePath,verified,50,darkstar/Core/code/resManager.cpp:175,
@@ -3709,7 +3709,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x57b490,GWCanvas__isGfxDriver,GWCanvas::isGfxDriver,verified,77,darkstar/Window/Code/gwCanvas.cpp:695,
 0x57b4ac,GWCanvas__setEnforceCanvasSize,GWCanvas::setEnforceCanvasSize,verified,50,darkstar/Window/Code/gwCanvas.cpp:704,
 0x57b50c,GWCanvas__setFullScreen,GWCanvas::setFullScreen,verified,50,darkstar/Window/Code/gwCanvas.cpp:719,
-0x57b580,GWDeviceManager__GWDeviceManager,GWDeviceManager::GWDeviceManager,verified,23,darkstar/Window/Code/gwDeviceManager.cpp:27,source strings missing
+0x57b580,GWDeviceManager__GWDeviceManager,GWDeviceManager::~GWDeviceManager,verified,23,darkstar/Window/Code/gwDeviceManager.cpp:27,source strings missing
 0x57b5b4,GWDeviceManager__freeDevice,GWDeviceManager::freeDevice,verified,50,darkstar/Window/Code/gwDeviceManager.cpp:57,
 0x57b5bc,GWDeviceManager__deviceNameValid,GWDeviceManager::deviceNameValid,verified,77,darkstar/Window/Code/gwDeviceManager.cpp:62,
 0x57b5d8,GWDeviceManager__enumerateDevices,GWDeviceManager::enumerateDevices,verified,50,darkstar/Window/Code/gwDeviceManager.cpp:67,
@@ -3954,7 +3954,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x589354,sub_589354,SimToolWindow::GetBtnInfo,string-anchor,80,darkstar/Sim/code/simToolwin.cpp:109,
 0x58ac94,sub_58AC94,SimToolWindow::vfunc_137,vtable-slot,70,SimToolWindow,slot 137; method name unknown
 0x58b988,FileInfo__FileInfo,FileInfo::FileInfo,verified,50,darkstar/Sim/code/WinTools.cpp:96,
-0x58b99c,FileInfo__FileInfo_0,FileInfo::FileInfo,verified,50,darkstar/Sim/code/WinTools.cpp:96,
+0x58b99c,FileInfo__FileInfo_0,FileInfo::~FileInfo,verified,50,darkstar/Sim/code/WinTools.cpp:96,
 0x58b9c0,FileInfo__free,FileInfo::free,verified,50,darkstar/Sim/code/WinTools.cpp:110,
 0x58b9e4,FileInfo__init,FileInfo::init,verified,77,darkstar/Sim/code/WinTools.cpp:119,
 0x58bb08,FileInfo__setFilter,FileInfo::setFilter,verified,50,darkstar/Sim/code/WinTools.cpp:150,
@@ -4779,7 +4779,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5c2470,sub_5C2470,Persistent::TaggedClass<Sfx::SoundEvent>::Persistent::AbstractClass_vfunc_1,vtable-slot,70,Persistent::TaggedClass<Sfx::SoundEvent>,slot 1; method name unknown
 0x5c248c,sub_5C248C,Persistent::TaggedClass<Sfx::SoundEvent>::Persistent::AbstractClass_vfunc_2,vtable-slot,70,Persistent::TaggedClass<Sfx::SoundEvent>,slot 2; method name unknown
 0x5c25b4,SoundBuffer__SoundBuffer,SoundBuffer::SoundBuffer,verified,77,darkstar/SimObjects/Code/soundFXBuffer.cpp:54,
-0x5c2674,SoundBuffer__SoundBuffer_0,SoundBuffer::SoundBuffer,verified,50,darkstar/SimObjects/Code/soundFXBuffer.cpp:54,
+0x5c2674,SoundBuffer__SoundBuffer_0,SoundBuffer::~SoundBuffer,verified,50,darkstar/SimObjects/Code/soundFXBuffer.cpp:54,
 0x5c26a0,SoundBuffer__getNextHandle,SoundBuffer::getNextHandle,verified,50,darkstar/SimObjects/Code/soundFXBuffer.cpp:86,
 0x5c26bc,SoundBuffer__open,SoundBuffer::open,verified,68,darkstar/SimObjects/Code/soundFXBuffer.cpp:95,
 0x5c27f0,SoundBuffer__close,SoundBuffer::close,verified,77,darkstar/SimObjects/Code/soundFXBuffer.cpp:144,
@@ -5571,7 +5571,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5e0538,sub_5E0538,SimGui::TestCheck::read,vtable-override,80,SimGui::TestCheck,slot 0 named via SimObject
 0x5e0598,ChunkedBitmap__ChunkedBitmap_0,ChunkedBitmap::ChunkedBitmap,verified,50,darkstar/SimGui/code/chunkedBitmap.cpp:16,
 0x5e05b0,ChunkedBitmap__ChunkedBitmap,ChunkedBitmap::ChunkedBitmap,verified,77,darkstar/SimGui/code/chunkedBitmap.cpp:22,
-0x5e05dc,ChunkedBitmap__ChunkedBitmap_1,ChunkedBitmap::ChunkedBitmap,verified,50,darkstar/SimGui/code/chunkedBitmap.cpp:16,
+0x5e05dc,ChunkedBitmap__ChunkedBitmap_1,ChunkedBitmap::~ChunkedBitmap,verified,50,darkstar/SimGui/code/chunkedBitmap.cpp:16,
 0x5e060c,ChunkedBitmap__clear,ChunkedBitmap::clear,verified,50,darkstar/SimGui/code/chunkedBitmap.cpp:35,
 0x5e06d0,ChunkedBitmap__copy,ChunkedBitmap::copy,verified,23,darkstar/SimGui/code/chunkedBitmap.cpp:49,
 0x5e073c,ChunkedBitmap__set,ChunkedBitmap::set,verified,59,darkstar/SimGui/code/chunkedBitmap.cpp:63,
@@ -5691,7 +5691,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5e7dc4,Dictionary__add,Dictionary::add,verified,77,darkstar/console/code/consoleInternal.cpp:383,
 0x5e7ee8,Dictionary__remove,Dictionary::remove,verified,77,darkstar/console/code/consoleInternal.cpp:432,
 0x5e7f30,Dictionary__Dictionary,Dictionary::Dictionary,verified,50,darkstar/console/code/consoleInternal.cpp:444,
-0x5e7f68,Dictionary__Dictionary_0,Dictionary::Dictionary,verified,50,darkstar/console/code/consoleInternal.cpp:444,
+0x5e7f68,Dictionary__Dictionary_0,Dictionary::~Dictionary,verified,50,darkstar/console/code/consoleInternal.cpp:444,
 0x5e7fa0,Dictionary__reset,Dictionary::reset,verified,50,darkstar/console/code/consoleInternal.cpp:462,
 0x5e7ff4,Dictionary__tabComplete,Dictionary::tabComplete,verified,50,darkstar/console/code/consoleInternal.cpp:484,
 0x5e8058,Dictionary__Entry__Entry,Dictionary::Entry::Entry,verified,50,darkstar/console/code/consoleInternal.cpp:501,
@@ -5843,7 +5843,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5ef34c,GridCollision__collideFile,GridCollision::collideFile,verified,77,darkstar/Terrain/Code/grdcollision.cpp:142,
 0x5ef950,GridCollision__collideBlock,GridCollision::collideBlock,verified,77,darkstar/Terrain/Code/grdcollision.cpp:247,
 0x5f1da4,GridEdgeTable__GridEdgeTable,GridEdgeTable::GridEdgeTable,verified,50,darkstar/Terrain/Code/grdEdgeTable.cpp:15,
-0x5f1de4,GridEdgeTable__GridEdgeTable_0,GridEdgeTable::GridEdgeTable,verified,50,darkstar/Terrain/Code/grdEdgeTable.cpp:15,
+0x5f1de4,GridEdgeTable__GridEdgeTable_0,GridEdgeTable::~GridEdgeTable,verified,50,darkstar/Terrain/Code/grdEdgeTable.cpp:15,
 0x5f1e14,GridEdgeTable__setRasterData,GridEdgeTable::setRasterData,verified,50,darkstar/Terrain/Code/grdEdgeTable.cpp:26,
 0x5f1e44,GridEdgeTable__buildTables,GridEdgeTable::buildTables,verified,77,darkstar/Terrain/Code/grdEdgeTable.cpp:37,
 0x5f2414,GridEdgeTable__buildTablesOrtho,GridEdgeTable::buildTablesOrtho,verified,77,darkstar/Terrain/Code/grdEdgeTable.cpp:105,
@@ -5889,7 +5889,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5f4624,sub_5F4624,ResourceTypeGridFile::ResourceType_vfunc_1,vtable-slot,70,ResourceTypeGridFile,slot 1; method name unknown
 0x5f46a0,sub_5F46A0,Persistent::TaggedClass<GridFile>::Persistent::AbstractClass_vfunc_0,vtable-slot,70,Persistent::TaggedClass<GridFile>,slot 0; method name unknown
 0x5f69cc,GridRender__GridRender,GridRender::GridRender,verified,50,darkstar/Terrain/Code/grdRender.cpp:208,
-0x5f6d14,GridRender__GridRender_0,GridRender::GridRender,verified,50,darkstar/Terrain/Code/grdRender.cpp:208,
+0x5f6d14,GridRender__GridRender_0,GridRender::~GridRender,verified,50,darkstar/Terrain/Code/grdRender.cpp:208,
 0x5f6da4,GridRender__setScreenSize,GridRender::setScreenSize,verified,50,darkstar/Terrain/Code/grdRender.cpp:288,
 0x5f6dd8,GridRender__setVisibleDistance,GridRender::setVisibleDistance,verified,50,darkstar/Terrain/Code/grdRender.cpp:309,
 0x5f6de0,sub_5F6DE0,,file-only,80,darkstar/Terrain/Code/grdRender.cpp,
@@ -5929,7 +5929,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x5fcce0,TerrainBlock__TerrainBlock_0,TerrainBlock::TerrainBlock,verified,50,darkstar/Terrain2/code/terrData.cpp:7,
 0x5fcf3c,TerrainBlock__buildGridMap,TerrainBlock::buildGridMap,verified,68,darkstar/Terrain2/code/terrData.cpp:56,
 0x5fdc3c,TerrainFile__TerrainFile,TerrainFile::TerrainFile,verified,32,darkstar/Terrain2/code/terrData.cpp:172,
-0x5fdc80,TerrainFile__TerrainFile_0,TerrainFile::TerrainFile,verified,32,darkstar/Terrain2/code/terrData.cpp:172,
+0x5fdc80,TerrainFile__TerrainFile_0,TerrainFile::~TerrainFile,verified,32,darkstar/Terrain2/code/terrData.cpp:172,
 0x5fdcb0,TerrainFile__getBlock,TerrainFile::getBlock,verified,50,darkstar/Terrain2/code/terrData.cpp:191,
 0x5fdcf8,TerrainFile__setHeight,TerrainFile::setHeight,verified,77,darkstar/Terrain2/code/terrData.cpp:201,
 0x5fe5dc,TerrainFile__getHeight,TerrainFile::getHeight,verified,77,darkstar/Terrain2/code/terrData.cpp:262,
@@ -6313,7 +6313,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x62da6c,PointArray__PointArray,PointArray::PointArray,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:29,
 0x62dabc,PointArray__PointArray_0,PointArray::PointArray,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:29,
 0x62db24,PointArray__PointArray_1,PointArray::PointArray,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:29,
-0x62db80,PointArray__PointArray_2,PointArray::PointArray,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:29,
+0x62db80,PointArray__PointArray_2,PointArray::~PointArray,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:29,
 0x62dbb8,PointArray__reset,PointArray::reset,verified,23,darkstar/Ts3/code/ts_PointArray.cpp:75,
 0x62dbd4,PointArray__setFarDist,PointArray::setFarDist,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:84,
 0x62dbe4,PointArray__addPoints,PointArray::addPoints,verified,50,darkstar/Ts3/code/ts_PointArray.cpp:95,
@@ -6551,13 +6551,13 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x64e1b4,Surface__TextureCache__setGamma,Surface::TextureCache::setGamma,verified,77,darkstar/Dgfx/code/gOGLTx.cpp:675,
 0x64e1d0,Surface__TextureCache__setPalette,Surface::TextureCache::setPalette,verified,68,darkstar/Dgfx/code/gOGLTx.cpp:684,
 0x64e58c,HandleCacheEntry__HandleCacheEntry,HandleCacheEntry::HandleCacheEntry,verified,68,darkstar/Dgfx/code/gOGLTx.cpp:763,
-0x64e5f0,HandleCacheEntry__HandleCacheEntry_0,HandleCacheEntry::HandleCacheEntry,verified,32,darkstar/Dgfx/code/gOGLTx.cpp:763,
+0x64e5f0,HandleCacheEntry__HandleCacheEntry_0,HandleCacheEntry::~HandleCacheEntry,verified,32,darkstar/Dgfx/code/gOGLTx.cpp:763,
 0x64e624,HandleCache__touch,HandleCache::touch,verified,50,darkstar/Dgfx/code/glidetx.cpp:571,
 0x64e660,HandleCache__getFreeEntry,HandleCache::getFreeEntry,verified,95,darkstar/Dgfx/code/glidetx.cpp:583,
 0x64e760,HandleCache__HashInsert,HandleCache::HashInsert,verified,50,darkstar/Dgfx/code/glidetx.cpp:614,
 0x64e7a8,HandleCache__setTextureHandle,HandleCache::setTextureHandle,verified,77,darkstar/Dgfx/code/glidetx.cpp:621,
 0x64e870,HandleCache__HandleCache,HandleCache::HandleCache,verified,68,darkstar/Dgfx/code/gOGLTx.cpp:881,
-0x64e97c,HandleCache__HandleCache_0,HandleCache::HandleCache,verified,50,darkstar/Dgfx/obs/code/gD3DHCache.cpp:30,
+0x64e97c,HandleCache__HandleCache_0,HandleCache::~HandleCache,verified,50,darkstar/Dgfx/obs/code/gD3DHCache.cpp:30,
 0x64e9d8,HandleCache__flush,HandleCache::flush,verified,95,darkstar/Dgfx/code/gOGLTx.cpp:915,
 0x64eab8,Surface__TextureCache__dumpOGLTextureNormal,Surface::TextureCache::dumpOGLTextureNormal,verified,50,darkstar/Dgfx/code/gOGLTx.cpp:955,
 0x64ef14,Surface__TextureCache__dumpOGLTextureNormalDyn,Surface::TextureCache::dumpOGLTextureNormalDyn,verified,50,darkstar/Dgfx/code/gOGLTx.cpp:1030,
@@ -6666,7 +6666,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x667874,GFXTextureCache__setTextureMap,GFXTextureCache::setTextureMap,verified,50,darkstar/Dgfx/code/p_txcach.cpp:475,
 0x6678c0,GFXTextureCache__setTextureSize,GFXTextureCache::setTextureSize,verified,50,darkstar/Dgfx/code/p_txcach.cpp:496,
 0x6678d8,GFXTextureCache__GFXTextureCache,GFXTextureCache::GFXTextureCache,verified,68,darkstar/Dgfx/code/p_txcach.cpp:509,
-0x6679fc,GFXTextureCache__GFXTextureCache_0,GFXTextureCache::GFXTextureCache,verified,32,darkstar/Dgfx/code/p_txcach.cpp:509,
+0x6679fc,GFXTextureCache__GFXTextureCache_0,GFXTextureCache::~GFXTextureCache,verified,32,darkstar/Dgfx/code/p_txcach.cpp:509,
 0x667a44,GFXTextureCache__touch,GFXTextureCache::touch,verified,50,darkstar/Dgfx/code/p_txcach.cpp:560,
 0x667a74,GFXTextureCache__getFreeEntry,GFXTextureCache::getFreeEntry,verified,77,darkstar/Dgfx/code/p_txcach.cpp:572,
 0x667b04,GFXTextureCache__registerTexture,GFXTextureCache::registerTexture,verified,77,darkstar/Dgfx/code/p_txcach.cpp:641,
@@ -7159,7 +7159,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x68c12c,sub_68C12C,DNet::UDPVC::DNet::VC_vfunc_2,vtable-slot,70,DNet::UDPVC,slot 2; method name unknown
 0x68c134,sub_68C134,DNet::UDPVC::DNet::VC_vfunc_7,vtable-slot,70,DNet::UDPVC,slot 7; method name unknown
 0x68c19c,VCProtocol__VCProtocol,VCProtocol::VCProtocol,verified,77,darkstar/DNet/code/VCProtocol.cpp:13,
-0x68c20c,VCProtocol__VCProtocol_0,VCProtocol::VCProtocol,verified,50,darkstar/DNet/code/VCProtocol.cpp:13,
+0x68c20c,VCProtocol__VCProtocol_0,VCProtocol::~VCProtocol,verified,50,darkstar/DNet/code/VCProtocol.cpp:13,
 0x68c230,VCProtocol__buildAckHeader,VCProtocol::buildAckHeader,verified,50,darkstar/DNet/code/VCProtocol.cpp:47,
 0x68c314,VCProtocol__prepare_data_for_send,VCProtocol::prepare_data_for_send,verified,95,darkstar/DNet/code/VCProtocol.cpp:89,
 0x68c5e0,VCProtocol__receive,VCProtocol::receive,verified,95,darkstar/DNet/code/VCProtocol.cpp:205,
@@ -7522,7 +7522,7 @@ addr,list_name,best_name,method,confidence,file_or_class,flags
 0x69dfd0,SimInteriorShape__getAbuttingFace,SimInteriorShape::getAbuttingFace,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1784,much larger than source
 0x69f630,SimInteriorShape__getWeatherDistance,SimInteriorShape::getWeatherDistance,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1910,
 0x69f898,LinkVertexArena__LinkVertexArena,LinkVertexArena::LinkVertexArena,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1975,
-0x69f8ac,LinkVertexArena__LinkVertexArena_0,LinkVertexArena::LinkVertexArena,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1975,
+0x69f8ac,LinkVertexArena__LinkVertexArena_0,LinkVertexArena::~LinkVertexArena,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1975,
 0x69f8c0,LinkVertexArena__addInterior,LinkVertexArena::addInterior,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:1988,
 0x69f8d4,LinkVertexArena__removeInterior,LinkVertexArena::removeInterior,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:2004,
 0x69f918,SimInteriorShapeDatabaseSimple__SimInteriorShapeDatabaseSimple,SimInteriorShapeDatabaseSimple::SimInteriorShapeDatabaseSimple,verified,50,darkstar/common/Sim/Code/simInteriorShape.cpp:2035,
