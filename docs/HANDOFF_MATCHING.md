@@ -1,28 +1,29 @@
-# Matching-build track: handoff (2026-11-17)
+# Matching-build track: handoff (2026-11-17, updated at the end of the session)
 
 Read after `CLAUDE.md` and `STATUS.md`. This is the curated summary of the work recorded step by step in `PROGRESS_LOG.md`.
 Older analysis material (names, formats, recordings, AI) is in `HANDOFF.md`; it still applies but describes the previous Windows/claude.ai workflow.
 
 ## 1. Where we are
 The goal is C++ that compiles with the original toolchain to a byte-identical retail 1.000 exe. In one sentence: **the toolchain is identified and verified, and the retail exe
-relinks from a delinked game object plus the original libraries; what is missing is the split into per-file objects and then the reconstruction itself.**
+relinks from delinked objects plus the original libraries, and 29 source files (25 Tribes files unchanged, 4 back-ported to 1999) already replace their
+delinked bytes in one relink with the exe still identical. The work now is back-porting more Tribes files and writing 1999 headers; Starsiege-only code comes later.**
 | milestone | state |
 |---|---|
 | M0 toolchain | **met**: BC5.02 flags, TASM 5.2, ILINK32 identified; 135/199 Tribes functions compile to identical bytes; 26 TASM segments identical |
 | M1 split map | partly: `.text` 100% covered, but only 23.8% is evidence-backed (anchored files 21.9%, libs 1.9%); the rest are class groupings (`SPLIT_MAP.md`) |
-| M2 shim rebuild | **core proven** (giant object). Per-file objects (stage 4) not done. **runs to the main menu under Wine** (2026-11-17, see `STATUS.md`) |
-| M3 harness | first version: `tools/ssdiff`, `tables/match_status.csv`. No auto-fixer, no work queue, no integration build |
+| M2 shim rebuild | **met**: relink identical outside the 541-byte mask and `.reloc` order; **runs to the main menu under Wine** (2026-11-17) |
+| M3 harness | partly: `tools/ssdiff`, `match_status.csv`, work queue `scripts/tu_report.py`, integration relink (`check_state --full`). No auto-fixer, no briefs |
 | M4 | **met** 2026-11-17: TASM-built `m_matf` swapped in, exe identical outside the mask and `.reloc` order (`delink_retail.py --swap`, `STATUS.md`) |
-| M5 | in progress: 65 of the 72 most-populated Tribes TUs compile; 25 files (`m_matf.asm` + 24 unchanged Tribes C++ files, `tools/swaps.txt`) swap in, all at once, identically (`tools/check_state --full`). The other ~40 compiling TUs differ from retail and need back-porting |
+| M5 | in progress: 65 of the 72 most-populated Tribes TUs compile; 29 files (`tools/swaps.txt` + `m_matf.asm`) swap in at once, identically: 3.90% of game code, 2.28% of game data from source |
 
 ## 2. Environment (all verified working)
 - Repo `~/claude/transfer/linux_kit/starsiege` (git; nothing is pushed; `recon/` and `tribes/` must never go to a public remote). `data/`, `work/`, `tribes/`, `recon/` are git-ignored.
 - **Wine prefix `~/.wine-bc5`**: Borland C++ 5.02 in `C:\BC5` (CFGs point at `C:\BC5`), TASM32 5.2 in `C:\TASM` (extracted from the owner's third-party MSI; the installer was never run).
 - **`.venv`** (`.venv/bin/python`) has `capstone` and `pefile`; the delink scripts need it. Everything else is stdlib (`python3 -I` for scripts that read game data).
-- **Verify everything:** `tools/check_state` (30 s) or `tools/check_state --full` (adds the retail relink, about 1 minute). Must print `ALL CHECKS PASSED`.
+- **Verify everything:** `tools/check_state` (30 s) or `tools/check_state --full` (adds the retail relink and the integration relink of every `recon/` file, about 3 minutes; `--full --each` also swaps each file alone). Must print `ALL CHECKS PASSED`.
 | tool | use | trap |
 |---|---|---|
-| `tools/bcc32` | compile (`-c`) | give it Tribes flags (`scripts/calibrate.py` `SETS['base']`); shim `-Dpowf(a,b)=((float)pow(a,b))` |
+| `tools/bcc32` | compile (`-c`) | use `scripts/recon_build.py` / `calibrate.compile_at`: flags `SETS['base']`, includes `glob_inc()` (`tools/shim_inc` for `powf`, `recon/include`, `work/gen_inc`), compiled from the library folder as `code\\<file>.cpp` |
 | `tools/ilink32` | link | **use a response file** (`@x.rsp`, one item per line, as `BORLAND.MAK`): on the command line the object after `c0w32.obj+` is silently dropped |
 | `tools/tasm32` | assemble | `/` starts a switch, so use backslash paths; **crashes with more than ~13 `/i`**; `Core/inc/types.inc` needs a 1-line shim (`EXTERNDEF` is a keyword in 5.2) |
 | `tools/ssdiff` | per-function byte diff vs retail, `match_status.csv` | addresses in `verified_matches.csv` are **1.004** addresses; ssdiff translates to retail through `crossbuild_1004_1000.csv` |
@@ -33,8 +34,12 @@ relinks from a delinked game object plus the original libraries; what is missing
 - Toolchain: `calibrate.py` (compile Tribes TUs under 16 flag sets, diff vs retail, OMF parser), `near_miss.py`, `calibrate_asm.py` + `apply_asm_ranges.py` (assemble Tribes `.asm`, find in retail, carve `exact` ranges), `fix_dtor_names.py`.
 - Retail analysis: `run_retail_passes.sh` (naming pipeline on the retail exe into `work/out1000/`), `carry_names_retail.py`, `make_retail_function_list.py`, `class_diff_retail.py`, `retail_recon.py`.
 - Split map: `split_text.py` (stage A: libs + anchored files), `split_gaps.py` (stage B: class runs, `--eval`), `split_data.py` (data cores), `scan_lib.py`.
+- Swapping/reconstruction (2026-11-17): `delink_retail.py --swap OBJ _TEXT=.. [_DATA=..]` (repeatable) or `--swaps FILE` (any number of compiled objects at
+  once; places their data, BSS, communals and startup records), `obj_externs.py` (an object's externals/communals resolved from retail), `recon_build.py`
+  (compile a `recon/` file), `compile_coverage.py` (which Tribes TUs compile, `tables/compile_coverage.csv`), `find_whole.py` (objects whose code+data occur whole
+  in retail), `tu_report.py` (per-file work queue, `tables/tu_report.csv`), `gen_strings_h.py` (regenerates the `tag2bin` headers into `work/gen_inc`).
 - Delink: `omf.py` (OMF reader/writer, byte-faithful for bcc32's records), `omf_smoketest.py`, `delink.py` (one TU out of a PE), `libsyms.py` (BC5 library modules placed in an exe, symbols, communals), `delink_retail.py` (the giant-object relink), `rsrc_to_res.py`, `delink_test/` (two-file test program with known ground truth).
-**Tables (`tables/`)**: `function_names_retail.csv` (13,376 retail functions, 4,329 carried names), `split_map.csv` / `link_order.txt` (code), `split_map_data.csv`, `match_status.csv`, `asm_scan_retail.csv`, `rtl_scan_retail.csv`, `class_diff_retail_1004.csv`, `ctor_dtor_renames.csv`.
+**Tables (`tables/`)**: `compile_coverage.csv`, `tu_report.csv` (2026-11-17), `function_names_retail.csv` (13,376 retail functions, 4,329 carried names), `split_map.csv` / `link_order.txt` (code), `split_map_data.csv`, `match_status.csv`, `asm_scan_retail.csv`, `rtl_scan_retail.csv`, `class_diff_retail_1004.csv`, `ctor_dtor_renames.csv`.
 **Docs**: `TOOLCHAIN.md` (flags, linker, assembler, uninitialised bytes), `SPLIT_MAP.md`, `DELINK.md` (design + every stage's result + all traps), `HARNESS.md`, `MATCHING_BUILD_PLAN.md` (the plan; §2 and §3 have been corrected where the experiments disagreed).
 
 ## 4. Verified facts (do not re-derive)
@@ -56,30 +61,24 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 .venv/bin/python scripts/delink_retail.py     # VERDICT: size equal; 0 bytes outside mask and .reloc; same 73,434 relocation entries
 ```
 
-## 6. Next: M4 first, per-file objects as files match (revised 2026-11-17)
-**Correction:** earlier versions of this section called the `.reloc` order "the oracle" for file boundaries (per page, each object's fixups in processing order).
-That rule is **false**: only 706 of 1,712 split-map cuts pass it, and a control link of 5 known objects (`work/reloc_ctl/`) gives several ascending runs per page with
-objects split into 2+ blocks (`STATUS.md`, `scripts/reloc_runs.py`, `tables/reloc_cuts.csv`). Do not build boundaries on it until its rule is understood.
-**What is proven:** any dword-aligned cut of the game object relinks to identical bytes (two-object trial, `delink_retail.py --cut N`: own `_INIT_`/`_EXIT_` per object,
-`anc_<addr>` anchor publics for cross-object references). So a swap does not need the true file boundaries, and byte identity cannot validate a cut either.
-**What validates a boundary:** a compiled (or assembled) object that matches its range and swaps in with the exe still identical. The split map gets verified as files match.
-**Order of work:**
-1. **M4 (first swap): DONE 2026-11-17** (`--swap`; Tribes `m_matf.asm` minus its unused `FLOAT_2PI`). C++ step DONE too (`WinTools.cpp`, see `STATUS.md`). Original text: cut the game object in three around `m_matf.asm` (1,333 B, no relocations, 3 exports `_m_Point3F_len/lenf/normalizef`), replace the middle object by the
-   TASM-built `work/asm/m_matf.obj`, relink, same verdict as `delink_retail.py`. Then a small C++ TU whose functions are all `EXACT` in `calibrate.py` (not `stringTable.cpp`).
-   Rules from stage 3 still hold: symbols that library modules reference keep their real names (`WinMain`, `_malloc` family, communals); type descriptors in code need `Seg.nodis`.
-2. **Bounded `.reloc` experiment (about half a day):** single objects with fixups in a known order, the same object with segments split differently, to find ILINK32's per-page rule.
-   If it stays unexplained, treat `.reloc` order like the uninitialised-byte mask (rewrite it after the link to retail's order; document it).
-3. **Compile coverage** (§7): only 12 of the 72 most-populated Tribes files compile; this, not the split, limits how many files can be swapped.
-4. **Per-file split** driven by matching files, using startup anchors (`tables/startup_anchors.csv`), anchored Tribes ranges and BSS first-reference order.
-**Definition of done (whole exe):** identical to retail outside the documented uninitialised-byte mask, with `.reloc` either in retail order or rewritten by a documented post-link step.
+## 6. Next (2026-11-17)
+**How a file is done:** copy the Tribes file to `recon/<library>/code/<file>.cpp` -> `.venv/bin/python scripts/recon_build.py <it>` (object in `work/m4/`) ->
+`.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
+(code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
+-> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
+**Queue:** `tu_report.py` closest first: `simShape` (120 B), `simPreLoadManager`, `simTrigger`, `simVolume`, `resManager`, `simGuiCtrl`, `consoleInternal`, ...
+(re-run `compile_coverage.py` first: `work/cov/cov` objects predate the `code\\<file>` compile path). **Big lever:** 1999 class layouts (`simGuiTextWrap`:
+member at 0x26c in retail vs 0x25c compiled, a SimGui base class 16 B bigger), from RTTI sizes (`class_diff_retail_1004.csv`, RETAIL layouts).
+**1999 differences found so far** (developer history, keep recording them): `m_matf.asm` had no `FLOAT_2PI`; `gwDeviceManager` had no `gfxDll` (outside
+`GFX_DLL`); `m_qsort` was not `__cdecl`; `~DataChunker`/`~StringTable` had no heap check; `streamio` has other code where Tribes has `writeString(const char*,int)` (open).
+**Old stage-4 idea** (a verified per-file split before swapping) is superseded: boundaries are verified by the files that swap in; the `.reloc` order rule is still open.
 
-## 7. Other open work (independent of stage 4)
-- M3: auto-fixer for mechanical compile errors, size-sorted work queue, brief generator, integration build; per-TU flag sets; distance/slot verdicts in ssdiff.
-- Compile coverage: only 12 of the 72 most-populated Tribes files compile with BC5.02 (generated `*.strings.h` live under `tribes/.../data`, DirectX headers under `tribes/darkstar/DirectX/inc`; add include paths, shim missing Win32 symbols).
-- Split map: the 76% that was class-based (about 2x over-split) should be replaced by `.reloc`-order boundaries; finish data sections (BSS, `.rdata`); name TUs.
-- Naming: 846 verified 1.004 names have no crossbuild pair; 3 communals (`@$xt$p8typeinfo`, `@$xt$10Bad_typeid`, `@$xt$8Bad_cast`) have no game copy found (harmless so far); 6 library segments are still ambiguous (e.g. `cvtentry.ASM`/`cvtentyw.ASM`).
-- Reconstruction (M5-M7): `recon/` private repo, headers from RTTI sizes (`class_diff_retail_1004.csv`: use RETAIL layouts), Starsiege-only code (about 43% of `.text`) has no source.
-- Not yet done: running the relinked exe (needs retail install under `data/`, owner's permission).
+## 7. Other open work
+- M3: auto-fixer for mechanical compile errors, brief generator; distance/slot verdicts in ssdiff; `tu_report.py` does not cover communals (inline/template functions) yet.
+- The 7 Tribes TUs that do not compile use DirectInput 8 / later Win32 (post-1999 code).
+- `.reloc` order: rule unknown; either find it (bounded experiment) or rewrite `.reloc` after the link (documented post-link step, like the mask).
+- Naming: 846 verified 1.004 names have no crossbuild pair; 3 communals (`@$xt$p8typeinfo`, `@$xt$10Bad_typeid`, `@$xt$8Bad_cast`) have no game copy found; 6 library segments still ambiguous.
+- Starsiege-only code (about 43% of `.text`) has no source: plan §9a tier V3 (readable, behaviour-checked C++ for the understood systems).
 
 ## 8. Traps already hit (each cost time)
 1. ILINK32 on the command line drops the object after `c0w32.obj+`: always a response file. The relinked exe's export name must equal the output file name.
@@ -95,4 +94,5 @@ objects split into 2+ blocks (`STATUS.md`, `scripts/reloc_runs.py`, `tables/relo
 11. Never run `work/bin/*.codeonly.exe`. Running a relinked game exe needs the owner's go-ahead. Everything derived from Tribes stays out of anything that could be published.
 
 ## 9. Pending owner decisions
-Run the relinked exe under Wine (needs retail install files)? Edit `verified_matches.csv` further? Commit/push policy (nothing pushed). Start the private `recon/` repo?
+Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
+`recon/` exists as its own local git repo (no remote).
