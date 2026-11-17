@@ -9,7 +9,7 @@ Window/Code/GWTreeView.cpp,44,ok,0,
 common/AI/Code/BayWatch.cpp,43,ok,0,
 Sim/code/simTerrain.cpp,40,ok,0,
 SimGui/code/simGuiCanvas.cpp,40,fail,13,Undefined symbol 'DI8DEVTYPE_MOUSE' in function SimGui::Canvas::setCursorON(bool)
-SimGui/code/simGuiCtrl.cpp,38,ok,0,
+SimGui/code/simGuiCtrl.cpp,38,fail,2,'SimGui::Control::scroll_Page_H(RectI &)' is not a member of 'SimGui::Control'
 console/code/consoleInternal.cpp,38,ok,0,
 Sim/code/simTreeView.cpp,35,ok,0,
 console/code/eval.cpp,34,ok,0,
@@ -30,7 +30,7 @@ SimObjects/Code/MissionSelect.cpp,18,ok,0,
 Sim/code/netPacketStream.cpp,18,ok,0,
 common/Sim/Code/simMarker.cpp,18,ok,0,
 Sim/code/simGame.cpp,17,fail,1,Undefined symbol 'DI8DEVTYPE_KEYBOARD' in function SimGame::processEvent(const SimEvent *)
-Core/code/streamio.cpp,16,ok,0,
+Core/code/streamio.cpp,16,fail,1,"'StreamIO::writeString(const char *,int)' is not a member of 'StreamIO'"
 Terrain/Code/grdFile.cpp,16,ok,0,
 Dgfx/code/gOGLDev.cpp,16,ok,0,
 Dgfx/code/p_txcach.cpp,16,ok,0,
@@ -42,7 +42,7 @@ common/Sim/Code/simMovingShape.cpp,15,ok,0,
 Sim/code/simVolume.cpp,14,ok,0,
 Sim/code/simPreLoadManager.cpp,14,ok,0,
 Dgfx/code/gsdevice.cpp,14,ok,0,
-program/code/snowfall.cpp,12,fail,1,Error: Could not find file '../../../tribes/darkstar/program/code/snowfall.cpp'
+program/code/snowfall.cpp,12,fail,16,Unable to open include file 'FearSFX.h'
 Sim/code/simGuiConsolePlugin.cpp,12,ok,0,
 SimObjects/Code/simPath.cpp,12,ok,0,
 Ts3/code/ts_CelAnimMesh.cpp,12,ok,0,
