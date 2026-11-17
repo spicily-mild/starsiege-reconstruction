@@ -6,6 +6,7 @@ import sys, os, csv, struct
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
+if len(sys.argv) < 3 or sys.argv[2:] == ['--members']: sys.exit(__doc__)
 hdrs, classes = sys.argv[1].split(','), sys.argv[2:]
 mem = None
 if classes[0] == '--members':                                       # data members, read from the declaration in the headers

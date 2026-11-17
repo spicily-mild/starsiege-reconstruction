@@ -67,10 +67,9 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 `.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
 (code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
 -> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
-**Queue (end of third session):** 13 of the top-72 TUs left; TS::Camera group first (itrinstance, ts_PointArray, ts_CelAnimMesh),
+**Queue (fourth session):** `ts_camera` done (1999 Camera in `recon/include/ts_camera.h`); TS::Camera users first (itrinstance, ts_PointArray, ts_CelAnimMesh),
 then gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet. Widen `compile_coverage.py` beyond 72 TUs for more files.
-**Big levers:** `TS::Camera` 1999 layout (444 B; see PROGRESS_LOG: one TOC stack at +0x10c, lazy TOW at +0xa4, flag +0x132) blocks
-`itrinstance`, `ts_PointArray`, `ts_camera` and most TS files. Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
+**Camera (done):** one TOC stack at +0x10c, TOW +0xa4 recomputed per call, TOS +0xd8 cached under flag +0x132, no fCC (getCC open). Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
 [--members]`, `objdis.py`, `swap_coverage.py`. Parked: `simGuiTextWrap` (no `_DATA` in retail, see PROGRESS_LOG), `streamio`.
 **1999 differences found so far** (developer history; details and addresses in `PROGRESS_LOG.md`): `m_matf.asm` no `FLOAT_2PI`;
 `gwDeviceManager` no `gfxDll`; `m_qsort` and `convertClassName` not `__cdecl`; `~DataChunker`/`~StringTable` no heap check; `writeString`
@@ -93,6 +92,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
   4. A hook that blocks edits to `recon/include/` and `scripts/delink_retail.py` while `check_state` runs (lock file).
   5. `tools/check_state --m4`: only the recon compile + integration relink, for iterating; `--full` stays the gate before a commit.
   6. `/fewer-permission-prompts` to allowlist the common read-only commands.
+  7. (2026-11-17, after ts_camera) `scripts/try_variants.py NAME FILE VARIANTS`: rebuild once per spelling of a snippet, one summary
+     line each, file restored; `tu_report.py --file` prints `hint:` lines when a DIFF function's retail extent is longer than compiled
+     and the next functions in source order are UNPLACED (they are probably inside it).
 
 ## 8. Traps already hit (each cost time)
 1. ILINK32 on the command line drops the object after `c0w32.obj+`: always a response file. The relinked exe's export name must equal the output file name.
@@ -112,6 +114,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     copy defined earlier and everything after moves. `delink_retail.py` now picks the one nearest in the object's own communal order.
 14. Tribes originals that need a 1999 header change stop compiling against `recon/include` (streamio, simGuiCtrl): compile coverage counts
     Tribes originals, the `recon/` copies are what build.
+15. UNPLACED does not mean "not in retail": `functions.csv` folds short functions into a neighbour or its constant pool. Deleting
+    them from ts_camera cost three rebuild rounds; all 6 were in retail. Read the `hint:` lines and the trailing bytes first.
+16. `tables/rtti_classes.csv` is 1.004 data (its vtable addresses point at filler in retail). Retail 1.000: `work/out1000/classes.csv`.
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);

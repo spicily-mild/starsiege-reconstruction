@@ -164,6 +164,21 @@ for obj in sorted(os.path.join(objdir, x) for x in os.listdir(objdir) if x.endsw
             fd = first_diff(f['cb'], f['mask'], c.strip_pad(c.retail_bytes(exe, f['addr'], f['rsize']))) if f['verdict'] == 'DIFF' else ''
             print('%-60s %-9s %-6s %5d %5d  %-8s %6.1f  %s' % (f['sym'][:60], '%x' % f['addr'] if 'addr' in f else '-', f.get('how', ''),
                                                              len(f['cb']), f['rsize'], f['verdict'], f['pct'], fd[:110]))
+        # A retail extent longer than the compiled function, followed in source order by UNPLACED functions: those functions are
+        # probably inside it (functions.csv merges short ones into a neighbour or its constant pool). Not proof they are missing.
+        short = lambda g: g['sym'][1:].split('$')[0] + '(' + g['sym'].split('$')[-1][3:][:14] + ')'
+        for k, f in enumerate(fs):
+            if 'addr' not in f: continue
+            run, nxt = [], None
+            for g in fs[k + 1:]:
+                if 'addr' in g: nxt = g; break
+                run.append(g)
+            if not run: continue
+            comp = len(f['cb']) + sum(len(g['cb']) for g in run)
+            gap = nxt['addr'] - f['addr'] if nxt else None
+            print('hint: %d UNPLACED after %s in source order (%s); compiled %d B together, retail %s to the next placed function:'
+                  ' probably inside that range, not missing' % (len(run), short(f), ', '.join('%s %d B' % (short(g), len(g['cb'])) for g in run),
+                  comp, '%d B' % gap if gap else '(none placed after)'))
         if '--disp' in sys.argv or '--disp-all' in sys.argv: disp_table(fs)
 if not one:
     with open(ROOT + '/tables/tu_report.csv', 'w', newline='') as fh:

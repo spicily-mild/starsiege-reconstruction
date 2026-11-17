@@ -116,7 +116,7 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - `TS::Material::write` wrote all 64 bytes of `Params`; the default-props getters index with `fType & 0xff`; `MaterialList::version()`
     returned 4 (Tribes returns 3 on purpose for the old show tool). Open: 1999 `resolveRender` pairs and `prepareRender` (caches three
     surface values in new statics 0x75db04..0x75db0d).
-  - **Open lever, `TS::Camera`** (RTTI 444 B, Tribes 400): `fTCW` +0x70 as Tribes; +0xa4 a plain object-to-world `TMat3F`; `fTOC` is a
+  - **`TS::Camera`** (solved in the fourth session, see below) (RTTI 444 B, Tribes 400): `fTCW` +0x70 as Tribes; +0xa4 a plain object-to-world `TMat3F`; `fTOC` is a
     stack at +0x10c (Tribes 0xcc) pushed through a small object with a vtable at +0x11c; a flag byte at +0x132 is cleared by
     `pushTransform` and the derived matrices are recomputed lazily (`getTOW()` = `fTOC.last() * fTCW`, seen inline in
     `ITRInstance::startRender` 0x5f6528 and `fxRenderImage::render`); `fVisibility` and everything after +44. Blocks `itrinstance`,
@@ -175,9 +175,31 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     the constant pool of the routine before it (0x645988, a Gaussian random function from another file), so its first bytes decode as data.
 - **ts_CelAnimMesh (not done; needs the 1999 TS::Camera).** 21 of 25 functions already exact (all collision code, read/write, ctor/dtor).
   Open: `render` = 0x605ea8 (1,616 B vs Tribes 1,140; calls `Material::finishRender` at 0x6064c3, reads `noConstAlpha` at 0x606467),
-  `faceVisibility` = 0x605ddc (204 B; takes a float, different body), two camera-dependent routines before it (0x605d44, 0x605d78: read
-  +0x10c, +0x154, +0x164, +0x1a4 of their object, probably Camera members or inlines emitted here), and `setCommonScale` (0x608c4c,
+  `faceVisibility` (not yet located; **correction:** 0x605ddc, 0x605d44 and 0x605d78 are `OrthographicCamera::getViewconeBox`,
+  `projectionDistance` and `transformProjectRadius`, vtable 0x6f9274, part of ts_camera, see the fourth session), and `setCommonScale` (0x608c4c,
   33 B vs 37: same dynamic_cast, no ebx save).
 
 - **End of third session (2026-11-17):** 52 files swap in at once (`check_state --full` passes; `swap_coverage.py`: 269,188 B = 9.70% of game
   code, 22,684 B = 5.42% of game data; session start 46 files / 7.89%).
+
+- **Fourth session (2026-11-17): the 1999 `TS::Camera`; `ts_camera` swaps in** (24/24 functions exact, `_TEXT` whole at 0x6044d4; no own
+  `_DATA`: the vtables 0x6d8ae8 (Perspective) and 0x6f9274 (Orthographic) are emitted by the files that construct cameras).
+  Evidence (retail 1.000 addresses; layout header `recon/include/ts_camera.h`):
+  - Retail RTTI (`work/out1000/classes.csv`): Camera 444 B, `TransformStack` 20 B (vptr after its `Vector<TMat3F>`); there is no
+    `TS::PointStack`. 0..0xa4 as Tribes (vptr, type, fTCS, fTWC, fTCW); then a plain `TMat3F` at +0xa4 (object-to-world), a plain `TMat3F`
+    at +0xd8 (object-to-screen), the TOC `TransformStack` at +0x10c, `fVisibility` +0x120, `fLocked` +0x130, `fWVPChanged` +0x131, a new
+    flag byte +0x132; everything after is Tribes +44 (function pointers at +0x1b4/+0x1b8).
+  - `lock` (0x6044d4) pushes only `fTWC` on the TOC stack and clears +0x132; `unlock` (0x604630) pops it. Inline `pushTransform` /
+    `popTransform` push/pop the TOC stack and clear +0x132 (e.g. 0x439107 / 0x439129). No TOW/TOS stacks and no camera-centre stack.
+  - `getTOW()` recomputes `fTOC.last() * fTCW` into +0xa4 on every call (ITRInstance::startRender 0x5f6528); `getTOS()` recomputes
+    `fTOC.last() * fTCS` into +0xd8 only while +0x132 is clear, then sets it (Camera::transformProject 0x6054fc). So 1999 Darkstar
+    kept one transform stack and derived the others lazily; Tribes later replaced that with three parallel stacks plus `fCC`.
+  - Inferred names: `fTOW`, `fTOS` reused from Tribes; `fTOSValid` is a guess. The spelling `Bool &valid = (Bool &)fTOSValid;
+    (Bool &)fTOSValid = true;` reproduces retail's temp-then-direct-store (0x6057b5); what the developers wrote is unknown.
+  - `getCC()` has no backing member in 1999; how retail callers get the camera centre is open (look at itrinstance / grdRender).
+  - `testVisibility(Box3F, float)`: the orthographic branch is only `return ClipAllVis;` (0x604afa). Tribes keeps an unreachable
+    viewport/near/far test after that return.
+  - Retail order, for the split map: ts_BoundingBox ends at 0x6044d4 (its `render` is 0x604114), ts_camera is 0x6044d4..0x605ea8,
+    ts_CelAnimMesh starts at 0x605ea8. `tables/split_map.csv` (generated) still labels 0x603398..0x605144 "TS::BoundingBox".
+  - Lesson: `functions.csv` had merged 6 of the camera functions into neighbours (`transformProject2Inverse(TransformedVertex*)`
+    0x604694 after a float constant, `castRay` = one `ret` at 0x605a8c, ...). They were all there; see HANDOFF_MATCHING §8 trap 15.

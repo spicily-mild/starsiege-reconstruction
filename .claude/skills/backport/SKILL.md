@@ -16,7 +16,11 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
    (aligned compiled | retail disassembly, only the differing hunks; it places the function the way tu_report does).
    Retail behaviour beyond that: `scripts/gfn.py data/ghidra_export 0xADDR` (careful: Ghidra export uses **1.004** addresses).
 3. Edit the recon file until the table is empty. Class layout changes go to `recon/include/` (searched before Tribes headers);
-   check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI.
+   check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI. Retail 1.000 RTTI sizes, bases and
+   vtable addresses: `grep 'NAME,' work/out1000/classes.csv` (`tables/rtti_classes.csv` is **1.004**: its vtables are not retail).
+   When only the spelling is in question (which cast, temp or statement order reproduces a Borland pattern), put the candidates
+   in a variants file and run `.venv/bin/python scripts/try_variants.py NAME FILE VARIANTS [--show REGEX] [--keep LABEL]`
+   (one line per variant; FILE is restored afterwards).
 4. When port_file prints `add to tools/swaps.txt: ...`, add that line, then `tools/check_state --m4` (recon compile + one
    integration relink) while iterating and `tools/check_state --full` (about 4 min) before committing. Both must end with
    `ALL CHECKS PASSED`; the integration line must contain `, 0 of them outside .reloc` (with the comma).
@@ -27,6 +31,13 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
    the recon file. Then `scripts/swap_coverage.py` for the new figure, commit both repos (top level and `recon/`), never push.
 
 ## Traps (HANDOFF_MATCHING.md §8 has the full list)
+- UNPLACED is not "absent from retail". `work/out1000/functions.csv` merges short functions into a neighbour or its constant
+  pool (a 1-byte empty function, a 7-byte one after a float constant). Before deleting a function, read tu_report's `hint:`
+  lines (retail extent longer than compiled, next functions UNPLACED) and the trailing bytes in `funcdiff` (code after the
+  constants). ts_camera: all 6 "missing" functions were there.
+- Borland reloads a reference/pointer local before every use. A temp that is stored but whose target is then written
+  directly through `this` matched as `T &r = (T &)member; (T &)member = v;` (ts_camera getTOS); try_variants finds such forms.
+- Borland compiles code after a `return` (no dead-code removal): Tribes code made unreachable later still shows up as extra bytes.
 - Don't edit `recon/include/` or `scripts/delink_retail.py` while check_state runs (a hook blocks it; lock `work/.check_state.lock`).
 - `_DATA` must also occur whole: differences there are usually `__FILE__` (compile from the library folder; recon_build does),
   unused globals, or strings.

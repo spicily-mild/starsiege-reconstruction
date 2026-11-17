@@ -51,3 +51,4 @@ recon/window/code/gwCanvas.cpp   5689d4 6ea4b4
 recon/common/code/ircClient.cpp  662854 712cb4
 recon/sim/code/simBase.cpp       57eb9c 6ec140
 recon/gfx/code/gOGLDev.cpp       645ab0 70e4dc
+recon/ts3/code/ts_camera.cpp     6044d4
