@@ -20,6 +20,8 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
 4. When port_file prints `add to tools/swaps.txt: ...`, add that line, then `tools/check_state --m4` (recon compile + one
    integration relink) while iterating and `tools/check_state --full` (about 4 min) before committing. Both must end with
    `ALL CHECKS PASSED`; the integration line must contain `, 0 of them outside .reloc` (with the comma).
+   After the relink, `.venv/bin/python scripts/reloc_pages.py`: every page fully inside recon files must keep retail's `.reloc`
+   order; one that differs means the file's fixup targets differ from the 1999 object even though its bytes match.
 5. If a relink fails: `python3 -I scripts/anchor_shift.py` shows the first shifted anchor; that points at the culprit.
 6. Record every 1999 difference (what retail shows, what you inferred, the address) in `docs/PROGRESS_LOG.md` and in a comment in
    the recon file. Then `scripts/swap_coverage.py` for the new figure, commit both repos (top level and `recon/`), never push.
