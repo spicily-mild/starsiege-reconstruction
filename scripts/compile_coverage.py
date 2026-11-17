@@ -2,7 +2,7 @@
 classify the first error of each failure.
 
 usage: .venv/bin/python scripts/compile_coverage.py [N=72] [-j 4]     -> work/cov/<set>/*.obj|log, tables/compile_coverage.csv, summary
-Candidates = the N TUs with the most usable verified functions (same ranking as calibrate.py's probe)."""
+Candidates = the N .cpp TUs with the most usable verified functions (same ranking as calibrate.py's probe; .h entries skipped)."""
 import sys, os, re, csv, collections
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +12,7 @@ N = int(next((a for a in sys.argv[1:] if a.isdigit()), 72)); J = int(sys.argv[sy
 c.WORK = ROOT + '/work/cov'
 allt = c.load_targets([], 50, 10**9, False)
 cnt = collections.Counter(t['file'].split('darkstar/', 1)[-1] for t in allt)
-cand = [f for f, _ in cnt.most_common(N)]
+cand = [f for f, _ in cnt.most_common() if f.lower().endswith('.cpp')][:N]   # headers (inline code credited to a .h) can't compile alone
 with ThreadPoolExecutor(J) as ex: objs = list(ex.map(lambda tu: c.compile_tu('cov', c.SETS['base'], tu), cand))
 rows = []; cls = collections.Counter()
 for tu, obj in zip(cand, objs):

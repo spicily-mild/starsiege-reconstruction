@@ -55,3 +55,21 @@ recon/ts3/code/ts_camera.cpp     6044d4
 recon/ts3/code/ts_PointArray.cpp 60e1d4
 recon/interior/code/itrinstance.cpp 5f64f0 6ffff8
 recon/ts3/code/ts_CelAnimMesh.cpp 605ea0 700320
+recon/simobjects/code/MissionPlugin.cpp 6989e0 7178f4
+recon/dnet/code/VCProtocol.cpp   669ea4 7139b0
+recon/core/code/base.cpp         55b1fc 6e91e4
+recon/common/code/esfPlugin.cpp  67376c 714d9c
+recon/gfx/code/gfxRes.cpp        64a930 70e81c
+recon/terrain/code/grdcollision.cpp 5dc8dc 6fd794
+recon/common/code/ircPlugin.cpp  66856c 7135f0
+recon/simobjects/code/movPlayPlugin.cpp 59ab28 6f0590
+recon/gfx/code/p_funcs.cpp       642a18 70e34c
+recon/simobjects/code/redbookPlugin.cpp 59b5c0 6f0910
+recon/sim/code/simConsoleEvent.cpp 5915a0 6eee00
+recon/simgui/code/simGuiBitmapBox.cpp 5c8260 6f94f0
+recon/simgui/code/simGuiBitmapCtrl.cpp 5bffe4 6f6b6c
+recon/simgui/code/simGuiPaletteCtrl.cpp 5c0734 6f6ccc
+recon/sim/code/simNetObject.cpp  58ba20 6ed2dc
+recon/common/code/simShapePlugin.cpp 675984 71511c
+recon/sim/code/simTagDictionary.cpp 591348
+recon/simobjects/code/soundFXBuffer.cpp 5aff20 6f5540

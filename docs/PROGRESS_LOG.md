@@ -221,3 +221,12 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - Correction to the third-session note: 0x605d44 / 0x605d78 / 0x605ddc are OrthographicCamera functions (ts_camera), not CelAnimMesh.
   - `_DATA` (16 B: two pointers + the header string `"%8d %s\n"`) occurs 291 times; 0x700320 is the hit whose second pointer
     (0x4649cc, CelAnimMesh's type descriptor) is also used by its code. `port_file.py` now does this choice itself (place_data).
+- **Fourth session, continued: widened coverage to 150 TUs; 18 more files swap in unchanged** (74 files, `check_state --full` passes;
+  `swap_coverage.py`: 360,884 B = 13.01% of game code, 33,692 B = 8.04% of game data). `compile_coverage.py 150` (now skips `.h`
+  entries, which the ranking credits with inline code): 91 of 150 compile; `tu_report.py`: 1,868 of 2,054 functions exact. Tribes
+  copies that are already byte-identical to 1999 (code and data whole): MissionPlugin, VCProtocol, base, esfPlugin, gfxRes, grdcollision,
+  ircPlugin, movPlayPlugin, p_funcs, redbookPlugin, simConsoleEvent, simGuiBitmapBox, simGuiBitmapCtrl, simGuiPaletteCtrl, simNetObject,
+  simShapePlugin, simTagDictionary, soundFXBuffer.
+  - `getCC()` (open in the Camera notes): retail SimInteriorShape (0x679d79) copies `fTOC.last()` after `pushTransform` and inverts it
+    inline, so the 1999 getter computed the camera centre on demand (likely `TMat3F temp = fTOC; temp.inverse(); return temp.p;`).
+    Not yet in the header; verify with simInteriorShape / simInterior.

@@ -3,7 +3,7 @@ Window/Code/gwBase.cpp,135,fail,1,"Undefined symbol 'PBT_APMQUERYSUSPEND' in fun
 common/Sim/Code/ircClient.cpp,76,ok,0,
 Sim/code/inspectWindow.cpp,72,ok,0,
 Sim/code/simBase.cpp,64,ok,0,
-common/Sim/Code/simInteriorShape.cpp,55,ok,0,
+common/Sim/Code/simInteriorShape.cpp,55,fail,3,'getCC' is not a member of 'TS::Camera' in function SimInteriorShape::RenderImage::render(TS::RenderContext &)
 SimObjects/Code/MissionEditor.cpp,52,ok,0,
 Window/Code/GWTreeView.cpp,44,ok,0,
 common/AI/Code/BayWatch.cpp,43,ok,0,
@@ -19,7 +19,7 @@ common/Sim/Code/simVolumetric.cpp,28,ok,0,
 common/Sim/Code/simShape.cpp,28,ok,0,
 Core/code/resManager.cpp,27,ok,0,
 console/code/console.cpp,26,ok,0,
-Window/Code/gwCanvas.cpp,24,ok,0,
+Window/Code/gwCanvas.cpp,24,fail,1,'GWCanvas::onWindowPosChanged(tagWINDOWPOS * const)' is not a member of 'GWCanvas'
 common/Sim/Code/simTSShape.cpp,22,ok,0,
 common/Sim/Code/simTrigger.cpp,21,ok,0,
 SimGui/code/simGuiBase.cpp,20,ok,0,
@@ -35,7 +35,7 @@ Terrain/Code/grdFile.cpp,16,ok,0,
 Dgfx/code/gOGLDev.cpp,16,ok,0,
 Dgfx/code/p_txcach.cpp,16,ok,0,
 Sim/code/simInputDevice.cpp,15,fail,22,Undefined symbol 'DI8DEVTYPE_DEVICE' in function SimInputDevice::SimInputDevice(const DIDEVICEINSTANCEA *)
-Terrain/Code/grdBlock.cpp,15,ok,0,
+Terrain/Code/grdBlock.cpp,15,fail,3,Undefined symbol 'm_pCoverBitmap' in function GridBlock::GridBlock()
 DNet/code/UDPNet.cpp,15,ok,0,
 DNet/code/loopnet.cpp,15,ok,0,
 common/Sim/Code/simMovingShape.cpp,15,ok,0,
@@ -71,3 +71,43 @@ Dgfx/obs/code/gD3DSfc2.cpp,5,fail,26,Unable to open include file 'gD3DSfc.h'
 common/Sim/Code/simSoundSource.cpp,5,ok,0,
 common/Sim/Code/simMagnet.cpp,5,ok,0,
 Sim/code/simResource.cpp,4,ok,0,
+SimObjects/Code/movPlayPlugin.cpp,4,ok,0,
+SimObjects/Code/netPlugin.cpp,4,ok,0,
+SimObjects/Code/redbookPlugin.cpp,4,ok,0,
+SimGui/code/SimGuiTextFormat.cpp,4,ok,0,
+Terrain/Code/grdRender.cpp,4,fail,3,"'getCoverBitmap' is not a member of 'GridBlock' in function GridRender::scanBlock(GridBlock *,const Point2I &)"
+DNet/code/VCProtocol.cpp,4,ok,0,
+Core/code/base.cpp,3,ok,0,
+SimObjects/Code/gfxPlugin.cpp,3,ok,0,
+SimGui/code/simGuiBitmapCtrl.cpp,3,ok,0,
+SimGui/code/simGuiPaletteCtrl.cpp,3,ok,0,
+Dgfx/code/glidesfc.cpp,3,fail,26,Unable to open include file 'glide.h'
+Dgfx/obs/code/gD3DSfc.cpp,3,fail,26,Unable to open include file 'gD3DSfc.h'
+Dgfx/code/gfxRes.cpp,3,ok,0,
+DNet/code/session.OLD.cpp,3,fail,4,'DNet::Session::Session()' is not a member of 'DNet::Session'
+common/Sim/Code/simShapePlugin.cpp,3,ok,0,
+SimObjects/Code/MissionPlugin.cpp,3,ok,0,
+Tools/FontEdit/Code/Unused/gwbase.cpp,2,fail,2,"'GWWindowClass::registerClass(unsigned int,HICON__ *,HICON__ *,HBRUSH__ *)' is not a member of 'GWWindowClass'"
+Sim/code/simNetObject.cpp,2,ok,0,
+Sim/code/simWorld.cpp,2,ok,0,
+Sim/code/simConsoleEvent.cpp,2,ok,0,
+SimGui/code/simGuiActiveCtrl.cpp,2,ok,0,
+SimGui/code/simGuiArrayCtrl.cpp,2,ok,0,
+SimGui/code/simGuiPlugin.cpp,2,ok,0,
+Dgfx/code/gOGLTx.cpp,2,fail,26,Undefined symbol 'GL_RGBA8' in function OpenGL::Surface::TextureCache::TextureCache(OpenGL::Surface *)
+Dgfx/code/g_ddraw.cpp,2,ok,0,
+common/Sim/Code/ircPlugin.cpp,2,ok,0,
+common/Sim/Code/esfPlugin.cpp,2,ok,0,
+Core/code/PERSIST.CPP,1,fail,2,"Type mismatch in redeclaration of 'Persistent::AbstractClass::convertClassName(const char *,char *)'"
+Sim/code/simTagDictionary.cpp,1,ok,0,
+SimObjects/Code/shellOpenPlugin.cpp,1,ok,0,
+SimObjects/Code/soundFXBuffer.cpp,1,ok,0,
+SimGui/code/simGuiTextEdit.cpp,1,ok,0,
+SimGui/code/simGuiTSCtrl.cpp,1,ok,0,
+SimGui/code/simGuiBitmapBox.cpp,1,ok,0,
+SimGui/code/simGuiScrollCtrl.cpp,1,fail,2,'scroll_Page_V' is not a member of 'SimGui::Control' in function SimGui::ScrollCtrl::computeSizes()
+Sim/code/simConsole.cpp,1,fail,26,Declaration syntax error
+Terrain/Code/grdcollision.cpp,1,ok,0,
+Dgfx/code/gSGLSfc.cpp,1,ok,0,
+Dgfx/code/p_funcs.cpp,1,ok,0,
+common/Sim/Code/esfTrail.cpp,1,ok,0,
