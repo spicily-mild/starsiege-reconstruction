@@ -203,3 +203,11 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     ts_CelAnimMesh starts at 0x605ea8. `tables/split_map.csv` (generated) still labels 0x603398..0x605144 "TS::BoundingBox".
   - Lesson: `functions.csv` had merged 6 of the camera functions into neighbours (`transformProject2Inverse(TransformedVertex*)`
     0x604694 after a float constant, `castRay` = one `ret` at 0x605a8c, ...). They were all there; see HANDOFF_MATCHING §8 trap 15.
+- **Fourth session, continued: `ts_PointArray` and `itrinstance` swap in** (55 files, `check_state --full` passes; `swap_coverage.py`:
+  300,050 B = 10.81% of game code, 22,904 B = 5.47% of game data; all 26 `.reloc` pages fully inside recon files in retail order).
+  - `ts_PointArray` (18/18, `_TEXT` 0x60e1d4, no `_DATA`): no `gPointArrayHack` / `gPointArrayHackCoords` (globals and the four uses
+    in `drawPoly`, retail 0x60eec8). Tribes added them for Terrain2, which Starsiege does not have.
+  - `itrinstance` (46/46, `_TEXT` 0x5f64f0, `_DATA` 0x6ffff8): no source change; it needed the 1999 Camera and a 1999 `ITRCollision`
+    without `hitSolidNode` (RTTI 156 B, Tribes 160: ctor 0x5fe430 puts `geometry` at +0x8c right after `stepHeight` +0x88;
+    `collide(Box3F)` 0x5ff42a never sets such a flag). `recon/include/itrcollision.h`. `getTOW()` uses the same reference-local
+    spelling as `getTOS()` (`ITRInstance::startRender` 0x5f6528).
