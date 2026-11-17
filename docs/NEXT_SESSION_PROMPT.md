@@ -1,4 +1,4 @@
-# Prompt for the next session (written 2026-11-17)
+# Prompt for the next session (written 2026-11-17, end of third session)
 
 Paste the block below into a new Claude Code session started in `~/claude/transfer/linux_kit/starsiege`.
 
@@ -7,20 +7,18 @@ Continue the Starsiege matching-build project. Read CLAUDE.md, then docs/STATUS.
 docs/HANDOFF_MATCHING.md. Don't read other docs whole; search them when a task needs them.
 
 Before any work, run `tools/check_state --full` (about 4 minutes, run it in the background). It must print
-ALL CHECKS PASSED, with the line "M4+: 46 recon files swapped in at once ..., 0 of them outside .reloc"
+ALL CHECKS PASSED, with the line "M4+: 52 recon files swapped in at once ..., 0 of them outside .reloc"
 (note the comma: the check now tests ", 0 of them"). If it doesn't, find out why before changing anything
 (`python3 -I scripts/anchor_shift.py` shows where a failed relink first shifts).
 
-Current state: 46 source files (Tribes files, many back-ported to the 1999 version, plus 1999 headers in
+Current state: 52 source files (Tribes files, many back-ported to the 1999 version, plus 1999 headers in
 recon/include/) replace their bytes in a relink of the retail 1.000 exe, all in one link. The exe stays
-identical outside a 541-byte uninitialised mask and the .reloc order. `scripts/swap_coverage.py`: 218,790 B = 7.89% of game code, 3.94% of game data.
+identical outside a 541-byte uninitialised mask and the .reloc order. `scripts/swap_coverage.py`: 269,188 B = 9.70% of game code, 5.42% of game data.
 
 Task: keep back-porting Tribes files to the 1999 version, closest first.
-1. tables/compile_coverage.csv and tables/tu_report.csv are current as of commit 183ac94. Skip the
-   re-run unless recon changed since then (`git -C recon log -1`, `git log -1 -- tables/tu_report.csv`);
-   if it did, re-run `.venv/bin/python scripts/compile_coverage.py 72 -j 6`, then `.venv/bin/python scripts/tu_report.py`.
-   Take the ranked queue from tables/tu_report.csv (skip files already in tools/swaps.txt). Suggested: ts_material, ircClient,
-   simTreeView, gwCanvas, simBase.
+1. Queue: tables/tu_report.csv (skip files in tools/swaps.txt). Only 13 of the top-72 TUs are left: the TS::Camera group
+   (itrinstance, ts_PointArray, ts_CelAnimMesh; PROGRESS_LOG has notes), gsdevice, gOGLSfc, netCSDelegate, simStarField, ...
+   Consider widening `compile_coverage.py` past 72 TUs (re-run it and tu_report.py after that).
 2. For each file, use the backport skill (.claude/skills/backport): `scripts/port_file.py NAME --init` (copy, build, report,
    find_whole, swaps.txt line), `scripts/funcdiff.py work/m4/NAME.obj SYM` per differing function, edit until the table is empty,
    add the swaps.txt line, `tools/check_state --m4` while iterating, `--full` before each commit.

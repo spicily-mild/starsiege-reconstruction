@@ -165,4 +165,19 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - The SimManager ctor starts at `SimGame::get()->getTime()` (frameStart, double at +0x1c0), not 0.
   - `unregisterObject` (0x5809e3) calls `onDeleteNotify` before `clearNotifyList.remove`; Tribes the other way round.
   - `addObject` and `SimSet::onAdd` name classes with `typeid(...).name()` (as in simTreeView).
+- **gOGLDev (exact, 22/22).** 1999 OpenGL device, from retail 1.000:
+  - `refreshResList` accepts modes up to 800x600 (0x645ce2/0x645d01); Tribes up to 1600x1200.
+  - `enumerateModes` (0x645bfb) refuses the software renderer with `stricmp(g_pRendererName, "GDI Generic") == 0`, the check Tribes keeps
+    commented out (without its MGAICD.DLL exception); there is no `g_oglDisabled` global.
+  - `initRendererName` (0x64604c) does not append the desktop depth (" @%d Bits").
+  - `setResolution(Point2I&)` (0x645df0) does not carry the old surface's gamma over.
+  - The ctor (0x645ab0) has an empty body (no copy of `sm_resVector`). It is missing from `work/out1000/functions.csv`: it starts inside
+    the constant pool of the routine before it (0x645988, a Gaussian random function from another file), so its first bytes decode as data.
+- **ts_CelAnimMesh (not done; needs the 1999 TS::Camera).** 21 of 25 functions already exact (all collision code, read/write, ctor/dtor).
+  Open: `render` = 0x605ea8 (1,616 B vs Tribes 1,140; calls `Material::finishRender` at 0x6064c3, reads `noConstAlpha` at 0x606467),
+  `faceVisibility` = 0x605ddc (204 B; takes a float, different body), two camera-dependent routines before it (0x605d44, 0x605d78: read
+  +0x10c, +0x154, +0x164, +0x1a4 of their object, probably Camera members or inlines emitted here), and `setCommonScale` (0x608c4c,
+  33 B vs 37: same dynamic_cast, no ebx save).
 
+- **End of third session (2026-11-17):** 52 files swap in at once (`check_state --full` passes; `swap_coverage.py`: 269,188 B = 9.70% of game
+  code, 22,684 B = 5.42% of game data; session start 46 files / 7.89%).

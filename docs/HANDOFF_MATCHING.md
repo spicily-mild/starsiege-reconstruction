@@ -67,8 +67,8 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 `.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
 (code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
 -> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
-**Queue (after this session):** `tables/compile_coverage.csv` and `tables/tu_report.csv` are current as of 183ac94 (re-run only if recon changed since); next by size: `ts_material` (1999 `resolveRender` pairs +
-`prepareRender` statics), `ircClient`, `simTreeView`, `gwCanvas` (needs the out-of-line `surfaceChanged` body, 0x569954), `simBase`, `gOGLDev`.
+**Queue (end of third session):** 13 of the top-72 TUs left; TS::Camera group first (itrinstance, ts_PointArray, ts_CelAnimMesh),
+then gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet. Widen `compile_coverage.py` beyond 72 TUs for more files.
 **Big levers:** `TS::Camera` 1999 layout (444 B; see PROGRESS_LOG: one TOC stack at +0x10c, lazy TOW at +0xa4, flag +0x132) blocks
 `itrinstance`, `ts_PointArray`, `ts_camera` and most TS files. Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
 [--members]`, `objdis.py`, `swap_coverage.py`. Parked: `simGuiTextWrap` (no `_DATA` in retail, see PROGRESS_LOG), `streamio`.

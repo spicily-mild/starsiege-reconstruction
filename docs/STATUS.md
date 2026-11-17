@@ -1,14 +1,15 @@
 # Status (keep this short; update at the end of every task)
 
-**State (2026-11-17, end of second session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
+**State (2026-11-17, end of third session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
 Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and every 1999 difference with its evidence: `PROGRESS_LOG.md`.
 - **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte
   uninitialised-byte mask and the order of `.reloc` entries; the relinked exe runs to the main menu under Wine (like retail).
-- **M4** met, **M5 in progress: 46 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
-  `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). `scripts/swap_coverage.py`: 46 files, 218,790 B = **7.89% of game code**, 16,492 B = 3.94% of game data from source.
-  Session start was 29 files / 3.90% of game code.
+- **M4** met, **M5 in progress: 52 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
+  `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). Third session added ts_material, simTreeView, gwCanvas, ircClient,
+  simBase, gOGLDev (46 -> 52 files; `swap_coverage.py`: 269,188 B = **9.70% of game code**, 22,684 B = 5.42% of game data). `.reloc` order: solved in
+  practice (pages fully inside recon files keep retail's order, `scripts/reloc_pages.py`).
 - **1999 headers** (private `recon/include/`, searched first): `m_qsort.h`, `persist.h`, `streamio.h`, `bitstream.h`, `fxRenderImage.h`,
-  `ts_material.h`, `simGuiCanvas.h`, `simGuiCtrl.h`, `gwCanvas.h`, `grdBlock.h`. Sizes now equal retail RTTI for the classes they define.
+  `ts_material.h` (+ haze statics, finishRender), `simGuiCanvas.h`, `simGuiCtrl.h`, `gwCanvas.h` (no onWindowPosChanged), `grdBlock.h`. Sizes now equal retail RTTI for the classes they define.
 - **Compile coverage:** 63 of the 72 most-populated Tribes TUs compile against the 1999 headers (Tribes `streamio` and `simGuiCtrl`
   originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
 
@@ -17,8 +18,9 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   PreToolUse hook blocking `recon/include` / `delink_retail.py` edits while check_state runs. See `HANDOFF_MATCHING.md` §6/§7.
 
 **Next (in order):**
-1. Coverage tables are current as of 183ac94; re-run `compile_coverage.py 72 -j 6` and `tu_report.py` only if recon changed since. Keep back-porting closest first: `ts_material` (resolveRender pairs,
-   prepareRender statics), `ircClient`, `simTreeView`, `gwCanvas` (out-of-line `surfaceChanged`, 0x569954), `simBase`, `gOGLDev`, ...
+1. Queue (closest first, from `tables/tu_report.csv`): the TS::Camera group (itrinstance, ts_PointArray, ts_CelAnimMesh: 21/25 exact,
+   notes in PROGRESS_LOG), then gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet, ... Widen `compile_coverage.py`
+   past the top 72 TUs: only 13 of the 72 are left.
 2. **Big lever: the 1999 `TS::Camera`** (444 B vs 400; layout notes in `PROGRESS_LOG.md`) blocks `itrinstance`, `ts_PointArray`,
    `ts_camera` and most TS rendering files.
 3. Parked: `simGuiTextWrap` (code exact; retail has no `_DATA` for it, open why), `streamio` (other code where `writeString` was).
