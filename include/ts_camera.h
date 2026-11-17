@@ -368,7 +368,8 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       AssertFatal( isLocked(),
          "TS::Camera::getTOW: must call lock() first" );
 
-      m_mul( fTOC, fTCW, (TMat3F *)&fTOW );
+      TMat3F & tow = (TMat3F &)fTOW;
+      m_mul( fTOC, fTCW, &tow );
       return fTOW;
       }
 
