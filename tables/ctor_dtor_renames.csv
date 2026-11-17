@@ -1,0 +1,19 @@
+addr_1004,old_name,new_name,evidence
+0x56cc70,Phoenix_Assert::Phoenix_Assert,Phoenix_Assert::~Phoenix_Assert,deleting-flag shape in 1.004 decompile
+0x56f1f0,DataChunker::DataChunker,DataChunker::~DataChunker,deleting-flag shape in 1.004 decompile
+0x56f288,DataChunker::DataBlock::DataBlock,DataChunker::DataBlock::~DataBlock,deleting-flag shape in 1.004 decompile
+0x572164,ResourceManager::ResourceManager,ResourceManager::~ResourceManager,deleting-flag shape in 1.004 decompile
+0x57b580,GWDeviceManager::GWDeviceManager,GWDeviceManager::~GWDeviceManager,deleting-flag shape in 1.004 decompile
+0x58b99c,FileInfo::FileInfo,FileInfo::~FileInfo,deleting-flag shape in 1.004 decompile
+0x5c2674,SoundBuffer::SoundBuffer,SoundBuffer::~SoundBuffer,deleting-flag shape in 1.004 decompile
+0x5e05dc,ChunkedBitmap::ChunkedBitmap,ChunkedBitmap::~ChunkedBitmap,deleting-flag shape in 1.004 decompile
+0x5e7f68,Dictionary::Dictionary,Dictionary::~Dictionary,deleting-flag shape in 1.004 decompile
+0x5f1de4,GridEdgeTable::GridEdgeTable,GridEdgeTable::~GridEdgeTable,deleting-flag shape in 1.004 decompile
+0x5f6d14,GridRender::GridRender,GridRender::~GridRender,deleting-flag shape in 1.004 decompile
+0x5fdc80,TerrainFile::TerrainFile,TerrainFile::~TerrainFile,deleting-flag shape in 1.004 decompile
+0x62db80,PointArray::PointArray,PointArray::~PointArray,deleting-flag shape in 1.004 decompile
+0x64e5f0,HandleCacheEntry::HandleCacheEntry,HandleCacheEntry::~HandleCacheEntry,deleting-flag shape in 1.004 decompile
+0x64e97c,HandleCache::HandleCache,HandleCache::~HandleCache,deleting-flag shape in 1.004 decompile
+0x6679fc,GFXTextureCache::GFXTextureCache,GFXTextureCache::~GFXTextureCache,deleting-flag shape in 1.004 decompile
+0x68c20c,VCProtocol::VCProtocol,VCProtocol::~VCProtocol,deleting-flag shape in 1.004 decompile
+0x69f8ac,LinkVertexArena::LinkVertexArena,LinkVertexArena::~LinkVertexArena,deleting-flag shape in 1.004 decompile

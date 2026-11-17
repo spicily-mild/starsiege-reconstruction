@@ -10,6 +10,8 @@
 - **Near misses studied (2026-11-16):** `docs/TOOLCHAIN.md` "Near-miss study". 117/172 match counting
   intra-TU call targets; no sign of a wrong flag set. Found: ctor/dtor mislabels in `verified_matches.csv`
   (2nd address of a duplicated ctor name is likely the dtor), `m_qsort` register convention in retail.
-- **Next step:** fix the ctor/dtor names in the table (owner decision: edit `verified_matches.csv`?); the 16
+- **Ctor/dtor names:** 18 rows of `verified_matches.csv` renamed `X::~X` (`scripts/fix_dtor_names.py`,
+  `tables/ctor_dtor_renames.csv`); base now 96 exact / 119 with call targets. `function_names_master.csv` not yet synced.
+- **Next step:** sync the master table; check the 64 ctor names still with >1 address; the 16
   NOSYM functions; identify the RTL (`cw32mt.lib`, `c0w32.obj`) per plan 1.4; then M1/M2 (split map).
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

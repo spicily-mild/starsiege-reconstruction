@@ -6,22 +6,24 @@ Flags: the Tribes makefile set (`darkstar/makes/BORLAND.MAK` CPPFLAGS, without `
 
     -5 -O2 -a4 -f- -ff -k- -x- -pr -Jg -V -P -tWE -DBORLAND -DSTRICT -DEXPORT= -DWIN32
 
+(Figures after the ctor/dtor rename below: base 96 exact, 119 counting intra-TU call targets.)
+
 Method: 172 Tribes functions (12 TUs that compile; 1.004 addresses from `verified_matches.csv`,
 paired to retail 1.000 through `crossbuild_1004_1000.csv`, same-size pairs only), compiled per flag
 set, diffed against retail with OMF fixup locations masked. EXACT = same length and all unmasked bytes.
 
 | flag set | exact / 172 | mean % |
 |---|---|---|
-| base (above) | 94 | 74.6 |
-| `-a1` | 88 | 74.6 |
-| `-O-i` | 72 | 68.7 |
-| `-x` (exceptions on) | 63 | 58.1 |
-| base + `-v` | 43 | 56.7 |
-| `-4` / `-6` | 37 | 54.5 |
-| `-O1` | 35 | 57.6 |
-| `-Od` | 21 | 39.3 |
+| base (above) | 96 | 75.9 |
+| `-a1` | 90 | 75.9 |
+| `-O-i` | 74 | 70.0 |
+| `-x` (exceptions on) | 65 | 59.5 |
+| base + `-v` | 45 | 58.0 |
+| `-4` / `-6` | 39 | 55.8 |
+| `-O1` | 35 | 58.7 |
+| `-Od` | 21 | 40.4 |
 | `-k` | 15 | 23.7 |
-| no `-pr` | 0 | 11.6 |
+| no `-pr` | 0 | 12.0 |
 
 Reading: `-pr`, `-k-`, `-O2`, `-5`, `-x-` and `-a4` are pinned down. `-a8`, `-vi`, `-O-b`, `-f`/`-ff`
 and `-Jg` made no difference on these functions (they do not constrain the flags). Retail was built
@@ -62,3 +64,17 @@ Real differences:
 
 Conclusion: none of the non-exact functions points at a different compiler or flag set. Counting call-target
 layout as equivalent, 117 of 172 match; the rest are table errors, source differences and extent artifacts.
+
+## Ctor/dtor rename (2026-11-16)
+`scripts/fix_dtor_names.py data/ghidra_export --apply` renamed **18** rows of `tables/verified_matches.csv`
+from `X::X` to `X::~X` (`source_name` only; `list_name` is the IDA name and unchanged). Rule: a ctor-named
+row whose 1.004 decompile has the Borland destructor shape (`if (this) { ...; if (flags & 1) operator_delete(this); }`).
+Check against the calibration: all 5 destructors confirmed by compiled `$bdtr` symbols are flagged, 0 of the
+10 functions that match exactly as constructors are. The list with evidence is `tables/ctor_dtor_renames.csv`.
+After the rename the base set is 96 exact / 119 with call targets.
+Not done / open:
+- `source_loc` of renamed rows still points at the constructor's line (the dtor's line was not looked up).
+- `tables/function_names_master.csv` (`best_name`) was **not** changed; rebuild it from the table or patch the
+  18 addresses so the two agree.
+- 64 ctor names still have more than one address; 193 ctor-named rows were not flagged. Those can be real
+  constructor variants or destructors with a different shape (no deleting flag, e.g. trivial/inline). Unchecked.
