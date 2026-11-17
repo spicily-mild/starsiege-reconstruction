@@ -2,6 +2,7 @@
 
 usage: .venv/bin/python scripts/tu_report.py [OBJDIR=work/cov/cov]            ranked summary of every object in OBJDIR
        .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME            one file, function by function, with the first difference
+       .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME --disp     ... plus a table of member offsets/immediates that differ (--disp-all: also equal ones)
 Writes tables/tu_report.csv (one row per compiled function).
 
 For each object, every public function of its _TEXT (extent = up to the next public; static functions without a public are counted in
@@ -111,6 +112,38 @@ def settle(fs):
         if not grew: break
     return fs
 
+def disp_table(fs):
+    """--disp: for the DIFF functions, align the instructions of both sides (same mnemonic in sequence) and count the memory
+    displacements / immediates that differ, candidate -> retail. A class member that moved shows up as a run of +N pairs from one offset on."""
+    import capstone
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
+    def ins(b, base):
+        out, o = [], 0
+        while o < len(b):
+            got = list(md.disasm(b[o:], base + o))
+            if not got: o += 1; continue
+            out += got; o = got[-1].address + got[-1].size - base
+        return out
+    def vals(i):
+        r = []
+        for op in i.operands:
+            if op.type == capstone.x86.X86_OP_MEM and op.mem.base not in (0, capstone.x86.X86_REG_ESP, capstone.x86.X86_REG_EBP):
+                r.append(('mem', op.mem.disp))
+            elif op.type == capstone.x86.X86_OP_IMM and i.mnemonic in ('push', 'mov', 'add', 'sub', 'lea', 'cmp'): r.append(('imm', op.imm))
+        return r
+    cnt = collections.Counter(); where = collections.defaultdict(set)
+    for f in fs:
+        if f['verdict'] != 'DIFF': continue
+        a = ins(f['cb'], 0); b = ins(c.strip_pad(c.retail_bytes(exe, f['addr'], f['rsize'])), f['addr'])
+        for x, y in zip(a, b):
+            if x.mnemonic != y.mnemonic: break
+            for (k1, v1), (k2, v2) in zip(vals(x), vals(y)):
+                if k1 == k2 and (v1 != v2 or '--disp-all' in sys.argv) and abs(v1 - v2) < 0x1000:
+                    cnt[(k1, v1, v2)] += 1; where[(k1, v1, v2)].add(f['sym'][1:].split('$')[0])
+    print('\n%-4s %8s %8s %6s %4s  %s' % ('kind', 'compiled', 'retail', 'delta', 'n', 'functions (until the first mnemonic mismatch)'))
+    for (k, v1, v2), n in sorted(cnt.items(), key=lambda t: (t[0][0], t[0][1])):
+        print('%-4s %#8x %#8x %+6d %4d  %s' % (k, v1, v2, v2 - v1, n, ' '.join(sorted(where[(k, v1, v2)]))[:120]))
+
 rows = []; summ = []
 for obj in sorted(os.path.join(objdir, x) for x in os.listdir(objdir) if x.endswith('.obj')):
     name = os.path.basename(obj)[:-4]
@@ -131,6 +164,7 @@ for obj in sorted(os.path.join(objdir, x) for x in os.listdir(objdir) if x.endsw
             fd = first_diff(f['cb'], f['mask'], c.strip_pad(c.retail_bytes(exe, f['addr'], f['rsize']))) if f['verdict'] == 'DIFF' else ''
             print('%-60s %-9s %-6s %5d %5d  %-8s %6.1f  %s' % (f['sym'][:60], '%x' % f['addr'] if 'addr' in f else '-', f.get('how', ''),
                                                              len(f['cb']), f['rsize'], f['verdict'], f['pct'], fd[:110]))
+        if '--disp' in sys.argv or '--disp-all' in sys.argv: disp_table(fs)
 if not one:
     with open(ROOT + '/tables/tu_report.csv', 'w', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n')

@@ -28,3 +28,4 @@ recon/core/code/filwstrm.cpp        55ede0
 recon/window/code/gwDeviceManager.cpp 569b50
 recon/console/code/tagDictionary.cpp 5ce40c 6f9e70
 recon/core/code/stringTable.cpp     55d7c0
+recon/common/code/simShape.cpp          674798 714ff8

@@ -225,7 +225,9 @@ def compile_at(src, out, flags):
 
 def compile_tu(setname, flags, tu):
     out = '%s/%s' % (WORK, setname.replace('+', 'p'))
-    return compile_at('%s/darkstar/%s' % (TRIBES, tu), out, flags)
+    src = '%s/darkstar/%s' % (TRIBES, tu)
+    if not os.path.exists(src) and os.path.exists('%s/%s' % (TRIBES, tu)): src = '%s/%s' % (TRIBES, tu)   # program/... lies beside darkstar/
+    return compile_at(src, out, flags)
 
 def glob_inc():
     """Header dirs: every darkstar/**/inc (any case) except tools/exporters/obsolete, plus program/inc."""
