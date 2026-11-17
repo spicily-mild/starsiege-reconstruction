@@ -1,49 +1,14 @@
 # Status (keep this short; update at the end of every task)
 
-- **Milestone:** M0 (toolchain) exit test met; M1/M2 next. Plan: `MATCHING_BUILD_PLAN.md`.
-- **Target:** retail 1.000 (`data/builds/Starsiege_1000_retail.exe`, sha256 `42569d34…`).
-- **Last result (2026-11-16):** project moved from claude.ai to this repo; IDA v3 names applied on the
-  Windows PC; plan updated with f3decomp methods.
-- **Setup (2026-11-16):** BC5.02 (bcc32 5.2, tlink32 2.0.68) installed in `~/.wine-bc5/drive_c/BC5` (copied from the ISO's `BC5/`; CFGs repointed D:→C:); compile+link+run of a hello-world works. `tools/check_target` verifies exe hash, tribes commit and bcc32.
-- **Calibration (2026-11-16):** `scripts/calibrate.py` (writes `work/cal/`). Tribes makefile flags give
-  94/172 exact vs retail, best of 16 sets; M0 exit test met. Details and caveats: `docs/TOOLCHAIN.md`.
-- **Near misses studied (2026-11-16):** `docs/TOOLCHAIN.md` "Near-miss study". 117/172 match counting
-  intra-TU call targets; no sign of a wrong flag set. Found: ctor/dtor mislabels in `verified_matches.csv`
-  (2nd address of a duplicated ctor name is likely the dtor), `m_qsort` register convention in retail.
-- **Ctor/dtor names:** 18 rows of `verified_matches.csv` renamed `X::~X` (`scripts/fix_dtor_names.py`,
-  `tables/ctor_dtor_renames.csv`); base now 96 exact / 119 with call targets. `function_names_master.csv` not yet synced.
-- **Retail-native analysis started (2026-11-16):** `work/out1000/` (analyze_binary + extract_rtti on the retail
-  exe: 13,376 functions, 926 classes with vtables). `scripts/carry_names_retail.py` -> `tables/function_names_retail.csv`
-  (4,329 carried names). Calibration with retail extents: base 135/199 exact (157 with call targets).
-- **Retail passes done (2026-11-16):** `sh scripts/run_retail_passes.sh` runs the full naming pipeline on the retail exe
-  (`work/out1000/`). 1.004 is a superset of retail: `SimGui::Control` gained 2 virtuals (145 subclasses shift), 22 classes grew,
-  31 classes are 1.004-only (`tables/class_diff_retail_1004.csv`). Details: `docs/TOOLCHAIN.md`.
-- **Split map stages A+B (2026-11-16):** `tables/split_map.csv` (1,675 ranges), `tables/link_order.txt`, `docs/SPLIT_MAP.md`
-  (`split_text.py`, `split_gaps.py`, `split_gaps.py --eval`). `.text` 100% covered, no overlap; unknown 9.6%. Evidence tiers:
-  anchored 21.9%, class-run 38.8%, class-merged 27.9%, libs 1.9%. Class-based ranges scored on anchored files: 94% pure,
-  86% of file switches on a cut, 13% of files split (1.35 segments/file). They are class groupings, not file boundaries.
-  Exit test (every range labelled with a TU or library) NOT met in the strict sense.
-- **Data split stage A (2026-11-16):** `scripts/split_data.py` -> `tables/split_map_data.csv`: 416 per-file data cores = 61.2% of the
-  initialised `.data` (zones 36.3%); layout model checked against compiled objects (7 of 8 within 30%). BSS, `.rdata`, vtables, RTL data open.
-- **Harness M3 first version (2026-11-16):** `tools/ssdiff diff|status`, `tables/match_status.csv` (13,376 functions), `docs/HARNESS.md`.
-  Headline now: 188 of 2,774,280 reconstructable bytes matching (0.007%, baseline Tribes `stringTable.cpp`); no recon code yet.
-  Master table dtor names synced (`fix_dtor_names.py --sync-master`).
-- **Linker identified (2026-11-16):** it is **ILINK32** (`tools/ilink32`), not TLINK32; the retail section names, `.idata` flags
-  and TLS directory size match only ILINK32 (`TOOLCHAIN.md`). Timestamp is the only non-deterministic byte. `docs/DELINK.md` has
-  the measured facts (310 imports/11 DLLs, 8 exports, 73,822 relocs) and the staged plan; no delinker yet.
-- **Delink stage 1 passed (2026-11-16):** `scripts/omf.py` (OMF reader/writer, re-encodes bcc32's records byte for byte) and
-  `scripts/omf_smoketest.py` (hand-written objects, incl. a 128 KB segment in the 32-bit forms, link with ILINK32 and check the PE:
-  13 checks pass). Startup `_INIT_`/`_EXIT_` tables sit at the start of `.data` (`DELINK.md`).
-- **TASM32 5.2 installed (2026-11-16, from the owner's MSI):** `tools/tasm32`; 38 Tribes `.asm` files assemble; **26 segments (52,552 B) are
-  byte-identical to retail**, incl. whole modules `m_matf`, `rn_persp` (code+data), `p_rastdc`, `b_blit`, `ts_fast`. 22 code ranges
-  (34,665 B = 1.25% of `.text`) are now `exact` rows in `split_map.csv`; `match_status.csv` marks 50 more functions matching (54 total,
-  13,992 B by function; 34,665 B by whole module). First real byte matches of the project. `docs/TOOLCHAIN.md` "Assembler".
-- **Delink stage 2 PASSED (2026-11-16):** `scripts/delink.py` delinks one TU (code, data, BSS, startup entry) out of a linked exe; relinked with the other
-  object and the libs it equals the original except 77 bytes ILINK32 leaves uninitialised (mask = 130 bytes, 0.22%; control-verified).
-  `.venv/bin/python scripts/delink_test/run_stage2.py`. Findings (`DELINK.md`): type descriptors live in `.text` after the TU's code, `.reloc`
-  order = fixup order, export dir stores the output name, import-table junk bytes. ILINK32 needs a response file.
-- **Retail delink reconnaissance (2026-11-16):** `scripts/retail_recon.py`; `DELINK.md` "Stage 3 reconnaissance": startup table = INIT group + EXIT group
-  (game, RTL, game, RTL; checked on targets), game BSS 0x71d400-0x845f5c, 309 thunks named, 65 RTL call targets (50 nameable).
-- **Next step:** retail giant-object delink: synthetic `_INIT_`/`_EXIT_` segments, RTL data/BSS boundaries, names for the 15 unresolved RTL targets and for lib->game symbols
-  (`WinMain`), data-in-code ranges; relink with c0w32 + libs and compare (mask 0.2%). Also: compile coverage; rest of M3; finish data split; `rn_filln.asm`; 846 unpaired names.
-- **Older open problems** (analysis, not matching): `HANDOFF.md` §6.
+- **Milestones** (plan: `MATCHING_BUILD_PLAN.md` §7): M0 toolchain **met**. M1 split map **partly**: 100% of `.text` covered, only 23.8% evidence-backed file ranges (`SPLIT_MAP.md`).
+  M2 shim rebuild **core proven** (2026-11-17): the retail exe relinks from ONE delinked game object + the original BC5 libraries, same size, 0 bytes different outside
+  540 documented uninitialised bytes and the order of `.reloc` entries (`DELINK.md` stage 3). M3 harness **first version** (`tools/ssdiff`, `HARNESS.md`). M4+ not started; `recon/` is empty.
+- **Target:** retail 1.000 (`data/builds/Starsiege_1000_retail.exe`, sha256 `42569d34…`). **Toolchain:** BC5.02 `bcc32` with the Tribes makefile flags, **TASM32 5.2**, linker **ILINK32** (not TLINK32),
+  all under Wine in `~/.wine-bc5` (`docs/TOOLCHAIN.md`). **Verify the state:** `tools/check_state --full` (about 1 minute).
+- **Headline numbers:** 135 of 199 sampled Tribes functions compile to identical bytes (157 with call targets forgiven); 26 assembly segments (52,552 B) identical, 22 code ranges = 1.25% of `.text`
+  are exact file ranges; 54 functions / 13,992 B counted `matching` in `tables/match_status.csv` (no reconstruction code exists yet; these are original Tribes sources).
+- **Review handoff for a second model: `docs/HANDOFF_REVIEW.md` (claims, caveats, how to reproduce).** **Next step (stage 4):** split the giant game object into per-file objects so a file can be swapped for compiled code. The oracle is the `.reloc` order (it records the objects' processing order).
+  **Step 1 result (2026-11-17, `scripts/reloc_runs.py`, `tables/reloc_cuts.csv`):** the simple rule "objects are processed in address order, so a cut is allowed only if no later-processed entry on a page lies below an earlier one" is FALSE: only 706 of 1,712 split_map cuts pass, including 73 of 155 anchored ones. Within a page the `.reloc` order is neither ascending nor reverse (retail page 0x401000: runs start at 0xe10, 0xa91, 0x8b0, 0x2d5, ...). So the processing order is not the address order. Control experiment (`work/reloc_ctl/`, 5 objects of different sizes linked 1-2-3-4-5 and 3-1-5-2-4, sources `o1..o5.cpp`): `.reloc` is NOT object-sequential either. Per page it comes out as several ascending runs, objects split into 2+ blocks, RTL entries first and c0w32 in the middle; the order differs between the two link orders only in the user objects. Conclusion: `.reloc` order is a weak, unexplained oracle; do not build stage 4 on it until its rule is understood (open question: does ILINK32 emit fixups per 'segment chunk' rather than per object?). **Startup anchors (`scripts/startup_anchors.py`, `tables/startup_anchors.csv`, 289 rows):** the 159 INIT + 130 EXIT game records are address-increasing in code AND their first BSS reference is monotone (0 inversions in 91 INIT and 79 EXIT entries), so link order = address order for code, data and BSS. Each record gives a code point (the file's static init/dtor stub, in 96 / 82 split-map units) and the BSS/data address of the static it touches: these seed the per-file BSS partition. They do not by themselves give file boundaries (one file can hold several records). **Two-object trial (`delink_retail.py --cut N`, `startup_refs.py`):** the giant object split in two (code cut at INIT record N's stub, data/BSS cuts at the lowest address it touches, own `_INIT_`/`_EXIT_` per object, `anc_<addr>` anchor publics every 0x2000 for cross-object references) relinks with ILINK32: 0 messages, 0 unresolved, same size, same 73,434 relocations, 0 bytes different outside the mask and `.reloc` for cut 20 and cut 80 (cut 80 shows 1 byte at 0x6b376b, the leaked byte after the thunk block: add it to the mask if it recurs). So the per-file mechanics work for arbitrary aligned cuts; byte identity cannot validate a cut. `.reloc` byte agreement with retail (position-wise): giant 22.13%, cut 80 20.98%, cut 20 20.20%: arbitrary cuts do not improve it (weak signal). Next: per-file cuts at many boundaries at once (N objects from split-map tiers), then M4 swap. Alternatives for boundaries: startup-table (INIT/EXIT) order is per object in link order; first-reference order of BSS/data; anchored Tribes file ranges; per-file delink + relink checks.
+  Then M4: swap one exact assembly module (`m_matf.asm`) in and stay byte-identical. Full plan and traps: **`docs/HANDOFF_MATCHING.md`**; prompt for a new agent: `docs/NEXT_AGENT_PROMPT.md`.
+- **Pending owner questions:** run the relinked exe (needs a retail install, never run without the owner's go-ahead); whether to commit/push (nothing is pushed; `recon/` and `tribes/` must stay private).
+- **History:** `docs/PROGRESS_LOG.md`. **Older analysis problems** (names, formats, not matching): `HANDOFF.md` §6.

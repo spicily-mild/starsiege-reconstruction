@@ -28,11 +28,17 @@ except ImportError:
     sys.exit('delink.py needs capstone: run it with .venv/bin/python (tools/setup_linux.sh creates the venv)')
 
 class Seg:
-    def __init__(self, name, cls, attr, start, length, bss=False, nodis=()):
+    def __init__(self, name, cls, attr, start, length, bss=False, nodis=(), records=None, sweep=None):
+        # records: synthetic segment made of 6-byte startup-table records [(type, priority, function address)], no byte range in the exe
+        # sweep: [(start, end)] ranges to disassemble (function by function); default: the whole segment minus nodis
         # nodis: [(start, end)] data inside a code segment (Borland puts type descriptors `__tpdsc__` after the code): not disassembled
         self.name, self.cls, self.attr, self.start, self.length, self.bss, self.nodis = name, cls, attr, start, length, bss, list(nodis)
+        self.records = records; self.sweep = sweep
+        if records is not None: self.length = 6 * len(records)
     @property
     def end(self): return self.start + self.length
+    @property
+    def synthetic(self): return self.records is not None
     @property
     def is_code(self): return self.cls == 'CODE'
 
@@ -101,14 +107,21 @@ class PE:
         return m
     def section(self, name): return next(s for s in self.secs if s[0] == name)
 
-def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
+def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), misses=None):
     warnings = warnings if warnings is not None else []
+    misses = misses if misses is not None else []
     segs = segments
     def seg_of(a):
         for i, s in enumerate(segs):
-            if s.start <= a < s.end: return i
+            if not s.synthetic and s.start <= a < s.end: return i
         return None
-    data = {i: bytearray(pe.read(s.start, s.length)) for i, s in enumerate(segs) if not s.bss}
+    data = {}
+    for i, s0 in enumerate(segs):
+        if s0.bss: continue
+        if s0.synthetic: data[i] = bytearray(b''.join(bytes([t, p_, 0, 0, 0, 0]) for t, p_, f in s0.records))
+        else: data[i] = bytearray(pe.read(s0.start, s0.length))
+    # a synthetic segment has no address range: its fixups (the function pointer of each record) are given directly
+    synth_fix = {i: [(6 * k + 2, f) for k, (t, p_, f) in enumerate(s0.records)] for i, s0 in enumerate(segs) if s0.synthetic}
     syms_sorted = sorted(ext_syms)
     import bisect
     def ext_for(addr, what):
@@ -123,24 +136,30 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
     def ext(nm):
         if nm not in ext_idx: externs.append(nm); ext_idx[nm] = len(externs)
         return ext_idx[nm]
+    unnamed_rel = collections.Counter(); rel_taken = collections.defaultdict(set)
     fix = collections.defaultdict(list)       # seg index -> [(offset, m, tm, tdatum_or_name)]  (resolved to indices at emit time)
     covered = collections.defaultdict(set)    # seg index -> operand byte offsets covered by decoded instructions
     # 1. absolute relocations inside segments
+    jobs = []                                              # (segment index, offset, value) absolute pointers
     for i0, s0 in enumerate(segs):
-      if s0.bss: continue
-      for r in pe.relocs_in(s0.start, s0.end):
-        i = i0
-        off = r - segs[i].start; v = pe.u32(r); t = seg_of(v)
+        if s0.bss: continue
+        if s0.synthetic: jobs += [(i0, off, f) for off, f in synth_fix[i0]]; continue
+        for r in pe.relocs_in(s0.start, s0.end): jobs.append((i0, r - s0.start, pe.u32(r)))
+    for i, off, v in jobs:
+        t = seg_of(v)
         if t is not None:
             fix[i].append((off, 1, 0, t)); struct.pack_into('<I', data[i], off, v - segs[t].start)
         else:
-            nm, add = ext_for(v, 'abs reloc at %#x' % r)
+            try: nm, add = ext_for(v, 'abs reloc at %#x' % (segs[i].start + off))
+            except KeyError as e:
+                misses.append((segs[i].start + off if not segs[i].synthetic else -1, v, segs[i].name)); continue
             fix[i].append((off, 1, 2, nm)); struct.pack_into('<I', data[i], off, add)
+    abs_locs = {segs[i].start + off + k for i, off, v in jobs if not segs[i].synthetic for k in range(4)}
     # 2. rel32 calls/jumps leaving the TU, from a linear sweep of the code segments
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
     for i, s in enumerate(segs):
         if not s.is_code: continue
-        pieces = [(s.start, s.end)]
+        pieces = list(s.sweep) if s.sweep else [(s.start, s.end)]
         for a0, b0 in sorted(s.nodis):
             nxt = []
             for p0, p1 in pieces:
@@ -149,9 +168,17 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
                 if b0 < p1: nxt.append((b0, p1))
             pieces = nxt
         relset = {r - s.start for r in pe.relocs_in(s.start, s.end) if not any(a0 <= r < b0 for a0, b0 in s.nodis)}
+        def sweep_piece(p0, p1):
+            """Linear sweep that resynchronises: capstone's disasm stops at the first undecodable byte, so skip one byte and go on."""
+            code = bytes(pe.read(p0, p1 - p0)); o = 0
+            while o < len(code):
+                n = 0
+                for ins in md.disasm(code[o:], p0 + o):
+                    n += ins.size; yield ins
+                o += n
+                if o < len(code): o += 1                          # skip the undecodable byte and resynchronise
         for p0, p1 in pieces:
-            code = bytes(pe.read(p0, p1 - p0))
-            for ins in md.disasm(code, p0):
+            for ins in sweep_piece(p0, p1):
                 op = ins.bytes[0]
                 off = ins.address - s.start
                 rel_at = None
@@ -163,11 +190,16 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
                 if rel_at is None: continue
                 disp = struct.unpack_from('<i', ins.bytes, rel_at)[0]; target = (ins.address + ins.size + disp) & 0xffffffff
                 if seg_of(target) is not None: continue      # stays inside the TU: relative bytes are preserved by contiguity
-                nm, add = ext_for(target, 'rel32 at %#x' % ins.address)
-                fix[i].append((off + rel_at, 0, 2, nm)); struct.pack_into('<I', data[i], off + rel_at, add)
+                if target not in ext_syms:                       # not a known symbol: data decoded as code, or an unnamed target
+                    unnamed_rel[target] += 1; continue
+                if any(off + rel_at + k in rel_taken[i] or (s.start + off + rel_at + k) in abs_locs for k in range(4)): continue
+                rel_taken[i].update(range(off + rel_at, off + rel_at + 4))
+                fix[i].append((off + rel_at, 0, 2, ext_syms[target])); struct.pack_into('<I', data[i], off + rel_at, 0)
         stray = [o for o in relset if o not in covered[i]]
         if stray: warnings.append('%s: %d .reloc entries not on a decoded operand (data in code or sweep drift), first at %#x'
                                   % (s.name, len(stray), s.start + min(stray)))
+    if unnamed_rel: warnings.append('rel32 targets outside the TU with no symbol (data decoded as code, or unnamed): %d distinct, %d sites' % (len(unnamed_rel), sum(unnamed_rel.values())))
+    delink_tu.unnamed_rel = unnamed_rel
     # 3. object records
     big = any(s.length >= 0x10000 for s in segs)
     # LNAMES in bcc32's order: first segment name and class, then '' (the overlay name), then each further segment's name and class,
@@ -196,6 +228,7 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
         if i is None: raise ValueError('public %s at %#x is outside the TU' % (nm, a))
         pubs.setdefault(i, []).append((nm, a - segs[i].start, 0))
     for i in sorted(pubs): o += omf.pubdef(0, i + 1, pubs[i], big=big)
+    for nm in exports: o += omf.encode(0x88, bytes([0x40, 0xA0, 0x02, 0x00, len(nm)]) + nm.encode('latin1') + b'\0')
     for i, s in enumerate(segs):
         if s.bss: continue
         fl = list(fix.get(i, []))                           # insertion order = .reloc table order (absolute), then rel32

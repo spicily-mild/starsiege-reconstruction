@@ -1,0 +1,290 @@
+kind,idx,func,unit,unit_conf,size,name,data_refs,calls
+INIT,0,0x4023ec,class:NetStats,class-run,112,,0x6b47e4 0x6b47e8 0x6b47ec 0x6b47f0,0x40191c
+INIT,1,0x407540,class:SimCameraOrbitKilledByEvent,class-run,140,,0x6b4efc 0x6b513c 0x6b4f8c 0x6b4f90,0x564cb8 0x564aec 0x6a918f
+INIT,2,0x40b9f8,class:SimCameraEasyEvent,class-run,72,,0x6b52d8 0x6b547c 0x6b5368 0x6b536c,0x564cb8 0x564aec 0x6a918f
+INIT,3,0x40d034,class:InputConfig::Plugin,class-run,32,,0x71d3c0 0x71d3d0,0x40d3b0 0x40d494
+INIT,4,0x40da64,class:InputConfig::Plugin,class-run,16,,0x71d3e0,0x402558
+INIT,5,0x40dcd0,class:InputConfig::Plugin,class-run,16,,0x71d3f0,0x402558
+INIT,6,0x40e184,class:InputConfig::Plugin,class-run,16,,0x71d400,0x402558
+INIT,7,0x40e4ac,class:InputConfig::Plugin,class-run,32,,0x71d410 0x71d420,0x402558 0x645878
+INIT,8,0x40e970,class:SimDamageEvent,class-run,32,,0x71d81c 0x71d82c,0x402558 0x645878
+INIT,9,0x40ee80,class:ToggledSystem,class-run,32,,0x71dc28 0x71dc38,0x402558 0x645878
+INIT,10,0x40f12c,class:ToggledSystem,class-run,16,,0x71e034,0x402558
+INIT,11,0x40fa90,class:Database+DatabasePlugin,class-merged,16,,0x71e044,0x402558
+INIT,12,0x40fd10,class:Database+DatabasePlugin,class-merged,16,,0x71e054,0x402558
+INIT,13,0x4193b0,class:DatPlugin,class-run,16,,0x71e064,0x402558
+INIT,14,0x422974,class:PreLoadEvent,class-run,1384,,0x6b7720 0x6b8b14 0x6b77b0 0x6b77b4,0x564cb8 0x564aec 0x6a918f
+INIT,15,0x42d8c0,class:Redbook,class-run,32,,0x71e078 0x71e474,0x645878 0x402558
+INIT,16,0x4309c0,class:Tank,class-run,16,,0x71e484,0x402558
+INIT,17,0x432ae0,class:Tank,class-run,0,,0x71e494,0x42331c
+INIT,18,0x436e3c,class:Tank,class-run,72,,0x6b9324 0x6b9410 0x6b93b4 0x6b93b8,0x564cb8 0x564aec 0x6a918f
+INIT,19,0x43901c,class:Flyer,class-run,16,,0x71e4a4,0x402558
+INIT,20,0x43b080,class:Flyer,class-run,0,,0x71e4b4,0x42331c
+INIT,21,0x44289c,class:Flyer,class-run,72,,0x6b966c 0x6b97a4 0x6b96fc 0x6b9700,0x564cb8 0x564aec 0x6a918f
+INIT,22,0x447070,class:Turret,class-run,88,,0x6b97b0 0x6b9a28 0x6b9840 0x6b9844,0x564cb8 0x564aec 0x6a918f
+INIT,23,0x4486cc,class:StaticShape::SSRenderImage,class-run,12,,0x71e4ec,0x447e3c
+INIT,24,0x44f0ec,class:Projectile,class-run,84,,0x71e58c 0x6b9cd4 0x6b9dac 0x6b9d64,0x402558 0x564cb8 0x564aec
+INIT,25,0x44f9a4,class:SmokePuff,class-run,16,,0x71e644,0x645878
+INIT,26,0x44fbd8,class:ShapeGroupRep,class-run,72,,0x6b9fd0 0x6ba094 0x6ba060 0x6ba064,0x564cb8 0x564aec 0x6a918f
+INIT,27,0x457518,class:StaticShape,class-run,88,,0x6ba164 0x6ba4a8 0x6ba1f4 0x6ba1f8,0x564cb8 0x564aec 0x6a918f
+INIT,28,0x458194,class:StaticInterior,class-run,72,,0x6ba62c 0x6ba764 0x6ba6bc 0x6ba6c0,0x564cb8 0x564aec 0x6a918f
+INIT,29,0x458be4,class:OneShotScoper,class-run,84,,0x71ee3c 0x6ba870 0x6ba924 0x6ba900,0x447244 0x564cb8 0x564aec
+INIT,30,0x45aebc,class:CameraLockFocusEvent,class-run,140,,0x6baad0 0x6bb128 0x6bab60 0x6bab64,0x564cb8 0x564aec 0x6a918f
+INIT,31,0x45c54c,class:DustManager::Persistent+Persistent::TaggedClass<DustManager>::Persistent,class-merged,72,,0x6c3974 0x6c3ad4 0x6c3a04 0x6c3a08,0x564cb8 0x564aec 0x6a918f
+INIT,32,0x460630,class:ESCSDelegate+ESCSDelegate::Net,class-merged,84,,0x71ee50 0x6c4318 0x71eee0 0x71eee4,0x564cb8 0x564aec 0x6a918f
+INIT,33,0x4610b8,class:Net::CSDelegate,class-run,204,,0x6c4a4c 0x6c4708 0x6c470c 0x6c45c4,0x6a8ccc 0x423400
+INIT,34,0x4614f0,class:Net::CSDelegate,class-run,72,,0x6c4c48 0x6c4d0c 0x6c4cd8 0x6c4cdc,0x564cb8 0x564aec 0x6a918f
+INIT,35,0x46492c,class:SSTimerSet::FullSet+Damage+ESDamage,class-merged,44,,0x71ef08 0x71f304,0x645878 0x6b01ec
+INIT,36,0x466ec8,class:ShieldState,class-run,44,,0x71f434 0x71f444 0x71f454,0x402558 0x402558 0x402558
+INIT,37,0x47a13c,class:Vehicle+VehicleCollisionImage,class-merged,76,,0x71f464 0x71f860 0x71f870 0x6c5b18,0x645878 0x402558 0x645878
+INIT,38,0x481d10,class:Vehicle,class-run,72,,0x6c66d0 0x6c6794 0x6c6760 0x6c6764,0x564cb8 0x564aec 0x6a918f
+INIT,39,0x4831f0,class:VehicleRenderImage,class-run,16,,0x71fc9c,0x645878
+INIT,40,0x483724,class:ESRegenEvent,class-run,140,,0x6c67d4 0x6c6948 0x6c6864 0x6c6868,0x564cb8 0x564aec 0x6a918f
+INIT,41,0x4881d4,class:ESDropPointGroup,class-run,72,,0x6c6a28 0x6c6aec 0x6c6ab8 0x6c6abc,0x564cb8 0x564aec 0x6a918f
+INIT,42,0x4896a0,class:ESNavMarkerEvent,class-run,144,,0x6c6b80 0x6c6d14 0x6c6c10 0x6c6c14,0x564cb8 0x564aec 0x6a918f
+INIT,43,0x48b23c,class:ESNavMarker+Footprints+Footprints::Image,class-merged,76,,0x6c6e58 0x6c6e5c 0x6c6e60 0x6c6e64,
+INIT,44,0x48e884,class:SimCameraWaypoint+SimCameraPathRep+SimCameraPathGroup,class-merged,216,,0x6c7034 0x6c7280 0x6c70c4 0x6c70c8,0x564cb8 0x564aec 0x6a918f
+INIT,45,0x494040,class:ESBeam+ESBeamRenderImage,class-merged,0,,0x6c7568 0x6c756c 0x6c7570 0x6c7574,
+INIT,46,0x49a6b8,class:WeaponArrayMountEvent,class-run,104,,0x7204c4 0x7208c0 0x6c7860 0x6c7924,0x645878 0x402558 0x564cb8
+INIT,47,0x49c3ec,class:Herc,class-run,16,,0x7208d0,0x402558
+INIT,48,0x4a2d4c,class:Herc,class-run,0,,0x7208e0,0x42331c
+INIT,49,0x4a4c4c,class:Herc,class-run,72,,0x6c7c78 0x6c7d64 0x6c7d08 0x6c7d0c,0x564cb8 0x564aec 0x6a918f
+INIT,50,0x4ad7ec,class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle,class-merged,16,,0x7208f0,0x402a98
+INIT,51,0x4ae904,class:DropPodParamEvent,class-run,172,,0x6c9400 0x6c9404 0x6c9408 0x6c9418,0x564cb8 0x564aec 0x6a918f
+INIT,52,0x4bd71c,class:ESPalette,class-run,72,,0x6ccb88 0x6ccc44 0x6ccc18 0x6ccc1c,0x564cb8 0x564aec 0x6a918f
+INIT,53,0x4c5d4c,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp+SimGui::HudDlgObjectives,class-merged,8284,,0x6ced48 0x6d499c 0x6cedd8 0x6ceddc,0x564cb8 0x564aec 0x6a918f
+INIT,54,0x4ed8c4,class:SimGui::GuiShapeView,class-run,12,,0x720d08,0x60e1d4
+INIT,55,0x4f26b4,class:SimGui::GuiVehCustController,class-run,12,,0x720d64,0x5548cc
+INIT,56,0x502c54,class:SimGui::GuiHeadAnimate,class-run,16,,0x722294,0x645878
+INIT,57,0x50367c,class:SimGui::GuiVehIcon,class-run,0,,0x722690,0x645878
+INIT,58,0x508f60,class:Hud::HudLayout,class-run,72,,0x6dc5c8 0x6dc680 0x6dc658 0x6dc65c,0x564cb8 0x564aec 0x6a918f
+INIT,59,0x5190ec,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,class-merged,296,,0x722cdc,0x6b01ec
+INIT,60,0x51ad48,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,class-merged,84,,0x72a83c,0x6b01ec
+INIT,61,0x5232dc,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,class-merged,12,,0x72b408,0x60e1d4
+INIT,62,0x526b28,class:HudTimerEvent,class-run,0,,0x72b464 0x6df10c 0x6df1fc 0x6df19c,0x6b01ec 0x564cb8
+INIT,63,0x5280a4,class:SimGui::HudMtrCommand,class-run,32,,0x72b788 0x72b798,0x402fc0 0x402fc0
+INIT,64,0x52cc08,class:SimGui::Delegate,class-run,16,,0x72b7a8,0x52cc58
+INIT,65,0x52ced8,class:SimGui::HostDelegate::Persistent+SimGui::JoinDelegate::Persistent+SimGui::SplashDelegate::Persistent+SimGui::OptionsDelegate::Persistent+SimGui::MainMenuDelegate::Persistent+SimGui::PlayDelegate::Persistent+SimGui::DedicatedDelegate::Persistent+SimGui::WaitRoomDelegate::Persistent+SimGui::RecPlayerDelegate::Persistent+SimGui::SPMainDelegate::Persistent+SimGui::IntroDelegate::Persistent+SimGui::LoadingDelegate::Persistent+SimGui::VehLabDelegate::Persistent+SimGui::VehDepotDelegate::Persistent+SimGui::OmniwebDelegate::Persistent+SimGui::ProfileDelegate::Persistent+SimGui::SaveLoadDelegate::Persistent+SimGui::RecruitDelegate::Persistent+SimGui::DebriefDelegate::Persistent+SimGui::SmkCinDelegate::Persistent+SimGui::MapViewDelegate::Persistent+SimGui::InputConfigDelegate::Persistent+SimGui::TrainingDelegate::Persistent+SimGui::IRCDelegate::Persistent+SimGui::ScrambleDelegate::Persistent+SimGui::TheTeamDelegate::Persistent+SimGui::TutorialDelegate::Persistent,class-merged,1864,,0x6e04a4 0x6e18e8 0x6e0534 0x6e0538,0x564cb8 0x564aec 0x6a918f
+INIT,66,0x54c618,?gap,none,108,,0x72b7c4 0x6e6f3c 0x6e7018 0x6e6fcc,0x6b01ec 0x564cb8 0x564aec
+INIT,67,0x54d234,class:SimGui::RecordingController,class-run,32,,0x74b830 0x74b840,0x402558 0x402558
+INIT,68,0x54df94,class:SimGui::RecordingController,class-run,32,,0x74b850 0x74bc4c,0x645878 0x402558
+INIT,69,0x54efb4,class:SimSoundCockpit,class-run,72,,0x6e73b8 0x6e747c 0x6e7448 0x6e744c,0x564cb8 0x564aec 0x6a918f
+INIT,70,0x551e8c,?gap,none,12,,0x74c064,0x551a44
+INIT,71,0x5526c0,?gap,none,16,,0x74c0fc,0x552710
+INIT,72,0x5531fc,?gap,none,88,,0x74c10c 0x74c11c 0x74c12c 0x74c13c,0x5533c4 0x5534a8 0x5534a8
+INIT,73,0x5572ec,class:SaveGame::Pilot+SaveGame::Inventory+SaveGame::Campaign+SaveGame,class-merged,24,,0x74c16c 0x74d860,0x555574 0x555574
+INIT,74,0x559774,class:ChatScheduler,class-run,352,,0x6e89ac 0x6e8d3c 0x6e8a3c 0x6e8a40,0x564cb8 0x564aec 0x6a918f
+INIT,75,0x55a0ec,class:SSIRCClient,class-run,72,,0x6e8e88 0x6e8f68 0x6e8f18 0x6e8f1c,0x564cb8 0x564aec 0x6a918f
+INIT,76,0x55b03c,class:ShellMusic,class-run,72,,0x6e9014 0x6e90f0 0x6e90a4 0x6e90a8,0x564cb8 0x564aec 0x6a918f
+INIT,77,0x55b52c,?gap,none,12,,0x74ef64,0x55b1fc
+INIT,78,0x55c4e4,?gap,none,36,,0x74f484 0x74f488 0x74f498,0x55c554 0x55c658
+INIT,79,0x55db94,?gap,none,12,,0x74f4c4,0x55d90c
+INIT,80,0x5617f4,?gap,none,148,,0x70e81c 0x6e9ea0 0x6e9efc 0x6e9eac,0x560698 0x560698
+INIT,81,0x565594,?gap,none,16,,0x7568dc,0x55176c
+INIT,82,0x569b30,?gap,none,32,,0x6ea4bc 0x6ea4c0 0x6ea4c4 0x6ea4c8,
+INIT,83,0x569da0,?gap,none,12,,0x757818,0x569b54
+INIT,84,0x56a690,class:GWMain,class-run,16,,0x757934,0x423400
+INIT,85,0x571c84,class:SimTerrain::RenderImage,class-run,88,,0x757a98 0x6eaa38 0x6eae38 0x6eaac8,0x40274c 0x564cb8 0x564aec
+INIT,86,0x574400,class:SimSky,class-run,60,,0x757aa8 0x757ac8,0x6b01ec 0x6b01ec
+INIT,87,0x580da4,?gap,none,140,,0x6ec148 0x6ec374 0x6ec1d8 0x6ec1dc,0x564cb8 0x564aec 0x6a918f
+INIT,88,0x583ef4,class:SimMessageEvent,class-run,72,,0x6ec774 0x6ec828 0x6ec804 0x6ec808,0x564cb8 0x564aec 0x6a918f
+INIT,89,0x589ed8,?gap,none,72,,0x6ecdd4 0x6eceac 0x6ece64 0x6ece68,0x564cb8 0x564aec 0x6a918f
+INIT,90,0x58b438,class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler,class-merged,208,,0x6ed14d 0x6ecfb4 0x6e9f28 0x6ecfb8,0x560698 0x564cb8 0x564aec
+INIT,91,0x58f0e8,class:SimGame,class-run,72,,0x6ed610 0x6ee240 0x6ed6a0 0x6ed6a4,0x564cb8 0x564aec 0x6a918f
+INIT,92,0x58feac,?gap,none,72,,0x6ee310 0x6eec64 0x6ee3a0 0x6ee3a4,0x564cb8 0x564aec 0x6a918f
+INIT,93,0x591a58,?gap,none,140,,0x6eee00 0x6eef04 0x6eee90 0x6eee94,0x564cb8 0x564aec 0x6a918f
+INIT,94,0x5979bc,?gap,none,12,,0x757cb0,0x5656f4
+INIT,95,0x5a7b44,class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,class-merged,72,,0x6f4d9c 0x6f4e50 0x6f4e2c 0x6f4e30,0x564cb8 0x564aec 0x6a918f
+INIT,96,0x5afcac,class:Sfx::Manager+Sfx::SoundEvent,class-merged,108,,0x6f5308 0x6f54b0 0x6f5398 0x6f539c,0x564cb8 0x564aec 0x6a918f
+INIT,97,0x5b1df8,class:SimSoundSequenceEvent+SimSoundSequence,class-merged,72,,0x6f5670 0x6f5724 0x6f5700 0x6f5704,0x564cb8 0x564aec 0x6a918f
+INIT,98,0x5b2020,class:SimPath::Persistent+SimLight::Persistent+Persistent::TaggedClass<SimLight>::Persistent,class-merged,144,,0x6f57d0 0x6f5944 0x6f5860 0x6f5864,0x564cb8 0x564aec 0x6a918f
+INIT,99,0x5bcb48,?gap,none,16,,0x6f655c 0x6f6560,
+INIT,100,0x5c27f8,class:SimGui::EditControl,class-run,1864,,0x6f76a4 0x6f89b0 0x6f7734 0x6f7738,0x564cb8 0x564aec 0x6a918f
+INIT,101,0x5c7b70,class:SimGui::TSControl,class-run,12,,0x758168,0x60e1d4
+INIT,102,0x5ceae8,?gap,none,12,,0x7581c4,0x5ce40c
+INIT,103,0x5d4a70,?gap,none,136,,0x758b80 0x758b90 0x758fc8 0x758fd0,0x5d4ca8 0x5d601c 0x55d7c0
+INIT,104,0x5dc308,?gap,none,140,,0x6fd6fa 0x6fd638 0x6e9f28 0x6fd63c,0x560698 0x564cb8 0x564aec
+INIT,105,0x5e1ae0,?gap,none,140,,0x6fd800 0x6fd910 0x6fd890 0x6fd894,0x564cb8 0x564aec 0x6a918f
+INIT,106,0x5e8c38,?gap,none,172,,0x6fde8c 0x6fde90 0x6fde94 0x6fde98,
+INIT,107,0x5f5a14,class:ITRGeometry::Persistent+ITRGeometry,class-merged,0,,0x75c364 0x6fffc8 0x75c3f4 0x75c3f8,0x564cb8 0x564aec 0x6a918f
+INIT,108,0x5fa274,darkstar/Interior/code/zedSParse.cpp,anchored,312,main,0x700053 0x6ffff8 0x6e9f28 0x6ffffc,0x560698 0x560698 0x560698
+INIT,109,0x5fc3a0,class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting,class-merged,140,,0x75caf0 0x700120 0x75cb80 0x75cb84,0x564cb8 0x564aec 0x6a918f
+INIT,110,0x5fe3dc,class:Persistent::TaggedClass<ITRLighting>,class-run,44,,0x75cc20 0x75cc30 0x75cc40,0x5e3d40 0x5e3d40 0x5e3d40
+INIT,111,0x6004f8,class:Persistent::TaggedClass<ITRLighting>,class-run,24,,0x75d950 0x700194,0x601658
+INIT,112,0x60127c,class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent,class-merged,72,,0x7001a0 0x700260 0x700230 0x700234,0x564cb8 0x564aec 0x6a918f
+INIT,113,0x6092f4,?gap,none,112,,0x75da24 0x75da34 0x75da44 0x75da54,0x48b2b8 0x48b2b8 0x45b01c
+INIT,114,0x60b940,?gap,none,160,,0x70058e 0x700558 0x6e9f28 0x70055c,0x560698 0x60b7c8 0x564cb8
+INIT,115,0x6147fc,?gap,none,252,,0x75dc38 0x75dc48 0x75dc58 0x75dc68,0x487a10 0x48b2b8 0x42331c
+INIT,116,0x61898c,class:Shape,class-run,152,,0x7007ce 0x7007ac 0x6e9f28 0x7007b0,0x560698 0x423400 0x564cb8
+INIT,117,0x6205f4,class:TS::ShapeInstance,class-run,28,,0x75def8 0x700940,0x60922c 0x620974
+INIT,118,0x622af8,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,class-merged,16,,0x75df58,0x645878
+INIT,119,0x6238f8,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,class-merged,44,,0x75e354 0x75e714,0x6237b4 0x6b01ec
+INIT,120,0x6239e0,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,class-merged,7684,,0x700ac0 0x700ac4 0x700ac8 0x700acc,
+INIT,121,0x625b88,class:GFXDeviceManager+GFXDevice,class-merged,40,,0x75e8ac,0x6b01ec
+INIT,122,0x6263c4,class:GFXGlideDevice+GFXDevice,class-merged,16,,0x75ea8c,0x626414
+INIT,123,0x6296c8,class:Surface+Glide::Surface,class-merged,64,,0x7d6ab4 0x8236ac,0x6b01ec 0x6b01ec
+INIT,124,0x633140,?gap,none,24,,0x82daf4 0x82daf8 0x82dafc,
+INIT,125,0x635d24,?gap,none,16,,0x83e0b8,0x626414
+INIT,126,0x637404,?gap,none,12,,0x83e0cc,0x6364ec
+INIT,127,0x6429f0,class:GFXDeviceManager,class-run,44,,0x83e3b0,0x6b01ec
+INIT,128,0x643cd0,?gap,none,32,,0x83ecac 0x83f17c 0x83f17d 0x83f17e,0x642a24
+INIT,129,0x6454e4,?gap,none,44,,0x70e3d8 0x70e3b8 0x70e410,0x644f04 0x645320
+INIT,130,0x646174,?gap,none,16,,0x83f630,0x626414
+INIT,131,0x64722c,?gap,none,8,,0x83fa80,
+INIT,132,0x649488,class:GFXObsoleteFont,class-run,140,,0x70e5fc 0x70e774 0x70e68c 0x70e690,0x564cb8 0x564aec 0x6a918f
+INIT,133,0x64aa4c,class:ResourceTypeGFXPalette+ResourceTypeGFXFont,class-merged,604,,0x70e8c4 0x70e820 0x6e9f28 0x70e824,0x560698 0x560698 0x560698
+INIT,134,0x656eec,?gap,none,48,,0x70f154 0x70f158 0x70f15c 0x70f160,
+INIT,135,0x65af14,?gap,none,44,,0x70f80c 0x70f810 0x70f814 0x70f818,
+INIT,136,0x65d3ec,?gap,none,44,,0x711dc4 0x711dc8 0x711dcc 0x711dd0,
+INIT,137,0x660fd0,?gap,none,92,,0x83faec 0x83fb6c 0x83fbec,0x6b01ec 0x6b01ec 0x6b01ec
+INIT,138,0x6681f4,?gap,none,72,,0x83fc10 0x71348c 0x83fca0 0x83fca4,0x564cb8 0x564aec 0x6a918f
+INIT,139,0x668438,?gap,none,72,,0x713530 0x7135e4 0x7135c0 0x7135c4,0x564cb8 0x564aec 0x6a918f
+INIT,140,0x669100,?gap,none,24,,0x7137c4 0x713790,0x66be68
+INIT,141,0x669cec,class:UDPVC+DNet::UDPVC,class-merged,16,,0x83feac,0x645878
+INIT,142,0x66dac4,?gap,none,84,,0x8402ac 0x714258 0x84033c 0x840340,0x564cb8 0x564aec 0x6a918f
+INIT,143,0x66eff8,?gap,none,12,,0x840354,0x66deec
+INIT,144,0x670f50,class:Net::GhostManager,class-run,72,,0x7144e4 0x7149f8 0x714574 0x714578,0x564cb8 0x564aec 0x6a918f
+INIT,145,0x671c14,class:SimDamageEvent,class-run,72,,0x84437c 0x714bec 0x84440c 0x844410,0x564cb8 0x564aec 0x6a918f
+INIT,146,0x68012c,class:SimTrigger::Persistent+SimMarker::Persistent+SimSoundSource::Persistent+SimDropPoint::Persistent+SimMagnet::Persistent+SimInteriorShape::Persistent+SimShapeGroupRep::Persistent+SimShapeGroup::Persistent+Persistent::TaggedClass<SimShapeGroup>::Persistent,class-merged,564,,0x715708 0x715cfc 0x715798 0x71579c,0x564cb8 0x564aec 0x6a918f
+INIT,147,0x682794,class:SimExplosion+SimExplosion::Persistent+Persistent::TaggedClass<SimExplosion>::Persistent,class-merged,0,,0x844414 0x715eb0 0x715f6c 0x715f40,0x645878 0x564cb8 0x564aec
+INIT,148,0x684d1c,class:SimExplosionCloud,class-run,72,,0x71610c 0x7161c0 0x71619c 0x7161a0,0x564cb8 0x564aec 0x6a918f
+INIT,149,0x68a908,class:SimDebrisCloud,class-run,4344,,0x7161cc 0x844810 0x7161e0 0x716208,0x6850a0 0x645878 0x645938
+INIT,150,0x68d660,class:SimSmoke,class-run,16,,0x844c0c,0x645878
+INIT,151,0x68ee48,class:SimFireTable::Persistent+Persistent::TaggedClass<SimFireTable>::Persistent,class-merged,156,,0x845008 0x716b14 0x716c44 0x716ba4,0x645878 0x564cb8 0x564aec
+INIT,152,0x694798,darkstar/SimObjects/Code/simPlanet.cpp,anchored,0,,0x84549c 0x716e54 0x716e58 0x716e5c,0x6b01ec
+INIT,153,0x6968b8,class:SimInterior+SimInterior::RenderImage+Persistent::TaggedClass<SimInterior>::Persistent+Persistent::TaggedClass<SimInterior>,class-merged,72,,0x716fc8 0x717140 0x717058 0x71705c,0x564cb8 0x564aec 0x6a918f
+INIT,154,0x698944,?gap,none,68,,0x7176b9 0x71769c 0x6e9f28 0x7176a0,0x560698
+INIT,155,0x6a07ac,?gap,none,16,,0x8459d4,0x402558
+INIT,156,0x6a0878,class:SimExplosionTable::Persistent+SimSky::Persistent+SimPlanet::Persistent+SimStarField::Persistent+SimMovingInterior::Persistent+SimInteriorGrouping::Persistent+SimDebrisTable::Persistent,class-merged,492,,0x845e00 0x719df8 0x845e90 0x845e94,0x564cb8 0x564aec 0x6a918f
+INIT,157,0x6a2370,class:ChanceNode+ChanceNode::Persistent+BayesNet::Persistent+BayesNet+BayesNetInstance,class-merged,208,,0x719ecc 0x71a070 0x719f5c 0x719f60,0x564cb8 0x564aec 0x6a918f
+INIT,158,0x6a436c,?gap,none,28,,0x845f30 0x845f34,0x5656f4 0x402558
+EXIT,0,0x40245c,class:NetStats,class-run,16,,0x71d3ac,0x40193c
+EXIT,1,0x4075cc,class:SimCameraOrbitKilledByEvent,class-run,28,,0x6b4f94 0x6b4efc,0x564cd0 0x564cd0
+EXIT,2,0x40ba40,class:SimCameraEasyEvent,class-run,16,,0x6b52d8,0x564cd0
+EXIT,3,0x40d054,class:InputConfig::Plugin,class-run,32,,0x71d3d0 0x71d3c0,0x40d464 0x40d380
+EXIT,4,0x40da74,class:InputConfig::Plugin,class-run,40,,0x71d3e0,0x402528
+EXIT,5,0x40dce0,class:InputConfig::Plugin,class-run,16,,0x71d3f0,0x402528
+EXIT,6,0x40e194,class:InputConfig::Plugin,class-run,40,,0x71d400,0x402528
+EXIT,7,0x40e4cc,class:InputConfig::Plugin,class-run,16,,0x71d410,0x402528
+EXIT,8,0x40e990,class:SimDamageEvent,class-run,16,,0x71d81c,0x402528
+EXIT,9,0x40eea0,class:ToggledSystem,class-run,40,,0x71dc28,0x402528
+EXIT,10,0x40f13c,class:ToggledSystem,class-run,16,,0x71e034,0x402528
+EXIT,11,0x40faa0,class:Database+DatabasePlugin,class-merged,40,,0x71e044,0x402528
+EXIT,12,0x40fd20,class:Database+DatabasePlugin,class-merged,260,,0x71e054,0x402528
+EXIT,13,0x4193c0,class:DatPlugin,class-run,16,,0x71e064,0x402528
+EXIT,14,0x422edc,class:PreLoadEvent,class-run,296,,0x6b8268 0x6b81d0 0x6b8138 0x6b80a0,0x564cd0 0x564cd0 0x564cd0
+EXIT,15,0x42d8e0,class:Redbook,class-run,16,,0x71e474,0x402528
+EXIT,16,0x4309d0,class:Tank,class-run,16,,0x71e484,0x402528
+EXIT,17,0x432af0,class:Tank,class-run,16,,0x71e494,0x4232ec
+EXIT,18,0x436e84,class:Tank,class-run,16,,0x6b9324,0x564cd0
+EXIT,19,0x43902c,class:Flyer,class-run,60,,0x71e4a4,0x402528
+EXIT,20,0x43b090,class:Flyer,class-run,24,,0x71e4b4,0x4232ec
+EXIT,21,0x4428e4,class:Flyer,class-run,16,,0x6b966c,0x564cd0
+EXIT,22,0x4470c8,class:Turret,class-run,32,,0x71e4c4 0x6b97b0,0x402528 0x564cd0
+EXIT,23,0x4486d8,class:StaticShape::SSRenderImage,class-run,260,,0x71e4ec,0x447e4c
+EXIT,24,0x44f140,class:Projectile,class-run,72,,0x6b9cd4 0x6b9cd1 0x71e5f0 0x6b9cd0,0x564cd0 0x5843b4 0x5843b4
+EXIT,25,0x44fc20,class:ShapeGroupRep,class-run,16,,0x6b9fd0,0x564cd0
+EXIT,26,0x457570,class:StaticShape,class-run,32,,0x6ba164,0x564cd0
+EXIT,27,0x4581dc,class:StaticInterior,class-run,16,,0x6ba62c,0x564cd0
+EXIT,28,0x458c38,class:OneShotScoper,class-run,28,,0x6ba870 0x71ee3c,0x564cd0 0x447214
+EXIT,29,0x45af48,class:CameraLockFocusEvent,class-run,28,,0x6bab68 0x6baad0,0x564cd0 0x564cd0
+EXIT,30,0x45c594,class:DustManager::Persistent+Persistent::TaggedClass<DustManager>::Persistent,class-merged,24,,0x6c3974,0x564cd0
+EXIT,31,0x460684,class:ESCSDelegate+ESCSDelegate::Net,class-merged,28,,0x71eee8 0x71ee50,0x402b50 0x564cd0
+EXIT,32,0x461184,class:Net::CSDelegate,class-run,48,,0x6c4a60 0x71eef8,0x6a8ccc 0x4233d0
+EXIT,33,0x461538,class:Net::CSDelegate,class-run,16,,0x6c4c48,0x564cd0
+EXIT,34,0x464958,class:SSTimerSet::FullSet+Damage+ESDamage,class-merged,28,,0x71f304,0x6b00c4
+EXIT,35,0x466ef4,class:ShieldState,class-run,40,,0x71f454 0x71f444 0x71f434,0x402528 0x402528 0x402528
+EXIT,36,0x47a188,class:Vehicle+VehicleCollisionImage,class-merged,20,,0x71f860,0x402528
+EXIT,37,0x481d58,class:Vehicle,class-run,16,,0x6c66d0,0x564cd0
+EXIT,38,0x4837b0,class:ESRegenEvent,class-run,28,,0x6c686c 0x6c67d4,0x564cd0 0x564cd0
+EXIT,39,0x48821c,class:ESDropPointGroup,class-run,16,,0x6c6a28,0x564cd0
+EXIT,40,0x489730,class:ESNavMarkerEvent,class-run,28,,0x6c6c18 0x6c6b80,0x564cd0 0x564cd0
+EXIT,41,0x48e95c,class:SimCameraWaypoint+SimCameraPathRep+SimCameraPathGroup,class-merged,40,,0x6c7164 0x6c70cc 0x6c7034,0x564cd0 0x564cd0 0x564cd0
+EXIT,42,0x4940e0,class:ESBeam+ESBeamRenderImage,class-merged,16,,0x6c7588,0x564cd0
+EXIT,43,0x49a720,class:WeaponArrayMountEvent,class-run,28,,0x6c7860 0x7208c0,0x564cd0 0x402528
+EXIT,44,0x49c3fc,class:Herc,class-run,16,,0x7208d0,0x402528
+EXIT,45,0x4a2d5c,class:Herc,class-run,260,,0x7208e0,0x4232ec
+EXIT,46,0x4a4c94,class:Herc,class-run,16,,0x6c7c78,0x564cd0
+EXIT,47,0x4ad7fc,class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle,class-merged,16,,0x7208f0,0x402a68
+EXIT,48,0x4ae9b0,class:DropPodParamEvent,class-run,28,,0x6c94b0 0x6c9418,0x564cd0 0x564cd0
+EXIT,49,0x4bd764,class:ESPalette,class-run,16,,0x6ccb88,0x564cd0
+EXIT,50,0x4c7da8,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp+SimGui::HudDlgObjectives,class-merged,1444,,0x6d33f0 0x6d3358 0x6d32c0 0x6d3228,0x564cd0 0x564cd0 0x564cd0
+EXIT,51,0x4ed8d0,class:SimGui::GuiShapeView,class-run,16,,0x720d08,0x60e2e8
+EXIT,52,0x4f26c0,class:SimGui::GuiVehCustController,class-run,16,,0x720d64,0x5548f0
+EXIT,53,0x508fa8,class:Hud::HudLayout,class-run,20,,0x6dc5c8,0x564cd0
+EXIT,54,0x5232e8,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,class-merged,20,,0x72b408,0x60e2e8
+EXIT,55,0x526b90,class:HudTimerEvent,class-run,24,,0x6df10c,0x564cd0
+EXIT,56,0x5280c4,class:SimGui::HudMtrCommand,class-run,36,,0x72b798 0x72b788,0x402f90 0x402f90
+EXIT,57,0x52cc18,class:SimGui::Delegate,class-run,16,,0x72b7a8,0x52cc28
+EXIT,58,0x52d620,class:SimGui::HostDelegate::Persistent+SimGui::JoinDelegate::Persistent+SimGui::SplashDelegate::Persistent+SimGui::OptionsDelegate::Persistent+SimGui::MainMenuDelegate::Persistent+SimGui::PlayDelegate::Persistent+SimGui::DedicatedDelegate::Persistent+SimGui::WaitRoomDelegate::Persistent+SimGui::RecPlayerDelegate::Persistent+SimGui::SPMainDelegate::Persistent+SimGui::IntroDelegate::Persistent+SimGui::LoadingDelegate::Persistent+SimGui::VehLabDelegate::Persistent+SimGui::VehDepotDelegate::Persistent+SimGui::OmniwebDelegate::Persistent+SimGui::ProfileDelegate::Persistent+SimGui::SaveLoadDelegate::Persistent+SimGui::RecruitDelegate::Persistent+SimGui::DebriefDelegate::Persistent+SimGui::SmkCinDelegate::Persistent+SimGui::MapViewDelegate::Persistent+SimGui::InputConfigDelegate::Persistent+SimGui::TrainingDelegate::Persistent+SimGui::IRCDelegate::Persistent+SimGui::ScrambleDelegate::Persistent+SimGui::TheTeamDelegate::Persistent+SimGui::TutorialDelegate::Persistent,class-merged,328,,0x6e1414 0x6e137c 0x6e12e4 0x6e124c,0x564cd0 0x564cd0 0x564cd0
+EXIT,59,0x54c684,?gap,none,20,,0x6e6f3c,0x564cd0
+EXIT,60,0x54d254,class:SimGui::RecordingController,class-run,28,,0x74b840 0x74b830,0x402528 0x402528
+EXIT,61,0x54dfb4,class:SimGui::RecordingController,class-run,16,,0x74bc4c,0x402528
+EXIT,62,0x54effc,class:SimSoundCockpit,class-run,16,,0x6e73b8,0x564cd0
+EXIT,63,0x551e98,?gap,none,76,,0x74c064,0x551a70
+EXIT,64,0x5526d0,?gap,none,16,,0x74c0fc,0x5526e0
+EXIT,65,0x553254,?gap,none,92,,0x74c15c 0x74c14c 0x74c13c 0x74c12c,0x4233d0 0x5532b0 0x5532b0
+EXIT,66,0x557304,class:SaveGame::Pilot+SaveGame::Inventory+SaveGame::Campaign+SaveGame,class-merged,184,,0x74da18 0x74da08 0x74d9f8 0x74d9b0,0x5548f0 0x4233d0 0x5574a0
+EXIT,67,0x5598a0,class:ChatScheduler,class-run,0,,0x6e8b74 0x6e8adc 0x6e8a44 0x6e89ac,0x564cd0 0x564cd0 0x564cd0
+EXIT,68,0x55a134,class:SSIRCClient,class-run,16,,0x6e8e88,0x564cd0
+EXIT,69,0x55b084,class:ShellMusic,class-run,40,,0x6e9014 0x6e900c 0x74ef54,0x564cd0 0x4c5548
+EXIT,70,0x55b538,?gap,none,124,,0x74ef64,0x55b27c
+EXIT,71,0x55c508,?gap,none,28,,0x74f484,0x55b7b8
+EXIT,72,0x55d7b0,?gap,none,16,,0x74f4c0,0x55d778
+EXIT,73,0x55dba0,?gap,none,16,,0x74f4c4,0x55d948
+EXIT,74,0x5655a4,?gap,none,80,,0x7568dc,0x55173c
+EXIT,75,0x569dac,?gap,none,16,,0x757818,0x569b60
+EXIT,76,0x56a6a0,class:GWMain,class-run,16,,0x757934,0x4233d0
+EXIT,77,0x571cdc,class:SimTerrain::RenderImage,class-run,28,,0x6eaa38 0x757a98,0x564cd0 0x40271c
+EXIT,78,0x580e30,?gap,none,28,,0x6ec1e0 0x6ec148,0x564cd0 0x564cd0
+EXIT,79,0x583f3c,class:SimMessageEvent,class-run,16,,0x6ec774,0x564cd0
+EXIT,80,0x589f20,?gap,none,16,,0x6ecdd4,0x564cd0
+EXIT,81,0x58b508,class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler,class-merged,32,,0x6ed134 0x6ed064 0x6ecfc4,0x564cd0 0x564cd0
+EXIT,82,0x58f130,class:SimGame,class-run,16,,0x6ed610,0x564cd0
+EXIT,83,0x58fef4,?gap,none,16,,0x6ee310,0x564cd0
+EXIT,84,0x591ae4,?gap,none,28,,0x757c18 0x6eee00,0x564cd0 0x564cd0
+EXIT,85,0x5979c8,?gap,none,16,,0x757cb0,0x44854c
+EXIT,86,0x5a7b8c,class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,class-merged,16,,0x6f4d9c,0x564cd0
+EXIT,87,0x5afd08,class:Sfx::Manager+Sfx::SoundEvent,class-merged,0,,0x6f5308,0x564cd0
+EXIT,88,0x5b1e40,class:SimSoundSequenceEvent+SimSoundSequence,class-merged,60,,0x6f5670,0x564cd0
+EXIT,89,0x5b20b0,class:SimPath::Persistent+SimLight::Persistent+Persistent::TaggedClass<SimLight>::Persistent,class-merged,28,,0x6f5868 0x6f57d0,0x564cd0 0x564cd0
+EXIT,90,0x5c2f40,class:SimGui::EditControl,class-run,328,,0x7580cc 0x6f84e4 0x6f844c 0x6f83b4,0x564cd0 0x564cd0 0x564cd0
+EXIT,91,0x5c7b7c,class:SimGui::TSControl,class-run,16,,0x758168,0x60e2e8
+EXIT,92,0x5ceaf4,?gap,none,16,,0x7581c4,0x5ce46c
+EXIT,93,0x5d4af8,?gap,none,76,,0x6fb550 0x758fd0 0x758fc8 0x758b90,0x55eab8 0x4233d0 0x55d7fc
+EXIT,94,0x5dc394,?gap,none,16,,0x6fd648,0x564cd0
+EXIT,95,0x5e1b6c,?gap,none,16,,0x6fd800,0x564cd0
+EXIT,96,0x5f5a5c,class:ITRGeometry::Persistent+ITRGeometry,class-merged,16,,0x75c364,0x564cd0
+EXIT,97,0x5fa3ac,?gap,none,52,,0x75c958 0x75c948 0x700028 0x75c7f8,0x447130 0x447130 0x402c6c
+EXIT,98,0x5fc42c,class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting,class-merged,44,,0x75cb88 0x75caf0,0x564cd0 0x564cd0
+EXIT,99,0x5fe408,class:Persistent::TaggedClass<ITRLighting>,class-run,40,,0x75cc40 0x75cc30 0x75cc20,0x5e3d10 0x5e3d10 0x5e3d10
+EXIT,100,0x600510,class:Persistent::TaggedClass<ITRLighting>,class-run,72,,0x75d9a4 0x75d994 0x75d984 0x75d954,0x602454 0x602248 0x60234c
+EXIT,101,0x6012c4,class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent,class-merged,16,,0x7001a0,0x564cd0
+EXIT,102,0x609364,?gap,none,60,,0x75da54 0x75da44 0x75da34 0x75da24,0x564cd0 0x45afec 0x48b288
+EXIT,103,0x60b9e0,?gap,none,28,,0x75db28 0x75db10,0x564cd0 0x60b9fc
+EXIT,104,0x6148f8,?gap,none,124,,0x75dd8c 0x75dd54 0x75dd24 0x75dcf4,0x60f744 0x60f690 0x60b4c0
+EXIT,105,0x618a24,class:Shape,class-run,28,,0x75de60 0x75de50,0x564cd0 0x4233d0
+EXIT,106,0x620610,class:TS::ShapeInstance,class-run,32,,0x700940 0x75def8,0x620944 0x609288
+EXIT,107,0x625a58,class:GFXSurface,class-run,16,,0x7016c0,0x6257e4
+EXIT,108,0x6263d4,class:GFXGlideDevice+GFXDevice,class-merged,16,,0x75ea8c,0x6263e4
+EXIT,109,0x635d34,?gap,none,16,,0x83e0b8,0x6263e4
+EXIT,110,0x645510,?gap,none,32,,0x70e410 0x70e3d8,0x6453a0 0x645028
+EXIT,111,0x646184,?gap,none,16,,0x83f630,0x6263e4
+EXIT,112,0x647234,?gap,none,20,,0x83fa80,0x6461e8
+EXIT,113,0x649514,class:GFXObsoleteFont,class-run,176,,0x70e698 0x70e694 0x83fab0 0x83faa8,0x564cd0 0x44854c 0x44854c
+EXIT,114,0x66823c,?gap,none,16,,0x83fc10,0x564cd0
+EXIT,115,0x668480,?gap,none,16,,0x713530,0x564cd0
+EXIT,116,0x669118,?gap,none,16,,0x713790,0x66be70
+EXIT,117,0x66db18,?gap,none,28,,0x840344 0x8402ac,0x66dde0 0x564cd0
+EXIT,118,0x670f98,class:Net::GhostManager,class-run,64,,0x71457d 0x84436c 0x71457c 0x84435c,0x670fd8 0x670fd8 0x564cd0
+EXIT,119,0x671c5c,class:SimDamageEvent,class-run,16,,0x84437c,0x564cd0
+EXIT,120,0x680360,class:SimTrigger::Persistent+SimMarker::Persistent+SimSoundSource::Persistent+SimDropPoint::Persistent+SimMagnet::Persistent+SimInteriorShape::Persistent+SimShapeGroupRep::Persistent+SimShapeGroup::Persistent+Persistent::TaggedClass<SimShapeGroup>::Persistent,class-merged,100,,0x715b30 0x715a98 0x715a00 0x715968,0x564cd0 0x564cd0 0x564cd0
+EXIT,121,0x6827ec,class:SimExplosion+SimExplosion::Persistent+Persistent::TaggedClass<SimExplosion>::Persistent,class-merged,16,,0x715eb0,0x564cd0
+EXIT,122,0x684d64,class:SimExplosionCloud,class-run,16,,0x71610c,0x564cd0
+EXIT,123,0x68b9d4,class:SimDebrisCloud,class-run,0,,0x716500 0x716468 0x7161cc,0x564cd0 0x564cd0 0x685114
+EXIT,124,0x68eee4,class:SimFireTable::Persistent+Persistent::TaggedClass<SimFireTable>::Persistent,class-merged,28,,0x845404 0x716b14,0x564cd0 0x564cd0
+EXIT,125,0x696900,class:SimInterior+SimInterior::RenderImage+Persistent::TaggedClass<SimInterior>::Persistent+Persistent::TaggedClass<SimInterior>,class-merged,16,,0x716fc8,0x564cd0
+EXIT,126,0x6a07bc,?gap,none,16,,0x8459d4,0x402528
+EXIT,127,0x6a0a64,class:SimExplosionTable::Persistent+SimSky::Persistent+SimPlanet::Persistent+SimStarField::Persistent+SimMovingInterior::Persistent+SimInteriorGrouping::Persistent+SimDebrisTable::Persistent,class-merged,88,,0x845e98 0x719c54 0x719bbc 0x719b24,0x564cd0 0x564cd0 0x564cd0
+EXIT,128,0x6a2440,class:ChanceNode+ChanceNode::Persistent+BayesNet::Persistent+BayesNet+BayesNetInstance,class-merged,28,,0x719f64 0x719ecc,0x564cd0 0x564cd0
+EXIT,129,0x6a4388,?gap,none,28,,0x845f34 0x845f30,0x402528 0x44854c

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md). usage: tools/check_state [--full]
+#   default: setup + OMF writer + stage-2 delink round trip (about 30 s)
+#   --full : also the retail relink (about 1 minute, needs the BC5 install under Wine)
+cd "$(dirname "$0")/.." || exit 1
+PY=.venv/bin/python; rc=0
+step() { printf '%-46s' "$1"; shift; out=$("$@" 2>&1); r=$?; echo "$out" | tail -1 | cut -c1-120; [ $r -eq 0 ] || rc=1; }
+step "setup (exe hash, tribes commit, bcc32)"  tools/check_target
+step "OMF writer -> ILINK32 smoke test"        $PY scripts/omf_smoketest.py
+sh scripts/delink_test/build.sh >/dev/null 2>&1
+step "stage 2: delink a TU, relink, compare"   $PY scripts/delink_test/run_stage2.py
+step "match status (bytes matching)"           tools/ssdiff status
+if [ "$1" = "--full" ]; then
+  $PY scripts/delink_retail.py > work/retail_run.log 2>&1
+  printf '%-46s' "stage 3: retail relink"; grep '^VERDICT' work/retail_run.log | cut -c1-200 || { echo FAIL; rc=1; }
+  grep -q 'size.* equal; 0 of them outside .reloc\|0 of them outside .reloc' work/retail_run.log || rc=1
+fi
+[ $rc -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED (see above)"
+exit $rc

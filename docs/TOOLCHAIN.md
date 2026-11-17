@@ -164,3 +164,7 @@ and counts of each section header (12 bytes each), TimeDateStamp + ForwarderChai
 byte after odd-length import and DLL names. On the two-file test exe that is 130 bytes (0.22%). They depend on what the linker read, so two links
 of different-but-equivalent inputs differ there (a control relink of the *original* objects differs only there). `delink.PE.uninitialised_fields()`
 lists them; a relink is "identical" when it matches outside that set (`DELINK.md` stage 2).
+
+Additional uninitialised bytes found in the retail relink (2026-11-17, `DELINK.md` stage 3): resource-directory TimeDateStamp (4 bytes in each of the 39 directories),
+thunk padding (2 bytes after a 6-byte thunk followed by padding, and the byte after the last thunk), the 8 bytes between the startup tables and `c0ntw`'s data, and bytes a library
+module's `LEDATA` does not define (alignment gaps). Total for the whole exe: 540 bytes (0.016%), everything else matches except the order of `.reloc` entries.

@@ -1,0 +1,237 @@
+"""Stage 3 (docs/DELINK.md): delink the retail exe's game part as ONE giant object, relink it with c0w32.obj + the BC5 libraries and a
+.res rebuilt from the exe, and report where the result differs from retail. Result (2026-11-17): same size, 0 bytes different outside
+the documented uninitialised set (540 bytes) and the order of .reloc entries (same 73,434 entries).
+
+usage: .venv/bin/python scripts/delink_retail.py [--no-link]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
+The giant object holds everything the game objects contributed: code [0x401108, 0x6a6684), data, BSS, and the startup-table entries
+of the game (one `_INIT_` and one `_EXIT_` segment, synthesised from the table). Library parts (c0w32.obj, CW32MT.LIB modules,
+IMPORT32.LIB thunks) are NOT included: the linker takes them from the original libraries, and the object refers to them by
+symbol (names recovered from the libraries, scripts/libsyms.py) so that it pulls the same modules. Boundaries are estimates that the
+relink checks (sizes and bytes); they are the parameters at the top of this file.
+Output: work/retail_relink/ (game.obj, the response file, xrBStarsiege.exe) and a report of differing bytes by section."""
+import sys, os, struct, subprocess, collections, csv, shutil
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT + '/scripts')
+import delink, libsyms as L
+
+# ---- estimates (checked by the relink) -------------------------------------------------------------------------------------
+TEXT0, TEXT1 = 0x401108, 0x6a6684            # game code: after c0w32's code, before the first RTL module
+DATA0 = 0x6b47e4                              # after the startup table (0x6b4000-0x6b4768) and c0ntw's data (0x6b4770, 115 B)
+DATA1 = None                                  # end of game data = start of the first library data module (computed below)
+BSS0, BSS1 = None, 0x845f5c                   # game BSS: starts right after the last library _DATA contribution (computed below), ends at the first RTL BSS reference
+OUTNAME = 'xrBStarsiege.exe'                  # the export directory stores the output name (retail: "xrBStarsiege.exe")
+
+pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
+sec = {s[0]: s for s in pe.secs}; dva = sec['.data'][1]
+nolink = '--no-link' in sys.argv
+
+# ---- library symbols ------------------------------------------------------------------------------------------------------
+placed = L.place_modules(pe, [L.LIBDIR + '/C0W32.OBJ', L.LIBDIR + '/CW32MT.LIB'])
+# a library module only counts as linked if its code sits in the library's own block: short segments also "match" by chance elsewhere
+RTL_LO, RTL_HI = TEXT1, 0x6b301c
+def code_range(lib): return (0x401000, TEXT0) if lib == 'C0W32.OBJ' else (RTL_LO, RTL_HI)
+for p in placed:
+    if p['cls'] == 'CODE': lo, hi = code_range(p['lib']); p['hits'] = [h for h in p['hits'] if lo <= h < hi]
+linked = {(p['lib'], p['name']) for p in placed if p['cls'] == 'CODE' and p['hits']}
+before = len(placed); placed = [p for p in placed if (p['lib'], p['name']) in linked]
+print('library modules with code in the library block: %d; segments kept %d of %d' % (len(linked), len(placed), before))
+L.resolve_ambiguous(pe, placed)
+n_gap = L.resolve_by_gaps(placed, RTL_LO, RTL_HI); L.resolve_ambiguous(pe, placed)
+cnt = L.reference_counts(pe, placed, (TEXT0, TEXT1))
+n_ref = L.resolve_by_refs(placed, cnt); L.resolve_by_gaps(placed, RTL_LO, RTL_HI); L.resolve_ambiguous(pe, placed)
+print('gap-filling made %d and reference counts %d more library segments unique; still ambiguous: %d' % (n_gap, n_ref, sum(1 for p in placed if p['cls'] == 'CODE' and len(p['hits']) > 1)))
+syms, defs, conflicts = L.module_symbols(pe, placed)
+weak = {n for n, a, b in conflicts} | {n for n, a in defs.items() if list(defs.values()).count(a) > 2}
+def pick(names):
+    good = [n for n in names if not n.startswith('___org_')]
+    return (good or names)[0]
+ext = {}                                                      # address -> symbol name to reference
+for a, ns in syms.items(): ext[a] = pick(ns)
+for n, a in defs.items():
+    if n not in weak and a not in ext and not (TEXT0 <= a < TEXT1): ext[a] = n
+# import thunks: ILINK32 generates `jmp [IAT]` for every internal import name referenced; name them via IMPORT32.LIB definitions
+d = pe.d; p0 = pe.pe
+def off(r):
+    for nm, b, vs, rp, rs in pe.secs:
+        if b - pe.base <= r < b - pe.base + max(vs, rs): return rp + r - (b - pe.base)
+ia, _ = struct.unpack_from('<II', d, p0 + 24 + 96 + 8); o = off(ia); slots = {}
+while struct.unpack_from('<I', d, o + 12)[0]:
+    dll = d[off(struct.unpack_from('<I', d, o + 12)[0]):].split(b'\0')[0].decode(); ft = struct.unpack_from('<I', d, o + 16)[0]
+    oft = struct.unpack_from('<I', d, o)[0] or ft; k = 0
+    while struct.unpack_from('<I', d, off(oft) + 4 * k)[0]:
+        v = struct.unpack_from('<I', d, off(oft) + 4 * k)[0]
+        slots[pe.base + ft + 4 * k] = (dll.lower().rsplit('.', 1)[0], d[off(v) + 2:].split(b'\0')[0].decode()); k += 1
+    o += 20
+imp = L.impdef_map()
+thunks = {}; no_def = []
+a_ = 0x6b301c
+while a_ < 0x6b376a:
+    if pe.read(a_, 2) == b'\xff\x25':
+        key = slots.get(pe.u32(a_ + 2)); names = imp.get(key, []) if key else []
+        if names: ext[a_] = names[0]; thunks[a_] = names[0]
+        else: no_def.append((hex(a_), key))
+        a_ += 6
+    else: a_ += 1
+print('thunks: %d named from IMPORT32 definitions, %d without a definition %s' % (len(thunks), len(no_def), no_def[:4]))
+
+# ---- communal symbols (vtables, type descriptors) that linked library modules declare and the game's objects defined first
+bases = {(p['name'], p['seg']): p['hits'][0] for p in placed if len(p['hits']) == 1 and p['cls'] == 'CODE'}
+comm, comm_missing = L.find_communals(pe, {n for lib, n in linked if lib == 'CW32MT.LIB'}, [(TEXT0, TEXT1), (DATA0, 0x71abfc)], refcount=cnt, bases=bases)
+print('communals declared by linked library modules and found in game bytes: %d (%s); not found/ambiguous: %d %s' % (len(comm), list(comm)[:5], len(comm_missing), comm_missing[:5]))
+
+# ---- game publics: symbols the libraries need from the game, and the exports ----------------------------------------------
+publics = {}
+for n, a in defs.items():
+    if TEXT0 <= a < TEXT1: publics[n] = a                  # game data/BSS symbols are added below once the data boundary is known
+for n, a in comm.items(): publics[n] = a
+exp_names = []
+ea, _ = struct.unpack_from('<II', d, p0 + 24 + 96); o = off(ea)
+ch, ts, mj, mn, nmrva, base, nf, nn, af, an, ao = struct.unpack_from('<IIHHIIIIIII', d, o)
+for i in range(nn):
+    nr = struct.unpack_from('<I', d, off(an) + 4 * i)[0]; ordn = struct.unpack_from('<H', d, off(ao) + 2 * i)[0]; fr = struct.unpack_from('<I', d, off(af) + 4 * ordn)[0]
+    nm = d[off(nr):].split(b'\0')[0].decode(); addr = pe.base + fr
+    if TEXT0 <= addr < TEXT1: publics[nm] = addr; exp_names.append(nm)
+print('game publics: %s' % {n: hex(a) for n, a in publics.items()})
+
+# ---- library data boundary: lowest library `_DATA` placement that looks like RTL data ---------------------------------------
+dhits = sorted((p['hits'][0], p['name'], p['size']) for p in placed if len(p['hits']) == 1 and p['cls'] in ('DATA',) and p['lib'] == 'CW32MT.LIB')
+print('library data placements (lowest 6):', [(hex(a), n, s) for a, n, s in dhits[:6]])
+if DATA1 is None:
+    cand = [a for a, n, s in dhits if a >= 0x700000]
+    DATA1 = (min(cand) if cand else 0x71abfc) & ~3
+if BSS0 is None:
+    BSS0 = (max(a + z for a, n, z in dhits) + 3) & ~3          # BSS follows the last initialised-data contribution (zero bytes pad .data to 0x71d400)
+print('game data = [%#x, %#x)  (%d bytes), BSS = [%#x, %#x)' % (DATA0, DATA1, DATA1 - DATA0, BSS0, BSS1))
+for n, a in defs.items():
+    if DATA0 <= a < DATA1 or BSS0 <= a < BSS1: publics[n] = a
+# externals into library data: add names of placed data publics
+for a, ns in syms.items(): ext.setdefault(a, pick(ns))
+
+# ---- startup table ----------------------------------------------------------------------------------------------------------
+recs = []; a_ = dva
+while True:
+    t, p_ = pe.read(a_, 2); f = pe.u32(a_ + 2)
+    if t not in (0, 1) or not (0x401000 <= f < 0x6b4000): break
+    recs.append((t, p_, f)); a_ += 6
+game_idx = [i for i, r in enumerate(recs) if TEXT0 <= r[2] < TEXT1]
+runs = [];
+for i in game_idx:
+    if runs and i == runs[-1][-1] + 1: runs[-1].append(i)
+    else: runs.append([i])
+assert len(runs) == 2, 'expected an INIT run and an EXIT run of game entries, got %d' % len(runs)
+init_recs = [recs[i] for i in runs[0]]
+# the linker adds 2 to the priority of exit entries (an object's _EXIT_ record holds 32, the exe shows 34): give the object the pre-link value
+exit_recs = [(t, p_ - 2, f) for (t, p_, f) in (recs[i] for i in runs[1])]
+print('startup entries: INIT %d (priority %s), EXIT %d (object priority %s, exe shows +2)' % (len(init_recs), sorted({r[1] for r in init_recs}), len(exit_recs), sorted({r[1] for r in exit_recs})))
+
+# ---- segments ---------------------------------------------------------------------------------------------------------------
+fs = sorted((int(x['start'], 16), int(x['size'])) for x in csv.DictReader(open(ROOT + '/work/out1000/functions.csv')))
+sweep = [(s_, min(s_ + z, TEXT1)) for s_, z in fs if TEXT0 <= s_ < TEXT1]
+S = delink.Seg
+# --cut N: split the giant object into two at the Nth game INIT record (trial of stage 4: code cut = that stub's function start, data/BSS cuts =
+# lowest data/BSS address the stub touches). Any aligned cut must relink to the same bytes; a failure points at a mechanics problem.
+cut = None
+if '--cut' in sys.argv:
+    n_cut = int(sys.argv[sys.argv.index('--cut') + 1]); fcut = init_recs[n_cut][2]
+    import startup_refs
+    dr, br = startup_refs.refs(pe, fcut)
+    cut = (fcut & ~3, min(dr) & ~3 if dr else DATA0 + 4 * ((DATA1 - DATA0) // 8), min(br) & ~3 if br else BSS0 + 4 * ((BSS1 - BSS0) // 8))
+    print('CUT at INIT[%d]: text %#x data %#x bss %#x' % ((n_cut,) + cut))
+def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
+warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
+if cut is None:
+    segments = [S('_TEXT', 'CODE', 0xA9, TEXT0, TEXT1 - TEXT0, sweep=sweep), S('_DATA', 'DATA', 0xA9, DATA0, DATA1 - DATA0),
+                S('_BSS', 'BSS', 0xA9, BSS0, BSS1 - BSS0, bss=True),
+                S('_INIT_', 'INITDATA', 0x49, 0, 0, records=init_recs), S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=exit_recs)]
+    objs = [('game.obj', delink.delink_tu(pe, 'game.cpp', segments, ext, sorted(publics.items()), warn, exports=exp_names, misses=misses))]
+else:
+    ct, cd, cb = cut
+    # anchors every 0x2000 so that cross-object references are `symbol+addend` with a short addend; the object that contains an address defines it
+    ranges = [(TEXT0, TEXT1), (DATA0, DATA1), (BSS0, BSS1)]
+    anchors = {}
+    for lo, hi in ranges:
+        for a in list(range(lo, hi, 0x2000)) + [c for c in cut if lo <= c < hi]: anchors['anc_%x' % a] = a
+    ext2 = dict(ext)
+    for n, a in anchors.items(): ext2.setdefault(a, n)
+    parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
+    objs = []
+    for fname, (t0, t1), (d0_, d1_), (b0, b1) in parts:
+        inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1
+        pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})
+        ir = [r for r in init_recs if t0 <= r[2] < t1]; er = [r for r in exit_recs if t0 <= r[2] < t1]
+        segs = [S('_TEXT', 'CODE', 0xA9, t0, t1 - t0, sweep=clip(t0, t1))]
+        if d1_ > d0_: segs.append(S('_DATA', 'DATA', 0xA9, d0_, d1_ - d0_))
+        if b1 > b0: segs.append(S('_BSS', 'BSS', 0xA9, b0, b1 - b0, bss=True))
+        if ir: segs.append(S('_INIT_', 'INITDATA', 0x49, 0, 0, records=ir))
+        if er: segs.append(S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=er))
+        ex = [n for n in exp_names if inr(publics[n])]
+        e2 = {a: n for a, n in ext2.items()}
+        objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses)))
+        print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
+for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
+print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))
+print('warnings:', len(warn))
+for w in warn[:6]: print('  warning:', w)
+print('absolute references with no symbol: %d; by target region: %s' % (len(misses), dict(collections.Counter(
+    ('RTL code' if 0x6a6684 <= v < 0x6b301c else 'thunks' if 0x6b301c <= v < 0x6b376a else 'startup' if v < TEXT0 else '.data(lib)' if DATA1 <= v < BSS0 else 'BSS(lib)' if v >= BSS1 else 'other') for _, v, _ in misses))))
+for m in misses[:8]: print('  miss at %#x -> %#x (%s)' % m)
+un = getattr(delink.delink_tu, 'unnamed_rel', {})
+print('rel32 targets outside the game range with no symbol: %d distinct (%d sites); ones that are RTL-block function starts: %s' % (
+    len(un), sum(un.values()), [hex(t) for t in sorted(un) if 0x6a6684 <= t < 0x6b376a and un[t] > 0][:10]))
+if nolink: sys.exit(0)
+
+# ---- relink and compare -----------------------------------------------------------------------------------------------------
+for f in os.listdir(W):
+    if not f.startswith('game') and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
+import rsrc_to_res
+rsrc_to_res.write_res(rsrc_to_res.read_resources(ROOT + '/data/builds/Starsiege_1000_retail.exe'), W + '/retail.res')   # the original .res is not available
+rsp = '\r\n'.join(['-LC:\\BC5\\LIB -c -w-dup -V4.0 -s -m -v -Tpe -aa c0w32.obj+'] + [f + ('+' if k < len(objs) - 1 else '') for k, (f, o) in enumerate(objs)] + [OUTNAME, 'x.map', 'import32.lib cw32mt.lib', '', 'retail.res', ''])
+open(W + '/x.rsp', 'w').write(rsp)
+p = subprocess.run([ROOT + '/tools/ilink32', '@x.rsp'], cwd=W, capture_output=True, text=True)
+out = [l for l in (p.stdout + p.stderr).replace('\r', '').splitlines() if l.strip() and 'Turbo Incremental' not in l and not l.startswith('wine:')]
+unres = [l for l in out if 'Unresolved' in l]
+print('ilink32: %d messages; %d unresolved externals' % (len(out), len(unres)))
+for l in out[:25]: print('  ', l)
+exe = W + '/' + OUTNAME
+if not os.path.exists(exe): sys.exit('no relinked exe produced')
+new = delink.PE(exe); ref = pe
+print('relinked: %d bytes (retail %d); sections: %s' % (len(new.d), len(ref.d), [(s[0], hex(s[2])) for s in new.secs]))
+junk = ref.uninitialised_fields()
+for nm in ('.text', '.data', '.tls', '.rdata', '.idata', '.edata', '.rsrc'):
+    if nm not in {s[0] for s in new.secs}: print('  %-7s missing in the relink' % nm); continue
+    a = sec[nm]; b = new.section(nm); n = min(a[4], b[4])
+    A = ref.d[a[3]:a[3] + n]; B = new.d[b[3]:b[3] + n]
+    diff = [i for i in range(n) if A[i] != B[i] and (a[3] + i) not in junk]
+    print('  %-7s retail %#x raw, relink %#x raw: %d differing bytes%s' % (nm, a[4], b[4], len(diff), '' if not diff else '  first at VA %#x' % (a[1] + diff[0])))
+
+# ---- verdict: identical except documented uninitialised bytes and the order of .reloc entries -----------------------------------
+mask = set(ref.uninitialised_fields())
+rs = ref.section('.rsrc'); rd = ref.d
+def u32_(o): return struct.unpack_from('<I', rd, o)[0]
+def u16_(o): return struct.unpack_from('<H', rd, o)[0]
+def walk(off, base):                                           # resource directory timestamps (4 bytes at +4 of every directory)
+    mask.update(range(base + off + 4, base + off + 8))
+    for i in range(u16_(base + off + 12) + u16_(base + off + 14)):
+        e = u32_(base + off + 20 + 8 * i)
+        if e & 0x80000000: walk(e & 0x7fffffff, base)
+walk(0, rs[3])
+t0 = sec['.text'][3] - sec['.text'][1]                         # file offset = VA + t0 inside .text
+a_ = 0x6b301c
+while a_ < 0x6b376a:                                           # thunk block: 2 spare bytes after each 6-byte thunk followed by padding, and the byte after the last
+    if pe.read(a_, 2) == b'\xff\x25':
+        n = 6 if pe.read(a_ + 6, 2) == b'\xff\x25' or a_ + 6 >= 0x6b376a else 8
+        mask.update(range(a_ + t0 + 6, a_ + t0 + n)); a_ += n
+    else: a_ += 1
+mask.add(0x6b376a + t0)
+d0 = sec['.data'][3] - sec['.data'][1]; mask.update(range(0x6b4768 + d0, 0x6b4770 + d0))     # 8 bytes between the startup table and c0ntw's data
+diff = [i for i in range(len(ref.d)) if ref.d[i] != new.d[i] and i not in mask]
+rl = sec['.reloc']; outside_reloc = [i for i in diff if not rl[3] <= i < rl[3] + rl[4]]
+same_set = set(ref.relocs) == set(new.relocs)
+print('VERDICT: file sizes %s; %d bytes differ outside the documented uninitialised set (mask %d bytes), %d of them outside .reloc; relocation entries: same set %s (%d), same order %s' % (
+    'equal' if len(ref.d) == len(new.d) else 'DIFFER', len(diff), len(mask), len(outside_reloc), same_set, len(ref.relocs),
+    sorted(ref.reloc_order, key=ref.reloc_order.get) == sorted(new.reloc_order, key=new.reloc_order.get)))
+if outside_reloc: print('  differing offsets outside .reloc (first 10):', [hex(i) for i in outside_reloc[:10]])
+# .reloc agreement metric: how many of the .reloc bytes equal retail's (a correct cut should move this towards 100%)
+rl_new = new.section('.reloc'); rl_ref = ref.section('.reloc'); nn = min(len(rl_new[0:0]) or rl_ref[4], rl_new[4])
+eq = sum(1 for i in range(nn) if ref.d[rl_ref[3] + i] == new.d[rl_new[3] + i])
+print('RELOC-AGREEMENT: %d / %d bytes equal (%.2f%%)' % (eq, nn, 100.0 * eq / nn))

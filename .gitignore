@@ -5,3 +5,4 @@ ghidra/
 recon/
 *.i64
 *.idb
+__pycache__/
