@@ -79,6 +79,14 @@ two-object link: same result, ILINK32 = retail section names/flags, TLINK32 = `C
 - The startup table at the start of `.data` holds 6-byte records `00 <priority> <function address>`; `tbody`'s static constructor is the
   first (`00 20 24 12 40 00`: priority 0x20, address 0x401224 inside `tbody`'s code).
 - `_BSS` has no bytes in the file; a TU's BSS range follows from link order and the SEGDEF lengths (for retail, from references).
+**C++ communal data (found 2026-11-16).** bcc32 does not put vtables and type information in `_DATA`. `tbody.obj` has four `COMDEF`
+records (`@Shape@`, `@Sq@` = vtables, `@$xt$5Shape`, `@$xt$2Sq` = type descriptors, 20-76 bytes each) and `LEDATA` for pseudo-segment indices
+0x4001-0x4004 that fill them. The linker merges communals across objects (one copy per program) and places them **inside the data area of
+the object that first defines them, right after that object's `_DATA`**: in `t.exe`, `tbody`'s `_DATA` is 0x40c134-0x40c14c and the vtable slots (relocations pointing
+into `tbody`'s code) are at 0x40c158-0x40c170. Consequence for the delinker: treat a TU's whole data area (`_DATA` + padding + the communals the
+linker placed there) as one `_DATA` segment with fixups, and give the vtable/typeinfo symbols as PUBDEFs at their offsets in it; a class used by
+several TUs then has one defining TU and the others reference it as externals. This matches the owned-data model of `split_map_data.csv` (a TU's
+core = variables, vtables, strings). The retail exe's vtable addresses come from RTTI (`class_vtables.csv`), which identifies the defining TU.
 **Delinker algorithm for one TU (to implement):** segment contributions (SEGDEF name/class/attribute from the split maps and link order) ->
 LEDATA from the exe bytes; every `.reloc` entry inside a segment becomes a segment-relative fixup (target inside the same TU: own segment,
 addend in the bytes) or an external reference (target in another object: its symbol name, addend in the bytes); relative calls/jumps whose
