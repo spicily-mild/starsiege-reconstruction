@@ -145,4 +145,11 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     set at 0x60d11a (translucent renderer, second set). Tribes saves/restores haze locally inside `matrenderNTU`. Inferred: in 1999 the
     haze save/restore was hoisted out of the per-face renderer into the per-mesh prepare/finish pair. Names (`hazeSource`, `constantHaze`,
     `noConstAlpha`, `hazeChanged`, `finishRender`) are guesses (0.2-0.3).
+- **simTreeView swapped in (48 files).** Retail 1.000 names objects with `typeid(*obj).name()` (RTL 0x6a91a0 typeid lookup + 0x6a918f
+  `type_info::name`) in all four places where Tribes calls `obj->getClassName()`; the re-entry guard in `handleGetBitmapIndex(HTREEITEM)` is a
+  dword (`static BOOL`, 0x6eb190), Tribes `static bool`. Inferred: `getClassName()` (or its use here) came after Starsiege.
+- **gwCanvas swapped in (49 files).** `surfaceChanged` out of line (0x569954): if the device is not fullscreen, `GWWindow::setClientSize(sizeLocked ?
+  sizeLockDim : getClientSize())`; `free` frees the devices without `disable()`; `paint` does not test `current`; no `onWindowPosChanged`
+  override (removed from `recon/include/gwCanvas.h`; Tribes' is a pass-through); `onSysCommand` `SC_MAXIMIZE` breaks to `Parent::onSysCommand`
+  where Tribes returns; `create(...)` does not set `ignoreSizeMessages` (the member exists: layout 0x150 = RTTI).
 
