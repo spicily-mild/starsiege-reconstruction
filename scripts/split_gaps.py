@@ -1,6 +1,7 @@
 """Split map stage B: cut the `unknown` gaps of tables/split_map.csv into class-based ranges.
 
-usage: python3 -I scripts/split_gaps.py <out1000 dir>        (run after scripts/split_text.py; repo root)
+usage: python3 -I scripts/split_gaps.py <out1000 dir> [--eval]   (run after scripts/split_text.py; repo root)
+  --eval: do not rewrite the map; run the segmentation over the whole exe and score it against the anchored files
 reads  tables/split_map.csv, tables/function_names_retail.csv, tables/starsiege_only_classes.csv,
        <out1000>/functions.csv, calls.csv, datarefs.csv
 rewrites tables/split_map.csv and tables/link_order.txt (anchored and lib rows are kept as they are).
@@ -9,11 +10,12 @@ Method (labels are guesses, not source file names):
   1. Every function that carries a class (carried 1.004 name, or its own slot in a retail-RTTI vtable) gets that class.
   2. Within a gap, consecutive classified functions with the same class form one run; where the class changes, the cut
      goes at the position with the fewest *local* calls (callee with <= 15 callers) crossing it, window 8 functions.
-  3. Adjacent runs are merged back when >= 3 local calls cross the cut in a 16-function window (same TU is likely).
+  3. Adjacent runs are merged back when >= 3 local calls cross the cut in a 16-function window, or when the two class names
+     (without namespace) share a prefix of >= 5 characters (same TU is likely).
   4. Functions before the first / after the last classified function of a gap stay `unknown` (no evidence).
 Measured on the anchored (known-file) part of the retail exe, treating the files as unknown (see docs/SPLIT_MAP.md):
-  segments pure (one source file) 97%; true file switches that fall on a cut 92%; merge rule recovers 40/132
-  over-split boundaries and wrongly merges 2/56 true file switches.
+  `--eval` prints the numbers; with the final merge rule: see docs/SPLIT_MAP.md (cut>=3 alone: 40/132 recovered, 2/56
+  wrongly merged; cut>=3 or prefix: 80/132 recovered, 3/56 wrongly merged).
 Rows: tu `class:A` or `class:A+B`, kind `game` (class listed in starsiege_only_classes.csv) else `engine`,
 confidence `class-run` (one class) or `class-merged`."""
 import sys, os, csv, bisect, collections
@@ -33,7 +35,7 @@ def cut(i, W):   # local calls crossing the boundary between function i-1 and i
     return sum(1 for x in range(max(0, i - W), i) for y in byfn.get(x, ()) if i <= y < i + W)
 cls = {}
 for r in rd(ROOT + '/tables/function_names_retail.csv'):
-    c = (r['best_name'].split('::')[0] if '::' in r['best_name'] else '') or \
+    c = ('::'.join(r['best_name'].split('::')[:-1]) if '::' in r['best_name'] else '') or \
         (r['retail_vtable'].split('#')[0].split(';')[0] if r['retail_vtable'] else '')
     if c: cls[idx[int(r['addr'], 16)]] = c
 only = {r['class'] for r in rd(ROOT + '/tables/starsiege_only_classes.csv')}
@@ -48,11 +50,39 @@ def segment(lo, hi):
     segs = [[a, b, [cls[next(i for i in range(a, b) if i in cls)]]] for a, b in zip(cuts, cuts[1:])]
     out = [segs[0]]                       # merge rule
     for s in segs[1:]:
-        if cut(s[0], 16) >= 3 and s[0] == out[-1][1]: out[-1][1] = s[1]; out[-1][2] += [c for c in s[2] if c not in out[-1][2]]
+        pre = os.path.commonprefix([out[-1][2][-1].split('::')[-1], s[2][0].split('::')[-1]])
+        if (cut(s[0], 16) >= 3 or len(pre) >= 5) and s[0] == out[-1][1]: out[-1][1] = s[1]; out[-1][2] += [c for c in s[2] if c not in out[-1][2]]
         else: out.append(s)
     return out
 
 old = rd(ROOT + '/tables/split_map.csv')
+if '--eval' in sys.argv:
+    # ground truth: function -> anchored range index (anchored rows only; class rows would be circular)
+    lab = {}
+    for k, r in enumerate(x for x in old if x['confidence'] == 'anchored'):
+        i = bisect.bisect_left(st, int(r['start'], 16))
+        while i < n and st[i] < int(r['end'], 16): lab[i] = k; i += 1
+    raw = []                       # finest class runs (no merge) and merged segments
+    def runs(merge):
+        global_merge = merge
+        segs = segment(0, n)
+        return segs
+    segs = segment(0, n); segof = {i: k for k, (a, b, _) in enumerate(segs) for i in range(a, b)}
+    pure = sum(1 for a, b, _ in segs if len({lab[i] for i in range(a, b) if i in lab}) == 1)
+    anch = sum(1 for a, b, _ in segs if any(i in lab for i in range(a, b)))
+    sw = cap = 0; prev = None
+    for i in range(n):
+        if i in lab:
+            if prev is not None and lab[prev] != lab[i]: sw += 1; cap += segof.get(prev) != segof.get(i)
+            prev = i
+    fseg = collections.defaultdict(set)
+    for i in lab:
+        if i in segof: fseg[lab[i]].add(segof[i])
+    split = sum(1 for v in fseg.values() if len(v) > 1)
+    print('segments with anchored functions: %d, pure (one file): %d (%.0f%%)' % (anch, pure, 100 * pure / anch))
+    print('true file switches between consecutive anchored functions: %d; on a segment boundary: %d (%.0f%%)' % (sw, cap, 100 * cap / sw))
+    print('anchored files: %d; split over >1 segment: %d (%.0f%%); mean segments per file %.2f' % (len(fseg), split, 100 * split / len(fseg), sum(len(v) for v in fseg.values()) / len(fseg)))
+    sys.exit(0)
 new = []; stat = collections.Counter()
 for r in old:
     s, e = int(r['start'], 16), int(r['end'], 16)

@@ -18,11 +18,11 @@
 - **Retail passes done (2026-11-16):** `sh scripts/run_retail_passes.sh` runs the full naming pipeline on the retail exe
   (`work/out1000/`). 1.004 is a superset of retail: `SimGui::Control` gained 2 virtuals (145 subclasses shift), 22 classes grew,
   31 classes are 1.004-only (`tables/class_diff_retail_1004.csv`). Details: `docs/TOOLCHAIN.md`.
-- **Split map stages A+B (2026-11-16):** `tables/split_map.csv`, `tables/link_order.txt`, `docs/SPLIT_MAP.md`
-  (`split_text.py` then `split_gaps.py`). `.text` 100% covered, no overlap; unknown 9.6%. Evidence tiers: anchored files
-  21.9%, class-run 51.4%, class-merged 15.3%, libs 1.9%. Class-based ranges validated on anchored files (97% pure, 92% of
-  file switches on a cut) but they are class groupings (~2x over-split), not file boundaries. Exit test (every range
-  labelled with a TU or library) is NOT met in the strict sense.
-- **Next step:** merge segments into TUs with more evidence, name them, then data sections (`SPLIT_MAP.md` "Next").
+- **Split map stages A+B (2026-11-16):** `tables/split_map.csv` (1,675 ranges), `tables/link_order.txt`, `docs/SPLIT_MAP.md`
+  (`split_text.py`, `split_gaps.py`, `split_gaps.py --eval`). `.text` 100% covered, no overlap; unknown 9.6%. Evidence tiers:
+  anchored 21.9%, class-run 38.8%, class-merged 27.9%, libs 1.9%. Class-based ranges scored on anchored files: 94% pure,
+  86% of file switches on a cut, 13% of files split (1.35 segments/file). They are class groupings, not file boundaries.
+  Exit test (every range labelled with a TU or library) NOT met in the strict sense.
+- **Next step:** name TUs (labels only), data sections (`SPLIT_MAP.md` "Next"), then delink (plan §3).
   Also pending: sync `function_names_master.csv` dtor names; pair the 846 unpaired verified names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

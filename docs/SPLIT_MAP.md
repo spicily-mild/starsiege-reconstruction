@@ -43,31 +43,45 @@ the Starsiege-only game code: Herc, Vehicle, AI, ...), 0x4e18b0-0x52b71c (303 KB
 ## Stage B: gaps cut into class-based ranges (`scripts/split_gaps.py`)
 Evidence available inside a gap is only what the binary gives: a function's class (carried 1.004 name, or its own slot
 in a retail-RTTI vtable) and the call graph. Method: runs of one class; at a class change the cut goes where the fewest
-*local* calls (callee with <= 15 callers, window 8) cross; neighbours are merged back when >= 3 local calls cross the cut
-(window 16). Functions before the first / after the last classified function of a gap stay unknown.
+*local* calls (callee with <= 15 callers, window 8) cross; neighbouring runs are merged back when >= 3 local calls cross
+the cut (window 16) **or** the two class names share a prefix of >= 5 characters. Functions before the first / after the
+last classified function of a gap stay unknown.
 
-**Validated on the anchored part** (the 155 known files, pretending they are unknown):
+**Validated on the anchored part** (`python3 -I scripts/split_gaps.py work/out1000 --eval`: the 155 known files are
+treated as unknown and scored against their real file ranges; only `anchored` rows are used as truth):
 | check | result |
 |---|---|
-| segments that stay inside one source file (pure) | 267 of 275 (97%) |
-| true file switches that fall on a segment boundary | 142 of 154 (92%) |
-| files split over more than one segment (over-segmentation) | 37 of 155 (24%), mean 1.85 segments per file |
-| merge rule `cut16 >= 3`: over-split boundaries recovered / true file switches wrongly merged | 40 of 132 / 2 of 56 |
-Single signals alone are weak (AUC on 14 exact boundaries: class change 0.82, call cut 0.65-0.76, string-pool jump
-0.50-0.75, shared globals 0.68-0.75), which is why the segmentation uses class + call cut together.
+| segments that stay inside one source file (pure) | 177 of 188 (94%) |
+| true file switches that fall on a segment boundary | 133 of 154 (86%) |
+| files split over more than one segment | 20 of 155 (13%), mean 1.35 segments per file |
+Merge-rule selection (class-run boundaries with anchored functions on both sides: 155 inside one file, 53 true file
+switches; the rule was picked on these, so the figures are optimistic):
+| rule | over-split boundaries recovered | true switches wrongly merged |
+|---|---|---|
+| `cut16 >= 3` | 57 / 155 | 2 / 53 |
+| class-name prefix >= 5 | 57 / 155 | 3 / 53 |
+| **`cut16 >= 3` or prefix >= 5 (used)** | **101 / 155** | **4 / 53** |
+| + shared globals >= 0.2 | 112 / 155 | 8 / 53 |
+| + related classes and a call | 113 / 155 | 7 / 53 |
+| inheritance relation alone | 44 / 155 | 12 / 53 |
+| same first build alone | (merges most true switches: not usable) | |
+| string-pool gap 0..256 alone | 36 / 132 (earlier class definition) | 14 / 56 |
+Before merging the segmentation was 97% pure and caught 92% of file switches, but split 24% of the files (1.85
+segments per file); merging trades a little purity for far fewer split files. Single signals alone are weak (AUC on 14
+exact boundaries: class change 0.82, call cut 0.65-0.76, string-pool jump 0.50-0.75, shared globals 0.68-0.75).
 
-**Result** (`tables/split_map.csv`, still 100% coverage, no overlap): unknown 9.6% (was 76.2%), by evidence tier:
-anchored files 21.9%, `class-run` 51.4%, `class-merged` 15.3%, libraries 1.9%. By kind: engine 51.3%, game 37.2%
-(class listed in `starsiege_only_classes.csv`), unknown 9.6%, lib 1.9%.
+**Result** (`tables/split_map.csv`, 1,675 ranges, still 100% coverage, no overlap): unknown 9.6% (was 76.2%), by
+evidence tier: anchored files 21.9%, `class-run` 38.8%, `class-merged` 27.9%, libraries 1.9%. By kind: engine 45.6%,
+game 42.9% (class listed in `starsiege_only_classes.csv`), unknown 9.6%, lib 1.9%.
 
 **What this is not:** the `class:X` rows are class groupings, not recovered file boundaries or file names. A real TU can
-hold several classes (about 1.85 segments per file in the test) or functions with no class at all, and the cut position
-inside an unclassified stretch is an estimate. Expect roughly twice as many ranges (1,740) as real translation units.
-Only `anchored` and `lib` rows are evidence-backed file ranges. Use `confidence` to tell them apart.
+hold several classes or functions with no class at all, and the cut position inside an unclassified stretch is an
+estimate. Only `anchored` and `lib` rows are evidence-backed file ranges. Use `confidence` to tell them apart.
+(A first version took the namespace as the class, e.g. `SimGui` for `SimGui::Foo::bar`; fixed.)
 
 ## Next
-1. Merge over-split segments into TUs with more evidence (string-pool order, shared globals, class timeline
-   `class_first_build.csv`, `ordered-fit` candidate counts for engine files) and measure each rule on the anchored files.
+1. Still over-split in places (about 54 of 155 in-file boundaries not merged): try string-pool order within a merged
+   segment, `ordered-fit` candidate counts for engine files; shared globals and inheritance each cost 3-4 more wrong merges.
 2. Name TUs (labels only): engine ranges from the Tribes file that defines the class; game ranges from the class.
 3. Data sections (plan 2.5): `.data` / `.rdata` by TU using the `.reloc` table; vtables follow their TU.
 4. The 9.6% still unknown (functions with no class evidence), `?tail` (156 B) and unmatched RTL modules.
