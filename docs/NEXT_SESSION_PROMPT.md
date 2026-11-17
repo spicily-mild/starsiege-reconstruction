@@ -16,8 +16,10 @@ recon/include/) replace their bytes in a relink of the retail 1.000 exe, all in 
 identical outside a 541-byte uninitialised mask and the .reloc order. `scripts/swap_coverage.py`: 218,790 B = 7.89% of game code, 3.94% of game data.
 
 Task: keep back-porting Tribes files to the 1999 version, closest first.
-1. Re-run `.venv/bin/python scripts/compile_coverage.py 72 -j 6`, then `.venv/bin/python scripts/tu_report.py`
-   for the ranked queue (skip files already in tools/swaps.txt). Suggested: ts_material, ircClient,
+1. tables/compile_coverage.csv and tables/tu_report.csv are current as of commit 183ac94. Skip the
+   re-run unless recon changed since then (`git -C recon log -1`, `git log -1 -- tables/tu_report.csv`);
+   if it did, re-run `.venv/bin/python scripts/compile_coverage.py 72 -j 6`, then `.venv/bin/python scripts/tu_report.py`.
+   Take the ranked queue from tables/tu_report.csv (skip files already in tools/swaps.txt). Suggested: ts_material, ircClient,
    simTreeView, gwCanvas, simBase.
 2. For each file, follow the recipe in HANDOFF_MATCHING.md §6 (copy to recon/<library>/code/, recon_build.py,
    `tu_report.py work/m4 --file NAME [--disp]`, edit until EXACT, find_whole.py, swaps.txt, check_state --full).
