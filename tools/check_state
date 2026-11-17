@@ -17,9 +17,15 @@ if [ "$1" = "--full" ]; then
   if [ -f recon/ml/m_matf.asm ]; then                 # M4: swap the assembled m_matf (recon/ is private; skipped where absent)
     mkdir -p work/m4 && rm -f work/m4/m_matf.obj
     (cd work/m4 && ../../tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND '/i..\asm\shim' '/i..\..\tribes\darkstar\Ml\Inc' '/i..\..\tribes\darkstar\Core\inc' '..\..\recon\ml\m_matf.asm,' m_matf.obj >/dev/null 2>&1)
-    $PY scripts/delink_retail.py --swap work/m4/m_matf.obj 64d6b0 64dbe5 > work/m4/swap.log 2>&1
+    $PY scripts/delink_retail.py --swap work/m4/m_matf.obj _TEXT=64d6b0 _DATA=0 > work/m4/swap.log 2>&1
     printf '%-46s' "M4: m_matf.asm (TASM) swapped in"; grep '^VERDICT' work/m4/swap.log | cut -c1-200 || { echo FAIL; rc=1; }
     grep -q '0 of them outside .reloc' work/m4/swap.log || rc=1
+  fi
+  if [ -f recon/sim/WinTools.cpp ]; then              # M4 (C++): the Tribes Sim/code/WinTools.cpp compiled by bcc32, code+data swapped in
+    $PY scripts/recon_build.py recon/sim/WinTools.cpp >/dev/null 2>&1
+    $PY scripts/delink_retail.py --swap work/m4/WinTools.obj _TEXT=5797b4 _DATA=6ebc84 > work/m4/wintools.log 2>&1
+    printf '%-46s' "M4: WinTools.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/wintools.log | cut -c1-200 || { echo FAIL; rc=1; }
+    grep -q '0 of them outside .reloc' work/m4/wintools.log || rc=1
   fi
 fi
 [ $rc -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED (see above)"

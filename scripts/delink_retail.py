@@ -2,7 +2,7 @@
 .res rebuilt from the exe, and report where the result differs from retail. Result (2026-11-17): same size, 0 bytes different outside
 the documented uninitialised set (540 bytes) and the order of .reloc entries (same 73,434 entries).
 
-usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ LO HI]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
+usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ _TEXT=ADDR [_DATA=ADDR]]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
 The giant object holds everything the game objects contributed: code [0x401108, 0x6a6684), data, BSS, and the startup-table entries
 of the game (one `_INIT_` and one `_EXIT_` segment, synthesised from the table). Library parts (c0w32.obj, CW32MT.LIB modules,
 IMPORT32.LIB thunks) are NOT included: the linker takes them from the original libraries, and the object refers to them by
@@ -137,29 +137,47 @@ if '--cut' in sys.argv:
     dr, br = startup_refs.refs(pe, fcut)
     cut = (fcut & ~3, min(dr) & ~3 if dr else DATA0 + 4 * ((DATA1 - DATA0) // 8), min(br) & ~3 if br else BSS0 + 4 * ((BSS1 - BSS0) // 8))
     print('CUT at INIT[%d]: text %#x data %#x bss %#x' % ((n_cut,) + cut))
-# --swap OBJ LO HI (M4): three objects: delinked [TEXT0, LO), the given compiled/assembled OBJ in place of [LO, HI), delinked [HI rounded up to 4, TEXT1).
-# The swapped object must contribute no data/BSS (checked by the verdict: anything it adds shifts the layout). Data/BSS are cut as for --cut, at the
-# first INIT record after HI. References into [LO, HI) use the object's public names (read from its PUBDEFs).
+# --swap OBJ _TEXT=ADDR [_DATA=ADDR] (M4): three objects: delinked before, the given compiled/assembled OBJ placed at those addresses, delinked after
+# (code and data each cut around the object's segments, dword-aligned). Its externals are resolved from retail at its fixup sites
+# (scripts/obj_externs.py) and the game-code ones become publics of the delinked parts; references into the object use its own publics.
+# Without _DATA, the data/BSS cut is taken at the first INIT record after the object (it must then contribute no data). No _BSS/_INIT_/_EXIT_ yet.
 swap = None
 if '--swap' in sys.argv:
-    i = sys.argv.index('--swap'); sobj, slo, shi = sys.argv[i + 1], int(sys.argv[i + 2], 16), int(sys.argv[i + 3], 16)
-    import omf
-    spubs = {}
-    for r in omf.records(open(sobj, 'rb').read()):
-        if r[0] in (0x90, 0x91):
-            b = r[1]; k = 2 if b[1] else 4                                # group, segment (base frame only when segment 0)
-            while k < len(b) - 1:
-                n = b[k]; nm = b[k + 1:k + 1 + n].decode(); k += 1 + n
-                off = struct.unpack_from('<I' if r[0] == 0x91 else '<H', b, k)[0]; k += 4 if r[0] == 0x91 else 2
-                k += 1 if b[k] < 128 else 2                               # type index
-                spubs[nm] = slo + off
-    import startup_refs
-    for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= shi):    # first INIT record after HI that touches both data and BSS
-        dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
-        if dr and br: break
-    swap = (sobj, slo, shi, (shi + 3) & ~3, min(dr) & ~3, min(br) & ~3, spubs)
-    print('SWAP %s for [%#x, %#x): publics %s; data cut %#x, bss cut %#x (INIT[%d])' % (os.path.basename(sobj), slo, shi, sorted(spubs), swap[4], swap[5], n_cut))
-    cut = (slo, swap[4], swap[5])
+    i = sys.argv.index('--swap'); sobj = sys.argv[i + 1]
+    pl = {}
+    for x in sys.argv[i + 2:]:
+        if '=' not in x or x.startswith('--'): break
+        pl[x.split('=')[0]] = int(x.split('=')[1], 16)
+    import obj_externs
+    lens, opubs = obj_externs.layout(sobj)
+    for sn, ln in lens.items():
+        assert sn in pl or ln == 0 or sn.startswith('$$'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
+    assert not any(lens.get(x) for x in ('_BSS', '_INIT_', '_EXIT_')), 'swapped objects with BSS or startup entries are not supported yet'
+    spubs = {n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl}
+    found, bad = obj_externs.resolve(sobj, pl, pe)
+    assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad)
+    tlo = pl['_TEXT']; thi = tlo + lens['_TEXT']
+    if '_DATA' in pl and lens.get('_DATA'):
+        dlo = pl['_DATA']; dhi = dlo + lens['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)
+        import startup_refs
+        for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= thi):
+            dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
+            if br: cb = min(br) & ~3; break
+    else:
+        dlo = dhi = None
+        import startup_refs
+        for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= thi):    # first INIT record after the object that touches both data and BSS
+            dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
+            if dr and br: break
+        cd, cb = min(dr) & ~3, min(br) & ~3
+    game = lambda a: TEXT0 <= a < TEXT1 or DATA0 <= a < DATA1 or BSS0 <= a < BSS1
+    own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi)
+    newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
+    publics.update(newpub)
+    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs)
+    print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
+        os.path.basename(sobj), tlo, thi, '[%#x, %#x)' % (dlo, dhi) if dlo else 'none', len(spubs), len(found), sorted(newpub), cd, cb))
+    cut = (tlo, cd, cb)
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
 warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
 if cut is None:
@@ -176,13 +194,16 @@ else:
         for a in list(range(lo, hi, 0x2000)) + [c for c in cut if lo <= c < hi]: anchors['anc_%x' % a] = a
     ext2 = dict(ext)
     if swap:
-        sobj, slo, shi, snext, _, _, spubs = swap
-        anchors = {n: a for n, a in anchors.items() if not slo <= a < snext}
-        anchors['anc_%x' % snext] = snext
-        for n, a in spubs.items(): ext2[a] = n                          # references into the swapped range go to its own publics
+        sw = swap
+        holes = [(sw['tlo'], sw['tnext'])] + ([(sw['dlo'], sw['dnext'])] if sw['dlo'] is not None else [])
+        anchors = {n: a for n, a in anchors.items() if not any(lo <= a < hi for lo, hi in holes)}
+        for lo, hi in holes: anchors['anc_%x' % hi] = hi
+        for n, a in sw['pubs'].items(): ext2[a] = n                     # references into the swapped object go to its own publics
     for n, a in anchors.items(): ext2.setdefault(a, n)
     if swap:
-        parts = [('game_a.obj', (TEXT0, slo), (DATA0, cd), (BSS0, cb)), ('SWAP', None, None, None), ('game_c.obj', (snext, TEXT1), (cd, DATA1), (cb, BSS1))]
+        dn = sw['dnext'] if sw['dlo'] is not None else sw['cd']
+        parts = [('game_a.obj', (TEXT0, sw['tlo']), (DATA0, sw['cd']), (BSS0, sw['cb'])), ('SWAP', None, None, None),
+                 ('game_c.obj', (sw['tnext'], TEXT1), (dn, DATA1), (sw['cb'], BSS1))]
     else:
         parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
     objs = []
@@ -199,7 +220,7 @@ else:
         e2 = {a: n for a, n in ext2.items()}
         objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses)))
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
-if swap: objs.insert(1, ('game_swap.obj', open(swap[0], 'rb').read()))
+if swap: objs.insert(1, ('game_swap.obj', open(swap['obj'], 'rb').read()))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))
 print('warnings:', len(warn))
@@ -249,12 +270,12 @@ def walk(off, base):                                           # resource direct
 walk(0, rs[3])
 t0 = sec['.text'][3] - sec['.text'][1]                         # file offset = VA + t0 inside .text
 a_ = 0x6b301c
-while a_ < 0x6b376a:                                           # thunk block: 2 spare bytes after each 6-byte thunk followed by padding, and the byte after the last
+while a_ < 0x6b376a:                                           # thunk block: 2 spare bytes after each 6-byte thunk followed by padding, and the 2 bytes after the last
     if pe.read(a_, 2) == b'\xff\x25':
         n = 6 if pe.read(a_ + 6, 2) == b'\xff\x25' or a_ + 6 >= 0x6b376a else 8
         mask.update(range(a_ + t0 + 6, a_ + t0 + n)); a_ += n
     else: a_ += 1
-mask.add(0x6b376a + t0)
+mask.update((0x6b376a + t0, 0x6b376b + t0))                     # the last thunk's 2 spare bytes (both leak; 0x6b376b seen in cut 80 and the WinTools swap)
 d0 = sec['.data'][3] - sec['.data'][1]; mask.update(range(0x6b4768 + d0, 0x6b4770 + d0))     # 8 bytes between the startup table and c0ntw's data
 diff = [i for i in range(len(ref.d)) if ref.d[i] != new.d[i] and i not in mask]
 rl = sec['.reloc']; outside_reloc = [i for i in diff if not rl[3] <= i < rl[3] + rl[4]]

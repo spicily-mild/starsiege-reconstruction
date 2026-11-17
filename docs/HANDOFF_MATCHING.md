@@ -13,7 +13,7 @@ relinks from a delinked game object plus the original libraries; what is missing
 | M2 shim rebuild | **core proven** (giant object). Per-file objects (stage 4) not done. **runs to the main menu under Wine** (2026-11-17, see `STATUS.md`) |
 | M3 harness | first version: `tools/ssdiff`, `tables/match_status.csv`. No auto-fixer, no work queue, no integration build |
 | M4 | **met** 2026-11-17: TASM-built `m_matf` swapped in, exe identical outside the mask and `.reloc` order (`delink_retail.py --swap`, `STATUS.md`) |
-| M5+ | not started; `recon/` holds one file (`ml/m_matf.asm`) |
+| M5+ | not started; `recon/` holds `ml/m_matf.asm` and `sim/WinTools.cpp` (both swap in identically) |
 
 ## 2. Environment (all verified working)
 - Repo `~/claude/transfer/linux_kit/starsiege` (git; nothing is pushed; `recon/` and `tribes/` must never go to a public remote). `data/`, `work/`, `tribes/`, `recon/` are git-ignored.
@@ -64,7 +64,7 @@ objects split into 2+ blocks (`STATUS.md`, `scripts/reloc_runs.py`, `tables/relo
 `anc_<addr>` anchor publics for cross-object references). So a swap does not need the true file boundaries, and byte identity cannot validate a cut either.
 **What validates a boundary:** a compiled (or assembled) object that matches its range and swaps in with the exe still identical. The split map gets verified as files match.
 **Order of work:**
-1. **M4 (first swap): DONE 2026-11-17** (`--swap`; Tribes `m_matf.asm` minus its unused `FLOAT_2PI`). Remaining part of this step: cut the game object in three around `m_matf.asm` (1,333 B, no relocations, 3 exports `_m_Point3F_len/lenf/normalizef`), replace the middle object by the
+1. **M4 (first swap): DONE 2026-11-17** (`--swap`; Tribes `m_matf.asm` minus its unused `FLOAT_2PI`). C++ step DONE too (`WinTools.cpp`, see `STATUS.md`). Original text: cut the game object in three around `m_matf.asm` (1,333 B, no relocations, 3 exports `_m_Point3F_len/lenf/normalizef`), replace the middle object by the
    TASM-built `work/asm/m_matf.obj`, relink, same verdict as `delink_retail.py`. Then a small C++ TU whose functions are all `EXACT` in `calibrate.py` (not `stringTable.cpp`).
    Rules from stage 3 still hold: symbols that library modules reference keep their real names (`WinMain`, `_malloc` family, communals); type descriptors in code need `Seg.nodis`.
 2. **Bounded `.reloc` experiment (about half a day):** single objects with fixups in a known order, the same object with segments split differently, to find ILINK32's per-page rule.
