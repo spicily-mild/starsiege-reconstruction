@@ -1,0 +1,210 @@
+"""Delink one translation unit out of a linked PE into a relinkable OMF object (docs/DELINK.md, stage 2).
+
+Library use (see scripts/delink_test/run_stage2.py):
+    obj = delink_tu(pe, name, segments, ext_syms, publics)
+pe        : PE (below): the linked exe (sections, bytes at a virtual address, the .reloc entries)
+segments  : list of Seg(name, cls, attr, start, length, bss) in the order they appear in the object; `bss` segments carry no bytes
+ext_syms  : {address: symbol name} for everything outside the TU that the TU refers to (other objects, libraries, import thunks)
+publics   : [(name, address)] symbols of this TU that other objects refer to (must lie inside a segment)
+Returns the object file bytes.
+
+What it does (the algorithm of docs/DELINK.md):
+  * segment bytes are copied from the exe;
+  * every `.reloc` entry (an absolute 32-bit address) inside a segment becomes a fixup: target inside the TU -> segment-relative fixup to
+    that segment, target elsewhere -> external reference to the symbol at that address; the original value minus the symbol address
+    (the addend) is written into the data, as bcc32 does;
+  * rel32 calls/jumps in code segments whose target lies outside the TU (found with capstone, linear sweep) become self-relative
+    fixups to the external symbol; relative references inside the TU stay as bytes;
+  * sanity check: every `.reloc` entry inside code must fall on an operand of a decoded instruction (otherwise the sweep has drifted
+    or there is data in the code): reported in `warnings`;
+  * the object uses the record forms and the segment/group layout bcc32 uses (`scripts/omf.py`).
+Needs capstone: run with .venv/bin/python (`pip install capstone pefile` in the venv, tools/setup_linux.sh)."""
+import sys, os, struct, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import omf
+try:
+    import capstone
+except ImportError:
+    sys.exit('delink.py needs capstone: run it with .venv/bin/python (tools/setup_linux.sh creates the venv)')
+
+class Seg:
+    def __init__(self, name, cls, attr, start, length, bss=False, nodis=()):
+        # nodis: [(start, end)] data inside a code segment (Borland puts type descriptors `__tpdsc__` after the code): not disassembled
+        self.name, self.cls, self.attr, self.start, self.length, self.bss, self.nodis = name, cls, attr, start, length, bss, list(nodis)
+    @property
+    def end(self): return self.start + self.length
+    @property
+    def is_code(self): return self.cls == 'CODE'
+
+class PE:
+    def __init__(self, path):
+        self.d = open(path, 'rb').read(); d = self.d
+        pe = struct.unpack_from('<I', d, 0x3c)[0]; n = struct.unpack_from('<H', d, pe + 6)[0]; opt = struct.unpack_from('<H', d, pe + 20)[0]
+        self.base = struct.unpack_from('<I', d, pe + 52)[0]; self.pe = pe
+        self.secs = []
+        for i in range(n):
+            o = pe + 24 + opt + 40 * i; nm = d[o:o + 8].rstrip(b'\0').decode()
+            vs, va, rs, rp = struct.unpack_from('<IIII', d, o + 8); self.secs.append((nm, self.base + va, vs, rp, rs))
+        ra, rsz = struct.unpack_from('<II', d, pe + 24 + 96 + 5 * 8)
+        rp = next(s[3] for s in self.secs if s[0] == '.reloc'); self.relocs = []; pos = rp
+        while pos < rp + rsz:
+            pg, bs = struct.unpack_from('<II', d, pos)
+            if bs < 8: break
+            for k in range((bs - 8) // 2):
+                e = struct.unpack_from('<H', d, pos + 8 + 2 * k)[0]
+                if e >> 12 == 3: self.relocs.append(self.base + pg + (e & 0xfff))
+            pos += bs
+        # .reloc keeps the order in which the linker processed the fixups (page by page): that order is what a delinked object must
+        # reproduce, so remember it before sorting for range queries
+        self.reloc_order = {a: k for k, a in enumerate(self.relocs)}
+        self.relocs.sort()
+    def relocs_in(self, lo, hi):
+        """Relocation addresses in [lo, hi) in .reloc table order."""
+        import bisect
+        a, b = bisect.bisect_left(self.relocs, lo), bisect.bisect_left(self.relocs, hi)
+        return sorted(self.relocs[a:b], key=self.reloc_order.__getitem__)
+    def read(self, va, n):
+        for nm, b, vs, rp, rs in self.secs:
+            if b <= va < b + vs:
+                have = max(0, min(n, rs - (va - b))) if va - b < rs else 0
+                return self.d[rp + va - b: rp + va - b + have] + b'\0' * (n - have)
+        raise ValueError('address %#x not in the image' % va)
+    def u32(self, va): return struct.unpack('<I', self.read(va, 4))[0]
+    def uninitialised_fields(self):
+        """File offsets of the bytes ILINK32 leaves uninitialised (leaked linker memory; they differ between links of the same
+        objects whenever the objects' other content differs): the PE timestamp, the relocation/line-number pointer fields of every
+        section header (12 bytes each), TimeDateStamp + ForwarderChain of every import descriptor (8 bytes each), and the pad byte after
+        every odd-length DLL / import name.
+        docs/TOOLCHAIN.md: the relinked exe is compared with these masked, and a last step may copy them from the target."""
+        d, pe = self.d, self.pe; n = struct.unpack_from('<H', d, pe + 6)[0]; opt = struct.unpack_from('<H', d, pe + 20)[0]
+        m = set(range(pe + 8, pe + 12))
+        for i in range(n):
+            o = pe + 24 + opt + 40 * i; m.update(range(o + 0x18, o + 0x24))
+        a, sz = struct.unpack_from('<II', d, pe + 24 + 96 + 8)
+        def off(r):
+            for nm, b, vs, rp, rs in self.secs:
+                if b - self.base <= r < b - self.base + max(vs, rs): return rp + r - (b - self.base)
+        if a:
+            o = off(a)
+            while struct.unpack_from('<I', d, o + 12)[0]:
+                m.update(range(o + 4, o + 12))                               # TimeDateStamp, ForwarderChain
+                e = off(struct.unpack_from('<I', d, o + 12)[0]); n = d.index(b'\0', e)
+                if (n - e + 1) % 2: m.add(n + 1)                             # pad byte after an odd-length DLL name
+                k = 0; fo = off(struct.unpack_from('<I', d, o)[0] or struct.unpack_from('<I', d, o + 16)[0])
+                while struct.unpack_from('<I', d, fo + 4 * k)[0]:
+                    v = struct.unpack_from('<I', d, fo + 4 * k)[0]
+                    if not v & 0x80000000:
+                        e = off(v); n = d.index(b'\0', e + 2)
+                        if (n - e - 2 + 1) % 2: m.add(n + 1)                 # pad byte after an odd-length import name
+                    k += 1
+                o += 20
+        return m
+    def section(self, name): return next(s for s in self.secs if s[0] == name)
+
+def delink_tu(pe, name, segments, ext_syms, publics, warnings=None):
+    warnings = warnings if warnings is not None else []
+    segs = segments
+    def seg_of(a):
+        for i, s in enumerate(segs):
+            if s.start <= a < s.end: return i
+        return None
+    data = {i: bytearray(pe.read(s.start, s.length)) for i, s in enumerate(segs) if not s.bss}
+    syms_sorted = sorted(ext_syms)
+    import bisect
+    def ext_for(addr, what):
+        """(name, addend): exact symbol, else the nearest symbol below within 64 KB (an offset into it)."""
+        if addr in ext_syms: return ext_syms[addr], 0
+        k = bisect.bisect_right(syms_sorted, addr) - 1
+        if k >= 0 and addr - syms_sorted[k] < 0x10000:
+            warnings.append('%s: %#x is inside/after symbol %s (+%#x)' % (what, addr, ext_syms[syms_sorted[k]], addr - syms_sorted[k]))
+            return ext_syms[syms_sorted[k]], addr - syms_sorted[k]
+        raise KeyError('no symbol for %#x (%s)' % (addr, what))
+    externs = []; ext_idx = {}
+    def ext(nm):
+        if nm not in ext_idx: externs.append(nm); ext_idx[nm] = len(externs)
+        return ext_idx[nm]
+    fix = collections.defaultdict(list)       # seg index -> [(offset, m, tm, tdatum_or_name)]  (resolved to indices at emit time)
+    covered = collections.defaultdict(set)    # seg index -> operand byte offsets covered by decoded instructions
+    # 1. absolute relocations inside segments
+    for i0, s0 in enumerate(segs):
+      if s0.bss: continue
+      for r in pe.relocs_in(s0.start, s0.end):
+        i = i0
+        off = r - segs[i].start; v = pe.u32(r); t = seg_of(v)
+        if t is not None:
+            fix[i].append((off, 1, 0, t)); struct.pack_into('<I', data[i], off, v - segs[t].start)
+        else:
+            nm, add = ext_for(v, 'abs reloc at %#x' % r)
+            fix[i].append((off, 1, 2, nm)); struct.pack_into('<I', data[i], off, add)
+    # 2. rel32 calls/jumps leaving the TU, from a linear sweep of the code segments
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
+    for i, s in enumerate(segs):
+        if not s.is_code: continue
+        pieces = [(s.start, s.end)]
+        for a0, b0 in sorted(s.nodis):
+            nxt = []
+            for p0, p1 in pieces:
+                if b0 <= p0 or a0 >= p1: nxt.append((p0, p1)); continue
+                if p0 < a0: nxt.append((p0, a0))
+                if b0 < p1: nxt.append((b0, p1))
+            pieces = nxt
+        relset = {r - s.start for r in pe.relocs_in(s.start, s.end) if not any(a0 <= r < b0 for a0, b0 in s.nodis)}
+        for p0, p1 in pieces:
+            code = bytes(pe.read(p0, p1 - p0))
+            for ins in md.disasm(code, p0):
+                op = ins.bytes[0]
+                off = ins.address - s.start
+                rel_at = None
+                if op in (0xE8, 0xE9) and ins.size == 5: rel_at = 1
+                elif op == 0x0F and 0x80 <= ins.bytes[1] <= 0x8F and ins.size == 6: rel_at = 2
+                enc = ins.encoding
+                if enc.imm_offset: covered[i].update(range(off + enc.imm_offset, off + enc.imm_offset + enc.imm_size))
+                if enc.disp_offset: covered[i].update(range(off + enc.disp_offset, off + enc.disp_offset + enc.disp_size))
+                if rel_at is None: continue
+                disp = struct.unpack_from('<i', ins.bytes, rel_at)[0]; target = (ins.address + ins.size + disp) & 0xffffffff
+                if seg_of(target) is not None: continue      # stays inside the TU: relative bytes are preserved by contiguity
+                nm, add = ext_for(target, 'rel32 at %#x' % ins.address)
+                fix[i].append((off + rel_at, 0, 2, nm)); struct.pack_into('<I', data[i], off + rel_at, add)
+        stray = [o for o in relset if o not in covered[i]]
+        if stray: warnings.append('%s: %d .reloc entries not on a decoded operand (data in code or sweep drift), first at %#x'
+                                  % (s.name, len(stray), s.start + min(stray)))
+    # 3. object records
+    big = any(s.length >= 0x10000 for s in segs)
+    # LNAMES in bcc32's order: first segment name and class, then '' (the overlay name), then each further segment's name and class,
+    # with DGROUP right after the first DATA-class segment
+    ordered = []
+    for s in segs:
+        for x in (s.name, s.cls):
+            if x not in ordered: ordered.append(x)
+        if '' not in ordered: ordered.append('')
+        if s.cls == 'DATA' and 'DGROUP' not in ordered: ordered.append('DGROUP')
+    if 'DGROUP' not in ordered and any(s.cls == 'BSS' for s in segs): ordered.append('DGROUP')
+    ln = lambda x: ordered.index(x) + 1
+    o = omf.theadr(name) + omf.lnames(ordered)
+    for s in segs: o += omf.segdef(s.attr, s.length, ln(s.name), ln(s.cls), ln(''), big=big)
+    dg = [k + 1 for k, s in enumerate(segs) if s.cls in ('DATA', 'BSS')]
+    if dg: o += omf.grpdef(ln('DGROUP'), sorted(dg, key=lambda k: segs[k - 1].cls != 'BSS'))   # bcc32: _BSS first, then _DATA
+    ext_pending = len(o)
+    # EXTDEF must come before the fixups that use it: collect names first (deterministic order of first use, by segment then offset)
+    for i in sorted(fix):
+        for off, m, tm, tgt in sorted(fix[i]):
+            if tm == 2: ext(tgt)
+    if externs: o += omf.extdef([(n, 0) for n in externs])
+    pubs = {}
+    for nm, a in publics:
+        i = seg_of(a)
+        if i is None: raise ValueError('public %s at %#x is outside the TU' % (nm, a))
+        pubs.setdefault(i, []).append((nm, a - segs[i].start, 0))
+    for i in sorted(pubs): o += omf.pubdef(0, i + 1, pubs[i], big=big)
+    for i, s in enumerate(segs):
+        if s.bss: continue
+        fl = list(fix.get(i, []))                           # insertion order = .reloc table order (absolute), then rel32
+        for c0 in range(0, s.length, 1024):
+            chunk = bytes(data[i][c0:c0 + 1024]); o += omf.ledata(i + 1, c0, chunk, big=big)
+            fx = []
+            for off, m, tm, tgt in fl:
+                if c0 <= off < c0 + 1024:
+                    fx.append((m, 9, off - c0, 5, None, tm, (tgt + 1) if tm == 0 else ext_idx[tgt], None))
+            if fx: o += omf.fixupp32(fx)
+    o += omf.encode(0x8B, bytes([0]))
+    return o

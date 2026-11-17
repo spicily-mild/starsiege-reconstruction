@@ -1,6 +1,6 @@
 # Delink / shim rebuild (plan §3): design and measured facts — 2026-11-16
 
-**Status: stage 1 passed (below); stage 2 test program ready (below), delinker not written; stages 3-5 open.**
+**Status: stages 1 and 2 PASSED (below); `scripts/delink.py` exists for one TU; stages 3-5 open.**
 
 Goal of M2: turn the retail exe back into relinkable objects and relink them with ILINK32 into the same bytes (except the
 timestamp, `TOOLCHAIN.md`), so a compiled TU can later replace its delinked original. **No delinker exists yet.** This
@@ -92,6 +92,33 @@ LEDATA from the exe bytes; every `.reloc` entry inside a segment becomes a segme
 addend in the bytes) or an external reference (target in another object: its symbol name, addend in the bytes); relative calls/jumps whose
 target is outside the TU (found by disassembly, capstone is in `.venv`) become self-relative external fixups with a zero addend; PUBDEFs for
 the TU's symbols that others reference; startup-table entries pointing into the TU move into its own `_INIT_`/`_EXIT_` segment.
+
+## Stage 2 result (2026-11-16): PASS: a TU delinked out of a linked exe relinks byte-identically
+`.venv/bin/python scripts/delink_test/run_stage2.py` delinks `tbody` (code, data, BSS, startup entry) out of `work/delink2/t.exe` with
+`scripts/delink.py`, relinks it with the real `tmain.obj`, `c0w32.obj` and the libraries, and compares with `t.exe`. **PASS: identical
+except 77 bytes that ILINK32 leaves uninitialised, none outside that set.** `.text`, `.data`, `.tls`, `.rdata`, `.edata`, `.idata` (names,
+order, hints), `.reloc` and every header field are identical. The mask (`PE.uninitialised_fields`, 130 bytes = 0.22% of the file) was derived
+from a control: relinking the *original* objects in a fresh directory differs from the first link only inside it (15 bytes, 0 outside).
+The uninitialised bytes are leaked linker memory (ASCII fragments such as "ilab", "requ"): the PE timestamp (4), the
+PointerToRelocations/Linenumbers/Number fields of every section header (12 each), TimeDateStamp + ForwarderChain of every
+import descriptor (8 each), and the pad byte after every odd-length import/DLL name. They depend on what the linker had read
+before, so they cannot be reproduced from the objects; a last step may copy them from the target exe.
+What `delink.py` does, and what the stage taught:
+- Segments (`_TEXT`, `_DATA`, `_BSS`, `_INIT_`) are written with bcc32's names, attributes, group (`DGROUP`: `_BSS`, `_DATA`) and record forms;
+  data bytes come from the exe; fixups follow the algorithm above. It needs capstone (`.venv/bin/python`).
+- **Type descriptors (`__tpdsc__`) are in the code segment**, right after the TU's functions (t.map: `__tpdsc__[Sq]` at 0001:0234), not in
+  data; vtables are in data after `_DATA` (`Sq` 0002:014C, `Shape` 0002:0160). So a TU's `.text` range ends with its type descriptors
+  (data inside code: pass them as `nodis` so the disassembler skips them; retail: their addresses come from the RTTI `tpid` fields).
+- **Fixup order matters:** the linker writes `.reloc` entries in the order it processes fixups (bcc32's order, not address order). The exe's
+  own `.reloc` table keeps that order, so the delinker emits absolute fixups in table order (`PE.relocs_in`). Sorted by address, 3 `.reloc` bytes differed.
+- The export directory stores the **output file name**: relink under the same name (`t.exe`), in its own directory, or `.edata` and
+  some header fields shift.
+- External index space: `COMDEF` names come before `EXTDEF` names; external reference order follows first use.
+- The sanity check (every `.reloc` entry in code must sit on a decoded operand) found no stray entries for this TU.
+Not exercised yet (stage 3, retail): the TU's symbol names for externals (here taken from the original object: retail needs the
+library scans plus the name tables), import thunk order, BSS ranges (here from the SEGDEF length; retail: from references and link
+order), large TUs (LEDATA chunking, 64 KB+ segments in the 32-bit record forms: stage 1 showed the linker accepts them), TUs with
+exception tables or `_EXIT_` entries, several TUs at once (shared vtables defined by exactly one TU), the original startup-table order across TUs.
 
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by

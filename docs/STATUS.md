@@ -38,10 +38,11 @@
   byte-identical to retail**, incl. whole modules `m_matf`, `rn_persp` (code+data), `p_rastdc`, `b_blit`, `ts_fast`. 22 code ranges
   (34,665 B = 1.25% of `.text`) are now `exact` rows in `split_map.csv`; `match_status.csv` marks 50 more functions matching (54 total,
   13,992 B by function; 34,665 B by whole module). First real byte matches of the project. `docs/TOOLCHAIN.md` "Assembler".
-- **Delink stage 2 prepared (2026-11-16):** `sh scripts/delink_test/build.sh` builds a two-file test program (vtables, static ctor, imports, RTL calls) into
-  `work/delink2/t.exe`; layout rules measured (`DELINK.md`). Fixed a trap: **ILINK32 needs a response file** (the object after `c0w32.obj+` is
-  dropped on the command line; earlier hello-world links lacked the user object, the header findings still hold when re-done).
-- **Next step:** write `scripts/delink.py` for one TU (algorithm in `DELINK.md`), relink with `tmain.obj`, compare with `t.exe`; then retail.
-  Also: compile coverage (generated `*.strings.h` are in `tribes/.../data`, DirectX headers in `tribes/darkstar/DirectX/inc`); rest of M3;
-  finish data split; `rn_filln.asm` (48%) is a changed module worth a look. Pending: pair 846 unpaired names.
+- **Delink stage 2 PASSED (2026-11-16):** `scripts/delink.py` delinks one TU (code, data, BSS, startup entry) out of a linked exe; relinked with the other
+  object and the libs it equals the original except 77 bytes ILINK32 leaves uninitialised (mask = 130 bytes, 0.22%; control-verified).
+  `.venv/bin/python scripts/delink_test/run_stage2.py`. Findings (`DELINK.md`): type descriptors live in `.text` after the TU's code, `.reloc`
+  order = fixup order, export dir stores the output name, import-table junk bytes. ILINK32 needs a response file.
+- **Next step:** stage 3 on retail: external symbol names (library scans + name tables), import thunk order, BSS ranges, large TUs; delink
+  one real TU (start with an exact asm module such as `m_matf`, then a small C++ TU) and relink the whole exe. Also: compile coverage;
+  rest of M3; finish data split; `rn_filln.asm` (48%); pair 846 unpaired names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

@@ -135,7 +135,7 @@ Linking a test program both ways and comparing the PE with retail 1.000 (`TOOLCH
 | linker version / subsystem version | 2.25 / 4.0 (from `-V4.0`) | 2.25 / 4.0 | 2.25 / 4.0 |
 Also equal everywhere: image base 0x400000, section alignment 0x1000, file alignment 0x200, header size 0x400, stack
 0x100000/0x2000, heap 0x100000/0x1000, characteristics 0x818e. So the retail exe was linked by **ILINK32** (`tools/ilink32`).
-**Timestamp:** the PE timestamp is a time-dependent garbage value (retail 0x75892657 = 2032; two ILINK32 runs of the same
+**Timestamp** (and more: see "Uninitialised bytes" below): the PE timestamp is a time-dependent garbage value (retail 0x75892657 = 2032; two ILINK32 runs of the same
 input differ in exactly 2 bytes, the timestamp). Every other byte of the output is deterministic, so a relink can only be
 "identical except the timestamp"; patch the field to 0x75892657 as a last step.
 
@@ -157,3 +157,10 @@ object code for these modules (the 5.0/5.2 difference does not matter for them).
 16-byte anchor anywhere in retail (probably modules the Starsiege link does not contain: `c_raster`, `p_rastn`, `r_raster`, `m_atan`, `m_atrig`, `m_bscan`,
 `m_div`, `m_fix`, `m_log`, `m_map`, `m_mul`, `cpuid`, `stdlib`), and `rn_filln` matches 48% (a changed or different version); small `_DATA`
 segments are ambiguous. These 22 code ranges are the first complete translation units confirmed byte for byte: split map rows with confidence `exact`.
+
+## Uninitialised bytes in ILINK32 output (2026-11-16)
+Besides the timestamp, ILINK32 leaves some bytes uninitialised (leaked memory; ASCII fragments appear): the PointerToRelocations/Linenumbers
+and counts of each section header (12 bytes each), TimeDateStamp + ForwarderChain of each import descriptor (8 bytes each), and the pad
+byte after odd-length import and DLL names. On the two-file test exe that is 130 bytes (0.22%). They depend on what the linker read, so two links
+of different-but-equivalent inputs differ there (a control relink of the *original* objects differs only there). `delink.PE.uninitialised_fields()`
+lists them; a relink is "identical" when it matches outside that set (`DELINK.md` stage 2).
