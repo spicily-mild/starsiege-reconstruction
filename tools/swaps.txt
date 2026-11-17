@@ -33,3 +33,6 @@ recon/sim/code/simPreLoadManager.cpp   598844 6efa50
 recon/common/code/simTrigger.cpp        671d9c 714bf8
 recon/sim/code/simVolume.cpp            589b14 6ecdd4
 recon/core/code/resManager.cpp          560620 6e9ea0
+recon/ts3/code/ts_shape.cpp             615434 7007ac
+recon/sim/code/netGhostManager.cpp      66fc5c 7144e4
+recon/console/code/consoleInternal.cpp  5d4d5c 6fb8b8
