@@ -34,7 +34,10 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
 - UNPLACED is not "absent from retail". `work/out1000/functions.csv` merges short functions into a neighbour or its constant
   pool (a 1-byte empty function, a 7-byte one after a float constant). Before deleting a function, read tu_report's `hint:`
   lines (retail extent longer than compiled, next functions UNPLACED) and the trailing bytes in `funcdiff` (code after the
-  constants). ts_camera: all 6 "missing" functions were there.
+  constants). ts_camera: all 6 "missing" functions were there; ts_CelAnimMesh's empty `validateFace` (8 B before `render`)
+  too. A relink that shifts by a few bytes right at the file's start or end usually means such a function was cut off.
+- `_DATA xN` (pattern occurs N times, e.g. a header string every file has): port_file places it itself when one hit lies between
+  the neighbouring swapped files' data and has pointers the file's own code uses; otherwise it lists the candidates.
 - Borland reloads a reference/pointer local before every use. A temp that is stored but whose target is then written
   directly through `this` matched as `T &r = (T &)member; (T &)member = v;` (ts_camera getTOS); try_variants finds such forms.
 - Borland compiles code after a `return` (no dead-code removal): Tribes code made unreachable later still shows up as extra bytes.

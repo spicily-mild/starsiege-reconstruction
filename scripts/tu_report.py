@@ -167,6 +167,15 @@ for obj in sorted(os.path.join(objdir, x) for x in os.listdir(objdir) if x.endsw
         # A retail extent longer than the compiled function, followed in source order by UNPLACED functions: those functions are
         # probably inside it (functions.csv merges short ones into a neighbour or its constant pool). Not proof they are missing.
         short = lambda g: g['sym'][1:].split('$')[0] + '(' + g['sym'].split('$')[-1][3:][:14] + ')'
+        lead = []
+        for g in fs:
+            if 'addr' in g: break
+            lead.append(g)
+        if lead and len(lead) < len(fs):
+            first = fs[len(lead)]; n = sum(len(g['cb']) for g in lead)
+            print('hint: %d UNPLACED before the first placed function %s at %x (%s; %d B compiled): look in retail just before %x;'
+                  ' an empty function there is a few bytes (push ebp/mov ebp,esp/pop ebp/ret N), not absent'
+                  % (len(lead), short(first), first['addr'], ', '.join('%s %d B' % (short(g), len(g['cb'])) for g in lead), n, first['addr']))
         for k, f in enumerate(fs):
             if 'addr' not in f: continue
             run, nxt = [], None

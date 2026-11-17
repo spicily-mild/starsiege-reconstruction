@@ -7,17 +7,17 @@ Continue the Starsiege matching-build project. Read CLAUDE.md, then docs/STATUS.
 docs/HANDOFF_MATCHING.md. Don't read other docs whole; search them when a task needs them.
 
 Before any work, run `tools/check_state --full` (about 4 minutes, run it in the background). It must print
-ALL CHECKS PASSED, with the line "M4+: 53 recon files swapped in at once ..., 0 of them outside .reloc"
+ALL CHECKS PASSED, with the line "M4+: 56 recon files swapped in at once ..., 0 of them outside .reloc"
 (note the comma: the check now tests ", 0 of them"). If it doesn't, find out why before changing anything
 (`python3 -I scripts/anchor_shift.py` shows where a failed relink first shifts).
 
-Current state: 53 source files (Tribes files, many back-ported to the 1999 version, plus 1999 headers in
+Current state: 56 source files (Tribes files, many back-ported to the 1999 version, plus 1999 headers in
 recon/include/) replace their bytes in a relink of the retail 1.000 exe, all in one link. The exe stays
-identical outside a 541-byte uninitialised mask and the .reloc order. `scripts/swap_coverage.py`: 275,792 B = 9.94% of game code, 5.42% of game data.
+identical outside a 541-byte uninitialised mask and the .reloc order. `scripts/swap_coverage.py`: 314,811 B = 11.35% of game code, 5.53% of game data.
 
 Task: keep back-porting Tribes files to the 1999 version, closest first.
-1. Queue: tables/tu_report.csv (skip files in tools/swaps.txt). The 1999 TS::Camera is done (ts_camera swaps in), so next the
-   Camera users (itrinstance, ts_PointArray, ts_CelAnimMesh; PROGRESS_LOG has notes; open: getCC), gsdevice, gOGLSfc, netCSDelegate, ...
+1. Queue: tables/tu_report.csv (skip files in tools/swaps.txt). The 1999 TS::Camera is done (ts_camera, ts_PointArray, itrinstance,
+   ts_CelAnimMesh swap in). Re-run compile_coverage.py and tu_report.py first; open: getCC. Then gsdevice, gOGLSfc, netCSDelegate, ...
    Consider widening `compile_coverage.py` past 72 TUs (re-run it and tu_report.py after that).
 2. For each file, use the backport skill (.claude/skills/backport): `scripts/port_file.py NAME --init` (copy, build, report,
    find_whole, swaps.txt line), `scripts/funcdiff.py work/m4/NAME.obj SYM` per differing function, edit until the table is empty,

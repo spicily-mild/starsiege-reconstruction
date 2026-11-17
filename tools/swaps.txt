@@ -54,3 +54,4 @@ recon/gfx/code/gOGLDev.cpp       645ab0 70e4dc
 recon/ts3/code/ts_camera.cpp     6044d4
 recon/ts3/code/ts_PointArray.cpp 60e1d4
 recon/interior/code/itrinstance.cpp 5f64f0 6ffff8
+recon/ts3/code/ts_CelAnimMesh.cpp 605ea0 700320

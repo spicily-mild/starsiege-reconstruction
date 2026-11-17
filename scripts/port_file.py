@@ -7,6 +7,8 @@ usage: .venv/bin/python scripts/port_file.py NAME [--init] [--all] [--disp|--dis
   --all       list every function (default: only the ones not EXACT/CALLS, plus a tally)
   --disp      pass through to tu_report.py (offset table compiled vs retail)
 Output: compile errors (first 15) or the function table, the find_whole line, and the swaps.txt line when the object is whole.
+When _TEXT is whole but _DATA occurs several times, the hit between the neighbouring swapped files' data whose pointers match
+the file's own code is chosen (place_data); otherwise the candidates are listed.
 Next step after that: tools/check_state --m4 while iterating, tools/check_state --full before a commit."""
 import glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +59,47 @@ if any(l.strip() for l in rest): print('\n'.join(rest))
 fw = subprocess.run([PY, ROOT + '/scripts/find_whole.py', ROOT + '/work/m4', name], capture_output=True, text=True).stdout.strip()
 print(fw)
 m = re.match(r'WHOLE\s+\S+\s+_TEXT (\S+)\s+_DATA (\S+)', fw)
+
+def place_data(text_addr):
+    """_DATA occurs several times (e.g. a header string every file has): keep the hits between the neighbouring swapped files'
+    data (data follows code order), then prefer the hit whose relocated dwords point where the file's own retail code points."""
+    sys.path.insert(0, ROOT + '/scripts'); import calibrate as c
+    pubs, segs, fix, names = c.parse_omf(ROOT + '/work/m4/%s.obj' % name)
+    seg = {sn: si for si, sn in names.items()}
+    dat, tx = bytes(segs[seg['_DATA']]), bytes(segs[seg['_TEXT']])
+    exe = c.load_exe(); d, secs = exe; reg = {b: (sz, rp) for b, sz, rp in secs}
+    blob = d[reg[0x6b4000][1]:reg[0x6b4000][1] + reg[0x6b4000][0]]
+    fm = fix.get(seg['_DATA'], set())
+    pat = b''.join(b'.' if i in fm else re.escape(dat[i:i + 1]) for i in range(len(dat)))
+    hits = [0x6b4000 + x.start() for x in re.finditer(b'(?=' + pat + b')', blob, re.S)]
+    lo, hi = 0, 1 << 32                                                 # neighbours in tools/swaps.txt, by _TEXT address
+    for l in open(ROOT + '/tools/swaps.txt'):
+        f = l.split()
+        if l.startswith('#') or len(f) < 3 or f[0] == rel: continue
+        t, da = int(f[1], 16), int(f[2], 16)
+        if t < text_addr: lo = max(lo, da)
+        elif t > text_addr: hi = min(hi, da)
+    win = [h for h in hits if lo < h < hi]
+    def starts(fs):                                                     # dword starts: each run of fixup bytes, in steps of 4
+        out, o = [], None
+        for x in sorted(fs):
+            if o is None or x >= o + 4:
+                if all(x + k in fs for k in range(4)): out.append(x); o = x
+        return out
+    rt = c.retail_bytes(exe, text_addr, len(tx))
+    targets = {int.from_bytes(rt[o:o + 4], 'little') for o in starts(fix.get(seg['_TEXT'], set())) if o + 4 <= len(rt)}
+    score = {h: sum(int.from_bytes(c.retail_bytes(exe, h + o, 4), 'little') in targets for o in starts(fm)) for h in win}
+    best = [h for h in win if score[h] == max(score.values())] if win else []
+    print('_DATA: %d hits, %d between the neighbours\' data (%x..%x)%s' % (len(hits), len(win), lo, hi if hi < 1 << 32 else 0,
+          ''.join('\n  %x  %d of %d pointers also used by this file\'s code' % (h, score[h], len(starts(fm))) for h in win)))
+    return best[0] if len(best) == 1 and score[best[0]] > 0 else None
+
+seg_text, seg_data = (m.group(1), m.group(2)) if m else (None, None)
+mt = re.match(r'\s*\S+\s+_TEXT ([0-9a-f]+)\s+_DATA x\d+', fw)
+if not m and mt and not bad:                                            # code whole, data ambiguous: place it by neighbours/pointers
+    da = place_data(int(mt.group(1), 16))
+    if da: seg_text, seg_data = mt.group(1), '%x' % da; print('_DATA placed at %s' % seg_data)
+    else: print('_DATA not placed: no unique hit with matching pointers; choose by hand')
 listed = any(l.split()[:1] == [rel] for l in open(ROOT + '/tools/swaps.txt') if not l.startswith('#'))
 if listed: print('already in tools/swaps.txt')
-elif m and not bad: print('add to tools/swaps.txt:  %-32s %s %s' % (rel, m.group(1), '' if m.group(2) == '-' else m.group(2)))
+elif seg_text and not bad: print('add to tools/swaps.txt:  %-32s %s %s' % (rel, seg_text, '' if seg_data == '-' else seg_data))

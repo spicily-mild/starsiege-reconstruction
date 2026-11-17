@@ -5,9 +5,11 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 - **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte
   uninitialised-byte mask and the order of `.reloc` entries; the relinked exe runs to the main menu under Wine (like retail).
 - **Fourth session:** the 1999 `TS::Camera` layout is in `recon/include/ts_camera.h` (one TOC stack, lazy TOW/TOS, no fCC; evidence in
-  PROGRESS_LOG) and `ts_camera` swaps in (24/24): **53 files, 275,792 B = 9.94% of game code**. New tools: `scripts/try_variants.py`,
-  `tu_report --file` `hint:` lines (UNPLACED functions inside a longer neighbour); skill and HANDOFF §8 traps 15-16.
-- **M4** met, **M5 in progress: 53 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
+  PROGRESS_LOG); `ts_camera`, `ts_PointArray`, `itrinstance` (+1999 `ITRCollision`), `ts_CelAnimMesh` swap in: **56 files,
+  314,811 B = 11.35% of game code, 23,172 B = 5.53% of data**; all 30 `.reloc` pages fully inside recon files in retail order. New tools: `scripts/try_variants.py`,
+  `tu_report --file` `hint:` lines (UNPLACED functions inside a longer neighbour), `port_file` places an ambiguous `_DATA`;
+  skill and HANDOFF §8 traps 15-16.
+- **M4** met, **M5 in progress: 56 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
   `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). Third session added ts_material, simTreeView, gwCanvas, ircClient,
   simBase, gOGLDev (46 -> 52 files; `swap_coverage.py`: 269,188 B = **9.70% of game code**, 22,684 B = 5.42% of game data). `.reloc` order: solved in
   practice (pages fully inside recon files keep retail's order, `scripts/reloc_pages.py`).
@@ -21,8 +23,8 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   PreToolUse hook blocking `recon/include` / `delink_retail.py` edits while check_state runs. See `HANDOFF_MATCHING.md` §6/§7.
 
 **Next (in order):**
-1. Queue (closest first, from `tables/tu_report.csv`): the TS::Camera users now unblocked (itrinstance, ts_PointArray, ts_CelAnimMesh:
-   21/25 exact, notes in PROGRESS_LOG; open: how 1999 callers get `getCC()`), then gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet, ... Widen `compile_coverage.py`
+1. Re-run `compile_coverage.py` + `tu_report.py` first (the 1999 Camera/ITRCollision headers change many TS/Interior scores);
+   open: how 1999 callers get `getCC()` (grdRender, simInterior). Then the queue (closest first, from `tables/tu_report.csv`): gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet, ... Widen `compile_coverage.py`
    past the top 72 TUs: only 13 of the 72 are left.
 2. Re-run `compile_coverage.py` + `tu_report.py` (the Camera header changes most TS files' scores).
 3. Parked: `simGuiTextWrap` (code exact; retail has no `_DATA` for it, open why), `streamio` (other code where `writeString` was).

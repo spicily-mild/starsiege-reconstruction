@@ -67,7 +67,7 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 `.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
 (code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
 -> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
-**Queue (fourth session):** `ts_camera` done (1999 Camera in `recon/include/ts_camera.h`); TS::Camera users first (itrinstance, ts_PointArray, ts_CelAnimMesh),
+**Queue (fourth session):** `ts_camera`, `ts_PointArray`, `itrinstance`, `ts_CelAnimMesh` done; re-run coverage/tu_report, then (itrinstance, ts_PointArray, ts_CelAnimMesh),
 then gsdevice, gOGLSfc, netCSDelegate, simStarField, MissionEditor, simPlanet. Widen `compile_coverage.py` beyond 72 TUs for more files.
 **Camera (done):** one TOC stack at +0x10c, TOW +0xa4 recomputed per call, TOS +0xd8 cached under flag +0x132, no fCC (getCC open). Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
 [--members]`, `objdis.py`, `swap_coverage.py`. Parked: `simGuiTextWrap` (no `_DATA` in retail, see PROGRESS_LOG), `streamio`.
@@ -94,7 +94,8 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
   6. `/fewer-permission-prompts` to allowlist the common read-only commands.
   7. (2026-11-17, after ts_camera) `scripts/try_variants.py NAME FILE VARIANTS`: rebuild once per spelling of a snippet, one summary
      line each, file restored; `tu_report.py --file` prints `hint:` lines when a DIFF function's retail extent is longer than compiled
-     and the next functions in source order are UNPLACED (they are probably inside it).
+     and the next functions in source order are UNPLACED (they are probably inside it), and for UNPLACED functions before the
+     first placed one. `port_file.py` places an ambiguous `_DATA` (`xN`) by neighbours and pointers (place_data).
 
 ## 8. Traps already hit (each cost time)
 1. ILINK32 on the command line drops the object after `c0w32.obj+`: always a response file. The relinked exe's export name must equal the output file name.

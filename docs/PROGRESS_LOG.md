@@ -211,3 +211,13 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     without `hitSolidNode` (RTTI 156 B, Tribes 160: ctor 0x5fe430 puts `geometry` at +0x8c right after `stepHeight` +0x88;
     `collide(Box3F)` 0x5ff42a never sets such a flag). `recon/include/itrcollision.h`. `getTOW()` uses the same reference-local
     spelling as `getTOS()` (`ITRInstance::startRender` 0x5f6528).
+- **Fourth session, continued: `ts_CelAnimMesh` swaps in** (24/24, `_TEXT` 0x605ea0, `_DATA` 0x700320). 1999 differences (retail evidence):
+  - `faceVisibility` is inline: retail `render` (0x605ea8) has the face test in its loop; `validateFace` stays out of line (empty in
+    release: 8 bytes at 0x605ea0, `push ebp/mov ebp,esp/pop ebp/ret 4`). First tried as inline too: the relink then shifted by -8 B.
+  - `render`: no `fMaterial != -1` test; remembers the previous face's material and calls the material's +4 renderer (`render`) for a
+    change or when `Material::noConstAlpha` (0x75db0c) is set, else the +8 renderer (new inline `Material::renderNext`, name a guess);
+    calls `Material::finishRender()` (0x60b2e8) after the face loop. This settles which `Material` renderer pointer is which.
+  - `setCommonScale` (0x608c4c): the `dynamic_cast` result is not kept (a bare cast expression matches; found with try_variants).
+  - Correction to the third-session note: 0x605d44 / 0x605d78 / 0x605ddc are OrthographicCamera functions (ts_camera), not CelAnimMesh.
+  - `_DATA` (16 B: two pointers + the header string `"%8d %s\n"`) occurs 291 times; 0x700320 is the hit whose second pointer
+    (0x4649cc, CelAnimMesh's type descriptor) is also used by its code. `port_file.py` now does this choice itself (place_data).
