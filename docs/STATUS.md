@@ -7,6 +7,9 @@
 - **Setup (2026-11-16):** BC5.02 (bcc32 5.2, tlink32 2.0.68) installed in `~/.wine-bc5/drive_c/BC5` (copied from the ISO's `BC5/`; CFGs repointed D:→C:); compile+link+run of a hello-world works. `tools/check_target` verifies exe hash, tribes commit and bcc32.
 - **Calibration (2026-11-16):** `scripts/calibrate.py` (writes `work/cal/`). Tribes makefile flags give
   94/172 exact vs retail, best of 16 sets; M0 exit test met. Details and caveats: `docs/TOOLCHAIN.md`.
-- **Next step:** study the 98-99% near misses and the 16 NOSYM functions (`work/cal/results.csv`); identify
-  the RTL (`cw32mt.lib`, `c0w32.obj`) per plan 1.4; then start M1/M2 (split map).
+- **Near misses studied (2026-11-16):** `docs/TOOLCHAIN.md` "Near-miss study". 117/172 match counting
+  intra-TU call targets; no sign of a wrong flag set. Found: ctor/dtor mislabels in `verified_matches.csv`
+  (2nd address of a duplicated ctor name is likely the dtor), `m_qsort` register convention in retail.
+- **Next step:** fix the ctor/dtor names in the table (owner decision: edit `verified_matches.csv`?); the 16
+  NOSYM functions; identify the RTL (`cw32mt.lib`, `c0w32.obj`) per plan 1.4; then M1/M2 (split map).
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

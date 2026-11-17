@@ -10,7 +10,8 @@ Method
   * Each TU is compiled with `tools/bcc32 <flags> -c`; the OMF .obj is parsed here (PUBDEF/LEDATA/FIXUPP).
     FIXUPP locations (absolute addresses, rel32 call/jump targets) are masked on both sides.
   * Function extent in retail = = the 1.004 function size (next start in data/ghidra_export/index.tsv, a 1.004 export),
-    minus trailing padding (0xCC/0x90/0x00).  A function is EXACT when length and all unmasked bytes agree.
+    minus trailing padding (0xCC/0x90/0x00).  A function is EXACT when length and all unmasked bytes agree;
+  EXACT+calls also forgives the rel32 targets of calls/jumps resolved inside the TU (layout, not codegen).
   * Overloads/ctor variants: every public symbol with the right mangled prefix is tried; the best one counts.
 Output: work/cal/<set>/ (objs), work/cal/results.csv (per function x set), table on stdout.
 Everything here is a reconstruction experiment; a flag set is only a candidate until >=10 functions match.
@@ -219,21 +220,30 @@ def glob_inc():
     return out
 
 def compare(cand_bytes, mask, ret):
+    """-> (pct, exact, exact_calls).  exact_calls: equal except rel32 targets of E8/E9 calls/jumps that
+    the compiler resolved inside the TU (no fixup, so the distance depends on layout, not codegen)."""
     ret = strip_pad(ret)
     cb = bytes(cand_bytes)
     # strip candidate trailing padding without cutting masked bytes
     while cb and cb[-1] in (0xCC, 0x90, 0x00) and (len(cb) - 1) not in mask: cb = cb[:-1]
     n = max(len(cb), len(ret))
-    if n == 0: return 0.0, False
-    same = sum(1 for i in range(min(len(cb), len(ret))) if i in mask or cb[i] == ret[i])
-    return 100.0 * same / n, (len(cb) == len(ret) and same == n)
+    if n == 0: return 0.0, False, False
+    m = min(len(cb), len(ret))
+    diff = [i for i in range(m) if i not in mask and cb[i] != ret[i]]
+    same = m - len(diff) + 0
+    ex = len(cb) == len(ret) and not diff
+    cov = set()
+    for i in range(m - 4):
+        if cb[i] in (0xE8, 0xE9) and cb[i] == ret[i]: cov.update(range(i + 1, i + 5))
+    exc = len(cb) == len(ret) and all(d in cov for d in diff)
+    return 100.0 * same / n, ex, exc
 
 def run_one(args):
     setname, flags, tu, funcs, exe = args
     obj = compile_tu(setname, flags, tu)
     res = []
     if not obj:
-        return [(setname, f, 'COMPILE-FAIL', 0.0, False) for f in funcs]
+        return [(setname, f, 'COMPILE-FAIL', 0.0, False, False) for f in funcs]
     pubs, segs, fix, segnames = parse_omf(obj)
     text = [i for i, n in segnames.items() if n in ('_TEXT', '.text')]
     by_seg = collections.defaultdict(list)
@@ -242,7 +252,7 @@ def run_one(args):
     for si in by_seg: by_seg[si].sort()
     for f in funcs:
         best, bn = -1.0, 'NOSYM'
-        ex = False
+        ex = exc = False
         for si, lst in by_seg.items():
             for k, (off, nm) in enumerate(lst):
                 if not nm.startswith(f['pre']): continue
@@ -250,9 +260,9 @@ def run_one(args):
                 end = next((o for o, _ in lst if o > off), len(segs[si]))
                 cb = segs[si][off:end]
                 mask = {x - off for x in fix[si] if off <= x < end}
-                pct, e = compare(cb, mask, retail_bytes(exe, f['addr'], f['size']))
-                if pct > best: best, bn, ex = pct, nm, e
-        res.append((setname, f, bn, max(best, 0.0), ex))
+                pct, e, ec = compare(cb, mask, retail_bytes(exe, f['addr'], f['size']))
+                if (pct, e) > (best, ex): best, bn, ex, exc = pct, nm, e, ec
+        res.append((setname, f, bn, max(best, 0.0), ex, exc))
     return res
 
 def main():
@@ -290,17 +300,17 @@ def main():
     with ThreadPoolExecutor(a.j) as ex:
         results = [r for rs in ex.map(run_one, jobs) for r in rs]
     with open(WORK + '/results.csv', 'w', newline='') as fh:
-        w = csv.writer(fh); w.writerow(['set', 'addr', 'name', 'sym', 'pct', 'exact'])
-        for s, f, sym, pct, e in results: w.writerow([s, hex(f['addr']), f['name'], sym, '%.1f' % pct, int(e)])
-    agg = collections.OrderedDict((s, [0, 0, 0.0, 0]) for s in sets)  # n, exact, sum pct, compile-fail
-    for s, f, sym, pct, e in results:
-        g = agg[s]; g[0] += 1; g[1] += e; g[2] += pct; g[3] += sym == 'COMPILE-FAIL'
-    print('%-8s %6s %6s %7s %9s  %s' % ('set', 'funcs', 'exact', 'mean%', 'cc-fail', 'flags'))
-    for s, (n, e, sp, cf) in sorted(agg.items(), key=lambda kv: (-kv[1][1], -kv[1][2])):
-        print('%-8s %6d %6d %7.1f %9d  %s' % (s, n, e, sp / max(n, 1), cf, SETS[s] if a.v else ''))
+        w = csv.writer(fh); w.writerow(['set', 'addr', 'name', 'sym', 'pct', 'exact', 'exact_calls'])
+        for s, f, sym, pct, e, ec in results: w.writerow([s, hex(f['addr']), f['name'], sym, '%.1f' % pct, int(e), int(e or ec)])
+    agg = collections.OrderedDict((s, [0, 0, 0.0, 0, 0]) for s in sets)  # n, exact, sum pct, compile-fail, exact+calls
+    for s, f, sym, pct, e, ec in results:
+        g = agg[s]; g[0] += 1; g[1] += e; g[2] += pct; g[3] += sym == 'COMPILE-FAIL'; g[4] += bool(e or ec)
+    print('%-8s %6s %6s %12s %7s %9s  %s' % ('set', 'funcs', 'exact', 'exact+calls', 'mean%', 'cc-fail', 'flags'))
+    for s, (n, e, sp, cf, ec) in sorted(agg.items(), key=lambda kv: (-kv[1][4], -kv[1][1], -kv[1][2])):
+        print('%-8s %6d %6d %12d %7.1f %9d  %s' % (s, n, e, ec, sp / max(n, 1), cf, SETS[s] if a.v else ''))
     if a.v:
-        for s, f, sym, pct, e in results:
-            if s == sets[0]: print('  %-8s %s %-40s %5.1f%% %s' % (s, hex(f['addr']), f['name'], pct, 'EXACT' if e else sym))
+        for s, f, sym, pct, e, ec in results:
+            if s == sets[0]: print('  %-8s %s %-40s %5.1f%% %s' % (s, hex(f['addr']), f['name'], pct, 'EXACT' if e else ('EXACT+calls' if ec else sym)))
 
 if __name__ == '__main__':
     main()

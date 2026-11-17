@@ -34,3 +34,31 @@ without `-v`. The exit test (at least 10 exact) is met.
   misses (typically 98-99%) are the next thing to study (RTL helpers, inline expansion, header order).
 - Retail function extent is taken as the 1.004 size (same-size pairs only). Equal size does not prove equal code.
 - RTL/library identification (`cw32mt.lib`, `c0w32.obj`) is not done yet (plan step 1.4).
+
+## Near-miss study (base flags; `scripts/near_miss.py <addr>` shows the disassembly diff)
+The 78 functions that are not exact (94 are), classified:
+
+| class | n | meaning |
+|---|---|---|
+| exact + call targets only (`exact_calls` column) | 23 | code identical; the rel32 target of a call to another function in the same TU differs because layout/neighbour sizes differ. Not a codegen difference. |
+| prefix identical, length differs | 30 | extent artifact: my candidate extent runs to the next PUBDEF (swallows unnamed statics/inline code), or the retail extent (1.004 size) swallows the next function. Tiny functions (`StreamIO::*`, `IntNode::evalInt`) dominate. |
+| real difference | 9 | see below |
+| no symbol in the obj | 16 | inline-only, templates, operators or names the mangler cannot build |
+
+Real differences:
+- **Wrong table names (ctor vs dtor).** `tables/verified_matches.csv` has 0 destructor names, but 79 of
+  its 125 ctor names carry 2-4 addresses. `name_match` appears to fold `~X` into `X`. Checked against the
+  compiled `$bdtr` symbols: `0x56f288`-pair `DataChunker::DataBlock::DataBlock` (retail 0x55d894) and
+  `FileInfo::FileInfo` (retail 0x579878) are **exact as the destructors**; `ResourceManager::ResourceManager`
+  second address (retail 0x560770) is `~ResourceManager` at 95.6% (retail extent includes the next tiny
+  function; rest is a call target). So some "verified" ctor names are wrong; the second address of a
+  duplicated ctor name is probably the destructor. Not fixed in the table yet.
+- **Source differs from Tribes** (real divergence, not toolchain): `~Dictionary` null-checks `table` before
+  the delete (Tribes calls delete[] directly); `~DataChunker` has no `hc` heap-check object.
+- **Calling convention of `m_qsort`**: `TagDictionary::sortIdVector` and `Dictionary::exportEntries` push the
+  four qsort arguments on the stack with the Tribes header; retail passes them in eax/edx/ecx + one push
+  (register convention). Starsiege's header declared it differently from Tribes (or the retail m_qsort is
+  `__fastcall`). A header-level difference, not a flag difference.
+
+Conclusion: none of the non-exact functions points at a different compiler or flag set. Counting call-target
+layout as equivalent, 117 of 172 match; the rest are table errors, source differences and extent artifacts.
