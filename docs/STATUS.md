@@ -12,6 +12,10 @@
   (2nd address of a duplicated ctor name is likely the dtor), `m_qsort` register convention in retail.
 - **Ctor/dtor names:** 18 rows of `verified_matches.csv` renamed `X::~X` (`scripts/fix_dtor_names.py`,
   `tables/ctor_dtor_renames.csv`); base now 96 exact / 119 with call targets. `function_names_master.csv` not yet synced.
-- **Next step:** sync the master table; check the 64 ctor names still with >1 address; the 16
-  NOSYM functions; identify the RTL (`cw32mt.lib`, `c0w32.obj`) per plan 1.4; then M1/M2 (split map).
+- **Retail-native analysis started (2026-11-16):** `work/out1000/` (analyze_binary + extract_rtti on the retail
+  exe: 13,376 functions, 926 classes with vtables). `scripts/carry_names_retail.py` -> `tables/function_names_retail.csv`
+  (4,329 carried names). Calibration with retail extents: base 135/199 exact (157 with call targets).
+- **Next step:** run the remaining pipeline passes on retail (`name_virtual_overrides.py`, `verify_matches.py`
+  with retail listing) and compare retail vs 1.004 class sizes; sync `function_names_master.csv` dtor names;
+  then the split map (plan §2).
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

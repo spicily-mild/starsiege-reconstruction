@@ -6,24 +6,25 @@ Flags: the Tribes makefile set (`darkstar/makes/BORLAND.MAK` CPPFLAGS, without `
 
     -5 -O2 -a4 -f- -ff -k- -x- -pr -Jg -V -P -tWE -DBORLAND -DSTRICT -DEXPORT= -DWIN32
 
-(Figures after the ctor/dtor rename below: base 96 exact, 119 counting intra-TU call targets.)
+(Figures updated 2026-11-16 after the ctor/dtor rename and the switch to retail extents, see below.
+Before both: base 94 exact of 172.)
 
-Method: 172 Tribes functions (12 TUs that compile; 1.004 addresses from `verified_matches.csv`,
-paired to retail 1.000 through `crossbuild_1004_1000.csv`, same-size pairs only), compiled per flag
+Method: 199 Tribes functions (12 TUs that compile; 1.004 addresses from `verified_matches.csv`,
+paired to retail 1.000 through `crossbuild_1004_1000.csv`; function extent = size in the retail analysis), compiled per flag
 set, diffed against retail with OMF fixup locations masked. EXACT = same length and all unmasked bytes.
 
-| flag set | exact / 172 | mean % |
+| flag set | exact / 199 | mean % |
 |---|---|---|
-| base (above) | 96 | 75.9 |
-| `-a1` | 90 | 75.9 |
-| `-O-i` | 74 | 70.0 |
-| `-x` (exceptions on) | 65 | 59.5 |
-| base + `-v` | 45 | 58.0 |
-| `-4` / `-6` | 39 | 55.8 |
-| `-O1` | 35 | 58.7 |
-| `-Od` | 21 | 40.4 |
-| `-k` | 15 | 23.7 |
-| no `-pr` | 0 | 12.0 |
+| base (above) | 135 (157 with call targets) | 82.7 |
+| `-a1` | 127 | 82.6 |
+| `-O-i` | 101 | 75.6 |
+| `-x` (exceptions on) | 96 | 66.4 |
+| base + `-v` | 73 | 64.8 |
+| `-4` / `-6` | 60 | 62.1 |
+| `-O1` | 54 | 64.6 |
+| `-Od` | 37 | 46.3 |
+| `-k` | 17 | 25.5 |
+| no `-pr` | 0 | 12.9 |
 
 Reading: `-pr`, `-k-`, `-O2`, `-5`, `-x-` and `-a4` are pinned down. `-a8`, `-vi`, `-O-b`, `-f`/`-ff`
 and `-Jg` made no difference on these functions (they do not constrain the flags). Retail was built
@@ -78,3 +79,21 @@ Not done / open:
   18 addresses so the two agree.
 - 64 ctor names still have more than one address; 193 ctor-named rows were not flagged. Those can be real
   constructor variants or destructors with a different shape (no deleting flag, e.g. trivial/inline). Unchecked.
+
+## Retail-native analysis (2026-11-16)
+Plan step 2.1 started. `analyze_binary.py` and `extract_rtti.py` were run directly on the retail exe
+(output `work/out1000/`, regenerable: `objdump` listing in `work/text1000.asm`, then the two scripts):
+13,376 function starts, 1,229 class-like RTTI entries (926 with vtables), 21,549 vtable slots.
+- All 7,117 crossbuild pairs land exactly on a retail function start (1:1). So retail extents are now
+  known for every pair and `calibrate.py` no longer needs the same-size restriction
+  (`--same-size-only` restores the old behaviour).
+- `scripts/carry_names_retail.py work/out1000` writes `tables/function_names_retail.csv`: 4,329 retail functions
+  carry a 1.004 name (method prefixed `carried:`, confidence unchanged); 4,330 sit in a retail vtable by the
+  retail exe's own RTTI. Independent check: of 1,818 carried vtable-based names that also sit in a retail
+  vtable, the class agrees in all 1,818.
+- Calibration with retail extents (base flags): 135 exact / 199, 157 with call targets forgiven (was 96/172).
+  Non-exact: 22 call targets only, 9 extent/length, 10 real differences (source changes or `m_qsort`
+  convention, e.g. `sortIdVector`, `exportEntries`, `~Dictionary`, `~DataChunker`, `FileWStream::open`),
+  23 with no symbol.
+- Not done: retail vtable-slot naming passes (`name_virtual_overrides.py`), strings/`verify_matches.py` on retail,
+  and RTTI-based class sizes in retail vs 1.004 (to detect changed classes).

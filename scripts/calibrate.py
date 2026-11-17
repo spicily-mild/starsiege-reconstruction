@@ -6,10 +6,11 @@ usage: python3 -I scripts/calibrate.py [--tus Core/code/stringTable.cpp,...] [--
 
 Method
   * Function list: tables/verified_matches.csv (status name_match) -> (1.004 addr, Tribes name, TU), translated to retail addr via tables/crossbuild_1004_1000.csv
-    (only pairs flagged same-size unless --any-size).
+    Retail extents come from work/out1000/functions.csv (analyze_binary.py on the retail exe; see
+    scripts/carry_names_retail.py); without it only same-size pairs are used with the 1.004 size.
   * Each TU is compiled with `tools/bcc32 <flags> -c`; the OMF .obj is parsed here (PUBDEF/LEDATA/FIXUPP).
     FIXUPP locations (absolute addresses, rel32 call/jump targets) are masked on both sides.
-  * Function extent in retail = = the 1.004 function size (next start in data/ghidra_export/index.tsv, a 1.004 export),
+  * Function extent in retail = = its size in work/out1000/functions.csv (retail analysis; fallback: the 1.004 size),
     minus trailing padding (0xCC/0x90/0x00).  A function is EXACT when length and all unmasked bytes agree;
   EXACT+calls also forgives the rel32 targets of calls/jumps resolved inside the TU (layout, not codegen).
   * Overloads/ctor variants: every public symbol with the right mangled prefix is tried; the best one counts.
@@ -177,9 +178,17 @@ def load_pairs():
         m[int(r['addr_A'], 16)] = (int(r['addr_B'], 16), same)
     return m
 
-def load_targets(tus, min_conf, max_funcs, any_size=False):
+def retail_sizes():
+    """retail addr -> size, from analyze_binary.py run on the retail exe (work/out1000/functions.csv)."""
+    fn = ROOT + '/work/out1000/functions.csv'
+    if not os.path.exists(fn): return None
+    return {int(r['start'], 16): int(r['size']) for r in csv.DictReader(open(fn))}
+
+def load_targets(tus, min_conf, max_funcs, same_size_only=False):
     starts = func_starts()      # 1.004 function starts (Ghidra export); verified_matches.csv is in 1.004 addresses
     pairs = load_pairs()
+    rsz = retail_sizes()        # retail extents; if missing, fall back to the 1.004 size (same-size pairs only)
+    if rsz is None: same_size_only = True
     rows = []
     for r in csv.DictReader(open(ROOT + '/tables/verified_matches.csv')):
         if r['status'] != 'name_match' or not r['source_loc']: continue
@@ -189,9 +198,10 @@ def load_targets(tus, min_conf, max_funcs, any_size=False):
         pre = mangle_prefix(r['source_name'])
         if not pre: continue
         a = int(r['addr'], 16)
-        if a not in pairs or not (pairs[a][1] or any_size): continue
+        if a not in pairs or (same_size_only and not pairs[a][1]): continue
         nxt = next((s for s in starts if s > a), a + 0x400)
-        rows.append(dict(addr=pairs[a][0], addr1004=a, name=r['source_name'], file=f, pre=pre, size=nxt - a))
+        size = rsz[pairs[a][0]] if rsz and pairs[a][0] in rsz else nxt - a
+        rows.append(dict(addr=pairs[a][0], addr1004=a, name=r['source_name'], file=f, pre=pre, size=size))
     return rows[:max_funcs]
 
 # ---------------------------------------------------------------- compile + compare
@@ -272,7 +282,7 @@ def main():
     ap.add_argument('--sets', default='')
     ap.add_argument('--min-conf', type=int, default=50)
     ap.add_argument('--max-funcs', type=int, default=600)
-    ap.add_argument('--any-size', action='store_true', help='also use pairs whose sizes differ (extent is a guess)')
+    ap.add_argument('--same-size-only', action='store_true', help='old behaviour: only pairs flagged same-size, 1.004 size as extent')
     ap.add_argument('-j', type=int, default=4)
     ap.add_argument('-v', action='store_true')
     a = ap.parse_args()
@@ -281,14 +291,14 @@ def main():
     for s in sets:
         if s not in SETS: sys.exit('unknown set %s; known: %s' % (s, ','.join(SETS)))
     if tus is None:  # default: the --auto N TUs with the most usable verified functions
-        allt = load_targets([], a.min_conf, 10**9, a.any_size)
+        allt = load_targets([], a.min_conf, 10**9, a.same_size_only)
         cnt = collections.Counter(t['file'].split('darkstar/', 1)[-1] for t in allt)
         cand = [f for f, _ in cnt.most_common(a.auto * 6)]
         with ThreadPoolExecutor(a.j) as ex:  # probe: keep TUs that compile with the base flag set
             ok = list(ex.map(lambda tu: compile_tu('probe', SETS['base'], tu) is not None, cand))
         tus = [f for f, g in zip(cand, ok) if g][:a.auto]
         print('probe: %d of %d candidate TUs compile; using %d' % (sum(ok), len(cand), len(tus)), file=sys.stderr)
-    targets = load_targets(tus, a.min_conf, a.max_funcs, a.any_size)
+    targets = load_targets(tus, a.min_conf, a.max_funcs, a.same_size_only)
     if not targets: sys.exit('no target functions selected')
     exe = load_exe()
     bytu = collections.defaultdict(list)
