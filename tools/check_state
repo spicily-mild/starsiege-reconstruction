@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md). usage: tools/check_state [--full]
+# Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md). usage: tools/check_state [--full [--each]]
 #   default: setup + OMF writer + stage-2 delink round trip (about 30 s)
 #   --full : also the retail relink (about 1 minute, needs the BC5 install under Wine)
 cd "$(dirname "$0")/.." || exit 1
@@ -14,23 +14,29 @@ if [ "$1" = "--full" ]; then
   $PY scripts/delink_retail.py > work/retail_run.log 2>&1
   printf '%-46s' "stage 3: retail relink"; grep '^VERDICT' work/retail_run.log | cut -c1-200 || { echo FAIL; rc=1; }
   grep -q 'size.* equal; 0 of them outside .reloc\|0 of them outside .reloc' work/retail_run.log || rc=1
-  if [ -f recon/ml/m_matf.asm ]; then                 # M4: swap the assembled m_matf (recon/ is private; skipped where absent)
-    mkdir -p work/m4 && rm -f work/m4/m_matf.obj
-    (cd work/m4 && ../../tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND '/i..\asm\shim' '/i..\..\tribes\darkstar\Ml\Inc' '/i..\..\tribes\darkstar\Core\inc' '..\..\recon\ml\m_matf.asm,' m_matf.obj >/dev/null 2>&1)
-    $PY scripts/delink_retail.py --swap work/m4/m_matf.obj _TEXT=64d6b0 _DATA=0 > work/m4/swap.log 2>&1
-    printf '%-46s' "M4: m_matf.asm (TASM) swapped in"; grep '^VERDICT' work/m4/swap.log | cut -c1-200 || { echo FAIL; rc=1; }
-    grep -q '0 of them outside .reloc' work/m4/swap.log || rc=1
+  if [ -d recon ]; then                              # M4+: every file of recon/ swapped in, all in ONE relink (recon/ is private; skipped where absent)
+    mkdir -p work/m4 && : > work/m4/all.swaps && rm -f work/m4/failures
+    if [ -f recon/ml/m_matf.asm ]; then
+      rm -f work/m4/m_matf.obj
+      (cd work/m4 && ../../tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND '/i..\asm\shim' '/i..\..\tribes\darkstar\Ml\Inc' '/i..\..\tribes\darkstar\Core\inc' '..\..\recon\ml\m_matf.asm,' m_matf.obj >/dev/null 2>&1)
+      echo "work/m4/m_matf.obj _TEXT=64d6b0 _DATA=0" >> work/m4/all.swaps
+    fi
+    grep -v '^#' tools/swaps.txt | while read src t d; do   # C++ files (bcc32, calibrated flags)
+      [ -f "$src" ] || continue
+      n=$(basename "$src" .cpp)
+      $PY scripts/recon_build.py "$src" >/dev/null 2>&1 || echo "COMPILE FAILED: $src" >> work/m4/failures
+      echo "work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d}" >> work/m4/all.swaps
+      if [ "$2" = "--each" ]; then                  # optional: also each file alone (about 1 minute per file)
+        $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1
+        printf '%-46s' "  alone: $n"; grep '^VERDICT' work/m4/$n.swap.log | cut -c1-120 || echo FAIL
+        grep -q '0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
+      fi
+    done
+    $PY scripts/delink_retail.py --swaps work/m4/all.swaps > work/m4/all.log 2>&1
+    printf '%-46s' "M4+: $(wc -l < work/m4/all.swaps) recon files swapped in at once"; grep '^VERDICT' work/m4/all.log | cut -c1-200 || echo FAIL
+    grep -q '0 of them outside .reloc' work/m4/all.log || echo "INTEGRATION FAILED" >> work/m4/failures
+    [ -s work/m4/failures ] && { cat work/m4/failures; rc=1; }
   fi
-  rm -f work/m4/failures
-  grep -v '^#' tools/swaps.txt | while read src t d; do   # C++ files of recon/ (bcc32, calibrated flags) swapped in one at a time
-    [ -f "$src" ] || continue
-    n=$(basename "$src" .cpp)
-    $PY scripts/recon_build.py "$src" >/dev/null 2>&1
-    $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1
-    printf '%-46s' "M4: $n.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/$n.swap.log | cut -c1-200 || echo FAIL
-    grep -q '0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
-  done
-  [ -s work/m4/failures ] && rc=1
 fi
 [ $rc -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED (see above)"
 exit $rc

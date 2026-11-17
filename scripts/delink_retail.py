@@ -2,7 +2,7 @@
 .res rebuilt from the exe, and report where the result differs from retail. Result (2026-11-17): same size, 0 bytes different outside
 the documented uninitialised set (540 bytes) and the order of .reloc entries (same 73,434 entries).
 
-usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ _TEXT=ADDR [_DATA=ADDR]]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
+usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ _TEXT=ADDR [_DATA=ADDR] ... | --swaps FILE]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
 The giant object holds everything the game objects contributed: code [0x401108, 0x6a6684), data, BSS, and the startup-table entries
 of the game (one `_INIT_` and one `_EXIT_` segment, synthesised from the table). Library parts (c0w32.obj, CW32MT.LIB modules,
 IMPORT32.LIB thunks) are NOT included: the linker takes them from the original libraries, and the object refers to them by
@@ -137,17 +137,12 @@ if '--cut' in sys.argv:
     dr, br = startup_refs.refs(pe, fcut)
     cut = (fcut & ~3, min(dr) & ~3 if dr else DATA0 + 4 * ((DATA1 - DATA0) // 8), min(br) & ~3 if br else BSS0 + 4 * ((BSS1 - BSS0) // 8))
     print('CUT at INIT[%d]: text %#x data %#x bss %#x' % ((n_cut,) + cut))
-# --swap OBJ _TEXT=ADDR [_DATA=ADDR] (M4): three objects: delinked before, the given compiled/assembled OBJ placed at those addresses, delinked after
-# (code and data each cut around the object's segments, dword-aligned). Its externals are resolved from retail at its fixup sites
-# (scripts/obj_externs.py) and the game-code ones become publics of the delinked parts; references into the object use its own publics.
-# Without _DATA, the data/BSS cut is taken at the first INIT record after the object (it must then contribute no data). No _BSS/_INIT_/_EXIT_ yet.
-swap = None
-if '--swap' in sys.argv:
-    i = sys.argv.index('--swap'); sobj = sys.argv[i + 1]
-    pl = {}
-    for x in sys.argv[i + 2:]:
-        if '=' not in x or x.startswith('--'): break
-        pl[x.split('=')[0]] = int(x.split('=')[1], 16)
+# --swap OBJ _TEXT=ADDR [_DATA=ADDR] (M4), repeatable, or --swaps FILE (lines "OBJ _TEXT=ADDR [_DATA=ADDR]"): the given compiled/assembled objects
+# are placed at those addresses and delinked chunks fill the code, data and BSS between them (all in link order = address order). Per object:
+# its externals are resolved from retail at its fixup sites (scripts/obj_externs.py) and game-code ones become publics of the delinked chunks;
+# references into the object use its own publics; _DATA (if not given) and _BSS are placed where its own fixups point; communals it defines
+# first (inline functions, vtables, type descriptors) are found after its code/data; its _INIT_/_EXIT_ records replace the delinked ones.
+def prep_swap(sobj, pl):
     import obj_externs
     lens, opubs = obj_externs.layout(sobj)
     for sn, ln in lens.items():
@@ -213,11 +208,38 @@ if '--swap' in sys.argv:
     if blo is not None: cb = blo
     found = {n: v for n, v in found.items() if n not in pl}
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
-    publics.update(newpub)
-    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
+    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
         os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
-    cut = (tlo, cd, cb)
+    return swap
+
+swap_args = []
+for k, x in enumerate(sys.argv):
+    if x == '--swap':
+        pl = {}
+        for y in sys.argv[k + 2:]:
+            if '=' not in y or y.startswith('--'): break
+            pl[y.split('=')[0]] = int(y.split('=')[1], 16)
+        swap_args.append((sys.argv[k + 1], pl))
+    if x == '--swaps':
+        for l in open(sys.argv[k + 1]):
+            f = l.split('#')[0].split()
+            if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
+swaps = sorted((prep_swap(o, dict(pl)) for o, pl in swap_args), key=lambda w: w['tlo'])
+for w in swaps: publics.update(w['newpub'])
+if swaps:
+    # one boundary pair per swap and section: (lo, next) of its contribution, or a single point when it has none (the startup-record guess,
+    # clamped between its neighbours so the chunks stay in order)
+    for sname, lo_, nx_, guess, S0, S1 in (('data', 'dlo', 'dnext', 'cd', DATA0, DATA1), ('bss', 'blo', 'bnext', 'cb', BSS0, BSS1)):
+        prev = S0
+        for j, w in enumerate(swaps):
+            if w[lo_] is None:
+                later = [v[lo_] for v in swaps[j + 1:] if v[lo_] is not None] + [S1]
+                w[lo_] = w[nx_] = min(max(w[guess], prev), later[0])
+            assert w[lo_] >= prev, ('swaps out of link order in', sname, os.path.basename(w['obj']), hex(w[lo_]), hex(prev))
+            prev = w[nx_]
+    for j in range(1, len(swaps)): assert swaps[j]['tlo'] >= swaps[j - 1]['tnext'], 'overlapping swaps'
+    cut = tuple(w['tlo'] for w in swaps)
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
 warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
 if cut is None:
@@ -225,33 +247,42 @@ if cut is None:
                 S('_BSS', 'BSS', 0xA9, BSS0, BSS1 - BSS0, bss=True),
                 S('_INIT_', 'INITDATA', 0x49, 0, 0, records=init_recs), S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=exit_recs)]
     objs = [('game.obj', delink.delink_tu(pe, 'game.cpp', segments, ext, sorted(publics.items()), warn, exports=exp_names, misses=misses))]
-else:
+elif not swaps:
     ct, cd, cb = cut
     # anchors every 0x2000 so that cross-object references are `symbol+addend` with a short addend; the object that contains an address defines it
-    ranges = [(TEXT0, TEXT1), (DATA0, DATA1), (BSS0, BSS1)]
     anchors = {}
-    for lo, hi in ranges:
+    for lo, hi in [(TEXT0, TEXT1), (DATA0, DATA1), (BSS0, BSS1)]:
         for a in list(range(lo, hi, 0x2000)) + [c for c in cut if lo <= c < hi]: anchors['anc_%x' % a] = a
     ext2 = dict(ext)
-    if swap:
-        sw = swap
-        holes = [(sw['tlo'], sw['tnext'])] + ([(sw['dlo'], sw['dnext'])] if sw['dlo'] is not None else []) + ([(sw['blo'], sw['bnext'])] if sw['blo'] is not None else [])
-        anchors = {n: a for n, a in anchors.items() if not any(lo <= a < hi for lo, hi in holes)}
-        for lo, hi in holes: anchors['anc_%x' % hi] = hi
-        for n, a in sw['pubs'].items(): ext2[a] = n                     # references into the swapped object go to its own publics
     for n, a in anchors.items(): ext2.setdefault(a, n)
-    if swap:
-        dn = sw['dnext'] if sw['dlo'] is not None else sw['cd']
-        parts = [('game_a.obj', (TEXT0, sw['tlo']), (DATA0, sw['cd']), (BSS0, sw['cb'])), ('SWAP', None, None, None),
-                 ('game_c.obj', (sw['tnext'], TEXT1), (dn, DATA1), (sw['bnext'] if sw['blo'] is not None else sw['cb'], BSS1))]
-    else:
-        parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
+    parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
+else:
+    holes = [h for w in swaps for h in ((w['tlo'], w['tnext']), (w['dlo'], w['dnext']), (w['blo'], w['bnext'])) if h[1] > h[0]]
+    parts = []; t0, d0_, b0 = TEXT0, DATA0, BSS0
+    for j, w in enumerate(swaps + [None]):
+        t1, d1_, b1 = (w['tlo'], w['dlo'], w['blo']) if w else (TEXT1, DATA1, BSS1)
+        parts.append(('game_%02d.obj' % j, (t0, t1), (d0_, d1_), (b0, b1)))
+        if w: parts.append(('SWAP', w)); t0, d0_, b0 = w['tnext'], w['dnext'], w['bnext']
+    anchors = {}
+    for lo, hi in [(TEXT0, TEXT1), (DATA0, DATA1), (BSS0, BSS1)]:
+        for a in range(lo, hi, 0x2000): anchors['anc_%x' % a] = a
+    anchors = {n: a for n, a in anchors.items() if not any(lo <= a < hi for lo, hi in holes)}
+    for p_ in parts:
+        if p_[0] != 'SWAP':
+            for lo, hi in p_[1:]:
+                if hi > lo: anchors['anc_%x' % lo] = lo
+    ext2 = dict(ext)
+    for w in swaps:
+        for n, a in w['pubs'].items(): ext2[a] = n                      # references into a swapped object go to its own publics
+    for n, a in anchors.items(): ext2.setdefault(a, n)
     objs = []
-    for fname, (t0, t1), (d0_, d1_), (b0, b1) in [p for p in parts if p[0] != 'SWAP']:
+    for p_ in parts:
+        if p_[0] == 'SWAP': objs.append(('swap_%s.obj' % os.path.basename(p_[1]['obj'])[:-4], open(p_[1]['obj'], 'rb').read())); continue
+        fname, (t0, t1), (d0_, d1_), (b0, b1) = p_
         inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1
         pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})
         ir = [r for r in init_recs if t0 <= r[2] < t1]; er = [r for r in exit_recs if t0 <= r[2] < t1]
-        segs = [S('_TEXT', 'CODE', 0xA9, t0, t1 - t0, sweep=clip(t0, t1))]
+        segs = [S('_TEXT', 'CODE', 0xA9, t0, t1 - t0, sweep=clip(t0, t1))] if t1 > t0 or not swaps else []
         if d1_ > d0_: segs.append(S('_DATA', 'DATA', 0xA9, d0_, d1_ - d0_))
         if b1 > b0: segs.append(S('_BSS', 'BSS', 0xA9, b0, b1 - b0, bss=True))
         if ir: segs.append(S('_INIT_', 'INITDATA', 0x49, 0, 0, records=ir))
@@ -260,7 +291,6 @@ else:
         e2 = {a: n for a, n in ext2.items()}
         objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses)))
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
-if swap: objs.insert(1, ('game_swap.obj', open(swap['obj'], 'rb').read()))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))
 print('warnings:', len(warn))
@@ -275,7 +305,7 @@ if nolink: sys.exit(0)
 
 # ---- relink and compare -----------------------------------------------------------------------------------------------------
 for f in os.listdir(W):
-    if not f.startswith('game') and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
+    if not f.startswith(('game', 'swap_')) and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
 import rsrc_to_res
 rsrc_to_res.write_res(rsrc_to_res.read_resources(ROOT + '/data/builds/Starsiege_1000_retail.exe'), W + '/retail.res')   # the original .res is not available
 rsp = '\r\n'.join(['-LC:\\BC5\\LIB -c -w-dup -V4.0 -s -m -v -Tpe -aa c0w32.obj+'] + [f + ('+' if k < len(objs) - 1 else '') for k, (f, o) in enumerate(objs)] + [OUTNAME, 'x.map', 'import32.lib cw32mt.lib', '', 'retail.res', ''])
