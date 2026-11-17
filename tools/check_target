@@ -1,0 +1,25 @@
+#!/bin/sh
+# Verify the matching-build setup. usage: tools/check_target   (exit 1 if anything fails)
+cd "$(dirname "$0")/.." || exit 1
+rc=0
+ok()  { echo "OK    $*"; }
+bad() { echo "FAIL  $*"; rc=1; }
+
+exe=data/builds/Starsiege_1000_retail.exe
+if [ -f "$exe" ]; then
+  h=$(sha256sum "$exe" | cut -d' ' -f1)
+  case $h in 42569d34*) ok "retail exe sha256 $h";; *) bad "retail exe sha256 $h (want 42569d34...)";; esac
+else bad "$exe missing"; fi
+
+want=1105fd0890c19c13f816b91e51b9cf0658ffc63c
+got=$(git -C tribes rev-parse HEAD 2>/dev/null)
+[ "$got" = "$want" ] && ok "tribes @ ${got%${got#???????}}" || bad "tribes at '${got:-none}' (want $want)"
+
+: "${WINEPREFIX:=$HOME/.wine-bc5}"
+if [ -f "$WINEPREFIX/drive_c/BC5/BIN/BCC32.EXE" ]; then
+  out=$(tools/bcc32 2>&1 | head -3)
+  case $out in *Borland*) ok "bcc32: $(echo "$out" | head -1)";; *) bad "bcc32 ran but no Borland banner: $out";; esac
+else
+  echo "SKIP  Borland C++ not installed at $WINEPREFIX/drive_c/BC5"
+fi
+exit $rc

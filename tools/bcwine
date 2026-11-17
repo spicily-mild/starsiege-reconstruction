@@ -5,5 +5,6 @@
 : "${WINEPREFIX:=$HOME/.wine-bc5}"; export WINEPREFIX
 : "${BC5_DIR:=C:\\BC5}"
 export WINEDEBUG=-all
+export WINEPATH="$BC5_DIR\\BIN${WINEPATH:+;$WINEPATH}"
 tool=$1; shift
 exec wine "$BC5_DIR\\BIN\\$tool" "$@"
