@@ -73,3 +73,8 @@ recon/sim/code/simNetObject.cpp  58ba20 6ed2dc
 recon/common/code/simShapePlugin.cpp 675984 71511c
 recon/sim/code/simTagDictionary.cpp 591348
 recon/simobjects/code/soundFXBuffer.cpp 5aff20 6f5540
+# parked (code exact; retail has no ".sae" _DATA for it, like simGuiTextWrap): recon/simgui/code/simGuiArrayCtrl.cpp 5bd100 6f6710
+recon/simgui/code/simGuiActiveCtrl.cpp 5bcb58 6f65a8
+recon/gfx/code/g_ddraw.cpp       637418 704128
+# parked (trap 17: swapping it cuts off simWinConsolePlugin 0x598e64-0x5995c0, which nothing references, and ILINK32 drops it): recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
+recon/simobjects/code/netPlugin.cpp 59afe0 6f078c

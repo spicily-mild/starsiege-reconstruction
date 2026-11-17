@@ -118,6 +118,12 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
 15. UNPLACED does not mean "not in retail": `functions.csv` folds short functions into a neighbour or its constant pool. Deleting
     them from ts_camera cost three rebuild rounds; all 6 were in retail. Read the `hint:` lines and the trailing bytes first.
 16. `tables/rtti_classes.csv` is 1.004 data (its vtable addresses point at filler in retail). Retail 1.000: `work/out1000/classes.csv`.
+17. **ILINK32 silently leaves out a listed object that nothing references** (2026-11-17). Swapping shellOpenPlugin cut the delinked
+    simWinConsolePlugin code (0x598e64-0x5995c0, dead in Starsiege: no fixup anywhere points into it) into its own object `gNN`; ILINK32
+    printed nothing, left it out, and everything after moved by -1,884 B (then `delink_retail.py` crashed on the size difference).
+    Not a name/count/order limit, not stale `.il?` state; an `EXTDEF` or a fixup in a debug segment does not pull it in. How the 1999
+    link kept that code is open. `delink_retail.py` now checks that every listed object has a public in the map and prints
+    `VERDICT: ILINK32 DROPPED ...` naming it. Fix: park the swap that isolates the dead block (shellOpenPlugin is parked in swaps.txt).
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);

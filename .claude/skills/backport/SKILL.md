@@ -31,6 +31,10 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
    the recon file. Then `scripts/swap_coverage.py` for the new figure, commit both repos (top level and `recon/`), never push.
 
 ## Traps (HANDOFF_MATCHING.md §8 has the full list)
+- `VERDICT: ILINK32 DROPPED gNN.obj`: the swap isolated a delinked block that nothing references (dead code), and ILINK32 leaves
+  such objects out silently. Park that swap (comment it in swaps.txt with the reason); trap 17.
+- A relink that fails with a large constant shift: bisect by commenting single new swaps lines; `python3 -I scripts/anchor_shift.py`
+  gives the first moved address, `grep 'gNN.obj: text' work/m4/all.log` maps it to the delinked block.
 - UNPLACED is not "absent from retail". `work/out1000/functions.csv` merges short functions into a neighbour or its constant
   pool (a 1-byte empty function, a 7-byte one after a float constant). Before deleting a function, read tu_report's `hint:`
   lines (retail extent longer than compiled, next functions UNPLACED) and the trailing bytes in `funcdiff` (code after the

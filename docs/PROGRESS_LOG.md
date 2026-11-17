@@ -230,3 +230,15 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - `getCC()` (open in the Camera notes): retail SimInteriorShape (0x679d79) copies `fTOC.last()` after `pushTransform` and inverts it
     inline, so the 1999 getter computed the camera centre on demand (likely `TMat3F temp = fTOC; temp.inverse(); return temp.p;`).
     Not yet in the header; verify with simInteriorShape / simInterior.
+- **Fourth session, continued: three one-function fixes and two command-set changes** (retail evidence):
+  - `simGuiActiveCtrl::onMouseUp` (0x5bcd40): after `root->mouseUnlock()` it calls `root->rootMouseMove(event)` (0x5b425c: locked
+    control, else hit test and leave/enter), and `setUpdate()` comes after the `stateDepressed` block. Swaps in.
+  - `GFXDDSurface::~GFXDDSurface` (0x6376c4): `isPrimary == true` (dec/jne), not a truth test. g_ddraw swaps in.
+  - `simGuiArrayCtrl`: no `getScrollDimensions` (getSelectedCell ends 0x5bd1c2, scrollSelectionVisible starts 0x5bd1c4). Code exact but
+    its `_DATA` is only the `".sae"` literal, which retail does not have for it (as simGuiTextWrap): parked.
+  - `NetPlugin` (init 0x59afe0): no `timeDemo` command (ids 0-7 without it), and 1999 `Net::CSDelegate` has no `timeDemo` virtual
+    (`simConnect` through slot +0x80, Tribes +0x84; `recon/include/netCSDelegate.h`). Swaps in.
+  - `ShellOpenPlugin` (init 0x5995c0): no `Notepad` command (no string in retail). Exact, but parked: swapping it isolates the dead
+    simWinConsolePlugin block, which ILINK32 then drops (HANDOFF_MATCHING §8 trap 17; `delink_retail.py` now detects dropped objects).
+  - Tools: `port_file.py` place_data also counts the file's code references into each candidate and accepts the only hit between the
+    neighbours; `work/mndiff.py` (scratch) aligned capstone mnemonics where funcdiff lost sync after a jump table.

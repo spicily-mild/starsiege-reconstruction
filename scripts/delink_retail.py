@@ -330,6 +330,25 @@ print('ilink32: %d messages; %d unresolved externals' % (len(out), len(unres)))
 for l in out[:25]: print('  ', l)
 exe = W + '/' + OUTNAME
 if not os.path.exists(exe): sys.exit('no relinked exe produced')
+# ILINK32 silently leaves out a listed object that no linked object references (seen 2026-11-17: a delinked dead-code block,
+# simWinConsolePlugin, cut off by the shellOpenPlugin swap). Every object we list must show at least one public in the map.
+def _publics(path):
+    import calibrate
+    out = []
+    for n in calibrate.parse_omf(path)[0]:                       # the map prints C++ names demangled: @A@B$qqrv -> A::B
+        if n.startswith('@'):
+            q = n[1:].split('$')[0].split('@')
+            if q and not q[-1].isdigit() and not q[-1].startswith('%'): out.append('::'.join(q) + '(')
+        else: out.append(n)
+    return out
+_map = open(W + '/x.map', errors='replace').read()
+dropped = []
+for f, o in objs:
+    pub = _publics(W + '/' + f)
+    if pub and not any(x in _map for x in pub[:50]): dropped.append('%s (%s)' % (f, pub[0]))
+if dropped:
+    print('VERDICT: ILINK32 DROPPED %d listed object(s), nothing references them: %s. See HANDOFF_MATCHING.md §8 trap 17.' % (len(dropped), ', '.join(dropped)))
+    sys.exit(1)
 new = delink.PE(exe); ref = pe
 print('relinked: %d bytes (retail %d); sections: %s' % (len(new.d), len(ref.d), [(s[0], hex(s[2])) for s in new.secs]))
 junk = ref.uninitialised_fields()
@@ -360,7 +379,7 @@ while a_ < 0x6b376a:                                           # thunk block: 2 
     else: a_ += 1
 mask.update((0x6b376a + t0, 0x6b376b + t0))                     # the last thunk's 2 spare bytes (both leak; 0x6b376b seen in cut 80 and the WinTools swap)
 d0 = sec['.data'][3] - sec['.data'][1]; mask.update(range(0x6b4768 + d0, 0x6b4770 + d0))     # 8 bytes between the startup table and c0ntw's data
-diff = [i for i in range(len(ref.d)) if ref.d[i] != new.d[i] and i not in mask]
+diff = [i for i in range(min(len(ref.d), len(new.d))) if ref.d[i] != new.d[i] and i not in mask] + list(range(min(len(ref.d), len(new.d)), max(len(ref.d), len(new.d))))
 rl = sec['.reloc']; outside_reloc = [i for i in diff if not rl[3] <= i < rl[3] + rl[4]]
 same_set = set(ref.relocs) == set(new.relocs)
 print('VERDICT: file sizes %s; %d bytes differ outside the documented uninitialised set (mask %d bytes), %d of them outside .reloc; relocation entries: same set %s (%d), same order %s' % (

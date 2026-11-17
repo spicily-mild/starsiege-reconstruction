@@ -88,10 +88,14 @@ def place_data(text_addr):
         return out
     rt = c.retail_bytes(exe, text_addr, len(tx))
     targets = {int.from_bytes(rt[o:o + 4], 'little') for o in starts(fix.get(seg['_TEXT'], set())) if o + 4 <= len(rt)}
-    score = {h: sum(int.from_bytes(c.retail_bytes(exe, h + o, 4), 'little') in targets for o in starts(fm)) for h in win}
+    ptr = {h: sum(int.from_bytes(c.retail_bytes(exe, h + o, 4), 'little') in targets for o in starts(fm)) for h in win}
+    inside = {h: sum(h <= t < h + len(dat) for t in targets) for h in win}        # the file's code points into its own data
+    score = {h: ptr[h] + inside[h] for h in win}
     best = [h for h in win if score[h] == max(score.values())] if win else []
     print('_DATA: %d hits, %d between the neighbours\' data (%x..%x)%s' % (len(hits), len(win), lo, hi if hi < 1 << 32 else 0,
-          ''.join('\n  %x  %d of %d pointers also used by this file\'s code' % (h, score[h], len(starts(fm))) for h in win)))
+          ''.join('\n  %x  %d of %d data pointers also used by the code; %d code references into it' % (h, ptr[h], len(starts(fm)),
+          inside[h]) for h in win)))
+    if len(win) == 1: return win[0]                                     # the only hit between the neighbours
     return best[0] if len(best) == 1 and score[best[0]] > 0 else None
 
 seg_text, seg_data = (m.group(1), m.group(2)) if m else (None, None)
