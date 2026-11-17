@@ -1,0 +1,306 @@
+"""Toolchain calibration (M0): compile Tribes TUs with several bcc32 flag sets and diff each function
+against retail 1.000 at the paired address, with relocations masked.  Prints one table.
+
+usage: python3 -I scripts/calibrate.py [--tus Core/code/stringTable.cpp,...] [--sets base,O1,...]
+                                       [--min-conf 50] [--max-funcs 400] [-j 4] [-v]
+
+Method
+  * Function list: tables/verified_matches.csv (status name_match) -> (1.004 addr, Tribes name, TU), translated to retail addr via tables/crossbuild_1004_1000.csv
+    (only pairs flagged same-size unless --any-size).
+  * Each TU is compiled with `tools/bcc32 <flags> -c`; the OMF .obj is parsed here (PUBDEF/LEDATA/FIXUPP).
+    FIXUPP locations (absolute addresses, rel32 call/jump targets) are masked on both sides.
+  * Function extent in retail = = the 1.004 function size (next start in data/ghidra_export/index.tsv, a 1.004 export),
+    minus trailing padding (0xCC/0x90/0x00).  A function is EXACT when length and all unmasked bytes agree.
+  * Overloads/ctor variants: every public symbol with the right mangled prefix is tried; the best one counts.
+Output: work/cal/<set>/ (objs), work/cal/results.csv (per function x set), table on stdout.
+Everything here is a reconstruction experiment; a flag set is only a candidate until >=10 functions match.
+Retail exe and Tribes source are read as data (paths are arguments / fixed repo paths)."""
+import sys, os, csv, struct, subprocess, argparse, collections
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXE = ROOT + '/data/builds/Starsiege_1000_retail.exe'
+BCC = ROOT + '/tools/bcc32'
+TRIBES = ROOT + '/tribes'
+WORK = ROOT + '/work/cal'
+
+# Tribes makefile (darkstar/makes/BORLAND.MAK) CPPFLAGS, minus -v/-V/-P handled separately below.
+# powf is missing from BC5.02's math.h; the shim only affects m_pow2 in Ml/Inc/m_base.h
+SHIM = '-Dpowf(a,b)=((float)pow(a,b))'
+BASE = '-5 -O2 -a4 -f- -ff -k- -x- -pr -Jg -V -P -tWE -DBORLAND -DSTRICT -DEXPORT= -DWIN32 ' + SHIM
+SETS = collections.OrderedDict([
+    ('base',      BASE),
+    ('base+v',    BASE + ' -v'),            # makefile has -v (debug info); may change codegen
+    ('O1',        BASE.replace('-O2', '-O1')),
+    ('Od',        BASE.replace('-O2', '-Od')),
+    ('4',         BASE.replace('-5 ', '-4 ')),
+    ('6',         BASE.replace('-5 ', '-6 ')),
+    ('a1',        BASE.replace('-a4', '-a1')),
+    ('a8',        BASE.replace('-a4', '-a8')),
+    ('no-pr',     BASE.replace('-pr ', '')),
+    ('k',         BASE.replace('-k- ', '-k ')),
+    ('x',         BASE.replace('-x- ', '-x ')),
+    ('vi',        BASE + ' -vi'),
+    ('O-i',      BASE + ' -O-i'),
+    ('O2-Ob',     BASE + ' -O-b'),
+    ('f',         BASE.replace('-f- -ff', '-f')),
+    ('no-Jg',     BASE.replace('-Jg ', '')),
+])
+
+# ---------------------------------------------------------------- retail exe
+def load_exe():
+    d = open(EXE, 'rb').read()
+    pe = struct.unpack_from('<I', d, 0x3c)[0]
+    n = struct.unpack_from('<H', d, pe + 6)[0]
+    opt = struct.unpack_from('<H', d, pe + 20)[0]
+    ib = struct.unpack_from('<I', d, pe + 52)[0]
+    secs = []
+    for i in range(n):
+        o = pe + 24 + opt + 40 * i
+        vs, va, rs, rp = struct.unpack_from('<IIII', d, o + 8)
+        secs.append((ib + va, min(vs, rs), rp))
+    return d, secs
+
+def retail_bytes(exe, addr, size):
+    d, secs = exe
+    for b, sz, rp in secs:
+        if b <= addr < b + sz:
+            return d[rp + addr - b: rp + addr - b + size]
+    return b''
+
+def func_starts():
+    out = []
+    for ln in open(ROOT + '/data/ghidra_export/index.tsv'):
+        p = ln.split('\t')
+        if p[0].startswith('0x'):
+            out.append(int(p[0], 16))
+    return sorted(set(out))
+
+def strip_pad(b):
+    while b and b[-1] in (0xCC, 0x90, 0x00):
+        b = b[:-1]
+    return b
+
+# ---------------------------------------------------------------- OMF parser
+def parse_omf(path):
+    """-> (publics {name: (segidx, offset)}, segs {idx: bytearray}, fix {idx: set(byte offsets masked)})"""
+    d = open(path, 'rb').read()
+    pos = 0
+    lnames = ['']
+    segnames = {}
+    segs, fix = {}, collections.defaultdict(set)
+    pubs = {}
+    segn = 0
+    last = None  # (segidx, base offset) of last LEDATA, for FIXUPP
+    ext = ['']
+    while pos < len(d):
+        t = d[pos]
+        ln = struct.unpack_from('<H', d, pos + 1)[0]
+        body = d[pos + 3: pos + 3 + ln - 1]
+        pos += 3 + ln
+        big = t & 1  # odd record types use 32-bit offsets
+        tt = t & 0xFE
+        if tt == 0x96:  # LNAMES
+            i = 0
+            while i < len(body):
+                l = body[i]; lnames.append(body[i + 1:i + 1 + l].decode('latin1')); i += 1 + l
+        elif tt == 0x98:  # SEGDEF
+            attr = body[0]; i = 1
+            if (attr >> 5) == 0: i += 3
+            ln_ = struct.unpack_from('<I', body, i)[0] if big else struct.unpack_from('<H', body, i)[0]
+            i += 4 if big else 2
+            nm = lnames[body[i]]
+            segn += 1; segnames[segn] = nm; segs[segn] = bytearray()
+        elif tt == 0x8C:  # EXTDEF
+            i = 0
+            while i < len(body):
+                l = body[i]; ext.append(body[i + 1:i + 1 + l].decode('latin1')); i += 1 + l + 1
+        elif tt == 0x90:  # PUBDEF
+            i = 0
+            bg = body[i]; i += 1
+            si = body[i]; i += 1
+            if si == 0: i += 2
+            while i < len(body):
+                l = body[i]; nm = body[i + 1:i + 1 + l].decode('latin1'); i += 1 + l
+                off = struct.unpack_from('<I' if big else '<H', body, i)[0]; i += 4 if big else 2
+                i += 1  # type index
+                pubs[nm] = (si, off)
+        elif tt == 0xA0:  # LEDATA
+            si = body[0]; i = 1
+            off = struct.unpack_from('<I' if big else '<H', body, i)[0]; i += 4 if big else 2
+            data = body[i:]
+            s = segs.setdefault(si, bytearray())
+            if len(s) < off + len(data): s.extend(b'\0' * (off + len(data) - len(s)))
+            s[off:off + len(data)] = data
+            last = (si, off)
+        elif tt == 0x9C and last:  # FIXUPP
+            i = 0
+            while i < len(body):
+                b0 = body[i]
+                if not (b0 & 0x80):  # THREAD subrecord
+                    i += 1
+                    frame = (b0 >> 6) & 1; meth = (b0 >> 2) & 7
+                    if (not frame) or meth < 3:  # target threads always carry an index; frame only methods 0-2
+                        i += 2 if body[i] & 0x80 else 1
+                    continue
+                loc = (b0 << 8) | body[i + 1]; i += 2
+                dofs = loc & 0x3ff; ltype = (loc >> 10) & 0xf
+                fd = body[i]; i += 1
+                if not (fd & 0x80) and ((fd >> 4) & 7) < 3:  # explicit frame datum
+                    i += 2 if body[i] & 0x80 else 1
+                if not (fd & 0x08):  # explicit target datum
+                    i += 2 if body[i] & 0x80 else 1
+                if not (fd & 0x04):  # displacement
+                    i += 4 if big else 2
+                w = {0: 1, 1: 2, 2: 2, 3: 4, 4: 2, 5: 2, 9: 4, 11: 6, 13: 4}.get(ltype, 4)
+                for k in range(w): fix[last[0]].add(last[1] + dofs + k)
+    return pubs, segs, fix, segnames
+
+# ---------------------------------------------------------------- selection
+def mangle_prefix(name):
+    parts = name.split('::')
+    if any(not p or '<' in p or p.startswith('operator') for p in parts): return None
+    last = parts[-1]
+    if last.startswith('~'): last = '$bdtr'
+    elif len(parts) > 1 and last == parts[-2]: last = '$bctr'
+    return '@' + '@'.join(parts[:-1] + [last]) + '$' if len(parts) > 1 else '@' + last + '$'
+
+def load_pairs():
+    """1.004 addr -> (retail addr, size_known).  size_known: pair method says the sizes are equal."""
+    import re
+    m = {}
+    for r in csv.DictReader(open(ROOT + '/tables/crossbuild_1004_1000.csv')):
+        meth = r['method']
+        sz = re.search(r'size (\d+)/(\d+)', meth)
+        same = 'same-size' in meth or bool(sz and sz.group(1) == sz.group(2))
+        m[int(r['addr_A'], 16)] = (int(r['addr_B'], 16), same)
+    return m
+
+def load_targets(tus, min_conf, max_funcs, any_size=False):
+    starts = func_starts()      # 1.004 function starts (Ghidra export); verified_matches.csv is in 1.004 addresses
+    pairs = load_pairs()
+    rows = []
+    for r in csv.DictReader(open(ROOT + '/tables/verified_matches.csv')):
+        if r['status'] != 'name_match' or not r['source_loc']: continue
+        if int(r['confidence'] or 0) < min_conf: continue
+        f = r['source_loc'].rsplit(':', 1)[0]
+        if tus and not any(f.endswith(t) for t in tus): continue
+        pre = mangle_prefix(r['source_name'])
+        if not pre: continue
+        a = int(r['addr'], 16)
+        if a not in pairs or not (pairs[a][1] or any_size): continue
+        nxt = next((s for s in starts if s > a), a + 0x400)
+        rows.append(dict(addr=pairs[a][0], addr1004=a, name=r['source_name'], file=f, pre=pre, size=nxt - a))
+    return rows[:max_funcs]
+
+# ---------------------------------------------------------------- compile + compare
+def compile_tu(setname, flags, tu):
+    out = '%s/%s' % (WORK, setname.replace('+', 'p'))
+    os.makedirs(out, exist_ok=True)
+    obj = '%s/%s.obj' % (out, os.path.basename(tu)[:-4])
+    if os.path.exists(obj): os.remove(obj)
+    src = os.path.relpath('%s/darkstar/%s' % (TRIBES, tu), out)
+    inc = ';'.join(os.path.relpath(p, out) for p in sorted(glob_inc()))
+    cmd = [BCC] + flags.split() + ['-I' + inc, '-c', '-n.', src]
+    p = subprocess.run(cmd, cwd=out, capture_output=True, text=True, timeout=300)
+    log = (p.stdout + p.stderr).replace('\r', '')
+    open(obj[:-4] + '.log', 'w').write(log)
+    return obj if os.path.exists(obj) else None
+
+def glob_inc():
+    """Header dirs: every darkstar/**/inc (any case) except tools/exporters/obsolete, plus program/inc."""
+    out = []
+    for dp, dn, fn in os.walk(TRIBES + '/darkstar'):
+        rel = os.path.relpath(dp, TRIBES + '/darkstar').split(os.sep)
+        if rel[0] in ('Tools', '3DMax') or 'obs' in rel or 'Unused' in rel:
+            dn[:] = []; continue
+        if os.path.basename(dp).lower() == 'inc': out.append(dp)
+    out.append(TRIBES + '/program/inc')
+    return out
+
+def compare(cand_bytes, mask, ret):
+    ret = strip_pad(ret)
+    cb = bytes(cand_bytes)
+    # strip candidate trailing padding without cutting masked bytes
+    while cb and cb[-1] in (0xCC, 0x90, 0x00) and (len(cb) - 1) not in mask: cb = cb[:-1]
+    n = max(len(cb), len(ret))
+    if n == 0: return 0.0, False
+    same = sum(1 for i in range(min(len(cb), len(ret))) if i in mask or cb[i] == ret[i])
+    return 100.0 * same / n, (len(cb) == len(ret) and same == n)
+
+def run_one(args):
+    setname, flags, tu, funcs, exe = args
+    obj = compile_tu(setname, flags, tu)
+    res = []
+    if not obj:
+        return [(setname, f, 'COMPILE-FAIL', 0.0, False) for f in funcs]
+    pubs, segs, fix, segnames = parse_omf(obj)
+    text = [i for i, n in segnames.items() if n in ('_TEXT', '.text')]
+    by_seg = collections.defaultdict(list)
+    for nm, (si, off) in pubs.items():
+        if si in text: by_seg[si].append((off, nm))
+    for si in by_seg: by_seg[si].sort()
+    for f in funcs:
+        best, bn = -1.0, 'NOSYM'
+        ex = False
+        for si, lst in by_seg.items():
+            for k, (off, nm) in enumerate(lst):
+                if not nm.startswith(f['pre']): continue
+                end = lst[k + 1][0] if k + 1 < len(lst) else len(segs[si])
+                end = next((o for o, _ in lst if o > off), len(segs[si]))
+                cb = segs[si][off:end]
+                mask = {x - off for x in fix[si] if off <= x < end}
+                pct, e = compare(cb, mask, retail_bytes(exe, f['addr'], f['size']))
+                if pct > best: best, bn, ex = pct, nm, e
+        res.append((setname, f, bn, max(best, 0.0), ex))
+    return res
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--tus', default='', help='comma list of TU paths below darkstar/ (default: --auto best)')
+    ap.add_argument('--auto', type=int, default=12, help='default TU count: those with most usable functions')
+    ap.add_argument('--sets', default='')
+    ap.add_argument('--min-conf', type=int, default=50)
+    ap.add_argument('--max-funcs', type=int, default=600)
+    ap.add_argument('--any-size', action='store_true', help='also use pairs whose sizes differ (extent is a guess)')
+    ap.add_argument('-j', type=int, default=4)
+    ap.add_argument('-v', action='store_true')
+    a = ap.parse_args()
+    tus = [t for t in a.tus.split(',') if t] or None
+    sets = [s for s in a.sets.split(',') if s] or list(SETS)
+    for s in sets:
+        if s not in SETS: sys.exit('unknown set %s; known: %s' % (s, ','.join(SETS)))
+    if tus is None:  # default: the --auto N TUs with the most usable verified functions
+        allt = load_targets([], a.min_conf, 10**9, a.any_size)
+        cnt = collections.Counter(t['file'].split('darkstar/', 1)[-1] for t in allt)
+        cand = [f for f, _ in cnt.most_common(a.auto * 6)]
+        with ThreadPoolExecutor(a.j) as ex:  # probe: keep TUs that compile with the base flag set
+            ok = list(ex.map(lambda tu: compile_tu('probe', SETS['base'], tu) is not None, cand))
+        tus = [f for f, g in zip(cand, ok) if g][:a.auto]
+        print('probe: %d of %d candidate TUs compile; using %d' % (sum(ok), len(cand), len(tus)), file=sys.stderr)
+    targets = load_targets(tus, a.min_conf, a.max_funcs, a.any_size)
+    if not targets: sys.exit('no target functions selected')
+    exe = load_exe()
+    bytu = collections.defaultdict(list)
+    for t in targets: bytu[t['file'].split('darkstar/', 1)[-1]].append(t)
+    jobs = [(s, SETS[s], tu, fs, exe) for s in sets for tu, fs in bytu.items()]
+    print('%d functions in %d TUs x %d flag sets = %d compiles' % (len(targets), len(bytu), len(sets), len(jobs)),
+          file=sys.stderr)
+    os.makedirs(WORK, exist_ok=True)
+    with ThreadPoolExecutor(a.j) as ex:
+        results = [r for rs in ex.map(run_one, jobs) for r in rs]
+    with open(WORK + '/results.csv', 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['set', 'addr', 'name', 'sym', 'pct', 'exact'])
+        for s, f, sym, pct, e in results: w.writerow([s, hex(f['addr']), f['name'], sym, '%.1f' % pct, int(e)])
+    agg = collections.OrderedDict((s, [0, 0, 0.0, 0]) for s in sets)  # n, exact, sum pct, compile-fail
+    for s, f, sym, pct, e in results:
+        g = agg[s]; g[0] += 1; g[1] += e; g[2] += pct; g[3] += sym == 'COMPILE-FAIL'
+    print('%-8s %6s %6s %7s %9s  %s' % ('set', 'funcs', 'exact', 'mean%', 'cc-fail', 'flags'))
+    for s, (n, e, sp, cf) in sorted(agg.items(), key=lambda kv: (-kv[1][1], -kv[1][2])):
+        print('%-8s %6d %6d %7.1f %9d  %s' % (s, n, e, sp / max(n, 1), cf, SETS[s] if a.v else ''))
+    if a.v:
+        for s, f, sym, pct, e in results:
+            if s == sets[0]: print('  %-8s %s %-40s %5.1f%% %s' % (s, hex(f['addr']), f['name'], pct, 'EXACT' if e else sym))
+
+if __name__ == '__main__':
+    main()
