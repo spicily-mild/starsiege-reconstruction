@@ -16,7 +16,13 @@ if not args: sys.exit(__doc__)
 name = os.path.basename(args[0]).rsplit('.', 1)[0] if args[0].endswith('.cpp') else args[0]
 
 def find(tree):
-    return [p for p in glob.glob(ROOT + '/' + tree + '/**/code/*.cpp', recursive=True) if os.path.basename(p)[:-4].lower() == name.lower()]
+    """<lib>/code/NAME.cpp under tree, case-insensitive (Tribes uses Code/ and code/); skips Tools/ and Unused/ copies."""
+    out = []
+    for p in glob.glob(ROOT + '/' + tree + '/**/*.cpp', recursive=True):
+        parts = [x.lower() for x in os.path.relpath(p, ROOT + '/' + tree).split(os.sep)]
+        if parts[-1][:-4] == name.lower() and len(parts) >= 3 and parts[-2] == 'code' and 'tools' not in parts and 'unused' not in parts:
+            out.append(p)
+    return out
 
 src = find('recon')
 if not src and '--init' in sys.argv:

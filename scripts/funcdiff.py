@@ -38,20 +38,23 @@ if rsize is None: rsize = (c.retail_sizes() or {}).get(addr, len(cb))
 ret = c.strip_pad(c.retail_bytes(exe, addr, rsize)); cb = c.strip_pad(cb)
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 
-def dis(b, base):
+def dis(b, base, fixups=()):
     out, o = [], 0
     while o < len(b):
         got = list(md.disasm(b[o:], base + o))
-        if not got: out.append((base + o, '(bad)', 'db %#x' % b[o])); o += 1; continue
-        out += [(i.address, i.mnemonic, i.op_str) for i in got]; o = got[-1].address + got[-1].size - base
+        if not got: out.append((base + o, '(bad)', 'db %#x' % b[o], False)); o += 1; continue
+        out += [(i.address, i.mnemonic, i.op_str, any(i.address - base <= x < i.address - base + i.size for x in fixups)) for i in got]
+        o = got[-1].address + got[-1].size - base
     return out
 
-def norm(m, ops):
+def norm(m, ops, fx):
     if m.startswith('j') or m == 'call': return m + ' L'
+    if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
+        return m + ' ' + re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', ops)
     return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if int(x.group(), 16) >= 0x400000 else x.group(), ops)
 
-A, B = dis(cb, 0), dis(ret, addr)
-na, nb = [norm(m, o) for _, m, o in A], [norm(m, o) for _, m, o in B]
+A, B = dis(cb, 0, mask), dis(ret, addr)
+na, nb = [norm(m, o, f) for _, m, o, f in A], [norm(m, o, f) for _, m, o, f in B]
 sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
 print('%s  compiled %d B (%d insns) | retail %x, %d B (%d insns)  similarity %.1f%%' % (nm, len(cb), len(A), addr, len(ret), len(B), 100 * sm.ratio()))
 groups = list(sm.get_grouped_opcodes(ctx))

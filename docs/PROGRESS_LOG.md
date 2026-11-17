@@ -131,3 +131,18 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   of game code, 16,492 B = 3.94% of game data from source; session start 29 files / 3.90%). Last batch: `simCanvas`, `grdBlock`, `grdFile`
   with `recon/include/gwCanvas.h` and `grdBlock.h`.
 - **Third session (2026-11-17):** back-port tooling (`port_file.py`, `funcdiff.py`, `check_state --m4`, backport skill, edit-guard hook). **`.reloc` order solved in practice (2026-11-17, `scripts/reloc_pages.py`, `scripts/reloc_sim.py`):** every page that lies fully inside swapped-in recon files has retail's order exactly (17 of 17); fully delinked pages mostly do not (77 of 669). ILINK32 is deterministic and rebuilds retail's order from the real compiler objects, so the order difference is a property of the delinked stand-ins and shrinks as files swap in (the integration relink already differs in 4,870 fewer `.reloc` bytes than the plain relink: 115,143 vs 120,013). Partial model of the rule, from the delinked objects (holds exactly on 397 of 656 fully known pages): within a page, entries are grouped by fixup target (external symbols first, then segment targets in ascending SEGDEF index), input order inside a group; the order of the external groups and the extra splits of a group (e.g. page 0x403000: segment 1 in two blocks, no OMF field differs, split points not evenly spaced) are not explained. Consequences: no `.reloc` rewrite is needed for files from source; the delinked remainder can get a documented post-link `.reloc` rewrite (the entry set is identical); and a fully covered page whose order differs flags a recon file whose fixup targets differ from the 1999 object.
+- **ts_material swapped in (2026-11-17, third session; 47 files).** 1999 differences, each from retail 1.000:
+  - `MaterialList::version` returns 4 (0x60b6e4). Tribes has `//   return 4;` commented out and returns 3 "to be old version so old show
+    tool can work with newly exported shapes", so the downgrade happened after Starsiege. `Material::write` (0x60b394) writes all 0x40 bytes
+    of `Params` (version 4, with `fUseDefaultProps`); Tribes writes 0x3c.
+  - `getElasticity`/`getFriction` index the default-props table with `fParams.fType & 0xff` (`and edx,0xff`; a `UInt8` cast compiles differently).
+  - `resolveRender` (0x60b0ec) sets two routines per material type: +4 (first block 0x60bd38-0x60d25c) and +8 (second block 0x60d364-0x60e19c),
+    same case order as Tribes; Tribes merged each pair into one `matrenderXYZ`. Second-set names `matrenderXYZFace` are guesses (0.2).
+  - `prepareRender` (0x60b23c) also saves the surface's haze state (function table +0xc4 `fnGetHazeSource`, +0xc8 `fnGetConstantHaze`),
+    a flag `!(getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA)` (vtable +0x30; tests the mask, not Tribes' `testCap`) and clears a
+    haze-changed flag, into 4 new statics in BSS after `origin` (0x75db04-0x75db0d). A new public function at 0x60b2e8 (called from
+    TS::CelAnimMesh at 0x6064c3) restores haze source and, for `GFX_HAZE_CONSTANT` (16), the constant haze, when the flag is set; the flag is
+    set at 0x60d11a (translucent renderer, second set). Tribes saves/restores haze locally inside `matrenderNTU`. Inferred: in 1999 the
+    haze save/restore was hoisted out of the per-face renderer into the per-mesh prepare/finish pair. Names (`hazeSource`, `constantHaze`,
+    `noConstAlpha`, `hazeChanged`, `finishRender`) are guesses (0.2-0.3).
+
