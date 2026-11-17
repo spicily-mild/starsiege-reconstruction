@@ -113,9 +113,18 @@ class Material
   static GFXSurface * srf;
   static PointArray * pa;
   static const ShapeInstance * si;
+  // reconstruction (1999): four more statics, in retail BSS right after origin (0x75db04-0x75db0d). prepareRender saves the
+  // surface's haze state and a device-cap flag; finishRender (0x60b2e8, called from TS::CelAnimMesh) restores the haze state if a
+  // renderer changed it (hazeChanged is set at 0x60d11a, translucent renderer). Tribes saves/restores haze locally in matrenderNTU.
+  // Names are guesses (confidence 0.3); types from the calls (fnGetHazeSource, fnGetConstantHaze, getCaps).
+  static int  hazeSource;
+  static float constantHaze;
+  static bool noConstAlpha;
+  static bool hazeChanged;
   
   static void prepareRender(const PackedVertex*,int,const Point3F &,const Point3F &, 
                             GFXSurface *, PointArray*, const ShapeInstance *);
+  static void finishRender();
 
   void resolveRender();
 
