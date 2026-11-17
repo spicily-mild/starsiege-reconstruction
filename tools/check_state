@@ -13,7 +13,7 @@ step "match status (bytes matching)"           tools/ssdiff status
 if [ "$1" = "--full" ]; then
   $PY scripts/delink_retail.py > work/retail_run.log 2>&1
   printf '%-46s' "stage 3: retail relink"; grep '^VERDICT' work/retail_run.log | cut -c1-200 || { echo FAIL; rc=1; }
-  grep -q 'size.* equal; 0 of them outside .reloc\|0 of them outside .reloc' work/retail_run.log || rc=1
+  grep -q ', 0 of them outside .reloc' work/retail_run.log || rc=1
   if [ -d recon ]; then                              # M4+: every file of recon/ swapped in, all in ONE relink (recon/ is private; skipped where absent)
     mkdir -p work/m4 && : > work/m4/all.swaps && rm -f work/m4/failures
     if [ -f recon/ml/m_matf.asm ]; then
@@ -29,12 +29,12 @@ if [ "$1" = "--full" ]; then
       if [ "$2" = "--each" ]; then                  # optional: also each file alone (about 1 minute per file)
         $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1
         printf '%-46s' "  alone: $n"; grep '^VERDICT' work/m4/$n.swap.log | cut -c1-120 || echo FAIL
-        grep -q '0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
+        grep -q ', 0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
       fi
     done
     $PY scripts/delink_retail.py --swaps work/m4/all.swaps > work/m4/all.log 2>&1
     printf '%-46s' "M4+: $(wc -l < work/m4/all.swaps) recon files swapped in at once"; grep '^VERDICT' work/m4/all.log | cut -c1-200 || echo FAIL
-    grep -q '0 of them outside .reloc' work/m4/all.log || echo "INTEGRATION FAILED" >> work/m4/failures
+    grep -q ', 0 of them outside .reloc' work/m4/all.log || echo "INTEGRATION FAILED" >> work/m4/failures
     [ -s work/m4/failures ] && { cat work/m4/failures; rc=1; }
   fi
 fi

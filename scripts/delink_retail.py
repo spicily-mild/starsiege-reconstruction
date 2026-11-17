@@ -168,16 +168,27 @@ def prep_swap(sobj, pl):
                 kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True
         if not grew:                                                    # communals this object keeps but never references itself (a later file
             cb_ = obj_externs.communal_bytes(sobj)                       # calls them): find by bytes, only where they continue or fill the chain
+            order = {n: k for k, n in enumerate(cb_)}                    # the object's own order of its communals
             for sg in ends:
                 lo_ = pl[sg] + lens[sg]; occ = sorted((pl[n], pl[n] + comm[n]) for n in kept if lo_ <= pl[n] < ends[sg] + 1)
                 spots = [(lo_ + 3) & ~3] + [(e + 3) & ~3 for _, e in occ]
                 free = lambda a, L: all(not (x < a + L and a < y) for x, y in occ)
+                hits = []
                 for n, (bb, mm) in cb_.items():
                     if n in pl or n in found or not bb: continue                # referenced ones are located by their fixups
                     for a in spots:
                         if free(a, len(bb)) and all(i in mm or pe.read(a + i, 1)[0] == bb[i] for i in range(len(bb))) and a <= ends[sg] + 3:
-                            kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + len(bb)); grew = True; break
-                    if grew: break
+                            hits.append((a, n)); break
+                if hits:
+                    # several communals can have identical bytes (e.g. Vector<T>::~Vector for different T). The linker keeps the first
+                    # definition, so a wrong pick is one some earlier object defines, and the bytes vanish from here (seen 2026-11-17:
+                    # MissionSelect, ~Vector<const char*> vs ~Vector<SelectionSet::Undo::Entry>, -48 B). Take the candidate nearest in
+                    # the object's communal order to a kept neighbour of its spot (retail lays a file's communals out in object order).
+                    a0 = min(a for a, _ in hits)
+                    nb = [order[k] for k in kept if k in order and (pl[k] + comm[k] in (a0, a0 - 1, a0 - 2, a0 - 3) or pl[k] >= a0)]
+                    near = lambda n: min([abs(order[n] - o) for o in nb] or [0])
+                    a, n = min((h for h in hits if h[0] == a0), key=lambda h: (near(h[1]), order[h[1]]))
+                    kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + len(cb_[n][0])); grew = True
                 if grew: break
         if not grew: break
     assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad, [n for n, v in found.items() if len(v) > 1])

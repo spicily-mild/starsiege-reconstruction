@@ -81,3 +81,25 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
 - **Run test (2026-11-17, owner's go-ahead):** relinked `xrBStarsiege.exe` (in `data/install1000/Buddy_CD_Files/`) starts under Wine 9.0 (32-bit prefix `~/.wine-ss`) and reaches the main menu with the intro movie, like retail `Starsiege.exe`; Wine logs identical (7 fixme lines). Depth: main menu only. Trap: the game sets the X display to 640x480 and a killed run leaves it there: use `wine explorer /desktop=ss,640x480 <exe>` or `xrandr --output HDMI-A-1 --mode 1920x1200`. Disk nearly full (~1.3 GB); `data/cd1/` deleted (image still in the zip in `~/claude/`).
 - **Pending owner questions:** whether to commit/push (nothing is pushed; `recon/` and `tribes/` must stay private).
 - **History:** `docs/PROGRESS_LOG.md`. **Older analysis problems** (names, formats, not matching): `HANDOFF.md` §6.
+- **More back-ports and the first 1999 class layouts (2026-11-17, second session).** Swapped in: `simShape`, `simPreLoadManager`, `simTrigger`,
+  `simVolume`, `resManager` (34 files), then `ts_shape`, `netGhostManager`, `consoleInternal`. New tools: `tu_report.py --disp/--disp-all`
+  (table of member offsets/immediates that differ, compiled -> retail), `scripts/objdis.py` (disassemble one function of an OMF object),
+  `scripts/sizeof_probe.py` (sizeof/member offsets as compiled now vs retail RTTI). 1999 differences (each from retail 1.000 bytes; the
+  reconstruction's headers are in private `recon/include/`, names of new members are guesses):
+  - `fxRenderImage` had one more float between `camDist` and `transform` (+0x3c; RTTI 144 B, Tribes 140): the inline ctor sets it to 1.0
+    first, `render` (0x5a5fb0) calls `shape->setAlphaAlways(true, it)` when it is not 1.0. Gives `SimExplosion` its retail 700 B.
+  - `TS::Material` had two renderer pointers (+4 setup routine, +8 per-face routine; `resolveRender` 0x60b0ec stores a pair per type;
+    RTTI 76 B, Tribes 72 with one `fnRender`).
+  - `StreamIO::writeString` and `BitStream::writeString` took the string only: retail clamps to 255 inside (0x5623f8; BitStream 0x55bed4
+    calls the Huffman writer with two arguments). Tribes added `maxLen`. Tribes `streamio.cpp` no longer compiles against this header
+    (expected until it is back-ported).
+  - `Persistent::convertClassName` was not `__cdecl` (all 294 retail calls of 0x5649a4 pass eax/edx), like `m_qsort`.
+  - `ResourceManager::purge(bool)` made one pass over the timeout list (retail 0x561440); Tribes repeats until nothing is freed.
+  - `SimVolume::onAdd` error text was "Could not load Volume: %s"; Tribes reworded it with a download hint.
+  - `Dictionary::~Dictionary` (console) tested `hashTable`, deleted it and cleared it (0x5d5808); Tribes deletes only.
+  - `SimGui::Canvas` (RTTI 832 B, Tribes 812): `oldUpdateRects` had 3 entries (ctor 0x5b2f2c builds RectI[3]); one more `Control*` after
+    `leftMouseLast` holding the control of the last left mouse-down (a double click needed the same control, 0x5b3d79); one more bool
+    after `willCaptureAllInputs` that makes `onSimInputEvent` ignore input (0x5b392f). This is the 16-byte shift seen by `simGuiTextWrap`.
+  - `SimGui::Control` (51 virtual slots, 1.004 53): two scroll virtuals returning `hLineScroll`/`vLineScroll` (0x5baf30/38), no page
+    variants; both amounts 10 in the ctor (Tribes 5); `setCanvas` (0x5ba864) called `root->invalidateControl(this)` when the canvas went
+    away. Explains the 8-byte vtable shift in `simGuiSimpleText` and other SimGui controls.
