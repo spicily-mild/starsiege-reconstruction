@@ -82,7 +82,7 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
 ## 7. Other open work
 - M3: auto-fixer for mechanical compile errors, brief generator; distance/slot verdicts in ssdiff; `tu_report.py` does not cover communals (inline/template functions) yet.
 - The 7 Tribes TUs that do not compile use DirectInput 8 / later Win32 (post-1999 code).
-- `.reloc` order: rule unknown; either find it (bounded experiment) or rewrite `.reloc` after the link (documented post-link step, like the mask).
+- `.reloc` order: **real objects reproduce it** (all 17 pages fully inside recon files match retail; `scripts/reloc_pages.py`, `DELINK.md`). It converges as files swap in; for the delinked rest, a documented post-link `.reloc` rewrite. Run `reloc_pages.py` after each relink: a fully covered page that differs flags wrong fixup targets in a recon file.
 - Naming: 846 verified 1.004 names have no crossbuild pair; 3 communals (`@$xt$p8typeinfo`, `@$xt$10Bad_typeid`, `@$xt$8Bad_cast`) have no game copy found; 6 library segments still ambiguous.
 - Starsiege-only code (about 43% of `.text`) has no source: plan §9a tier V3 (readable, behaviour-checked C++ for the understood systems).
 

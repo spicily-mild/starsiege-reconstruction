@@ -22,7 +22,8 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 2. **Big lever: the 1999 `TS::Camera`** (444 B vs 400; layout notes in `PROGRESS_LOG.md`) blocks `itrinstance`, `ts_PointArray`,
    `ts_camera` and most TS rendering files.
 3. Parked: `simGuiTextWrap` (code exact; retail has no `_DATA` for it, open why), `streamio` (other code where `writeString` was).
-4. Later: M3 tooling, `.reloc` order rule (or a post-link rewrite), Starsiege-only code (~43% of `.text`, no source).
+4. Later: M3 tooling, Starsiege-only code (~43% of `.text`, no source). **`.reloc` order is no longer open:** all 17 pages fully inside recon files
+   already have retail's order (`scripts/reloc_pages.py`), so it converges as files swap in; the delinked rest needs only a post-link rewrite.
 
 **Pending owner questions:** commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private).
 **Disk:** about 2 GB free on `/`; the CD image is still in `~/claude/STARSIEGE1 - English.zip`, install files in `data/install1000/`.
