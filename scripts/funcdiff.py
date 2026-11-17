@@ -20,6 +20,7 @@ for si, sn in names.items():
     lst = sorted((o, n) for n, (s, o) in pubs.items() if s == si)
     for k, (off, nm) in enumerate(lst):
         if sym in nm: cand.append((nm, si, off, lst[k + 1][0] if k + 1 < len(lst) else len(segs[si])))
+cand = [x for x in cand if x[0] == sym] or cand                     # an exact name wins over substrings
 if len(cand) != 1: sys.exit('symbol %r: %s' % (sym, [x[0] for x in cand][:20] or 'not found'))
 nm, si, off, end = cand[0]
 mask = {x - off for x in fix[si] if off <= x < end}
