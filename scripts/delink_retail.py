@@ -9,7 +9,7 @@ IMPORT32.LIB thunks) are NOT included: the linker takes them from the original l
 symbol (names recovered from the libraries, scripts/libsyms.py) so that it pulls the same modules. Boundaries are estimates that the
 relink checks (sizes and bytes); they are the parameters at the top of this file.
 Output: work/retail_relink/ (game.obj, the response file, xrBStarsiege.exe) and a report of differing bytes by section."""
-import sys, os, struct, subprocess, collections, csv, shutil
+import sys, os, re, struct, subprocess, collections, csv, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import delink, libsyms as L
@@ -261,7 +261,7 @@ else:
     parts = []; t0, d0_, b0 = TEXT0, DATA0, BSS0
     for j, w in enumerate(swaps + [None]):
         t1, d1_, b1 = (w['tlo'], w['dlo'], w['blo']) if w else (TEXT1, DATA1, BSS1)
-        parts.append(('game_%02d.obj' % j, (t0, t1), (d0_, d1_), (b0, b1)))
+        parts.append(('g%02d.obj' % j, (t0, t1), (d0_, d1_), (b0, b1)))
         if w: parts.append(('SWAP', w)); t0, d0_, b0 = w['tnext'], w['dnext'], w['bnext']
     anchors = {}
     for lo, hi in [(TEXT0, TEXT1), (DATA0, DATA1), (BSS0, BSS1)]:
@@ -277,7 +277,9 @@ else:
     for n, a in anchors.items(): ext2.setdefault(a, n)
     objs = []
     for p_ in parts:
-        if p_[0] == 'SWAP': objs.append(('swap_%s.obj' % os.path.basename(p_[1]['obj'])[:-4], open(p_[1]['obj'], 'rb').read())); continue
+        # short file names: ILINK32 misorders objects once the object FILE NAMES add up past some limit (2026-11-17: with 28 swaps named
+        # swap_<name>.obj, swap_netEventManager.obj landed after the next chunk; renaming that one file fixed it). Keep names short.
+        if p_[0] == 'SWAP': objs.append(('s%02d.obj' % sum(1 for f, _ in objs if f.startswith('s')), open(p_[1]['obj'], 'rb').read())); continue
         fname, (t0, t1), (d0_, d1_), (b0, b1) = p_
         inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1
         pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})
@@ -305,7 +307,7 @@ if nolink: sys.exit(0)
 
 # ---- relink and compare -----------------------------------------------------------------------------------------------------
 for f in os.listdir(W):
-    if not f.startswith(('game', 'swap_')) and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
+    if not (f.startswith('game') or re.match(r'[gs]\d\d\.obj$', f)) and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
 import rsrc_to_res
 rsrc_to_res.write_res(rsrc_to_res.read_resources(ROOT + '/data/builds/Starsiege_1000_retail.exe'), W + '/retail.res')   # the original .res is not available
 rsp = '\r\n'.join(['-LC:\\BC5\\LIB -c -w-dup -V4.0 -s -m -v -Tpe -aa c0w32.obj+'] + [f + ('+' if k < len(objs) - 1 else '') for k, (f, o) in enumerate(objs)] + [OUTNAME, 'x.map', 'import32.lib cw32mt.lib', '', 'retail.res', ''])

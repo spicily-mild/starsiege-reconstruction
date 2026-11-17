@@ -61,7 +61,8 @@ Real differences:
 - **Calling convention of `m_qsort`**: `TagDictionary::sortIdVector` and `Dictionary::exportEntries` push the
   four qsort arguments on the stack with the Tribes header; retail passes them in eax/edx/ecx + one push
   (register convention). Starsiege's header declared it differently from Tribes (or the retail m_qsort is
-  `__fastcall`). A header-level difference, not a flag difference.
+  `__fastcall`). A header-level difference, not a flag difference. **Confirmed 2026-11-17:** with `m_qsort.h` declaring it without
+  `__cdecl` (`recon/include/`), `tagDictionary.cpp` compiles to retail's bytes.
 
 Conclusion: none of the non-exact functions points at a different compiler or flag set. Counting call-target
 layout as equivalent, 117 of 172 match; the rest are table errors, source differences and extent artifacts.

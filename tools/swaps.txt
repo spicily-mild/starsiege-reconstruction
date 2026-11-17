@@ -1,26 +1,30 @@
-# Files of recon/ that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
+# Files of recon/ (layout recon/<library>/code/<file>, compiled from recon/<library> as code\<file>, see calibrate.compile_at) that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
 # _DATA may be omitted when the object's own references locate it. A file with no _DATA of its own may be given the address of a vtable it keeps as _DATA. _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap).
-recon/gfx/g_pal.cpp         6498a0 70e7e8
-recon/dnet/loopnet.cpp      66ab60 713a98
-recon/dnet/DNet.cpp         668ab8 713790
-recon/sim/WinTools.cpp      5797b4 6ebc84
-recon/console/console.cpp   5d387c 6fb548
-recon/console/eval.cpp      5d6424 6fba50
-recon/common/BayWatch.cpp           6a2cac 71a0f0
-recon/window/GWTreeView.cpp         56afec 6ea9d8
-recon/simgui/chunkedBitmap.cpp      5cde38 
-recon/gfx/g_cds.cpp                 6363e8 703fbc
-recon/sim/inspectWindow.cpp         5920c8 6ef000
-recon/simobjects/movPlay.cpp        5a54b0 6f4c60
-recon/gfx/p_txcach.cpp              643cf0 70e3b8
-recon/sim/simGuiConsolePlugin.cpp   5815a8 6ec574
-recon/common/simMagnet.cpp          674594 
-recon/common/simMarker.cpp          6738f4 714e28
-recon/common/simMovingShape.cpp     67633c 715270
-recon/sim/simResource.cpp           58a004 
-recon/common/simSoundSource.cpp     67429c 
-recon/common/simTSShape.cpp         67e968 7155cc
-recon/simgui/simGuiBase.cpp         5b91cc 6f62a8
-recon/gfx/g_bitmap.cpp              647248
-recon/common/simShapeGroupRep.cpp   675afc
-recon/sim/netEventManager.cpp       66f2dc
+recon/gfx/code/g_pal.cpp         6498a0 70e7e8
+recon/dnet/code/loopnet.cpp      66ab60 713a98
+recon/dnet/code/DNet.cpp         668ab8 713790
+recon/sim/code/WinTools.cpp      5797b4 6ebc84
+recon/console/code/console.cpp   5d387c 6fb548
+recon/console/code/eval.cpp      5d6424 6fba50
+recon/common/code/BayWatch.cpp           6a2cac 71a0f0
+recon/window/code/GWTreeView.cpp         56afec 6ea9d8
+recon/simgui/code/chunkedBitmap.cpp      5cde38 
+recon/gfx/code/g_cds.cpp                 6363e8 703fbc
+recon/sim/code/inspectWindow.cpp         5920c8 6ef000
+recon/simobjects/code/movPlay.cpp        5a54b0 6f4c60
+recon/gfx/code/p_txcach.cpp              643cf0 70e3b8
+recon/sim/code/simGuiConsolePlugin.cpp   5815a8 6ec574
+recon/common/code/simMagnet.cpp          674594 
+recon/common/code/simMarker.cpp          6738f4 714e28
+recon/common/code/simMovingShape.cpp     67633c 715270
+recon/sim/code/simResource.cpp           58a004 
+recon/common/code/simSoundSource.cpp     67429c 
+recon/common/code/simTSShape.cpp         67e968 7155cc
+recon/simgui/code/simGuiBase.cpp         5b91cc 6f62a8
+recon/gfx/code/g_bitmap.cpp              647248
+recon/common/code/simShapeGroupRep.cpp   675afc
+recon/sim/code/netEventManager.cpp       66f2dc
+recon/core/code/filwstrm.cpp        55ede0
+recon/window/code/gwDeviceManager.cpp 569b50
+recon/console/code/tagDictionary.cpp 5ce40c 6f9e70
+recon/core/code/stringTable.cpp     55d7c0

@@ -208,18 +208,24 @@ def load_targets(tus, min_conf, max_funcs, same_size_only=False):
     return rows[:max_funcs]
 
 # ---------------------------------------------------------------- compile + compare
+def compile_at(src, out, flags):
+    """Compile SRC (absolute) into OUT/<name>.obj the way Dynamix did: from the library folder (the parent of the source's folder) with the
+    path `code\\<name>.cpp`, because __FILE__ (asserts) is stored in _DATA: retail's 6 such strings are all `code\\<file>.cpp`
+    (found 2026-11-17 on filwstrm.cpp). Wine paths are case-insensitive, so a `Code` folder is named `code` here too. -> obj path or None."""
+    os.makedirs(out, exist_ok=True)
+    obj = '%s/%s.obj' % (out, os.path.basename(src).rsplit('.', 1)[0])
+    if os.path.exists(obj): os.remove(obj)
+    cwd = os.path.dirname(os.path.dirname(src)); sub = os.path.basename(os.path.dirname(src))
+    arg = ('code' if sub.lower() == 'code' else sub) + '\\' + os.path.basename(src)
+    inc = ';'.join(os.path.relpath(p, cwd) for p in glob_inc())
+    cmd = [BCC] + flags.split() + ['-I' + inc, '-c', '-n' + os.path.relpath(out, cwd).replace('/', '\\'), arg]
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=300)
+    open(obj[:-4] + '.log', 'w').write((p.stdout + p.stderr).replace('\r', ''))
+    return obj if os.path.exists(obj) else None
+
 def compile_tu(setname, flags, tu):
     out = '%s/%s' % (WORK, setname.replace('+', 'p'))
-    os.makedirs(out, exist_ok=True)
-    obj = '%s/%s.obj' % (out, os.path.basename(tu)[:-4])
-    if os.path.exists(obj): os.remove(obj)
-    src = os.path.relpath('%s/darkstar/%s' % (TRIBES, tu), out)
-    inc = ';'.join(os.path.relpath(p, out) for p in glob_inc())
-    cmd = [BCC] + flags.split() + ['-I' + inc, '-c', '-n.', src]
-    p = subprocess.run(cmd, cwd=out, capture_output=True, text=True, timeout=300)
-    log = (p.stdout + p.stderr).replace('\r', '')
-    open(obj[:-4] + '.log', 'w').write(log)
-    return obj if os.path.exists(obj) else None
+    return compile_at('%s/darkstar/%s' % (TRIBES, tu), out, flags)
 
 def glob_inc():
     """Header dirs: every darkstar/**/inc (any case) except tools/exporters/obsolete, plus program/inc."""
@@ -230,7 +236,8 @@ def glob_inc():
             dn[:] = []; continue
         if os.path.basename(dp).lower() == 'inc': out.append(dp)
     out.append(TRIBES + '/program/inc')
-    return [ROOT + '/tools/shim_inc', ROOT + '/work/gen_inc'] + sorted(out)        # gen_inc: scripts/gen_strings_h.py
+    rec = [ROOT + '/recon/include'] if os.path.isdir(ROOT + '/recon/include') else []   # 1999-version headers (private) before the Tribes ones
+    return [ROOT + '/tools/shim_inc'] + rec + [ROOT + '/work/gen_inc'] + sorted(out)        # gen_inc: scripts/gen_strings_h.py
 
 def compare(cand_bytes, mask, ret):
     """-> (pct, exact, exact_calls).  exact_calls: equal except rel32 targets of E8/E9 calls/jumps that
