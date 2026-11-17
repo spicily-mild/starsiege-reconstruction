@@ -30,3 +30,6 @@ recon/console/code/tagDictionary.cpp 5ce40c 6f9e70
 recon/core/code/stringTable.cpp     55d7c0
 recon/common/code/simShape.cpp          674798 714ff8
 recon/sim/code/simPreLoadManager.cpp   598844 6efa50
+recon/common/code/simTrigger.cpp        671d9c 714bf8
+recon/sim/code/simVolume.cpp            589b14 6ecdd4
+recon/core/code/resManager.cpp          560620 6e9ea0
