@@ -1,302 +1,1741 @@
 tu,section,start,end,kind,confidence,note
 c0w32.obj,.text,0x401000,0x401108,lib,high,startup code found in CW32 c0w32.obj (BC5 LIB)
-?gap(c0w32.obj .. main.cpp),.text,0x401108,0x4019c4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x401108,0x401808,unknown,none,no class evidence (before/between runs); inside ?gap(c0w32.obj .. main.cpp)
+class:EarthSiegeGame,.text,0x401808,0x40193c,game,class-run,1 functions
+class:ESMain,.text,0x40193c,0x4019c4,game,class-run,4 functions
 program/code/main.cpp,.text,0x4019c4,0x401e4c,game,anchored,1 anchor functions
-?gap(main.cpp .. FearPlugin.cpp),.text,0x401e4c,0x4aedd0,unknown,none,unlabelled functions between two anchored files
+class:ESMain,.text,0x401e4c,0x4023c0,game,class-run,6 functions
+class:NetStats,.text,0x4023c0,0x4031b4,game,class-run,46 functions
+class:SimObject,.text,0x4031b4,0x40343c,engine,class-run,9 functions
+class:ESFPlugin,.text,0x40343c,0x4034b8,engine,class-run,1 functions
+class:IRCPlugin,.text,0x4034b8,0x4035b4,engine,class-run,2 functions
+class:DatabasePlugin,.text,0x4035b4,0x403710,game,class-run,5 functions
+class:ShellOpenPlugin,.text,0x403710,0x404988,engine,class-run,23 functions
+class:SimCameraOrbit,.text,0x404988,0x407264,game,class-run,22 functions
+class:SimCameraOrbitEvent,.text,0x407264,0x407414,game,class-run,4 functions
+class:SimCameraOrbitKilledByEvent,.text,0x407414,0x407a2c,game,class-run,14 functions
+class:SimNetObject,.text,0x407a2c,0x408014,engine,class-run,1 functions
+class:Persistent,.text,0x408014,0x408030,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimCameraOrbitKilledByEvent>,.text,0x408030,0x408114,engine,class-run,2 functions
+class:Persistent,.text,0x408114,0x408138,engine,class-run,2 functions
+class:SimEvent,.text,0x408138,0x408800,engine,class-run,5 functions
+class:SimCameraEasy,.text,0x408800,0x40b74c,game,class-run,27 functions
+class:SimCameraEasyEvent,.text,0x40b74c,0x40bed8,game,class-run,12 functions
+class:Persistent,.text,0x40bed8,0x40bef4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimCameraEasyEvent>,.text,0x40bef4,0x40c0a8,engine,class-run,3 functions
+class:SimCollisionTerrImage,.text,0x40c0a8,0x40c0d0,engine,class-run,1 functions
+class:SimTerrain::RenderImage,.text,0x40c0d0,0x40c4f0,engine,class-run,3 functions
+class:TS::RenderItem,.text,0x40c4f0,0x40c6a0,engine,class-run,1 functions
+class:ForceScopeHandler,.text,0x40c6a0,0x40c8dc,game,class-run,5 functions
+class:InputConfig,.text,0x40c8dc,0x40e534,engine,class-run,65 functions
+class:SimDamageEvent,.text,0x40e534,0x40eae0,engine,class-run,10 functions
+class:ToggledSystem,.text,0x40eae0,0x40f158,engine,class-run,11 functions
+class:Database+DatabasePlugin,.text,0x40f158,0x40fe7c,game,class-merged,26 functions
+class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,.text,0x40fe7c,0x419200,game,class-merged,18 functions
+class:DatPlugin,.text,0x419200,0x419a80,game,class-run,28 functions
+class:PlayerPacketStreamClient,.text,0x419a80,0x41ab38,game,class-run,23 functions
+class:DummyScopeObject,.text,0x41ab38,0x41b104,game,class-run,2 functions
+class:SimCameraSpline,.text,0x41b104,0x41b4a0,game,class-run,6 functions
+class:Net::PacketStreamClient,.text,0x41b4a0,0x41b64c,engine,class-run,5 functions
+class:PlayerManager,.text,0x41b64c,0x420f90,game,class-run,58 functions
+class:GameStatusEvent,.text,0x420f90,0x420f98,game,class-run,1 functions
+class:PlayerResumeEvent,.text,0x420f98,0x420fa0,game,class-run,1 functions
+class:ServerPriorityMessageEvent,.text,0x420fa0,0x421058,game,class-run,3 functions
+class:MissionEndNotifyEvent,.text,0x421058,0x4211e8,game,class-run,4 functions
+class:VehicleCreateRequestEvent,.text,0x4211e8,0x42124c,game,class-run,3 functions
+class:PlayerSuicideEvent,.text,0x42124c,0x4212c0,game,class-run,3 functions
+class:PlayerSelectVehicleEvent,.text,0x4212c0,0x421370,game,class-run,2 functions
+class:PlayerManager,.text,0x421370,0x4213b8,game,class-run,1 functions
+class:PlayerSelectVehicleEvent,.text,0x4213b8,0x4214d0,game,class-run,2 functions
+class:MissionInfoEvent,.text,0x4214d0,0x421600,game,class-run,4 functions
+class:PlayerInfoEvent,.text,0x421600,0x421824,game,class-run,4 functions
+class:PlayerAddEvent,.text,0x421824,0x421ab8,engine,class-run,5 functions
+class:PlayerRemoveEvent,.text,0x421ab8,0x421b88,engine,class-run,5 functions
+class:PlayerReadyEvent,.text,0x421b88,0x421ce8,game,class-run,4 functions
+class:ScoreColumnInfoEvent,.text,0x421ce8,0x422014,game,class-run,5 functions
+class:ScoreRowInfoEvent,.text,0x422014,0x4222b0,game,class-run,5 functions
+class:ScoreInfoRequestEvent,.text,0x4222b0,0x4223e4,game,class-run,4 functions
+class:HostilitiesChangedEvent,.text,0x4223e4,0x422424,game,class-run,3 functions
+class:HudMapViewOffsetEvent,.text,0x422424,0x4224b8,game,class-run,3 functions
+class:GameInfoEvent,.text,0x4224b8,0x42275c,game,class-run,4 functions
+class:CDAudioCommandEvent,.text,0x42275c,0x42286c,game,class-run,3 functions
+class:PreLoadEvent,.text,0x42286c,0x423d40,game,class-run,29 functions
+class:CDAudioCommandEvent,.text,0x423d40,0x423d5c,game,class-run,1 functions
+class:GameInfoEvent,.text,0x423d5c,0x423d78,game,class-run,1 functions
+class:HudMapViewOffsetEvent,.text,0x423d78,0x423d94,game,class-run,1 functions
+class:HostilitiesChangedEvent,.text,0x423d94,0x423db0,game,class-run,1 functions
+class:ScoreInfoRequestEvent,.text,0x423db0,0x423dcc,game,class-run,1 functions
+class:ScoreRowInfoEvent,.text,0x423dcc,0x423de8,game,class-run,1 functions
+class:ScoreColumnInfoEvent,.text,0x423de8,0x423e04,game,class-run,1 functions
+class:PlayerReadyEvent,.text,0x423e04,0x423e20,game,class-run,1 functions
+class:PlayerRemoveEvent,.text,0x423e20,0x423e3c,engine,class-run,1 functions
+class:PlayerAddEvent,.text,0x423e3c,0x423e58,engine,class-run,1 functions
+class:PlayerInfoEvent,.text,0x423e58,0x423e74,game,class-run,1 functions
+class:MissionInfoEvent,.text,0x423e74,0x423e90,game,class-run,1 functions
+class:PlayerSelectVehicleEvent,.text,0x423e90,0x423ebc,game,class-run,1 functions
+class:PlayerSuicideEvent,.text,0x423ebc,0x423ed8,game,class-run,1 functions
+class:VehicleCreateRequestEvent,.text,0x423ed8,0x423ef4,game,class-run,1 functions
+class:MissionEndNotifyEvent,.text,0x423ef4,0x423f20,game,class-run,1 functions
+class:ServerPriorityMessageEvent,.text,0x423f20,0x423f3c,game,class-run,1 functions
+class:PlayerResumeEvent,.text,0x423f3c,0x423f58,game,class-run,1 functions
+class:GameStatusEvent,.text,0x423f58,0x423f74,game,class-run,1 functions
+class:CDAudio,.text,0x423f74,0x424090,game,class-run,2 functions
+class:SimGui,.text,0x424090,0x4240b8,engine,class-run,1 functions
+class:SimGui::Delegate,.text,0x4240b8,0x424234,engine,class-run,2 functions
+class:Persistent,.text,0x424234,0x424250,engine,class-run,1 functions
+class:Persistent::TaggedClass<PreLoadEvent>,.text,0x424250,0x424330,engine,class-run,2 functions
+class:Persistent,.text,0x424330,0x42434c,engine,class-run,1 functions
+class:Persistent::TaggedClass<CDAudioCommandEvent>,.text,0x42434c,0x424420,engine,class-run,2 functions
+class:Persistent,.text,0x424420,0x42443c,engine,class-run,1 functions
+class:Persistent::TaggedClass<GameInfoEvent>,.text,0x42443c,0x424524,engine,class-run,2 functions
+class:Persistent,.text,0x424524,0x424540,engine,class-run,1 functions
+class:Persistent::TaggedClass<HudMapViewOffsetEvent>,.text,0x424540,0x42461c,engine,class-run,2 functions
+class:Persistent,.text,0x42461c,0x424638,engine,class-run,1 functions
+class:Persistent::TaggedClass<HostilitiesChangedEvent>,.text,0x424638,0x424730,engine,class-run,2 functions
+class:Persistent,.text,0x424730,0x42474c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ScoreInfoRequestEvent>,.text,0x42474c,0x424830,engine,class-run,2 functions
+class:Persistent,.text,0x424830,0x42484c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ScoreRowInfoEvent>,.text,0x42484c,0x424938,engine,class-run,2 functions
+class:Persistent,.text,0x424938,0x424954,engine,class-run,1 functions
+class:Persistent::TaggedClass<ScoreColumnInfoEvent>,.text,0x424954,0x424a28,engine,class-run,2 functions
+class:Persistent,.text,0x424a28,0x424a44,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerReadyEvent>,.text,0x424a44,0x424adc,engine,class-run,2 functions
+class:Persistent,.text,0x424adc,0x424af8,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerRemoveEvent>,.text,0x424af8,0x424b90,engine,class-run,2 functions
+class:Persistent,.text,0x424b90,0x424bac,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerAddEvent>,.text,0x424bac,0x424c90,engine,class-run,2 functions
+class:Persistent,.text,0x424c90,0x424cac,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerInfoEvent>,.text,0x424cac,0x424d80,engine,class-run,2 functions
+class:Persistent,.text,0x424d80,0x424d9c,engine,class-run,1 functions
+class:Persistent::TaggedClass<MissionInfoEvent>,.text,0x424d9c,0x424e88,engine,class-run,2 functions
+class:Persistent,.text,0x424e88,0x424ea4,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerSelectVehicleEvent>,.text,0x424ea4,0x424f78,engine,class-run,2 functions
+class:Persistent,.text,0x424f78,0x424f94,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerSuicideEvent>,.text,0x424f94,0x425068,engine,class-run,2 functions
+class:Persistent,.text,0x425068,0x425084,engine,class-run,1 functions
+class:Persistent::TaggedClass<VehicleCreateRequestEvent>,.text,0x425084,0x425158,engine,class-run,2 functions
+class:Persistent,.text,0x425158,0x425174,engine,class-run,1 functions
+class:Persistent::TaggedClass<MissionEndNotifyEvent>,.text,0x425174,0x425254,engine,class-run,2 functions
+class:Persistent,.text,0x425254,0x425270,engine,class-run,1 functions
+class:Persistent::TaggedClass<ServerPriorityMessageEvent>,.text,0x425270,0x425344,engine,class-run,2 functions
+class:Persistent,.text,0x425344,0x425360,engine,class-run,1 functions
+class:Persistent::TaggedClass<PlayerResumeEvent>,.text,0x425360,0x425434,engine,class-run,2 functions
+class:Persistent,.text,0x425434,0x425450,engine,class-run,1 functions
+class:Persistent::TaggedClass<GameStatusEvent>,.text,0x425450,0x425a84,engine,class-run,3 functions
+class:Redbook,.text,0x425a84,0x42d96c,engine,class-run,42 functions
+class:LocalNavigationTimedOutEvent,.text,0x42d96c,0x42dafc,game,class-run,2 functions
+class:Tank,.text,0x42dafc,0x430a44,game,class-run,34 functions
+class:SimGui::HudManager,.text,0x430a44,0x430ba8,game,class-run,3 functions
+class:Tank,.text,0x430ba8,0x436f1c,game,class-run,42 functions
+class:Persistent,.text,0x436f1c,0x436f38,engine,class-run,1 functions
+class:Persistent::TaggedClass<Tank>,.text,0x436f38,0x43705c,engine,class-run,1 functions
+class:Flyer,.text,0x43705c,0x439068,game,class-run,24 functions
+class:SimRenderDefaultImage,.text,0x439068,0x439138,engine,class-run,2 functions
+class:Flyer,.text,0x439138,0x4391ac,game,class-run,2 functions
+class:Vehicle,.text,0x4391ac,0x4391c8,game,class-run,1 functions
+class:Flyer,.text,0x4391c8,0x4391dc,game,class-run,1 functions
+class:Vehicle,.text,0x4391dc,0x439330,game,class-run,1 functions
+class:Flyer,.text,0x439330,0x44297c,game,class-run,55 functions
+class:Persistent,.text,0x44297c,0x442998,engine,class-run,1 functions
+class:Persistent::TaggedClass<Flyer>,.text,0x442998,0x442abc,engine,class-run,1 functions
+class:Turret+HercPlugin,.text,0x442abc,0x446c90,game,class-merged,56 functions
+class:Turret,.text,0x446c90,0x4474cc,game,class-run,23 functions
+class:Persistent,.text,0x4474cc,0x4474e8,engine,class-run,1 functions
+class:Persistent::TaggedClass<Turret>,.text,0x4474e8,0x4475c0,engine,class-run,3 functions
+class:DamageChangedEvent,.text,0x4475c0,0x4477f8,game,class-run,2 functions
+class:StaticShape::SSRenderImage,.text,0x4477f8,0x4487dc,game,class-run,29 functions
+class:Projectile,.text,0x4487dc,0x44f2d8,game,class-run,53 functions
+class:Persistent,.text,0x44f2d8,0x44f2fc,engine,class-run,2 functions
+class:fxRenderImage,.text,0x44f2fc,0x44f41c,engine,class-run,2 functions
+class:SmokePuff,.text,0x44f41c,0x44fa4c,game,class-run,12 functions
+class:ShapeGroupRep,.text,0x44fa4c,0x44fdac,game,class-run,13 functions
+class:Persistent,.text,0x44fdac,0x44fdc8,engine,class-run,1 functions
+class:Persistent::TaggedClass<ShapeGroupRep>,.text,0x44fdc8,0x44ff74,engine,class-run,1 functions
+class:StaticShape,.text,0x44ff74,0x457704,game,class-run,61 functions
+class:Persistent,.text,0x457704,0x457728,engine,class-run,2 functions
+class:StaticShape::SSRenderImage,.text,0x457728,0x457854,game,class-run,2 functions
+class:StaticInterior,.text,0x457854,0x4588a4,game,class-run,29 functions
+class:OneShotScoper,.text,0x4588a4,0x458ca0,game,class-run,12 functions
+class:Persistent,.text,0x458ca0,0x458e48,engine,class-run,3 functions
+class:Persistent::TaggedClass<OneShotScoper>,.text,0x458e48,0x458ea4,engine,class-run,2 functions
+class:SimExplosionCloud,.text,0x458ea4,0x458f10,engine,class-run,1 functions
+class:SimExplosionCloud::Database,.text,0x458f10,0x458fa8,engine,class-run,2 functions
+class:SimExplosionCloud,.text,0x458fa8,0x4592a0,engine,class-run,6 functions
+class:ActionCoordinator,.text,0x4592a0,0x45ad30,game,class-run,16 functions
+class:FadeEvent,.text,0x45ad30,0x45ae44,game,class-run,3 functions
+class:CameraLockFocusEvent,.text,0x45ae44,0x45b1a0,game,class-run,12 functions
+class:FadeEvent,.text,0x45b1a0,0x45b1bc,game,class-run,1 functions
+class:SimGui::HudMtrChatRecieve,.text,0x45b1bc,0x45b3ec,game,class-run,3 functions
+class:Persistent,.text,0x45b3ec,0x45b408,engine,class-run,1 functions
+class:Persistent::TaggedClass<CameraLockFocusEvent>,.text,0x45b408,0x45b4d4,engine,class-run,2 functions
+class:Persistent,.text,0x45b4d4,0x45b4f0,engine,class-run,1 functions
+class:Persistent::TaggedClass<FadeEvent>,.text,0x45b4f0,0x45b61c,engine,class-run,3 functions
+class:ActionCoordinator,.text,0x45b61c,0x45b6c0,game,class-run,1 functions
+class:SimGui::HudMtrCtrl,.text,0x45b6c0,0x45b874,game,class-run,2 functions
+class:SimGui::HudBaseCtrl,.text,0x45b874,0x45bb70,game,class-run,3 functions
+class:DustManager,.text,0x45bb70,0x45c6c0,game,class-run,19 functions
+class:Persistent,.text,0x45c6c0,0x45c6dc,engine,class-run,1 functions
+class:Persistent::TaggedClass<DustManager>,.text,0x45c6dc,0x45c800,engine,class-run,1 functions
+class:ESCSDelegate,.text,0x45c800,0x460a28,game,class-run,42 functions
+class:Persistent,.text,0x460a28,0x460a4c,engine,class-run,2 functions
+class:Net,.text,0x460a4c,0x461548,engine,class-run,18 functions
+class:SplineUpdateEvent,.text,0x461548,0x461690,game,class-run,2 functions
+class:Persistent,.text,0x461690,0x4616ac,engine,class-run,1 functions
+class:Persistent::TaggedClass<SplineUpdateEvent>,.text,0x4616ac,0x4616dc,engine,class-run,1 functions
+class:SplineUpdateEvent,.text,0x4616dc,0x461790,game,class-run,5 functions
+class:SSTimerSet,.text,0x461790,0x461f70,game,class-run,11 functions
+class:SimTimerEvent,.text,0x461f70,0x461fe4,engine,class-run,1 functions
+class:SimTimeEvent,.text,0x461fe4,0x462058,engine,class-run,2 functions
+class:SSTimerSet+Damage+ESDamage,.text,0x462058,0x464c44,game,class-merged,45 functions
+class:ESShapeInstance,.text,0x464c44,0x465474,game,class-run,2 functions
+class:ShieldState,.text,0x465474,0x4679ec,engine,class-run,30 functions
+class:Vehicle+VehicleCollisionImage,.text,0x4679ec,0x47a848,game,class-merged,155 functions
+class:SimDropPoint,.text,0x47a848,0x47ac94,engine,class-run,7 functions
+class:ESRegenEvent,.text,0x47ac94,0x47ad08,game,class-run,2 functions
+class:ESDestroyEvent,.text,0x47ad08,0x47ada0,game,class-run,2 functions
+class:Vehicle,.text,0x47ada0,0x47ae00,game,class-run,7 functions
+class:SimGui::Event,.text,0x47ae00,0x47af78,engine,class-run,2 functions
+class:SimMarker,.text,0x47af78,0x47b080,engine,class-run,1 functions
+class:Vehicle,.text,0x47b080,0x481df4,game,class-run,34 functions
+class:Persistent,.text,0x481df4,0x481e10,engine,class-run,1 functions
+class:Persistent::TaggedClass<Vehicle>,.text,0x481e10,0x481fc0,engine,class-run,2 functions
+class:VehicleRenderImage,.text,0x481fc0,0x483410,game,class-run,14 functions
+class:ESDestroyEvent,.text,0x483410,0x4836c0,game,class-run,2 functions
+class:ESRegenEvent,.text,0x4836c0,0x48388c,game,class-run,5 functions
+class:Persistent,.text,0x48388c,0x4838a8,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESRegenEvent>,.text,0x4838a8,0x483970,engine,class-run,2 functions
+class:Persistent,.text,0x483970,0x48398c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESDestroyEvent>,.text,0x48398c,0x484464,engine,class-run,11 functions
+class:Navigation,.text,0x484464,0x48818c,game,class-run,30 functions
+class:ESDropPointGroup,.text,0x48818c,0x4882cc,game,class-run,5 functions
+class:Persistent,.text,0x4882cc,0x4882e8,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESDropPointGroup>,.text,0x4882e8,0x48846c,engine,class-run,2 functions
+class:ESNavMarker,.text,0x48846c,0x488e48,game,class-run,11 functions
+class:Vehicle,.text,0x488e48,0x488ef0,game,class-run,4 functions
+class:ESNavMarker,.text,0x488ef0,0x48946c,game,class-run,8 functions
+class:ESNavMarkerEvent,.text,0x48946c,0x4898e0,game,class-run,9 functions
+class:Persistent,.text,0x4898e0,0x4898fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESNavMarkerEvent>,.text,0x4898fc,0x489994,engine,class-run,2 functions
+class:Persistent,.text,0x489994,0x4899b8,engine,class-run,2 functions
+class:ESNavMarker+Footprints,.text,0x4899b8,0x48b5a8,game,class-merged,19 functions
+class:SimCameraFly,.text,0x48b5a8,0x48d544,game,class-run,21 functions
+class:SimCameraWaypoint,.text,0x48d544,0x48d54c,game,class-run,1 functions
+class:SimCameraPathGroup,.text,0x48d54c,0x48d584,game,class-run,2 functions
+class:SimCameraWaypoint,.text,0x48d584,0x48de64,game,class-run,9 functions
+class:SimCameraPathRep+SimCameraPathGroup,.text,0x48de64,0x48eb88,game,class-merged,22 functions
+class:SimCameraWaypoint,.text,0x48eb88,0x48ed00,game,class-run,2 functions
+class:Persistent,.text,0x48ed00,0x48ed1c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimCameraPathGroup>,.text,0x48ed1c,0x48edb8,engine,class-run,2 functions
+class:Persistent,.text,0x48edb8,0x48edd4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimCameraWaypoint>,.text,0x48edd4,0x48ee70,engine,class-run,2 functions
+class:Persistent,.text,0x48ee70,0x48ee94,engine,class-run,2 functions
+class:SimCameraWaypoint,.text,0x48ee94,0x48ef40,game,class-run,2 functions
+class:SimCameraSpline,.text,0x48ef40,0x4909f8,game,class-run,19 functions
+class:ESBeamRenderImage,.text,0x4909f8,0x4913a8,game,class-run,1 functions
+class:ESBeam,.text,0x4913a8,0x4940f0,game,class-run,22 functions
+class:ESBeamRenderImage,.text,0x4940f0,0x49422c,game,class-run,3 functions
+class:Persistent,.text,0x49422c,0x494248,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESBeam>,.text,0x494248,0x495fc8,engine,class-run,28 functions
+class:WeaponArray,.text,0x495fc8,0x497750,game,class-run,50 functions
+class:WeaponCollisionImage,.text,0x497750,0x497958,game,class-run,2 functions
+class:Weapon,.text,0x497958,0x4983d0,game,class-run,16 functions
+class:WeaponMount,.text,0x4983d0,0x49a000,engine,class-run,9 functions
+class:WeaponArrayMountEvent,.text,0x49a000,0x49a80c,game,class-run,15 functions
+class:Persistent,.text,0x49a80c,0x49a828,engine,class-run,1 functions
+class:Persistent::TaggedClass<WeaponArrayMountEvent>,.text,0x49a828,0x49a95c,engine,class-run,2 functions
+class:ESPluginInstance,.text,0x49a95c,0x49ae98,game,class-run,4 functions
+class:Herc,.text,0x49ae98,0x49c4c4,game,class-run,22 functions
+class:ESPluginInstance,.text,0x49c4c4,0x4a1bfc,game,class-run,29 functions
+class:Herc,.text,0x4a1bfc,0x4a4d2c,game,class-run,20 functions
+class:Persistent,.text,0x4a4d2c,0x4a4d48,engine,class-run,1 functions
+class:Persistent::TaggedClass<Herc>,.text,0x4a4d48,0x4a4e6c,engine,class-run,1 functions
+class:HercPlugin,.text,0x4a4e6c,0x4a93f8,game,class-run,5 functions
+class:MissionEditor,.text,0x4a93f8,0x4a9414,engine,class-run,1 functions
+class:GWEditBox,.text,0x4a9414,0x4a943c,engine,class-run,1 functions
+class:MissionEditor::SelectionSet,.text,0x4a943c,0x4a95e4,engine,class-run,1 functions
+class:GWTreeView,.text,0x4a95e4,0x4a99a4,engine,class-run,3 functions
+class:GWWindow,.text,0x4a99a4,0x4a9b58,engine,class-run,3 functions
+class:HercPlugin,.text,0x4a9b58,0x4abc30,game,class-run,5 functions
+class:Vehicle+Vehicle::OrderFormation,.text,0x4abc30,0x4add14,game,class-merged,38 functions
+class:DropPod,.text,0x4add14,0x4ae82c,game,class-run,11 functions
+class:DropPodParamEvent,.text,0x4ae82c,0x4aeb60,game,class-run,8 functions
+class:Persistent,.text,0x4aeb60,0x4aeb7c,engine,class-run,1 functions
+class:Persistent::TaggedClass<DropPodParamEvent>,.text,0x4aeb7c,0x4aec10,engine,class-run,2 functions
+class:Persistent,.text,0x4aec10,0x4aec2c,engine,class-run,1 functions
+class:Persistent::TaggedClass<DropPod>,.text,0x4aec2c,0x4aed78,engine,class-run,1 functions
+?gap,.text,0x4aed78,0x4aedd0,unknown,none,no class evidence after the last run; inside ?gap(main.cpp .. FearPlugin.cpp)
 program/code/FearPlugin.cpp,.text,0x4aedd0,0x4afbb0,game,anchored,1 anchor functions
-?gap(FearPlugin.cpp .. fearGuiIRCBanControl.cpp),.text,0x4afbb0,0x4bf9a8,unknown,none,unlabelled functions between two anchored files
+class:ESBasePlugin,.text,0x4afbb0,0x4bbaf0,game,class-run,8 functions
+class:Snowfall,.text,0x4bbaf0,0x4bbd64,game,class-run,6 functions
+class:RecordingMarkerEvent,.text,0x4bbd64,0x4bbe00,game,class-run,2 functions
+class:Snowfall,.text,0x4bbe00,0x4bbe1c,game,class-run,1 functions
+class:SimDebrisCloud,.text,0x4bbe1c,0x4bc134,engine,class-run,7 functions
+class:ESShapeInstance,.text,0x4bc134,0x4bd620,game,class-run,26 functions
+class:ESPalette,.text,0x4bd620,0x4bd8dc,game,class-run,9 functions
+class:Persistent,.text,0x4bd8dc,0x4bd8f8,engine,class-run,1 functions
+class:Persistent::TaggedClass<ESPalette>,.text,0x4bd8f8,0x4bdb14,engine,class-run,3 functions
+class:SimGui::GuiActiveTextEdit,.text,0x4bdb14,0x4bdccc,game,class-run,6 functions
+class:SimGui::Control,.text,0x4bdccc,0x4bddb0,engine,class-run,14 functions
+class:SimGui::GuiTextEdit,.text,0x4bddb0,0x4bdffc,game,class-run,3 functions
+class:SimGui::SimpleText,.text,0x4bdffc,0x4be0b4,engine,class-run,2 functions
+class:SimGui::GuiBitmapCtrl,.text,0x4be0b4,0x4be580,game,class-run,8 functions
+class:SimGui::BulletSimpleText,.text,0x4be580,0x4be984,engine,class-run,6 functions
+class:SimGui,.text,0x4be984,0x4bec94,engine,class-run,4 functions
+class:SimGui::GuiCanvas,.text,0x4bec94,0x4bf498,game,class-run,18 functions
+class:SimGui::GuiEnterTextEdit,.text,0x4bf498,0x4bf6b4,game,class-run,15 functions
+class:SimGui::GuiIRCAwayControl,.text,0x4bf6b4,0x4bf6e8,game,class-run,1 functions
+class:SimGui,.text,0x4bf6e8,0x4bf974,engine,class-run,5 functions
+class:SimGui::GuiIRCBanControl,.text,0x4bf974,0x4bf9a8,game,class-run,1 functions
 program/code/fearGuiIRCBanControl.cpp,.text,0x4bf9a8,0x4bfeb8,game,anchored,4 anchor functions
-?gap(fearGuiIRCBanControl.cpp .. fearGuiIRCChannelPropsCtrl.cpp),.text,0x4bfeb8,0x4c1100,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x4bfeb8,0x4c0060,unknown,none,no class evidence (before/between runs); inside ?gap(fearGuiIRCBanControl.cpp .. fearGuiIRCChannelPropsCtrl.cpp)
+class:SimGui::GuiIRCChannelFancyList+SimGui+SimGui::GuiIRCChannelScrollList,.text,0x4c0060,0x4c0a48,game,class-merged,14 functions
+class:SimGui::GuiFancyList,.text,0x4c0a48,0x4c0cb0,game,class-run,14 functions
+class:SimGui::GuiIRCChannelPropsControl,.text,0x4c0cb0,0x4c1100,game,class-run,2 functions
 program/code/fearGuiIRCChannelPropsCtrl.cpp,.text,0x4c1100,0x4c1778,game,anchored,1 anchor functions
-?gap(fearGuiIRCChannelPropsCtrl.cpp .. FearGuiIRCView.cpp),.text,0x4c1778,0x4c429c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x4c1778,0x4c1808,unknown,none,no class evidence (before/between runs); inside ?gap(fearGuiIRCChannelPropsCtrl.cpp .. FearGuiIRCView.cpp)
+class:SimGui::GuiIRCConnectControl,.text,0x4c1808,0x4c183c,game,class-run,1 functions
+class:SimGui,.text,0x4c183c,0x4c1d88,engine,class-run,3 functions
+class:SimGui::GuiIRCHelpCtrl,.text,0x4c1d88,0x4c24f0,game,class-run,5 functions
+class:SimGui::GuiIRCJoinControl,.text,0x4c24f0,0x4c260c,game,class-run,3 functions
+class:SimGui,.text,0x4c260c,0x4c285c,engine,class-run,2 functions
+class:SimGui::GuiIRCJoinControl,.text,0x4c285c,0x4c2918,game,class-run,4 functions
+class:SimGui::GuiIRCActiveTextFormat,.text,0x4c2918,0x4c2e64,game,class-run,28 functions
+class:SimGui::GuiIRCServerFancyList,.text,0x4c2e64,0x4c2fac,game,class-run,1 functions
+class:SimGui+SimGui::GuiIRCServerFancyList+SimGui::GuiIRCServerScrollList,.text,0x4c2fac,0x4c3a50,game,class-merged,30 functions
+class:SimGui,.text,0x4c3a50,0x4c4078,engine,class-run,22 functions
+class:SimGui::GuiIRCView,.text,0x4c4078,0x4c40b4,game,class-run,2 functions
+class:SimGui,.text,0x4c40b4,0x4c41b4,engine,class-run,1 functions
+class:SimGui::GuiIRCView,.text,0x4c41b4,0x4c429c,game,class-run,2 functions
 program/code/FearGuiIRCView.cpp,.text,0x4c429c,0x4c4624,game,anchored,1 anchor functions
-?gap(FearGuiIRCView.cpp .. fearGuiSmacker.cpp),.text,0x4c4624,0x4e16a0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x4c4624,0x4c484c,unknown,none,no class evidence (before/between runs); inside ?gap(FearGuiIRCView.cpp .. fearGuiSmacker.cpp)
+class:SimGui::GuiIRCView,.text,0x4c484c,0x4c4a80,game,class-run,13 functions
+class:SimGui::GuiIRCListBox+SimGui::GuiIRCPeopleListBox+SimGui,.text,0x4c4a80,0x4c598c,game,class-merged,24 functions
+class:SimGui::GuiButton,.text,0x4c598c,0x4c5994,game,class-run,1 functions
+class:SimGui::GuiYNButton,.text,0x4c5994,0x4c599c,game,class-run,1 functions
+class:SimGui::GuiHiddenButton,.text,0x4c599c,0x4c59a4,game,class-run,1 functions
+class:SimGui::GuiComboBox,.text,0x4c59a4,0x4c59ac,game,class-run,1 functions
+class:SimGui::GuiSlider,.text,0x4c59ac,0x4c59b4,game,class-run,1 functions
+class:SimGui::GuiScrollCtrl,.text,0x4c59b4,0x4c59bc,game,class-run,1 functions
+class:SimGui::GuiTitleWin,.text,0x4c59bc,0x4c59c4,game,class-run,1 functions
+class:SimGui::GuiPreviewWin,.text,0x4c59c4,0x4c59cc,game,class-run,1 functions
+class:SimGui::GuiPaletteCtrl,.text,0x4c59cc,0x4c59d4,game,class-run,1 functions
+class:SimGui::GuiListLabel,.text,0x4c59d4,0x4c59dc,game,class-run,1 functions
+class:SimGui::SmackerCtrl,.text,0x4c59dc,0x4c59e4,game,class-run,1 functions
+class:SimGui::GuiTextEdit,.text,0x4c59e4,0x4c59ec,game,class-run,1 functions
+class:SimGui::GuiTextList,.text,0x4c59ec,0x4c59f4,game,class-run,1 functions
+class:SimGui::GuiAddrList,.text,0x4c59f4,0x4c59fc,game,class-run,1 functions
+class:SimGui::GuiPlayerList,.text,0x4c59fc,0x4c5a04,game,class-run,1 functions
+class:SimGui::GuiPlayerScrollList,.text,0x4c5a04,0x4c5a0c,game,class-run,1 functions
+class:SimGui::GuiServerList,.text,0x4c5a0c,0x4c5a14,game,class-run,1 functions
+class:SimGui::GuiServerScrollList,.text,0x4c5a14,0x4c5a1c,game,class-run,1 functions
+class:SimGui::GuiPhoneList,.text,0x4c5a1c,0x4c5a24,game,class-run,1 functions
+class:SimGui::GuiPhoneScrollList,.text,0x4c5a24,0x4c5a2c,game,class-run,1 functions
+class:SimGui::GuiCellList,.text,0x4c5a2c,0x4c5a34,game,class-run,1 functions
+class:SimGui::GuiBmpList,.text,0x4c5a34,0x4c5a3c,game,class-run,1 functions
+class:SimGui::GuiCompList,.text,0x4c5a3c,0x4c5a44,game,class-run,1 functions
+class:SimGui::GuiShapeView,.text,0x4c5a44,0x4c5a4c,game,class-run,1 functions
+class:SimGui::GuiVehicleView,.text,0x4c5a4c,0x4c5a54,game,class-run,1 functions
+class:SimGui::GuiPlayerInfoController,.text,0x4c5a54,0x4c5a5c,game,class-run,1 functions
+class:SimGui::GuiVehCustController,.text,0x4c5a5c,0x4c5a64,game,class-run,1 functions
+class:SimGui::GuiSquadController,.text,0x4c5a64,0x4c5a6c,game,class-run,1 functions
+class:SimGui::GuiChatController,.text,0x4c5a6c,0x4c5a74,game,class-run,1 functions
+class:SimGui::GuiServerInfoController,.text,0x4c5a74,0x4c5a7c,game,class-run,1 functions
+class:SimGui::GuiServerInfoList,.text,0x4c5a7c,0x4c5a84,game,class-run,1 functions
+class:SimGui::GuiFireChainController,.text,0x4c5a84,0x4c5a8c,game,class-run,1 functions
+class:SimGui::GuiScoreList,.text,0x4c5a8c,0x4c5a94,game,class-run,1 functions
+class:SimGui::GuiScoreBoardController,.text,0x4c5a94,0x4c5a9c,game,class-run,1 functions
+class:SimGui::GuiMisBriefController,.text,0x4c5a9c,0x4c5aa4,game,class-run,1 functions
+class:SimGui::GuiStatusDisp,.text,0x4c5aa4,0x4c5aac,game,class-run,1 functions
+class:SimGui::GuiTabCtrl,.text,0x4c5aac,0x4c5ab4,game,class-run,1 functions
+class:SimGui::GuiTabList,.text,0x4c5ab4,0x4c5abc,game,class-run,1 functions
+class:SimGui::GuiLoadDisplay,.text,0x4c5abc,0x4c5ac4,game,class-run,1 functions
+class:SimGui::GuiBmaAnimate,.text,0x4c5ac4,0x4c5acc,game,class-run,1 functions
+class:SimGui::GuiChatRecieve,.text,0x4c5acc,0x4c5ad4,game,class-run,1 functions
+class:SimGui::GuiActiveArray,.text,0x4c5ad4,0x4c5adc,game,class-run,1 functions
+class:SimGui::GuiActiveList,.text,0x4c5adc,0x4c5ae4,game,class-run,1 functions
+class:SimGui::GuiFancyList,.text,0x4c5ae4,0x4c5aec,game,class-run,1 functions
+class:SimGui::GuiFancyScrollList,.text,0x4c5aec,0x4c5af4,game,class-run,1 functions
+class:SimGui::GuiTextWrap,.text,0x4c5af4,0x4c5afc,game,class-run,1 functions
+class:SimGui::GuiTextFormat,.text,0x4c5afc,0x4c5b04,game,class-run,1 functions
+class:SimGui::GuiPriorityDlgCtrl,.text,0x4c5b04,0x4c5b0c,game,class-run,1 functions
+class:SimGui::GuiEncyEntry,.text,0x4c5b0c,0x4c5b14,game,class-run,1 functions
+class:SimGui::GuiTickerControl,.text,0x4c5b14,0x4c5b1c,game,class-run,1 functions
+class:SimGui::GuiScanxEntry,.text,0x4c5b1c,0x4c5b24,game,class-run,1 functions
+class:SimGui::GuiHeadAnimate,.text,0x4c5b24,0x4c5b2c,game,class-run,1 functions
+class:SimGui::GuiVehIcon,.text,0x4c5b2c,0x4c5b34,game,class-run,1 functions
+class:SimGui::GuiProfilePack,.text,0x4c5b34,0x4c5b3c,game,class-run,1 functions
+class:SimGui::GuiPilotSummaryCtrl,.text,0x4c5b3c,0x4c5b44,game,class-run,1 functions
+class:SimGui::GuiVehicleSummaryCtrl,.text,0x4c5b44,0x4c5b4c,game,class-run,1 functions
+class:SimGui::GuiPlayerSummaryCtrl,.text,0x4c5b4c,0x4c5b54,game,class-run,1 functions
+class:SimGui::GuiSquadSummaryCtrl,.text,0x4c5b54,0x4c5b5c,game,class-run,1 functions
+class:SimGui::GuiSPHelpCtrl,.text,0x4c5b5c,0x4c5b64,game,class-run,1 functions
+class:SimGui::GuiActionList,.text,0x4c5b64,0x4c5b6c,game,class-run,1 functions
+class:SimGui::GuiActionScrollList,.text,0x4c5b6c,0x4c5b74,game,class-run,1 functions
+class:SimGui::GuiSquadMissionHistoryCtrl,.text,0x4c5b74,0x4c5b7c,game,class-run,1 functions
+class:SimGui::GuiBitmapCtrl,.text,0x4c5b7c,0x4c5b84,game,class-run,1 functions
+class:SimGui::BulletSimpleText,.text,0x4c5b84,0x4c5b8c,engine,class-run,1 functions
+class:SimGui::RecordingController,.text,0x4c5b8c,0x4c5b94,game,class-run,1 functions
+class:SimGui::GuiIRCTextEdit,.text,0x4c5b94,0x4c5b9c,game,class-run,1 functions
+class:SimGui::GuiIRCListBox,.text,0x4c5b9c,0x4c5ba4,game,class-run,1 functions
+class:SimGui::GuiShutDownNotifyController,.text,0x4c5ba4,0x4c5bac,game,class-run,1 functions
+class:SimGui::GuiIRCView,.text,0x4c5bac,0x4c5bb4,game,class-run,1 functions
+class:SimGui::GuiIRCConnectControl,.text,0x4c5bb4,0x4c5bbc,game,class-run,1 functions
+class:SimGui::GuiAdminController,.text,0x4c5bbc,0x4c5bc4,game,class-run,1 functions
+class:SimGui::GuiAdminPlayerList,.text,0x4c5bc4,0x4c5bcc,game,class-run,1 functions
+class:SimGui::GuiIRCChannelFancyList,.text,0x4c5bcc,0x4c5bd4,game,class-run,1 functions
+class:SimGui::GuiIRCChannelScrollList,.text,0x4c5bd4,0x4c5bdc,game,class-run,1 functions
+class:SimGui::GuiIRCJoinControl,.text,0x4c5bdc,0x4c5be4,game,class-run,1 functions
+class:SimGui::GuiIRCAwayControl,.text,0x4c5be4,0x4c5bec,game,class-run,1 functions
+class:SimGui::GuiActiveTextEdit,.text,0x4c5bec,0x4c5bf4,game,class-run,1 functions
+class:SimGui::GuiIRCActiveTextFormat,.text,0x4c5bf4,0x4c5bfc,game,class-run,1 functions
+class:SimGui::GuiIRCHelpCtrl,.text,0x4c5bfc,0x4c5c04,game,class-run,1 functions
+class:SimGui::GuiPopUpMenu,.text,0x4c5c04,0x4c5c0c,game,class-run,1 functions
+class:SimGui::GuiIRCChannelListBox,.text,0x4c5c0c,0x4c5c14,game,class-run,1 functions
+class:SimGui::GuiIRCPeopleListBox,.text,0x4c5c14,0x4c5c1c,game,class-run,1 functions
+class:SimGui::GuiIRCBanControl,.text,0x4c5c1c,0x4c5c24,game,class-run,1 functions
+class:SimGui::GuiIRCChannelPropsControl,.text,0x4c5c24,0x4c5c2c,game,class-run,1 functions
+class:SimGui::GuiIRCServerFancyList,.text,0x4c5c2c,0x4c5c34,game,class-run,1 functions
+class:SimGui::GuiIRCServerScrollList,.text,0x4c5c34,0x4c5c3c,game,class-run,1 functions
+class:SimGui,.text,0x4c5c3c,0x4c5c44,engine,class-run,1 functions
+class:SimGui::GuiPauseCtrl,.text,0x4c5c44,0x4c5c4c,game,class-run,1 functions
+class:SimGui::GuiEnterTextEdit,.text,0x4c5c4c,0x4c5c54,game,class-run,1 functions
+class:SimGui::Gui2ndCDButton,.text,0x4c5c54,0x4c5c5c,game,class-run,1 functions
+class:SimGui::GuiScanXList,.text,0x4c5c5c,0x4c5c64,game,class-run,1 functions
+class:SimGui::GuiEncyList,.text,0x4c5c64,0x4c5c6c,game,class-run,1 functions
+class:SimGui::HudButton,.text,0x4c5c6c,0x4c5c74,game,class-run,1 functions
+class:SimGui::HudForceExitButton,.text,0x4c5c74,0x4c5c7c,game,class-run,1 functions
+class:SimGui::HudTitleWin,.text,0x4c5c7c,0x4c5c84,game,class-run,1 functions
+class:SimGui::HudBitmapCtrl,.text,0x4c5c84,0x4c5c8c,game,class-run,1 functions
+class:SimGui::HudCloseBox,.text,0x4c5c8c,0x4c5c94,game,class-run,1 functions
+class:SimGui::HudManager,.text,0x4c5c94,0x4c5c9c,game,class-run,1 functions
+class:SimGui::HudMeterCheckBox,.text,0x4c5c9c,0x4c5ca4,game,class-run,1 functions
+class:SimGui::HudPalModCtrl,.text,0x4c5ca4,0x4c5cac,game,class-run,1 functions
+class:SimGui::HudBaseCtrl,.text,0x4c5cac,0x4c5cb4,game,class-run,1 functions
+class:SimGui::HudSimpleText,.text,0x4c5cb4,0x4c5cbc,game,class-run,1 functions
+class:SimGui::HudMapView,.text,0x4c5cbc,0x4c5cc4,game,class-run,1 functions
+class:SimGui::HudComboBox,.text,0x4c5cc4,0x4c5ccc,game,class-run,1 functions
+class:SimGui::HudMtrCtrl,.text,0x4c5ccc,0x4c5cd4,game,class-run,1 functions
+class:SimGui::HudMtrRadar,.text,0x4c5cd4,0x4c5cdc,game,class-run,1 functions
+class:SimGui::HudMtrShields,.text,0x4c5cdc,0x4c5ce4,game,class-run,1 functions
+class:SimGui::HudMtrAimReticle,.text,0x4c5ce4,0x4c5cec,game,class-run,1 functions
+class:SimGui::HudMtrWeapDisplay,.text,0x4c5cec,0x4c5cf4,game,class-run,1 functions
+class:SimGui::HudMtrDamage,.text,0x4c5cf4,0x4c5cfc,game,class-run,1 functions
+class:SimGui::HudMtrTarget,.text,0x4c5cfc,0x4c5d04,game,class-run,1 functions
+class:SimGui::HudMtrChatRecieve,.text,0x4c5d04,0x4c5d0c,game,class-run,1 functions
+class:SimGui::HudMtrSelectPopUp,.text,0x4c5d0c,0x4c5d14,game,class-run,1 functions
+class:SimGui::HudMtrIntDamage,.text,0x4c5d14,0x4c5d1c,game,class-run,1 functions
+class:SimGui::HudMtrTimer,.text,0x4c5d1c,0x4c5d24,game,class-run,1 functions
+class:SimGui::HudMtrCommand,.text,0x4c5d24,0x4c5d2c,game,class-run,1 functions
+class:SimGui::HudDlgChat,.text,0x4c5d2c,0x4c5d34,game,class-run,1 functions
+class:SimGui::HudDlgScoreBoard,.text,0x4c5d34,0x4c5d3c,game,class-run,1 functions
+class:SimGui::HudDlgPrefPopUp,.text,0x4c5d3c,0x4c5d44,game,class-run,1 functions
+class:SimGui::HudDlgObjectives,.text,0x4c5d44,0x4cac24,game,class-run,36 functions
+class:SimGui::HudDlgScoreBoard,.text,0x4cac24,0x4cac64,game,class-run,1 functions
+class:SimGui::HudDlgChat,.text,0x4cac64,0x4caca4,game,class-run,1 functions
+class:SimGui::HudMtrCommand,.text,0x4caca4,0x4cad64,game,class-run,2 functions
+class:SimGui::HudMtrIntDamage,.text,0x4cad64,0x4cadc4,game,class-run,1 functions
+class:SimGui::HudMtrSelectPopUp,.text,0x4cadc4,0x4cae14,game,class-run,1 functions
+class:SimGui::HudMtrTarget,.text,0x4cae14,0x4cae74,game,class-run,1 functions
+class:SimGui::HudMtrDamage,.text,0x4cae74,0x4caed4,game,class-run,1 functions
+class:SimGui::HudMtrWeapDisplay,.text,0x4caed4,0x4caf7c,game,class-run,1 functions
+class:SimGui::HudMtrAimReticle,.text,0x4caf7c,0x4cb024,game,class-run,1 functions
+class:SimGui::HudMtrShields,.text,0x4cb024,0x4cb074,game,class-run,1 functions
+class:SimGui::HudMtrRadar,.text,0x4cb074,0x4cb10c,game,class-run,1 functions
+class:SimGui::HudComboBox,.text,0x4cb10c,0x4cb200,game,class-run,1 functions
+class:SimGui::HudMapView,.text,0x4cb200,0x4cb5c8,game,class-run,1 functions
+class:SimGui::HudSimpleText,.text,0x4cb5c8,0x4cb640,game,class-run,1 functions
+class:SimGui::HudPalModCtrl,.text,0x4cb640,0x4cb680,game,class-run,1 functions
+class:SimGui::HudMeterCheckBox,.text,0x4cb680,0x4cb6c0,game,class-run,1 functions
+class:SimGui::HudCloseBox,.text,0x4cb6c0,0x4cb700,game,class-run,1 functions
+class:SimGui::HudBitmapCtrl,.text,0x4cb700,0x4cb7a8,game,class-run,1 functions
+class:SimGui::HudForceExitButton,.text,0x4cb7a8,0x4cb830,game,class-run,1 functions
+class:SimGui::HudButton,.text,0x4cb830,0x4cb8b8,game,class-run,1 functions
+class:SimGui::GuiEncyList,.text,0x4cb8b8,0x4cb920,game,class-run,1 functions
+class:SimGui::GuiScanXList,.text,0x4cb920,0x4cbc80,game,class-run,1 functions
+class:SimGui::GuiPauseCtrl,.text,0x4cbc80,0x4cbca8,game,class-run,1 functions
+class:SimGui::GuiIRCServerScrollList,.text,0x4cbca8,0x4cbcdc,game,class-run,1 functions
+class:SimGui::GuiIRCPeopleListBox,.text,0x4cbcdc,0x4cbd04,game,class-run,1 functions
+class:SimGui::GuiIRCChannelListBox,.text,0x4cbd04,0x4cbdc8,game,class-run,1 functions
+class:SimGui::GuiAdminPlayerList,.text,0x4cbdc8,0x4cbe98,game,class-run,1 functions
+class:SimGui::GuiAdminController,.text,0x4cbe98,0x4cbec0,game,class-run,1 functions
+class:SimGui::GuiShutDownNotifyController,.text,0x4cbec0,0x4cbee8,game,class-run,1 functions
+class:SimGui::GuiActionScrollList,.text,0x4cbee8,0x4cbf10,game,class-run,1 functions
+class:SimGui::GuiActionList,.text,0x4cbf10,0x4cc140,game,class-run,1 functions
+class:SimGui::GuiVehIcon,.text,0x4cc140,0x4cc244,game,class-run,1 functions
+class:SimGui::GuiHeadAnimate,.text,0x4cc244,0x4cc2e0,game,class-run,1 functions
+class:SimGui::GuiScanxEntry,.text,0x4cc2e0,0x4cc4cc,game,class-run,1 functions
+class:SimGui::GuiPriorityDlgCtrl,.text,0x4cc4cc,0x4cc4f4,game,class-run,1 functions
+class:SimGui::GuiTextWrap,.text,0x4cc4f4,0x4cc61c,game,class-run,2 functions
+class:SimGui::GuiFancyScrollList,.text,0x4cc61c,0x4cc644,game,class-run,1 functions
+class:SimGui::GuiActiveList,.text,0x4cc644,0x4cc68c,game,class-run,1 functions
+class:SimGui::GuiActiveArray,.text,0x4cc68c,0x4cc6b4,game,class-run,1 functions
+class:SimGui::GuiChatRecieve,.text,0x4cc6b4,0x4cc73c,game,class-run,1 functions
+class:SimGui::GuiBmaAnimate,.text,0x4cc73c,0x4cc7fc,game,class-run,1 functions
+class:SimGui::GuiLoadDisplay,.text,0x4cc7fc,0x4cc8bc,game,class-run,1 functions
+class:SimGui::GuiTabList,.text,0x4cc8bc,0x4cc944,game,class-run,1 functions
+class:SimGui::GuiTabCtrl,.text,0x4cc944,0x4cca38,game,class-run,1 functions
+class:SimGui::GuiStatusDisp,.text,0x4cca38,0x4ccac0,game,class-run,1 functions
+class:SimGui::GuiMisBriefController,.text,0x4ccac0,0x4ccae8,game,class-run,1 functions
+class:SimGui::GuiScoreBoardController,.text,0x4ccae8,0x4ccb70,game,class-run,1 functions
+class:SimGui::GuiScoreList,.text,0x4ccb70,0x4ccd1c,game,class-run,1 functions
+class:SimGui::GuiServerInfoList,.text,0x4ccd1c,0x4cce84,game,class-run,1 functions
+class:SimGui::GuiServerInfoController,.text,0x4cce84,0x4cceac,game,class-run,1 functions
+class:SimGui::GuiChatController,.text,0x4cceac,0x4cced4,game,class-run,1 functions
+class:SimGui::GuiSquadController,.text,0x4cced4,0x4ccefc,game,class-run,1 functions
+class:SimGui::GuiVehCustController,.text,0x4ccefc,0x4ccf24,game,class-run,1 functions
+class:SimGui::GuiPlayerInfoController,.text,0x4ccf24,0x4ccf4c,game,class-run,1 functions
+class:SimGui::GuiVehicleView,.text,0x4ccf4c,0x4ccfe8,game,class-run,1 functions
+class:SimGui::GuiShapeView,.text,0x4ccfe8,0x4cd084,game,class-run,1 functions
+class:SimGui::GuiCompList,.text,0x4cd084,0x4cd1bc,game,class-run,1 functions
+class:SimGui::GuiBmpList,.text,0x4cd1bc,0x4cd258,game,class-run,1 functions
+class:SimGui::GuiCellList,.text,0x4cd258,0x4cd2e0,game,class-run,1 functions
+class:SimGui::GuiPhoneScrollList,.text,0x4cd2e0,0x4cd308,game,class-run,1 functions
+class:SimGui::GuiPhoneList,.text,0x4cd308,0x4cd4c8,game,class-run,1 functions
+class:SimGui::GuiServerList,.text,0x4cd4c8,0x4cd7bc,game,class-run,1 functions
+class:SimGui::GuiPlayerScrollList,.text,0x4cd7bc,0x4cd7e4,game,class-run,1 functions
+class:SimGui::GuiPlayerList,.text,0x4cd7e4,0x4cd8d8,game,class-run,1 functions
+class:SimGui::GuiAddrList,.text,0x4cd8d8,0x4cd9dc,game,class-run,1 functions
+class:SimGui::SmackerCtrl,.text,0x4cd9dc,0x4cdaf0,game,class-run,1 functions
+class:SimGui::GuiPaletteCtrl,.text,0x4cdaf0,0x4cdcc4,game,class-run,2 functions
+class:SimGui::GuiTitleWin,.text,0x4cdcc4,0x4cdd84,game,class-run,1 functions
+class:SimGui::GuiScrollCtrl,.text,0x4cdd84,0x4cde30,game,class-run,2 functions
+class:SimGui::GuiSlider,.text,0x4cde30,0x4cde78,game,class-run,1 functions
+class:SimGui::GuiComboBox,.text,0x4cde78,0x4cdf6c,game,class-run,1 functions
+class:SimGui::GuiHiddenButton,.text,0x4cdf6c,0x4cdf94,game,class-run,1 functions
+class:SimGui::GuiYNButton,.text,0x4cdf94,0x4ce054,game,class-run,1 functions
+class:SimGui::GuiButton,.text,0x4ce054,0x4ce4ac,game,class-run,2 functions
+class:Persistent,.text,0x4ce4ac,0x4ce4c8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudDlgObjectives>,.text,0x4ce4c8,0x4ce56c,engine,class-run,2 functions
+class:Persistent,.text,0x4ce56c,0x4ce588,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudDlgPrefPopUp>,.text,0x4ce588,0x4ce62c,engine,class-run,2 functions
+class:Persistent,.text,0x4ce62c,0x4ce648,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudDlgScoreBoard>,.text,0x4ce648,0x4ce6e4,engine,class-run,2 functions
+class:Persistent,.text,0x4ce6e4,0x4ce700,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudDlgChat>,.text,0x4ce700,0x4ce7a0,engine,class-run,2 functions
+class:Persistent,.text,0x4ce7a0,0x4ce7bc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrCommand>,.text,0x4ce7bc,0x4ce85c,engine,class-run,2 functions
+class:Persistent,.text,0x4ce85c,0x4ce878,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrTimer>,.text,0x4ce878,0x4ce91c,engine,class-run,2 functions
+class:Persistent,.text,0x4ce91c,0x4ce938,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrIntDamage>,.text,0x4ce938,0x4ce9dc,engine,class-run,2 functions
+class:Persistent,.text,0x4ce9dc,0x4ce9f8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrSelectPopUp>,.text,0x4ce9f8,0x4cea9c,engine,class-run,2 functions
+class:Persistent,.text,0x4cea9c,0x4ceab8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrChatRecieve>,.text,0x4ceab8,0x4ceb58,engine,class-run,2 functions
+class:Persistent,.text,0x4ceb58,0x4ceb74,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrTarget>,.text,0x4ceb74,0x4cec14,engine,class-run,2 functions
+class:Persistent,.text,0x4cec14,0x4cec30,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrDamage>,.text,0x4cec30,0x4cecd4,engine,class-run,2 functions
+class:Persistent,.text,0x4cecd4,0x4cecf0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrWeapDisplay>,.text,0x4cecf0,0x4ced94,engine,class-run,2 functions
+class:Persistent,.text,0x4ced94,0x4cedb0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrAimReticle>,.text,0x4cedb0,0x4cee50,engine,class-run,2 functions
+class:Persistent,.text,0x4cee50,0x4cee6c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrShields>,.text,0x4cee6c,0x4cef0c,engine,class-run,2 functions
+class:Persistent,.text,0x4cef0c,0x4cef28,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrRadar>,.text,0x4cef28,0x4cefc4,engine,class-run,2 functions
+class:Persistent,.text,0x4cefc4,0x4cefe0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMtrCtrl>,.text,0x4cefe0,0x4cf080,engine,class-run,2 functions
+class:Persistent,.text,0x4cf080,0x4cf09c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudComboBox>,.text,0x4cf09c,0x4cf138,engine,class-run,2 functions
+class:Persistent,.text,0x4cf138,0x4cf154,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMapView>,.text,0x4cf154,0x4cf1f4,engine,class-run,2 functions
+class:Persistent,.text,0x4cf1f4,0x4cf210,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudSimpleText>,.text,0x4cf210,0x4cf2b0,engine,class-run,2 functions
+class:Persistent,.text,0x4cf2b0,0x4cf2cc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudBaseCtrl>,.text,0x4cf2cc,0x4cf36c,engine,class-run,2 functions
+class:Persistent,.text,0x4cf36c,0x4cf388,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudPalModCtrl>,.text,0x4cf388,0x4cf42c,engine,class-run,2 functions
+class:Persistent,.text,0x4cf42c,0x4cf448,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudMeterCheckBox>,.text,0x4cf448,0x4cf4e4,engine,class-run,2 functions
+class:Persistent,.text,0x4cf4e4,0x4cf500,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudManager>,.text,0x4cf500,0x4cf5a0,engine,class-run,2 functions
+class:Persistent,.text,0x4cf5a0,0x4cf5bc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudCloseBox>,.text,0x4cf5bc,0x4cf65c,engine,class-run,2 functions
+class:Persistent,.text,0x4cf65c,0x4cf678,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudBitmapCtrl>,.text,0x4cf678,0x4cf718,engine,class-run,2 functions
+class:Persistent,.text,0x4cf718,0x4cf734,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudTitleWin>,.text,0x4cf734,0x4cf7d8,engine,class-run,2 functions
+class:Persistent,.text,0x4cf7d8,0x4cf7f4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudForceExitButton>,.text,0x4cf7f4,0x4cf890,engine,class-run,2 functions
+class:Persistent,.text,0x4cf890,0x4cf8ac,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HudButton>,.text,0x4cf8ac,0x4cf94c,engine,class-run,2 functions
+class:Persistent,.text,0x4cf94c,0x4cf968,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiEncyList>,.text,0x4cf968,0x4cfa08,engine,class-run,2 functions
+class:Persistent,.text,0x4cfa08,0x4cfa24,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiScanXList>,.text,0x4cfa24,0x4cfad4,engine,class-run,2 functions
+class:Persistent,.text,0x4cfad4,0x4cfaf0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::Gui2ndCDButton>,.text,0x4cfaf0,0x4cfb94,engine,class-run,2 functions
+class:Persistent,.text,0x4cfb94,0x4cfbb0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiEnterTextEdit>,.text,0x4cfbb0,0x4cfc60,engine,class-run,2 functions
+class:Persistent,.text,0x4cfc60,0x4cfc7c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPauseCtrl>,.text,0x4cfc7c,0x4cfd18,engine,class-run,2 functions
+class:Persistent,.text,0x4cfd18,0x4cfd34,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiCanvas>,.text,0x4cfd34,0x4cfdec,engine,class-run,2 functions
+class:Persistent,.text,0x4cfdec,0x4cfe08,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCServerScrollList>,.text,0x4cfe08,0x4cfeb0,engine,class-run,2 functions
+class:Persistent,.text,0x4cfeb0,0x4cfecc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCServerFancyList>,.text,0x4cfecc,0x4cff78,engine,class-run,2 functions
+class:Persistent,.text,0x4cff78,0x4cff94,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCChannelPropsControl>,.text,0x4cff94,0x4d0038,engine,class-run,2 functions
+class:Persistent,.text,0x4d0038,0x4d0054,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCBanControl>,.text,0x4d0054,0x4d010c,engine,class-run,2 functions
+class:Persistent,.text,0x4d010c,0x4d0128,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCPeopleListBox>,.text,0x4d0128,0x4d01e0,engine,class-run,2 functions
+class:Persistent,.text,0x4d01e0,0x4d01fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCChannelListBox>,.text,0x4d01fc,0x4d029c,engine,class-run,2 functions
+class:Persistent,.text,0x4d029c,0x4d02b8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPopUpMenu>,.text,0x4d02b8,0x4d0358,engine,class-run,2 functions
+class:Persistent,.text,0x4d0358,0x4d0374,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCHelpCtrl>,.text,0x4d0374,0x4d041c,engine,class-run,2 functions
+class:Persistent,.text,0x4d041c,0x4d0438,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCActiveTextFormat>,.text,0x4d0438,0x4d04dc,engine,class-run,2 functions
+class:Persistent,.text,0x4d04dc,0x4d04f8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiActiveTextEdit>,.text,0x4d04f8,0x4d059c,engine,class-run,2 functions
+class:Persistent,.text,0x4d059c,0x4d05b8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCAwayControl>,.text,0x4d05b8,0x4d065c,engine,class-run,2 functions
+class:Persistent,.text,0x4d065c,0x4d0678,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCJoinControl>,.text,0x4d0678,0x4d0734,engine,class-run,2 functions
+class:Persistent,.text,0x4d0734,0x4d0750,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCChannelScrollList>,.text,0x4d0750,0x4d07f8,engine,class-run,2 functions
+class:Persistent,.text,0x4d07f8,0x4d0814,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCChannelFancyList>,.text,0x4d0814,0x4d08b8,engine,class-run,2 functions
+class:Persistent,.text,0x4d08b8,0x4d08d4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiAdminPlayerList>,.text,0x4d08d4,0x4d0978,engine,class-run,2 functions
+class:Persistent,.text,0x4d0978,0x4d0994,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiAdminController>,.text,0x4d0994,0x4d0a3c,engine,class-run,2 functions
+class:Persistent,.text,0x4d0a3c,0x4d0a58,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCConnectControl>,.text,0x4d0a58,0x4d0af4,engine,class-run,2 functions
+class:Persistent,.text,0x4d0af4,0x4d0b10,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCView>,.text,0x4d0b10,0x4d0bd0,engine,class-run,2 functions
+class:Persistent,.text,0x4d0bd0,0x4d0bec,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiShutDownNotifyController>,.text,0x4d0bec,0x4d0c8c,engine,class-run,2 functions
+class:Persistent,.text,0x4d0c8c,0x4d0ca8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCListBox>,.text,0x4d0ca8,0x4d0d28,engine,class-run,2 functions
+class:Persistent,.text,0x4d0d28,0x4d0d64,engine,class-run,2 functions
+class:Persistent::TaggedClass<SimGui::GuiIRCTextEdit>,.text,0x4d0d64,0x4d0e0c,engine,class-run,2 functions
+class:Persistent,.text,0x4d0e0c,0x4d0e28,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::RecordingController>,.text,0x4d0e28,0x4d0ecc,engine,class-run,2 functions
+class:Persistent,.text,0x4d0ecc,0x4d0ee8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::BulletSimpleText>,.text,0x4d0ee8,0x4d0f88,engine,class-run,2 functions
+class:Persistent,.text,0x4d0f88,0x4d0fa4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiBitmapCtrl>,.text,0x4d0fa4,0x4d1050,engine,class-run,2 functions
+class:Persistent,.text,0x4d1050,0x4d106c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiSquadMissionHistoryCtrl>,.text,0x4d106c,0x4d1124,engine,class-run,2 functions
+class:Persistent,.text,0x4d1124,0x4d1140,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiActionScrollList>,.text,0x4d1140,0x4d11e0,engine,class-run,2 functions
+class:Persistent,.text,0x4d11e0,0x4d11fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiActionList>,.text,0x4d11fc,0x4d129c,engine,class-run,2 functions
+class:Persistent,.text,0x4d129c,0x4d12b8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiSPHelpCtrl>,.text,0x4d12b8,0x4d1360,engine,class-run,2 functions
+class:Persistent,.text,0x4d1360,0x4d137c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiSquadSummaryCtrl>,.text,0x4d137c,0x4d1424,engine,class-run,2 functions
+class:Persistent,.text,0x4d1424,0x4d1440,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPlayerSummaryCtrl>,.text,0x4d1440,0x4d14e8,engine,class-run,2 functions
+class:Persistent,.text,0x4d14e8,0x4d1504,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiVehicleSummaryCtrl>,.text,0x4d1504,0x4d15ac,engine,class-run,2 functions
+class:Persistent,.text,0x4d15ac,0x4d15c8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPilotSummaryCtrl>,.text,0x4d15c8,0x4d1668,engine,class-run,2 functions
+class:Persistent,.text,0x4d1668,0x4d1684,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiProfilePack>,.text,0x4d1684,0x4d1778,engine,class-run,2 functions
+class:Persistent,.text,0x4d1778,0x4d1794,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiVehIcon>,.text,0x4d1794,0x4d1834,engine,class-run,2 functions
+class:Persistent,.text,0x4d1834,0x4d1850,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiHeadAnimate>,.text,0x4d1850,0x4d18f0,engine,class-run,2 functions
+class:Persistent,.text,0x4d18f0,0x4d190c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiScanxEntry>,.text,0x4d190c,0x4d19b0,engine,class-run,2 functions
+class:Persistent,.text,0x4d19b0,0x4d19cc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTickerControl>,.text,0x4d19cc,0x4d1a6c,engine,class-run,2 functions
+class:Persistent,.text,0x4d1a6c,0x4d1a88,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiEncyEntry>,.text,0x4d1a88,0x4d1b3c,engine,class-run,2 functions
+class:Persistent,.text,0x4d1b3c,0x4d1b58,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPriorityDlgCtrl>,.text,0x4d1b58,0x4d1c08,engine,class-run,2 functions
+class:Persistent,.text,0x4d1c08,0x4d1c24,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTextFormat>,.text,0x4d1c24,0x4d1cc4,engine,class-run,2 functions
+class:Persistent,.text,0x4d1cc4,0x4d1ce0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTextWrap>,.text,0x4d1ce0,0x4d1d84,engine,class-run,2 functions
+class:Persistent,.text,0x4d1d84,0x4d1da0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiFancyScrollList>,.text,0x4d1da0,0x4d1e40,engine,class-run,2 functions
+class:Persistent,.text,0x4d1e40,0x4d1e5c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiFancyList>,.text,0x4d1e5c,0x4d1efc,engine,class-run,2 functions
+class:Persistent,.text,0x4d1efc,0x4d1f18,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiActiveList>,.text,0x4d1f18,0x4d1fb8,engine,class-run,2 functions
+class:Persistent,.text,0x4d1fb8,0x4d1fd4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiActiveArray>,.text,0x4d1fd4,0x4d2074,engine,class-run,2 functions
+class:Persistent,.text,0x4d2074,0x4d2090,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiChatRecieve>,.text,0x4d2090,0x4d2130,engine,class-run,2 functions
+class:Persistent,.text,0x4d2130,0x4d214c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiBmaAnimate>,.text,0x4d214c,0x4d21ec,engine,class-run,2 functions
+class:Persistent,.text,0x4d21ec,0x4d2208,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiLoadDisplay>,.text,0x4d2208,0x4d22b4,engine,class-run,2 functions
+class:Persistent,.text,0x4d22b4,0x4d22d0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTabList>,.text,0x4d22d0,0x4d236c,engine,class-run,2 functions
+class:Persistent,.text,0x4d236c,0x4d2388,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTabCtrl>,.text,0x4d2388,0x4d2428,engine,class-run,2 functions
+class:Persistent,.text,0x4d2428,0x4d2444,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiStatusDisp>,.text,0x4d2444,0x4d24ec,engine,class-run,2 functions
+class:Persistent,.text,0x4d24ec,0x4d2508,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiMisBriefController>,.text,0x4d2508,0x4d25b4,engine,class-run,2 functions
+class:Persistent,.text,0x4d25b4,0x4d25d0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiScoreBoardController>,.text,0x4d25d0,0x4d2670,engine,class-run,2 functions
+class:Persistent,.text,0x4d2670,0x4d268c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiScoreList>,.text,0x4d268c,0x4d2734,engine,class-run,2 functions
+class:Persistent,.text,0x4d2734,0x4d2750,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiFireChainController>,.text,0x4d2750,0x4d27f4,engine,class-run,2 functions
+class:Persistent,.text,0x4d27f4,0x4d2810,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiServerInfoList>,.text,0x4d2810,0x4d28bc,engine,class-run,2 functions
+class:Persistent,.text,0x4d28bc,0x4d28d8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiServerInfoController>,.text,0x4d28d8,0x4d297c,engine,class-run,2 functions
+class:Persistent,.text,0x4d297c,0x4d2998,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiChatController>,.text,0x4d2998,0x4d2a3c,engine,class-run,2 functions
+class:Persistent,.text,0x4d2a3c,0x4d2a58,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiSquadController>,.text,0x4d2a58,0x4d2b00,engine,class-run,2 functions
+class:Persistent,.text,0x4d2b00,0x4d2b1c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiVehCustController>,.text,0x4d2b1c,0x4d2bc8,engine,class-run,2 functions
+class:Persistent,.text,0x4d2bc8,0x4d2be4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPlayerInfoController>,.text,0x4d2be4,0x4d2c84,engine,class-run,2 functions
+class:Persistent,.text,0x4d2c84,0x4d2ca0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiVehicleView>,.text,0x4d2ca0,0x4d2d40,engine,class-run,2 functions
+class:Persistent,.text,0x4d2d40,0x4d2d5c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiShapeView>,.text,0x4d2d5c,0x4d2dfc,engine,class-run,2 functions
+class:Persistent,.text,0x4d2dfc,0x4d2e18,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiCompList>,.text,0x4d2e18,0x4d2eb4,engine,class-run,2 functions
+class:Persistent,.text,0x4d2eb4,0x4d2ed0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiBmpList>,.text,0x4d2ed0,0x4d2f70,engine,class-run,2 functions
+class:Persistent,.text,0x4d2f70,0x4d2f8c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiCellList>,.text,0x4d2f8c,0x4d3048,engine,class-run,2 functions
+class:Persistent,.text,0x4d3048,0x4d3064,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPhoneScrollList>,.text,0x4d3064,0x4d3104,engine,class-run,2 functions
+class:Persistent,.text,0x4d3104,0x4d3120,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPhoneList>,.text,0x4d3120,0x4d31e0,engine,class-run,2 functions
+class:Persistent,.text,0x4d31e0,0x4d31fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiServerScrollList>,.text,0x4d31fc,0x4d329c,engine,class-run,2 functions
+class:Persistent,.text,0x4d329c,0x4d32b8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiServerList>,.text,0x4d32b8,0x4d3378,engine,class-run,2 functions
+class:Persistent,.text,0x4d3378,0x4d3394,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPlayerScrollList>,.text,0x4d3394,0x4d3434,engine,class-run,2 functions
+class:Persistent,.text,0x4d3434,0x4d3450,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPlayerList>,.text,0x4d3450,0x4d34f0,engine,class-run,2 functions
+class:Persistent,.text,0x4d34f0,0x4d350c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiAddrList>,.text,0x4d350c,0x4d35ac,engine,class-run,2 functions
+class:Persistent,.text,0x4d35ac,0x4d35c8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTextList>,.text,0x4d35c8,0x4d3668,engine,class-run,2 functions
+class:Persistent,.text,0x4d3668,0x4d3684,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTextEdit>,.text,0x4d3684,0x4d3724,engine,class-run,2 functions
+class:Persistent,.text,0x4d3724,0x4d3740,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SmackerCtrl>,.text,0x4d3740,0x4d37e0,engine,class-run,2 functions
+class:Persistent,.text,0x4d37e0,0x4d37fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiListLabel>,.text,0x4d37fc,0x4d38ac,engine,class-run,2 functions
+class:Persistent,.text,0x4d38ac,0x4d38c8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPaletteCtrl>,.text,0x4d38c8,0x4d399c,engine,class-run,2 functions
+class:Persistent,.text,0x4d399c,0x4d39b8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiPreviewWin>,.text,0x4d39b8,0x4d3a58,engine,class-run,2 functions
+class:Persistent,.text,0x4d3a58,0x4d3a74,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiTitleWin>,.text,0x4d3a74,0x4d3b14,engine,class-run,2 functions
+class:Persistent,.text,0x4d3b14,0x4d3b30,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiScrollCtrl>,.text,0x4d3b30,0x4d3bcc,engine,class-run,2 functions
+class:Persistent,.text,0x4d3bcc,0x4d3be8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiSlider>,.text,0x4d3be8,0x4d3c88,engine,class-run,2 functions
+class:Persistent,.text,0x4d3c88,0x4d3ca4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiComboBox>,.text,0x4d3ca4,0x4d3d64,engine,class-run,2 functions
+class:Persistent,.text,0x4d3d64,0x4d3d80,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiHiddenButton>,.text,0x4d3d80,0x4d3e20,engine,class-run,2 functions
+class:Persistent,.text,0x4d3e20,0x4d3e3c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiYNButton>,.text,0x4d3e3c,0x4d3ed8,engine,class-run,2 functions
+class:Persistent,.text,0x4d3ed8,0x4d3ef4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::GuiButton>,.text,0x4d3ef4,0x4d51bc,engine,class-run,1 functions
+class:SimGui::ScrollCtrl,.text,0x4d51bc,0x4d5204,engine,class-run,1 functions
+class:SimGui::PaletteCtrl,.text,0x4d5204,0x4d5324,engine,class-run,1 functions
+class:SimGui::ArrayCtrl,.text,0x4d5324,0x4d54fc,engine,class-run,1 functions
+class:SimGui::GuiHiddenButton,.text,0x4d54fc,0x4d55ec,game,class-run,31 functions
+class:SimGui::GuiVehIcon,.text,0x4d55ec,0x4d57fc,game,class-run,50 functions
+class:SimGui::GuiPopUpMenu,.text,0x4d57fc,0x4d6444,game,class-run,23 functions
+class:SimGui::GuiProfilePack+SimGui,.text,0x4d6444,0x4d9c9c,game,class-merged,80 functions
+class:SimGui::GuiPilotSummaryCtrl,.text,0x4d9c9c,0x4da6a4,game,class-run,3 functions
+class:SimGui::GuiPlayerSummaryCtrl,.text,0x4da6a4,0x4da918,game,class-run,3 functions
+class:SimGui::GuiVehicleSummaryCtrl,.text,0x4da918,0x4dadd8,game,class-run,4 functions
+class:SimGui::GuiSquadSummaryCtrl,.text,0x4dadd8,0x4db124,game,class-run,3 functions
+class:SimGui::GuiSquadMissionHistoryCtrl,.text,0x4db124,0x4db394,game,class-run,3 functions
+class:SimGui::GuiYNButton,.text,0x4db394,0x4dc020,game,class-run,23 functions
+class:SimGui::GuiComboTextList,.text,0x4dc020,0x4dc090,game,class-run,4 functions
+class:SimGui,.text,0x4dc090,0x4dd49c,engine,class-run,23 functions
+class:SimGui::GuiComboBox,.text,0x4dd49c,0x4dd4f4,game,class-run,3 functions
+class:SimGui::GuiComboPopUp,.text,0x4dd4f4,0x4dd540,game,class-run,1 functions
+class:SimGui::GuiComboBox,.text,0x4dd540,0x4dd624,game,class-run,12 functions
+class:SimGui::GuiComboTextList,.text,0x4dd624,0x4dd854,game,class-run,16 functions
+class:SimGui::GuiSlider,.text,0x4dd854,0x4deb1c,game,class-run,33 functions
+class:SimGui::GuiScrollCtrl,.text,0x4deb1c,0x4deef8,game,class-run,12 functions
+class:SimGui::GuiTickerControl,.text,0x4deef8,0x4dfbc8,game,class-run,24 functions
+class:SimGui::GuiTitleWin,.text,0x4dfbc8,0x4e081c,game,class-run,22 functions
+class:SimGui::GuiPreviewWin,.text,0x4e081c,0x4e12e4,game,class-run,4 functions
+class:SimGui,.text,0x4e12e4,0x4e1480,engine,class-run,5 functions
+class:SimGui::GuiListLabel,.text,0x4e1480,0x4e15d4,game,class-run,5 functions
+?gap,.text,0x4e15d4,0x4e16a0,unknown,none,no class evidence after the last run; inside ?gap(FearGuiIRCView.cpp .. fearGuiSmacker.cpp)
 program/code/fearGuiSmacker.cpp,.text,0x4e16a0,0x4e18b0,game,anchored,1 anchor functions
-?gap(fearGuiSmacker.cpp .. dlgIRCChat.cpp),.text,0x4e18b0,0x52b71c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x4e18b0,0x4e1e08,unknown,none,no class evidence (before/between runs); inside ?gap(fearGuiSmacker.cpp .. dlgIRCChat.cpp)
+class:SimGui,.text,0x4e1e08,0x4e22bc,engine,class-run,9 functions
+class:SimGui::SmackerCtrl,.text,0x4e22bc,0x4e2540,game,class-run,13 functions
+class:SimGui,.text,0x4e2540,0x4e270c,engine,class-run,4 functions
+class:SimGui::GuiTextEdit,.text,0x4e270c,0x4e2d84,game,class-run,21 functions
+class:SimGui+SimGui::GuiTextList,.text,0x4e2d84,0x4e3b9c,game,class-merged,44 functions
+class:SimGui::GuiAddrList,.text,0x4e3b9c,0x4e4500,game,class-run,17 functions
+class:SimGui,.text,0x4e4500,0x4e47d0,engine,class-run,3 functions
+class:SimGui::GuiPlayerList,.text,0x4e47d0,0x4e49c4,game,class-run,3 functions
+class:SimGui::GuiPlayerScrollList,.text,0x4e49c4,0x4e4f70,game,class-run,13 functions
+class:SimGui+SimGui::GuiServerScrollList,.text,0x4e4f70,0x4e67c4,game,class-merged,26 functions
+class:SimGui,.text,0x4e67c4,0x4e71bc,engine,class-run,25 functions
+class:SimGui::GuiCellList+SimGui::GuiBmpList,.text,0x4e71bc,0x4e8140,game,class-merged,44 functions
+class:SimGui::GuiCompList,.text,0x4e8140,0x4e81a0,game,class-run,2 functions
+class:SimGui,.text,0x4e81a0,0x4eaadc,engine,class-run,23 functions
+class:SimGui::GuiCompList,.text,0x4eaadc,0x4ead94,game,class-run,13 functions
+class:SimGui::GuiShapeView,.text,0x4ead94,0x4ed92c,game,class-run,19 functions
+class:TS::TransformStack,.text,0x4ed92c,0x4edbb8,engine,class-run,5 functions
+class:SimGui::GuiShapeView,.text,0x4edbb8,0x4edddc,game,class-run,12 functions
+class:SimGui::GuiVehicleView,.text,0x4edddc,0x4ee1b4,game,class-run,16 functions
+class:SimGui::GuiPlayerInfoController+SimGui,.text,0x4ee1b4,0x4eea24,game,class-merged,18 functions
+class:SimGui::GuiVehCustController+SimGui,.text,0x4eea24,0x4f24d4,game,class-merged,44 functions
+class:SimGui::GuiVehCustController,.text,0x4f24d4,0x4f2838,game,class-run,6 functions
+class:SimGui::GuiStatusDisp,.text,0x4f2838,0x4f3014,game,class-run,21 functions
+class:SimGui::GuiTabCtrl,.text,0x4f3014,0x4f3f78,game,class-run,12 functions
+class:SimGui,.text,0x4f3f78,0x4f4038,engine,class-run,1 functions
+class:SimGui::GuiTabList,.text,0x4f4038,0x4f45c8,game,class-run,15 functions
+class:SimGui::GuiLoadDisplay,.text,0x4f45c8,0x4f49bc,game,class-run,13 functions
+class:SimGui::GuiBmaAnimate,.text,0x4f49bc,0x4f51d0,game,class-run,22 functions
+class:SimGui::GuiChatRecieve,.text,0x4f51d0,0x4f59a0,game,class-run,21 functions
+class:SimGui::GuiChatController,.text,0x4f59a0,0x4f63a4,game,class-run,18 functions
+class:SimGui::GuiActiveArray,.text,0x4f63a4,0x4f6f6c,game,class-run,20 functions
+class:SimGui::GuiActiveList,.text,0x4f6f6c,0x4f7950,game,class-run,12 functions
+class:SimGui,.text,0x4f7950,0x4fa870,engine,class-run,52 functions
+class:SimGui::GuiFancyList,.text,0x4fa870,0x4fa8f0,game,class-run,12 functions
+class:SimGui::GuiServerInfoController+SimGui,.text,0x4fa8f0,0x4fc454,game,class-merged,30 functions
+class:SimGui::GuiFireChainController,.text,0x4fc454,0x4fceb8,game,class-run,12 functions
+class:SimGui::GuiMisBriefController,.text,0x4fceb8,0x4fcfa0,game,class-run,3 functions
+class:SimGui,.text,0x4fcfa0,0x4fe208,engine,class-run,13 functions
+class:SimGui::GuiScoreList+SimGui::GuiScoreBoardController,.text,0x4fe208,0x4ff900,game,class-merged,40 functions
+class:SimGui::GuiTextWrap,.text,0x4ff900,0x4fff3c,game,class-run,17 functions
+class:SimGui::GuiTextFormat,.text,0x4fff3c,0x500380,game,class-run,5 functions
+class:SimGui::GuiPriorityDlgCtrl,.text,0x500380,0x5003e4,game,class-run,1 functions
+class:SimGui::GuiHiddenButton,.text,0x5003e4,0x500664,game,class-run,5 functions
+class:SimGui::GuiEncyEntry,.text,0x500664,0x5012e4,game,class-run,28 functions
+class:SimGui::GuiScanxEntry,.text,0x5012e4,0x502040,game,class-run,31 functions
+class:SimGui,.text,0x502040,0x502a90,engine,class-run,13 functions
+class:SimGui::GuiHeadAnimate,.text,0x502a90,0x502db0,game,class-run,14 functions
+class:SimGui,.text,0x502db0,0x50358c,engine,class-run,12 functions
+class:SimGui::GuiVehIcon,.text,0x50358c,0x5037b4,game,class-run,2 functions
+class:SimGui::GuiSquadController+SimGui,.text,0x5037b4,0x5064fc,game,class-merged,42 functions
+class:SimGui::GuiActionScrollList,.text,0x5064fc,0x506668,game,class-run,14 functions
+class:SimGui::GuiShutDownNotifyController,.text,0x506668,0x5068ac,game,class-run,5 functions
+class:SimGui::GuiAdminPlayerList,.text,0x5068ac,0x506920,game,class-run,1 functions
+class:SimGui,.text,0x506920,0x506e34,engine,class-run,25 functions
+class:SimGui::GuiPauseCtrl,.text,0x506e34,0x506e58,game,class-run,1 functions
+class:SimGui,.text,0x506e58,0x506eb8,engine,class-run,1 functions
+class:SimGui::GuiPauseCtrl,.text,0x506eb8,0x50708c,game,class-run,2 functions
+class:SimGui::GuiScanXList,.text,0x50708c,0x507f60,game,class-run,23 functions
+class:SimGui::GuiEncyList,.text,0x507f60,0x508b04,game,class-run,23 functions
+class:Hud,.text,0x508b04,0x5090cc,engine,class-run,9 functions
+class:Persistent,.text,0x5090cc,0x5090f0,engine,class-run,2 functions
+class:Hud,.text,0x5090f0,0x5090f4,engine,class-run,1 functions
+class:Hud::HudLayout,.text,0x5090f4,0x50926c,game,class-run,2 functions
+class:SimGui::HudManager,.text,0x50926c,0x5093fc,game,class-run,3 functions
+class:SimGui+SimGui::HudManager,.text,0x5093fc,0x50a548,game,class-merged,34 functions
+class:SimGui::HudButton+SimGui::HudForceExitButton,.text,0x50a548,0x50adcc,game,class-merged,34 functions
+class:SimGui,.text,0x50adcc,0x50ae00,engine,class-run,1 functions
+class:SimGui::HudTitleWin,.text,0x50ae00,0x50b36c,game,class-run,21 functions
+class:SimGui::HudBitmapCtrl,.text,0x50b36c,0x50b8dc,game,class-run,20 functions
+class:SimGui::HudCloseBox,.text,0x50b8dc,0x50b9c8,game,class-run,2 functions
+class:SimGui::HudSimpleText,.text,0x50b9c8,0x50b9d0,game,class-run,1 functions
+class:SimGui::HudCloseBox,.text,0x50b9d0,0x50bab4,game,class-run,14 functions
+class:SimGui::HudMeterCheckBox,.text,0x50bab4,0x50be2c,game,class-run,15 functions
+class:SimGui::HudPalModCtrl,.text,0x50be2c,0x50c174,game,class-run,17 functions
+class:SimGui::HudBaseCtrl,.text,0x50c174,0x50c484,game,class-run,2 functions
+class:SimGui,.text,0x50c484,0x50c4a8,engine,class-run,1 functions
+class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,.text,0x50c4a8,0x5128d4,game,class-merged,83 functions
+class:SimGui,.text,0x5128d4,0x5134c0,engine,class-run,17 functions
+class:SimGui::HudComboBox,.text,0x5134c0,0x5139a0,game,class-run,18 functions
+class:SimGui::HudMtrCtrl,.text,0x5139a0,0x513e00,game,class-run,14 functions
+class:SimGui,.text,0x513e00,0x513e70,engine,class-run,1 functions
+class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui,.text,0x513e70,0x51826c,game,class-merged,47 functions
+class:SimGui::HudMtrRadar,.text,0x51826c,0x5195d8,game,class-run,18 functions
+class:SimGui::HudMtrShields,.text,0x5195d8,0x51b068,game,class-run,27 functions
+class:SimGui::HudMtrAimReticle,.text,0x51b068,0x51fc10,game,class-run,21 functions
+class:SimGui::HudMtrWeapDisplay,.text,0x51fc10,0x520ffc,game,class-run,15 functions
+class:SimGui::HudMtrDamage,.text,0x520ffc,0x5234fc,game,class-run,27 functions
+class:SimGui::HudMtrTarget,.text,0x5234fc,0x523b24,game,class-run,20 functions
+class:SimGui::HudMtrIntDamage,.text,0x523b24,0x5241a8,game,class-run,10 functions
+class:SimGui,.text,0x5241a8,0x5244c8,engine,class-run,3 functions
+class:SimGui::HudMtrIntDamage,.text,0x5244c8,0x524834,game,class-run,14 functions
+class:SimGui::HudMtrChatRecieve,.text,0x524834,0x525444,game,class-run,24 functions
+class:SimGui::HudMtrSelectPopUp,.text,0x525444,0x525ccc,game,class-run,18 functions
+class:SimGui::HudMtrTimer,.text,0x525ccc,0x5269b0,game,class-run,16 functions
+class:HudTimerEvent,.text,0x5269b0,0x526c74,game,class-run,3 functions
+class:Persistent,.text,0x526c74,0x526c98,engine,class-run,2 functions
+class:SimGui::HudMtrTimer,.text,0x526c98,0x526f94,game,class-run,11 functions
+class:SimGui::HudMtrCommand,.text,0x526f94,0x527250,game,class-run,3 functions
+class:SimGui,.text,0x527250,0x528130,engine,class-run,24 functions
+class:SimGui::HudDlgChat,.text,0x528130,0x528448,game,class-run,6 functions
+class:SimGui,.text,0x528448,0x5284bc,engine,class-run,1 functions
+class:SimGui::HudDlgChat,.text,0x5284bc,0x5286a8,game,class-run,12 functions
+class:SimGui::HudDlgScoreBoard,.text,0x5286a8,0x528acc,game,class-run,13 functions
+class:SimGui::HudDlgPrefPopUp,.text,0x528acc,0x528e8c,game,class-run,2 functions
+class:SimGui,.text,0x528e8c,0x52b71c,engine,class-run,48 functions
 program/code/dlgIRCChat.cpp,.text,0x52b71c,0x52c41c,game,anchored,3 anchor functions
-?gap(dlgIRCChat.cpp .. snowfall.cpp),.text,0x52c41c,0x54b440,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x52c41c,0x52c480,unknown,none,no class evidence (before/between runs); inside ?gap(dlgIRCChat.cpp .. snowfall.cpp)
+class:SimGui,.text,0x52c480,0x52e72c,engine,class-run,71 functions
+class:Persistent,.text,0x52e72c,0x52e748,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TutorialDelegate>,.text,0x52e748,0x52e818,engine,class-run,2 functions
+class:Persistent,.text,0x52e818,0x52e834,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TheTeamDelegate>,.text,0x52e834,0x52e8e8,engine,class-run,2 functions
+class:Persistent,.text,0x52e8e8,0x52e904,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ScrambleDelegate>,.text,0x52e904,0x52e9a4,engine,class-run,2 functions
+class:Persistent,.text,0x52e9a4,0x52e9c0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::IRCDelegate>,.text,0x52e9c0,0x52ea60,engine,class-run,2 functions
+class:Persistent,.text,0x52ea60,0x52ea7c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TrainingDelegate>,.text,0x52ea7c,0x52eb24,engine,class-run,2 functions
+class:Persistent,.text,0x52eb24,0x52eb40,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::InputConfigDelegate>,.text,0x52eb40,0x52ebe0,engine,class-run,2 functions
+class:Persistent,.text,0x52ebe0,0x52ebfc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::MapViewDelegate>,.text,0x52ebfc,0x52ecc0,engine,class-run,2 functions
+class:Persistent,.text,0x52ecc0,0x52ecdc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SmkCinDelegate>,.text,0x52ecdc,0x52ed80,engine,class-run,2 functions
+class:Persistent,.text,0x52ed80,0x52ed9c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::DebriefDelegate>,.text,0x52ed9c,0x52ee3c,engine,class-run,2 functions
+class:Persistent,.text,0x52ee3c,0x52ee58,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::RecruitDelegate>,.text,0x52ee58,0x52eefc,engine,class-run,2 functions
+class:Persistent,.text,0x52eefc,0x52ef18,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SaveLoadDelegate>,.text,0x52ef18,0x52efb8,engine,class-run,2 functions
+class:Persistent,.text,0x52efb8,0x52efd4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ProfileDelegate>,.text,0x52efd4,0x52f074,engine,class-run,2 functions
+class:Persistent,.text,0x52f074,0x52f090,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::OmniwebDelegate>,.text,0x52f090,0x52f130,engine,class-run,2 functions
+class:Persistent,.text,0x52f130,0x52f14c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::VehDepotDelegate>,.text,0x52f14c,0x52f1e8,engine,class-run,2 functions
+class:Persistent,.text,0x52f1e8,0x52f204,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::VehLabDelegate>,.text,0x52f204,0x52f2c8,engine,class-run,2 functions
+class:Persistent,.text,0x52f2c8,0x52f2e4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::LoadingDelegate>,.text,0x52f2e4,0x52f3a8,engine,class-run,2 functions
+class:Persistent,.text,0x52f3a8,0x52f3c4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::IntroDelegate>,.text,0x52f3c4,0x52f460,engine,class-run,2 functions
+class:Persistent,.text,0x52f460,0x52f47c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SPMainDelegate>,.text,0x52f47c,0x52f51c,engine,class-run,2 functions
+class:Persistent,.text,0x52f51c,0x52f538,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::RecPlayerDelegate>,.text,0x52f538,0x52f5dc,engine,class-run,2 functions
+class:Persistent,.text,0x52f5dc,0x52f5f8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::WaitRoomDelegate>,.text,0x52f5f8,0x52f6bc,engine,class-run,2 functions
+class:Persistent,.text,0x52f6bc,0x52f6d8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::DedicatedDelegate>,.text,0x52f6d8,0x52f774,engine,class-run,2 functions
+class:Persistent,.text,0x52f774,0x52f790,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::PlayDelegate>,.text,0x52f790,0x52f854,engine,class-run,2 functions
+class:Persistent,.text,0x52f854,0x52f870,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::MainMenuDelegate>,.text,0x52f870,0x52f910,engine,class-run,2 functions
+class:Persistent,.text,0x52f910,0x52f92c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::OptionsDelegate>,.text,0x52f92c,0x52f9ec,engine,class-run,2 functions
+class:Persistent,.text,0x52f9ec,0x52fa08,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SplashDelegate>,.text,0x52fa08,0x52faa8,engine,class-run,2 functions
+class:Persistent,.text,0x52faa8,0x52fac4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::JoinDelegate>,.text,0x52fac4,0x52fb60,engine,class-run,2 functions
+class:Persistent,.text,0x52fb60,0x52fb7c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HostDelegate>,.text,0x52fb7c,0x530304,engine,class-run,15 functions
+class:SimGui,.text,0x530304,0x53abc8,engine,class-run,126 functions
+class:SimGui::MainMenuDelegate,.text,0x53abc8,0x53b13c,engine,class-run,1 functions
+class:SimGui,.text,0x53b13c,0x53b370,engine,class-run,6 functions
+class:SimGui::PlayDelegate,.text,0x53b370,0x53b46c,game,class-run,1 functions
+class:SimGui,.text,0x53b46c,0x53f390,engine,class-run,60 functions
+class:SimGui::SPMainDelegate,.text,0x53f390,0x53f520,game,class-run,1 functions
+class:SimGui,.text,0x53f520,0x540958,engine,class-run,19 functions
+class:SimGui::IntroDelegate,.text,0x540958,0x540af4,game,class-run,1 functions
+class:SimGui,.text,0x540af4,0x541594,engine,class-run,19 functions
+class:SimGui::OmniwebDelegate,.text,0x541594,0x541598,game,class-run,1 functions
+class:SimGui+SaveLoadDelegate,.text,0x541598,0x54ad2c,engine,class-merged,105 functions
+class:Snowfall,.text,0x54ad2c,0x54b440,game,class-run,7 functions
 program/code/snowfall.cpp,.text,0x54b440,0x54c618,game,anchored,12 anchor functions
-?gap(snowfall.cpp .. FearDynamicDataPlugin.cpp),.text,0x54c618,0x54f320,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x54c618,0x54c724,unknown,none,no class evidence (before/between runs); inside ?gap(snowfall.cpp .. FearDynamicDataPlugin.cpp)
+class:Persistent,.text,0x54c724,0x54c740,engine,class-run,1 functions
+class:Persistent::TaggedClass<Snowfall>,.text,0x54c740,0x54c79c,engine,class-run,2 functions
+class:SimGui::RecordingController,.text,0x54c79c,0x54c7d0,game,class-run,1 functions
+class:SimGui,.text,0x54c7d0,0x54dfc4,engine,class-run,28 functions
+class:ChatPlugin,.text,0x54dfc4,0x54ee30,game,class-run,6 functions
+class:SimSoundCockpit,.text,0x54ee30,0x54f11c,game,class-run,11 functions
+class:Persistent,.text,0x54f11c,0x54f138,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimSoundCockpit>,.text,0x54f138,0x54f2a0,engine,class-run,2 functions
+class:DynamicDataPlugin,.text,0x54f2a0,0x54f320,game,class-run,1 functions
 program/code/FearDynamicDataPlugin.cpp,.text,0x54f320,0x55173c,game,anchored,9 anchor functions
-?gap(FearDynamicDataPlugin.cpp .. base.cpp),.text,0x55173c,0x55b1fc,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x55173c,0x554240,unknown,none,no class evidence (before/between runs); inside ?gap(FearDynamicDataPlugin.cpp .. base.cpp)
+class:SaveGame,.text,0x554240,0x557634,engine,class-run,58 functions
+class:ChatEvent,.text,0x557634,0x55763c,game,class-run,1 functions
+class:ChannelEvent,.text,0x55763c,0x557644,game,class-run,1 functions
+class:ChatDispatcher,.text,0x557644,0x55764c,game,class-run,1 functions
+class:ChatScheduler,.text,0x55764c,0x5576c0,game,class-run,2 functions
+class:ChatEvent,.text,0x5576c0,0x557958,game,class-run,2 functions
+class:ChatMessage,.text,0x557958,0x557a68,engine,class-run,1 functions
+class:ChatEvent,.text,0x557a68,0x557c34,game,class-run,1 functions
+class:ChannelEvent,.text,0x557c34,0x557d78,game,class-run,4 functions
+class:ChatDispatcher,.text,0x557d78,0x55898c,game,class-run,6 functions
+class:ChatScheduler,.text,0x55898c,0x559b4c,game,class-run,11 functions
+class:ChannelEvent,.text,0x559b4c,0x559b68,game,class-run,1 functions
+class:ChatEvent,.text,0x559b68,0x559c10,game,class-run,2 functions
+class:Persistent,.text,0x559c10,0x559c2c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ChatScheduler>,.text,0x559c2c,0x559cc0,engine,class-run,2 functions
+class:Persistent,.text,0x559cc0,0x559cdc,engine,class-run,1 functions
+class:Persistent::TaggedClass<ChatDispatcher>,.text,0x559cdc,0x559d70,engine,class-run,2 functions
+class:Persistent,.text,0x559d70,0x559d8c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ChannelEvent>,.text,0x559d8c,0x559e20,engine,class-run,2 functions
+class:Persistent,.text,0x559e20,0x559e3c,engine,class-run,1 functions
+class:Persistent::TaggedClass<ChatEvent>,.text,0x559e3c,0x559f34,engine,class-run,1 functions
+class:SSIRCClient,.text,0x559f34,0x55a69c,game,class-run,18 functions
+class:CDAudio,.text,0x55a69c,0x55abbc,game,class-run,10 functions
+class:ShellMusic,.text,0x55abbc,0x55b1b0,game,class-run,12 functions
+class:Persistent,.text,0x55b1b0,0x55b1cc,engine,class-run,1 functions
+class:Persistent::TaggedClass<ShellMusic>,.text,0x55b1cc,0x55b1fc,engine,class-run,1 functions
 darkstar/Core/code/base.cpp,.text,0x55b1fc,0x55b27c,engine,anchored,1 anchor functions
-?gap(base.cpp .. f_base.cpp),.text,0x55b27c,0x55b2ac,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x55b27c,0x55b2ac,unknown,none,no class evidence after the last run; inside ?gap(base.cpp .. f_base.cpp)
 program/code/f_base.cpp,.text,0x55b2ac,0x55b52c,game,anchored,3 anchor functions
-?gap(f_base.cpp .. registry.cpp),.text,0x55b52c,0x55cfc0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x55b52c,0x55ba94,unknown,none,no class evidence (before/between runs); inside ?gap(f_base.cpp .. registry.cpp)
+class:BitStream+HuffmanProcessor,.text,0x55ba94,0x55c3e8,engine,class-merged,16 functions
+?gap,.text,0x55c3e8,0x55cfc0,unknown,none,no class evidence after the last run; inside ?gap(f_base.cpp .. registry.cpp)
 darkstar/Core/code/registry.cpp,.text,0x55cfc0,0x55d1b0,engine,anchored,1 anchor functions
-?gap(registry.cpp .. stringTable.cpp),.text,0x55d1b0,0x55d7c0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x55d1b0,0x55d7c0,unknown,none,no class evidence after the last run; inside ?gap(registry.cpp .. stringTable.cpp)
 darkstar/Core/code/stringTable.cpp,.text,0x55d7c0,0x55db94,engine,anchored,12 anchor functions
-?gap(stringTable.cpp .. filwstrm.cpp),.text,0x55db94,0x55eb6c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x55db94,0x55dbdc,unknown,none,no class evidence (before/between runs); inside ?gap(stringTable.cpp .. filwstrm.cpp)
+class:ThreadBase,.text,0x55dbdc,0x55de28,engine,class-run,13 functions
+class:BlockStream+BlockRWStream,.text,0x55de28,0x55e368,engine,class-merged,15 functions
+class:BlockRStream,.text,0x55e368,0x55e650,engine,class-run,7 functions
+class:FileRStream,.text,0x55e650,0x55ea7c,engine,class-run,14 functions
+class:FileRWStream,.text,0x55ea7c,0x55eb08,engine,class-run,3 functions
+class:FileWStream,.text,0x55eb08,0x55eb6c,engine,class-run,2 functions
 darkstar/Core/code/filwstrm.cpp,.text,0x55eb6c,0x55ed3c,engine,anchored,5 anchor functions
-?gap(filwstrm.cpp .. resManager.cpp),.text,0x55ed3c,0x560620,unknown,none,unlabelled functions between two anchored files
+class:FileRWStream,.text,0x55ed3c,0x55ee54,engine,class-run,3 functions
+class:FileWStream,.text,0x55ee54,0x55f0f0,engine,class-run,11 functions
+class:LZHRStream+LZHWStream,.text,0x55f0f0,0x5601a8,engine,class-merged,46 functions
+class:MemRWStream,.text,0x5601a8,0x560314,engine,class-run,9 functions
+?gap,.text,0x560314,0x560620,unknown,none,no class evidence after the last run; inside ?gap(filwstrm.cpp .. resManager.cpp)
 darkstar/Core/code/resManager.cpp,.text,0x560620,0x5617f4,engine,anchored,31 anchor functions
-?gap(resManager.cpp .. streamio.cpp),.text,0x5617f4,0x56224c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5617f4,0x561944,unknown,none,no class evidence (before/between runs); inside ?gap(resManager.cpp .. streamio.cpp)
+class:ResourceTypeStaticRawData,.text,0x561944,0x561a34,engine,class-run,3 functions
+class:ResourceTypeRawData,.text,0x561a34,0x561a54,engine,class-run,1 functions
+class:RLERStream,.text,0x561a54,0x561d90,engine,class-run,14 functions
+class:RLEWStream,.text,0x561d90,0x562220,engine,class-run,14 functions
+class:StreamIO,.text,0x562220,0x56224c,engine,class-run,1 functions
 darkstar/Core/code/streamio.cpp,.text,0x56224c,0x562568,engine,anchored,12 anchor functions
-?gap(streamio.cpp .. PERSIST.CPP),.text,0x562568,0x5649d4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x562568,0x562628,unknown,none,no class evidence (before/between runs); inside ?gap(streamio.cpp .. PERSIST.CPP)
+class:VolumeStream+VolumeRWStream,.text,0x562628,0x563944,engine,class-merged,32 functions
+class:VolumeRStream+VolumeStream,.text,0x563944,0x564524,engine,class-merged,25 functions
+class:VolumeRWStream,.text,0x564524,0x56455c,engine,class-run,2 functions
+class:VolumeRStream,.text,0x56455c,0x5645fc,engine,class-run,2 functions
+class:VolumeStream,.text,0x5645fc,0x564610,engine,class-run,2 functions
+class:VolumeRStream,.text,0x564610,0x564650,engine,class-run,2 functions
+class:VolumeStream,.text,0x564650,0x56466c,engine,class-run,1 functions
+?gap,.text,0x56466c,0x5649d4,unknown,none,no class evidence after the last run; inside ?gap(streamio.cpp .. PERSIST.CPP)
 darkstar/Core/code/PERSIST.CPP,.text,0x5649d4,0x564a4c,engine,anchored,1 anchor functions
-?gap(PERSIST.CPP .. gwBase.cpp),.text,0x564a4c,0x565668,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x564a4c,0x564f5c,unknown,none,no class evidence (before/between runs); inside ?gap(PERSIST.CPP .. gwBase.cpp)
+class:Persistent,.text,0x564f5c,0x56552c,engine,class-run,12 functions
+?gap,.text,0x56552c,0x565668,unknown,none,no class evidence after the last run; inside ?gap(PERSIST.CPP .. gwBase.cpp)
 darkstar/Window/Code/gwBase.cpp,.text,0x565668,0x5689d4,engine,anchored,162 anchor functions
 darkstar/Window/Code/gwCanvas.cpp,.text,0x5689d4,0x569b30,engine,anchored,45 anchor functions
-?gap(gwCanvas.cpp .. gwDeviceManager.cpp),.text,0x569b30,0x569b94,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x569b30,0x569b60,unknown,none,no class evidence (before/between runs); inside ?gap(gwCanvas.cpp .. gwDeviceManager.cpp)
+class:GWDeviceManager,.text,0x569b60,0x569b94,engine,class-run,1 functions
 darkstar/Window/Code/gwDeviceManager.cpp,.text,0x569b94,0x569d90,engine,anchored,9 anchor functions
-?gap(gwDeviceManager.cpp .. GWTreeView.cpp),.text,0x569d90,0x56b0d0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x569d90,0x569dbc,unknown,none,no class evidence (before/between runs); inside ?gap(gwDeviceManager.cpp .. GWTreeView.cpp)
+class:GWDialog,.text,0x569dbc,0x56a314,engine,class-run,12 functions
+class:GWMain,.text,0x56a314,0x56ab34,engine,class-run,25 functions
+class:GWToolWin,.text,0x56ab34,0x56ad64,engine,class-run,5 functions
+?gap,.text,0x56ad64,0x56b0d0,unknown,none,no class evidence after the last run; inside ?gap(gwDeviceManager.cpp .. GWTreeView.cpp)
 darkstar/Window/Code/GWTreeView.cpp,.text,0x56b0d0,0x56bfa4,engine,anchored,44 anchor functions
 darkstar/Sim/code/simTerrain.cpp,.text,0x56bfa4,0x571b68,engine,anchored,50 anchor functions
-?gap(simTerrain.cpp .. simSky.cpp),.text,0x571b68,0x57295c,unknown,none,unlabelled functions between two anchored files
+class:SimTerrain::RenderImage,.text,0x571b68,0x572138,engine,class-run,16 functions
+class:SimLightSet,.text,0x572138,0x572254,engine,class-run,1 functions
+class:Persistent,.text,0x572254,0x572270,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimTerrain>,.text,0x572270,0x572388,engine,class-run,3 functions
+class:SimTerrain,.text,0x572388,0x572748,engine,class-run,2 functions
+class:SimSky,.text,0x572748,0x5727f0,engine,class-run,3 functions
+?gap,.text,0x5727f0,0x57295c,unknown,none,no class evidence after the last run; inside ?gap(simTerrain.cpp .. simSky.cpp)
 darkstar/SimObjects/Code/simSky.cpp,.text,0x57295c,0x572e88,engine,anchored,10 anchor functions
-?gap(simSky.cpp .. simTreeView.cpp),.text,0x572e88,0x5755f8,unknown,none,unlabelled functions between two anchored files
+class:SimSky,.text,0x572e88,0x5744e0,engine,class-run,14 functions
+class:SimCollisionTerrImage,.text,0x5744e0,0x57470c,engine,class-run,2 functions
+class:SimCollisionItrImage,.text,0x57470c,0x574848,engine,class-run,2 functions
+class:SimCollisionTS3Image,.text,0x574848,0x575570,engine,class-run,5 functions
+?gap,.text,0x575570,0x5755f8,unknown,none,no class evidence after the last run; inside ?gap(simSky.cpp .. simTreeView.cpp)
 darkstar/Sim/code/simTreeView.cpp,.text,0x5755f8,0x576dc4,engine,anchored,36 anchor functions
-?gap(simTreeView.cpp .. simToolwin.cpp),.text,0x576dc4,0x577230,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x576dc4,0x577050,unknown,none,no class evidence (before/between runs); inside ?gap(simTreeView.cpp .. simToolwin.cpp)
+class:SimToolWindow,.text,0x577050,0x577230,engine,class-run,3 functions
 darkstar/Sim/code/simToolwin.cpp,.text,0x577230,0x577380,engine,anchored,1 anchor functions
-?gap(simToolwin.cpp .. WinTools.cpp),.text,0x577380,0x579864,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x577380,0x578b70,unknown,none,no class evidence (before/between runs); inside ?gap(simToolwin.cpp .. WinTools.cpp)
+class:SimToolWindow,.text,0x578b70,0x578c10,engine,class-run,1 functions
+?gap,.text,0x578c10,0x579864,unknown,none,no class evidence after the last run; inside ?gap(simToolwin.cpp .. WinTools.cpp)
 darkstar/Sim/code/WinTools.cpp,.text,0x579864,0x579cdc,engine,anchored,6 anchor functions
-?gap(WinTools.cpp .. simBase.cpp),.text,0x579cdc,0x57eb9c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x579cdc,0x579d38,unknown,none,no class evidence (before/between runs); inside ?gap(WinTools.cpp .. simBase.cpp)
+class:SimContainer+SimDefaultOpenContainer+SimContainerDatabase+SimDefaultContainerDatabase,.text,0x579d38,0x57c554,engine,class-merged,57 functions
+class:SimCoordinateDB+SimXYDB,.text,0x57c554,0x57e860,engine,class-merged,33 functions
+class:SimPalette,.text,0x57e860,0x57eb9c,engine,class-run,11 functions
 darkstar/Sim/code/simBase.cpp,.text,0x57eb9c,0x580da4,engine,anchored,92 anchor functions
-?gap(simBase.cpp .. simGuiConsolePlugin.cpp),.text,0x580da4,0x5815a8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x580da4,0x580fb8,unknown,none,no class evidence (before/between runs); inside ?gap(simBase.cpp .. simGuiConsolePlugin.cpp)
+class:Persistent+Persistent::TaggedClass<SimGroup>,.text,0x580fb8,0x581064,engine,class-merged,3 functions
+class:Persistent,.text,0x581064,0x581080,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimSet>,.text,0x581080,0x581104,engine,class-run,2 functions
+class:SimManager,.text,0x581104,0x58138c,engine,class-run,2 functions
+?gap,.text,0x58138c,0x5815a8,unknown,none,no class evidence after the last run; inside ?gap(simBase.cpp .. simGuiConsolePlugin.cpp)
 darkstar/Sim/code/simGuiConsolePlugin.cpp,.text,0x5815a8,0x583b8c,engine,anchored,12 anchor functions
-?gap(simGuiConsolePlugin.cpp .. simCanvas.cpp),.text,0x583b8c,0x5895a8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x583b8c,0x583c48,unknown,none,no class evidence (before/between runs); inside ?gap(simGuiConsolePlugin.cpp .. simCanvas.cpp)
+class:SimMessageEvent,.text,0x583c48,0x584010,engine,class-run,6 functions
+class:Persistent,.text,0x584010,0x58402c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimMessageEvent>,.text,0x58402c,0x5843a4,engine,class-run,7 functions
+class:SimCollisionImage+SimCollisionSphereImage+SimCollisionBoxImage,.text,0x5843a4,0x584a90,engine,class-merged,6 functions
+class:SimCollisionLineImage,.text,0x584a90,0x5853bc,engine,class-run,1 functions
+class:SimCollisionTubeImage,.text,0x5853bc,0x5854b4,engine,class-run,4 functions
+class:SimCollisionLineImage,.text,0x5854b4,0x585c08,engine,class-run,8 functions
+class:SimMovement,.text,0x585c08,0x5892b8,engine,class-run,47 functions
+class:SimTimerSet,.text,0x5892b8,0x5894c8,engine,class-run,3 functions
+class:SimCanvasSet,.text,0x5894c8,0x589564,engine,class-run,2 functions
+class:SimCanvas,.text,0x589564,0x5895a8,engine,class-run,1 functions
 darkstar/Sim/code/simCanvas.cpp,.text,0x5895a8,0x58982c,engine,anchored,6 anchor functions
-?gap(simCanvas.cpp .. simVolume.cpp),.text,0x58982c,0x589b14,unknown,none,unlabelled functions between two anchored files
+class:SimCanvas,.text,0x58982c,0x589a04,engine,class-run,3 functions
+?gap,.text,0x589a04,0x589b14,unknown,none,no class evidence after the last run; inside ?gap(simCanvas.cpp .. simVolume.cpp)
 darkstar/Sim/code/simVolume.cpp,.text,0x589b14,0x589ed8,engine,anchored,15 anchor functions
-?gap(simVolume.cpp .. simResource.cpp),.text,0x589ed8,0x58a004,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x589ed8,0x589fb8,unknown,none,no class evidence (before/between runs); inside ?gap(simVolume.cpp .. simResource.cpp)
+class:Persistent,.text,0x589fb8,0x589fd4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimVolume>,.text,0x589fd4,0x58a004,engine,class-run,1 functions
 darkstar/Sim/code/simResource.cpp,.text,0x58a004,0x58a128,engine,anchored,4 anchor functions
-?gap(simResource.cpp .. simNetObject.cpp),.text,0x58a128,0x58ba20,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x58a128,0x58a44c,unknown,none,no class evidence (before/between runs); inside ?gap(simResource.cpp .. simNetObject.cpp)
+class:SimActionEvent+SimActionMap+SimActionHandler,.text,0x58a44c,0x58b6f8,engine,class-merged,36 functions
+class:Persistent,.text,0x58b6f8,0x58b7a0,engine,class-run,2 functions
+class:Persistent::TaggedClass<SimActionMap>,.text,0x58b7a0,0x58b834,engine,class-run,2 functions
+class:Persistent,.text,0x58b834,0x58b850,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimActionEvent>,.text,0x58b850,0x58b8b0,engine,class-run,2 functions
+class:ResourceTypeSimActionMap,.text,0x58b8b0,0x58b8c0,engine,class-run,1 functions
+?gap,.text,0x58b8c0,0x58ba20,unknown,none,no class evidence after the last run; inside ?gap(simResource.cpp .. simNetObject.cpp)
 darkstar/Sim/code/simNetObject.cpp,.text,0x58ba20,0x58ba90,engine,anchored,2 anchor functions
-?gap(simNetObject.cpp .. simWorld.cpp),.text,0x58ba90,0x58bf50,unknown,none,unlabelled functions between two anchored files
+class:SimNetObject,.text,0x58ba90,0x58be6c,engine,class-run,11 functions
+?gap,.text,0x58be6c,0x58bf50,unknown,none,no class evidence after the last run; inside ?gap(simNetObject.cpp .. simWorld.cpp)
 darkstar/Sim/code/simWorld.cpp,.text,0x58bf50,0x58c628,engine,anchored,2 anchor functions
-?gap(simWorld.cpp .. simGame.cpp),.text,0x58c628,0x58c984,unknown,none,unlabelled functions between two anchored files
+class:SimWorld,.text,0x58c628,0x58c704,engine,class-run,2 functions
+class:SimFrameEndNotifyEvent,.text,0x58c704,0x58c97c,engine,class-run,6 functions
+class:SimPalette,.text,0x58c97c,0x58c984,engine,class-run,1 functions
 darkstar/Sim/code/simGame.cpp,.text,0x58c984,0x58f000,engine,anchored,17 anchor functions
-?gap(simGame.cpp .. simInput.cpp),.text,0x58f000,0x58f38c,unknown,none,unlabelled functions between two anchored files
+class:SimGame,.text,0x58f000,0x58f2ac,engine,class-run,8 functions
+class:Persistent,.text,0x58f2ac,0x58f2c8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimPalette>,.text,0x58f2c8,0x58f384,engine,class-run,5 functions
+class:SimInputEvent,.text,0x58f384,0x58f38c,engine,class-run,1 functions
 darkstar/Sim/code/simInput.cpp,.text,0x58f38c,0x58feac,engine,anchored,30 anchor functions
-?gap(simInput.cpp .. simInputDevice.cpp),.text,0x58feac,0x59022c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x58feac,0x59001c,unknown,none,no class evidence (before/between runs); inside ?gap(simInput.cpp .. simInputDevice.cpp)
+class:Persistent,.text,0x59001c,0x590038,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimInputEvent>,.text,0x590038,0x590040,engine,class-run,1 functions
+?gap,.text,0x590040,0x59022c,unknown,none,no class evidence after the last run; inside ?gap(simInput.cpp .. simInputDevice.cpp)
 darkstar/Sim/code/simInputDevice.cpp,.text,0x59022c,0x591348,engine,anchored,22 anchor functions
 darkstar/Sim/code/simTagDictionary.cpp,.text,0x591348,0x591354,engine,anchored,1 anchor functions
-?gap(simTagDictionary.cpp .. simConsoleEvent.cpp),.text,0x591354,0x591878,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x591354,0x5915a0,unknown,none,no class evidence (before/between runs); inside ?gap(simTagDictionary.cpp .. simConsoleEvent.cpp)
+class:SimConsoleEvent,.text,0x5915a0,0x5915a8,engine,class-run,1 functions
+class:SimConsoleScheduler,.text,0x5915a8,0x5915b0,engine,class-run,1 functions
+?gap,.text,0x5915b0,0x591878,unknown,none,no class evidence after the last run; inside ?gap(simTagDictionary.cpp .. simConsoleEvent.cpp)
 darkstar/Sim/code/simConsoleEvent.cpp,.text,0x591878,0x591a3c,engine,anchored,2 anchor functions
-?gap(simConsoleEvent.cpp .. inspectWindow.cpp),.text,0x591a3c,0x5921b8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x591a3c,0x591c18,unknown,none,no class evidence (before/between runs); inside ?gap(simConsoleEvent.cpp .. inspectWindow.cpp)
+class:Persistent,.text,0x591c18,0x591c34,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimConsoleScheduler>,.text,0x591c34,0x591d04,engine,class-run,2 functions
+class:Persistent,.text,0x591d04,0x591d20,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimConsoleEvent>,.text,0x591d20,0x591d90,engine,class-run,2 functions
+class:SimConsolePlugin,.text,0x591d90,0x591dd0,engine,class-run,7 functions
+?gap,.text,0x591dd0,0x5921b8,unknown,none,no class evidence after the last run; inside ?gap(simConsoleEvent.cpp .. inspectWindow.cpp)
 darkstar/Sim/code/inspectWindow.cpp,.text,0x5921b8,0x597954,engine,anchored,72 anchor functions
-?gap(inspectWindow.cpp .. simPreLoadManager.cpp),.text,0x597954,0x598844,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x597954,0x597ca4,unknown,none,no class evidence (before/between runs); inside ?gap(inspectWindow.cpp .. simPreLoadManager.cpp)
+class:Show_TagRange_IString_MemberWin,.text,0x597ca4,0x597ce8,engine,class-run,1 functions
+class:Show_TagRange_Define_MemberWin,.text,0x597ce8,0x597d2c,engine,class-run,1 functions
+class:Show_Tag_IString_MemberWin,.text,0x597d2c,0x597d70,engine,class-run,1 functions
+class:Show_Tag_Define_MemberWin,.text,0x597d70,0x597db4,engine,class-run,1 functions
+class:InspectMemberWin,.text,0x597db4,0x597ea0,engine,class-run,2 functions
+class:StringIndexDescription_MemberWin,.text,0x597ea0,0x597f0c,engine,class-run,2 functions
+class:StringDescription_MemberWin,.text,0x597f0c,0x597ffc,engine,class-run,3 functions
+class:Description_MemberWin,.text,0x597ffc,0x598058,engine,class-run,2 functions
+class:Int32_MemberWin,.text,0x598058,0x5980fc,engine,class-run,3 functions
+class:RealF_MemberWin,.text,0x5980fc,0x5981e4,engine,class-run,3 functions
+class:Bool_MemberWin,.text,0x5981e4,0x5981ec,engine,class-run,1 functions
+class:Show_Tag_IString_MemberWin,.text,0x5981ec,0x5981f4,engine,class-run,1 functions
+class:Show_TagRange_IString_MemberWin,.text,0x5981f4,0x5981fc,engine,class-run,1 functions
+class:Show_Tag_Define_MemberWin,.text,0x5981fc,0x598204,engine,class-run,1 functions
+class:Show_TagRange_Define_MemberWin,.text,0x598204,0x5982bc,engine,class-run,2 functions
+class:IStringValPair_MemberWin,.text,0x5982bc,0x598324,engine,class-run,2 functions
+class:SimTagValPair_MemberWin,.text,0x598324,0x59841c,engine,class-run,3 functions
+class:Point2I_MemberWin,.text,0x59841c,0x5984c4,engine,class-run,2 functions
+class:Point3I_MemberWin,.text,0x5984c4,0x59856c,engine,class-run,2 functions
+class:Point2F_MemberWin,.text,0x59856c,0x598614,engine,class-run,2 functions
+class:IString_MemberWin,.text,0x598614,0x5986bc,engine,class-run,2 functions
+class:Point3F_MemberWin,.text,0x5986bc,0x598720,engine,class-run,2 functions
+class:ActionBtn_MemberWin,.text,0x598720,0x59880c,engine,class-run,3 functions
+class:Divider_MemberWin,.text,0x59880c,0x598814,engine,class-run,1 functions
+?gap,.text,0x598814,0x598844,unknown,none,no class evidence after the last run; inside ?gap(inspectWindow.cpp .. simPreLoadManager.cpp)
 darkstar/Sim/code/simPreLoadManager.cpp,.text,0x598844,0x598d7c,engine,anchored,14 anchor functions
-?gap(simPreLoadManager.cpp .. simWinConsolePlugin.cpp),.text,0x598d7c,0x599034,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x598d7c,0x598fd0,unknown,none,no class evidence (before/between runs); inside ?gap(simPreLoadManager.cpp .. simWinConsolePlugin.cpp)
+class:SimWinConsolePlugin,.text,0x598fd0,0x599034,engine,class-run,1 functions
 darkstar/SimObjects/Code/simWinConsolePlugin.cpp,.text,0x599034,0x599144,engine,anchored,2 anchor functions
-?gap(simWinConsolePlugin.cpp .. shellOpenPlugin.cpp),.text,0x599144,0x5995c0,unknown,none,unlabelled functions between two anchored files
+class:SimWinConsolePlugin,.text,0x599144,0x5995b8,engine,class-run,3 functions
+?gap,.text,0x5995b8,0x5995c0,unknown,none,no class evidence after the last run; inside ?gap(simWinConsolePlugin.cpp .. shellOpenPlugin.cpp)
 darkstar/SimObjects/Code/shellOpenPlugin.cpp,.text,0x5995c0,0x599738,engine,anchored,2 anchor functions
 darkstar/SimObjects/Code/gfxPlugin.cpp,.text,0x599738,0x59ab28,engine,anchored,3 anchor functions
 darkstar/SimObjects/Code/movPlayPlugin.cpp,.text,0x59ab28,0x59af90,engine,anchored,4 anchor functions
 darkstar/SimObjects/Code/netPlugin.cpp,.text,0x59af90,0x59b4d8,engine,anchored,5 anchor functions
-?gap(netPlugin.cpp .. redbookPlugin.cpp),.text,0x59b4d8,0x59b5c0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x59b4d8,0x59b5c0,unknown,none,no class evidence after the last run; inside ?gap(netPlugin.cpp .. redbookPlugin.cpp)
 darkstar/SimObjects/Code/redbookPlugin.cpp,.text,0x59b5c0,0x59c3f0,engine,anchored,4 anchor functions
-?gap(redbookPlugin.cpp .. simInputPlugin.cpp),.text,0x59c3f0,0x59c3f8,unknown,none,unlabelled functions between two anchored files
+class:SimInputPlugin,.text,0x59c3f0,0x59c3f8,engine,class-run,2 functions
 darkstar/SimObjects/Code/simInputPlugin.cpp,.text,0x59c3f8,0x59e84c,engine,anchored,12 anchor functions
 darkstar/SimObjects/Code/simTreePlugin.cpp,.text,0x59e84c,0x59eefc,engine,anchored,2 anchor functions
 darkstar/SimObjects/Code/soundFXPlugin.cpp,.text,0x59eefc,0x5a0614,engine,anchored,4 anchor functions
-?gap(soundFXPlugin.cpp .. toolPlugin.cpp),.text,0x5a0614,0x5a063c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5a0614,0x5a063c,unknown,none,no class evidence after the last run; inside ?gap(soundFXPlugin.cpp .. toolPlugin.cpp)
 darkstar/SimObjects/Code/toolPlugin.cpp,.text,0x5a063c,0x5a3e7c,engine,anchored,45 anchor functions
-?gap(toolPlugin.cpp .. terrainPlugin.cpp),.text,0x5a3e7c,0x5a43dc,unknown,none,unlabelled functions between two anchored files
+class:ToolPlugin,.text,0x5a3e7c,0x5a4348,engine,class-run,5 functions
+?gap,.text,0x5a4348,0x5a43dc,unknown,none,no class evidence after the last run; inside ?gap(toolPlugin.cpp .. terrainPlugin.cpp)
 darkstar/SimObjects/Code/terrainPlugin.cpp,.text,0x5a43dc,0x5a48dc,engine,anchored,3 anchor functions
-?gap(terrainPlugin.cpp .. movPlay.cpp),.text,0x5a48dc,0x5a54b0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5a48dc,0x5a4904,unknown,none,no class evidence (before/between runs); inside ?gap(terrainPlugin.cpp .. movPlay.cpp)
+class:Redbook,.text,0x5a4904,0x5a50d4,engine,class-run,16 functions
+?gap,.text,0x5a50d4,0x5a54b0,unknown,none,no class evidence after the last run; inside ?gap(terrainPlugin.cpp .. movPlay.cpp)
 darkstar/SimObjects/Code/movPlay.cpp,.text,0x5a54b0,0x5a58b4,engine,anchored,10 anchor functions
-?gap(movPlay.cpp .. simPath.cpp),.text,0x5a58b4,0x5a7f50,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5a58b4,0x5a5fb0,unknown,none,no class evidence (before/between runs); inside ?gap(movPlay.cpp .. simPath.cpp)
+class:fxRenderImage,.text,0x5a5fb0,0x5a6480,engine,class-run,1 functions
+class:BoxRenderImage,.text,0x5a6480,0x5a6778,engine,class-run,2 functions
+class:SimPathManager+SimPathEvent+Persistent+Persistent::TaggedClass<SimPathEvent>,.text,0x5a6778,0x5a7e6c,engine,class-merged,36 functions
+?gap,.text,0x5a7e6c,0x5a7f50,unknown,none,no class evidence after the last run; inside ?gap(movPlay.cpp .. simPath.cpp)
 darkstar/SimObjects/Code/simPath.cpp,.text,0x5a7f50,0x5a8850,engine,anchored,13 anchor functions
-?gap(simPath.cpp .. simLight.cpp),.text,0x5a8850,0x5a8c6c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5a8850,0x5a8c6c,unknown,none,no class evidence after the last run; inside ?gap(simPath.cpp .. simLight.cpp)
 darkstar/SimObjects/Code/simLight.cpp,.text,0x5a8c6c,0x5a9e30,engine,anchored,7 anchor functions
-?gap(simLight.cpp .. MissionSelect.cpp),.text,0x5a9e30,0x5aa2f4,unknown,none,unlabelled functions between two anchored files
+class:SimLight,.text,0x5a9e30,0x5aa13c,engine,class-run,2 functions
+?gap,.text,0x5aa13c,0x5aa2f4,unknown,none,no class evidence after the last run; inside ?gap(simLight.cpp .. MissionSelect.cpp)
 darkstar/SimObjects/Code/MissionSelect.cpp,.text,0x5aa2f4,0x5adc4c,engine,anchored,19 anchor functions
-?gap(MissionSelect.cpp .. soundFX.cpp),.text,0x5adc4c,0x5adfc4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5adc4c,0x5add34,unknown,none,no class evidence (before/between runs); inside ?gap(MissionSelect.cpp .. soundFX.cpp)
+class:Sfx,.text,0x5add34,0x5add74,engine,class-run,1 functions
+?gap,.text,0x5add74,0x5adfc4,unknown,none,no class evidence after the last run; inside ?gap(MissionSelect.cpp .. soundFX.cpp)
 darkstar/SimObjects/Code/soundFX.cpp,.text,0x5adfc4,0x5ae630,engine,anchored,8 anchor functions
-?gap(soundFX.cpp .. soundFXBuffer.cpp),.text,0x5ae630,0x5aff20,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ae630,0x5ae6f0,unknown,none,no class evidence (before/between runs); inside ?gap(soundFX.cpp .. soundFXBuffer.cpp)
+class:Sfx+Sfx::Manager,.text,0x5ae6f0,0x5afec4,engine,class-merged,36 functions
+class:Persistent,.text,0x5afec4,0x5afee8,engine,class-run,2 functions
+?gap,.text,0x5afee8,0x5aff20,unknown,none,no class evidence after the last run; inside ?gap(soundFX.cpp .. soundFXBuffer.cpp)
 darkstar/SimObjects/Code/soundFXBuffer.cpp,.text,0x5aff20,0x5b0b28,engine,anchored,11 anchor functions
-?gap(soundFXBuffer.cpp .. simGuiCanvas.cpp),.text,0x5b0b28,0x5b2f04,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5b0b28,0x5b14bc,unknown,none,no class evidence (before/between runs); inside ?gap(soundFXBuffer.cpp .. simGuiCanvas.cpp)
+class:SimSoundSequenceEvent,.text,0x5b14bc,0x5b162c,engine,class-run,3 functions
+class:SimSoundSequence,.text,0x5b162c,0x5b1fc4,engine,class-run,9 functions
+class:Persistent,.text,0x5b1fc4,0x5b1fe0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimSoundSequenceEvent>,.text,0x5b1fe0,0x5b2010,engine,class-run,1 functions
+class:SimPath,.text,0x5b2010,0x5b2018,engine,class-run,1 functions
+class:SimLight,.text,0x5b2018,0x5b2158,engine,class-run,4 functions
+class:Persistent,.text,0x5b2158,0x5b2174,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimLight>,.text,0x5b2174,0x5b2208,engine,class-run,2 functions
+class:Persistent,.text,0x5b2208,0x5b2224,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimPath>,.text,0x5b2224,0x5b23fc,engine,class-run,2 functions
+class:SimPlaceContainer,.text,0x5b23fc,0x5b275c,engine,class-run,9 functions
+class:SimGui::AnimateBMA,.text,0x5b275c,0x5b2a7c,engine,class-run,4 functions
+class:SimGui,.text,0x5b2a7c,0x5b2bf0,engine,class-run,2 functions
+class:SimGui::AnimateBMA,.text,0x5b2bf0,0x5b2d20,engine,class-run,1 functions
+class:SimGui,.text,0x5b2d20,0x5b2e84,engine,class-run,2 functions
+class:SimGui::AnimateBMA,.text,0x5b2e84,0x5b2ebc,engine,class-run,1 functions
+?gap,.text,0x5b2ebc,0x5b2f04,unknown,none,no class evidence after the last run; inside ?gap(soundFXBuffer.cpp .. simGuiCanvas.cpp)
 darkstar/SimGui/code/simGuiCanvas.cpp,.text,0x5b2f04,0x5b71b0,engine,anchored,53 anchor functions
-?gap(simGuiCanvas.cpp .. SimGuiTextFormat.cpp),.text,0x5b71b0,0x5b73b4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5b71b0,0x5b72f8,unknown,none,no class evidence (before/between runs); inside ?gap(simGuiCanvas.cpp .. SimGuiTextFormat.cpp)
+class:SimGui::EditControl,.text,0x5b72f8,0x5b7330,engine,class-run,1 functions
+?gap,.text,0x5b7330,0x5b73b4,unknown,none,no class evidence after the last run; inside ?gap(simGuiCanvas.cpp .. SimGuiTextFormat.cpp)
 darkstar/SimGui/code/SimGuiTextFormat.cpp,.text,0x5b73b4,0x5b8ec4,engine,anchored,4 anchor functions
-?gap(SimGuiTextFormat.cpp .. simGuiBase.cpp),.text,0x5b8ec4,0x5b91cc,unknown,none,unlabelled functions between two anchored files
+class:SimGui::TextFormat,.text,0x5b8ec4,0x5b909c,engine,class-run,4 functions
+?gap,.text,0x5b909c,0x5b91cc,unknown,none,no class evidence after the last run; inside ?gap(SimGuiTextFormat.cpp .. simGuiBase.cpp)
 darkstar/SimGui/code/simGuiBase.cpp,.text,0x5b91cc,0x5b92e0,engine,anchored,20 anchor functions
-?gap(simGuiBase.cpp .. simGuiCtrl.cpp),.text,0x5b92e0,0x5b93bc,unknown,none,unlabelled functions between two anchored files
+class:Control,.text,0x5b92e0,0x5b93bc,engine,class-run,1 functions
 darkstar/SimGui/code/simGuiCtrl.cpp,.text,0x5b93bc,0x5bafcc,engine,anchored,52 anchor functions
-?gap(simGuiCtrl.cpp .. simGuiActiveCtrl.cpp),.text,0x5bafcc,0x5bcb58,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5bafcc,0x5baff8,unknown,none,no class evidence (before/between runs); inside ?gap(simGuiCtrl.cpp .. simGuiActiveCtrl.cpp)
+class:SimGui,.text,0x5baff8,0x5bcb48,engine,class-run,28 functions
+?gap,.text,0x5bcb48,0x5bcb58,unknown,none,no class evidence after the last run; inside ?gap(simGuiCtrl.cpp .. simGuiActiveCtrl.cpp)
 darkstar/SimGui/code/simGuiActiveCtrl.cpp,.text,0x5bcb58,0x5bcf1c,engine,anchored,12 anchor functions
-?gap(simGuiActiveCtrl.cpp .. simGuiArrayCtrl.cpp),.text,0x5bcf1c,0x5bdc08,unknown,none,unlabelled functions between two anchored files
+class:SimGui::ActiveCtrl,.text,0x5bcf1c,0x5bd0e0,engine,class-run,15 functions
+class:SimGui::Delegate,.text,0x5bd0e0,0x5bd0ec,engine,class-run,3 functions
+class:SimGui,.text,0x5bd0ec,0x5bd100,engine,class-run,4 functions
+class:SimGui::ArrayCtrl,.text,0x5bd100,0x5bdc08,engine,class-run,12 functions
 darkstar/SimGui/code/simGuiArrayCtrl.cpp,.text,0x5bdc08,0x5bdd64,engine,anchored,1 anchor functions
-?gap(simGuiArrayCtrl.cpp .. simGuiTextEdit.cpp),.text,0x5bdd64,0x5be7f0,unknown,none,unlabelled functions between two anchored files
+class:SimGui::ArrayCtrl,.text,0x5bdd64,0x5bde44,engine,class-run,3 functions
+class:ArrayCtrl,.text,0x5bde44,0x5bdec4,engine,class-run,12 functions
+class:SimGui::TestControl,.text,0x5bdec4,0x5bdf98,engine,class-run,4 functions
+class:SimGui::TestButton,.text,0x5bdf98,0x5be3a8,engine,class-run,12 functions
+class:SimGui,.text,0x5be3a8,0x5be7f0,engine,class-run,8 functions
 darkstar/SimGui/code/simGuiTextEdit.cpp,.text,0x5be7f0,0x5be88c,engine,anchored,1 anchor functions
-?gap(simGuiTextEdit.cpp .. simGuiBitmapCtrl.cpp),.text,0x5be88c,0x5c0144,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5be88c,0x5be8ec,unknown,none,no class evidence (before/between runs); inside ?gap(simGuiTextEdit.cpp .. simGuiBitmapCtrl.cpp)
+class:SimGui::TextEdit,.text,0x5be8ec,0x5bff94,engine,class-run,19 functions
+?gap,.text,0x5bff94,0x5c0144,unknown,none,no class evidence after the last run; inside ?gap(simGuiTextEdit.cpp .. simGuiBitmapCtrl.cpp)
 darkstar/SimGui/code/simGuiBitmapCtrl.cpp,.text,0x5c0144,0x5c03c0,engine,anchored,3 anchor functions
-?gap(simGuiBitmapCtrl.cpp .. simGuiPaletteCtrl.cpp),.text,0x5c03c0,0x5c0828,unknown,none,unlabelled functions between two anchored files
+class:SimGui::BitmapCtrl,.text,0x5c03c0,0x5c0764,engine,class-run,17 functions
+class:SimGui::PaletteCtrl,.text,0x5c0764,0x5c0828,engine,class-run,3 functions
 darkstar/SimGui/code/simGuiPaletteCtrl.cpp,.text,0x5c0828,0x5c0924,engine,anchored,3 anchor functions
-?gap(simGuiPaletteCtrl.cpp .. simGuiSimpleText.cpp),.text,0x5c0924,0x5c09b0,unknown,none,unlabelled functions between two anchored files
+class:SimpleText,.text,0x5c0924,0x5c09b0,engine,class-run,1 functions
 darkstar/SimGui/code/simGuiSimpleText.cpp,.text,0x5c09b0,0x5c0f1c,engine,anchored,11 anchor functions
-?gap(simGuiSimpleText.cpp .. simGuiPlugin.cpp),.text,0x5c0f1c,0x5c114c,unknown,none,unlabelled functions between two anchored files
+class:SimGui::SimpleText,.text,0x5c0f1c,0x5c1104,engine,class-run,2 functions
+?gap,.text,0x5c1104,0x5c114c,unknown,none,no class evidence after the last run; inside ?gap(simGuiSimpleText.cpp .. simGuiPlugin.cpp)
 darkstar/SimGui/code/simGuiPlugin.cpp,.text,0x5c114c,0x5c25d8,engine,anchored,5 anchor functions
-?gap(simGuiPlugin.cpp .. simGuiTSCtrl.cpp),.text,0x5c25d8,0x5c7560,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5c25d8,0x5c2728,unknown,none,no class evidence (before/between runs); inside ?gap(simGuiPlugin.cpp .. simGuiTSCtrl.cpp)
+class:SimGui,.text,0x5c2728,0x5c27b8,engine,class-run,18 functions
+class:SimGui::ComboBox,.text,0x5c27b8,0x5c27c0,engine,class-run,1 functions
+class:SimGui::ScrollCtrl,.text,0x5c27c0,0x5c27c8,engine,class-run,1 functions
+class:SimGui::ScrollContentCtrl,.text,0x5c27c8,0x5c27d0,engine,class-run,1 functions
+class:SimGui::MatrixCtrl,.text,0x5c27d0,0x5c27d8,engine,class-run,1 functions
+class:SimGui::ProgressCtrl,.text,0x5c27d8,0x5c27e0,engine,class-run,1 functions
+class:SimGui::AnimateBMA,.text,0x5c27e0,0x5c27e8,engine,class-run,1 functions
+class:SimGui::HelpCtrl,.text,0x5c27e8,0x5c27f0,engine,class-run,1 functions
+class:SimGui::EditControl,.text,0x5c27f0,0x5c3430,engine,class-run,7 functions
+class:SimGui::ProgressCtrl,.text,0x5c3430,0x5c3458,engine,class-run,1 functions
+class:SimGui::MatrixCtrl,.text,0x5c3458,0x5c34a0,engine,class-run,1 functions
+class:SimGui::ScrollContentCtrl,.text,0x5c34a0,0x5c34c8,engine,class-run,1 functions
+class:SimGui::ComboBox,.text,0x5c34c8,0x5c3550,engine,class-run,1 functions
+class:SimGui::Slider,.text,0x5c3550,0x5c3578,engine,class-run,1 functions
+class:SimGui::BitmapBox,.text,0x5c3578,0x5c35c0,engine,class-run,1 functions
+class:SimGui::TimerCtrl,.text,0x5c35c0,0x5c35e8,engine,class-run,1 functions
+class:SimGui::TestCheck,.text,0x5c35e8,0x5c3670,engine,class-run,1 functions
+class:SimGui::TestRadial,.text,0x5c3670,0x5c36f8,engine,class-run,1 functions
+class:SimGui::TestControl,.text,0x5c36f8,0x5c37e0,engine,class-run,2 functions
+class:Persistent,.text,0x5c37e0,0x5c37fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::EditControl>,.text,0x5c37fc,0x5c3898,engine,class-run,2 functions
+class:Persistent,.text,0x5c3898,0x5c38b4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::HelpCtrl>,.text,0x5c38b4,0x5c3950,engine,class-run,2 functions
+class:Persistent,.text,0x5c3950,0x5c396c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::AnimateBMA>,.text,0x5c396c,0x5c3a0c,engine,class-run,2 functions
+class:Persistent,.text,0x5c3a0c,0x5c3a28,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ProgressCtrl>,.text,0x5c3a28,0x5c3ac4,engine,class-run,2 functions
+class:Persistent,.text,0x5c3ac4,0x5c3ae0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::MatrixCtrl>,.text,0x5c3ae0,0x5c3b94,engine,class-run,2 functions
+class:Persistent,.text,0x5c3b94,0x5c3bb0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ScrollContentCtrl>,.text,0x5c3bb0,0x5c3c4c,engine,class-run,2 functions
+class:Persistent,.text,0x5c3c4c,0x5c3c68,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ScrollCtrl>,.text,0x5c3c68,0x5c3d20,engine,class-run,2 functions
+class:Persistent,.text,0x5c3d20,0x5c3d3c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ComboBox>,.text,0x5c3d3c,0x5c3dd4,engine,class-run,2 functions
+class:Persistent,.text,0x5c3dd4,0x5c3df0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::Canvas>,.text,0x5c3df0,0x5c3e88,engine,class-run,2 functions
+class:Persistent,.text,0x5c3e88,0x5c3ea4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::Slider>,.text,0x5c3ea4,0x5c3f40,engine,class-run,2 functions
+class:Persistent,.text,0x5c3f40,0x5c3f5c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TextFormat>,.text,0x5c3f5c,0x5c3ff8,engine,class-run,2 functions
+class:Persistent,.text,0x5c3ff8,0x5c4014,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TextWrap>,.text,0x5c4014,0x5c40b0,engine,class-run,2 functions
+class:Persistent,.text,0x5c40b0,0x5c40cc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TextList>,.text,0x5c40cc,0x5c4168,engine,class-run,2 functions
+class:Persistent,.text,0x5c4168,0x5c4184,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::BitmapBox>,.text,0x5c4184,0x5c4220,engine,class-run,2 functions
+class:Persistent,.text,0x5c4220,0x5c423c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TimerCtrl>,.text,0x5c423c,0x5c42d8,engine,class-run,2 functions
+class:Persistent,.text,0x5c42d8,0x5c42f4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TextEdit>,.text,0x5c42f4,0x5c4390,engine,class-run,2 functions
+class:Persistent,.text,0x5c4390,0x5c43ac,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TSControl>,.text,0x5c43ac,0x5c4464,engine,class-run,2 functions
+class:Persistent,.text,0x5c4464,0x5c4480,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TestCheck>,.text,0x5c4480,0x5c4538,engine,class-run,2 functions
+class:Persistent,.text,0x5c4538,0x5c4554,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TestRadial>,.text,0x5c4554,0x5c45f0,engine,class-run,2 functions
+class:Persistent,.text,0x5c45f0,0x5c460c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TestButton>,.text,0x5c460c,0x5c46a8,engine,class-run,2 functions
+class:Persistent,.text,0x5c46a8,0x5c46c4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::SimpleText>,.text,0x5c46c4,0x5c4760,engine,class-run,2 functions
+class:Persistent,.text,0x5c4760,0x5c477c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ActiveCtrl>,.text,0x5c477c,0x5c481c,engine,class-run,2 functions
+class:Persistent,.text,0x5c481c,0x5c4838,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::PaletteCtrl>,.text,0x5c4838,0x5c48d4,engine,class-run,2 functions
+class:Persistent,.text,0x5c48d4,0x5c48f0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::BitmapCtrl>,.text,0x5c48f0,0x5c49a8,engine,class-run,2 functions
+class:Persistent,.text,0x5c49a8,0x5c49c4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::TestControl>,.text,0x5c49c4,0x5c4a60,engine,class-run,2 functions
+class:Persistent,.text,0x5c4a60,0x5c4a7c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::ArrayCtrl>,.text,0x5c4a7c,0x5c4b18,engine,class-run,2 functions
+class:Persistent,.text,0x5c4b18,0x5c4b34,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimGui::Control>,.text,0x5c4b34,0x5c50a8,engine,class-run,32 functions
+class:SimGui::ProgressCtrl,.text,0x5c50a8,0x5c61d0,engine,class-run,18 functions
+class:SimGui::TSControl,.text,0x5c61d0,0x5c7560,engine,class-run,4 functions
 darkstar/SimGui/code/simGuiTSCtrl.cpp,.text,0x5c7560,0x5c75e8,engine,anchored,1 anchor functions
-?gap(simGuiTSCtrl.cpp .. simGuiBitmapBox.cpp),.text,0x5c75e8,0x5c8538,unknown,none,unlabelled functions between two anchored files
+class:SimGui::TSControl,.text,0x5c75e8,0x5c7efc,engine,class-run,27 functions
+class:SimGui::TimerCtrl,.text,0x5c7efc,0x5c8260,engine,class-run,6 functions
+?gap,.text,0x5c8260,0x5c8538,unknown,none,no class evidence after the last run; inside ?gap(simGuiTSCtrl.cpp .. simGuiBitmapBox.cpp)
 darkstar/SimGui/code/simGuiBitmapBox.cpp,.text,0x5c8538,0x5c859c,engine,anchored,1 anchor functions
-?gap(simGuiBitmapBox.cpp .. simGuiScrollCtrl.cpp),.text,0x5c859c,0x5ca900,unknown,none,unlabelled functions between two anchored files
+class:SimGui::BitmapBox,.text,0x5c859c,0x5c8b88,engine,class-run,6 functions
+class:SimGui::ScrollContentCtrl+SimGui::ScrollCtrl,.text,0x5c8b88,0x5ca900,engine,class-merged,34 functions
 darkstar/SimGui/code/simGuiScrollCtrl.cpp,.text,0x5ca900,0x5ca9e4,engine,anchored,1 anchor functions
-?gap(simGuiScrollCtrl.cpp .. simGuiTextWrap.cpp),.text,0x5ca9e4,0x5cc400,unknown,none,unlabelled functions between two anchored files
+class:SimGui::ScrollCtrl+SimGui::MatrixCtrl,.text,0x5ca9e4,0x5cb36c,engine,class-merged,28 functions
+class:SimGui::TextList,.text,0x5cb36c,0x5cc064,engine,class-run,22 functions
+?gap,.text,0x5cc064,0x5cc400,unknown,none,no class evidence after the last run; inside ?gap(simGuiScrollCtrl.cpp .. simGuiTextWrap.cpp)
 darkstar/SimGui/code/simGuiTextWrap.cpp,.text,0x5cc400,0x5cc668,engine,anchored,7 anchor functions
-?gap(simGuiTextWrap.cpp .. chunkedBitmap.cpp),.text,0x5cc668,0x5cde50,unknown,none,unlabelled functions between two anchored files
+class:SimGui::TextWrap,.text,0x5cc668,0x5cccdc,engine,class-run,19 functions
+class:SimGui::Slider,.text,0x5cccdc,0x5cd3c0,engine,class-run,29 functions
+class:SimGui::ComboPopUp,.text,0x5cd3c0,0x5cd6e0,engine,class-run,11 functions
+class:SimGui::ComboBox,.text,0x5cd6e0,0x5cd9ec,engine,class-run,10 functions
+class:SimGui::ComboPopUp,.text,0x5cd9ec,0x5cda3c,engine,class-run,6 functions
+class:SimGui::TestCheck,.text,0x5cda3c,0x5cde38,engine,class-run,7 functions
+?gap,.text,0x5cde38,0x5cde50,unknown,none,no class evidence after the last run; inside ?gap(simGuiTextWrap.cpp .. chunkedBitmap.cpp)
 darkstar/SimGui/code/chunkedBitmap.cpp,.text,0x5cde50,0x5ce1b8,engine,anchored,7 anchor functions
-?gap(chunkedBitmap.cpp .. tagDictionary.cpp),.text,0x5ce1b8,0x5ce4a8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ce1b8,0x5ce4a8,unknown,none,no class evidence after the last run; inside ?gap(chunkedBitmap.cpp .. tagDictionary.cpp)
 darkstar/console/code/tagDictionary.cpp,.text,0x5ce4a8,0x5ceae8,engine,anchored,10 anchor functions
-?gap(tagDictionary.cpp .. GRAM.CPP),.text,0x5ceae8,0x5ceb04,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ceae8,0x5ceb04,unknown,none,no class evidence after the last run; inside ?gap(tagDictionary.cpp .. GRAM.CPP)
 darkstar/console/code/GRAM.CPP,.text,0x5ceb04,0x5d2274,engine,anchored,1 anchor functions
-?gap(GRAM.CPP .. console.cpp),.text,0x5d2274,0x5d3b14,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5d2274,0x5d2330,unknown,none,no class evidence (before/between runs); inside ?gap(GRAM.CPP .. console.cpp)
+class:ExprNode,.text,0x5d2330,0x5d28d0,engine,class-run,9 functions
+class:IntNode,.text,0x5d28d0,0x5d2960,engine,class-run,2 functions
+class:FloatNode,.text,0x5d2960,0x5d2ab0,engine,class-run,3 functions
+class:IntUnaryExprNode,.text,0x5d2ab0,0x5d2de8,engine,class-run,6 functions
+class:FloatUnaryExprNode,.text,0x5d2de8,0x5d2e4c,engine,class-run,2 functions
+class:FloatBinaryExprNode,.text,0x5d2e4c,0x5d2fc0,engine,class-run,4 functions
+class:IntBinaryExprNode,.text,0x5d2fc0,0x5d38e8,engine,class-run,17 functions
+class:ResourceTypeConsoleScript,.text,0x5d38e8,0x5d3958,engine,class-run,2 functions
+?gap,.text,0x5d3958,0x5d3b14,unknown,none,no class evidence after the last run; inside ?gap(GRAM.CPP .. console.cpp)
 darkstar/console/code/console.cpp,.text,0x5d3b14,0x5d4a70,engine,anchored,41 anchor functions
-?gap(console.cpp .. consoleInternal.cpp),.text,0x5d4a70,0x5d4f3c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5d4a70,0x5d4f3c,unknown,none,no class evidence after the last run; inside ?gap(console.cpp .. consoleInternal.cpp)
 darkstar/console/code/consoleInternal.cpp,.text,0x5d4f3c,0x5d6340,engine,anchored,44 anchor functions
-?gap(consoleInternal.cpp .. eval.cpp),.text,0x5d6340,0x5d6604,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5d6340,0x5d6604,unknown,none,no class evidence after the last run; inside ?gap(consoleInternal.cpp .. eval.cpp)
 darkstar/console/code/eval.cpp,.text,0x5d6604,0x5d7dc0,engine,anchored,37 anchor functions
-?gap(eval.cpp .. grdBlock.cpp),.text,0x5d7dc0,0x5d8adc,unknown,none,unlabelled functions between two anchored files
+class:FunctionDeclStmtNode,.text,0x5d7dc0,0x5d8a0c,engine,class-run,18 functions
+class:GridBlock,.text,0x5d8a0c,0x5d8a1c,engine,class-run,2 functions
+?gap,.text,0x5d8a1c,0x5d8adc,unknown,none,no class evidence after the last run; inside ?gap(eval.cpp .. grdBlock.cpp)
 darkstar/Terrain/Code/grdBlock.cpp,.text,0x5d8adc,0x5dc308,engine,anchored,46 anchor functions
-?gap(grdBlock.cpp .. grdcollision.cpp),.text,0x5dc308,0x5dc8e4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5dc308,0x5dc728,unknown,none,no class evidence (before/between runs); inside ?gap(grdBlock.cpp .. grdcollision.cpp)
+class:Persistent,.text,0x5dc728,0x5dc744,engine,class-run,1 functions
+class:Persistent::TaggedClass<GridBlock>,.text,0x5dc744,0x5dc798,engine,class-run,2 functions
+class:ResourceTypeGridBlock,.text,0x5dc798,0x5dc8e4,engine,class-run,2 functions
 darkstar/Terrain/Code/grdcollision.cpp,.text,0x5dc8e4,0x5dc960,engine,anchored,1 anchor functions
-?gap(grdcollision.cpp .. grdFile.cpp),.text,0x5dc960,0x5e0854,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5dc960,0x5e084c,unknown,none,no class evidence (before/between runs); inside ?gap(grdcollision.cpp .. grdFile.cpp)
+class:GridFile,.text,0x5e084c,0x5e0854,engine,class-run,1 functions
 darkstar/Terrain/Code/grdFile.cpp,.text,0x5e0854,0x5e122c,engine,anchored,22 anchor functions
-?gap(grdFile.cpp .. grdRender.cpp),.text,0x5e122c,0x5e4070,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5e122c,0x5e1c8c,unknown,none,no class evidence (before/between runs); inside ?gap(grdFile.cpp .. grdRender.cpp)
+class:ResourceTypeGridFile,.text,0x5e1c8c,0x5e1cac,engine,class-run,2 functions
+?gap,.text,0x5e1cac,0x5e4070,unknown,none,no class evidence after the last run; inside ?gap(grdFile.cpp .. grdRender.cpp)
 darkstar/Terrain/Code/grdRender.cpp,.text,0x5e4070,0x5e4484,engine,anchored,4 anchor functions
-?gap(grdRender.cpp .. LS_Cmplx.cpp),.text,0x5e4484,0x5ea858,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5e4484,0x5ea858,unknown,none,no class evidence after the last run; inside ?gap(grdRender.cpp .. LS_Cmplx.cpp)
 darkstar/Landscape/code/LS_Cmplx.cpp,.text,0x5ea858,0x5ead54,engine,anchored,3 anchor functions
-?gap(LS_Cmplx.cpp .. LS_Fill.cpp),.text,0x5ead54,0x5eb68c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ead54,0x5eb68c,unknown,none,no class evidence after the last run; inside ?gap(LS_Cmplx.cpp .. LS_Fill.cpp)
 darkstar/Landscape/code/LS_Fill.cpp,.text,0x5eb68c,0x5ebf84,engine,anchored,1 anchor functions
-?gap(LS_Fill.cpp .. LS_Fltr.cpp),.text,0x5ebf84,0x5ebfe0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ebf84,0x5ebfe0,unknown,none,no class evidence after the last run; inside ?gap(LS_Fill.cpp .. LS_Fltr.cpp)
 darkstar/Landscape/code/LS_Fltr.cpp,.text,0x5ebfe0,0x5ee73c,engine,anchored,13 anchor functions
 darkstar/Landscape/code/LS_IO.cpp,.text,0x5ee73c,0x5eeca0,engine,anchored,3 anchor functions
 darkstar/Landscape/code/LS_Math.cpp,.text,0x5eeca0,0x5ef260,engine,anchored,9 anchor functions
-?gap(LS_Math.cpp .. LS_Stack.cpp),.text,0x5ef260,0x5ef474,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ef260,0x5ef474,unknown,none,no class evidence after the last run; inside ?gap(LS_Math.cpp .. LS_Stack.cpp)
 darkstar/Landscape/code/LS_Stack.cpp,.text,0x5ef474,0x5ef994,engine,anchored,6 anchor functions
-?gap(LS_Stack.cpp .. LSMapper.cpp),.text,0x5ef994,0x5efb0c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5ef994,0x5efaa4,unknown,none,no class evidence (before/between runs); inside ?gap(LS_Stack.cpp .. LSMapper.cpp)
+class:LSMapper,.text,0x5efaa4,0x5efb0c,engine,class-run,1 functions
 darkstar/Landscape/code/LSMapper.cpp,.text,0x5efb0c,0x5f019c,engine,anchored,7 anchor functions
-?gap(LSMapper.cpp .. LSEditor.cpp),.text,0x5f019c,0x5f2b38,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5f019c,0x5f1658,unknown,none,no class evidence (before/between runs); inside ?gap(LSMapper.cpp .. LSEditor.cpp)
+class:LSMapper,.text,0x5f1658,0x5f1784,engine,class-run,1 functions
+?gap,.text,0x5f1784,0x5f2b38,unknown,none,no class evidence after the last run; inside ?gap(LSMapper.cpp .. LSEditor.cpp)
 darkstar/Landscape/code/LSEditor.cpp,.text,0x5f2b38,0x5f4420,engine,anchored,28 anchor functions
-?gap(LSEditor.cpp .. LSPlugin.cpp),.text,0x5f4420,0x5f4800,unknown,none,unlabelled functions between two anchored files
+class:EditRuleDlg,.text,0x5f4420,0x5f46d0,engine,class-run,3 functions
+class:LSEditor,.text,0x5f46d0,0x5f4758,engine,class-run,6 functions
+class:LSPlugin,.text,0x5f4758,0x5f4800,engine,class-run,1 functions
 darkstar/Landscape/code/LSPlugin.cpp,.text,0x5f4800,0x5f4c84,engine,anchored,1 anchor functions
-?gap(LSPlugin.cpp .. itrinstance.cpp),.text,0x5f4c84,0x5f66cc,unknown,none,unlabelled functions between two anchored files
+class:ITRGeometry,.text,0x5f4c84,0x5f5eec,engine,class-run,26 functions
+class:Persistent,.text,0x5f5eec,0x5f63fc,engine,class-run,5 functions
+class:Persistent::TaggedClass<ITRGeometry>,.text,0x5f63fc,0x5f6504,engine,class-run,1 functions
+?gap,.text,0x5f6504,0x5f66cc,unknown,none,no class evidence after the last run; inside ?gap(LSPlugin.cpp .. itrinstance.cpp)
 darkstar/Interior/code/itrinstance.cpp,.text,0x5f66cc,0x5f7c98,engine,anchored,16 anchor functions
-?gap(itrinstance.cpp .. zedSParse.cpp),.text,0x5f7c98,0x5fa274,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5f7c98,0x5fa274,unknown,none,no class evidence after the last run; inside ?gap(itrinstance.cpp .. zedSParse.cpp)
 darkstar/Interior/code/zedSParse.cpp,.text,0x5fa274,0x5fa3ac,engine,anchored,1 anchor functions
-?gap(zedSParse.cpp .. ts_CelAnimMesh.cpp),.text,0x5fa3ac,0x6065d0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x5fa3ac,0x5faaa8,unknown,none,no class evidence (before/between runs); inside ?gap(zedSParse.cpp .. ts_CelAnimMesh.cpp)
+class:ResourceTypeITRShape,.text,0x5faaa8,0x5fab60,engine,class-run,2 functions
+class:ResourceTypeITRLighting,.text,0x5fab60,0x5fabc0,engine,class-run,2 functions
+class:ResourceTypeITRGeometry,.text,0x5fabc0,0x5fb210,engine,class-run,6 functions
+class:ITRLighting+ITRMissionLighting,.text,0x5fb210,0x5fcc90,engine,class-merged,49 functions
+class:Persistent,.text,0x5fcc90,0x5fccac,engine,class-run,1 functions
+class:Persistent::TaggedClass<ITRMissionLighting>,.text,0x5fccac,0x5fcd44,engine,class-run,2 functions
+class:Persistent,.text,0x5fcd44,0x5fcd60,engine,class-run,1 functions
+class:Persistent::TaggedClass<ITRLighting>,.text,0x5fcd60,0x600ca0,engine,class-run,37 functions
+class:ITRShape,.text,0x600ca0,0x60160c,engine,class-run,20 functions
+class:Persistent,.text,0x60160c,0x601628,engine,class-run,1 functions
+class:Persistent::TaggedClass<ITRShape>,.text,0x601628,0x601658,engine,class-run,1 functions
+class:PolyBSPClip,.text,0x601658,0x603398,engine,class-run,20 functions
+class:TS,.text,0x603398,0x6040dc,engine,class-run,2 functions
+class:TS::BoundingBox,.text,0x6040dc,0x605144,engine,class-run,6 functions
+class:TS::PerspectiveCamera,.text,0x605144,0x6054fc,engine,class-run,1 functions
+class:TS,.text,0x6054fc,0x605a90,engine,class-run,4 functions
+class:TS::OrthographicCamera,.text,0x605a90,0x605d44,engine,class-run,1 functions
+class:TS,.text,0x605d44,0x6064f8,engine,class-run,4 functions
+class:CelAnimMesh,.text,0x6064f8,0x6065d0,engine,class-run,1 functions
 darkstar/Ts3/code/ts_CelAnimMesh.cpp,.text,0x6065d0,0x6092f4,engine,anchored,16 anchor functions
-?gap(ts_CelAnimMesh.cpp .. ts_material.cpp),.text,0x6092f4,0x60aef4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6092f4,0x6097c8,unknown,none,no class evidence (before/between runs); inside ?gap(ts_CelAnimMesh.cpp .. ts_material.cpp)
+class:Persistent,.text,0x6097c8,0x6097e4,engine,class-run,1 functions
+class:Persistent::TaggedClass<TS::CelAnimMesh>,.text,0x6097e4,0x609b54,engine,class-run,5 functions
+class:TS,.text,0x609b54,0x609e38,engine,class-run,1 functions
+?gap,.text,0x609e38,0x60aef4,unknown,none,no class evidence after the last run; inside ?gap(ts_CelAnimMesh.cpp .. ts_material.cpp)
 darkstar/Ts3/code/ts_material.cpp,.text,0x60aef4,0x60b940,engine,anchored,32 anchor functions
-?gap(ts_material.cpp .. ts_PointArray.cpp),.text,0x60b940,0x60e33c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x60b940,0x60bc78,unknown,none,no class evidence (before/between runs); inside ?gap(ts_material.cpp .. ts_PointArray.cpp)
+class:Persistent,.text,0x60bc78,0x60bc94,engine,class-run,1 functions
+class:Persistent::TaggedClass<TS::MaterialList>,.text,0x60bc94,0x60bd00,engine,class-run,2 functions
+class:TS::ResourceTypeTSMaterialList+PointArray,.text,0x60bd00,0x60e33c,engine,class-merged,6 functions
 darkstar/Ts3/code/ts_PointArray.cpp,.text,0x60e33c,0x60f310,engine,anchored,10 anchor functions
-?gap(ts_PointArray.cpp .. ts_shape.cpp),.text,0x60f310,0x6155c4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x60f310,0x615548,unknown,none,no class evidence (before/between runs); inside ?gap(ts_PointArray.cpp .. ts_shape.cpp)
+class:Shape,.text,0x615548,0x6155c4,engine,class-run,1 functions
 darkstar/Ts3/code/ts_shape.cpp,.text,0x6155c4,0x616b94,engine,anchored,18 anchor functions
-?gap(ts_shape.cpp .. glidesfc.cpp),.text,0x616b94,0x6266a0,unknown,none,unlabelled functions between two anchored files
+class:Shape,.text,0x616b94,0x61a23c,engine,class-run,67 functions
+class:Persistent,.text,0x61a23c,0x61a258,engine,class-run,1 functions
+class:Persistent::TaggedClass<TS::Shape>,.text,0x61a258,0x61a2ac,engine,class-run,2 functions
+class:TS::ResourceTypeTSShape,.text,0x61a2ac,0x61b838,engine,class-run,29 functions
+class:TS,.text,0x61b838,0x61c130,engine,class-run,7 functions
+class:TS::ShapeInstance::ShapeObjectInstance,.text,0x61c130,0x61c884,engine,class-run,2 functions
+class:TS,.text,0x61c884,0x6208c8,engine,class-run,66 functions
+class:TS::ObjectInstance,.text,0x6208c8,0x6208d0,engine,class-run,2 functions
+class:TS,.text,0x6208d0,0x62093c,engine,class-run,12 functions
+class:TS::ObjectInstance,.text,0x62093c,0x620a28,engine,class-run,5 functions
+class:TS,.text,0x620a28,0x6258a0,engine,class-run,36 functions
+class:GFXSurface,.text,0x6258a0,0x625aac,engine,class-run,14 functions
+class:GFXDeviceManager,.text,0x625aac,0x625cac,engine,class-run,10 functions
+class:GFXDevice,.text,0x625cac,0x625ecc,engine,class-run,5 functions
+class:GFXGlideDevice+GFXDevice,.text,0x625ecc,0x62669c,engine,class-merged,25 functions
+class:Glide::Surface,.text,0x62669c,0x6266a0,engine,class-run,1 functions
 darkstar/Dgfx/code/glidesfc.cpp,.text,0x6266a0,0x626e3c,engine,anchored,3 anchor functions
-?gap(glidesfc.cpp .. glidein.cpp),.text,0x626e3c,0x62ad0c,unknown,none,unlabelled functions between two anchored files
+class:Surface,.text,0x626e3c,0x626e70,engine,class-run,2 functions
+class:Glide,.text,0x626e70,0x62976c,engine,class-run,56 functions
+?gap,.text,0x62976c,0x62ad0c,unknown,none,no class evidence after the last run; inside ?gap(glidesfc.cpp .. glidein.cpp)
 darkstar/Dgfx/code/glidein.cpp,.text,0x62ad0c,0x62bc2c,engine,anchored,1 anchor functions
-?gap(glidein.cpp .. gOGLTx.cpp),.text,0x62bc2c,0x62bf5c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x62bc2c,0x62bf5c,unknown,none,no class evidence after the last run; inside ?gap(glidein.cpp .. gOGLTx.cpp)
 darkstar/Dgfx/code/gOGLTx.cpp,.text,0x62bf5c,0x62cd30,engine,anchored,16 anchor functions
-?gap(gOGLTx.cpp .. glLoader.cpp),.text,0x62cd30,0x6354ec,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x62cd30,0x6354ec,unknown,none,no class evidence after the last run; inside ?gap(gOGLTx.cpp .. glLoader.cpp)
 darkstar/Dgfx/code/glLoader.cpp,.text,0x6354ec,0x635594,engine,anchored,1 anchor functions
-?gap(glLoader.cpp .. gsdevice.cpp),.text,0x635594,0x63561c,unknown,none,unlabelled functions between two anchored files
+class:GFXSoftwareDevice,.text,0x635594,0x63561c,engine,class-run,4 functions
 darkstar/Dgfx/code/gsdevice.cpp,.text,0x63561c,0x635d24,engine,anchored,14 anchor functions
-?gap(gsdevice.cpp .. g_cds.cpp),.text,0x635d24,0x6365d0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x635d24,0x635df8,unknown,none,no class evidence (before/between runs); inside ?gap(gsdevice.cpp .. g_cds.cpp)
+class:GFXSoftwareDevice,.text,0x635df8,0x635dfc,engine,class-run,1 functions
+class:GFXMemSurface,.text,0x635dfc,0x6363e8,engine,class-run,14 functions
+?gap,.text,0x6363e8,0x6365d0,unknown,none,no class evidence after the last run; inside ?gap(gsdevice.cpp .. g_cds.cpp)
 darkstar/Dgfx/code/g_cds.cpp,.text,0x6365d0,0x637398,engine,anchored,16 anchor functions
-?gap(g_cds.cpp .. g_ddraw.cpp),.text,0x637398,0x63754c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x637398,0x637410,unknown,none,no class evidence (before/between runs); inside ?gap(g_cds.cpp .. g_ddraw.cpp)
+class:GFXCDSSurface,.text,0x637410,0x637418,engine,class-run,1 functions
+?gap,.text,0x637418,0x63754c,unknown,none,no class evidence after the last run; inside ?gap(g_cds.cpp .. g_ddraw.cpp)
 darkstar/Dgfx/code/g_ddraw.cpp,.text,0x63754c,0x638270,engine,anchored,12 anchor functions
-?gap(g_ddraw.cpp .. p_funcs.cpp),.text,0x638270,0x643bd0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x638270,0x63965c,unknown,none,no class evidence (before/between runs); inside ?gap(g_ddraw.cpp .. p_funcs.cpp)
+class:GFXDeviceManager,.text,0x63965c,0x643bd0,engine,class-run,86 functions
 darkstar/Dgfx/code/p_funcs.cpp,.text,0x643bd0,0x643c84,engine,anchored,1 anchor functions
-?gap(p_funcs.cpp .. p_txcach.cpp),.text,0x643c84,0x644cd4,unknown,none,unlabelled functions between two anchored files
+class:GFXDeviceManager,.text,0x643c84,0x643cd0,engine,class-run,6 functions
+?gap,.text,0x643cd0,0x644cd4,unknown,none,no class evidence after the last run; inside ?gap(p_funcs.cpp .. p_txcach.cpp)
 darkstar/Dgfx/code/p_txcach.cpp,.text,0x644cd4,0x6454e4,engine,anchored,20 anchor functions
-?gap(p_txcach.cpp .. gOGLDev.cpp),.text,0x6454e4,0x645b30,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6454e4,0x645530,unknown,none,no class evidence (before/between runs); inside ?gap(p_txcach.cpp .. gOGLDev.cpp)
+class:GFXDeviceManager,.text,0x645530,0x645af8,engine,class-run,9 functions
+class:OGLDevice,.text,0x645af8,0x645b30,engine,class-run,1 functions
 darkstar/Dgfx/code/gOGLDev.cpp,.text,0x645b30,0x645ef4,engine,anchored,16 anchor functions
-?gap(gOGLDev.cpp .. gRSfc.cpp),.text,0x645ef4,0x646d6c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x645ef4,0x646844,unknown,none,no class evidence (before/between runs); inside ?gap(gOGLDev.cpp .. gRSfc.cpp)
+class:OpenGL::Surface,.text,0x646844,0x646a38,engine,class-run,1 functions
+class:Surface,.text,0x646a38,0x646d6c,engine,class-run,1 functions
 darkstar/Dgfx/obs/code/gRSfc.cpp,.text,0x646d6c,0x646f4c,engine,anchored,2 anchor functions
-?gap(gRSfc.cpp .. gOGLSfc.cpp),.text,0x646f4c,0x646f50,unknown,none,unlabelled functions between two anchored files
+class:Surface,.text,0x646f4c,0x646f50,engine,class-run,1 functions
 darkstar/Dgfx/code/gOGLSfc.cpp,.text,0x646f50,0x647200,engine,anchored,6 anchor functions
-?gap(gOGLSfc.cpp .. g_bitmap.cpp),.text,0x647200,0x6474e0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x647200,0x6474e0,unknown,none,no class evidence after the last run; inside ?gap(gOGLSfc.cpp .. g_bitmap.cpp)
 darkstar/Dgfx/code/g_bitmap.cpp,.text,0x6474e0,0x6480e8,engine,anchored,8 anchor functions
-?gap(g_bitmap.cpp .. g_pal.cpp),.text,0x6480e8,0x6498dc,unknown,none,unlabelled functions between two anchored files
+class:GFXBitmap+GFXFont,.text,0x6480e8,0x649460,engine,class-merged,30 functions
+class:GFXObsoleteFont,.text,0x649460,0x64974c,game,class-run,8 functions
+class:Persistent,.text,0x64974c,0x649768,engine,class-run,1 functions
+class:Persistent::TaggedClass<GFXObsoleteFont>,.text,0x649768,0x6497f8,engine,class-run,2 functions
+class:Persistent,.text,0x6497f8,0x649814,engine,class-run,1 functions
+class:Persistent::TaggedClass<GFXFont>,.text,0x649814,0x64986c,engine,class-run,1 functions
+?gap,.text,0x64986c,0x6498dc,unknown,none,no class evidence after the last run; inside ?gap(g_bitmap.cpp .. g_pal.cpp)
 darkstar/Dgfx/code/g_pal.cpp,.text,0x6498dc,0x64a890,engine,anchored,11 anchor functions
-?gap(g_pal.cpp .. gfxRes.cpp),.text,0x64a890,0x64a930,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x64a890,0x64a930,unknown,none,no class evidence after the last run; inside ?gap(g_pal.cpp .. gfxRes.cpp)
 darkstar/Dgfx/code/gfxRes.cpp,.text,0x64a930,0x64a9f0,engine,anchored,3 anchor functions
-?gap(gfxRes.cpp .. simTed.cpp),.text,0x64a9f0,0x64fa84,unknown,none,unlabelled functions between two anchored files
+class:ResourceTypeGFXPalette,.text,0x64a9f0,0x64aa34,engine,class-run,1 functions
+class:ResourceTypeGFXFont,.text,0x64aa34,0x64f788,engine,class-run,61 functions
+class:SimTed,.text,0x64f788,0x64f874,engine,class-run,1 functions
+?gap,.text,0x64f874,0x64fa84,unknown,none,no class evidence after the last run; inside ?gap(gfxRes.cpp .. simTed.cpp)
 darkstar/Ted/Code/simTed.cpp,.text,0x64fa84,0x6558e8,engine,anchored,69 anchor functions
-?gap(simTed.cpp .. tedPlugin.cpp),.text,0x6558e8,0x657608,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6558e8,0x657524,unknown,none,no class evidence (before/between runs); inside ?gap(simTed.cpp .. tedPlugin.cpp)
+class:TedPlugin,.text,0x657524,0x657608,engine,class-run,1 functions
 darkstar/Ted/Code/tedPlugin.cpp,.text,0x657608,0x65ada8,engine,anchored,78 anchor functions
-?gap(tedPlugin.cpp .. tedwindow.cpp),.text,0x65ada8,0x65b094,unknown,none,unlabelled functions between two anchored files
+class:TedPlugin,.text,0x65ada8,0x65af14,engine,class-run,5 functions
+?gap,.text,0x65af14,0x65b094,unknown,none,no class evidence after the last run; inside ?gap(tedPlugin.cpp .. tedwindow.cpp)
 darkstar/Ted/Code/tedwindow.cpp,.text,0x65b094,0x65cda0,engine,anchored,10 anchor functions
-?gap(tedwindow.cpp .. simVolumetric.cpp),.text,0x65cda0,0x65f690,unknown,none,unlabelled functions between two anchored files
+class:AboutDlg,.text,0x65cda0,0x65ce30,engine,class-run,2 functions
+class:DisplayOptionsDlg,.text,0x65ce30,0x65cfa4,engine,class-run,3 functions
+?gap,.text,0x65cfa4,0x65f690,unknown,none,no class evidence after the last run; inside ?gap(tedwindow.cpp .. simVolumetric.cpp)
 darkstar/common/Sim/Code/simVolumetric.cpp,.text,0x65f690,0x660fd0,engine,anchored,29 anchor functions
-?gap(simVolumetric.cpp .. ircClient.cpp),.text,0x660fd0,0x662908,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x660fd0,0x66120c,unknown,none,no class evidence (before/between runs); inside ?gap(simVolumetric.cpp .. ircClient.cpp)
+class:BaseShadowRenderImage,.text,0x66120c,0x661828,engine,class-run,3 functions
+?gap,.text,0x661828,0x662908,unknown,none,no class evidence after the last run; inside ?gap(simVolumetric.cpp .. ircClient.cpp)
 darkstar/common/Sim/Code/ircClient.cpp,.text,0x662908,0x6681f4,engine,anchored,95 anchor functions
-?gap(ircClient.cpp .. ircPlugin.cpp),.text,0x6681f4,0x668570,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6681f4,0x6683d4,unknown,none,no class evidence (before/between runs); inside ?gap(ircClient.cpp .. ircPlugin.cpp)
+class:Persistent,.text,0x6683d4,0x668430,engine,class-run,4 functions
+class:SimVolumetric,.text,0x668430,0x668438,engine,class-run,1 functions
+?gap,.text,0x668438,0x668570,unknown,none,no class evidence after the last run; inside ?gap(ircClient.cpp .. ircPlugin.cpp)
 darkstar/common/Sim/Code/ircPlugin.cpp,.text,0x668570,0x668ab8,engine,anchored,2 anchor functions
-?gap(ircPlugin.cpp .. session.OLD.cpp),.text,0x668ab8,0x668bd8,unknown,none,unlabelled functions between two anchored files
+class:Session,.text,0x668ab8,0x668bd8,engine,class-run,1 functions
 darkstar/DNet/code/session.OLD.cpp,.text,0x668bd8,0x668c34,engine,anchored,1 anchor functions
 darkstar/DNet/code/DNet.cpp,.text,0x668c34,0x6690c8,engine,anchored,8 anchor functions
-?gap(DNet.cpp .. UDPNet.cpp),.text,0x6690c8,0x6692f8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6690c8,0x6690e8,unknown,none,no class evidence (before/between runs); inside ?gap(DNet.cpp .. UDPNet.cpp)
+class:DNet,.text,0x6690e8,0x669100,engine,class-run,1 functions
+?gap,.text,0x669100,0x6692f8,unknown,none,no class evidence after the last run; inside ?gap(DNet.cpp .. UDPNet.cpp)
 darkstar/DNet/code/UDPNet.cpp,.text,0x6692f8,0x669cb4,engine,anchored,15 anchor functions
-?gap(UDPNet.cpp .. VCProtocol.cpp),.text,0x669cb4,0x669f14,unknown,none,unlabelled functions between two anchored files
+class:UDPVC+DNet::UDPVC,.text,0x669cb4,0x669e48,engine,class-merged,8 functions
+?gap,.text,0x669e48,0x669f14,unknown,none,no class evidence after the last run; inside ?gap(UDPNet.cpp .. VCProtocol.cpp)
 darkstar/DNet/code/VCProtocol.cpp,.text,0x669f14,0x66ab60,engine,anchored,6 anchor functions
 darkstar/DNet/code/loopnet.cpp,.text,0x66ab60,0x66b1c4,engine,anchored,15 anchor functions
-?gap(loopnet.cpp .. ipxnet.cpp),.text,0x66b1c4,0x66b304,unknown,none,unlabelled functions between two anchored files
+class:LOOPVC,.text,0x66b1c4,0x66b2f0,engine,class-run,3 functions
+class:DNet,.text,0x66b2f0,0x66b2f8,engine,class-run,1 functions
+class:DNet::LOOPVC,.text,0x66b2f8,0x66b304,engine,class-run,1 functions
 darkstar/DNet/code/ipxnet.cpp,.text,0x66b304,0x66b6cc,engine,anchored,3 anchor functions
-?gap(ipxnet.cpp .. netCSDelegate.cpp),.text,0x66b6cc,0x66bea0,unknown,none,unlabelled functions between two anchored files
+class:DNet,.text,0x66b6cc,0x66be98,engine,class-run,21 functions
+class:Net,.text,0x66be98,0x66bea0,engine,class-run,1 functions
 darkstar/Sim/code/netCSDelegate.cpp,.text,0x66bea0,0x66dac4,engine,anchored,35 anchor functions
-?gap(netCSDelegate.cpp .. netPacketStream.cpp),.text,0x66dac4,0x66e098,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x66dac4,0x66dda0,unknown,none,no class evidence (before/between runs); inside ?gap(netCSDelegate.cpp .. netPacketStream.cpp)
+class:Persistent,.text,0x66dda0,0x66ddc4,engine,class-run,2 functions
+class:Net,.text,0x66ddc4,0x66dfe0,engine,class-run,9 functions
+class:Net::PacketStream,.text,0x66dfe0,0x66e098,engine,class-run,1 functions
 darkstar/Sim/code/netPacketStream.cpp,.text,0x66e098,0x66eff8,engine,anchored,23 anchor functions
-?gap(netPacketStream.cpp .. netEventManager.cpp),.text,0x66eff8,0x66f2f8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x66eff8,0x66f2f8,unknown,none,no class evidence after the last run; inside ?gap(netPacketStream.cpp .. netEventManager.cpp)
 darkstar/Sim/code/netEventManager.cpp,.text,0x66f2f8,0x66fb8c,engine,anchored,12 anchor functions
-?gap(netEventManager.cpp .. netGhostManager.cpp),.text,0x66fb8c,0x66fc64,unknown,none,unlabelled functions between two anchored files
+class:Net::EventManager,.text,0x66fb8c,0x66fc40,engine,class-run,2 functions
+class:SimPolledUpdateEvent,.text,0x66fc40,0x66fc5c,engine,class-run,1 functions
+class:Net,.text,0x66fc5c,0x66fc64,engine,class-run,1 functions
 darkstar/Sim/code/netGhostManager.cpp,.text,0x66fc64,0x670d68,engine,anchored,19 anchor functions
-?gap(netGhostManager.cpp .. simTelnetPlugin.cpp),.text,0x670d68,0x671530,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x670d68,0x670d80,unknown,none,no class evidence (before/between runs); inside ?gap(netGhostManager.cpp .. simTelnetPlugin.cpp)
+class:Net,.text,0x670d80,0x6712c0,engine,class-run,19 functions
+class:Persistent,.text,0x6712c0,0x6712dc,engine,class-run,1 functions
+class:Persistent::TaggedClass<Net::RemoteCreateEvent>,.text,0x6712dc,0x67130c,engine,class-run,1 functions
+class:SimTelnetPlugin,.text,0x67130c,0x671530,engine,class-run,5 functions
 darkstar/Sim/code/simTelnetPlugin.cpp,.text,0x671530,0x671938,engine,anchored,1 anchor functions
-?gap(simTelnetPlugin.cpp .. simTrigger.cpp),.text,0x671938,0x671f80,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x671938,0x671b34,unknown,none,no class evidence (before/between runs); inside ?gap(simTelnetPlugin.cpp .. simTrigger.cpp)
+class:SimDamageEvent,.text,0x671b34,0x671d50,engine,class-run,6 functions
+class:Persistent,.text,0x671d50,0x671d6c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimDamageEvent>,.text,0x671d6c,0x671ed8,engine,class-run,2 functions
+class:SimTrigger,.text,0x671ed8,0x671f80,engine,class-run,1 functions
 darkstar/common/Sim/Code/simTrigger.cpp,.text,0x671f80,0x67343c,engine,anchored,24 anchor functions
-?gap(simTrigger.cpp .. esfPlugin.cpp),.text,0x67343c,0x67376c,unknown,none,unlabelled functions between two anchored files
+class:SimTrigger,.text,0x67343c,0x673544,engine,class-run,1 functions
+?gap,.text,0x673544,0x67376c,unknown,none,no class evidence after the last run; inside ?gap(simTrigger.cpp .. esfPlugin.cpp)
 darkstar/common/Sim/Code/esfPlugin.cpp,.text,0x67376c,0x6738f4,engine,anchored,2 anchor functions
 darkstar/common/Sim/Code/esfTrail.cpp,.text,0x6738f4,0x67394c,engine,anchored,1 anchor functions
-?gap(esfTrail.cpp .. simMarker.cpp),.text,0x67394c,0x67396c,unknown,none,unlabelled functions between two anchored files
+class:SimMarker,.text,0x67394c,0x67396c,engine,class-run,2 functions
 darkstar/common/Sim/Code/simMarker.cpp,.text,0x67396c,0x674204,engine,anchored,17 anchor functions
-?gap(simMarker.cpp .. simSoundSource.cpp),.text,0x674204,0x67429c,unknown,none,unlabelled functions between two anchored files
+class:SimDropPoint,.text,0x674204,0x67429c,engine,class-run,2 functions
 darkstar/common/Sim/Code/simSoundSource.cpp,.text,0x67429c,0x6743fc,engine,anchored,5 anchor functions
-?gap(simSoundSource.cpp .. simMagnet.cpp),.text,0x6743fc,0x6745b4,unknown,none,unlabelled functions between two anchored files
+class:SimSoundSource,.text,0x6743fc,0x674594,engine,class-run,5 functions
+?gap,.text,0x674594,0x6745b4,unknown,none,no class evidence after the last run; inside ?gap(simSoundSource.cpp .. simMagnet.cpp)
 darkstar/common/Sim/Code/simMagnet.cpp,.text,0x6745b4,0x674684,engine,anchored,5 anchor functions
-?gap(simMagnet.cpp .. simShape.cpp),.text,0x674684,0x6748c0,unknown,none,unlabelled functions between two anchored files
+class:SimMagnet,.text,0x674684,0x674798,engine,class-run,3 functions
+?gap,.text,0x674798,0x6748c0,unknown,none,no class evidence after the last run; inside ?gap(simMagnet.cpp .. simShape.cpp)
 darkstar/common/Sim/Code/simShape.cpp,.text,0x6748c0,0x675974,engine,anchored,29 anchor functions
-?gap(simShape.cpp .. simShapePlugin.cpp),.text,0x675974,0x675984,unknown,none,unlabelled functions between two anchored files
+class:SimShape,.text,0x675974,0x675984,engine,class-run,1 functions
 darkstar/common/Sim/Code/simShapePlugin.cpp,.text,0x675984,0x6759c4,engine,anchored,3 anchor functions
-?gap(simShapePlugin.cpp .. simShapeGroupRep.cpp),.text,0x6759c4,0x675bac,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6759c4,0x6759e0,unknown,none,no class evidence (before/between runs); inside ?gap(simShapePlugin.cpp .. simShapeGroupRep.cpp)
+class:SimShapeGroup,.text,0x6759e0,0x675b4c,engine,class-run,4 functions
+class:SimShapeGroupRep,.text,0x675b4c,0x675bac,engine,class-run,1 functions
 darkstar/common/Sim/Code/simShapeGroupRep.cpp,.text,0x675bac,0x676328,engine,anchored,19 anchor functions
-?gap(simShapeGroupRep.cpp .. simMovingShape.cpp),.text,0x676328,0x67633c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x676328,0x67633c,unknown,none,no class evidence after the last run; inside ?gap(simShapeGroupRep.cpp .. simMovingShape.cpp)
 darkstar/common/Sim/Code/simMovingShape.cpp,.text,0x67633c,0x677470,engine,anchored,16 anchor functions
 darkstar/common/Sim/Code/simInteriorShape.cpp,.text,0x677470,0x67e0e8,engine,anchored,57 anchor functions
-?gap(simInteriorShape.cpp .. simTSShape.cpp),.text,0x67e0e8,0x67e9d8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x67e0e8,0x67e9d8,unknown,none,no class evidence after the last run; inside ?gap(simInteriorShape.cpp .. simTSShape.cpp)
 darkstar/common/Sim/Code/simTSShape.cpp,.text,0x67e9d8,0x67fc60,engine,anchored,22 anchor functions
-?gap(simTSShape.cpp .. simExplosionTable.cpp),.text,0x67fc60,0x682d28,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x67fc60,0x6800e4,unknown,none,no class evidence (before/between runs); inside ?gap(simTSShape.cpp .. simExplosionTable.cpp)
+class:SimTrigger,.text,0x6800e4,0x6800ec,engine,class-run,1 functions
+class:SimMarker,.text,0x6800ec,0x6800f4,engine,class-run,1 functions
+class:SimSoundSource,.text,0x6800f4,0x6800fc,engine,class-run,1 functions
+class:SimDropPoint,.text,0x6800fc,0x680104,engine,class-run,1 functions
+class:SimMagnet,.text,0x680104,0x68010c,engine,class-run,1 functions
+class:SimInteriorShape,.text,0x68010c,0x680114,engine,class-run,1 functions
+class:SimShapeGroupRep,.text,0x680114,0x68011c,engine,class-run,1 functions
+class:SimShapeGroup,.text,0x68011c,0x680450,engine,class-run,4 functions
+class:Persistent,.text,0x680450,0x68046c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimShapeGroup>,.text,0x68046c,0x680508,engine,class-run,2 functions
+class:Persistent,.text,0x680508,0x680524,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimShapeGroupRep>,.text,0x680524,0x6805c0,engine,class-run,2 functions
+class:Persistent,.text,0x6805c0,0x6805dc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimInteriorShape>,.text,0x6805dc,0x680670,engine,class-run,2 functions
+class:Persistent,.text,0x680670,0x68068c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimMagnet>,.text,0x68068c,0x68072c,engine,class-run,2 functions
+class:Persistent,.text,0x68072c,0x680748,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimDropPoint>,.text,0x680748,0x6807e0,engine,class-run,2 functions
+class:Persistent,.text,0x6807e0,0x6807fc,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimSoundSource>,.text,0x6807fc,0x680890,engine,class-run,2 functions
+class:Persistent,.text,0x680890,0x6808ac,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimMarker>,.text,0x6808ac,0x680940,engine,class-run,2 functions
+class:Persistent,.text,0x680940,0x68095c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimTrigger>,.text,0x68095c,0x680aa4,engine,class-run,1 functions
+class:SimDropPoint,.text,0x680aa4,0x680b80,engine,class-run,2 functions
+class:SimCollideable,.text,0x680b80,0x68120c,engine,class-run,9 functions
+class:SimExplosion,.text,0x68120c,0x68293c,engine,class-run,19 functions
+class:Persistent,.text,0x68293c,0x682958,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimExplosion>,.text,0x682958,0x682988,engine,class-run,1 functions
+class:SimExplosionTable,.text,0x682988,0x6829f4,engine,class-run,4 functions
+?gap,.text,0x6829f4,0x682d28,unknown,none,no class evidence after the last run; inside ?gap(simTSShape.cpp .. simExplosionTable.cpp)
 darkstar/SimObjects/Code/simExplosionTable.cpp,.text,0x682d28,0x682d70,engine,anchored,1 anchor functions
-?gap(simExplosionTable.cpp .. simdebris.cpp),.text,0x682d70,0x688684,unknown,none,unlabelled functions between two anchored files
+class:SimExplosionTable,.text,0x682d70,0x683410,engine,class-run,8 functions
+class:SimExplosionCloud,.text,0x683410,0x684d00,engine,class-run,20 functions
+class:SimExplosionCloud::Database,.text,0x684d00,0x684d04,engine,class-run,1 functions
+class:SimExplosionCloud,.text,0x684d04,0x684e48,engine,class-run,4 functions
+class:Persistent,.text,0x684e48,0x684e64,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimExplosionCloud>,.text,0x684e64,0x684e94,engine,class-run,1 functions
+class:debrisRenderImage,.text,0x684e94,0x685138,engine,class-run,5 functions
+class:SimDebris,.text,0x685138,0x688284,engine,class-run,24 functions
+class:SimDebrisTable,.text,0x688284,0x688684,engine,class-run,15 functions
 darkstar/SimObjects/Code/simdebris.cpp,.text,0x688684,0x6886dc,engine,anchored,1 anchor functions
-?gap(simdebris.cpp .. simFire.cpp),.text,0x6886dc,0x68edf8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6886dc,0x689188,unknown,none,no class evidence (before/between runs); inside ?gap(simdebris.cpp .. simFire.cpp)
+class:SimDebrisCloud,.text,0x689188,0x6898cc,engine,class-run,5 functions
+class:SimDebris+SimDebrisCloud,.text,0x6898cc,0x68a8ec,engine,class-merged,18 functions
+class:SimDebrisCloud::Database,.text,0x68a8ec,0x68a8f0,engine,class-run,1 functions
+class:SimDebrisCloud,.text,0x68a8f0,0x68ba8c,engine,class-run,5 functions
+class:Persistent,.text,0x68ba8c,0x68bc98,engine,class-run,3 functions
+class:Persistent::TaggedClass<SimDebrisCloud>,.text,0x68bc98,0x68bd38,engine,class-run,2 functions
+class:Persistent,.text,0x68bd38,0x68bd54,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimDebris>,.text,0x68bd54,0x68bdbc,engine,class-run,2 functions
+class:debrisRenderImage,.text,0x68bdbc,0x68bf64,engine,class-run,1 functions
+class:SimPartDebris,.text,0x68bf64,0x68c70c,engine,class-run,6 functions
+class:SimPartDebrisCloud,.text,0x68c70c,0x68d060,engine,class-run,10 functions
+class:SimSmoke,.text,0x68d060,0x68dc84,engine,class-run,16 functions
+class:SimFire,.text,0x68dc84,0x68eaf8,engine,class-run,13 functions
+class:SimFireTable,.text,0x68eaf8,0x68edf8,engine,class-run,11 functions
 darkstar/SimObjects/Code/simFire.cpp,.text,0x68edf8,0x68ee40,engine,anchored,1 anchor functions
-?gap(simFire.cpp .. simStarField.cpp),.text,0x68ee40,0x68f484,unknown,none,unlabelled functions between two anchored files
+class:SimFireTable,.text,0x68ee40,0x68f1c4,engine,class-run,8 functions
+class:Persistent,.text,0x68f1c4,0x68f1e0,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimFireTable>,.text,0x68f1e0,0x68f280,engine,class-run,2 functions
+class:Persistent,.text,0x68f280,0x68f29c,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimFire>,.text,0x68f29c,0x68f2f4,engine,class-run,1 functions
+?gap,.text,0x68f2f4,0x68f484,unknown,none,no class evidence after the last run; inside ?gap(simFire.cpp .. simStarField.cpp)
 darkstar/SimObjects/Code/simStarField.cpp,.text,0x68f484,0x691158,engine,anchored,19 anchor functions
-?gap(simStarField.cpp .. simPlanet.cpp),.text,0x691158,0x69286c,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x691158,0x6912a8,unknown,none,no class evidence (before/between runs); inside ?gap(simStarField.cpp .. simPlanet.cpp)
+class:SimStarField,.text,0x6912a8,0x691418,engine,class-run,3 functions
+class:LensFlare,.text,0x691418,0x69286c,engine,class-run,3 functions
 darkstar/SimObjects/Code/simPlanet.cpp,.text,0x69286c,0x6947d0,engine,anchored,19 anchor functions
-?gap(simPlanet.cpp .. simInterior.cpp),.text,0x6947d0,0x695228,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6947d0,0x6948b8,unknown,none,no class evidence (before/between runs); inside ?gap(simPlanet.cpp .. simInterior.cpp)
+class:PlanetRenderImage,.text,0x6948b8,0x694aac,engine,class-run,3 functions
+class:SimInterior,.text,0x694aac,0x695228,engine,class-run,9 functions
 darkstar/SimObjects/Code/simInterior.cpp,.text,0x695228,0x6959b4,engine,anchored,9 anchor functions
-?gap(simInterior.cpp .. skyPlugin.cpp),.text,0x6959b4,0x6978b8,unknown,none,unlabelled functions between two anchored files
+class:SimInterior+Persistent+Persistent::TaggedClass<SimInterior>,.text,0x6959b4,0x696a74,engine,class-merged,22 functions
+class:SimMovingInterior,.text,0x696a74,0x6978b8,engine,class-run,12 functions
 darkstar/SimObjects/Code/skyPlugin.cpp,.text,0x6978b8,0x69797c,engine,anchored,1 anchor functions
-?gap(skyPlugin.cpp .. interiorPlugin.cpp),.text,0x69797c,0x697c84,unknown,none,unlabelled functions between two anchored files
+class:SkyPlugin,.text,0x69797c,0x697c48,engine,class-run,3 functions
+?gap,.text,0x697c48,0x697c84,unknown,none,no class evidence after the last run; inside ?gap(skyPlugin.cpp .. interiorPlugin.cpp)
 darkstar/SimObjects/Code/interiorPlugin.cpp,.text,0x697c84,0x69813c,engine,anchored,3 anchor functions
-?gap(interiorPlugin.cpp .. simInteriorGrouping.cpp),.text,0x69813c,0x698270,unknown,none,unlabelled functions between two anchored files
+class:ResourceTypeInteriorGroupingScript,.text,0x69813c,0x6981ac,engine,class-run,2 functions
+?gap,.text,0x6981ac,0x698270,unknown,none,no class evidence after the last run; inside ?gap(interiorPlugin.cpp .. simInteriorGrouping.cpp)
 darkstar/SimObjects/Code/simInteriorGrouping.cpp,.text,0x698270,0x698944,engine,anchored,4 anchor functions
-?gap(simInteriorGrouping.cpp .. MissionPlugin.cpp),.text,0x698944,0x6989e0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x698944,0x6989e0,unknown,none,no class evidence after the last run; inside ?gap(simInteriorGrouping.cpp .. MissionPlugin.cpp)
 darkstar/SimObjects/Code/MissionPlugin.cpp,.text,0x6989e0,0x699b7c,engine,anchored,3 anchor functions
-?gap(MissionPlugin.cpp .. MissionEditor.cpp),.text,0x699b7c,0x699ca0,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x699b7c,0x699c64,unknown,none,no class evidence (before/between runs); inside ?gap(MissionPlugin.cpp .. MissionEditor.cpp)
+class:MissionEditor,.text,0x699c64,0x699c6c,engine,class-run,1 functions
+?gap,.text,0x699c6c,0x699ca0,unknown,none,no class evidence after the last run; inside ?gap(MissionPlugin.cpp .. MissionEditor.cpp)
 darkstar/SimObjects/Code/MissionEditor.cpp,.text,0x699ca0,0x6a07ac,engine,anchored,63 anchor functions
-?gap(MissionEditor.cpp .. BayWatch.cpp),.text,0x6a07ac,0x6a2d10,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6a07ac,0x6a0824,unknown,none,no class evidence (before/between runs); inside ?gap(MissionEditor.cpp .. BayWatch.cpp)
+class:SimEditEvent,.text,0x6a0824,0x6a0840,engine,class-run,1 functions
+class:SimExplosionTable,.text,0x6a0840,0x6a0848,engine,class-run,1 functions
+class:SimSky,.text,0x6a0848,0x6a0850,engine,class-run,1 functions
+class:SimPlanet,.text,0x6a0850,0x6a0858,engine,class-run,1 functions
+class:SimStarField,.text,0x6a0858,0x6a0860,engine,class-run,1 functions
+class:SimMovingInterior,.text,0x6a0860,0x6a0868,engine,class-run,1 functions
+class:SimInteriorGrouping,.text,0x6a0868,0x6a0870,engine,class-run,1 functions
+class:SimDebrisTable,.text,0x6a0870,0x6a0abc,engine,class-run,3 functions
+class:SimInteriorGrouping,.text,0x6a0abc,0x6a0bcc,engine,class-run,2 functions
+class:Persistent,.text,0x6a0bcc,0x6a0be8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimDebrisTable>,.text,0x6a0be8,0x6a0c8c,engine,class-run,2 functions
+class:Persistent,.text,0x6a0c8c,0x6a0ca8,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimInteriorGrouping>,.text,0x6a0ca8,0x6a0d44,engine,class-run,2 functions
+class:Persistent,.text,0x6a0d44,0x6a0d60,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimMovingInterior>,.text,0x6a0d60,0x6a0df8,engine,class-run,2 functions
+class:Persistent,.text,0x6a0df8,0x6a0e14,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimStarField>,.text,0x6a0e14,0x6a0ea8,engine,class-run,2 functions
+class:Persistent,.text,0x6a0ea8,0x6a0ec4,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimPlanet>,.text,0x6a0ec4,0x6a0f54,engine,class-run,2 functions
+class:Persistent,.text,0x6a0f54,0x6a0f70,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimSky>,.text,0x6a0f70,0x6a1008,engine,class-run,2 functions
+class:Persistent,.text,0x6a1008,0x6a1024,engine,class-run,1 functions
+class:Persistent::TaggedClass<SimExplosionTable>,.text,0x6a1024,0x6a11a0,engine,class-run,2 functions
+class:BayesNode,.text,0x6a11a0,0x6a19c8,engine,class-run,10 functions
+class:ChanceNode+BayesNet+BayesNetInstance,.text,0x6a19c8,0x6a2570,engine,class-merged,28 functions
+class:ResourceTypeBayesNet,.text,0x6a2570,0x6a2608,engine,class-run,2 functions
+class:Persistent,.text,0x6a2608,0x6a2624,engine,class-run,1 functions
+class:Persistent::TaggedClass<BayesNet>,.text,0x6a2624,0x6a262c,engine,class-run,1 functions
+class:Persistent,.text,0x6a262c,0x6a26d0,engine,class-run,2 functions
+class:Persistent::TaggedClass<ChanceNode>,.text,0x6a26d0,0x6a2744,engine,class-run,2 functions
+class:ChanceNode,.text,0x6a2744,0x6a2cac,engine,class-run,16 functions
+class:BayWatchWindow,.text,0x6a2cac,0x6a2d10,engine,class-run,1 functions
 darkstar/common/AI/Code/BayWatch.cpp,.text,0x6a2d10,0x6a436c,engine,anchored,44 anchor functions
-?gap(BayWatch.cpp .. BWEditNode.cpp),.text,0x6a436c,0x6a44b4,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6a436c,0x6a44b4,unknown,none,no class evidence after the last run; inside ?gap(BayWatch.cpp .. BWEditNode.cpp)
 darkstar/common/AI/Code/BWEditNode.cpp,.text,0x6a44b4,0x6a4580,engine,anchored,1 anchor functions
-?gap(BWEditNode.cpp .. BWNEdit.cpp),.text,0x6a4580,0x6a57d8,unknown,none,unlabelled functions between two anchored files
+?gap,.text,0x6a4580,0x6a57d8,unknown,none,no class evidence after the last run; inside ?gap(BWEditNode.cpp .. BWNEdit.cpp)
 darkstar/common/AI/Code/BWNEdit.cpp,.text,0x6a57d8,0x6a5e74,engine,anchored,8 anchor functions
-?gap(BWNEdit.cpp .. CW32MT.LIB),.text,0x6a5e74,0x6a6684,unknown,none,unlabelled functions before the RTL
+?gap,.text,0x6a5e74,0x6a6684,unknown,none,no class evidence after the last run; inside ?gap(BWNEdit.cpp .. CW32MT.LIB)
 CW32MT.LIB,.text,0x6a6684,0x6b301c,lib,high,166 modules found by byte match (scripts/scan_lib.py); the rest of the block is unmatched RTL
 IMPORT32.LIB,.text,0x6b301c,0x6b3764,lib,high,301 jmp [mem] import thunks
 ?tail,.text,0x6b3764,0x6b3800,unknown,none,after the last import thunk
