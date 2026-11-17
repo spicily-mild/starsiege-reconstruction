@@ -6,3 +6,17 @@ recon/dnet/DNet.cpp         668ab8 713790
 recon/sim/WinTools.cpp      5797b4 6ebc84
 recon/console/console.cpp   5d387c 6fb548
 recon/console/eval.cpp      5d6424 6fba50
+recon/common/BayWatch.cpp           6a2cac 71a0f0
+recon/window/GWTreeView.cpp         56afec 6ea9d8
+recon/simgui/chunkedBitmap.cpp      5cde38 
+recon/gfx/g_cds.cpp                 6363e8 703fbc
+recon/sim/inspectWindow.cpp         5920c8 6ef000
+recon/simobjects/movPlay.cpp        5a54b0 6f4c60
+recon/gfx/p_txcach.cpp              643cf0 70e3b8
+recon/sim/simGuiConsolePlugin.cpp   5815a8 6ec574
+recon/common/simMagnet.cpp          674594 
+recon/common/simMarker.cpp          6738f4 714e28
+recon/common/simMovingShape.cpp     67633c 715270
+recon/sim/simResource.cpp           58a004 
+recon/common/simSoundSource.cpp     67429c 
+recon/common/simTSShape.cpp         67e968 7155cc

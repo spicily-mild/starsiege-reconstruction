@@ -27,8 +27,9 @@ TRIBES = ROOT + '/tribes'
 WORK = ROOT + '/work/cal'
 
 # Tribes makefile (darkstar/makes/BORLAND.MAK) CPPFLAGS, minus -v/-V/-P handled separately below.
-# powf is missing from BC5.02's math.h; the shim only affects m_pow2 in Ml/Inc/m_base.h
-SHIM = '-Dpowf(a,b)=((float)pow(a,b))'
+# powf is missing from BC5.02's math.h (used by m_pow2 in Ml/Inc/m_base.h). A -D function-like macro had no effect (2026-11-17: 57 of 72
+# TUs failed on it); the shim is now tools/shim_inc/math.h, first on the include path (glob_inc)
+SHIM = ''
 BASE = '-5 -O2 -a4 -f- -ff -k- -x- -pr -Jg -V -P -tWE -DBORLAND -DSTRICT -DEXPORT= -DWIN32 ' + SHIM
 SETS = collections.OrderedDict([
     ('base',      BASE),
@@ -213,7 +214,7 @@ def compile_tu(setname, flags, tu):
     obj = '%s/%s.obj' % (out, os.path.basename(tu)[:-4])
     if os.path.exists(obj): os.remove(obj)
     src = os.path.relpath('%s/darkstar/%s' % (TRIBES, tu), out)
-    inc = ';'.join(os.path.relpath(p, out) for p in sorted(glob_inc()))
+    inc = ';'.join(os.path.relpath(p, out) for p in glob_inc())
     cmd = [BCC] + flags.split() + ['-I' + inc, '-c', '-n.', src]
     p = subprocess.run(cmd, cwd=out, capture_output=True, text=True, timeout=300)
     log = (p.stdout + p.stderr).replace('\r', '')
@@ -229,7 +230,7 @@ def glob_inc():
             dn[:] = []; continue
         if os.path.basename(dp).lower() == 'inc': out.append(dp)
     out.append(TRIBES + '/program/inc')
-    return out
+    return [ROOT + '/tools/shim_inc', ROOT + '/work/gen_inc'] + sorted(out)        # gen_inc: scripts/gen_strings_h.py
 
 def compare(cand_bytes, mask, ret):
     """-> (pct, exact, exact_calls).  exact_calls: equal except rel32 targets of E8/E9 calls/jumps that

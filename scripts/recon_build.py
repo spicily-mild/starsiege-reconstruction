@@ -10,7 +10,7 @@ src = os.path.abspath(sys.argv[1]); out = os.path.abspath(sys.argv[2] if len(sys
 os.makedirs(out, exist_ok=True)
 obj = '%s/%s.obj' % (out, os.path.basename(src).rsplit('.', 1)[0])
 if os.path.exists(obj): os.remove(obj)
-inc = ';'.join(os.path.relpath(p, out) for p in sorted(c.glob_inc()))
+inc = ';'.join(os.path.relpath(p, out) for p in c.glob_inc())
 p = subprocess.run([c.BCC] + c.BASE.split() + ['-I' + inc, '-c', '-n.', os.path.relpath(src, out)], cwd=out, capture_output=True, text=True, timeout=300)
 open(obj[:-4] + '.log', 'w').write((p.stdout + p.stderr).replace('\r', ''))
 print(obj if os.path.exists(obj) else 'FAILED (see %s.log)' % obj[:-4]); sys.exit(0 if os.path.exists(obj) else 1)
