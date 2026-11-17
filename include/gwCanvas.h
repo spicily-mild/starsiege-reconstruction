@@ -111,7 +111,7 @@ public:
 	virtual void onSize(UINT state, int cx, int cy);
 	virtual BOOL onEraseBkgnd(HDC hdc);
 	virtual BOOL onWindowPosChanging(LPWINDOWPOS lpwpos);
-   virtual void  onWindowPosChanged(const LPWINDOWPOS lpwpos);
+   // reconstruction (1999): no onWindowPosChanged override in retail 1.000 (see gwCanvas.cpp)
    virtual void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	virtual void onSysKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	virtual void onSysCommand(UINT cmd, int x, int y);
