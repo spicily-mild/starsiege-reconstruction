@@ -15,10 +15,31 @@ def _names(b):
     while k < len(b): n = b[k]; out.append(b[k + 1:k + 1 + n].decode('latin-1')); k += 1 + n
     return out
 
+def _idx(b, k):
+    return (b[k], k + 1) if b[k] < 128 else (((b[k] & 0x7f) << 8) | b[k + 1], k + 2)
+
+def _comdefs(b):
+    """Borland COMDEF (0xB0) entries -> [(name, data_type, length)]. Borland uses them for virtual segments (inline functions, templates,
+    vtables): entry n is segment index 0x4000 + n in LEDATA/FIXUPP records."""
+    out = []; k = 0
+    def ln():
+        nonlocal k
+        x = b[k]; k += 1
+        if x <= 0x80: return x
+        n = {0x81: 2, 0x84: 3, 0x88: 4}[x]; v = int.from_bytes(b[k:k + n], 'little'); k += n; return v
+    while k < len(b):
+        n = b[k]; nm = b[k + 1:k + 1 + n].decode('latin-1'); k += 1 + n
+        k += 1 if b[k] < 128 else 2                                     # type index
+        dt = b[k]; k += 1
+        L = ln() * ln() if dt == 0x61 else ln()
+        out.append((nm, dt, L))
+    return out
+
 def resolve(obj, placement, pe=None):
     pe = pe or delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
     d = open(obj, 'rb').read()
-    lnames = ['']; segs = ['']; exts = ['']; cur = None
+    lnames = ['']; segs = ['']; exts = ['']; cur = None; virt = ['']; led = b''    # Borland virtual segments (COMDEF 0xB0) are segment 0x4000 + n
+    segname = lambda i: virt[i - 0x4000] if i >= 0x4000 else segs[i]
     tthreads = {}; found = collections.defaultdict(set); bad = []
     def rd32(va):
         for s in pe.secs:
@@ -31,8 +52,10 @@ def resolve(obj, placement, pe=None):
         elif t == 0x8C:
             k = 0
             while k < len(b): n = b[k]; exts.append(b[k + 1:k + 1 + n].decode('latin-1')); k += 1 + n; k += 1 if b[k] < 128 else 2
+        elif t == 0xB0:
+            for nm, dt, L in _comdefs(b): virt.append(nm); exts.append(nm)      # ...and also take an external index
         elif t in (0xA0, 0xA1):
-            si = b[0]; off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, 1)[0]; cur = (segs[si], off)
+            si, k = _idx(b, 0); off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; cur = (segname(si), off); led = b[k + (4 if t == 0xA1 else 2):]
         elif t in (0x9C, 0x9D):
             for kind, v in omf.fixupp_items(b, t == 0x9D):
                 if kind == 'thread':
@@ -49,23 +72,27 @@ def resolve(obj, placement, pe=None):
                 site = placement[cur[0]] + cur[1] + dofs
                 val = rd32(site)
                 if val is None: continue
-                tgt = (site + 4 + val) & 0xffffffff if m == 0 else (val - (disp or 0)) & 0xffffffff
+                inpl = struct.unpack_from('<I', led, dofs)[0] if dofs + 4 <= len(led) and lt in (9, 13) else 0   # OMF adds the stored bytes (addend)
+                tgt = (site + 4 + val - inpl) & 0xffffffff if m == 0 else (val - (disp or 0) - inpl) & 0xffffffff
                 if tm == 2: found[exts[td]].add(tgt)
                 elif tm == 0:
-                    sn = segs[td]
-                    if sn in placement:
+                    sn = segname(td)
+                    if sn not in placement: found[sn].add(tgt)                 # a virtual segment (communal): where retail's kept copy is
+                    else:
                         if not (placement[sn] <= tgt < placement[sn] + 0x100000): bad.append((hex(site), sn, hex(tgt)))
     return found, bad
 
 def layout(obj):
-    """-> ({segname: length}, {public: (segname, offset)}) of an OMF object."""
-    d = open(obj, 'rb').read(); lnames = ['']; segs = ['']; lens = {}; pubs = {}
+    """-> ({segname: length}, {public: (segname, offset)}) of an OMF object; layout.communals = {name: length} of its virtual segments."""
+    d = open(obj, 'rb').read(); lnames = ['']; segs = ['']; lens = {}; pubs = {}; comm = {}
     for r in omf.records(d):
         t, b = r[0], r[1]
         if t == 0x96: lnames += _names(b)
         elif t in (0x98, 0x99):
             ln = struct.unpack_from('<H' if t == 0x98 else '<I', b, 1)[0]; k = 1 + (2 if t == 0x98 else 4)
             ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); segs.append(lnames[ni]); lens[lnames[ni]] = ln
+        elif t == 0xB0:
+            for nm, dt, L in _comdefs(b): comm[nm] = L
         elif t in (0x90, 0x91):
             k = 0; k += 1 if b[k] < 128 else 2; si = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); k += 1 if b[k] < 128 else 2
             if si == 0: k += 2
@@ -74,6 +101,7 @@ def layout(obj):
                 off = struct.unpack_from('<I' if t == 0x91 else '<H', b, k)[0]; k += 4 if t == 0x91 else 2
                 k += 1 if b[k] < 128 else 2
                 pubs[nm] = (segs[si], off)
+    layout.communals = comm
     return lens, pubs
 
 if __name__ == '__main__':

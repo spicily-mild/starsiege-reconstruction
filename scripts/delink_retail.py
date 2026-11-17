@@ -154,11 +154,26 @@ if '--swap' in sys.argv:
         assert sn in pl or ln == 0 or sn.startswith('$$'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
     assert not any(lens.get(x) for x in ('_BSS', '_INIT_', '_EXIT_')), 'swapped objects with BSS or startup entries are not supported yet'
     spubs = {n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl}
-    found, bad = obj_externs.resolve(sobj, pl, pe)
-    assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad)
-    tlo = pl['_TEXT']; thi = tlo + lens['_TEXT']
+    # communals (Borland virtual segments: inline functions, template members, vtables) that this object is the first to define are placed by
+    # the linker right after its _TEXT (code) or _DATA (vtables), dword-aligned; follow the chain found in retail, place them, resolve again
+    comm = obj_externs.layout.communals; kept = []
+    ends = {'_TEXT': pl['_TEXT'] + lens['_TEXT']}
+    if pl.get('_DATA') and lens.get('_DATA'): ends['_DATA'] = pl['_DATA'] + lens['_DATA']
+    while True:
+        found, bad = obj_externs.resolve(sobj, pl, pe)
+        at = {min(v): n for n, v in found.items() if n in comm and n not in pl}
+        grew = False
+        for sg in ends:                                                 # nearest found communal within 64 bytes after the end (a gap can hold a
+            nx = (ends[sg] + 3) & ~3                                    # communal that only an unplaced one references; the next round finds it)
+            cand = [a for a in at if nx <= a < nx + 64]
+            if cand: a = min(cand); n = at[a]; kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True
+        if not grew: break
+    assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad, [n for n, v in found.items() if len(v) > 1])
+    tlo = pl['_TEXT']; thi = ends['_TEXT']
+    spubs.update({n: pl[n] for n in kept})                              # communal names: references into the object use them
+    if kept: print('communals this object defines first (placed after its code/data): %s' % kept)
     if '_DATA' in pl and lens.get('_DATA'):
-        dlo = pl['_DATA']; dhi = dlo + lens['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)
+        dlo = pl['_DATA']; dhi = ends['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)
         import startup_refs
         for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= thi):
             dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
@@ -172,6 +187,7 @@ if '--swap' in sys.argv:
         cd, cb = min(dr) & ~3, min(br) & ~3
     game = lambda a: TEXT0 <= a < TEXT1 or DATA0 <= a < DATA1 or BSS0 <= a < BSS1
     own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi)
+    found = {n: v for n, v in found.items() if n not in pl}
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
     publics.update(newpub)
     swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs)
