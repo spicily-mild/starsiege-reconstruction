@@ -12,6 +12,10 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 - **Compile coverage:** 63 of the 72 most-populated Tribes TUs compile against the 1999 headers (Tribes `streamio` and `simGuiCtrl`
   originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
 
+- **Back-port tooling (new):** `scripts/port_file.py NAME [--init]` (build + report + find_whole + swaps line), `scripts/funcdiff.py OBJ SYM`
+  (aligned diff vs retail), `tools/check_state --m4` (recon-only relink, ~70 s; `--full` stays the gate), skill `.claude/skills/backport`, and a
+  PreToolUse hook blocking `recon/include` / `delink_retail.py` edits while check_state runs. See `HANDOFF_MATCHING.md` §6/§7.
+
 **Next (in order):**
 1. Coverage tables are current as of 183ac94; re-run `compile_coverage.py 72 -j 6` and `tu_report.py` only if recon changed since. Keep back-porting closest first: `ts_material` (resolveRender pairs,
    prepareRender statics), `ircClient`, `simTreeView`, `gwCanvas` (out-of-line `surfaceChanged`, 0x569954), `simBase`, `gOGLDev`, ...

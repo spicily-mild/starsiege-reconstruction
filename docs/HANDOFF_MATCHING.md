@@ -62,11 +62,12 @@ python3 -I scripts/calibrate_asm.py           # 26 asm segments identical to ret
 ```
 
 ## 6. Next (2026-11-17)
+**Shortcut (2026-11-17):** `scripts/port_file.py NAME [--init]` does copy + build + report + find_whole in one call and prints the swaps.txt line; `scripts/funcdiff.py OBJ SYM` diffs one function against retail; `tools/check_state --m4` (~70 s) while iterating; skill `.claude/skills/backport`.
 **How a file is done:** copy the Tribes file to `recon/<library>/code/<file>.cpp` -> `.venv/bin/python scripts/recon_build.py <it>` (object in `work/m4/`) ->
 `.venv/bin/python scripts/tu_report.py work/m4 --file <name>` (first difference per function) -> edit until every function is EXACT -> `find_whole.py work/m4`
 (code AND data must occur whole; data differences are often `__FILE__`, unused globals or strings) -> add `recon/... <_TEXT> [<_DATA>]` to `tools/swaps.txt`
 -> `tools/check_state --full`. A shared-header change goes to `recon/include/` (searched before the Tribes headers) and is re-verified by the integration relink.
-**Queue (after this session):** re-run `compile_coverage.py` + `tu_report.py`; next by size: `ts_material` (1999 `resolveRender` pairs +
+**Queue (after this session):** `tables/compile_coverage.csv` and `tables/tu_report.csv` are current as of 183ac94 (re-run only if recon changed since); next by size: `ts_material` (1999 `resolveRender` pairs +
 `prepareRender` statics), `ircClient`, `simTreeView`, `gwCanvas` (needs the out-of-line `surfaceChanged` body, 0x569954), `simBase`, `gOGLDev`.
 **Big levers:** `TS::Camera` 1999 layout (444 B; see PROGRESS_LOG: one TOC stack at +0x10c, lazy TOW at +0xa4, flag +0x132) blocks
 `itrinstance`, `ts_PointArray`, `ts_camera` and most TS files. Tools: `tu_report.py --disp/--disp-all` (offset table), `sizeof_probe.py
@@ -84,6 +85,14 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
 - `.reloc` order: rule unknown; either find it (bounded experiment) or rewrite `.reloc` after the link (documented post-link step, like the mask).
 - Naming: 846 verified 1.004 names have no crossbuild pair; 3 communals (`@$xt$p8typeinfo`, `@$xt$10Bad_typeid`, `@$xt$8Bad_cast`) have no game copy found; 6 library segments still ambiguous.
 - Starsiege-only code (about 43% of `.text`) has no source: plan §9a tier V3 (readable, behaviour-checked C++ for the understood systems).
+
+- **Tooling for the back-port loop (2026-11-17, to cut tool calls and tokens per file; 1-5 done, tested on WinTools and simTreeView):**
+  1. `scripts/port_file.py NAME`: one command for the inner loop (build, `tu_report --file`, `find_whole` on that object), one compact table.
+  2. `scripts/funcdiff.py OBJ SYM [ADDR]`: compiled vs retail disassembly of one function, aligned, only the differing hunks.
+  3. Project skill `.claude/skills/backport/` holding the §6 recipe and the §8 traps, loaded on demand instead of re-reading this file.
+  4. A hook that blocks edits to `recon/include/` and `scripts/delink_retail.py` while `check_state` runs (lock file).
+  5. `tools/check_state --m4`: only the recon compile + integration relink, for iterating; `--full` stays the gate before a commit.
+  6. `/fewer-permission-prompts` to allowlist the common read-only commands.
 
 ## 8. Traps already hit (each cost time)
 1. ILINK32 on the command line drops the object after `c0w32.obj+`: always a response file. The relinked exe's export name must equal the output file name.

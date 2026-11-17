@@ -1,6 +1,6 @@
 """Find compiled objects whose _TEXT and _DATA appear whole in retail (fixup bytes as wildcards): candidates for --swap.
 
-usage: .venv/bin/python scripts/find_whole.py OBJDIR    -> one line per object: name, segment sizes, retail hits (unique hit = placement)
+usage: .venv/bin/python scripts/find_whole.py OBJDIR [NAME]    -> one line per object (NAME: only that one): name, segment sizes, retail hits (unique hit = placement)
 Communals (inline functions, vtables) are not checked here; the swap relink checks them."""
 import sys, os, re, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,7 +9,7 @@ import calibrate as c
 d, secs = c.load_exe(); reg = {b: (sz, rp) for b, sz, rp in secs}
 text = d[reg[0x401000][1]:reg[0x401000][1] + reg[0x401000][0]]
 dat = d[reg[0x6b4000][1]:reg[0x6b4000][1] + reg[0x6b4000][0]]
-for obj in sorted(glob.glob(sys.argv[1] + '/*.obj')):
+for obj in sorted(glob.glob(sys.argv[1] + '/' + (sys.argv[2] if len(sys.argv) > 2 else '*') + '.obj')):
     pubs, segs, fix, names = c.parse_omf(obj)
     res = {}
     for si, sn in names.items():

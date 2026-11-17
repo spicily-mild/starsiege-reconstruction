@@ -13,10 +13,27 @@
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(sha256sum *)",
-      "Bash(xxd *)"
+      "Bash(xxd *)",
+      "Bash(.venv/bin/python scripts/tu_report.py *)",
+      "Bash(.venv/bin/python scripts/find_whole.py *)",
+      "Bash(.venv/bin/python scripts/objdis.py *)",
+      "Bash(.venv/bin/python scripts/obj_externs.py *)"
     ],
     "deny": [
       "Bash(git push*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_check_state.sh"
+          }
+        ]
+      }
     ]
   }
 }

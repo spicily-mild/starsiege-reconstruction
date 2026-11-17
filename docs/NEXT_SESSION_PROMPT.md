@@ -21,8 +21,9 @@ Task: keep back-porting Tribes files to the 1999 version, closest first.
    if it did, re-run `.venv/bin/python scripts/compile_coverage.py 72 -j 6`, then `.venv/bin/python scripts/tu_report.py`.
    Take the ranked queue from tables/tu_report.csv (skip files already in tools/swaps.txt). Suggested: ts_material, ircClient,
    simTreeView, gwCanvas, simBase.
-2. For each file, follow the recipe in HANDOFF_MATCHING.md §6 (copy to recon/<library>/code/, recon_build.py,
-   `tu_report.py work/m4 --file NAME [--disp]`, edit until EXACT, find_whole.py, swaps.txt, check_state --full).
+2. For each file, use the backport skill (.claude/skills/backport): `scripts/port_file.py NAME --init` (copy, build, report,
+   find_whole, swaps.txt line), `scripts/funcdiff.py work/m4/NAME.obj SYM` per differing function, edit until the table is empty,
+   add the swaps.txt line, `tools/check_state --m4` while iterating, `--full` before each commit.
 3. Shared layouts go in recon/include/ (searched first). Tools: `scripts/sizeof_probe.py HDR --members CLASS`
    (offsets as compiled), `tu_report.py --disp-all` (offsets compiled vs retail), `scripts/objdis.py OBJ SYM`.
    The biggest open lever is the 1999 TS::Camera (444 B; notes in PROGRESS_LOG.md): it blocks itrinstance,
