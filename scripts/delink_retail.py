@@ -151,14 +151,18 @@ if '--swap' in sys.argv:
     import obj_externs
     lens, opubs = obj_externs.layout(sobj)
     for sn, ln in lens.items():
-        assert sn in pl or ln == 0 or sn.startswith('$$') or sn in ('_BSS', '_INIT_', '_EXIT_'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
+        assert sn in pl or ln == 0 or sn.startswith('$$') or sn in ('_DATA', '_BSS', '_INIT_', '_EXIT_'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
     # _INIT_/_EXIT_ need nothing special: the delinked parts drop the records whose function is in the swapped range, the object brings its own
     spubs = {n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl}
     # communals (Borland virtual segments: inline functions, template members, vtables) that this object is the first to define are placed by
     # the linker right after its _TEXT (code) or _DATA (vtables), dword-aligned; follow the chain found in retail, place them, resolve again
     comm = obj_externs.layout.communals; kept = []
     ends = {'_TEXT': pl['_TEXT'] + lens['_TEXT']}
-    if pl.get('_DATA') and lens.get('_DATA'): ends['_DATA'] = pl['_DATA'] + lens['_DATA']
+    if lens.get('_DATA') and not pl.get('_DATA'):                       # _DATA base not given: where the object's own _DATA fixups point
+        f0, _ = obj_externs.resolve(sobj, pl, pe)
+        assert len(f0.get('_DATA', ())) == 1, ('cannot place _DATA from the fixups; give _DATA=', f0.get('_DATA'))
+        pl['_DATA'] = min(f0['_DATA']); print('_DATA placed from its fixups at %#x' % pl['_DATA'])
+    if pl.get('_DATA'): ends['_DATA'] = pl['_DATA'] + lens.get('_DATA', 0)   # a zero-length _DATA may be given: the vtables it keeps follow it
     while True:
         found, bad = obj_externs.resolve(sobj, pl, pe)
         at = {min(v): n for n, v in found.items() if n in comm and n not in pl}
@@ -191,7 +195,7 @@ if '--swap' in sys.argv:
     tlo = pl['_TEXT']; thi = ends['_TEXT']
     spubs.update({n: pl[n] for n in kept})                              # communal names: references into the object use them
     if kept: print('communals this object defines first (placed after its code/data): %s' % kept)
-    if '_DATA' in pl and lens.get('_DATA'):
+    if pl.get('_DATA'):
         dlo = pl['_DATA']; dhi = ends['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)
         import startup_refs
         for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= thi):

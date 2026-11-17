@@ -1,5 +1,5 @@
 # Files of recon/ that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
-# _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap).
+# _DATA may be omitted when the object's own references locate it. A file with no _DATA of its own may be given the address of a vtable it keeps as _DATA. _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap).
 recon/gfx/g_pal.cpp         6498a0 70e7e8
 recon/dnet/loopnet.cpp      66ab60 713a98
 recon/dnet/DNet.cpp         668ab8 713790
@@ -20,3 +20,7 @@ recon/common/simMovingShape.cpp     67633c 715270
 recon/sim/simResource.cpp           58a004 
 recon/common/simSoundSource.cpp     67429c 
 recon/common/simTSShape.cpp         67e968 7155cc
+recon/simgui/simGuiBase.cpp         5b91cc 6f62a8
+recon/gfx/g_bitmap.cpp              647248
+recon/common/simShapeGroupRep.cpp   675afc
+recon/sim/netEventManager.cpp       66f2dc
