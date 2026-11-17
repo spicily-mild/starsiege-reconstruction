@@ -1,6 +1,6 @@
 # Delink / shim rebuild (plan §3): design and measured facts — 2026-11-16
 
-**Status: stage 1 passed (below); stages 2-5 open.**
+**Status: stage 1 passed (below); stage 2 test program ready (below), delinker not written; stages 3-5 open.**
 
 Goal of M2: turn the retail exe back into relinkable objects and relink them with ILINK32 into the same bytes (except the
 timestamp, `TOOLCHAIN.md`), so a compiled TU can later replace its delinked original. **No delinker exists yet.** This
@@ -62,6 +62,28 @@ Facts the delinker must respect:
   data core (0x6b4818 in `split_map_data.csv`). A delinked TU needs its entries put back in its own `_INIT_`/`_EXIT_` segment:
   find them by the function address each entry points to.
 - Unresolved `__setargv__` / `__turboFloat` messages are linker defaults; they disappear when `C0W32.OBJ` and `CW32MT.LIB` are given.
+
+## Stage 2 setup (2026-11-16): a two-file test program with known ground truth
+`sh scripts/delink_test/build.sh` builds `tmain.cpp` (WinMain, a global, a string, an RTL call, a Win32 import) and `tbody.cpp` (virtual
+functions and vtable, a static constructor, a global, a string, a BSS buffer, `wsprintf`/`lstrlen` imports) with the project flags and links them
+with ILINK32 into `work/delink2/t.exe` + `t.map`. We know both objects, so every delinker mistake is checkable (delink `tbody` out of
+`t.exe`, relink with `tmain.obj`, `c0w32.obj` and the libs, compare with `t.exe`: identical except the timestamp).
+**Linking correction:** ILINK32 must be driven by a **response file**, as `BORLAND.MAK` does. On the command line the object right after
+`c0w32.obj+` is silently dropped ("Unresolved external WinMain"). (The header comparison in `TOOLCHAIN.md` was re-done with a proper
+two-object link: same result, ILINK32 = retail section names/flags, TLINK32 = `CODE`/`DATA`/`.debug`.) The map file lists publics only
+(`Publics by Name/Value`, segment:offset) and no per-module contributions, so module ranges come from the layout rules below.
+**Layout rules measured on `t.exe`:**
+- Objects are placed in link order, each segment contribution dword-aligned (attribute `0xA9`): `c0w32` code 0x401000-0x401108, then `tmain` code (85 B) at
+  0x401108, `tbody` code (212 B) at 0x401160 (0x40115D rounded up); `_DATA`: `tmain` 11 B at 0x40c128, `tbody` 24 B at 0x40c134.
+- Absolute pointers = `.reloc` entries (1,241 in this exe: 3 in `tmain`'s code, 11 in `tbody`'s). Relative calls are not in `.reloc`.
+- The startup table at the start of `.data` holds 6-byte records `00 <priority> <function address>`; `tbody`'s static constructor is the
+  first (`00 20 24 12 40 00`: priority 0x20, address 0x401224 inside `tbody`'s code).
+- `_BSS` has no bytes in the file; a TU's BSS range follows from link order and the SEGDEF lengths (for retail, from references).
+**Delinker algorithm for one TU (to implement):** segment contributions (SEGDEF name/class/attribute from the split maps and link order) ->
+LEDATA from the exe bytes; every `.reloc` entry inside a segment becomes a segment-relative fixup (target inside the same TU: own segment,
+addend in the bytes) or an external reference (target in another object: its symbol name, addend in the bytes); relative calls/jumps whose
+target is outside the TU (found by disassembly, capstone is in `.venv`) become self-relative external fixups with a zero addend; PUBDEFs for
+the TU's symbols that others reference; startup-table entries pointing into the TU move into its own `_INIT_`/`_EXIT_` segment.
 
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by

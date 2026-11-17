@@ -1,4 +1,5 @@
 #!/bin/sh
 # Borland ILINK32 (the linker named in darkstar/makes/BORLAND.MAK; it reproduces the retail PE layout) under Wine.
-# usage: tools/ilink32 -LC:\\BC5\\LIB -c -w-dup -V4.0 -s -m -v -Tpe -aa 'c0w32.obj+' a.obj, out.exe, out.map, import32.lib cw32mt.lib
+# usage: tools/ilink32 @t.rsp   (use a RESPONSE FILE, one item per line, as BORLAND.MAK does: on the command line the object right after
+#        'c0w32.obj+' is silently dropped; see scripts/delink_test/build.sh for a working example)
 exec "$(dirname "$0")/bcwine" ILINK32.EXE "$@"
