@@ -48,3 +48,4 @@ recon/terrain/code/grdFile.cpp          5e0754 6fd800
 recon/ts3/code/ts_material.cpp   60aef4 700558
 recon/sim/code/simTreeView.cpp   575570 6eb188
 recon/window/code/gwCanvas.cpp   5689d4 6ea4b4
+recon/common/code/ircClient.cpp  662854 712cb4

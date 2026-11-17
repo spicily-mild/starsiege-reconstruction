@@ -29,6 +29,7 @@ if not src and '--init' in sys.argv:
     t = find('tribes/darkstar')
     if len(t) != 1: sys.exit('tribes copy of %s: %s' % (name, t or 'not found'))
     lib = os.path.relpath(t[0], ROOT + '/tribes/darkstar').split(os.sep)[0].lower()
+    lib = {'dgfx': 'gfx'}.get(lib, lib)                               # recon/ names Dgfx as gfx (g_pal, g_bitmap, ...)
     dst = '%s/recon/%s/code/%s' % (ROOT, lib, os.path.basename(t[0]))
     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(t[0], dst); src = [dst]
     print('copied', os.path.relpath(t[0], ROOT), '->', os.path.relpath(dst, ROOT))

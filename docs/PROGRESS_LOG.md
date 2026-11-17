@@ -153,3 +153,16 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   override (removed from `recon/include/gwCanvas.h`; Tribes' is a pass-through); `onSysCommand` `SC_MAXIMIZE` breaks to `Parent::onSysCommand`
   where Tribes returns; `create(...)` does not set `ignoreSizeMessages` (the member exists: layout 0x150 = RTTI).
 
+- **ircClient swapped in (50 files; 22.9 KB).** One 1999 difference: `onSimFrameEndNotifyEvent`, state `IDIRC_CONNECTING_DONE` (retail 0x6653fd),
+  has no auto-join (no `Console->getVariable("IRC::room")` / `send("/join %s")`), so its two strings are absent from `_DATA` too; Tribes added it later.
+- **simBase (exact, 107/107).** 1999 differences, all from retail 1.000:
+  - Deferred deletion: `SimManager::deleteObject` (0x580ad0) queues the object with `deleteList.pushBack(obj)` (the line Tribes keeps
+    commented out) instead of `unregisterObject` + `delete`; `SimSet::onAdd` (0x57fe04) has no local deletion list and deletes failed
+    objects inside the loop (safe because the delete is queued).
+  - `SimEventQueue::setCurrentTime` (0x57edb8; callers: the SimManager ctor and Starsiege's `ESBasePlugin::consoleCallback`) moves every
+    queued event to the new time base (`time - currentTime + ctime`) under the queue lock. No `SimEventQueue::subtractTime` and no
+    `SimManager::resetTime` (findObject 0x580b94 is followed by advanceToTime 0x580ba4). Tribes split the rebase into subtractTime/resetTime.
+  - The SimManager ctor starts at `SimGame::get()->getTime()` (frameStart, double at +0x1c0), not 0.
+  - `unregisterObject` (0x5809e3) calls `onDeleteNotify` before `clearNotifyList.remove`; Tribes the other way round.
+  - `addObject` and `SimSet::onAdd` name classes with `typeid(...).name()` (as in simTreeView).
+
