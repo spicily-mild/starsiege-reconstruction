@@ -123,3 +123,18 @@ parse_src_classes, match_strings, verify_matches, propose_sub_names, name_virtua
 `scripts/scan_lib.py` (results `tables/rtl_scan_retail.csv`): retail links BC5.02's **`C0W32.OBJ`** (startup) and
 **`CW32MT.LIB`** (static MT RTL; 186 of 925 modules found byte-exact, relocations masked; the non-MT `CW32.LIB` finds 134)
 plus **`IMPORT32.LIB`** thunks. This supports BC5.02 as the toolchain for the RTL too. Details: `docs/SPLIT_MAP.md`.
+
+## Linker: ILINK32, not TLINK32 (2026-11-16)
+`darkstar/makes/BORLAND.MAK` links with `ilink32.exe -c -w-dup -V4.0 -s -m -v -Tpe -aa c0w32.obj+ <objs>, ... import32.lib cw32mt.lib`.
+Linking a test program both ways and comparing the PE with retail 1.000 (`TOOLCHAIN` experiment, test files only):
+| field | retail 1.000 | ILINK32 | TLINK32 |
+|---|---|---|---|
+| section names | `.text .data .tls .rdata .idata .edata .rsrc .reloc` | `.text .data .tls .rdata .idata .edata .reloc` | `CODE DATA .tls .rdata .idata .edata .reloc` (+ `.debug` with `-v`) |
+| `.idata` characteristics | 0x40000040 | 0x40000040 | 0xc0000040 |
+| TLS directory size (data dir 9) | 0x18 | 0x18 | 0x10 |
+| linker version / subsystem version | 2.25 / 4.0 (from `-V4.0`) | 2.25 / 4.0 | 2.25 / 4.0 |
+Also equal everywhere: image base 0x400000, section alignment 0x1000, file alignment 0x200, header size 0x400, stack
+0x100000/0x2000, heap 0x100000/0x1000, characteristics 0x818e. So the retail exe was linked by **ILINK32** (`tools/ilink32`).
+**Timestamp:** the PE timestamp is a time-dependent garbage value (retail 0x75892657 = 2032; two ILINK32 runs of the same
+input differ in exactly 2 bytes, the timestamp). Every other byte of the output is deterministic, so a relink can only be
+"identical except the timestamp"; patch the field to 0x75892657 as a last step.

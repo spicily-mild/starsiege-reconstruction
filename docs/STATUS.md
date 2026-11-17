@@ -28,7 +28,12 @@
 - **Harness M3 first version (2026-11-16):** `tools/ssdiff diff|status`, `tables/match_status.csv` (13,376 functions), `docs/HARNESS.md`.
   Headline now: 188 of 2,774,280 reconstructable bytes matching (0.007%, baseline Tribes `stringTable.cpp`); no recon code yet.
   Master table dtor names synced (`fix_dtor_names.py --sync-master`).
-- **Next step:** M2 round trip: single-object delink of the retail exe through TLINK32 (retires the biggest risk); then compile
-  coverage (generated `*.strings.h`, DirectX 8 headers), the rest of M3 (auto-fixer, queue, integration build), finish data split.
-  Also pending: pair the 846 unpaired verified names.
+- **Linker identified (2026-11-16):** it is **ILINK32** (`tools/ilink32`), not TLINK32; the retail section names, `.idata` flags
+  and TLS directory size match only ILINK32 (`TOOLCHAIN.md`). Timestamp is the only non-deterministic byte. `docs/DELINK.md` has
+  the measured facts (310 imports/11 DLLs, 8 exports, 73,822 relocs) and the staged plan; no delinker yet.
+- **Delink stage 1 passed (2026-11-16):** `scripts/omf.py` (OMF reader/writer, re-encodes bcc32's records byte for byte) and
+  `scripts/omf_smoketest.py` (hand-written objects, incl. a 128 KB segment in the 32-bit forms, link with ILINK32 and check the PE:
+  13 checks pass). Startup `_INIT_`/`_EXIT_` tables sit at the start of `.data` (`DELINK.md`).
+- **Next step:** DELINK.md stage 2 (delink a toolchain-built exe, relink identical except timestamp), then stage 3 on retail;
+  then compile coverage (generated `*.strings.h`, DirectX 8), rest of M3, finish the data split. Pending: pair 846 unpaired names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

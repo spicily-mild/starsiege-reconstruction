@@ -25,7 +25,7 @@ The matching source will contain large amounts of Tribes/Darkstar code. That cod
 ## 1. Identify the exact toolchain (blocking everything else)
 
 Evidence from the retail exe (checked 2026-11-16):
-- PE linker version **2.25**: Borland TLINK32, which wrote this value in the BC++ 4.x/5.x era;
+- PE linker version **2.25**: Borland's linker of the BC++ 4.x/5.x era. **Correction (2026-11-16): it is ILINK32, not TLINK32** (see `TOOLCHAIN.md`: only ILINK32 reproduces the retail section names and directories);
 - RTL string `Borland C++ - Copyright 1996 Borland Intl.` and the `**BCCxh1` exception-handling markers: the 1996-era Borland RTL;
 - no VCL; Borland register (`__fastcall`) convention on almost every function, so it was probably built with `-pr` (register calling by default) or with explicit `__fastcall`;
 - the timestamp is garbage (2032), as is usual for TLINK32. Don't use it for dating.
@@ -56,7 +56,7 @@ Exit test: the split map covers 100% of `.text` with no overlaps, and every rang
 
 Because the exe has full relocations, every byte range can be turned back into a relocatable object:
 1. Write `delink.py`: for each split-map TU, emit an object file (COFF; or OMF if TLINK32 needs it) holding the original bytes, with each relocation turned into a symbol reference (named from the master table, or `sub_ADDR` / `data_ADDR`).
-2. Link all delinked objects plus the original libraries and the original `.res`, in `link_order.txt` order, with the identified TLINK32.
+2. Link all delinked objects plus the original libraries and the original `.res`, in `link_order.txt` order, with the identified linker (**ILINK32**, flags `-c -w-dup -V4.0 -s -m -v -Tpe -aa`, see `DELINK.md`).
 3. **Exit test:** the relinked exe is **byte-identical** to retail 1.000, or differs only in fields explained in `TOOLCHAIN.md`, and it runs.
 
 From then on, each TU can be swapped from "delinked original" to "compiled reconstruction" one at a time. The game keeps working at every step, so behaviour can be tested in play as well as by diffing.

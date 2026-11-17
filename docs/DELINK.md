@@ -1,0 +1,70 @@
+# Delink / shim rebuild (plan §3): design and measured facts — 2026-11-16
+
+**Status: stage 1 passed (below); stages 2-5 open.**
+
+Goal of M2: turn the retail exe back into relinkable objects and relink them with ILINK32 into the same bytes (except the
+timestamp, `TOOLCHAIN.md`), so a compiled TU can later replace its delinked original. **No delinker exists yet.** This
+file records what was measured and the staged way to retire the risk.
+
+## What the retail exe contains that the *linker* produces (a delinked object must not contain it)
+- **Imports:** 11 DLLs, 310 imports (KERNEL32 96, USER32 124, GDI32 27, WSOCK32 25, WINMM 12, COMCTL32 11, ADVAPI32 8,
+  OLE32 3, COMDLG32 2, SHELL32 1, DSOUND 1). Their code thunks (`jmp [IAT]`) are `IMPORT32.LIB` modules at 0x6b301c-0x6b3764 (305
+  found; 301 map to an import name through the IAT, 4 do not; 5 imports have no thunk). The IAT and the import directory
+  come from the library's IMPDEF records: reference the thunk symbols, do not embed them.
+- **Exports (8):** `__GetExceptDLLinfo`, `__DebuggerHookData`, `___CPPdebugHook`, `@__lockDebuggerData$qv`,
+  `@__unlockDebuggerData$qv` (RTL) and `_m_Point3F_len`, `_m_Point3F_lenf`, `_m_Point3F_normalizef` (0x64d6b0-0x64d6ff: game
+  code, an object with `EXPDEF` records; the hand-written maths module the plan suspected). The export directory is built by
+  the linker from those records.
+- **TLS directory** (data dir 9, 0x18 bytes in `.rdata`) and the `.tls` section: from the startup object and RTL.
+- **`.reloc`** (73,822 entries) is *output* of the linker: each absolute pointer in the image gets one. It is also the best
+  input for the delinker: it says where every absolute address sits, so every such location can become a fixup.
+- **`.rsrc`** (0x4400 bytes): from the resource file; keep the original `.res` (extract it from the exe).
+- **Not in `.reloc`:** rel32 calls/jumps. A delinker must find those itself (disassembly; `calls.csv` has 48,975 call edges
+  from `analyze_binary.py`) wherever the target lies in another object.
+
+## Layout assumptions to verify
+- Per object, `_DATA` = variables then string pool (checked, `SPLIT_MAP.md`); objects in link order.
+- Startup `C0W32.OBJ` first, RTL `CW32MT.LIB` modules and `IMPORT32.LIB` thunks last (checked by byte match).
+- Borland OMF: `-pr` register convention does not matter at link level; segments `_TEXT` (class CODE), `_DATA` (DATA),
+  `_BSS` (BSS), `_INIT_`/`_EXIT_` (startup/exit tables); `GRPDEF DGROUP`.
+
+## Staged plan (each step has a pass/fail)
+1. **OMF writer faithful?** (PASSED 2026-11-16, see below) Parse a bcc32 object (`calibrate.parse_omf_bytes`), write it back with a new OMF writer
+   (THEADR, COMENT, SEGDEF, GRPDEF, PUBDEF, EXTDEF, LEDATA, FIXUPP, MODEND), link both with ILINK32: outputs must be
+   identical. (pass = writer correct for what ILINK32 needs)
+2. **Delink a toolchain-built exe whose objects we have.** Link a small program ourselves, delink the result (bytes +
+   `.reloc` + the thunk list) into one object, relink with only `IMPORT32.LIB` added: identical except the timestamp. Ground
+   truth is known, so every mismatch is a delinker bug. (pass = round trip on a known exe)
+3. **Same on retail with one object:** everything except import thunks, `.rsrc`, TLS: identical except the timestamp.
+4. **Per-TU objects** from `split_map.csv` / `split_map_data.csv` (rel32 targets across objects become external symbols,
+   `sub_ADDR`/`data_ADDR` names or master-table names); library ranges from the original `.lib`; link order from
+   `link_order.txt`. Boundary errors in the split map show up here as mismatches, which is the best check of the map.
+5. Swap one TU for a compiled reconstruction (M4).
+
+## Stage 1 result (2026-11-16): the OMF writer works with ILINK32
+`scripts/omf.py` reads and writes OMF; `python3 -I scripts/omf.py <obj>...` re-encodes every record of bcc32's objects from its
+parsed fields. Over the 13 objects compiled for calibration plus a test object it reproduces **all** `THEADR`, `COMENT`, `MODEND`,
+`EXTDEF`, `LNAMES`, `SEGDEF`, `GRPDEF`, `PUBDEF`, `LEDATA` and `FIXUPP` records byte for byte (about 2,400 records); `LIDATA` (6)
+and `COMDEF` (630, common variables) are not handled and not needed for a delink. What bcc32 emits, and so what the delinker
+should emit: 16-bit-offset record types (`0x98 0x90 0xA0`) with 32-bit fixups (`0x9D`), segments `_TEXT`/CODE, `_DATA`/DATA, `_BSS`/BSS,
+`DGROUP`, attribute `0xA9` (dword aligned, public, use32); every fixup is explicit: segment-relative (M=1) or self-relative (M=0),
+location type 9 (32-bit offset), frame method 5 (frame = target), target by segment index (T0) or external index (T2), **no
+displacement in the fixup**: the addend lives in the data bytes.
+`python3 -I scripts/omf_smoketest.py` writes two objects from scratch, links them with ILINK32 and checks the PE (13 checks, all pass):
+- ILINK32 accepts both the 16-bit and the 32-bit record forms (`0x99 0x91 0xA1 0x9D`); a **128 KB code segment** written with the 32-bit
+  forms links (the retail code segment is 2.8 MB), with data at an offset of 0x10000 correct;
+- the entry point comes from the `MODEND` start address; an absolute pointer to `_DATA` gets the right address in the code and exactly
+  one HIGHLOW `.reloc` entry (so `.reloc` is derived output, as assumed); section names and header fields are the retail ones.
+Facts the delinker must respect:
+- With no `_INIT_`/`_EXIT_` segments the first 8 bytes of `.data` are a copy of the first 8 relocated bytes of `.text` (linker
+  behaviour, not our data). Retail's `.data` instead starts with the **startup tables**: 6-byte records (call type, priority,
+  function address) from every object's `_INIT_`/`_EXIT_` segments, concatenated in link order. They end before the first file's
+  data core (0x6b4818 in `split_map_data.csv`). A delinked TU needs its entries put back in its own `_INIT_`/`_EXIT_` segment:
+  find them by the function address each entry points to.
+- Unresolved `__setargv__` / `__turboFloat` messages are linker defaults; they disappear when `C0W32.OBJ` and `CW32MT.LIB` are given.
+
+## Open questions
+- Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by
+  unresolved externals)? If not, the libs must be given as explicit object lists.
+- `ILINK32` is the *incremental* linker (`.ilc/.ild/.ilf/.ils` files; use a clean directory each time).
+- Where exactly do `_INIT_`/`_EXIT_` entries and the TLS template come from in the image (they sit inside `.text`/`.data`).
