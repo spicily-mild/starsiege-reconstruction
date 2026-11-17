@@ -177,7 +177,7 @@ class Material
    // resolveRender (0x60b0ec) stores a pair per material type: +4 = a routine that sets up the surface (fill mode, perspective,
    // alpha, like the start of Tribes' matrenderST), +8 = a routine that draws from the vertex/face data. The default ctor (0x60aef4)
    // clears +4 only, as Tribes' ctor clears fnRender, so +4 is taken to be the member Tribes kept. Tribes merged the two routines.
-   // The +8 name is a guess (confidence 0.3); which pointer render() calls is not checked yet.
+   // The +8 name is a guess (confidence 0.3); CelAnimMesh::render calls +4 for a new material, +8 for a repeat (renderNext).
    MatRenderer fnRender;
    MatRenderer fnRenderFace;
 
@@ -215,6 +215,9 @@ class Material
    const GFXBitmap *  getTextureMap() const;
 
    void render(const char * pFace) const { fnRender(this,pFace); }
+   // reconstruction (1999): TS::CelAnimMesh::render (0x606496) calls the +8 pointer for a face whose material equals the previous
+   // face's (and not noConstAlpha): +4 sets the surface up and draws, +8 only draws. Name is a guess (confidence 0.3).
+   void renderNext(const char * pFace) const { fnRenderFace(this,pFace); }
 
    Material();
    Material( const Material & );
