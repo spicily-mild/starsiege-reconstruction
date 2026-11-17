@@ -10,7 +10,7 @@ relinks from a delinked game object plus the original libraries; what is missing
 |---|---|
 | M0 toolchain | **met**: BC5.02 flags, TASM 5.2, ILINK32 identified; 135/199 Tribes functions compile to identical bytes; 26 TASM segments identical |
 | M1 split map | partly: `.text` 100% covered, but only 23.8% is evidence-backed (anchored files 21.9%, libs 1.9%); the rest are class groupings (`SPLIT_MAP.md`) |
-| M2 shim rebuild | **core proven** (giant object). Per-file objects (stage 4) not done. "It runs" not checked (needs a retail install and the owner's go-ahead) |
+| M2 shim rebuild | **core proven** (giant object). Per-file objects (stage 4) not done. **runs to the main menu under Wine** (2026-11-17, see `STATUS.md`) |
 | M3 harness | first version: `tools/ssdiff`, `tables/match_status.csv`. No auto-fixer, no work queue, no integration build |
 | M4+ | not started. `recon/` is empty. Nothing has been reconstructed yet |
 

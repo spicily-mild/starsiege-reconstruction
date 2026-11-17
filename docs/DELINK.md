@@ -172,7 +172,7 @@ timestamps (4 bytes x 39 directories), thunk padding (2 bytes in 8-byte thunks +
 **`.reloc` order:** a single object cannot reproduce retail's order inside pages. The stage 3 hypothesis (the table lists fixups object by object, so runs inside a
 page are objects and give file boundaries) was **disproved on 2026-11-17**: only 706 of 1,712 split-map cuts are consistent with it, and a control link of 5 known objects
 (`work/reloc_ctl/`) splits each object into 2+ blocks per page (`STATUS.md`, `HANDOFF_MATCHING.md` §6). The rule is open; `.reloc` order is a weak signal only.
-Not yet done: running the relinked exe (retail install files are now in `data/install1000/`; needs the owner's go-ahead), per-TU objects (stage 4), the original `.res` ordering/flags (the rebuilt `.rsrc` matches).
+Run test: the relinked exe reaches the main menu under Wine like retail (2026-11-17, `STATUS.md`). Not yet done: per-TU objects (stage 4), the original `.res` ordering/flags (the rebuilt `.rsrc` matches).
 
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by
