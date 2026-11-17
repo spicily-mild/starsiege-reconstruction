@@ -2,7 +2,7 @@
 .res rebuilt from the exe, and report where the result differs from retail. Result (2026-11-17): same size, 0 bytes different outside
 the documented uninitialised set (540 bytes) and the order of .reloc entries (same 73,434 entries).
 
-usage: .venv/bin/python scripts/delink_retail.py [--no-link]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
+usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ LO HI]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
 The giant object holds everything the game objects contributed: code [0x401108, 0x6a6684), data, BSS, and the startup-table entries
 of the game (one `_INIT_` and one `_EXIT_` segment, synthesised from the table). Library parts (c0w32.obj, CW32MT.LIB modules,
 IMPORT32.LIB thunks) are NOT included: the linker takes them from the original libraries, and the object refers to them by
@@ -137,6 +137,29 @@ if '--cut' in sys.argv:
     dr, br = startup_refs.refs(pe, fcut)
     cut = (fcut & ~3, min(dr) & ~3 if dr else DATA0 + 4 * ((DATA1 - DATA0) // 8), min(br) & ~3 if br else BSS0 + 4 * ((BSS1 - BSS0) // 8))
     print('CUT at INIT[%d]: text %#x data %#x bss %#x' % ((n_cut,) + cut))
+# --swap OBJ LO HI (M4): three objects: delinked [TEXT0, LO), the given compiled/assembled OBJ in place of [LO, HI), delinked [HI rounded up to 4, TEXT1).
+# The swapped object must contribute no data/BSS (checked by the verdict: anything it adds shifts the layout). Data/BSS are cut as for --cut, at the
+# first INIT record after HI. References into [LO, HI) use the object's public names (read from its PUBDEFs).
+swap = None
+if '--swap' in sys.argv:
+    i = sys.argv.index('--swap'); sobj, slo, shi = sys.argv[i + 1], int(sys.argv[i + 2], 16), int(sys.argv[i + 3], 16)
+    import omf
+    spubs = {}
+    for r in omf.records(open(sobj, 'rb').read()):
+        if r[0] in (0x90, 0x91):
+            b = r[1]; k = 2 if b[1] else 4                                # group, segment (base frame only when segment 0)
+            while k < len(b) - 1:
+                n = b[k]; nm = b[k + 1:k + 1 + n].decode(); k += 1 + n
+                off = struct.unpack_from('<I' if r[0] == 0x91 else '<H', b, k)[0]; k += 4 if r[0] == 0x91 else 2
+                k += 1 if b[k] < 128 else 2                               # type index
+                spubs[nm] = slo + off
+    import startup_refs
+    for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= shi):    # first INIT record after HI that touches both data and BSS
+        dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
+        if dr and br: break
+    swap = (sobj, slo, shi, (shi + 3) & ~3, min(dr) & ~3, min(br) & ~3, spubs)
+    print('SWAP %s for [%#x, %#x): publics %s; data cut %#x, bss cut %#x (INIT[%d])' % (os.path.basename(sobj), slo, shi, sorted(spubs), swap[4], swap[5], n_cut))
+    cut = (slo, swap[4], swap[5])
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
 warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
 if cut is None:
@@ -152,10 +175,18 @@ else:
     for lo, hi in ranges:
         for a in list(range(lo, hi, 0x2000)) + [c for c in cut if lo <= c < hi]: anchors['anc_%x' % a] = a
     ext2 = dict(ext)
+    if swap:
+        sobj, slo, shi, snext, _, _, spubs = swap
+        anchors = {n: a for n, a in anchors.items() if not slo <= a < snext}
+        anchors['anc_%x' % snext] = snext
+        for n, a in spubs.items(): ext2[a] = n                          # references into the swapped range go to its own publics
     for n, a in anchors.items(): ext2.setdefault(a, n)
-    parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
+    if swap:
+        parts = [('game_a.obj', (TEXT0, slo), (DATA0, cd), (BSS0, cb)), ('SWAP', None, None, None), ('game_c.obj', (snext, TEXT1), (cd, DATA1), (cb, BSS1))]
+    else:
+        parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
     objs = []
-    for fname, (t0, t1), (d0_, d1_), (b0, b1) in parts:
+    for fname, (t0, t1), (d0_, d1_), (b0, b1) in [p for p in parts if p[0] != 'SWAP']:
         inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1
         pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})
         ir = [r for r in init_recs if t0 <= r[2] < t1]; er = [r for r in exit_recs if t0 <= r[2] < t1]
@@ -168,6 +199,7 @@ else:
         e2 = {a: n for a, n in ext2.items()}
         objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses)))
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
+if swap: objs.insert(1, ('game_swap.obj', open(swap[0], 'rb').read()))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))
 print('warnings:', len(warn))

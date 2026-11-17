@@ -14,6 +14,13 @@ if [ "$1" = "--full" ]; then
   $PY scripts/delink_retail.py > work/retail_run.log 2>&1
   printf '%-46s' "stage 3: retail relink"; grep '^VERDICT' work/retail_run.log | cut -c1-200 || { echo FAIL; rc=1; }
   grep -q 'size.* equal; 0 of them outside .reloc\|0 of them outside .reloc' work/retail_run.log || rc=1
+  if [ -f recon/ml/m_matf.asm ]; then                 # M4: swap the assembled m_matf (recon/ is private; skipped where absent)
+    mkdir -p work/m4 && rm -f work/m4/m_matf.obj
+    (cd work/m4 && ../../tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND '/i..\asm\shim' '/i..\..\tribes\darkstar\Ml\Inc' '/i..\..\tribes\darkstar\Core\inc' '..\..\recon\ml\m_matf.asm,' m_matf.obj >/dev/null 2>&1)
+    $PY scripts/delink_retail.py --swap work/m4/m_matf.obj 64d6b0 64dbe5 > work/m4/swap.log 2>&1
+    printf '%-46s' "M4: m_matf.asm (TASM) swapped in"; grep '^VERDICT' work/m4/swap.log | cut -c1-200 || { echo FAIL; rc=1; }
+    grep -q '0 of them outside .reloc' work/m4/swap.log || rc=1
+  fi
 fi
 [ $rc -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED (see above)"
 exit $rc

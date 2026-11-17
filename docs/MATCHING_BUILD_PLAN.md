@@ -168,7 +168,7 @@ There are about 13–15k functions. Comparable full byte-match projects took sma
 
 ## 9. Priorities and order of work (revised 2026-11-17)
 M0 is met and the M2 relink is proven; the steps written here in Nov 2026 (get BC5, read the makefiles, start M1) are done. The order now:
-1. **M4 soon:** a three-object cut around `m_matf.asm`, swap in the TASM object, exe still identical (`HANDOFF_MATCHING.md` §6). Then one small all-`EXACT` C++ file. This proves the swap loop end to end.
+1. **M4: met 2026-11-17** with `m_matf`; next the C++ file. Original text: a three-object cut around `m_matf.asm`, swap in the TASM object, exe still identical (`HANDOFF_MATCHING.md` §6). Then one small all-`EXACT` C++ file. This proves the swap loop end to end.
 2. **Run the relinked exe**: done 2026-11-17, reaches the main menu like retail. A deeper check (play a recording or a training mission) is still worth doing once input automation exists.
 3. **Then move effort to the real bottleneck: compile coverage and headers.** Only 12 of the 72 most-populated Tribes files compile with BC5.02; until more do, a better split map or harness adds little.
    Fix include paths, generated `*.strings.h`, DirectX headers and Win32 shims; start `recon/include` from RTTI sizes (§5).
