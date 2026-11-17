@@ -23,6 +23,8 @@
   anchored 21.9%, class-run 38.8%, class-merged 27.9%, libs 1.9%. Class-based ranges scored on anchored files: 94% pure,
   86% of file switches on a cut, 13% of files split (1.35 segments/file). They are class groupings, not file boundaries.
   Exit test (every range labelled with a TU or library) NOT met in the strict sense.
-- **Next step:** name TUs (labels only), data sections (`SPLIT_MAP.md` "Next"), then delink (plan §3).
+- **Data split stage A (2026-11-16):** `scripts/split_data.py` -> `tables/split_map_data.csv`: 416 per-file data cores = 61.2% of the
+  initialised `.data` (zones 36.3%); layout model checked against compiled objects (7 of 8 within 30%). BSS, `.rdata`, vtables, RTL data open.
+- **Next step:** finish data ownership (vtables, RTL data, BSS), name TUs (labels only), then delink (plan §3).
   Also pending: sync `function_names_master.csv` dtor names; pair the 846 unpaired verified names.
 - **Older open problems** (analysis, not matching): `HANDOFF.md` §6.

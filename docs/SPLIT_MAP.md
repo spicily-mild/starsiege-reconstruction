@@ -79,9 +79,31 @@ hold several classes or functions with no class at all, and the cut position ins
 estimate. Only `anchored` and `lib` rows are evidence-backed file ranges. Use `confidence` to tell them apart.
 (A first version took the namespace as the class, e.g. `SimGui` for `SimGui::Foo::bar`; fixed.)
 
+## Data sections, stage A (`scripts/split_data.py` -> `tables/split_map_data.csv`)
+Layout model (checked on objects compiled here): inside a module's `_DATA` the initialised variables come first and the
+string-literal pool after them; the linker places modules' `_DATA` in link order. So a string referenced by exactly one
+code range belongs to that range's object (65 strings are referenced from several ranges and ignored: the linker merged
+duplicates). Each object's *core* runs from its first owned global/string to the end of its last owned string; between two
+cores is an uncertain *zone*. Only the initialised part of `.data` (0x6b4000-0x71d400, raw size 0x69400) is split; the rest
+of the section's virtual size is BSS (uninitialised, not in the file).
+- **Evidence for the model:** among the anchored files, once the 12 strings shared between them are removed, their string
+  ranges are almost perfectly monotone (2 of 105 consecutive files go backwards; 123 of 5,565 file pairs, 2%, overlap; with the
+  shared strings left in, 1,917 of 6,105 pairs overlapped). For the 8
+  compiled files the retail core size is within 30% of the compiled object's own `_DATA` in 7 cases (`consoleInternal`
+  407 vs 408 bytes, `WinTools` 603 vs 608, `eval` 107 vs 112, `tagDictionary` 204 vs 220; `resManager` 48 vs 104).
+- **Result:** 416 cores cover 61.2% of the initialised `.data`, zones 36.3%, unowned 2.5%. Of the 126 anchored files that
+  own strings, 111 give a clean core (12 out of order, 3 interleaved); of the 542 class-based ranges only 305 do (205
+  interleave with the previous pool), which fits those ranges being over-split or mixed.
+- **Negative result (code merging):** string-pool adjacency does not tell two neighbouring class runs of one file from
+  two files: neighbouring files also have no foreign strings between them. Best variant (gap <= 128 bytes and no foreign
+  string between): recovers 38 of 155 over-split boundaries but wrongly merges 10 of 53 true switches, worse than the
+  call cut. It is used for the data split only.
+- **Not done:** BSS split, `.rdata`/`.tls`, vtables as owned data (their TU is known from the class), the RTL's data
+  (scan the `_DATA` segments of the CW32MT modules like the code), uncertain zones.
+
 ## Next
 1. Still over-split in places (about 54 of 155 in-file boundaries not merged): try string-pool order within a merged
    segment, `ordered-fit` candidate counts for engine files; shared globals and inheritance each cost 3-4 more wrong merges.
 2. Name TUs (labels only): engine ranges from the Tribes file that defines the class; game ranges from the class.
-3. Data sections (plan 2.5): `.data` / `.rdata` by TU using the `.reloc` table; vtables follow their TU.
+3. Finish the data sections (see above), then delink (plan §3): each range back to an object with its relocations.
 4. The 9.6% still unknown (functions with no class evidence), `?tail` (156 B) and unmatched RTL modules.

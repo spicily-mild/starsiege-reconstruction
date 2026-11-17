@@ -1,0 +1,730 @@
+tu,section,start,end,kind,confidence,note
+?zone,.data,0x6b4000,0x6b4818,unknown,zone,between start and class:ESMain
+class:ESMain,.data,0x6b4818,0x6b49f8,game,core,"10 owned strings, 0 owned globals before them"
+?zone,.data,0x6b49f8,0x6b504b,unknown,zone,between class:ESMain and class:SimCameraOrbit
+class:SimCameraOrbit,.data,0x6b504b,0x6b50ea,game,core,"11 owned strings, 2 owned globals before them"
+class:SimCameraOrbitEvent,.data,0x6b50ea,0x6b50f6,game,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimCameraOrbitKilledByEvent>::Persistent,.data,0x6b50f6,0x6b50fe,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimCameraOrbitEvent>::Persistent,.data,0x6b50fe,0x6b5106,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b5106,0x6b52dc,unknown,zone,between class:Persistent::TaggedClass<SimCameraOrbitEvent>::Persistent and class:SimCameraEasyEvent
+class:SimCameraEasyEvent,.data,0x6b52dc,0x6b5467,game,core,"2 owned strings, 3 owned globals before them"
+class:Persistent::TaggedClass<SimCameraEasyEvent>::Persistent,.data,0x6b5467,0x6b546f,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b546f,0x6b557b,unknown,zone,between class:Persistent::TaggedClass<SimCameraEasyEvent>::Persistent and class:InputConfig::Plugin
+class:InputConfig::Plugin,.data,0x6b557b,0x6b57e6,engine,core,"25 owned strings, 0 owned globals before them"
+?zone,.data,0x6b57e6,0x6b584f,unknown,zone,between class:InputConfig::Plugin and class:Database+DatabasePlugin
+class:Database+DatabasePlugin,.data,0x6b584f,0x6b58d5,game,core,"8 owned strings, 1 owned globals before them"
+?zone,.data,0x6b58d5,0x6b5953,unknown,zone,between class:Database+DatabasePlugin and class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition
+class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,.data,0x6b5953,0x6b6fdb,game,core,"265 owned strings, 1 owned globals before them"
+?zone,.data,0x6b6fdb,0x6b7040,unknown,zone,between class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition and class:DatPlugin
+class:DatPlugin,.data,0x6b7040,0x6b72dd,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6b72dd,0x6b733b,unknown,zone,between class:DatPlugin and class:PlayerPacketStreamClient
+class:PlayerPacketStreamClient,.data,0x6b733b,0x6b7354,game,core,"1 owned strings, 0 owned globals before them"
+class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,.data,0x6b7354,0x6b7470,game,core,"16 owned strings, 0 owned globals before them"
+?zone,.data,0x6b7470,0x6b7724,unknown,zone,between class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net and class:PreLoadEvent
+class:PreLoadEvent,.data,0x6b7724,0x6b8ad0,game,core,"27 owned strings, 60 owned globals before them"
+?zone,.data,0x6b8ad0,0x6b8fa8,unknown,zone,between class:PreLoadEvent and class:Redbook
+class:Redbook,.data,0x6b8fa8,0x6b9094,engine,core,"16 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9094,0x6b90c7,unknown,zone,between class:Redbook and class:Tank
+class:Tank,.data,0x6b90c7,0x6b90dc,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6b90dc,0x6b925f,unknown,zone,between class:Tank and class:Tank
+class:Tank,.data,0x6b925f,0x6b93f9,game,core,"14 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<Tank>::Persistent,.data,0x6b93f9,0x6b9401,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9401,0x6b942b,unknown,zone,between class:Persistent::TaggedClass<Tank>::Persistent and class:Flyer
+class:Flyer,.data,0x6b942b,0x6b9440,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9440,0x6b95b7,unknown,zone,between class:Flyer and class:Flyer
+class:Flyer,.data,0x6b95b7,0x6b9790,game,core,"9 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<Flyer>::Persistent,.data,0x6b9790,0x6b9798,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9798,0x6b9848,unknown,zone,between class:Persistent::TaggedClass<Flyer>::Persistent and class:Turret+HercPlugin
+class:Turret+HercPlugin,.data,0x6b9848,0x6b9a13,game,core,"21 owned strings, 2 owned globals before them"
+class:Persistent::TaggedClass<Turret>::Persistent,.data,0x6b9a13,0x6b9a1b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9a1b,0x6b9bec,unknown,zone,between class:Persistent::TaggedClass<Turret>::Persistent and class:StaticShape::SSRenderImage
+class:StaticShape::SSRenderImage,.data,0x6b9bec,0x6b9caa,game,core,"9 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9caa,0x6b9cd8,unknown,zone,between class:StaticShape::SSRenderImage and class:Projectile
+class:Projectile,.data,0x6b9cd8,0x6b9d70,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6b9d70,0x6b9d97,unknown,zone,between class:Projectile and class:Persistent::TaggedClass<Projectile>::Persistent
+class:Persistent::TaggedClass<Projectile>::Persistent,.data,0x6b9d97,0x6b9d9f,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6b9d9f,0x6b9fd4,unknown,zone,between class:Persistent::TaggedClass<Projectile>::Persistent and class:ShapeGroupRep
+class:ShapeGroupRep,.data,0x6b9fd4,0x6ba06c,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6ba06c,0x6ba07f,unknown,zone,between class:ShapeGroupRep and class:Persistent::TaggedClass<ShapeGroupRep>::Persistent
+class:Persistent::TaggedClass<ShapeGroupRep>::Persistent,.data,0x6ba07f,0x6ba087,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ba087,0x6ba283,unknown,zone,between class:Persistent::TaggedClass<ShapeGroupRep>::Persistent and class:StaticShape::Persistent
+class:StaticShape::Persistent,.data,0x6ba283,0x6ba28f,engine,core,"2 owned strings, 0 owned globals before them"
+class:StaticShape,.data,0x6ba28f,0x6ba4e4,game,core,"27 owned strings, 2 owned globals before them"
+?zone,.data,0x6ba4e4,0x6ba630,unknown,zone,between class:StaticShape and class:StaticInterior
+class:StaticInterior,.data,0x6ba630,0x6ba756,game,core,"7 owned strings, 4 owned globals before them"
+?zone,.data,0x6ba756,0x6ba874,unknown,zone,between class:StaticInterior and class:OneShotScoper
+class:OneShotScoper,.data,0x6ba874,0x6ba90c,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6ba90c,0x6ba910,unknown,zone,between class:OneShotScoper and class:Persistent::TaggedClass<OneShotScoper>::Persistent
+class:Persistent::TaggedClass<OneShotScoper>::Persistent,.data,0x6ba910,0x6ba918,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ba918,0x6baad4,unknown,zone,between class:Persistent::TaggedClass<OneShotScoper>::Persistent and class:CameraLockFocusEvent
+class:CameraLockFocusEvent,.data,0x6baad4,0x6bac0c,game,core,"2 owned strings, 6 owned globals before them"
+?zone,.data,0x6bac0c,0x6bb0f2,unknown,zone,between class:CameraLockFocusEvent and class:Persistent::TaggedClass<CameraLockFocusEvent>::Persistent
+class:Persistent::TaggedClass<CameraLockFocusEvent>::Persistent,.data,0x6bb0f2,0x6bb0fa,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<FadeEvent>::Persistent,.data,0x6bb0fa,0x6bb102,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6bb102,0x6c3974,unknown,zone,between class:Persistent::TaggedClass<FadeEvent>::Persistent and class:DustManager::Persistent+Persistent::TaggedClass<DustManager>::Persistent
+class:DustManager::Persistent+Persistent::TaggedClass<DustManager>::Persistent,.data,0x6c3974,0x6c3ac6,engine,core,"2 owned strings, 4 owned globals before them"
+?zone,.data,0x6c3ac6,0x6c3ba7,unknown,zone,between class:DustManager::Persistent+Persistent::TaggedClass<DustManager>::Persistent and class:ESCSDelegate+ESCSDelegate::Net
+class:ESCSDelegate+ESCSDelegate::Net,.data,0x6c3ba7,0x6c4301,game,core,"105 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ESCSDelegate>::Persistent,.data,0x6c4301,0x6c4309,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c4309,0x6c4468,unknown,zone,between class:Persistent::TaggedClass<ESCSDelegate>::Persistent and class:Net::CSDelegate
+class:Net::CSDelegate,.data,0x6c4468,0x6c4ce4,engine,core,"10 owned strings, 17 owned globals before them"
+?zone,.data,0x6c4ce4,0x6c4cf7,unknown,zone,between class:Net::CSDelegate and class:Persistent::TaggedClass<SplineUpdateEvent>::Persistent
+class:Persistent::TaggedClass<SplineUpdateEvent>::Persistent,.data,0x6c4cf7,0x6c4cff,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c4cff,0x6c4f74,unknown,zone,between class:Persistent::TaggedClass<SplineUpdateEvent>::Persistent and class:SSTimerSet::FullSet+Damage+ESDamage
+class:SSTimerSet::FullSet+Damage+ESDamage,.data,0x6c4f74,0x6c5af0,game,core,"8 owned strings, 1 owned globals before them"
+?zone,.data,0x6c5af0,0x6c5b18,unknown,zone,between class:SSTimerSet::FullSet+Damage+ESDamage and class:Vehicle+VehicleCollisionImage
+class:Vehicle+VehicleCollisionImage,.data,0x6c5b18,0x6c62a8,game,core,"86 owned strings, 5 owned globals before them"
+?zone,.data,0x6c62a8,0x6c6514,unknown,zone,between class:Vehicle+VehicleCollisionImage and class:Vehicle
+class:Vehicle,.data,0x6c6514,0x6c676c,game,core,"53 owned strings, 0 owned globals before them"
+?zone,.data,0x6c676c,0x6c677f,unknown,zone,between class:Vehicle and class:Persistent::TaggedClass<Vehicle>::Persistent
+class:Persistent::TaggedClass<Vehicle>::Persistent,.data,0x6c677f,0x6c6787,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c6787,0x6c67d8,unknown,zone,between class:Persistent::TaggedClass<Vehicle>::Persistent and class:ESRegenEvent
+class:ESRegenEvent,.data,0x6c67d8,0x6c6910,game,core,"2 owned strings, 7 owned globals before them"
+?zone,.data,0x6c6910,0x6c6914,unknown,zone,between class:ESRegenEvent and class:Persistent::TaggedClass<ESRegenEvent>::Persistent
+class:Persistent::TaggedClass<ESRegenEvent>::Persistent,.data,0x6c6914,0x6c691c,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ESDestroyEvent>::Persistent,.data,0x6c691c,0x6c6924,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c6924,0x6c6954,unknown,zone,between class:Persistent::TaggedClass<ESDestroyEvent>::Persistent and class:Persistent::TaggedClass<ESDestroyEvent>
+class:Persistent::TaggedClass<ESDestroyEvent>,.data,0x6c6954,0x6c695d,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c695d,0x6c6977,unknown,zone,between class:Persistent::TaggedClass<ESDestroyEvent> and class:Navigation
+class:Navigation,.data,0x6c6977,0x6c69c0,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6c69c0,0x6c6a28,unknown,zone,between class:Navigation and class:ESDropPointGroup
+class:ESDropPointGroup,.data,0x6c6a28,0x6c6ac4,game,core,"1 owned strings, 4 owned globals before them"
+?zone,.data,0x6c6ac4,0x6c6ad7,unknown,zone,between class:ESDropPointGroup and class:Persistent::TaggedClass<ESDropPointGroup>::Persistent
+class:Persistent::TaggedClass<ESDropPointGroup>::Persistent,.data,0x6c6ad7,0x6c6adf,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c6adf,0x6c6b84,unknown,zone,between class:Persistent::TaggedClass<ESDropPointGroup>::Persistent and class:ESNavMarkerEvent
+class:ESNavMarkerEvent,.data,0x6c6b84,0x6c6d30,game,core,"3 owned strings, 6 owned globals before them"
+?zone,.data,0x6c6d30,0x6c6f48,unknown,zone,between class:ESNavMarkerEvent and class:SimCameraFly
+class:SimCameraFly,.data,0x6c6f48,0x6c6f71,game,core,"2 owned strings, 2 owned globals before them"
+?zone,.data,0x6c6f71,0x6c7034,unknown,zone,between class:SimCameraFly and class:SimCameraWaypoint+SimCameraPathRep+SimCameraPathGroup
+class:SimCameraWaypoint+SimCameraPathRep+SimCameraPathGroup,.data,0x6c7034,0x6c729c,game,core,"5 owned strings, 10 owned globals before them"
+?zone,.data,0x6c729c,0x6c74a4,unknown,zone,between class:SimCameraWaypoint+SimCameraPathRep+SimCameraPathGroup and class:SimCameraWaypoint+SimCameraSpline
+class:SimCameraWaypoint+SimCameraSpline,.data,0x6c74a4,0x6c74cf,game,core,"3 owned strings, 1 owned globals before them"
+?zone,.data,0x6c74cf,0x6c756c,unknown,zone,between class:SimCameraWaypoint+SimCameraSpline and class:ESBeam+ESBeamRenderImage
+class:ESBeam+ESBeamRenderImage,.data,0x6c756c,0x6c7650,game,core,"2 owned strings, 10 owned globals before them"
+?zone,.data,0x6c7650,0x6c7737,unknown,zone,between class:ESBeam+ESBeamRenderImage and class:Persistent::TaggedClass<ESBeam>
+class:Persistent::TaggedClass<ESBeam>,.data,0x6c7737,0x6c783c,engine,core,"4 owned strings, 1 owned globals before them"
+?zone,.data,0x6c783c,0x6c7864,unknown,zone,between class:Persistent::TaggedClass<ESBeam> and class:WeaponArrayMountEvent
+class:WeaponArrayMountEvent,.data,0x6c7864,0x6c78fc,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6c78fc,0x6c790f,unknown,zone,between class:WeaponArrayMountEvent and class:Persistent::TaggedClass<WeaponArrayMountEvent>::Persistent
+class:Persistent::TaggedClass<WeaponArrayMountEvent>::Persistent,.data,0x6c790f,0x6c7917,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c7917,0x6c79b4,unknown,zone,between class:Persistent::TaggedClass<WeaponArrayMountEvent>::Persistent and class:ESPluginInstance
+class:ESPluginInstance,.data,0x6c79b4,0x6c79c4,game,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6c79c4,0x6c7c17,unknown,zone,between class:ESPluginInstance and class:Herc
+class:Herc,.data,0x6c7c17,0x6c7d68,game,core,"10 owned strings, 0 owned globals before them"
+?zone,.data,0x6c7d68,0x6c7d80,unknown,zone,between class:Herc and class:HercPlugin
+class:HercPlugin,.data,0x6c7d80,0x6c9019,game,core,"165 owned strings, 0 owned globals before them"
+?zone,.data,0x6c9019,0x6c924c,unknown,zone,between class:HercPlugin and class:HercPlugin
+class:HercPlugin,.data,0x6c924c,0x6c93cf,game,core,"7 owned strings, 1 owned globals before them"
+class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle,.data,0x6c93cf,0x6c93d5,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c93d5,0x6c941c,unknown,zone,between class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+Vehicle::OrderGuard::Vehicle+Vehicle::OrderAttack::Vehicle+Vehicle::OrderRetreat::Vehicle and class:DropPodParamEvent
+class:DropPodParamEvent,.data,0x6c941c,0x6c9554,game,core,"2 owned strings, 6 owned globals before them"
+?zone,.data,0x6c9554,0x6c9567,unknown,zone,between class:DropPodParamEvent and class:Persistent::TaggedClass<DropPodParamEvent>::Persistent
+class:Persistent::TaggedClass<DropPodParamEvent>::Persistent,.data,0x6c9567,0x6c956f,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<DropPod>::Persistent,.data,0x6c956f,0x6c9577,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6c9577,0x6c96b8,unknown,zone,between class:Persistent::TaggedClass<DropPod>::Persistent and class:ESBasePlugin
+class:ESBasePlugin,.data,0x6c96b8,0x6ccabc,game,core,"395 owned strings, 7 owned globals before them"
+?zone,.data,0x6ccabc,0x6ccb04,unknown,zone,between class:ESBasePlugin and class:SimDebrisCloud::Database
+class:SimDebrisCloud::Database,.data,0x6ccb04,0x6ccb84,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6ccb84,0x6ccb8c,unknown,zone,between class:SimDebrisCloud::Database and class:ESPalette
+class:ESPalette,.data,0x6ccb8c,0x6ccc24,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6ccc24,0x6ccc2d,unknown,zone,between class:ESPalette and class:Persistent::TaggedClass<ESPalette>::Persistent
+class:Persistent::TaggedClass<ESPalette>::Persistent,.data,0x6ccc2d,0x6ccc35,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ccc35,0x6cd0fb,unknown,zone,between class:Persistent::TaggedClass<ESPalette>::Persistent and class:SimGui::GuiCanvas
+class:SimGui::GuiCanvas,.data,0x6cd0fb,0x6cd49a,game,core,"5 owned strings, 0 owned globals before them"
+?zone,.data,0x6cd49a,0x6cd60d,unknown,zone,between class:SimGui::GuiCanvas and class:SimGui::GuiIRCAwayControl+SimGui::GuiIRCBanControl
+class:SimGui::GuiIRCAwayControl+SimGui::GuiIRCBanControl,.data,0x6cd60d,0x6cd63a,game,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x6cd63a,0x6cd769,unknown,zone,between class:SimGui::GuiIRCAwayControl+SimGui::GuiIRCBanControl and fearGuiIRCBanControl.cpp
+program/code/fearGuiIRCBanControl.cpp,.data,0x6cd769,0x6cd7d1,game,core,"7 owned strings, 1 owned globals before them"
+?zone,.data,0x6cd7d1,0x6cd8fc,unknown,zone,between fearGuiIRCBanControl.cpp and class:SimGui::GuiIRCChannelFancyList+SimGui::GuiIRCChannelFancyList::SimGui+SimGui::GuiIRCChannelScrollList
+class:SimGui::GuiIRCChannelFancyList+SimGui::GuiIRCChannelFancyList::SimGui+SimGui::GuiIRCChannelScrollList,.data,0x6cd8fc,0x6cd9c2,game,core,"6 owned strings, 1 owned globals before them"
+?zone,.data,0x6cd9c2,0x6cdb4c,unknown,zone,between class:SimGui::GuiIRCChannelFancyList+SimGui::GuiIRCChannelFancyList::SimGui+SimGui::GuiIRCChannelScrollList and fearGuiIRCChannelPropsCtrl.cpp
+program/code/fearGuiIRCChannelPropsCtrl.cpp,.data,0x6cdb4c,0x6cdba1,game,core,"7 owned strings, 0 owned globals before them"
+?zone,.data,0x6cdba1,0x6cdced,unknown,zone,between fearGuiIRCChannelPropsCtrl.cpp and class:SimGui::GuiIRCConnectControl+SimGui::GuiIRCHelpCtrl+SimGui::GuiIRCJoinControl+SimGui::GuiIRCActiveTextFormat+SimGui::GuiIRCServerFancyList+SimGui::GuiIRCServerFancyList::SimGui+SimGui::GuiIRCServerScrollList+SimGui::GuiIRCTextEdit+SimGui::GuiIRCView
+class:SimGui::GuiIRCConnectControl+SimGui::GuiIRCHelpCtrl+SimGui::GuiIRCJoinControl+SimGui::GuiIRCActiveTextFormat+SimGui::GuiIRCServerFancyList+SimGui::GuiIRCServerFancyList::SimGui+SimGui::GuiIRCServerScrollList+SimGui::GuiIRCTextEdit+SimGui::GuiIRCView,.data,0x6cdced,0x6ceb90,game,core,"35 owned strings, 0 owned globals before them"
+?zone,.data,0x6ceb90,0x6cebd5,unknown,zone,between class:SimGui::GuiIRCConnectControl+SimGui::GuiIRCHelpCtrl+SimGui::GuiIRCJoinControl+SimGui::GuiIRCActiveTextFormat+SimGui::GuiIRCServerFancyList+SimGui::GuiIRCServerFancyList::SimGui+SimGui::GuiIRCServerScrollList+SimGui::GuiIRCTextEdit+SimGui::GuiIRCView and class:SimGui::GuiIRCView+SimGui::GuiIRCListBox+SimGui::GuiIRCPeopleListBox+SimGui::GuiIRCChannelListBox
+class:SimGui::GuiIRCView+SimGui::GuiIRCListBox+SimGui::GuiIRCPeopleListBox+SimGui::GuiIRCChannelListBox,.data,0x6cebd5,0x6cebec,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6cebec,0x6ced4c,unknown,zone,between class:SimGui::GuiIRCView+SimGui::GuiIRCListBox+SimGui::GuiIRCPeopleListBox+SimGui::GuiIRCChannelListBox and class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp+SimGui::HudDlgObjectives
+class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp+SimGui::HudDlgObjectives,.data,0x6ced4c,0x6d4958,game,core,"134 owned strings, 364 owned globals before them"
+?zone,.data,0x6d4958,0x6d5dd9,unknown,zone,between class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp+SimGui::HudDlgObjectives and class:SimGui::GuiProfilePack
+class:SimGui::GuiProfilePack,.data,0x6d5dd9,0x6d5e04,game,core,"5 owned strings, 0 owned globals before them"
+?zone,.data,0x6d5e04,0x6d5f7f,unknown,zone,between class:SimGui::GuiProfilePack and class:SimGui::GuiButton
+class:SimGui::GuiButton,.data,0x6d5f7f,0x6d5f9e,game,core,"3 owned strings, 0 owned globals before them"
+class:SimGui::Gui2ndCDButton,.data,0x6d5f9e,0x6d5fc0,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d5fc0,0x6d63af,unknown,zone,between class:SimGui::Gui2ndCDButton and class:SimGui::GuiVehicleSummaryCtrl
+class:SimGui::GuiVehicleSummaryCtrl,.data,0x6d63af,0x6d63b9,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6d63b9,0x6d64f7,unknown,zone,between class:SimGui::GuiVehicleSummaryCtrl and class:SimGui::GuiSquadSummaryCtrl+SimGui::GuiSquadMissionHistoryCtrl
+class:SimGui::GuiSquadSummaryCtrl+SimGui::GuiSquadMissionHistoryCtrl,.data,0x6d64f7,0x6d6638,game,core,"1 owned strings, 4 owned globals before them"
+?zone,.data,0x6d6638,0x6d68db,unknown,zone,between class:SimGui::GuiSquadSummaryCtrl+SimGui::GuiSquadMissionHistoryCtrl and class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox
+class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox,.data,0x6d68db,0x6d68e5,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d68e5,0x6d6ced,unknown,zone,between class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox and class:SimGui::GuiSlider
+class:SimGui::GuiSlider,.data,0x6d6ced,0x6d6dac,game,core,"8 owned strings, 0 owned globals before them"
+?zone,.data,0x6d6dac,0x6d736d,unknown,zone,between class:SimGui::GuiSlider and class:SimGui::GuiPreviewWin
+class:SimGui::GuiPreviewWin,.data,0x6d736d,0x6d737b,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6d737b,0x6d737c,unknown,zone,between class:SimGui::GuiPreviewWin and class:SimGui::GuiPaletteCtrl
+class:SimGui::GuiPaletteCtrl,.data,0x6d737c,0x6d7441,game,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6d7441,0x6d75a8,unknown,zone,between class:SimGui::GuiPaletteCtrl and fearGuiSmacker.cpp
+program/code/fearGuiSmacker.cpp,.data,0x6d75a8,0x6d76e3,game,core,"14 owned strings, 15 owned globals before them"
+class:SimGui::SmackerCtrl,.data,0x6d76e3,0x6d76eb,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d76eb,0x6d7ae8,unknown,zone,between class:SimGui::SmackerCtrl and class:SimGui::GuiTextEdit+SimGui::GuiTextList
+class:SimGui::GuiTextEdit+SimGui::GuiTextList,.data,0x6d7ae8,0x6d7aec,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d7aec,0x6d7c50,unknown,zone,between class:SimGui::GuiTextEdit+SimGui::GuiTextList and class:SimGui::GuiAddrList
+class:SimGui::GuiAddrList,.data,0x6d7c50,0x6d7c54,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d7c54,0x6d7dc7,unknown,zone,between class:SimGui::GuiAddrList and class:SimGui::GuiPlayerList+SimGui::GuiPlayerScrollList
+class:SimGui::GuiPlayerList+SimGui::GuiPlayerScrollList,.data,0x6d7dc7,0x6d8290,game,core,"10 owned strings, 0 owned globals before them"
+?zone,.data,0x6d8290,0x6d82fa,unknown,zone,between class:SimGui::GuiPlayerList+SimGui::GuiPlayerScrollList and class:SimGui::GuiPhoneList
+class:SimGui::GuiPhoneList,.data,0x6d82fa,0x6d835f,game,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x6d835f,0x6d84e8,unknown,zone,between class:SimGui::GuiPhoneList and class:SimGui::GuiPhoneList::SimGui+SimGui::GuiPhoneScrollList
+class:SimGui::GuiPhoneList::SimGui+SimGui::GuiPhoneScrollList,.data,0x6d84e8,0x6d8608,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6d8608,0x6d8654,unknown,zone,between class:SimGui::GuiPhoneList::SimGui+SimGui::GuiPhoneScrollList and class:SimGui::GuiCellList+SimGui::GuiBmpList
+class:SimGui::GuiCellList+SimGui::GuiBmpList,.data,0x6d8654,0x6d8658,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d8658,0x6d87c3,unknown,zone,between class:SimGui::GuiCellList+SimGui::GuiBmpList and class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList
+class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,.data,0x6d87c3,0x6d88f3,game,core,"19 owned strings, 0 owned globals before them"
+?zone,.data,0x6d88f3,0x6d8a6f,unknown,zone,between class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList and class:SimGui::GuiShapeView
+class:SimGui::GuiShapeView,.data,0x6d8a6f,0x6d8aa7,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6d8aa7,0x6d8db3,unknown,zone,between class:SimGui::GuiShapeView and class:SimGui::GuiPlayerInfoController
+class:SimGui::GuiPlayerInfoController,.data,0x6d8db3,0x6d8f70,game,core,"16 owned strings, 0 owned globals before them"
+?zone,.data,0x6d8f70,0x6d9098,unknown,zone,between class:SimGui::GuiPlayerInfoController and class:SimGui::GuiVehCustController
+class:SimGui::GuiVehCustController,.data,0x6d9098,0x6d95a0,game,core,"33 owned strings, 3 owned globals before them"
+?zone,.data,0x6d95a0,0x6d95e5,unknown,zone,between class:SimGui::GuiVehCustController and class:SimGui::GuiTabCtrl+SimGui::GuiTabList
+class:SimGui::GuiTabCtrl+SimGui::GuiTabList,.data,0x6d95e5,0x6d987c,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6d987c,0x6d98c1,unknown,zone,between class:SimGui::GuiTabCtrl+SimGui::GuiTabList and class:SimGui::GuiBmaAnimate
+class:SimGui::GuiBmaAnimate,.data,0x6d98c1,0x6d98c8,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d98c8,0x6d9a37,unknown,zone,between class:SimGui::GuiBmaAnimate and class:SimGui::GuiChatRecieve+SimGui::GuiChatController
+class:SimGui::GuiChatRecieve+SimGui::GuiChatController,.data,0x6d9a37,0x6d9bf0,game,core,"4 owned strings, 3 owned globals before them"
+?zone,.data,0x6d9bf0,0x6d9e50,unknown,zone,between class:SimGui::GuiChatRecieve+SimGui::GuiChatController and class:SimGui::GuiActiveArray+SimGui::GuiActiveList
+class:SimGui::GuiActiveArray+SimGui::GuiActiveList,.data,0x6d9e50,0x6d9e54,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d9e54,0x6d9f71,unknown,zone,between class:SimGui::GuiActiveArray+SimGui::GuiActiveList and class:SimGui::GuiFancyList+SimGui::GuiFancyList::SimGui
+class:SimGui::GuiFancyList+SimGui::GuiFancyList::SimGui,.data,0x6d9f71,0x6d9fba,game,core,"7 owned strings, 0 owned globals before them"
+?zone,.data,0x6d9fba,0x6d9fc6,unknown,zone,between class:SimGui::GuiFancyList+SimGui::GuiFancyList::SimGui and class:SimGui::GuiFancyScrollList+SimGui::GuiFancyList
+class:SimGui::GuiFancyScrollList+SimGui::GuiFancyList,.data,0x6d9fc6,0x6d9fd9,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6d9fd9,0x6da28f,unknown,zone,between class:SimGui::GuiFancyScrollList+SimGui::GuiFancyList and class:SimGui::GuiServerInfoController+SimGui::GuiServerInfoList+SimGui::GuiServerInfoList::SimGui
+class:SimGui::GuiServerInfoController+SimGui::GuiServerInfoList+SimGui::GuiServerInfoList::SimGui,.data,0x6da28f,0x6da4ec,game,core,"13 owned strings, 0 owned globals before them"
+?zone,.data,0x6da4ec,0x6da687,unknown,zone,between class:SimGui::GuiServerInfoController+SimGui::GuiServerInfoList+SimGui::GuiServerInfoList::SimGui and class:SimGui::GuiFireChainController
+class:SimGui::GuiFireChainController,.data,0x6da687,0x6da69a,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6da69a,0x6da7cc,unknown,zone,between class:SimGui::GuiFireChainController and class:SimGui::GuiMisBriefController
+class:SimGui::GuiMisBriefController,.data,0x6da7cc,0x6daa55,game,core,"6 owned strings, 2 owned globals before them"
+?zone,.data,0x6daa55,0x6dab91,unknown,zone,between class:SimGui::GuiMisBriefController and class:SimGui::GuiScoreList+SimGui::GuiScoreBoardController
+class:SimGui::GuiScoreList+SimGui::GuiScoreBoardController,.data,0x6dab91,0x6dadba,game,core,"21 owned strings, 0 owned globals before them"
+?zone,.data,0x6dadba,0x6db1f4,unknown,zone,between class:SimGui::GuiScoreList+SimGui::GuiScoreBoardController and class:SimGui::GuiEncyEntry
+class:SimGui::GuiEncyEntry,.data,0x6db1f4,0x6db1f8,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6db1f8,0x6db49f,unknown,zone,between class:SimGui::GuiEncyEntry and class:SimGui::GuiHeadAnimate
+class:SimGui::GuiHeadAnimate,.data,0x6db49f,0x6db4da,game,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x6db4da,0x6db643,unknown,zone,between class:SimGui::GuiHeadAnimate and class:SimGui::GuiVehIcon
+class:SimGui::GuiVehIcon,.data,0x6db643,0x6db674,game,core,"3 owned strings, 0 owned globals before them"
+class:SimGui::GuiSquadController,.data,0x6db674,0x6dbbf4,game,core,"6 owned strings, 7 owned globals before them"
+?zone,.data,0x6dbbf4,0x6dbc34,unknown,zone,between class:SimGui::GuiSquadController and class:SimGui::GuiShutDownNotifyController
+class:SimGui::GuiShutDownNotifyController,.data,0x6dbc34,0x6dbf04,game,core,"4 owned strings, 2 owned globals before them"
+?zone,.data,0x6dbf04,0x6dbf53,unknown,zone,between class:SimGui::GuiShutDownNotifyController and class:SimGui::GuiPauseCtrl
+class:SimGui::GuiPauseCtrl,.data,0x6dbf53,0x6dbfe4,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6dbfe4,0x6dc5bc,unknown,zone,between class:SimGui::GuiPauseCtrl and class:SimGui::GuiEncyList
+class:SimGui::GuiEncyList,.data,0x6dc5bc,0x6dc5c6,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6dc5c6,0x6dc5cc,unknown,zone,between class:SimGui::GuiEncyList and class:Hud::HudLayout
+class:Hud::HudLayout,.data,0x6dc5cc,0x6dc668,game,core,"1 owned strings, 4 owned globals before them"
+?zone,.data,0x6dc668,0x6dc66c,unknown,zone,between class:Hud::HudLayout and class:Persistent::TaggedClass<Hud::HudLayout>::Persistent
+class:Persistent::TaggedClass<Hud::HudLayout>::Persistent,.data,0x6dc66c,0x6dc674,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6dc674,0x6dc705,unknown,zone,between class:Persistent::TaggedClass<Hud::HudLayout>::Persistent and class:SimGui::HudManager
+class:SimGui::HudManager,.data,0x6dc705,0x6dc762,game,core,"6 owned strings, 0 owned globals before them"
+?zone,.data,0x6dc762,0x6dcd4b,unknown,zone,between class:SimGui::HudManager and class:SimGui::HudBitmapCtrl
+class:SimGui::HudBitmapCtrl,.data,0x6dcd4b,0x6dcd5b,game,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6dcd5b,0x6dd61c,unknown,zone,between class:SimGui::HudBitmapCtrl and class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView
+class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,.data,0x6dd61c,0x6ddb94,game,core,"36 owned strings, 16 owned globals before them"
+?zone,.data,0x6ddb94,0x6ddf77,unknown,zone,between class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView and class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage
+class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,.data,0x6ddf77,0x6ded50,game,core,"18 owned strings, 0 owned globals before them"
+?zone,.data,0x6ded50,0x6ded90,unknown,zone,between class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage and class:SimGui::HudMtrIntDamage+SimGui::HudMtrChatRecieve+SimGui::HudMtrSelectPopUp+SimGui::HudMtrTimer
+class:SimGui::HudMtrIntDamage+SimGui::HudMtrChatRecieve+SimGui::HudMtrSelectPopUp+SimGui::HudMtrTimer,.data,0x6ded90,0x6df218,game,core,"8 owned strings, 7 owned globals before them"
+?zone,.data,0x6df218,0x6df3fb,unknown,zone,between class:SimGui::HudMtrIntDamage+SimGui::HudMtrChatRecieve+SimGui::HudMtrSelectPopUp+SimGui::HudMtrTimer and class:SimGui::HudMtrTimer+SimGui::HudMtrCommand
+class:SimGui::HudMtrTimer+SimGui::HudMtrCommand,.data,0x6df3fb,0x6df534,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6df534,0x6df6d3,unknown,zone,between class:SimGui::HudMtrTimer+SimGui::HudMtrCommand and class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp
+class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,.data,0x6df6d3,0x6dfade,game,core,"13 owned strings, 1 owned globals before them"
+class:SimGui::HudDlgPrefPopUp::SimGui,.data,0x6dfade,0x6dfb12,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6dfb12,0x6dfde5,unknown,zone,between class:SimGui::HudDlgPrefPopUp::SimGui and class:SimGui::IRCDelegate
+class:SimGui::IRCDelegate,.data,0x6dfde5,0x6dfdef,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::IRCDelegate::SimGui+SimGui::IRCDelegate,.data,0x6dfdef,0x6dfefa,game,core,"18 owned strings, 0 owned globals before them"
+?zone,.data,0x6dfefa,0x6dff04,unknown,zone,between class:SimGui::IRCDelegate::SimGui+SimGui::IRCDelegate and dlgIRCChat.cpp
+program/code/dlgIRCChat.cpp,.data,0x6dff04,0x6e0242,game,core,"54 owned strings, 0 owned globals before them"
+?zone,.data,0x6e0242,0x6e040b,unknown,zone,between dlgIRCChat.cpp and class:SimGui::Delegate
+class:SimGui::Delegate,.data,0x6e040b,0x6e04a4,engine,core,"8 owned strings, 0 owned globals before them"
+class:SimGui::HostDelegate::Persistent+SimGui::JoinDelegate::Persistent+SimGui::SplashDelegate::Persistent+SimGui::OptionsDelegate::Persistent+SimGui::MainMenuDelegate::Persistent+SimGui::PlayDelegate::Persistent+SimGui::DedicatedDelegate::Persistent+SimGui::WaitRoomDelegate::Persistent+SimGui::RecPlayerDelegate::Persistent+SimGui::SPMainDelegate::Persistent+SimGui::IntroDelegate::Persistent+SimGui::LoadingDelegate::Persistent+SimGui::VehLabDelegate::Persistent+SimGui::VehDepotDelegate::Persistent+SimGui::OmniwebDelegate::Persistent+SimGui::ProfileDelegate::Persistent+SimGui::SaveLoadDelegate::Persistent+SimGui::RecruitDelegate::Persistent+SimGui::DebriefDelegate::Persistent+SimGui::SmkCinDelegate::Persistent+SimGui::MapViewDelegate::Persistent+SimGui::InputConfigDelegate::Persistent+SimGui::TrainingDelegate::Persistent+SimGui::IRCDelegate::Persistent+SimGui::ScrambleDelegate::Persistent+SimGui::TheTeamDelegate::Persistent+SimGui::TutorialDelegate::Persistent,.data,0x6e04a4,0x6e1580,engine,core,"27 owned strings, 108 owned globals before them"
+?zone,.data,0x6e1580,0x6e1593,unknown,zone,between class:SimGui::HostDelegate::Persistent+SimGui::JoinDelegate::Persistent+SimGui::SplashDelegate::Persistent+SimGui::OptionsDelegate::Persistent+SimGui::MainMenuDelegate::Persistent+SimGui::PlayDelegate::Persistent+SimGui::DedicatedDelegate::Persistent+SimGui::WaitRoomDelegate::Persistent+SimGui::RecPlayerDelegate::Persistent+SimGui::SPMainDelegate::Persistent+SimGui::IntroDelegate::Persistent+SimGui::LoadingDelegate::Persistent+SimGui::VehLabDelegate::Persistent+SimGui::VehDepotDelegate::Persistent+SimGui::OmniwebDelegate::Persistent+SimGui::ProfileDelegate::Persistent+SimGui::SaveLoadDelegate::Persistent+SimGui::RecruitDelegate::Persistent+SimGui::DebriefDelegate::Persistent+SimGui::SmkCinDelegate::Persistent+SimGui::MapViewDelegate::Persistent+SimGui::InputConfigDelegate::Persistent+SimGui::TrainingDelegate::Persistent+SimGui::IRCDelegate::Persistent+SimGui::ScrambleDelegate::Persistent+SimGui::TheTeamDelegate::Persistent+SimGui::TutorialDelegate::Persistent and class:Persistent::TaggedClass<SimGui::TutorialDelegate>::Persistent
+class:Persistent::TaggedClass<SimGui::TutorialDelegate>::Persistent,.data,0x6e1593,0x6e159b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::TheTeamDelegate>::Persistent,.data,0x6e159b,0x6e15a3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::ScrambleDelegate>::Persistent,.data,0x6e15a3,0x6e15ab,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::IRCDelegate>::Persistent,.data,0x6e15ab,0x6e15b3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::TrainingDelegate>::Persistent,.data,0x6e15b3,0x6e15bb,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::InputConfigDelegate>::Persistent,.data,0x6e15bb,0x6e15c3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::MapViewDelegate>::Persistent,.data,0x6e15c3,0x6e15cb,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::SmkCinDelegate>::Persistent,.data,0x6e15cb,0x6e15d3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::DebriefDelegate>::Persistent,.data,0x6e15d3,0x6e15db,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::RecruitDelegate>::Persistent,.data,0x6e15db,0x6e15e3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::SaveLoadDelegate>::Persistent,.data,0x6e15e3,0x6e15eb,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::ProfileDelegate>::Persistent,.data,0x6e15eb,0x6e15f3,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::OmniwebDelegate>::Persistent,.data,0x6e15f3,0x6e15fb,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::VehDepotDelegate>::Persistent,.data,0x6e15fb,0x6e1603,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::VehLabDelegate>::Persistent,.data,0x6e1603,0x6e160b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::LoadingDelegate>::Persistent,.data,0x6e160b,0x6e1613,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::IntroDelegate>::Persistent,.data,0x6e1613,0x6e161b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::SPMainDelegate>::Persistent,.data,0x6e161b,0x6e1623,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::RecPlayerDelegate>::Persistent,.data,0x6e1623,0x6e162b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::WaitRoomDelegate>::Persistent,.data,0x6e162b,0x6e1633,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::DedicatedDelegate>::Persistent,.data,0x6e1633,0x6e163b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::PlayDelegate>::Persistent,.data,0x6e163b,0x6e1643,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::MainMenuDelegate>::Persistent,.data,0x6e1643,0x6e164b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::OptionsDelegate>::Persistent,.data,0x6e164b,0x6e1653,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::SplashDelegate>::Persistent,.data,0x6e1653,0x6e165b,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::JoinDelegate>::Persistent,.data,0x6e165b,0x6e1663,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimGui::HostDelegate>::Persistent,.data,0x6e1663,0x6e166b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e166b,0x6e20d3,unknown,zone,between class:Persistent::TaggedClass<SimGui::HostDelegate>::Persistent and class:SimGui::ProfileDelegate
+class:SimGui::ProfileDelegate,.data,0x6e20d3,0x6e20dd,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::ProfileDelegate::SimGui,.data,0x6e20dd,0x6e20fb,engine,core,"4 owned strings, 0 owned globals before them"
+class:SimGui::ProfileDelegate,.data,0x6e20fb,0x6e2118,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6e2118,0x6e2203,unknown,zone,between class:SimGui::ProfileDelegate and class:SimGui::RecruitDelegate
+class:SimGui::RecruitDelegate,.data,0x6e2203,0x6e2220,game,core,"2 owned strings, 0 owned globals before them"
+class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui,.data,0x6e2220,0x6e32b5,game,core,"173 owned strings, 0 owned globals before them"
+?zone,.data,0x6e32b5,0x6e3394,unknown,zone,between class:SimGui::RecruitDelegate+SimGui::HostDelegate+SimGui::HostDelegate::SimGui and class:SimGui::JoinDelegate+SimGui::JoinDelegate::SimGui
+class:SimGui::JoinDelegate+SimGui::JoinDelegate::SimGui,.data,0x6e3394,0x6e399d,game,core,"78 owned strings, 2 owned globals before them"
+?zone,.data,0x6e399d,0x6e3a7c,unknown,zone,between class:SimGui::JoinDelegate+SimGui::JoinDelegate::SimGui and class:SimGui::SplashDelegate
+class:SimGui::SplashDelegate,.data,0x6e3a7c,0x6e3b76,game,core,"7 owned strings, 2 owned globals before them"
+class:SimGui::SplashDelegate::SimGui,.data,0x6e3b76,0x6e3d0d,engine,core,"20 owned strings, 0 owned globals before them"
+?zone,.data,0x6e3d0d,0x6e3d28,unknown,zone,between class:SimGui::SplashDelegate::SimGui and class:SimGui::OptionsDelegate+SimGui::OptionsDelegate::SimGui
+class:SimGui::OptionsDelegate+SimGui::OptionsDelegate::SimGui,.data,0x6e3d28,0x6e49f0,engine,core,"151 owned strings, 5 owned globals before them"
+?zone,.data,0x6e49f0,0x6e4acc,unknown,zone,between class:SimGui::OptionsDelegate+SimGui::OptionsDelegate::SimGui and class:SimGui::MainMenuDelegate
+class:SimGui::MainMenuDelegate,.data,0x6e4acc,0x6e4dfd,engine,core,"40 owned strings, 1 owned globals before them"
+?zone,.data,0x6e4dfd,0x6e4e17,unknown,zone,between class:SimGui::MainMenuDelegate and class:SimGui::PlayDelegate
+class:SimGui::PlayDelegate,.data,0x6e4e17,0x6e4e53,game,core,"4 owned strings, 0 owned globals before them"
+class:SimGui::PlayDelegate::SimGui,.data,0x6e4e53,0x6e4e85,engine,core,"3 owned strings, 0 owned globals before them"
+class:SimGui::PlayDelegate,.data,0x6e4e85,0x6e4ef4,game,core,"6 owned strings, 0 owned globals before them"
+class:SimGui::PlayDelegate::SimGui,.data,0x6e4ef4,0x6e4f97,engine,core,"9 owned strings, 0 owned globals before them"
+?zone,.data,0x6e4f97,0x6e507d,unknown,zone,between class:SimGui::PlayDelegate::SimGui and class:SimGui::DedicatedDelegate
+class:SimGui::DedicatedDelegate,.data,0x6e507d,0x6e5094,game,core,"2 owned strings, 0 owned globals before them"
+class:SimGui::DedicatedDelegate::SimGui,.data,0x6e5094,0x6e50d2,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6e50d2,0x6e50d4,unknown,zone,between class:SimGui::DedicatedDelegate::SimGui and class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui
+class:SimGui::WaitRoomDelegate+SimGui::WaitRoomDelegate::SimGui+SimGui::RecPlayerDelegate::SimGui,.data,0x6e50d4,0x6e55f7,game,core,"47 owned strings, 3 owned globals before them"
+class:SimGui::RecPlayerDelegate,.data,0x6e55f7,0x6e56db,game,core,"11 owned strings, 0 owned globals before them"
+class:SimGui::RecPlayerDelegate::SimGui,.data,0x6e56db,0x6e5814,engine,core,"14 owned strings, 0 owned globals before them"
+?zone,.data,0x6e5814,0x6e58fc,unknown,zone,between class:SimGui::RecPlayerDelegate::SimGui and class:SimGui::SPMainDelegate
+class:SimGui::SPMainDelegate,.data,0x6e58fc,0x6e5c99,game,core,"42 owned strings, 1 owned globals before them"
+class:SimGui::SPMainDelegate::SimGui,.data,0x6e5c99,0x6e5dc3,engine,core,"16 owned strings, 0 owned globals before them"
+?zone,.data,0x6e5dc3,0x6e5ea5,unknown,zone,between class:SimGui::SPMainDelegate::SimGui and class:SimGui::IntroDelegate
+class:SimGui::IntroDelegate,.data,0x6e5ea5,0x6e5eb8,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::IntroDelegate,.data,0x6e5eb8,0x6e5ec2,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e5ec2,0x6e5ed3,unknown,zone,between class:SimGui::IntroDelegate and class:SimGui::LoadingDelegate
+class:SimGui::LoadingDelegate,.data,0x6e5ed3,0x6e5ee2,game,core,"2 owned strings, 0 owned globals before them"
+class:SimGui::LoadingDelegate::SimGui,.data,0x6e5ee2,0x6e5f08,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6e5f08,0x6e5f17,unknown,zone,between class:SimGui::LoadingDelegate::SimGui and class:SimGui::VehLabDelegate
+class:SimGui::VehLabDelegate,.data,0x6e5f17,0x6e5f79,game,core,"5 owned strings, 0 owned globals before them"
+class:SimGui::VehLabDelegate::SimGui,.data,0x6e5f79,0x6e5fc0,engine,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x6e5fc0,0x6e60ab,unknown,zone,between class:SimGui::VehLabDelegate::SimGui and class:SimGui::VehDepotDelegate
+class:SimGui::VehDepotDelegate,.data,0x6e60ab,0x6e60c8,game,core,"2 owned strings, 0 owned globals before them"
+class:SimGui::VehDepotDelegate,.data,0x6e60c8,0x6e60d2,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::VehDepotDelegate::SimGui,.data,0x6e60d2,0x6e60e4,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e60e4,0x6e61cf,unknown,zone,between class:SimGui::VehDepotDelegate::SimGui and class:SimGui::OmniwebDelegate
+class:SimGui::OmniwebDelegate,.data,0x6e61cf,0x6e61d9,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e61d9,0x6e62c7,unknown,zone,between class:SimGui::OmniwebDelegate and class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate
+class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate,.data,0x6e62c7,0x6e641b,game,core,"18 owned strings, 0 owned globals before them"
+?zone,.data,0x6e641b,0x6e6507,unknown,zone,between class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate and class:SimGui::DebriefDelegate::SimGui
+class:SimGui::DebriefDelegate::SimGui,.data,0x6e6507,0x6e6519,engine,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::DebriefDelegate,.data,0x6e6519,0x6e656b,game,core,"5 owned strings, 0 owned globals before them"
+class:SimGui::DebriefDelegate::SimGui,.data,0x6e656b,0x6e6600,engine,core,"16 owned strings, 4 owned globals before them"
+?zone,.data,0x6e6600,0x6e66eb,unknown,zone,between class:SimGui::DebriefDelegate::SimGui and class:SimGui::SmkCinDelegate
+class:SimGui::SmkCinDelegate,.data,0x6e66eb,0x6e66fe,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::SmkCinDelegate,.data,0x6e66fe,0x6e6708,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e6708,0x6e6717,unknown,zone,between class:SimGui::SmkCinDelegate and class:SimGui::MapViewDelegate
+class:SimGui::MapViewDelegate,.data,0x6e6717,0x6e672a,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::MapViewDelegate,.data,0x6e672a,0x6e6747,game,core,"2 owned strings, 0 owned globals before them"
+class:SimGui::MapViewDelegate::SimGui,.data,0x6e6747,0x6e6759,engine,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::MapViewDelegate,.data,0x6e6759,0x6e67ff,game,core,"8 owned strings, 0 owned globals before them"
+?zone,.data,0x6e67ff,0x6e68e4,unknown,zone,between class:SimGui::MapViewDelegate and class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui
+class:SimGui::InputConfigDelegate+SimGui::InputConfigDelegate::SimGui+SimGui::TrainingDelegate::SimGui,.data,0x6e68e4,0x6e6cbd,game,core,"37 owned strings, 3 owned globals before them"
+class:SimGui::TrainingDelegate,.data,0x6e6cbd,0x6e6d4f,game,core,"9 owned strings, 0 owned globals before them"
+?zone,.data,0x6e6d4f,0x6e6e3f,unknown,zone,between class:SimGui::TrainingDelegate and class:SimGui::TheTeamDelegate
+class:SimGui::TheTeamDelegate,.data,0x6e6e3f,0x6e6e49,game,core,"1 owned strings, 0 owned globals before them"
+class:SimGui::TheTeamDelegate::SimGui,.data,0x6e6e49,0x6e6e56,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e6e56,0x6e6e5d,unknown,zone,between class:SimGui::TheTeamDelegate::SimGui and class:SimGui::TutorialDelegate
+class:SimGui::TutorialDelegate,.data,0x6e6e5d,0x6e6e67,game,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e6e67,0x6e6e70,unknown,zone,between class:SimGui::TutorialDelegate and snowfall.cpp
+program/code/snowfall.cpp,.data,0x6e6e70,0x6e7003,game,core,"1 owned strings, 13 owned globals before them"
+class:Persistent::TaggedClass<Snowfall>::Persistent,.data,0x6e7003,0x6e700b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e700b,0x6e70b9,unknown,zone,between class:Persistent::TaggedClass<Snowfall>::Persistent and class:SimGui::RecordingController
+class:SimGui::RecordingController,.data,0x6e70b9,0x6e70e1,game,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6e70e1,0x6e722b,unknown,zone,between class:SimGui::RecordingController and class:ChatPlugin
+class:ChatPlugin,.data,0x6e722b,0x6e73b6,game,core,"22 owned strings, 0 owned globals before them"
+?zone,.data,0x6e73b6,0x6e73bc,unknown,zone,between class:ChatPlugin and class:SimSoundCockpit
+class:SimSoundCockpit,.data,0x6e73bc,0x6e7454,game,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6e7454,0x6e7467,unknown,zone,between class:SimSoundCockpit and class:Persistent::TaggedClass<SimSoundCockpit>::Persistent
+class:Persistent::TaggedClass<SimSoundCockpit>::Persistent,.data,0x6e7467,0x6e746f,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e746f,0x6e74f0,unknown,zone,between class:Persistent::TaggedClass<SimSoundCockpit>::Persistent and FearDynamicDataPlugin.cpp
+program/code/FearDynamicDataPlugin.cpp,.data,0x6e74f0,0x6e82df,game,core,"267 owned strings, 1 owned globals before them"
+?zone,.data,0x6e82df,0x6e8648,unknown,zone,between FearDynamicDataPlugin.cpp and class:SaveGame::Pilot+SaveGame::Inventory+SaveGame::Campaign+SaveGame
+class:SaveGame::Pilot+SaveGame::Inventory+SaveGame::Campaign+SaveGame,.data,0x6e8648,0x6e89ac,game,core,"41 owned strings, 2 owned globals before them"
+?zone,.data,0x6e89ac,0x6e89b0,unknown,zone,between class:SaveGame::Pilot+SaveGame::Inventory+SaveGame::Campaign+SaveGame and class:ChatScheduler
+class:ChatScheduler,.data,0x6e89b0,0x6e8cc8,game,core,"6 owned strings, 12 owned globals before them"
+class:Persistent::TaggedClass<ChatScheduler>::Persistent,.data,0x6e8cc8,0x6e8cd0,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ChatDispatcher>::Persistent,.data,0x6e8cd0,0x6e8cd8,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ChannelEvent>::Persistent,.data,0x6e8cd8,0x6e8ce0,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ChatEvent>::Persistent,.data,0x6e8ce0,0x6e8ce8,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e8ce8,0x6e8e8c,unknown,zone,between class:Persistent::TaggedClass<ChatEvent>::Persistent and class:SSIRCClient
+class:SSIRCClient,.data,0x6e8e8c,0x6e8f5a,game,core,"4 owned strings, 3 owned globals before them"
+?zone,.data,0x6e8f5a,0x6e9010,unknown,zone,between class:SSIRCClient and class:ShellMusic
+class:ShellMusic,.data,0x6e9010,0x6e90d9,game,core,"2 owned strings, 4 owned globals before them"
+class:Persistent::TaggedClass<ShellMusic>::Persistent,.data,0x6e90d9,0x6e90e1,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e90e1,0x6e91e8,unknown,zone,between class:Persistent::TaggedClass<ShellMusic>::Persistent and base.cpp
+darkstar/Core/code/base.cpp,.data,0x6e91e8,0x6e923f,engine,core,"1 owned strings, 1 owned globals before them"
+program/code/f_base.cpp,.data,0x6e923f,0x6e928b,game,core,"3 owned strings, 1 owned globals before them"
+?zone,.data,0x6e928b,0x6e98c8,unknown,zone,between f_base.cpp and registry.cpp
+darkstar/Core/code/registry.cpp,.data,0x6e98c8,0x6e991d,engine,core,"5 owned strings, 1 owned globals before them"
+?zone,.data,0x6e991d,0x6e9968,unknown,zone,between registry.cpp and class:BlockStream+BlockRWStream+BlockRStream
+class:BlockStream+BlockRWStream+BlockRStream,.data,0x6e9968,0x6e99a8,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6e99a8,0x6e9a4c,unknown,zone,between class:BlockStream+BlockRWStream+BlockRStream and filwstrm.cpp
+darkstar/Core/code/filwstrm.cpp,.data,0x6e9a4c,0x6e9a9f,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6e9a9f,0x6e9adc,unknown,zone,between filwstrm.cpp and class:FileWStream
+class:FileWStream,.data,0x6e9adc,0x6e9b30,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6e9b30,0x6e9b78,unknown,zone,between class:FileWStream and class:LZHRStream+LZHWStream
+class:LZHRStream+LZHWStream,.data,0x6e9b78,0x6e9e74,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6e9e74,0x6e9ecc,unknown,zone,between class:LZHRStream+LZHWStream and resManager.cpp
+darkstar/Core/code/resManager.cpp,.data,0x6e9ecc,0x6e9efc,engine,core,"4 owned strings, 3 owned globals before them"
+?zone,.data,0x6e9efc,0x6e9f50,unknown,zone,between resManager.cpp and class:RLERStream
+class:RLERStream,.data,0x6e9f50,0x6e9f54,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e9f54,0x6e9f8c,unknown,zone,between class:RLERStream and class:RLEWStream
+class:RLEWStream,.data,0x6e9f8c,0x6e9f90,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6e9f90,0x6e9ff8,unknown,zone,between class:RLEWStream and class:VolumeStream+VolumeRWStream+VolumeRStream
+class:VolumeStream+VolumeRWStream+VolumeRStream,.data,0x6e9ff8,0x6ea108,engine,core,"5 owned strings, 1 owned globals before them"
+?zone,.data,0x6ea108,0x6ea154,unknown,zone,between class:VolumeStream+VolumeRWStream+VolumeRStream and class:Persistent::Base
+class:Persistent::Base,.data,0x6ea154,0x6ea164,engine,core,"2 owned strings, 1 owned globals before them"
+?zone,.data,0x6ea164,0x6ea1dc,unknown,zone,between class:Persistent::Base and gwBase.cpp
+darkstar/Window/Code/gwBase.cpp,.data,0x6ea1dc,0x6ea282,engine,core,"6 owned strings, 1 owned globals before them"
+?zone,.data,0x6ea282,0x6ea4b4,unknown,zone,between gwBase.cpp and gwCanvas.cpp
+darkstar/Window/Code/gwCanvas.cpp,.data,0x6ea4b4,0x6ea4fb,engine,core,"3 owned strings, 14 owned globals before them"
+?zone,.data,0x6ea4fb,0x6ea744,unknown,zone,between gwCanvas.cpp and class:GWDialog
+class:GWDialog,.data,0x6ea744,0x6ea771,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6ea771,0x6ea9d8,unknown,zone,between class:GWDialog and GWTreeView.cpp
+darkstar/Window/Code/GWTreeView.cpp,.data,0x6ea9d8,0x6ea9fe,engine,core,"5 owned strings, 0 owned globals before them"
+?zone,.data,0x6ea9fe,0x6eaa3c,unknown,zone,between GWTreeView.cpp and class:SimTerrain::RenderImage
+class:SimTerrain::RenderImage,.data,0x6eaa3c,0x6eaad4,engine,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6eaad4,0x6eae23,unknown,zone,between class:SimTerrain::RenderImage and class:Persistent::TaggedClass<SimTerrain>::Persistent
+class:Persistent::TaggedClass<SimTerrain>::Persistent,.data,0x6eae23,0x6eae2b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6eae2b,0x6eafb2,unknown,zone,between class:Persistent::TaggedClass<SimTerrain>::Persistent and simSky.cpp
+darkstar/SimObjects/Code/simSky.cpp,.data,0x6eafb2,0x6eb05f,engine,core,"10 owned strings, 0 owned globals before them"
+?zone,.data,0x6eb05f,0x6eb188,unknown,zone,between simSky.cpp and simTreeView.cpp
+darkstar/Sim/code/simTreeView.cpp,.data,0x6eb188,0x6eb31b,engine,core,"43 owned strings, 0 owned globals before them"
+?zone,.data,0x6eb31b,0x6eb980,unknown,zone,between simTreeView.cpp and simToolwin.cpp
+darkstar/Sim/code/simToolwin.cpp,.data,0x6eb980,0x6eb9de,engine,core,"6 owned strings, 0 owned globals before them"
+?zone,.data,0x6eb9de,0x6eb9df,unknown,zone,between simToolwin.cpp and class:SimToolWindow
+class:SimToolWindow,.data,0x6eb9df,0x6eb9ea,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6eb9ea,0x6ebc84,unknown,zone,between class:SimToolWindow and WinTools.cpp
+darkstar/Sim/code/WinTools.cpp,.data,0x6ebc84,0x6ebedf,engine,core,"1 owned strings, 2 owned globals before them"
+?zone,.data,0x6ebedf,0x6ec096,unknown,zone,between WinTools.cpp and class:SimPalette
+class:SimPalette,.data,0x6ec096,0x6ec0bf,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6ec0bf,0x6ec140,unknown,zone,between class:SimPalette and simBase.cpp
+darkstar/Sim/code/simBase.cpp,.data,0x6ec140,0x6ec40c,engine,core,"15 owned strings, 0 owned globals before them"
+?zone,.data,0x6ec40c,0x6ec574,unknown,zone,between simBase.cpp and simGuiConsolePlugin.cpp
+darkstar/Sim/code/simGuiConsolePlugin.cpp,.data,0x6ec574,0x6ec764,engine,core,"34 owned strings, 2 owned globals before them"
+?zone,.data,0x6ec764,0x6ec778,unknown,zone,between simGuiConsolePlugin.cpp and class:SimMessageEvent
+class:SimMessageEvent,.data,0x6ec778,0x6ec810,engine,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x6ec810,0x6ec814,unknown,zone,between class:SimMessageEvent and class:Persistent::TaggedClass<SimMessageEvent>::Persistent
+class:Persistent::TaggedClass<SimMessageEvent>::Persistent,.data,0x6ec814,0x6ec81c,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ec81c,0x6ec858,unknown,zone,between class:Persistent::TaggedClass<SimMessageEvent>::Persistent and class:SimCollisionImage+SimCollisionSphereImage+SimCollisionBoxImage+SimCollisionLineImage+SimCollisionTubeImage
+class:SimCollisionImage+SimCollisionSphereImage+SimCollisionBoxImage+SimCollisionLineImage+SimCollisionTubeImage,.data,0x6ec858,0x6ec870,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6ec870,0x6ec89c,unknown,zone,between class:SimCollisionImage+SimCollisionSphereImage+SimCollisionBoxImage+SimCollisionLineImage+SimCollisionTubeImage and class:SimMovement
+class:SimMovement,.data,0x6ec89c,0x6ec8b0,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6ec8b0,0x6eca31,unknown,zone,between class:SimMovement and simCanvas.cpp
+darkstar/Sim/code/simCanvas.cpp,.data,0x6eca31,0x6ecaad,engine,core,"6 owned strings, 0 owned globals before them"
+?zone,.data,0x6ecaad,0x6ecabc,unknown,zone,between simCanvas.cpp and class:SimCanvas
+class:SimCanvas,.data,0x6ecabc,0x6ecaf4,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6ecaf4,0x6ecdd4,unknown,zone,between class:SimCanvas and simVolume.cpp
+darkstar/Sim/code/simVolume.cpp,.data,0x6ecdd4,0x6ece98,engine,core,"2 owned strings, 2 owned globals before them"
+class:Persistent::TaggedClass<SimVolume>::Persistent,.data,0x6ece98,0x6ecea0,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ecea0,0x6ecfb4,unknown,zone,between class:Persistent::TaggedClass<SimVolume>::Persistent and class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler
+class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler,.data,0x6ecfb4,0x6ed152,engine,core,"3 owned strings, 13 owned globals before them"
+?zone,.data,0x6ed152,0x6ed1c7,unknown,zone,between class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler and class:Persistent::TaggedClass<SimActionMap>::Persistent
+class:Persistent::TaggedClass<SimActionMap>::Persistent,.data,0x6ed1c7,0x6ed1cf,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimActionEvent>::Persistent,.data,0x6ed1cf,0x6ed1d7,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ed1d7,0x6ed2dc,unknown,zone,between class:Persistent::TaggedClass<SimActionEvent>::Persistent and class:SimNetObject
+class:SimNetObject,.data,0x6ed2dc,0x6ed2e5,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ed2e5,0x6ed379,unknown,zone,between class:SimNetObject and simWorld.cpp
+darkstar/Sim/code/simWorld.cpp,.data,0x6ed379,0x6ed385,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ed385,0x6ed394,unknown,zone,between simWorld.cpp and class:SimWorld
+class:SimWorld,.data,0x6ed394,0x6ed398,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ed398,0x6ed608,unknown,zone,between class:SimWorld and simGame.cpp
+darkstar/Sim/code/simGame.cpp,.data,0x6ed608,0x6ee22a,engine,core,"123 owned strings, 2 owned globals before them"
+class:Persistent::TaggedClass<SimPalette>::Persistent,.data,0x6ee22a,0x6ee232,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6ee232,0x6ee3a8,unknown,zone,between class:Persistent::TaggedClass<SimPalette>::Persistent and simInput.cpp
+darkstar/Sim/code/simInput.cpp,.data,0x6ee3a8,0x6eec80,engine,core,"3 owned strings, 2 owned globals before them"
+?zone,.data,0x6eec80,0x6eed5c,unknown,zone,between simInput.cpp and simInputDevice.cpp
+darkstar/Sim/code/simInputDevice.cpp,.data,0x6eed5c,0x6eed95,engine,core,"4 owned strings, 5 owned globals before them"
+?zone,.data,0x6eed95,0x6eeead,unknown,zone,between simInputDevice.cpp and simConsoleEvent.cpp
+darkstar/Sim/code/simConsoleEvent.cpp,.data,0x6eeead,0x6eeecf,engine,core,"2 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimConsoleScheduler>::Persistent,.data,0x6eeecf,0x6eeed7,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimConsoleEvent>::Persistent,.data,0x6eeed7,0x6eeedf,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6eeedf,0x6ef000,unknown,zone,between class:Persistent::TaggedClass<SimConsoleEvent>::Persistent and inspectWindow.cpp
+darkstar/Sim/code/inspectWindow.cpp,.data,0x6ef000,0x6ef698,engine,core,"76 owned strings, 3 owned globals before them"
+?zone,.data,0x6ef698,0x6efa50,unknown,zone,between inspectWindow.cpp and simPreLoadManager.cpp
+darkstar/Sim/code/simPreLoadManager.cpp,.data,0x6efa50,0x6efa64,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6efa64,0x6efad4,unknown,zone,between simPreLoadManager.cpp and class:SimWinConsolePlugin
+class:SimWinConsolePlugin,.data,0x6efad4,0x6efaf6,engine,core,"3 owned strings, 0 owned globals before them"
+darkstar/SimObjects/Code/simWinConsolePlugin.cpp,.data,0x6efaf6,0x6efb58,engine,core,"6 owned strings, 1 owned globals before them"
+class:SimWinConsolePlugin,.data,0x6efb58,0x6efb6e,engine,core,"1 owned strings, 2 owned globals before them"
+?zone,.data,0x6efb6e,0x6efbad,unknown,zone,between class:SimWinConsolePlugin and shellOpenPlugin.cpp
+darkstar/SimObjects/Code/shellOpenPlugin.cpp,.data,0x6efbad,0x6efcb4,engine,core,"14 owned strings, 0 owned globals before them"
+darkstar/SimObjects/Code/gfxPlugin.cpp,.data,0x6efcb4,0x6f0590,engine,core,"105 owned strings, 2 owned globals before them"
+darkstar/SimObjects/Code/movPlayPlugin.cpp,.data,0x6f0590,0x6f078c,engine,core,"30 owned strings, 0 owned globals before them"
+?zone,.data,0x6f078c,0x6f079b,unknown,zone,between movPlayPlugin.cpp and netPlugin.cpp
+darkstar/SimObjects/Code/netPlugin.cpp,.data,0x6f079b,0x6f090d,engine,core,"19 owned strings, 0 owned globals before them"
+?zone,.data,0x6f090d,0x6f0915,unknown,zone,between netPlugin.cpp and redbookPlugin.cpp
+darkstar/SimObjects/Code/redbookPlugin.cpp,.data,0x6f0915,0x6f14a0,engine,core,"103 owned strings, 0 owned globals before them"
+?zone,.data,0x6f14a0,0x6f21f9,unknown,zone,between redbookPlugin.cpp and simTreePlugin.cpp
+darkstar/SimObjects/Code/simTreePlugin.cpp,.data,0x6f21f9,0x6f2520,engine,core,"23 owned strings, 0 owned globals before them"
+darkstar/SimObjects/Code/soundFXPlugin.cpp,.data,0x6f2520,0x6f2bb3,engine,core,"86 owned strings, 0 owned globals before them"
+?zone,.data,0x6f2bb3,0x6f486a,unknown,zone,between soundFXPlugin.cpp and terrainPlugin.cpp
+darkstar/SimObjects/Code/terrainPlugin.cpp,.data,0x6f486a,0x6f4bc0,engine,core,"26 owned strings, 0 owned globals before them"
+?zone,.data,0x6f4bc0,0x6f4c60,unknown,zone,between terrainPlugin.cpp and movPlay.cpp
+darkstar/SimObjects/Code/movPlay.cpp,.data,0x6f4c60,0x6f4d32,engine,core,"3 owned strings, 7 owned globals before them"
+?zone,.data,0x6f4d32,0x6f4d9c,unknown,zone,between movPlay.cpp and class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>
+class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,.data,0x6f4d9c,0x6f4e6c,engine,core,"3 owned strings, 4 owned globals before them"
+?zone,.data,0x6f4e6c,0x6f4f0c,unknown,zone,between class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent> and simPath.cpp
+darkstar/SimObjects/Code/simPath.cpp,.data,0x6f4f0c,0x6f4f23,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x6f4f23,0x6f4fa4,unknown,zone,between simPath.cpp and simLight.cpp
+darkstar/SimObjects/Code/simLight.cpp,.data,0x6f4fa4,0x6f50f1,engine,core,"15 owned strings, 0 owned globals before them"
+?zone,.data,0x6f50f1,0x6f517f,unknown,zone,between simLight.cpp and MissionSelect.cpp
+darkstar/SimObjects/Code/MissionSelect.cpp,.data,0x6f517f,0x6f5248,engine,core,"9 owned strings, 0 owned globals before them"
+?zone,.data,0x6f5248,0x6f52e0,unknown,zone,between MissionSelect.cpp and class:Sfx::Manager+Sfx::SoundEvent
+class:Sfx::Manager+Sfx::SoundEvent,.data,0x6f52e0,0x6f5499,engine,core,"3 owned strings, 11 owned globals before them"
+class:Persistent::TaggedClass<Sfx::SoundEvent>::Persistent,.data,0x6f5499,0x6f54a1,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f54a1,0x6f5540,unknown,zone,between class:Persistent::TaggedClass<Sfx::SoundEvent>::Persistent and soundFXBuffer.cpp
+darkstar/SimObjects/Code/soundFXBuffer.cpp,.data,0x6f5540,0x6f566e,engine,core,"17 owned strings, 1 owned globals before them"
+?zone,.data,0x6f566e,0x6f5670,unknown,zone,between soundFXBuffer.cpp and class:SimSoundSequenceEvent+SimSoundSequence
+class:SimSoundSequenceEvent+SimSoundSequence,.data,0x6f5670,0x6f5740,engine,core,"2 owned strings, 4 owned globals before them"
+?zone,.data,0x6f5740,0x6f57d0,unknown,zone,between class:SimSoundSequenceEvent+SimSoundSequence and class:SimPath::Persistent+SimLight::Persistent+Persistent::TaggedClass<SimLight>::Persistent
+class:SimPath::Persistent+SimLight::Persistent+Persistent::TaggedClass<SimLight>::Persistent,.data,0x6f57d0,0x6f5918,engine,core,"3 owned strings, 8 owned globals before them"
+class:Persistent::TaggedClass<SimPath>::Persistent,.data,0x6f5918,0x6f5920,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f5920,0x6f5a11,unknown,zone,between class:Persistent::TaggedClass<SimPath>::Persistent and class:SimGui::AnimateBMA
+class:SimGui::AnimateBMA,.data,0x6f5a11,0x6f5a18,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f5a18,0x6f5b70,unknown,zone,between class:SimGui::AnimateBMA and simGuiCanvas.cpp
+darkstar/SimGui/code/simGuiCanvas.cpp,.data,0x6f5b70,0x6f5cc8,engine,core,"19 owned strings, 0 owned globals before them"
+?zone,.data,0x6f5cc8,0x6f62fd,unknown,zone,between simGuiCanvas.cpp and simGuiCtrl.cpp
+darkstar/SimGui/code/simGuiCtrl.cpp,.data,0x6f62fd,0x6f6307,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6f6307,0x6f6438,unknown,zone,between simGuiCtrl.cpp and class:SimGui::HelpCtrl
+class:SimGui::HelpCtrl,.data,0x6f6438,0x6f657e,engine,core,"2 owned strings, 2 owned globals before them"
+class:SimGui::EditControl,.data,0x6f657e,0x6f65a8,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6f65a8,0x6f65ad,unknown,zone,between class:SimGui::EditControl and simGuiActiveCtrl.cpp
+darkstar/SimGui/code/simGuiActiveCtrl.cpp,.data,0x6f65ad,0x6f65ba,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f65ba,0x6f69e9,unknown,zone,between simGuiActiveCtrl.cpp and class:SimGui::TestRadial
+class:SimGui::TestRadial,.data,0x6f69e9,0x6f6a01,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6f6a01,0x6f6b71,unknown,zone,between class:SimGui::TestRadial and class:SimGui::BitmapCtrl
+class:SimGui::BitmapCtrl,.data,0x6f6b71,0x6f6b79,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f6b79,0x6f6cd1,unknown,zone,between class:SimGui::BitmapCtrl and simGuiPaletteCtrl.cpp
+darkstar/SimGui/code/simGuiPaletteCtrl.cpp,.data,0x6f6cd1,0x6f6cd9,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f6cd9,0x6f6e09,unknown,zone,between simGuiPaletteCtrl.cpp and simGuiSimpleText.cpp
+darkstar/SimGui/code/simGuiSimpleText.cpp,.data,0x6f6e09,0x6f6e11,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f6e11,0x6f6f79,unknown,zone,between simGuiSimpleText.cpp and simGuiPlugin.cpp
+darkstar/SimGui/code/simGuiPlugin.cpp,.data,0x6f6f79,0x6f76a3,engine,core,"111 owned strings, 0 owned globals before them"
+?zone,.data,0x6f76a3,0x6f76a4,unknown,zone,between simGuiPlugin.cpp and class:SimGui::EditControl
+class:SimGui::EditControl,.data,0x6f76a4,0x6f8984,engine,core,"30 owned strings, 76 owned globals before them"
+?zone,.data,0x6f8984,0x6f9191,unknown,zone,between class:SimGui::EditControl and simGuiTSCtrl.cpp
+darkstar/SimGui/code/simGuiTSCtrl.cpp,.data,0x6f9191,0x6f9197,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9197,0x6f91a4,unknown,zone,between simGuiTSCtrl.cpp and class:SimGui::TSControl
+class:SimGui::TSControl,.data,0x6f91a4,0x6f9244,engine,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9244,0x6f94f5,unknown,zone,between class:SimGui::TSControl and simGuiBitmapBox.cpp
+darkstar/SimGui/code/simGuiBitmapBox.cpp,.data,0x6f94f5,0x6f9500,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9500,0x6f9629,unknown,zone,between simGuiBitmapBox.cpp and simGuiScrollCtrl.cpp
+darkstar/SimGui/code/simGuiScrollCtrl.cpp,.data,0x6f9629,0x6f9637,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9637,0x6f9e55,unknown,zone,between simGuiScrollCtrl.cpp and class:SimGui::TestCheck
+class:SimGui::TestCheck,.data,0x6f9e55,0x6f9e6d,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9e6d,0x6f9e7c,unknown,zone,between class:SimGui::TestCheck and tagDictionary.cpp
+darkstar/console/code/tagDictionary.cpp,.data,0x6f9e7c,0x6f9f48,engine,core,"8 owned strings, 0 owned globals before them"
+?zone,.data,0x6f9f48,0x6f9f4c,unknown,zone,between tagDictionary.cpp and GRAM.CPP
+darkstar/console/code/GRAM.CPP,.data,0x6f9f4c,0x6fb16c,engine,core,"3 owned strings, 7 owned globals before them"
+?zone,.data,0x6fb16c,0x6fb58c,unknown,zone,between GRAM.CPP and class:IntBinaryExprNode
+class:IntBinaryExprNode,.data,0x6fb58c,0x6fb591,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6fb591,0x6fb5b3,unknown,zone,between class:IntBinaryExprNode and console.cpp
+darkstar/console/code/console.cpp,.data,0x6fb5b3,0x6fb893,engine,core,"55 owned strings, 0 owned globals before them"
+?zone,.data,0x6fb893,0x6fb8b8,unknown,zone,between console.cpp and consoleInternal.cpp
+darkstar/console/code/consoleInternal.cpp,.data,0x6fb8b8,0x6fba4f,engine,core,"18 owned strings, 1 owned globals before them"
+?zone,.data,0x6fba4f,0x6fba50,unknown,zone,between consoleInternal.cpp and eval.cpp
+darkstar/console/code/eval.cpp,.data,0x6fba50,0x6fbabb,engine,core,"11 owned strings, 0 owned globals before them"
+?zone,.data,0x6fbabb,0x6fbae4,unknown,zone,between eval.cpp and class:FunctionDeclStmtNode
+class:FunctionDeclStmtNode,.data,0x6fbae4,0x6fd635,engine,core,"3 owned strings, 17 owned globals before them"
+?zone,.data,0x6fd635,0x6fd6e0,unknown,zone,between class:FunctionDeclStmtNode and grdBlock.cpp
+darkstar/Terrain/Code/grdBlock.cpp,.data,0x6fd6e0,0x6fd73a,engine,core,"7 owned strings, 2 owned globals before them"
+class:Persistent::TaggedClass<GridBlock>::Persistent,.data,0x6fd73a,0x6fd742,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6fd742,0x6fd79e,unknown,zone,between class:Persistent::TaggedClass<GridBlock>::Persistent and grdcollision.cpp
+darkstar/Terrain/Code/grdcollision.cpp,.data,0x6fd79e,0x6fd800,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6fd800,0x6fd8bf,unknown,zone,between grdcollision.cpp and grdFile.cpp
+darkstar/Terrain/Code/grdFile.cpp,.data,0x6fd8bf,0x6fd8e6,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x6fd8e6,0x6fe0e8,unknown,zone,between grdFile.cpp and LS_Cmplx.cpp
+darkstar/Landscape/code/LS_Cmplx.cpp,.data,0x6fe0e8,0x6fe180,engine,core,"4 owned strings, 0 owned globals before them"
+darkstar/Landscape/code/LS_Fill.cpp,.data,0x6fe180,0x6fe4bf,engine,core,"3 owned strings, 0 owned globals before them"
+darkstar/Landscape/code/LS_Fltr.cpp,.data,0x6fe4bf,0x6fe747,engine,core,"16 owned strings, 0 owned globals before them"
+?zone,.data,0x6fe747,0x6fe748,unknown,zone,between LS_Fltr.cpp and LS_IO.cpp
+darkstar/Landscape/code/LS_IO.cpp,.data,0x6fe748,0x6ff018,engine,core,"10 owned strings, 6 owned globals before them"
+darkstar/Landscape/code/LS_Math.cpp,.data,0x6ff018,0x6ff1ce,engine,core,"12 owned strings, 0 owned globals before them"
+?zone,.data,0x6ff1ce,0x6ff1d0,unknown,zone,between LS_Math.cpp and LS_Stack.cpp
+darkstar/Landscape/code/LS_Stack.cpp,.data,0x6ff1d0,0x6ff240,engine,core,"5 owned strings, 0 owned globals before them"
+darkstar/Landscape/code/LSMapper.cpp,.data,0x6ff240,0x6ff428,engine,core,"12 owned strings, 1 owned globals before them"
+?zone,.data,0x6ff428,0x6ff4b2,unknown,zone,between LSMapper.cpp and LSEditor.cpp
+darkstar/Landscape/code/LSEditor.cpp,.data,0x6ff4b2,0x6ff72a,engine,core,"37 owned strings, 0 owned globals before them"
+?zone,.data,0x6ff72a,0x6ffc13,unknown,zone,between LSEditor.cpp and class:LSPlugin
+class:LSPlugin,.data,0x6ffc13,0x6ffc6b,engine,core,"8 owned strings, 0 owned globals before them"
+darkstar/Landscape/code/LSPlugin.cpp,.data,0x6ffc6b,0x6fffa6,engine,core,"23 owned strings, 0 owned globals before them"
+?zone,.data,0x6fffa6,0x6fffa8,unknown,zone,between LSPlugin.cpp and class:ITRGeometry::Persistent+ITRGeometry
+class:ITRGeometry::Persistent+ITRGeometry,.data,0x6fffa8,0x6fffb0,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x6fffb0,0x6fffb4,unknown,zone,between class:ITRGeometry::Persistent+ITRGeometry and class:Persistent::TaggedClass<ITRGeometry>::Persistent
+class:Persistent::TaggedClass<ITRGeometry>::Persistent,.data,0x6fffb4,0x6fffbc,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x6fffbc,0x6ffff8,unknown,zone,between class:Persistent::TaggedClass<ITRGeometry>::Persistent and zedSParse.cpp
+darkstar/Interior/code/zedSParse.cpp,.data,0x6ffff8,0x700062,engine,core,"3 owned strings, 13 owned globals before them"
+?zone,.data,0x700062,0x7000dc,unknown,zone,between zedSParse.cpp and class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting
+class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting,.data,0x7000dc,0x7000e8,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x7000e8,0x7000ec,unknown,zone,between class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting and class:Persistent::TaggedClass<ITRMissionLighting>::Persistent
+class:Persistent::TaggedClass<ITRMissionLighting>::Persistent,.data,0x7000ec,0x7000f4,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<ITRLighting>::Persistent,.data,0x7000f4,0x7000fc,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x7000fc,0x7001a0,unknown,zone,between class:Persistent::TaggedClass<ITRLighting>::Persistent and class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent
+class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent,.data,0x7001a0,0x700251,engine,core,"2 owned strings, 5 owned globals before them"
+?zone,.data,0x700251,0x700328,unknown,zone,between class:ITRShape+ITRShape::Persistent+Persistent::TaggedClass<ITRShape>::Persistent and class:Persistent::TaggedClass<TS::CelAnimMesh>::Persistent
+class:Persistent::TaggedClass<TS::CelAnimMesh>::Persistent,.data,0x700328,0x700330,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x700330,0x700593,unknown,zone,between class:Persistent::TaggedClass<TS::CelAnimMesh>::Persistent and class:Persistent::TaggedClass<TS::MaterialList>::Persistent
+class:Persistent::TaggedClass<TS::MaterialList>::Persistent,.data,0x700593,0x70059b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x70059b,0x7007ac,unknown,zone,between class:Persistent::TaggedClass<TS::MaterialList>::Persistent and class:Shape
+class:Shape,.data,0x7007ac,0x7007d3,engine,core,"2 owned strings, 4 owned globals before them"
+?zone,.data,0x7007d3,0x7008e3,unknown,zone,between class:Shape and class:Persistent::TaggedClass<TS::Shape>::Persistent
+class:Persistent::TaggedClass<TS::Shape>::Persistent,.data,0x7008e3,0x7008eb,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x7008eb,0x7016c4,unknown,zone,between class:Persistent::TaggedClass<TS::Shape>::Persistent and class:GFXSurface
+class:GFXSurface,.data,0x7016c4,0x701768,engine,core,"1 owned strings, 5 owned globals before them"
+?zone,.data,0x701768,0x701860,unknown,zone,between class:GFXSurface and class:GFXGlideDevice+GFXDevice
+class:GFXGlideDevice+GFXDevice,.data,0x701860,0x701a30,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x701a30,0x701a84,unknown,zone,between class:GFXGlideDevice+GFXDevice and glidein.cpp
+darkstar/Dgfx/code/glidein.cpp,.data,0x701a84,0x7024b7,engine,core,"107 owned strings, 107 owned globals before them"
+?zone,.data,0x7024b7,0x7024dc,unknown,zone,between glidein.cpp and gOGLTx.cpp
+darkstar/Dgfx/code/gOGLTx.cpp,.data,0x7024dc,0x7025c7,engine,core,"4 owned strings, 6 owned globals before them"
+?zone,.data,0x7025c7,0x7026b4,unknown,zone,between gOGLTx.cpp and glLoader.cpp
+darkstar/Dgfx/code/glLoader.cpp,.data,0x7026b4,0x703f13,engine,core,"2 owned strings, 3 owned globals before them"
+?zone,.data,0x703f13,0x703f14,unknown,zone,between glLoader.cpp and gsdevice.cpp
+darkstar/Dgfx/code/gsdevice.cpp,.data,0x703f14,0x703f1e,engine,core,"1 owned strings, 1 owned globals before them"
+?zone,.data,0x703f1e,0x703f78,unknown,zone,between gsdevice.cpp and class:GFXMemSurface
+class:GFXMemSurface,.data,0x703f78,0x703f7c,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x703f7c,0x703fbc,unknown,zone,between class:GFXMemSurface and g_cds.cpp
+darkstar/Dgfx/code/g_cds.cpp,.data,0x703fbc,0x7040da,engine,core,"10 owned strings, 9 owned globals before them"
+?zone,.data,0x7040da,0x704128,unknown,zone,between g_cds.cpp and g_ddraw.cpp
+darkstar/Dgfx/code/g_ddraw.cpp,.data,0x704128,0x704557,engine,core,"2 owned strings, 6 owned globals before them"
+?zone,.data,0x704557,0x7045a4,unknown,zone,between g_ddraw.cpp and class:GFXDeviceManager
+class:GFXDeviceManager,.data,0x7045a4,0x70e315,engine,core,"10 owned strings, 154 owned globals before them"
+?zone,.data,0x70e315,0x70e388,unknown,zone,between class:GFXDeviceManager and p_funcs.cpp
+darkstar/Dgfx/code/p_funcs.cpp,.data,0x70e388,0x70e3b6,engine,core,"3 owned strings, 0 owned globals before them"
+?zone,.data,0x70e3b6,0x70e4dc,unknown,zone,between p_funcs.cpp and gOGLDev.cpp
+darkstar/Dgfx/code/gOGLDev.cpp,.data,0x70e4dc,0x70e4fb,engine,core,"2 owned strings, 2 owned globals before them"
+?zone,.data,0x70e4fb,0x70e570,unknown,zone,between gOGLDev.cpp and gOGLSfc.cpp
+darkstar/Dgfx/code/gOGLSfc.cpp,.data,0x70e570,0x70e5ac,engine,core,"2 owned strings, 1 owned globals before them"
+?zone,.data,0x70e5ac,0x70e600,unknown,zone,between gOGLSfc.cpp and class:GFXObsoleteFont
+class:GFXObsoleteFont,.data,0x70e600,0x70e73c,game,core,"2 owned strings, 6 owned globals before them"
+?zone,.data,0x70e73c,0x70e740,unknown,zone,between class:GFXObsoleteFont and class:Persistent::TaggedClass<GFXObsoleteFont>::Persistent
+class:Persistent::TaggedClass<GFXObsoleteFont>::Persistent,.data,0x70e740,0x70e748,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<GFXFont>::Persistent,.data,0x70e748,0x70e750,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x70e750,0x70e820,unknown,zone,between class:Persistent::TaggedClass<GFXFont>::Persistent and class:ResourceTypeGFXPalette+ResourceTypeGFXFont
+class:ResourceTypeGFXPalette+ResourceTypeGFXFont,.data,0x70e820,0x70e8f1,engine,core,"9 owned strings, 36 owned globals before them"
+?zone,.data,0x70e8f1,0x70f164,unknown,zone,between class:ResourceTypeGFXPalette+ResourceTypeGFXFont and simTed.cpp
+darkstar/Ted/Code/simTed.cpp,.data,0x70f164,0x70f78d,engine,core,"79 owned strings, 17 owned globals before them"
+?zone,.data,0x70f78d,0x70f81c,unknown,zone,between simTed.cpp and tedPlugin.cpp
+darkstar/Ted/Code/tedPlugin.cpp,.data,0x70f81c,0x711d59,engine,core,"444 owned strings, 226 owned globals before them"
+class:TedPlugin,.data,0x711d59,0x711d80,engine,core,"4 owned strings, 1 owned globals before them"
+?zone,.data,0x711d80,0x711dd4,unknown,zone,between class:TedPlugin and tedwindow.cpp
+darkstar/Ted/Code/tedwindow.cpp,.data,0x711dd4,0x712498,engine,core,"72 owned strings, 4 owned globals before them"
+?zone,.data,0x712498,0x712b74,unknown,zone,between tedwindow.cpp and simVolumetric.cpp
+darkstar/common/Sim/Code/simVolumetric.cpp,.data,0x712b74,0x712bac,engine,core,"1 owned strings, 4 owned globals before them"
+?zone,.data,0x712bac,0x712cb4,unknown,zone,between simVolumetric.cpp and ircClient.cpp
+darkstar/common/Sim/Code/ircClient.cpp,.data,0x712cb4,0x71346c,engine,core,"103 owned strings, 18 owned globals before them"
+?zone,.data,0x71346c,0x713476,unknown,zone,between ircClient.cpp and class:Persistent::TaggedClass<IRCClient>::Persistent+SimVolumetric::Persistent
+class:Persistent::TaggedClass<IRCClient>::Persistent+SimVolumetric::Persistent,.data,0x713476,0x71347e,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x71347e,0x7135f0,unknown,zone,between class:Persistent::TaggedClass<IRCClient>::Persistent+SimVolumetric::Persistent and ircPlugin.cpp
+darkstar/common/Sim/Code/ircPlugin.cpp,.data,0x7135f0,0x71378f,engine,core,"26 owned strings, 0 owned globals before them"
+?zone,.data,0x71378f,0x7137ce,unknown,zone,between ircPlugin.cpp and class:Session
+class:Session,.data,0x7137ce,0x7137ef,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x7137ef,0x713870,unknown,zone,between class:Session and UDPNet.cpp
+darkstar/DNet/code/UDPNet.cpp,.data,0x713870,0x71394d,engine,core,"11 owned strings, 0 owned globals before them"
+?zone,.data,0x71394d,0x7139b1,unknown,zone,between UDPNet.cpp and VCProtocol.cpp
+darkstar/DNet/code/VCProtocol.cpp,.data,0x7139b1,0x713a97,engine,core,"8 owned strings, 0 owned globals before them"
+?zone,.data,0x713a97,0x713a98,unknown,zone,between VCProtocol.cpp and loopnet.cpp
+darkstar/DNet/code/loopnet.cpp,.data,0x713a98,0x713b3a,engine,core,"6 owned strings, 1 owned globals before them"
+class:LOOPVC,.data,0x713b3a,0x713b4d,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x713b4d,0x713bb0,unknown,zone,between class:LOOPVC and ipxnet.cpp
+darkstar/DNet/code/ipxnet.cpp,.data,0x713bb0,0x713d4a,engine,core,"9 owned strings, 0 owned globals before them"
+class:DNet::IPXTransport,.data,0x713d4a,0x713d59,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x713d59,0x713d5f,unknown,zone,between class:DNet::IPXTransport and class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC
+class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,.data,0x713d5f,0x713d71,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x713d71,0x713de0,unknown,zone,between class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC and netCSDelegate.cpp
+darkstar/Sim/code/netCSDelegate.cpp,.data,0x713de0,0x714242,engine,core,"45 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<Net::CSDelegate>::Persistent,.data,0x714242,0x71424a,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x71424a,0x714338,unknown,zone,between class:Persistent::TaggedClass<Net::CSDelegate>::Persistent and netPacketStream.cpp
+darkstar/Sim/code/netPacketStream.cpp,.data,0x714338,0x71438e,engine,core,"4 owned strings, 4 owned globals before them"
+?zone,.data,0x71438e,0x71441c,unknown,zone,between netPacketStream.cpp and netEventManager.cpp
+darkstar/Sim/code/netEventManager.cpp,.data,0x71441c,0x71443c,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x71443c,0x7144e8,unknown,zone,between netEventManager.cpp and class:Net::GhostManager
+class:Net::GhostManager,.data,0x7144e8,0x714984,engine,core,"1 owned strings, 4 owned globals before them"
+?zone,.data,0x714984,0x7149e2,unknown,zone,between class:Net::GhostManager and class:Persistent::TaggedClass<Net::RemoteCreateEvent>::Persistent
+class:Persistent::TaggedClass<Net::RemoteCreateEvent>::Persistent,.data,0x7149e2,0x7149ea,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x7149ea,0x714abc,unknown,zone,between class:Persistent::TaggedClass<Net::RemoteCreateEvent>::Persistent and class:SimTelnetPlugin
+class:SimTelnetPlugin,.data,0x714abc,0x714bac,engine,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x714bac,0x714bd0,unknown,zone,between class:SimTelnetPlugin and class:SimDamageEvent
+class:SimDamageEvent,.data,0x714bd0,0x714bd4,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x714bd4,0x714bd8,unknown,zone,between class:SimDamageEvent and class:Persistent::TaggedClass<SimDamageEvent>::Persistent
+class:Persistent::TaggedClass<SimDamageEvent>::Persistent,.data,0x714bd8,0x714be0,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x714be0,0x714c07,unknown,zone,between class:Persistent::TaggedClass<SimDamageEvent>::Persistent and simTrigger.cpp
+darkstar/common/Sim/Code/simTrigger.cpp,.data,0x714c07,0x714cc8,engine,core,"14 owned strings, 2 owned globals before them"
+?zone,.data,0x714cc8,0x714da1,unknown,zone,between simTrigger.cpp and esfPlugin.cpp
+darkstar/common/Sim/Code/esfPlugin.cpp,.data,0x714da1,0x714e26,engine,core,"8 owned strings, 0 owned globals before them"
+?zone,.data,0x714e26,0x714e2d,unknown,zone,between esfPlugin.cpp and simMarker.cpp
+darkstar/common/Sim/Code/simMarker.cpp,.data,0x714e2d,0x714e37,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x714e37,0x715000,unknown,zone,between simMarker.cpp and simShape.cpp
+darkstar/common/Sim/Code/simShape.cpp,.data,0x715000,0x715019,engine,core,"2 owned strings, 1 owned globals before them"
+?zone,.data,0x715019,0x71511c,unknown,zone,between simShape.cpp and simShapePlugin.cpp
+darkstar/common/Sim/Code/simShapePlugin.cpp,.data,0x71511c,0x71512b,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x71512b,0x7151b8,unknown,zone,between simShapePlugin.cpp and class:SimShapeGroup+SimShapeGroupRep
+class:SimShapeGroup+SimShapeGroupRep,.data,0x7151b8,0x7151bc,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x7151bc,0x71527e,unknown,zone,between class:SimShapeGroup+SimShapeGroupRep and simMovingShape.cpp
+darkstar/common/Sim/Code/simMovingShape.cpp,.data,0x71527e,0x715290,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x715290,0x715390,unknown,zone,between simMovingShape.cpp and simInteriorShape.cpp
+darkstar/common/Sim/Code/simInteriorShape.cpp,.data,0x715390,0x71543d,engine,core,"2 owned strings, 3 owned globals before them"
+?zone,.data,0x71543d,0x7155cc,unknown,zone,between simInteriorShape.cpp and simTSShape.cpp
+darkstar/common/Sim/Code/simTSShape.cpp,.data,0x7155cc,0x7155f4,engine,core,"2 owned strings, 2 owned globals before them"
+?zone,.data,0x7155f4,0x715708,unknown,zone,between simTSShape.cpp and class:SimTrigger::Persistent+SimMarker::Persistent+SimSoundSource::Persistent+SimDropPoint::Persistent+SimMagnet::Persistent+SimInteriorShape::Persistent+SimShapeGroupRep::Persistent+SimShapeGroup::Persistent+Persistent::TaggedClass<SimShapeGroup>::Persistent
+class:SimTrigger::Persistent+SimMarker::Persistent+SimSoundSource::Persistent+SimDropPoint::Persistent+SimMagnet::Persistent+SimInteriorShape::Persistent+SimShapeGroupRep::Persistent+SimShapeGroup::Persistent+Persistent::TaggedClass<SimShapeGroup>::Persistent,.data,0x715708,0x715ce8,engine,core,"11 owned strings, 32 owned globals before them"
+?zone,.data,0x715ce8,0x715ea9,unknown,zone,between class:SimTrigger::Persistent+SimMarker::Persistent+SimSoundSource::Persistent+SimDropPoint::Persistent+SimMagnet::Persistent+SimInteriorShape::Persistent+SimShapeGroupRep::Persistent+SimShapeGroup::Persistent+Persistent::TaggedClass<SimShapeGroup>::Persistent and class:SimExplosion+SimExplosion::Persistent+Persistent::TaggedClass<SimExplosion>::Persistent
+class:SimExplosion+SimExplosion::Persistent+Persistent::TaggedClass<SimExplosion>::Persistent,.data,0x715ea9,0x715f5d,engine,core,"2 owned strings, 5 owned globals before them"
+?zone,.data,0x715f5d,0x716046,unknown,zone,between class:SimExplosion+SimExplosion::Persistent+Persistent::TaggedClass<SimExplosion>::Persistent and simExplosionTable.cpp
+darkstar/SimObjects/Code/simExplosionTable.cpp,.data,0x716046,0x71609d,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x71609d,0x716110,unknown,zone,between simExplosionTable.cpp and class:SimExplosionCloud
+class:SimExplosionCloud,.data,0x716110,0x7161a8,engine,core,"1 owned strings, 3 owned globals before them"
+?zone,.data,0x7161a8,0x7161ac,unknown,zone,between class:SimExplosionCloud and class:Persistent::TaggedClass<SimExplosionCloud>::Persistent
+class:Persistent::TaggedClass<SimExplosionCloud>::Persistent,.data,0x7161ac,0x7161b4,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x7161b4,0x7161e0,unknown,zone,between class:Persistent::TaggedClass<SimExplosionCloud>::Persistent and class:SimDebrisCloud
+class:SimDebrisCloud,.data,0x7161e0,0x7165a4,engine,core,"2 owned strings, 22 owned globals before them"
+?zone,.data,0x7165a4,0x71660a,unknown,zone,between class:SimDebrisCloud and class:Persistent::TaggedClass<SimDebrisCloud>::Persistent
+class:Persistent::TaggedClass<SimDebrisCloud>::Persistent,.data,0x71660a,0x716612,engine,core,"1 owned strings, 0 owned globals before them"
+class:Persistent::TaggedClass<SimDebris>::Persistent,.data,0x716612,0x71661a,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x71661a,0x716b18,unknown,zone,between class:Persistent::TaggedClass<SimDebris>::Persistent and class:SimFireTable::Persistent+Persistent::TaggedClass<SimFireTable>::Persistent
+class:SimFireTable::Persistent+Persistent::TaggedClass<SimFireTable>::Persistent,.data,0x716b18,0x716c16,engine,core,"3 owned strings, 3 owned globals before them"
+class:Persistent::TaggedClass<SimFire>::Persistent,.data,0x716c16,0x716c1e,engine,core,"1 owned strings, 0 owned globals before them"
+?zone,.data,0x716c1e,0x716d74,unknown,zone,between class:Persistent::TaggedClass<SimFire>::Persistent and simStarField.cpp
+darkstar/SimObjects/Code/simStarField.cpp,.data,0x716d74,0x716d9a,engine,core,"2 owned strings, 2 owned globals before them"
+?zone,.data,0x716d9a,0x716e60,unknown,zone,between simStarField.cpp and simPlanet.cpp
+darkstar/SimObjects/Code/simPlanet.cpp,.data,0x716e60,0x716f21,engine,core,"9 owned strings, 1 owned globals before them"
+?zone,.data,0x716f21,0x716fcc,unknown,zone,between simPlanet.cpp and class:SimInterior+SimInterior::RenderImage+Persistent::TaggedClass<SimInterior>::Persistent+Persistent::TaggedClass<SimInterior>
+class:SimInterior+SimInterior::RenderImage+Persistent::TaggedClass<SimInterior>::Persistent+Persistent::TaggedClass<SimInterior>,.data,0x716fcc,0x717131,engine,core,"2 owned strings, 3 owned globals before them"
+?zone,.data,0x717131,0x7172ec,unknown,zone,between class:SimInterior+SimInterior::RenderImage+Persistent::TaggedClass<SimInterior>::Persistent+Persistent::TaggedClass<SimInterior> and skyPlugin.cpp
+darkstar/SimObjects/Code/skyPlugin.cpp,.data,0x7172ec,0x71732f,engine,core,"4 owned strings, 0 owned globals before them"
+?zone,.data,0x71732f,0x717330,unknown,zone,between skyPlugin.cpp and interiorPlugin.cpp
+darkstar/SimObjects/Code/interiorPlugin.cpp,.data,0x717330,0x71769a,engine,core,"31 owned strings, 0 owned globals before them"
+?zone,.data,0x71769a,0x7176ca,unknown,zone,between interiorPlugin.cpp and simInteriorGrouping.cpp
+darkstar/SimObjects/Code/simInteriorGrouping.cpp,.data,0x7176ca,0x7178e0,engine,core,"18 owned strings, 0 owned globals before them"
+?zone,.data,0x7178e0,0x7178f9,unknown,zone,between simInteriorGrouping.cpp and MissionPlugin.cpp
+darkstar/SimObjects/Code/MissionPlugin.cpp,.data,0x7178f9,0x7187a3,engine,core,"112 owned strings, 0 owned globals before them"
+?zone,.data,0x7187a3,0x718d20,unknown,zone,between MissionPlugin.cpp and MissionEditor.cpp
+darkstar/SimObjects/Code/MissionEditor.cpp,.data,0x718d20,0x7199cc,engine,core,"152 owned strings, 1 owned globals before them"
+?zone,.data,0x7199cc,0x7199f4,unknown,zone,between MissionEditor.cpp and class:SimExplosionTable::Persistent+SimSky::Persistent+SimPlanet::Persistent+SimStarField::Persistent+SimMovingInterior::Persistent+SimInteriorGrouping::Persistent+SimDebrisTable::Persistent
+class:SimExplosionTable::Persistent+SimSky::Persistent+SimPlanet::Persistent+SimStarField::Persistent+SimMovingInterior::Persistent+SimInteriorGrouping::Persistent+SimDebrisTable::Persistent,.data,0x7199f4,0x719d84,engine,core,"8 owned strings, 20 owned globals before them"
+?zone,.data,0x719d84,0x719ecc,unknown,zone,between class:SimExplosionTable::Persistent+SimSky::Persistent+SimPlanet::Persistent+SimStarField::Persistent+SimMovingInterior::Persistent+SimInteriorGrouping::Persistent+SimDebrisTable::Persistent and class:ChanceNode+ChanceNode::Persistent+BayesNet::Persistent+BayesNet+BayesNetInstance
+class:ChanceNode+ChanceNode::Persistent+BayesNet::Persistent+BayesNet+BayesNetInstance,.data,0x719ecc,0x71a08c,engine,core,"4 owned strings, 12 owned globals before them"
+?zone,.data,0x71a08c,0x71a0f0,unknown,zone,between class:ChanceNode+ChanceNode::Persistent+BayesNet::Persistent+BayesNet+BayesNetInstance and BayWatch.cpp
+darkstar/common/AI/Code/BayWatch.cpp,.data,0x71a0f0,0x71a37f,engine,core,"17 owned strings, 2 owned globals before them"
+?zone,.data,0x71a37f,0x71a859,unknown,zone,between BayWatch.cpp and BWEditNode.cpp
+darkstar/common/AI/Code/BWEditNode.cpp,.data,0x71a859,0x71a86f,engine,core,"2 owned strings, 0 owned globals before them"
+?zone,.data,0x71a86f,0x71a8a8,unknown,zone,between BWEditNode.cpp and BWNEdit.cpp
+darkstar/common/AI/Code/BWNEdit.cpp,.data,0x71a8a8,0x71a9a5,engine,core,"9 owned strings, 2 owned globals before them"
+?unowned,.data,0x71a9a5,0x71d400,unknown,unowned,after the last owned string
