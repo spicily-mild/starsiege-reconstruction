@@ -1,0 +1,301 @@
+c0w32.obj  0x401000-0x401108  lib
+?gap(c0w32.obj .. main.cpp)  0x401108-0x4019c4  unknown
+program/code/main.cpp  0x4019c4-0x401e4c  game
+?gap(main.cpp .. FearPlugin.cpp)  0x401e4c-0x4aedd0  unknown
+program/code/FearPlugin.cpp  0x4aedd0-0x4afbb0  game
+?gap(FearPlugin.cpp .. fearGuiIRCBanControl.cpp)  0x4afbb0-0x4bf9a8  unknown
+program/code/fearGuiIRCBanControl.cpp  0x4bf9a8-0x4bfeb8  game
+?gap(fearGuiIRCBanControl.cpp .. fearGuiIRCChannelPropsCtrl.cpp)  0x4bfeb8-0x4c1100  unknown
+program/code/fearGuiIRCChannelPropsCtrl.cpp  0x4c1100-0x4c1778  game
+?gap(fearGuiIRCChannelPropsCtrl.cpp .. FearGuiIRCView.cpp)  0x4c1778-0x4c429c  unknown
+program/code/FearGuiIRCView.cpp  0x4c429c-0x4c4624  game
+?gap(FearGuiIRCView.cpp .. fearGuiSmacker.cpp)  0x4c4624-0x4e16a0  unknown
+program/code/fearGuiSmacker.cpp  0x4e16a0-0x4e18b0  game
+?gap(fearGuiSmacker.cpp .. dlgIRCChat.cpp)  0x4e18b0-0x52b71c  unknown
+program/code/dlgIRCChat.cpp  0x52b71c-0x52c41c  game
+?gap(dlgIRCChat.cpp .. snowfall.cpp)  0x52c41c-0x54b440  unknown
+program/code/snowfall.cpp  0x54b440-0x54c618  game
+?gap(snowfall.cpp .. FearDynamicDataPlugin.cpp)  0x54c618-0x54f320  unknown
+program/code/FearDynamicDataPlugin.cpp  0x54f320-0x55173c  game
+?gap(FearDynamicDataPlugin.cpp .. base.cpp)  0x55173c-0x55b1fc  unknown
+darkstar/Core/code/base.cpp  0x55b1fc-0x55b27c  engine
+?gap(base.cpp .. f_base.cpp)  0x55b27c-0x55b2ac  unknown
+program/code/f_base.cpp  0x55b2ac-0x55b52c  game
+?gap(f_base.cpp .. registry.cpp)  0x55b52c-0x55cfc0  unknown
+darkstar/Core/code/registry.cpp  0x55cfc0-0x55d1b0  engine
+?gap(registry.cpp .. stringTable.cpp)  0x55d1b0-0x55d7c0  unknown
+darkstar/Core/code/stringTable.cpp  0x55d7c0-0x55db94  engine
+?gap(stringTable.cpp .. filwstrm.cpp)  0x55db94-0x55eb6c  unknown
+darkstar/Core/code/filwstrm.cpp  0x55eb6c-0x55ed3c  engine
+?gap(filwstrm.cpp .. resManager.cpp)  0x55ed3c-0x560620  unknown
+darkstar/Core/code/resManager.cpp  0x560620-0x5617f4  engine
+?gap(resManager.cpp .. streamio.cpp)  0x5617f4-0x56224c  unknown
+darkstar/Core/code/streamio.cpp  0x56224c-0x562568  engine
+?gap(streamio.cpp .. PERSIST.CPP)  0x562568-0x5649d4  unknown
+darkstar/Core/code/PERSIST.CPP  0x5649d4-0x564a4c  engine
+?gap(PERSIST.CPP .. gwBase.cpp)  0x564a4c-0x565668  unknown
+darkstar/Window/Code/gwBase.cpp  0x565668-0x5689d4  engine
+darkstar/Window/Code/gwCanvas.cpp  0x5689d4-0x569b30  engine
+?gap(gwCanvas.cpp .. gwDeviceManager.cpp)  0x569b30-0x569b94  unknown
+darkstar/Window/Code/gwDeviceManager.cpp  0x569b94-0x569d90  engine
+?gap(gwDeviceManager.cpp .. GWTreeView.cpp)  0x569d90-0x56b0d0  unknown
+darkstar/Window/Code/GWTreeView.cpp  0x56b0d0-0x56bfa4  engine
+darkstar/Sim/code/simTerrain.cpp  0x56bfa4-0x571b68  engine
+?gap(simTerrain.cpp .. simSky.cpp)  0x571b68-0x57295c  unknown
+darkstar/SimObjects/Code/simSky.cpp  0x57295c-0x572e88  engine
+?gap(simSky.cpp .. simTreeView.cpp)  0x572e88-0x5755f8  unknown
+darkstar/Sim/code/simTreeView.cpp  0x5755f8-0x576dc4  engine
+?gap(simTreeView.cpp .. simToolwin.cpp)  0x576dc4-0x577230  unknown
+darkstar/Sim/code/simToolwin.cpp  0x577230-0x577380  engine
+?gap(simToolwin.cpp .. WinTools.cpp)  0x577380-0x579864  unknown
+darkstar/Sim/code/WinTools.cpp  0x579864-0x579cdc  engine
+?gap(WinTools.cpp .. simBase.cpp)  0x579cdc-0x57eb9c  unknown
+darkstar/Sim/code/simBase.cpp  0x57eb9c-0x580da4  engine
+?gap(simBase.cpp .. simGuiConsolePlugin.cpp)  0x580da4-0x5815a8  unknown
+darkstar/Sim/code/simGuiConsolePlugin.cpp  0x5815a8-0x583b8c  engine
+?gap(simGuiConsolePlugin.cpp .. simCanvas.cpp)  0x583b8c-0x5895a8  unknown
+darkstar/Sim/code/simCanvas.cpp  0x5895a8-0x58982c  engine
+?gap(simCanvas.cpp .. simVolume.cpp)  0x58982c-0x589b14  unknown
+darkstar/Sim/code/simVolume.cpp  0x589b14-0x589ed8  engine
+?gap(simVolume.cpp .. simResource.cpp)  0x589ed8-0x58a004  unknown
+darkstar/Sim/code/simResource.cpp  0x58a004-0x58a128  engine
+?gap(simResource.cpp .. simNetObject.cpp)  0x58a128-0x58ba20  unknown
+darkstar/Sim/code/simNetObject.cpp  0x58ba20-0x58ba90  engine
+?gap(simNetObject.cpp .. simWorld.cpp)  0x58ba90-0x58bf50  unknown
+darkstar/Sim/code/simWorld.cpp  0x58bf50-0x58c628  engine
+?gap(simWorld.cpp .. simGame.cpp)  0x58c628-0x58c984  unknown
+darkstar/Sim/code/simGame.cpp  0x58c984-0x58f000  engine
+?gap(simGame.cpp .. simInput.cpp)  0x58f000-0x58f38c  unknown
+darkstar/Sim/code/simInput.cpp  0x58f38c-0x58feac  engine
+?gap(simInput.cpp .. simInputDevice.cpp)  0x58feac-0x59022c  unknown
+darkstar/Sim/code/simInputDevice.cpp  0x59022c-0x591348  engine
+darkstar/Sim/code/simTagDictionary.cpp  0x591348-0x591354  engine
+?gap(simTagDictionary.cpp .. simConsoleEvent.cpp)  0x591354-0x591878  unknown
+darkstar/Sim/code/simConsoleEvent.cpp  0x591878-0x591a3c  engine
+?gap(simConsoleEvent.cpp .. inspectWindow.cpp)  0x591a3c-0x5921b8  unknown
+darkstar/Sim/code/inspectWindow.cpp  0x5921b8-0x597954  engine
+?gap(inspectWindow.cpp .. simPreLoadManager.cpp)  0x597954-0x598844  unknown
+darkstar/Sim/code/simPreLoadManager.cpp  0x598844-0x598d7c  engine
+?gap(simPreLoadManager.cpp .. simWinConsolePlugin.cpp)  0x598d7c-0x599034  unknown
+darkstar/SimObjects/Code/simWinConsolePlugin.cpp  0x599034-0x599144  engine
+?gap(simWinConsolePlugin.cpp .. shellOpenPlugin.cpp)  0x599144-0x5995c0  unknown
+darkstar/SimObjects/Code/shellOpenPlugin.cpp  0x5995c0-0x599738  engine
+darkstar/SimObjects/Code/gfxPlugin.cpp  0x599738-0x59ab28  engine
+darkstar/SimObjects/Code/movPlayPlugin.cpp  0x59ab28-0x59af90  engine
+darkstar/SimObjects/Code/netPlugin.cpp  0x59af90-0x59b4d8  engine
+?gap(netPlugin.cpp .. redbookPlugin.cpp)  0x59b4d8-0x59b5c0  unknown
+darkstar/SimObjects/Code/redbookPlugin.cpp  0x59b5c0-0x59c3f0  engine
+?gap(redbookPlugin.cpp .. simInputPlugin.cpp)  0x59c3f0-0x59c3f8  unknown
+darkstar/SimObjects/Code/simInputPlugin.cpp  0x59c3f8-0x59e84c  engine
+darkstar/SimObjects/Code/simTreePlugin.cpp  0x59e84c-0x59eefc  engine
+darkstar/SimObjects/Code/soundFXPlugin.cpp  0x59eefc-0x5a0614  engine
+?gap(soundFXPlugin.cpp .. toolPlugin.cpp)  0x5a0614-0x5a063c  unknown
+darkstar/SimObjects/Code/toolPlugin.cpp  0x5a063c-0x5a3e7c  engine
+?gap(toolPlugin.cpp .. terrainPlugin.cpp)  0x5a3e7c-0x5a43dc  unknown
+darkstar/SimObjects/Code/terrainPlugin.cpp  0x5a43dc-0x5a48dc  engine
+?gap(terrainPlugin.cpp .. movPlay.cpp)  0x5a48dc-0x5a54b0  unknown
+darkstar/SimObjects/Code/movPlay.cpp  0x5a54b0-0x5a58b4  engine
+?gap(movPlay.cpp .. simPath.cpp)  0x5a58b4-0x5a7f50  unknown
+darkstar/SimObjects/Code/simPath.cpp  0x5a7f50-0x5a8850  engine
+?gap(simPath.cpp .. simLight.cpp)  0x5a8850-0x5a8c6c  unknown
+darkstar/SimObjects/Code/simLight.cpp  0x5a8c6c-0x5a9e30  engine
+?gap(simLight.cpp .. MissionSelect.cpp)  0x5a9e30-0x5aa2f4  unknown
+darkstar/SimObjects/Code/MissionSelect.cpp  0x5aa2f4-0x5adc4c  engine
+?gap(MissionSelect.cpp .. soundFX.cpp)  0x5adc4c-0x5adfc4  unknown
+darkstar/SimObjects/Code/soundFX.cpp  0x5adfc4-0x5ae630  engine
+?gap(soundFX.cpp .. soundFXBuffer.cpp)  0x5ae630-0x5aff20  unknown
+darkstar/SimObjects/Code/soundFXBuffer.cpp  0x5aff20-0x5b0b28  engine
+?gap(soundFXBuffer.cpp .. simGuiCanvas.cpp)  0x5b0b28-0x5b2f04  unknown
+darkstar/SimGui/code/simGuiCanvas.cpp  0x5b2f04-0x5b71b0  engine
+?gap(simGuiCanvas.cpp .. SimGuiTextFormat.cpp)  0x5b71b0-0x5b73b4  unknown
+darkstar/SimGui/code/SimGuiTextFormat.cpp  0x5b73b4-0x5b8ec4  engine
+?gap(SimGuiTextFormat.cpp .. simGuiBase.cpp)  0x5b8ec4-0x5b91cc  unknown
+darkstar/SimGui/code/simGuiBase.cpp  0x5b91cc-0x5b92e0  engine
+?gap(simGuiBase.cpp .. simGuiCtrl.cpp)  0x5b92e0-0x5b93bc  unknown
+darkstar/SimGui/code/simGuiCtrl.cpp  0x5b93bc-0x5bafcc  engine
+?gap(simGuiCtrl.cpp .. simGuiActiveCtrl.cpp)  0x5bafcc-0x5bcb58  unknown
+darkstar/SimGui/code/simGuiActiveCtrl.cpp  0x5bcb58-0x5bcf1c  engine
+?gap(simGuiActiveCtrl.cpp .. simGuiArrayCtrl.cpp)  0x5bcf1c-0x5bdc08  unknown
+darkstar/SimGui/code/simGuiArrayCtrl.cpp  0x5bdc08-0x5bdd64  engine
+?gap(simGuiArrayCtrl.cpp .. simGuiTextEdit.cpp)  0x5bdd64-0x5be7f0  unknown
+darkstar/SimGui/code/simGuiTextEdit.cpp  0x5be7f0-0x5be88c  engine
+?gap(simGuiTextEdit.cpp .. simGuiBitmapCtrl.cpp)  0x5be88c-0x5c0144  unknown
+darkstar/SimGui/code/simGuiBitmapCtrl.cpp  0x5c0144-0x5c03c0  engine
+?gap(simGuiBitmapCtrl.cpp .. simGuiPaletteCtrl.cpp)  0x5c03c0-0x5c0828  unknown
+darkstar/SimGui/code/simGuiPaletteCtrl.cpp  0x5c0828-0x5c0924  engine
+?gap(simGuiPaletteCtrl.cpp .. simGuiSimpleText.cpp)  0x5c0924-0x5c09b0  unknown
+darkstar/SimGui/code/simGuiSimpleText.cpp  0x5c09b0-0x5c0f1c  engine
+?gap(simGuiSimpleText.cpp .. simGuiPlugin.cpp)  0x5c0f1c-0x5c114c  unknown
+darkstar/SimGui/code/simGuiPlugin.cpp  0x5c114c-0x5c25d8  engine
+?gap(simGuiPlugin.cpp .. simGuiTSCtrl.cpp)  0x5c25d8-0x5c7560  unknown
+darkstar/SimGui/code/simGuiTSCtrl.cpp  0x5c7560-0x5c75e8  engine
+?gap(simGuiTSCtrl.cpp .. simGuiBitmapBox.cpp)  0x5c75e8-0x5c8538  unknown
+darkstar/SimGui/code/simGuiBitmapBox.cpp  0x5c8538-0x5c859c  engine
+?gap(simGuiBitmapBox.cpp .. simGuiScrollCtrl.cpp)  0x5c859c-0x5ca900  unknown
+darkstar/SimGui/code/simGuiScrollCtrl.cpp  0x5ca900-0x5ca9e4  engine
+?gap(simGuiScrollCtrl.cpp .. simGuiTextWrap.cpp)  0x5ca9e4-0x5cc400  unknown
+darkstar/SimGui/code/simGuiTextWrap.cpp  0x5cc400-0x5cc668  engine
+?gap(simGuiTextWrap.cpp .. chunkedBitmap.cpp)  0x5cc668-0x5cde50  unknown
+darkstar/SimGui/code/chunkedBitmap.cpp  0x5cde50-0x5ce1b8  engine
+?gap(chunkedBitmap.cpp .. tagDictionary.cpp)  0x5ce1b8-0x5ce4a8  unknown
+darkstar/console/code/tagDictionary.cpp  0x5ce4a8-0x5ceae8  engine
+?gap(tagDictionary.cpp .. GRAM.CPP)  0x5ceae8-0x5ceb04  unknown
+darkstar/console/code/GRAM.CPP  0x5ceb04-0x5d2274  engine
+?gap(GRAM.CPP .. console.cpp)  0x5d2274-0x5d3b14  unknown
+darkstar/console/code/console.cpp  0x5d3b14-0x5d4a70  engine
+?gap(console.cpp .. consoleInternal.cpp)  0x5d4a70-0x5d4f3c  unknown
+darkstar/console/code/consoleInternal.cpp  0x5d4f3c-0x5d6340  engine
+?gap(consoleInternal.cpp .. eval.cpp)  0x5d6340-0x5d6604  unknown
+darkstar/console/code/eval.cpp  0x5d6604-0x5d7dc0  engine
+?gap(eval.cpp .. grdBlock.cpp)  0x5d7dc0-0x5d8adc  unknown
+darkstar/Terrain/Code/grdBlock.cpp  0x5d8adc-0x5dc308  engine
+?gap(grdBlock.cpp .. grdcollision.cpp)  0x5dc308-0x5dc8e4  unknown
+darkstar/Terrain/Code/grdcollision.cpp  0x5dc8e4-0x5dc960  engine
+?gap(grdcollision.cpp .. grdFile.cpp)  0x5dc960-0x5e0854  unknown
+darkstar/Terrain/Code/grdFile.cpp  0x5e0854-0x5e122c  engine
+?gap(grdFile.cpp .. grdRender.cpp)  0x5e122c-0x5e4070  unknown
+darkstar/Terrain/Code/grdRender.cpp  0x5e4070-0x5e4484  engine
+?gap(grdRender.cpp .. LS_Cmplx.cpp)  0x5e4484-0x5ea858  unknown
+darkstar/Landscape/code/LS_Cmplx.cpp  0x5ea858-0x5ead54  engine
+?gap(LS_Cmplx.cpp .. LS_Fill.cpp)  0x5ead54-0x5eb68c  unknown
+darkstar/Landscape/code/LS_Fill.cpp  0x5eb68c-0x5ebf84  engine
+?gap(LS_Fill.cpp .. LS_Fltr.cpp)  0x5ebf84-0x5ebfe0  unknown
+darkstar/Landscape/code/LS_Fltr.cpp  0x5ebfe0-0x5ee73c  engine
+darkstar/Landscape/code/LS_IO.cpp  0x5ee73c-0x5eeca0  engine
+darkstar/Landscape/code/LS_Math.cpp  0x5eeca0-0x5ef260  engine
+?gap(LS_Math.cpp .. LS_Stack.cpp)  0x5ef260-0x5ef474  unknown
+darkstar/Landscape/code/LS_Stack.cpp  0x5ef474-0x5ef994  engine
+?gap(LS_Stack.cpp .. LSMapper.cpp)  0x5ef994-0x5efb0c  unknown
+darkstar/Landscape/code/LSMapper.cpp  0x5efb0c-0x5f019c  engine
+?gap(LSMapper.cpp .. LSEditor.cpp)  0x5f019c-0x5f2b38  unknown
+darkstar/Landscape/code/LSEditor.cpp  0x5f2b38-0x5f4420  engine
+?gap(LSEditor.cpp .. LSPlugin.cpp)  0x5f4420-0x5f4800  unknown
+darkstar/Landscape/code/LSPlugin.cpp  0x5f4800-0x5f4c84  engine
+?gap(LSPlugin.cpp .. itrinstance.cpp)  0x5f4c84-0x5f66cc  unknown
+darkstar/Interior/code/itrinstance.cpp  0x5f66cc-0x5f7c98  engine
+?gap(itrinstance.cpp .. zedSParse.cpp)  0x5f7c98-0x5fa274  unknown
+darkstar/Interior/code/zedSParse.cpp  0x5fa274-0x5fa3ac  engine
+?gap(zedSParse.cpp .. ts_CelAnimMesh.cpp)  0x5fa3ac-0x6065d0  unknown
+darkstar/Ts3/code/ts_CelAnimMesh.cpp  0x6065d0-0x6092f4  engine
+?gap(ts_CelAnimMesh.cpp .. ts_material.cpp)  0x6092f4-0x60aef4  unknown
+darkstar/Ts3/code/ts_material.cpp  0x60aef4-0x60b940  engine
+?gap(ts_material.cpp .. ts_PointArray.cpp)  0x60b940-0x60e33c  unknown
+darkstar/Ts3/code/ts_PointArray.cpp  0x60e33c-0x60f310  engine
+?gap(ts_PointArray.cpp .. ts_shape.cpp)  0x60f310-0x6155c4  unknown
+darkstar/Ts3/code/ts_shape.cpp  0x6155c4-0x616b94  engine
+?gap(ts_shape.cpp .. glidesfc.cpp)  0x616b94-0x6266a0  unknown
+darkstar/Dgfx/code/glidesfc.cpp  0x6266a0-0x626e3c  engine
+?gap(glidesfc.cpp .. glidein.cpp)  0x626e3c-0x62ad0c  unknown
+darkstar/Dgfx/code/glidein.cpp  0x62ad0c-0x62bc2c  engine
+?gap(glidein.cpp .. gOGLTx.cpp)  0x62bc2c-0x62bf5c  unknown
+darkstar/Dgfx/code/gOGLTx.cpp  0x62bf5c-0x62cd30  engine
+?gap(gOGLTx.cpp .. glLoader.cpp)  0x62cd30-0x6354ec  unknown
+darkstar/Dgfx/code/glLoader.cpp  0x6354ec-0x635594  engine
+?gap(glLoader.cpp .. gsdevice.cpp)  0x635594-0x63561c  unknown
+darkstar/Dgfx/code/gsdevice.cpp  0x63561c-0x635d24  engine
+?gap(gsdevice.cpp .. g_cds.cpp)  0x635d24-0x6365d0  unknown
+darkstar/Dgfx/code/g_cds.cpp  0x6365d0-0x637398  engine
+?gap(g_cds.cpp .. g_ddraw.cpp)  0x637398-0x63754c  unknown
+darkstar/Dgfx/code/g_ddraw.cpp  0x63754c-0x638270  engine
+?gap(g_ddraw.cpp .. p_funcs.cpp)  0x638270-0x643bd0  unknown
+darkstar/Dgfx/code/p_funcs.cpp  0x643bd0-0x643c84  engine
+?gap(p_funcs.cpp .. p_txcach.cpp)  0x643c84-0x644cd4  unknown
+darkstar/Dgfx/code/p_txcach.cpp  0x644cd4-0x6454e4  engine
+?gap(p_txcach.cpp .. gOGLDev.cpp)  0x6454e4-0x645b30  unknown
+darkstar/Dgfx/code/gOGLDev.cpp  0x645b30-0x645ef4  engine
+?gap(gOGLDev.cpp .. gRSfc.cpp)  0x645ef4-0x646d6c  unknown
+darkstar/Dgfx/obs/code/gRSfc.cpp  0x646d6c-0x646f4c  engine
+?gap(gRSfc.cpp .. gOGLSfc.cpp)  0x646f4c-0x646f50  unknown
+darkstar/Dgfx/code/gOGLSfc.cpp  0x646f50-0x647200  engine
+?gap(gOGLSfc.cpp .. g_bitmap.cpp)  0x647200-0x6474e0  unknown
+darkstar/Dgfx/code/g_bitmap.cpp  0x6474e0-0x6480e8  engine
+?gap(g_bitmap.cpp .. g_pal.cpp)  0x6480e8-0x6498dc  unknown
+darkstar/Dgfx/code/g_pal.cpp  0x6498dc-0x64a890  engine
+?gap(g_pal.cpp .. gfxRes.cpp)  0x64a890-0x64a930  unknown
+darkstar/Dgfx/code/gfxRes.cpp  0x64a930-0x64a9f0  engine
+?gap(gfxRes.cpp .. simTed.cpp)  0x64a9f0-0x64fa84  unknown
+darkstar/Ted/Code/simTed.cpp  0x64fa84-0x6558e8  engine
+?gap(simTed.cpp .. tedPlugin.cpp)  0x6558e8-0x657608  unknown
+darkstar/Ted/Code/tedPlugin.cpp  0x657608-0x65ada8  engine
+?gap(tedPlugin.cpp .. tedwindow.cpp)  0x65ada8-0x65b094  unknown
+darkstar/Ted/Code/tedwindow.cpp  0x65b094-0x65cda0  engine
+?gap(tedwindow.cpp .. simVolumetric.cpp)  0x65cda0-0x65f690  unknown
+darkstar/common/Sim/Code/simVolumetric.cpp  0x65f690-0x660fd0  engine
+?gap(simVolumetric.cpp .. ircClient.cpp)  0x660fd0-0x662908  unknown
+darkstar/common/Sim/Code/ircClient.cpp  0x662908-0x6681f4  engine
+?gap(ircClient.cpp .. ircPlugin.cpp)  0x6681f4-0x668570  unknown
+darkstar/common/Sim/Code/ircPlugin.cpp  0x668570-0x668ab8  engine
+?gap(ircPlugin.cpp .. session.OLD.cpp)  0x668ab8-0x668bd8  unknown
+darkstar/DNet/code/session.OLD.cpp  0x668bd8-0x668c34  engine
+darkstar/DNet/code/DNet.cpp  0x668c34-0x6690c8  engine
+?gap(DNet.cpp .. UDPNet.cpp)  0x6690c8-0x6692f8  unknown
+darkstar/DNet/code/UDPNet.cpp  0x6692f8-0x669cb4  engine
+?gap(UDPNet.cpp .. VCProtocol.cpp)  0x669cb4-0x669f14  unknown
+darkstar/DNet/code/VCProtocol.cpp  0x669f14-0x66ab60  engine
+darkstar/DNet/code/loopnet.cpp  0x66ab60-0x66b1c4  engine
+?gap(loopnet.cpp .. ipxnet.cpp)  0x66b1c4-0x66b304  unknown
+darkstar/DNet/code/ipxnet.cpp  0x66b304-0x66b6cc  engine
+?gap(ipxnet.cpp .. netCSDelegate.cpp)  0x66b6cc-0x66bea0  unknown
+darkstar/Sim/code/netCSDelegate.cpp  0x66bea0-0x66dac4  engine
+?gap(netCSDelegate.cpp .. netPacketStream.cpp)  0x66dac4-0x66e098  unknown
+darkstar/Sim/code/netPacketStream.cpp  0x66e098-0x66eff8  engine
+?gap(netPacketStream.cpp .. netEventManager.cpp)  0x66eff8-0x66f2f8  unknown
+darkstar/Sim/code/netEventManager.cpp  0x66f2f8-0x66fb8c  engine
+?gap(netEventManager.cpp .. netGhostManager.cpp)  0x66fb8c-0x66fc64  unknown
+darkstar/Sim/code/netGhostManager.cpp  0x66fc64-0x670d68  engine
+?gap(netGhostManager.cpp .. simTelnetPlugin.cpp)  0x670d68-0x671530  unknown
+darkstar/Sim/code/simTelnetPlugin.cpp  0x671530-0x671938  engine
+?gap(simTelnetPlugin.cpp .. simTrigger.cpp)  0x671938-0x671f80  unknown
+darkstar/common/Sim/Code/simTrigger.cpp  0x671f80-0x67343c  engine
+?gap(simTrigger.cpp .. esfPlugin.cpp)  0x67343c-0x67376c  unknown
+darkstar/common/Sim/Code/esfPlugin.cpp  0x67376c-0x6738f4  engine
+darkstar/common/Sim/Code/esfTrail.cpp  0x6738f4-0x67394c  engine
+?gap(esfTrail.cpp .. simMarker.cpp)  0x67394c-0x67396c  unknown
+darkstar/common/Sim/Code/simMarker.cpp  0x67396c-0x674204  engine
+?gap(simMarker.cpp .. simSoundSource.cpp)  0x674204-0x67429c  unknown
+darkstar/common/Sim/Code/simSoundSource.cpp  0x67429c-0x6743fc  engine
+?gap(simSoundSource.cpp .. simMagnet.cpp)  0x6743fc-0x6745b4  unknown
+darkstar/common/Sim/Code/simMagnet.cpp  0x6745b4-0x674684  engine
+?gap(simMagnet.cpp .. simShape.cpp)  0x674684-0x6748c0  unknown
+darkstar/common/Sim/Code/simShape.cpp  0x6748c0-0x675974  engine
+?gap(simShape.cpp .. simShapePlugin.cpp)  0x675974-0x675984  unknown
+darkstar/common/Sim/Code/simShapePlugin.cpp  0x675984-0x6759c4  engine
+?gap(simShapePlugin.cpp .. simShapeGroupRep.cpp)  0x6759c4-0x675bac  unknown
+darkstar/common/Sim/Code/simShapeGroupRep.cpp  0x675bac-0x676328  engine
+?gap(simShapeGroupRep.cpp .. simMovingShape.cpp)  0x676328-0x67633c  unknown
+darkstar/common/Sim/Code/simMovingShape.cpp  0x67633c-0x677470  engine
+darkstar/common/Sim/Code/simInteriorShape.cpp  0x677470-0x67e0e8  engine
+?gap(simInteriorShape.cpp .. simTSShape.cpp)  0x67e0e8-0x67e9d8  unknown
+darkstar/common/Sim/Code/simTSShape.cpp  0x67e9d8-0x67fc60  engine
+?gap(simTSShape.cpp .. simExplosionTable.cpp)  0x67fc60-0x682d28  unknown
+darkstar/SimObjects/Code/simExplosionTable.cpp  0x682d28-0x682d70  engine
+?gap(simExplosionTable.cpp .. simdebris.cpp)  0x682d70-0x688684  unknown
+darkstar/SimObjects/Code/simdebris.cpp  0x688684-0x6886dc  engine
+?gap(simdebris.cpp .. simFire.cpp)  0x6886dc-0x68edf8  unknown
+darkstar/SimObjects/Code/simFire.cpp  0x68edf8-0x68ee40  engine
+?gap(simFire.cpp .. simStarField.cpp)  0x68ee40-0x68f484  unknown
+darkstar/SimObjects/Code/simStarField.cpp  0x68f484-0x691158  engine
+?gap(simStarField.cpp .. simPlanet.cpp)  0x691158-0x69286c  unknown
+darkstar/SimObjects/Code/simPlanet.cpp  0x69286c-0x6947d0  engine
+?gap(simPlanet.cpp .. simInterior.cpp)  0x6947d0-0x695228  unknown
+darkstar/SimObjects/Code/simInterior.cpp  0x695228-0x6959b4  engine
+?gap(simInterior.cpp .. skyPlugin.cpp)  0x6959b4-0x6978b8  unknown
+darkstar/SimObjects/Code/skyPlugin.cpp  0x6978b8-0x69797c  engine
+?gap(skyPlugin.cpp .. interiorPlugin.cpp)  0x69797c-0x697c84  unknown
+darkstar/SimObjects/Code/interiorPlugin.cpp  0x697c84-0x69813c  engine
+?gap(interiorPlugin.cpp .. simInteriorGrouping.cpp)  0x69813c-0x698270  unknown
+darkstar/SimObjects/Code/simInteriorGrouping.cpp  0x698270-0x698944  engine
+?gap(simInteriorGrouping.cpp .. MissionPlugin.cpp)  0x698944-0x6989e0  unknown
+darkstar/SimObjects/Code/MissionPlugin.cpp  0x6989e0-0x699b7c  engine
+?gap(MissionPlugin.cpp .. MissionEditor.cpp)  0x699b7c-0x699ca0  unknown
+darkstar/SimObjects/Code/MissionEditor.cpp  0x699ca0-0x6a07ac  engine
+?gap(MissionEditor.cpp .. BayWatch.cpp)  0x6a07ac-0x6a2d10  unknown
+darkstar/common/AI/Code/BayWatch.cpp  0x6a2d10-0x6a436c  engine
+?gap(BayWatch.cpp .. BWEditNode.cpp)  0x6a436c-0x6a44b4  unknown
+darkstar/common/AI/Code/BWEditNode.cpp  0x6a44b4-0x6a4580  engine
+?gap(BWEditNode.cpp .. BWNEdit.cpp)  0x6a4580-0x6a57d8  unknown
+darkstar/common/AI/Code/BWNEdit.cpp  0x6a57d8-0x6a5e74  engine
+?gap(BWNEdit.cpp .. CW32MT.LIB)  0x6a5e74-0x6a6684  unknown
+CW32MT.LIB  0x6a6684-0x6b301c  lib
+IMPORT32.LIB  0x6b301c-0x6b3764  lib
+?tail  0x6b3764-0x6b3800  unknown

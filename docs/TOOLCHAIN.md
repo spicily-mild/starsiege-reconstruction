@@ -118,3 +118,8 @@ parse_src_classes, match_strings, verify_matches, propose_sub_names, name_virtua
   `PlayerPacketStreamClient`, `SimTed`, `SimTerrain` +8, many +4). For retail matching, use the retail layouts, not 1.004's.
 - Not done: syncing `function_names_master.csv` dtor names; pairing the 846 unpaired verified names; finding which slots
   `SimGui::Control` gained (compare retail vs 1.004 vtable contents).
+
+## RTL identification (2026-11-16, plan step 1.4)
+`scripts/scan_lib.py` (results `tables/rtl_scan_retail.csv`): retail links BC5.02's **`C0W32.OBJ`** (startup) and
+**`CW32MT.LIB`** (static MT RTL; 186 of 925 modules found byte-exact, relocations masked; the non-MT `CW32.LIB` finds 134)
+plus **`IMPORT32.LIB`** thunks. This supports BC5.02 as the toolchain for the RTL too. Details: `docs/SPLIT_MAP.md`.

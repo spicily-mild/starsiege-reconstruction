@@ -1,0 +1,302 @@
+tu,section,start,end,kind,confidence,note
+c0w32.obj,.text,0x401000,0x401108,lib,high,startup code found in CW32 c0w32.obj (BC5 LIB)
+?gap(c0w32.obj .. main.cpp),.text,0x401108,0x4019c4,unknown,none,unlabelled functions between two anchored files
+program/code/main.cpp,.text,0x4019c4,0x401e4c,game,anchored,1 anchor functions
+?gap(main.cpp .. FearPlugin.cpp),.text,0x401e4c,0x4aedd0,unknown,none,unlabelled functions between two anchored files
+program/code/FearPlugin.cpp,.text,0x4aedd0,0x4afbb0,game,anchored,1 anchor functions
+?gap(FearPlugin.cpp .. fearGuiIRCBanControl.cpp),.text,0x4afbb0,0x4bf9a8,unknown,none,unlabelled functions between two anchored files
+program/code/fearGuiIRCBanControl.cpp,.text,0x4bf9a8,0x4bfeb8,game,anchored,4 anchor functions
+?gap(fearGuiIRCBanControl.cpp .. fearGuiIRCChannelPropsCtrl.cpp),.text,0x4bfeb8,0x4c1100,unknown,none,unlabelled functions between two anchored files
+program/code/fearGuiIRCChannelPropsCtrl.cpp,.text,0x4c1100,0x4c1778,game,anchored,1 anchor functions
+?gap(fearGuiIRCChannelPropsCtrl.cpp .. FearGuiIRCView.cpp),.text,0x4c1778,0x4c429c,unknown,none,unlabelled functions between two anchored files
+program/code/FearGuiIRCView.cpp,.text,0x4c429c,0x4c4624,game,anchored,1 anchor functions
+?gap(FearGuiIRCView.cpp .. fearGuiSmacker.cpp),.text,0x4c4624,0x4e16a0,unknown,none,unlabelled functions between two anchored files
+program/code/fearGuiSmacker.cpp,.text,0x4e16a0,0x4e18b0,game,anchored,1 anchor functions
+?gap(fearGuiSmacker.cpp .. dlgIRCChat.cpp),.text,0x4e18b0,0x52b71c,unknown,none,unlabelled functions between two anchored files
+program/code/dlgIRCChat.cpp,.text,0x52b71c,0x52c41c,game,anchored,3 anchor functions
+?gap(dlgIRCChat.cpp .. snowfall.cpp),.text,0x52c41c,0x54b440,unknown,none,unlabelled functions between two anchored files
+program/code/snowfall.cpp,.text,0x54b440,0x54c618,game,anchored,12 anchor functions
+?gap(snowfall.cpp .. FearDynamicDataPlugin.cpp),.text,0x54c618,0x54f320,unknown,none,unlabelled functions between two anchored files
+program/code/FearDynamicDataPlugin.cpp,.text,0x54f320,0x55173c,game,anchored,9 anchor functions
+?gap(FearDynamicDataPlugin.cpp .. base.cpp),.text,0x55173c,0x55b1fc,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/base.cpp,.text,0x55b1fc,0x55b27c,engine,anchored,1 anchor functions
+?gap(base.cpp .. f_base.cpp),.text,0x55b27c,0x55b2ac,unknown,none,unlabelled functions between two anchored files
+program/code/f_base.cpp,.text,0x55b2ac,0x55b52c,game,anchored,3 anchor functions
+?gap(f_base.cpp .. registry.cpp),.text,0x55b52c,0x55cfc0,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/registry.cpp,.text,0x55cfc0,0x55d1b0,engine,anchored,1 anchor functions
+?gap(registry.cpp .. stringTable.cpp),.text,0x55d1b0,0x55d7c0,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/stringTable.cpp,.text,0x55d7c0,0x55db94,engine,anchored,12 anchor functions
+?gap(stringTable.cpp .. filwstrm.cpp),.text,0x55db94,0x55eb6c,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/filwstrm.cpp,.text,0x55eb6c,0x55ed3c,engine,anchored,5 anchor functions
+?gap(filwstrm.cpp .. resManager.cpp),.text,0x55ed3c,0x560620,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/resManager.cpp,.text,0x560620,0x5617f4,engine,anchored,31 anchor functions
+?gap(resManager.cpp .. streamio.cpp),.text,0x5617f4,0x56224c,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/streamio.cpp,.text,0x56224c,0x562568,engine,anchored,12 anchor functions
+?gap(streamio.cpp .. PERSIST.CPP),.text,0x562568,0x5649d4,unknown,none,unlabelled functions between two anchored files
+darkstar/Core/code/PERSIST.CPP,.text,0x5649d4,0x564a4c,engine,anchored,1 anchor functions
+?gap(PERSIST.CPP .. gwBase.cpp),.text,0x564a4c,0x565668,unknown,none,unlabelled functions between two anchored files
+darkstar/Window/Code/gwBase.cpp,.text,0x565668,0x5689d4,engine,anchored,162 anchor functions
+darkstar/Window/Code/gwCanvas.cpp,.text,0x5689d4,0x569b30,engine,anchored,45 anchor functions
+?gap(gwCanvas.cpp .. gwDeviceManager.cpp),.text,0x569b30,0x569b94,unknown,none,unlabelled functions between two anchored files
+darkstar/Window/Code/gwDeviceManager.cpp,.text,0x569b94,0x569d90,engine,anchored,9 anchor functions
+?gap(gwDeviceManager.cpp .. GWTreeView.cpp),.text,0x569d90,0x56b0d0,unknown,none,unlabelled functions between two anchored files
+darkstar/Window/Code/GWTreeView.cpp,.text,0x56b0d0,0x56bfa4,engine,anchored,44 anchor functions
+darkstar/Sim/code/simTerrain.cpp,.text,0x56bfa4,0x571b68,engine,anchored,50 anchor functions
+?gap(simTerrain.cpp .. simSky.cpp),.text,0x571b68,0x57295c,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simSky.cpp,.text,0x57295c,0x572e88,engine,anchored,10 anchor functions
+?gap(simSky.cpp .. simTreeView.cpp),.text,0x572e88,0x5755f8,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simTreeView.cpp,.text,0x5755f8,0x576dc4,engine,anchored,36 anchor functions
+?gap(simTreeView.cpp .. simToolwin.cpp),.text,0x576dc4,0x577230,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simToolwin.cpp,.text,0x577230,0x577380,engine,anchored,1 anchor functions
+?gap(simToolwin.cpp .. WinTools.cpp),.text,0x577380,0x579864,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/WinTools.cpp,.text,0x579864,0x579cdc,engine,anchored,6 anchor functions
+?gap(WinTools.cpp .. simBase.cpp),.text,0x579cdc,0x57eb9c,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simBase.cpp,.text,0x57eb9c,0x580da4,engine,anchored,92 anchor functions
+?gap(simBase.cpp .. simGuiConsolePlugin.cpp),.text,0x580da4,0x5815a8,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simGuiConsolePlugin.cpp,.text,0x5815a8,0x583b8c,engine,anchored,12 anchor functions
+?gap(simGuiConsolePlugin.cpp .. simCanvas.cpp),.text,0x583b8c,0x5895a8,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simCanvas.cpp,.text,0x5895a8,0x58982c,engine,anchored,6 anchor functions
+?gap(simCanvas.cpp .. simVolume.cpp),.text,0x58982c,0x589b14,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simVolume.cpp,.text,0x589b14,0x589ed8,engine,anchored,15 anchor functions
+?gap(simVolume.cpp .. simResource.cpp),.text,0x589ed8,0x58a004,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simResource.cpp,.text,0x58a004,0x58a128,engine,anchored,4 anchor functions
+?gap(simResource.cpp .. simNetObject.cpp),.text,0x58a128,0x58ba20,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simNetObject.cpp,.text,0x58ba20,0x58ba90,engine,anchored,2 anchor functions
+?gap(simNetObject.cpp .. simWorld.cpp),.text,0x58ba90,0x58bf50,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simWorld.cpp,.text,0x58bf50,0x58c628,engine,anchored,2 anchor functions
+?gap(simWorld.cpp .. simGame.cpp),.text,0x58c628,0x58c984,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simGame.cpp,.text,0x58c984,0x58f000,engine,anchored,17 anchor functions
+?gap(simGame.cpp .. simInput.cpp),.text,0x58f000,0x58f38c,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simInput.cpp,.text,0x58f38c,0x58feac,engine,anchored,30 anchor functions
+?gap(simInput.cpp .. simInputDevice.cpp),.text,0x58feac,0x59022c,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simInputDevice.cpp,.text,0x59022c,0x591348,engine,anchored,22 anchor functions
+darkstar/Sim/code/simTagDictionary.cpp,.text,0x591348,0x591354,engine,anchored,1 anchor functions
+?gap(simTagDictionary.cpp .. simConsoleEvent.cpp),.text,0x591354,0x591878,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simConsoleEvent.cpp,.text,0x591878,0x591a3c,engine,anchored,2 anchor functions
+?gap(simConsoleEvent.cpp .. inspectWindow.cpp),.text,0x591a3c,0x5921b8,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/inspectWindow.cpp,.text,0x5921b8,0x597954,engine,anchored,72 anchor functions
+?gap(inspectWindow.cpp .. simPreLoadManager.cpp),.text,0x597954,0x598844,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simPreLoadManager.cpp,.text,0x598844,0x598d7c,engine,anchored,14 anchor functions
+?gap(simPreLoadManager.cpp .. simWinConsolePlugin.cpp),.text,0x598d7c,0x599034,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simWinConsolePlugin.cpp,.text,0x599034,0x599144,engine,anchored,2 anchor functions
+?gap(simWinConsolePlugin.cpp .. shellOpenPlugin.cpp),.text,0x599144,0x5995c0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/shellOpenPlugin.cpp,.text,0x5995c0,0x599738,engine,anchored,2 anchor functions
+darkstar/SimObjects/Code/gfxPlugin.cpp,.text,0x599738,0x59ab28,engine,anchored,3 anchor functions
+darkstar/SimObjects/Code/movPlayPlugin.cpp,.text,0x59ab28,0x59af90,engine,anchored,4 anchor functions
+darkstar/SimObjects/Code/netPlugin.cpp,.text,0x59af90,0x59b4d8,engine,anchored,5 anchor functions
+?gap(netPlugin.cpp .. redbookPlugin.cpp),.text,0x59b4d8,0x59b5c0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/redbookPlugin.cpp,.text,0x59b5c0,0x59c3f0,engine,anchored,4 anchor functions
+?gap(redbookPlugin.cpp .. simInputPlugin.cpp),.text,0x59c3f0,0x59c3f8,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simInputPlugin.cpp,.text,0x59c3f8,0x59e84c,engine,anchored,12 anchor functions
+darkstar/SimObjects/Code/simTreePlugin.cpp,.text,0x59e84c,0x59eefc,engine,anchored,2 anchor functions
+darkstar/SimObjects/Code/soundFXPlugin.cpp,.text,0x59eefc,0x5a0614,engine,anchored,4 anchor functions
+?gap(soundFXPlugin.cpp .. toolPlugin.cpp),.text,0x5a0614,0x5a063c,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/toolPlugin.cpp,.text,0x5a063c,0x5a3e7c,engine,anchored,45 anchor functions
+?gap(toolPlugin.cpp .. terrainPlugin.cpp),.text,0x5a3e7c,0x5a43dc,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/terrainPlugin.cpp,.text,0x5a43dc,0x5a48dc,engine,anchored,3 anchor functions
+?gap(terrainPlugin.cpp .. movPlay.cpp),.text,0x5a48dc,0x5a54b0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/movPlay.cpp,.text,0x5a54b0,0x5a58b4,engine,anchored,10 anchor functions
+?gap(movPlay.cpp .. simPath.cpp),.text,0x5a58b4,0x5a7f50,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simPath.cpp,.text,0x5a7f50,0x5a8850,engine,anchored,13 anchor functions
+?gap(simPath.cpp .. simLight.cpp),.text,0x5a8850,0x5a8c6c,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simLight.cpp,.text,0x5a8c6c,0x5a9e30,engine,anchored,7 anchor functions
+?gap(simLight.cpp .. MissionSelect.cpp),.text,0x5a9e30,0x5aa2f4,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/MissionSelect.cpp,.text,0x5aa2f4,0x5adc4c,engine,anchored,19 anchor functions
+?gap(MissionSelect.cpp .. soundFX.cpp),.text,0x5adc4c,0x5adfc4,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/soundFX.cpp,.text,0x5adfc4,0x5ae630,engine,anchored,8 anchor functions
+?gap(soundFX.cpp .. soundFXBuffer.cpp),.text,0x5ae630,0x5aff20,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/soundFXBuffer.cpp,.text,0x5aff20,0x5b0b28,engine,anchored,11 anchor functions
+?gap(soundFXBuffer.cpp .. simGuiCanvas.cpp),.text,0x5b0b28,0x5b2f04,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiCanvas.cpp,.text,0x5b2f04,0x5b71b0,engine,anchored,53 anchor functions
+?gap(simGuiCanvas.cpp .. SimGuiTextFormat.cpp),.text,0x5b71b0,0x5b73b4,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/SimGuiTextFormat.cpp,.text,0x5b73b4,0x5b8ec4,engine,anchored,4 anchor functions
+?gap(SimGuiTextFormat.cpp .. simGuiBase.cpp),.text,0x5b8ec4,0x5b91cc,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiBase.cpp,.text,0x5b91cc,0x5b92e0,engine,anchored,20 anchor functions
+?gap(simGuiBase.cpp .. simGuiCtrl.cpp),.text,0x5b92e0,0x5b93bc,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiCtrl.cpp,.text,0x5b93bc,0x5bafcc,engine,anchored,52 anchor functions
+?gap(simGuiCtrl.cpp .. simGuiActiveCtrl.cpp),.text,0x5bafcc,0x5bcb58,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiActiveCtrl.cpp,.text,0x5bcb58,0x5bcf1c,engine,anchored,12 anchor functions
+?gap(simGuiActiveCtrl.cpp .. simGuiArrayCtrl.cpp),.text,0x5bcf1c,0x5bdc08,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiArrayCtrl.cpp,.text,0x5bdc08,0x5bdd64,engine,anchored,1 anchor functions
+?gap(simGuiArrayCtrl.cpp .. simGuiTextEdit.cpp),.text,0x5bdd64,0x5be7f0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiTextEdit.cpp,.text,0x5be7f0,0x5be88c,engine,anchored,1 anchor functions
+?gap(simGuiTextEdit.cpp .. simGuiBitmapCtrl.cpp),.text,0x5be88c,0x5c0144,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiBitmapCtrl.cpp,.text,0x5c0144,0x5c03c0,engine,anchored,3 anchor functions
+?gap(simGuiBitmapCtrl.cpp .. simGuiPaletteCtrl.cpp),.text,0x5c03c0,0x5c0828,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiPaletteCtrl.cpp,.text,0x5c0828,0x5c0924,engine,anchored,3 anchor functions
+?gap(simGuiPaletteCtrl.cpp .. simGuiSimpleText.cpp),.text,0x5c0924,0x5c09b0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiSimpleText.cpp,.text,0x5c09b0,0x5c0f1c,engine,anchored,11 anchor functions
+?gap(simGuiSimpleText.cpp .. simGuiPlugin.cpp),.text,0x5c0f1c,0x5c114c,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiPlugin.cpp,.text,0x5c114c,0x5c25d8,engine,anchored,5 anchor functions
+?gap(simGuiPlugin.cpp .. simGuiTSCtrl.cpp),.text,0x5c25d8,0x5c7560,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiTSCtrl.cpp,.text,0x5c7560,0x5c75e8,engine,anchored,1 anchor functions
+?gap(simGuiTSCtrl.cpp .. simGuiBitmapBox.cpp),.text,0x5c75e8,0x5c8538,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiBitmapBox.cpp,.text,0x5c8538,0x5c859c,engine,anchored,1 anchor functions
+?gap(simGuiBitmapBox.cpp .. simGuiScrollCtrl.cpp),.text,0x5c859c,0x5ca900,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiScrollCtrl.cpp,.text,0x5ca900,0x5ca9e4,engine,anchored,1 anchor functions
+?gap(simGuiScrollCtrl.cpp .. simGuiTextWrap.cpp),.text,0x5ca9e4,0x5cc400,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/simGuiTextWrap.cpp,.text,0x5cc400,0x5cc668,engine,anchored,7 anchor functions
+?gap(simGuiTextWrap.cpp .. chunkedBitmap.cpp),.text,0x5cc668,0x5cde50,unknown,none,unlabelled functions between two anchored files
+darkstar/SimGui/code/chunkedBitmap.cpp,.text,0x5cde50,0x5ce1b8,engine,anchored,7 anchor functions
+?gap(chunkedBitmap.cpp .. tagDictionary.cpp),.text,0x5ce1b8,0x5ce4a8,unknown,none,unlabelled functions between two anchored files
+darkstar/console/code/tagDictionary.cpp,.text,0x5ce4a8,0x5ceae8,engine,anchored,10 anchor functions
+?gap(tagDictionary.cpp .. GRAM.CPP),.text,0x5ceae8,0x5ceb04,unknown,none,unlabelled functions between two anchored files
+darkstar/console/code/GRAM.CPP,.text,0x5ceb04,0x5d2274,engine,anchored,1 anchor functions
+?gap(GRAM.CPP .. console.cpp),.text,0x5d2274,0x5d3b14,unknown,none,unlabelled functions between two anchored files
+darkstar/console/code/console.cpp,.text,0x5d3b14,0x5d4a70,engine,anchored,41 anchor functions
+?gap(console.cpp .. consoleInternal.cpp),.text,0x5d4a70,0x5d4f3c,unknown,none,unlabelled functions between two anchored files
+darkstar/console/code/consoleInternal.cpp,.text,0x5d4f3c,0x5d6340,engine,anchored,44 anchor functions
+?gap(consoleInternal.cpp .. eval.cpp),.text,0x5d6340,0x5d6604,unknown,none,unlabelled functions between two anchored files
+darkstar/console/code/eval.cpp,.text,0x5d6604,0x5d7dc0,engine,anchored,37 anchor functions
+?gap(eval.cpp .. grdBlock.cpp),.text,0x5d7dc0,0x5d8adc,unknown,none,unlabelled functions between two anchored files
+darkstar/Terrain/Code/grdBlock.cpp,.text,0x5d8adc,0x5dc308,engine,anchored,46 anchor functions
+?gap(grdBlock.cpp .. grdcollision.cpp),.text,0x5dc308,0x5dc8e4,unknown,none,unlabelled functions between two anchored files
+darkstar/Terrain/Code/grdcollision.cpp,.text,0x5dc8e4,0x5dc960,engine,anchored,1 anchor functions
+?gap(grdcollision.cpp .. grdFile.cpp),.text,0x5dc960,0x5e0854,unknown,none,unlabelled functions between two anchored files
+darkstar/Terrain/Code/grdFile.cpp,.text,0x5e0854,0x5e122c,engine,anchored,22 anchor functions
+?gap(grdFile.cpp .. grdRender.cpp),.text,0x5e122c,0x5e4070,unknown,none,unlabelled functions between two anchored files
+darkstar/Terrain/Code/grdRender.cpp,.text,0x5e4070,0x5e4484,engine,anchored,4 anchor functions
+?gap(grdRender.cpp .. LS_Cmplx.cpp),.text,0x5e4484,0x5ea858,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LS_Cmplx.cpp,.text,0x5ea858,0x5ead54,engine,anchored,3 anchor functions
+?gap(LS_Cmplx.cpp .. LS_Fill.cpp),.text,0x5ead54,0x5eb68c,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LS_Fill.cpp,.text,0x5eb68c,0x5ebf84,engine,anchored,1 anchor functions
+?gap(LS_Fill.cpp .. LS_Fltr.cpp),.text,0x5ebf84,0x5ebfe0,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LS_Fltr.cpp,.text,0x5ebfe0,0x5ee73c,engine,anchored,13 anchor functions
+darkstar/Landscape/code/LS_IO.cpp,.text,0x5ee73c,0x5eeca0,engine,anchored,3 anchor functions
+darkstar/Landscape/code/LS_Math.cpp,.text,0x5eeca0,0x5ef260,engine,anchored,9 anchor functions
+?gap(LS_Math.cpp .. LS_Stack.cpp),.text,0x5ef260,0x5ef474,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LS_Stack.cpp,.text,0x5ef474,0x5ef994,engine,anchored,6 anchor functions
+?gap(LS_Stack.cpp .. LSMapper.cpp),.text,0x5ef994,0x5efb0c,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LSMapper.cpp,.text,0x5efb0c,0x5f019c,engine,anchored,7 anchor functions
+?gap(LSMapper.cpp .. LSEditor.cpp),.text,0x5f019c,0x5f2b38,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LSEditor.cpp,.text,0x5f2b38,0x5f4420,engine,anchored,28 anchor functions
+?gap(LSEditor.cpp .. LSPlugin.cpp),.text,0x5f4420,0x5f4800,unknown,none,unlabelled functions between two anchored files
+darkstar/Landscape/code/LSPlugin.cpp,.text,0x5f4800,0x5f4c84,engine,anchored,1 anchor functions
+?gap(LSPlugin.cpp .. itrinstance.cpp),.text,0x5f4c84,0x5f66cc,unknown,none,unlabelled functions between two anchored files
+darkstar/Interior/code/itrinstance.cpp,.text,0x5f66cc,0x5f7c98,engine,anchored,16 anchor functions
+?gap(itrinstance.cpp .. zedSParse.cpp),.text,0x5f7c98,0x5fa274,unknown,none,unlabelled functions between two anchored files
+darkstar/Interior/code/zedSParse.cpp,.text,0x5fa274,0x5fa3ac,engine,anchored,1 anchor functions
+?gap(zedSParse.cpp .. ts_CelAnimMesh.cpp),.text,0x5fa3ac,0x6065d0,unknown,none,unlabelled functions between two anchored files
+darkstar/Ts3/code/ts_CelAnimMesh.cpp,.text,0x6065d0,0x6092f4,engine,anchored,16 anchor functions
+?gap(ts_CelAnimMesh.cpp .. ts_material.cpp),.text,0x6092f4,0x60aef4,unknown,none,unlabelled functions between two anchored files
+darkstar/Ts3/code/ts_material.cpp,.text,0x60aef4,0x60b940,engine,anchored,32 anchor functions
+?gap(ts_material.cpp .. ts_PointArray.cpp),.text,0x60b940,0x60e33c,unknown,none,unlabelled functions between two anchored files
+darkstar/Ts3/code/ts_PointArray.cpp,.text,0x60e33c,0x60f310,engine,anchored,10 anchor functions
+?gap(ts_PointArray.cpp .. ts_shape.cpp),.text,0x60f310,0x6155c4,unknown,none,unlabelled functions between two anchored files
+darkstar/Ts3/code/ts_shape.cpp,.text,0x6155c4,0x616b94,engine,anchored,18 anchor functions
+?gap(ts_shape.cpp .. glidesfc.cpp),.text,0x616b94,0x6266a0,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/glidesfc.cpp,.text,0x6266a0,0x626e3c,engine,anchored,3 anchor functions
+?gap(glidesfc.cpp .. glidein.cpp),.text,0x626e3c,0x62ad0c,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/glidein.cpp,.text,0x62ad0c,0x62bc2c,engine,anchored,1 anchor functions
+?gap(glidein.cpp .. gOGLTx.cpp),.text,0x62bc2c,0x62bf5c,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/gOGLTx.cpp,.text,0x62bf5c,0x62cd30,engine,anchored,16 anchor functions
+?gap(gOGLTx.cpp .. glLoader.cpp),.text,0x62cd30,0x6354ec,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/glLoader.cpp,.text,0x6354ec,0x635594,engine,anchored,1 anchor functions
+?gap(glLoader.cpp .. gsdevice.cpp),.text,0x635594,0x63561c,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/gsdevice.cpp,.text,0x63561c,0x635d24,engine,anchored,14 anchor functions
+?gap(gsdevice.cpp .. g_cds.cpp),.text,0x635d24,0x6365d0,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/g_cds.cpp,.text,0x6365d0,0x637398,engine,anchored,16 anchor functions
+?gap(g_cds.cpp .. g_ddraw.cpp),.text,0x637398,0x63754c,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/g_ddraw.cpp,.text,0x63754c,0x638270,engine,anchored,12 anchor functions
+?gap(g_ddraw.cpp .. p_funcs.cpp),.text,0x638270,0x643bd0,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/p_funcs.cpp,.text,0x643bd0,0x643c84,engine,anchored,1 anchor functions
+?gap(p_funcs.cpp .. p_txcach.cpp),.text,0x643c84,0x644cd4,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/p_txcach.cpp,.text,0x644cd4,0x6454e4,engine,anchored,20 anchor functions
+?gap(p_txcach.cpp .. gOGLDev.cpp),.text,0x6454e4,0x645b30,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/gOGLDev.cpp,.text,0x645b30,0x645ef4,engine,anchored,16 anchor functions
+?gap(gOGLDev.cpp .. gRSfc.cpp),.text,0x645ef4,0x646d6c,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/obs/code/gRSfc.cpp,.text,0x646d6c,0x646f4c,engine,anchored,2 anchor functions
+?gap(gRSfc.cpp .. gOGLSfc.cpp),.text,0x646f4c,0x646f50,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/gOGLSfc.cpp,.text,0x646f50,0x647200,engine,anchored,6 anchor functions
+?gap(gOGLSfc.cpp .. g_bitmap.cpp),.text,0x647200,0x6474e0,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/g_bitmap.cpp,.text,0x6474e0,0x6480e8,engine,anchored,8 anchor functions
+?gap(g_bitmap.cpp .. g_pal.cpp),.text,0x6480e8,0x6498dc,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/g_pal.cpp,.text,0x6498dc,0x64a890,engine,anchored,11 anchor functions
+?gap(g_pal.cpp .. gfxRes.cpp),.text,0x64a890,0x64a930,unknown,none,unlabelled functions between two anchored files
+darkstar/Dgfx/code/gfxRes.cpp,.text,0x64a930,0x64a9f0,engine,anchored,3 anchor functions
+?gap(gfxRes.cpp .. simTed.cpp),.text,0x64a9f0,0x64fa84,unknown,none,unlabelled functions between two anchored files
+darkstar/Ted/Code/simTed.cpp,.text,0x64fa84,0x6558e8,engine,anchored,69 anchor functions
+?gap(simTed.cpp .. tedPlugin.cpp),.text,0x6558e8,0x657608,unknown,none,unlabelled functions between two anchored files
+darkstar/Ted/Code/tedPlugin.cpp,.text,0x657608,0x65ada8,engine,anchored,78 anchor functions
+?gap(tedPlugin.cpp .. tedwindow.cpp),.text,0x65ada8,0x65b094,unknown,none,unlabelled functions between two anchored files
+darkstar/Ted/Code/tedwindow.cpp,.text,0x65b094,0x65cda0,engine,anchored,10 anchor functions
+?gap(tedwindow.cpp .. simVolumetric.cpp),.text,0x65cda0,0x65f690,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simVolumetric.cpp,.text,0x65f690,0x660fd0,engine,anchored,29 anchor functions
+?gap(simVolumetric.cpp .. ircClient.cpp),.text,0x660fd0,0x662908,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/ircClient.cpp,.text,0x662908,0x6681f4,engine,anchored,95 anchor functions
+?gap(ircClient.cpp .. ircPlugin.cpp),.text,0x6681f4,0x668570,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/ircPlugin.cpp,.text,0x668570,0x668ab8,engine,anchored,2 anchor functions
+?gap(ircPlugin.cpp .. session.OLD.cpp),.text,0x668ab8,0x668bd8,unknown,none,unlabelled functions between two anchored files
+darkstar/DNet/code/session.OLD.cpp,.text,0x668bd8,0x668c34,engine,anchored,1 anchor functions
+darkstar/DNet/code/DNet.cpp,.text,0x668c34,0x6690c8,engine,anchored,8 anchor functions
+?gap(DNet.cpp .. UDPNet.cpp),.text,0x6690c8,0x6692f8,unknown,none,unlabelled functions between two anchored files
+darkstar/DNet/code/UDPNet.cpp,.text,0x6692f8,0x669cb4,engine,anchored,15 anchor functions
+?gap(UDPNet.cpp .. VCProtocol.cpp),.text,0x669cb4,0x669f14,unknown,none,unlabelled functions between two anchored files
+darkstar/DNet/code/VCProtocol.cpp,.text,0x669f14,0x66ab60,engine,anchored,6 anchor functions
+darkstar/DNet/code/loopnet.cpp,.text,0x66ab60,0x66b1c4,engine,anchored,15 anchor functions
+?gap(loopnet.cpp .. ipxnet.cpp),.text,0x66b1c4,0x66b304,unknown,none,unlabelled functions between two anchored files
+darkstar/DNet/code/ipxnet.cpp,.text,0x66b304,0x66b6cc,engine,anchored,3 anchor functions
+?gap(ipxnet.cpp .. netCSDelegate.cpp),.text,0x66b6cc,0x66bea0,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/netCSDelegate.cpp,.text,0x66bea0,0x66dac4,engine,anchored,35 anchor functions
+?gap(netCSDelegate.cpp .. netPacketStream.cpp),.text,0x66dac4,0x66e098,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/netPacketStream.cpp,.text,0x66e098,0x66eff8,engine,anchored,23 anchor functions
+?gap(netPacketStream.cpp .. netEventManager.cpp),.text,0x66eff8,0x66f2f8,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/netEventManager.cpp,.text,0x66f2f8,0x66fb8c,engine,anchored,12 anchor functions
+?gap(netEventManager.cpp .. netGhostManager.cpp),.text,0x66fb8c,0x66fc64,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/netGhostManager.cpp,.text,0x66fc64,0x670d68,engine,anchored,19 anchor functions
+?gap(netGhostManager.cpp .. simTelnetPlugin.cpp),.text,0x670d68,0x671530,unknown,none,unlabelled functions between two anchored files
+darkstar/Sim/code/simTelnetPlugin.cpp,.text,0x671530,0x671938,engine,anchored,1 anchor functions
+?gap(simTelnetPlugin.cpp .. simTrigger.cpp),.text,0x671938,0x671f80,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simTrigger.cpp,.text,0x671f80,0x67343c,engine,anchored,24 anchor functions
+?gap(simTrigger.cpp .. esfPlugin.cpp),.text,0x67343c,0x67376c,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/esfPlugin.cpp,.text,0x67376c,0x6738f4,engine,anchored,2 anchor functions
+darkstar/common/Sim/Code/esfTrail.cpp,.text,0x6738f4,0x67394c,engine,anchored,1 anchor functions
+?gap(esfTrail.cpp .. simMarker.cpp),.text,0x67394c,0x67396c,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simMarker.cpp,.text,0x67396c,0x674204,engine,anchored,17 anchor functions
+?gap(simMarker.cpp .. simSoundSource.cpp),.text,0x674204,0x67429c,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simSoundSource.cpp,.text,0x67429c,0x6743fc,engine,anchored,5 anchor functions
+?gap(simSoundSource.cpp .. simMagnet.cpp),.text,0x6743fc,0x6745b4,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simMagnet.cpp,.text,0x6745b4,0x674684,engine,anchored,5 anchor functions
+?gap(simMagnet.cpp .. simShape.cpp),.text,0x674684,0x6748c0,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simShape.cpp,.text,0x6748c0,0x675974,engine,anchored,29 anchor functions
+?gap(simShape.cpp .. simShapePlugin.cpp),.text,0x675974,0x675984,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simShapePlugin.cpp,.text,0x675984,0x6759c4,engine,anchored,3 anchor functions
+?gap(simShapePlugin.cpp .. simShapeGroupRep.cpp),.text,0x6759c4,0x675bac,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simShapeGroupRep.cpp,.text,0x675bac,0x676328,engine,anchored,19 anchor functions
+?gap(simShapeGroupRep.cpp .. simMovingShape.cpp),.text,0x676328,0x67633c,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simMovingShape.cpp,.text,0x67633c,0x677470,engine,anchored,16 anchor functions
+darkstar/common/Sim/Code/simInteriorShape.cpp,.text,0x677470,0x67e0e8,engine,anchored,57 anchor functions
+?gap(simInteriorShape.cpp .. simTSShape.cpp),.text,0x67e0e8,0x67e9d8,unknown,none,unlabelled functions between two anchored files
+darkstar/common/Sim/Code/simTSShape.cpp,.text,0x67e9d8,0x67fc60,engine,anchored,22 anchor functions
+?gap(simTSShape.cpp .. simExplosionTable.cpp),.text,0x67fc60,0x682d28,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simExplosionTable.cpp,.text,0x682d28,0x682d70,engine,anchored,1 anchor functions
+?gap(simExplosionTable.cpp .. simdebris.cpp),.text,0x682d70,0x688684,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simdebris.cpp,.text,0x688684,0x6886dc,engine,anchored,1 anchor functions
+?gap(simdebris.cpp .. simFire.cpp),.text,0x6886dc,0x68edf8,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simFire.cpp,.text,0x68edf8,0x68ee40,engine,anchored,1 anchor functions
+?gap(simFire.cpp .. simStarField.cpp),.text,0x68ee40,0x68f484,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simStarField.cpp,.text,0x68f484,0x691158,engine,anchored,19 anchor functions
+?gap(simStarField.cpp .. simPlanet.cpp),.text,0x691158,0x69286c,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simPlanet.cpp,.text,0x69286c,0x6947d0,engine,anchored,19 anchor functions
+?gap(simPlanet.cpp .. simInterior.cpp),.text,0x6947d0,0x695228,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simInterior.cpp,.text,0x695228,0x6959b4,engine,anchored,9 anchor functions
+?gap(simInterior.cpp .. skyPlugin.cpp),.text,0x6959b4,0x6978b8,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/skyPlugin.cpp,.text,0x6978b8,0x69797c,engine,anchored,1 anchor functions
+?gap(skyPlugin.cpp .. interiorPlugin.cpp),.text,0x69797c,0x697c84,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/interiorPlugin.cpp,.text,0x697c84,0x69813c,engine,anchored,3 anchor functions
+?gap(interiorPlugin.cpp .. simInteriorGrouping.cpp),.text,0x69813c,0x698270,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/simInteriorGrouping.cpp,.text,0x698270,0x698944,engine,anchored,4 anchor functions
+?gap(simInteriorGrouping.cpp .. MissionPlugin.cpp),.text,0x698944,0x6989e0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/MissionPlugin.cpp,.text,0x6989e0,0x699b7c,engine,anchored,3 anchor functions
+?gap(MissionPlugin.cpp .. MissionEditor.cpp),.text,0x699b7c,0x699ca0,unknown,none,unlabelled functions between two anchored files
+darkstar/SimObjects/Code/MissionEditor.cpp,.text,0x699ca0,0x6a07ac,engine,anchored,63 anchor functions
+?gap(MissionEditor.cpp .. BayWatch.cpp),.text,0x6a07ac,0x6a2d10,unknown,none,unlabelled functions between two anchored files
+darkstar/common/AI/Code/BayWatch.cpp,.text,0x6a2d10,0x6a436c,engine,anchored,44 anchor functions
+?gap(BayWatch.cpp .. BWEditNode.cpp),.text,0x6a436c,0x6a44b4,unknown,none,unlabelled functions between two anchored files
+darkstar/common/AI/Code/BWEditNode.cpp,.text,0x6a44b4,0x6a4580,engine,anchored,1 anchor functions
+?gap(BWEditNode.cpp .. BWNEdit.cpp),.text,0x6a4580,0x6a57d8,unknown,none,unlabelled functions between two anchored files
+darkstar/common/AI/Code/BWNEdit.cpp,.text,0x6a57d8,0x6a5e74,engine,anchored,8 anchor functions
+?gap(BWNEdit.cpp .. CW32MT.LIB),.text,0x6a5e74,0x6a6684,unknown,none,unlabelled functions before the RTL
+CW32MT.LIB,.text,0x6a6684,0x6b301c,lib,high,166 modules found by byte match (scripts/scan_lib.py); the rest of the block is unmatched RTL
+IMPORT32.LIB,.text,0x6b301c,0x6b3764,lib,high,301 jmp [mem] import thunks
+?tail,.text,0x6b3764,0x6b3800,unknown,none,after the last import thunk

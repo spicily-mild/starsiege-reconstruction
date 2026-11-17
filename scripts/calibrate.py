@@ -85,8 +85,10 @@ def strip_pad(b):
 
 # ---------------------------------------------------------------- OMF parser
 def parse_omf(path):
-    """-> (publics {name: (segidx, offset)}, segs {idx: bytearray}, fix {idx: set(byte offsets masked)})"""
-    d = open(path, 'rb').read()
+    """-> (publics {name: (segidx, offset)}, segs {idx: bytearray}, fix {idx: set(byte offsets masked)}, segnames)"""
+    return parse_omf_bytes(open(path, 'rb').read())
+
+def parse_omf_bytes(d):
     pos = 0
     lnames = ['']
     segnames = {}
