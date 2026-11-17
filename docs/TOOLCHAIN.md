@@ -95,5 +95,26 @@ Plan step 2.1 started. `analyze_binary.py` and `extract_rtti.py` were run direct
   Non-exact: 22 call targets only, 9 extent/length, 10 real differences (source changes or `m_qsort`
   convention, e.g. `sortIdVector`, `exportEntries`, `~Dictionary`, `~DataChunker`, `FileWStream::open`),
   23 with no symbol.
-- Not done: retail vtable-slot naming passes (`name_virtual_overrides.py`), strings/`verify_matches.py` on retail,
-  and RTTI-based class sizes in retail vs 1.004 (to detect changed classes).
+
+### Remaining retail passes (2026-11-16) — `sh scripts/run_retail_passes.sh`
+Runs the whole 1.004 naming pipeline on the retail exe into `work/out1000/` (git-ignored: it holds
+Tribes-derived source indexes). `make_retail_function_list.py` builds the retail `function_list.csv` from the
+carried IDA names (`sub_XXXXXX` for the rest). Passes: analyze_binary, extract_rtti, index_source_strings,
+parse_src_classes, match_strings, verify_matches, propose_sub_names, name_virtual_overrides. Results:
+- **Verification on retail bytes:** 1,728 `name_match` rows (every function that has both a 1.004 name and a
+  crossbuild pair). Same `source_name` as 1.004 for 1,717; the 11 that differ are the renamed destructors (the
+  retail list still carries the old IDA names). Confidence equal for 1,652, lower for 56, higher for 20. Of the 749
+  1.004 functions at conf >= 70, 711 stay >= 70 on retail; the other 38 are candidates for "changed between 1.000 and
+  1.004". 846 verified 1.004 names have no crossbuild pair yet (more pairing would widen this).
+- **Vtable naming on retail:** 16,462 inherited slots, 1,764 named overrides, 368 sibling-vote names, 924 new
+  virtuals, 983 ctor/dtor candidate functions. Backtest of override names against list names: 94.9%.
+- **Class diff 1.000 vs 1.004** (`scripts/class_diff_retail.py` -> `tables/class_diff_retail_1004.csv`; RTTI
+  false positives skipped): 531 classes same, 170 changed, 31 exist only in 1.004, 0 only in retail (1.004 is a
+  superset). The 31 are the vehicle component definitions (`ArmorDefinition`, `EngineDefinition`, `ShieldDefinition`, ...,
+  `MountableDefinition`), the mission editor (`FearMissionEditor`, `FearMissionPlugin`, `ME*` controls) and `SimCameraEdit`.
+  Of the 170 changed, **145 gained exactly 2 virtual slots with no size change, all inherited from `SimGui::Control`**
+  (51 -> 53 slots): 1.004 added two virtuals to `SimGui::Control`, shifting every GUI subclass vtable. 22 classes grew
+  by 4-48 bytes (`LSMapper` +48, `SimGui::ScrollCtrl`/`GuiScrollCtrl`/`MatrixCtrl` +32, `ChatScheduler` +16,
+  `PlayerPacketStreamClient`, `SimTed`, `SimTerrain` +8, many +4). For retail matching, use the retail layouts, not 1.004's.
+- Not done: syncing `function_names_master.csv` dtor names; pairing the 846 unpaired verified names; finding which slots
+  `SimGui::Control` gained (compare retail vs 1.004 vtable contents).
