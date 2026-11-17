@@ -104,6 +104,25 @@ def layout(obj):
     layout.communals = comm
     return lens, pubs
 
+def communal_bytes(obj):
+    """-> {communal name: (bytes, set of masked offsets)}: the contents of the object's virtual segments, fixup bytes masked."""
+    d = open(obj, 'rb').read(); virt = ['']; data = {}; mask = collections.defaultdict(set); cur = None
+    W = {0: 1, 1: 2, 2: 2, 3: 4, 4: 2, 5: 2, 9: 4, 11: 6, 13: 4}
+    for r in omf.records(d):
+        t, b = r[0], r[1]
+        if t == 0xB0: virt += [nm for nm, dt, L in _comdefs(b)]
+        elif t in (0xA0, 0xA1):
+            si, k = _idx(b, 0); off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; body = b[k + (4 if t == 0xA1 else 2):]
+            cur = (virt[si - 0x4000], off) if si >= 0x4000 else None
+            if cur:
+                buf = data.setdefault(cur[0], bytearray())
+                if len(buf) < off + len(body): buf.extend(b'\0' * (off + len(body) - len(buf)))
+                buf[off:off + len(body)] = body
+        elif t in (0x9C, 0x9D) and cur:
+            for kind, v in omf.fixupp_items(b, t == 0x9D):
+                if kind == 'fix': mask[cur[0]].update(range(cur[1] + v[2], cur[1] + v[2] + W.get(v[1], 4)))
+    return {n: (bytes(v), mask[n]) for n, v in data.items()}
+
 if __name__ == '__main__':
     pl = {a.split('=')[0]: int(a.split('=')[1], 16) for a in sys.argv[2:]}
     found, bad = resolve(sys.argv[1], pl)

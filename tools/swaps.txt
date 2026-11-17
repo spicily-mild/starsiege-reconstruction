@@ -1,0 +1,8 @@
+# Files of recon/ that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
+# _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap).
+recon/gfx/g_pal.cpp         6498a0 70e7e8
+recon/dnet/loopnet.cpp      66ab60 713a98
+recon/dnet/DNet.cpp         668ab8 713790
+recon/sim/WinTools.cpp      5797b4 6ebc84
+recon/console/console.cpp   5d387c 6fb548
+recon/console/eval.cpp      5d6424 6fba50

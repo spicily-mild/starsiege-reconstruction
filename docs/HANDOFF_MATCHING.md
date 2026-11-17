@@ -13,7 +13,7 @@ relinks from a delinked game object plus the original libraries; what is missing
 | M2 shim rebuild | **core proven** (giant object). Per-file objects (stage 4) not done. **runs to the main menu under Wine** (2026-11-17, see `STATUS.md`) |
 | M3 harness | first version: `tools/ssdiff`, `tables/match_status.csv`. No auto-fixer, no work queue, no integration build |
 | M4 | **met** 2026-11-17: TASM-built `m_matf` swapped in, exe identical outside the mask and `.reloc` order (`delink_retail.py --swap`, `STATUS.md`) |
-| M5+ | not started; `recon/` holds `ml/m_matf.asm`, `sim/WinTools.cpp`, `gfx/g_pal.cpp`, `dnet/loopnet.cpp` (each swaps in identically, `tools/check_state --full`) |
+| M5+ | not started; `recon/` holds `ml/m_matf.asm` and 6 C++ files (`tools/swaps.txt`); each swaps in identically (`tools/check_state --full`) |
 
 ## 2. Environment (all verified working)
 - Repo `~/claude/transfer/linux_kit/starsiege` (git; nothing is pushed; `recon/` and `tribes/` must never go to a public remote). `data/`, `work/`, `tribes/`, `recon/` are git-ignored.

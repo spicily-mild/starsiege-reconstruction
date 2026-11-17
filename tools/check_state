@@ -21,24 +21,16 @@ if [ "$1" = "--full" ]; then
     printf '%-46s' "M4: m_matf.asm (TASM) swapped in"; grep '^VERDICT' work/m4/swap.log | cut -c1-200 || { echo FAIL; rc=1; }
     grep -q '0 of them outside .reloc' work/m4/swap.log || rc=1
   fi
-  if [ -f recon/gfx/g_pal.cpp ]; then                 # the Tribes g_pal.cpp: code, data and one kept inline function (BitVector::set)
-    $PY scripts/recon_build.py recon/gfx/g_pal.cpp >/dev/null 2>&1
-    $PY scripts/delink_retail.py --swap work/m4/g_pal.obj _TEXT=6498a0 _DATA=70e7e8 > work/m4/g_pal.swap.log 2>&1
-    printf '%-46s' "M4: g_pal.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/g_pal.swap.log | cut -c1-200 || { echo FAIL; rc=1; }
-    grep -q '0 of them outside .reloc' work/m4/g_pal.swap.log || rc=1
-  fi
-  if [ -f recon/dnet/loopnet.cpp ]; then              # the Tribes loopnet.cpp: code, data, vtables, type descriptors, inline functions
-    $PY scripts/recon_build.py recon/dnet/loopnet.cpp >/dev/null 2>&1
-    $PY scripts/delink_retail.py --swap work/m4/loopnet.obj _TEXT=66ab60 _DATA=713a98 > work/m4/loopnet.swap.log 2>&1
-    printf '%-46s' "M4: loopnet.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/loopnet.swap.log | cut -c1-200 || { echo FAIL; rc=1; }
-    grep -q '0 of them outside .reloc' work/m4/loopnet.swap.log || rc=1
-  fi
-  if [ -f recon/sim/WinTools.cpp ]; then              # M4 (C++): the Tribes Sim/code/WinTools.cpp compiled by bcc32, code+data swapped in
-    $PY scripts/recon_build.py recon/sim/WinTools.cpp >/dev/null 2>&1
-    $PY scripts/delink_retail.py --swap work/m4/WinTools.obj _TEXT=5797b4 _DATA=6ebc84 > work/m4/wintools.log 2>&1
-    printf '%-46s' "M4: WinTools.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/wintools.log | cut -c1-200 || { echo FAIL; rc=1; }
-    grep -q '0 of them outside .reloc' work/m4/wintools.log || rc=1
-  fi
+  rm -f work/m4/failures
+  grep -v '^#' tools/swaps.txt | while read src t d; do   # C++ files of recon/ (bcc32, calibrated flags) swapped in one at a time
+    [ -f "$src" ] || continue
+    n=$(basename "$src" .cpp)
+    $PY scripts/recon_build.py "$src" >/dev/null 2>&1
+    $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1
+    printf '%-46s' "M4: $n.cpp (bcc32) swapped in"; grep '^VERDICT' work/m4/$n.swap.log | cut -c1-200 || echo FAIL
+    grep -q '0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
+  done
+  [ -s work/m4/failures ] && rc=1
 fi
 [ $rc -eq 0 ] && echo "ALL CHECKS PASSED" || echo "SOME CHECKS FAILED (see above)"
 exit $rc

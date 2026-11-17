@@ -151,8 +151,8 @@ if '--swap' in sys.argv:
     import obj_externs
     lens, opubs = obj_externs.layout(sobj)
     for sn, ln in lens.items():
-        assert sn in pl or ln == 0 or sn.startswith('$$'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
-    assert not any(lens.get(x) for x in ('_BSS', '_INIT_', '_EXIT_')), 'swapped objects with BSS or startup entries are not supported yet'
+        assert sn in pl or ln == 0 or sn.startswith('$$') or sn in ('_BSS', '_INIT_', '_EXIT_'), 'segment %s (%d B) of %s needs a placement' % (sn, ln, sobj)
+    # _INIT_/_EXIT_ need nothing special: the delinked parts drop the records whose function is in the swapped range, the object brings its own
     spubs = {n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl}
     # communals (Borland virtual segments: inline functions, template members, vtables) that this object is the first to define are placed by
     # the linker right after its _TEXT (code) or _DATA (vtables), dword-aligned; follow the chain found in retail, place them, resolve again
@@ -163,12 +163,31 @@ if '--swap' in sys.argv:
         found, bad = obj_externs.resolve(sobj, pl, pe)
         at = {min(v): n for n, v in found.items() if n in comm and n not in pl}
         grew = False
-        for sg in ends:                                                 # nearest found communal within 64 bytes after the end (a gap can hold a
-            nx = (ends[sg] + 3) & ~3                                    # communal that only an unplaced one references; the next round finds it)
-            cand = [a for a in at if nx <= a < nx + 64]
-            if cand: a = min(cand); n = at[a]; kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True
+        for a, n in sorted(at.items()):                                 # a communal of this object found AFTER its code/data was kept by it
+            sg = '_TEXT' if TEXT0 <= a < TEXT1 else '_DATA' if DATA0 <= a < DATA1 else None   # (an earlier definer would have placed it before)
+            if sg in ends and a >= pl[sg] + lens[sg]:
+                kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True
+        if not grew:                                                    # communals this object keeps but never references itself (a later file
+            cb_ = obj_externs.communal_bytes(sobj)                       # calls them): find by bytes, only where they continue or fill the chain
+            for sg in ends:
+                lo_ = pl[sg] + lens[sg]; occ = sorted((pl[n], pl[n] + comm[n]) for n in kept if lo_ <= pl[n] < ends[sg] + 1)
+                spots = [(lo_ + 3) & ~3] + [(e + 3) & ~3 for _, e in occ]
+                free = lambda a, L: all(not (x < a + L and a < y) for x, y in occ)
+                for n, (bb, mm) in cb_.items():
+                    if n in pl or n in found or not bb: continue                # referenced ones are located by their fixups
+                    for a in spots:
+                        if free(a, len(bb)) and all(i in mm or pe.read(a + i, 1)[0] == bb[i] for i in range(len(bb))) and a <= ends[sg] + 3:
+                            kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + len(bb)); grew = True; break
+                    if grew: break
+                if grew: break
         if not grew: break
     assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad, [n for n, v in found.items() if len(v) > 1])
+    blo = bhi = None
+    if lens.get('_BSS'):                                                # BSS base: where the object's own references to _BSS point in retail
+        if '_BSS' not in pl:
+            assert len(found.get('_BSS', ())) == 1, ('cannot place _BSS from the fixups', found.get('_BSS'))
+            pl['_BSS'] = min(found['_BSS'])
+        blo = pl['_BSS']; bhi = blo + lens['_BSS']
     tlo = pl['_TEXT']; thi = ends['_TEXT']
     spubs.update({n: pl[n] for n in kept})                              # communal names: references into the object use them
     if kept: print('communals this object defines first (placed after its code/data): %s' % kept)
@@ -186,13 +205,14 @@ if '--swap' in sys.argv:
             if dr and br: break
         cd, cb = min(dr) & ~3, min(br) & ~3
     game = lambda a: TEXT0 <= a < TEXT1 or DATA0 <= a < DATA1 or BSS0 <= a < BSS1
-    own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi)
+    own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi) or (blo is not None and blo <= a < bhi)
+    if blo is not None: cb = blo
     found = {n: v for n, v in found.items() if n not in pl}
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
     publics.update(newpub)
-    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs)
+    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
-        os.path.basename(sobj), tlo, thi, '[%#x, %#x)' % (dlo, dhi) if dlo else 'none', len(spubs), len(found), sorted(newpub), cd, cb))
+        os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
     cut = (tlo, cd, cb)
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
 warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
@@ -211,7 +231,7 @@ else:
     ext2 = dict(ext)
     if swap:
         sw = swap
-        holes = [(sw['tlo'], sw['tnext'])] + ([(sw['dlo'], sw['dnext'])] if sw['dlo'] is not None else [])
+        holes = [(sw['tlo'], sw['tnext'])] + ([(sw['dlo'], sw['dnext'])] if sw['dlo'] is not None else []) + ([(sw['blo'], sw['bnext'])] if sw['blo'] is not None else [])
         anchors = {n: a for n, a in anchors.items() if not any(lo <= a < hi for lo, hi in holes)}
         for lo, hi in holes: anchors['anc_%x' % hi] = hi
         for n, a in sw['pubs'].items(): ext2[a] = n                     # references into the swapped object go to its own publics
@@ -219,7 +239,7 @@ else:
     if swap:
         dn = sw['dnext'] if sw['dlo'] is not None else sw['cd']
         parts = [('game_a.obj', (TEXT0, sw['tlo']), (DATA0, sw['cd']), (BSS0, sw['cb'])), ('SWAP', None, None, None),
-                 ('game_c.obj', (sw['tnext'], TEXT1), (dn, DATA1), (sw['cb'], BSS1))]
+                 ('game_c.obj', (sw['tnext'], TEXT1), (dn, DATA1), (sw['bnext'] if sw['blo'] is not None else sw['cb'], BSS1))]
     else:
         parts = [('game_a.obj', (TEXT0, ct), (DATA0, cd), (BSS0, cb)), ('game_b.obj', (ct, TEXT1), (cd, DATA1), (cb, BSS1))]
     objs = []
