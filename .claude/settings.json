@@ -1,0 +1,22 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 -I *)",
+      "Bash(objdump *)",
+      "Bash(strings *)",
+      "Bash(./tools/*)",
+      "Bash(tools/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(sha256sum *)",
+      "Bash(xxd *)"
+    ],
+    "deny": [
+      "Bash(git push*)"
+    ]
+  }
+}

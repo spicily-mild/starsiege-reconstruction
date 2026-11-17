@@ -1,0 +1,79 @@
+addr_1004,addr_1003,name,strings_absent_from_1003
+0x401b2c,0x401b2c,FearMain::initInstance,.;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training
+0x402530,0x402524,sub_402530,$hackfix::vehicleTurnEpsilon
+0x412a80,0x411c58,DatPlugin::consoleCallback,...humm that didn't work.  :)
+0x45f19c,0x45dca4,ESCSDelegate::onConnectionRequested,Client upgrade required. Upgrades are available at www.starsiegeplayers.com | Connect: request from v1.00%d client | allowOldClients
+0x45ffa8,,ESCSDelegate::onConnectionAccepted,Accept: Server Version 1.00%d detected
+0x46dae4,,Vehicle::onSimMessageEvent,"cheater kicked, vehicle definition id=%i (%s)"
+0x4a8e04,0x4a6ae8,HercPlugin::consoleCallback,"Id	Description	Tech Level
+"
+0x4b2a9c,0x4b06d0,FearPlugin::init,ignorePlayer
+0x4c1134,,sub_4C1134,"
+Sequences:
+ | %s (detail level %d)
+ | Hierarchy:
+ | Shape File: %s
+
+"
+0x538564,0x5360a4,SimGui::HostDelegate::SimGui::Delegate_vfunc_29,"exec(""datLoad.cs""); | exec(""defaultVehicles.cs"");"
+0x53cafc,0x53a604,SimGui::SplashDelegate::SimGui::Delegate_vfunc_29,$pref::maxWaveTime
+0x53f378,0x53ce6c,SimGui::MainMenuDelegate::vfunc_32,"exec(""datLoad.cs"");"
+0x553834,0x550a10,ChatPlugin::consoleCallback,Team
+0x55e308,,sub_55E308,(no text) | SYSTEM: ignoring chat from %d
+0x55ef70,,sub_55EF70,ignore '%s' (%d) OFF | ignore '%s' (%d) ON
+0x56cd7c,0x569b74,Phoenix_Assert::process,"FATAL:   %s @ %d
+ | WARNING: %s @ %d
+  "
+0x57f2a0,,SimTerrain::onAdd,The server has a different version of the map.  Check the Server Info for a possible download site.  Incorrect map file: %s. | You don't have the custom map the server is running.  Check the Server Info for a possible download site.  Missing map file: %s.
+0x5ae700,0x5aaee4,SimInputPlugin::consoleCallback,"  Type    Name
+ |   axis    RxAxis%d
+ |   axis    RyAxis%d
+ |   axis    RzAxis%d
+ |   axis    xAxis%d
+ |   axis    yAxis%d
+ |   axis    zAxis%d
+ |   button  button%d
+ |   key    ""%c""
+ |   key    ""%s""
+ |   key    Unknown
+ |   pov     povx%d
+  pov     povy%d
+ |   slider  slider%d
+ | Device Name: %s
+Lo"
+0x5b5408,0x5b1bec,ToolPlugin::FeditVar,Box: 
+0x5b5550,0x5b1d34,ToolPlugin::FbrowseBox,seBox
+0x5b5724,0x5b1f08,ToolPlugin::Fedit2Vars,2Box: 
+0x5b58a0,0x5b2084,ToolPlugin::FconfirmBox,cel]
+0x5b5a08,0x5b21ec,ToolPlugin::FopenFile,File: 
+0x5e0d74,,TagDictionary::writeHeader,"
+#endif // %s
+ | #define %s
+
+ | #define %s (%d)
+ | #ifndef %s
+"
+0x5ea5d8,0x5e6d34,sub_5EA5D8,"CMDlex: %s
+"
+0x5fec4c,,initTerrainVars,T2::dynamicTextureCount | T2::fullMipCount | T2::levelZeroCount | T2::staticTSU | T2::staticTextureCount | T2::textureSpaceUsed | T2::unusedTextureCount | devianceModifier | farDistance | minSquareSize | renderSimTerrain | screenError
+0x607908,,LandScape::wrap,WRAP: nothing on stack to wrap
+0x6110bc,0x604108,LSPlugin::init,LS::flushTypes
+0x64d484,,Surface::TextureCache::determineExtensions,glActiveTextureARB | glMultiTexCoord2fvARB | glMultiTexCoord4fvARB
+0x6624e4,,sub_6624E4,tTex
+0x662a83,,sub_662A83,tTex
+0x662ff2,,sub_662FF2,tTex
+0x66379d,,sub_66379D,GetTexEnvfv
+0x663a7d,0x653d65,sub_663A7D,GetString | ipple | tring
+0x663ed4,,sub_663ED4,exEnvfv
+0x663f42,,sub_663F42,exEnvfv
+0x677604,0x667770,SimTed::loadMatList,Terrain::%s::setTypes();
+0x67efd0,,AboutDlg::windowProc,Aug 13 1999
+0x693940,0x683a48,SimTelnetPlugin::endFrame,"Nope... try agian.
+Enter Password: | SimEngine Telnet Provider
+
+Enter Password:"
+0x6d03c1,0x6c0349,_acos,acos
+0x6d0404,0x6c038c,_atan2,atan2
+0x6d27c4,0x6c274c,___matherr,%s: %s error
+0x6d2a50,0x6c29d8,__setmbcp,Error: system code page access failure; MBCS table not initialized
+0x6d4f58,0x6c4ee0,sub_6D4F58,creating atexit lock

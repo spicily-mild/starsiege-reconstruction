@@ -1,0 +1,85 @@
+name,error_msg,usage,handler,handler_list_name,call_site
+setPlanet,could not add planet,setPlanet( planetName );,0x67a784,,0x6794dd
+initTed,could not initialize TED.,,0x67a7a4,sub_67A7A4,0x679507
+quitTed,could not quit TED.,,0x67a8cc,sub_67A8CC,0x679531
+attachToTerrain,could not attach to terrain.,<terrain name>,0x67a900,sub_67A900,0x67955b
+setSnap,could not set snapping mode.,<bool>,0x67a894,sub_67A894,0x679585
+setFeather,could not set feather mode.,<bool>,0x67a8b0,sub_67A8B0,0x6795af
+setSelectFrameColor,could not set Select frame color.,<color>,0x67a930,sub_67A930,0x6795d9
+setSelectFillColor,could not set Select fill color.,<color>,0x67a960,sub_67A960,0x679603
+setHilightFrameColor,could not set Hilight frame color.,<color>,0x67a990,sub_67A990,0x67962d
+setHilightFillColor,could not set Hilight fill color.,<color>,0x67a9c0,sub_67A9C0,0x679657
+setShadowFrameColor,could not set Shadow frame color.,<color>,0x67a9f0,sub_67A9F0,0x679681
+setShadowFillColor,could not set Shadow fill color.,<color>,0x67aa20,sub_67AA20,0x6796ab
+setSelectShow,could not set Select Show.,<frame fill outline>,0x67aa50,sub_67AA50,0x6796d5
+setHilightShow,could not set Hilight Show.,<frame fill outline>,0x67aad8,sub_67AAD8,0x6796ff
+setShadowShow,could not set Shadow Show.,<frame fill outline>,0x67ab60,sub_67AB60,0x679729
+setBlockOutline,could not change block outline mode.,< bool >,0x67c9a4,sub_67C9A4,0x679753
+setBlockFrameColor,could not set block frame color.,<color>,0x67c9c0,sub_67C9C0,0x67977d
+setBrushPos,could not set brush position.,< x > < y >,0x67acf0,sub_67ACF0,0x6797a7
+setLButtonAction,could not set left mouse button action.,<action>,0x67ad28,sub_67AD28,0x6797d1
+setRButtonAction,could not set right mouse button action.,<action>,0x67ad8c,sub_67AD8C,0x6797fb
+getLButtonActionIndex,could not get left mouse button action.,,0x67d0c0,,0x679825
+getRButtonActionIndex,could not get right mouse button action.,,0x67d0d8,sub_67D0D8,0x67984f
+relight,could not relight the terrain.,<hires - bool>,0x67adf0,sub_67ADF0,0x679879
+clearSelect,could not clear the current selection.,,0x67ae18,,0x6798a3
+undo,could not undo last action.,,0x67ae28,sub_67AE28,0x6798cd
+redo,could not redo action.,,0x67ae34,,0x6798f7
+setBrushDetail,could not set brush detail level.,<detail level>,0x67abe8,sub_67ABE8,0x679921
+setPinDetailVal,failed to set pin detail level,< detail level >,0x67ae90,sub_67AE90,0x67994b
+setPinDetailMax,failed to set max pin detail level,< detail level >,0x67afb8,sub_67AFB8,0x679975
+setHeightVal,could not set height value.,< height >,0x67b0ec,sub_67B0EC,0x67999f
+setAdjustVal,could not set height adjustment value.,< height adjustment >,0x67b200,sub_67B200,0x6799c9
+setFlagVal,could not set flag values.,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0x67b4d4,sub_67B4D4,0x6799f3
+setScaleVal,could not set scale value,,0x67b1a0,sub_67B1A0,0x679a1d
+processAction,failed to process action.,<action>,0x67b694,sub_67B694,0x679a47
+terrainAction,failed to process action on terrain,<action>,0x67d09c,sub_67D09C,0x679a71
+setFlags,could not set flag values.,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0x67b6b8,sub_67B6B8,0x679a9b
+clearFlags,could not clear flag values.,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0x67b6ec,sub_67B6EC,0x679ac5
+toggleFlags,could not toggle flag values.,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0x67b720,sub_67B720,0x679aef
+rotate,could not rotate selection.,,0x67b674,sub_67B674,0x679b19
+setUndoLimit,could not set undo limit.,< limit >,0x67b870,sub_67B870,0x679b43
+listCommands,could not list commands.,,0x67b754,sub_67B754,0x679b6d
+addNamedSelection,could not add named selection.,< name >,0x67b8a8,sub_67B8A8,0x679b97
+removeNamedSelection,could not remove named selection.,,0x67b940,sub_67B940,0x679bc1
+selectNamedSelection,could not select selection.,,0x67b9c4,sub_67B9C4,0x679beb
+copy,could not copy selected terrain.,,0x67bda4,sub_67BDA4,0x679c15
+paste,could not paste terrain.,< material | height | all >,0x67bdc4,sub_67BDC4,0x679c3f
+selectMaterial,could not select material,< material index >,0x67bb14,sub_67BB14,0x679c69
+focus,could not set focus,,0x67c030,sub_67C030,0x679c93
+unfocus,could not clear focus,,0x67c0b0,sub_67C0B0,0x679cbd
+forceTerrainType,could not force the terrain type,,0x67c5f8,sub_67C5F8,0x679ce7
+setTerrainType,could not set terrain type,< type index >,0x67c6dc,sub_67C6DC,0x679d11
+getTerrainType,could not get terrain type,,0x67c7cc,sub_67C7CC,0x679d3b
+setSmoothVal,failed to set smooth value,<smooth value>,0x67b14c,,0x679d65
+setPasteVal,failed to set paste value,<material | height | all>,0x67b348,sub_67B348,0x679d8f
+clearPinMaps,failed to clear pinned maps,,0x67c9f0,,0x679db9
+getBrushDetail,failed to get the current brush detail,,0x67ac20,,0x679de3
+getMaxBrushDetail,failed to get max brush detail,,0x67ac38,sub_67AC38,0x679e0d
+getNumTerrainTypes,failed to get terain types,,0x67ac54,,0x679e37
+getTerrainTypeName,failed to get terrain name,< index >,0x67ac8c,sub_67AC8C,0x679e61
+loadPalette,could not load palette file,< palette file >,0x67bed0,sub_67BED0,0x679e8b
+assignMatList,could not assign material list,< material list file >,0x67bf94,sub_67BF94,0x679eb5
+loadMatList,could not load material list file,< material list file >,0x67bfd0,sub_67BFD0,0x679edf
+getMaterialCount,failed to get material count,,0x67ba64,,0x679f09
+getMaterialName,failed to retrieve material name,<material index>,0x67ba80,sub_67BA80,0x679f33
+getMaterialIndex,,,0x67bb00,,0x679f5d
+new,failed to create new terrain file,,0x67c160,,0x679f87
+open,failed to open terrain file,< filename >,0x67c2cc,sub_67C2CC,0x679fb1
+close,failed to close terrain file,,0x67c110,sub_67C110,0x679fdb
+save,failed to save terrain file,< filename >,0x67c164,sub_67C164,0x67a005
+setMatIndexVal,failed to set material index value,< value >,0x67ae40,sub_67AE40,0x67a02f
+listNamedSelections,failed to list named selections,,0x67c7e4,sub_67C7E4,0x67a059
+updateToolBar,failed to update the toolbar,,0x67c8a0,,0x67a083
+window,failed to create ted window,,0x67be2c,sub_67BE2C,0x67a0ad
+setStatusText,failed to set status text,< pane > < text >,0x67c8b4,sub_67C8B4,0x67a0d7
+saveSelection,failed to save the current selection,<name>,0x67c944,sub_67C944,0x67a101
+loadSelection,failed to load the current selection,<name>,0x67c8e4,sub_67C8E4,0x67a12b
+GetConsoleOptions,failed to grab console variables,,0x67c9fc,sub_67C9FC,0x67a155
+getNumActions,Failed to get number of actions,,0x67ce94,sub_67CE94,0x67a17f
+getActionName,Failed to get name for action,<action index>,0x67ceac,sub_67CEAC,0x67a1a9
+isActionMouseable,Failed to get action,<action index>,0x67cf2c,sub_67CF2C,0x67a1d3
+floatSelection,Failed to float the selection,,0x67cfb0,,0x67a1fd
+floatPaste,Could not float paste selection,,0x67cfd0,,0x67a227
+mirrorGridBlock,Could not mirror grid block,"<top|bottom|left|right> [x,y - block position]",0x67d000,sub_67D000,0x67a251
+getWorldName,Failed to get world name,,0x67d0f0,sub_67D0F0,0x67a27b

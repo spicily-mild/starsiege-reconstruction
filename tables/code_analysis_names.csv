@@ -1,0 +1,272 @@
+addr,name,confidence,class,evidence
+0x4ad848,HercPlugin::parseOrder,80,HercPlugin,"prints ""parseOrder: unknown order: %s""; called by order/orderSquadMate cases (flag 0/1); maps keyword via 0x4ad774 and dispatches on order id"
+0x4ad774,orderNameToId,75,,"stricmp loop over 17-entry {name,id} table at 0x6ECC9C"
+0x4ad7a8,findSquadMateVehicle,55,,"looks up ""PlayerSquad\player"" then indexes squad list by atol(arg); used by orderSquadMate"
+0x4492d4,HercPlugin::parseTurretOrder,75,HercPlugin,"order() path taken when the target dynamic_casts to Turret; same ""parseOrder:"" messages"
+0x4492a0,turretOrderNameToId,55,,called by parseTurretOrder with the keyword
+0x46dae4,Vehicle::onSimMessageEvent,80,Vehicle,Vehicle::processEvent case 0x401 (SimMessageEventType); switch on SimMessageEvent message at +0x20. Replaces earlier label server_eventSwitch
+0x4af8c4,Vehicle::onIssueOrderEvent,80,Vehicle,Vehicle::processEvent case 0x464 (IssueOrderEvent); switch on order id at event+0x24
+0x4428f0,Flyer::onIssueOrderEvent,80,Flyer,Flyer::processEvent case 0x464; handles Height (0x80) and FlyThrough (0x100)
+0x4494e0,Turret::onIssueOrderEvent,80,Turret,Turret::processEvent case 0x464
+0x46e784,Vehicle::onSimActionEvent,75,Vehicle,Vehicle::processEvent case 0x40B
+0x46f628,Vehicle::onSimTriggerEvent,75,Vehicle,Vehicle::processEvent case 0x420
+0x46e54c,Vehicle::onDamageChangedEvent,70,Vehicle,Vehicle::processEvent case 0x451
+0x46e558,Vehicle::onTargeteurChangedEvent,70,Vehicle,Vehicle::processEvent case 0x452
+0x47504c,Vehicle::onESDestroyEvent,70,Vehicle,Vehicle::processEvent case 0x453
+0x4af84c,Vehicle::onLocalNavigationArrived,75,Vehicle,Vehicle::processEvent case 0x455
+0x4af8ac,Vehicle::onLocalNavigationTimedOut,75,Vehicle,Vehicle::processEvent case 0x467
+0x4750a8,Vehicle::onESRegenEvent,70,Vehicle,Vehicle::processEvent case 0x466
+0x46e500,Vehicle::onScanEvent,70,Vehicle,Vehicle::processEvent case 0x469
+0x490064,Vehicle::onESNavMarkerEvent,70,Vehicle,Vehicle::processEvent case 0x46B
+0x49f7fc,Herc::onSimMessageEvent,70,Herc,Herc::processEvent case 0x401
+0x49f4cc,Herc::onSimActionEvent,70,Herc,Herc::processEvent case 0x40B
+0x4a18c0,Herc::onSimObjectTransformEvent,70,Herc,Herc::processEvent case 0x405
+0x49e934,Herc::onSimTimerEvent,70,Herc,Herc::processEvent case 0x40A
+0x432b5c,Tank::onSimMessageEvent,70,Tank,Tank::processEvent case 0x401
+0x432788,Tank::onSimActionEvent,70,Tank,Tank::processEvent case 0x40B
+0x436c78,Tank::onSimObjectTransformEvent,70,Tank,Tank::processEvent case 0x405
+0x431768,Tank::onSimTimerEvent,70,Tank,Tank::processEvent case 0x40A
+0x43af1c,Flyer::onSimMessageEvent,70,Flyer,Flyer::processEvent case 0x401
+0x43ac78,Flyer::onSimActionEvent,70,Flyer,Flyer::processEvent case 0x40B
+0x43fe80,Flyer::onSimObjectTransformEvent,70,Flyer,Flyer::processEvent case 0x405
+0x439f5c,Flyer::onSimTimerEvent,70,Flyer,Flyer::processEvent case 0x40A
+0x4749bc,Vehicle::onSimDamageEvent,65,Vehicle,"called for 0x433 by Herc, Tank and Flyer processEvent (shared helper)"
+0x478ce0,Vehicle::onVehicleCollisionEvent,65,Vehicle,"called for 0x44B by Herc, Tank and Flyer processEvent"
+0x445fc8,Turret::onSimMessageEvent,70,Turret,Turret::processEvent case 0x401
+0x445f04,Turret::onSimTimerEvent,70,Turret,Turret::processEvent case 0x40A
+0x446274,Turret::onSimTriggerEvent,70,Turret,Turret::processEvent case 0x420
+0x446064,Turret::onSimDamageEvent,70,Turret,Turret::processEvent case 0x433
+0x453c7c,StaticShape::onSimMessageEvent,70,StaticShape,StaticShape::processEvent case 0x401
+0x456568,StaticShape::onSimEditEvent,70,StaticShape,StaticShape::processEvent case 0x419
+0x453ea8,StaticShape::onSimTriggerEvent,70,StaticShape,StaticShape::processEvent case 0x420
+0x453d54,StaticShape::onSimDamageEvent,70,StaticShape,StaticShape::processEvent case 0x433
+0x453b98,StaticShape::onTargeteurChangedEvent,70,StaticShape,StaticShape::processEvent case 0x452
+0x453d08,StaticShape::onScanEvent,70,StaticShape,StaticShape::processEvent case 0x469
+0x4afa8c,Vehicle::applyOrderClear,70,Vehicle,"case for order id of ""Clear"" in Vehicle::onIssueOrderEvent"
+0x4afab8,Vehicle::applyOrderAttack,70,Vehicle,"case for order id of ""Attack"" in Vehicle::onIssueOrderEvent"
+0x4afb24,Vehicle::applyOrderGuard,70,Vehicle,"case for order id of ""Guard"" in Vehicle::onIssueOrderEvent"
+0x4afc2c,Vehicle::applyOrderFormation,70,Vehicle,"case for order id of ""Formation"" in Vehicle::onIssueOrderEvent"
+0x4afdf0,Vehicle::applyOrderSpeed,70,Vehicle,"case for order id of ""Speed"" in Vehicle::onIssueOrderEvent"
+0x4afe10,Vehicle::applyOrderRetreat,70,Vehicle,"case for order id of ""Retreat"" in Vehicle::onIssueOrderEvent"
+0x4afeac,Vehicle::applyOrderRotation,70,Vehicle,"case for order id of ""Rotation"" in Vehicle::onIssueOrderEvent"
+0x4affd8,Vehicle::applyOrderMakeLeader,70,Vehicle,"case for order id of ""MakeLeader"" in Vehicle::onIssueOrderEvent"
+0x4b0110,Vehicle::applyOrderHoldFire,70,Vehicle,"case for order id of ""HoldFire"" in Vehicle::onIssueOrderEvent"
+0x4b0194,Vehicle::applyOrderHoldPosition,70,Vehicle,"case for order id of ""HoldPosition"" in Vehicle::onIssueOrderEvent"
+0x4b01c4,Vehicle::applyOrderCloak,70,Vehicle,"case for order id of ""Cloak"" in Vehicle::onIssueOrderEvent"
+0x4b020c,Vehicle::applyOrderUseActiveRadar,70,Vehicle,"case for order id of ""UseActiveRadar"" in Vehicle::onIssueOrderEvent"
+0x4b026c,Vehicle::applyOrderShutDown,70,Vehicle,"case for order id of ""ShutDown"" in Vehicle::onIssueOrderEvent"
+0x4b032c,Vehicle::applyOrderZigZag,70,Vehicle,"case for order id of ""ZigZag"" in Vehicle::onIssueOrderEvent"
+0x4b035c,Vehicle::applyOrderAcknowledge,70,Vehicle,"case for order id of ""Acknowledge"" in Vehicle::onIssueOrderEvent"
+0x6c478c,BayesNetInstance::BayesNetInstance,60,,"allocated as 0x14 bytes by every AI-net loader; takes a Resource<BayesNet>, keeps it at +0x10 and builds one 8-byte value slot per node; class name is a guess"
+0x6c483c,BayesNetInstance::~BayesNetInstance,60,,frees the per-node slots and unlocks the resource at +0x10 (ResourceManager::unlock); called with flag 3 before re-loading
+0x6c48ac,BayesNetInstance::bindState,65,,"(inst, stateName, float* var): stricmp over all state names; points that state slot at the vehicle field var"
+0x6c4938,BayesNet static init,70,,registers Persistent::TaggedClass<ChanceNode> (tag BNOD) and TaggedClass<BayesNet> (tag BNET) and the .ai resource type ResourceTypeBayesNet
+0x47e728,Vehicle::loadFireAI,65,Vehicle,loads the .ai net named in the vehicle data block (+0x90) once per weapon mount and binds Range/Weapon Lock/Weapon Ready/Fire
+0x47e910,Vehicle::loadTargetPartAI,65,Vehicle,"net named at data+0xb0 stored at +0x768; binds the targetpart.ai state names (Veteran, Rookie, Left, Right, armed, targetLeftBody ...)"
+0x47eae4,Vehicle::loadManeuverAI,65,Vehicle,net named at data+0xd0 stored at +0x76c; binds the 30 hercmaneuver.ai/tankmaneuver.ai state names
+0x47ee80,Vehicle::loadRetreatAI,65,Vehicle,net named at data+0xf0 stored at +0x770; binds agrHi/agrLo/fitHi/fitLo/imArmed/imUnarmed/retreat
+0x47cdf0,Vehicle::loadAIData,55,Vehicle,calls the four AI-net loaders with name strings from the vehicle data block (+0x204); called from Vehicle::vfunc_67
+0x448a30,Turret::loadFireAI,60,Turret,"same binding sequence as Vehicle::loadFireAI (Range, Weapon Lock, Weapon Ready, Fire) for turrets; called from Turret::inspectRead and 0x4458e4"
+0x42f8b0,maneuverName,70,,"switch on pilot+0xe4: 0 No Maneuver,1 StraightIn,2 Snipe,3 Ram,4 Strafe,5 Flank,6 Circle,7 Formation"
+0x6c489c,BayesNetInstance::evaluate,75,,"calls BayesNet::evaluate(net,this); called by all four vehicle AI routines and the turret fire routine"
+0x6c46a0,BayesNet::evaluate,75,BayesNet,sets net+8 to the instance and calls node vfunc +0x34 (ChanceNode::evaluate) over the sorted node list
+0x6c46dc,BayesNet::sortNodes,70,BayesNet,clears visited bit 0 of each node and does a depth-first walk (0x6c3a50): parents before children
+0x6c3a50,BayesNode::visitSorted,70,BayesNode,recursive step of the topological sort
+0x6c4ffc,ChanceNode::evaluate,75,ChanceNode,slot 13; P(state)=sum over parent-state combinations of table entry times product of parent P; skips evidence states (bit 0 of state+8)
+0x6c5060,ChanceNode::sumOverParents,70,ChanceNode,recursive sum over parent states used by ChanceNode::evaluate
+0x6c4048,ChanceNode::getStateValue,70,ChanceNode,fld [*slot] for state index
+0x6c4014,ChanceNode::setStateValue,70,ChanceNode,*slot = value for state index
+0x6c3768,BayesNode::~BayesNode,70,BayesNode,"resets vtable, frees node arrays, frees self when flag&1"
+0x6c5274,BayWatchWindow::BayWatchWindow,60,,editor window ctor; same object later titled Bayesian Network Editor
+0x6c52d8,BayWatchWindow::~BayWatchWindow,60,,destroys BWMainMenu and the window
+0x6c5328,BayWatchWindow::create,65,,"creates window ""Bayesian Network Editor"", menu BWMainMenu, status bar ""Node Information"""
+0x47e1e8,Vehicle::aiFireWeapons,70,Vehicle,"per weapon mount: fill evidence (0x47f018), evaluate fire net, fire if P(Fire)>0.5"
+0x47f018,Vehicle::setWeaponReadyEvidence,60,Vehicle,"fills the Weapon Ready state (mount+0x24) for one mount: range, ammo and aim-cone terms; Range and Lock come from 0x47E388/0x47E444"
+0x47fefc,Vehicle::aiChooseTargetPart,70,Vehicle,"evidence skill (pilot+0xf0), target armed ratio, facing; picks max of outputs +0x800..+0x810 into +0x828"
+0x4804f8,Vehicle::aiChooseManeuver,70,Vehicle,"fills maneuver evidence, evaluates net, returns argmax maneuver id (6 Circle,5 Flank,2 Snipe,3 Ram,4 Strafe,1 StraightIn); zigzag if out>0.5"
+0x480d24,Vehicle::aiEvaluateRetreat,70,Vehicle,evaluates the retreat net at +0x770; output +0x7F0 is compared with 0.6 by aiUpdateTarget
+0x448c64,Turret::aiFireWeapons,70,Turret,"per mount: evidence (0x448818), evaluate, fire if >0.5"
+0x448818,Turret::setFireEvidence,55,Turret,fills fire-net evidence for one turret mount
+0x4b037c,Vehicle::pushOrder,75,Vehicle,re-entrancy guard +0x431; order->accept() then order->activate(0)
+0x4b03b4,Vehicle::popOrder,70,Vehicle,deletes top of order stack +0x754/+0x760 and activates the next
+0x47b770,Vehicle::radioMessage,55,Vehicle,"called with message ids 2,10,12,17,18,20,21 when orders come from orderSquadMate"
+0x4b04a0,Vehicle::OrderFormation::accept,70,Vehicle::OrderFormation,slot 0: push onto vehicle order stack
+0x4b04d0,Vehicle::OrderFormation::activate,70,Vehicle::OrderFormation,slot 1: stores leader/slot into +0x744..+0x74c and sets navigator mode 7
+0x4b0688,Vehicle::OrderGuard::accept,70,Vehicle::OrderGuard,slot 0: push onto vehicle order stack
+0x4b06b8,Vehicle::OrderGuard::activate,65,Vehicle::OrderGuard,slot 1: guard object or point
+0x4b09b8,Vehicle::OrderAttack::accept,65,Vehicle::OrderAttack,slot 0: scans existing stack before pushing
+0x4b0aa0,Vehicle::OrderAttack::activate,65,Vehicle::OrderAttack,"slot 1: sets target, picks attack distance from table 0x748eb8"
+0x4b0e54,Vehicle::OrderRetreat::accept,65,Vehicle::OrderRetreat,slot 0: scans existing stack before pushing
+0x4b0f08,Vehicle::OrderRetreat::activate,65,Vehicle::OrderRetreat,slot 1: retreat toward object or point
+0x69117c,PacketStream::startRecordOrPlayback,70,Net::PacketStream,"writes/reads u32 managerId,u32 ownId; sets start time"
+0x690cf8,PacketStream::stopRecording,70,Net::PacketStream,"tells clients (vfunc +0x74), writes end marker"
+0x690db8,PacketStream::processRecorder,75,Net::PacketStream,timed playback: u32 time before each record
+0x690fe4,PacketStream::processRecorderFrame,75,Net::PacketStream,frame-stepped playback until 0xFE; writes 0xFE when recording
+0x690640,PacketStream::handlePacket,70,Net::PacketStream,record mode writes [u32 time] FF u16 len data
+0x4793e4,Vehicle::readRecord,70,Vehicle,recording sub 4: kinds 0..6
+0x47b0e8,Vehicle::readRecordedControls,65,Vehicle,slot 76
+0x4a85c0,Herc::readRecordedControls,75,Herc,slot 76: 5 floats
+0x439608,Tank::readRecordedControls,75,Tank,slot 76: 5 floats
+0x445038,Flyer::readRecordedControls,75,Flyer,slot 76: 8 floats
+0x4797a8,Vehicle::readWeaponGroups,65,Vehicle,"u8 n, n x (u8 m, m x u8)"
+0x406ce4,Camera::readRecord,55,,recording sub 5: flags + id + up to 4 Point3F
+0x55d070,ChatMessage::readRecord,60,,recording sub 9
+0x691c28,Net::EventManager::readPacket,80,Net::EventManager,"while flag: sequence bits, int(7)+0x400 event type, event->unpack (slot 7)"
+0x69296c,Net::GhostManager::readPacket,75,Net::GhostManager,"flag, int(3) idSize, while flag: index, delete flag or class id int(10) + unpackUpdate"
+0x590d44,SimEvent::unpackAddress,70,SimEvent,flag->ghost int(10) | flag->object int(10) | int(32); shared slot-7 unpack of 32 event classes
+0x56d4a0,BitStream::readInt,85,BitStream,readBits(n) masked to n bits
+0x56d610,BitStream::readSignedInt,70,BitStream,used for 16-bit camera coordinates
+0x56d8d8,HuffmanProcessor::buildTables,75,HuffmanProcessor,tree from freq table 0x710748 + alnum boost
+0x56dc90,HuffmanProcessor::readHuffBuffer,80,HuffmanProcessor,"flag: huffman, else raw; int(8) length"
+0x483b98,Vehicle::readPacketControlled,75,Vehicle,"Vehicle slot 74: reader used by PlayerPacketStreamClient::readPacket: status bits, weapons, target, aim (see RECORDING_FORMAT.md)"
+0x478bf8,Vehicle::onImpact,45,Vehicle,"Vehicle slot 55: Herc: plays impact sounds by kind (2/3 vs 4), cancels velocity via slot 58; base broadcasts a SimMessageEvent to every client ghosting the vehicle"
+0x46b7d4,Vehicle::setPowered,75,Vehicle,Vehicle slot 57: sets/clears bit 0x40 at +0x5D4 and +0x9D0; plays IDSFX_REACTOR_ON/OFF for the local player; called by applyOrderShutDown via vfunc +0xE4
+0x474688,Vehicle::initShapeNodes,60,Vehicle,"Vehicle slot 60: looks up shape nodes (cockpit_, head0; Herc: eye/camera nodes) after the shape loads"
+0x47cadc,Vehicle::getEyeTransform,60,Vehicle,Vehicle slot 62: Herc: transform of the eye/camera node (+0x5C8); used through vfunc +0xF8 by the AI and slot 72
+0x47cae0,Vehicle::setVehicleType,70,Vehicle,"Vehicle slot 64: stores the vehicle id (+0x200) and definition (+0x204), loads the shape resource named in the definition"
+0x47cae8,Vehicle::loadSoundAnimEvents,50,Vehicle,Vehicle slot 66: loads the Herc_sae resource and registers it with the sound manager
+0x46b030,Vehicle::initialize,50,Vehicle,"Vehicle slot 67: post-add setup: shape nodes (slot 60), weapons, squad membership, reactor power (slot 57), AI data"
+0x47caec,Vehicle::updateAimVector,50,Vehicle,Vehicle slot 69: aim vector +0x45C..+0x464 from aim angles +0x444/+0x44C scaled by limits
+0x4802d8,Vehicle::setAimFromVector,60,Vehicle,"Vehicle slot 70: aim angles +0x444/+0x44C from a direction, clamped to +0x450/+0x458; Tank sets the turret target angle"
+0x473380,Vehicle::getMountPosition,55,Vehicle,Vehicle slot 71: position of a weapon mount / muzzle by index (negative = shape node)
+0x472220,Vehicle::getEyePosition,60,Vehicle,Vehicle slot 72: translation part of getEyeTransform; Tank computes it from the turret angle
+0x4836e8,Vehicle::writePacketControlled,80,Vehicle,Vehicle slot 73: writer paired with slot 74; Herc adds two 10-bit aim values
+0x47b0e4,Vehicle::writeRecordedControls,75,Vehicle,"Vehicle slot 75: writes recording sub 4 kind 1: Herc 5 floats, paired with slot 76"
+0x434b6c,Tank::onImpact,45,Tank,"Vehicle slot 55: Herc: plays impact sounds by kind (2/3 vs 4), cancels velocity via slot 58; base broadcasts a SimMessageEvent to every client ghosting the vehicle"
+0x4323ec,Tank::setPowered,75,Tank,Vehicle slot 57: sets/clears bit 0x40 at +0x5D4 and +0x9D0; plays IDSFX_REACTOR_ON/OFF for the local player; called by applyOrderShutDown via vfunc +0xE4
+0x433cc4,Tank::initShapeNodes,60,Tank,"Vehicle slot 60: looks up shape nodes (cockpit_, head0; Herc: eye/camera nodes) after the shape loads"
+0x433638,Tank::getEyeTransform,60,Tank,Vehicle slot 62: Herc: transform of the eye/camera node (+0x5C8); used through vfunc +0xF8 by the AI and slot 72
+0x439354,Tank::setVehicleType,70,Tank,"Vehicle slot 64: stores the vehicle id (+0x200) and definition (+0x204), loads the shape resource named in the definition"
+0x433050,Tank::loadSoundAnimEvents,50,Tank,Vehicle slot 66: loads the Herc_sae resource and registers it with the sound manager
+0x4320bc,Tank::initialize,50,Tank,"Vehicle slot 67: post-add setup: shape nodes (slot 60), weapons, squad membership, reactor power (slot 57), AI data"
+0x43315c,Tank::updateAimVector,50,Tank,Vehicle slot 69: aim vector +0x45C..+0x464 from aim angles +0x444/+0x44C scaled by limits
+0x433184,Tank::setAimFromVector,60,Tank,"Vehicle slot 70: aim angles +0x444/+0x44C from a direction, clamped to +0x450/+0x458; Tank sets the turret target angle"
+0x435274,Tank::getMountPosition,55,Tank,Vehicle slot 71: position of a weapon mount / muzzle by index (negative = shape node)
+0x433508,Tank::getEyePosition,60,Tank,Vehicle slot 72: translation part of getEyeTransform; Tank computes it from the turret angle
+0x439048,Tank::writePacketControlled,80,Tank,Vehicle slot 73: writer paired with slot 74; Herc adds two 10-bit aim values
+0x439158,Tank::readPacketControlled,75,Tank,"Vehicle slot 74: reader used by PlayerPacketStreamClient::readPacket: status bits, weapons, target, aim (see RECORDING_FORMAT.md)"
+0x439548,Tank::writeRecordedControls,75,Tank,"Vehicle slot 75: writes recording sub 4 kind 1: Herc 5 floats, paired with slot 76"
+0x43d3b0,Flyer::onImpact,45,Flyer,"Vehicle slot 55: Herc: plays impact sounds by kind (2/3 vs 4), cancels velocity via slot 58; base broadcasts a SimMessageEvent to every client ghosting the vehicle"
+0x43bbb8,Flyer::getEyeTransform,60,Flyer,Vehicle slot 62: Herc: transform of the eye/camera node (+0x5C8); used through vfunc +0xF8 by the AI and slot 72
+0x444a24,Flyer::setVehicleType,70,Flyer,"Vehicle slot 64: stores the vehicle id (+0x200) and definition (+0x204), loads the shape resource named in the definition"
+0x43b6f4,Flyer::loadSoundAnimEvents,50,Flyer,Vehicle slot 66: loads the Herc_sae resource and registers it with the sound manager
+0x43a750,Flyer::initialize,50,Flyer,"Vehicle slot 67: post-add setup: shape nodes (slot 60), weapons, squad membership, reactor power (slot 57), AI data"
+0x43ba38,Flyer::updateAimVector,50,Flyer,Vehicle slot 69: aim vector +0x45C..+0x464 from aim angles +0x444/+0x44C scaled by limits
+0x43d820,Flyer::getMountPosition,55,Flyer,Vehicle slot 71: position of a weapon mount / muzzle by index (negative = shape node)
+0x43bb80,Flyer::getEyePosition,60,Flyer,Vehicle slot 72: translation part of getEyeTransform; Tank computes it from the turret angle
+0x44406c,Flyer::writePacketControlled,80,Flyer,Vehicle slot 73: writer paired with slot 74; Herc adds two 10-bit aim values
+0x444554,Flyer::readPacketControlled,75,Flyer,"Vehicle slot 74: reader used by PlayerPacketStreamClient::readPacket: status bits, weapons, target, aim (see RECORDING_FORMAT.md)"
+0x444f24,Flyer::writeRecordedControls,75,Flyer,"Vehicle slot 75: writes recording sub 4 kind 1: Herc 5 floats, paired with slot 76"
+0x4a61cc,Herc::onImpact,45,Herc,"Vehicle slot 55: Herc: plays impact sounds by kind (2/3 vs 4), cancels velocity via slot 58; base broadcasts a SimMessageEvent to every client ghosting the vehicle"
+0x4a6dac,Herc::initShapeNodes,60,Herc,"Vehicle slot 60: looks up shape nodes (cockpit_, head0; Herc: eye/camera nodes) after the shape loads"
+0x4a684c,Herc::getEyeTransform,60,Herc,Vehicle slot 62: Herc: transform of the eye/camera node (+0x5C8); used through vfunc +0xF8 by the AI and slot 72
+0x4a830c,Herc::setVehicleType,70,Herc,"Vehicle slot 64: stores the vehicle id (+0x200) and definition (+0x204), loads the shape resource named in the definition"
+0x49fccc,Herc::loadSoundAnimEvents,50,Herc,Vehicle slot 66: loads the Herc_sae resource and registers it with the sound manager
+0x49efcc,Herc::initialize,50,Herc,"Vehicle slot 67: post-add setup: shape nodes (slot 60), weapons, squad membership, reactor power (slot 57), AI data"
+0x4a55e8,Herc::getMountPosition,55,Herc,Vehicle slot 71: position of a weapon mount / muzzle by index (negative = shape node)
+0x4a8038,Herc::writePacketControlled,80,Herc,Vehicle slot 73: writer paired with slot 74; Herc adds two 10-bit aim values
+0x4a811c,Herc::readPacketControlled,75,Herc,"Vehicle slot 74: reader used by PlayerPacketStreamClient::readPacket: status bits, weapons, target, aim (see RECORDING_FORMAT.md)"
+0x4a8500,Herc::writeRecordedControls,75,Herc,"Vehicle slot 75: writes recording sub 4 kind 1: Herc 5 floats, paired with slot 76"
+0x55b348,SaveGame::saveToFile,75,SaveGame,"creates savedGames\ if missing; FileWStream -> LZHWStream -> SaveGame::write; checks stream status"
+0x55b4b4,SaveGame::loadFromFile,75,SaveGame,FileRStream -> LZHRStream -> SaveGame::read; sets loaded flag +0x16F0
+0x55b838,SaveGame::write,75,SaveGame,"version 0x16, player pilot, roster, others, campaign, inventory, logo, squad name, 4 vehicle blobs, 3 squad slots, pairs, mission names (SAVEGAME_FORMAT.md)"
+0x55bc00,SaveGame::read,75,SaveGame,mirror of SaveGame::write; rejects a version other than global 0x70D0A4
+0x5592e8,SaveGame::Pilot::write,70,SaveGame,"one pilot record: id, 5 strings, stats +0xF0..+0x114, 8 strings, optional 46 strings"
+0x5598b8,SaveGame::Pilot::read,70,SaveGame,mirror of SaveGame::Pilot::write
+0x55a254,SaveGame::Campaign::Campaign,55,SaveGame,constructor of the campaign object kept at save+0x190; called by SaveGame::read
+0x55a4d4,SaveGame::Campaign::write,70,SaveGame,"campaign strings, 10 inventories (stride 0x1530), counters +0xFE74..+0xFE7C, two strings"
+0x55a82c,SaveGame::Campaign::read,70,SaveGame,mirror of SaveGame::Campaign::write
+0x55a050,SaveGame::Inventory::write,80,SaveGame::Inventory,"writes 0x400 (vehicle stock), 0x1000 (component stock), 0x100, 0x20 (pilot available) bytes"
+0x55a0b0,SaveGame::Inventory::read,80,SaveGame::Inventory,mirror of SaveGame::Inventory::write
+0x55a110,SaveGame::Campaign::getInventory,50,SaveGame,returns a campaign inventory; mission start checks its pilot-available bytes (+0x1510)
+0x546bd4,SaveLoadDelegate::doSave,60,SimGui::SaveLoadDelegate,validates the name then calls SaveGame::saveToFile on the global save 0x774738
+0x546e2c,SaveLoadDelegate::onSave,55,SimGui::SaveLoadDelegate,"formats savedGames\%s; asks to confirm overwrite when the file exists, else saves"
+0x4c384c,validateSaveName,55,,"requires a character that isn't a space (char-type bit 8) and no reserved characters (0x6F10C0)"
+0x4eccd0,getVehicleStock,50,,inventory+0x10 vehicle count by id (+1 for the vehicle currently being edited)
+0x4ecc80,getComponentStock,50,,inventory+0x410 component count by id (+1 for the part currently mounted)
+0x4ecd18,swapComponentStock,50,,decrements the old part and increments the new part in inventory+0x410
+0x423b00,PlayerSelectVehicleEvent::PlayerSelectVehicleEvent,80,PlayerSelectVehicleEvent,"stores type 0x457, destination 0x273 (PlayerManager), player id +0x28, copies the vehicle blob (+0x20 length, +0x24 data)"
+0x423bf0,PlayerSelectVehicleEvent::unpack,85,PlayerSelectVehicleEvent,"slot 7: address, u32 player id, flag, int(8) length, bytes"
+0x423c94,PlayerSelectVehicleEvent::pack,85,PlayerSelectVehicleEvent,slot 6: mirror of unpack
+0x423ba8,PlayerManager::postSelectVehicle,55,PlayerManager,constructs a PlayerSelectVehicleEvent and posts it through the manager (vfunc +0x54); used to send existing loadouts to a joining player
+0x422ae8,PlayerManager::sendSelectVehicle,65,PlayerManager,client: sends its selected vehicle blob to the server PlayerManager; called from the wait room
+0x422fb0,PlayerManager::setPlayerVehicle,70,PlayerManager,"processEvent case 0x457: loads the blob, applies $server::FactoryVehOnly (rebuilds a stock Herc/Tank), stores it at player+0xDC/+0xE0, rebroadcasts to all players"
+0x46ad58,loadVehicleFromMemory,60,,MemRStream over (data,len) then reads one persisted object (0x46AD0C)
+0x47b1e0,Vehicle::saveToMemory,60,Vehicle,"persists the vehicle into a 0x200-byte memory stream, returns a heap copy and its length"
+0x47d2bc,Vehicle::aiThink,60,Vehicle,"per-tick AI loop: shift-register schedules at +0x884/+0x894/+0x8A4/+0x8B4/+0x8E4 run target, target part, fire and maneuver routines"
+0x47f68c,Vehicle::aiUpdateTarget,65,Vehicle,"picks a target (0x47F834), pushes OrderAttack on change; non-artillery: evaluates retreat net and pushes OrderRetreat when P(retreat) > 0.6"
+0x47f834,Vehicle::aiPickTarget,50,Vehicle,returns the target chosen by aiUpdateTarget
+0x4b0c7c,Vehicle::aiUpdateManeuver,65,Vehicle,calls aiChooseManeuver and stores a changed maneuver id in the pilot (0x4287B4)
+0x47e388,Vehicle::setRangeEvidence,65,Vehicle,per mount: Range = min(1; maxRange/distance + 0.5) into mount+0x1C
+0x47e444,Vehicle::setLockEvidence,60,Vehicle,"per mount: Weapon Lock = 1, or for weapons with data flag +0xD5 whether time since last shot >= data +0x12C"
+0x47b6cc,Vehicle::aiArtilleryFire,55,Vehicle,artillery (definition +0x110) firing path; sends ArtilleryOutOfAmmo
+0x47cdc0,Timer::getElapsed,40,,returns elapsed time when the timer is running (flag +0x18); used for the taking-fire timer +0x8E8
+0x4c1690,getHealthFraction,40,,vehicle-only (flag 0x10000/0x200) damage query 0x464F8C; used as fitHi for self and 1 - damage for the target
+0x4c1a68,getTargeteurCount,40,,count used for the Targetuers1/2/n evidence (0 / 1 / 2+)
+0x4c1504,getWeaponArray,55,,returns the weapon array (+0x318) of a vehicle or +0xFA0 for another class; null if empty
+0x49ff9c,Herc::updateMovement,60,Herc,"per-tick Herc movement: AI pilots steer through the navigator (0x42C68C), then turn/velocity updates (0x4A0BE8, 0x4A100C), then the gait state table at 0x6EB3A4 indexed by +0xC54"
+0x4a0be8,Herc::updateTurnRate,65,Herc,"turn limit = (maxRVSlow + |v|/maxForPosVel*(maxRVFast-maxRVSlow))*[+0x388], capped at 100 deg/s; leg-condition steering bias; see DEFINITION_USAGE.md"
+0x4a100c,Herc::updateVelocity,65,Herc,"target speed from engine top speed x throttle x leg condition x stun, with minPosVel dead zones; see DEFINITION_USAGE.md"
+0x4a31c0,Herc::chooseGaitState,55,Herc,"returns gait state from speed (+0x500/+0xCD0) against thresholds +0xC88/+0xC8C: 2 stand, 0 walk, 1 run, 7 fast run"
+0x4a3cb0,Herc::initGaitSpeeds,55,Herc,"plays each gait sequence once to measure stride per cycle (+0xC5C..) and sets thresholds from hercAnim toRunVel/toFastRunVel; called from Herc::initialize"
+0x4a32a0,Herc::updateGait,45,Herc,"gait transition logic; clamps speed to hercAnim toStandVel"
+0x4a40e0,Herc::updateFootsteps,55,Herc,"foot contact points of the shape: footstep sounds and footprint decals (hercFootprint Special id, 0x490C2C)"
+0x49f814,Herc::getCollisionSphere,50,Herc,"called from Herc::processQuery; reads hercColl sphOffstX/Y/Z and sphereRad"
+0x432b74,Tank::getCollisionSphere,50,Tank,"called from Tank::processQuery; reads TankColl sphOffstX/Y/Z and sphereRad"
+0x4a6378,Herc::initFromDefinition,45,Herc,"called from Herc::initialize; reads definition +0x4/+0x8/+0xC, Identity_Tag, collision sphere and Mass"
+0x434fd4,Tank::initFromDefinition,45,Tank,"called from Tank::initialize; same reads as Herc::initFromDefinition"
+0x43551c,Tank::updateMovement,50,Tank,"calls Tank turn (0x43610C), velocity (0x4365E0) and tread animation (0x437954) updates"
+0x43610c,Tank::updateTurnRate,65,Tank,"same formula as Herc::updateTurnRate (slow-to-fast interpolation x engine turn factor, 100 deg/s cap, 0.25 side bias)"
+0x4365e0,Tank::updateVelocity,45,Tank,"reads TankPos minPosVel/maxRevPosVel and +0x194/+0x198"
+0x437954,Tank::updateTreadAnimation,55,Tank,"reads tankAnim TreadAnim_Rot_Coeff and Tread_Anim_Pos_Coeff"
+0x43f024,Flyer::updateFlightPhysics,55,Flyer,"reads FlyerPos maxLiftVel/maxFallVel/maxFlyVel/fastLean/thrustMultiple"
+0x440154,Flyer::updateNavigation,50,Flyer,"reads maxFlyVel and FlyerNav taxiRange/shortRange/mediumRange; calls the lean/bank and vertical-speed helpers"
+0x440dec,Flyer::computeLeanAndBank,45,Flyer,"reads maxFlyVel, fastLean, FlyerNav maxLean/maxBank"
+0x442198,Flyer::clampVerticalSpeed,45,Flyer,reads FlyerPos maxLiftVel/maxFallVel
+0x43a294,Flyer::initSounds,50,Flyer,reads the four FlyerSound tags (+0x1FC..+0x208)
+0x479a38,Vehicle::initHardpoints,55,Vehicle,"called by every setVehicleType; builds the mount table from definition +0x118 (count) and +0x124 (16-byte entries)"
+0x46b908,Vehicle::buildDamageLookup,40,Vehicle,"lazily builds a per-definition table at definition +0x180 (shape detail x part) on first use; 0x46B8B4 reads it"
+0x4294dc,Navigator::getSpeedLimits,40,,"called by the AI navigator; reads maxForPosVel/maxRVSlow/maxRVFast of the driven vehicle"
+0x42c68c,Navigator::update,45,,"AI steering, called by Herc::updateMovement with pilot and the vehicle's navigation block (+0xD04)"
+0x47728c,Vehicle::updateLegCondition,45,Vehicle,"refreshes left/right leg condition +0x9AC/+0x9B0 from damage query 0x464F8C parts 0x41/0x42 (also does other per-tick AI work)"
+0x46c8f0,Vehicle::updateStunRecovery,45,Vehicle,"raises the stun multiplier +0x3A8 by 0.08/s (1.08/s with flag +0x716 bit 2) up to 1.0"
+0x479ea0,Vehicle::mountComponent,60,Vehicle,"checks the mount point's size and type mask (+0x724 table), registers the part with the damage system (0x4661E8) and calls initComponentState"
+0x479abc,Vehicle::initComponentState,70,Vehicle,"switch on component type bit: engine +0x374, cloak +0x3AC, ECM +0x3E4, thermal +0x3FC, reactor/battery +0x9C8, shield +0xA04, modulator +0xA08, amplifier +0xA14, sensors +0xA64, armor +0xAA8, capacitors +0xAB0/+0xAC0, boosters +0xAD0, nanoRepair +0xAE4, computer +0xAF8; then recalcMass"
+0x479dcc,Vehicle::updateComponentMask,70,Vehicle,ORs the type bits of every mounted component into +0x714
+0x41b8cc,componentTypeFromName,75,,"looks a mount-type name up in the 23-entry table at 0x6DA77C (reactor 0x10, sensors 0x200, shield 0x8, engine 0x4, armor 0x1, ...)"
+0x411c20,EngineState::init,65,,"binds the engine definition and its damage part (+0x24, 1/maxHealth at +0x28), then recalc"
+0x411b1c,EngineState::recalc,70,,"m = 1/(100*mass): top speed = min(maxForPosVel, maxForPosVel*Vel_Rating*m), accel = min(maxPosAcc, maxPosAcc*Accel_Rating*m), turn factor = Accel_Rating*m"
+0x411b00,EngineState::setMass,60,,stores the vehicle definition and total mass (+0x414) and recalculates
+0x411ae0,EngineState::EngineState,55,,clears the engine state block
+0x46aeb0,Vehicle::recalcMass,55,Vehicle,"sums component and weapon mass into +0x414 and passes it to the engine and cloak states"
+0x40f150,BoosterState::init,50,,state for turbineBoost / rocketBooster components at vehicle+0xAD0
+0x479da0,Vehicle::getAmmoMultiplier,75,Vehicle,returns 2 with an intact ammoPack (mask 0x1000000; part +0x3A4) else 1; passed to the weapon array capacity (0x49ADD8)
+0x4783e8,Vehicle::applyCollisionDamage,55,Vehicle,"vehicle-vs-vehicle collision; electroHull (mask 0x800000; part +0xB08) scales ram damage dealt by 2.5h+(1-h) and taken by 0.5h+(1-h)"
+0x45ba6c,setConsoleEnabled,70,,"stores the flag at 0x747408 and evaluates Console::enable(true|false); called by GuiHiddenButton::onAction"
+0x69467c,SimTrigger::buildCallbackNames,60,SimTrigger,"builds <class>::trigger::onEnter/onContact/onLeave/onAdd/onEnabled/onDisabled callback names"
+0x4205bc,PlayerManager::cycleToNextMission,55,PlayerManager,"walks $MissionCycling::Stage0.. to find $server::Mission and takes the next stage; an empty stage wraps to Stage0; then notifies every player"
+0x468e18,ShieldState::onAction,65,,"called from Vehicle::onSimActionEvent for IDACTION_SHIELD..SHIELD_ROTATION_SET (0x7A148-0x7A14D) with the shield block (vehicle+0xA04); server path 0x468EE8, client prediction 0x468E28"
+0x468ee8,ShieldState::applyAction,60,,"server: on/off always works; tracking, focus and rotation actions require block+4 (vehicle+0xA08, the Shield Modulator state) to be non-null; tracking also needs a target (+0x34)"
+0x468e28,ShieldState::predictAction,55,,"client-side mirror of applyAction: same Shield Modulator (block+4) requirement; stores focus/rotation deltas at block+0x48/+0x50"
+0x468a88,ShieldState::setActive,50,,shield on/off (IDACTION_SHIELD) from ShieldState::applyAction
+0x468500,ShieldState::adjustFocus,50,,IDACTION_SHIELD_FOCUS_ADJ (front/rear balance) server handler; needs a Shield Modulator
+0x4684c8,ShieldState::setFocus,50,,IDACTION_SHIELD_FOCUS_SET server handler; needs a Shield Modulator
+0x4681f8,ShieldState::adjustRotation,50,,IDACTION_SHIELD_ROTATION_ADJ server handler; needs a Shield Modulator
+0x4681b0,ShieldState::setRotation,50,,IDACTION_SHIELD_ROTATION_SET server handler; needs a Shield Modulator
+0x551790,ReactorState::ReactorState,55,,"clears the energy block (vehicle+0x9C8): reactor def, level, consumer list (5 reserved), timer"
+0x551df0,ReactorState::init,55,,"binds the reactor definition by id and its damage part (+0x20, 1/maxHealth at +0x24)"
+0x5518f8,ReactorState::setBattery,50,,"binds a battery component (+0x1C) and rescales the stored level to the new capacity"
+0x5517dc,ReactorState::getCapacity,55,,"capacity = reactor Battery (def+0xC0) + battery component Capacity (+0xBC)"
+0x551840,ReactorState::setLevel,55,,stores the energy level fraction (+4) clamped to 0..1
+0x551974,ReactorState::update,65,,"per tick: supply = level*capacity + (powered ? Output*dt*0.5*(1+reactor health) : 0); feeds each consumer (charge toward its limit at rate*dt, or continuous drain); if demand exceeds supply every consumer gets the same fraction and its 'fully supplied' flag is cleared; leftover/capacity becomes the new level"
+0x551ba8,ReactorState::addConsumer,60,,"registers or updates a consumer {limit, rate, float* level, bool* fullySupplied} keyed by the level pointer"
+0x551c28,ReactorState::removeConsumer,60,,removes the consumer with this level pointer
+0x551884,ReactorState::lowEnergyBlink,45,,"while powered and level < 0.25, steps a blink pattern and restarts its timer (low-energy warning)"
+0x551cc0,ReactorState::packUpdate,50,,"network: flag, then the energy level as int(7)"
+0x551d1c,ReactorState::unpackUpdate,55,,"network: level = 0.7*old + 0.3*(int(7)/127), clamped 0..1"
+0x410034,ToggledSystem::setActive,45,,"turns a toggled system on/off (vehicle+0x3E4 ECM); on registers a continuous energy drain (limit 1e11, rate def+0xC4) with the reactor, off removes it"
+0x4106c0,ToggledSystem::setActive2,45,,same as 0x410034 for the block at vehicle+0x3FC (thermal diffuser)
+0x49bdfc,WeaponMount::attachToReactor,55,,"energy weapons (definition +0xD4 = 0) register their charge (+0x1A8) as a reactor consumer: limit Charge_limit (+0x13C), rate Charge_rate (+0x140)"
+0x49be40,WeaponMount::detachFromReactor,55,,removes the energy weapon's charge consumer
+0x49bdac,WeaponMount::getChargeFraction,45,,charge (+0x1A8) / Charge_limit; used by the AI Weapon Ready evidence
+0x49bf1c,WeaponMount::tryFire,55,,"after reload (+0x80): energy weapons need charge >= 0.25 and spend it all; ammo weapons need ammo (+0x1A0) and spend roundsPerVolley (+0x138); next fire time += Reload (+0xD0)"

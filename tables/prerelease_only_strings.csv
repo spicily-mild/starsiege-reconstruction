@@ -1,0 +1,656 @@
+category,builds,string
+TAPI/serial transport,0183 0198 atr2,$CmdLineServerPrefs
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,A Line device has been created; no action taken.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,A Line device has been removed; no action taken.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,A Telephony resource is temporarily unavaiable.  This could mean a short wait is necessary or that a non-TAPI application is using the line.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Bad phone number: TranslatePhoneNumber failed
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Call Deallocated.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Call Dropped.
+TAPI/serial transport,0183,call from client
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Call timed out in WaitForReply.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Call timed out waiting for IDLE state.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Call was shut down
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"can't alloc lpVarString, leaving..."
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,ClearCommError
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COM_ERROR:File handle is not a comm handle.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COM_ERROR:sending data with comm port open
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COM_ERROR:SetCommMask failed: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COM_ERROR:SetCommState failed: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COM_ERROR:SetCommTimeouts failed: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Comm::StopComm
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,COMM_ERROR: readBuffer overflow of %lx bytes
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Connected!  Starting communications!
+TAPI/serial transport,0183 atr2,could not show shadow in outline mode.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Dial failed, line not open"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,DialCallInParts failed.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,DialCallInParts succeeded.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Dialing
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Dialing Paused
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Disconnected: LINECALLSTATE; Bad Reason
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Disconnected: Local phone picked up
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Disconnected: No Dial Tone
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,DNet::NULLVC
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,DNet::TAPITransport
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,DNet::TAPIVC
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Error on Requested line, The selected line doesn't support MAKECALL capabilities"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Error on Requested line, Unable to Use Line"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Error to writing to CommFile: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Error writing to CommFile while waiting %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Event (Error) waiting before WaitCommEvent.
+TAPI/serial transport,0183 0198 0215 0230 atr2,"export(varString, [fileName], [append]);"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,GetCommMask
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,GetCommState
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,GetCommTimeouts
+TAPI/serial transport,0183,"GuiPushDialog(simCanvas, ""Broadcast.dlg"");"
+TAPI/serial transport,0198,"GuiPushDialog(simCanvas, ""IRCAway.dlg"");"
+TAPI/serial transport,0198,"GuiPushDialog(simCanvas, ""IRCConnect.dlg"");"
+TAPI/serial transport,0198,"GuiPushDialog(simCanvas, ""IRCJoin.dlg"");"
+TAPI/serial transport,0215 0230 0249 0263,"guiPushDialog(simCanvas, ""IRCServerEdit.dlg"");"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,HandleCommEvent failed
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,HandleCommEvent::LocalAlloc: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 0263 atr2,"ignoring connection accept from ""%s"", connection is ""%s"""
+TAPI/serial transport,0183 0198 0215 0230 0249 0263 atr2,"ignoring connection drop from ""%s"", connection is ""%s"""
+TAPI/serial transport,0183 0198 0215 0230 0249 0263 atr2,"ignoring rejection from ""%s"", connection is ""%s"""
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Ignoring soft REINIT
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,INCOMPATIBLEAPIVERSION in Dial Dialog.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Invalid Phone Number or Area Code
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Line busy, shutting down"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,line given monitor privilege
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,line given owner privilege
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line is already in use by a non-TAPI app or another Service Provider.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Line is already in use by a non-TAPI application, or by another TAPI Service Provider., Unable to Use Line"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line is suitable and available for use.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line Name is Empty
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line Ringing.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line selected is now disconnected.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line selected is now out for maintenance.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Line selected is now Out of Service.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Line Version unsupported by this Sample, Unable to Use Line"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINE_CALLSTATE: Unknown device ID: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINE_REPLY error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINE_REPLY: successfully replied.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINEADDRFEATURE_MAKECALL not available
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineAnswer
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineAnswer error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINEBEARERMODE_VOICE not supported
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineCallbackFunc message ignored
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineCallbackFunc with NULL myThis
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineClose
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineClose unhandled error: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDeallocateCall
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDeallocateCall unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDial
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDial unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDrop
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDrop unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineDrop: WAITERR_WAITABORTED.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINEFEATURE_MAKECALL not supported
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetAddressCaps
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetAddressCaps unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetAddressStatus
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetAddressStatus unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetCallStatus
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetCallStatus unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetDevCaps
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetDevCaps unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetID
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetID unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineGetID:
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineInitialize
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineInitialize shows dwNumDevs: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineInitialize unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineMakeCall
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineMakeCall unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,LINEMEDIAMODE_DATAMODEM not supported
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineNegotiateAPIVersion
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineNegotiateAPIVersion unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"lineNegotiateAPIVersion, INCOMPATIBLEAPIVERSION."
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineOpen
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineOpen unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineSetStatusMessages
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineSetStatusMessages unhandled error: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineShutdown
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineTranslateAddress
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineTranslateOutput
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,lineTranslateOutput unhandled error: %lx
+TAPI/serial transport,0230,mciGetErrorStringA
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,NULLVC::***connection timed out***
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,NULLVC::accept
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,NULLVC::disconnect
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"NULLVC::receive_data_from_comm_port: %lx bytes, state %lx"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,NULLVC::reject
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,NULLVC::Unbound VC in receive_data_from_comm_port
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Offering
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Ok to continue dialing.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"One of the components of the Telephony device driver is missing, Use the Control Panel to set up the driver properly."
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Opening TAPI Line...
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,OpenTAPILine::lineOpen error: %lx
+TAPI/serial transport,0230,outline
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Press OK when you are ready to continue dialing
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,PurgeComm
+TAPI/serial transport,0183 atr2,"remote command ""%s"" from manager %d"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,RingBack
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,SetCommMask
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,SetCommState
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,SetCommTimeouts
+TAPI/serial transport,0183 atr2,setShadowOutline
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,SetupCommEvent failed
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,ShutdownTAPI with g_num_inits %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Soft REINIT: LINE_CREATE.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Soft REINIT: LINE_LINEDEVSTATE.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"Special Info, probably couldn't dial number"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,StopComm::CloseHandle failed with %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPI device is usable: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Tapi line configuration has changed.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPI Operation Failed for unknown reasons.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPITransport::InitializeTAPI error
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"TAPITransport::InitializeTAPI lineInit with dwNumDevs %ld, hInst %ld"
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPITransport::ShutdownTAPI error
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPIVC statistics
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,TAPIVC::send ERROR: multiple wait data
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line doesn't support DATAMODEM capabilities
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line doesn't support MAKECALL capabilities
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line doesn't support the COMM/DATAMODEM device class
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line doesn't support VOICE capabilities
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line is already in use by a non-TAPI application
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line is already in use by a TAPI application
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,The selected line is incompatible with the TapiComm sample
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,This line doesn't support partial dialing
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,too many TAPI devices: %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unable to SetCommMask: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unable to SetupCommEvent: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unable to translate phone number
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unbound VC in receive_data_from_comm_port
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unexpected comm event %lx
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unexpected GetOverlappedResult for WaitCommEvent: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unexpected WaitCommEvent error: %ld
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unhandled LINECALLSTATE message
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unhandled LINEDEVSTATE message
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Unknown LINECALLPRIVILEGE message: closing
+TAPI/serial transport,0183 0198 0215 0230 0249 0263,Vector<SimGui::GuiTickerControl::Line *>
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,VerifyUsableLine:lineGetID:
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Wait for the credit card bong tone
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Wait for the second dial tone
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,WaitCommEvent
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Waiting for a CommEvent (Error) to occur.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,Waiting for dialing to be enabled.
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"While Dialing, WaitForReply aborted."
+TAPI/serial transport,0183 0198 0215 0230 0249 atr2,"You have two copies of the same Telephony driver installed, Use the Control Panel to remove one of the copies."
+identifier,0249 0263,$Client::InTraining
+identifier,0263,$Client::IsCloaked
+identifier,0183 0198 0215 0230 0249,$Dlg::ControlConfirm
+identifier,0183 0198 0215,$Dlg::Status
+identifier,0183 0198 0215 0230 0249 0263,$Gui::OmniExitToDebrief
+identifier,0263,$Gui::PlayTutorial
+identifier,0183 0198 0215 0230,$Gui::PrepCinematic
+identifier,0183,$Gui::PromptedForBroadcast
+identifier,0198 0215 0230 0249,$Gui::ResumeFromMapView
+identifier,0183 0198 0215,$Gui::SaveLoadExitedAlready
+identifier,0183 0198 0215 0230,$Gui::Widescreen
+identifier,0183,$h8Aa
+identifier,0215,$hu:i
+identifier,0198 0215,$IRC::AwayMsg
+identifier,0215,$IRC::BanUser
+identifier,0215,$IRC::ConnectMsg
+identifier,0215,$IRC::DlgBanner
+identifier,0215,$IRC::KickPerson
+identifier,0215,$IRC::KickReason
+identifier,0198,$IRC::NewChannel
+identifier,0198 0215,$IRC::PresetChannels
+identifier,atr2,$Mission::BriefingMedia
+identifier,atr2,$Mission::BriefingTxtLong
+identifier,0183 0198 0215 0230 0249 atr2,$pref::buildingDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::buildingPerspective
+identifier,0183 0198 0215 0230 0249 atr2,$pref::buildingShadowDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::debrisDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::explosionDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::lightExplosion
+identifier,0183 0198 0215 0230 0249 atr2,$pref::lightFire
+identifier,0183 0198 0215 0230 0249 atr2,$pref::lightWeapon
+identifier,0183 0198 0215 0230 0249 0263,$pref::PlayRecCinematic
+identifier,0183 0198 0215 0230 0249 atr2,$pref::projectileTrailDetail
+identifier,0198 0215 0230 0249,$pref::renderLensFlare
+identifier,0183 0198 0215 0230 0249 atr2,$pref::skyDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::stars
+identifier,0183 0198 0215 0230 0249 atr2,$pref::terrainDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::terrainPerspective
+identifier,0183 0198 0215 0230 0249 atr2,$pref::terrainTextureDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::terrainVisibility
+identifier,0230 0249,$pref::useCDAudio
+identifier,0183 0198 0215 0230 0249 atr2,$pref::vehicleCockpitDetail
+identifier,0183 0198 0215 0230 0249 atr2,$pref::vehicleShadowDetail
+identifier,0263,$server::AllowAlienTech
+identifier,0183 0198 0215 0230 0249 0263,$server::AllowFlyers
+identifier,0183 0198 0215 0230 0249 0263,$server::AllowHercs
+identifier,0183 0198 0215 0230 0249 0263,$server::AllowTanks
+identifier,0183 0198 0215 0230 0249 atr2,$server::ConnectViaIPX
+identifier,0183 0198 0215 0230 0249 atr2,$server::ConnectViaTCPIP
+identifier,0249,$server::IXPActivate
+identifier,0263,A0S0e0o0
+identifier,0183,A0U0e0m0
+identifier,0263,A1_1V4e4
+identifier,0183 0198 0215 0230 0249 atr2,Accepted
+identifier,0183 0198 0215 0230 atr2,animateInteriorLight
+identifier,0215 0230 0249 0263,Armor
+identifier,atr2,Aujj0
+identifier,0183 0198 0215 0230,AWinConsoleEnabled
+identifier,0249 0263,bad_cast
+identifier,0249 0263,bad_typeid
+identifier,0263,ClLei
+identifier,0215 0230 0249 0263,Computer
+identifier,0183 0198 0215 0230 0249 atr2,Connected
+identifier,0198,console::enabled
+identifier,0183 0198 0215 0230 0249,Console::logFile
+identifier,atr2,ConsoleWorld::Eval
+identifier,0183 0198 0215 0230 0249 atr2,CreateCallParams:
+identifier,0215,D$$4Ae
+identifier,0215,D$44Ae
+identifier,0215,D$84Ae
+identifier,0215,D$d4Ae
+identifier,0215,D$L4Ae
+identifier,0215,D$P4Ae
+identifier,0215,D$t4Ae
+identifier,0183,d1s1f4u4i6
+identifier,atr2,datau
+identifier,0263,DLG::Status
+identifier,0183 0198 0215 0230 0249 atr2,DNet::NULLTransport
+identifier,0183 0198 atr2,Dynamix
+identifier,atr2,edFaceLi
+identifier,0215 0230 0249 0263,Engine
+identifier,0183 0198 0215 0230 0249 0263,Everyone
+identifier,atr2,extraBattery
+identifier,atr2,fieldStablilizer
+identifier,0183,FitHi
+identifier,0183,FitLo
+identifier,0183,FitMed
+identifier,atr2,flares
+identifier,0249 0263,GetOEMCP
+identifier,0183 0198 0215 0230 0249 atr2,GetOverlappedResult
+identifier,atr2,GetSystemTime
+identifier,0183 0198 0215 0230,Gui::MapCheatOff
+identifier,0183,i0o0w0
+identifier,0183,I0W0i0
+identifier,0198,ignore
+identifier,0183 0198 0215 0230 atr2,ITR::toggleBoundingBox
+identifier,0183,j8y8I9X9u9
+identifier,0198 0215 0230,L$LAu
+identifier,0198 0215 0230,L$lAu
+identifier,atr2,l3A0O0
+identifier,0198,L4a4u4
+identifier,atr2,leftPod1
+identifier,atr2,leftPod2
+identifier,atr2,LocalNavigationEvent
+identifier,0183 0198 0215 0230 0249 atr2,LocalSize
+identifier,0249,mipcap
+identifier,atr2,Missions
+identifier,atr2,MissionStartEvent
+identifier,0183,Multiplayer
+identifier,0183 0198 0215 0230 0249 atr2,Multiple
+identifier,0183 0198 0215 0230 atr2,NetGhostAlwaysDoneEvent
+identifier,atr2,nobody
+identifier,0198,O7g7Y8g8u8
+identifier,atr2,ObjectIn
+identifier,atr2,onIdle
+identifier,0183 0198,orbitTarget
+identifier,0249 0263,ParticleSystem
+identifier,0249 0263,ParticleSystem::ParticleRenderImage
+identifier,0183,pathID
+identifier,0183,Ph_ia
+identifier,0263,PhaIj
+identifier,0230,PhaUf
+identifier,0183,PhEAd
+identifier,0263,PheEj
+identifier,atr2,PhEU_
+identifier,atr2,PheU_
+identifier,0183,PhGia
+identifier,0183,Phgia
+identifier,0249,PhiOh
+identifier,0230,PhiUf
+identifier,0183,PhMEa
+identifier,0215,Pho:i
+identifier,0183,PhoEa
+identifier,0183,PhOga
+identifier,0183,Phoga
+identifier,0183,PhOha
+identifier,0183,Phoha
+identifier,0183,PhOia
+identifier,atr2,PhoMa
+identifier,0263,PhOsi
+identifier,0263,Phosi
+identifier,atr2,PhUU_
+identifier,atr2,PhuU_
+identifier,0183,PhWia
+identifier,0183 atr2,PlayerInfo1Event
+identifier,atr2,PlayGui
+identifier,atr2,Point3F_len
+identifier,0230,pref::HostPublicGame
+identifier,0198 0215,pref::useLowRes3D
+identifier,0183 0198 0215 0230 0249 atr2,Proceeding
+identifier,0249,PShEOh
+identifier,0183,QhaTa
+identifier,0263,QhaUh
+identifier,0230,Qheah
+identifier,0198,QhiOb
+identifier,0183,Qhoic
+identifier,0183,QhuPa
+identifier,0249,QShali
+identifier,atr2,ResDictionary
+identifier,0183 0198 0215 0230 atr2,resetInteriorLight
+identifier,atr2,ResourceLink
+identifier,atr2,ResourceManager
+identifier,0198,return
+identifier,0263,RhaOl
+identifier,0215,RhEag
+identifier,0249,RhoAh
+identifier,0249,RhPai
+identifier,0183,RhUAa
+identifier,atr2,rightPod1
+identifier,atr2,rightPod2
+identifier,0215 0230 0249 0263,Sensors
+identifier,0183 0198 0215 0230 atr2,setITRLightState
+identifier,0183 0198 0215 0230 atr2,setITRShapeState
+identifier,0230,ShDuU
+identifier,0183 0198 0215 0230 atr2,shellOpen
+identifier,0183 0198 0215 0230 atr2,shellOpenAndGoWin
+identifier,0215 0230 0249 0263,Shield
+identifier,0249,Sho_i
+identifier,0183 0198 0215 0230 0249 0263 atr2,ShowDynamixLogo
+identifier,0183 0198 0215 0230,showTerrain
+identifier,0183 0198 0215 0230 atr2,SimCameraOrbit::maxAcc
+identifier,0183 0198 0215 0230 atr2,SimCameraOrbit::maxVel
+identifier,0183 0198 atr2,SimEngine
+identifier,0183,SimGui::KillServerController
+identifier,0215 0230,SimObjectGotoEvent
+identifier,0183 0198 0215 0230 atr2,SimShape::toggleBoundingBox
+identifier,0183 0198 0215 0230 0249,starsiege
+identifier,0263,starsiege1
+identifier,0263,starsiege2
+identifier,0249 0263,std::bad_alloc
+identifier,0249 0263,std::exception
+identifier,0183 0198 0215 0230 atr2,stopInteriorLightAnim
+identifier,0249,T0i0I1
+identifier,0263,tBhpEE
+identifier,0183 atr2,Ted::currFile
+identifier,0183 atr2,Ted::diskName
+identifier,0183 atr2,Ted::editValue
+identifier,0183 atr2,Ted::heightInc
+identifier,0183 atr2,Ted::heightVal
+identifier,0183 atr2,Ted::mainWindow
+identifier,0183 atr2,Ted::matIndexVal
+identifier,0183 atr2,Ted::pinDetailVal
+identifier,0183 atr2,Ted::pinMaxDetail
+identifier,0183 atr2,Ted::scaleVal
+identifier,0183 atr2,Ted::smoothVal
+identifier,0183 atr2,Ted::success
+identifier,0183 atr2,Ted::terrainExt
+identifier,0183 0198 0215 0230 0249 atr2,TerminateThread
+identifier,0263,tHOtLOtP
+identifier,0183 0198 0215 0230 0249 0263,timer_
+identifier,0263,tJOtNOtR
+identifier,0230 0249 0263,tpItaItR
+identifier,0183 0198 0215 0230 0249 0263 atr2,TS::PointStack
+identifier,atr2,TS::ShapeInstance::ObjectInstance
+identifier,0183 atr2,TS::unpackedFaceList
+identifier,0249 0263,type_info
+identifier,0249 0263,type_info_hash
+identifier,0249,u2h1ah
+identifier,0249,UhCOi
+identifier,0198,unignore
+identifier,0183 0198 0215 0230 0249 0263 atr2,Unknown
+identifier,0183 0198 0215 0230 0249 0263 atr2,unknown
+identifier,atr2,Untitled
+identifier,0249,uUhj0j
+identifier,0215,uwhiSh
+identifier,0198,VhDEe
+identifier,0249,VhuPi
+identifier,atr2,VolumeList
+identifier,0198,VShOEe
+identifier,0183 0198 0215 0230 0249 atr2,WaitForMultipleObjects
+identifier,atr2,wallDim
+identifier,0183 0198 0215 0230 0249 atr2,Warning
+identifier,atr2,WAVEu2
+identifier,atr2,X1a1o8x8
+message,0183 0198 0215 atr2,%s has dropped you as a target
+message,0183 0198 0215 atr2,%s has missile lock!
+message,0183,"%s(canvas, control);"
+message,0183,"%s(canvas, control, value);"
+message,0183 atr2,%s: playerId <reason>
+message,0215,****Ordered Target Score %f
+message,0183 0198 0215 0230 0249 atr2,***accepting connection
+message,0183 0198 0215 0230 0249 atr2,***connection timed out***
+message,0183 0198 0215 0230 0249 atr2,***disconnect connection
+message,0183 0198 0215 0230 0249 atr2,***rejecting connection
+message,0183 0198 atr2,@via Registry
+message,0183 0198 0215 0230 0249 atr2,"already connected, leaving..."
+message,0215 0230 0249 0263,Angel Life Support
+message,0215 0230 0249 0263,Anti-gravity Generator
+message,0183 0198 0215 0230,Attack: unable to locate target object %s
+message,0249 0263,bad allocation exception thrown
+message,0249 0263,bad exception thrown
+message,0183 0198 atr2,Boom:  mass outwardImpulse typeMask spawn-timeout dist radius
+message,0183 0198 0230 0249,Borland C++ - Copyright 1998 Borland Intl.
+message,atr2,Cannot run Starsiege from a CD-ROM drive
+message,0183,CASUALTIES / LOST EQUIPMENT
+message,atr2,chat playersManagerId_or_playersVehicleId teamMask <message>
+message,0198 0215 0230,ChatScheduler::updateChannel: %i/%s
+message,0183 0198 0215 0230,ChatScheduler::updateChannel: %s/%s
+message,0183 0198 0215 0230 0249 atr2,Closing existing call.
+message,0183 0198 0215 0230 0249 atr2,COM_ERROR:allocation error %lx
+message,0183 0198 0215 0230 0249 atr2,COM_ERROR:CreateFile on %s failed with error: %ld
+message,0183 0198 0215 0230 0249 atr2,COM_ERROR:data too big: %ld
+message,0183 0198 0215 0230 0249 atr2,COM_ERROR:sending data without write thread
+message,0183 0198 0215 0230 0249 0263 atr2,Connect request to %s timed out.
+message,0249 0263,Connection lost.
+message,0183 0198 0215 0230 0249 0263 atr2,Connection lost. %s
+message,0183 0198 0215 0230 0249 0263 atr2,Connection rejected. %s.
+message,0183 atr2,Connection Rejected: %s
+message,0183 0198 0215 0230 0249 atr2,Data not completely written!
+message,0183 0198 0215 0230 0249 atr2,DATA RECV RATE %ld bytes/sec
+message,0183 0198 0215 0230 0249 atr2,Device name for device is not null terminated.: %lx
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Bad Address
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Busy
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Congestion
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Forwarded
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Incompatible
+message,0183 0198 0215 0230 0249 atr2,Disconnected: No Answer
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Unavail
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Unknown reason
+message,0183 0198 0215 0230 0249 atr2,Disconnected: Unreachable
+message,0215,"dropPod(marker,vehicle); or dropPod(x,y,z,vehicle);"
+message,0249 0263,dtvtPtr->dttType->tpMask & TM_IS_ARRAY
+message,0183 atr2,"editBox( HeightInc, ""Enter a new value for the height increment"", ""$Ted::heightInc"" );"
+message,0183 atr2,"editBox( HeightVal, ""Enter a new value for the height value"", ""$Ted::heightVal"" );"
+message,0183 atr2,"editBox( MatIndexVal, ""Enter a new value for the material index value"", ""$Ted::matIndexVal"" );"
+message,0183 atr2,"editBox( pinDetailVal, ""Enter a new value for the pinDetail value"", ""$Ted::editValue"" );"
+message,0183 atr2,"editBox( pinMaxDetail, ""Enter a new value for the max pin detail value"", ""$Ted::editValue"" );"
+message,0183 atr2,"editBox( ScaleVal, ""Enter a new value for the scale value"", ""$Ted::scaleVal"" );"
+message,0183 atr2,"editBox( Selection, ""Enter a name for the selection"", ""$Ted::editValue"" );"
+message,0183 atr2,"editBox( SmoothVal, ""Enter a new value for the smooth value"", ""$Ted::smoothVal"" );"
+message,atr2,Editor Enabled
+message,0183 0198 0215 0230 0249,Encyclopedia date: %f
+message,0230 0249 0263,End of master server list
+message,0183,ENEMIES DESTROYED
+message,0198,Enter an away message
+message,atr2,Error Loading Mission...
+message,atr2,Error playSound bad sound identifier.
+message,0183 0198 0215 0230 0249 0263 atr2,Error: DirextX5 not installed.
+message,0183 0198,"error: isSafe( objectId, radius);"
+message,0183 0198,"error: isSafe, param 1 must be object: %s;"
+message,0183 0198 0215 0230 0249 0263 atr2,Error: Old version of Windows detected.
+message,0183 0198 0215 0230 0249 0263 atr2,Error: Old version of WinNT detected.
+message,0183 0198 0215 0230 0249 0263 atr2,Error: Required Service Pack is Missing.
+message,0183 0198 0215 0230,error: say wave filename too long (%d max)
+message,0215 0230,error: say: bad 'channel' number
+message,0183 0198 0215 0230 0249 0263,Error: The Starsiege CDROM is not in your CD drive.
+message,0183 0198 0215 0230 0249 atr2,ERROR_INVALID_HANDLE: Likely that the Service Provider has closed the port.
+message,0183 0198 0215 0230 0249 atr2,EV_ERR Unknown EvtMask
+message,0215 0230 0249 0263,Extra Battery
+message,0215 0230 0249 0263,Field Stabilizer
+message,0183 atr2,focus client first
+message,0215 0230,"forceScope(%object, [%timeoutTime])"
+message,0183,FRIENDLIES LOST
+message,0183 0198 0215 0230 atr2,"getFancyDeatMessage(destroyedName, destroyerName)"
+message,0183 0198 atr2,getPosition objName
+message,0183 0198 atr2,getPosition: object '%s' does not understand the query
+message,0183 atr2,Got ping request from %s
+message,0183 atr2,Got server %s from master.
+message,0183 atr2,Got server data from %s
+message,0183 atr2,Got server info request from %s.
+message,0183 0198 0215 0230 0249 0263 atr2,greater installed.  Proceed at your own risk.
+message,0183 0198 0215 0230,Guard: unable to locate target object %s
+message,0183 0198 0215 0230 0249 atr2,HandleIniFileCorrupt error
+message,0183 0198 0215 0230 0249 atr2,HandleWriteData failed or close event occured!
+message,0183 0198 0215 atr2,Incoming from %s!
+message,atr2,Incoming Messages...
+message,0183 atr2,"Info request to server %s timed out, no %s retries"
+message,0183 atr2,"Info request to server %s timed out, retrying"
+message,atr2,inputActivate {[joystick/mouse/keyboard/device][0-n]}
+message,0183,inventoryComponentAdjust: not stash or a valid planet
+message,0183,inventoryComponentSet: not a valid planet
+message,0183,inventoryComponentSet: not stash or a valid planet
+message,0183,inventoryPilotSet: not a valid planet
+message,0198 0215,"inventoryVehcileSet(%s, %s, %s): not stash or a valid planet"
+message,0183,inventoryVehicleAdjust: not a valid planet
+message,0183,inventoryWeaponAdjust: not stash or a valid planet
+message,0183 0198 0215 0230,issued order to attack target: %s
+message,0183 0198 0215 0230,issued order to guard target: %s
+message,0183 0198 0215 0230 0249 0263 atr2,"kick(%d, ""Server is being reset, you can rejoin in one minute."");"
+message,0198,Killing Chanel %i
+message,0215 0230,Killing Channel %i
+message,0215 0230 0249 0263,Laser Targeting Module
+message,0263,lBorland C++ - Copyright 1998 Borland Intl.
+message,0183,"loadMission(""Multiplayer"", $server::Mission );"
+message,0183,"loadMission($temp, %s);"
+message,0183 0198 0215 0230 0249 atr2,LocalAlloc failed: %lx
+message,0183 atr2,LSEditor( $Ted::mainWindow );
+message,atr2,Manager: error opening sound device.
+message,0249,"ManeuverEvaluation %s:%i, maneuver %s"
+message,0230 0249 0263,Master server %d [%s] not responding
+message,0183 atr2,"master server %s says ""%s"""
+message,atr2,MBorland C++ - Copyright 1996 Borland Intl.
+message,atr2,mountableInfo2 techLevel combatValue mass maxDamage size
+message,0215 0230 0249 0263,Nano Repair Module
+message,0183 0198 0215 0230,New leader chosen %4i
+message,0183,NEW TECHNOLOGY
+message,0183 atr2,"newObject( tedTerrVol, SimVolume, ""$Ted::diskName"" );"
+message,atr2,nightVision value
+message,0249 0263,no named exception thrown
+message,0183 0198 0215 0230 0249 0263 atr2,not installed or an old verion of DirectX was detected.n
+message,atr2,Not targeting valid object
+message,0183 0198 0215 0230 0249 0263,"Object does not contain a team, %i"
+message,0183 atr2,"openFile( ""$Ted::diskName"", ""Material Lists"", ""*.dml"""
+message,0183 atr2,"openFile( ""$Ted::diskName"", ""Ted Selection Map"", ""*.map"");"
+message,0183 atr2,"openFile( Ted::diskName, ""Palette Files"" ""*.ppl"");"
+message,0183 0198 0215 0230 atr2,"Order( primaryObject, order, targetObject );"
+message,0183 0198,"order($Order::Recipient, ""defend"", %d);"
+message,0183 0198 0215 0230,"orderFormation: formation ""%s"" does not exist"
+message,0183 0198 0215 0230,"orderSpeed: ""%s"" is not a valid speed, must be Low, Medium or High"
+message,0183 0198 0215 0230 0249 atr2,"Out of Memory error, canceling action., Error"
+message,atr2,parseOrder: cannot process orders for %s
+message,atr2,parseOrder: unable to locate target object %s
+message,0183 atr2,"Ping to server %s timed out, retrying"
+message,0183,playAnimSequence:  not a static shape id
+message,0198,Playing Starsiege
+message,0183 atr2,Please enter a number between 4 and 15 for the Packet Rate
+message,0215 0230 0249 0263,Please enter the address of the person you wish to ban
+message,0215 0230 0249 0263,Please enter the address of the person you wish to unban
+message,0263,Please insert a Starsiege CDROM into your CD drive.
+message,0263,Please insert Starsiege CD #1
+message,0263,Please insert Starsiege CD #2
+message,0230 0249,Please insert the Starsiege CD
+message,0183 0198 0215 0230 0249,Please insert the Starsiege CDROM into your CD drive.
+message,0183 0198 0215 0230 0249 0263 atr2,Please select a destination for your message
+message,0183 0198 0215 0230 0249 0263,"Press RETRY to try again, CANCEL to exit."
+message,0183,Primary Objectives:
+message,0183 0198 0215 0230 0249 0263 atr2,Proceed at your own risk.
+message,0183 atr2,Querying server %s (try %d).
+message,0215 0230 0249 0263,Reactor Capacitor
+message,0183 0198 0215 0230 0249 atr2,Read thread not exiting.  Terminating it.
+message,0183 0198 0215 0230 0249 atr2,Read WAIT_FAILED: %ld
+message,0183 0198 0215 0230 0249 atr2,Reallocating structure
+message,0183,Recording Will Continue for %d Minutes
+message,0183,Recording Will Continue Until End of Mission
+message,0183 0198 0215 0230 0249 atr2,Remote Party Disconnected
+message,0183 0198 0215 0230 0249 atr2,Remote Party rejected call
+message,0215 0230 0249 0263,Rocket Booster
+message,0183 atr2,"saveFileAs( ""$Ted::diskName"", ""Ted Selection Map"", ""*.map"");"
+message,atr2,"schedule(statement, deltaTime);"
+message,0183,Secondary Objectives:
+message,0183 0198 0215 0230 0249 0263 atr2,Sending %d players
+message,0183 atr2,Sending heartbeat to master %s.
+message,0215 0230 0249 0263,Server list is full
+message,0183 0198 0215 0230 0249 atr2,Service Provider incorrectly sets dwDevCapFlags
+message,0183 0198 0215 0230,"setChannel(channel, maxPlaying[1-4], maxWaiting[1-8]);"
+message,0183 0198 0215 0230 0249 atr2,SetEvent:g_hWriteEvent failed with error %ld
+message,0183 0198 atr2,"setGamma(simCanvas, %f);"
+message,0230 0249 0263,"SetHercOwner(%slaveId,%ownerId); // id's may be group's"
+message,0215,SetHercOwner: target object not a Herc or SimSet %s
+message,0183 0198 0215 atr2,SetTurretOwner: Object not a turret %s
+message,0183 0198 0215 atr2,SetTurretOwner: object not a vehicle %s
+message,0183 0198 0215 atr2,SetTurretOwner: Turret not found %s
+message,0183 0198 0215 atr2,SetTurretOwner: Vehicle not found %s
+message,0215 0230,"setVehicleRadarVisible(%object, true | false)"
+message,0183 0198 0215 0230 atr2,shellOpen <filename>
+message,0183 0198 0215 0230 atr2,shellOpenAndGoWin <simCanvas> <filename>
+message,0215 0230 0249 0263,Shield Amplifier
+message,0215 0230 0249 0263,Shield Capacitor
+message,0215 0230 0249 0263,Shield Modulator
+message,0183 0198 0215 atr2,SortableVector<SimContainer *>
+message,0183 0198 0215 0230,Sound System: Exclusive co-op level failed: %s
+message,0183 0198 0215 0230 0249 0263,Starsiege must be run from a hard disk.
+message,0183 0198 0215 0230 0249 0263 atr2,Starsiege requires DirectX5. Either DirectX5 is
+message,0183 0198 0215 0230 0249 0263 atr2,Starsiege requires Win95 or greater.
+message,0183 0198 0215 0230 0249 0263 atr2,Starsiege requires WinNT 4 or greater.
+message,0183 0198 0215 0230 0249 0263 atr2,Starsiege requires WinNT 4 with Service Pack 3 or
+message,0249 0263,std::bad_alloc *
+message,0249 0263,std::exception *
+message,0183,stopAnimSequence:  not a static shape id
+message,0183 0198 0215,Target Damage
+message,0183 0198 0215,Target Distance
+message,0183 0198 0215,Target Weapon Count
+message,0183 atr2,"Ted::assignMatList( ""$Ted::diskName"" );"
+message,0183 atr2,Ted::save( $Ted::currFile );
+message,0183 0198 0215 0230 0249 0263,There are no .cfg files in the keyMaps directory.
+message,0215 0230 0249 0263,Thermal Diffuser
+message,0183 0198 0215 0230 0249 0263 atr2,This group already has a Camera Path Rep
+message,0183 0198 0215 0230 0249,This PC build of Starsiege has expired.
+message,0183 atr2,Toggle masked flags
+message,0183 0198 0215 0230 0249 atr2,TOTAL DATA %ld bytes
+message,0183 0198 0215 0230 0249 atr2,TOTAL PACKETS %ld
+message,0183 0198 0215 0230 0249 atr2,TOTAL TIME %ld secs
+message,0215 0230 0249 0263,Turbine Boost
+message,0183 0198 0215 0230 0249 atr2,Unable to create close event %ld
+message,0183 0198 0215 0230 0249 atr2,Unable to create Read thread %ld
+message,0183 0198 0215 0230 0249 atr2,Unable to create Write thread %ld
+message,0183 0198 0215 0230 0249 atr2,Unable to CreateEvent: %ld
+message,0183 0198 0215 0230 0249 atr2,Unable to SetupReadEvent: %ld
+message,0183 0198 0215 0230 0249 atr2,Unexpected GetOverlappedResult Read Error: %ld
+message,0183 0198 0215 0230 0249 atr2,Unexpected ReadFile error: %ld
+message,0183 0198 0215 0230 0249 atr2,Unexpected Wait return value '%ld'
+message,0183 0198 0215 0230 0249 atr2,Unexpected Wait return value '%lx'
+message,0183 0198 0230 0249 0263,Vector<GridRange<int> >
+message,0183 0198 0230 0249 0263,Vector<Resource<GFXBitmap> >
+message,0183 0198 0215 atr2,Vector<SimContainer *>
+message,0183,Vector<SimGui::GuiButton *>
+message,0215 0230,Vector<SimGui::GuiIRCActiveTextFormat *>
+message,0198,Vector<SimGui::TextFormat *>
+message,atr2,VectorPtr<ResourceObject *>
+message,0215 0230 0249 0263,VERSION Dynamix IRC Chat 1.0.0
+message,0183 0198 0215 0230 0249 atr2,Wait for the remote end to answer
+message,0183 0198 0215 0230 0249 atr2,WAITERR_WAITABORTED while waiting for IDLE state.
+message,atr2,wall <message>
+message,0215,Warning: attempting non-missionlit itrlight load for: %s
+message,atr2,"WARNING: damage component count is %d, server says %d"
+message,atr2,WARNING: damage component id %d not on player ghost
+message,0183 0198 0215 0230 0249 atr2,Write thread not exiting.  Terminating it.
+message,0183 0198 0215 0230 0249 atr2,WriteFile WAIT_FAILED: %ld
+message,0183 0198 0215 0230 0249 atr2,WriteThread WAIT_FAILED: %ld
+message,0198,You are currently marked as away.  Would you like to return?
+message,0183,You are now qualified to operate level %d technology items
+message,atr2,You can only load SimGroup here.  Use Load Macro...
+message,0183 0198 0215 atr2,You have been targeted
+message,0183 0198 0215 atr2,You have been targeted by %s
+message,0183 0198 0215 atr2,You have been untargeted
+message,0198 0215 0230 0249 0263,You were banned from the game for %d minutes.  The Server Admin gave the following reason: %s
+message,0183 0198 0215 0230 0249 0263 atr2,You were kicked from the game.  The Server Admin gave the following reason: %s
+message,0183,Your reputation is now: %s

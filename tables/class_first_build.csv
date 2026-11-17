@@ -1,0 +1,1336 @@
+class,first_build,starsiege_only
+ASTNode,Aug 1998 (0.147),
+AboutDlg,Aug 1998 (0.147),
+ActionBtn_MemberWin,Aug 1998 (0.147),
+ActionCoordinator,Aug 1998 (0.147),yes
+AssertException,Aug 1998 (0.147),
+AssignExprNode,Aug 1998 (0.147),
+BWCanvas,Aug 1998 (0.147),
+BayWatch,Aug 1998 (0.147),
+BayesNet,Aug 1998 (0.147),
+BayesNode,Aug 1998 (0.147),
+BinaryExprNode,Aug 1998 (0.147),
+BitStream,Aug 1998 (0.147),
+BitVector,Aug 1998 (0.147),
+BlockRStream,Aug 1998 (0.147),
+BlockRWStream,Aug 1998 (0.147),
+BlockStream,Aug 1998 (0.147),
+Bool_MemberWin,Aug 1998 (0.147),
+BoxRenderImage,Aug 1998 (0.147),
+BreakStmtNode,Aug 1998 (0.147),
+CMDCallback,Aug 1998 (0.147),
+CMDConsole,Aug 1998 (0.147),
+CMDConsumer,Aug 1998 (0.147),
+CMDDataManager,Aug 1998 (0.147),
+ChanceNode,Aug 1998 (0.147),
+ChatEvent,Aug 1998 (0.147),yes
+ChatPlugin,Aug 1998 (0.147),yes
+ChunkedBitmap,Aug 1998 (0.147),
+CollisionSurfaceList,Aug 1998 (0.147),
+ConstantNode,Aug 1998 (0.147),
+ContinueStmtNode,Aug 1998 (0.147),
+DNet::IPXTransport,Aug 1998 (0.147),
+DNet::IPXVC,Aug 1998 (0.147),
+DNet::LOOPTransport,Aug 1998 (0.147),
+DNet::LOOPVC,Aug 1998 (0.147),
+DNet::Session,Aug 1998 (0.147),
+DNet::Transport,Aug 1998 (0.147),
+DNet::UDPTransport,Aug 1998 (0.147),
+DNet::UDPVC,Aug 1998 (0.147),
+DNet::VC,Aug 1998 (0.147),
+Damage,Aug 1998 (0.147),yes
+DamageChangedEvent,Aug 1998 (0.147),yes
+DatPlugin,Aug 1998 (0.147),yes
+Database,Aug 1998 (0.147),
+DatabasePlugin,Aug 1998 (0.147),yes
+Description_MemberWin,Aug 1998 (0.147),
+DisplayOptionsDlg,Aug 1998 (0.147),
+Divider_MemberWin,Aug 1998 (0.147),
+ESBasePlugin,Aug 1998 (0.147),yes
+ESBeam,Aug 1998 (0.147),yes
+ESBeamRenderImage,Aug 1998 (0.147),yes
+ESCSDelegate,Aug 1998 (0.147),yes
+ESCSDelegate::GameInfo,Aug 1998 (0.147),
+ESDamage,Aug 1998 (0.147),yes
+ESDestroyEvent,Aug 1998 (0.147),yes
+ESDropPointGroup,Aug 1998 (0.147),yes
+ESFPlugin,Aug 1998 (0.147),
+ESMain,Aug 1998 (0.147),yes
+ESNavMarker,Aug 1998 (0.147),yes
+ESPalette,Aug 1998 (0.147),yes
+ESPluginInstance,Aug 1998 (0.147),yes
+ESRegenEvent,Aug 1998 (0.147),yes
+ESShapeInstance,Aug 1998 (0.147),yes
+EarthSiegeGame,Aug 1998 (0.147),yes
+ExprNode,Aug 1998 (0.147),
+FadeEvent,Aug 1998 (0.147),yes
+FileInfo,Aug 1998 (0.147),
+FileRStream,Aug 1998 (0.147),
+FileRWStream,Aug 1998 (0.147),
+FileWStream,Aug 1998 (0.147),
+Flyer,Aug 1998 (0.147),yes
+FlyerDefinition,Aug 1998 (0.147),yes
+FuncCallExprNode,Aug 1998 (0.147),
+GFXBitmapArray,Aug 1998 (0.147),
+GFXFont,Aug 1998 (0.147),
+GFXObsoleteFont,Aug 1998 (0.147),yes
+GFXPlugin,Aug 1998 (0.147),
+GWCanvas,Aug 1998 (0.147),
+GWDialog,Aug 1998 (0.147),
+GWEditBox,Aug 1998 (0.147),
+GWMain,Aug 1998 (0.147),
+GWMenu,Aug 1998 (0.147),
+GWToolWin,Aug 1998 (0.147),
+GWTreeList,Aug 1998 (0.147),
+GWTreeView,Aug 1998 (0.147),
+GWWindow,Aug 1998 (0.147),
+GameStatusEvent,Aug 1998 (0.147),yes
+GridBlock,Aug 1998 (0.147),
+GridBlockList,Aug 1998 (0.147),
+GridEdgeTable,Aug 1998 (0.147),
+GridEdgeTable::DetailData,Aug 1998 (0.147),
+GridEdgeTable::DetailData[10],Aug 1998 (0.147),
+GridEdgeTable::Table,Aug 1998 (0.147),
+GridFile,Aug 1998 (0.147),
+GridHrlmList,Aug 1998 (0.147),
+GridRender,Aug 1998 (0.147),
+Herc,Aug 1998 (0.147),yes
+HercDefinition,Aug 1998 (0.147),yes
+HercPlugin,Aug 1998 (0.147),yes
+Hud::HudLayout,Aug 1998 (0.147),yes
+IStringValPair_MemberWin,Aug 1998 (0.147),
+IString_MemberWin,Aug 1998 (0.147),
+ITRCollision,Aug 1998 (0.147),
+ITRGeometry,Aug 1998 (0.147),
+ITRLighting,Aug 1998 (0.147),
+ITRRender,Aug 1998 (0.147),
+ITRShape,Aug 1998 (0.147),
+ITRVector<Point2F>,Aug 1998 (0.147),
+ITRVector<Point3F>,Aug 1998 (0.147),
+ITRVector<TPlaneF>,Aug 1998 (0.147),
+IfStmtNode,Aug 1998 (0.147),
+Inspect,Aug 1998 (0.147),
+InspectMemberWin,Aug 1998 (0.147),
+InspectWindow,Aug 1998 (0.147),
+Int32_MemberWin,Aug 1998 (0.147),
+InteriorPlugin,Aug 1998 (0.147),
+IssueOrderEvent,Aug 1998 (0.147),yes
+LSEditor,Aug 1998 (0.147),
+LSMapper,Aug 1998 (0.147),
+LSPlugin,Aug 1998 (0.147),
+LZHRStream,Aug 1998 (0.147),
+LZHWStream,Aug 1998 (0.147),
+LensFlare,Aug 1998 (0.147),
+LocalNavigationArrivedEvent,Aug 1998 (0.147),yes
+Lock,Aug 1998 (0.147),
+LoopStmtNode,Aug 1998 (0.147),
+"Map<String,SimToolWindow::TWButton>",Aug 1998 (0.147),
+"Map<String,SimToolWindow::TWButton>::Element",Aug 1998 (0.147),
+"Map<int,SimToolWindow::PartInfo>",Aug 1998 (0.147),
+"Map<int,SimToolWindow::PartInfo>::Element",Aug 1998 (0.147),
+MemRWStream,Aug 1998 (0.147),
+MissionEditor,Aug 1998 (0.147),
+MissionEditor::RenderImage,Aug 1998 (0.147),
+MissionEditor::SelectionSet,Aug 1998 (0.147),
+MissionEndNotifyEvent,Aug 1998 (0.147),yes
+MissionInfoEvent,Aug 1998 (0.147),yes
+MissionPlugin,Aug 1998 (0.147),
+MovPlay,Aug 1998 (0.147),
+MovPlayPlugin,Aug 1998 (0.147),
+Navigation,Aug 1998 (0.147),yes
+Net::CSDelegate,Aug 1998 (0.147),
+Net::EventManager,Aug 1998 (0.147),
+Net::GhostManager,Aug 1998 (0.147),
+Net::PacketStream,Aug 1998 (0.147),
+Net::PacketStreamClient,Aug 1998 (0.147),
+Net::RemoteCreateEvent,Aug 1998 (0.147),
+NetPlugin,Aug 1998 (0.147),
+NodeEditor,Aug 1998 (0.147),
+OneShotScoper,Aug 1998 (0.147),yes
+Persistent::AbstractClass,Aug 1998 (0.147),
+Persistent::AbstractTaggedClass,Aug 1998 (0.147),
+Persistent::AbstractUntaggedClass,Aug 1998 (0.147),
+Persistent::Base,Aug 1998 (0.147),
+Persistent::TaggedClass<BayesNet>,Aug 1998 (0.147),
+Persistent::TaggedClass<ChanceNode>,Aug 1998 (0.147),
+Persistent::TaggedClass<ChatEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESBeam>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESCSDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESDestroyEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESDropPointGroup>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESNavMarker>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESPalette>,Aug 1998 (0.147),
+Persistent::TaggedClass<ESRegenEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<FadeEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<Flyer>,Aug 1998 (0.147),
+Persistent::TaggedClass<GFXFont>,Aug 1998 (0.147),
+Persistent::TaggedClass<GFXObsoleteFont>,Aug 1998 (0.147),
+Persistent::TaggedClass<GameStatusEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<GridBlock>,Aug 1998 (0.147),
+Persistent::TaggedClass<GridFile>,Aug 1998 (0.147),
+Persistent::TaggedClass<Herc>,Aug 1998 (0.147),
+Persistent::TaggedClass<Hud::HudLayout>,Aug 1998 (0.147),
+Persistent::TaggedClass<ITRGeometry>,Aug 1998 (0.147),
+Persistent::TaggedClass<ITRLighting>,Aug 1998 (0.147),
+Persistent::TaggedClass<ITRShape>,Aug 1998 (0.147),
+Persistent::TaggedClass<MissionEndNotifyEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<MissionInfoEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<Net::CSDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<Net::RemoteCreateEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<OneShotScoper>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerAddEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerReadyEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerRemoveEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerResumeEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerSelectVehicleEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<PlayerSuicideEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<Projectile>,Aug 1998 (0.147),
+Persistent::TaggedClass<ScoreColumnInfoEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ScoreInfoRequestEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ScoreRowInfoEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ServerPriorityMessageEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<Sfx::SoundEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<ShapeGroupRep>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimActionEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimActionMap>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimCameraPathGroup>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimCameraPathRep>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimCameraWaypoint>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimConsoleEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimConsoleScheduler>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimDamageEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimDebris>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimDebrisCloud>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimDebrisTable>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimDropPoint>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimExplosion>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimExplosionCloud>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimExplosionTable>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimFire>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimFireTable>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGroup>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ActiveCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ArrayCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::BitmapBox>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::BitmapCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::Canvas>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ComboBox>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::Control>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::DedicatedDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiActiveArray>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiAddrList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiBmaAnimate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiBmpList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiButton>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiCellList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiChatController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiChatRecieve>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiComboBox>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiCompList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiFancyList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiFancyScrollList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiFireChainController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiHiddenButton>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiListLabel>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiLoadDisplay>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiMisBriefController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPaletteCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPhoneList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPhoneScrollList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPlayerInfoController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPlayerList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPlayerScrollList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPreviewWin>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiPriorityDlgCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiScoreBoardController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiScoreList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiScrollCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiServerInfoController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiServerInfoList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiServerList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiServerScrollList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiShapeView>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiSlider>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiStatusDisp>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTabCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTabList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTextEdit>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTextList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTextWrap>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiTitleWin>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiVehCustController>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiVehicleView>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::GuiYNButton>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HostDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudBaseCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudBitmapCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudButton>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudCloseBox>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudDlgChat>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudDlgPrefPopUp>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudDlgScoreBoard>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudManager>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMeterCheckBox>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrAimReticle>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrChatRecieve>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrDamage>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrRadar>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrSelectPopUp>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrShields>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrTarget>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudMtrWeapDisplay>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudPalModCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudSimpleText>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::HudTitleWin>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::IntroDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::JoinDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::LoadingDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::MainMenuDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::MatrixCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::OptionsDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::PaletteCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::PlayDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ProgressCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::RecPlayerDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::SPMainDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ScrollContentCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::ScrollCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::SimpleText>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::Slider>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::SmackerCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::SplashDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TSControl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TestButton>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TestControl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TestRadial>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TextEdit>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TextList>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TextWrap>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::TimerCtrl>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::VehLabDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimGui::WaitRoomDelegate>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimInputEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimInterior>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimInteriorGrouping>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimInteriorShape>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimLight>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimMagnet>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimMarker>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimMessageEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimMovingInterior>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimPalette>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimPath>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimPathEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimPlanet>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimSet>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimShapeGroup>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimShapeGroupRep>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimSky>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimSoundCockpit>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimSoundSequenceEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimSoundSource>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimStarField>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimTerrain>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimTrigger>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimVolume>,Aug 1998 (0.147),
+Persistent::TaggedClass<SimVolumetric>,Aug 1998 (0.147),
+Persistent::TaggedClass<Snowfall>,Aug 1998 (0.147),
+Persistent::TaggedClass<StaticInterior>,Aug 1998 (0.147),
+Persistent::TaggedClass<StaticShape>,Aug 1998 (0.147),
+Persistent::TaggedClass<TS::CelAnimMesh>,Aug 1998 (0.147),
+Persistent::TaggedClass<TS::MaterialList>,Aug 1998 (0.147),
+Persistent::TaggedClass<TS::Shape>,Aug 1998 (0.147),
+Persistent::TaggedClass<Tank>,Aug 1998 (0.147),
+Persistent::TaggedClass<Turret>,Aug 1998 (0.147),
+Persistent::TaggedClass<Vehicle>,Aug 1998 (0.147),
+Persistent::TaggedClass<VehicleCreateRequestEvent>,Aug 1998 (0.147),
+Persistent::TaggedClass<WeaponArrayMountEvent>,Aug 1998 (0.147),
+Persistent::VersionedBase,Aug 1998 (0.147),
+PlanetRenderImage,Aug 1998 (0.147),
+PlayerAddEvent,Aug 1998 (0.147),
+PlayerManager,Aug 1998 (0.147),yes
+PlayerPacketStreamClient,Aug 1998 (0.147),yes
+PlayerReadyEvent,Aug 1998 (0.147),yes
+PlayerRemoveEvent,Aug 1998 (0.147),
+PlayerResumeEvent,Aug 1998 (0.147),yes
+PlayerSelectVehicleEvent,Aug 1998 (0.147),yes
+PlayerSuicideEvent,Aug 1998 (0.147),yes
+Point2F_MemberWin,Aug 1998 (0.147),
+Point2I_MemberWin,Aug 1998 (0.147),
+Point3F_MemberWin,Aug 1998 (0.147),
+Point3I_MemberWin,Aug 1998 (0.147),
+Projectile,Aug 1998 (0.147),yes
+RLERStream,Aug 1998 (0.147),
+RLEWStream,Aug 1998 (0.147),
+Reactor,Aug 1998 (0.147),yes
+RealF_MemberWin,Aug 1998 (0.147),
+RecordingMarkerEvent,Aug 1998 (0.147),yes
+Redbook,Aug 1998 (0.147),
+RedbookPlugin,Aug 1998 (0.147),
+Resource<GFXBitmap>,Aug 1998 (0.147),
+Resource<GFXBitmap>[2],Aug 1998 (0.147),
+Resource<GFXBitmapArray>,Aug 1998 (0.147),
+Resource<GFXBitmapArray>[2],Aug 1998 (0.147),
+Resource<GFXFont>,Aug 1998 (0.147),
+Resource<GFXPalette>,Aug 1998 (0.147),
+Resource<GridFile>,Aug 1998 (0.147),
+Resource<SimActionMap>,Aug 1998 (0.147),
+Resource<TS::MaterialList>,Aug 1998 (0.147),
+Resource<TS::Shape>,Aug 1998 (0.147),
+ResourceType,Aug 1998 (0.147),
+ResourceTypeBayesNet,Aug 1998 (0.147),
+ResourceTypeConsoleScript,Aug 1998 (0.147),
+ResourceTypeGFXBitmap,Aug 1998 (0.147),
+ResourceTypeGFXBitmapArray,Aug 1998 (0.147),
+ResourceTypeGFXFont,Aug 1998 (0.147),
+ResourceTypeGFXPalette,Aug 1998 (0.147),
+ResourceTypeGridBlock,Aug 1998 (0.147),
+ResourceTypeGridFile,Aug 1998 (0.147),
+ResourceTypeITRGeometry,Aug 1998 (0.147),
+ResourceTypeITRLighting,Aug 1998 (0.147),
+ResourceTypeITRShape,Aug 1998 (0.147),
+ResourceTypeInteriorGroupingScript,Aug 1998 (0.147),
+ResourceTypeRawData,Aug 1998 (0.147),
+ResourceTypeSimActionMap,Aug 1998 (0.147),
+ResourceTypeStaticRawData,Aug 1998 (0.147),
+ReturnStmtNode,Aug 1998 (0.147),
+ScoreColumnInfoEvent,Aug 1998 (0.147),yes
+ScoreInfoRequestEvent,Aug 1998 (0.147),yes
+ScoreRowInfo,Aug 1998 (0.147),yes
+ScoreRowInfoEvent,Aug 1998 (0.147),yes
+ScoreRowInfo[4],Aug 1998 (0.147),
+Sensor,Aug 1998 (0.147),yes
+ServerPriorityMessageEvent,Aug 1998 (0.147),yes
+Sfx::Base,Aug 1998 (0.147),
+Sfx::Manager,Aug 1998 (0.147),
+Sfx::SoundEvent,Aug 1998 (0.147),
+ShadowRenderImage,Aug 1998 (0.147),
+ShapeGroupRep,Aug 1998 (0.147),yes
+ShellOpenPlugin,Aug 1998 (0.147),
+Show_TagRange_Define_MemberWin,Aug 1998 (0.147),
+Show_TagRange_IString_MemberWin,Aug 1998 (0.147),
+Show_Tag_Define_MemberWin,Aug 1998 (0.147),
+Show_Tag_IString_MemberWin,Aug 1998 (0.147),
+Sim3DMouseEvent,Aug 1998 (0.147),
+SimActionEvent,Aug 1998 (0.147),
+SimActionHandler,Aug 1998 (0.147),
+SimActionMap,Aug 1998 (0.147),
+SimCameraEasy,Aug 1998 (0.147),yes
+SimCameraFly,Aug 1998 (0.147),yes
+SimCameraMountEvent,Aug 1998 (0.147),
+SimCameraMountSet,Aug 1998 (0.147),
+SimCameraOrbit,Aug 1998 (0.147),yes
+SimCameraPathGroup,Aug 1998 (0.147),yes
+SimCameraPathRep,Aug 1998 (0.147),yes
+SimCameraSet,Aug 1998 (0.147),
+SimCameraSpline,Aug 1998 (0.147),yes
+SimCameraUnmountEvent,Aug 1998 (0.147),
+SimCameraWaypoint,Aug 1998 (0.147),yes
+SimCanvas,Aug 1998 (0.147),
+SimCanvasSet,Aug 1998 (0.147),
+SimCollideable,Aug 1998 (0.147),
+SimCollisionBoxImage,Aug 1998 (0.147),
+SimCollisionImage,Aug 1998 (0.147),
+SimCollisionInfo,Aug 1998 (0.147),
+SimCollisionItrImage,Aug 1998 (0.147),
+SimCollisionLineImage,Aug 1998 (0.147),
+SimCollisionSphereImage,Aug 1998 (0.147),
+SimCollisionTS3Image,Aug 1998 (0.147),
+SimCollisionTerrImage,Aug 1998 (0.147),
+SimCollisionTubeImage,Aug 1998 (0.147),
+SimConsoleEvent,Aug 1998 (0.147),
+SimConsolePlugin,Aug 1998 (0.147),
+SimConsoleScheduler,Aug 1998 (0.147),
+SimContainer,Aug 1998 (0.147),
+SimContainerDatabase,Aug 1998 (0.147),
+SimCoordinateDB,Aug 1998 (0.147),
+SimCoordinateDB::DimensionList,Aug 1998 (0.147),
+SimDamageEvent,Aug 1998 (0.147),
+SimDebris,Aug 1998 (0.147),
+SimDebrisCloud,Aug 1998 (0.147),
+SimDebrisCloud::Database,Aug 1998 (0.147),
+SimDebrisTable,Aug 1998 (0.147),
+SimDefaultContainerDatabase,Aug 1998 (0.147),
+SimDefaultOpenContainer,Aug 1998 (0.147),
+SimDropPoint,Aug 1998 (0.147),
+SimEditEvent,Aug 1998 (0.147),
+SimEvent,Aug 1998 (0.147),
+SimEventQueue,Aug 1998 (0.147),
+SimExplosion,Aug 1998 (0.147),
+SimExplosionCloud,Aug 1998 (0.147),
+SimExplosionCloud::Database,Aug 1998 (0.147),
+SimExplosionTable,Aug 1998 (0.147),
+SimFire,Aug 1998 (0.147),
+SimFireTable,Aug 1998 (0.147),
+SimFrameEndNotifyEvent,Aug 1998 (0.147),
+SimGainFocusEvent,Aug 1998 (0.147),
+SimGame,Aug 1998 (0.147),
+SimGroup,Aug 1998 (0.147),
+SimGroupObjectIdEvent,Aug 1998 (0.147),
+SimGui::ActiveCtrl,Aug 1998 (0.147),
+SimGui::AddressBook,Aug 1998 (0.147),yes
+SimGui::ArrayCtrl,Aug 1998 (0.147),
+SimGui::BitmapBox,Aug 1998 (0.147),
+SimGui::BitmapCtrl,Aug 1998 (0.147),
+SimGui::Canvas,Aug 1998 (0.147),
+SimGui::ComboBox,Aug 1998 (0.147),
+SimGui::ComboPopUp,Aug 1998 (0.147),
+SimGui::Control,Aug 1998 (0.147),
+SimGui::Cursor,Aug 1998 (0.147),
+SimGui::DedicatedDelegate,Aug 1998 (0.147),yes
+SimGui::Delegate,Aug 1998 (0.147),
+SimGui::EditControl,Aug 1998 (0.147),
+SimGui::Event,Aug 1998 (0.147),
+SimGui::GuiActiveArray,Aug 1998 (0.147),yes
+SimGui::GuiAddrList,Aug 1998 (0.147),yes
+SimGui::GuiBmaAnimate,Aug 1998 (0.147),yes
+SimGui::GuiBmpList,Aug 1998 (0.147),yes
+SimGui::GuiButton,Aug 1998 (0.147),yes
+SimGui::GuiCellList,Aug 1998 (0.147),yes
+SimGui::GuiChatController,Aug 1998 (0.147),yes
+SimGui::GuiChatRecieve,Aug 1998 (0.147),yes
+SimGui::GuiComboBox,Aug 1998 (0.147),yes
+SimGui::GuiComboPopUp,Aug 1998 (0.147),yes
+SimGui::GuiComboTextList,Aug 1998 (0.147),yes
+SimGui::GuiCompList,Aug 1998 (0.147),yes
+SimGui::GuiFancyList,Aug 1998 (0.147),yes
+SimGui::GuiFancyScrollList,Aug 1998 (0.147),yes
+SimGui::GuiFireChainController,Aug 1998 (0.147),yes
+SimGui::GuiHiddenButton,Aug 1998 (0.147),yes
+SimGui::GuiListLabel,Aug 1998 (0.147),yes
+SimGui::GuiLoadDisplay,Aug 1998 (0.147),yes
+SimGui::GuiMisBriefController,Aug 1998 (0.147),yes
+SimGui::GuiPaletteCtrl,Aug 1998 (0.147),yes
+SimGui::GuiPhoneList,Aug 1998 (0.147),yes
+SimGui::GuiPhoneScrollList,Aug 1998 (0.147),yes
+SimGui::GuiPlayerInfoController,Aug 1998 (0.147),yes
+SimGui::GuiPlayerList,Aug 1998 (0.147),yes
+SimGui::GuiPlayerScrollList,Aug 1998 (0.147),yes
+SimGui::GuiPreviewWin,Aug 1998 (0.147),yes
+SimGui::GuiPriorityDlgCtrl,Aug 1998 (0.147),yes
+SimGui::GuiScoreBoardController,Aug 1998 (0.147),yes
+SimGui::GuiScoreList,Aug 1998 (0.147),yes
+SimGui::GuiScrollCtrl,Aug 1998 (0.147),yes
+SimGui::GuiServerInfoController,Aug 1998 (0.147),yes
+SimGui::GuiServerInfoList,Aug 1998 (0.147),yes
+SimGui::GuiServerList,Aug 1998 (0.147),yes
+SimGui::GuiServerScrollList,Aug 1998 (0.147),yes
+SimGui::GuiShapeView,Aug 1998 (0.147),yes
+SimGui::GuiSlider,Aug 1998 (0.147),yes
+SimGui::GuiStatusDisp,Aug 1998 (0.147),yes
+SimGui::GuiTabCtrl,Aug 1998 (0.147),yes
+SimGui::GuiTabList,Aug 1998 (0.147),yes
+SimGui::GuiTextEdit,Aug 1998 (0.147),yes
+SimGui::GuiTextList,Aug 1998 (0.147),yes
+SimGui::GuiTextWrap,Aug 1998 (0.147),yes
+SimGui::GuiTitleWin,Aug 1998 (0.147),yes
+SimGui::GuiVehCustController,Aug 1998 (0.147),yes
+SimGui::GuiVehicleView,Aug 1998 (0.147),yes
+SimGui::GuiYNButton,Aug 1998 (0.147),yes
+SimGui::HostDelegate,Aug 1998 (0.147),yes
+SimGui::HudBaseCtrl,Aug 1998 (0.147),yes
+SimGui::HudBitmapCtrl,Aug 1998 (0.147),yes
+SimGui::HudButton,Aug 1998 (0.147),yes
+SimGui::HudCloseBox,Aug 1998 (0.147),yes
+SimGui::HudDlgChat,Aug 1998 (0.147),yes
+SimGui::HudDlgPrefPopUp,Aug 1998 (0.147),yes
+SimGui::HudDlgScoreBoard,Aug 1998 (0.147),yes
+SimGui::HudManager,Aug 1998 (0.147),yes
+SimGui::HudMeterCheckBox,Aug 1998 (0.147),yes
+SimGui::HudMtrAimReticle,Aug 1998 (0.147),yes
+SimGui::HudMtrAimReticle::DisplayItems,Aug 1998 (0.147),yes
+SimGui::HudMtrAimReticle::DisplayItems[2],Aug 1998 (0.147),
+SimGui::HudMtrChatRecieve,Aug 1998 (0.147),yes
+SimGui::HudMtrCtrl,Aug 1998 (0.147),yes
+SimGui::HudMtrCtrl::ResourceSet,Aug 1998 (0.147),yes
+SimGui::HudMtrCtrl::ResourceSet[2],Aug 1998 (0.147),
+SimGui::HudMtrDamage,Aug 1998 (0.147),yes
+SimGui::HudMtrRadar,Aug 1998 (0.147),yes
+SimGui::HudMtrSelectPopUp,Aug 1998 (0.147),yes
+SimGui::HudMtrShields,Aug 1998 (0.147),yes
+SimGui::HudMtrTarget,Aug 1998 (0.147),yes
+SimGui::HudMtrWeapDisplay,Aug 1998 (0.147),yes
+SimGui::HudMtrWeapDisplay::DispConsts,Aug 1998 (0.147),yes
+SimGui::HudMtrWeapDisplay::DispConsts[2],Aug 1998 (0.147),
+SimGui::HudPalModCtrl,Aug 1998 (0.147),yes
+SimGui::HudSimpleText,Aug 1998 (0.147),yes
+SimGui::HudSimpleText::ResourceSet,Aug 1998 (0.147),yes
+SimGui::HudSimpleText::ResourceSet[2],Aug 1998 (0.147),
+SimGui::HudTitleWin,Aug 1998 (0.147),yes
+SimGui::IntroDelegate,Aug 1998 (0.147),yes
+SimGui::JoinDelegate,Aug 1998 (0.147),yes
+SimGui::LoadingDelegate,Aug 1998 (0.147),yes
+SimGui::MainMenuDelegate,Aug 1998 (0.147),
+SimGui::MatrixCtrl,Aug 1998 (0.147),
+SimGui::OptionsDelegate,Aug 1998 (0.147),
+SimGui::PaletteCtrl,Aug 1998 (0.147),
+SimGui::PlayDelegate,Aug 1998 (0.147),yes
+SimGui::Plugin,Aug 1998 (0.147),
+SimGui::ProgressCtrl,Aug 1998 (0.147),
+SimGui::RecPlayerDelegate,Aug 1998 (0.147),yes
+SimGui::Responder,Aug 1998 (0.147),
+SimGui::SPMainDelegate,Aug 1998 (0.147),yes
+SimGui::ScrollContentCtrl,Aug 1998 (0.147),
+SimGui::ScrollCtrl,Aug 1998 (0.147),
+SimGui::SimpleText,Aug 1998 (0.147),
+SimGui::Slider,Aug 1998 (0.147),
+SimGui::SmackerCtrl,Aug 1998 (0.147),yes
+SimGui::SplashDelegate,Aug 1998 (0.147),yes
+SimGui::TSControl,Aug 1998 (0.147),
+SimGui::TestButton,Aug 1998 (0.147),
+SimGui::TestControl,Aug 1998 (0.147),
+SimGui::TestRadial,Aug 1998 (0.147),
+SimGui::TextEdit,Aug 1998 (0.147),
+SimGui::TextList,Aug 1998 (0.147),
+SimGui::TextWrap,Aug 1998 (0.147),
+SimGui::TimerCtrl,Aug 1998 (0.147),
+SimGui::VehLabDelegate,Aug 1998 (0.147),yes
+SimGui::WaitRoomDelegate,Aug 1998 (0.147),yes
+SimIdBlockManager,Aug 1998 (0.147),
+SimIdDictionary,Aug 1998 (0.147),
+SimIdGenerator,Aug 1998 (0.147),
+SimInputConsumerSet,Aug 1998 (0.147),
+SimInputDevice,Aug 1998 (0.147),
+SimInputEvent,Aug 1998 (0.147),
+SimInputManager,Aug 1998 (0.147),
+SimInputPlugin,Aug 1998 (0.147),
+SimInterior,Aug 1998 (0.147),
+SimInterior::RenderImage,Aug 1998 (0.147),
+SimInteriorGrouping,Aug 1998 (0.147),
+SimInteriorShape,Aug 1998 (0.147),
+SimInteriorShape::RenderImage,Aug 1998 (0.147),
+SimInteriorShapeDatabasePVS,Aug 1998 (0.147),
+SimInteriorShapeDatabaseSimple,Aug 1998 (0.147),
+SimLight,Aug 1998 (0.147),
+SimLightSet,Aug 1998 (0.147),
+SimLoseFocusEvent,Aug 1998 (0.147),
+SimMagnet,Aug 1998 (0.147),
+SimManager,Aug 1998 (0.147),
+SimMarker,Aug 1998 (0.147),
+SimMessageEvent,Aug 1998 (0.147),
+SimMovement,Aug 1998 (0.147),
+SimMovement::ContactList,Aug 1998 (0.147),
+SimMovement::ForceList,Aug 1998 (0.147),
+SimMovementCollisionEvent,Aug 1998 (0.147),
+SimMovingInterior,Aug 1998 (0.147),
+SimMovingShape,Aug 1998 (0.147),
+SimNameDictionary,Aug 1998 (0.147),
+SimNetObject,Aug 1998 (0.147),
+SimObject,Aug 1998 (0.147),
+SimObjectList,Aug 1998 (0.147),
+SimObjectTransformEvent,Aug 1998 (0.147),
+SimPalette,Aug 1998 (0.147),
+SimPartDebris,Aug 1998 (0.147),
+SimPartDebrisCloud,Aug 1998 (0.147),
+SimPath,Aug 1998 (0.147),
+SimPathEvent,Aug 1998 (0.147),
+SimPathManager,Aug 1998 (0.147),
+SimPlanet,Aug 1998 (0.147),
+SimPolledUpdateEvent,Aug 1998 (0.147),
+SimRenderDefaultImage,Aug 1998 (0.147),
+SimRenderDefaultImage[4],Aug 1998 (0.147),
+SimRenderImage,Aug 1998 (0.147),
+SimRenderSet,Aug 1998 (0.147),
+SimResource,Aug 1998 (0.147),
+SimSet,Aug 1998 (0.147),
+SimShape,Aug 1998 (0.147),
+SimShapeGroup,Aug 1998 (0.147),
+SimShapeGroupRep,Aug 1998 (0.147),
+SimShapeImageDet,Aug 1998 (0.147),
+SimShapePlugin,Aug 1998 (0.147),
+SimSky,Aug 1998 (0.147),
+SimSmoke,Aug 1998 (0.147),
+SimSoundCockpit,Aug 1998 (0.147),yes
+SimSoundSequence,Aug 1998 (0.147),
+SimSoundSequence::channelInfo,Aug 1998 (0.147),
+SimSoundSequence::channelInfo[32],Aug 1998 (0.147),
+SimSoundSequenceEvent,Aug 1998 (0.147),
+SimSoundSource,Aug 1998 (0.147),
+SimStarField,Aug 1998 (0.147),
+SimStarField::Region,Aug 1998 (0.147),
+SimTSShape,Aug 1998 (0.147),
+SimTagDictionary,Aug 1998 (0.147),
+SimTagValPair_MemberWin,Aug 1998 (0.147),
+SimTed,Aug 1998 (0.147),
+SimTed::Selection,Aug 1998 (0.147),
+SimTed::Selection::InfoArray,Aug 1998 (0.147),yes
+SimTed::SelectionStack,Aug 1998 (0.147),
+SimTedMouseCallback,Aug 1998 (0.147),
+SimTelnetPlugin,Aug 1998 (0.147),
+SimTerrain,Aug 1998 (0.147),
+SimTerrain::RenderImage,Aug 1998 (0.147),
+SimTimeEvent,Aug 1998 (0.147),
+SimTimerEvent,Aug 1998 (0.147),
+SimTimerSet,Aug 1998 (0.147),
+SimToolSet,Aug 1998 (0.147),
+SimToolWindow,Aug 1998 (0.147),
+SimToolWindow::PartInfo,Aug 1998 (0.147),
+SimToolWindow::TWButton,Aug 1998 (0.147),
+SimTreePlugin,Aug 1998 (0.147),
+SimTreeView,Aug 1998 (0.147),
+SimTrigger,Aug 1998 (0.147),
+SimTriggerEvent,Aug 1998 (0.147),
+SimVolume,Aug 1998 (0.147),
+SimVolumetric,Aug 1998 (0.147),
+SimVolumetric::BoxRenderDmlImage,Aug 1998 (0.147),
+SimWinConsolePlugin,Aug 1998 (0.147),
+SimWorld,Aug 1998 (0.147),
+SimXYDB,Aug 1998 (0.147),
+SkyPlugin,Aug 1998 (0.147),
+SlotAccessNode,Aug 1998 (0.147),
+SlotAssignListNode,Aug 1998 (0.147),
+SlotAssignNode,Aug 1998 (0.147),
+SmokePuff,Aug 1998 (0.147),yes
+Snowfall,Aug 1998 (0.147),yes
+Snowfall::Image,Aug 1998 (0.147),yes
+"SortableVector<Map<String,SimToolWindow::TWButton>::Element>",Aug 1998 (0.147),
+"SortableVector<Map<int,SimToolWindow::PartInfo>::Element>",Aug 1998 (0.147),
+SortableVector<Net::GhostManager::AddListEntry>,Aug 1998 (0.147),
+SortableVector<Net::GhostManager::UpdateQueueEntry>,Aug 1998 (0.147),
+SortableVector<SimDebrisTable::Entry>,Aug 1998 (0.147),
+SortableVector<SimExplosionTable::Entry>,Aug 1998 (0.147),
+SortableVectorPtr<SimRenderImage *>,Aug 1998 (0.147),
+SortableVectorPtr<TS::ObjectInfo *>,Aug 1998 (0.147),
+SortableVectorPtr<TS::Poly *>,Aug 1998 (0.147),
+SortableVectorPtr<TS::ShapeInstance::Thread *>,Aug 1998 (0.147),
+SoundFXPlugin,Aug 1998 (0.147),
+StaticInterior,Aug 1998 (0.147),yes
+StaticShape,Aug 1998 (0.147),yes
+StaticShape::SSRenderImage,Aug 1998 (0.147),yes
+StmtNode,Aug 1998 (0.147),
+StreamIO,Aug 1998 (0.147),
+String,Aug 1998 (0.147),
+StringDescription_MemberWin,Aug 1998 (0.147),
+StringIndexDescription_MemberWin,Aug 1998 (0.147),
+StructDeclNode,Aug 1998 (0.147),
+TBarCallback,Aug 1998 (0.147),
+TS::BoundingBox,Aug 1998 (0.147),
+TS::Camera,Aug 1998 (0.147),
+TS::CelAnimMesh,Aug 1998 (0.147),
+TS::Material,Aug 1998 (0.147),
+TS::MaterialList,Aug 1998 (0.147),
+TS::OrthographicCamera,Aug 1998 (0.147),
+TS::PartInstance,Aug 1998 (0.147),
+TS::PartInstance::BoundsObject,Aug 1998 (0.147),
+TS::PerspectiveCamera,Aug 1998 (0.147),
+TS::PolyList,Aug 1998 (0.147),
+TS::RenderContext,Aug 1998 (0.147),
+TS::RenderItem,Aug 1998 (0.147),
+TS::ResourceTypeTSMaterialList,Aug 1998 (0.147),
+TS::ResourceTypeTSShape,Aug 1998 (0.147),
+TS::SceneLighting,Aug 1998 (0.147),
+TS::Shadow,Aug 1998 (0.147),
+TS::Shape,Aug 1998 (0.147),
+TS::Shape::Mesh,Aug 1998 (0.147),
+TS::ShapeInstance,Aug 1998 (0.147),
+TS::ShapeInstance::PluginObjectInstance,Aug 1998 (0.147),
+TS::ShapeInstance::ShapeObjectInstance,Aug 1998 (0.147),
+TS::ShapeInstance::ThreadList,Aug 1998 (0.147),
+TS::TransformStack,Aug 1998 (0.147),
+TTagExprNode,Aug 1998 (0.147),
+TTagSetStmtNode,Aug 1998 (0.147),
+Tank,Aug 1998 (0.147),yes
+TankDefinition,Aug 1998 (0.147),yes
+TargeteurChangedEvent,Aug 1998 (0.147),yes
+TedPlugin,Aug 1998 (0.147),
+TedWindow,Aug 1998 (0.147),
+TerrainPlugin,Aug 1998 (0.147),
+ThreadBase,Aug 1998 (0.147),
+ToolPlugin,Aug 1998 (0.147),
+ToolPlugin::BaseBox,Aug 1998 (0.147),yes
+ToolPlugin::BrowseBox,Aug 1998 (0.147),yes
+ToolPlugin::Edit2Box,Aug 1998 (0.147),yes
+ToolPlugin::EditBox,Aug 1998 (0.147),yes
+ToolPlugin::ListBox,Aug 1998 (0.147),yes
+Turret,Aug 1998 (0.147),yes
+UnaryExprNode,Aug 1998 (0.147),
+V,Aug 1998 (0.147),
+VarNode,Aug 1998 (0.147),
+Vector<CMDConsumer *>,Aug 1998 (0.147),
+Vector<ComponentDefinition>,Aug 1998 (0.147),
+Vector<ConfigurationDefinition>,Aug 1998 (0.147),
+Vector<DNet::Transport *>,Aug 1998 (0.147),
+Vector<DNet::VC *>,Aug 1998 (0.147),
+Vector<Damage::CollisionImageProfile>,Aug 1998 (0.147),
+Vector<ESCSDelegate::GameInfo *>,Aug 1998 (0.147),
+Vector<ESCSDelegate::GameInfo::PlayerInfo>,Aug 1998 (0.147),
+Vector<ESPluginInstance *>,Aug 1998 (0.147),
+Vector<GFXBitmap *>,Aug 1998 (0.147),
+Vector<GridBlockListElem *>,Aug 1998 (0.147),
+Vector<GridRange<int>>,Aug 1998 (0.147),
+Vector<GridRender::DLightInfo>,Aug 1998 (0.147),
+Vector<GridRender::Point>,Aug 1998 (0.147),
+Vector<GridRender::Square>,Aug 1998 (0.147),
+Vector<HWND__ *>,Aug 1998 (0.147),
+Vector<HardPoint>,Aug 1998 (0.147),
+Vector<HardPointDefinition>,Aug 1998 (0.147),
+Vector<HiresLightMap>,Aug 1998 (0.147),
+Vector<Hud::MeterType>,Aug 1998 (0.147),
+Vector<ITRCollision::PlaneEntry>,Aug 1998 (0.147),
+Vector<ITRGeometry::BSPNode>,Aug 1998 (0.147),
+Vector<ITRGeometry::Surface>,Aug 1998 (0.147),
+Vector<ITRGeometry::Vertex>,Aug 1998 (0.147),
+Vector<ITRInstance::LightThread *>,Aug 1998 (0.147),
+Vector<ITRLighting::Light>,Aug 1998 (0.147),
+Vector<ITRLighting::State>,Aug 1998 (0.147),
+Vector<ITRLighting::StateData>,Aug 1998 (0.147),
+Vector<ITRLighting::Surface>,Aug 1998 (0.147),
+Vector<ITRRender::PointM>,Aug 1998 (0.147),
+Vector<ITRShape::LOD>,Aug 1998 (0.147),
+Vector<ITRShape::LODLightState>,Aug 1998 (0.147),
+Vector<ITRShape::State>,Aug 1998 (0.147),
+Vector<InspectMemberWin *>,Aug 1998 (0.147),
+Vector<LensFlare::FlareInfo>,Aug 1998 (0.147),
+"Vector<Map<String,SimToolWindow::TWButton>::Element>",Aug 1998 (0.147),
+"Vector<Map<int,SimToolWindow::PartInfo>::Element>",Aug 1998 (0.147),
+Vector<MountPoint>,Aug 1998 (0.147),
+Vector<MountPointDefinition>,Aug 1998 (0.147),
+Vector<Navigation::SpecialPoint>,Aug 1998 (0.147),
+Vector<Net::CSDelegate::GameEntry>,Aug 1998 (0.147),
+Vector<Net::CSDelegate::PingEntry>,Aug 1998 (0.147),
+Vector<Net::GhostManager::AddListEntry>,Aug 1998 (0.147),
+Vector<Net::GhostManager::UpdateQueueEntry>,Aug 1998 (0.147),
+Vector<Net::GhostRef>,Aug 1998 (0.147),
+Vector<PlayerRep *>,Aug 1998 (0.147),
+Vector<Point2F>,Aug 1998 (0.147),
+Vector<Point3F>,Aug 1998 (0.147),
+Vector<Reactor::Consumer>,Aug 1998 (0.147),
+Vector<Resource<GFXBitmap>>,Aug 1998 (0.147),
+Vector<Sensor::Blip>,Aug 1998 (0.147),
+Vector<Sfx::Pair *>,Aug 1998 (0.147),
+Vector<SimActionHandler::MapObjectPair>,Aug 1998 (0.147),
+Vector<SimActionMap::Node>,Aug 1998 (0.147),
+Vector<SimCameraSpline::SegmentPt>,Aug 1998 (0.147),
+Vector<SimCameraWaypoint::Data>,Aug 1998 (0.147),
+Vector<SimConsolePlugin *>,Aug 1998 (0.147),
+Vector<SimCoordinateDB::DimensionEntry *>,Aug 1998 (0.147),
+Vector<SimCoordinateDB::ObjectListEntry *>,Aug 1998 (0.147),
+Vector<SimDebrisTable::Entry>,Aug 1998 (0.147),
+Vector<SimExplosion *>,Aug 1998 (0.147),
+Vector<SimExplosionTable::Entry>,Aug 1998 (0.147),
+Vector<SimFireRecord>,Aug 1998 (0.147),
+Vector<SimGui::AddressBook::Entry>,Aug 1998 (0.147),
+Vector<SimGui::Control *>,Aug 1998 (0.147),
+Vector<SimGui::GuiCompList::Component *>,Aug 1998 (0.147),
+Vector<SimGui::GuiPhoneList::Entry>,Aug 1998 (0.147),
+Vector<SimGui::GuiScoreList::Row>,Aug 1998 (0.147),
+Vector<SimGui::GuiServerInfoList::Row>,Aug 1998 (0.147),
+Vector<SimGui::GuiTextList::Entry>,Aug 1998 (0.147),
+Vector<SimGui::OptionType>,Aug 1998 (0.147),
+Vector<SimGui::TextList::Entry>,Aug 1998 (0.147),
+Vector<SimIdBlockManager::Entry>,Aug 1998 (0.147),
+Vector<SimInputEvent>,Aug 1998 (0.147),
+Vector<SimInteriorShape::InteriorLink>,Aug 1998 (0.147),
+Vector<SimInteriorShape::LightAnimParam>,Aug 1998 (0.147),
+Vector<SimInteriorShapeDatabasePVS::BSPNodeEntry>,Aug 1998 (0.147),
+Vector<SimInteriorShapeDatabasePVS::BSPObjectEntry>,Aug 1998 (0.147),
+Vector<SimInteriorShapeDatabasePVS::ObjectEntry>,Aug 1998 (0.147),
+Vector<SimMovement::Contact>,Aug 1998 (0.147),
+Vector<SimMovement::Force>,Aug 1998 (0.147),
+Vector<SimPath::Waypoint>,Aug 1998 (0.147),
+Vector<SimPathManager::Path *>,Aug 1998 (0.147),
+Vector<SimRenderImage *>,Aug 1998 (0.147),
+Vector<SimStarField::Star>,Aug 1998 (0.147),
+Vector<SimTed::Selection *>,Aug 1998 (0.147),
+Vector<SimTed::Selection::pinInfo>,Aug 1998 (0.147),
+Vector<SimTed::TedAction *>,Aug 1998 (0.147),
+Vector<SimTelnetPlugin::TelnetClient>,Aug 1998 (0.147),
+Vector<SimTerrain::Light>,Aug 1998 (0.147),
+Vector<SimTrigger::Pair>,Aug 1998 (0.147),
+Vector<TMat3F *>,Aug 1998 (0.147),
+Vector<TMat3F>,Aug 1998 (0.147),
+Vector<TPlaneF>,Aug 1998 (0.147),
+Vector<TS::CelAnimMesh::Face>,Aug 1998 (0.147),
+Vector<TS::CelAnimMesh::Frame>,Aug 1998 (0.147),
+Vector<TS::Material>,Aug 1998 (0.147),
+Vector<TS::Name>,Aug 1998 (0.147),
+Vector<TS::ObjectInfo>,Aug 1998 (0.147),
+Vector<TS::PackedVertex>,Aug 1998 (0.147),
+Vector<TS::Shape::Detail>,Aug 1998 (0.147),
+Vector<TS::Shape::FrameTrigger>,Aug 1998 (0.147),
+Vector<TS::Shape::Keyframe>,Aug 1998 (0.147),
+Vector<TS::Shape::Node>,Aug 1998 (0.147),
+Vector<TS::Shape::Object>,Aug 1998 (0.147),
+Vector<TS::Shape::Sequence>,Aug 1998 (0.147),
+Vector<TS::Shape::SubSequence>,Aug 1998 (0.147),
+Vector<TS::Shape::Transition>,Aug 1998 (0.147),
+Vector<TS::Transform>,Aug 1998 (0.147),
+Vector<TedPlugin::ConsoleCommand *>,Aug 1998 (0.147),
+Vector<VolumeItem>,Aug 1998 (0.147),
+Vector<bool>,Aug 1998 (0.147),
+Vector<char *>,Aug 1998 (0.147),
+Vector<char>,Aug 1998 (0.147),
+Vector<const char *>,Aug 1998 (0.147),
+Vector<int>,Aug 1998 (0.147),
+Vector<long>,Aug 1998 (0.147),
+Vector<unsigned char>,Aug 1998 (0.147),
+Vector<unsigned int>,Aug 1998 (0.147),
+Vector<unsigned long>,Aug 1998 (0.147),
+Vector<unsigned short>,Aug 1998 (0.147),
+Vector<void *>,Aug 1998 (0.147),
+VectorPtr<ActionName *>,Aug 1998 (0.147),
+VectorPtr<BayesNode *>,Aug 1998 (0.147),
+VectorPtr<BayesNode::State *>,Aug 1998 (0.147),
+VectorPtr<ChatEvent *>,Aug 1998 (0.147),
+VectorPtr<Damage::Component *>,Aug 1998 (0.147),
+VectorPtr<MissionEditor::MissionMenu *>,Aug 1998 (0.147),
+VectorPtr<MissionEditor::MissionMenuItem *>,Aug 1998 (0.147),
+VectorPtr<Sfx::Profile *>,Aug 1998 (0.147),
+VectorPtr<Sfx::SoundBuffer *>,Aug 1998 (0.147),
+VectorPtr<SimDebris *>,Aug 1998 (0.147),
+VectorPtr<SimEvent *>,Aug 1998 (0.147),
+VectorPtr<SimObject *>,Aug 1998 (0.147),
+VectorPtr<SimRenderImage *>,Aug 1998 (0.147),
+VectorPtr<SimShape *>,Aug 1998 (0.147),
+VectorPtr<SimTreeView::ClassReg *>,Aug 1998 (0.147),
+VectorPtr<TS::IndexList *>,Aug 1998 (0.147),
+VectorPtr<TS::Light *>,Aug 1998 (0.147),
+VectorPtr<TS::ObjectInfo *>,Aug 1998 (0.147),
+VectorPtr<TS::Poly *>,Aug 1998 (0.147),
+VectorPtr<TS::Shape::Mesh *>,Aug 1998 (0.147),
+VectorPtr<TS::ShapeInstance::NodeInstance *>,Aug 1998 (0.147),
+VectorPtr<TS::ShapeInstance::Thread *>,Aug 1998 (0.147),
+VectorPtr<VolumeRStream::SearchPathA *>,Aug 1998 (0.147),
+VectorPtr<char *>,Aug 1998 (0.147),
+Vehicle,Aug 1998 (0.147),yes
+VehicleCollisionEvent,Aug 1998 (0.147),yes
+VehicleCollisionImage,Aug 1998 (0.147),yes
+VehicleCreateRequestEvent,Aug 1998 (0.147),yes
+VehicleDefinition,Aug 1998 (0.147),yes
+VehicleRenderImage,Aug 1998 (0.147),yes
+VolumeRStream,Aug 1998 (0.147),
+VolumeRWStream,Aug 1998 (0.147),
+VolumeStream,Aug 1998 (0.147),
+Weapon,Aug 1998 (0.147),yes
+WeaponArray,Aug 1998 (0.147),yes
+WeaponArrayMountEvent,Aug 1998 (0.147),yes
+WeaponCollisionImage,Aug 1998 (0.147),yes
+const Persistent::Base,Aug 1998 (0.147),
+d,Aug 1998 (0.147),
+debrisRenderImage,Aug 1998 (0.147),
+et::IPXVC,Aug 1998 (0.147),
+fxRenderImage,Aug 1998 (0.147),
+typeinfo,Aug 1998 (0.147),yes
+AssignOpExprNode,Sep 18 1998 (0.183),
+B,Sep 18 1998 (0.183),
+ChannelEvent,Sep 18 1998 (0.183),yes
+ChatDispatcher,Sep 18 1998 (0.183),yes
+ChatScheduler,Sep 18 1998 (0.183),yes
+DataBlockManager::DataBlockBase,Sep 18 1998 (0.183),yes
+DummyScopeObject,Sep 18 1998 (0.183),yes
+DynamicDataPlugin,Sep 18 1998 (0.183),yes
+ESNavMarkerEvent,Sep 18 1998 (0.183),yes
+EditRuleDlg,Sep 18 1998 (0.183),
+Elem *>,Sep 18 1998 (0.183),
+FloatBinaryExprNode,Sep 18 1998 (0.183),
+FloatNode,Sep 18 1998 (0.183),
+FloatUnaryExprNode,Sep 18 1998 (0.183),
+FunctionDeclStmtNode,Sep 18 1998 (0.183),
+HostilitiesChangedEvent,Sep 18 1998 (0.183),yes
+HudTimerEvent,Sep 18 1998 (0.183),yes
+InputConfig::Plugin,Sep 18 1998 (0.183),
+IntBinaryExprNode,Sep 18 1998 (0.183),
+IntNode,Sep 18 1998 (0.183),
+IntUnaryExprNode,Sep 18 1998 (0.183),
+LocalNavigationTimedOutEvent,Sep 18 1998 (0.183),yes
+MissionEditor::SelectionSet::Undo,Sep 18 1998 (0.183),yes
+NetStats,Sep 18 1998 (0.183),yes
+ObjectDeclNode,Sep 18 1998 (0.183),
+Persistent::TaggedClass<ChannelEvent>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<ChatDispatcher>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<ChatScheduler>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<ESNavMarkerEvent>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<HostilitiesChangedEvent>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<HudTimerEvent>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::AnimateBMA>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::BulletSimpleText>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::DebriefDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiActionList>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiActionScrollList>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiActiveList>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiBitmapCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiEncyEntry>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiHeadAnimate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiPilotSummaryCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiPlayerSummaryCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiProfilePack>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiSPHelpCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiScanxEntry>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiSquadController>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiSquadMissionHistoryCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiSquadSummaryCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiTextFormat>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiTickerControl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiVehIcon>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::GuiVehicleSummaryCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HelpCtrl>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudDlgObjectives>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudForceExitButton>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudMapView>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudMtrCommand>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudMtrIntDamage>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::HudMtrTimer>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::InputConfigDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::MapViewDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::OmniwebDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::ProfileDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::RecordingController>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::RecruitDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::SaveLoadDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::SmkCinDelegate>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::TestCheck>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::TextFormat>,Sep 18 1998 (0.183),
+Persistent::TaggedClass<SimGui::VehDepotDelegate>,Sep 18 1998 (0.183),
+SaveGame::Inventory,Sep 18 1998 (0.183),yes
+ScanEvent,Sep 18 1998 (0.183),yes
+SimActionMap::Node,Sep 18 1998 (0.183),
+SimCameraRemountEvent,Sep 18 1998 (0.183),
+SimGui::AnimateBMA,Sep 18 1998 (0.183),
+SimGui::BulletSimpleText,Sep 18 1998 (0.183),
+SimGui::DebriefDelegate,Sep 18 1998 (0.183),yes
+SimGui::GuiActionList,Sep 18 1998 (0.183),yes
+SimGui::GuiActionScrollList,Sep 18 1998 (0.183),yes
+SimGui::GuiActiveList,Sep 18 1998 (0.183),yes
+SimGui::GuiBitmapCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiEncyEntry,Sep 18 1998 (0.183),yes
+SimGui::GuiHeadAnimate,Sep 18 1998 (0.183),yes
+SimGui::GuiPilotSummaryCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiPlayerSummaryCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiProfilePack,Sep 18 1998 (0.183),yes
+SimGui::GuiSPHelpCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiScanxEntry,Sep 18 1998 (0.183),yes
+SimGui::GuiSquadController,Sep 18 1998 (0.183),yes
+SimGui::GuiSquadMissionHistoryCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiSquadSummaryCtrl,Sep 18 1998 (0.183),yes
+SimGui::GuiTextFormat,Sep 18 1998 (0.183),yes
+SimGui::GuiTickerControl,Sep 18 1998 (0.183),yes
+SimGui::GuiVehIcon,Sep 18 1998 (0.183),yes
+SimGui::GuiVehicleSummaryCtrl,Sep 18 1998 (0.183),yes
+SimGui::HelpCtrl,Sep 18 1998 (0.183),
+SimGui::HudDlgObjectives,Sep 18 1998 (0.183),yes
+SimGui::HudForceExitButton,Sep 18 1998 (0.183),yes
+SimGui::HudMapView,Sep 18 1998 (0.183),yes
+SimGui::HudMtrCommand,Sep 18 1998 (0.183),yes
+SimGui::HudMtrIntDamage,Sep 18 1998 (0.183),yes
+SimGui::HudMtrTimer,Sep 18 1998 (0.183),yes
+SimGui::InputConfigDelegate,Sep 18 1998 (0.183),yes
+SimGui::MapViewDelegate,Sep 18 1998 (0.183),yes
+SimGui::OmniwebDelegate,Sep 18 1998 (0.183),yes
+SimGui::ProfileDelegate,Sep 18 1998 (0.183),yes
+SimGui::RecordingController,Sep 18 1998 (0.183),yes
+SimGui::RecruitDelegate,Sep 18 1998 (0.183),yes
+SimGui::SaveLoadDelegate,Sep 18 1998 (0.183),yes
+SimGui::SmkCinDelegate,Sep 18 1998 (0.183),yes
+SimGui::TestCheck,Sep 18 1998 (0.183),
+SimGui::TextFormat,Sep 18 1998 (0.183),
+SimGui::TextFormat::FontItem,Sep 18 1998 (0.183),
+SimGui::TextFormat::FontItem[10],Sep 18 1998 (0.183),
+SimGui::TextFormat::bmpFormat,Sep 18 1998 (0.183),
+SimGui::TextFormat::bmpFormat[8],Sep 18 1998 (0.183),
+SimGui::VehDepotDelegate,Sep 18 1998 (0.183),yes
+SimGuiConsolePlugin,Sep 18 1998 (0.183),
+SimStarField::Region[37],Sep 18 1998 (0.183),
+SlotAssignOpNode,Sep 18 1998 (0.183),
+StrConstNode,Sep 18 1998 (0.183),
+StrcatExprNode,Sep 18 1998 (0.183),
+TS::ObjectInstance,Sep 18 1998 (0.183),
+TTagDerefNode,Sep 18 1998 (0.183),
+Vector<ITRGeometry::BSPLeafEmpty>,Sep 18 1998 (0.183),
+Vector<ITRGeometry::BSPLeafSolid>,Sep 18 1998 (0.183),
+Vector<ITRLighting::Huff16OptTableEntry>,Sep 18 1998 (0.183),
+Vector<ITRLighting::Huffman16Leaf>,Sep 18 1998 (0.183),
+Vector<ITRLighting::Huffman16Node>,Sep 18 1998 (0.183),
+Vector<MissionEditor::SelectionSet::Undo::Entry>,Sep 18 1998 (0.183),
+Vector<MissionEditor::ToolbarButton>,Sep 18 1998 (0.183),
+Vector<Persistent::AbstractTaggedClass::Field>,Sep 18 1998 (0.183),
+Vector<RuleInfo>,Sep 18 1998 (0.183),
+Vector<SimGui::GuiActionList::Category *>,Sep 18 1998 (0.183),
+Vector<SimGui::GuiTextWrap *>,Sep 18 1998 (0.183),
+Vector<SimGui::HudMapView::Icon>,Sep 18 1998 (0.183),
+Vector<SimGui::SimpleText *>,Sep 18 1998 (0.183),
+Vector<SimGui::TextFormat::msgFormat>,Sep 18 1998 (0.183),
+Vector<String *>,Sep 18 1998 (0.183),
+Vector<Targeteur>,Sep 18 1998 (0.183),
+VectorPtr<ChatScheduler::ChatChannel *>,Sep 18 1998 (0.183),
+VectorPtr<Vehicle::Order *>,Sep 18 1998 (0.183),
+Vehicle::Order,Sep 18 1998 (0.183),yes
+Vehicle::OrderAttack,Sep 18 1998 (0.183),yes
+Vehicle::OrderFormation,Sep 18 1998 (0.183),yes
+Vehicle::OrderGuard,Sep 18 1998 (0.183),yes
+Vehicle::OrderRetreat,Sep 18 1998 (0.183),yes
+Vehicle::mountData,Sep 18 1998 (0.183),yes
+X,Sep 18 1998 (0.183),
+nderImage,Sep 18 1998 (0.183),yes
+HudMapViewOffsetEvent,Oct 7 1998 (0.198),yes
+IRCClient,Oct 7 1998 (0.198),
+IRCPlugin,Oct 7 1998 (0.198),
+Persistent::TaggedClass<HudMapViewOffsetEvent>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<IRCClient>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<PlayerInfoEvent>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::EditControl>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiActiveTextEdit>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiAdminController>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiAdminPlayerList>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCAwayControl>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCChannelFancyList>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCChannelScrollList>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCConnectControl>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCJoinControl>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCListBox>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCTextEdit>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiIRCView>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::GuiShutDownNotifyController>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::IRCDelegate>,Oct 7 1998 (0.198),
+Persistent::TaggedClass<SimGui::TrainingDelegate>,Oct 7 1998 (0.198),
+PlayerInfoEvent,Oct 7 1998 (0.198),yes
+RecordingTimeoutEvent,Oct 7 1998 (0.198),yes
+SimGui::GuiActiveTextEdit,Oct 7 1998 (0.198),yes
+SimGui::GuiAdminController,Oct 7 1998 (0.198),yes
+SimGui::GuiAdminPlayerList,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCAwayControl,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCChannelFancyList,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCChannelScrollList,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCConnectControl,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCJoinControl,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCListBox,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCTextEdit,Oct 7 1998 (0.198),yes
+SimGui::GuiIRCView,Oct 7 1998 (0.198),yes
+SimGui::GuiShutDownNotifyController,Oct 7 1998 (0.198),yes
+SimGui::IRCDelegate,Oct 7 1998 (0.198),yes
+SimGui::TrainingDelegate,Oct 7 1998 (0.198),yes
+Vector<SimGui::GuiIRCChannelFancyList::Channel *>,Oct 7 1998 (0.198),
+Vector<TrainingMission *>,Oct 7 1998 (0.198),
+Vector<Vehicle::AnimationThread>,Oct 7 1998 (0.198),
+VectorPtr<IRCClient::Channel *>,Oct 7 1998 (0.198),
+VectorPtr<IRCClient::OnHandler *>,Oct 7 1998 (0.198),
+VectorPtr<IRCClient::OutHandler *>,Oct 7 1998 (0.198),
+VectorPtr<IRCClient::Person *>,Oct 7 1998 (0.198),
+"_
+",Oct 7 1998 (0.198),
+"e
+",Oct 7 1998 (0.198),
+"f
+",Oct 7 1998 (0.198),
+"g
+",Oct 7 1998 (0.198),
+"i
+",Oct 7 1998 (0.198),
+j,Oct 7 1998 (0.198),
+CommaCatExprNode,Oct 26 1998 (0.215),
+DropPod,Oct 26 1998 (0.215),yes
+DropPodParamEvent,Oct 26 1998 (0.215),yes
+ForceScopeHandler,Oct 26 1998 (0.215),yes
+GameInfoEvent,Oct 26 1998 (0.215),yes
+Persistent::TaggedClass<DropPod>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<DropPodParamEvent>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<GameInfoEvent>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SSIRCClient>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimCameraEasyEvent>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimCameraOrbitEvent>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCActiveTextFormat>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCBanControl>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCChannelListBox>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCChannelPropsControl>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCHelpCtrl>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCPeopleListBox>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCServerFancyList>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiIRCServerScrollList>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::GuiPopUpMenu>,Oct 26 1998 (0.215),
+Persistent::TaggedClass<SimGui::ScrambleDelegate>,Oct 26 1998 (0.215),
+SSIRCClient,Oct 26 1998 (0.215),yes
+SimCameraEasyEvent,Oct 26 1998 (0.215),yes
+SimCameraOrbitEvent,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCActiveTextFormat,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCBanControl,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCChannelListBox,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCChannelPropsControl,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCHelpCtrl,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCPeopleListBox,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCServerFancyList,Oct 26 1998 (0.215),yes
+SimGui::GuiIRCServerScrollList,Oct 26 1998 (0.215),yes
+SimGui::GuiPopUpMenu,Oct 26 1998 (0.215),yes
+SimGui::ScrambleDelegate,Oct 26 1998 (0.215),yes
+"T
+",Oct 26 1998 (0.215),
+Vector<SimGui::GuiIRCServerFancyList::IRCServer *>,Oct 26 1998 (0.215),
+Vector<SimGui::GuiPopUpMenu::MenuEntry *>,Oct 26 1998 (0.215),
+Vector<const char *> *,Oct 26 1998 (0.215),
+VectorPtr<SimNetObject *>,Oct 26 1998 (0.215),
+VectorPtr<const char *>,Oct 26 1998 (0.215),
+adBase,Oct 26 1998 (0.215),yes
+"c
+",Oct 26 1998 (0.215),
+"d
+",Oct 26 1998 (0.215),
+CDAudio,Nov 12 1998 (0.230),yes
+CDAudioCommandEvent,Nov 12 1998 (0.230),yes
+DataChunker,Nov 12 1998 (0.230),
+GFXCDSSurface,Nov 12 1998 (0.230),
+GFXDDSurface,Nov 12 1998 (0.230),
+GFXDevice,Nov 12 1998 (0.230),
+GFXDeviceManager,Nov 12 1998 (0.230),
+GFXGlideDevice,Nov 12 1998 (0.230),
+GFXMemSurface,Nov 12 1998 (0.230),
+GFXSoftwareDevice,Nov 12 1998 (0.230),
+GFXSurface,Nov 12 1998 (0.230),
+Glide::Surface,Nov 12 1998 (0.230),
+ITRMissionLighting,Nov 12 1998 (0.230),
+Persistent::TaggedClass<CDAudioCommandEvent>,Nov 12 1998 (0.230),
+Persistent::TaggedClass<ITRMissionLighting>,Nov 12 1998 (0.230),
+Persistent::TaggedClass<SimGui::GuiCanvas>,Nov 12 1998 (0.230),
+RVector<CollisionSurface>,Nov 12 1998 (0.230),
+RVector<SimContainer *>,Nov 12 1998 (0.230),
+SimGui::GuiCanvas,Nov 12 1998 (0.230),yes
+SimMCINotifyEvent,Nov 12 1998 (0.230),
+SimPreLoadManager,Nov 12 1998 (0.230),
+Vector<ITRMissionLighting::IndexEntry>,Nov 12 1998 (0.230),
+Vector<ResSpecifier>,Nov 12 1998 (0.230),
+Vector<SimGui::GuiProfilePack::CellItem *>,Nov 12 1998 (0.230),
+BaseShadowRenderImage,Dec 10 1998 (0.249),
+F,Dec 10 1998 (0.249),
+ITRCollision::ITRPolyBSPClip,Dec 10 1998 (0.249),
+Persistent::TaggedClass<PreLoadEvent>,Dec 10 1998 (0.249),
+Persistent::TaggedClass<SimGui::GuiPauseCtrl>,Dec 10 1998 (0.249),
+Persistent::TaggedClass<SimGui::HudComboBox>,Dec 10 1998 (0.249),
+Persistent::TaggedClass<SplineUpdateEvent>,Dec 10 1998 (0.249),
+PolyBSPClip,Dec 10 1998 (0.249),
+PreLoadEvent,Dec 10 1998 (0.249),yes
+SimGui::GuiPauseCtrl,Dec 10 1998 (0.249),yes
+SimGui::HudComboBox,Dec 10 1998 (0.249),yes
+SimGui::HudComboPopUp,Dec 10 1998 (0.249),yes
+SimMIXNotifyEvent,Dec 10 1998 (0.249),
+SimPlaceContainer,Dec 10 1998 (0.249),
+SplineUpdateEvent,Dec 10 1998 (0.249),yes
+TS::Shadow::Cache,Dec 10 1998 (0.249),
+Vector<PolyBSPClip::Edge>,Dec 10 1998 (0.249),
+Vector<PolyBSPClip::Edge>[3],Dec 10 1998 (0.249),
+Vector<PolyBSPClip::Face>,Dec 10 1998 (0.249),
+Vector<PolyBSPClip::Node>,Dec 10 1998 (0.249),
+Vector<PolyBSPClip::Vertex>,Dec 10 1998 (0.249),
+Vector<TS::PlaneEntry>,Dec 10 1998 (0.249),
+Footprints,Jan 8 1999 (0.263),yes
+Footprints::Image,Jan 8 1999 (0.263),yes
+J,Jan 8 1999 (0.263),
+Persistent::TaggedClass<SimCameraOrbitKilledByEvent>,Jan 8 1999 (0.263),
+Persistent::TaggedClass<SimGui::Gui2ndCDButton>,Jan 8 1999 (0.263),
+Persistent::TaggedClass<SimGui::GuiEnterTextEdit>,Jan 8 1999 (0.263),
+SSTimerSet,Jan 8 1999 (0.263),yes
+SSTimerSet::DoubleSet,Jan 8 1999 (0.263),yes
+SSTimerSet::FixedSet,Jan 8 1999 (0.263),yes
+SSTimerSet::FullSet,Jan 8 1999 (0.263),yes
+SimCameraOrbitKilledByEvent,Jan 8 1999 (0.263),yes
+SimGui::Gui2ndCDButton,Jan 8 1999 (0.263),yes
+SimGui::GuiEnterTextEdit,Jan 8 1999 (0.263),yes
+Vector<Box3F>,Jan 8 1999 (0.263),
+Vector<SimGui::HudMapView::Icon *>,Jan 8 1999 (0.263),
+Bad_cast,retail 1.000,yes
+Bad_typeid,retail 1.000,yes
+CameraLockFocusEvent,retail 1.000,yes
+Damage::Component,retail 1.000,yes
+DustManager,retail 1.000,yes
+OGLDevice,retail 1.000,
+OpenGL::Surface,retail 1.000,
+Persistent::TaggedClass<CameraLockFocusEvent>,retail 1.000,
+Persistent::TaggedClass<DustManager>,retail 1.000,
+Persistent::TaggedClass<ShellMusic>,retail 1.000,
+Persistent::TaggedClass<SimGui::GuiEncyList>,retail 1.000,
+Persistent::TaggedClass<SimGui::GuiScanXList>,retail 1.000,
+Persistent::TaggedClass<SimGui::TheTeamDelegate>,retail 1.000,
+Persistent::TaggedClass<SimGui::TutorialDelegate>,retail 1.000,
+Resource<GFXBitmap>[17],retail 1.000,
+Resource<TS::Shape>[11],retail 1.000,
+ShellMusic,retail 1.000,yes
+SimGui::GuiEncyList,retail 1.000,yes
+SimGui::GuiScanXList,retail 1.000,yes
+SimGui::TheTeamDelegate,retail 1.000,yes
+SimGui::TutorialDelegate,retail 1.000,yes
+T,retail 1.000,
+"U
+",retail 1.000,
+"V
+",retail 1.000,
+Vector<Box2F>,retail 1.000,
+Vector<Box2F> *,retail 1.000,
+Vector<FormationDefinition>,retail 1.000,
+Vector<FormationDefinition> *,retail 1.000,
+Vector<SimDebrisTable::ShortListEntry>,retail 1.000,
+Vector<SimDebrisTable::ShortListEntry> *,retail 1.000,
+Vector<SimExplosionTable::ShortListEntry>,retail 1.000,
+Vector<SimExplosionTable::ShortListEntry> *,retail 1.000,
+Vector<SimGui::GuiTickerControl::TickerEntry *>,retail 1.000,
+Vector<SimMovement::MovementState>,retail 1.000,
+Vector<SimMovement::MovementState> *,retail 1.000,
+Vector<float>,retail 1.000,
+VectorPtr<Damage::Configuration *>,retail 1.000,
+typeinfo *,retail 1.000,
+ArmorDefinition,after retail (1.003/1.004),yes
+BatteryDefinition,after retail (1.003/1.004),yes
+BoosterDefinition,after retail (1.003/1.004),yes
+CapacitorDefinition,after retail (1.003/1.004),yes
+CloakDefinition,after retail (1.003/1.004),yes
+ComputerDefinition,after retail (1.003/1.004),yes
+ECMDefinition,after retail (1.003/1.004),yes
+EngineDefinition,after retail (1.003/1.004),yes
+FearMissionEditor,after retail (1.003/1.004),yes
+FearMissionEditor::RenderImage,after retail (1.003/1.004),
+FearMissionEditor::SelectionSet,after retail (1.003/1.004),
+FearMissionPlugin,after retail (1.003/1.004),yes
+K],after retail (1.003/1.004),
+MEButton,after retail (1.003/1.004),
+MECheck,after retail (1.003/1.004),
+MEInspectTagList,after retail (1.003/1.004),
+MEObjectList,after retail (1.003/1.004),
+MEPopup,after retail (1.003/1.004),
+MEPopupBkgnd,after retail (1.003/1.004),
+MEPopupButton,after retail (1.003/1.004),
+MERadio,after retail (1.003/1.004),
+METextEdit,after retail (1.003/1.004),
+METextList,after retail (1.003/1.004),
+MountableDefinition,after retail (1.003/1.004),yes
+P,after retail (1.003/1.004),
+Persistent::TaggedClass<MEButton>,after retail (1.003/1.004),
+Persistent::TaggedClass<MECheck>,after retail (1.003/1.004),
+Persistent::TaggedClass<MEInspectTagList>,after retail (1.003/1.004),
+Persistent::TaggedClass<MEObjectList>,after retail (1.003/1.004),
+Persistent::TaggedClass<MEPopup>,after retail (1.003/1.004),
+Persistent::TaggedClass<MEPopupButton>,after retail (1.003/1.004),
+Persistent::TaggedClass<MERadio>,after retail (1.003/1.004),
+Persistent::TaggedClass<METextEdit>,after retail (1.003/1.004),
+Persistent::TaggedClass<METextList>,after retail (1.003/1.004),
+Persistent::TaggedClass<SimCameraEdit>,after retail (1.003/1.004),
+Pq,after retail (1.003/1.004),
+ReactorDefinition,after retail (1.003/1.004),yes
+RepairModDefinition,after retail (1.003/1.004),yes
+SensorDefinition,after retail (1.003/1.004),yes
+ShieldAmplifierDefinition,after retail (1.003/1.004),yes
+ShieldDefinition,after retail (1.003/1.004),yes
+ShieldModulatorDefinition,after retail (1.003/1.004),yes
+SimCameraEdit,after retail (1.003/1.004),yes
+ThermalDiffuserDefinition,after retail (1.003/1.004),yes
+Vector<FearMissionEditor::CursorInfo *>,after retail (1.003/1.004),
+Vector<FearMissionEditor::InfoEntry>,after retail (1.003/1.004),
+Vector<FearMissionEditor::TypeInfo *>,after retail (1.003/1.004),
+Vector<LSMapper::ScriptCommand>,after retail (1.003/1.004),
+Vector<LSMapper::TerrainTexture>,after retail (1.003/1.004),
+Vector<LSMapper::TerrainType>,after retail (1.003/1.004),
+Vector<MEInspectTagList::Entry>,after retail (1.003/1.004),
+Vector<MEObjectList::DOEntry>,after retail (1.003/1.004),
+Vector<MEObjectList::GroupEntry>,after retail (1.003/1.004),
+Vector<MEPopup::Entry>,after retail (1.003/1.004),
+Vector<OpenGL::Surface::InterestEntry>,after retail (1.003/1.004),
+Vector<OpenGL::Surface::InterestEntry> *,after retail (1.003/1.004),
+"X
+",after retail (1.003/1.004),
+e,after retail (1.003/1.004),
+eColumnInfoEvent>,after retail (1.003/1.004),
+g,after retail (1.003/1.004),
+"h
+",after retail (1.003/1.004),
+istent::TaggedClass<SimGui::TSControl>,after retail (1.003/1.004),
+"j
+",after retail (1.003/1.004),
+p0,after retail (1.003/1.004),
+pD,after retail (1.003/1.004),
+r,after retail (1.003/1.004),
+s,after retail (1.003/1.004),

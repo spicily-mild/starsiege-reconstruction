@@ -1,0 +1,3 @@
+#!/bin/sh
+# Borland's object/exe dumper; useful for reading OMF .obj files.
+exec "$(dirname "$0")/bcwine" TDUMP.EXE "$@"

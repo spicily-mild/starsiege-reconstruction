@@ -1,0 +1,3 @@
+#!/bin/sh
+# Borland C++ compiler under Wine. Paths may be Unix paths relative to the current directory.
+exec "$(dirname "$0")/bcwine" BCC32.EXE "$@"

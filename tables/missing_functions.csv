@@ -1,0 +1,38 @@
+addr,evidence
+0x4744f8,call target in a gap of the list
+0x47c90c,vtable slot 0 of Vehicle::Order
+0x4a1c18,call target in a gap of the list
+0x4efa88,vtable slot 14 of SimGui::GuiShapeView
+0x4f23b8,vtable slot 14 of SimGui::GuiVehicleView
+0x4f2400,vtable slot 18 of SimGui::GuiVehicleView
+0x4f4fd8,call target in a gap of the list
+0x525ed8,vtable slot 14 of SimGui::HudMtrDamage
+0x579854,vtable slot 36 of GWWindow
+0x57a9d0,vtable slot 50 of SimGui::Canvas
+0x57ab44,vtable slot 137 of SimCanvas
+0x57ac0c,vtable slot 34 of SimGui::Canvas
+0x57acfc,vtable slot 42 of SimGui::Canvas
+0x57ad34,vtable slot 38 of SimGui::Canvas
+0x57add4,call target in a gap of the list
+0x59da7c,vtable slot 0 of ResourceTypeSimActionMap
+0x5a0fbc,vtable slot 4 of EarthSiegeGame
+0x5c6808,call target in a gap of the list
+0x5c908c,vtable slot 61 of SimGui::Canvas
+0x5d9104,call target in a gap of the list
+0x5e89e8,vtable slot 0 of CMDDataManager
+0x5e9934,vtable slot 3 of FloatNode
+0x5eb20c,vtable slot 2 of GridBlock
+0x5ef08c,vtable slot 0 of ResourceTypeGridBlock
+0x5f4614,vtable slot 0 of ResourceTypeGridFile
+0x618bc8,vtable slot 0 of ResourceTypeITRShape
+0x618d10,vtable slot 0 of ResourceTypeITRGeometry
+0x62a984,call target in a gap of the list
+0x62b588,vtable slot 0 of TS::ResourceTypeTSMaterialList
+0x639bd0,vtable slot 0 of TS::ResourceTypeTSShape
+0x63d4b0,call target in a gap of the list
+0x64d81c,call target in a gap of the list
+0x65bdb4,call target in a gap of the list
+0x6653f8,call target in a gap of the list
+0x667884,call target in a gap of the list
+0x690910,call target in a gap of the list
+0x6c4b28,vtable slot 0 of ResourceTypeBayesNet

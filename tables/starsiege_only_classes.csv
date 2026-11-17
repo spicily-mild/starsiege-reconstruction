@@ -1,0 +1,308 @@
+class,size,base_chain,tpid,vtables,named_overrides,unnamed_virtuals,ctor_dtor_candidates,own_func_range,sample_strings
+ForceScopeHandler,92,SimObject > Persistent::VersionedBase > Persistent::Base,0x403550,0x6d7e5c(23),2,1,0x402238,0x402238-0x40db54,
+NetStats,76,SimObject > Persistent::VersionedBase > Persistent::Base,0x4036b8,0x6d7f2c(23),1,0,0x401b2c;0x402624,0x401b2c-0x402624,STARSIEGE_LOCK | Scripts;. | TimeScale | .;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training | squad | Scripts.vol
+EarthSiegeGame,492,SimGame > CMDConsole > CMDCallback,0x40370c,0x6d7f94(8),2,0,0x401b2c,0x401968-0x403764,STARSIEGE_LOCK | Scripts;. | TimeScale | .;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training | squad | Scripts.vol
+ESMain,20,GWMain,0x4037a4,0x6d8024(7),0,6,0x401a7c;0x401aa4,0x401a7c-0x40217c,$CmdLineServer | .dtb
+ChatPlugin,12,SimConsolePlugin > CMDCallback,0x4037f4,0x6d804c(6),0,3,0x4014d4,0x4014d4-0x553834,say3D | setChannel | killChannel | flushChannel | false | Target
+DatabasePlugin,12,SimConsolePlugin > CMDCallback,0x403968,0x6d80b8(6),0,5,0x4014d4,0x4014d4-0x411380,DatabasePlugin | dataStore | dataRetrieve | dataRelease | dataStore: objectId key value | dataStore: objectId key
+HercPlugin,164,SimConsolePlugin > CMDCallback,0x403b6c,0x6d8148(6),0,4,0x4014d4,0x4014d4-0x4a8e04,goto | drop | redrop | nightVision | order | orderSquadMate
+FearMissionPlugin,12,SimConsolePlugin > CMDCallback,0x403bfc,0x6d816c(6),0,3,0x4014d4,0x4014d4-0x56bd08,FearMissionPlugin | ME::Create | ME::RegisterType | ME::SetGrabMask | ME::SetPlaceMask | ME::SetDefaultPlaceMask
+Vehicle,2864,SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x407b04,0x6e9c78(77),8,31,0x46a0b0;0x46a9a4,0x4333e8-0x48511c,squad | MissionCleanup | PlayerPSC | orbitCamera | GhostGroup | player
+SimCameraOrbitEvent,48,SimEvent > Persistent::Base,0x407d98,0x6d8604(10),2,2,0x407724,0x40771c-0x407ec8,orbitCamera
+SimCameraOrbitKilledByEvent,160,SimEvent > Persistent::Base,0x407df4,0x6d85d0(10),2,2,0x407940,0x4078cc-0x407e58,
+ESDamage,192,Damage,0x407f6c,0x6dd1ec(9),0,6,0x445314;0x46a0b0,0x445314-0x46a0b0,
+VehicleCollisionImage,120,SimCollisionImage,0x408010,0x6e9c64(2),0,2,0x470410;0x47044c,0x470410-0x4704a8,
+Vehicle::mountData,44,,0x4081c0,,0,0,,,
+Reactor,60,,0x4082d0,,0,0,,,
+Sensor,68,,0x40831c,,0,0,,,
+typeinfo,8,,0x4084f0,0x6d85a8(1),0,1,0x6cb66c;0x6cb6ac,0x6cb66c-0x6cb6ac,
+SimCameraOrbit,1060,SimCollideable > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x408608,0x6d8690(45),4,2,0x404a04;0x404e40,0x404a04-0x405964,Camera | SimCameraOrbit::maxDist
+Damage,180,,0x408ae4,0x6e9460(6),0,6,0x465c10;0x465c80,0x465128-0x467e1c,
+SimCameraEasyEvent,76,SimEvent > Persistent::Base,0x40bfe8,0x6d8910(10),2,2,0x40bc0c,0x40bc04-0x40c044,easyCamera
+SimCameraEasy,984,SimObject > Persistent::VersionedBase > Persistent::Base,0x40c3b4,0x6d8944(23),3,2,0x408e64;0x409564,0x408e64-0x40a684,"Camera | focusCamera(""player"");"
+SimCameraEdit,664,SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x40d990,0x6d8aac(55),5,2,0x40cb60;0x40cc9c,0x40cb58-0x40d910,Camera | $ME::CameraMoveSpeed | $ME::CameraRotateSpeed | $ME::CameraTurboSpeed | $ME::Mod1 | $ME::Mod2
+MountableDefinition,188,,0x40eecc,0x6d8e68(2),0,2,0x40ee0c;0x40f1f4;0x40f828;0x40fd48;0x41034c;0x4109d8,0x40ee0c-0x552ec4,"newFormation: formation name ""%s"" is too long, %d chars max | newFormation: formation ""%s"" has too many slots, %d max | inventoryComponentSet: no save game loaded | inventoryComponentSet(planet, component, amount) | inventoryComponentSet(%s, %s, %s): not stash or a valid planet | inventoryComponentA"
+ArmorDefinition,360,MountableDefinition,0x40ef10,0x6d8e7c(2),0,2,0x40ee0c,0x40ee0c-0x40efc0,
+BoosterDefinition,204,MountableDefinition,0x40f484,0x6d8e90(2),0,2,0x40f1f4,0x40f1f4-0x40f558,
+ComputerDefinition,212,MountableDefinition,0x40f8e8,0x6d8ea4(2),0,2,0x40f828,0x40f828-0x40f9f8,
+CapacitorDefinition,200,MountableDefinition,0x40fe18,0x6d8eb8(2),0,2,0x40fd48,0x40fd48-0x40fecc,
+ECMDefinition,204,MountableDefinition,0x4104dc,0x6d8f00(2),0,2,0x41034c,0x41034c-0x4105ac,
+ThermalDiffuserDefinition,204,MountableDefinition,0x410aa8,0x6d8f14(2),0,2,0x4109d8,0x4109d8-0x410b84,
+RepairModDefinition,196,MountableDefinition,0x410ec8,0x6d8f28(2),0,2,0x410e08,0x410e08-0x410f5c,
+CloakDefinition,208,MountableDefinition,0x411928,0x6d903c(2),0,2,0x411868,0x411868-0x411a14,
+EngineDefinition,200,MountableDefinition,0x411d5c,0x6d9050(2),0,2,0x411c9c,0x411c9c-0x411e10,
+VehicleDefinition,392,,0x41b324,0x6da744(1),0,1,0x412a80;0x41b21c,0x412a80-0x41b21c,"newFormation: formation name ""%s"" is too long, %d chars max | newFormation: formation ""%s"" has too many slots, %d max | inventoryComponentSet: no save game loaded | inventoryComponentSet(planet, component, amount) | inventoryComponentSet(%s, %s, %s): not stash or a valid planet | inventoryComponentA"
+HercDefinition,424,VehicleDefinition,0x41b394,0x6da754(1),0,1,0x412a80,0x412a80-0x41b6b8,"newFormation: formation name ""%s"" is too long, %d chars max | newFormation: formation ""%s"" has too many slots, %d max | inventoryComponentSet: no save game loaded | inventoryComponentSet(planet, component, amount) | inventoryComponentSet(%s, %s, %s): not stash or a valid planet | inventoryComponentA"
+TankDefinition,424,VehicleDefinition,0x41b3ec,0x6da734(1),0,1,0x412a80,0x412a80-0x41b690,"newFormation: formation name ""%s"" is too long, %d chars max | newFormation: formation ""%s"" has too many slots, %d max | inventoryComponentSet: no save game loaded | inventoryComponentSet(planet, component, amount) | inventoryComponentSet(%s, %s, %s): not stash or a valid planet | inventoryComponentA"
+FlyerDefinition,580,VehicleDefinition,0x41b444,0x6da724(1),0,1,0x412a80,0x412a80-0x41b668,"newFormation: formation name ""%s"" is too long, %d chars max | newFormation: formation ""%s"" has too many slots, %d max | inventoryComponentSet: no save game loaded | inventoryComponentSet(planet, component, amount) | inventoryComponentSet(%s, %s, %s): not stash or a valid planet | inventoryComponentA"
+DatPlugin,84,SimConsolePlugin > CMDCallback,0x41b848,0x6da764(6),0,5,0x411f78;0x41af74,0x411f78-0x41b8a0,defaultWeapons | defaultMountables | newHerc | hercBase | hercPos | hercRot
+SimCameraFly,1168,SimCollideable > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x41d7a4,0x6eab60(45),4,0,0x4928b0;0x493068,0x4928b0-0x49328c,Camera
+SimCameraSpline,176,SimObject > Persistent::VersionedBase > Persistent::Base,0x41d80c,0x6eb0bc(23),3,2,0x496130,0x41d874-0x496584,
+RecordingTimeoutEvent,36,SimEvent > Persistent::Base,0x41d970,0x6dabb4(10),0,1,0x41cbd4,0x41cbd4-0x41d9d0,"ERROR: recording file error, not recording | V 001.000r | pref::RecordTimeOut"
+DummyScopeObject,108,SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x41d9ec,0x6dabe8(28),1,1,0x41c5e8,0x41c5e8-0x41da48,
+PlayerPacketStreamClient,152,Net::PacketStreamClient > SimObject > Persistent::VersionedBase > Persistent::Base,0x41daf8,0x6dac98(30),3,9,0x41c088;0x41db5c,0x41c088-0x41db5c,focusCamera(easyCamera); | GoToShellRes(); | cdAudioFadeStop(); | simCanvas | $Gui::playingPreDebriefCin | $playOldRecording
+ESCSDelegate,488,Net::CSDelegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x42583c,0x6e7c5c(44),20,2,0x4631f8;0x463604,0x45f0a0-0x463604,Dlg::Error | You have been banned from this server for %d minutes. | es3a | V 001.000r | $server::Password | Invalid Password
+SimGui::WaitRoomDelegate,140,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x4258fc,0x709d18(33),1,7,0x5407ec,0x4268c8-0x54323c,"Dlg::Confirm | Dlg::Error | $client::Vehicle | $Gui::LoadedSavedVehicle | GuiLoadContentCtrl(simCanvas,""WaitRoom.gui""); | Gui::OnSimExit"
+SimGui::PlayDelegate,96,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x425960,0x709810(34),2,9,0x53ff6c,0x426884-0x54053c,simCanvas | $Gui::RebuildMap | focusServer(); | onCinematicStart(); | focusClient(); | clientCursorOn();
+CDAudio,136,Redbook > SimObject > Persistent::VersionedBase > Persistent::Base,0x4259c8,0x70dc38(29),2,2,0x5600e0,0x4267ac-0x5603b4,
+GameStatusEvent,32,SimEvent > Persistent::Base,0x425e14,0x6dc580(10),0,2,0x41f238;0x427c14,0x41f238-0x427c14,onMissionStart
+PlayerResumeEvent,32,SimEvent > Persistent::Base,0x425e6c,0x6dc4b0(10),0,2,0x42240c;0x427b24,0x42240c-0x427b24,
+ServerPriorityMessageEvent,288,SimEvent > Persistent::Base,0x425ec8,0x6dc61c(10),2,2,0x41e2ac;0x41e404;0x427a30,0x41e2ac-0x427a30,
+MissionEndNotifyEvent,36,SimEvent > Persistent::Base,0x425f2c,0x6dc448(10),2,2,0x423898;0x42672c;0x42793c,0x423890-0x42793c,
+VehicleCreateRequestEvent,40,SimEvent > Persistent::Base,0x425f8c,0x6dc54c(10),2,2,0x41f238;0x427850;0x45c3f4;0x4a8e04,0x41f238-0x4a8e04,"onMissionStart | guiPushDialog(simCanvas, ""Pause.dlg""); | playerFocusCamera(""player""); | easyCamera | playerFocusCamera(""easyCamera""); | playerFocusCamera(""flyCamera"");"
+PlayerSuicideEvent,36,SimEvent > Persistent::Base,0x425ff0,0x6dc47c(10),2,2,0x422b8c;0x427758,0x422b8c-0x427758,
+PlayerSelectVehicleEvent,44,SimEvent > Persistent::Base,0x42604c,0x6dc414(10),2,2,0x423b00;0x4266c8;0x427658,0x423af8-0x427658,
+MissionInfoEvent,96,SimEvent > Persistent::Base,0x4260b0,0x6dc3e0(10),2,2,0x423d10;0x427560,0x423d08-0x427560,
+PlayerInfoEvent,168,SimEvent > Persistent::Base,0x42610c,0x6dc3ac(10),2,2,0x423e40;0x427460,0x423e38-0x427460,
+PlayerReadyEvent,44,SimEvent > Persistent::Base,0x426218,0x6dc310(10),2,2,0x4243c8;0x427208,0x4243c0-0x427208,
+ScoreColumnInfoEvent,452,SimEvent > Persistent::Base,0x426274,0x6dc2dc(10),2,2,0x424528;0x427104,0x424520-0x427104,
+ScoreRowInfoEvent,844,SimEvent > Persistent::Base,0x4262d4,0x6dc2a8(10),2,2,0x424854;0x427000,0x42484c-0x427000,
+ScoreInfoRequestEvent,40,SimEvent > Persistent::Base,0x426330,0x6dc5e8(10),2,2,0x41ebd0;0x426ef0,0x41ebd0-0x426ef0,
+HostilitiesChangedEvent,32,SimEvent > Persistent::Base,0x426390,0x6dc274(10),2,2,0x424b9c;0x426dfc,0x424b9c-0x426dfc,
+HudMapViewOffsetEvent,40,SimEvent > Persistent::Base,0x4263f0,0x6dc650(10),2,2,0x41e158;0x426cf4,0x41e158-0x426cf4,flushTextureCache();
+GameInfoEvent,1056,SimEvent > Persistent::Base,0x426450,0x6dc4e4(10),2,2,0x41f4f8;0x42366c;0x426bfc,0x41f4f8-0x426bfc,"%s %d %d ""%s"" ""%s"" | PlayerPSC | motd.cs | exec | motd | player::onAdd"
+CDAudioCommandEvent,296,SimEvent > Persistent::Base,0x4264a8,0x6dc518(10),2,2,0x41f4f8;0x42077c;0x426b08,0x41f4f8-0x426b08,"%s %d %d ""%s"" ""%s"" | PlayerPSC | motd.cs | exec | motd | player::onAdd"
+PreLoadEvent,168,SimEvent > Persistent::Base,0x426504,0x6dc5b4(10),2,2,0x41ec8c;0x42077c;0x426a04,0x41ec8c-0x426a04,$pref::preLoad | $temp | $Gui::playingPreDebriefCin | playDemo($temp); | forceToDebrief(*IDSTR_PLAYER_KILLED); | automatic shutdown in 30 seconds
+PlayerManager,1260,SimObject > Persistent::VersionedBase > Persistent::Base,0x427c90,0x6dc684(23),3,3,0x41de3c;0x41df0c,0x41de3c-0x427d18,"$temp | $Gui::playingPreDebriefCin | playDemo($temp); | forceToDebrief(*IDSTR_PLAYER_KILLED); | automatic shutdown in 30 seconds | kick(%d, ""%s"");"
+ScoreRowInfo,12,,0x428390,,0,0,,,
+LocalNavigationTimedOutEvent,36,SimEvent > Persistent::Base,0x43013c,0x6dc7a4(10),0,1,0x42c68c,0x42c68c-0x4301a4,
+LocalNavigationArrivedEvent,36,SimEvent > Persistent::Base,0x4301c0,0x6dc7d8(10),0,1,0x42d7d0;0x42dc98;0x42df38;0x42ecb8;0x42f39c,0x42d7d0-0x430224,
+SimGui::HudManager,648,SimGui::TSControl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x433224,0x700db8(61),10,2,0x50d9a4,0x433288-0x50e6fc,$Gui::NoAutoCreate | $muteComputer | $mutComputer | simCanvas
+WeaponArrayMountEvent,40,SimEvent > Persistent::Base,0x433314,0x6dc830(10),2,4,0x431d48;0x43a3b0;0x446404;0x49e190;0x49ec48,0x431d48-0x49ec48,
+Tank,3312,Vehicle > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x433390,0x6dc864(77),9,28,0x4315c0;0x43160c;0x4316a8,0x43075c-0x439608,orbitCamera | Herc.sae | head0 | head | Tank: one argment required (base tag)
+Flyer,3920,Vehicle > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x43b988,0x6dcbbc(77),9,23,0x439b40;0x439c20;0x439d50,0x439b40-0x445038,orbitCamera | Herc.sae | Left_PodA0 | Right_PodA0 | Left_PodB0 | Right_PodB0
+Turret,4160,StaticShape > SimTSShape > SimMovingShape > SimShape > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x449b48,0x6dd21c(67),12,6,0x445314;0x4455cc,0x44530c-0x44972c,turret::onAdd | turret::onAttacked | turret::onEnabled | turret::onDisabled | turret::onDestroyed | Turret: one argment required (base tag)
+StaticShape,1896,SimTSShape > SimMovingShape > SimShape > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x449bd0,0x6ddcbc(67),17,10,0x4526cc;0x452a94,0x4526c4-0x4598b4,hulk | debris | structure::onAdd | structure::onAttacked | structure::onEnabled | structure::onDisabled
+Damage::Component,80,,0x449c3c,,0,0,,,
+IssueOrderEvent,52,SimEvent > Persistent::Base,0x449d40,0x6dd184(10),0,1,0x4492d4;0x449734;0x46d6d4;0x46dae4;0x47bc54;0x4b12a0,0x4492d4-0x4b12a0,parseOrder: unable to locate primary object %s | parseOrder: invalid target object: %s | true | parseOrder: unknown order: %s | ArtilleryMissed | ArtilleryHit
+DamageChangedEvent,36,SimEvent > Persistent::Base,0x449db4,0x6dd1b8(10),0,1,0x447cd0;0x472464,0x447cd0-0x472464,
+StaticShape::SSRenderImage,560,ShadowRenderImage > BaseShadowRenderImage > SimRenderImage > TS::RenderItem,0x449f50,0x6ddc5c(6),3,1,0x4569c4,0x44a048-0x459eec,
+Projectile,1160,SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x4518d8,0x6dd560(62),4,13,0x44af7c;0x44b184;0x44b3c4,0x44af7c-0x451630,MissionCleanup
+SmokePuff,692,SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x452104,0x6dd67c(55),4,1,0x451a90;0x451b6c,0x451a90-0x4520dc,
+ShapeGroupRep,188,SimShapeGroupRep > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x452380,0x6dd834(46),7,1,0x452180,0x452180-0x4523d8,
+StaticInterior,1192,SimInteriorShape > SimMovingShape > SimShape > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x45a9b0,0x6ddf18(61),13,1,0x45a020;0x45a084,0x45a018-0x45a8f4,
+nderImage,1376014477,,0x45ab1c,,0,0,,,
+OneShotScoper,124,SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x45b4fc,0x6de1fc(28),4,4,0x45af6c;0x45afa8;0x45afe8;0x45b028;0x45b068;0x45b5c4,0x45af6c-0x45b5c4,
+SimGui::HudMtrChatRecieve,784,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x45d804,0x7034d0(84),6,7,0x528f1c,0x45da5c-0x529b6c,
+FadeEvent,60,SimEvent > Persistent::Base,0x45d970,0x6de9c4(10),2,2,0x45dd1c;0x4b3a84,0x45d5d0-0x4b3a84,"false | squawkEnabled( squadmateId, t/f ); | squawkEnabled( t/f ); - for all squadmates | error: GetLeader( %group ); | False | True"
+CameraLockFocusEvent,36,SimEvent > Persistent::Base,0x45d9c4,0x6de9f8(10),2,2,0x45dc3c;0x4a8e04,0x45d6e4-0x4a8e04,"MissionEditor | SetPilotId( vehicleId, pilotId ); | SetHercOwner: Herc not found %s | SetHercOwner(%%slaveId, %%ownerId); // id's may be group's | SetTurretOwner: Herc not found %s | SetTurretOwner(%slaveId,%ownerId); // id's may be group's"
+SimGui::HudMtrCtrl,664,SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x45daac,0x702624(84),8,19,0x517f58,0x45df60-0x518f3c,IDBMP_*
+ActionCoordinator,144,SimObject > Persistent::VersionedBase > Persistent::Base,0x45de0c,0x6de95c(23),2,3,0x45b9dc,0x45b9dc-0x45debc,$camera::lockFocus
+SimGui::HudBaseCtrl,488,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x45dfb0,0x701b24(68),11,6,0x5108c8,0x45e114-0x51106c,
+SimGui::HudMtrCtrl::ResourceSet,40,,0x45e098,,0,0,,,
+DustManager,1276,SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x45ee4c,0x6e72d4(44),4,2,0x45e3bc;0x45e410,0x45e3bc-0x45ede4,
+SplineUpdateEvent,36,SimEvent > Persistent::Base,0x4641f8,0x6e8698(10),2,2,0x4642e4;0x49680c,0x464198-0x49680c,
+SSTimerSet::FixedSet,100,SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x464d08,0x6e8734(25),3,0,0x46446c,0x46446c-0x464d68,
+SSTimerSet::DoubleSet,100,SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x464d90,0x6e87a4(25),3,0,0x46446c,0x46446c-0x464df0,
+SSTimerSet::FullSet,100,SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x464e18,0x6e8814(25),3,0,0x46446c,0x46446c-0x464e74,
+SSTimerSet,128,SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x464e9c,0x6e8884(25),5,0,0x4643f8,0x4643f8-0x464ef0,
+ESShapeInstance,444,TS::ShapeInstance > TS::RenderItem,0x467798,0x6f07a4(2),0,2,0x4c0440,0x4678f4-0x4c05e0,coll0
+ShieldAmplifierDefinition,192,MountableDefinition,0x469c0c,0x6e9484(2),0,2,0x469b18,0x469b18-0x469c88,
+ShieldModulatorDefinition,192,MountableDefinition,0x469cbc,0x6e9498(2),0,2,0x4699c0,0x4699c0-0x469d38,
+ShieldDefinition,204,MountableDefinition,0x469d6c,0x6e94ac(2),0,2,0x4698ac,0x4698ac-0x469e40,
+ESDropPointGroup,112,SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x47bfd4,0x6ea6e4(28),3,1,0x48f4bc,0x47c6c4-0x48f4bc,
+VehicleCollisionEvent,88,SimEvent > Persistent::Base,0x47c858,0x6e9b6c(10),0,1,0x4783e8,0x4783e8-0x47c8b8,
+Vehicle::Order,12,,0x47c8d4,0x6e9ba0(2),0,2,0x47728c;0x47d798;0x47f68c;0x4afab8;0x4afb24;0x4afc2c,0x47728c-0x6d3f98,Pure virtual function called
+Vehicle::OrderAttack,28,Vehicle::Order,0x47c924,0x6e9bb4(2),0,2,0x47728c;0x47d798;0x47f68c;0x4afab8,0x47728c-0x4b0aa0,Att%i
+ESRegenEvent,36,SimEvent > Persistent::Base,0x47c970,0x6e9bc8(10),2,2,0x47714c;0x487080,0x47714c-0x487080,
+ESDestroyEvent,60,SimEvent > Persistent::Base,0x47c9e4,0x6e9bfc(10),2,2,0x476d08;0x487164,0x476d08-0x487164,
+TargeteurChangedEvent,40,SimEvent > Persistent::Base,0x47ca58,0x6e9c30(10),0,1,0x472464,0x472464-0x47cab8,
+Vehicle::OrderRetreat,40,Vehicle::Order,0x480e14,0x6ea054(2),0,2,0x47f68c;0x4afe10,0x47f68c-0x4b0f08,
+ScanEvent,36,SimEvent > Persistent::Base,0x4855e8,0x6ea168(10),0,1,0x483b98,0x483b98-0x48563c,true | false | UseActiveRadar | Cloak
+VehicleRenderImage,740,ShadowRenderImage > BaseShadowRenderImage > SimRenderImage > TS::RenderItem,0x486b2c,0x6ea1b0(5),3,1,0x485774,0x485774-0x486ba0,
+Navigation,639184,SimObject > Persistent::VersionedBase > Persistent::Base,0x48b3f0,0x6ea3bc(23),3,0,0x489530;0x48a348,0x489530-0x48a348,
+ESBeam,1352,SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x48ed88,0x6ea558(44),4,6,0x48bfe4;0x48c0ac;0x48c0e8,0x48bfe4-0x48ec24,
+ESBeamRenderImage,200,SimRenderImage > TS::RenderItem,0x48ee8c,0x6ea544(2),0,2,0x48ed58,0x48b634-0x48ed58,
+ESNavMarker,556,SimMarker > SimCollideable > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x490968,0x6ea940(53),13,2,0x48f628;0x48f688,0x48f628-0x490bd4,IDNAV_*
+ESNavMarkerEvent,40,SimEvent > Persistent::Base,0x4909bc,0x6ea90c(10),2,2,0x49082c;0x490aa8,0x490688-0x490aa8,
+Footprints::Image,24,SimRenderImage > TS::RenderItem,0x492674,0x6eaa64(2),0,2,0x490ddc,0x490ddc-0x4926d0,
+Footprints,260,SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x4926ec,0x6eaa78(44),3,0,0x490c2c;0x490d24,0x490c2c-0x491d04,
+SimCameraPathGroup,112,SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x495ba0,0x6eae78(28),3,1,0x4959a8,0x494768-0x495e64,
+SimCameraPathRep,172,SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x495bfc,0x6eaef4(44),6,5,0x495048;0x495080,0x494758-0x495954,
+SimCameraWaypoint,416,SimMarker > SimCollideable > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x495c60,0x6eafb0(53),7,2,0x494770,0x494760-0x4960b0,
+WeaponArray,268,SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x49b048,0x6eb1b8(25),7,0,0x499be0;0x499c7c,0x499be0-0x49a4ac,
+WeaponCollisionImage,104,SimCollisionTS3Image > SimCollisionImage,0x49b0a4,0x6eb228(9),0,2,0x4988b8,0x4988b8-0x49b12c,
+Weapon,608,SimObject > Persistent::VersionedBase > Persistent::Base,0x49e20c,0x6eb32c(25),3,4,0x49bb64;0x49bcd0,0x49b340-0x49bcd0,
+ESPluginInstance,496,ESShapeInstance > TS::ShapeInstance > TS::RenderItem,0x49e274,0x6eb39c(3),0,3,0x49b774,0x49b774-0x4a3540,
+Herc,3360,Vehicle > SimMovement > SimContainer > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x49fdf8,0x6eb4c4(77),9,24,0x49e77c;0x49e7d0;0x49e874,0x49e77c-0x4a85c0,orbitCamera | Herc.sae | camera | Herc: one argment required (base tag)
+MissionEditor::SelectionSet::Undo,20,,0x4ad198,,0,0,,,
+Vehicle::OrderFormation,24,Vehicle::Order,0x4b1428,0x6ece34(2),0,2,0x4afc2c;0x4afeac,0x4afc2c-0x4b04d0,
+Vehicle::OrderGuard,40,Vehicle::Order,0x4b1474,0x6ece48(2),0,2,0x4afb24,0x4afb24-0x4b06b8,
+DropPod,308,SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x4b25e8,0x6ed004(28),4,5,0x4b15b0;0x4b1750;0x4b18b0;0x4b1930,0x4b15b0-0x4b23e0,
+DropPodParamEvent,56,SimEvent > Persistent::Base,0x4b2640,0x6ed080(10),2,2,0x4b272c;0x4b3a84,0x4b2448-0x4b3a84,"false | squawkEnabled( squadmateId, t/f ); | squawkEnabled( t/f ); - for all squadmates | error: GetLeader( %group ); | False | True"
+SimGui::MapViewDelegate,108,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x4bfbac,0x70b21c(35),1,9,0x54bf4c,0x4bfec8-0x54c1a8,$Client::InMapView | simCanvas | $Gui::ResumeNoFade | clientCursorOn();
+Snowfall,232,SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x4bfc0c,0x70ba54(28),8,3,0x550124,0x4bfe38-0x551244,Snowfall: intensity wind-x wind-y rain
+Snowfall::Image,104,SimRenderImage > TS::RenderItem,0x4bfe70,0x70ba40(2),0,2,0x550124,0x4c02ac-0x55065c,
+HudTimerEvent,300,SimEvent > Persistent::Base,0x4bfef0,0x6f060c(10),2,2,0x4b3a84;0x52b49c,0x4b3a84-0x52b49c,"false | squawkEnabled( squadmateId, t/f ); | squawkEnabled( t/f ); - for all squadmates | error: GetLeader( %group ); | False | True"
+RecordingMarkerEvent,40,SimEvent > Persistent::Base,0x4c004c,0x6f06a8(10),0,1,0x4b3a84,0x4b3a84-0x4c00ac,"false | squawkEnabled( squadmateId, t/f ); | squawkEnabled( t/f ); - for all squadmates | error: GetLeader( %group ); | False | True"
+ESBasePlugin,1164,SimConsolePlugin > CMDCallback,0x4c0144,0x6f0710(6),0,5,0x4b2a44,0x4b2a44-0x4c019c,ESBasePlugin | initializeServer | resetPlayerManager | resetGhostManager | resetSimTimer | setPosition
+ESPalette,112,SimPalette > SimNetObject > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c1c20,0x6f0880(29),3,2,0x4c1d64,0x4c1acc-0x4c1d64,
+SimGui::GuiActiveTextEdit,1148,SimGui::GuiTextEdit > SimGui::TextEdit > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c210c,0x6f0900(71),4,1,0x4c1f88;0x4c1fc0,0x4c1f88-0x4ca0ec,
+SimGui::GuiTextEdit,1116,SimGui::TextEdit > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c21f0,0x6fb74c(71),6,2,0x4e6bb8,0x4c225c-0x4e6ffc,
+SimGui::GuiBitmapCtrl,468,SimGui::BitmapCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c28f8,0x6f0a74(64),5,1,0x4c2530;0x4c2560,0x4c2530-0x4ca07c,
+SimGui::IntroDelegate,96,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c31d0,0x706314(34),1,6,0x533ca8,0x4c3230-0x5456c8,simCanvas
+SimGui::GuiCanvas,832,SimGui::Canvas > SimCanvas > GWCanvas > GWWindow,0x4c3258,0x6f0d9c(153),5,1,0x4c2e08;0x4c2e30,0x4c2e08-0x4ca13c,$IsDedicatedServer | $consoleWorld::appendedSearchPath
+SimGui::GuiEnterTextEdit,1116,SimGui::GuiTextEdit > SimGui::TextEdit > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c3994,0x6f10e4(71),3,1,0x4c3928,0x4c3928-0x4ca14c,
+SimGui::GuiIRCAwayControl,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c3d98,0x6f128c(54),2,2,0x4c3b44;0x4c3b60,0x4c3b44-0x4ca0e4,CANCEL | $IRCMsg::AwayMsg | Dlg::Error
+SimGui::GuiIRCBanControl,452,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c4364,0x6f142c(54),3,2,0x4c3e04;0x4c3e20,0x4c3e04-0x4ca11c,$IRCMsg::BanUser | /WHO %s | /MODE %s +b %s | $Dlg::Error | /MODE %s -b %s
+SimGui::GuiIRCChannelFancyList,912,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c4e5c,0x6f1624(75),3,3,0x4c4448;0x4c450c,0x4c4448-0x4ca0cc,"$client::IRCChannelList | $client::IRCChannelList0 | $client::IRCChannelList1 | $client::IRCChannelListSort | $client::IRCChannelListSortInc | export(""$client::*"",""playerPrefs.cs"");"
+SimGui::GuiFancyList,864,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c4f44,0x6fdf88(75),12,9,0x4fbe00,0x4c5024-0x4fee5c,
+SimGui::GuiIRCChannelPropsControl,436,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c5c14,0x6f1828(54),2,2,0x4c5118;0x4c514c,0x4c5118-0x4ca124,status | /TOPIC %s :%s | /MODE %s | +l %s | /MODE %s -k %s | +k %s
+SimGui::GuiIRCConnectControl,428,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c6168,0x6f1ab0(54),2,2,0x4c5c88;0x4c5ca4,0x4c5c88-0x4ca0b4,$IRC::NickName | $IRC::RealName | $IRC::AutoReconnect | $IRC::ShowJoinLeave | %s:%s | $IRC::Server%d
+SimGui::GuiIRCHelpCtrl,1208,SimGui::HelpCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c662c,0x6f1be0(56),1,3,0x4c61d8;0x4c6224,0x4c61d8-0x4ca0fc,
+SimGui::GuiIRCJoinControl,688,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c6d10,0x6f1d5c(54),3,2,0x4c6970;0x4c698c,0x4c6970-0x4ca0dc,$Gui::NoAutoCreate | $IRCMsg::Channel | Dlg::Error | $IRCMsg::Key
+SimGui::GuiIRCActiveTextFormat,1020,SimGui::GuiTextFormat > SimGui::TextFormat > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c7030,0x6f1e8c(65),3,1,0x4c6d7c;0x4c6dbc,0x4c6d7c-0x4ca0f4,
+SimGui::GuiTextFormat,764,SimGui::TextFormat > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c70ec,0x6f1fe8(65),7,1,0x4c6d7c;0x4d60d8;0x4f9b90;0x52975c;0x541940;0x548064,0x4c6d7c-0x548064,%s: %s | $Gui::NoAutoCreate
+SimGui::GuiIRCServerFancyList,896,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c7d6c,0x6f220c(75),4,3,0x4c7254;0x4c7308,0x4c7254-0x4ca12c,"$client::IRCServerList | $client::IRCServerList0 | $client::IRCServerList1 | $client::IRCServerListSort | $client::IRCServerListSortInc | export(""$client::*"",""playerPrefs.cs"");"
+SimGui::GuiIRCTextEdit,1136,SimGui::GuiTextEdit > SimGui::TextEdit > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c83c8,0x6f2398(71),6,1,0x4c7ebc;0x4c7ef4,0x4c7ebc-0x4ca094,
+SimGui::GuiIRCView,468,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c8e30,0x6f2728(64),7,2,0x4c84d8;0x4c851c,0x4c84d8-0x4ca0ac,
+SimGui::GuiIRCListBox,820,SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c9b2c,0x6f2894(71),2,2,0x4c8ed4;0x4c8f24,0x4c8ed4-0x4ca09c,Status
+SimGui::GuiTextList,768,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4c9bfc,0x6fb8c0(70),12,3,0x4e79b8,0x4c9c68-0x4e7ea0,
+SimGui::GuiButton,1052,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cc84c,0x6f9d18(70),10,3,0x4db4b8,0x4c9e8c-0x4ddbb8,
+SimGui::GuiYNButton,756,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cc900,0x6fa4ec(69),10,2,0x4df864,0x4c9e94-0x4e04a0,
+SimGui::GuiHiddenButton,448,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cc964,0x6f8678(64),8,1,0x4d8228,0x4c9e9c-0x504c8c,
+SimGui::GuiComboBox,776,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cc9c4,0x6fa674(70),8,3,0x4e0f58,0x4c9ea4-0x4e1a5c,
+SimGui::GuiSlider,488,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cca30,0x6fab50(67),12,4,0x4e1ce0,0x4c9eac-0x4e2f3c,
+SimGui::GuiScrollCtrl,644,SimGui::ScrollCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cca94,0x6facb4(67),3,2,0x4e301c,0x4c9eb4-0x4e3208,
+SimGui::GuiTitleWin,764,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccaf4,0x6fafc4(68),8,2,0x4e4088,0x4c9ebc-0x4e4c38,
+SimGui::GuiPreviewWin,748,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccb58,0x6f87d0(68),4,1,0x4d7e48,0x4c9ec4-0x4e5538,
+SimGui::GuiPaletteCtrl,436,SimGui::PaletteCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccbd0,0x6f8938(54),2,1,0x4d7d7c,0x4c9ecc-0x4e5800,
+SimGui::GuiListLabel,736,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccc30,0x6fb208(69),5,2,0x4e5970,0x4c9ed4-0x4e5aec,
+SimGui::SmackerCtrl,780,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccc90,0x6fb4bc(64),11,2,0x4e5b40,0x4c9edc-0x4e69d8,IDSMK_*
+SimGui::GuiAddrList,776,SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cccf4,0x6fba30(70),4,2,0x4e80dc,0x4c9ef4-0x4e8568,
+SimGui::GuiPlayerList,868,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccd58,0x6fbc68(75),3,3,0x4e8a1c,0x4c9efc-0x4e8d40,$client::GFLPlayerList | $client::GFLPlayerList0 | $client::GFLPlayerList1 | $client::GFLPlayerList2 | $client::GFLPlayerListSort | $client::GFLPlayerListSortInc
+SimGui::GuiPlayerScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccdb8,0x6f8a68(54),2,1,0x4d7840;0x53c274,0x4c9f04-0x53c274,$Gui::NoAutoCreate
+SimGui::GuiServerList,916,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cce1c,0x6fbf58(75),2,5,0x4e940c,0x4c9f0c-0x4ea36c,$client::GFLServerList | $client::GFLServerList0 | $client::GFLServerList1 | $client::GFLServerList6 | $client::GFLServerList7 | $client::GFLServerList8
+SimGui::GuiServerScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccec4,0x6f8b98(54),2,1,0x4d76a8;0x53bbc4,0x4c9f14-0x53bbc4,$Gui::NoAutoCreate
+SimGui::GuiPhoneList,888,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccf28,0x6fc16c(75),2,4,0x4ead18,0x4c9f1c-0x4eb458,$client::GFLPhoneList | $client::GFLPhoneList0 | $client::GFLPhoneList1 | $client::GFLPhoneListSort | $client::GFLPhoneListSortInc | .sae
+SimGui::GuiPhoneScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccf98,0x6f8cc8(54),2,1,0x4d7510;0x53bbc4,0x4c9f24-0x53bbc4,$Gui::NoAutoCreate
+SimGui::GuiCellList,756,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ccffc,0x6fc2f0(71),8,4,0x4eb718,0x4c9f2c-0x4ebdec,
+SimGui::GuiBmpList,856,SimGui::GuiCellList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd058,0x6fc464(71),6,2,0x4ebf04,0x4c9f34-0x4ec414,
+SimGui::GuiCompList,808,SimGui::GuiCellList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd0bc,0x6fc718(71),8,3,0x4ec6a0,0x4c9f3c-0x4ee0f8,skins\%s
+SimGui::GuiShapeView,708,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd128,0x6fc928(65),15,2,0x4ef20c,0x4c9f44-0x4f2194,herc_pad.dts | GuiShapeView::shape | GuiShapeView::DrawBBox
+SimGui::GuiVehicleView,716,SimGui::GuiShapeView > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd1a8,0x6fca84(65),3,1,0x4f238c,0x4c9f4c-0x4f2400,
+SimGui::GuiPlayerInfoController,436,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd208,0x6fcdac(54),7,2,0x4f2760,0x4c9f54-0x4f2c30,"Your vehicle is currently active in the game. By changing teams, you will be sacrificing your current vehicle and giving the last person to hit you a credit for the kill. Do you wish to continue? | Dlg::Confirm"
+SimGui::GuiVehCustController,492,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd270,0x6fd160(54),10,2,0x4f2f58,0x4c9f5c-0x4f6bc8,$Dlg::Confirm | %s.veh | %s.fvh
+SimGui::GuiSquadController,448,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd2d8,0x6ff630(54),8,2,0x507ed4,0x4c9f64-0x5089e4,$Gui::SquadMember
+SimGui::GuiChatController,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd33c,0x6fda54(55),9,3,0x4f9f88,0x4c9f6c-0x4fa910,Gui::NoAutoCreate
+SimGui::GuiServerInfoController,436,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd3a0,0x6fe130(53),2,1,0x4feeb0,0x4c9f74-0x4feedc,Gui::NoAutoCreate
+SimGui::GuiServerInfoList,880,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd408,0x6fe390(75),4,3,0x4ff808,0x4c9f7c-0x5000a0,$client::GFLServerInfo | $client::GFLServerInfo0 | $client::GFLServerInfo1 | $client::GFLServerInfo7 | $client::GFLServerInfo2 | $client::GFLServerInfo3
+SimGui::GuiFireChainController,8740,SimGui::GuiActiveArray > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd474,0x6fe540(54),9,1,0x5009f8,0x4c9f84-0x50137c,$Gui::NoAutoCreate
+SimGui::GuiScoreList,888,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd4e4,0x6fedd0(75),1,3,0x50295c,0x4c9f8c-0x503400,.sae
+SimGui::GuiScoreBoardController,760,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd54c,0x6fec68(68),10,1,0x503744,0x4c9f94-0x503e5c,Gui::NoAutoCreate
+SimGui::GuiMisBriefController,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd5b4,0x6fe8fc(54),7,2,0x501480,0x4c9f9c-0x5027a0,$Client::DropPoint
+SimGui::GuiStatusDisp,772,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd61c,0x6fd2bc(68),8,1,0x4f6db8,0x4c9fa4-0x4f7478,
+SimGui::GuiTabCtrl,860,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd67c,0x6fd43c(69),9,3,0x4f7564,0x4c9fac-0x4f8584,IDPBA_TAB*
+SimGui::GuiTabList,736,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd6e8,0x6f8df8(69),2,3,0x4d6784,0x4c9fb4-0x4f8b08,
+SimGui::GuiLoadDisplay,756,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd744,0x6fd5a8(68),4,1,0x4f8b78,0x4c9fbc-0x4f8d58,
+SimGui::GuiBmaAnimate,764,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd7ac,0x6fd71c(68),8,1,0x4f8f68,0x4c9fc4-0x4f95b0,IDPBA*
+SimGui::GuiChatRecieve,748,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd814,0x6fd8ac(68),7,1,0x4f97a8,0x4c9fcc-0x4f99a8,
+SimGui::GuiActiveArray,8644,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd874,0x6fdb88(54),10,2,0x4fa928,0x4c9fd4-0x4fb46c,
+SimGui::GuiActiveList,468,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd8d4,0x6fdcb8(54),6,2,0x4fb52c,0x4c9fdc-0x4fbd88,
+SimGui::GuiFancyScrollList,476,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd944,0x6fde58(54),10,2,0x4fe4dc,0x4c9fec-0x4fed6c,$Gui::NoAutoCreate
+SimGui::GuiTextWrap,540,SimGui::TextWrap > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cd9a8,0x6fef54(64),9,1,0x503fe0,0x4c9ff4-0x5045c4,
+SimGui::GuiPriorityDlgCtrl,428,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cda0c,0x6f8f64(54),1,2,0x4d600c,0x4ca004-0x504ad4,
+SimGui::GuiEncyEntry,532,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cda70,0x6ff0ac(65),10,2,0x504db8,0x4ca00c-0x5057bc,
+SimGui::GuiTickerControl,544,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdaf0,0x6fae6c(64),8,1,0x4e33a4;0x4e3414,0x4ca014-0x4e3e84,
+SimGui::GuiScanxEntry,536,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdb74,0x6ff208(65),10,2,0x505950,0x4ca01c-0x5063f4,
+SimGui::GuiHeadAnimate,824,SimGui::SmackerCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdbfc,0x6ff3b0(66),11,3,0x506588,0x4ca024-0x5072d8,Ghostpilot_cybrid.bmp | Ghostpilot_human.bmp | IDSMK_* | IDBMP_*
+SimGui::GuiVehIcon,740,SimGui::GuiVehicleView > SimGui::GuiShapeView > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdc74,0x6f9094(67),10,3,0x4d5c00,0x4ca02c-0x507ce0,Ghostherc_cybrid.bmp | Ghostherc_human.bmp | IDBMP_*
+SimGui::GuiProfilePack,512,SimGui::ArrayCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdce0,0x6f9b54(71),11,1,0x4da8f4;0x4da944,0x4ca034-0x4db2a4,
+SimGui::GuiPilotSummaryCtrl,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdd50,0x6f9ea0(53),1,1,0x4de178;0x4de19c,0x4ca03c-0x4de19c,
+SimGui::GuiVehicleSummaryCtrl,444,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cddb4,0x6fa134(53),2,1,0x4dedfc;0x4dee18,0x4ca044-0x4dee4c,
+SimGui::GuiPlayerSummaryCtrl,428,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cde1c,0x6f9fe4(53),2,1,0x4deb88;0x4deba4,0x4ca04c-0x4debd8,
+SimGui::GuiSquadSummaryCtrl,436,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cde84,0x6fa274(53),2,1,0x4df2bc;0x4df2d8,0x4ca054-0x4df30c,
+SimGui::GuiSPHelpCtrl,460,SimGui::HelpCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdee8,0x6fb614(56),1,2,0x4e6a28;0x4e6a5c,0x4ca05c-0x4e6a90,
+SimGui::GuiActionList,888,SimGui::GuiFancyList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdf48,0x70007c(75),4,3,0x508e40,0x4ca064-0x509d48,$client::GFLAction | $client::GFLAction0 | $client::GFLAction1 | $client::GFLAction2 | $client::GFLAction3 | $client::GFLActionSort
+SimGui::GuiActionScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cdfb0,0x6f91f8(54),2,1,0x4d55f4,0x4ca06c-0x50ac8c,
+SimGui::GuiSquadMissionHistoryCtrl,428,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce014,0x6fa3b4(53),2,1,0x4df608;0x4df624,0x4ca074-0x4df658,
+SimGui::RecordingController,440,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce080,0x70bb00(54),2,2,0x5514f4;0x551520,0x4ca08c-0x5515fc,"$Pref::RecordTimeOut | .rec | record(""%s"");"
+SimGui::GuiShutDownNotifyController,428,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce0e4,0x6f9328(54),3,2,0x4d50a0,0x4ca0a4-0x50afe8,"messageBox(0, ""%s"", true); | Dlg::Error"
+SimGui::GuiAdminController,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce150,0x700280(54),3,2,0x50b270,0x4ca0bc-0x50b388,$Gui::PlayerIdToKickBan | $Gui::PlayerNameToKickBan | $Gui::Kick
+SimGui::GuiAdminPlayerList,768,SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce1b4,0x7003b0(70),2,1,0x50b018,0x4ca0c4-0x50b03c,
+SimGui::GuiIRCChannelScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce218,0x6f78d8(54),2,1,0x4d0294;0x4d4c04,0x4c4d10-0x4d4c04,$Gui::NoAutoCreate
+SimGui::GuiPopUpMenu,484,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce280,0x6f99e4(58),3,6,0x4d9c70;0x4d9cfc,0x4ca104-0x4da28c,
+SimGui::GuiIRCChannelListBox,820,SimGui::GuiIRCListBox > SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce318,0x6f9458(72),1,2,0x4d46b0,0x4c98c8-0x4d46b0,status
+SimGui::GuiIRCPeopleListBox,820,SimGui::GuiIRCListBox > SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce380,0x6f95d0(72),1,2,0x4d45dc,0x4c94e0-0x4d45dc,
+SimGui::GuiIRCServerScrollList,476,SimGui::GuiFancyScrollList > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce3e4,0x6f7a08(54),2,1,0x4d01a8;0x4d42bc,0x4c7c20-0x4d42bc,$Gui::NoAutoCreate
+SimGui::GuiPauseCtrl,432,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce44c,0x6f9748(53),4,1,0x4d4130,0x4ca144-0x50b648,$Gui::DoNotLosePause
+SimGui::Gui2ndCDButton,1052,SimGui::GuiButton > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce4ac,0x6f9874(70),2,1,0x4d3fa4,0x4ca154-0x4ddf5c,$consoleWorld::appendedSearchPath
+SimGui::GuiScanXList,528,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce50c,0x7005b0(64),9,1,0x50b7bc,0x4ca15c-0x50c4a4,
+SimGui::GuiEncyList,460,SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce584,0x700708(64),9,1,0x50c6b0,0x4ca164-0x50d118,
+SimGui::HudButton,740,SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce5f0,0x701070(69),6,2,0x50ecd8,0x4ca16c-0x50f314,
+SimGui::HudForceExitButton,744,SimGui::HudButton > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce64c,0x700f04(69),6,1,0x50f34c,0x4ca174-0x50f424,
+SimGui::HudTitleWin,640,SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce6b0,0x7011dc(69),7,4,0x50f524,0x4ca17c-0x50fa54,
+SimGui::HudBitmapCtrl,508,SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce70c,0x701368(68),7,2,0x50faac,0x4ca184-0x50ff70,IDBMP_*
+SimGui::HudCloseBox,636,SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce774,0x7014d0(69),4,2,0x510030,0x4ca18c-0x510164,
+SimGui::HudMeterCheckBox,644,SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce7d0,0x701684(69),4,2,0x5101bc,0x4ca19c-0x510528,$Localize::HudPrefOffset_LR | $Localize::HudPrefOffset_HR
+SimGui::HudPalModCtrl,636,SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce834,0x7019b8(69),5,2,0x510580,0x4ca1a4-0x510870,
+SimGui::HudSimpleText,632,SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce894,0x701c8c(69),7,4,0x511118,0x4ca1b4-0x51188c,
+SimGui::HudMapView,592,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce8fc,0x70221c(58),11,8,0x511acc,0x4ca1bc-0x517234,mapIconNav.pba | mapIconHerc.pba | mapIconTank.pba | mapIconFlyer.pba | mapIconTurret.pba | mapIconDrone.pba
+SimGui::HudComboBox,776,SimGui::GuiComboBox > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ce9e0,0x70235c(70),1,2,0x517cb8,0x4ca1c4-0x517d2c,
+SimGui::HudMtrRadar,772,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cea3c,0x702808(84),5,6,0x519080,0x4ca1d4-0x51cdcc,%s %0.0fm | %0.0fKph
+SimGui::HudMtrShields,1032,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ceaa0,0x7029e4(84),5,4,0x51db08,0x4ca1dc-0x51f468,
+SimGui::HudMtrAimReticle,836,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ceb00,0x702bc4(84),3,3,0x51f690,0x4ca1e4-0x524128,
+SimGui::HudMtrWeapDisplay,764,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ceb6c,0x702dbc(84),4,3,0x52426c,0x4ca1ec-0x52469c,$Localize::HudWeapDispSlack_LR
+SimGui::HudMtrDamage,780,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cebd8,0x702f7c(85),7,7,0x5256a0,0x4ca1f4-0x527b34,
+SimGui::HudMtrTarget,792,SimGui::HudMtrDamage > SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cec40,0x703128(85),4,7,0x527c98,0x4ca1fc-0x527fb8,
+SimGui::HudMtrSelectPopUp,704,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ceca0,0x7036c0(84),3,6,0x529bb8,0x4ca20c-0x52a2f0,$Localize::HudPrefExtent_LR | $Localize::HudPrefExtent_HR
+SimGui::HudMtrIntDamage,728,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ced04,0x7032ec(84),5,8,0x528290,0x4ca214-0x528d2c,
+SimGui::HudMtrTimer,748,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ced6c,0x703964(84),5,5,0x52a430;0x52a550,0x4ca21c-0x52b51c,%s%d
+SimGui::HudMtrCommand,748,SimGui::HudMtrCtrl > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cedd0,0x703c8c(84),6,5,0x52b684,0x4ca224-0x52c3b4,%d %s | ESC %s | $Client::InCommandMenu
+SimGui::HudDlgChat,696,SimGui::HudTitleWin > SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cee38,0x703e5c(69),4,2,0x52ca84,0x4ca22c-0x52cd60,Tell::Type | Tell::Target
+SimGui::HudDlgScoreBoard,644,SimGui::HudTitleWin > SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cee94,0x703fe4(69),2,2,0x52cee4,0x4ca234-0x52cfec,simCanvas
+SimGui::HudDlgPrefPopUp,744,SimGui::HudTitleWin > SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4ceef8,0x704280(70),4,3,0x52d228,0x4ca23c-0x52d8b8,"$Gui::NoAutoCreate | $client::InputConfig | exec(strcat(""keymaps\\"", $client::InputConfig)); | $Gui::InputConfigFromSim | GoToShellRes(); | $Gui::DoNotLosePause"
+SimGui::HudDlgObjectives,764,SimGui::HudTitleWin > SimGui::HudSimpleText > SimGui::HudBaseCtrl > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4cef58,0x7043f0(69),4,2,0x52df30,0x4ca244-0x52e764,
+SimGui::HudSimpleText::ResourceSet,28,,0x4d984c,,0,0,,,
+SimGui::HudMtrAimReticle::DisplayItems,72,,0x4d98bc,,0,0,,,
+SimGui::HudMtrWeapDisplay::DispConsts,44,,0x4d9930,,0,0,,,
+SimGui::GuiComboTextList,772,SimGui::GuiTextList > SimGui::SimpleText > SimGui::ActiveCtrl > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4e1ad4,0x6fa7e4(70),3,1,0x4e0e18;0x53fbec,0x4e0540-0x53fbec,"KeyMaps\*.cs | $client::InputConfig | exec(""keymaps\\%s""); | simCanvas | export(""$client::*"",""playerPrefs.cs"");"
+SimGui::GuiComboPopUp,472,SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x4e1c28,0x6fa954(56),6,3,0x4e074c,0x4e074c-0x4e1c90,
+Hud::HudLayout,656,SimObject > Persistent::VersionedBase > Persistent::Base,0x50d74c,0x700c78(23),5,1,0x50d29c,0x50d294-0x50d884,
+SimGui::HudComboPopUp,472,SimGui::GuiComboPopUp > SimGui::Control > SimGroup > SimSet > SimObject > Persistent::VersionedBase > Persistent::Base,0x517da4,0x7024cc(56),1,0,0x517c74,0x517c74-0x517e04,
+SimGui::IRCDelegate,180,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x530d60,0x7049cc(34),2,8,0x52f420;0x52f474,0x52f420-0x5317fc,simCanvas | $IRCMsg::ConnectMsg | IRCOptions.dlg | %s - %s | Status | IRCAway.dlg
+SimGui::HostDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5320ac,0x707a60(33),1,5,0x535958,0x531744-0x539af8,"$IRC::OnInSim | $Pref::PromptToRecord | GuiPushDialog(simCanvas, ""MPRecord.dlg""); | $Gui::MainMenuTab | exec(""datLoad.cs""); | exec(""defaultVehicles.cs"");"
+SimGui::JoinDelegate,336,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x53210c,0x70814c(33),1,8,0x53a934,0x53174c-0x53c734,"simCanvas | purgeResources(); | loadPlayerPref(); | $Gui::DelayedJoin | export(""$client::*"",""playerPrefs.cs""); | cDel"
+SimGui::SplashDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x53217c,0x70607c(34),1,5,0x5342f0,0x531754-0x53ce30,$Gui::MainMenuTab | $Gui::DefaultPrefsInit | $Gui::DefaultPrefsSpeed | $Gui::DefaultPrefsHz | $Gui::DefaultPrefsCompat | $pref::maxWaveTime
+SimGui::DedicatedDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5322a0,0x706238(33),1,4,0x533fc0,0x531774-0x540644,"Dlg::Confirm | simCanvas | deleteServer(); | GuiLoadContentCtrl(simCanvas,""MainMenu.gui"");"
+SimGui::RecPlayerDelegate,108,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532304,0x70a234(33),1,6,0x543784,0x531784-0x543f04,multiplayer | $Gui::MainMenuTab | clientCursorOn(); | Gui::RecorderMain | simCanvas | $Gui::PlayRecImm
+SimGui::SPMainDelegate,112,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532368,0x70a7e0(33),1,9,0x544058,0x53178c-0x5454c8,"simCanvas | $Gui::PromptedForRecord | $Gui::LoadGame | $Dlg::Error | $Pref::PromptToRecord | GuiPushDialog(simCanvas, ""SPRecord.dlg"");"
+SimGui::LoadingDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5323d0,0x7063f4(33),1,5,0x533bcc,0x53179c-0x5458fc,cDel | simCanvas | Gui::LoadingFromJoin | $Gui::RecLoading
+SimGui::VehLabDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532430,0x70a9dc(33),1,5,0x545ad8,0x5317a4-0x545cc0,$Dlg::Confirm | $Gui::ConfirmExit | simCanvas | loadPlayerPref(); | $client::Vehicle
+SimGui::VehDepotDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532490,0x70ab00(33),1,6,0x545ed0,0x5317ac-0x546128,$Gui::SquadMember | Dlg::Error | simCanvas
+SimGui::OmniwebDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5324f4,0x70abf8(33),1,6,0x5462cc,0x5317b4-0x5463e8,simCanvas
+SimGui::ProfileDelegate,92,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532554,0x706890(33),1,4,0x534c18;0x534c48,0x5317bc-0x534f24,simCanvas | campaign\* | faces\%s | logos\%s | Dlg::Error
+SimGui::SaveLoadDelegate,148,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5325b4,0x70ae38(33),1,6,0x5466c0,0x5317c4-0x547124,$Gui::LoadGame | simCanvas | $Gui::SaveLoadConfirmDelete | savedGames\%s | $Gui::SaveLoadDelayedSave
+SimGui::RecruitDelegate,124,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532618,0x7069ac(33),1,4,0x5354b0;0x5354e0,0x5317cc-0x53574c,simCanvas | $Gui::SquadMember
+SimGui::DebriefDelegate,27220,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532678,0x70b01c(33),1,6,0x547254,0x5317d4-0x5481e8,clientCursorOn(); | cdAudioFadeStop(); | simCanvas | ALL_COMPLETED | missionObjStatus(); | $Gui::NoAutoCreate
+SimGui::SmkCinDelegate,96,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532700,0x7064d0(34),1,6,0x5335c0,0x5317dc-0x54be2c,simCanvas
+SimGui::InputConfigDelegate,300,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532760,0x70b590(33),3,7,0x54c8d4,0x5317ec-0x54ee70,Dlg::Error | keyMaps\%s | Dlg::Confirm | $Dlg::Confirm | $Gui::DelayedSave | $Gui::DelayedWizard
+SimGui::TrainingDelegate,108,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5327dc,0x70b770(33),1,4,0x54f178,0x5317f4-0x54f4b4,"$Gui::MainMenuTab | clientCursorOn(); | unbind(keyboard, make, space); | unbind(keyboard, make, m); | simCanvas"
+SimGui::ScrambleDelegate,112,SimGui::SPMainDelegate > SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532848,0x7065b0(33),1,1,0x5331fc,0x531804-0x5331fc,
+SimGui::TheTeamDelegate,112,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x5328ac,0x70668c(33),1,4,0x533110,0x53180c-0x54f854,simCanvas | teamPic*.bmp
+SimGui::TutorialDelegate,96,SimGui::Delegate > SimObject > Persistent::VersionedBase > Persistent::Base,0x532914,0x706768(33),1,4,0x533030,0x531814-0x54fa80,simCanvas
+SaveGame::Inventory,5424,DataBlockManager::DataBlockBase,0x532c4c,,0,0,,,
+SimGui::AddressBook,48,,0x532ec8,,0,0,,,
+DataBlockManager::DataBlockBase,12,,0x5349f4,,0,0,,,
+BatteryDefinition,192,MountableDefinition,0x552100,0x70bc30(2),0,2,0x551f40,0x551f40-0x552174,
+ReactorDefinition,204,MountableDefinition,0x5521a8,0x70bc44(2),0,2,0x551e64,0x551e64-0x55227c,
+SensorDefinition,288,MountableDefinition,0x552f94,0x70bc68(2),0,2,0x552ec4,0x552ec4-0x5532f0,
+SimSoundCockpit,84,SimObject > Persistent::VersionedBase > Persistent::Base,0x554684,0x70bef0(23),6,1,0x554474,0x554474-0x5546dc,
+DynamicDataPlugin,40,SimConsolePlugin > CMDCallback,0x556e9c,0x70cd48(9),0,6,0x5548d4;0x554918,0x5548d4-0x556200,DynamicDataPlugin | dynDataWriteObject | dynDataReadObject | dynDataWriteClassType | dynDataReadClassType | scanXLoad
+ChatEvent,648,SimEvent > Persistent::Base,0x55f34c,0x70d928(10),2,2,0x55cd6c;0x55d490;0x55e770,0x55cd4c-0x55f5e8,
+ChannelEvent,44,SimEvent > Persistent::Base,0x55f3a0,0x70d8f4(10),2,2,0x55d34c;0x55d7d4,0x55cd54-0x55f5cc,
+ChatDispatcher,92,SimObject > Persistent::VersionedBase > Persistent::Base,0x55f3f8,0x70d884(25),2,3,0x55d464,0x55cd5c-0x55f598,
+ChatScheduler,128,SimObject > Persistent::VersionedBase > Persistent::Base,0x55f458,0x70d81c(23),2,4,0x55e09c;0x55e0e8,0x55cd64-0x55eed0,
+SSIRCClient,2324,IRCClient > SimObject > Persistent::VersionedBase > Persistent::Base,0x55fbc8,0x70da48(28),3,1,0x55fa70,0x55fa68-0x55fc1c,$IRCMsg::Status
+adBase,1376014477,,0x55fd6c,,0,0,,,
+ShellMusic,84,SimObject > Persistent::VersionedBase > Persistent::Base,0x560b30,0x70dbd0(23),2,2,0x560648,0x560640-0x560b84,
+FearMissionEditor,1212,SimObject > Persistent::VersionedBase > Persistent::Base,0x56b8b4,0x70fee4(23),3,3,0x567778;0x567900,0x567778-0x568184,
+ToolPlugin::ListBox,340,ToolPlugin::BaseBox > GWDialog > GWWindow,0x5b646c,0x71b778(137),2,0,0x5b61ac,0x5b61ac-0x5b64d0,IDD_MULTIBOX | IDD_LISTBOX
+ToolPlugin::Edit2Box,336,ToolPlugin::EditBox > ToolPlugin::BaseBox > GWDialog > GWWindow,0x5b6518,0x71b9a8(137),2,0,0x5b5724,0x5b5724-0x5b6578,edit2Box: | 2Box: | Title Question QforVal1 QforVal2 VarToEdit1 VarToEdit2 | IDD_EDITBOX | IDD_EDIT2BOX
+ToolPlugin::BrowseBox,328,ToolPlugin::EditBox > ToolPlugin::BaseBox > GWDialog > GWWindow,0x5b65b0,0x71bbd8(137),2,0,0x5b5550,0x5b5550-0x5b6610,browseBox | seBox | title question conVar::Result filterName filter [filterName filter...] | IDD_EDITBOX | IDD_BROWSE | [ok]
+ToolPlugin::BaseBox,316,GWDialog > GWWindow,0x5b6648,0x71c038(137),2,0,0x5b5408;0x5b5550;0x5b5724;0x5b61ac;0x5b64d0;0x5b6578,0x5b5408-0x67c7e4,editBox: | Box: | Title Question conVar:ToEdit | IDD_EDITBOX | [ok] | dlgResult
+ToolPlugin::EditBox,320,ToolPlugin::BaseBox > GWDialog > GWWindow,0x5b66dc,0x71c268(137),2,0,0x5b5408;0x5b5550;0x5b5724,0x5b5408-0x5b6738,editBox: | Box: | Title Question conVar:ToEdit | IDD_EDITBOX | [ok] | dlgResult
+GFXObsoleteFont,4,Persistent::VersionedBase > Persistent::Base,0x66a8ac,0x73675c(6),0,4,0x66a9b0,0x66a6f0-0x66a9b0,
+SimTed::Selection::InfoArray,16,,0x679298,,0,0,,,
+Bad_typeid,1,,0x6cbc90,,0,0,,,
+Bad_cast,1,,0x6cbcac,,0,0,,,
