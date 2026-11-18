@@ -1794,8 +1794,8 @@ ColorF SimTerrain::calcIntensity( const Point3F& pos, const Point3F& normal, boo
             query.box.fMin = pos + context.pos;
             query.box.fMax = end + context.pos;
             query.mask = interiorMask;
-	    // Altimor: Used to have root as the 3rd param, wtf
-            SimContainer * root = findObject( manager, SimRootContainerId, (SimContainer*)(NULL) );
+            // 1999 (retail 0x57102e-0x57103e): the uninitialised local itself is the third argument and gets the result (a later Tribes maintainer replaced it with a NULL cast and noted that it "used to have root as the 3rd param")
+            SimContainer * root = findObject( manager, SimRootContainerId, root );
             
 
             // do the mission los and the callback if a directional
@@ -2063,7 +2063,7 @@ SimTerrain::write(StreamIO &s,int version,int b)
 
 //----------------------------------------------------------------------------
 
-bool gRenderSimTerrain = true;
+// 1999: no gRenderSimTerrain here (Tribes: `bool gRenderSimTerrain = true;`, the switch for its later TerrainFile renderer). Retail has no such global after the persistent tag object: the typeinfo static of typeid(SimTerrain) follows it directly at 0x6eaad0, and the string "renderSimTerrain" is not in the exe.
 
 
 void SimTerrain::RenderImage::render( TSRenderContext &rc )
