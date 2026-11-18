@@ -167,6 +167,22 @@ remove the check and record which file tripped it (that is information about F3)
 - **E2** why some files have no shared-string copy (precompiled headers? a 1999 header difference?) and what kept unreferenced
   code in the 1999 link. C1's tool binaries may show whether those strings exist in other 1999 builds of the same files.
 
-## 4. What to report at the end of a session
+## 4. Proposed in the 2026-11-18 reviews, agreed or noted, NOT done and not packaged above (so they are not lost)
+| item | what | when |
+|---|---|---|
+| Agent definitions | `.claude/agents/matcher.md` and `verifier.md` still describe the old loop (done = `tools/ssdiff`); they should name the backport skill, `port_file.py` and `check_state --full`. `splitter.md` and `toolchain.md` describe finished work: merge into one owner of the delinker and linker rules. | before agent teams are next used (owner agreed to defer) |
+| Parallel agents | `work/m4` is hard-coded in 8 scripts and `check_state` has one lock file: two matchers at once would overwrite each other. Needs a work-folder parameter and `flock`. | with the item above |
+| Table of 1999 differences | The differences between retail and Tribes (no `FLOAT_2PI`, `writeString` without `maxLen`, `TS::Material` two renderer pointers, ...) are prose in `HANDOFF_MATCHING.md` §6 and `PROGRESS_LOG.md`. A table `tables/differences_1999.csv` (file, symbol, retail address, what retail shows, evidence) would serve the owner's preservation goal. Descriptions only, no source text. | any time; cheap model can do it from the two docs |
+| Communals in `tu_report.py` | Inline and template functions are checked only by the relink, not per function. | when a relink failure points at one (stronger model) |
+| Brief generator, work queue, auto-fixer, `docs/LARGE_FUNCTIONS.md` | Plan §6a/§6b machinery for code without a Tribes file. | decide after the pilot (E1) |
+| Handoff docs | Six overlap: `HANDOFF.md`, `HANDOFF_MATCHING.md`, `HANDOFF_REVIEW.md`, `HANDOFF_UPDATE_2026-11-16b.md`, `STATUS.md`, `NEXT_SESSION_PROMPT.md`. Fold the two small ones into `PROGRESS_LOG.md`; keep `HANDOFF.md` for the naming pipeline and `HANDOFF_MATCHING.md` for the matching track. | owner's call |
+| Runtime banner (F6) | Which compiler release the 1998-banner builds came from is not investigated; C1's calibration is the first test. | after C1 |
+| Backup | Nothing is pushed and `recon/` has no remote: all work is on one disk. `tools/make_transfer_bundle.sh` exists. | owner's decision (E3) |
+
+Already applied this session (nothing left to do): the allowlist rule in `.claude/settings.json`, the done-rule and pointers in
+`CLAUDE.md`, the status table synced from the relink, plan §0a with milestones M5a/M5b, `BORLAND_QUIRKS.md`, the three new scripts,
+the two new skills and the backport skill's `traps.md`.
+
+## 5. What to report at the end of a session
 The figures block from `python3 -I scripts/status_figures.py`; per package: gate output, or the stop reason; any escalation
 question; the two commit hashes. Nothing else is needed.
