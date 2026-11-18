@@ -1,7 +1,8 @@
 # Status (keep this short; update at the end of every task)
 
-**Moving to a Windows PC (WSL2):** `docs/WSL2_SETUP.md`; bundle with `sh tools/make_transfer_bundle.sh [OUTDIR]` (both repos must be
-committed). Verify on the new machine with `tools/check_state --full` before any work.
+**Moved to the Windows PC (WSL2 Ubuntu, 2026-11-18):** `tools/check_state --full` reproduces the old machine exactly (ALL CHECKS PASSED,
+77 files, 107,231 bytes differ, 0 outside .reloc) in 2 min 20 s. Setup: `docs/WSL2_SETUP.md`. Open: `.venv/` is tracked in git (1,135 files)
+and shows as modified after the rebuild; it should be untracked and ignored.
 
 **IN PROGRESS (2026-11-18, end of fourth session): batch of ~94 unchanged Tribes files, NOT yet passing.** Committed state = 77 files
 (`tools/swaps.txt`, `check_state --full` passes). The batch list is `tools/swaps_batch_wip.txt` (170 active lines, 12 parked with reasons);
