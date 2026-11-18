@@ -529,6 +529,21 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     spelling found (BORLAND_QUIRKS C10), parked.
   `check_state --full`: ALL CHECKS PASSED, 183 files; `reloc_pages.py`: 56 of 56 fully-inside pages in retail order.
 
+- **ts_shapeInst swapped in, 115 of 115 (2026-11-18, seventh session).** 1999 differences, all from retail:
+  - `init` sets the extra flag `unk_9c` (0x61deba; ts_partInstance entry above).
+  - `NodeInstance::animate(ShapeInstance*)` 0x61af98 and `NodeInstance::render(ShapeInstance*, RenderContext&)` 0x61b614 take
+    no siblings argument and walk the subtree **iteratively** with a static `Vector<NodeInstance*>` (count at 0x700940, built
+    with 100 in the static initialiser 0x6205fe): push `fpChild`, pop a node, process it, push its `fpNext` and `fpChild`. The
+    per-node render is its own function (0x61b588; named `renderThis` by analogy with `animateThis`, a guess); the vector's name
+    `animateStack` is a guess.
+  - `ShapeInstance::render` 0x61fe24 gets the palette first and remaps `fAlwaysMat` or else the shape's own material list.
+  - `ShapeObjectInstance::render` 0x61cc98 pushes `fObject.fObjectOffset` as a translation (camera overload
+    `pushTransform(Point3F const&)`) and does no remap; `getMaterialList()` is written inside the call (`try_variants.py`).
+  - `TS::TransformStack` has a second inline virtual `push(Point3F const&)` (retail vtable 0x6d8ab4, 2 slots; slot 1 0x4eda88:
+    copy the previous top's RMat3F part, `m_mul(pt, previous, &last().p)`, set HasTranslation). Private `recon/include/
+    ts_transform.h`; `ts_camera.h` has the overload. Tribes later replaced it with `offsetTransform()`.
+  `check_state --full`: ALL CHECKS PASSED, 184 files; `reloc_pages.py`: 61 of 61.
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
