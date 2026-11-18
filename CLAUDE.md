@@ -26,10 +26,11 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - **Never call anything "recovered source".** Everything here is a reconstruction (names,
   structure, behaviour, or newly written C++ that compiles to the same bytes). Non-`verified` names
   are guesses with a confidence number.
-- **Tribes source is copyrighted.** It lives in `tribes/` (git-ignored). Read it, compile it
-  locally, and base reconstruction files on it inside `recon/`. Never copy it into `docs/`,
-  `tables/` or anything that might be published, and never push `recon/` or `tribes/` to a public
-  remote.
+- **Tribes is the main reference for developer intent** (owner, 2026-11-18): Tribes and Starsiege were developed at the
+  same time on the shared engine, and some Starsiege-only files were lost. Read it, compile it locally, base reconstruction
+  files on it inside `recon/`, and quote it in local `docs/` and `tables/` where that records evidence (a declaration, a
+  makefile option). Tribes source is copyrighted: the source tree lives in `tribes/` (git-ignored), and nothing from `tribes/`
+  or `recon/` leaves this machine (never push `recon/` or `tribes/`, never publish docs that quote them) without asking the owner.
 - **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game).
 - **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
   that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass

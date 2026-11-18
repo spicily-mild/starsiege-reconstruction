@@ -26,5 +26,5 @@ description: End-of-session routine for the Starsiege project - verify the commi
    separately. Never commit `tools/swaps.txt` unless step 1 passed with it. Commit messages state the verified figure.
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
-Rules that always apply: never call anything "recovered source"; nothing from `tribes/` or `recon/` goes into `docs/` or `tables/`;
+Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;
 report figures exactly as the tools print them; a failed or skipped check is stated, not left out.
