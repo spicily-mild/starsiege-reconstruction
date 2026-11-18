@@ -72,6 +72,8 @@ void PartInstance::init( ShapeInstance * shape, NodeInstance * node, ShapeObject
    detailScale = 1.0f;
    fAlwaysAlpha = false;
    fAlwaysNode = NULL;
+   // reconstruction (1999): these are at +0x9d/+0x9e in retail (0x620d0f, 0x620d16); the 1999 ShapeInstance has one more
+   // byte flag at +0x9c (recon/include/ts_shapeInst.h). The code here is unchanged from Tribes.
    fUseAnimation = false;
    fUseDetails = false;
 
