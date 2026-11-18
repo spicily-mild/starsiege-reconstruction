@@ -31,7 +31,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   cross-swap agreement (trap 19). Data shifts after a relink are diagnosed with `scripts/relink_triage.py` (it lists every step).
 - **F3.** Shared-string `_DATA`: some files compile to a `_DATA` holding a short string from a shared header (`.sae`, `.dtb`, `.bay`),
   and retail has no such copy at the file's place. Cause unknown (quirk O3). 17 files are parked for it; the placement pass
-  catches 14 of them in seconds (D3). In the 12 files whose `_DATA` is only that string, the file's own code never references it.
+  catches 14 of them in seconds (D3). In the 13 files whose `_DATA` is only that string, the file's own code never references it.
 - **F4.** ILINK32 silently drops an object nothing references (quirk L3), for code and for data. Park the swap that isolates it.
 - **F5.** Thirteen Dynamix **tool binaries built with assertions on** are in `data/archive` (`DynamixStarsiege/TexTable.exe`; vault
   `Starsiege Tools/ZEDs/bin/`: `mpMerger.exe` 1999-02-17, `zedLight.exe`, `zedBuild.exe`, `zedShape.exe`, `VT.EXE`, `VMerge.exe`,

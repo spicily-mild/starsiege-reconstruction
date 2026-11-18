@@ -24,50 +24,44 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
    arguments, exception handling, no optimisation; `mpMerger.exe` 0x40ddd8). Question: allow one more calibration with a debug flag
    set (no `-pr`, `-k`, `-x`, `-Od`, `-DDEBUG`)? `scripts/tool_compare.py` is ready for it.
 
-**Handoff (2026-11-18, sixth session; packages A3, B1, B2, C1, C2 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-`tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`**; 26 parked (each with its reason).
+**Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
+with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full`: ALL CHECKS PASSED (1m40s since D1).
+Figures (`python3 -I scripts/status_figures.py`):
+- swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`** (169 at the start of the session); 26 parked, each with its reason.
 - from source: 597,467 B = **21.54% of game code**, 62,685 B = 14.97% of game data; all 51 `.reloc` pages fully inside recon files are in retail order.
 - status table (synced from the relink): 3,495 functions matching, 562,114 of 2,774,280 B = 20.262%.
-- tu_report (all Tribes files that compile; `tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
-Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a for the current order).
+- tu_report (`tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
+Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
-**This session (sixth).** A3: the Ghidra retail export now has 13,918 functions (see below). B1: of the 20 Tribes files whose functions
-are all exact, **8 are swapped in** (169 -> 177: RVecAlloc, g_surfac, gdmanag, gwDialog, gwtool, inspect, p_edge, ts_light; their zero
-or tiny `_DATA` is placed by the delinker from the object's own fixups when the swaps line gives no `_DATA` address), **11 are parked as
-shared-string `_DATA`** (F3: `.sae`, `.dtb`, `.bay` strings with no copy of their own in retail) and **simPalette is parked** because one
-131-character message string of the Tribes file does not occur in retail (a 1999 text difference; B3 list). B2: **2 more swapped in**
-(177 -> 179): simGuiEditCtrl (two 1999 differences found: `typeid(*ctrl).name()` in `inspectControl`, and the clipboard file name
-without a folder) and simGuiDelegate (7 tiny functions, found whole); 5 files are escalations (above); simGuiArrayCtrl stays parked.
-C1: `scripts/tool_compare.py`; calibration against four tool binaries found nothing (no-go, question 5 above).
-C2: installers and discs unpacked into `data/extract/`, 107 distinct exes/dlls in `tables/evidence_builds.csv`, five builds added to
-`data/builds` (ATR 1 Jan and Feb 1998, Jul 21 1998, Aug 3 1998 server pack, Action Pack Aug 13 1999); no debug info or source files.
-Fifth session (tools `relink_triage.py`, `pe_triage.py`, `status_figures.py`, the skills, trap 19): `PROGRESS_LOG.md`.
+**What changed this session** (details: `PROGRESS_LOG.md`, the eight entries dated sixth session).
+- A3: Ghidra retail export `data/ghidra_export_retail/` has 13,918 functions (12,316 of 13,376 table rows = 92.08%; the rest are 741
+  type descriptors, 316 thunks, 3 rows that are not function starts: `scripts/export_gaps.py`, `tables/export_gaps.csv`).
+- B1: 8 all-exact files swapped in (a zero `_DATA` is placed from the object's fixups when the swaps line gives no address), 12 parked.
+- B2: simGuiEditCtrl (two 1999 differences) and simGuiDelegate swapped in; five files need 1999 class layouts (escalations above).
+- C1: `scripts/tool_compare.py`; no function of three calibration files is found in the tool binaries (debug-configuration builds).
+- C2: everything in `data/archive` examined or accounted for (`RELEASE_BUILDS.md`); `data/extract/`; 15 game builds in `data/builds`;
+  `tables/evidence_builds.csv` has 107 distinct exes/dlls; no debug information, no source, map, object or library files.
+- D1: `check_state` compiles 4 at a time and skips unchanged files (`scripts/recon_build_all.py`; `rm work/m4/*.key` forces all).
+- D2: the guard hook blocks only real writes (`.claude/hooks/guard_check_state.py`; `sh scripts/hook_test.sh` must print 10 of 10).
+- D3: `delink_retail.py --prep-only` fails shared-string `_DATA` placements; 14 of the 17 parked files of that kind fail in seconds.
 
-**Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
-`ghidra/proj/` (1.004 Ghidra project from the old PC, not opened here), `ghidra/proj_retail/` (retail 1.000, analysed here), `ghidra/ss_names.tsv`, `data/archive/` (pre-release disc
-archives, ATR 1/2 installers, official patches, vault with Dynamix tool binaries, installed game folder without media), `data/pick/`,
-`data/iso/`; listings in `data/archive_lists/`. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
-Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it). Neither holds source,
-maps, objects or debug info.
+**In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
-**Evidence found so far (PROGRESS_LOG, last entries):** 13 Dynamix tool binaries built with Borland **with assertions on**, 1998-05 to
-2000-01 (`TexTable.exe`, vault `Starsiege Tools/ZEDs/bin/*`: mpMerger 1999-02-17, zedLight, zedBuild, zedShape, VT, VMerge, `dBdgfx.dll` ...).
-They name 73 `code\*.cpp` files with their assert texts, among them builds of streamio, stringTable, tagDictionary, ts_material,
-resManager, persist, bitstream, m_qsort, g_ddraw and the itr* files; dev trees `D:\Phoenix`, `C:\work\ds`. TexTable's 33 classes shared with
-retail all have retail's size. No debug-information files anywhere. Not yet compared function by function (no tool for it yet). Table of all 75 distinct exes/dlls on
-hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
+**Next (in order; none of it is for the cheaper model without the owner's answers above).**
+1. Owner: answer the five escalation questions and the 1.004 question at the top.
+2. B3 with the answered layouts: ts_partInstance (one flag byte), SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
+   (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
+3. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).
+4. E2: why 17 files have no copy of a shared-header string (the code of those files never references it) and what kept
+   unreferenced code in the 1999 link (quirks O3, L3).
+5. The items of `WORK_PACKAGES.md` §4 (agent definitions, `tables/differences_1999.csv`, handoff-doc overlap).
 
-**Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-(A3, B1, B2, C2 done; C1 done with result no-go) D1 faster `check_state` -> D2 hook precision -> D3 placement
-checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one
-Starsiege-only file (plan §0a M5b; candidates: event classes at 0x420fa8-0x422764), the causes of the parked files (quirks O3, L3).
-The share copy is complete and verified (1,161 of 1,164 files; 3 IDA working files were locked on the old PC).
+**Where things are** (all git-ignored): `data/builds` (15 game builds), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
+`data/ida`, `ghidra/proj` (1.004), `ghidra/proj_retail` (retail), listings in `data/archive_lists/`. Old machines: Linux PC
+192.168.1.127 (`python3 -m http.server 8000`, owner starts it), Windows PC `\\192.168.1.107\claude` (owner types the password in a
+`net use` window opened from WSL; never store it). Neither holds source, maps, objects or debug info.
 
-**Ghidra retail export: done, A3 done (sixth session).** `data/ghidra_export_retail/` (13,918 functions, **retail addresses**, 3 min to
-regenerate with `tools/ghidra_export`; Java 25 installed) covers 12,316 of the 13,376 function-table rows = 92.08%; the other 1,060 are
-741 type descriptors, 316 thunks and 3 rows that are not function starts (`python3 -I scripts/export_gaps.py`, `tables/export_gaps.csv`).
-Use `scripts/gfn.py data/ghidra_export_retail 0xADDR`; `data/ghidra_export` is the 1.004 one.
-
-**Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this one disk).
-**Disk:** ~940 GB free.
+**Pending owner questions:** the six above; commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is
+on this one disk; `tools/make_transfer_bundle.sh` exists).
+**Disk:** 936 GB free.

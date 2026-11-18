@@ -478,7 +478,7 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   All 17 parked shared-string lines through `--prep-only`: **14 fail in seconds** (4 by the new second check, 1 by the new
   first check, 8 with `cannot place _DATA from the fixups` because their swaps line has no address and their code has no fixup
   into `_DATA`, 1 by the overlap check); grdHRLM, redbook and simInteriorGrouping (larger `_DATA` overlapping the previous
-  file's) still pass the placement pass and fail only in the relink. What this shows for E2: in every one of the 12 files whose
+  file's) still pass the placement pass and fail only in the relink. What this shows for E2: in every one of the 13 files whose
   `_DATA` is only the header string(s), **the object's own code never references that string**; it is unreferenced data that our
   compile emits and the 1999 object did not have (or the linker did not keep).
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
