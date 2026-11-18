@@ -578,6 +578,18 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     different expressions further on; declaration-order variants did not reach it. Parked.
   `check_state --full` with the header changes: ALL CHECKS PASSED, 185 files (unchanged).
 
+- **volstrm swapped in, 73 of 73: the 1999 volume format (2026-11-18, seventh session).** Retail writes `" VOL"`
+  (FOURCC(' ','V','O','L') = 0x4c4f5620; the Starsiege .vol files start with these bytes) and reads `" VOL"` or `"PVOL"`
+  (0x4c4f5650); Tribes writes "PVOL" and only warns about an old ID. A `" VOL"` volume has an extra, empty `vols`/`voli`
+  block pair right after the data: `createVolume` 0x562c5c writes both pairs, both `openVolume`s (0x562db4 RW, 0x5639d8 R)
+  skip the first pair (closeVolume and return false if a block is missing), `closeVolume` 0x56307c writes the empty pair
+  through a third BlockRWStream before the real string and item blocks. `openFile`'s AssertISV passes `__LINE__` 124
+  (0x5626f9; Tribes 122): the recon file has two more comment lines above it. Format note for the docs: a " VOL" file is
+  " VOL", string-block offset, data, empty vols, empty voli, vols, voli.
+  Also looked at: simCoordDB (38 of 42): both `DimensionList::findIntersections` use integer index ranges through a helper
+  (0x57d484) and an extra flag test in 1999, a larger rewrite; not done.
+  `check_state --full`: ALL CHECKS PASSED, 186 files; `reloc_pages.py`: 68 of 68.
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
