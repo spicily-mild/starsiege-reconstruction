@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Rewrite the figures block of docs/STATUS.md from the tools' own output, so no number is retyped.
+
+usage (repo root): python3 -I scripts/status_update.py [--check]
+  The block is the text between `<!-- figures:begin -->` and `<!-- figures:end -->` (created on the first run from the
+  old `Figures (...)` bullet list). It holds, verbatim: every line of scripts/status_figures.py except the two git lines
+  (they change with the commit that records them), and the `fully inside` line of scripts/reloc_pages.py.
+  --check: do not write; exit 1 if the block in STATUS differs from what the tools print now (for the handoff routine).
+  Run it after a passing `tools/check_state --full` (the figures describe the last relink) and before committing."""
+import os, re, subprocess, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def run(*a):
+    r = subprocess.run(a, capture_output=True, text=True, cwd=ROOT); return (r.stdout or r.stderr).strip()
+fig = [re.sub(r' \| swaps\.txt (equals|differs from) the last commit.*', '', l)        # that clause flips with every commit
+       for l in run('python3', '-I', 'scripts/status_figures.py').splitlines() if not l.startswith('git ')]
+rel = [l.strip() for l in run(ROOT + '/.venv/bin/python', '-I', 'scripts/reloc_pages.py').splitlines() if 'fully inside' in l]
+block = '<!-- figures:begin -->\n' + 'Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):\n' + \
+        '\n'.join('- ' + l for l in fig + ['reloc ' + ' '.join(l.split()) for l in rel]) + '\n<!-- figures:end -->'
+p = ROOT + '/docs/STATUS.md'; t = open(p).read()
+m = re.search(r'<!-- figures:begin -->.*?<!-- figures:end -->', t, re.S)
+if not m:                                              # first run: replace the old hand-kept list
+    m = re.search(r'^Figures \(.*?\n(?:- .*\n)+', t, re.M)
+    if not m: sys.exit('no figures block in docs/STATUS.md: add the two marker lines where it should go')
+    block += '\n'
+if '--check' in sys.argv:
+    same = m.group() == block
+    print('STATUS figures are current' if same else 'STATUS figures are OUT OF DATE: run python3 -I scripts/status_update.py')
+    sys.exit(0 if same else 1)
+open(p, 'w').write(t[:m.start()] + block + t[m.end():])
+print(block)

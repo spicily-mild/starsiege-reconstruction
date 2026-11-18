@@ -1,15 +1,26 @@
 """Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
 
-usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [RETAIL_SIZE]] [-C N]
+usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [RETAIL_SIZE]] [-C N] [-s|-S] [--slots]
   Without RETAIL_ADDR the function is placed the way tu_report.py does it (runs `tu_report.py <objdir> --file <obj name>`).
   Alignment is on normalised text: fixup bytes zeroed on the compiled side, absolute addresses (>= 0x400000) and branch targets
   replaced, so relocation and layout do not show as differences. Each line: offset, instruction (compiled | retail).
-  -C N: lines of context around each hunk (default 2)."""
+  A switch jump table (the dwords after `jmp [reg*4+table]`) is one line `jumptable N entries`, not disassembled as code.
+  -C N     lines of context around each hunk (default 2)
+  -s       structural: also ignore which stack slot a local is in (`[ebp - N]`, `[esp + N]`, the frame size), so only
+           added, removed or changed instructions show. Use it when the first difference is `add esp, -N`.
+  -S       as -s, and ignore which general register is used (a renamed register hides nothing else that differs)
+  --slots  no diff: the table of stack slots, compiled vs retail, taken from the instructions that are equal under -s.
+           One row per compiled slot with the retail slot(s) it pairs with: read the order of the 1999 locals from it
+           (Borland gives slots in declaration order; a slot that moves by 4 or 12 marks where a local was added or
+           swapped). `!` marks a compiled slot that pairs with more than one retail slot."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c, capstone
 argv = sys.argv[1:]; ctx = 2
+structural = 2 if '-S' in argv else 1 if '-s' in argv else 0; slots = '--slots' in argv
+argv = [a for a in argv if a not in ('-s', '-S', '--slots')]
+if slots: structural = max(structural, 1)
 if '-C' in argv: k = argv.index('-C'); ctx = int(argv[k + 1]); del argv[k:k + 2]
 if len(argv) < 2: sys.exit(__doc__)
 obj, sym = argv[0], argv[1]
@@ -24,7 +35,8 @@ cand = [x for x in cand if x[0] == sym] or cand                     # an exact n
 if len(cand) != 1: sys.exit('symbol %r: %s' % (sym, [x[0] for x in cand][:20] or 'not found'))
 nm, si, off, end = cand[0]
 mask = {x - off for x in fix[si] if off <= x < end}
-cb = bytes(0 if i in mask else b for i, b in enumerate(segs[si][off:end]))
+raw = bytes(segs[si][off:end])
+cb = bytes(0 if i in mask else b for i, b in enumerate(raw))
 if len(argv) > 2:
     addr = int(argv[2], 16); rsize = int(argv[3], 0) if len(argv) > 3 else None
 else:
@@ -39,28 +51,75 @@ if rsize is None: rsize = (c.retail_sizes() or {}).get(addr, len(cb))
 ret = c.strip_pad(c.retail_bytes(exe, addr, rsize)); cb = c.strip_pad(cb)
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 
-def dis(b, base, fixups=()):
+def dis(b, base, fixups=(), rawb=None):
+    """-> [(address, mnemonic, operands, has_fixup)]; rawb: the compiled bytes before masking (jump-table entries are fixups)"""
     out, o = [], 0
     while o < len(b):
-        got = list(md.disasm(b[o:], base + o))
+        got = list(md.disasm(b[o:o + 16], base + o, 1))
         if not got: out.append((base + o, '(bad)', 'db %#x' % b[o], False)); o += 1; continue
-        out += [(i.address, i.mnemonic, i.op_str, any(i.address - base <= x < i.address - base + i.size for x in fixups)) for i in got]
-        o = got[-1].address + got[-1].size - base
+        i = got[0]; o += i.size
+        out.append((i.address, i.mnemonic, i.op_str, any(i.address - base <= x < i.address - base + i.size for x in fixups)))
+        if i.mnemonic == 'jmp' and re.search(r'\[e..\*4', i.op_str):          # switch: the table follows the jmp
+            n, tg = 0, []
+            while o + 4 * n + 4 <= len(b):
+                k = o + 4 * n
+                if rawb is not None:                                          # compiled: every entry is a 4-byte fixup into _TEXT
+                    if not all(x in fixups for x in range(k, k + 4)): break
+                    tg.append(int.from_bytes(rawb[k:k + 4], 'little') - off)
+                else:                                                         # retail: an address inside this function
+                    v = int.from_bytes(b[k:k + 4], 'little')
+                    if not base <= v < base + len(b): break
+                    tg.append(v - base)
+                n += 1
+            if n:
+                order = {v: r for r, v in enumerate(sorted(set(tg)))}          # which cases share a target, in code order
+                pat = ''.join(chr(97 + order[v] % 26) for v in tg)
+                out.append((base + o, 'jumptable', '%d entries %s' % (n, pat), False)); o += 4 * n
     return out
 
+SLOT = re.compile(r'\[(ebp|esp)(?: ([-+]) (0x[0-9a-f]+|\d+))?\]')
+def slot_list(ops):
+    """stack slots named in an operand string: locals [ebp - N] and anything esp-relative (not [ebp + N]: arguments)"""
+    return [(m.group(1), -int(m.group(3), 0) if m.group(2) == '-' else int(m.group(3) or '0', 0))
+            for m in SLOT.finditer(ops) if not (m.group(1) == 'ebp' and m.group(2) != '-')]
+
 def norm(m, ops, fx):
+    if m == 'jumptable': return m + ' ' + ops          # ops: entry count and the pattern of shared targets (see dis)
     if m.startswith('j') or m == 'call': return m + ' L'
+    if structural:
+        ops = SLOT.sub(lambda x: x.group() if x.group(1) == 'ebp' and x.group(2) != '-' else '[SLOT]', ops)
+        if m in ('add', 'sub') and ops.startswith('esp,'): ops = 'esp, FRAME'
+    if structural > 1:
+        ops = re.sub(r'\be(?:[abcd]x|[sd]i)\b', 'R', ops); ops = re.sub(r'\b[abcd][lh]\b', 'r8', ops); ops = re.sub(r'\b(?:[abcd]x|[sd]i)\b', 'r16', ops)
     if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
         return m + ' ' + re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', ops)
     return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if int(x.group(), 16) >= 0x400000 else x.group(), ops)
 
-A, B = dis(cb, 0, mask), dis(ret, addr)
-na, nb = [norm(m, o, f) for _, m, o, f in A], [norm(m, o, f) for _, m, o, f in B]
+A, B = dis(cb, 0, mask, raw), dis(ret, addr)
+na, nb = [norm(*t[1:4]) for t in A], [norm(*t[1:4]) for t in B]
 sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
 print('%s  compiled %d B (%d insns) | retail %x, %d B (%d insns)  similarity %.1f%%' % (nm, len(cb), len(A), addr, len(ret), len(B), 100 * sm.ratio()))
+if slots:
+    import collections
+    pair = collections.OrderedDict()
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag != 'equal': continue
+        for k in range(i2 - i1):
+            for sa, sb in zip(slot_list(A[i1 + k][2]), slot_list(B[j1 + k][2])):
+                pair.setdefault(sa, collections.Counter())[sb] += 1
+                pair[sa].setdefault('at', A[i1 + k][0])
+    sh = lambda s: '%s%+#x' % s
+    print('compiled slot    retail slot(s) x uses                       delta  first use (compiled offset)')
+    for sa in sorted(pair, key=lambda s: (s[0], -s[1])):
+        rs = [(sb, n) for sb, n in pair[sa].most_common() if sb != 'at']
+        print('%s %-13s  %-42s %6s  %#x' % ('!' if len(rs) > 1 else ' ', sh(sa), ', '.join('%s x%d' % (sh(sb), n) for sb, n in rs)[:42],
+                                             '%+d' % (rs[0][0][1] - sa[1]) if rs[0][0][0] == sa[0] else '', pair[sa]['at']))
+    sys.exit(0)
 groups = list(sm.get_grouped_opcodes(ctx))
 if not groups: print('identical after normalisation'); sys.exit(0)
-fmt = lambda t: '%5x  %-38s' % (t[0], (t[1] + ' ' + t[2])[:38]) if t else ' ' * 45
+def fmt(t):
+    if not t: return ' ' * 45
+    return '%5x  %-38s' % (t[0], (t[1] + ' ' + t[2])[:38])
 for g in groups:
     print('@@')
     for tag, i1, i2, j1, j2 in g:

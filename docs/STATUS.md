@@ -20,11 +20,17 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
 with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run in the seventh session after ts_partInstance: ALL CHECKS PASSED, 180 files.
-Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 185 active lines + `m_matf.asm` = **186 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance, simMovement, SimPartDebris, LSEditor, ts_shapeInst, simdebris, volstrm); 29 parked, each with its reason.
-- from source: 697,893 B = **25.15% of game code**, 67,229 B = 16.05% of game data; all 68 `.reloc` pages fully inside recon files are in retail order.
-- status table (synced from the relink): 3,901 functions matching, 661,458 of 2,774,280 B = 23.843%.
-- tu_report (`tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
+<!-- figures:begin -->
+Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
+- swaps.txt: 185 active, 29 parked | swaps_batch_wip.txt: 185 active, 29 parked
+- last relink (2026-11-18 15:57, 186 swapped files): PASS, identical outside .reloc
+- from source: 186 files: 697893 B = 25.15% of game code, 67229 B = 16.05% of game data from source
+- status table: functions: lib 701, matching 3901, unstarted 8774
+- status table: BYTES matching: 661458 of 2774280 reconstructable (23.843%); libraries (linked from the original .lib) 54008 B excluded
+- tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
+- compile coverage: 307 of 372 Tribes files compile
+- reloc pages fully inside recon files 68, same order as retail: 68
+<!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
 **What changed this session** (details: `PROGRESS_LOG.md`, the eight entries dated sixth session).

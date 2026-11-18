@@ -82,6 +82,42 @@ def resolve(obj, placement, pe=None):
                         if not (placement[sn] <= tgt < placement[sn] + 0x100000): bad.append((hex(site), sn, hex(tgt)))
     return found, bad
 
+def fixups(obj):
+    """-> [(segment name, offset, self_relative, target kind 'ext'|'seg', target name, addend)] for every fixup of an OMF object.
+    A virtual segment (communal: inline function, template member, vtable `@Class@3`) is named by its symbol; the addend is the
+    dword stored at the site (for a 'seg' target: the offset inside that segment)."""
+    d = open(obj, 'rb').read()
+    lnames = ['']; segs = ['']; exts = ['']; cur = None; virt = ['']; led = b''; tthreads = {}; out = []
+    segname = lambda i: virt[i - 0x4000] if i >= 0x4000 else segs[i]
+    for r in omf.records(d):
+        t, b = r[0], r[1]
+        if t == 0x96: lnames += _names(b)
+        elif t in (0x98, 0x99):
+            k = 1 + (2 if t == 0x98 else 4); ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); segs.append(lnames[ni])
+        elif t == 0x8C:
+            k = 0
+            while k < len(b): n = b[k]; exts.append(b[k + 1:k + 1 + n].decode('latin-1')); k += 1 + n; k += 1 if b[k] < 128 else 2
+        elif t == 0xB0:
+            for nm, dt, L in _comdefs(b): virt.append(nm); exts.append(nm)
+        elif t in (0xA0, 0xA1):
+            si, k = _idx(b, 0); off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; cur = (segname(si), off); led = b[k + (4 if t == 0xA1 else 2):]
+        elif t in (0x9C, 0x9D):
+            for kind, v in omf.fixupp_items(b, t == 0x9D):
+                if kind == 'thread':
+                    b0 = v[0]
+                    if not (b0 >> 6) & 1:
+                        idx = v[1] if len(v) > 1 else 0
+                        if len(v) > 2 and v[1] & 0x80: idx = ((v[1] & 0x7f) << 8) | v[2]
+                        tthreads[b0 & 3] = ((b0 >> 2) & 3, idx)
+                    continue
+                m, lt, dofs, fd, frame_d, targ_d, disp = v
+                if cur is None: continue
+                tm, td = tthreads[fd & 3] if fd & 0x08 else (fd & 3, targ_d)
+                add = struct.unpack_from('<I', led, dofs)[0] if dofs + 4 <= len(led) and lt in (9, 13) else 0
+                if tm == 2: out.append((cur[0], cur[1] + dofs, m == 0, 'ext', exts[td], add))
+                elif tm == 0: out.append((cur[0], cur[1] + dofs, m == 0, 'seg', segname(td), add))
+    return out
+
 def layout(obj):
     """-> ({segname: length}, {public: (segname, offset)}) of an OMF object; layout.communals = {name: length} of its virtual segments."""
     d = open(obj, 'rb').read(); lnames = ['']; segs = ['']; lens = {}; pubs = {}; comm = {}
