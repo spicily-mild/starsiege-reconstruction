@@ -441,6 +441,17 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - Other new binaries: five `rBdgfx.dll` builds (Jan to Oct 1998, 15 to 34 classes), `RemapArt.exe` builds of Oct 1998, Jan 1999
     (26 source-path strings) and the Action Pack, `RemapSkins.exe`, `MENU.EXE`, `extract.exe`, `vt.exe`/`vtList.exe`/`texTable.exe`
     on the Action Pack disc. The Aug 26 and ATR 2.1 Promotional discs carry the same installer (sha256 `bd024ef021d4`).
+- **D1: `check_state` compiles in parallel and skips unchanged files (2026-11-18, sixth session).** New
+  `scripts/recon_build_all.py` (called by `tools/check_state`): 4 compiles at a time; `work/m4/NAME.key` = sha256 over the source,
+  every file under the private include tree, `tools/shim_inc`, `work/gen_inc`, `scripts/calibrate.py` and the flags, plus the
+  sha256 of the object it produced; a file is skipped only when the key is unchanged and the object on disk is still that
+  object (other tools write objects there without a key). The order of `work/m4/all.swaps` is unchanged (still written by the
+  loop over `tools/swaps.txt`); `COMPILE FAILED` lines still reach `work/m4/failures`. Gate: `check_state --full` with 179
+  files, wall time **before 3m05.9s, cold (no keys) 2m00.9s, warm 1m40.1s**; the stage 3 VERDICT, PREP and M4+ VERDICT lines
+  and `ALL CHECKS PASSED` are identical in all three (`diff` of the grepped lines). Warm is 54% of before: the package table's
+  "halved or better" is missed by a few seconds; the remaining time is the two relinks and the delink round trip, not compiles.
+  Tests with scratch sources: a file with a syntax error prints `COMPILE FAILED` on every run; an unchanged file is skipped; a
+  changed source or an altered object is recompiled. `rm work/m4/*.key` forces every compile.
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

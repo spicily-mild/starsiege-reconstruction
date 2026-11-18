@@ -3,6 +3,7 @@
 #   default: setup + OMF writer + stage-2 delink round trip (about 30 s)
 #   --full : also the retail relink (about 1 minute, needs the BC5 install under Wine) and the recon integration relink
 #   --m4   : only the recon compile + integration relink (for iterating; --full stays the gate before a commit)
+#   Compiles are cached (scripts/recon_build_all.py); `rm work/m4/*.key` forces all of them.
 # While it runs, work/.check_state.lock holds its PID (a PreToolUse hook blocks edits to recon/include and delink_retail.py).
 cd "$(dirname "$0")/.." || exit 1
 PY=.venv/bin/python; rc=0
@@ -28,10 +29,11 @@ if [ "$1" = "--full" ] || [ "$1" = "--m4" ]; then
       (cd work/m4 && ../../tools/tasm32 /t /m /ml /z /zi /w-MCP /DBORLAND '/i..\asm\shim' '/i..\..\tribes\darkstar\Ml\Inc' '/i..\..\tribes\darkstar\Core\inc' '..\..\recon\ml\m_matf.asm,' m_matf.obj >/dev/null 2>&1)
       echo "work/m4/m_matf.obj _TEXT=64d6b0 _DATA=0" >> work/m4/all.swaps
     fi
-    grep -v '^#' tools/swaps.txt | while read src t d; do   # C++ files (bcc32, calibrated flags)
+    # C++ files (bcc32, calibrated flags): 4 at a time, and only the files whose source, private headers or flags changed (work/m4/*.key)
+    $PY scripts/recon_build_all.py tools/swaps.txt -j 4 >> work/m4/failures 2> work/m4/build.log
+    grep -v '^#' tools/swaps.txt | while read src t d; do   # the order of all.swaps is the order of tools/swaps.txt (link-relevant)
       [ -f "$src" ] || continue
       n=$(basename "$src" .cpp)
-      $PY scripts/recon_build.py "$src" >/dev/null 2>&1 || echo "COMPILE FAILED: $src" >> work/m4/failures
       echo "work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d}" >> work/m4/all.swaps
       if [ "$2" = "--each" ]; then                  # optional: also each file alone (about 1 minute per file)
         $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1

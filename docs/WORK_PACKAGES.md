@@ -1,11 +1,11 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1 and C2 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1, C2 and D1 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
-1. **Start:** `tools/check_state --full > work/check_full.log 2>&1` in the background (3 min). It must end with `ALL CHECKS PASSED`,
+1. **Start:** `tools/check_state --full > work/check_full.log 2>&1` in the background (under 2 min; 3 min before D1). It must end with `ALL CHECKS PASSED`,
    `PREP: 0 of 179 swaps fail` and `179 recon files swapped in at once ... , 0 of them outside .reloc` (with the comma). If not: stop,
    run `python3 -I scripts/relink_triage.py`, report. Do not start a package on a failing base.
 2. **A claim needs its gate.** Paste the gate's output line in the report. Compiles, "EXACT" in a per-function diff, or "should work"
@@ -65,7 +65,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | B2 | near misses (<= 64 B to fix) | **done** | B1 | `--full` passes with 179 files; 2 swapped, 5 escalated (layouts), 1 parked |
 | C1 | second target: tool binaries | **done: no-go** | - | calibration table in PROGRESS_LOG: 0 functions found, 3 flag sets, 4 tools |
 | C2 | unpack and triage pre-release installers | **done** | - | all 30 items of `data/archive` have a row; 107 distinct exes/dlls; no stop condition |
-| D1 | `check_state` compiles in parallel, cached | cheap | - | same verdict lines, time halved or better |
+| D1 | `check_state` compiles in parallel, cached | **done** | - | same verdict lines; 3m06s -> 2m01s cold, 1m40s warm (54%, not quite halved) |
 | D2 | hook precision | cheap | - | test list passes |
 | D3 | placement-pass checks for F3 | cheap | - | the two parked files fail in `--prep-only` |
 | B3 | larger back-ports | stronger model | B2 | per file |
@@ -136,13 +136,10 @@ No debug information and no source, map, object or library file anywhere. Findin
 game builds are in `data/builds` (ATR 1 `ES3.exe` of Jan and Feb 1998, Jul 21 1998, the Aug 3 1998 server pack).
 Details: PROGRESS_LOG, C2 entry. Nothing to do.
 
-### D1. `check_state`: compile in parallel, skip unchanged files
-Today the loop in `tools/check_state` compiles 168 files one after another on every run. Change: (a) a key file `work/m4/NAME.key`
-= sha256 of the source, of every file under the private include tree and `tools/shim_inc`, and of `scripts/calibrate.py`; skip the
-compile when the key is unchanged and the object exists; (b) run the remaining compiles 4 at a time (`scripts/compile_coverage.py`
-already runs bcc32 under Wine with `-j 4`). Keep the order of `work/m4/all.swaps` exactly as now (it is link-relevant) and keep
-`COMPILE FAILED` reporting. **Gate:** two `--full` runs (cold, then warm) print the same VERDICT and PREP lines as before the change;
-report the three wall times. **Stop:** any difference in a verdict line -> revert the change (`git checkout tools/check_state`).
+### D1. `check_state`: compile in parallel, skip unchanged files: DONE 2026-11-18 (sixth session)
+`scripts/recon_build_all.py` (4 at a time; key files `work/m4/NAME.key` over source, private headers, shim headers, generated
+headers, `calibrate.py`, flags and the object's own hash). `--full` with 179 files: before 3m05.9s, cold 2m00.9s, warm 1m40.1s,
+verdict lines identical. Not quite halved; what remains is relink time. `rm work/m4/*.key` forces all compiles. Nothing to do.
 
 ### D2. Guard hook: block only real writes
 `.claude/hooks/guard_check_state.sh` blocks any shell command that mentions a protected path and contains words like `cp` or `rm`
