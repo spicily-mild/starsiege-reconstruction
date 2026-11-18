@@ -162,8 +162,12 @@ public:
       void animateRoot( ShapeInstance *pShapeInst );
       void animateRootUndo( ShapeInstance *pShapeInst );
       void animateThis( ShapeInstance *pShapeInst );
-      void animate( ShapeInstance *pShapeInst, bool checkSiblings );
-      void render( ShapeInstance *pShapeInst, RenderContext & rc, Bool renderSiblings );
+      // reconstruction (1999): one argument; retail animates the subtree iteratively (0x61af98)
+      void animate( ShapeInstance *pShapeInst );
+      // reconstruction (1999): render one node (0x61b588; name is a guess, by analogy with animateThis), then the subtree
+      // iteratively without a renderSiblings argument (0x61b614)
+      void renderThis( ShapeInstance *pShapeInst, RenderContext & rc );
+      void render( ShapeInstance *pShapeInst, RenderContext & rc );
 
       // puts a list of collisions w/ line & object bounding-boxes into oList
       void collideLineParts(const Point3F & a, const Point3F & b,

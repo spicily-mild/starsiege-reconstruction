@@ -122,6 +122,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
 
       TMat3F const &  setTWC( TMat3F const & mat );
       void            pushTransform( TMat3F const & mat );
+      void            pushTransform( Point3F const & offset );   // reconstruction (1999): translation only (0x61ccd6)
       void            popTransform();
 
       // Visibility
@@ -320,6 +321,13 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       {
       AssertFatal( isLocked(), "TS::Camera::pushTransform: camera not locked" );
       fTOC.push( mat );
+      fTOSValid = false;
+      }
+
+   inline void Camera::pushTransform( Point3F const & offset )
+      {
+      AssertFatal( isLocked(), "TS::Camera::pushTransform: camera not locked" );
+      fTOC.push( offset );
       fTOSValid = false;
       }
 

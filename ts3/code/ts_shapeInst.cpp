@@ -452,14 +452,27 @@ ShapeInstance::NodeInstance::animateThis( ShapeInstance *pShapeInst )
 }
 
 //---------------------------------------------------------------------------
+// reconstruction (1999): retail 1.000 (0x61af98) walks the subtree with an explicit stack in a static vector (count at
+// 0x700940) instead of recursing; Tribes recurses and has an animateSiblings argument. The vector's name is a guess.
+static Vector<ShapeInstance::NodeInstance *> animateStack(100);   // retail static init 0x6205fe: 100
+
 void 
-ShapeInstance::NodeInstance::animate( ShapeInstance *pShapeInst, bool animateSiblings )
+ShapeInstance::NodeInstance::animate( ShapeInstance *pShapeInst )
 {
    animateThis( pShapeInst );
-   if( fpChild )
-      fpChild->animate( pShapeInst, true );
-   if( animateSiblings && fpNext )
-      fpNext->animate( pShapeInst, true );
+   animateStack.clear();
+   animateStack.push_back( fpChild );
+   while ( animateStack.size() )
+   {
+      NodeInstance *pNode = animateStack.last();
+      animateStack.decrement();
+      if ( pNode )
+      {
+         pNode->animateThis( pShapeInst );
+         animateStack.push_back( pNode->fpNext );
+         animateStack.push_back( pNode->fpChild );
+      }
+   }
 }
 
 //---------------------------------------------------------------------------
@@ -616,8 +629,7 @@ ShapeInstance::NodeInstance::getObjects( objectList & ol, bool getSiblings)
 
 //---------------------------------------------------------------------------
 void 
-ShapeInstance::NodeInstance::render( ShapeInstance *pShapeInst, 
-   RenderContext & rc, Bool renderSiblings )
+ShapeInstance::NodeInstance::renderThis( ShapeInstance *pShapeInst, RenderContext & rc )
 {
    if( fVisible && !fObjectList.empty())
    {
@@ -629,12 +641,27 @@ ShapeInstance::NodeInstance::render( ShapeInstance *pShapeInst,
 
       rc.getCamera()->popTransform();
    }
+}
 
-   AssertFatal( this != fpChild,"geez");
-   if( fpChild )
-      fpChild->render( pShapeInst, rc, TRUE );
-   if( renderSiblings && fpNext )
-      fpNext->render( pShapeInst, rc, TRUE );
+//---------------------------------------------------------------------------
+// reconstruction (1999): retail 0x61b614 walks the subtree with the same static stack as animate()
+void 
+ShapeInstance::NodeInstance::render( ShapeInstance *pShapeInst, RenderContext & rc )
+{
+   renderThis( pShapeInst, rc );
+   animateStack.clear();
+   animateStack.push_back( fpChild );
+   while ( animateStack.size() )
+   {
+      NodeInstance *pNode = animateStack.last();
+      animateStack.decrement();
+      if ( pNode )
+      {
+         pNode->renderThis( pShapeInst, rc );
+         animateStack.push_back( pNode->fpNext );
+         animateStack.push_back( pNode->fpChild );
+      }
+   }
 }
 
 //---------------------------------------------------------------------------
@@ -1063,16 +1090,10 @@ ShapeInstance::ShapeObjectInstance::render( ShapeInstance *pShapeInst, RenderCon
       const Shape &shp = pShapeInst->getShape();
       const Shape::Mesh *pMesh = shp.getMesh( fObject.fMeshIndex );
       
-      rc.getCamera()->pushTransform( fObject.offsetTransform() );
-      
-      // ensure that the RGB's in the Material list have been
-      // resolved to palette indices
-      GFXPalette *pal = rc.getSurface()->getPalette();
-      MaterialList &mats = (MaterialList &)pShapeInst->getMaterialList();
-      if ( mats.RGB_NeedsRemap(pal) )
-         mats.mapRGBtoPal(pal);
-
-      pMesh->render( rc, pShapeInst, mats, fFrameIndex, fMatIndex, 
+      // reconstruction (1999): retail 0x61cc98 pushes the object offset as a translation (TransformStack slot 1) and does not
+      // remap the palette here (ShapeInstance::render does it, 0x61fe24)
+      rc.getCamera()->pushTransform( fObject.fObjectOffset );
+      pMesh->render( rc, pShapeInst, pShapeInst->getMaterialList(), fFrameIndex, fMatIndex, 
                      pShapeInst->getMaterialRemap() );
       rc.getCamera()->popTransform();
    }
@@ -1740,6 +1761,7 @@ void ShapeInstance::init()
    fAlwaysAlpha = false;
    fUseAnimation = true;
    fUseDetails = true;
+   unk_9c = true;   // reconstruction (1999): retail 0x61deba; see recon/include/ts_shapeInst.h
 
    fNodeInstanceList.setSize( fpShape->fNodes.size() );
    fTransformList.setSize( fpShape->fNodes.size() );
@@ -1905,10 +1927,10 @@ ShapeInstance::animate()
       {
    		// Animate always nodes first
          if ( fAlwaysNode )
-            fAlwaysNode->animate( this, false );
+            fAlwaysNode->animate( this );
 
          // Animate the current detail level
-         getDetail()->animate( this, false );
+         getDetail()->animate( this );
          
          setLastAnimatedDetail( fDetailLevel );
       }
@@ -1928,7 +1950,7 @@ ShapeInstance::animateDetail(int dl)
       // make sure this detail level exists
       AssertFatal(dl<fpShape->fDetails.size(),
             "TS::ShapeInstance::animateDetail:  detail level out of range.");
-      getDetail(dl)->animate( this, false );
+      getDetail(dl)->animate( this );
       
       setLastAnimatedDetail( dl );
    }
@@ -2457,21 +2479,28 @@ void ShapeInstance::render( RenderContext & rc )
    // if we're mapping a single material onto all surfaces,
    // ensure that the RGB's in the material have been
    // resolved to palette indices
+   // reconstruction (1999): retail 0x61fe24 also remaps the shape's own material list when there is no fAlwaysMat
+   GFXPalette *pal = rc.getSurface()->getPalette();
    if (fAlwaysMat)
    {
-      GFXPalette *pal = rc.getSurface()->getPalette();
       if ( fAlwaysMat->RGB_NeedsRemap(pal) )
          fAlwaysMat->mapRGBtoPal(pal);
+   }
+   else
+   {
+      MaterialList *matList = const_cast<MaterialList *>(fpMaterialList);
+      if ( matList->RGB_NeedsRemap(pal) )
+         matList->mapRGBtoPal(pal);
    }
 
    if (fDetailLevel != -1) 
    {
       // should already be animated.
       rc.getCamera()->pushTransform( fRootDeltaTransform );
-      getDetail()->render( this, rc, FALSE );
+      getDetail()->render( this, rc );
       
       if ( fAlwaysNode )
-         fAlwaysNode->render( this, rc, FALSE );
+         fAlwaysNode->render( this, rc );
       
       rc.getCamera()->popTransform();
    }         
