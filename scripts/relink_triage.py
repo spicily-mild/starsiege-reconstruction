@@ -36,6 +36,23 @@ vs = re.findall(r'^VERDICT: .*$', log, re.M)
 for v in vs: print('  ' + v[:260])
 if not vs: print('  no VERDICT in %s/all.log (relink did not run or crashed; last lines:)' % os.path.relpath(D, ROOT)); [print('    ' + l[:200]) for l in log.splitlines()[-4:]]
 ok = any(', 0 of them outside .reloc' in v for v in vs)
+# ILINK32's own messages (eighth session: both cost a bisection before they had a rule)
+lm = re.findall(r'^ +Error: (.*)$', log, re.M)
+for l in lm[:4]: print('  ilink32: ' + l[:200])
+for g in sorted(set(re.findall(r'Error processing module .*?(\w+\.OBJ)', '\n'.join(lm)))):
+    big = []
+    try:
+        sys.path.insert(0, ROOT + '/scripts'); import omf
+        f = ROOT + '/work/retail_relink/' + g.lower()
+        big = sorted({'%#x: %d B' % (t, len(b) + 1) for t, b, _ in omf.records(open(f, 'rb').read()) if len(b) + 1 >= 0x8000})
+    except Exception as e: big = ['(could not read %s: %r)' % (g, e)]
+    print('  %s: records of 32768 B or more: %s' % (g, ', '.join(big) or 'none'))
+    hint.append('`Error processing module %s`: ILINK32 fails on a record of 32768 B or more (quirk L8). %s' % (g, 'Split that record type in scripts/delink.py as EXTDEF/PUBDEF are.' if big and 'could not' not in big[0] else 'No long record found: re-link by hand in work/retail_relink (`../../tools/ilink32 @x.rsp`) leaving objects out of x.rsp to see which one it depends on.'))
+un = re.findall(r"Unresolved external '([^']+)' referenced from .*?\\(S\d+)\.OBJ", '\n'.join(lm))
+if un:
+    order = sorted((int(a, 16), n) for n, a in re.findall(r'^SWAP (\S+?)(?:\.obj)?: text \[0x([0-9a-f]+)', log, re.M))
+    names = sorted({order[int(sn[1:])][1] if int(sn[1:]) < len(order) else sn for _, sn in un})
+    hint.append('unresolved externals from swapped object(s) %s: a virtual defined in another file is reached only through this file\'s vtable, and the vtable is not kept. Give the file its own vtable address as the data address in tools/swaps.txt (traps.md, unreferenced _DATA)' % ', '.join(names))
 swaps = [(int(m.group(2), 16), int(m.group(3), 16), m.group(1), int(m.group(4), 16) if m.group(4) else None, int(m.group(5), 16) if m.group(5) else None)
          for m in re.finditer(r'^SWAP (\S+?)(?:\.obj)?: text \[0x([0-9a-f]+), 0x([0-9a-f]+)\) data (?:\[0x([0-9a-f]+), 0x([0-9a-f]+)\)|\w+)', log, re.M)]
 blocks = {m.group(1): (int(m.group(2), 16), int(m.group(3), 16), int(m.group(4), 16), int(m.group(5), 16))
@@ -52,8 +69,10 @@ if ok and not cf and not sf:
     print('PASS: identical outside .reloc; %d swapped files. Nothing to triage.' % len(swaps)); sys.exit(0)
 
 print('== 3 code: swapped files that moved')
-r = subprocess.run([sys.executable, '-I', ROOT + '/scripts/swap_shift.py', D + '/all.log', MAP, '-n', '4'], capture_output=True, text=True)
-ss = (r.stdout or r.stderr).strip().splitlines()
+if os.path.exists(MAP):
+    r = subprocess.run([sys.executable, '-I', ROOT + '/scripts/swap_shift.py', D + '/all.log', MAP, '-n', '4'], capture_output=True, text=True)
+    ss = (r.stdout or r.stderr).strip().splitlines()
+else: ss = ['no map (%s): the link produced nothing, see section 2' % os.path.relpath(MAP, ROOT)]
 for l in ss[:6]: print('  ' + l[:200])
 last = re.match(r'last swap at its retail address: (\S+)', ss[0]) if ss else None
 

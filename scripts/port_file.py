@@ -99,11 +99,58 @@ def place_data(text_addr):
     return best[0] if len(best) == 1 and score[best[0]] > 0 else None
 
 seg_text, seg_data = (m.group(1), m.group(2)) if m else (None, None)
+def place_o3():
+    """-> not None when nothing references the object's _DATA (quirk O3; data_help below handles it)."""
+    sys.path.insert(0, ROOT + '/scripts'); import omf_communal
+    return omf_communal.strip_unreferenced_data(ROOT + '/work/m4/%s.obj' % name)
 mt = re.match(r'\s*\S+\s+_TEXT ([0-9a-f]+)\s+_DATA x\d+', fw)
-if not m and mt and not bad:                                            # code whole, data ambiguous: place it by neighbours/pointers
+if not m and mt and not bad and place_o3() is None:                     # code whole, data ambiguous: place it by neighbours/pointers
     da = place_data(int(mt.group(1), 16))
     if da: seg_text, seg_data = mt.group(1), '%x' % da; print('_DATA placed at %s' % seg_data)
     else: print('_DATA not placed: no unique hit with matching pointers; choose by hand')
+def data_help(text_addr):
+    """Code whole, _DATA not found whole. Either nothing references the object's _DATA (quirk O3: retail has none, the relink leaves it
+    out; the swaps line names the file's own vtable), or the 1999 file's data differs: print the base(s) its code fixups imply and
+    the first difference at each, with the global that sits there. -> data address for the swaps line, '' for none, None if unknown."""
+    sys.path.insert(0, ROOT + '/scripts'); import obj_externs as oe, omf_communal as oc, obj_data, delink
+    obj = ROOT + '/work/m4/%s.obj' % name; pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
+    lo, hi = 0x6b4000, 1 << 32                                           # neighbours in tools/swaps.txt, by _TEXT address
+    for l in open(ROOT + '/tools/swaps.txt'):
+        f = l.split('#')[0].split()
+        if len(f) < 3 or f[0] == rel: continue
+        t, da = int(f[1], 16), int(f[2], 16)
+        if t < text_addr: lo = max(lo, da)
+        elif t > text_addr: hi = min(hi, da)
+    r = oc.strip_unreferenced_data(obj)
+    if r:
+        tmp = ROOT + '/work/m4/o3'; os.makedirs(tmp, exist_ok=True); o2 = tmp + '/%s.obj' % name; open(o2, 'wb').write(r[0])
+        oe.layout(o2); comm = dict(oe.layout.communals)
+        found, _ = oe.resolve(o2, {'_TEXT': text_addr}, pe)
+        own = sorted((min(v), n) for n, v in found.items() if n in comm and v and lo <= min(v) < hi)
+        print('_DATA: %d B %r that nothing references: retail has none (quirk O3), the relink leaves it out' % (len(r[1]), r[1][:24]))
+        if own: print('  data address = its own first data communal between the neighbours\' data: %s at %x' % (own[0][1], own[0][0])); return '%x' % own[0][0]
+        print('  no data communal of its own between the neighbours\' data (%x..%x): no data address; if the placement pass asks for one, give the next file\'s' % (lo, hi if hi < 1 << 32 else 0)); return ''
+    L, b = obj_data.segment_bytes(obj); _, pubs = oe.layout(obj)
+    dp = sorted((off, n) for n, (sn, off) in pubs.items() if sn == '_DATA')
+    fixed = {f[1] + k for f in oe.fixups(obj) if f[0] == '_DATA' for k in range(4)}
+    bases = sorted(oe.resolve(obj, {'_TEXT': text_addr}, pe)[0].get('_DATA', ()))
+    print('_DATA (%d B) does not occur whole; bases its code fixups imply: %s%s' % (L, ', '.join('%x' % x for x in bases) or 'none',
+          '  (several bases: a global the 1999 file has more or fewer between them)' if len(bases) > 1 else ''))
+    for base in bases[:3]:
+        rt = pe.read(base, L); diff = [i for i in range(L) if i not in fixed and rt[i] != b[i]]
+        if not diff: print('  %x: equal outside fixups (the difference is a pointer target)' % base); continue
+        i = diff[0]; at = [n for off, n in dp if off <= i]
+        print('  %x: %d bytes differ, first at +%d (%#x)%s\n     ours   %s\n     retail %s' % (base, len(diff), i, base + i,
+              ', at or after public %s' % at[-1] if at else '', b[i:i + 24].hex(' '), rt[i:i + 24].hex(' ')))
+    return None
+
+mn = re.search(r'_TEXT ([0-9a-f]+)\s+_DATA (\S+)', fw)
+if mn and not bad:
+    sys.path.insert(0, ROOT + '/scripts'); import omf_communal as _oc
+    o3 = _oc.strip_unreferenced_data(ROOT + '/work/m4/%s.obj' % name) is not None    # O3 overrides any byte hit of its unused literal
+    if o3 or not seg_data:
+        dh = data_help(int(mn.group(1), 16))
+        if dh is not None: seg_text, seg_data = mn.group(1), dh or '-'
 listed = any(l.split()[:1] == [rel] for l in open(ROOT + '/tools/swaps.txt') if not l.startswith('#'))
 if listed: print('already in tools/swaps.txt')
 elif seg_text and not bad: print('add to tools/swaps.txt:  %-32s %s %s' % (rel, seg_text, '' if seg_data == '-' else seg_data))

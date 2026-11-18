@@ -675,6 +675,21 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     tag `STER`, version 2), and no string `renderSimTerrain`. The line is now a comment (same line count, for `__LINE__`).
   `check_state --full`: ALL CHECKS PASSED, 202 files, 748374 B = 26.97% of game code; `reloc_pages.py`: 77 of 77.
 
+- **Tools after the O3 work, and four more files in (202 -> 206) (2026-11-18, eighth session).**
+  - `port_file.py`: when the code is whole and the data is not, it now reports why. An object whose `_DATA` nothing references
+    (O3) gets its swaps line with its own vtable as the data address (or none), and a byte hit of its unused literal is ignored
+    (grdHeight's `.dtb` "found" at 0x6fd965). Otherwise it prints the base(s) the code fixups imply and the first differing
+    offset at each, with the public there and 24 bytes of ours and retail.
+  - `relink_triage.py`: rules for `Error processing module X.OBJ` (looks for a record of 32768 B or more, quirk L8) and for
+    `Unresolved external` from a swapped object (names the files; they need their vtable as the data address); no traceback
+    when the link produced no map. `tools/check_state`: a trailing `# comment` on a swaps line is no longer read as the data address.
+  - **simPalette** (13 of 13): the new report showed the first difference at `_DATA`+6: retail's text is
+    `Unable to load Palette: %s` (0x6ec096, pushed at 0x57e9dc in `onAdd`), Tribes has a longer message. One string changed.
+  - **redbook, grdHRLM, simInteriorGrouping** (23, 40 and 9 functions, all exact before): parked as "`_DATA` overlaps the previous
+    file's". Their data was right all along (0x6f4bc0, 0x6fd940, 0x71769c); the overlap came from O3 neighbours that had been
+    placed on a string inside these files' data (grdHeight at 0x6fd965 = grdHRLM's data + 37). With O3 modelled they pass placement.
+  `check_state --full`: ALL CHECKS PASSED, 206 files, 760985 B = 27.43% of game code; `reloc_pages.py`: 78 of 78.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

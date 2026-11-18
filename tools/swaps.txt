@@ -111,7 +111,7 @@ recon/gfx/code/g_point.cpp 639b08
 recon/gfx/code/gdevice.cpp 625bec 
 recon/gfx/code/glLoader.cpp 633158 7026b4
 recon/terrain/code/grdEdgeTable.cpp 5df4b0 
-# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
+recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
 recon/terrain/code/grdHeight.cpp 5e1e44
 recon/window/code/gwEditBox.cpp 56a160 6ea76c
 recon/window/code/gwMain.cpp 56a2dc 6ea774
@@ -140,7 +140,7 @@ recon/ml/code/m_quat.cpp 64eb68
 recon/core/code/memstrm.cpp 56014c 
 # parked (delink_retail --prep-only fails placement): recon/interior/code/polyBSPClip.cpp 601658 
 recon/gfx/code/r_draw.cpp 63bd10 
-# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/redbook.cpp 5a48dc 6f4bc0
+recon/simobjects/code/redbook.cpp 5a48dc 6f4bc0
 recon/core/code/registry.cpp 55cf28 6e98c8
 recon/core/code/resDictionary.cpp 560390 
 recon/core/code/rlerstrm.cpp 561a54 
@@ -157,7 +157,7 @@ recon/simobjects/code/simFire.cpp 68d714 716b10
 # parked (delink_retail --prep-only fails placement): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
 recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
-# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
+recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
 recon/sim/code/simLightGrp.cpp 58405c 6ec834
 # parked (delink_retail --prep-only fails placement): recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
 recon/sim/code/simSetIterator.cpp 5913ac 
@@ -202,7 +202,7 @@ recon/simgui/code/simGuiTextWrap.cpp 5cc1a4 6f9a68
 recon/common/code/BWEditNet.cpp 6a539c 71a8a8
 recon/common/code/BayesNode.cpp 6a1144 719e80
 recon/simobjects/code/simMovingInterior.cpp 6969ec 71721c
-# parked (data differs: its 131-character message string at _DATA+6 does not occur in retail, the other strings do; needs the 1999 text, B2/B3 list): recon/sim/code/simPalette.cpp 57e824 
+recon/sim/code/simPalette.cpp 57e824 6ec090
 # B2 (2026-11-18, sixth session)
 recon/simgui/code/simGuiDelegate.cpp     5bd0e0 6f670c
 recon/simgui/code/simGuiEditCtrl.cpp     5bb0f0 6f655c

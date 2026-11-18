@@ -31,7 +31,7 @@ if [ "$1" = "--full" ] || [ "$1" = "--m4" ]; then
     fi
     # C++ files (bcc32, calibrated flags): 4 at a time, and only the files whose source, private headers or flags changed (work/m4/*.key)
     $PY scripts/recon_build_all.py tools/swaps.txt -j 4 >> work/m4/failures 2> work/m4/build.log
-    grep -v '^#' tools/swaps.txt | while read src t d; do   # the order of all.swaps is the order of tools/swaps.txt (link-relevant)
+    grep -v '^#' tools/swaps.txt | sed 's/[[:space:]]*#.*//' | while read src t d; do   # the order of all.swaps is the order of tools/swaps.txt (link-relevant)
       [ -f "$src" ] || continue
       n=$(basename "$src" .cpp)
       echo "work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d}" >> work/m4/all.swaps

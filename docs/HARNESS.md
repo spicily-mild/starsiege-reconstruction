@@ -68,3 +68,5 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/tool_index.py [--match]` | Which engine files the Dynamix tool binaries contain (`tables/tool_index.csv`). |
 | `scripts/obj_externs.py: fixups(obj)` | Every fixup of an object with its target name (used by vtable_check and objdis). |
 | `scripts/obj_data.py OBJ... [--literal-only]` | An object's `_DATA` and the offsets its code references; `--literal-only` lists the objects whose `_DATA` nothing references (quirk O3: retail has no `_DATA` for them). Added 2026-11-18, eighth session. |
+| `scripts/port_file.py` (data report) | Code whole, data not: O3 files get their vtable as the data address; otherwise the bases the code implies and the first difference at each. Eighth session. |
+| `scripts/relink_triage.py` (linker rules) | `Error processing module` (a record of 32768 B or more) and `Unresolved external` from a swapped object (needs its vtable address). Eighth session. |
