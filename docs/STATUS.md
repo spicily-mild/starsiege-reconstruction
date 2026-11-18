@@ -1,20 +1,21 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Eighth session (2026-11-18), paused by the owner after one result:** E2 narrowed to quirk O3 (an unreferenced `_DATA` has no copy
-in retail); no file added; `check_state --full` ALL CHECKS PASSED on the committed state. Nothing is in progress. Before that:
-**Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+**Eighth session (2026-11-18), in progress.** Done and committed: E2 solved as quirk O3 (retail has no `_DATA` for an object whose
+`_DATA` nothing references; the relink leaves it out, owner's decision), 15 files in (186 -> 201); ILINK32 record limit found and
+avoided (quirk L8). `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
+`CLAUDE.md`. Before that: **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 185 active, 29 parked | swaps_batch_wip.txt: 185 active, 29 parked
-- last relink (2026-11-18 16:49, 186 swapped files): PASS, identical outside .reloc
-- from source: 186 files: 697893 B = 25.15% of game code, 67229 B = 16.05% of game data from source
-- status table: functions: lib 701, matching 3901, unstarted 8774
-- status table: BYTES matching: 661458 of 2774280 reconstructable (23.843%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 200 active, 14 parked | swaps_batch_wip.txt: 200 active, 14 parked
+- last relink (2026-11-18 18:47, 201 swapped files): PASS, identical outside .reloc
+- from source: 201 files: 722306 B = 26.03% of game code, 69849 B = 16.68% of game data from source
+- status table: functions: lib 701, matching 4085, unstarted 8590
+- status table: BYTES matching: 683134 of 2774280 reconstructable (24.624%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 68, same order as retail: 68
+- reloc pages fully inside recon files 71, same order as retail: 71
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -48,10 +49,8 @@ class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offse
 NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
-1. E2 / quirk O3: **owner decided (2026-11-18): yes**. The relink strips a swapped object's `_DATA` when nothing references it
-   (no fixup from its code or communals, no public; `scripts/obj_data.py --literal-only`), as a documented model of the 1999
-   toolchain, like the communals it already drops (`delink_retail.py`, `omf_communal.drop_communals`). Then unpark the 15 files
-   (give them no data address; some parked lines still name a wrong one, e.g. grdHeight 6fd965), one `--m4` per batch, `--full`, commit. The C++ stays the developers' code.
+1. DONE this session: O3 (PROGRESS_LOG, eighth session). Left of that family: redbook, grdHRLM, simInteriorGrouping (their `_DATA`
+   is referenced but overlaps the previous file's in retail: not O3, not examined).
 2. simTerrain `calcIntensity` (about 24 KB once the file is whole).
 3. MissionEditor (vtable difference, then the two functions).
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.

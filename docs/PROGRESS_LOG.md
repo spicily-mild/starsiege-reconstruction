@@ -643,6 +643,25 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   - Not found: any 1999 source difference (no `differences_1999.csv` row). Getting the 15 parked files in needs a decision (STATUS).
   `check_state --full` with the rewritten parked reasons: ALL CHECKS PASSED, 186 files (unchanged).
 
+- **O3 modelled in the relink; 15 files swapped in (186 -> 201) (2026-11-18, eighth session).** Owner's decision: the relink may
+  leave out a swapped object's `_DATA` when nothing references it, as a model of the 1999 toolchain (the C++ is unchanged).
+  - `omf_communal.strip_unreferenced_data(path)`: returns the object without the segment's bytes (SEGDEF kept with length 0) when
+    `_DATA` holds no public, no fixup site, and no fixup anywhere targets it. `delink_retail.py` applies it to every swap and
+    links the copy in `work/m4/o3/`; it prints one `O3:` line per file. Of the 186 files already in, none qualifies.
+  - Data addresses: a file's swaps line names its own vtable (found from its code's fixups: `@SimGui@ArrayCtrl@3` 0x6f6718,
+    `@SimGui@TextWrap@3` 0x6f9a68, `@SimGui@Slider@3` 0x6f9bb8, `@SimGui@HelpCtrl@3` 0x6f642c, `@SimGui@ProgressCtrl@3` 0x6f903c,
+    `@SimGui@TimerCtrl@3` 0x6f93cc, `@SimSmoke@3` 0x716a54, `@SimMovingInterior@3` 0x71721c, `@SimPlaceContainer@3` 0x6f5950,
+    `@BayesNode@3` 0x719e80). Without it the vtable stays in a delinked piece and the link fails (`Unresolved external
+    SimGui::ProgressCtrl::getClass()`, or trap 17 for the piece at 0x6f642c). simGuiTestCtrl, simDropPoint, shadowRenderImage and
+    grdHeight have no vtable of their own and no data address; BWEditNet has the next file's (0x71a8a8, zero length).
+  - **New linker limit (quirk L8):** with simGuiArrayCtrl the link stopped with `Error processing module G00.OBJ`. Cause, found by
+    re-linking by hand in `work/retail_relink`: the first delinked piece's single EXTDEF record had grown to 32,903 bytes
+    (948 names); ILINK32 fails at 32,768. `scripts/delink.py` now writes EXTDEF and PUBDEF records of about 1,000 bytes; the
+    committed 186-file relink is unchanged by it (same verdict).
+  - Files: simGuiArrayCtrl, simGuiTestCtrl, simGuiTextWrap, simGuiSlider, SimGuiHelpCtrl, simGuiProgressCtrl, simGuiTimerCtrl,
+    simDropPoint, simSmoke, shadowRenderImage, simMovingInterior, SimPlaceContainer, grdHeight, BayesNode, BWEditNet.
+  `check_state --full`: ALL CHECKS PASSED, 201 files, 722306 B = 26.03% of game code; `reloc_pages.py`: 71 of 71.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

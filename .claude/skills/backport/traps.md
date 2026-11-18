@@ -34,7 +34,7 @@ A step of -N at an anchor: N bytes too few were laid out in the span before it; 
   vtable. Since 2026-11-18 the delinker requires retail to relocate exactly the communal's fixup dwords and the fixup targets to agree
   with what other swaps' fixups establish (`KNOWN`). If a new case appears, compare the swap's data range in `work/m4/prep.log` with
   the file's own `_DATA` length: a range longer than `_DATA` plus the vtables its own code references is suspect.
-- **Unreferenced `_DATA` (O3, the "shared-string" case)**: `.venv/bin/python -I scripts/obj_data.py --literal-only work/m4/NAME.obj` prints the object if nothing (no fixup from its code or communals, no public) points into its `_DATA`. Retail has **no** `_DATA` for such a file: its vtables follow the previous file's data directly. A matching string nearby belongs to a neighbour (0x6f6710 is simGuiDelegate's, 0x6f98f0 simGuiTextList's, 0x715270 simMovingShape's). Park it with that reason and no data address; the delinker refuses a claimed copy (placement pass, D3). Not caused by PCH, batch compiles, `-d` or include paths (eighth session).
+- **Unreferenced `_DATA` (O3, the "shared-string" case)**: an object whose `_DATA` nothing references (no fixup from its code or communals, no public; `.venv/bin/python -I scripts/obj_data.py --literal-only work/m4/NAME.obj`) has no `_DATA` in retail. The delinker leaves that segment out by itself (`O3:` line in `work/m4/prep.log`). Its swaps line gives **the address of the file's own vtable** as the data address (a zero-length `_DATA`; the vtable and what follows are kept), never a matching string nearby (that belongs to a neighbour). With no data address the vtable stays in a delinked piece: the link then fails with `Unresolved external ...getClass()` or trap 17. A file with no vtable of its own (simGuiTestCtrl, grdHeight) needs no data address; if the placement pass then asks for one, give the next file's data address (BWEditNet).
 - `_DATA` must occur whole in retail: differences are usually `__FILE__` (compile from the library folder; `recon_build.py` does),
   unused globals, or strings.
 
@@ -50,6 +50,7 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - New patterns go into `docs/BORLAND_QUIRKS.md`.
 
 ## Tooling traps
+- `Error processing module G00.OBJ` from ILINK32 with no other message: a record of 32,768 bytes or more (quirk L8). The delinker now splits EXTDEF and PUBDEF; if it comes back, look for another long record (`omf.records`).
 - A VERDICT test must match `, 0 of them outside .reloc` with the comma (plain `0 of them` also matches `124130 of them`).
 - `tables/rtti_classes.csv`, the Ghidra export and `verified_matches.csv` use **1.004** addresses (reference builds only; retail 1.000 is the only target). Retail 1.000: `work/out1000/`,
   `tables/rtti_classes_retail.csv`, `tables/function_names_retail.csv`, `data/ghidra_export_retail`.

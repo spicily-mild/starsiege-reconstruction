@@ -221,13 +221,25 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), 
     for i in sorted(fix):
         for off, m, tm, tgt in sorted(fix[i]):
             if tm == 2: ext(tgt)
-    if externs: o += omf.extdef([(n, 0) for n in externs])
+    # one EXTDEF record per 1000 bytes of names: ILINK32 fails with "Error processing module" on a record of 32768 bytes or more (2026-11-18,
+    # eighth session: g00.obj's single EXTDEF reached 32903 B when simGuiArrayCtrl's 15 method names were added; 32,6xx B had linked).
+    # External indices run on across records, so nothing else changes.
+    ex_, sz_ = [], 0
+    for n in externs:
+        if ex_ and sz_ + len(n) + 2 > 1000: o += omf.extdef(ex_); ex_, sz_ = [], 0
+        ex_.append((n, 0)); sz_ += len(n) + 2
+    if ex_: o += omf.extdef(ex_)
     pubs = {}
     for nm, a in publics:
         i = seg_of(a)
         if i is None: raise ValueError('public %s at %#x is outside the TU' % (nm, a))
         pubs.setdefault(i, []).append((nm, a - segs[i].start, 0))
-    for i in sorted(pubs): o += omf.pubdef(0, i + 1, pubs[i], big=big)
+    for i in sorted(pubs):                                               # PUBDEF records split the same way (same limit)
+        pb_, sz_ = [], 0
+        for e_ in pubs[i]:
+            if pb_ and sz_ + len(e_[0]) + 6 > 1000: o += omf.pubdef(0, i + 1, pb_, big=big); pb_, sz_ = [], 0
+            pb_.append(e_); sz_ += len(e_[0]) + 6
+        if pb_: o += omf.pubdef(0, i + 1, pb_, big=big)
     for nm in exports: o += omf.encode(0x88, bytes([0x40, 0xA0, 0x02, 0x00, len(nm)]) + nm.encode('latin1') + b'\0')
     for i, s in enumerate(segs):
         if s.bss: continue

@@ -106,6 +106,43 @@ def drop_communals(data, names):
         out.append(omf.encode(t, b))
     return b''.join(out), sorted(names & set(virt.values()))
 
+def strip_unreferenced_data(path, seg='_DATA'):
+    """Quirk O3 (docs/BORLAND_QUIRKS.md; owner's decision 2026-11-18): retail has no _DATA for an object whose _DATA nothing references
+    (a header's default-argument literal such as ".sae" that the file never uses). bcc32 5.02 + ILINK32 keep such a segment, so the
+    relink models the 1999 toolchain by removing it. -> (new object bytes, removed bytes) when SEG is not empty, holds no public,
+    no fixup site, and no fixup anywhere targets it; else None. The SEGDEF stays with length 0 (indices do not change)."""
+    import obj_externs
+    lens, pubs = obj_externs.layout(path)
+    if not lens.get(seg) or any(sn == seg for sn, _ in pubs.values()): return None
+    if any(f[0] == seg or (f[3] == 'seg' and f[4] == seg) for f in obj_externs.fixups(path)): return None
+    data = open(path, 'rb').read(); out = []; lnames = ['']; nseg = 0; si = None; dropping = False; gone = bytearray()
+    for t, b, _ in omf.records(data):
+        if t == 0x96:
+            k = 0
+            while k < len(b): n = b[k]; lnames.append(b[k + 1:k + 1 + n].decode('latin-1')); k += 1 + n
+        elif t in (0x98, 0x99):
+            nseg += 1; w = 2 if t == 0x98 else 4; k = 1 + w
+            assert b[0] >> 5, 'absolute segment'
+            ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1])
+            if lnames[ni] == seg:
+                si = nseg; out.append(omf.encode(t, b[:1] + bytes(w) + b[k:])); continue
+        elif t in (0xA0, 0xA1, 0xA2, 0xA3):
+            v, k = _idx(b, 0); dropping = v == si
+            if dropping:
+                assert t in (0xA0, 0xA1), 'LIDATA in an unreferenced segment'
+                off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; body = b[k + (4 if t == 0xA1 else 2):]
+                if len(gone) < off + len(body): gone.extend(bytes(off + len(body) - len(gone)))
+                gone[off:off + len(body)] = body
+                continue
+        elif t in (0x9C, 0x9D) and dropping:
+            items = [it for it in omf.fixupp_items(b, t == 0x9D) if it[0] == 'thread']
+            assert len(items) == len(omf.fixupp_items(b, t == 0x9D)), 'fixup inside a segment that obj_externs.fixups saw none in'
+            if items: out.append(omf.fixupp_encode(items, t == 0x9D))
+            continue
+        out.append(omf.encode(t, b))
+    assert si is not None
+    return b''.join(out), bytes(gone)
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     import obj_externs

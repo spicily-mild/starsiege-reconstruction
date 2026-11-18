@@ -73,7 +73,7 @@ recon/sim/code/simNetObject.cpp  58ba20 6ed2dc
 recon/common/code/simShapePlugin.cpp 675984 71511c
 recon/sim/code/simTagDictionary.cpp 591348
 recon/simobjects/code/soundFXBuffer.cpp 5aff20 6f5540
-# parked (O3 unreferenced _DATA: its 8 B ".sae" has no copy in retail; its vtable 0x6f6718 follows simGuiDelegate's data 0x6f670c): recon/simgui/code/simGuiArrayCtrl.cpp 5bd100
+recon/simgui/code/simGuiArrayCtrl.cpp 5bd100 6f6718
 recon/simgui/code/simGuiActiveCtrl.cpp 5bcb58 6f65a8
 recon/gfx/code/g_ddraw.cpp       637418 704128
 # parked (trap 17: swapping it cuts off simWinConsolePlugin 0x598e64-0x5995c0, which nothing references, and ILINK32 drops it): recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
@@ -112,7 +112,7 @@ recon/gfx/code/gdevice.cpp 625bec
 recon/gfx/code/glLoader.cpp 633158 7026b4
 recon/terrain/code/grdEdgeTable.cpp 5df4b0 
 # parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
-# parked (shared-string _DATA: its 8 B ".dtb" string has no copy of its own in retail; 6fd965 is inside another file's data, relink -8 B): recon/terrain/code/grdHeight.cpp 5e1e44 6fd965
+recon/terrain/code/grdHeight.cpp 5e1e44
 recon/window/code/gwEditBox.cpp 56a160 6ea76c
 recon/window/code/gwMain.cpp 56a2dc 6ea774
 recon/window/code/gwMenu.cpp 56a72c 
@@ -155,7 +155,7 @@ recon/simobjects/code/simExplosionCloud.cpp 683058 716108
 recon/simobjects/code/simExplosionTable.cpp 682988 71603c
 recon/simobjects/code/simFire.cpp 68d714 716b10
 # parked (delink_retail --prep-only fails placement): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
-# parked (O3 unreferenced _DATA: its 8 B ".sae" has no copy in retail; its vtables follow simGuiArrayCtrl's): recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
+recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
 # parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
 recon/sim/code/simLightGrp.cpp 58405c 6ec834
@@ -191,17 +191,17 @@ recon/sim/code/inspect.cpp               591dd0
 recon/gfx/code/p_edge.cpp                6415ac 
 recon/ts3/code/ts_light.cpp              60984c 
 # B1 (2026-11-18, sixth session): all functions exact, parked for their _DATA. Addresses: _TEXT, then _DATA where a copy exists.
-# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f62f8..6f65a8): recon/simgui/code/SimGuiHelpCtrl.cpp 5bafcc 
-# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 714e28..714ff8): recon/common/code/simDropPoint.cpp 674204 
-# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f6e04..6f94f0): recon/simgui/code/simGuiProgressCtrl.cpp 5c5064 
-# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f6e04..6f94f0): recon/simgui/code/simGuiTimerCtrl.cpp 5c7ec8 
-# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 716108..716b10): recon/simobjects/code/simSmoke.cpp 68cf04 
-# parked (shared-string _DATA: its 16 B ".dtb/.dtf/.sae" strings have 8 copies in retail, none between its neighbours' data 7155cc..715704): recon/common/code/shadowRenderImage.cpp 67fc60 
-# parked (O3 unreferenced _DATA: its 8 B ".sae" has no copy in retail; its vtables follow simGuiTextWrap's): recon/simgui/code/simGuiSlider.cpp 5ccc74
-# parked (O3 unreferenced _DATA: its 8 B ".sae" has no copy in retail; 0x6f98f0 is simGuiTextList's, read at 0x6f98f5): recon/simgui/code/simGuiTextWrap.cpp 5cc1a4
-# parked (shared-string _DATA: its 8 B ".bay" string plus padding does not occur in retail; ".bay" occurs 6 times, never zero-padded to 8): recon/common/code/BWEditNet.cpp 6a539c 
-# parked (shared-string _DATA: its 8 B ".bay" string plus padding does not occur in retail; ".bay" occurs 6 times, never zero-padded to 8): recon/common/code/BayesNode.cpp 6a1144 
-# parked (O3 unreferenced _DATA: its 16 B "IDMITR_*" + ".sae" have no copy in retail; its vtables follow SimInterior's, about 0x717220; 0x715270 is simMovingShape's): recon/simobjects/code/simMovingInterior.cpp 6969ec
+recon/simgui/code/SimGuiHelpCtrl.cpp 5bafcc 6f642c
+recon/common/code/simDropPoint.cpp 674204
+recon/simgui/code/simGuiProgressCtrl.cpp 5c5064 6f903c
+recon/simgui/code/simGuiTimerCtrl.cpp 5c7ec8 6f93cc
+recon/simobjects/code/simSmoke.cpp 68cf04 716a54
+recon/common/code/shadowRenderImage.cpp 67fc60
+recon/simgui/code/simGuiSlider.cpp 5ccc74 6f9bb8
+recon/simgui/code/simGuiTextWrap.cpp 5cc1a4 6f9a68
+recon/common/code/BWEditNet.cpp 6a539c 71a8a8
+recon/common/code/BayesNode.cpp 6a1144 719e80
+recon/simobjects/code/simMovingInterior.cpp 6969ec 71721c
 # parked (data differs: its 131-character message string at _DATA+6 does not occur in retail, the other strings do; needs the 1999 text, B2/B3 list): recon/sim/code/simPalette.cpp 57e824 
 # B2 (2026-11-18, sixth session)
 recon/simgui/code/simGuiDelegate.cpp     5bd0e0 6f670c
@@ -213,6 +213,6 @@ recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
 # parked (tbarCallback frame 0x104 vs retail 0xc: compiler-state quirk C10, BORLAND_QUIRKS; FlistToolButtons frame 0x14 vs 0x54): recon/simobjects/code/toolPlugin.cpp 5a0614 6f2bb4
 recon/ts3/code/ts_shapeInst.cpp  61a31c 70093c
 recon/simobjects/code/simdebris.cpp 684e94 7161cc
-# parked (shared-string _DATA: 12 B ".dtb"/".dtf", 2 hits, none between the neighbours' data; code 10/10 exact with the 1999 SimTerrain layout): recon/simobjects/code/SimPlaceContainer.cpp 5b227c
+recon/simobjects/code/SimPlaceContainer.cpp 5b227c 6f5950
 # parked (61/62: calcIntensity 0x570d58 differs in local stack slots and two expressions; see PROGRESS_LOG seventh session): recon/sim/code/simTerrain.cpp 56bfa4
 recon/core/code/volstrm.cpp      562568 6e9ff8

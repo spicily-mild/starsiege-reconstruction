@@ -273,6 +273,17 @@ for k, x in enumerate(sys.argv):
         for l in open(sys.argv[k + 1]):
             f = l.split('#')[0].split()
             if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
+# Quirk O3 (docs/BORLAND_QUIRKS.md; owner's decision 2026-11-18): retail has no _DATA for an object whose _DATA nothing references (an
+# unused header literal such as ".sae"); bcc32 5.02 + ILINK32 keep it. Model of the 1999 toolchain: such a swapped object is linked from a
+# copy without that segment (work/m4/o3/NAME.obj; the compiled object is not changed). Its swaps line gives no _DATA, or the address of
+# its first vtable (a zero-length _DATA: the communals it keeps follow).
+import omf_communal as _oc
+for k_, (o, pl) in enumerate(swap_args):
+    r_ = _oc.strip_unreferenced_data(o)
+    if r_:
+        d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
+        open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl)
+        print('O3: %s: unreferenced _DATA (%d B, %r) left out, as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
 # What the swaps' own fixups say about where symbols are in retail (authoritative: a fixup site was read), collected over ALL swaps
 # before any is prepared. prep_swap uses it to refuse a communal located only by its bytes (the weak method) at another address.
 KNOWN = {}
