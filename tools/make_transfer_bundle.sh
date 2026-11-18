@@ -23,9 +23,9 @@ echo "packing project ..."
 tar -C "$PARENT" -czf "$OUT/starsiege_project.tar.gz" --exclude="$NAME/work" --exclude="$NAME/.venv" --exclude='__pycache__' "$NAME"
 echo "packing Borland tools ..."
 tar -C "$HOME/.wine-bc5/drive_c" -czf "$OUT/bc5_tools.tar.gz" BC5 TASM
-KEY=$(echo "$ROOT" | sed 's|/|-|g')
+KEY=$(echo "$ROOT" | sed 's|[^A-Za-z0-9]|-|g')        # Claude Code's folder name: every non-alphanumeric character -> '-'
 if [ -d "$HOME/.claude/projects/$KEY" ]; then
-  echo "packing Claude history ..."; tar -C "$HOME/.claude/projects" -czf "$OUT/claude_history.tar.gz" "$KEY"
+  echo "packing Claude history ..."; tar -C "$HOME/.claude/projects" -czf "$OUT/claude_history.tar.gz" -- "$KEY"   # the name starts with '-'  
 fi
 {
   echo "Starsiege project transfer bundle, made $(date -u +%Y-%m-%dT%H:%MZ) on $(hostname)"
