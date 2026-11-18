@@ -9,6 +9,7 @@
 //
 //------------------------------------------------------------------------------
 
+#include <typeinfo.h>
 #include "MissionEditor.h"
 #include "ts_camera.h"
 #include "m_mul.h"
@@ -499,7 +500,8 @@ char* MissionEditor::handleItemNameChange( HTREEITEM hItem, char *name )
    obj->assignName( name );
 	unlockManager();
 
-   name = (char*)avar("%4i,\"%s\", %s",obj->getId(),name,obj->getClassName());
+   // reconstruction (1999): retail 0x69af2f names the class with typeid (quirk C8)
+   name = (char*)avar("%4i,\"%s\", %s",obj->getId(),name,typeid(*obj).name());
 
    return name;
 }   
