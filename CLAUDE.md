@@ -35,6 +35,9 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
   that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
   paths as arguments.
 - Durable findings go in `docs/` and `tables/`; keep `docs/HANDOFF.md` current (status, next steps).
+- **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
+  next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the
+  evidence in a comment, and needs no owner answer. A 1999 difference also gets a row in `tables/differences_1999.csv`.
 - Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
 
 ## Layout

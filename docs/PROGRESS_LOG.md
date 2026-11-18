@@ -617,6 +617,22 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     itrlight (0-1): their Tribes text is not the tools' text yet, so the tools are a reference for those back-ports only.
   `check_state --full` after the tool changes (obj_externs.py is imported by the delinker): ALL CHECKS PASSED, 186 files.
 
+## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
+**Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
+with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run in the seventh session after ts_partInstance: ALL CHECKS PASSED, 180 files.
+
+**What changed this session** (details: `PROGRESS_LOG.md`, the eight entries dated sixth session).
+- A3: Ghidra retail export `data/ghidra_export_retail/` has 13,918 functions (12,316 of 13,376 table rows = 92.08%; the rest are 741
+  type descriptors, 316 thunks, 3 rows that are not function starts: `scripts/export_gaps.py`, `tables/export_gaps.csv`).
+- B1: 8 all-exact files swapped in (a zero `_DATA` is placed from the object's fixups when the swaps line gives no address), 12 parked.
+- B2: simGuiEditCtrl (two 1999 differences) and simGuiDelegate swapped in; five files need 1999 class layouts (escalations above).
+- C1: `scripts/tool_compare.py`; no function of three calibration files is found in the tool binaries (debug-configuration builds).
+- C2: everything in `data/archive` examined or accounted for (`RELEASE_BUILDS.md`); `data/extract/`; 15 game builds in `data/builds`;
+  `tables/evidence_builds.csv` has 107 distinct exes/dlls; no debug information, no source, map, object or library files.
+- D1-D3: `check_state` compiles 4 at a time and skips unchanged files (`rm work/m4/*.key` forces all); the guard hook blocks only
+  real writes (`sh scripts/hook_test.sh` must print 10 of 10); `--prep-only` fails shared-string `_DATA` placements (14 of 17 parked).
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
