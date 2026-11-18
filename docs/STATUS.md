@@ -1,12 +1,14 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
+**Eighth session (2026-11-18), paused by the owner after one result:** E2 narrowed to quirk O3 (an unreferenced `_DATA` has no copy
+in retail); no file added; `check_state --full` ALL CHECKS PASSED on the committed state. Nothing is in progress. Before that:
 **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 185 active, 29 parked | swaps_batch_wip.txt: 185 active, 29 parked
-- last relink (2026-11-18 16:28, 186 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 16:49, 186 swapped files): PASS, identical outside .reloc
 - from source: 186 files: 697893 B = 25.15% of game code, 67229 B = 16.05% of game data from source
 - status table: functions: lib 701, matching 3901, unstarted 8774
 - status table: BYTES matching: 661458 of 2774280 reconstructable (23.843%); libraries (linked from the original .lib) 54008 B excluded
@@ -46,8 +48,9 @@ class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offse
 NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
-1. E2, the shared-string `_DATA` question: 12 parked files have fully exact code and wait only on it (about 30 KB;
-   `next_targets.py`, quirks O3 and L3, backport `traps.md`). The most valuable open question.
+1. E2 (shared-string `_DATA`), narrowed this session (PROGRESS_LOG, eighth session; quirk O3): retail has **no `_DATA` for an object
+   whose `_DATA` nothing references** (`scripts/obj_data.py --literal-only`); 15 parked files with exact code wait on it. Not PCH,
+   batch compiles, `-d` or include paths. Waits on the owner question below; meanwhile skip to item 2.
 2. simTerrain `calcIntensity` (about 24 KB once the file is whole).
 3. MissionEditor (vtable difference, then the two functions).
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
@@ -60,6 +63,8 @@ NAME --disp-all`, then `xref.py --member`.
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
+**Pending owner questions:** (1) O3: may the relink strip an unreferenced `_DATA` from a swapped object (like the communals it
+already drops), as a documented model of the 1999 toolchain? That would bring in 15 parked files with exact code. The other way
+is to find the 1999 compiler release (T1). (2) Commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936G free.

@@ -617,6 +617,32 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     itrlight (0-1): their Tribes text is not the tools' text yet, so the tools are a reference for those back-ports only.
   `check_state --full` after the tool changes (obj_externs.py is imported by the delinker): ALL CHECKS PASSED, 186 files.
 
+- **E2, the shared-string `_DATA` question: the cause is narrowed to one rule; nothing swapped in (2026-11-18, eighth session).**
+  - Where the strings come from: default arguments of inline constructors in headers, `ResourceTypeSimActionMap(const char *ext =
+    ".sae")` (simAction.h; reached through simCanvas.h or simWorld.h), likewise grdBlock.h `.dtb`, grdFile.h `.dtf`, BayesNet.h `.bay`.
+    bcc32 puts the literal into the `_DATA` of every object that includes the header, used or not. Retail has 217 `.sae`, 160 `.dtf`,
+    148 `.dtb`, 8 `.bay` copies.
+  - Ruled out, each with a scratch compile under `work/pchx/`: (1) **precompiled headers**. The Dynamix makefile builds a library's
+    PCH from `pch.cpp` (`#include <sim.h>`, `-H=lib.pch -H`) and compiles the rest with `-H=$(PCH) -Hu`. A stale-header test (a
+    header's literal changed after the PCH was built, file timestamp kept; `-Hu` produced the old literal) shows the PCH is really
+    used, and the literal is still emitted. (2) **One bcc32 call for many files** (the makefile passes all sources at once): no
+    change. (3) `-d` / `-d-`: no change. (4) **Include paths**: swapped-in, matching files (simGuiActiveCtrl, simGuiCtrl, ...)
+    reach simAction.h by exactly the same path (`simGuiCtrl.h > simGuiCanvas.h > simCanvas.h`) as the parked ones.
+  - **The rule** (`.venv/bin/python -I scripts/obj_data.py --literal-only work/m4/*.obj`, new): 17 objects have a `_DATA` that nothing
+    references (no fixup from their code or communals, no public). Every one checked has **no `_DATA` in retail**: by L2 its vtables
+    follow the previous file's data directly (simGuiArrayCtrl's `@SimGui@ArrayCtrl@3` at 0x6f6718 right after simGuiDelegate's
+    12 B at 0x6f670c; simGuiTestCtrl's after simGuiArrayCtrl's; simGuiSlider's after simGuiTextWrap's; SimMovingInterior's after
+    SimInterior's, about 0x717220). No swapped-in file is such an object. Every literal-only block retail keeps is referenced or
+    public: 0x6f670c (simGuiDelegate, public `SimGui::DelegateLinkFlag` + `.sae`), 0x6f98f0 (simGuiTextList: `.sae` + `""` at +5,
+    read via 0x6f98f5), 0x6ce6f0 (Starsiege-only GUI code, read via 0x6ce6f5/6); 0x6c6f6c and 0x6dd344 are inside longer data. So
+    the 1999 toolchain dropped an unreferenced `_DATA`; bcc32 5.02 + ILINK32 keep it (compiler release or linker: open; T1).
+  - Corrections: simGuiArrayCtrl and simGuiTextWrap were parked on copies that belong to simGuiDelegate and simGuiTextList (a test
+    unparking both with a loosened placement guard: `--m4` placement failed, "data at 0x6f6710 overlaps simGuiDelegate"; guard and
+    swaps reverted). simMovingInterior's parked line named 0x715270, which is simMovingShape's data (`IDMITR_*`, `.sae`,
+    `SimShapeOldFormat`). Parked reasons rewritten. simContainer and simGuiComboBox (not finished) are also such objects.
+  - Not found: any 1999 source difference (no `differences_1999.csv` row). Getting the 15 parked files in needs a decision (STATUS).
+  `check_state --full` with the rewritten parked reasons: ALL CHECKS PASSED, 186 files (unchanged).
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

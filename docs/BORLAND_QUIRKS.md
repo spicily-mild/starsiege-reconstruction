@@ -24,7 +24,7 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 |---|---|---|
 | O1 | Inline functions, template members, vtables and type descriptors are **communals** (Borland virtual segments, `COMDEF 0xB0`), one per name, in the object's own order. | `scripts/obj_externs.py`, `scripts/omf_communal.py` |
 | O2 | A vtable communal is `[type descriptor][0][0][slot...]`: outside its fixups it is all zero. It cannot be located in retail by its bytes alone. | 2026-11-18: `@TS@RenderItem@3` (20 B) matched zero bytes after `terrainPlugin`'s data and the start of `SimCollideable`'s 192 B vtable |
-| O3 | A short string defined in a shared header gives every including object its own `_DATA` copy when compiled now, but retail has no such copy for some files (`.sae`, `.dtb`). Cause open (1999 header difference or precompiled headers). | parked files in `tools/swaps.txt` |
+| O3 | **An object whose `_DATA` nothing references has no `_DATA` in retail.** A string literal in a default argument of an inline function in a header (`ResourceTypeSimActionMap(const char *ext = ".sae")`, also `.dtb`, `.dtf`, `.bay`) goes into the `_DATA` of every object that includes the header, used or not (retail: 217 `.sae`, 160 `.dtf`, 148 `.dtb`, 8 `.bay` copies, all in objects with other data). Our objects whose whole `_DATA` has no fixup from their code or communals and no public (`scripts/obj_data.py --literal-only`): every one checked has no `_DATA` in retail (its vtables follow the previous file's data directly), and no swapped-in file is such an object. Every literal-only block retail keeps is referenced (simGuiTextList 0x6f98f0: `""` at +5, read via 0x6f98f5; Starsiege GUI 0x6ce6f0) or holds a public (simGuiDelegate 0x6f670c). Our bcc32 5.02 + ILINK32 keep such a segment, so swapping such a file shifts all data after it by that length: a compiler-release or linker difference (T1). Ruled out: precompiled headers, one bcc32 call for many files, `-d`/`-d-`, a different include path. | `PROGRESS_LOG.md`, eighth-session entry; parked lines in `tools/swaps.txt` |
 
 ## 3. Linking (ILINK32, linker version 2.25 in the PE header)
 | # | Behaviour | Evidence |
@@ -44,6 +44,6 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 
 ## 5. Open questions
 - L3: what kept unreferenced code in the 1999 link (library extraction order, a different linker option, or references we do not model).
-- O3: why some files have no copy of a shared-header string.
+- O3: what dropped unreferenced `_DATA` in 1999 (compiler release or linker); how to reproduce it in the relink (owner question in STATUS).
 - The `.reloc` order rule for the delinked remainder (L4): solved in practice for pages fully inside recon files.
 - x87 stack order, register choice and `switch` jump-table layout for code with no Tribes source: no cases solved yet (plan §6).

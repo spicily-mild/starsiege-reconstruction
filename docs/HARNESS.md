@@ -67,4 +67,4 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/status_update.py [--check]` | Rewrites the figures block of `docs/STATUS.md` from the tools' output. |
 | `scripts/tool_index.py [--match]` | Which engine files the Dynamix tool binaries contain (`tables/tool_index.csv`). |
 | `scripts/obj_externs.py: fixups(obj)` | Every fixup of an object with its target name (used by vtable_check and objdis). |
-
+| `scripts/obj_data.py OBJ... [--literal-only]` | An object's `_DATA` and the offsets its code references; `--literal-only` lists the objects whose `_DATA` nothing references (quirk O3: retail has no `_DATA` for them). Added 2026-11-18, eighth session. |

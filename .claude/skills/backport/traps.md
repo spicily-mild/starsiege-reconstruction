@@ -10,7 +10,7 @@ sections below are ordered the way its report is.
 - `keeps communal X, which Y (earlier in link order) defines too`: informational since 2026-11-18; the delinker drops X from Y
   (`scripts/omf_communal.py`). Trap 18.
 - A `_DATA` address that is not dword-aligned, or whose bytes are a short string every file has (`.sae`, `.dtb`), is a hit inside
-  another file's data: see "shared-string `_DATA`" below.
+  another file's data: see "Unreferenced `_DATA`" below.
 - `SWAP FAILED ... shared-string _DATA (BORLAND_QUIRKS O3)` (placement pass, since D3): the same case, caught before the relink. Park the file.
 
 ## Verdict `ILINK32 DROPPED gNN.obj` (trap 17)
@@ -34,9 +34,7 @@ A step of -N at an anchor: N bytes too few were laid out in the span before it; 
   vtable. Since 2026-11-18 the delinker requires retail to relocate exactly the communal's fixup dwords and the fixup targets to agree
   with what other swaps' fixups establish (`KNOWN`). If a new case appears, compare the swap's data range in `work/m4/prep.log` with
   the file's own `_DATA` length: a range longer than `_DATA` plus the vtables its own code references is suspect.
-- **Shared-string `_DATA`** (simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, simGuiTestCtrl, grdHeight, redbook, grdHRLM,
-  simInteriorGrouping): the object's `_DATA` is a short string from a shared header and retail has no copy at the file's place. Park
-  it with that reason. The cause (a 1999 header difference, or a precompiled-header effect) is untested.
+- **Unreferenced `_DATA` (O3, the "shared-string" case)**: `.venv/bin/python -I scripts/obj_data.py --literal-only work/m4/NAME.obj` prints the object if nothing (no fixup from its code or communals, no public) points into its `_DATA`. Retail has **no** `_DATA` for such a file: its vtables follow the previous file's data directly. A matching string nearby belongs to a neighbour (0x6f6710 is simGuiDelegate's, 0x6f98f0 simGuiTextList's, 0x715270 simMovingShape's). Park it with that reason and no data address; the delinker refuses a claimed copy (placement pass, D3). Not caused by PCH, batch compiles, `-d` or include paths (eighth session).
 - `_DATA` must occur whole in retail: differences are usually `__FILE__` (compile from the library folder; `recon_build.py` does),
   unused globals, or strings.
 
