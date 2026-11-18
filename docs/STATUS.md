@@ -25,14 +25,23 @@ maps, objects or debug info.
 2000-01 (`TexTable.exe`, vault `Starsiege Tools/ZEDs/bin/*`: mpMerger 1999-02-17, zedLight, zedBuild, zedShape, VT, VMerge, `dBdgfx.dll` ...).
 They name 73 `code\*.cpp` files with their assert texts, among them builds of streamio, stringTable, tagDictionary, ts_material,
 resManager, persist, bitstream, m_qsort, g_ddraw and the itr* files; dev trees `D:\Phoenix`, `C:\work\ds`. TexTable's 33 classes shared with
-retail all have retail's size. No debug-information files anywhere. Not yet compared function by function (no tool for it yet).
+retail all have retail's size. No debug-information files anywhere. Not yet compared function by function (no tool for it yet). Table of all 75 distinct exes/dlls on
+hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next (in order):**
 1. Second target from the tool binaries: let `find_whole.py`/`tu_report.py` take another exe, compile a recon file with assertions on
    and compare it with a tool's build of the same file (first a file that already matches retail, e.g. filrstrm, to test the 1998-runtime
    caveat; then the parked streamio, stringTable, tagDictionary). Then the ATR 1 builds (unpack the installers with 7z) and `pick/`.
-2. Ghidra here + a decompile export of the **retail 1.000** exe (the current export has 1.004 addresses).
-3. Pilot: rebuild ONE small Starsiege-only file whole and swap it in (plan §0a); it decides whether the brief generator / queue get built.
+2. Ghidra retail export: **blocked on Java 25** (Ghidra 12.2 needs it; this machine has 21). Ghidra is unpacked in `ghidra/ghidra_12.2_PUBLIC`
+   (zip sha256 equals the official release page's) and `tools/ghidra_export` is written but has not run. Owner: `sudo apt install
+   openjdk-25-jdk-headless`. Then `tools/ghidra_export work/ghidra_focus_test.txt` (six functions, tests the pipeline; the first run
+   imports and analyses), then `tools/ghidra_export > work/ghidra_export.log 2>&1` in the background (all functions, long) ->
+   `data/ghidra_export_retail/`, read with `scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses).
+3. Pilot (plan §0a, M5b): rebuild ONE small Starsiege-only file whole and swap it in. Candidates from the split map (2 functions each,
+   every name at confidence >= 70; the file boundaries are `class-run` guesses, so check them first): the event classes with a
+   pack/unpack pair, e.g. `MissionInfoEvent` 0x421550 (176 B), `ServerPriorityMessageEvent` 0x420fa8 (176 B), `PlayerReadyEvent`
+   0x421bf8 (240 B), `FadeEvent` 0x45ad38 (268 B); they sit close together (0x420fa8-0x422764), so they may be ONE source file.
+   The pilot decides whether the brief generator / queue get built.
 4. Keep back-porting, closest first: gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate, simVolumetric,
    simWorld (ctor at 0x58bf50); 65 Tribes .cpp do not compile yet. `getCC()`: retail computes it inline from fTOC.
 5. Parked causes to solve: shared-string `_DATA` (BORLAND_QUIRKS O3: simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, simGuiTestCtrl,

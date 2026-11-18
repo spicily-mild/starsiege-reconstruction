@@ -62,7 +62,8 @@ and run the scripts from `work/`. The IDA list (`Starsiege_sourceAddresses.html`
 `.i64` were chat uploads that were never stored in the project. Copy them over if you still have
 them, because the pipeline's first step needs the HTML list.
 
-Ghidra on Linux: unpack Ghidra 12.2 and use `support/analyzeHeadless` with
+Ghidra on Linux (2026-11-18): Ghidra 12.2 needs **Java 25** (`sudo apt install openjdk-25-jdk-headless`); unpack the release into
+`ghidra/` and run `tools/ghidra_export` (retail 1.000, retail addresses). The older way: unpack Ghidra 12.2 and use `support/analyzeHeadless` with
 `scripts/SSExport.java`, the same as `scripts/pc_windows/run_ghidra_export.bat` but with Unix
 paths.
 

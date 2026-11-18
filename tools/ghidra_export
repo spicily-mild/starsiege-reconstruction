@@ -1,0 +1,31 @@
+#!/bin/sh
+# Headless Ghidra: import + analyse the RETAIL 1.000 exe (first run), apply the retail names, export decompiled C with retail addresses.
+# usage: tools/ghidra_export [ADDRESS-LIST-FILE]     (no argument: every function; takes long, run it in the background with a log)
+#   out: data/ghidra_export_retail/ (ss_<range>.c + index.tsv; read with `scripts/gfn.py data/ghidra_export_retail 0xADDR`)
+#   with a list file (one 0xADDR per line): data/ghidra_export_retail_focus/
+# Needs Ghidra 12.2 unpacked as ghidra/ghidra_* (the release zip is on the old Windows PC's share) and a JDK 21.
+# The older export in data/ghidra_export has 1.004 addresses (HANDOFF_MATCHING §8 trap 2); this one is for the matching work.
+cd "$(dirname "$0")/.." || exit 1
+G=$(ls -d ghidra/ghidra_*/ 2>/dev/null | head -1); [ -n "$G" ] || { echo "no ghidra/ghidra_* folder: unzip the Ghidra release into ghidra/"; exit 1; }
+EXE=data/builds/Starsiege_1000_retail.exe; ROOT=$(pwd)
+OUT=$ROOT/data/ghidra_export_retail; ONLY=
+[ -n "$1" ] && { OUT=${OUT}_focus; ONLY=$(realpath "$1"); }
+mkdir -p "$OUT" ghidra/proj_retail work
+# names: retail addresses, Ghidra-safe spelling; confidence below 70 stays a comment (as in ghidra/ss_names.tsv for 1.004)
+python3 -I - > ghidra/ss_names_retail.tsv <<'PY'
+import csv, re
+print('# addr\tname\tconf\tcomment  (retail 1.000 addresses; names below 70 are comment-only; non-verified names are guesses)')
+for r in csv.DictReader(open('tables/function_names_retail.csv')):
+    if not r['best_name']: continue
+    n = re.sub(r'[^A-Za-z0-9_]', '_', r['best_name'].replace('::', '__'))
+    print('%s\t%s\t%s\t[%s] %s' % ('0x%X' % int(r['addr'], 16), n, r['confidence'] or '0', r['method'], r['best_name']))
+PY
+echo "names: $(grep -vc '^#' ghidra/ss_names_retail.tsv) (ghidra/ss_names_retail.tsv)"
+if [ -d ghidra/proj_retail/StarsiegeRetail.rep ]; then
+  "$G/support/analyzeHeadless" "$ROOT/ghidra/proj_retail" StarsiegeRetail -process Starsiege_1000_retail.exe -noanalysis \
+    -scriptPath "$ROOT/scripts" -postScript SSExport.java "$ROOT/ghidra/ss_names_retail.tsv" "$OUT" $ONLY -log "$ROOT/work/ghidra_headless.log"
+else
+  "$G/support/analyzeHeadless" "$ROOT/ghidra/proj_retail" StarsiegeRetail -import "$ROOT/$EXE" -processor x86:LE:32:default -cspec borlandcpp \
+    -scriptPath "$ROOT/scripts" -postScript SSExport.java "$ROOT/ghidra/ss_names_retail.tsv" "$OUT" $ONLY -log "$ROOT/work/ghidra_headless.log"
+fi
+echo "done: $(ls "$OUT" | wc -l) files in $OUT; log work/ghidra_headless.log"
