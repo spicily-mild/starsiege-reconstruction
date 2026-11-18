@@ -1,12 +1,12 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3 and B1 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1 and B2 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
 1. **Start:** `tools/check_state --full > work/check_full.log 2>&1` in the background (3 min). It must end with `ALL CHECKS PASSED`,
-   `PREP: 0 of 177 swaps fail` and `177 recon files swapped in at once ... , 0 of them outside .reloc` (with the comma). If not: stop,
+   `PREP: 0 of 179 swaps fail` and `179 recon files swapped in at once ... , 0 of them outside .reloc` (with the comma). If not: stop,
    run `python3 -I scripts/relink_triage.py`, report. Do not start a package on a failing base.
 2. **A claim needs its gate.** Paste the gate's output line in the report. Compiles, "EXACT" in a per-function diff, or "should work"
    are not a gate. If the gate fails, say so; a failed attempt recorded honestly is a good result.
@@ -25,8 +25,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
    repos locally). Commit after every package whose gate passed.
 
 ## 2. What is known now (facts; evidence in `PROGRESS_LOG.md`, last entries, and `BORLAND_QUIRKS.md`)
-- **F1.** 177 files (176 C++ + `m_matf.asm`) relink to an exe identical outside `.reloc`: 590,678 B = 21.29% of game code,
-  62,597 B = 14.95% of game data; 3,464 functions `matching` in `tables/match_status.csv` (synced from the relink by `check_state --full`).
+- **F1.** 179 files (178 C++ + `m_matf.asm`) relink to an exe identical outside `.reloc`: 597,467 B = 21.54% of game code,
+  62,685 B = 14.97% of game data; 3,495 functions `matching` in `tables/match_status.csv` (synced from the relink by `check_state --full`).
 - **F2.** A vtable is zero outside its fixups and cannot be located by its bytes. The delinker now checks relocation sites and
   cross-swap agreement (trap 19). Data shifts after a relink are diagnosed with `scripts/relink_triage.py` (it lists every step).
 - **F3.** Shared-string `_DATA`: some files compile to an 8-byte `_DATA` holding a string from a shared header (`.sae`, `.dtb`), and
@@ -43,8 +43,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 - **F7.** No source, map files, objects or debug-information files exist on either old machine. `ViconCombiningExporter.DLO` names a
   `.pdb` that is not in the archive. Developer trees seen in strings: `D:\Phoenix`, `C:\work\ds`.
 - **F8.** `work/tuall.log` (regenerated in B1; `tables/tu_report.csv`): the 20 files with every function exact are done (B1: 8 swapped,
-  12 parked). 4 files differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
-  exact, `simGuiComboBox`). 65 Tribes files do not compile yet. About 53% of the code has no Tribes file at all.
+  12 parked) and so are the near misses (B2: 2 swapped, 5 need a 1999 class layout: escalations at the top of STATUS). 65 Tribes
+  files do not compile yet. About 53% of the code has no Tribes file at all.
 - **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25. The retail
   export `data/ghidra_export_retail` has 13,918 functions with retail addresses (A2, A3): 12,316 of the 13,376 rows of the project's
   function table; the other 1,060 are type descriptors (741), thunks (316) and 3 rows that are not function starts (`tables/export_gaps.csv`). The older export `data/ghidra_export` uses 1.004 addresses.
@@ -58,7 +58,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | A2 | Ghidra retail export | **done** | - | 12,304 functions with retail addresses |
 | A3 | functions the export lacks | **done** | - | (a) 741, (b) 1,924, (c) 0; `not function starts 0`; coverage 92.08% |
 | B1 | swap in the all-exact files | **done** | - | `--full` passes with 177 files (was 169); 12 parked |
-| B2 | near misses (<= 64 B to fix) | cheap | B1 | `--full` passes; each file swapped or recorded |
+| B2 | near misses (<= 64 B to fix) | **done** | B1 | `--full` passes with 179 files; 2 swapped, 5 escalated (layouts), 1 parked |
 | C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
 | C2 | unpack and triage pre-release installers | cheap | - | every archive has an inventory row |
 | D1 | `check_state` compiles in parallel, cached | cheap | - | same verdict lines, time halved or better |
@@ -107,17 +107,14 @@ Reports regenerated (`work/covall.log`: 307 of 372 compile; `work/tuall.log`: 29
   It needs the 1999 text: B2/B3 list.
 Each parked line in `tools/swaps.txt` states its reason. Nothing to do.
 
-### B2. Near misses
-List: `python3 -I` over `tables/tu_report.csv`: files not in `tools/swaps.txt` with DIFF functions whose missing bytes
-(`size * (1 - similarity/100)`, summed) plus UNPLACED bytes are at most 64. At handoff: SimPlaceContainer (1), ts_partInstance (2),
-simdebris (3), simGuiComboBox (4), then the next in the list. Per file, the backport skill's "Loop for one file": `port_file.py NAME
---init`, `funcdiff.py` on the differing function, then spellings with `try_variants.py`. Read `traps.md` "Compiler behaviour" and
-`BORLAND_QUIRKS.md` §1 first: most 1-4 byte differences are a cast, a temporary, a statement order, or a calling convention.
-**Budget per function:** 3 `try_variants` files (up to 8 variants each) or 12 builds, whichever comes first. **Gate per file:**
-`port_file.py` prints the swaps line and `check_state --m4` passes with it; at the end `--full`. **Stop:** budget used -> record
-(function, retail address, the differing instructions on both sides, variants tried) in PROGRESS_LOG and go to the next file. A
-difference that needs a class-layout change is an escalation (rule 4). Every solved case: one row in `BORLAND_QUIRKS.md` §1 and
-a comment in the recon file saying what retail shows.
+### B2. Near misses: DONE 2026-11-18 (sixth session)
+Eight files had at most 64 missing bytes. **Swapped in: simGuiEditCtrl** (two 1999 differences: `typeid(*ctrl).name()` in
+`inspectControl`, clipboard file name without a folder; 2 builds) **and simGuiDelegate** (found whole, no edit). Gate: `check_state
+--full` passes with 179 files. **Escalated (rule 4, class layouts; questions at the top of STATUS):** ts_partInstance
+(`TS::ShapeInstance` flags), SimPlaceContainer and simdebris (`SimTerrain`/`GridRender`), simGuiComboBox (`SimGui::ScrollCtrl`),
+tedwindow. simGuiArrayCtrl stays parked (shared-string `_DATA`). Their recon copies are unchanged Tribes copies, ready for B3.
+Lesson (BORLAND_QUIRKS C9): a one-operand difference that is a member offset or an allocation size is a layout difference; do not
+spend variants on it. Details: PROGRESS_LOG, B2 entry. Nothing to do until the escalations are answered.
 
 ### C1. Second target: compare back-ported files with the tool binaries (decision gate inside)
 Idea (F5): the tools hold another 1999 build of shared engine files, with assertions on. If our compiler reproduces those bytes,
@@ -168,11 +165,12 @@ In the delinker's `--prep-only` pass add two failures, so these cases cost secon
 not a multiple of 4; a `_DATA` of at most 16 bytes whose bytes occur more than once in retail's data and that has no fixup pointing
 into it from the object's own code. Message: `SWAP FAILED <obj>: shared-string _DATA (BORLAND_QUIRKS O3)`. Test with a scratch swaps
 file (copy of `work/m4/all.swaps` plus the two parked lines for grdHeight and simGuiTestCtrl). **Gate:** both fail in `--prep-only`,
-and `check_state --full` still passes with the committed list. **Stop:** if any of the 177 committed swaps fails the new check,
+and `check_state --full` still passes with the committed list. **Stop:** if any of the 179 committed swaps fails the new check,
 remove the check and record which file tripped it (that is information about F3).
 
 ### B3, E1, E2 (not for the cheaper model; listed so they are not lost)
-- **B3** larger back-ports, in this order: gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate,
+- **B3** larger back-ports, in this order: the five B2 escalations once answered (ts_partInstance first: one flag byte), simPalette (one
+  message text), gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate,
   simVolumetric, simWorld (ctor at 0x58bf50). They need 1999 class layouts; `getCC()` is computed inline from fTOC in retail.
 - **E1** pilot (plan §0a, M5b): candidates are the event classes with a pack/unpack pair between 0x420fa8 and 0x422764
   (`MissionInfoEvent`, `ServerPriorityMessageEvent`, `PlayerReadyEvent`, ...); probably one source file. Their decompiled code is

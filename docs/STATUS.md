@@ -1,18 +1,32 @@
 # Status (keep this short; update at the end of every task; figures from `python3 -I scripts/status_figures.py`)
 
-**Handoff (2026-11-18, sixth session; packages A3 and B1 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+**ESCALATIONS (WORK_PACKAGES rule 4; owner or a stronger model decides; nothing was guessed or changed for them).** Five B2 files
+differ from retail only by member offsets, so each needs a 1999 class layout in a shared header (evidence: PROGRESS_LOG, B2 entry):
+1. `TS::ShapeInstance` (ts_partInstance, 1 function): retail has **four** byte flags at 0x9c-0x9f where Tribes has three at 0x9c-0x9e
+   (retail 0x61deac-0x61deba sets 0x9d, 0x9e, 0x9c to 1; 0x61dcf6 clears 0x9f; `PartInstance::init` 0x620d0f clears 0x9d, 0x9e). Class
+   size is equal (264). Question: add one `bool` before `fUseAnimation` in a private copy of `ts_shapeInst.h`? Its name is unknown.
+2. `SimTerrain` / `GridRender` (SimPlaceContainer 1 function, simdebris 1 function): retail `SimTerrain` is 1,744 B, compiled 1,748;
+   retail reads `visibleDistance` at +0x2dc (compiled +0x2e0) and members at +0x580/+0x584/+0x5b8 (compiled +0x588/+0x58c/+0x5c0).
+3. `SimGui::ScrollCtrl` (simGuiComboBox, 1 function): retail 612 B (`push 0x264` at 0x5cd5e8), compiled 644; members at
+   +0x254/+0x258/+0x260 (compiled +0x274/+0x278/+0x281). The file also has a shared-string `_DATA`.
+4. The class whose members `TedWindow` reads (tedwindow, 6 functions; probably `SimTed`, retail 760 B, compiled size not probed): every
+   difference is a member offset 4 lower in retail (lowest: +0x269 against compiled +0x26d); its `_DATA` does not occur whole either.
+
+**Handoff (2026-11-18, sixth session; packages A3, B1, B2 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 `tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 176 active lines + `m_matf.asm` = **177 files in ONE relink, identical outside `.reloc`**; 26 parked (each with its reason).
-- from source: 590,678 B = **21.29% of game code**, 62,597 B = 14.95% of game data.
-- status table (synced from the relink): 3,464 functions matching, 555,326 of 2,774,280 B = 20.017%.
-- tu_report (all Tribes files that compile): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
+- swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`**; 26 parked (each with its reason).
+- from source: 597,467 B = **21.54% of game code**, 62,685 B = 14.97% of game data; all 51 `.reloc` pages fully inside recon files are in retail order.
+- status table (synced from the relink): 3,495 functions matching, 562,114 of 2,774,280 B = 20.262%.
+- tu_report (all Tribes files that compile; `tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a for the current order).
 
 **This session (sixth).** A3: the Ghidra retail export now has 13,918 functions (see below). B1: of the 20 Tribes files whose functions
 are all exact, **8 are swapped in** (169 -> 177: RVecAlloc, g_surfac, gdmanag, gwDialog, gwtool, inspect, p_edge, ts_light; their zero
 or tiny `_DATA` is placed by the delinker from the object's own fixups when the swaps line gives no `_DATA` address), **11 are parked as
 shared-string `_DATA`** (F3: `.sae`, `.dtb`, `.bay` strings with no copy of their own in retail) and **simPalette is parked** because one
-131-character message string of the Tribes file does not occur in retail (a 1999 text difference; B2/B3 list). No code was edited.
+131-character message string of the Tribes file does not occur in retail (a 1999 text difference; B3 list). B2: **2 more swapped in**
+(177 -> 179): simGuiEditCtrl (two 1999 differences found: `typeid(*ctrl).name()` in `inspectControl`, and the clipboard file name
+without a folder) and simGuiDelegate (7 tiny functions, found whole); 5 files are escalations (above); simGuiArrayCtrl stays parked.
 Fifth session (tools `relink_triage.py`, `pe_triage.py`, `status_figures.py`, the skills, trap 19): `PROGRESS_LOG.md`.
 
 **Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
@@ -30,8 +44,7 @@ retail all have retail's size. No debug-information files anywhere. Not yet comp
 hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-(A3, B1 done) B2 near misses (1-4 bytes:
-SimPlaceContainer, ts_partInstance, simdebris, simGuiComboBox) -> C1 compare back-ported files with the assertion-on tool binaries
+(A3, B1, B2 done) C1 compare back-ported files with the assertion-on tool binaries
 (has a go/no-go calibration) -> C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
 checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one
 Starsiege-only file (plan §0a M5b; candidates: event classes at 0x420fa8-0x422764), the causes of the parked files (quirks O3, L3).

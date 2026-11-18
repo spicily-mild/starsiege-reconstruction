@@ -354,6 +354,39 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   **simPalette** (0x57e824, 152 B `_DATA`): three of its four strings occur in retail, the 131-character message at offset 6 does
   not, so the 1999 file had another text there (or none); its functions compare exact only because string addresses are wildcards.
   (`work/b1_prep1.log`, `work/check_full.log`; table of the 20 from the session's scratch script, not kept.)
+- **B2: near misses (2026-11-18, sixth session).** List from `tables/tu_report.csv` (files not swapped, DIFF bytes plus UNPLACED bytes
+  at most 64): SimPlaceContainer 1.0, ts_partInstance 2.5, simdebris 3.3, simGuiComboBox 4.1, simGuiDelegate 14.0, simGuiArrayCtrl
+  16.0 (parked), tedwindow 26.6, simGuiEditCtrl 42.0. Result: **2 swapped in (177 -> 179)**, 5 escalated, 1 unchanged (parked).
+  Gate: `check_state --full`: `PREP: 0 of 179 swaps fail`; `179 recon files swapped in at once  VERDICT: file sizes equal; 97925
+  bytes differ outside the documented uninitialised set (mask 541 bytes), 0 of them outside .reloc`; `ALL CHECKS PASSED`. Figures:
+  597,467 B = 21.54% of game code, 62,685 B = 14.97% of game data; 3,495 functions matching, 562,114 of 2,774,280 B = 20.262%;
+  `reloc_pages.py`: 51 pages fully inside recon files, 51 in retail order.
+  - **simGuiEditCtrl (swapped, 0x5bb0f0, `_DATA` 0x6f655c; 2 builds).** Two 1999 differences. (1) `EditControl::inspectControl`
+    (retail 0x5bb1c0, 120 B against 90 B compiled from the Tribes text): retail pushes the type descriptor 0x40bcd0 and calls the
+    RTL typeid lookup 0x6a91a0 and `type_info::name` 0x6a918f (0x5bb200-0x5bb224), i.e. it names the control with
+    `typeid(*ctrl).name()` where Tribes calls the virtual `getClassName()`; the same 1999 pattern as simTreeView and simBase.
+    (2) Retail's data at 0x6f657e holds the clipboard file name three times **without** a folder; the Tribes text has a `temp`
+    folder in front. With both, all 24 functions are exact and code and data occur whole.
+  - **simGuiDelegate (swapped, 0x5bd0e0, `_DATA` 0x6f670c; no edit).** Seven functions of 1 to 6 bytes (29 B of code); the function
+    report cannot place them (quirk C5), `find_whole.py` finds code and data whole. Its `_DATA` is 4 zero bytes plus the 8 B `.sae`
+    string, so **the `.sae` copy at 0x6f6710 belongs to simGuiDelegate**; simGuiArrayCtrl (next file, 0x5bd100) and simGuiTestCtrl
+    had been tried at that address. simGuiEditCtrl likewise has its own `.sae` copy (at `_DATA`+16, 0x6f656c). So some 1999 objects
+    do carry the header's string and others do not: data for E2.
+  - **Escalations (rule 4: a shared header's class layout would have to change; nothing changed, no build spent).**
+    ts_partInstance: `TS::PartInstance::init` 0x620cc4 clears bytes +0x9d and +0x9e (0x620d0f, 0x620d16); compiled from Tribes it
+    clears +0x9c and +0x9d. Retail's `ShapeInstance` code sets +0x9d, +0x9e, +0x9c to 1 (0x61deac, 0x61deb3, 0x61deba), clears +0x9f
+    (0x61dcf6) and reads +0x9f sign-extended (0x61acdf): four byte flags where Tribes declares three (two `bool` and the `Int8`
+    override), i.e. one more flag before the animation flag; class size 264 both ways (the flag sits in padding).
+    SimPlaceContainer: `render` 0x5b2478 reads the terrain's visible distance at +0x2dc (0x5b249d), compiled +0x2e0.
+    simdebris: `GridPolyStore::constructPoly` 0x685344 uses terrain members at +0x5b8, +0x580, +0x584 (0x68535e, 0x685378,
+    0x685888), compiled +0x5c0, +0x588, +0x58c. `SimTerrain` is 1,744 B in retail's type descriptor and 1,748 B compiled: the 1999
+    layout is 4 B shorter before +0x2dc, 8 B shorter before +0x580 and 4 B longer somewhere after (`GridRender` is 1,232 B in retail).
+    simGuiComboBox: `ComboPopUp::onAdd` 0x5cd5c4 allocates 0x264 = 612 B for the scroll control (compiled 0x284 = 644) and writes
+    its members at +0x258, +0x254, +0x260 (compiled +0x278, +0x274, +0x281); the file's `_DATA` is also a shared-string case.
+    tedwindow: six functions (0x65b474, 0x65c09c, 0x65c468, 0x65cb3c, 0x65ce80, 0x65d164), every difference a member offset 4 lower
+    in retail (+0x269 against +0x26d up to +0x2e8 against +0x2ec); `_DATA` not found whole.
+  - simGuiArrayCtrl: already parked (shared-string `_DATA`; its recon copy already drops `getScrollDimensions`); not touched.
+  The handoff's expectation that the 1-4 byte cases are casts or statement order did not hold: all four are layout differences.
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

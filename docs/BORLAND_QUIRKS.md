@@ -15,6 +15,8 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 | C5 | An empty function is 1 byte (`ret`); a short function can sit directly after another function's float constants. Function tables that merge these make them look absent. | trap 15; `ts_camera` (6 functions), `ts_CelAnimMesh::validateFace` |
 | C6 | Equivalent C++ compiles differently (cast, temporary, statement order). Try spellings mechanically with `scripts/try_variants.py` instead of by hand. | `ts_camera`, `itrinstance` (getTOW spelling) |
 | C7 | Calling convention is part of the 1999 source: `m_qsort` and `convertClassName` are not `__cdecl` in retail. | PROGRESS_LOG "1999 differences" |
+| C8 | 1999 source difference, not a compiler effect: retail names an object's class with `typeid(*obj).name()` (push of the type descriptor, RTL 0x6a91a0 typeid lookup, 0x6a918f `type_info::name`) where the Tribes text calls the virtual `getClassName()`. When a DIFF shows these two calls, change the spelling and include `<typeinfo.h>`. | simTreeView, simBase 0x580a85, simGuiEditCtrl 0x5bb200 (PROGRESS_LOG B2) |
+| C9 | A difference of one operand that is a member offset or an allocation size (`[reg+N]`, `add reg,N`, `push N` before `operator new`) is a class-layout difference, not a spelling: compare `scripts/sizeof_probe.py` with retail's size in `work/out1000/classes.csv` instead of trying variants. | B2: ts_partInstance, SimPlaceContainer, simdebris, simGuiComboBox, tedwindow |
 
 ## 2. What an object contains
 | # | Behaviour | Evidence |
