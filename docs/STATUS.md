@@ -43,7 +43,6 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 
 **Next (in order; none of it is for the cheaper model without the owner's answers above).**
 1. Escalations 2-4 (layouts): decide from retail evidence (a stronger model may; owner need not), using the tools (item 3) where they help.
-   question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
 3. Tools as 1999 reference (C1b): find which engine files VT.EXE/mpMerger.exe/zedLight.exe contain (terrain? GUI?) and use
