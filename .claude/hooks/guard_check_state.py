@@ -1,0 +1,195 @@
+"""Decide whether a tool call writes to a path that every relink reads (the private include tree, the delinker).
+Reads the PreToolUse JSON on stdin; prints a one-line reason when the call must be blocked, nothing otherwise.
+Called by guard_check_state.sh only while tools/check_state runs.
+
+Blocked (the protected path is the TARGET): a redirection (>, >>, tee) into it; sed -i / perl -i on it; cp, install, ln, dd with it
+as destination; mv, rm, rmdir, unlink, truncate, touch, chmod, patch with it as an argument (rm and mv also on a parent folder);
+git checkout/restore/reset/stash/clean/apply/mv/rm naming it; Python code (heredoc or -c) that opens it for writing, or removes,
+renames or copies onto it, also through a variable that was assigned its name; Edit/Write tools on it.
+Not blocked: reading it (grep, cat, cp FROM it, running the delinker), and text that merely names it (a heredoc into docs/, a
+Python string written to another file). When a command cannot be parsed, the old broad rule applies (names the path + looks like a write)."""
+import io, json, re, shlex, sys, tokenize
+
+PROT = re.compile(r'recon/include(/|\b)|scripts/delink_retail\.py|(^|/)delink_retail\.py$')
+PARENTS = {'recon', 'scripts', 'recon/include'}
+OLD = re.compile(r"sed\s+-i|>\s*\S*(recon/include|delink_retail)|\b(cp|mv|tee|rm)\b|open\([^)]*[\x27\x22][wa]|\.write\(|git (checkout|restore)")
+CONTROL = {';', '&&', '||', '|', '&', '|&', '(', ')', '\n', ';;'}
+GIT_WRITE = {'checkout', 'restore', 'reset', 'stash', 'clean', 'apply', 'am', 'mv', 'rm', 'revert', 'merge', 'rebase', 'pull', 'cherry-pick'}
+PY_WRITERS = {'write_text', 'write_bytes', 'unlink', 'rename', 'replace', 'remove', 'rmtree', 'move', 'copy', 'copy2', 'copyfile', 'copytree', 'truncate', 'touch'}
+
+
+def prot(tok, in_recon=False):
+    t = tok.strip('\'"')
+    if PROT.search(t): return True
+    return in_recon and re.match(r'(\./)?include(/|$)', t) is not None
+
+
+def split_heredocs(cmd):
+    """-> (shell text without heredoc bodies, [(command word, body)])"""
+    lines = cmd.split('\n'); out = []; docs = []; i = 0
+    while i < len(lines):
+        line = lines[i]; out.append(line); i += 1
+        for m in re.finditer(r'<<-?\s*([\'"]?)([A-Za-z_][A-Za-z0-9_]*)\1', line):
+            delim = m.group(2); body = []
+            while i < len(lines) and lines[i].strip() != delim: body.append(lines[i]); i += 1
+            i += 1
+            head = line[:m.start()]
+            seg = re.split(r'[;&|]+', head)[-1].split()
+            word = next((w for w in seg if '=' not in w or w.startswith('-')), '') if seg else ''
+            docs.append((word, '\n'.join(body)))
+    return '\n'.join(out), docs
+
+
+def python_writes(code):
+    """reason or None. Path-like literal naming a protected path that is opened for writing / removed / renamed, directly or via a name."""
+    try: toks = [t for t in tokenize.generate_tokens(io.StringIO(code).readline) if t.type not in (tokenize.COMMENT, tokenize.NL, tokenize.INDENT, tokenize.DEDENT)]
+    except Exception: return 'unparsed' if PROT.search(code) and OLD.search(code) else None
+    lines, cur = [], []
+    for t in toks:
+        if t.type == tokenize.NEWLINE or (t.type == tokenize.OP and t.string == ';'):
+            if cur: lines.append(cur); cur = []
+        else: cur.append(t)
+    if cur: lines.append(cur)
+    def pathlit(t):
+        if t.type != tokenize.STRING: return False
+        try: v = eval(t.string) if not t.string.lstrip('rRbBuU').startswith(('f', 'F')) else t.string
+        except Exception: v = t.string
+        if isinstance(v, bytes): v = v.decode('latin1')
+        return isinstance(v, str) and len(v) < 300 and not re.search(r'\s', v) and PROT.search(v) is not None
+    def writes(line, names):
+        s = [t.string for t in line]
+        for k, t in enumerate(line):
+            hit = pathlit(t) or (t.type == tokenize.NAME and t.string in names)
+            if not hit: continue
+            # open(X, 'w') / open(X, mode='a')
+            if k >= 2 and s[k - 1] == '(' and s[k - 2] in ('open', 'fdopen'):
+                rest = line[k + 1:k + 8]
+                if any(r.type == tokenize.STRING and re.search(r'[wax+]', r.string.strip('rRbBuU').strip('\'"')) for r in rest): return True
+            # X.write_text(...), Path(X).unlink(), os.remove(X), shutil.copy(a, X), os.rename(X, b)
+            if any(w in s for w in PY_WRITERS):
+                for j, w in enumerate(s):
+                    if w in PY_WRITERS and (abs(j - k) <= 12): return True
+        return False
+    names = set()
+    for line in lines:
+        s = [t.string for t in line]
+        if any(pathlit(t) for t in line):
+            if len(line) >= 2 and line[0].type == tokenize.NAME and s[1] == '=': names.add(s[0])
+            if s[0] == 'for' and len(line) >= 2 and line[1].type == tokenize.NAME: names.add(s[1])
+        if writes(line, names): return 'Python code that writes to a protected path'
+    return None
+
+
+def flatten(text):
+    """Unquoted newlines become ` ; `, unquoted comments are dropped, `\\<newline>` joins lines: one line for shlex."""
+    out = []; q = None; i = 0; n = len(text); word_start = True
+    while i < n:
+        ch = text[i]
+        if q == "'":
+            out.append(ch); q = None if ch == "'" else q
+        elif q == '"':
+            if ch == '\\' and i + 1 < n: out.append(ch + text[i + 1]); i += 1
+            else: out.append(ch); q = None if ch == '"' else q
+        elif ch == '\\' and i + 1 < n:
+            if text[i + 1] != '\n': out.append(ch + text[i + 1])
+            i += 1
+        elif ch in '\'"': q = ch; out.append(ch)
+        elif ch == '\n': out.append(' ; ')
+        elif ch == '#' and word_start:
+            while i < n and text[i] != '\n': i += 1
+            continue
+        else: out.append(ch)
+        word_start = ch in ' \t\n;&|(' and q is None
+        i += 1
+    return ''.join(out)
+
+
+def shell_writes(cmd, depth=0):
+    text, docs = split_heredocs(cmd)
+    for word, body in docs:
+        w = word.rsplit('/', 1)[-1]
+        if w.startswith('python'):
+            r = python_writes(body)
+            if r: return r
+        elif w in ('sh', 'bash', 'dash') and depth < 3:
+            r = shell_writes(body, depth + 1)
+            if r: return r
+    if not PROT.search(text) and not re.search(r'\b(include|recon|scripts)\b', text): return None
+    try:
+        lex = shlex.shlex(flatten(text), posix=True, punctuation_chars=True); lex.whitespace_split = True
+        lex.commenters = ''
+        toks = list(lex)
+    except ValueError:
+        return 'unparsed shell command that names a protected path and looks like a write' if PROT.search(text) and OLD.search(text) else None
+    cmds, cur = [], []
+    for t in toks:
+        if t in CONTROL or (t and set(t) <= set(';&|')):
+            if cur: cmds.append(cur); cur = []
+        else: cur.append(t)
+    if cur: cmds.append(cur)
+    in_recon = False
+    for c in cmds:
+        # redirections
+        args = []
+        k = 0
+        while k < len(c):
+            t = c[k]
+            if re.fullmatch(r'\d*(>>?|>\||&>>?|>&)', t) and k + 1 < len(c):
+                if prot(c[k + 1], in_recon): return 'redirection into a protected path'
+                k += 2; continue
+            if re.fullmatch(r'\d*<+', t): k += 2; continue
+            args.append(t); k += 1
+        while args and (re.match(r'^[A-Za-z_][A-Za-z0-9_]*=', args[0]) or args[0] in ('sudo', 'command', 'time', 'nohup', 'exec', 'env')): args = args[1:]
+        if not args: continue
+        w = args[0].rsplit('/', 1)[-1]; rest = args[1:]
+        nonopt = [a for a in rest if not a.startswith('-')]
+        anyp = any(prot(a, in_recon) for a in rest)
+        parent = any(a.rstrip('/').removeprefix('./') in PARENTS for a in nonopt)
+        if w == 'cd' and nonopt: in_recon = nonopt[0].rstrip('/').endswith('recon'); continue
+        if w == 'tee' and anyp: return 'tee into a protected path'
+        if w == 'sed' and anyp and any(re.match(r'^-[a-zA-Z]*i', a) or a.startswith('--in-place') for a in rest): return 'sed -i on a protected path'
+        if w == 'perl' and anyp and any(re.match(r'^-[a-zA-Z0-9]*i', a) for a in rest): return 'perl -i on a protected path'
+        if w in ('cp', 'install', 'ln', 'rsync', 'scp'):
+            dest = None
+            for j, a in enumerate(rest):
+                if a in ('-t', '--target-directory') and j + 1 < len(rest): dest = rest[j + 1]
+                elif a.startswith('--target-directory='): dest = a.split('=', 1)[1]
+            if dest is None and nonopt: dest = nonopt[-1]
+            if dest and prot(dest, in_recon): return '%s into a protected path' % w
+        if w == 'dd' and any(a.startswith('of=') and prot(a[3:], in_recon) for a in rest): return 'dd into a protected path'
+        if w in ('mv', 'rm', 'rmdir', 'unlink', 'truncate', 'touch', 'chmod', 'chown', 'patch', 'shred') and (anyp or (w in ('mv', 'rm') and parent)):
+            return '%s on a protected path' % w
+        if w == 'git':
+            j = 0; gdir = in_recon
+            while j < len(rest) and rest[j].startswith('-'):
+                if rest[j] == '-C' and j + 1 < len(rest): gdir = gdir or rest[j + 1].rstrip('/').endswith('recon'); j += 2
+                elif rest[j] == '-c': j += 2
+                else: j += 1
+            if j < len(rest) and rest[j] in GIT_WRITE and any(prot(a, gdir) for a in rest[j + 1:]): return 'git %s on a protected path' % rest[j]
+        if w.startswith('python') and '-c' in rest and rest.index('-c') + 1 < len(rest):
+            r = python_writes(rest[rest.index('-c') + 1])
+            if r: return r
+        if w in ('sh', 'bash', 'dash') and '-c' in rest and rest.index('-c') + 1 < len(rest) and depth < 3:
+            r = shell_writes(rest[rest.index('-c') + 1], depth + 1)
+            if r: return r
+    return None
+
+
+def main():
+    raw = sys.stdin.read()
+    try: decide(raw)
+    except Exception as e:                           # never fail open on a call that names a protected path
+        if PROT.search(raw): print('guard error (%s) on a call that names a protected path' % type(e).__name__)
+
+
+def decide(raw):
+    d = json.loads(raw); t = d.get('tool_input', {}) or {}
+    if d.get('tool_name') == 'Bash':
+        r = shell_writes(t.get('command', ''))
+        if r: print(r)
+    else:
+        p = t.get('file_path') or t.get('notebook_path') or ''
+        if PROT.search(p): print(p)
+
+
+main()

@@ -452,6 +452,18 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   "halved or better" is missed by a few seconds; the remaining time is the two relinks and the delink round trip, not compiles.
   Tests with scratch sources: a file with a syntax error prints `COMPILE FAILED` on every run; an unchanged file is skipped; a
   changed source or an altered object is recompiled. `rm work/m4/*.key` forces every compile.
+- **D2: the guard hook blocks only real writes (2026-11-18, sixth session).** `.claude/hooks/guard_check_state.sh` now calls
+  `.claude/hooks/guard_check_state.py`, which parses the command instead of matching words: heredoc bodies are separated (Python
+  bodies are tokenised, text bodies ignored), the shell text is split into simple commands, and a call is blocked only when a
+  protected path (the private include tree, the delinker) is the target of a redirection, `tee`, `sed -i`, `cp`/`install`
+  destination, `mv`, `rm` (also of a parent folder), `git checkout|restore|reset|...`, or of Python `open(..., 'w'|'a')`,
+  `write_text`, `os.remove` and the like, also through a variable that was assigned the path. A command that cannot be parsed
+  falls back to the old broad rule; a crash of the script blocks when the call names a protected path. Gate: `sh
+  work/hook_test.sh` (tracked copy `scripts/hook_test.sh`), lock held by the test's live PID: **gate set: 10 of 10** (5 blocked,
+  5 passed, among them a heredoc into `docs/` and a Python doc edit whose text names the paths); extended set: 24 of 24. The old
+  hook on the same test: gate set 5 of 10 (all five must-pass cases blocked), extended set 11 of 20 at that point, including
+  four must-block cases it let through (`git -C recon restore include/...`, `cd recon` plus a redirect, `Path.write_text`,
+  `os.remove`).
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

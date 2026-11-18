@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1, C2 and D1 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1, C2, D1 and D2 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -20,7 +20,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
    `tools/tasm32` and Ghidra are the only programs you run); run the official patch programs; store a password anywhere.
 6. **Cost habits:** long commands go to a log in `work/` in the background; show only the summary. Never read `tables/*.csv`,
    `data/ghidra_export*` or `work/*.log` whole: filter them with a short `python3 -I` or `grep`. While `check_state` runs, a hook
-   blocks shell commands that name the private include path or the delinker and look like a write: wait for it to finish.
+   blocks writes to the private include tree and to the delinker (D2: only real writes; naming the paths in a doc is fine).
 7. **End of a package:** the `handoff` skill, steps 2-6 (figures from `scripts/status_figures.py`, STATUS, PROGRESS_LOG, commit both
    repos locally). Commit after every package whose gate passed.
 
@@ -66,7 +66,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | C1 | second target: tool binaries | **done: no-go** | - | calibration table in PROGRESS_LOG: 0 functions found, 3 flag sets, 4 tools |
 | C2 | unpack and triage pre-release installers | **done** | - | all 30 items of `data/archive` have a row; 107 distinct exes/dlls; no stop condition |
 | D1 | `check_state` compiles in parallel, cached | **done** | - | same verdict lines; 3m06s -> 2m01s cold, 1m40s warm (54%, not quite halved) |
-| D2 | hook precision | cheap | - | test list passes |
+| D2 | hook precision | **done** | - | `sh scripts/hook_test.sh`: gate set 10 of 10, extended set 24 of 24 |
 | D3 | placement-pass checks for F3 | cheap | - | the two parked files fail in `--prep-only` |
 | B3 | larger back-ports | stronger model | B2 | per file |
 | E1 | pilot: one Starsiege-only file | stronger model | - (A2 done) | plan §0a M5b |
@@ -141,13 +141,10 @@ Details: PROGRESS_LOG, C2 entry. Nothing to do.
 headers, `calibrate.py`, flags and the object's own hash). `--full` with 179 files: before 3m05.9s, cold 2m00.9s, warm 1m40.1s,
 verdict lines identical. Not quite halved; what remains is relink time. `rm work/m4/*.key` forces all compiles. Nothing to do.
 
-### D2. Guard hook: block only real writes
-`.claude/hooks/guard_check_state.sh` blocks any shell command that mentions a protected path and contains words like `cp` or `rm`
-anywhere, so writing a doc that names the path is refused while a relink runs. Make it block only when the protected path is the
-**target**: a redirection (`>`, `>>`, `tee`) into it, `sed -i`/`cp`/`mv`/`rm`/`git checkout|restore` with it as an argument, or
-`open('<protected path>...', 'w'|'a')`. Write `work/hook_test.sh` that feeds the hook 10 JSON inputs with the lock held by a live PID
-(5 that must be blocked, 5 that must pass, among them a heredoc into `docs/` whose text names the path). **Gate:** the test prints
-10 of 10. **Stop:** if a must-block case passes, keep the old hook.
+### D2. Guard hook: block only real writes: DONE 2026-11-18 (sixth session)
+The decision moved to `.claude/hooks/guard_check_state.py` (parses the shell command and Python heredocs; blocks only when a
+protected path is the target of a write). `sh scripts/hook_test.sh`: gate set 10 of 10, extended set 24 of 24; the old hook
+scored 5 of 10 on the gate set. Run the test again after any change to the hook. Nothing to do.
 
 ### D3. Placement checks for shared-string `_DATA` (F3)
 In the delinker's `--prep-only` pass add two failures, so these cases cost seconds instead of a relink: a `_DATA` address that is
