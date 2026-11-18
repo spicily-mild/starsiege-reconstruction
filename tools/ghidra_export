@@ -15,12 +15,22 @@ mkdir -p "$OUT" ghidra/proj_retail work
 python3 -I - > ghidra/ss_names_retail.tsv <<'PY'
 import csv, re
 print('# addr\tname\tconf\tcomment  (retail 1.000 addresses; names below 70 are comment-only; non-verified names are guesses)')
+seen = set()
 for r in csv.DictReader(open('tables/function_names_retail.csv')):
     if not r['best_name']: continue
     n = re.sub(r'[^A-Za-z0-9_]', '_', r['best_name'].replace('::', '__'))
     print('%s\t%s\t%s\t[%s] %s' % ('0x%X' % int(r['addr'], 16), n, r['confidence'] or '0', r['method'], r['best_name']))
+    seen.add(int(r['addr'], 16))
+# virtual functions are often reached only through a vtable, so Ghidra's analysis does not make them functions: every vtable slot
+# target is certainly code, so list it (empty name: the function is created and commented, not renamed)
+import os
+if os.path.exists('work/out1000/class_vtables.csv'):
+    for r in csv.DictReader(open('work/out1000/class_vtables.csv')):
+        try: a = int(r['func'], 16)
+        except ValueError: continue
+        if a not in seen: seen.add(a); print('0x%X\t\t0\t[vtable] %s slot %s' % (a, r['class'], r['slot']))
 PY
-echo "names: $(grep -vc '^#' ghidra/ss_names_retail.tsv) (ghidra/ss_names_retail.tsv)"
+echo "names and function starts: $(grep -vc '^#' ghidra/ss_names_retail.tsv) (ghidra/ss_names_retail.tsv)"
 if [ -d ghidra/proj_retail/StarsiegeRetail.rep ]; then
   "$G/support/analyzeHeadless" "$ROOT/ghidra/proj_retail" StarsiegeRetail -process Starsiege_1000_retail.exe -noanalysis \
     -scriptPath "$ROOT/scripts" -postScript SSExport.java "$ROOT/ghidra/ss_names_retail.tsv" "$OUT" $ONLY -log "$ROOT/work/ghidra_headless.log"

@@ -311,6 +311,12 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   compared with retail's, but the strings and the `C:\work\ds` tree name are developer history. The vault's large installers and
   the 2000s community tools carry nothing for matching. Three IDA working files (`Starsiege_1004.exe.id0/.id1/.nam`) were not copied:
   IDA has that database open on the old PC (the saved `.i64` is here).
+- **Ghidra retail export (2026-11-18).** Ghidra 12.2 needs Java 25 (`openjdk-25-jdk-headless`). `tools/ghidra_export`: headless import of
+  the retail 1.000 exe with the Borland compiler spec (analysis under 2 min), names from `tables/function_names_retail.csv` (3,982
+  applied), `__fastcall` on 12,313 functions, export of 12,304 functions (9 failed: `SplineUpdateEvent` vfunc 9 at 0x461548, six
+  destructors, `SimPlaceContainer` vfunc 28, `IPXTransport::IPXTransport`) to `data/ghidra_export_retail/` in 3 min. Ghidra's analysis
+  alone found 10,768 functions; listing every vtable slot target as a function start added 1,545. 2,665 rows of the project's function
+  table are still not exported; some of those rows are type descriptors, not code (WORK_PACKAGES A3).
 
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)

@@ -15,7 +15,7 @@ A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` pr
    `--all` lists every function; `--disp` / `--disp-all` add the member-offset table (compiled vs retail).
 2. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
    (aligned compiled | retail disassembly, only the differing hunks). Retail behaviour beyond that:
-   `scripts/gfn.py data/ghidra_export 0xADDR` (careful: the Ghidra export uses **1.004** addresses).
+   `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses; `data/ghidra_export` is the older 1.004 export).
 3. Edit the recon file until the table is empty. Class layout changes go to `recon/include/` (searched before the Tribes headers);
    check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI: `grep 'NAME,' work/out1000/classes.csv`
    (`tables/rtti_classes.csv` is 1.004). When only the spelling is in question (which cast, temp or statement order reproduces a

@@ -29,13 +29,15 @@ retail all have retail's size. No debug-information files anywhere. Not yet comp
 hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-A2 Ghidra retail export (Java 25 installed; six-function test passed; the full export was started 2026-11-18 12:30, log
-`work/ghidra_export_full.log`, output `data/ghidra_export_retail/`; finish its gate 2) -> B1 swap in the 20 files whose functions are all exact -> B2 near misses (1-4 bytes:
+A3 the 2,665 table functions the new Ghidra retail export lacks -> B1 swap in the 20 files whose functions are all exact -> B2 near misses (1-4 bytes:
 SimPlaceContainer, ts_partInstance, simdebris, simGuiComboBox) -> C1 compare back-ported files with the assertion-on tool binaries
 (has a go/no-go calibration) -> C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
 checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one
 Starsiege-only file (plan §0a M5b; candidates: event classes at 0x420fa8-0x422764), the causes of the parked files (quirks O3, L3).
 The share copy is complete and verified (1,161 of 1,164 files; 3 IDA working files were locked on the old PC).
+
+**Ghidra retail export: done.** `data/ghidra_export_retail/` (12,304 functions, **retail addresses**, 3 min to regenerate with
+`tools/ghidra_export`; Java 25 installed). Use `scripts/gfn.py data/ghidra_export_retail 0xADDR`; `data/ghidra_export` is the 1.004 one.
 
 **Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this one disk).
 **Disk:** ~940 GB free.

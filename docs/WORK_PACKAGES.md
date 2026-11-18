@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1 is already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1 and A2 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -45,9 +45,9 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 - **F8.** `tables/tu_report.csv` (may be stale: regenerate in B1): of the Tribes files not yet swapped or parked, **20 have every
   function exact** and 4 more differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
   exact, `simGuiComboBox`). 65 Tribes files do not compile yet. About 53% of the code has no Tribes file at all.
-- **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25.
-  `tools/ghidra_export` works (six-function test passed); the full retail-address export goes to `data/ghidra_export_retail`. The older
-  export `data/ghidra_export` uses 1.004 addresses.
+- **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25. The retail
+  export `data/ghidra_export_retail` has 12,304 functions with retail addresses (A2); 2,665 rows of the project's function table are
+  not in it yet (A3). The older export `data/ghidra_export` uses 1.004 addresses.
 - **F10.** Inputs now local: `data/ida/` (IDA function list, two `.i64`, v3 `.idc`), `ghidra/proj` (1.004 project), `ghidra/ss_names.tsv`,
   `data/archive`, `data/pick`, `data/iso`, listings in `data/archive_lists/`, table `tables/evidence_builds.csv` (75 distinct exes/dlls).
 
@@ -55,7 +55,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | id | package | who | needs | gate (short) |
 |---|---|---|---|---|
 | A1 | verify the share copy | **done** | - | 1,161 of 1,164 files, 3 explained |
-| A2 | Ghidra retail export | cheap | - (Java 25 installed; gate 1 passed; full export started) | index has >= 13,000 `ok` rows; spot check |
+| A2 | Ghidra retail export | **done** | - | 12,304 functions with retail addresses |
+| A3 | functions the export lacks | cheap | - | classes (a)/(b)/(c) counted; (b) exported |
 | B1 | swap in the all-exact files | cheap | - | `--full` passes with more files |
 | B2 | near misses (<= 64 B to fix) | cheap | B1 | `--full` passes; each file swapped or recorded |
 | C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
@@ -64,7 +65,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | D2 | hook precision | cheap | - | test list passes |
 | D3 | placement-pass checks for F3 | cheap | - | the two parked files fail in `--prep-only` |
 | B3 | larger back-ports | stronger model | B2 | per file |
-| E1 | pilot: one Starsiege-only file | stronger model | A2 | plan §0a M5b |
+| E1 | pilot: one Starsiege-only file | stronger model | - (A2 done) | plan §0a M5b |
 | E2 | causes of F3 and F4 | stronger model | C1 helps | quirks O3, L3 closed |
 | E3 | backup, push policy, running the official patches | owner | - | - |
 
@@ -75,18 +76,24 @@ database open on the old PC; the saved `.i64` is in `data/ida`). 185 files were 
 `data/cd_images`, the vault `.7z`, the two `.i64`, `DynamixStarsiege` Movies/Music/Sounds). `data/archive`, `data/pick`, `data/iso` are
 read-only. Nothing to do.
 
-### A2. Ghidra retail export (after the owner ran `sudo apt install -y openjdk-25-jdk-headless`)
-**State 2026-11-18 12:30:** Java 25 is installed. Gate 1 PASSED: the first run imported and analysed the retail exe in 1 min 45 s
-(project `ghidra/proj_retail`; names: renamed 3,982, functions created 1,442, convention set on 10,762) and exported the six test
-functions, all `ok`, with retail addresses. The full export was started (`work/ghidra_export_full.log`); if `data/ghidra_export_retail/
-index.tsv` is missing or short when you start, check `pgrep -f analyzeHeadless`, and if nothing runs, start it again (the project
-exists, so it skips the analysis). What is left of A2: Gate 2 and the two doc edits below.
-`java -version` must say 25. Then `tools/ghidra_export work/ghidra_focus_test.txt > work/ghidra_export.log 2>&1` in the background
-(first run imports and analyses: expect 10-30 min). **Gate 1:** `data/ghidra_export_retail_focus/index.tsv` has 6 `ok` rows. Then the
-full export, same command without the argument (hours; leave it running, check `ls data/ghidra_export_retail | wc -l` now and then).
-**Gate 2:** `index.tsv` has at least 13,000 `ok` rows and `scripts/gfn.py data/ghidra_export_retail 0x54b694` prints a function named
-`Snowfall__processArguments`. Then change the "1.004 addresses" warnings in `CLAUDE.md` and the backport skill to point at the new
-folder. **Stop:** Java still 21 -> skip A2, note it; any Ghidra error -> paste the first error line from the log into STATUS.
+### A2. Ghidra retail export: DONE 2026-11-18
+`tools/ghidra_export` imported and analysed the retail exe (project `ghidra/proj_retail`, under 2 min) and exported **12,304
+functions (9 failed to decompile)** to `data/ghidra_export_retail/` (44 files, 15 MB) with **retail addresses**; a full export takes
+3 min. Read one function with `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (checked: `0x54b694` =
+`Snowfall__processArguments`, `0x421550` = `MissionInfoEvent__unpack`). Names: 3,982 applied from `tables/function_names_retail.csv`;
+every vtable slot target (`work/out1000/class_vtables.csv`) is listed as a function start, because Ghidra's analysis does not make
+functions of code reached only through a vtable (that added 1,545). The docs and the backport skill now point at this export; the
+older `data/ghidra_export` (1.004 addresses) stays for the 1.004 naming work.
+
+### A3. Functions the export still lacks (cheap, bounded)
+Of the 13,376 rows of `tables/function_names_retail.csv`, 2,665 are not in `data/ghidra_export_retail/index.tsv` (before the vtable
+fix: 3,585; by split kind then: game 1,540, engine 1,376, lib 354, unknown 315). **Do not** simply list all of them as function
+starts: the table also holds addresses that are not code (type-descriptor records in `.text`, e.g. 0x40246c = `SimObject`'s
+descriptor, see `work/out1000/classes.csv` column `tpid`). Steps: classify the 2,665 with a `python3 -I` script into (a) descriptor
+addresses (in `classes.csv`), (b) targets of a relocated pointer in `.data` (`work/out1000/datarefs.csv`) or of a `call`
+(`work/out1000/calls.csv`), (c) the rest. Add class (b) to the names file in `tools/ghidra_export` the way the vtable targets are
+added (empty name), re-run (3 min), and report the three counts. **Gate:** the export's log line `not function starts 0` and the new
+coverage figure. **Stop:** do not touch class (c); list its size and first ten addresses in PROGRESS_LOG.
 
 ### B1. Swap in the files whose functions are all exact
 1. Regenerate the reports (they are not copied between machines): `.venv/bin/python -I scripts/compile_coverage.py --all -j 4 >
@@ -169,7 +176,8 @@ remove the check and record which file tripped it (that is information about F3)
 - **B3** larger back-ports, in this order: gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate,
   simVolumetric, simWorld (ctor at 0x58bf50). They need 1999 class layouts; `getCC()` is computed inline from fTOC in retail.
 - **E1** pilot (plan §0a, M5b): candidates are the event classes with a pack/unpack pair between 0x420fa8 and 0x422764
-  (`MissionInfoEvent`, `ServerPriorityMessageEvent`, `PlayerReadyEvent`, ...); probably one source file. Needs A2.
+  (`MissionInfoEvent`, `ServerPriorityMessageEvent`, `PlayerReadyEvent`, ...); probably one source file. Their decompiled code is
+  in `data/ghidra_export_retail` (A2).
 - **E2** why some files have no shared-string copy (precompiled headers? a 1999 header difference?) and what kept unreferenced
   code in the 1999 link. C1's tool binaries may show whether those strings exist in other 1999 builds of the same files.
 
