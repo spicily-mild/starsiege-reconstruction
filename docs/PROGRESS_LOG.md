@@ -387,6 +387,32 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     in retail (+0x269 against +0x26d up to +0x2e8 against +0x2ec); `_DATA` not found whole.
   - simGuiArrayCtrl: already parked (shared-string `_DATA`; its recon copy already drops `getScrollDimensions`); not touched.
   The handoff's expectation that the 1-4 byte cases are casts or statement order did not hold: all four are layout differences.
+- **C1: second target, the assertion-on tool binaries: calibration, NO-GO (2026-11-18, sixth session).** New tool
+  `scripts/tool_compare.py OBJ EXE...` (each public function of the object's `_TEXT`, fixup bytes as wildcards, padding dropped,
+  searched in each exe's first section; `--compile SRC [--flags ...]` builds a recon file with the calibrated flags plus `-DDEBUG`
+  into `work/dbg`). Tool check: the objects that match retail are found in the retail exe, filrstrm 17 of 17, blkstrm 21 of 21,
+  g_pal 21 of 21. Calibration (functions found whole, all / with at least 16 fixed bytes), the same in all four tools
+  (`mpMerger.exe`, `TexTable.exe`, `zedLight.exe`, `VT.EXE`):
+
+  | flags | filrstrm | blkstrm | g_pal |
+  |---|---|---|---|
+  | calibrated + `-DDEBUG` | 0 of 17 / 0 of 15 | 0 of 21 / 0 of 21 | 0 of 21 / 0 of 20 |
+  | calibrated (no `-DDEBUG`) | 0 of 17 / 0 of 14 | 0 of 21 / 0 of 20 | 0 of 21 / 0 of 20 |
+  | calibrated + `-DDEBUG -v` | 0 of 17 / 0 of 15 | 0 of 21 / 0 of 21 | 0 of 21 / 0 of 19 |
+
+  **No-go: the tools' code generation does not match our compiler flags** (package stop rule: two variants, no further flag
+  changes). What the tools show (read as data, `objdump`): `mpMerger.exe` 0x40ddd8, the function that pushes the
+  `code\filrstrm.cpp` string (0x43846c) for an assert: `push ebp; mov ebp,esp; add esp,-0x24`, an exception-block setup
+  (`mov eax,0x43853c; call 0x42afa0`, `fs:0` restored at the end), both arguments read from `[ebp+8]`/`[ebp+0xc]` and reloaded
+  before every use, the caller pops the stack after each call. So the tools were built in a **debug configuration**: stack
+  frames, arguments on the stack (not the register convention retail uses), exception handling on, no optimisation. Frame
+  prologues (`55 8b ec`): mpMerger 978 in 0x33800 B of code, retail 2,569 in 0x2b2800 B. All four tools and retail carry linker
+  version 2.25. The untested next step (outside this package) is one calibration with a debug flag set (no `-pr`, `-k`, `-x`,
+  `-Od`, `-DDEBUG`); question in STATUS.
+  A usable datum already: that assert passes line 0x24 = 36 and a 42-character text; the Tribes `filrstrm.cpp` has the same
+  text in an assert on line 36, so the first 36 lines of the 1999 file (mpMerger is dated 1999-02-17) have the Tribes line count.
+  Not run, because the gate is no-go: the parked files (streamio, stringTable, tagDictionary) against the tools.
+  (`work/c1_calib_debug.log`, `work/c1_calib_nodebug.log`, `work/c1_calib_debugv.log`.)
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

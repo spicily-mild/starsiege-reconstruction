@@ -12,7 +12,12 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 4. The class whose members `TedWindow` reads (tedwindow, 6 functions; probably `SimTed`, retail 760 B, compiled size not probed): every
    difference is a member offset 4 lower in retail (lowest: +0x269 against compiled +0x26d); its `_DATA` does not occur whole either.
 
-**Handoff (2026-11-18, sixth session; packages A3, B1, B2 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+5. C1 (tool binaries) ended **no-go** under its stop rule: 0 functions of filrstrm, blkstrm, g_pal are found in four tools with the
+   calibrated flags, with or without `-DDEBUG`, or with `-v`. The tools are debug-configuration builds (stack frames, stack
+   arguments, exception handling, no optimisation; `mpMerger.exe` 0x40ddd8). Question: allow one more calibration with a debug flag
+   set (no `-pr`, `-k`, `-x`, `-Od`, `-DDEBUG`)? `scripts/tool_compare.py` is ready for it.
+
+**Handoff (2026-11-18, sixth session; packages A3, B1, B2, C1 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 `tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures (`python3 -I scripts/status_figures.py`):
 - swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`**; 26 parked (each with its reason).
 - from source: 597,467 B = **21.54% of game code**, 62,685 B = 14.97% of game data; all 51 `.reloc` pages fully inside recon files are in retail order.
@@ -27,6 +32,7 @@ shared-string `_DATA`** (F3: `.sae`, `.dtb`, `.bay` strings with no copy of thei
 131-character message string of the Tribes file does not occur in retail (a 1999 text difference; B3 list). B2: **2 more swapped in**
 (177 -> 179): simGuiEditCtrl (two 1999 differences found: `typeid(*ctrl).name()` in `inspectControl`, and the clipboard file name
 without a folder) and simGuiDelegate (7 tiny functions, found whole); 5 files are escalations (above); simGuiArrayCtrl stays parked.
+C1: `scripts/tool_compare.py`; calibration against four tool binaries found nothing (no-go, question 5 above).
 Fifth session (tools `relink_triage.py`, `pe_triage.py`, `status_figures.py`, the skills, trap 19): `PROGRESS_LOG.md`.
 
 **Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
@@ -44,8 +50,7 @@ retail all have retail's size. No debug-information files anywhere. Not yet comp
 hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-(A3, B1, B2 done) C1 compare back-ported files with the assertion-on tool binaries
-(has a go/no-go calibration) -> C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
+(A3, B1, B2 done; C1 done with result no-go) C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
 checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one
 Starsiege-only file (plan §0a M5b; candidates: event classes at 0x420fa8-0x422764), the causes of the parked files (quirks O3, L3).
 The share copy is complete and verified (1,161 of 1,164 files; 3 IDA working files were locked on the old PC).

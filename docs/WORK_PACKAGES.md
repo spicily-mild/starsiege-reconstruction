@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1 and B2 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2 and C1 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -37,6 +37,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   `Map2Zvl.exe`, `dBdgfx.dll`; `Textures/picaNew.exe`; `VX Tool/`). They name 73 `code\*.cpp` files with assert texts, including
   builds of streamio, stringTable, tagDictionary, ts_material, resManager, persist, bitstream, m_qsort, g_ddraw, the stream and itr* files.
   `TexTable.exe` shares 33 classes with retail, all of retail's size. Nothing has been compared function by function.
+  C1 compared three files function by function: nothing matches with our flags, the tools are debug-configuration builds.
 - **F6.** Runtime banner: retail, demo, Aug 3 and Oct 26 1998 builds say `Copyright 1996`; the other five pre-release builds and all
   the tools say `Copyright 1998`. So code in those may come from another compiler release: treat byte comparisons with them as
   unproven until package C1's calibration step says otherwise.
@@ -59,7 +60,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | A3 | functions the export lacks | **done** | - | (a) 741, (b) 1,924, (c) 0; `not function starts 0`; coverage 92.08% |
 | B1 | swap in the all-exact files | **done** | - | `--full` passes with 177 files (was 169); 12 parked |
 | B2 | near misses (<= 64 B to fix) | **done** | B1 | `--full` passes with 179 files; 2 swapped, 5 escalated (layouts), 1 parked |
-| C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
+| C1 | second target: tool binaries | **done: no-go** | - | calibration table in PROGRESS_LOG: 0 functions found, 3 flag sets, 4 tools |
 | C2 | unpack and triage pre-release installers | cheap | - | every archive has an inventory row |
 | D1 | `check_state` compiles in parallel, cached | cheap | - | same verdict lines, time halved or better |
 | D2 | hook precision | cheap | - | test list passes |
@@ -116,22 +117,13 @@ tedwindow. simGuiArrayCtrl stays parked (shared-string `_DATA`). Their recon cop
 Lesson (BORLAND_QUIRKS C9): a one-operand difference that is a member offset or an allocation size is a layout difference; do not
 spend variants on it. Details: PROGRESS_LOG, B2 entry. Nothing to do until the escalations are answered.
 
-### C1. Second target: compare back-ported files with the tool binaries (decision gate inside)
-Idea (F5): the tools hold another 1999 build of shared engine files, with assertions on. If our compiler reproduces those bytes,
-parked files (streamio, stringTable, tagDictionary) can be verified there, and assert texts check the 1999 source text.
-1. Write `scripts/tool_compare.py OBJ EXE...`: for each public function of the OMF object (`calibrate.parse_omf`, as `find_whole.py`
-   does), search its bytes with fixups as wildcards in each EXE's first section; print one line per function and exe: found once /
-   several times / not found, and a summary `N of M functions found whole`. Read exes with `python3 -I`, never run them.
-2. Build with assertions on: Tribes turns them on with `DEBUG` (`tribes/darkstar/Core/inc/base.h`). Compile a recon file with the
-   calibrated flags plus `-DDEBUG` into `work/dbg/` (`calibrate.compile_at(src, out, c.BASE + ' -DDEBUG')`; do not touch `work/m4`).
-3. **Calibration (the decision gate):** take three files that already match retail and that the tools name: `filrstrm`, `blkstrm`,
-   `g_pal`. Run step 2 and `tool_compare.py` against `mpMerger.exe`, `TexTable.exe`, `zedLight.exe`, `VT.EXE`.
-   - If at least half of their functions are found whole in at least one tool: **go.** Record the table; then run the parked files
-     (streamio, stringTable, tagDictionary) and the B2 files the tools name; report which functions match there.
-   - If almost nothing is found: try once without `-DDEBUG` and once with `-DDEBUG -v`; if still nothing, **no-go**: record
-     "the tools' code generation does not match our compiler and flags (F6)" with the table, and stop C1. That is a valid result.
-**Gate:** the calibration table and the go/no-go line are in PROGRESS_LOG. **Stop:** as above; do not start changing compiler flags
-beyond the two variants.
+### C1. Second target, the tool binaries: DONE 2026-11-18 (sixth session), result NO-GO
+`scripts/tool_compare.py` written and checked (retail objects are found in retail: 17 of 17, 21 of 21, 21 of 21). Calibration with
+filrstrm, blkstrm, g_pal against `mpMerger.exe`, `TexTable.exe`, `zedLight.exe`, `VT.EXE`: **0 functions found whole** with the
+calibrated flags plus `-DDEBUG`, without `-DDEBUG`, and with `-DDEBUG -v`. Recorded: "the tools' code generation does not match our
+compiler and flags". Reason seen in the tools: a debug configuration (stack frames, stack arguments, exception handling, no
+optimisation). Table and evidence: PROGRESS_LOG, C1 entry. Open question (STATUS): one more calibration with a debug flag set.
+Until that is answered, the parked files cannot be verified against the tools. Nothing to do.
 
 ### C2. Unpack and triage the pre-release installers
 Use the `evidence-intake` skill. Targets: `data/archive/ATR 1 (Jan 21 1998).exe`, `ATR 1 (Feb 6 1998).exe`, `ATR 2 (July 31 1998).exe`,
