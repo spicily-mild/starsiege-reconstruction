@@ -42,7 +42,7 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
 **Next (in order; none of it is for the cheaper model without the owner's answers above).**
-1. Owner: answer the five escalation questions at the top (the 1.004 question is answered). Claude's suggestion (not a decision): yes to
+1. Escalations 2-4 (layouts): decide from retail evidence (a stronger model may; owner need not), using the tools (item 3) where they help.
    question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
