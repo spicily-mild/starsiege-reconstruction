@@ -30,7 +30,7 @@ or `tables/` except names, sizes, hashes and short findings.
    - `rel` = y and Darkstar class names present (CSV column `dark`): a second build of shared engine files; candidates for comparing
      functions against retail and against the Tribes source.
    - `x N`: N byte-identical copies; only the first path is listed (`--all` shows every one).
-4. **Record.** Add or regenerate `tables/evidence_builds.csv` (`pe_triage.py data/builds data/archive data/pick --csv tables/evidence_builds.csv`),
+4. **Record.** Add or regenerate `tables/evidence_builds.csv` (`pe_triage.py data/builds data/archive data/pick data/extract --csv tables/evidence_builds.csv`),
    an inventory row in `docs/RELEASE_BUILDS.md`, and one entry in `docs/PROGRESS_LOG.md` (what the file is, what it showed, the command).
    A finding that changes the plan (debug info, a new compiler, source paths) also goes at the top of `docs/STATUS.md`.
 

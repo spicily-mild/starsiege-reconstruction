@@ -413,6 +413,34 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   text in an assert on line 36, so the first 36 lines of the 1999 file (mpMerger is dated 1999-02-17) have the Tribes line count.
   Not run, because the gate is no-go: the parked files (streamio, stringTable, tagDictionary) against the tools.
   (`work/c1_calib_debug.log`, `work/c1_calib_nodebug.log`, `work/c1_calib_debugv.log`.)
+- **C2: pre-release installers unpacked and triaged (2026-11-18, sixth session).** Unpacked with `7z x`, `scripts/iscab.py`,
+  `scripts/iso_bin.py` into `data/extract/` (read-only; nothing run): `atr1_19980121`, `atr1_19980206`, `atr2_19980731`,
+  `pc_19980826` (disc, its `STARSIEG.EXE` and `ATR2_SER.ZIP`), `atr21_promo` (disc), `pick_beta1`, `pick_oct28`, `pick_nov13`,
+  `pick_dec11` (whole cabinets), `actionpack` (cabinet, its 21 exes/dlls). `python3 -I scripts/pe_triage.py data/extract --csv
+  work/triage/extract.csv`; `tables/evidence_builds.csv` regenerated over `data/builds data/archive data/pick data/extract`: **107
+  distinct exes/dlls (was 75)**. **No stop condition:** no Borland file has a `dbg` entry (the only values are `fpo` on Microsoft
+  DLLs), and no `.tds`, `.map`, `.obj`, `.lib`, `.cpp`, `.h`, `.pdb`, `.asm` or `.def` file is in any extract (extensions counted).
+  Gate: all 30 items of `data/archive` have a row in `RELEASE_BUILDS.md` saying examined or why not (not opened: the 16-bit
+  RTPatch update, the seven patch programs, the Windows 2000 patch's overlay; Beta Disk 2 holds only movies and volumes).
+  - **The Action Pack disc holds an Aug 13 1999 `Starsiege.exe` that is the project's 1.004 exe without its patch.** Same size
+    (3,615,232 B), same build string and protocol; sha256 `a77e83e26d77...` against the project's `59f6d94e38d3...`; **46 bytes
+    differ**, in two runs at file offsets 0x32aa5b and 0x32c94b: the import name `wglGetDefaultProcAddress` (disc) is
+    `glGetTexLevelParameteriv` (project copy), same length. So the project exe is that build with one import renamed, its PE
+    header is the linker's own (the 2023 timestamp is on the disc exe too), and an unpatched build of that date is on hand
+    (`data/builds/Starsiege_1004_19990813_actionpack.exe`; Borland 1996 banner, linker 2.25, relocations, 1,322 classes). The docs
+    that call the project exe community-patched with rewritten headers (MATCHING_BUILD_PLAN, HANDOFF, CROSSBUILD_1003) predate
+    this; whether the disc image is a faithful copy of a pressed disc cannot be checked from here. The owner's 1.003
+    (Jun 7 1999) has no such counterpart yet.
+  - **New game builds in `data/builds`:** `Starsiege_0040_19980121.exe` (ATR 1, still named `ES3.exe`, `V 000.040r`, 804 classes,
+    235 not in retail), `Starsiege_0064_19980206.exe` (`V 000.064r`, 808 classes, 231 not in retail),
+    `Starsiege_0147_19980721.exe` (Jul 21 1998), `Starsiege_0147_19980803_server.exe` (from `ATR2_SER.ZIP`; 1,989,560 bytes differ
+    from the game exe of the same date and size). The two ATR 1 exes have no build-date string; the file names carry the
+    archive labels. Class names absent from retail are listed in the table's `cls_new` column (naming evidence, guesses).
+  - **Runtime banner (F6) extended:** every 1998 build up to Aug 3 (Jan 21, Feb 6, Jul 21, Aug 3) and Oct 26 says 1996; Sep 18,
+    Oct 7, Nov 12, Dec 10 1998 and Jan 8 1999 say 1998; retail, demo and the Aug 13 1999 build say 1996.
+  - Other new binaries: five `rBdgfx.dll` builds (Jan to Oct 1998, 15 to 34 classes), `RemapArt.exe` builds of Oct 1998, Jan 1999
+    (26 source-path strings) and the Action Pack, `RemapSkins.exe`, `MENU.EXE`, `extract.exe`, `vt.exe`/`vtList.exe`/`texTable.exe`
+    on the Action Pack disc. The Aug 26 and ATR 2.1 Promotional discs carry the same installer (sha256 `bd024ef021d4`).
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

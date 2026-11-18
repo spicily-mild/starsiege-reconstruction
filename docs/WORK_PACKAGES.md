@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2 and C1 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1 and C2 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -38,9 +38,9 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   builds of streamio, stringTable, tagDictionary, ts_material, resManager, persist, bitstream, m_qsort, g_ddraw, the stream and itr* files.
   `TexTable.exe` shares 33 classes with retail, all of retail's size. Nothing has been compared function by function.
   C1 compared three files function by function: nothing matches with our flags, the tools are debug-configuration builds.
-- **F6.** Runtime banner: retail, demo, Aug 3 and Oct 26 1998 builds say `Copyright 1996`; the other five pre-release builds and all
-  the tools say `Copyright 1998`. So code in those may come from another compiler release: treat byte comparisons with them as
-  unproven until package C1's calibration step says otherwise.
+- **F6.** Runtime banner: retail, demo, the Aug 13 1999 build, Oct 26 1998 and every build up to Aug 3 1998 say `Copyright 1996`;
+  Sep 18, Oct 7, Nov 12, Dec 10 1998, Jan 8 1999 and the tools say `Copyright 1998`. C1 showed the tools are debug-configuration
+  builds; whether the 1998-banner game builds differ in code generation is not tested.
 - **F7.** No source, map files, objects or debug-information files exist on either old machine. `ViconCombiningExporter.DLO` names a
   `.pdb` that is not in the archive. Developer trees seen in strings: `D:\Phoenix`, `C:\work\ds`.
 - **F8.** `work/tuall.log` (regenerated in B1; `tables/tu_report.csv`): the 20 files with every function exact are done (B1: 8 swapped,
@@ -50,7 +50,10 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   export `data/ghidra_export_retail` has 13,918 functions with retail addresses (A2, A3): 12,316 of the 13,376 rows of the project's
   function table; the other 1,060 are type descriptors (741), thunks (316) and 3 rows that are not function starts (`tables/export_gaps.csv`). The older export `data/ghidra_export` uses 1.004 addresses.
 - **F10.** Inputs now local: `data/ida/` (IDA function list, two `.i64`, v3 `.idc`), `ghidra/proj` (1.004 project), `ghidra/ss_names.tsv`,
-  `data/archive`, `data/pick`, `data/iso`, listings in `data/archive_lists/`, table `tables/evidence_builds.csv` (75 distinct exes/dlls).
+  `data/archive`, `data/pick`, `data/iso`, `data/extract` (C2), listings in `data/archive_lists/`, table `tables/evidence_builds.csv`
+  (107 distinct exes/dlls), 15 game builds in `data/builds`.
+- **F11.** The Action Pack disc's `Starsiege.exe` (Aug 13 1999) equals the project's 1.004 exe except for one import name in two
+  places (46 bytes). An unpatched build of that date therefore exists (`data/builds/Starsiege_1004_19990813_actionpack.exe`).
 
 ## 3. Packages, in order
 | id | package | who | needs | gate (short) |
@@ -61,7 +64,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | B1 | swap in the all-exact files | **done** | - | `--full` passes with 177 files (was 169); 12 parked |
 | B2 | near misses (<= 64 B to fix) | **done** | B1 | `--full` passes with 179 files; 2 swapped, 5 escalated (layouts), 1 parked |
 | C1 | second target: tool binaries | **done: no-go** | - | calibration table in PROGRESS_LOG: 0 functions found, 3 flag sets, 4 tools |
-| C2 | unpack and triage pre-release installers | cheap | - | every archive has an inventory row |
+| C2 | unpack and triage pre-release installers | **done** | - | all 30 items of `data/archive` have a row; 107 distinct exes/dlls; no stop condition |
 | D1 | `check_state` compiles in parallel, cached | cheap | - | same verdict lines, time halved or better |
 | D2 | hook precision | cheap | - | test list passes |
 | D3 | placement-pass checks for F3 | cheap | - | the two parked files fail in `--prep-only` |
@@ -125,16 +128,13 @@ compiler and flags". Reason seen in the tools: a debug configuration (stack fram
 optimisation). Table and evidence: PROGRESS_LOG, C1 entry. Open question (STATUS): one more calibration with a debug flag set.
 Until that is answered, the parked files cannot be verified against the tools. Nothing to do.
 
-### C2. Unpack and triage the pre-release installers
-Use the `evidence-intake` skill. Targets: `data/archive/ATR 1 (Jan 21 1998).exe`, `ATR 1 (Feb 6 1998).exe`, `ATR 2 (July 31 1998).exe`,
-`Players Council Aug 26 1998.zip`, `ATR 2.1 Promotional.zip`, and the cabs in `data/pick/*/data1.cab`. Unpack each into
-`data/extract/<name>/` with `7z x -o...` (or `scripts/iscab.py` / `scripts/iso_bin.py`); never run an installer. Then
-`python3 -I scripts/pe_triage.py data/extract --csv work/triage/extract.csv`. A game exe not yet in `data/builds` (compare sha256 with
-`tables/evidence_builds.csv`) is copied there as `Starsiege_<protocol digits>_<yyyymmdd>.exe`; then regenerate
-`tables/evidence_builds.csv` (command in the skill) and add inventory rows to `docs/RELEASE_BUILDS.md`.
-**Gate:** every archive in `data/archive` has a row in RELEASE_BUILDS saying examined or why not. **Stop and report at once** if any
-file shows `dbg` other than `-` with a Borland toolchain, or a `.tds`, `.map`, `.obj`, `.lib`, `.cpp` or `.h` file appears in an
-extract: that changes the plan (rule 4).
+### C2. Unpack and triage the pre-release installers: DONE 2026-11-18 (sixth session)
+All named targets and the Action Pack disc are unpacked under `data/extract/` (read-only, nothing run) and triaged;
+`tables/evidence_builds.csv` now has 107 distinct exes/dlls; every item of `data/archive` has a row in `RELEASE_BUILDS.md`.
+No debug information and no source, map, object or library file anywhere. Findings: the Action Pack disc holds the project's
+1.004 exe **without** its 46 patched bytes (now `data/builds/Starsiege_1004_19990813_actionpack.exe`); four more pre-release
+game builds are in `data/builds` (ATR 1 `ES3.exe` of Jan and Feb 1998, Jul 21 1998, the Aug 3 1998 server pack).
+Details: PROGRESS_LOG, C2 entry. Nothing to do.
 
 ### D1. `check_state`: compile in parallel, skip unchanged files
 Today the loop in `tools/check_state` compiles 168 files one after another on every run. Change: (a) a key file `work/m4/NAME.key`
