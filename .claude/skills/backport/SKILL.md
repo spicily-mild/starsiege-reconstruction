@@ -11,7 +11,7 @@ A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` pr
 ## Which file next
 `.venv/bin/python -I scripts/next_targets.py` ranks every file that is not in the relink by retail bytes per function still to
 fix (live figures for files with a recon copy, the parked reason beside each). Take from the top; a parked file with 0 to fix
-is waiting on the shared-string `_DATA` question (traps.md), not on code.
+waits on data or the linker, not on code (its parked reason says which; traps.md).
 
 ## Loop for one file NAME
 1. `.venv/bin/python -I scripts/port_file.py NAME --init` copies `tribes/darkstar/<Lib>/code/NAME.cpp` to `recon/<lib>/code/`
@@ -69,7 +69,9 @@ is waiting on the shared-string `_DATA` question (traps.md), not on code.
    data occur whole; `--apply` appends their swaps lines).
    A file shown as `PART ... _DATA xN` with N in the thousands has a `_DATA` of zeros: give it a swaps line **without** a `_DATA`
    address and run `--prep-only`; the delinker prints `_DATA placed from its fixups at ...` (B1, 2026-11-18: 8 files). `_DATA x6`/`x8`
-   or `NO` with a short `.sae`/`.dtb`/`.bay` string is the shared-string case: park it.
+   or `NO` with a short `.sae`/`.dtb`/`.bay` string is the unreferenced-`_DATA` case (quirk O3): the delinker leaves that segment out;
+   give the file's own vtable as the data address (traps.md). `_DATA NO` on a file with real data: compare it with retail at the base
+   its code fixups imply; two bases 4 apart mean a global the 1999 file does not have (simTerrain, `gRenderSimTerrain`).
 2. Keep the working list in `tools/swaps_batch_wip.txt`; `cp` it to `tools/swaps.txt` to test. **Never commit `tools/swaps.txt` unless
    `--full` passes with it**; otherwise `git checkout tools/swaps.txt` before committing.
 3. `.venv/bin/python -I scripts/delink_retail.py --swaps work/m4/all.swaps --prep-only` (seconds) before a relink, `tools/check_state --m4`,

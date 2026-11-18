@@ -662,6 +662,19 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     simDropPoint, simSmoke, shadowRenderImage, simMovingInterior, SimPlaceContainer, grdHeight, BayesNode, BWEditNet.
   `check_state --full`: ALL CHECKS PASSED, 201 files, 722306 B = 26.03% of game code; `reloc_pages.py`: 71 of 71.
 
+- **simTerrain swapped in, 62 of 62 (2026-11-18, eighth session).** Two 1999 differences, both from retail:
+  - `calcIntensity` 0x570d58: `funcdiff.py ... -s` showed retail loading an uninitialised local into ecx before the `findObject` call
+    (0x57102e), storing the result into the same local (0x57103e) and reading it back. So the 1999 line is
+    `SimContainer * root = findObject( manager, SimRootContainerId, root );`. The Tribes repository's copy has a NULL cast there and
+    its maintainer's comment says the line "used to have root as the 3rd param": the retail spelling is the Dynamix original.
+    The two `lea edi` placement differences seen before went away with it.
+  - `_DATA`: with all 62 functions exact the data still did not occur whole. The file's code fixups pointed at two bases
+    (0x6eaa00 for globals before offset 208, 0x6ea9fc after): retail is 4 bytes shorter at offset 208. Ours had
+    `gRenderSimTerrain` there (Tribes' switch for its later TerrainFile renderer, used only by Terrain2 code); retail has the
+    typeinfo static of `typeid(SimTerrain)` at 0x6eaad0 right after the persistent tag object (static initialiser 0x571c84:
+    tag `STER`, version 2), and no string `renderSimTerrain`. The line is now a comment (same line count, for `__LINE__`).
+  `check_state --full`: ALL CHECKS PASSED, 202 files, 748374 B = 26.97% of game code; `reloc_pages.py`: 77 of 77.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

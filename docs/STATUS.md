@@ -2,20 +2,20 @@
 
 **Eighth session (2026-11-18), in progress.** Done and committed: E2 solved as quirk O3 (retail has no `_DATA` for an object whose
 `_DATA` nothing references; the relink leaves it out, owner's decision), 15 files in (186 -> 201); ILINK32 record limit found and
-avoided (quirk L8). `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
+avoided (quirk L8); simTerrain in, 62 of 62 (202). `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
 `CLAUDE.md`. Before that: **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 200 active, 14 parked | swaps_batch_wip.txt: 200 active, 14 parked
-- last relink (2026-11-18 18:47, 201 swapped files): PASS, identical outside .reloc
-- from source: 201 files: 722306 B = 26.03% of game code, 69849 B = 16.68% of game data from source
-- status table: functions: lib 701, matching 4085, unstarted 8590
-- status table: BYTES matching: 683134 of 2774280 reconstructable (24.624%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 201 active, 13 parked | swaps_batch_wip.txt: 201 active, 13 parked
+- last relink (2026-11-18 18:52, 202 swapped files): PASS, identical outside .reloc
+- from source: 202 files: 748374 B = 26.97% of game code, 71293 B = 17.02% of game data from source
+- status table: functions: lib 701, matching 4160, unstarted 8515
+- status table: BYTES matching: 708706 of 2774280 reconstructable (25.546%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 71, same order as retail: 71
+- reloc pages fully inside recon files 77, same order as retail: 77
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -34,9 +34,6 @@ is reference only. Work in small chunks (one result, full check, commit). High-v
   `tool_index.py`, multi-file `try_variants.py` (`docs/HARNESS.md`, last section). Backport and handoff skills rewritten for them.
 
 **Parked near misses** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`).
-- simTerrain, 61 of 62: `calcIntensity` 0x570d58. `funcdiff.py work/m4/simTerrain.obj calcIntensity --slots`: retail has one
-  more 4-byte local at ebp-0x54 (stored at 0x57103e) and two different expressions. Tried and reverted: the declaration
-  orders of `directional`/`end`/`vec`.
 - MissionEditor, 69 of 71: `RenderImage::render` 0x69d334, `onCommand` 0x69dbfc; `vtable_check.py MissionEditor`: 201 slots
   compiled, 178 in retail (look at the base classes first).
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
@@ -51,7 +48,7 @@ NAME --disp-all`, then `xref.py --member`.
 **Next (in order).**
 1. DONE this session: O3 (PROGRESS_LOG, eighth session). Left of that family: redbook, grdHRLM, simInteriorGrouping (their `_DATA`
    is referenced but overlaps the previous file's in retail: not O3, not examined).
-2. simTerrain `calcIntensity` (about 24 KB once the file is whole).
+2. DONE this session: simTerrain (original `findObject` line; no `gRenderSimTerrain` in 1999).
 3. MissionEditor (vtable difference, then the two functions).
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
 5. The two open layouts above (simGuiComboBox, tedwindow).

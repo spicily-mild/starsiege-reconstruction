@@ -214,5 +214,5 @@ recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
 recon/ts3/code/ts_shapeInst.cpp  61a31c 70093c
 recon/simobjects/code/simdebris.cpp 684e94 7161cc
 recon/simobjects/code/SimPlaceContainer.cpp 5b227c 6f5950
-# parked (61/62: calcIntensity 0x570d58 differs in local stack slots and two expressions; see PROGRESS_LOG seventh session): recon/sim/code/simTerrain.cpp 56bfa4
+recon/sim/code/simTerrain.cpp 56bfa4 6eaa00
 recon/core/code/volstrm.cpp      562568 6e9ff8
