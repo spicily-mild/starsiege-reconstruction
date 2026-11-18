@@ -8,13 +8,17 @@ usage (repo root, .venv/bin/python -I):
       each EXE's first section. One line per function and exe (found once / several times / not found), then per exe
       `N of M functions found whole` (all functions, and those with at least --min fixed bytes, default 16: shorter ones match by chance).
   scripts/tool_compare.py --compile SRC [--flags 'EXTRA'] [--out DIR]
-      compile a recon file with the calibrated flags plus EXTRA (default -DDEBUG: Tribes turns assertions on with DEBUG) into
+      compile a recon file with the calibrated flags plus EXTRA (default: DEBUG_FLAGS below, the Tribes makefile's dbCPPFLAGS
+      plus -r-; with it most blkstrm functions are found whole in VT.EXE and mpMerger.exe, PROGRESS_LOG C1b) into
       DIR (default work/dbg; never work/m4). Prints the object path.
 """
 import os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
+
+# darkstar/makes/BORLAND.MAK dbCPPFLAGS (appended to the release CPPFLAGS: -pc overrides -pr, -x/-k/-Od override -x-/-k-/-O2) + -r-
+DEBUG_FLAGS = '-v -vi- -pc -DDEBUG -x -Od -k -r-'
 
 
 def first_section(path):
@@ -46,7 +50,7 @@ def main():
     a = sys.argv[1:]
     if a and a[0] == '--compile':
         src = os.path.abspath(a[1])
-        extra = a[a.index('--flags') + 1] if '--flags' in a else '-DDEBUG'
+        extra = a[a.index('--flags') + 1] if '--flags' in a else DEBUG_FLAGS
         out = os.path.abspath(a[a.index('--out') + 1]) if '--out' in a else ROOT + '/work/dbg'
         if os.path.abspath(out) == ROOT + '/work/m4': sys.exit('not into work/m4')
         obj = c.compile_at(src, out, (c.BASE + ' ' + extra).strip())
@@ -76,4 +80,5 @@ def main():
         print('%-16s %d of %d functions found whole; with at least %d fixed bytes: %d of %d' % (tag, tot[0], tot[1], mn, big[0], big[1]))
 
 
-main()
+if __name__ == "__main__":
+    main()

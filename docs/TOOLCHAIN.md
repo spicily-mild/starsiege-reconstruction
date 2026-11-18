@@ -169,3 +169,8 @@ lists them; a relink is "identical" when it matches outside that set (`DELINK.md
 Additional uninitialised bytes found in the retail relink (2026-11-17, `DELINK.md` stage 3): resource-directory TimeDateStamp (4 bytes in each of the 39 directories),
 thunk padding (2 bytes after a 6-byte thunk followed by padding, and the byte after the last thunk), the 8 bytes between the startup tables and `c0ntw`'s data, and bytes a library
 module's `LEDATA` does not define (alignment gaps). Total for the whole exe: 540 bytes (0.016%), everything else matches except the order of `.reloc` entries.
+
+## Dynamix tool binaries (reference builds, 2026-11-18)
+`VT.EXE`, `mpMerger.exe`, `TexTable.exe`, `zedLight.exe` were compiled with the Tribes makefile's debug configuration:
+release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkstrm: 17 of 21 functions byte-identical in VT.EXE
+(fixups wildcarded). `scripts/tool_compare.py --compile SRC` uses this set. Reference only; retail 1.000 is the target. PROGRESS_LOG C1b.

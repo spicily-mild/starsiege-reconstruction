@@ -15,10 +15,8 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 4. The class whose members `TedWindow` reads (tedwindow, 6 functions; probably `SimTed`, retail 760 B, compiled size not probed): every
    difference is a member offset 4 lower in retail (lowest: +0x269 against compiled +0x26d); its `_DATA` does not occur whole either.
 
-5. C1 (tool binaries) ended **no-go** under its stop rule: 0 functions of filrstrm, blkstrm, g_pal are found in four tools with the
-   calibrated flags, with or without `-DDEBUG`, or with `-v`. The tools are debug-configuration builds (stack frames, stack
-   arguments, exception handling, no optimisation; `mpMerger.exe` 0x40ddd8). Question: allow one more calibration with a debug flag
-   set (no `-pr`, `-k`, `-x`, `-Od`, `-DDEBUG`)? `scripts/tool_compare.py` is ready for it.
+5. ~~C1 calibration~~ **resolved (seventh session, owner said yes)**: the tools were built with the Tribes makefile's debug flags
+   plus `-r-` (`DEBUG_FLAGS` in `scripts/tool_compare.py`); blkstrm 17 of 21 functions found whole in VT.EXE. PROGRESS_LOG C1b.
 
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
@@ -48,16 +46,18 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
    question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
-3. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).
-4. E2: why 17 files have no copy of a shared-header string (the code of those files never references it) and what kept
+3. Tools as 1999 reference (C1b): find which engine files VT.EXE/mpMerger.exe/zedLight.exe contain (terrain? GUI?) and use
+   them for the member offsets of escalations 2-4; examine why blkstrm/filrstrm ctors and dtors are not found.
+4. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).
+5. E2: why 17 files have no copy of a shared-header string (the code of those files never references it) and what kept
    unreferenced code in the 1999 link (quirks O3, L3).
-5. The items of `WORK_PACKAGES.md` §4 (agent definitions, `tables/differences_1999.csv`, handoff-doc overlap).
+6. The items of `WORK_PACKAGES.md` §4 (agent definitions, `tables/differences_1999.csv`, handoff-doc overlap).
 
 **Where things are** (all git-ignored): `data/builds` (15 game builds), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj` (1.004), `ghidra/proj_retail` (retail), listings in `data/archive_lists/`. Old machines: Linux PC
 192.168.1.127 (`python3 -m http.server 8000`, owner starts it), Windows PC `\\192.168.1.107\claude` (owner types the password in a
 `net use` window opened from WSL; never store it). Neither holds source, maps, objects or debug info.
 
-**Pending owner questions:** the five escalations above; commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is
+**Pending owner questions:** escalations 2-4 above (layouts; a stronger model may decide them); commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is
 on this one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936 GB free.

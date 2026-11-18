@@ -122,7 +122,7 @@ tedwindow. simGuiArrayCtrl stays parked (shared-string `_DATA`). Their recon cop
 Lesson (BORLAND_QUIRKS C9): a one-operand difference that is a member offset or an allocation size is a layout difference; do not
 spend variants on it. Details: PROGRESS_LOG, B2 entry. Nothing to do until the escalations are answered.
 
-### C1. Second target, the tool binaries: DONE 2026-11-18 (sixth session), result NO-GO
+### C1. Second target, the tool binaries: DONE 2026-11-18 (sixth session), result NO-GO; superseded by C1b (seventh session): GO with the makefile's debug flags + `-r-`, PROGRESS_LOG
 `scripts/tool_compare.py` written and checked (retail objects are found in retail: 17 of 17, 21 of 21, 21 of 21). Calibration with
 filrstrm, blkstrm, g_pal against `mpMerger.exe`, `TexTable.exe`, `zedLight.exe`, `VT.EXE`: **0 functions found whole** with the
 calibrated flags plus `-DDEBUG`, without `-DDEBUG`, and with `-DDEBUG -v`. Recorded: "the tools' code generation does not match our

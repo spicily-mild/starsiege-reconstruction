@@ -16,6 +16,9 @@ A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` pr
 2. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
    (aligned compiled | retail disassembly, only the differing hunks). Retail behaviour beyond that:
    `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses; `data/ghidra_export` is the older 1.004 export).
+   A 1999 debug build of the same engine file may be in the Dynamix tools (VT.EXE, mpMerger.exe; reference only):
+   `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`
+   (a function found there shows the 1999 statement order, asserts and member offsets; PROGRESS_LOG C1b).
 3. Edit the recon file until the table is empty. Class layout changes go to `recon/include/` (searched before the Tribes headers);
    check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI: `grep ',NAME,' tables/rtti_classes_retail.csv`
    (copy of `work/out1000/classes.csv`; `tables/rtti_classes.csv` is 1.004, reference only). When only the spelling is in question (which cast, temp or statement order reproduces a

@@ -496,6 +496,27 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   at 0x620a28, no `_DATA`. `check_state --full`: ALL CHECKS PASSED, 180 files; `reloc_pages.py`: 52 of 52 fully-inside pages in
   retail order. Open: which data-block field +0x112 is (would name the flag).
 
+- **C1b: the tool binaries were built with the Tribes makefile's debug flags plus `-r-`: GO (2026-11-18, seventh session).**
+  Owner allowed one more calibration. `darkstar/makes/BORLAND.MAK` has `dbCPPFLAGS = -v -vi- -pc -DDEBUG -x -Od -k`, appended to the
+  release CPPFLAGS (so `-pc` overrides `-pr`, `-x`/`-k`/`-Od` override `-x-`/`-k-`/`-O2`). That set alone: 2-4 functions per file
+  found. First difference in `FileRStream(void*)` (mpMerger 0x40ddd8): prologue, exception setup and base-ctor call identical; ours
+  keeps the handle in `ebx`, the tool reloads `[ebp+0xc]`, i.e. no register variables. With `-r-` added (functions found whole,
+  `tool_compare.py`, fixup bytes wildcarded):
+
+  | file | mpMerger.exe | TexTable.exe | zedLight.exe | VT.EXE |
+  |---|---|---|---|---|
+  | filrstrm (17) | 8 | 3 | 3 | 9 |
+  | blkstrm (21) | 13 | 2 | 2 | 17 |
+  | g_pal (21) | 4 | 1 | 0 | 3 |
+
+  So VT.EXE and mpMerger.exe are debug builds of the same engine code with these flags; `DEBUG_FLAGS` in `scripts/tool_compare.py`
+  is now its default (`--compile SRC`; also given an import guard). Not found in VT.EXE: every constructor and destructor of
+  blkstrm and filrstrm except `FileRStream()`, and filrstrm's read/write/setHandle/setPosition/fillCache; 18 of 21 g_pal functions.
+  Not examined yet: whether those are exception-table or 1999-source differences, or an older g_pal in the tools. Use for the
+  retail target: a debug build keeps statement order, every assert (file, line number, text) and unoptimised expressions, so a
+  function that differs between Tribes and retail can be read in its 1999 form in VT.EXE/mpMerger.exe (reference only, never matched).
+  Logs: `work/c1b.log` (makefile set), `work/c1c.log` (+`-r-`).
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
