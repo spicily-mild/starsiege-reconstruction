@@ -1,11 +1,9 @@
 # Status (keep this short; update at the end of every task; figures from `python3 -I scripts/status_figures.py`)
 
-**FINDING THAT CHANGES A PREMISE (C2, 2026-11-18).** The Action Pack disc image holds a `Starsiege.exe` built Aug 13 1999 that is
-byte-identical to the project's 1.004 exe **except 46 bytes** (the import name `wglGetDefaultProcAddress` renamed to
-`glGetTexLevelParameteriv` in two places). So an unpatched build of that date is on hand
-(`data/builds/Starsiege_1004_19990813_actionpack.exe`), and the statement in `CLAUDE.md` and `MATCHING_BUILD_PLAN.md` that 1.004
-"cannot be matched" because it is community-patched no longer holds for that file. Nothing was changed in the plan or in
-`CLAUDE.md`: owner's decision whether this becomes a second target after retail. Evidence: PROGRESS_LOG, C2 entry.
+**OWNER'S DECISION (2026-11-18, seventh session): retail 1.000 is the only target.** Every other build (1.003, 1.004, the
+unpatched Action Pack exe of Aug 13 1999, demos, pre-releases, tools) is reference only. Recorded in `CLAUDE.md`, plan §0.1 (M8 not
+planned), the matcher agent and the backport skill; `scripts/func_summary.py` now reads the retail exe; retail RTTI sizes are
+committed as `tables/rtti_classes_retail.csv`. Owner also said: continue in small chunks.
 
 **ESCALATIONS (WORK_PACKAGES rule 4; owner or a stronger model decides; nothing was guessed or changed for them).** Five B2 files
 differ from retail only by member offsets, so each needs a 1999 class layout in a shared header (evidence: PROGRESS_LOG, B2 entry):
@@ -48,7 +46,7 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
 **Next (in order; none of it is for the cheaper model without the owner's answers above).**
-1. Owner: answer the five escalation questions and the 1.004 question at the top. Claude's suggestion (not a decision): yes to
+1. Owner: answer the five escalation questions at the top (the 1.004 question is answered). Claude's suggestion (not a decision): yes to
    question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
 2. B3 with the answered layouts: ts_partInstance (one flag byte), SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
@@ -62,6 +60,6 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 192.168.1.127 (`python3 -m http.server 8000`, owner starts it), Windows PC `\\192.168.1.107\claude` (owner types the password in a
 `net use` window opened from WSL; never store it). Neither holds source, maps, objects or debug info.
 
-**Pending owner questions:** the six above; commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is
+**Pending owner questions:** the five escalations above; commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is
 on this one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936 GB free.

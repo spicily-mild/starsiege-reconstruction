@@ -17,8 +17,8 @@ A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` pr
    (aligned compiled | retail disassembly, only the differing hunks). Retail behaviour beyond that:
    `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses; `data/ghidra_export` is the older 1.004 export).
 3. Edit the recon file until the table is empty. Class layout changes go to `recon/include/` (searched before the Tribes headers);
-   check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI: `grep 'NAME,' work/out1000/classes.csv`
-   (`tables/rtti_classes.csv` is 1.004). When only the spelling is in question (which cast, temp or statement order reproduces a
+   check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI: `grep ',NAME,' tables/rtti_classes_retail.csv`
+   (copy of `work/out1000/classes.csv`; `tables/rtti_classes.csv` is 1.004, reference only). When only the spelling is in question (which cast, temp or statement order reproduces a
    Borland pattern), put the candidates in a variants file and run
    `.venv/bin/python -I scripts/try_variants.py NAME FILE VARIANTS [--show REGEX] [--keep LABEL]`.
 4. Add the printed line to `tools/swaps.txt`, then `tools/check_state --m4` (recon compile + one integration relink, about 2.5 min)

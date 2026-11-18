@@ -53,7 +53,8 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 
 ## Tooling traps
 - A VERDICT test must match `, 0 of them outside .reloc` with the comma (plain `0 of them` also matches `124130 of them`).
-- `tables/rtti_classes.csv`, the Ghidra export and `verified_matches.csv` use **1.004** addresses. Retail 1.000: `work/out1000/`.
+- `tables/rtti_classes.csv`, the Ghidra export and `verified_matches.csv` use **1.004** addresses (reference builds only; retail 1.000 is the only target). Retail 1.000: `work/out1000/`,
+  `tables/rtti_classes_retail.csv`, `tables/function_names_retail.csv`, `data/ghidra_export_retail`.
 - Regex searches over bytes: use a lookahead `(?=...)`; capstone stops at an undecodable byte (skip one and continue).
 - ILINK32: always a response file; keep object file names short (`g00.obj`); the export name must equal the output file name.
 - While `tools/check_state` runs, a hook blocks edits to `recon/include/` and `scripts/delink_retail.py` (lock `work/.check_state.lock`).

@@ -47,7 +47,9 @@ The project file `Starsiege_1004.exe` and the owner's 1.003 are **community-patc
 | demo (Mar 26 1999) | unmodified, but a reduced build | fallback / second check |
 | official 1.004 (apply `s1000to1004_usa.exe` to a scratch retail install) | not produced yet (open problem 4) | **later target**: most bug-fixed, closest to the community's base |
 
-**Plan:** match retail 1.000 first. Then carry the source forward to official 1.004, using the cross-build pairing as the guide. The 1.004 analysis done so far carries over through `crossbuild_1004_1000.csv` (7,117 pairs).
+**Owner's decision (2026-11-18): retail 1.000 is the only target.** All other builds, including the unpatched Action Pack 1.004 exe of Aug 13 1999 (`data/builds/Starsiege_1004_19990813_actionpack.exe`), are reference only. M8 below is not planned.
+
+*Earlier plan (superseded):* match retail 1.000 first. Then carry the source forward to official 1.004, using the cross-build pairing as the guide. The 1.004 analysis done so far carries over through `crossbuild_1004_1000.csv` (7,117 pairs).
 
 ### 0.2 Where the reconstruction lives
 The matching source will contain large amounts of Tribes/Darkstar code. That code is copyrighted, and the Starsiege-specific code is derived from a copyrighted game. So:
@@ -195,7 +197,7 @@ Borland quirks to expect and document as they're found: template and inline-func
 | M5b | pilot: one Starsiege-only file rebuilt whole and swapped in | `check_state --full` passes with it; attempts and time recorded |
 | M6 | understood Starsiege systems matching | reactor, shields, weapons, AI nets, orders, saves |
 | M7 | 100% `.text` matching, then data/resources | identical to `42569d34…` outside the documented uninitialised-byte mask (ILINK32 leaks memory into 540 bytes, so the raw sha256 needs a documented post-link patch of those bytes; `.reloc` order likewise unless its rule is found) |
-| M8 | carry forward to official 1.004 | needs open problem 4 done first |
+| M8 | carry forward to official 1.004 | **not planned** (owner, 2026-11-18: retail 1.000 only) |
 
 ## 8. Honest scale
 There are about 13–15k functions. Comparable full byte-match projects took small communities years. The Tribes source gives a large head start on the engine half, but Borland 5.0x is much less studied than MSVC or GCC: no decomp.me support, and little public knowledge of its code-generation quirks. M0–M3 are the work that makes everything after them mechanical. They are worth doing first even if full matching is never reached, because M2 alone already gives a relinkable, moddable exe built from named objects.

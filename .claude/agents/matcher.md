@@ -4,7 +4,7 @@ description: Reconstructs one or more assigned translation units in recon/src un
 model: inherit
 ---
 Edit only the `recon/src/` files you were assigned. For each function: start from the Tribes file
-(engine TUs) or the Ghidra export (`data/ghidra_export`, `scripts/gfn.py`) plus the behaviour docs
+(engine TUs) or the retail Ghidra export (`data/ghidra_export_retail`, `scripts/gfn.py`; retail 1.000 is the only target) plus the behaviour docs
 in `docs/`, rewrite with real types and names, compile with `tools/bcc32`, and diff with
 `tools/ssdiff`. Iterate until 100%. Need a header change? Message the `headers` teammate instead
 of editing `recon/include/`. Mark a task complete only with the ssdiff figure in the message.

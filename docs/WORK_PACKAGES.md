@@ -55,6 +55,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   (107 distinct exes/dlls), 15 game builds in `data/builds`.
 - **F11.** The Action Pack disc's `Starsiege.exe` (Aug 13 1999) equals the project's 1.004 exe except for one import name in two
   places (46 bytes). An unpatched build of that date therefore exists (`data/builds/Starsiege_1004_19990813_actionpack.exe`).
+  Owner's decision (2026-11-18): reference only; retail 1.000 is the only target.
 
 ## 3. Packages, in order
 | id | package | who | needs | gate (short) |
