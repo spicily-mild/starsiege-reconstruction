@@ -1,5 +1,9 @@
 # Matching-build track: handoff (2026-11-17, updated at the end of the session)
 
+> **2026-11-18:** the current state is in `STATUS.md` and the current work in `WORK_PACKAGES.md`. In this file §1-§7 describe the
+> state of 2026-11-17 (29 to 77 files; now 169) and are kept as background; **§8 (traps) is current** through trap 19, and the
+> backport skill's `traps.md` is its short form.
+
 Read after `CLAUDE.md` and `STATUS.md`. This is the curated summary of the work recorded step by step in `PROGRESS_LOG.md`.
 Older analysis material (names, formats, recordings, AI) is in `HANDOFF.md`; it still applies but describes the previous Windows/claude.ai workflow.
 
