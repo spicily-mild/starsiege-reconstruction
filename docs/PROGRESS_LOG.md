@@ -242,3 +242,7 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     simWinConsolePlugin block, which ILINK32 then drops (HANDOFF_MATCHING §8 trap 17; `delink_retail.py` now detects dropped objects).
   - Tools: `port_file.py` place_data also counts the file's code references into each candidate and accepts the only hit between the
     neighbours; `work/mndiff.py` (scratch) aligned capstone mnemonics where funcdiff lost sync after a jump table.
+- **Retail disc 2 examined (2026-11-18):** `data/cd_images/` holds both CD images (copied from the old Linux PC; sizes match). Disc 2 =
+  `STARSIEGE2 - English.bin/.cue`: track 1 (MODE1/2352, 230 MB ISO via a 2352->2048 conversion) has 89 Smacker movies (`data/movies`:
+  campaign briefings, unit clips, credits), 36 mission sound volumes (`data/sounds/*.vol`) and `autorun.exe` (Microsoft Visual C++, no
+  engine code); tracks 2-13 are CD audio (music). Nothing in it bears on matching the exe. Disc 1 was already unpacked (`data/install1000`).

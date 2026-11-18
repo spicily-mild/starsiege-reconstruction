@@ -230,7 +230,7 @@ Each item has a concrete starting point.
 8. **Vehicle virtuals** slots 56, 58, 59, 61, 63, 65, 68 (README §22).
 9. **Bayesian nets, remaining:** x87 maths of 0x47F018 (Weapon Ready; uses `WeaponMount::getChargeFraction` 0x49BDAC), what 0x4C1690/0x4C1A68 return, routines 0x480494/0x47DA60. Read float maths in objdump, not Ghidra.
 10. **Hand review and leftovers:** the 108 flagged and 107 low-confidence matches; `SimGame::init`'s 30 commands and the 11 compare-chain commands; other `processEvent` overrides; `ES…` GUI `read()` functions and `.dat` tables; saved-game pilot strings and inventory +0x1410; tail of `Vehicle::read` (0x484B58); memstar community-patch sites.
-11. **Unexamined archive items:** Action Pack CD, retail disc 2, Beta Disk 2, ATR 2.1 Promotional (all converted/listed in `C:\claude\iso`); ATR 1 (Jan/Feb 1998) and ATR 2.1 installers; Win2k patch; Vault's `SSINSTALL-ALL.exe`, `2845setup.exe`, mods and map tools; `1.005test.exe` (unknown packer); `Daves_Example.rec` (Oct 1998, older format) and the campaign cut-scene recordings.
+11. **Unexamined archive items** (retail disc 2 done 2026-11-18: media only, see PROGRESS_LOG): Action Pack CD, Beta Disk 2, ATR 2.1 Promotional (all converted/listed in `C:\claude\iso`); ATR 1 (Jan/Feb 1998) and ATR 2.1 installers; Win2k patch; Vault's `SSINSTALL-ALL.exe`, `2845setup.exe`, mods and map tools; `1.005test.exe` (unknown packer); `Daves_Example.rec` (Oct 1998, older format) and the campaign cut-scene recordings.
 
 ## 7. Pitfalls already hit
 
