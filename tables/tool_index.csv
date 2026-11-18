@@ -1,0 +1,113 @@
+file,library,in_tribes,recon,swapped,TexTable.exe,ViconCombiningExporter.DLO,picaNew.exe,Map2Zvl.exe,VMerge.exe,VT.EXE,bmpconv.exe,dBdgfx.dll,mpMerger.exe,zedBuild.exe,zedLight.exe,zedShape.exe,RemapArt.exe,rbdgfx.dll,RemapArt.exe@pick_beta1
+b_draw.cpp,Dgfx,y,y,y,,,,,,,,s 0/3,,,,,,,
+bitstream.cpp,Core,y,,,,,,,,,,,,,s,,,,
+bitstream.h,Core,y,,,,,,s,,,,,,,s,,,,
+blkstrm.cpp,Core,y,y,y,s 2/21,s 0/21,,s 2/21,s 17/21,s 17/21,s 0/21,,s 13/21,s 2/21,s 2/21,s 2/21,,,s 0/21
+bmppoptable.cpp,,,,,,,,,,,,,,s,s,s,,,
+bmppoptable.h,,,,,,,,,,,,,,s,s,s,,,
+ccrtdll.c,,,,,,s,,,,,,,,,,,,,
+cderr.h,,,,,,,,,,,,,,,,,,s,
+colormatcher.cpp,Tools,y,,,,,s,,,,,,s,,,,,,
+csg.cpp,,,,,,,,s,,,,,,,,,,,
+csg.h,,,,,,,,s,,,,,,,,,,,
+filename.cpp,Core,y,y,y,,,,s 0/8,,,,,,,,,,,
+filrstrm.cpp,Core,y,y,y,s 2/16,s 0/16,s 7/16,s 2/16,s 7/16,s 8/16,s 0/16,,s 7/16,s 2/16,s 2/16,s 2/16,,,s 1/16
+filstrm.cpp,Core,y,y,y,,s 0/15,,s 2/15,s 6/15,s 6/15,s 0/15,,,,,s 2/15,s 0/15,,s 1/15
+filwstrm.cpp,Core,y,y,y,s 2/15,s 0/15,s 6/15,s 2/15,s 6/15,s 6/15,s 0/15,,s 7/15,s 2/15,s 2/15,s 2/15,s 0/15,,s 1/15
+g_barray.cpp,Dgfx,y,y,y,s 1/12,s 0/12,,s 1/12,s 3/12,s 3/12,s 0/12,,s 4/12,s 1/12,s 1/12,s 1/12,,,s 1/12
+g_bitmap.cpp,Dgfx,y,y,y,s 1/12,s 0/12,s 0/12,s 1/12,s 0/12,s 0/12,s 0/12,,s 3/12,s 1/12,s 1/12,s 1/12,,,s 0/12
+g_cds.cpp,Dgfx,y,y,y,,,,,,,,s 3/18,,,,,,,
+g_ddraw.cpp,Dgfx,y,y,y,,,,,,,,s 1/18,,,,,,,
+g_font.cpp,Dgfx,y,y,y,s 0/21,s 0/21,,s 0/21,s 5/21,s 5/21,s 0/21,,s 5/21,s 0/21,s 0/21,s 0/21,,,s 1/21
+g_font.h,Dgfx,y,,,,,,,,,,,,s,s,s,,,
+g_mem.cpp,Dgfx,y,y,y,,,,,,,,s 1/11,,,,,,,
+g_mem.h,Dgfx,y,,,,,,,,,,s,,,,,,,
+g_pal.cpp,Dgfx,y,y,y,s 1/21,s 0/21,s 4/21,s 1/21,s 1/21,s 3/21,s 0/21,,s 4/21,s 0/21,s 0/21,s 0/21,,,s 1/21
+g_pal.h,Dgfx,y,,,,,,,,,,s,,,,,,,
+g_surfac.cpp,Dgfx,y,y,y,,,,,,,,s 0/10,,,,,,,
+g_surfac.h,Dgfx,y,,,,,,,,,,s,,,,,,,
+gdmanag.cpp,Dgfx,y,y,y,,,,,,,,s 0/5,,,,,,,
+gfxres.cpp,Dgfx,y,y,y,,,,,,,,,,s 0/4,s 0/4,s 0/4,,,
+glidesfc.cpp,Dgfx,y,,,,,,,,,,s,,,,,,,
+glidetx.cpp,Dgfx,y,,,,,,,,,,s,,,,,,,
+itr3dmimport.cpp,Interior,y,,,,,,,,,,,,s 1/22,,,,,
+itrbasiclighting.cpp,Interior,y,,,,,,s 0/47,,,,,,,s 0/47,,,,
+itrbit.cpp,Interior,y,y,y,,,,,,,,,,s 0/7,,,,,
+itrbit.h,Interior,y,,,,,,s,,,,,,s,s,,,,
+itrbsp.cpp,Interior,y,,,,,,,,,,,,s 0/9,,,,,
+itrbuild.cpp,Interior,y,,,,,,,,,,,,s 0/3,,,,,
+itrcollision.cpp,Interior,y,,,,,,,,,,,,,s,,,,
+itrgeometry.cpp,Interior,y,y,y,,,,,,,,,,s 0/8,s 0/8,,,,
+itrlight.cpp,Interior,y,,,,,,,,,,,,,s 0/7,,,,
+itrlighting.cpp,Interior,y,y,y,,,,,,,,,,,s 2/27,,,,
+itrportal.cpp,Interior,y,,,,,,,,,,,,s 2/40,,,,,
+itrshape.cpp,Interior,y,y,y,,,,,,,,,,s 1/10,s 1/10,s 1/10,,,
+itrshapeedit.cpp,Interior,y,,,,,,s 2/26,,,,,,s 2/26,s 2/26,s 2/26,,,
+lzhrstrm.cpp,Core,y,y,y,,s 0/12,,s 5/12,s 7/12,s 7/12,s 0/12,,,s 5/12,s 5/12,s 5/12,,,s 1/12
+lzhuff.cpp,Core,y,y,y,,s 0/13,,s 1/13,s 7/13,s 7/13,s 0/13,,,s 1/13,s 1/13,s 1/13,,,s 1/13
+lzhwstrm.cpp,Core,y,y,y,,s 0/13,,s 2/13,s 2/13,s 6/13,s 0/13,,,,s 2/13,s 2/13,,,s 1/13
+m_base.h,Ml,y,,,,s,,,,,,,,s,,,,,
+m_mat3.h,Ml,y,,,,s,,,,,,,,,,,,,
+m_mul.h,Ml,y,,,,,,s,,,,,,,s,,,,
+m_mulf.cpp,Ml,y,y,y,,s 0/17,,,,,,,,,,,,,
+m_qsort.cpp,Core,y,,,,s 0/1,,s 0/1,s 0/1,s 0/1,s 0/1,,,s 0/1,s 0/1,s 0/1,,,s 0/1
+m_trig.h,Core,y,,,,s,,,,,,,,,s,,,,
+main.cpp,program,y,,,,,s,s,,,,,s,,,,,,
+memstrm.cpp,Core,y,y,y,,s 0/11,,s 4/11,s 7/11,s 7/11,s 0/11,,,s 4/11,s 4/11,s 4/11,,,s 0/11
+mpmfilelist.h,Tools,y,,,,,,,,,,,s,,,,,,
+mpmmerger.cpp,Tools,y,,,,,,,,,,,s,,,,,,
+mpmoptions.cpp,Tools,y,,,,,,,,,,,s,,,,,,
+mpmpoptable.cpp,Tools,y,,,,,,,,,,,s,,,,,,
+mpmpseudotrace.cpp,Tools,y,,,,,,,,,,,s,,,,,,
+mpmpseudotrace.h,Tools,y,,,,,,,,,,,s,,,,,,
+mpmstate.cpp,Tools,y,,,,,,,,,,,s,,,,,,
+p_funcs.cpp,Dgfx,y,y,y,,,,,,,,s 2/32,,,,,,,
+p_txcach.cpp,Dgfx,y,y,y,,,,,,,,s 0/26,,,,,,,
+persist.cpp,Core,y,,,s 1/29,s 0/29,s 3/29,s 1/29,s 4/29,s 4/29,s 0/29,,s 4/29,s 1/29,s 1/29,s 1/29,,,s 1/29
+persist.h,Core,y,,,s,s,s,s,s,s,s,,s,s,s,s,,,s
+pnbmpuqimage.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnfilelist.h,Tools,y,,,,,s,,,,,,,,,,,,
+pnoptions.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnpnguqimage.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnpoptable.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnpoptable.h,Tools,y,,,,,s,,,,,,,,,,,,
+pnpseudotrace.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnpseudotrace.h,Tools,y,,,,,s,,,,,,,,,,,,
+pnqrenderer.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnstate.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnunquantizedimage.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+pnuqimagefactory.cpp,Tools,y,,,,,s,,,,,,,,,,,,
+quakemap.cpp,,,,,,,,s,,,,,,,,,,,
+resmanager.cpp,Core,y,y,y,s 0/30,s 0/30,,s 0/30,s 0/30,s 1/30,s 0/30,,s 2/30,s 0/30,s 0/30,s 0/30,,,s 1/30
+rlerstrm.cpp,Core,y,y,y,,s 0/11,,s 6/11,s 7/11,s 7/11,s 0/11,,,s 6/11,s 6/11,s 6/11,,,s 1/11
+rlewstrm.cpp,Core,y,y,y,,s 0/12,,s 4/12,s 7/12,s 7/12,s 0/12,,,,,s 4/12,,,s 1/12
+rn_manag.h,Dgfx,y,,,,,,,,,,s,,,,,,,
+rvecalloc.cpp,Core,y,y,y,,,,,,,,,,,s 1/4,,,,
+sceneenum.cpp,3DMax,y,,,,s,,,,,,,,,,,,,
+streamio.cpp,Core,y,,,s,s,,s,,,s,,s,s,s,s,,,s
+stringtable.cpp,Core,y,y,y,s 1/12,s 0/12,,s 1/12,,s 1/12,s 0/12,,s 2/12,s 1/12,s 1/12,s 1/12,,,s 0/12
+svector.cpp,Tools,y,,,,,s,,,,,,s,s,s,s,,,
+tagdictionary.cpp,console,y,y,y,,,,,s 0/13,,,,,,,,,,
+textable.cpp,Tools,y,,,s 2/12,,,,,,,,,,,,,,
+ts_camera.cpp,Ts3,y,y,y,,s 0/23,,,,,,,,,,,,,
+ts_camera.h,Ts3,y,,,,s,,,,,,,,,,,,,
+ts_celanimmesh.cpp,Ts3,y,y,y,,s 0/22,,,,,,,,,,,,,
+ts_light.cpp,Ts3,y,y,y,,s 0/30,,,,,,,,,,,,,
+ts_material.cpp,Ts3,y,y,y,s 2/34,s 0/34,,s 0/34,,s 1/34,,,,,s 0/34,,,,
+ts_material.h,Ts3,y,,,s,s,,s,,s,,,,,s,,,,
+ts_pointarray.cpp,Ts3,y,y,y,,s 0/17,,,,,,,,,,,,,
+ts_shape.cpp,Ts3,y,y,y,,s 0/28,,,,,,,,,,,,,
+ts_shape.h,Ts3,y,,,,s,,,,,,,,,,,,,
+tstring.h,Core,y,,,,,,,,,,,,s,s,s,,,
+tvector.h,Core,y,,,s,s,s,s,s,s,s,s,s,s,s,s,,s,s
+vmerge.cpp,Tools,y,,,,,,,s 0/1,,,,,,,,,,
+volstrm.cpp,Core,y,y,y,,s 0/70,,s 2/70,s 17/70,s 16/70,s 0/70,,,s 2/70,s 2/70,s 3/70,s 0/70,,s 0/70
+vt.cpp,Tools,y,,,,,,,,s 1/16,,,,,,,,,
+winnetwk.h,,,,,,,,,,,,,,,,,,s,
+winreg.h,,,,,,,,,,,,,,,,,,s,
+winver.h,,,,,,,,,,,,,,,,,,s,
+x.c,,,,,,,,,,,,s,,,,,,,
+xx.cpp,,,,,s,,,s,,,,,s,s,s,s,s,,s
+xxtype.cpp,,,,,s,,,s,,,,,s,s,s,s,s,,s
+zedsparse.cpp,Interior,y,,,,,,,,,,,,,,s 0/4,,,
+zvl.cpp,,,,,,,,s,,,,,,,,,,,

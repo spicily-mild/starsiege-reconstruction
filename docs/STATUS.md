@@ -23,7 +23,7 @@ with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 185 active, 29 parked | swaps_batch_wip.txt: 185 active, 29 parked
-- last relink (2026-11-18 15:57, 186 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 16:16, 186 swapped files): PASS, identical outside .reloc
 - from source: 186 files: 697893 B = 25.15% of game code, 67229 B = 16.05% of game data from source
 - status table: functions: lib 701, matching 3901, unstarted 8774
 - status table: BYTES matching: 661458 of 2774280 reconstructable (23.843%); libraries (linked from the original .lib) 54008 B excluded
@@ -47,13 +47,14 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
 **Next (in order). Owner, seventh session: high-value targets first (most exact bytes, fewest differing functions).**
-0. High-value queue (`port_file.py NAME`; ranking in PROGRESS_LOG, seventh session): simContainer (5 to fix), simCoordDB (4,
+0. High-value queue (`scripts/next_targets.py` prints the ranking): simContainer (5 to fix), simCoordDB (4,
    1999 findIntersections rewrite); then the near misses: simTerrain (61 of 62, calcIntensity), MissionEditor (69 of 71), toolPlugin (C10).
 1. Escalations 2-4 (layouts): decide from retail evidence (a stronger model may; owner need not), using the tools (item 3) where they help.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
-3. Tools as 1999 reference (C1b): find which engine files VT.EXE/mpMerger.exe/zedLight.exe contain (terrain? GUI?) and use
-   them for the member offsets of escalations 2-4; examine why blkstrm/filrstrm ctors and dtors are not found.
+3. Tool binaries: indexed (`tables/tool_index.csv`): core, graphics and interior files only, no terrain/GUI/editor code, so no
+   help for escalations 3-4; a reference for persist and the itr* back-ports. E2 (shared-string `_DATA`) now blocks 12 files
+   whose code is exact (about 30 KB, `scripts/next_targets.py`): the most valuable open question.
 4. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).
 5. E2: why 17 files have no copy of a shared-header string (the code of those files never references it) and what kept
    unreferenced code in the 1999 link (quirks O3, L3).

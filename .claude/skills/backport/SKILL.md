@@ -8,30 +8,60 @@ description: Back-port one Tribes source file to its 1999 Starsiege version unti
 All commands run from the project root. Long ones go to a log in `work/`, run in the background; show only the summary.
 A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` prints `ALL CHECKS PASSED`.
 
+## Which file next
+`.venv/bin/python -I scripts/next_targets.py` ranks every file that is not in the relink by retail bytes per function still to
+fix (live figures for files with a recon copy, the parked reason beside each). Take from the top; a parked file with 0 to fix
+is waiting on the shared-string `_DATA` question (traps.md), not on code.
+
 ## Loop for one file NAME
 1. `.venv/bin/python -I scripts/port_file.py NAME --init` copies `tribes/darkstar/<Lib>/code/NAME.cpp` to `recon/<lib>/code/`
    (first time only), builds it to `work/m4/NAME.obj`, prints the functions that are not EXACT/CALLS with their first difference,
    the find_whole line, and the `tools/swaps.txt` line to add once everything matches. Later runs: drop `--init`.
    `--all` lists every function; `--disp` / `--disp-all` add the member-offset table (compiled vs retail).
-2. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
-   (aligned compiled | retail disassembly, only the differing hunks). Retail behaviour beyond that:
-   `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses; `data/ghidra_export` is the older 1.004 export).
-   A 1999 debug build of the same engine file may be in the Dynamix tools (VT.EXE, mpMerger.exe; reference only):
-   `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`
-   (a function found there shows the 1999 statement order, asserts and member offsets; PROGRESS_LOG C1b).
-3. Edit the recon file until the table is empty. Class layout changes go to `recon/include/` (searched before the Tribes headers);
-   check sizes with `scripts/sizeof_probe.py HDR --members CLASS` against retail RTTI: `grep ',NAME,' tables/rtti_classes_retail.csv`
-   (copy of `work/out1000/classes.csv`; `tables/rtti_classes.csv` is 1.004, reference only). When only the spelling is in question (which cast, temp or statement order reproduces a
-   Borland pattern), put the candidates in a variants file and run
-   `.venv/bin/python -I scripts/try_variants.py NAME FILE VARIANTS [--show REGEX] [--keep LABEL]`.
-4. Add the printed line to `tools/swaps.txt`, then `tools/check_state --m4` (recon compile + one integration relink, about 2.5 min)
+2. **Before trusting a function name**, `.venv/bin/python -I scripts/vtable_check.py NAME`: the report places a function that
+   differs by order and name, and it has been wrong (simTerrain: retail's `onAdd` was shown as `onSimRegisterTextureEvent`; names
+   carried from 1.004 are guesses). A vtable slot is fixed by the class: `MOVED` = wrong placement or another virtual in 1999,
+   `NEW-1999` = an override the 1999 file has and Tribes does not, a differing slot count = a virtual added or removed.
+3. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
+   (aligned compiled | retail, only the differing hunks; a switch table is one `jumptable` line). Read the first difference:
+   - `add esp, -N` differs, or only `[ebp - N]` operands: add `-s` (ignores stack slots, shows the real changes) and
+     `--slots` (table of stack slots compiled vs retail: where the shift starts is where the 1999 function has one more,
+     one fewer or a reordered local). `-S` also ignores which register is used.
+   - one operand that is a member offset or an allocation size: a class layout, not a spelling (quirk C9). Run
+     `port_file.py NAME --disp-all` over the whole file: the deltas change exactly where a member was added or removed
+     (SimTerrain: -4, then -8, then -4 gave two removed pointers and one added). Then `scripts/xref.py --member 0xOFF --in
+     NAME.cpp` (or `xref.py 0xADDR` for a static) lists every retail read and write of the unknown member: its users name it.
+   - a pushed small constant before an assert call: `__LINE__`. Retail's value minus ours = lines the 1999 file had more
+     above that point (volstrm: 124 vs 122); keep the count right when adding comments above it.
+   - `push type descriptor; call typeid`: quirk C8, `typeid(*obj).name()`.
+   Retail behaviour beyond that: `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses;
+   `data/ghidra_export` is the older 1.004 export), `python3 -I scripts/func_summary.py 0xADDR` (calls and strings).
+   The Dynamix tools hold debug builds of core stream and graphics files only (`tables/tool_index.csv`,
+   `scripts/tool_index.py`): no terrain, GUI or editor code. For a file listed there:
+   `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`.
+4. Edit the recon file until the table is empty. A class layout or declaration change goes into a **private header copy**:
+   `cp tribes/darkstar/<Lib>/Inc/X.h recon/include/X.h` (searched before the Tribes headers), change it there, comment every
+   1999 difference with its retail address, and check the size: `scripts/sizeof_probe.py X.h CLASS` against
+   `grep ',CLASS,' tables/rtti_classes_retail.csv` (`--members CLASS` for offsets; a private nested class cannot be probed).
+   A header change reaches every swapped file that includes it: only `check_state --full` clears it.
+   Spelling questions (which cast, temporary, declaration or statement order reproduces a Borland pattern): put the
+   candidates in a variants file and run `.venv/bin/python -I scripts/try_variants.py NAME FILE VARIANTS [--show REGEX]
+   [--keep LABEL]`; a variant can change a header and the .cpp together (`@@@ recon/include/X.h` section).
+   A scratch compile outside the file: `calibrate.compile_at(src, outdir, calibrate.BASE)` and
+   `.venv/bin/python -I scripts/objdis.py OBJ [SYMBOL]` (objdump cannot read these objects).
+   **Stop rule:** when two rounds of variants do not move the first difference, park the file with its reason and take the
+   next one (toolPlugin: quirk C10 cannot be reached from the source).
+5. Add the printed line to `tools/swaps.txt`, then `tools/check_state --m4` (recon compile + one integration relink, about 2.5 min)
    while iterating and `tools/check_state --full` before committing. If it does not pass: `python3 -I scripts/relink_triage.py`
    (one report: compile and placement failures, verdict, first moved file, every step in the data shift, a suggested next command),
    then `traps.md` in this folder for the section the report points at.
    After a passing relink, `.venv/bin/python -I scripts/reloc_pages.py`: every page fully inside recon files must keep retail's `.reloc`
    order; one that differs means the file's fixup targets differ from the 1999 object even though its bytes match.
-5. Record every 1999 difference (what retail shows, what you inferred, the address) in `docs/PROGRESS_LOG.md` and in a comment in
-   the recon file; a new compiler pattern in `docs/BORLAND_QUIRKS.md`. Then the `handoff` skill's steps 2 and 6 (figures, commit both repos).
+   A parked line needs the file's real first address (from `port_file.py NAME --all`), never a typed guess.
+6. Record every 1999 difference (what retail shows, what you inferred, the address) in `docs/PROGRESS_LOG.md`, as a row of
+   `tables/differences_1999.csv` (descriptions only, no source text; a guessed name is marked as a guess) and in a comment in
+   the recon file; a new compiler pattern in `docs/BORLAND_QUIRKS.md`. Then `python3 -I scripts/status_update.py` (figures
+   block of STATUS) and the `handoff` skill's step 6 (commit both repos).
 
 ## A batch of files
 1. Candidates: `.venv/bin/python -I scripts/compile_coverage.py --all` (which Tribes files compile; objects in `work/cov/all`),

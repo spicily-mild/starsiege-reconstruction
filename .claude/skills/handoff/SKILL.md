@@ -9,9 +9,10 @@ description: End-of-session routine for the Starsiege project - verify the commi
    and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
    background; it must end with `ALL CHECKS PASSED` and the line `, 0 of them outside .reloc` (with the comma). A passing `--full` also
    syncs `tables/match_status.csv` from the relink. If it fails: `python3 -I scripts/relink_triage.py`, and say so in STATUS instead of hiding it.
-2. **Figures come from a script.** `python3 -I scripts/status_figures.py` prints the swap counts, the relink verdict, bytes from source,
-   the status-table headline, tu_report totals, compile coverage and both git heads. Paste its lines; never retype a number from memory
-   or from an older doc.
+2. **Figures come from a script.** `python3 -I scripts/status_update.py` rewrites the figures block of `docs/STATUS.md` (between the
+   `figures:begin`/`figures:end` markers) from `scripts/status_figures.py` and `scripts/reloc_pages.py`; `--check` says whether the
+   block is current. Never retype a number from memory or from an older doc. `python3 -I scripts/status_figures.py` alone also
+   prints both git heads.
 3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines):
    - top paragraph: date, machine, the figures block from step 2, what is committed and verified versus in progress;
    - **In progress**: the exact commands to resume, and what was tried and reverted;

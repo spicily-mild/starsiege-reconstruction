@@ -54,3 +54,17 @@ public, so static functions are counted with the function before them; the retai
 **Result 2026-11-17:** 65 files, 1,979 functions, 1,713 exact (289,495 of 408,310 compiled bytes = 70.9%). Closest non-swapped files:
 `filwstrm` and `gwDeviceManager` (all functions exact, data differs), `simGuiTextWrap` (35 B to fix), `tagDictionary` (52), `streamio` (72),
 `stringTable` (95), `simShape` (120). Not covered: communals (inline/template functions), data differences (use `find_whole.py`).
+
+## Tools added 2026-11-18 (seventh session); usage is in each script's docstring
+| script | what it answers |
+|---|---|
+| `scripts/next_targets.py` | Which file next: every file not in the relink, ranked by retail bytes per function still to fix, parked reason beside it. |
+| `scripts/vtable_check.py NAME` | Is each virtual function where the report placed it? Compiled vtable slots against retail's (`MOVED`, `NEW-1999`, `GONE-1999`, slot counts). |
+| `scripts/funcdiff.py ... -s / -S / --slots` | `-s` ignores stack slots, `-S` also registers; `--slots` prints the stack-slot table compiled vs retail (order of the 1999 locals). Switch tables are one `jumptable` line. |
+| `scripts/xref.py 0xADDR` / `--member 0xOFF --in WHAT` | Every retail read, write, call of an address, or of a member offset inside a file, class or range. |
+| `scripts/objdis.py OBJ [SYMBOL]` | Disassembly of a Borland object with fixup targets named; without a symbol, one line per function. |
+| `scripts/try_variants.py` (`@@@ FILE` sections) | One variant can change a header and its .cpp together. |
+| `scripts/status_update.py [--check]` | Rewrites the figures block of `docs/STATUS.md` from the tools' output. |
+| `scripts/tool_index.py [--match]` | Which engine files the Dynamix tool binaries contain (`tables/tool_index.csv`). |
+| `scripts/obj_externs.py: fixups(obj)` | Every fixup of an object with its target name (used by vtable_check and objdis). |
+

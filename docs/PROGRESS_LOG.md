@@ -590,6 +590,33 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   (0x57d484) and an extra flag test in 1999, a larger rewrite; not done.
   `check_state --full`: ALL CHECKS PASSED, 186 files; `reloc_pages.py`: 68 of 68.
 
+- **Tools and skills upgraded; index of the tool binaries (2026-11-18, seventh session).** Owner asked for the six upgrades
+  proposed after the high-value round, and for the tool index.
+  - `funcdiff.py`: a switch table is one `jumptable N entries <pattern>` line (was dozens of decoded data lines); `-s` ignores
+    stack slots and the frame size, `-S` also register names; `--slots` prints compiled slot | retail slot(s) | delta from the
+    instructions equal under `-s`. First use: `calcIntensity` (simTerrain, parked): slots equal down to ebp-0x50, retail has one
+    more 4-byte slot at ebp-0x54 (stored at 0x57103e), everything below shifts by 4.
+  - `vtable_check.py`: compiled vtable (`@Class@3`, 12-byte header, one fixup per slot) against the retail vtable of
+    `tables/rtti_classes_retail.csv`. simTerrain after the back-port: 91 slots, 0 disagree. MissionEditor: 201 slots compiled,
+    178 in retail (a base class has fewer virtuals in 1999; not examined).
+  - `xref.py`, `objdis.py` (fixup targets named), `next_targets.py`, `status_update.py`, `try_variants.py` with `@@@ FILE`
+    sections, `obj_externs.fixups()`. `next_targets.py` shows 12 parked files whose code is fully exact and that wait only on
+    the shared-string `_DATA` question (E2), about 30 KB.
+  - `tables/differences_1999.csv` started: 29 rows (this session's findings; earlier ones are still prose in
+    `HANDOFF_MATCHING.md` §6 and this log). Backport skill: new loop (ranking, vtable check, reading the first difference,
+    private header copy, stop rule); handoff skill: `status_update.py`.
+  - **Tool index** (`scripts/tool_index.py --match`, `tables/tool_index.csv`, log `work/tool_index.log`): 15 tool binaries name
+    112 source files in `__FILE__` strings, 98 of them Tribes files. They are core (streams, resource manager, persist),
+    graphics (dgfx) and interior (itr*, zed*) files plus each tool's own; **no terrain, GUI, editor or sim code**, so the tools
+    cannot help with `SimGui::ScrollCtrl` or `SimTed` (escalations 3, 4). Functions of our files found whole with the tools'
+    flags (>= 16 fixed bytes): VT.EXE 113 of 397, VMerge.exe 103 of 349, mpMerger.exe 51 of 189, zedShape 40 of 391, Map2Zvl 39
+    of 462, zedLight 36 of 487, zedBuild 34 of 436, picaNew 20 of 93, TexTable 15 of 235; bmpconv, RemapArt (Action Pack) and
+    the 3ds Max exporter 0 (other compiler or flags). Best per file: blkstrm 17 of 21, memstrm/rlerstrm/lzhrstrm/rlewstrm/lzhuff
+    7 of 11-13 (VMerge), filrstrm 8 of 16 (VT). All of those are already in the relink. Engine files in a tool but not in the
+    relink: persist (4 of 29), itrshapeedit (2 of 26), itrportal (2 of 40), itr3dmimport, itrbasiclighting, itrbsp, itrbuild,
+    itrlight (0-1): their Tribes text is not the tools' text yet, so the tools are a reference for those back-ports only.
+  `check_state --full` after the tool changes (obj_externs.py is imported by the delinker): ALL CHECKS PASSED, 186 files.
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

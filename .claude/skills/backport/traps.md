@@ -60,3 +60,9 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - While `tools/check_state` runs, a hook blocks edits to `recon/include/` and `scripts/delink_retail.py` (lock `work/.check_state.lock`).
   It also blocks any shell command that names those paths and looks like a write; wait, or use a command that does not name them.
 - CSV writers keep `lineterminator='\n'`; `verified_matches.csv` is generated (hand edits are overwritten).
+- The function report (`tu_report.py`, `port_file.py`) places a differing function by order or name: check virtuals with
+  `scripts/vtable_check.py NAME` before reading a diff against the wrong retail function. Names in
+  `tables/function_names_retail.csv` carried from 1.004 can be wrong (0x56e168 was called `updateBoundingBox`).
+- `funcdiff.py` shows a large function as mostly different when only the frame differs: use `-s`, then `--slots`.
+- A comment added above an assert changes its `__LINE__`: re-run `port_file.py` after editing comments in a file with asserts.
+
