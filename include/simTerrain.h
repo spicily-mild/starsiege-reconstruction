@@ -217,7 +217,6 @@ protected:
 
 
 	//
-   bool onSimRegisterTextureEvent(const SimRegisterTextureEvent *event);
    bool onSimMessageEvent(const SimMessageEvent *event);
 	bool onSimActionEvent(const SimActionEvent* event);
 	bool onSimRenderQueryImage(SimRenderQueryImage* query);
@@ -241,6 +240,11 @@ public:
    static float PrefPerspectiveDistance;
    static float PrefDetail;
    static float PrefTerrainTextureDetail;
+   // reconstruction (1999): two more statics in retail _DATA after the four Pref* (0x6eaa10 = -1.0, 0x6eaa14 = 10000.0),
+   // set on clients by applyUserPrefs (0x56d03e, 0x56d049), reset to -1 by onRemove, read by game code and SimSky.
+   // Names are guesses.
+   static float CurrentScopeDistance;
+   static float CurrentVisibleDistance;
 
 	SimTerrain();
    ~SimTerrain();
@@ -283,6 +287,11 @@ public:
 
 	//
 	bool onAdd();
+   // reconstruction (1999): retail vtable slots 14 (0x56d720) and 18 (0x56d74c)
+   void onRemove();
+   void onDeleteNotify(SimObject *obj);
+   void setSky(SimObject *s);       // 0x56dd0c, called by SimSky (name a guess)
+   float getScopeDistance();        // 0x56e168 (name a guess)
    bool processEvent(const SimEvent*);
    bool processQuery(SimQuery*);
    bool processArguments(int argc, const char **argv);

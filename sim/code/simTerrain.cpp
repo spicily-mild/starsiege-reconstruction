@@ -30,6 +30,7 @@
 #include "g_surfac.h"
 #include "gOGLSfc.h"
 #include "terrData.h"
+#include "simSky.h"
 //----------------------------------------------------------------------------
 
 // only show items in container that are .85 the far distance from camera
@@ -40,6 +41,8 @@ float SimTerrain::PrefVisibleDistance = 10000.0f;
 float SimTerrain::PrefPerspectiveDistance = 1.0f;
 float SimTerrain::PrefDetail = 1.0f;
 float SimTerrain::PrefTerrainTextureDetail = 1.0f;
+float SimTerrain::CurrentScopeDistance = -1.0f;
+float SimTerrain::CurrentVisibleDistance = 10000.0f;
 
 
 SimTerrain::Visibility DefTerrainVisibility =
@@ -109,10 +112,10 @@ SimTerrain::SimTerrain()
 	type |= SimTerrainObjectType;
    tedFile = NULL;
    database = NULL;
+   sky = NULL;
    terrainCrc = 0xffffffff;
    collisionImage.gridFile = NULL;
-   renderImage.terrainFile = NULL;
-   renderImage.myTerrain = this;
+   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 
 	setContext(EulerF(.0f,.0f,.0f),Point3F(0.0f,0.0f,0.0f));
 	updateBoundingBox();
@@ -166,8 +169,7 @@ bool SimTerrain::create( const char *terrName, int GFsize, int GFgroundScale, in
    gf->setResourceManager(rm);
    renderImage.gridFile = rm->load(terrName);
 
-   delete renderImage.terrainFile;
-   renderImage.terrainFile = createFileFromGridFile(renderImage.gridFile);
+   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 
    createGridBlocks( GBsize, GBlightScale );
 
@@ -275,11 +277,7 @@ bool SimTerrain::load(const char *filename)
 
       loadMaterials();  // may or may not load materials, check bool(materialList);
 
-      if(isGhost())
-      {
-         delete renderImage.terrainFile;
-         renderImage.terrainFile = createFileFromGridFile(renderImage.gridFile);
-      }
+   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 	  	renderImage.gridRender.setHeightRange(renderImage.gridFile->getHeightRange());
 		renderImage.gridRender.setScale(renderImage.gridFile->getScale());
 		setContext(context.rot,context.pos);
@@ -436,6 +434,12 @@ void SimTerrain::applyUserPrefs()
 	}
 	if (database)
 	   database->setFarDist(visibility.visibleDist * containerVisFactor);
+   // reconstruction (1999): retail 0x56d024
+   if (manager && !manager->isServer())
+   {
+      CurrentVisibleDistance = visibility.visibleDist;
+      CurrentScopeDistance = getScopeDistance();
+   }
 }   
 
 
@@ -514,45 +518,13 @@ bool SimTerrain::processEvent(const SimEvent* event)
 	{
 		onEvent(SimActionEvent);
       onEvent(SimMessageEvent);
-      onEvent(SimRegisterTextureEvent);
 	}
 	// SimContainer base wants delete notifys.
 	return Parent::processEvent(event);
 }
 
-bool
-SimTerrain::onSimRegisterTextureEvent(const SimRegisterTextureEvent *event)
-{
-   GridFile* grdFile = getGridFile();
-   if (grdFile == NULL)
-      return true;
-
-   GFXSurface* pSurface = const_cast<GFXSurface*>(event->pSurface);
-   if (dynamic_cast<OpenGL::Surface*>(pSurface) == NULL)
-      return true;
-
-   TSMaterialList* pMaterialList = grdFile->getMaterialList();
-   AssertFatal(pMaterialList != NULL, "No Material list?");
-
-   for (int i = 0; i < pMaterialList->getMaterialsCount(); i++) {
-      TS::Material& rMaterial = (*pMaterialList)[i];
-      if ((rMaterial.fParams.fFlags & TS::Material::MatFlags) == TS::Material::MatTexture) {
-         const GFXBitmap* pBitmap = rMaterial.getTextureMap();
-         if (pBitmap == NULL)
-            continue;
-
-         pSurface->setTextureMap(pBitmap);
-
-         pSurface->lock();
-         pSurface->drawBitmap2d(pBitmap, &Point2I(0, 0));
-         pSurface->unlock();
-         pSurface->flip();
-      }
-   }
-
-   return true;
-}
-
+// reconstruction (1999): retail 0x56d558: no RefreshClientMessage, and the save case has no break (returns false);
+// no SimRegisterTextureEvent handler in 1999.
 bool SimTerrain::onSimMessageEvent(const SimMessageEvent *event)
 {
    switch (event->message) {
@@ -575,21 +547,14 @@ bool SimTerrain::onSimMessageEvent(const SimMessageEvent *event)
             getGridFile()->markLoadedBlocksAsDirty();
             save( tedVol.fileName() );
          }
-			break;
       }
-		case RefreshClientMessage: {
-			// Refresh client visiblity to make sure they aren't cheating.
-	      setMaskBits(VisibilityMask);
-			SimMessageEvent::post(this,manager->getCurrentTime() + 30.0f,
-				RefreshClientMessage);
-			break;
-		}
       default:
          return false;
    }
    return true;
 }
    
+// reconstruction (1999): retail 0x56d61c: one message text for both checks, no refresh message
 bool SimTerrain::onAdd()
 {
 	if (!Parent::onAdd())
@@ -611,15 +576,9 @@ bool SimTerrain::onAdd()
       {
          // check the validity of this file
          UInt32 ghostCrc;
-         if( !calcCrc(tedFile, ghostCrc))
+         if( !calcCrc(tedFile, ghostCrc) || ghostCrc != terrainCrc )
          {
-            Net::setLastError(avar("You don't have the custom map the server is running.  Check the Server Info for a possible download site.  Missing map file: %s.", tedFile));
-            return(false);
-         }
-         
-         if((ghostCrc != terrainCrc))
-         {
-            Net::setLastError(avar("The server has a different version of the map.  Check the Server Info for a possible download site.  Incorrect map file: %s.", tedFile));
+            Net::setLastError(avar("Could not verify Terrain: %s", tedFile));
             return(false);
          }
       }
@@ -632,13 +591,29 @@ bool SimTerrain::onAdd()
    root = findObject(manager,SimRootContainerId,root);
 	root->addObject(this);
    manager->assignId( this, SimTerrainId );
-
-	// Start refresh messages on the server
-	if (!isGhost())
-		SimMessageEvent::post(this,manager->getCurrentTime() + 15.0f,
-			RefreshClientMessage);
 	return true;
 }
+
+// reconstruction (1999): retail 0x56d720
+void SimTerrain::onRemove()
+{
+   if (!manager->isServer())
+   {
+      CurrentVisibleDistance = -1.0f;
+      CurrentScopeDistance = -1.0f;
+   }
+   Parent::onRemove();
+}
+
+// reconstruction (1999): retail 0x56d74c
+void SimTerrain::onDeleteNotify(SimObject *obj)
+{
+   if (obj == sky)
+      sky = NULL;
+   Parent::onDeleteNotify(obj);
+}
+
+//----------------------------------------------------------------------------
 
 bool SimTerrain::onSimActionEvent(const SimActionEvent* event)
 {
@@ -741,6 +716,13 @@ bool SimTerrain::processQuery(SimQuery* query)
 	}
 	// Parent container wants delete notifies
 	return Parent::processQuery(query);
+}
+
+// reconstruction (1999): retail 0x56dd0c, called by SimSky (0x5742b8)
+void SimTerrain::setSky(SimObject *s)
+{
+   sky = (SimSky *)s;
+   deleteNotify(sky);
 }
 
 void SimTerrain::setSuspendRender(bool _suspend)
@@ -846,6 +828,20 @@ bool SimTerrain::los(const Point3F& start, const Point3F& end)
 	return false;
 }
 
+
+//----------------------------------------------------------------------------
+
+// reconstruction (1999): retail 0x56e168
+float SimTerrain::getScopeDistance()
+{
+   float dist = getVisibleDistance() * 1.5f;
+   if (sky)
+   {
+      float skyDist = sky->getVisibleRadius();
+      return max(skyDist, dist) + 1.1f;
+   }
+   return dist + 1.1f;
+}
 
 //----------------------------------------------------------------------------
 
@@ -2080,15 +2076,6 @@ void SimTerrain::RenderImage::render( TSRenderContext &rc )
       float screenSize = gridRender.getScreenSize();
       if(camera->getCameraType() == TS::OrthographicCameraType)
          gridRender.setScreenSize(0.01f);
-      else if(terrainFile && !gRenderSimTerrain)
-      {
-	      terrainFile->setVisibleDistance(myTerrain->getVisibleDistance());
-         terrainFile->setHazeDistance(myTerrain->getHazeDistance());
-         terrainFile->setScreenSize(gridRender.getScreenSize());
-         terrainFile->render(rc);
-         camera->popTransform();
-         return;
-   	}
       gridRender.setHeightRange(gridFile->getHeightRange());
 		gridRender.setScale(gridFile->getScale());
    	gridRender.setContext(rc);
