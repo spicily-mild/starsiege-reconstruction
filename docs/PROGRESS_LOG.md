@@ -559,6 +559,25 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   (frame 0xc0 vs 0xc4, scattered local-order differences) and `onCommand` (4,585 vs 4,615 B).
   `check_state --full`: ALL CHECKS PASSED, 185 files; `reloc_pages.py`: 67 of 67.
 
+- **simTerrain back-ported to 61 of 62 (parked) (2026-11-18, seventh session).** 1999 differences, from retail:
+  - No `TerrainFile` path (ctor, `create`, `load`, `RenderImage::render`).
+  - `processEvent` 0x56d534 handles only SimMessageEvent (0x401) and SimActionEvent (0x40b); no SimRegisterTextureEvent
+    handler. `onSimMessageEvent` 0x56d558: no RefreshClientMessage; the save case has no `break` (returns false).
+    `onAdd` 0x56d61c (vtable slot 13; the function report had placed it as onSimRegisterTextureEvent): both CRC checks use
+    "Could not verify Terrain: %s" (two literals, 0x6eab49 and 0x6eab66), ghost checks combined, no refresh-message post.
+  - New `onRemove` (slot 14, 0x56d720): on a client resets two new statics to -1, then `SimContainer::onRemove`. New
+    `onDeleteNotify` (slot 18, 0x56d74c): clears the sky pointer.
+  - Two new statics after the four `Pref*` in `_DATA` (0x6eaa10 = -1.0, 0x6eaa14 = 10000.0), read by game code and SimSky;
+    `applyUserPrefs` (0x56d024) sets them on a client: 0x6eaa14 = `visibility.visibleDist`, 0x6eaa10 = the new distance
+    function 0x56e168 = max(terrain visible distance * 1.5, sky value from 0x5743c0) + 1.1. Named `CurrentVisibleDistance`,
+    `CurrentScopeDistance`, `getScopeDistance` (guesses).
+  - The sky setter 0x56dd0c takes a `SimObject*`: `sky = (SimSky *)s; deleteNotify(sky);` (found with `try_variants.py`).
+  - SimSky 0x5743c0 returns (distance + size) * (CurrentVisibleDistance * 1.2 / distance) * 2: declared as
+    `getVisibleRadius()` in a private `recon/include/simSky.h` (name a guess; the 1999 SimSky layout is not done).
+  - Left: `calcIntensity` 0x570d58 (1,300 B): same member offsets, but locals in other stack slots (retail 4 B more) and two
+    different expressions further on; declaration-order variants did not reach it. Parked.
+  `check_state --full` with the header changes: ALL CHECKS PASSED, 185 files (unchanged).
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

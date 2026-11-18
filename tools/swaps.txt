@@ -214,3 +214,4 @@ recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
 recon/ts3/code/ts_shapeInst.cpp  61a31c 70093c
 recon/simobjects/code/simdebris.cpp 684e94 7161cc
 # parked (shared-string _DATA: 12 B ".dtb"/".dtf", 2 hits, none between the neighbours' data; code 10/10 exact with the 1999 SimTerrain layout): recon/simobjects/code/SimPlaceContainer.cpp 5b227c
+# parked (61/62: calcIntensity 0x570d58 differs in local stack slots and two expressions; see PROGRESS_LOG seventh session): recon/sim/code/simTerrain.cpp 56bfa4
