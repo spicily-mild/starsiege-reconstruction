@@ -158,6 +158,25 @@ def prep_swap(sobj, pl):
         assert len(f0.get('_DATA', ())) == 1, ('cannot place _DATA from the fixups; give _DATA=', f0.get('_DATA'))
         pl['_DATA'] = min(f0['_DATA']); print('_DATA placed from its fixups at %#x' % pl['_DATA'])
     if pl.get('_DATA'): ends['_DATA'] = pl['_DATA'] + lens.get('_DATA', 0)   # a zero-length _DATA may be given: the vtables it keeps follow it
+    # Shared-string _DATA (BORLAND_QUIRKS O3, WORK_PACKAGES D3): some 1999 objects had no copy of their own of a short string from a shared
+    # header (".sae", ".dtb"), so a _DATA placed on another file's copy shifts the relink by its length. Two signs, checked here so that
+    # the case costs seconds in --prep-only and not a relink: an address that is not dword-aligned, or at most 16 bytes that occur more
+    # than once in retail's data while none of the object's own code fixups points into the given place.
+    if lens.get('_DATA') and pl.get('_DATA'):
+        if pl['_DATA'] & 3:
+            sys.exit('SWAP FAILED %s: shared-string _DATA (BORLAND_QUIRKS O3): _DATA at %#x is not a multiple of 4' % (sobj, pl['_DATA']))
+        if lens['_DATA'] <= 16:
+            own = obj_externs.resolve(sobj, {'_TEXT': pl['_TEXT']}, pe)[0].get('_DATA', set())   # _DATA bases its code fixups imply
+            if pl['_DATA'] not in own:
+                import calibrate as cal_
+                _, sg_, fx_, sn_ = cal_.parse_omf(sobj); di_ = next(i for i, n in sn_.items() if n == '_DATA')
+                db_ = bytes(sg_[di_]); mk_ = fx_.get(di_, set())
+                pat_ = b''.join(b'.' if i in mk_ else re.escape(db_[i:i + 1]) for i in range(len(db_)))
+                dsec = next(x for x in pe.secs if x[0] == '.data')
+                occ_ = len(re.findall(b'(?=' + pat_ + b')', pe.d[dsec[3]:dsec[3] + dsec[4]], re.S))
+                if occ_ > 1:
+                    sys.exit('SWAP FAILED %s: shared-string _DATA (BORLAND_QUIRKS O3): its %d B occur %d times in retail data and no fixup of its own code points into %#x'
+                             % (sobj, lens['_DATA'], occ_, pl['_DATA']))
     while True:
         found, bad = obj_externs.resolve(sobj, pl, pe)
         at = {min(v): n for n, v in found.items() if n in comm and n not in pl}

@@ -11,6 +11,7 @@ sections below are ordered the way its report is.
   (`scripts/omf_communal.py`). Trap 18.
 - A `_DATA` address that is not dword-aligned, or whose bytes are a short string every file has (`.sae`, `.dtb`), is a hit inside
   another file's data: see "shared-string `_DATA`" below.
+- `SWAP FAILED ... shared-string _DATA (BORLAND_QUIRKS O3)` (placement pass, since D3): the same case, caught before the relink. Park the file.
 
 ## Verdict `ILINK32 DROPPED gNN.obj` (trap 17)
 The swap isolated a delinked block that nothing references (dead code or data), and ILINK32 leaves such objects out silently;

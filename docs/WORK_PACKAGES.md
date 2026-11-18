@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3, B1, B2, C1, C2, D1 and D2 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (all cheap-model packages A1-A3, B1-B2, C1-C2, D1-D3 are done; what remains is B3, E1, E2, E3 and the escalations in STATUS).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -29,8 +29,9 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   62,685 B = 14.97% of game data; 3,495 functions `matching` in `tables/match_status.csv` (synced from the relink by `check_state --full`).
 - **F2.** A vtable is zero outside its fixups and cannot be located by its bytes. The delinker now checks relocation sites and
   cross-swap agreement (trap 19). Data shifts after a relink are diagnosed with `scripts/relink_triage.py` (it lists every step).
-- **F3.** Shared-string `_DATA`: some files compile to an 8-byte `_DATA` holding a string from a shared header (`.sae`, `.dtb`), and
-  retail has no such copy at the file's place. Cause unknown (quirk O3). Such files are parked, not fixed.
+- **F3.** Shared-string `_DATA`: some files compile to a `_DATA` holding a short string from a shared header (`.sae`, `.dtb`, `.bay`),
+  and retail has no such copy at the file's place. Cause unknown (quirk O3). 17 files are parked for it; the placement pass
+  catches 14 of them in seconds (D3). In the 12 files whose `_DATA` is only that string, the file's own code never references it.
 - **F4.** ILINK32 silently drops an object nothing references (quirk L3), for code and for data. Park the swap that isolates it.
 - **F5.** Thirteen Dynamix **tool binaries built with assertions on** are in `data/archive` (`DynamixStarsiege/TexTable.exe`; vault
   `Starsiege Tools/ZEDs/bin/`: `mpMerger.exe` 1999-02-17, `zedLight.exe`, `zedBuild.exe`, `zedShape.exe`, `VT.EXE`, `VMerge.exe`,
@@ -67,7 +68,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | C2 | unpack and triage pre-release installers | **done** | - | all 30 items of `data/archive` have a row; 107 distinct exes/dlls; no stop condition |
 | D1 | `check_state` compiles in parallel, cached | **done** | - | same verdict lines; 3m06s -> 2m01s cold, 1m40s warm (54%, not quite halved) |
 | D2 | hook precision | **done** | - | `sh scripts/hook_test.sh`: gate set 10 of 10, extended set 24 of 24 |
-| D3 | placement-pass checks for F3 | cheap | - | the two parked files fail in `--prep-only` |
+| D3 | placement-pass checks for F3 | **done** | - | both parked files fail in `--prep-only`; `--full` passes with the committed list |
 | B3 | larger back-ports | stronger model | B2 | per file |
 | E1 | pilot: one Starsiege-only file | stronger model | - (A2 done) | plan §0a M5b |
 | E2 | causes of F3 and F4 | stronger model | C1 helps | quirks O3, L3 closed |
@@ -146,13 +147,12 @@ The decision moved to `.claude/hooks/guard_check_state.py` (parses the shell com
 protected path is the target of a write). `sh scripts/hook_test.sh`: gate set 10 of 10, extended set 24 of 24; the old hook
 scored 5 of 10 on the gate set. Run the test again after any change to the hook. Nothing to do.
 
-### D3. Placement checks for shared-string `_DATA` (F3)
-In the delinker's `--prep-only` pass add two failures, so these cases cost seconds instead of a relink: a `_DATA` address that is
-not a multiple of 4; a `_DATA` of at most 16 bytes whose bytes occur more than once in retail's data and that has no fixup pointing
-into it from the object's own code. Message: `SWAP FAILED <obj>: shared-string _DATA (BORLAND_QUIRKS O3)`. Test with a scratch swaps
-file (copy of `work/m4/all.swaps` plus the two parked lines for grdHeight and simGuiTestCtrl). **Gate:** both fail in `--prep-only`,
-and `check_state --full` still passes with the committed list. **Stop:** if any of the 179 committed swaps fails the new check,
-remove the check and record which file tripped it (that is information about F3).
+### D3. Placement checks for shared-string `_DATA` (F3): DONE 2026-11-18 (sixth session)
+`delink_retail.py --prep-only` now fails a swap whose `_DATA` address is not a multiple of 4, or whose `_DATA` of at most 16 B
+occurs more than once in retail's data without a fixup of the object's own code pointing into it (`SWAP FAILED <obj>:
+shared-string _DATA (BORLAND_QUIRKS O3)`). grdHeight and simGuiTestCtrl fail (`PREP: 2 of 181 swaps fail`); the committed list
+passes (`PREP: 0 of 179 swaps fail`, `--full`: `ALL CHECKS PASSED`). 14 of the 17 parked shared-string lines now fail in the
+placement pass. For E2: the header string is never referenced by the code of the files that lack it. Nothing to do.
 
 ### B3, E1, E2 (not for the cheaper model; listed so they are not lost)
 - **B3** larger back-ports, in this order: the five B2 escalations once answered (ts_partInstance first: one flag byte), simPalette (one

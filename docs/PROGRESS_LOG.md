@@ -369,9 +369,11 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     folder in front. With both, all 24 functions are exact and code and data occur whole.
   - **simGuiDelegate (swapped, 0x5bd0e0, `_DATA` 0x6f670c; no edit).** Seven functions of 1 to 6 bytes (29 B of code); the function
     report cannot place them (quirk C5), `find_whole.py` finds code and data whole. Its `_DATA` is 4 zero bytes plus the 8 B `.sae`
-    string, so **the `.sae` copy at 0x6f6710 belongs to simGuiDelegate**; simGuiArrayCtrl (next file, 0x5bd100) and simGuiTestCtrl
-    had been tried at that address. simGuiEditCtrl likewise has its own `.sae` copy (at `_DATA`+16, 0x6f656c). So some 1999 objects
-    do carry the header's string and others do not: data for E2.
+    string, and those 12 bytes occur once in retail, at 0x6f670c: **the `.sae` copy at 0x6f6710 is taken by simGuiDelegate in the
+    relink**; simGuiArrayCtrl (next file, 0x5bd100) and simGuiTestCtrl had been tried at that address. Bytes cannot tell whether
+    the 1999 copy was simGuiDelegate's or simGuiArrayCtrl's: there is one copy for two adjacent files (as at 0x6f98f0 for
+    simGuiSlider and simGuiTextWrap). simGuiEditCtrl has a `.sae` copy inside its data (at `_DATA`+16, 0x6f656c). So some 1999
+    objects carry the header's string and others do not: data for E2.
   - **Escalations (rule 4: a shared header's class layout would have to change; nothing changed, no build spent).**
     ts_partInstance: `TS::PartInstance::init` 0x620cc4 clears bytes +0x9d and +0x9e (0x620d0f, 0x620d16); compiled from Tribes it
     clears +0x9c and +0x9d. Retail's `ShapeInstance` code sets +0x9d, +0x9e, +0x9c to 1 (0x61deac, 0x61deb3, 0x61deba), clears +0x9f
@@ -464,6 +466,21 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   hook on the same test: gate set 5 of 10 (all five must-pass cases blocked), extended set 11 of 20 at that point, including
   four must-block cases it let through (`git -C recon restore include/...`, `cd recon` plus a redirect, `Path.write_text`,
   `os.remove`).
+- **D3: placement checks for shared-string `_DATA` (2026-11-18, sixth session).** `scripts/delink_retail.py`, in `prep_swap` after
+  the `_DATA` base is known, two new failures with the text `SWAP FAILED <obj>: shared-string _DATA (BORLAND_QUIRKS O3)`: the
+  `_DATA` address is not a multiple of 4; or the `_DATA` is at most 16 B, its bytes (fixup bytes as wildcards) occur more than
+  once in retail's `.data`, and none of the object's own code fixups implies that base. Gate: scratch list = `work/m4/all.swaps`
+  plus the two parked lines: `grdHeight.obj ... _DATA at 0x6fd965 is not a multiple of 4`, `simGuiTestCtrl.obj ... its 8 B
+  occur 6 times in retail data and no fixup of its own code points into 0x6f6710`, `PREP: 2 of 181 swaps fail`; the committed
+  list: `PREP: 0 of 179 swaps fail`, and `check_state --full` (1m40s): verdict lines identical to before, `ALL CHECKS PASSED`.
+  None of the 179 committed swaps trips the checks (22 of them have a `_DATA` of at most 16 B; each is either unique in retail
+  or pointed at by its own code, simGuiDelegate being the one placed by unique bytes alone).
+  All 17 parked shared-string lines through `--prep-only`: **14 fail in seconds** (4 by the new second check, 1 by the new
+  first check, 8 with `cannot place _DATA from the fixups` because their swaps line has no address and their code has no fixup
+  into `_DATA`, 1 by the overlap check); grdHRLM, redbook and simInteriorGrouping (larger `_DATA` overlapping the previous
+  file's) still pass the placement pass and fail only in the relink. What this shows for E2: in every one of the 12 files whose
+  `_DATA` is only the header string(s), **the object's own code never references that string**; it is unreferenced data that our
+  compile emits and the 1999 object did not have (or the linker did not keep).
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
