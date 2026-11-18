@@ -26,7 +26,7 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
-with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full`: ALL CHECKS PASSED (1m40s since D1).
+with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED (1m42s).
 Figures (`python3 -I scripts/status_figures.py`):
 - swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`** (169 at the start of the session); 26 parked, each with its reason.
 - from source: 597,467 B = **21.54% of game code**, 62,685 B = 14.97% of game data; all 51 `.reloc` pages fully inside recon files are in retail order.
@@ -42,14 +42,14 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 - C1: `scripts/tool_compare.py`; no function of three calibration files is found in the tool binaries (debug-configuration builds).
 - C2: everything in `data/archive` examined or accounted for (`RELEASE_BUILDS.md`); `data/extract/`; 15 game builds in `data/builds`;
   `tables/evidence_builds.csv` has 107 distinct exes/dlls; no debug information, no source, map, object or library files.
-- D1: `check_state` compiles 4 at a time and skips unchanged files (`scripts/recon_build_all.py`; `rm work/m4/*.key` forces all).
-- D2: the guard hook blocks only real writes (`.claude/hooks/guard_check_state.py`; `sh scripts/hook_test.sh` must print 10 of 10).
-- D3: `delink_retail.py --prep-only` fails shared-string `_DATA` placements; 14 of the 17 parked files of that kind fail in seconds.
+- D1-D3: `check_state` compiles 4 at a time and skips unchanged files (`rm work/m4/*.key` forces all); the guard hook blocks only
+  real writes (`sh scripts/hook_test.sh` must print 10 of 10); `--prep-only` fails shared-string `_DATA` placements (14 of 17 parked).
 
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
 **Next (in order; none of it is for the cheaper model without the owner's answers above).**
-1. Owner: answer the five escalation questions and the 1.004 question at the top.
+1. Owner: answer the five escalation questions and the 1.004 question at the top. Claude's suggestion (not a decision): yes to
+   question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
 2. B3 with the answered layouts: ts_partInstance (one flag byte), SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
 3. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).

@@ -1,6 +1,6 @@
 # Starsiege reverse-engineering project: hand-off
 
-Last updated 2026-11-16 (evening). Read this first. `README_Starsiege_Tribes_matching.md` holds the full
+Last updated 2026-11-16 (evening); items 4 and 11 of section 6 updated 2026-11-18. **Current status, figures and next steps are in `STATUS.md` and `WORK_PACKAGES.md`** (the matching track: `HANDOFF_MATCHING.md`); this file stays the reference for the naming pipeline. `README_Starsiege_Tribes_matching.md` holds the full
 findings (sections 1–32). This file covers what you need to carry on: the goal and rules, how
 to rebuild the working state, a cheat sheet of key facts, and what to do next.
 
@@ -223,14 +223,14 @@ Each item has a concrete starting point.
    - active/passive sensors and cloak detection (sensor block +0xA64, cloak +0x3AC);
    - the power-down requirement on repair/rearm pads (power bit +0x5D4 0x40);
    - the booster factor (0x40F0A8); the second engine acceleration (definition +0x74).
-4. **Official 1.004.** Apply `s1000to1004_usa.exe` to a scratch copy of a retail install on the PC and diff it with the community-patched 1.004 to isolate the community patches. **Ask the owner first** (runs a 1999 installer).
+4. **Official 1.004: answered without running a patch program (2026-11-18, PROGRESS_LOG C2 entry).** The Action Pack disc holds an Aug 13 1999 `Starsiege.exe` equal to the project's 1.004 exe except 46 bytes (one import name renamed in two places); it is in `data/builds/Starsiege_1004_19990813_actionpack.exe`. Open: whether it becomes a second target (owner; `STATUS.md`). The owner's 1.003 has no such counterpart; applying `s1000to1003usa.exe` would still need the owner's go-ahead.
 5. **Order handlers.** Decompile the `applyOrder*` functions (0x4AFA8C–0x4B035C) and the `Vehicle::Order*` classes (vtables 0x6E9BA0, 0x6E9BB4, 0x6EA054, 0x6ECE34, 0x6ECE48). Confirm IssueOrderEvent +0x28/+0x2C/+0x30 for Attack, Guard, Formation. Name the AI order builders 0x47728C, 0x47D798, 0x47F68C. Check whether the Jan 1999 `SSTimerSet` classes drive the `aiThink` schedules (`PRERELEASE_FINDINGS.md`).
 6. **Tank and Flyer movement; Herc gait states** (`DEFINITION_USAGE.md`).
 7. **Build ladder matching.** Cross-match functions along the test builds (`C:\claude\builds`) to date individual functions; diff the Aug 1998 balance data (decoded `scripts.vol`) against retail.
 8. **Vehicle virtuals** slots 56, 58, 59, 61, 63, 65, 68 (README §22).
 9. **Bayesian nets, remaining:** x87 maths of 0x47F018 (Weapon Ready; uses `WeaponMount::getChargeFraction` 0x49BDAC), what 0x4C1690/0x4C1A68 return, routines 0x480494/0x47DA60. Read float maths in objdump, not Ghidra.
 10. **Hand review and leftovers:** the 108 flagged and 107 low-confidence matches; `SimGame::init`'s 30 commands and the 11 compare-chain commands; other `processEvent` overrides; `ES…` GUI `read()` functions and `.dat` tables; saved-game pilot strings and inventory +0x1410; tail of `Vehicle::read` (0x484B58); memstar community-patch sites.
-11. **Unexamined archive items** (retail disc 2 done 2026-11-18: media only, see PROGRESS_LOG): Action Pack CD, Beta Disk 2, ATR 2.1 Promotional (all converted/listed in `C:\claude\iso`); ATR 1 (Jan/Feb 1998) and ATR 2.1 installers; Win2k patch; Vault's `SSINSTALL-ALL.exe`, `2845setup.exe`, mods and map tools; `1.005test.exe` (unknown packer); `Daves_Example.rec` (Oct 1998, older format) and the campaign cut-scene recordings.
+11. **Archive items: all examined or accounted for (2026-11-18, `RELEASE_BUILDS.md` inventory, PROGRESS_LOG C2 entry).** Unpacked under `data/extract/`. Still not opened, each with its reason in the inventory: the seven patch programs and `ATR 2.1 (Update).exe` (must run), the Win2k patch's overlay (format not identified), Beta Disk 2 (movies and volumes only), the vault's `SSINSTALL-ALL.exe`, `2845setup.exe` and `1.005test.exe` (unknown packer). Not analysed: `Daves_Example.rec` (Oct 1998, older format) and the campaign cut-scene recordings.
 
 ## 7. Pitfalls already hit
 
