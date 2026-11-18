@@ -39,9 +39,16 @@ if [ "$1" = "--full" ] || [ "$1" = "--m4" ]; then
         grep -q ', 0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
       fi
     done
+    # placement check first (seconds): every swap's placement, link-order overlaps, communal-ownership conflicts (HANDOFF §8 traps 17-18)
+    $PY scripts/delink_retail.py --swaps work/m4/all.swaps --prep-only > work/m4/prep.log 2>&1
+    printf '%-46s' "M4+ placement check"; grep '^PREP' work/m4/prep.log || echo FAIL
+    if grep -q '^PREP: 0 ' work/m4/prep.log; then
     $PY scripts/delink_retail.py --swaps work/m4/all.swaps > work/m4/all.log 2>&1
     printf '%-46s' "M4+: $(wc -l < work/m4/all.swaps) recon files swapped in at once"; grep '^VERDICT' work/m4/all.log | cut -c1-200 || echo FAIL
-    grep -q ', 0 of them outside .reloc' work/m4/all.log || echo "INTEGRATION FAILED" >> work/m4/failures
+    grep -q ', 0 of them outside .reloc' work/m4/all.log || echo "INTEGRATION FAILED (python3 -I scripts/swap_shift.py names the first moved file)" >> work/m4/failures
+    else
+      grep '^SWAP FAILED' work/m4/prep.log | cut -c1-200 >> work/m4/failures; echo "PLACEMENT CHECK FAILED (relink skipped; work/m4/prep.log)" >> work/m4/failures
+    fi
     [ -s work/m4/failures ] && { cat work/m4/failures; rc=1; }
   fi
 fi

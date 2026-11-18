@@ -1,12 +1,18 @@
 # Status (keep this short; update at the end of every task)
 
+**Moving to a Windows PC (WSL2):** `docs/WSL2_SETUP.md`; bundle with `sh tools/make_transfer_bundle.sh [OUTDIR]` (both repos must be
+committed). Verify on the new machine with `tools/check_state --full` before any work.
+
 **IN PROGRESS (2026-11-18, end of fourth session): batch of ~94 unchanged Tribes files, NOT yet passing.** Committed state = 77 files
 (`tools/swaps.txt`, `check_state --full` passes). The batch list is `tools/swaps_batch_wip.txt` (170 active lines, 12 parked with reasons);
 the recon copies are committed in `recon/`. How it was found: `compile_coverage.py --all` (every Tribes .cpp: 307 of 372 compile,
 4,260 of 5,298 functions exact; `work/tuall.log`), then `scripts/find_ready.py work/tuall.log` (124 fully exact, 106 whole).
-**To resume:** `cp tools/swaps_batch_wip.txt tools/swaps.txt`; park the 3 files the placement check still flags (esfObjectPersTags and
-interiorPlugin keep `TS::RenderItem`'s vtable, which terrainPlugin defines first; BWNEdit keeps `Vector<const char*>::resize`, which gwEditBox
-defines first: HANDOFF §8 trap 18); re-run `delink_retail.py --swaps work/m4/all.swaps --prep-only` until `PREP: 0`, then `tools/check_state --m4`;
+**Update:** the 3 placement conflicts are parked in `swaps_batch_wip.txt` (167 active lines). `scripts/batch_swap.py` automates the
+loop (round = `check_state --m4`); its first run showed a +52 B growth INSIDE simGuiConsolePlugin (committed, start correct, ends late),
+so a candidate makes it lay out a communal (trap 18 variant the placement check misses); the tool now stops there instead of parking
+later files. Next: find that communal in `work/retail_relink/x.map` (symbols in its linked range that are not its own) and park the
+candidate defining it; `scripts/omf_communal.py` (drop a communal from an object, keeping references) is ready to hook into
+`delink_retail.py` as the real fix for trap 18. **To resume:** `cp tools/swaps_batch_wip.txt tools/swaps.txt`; re-run `delink_retail.py --swaps work/m4/all.swaps --prep-only` until `PREP: 0`, then `tools/check_state --m4`;
 on a shift run `python3 -I scripts/swap_shift.py` (first swapped file off its retail address; the culprit is usually just before it).
 simDictionary and simev were parked while chasing the +52 B shift that simLightGrp's communals caused; they may be innocent: retry them.
 When it passes: `--full`, `swap_coverage.py`, PROGRESS_LOG entry, commit both repos.

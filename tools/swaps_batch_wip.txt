@@ -79,7 +79,7 @@ recon/gfx/code/g_ddraw.cpp       637418 704128
 # parked (trap 17: swapping it cuts off simWinConsolePlugin 0x598e64-0x5995c0, which nothing references, and ILINK32 drops it): recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
 recon/simobjects/code/netPlugin.cpp 59afe0 6f078c
 recon/common/code/BWEditNode.cpp 6a44b4 71a854
-recon/common/code/BWNEdit.cpp 6a577c 71a8a8
+# parked (batch_swap: keeps communal @%Vector$tpxc%@resize$qqri, but gwEditBox.obj (earlier in link order) defines it too, so the li): recon/common/code/BWNEdit.cpp 6a577c 71a8a8
 # parked (no _DATA and no later startup record to place the data/BSS cut): recon/common/code/BayesChance.cpp 6a2728 
 recon/common/code/BayesNet.cpp 6a1c28 719ecc
 recon/landscape/code/LS_Cmplx.cpp 5ea858 6fe0e8
@@ -97,7 +97,7 @@ recon/core/code/blkstrm.cpp 55ddfc
 recon/simobjects/code/boxRender.cpp 5a6074 
 recon/common/code/commonPersTags.cpp 668430 71352c
 recon/core/code/crc16.cpp 55c710 6e968c
-recon/common/code/esfObjectPersTags.cpp 6800e4 715704
+# parked (batch_swap: keeps communal @TS@RenderItem@3, but terrainPlugin.obj (earlier in link order) defines it too, so the linker p): recon/common/code/esfObjectPersTags.cpp 6800e4 715704
 recon/core/code/fileName.cpp 55c744 6e988c
 recon/core/code/filrstrm.cpp 55e5cc 
 recon/core/code/filstrm.cpp 55ea08 6e9a4c
@@ -118,7 +118,7 @@ recon/window/code/gwMain.cpp 56a2dc 6ea774
 recon/window/code/gwMenu.cpp 56a72c 
 recon/window/code/gwMsg.cpp 56a8a8 
 recon/simobjects/code/ia3d.cpp 598e64 
-recon/simobjects/code/interiorPlugin.cpp 697c48 717330
+# parked (batch_swap: keeps communal @TS@RenderItem@3, but terrainPlugin.obj (earlier in link order) defines it too, so the linker p): recon/simobjects/code/interiorPlugin.cpp 697c48 717330
 recon/dnet/code/ipxnet.cpp 66b360 713bb0
 recon/interior/code/itrbit.cpp 6009a4 
 recon/interior/code/itrgeometry.cpp 5f4c84 6fffa8
