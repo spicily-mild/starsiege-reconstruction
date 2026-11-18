@@ -54,7 +54,7 @@ bool SimPalette::onAdd()
    if(fileName[0]) {
       bool openSuccess = open(fileName);
       if (isGhost() && openSuccess == false)
-         Net::setLastError(avar("You don't have the custom palette needed for this server.  Check the Server Info for a possible download site.  Missing palette: %s", fileName));
+         Net::setLastError(avar("Unable to load Palette: %s", fileName));   // 1999 text (retail 0x6ec096, pushed at 0x57e9dc); Tribes: a longer message about a custom palette and a download site
 
       return openSuccess;
    }
