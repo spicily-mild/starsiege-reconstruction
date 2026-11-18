@@ -1,18 +1,19 @@
 # Status (keep this short; update at the end of every task; figures from `python3 -I scripts/status_figures.py`)
 
-**Handoff (2026-11-18, fifth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-`tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures:
-- swaps.txt: 168 active lines + `m_matf.asm` = **169 files in ONE relink, identical outside `.reloc`**; 14 parked (each with its reason).
-- from source: 574,933 B = **20.72% of game code**, 61,340 B = 14.65% of game data; all 48 `.reloc` pages fully inside recon files in retail order.
-- status table (synced from the relink): 3,380 functions matching, 540,862 of 2,774,280 B = 19.496%.
+**Handoff (2026-11-18, sixth session; packages A3 and B1 done).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+`tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures (`python3 -I scripts/status_figures.py`):
+- swaps.txt: 176 active lines + `m_matf.asm` = **177 files in ONE relink, identical outside `.reloc`**; 26 parked (each with its reason).
+- from source: 590,678 B = **21.29% of game code**, 62,597 B = 14.95% of game data.
+- status table (synced from the relink): 3,464 functions matching, 555,326 of 2,774,280 B = 20.017%.
 - tu_report (all Tribes files that compile): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a for the current order).
 
-**This session.** The batch of unchanged Tribes files landed (77 -> 169): the "data shift" was the delinker matching a vtable by its
-bytes on zero bytes / another vtable (HANDOFF_MATCHING §8 trap 19, fixed in `delink_retail.py`), plus two shared-string files (parked).
-New tools: `scripts/relink_triage.py` (run it after any failed relink), `scripts/pe_triage.py` (evidence triage), `scripts/status_figures.py`,
-`tools/ssdiff status --from-relink` (run by `check_state --full`). Skills: `backport` (+ `traps.md`, batch workflow), `evidence-intake`,
-`handoff`. `docs/BORLAND_QUIRKS.md` started. Details: `PROGRESS_LOG.md` (last entries).
+**This session (sixth).** A3: the Ghidra retail export now has 13,918 functions (see below). B1: of the 20 Tribes files whose functions
+are all exact, **8 are swapped in** (169 -> 177: RVecAlloc, g_surfac, gdmanag, gwDialog, gwtool, inspect, p_edge, ts_light; their zero
+or tiny `_DATA` is placed by the delinker from the object's own fixups when the swaps line gives no `_DATA` address), **11 are parked as
+shared-string `_DATA`** (F3: `.sae`, `.dtb`, `.bay` strings with no copy of their own in retail) and **simPalette is parked** because one
+131-character message string of the Tribes file does not occur in retail (a 1999 text difference; B2/B3 list). No code was edited.
+Fifth session (tools `relink_triage.py`, `pe_triage.py`, `status_figures.py`, the skills, trap 19): `PROGRESS_LOG.md`.
 
 **Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
 `ghidra/proj/` (1.004 Ghidra project from the old PC, not opened here), `ghidra/proj_retail/` (retail 1.000, analysed here), `ghidra/ss_names.tsv`, `data/archive/` (pre-release disc
@@ -29,7 +30,7 @@ retail all have retail's size. No debug-information files anywhere. Not yet comp
 hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-(A3 done) B1 swap in the 20 files whose functions are all exact -> B2 near misses (1-4 bytes:
+(A3, B1 done) B2 near misses (1-4 bytes:
 SimPlaceContainer, ts_partInstance, simdebris, simGuiComboBox) -> C1 compare back-ported files with the assertion-on tool binaries
 (has a go/no-go calibration) -> C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
 checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one

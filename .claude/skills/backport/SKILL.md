@@ -34,6 +34,9 @@ A file is done when it is in `tools/swaps.txt` and `tools/check_state --full` pr
 1. Candidates: `.venv/bin/python -I scripts/compile_coverage.py --all` (which Tribes files compile; objects in `work/cov/all`),
    `.venv/bin/python -I scripts/tu_report.py work/cov/all > work/tuall.log` (both are regenerated: `work/` is not copied between machines), then `.venv/bin/python -I scripts/find_ready.py work/tuall.log [--apply]` (files whose every function is EXACT/CALLS and whose code and
    data occur whole; `--apply` appends their swaps lines).
+   A file shown as `PART ... _DATA xN` with N in the thousands has a `_DATA` of zeros: give it a swaps line **without** a `_DATA`
+   address and run `--prep-only`; the delinker prints `_DATA placed from its fixups at ...` (B1, 2026-11-18: 8 files). `_DATA x6`/`x8`
+   or `NO` with a short `.sae`/`.dtb`/`.bay` string is the shared-string case: park it.
 2. Keep the working list in `tools/swaps_batch_wip.txt`; `cp` it to `tools/swaps.txt` to test. **Never commit `tools/swaps.txt` unless
    `--full` passes with it**; otherwise `git checkout tools/swaps.txt` before committing.
 3. `.venv/bin/python -I scripts/delink_retail.py --swaps work/m4/all.swaps --prep-only` (seconds) before a relink, `tools/check_state --m4`,

@@ -335,6 +335,25 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   (e.g. 0x44f188), so the project's call scan decoded data as a call there. `SSExport.java` now refuses to create a function inside an
   existing function's body (it would cut that function in two) and counts those separately. It also keeps one copy of each
   comment line: earlier runs appended the same `[method] name` line on every run (three copies were in the export).
+- **B1: the all-exact files (2026-11-18, sixth session).** `find_ready.py work/tuall.log`: 20 files fully exact and not in
+  `tools/swaps.txt`; 2 WHOLE, 18 PART. **Swapped in: 8** (169 -> 177 files): RVecAlloc 0x55d6dc, g_surfac 0x6257e4, gdmanag 0x625a70,
+  gwDialog 0x569dbc, gwtool 0x56a900, inspect 0x591dd0, p_edge 0x6415ac, ts_light 0x60984c. `port_file.py` says "_DATA not placed ...
+  choose by hand" for them because their `_DATA` is zeros or nearly so (4 to 300 B, 102,352 to 136,127 byte hits in retail). No
+  choice by hand is needed: with the `_DATA` field left empty, `delink_retail.py --prep-only` prints `_DATA placed from its fixups at`
+  0x6e9928, 0x7016c0, 0x701764, 0x6ea744, 0x6ea7a4, 0x6eefac, 0x70e314, 0x70042c (same order). Gate: `check_state --full`:
+  `PREP: 0 of 177 swaps fail`; `177 recon files swapped in at once  VERDICT: file sizes equal; 97932 bytes differ outside the
+  documented uninitialised set (mask 541 bytes), 0 of them outside .reloc`; `ALL CHECKS PASSED`. Figures: 590,678 B = 21.29% of game
+  code, 62,597 B = 14.95% of game data; status table 3,464 functions matching, 555,326 of 2,774,280 B = 20.017%.
+  **Parked: 12**, no relink spent on them. Shared-string `_DATA` (quirk O3), what retail shows: the 8 B `.sae` string of SimGuiHelpCtrl,
+  simDropPoint, simGuiProgressCtrl, simGuiTimerCtrl and simSmoke has 6 copies in retail (0x6c6f6c, 0x6ce6f0, 0x6dd344, 0x6f4bd8,
+  0x6f6710, 0x6f98f0), none between the data of the file's swapped neighbours; shadowRenderImage's 16 B `.dtb/.dtf/.sae` has 8 copies,
+  none in place; simGuiSlider and simGuiTextWrap both find 0x6f98f0 (one copy for two files); BWEditNet and BayesNode have an 8 B
+  `.bay` string, and retail's six `.bay` strings are never zero-padded to 8; simMovingInterior's own 9 B string is at 0x715270 but
+  the `.sae` string that follows it in the object is not. So in every one of these the 1999 object had no private copy of the
+  header's string: 11 more cases for E2 (14 parked lines now say shared-string, with simGuiArrayCtrl, simGuiTestCtrl, grdHeight).
+  **simPalette** (0x57e824, 152 B `_DATA`): three of its four strings occur in retail, the 131-character message at offset 6 does
+  not, so the 1999 file had another text there (or none); its functions compare exact only because string addresses are wildcards.
+  (`work/b1_prep1.log`, `work/check_full.log`; table of the 20 from the session's scratch script, not kept.)
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

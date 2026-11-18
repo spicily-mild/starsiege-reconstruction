@@ -182,3 +182,24 @@ recon/ts3/code/ts_transform.cpp 622d98
 recon/ts3/code/ts_vertex.cpp 623924 700ac0
 recon/terrain/code/viewcone.cpp 5e93f8 
 recon/gfx/code/writfunc.cpp 63c2c8 
+recon/core/code/RVecAlloc.cpp            55d6dc 
+recon/gfx/code/g_surfac.cpp              6257e4 
+recon/gfx/code/gdmanag.cpp               625a70 
+recon/window/code/gwDialog.cpp           569dbc 
+recon/window/code/gwtool.cpp             56a900 
+recon/sim/code/inspect.cpp               591dd0 
+recon/gfx/code/p_edge.cpp                6415ac 
+recon/ts3/code/ts_light.cpp              60984c 
+# B1 (2026-11-18, sixth session): all functions exact, parked for their _DATA. Addresses: _TEXT, then _DATA where a copy exists.
+# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f62f8..6f65a8): recon/simgui/code/SimGuiHelpCtrl.cpp 5bafcc 
+# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 714e28..714ff8): recon/common/code/simDropPoint.cpp 674204 
+# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f6e04..6f94f0): recon/simgui/code/simGuiProgressCtrl.cpp 5c5064 
+# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 6f6e04..6f94f0): recon/simgui/code/simGuiTimerCtrl.cpp 5c7ec8 
+# parked (shared-string _DATA: its 8 B ".sae" string has 6 copies in retail, none between its neighbours' data 716108..716b10): recon/simobjects/code/simSmoke.cpp 68cf04 
+# parked (shared-string _DATA: its 16 B ".dtb/.dtf/.sae" strings have 8 copies in retail, none between its neighbours' data 7155cc..715704): recon/common/code/shadowRenderImage.cpp 67fc60 
+# parked (shared-string _DATA: the only ".sae" copy between its neighbours' data is 6f98f0, which simGuiTextWrap would claim too; traps.md): recon/simgui/code/simGuiSlider.cpp 5ccc74 6f98f0
+# parked (shared-string _DATA: the only ".sae" copy between its neighbours' data is 6f98f0, which simGuiSlider would claim too; traps.md): recon/simgui/code/simGuiTextWrap.cpp 5cc1a4 6f98f0
+# parked (shared-string _DATA: its 8 B ".bay" string plus padding does not occur in retail; ".bay" occurs 6 times, never zero-padded to 8): recon/common/code/BWEditNet.cpp 6a539c 
+# parked (shared-string _DATA: its 8 B ".bay" string plus padding does not occur in retail; ".bay" occurs 6 times, never zero-padded to 8): recon/common/code/BayesNode.cpp 6a1144 
+# parked (shared-string _DATA: its own 9 B string is at 715270, the 8 B ".sae" that follows it in the object is not there): recon/simobjects/code/simMovingInterior.cpp 6969ec 715270
+# parked (data differs: its 131-character message string at _DATA+6 does not occur in retail, the other strings do; needs the 1999 text, B2/B3 list): recon/sim/code/simPalette.cpp 57e824 

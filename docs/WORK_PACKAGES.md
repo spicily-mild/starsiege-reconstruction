@@ -1,12 +1,12 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2 and A3 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2, A3 and B1 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
 1. **Start:** `tools/check_state --full > work/check_full.log 2>&1` in the background (3 min). It must end with `ALL CHECKS PASSED`,
-   `PREP: 0 of 169 swaps fail` and `169 recon files swapped in at once ... , 0 of them outside .reloc` (with the comma). If not: stop,
+   `PREP: 0 of 177 swaps fail` and `177 recon files swapped in at once ... , 0 of them outside .reloc` (with the comma). If not: stop,
    run `python3 -I scripts/relink_triage.py`, report. Do not start a package on a failing base.
 2. **A claim needs its gate.** Paste the gate's output line in the report. Compiles, "EXACT" in a per-function diff, or "should work"
    are not a gate. If the gate fails, say so; a failed attempt recorded honestly is a good result.
@@ -25,8 +25,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
    repos locally). Commit after every package whose gate passed.
 
 ## 2. What is known now (facts; evidence in `PROGRESS_LOG.md`, last entries, and `BORLAND_QUIRKS.md`)
-- **F1.** 169 files (168 C++ + `m_matf.asm`) relink to an exe identical outside `.reloc`: 574,933 B = 20.72% of game code,
-  61,340 B = 14.65% of game data; 3,380 functions `matching` in `tables/match_status.csv` (synced from the relink by `check_state --full`).
+- **F1.** 177 files (176 C++ + `m_matf.asm`) relink to an exe identical outside `.reloc`: 590,678 B = 21.29% of game code,
+  62,597 B = 14.95% of game data; 3,464 functions `matching` in `tables/match_status.csv` (synced from the relink by `check_state --full`).
 - **F2.** A vtable is zero outside its fixups and cannot be located by its bytes. The delinker now checks relocation sites and
   cross-swap agreement (trap 19). Data shifts after a relink are diagnosed with `scripts/relink_triage.py` (it lists every step).
 - **F3.** Shared-string `_DATA`: some files compile to an 8-byte `_DATA` holding a string from a shared header (`.sae`, `.dtb`), and
@@ -42,8 +42,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   unproven until package C1's calibration step says otherwise.
 - **F7.** No source, map files, objects or debug-information files exist on either old machine. `ViconCombiningExporter.DLO` names a
   `.pdb` that is not in the archive. Developer trees seen in strings: `D:\Phoenix`, `C:\work\ds`.
-- **F8.** `tables/tu_report.csv` (may be stale: regenerate in B1): of the Tribes files not yet swapped or parked, **20 have every
-  function exact** and 4 more differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
+- **F8.** `work/tuall.log` (regenerated in B1; `tables/tu_report.csv`): the 20 files with every function exact are done (B1: 8 swapped,
+  12 parked). 4 files differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
   exact, `simGuiComboBox`). 65 Tribes files do not compile yet. About 53% of the code has no Tribes file at all.
 - **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25. The retail
   export `data/ghidra_export_retail` has 13,918 functions with retail addresses (A2, A3): 12,316 of the 13,376 rows of the project's
@@ -57,7 +57,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | A1 | verify the share copy | **done** | - | 1,161 of 1,164 files, 3 explained |
 | A2 | Ghidra retail export | **done** | - | 12,304 functions with retail addresses |
 | A3 | functions the export lacks | **done** | - | (a) 741, (b) 1,924, (c) 0; `not function starts 0`; coverage 92.08% |
-| B1 | swap in the all-exact files | cheap | - | `--full` passes with more files |
+| B1 | swap in the all-exact files | **done** | - | `--full` passes with 177 files (was 169); 12 parked |
 | B2 | near misses (<= 64 B to fix) | cheap | B1 | `--full` passes; each file swapped or recorded |
 | C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
 | C2 | unpack and triage pre-release installers | cheap | - | every archive has an inventory row |
@@ -92,18 +92,20 @@ inside an existing function 3`; the export has 13,918 functions (9 failed, as be
 Not exported and not to be: 741 descriptors, 316 thunks (the export skips thunks), 3 table rows inside another function (0x45323e,
 0x56eb61, 0x68fbe2: not function starts). Table `tables/export_gaps.csv`; details in PROGRESS_LOG. Nothing to do.
 
-### B1. Swap in the files whose functions are all exact
-1. Regenerate the reports (they are not copied between machines): `.venv/bin/python -I scripts/compile_coverage.py --all -j 4 >
-   work/covall.log 2>&1`, then `.venv/bin/python -I scripts/tu_report.py work/cov/all > work/tuall.log 2>&1`.
-2. `.venv/bin/python -I scripts/find_ready.py work/tuall.log` (no `--apply` yet): one table. A file marked whole gets its swaps line.
-3. Follow the backport skill, section "A batch of files". Add lines in groups of at most 10, `--prep-only`, `check_state --m4`,
-   `relink_triage.py`. For each step the report shows, park the named file with the reason from `traps.md` (F3: its `_DATA` is a short
-   string; F4: `ILINK32 DROPPED`).
-Candidates at handoff: BWEditNet, BayesNode, RVecAlloc, SimGuiHelpCtrl, g_surfac, gdmanag, gwDialog, gwtool, inspect, p_edge,
-shadowRenderImage, simDropPoint, simGuiProgressCtrl, simGuiSlider, simGuiTextWrap, simGuiTimerCtrl, simMovingInterior, simPalette,
-simSmoke, ts_light (simGuiSlider and simGuiTextWrap are known F3 cases: expect to park them).
-**Gate:** `check_state --full` passes; report the new file count and the `swap_coverage.py` line. **Stop:** a file that needs more
-than parking (its data does not occur whole, a function turns out DIFF) goes to B2's list; do not edit code in B1.
+### B1. Swap in the files whose functions are all exact: DONE 2026-11-18 (sixth session)
+Reports regenerated (`work/covall.log`: 307 of 372 compile; `work/tuall.log`: 294 files, 5,298 functions, 4,260 exact or calls-only).
+`find_ready.py` listed the 20 candidates: 2 WHOLE (both shared-string cases), 18 PART (`_DATA` not placed). Result:
+- **8 swapped in** (RVecAlloc, g_surfac, gdmanag, gwDialog, gwtool, inspect, p_edge, ts_light): their `_DATA` is zeros or tiny, so it
+  has more than 100,000 byte hits; with **no `_DATA` address on the swaps line** the delinker places it from the object's own fixups.
+  Gate: `PREP: 0 of 177 swaps fail`, `177 recon files swapped in at once ... , 0 of them outside .reloc`, `ALL CHECKS PASSED`;
+  `swap_coverage.py`: `177 files: 590678 B = 21.29% of game code, 62597 B = 14.95% of game data from source`.
+- **11 parked as shared-string `_DATA` (F3)**: SimGuiHelpCtrl, simDropPoint, simGuiProgressCtrl, simGuiTimerCtrl, simSmoke (8 B `.sae`,
+  no copy between the neighbours' data), shadowRenderImage (16 B `.dtb/.dtf/.sae`), simGuiSlider and simGuiTextWrap (one copy, 0x6f98f0,
+  between the neighbours, claimed by both), BWEditNet and BayesNode (8 B `.bay`, never zero-padded to 8 in retail), simMovingInterior
+  (its own 9 B string is at 0x715270 without the `.sae` that follows it in the object). These are cases for E2 and test data for D3.
+- **1 parked for a text difference**: simPalette (a 131-character message at `_DATA`+6 is not in retail; its other strings are).
+  It needs the 1999 text: B2/B3 list.
+Each parked line in `tools/swaps.txt` states its reason. Nothing to do.
 
 ### B2. Near misses
 List: `python3 -I` over `tables/tu_report.csv`: files not in `tools/swaps.txt` with DIFF functions whose missing bytes
@@ -166,7 +168,7 @@ In the delinker's `--prep-only` pass add two failures, so these cases cost secon
 not a multiple of 4; a `_DATA` of at most 16 bytes whose bytes occur more than once in retail's data and that has no fixup pointing
 into it from the object's own code. Message: `SWAP FAILED <obj>: shared-string _DATA (BORLAND_QUIRKS O3)`. Test with a scratch swaps
 file (copy of `work/m4/all.swaps` plus the two parked lines for grdHeight and simGuiTestCtrl). **Gate:** both fail in `--prep-only`,
-and `check_state --full` still passes with the committed list. **Stop:** if any of the 169 committed swaps fails the new check,
+and `check_state --full` still passes with the committed list. **Stop:** if any of the 177 committed swaps fails the new check,
 remove the check and record which file tripped it (that is information about F3).
 
 ### B3, E1, E2 (not for the cheaper model; listed so they are not lost)
