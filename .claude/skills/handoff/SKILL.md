@@ -1,0 +1,29 @@
+---
+name: handoff
+description: End-of-session routine for the Starsiege project - verify the committed state, compute the headline figures, update docs/STATUS.md and docs/PROGRESS_LOG.md, commit both git repos. Use when the owner says to wrap up, hand off, save state or write the status, or before a long break in the work.
+---
+
+# Handoff (end of a session or a milestone)
+
+1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
+   and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
+   background; it must end with `ALL CHECKS PASSED` and the line `, 0 of them outside .reloc` (with the comma). A passing `--full` also
+   syncs `tables/match_status.csv` from the relink. If it fails: `python3 -I scripts/relink_triage.py`, and say so in STATUS instead of hiding it.
+2. **Figures come from a script.** `python3 -I scripts/status_figures.py` prints the swap counts, the relink verdict, bytes from source,
+   the status-table headline, tu_report totals, compile coverage and both git heads. Paste its lines; never retype a number from memory
+   or from an older doc.
+3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines):
+   - top paragraph: date, machine, the figures block from step 2, what is committed and verified versus in progress;
+   - **In progress**: the exact commands to resume, and what was tried and reverted;
+   - **Next (in order)**: at most six items;
+   - **Pending owner questions**.
+   Move paragraphs about earlier sessions into `docs/PROGRESS_LOG.md` instead of stacking them.
+4. **`docs/PROGRESS_LOG.md`**: one dated entry per result: what retail shows, what was inferred, the address, the command that shows it.
+   New compiler or linker behaviour also goes into `docs/BORLAND_QUIRKS.md`; a new trap into the backport skill's `traps.md`.
+5. **`docs/NEXT_SESSION_PROMPT.md`**: change it only when the way to start a session changed (it must not repeat figures).
+6. **Commit both repos, never push.** Top level: docs, tables, scripts, tools, `.claude/`. `recon/` is its own private repo: commit it
+   separately. Never commit `tools/swaps.txt` unless step 1 passed with it. Commit messages state the verified figure.
+7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
+
+Rules that always apply: never call anything "recovered source"; nothing from `tribes/` or `recon/` goes into `docs/` or `tables/`;
+report figures exactly as the tools print them; a failed or skipped check is stated, not left out.

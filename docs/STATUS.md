@@ -1,59 +1,43 @@
-# Status (keep this short; update at the end of every task)
+# Status (keep this short; update at the end of every task; figures from `python3 -I scripts/status_figures.py`)
 
-**Handoff (2026-11-18, end of the fourth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (moved from the old Linux PC; setup in
-`docs/WSL2_SETUP.md`). `tools/check_state --full` passes here exactly as on the old machine: ALL CHECKS PASSED, **77 files** in
-`tools/swaps.txt`, 107,231 bytes differ, 0 outside .reloc (2 min 20 s). `.venv/` is no longer tracked (`.gitignore`).
-Committed and verified = the 77-file state. Work in progress = the batch below.
+**Handoff (2026-11-18, fifth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+`tools/check_state --full`: ALL CHECKS PASSED (3 min). Figures:
+- swaps.txt: 168 active lines + `m_matf.asm` = **169 files in ONE relink, identical outside `.reloc`**; 14 parked (each with its reason).
+- from source: 574,933 B = **20.72% of game code**, 61,340 B = 14.65% of game data; all 48 `.reloc` pages fully inside recon files in retail order.
+- status table (synced from the relink): 3,380 functions matching, 540,862 of 2,774,280 B = 19.496%.
+- tu_report (all Tribes files that compile): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
+Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a for the current order).
 
-**Batch in progress: ~94 Tribes files that compile byte-identical to 1999** (`tools/swaps_batch_wip.txt`, 170 active lines, parked ones
-commented with reasons; recon copies committed). Found by `compile_coverage.py --all` (307 of 372 Tribes .cpp compile, 4,260 of 5,298
-functions exact; `work/tuall.log`) + `scripts/find_ready.py`. State: all 171 swaps link, every swapped file lands at its retail address
-(`scripts/swap_shift.py`), bytes off outside .reloc 125,907 (was 1,314,206). **Open: data-segment shifts**, first -20 B at 0x6f4bd4
-(`TS::RenderItem` vtable at the end of terrainPlugin's data is not laid out there; two attempted fixes had no effect, both reverted).
-To resume: `cp tools/swaps_batch_wip.txt tools/swaps.txt && tools/check_state --m4`, then `python3 -I scripts/anchor_shift.py` and
-`swap_shift.py`; `scripts/find_pins.py OBJ` for a file that grew. Never commit `tools/swaps.txt` unless `--full` passes; otherwise
-`git checkout tools/swaps.txt` before committing. `scripts/batch_swap.py` automates parking but stops when a committed file grows.
-Delinker fixes this session (HANDOFF_MATCHING §8 traps 17-18): dropped-object check, `--prep-only` placement check (run by check_state),
-communals a later swap keeps are dropped from earlier objects (`scripts/omf_communal.py`), communal pins (`tools/communal_pins.txt`).
+**This session.** The batch of unchanged Tribes files landed (77 -> 169): the "data shift" was the delinker matching a vtable by its
+bytes on zero bytes / another vtable (HANDOFF_MATCHING §8 trap 19, fixed in `delink_retail.py`), plus two shared-string files (parked).
+New tools: `scripts/relink_triage.py` (run it after any failed relink), `scripts/pe_triage.py` (evidence triage), `scripts/status_figures.py`,
+`tools/ssdiff status --from-relink` (run by `check_state --full`). Skills: `backport` (+ `traps.md`, batch workflow), `evidence-intake`,
+`handoff`. `docs/BORLAND_QUIRKS.md` started. Details: `PROGRESS_LOG.md` (last entries).
 
-**Old Windows PC** (archives HANDOFF.md item 11 lists as unexamined: beta discs, ATR pre-release builds, Action Pack CD, Ghidra project):
-now `DESKTOP-43J488R` at 192.168.1.107 (DHCP; was .121), share `\\192.168.1.107\claude`. Guest access is refused; connect with the
-owner's account (`net use Z: \\192.168.1.107\claude /user:"DESKTOP-43J488R\NO ONE" * /persistent:yes`; ask the owner, never store
-the password in the repo). Copy read-only into `data/` (untrusted data rules). Retail disc 2 is examined (media only, PROGRESS_LOG).
+**Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
+`ghidra/proj/` (Ghidra project, not opened here yet; no Ghidra installed), `ghidra/ss_names.tsv`, `data/archive/` (pre-release disc
+archives, ATR 1/2 installers, official patches, vault with Dynamix tool binaries, installed game folder without media), `data/pick/`,
+`data/iso/`; listings in `data/archive_lists/`. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
+Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it). Neither holds source,
+maps, objects or debug info.
 
-**State (2026-11-17, fourth session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
-Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and every 1999 difference with its evidence: `PROGRESS_LOG.md`.
-- **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte
-  uninitialised-byte mask and the order of `.reloc` entries; the relinked exe runs to the main menu under Wine (like retail).
-- **Fourth session:** the 1999 `TS::Camera` layout is in `recon/include/ts_camera.h` (one TOC stack, lazy TOW/TOS, no fCC; evidence in
-  PROGRESS_LOG); Camera users, 18 unchanged Tribes files found by widening coverage to 150 TUs, and simGuiActiveCtrl, g_ddraw,
-  netPlugin (+1999 `netCSDelegate.h`) swap in: **77 files, 367,879 B = 13.26% of game code, 35,584 B = 8.50% of data**; all 35
-  `.reloc` pages fully inside recon files in retail order. Parked: simGuiArrayCtrl (".sae" data), shellOpenPlugin (trap 17). New tools: `scripts/try_variants.py`,
-  `tu_report --file` `hint:` lines (UNPLACED functions inside a longer neighbour), `port_file` places an ambiguous `_DATA`;
-  skill and HANDOFF §8 traps 15-16.
-- **M4** met, **M5 in progress: 77 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
-  `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). Third session added ts_material, simTreeView, gwCanvas, ircClient,
-  simBase, gOGLDev (46 -> 52 files; `swap_coverage.py`: 269,188 B = **9.70% of game code**, 22,684 B = 5.42% of game data). `.reloc` order: solved in
-  practice (pages fully inside recon files keep retail's order, `scripts/reloc_pages.py`).
-- **1999 headers** (private `recon/include/`, searched first): `m_qsort.h`, `persist.h`, `streamio.h`, `bitstream.h`, `fxRenderImage.h`,
-  `ts_material.h` (+ haze statics, finishRender), `simGuiCanvas.h`, `simGuiCtrl.h`, `gwCanvas.h` (no onWindowPosChanged), `grdBlock.h`. Sizes now equal retail RTTI for the classes they define.
-- **Compile coverage:** 63 of the 72 most-populated Tribes TUs compile against the 1999 headers (Tribes `streamio` and `simGuiCtrl`
-  originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
-
-- **Back-port tooling (new):** `scripts/port_file.py NAME [--init]` (build + report + find_whole + swaps line), `scripts/funcdiff.py OBJ SYM`
-  (aligned diff vs retail), `tools/check_state --m4` (recon-only relink, ~70 s; `--full` stays the gate), skill `.claude/skills/backport`, and a
-  PreToolUse hook blocking `recon/include` / `delink_retail.py` edits while check_state runs. See `HANDOFF_MATCHING.md` §6/§7.
+**Evidence found so far (PROGRESS_LOG, last entries):** 13 Dynamix tool binaries built with Borland **with assertions on**, 1998-05 to
+2000-01 (`TexTable.exe`, vault `Starsiege Tools/ZEDs/bin/*`: mpMerger 1999-02-17, zedLight, zedBuild, zedShape, VT, VMerge, `dBdgfx.dll` ...).
+They name 73 `code\*.cpp` files with their assert texts, among them builds of streamio, stringTable, tagDictionary, ts_material,
+resManager, persist, bitstream, m_qsort, g_ddraw and the itr* files; dev trees `D:\Phoenix`, `C:\work\ds`. TexTable's 33 classes shared with
+retail all have retail's size. No debug-information files anywhere. Not yet compared function by function (no tool for it yet).
 
 **Next (in order):**
-1. Finish the batch (above). Then `--full`, `swap_coverage.py`, a PROGRESS_LOG entry, commit both repos.
-2. Queue (`work/tuall.log`, all Tribes TUs): gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate (needs no
-   timeDemo now), simVolumetric, simWorld (ctor at 0x58bf50); 65 Tribes .cpp do not compile yet. `getCC()`: retail computes it inline from
-   fTOC (PROGRESS_LOG); add to ts_camera.h when porting simInteriorShape/simInterior.
-3. Parked: shared-string `_DATA` (simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, redbook, grdHRLM, simInteriorGrouping; precompiled
-   header theory untested), trap 17 dead code (shellOpenPlugin, simCollideable), `streamio`.
-4. Evidence: `RemapArt.exe` (disc 1, Borland, links Darkstar GFXBitmap/Persistent/StreamIO) as a second 1999 build of shared files;
-   the old Windows PC's archives.
-5. Later: M3 tooling, Starsiege-only code (~43% of `.text`, no source).
+1. Second target from the tool binaries: let `find_whole.py`/`tu_report.py` take another exe, compile a recon file with assertions on
+   and compare it with a tool's build of the same file (first a file that already matches retail, e.g. filrstrm, to test the 1998-runtime
+   caveat; then the parked streamio, stringTable, tagDictionary). Then the ATR 1 builds (unpack the installers with 7z) and `pick/`.
+2. Ghidra here + a decompile export of the **retail 1.000** exe (the current export has 1.004 addresses).
+3. Pilot: rebuild ONE small Starsiege-only file whole and swap it in (plan §0a); it decides whether the brief generator / queue get built.
+4. Keep back-porting, closest first: gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate, simVolumetric,
+   simWorld (ctor at 0x58bf50); 65 Tribes .cpp do not compile yet. `getCC()`: retail computes it inline from fTOC.
+5. Parked causes to solve: shared-string `_DATA` (BORLAND_QUIRKS O3: simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, simGuiTestCtrl,
+   grdHeight, redbook, grdHRLM, simInteriorGrouping), dead code the linker drops (L3: shellOpenPlugin, simCollideable), `streamio`.
+6. Later: `check_state` compiles in parallel with a cache; communals in `tu_report.py`; official 1.004 from the patch programs (M8).
 
-**Pending owner questions:** commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private).
-**Disk:** plenty (WSL2, ~950 GB free). CD images in `data/cd_images/`, disc 1 unpacked in `data/install1000/`.
+**Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this one disk).
+**Disk:** ~940 GB free.

@@ -4,6 +4,7 @@ usage (use tools/ssdiff):
   ssdiff diff --src <file.cpp> [--as <path below darkstar/>] [--flags base|<set>|raw:<flags>] [-v] [--update]
               [--model NAME] [--match REGEX] [--min-conf N]
   ssdiff status [--init]          # headline progress from tables/match_status.csv (--init rebuilds the skeleton)
+  ssdiff status --from-relink [LOG]   # first mark every function inside a swapped-in file of a PASSING integration relink as matching
 
 diff: compiles the file with bcc32 (flag set from scripts/calibrate.py, default `base` = the Tribes makefile flags), parses the
 OMF object, and compares every function that the tables pair with a retail address against its retail bytes. Relocation
@@ -181,8 +182,33 @@ def cmd_diff(a):
         write_status(list(st.values()))
         print('updated %s' % os.path.relpath(STATUS, ROOT))
 
+def sync_relink(st, log):
+    """Set status from the integration relink (tools/check_state): every retail function that lies whole inside the text range of a
+    swapped-in file is `matching` (model `integration-relink`), but only when the relink was identical outside .reloc. Rows that an
+    earlier sync marked and that are no longer inside a swapped file go back to `unstarted`. This is the plan's rule that a match
+    counts only after integration; the per-function `diff --update` results are kept as they are."""
+    txt = open(log, errors='replace').read()
+    if ', 0 of them outside .reloc' not in txt:
+        print('status not synced: %s has no passing VERDICT (", 0 of them outside .reloc")' % os.path.relpath(log, ROOT)); return False
+    rng = sorted((int(m.group(2), 16), int(m.group(3), 16), m.group(1)) for m in re.finditer(r'SWAP (\S+): text \[0x([0-9a-f]+), 0x([0-9a-f]+)\)', txt))
+    starts = [r[0] for r in rng]; n = b = back = 0
+    for r in st.values():
+        if r['status'] == 'lib': continue
+        a = int(r['addr'], 16); k = bisect.bisect_right(starts, a) - 1
+        inside = k >= 0 and a + int(r['size']) <= rng[k][1]
+        if inside:
+            r.update(status='matching', byte_match='100.0', calls_only=0, last_fail_class='', model='integration-relink'); n += 1; b += int(r['size'])
+        elif r['model'] == 'integration-relink':
+            r.update(status='unstarted', byte_match='', model=''); back += 1
+    write_status(list(st.values()))
+    tb = sum(r[1] - r[0] for r in rng)
+    print('synced from %s: %d swapped files, %d functions (%d B) inside them; file ranges total %d B (padding, communals and merged short functions included)%s'
+          % (os.path.relpath(log, ROOT), len(rng), n, b, tb, '; %d rows reset' % back if back else ''))
+    return True
+
 def cmd_status(a):
     st = init_status() if (a.init or not os.path.exists(STATUS)) else load_status()
+    if a.from_relink: sync_relink(st, os.path.abspath(a.from_relink))
     if a.init: print('initialised %s (%d functions)' % (os.path.relpath(STATUS, ROOT), len(st)))
     headline(st)
 
@@ -192,6 +218,7 @@ def main():
     d.add_argument('--flags', default='base'); d.add_argument('-v', action='store_true'); d.add_argument('--update', action='store_true')
     d.add_argument('--model', default=''); d.add_argument('--match', default=''); d.add_argument('--min-conf', type=int, default=50)
     s = sp.add_parser('status'); s.add_argument('--init', action='store_true')
+    s.add_argument('--from-relink', nargs='?', const=ROOT + '/work/m4/all.log', default='', metavar='LOG')
     a = ap.parse_args()
     cmd_diff(a) if a.cmd == 'diff' else cmd_status(a)
 

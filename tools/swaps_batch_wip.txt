@@ -112,7 +112,7 @@ recon/gfx/code/gdevice.cpp 625bec
 recon/gfx/code/glLoader.cpp 633158 7026b4
 recon/terrain/code/grdEdgeTable.cpp 5df4b0 
 # parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
-recon/terrain/code/grdHeight.cpp 5e1e44 6fd965
+# parked (shared-string _DATA: its 8 B ".dtb" string has no copy of its own in retail; 6fd965 is inside another file's data, relink -8 B): recon/terrain/code/grdHeight.cpp 5e1e44 6fd965
 recon/window/code/gwEditBox.cpp 56a160 6ea76c
 recon/window/code/gwMain.cpp 56a2dc 6ea774
 recon/window/code/gwMenu.cpp 56a72c 
@@ -155,7 +155,7 @@ recon/simobjects/code/simExplosionCloud.cpp 683058 716108
 recon/simobjects/code/simExplosionTable.cpp 682988 71603c
 recon/simobjects/code/simFire.cpp 68d714 716b10
 # parked (delink_retail --prep-only fails placement): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
-recon/simgui/code/simGuiTestCtrl.cpp 5bdec4 6f6710
+# parked (shared-string _DATA: its 8 B ".sae" string has no copy of its own in retail (as simGuiArrayCtrl), relink -8 B): recon/simgui/code/simGuiTestCtrl.cpp 5bdec4 6f6710
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
 # parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
 recon/sim/code/simLightGrp.cpp 58405c 6ec834

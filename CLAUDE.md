@@ -7,8 +7,10 @@ source, to preserve the developers' work. Prefer work that recovers developer in
 
 Start a session by reading only `docs/STATUS.md` (short: current milestone, last result, next
 step). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the
-plan), `docs/HANDOFF.md` §3 (rebuild steps) and §5 (cheat sheet). `docs/README_Starsiege_Tribes_matching.md`
-(64 KB) is a reference: search it, don't read it whole.
+plan), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
+steps) and §5 (cheat sheet). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
+it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
+failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session).
 
 ## Keeping token use down
 - Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
@@ -28,7 +30,8 @@ plan), `docs/HANDOFF.md` §3 (rebuild steps) and §5 (cheat sheet). `docs/README
   remote.
 - **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game).
 - **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
-  that reads them with `python3 -I`, and pass paths as arguments.
+  that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
+  paths as arguments.
 - Durable findings go in `docs/` and `tables/`; keep `docs/HANDOFF.md` current (status, next steps).
 - Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
 
@@ -55,6 +58,9 @@ Scripts expect to run from `work/` with `bin/` and `out/` beside them (see `docs
 
 ## Working with agent teams
 Teammates each own a separate set of files (one TU, one tool, or one doc). Only the `headers`
-owner edits shared headers in `recon/include/`; others send it change requests. A task is done when
-`tools/ssdiff` reports the claimed match %, not when the code compiles. (`tools/ssdiff`, the
-per-function diff, exists as a first version: see `docs/HARNESS.md`.) Report figures exactly.
+owner edits shared headers in `recon/include/`; others send it change requests. A file is done when
+it is in `tools/swaps.txt` and `tools/check_state --full` prints `ALL CHECKS PASSED` (the relinked
+exe is identical outside `.reloc`), not when the code compiles or a per-function diff says EXACT.
+Per-function figures come from `scripts/port_file.py` / `scripts/tu_report.py`; the headline figure
+from `tools/ssdiff status` (synced from the relink, `docs/HARNESS.md`); after a failed relink run
+`python3 -I scripts/relink_triage.py`. Report figures exactly.

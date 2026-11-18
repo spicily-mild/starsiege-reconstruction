@@ -246,3 +246,143 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   `STARSIEGE2 - English.bin/.cue`: track 1 (MODE1/2352, 230 MB ISO via a 2352->2048 conversion) has 89 Smacker movies (`data/movies`:
   campaign briefings, unit clips, credits), 36 mission sound volumes (`data/sounds/*.vol`) and `autorun.exe` (Microsoft Visual C++, no
   engine code); tracks 2-13 are CD audio (music). Nothing in it bears on matching the exe. Disc 1 was already unpacked (`data/install1000`).
+- **Batch of unchanged Tribes files lands (2026-11-18, fifth session): 77 -> 169 files in one relink, identical outside `.reloc`.**
+  `tools/check_state --full`: ALL CHECKS PASSED, `PREP: 0 of 169 swaps fail`, 98,997 bytes differ (all in `.reloc`), same relocation
+  set (73,434). `swap_coverage.py`: 574,933 B = 20.72% of game code, 61,340 B = 14.65% of game data. `reloc_pages.py`: all 48 pages
+  fully inside recon files keep retail's order. Status table (now synced from the relink): 3,380 functions, 540,862 B = 19.496%.
+  What was wrong (found with the new `scripts/relink_triage.py`, which prints every STEP in the shift of the delinked anchors instead
+  of only the first): the "data-segment shift" was five separate steps with three causes.
+  1. -20 B after `terrainPlugin` (0x6f4bd4) and -20 B after `interiorPlugin` (0x7176b0): the delinker locates communals an object
+     keeps but never references by their bytes. A vtable is zero outside its fixups, so `@TS@RenderItem@3` (20 B) "matched" 20 zero
+     bytes after the file's data; retail's real copy is at 0x6b5524. The swap's data range was 20 B too long and the anchor after
+     it came out 20 B early. Fix: a data communal found by bytes must have retail relocations at exactly its fixup dwords.
+  2. -192 B before 0x7161cc: the same 20 B vtable matched the first 20 B of `SimCollideable`'s 192 B vtable (0x715de8, relocations
+     at the same offsets) right after `esfObjectPersTags`; the remaining 172 B became a delinked block nothing references, which
+     ILINK32 dropped (trap 17 for data). Fix: before any swap is prepared, the delinker collects what every swap's own fixups
+     establish (`KNOWN`), and a byte match must agree with it (the communal's own address and the targets of its fixups).
+  3. -8 B each at 0x6f6718 (`simGuiTestCtrl`, ".sae") and 0x6fd970 (`grdHeight`, ".dtb", placed at the odd address 0x6fd965): the
+     known shared-string `_DATA` case; both parked with that reason. The BSS shift (-376 B) followed from the data shifts.
+  Both fixes are in `scripts/delink_retail.py` (`reloc_ok`, `consistent`); the committed 77 files still pass with them.
+- **Tools added (2026-11-18):** `scripts/relink_triage.py` (one report after a failed relink), `scripts/pe_triage.py` (one line per
+  exe/dll: toolchain, relocations, debug info, source-path and assert strings, RTTI classes shared with retail),
+  `scripts/status_figures.py` (headline figures for STATUS), `tools/ssdiff status --from-relink` (called by `check_state --full`:
+  functions inside swapped files become `matching`), skills `evidence-intake` and `handoff`, the backport skill's `traps.md`,
+  `docs/BORLAND_QUIRKS.md`.
+- **Runtime banner differs between builds (2026-11-18, `pe_triage.py data/builds`):** retail, the demo, Aug 3 1998 and Oct 26 1998
+  carry `Borland C++ - Copyright 1996 Borland Intl.`; Sep 18, Oct 7, Nov 12, Dec 10 1998 and Jan 8 1999 carry `Copyright 1998`.
+  All nine have linker version 2.25 and relocations, none has debug information. Not investigated further (BORLAND_QUIRKS T1).
+- **Old machines checked (2026-11-18):** the old Linux PC has nothing in docs/scripts/tools/tables that this machine lacks. From it:
+  `data/ida/Starsiege_sourceAddresses.html` and `Starsiege_1004.exe.i64`. From the old Windows PC's share: `ghidra/proj/` (Ghidra
+  project), `ghidra/ss_names.tsv`, `ghidra/ss_focus.txt`, `data/ida/apply_starsiege_names_v3.idc`, `Starsiege_1004_before_v2.i64`,
+  and the archives (`data/archive`, `data/pick`, `data/iso`). Listings: `data/archive_lists/`. Neither machine has source, map files,
+  objects or debug-information files, nor `Starsiege_sourceAddresses.i64`.
+- **Evidence triage, first pass (2026-11-18, `scripts/pe_triage.py`).** `data/archive/DynamixStarsiege/TexTable.exe` (125,952 B, sha256
+  `daf7fa9781390992…`, PE date 1999-05-06, linker 2.25, runtime banner `Copyright 1998`, relocations present) is a Dynamix tool built
+  **with assertions enabled**: it holds `__FILE__` strings for `code\TexTable.cpp`, `code\PERSIST.CPP`, `code\blkstrm.cpp`,
+  `code\filrstrm.cpp`, `code\filwstrm.cpp`, `code\g_barray.cpp`, `code\g_bitmap.cpp`, `code\g_font.cpp`, `code\g_pal.cpp`,
+  `code\resManager.cpp`, `code\streamio.cpp`, `code\stringTable.cpp`, `code\ts_material.cpp`, header paths `D:\Phoenix\Inc\persist.h`,
+  `D:\Phoenix\Inc\ts_Material.h`, `D:\Phoenix\Inc\tvector.h` (the developers' tree was `D:\Phoenix`), and the assert texts
+  (e.g. `String too long in StreamIO::writeString`, `ResourceManager::purge: handle lock count is not ZERO.`). RTTI: 78 classes, 33 also
+  in retail, **all 33 with the same size as retail** (among them `TS::Material`, `TS::MaterialList`, `StreamIO`, `DataChunker`,
+  `GFXFont`). So it is a second 1999 build (2.5 months after retail) of shared engine files, including the parked `streamio` and
+  `stringTable`. Caveats: assertions change the code, and the 1998 runtime may mean another compiler release. Not yet done: compare
+  its functions with retail and Tribes. For comparison `RemapArt.exe` (retail disc 1, banner 1996): 53 classes, 42 shared, no assert
+  texts. The ATR installers and patch programs are containers (unpack with 7z; the patches need the owner's go-ahead to run).
+  `Starsiege_1004.exe` and `DynamixStarsiege/Starsiege.exe` are the community-patched builds (classes 1322 and 1313 against retail's 1271).
+- **Evidence triage, vault tools (2026-11-18).** `data/archive/STARSIEGE VAULT -2015 Sirus/Starsiege/Starsiege Tools` holds Dynamix tool
+  binaries built with Borland (linker 2.25, runtime banner 1998, relocations) **with assertions on**: `VMerge.exe` (1998-05-22),
+  `dBdgfx.dll` (1998-08-24), `picaNew.exe` (1998-11-04), `VT.EXE` (1998-11-06), `mpMerger.exe` (1999-02-17, three days before retail),
+  `zedShape.exe`, `zedLight.exe` (1999-06-03), `zedBuild.exe` (1999-06-07), `Map2Zvl.exe` (2000-01-19); `VX Tool/` adds `extract.exe`,
+  `vt.exe` (1999-01-27), `VTLIST.EXE` (1999-06-11). Together with `TexTable.exe` they name **73 distinct `code\*.cpp` files** in
+  `__FILE__` strings, each with its assert texts. Engine files named (and the tools that contain a build of them): filrstrm, filwstrm,
+  g_bitmap, g_pal, persist (9 tools each); blkstrm, g_barray, g_font, resManager (8); stringTable (7); lzhrstrm, lzhuff, m_qsort,
+  memstrm, rlerstrm, streamio, volstrm (6); lzhwstrm, svector (5); filstrm, rlewstrm, ts_material, itrShapeEdit (4); gfxres,
+  itrShape, bmpPopTable (3); itrGeometry, itrBasicLighting (2); bitstream, itrCollision, itrLight, itrLighting, tagDictionary, itrBit,
+  itrBSP, itrBuild, itrPortal, and in `dBdgfx.dll`: b_draw, g_cds, g_ddraw, g_mem, g_surfac, gdmanag, glidesfc, glidetx, p_funcs,
+  p_txcach. Classes shared with retail: zedLight 91 of 269, zedBuild 59, Map2Zvl 50, zedShape 49, VT 48, VMerge 41.
+  **Use:** a second, independent 1999 target for back-ported files. Compile the `recon/` copy with assertions enabled and compare it
+  with the tool's build of the same file: the assert texts and conditions check the 1999 source text itself, and a file that is
+  parked in the game relink (streamio, stringTable, tagDictionary) can still be verified there. No such comparison tool exists yet
+  (`find_whole.py`/`tu_report.py` take retail only). Caveat: the 1998 runtime banner; code generation must first be shown to agree
+  on a file that already matches retail (e.g. filrstrm).
+  Also there: `DTSs/Plugins/ViconCombiningExporter.DLO` (MSVC 5 debug build, 1998-08-19, CodeView record naming
+  `C:\work\ds\3DMax\DTSExporter\DTSExpo0\ViconCombiningExporter.pdb`; the `.pdb` itself is not in the archive) with `__FILE__`
+  strings for the engine stream/gfx/maths files it links, and `bmpconv.exe` (MSVC debug build, 1999-04-22). MSVC code cannot be
+  compared with retail's, but the strings and the `C:\work\ds` tree name are developer history. The vault's large installers and
+  the 2000s community tools carry nothing for matching. Three IDA working files (`Starsiege_1004.exe.id0/.id1/.nam`) were not copied:
+  IDA has that database open on the old PC (the saved `.i64` is here).
+
+## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
+# Status (keep this short; update at the end of every task)
+
+**Handoff (2026-11-18, end of the fourth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (moved from the old Linux PC; setup in
+`docs/WSL2_SETUP.md`). `tools/check_state --full` passes here exactly as on the old machine: ALL CHECKS PASSED, **77 files** in
+`tools/swaps.txt`, 107,231 bytes differ, 0 outside .reloc (2 min 20 s). `.venv/` is no longer tracked (`.gitignore`).
+Committed and verified = the 77-file state. Work in progress = the batch below.
+
+**Batch in progress: ~94 Tribes files that compile byte-identical to 1999** (`tools/swaps_batch_wip.txt`, 170 active lines, parked ones
+commented with reasons; recon copies committed). Found by `compile_coverage.py --all` (307 of 372 Tribes .cpp compile, 4,260 of 5,298
+functions exact; `work/tuall.log`) + `scripts/find_ready.py`. State: all 171 swaps link, every swapped file lands at its retail address
+(`scripts/swap_shift.py`), bytes off outside .reloc 125,907 (was 1,314,206). **Open: data-segment shifts**, first -20 B at 0x6f4bd4
+(`TS::RenderItem` vtable at the end of terrainPlugin's data is not laid out there; two attempted fixes had no effect, both reverted).
+To resume: `cp tools/swaps_batch_wip.txt tools/swaps.txt && tools/check_state --m4`, then `python3 -I scripts/anchor_shift.py` and
+`swap_shift.py`; `scripts/find_pins.py OBJ` for a file that grew. Never commit `tools/swaps.txt` unless `--full` passes; otherwise
+`git checkout tools/swaps.txt` before committing. `scripts/batch_swap.py` automates parking but stops when a committed file grows.
+Delinker fixes this session (HANDOFF_MATCHING §8 traps 17-18): dropped-object check, `--prep-only` placement check (run by check_state),
+communals a later swap keeps are dropped from earlier objects (`scripts/omf_communal.py`), communal pins (`tools/communal_pins.txt`).
+
+**Old Windows PC** (archives HANDOFF.md item 11 lists as unexamined: beta discs, ATR pre-release builds, Action Pack CD, Ghidra project):
+now `DESKTOP-43J488R` at 192.168.1.107 (DHCP; was .121), share `\\192.168.1.107\claude`. Guest access is refused; connect with the
+owner's account (`net use Z: \\192.168.1.107\claude /user:"DESKTOP-43J488R\NO ONE" * /persistent:yes`; ask the owner, never store
+the password in the repo). Copy read-only into `data/` (untrusted data rules). Retail disc 2 is examined (media only, PROGRESS_LOG).
+
+**Old Linux PC** (192.168.1.127, `python3 -m http.server 8000` in its home dir when the owner starts it): checked 2026-11-18. Every file of its
+`docs/ scripts/ tools/ tables/ .claude/` is here too (only regenerated `work/` files differ). Copied from it into `data/ida/` (read-only):
+`Starsiege_sourceAddresses.html` (the IDA function list HANDOFF.md §2 asked for) and `Starsiege_1004.exe.i64`. Not on it and never in git:
+`docs/BORLAND_QUIRKS.md`, `docs/LARGE_FUNCTIONS.md`, `scripts/make_brief.py` (planned in MATCHING_BUILD_PLAN §6a/§6b, not written yet);
+`Starsiege_sourceAddresses.i64` (look on the Windows share). It also holds a separate project, `starsiege-preservation/` (site mirrors).
+
+**Old Windows share** (checked 2026-11-18; listing in `data/archive_lists/old_windows_share_2026-11-18.tsv`): connected from WSL through Windows
+(`net use \\192.168.1.107\claude` without a drive letter, not persistent; the owner types the password in the window; copy with `robocopy.exe`
+to `\\wsl.localhost\Ubuntu-24.04\...`). Copied: `ghidra_proj` -> `ghidra/proj/`, `ss_names.tsv` + `ss_focus.txt` -> `ghidra/`,
+`apply_starsiege_names_v3.idc` + `Starsiege_1004_before_v2.i64` -> `data/ida/`. No source, maps, objects or debug info on it, and no
+`Starsiege_sourceAddresses.i64`. **Not copied yet (owner to confirm, ~3.6 GB):** vault `Starsiege Tools\` + `VX Tool\` (Dynamix tool binaries
+1998-2000, incl. `dBdgfx.dll`; unexamined, possible further builds of shared engine files), official patches (`s1000to1004_usa.exe` ...),
+ATR 1/2 installers, Players Council Aug 26 1998, `pick\`, `iso\` (pre-release discs, Action Pack).
+
+**State (2026-11-17, fourth session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
+Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and every 1999 difference with its evidence: `PROGRESS_LOG.md`.
+- **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte
+  uninitialised-byte mask and the order of `.reloc` entries; the relinked exe runs to the main menu under Wine (like retail).
+- **Fourth session:** the 1999 `TS::Camera` layout is in `recon/include/ts_camera.h` (one TOC stack, lazy TOW/TOS, no fCC; evidence in
+  PROGRESS_LOG); Camera users, 18 unchanged Tribes files found by widening coverage to 150 TUs, and simGuiActiveCtrl, g_ddraw,
+  netPlugin (+1999 `netCSDelegate.h`) swap in: **77 files, 367,879 B = 13.26% of game code, 35,584 B = 8.50% of data**; all 35
+  `.reloc` pages fully inside recon files in retail order. Parked: simGuiArrayCtrl (".sae" data), shellOpenPlugin (trap 17). New tools: `scripts/try_variants.py`,
+  `tu_report --file` `hint:` lines (UNPLACED functions inside a longer neighbour), `port_file` places an ambiguous `_DATA`;
+  skill and HANDOFF §8 traps 15-16.
+- **M4** met, **M5 in progress: 77 files of `recon/` swap in, all in ONE relink, identical** (`tools/swaps.txt` + `m_matf.asm`;
+  `tools/check_state --full`, ~4 min, must print `ALL CHECKS PASSED`). Third session added ts_material, simTreeView, gwCanvas, ircClient,
+  simBase, gOGLDev (46 -> 52 files; `swap_coverage.py`: 269,188 B = **9.70% of game code**, 22,684 B = 5.42% of game data). `.reloc` order: solved in
+  practice (pages fully inside recon files keep retail's order, `scripts/reloc_pages.py`).
+- **1999 headers** (private `recon/include/`, searched first): `m_qsort.h`, `persist.h`, `streamio.h`, `bitstream.h`, `fxRenderImage.h`,
+  `ts_material.h` (+ haze statics, finishRender), `simGuiCanvas.h`, `simGuiCtrl.h`, `gwCanvas.h` (no onWindowPosChanged), `grdBlock.h`. Sizes now equal retail RTTI for the classes they define.
+- **Compile coverage:** 63 of the 72 most-populated Tribes TUs compile against the 1999 headers (Tribes `streamio` and `simGuiCtrl`
+  originals no longer do; their `recon/` copies are what build). `tu_report.py`: 1,694 of 1,895 functions exact over those 63 files.
+
+- **Back-port tooling (new):** `scripts/port_file.py NAME [--init]` (build + report + find_whole + swaps line), `scripts/funcdiff.py OBJ SYM`
+  (aligned diff vs retail), `tools/check_state --m4` (recon-only relink, ~70 s; `--full` stays the gate), skill `.claude/skills/backport`, and a
+  PreToolUse hook blocking `recon/include` / `delink_retail.py` edits while check_state runs. See `HANDOFF_MATCHING.md` §6/§7.
+
+**Next (in order):**
+1. Finish the batch (above). Then `--full`, `swap_coverage.py`, a PROGRESS_LOG entry, commit both repos.
+2. Queue (`work/tuall.log`, all Tribes TUs): gsdevice, simGuiTextEdit, esfTrail, gOGLSfc, gfxPlugin, simGuiPlugin, netCSDelegate (needs no
+   timeDemo now), simVolumetric, simWorld (ctor at 0x58bf50); 65 Tribes .cpp do not compile yet. `getCC()`: retail computes it inline from
+   fTOC (PROGRESS_LOG); add to ts_camera.h when porting simInteriorShape/simInterior.
+3. Parked: shared-string `_DATA` (simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, redbook, grdHRLM, simInteriorGrouping; precompiled
+   header theory untested), trap 17 dead code (shellOpenPlugin, simCollideable), `streamio`.
+4. Evidence: `RemapArt.exe` (disc 1, Borland, links Darkstar GFXBitmap/Persistent/StreamIO) as a second 1999 build of shared files;
+   the old Windows PC's archives.
+5. Later: M3 tooling, Starsiege-only code (~43% of `.text`, no source).
+
+**Pending owner questions:** commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private).
+**Disk:** plenty (WSL2, ~950 GB free). CD images in `data/cd_images/`, disc 1 unpacked in `data/install1000/`.

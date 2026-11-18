@@ -4,6 +4,38 @@ Written 2026-11-16; updated the same evening with methods adopted from f3decomp 
 
 Everything produced under this plan is a **reconstruction**: newly written C++ that compiles to the same machine code. It is not recovered source, and the project docs should keep saying so.
 
+## 0a. Current state and order of work (revised 2026-11-18; read this first, the rest is reference)
+
+**Where we are.** M0 (toolchain), M2 (the retail exe relinks from delinked objects and runs) and M4 (first swaps) are met. M5 is in
+progress: 169 source files replace their bytes in one relink that is identical outside `.reloc` (20.72% of game code; figures in
+`STATUS.md`). §1-§3 below are done and kept as the record of how; §4 and §6a/§6b describe machinery that is only partly built.
+
+**What changed in the plan, and why.**
+1. **The unit of work for Tribes-derived code is the whole file**, not the function: copy the Tribes file, back-port it to the 1999
+   version, swap it into the relink (`.claude/skills/backport`). That loop produced every match so far. The per-function queue,
+   briefs, claims and leases of §6a/§6b are kept **only for code with no Tribes source**, and are not built until the pilot (3) says
+   they pay off. Claims and leases wait until several agents really work at once.
+2. **Data and linker layout is its own track (milestone M5a).** Every blocker since M4 was about data or the linker, not code
+   generation: communal ownership, objects the linker drops, vtables matched by bytes, shared-string `_DATA`. The rules are collected
+   in `docs/BORLAND_QUIRKS.md` §2-§3; each new one gets a check in the delinker's placement pass (`--prep-only`) so it fails in
+   seconds instead of as a shift after a relink. Open: quirks L3 and O3.
+3. **De-risk the half without source early (milestone M5b, a pilot).** The split map has 1,295,764 B of engine code against
+   1,212,544 B of game code plus 266,244 B unassigned: about 53% of the code has no Tribes file to start from, and nothing of it
+   has been tried. Pilot: pick ONE small, understood Starsiege-only file (a class with a handful of functions), rebuild it whole
+   from the retail-address Ghidra export and the class layout, and swap it in. Timebox it. It answers: attempts per matched function
+   with this compiler, whether a half-rebuilt file can be integrated (a file swaps only when ALL its functions and data match, so
+   partial work needs function-granular cuts in the delinker), and which of the §6a tools are worth building.
+4. **Evidence before guesswork.** Other Dynamix builds are now on this machine (`data/archive`, `data/pick`, `data/iso`): tool
+   binaries that may link the same engine libraries, earlier pre-release builds, the official patches. Triage them
+   (`scripts/pe_triage.py`, skill `evidence-intake`) before more back-porting: debug information, source paths or a second build of
+   a shared file settle questions that otherwise cost many compile attempts.
+5. **One progress figure.** `tables/match_status.csv` is set from the integration relink (`check_state --full`), so the headline is
+   integration-verified by construction; `scripts/status_figures.py` prints it. Record it in `PROGRESS_LOG.md` at each handoff
+   (the throughput measure of §9.6).
+
+**Order from here:** evidence triage -> Ghidra and a retail-address export -> the pilot -> keep back-porting (closest first) while the
+parked causes (L3, O3) are worked -> then decide on §6a tooling from the pilot's numbers.
+
 ## 0. Decisions to make first
 
 ### 0.1 Target exe: retail 1.000, not the project's 1.004
@@ -22,7 +54,7 @@ The matching source will contain large amounts of Tribes/Darkstar code. That cod
 - the C++ tree lives in a **private git repo** (`recon/` on the owner's Linux PC, see `LINUX_SETUP.md`), never in this project and never published. If others ever contribute, follow f3decomp's model: give contributors only the file under work with bodies removed plus headers, and publish progress figures only;
 - this project holds only the tools, docs, the split map, progress figures and the per-function status table, as it does now. That keeps the existing rule: no large chunks of Tribes source in the project.
 
-## 1. Identify the exact toolchain (blocking everything else)
+## 1. Identify the exact toolchain (DONE: BC++ 5.02, TASM32 5.2, ILINK32; `TOOLCHAIN.md`. Kept as history)
 
 Evidence from the retail exe (checked 2026-11-16):
 - PE linker version **2.25**: Borland's linker of the BC++ 4.x/5.x era. **Correction (2026-11-16): it is ILINK32, not TLINK32** (see `TOOLCHAIN.md`: only ILINK32 reproduces the retail section names and directories);
@@ -40,7 +72,7 @@ Steps:
 
 Exit test: at least 10 Tribes-identical functions match byte-for-byte, with relocations masked.
 
-## 2. Split the exe into translation units (the "split map")
+## 2. Split the exe into translation units (the "split map") (DONE as far as needed: boundaries are now verified by the files that swap in)
 
 A matching build needs to know which `.obj` each byte range came from, and the link order.
 1. Rerun the naming pipeline on **retail 1.000**. Carry the 1.004 names over through `crossbuild_1004_1000.csv`, then run `extract_rtti.py`, `analyze_binary.py` and the vtable passes directly on the retail exe.
@@ -52,7 +84,7 @@ A matching build needs to know which `.obj` each byte range came from, and the l
 
 Exit test: the split map covers 100% of `.text` with no overlaps, and every range is labelled with a TU or a library.
 
-## 3. Delink and do a "shim" rebuild (a working exe from day one)
+## 3. Delink and do a "shim" rebuild (DONE: M2; `DELINK.md`)
 
 Because the exe has full relocations, every byte range can be turned back into a relocatable object:
 1. Write `delink.py`: for each split-map TU, emit an object file (COFF; or OMF if TLINK32 needs it) holding the original bytes, with each relocation turned into a symbol reference (named from the master table, or `sub_ADDR` / `data_ADDR`).
@@ -159,6 +191,8 @@ Borland quirks to expect and document as they're found: template and inline-func
 | M3 | harness | target check, `ssdiff` (verdicts, distance, slots, per-TU flags, stamps), brief generator, auto-fixer and size-sorted queue working; `match_status.csv` generated by the Linux build |
 | M4 | first swap | `m_matf.obj` (TASM), then one all-exact C++ TU swapped in; exe still identical. Start the weekly matched-bytes measure here |
 | M5 | all Tribes-derived TUs attempted | % matching reported per directory |
+| M5a | data and linker layout rules written down and checked | every rule of `BORLAND_QUIRKS.md` §2-§3 has a placement-pass check; no parked file with an unexplained cause |
+| M5b | pilot: one Starsiege-only file rebuilt whole and swapped in | `check_state --full` passes with it; attempts and time recorded |
 | M6 | understood Starsiege systems matching | reactor, shields, weapons, AI nets, orders, saves |
 | M7 | 100% `.text` matching, then data/resources | identical to `42569d34…` outside the documented uninitialised-byte mask (ILINK32 leaks memory into 540 bytes, so the raw sha256 needs a documented post-link patch of those bytes; `.reloc` order likewise unless its rule is found) |
 | M8 | carry forward to official 1.004 | needs open problem 4 done first |
@@ -170,7 +204,7 @@ There are about 13–15k functions. Comparable full byte-match projects took sma
 M0 is met and the M2 relink is proven; the steps written here in Nov 2026 (get BC5, read the makefiles, start M1) are done. The order now:
 1. **M4: met 2026-11-17** with `m_matf`; next the C++ file. Original text: a three-object cut around `m_matf.asm`, swap in the TASM object, exe still identical (`HANDOFF_MATCHING.md` §6). Then one small all-`EXACT` C++ file. This proves the swap loop end to end.
 2. **Run the relinked exe**: done 2026-11-17, reaches the main menu like retail. A deeper check (play a recording or a training mission) is still worth doing once input automation exists.
-3. **Then move effort to the real bottleneck: compile coverage and headers.** Only 12 of the 72 most-populated Tribes files compile with BC5.02; until more do, a better split map or harness adds little.
+3. **Then move effort to the real bottleneck: compile coverage and headers.** (2026-11-17: only 12 of the 72 most-populated Tribes files compiled; 2026-11-18: 307 of 372 Tribes files compile, so this is largely done and §0a gives the current order.)
    Fix include paths, generated `*.strings.h`, DirectX headers and Win32 shims; start `recon/include` from RTTI sizes (§5).
 4. **Build the scaling tools before large-scale reconstruction:** size-sorted work queue, brief generator, auto-fixer, integration build (§4, §6a/§6b). At 13-15k functions these decide throughput more than the delink work does.
 5. **The per-file split follows the matches** (a boundary is verified when a compiled object fits it); the `.reloc` rule gets one bounded experiment, otherwise a post-link step.

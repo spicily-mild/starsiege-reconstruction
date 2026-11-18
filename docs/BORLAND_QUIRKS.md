@@ -1,0 +1,46 @@
+# Borland C++ 5.02 / ILINK32: behaviour observed in this project
+
+The project's own reference for how the 1999 toolchain turns source into bytes. There is little public documentation of BC++ 5.0x
+code generation, so every entry here was observed on the retail 1.000 exe or on objects built with `tools/bcc32`. Add an entry when
+a construct is solved (plan §6a.8); give the evidence (file or address) so it can be re-checked. Started 2026-11-18 from
+`HANDOFF_MATCHING.md` §8, the backport skill and `PROGRESS_LOG.md`; the log keeps the dated history.
+
+## 1. Code generation (bcc32)
+| # | Behaviour | Evidence |
+|---|---|---|
+| C1 | Functions are laid out in source order inside an object. | every swapped file; `tu_report.py` places by contiguity |
+| C2 | A reference or pointer local is reloaded before every use. A temporary that is stored, while its target is then written through `this`, appears only for the spelling `T &r = (T &)member; (T &)member = v;`. | `ts_camera` getTOS (PROGRESS_LOG) |
+| C3 | No dead-code removal: statements after a `return` are compiled. Code that Tribes later made unreachable shows up as extra bytes. | PROGRESS_LOG |
+| C4 | `__FILE__` strings are part of `_DATA`, with the path as given on the command line: compile from the library folder as `code\<file>.cpp`. | trap 10; `calibrate.compile_at` |
+| C5 | An empty function is 1 byte (`ret`); a short function can sit directly after another function's float constants. Function tables that merge these make them look absent. | trap 15; `ts_camera` (6 functions), `ts_CelAnimMesh::validateFace` |
+| C6 | Equivalent C++ compiles differently (cast, temporary, statement order). Try spellings mechanically with `scripts/try_variants.py` instead of by hand. | `ts_camera`, `itrinstance` (getTOW spelling) |
+| C7 | Calling convention is part of the 1999 source: `m_qsort` and `convertClassName` are not `__cdecl` in retail. | PROGRESS_LOG "1999 differences" |
+
+## 2. What an object contains
+| # | Behaviour | Evidence |
+|---|---|---|
+| O1 | Inline functions, template members, vtables and type descriptors are **communals** (Borland virtual segments, `COMDEF 0xB0`), one per name, in the object's own order. | `scripts/obj_externs.py`, `scripts/omf_communal.py` |
+| O2 | A vtable communal is `[type descriptor][0][0][slot...]`: outside its fixups it is all zero. It cannot be located in retail by its bytes alone. | 2026-11-18: `@TS@RenderItem@3` (20 B) matched zero bytes after `terrainPlugin`'s data and the start of `SimCollideable`'s 192 B vtable |
+| O3 | A short string defined in a shared header gives every including object its own `_DATA` copy when compiled now, but retail has no such copy for some files (`.sae`, `.dtb`). Cause open (1999 header difference or precompiled headers). | parked files in `tools/swaps.txt` |
+
+## 3. Linking (ILINK32, linker version 2.25 in the PE header)
+| # | Behaviour | Evidence |
+|---|---|---|
+| L1 | Objects are laid out in link order in every segment class; a file's code position fixes its data and BSS position. | the relink; `tools/swaps.txt` |
+| L2 | A communal is laid out with the **first** object in link order that defines it, right after that object's code (functions) or data (vtables), dword-aligned. | trap 18; `simGuiConsolePlugin` +52 B |
+| L3 | An object that nothing references is **left out silently** (no message), and everything after it moves. How the 1999 link kept such code is open. | trap 17; `shellOpenPlugin`, -1,884 B |
+| L4 | Fixups are processed in object order, which sets the order of `.reloc` entries: real objects reproduce retail's order, delinked blocks do not. | `scripts/reloc_pages.py`, `DELINK.md` |
+| L5 | The output has uninitialised bytes (541-byte mask): compare with the mask, never by raw hash. | `TOOLCHAIN.md` |
+| L6 | Objects after `c0w32.obj+` on the command line are dropped: always use a response file. Long object names past a total limit misorder objects: keep names short. The export name must equal the output file name. | traps 1, 9 |
+| L7 | An `EXTDEF` between `COMDEF` records crashes ILINK32: a dropped communal stays as a zero-length placeholder. | `scripts/omf_communal.py` |
+
+## 4. Toolchain history seen in the builds
+| # | Observation | Evidence |
+|---|---|---|
+| T1 | Retail 1.000, the demo, the Aug 1998 and Oct 26 1998 builds carry the runtime banner `Borland C++ - Copyright 1996 Borland Intl.`; the Sep 18, Oct 7, Nov 12, Dec 10 1998 and Jan 8 1999 builds carry `Copyright 1998`. Code in the 1998-runtime builds may come from a different compiler release, so byte comparisons with them are weaker evidence than with retail. Not yet investigated further. | `python3 -I scripts/pe_triage.py data/builds` (2026-11-18) |
+
+## 5. Open questions
+- L3: what kept unreferenced code in the 1999 link (library extraction order, a different linker option, or references we do not model).
+- O3: why some files have no copy of a shared-header string.
+- The `.reloc` order rule for the delinked remainder (L4): solved in practice for pages fully inside recon files.
+- x87 stack order, register choice and `switch` jump-table layout for code with no Tribes source: no cases solved yet (plan §6).

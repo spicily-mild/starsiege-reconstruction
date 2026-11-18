@@ -23,6 +23,14 @@ sets `matching` only for `EXACT`. `EXACT+calls` stays `wip` with `calls_only=1`,
 `no-symbol`, `length`, `codegen` or `calls-only`. `ssdiff status` prints the headline the plan asks for: **bytes matching /
 reconstructable bytes**, the function count second, and the call-target-only bytes separately.
 
+**Sync from the relink (2026-11-18).** `tools/ssdiff status --from-relink [work/m4/all.log]` marks every function that lies whole inside the
+text range of a swapped-in file as `matching` (model `integration-relink`), but only when the log has a passing VERDICT; rows it marked
+earlier that are no longer inside a swapped file go back to `unstarted`. `tools/check_state --full` calls it after a passing integration
+relink, so the table is the integration-verified figure the plan asks for (before this it showed 0.504% while the relink had 13.26% of
+game code from source). The function total is a little below `swap_coverage.py`'s byte figure, which also counts padding, communals
+and short functions merged into a neighbour. After a failed relink: `python3 -I scripts/relink_triage.py`. Headline figures for docs:
+`python3 -I scripts/status_figures.py`.
+
 **State (2026-11-16):** no reconstruction exists yet (`recon/` is empty). As a harness test the unmodified Tribes
 `stringTable.cpp` is recorded (model `baseline-tribes`): 4 functions exact (188 B, 0.007%), 3 more call-target-only, 2 real
 differences (`StringTable::resize` has another length: 180 B compiled vs 149 B retail; `~DataChunker` differs in its body).

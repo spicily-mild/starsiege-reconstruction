@@ -5,6 +5,7 @@
   "permissions": {
     "allow": [
       "Bash(python3 -I *)",
+      "Bash(.venv/bin/python -I scripts/*)",
       "Bash(objdump *)",
       "Bash(strings *)",
       "Bash(./tools/*)",

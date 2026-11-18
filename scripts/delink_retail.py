@@ -173,11 +173,24 @@ def prep_swap(sobj, pl):
                 lo_ = pl[sg] + lens[sg]; occ = sorted((pl[n], pl[n] + comm[n]) for n in kept if lo_ <= pl[n] < ends[sg] + 1)
                 spots = [(lo_ + 3) & ~3] + [(e + 3) & ~3 for _, e in occ]
                 free = lambda a, L: all(not (x < a + L and a < y) for x, y in occ)
+                def reloc_ok(a, bb, mm):                                 # a data communal (vtable, descriptor table) has absolute fixups only, so retail
+                    st = set(); run = 0                                  # must relocate exactly those dwords. Without this a vtable, which is zero
+                    for i in sorted(mm):                                 # outside its fixups, "matches" any zero bytes after the file's data
+                        run = run + 1 if (i - 1) in mm else 0            # (2026-11-18: @TS@RenderItem@3 on 20 zero bytes after terrainPlugin's data,
+                        if run % 4 == 0: st.add(i)                       # while retail's copy is at 0x6b5524; the file then came out 20 B short)
+                    return {r - a for r in pe.relocs_in(a, a + len(bb))} == st
+                def consistent(n, a):                                    # a byte match must agree with what fixups establish: the communal's own
+                    if KNOWN.get(n, a) != a: return False                # address (some swap references it), and the targets of ITS fixups read at
+                    f2, _ = obj_externs.resolve(sobj, dict(pl, **{n: a}), pe)   # the candidate place (2026-11-18: @TS@RenderItem@3, zero outside its
+                    for m_, v_ in f2.items():                            # fixups, "matched" the first 20 B of SimCollideable's 192 B vtable after
+                        if len(v_) > 1 or (m_ in KNOWN and KNOWN[m_] not in v_) or (len(found.get(m_, ())) == 1 and v_ != found[m_]): return False
+                    return True                                          # esfObjectPersTags; the tail became an unreferenced block the linker dropped)
                 hits = []
                 for n, (bb, mm) in cb_.items():
                     if n in pl or n in found or not bb: continue                # referenced ones are located by their fixups
                     for a in spots:
-                        if free(a, len(bb)) and all(i in mm or pe.read(a + i, 1)[0] == bb[i] for i in range(len(bb))) and a <= ends[sg] + 3:
+                        if free(a, len(bb)) and all(i in mm or pe.read(a + i, 1)[0] == bb[i] for i in range(len(bb))) and a <= ends[sg] + 3 \
+                           and (sg != '_DATA' or reloc_ok(a, bb, mm)) and consistent(n, a):
                             hits.append((a, n)); break
                 if hits:
                     # several communals can have identical bytes (e.g. Vector<T>::~Vector for different T). The linker keeps the first
@@ -241,6 +254,17 @@ for k, x in enumerate(sys.argv):
         for l in open(sys.argv[k + 1]):
             f = l.split('#')[0].split()
             if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
+# What the swaps' own fixups say about where symbols are in retail (authoritative: a fixup site was read), collected over ALL swaps
+# before any is prepared. prep_swap uses it to refuse a communal located only by its bytes (the weak method) at another address.
+KNOWN = {}
+if len(swap_args) > 1:
+    import obj_externs as _oe
+    _all = collections.defaultdict(set)
+    for o, pl in swap_args:
+        try:
+            for n, v in _oe.resolve(o, {k_: a_ for k_, a_ in pl.items() if a_}, pe)[0].items(): _all[n] |= v
+        except Exception: pass
+    KNOWN = {n: min(v) for n, v in _all.items() if len(v) == 1}
 if '--prep-only' in sys.argv:                                        # check every swap's placement, report all failures, do not link
     bad_ = 0
     ok_ = []

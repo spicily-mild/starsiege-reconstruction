@@ -78,3 +78,107 @@ recon/simgui/code/simGuiActiveCtrl.cpp 5bcb58 6f65a8
 recon/gfx/code/g_ddraw.cpp       637418 704128
 # parked (trap 17: swapping it cuts off simWinConsolePlugin 0x598e64-0x5995c0, which nothing references, and ILINK32 drops it): recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
 recon/simobjects/code/netPlugin.cpp 59afe0 6f078c
+recon/common/code/BWEditNode.cpp 6a44b4 71a854
+recon/common/code/BWNEdit.cpp 6a577c 71a8a8
+# parked (no _DATA and no later startup record to place the data/BSS cut): recon/common/code/BayesChance.cpp 6a2728 
+recon/common/code/BayesNet.cpp 6a1c28 719ecc
+recon/landscape/code/LS_Cmplx.cpp 5ea858 6fe0e8
+recon/landscape/code/LS_Exec.cpp 5ead54 
+recon/landscape/code/LS_Fill.cpp 5eb68c 6fe180
+recon/landscape/code/LS_Fltr.cpp 5eba60 6fe1e8
+recon/landscape/code/LS_Stack.cpp 5ef3c8 6ff1d0
+recon/landscape/code/LS_terrain.cpp 5ea0bc 
+# parked (delink_retail --prep-only fails placement): recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
+recon/simgui/code/SimGuiAnimateBMA.cpp 5b26e4 6f5a0c
+recon/simobjects/code/SimPathManager.cpp 5a6750 6f4d9c
+recon/gfx/code/b_draw.cpp 63b214 
+recon/core/code/bitset.cpp 55b5b4 
+recon/core/code/blkstrm.cpp 55ddfc 
+recon/simobjects/code/boxRender.cpp 5a6074 
+recon/common/code/commonPersTags.cpp 668430 71352c
+recon/core/code/crc16.cpp 55c710 6e968c
+recon/common/code/esfObjectPersTags.cpp 6800e4 715704
+recon/core/code/fileName.cpp 55c744 6e988c
+recon/core/code/filrstrm.cpp 55e5cc 
+recon/core/code/filstrm.cpp 55ea08 6e9a4c
+recon/gfx/code/g_barray.cpp 648104 
+recon/gfx/code/g_clear.cpp 63a420 
+recon/gfx/code/g_clip.cpp 639b60 
+recon/gfx/code/g_font.cpp 64882c 70e5fc
+recon/gfx/code/g_fontrend.cpp 63965c 
+recon/gfx/code/g_mem.cpp 635dfc 
+recon/gfx/code/g_point.cpp 639b08 
+recon/gfx/code/gdevice.cpp 625bec 
+recon/gfx/code/glLoader.cpp 633158 7026b4
+recon/terrain/code/grdEdgeTable.cpp 5df4b0 
+# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
+# parked (shared-string _DATA: its 8 B ".dtb" string has no copy of its own in retail; 6fd965 is inside another file's data, relink -8 B): recon/terrain/code/grdHeight.cpp 5e1e44 6fd965
+recon/window/code/gwEditBox.cpp 56a160 6ea76c
+recon/window/code/gwMain.cpp 56a2dc 6ea774
+recon/window/code/gwMenu.cpp 56a72c 
+recon/window/code/gwMsg.cpp 56a8a8 
+recon/simobjects/code/ia3d.cpp 598e64 
+recon/simobjects/code/interiorPlugin.cpp 697c48 717330
+recon/dnet/code/ipxnet.cpp 66b360 713bb0
+recon/interior/code/itrbit.cpp 6009a4 
+recon/interior/code/itrgeometry.cpp 5f4c84 6fffa8
+recon/interior/code/itrlighting.cpp 5fb174 7000d4
+# parked (delink_retail --prep-only fails placement): recon/interior/code/itrmetrics.cpp 600954 
+recon/interior/code/itrshape.cpp 600c38 700198
+recon/gfx/code/l_draw.cpp 645530 
+recon/dnet/code/logfile.cpp 66be68 
+recon/landscape/code/ls_block.cpp 5ef994 
+recon/core/code/lzhrstrm.cpp 55f0f0 
+recon/core/code/lzhuff.cpp 55f454 6e9ba8
+recon/core/code/lzhwstrm.cpp 55f9dc 
+recon/ml/code/m_coll.cpp 64ae98 
+recon/ml/code/m_collision.cpp 64d354 
+recon/ml/code/m_euler.cpp 64d52c 
+recon/ml/code/m_mulf.cpp 64dc0c 
+recon/ml/code/m_plane.cpp 64e6e0 
+recon/ml/code/m_quat.cpp 64eb68 
+recon/core/code/memstrm.cpp 56014c 
+# parked (delink_retail --prep-only fails placement): recon/interior/code/polyBSPClip.cpp 601658 
+recon/gfx/code/r_draw.cpp 63bd10 
+# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/redbook.cpp 5a48dc 6f4bc0
+recon/core/code/registry.cpp 55cf28 6e98c8
+recon/core/code/resDictionary.cpp 560390 
+recon/core/code/rlerstrm.cpp 561a54 
+recon/core/code/rlewstrm.cpp 561d90 
+# parked (no _DATA; its retail vtables 0x715dfc-0x715ea8 stay in a delinked block nothing references, trap 17): recon/sim/code/simCollideable.cpp 680aac 
+recon/sim/code/simCollision.cpp 58429c 
+recon/sim/code/simConsolePlugin.cpp 591d78 6eef78
+recon/common/code/simDamageEv.cpp 671b34 714bd0
+recon/sim/code/simDictionary.cpp 58138c 
+recon/simobjects/code/simExplosion.cpp 680f88 715ea8
+recon/simobjects/code/simExplosionCloud.cpp 683058 716108
+recon/simobjects/code/simExplosionTable.cpp 682988 71603c
+recon/simobjects/code/simFire.cpp 68d714 716b10
+# parked (delink_retail --prep-only fails placement): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
+# parked (shared-string _DATA: its 8 B ".sae" string has no copy of its own in retail (as simGuiArrayCtrl), relink -8 B): recon/simgui/code/simGuiTestCtrl.cpp 5bdec4 6f6710
+recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
+# parked (its _DATA overlaps the previous file's in retail: a shared literal emitted once?): recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
+recon/sim/code/simLightGrp.cpp 58405c 6ec834
+# parked (delink_retail --prep-only fails placement): recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
+recon/sim/code/simSetIterator.cpp 5913ac 
+recon/common/code/simShapeGroup.cpp 6759c4 
+recon/simobjects/code/simSoundSequence.cpp 5b14b4 6f5670
+recon/sim/code/simTimerGrp.cpp 58928c 
+recon/sim/code/simToolwin.cpp 576f94 6eb964
+recon/simobjects/code/simTreePlugin.cpp 59e84c 6f21f4
+recon/simobjects/code/simWinConsolePlugin.cpp 598f3c 6efad4
+recon/sim/code/simev.cpp 583b8c 6ec774
+recon/simgui/code/simguitestcheck.cpp 5cda3c 6f9e50
+recon/simobjects/code/skyPlugin.cpp 697914 7172d8
+recon/simobjects/code/soundFXPlugin.cpp 59eefc 6f2520
+recon/simobjects/code/terrainPlugin.cpp 5a43dc 6f4860
+recon/core/code/threadBase.cpp 55dbb0 
+recon/core/code/timer.cpp 55dcb8 
+recon/interior/code/tplane.cpp 602660 7002a4
+recon/ts3/code/ts_BoundingBox.cpp 60331c 7002c0
+recon/ts3/code/ts_RenderContext.cpp 60f414 
+recon/ts3/code/ts_plane.cpp 622eb8 700ab0
+recon/ts3/code/ts_transform.cpp 622d98 
+recon/ts3/code/ts_vertex.cpp 623924 700ac0
+recon/terrain/code/viewcone.cpp 5e93f8 
+recon/gfx/code/writfunc.cpp 63c2c8 

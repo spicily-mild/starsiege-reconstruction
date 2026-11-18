@@ -132,6 +132,13 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     itself (`scripts/omf_communal.py`; an EXTDEF between the COMDEFs crashes ILINK32, so the entry stays as a zero-length placeholder).
     Variant: X referenced only indirectly (a type descriptor naming its base's) with retail's copy in a delinked block: nothing exports
     the name, so the first definer lays it out. Pin it in `tools/communal_pins.txt` (`scripts/find_pins.py OBJ` finds the address).
+19. **A vtable cannot be located by its bytes** (2026-11-18). Outside its fixups a vtable communal is all zero, so the delinker's
+    byte search for communals an object keeps but never references matched `@TS@RenderItem@3` (20 B) on 20 zero bytes after
+    terrainPlugin's and interiorPlugin's data, and on the first 20 B of `SimCollideable`'s 192 B vtable after esfObjectPersTags (the other
+    172 B then formed an unreferenced block that ILINK32 dropped: trap 17 for data). Result: data shifts of -20, -20 and -192 B with every
+    swapped file still at its retail code address. `delink_retail.py` now requires retail relocations at exactly the communal's fixup
+    dwords (`reloc_ok`) and agreement with what all swaps' fixups establish (`KNOWN`, `consistent`). Diagnose such shifts with
+    `python3 -I scripts/relink_triage.py`: it lists every step in the anchor shift with the swapped files in the span before it.
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);

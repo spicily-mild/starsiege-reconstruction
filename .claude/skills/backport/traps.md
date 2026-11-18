@@ -1,0 +1,60 @@
+# Back-port traps (read when a relink fails or a file will not place)
+
+Full history with dates and addresses: `docs/HANDOFF_MATCHING.md` §8. Start with `python3 -I scripts/relink_triage.py`; the
+sections below are ordered the way its report is.
+
+## Placement check fails (`PREP: N of M swaps fail`)
+- `SWAP FAILED ... externals resolve to no or several retail addresses`: the `_TEXT`/`_DATA` address in `tools/swaps.txt` is wrong, or the
+  object is not the file retail has there. Re-run `port_file.py NAME` for the swaps line.
+- `... overlaps or precedes ...`: two swaps claim the same bytes; one placement is wrong (often an ambiguous `_DATA xN`).
+- `keeps communal X, which Y (earlier in link order) defines too`: informational since 2026-11-18; the delinker drops X from Y
+  (`scripts/omf_communal.py`). Trap 18.
+- A `_DATA` address that is not dword-aligned, or whose bytes are a short string every file has (`.sae`, `.dtb`), is a hit inside
+  another file's data: see "shared-string `_DATA`" below.
+
+## Verdict `ILINK32 DROPPED gNN.obj` (trap 17)
+The swap isolated a delinked block that nothing references (dead code or data), and ILINK32 leaves such objects out silently;
+everything after it moves. Park the swap that borders the block (comment it in `tools/swaps.txt` with the reason). How the 1999
+link kept that code is open.
+
+## Code moved (triage section 3)
+- The file just before the first moved one **grew**: it lays out communals (inline/template functions) that retail has elsewhere.
+  `.venv/bin/python -I scripts/find_pins.py OBJ` prints `tools/communal_pins.txt` lines for them. The linker lays a communal out with the
+  FIRST object in link order that defines it (trap 18).
+- The file is **short**: a function was cut off. UNPLACED is not "absent from retail": `work/out1000/functions.csv` merges short
+  functions into a neighbour or its constant pool (a 1-byte empty function, a 7-byte one after a float constant). Read tu_report's
+  `hint:` lines and the trailing bytes in `funcdiff` before deleting anything (ts_camera: all 6 "missing" functions were there). Trap 15.
+- Communals with identical bytes (e.g. `Vector<T>::~Vector` for different T) can be swapped by the byte search; the delinker picks the
+  one nearest in the object's own communal order (trap 13).
+
+## Data moved (triage section 4: steps in the anchor shift)
+A step of -N at an anchor: N bytes too few were laid out in the span before it; the swapped files in the span are named.
+- **A vtable or descriptor located by its bytes** (it is zero outside its fixups) can match zero bytes or the start of another class's
+  vtable. Since 2026-11-18 the delinker requires retail to relocate exactly the communal's fixup dwords and the fixup targets to agree
+  with what other swaps' fixups establish (`KNOWN`). If a new case appears, compare the swap's data range in `work/m4/prep.log` with
+  the file's own `_DATA` length: a range longer than `_DATA` plus the vtables its own code references is suspect.
+- **Shared-string `_DATA`** (simGuiTextWrap, simGuiArrayCtrl, simGuiSlider, simGuiTestCtrl, grdHeight, redbook, grdHRLM,
+  simInteriorGrouping): the object's `_DATA` is a short string from a shared header and retail has no copy at the file's place. Park
+  it with that reason. The cause (a 1999 header difference, or a precompiled-header effect) is untested.
+- `_DATA` must occur whole in retail: differences are usually `__FILE__` (compile from the library folder; `recon_build.py` does),
+  unused globals, or strings.
+
+## BSS moved
+BSS anchors all shift together when uninitialised data before the first anchor changes size. Look for the first swapped file with
+a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with retail's range.
+
+## Compiler behaviour that looks like a bug in the port
+- Borland reloads a reference/pointer local before every use. A temp that is stored but whose target is then written directly
+  through `this` matched as `T &r = (T &)member; (T &)member = v;` (ts_camera getTOS). `try_variants.py` finds such spellings.
+- Borland compiles code after a `return` (no dead-code removal): Tribes code made unreachable later still shows up as extra bytes.
+- A Tribes original that needs a 1999 header change stops compiling against `recon/include`; the `recon/` copy is what builds (trap 14).
+- New patterns go into `docs/BORLAND_QUIRKS.md`.
+
+## Tooling traps
+- A VERDICT test must match `, 0 of them outside .reloc` with the comma (plain `0 of them` also matches `124130 of them`).
+- `tables/rtti_classes.csv`, the Ghidra export and `verified_matches.csv` use **1.004** addresses. Retail 1.000: `work/out1000/`.
+- Regex searches over bytes: use a lookahead `(?=...)`; capstone stops at an undecodable byte (skip one and continue).
+- ILINK32: always a response file; keep object file names short (`g00.obj`); the export name must equal the output file name.
+- While `tools/check_state` runs, a hook blocks edits to `recon/include/` and `scripts/delink_retail.py` (lock `work/.check_state.lock`).
+  It also blocks any shell command that names those paths and looks like a write; wait, or use a command that does not name them.
+- CSV writers keep `lineterminator='\n'`; `verified_matches.csv` is generated (hand edits are overwritten).

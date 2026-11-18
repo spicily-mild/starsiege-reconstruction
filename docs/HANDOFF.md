@@ -53,8 +53,8 @@ The PC folder `C:\claude` is reachable through the device link: list it, stage f
 | Input | Where it lives | Needed for |
 |---|---|---|
 | `Starsiege_1004.exe` | project file (the only one) | everything. A community-patched 1.004 build, PE timestamp 2023-01-12, sha256 `59f6d94e…2e37` |
-| `Starsiege_sourceAddresses.html` | **ask the owner to re-upload** | the IDA function list: 15,193 rows, the base of all naming |
-| `Starsiege_sourceAddresses.i64` | **ask the owner to re-upload** | comments and names from IDA; read without IDA by `read_i64.py` |
+| `Starsiege_sourceAddresses.html` | `data/ida/` (copied from the old Linux PC 2026-11-18, sha256 `0cadb859…`, 15,199 `<tr>` rows) | the IDA function list: 15,193 rows, the base of all naming |
+| `Starsiege_sourceAddresses.i64` | **still missing** (not on the old Linux PC; `data/ida/Starsiege_1004.exe.i64`, the later database with v3 names, is there: sha256 `ec6f3f8e…`) | comments and names from IDA; read without IDA by `read_i64.py` |
 | Game volumes: `scripts.vol`, `darkstar.vol`, `editor.vol`, `guitoolbar.vol`, `shell.vol`, `ted.vol`, `gameobjects.vol`, `*.ted.vol` maps | re-upload if needed | tags, definition layouts, persistent classes, TED commands, terrain |
 | Loose files: patched `.cs` scripts, `.mis` missions, `.fvh`/`.veh` vehicles, `.rec` recordings, the `human15` save | re-upload if needed | format work in README §10–16 |
 | Tribes source | `git clone` github.com/AltimorTASDK/TribesRebirth, checkout `1105fd0890c19c13f816b91e51b9cf0658ffc63c` | verification and naming. Ask for the repo to be attached if the shell cannot reach GitHub |
