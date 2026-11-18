@@ -1,7 +1,7 @@
 # Work packages (handoff of 2026-11-18, written for a session on a cheaper model)
 
 Read `CLAUDE.md`, then `docs/STATUS.md`, then this file. Nothing else needs reading up front. Each package below is self-contained:
-goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1 and A2 are already done).
+goal, steps, **gate** (the command output that proves it is done), and a **stop rule**. Do one package at a time, in the order of §3 (A1, A2 and A3 are already done).
 Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them to do the work.
 
 ## 1. How to work (applies to every package)
@@ -46,8 +46,8 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
   function exact** and 4 more differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
   exact, `simGuiComboBox`). 65 Tribes files do not compile yet. About 53% of the code has no Tribes file at all.
 - **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25. The retail
-  export `data/ghidra_export_retail` has 12,304 functions with retail addresses (A2); 2,665 rows of the project's function table are
-  not in it yet (A3). The older export `data/ghidra_export` uses 1.004 addresses.
+  export `data/ghidra_export_retail` has 13,918 functions with retail addresses (A2, A3): 12,316 of the 13,376 rows of the project's
+  function table; the other 1,060 are type descriptors (741), thunks (316) and 3 rows that are not function starts (`tables/export_gaps.csv`). The older export `data/ghidra_export` uses 1.004 addresses.
 - **F10.** Inputs now local: `data/ida/` (IDA function list, two `.i64`, v3 `.idc`), `ghidra/proj` (1.004 project), `ghidra/ss_names.tsv`,
   `data/archive`, `data/pick`, `data/iso`, listings in `data/archive_lists/`, table `tables/evidence_builds.csv` (75 distinct exes/dlls).
 
@@ -56,7 +56,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 |---|---|---|---|---|
 | A1 | verify the share copy | **done** | - | 1,161 of 1,164 files, 3 explained |
 | A2 | Ghidra retail export | **done** | - | 12,304 functions with retail addresses |
-| A3 | functions the export lacks | cheap | - | classes (a)/(b)/(c) counted; (b) exported |
+| A3 | functions the export lacks | **done** | - | (a) 741, (b) 1,924, (c) 0; `not function starts 0`; coverage 92.08% |
 | B1 | swap in the all-exact files | cheap | - | `--full` passes with more files |
 | B2 | near misses (<= 64 B to fix) | cheap | B1 | `--full` passes; each file swapped or recorded |
 | C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
@@ -85,15 +85,12 @@ every vtable slot target (`work/out1000/class_vtables.csv`) is listed as a funct
 functions of code reached only through a vtable (that added 1,545). The docs and the backport skill now point at this export; the
 older `data/ghidra_export` (1.004 addresses) stays for the 1.004 naming work.
 
-### A3. Functions the export still lacks (cheap, bounded)
-Of the 13,376 rows of `tables/function_names_retail.csv`, 2,665 are not in `data/ghidra_export_retail/index.tsv` (before the vtable
-fix: 3,585; by split kind then: game 1,540, engine 1,376, lib 354, unknown 315). **Do not** simply list all of them as function
-starts: the table also holds addresses that are not code (type-descriptor records in `.text`, e.g. 0x40246c = `SimObject`'s
-descriptor, see `work/out1000/classes.csv` column `tpid`). Steps: classify the 2,665 with a `python3 -I` script into (a) descriptor
-addresses (in `classes.csv`), (b) targets of a relocated pointer in `.data` (`work/out1000/datarefs.csv`) or of a `call`
-(`work/out1000/calls.csv`), (c) the rest. Add class (b) to the names file in `tools/ghidra_export` the way the vtable targets are
-added (empty name), re-run (3 min), and report the three counts. **Gate:** the export's log line `not function starts 0` and the new
-coverage figure. **Stop:** do not touch class (c); list its size and first ten addresses in PROGRESS_LOG.
+### A3. Functions the export lacked: DONE 2026-11-18 (sixth session)
+`python3 -I scripts/export_gaps.py` classified the 2,665 missing rows: (a) 741 type-descriptor records, (b) 1,924 call or `.data`-pointer
+targets, (c) 0. `tools/ghidra_export` now lists class (b) as function starts; re-run: `functions created 1605, not function starts 0,
+inside an existing function 3`; the export has 13,918 functions (9 failed, as before) and covers 12,316 of 13,376 table rows = 92.08%.
+Not exported and not to be: 741 descriptors, 316 thunks (the export skips thunks), 3 table rows inside another function (0x45323e,
+0x56eb61, 0x68fbe2: not function starts). Table `tables/export_gaps.csv`; details in PROGRESS_LOG. Nothing to do.
 
 ### B1. Swap in the files whose functions are all exact
 1. Regenerate the reports (they are not copied between machines): `.venv/bin/python -I scripts/compile_coverage.py --all -j 4 >

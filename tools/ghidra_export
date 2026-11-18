@@ -30,6 +30,15 @@ if os.path.exists('work/out1000/class_vtables.csv'):
         except ValueError: continue
         if a not in seen: seen.add(a); print('0x%X\t\t0\t[vtable] %s slot %s' % (a, r['class'], r['slot']))
 PY
+# table rows without a name that are certainly reached as code (target of a direct call or of a relocated pointer in .data;
+# WORK_PACKAGES A3, scripts/export_gaps.py). Type-descriptor records in .text are in the table too and are NOT listed.
+python3 -I scripts/export_gaps.py --starts | python3 -I -c '
+import sys
+seen = {int(l.split("\t")[0], 16) for l in open("ghidra/ss_names_retail.tsv") if l.startswith("0x")}
+for l in sys.stdin:
+    a, ev = l.rstrip("\n").split("\t")
+    if int(a, 16) not in seen: print("%s\t\t0\t[code target] %s" % (a, ev))
+' > work/ss_names_retail.extra && cat work/ss_names_retail.extra >> ghidra/ss_names_retail.tsv
 echo "names and function starts: $(grep -vc '^#' ghidra/ss_names_retail.tsv) (ghidra/ss_names_retail.tsv)"
 if [ -d ghidra/proj_retail/StarsiegeRetail.rep ]; then
   "$G/support/analyzeHeadless" "$ROOT/ghidra/proj_retail" StarsiegeRetail -process Starsiege_1000_retail.exe -noanalysis \

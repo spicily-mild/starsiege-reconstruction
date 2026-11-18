@@ -318,6 +318,23 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   alone found 10,768 functions; listing every vtable slot target as a function start added 1,545. 2,665 rows of the project's function
   table are still not exported; some of those rows are type descriptors, not code (WORK_PACKAGES A3).
 
+- **Functions the Ghidra retail export lacked (WORK_PACKAGES A3, 2026-11-18, sixth session).** `python3 -I scripts/export_gaps.py`
+  classifies the rows of `tables/function_names_retail.csv` that are not in `data/ghidra_export_retail/index.tsv`. Before: 2,665
+  missing of 13,376 (coverage 80.08%): **(a) 741 type-descriptor records** in `.text` (`work/out1000/classes.csv` column `tpid`; not
+  code), **(b) 1,924 certain code targets** (399 direct-call targets in `work/out1000/calls.csv`, 1,523 targets of a relocated
+  pointer stored in `.data`, 2 both), **(c) 0 rest**. Note: `work/out1000/datarefs.csv` holds code-to-data references, not pointers
+  to code, so the script reads the pointers from the exe's base-relocation table (sites inside `.data` whose value lies in `.text`).
+  Of the 1,523 pointer targets 1,054 begin `add eax,-N` and are 8 bytes long: this-adjusting thunks of secondary vtables.
+  `tools/ghidra_export` now appends class (b) of the whole table to its names file (`[code target]` comment, empty name) and was
+  re-run (3 min). Gate line: `names: renamed 0, functions created 1605, not function starts 0, inside an existing function 3`;
+  `export: ok 13909, failed 9`. After: **13,918 functions exported, 12,316 of 13,376 table rows = 92.08%**; no function of the earlier
+  export was lost and none changed status. Still missing 1,060 (`tables/export_gaps.csv`): the 741 descriptors; 316 thunks that
+  Ghidra already had as functions and the export skips by design (303 `jmp [import]`, 13 plain `jmp`); and **3 table rows that are
+  not function starts**: 0x45323e (one byte into a `push esi; push edi` sequence inside 0x4531cc), 0x56eb61 (inside 0x56e70c, after a
+  `jmp`), 0x68fbe2 (inside 0x68fb00, after a `call`). Each has one "call" in `calls.csv` whose caller address lies in data bytes
+  (e.g. 0x44f188), so the project's call scan decoded data as a call there. `SSExport.java` now refuses to create a function inside an
+  existing function's body (it would cut that function in two) and counts those separately. It also keeps one copy of each
+  comment line: earlier runs appended the same `[method] name` line on every run (three copies were in the export).
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

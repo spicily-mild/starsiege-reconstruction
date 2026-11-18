@@ -68,7 +68,7 @@ public class SSExport extends GhidraScript {
     }
 
     private void applyNames(String namesFile, String conv) throws Exception {
-        int renamed = 0, created = 0, notStart = 0, convSet = 0;
+        int renamed = 0, created = 0, notStart = 0, convSet = 0, inside = 0;
         File nf = new File(namesFile);
         if (nf.exists()) {
             for (String line : Files.readAllLines(nf.toPath(), StandardCharsets.UTF_8)) {
@@ -78,13 +78,26 @@ public class SSExport extends GhidraScript {
                 Address a = toAddr(p[0]);
                 Function f = getFunctionAt(a);
                 if (f == null) {
+                    // an address inside an existing function's body is not made a function: createFunction would cut that
+                    // function in two (retail 0x45323e: a table row one byte into a push sequence, inside 0x4531cc)
+                    Function in = getFunctionContaining(a);
+                    if (in != null) {
+                        inside++; say("inside an existing function, left alone: " + p[0] + " in " + in.getName() + " @ " + in.getEntryPoint());
+                        continue;
+                    }
                     try { f = createFunction(a, null); } catch (Exception e) { f = null; }
                     if (f != null) created++;
                 }
-                if (f == null) { notStart++; log.println("not a function start: " + p[0] + " " + p[1]); continue; }
+                if (f == null) { notStart++; say("not a function start: " + p[0] + " " + p[1]); continue; }
                 if (p.length > 3 && !p[3].isEmpty()) {
+                    // one copy of each comment line (earlier runs appended the same line on every run)
                     String old = f.getComment();
-                    if (old == null || !old.contains("[SS-map]")) f.setComment(old == null ? p[3] : old + "\n" + p[3]);
+                    LinkedHashSet<String> lines = new LinkedHashSet<>();
+                    if (old != null) lines.addAll(Arrays.asList(old.split("\n")));
+                    boolean ssmap = old != null && old.contains("[SS-map]");
+                    if (!ssmap) lines.add(p[3]);
+                    String now = String.join("\n", lines);
+                    if (!now.equals(old)) f.setComment(now);
                 }
                 if (p[1].isEmpty() || !f.getName().startsWith("FUN_")) continue;
                 String name = p[1].replaceAll("[^A-Za-z0-9_]", "_");
@@ -105,7 +118,7 @@ public class SSExport extends GhidraScript {
                 try { f.setCallingConvention(conv); convSet++; } catch (Exception e) { /* keep default */ }
             }
         }
-        say("names: renamed " + renamed + ", functions created " + created + ", not function starts " + notStart + ", convention set on " + convSet);
+        say("names: renamed " + renamed + ", functions created " + created + ", not function starts " + notStart + ", inside an existing function " + inside + ", convention set on " + convSet);
     }
 
     private void exportC(String outDir, String onlyFile) throws Exception {
