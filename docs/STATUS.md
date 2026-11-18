@@ -48,9 +48,10 @@ class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offse
 NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
-1. E2 (shared-string `_DATA`), narrowed this session (PROGRESS_LOG, eighth session; quirk O3): retail has **no `_DATA` for an object
-   whose `_DATA` nothing references** (`scripts/obj_data.py --literal-only`); 15 parked files with exact code wait on it. Not PCH,
-   batch compiles, `-d` or include paths. Waits on the owner question below; meanwhile skip to item 2.
+1. E2 / quirk O3: **owner decided (2026-11-18): yes**. The relink strips a swapped object's `_DATA` when nothing references it
+   (no fixup from its code or communals, no public; `scripts/obj_data.py --literal-only`), as a documented model of the 1999
+   toolchain, like the communals it already drops (`delink_retail.py`, `omf_communal.drop_communals`). Then unpark the 15 files
+   (their parked lines carry no data address), one `--m4` per batch, `--full`, commit. The C++ stays the developers' code.
 2. simTerrain `calcIntensity` (about 24 KB once the file is whole).
 3. MissionEditor (vtable difference, then the two functions).
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
@@ -63,8 +64,6 @@ NAME --disp-all`, then `xref.py --member`.
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** (1) O3: may the relink strip an unreferenced `_DATA` from a swapped object (like the communals it
-already drops), as a documented model of the 1999 toolchain? That would bring in 15 parked files with exact code. The other way
-is to find the 1999 compiler release (T1). (2) Commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
+**Pending owner questions:** Commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936G free.
