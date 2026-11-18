@@ -128,7 +128,10 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     later swap's range (that swap "keeps" it) but an earlier swap also defines X, the earlier one gets it: the earlier object grows, everything
     after shifts (simGuiConsolePlugin +52 B with simLightGrp's `Vector<SimSetIterator::Entry>`). While X's range stays delinked, the delinked
     part exports X by name and nothing grows, so the conflict only appears once both files are swapped. `delink_retail.py --prep-only` reports
-    it ("keeps communal ... but X (earlier in link order) defines it too"). Fix for now: park one of the two.
+    it ("keeps communal ... but X (earlier in link order) defines it too"). Since 2026-11-18 the delinker drops X from the earlier objects
+    itself (`scripts/omf_communal.py`; an EXTDEF between the COMDEFs crashes ILINK32, so the entry stays as a zero-length placeholder).
+    Variant: X referenced only indirectly (a type descriptor naming its base's) with retail's copy in a delinked block: nothing exports
+    the name, so the first definer lays it out. Pin it in `tools/communal_pins.txt` (`scripts/find_pins.py OBJ` finds the address).
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);

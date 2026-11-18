@@ -251,10 +251,11 @@ if '--prep-only' in sys.argv:                                        # check eve
     ok_.sort(key=lambda w: w['tlo'])
     for k, w in enumerate(ok_):                                          # the linker lays a communal out with the FIRST object that
         for n in w['kept']:                                              # defines it: a communal retail has in a later swap's range
+            if any(n in v['kept'] for v in ok_[:k]): continue             # (an earlier swap keeping it too is the owner)
             first = next((v for v in ok_[:k] if n in v['defines']), None)   # but an earlier swap also defines moves to the earlier one
             if first:
-                print('SWAP FAILED %s: keeps communal %s, but %s (earlier in link order) defines it too, so the linker puts it there'
-                      % (os.path.basename(w['obj']), n, os.path.basename(first['obj']))); bad_ += 1; break
+                print('SWAP INFO %s keeps communal %s, which %s (earlier in link order) defines too: dropped from %s (trap 18)'
+                      % (os.path.basename(w['obj']), n, os.path.basename(first['obj']), os.path.basename(first['obj'])))
     for lo_, hi_, sname in (('tlo', 'tnext', 'text'), ('dlo', 'dnext', 'data'), ('blo', 'bnext', 'bss')):
         prev, pobj = 0, None
         for w in ok_:
@@ -265,7 +266,27 @@ if '--prep-only' in sys.argv:                                        # check eve
             prev, pobj = max(prev, w[hi_]), w['obj']
     print('PREP: %d of %d swaps fail' % (bad_, len(swap_args))); sys.exit(1 if bad_ else 0)
 swaps = sorted((prep_swap(o, dict(pl)) for o, pl in swap_args), key=lambda w: w['tlo'])
+# Trap 18: ILINK32 lays a communal out with the FIRST object in link order that defines it. When a later swap keeps communal X (retail has
+# it in that swap's range) and an earlier swap defines X too, drop X's definition from the earlier object (scripts/omf_communal.py) so its
+# references resolve to the later copy, as in the 1999 link.
+import omf_communal
+drop_from = collections.defaultdict(set)
+for k, w in enumerate(swaps):
+    for n in w['kept']:
+        if any(n in v['kept'] for v in swaps[:k]): continue             # an earlier swap keeps it too: that one is retail's owner (it is
+        for v in swaps[:k]:                                              # laid out first anyway); the later claim is a false keep
+            if n in v['defines']: drop_from[v['obj']].add(n)
+if os.environ.get('DROP_ONLY'):                                         # debugging: drop only from this object ('none': nowhere)
+    drop_from = {o: ns for o, ns in drop_from.items() if os.path.basename(o)[:-4] == os.environ['DROP_ONLY']}
+for o, ns in drop_from.items(): print('communals dropped from %s (a later swap keeps them): %s' % (os.path.basename(o), sorted(ns)))
 for w in swaps: publics.update(w['newpub'])
+# Communal pins (tools/communal_pins.txt: NAME ADDR): communals whose retail copy lies in a delinked part, exported there by name, so the
+# linker uses that copy and discards the swapped objects' communal copies. Needed when a swapped object's communal references them only
+# indirectly (a type descriptor naming its base class's), so no fixup reveals the address (2026-11-18, @$xt$11CMDCallback at 0x404374).
+if os.path.exists(ROOT + '/tools/communal_pins.txt'):
+    for l in open(ROOT + '/tools/communal_pins.txt'):
+        f_ = l.split('#')[0].split()
+        if len(f_) == 2 and not any(w['tlo'] <= int(f_[1], 16) < w['thi'] for w in swaps): publics[f_[0]] = int(f_[1], 16)
 if swaps:
     # one boundary pair per swap and section: (lo, next) of its contribution, or a single point when it has none (the startup-record guess,
     # clamped between its neighbours so the chunks stay in order)
@@ -318,7 +339,10 @@ else:
     for p_ in parts:
         # short file names: ILINK32 misorders objects once the object FILE NAMES add up past some limit (2026-11-17: with 28 swaps named
         # swap_<name>.obj, swap_netEventManager.obj landed after the next chunk; renaming that one file fixed it). Keep names short.
-        if p_[0] == 'SWAP': objs.append(('s%02d.obj' % sum(1 for f, _ in objs if f.startswith('s')), open(p_[1]['obj'], 'rb').read())); continue
+        if p_[0] == 'SWAP':
+            ob = open(p_[1]['obj'], 'rb').read()
+            if p_[1]['obj'] in drop_from: ob = omf_communal.drop_communals(ob, drop_from[p_[1]['obj']])[0]
+            objs.append(('s%02d.obj' % sum(1 for f, _ in objs if f.startswith('s')), ob)); continue
         fname, (t0, t1), (d0_, d1_), (b0, b1) = p_
         inr = lambda a: t0 <= a < t1 or d0_ <= a < d1_ or b0 <= a < b1
         pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})

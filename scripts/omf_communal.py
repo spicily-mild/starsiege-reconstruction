@@ -7,7 +7,8 @@ moves. Dropping X's definition from the earlier object makes its references reso
 drop_communals(data, names) -> (new_data, dropped_names)
   - each dropped COMDEF entry becomes an EXTDEF entry in place (external indices do not change; COMDEF and EXTDEF share them),
   - the LEDATA/LIDATA records of its virtual segment (0x4000+n) and their FIXUPP records go (THREAD subrecords in them are kept),
-  - later virtual segments are renumbered down, and fixups/threads whose target was the dropped segment now target the external.
+  - fixups/threads whose target was the dropped segment target the external instead (virtual segments are numbered 0x4000 + their
+    external index, which does not change, so nothing is renumbered).
 usage (test): python3 -I scripts/omf_communal.py OBJ NAME [NAME...]  -> writes OBJ.dropped.obj and prints what changed"""
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,7 @@ def _comdef_entries(b):
 def drop_communals(data, names):
     names = set(names)
     recs = omf.records(data)
-    ext_of, virt, nvirt = {}, {}, 0                                      # name -> external index, virtual number -> name
+    ext_of, virt = {}, {}                                               # name -> external index; virtual segment number -> name
     ext = 0
     for t, b, _ in recs:
         if t == 0x8C:
@@ -40,31 +41,42 @@ def drop_communals(data, names):
             while k < len(b): n = b[k]; k += 1 + n; _, k = _idx(b, k); ext += 1
         elif t == 0xB0:
             for nm, raw, ti in _comdef_entries(b):
-                ext += 1; nvirt += 1; virt[nvirt] = nm; ext_of[nm] = ext
-    gone = {n for n, nm in virt.items() if nm in names}
+                ext += 1; virt[ext] = nm; ext_of[nm] = ext                 # a virtual segment is numbered 0x4000 + its EXTERNAL index
+    gone = {n for n, nm in virt.items() if nm in names}                 # (tdump shows VEI[n])
     if not gone: return data, []
-    newv = {n: n - sum(1 for g in gone if g < n) for n in virt if n not in gone}
-    def seg(i):                                                         # -> ('seg', new index) or ('ext', external index) for a dropped one
+    # ILINK32 crashes when an EXTDEF record sits between the COMDEF records (tested 2026-11-18), so the dropped entry stays in place as a
+    # zero-length COMDEF with a unique unused name (all indices unchanged), and the real name becomes a NEW external, in an EXTDEF record
+    # after the last external-defining record; references to the dropped communal are pointed at that new index.
+    newext = {n: ext + k + 1 for k, n in enumerate(sorted(gone))}
+    def seg(i):                                                         # -> ('seg', index) or ('ext', external index) for a dropped one
         if i < 0x4000: return ('seg', i)
         n = i - 0x4000
-        return ('ext', ext_of[virt[n]]) if n in gone else ('seg', 0x4000 + newv[n])
+        return ('ext', newext[n]) if n in gone else ('seg', i)
     def thread(raw):                                                     # THREAD subrecord: keep, remapping a segment target
         b0 = raw[0]
         if (b0 >> 6) & 1: return raw                                     # frame thread: frame method by segment is not used for these
         meth = (b0 >> 2) & 3
+        if meth == 2:                                                   # target thread by external index
+            i, _ = _idx(raw, 1)
+            return raw if i not in gone else bytes([b0]) + omf.index(newext[i])
         if meth != 0: return raw
         i, _ = _idx(raw, 1); kind, v = seg(i)
         return bytes([(b0 & ~0x0c) | (0 if kind == 'seg' else 2) << 2]) + omf.index(v)
+    last_ext = max(k for k, (t, b, _) in enumerate(recs) if t in (0x8C, 0xB0))
     out = []; dropping = False
-    for t, b, _ in recs:
+    for k_rec, (t, b, _) in enumerate(recs):
         if t == 0xB0:
-            run = []
+            body = b''
             for nm, raw, ti in _comdef_entries(b):
-                if nm in names:
-                    if run: out.append(omf.encode(0xB0, b''.join(run))); run = []
-                    out.append(omf.encode(0x8C, omf.name(nm) + omf.index(ti)))
-                else: run.append(raw)
-            if run: out.append(omf.encode(0xB0, b''.join(run)))
+                if nm in names:                                          # placeholder: same position, unique name, length 0
+                    n = ext_of[nm]; k = 1 + raw[0]; _, k = _idx(raw, k); dt = raw[k]
+                    body += omf.name('@$dropped$%d' % n) + omf.index(ti) + bytes([dt]) + (b'\x00\x00' if dt == 0x61 else b'\x00')
+                else: body += raw
+            out.append(omf.encode(0xB0, body))
+            if k_rec == last_ext: out.append(omf.encode(0x8C, b''.join(omf.name(virt[n]) + omf.index(0) for n in sorted(gone))))
+            continue
+        if t == 0x8C and k_rec == last_ext:
+            out.append(omf.encode(t, b)); out.append(omf.encode(0x8C, b''.join(omf.name(virt[n]) + omf.index(0) for n in sorted(gone))))
             continue
         if t in (0xA0, 0xA1, 0xA2, 0xA3):
             si, k = _idx(b, 0); kind, v = seg(si)
@@ -86,6 +98,7 @@ def drop_communals(data, names):
                     k_, nv = seg(targ_d)
                     if k_ == 'ext': fd = (fd & ~3) | 2
                     targ_d = nv
+                elif not (fd & 0x08) and (fd & 3) == 2 and targ_d in gone: targ_d = newext[targ_d]   # by external index
                 items.append(('fix', (m, lt, dofs, fd, frame_d, targ_d, disp)))
             if items: out.append(omf.fixupp_encode(items, t == 0x9D))
             continue

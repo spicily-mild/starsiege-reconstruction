@@ -4,6 +4,14 @@
 77 files, 107,231 bytes differ, 0 outside .reloc) in 2 min 20 s. Setup: `docs/WSL2_SETUP.md`. Open: `.venv/` is tracked in git (1,135 files)
 and shows as modified after the rebuild; it should be untracked and ignored.
 
+**Batch progress (2026-11-18, WSL2):** all 171 swaps of `tools/swaps_batch_wip.txt` now link and every swapped file lands at its
+retail address (`swap_shift.py`); bytes differing outside .reloc fell from 1,314,206 to 125,907. Fixed in `delink_retail.py`: communals a
+later swap keeps are dropped from earlier objects (`omf_communal.py`, placeholder COMDEF so ILINK32 does not crash); `tools/communal_pins.txt`
+exports communals whose retail copy is in a delinked block (type descriptors named only by other descriptors; find them with
+`scripts/find_pins.py OBJ`); simConsolePlugin gets `_DATA=6eef78` (its vtables). **Open:** data shifts, first -20 B at 0x6f4bd4
+(`TS::RenderItem` vtable at the end of terrainPlugin's data is not laid out there; two attempted fixes did not change it), then
+`anchor_shift.py` lists the rest. Committed `tools/swaps.txt` (77 files) still passes `--full` with the new delinker.
+
 **IN PROGRESS (2026-11-18, end of fourth session): batch of ~94 unchanged Tribes files, NOT yet passing.** Committed state = 77 files
 (`tools/swaps.txt`, `check_state --full` passes). The batch list is `tools/swaps_batch_wip.txt` (170 active lines, 12 parked with reasons);
 the recon copies are committed in `recon/`. How it was found: `compile_coverage.py --all` (every Tribes .cpp: 307 of 372 compile,

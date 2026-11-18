@@ -1,0 +1,5 @@
+# Communals whose retail copy is in a delinked block: delink_retail.py exports them there by name (HANDOFF_MATCHING.md §8 trap 18).
+# NAME  RETAIL_ADDRESS   (find the address by its bytes: scripts/find_pins.py OBJNAME after a relink that grew OBJNAME)
+@$xt$11CMDCallback 404374
+@$xt$15SimMessageEvent 40c84c
+@$xt$15SimConsoleEvent 58f2d0

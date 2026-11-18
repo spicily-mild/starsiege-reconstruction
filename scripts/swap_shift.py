@@ -8,7 +8,7 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
-args = [a for a in sys.argv[1:] if not a.startswith('-')]
+args = [a for k, a in enumerate(sys.argv[1:], 1) if not a.startswith('-') and sys.argv[k - 1] != '-n']
 N = int(sys.argv[sys.argv.index('-n') + 1]) if '-n' in sys.argv else 5
 log = open(args[0] if args else ROOT + '/work/m4/all.log', errors='replace').read()
 mp = open(args[1] if len(args) > 1 else ROOT + '/work/retail_relink/x.map', errors='replace').read()
@@ -25,12 +25,16 @@ for t, n in rows:
     obj = os.path.join(os.path.dirname(args[0]) if args else ROOT + '/work/m4', n + '.obj')
     if not os.path.exists(obj): continue
     pubs = c.parse_omf(obj)[0]
-    got = None
-    for k, (si, o) in sorted(pubs.items(), key=lambda kv: kv[1][1]):
+    # every public votes for the object's linked base (map names are demangled and overloads share a prefix, so one name can match
+    # several entries); the most common base wins
+    from collections import Counter
+    votes = Counter()
+    for k, (si, o) in pubs.items():
         nm = demangle(k)
-        hit = next((a for key, a in addr.items() if key == nm or key.startswith(nm + '(')), None)
-        if hit is not None: got = hit - o; break
-    if got is None: continue
+        for key, a in addr.items():
+            if key == nm or key.startswith(nm + '('): votes[a - o] += 1
+    if not votes: continue
+    got = votes.most_common(1)[0][0]
     if got != t:
         if shown == 0: print('last swap at its retail address: %s' % (prev or '-'))
         print('%-24s retail %#x linked %#x (%+d)' % (n, t, got, got - t)); shown += 1
