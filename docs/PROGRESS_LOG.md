@@ -481,6 +481,21 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   file's) still pass the placement pass and fail only in the relink. What this shows for E2: in every one of the 13 files whose
   `_DATA` is only the header string(s), **the object's own code never references that string**; it is unreferenced data that our
   compile emits and the 1999 object did not have (or the linker did not keep).
+- **Owner's decision: retail 1.000 is the only target (2026-11-18, seventh session).** All other builds (1.003, 1.004, the Action
+  Pack exe of Aug 13 1999, demos, pre-releases, tools) are reference only; plan M8 is not planned. Tools changed with it:
+  `scripts/func_summary.py` reads the retail exe from any directory (names from `function_names_retail.csv`, then `match_status.csv`);
+  `tables/rtti_classes_retail.csv` is a committed copy of `work/out1000/classes.csv` (1,285 classes with retail sizes).
+- **B3/escalation 1: ts_partInstance swapped in (2026-11-18, seventh session).** Retail `TS::ShapeInstance` (264 B both ways) has
+  one more byte flag at +0x9c, so `fUseAnimation`, `fUseDetails`, `fUseOverride` sit at +0x9d/+0x9e/+0x9f. Evidence: `init` sets
+  +0x9d, +0x9e, then +0x9c to 1 (0x61deac, 0x61deb3, 0x61deba); +0x9f is cleared (0x61dcf6) and read sign-extended (0x61acdf);
+  `PartInstance::init` clears +0x9d/+0x9e (0x620d0f, 0x620d16). Only one other write: the `Vehicle` function at 0x468078 (vtable
+  slot 67) clears +0x9c on its `ESShapeInstance` (vehicle +0x594) when its data block (vehicle +0x204) has byte +0x112 set
+  (0x4684c3). No reader of the byte was found (byte or wider access at +0x9c in the ShapeInstance, PartInstance and ESShapeInstance
+  ranges; the dword reads at 0x61e217/0x6204b2 are `fpShape->`). Declared `bool unk_9c` (name unknown) in the private
+  `recon/include/ts_shapeInst.h`; the .cpp is the Tribes file. `port_file.py ts_partInstance`: 23 of 23 EXACT/CALLS, code whole
+  at 0x620a28, no `_DATA`. `check_state --full`: ALL CHECKS PASSED, 180 files; `reloc_pages.py`: 52 of 52 fully-inside pages in
+  retail order. Open: which data-block field +0x112 is (would name the flag).
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

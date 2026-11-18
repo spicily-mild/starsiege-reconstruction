@@ -206,3 +206,4 @@ recon/ts3/code/ts_light.cpp              60984c
 # B2 (2026-11-18, sixth session)
 recon/simgui/code/simGuiDelegate.cpp     5bd0e0 6f670c
 recon/simgui/code/simGuiEditCtrl.cpp     5bb0f0 6f655c
+recon/ts3/code/ts_partInstance.cpp 620a28

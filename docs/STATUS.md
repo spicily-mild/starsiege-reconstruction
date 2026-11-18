@@ -7,9 +7,7 @@ committed as `tables/rtti_classes_retail.csv`. Owner also said: continue in smal
 
 **ESCALATIONS (WORK_PACKAGES rule 4; owner or a stronger model decides; nothing was guessed or changed for them).** Five B2 files
 differ from retail only by member offsets, so each needs a 1999 class layout in a shared header (evidence: PROGRESS_LOG, B2 entry):
-1. `TS::ShapeInstance` (ts_partInstance, 1 function): retail has **four** byte flags at 0x9c-0x9f where Tribes has three at 0x9c-0x9e
-   (retail 0x61deac-0x61deba sets 0x9d, 0x9e, 0x9c to 1; 0x61dcf6 clears 0x9f; `PartInstance::init` 0x620d0f clears 0x9d, 0x9e). Class
-   size is equal (264). Question: add one `bool` before `fUseAnimation` in a private copy of `ts_shapeInst.h`? Its name is unknown.
+1. ~~`TS::ShapeInstance`~~ **resolved (seventh session)**: one `bool unk_9c` before `fUseAnimation`; ts_partInstance swapped in.
 2. `SimTerrain` / `GridRender` (SimPlaceContainer 1 function, simdebris 1 function): retail `SimTerrain` is 1,744 B, compiled 1,748;
    retail reads `visibleDistance` at +0x2dc (compiled +0x2e0) and members at +0x580/+0x584/+0x5b8 (compiled +0x588/+0x58c/+0x5c0).
 3. `SimGui::ScrollCtrl` (simGuiComboBox, 1 function): retail 612 B (`push 0x264` at 0x5cd5e8), compiled 644; members at
@@ -24,11 +22,11 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
-with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED (1m42s).
+with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run in the seventh session after ts_partInstance: ALL CHECKS PASSED, 180 files.
 Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 178 active lines + `m_matf.asm` = **179 files in ONE relink, identical outside `.reloc`** (169 at the start of the session); 26 parked, each with its reason.
-- from source: 597,467 B = **21.54% of game code**, 62,685 B = 14.97% of game data; all 51 `.reloc` pages fully inside recon files are in retail order.
-- status table (synced from the relink): 3,495 functions matching, 562,114 of 2,774,280 B = 20.262%.
+- swaps.txt: 179 active lines + `m_matf.asm` = **180 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance); 26 parked, each with its reason.
+- from source: 606,383 B = **21.86% of game code**, 62,685 B = 14.97% of game data; all 52 `.reloc` pages fully inside recon files are in retail order.
+- status table (synced from the relink): 3,522 functions matching, 571,030 of 2,774,280 B = 20.583%.
 - tu_report (`tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -48,7 +46,7 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 **Next (in order; none of it is for the cheaper model without the owner's answers above).**
 1. Owner: answer the five escalation questions at the top (the 1.004 question is answered). Claude's suggestion (not a decision): yes to
    question 1 (one flag byte, clear evidence) and question 5 (one calibration run); both are small and give a clear result.
-2. B3 with the answered layouts: ts_partInstance (one flag byte), SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
+2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
 3. E1: pilot on one Starsiege-only file (plan §0a M5b; event classes at 0x420fa8-0x422764; decompiled code in the Ghidra export).
 4. E2: why 17 files have no copy of a shared-header string (the code of those files never references it) and what kept
