@@ -13,8 +13,10 @@
 #include <stdlib.h>
 #include "m_qsort.h"
 
-#define VOL_FILE_ID     FOURCC('P','V','O','L')
-#define VOL_FILE_OLDID  FOURCC('V','O','L',' ')
+// reconstruction (1999): writes " VOL" (0x562c5c; Starsiege .vol files start with it), also reads "PVOL" (name a guess).
+// Line count: openFile's AssertISV has __LINE__ 124 in retail (0x5626f9), 122 in Tribes.
+#define VOL_FILE_ID     FOURCC(' ','V','O','L')
+#define VOL_FILE_PID    FOURCC('P','V','O','L')
 #define VOLUME_IDS      FOURCC('v','o','l','i')    //  Volume id dictionary
 #define VOLUME_STRING   FOURCC('v','o','l','s')    //  Volume string table
 #define VOLUME_FILE     FOURCC('V','B','L','K')    //  volume file block
@@ -607,6 +609,13 @@ Bool VolumeRWStream::createVolume(const char *pVolumeFileName)
       // create a volume item block initially with size of zero
       rwSub.open(rwFil, VOLUME_IDS, 0, false);
       rwSub.close();
+
+      // reconstruction (1999): retail 0x562c5c writes the string and item blocks twice; a " VOL" volume starts with an
+      // empty pair that openVolume skips
+      rwSub.open(rwFil, VOLUME_STRING, 0, false);
+      rwSub.close();
+      rwSub.open(rwFil, VOLUME_IDS, 0, false);
+      rwSub.close();
    
       rwFil.close();
       return(openVolume(pVolumeFileName));
@@ -659,23 +668,12 @@ Bool VolumeRWStream::openVolume(const char *pVolumeFileName)
          // rewind to the beginning of the file
          memRWStream.setPosition(0);
 
-         // read the volume file identifier (should be "PVOL")
+         // read the volume file identifier
          DWORD identifier;
          memRWStream.read(&identifier);
 
-         // Assert if this is an old volume
-   		AssertWarn(identifier != VOL_FILE_OLDID, 
-   		           "VolumeRWStream::openVolume: Attempt to open volume of obsolete format.");
-
-         // make sure this is a volume file
-         if (identifier != VOL_FILE_ID)
-         {
-            closeFile();
-            return(false);
-         }
-
-         // make sure this is a volume file
-         if (identifier != VOL_FILE_ID)
+         // reconstruction (1999): retail 0x562db4 accepts " VOL" and "PVOL"
+         if (identifier != VOL_FILE_ID && identifier != VOL_FILE_PID)
          {
             closeFile();
             return(false);
@@ -688,6 +686,23 @@ Bool VolumeRWStream::openVolume(const char *pVolumeFileName)
          // fast forward to the strings block, this comes after the
          // data size item and the volume data
          memRWStream.setPosition(stringBlockOffset);
+
+         // reconstruction (1999): a " VOL" volume has an empty string and item block first
+         if (identifier == VOL_FILE_ID)
+         {
+            if (!rSub.open(memRWStream, VOLUME_STRING))
+            {
+               closeVolume();
+               return(false);
+            }
+            rSub.close();
+            if (!rSub.open(memRWStream, VOLUME_IDS))
+            {
+               closeVolume();
+               return(false);
+            }
+            rSub.close();
+         }
          
          //
          // Read the strings into the raw string area
@@ -779,6 +794,13 @@ Bool VolumeRWStream::closeVolume()
 
    // jump just past the volume data
    fileRWStream.setPosition(stringBlockOffset);
+
+   // reconstruction (1999): retail 0x56307c first writes the empty string and item blocks of a " VOL" volume
+   BlockRWStream emptyBlock;
+   emptyBlock.open(fileRWStream, VOLUME_STRING, 0, false);
+   emptyBlock.close();
+   emptyBlock.open(fileRWStream, VOLUME_IDS, 0, false);
+   emptyBlock.close();
 
    //
    // write the strings block
@@ -1338,12 +1360,8 @@ Bool VolumeRStream::openVolume(const char *pVolumeFileName)
          DWORD identifier;
          memRWStream.read(&identifier);
 
-         // Assert if this is an old volume
-   		AssertWarn(identifier != VOL_FILE_OLDID, 
-   		           "VolumeRStream::openVolume: Attempt to open volume of obsolete format.");
-
-          // make sure this is a volume file
-         if (identifier != VOL_FILE_ID)
+         // reconstruction (1999): retail 0x5639d8 accepts " VOL" and "PVOL"
+         if (identifier != VOL_FILE_ID && identifier != VOL_FILE_PID)
          {
             closeFile();
             return(false);
@@ -1353,6 +1371,23 @@ Bool VolumeRStream::openVolume(const char *pVolumeFileName)
          stringBlockOffset = 8;
          memRWStream.read(&stringBlockOffset);
          memRWStream.setPosition(stringBlockOffset);
+
+         // reconstruction (1999): a " VOL" volume has an empty string and item block first
+         if (identifier == VOL_FILE_ID)
+         {
+            if (!rSub.open(memRWStream, VOLUME_STRING))
+            {
+               closeVolume();
+               return(false);
+            }
+            rSub.close();
+            if (!rSub.open(memRWStream, VOLUME_IDS))
+            {
+               closeVolume();
+               return(false);
+            }
+            rSub.close();
+         }
 
          //                      
          // Read the strings into the raw string area
