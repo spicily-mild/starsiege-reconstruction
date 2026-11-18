@@ -207,3 +207,7 @@ recon/ts3/code/ts_light.cpp              60984c
 recon/simgui/code/simGuiDelegate.cpp     5bd0e0 6f670c
 recon/simgui/code/simGuiEditCtrl.cpp     5bb0f0 6f655c
 recon/ts3/code/ts_partInstance.cpp 620a28
+recon/sim/code/simMovement.cpp   585564 6ec89c
+recon/simobjects/code/SimPartDebris.cpp 68bf1c 
+recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
+# parked (tbarCallback frame 0x104 vs retail 0xc: compiler-state quirk C10, BORLAND_QUIRKS; FlistToolButtons frame 0x14 vs 0x54): recon/simobjects/code/toolPlugin.cpp 5a0614 6f2bb4

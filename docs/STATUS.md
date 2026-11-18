@@ -22,9 +22,9 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
 with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run in the seventh session after ts_partInstance: ALL CHECKS PASSED, 180 files.
 Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 179 active lines + `m_matf.asm` = **180 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance); 26 parked, each with its reason.
-- from source: 606,383 B = **21.86% of game code**, 62,685 B = 14.97% of game data; all 52 `.reloc` pages fully inside recon files are in retail order.
-- status table (synced from the relink): 3,522 functions matching, 571,030 of 2,774,280 B = 20.583%.
+- swaps.txt: 182 active lines + `m_matf.asm` = **183 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance, simMovement, SimPartDebris, LSEditor); 27 parked, each with its reason.
+- from source: 633,434 B = **22.83% of game code**, 64,857 B = 15.48% of game data; all 56 `.reloc` pages fully inside recon files are in retail order.
+- status table (synced from the relink): 3,622 functions matching, 597,874 of 2,774,280 B = 21.551%.
 - tu_report (`tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -41,7 +41,9 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
-**Next (in order; none of it is for the cheaper model without the owner's answers above).**
+**Next (in order). Owner, seventh session: high-value targets first (most exact bytes, fewest differing functions).**
+0. High-value queue (`port_file.py NAME`; ranking in PROGRESS_LOG, seventh session): ts_shapeInst (106 of 114), simdebris
+   (82 of 83, `SimTerrain` layout = escalation 2), MissionEditor (67 of 71), simContainer, simCoordDB, volstrm (4-5 to fix each).
 1. Escalations 2-4 (layouts): decide from retail evidence (a stronger model may; owner need not), using the tools (item 3) where they help.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).

@@ -517,6 +517,18 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
   function that differs between Tribes and retail can be read in its 1999 form in VT.EXE/mpMerger.exe (reference only, never matched).
   Logs: `work/c1b.log` (makefile set), `work/c1c.log` (+`-r-`).
 
+- **High-value files: simMovement, SimPartDebris, LSEditor swapped in; toolPlugin parked (2026-11-18, seventh session).** Ranked
+  by exact bytes with one or two differing functions (`tables/tu_report.csv`). 1999 differences (all from retail disassembly):
+  - simMovement: `setContainerCurrent` 0x585b48 has no `isZero()` test and no else branch (Tribes added them; its comment says
+    `lenf()` is not zero for {0,0,0}). `ForceList::forceSumExcept` does not exist in retail (`ContactList::add` 0x588f7c follows
+    `find() const` 0x588f48); Tribes added it for AI jetting. 62 of 62.
+  - SimPartDebris: `SimPartDebrisCloud(SimPartDebris**, int)` 0x68c4f0 tests `*list && listSize` (listSize at +0x180). 11 of 11.
+  - LSEditor: `LandScape::parseScript` has one argument in 1999 (onCommand 0x5f3609 passes only the buffer; parseScript 0x5ee9e8
+    has no clearStack test); private `recon/include/LS.h`. 30 of 30.
+  - toolPlugin (51 of 53): `tbarCallback` frame 0x104 against retail 0xc, `FlistToolButtons` 0x14 against 0x54; no source
+    spelling found (BORLAND_QUIRKS C10), parked.
+  `check_state --full`: ALL CHECKS PASSED, 183 files; `reloc_pages.py`: 56 of 56 fully-inside pages in retail order.
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 
