@@ -544,6 +544,21 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     ts_transform.h`; `ts_camera.h` has the overload. Tribes later replaced it with `offsetTransform()`.
   `check_state --full`: ALL CHECKS PASSED, 184 files; `reloc_pages.py`: 61 of 61.
 
+- **Escalation 2 resolved: the 1999 `SimTerrain` layout; simdebris swapped in, SimPlaceContainer parked (2026-11-18, seventh
+  session).** `port_file.py simTerrain --disp-all` (offset table compiled vs retail over the whole file) shows retail offsets 4
+  lower inside `renderImage` before `gridRender`, 8 lower after it through `database` (compiled 0x6a0, retail 0x698), and only 4
+  lower from `suspendRender` on (0x6a4 -> 0x6a0). So: `SimTerrain::RenderImage` (retail 1,360 B, Tribes 1,368) has no
+  `myTerrain` and no `terrainFile` (Tribes' later TerrainFile renderer); and retail has a 4-byte member at +0x69c. Its uses:
+  ctor 0x56c19f; setter 0x56dd0c (`member = p; deleteNotify(p)`), called only from the **SimSky** code at 0x5742b8; a 24-byte
+  delete-notify 0x56d74c (`if (obj == member) member = 0`); and 0x56e168 (named `updateBoundingBox` by the 1.004 carry, but it
+  is a float function: terrain visible distance (+0x2dc) times a constant, or the larger of that and the sky's value from
+  0x5743c0, plus a constant). Declared `SimSky *sky` (name a guess) in the private `recon/include/simTerrain.h`; sizeof 1,744 =
+  retail. `getTerrainFile()` removed. Result: simdebris 83 of 83 whole (swapped); SimPlaceContainer 10 of 10 but its `_DATA` is
+  the 12 B `.dtb`/`.dtf` shared-string case (parked); MissionEditor `setGrainDlgProc` now exact.
+  MissionEditor otherwise: `handleItemNameChange` uses `typeid(*obj).name()` (C8, 0x69af2f); 69 of 71, left: `RenderImage::render`
+  (frame 0xc0 vs 0xc4, scattered local-order differences) and `onCommand` (4,585 vs 4,615 B).
+  `check_state --full`: ALL CHECKS PASSED, 185 files; `reloc_pages.py`: 67 of 67.
+
 ## 2026-11-18: STATUS.md as it stood before the fifth session's rewrite, moved here verbatim
 # Status (keep this short; update at the end of every task)
 

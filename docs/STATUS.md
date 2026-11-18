@@ -8,8 +8,7 @@ committed as `tables/rtti_classes_retail.csv`. Owner also said: continue in smal
 **ESCALATIONS (WORK_PACKAGES rule 4; owner or a stronger model decides; nothing was guessed or changed for them).** Five B2 files
 differ from retail only by member offsets, so each needs a 1999 class layout in a shared header (evidence: PROGRESS_LOG, B2 entry):
 1. ~~`TS::ShapeInstance`~~ **resolved (seventh session)**: one `bool unk_9c` before `fUseAnimation`; ts_partInstance swapped in.
-2. `SimTerrain` / `GridRender` (SimPlaceContainer 1 function, simdebris 1 function): retail `SimTerrain` is 1,744 B, compiled 1,748;
-   retail reads `visibleDistance` at +0x2dc (compiled +0x2e0) and members at +0x580/+0x584/+0x5b8 (compiled +0x588/+0x58c/+0x5c0).
+2. ~~`SimTerrain`~~ **resolved (seventh session)**: RenderImage without myTerrain/terrainFile, `SimSky *sky` at +0x69c; simdebris swapped.
 3. `SimGui::ScrollCtrl` (simGuiComboBox, 1 function): retail 612 B (`push 0x264` at 0x5cd5e8), compiled 644; members at
    +0x254/+0x258/+0x260 (compiled +0x274/+0x278/+0x281). The file also has a shared-string `_DATA`.
 4. The class whose members `TedWindow` reads (tedwindow, 6 functions; probably `SimTed`, retail 760 B, compiled size not probed): every
@@ -22,9 +21,9 @@ differ from retail only by member offsets, so each needs a 1999 class layout in 
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each
 with its gate output in `PROGRESS_LOG.md` and its own commit. `tools/check_state --full` on the committed state, re-run in the seventh session after ts_partInstance: ALL CHECKS PASSED, 180 files.
 Figures (`python3 -I scripts/status_figures.py`):
-- swaps.txt: 183 active lines + `m_matf.asm` = **184 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance, simMovement, SimPartDebris, LSEditor, ts_shapeInst); 27 parked, each with its reason.
-- from source: 659,812 B = **23.78% of game code**, 65,133 B = 15.55% of game data; all 61 `.reloc` pages fully inside recon files are in retail order.
-- status table (synced from the relink): 3,742 functions matching, 624,102 of 2,774,280 B = 22.496%.
+- swaps.txt: 184 active lines + `m_matf.asm` = **185 files in ONE relink, identical outside `.reloc`** (seventh session: +ts_partInstance, simMovement, SimPartDebris, LSEditor, ts_shapeInst, simdebris); 28 parked, each with its reason.
+- from source: 688,620 B = **24.82% of game code**, 66,889 B = 15.97% of game data; all 67 `.reloc` pages fully inside recon files are in retail order.
+- status table (synced from the relink): 3,828 functions matching, 652,558 of 2,774,280 B = 23.522%.
 - tu_report (`tables/tu_report.csv` as regenerated in B1, before B2's edits): EXACT 4,025 (686,804 B), CALLS 235, DIFF 270 (149,368 B), UNPLACED 768; 307 of 372 Tribes files compile.
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -42,8 +41,8 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 **In progress:** nothing. `tools/swaps.txt` equals the last commit and `tools/swaps_batch_wip.txt`.
 
 **Next (in order). Owner, seventh session: high-value targets first (most exact bytes, fewest differing functions).**
-0. High-value queue (`port_file.py NAME`; ranking in PROGRESS_LOG, seventh session): simdebris
-   (82 of 83, `SimTerrain` layout = escalation 2), MissionEditor (67 of 71), simContainer, simCoordDB, volstrm (4-5 to fix each).
+0. High-value queue (`port_file.py NAME`; ranking in PROGRESS_LOG, seventh session): simTerrain (re-port with the 1999
+   layout), MissionEditor (69 of 71: RenderImage::render, onCommand), simContainer, simCoordDB, volstrm (4-5 to fix each).
 1. Escalations 2-4 (layouts): decide from retail evidence (a stronger model may; owner need not), using the tools (item 3) where they help.
 2. B3 with the answered layouts: SimPlaceContainer and simdebris (`SimTerrain`), simGuiComboBox
    (`SimGui::ScrollCtrl`), tedwindow; simPalette (one message text); then gsdevice, simGuiTextEdit, ... (`WORK_PACKAGES.md` B3).
