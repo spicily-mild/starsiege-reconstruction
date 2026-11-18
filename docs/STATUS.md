@@ -15,7 +15,7 @@ New tools: `scripts/relink_triage.py` (run it after any failed relink), `scripts
 `handoff`. `docs/BORLAND_QUIRKS.md` started. Details: `PROGRESS_LOG.md` (last entries).
 
 **Inputs now on this machine** (all git-ignored): `data/ida/` (IDA function list `Starsiege_sourceAddresses.html`, two `.i64`, v3 `.idc`),
-`ghidra/proj/` (Ghidra project, not opened here yet; no Ghidra installed), `ghidra/ss_names.tsv`, `data/archive/` (pre-release disc
+`ghidra/proj/` (1.004 Ghidra project from the old PC, not opened here), `ghidra/proj_retail/` (retail 1.000, analysed here), `ghidra/ss_names.tsv`, `data/archive/` (pre-release disc
 archives, ATR 1/2 installers, official patches, vault with Dynamix tool binaries, installed game folder without media), `data/pick/`,
 `data/iso/`; listings in `data/archive_lists/`. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it). Neither holds source,
@@ -29,8 +29,8 @@ retail all have retail's size. No debug-information files anywhere. Not yet comp
 hand: `tables/evidence_builds.csv` (`scripts/pe_triage.py`).
 
 **Next:** `docs/WORK_PACKAGES.md` (written for a cheaper model: one package at a time, each with a gate and a stop rule). Order:
-A2 Ghidra retail export (**blocked until the owner runs `sudo apt install -y openjdk-25-jdk-headless`**; Ghidra 12.2 is unpacked in
-`ghidra/`, `tools/ghidra_export` has not run) -> B1 swap in the 20 files whose functions are all exact -> B2 near misses (1-4 bytes:
+A2 Ghidra retail export (Java 25 installed; six-function test passed; the full export was started 2026-11-18 12:30, log
+`work/ghidra_export_full.log`, output `data/ghidra_export_retail/`; finish its gate 2) -> B1 swap in the 20 files whose functions are all exact -> B2 near misses (1-4 bytes:
 SimPlaceContainer, ts_partInstance, simdebris, simGuiComboBox) -> C1 compare back-ported files with the assertion-on tool binaries
 (has a go/no-go calibration) -> C2 unpack the pre-release installers -> D1 faster `check_state` -> D2 hook precision -> D3 placement
 checks for shared-string `_DATA`. For a stronger model: larger back-ports (gsdevice, simGuiTextEdit, ...), the pilot on one

@@ -13,7 +13,7 @@ ALL CHECKS PASSED and the line with ", 0 of them outside .reloc" (with the comma
 
 Then work through docs/WORK_PACKAGES.md in the order of its section 3, one package at a time, following its section 1 exactly:
 every claim needs the package's gate output, stop rules are real, and the escalation cases are written to the top of
-docs/STATUS.md instead of being guessed at. Skip a package whose "needs" column is not met (A2 needs Java 25: check `java -version`).
+docs/STATUS.md instead of being guessed at. Skip a package whose "needs" column is not met.
 Packages marked "stronger model" or "owner" are not for this session.
 
 After each package whose gate passed: the handoff skill (figures from the script, STATUS, PROGRESS_LOG, commit both repos locally).

@@ -45,8 +45,9 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 - **F8.** `tables/tu_report.csv` (may be stale: regenerate in B1): of the Tribes files not yet swapped or parked, **20 have every
   function exact** and 4 more differ by 1-4 bytes in one function (`SimPlaceContainer`, `ts_partInstance`, `simdebris` with 25,738 B
   exact, `simGuiComboBox`). 65 Tribes files do not compile yet. About 53% of the code has no Tribes file at all.
-- **F9.** Ghidra 12.2 is unpacked in `ghidra/ghidra_12.2_PUBLIC` (zip hash equals the official release page) but needs **Java 25**;
-  the machine has 21. `tools/ghidra_export` is written and has not run. The existing export `data/ghidra_export` uses 1.004 addresses.
+- **F9.** Ghidra 12.2 (`ghidra/ghidra_12.2_PUBLIC`, zip hash equals the official release page) runs here with Java 25.
+  `tools/ghidra_export` works (six-function test passed); the full retail-address export goes to `data/ghidra_export_retail`. The older
+  export `data/ghidra_export` uses 1.004 addresses.
 - **F10.** Inputs now local: `data/ida/` (IDA function list, two `.i64`, v3 `.idc`), `ghidra/proj` (1.004 project), `ghidra/ss_names.tsv`,
   `data/archive`, `data/pick`, `data/iso`, listings in `data/archive_lists/`, table `tables/evidence_builds.csv` (75 distinct exes/dlls).
 
@@ -54,7 +55,7 @@ Strategy and reasons are in `MATCHING_BUILD_PLAN.md` §0a; you do not need them 
 | id | package | who | needs | gate (short) |
 |---|---|---|---|---|
 | A1 | verify the share copy | **done** | - | 1,161 of 1,164 files, 3 explained |
-| A2 | Ghidra retail export | cheap | owner installs Java 25 | index has >= 13,000 `ok` rows; spot check |
+| A2 | Ghidra retail export | cheap | - (Java 25 installed; gate 1 passed; full export started) | index has >= 13,000 `ok` rows; spot check |
 | B1 | swap in the all-exact files | cheap | - | `--full` passes with more files |
 | B2 | near misses (<= 64 B to fix) | cheap | B1 | `--full` passes; each file swapped or recorded |
 | C1 | second target: tool binaries | cheap, with the decision gate inside | - | calibration table; go/no-go recorded |
@@ -75,6 +76,11 @@ database open on the old PC; the saved `.i64` is in `data/ida`). 185 files were 
 read-only. Nothing to do.
 
 ### A2. Ghidra retail export (after the owner ran `sudo apt install -y openjdk-25-jdk-headless`)
+**State 2026-11-18 12:30:** Java 25 is installed. Gate 1 PASSED: the first run imported and analysed the retail exe in 1 min 45 s
+(project `ghidra/proj_retail`; names: renamed 3,982, functions created 1,442, convention set on 10,762) and exported the six test
+functions, all `ok`, with retail addresses. The full export was started (`work/ghidra_export_full.log`); if `data/ghidra_export_retail/
+index.tsv` is missing or short when you start, check `pgrep -f analyzeHeadless`, and if nothing runs, start it again (the project
+exists, so it skips the analysis). What is left of A2: Gate 2 and the two doc edits below.
 `java -version` must say 25. Then `tools/ghidra_export work/ghidra_focus_test.txt > work/ghidra_export.log 2>&1` in the background
 (first run imports and analyses: expect 10-30 min). **Gate 1:** `data/ghidra_export_retail_focus/index.tsv` has 6 `ok` rows. Then the
 full export, same command without the argument (hours; leave it running, check `ls data/ghidra_export_retail | wc -l` now and then).
