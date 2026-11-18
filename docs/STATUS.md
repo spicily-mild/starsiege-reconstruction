@@ -6,7 +6,7 @@ one relink, identical to retail outside `.reloc`. Both repos are committed, noth
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 185 active, 29 parked | swaps_batch_wip.txt: 185 active, 29 parked
-- last relink (2026-11-18 16:20, 186 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 16:28, 186 swapped files): PASS, identical outside .reloc
 - from source: 186 files: 697893 B = 25.15% of game code, 67229 B = 16.05% of game data from source
 - status table: functions: lib 701, matching 3901, unstarted 8774
 - status table: BYTES matching: 661458 of 2774280 reconstructable (23.843%); libraries (linked from the original .lib) 54008 B excluded
