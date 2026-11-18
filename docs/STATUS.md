@@ -51,7 +51,7 @@ NAME --disp-all`, then `xref.py --member`.
 1. E2 / quirk O3: **owner decided (2026-11-18): yes**. The relink strips a swapped object's `_DATA` when nothing references it
    (no fixup from its code or communals, no public; `scripts/obj_data.py --literal-only`), as a documented model of the 1999
    toolchain, like the communals it already drops (`delink_retail.py`, `omf_communal.drop_communals`). Then unpark the 15 files
-   (their parked lines carry no data address), one `--m4` per batch, `--full`, commit. The C++ stays the developers' code.
+   (give them no data address; some parked lines still name a wrong one, e.g. grdHeight 6fd965), one `--m4` per batch, `--full`, commit. The C++ stays the developers' code.
 2. simTerrain `calcIntensity` (about 24 KB once the file is whole).
 3. MissionEditor (vtable difference, then the two functions).
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
