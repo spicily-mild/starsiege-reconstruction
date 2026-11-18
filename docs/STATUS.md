@@ -1,5 +1,19 @@
 # Status (keep this short; update at the end of every task)
 
+**IN PROGRESS (2026-11-18, end of fourth session): batch of ~94 unchanged Tribes files, NOT yet passing.** Committed state = 77 files
+(`tools/swaps.txt`, `check_state --full` passes). The batch list is `tools/swaps_batch_wip.txt` (170 active lines, 12 parked with reasons);
+the recon copies are committed in `recon/`. How it was found: `compile_coverage.py --all` (every Tribes .cpp: 307 of 372 compile,
+4,260 of 5,298 functions exact; `work/tuall.log`), then `scripts/find_ready.py work/tuall.log` (124 fully exact, 106 whole).
+**To resume:** `cp tools/swaps_batch_wip.txt tools/swaps.txt`; park the 3 files the placement check still flags (esfObjectPersTags and
+interiorPlugin keep `TS::RenderItem`'s vtable, which terrainPlugin defines first; BWNEdit keeps `Vector<const char*>::resize`, which gwEditBox
+defines first: HANDOFF §8 trap 18); re-run `delink_retail.py --swaps work/m4/all.swaps --prep-only` until `PREP: 0`, then `tools/check_state --m4`;
+on a shift run `python3 -I scripts/swap_shift.py` (first swapped file off its retail address; the culprit is usually just before it).
+simDictionary and simev were parked while chasing the +52 B shift that simLightGrp's communals caused; they may be innocent: retry them.
+When it passes: `--full`, `swap_coverage.py`, PROGRESS_LOG entry, commit both repos.
+**Tools added this session (committed with this note):** `delink_retail.py --prep-only` (all placement failures, link-order overlaps and
+communal-ownership conflicts at once, seconds instead of a 70 s relink each), the ILINK32 dropped-object check (trap 17), 3-digit object names,
+clear SWAP FAILED messages; `scripts/find_ready.py`, `scripts/swap_shift.py`, `compile_coverage.py --all`.
+
 **State (2026-11-17, fourth session).** Plan: `MATCHING_BUILD_PLAN.md` §9/§9a. Curated handoff: `HANDOFF_MATCHING.md` (§6 next, §8 traps).
 Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and every 1999 difference with its evidence: `PROGRESS_LOG.md`.
 - **M0** toolchain met. **M2** met: the retail exe relinks from delinked objects + the original BC5 libraries, identical outside a 541-byte

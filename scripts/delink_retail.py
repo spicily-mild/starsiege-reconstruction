@@ -2,7 +2,7 @@
 .res rebuilt from the exe, and report where the result differs from retail. Result (2026-11-17): same size, 0 bytes different outside
 the documented uninitialised set (540 bytes) and the order of .reloc entries (same 73,434 entries).
 
-usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ _TEXT=ADDR [_DATA=ADDR] ... | --swaps FILE]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
+usage: .venv/bin/python scripts/delink_retail.py [--no-link] [--cut N | --swap OBJ _TEXT=ADDR [_DATA=ADDR] ... | --swaps FILE [--prep-only]]        (repo root; needs work/out1000, BC5 under Wine, scripts/libsyms.py)
 The giant object holds everything the game objects contributed: code [0x401108, 0x6a6684), data, BSS, and the startup-table entries
 of the game (one `_INIT_` and one `_EXIT_` segment, synthesised from the table). Library parts (c0w32.obj, CW32MT.LIB modules,
 IMPORT32.LIB thunks) are NOT included: the linker takes them from the original libraries, and the object refers to them by
@@ -191,7 +191,8 @@ def prep_swap(sobj, pl):
                     kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + len(cb_[n][0])); grew = True
                 if grew: break
         if not grew: break
-    assert not bad and all(len(v) == 1 for v in found.values()), ('externals do not resolve consistently', bad, [n for n, v in found.items() if len(v) > 1])
+    if not (not bad and all(len(v) == 1 for v in found.values())):
+        sys.exit('SWAP FAILED %s: externals resolve to no or several retail addresses (wrong object, or a symbol defined twice in retail): %s %s' % (sobj, bad, [n for n, v in found.items() if len(v) > 1]))
     blo = bhi = None
     if lens.get('_BSS'):                                                # BSS base: where the object's own references to _BSS point in retail
         if '_BSS' not in pl:
@@ -213,13 +214,17 @@ def prep_swap(sobj, pl):
         for n_cut in (j for j, r in enumerate(init_recs) if r[2] >= thi):    # first INIT record after the object that touches both data and BSS
             dr, br = startup_refs.refs(pe, init_recs[n_cut][2])
             if dr and br: break
+        else: dr = br = None
+        if not dr or not br:
+            sys.exit('SWAP FAILED %s: no _DATA given and no startup record after %#x touches both data and BSS, so the data/BSS cut '
+                     'cannot be placed; give _DATA (an address of data it owns, e.g. its vtable) in tools/swaps.txt or park it' % (sobj, thi))
         cd, cb = min(dr) & ~3, min(br) & ~3
     game = lambda a: TEXT0 <= a < TEXT1 or DATA0 <= a < DATA1 or BSS0 <= a < BSS1
     own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi) or (blo is not None and blo <= a < bhi)
     if blo is not None: cb = blo
     found = {n: v for n, v in found.items() if n not in pl}
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
-    swap = dict(obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
+    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
         os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
     return swap
@@ -236,6 +241,29 @@ for k, x in enumerate(sys.argv):
         for l in open(sys.argv[k + 1]):
             f = l.split('#')[0].split()
             if f: swap_args.append((f[0], {y.split('=')[0]: int(y.split('=')[1], 16) for y in f[1:]}))
+if '--prep-only' in sys.argv:                                        # check every swap's placement, report all failures, do not link
+    bad_ = 0
+    ok_ = []
+    for o, pl in swap_args:
+        try: ok_.append(prep_swap(o, dict(pl)))
+        except SystemExit as e: print(e); bad_ += 1
+        except Exception as e: print('SWAP FAILED %s: %r' % (o, e)); bad_ += 1
+    ok_.sort(key=lambda w: w['tlo'])
+    for k, w in enumerate(ok_):                                          # the linker lays a communal out with the FIRST object that
+        for n in w['kept']:                                              # defines it: a communal retail has in a later swap's range
+            first = next((v for v in ok_[:k] if n in v['defines']), None)   # but an earlier swap also defines moves to the earlier one
+            if first:
+                print('SWAP FAILED %s: keeps communal %s, but %s (earlier in link order) defines it too, so the linker puts it there'
+                      % (os.path.basename(w['obj']), n, os.path.basename(first['obj']))); bad_ += 1; break
+    for lo_, hi_, sname in (('tlo', 'tnext', 'text'), ('dlo', 'dnext', 'data'), ('blo', 'bnext', 'bss')):
+        prev, pobj = 0, None
+        for w in ok_:
+            if w[lo_] is None: continue
+            if w[lo_] < prev:
+                print('SWAP FAILED %s: %s at %#x overlaps or precedes %s (%s ends %#x); one of the two placements is wrong'
+                      % (os.path.basename(w['obj']), sname, w[lo_], os.path.basename(pobj), sname, prev)); bad_ += 1
+            prev, pobj = max(prev, w[hi_]), w['obj']
+    print('PREP: %d of %d swaps fail' % (bad_, len(swap_args))); sys.exit(1 if bad_ else 0)
 swaps = sorted((prep_swap(o, dict(pl)) for o, pl in swap_args), key=lambda w: w['tlo'])
 for w in swaps: publics.update(w['newpub'])
 if swaps:
@@ -318,7 +346,7 @@ if nolink: sys.exit(0)
 
 # ---- relink and compare -----------------------------------------------------------------------------------------------------
 for f in os.listdir(W):
-    if not (f.startswith('game') or re.match(r'[gs]\d\d\.obj$', f)) and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
+    if not (f.startswith('game') or re.match(r'[gs]\d+\.obj$', f)) and os.path.isfile(W + '/' + f): os.remove(W + '/' + f)
 import rsrc_to_res
 rsrc_to_res.write_res(rsrc_to_res.read_resources(ROOT + '/data/builds/Starsiege_1000_retail.exe'), W + '/retail.res')   # the original .res is not available
 rsp = '\r\n'.join(['-LC:\\BC5\\LIB -c -w-dup -V4.0 -s -m -v -Tpe -aa c0w32.obj+'] + [f + ('+' if k < len(objs) - 1 else '') for k, (f, o) in enumerate(objs)] + [OUTNAME, 'x.map', 'import32.lib cw32mt.lib', '', 'retail.res', ''])
@@ -337,8 +365,10 @@ def _publics(path):
     out = []
     for n in calibrate.parse_omf(path)[0]:                       # the map prints C++ names demangled: @A@B$qqrv -> A::B
         if n.startswith('@'):
-            q = n[1:].split('$')[0].split('@')
-            if q and not q[-1].isdigit() and not q[-1].startswith('%'): out.append('::'.join(q) + '(')
+            q = n[1:].split('$')[0].split('@'); sp = n.split('$')[1] if '$' in n else ''
+            if q and q[-1] == '' and len(q) >= 2 and sp in ('bctr', 'bdtr'):   # @A@$bctr -> A::A(, @A@$bdtr -> A::~A(
+                cls = q[-2]; out.append('::'.join(q[:-1]) + '::' + ('~' if sp == 'bdtr' else '') + cls + '(')
+            elif q and q[-1] and not q[-1].isdigit() and not q[-1].startswith('%'): out.append('::'.join(q) + '(')
         else: out.append(n)
     return out
 _map = open(W + '/x.map', errors='replace').read()

@@ -31,6 +31,8 @@ All commands run from the project root. Long ones go to a log in `work/`, run in
    the recon file. Then `scripts/swap_coverage.py` for the new figure, commit both repos (top level and `recon/`), never push.
 
 ## Traps (HANDOFF_MATCHING.md §8 has the full list)
+- Before any relink of a new batch: `.venv/bin/python scripts/delink_retail.py --swaps work/m4/all.swaps --prep-only` lists every placement
+  failure, data overlap and communal-ownership conflict (trap 18) in seconds. After a failed relink: `python3 -I scripts/swap_shift.py`.
 - `VERDICT: ILINK32 DROPPED gNN.obj`: the swap isolated a delinked block that nothing references (dead code), and ILINK32 leaves
   such objects out silently. Park that swap (comment it in swaps.txt with the reason); trap 17.
 - A relink that fails with a large constant shift: bisect by commenting single new swaps lines; `python3 -I scripts/anchor_shift.py`

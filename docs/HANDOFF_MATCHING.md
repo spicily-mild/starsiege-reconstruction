@@ -124,6 +124,11 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     Not a name/count/order limit, not stale `.il?` state; an `EXTDEF` or a fixup in a debug segment does not pull it in. How the 1999
     link kept that code is open. `delink_retail.py` now checks that every listed object has a public in the map and prints
     `VERDICT: ILINK32 DROPPED ...` naming it. Fix: park the swap that isolates the dead block (shellOpenPlugin is parked in swaps.txt).
+18. **The linker lays out a communal with the FIRST object in link order that defines it** (2026-11-18). If retail has communal X in a
+    later swap's range (that swap "keeps" it) but an earlier swap also defines X, the earlier one gets it: the earlier object grows, everything
+    after shifts (simGuiConsolePlugin +52 B with simLightGrp's `Vector<SimSetIterator::Entry>`). While X's range stays delinked, the delinked
+    part exports X by name and nothing grows, so the conflict only appears once both files are swapped. `delink_retail.py --prep-only` reports
+    it ("keeps communal ... but X (earlier in link order) defines it too"). Fix for now: park one of the two.
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
