@@ -253,3 +253,4 @@ recon/simobjects/code/simSky.cpp 572578 6eafa4
 recon/ts3/code/ts_shadow.cpp 60f558 7005ec
 recon/common/code/baseShadowRenderImage.cpp 661100 712c6c
 recon/sim/code/simGame.cpp 58c97c 6ed608
+recon/sim/code/simWorld.cpp 58bf50 6ed364

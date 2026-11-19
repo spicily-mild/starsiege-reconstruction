@@ -1328,3 +1328,5 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
 - **simGame swapped in (26/26; 248 lines; matching 983,856 B = 35.463%).** destroy without heap checks; forceSetTime(double, bool);
   consoleCallback: typeid names (3 places), shorter newObject message, no digit test; `isContainerRender` defined here (its users
   simContainer and MissionEditor were unresolved until then). New `recon/include/simWorld.h`: `double lastAdvanceTime` at +0x4118.
+- **simWorld swapped in (8/8; 249 lines; matching 986,460 B = 35.557%).** advanceToTime posts its messages only when the time
+  changed; the ctor sets lastAdvanceTime = -1.0. (The simWorld lead of the tenth session, unblocked by simGame's allocation size.)
