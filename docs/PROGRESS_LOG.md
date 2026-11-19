@@ -1330,3 +1330,7 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   simContainer and MissionEditor were unresolved until then). New `recon/include/simWorld.h`: `double lastAdvanceTime` at +0x4118.
 - **simWorld swapped in (8/8; 249 lines; matching 986,460 B = 35.557%).** advanceToTime posts its messages only when the time
   changed; the ctor sets lastAdvanceTime = -1.0. (The simWorld lead of the tenth session, unblocked by simGame's allocation size.)
+- **simInputPlugin swapped in (9/9; 250 lines; matching 995,768 B = 35.893%).** The 1999 `unbind` command (id 16; `defineKey` of
+  the 1.004 table is a 1.004 addition): case placed right after `bind` (the jump table's target order shows source order),
+  `parseSimInputEvent(3, ++argv, &event)`, usage strings from retail data (one trailing space).
+  Method note: the letters of funcdiff's `jumptable` line give each case's position in the code, i.e. the case order in the source.

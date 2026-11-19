@@ -79,6 +79,7 @@ recon/simobjects/code/gfxPlugin.cpp,gfxPlugin.obj,0x599738,0x59ab28,0x6efcb4,0x6
 recon/simobjects/code/movPlayPlugin.cpp,movPlayPlugin.obj,0x59ab28,0x59afe0,0x6f0590,0x6f078c,2
 recon/simobjects/code/netPlugin.cpp,netPlugin.obj,0x59afe0,0x59b5c0,0x6f078c,0x6f0910,2
 recon/simobjects/code/redbookPlugin.cpp,redbookPlugin.obj,0x59b5c0,0x59c260,0x6f0910,0x6f0f38,1
+recon/simobjects/code/simInputPlugin.cpp,simInputPlugin.obj,0x59c260,0x59e84c,0x6f0f38,0x6f21f4,3
 recon/simobjects/code/simTreePlugin.cpp,simTreePlugin.obj,0x59e84c,0x59eefc,0x6f21f4,0x6f2520,1
 recon/simobjects/code/soundFXPlugin.cpp,soundFXPlugin.obj,0x59eefc,0x5a0614,0x6f2520,0x6f2bb4,1
 recon/simobjects/code/terrainPlugin.cpp,terrainPlugin.obj,0x5a43dc,0x5a48dc,0x6f4860,0x6f4bc0,1
