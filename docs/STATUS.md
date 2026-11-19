@@ -1,15 +1,15 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Eleventh session (2026-11-19):** E1b, 27 more PlayerManager members functional (wpma..wpmh; PROGRESS_LOG); `--full` PASSED.
-**Handoff (2026-11-19, end of the tenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+**Handoff (2026-11-19, end of the eleventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state at handoff: ALL CHECKS PASSED, 250 swap lines in one
-relink, identical to retail outside `.reloc`. Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup`. Nothing in progress.
+relink, identical to retail outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in
+`/mnt/c/starsiege_backup`. Nothing in progress (no uncommitted swaps line, no parked experiment).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 249 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 06:28, 250 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-19 07:34, 250 swapped files): PASS, identical outside .reloc
 - from source: 250 files: 1005115 B = 36.23% of game code, 106343 B = 25.39% of game data from source
-- status table: functions: functional 35, lib 701, matching 5523, unstarted 7117
+- status table: functions: functional 59, lib 701, matching 5523, unstarted 7093
 - status table: BYTES matching: 995768 of 2774280 reconstructable (35.893%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
@@ -23,22 +23,22 @@ for cheap work, the list in `WORK_PACKAGES.md` §4a. Layouts from retail evidenc
 main reference for intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs only on the owner's opt-in
 (skill `parallel-run`); the owner's account has a usage limit that stopped one run.
 
-**This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
-Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
-first); a 19-agent run (+12 files); then solo: ts_shadow, baseShadowRenderImage, simGame, simWorld, simInputPlugin, simSky,
-simPlanet, simGuiCanvas, simInput, gwBase, LS_Math, simInputDevice and others. 35 PlayerManager members are `functional`
-(byte-equal, waiting for the whole file). New tools: parallel_wrap, variant_sim, blockmap, retail_tables, class_history,
-split_verified, diff_1004; fixes to funcdiff (fixup operands), xref (callers), port_file. Quirks C12-C16.
+**This session (eleventh; details: `PROGRESS_LOG.md`, entries "eleventh session (1)..(4)").** Solo, E1b only. Every member of
+the Starsiege `PlayerManager` file but `processEvent` is now functional (byte-equal, waiting for the whole file): new partial
+files `PlayerManager_wpma..wpmh.cpp` (28 functions incl. ctor/dtor, onPlayerReady 1,504 B, onPlayerKilled, setPlayerVehicle);
+the file's `$server::` globals named from ESCSDelegate::onAdd; HudMapViewOffsetEvent holds a Point2F. Matching unchanged
+(functional rows count only when the file swaps). New: `scripts/funcdiff_variants.py`, quirks C17-C21, three traps, the merge
+checklist and a processEvent overview in `docs/E1B_PLAYERMANAGER_MAP.md`.
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin (quirk C10), simCoordDB (`DimensionList::findIntersections` another algorithm, helper 0x57d484),
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
-1. E1b: the whole Starsiege `PlayerManager` file (`WORK_PACKAGES.md` E1b; map `docs/E1B_PLAYERMANAGER_MAP.md`). Eleventh session:
-   files `PlayerManager_wpma..wpmh.cpp`, 27 more functional members (PROGRESS_LOG). Open: `processEvent` 0x41e00c
-   (6.6 KB) and the static initializer 0x422974; then merge the partial and
-   member files into one PlayerManager.cpp/.h (globals from `$server::` vars: PROGRESS_LOG).
+1. E1b: `processEvent` 0x41e00c (6,660 B, the last hand-written function of the file; overview and section plan in
+   `docs/E1B_PLAYERMANAGER_MAP.md`), then the merge: one `PlayerManager.cpp` + header from the partial and member files (merge
+   checklist in the same doc: layouts, globals in `_DATA` order, name clashes), compiled whole so the compiler makes the 5.9 KB
+   after 0x422974; then `port_file.py PlayerManager --apply` and `--full`. This is what moves the headline (about 36 KB).
 2. simVolumetric (35/40: the five functions with a `BitSet16` by value have a 0x74 phantom frame in retail; PROGRESS_LOG).
 3. `scripts/next_targets.py` top: simCoordDB, tedwindow (`SimTed` layout), scan, simTed (71/136), gOGLTx (needs OpenGL 1.1 declarations).
 4. Review the 51 names and 67 difference rows the parallel run recorded unreviewed; merge `PlayerManager_e*.h` into one header.

@@ -66,6 +66,10 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    Spelling questions (which cast, temporary, declaration or statement order reproduces a Borland pattern): put the
    candidates in a variants file and run `.venv/bin/python -I scripts/try_variants.py NAME FILE VARIANTS [--show REGEX]
    [--keep LABEL]`; a variant can change a header and the .cpp together (`@@@ recon/include/X.h` section).
+   For one function (especially one port_file cannot place, or when the summary line does not move): the same variants file
+   with `.venv/bin/python -I scripts/funcdiff_variants.py NAME FILE VARIANTS SYMBOL RETAIL_ADDR RETAIL_SIZE` (`FDS=1` for -S)
+   prints the funcdiff similarity per variant. Forms that mattered on Starsiege-only code: quirks C16-C21 (named locals, ternary,
+   own loop index, split conditions, declaration order, store-forwarding).
    A scratch compile outside the file: `calibrate.compile_at(src, outdir, calibrate.BASE)` and
    `.venv/bin/python -I scripts/objdis.py OBJ [SYMBOL]` (objdump cannot read these objects).
    **Stop rule:** when two rounds of variants do not move the first difference, park the file with its reason and take the

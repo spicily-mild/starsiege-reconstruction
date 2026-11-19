@@ -81,3 +81,42 @@ Per function (`blockmap.py`: strings each function loads, retail-named callees; 
 420de0    84                                    |  | calls: 
 420e34   348                                    | \\OV | calls: get, getManager
 ```
+
+## Merge checklist (written at the eleventh session's handoff, 2026-11-19)
+Every member except `processEvent` 0x41e00c is functional now (`tables/functional.csv`, files `PlayerManager_wip/wpma..wpmh/wpmb/
+wpmj/wpmm/wpms/wpmt.cpp`, events `_p1..p3`, `_e1..e7`). Each partial file declares its own stub `PlayerManager`/`PlayerRep`; the
+merged header must reconcile them. Known so far (all offsets from retail):
+- **PlayerManager (1260 B, vtable 0x6b8f3c):** +0x3c id = 0x273 (ctor); +0x4c int, bumped by `startTimeLimit` (wpmc `missionSequence`)
+  and by `missionEnd` (wpmm `missionEndCount`): one member, pick one name; +0x50 bool (wpmm `missionEnded`, wpmj: triggers message 4
+  to a joining player); +0x51 `missionStartRun`; +0x58 bool; +0x458 `Vector<int>` (wpmj `cdTracks`, sent in CDAudioCommandEvent);
+  +0x468 `Vector<PlayerRep*> clients`; +0x478 numTeamColumns; +0x47c/+0x490 `Vector<char*>` headers; +0x48c numPlayerColumns;
+  +0x4a0 curScoreSequence (starts at 1); +0x4a4/+0x4a5 bools; +0x4a8 `ScoreRep teams[4]` (ScoreRep has inline ctor and dtor);
+  +0x4d8 bool (starts true); +0x4dc `VectorPtr<char*> messageQueue` (template code is Vector<void*>'s, 0x402558).
+- **PlayerRep (0xe4 B; `PlayerManagerEvents.h` already calls it `PlayerManager::PlayerRep`):** +0 id; +4 name[64] and +0x44
+  address[32] (wpmj; the events header's `name[96]` is both); +0x64 name2/squad[64]; +0xa4 BYTE team mask; +0xa8 kills; +0xac
+  deaths; +0xb0 spawns; +0xbc `Vehicle *playerObj`; +0xc0 vehicle definition id; +0xc8 bool ready; +0xcc `ScoreRep scores`;
+  +0xd8 lastScoreSequence; +0xdc vehicleDataSize; +0xe0 `char *vehicleData` (`~PlayerRep() { delete [] vehicleData; }`).
+- **Globals of the file (in `_DATA` order; other files read them, so not `static`):** 0x6b764c bool, 0x6b7650 message counter,
+  0x6b7654 curMission[64], 0x6b7698 spawnLimit, 0x6b769c fragLimit, 0x6b76a0 timeLimit, 0x6b76a4 techLevelLimit, 0x6b76a8
+  combatValueLimit (float), 0x6b76ac massLimit, 0x6b76b0 teamCombatValueLimit, 0x6b76b4 teamMassLimit, 0x6b76b8 teamPlay, 0x6b76b9
+  dropInProgress (=1), 0x6b76ba allowMixedTech (=1), 0x6b76bb allowed-team mask, 0x6b76bc factoryVehOnly, 0x6b76c0 map view
+  offset (floats -4096, 4096: a statically initialised pair, so not a Point2F with a constructor), 0x6b76c8 a string pointer,
+  0x6b76d0 {1,2,4,8}, 0x6b76e0 and 0x6b7710: the `{0,0,0,0}` / `{1,1,1,1}` local-array templates of chooseTeam and onPlayerKilled
+  (compiler-made, in function order). Names from `$server::` variables are guesses 0.6 (PROGRESS_LOG).
+- **Inline event constructors** now in the headers: ServerPriorityMessageEvent, HudMapViewOffsetEvent (`Point2F offset`),
+  PlayerResumeEvent; the stubs in the wpm files (PlayerSelectVehicleEvent, PlayerInfoEvent, MissionEndNotifyEvent ...) must be
+  replaced by the header classes.
+- **RTTI pins** for the vehicle definitions are already in `tools/communal_pins.txt`; the merged file will also dynamic_cast to
+  Vehicle (0x40764c), SimGui::WaitRoomDelegate and others: check `scripts/find_pins.py PlayerManager` after the first relink.
+- **After 0x422974** (about 5.9 KB): static initializer, template instances, the events' deleting destructors (`vfunc_9`): these
+  come from the compiler when the whole file is compiled; compare them, do not write them.
+
+## processEvent 0x41e00c (6,660 B): overview for the next session
+`gfn.py data/ghidra_export_retail 0x41e00c` (804 lines). Three switches on the event type: `type - 0x456` (PlayerReady ->
+onPlayerReady 0x41fbd8, SelectVehicle -> setPlayerVehicle, PlayerInfo ...), `type - 0x45f` (ScoreColumn/Row/Request events ->
+wpms members, priority messages -> queueMessage + showPriorityMessageDialog, HudMapViewOffset -> setMapViewOffset, GameInfo ->
+setText 0x420e34 ...), and a SimMessageEvent switch on the low word (0 missionReset, 1/2 time warnings via 0x41b5d8, 3 missionEnd,
+4 enterWaitRoom, 5 focusServer, 6 quit, 8 showPriorityMessageDialog, 0xd ...). Large inline parts: the player add (PlayerSquad,
+`order(PlayerSquad, ...)`, GhostManager), the chat censor ($pref::ChatCensor, 0x5596a4), the debrief (`forceToDebrief`,
+playDemo). Strings and tags: `blockmap.py`. Work it in sections with `scripts/funcdiff_variants.py`; most callees are already
+named in the wpm files.

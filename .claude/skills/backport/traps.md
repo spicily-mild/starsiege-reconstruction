@@ -27,6 +27,10 @@ The file is at its address and a few bytes inside it differ: a constant or a fix
 - Otherwise read the instruction at that address in retail (`xref.py`, `funcdiff.py`): an external that resolved to another copy
   of an identical communal (trap 13) or a wrong data base.
 
+- **Three bytes after a partial file's `_DATA` differ (2026-11-19).** A partial object whose `_DATA` is shorter than a dword (one
+  `bool`) leaves linker padding after it, while retail has the 1999 compiler's zero padding before the next global of the same
+  file. Not fixable without inventing a variable: keep such a function `functional` until the file is whole (`PlayerManager_wpmd.cpp`).
+
 ## Code moved (triage section 3)
 - The file just before the first moved one **grew**: it lays out communals (inline/template functions) that retail has elsewhere.
   `.venv/bin/python -I scripts/find_pins.py OBJ` prints `tools/communal_pins.txt` lines for them. The linker lays a communal out with the
@@ -51,6 +55,10 @@ A step of -N at an anchor: N bytes too few were laid out in the span before it; 
 BSS anchors all shift together when uninitialised data before the first anchor changes size. Look for the first swapped file with
 a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with retail's range.
 
+- **Stub classes behind `dynamic_cast` emit type descriptors.** A stub (`class HercDefinition : public VehicleDefinition {}`) gives
+  the object communal `@$xt$...` descriptors and implicit destructors that retail keeps in another file; the relink then grows or
+  differs. Pin the descriptors to retail's addresses in `tools/communal_pins.txt` (address from `tables/rtti_classes_retail.csv`, column tpid).
+
 ## Compiler behaviour that looks like a bug in the port
 - Borland reloads a reference/pointer local before every use. A temp that is stored but whose target is then written directly
   through `this` matched as `T &r = (T &)member; (T &)member = v;` (ts_camera getTOS). `try_variants.py` finds such spellings.
@@ -59,6 +67,11 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - New patterns go into `docs/BORLAND_QUIRKS.md`.
 
 ## Tooling traps
+- **`port_file.py` verdict `DIFF ... length: candidate N B, retail M B` with M much larger** (e.g. 199 vs 3325): the retail size runs
+  to the next PLACED function. Check with `funcdiff.py OBJ SYM ADDR N` before working on it; it is usually identical.
+- **`match_status.csv` sizes can merge functions.** "0x41fa10, 1964 B" was three functions (a ghidra/blockmap boundary); look for
+  `ret` + padding in `retdis.py` output and `xref.py` callers of the gaps before treating a block as one function.
+- **An UNPLACED function** (no retail address in port_file) cannot be scored by `try_variants.py`: use `scripts/funcdiff_variants.py`.
 - `Error processing module G00.OBJ` from ILINK32 with no other message: a record of 32,768 bytes or more (quirk L8). The delinker now splits EXTDEF and PUBDEF; if it comes back, look for another long record (`omf.records`).
 - A VERDICT test must match `, 0 of them outside .reloc` with the comma (plain `0 of them` also matches `124130 of them`).
 - `tables/rtti_classes.csv`, the Ghidra export and `verified_matches.csv` use **1.004** addresses (reference builds only; retail 1.000 is the only target). Retail 1.000: `work/out1000/`,

@@ -1397,6 +1397,13 @@ Gate: check_state --full ALL CHECKS PASSED, matching unchanged. Open in the bloc
 initializer 0x422974; then the merge.
 
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
+**This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
+Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
+first); a 19-agent run (+12 files); then solo: ts_shadow, baseShadowRenderImage, simGame, simWorld, simInputPlugin, simSky,
+simPlanet, simGuiCanvas, simInput, gwBase, LS_Math, simInputDevice and others. 35 PlayerManager members are `functional`
+(byte-equal, waiting for the whole file). New tools: parallel_wrap, variant_sim, blockmap, retail_tables, class_history,
+split_verified, diff_1004; fixes to funcdiff (fixup operands), xref (callers), port_file. Quirks C12-C16.
+(moved from STATUS at the eleventh session's handoff)
 **What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
 - Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`
   (git bundles of both repos in `/mnt/c/starsiege_backup`; also a handoff step).

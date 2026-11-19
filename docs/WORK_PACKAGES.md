@@ -60,6 +60,8 @@ Gate: `check_state --full` ALL CHECKS PASSED with at least one partial-file line
 made to work in two sessions, record why and restrict partial files to runs with no virtuals and no `_DATA`.
 
 ### E1b. Next: the whole Starsiege PlayerManager file, then §6a tooling
+**State at the eleventh session's handoff (2026-11-19):** all members functional except `processEvent` 0x41e00c; the merge
+checklist and a processEvent overview are in `docs/E1B_PLAYERMANAGER_MAP.md` (last two sections). The paragraph below is older.
 State after the parallel run of 2026-11-18: all event classes are swapped in as partial files; 32 member functions are byte-equal
 (`tables/functional.csv`, files `PlayerManager_w*.cpp`); open are the rest of the 58 members, the three near misses (0x41cac8, 0x41de4c,
 0x41d86c), the static initializer, the destructors, CDAudio, and the merge into one source and header. Use the `parallel-run` skill.
