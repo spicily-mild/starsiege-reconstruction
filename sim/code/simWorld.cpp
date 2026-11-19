@@ -25,6 +25,7 @@ GUID SimWorld::gameGuid = { 0xaaaaaaaa, 0xe610, 0x11cf, { 0xb2, 0xa9, 0x44, 0x45
 SimWorld::SimWorld()
 {
    renderEnabled = true;
+   lastAdvanceTime = -1.0;   // reconstruction (retail 1.000, 0x58bf79): the 1999 member
 
    //resource manager object
 	manager.addObject(new SimResource );
@@ -73,10 +74,15 @@ void SimWorld::advanceToTime(double time)
    // wake up the delegate on every time slice
    // it hast to do its thing with the session
 
-   if(delegate)
-      SimMessageEvent::post(delegate, 0);
-   // send an end of advance update to all the packet stream clients...
-   SimMessageEvent::post(manager.findObject(PacketStreamSetId), float(time), 0);
+   // reconstruction (retail 1.000, 0x58c30d): the messages go out only when the time changed (lastAdvanceTime, a 1999 member)
+   if (lastAdvanceTime != time)
+   {
+      lastAdvanceTime = time;
+      if(delegate)
+         SimMessageEvent::post(delegate, 0);
+      // send an end of advance update to all the packet stream clients...
+      SimMessageEvent::post(manager.findObject(PacketStreamSetId), float(time), 0);
+   }
 	manager.advanceToTime(time);      // move time forward
 }
 
