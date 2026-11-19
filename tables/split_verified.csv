@@ -126,6 +126,7 @@ recon/console/code/tagDictionary.cpp,tagDictionary.obj,0x5ce40c,0x5ceb04,0x6f9e7
 recon/console/code/console.cpp,console.obj,0x5d387c,0x5d4d5c,0x6fb548,0x6fb8b8,5
 recon/console/code/consoleInternal.cpp,consoleInternal.obj,0x5d4d5c,0x5d6424,0x6fb8b8,0x6fba50,3
 recon/console/code/eval.cpp,eval.obj,0x5d6424,0x5d7e78,0x6fba50,0x6fbae4,3
+recon/console/code/scan.cpp,scan.obj,0x5d7e78,0x5d8898,0x6fbae4,0x6fd638,1
 recon/terrain/code/grdBlock.cpp,grdBlock.obj,0x5d8898,0x5dc8dc,0x6fd638,0x6fd794,8
 recon/terrain/code/grdcollision.cpp,grdcollision.obj,0x5dc8dc,0x5df4b0,0x6fd794,0x6fd800,3
 recon/terrain/code/grdEdgeTable.cpp,grdEdgeTable.obj,0x5df4b0,0x5e0754,,,1

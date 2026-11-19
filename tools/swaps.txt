@@ -255,3 +255,4 @@ recon/common/code/baseShadowRenderImage.cpp 661100 712c6c
 recon/sim/code/simGame.cpp 58c97c 6ed608
 recon/sim/code/simWorld.cpp 58bf50 6ed364
 recon/simobjects/code/simInputPlugin.cpp 59c260 6f0f38
+recon/console/code/scan.cpp 5d7e78 6fbae4

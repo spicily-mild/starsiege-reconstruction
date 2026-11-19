@@ -1510,6 +1510,37 @@ Names below are GUESSES with the note as evidence (not verified):
 Step 3 (functions changed 1.000 -> 1.002) skipped: the rebuilt 1.002 exe has a shifted layout (3453952 B vs 3442688 B, thousands of raw
 byte differences), so a diff needs the pairing as in diff_1004.py; left open. Scripts used: ad hoc string-xref scan (scratch only).
 
+## 2026-11-19, thirteenth session (3): simVolumetric's five frames narrowed down (still 35/40, not swapped)
+- Where the gap is: in all five functions the unused block sits directly above (at higher addresses than) the BitSet16 / flags
+  local: write `toggles` ebp-0x78, gap -0x74..0; drawCube `faces` ebp-0x76, gap above; inspectRead `newFlags` [esp], gap from
+  esp+2 up to the next local; packUpdate `toggles` ebp-0x7e (flagsGet temp -0x80), gap 0x64 between it and the float temps at
+  -0x18..-0xc, which match retail. So the size varies (0x74 in four, 0x64 in packUpdate): retail reserves extra space next to each
+  BitSet16 class local; this build never does.
+- Ruled out (scratch tests, `work/ra/b1..b3.cpp`, and `write` variants): BitSet16 spellings (`= flagsGet() & ALL`, `(...)`, default +
+  assign, copy, `UInt16`); options `-x`, `-x -xd-`, `-v`, `-Od` (no space); a 116-byte local in an inline ctor (eliminated); a
+  116-byte initialized `char[]` in a preceding function (no stale effect). Layout rules seen: scalars go to the top of the frame,
+  inner-block arrays and unused or dead locals to the bottom; a 116-byte array declared first at function scope puts `position`
+  exactly at retail's ebp-0x84 but `toggles` stays at the top (a scalar), so in retail the flags local is laid out as an object with
+  a large reserved size, not as a scalar. Open: what in the 1999 headers makes BCC32 reserve 0x64-0x74 bytes beside a BitSet16
+  (1999 bitset.h unknown; quirk C10 family).
+
+## 2026-11-19, thirteenth session (4): partial swaps of PlayerManager around processEvent/missionStart: not possible
+- Idea: swap the 131 exact functions of the merged PlayerManager.cpp as partial files (F1) around the two open ones. Literal
+  ownership (fixups per function, merged object): missionStart's only literal "onMissionStart" is 0x6b8472-0x6b8481 and
+  processEvent's are 0x6b85c6-0x6b874d, both off a dword, so cuts would have to move to the aligned literal starts (initScoreBoard
+  +0xd80, removeClient +0xea4, cycleToNextMission +0xf24, sendPlayerInfo +0x1188; about 7-8 KB in three parts).
+- Blocker found with a trial head part (0x41b64c-0x41c03c, all 15 functions EXACT, scratch file deleted): its `_DATA` cannot be
+  produced alone. The head of the file's `_DATA` holds initializer data of later functions: processEvent's local
+  `names[4]` source at 0x6b76f0 (pointers to its literals at 0x6b86b7...) and a table of code/data pointer pairs at 0x6b830c
+  (0x423634/0x6b512c, ...). So PlayerManager swaps only as the whole file; E1b stays as planned.
+
+## 2026-11-19, thirteenth session (5): scan swapped in (252 lines; matching 998,360 B = 35.986%, +2,592 B)
+- port_file placed CMDlex at 0x5d7de8 ("prev"), which is the previous file's RTTI data and deleting destructor; retail CMDlex is
+  at 0x5d7e78 (found by its prologue bytes). Two 1999 differences from the Tribes lex output: the 12 keyword actions only
+  `return(rwX);` (Tribes sets `CMDlval.i = lineIndex` first: 144 B), and CMDerror's message is 66 '*', a space, then
+  "%s Line: %d - SYNTAX ERROR." (literal 0x6fd5d6). With both: 6/6 EXACT, WHOLE, `_TEXT 5d7e78 _DATA 6fbae4` (lex tables equal).
+  Rows in differences_1999.csv. Gate: check_state --full ALL CHECKS PASSED, 251 recon files, 0 outside .reloc.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
