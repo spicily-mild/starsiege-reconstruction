@@ -438,8 +438,11 @@ protected:
    // reconstruction (retail 1.000): retail 1.000 has one more byte flag here, so fUseAnimation/fUseDetails/fUseOverride sit at
    // 0x9d/0x9e/0x9f (Tribes: 0x9c-0x9e); size unchanged (264 B, the byte uses padding). ShapeInstance::init sets it to 1
    // after fUseDetails (0x61deba); Vehicle (0x4684c3) clears it on its ESShapeInstance when a data block byte (+0x112) is set.
-   // No reader found; name unknown.
-   bool                       unk_9c;
+   // Reader: TS::matrenderNTU (0x60d1ee, ts_matRender.cpp) toggles the z-test around a translucent texture only when it is set.
+   // Name GUESS (0.3), from that use. Public here so ts_matRender.cpp can read it (access does not change the layout).
+public:
+   bool                       fTranslucentZTest;
+protected:
    bool                       fUseAnimation;
    bool                       fUseDetails;
    Int8                       fUseOverride;

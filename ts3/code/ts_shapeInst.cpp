@@ -1761,7 +1761,7 @@ void ShapeInstance::init()
    fAlwaysAlpha = false;
    fUseAnimation = true;
    fUseDetails = true;
-   unk_9c = true;   // reconstruction (retail 1.000): retail 0x61deba; see recon/include/ts_shapeInst.h
+   fTranslucentZTest = true;   // reconstruction (retail 1.000): retail 0x61deba; see recon/include/ts_shapeInst.h
 
    fNodeInstanceList.setSize( fpShape->fNodes.size() );
    fTransformList.setSize( fpShape->fNodes.size() );
