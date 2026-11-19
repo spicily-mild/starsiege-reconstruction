@@ -39,6 +39,8 @@ Next: function-granular swaps (F1) -> the pilot with two data points and a decis
 **Pilot result (same session):** F1 and E1 done; 38 small Starsiege-only functions matched at a median of 1 compile and a 1,096 B one in
 12; decision: Starsiege-only code is the main line, worked whole file by whole file in address order (E1b), then the §6a brief
 generator and queue. The limit is integration (data cuts, file statics), not code generation.
+**Evidence added (2026-11-18):** the official patch notes (1.000 -> 1.003/1.004) as name and intent evidence for 1.000 code,
+with the functions each patch changed (`WORK_PACKAGES.md` P1; needs the README text from the owner).
 Reasons (numbers in `WORK_PACKAGES.md` §2): the back-port queue holds about 150 KB (about 5 points); 1.18 MB of unstarted game
 code has no Tribes class; 339 functions of 1 KB or more hold 45% of the unstarted bytes, so a pilot on small event functions alone
 would be too optimistic; and the game half's units are guessed class runs of up to 77 KB, where a whole-file gate lets one

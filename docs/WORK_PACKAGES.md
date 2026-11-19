@@ -46,6 +46,7 @@ stood before the rewrite"; nothing in them is left to do.
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
 | H1 | agents and parallel work: **DONE** (agent definitions, per-agent work folders, flock) | tested with two runs at once |
+| P1 | official patch notes as name and intent evidence for 1.000 (waits on the owner for the text) | `tables/patch_notes.csv` filled, names recorded |
 
 ### F1. Function-granular swaps: DONE 2026-11-18 (tenth session; rules in `HARNESS.md`, last section)
 Goal: a file whose functions are only partly reconstructed can still be integration-verified. A swaps line names a recon source
@@ -92,6 +93,28 @@ A play check (the relinked exe run with the function swapped) upgrades nothing b
 Steps: let `scripts/status_update.py` (or the tool that writes `match_status.csv`) accept a list `tables/functional.csv`
 (`addr, file, reason, checked`) and set the status from it; report the count separately in the figures block.
 Gate: one function recorded `functional` and shown in the figures block. Stop rule: none (small tooling task).
+
+### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; waits on the owner)
+Goal: use Dynamix's patch notes (1.000 -> 1.002/1.003/1.004) to name and explain retail 1.000 code. This changes no target bytes; it
+serves names, roles and the "is this bug intended" question.
+- **Have:** the official patches in `data/archive` (`s1000to1003usa.exe`, `s1000to1004_usa.exe`/`_uk.exe`, `s1002to1003usa.exe`,
+  `s1002to1004_oem.exe`, `s1003to1004_usa.exe`, vault `sspatch1002US.exe`), RTPatch format (`patchw32.dll`). Their notes are
+  `README_1.txt`..`README_3.txt`, packed and compressed inside them; no installed copy is in `data/`. `DynamixStarsiege/readme.txt`
+  is the community 1.003r/1.004r release (not Dynamix notes).
+- **Needs from the owner (one of):** the README files from an installed, patched game on an old PC; or the owner runs
+  `s1000to1003usa.exe` and `s1003to1004_usa.exe` on a scratch copy of the 1.000 install (sessions never run the patch programs),
+  which also gives official 1.003/1.004 exes; or public copies of the 1999 notes. Put them under `data/patch_notes/`.
+- **Steps once the text is there:** (1) one row per note in `tables/patch_notes.csv` (`version, note, strings/terms, retail
+  functions, confidence`); (2) match each note's terms against retail strings and functions (`scripts/blockmap.py`,
+  `scripts/xref.py`, the retail console-command and script-callback tables); (3) where a patched exe exists, list the functions
+  that changed per patch step (instructions compared as in `scripts/diff_1004.py`) and pair notes with changed functions;
+  (4) record names as guesses with the note as evidence (recon comment, `differences_1999.csv` names column, PROGRESS_LOG);
+  (5) mark retail bugs a later patch fixed as "intended in 1.000" in the recon comment, so nobody "fixes" them from Tribes.
+- **Uses:** naming Starsiege-only functions (with the scripts, E1b); explaining retail-only differences (e.g. the ScrollCtrl/Control
+  members absent in retail and the demo but present before and after); choosing which 1.004 functions need work later (1.004 work
+  stays paused until 1.000 is complete).
+Gate: `tables/patch_notes.csv` exists with every note of the available READMEs, and each note has retail functions or "none found".
+Stop rule: notes that name nothing findable get "none found"; no guessing beyond the strings.
 
 ### B3. Back-port queue (filler)
 Run `python3 -I scripts/next_targets.py` and take the top unparked file; the backport skill has the loop. Known leads: ts_shadow

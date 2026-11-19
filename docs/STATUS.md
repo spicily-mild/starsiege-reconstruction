@@ -51,6 +51,7 @@ ts_shadow API), simVolumetric (frames 0x74 larger: probably a 1999 inline), scan
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
+**Pending owner questions:** the official patch notes (README_1..3 inside the patches; `WORK_PACKAGES.md` P1): copy them from
+an installed patched game, run the patches on a scratch 1.000 install, or give public copies. Commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936G free.
