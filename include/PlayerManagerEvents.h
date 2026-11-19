@@ -28,6 +28,15 @@ public:
 class PlayerResumeEvent : public SimEvent
 {
 public:
+   PlayerResumeEvent() {}
+   // inline in retail 0x41fbd8 (PlayerManager_wpmh.cpp): type 0x462, guaranteed, ordered, to the PlayerManager of `managerId`
+   PlayerResumeEvent(int managerId)
+   {
+      type = 0x462;
+      flags.set(SimEvent::Guaranteed);
+      flags.set(SimEvent::Ordered);
+      address.set(PlayerManagerId, managerId);
+   }
    DECLARE_PERSISTENT(PlayerResumeEvent);
 };
 
