@@ -123,6 +123,7 @@ recon/landscape/code/LS_Cmplx.cpp,LS_Cmplx.obj,0x5ea858,0x5ead54,0x6fe0e8,0x6fe1
 recon/landscape/code/LS_Exec.cpp,LS_Exec.obj,0x5ead54,0x5eb68c,,,1
 recon/landscape/code/LS_Fill.cpp,LS_Fill.obj,0x5eb68c,0x5eba60,0x6fe180,0x6fe1e8,1
 recon/landscape/code/LS_Fltr.cpp,LS_Fltr.obj,0x5eba60,0x5ee73c,0x6fe1e8,0x6fe748,3
+recon/landscape/code/LS_Math.cpp,LS_Math.obj,0x5eeca0,0x5ef3c8,0x6ff018,0x6ff1d0,2
 recon/landscape/code/LS_Stack.cpp,LS_Stack.obj,0x5ef3c8,0x5ef994,0x6ff1d0,0x6ff240,2
 recon/landscape/code/ls_block.cpp,ls_block.obj,0x5ef994,0x5efa18,,,1
 recon/landscape/code/LSEditor.cpp,LSEditor.obj,0x5f2ab8,0x5f4758,0x6ff4a8,0x6ffc04,4

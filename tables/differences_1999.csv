@@ -83,3 +83,5 @@ simGuiTestButton.cpp,SimGui::TestButton::onRender,0x5bdfd0,"colours: back 7, ins
 simInputDevice.h,SI_DEVICE/SI_MOUSE/SI_KEYBOARD/SI_JOYSTICK,0x58f9a2,"DirectInput 5 device types (DIDEVTYPE_*: 1, 2, 3, 4; dinput.h version 0x0500)",DirectInput 8 names (DI8DEVTYPE_*),,"SimInputManager::enumerate pushes 2, 3, 4",,,
 simInput.cpp,SimInputManager::enumerate,0x58f98c,EnumDevices with DIDEVTYPE_MOUSE/KEYBOARD/JOYSTICK,DI8DEVTYPE_*,,"retail pushes 2, 3, 4",,,
 gwBase.cpp,GWWindow::windowProc,0x5663b4,no WM_POWERBROADCAST case,denies APM suspend (BROADCAST_QUERY_DENY),,"no 0x218 compare and no 0x424d5144 in retail; 167/167 exact, swapped",,,
+LS_Math.cpp,fmin/fmax (inline),,file-local inline fmin/fmax (BC5 has none),commented out (uses the C runtime's),,LS_Math 12/12 exact; swapped,,,
+simTed.cpp,SimTed::adjustControlPoint,,sqrt (no sqrtf in BC5),sqrtf,,compiles; not yet matched (71/136),,,
