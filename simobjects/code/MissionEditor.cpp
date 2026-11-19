@@ -1368,8 +1368,8 @@ void  MissionEditor::rotateObject( SimObject *obj, EulerF& rot, EulerF& snap )
 
 void MissionEditor::RenderImage::render( TSRenderContext &rc )
 {
-	// XXX This is not a good idea (looping through target
-	// manager on the other thread).
+   bool containerRender = SimGame::isContainerRender; SimGame::isContainerRender = false;   // 1999 (retail 0x69d345-0x69d351; restored at 0x69d674): flag name is a guess, see recon/include/simGame.h
+	// XXX This is not a good idea (looping through target manager on the other thread).
    for (SimSetIterator i(targetManager); *i; ++i)
    {
       SimObjectTransformQuery objQuery;
@@ -1404,7 +1404,7 @@ void MissionEditor::RenderImage::render( TSRenderContext &rc )
             }
          }
       }
-   }   
+   }   SimGame::isContainerRender = containerRender;   // 1999 (retail 0x69d670)
 }
 
 bool MissionEditor::onSimRenderQueryImage(SimRenderQueryImage *query)
@@ -1690,7 +1690,7 @@ void MissionEditor::onCommand( int id, HWND hwndCtl, UINT codeNotify )
          {
             SimObject *obj;
             if ( (obj = getSelectedObject()) != NULL )
-               if ( IDOK == MessageBox( hWnd, avar("Save %4i,\"%s\", %s?",obj->getId(),obj->getName(),obj->getClassName()), "Saving Macro", MB_OKCANCEL ) )
+               if ( IDOK == MessageBox( hWnd, avar("Save %4i,\"%s\", %s?",obj->getId(),obj->getName(),typeid(*obj).name() /* 1999: retail 0x69e052-0x69e078 names the class with typeid (quirk C8); Tribes: obj->getClassName() */), "Saving Macro", MB_OKCANCEL ) )
                {
                   state.set(SimTreeView::STV_MODIFIED);  // fake it into thinking it needs to save
                   state.set(SimTreeView::STV_UNTITLED);  // fake it into thinking it needs to save
