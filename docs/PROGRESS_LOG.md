@@ -1554,6 +1554,18 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
 - simTed.cpp with the same header: 116 of 133 EXACT/CALLS (was 71 of 136 with other placements); 17 left (init, adjustCornerAction,
   mouseAction, terrainAction, drawMouseShadow, newLandscaper `new` size 0x4cc vs 0x49c, InfoArray::add, ...).
 
+## 2026-11-19, thirteenth session (7): simTed swapped in (253 files; matching 1,039,884 B = 37.483%, +32,764 B)
+- From 71/136 to 125/125 WHOLE (`_TEXT 64f4b4 _DATA 70f154`), all from retail evidence (rows in differences_1999.csv):
+  SimTed has no `mouseProcessAction` (mouseAction keeps a local index, taken from mouseL/RButtonAction on every call, paste when
+  floating, no reset) and no `drawNeighbors` (drawMouseShadow always adds the neighbour brushes; grabPoint stays at +0x26c by
+  alignment); init registers no "adjustHeight" and sets no delete notify on ConsoleScheduler; onDeleteNotify, adjustHeightAction,
+  terrainAction and mirrorTerrain are not in the 1999 file (1.004 has the last two before pointValid); adjustCornerAction and
+  adjustControlPointAction use fixed factors 0.25 / 0.2 instead of $TED::mouseAdjustValue; LSMapper is 1,180 B in 1.000
+  (class_history; 1,228 in 1.004 = Tribes): no terrainTypeList/textureList/commandList, new private `recon/include/LSMapper.h`.
+- Method that found most of it: port_file placement hints ("UNPLACED after X") plus reading what retail has at the next address
+  (getActionInfo after init, pointValid after fillSelection).
+- Gate: check_state --full ALL CHECKS PASSED, 253 recon files, 0 outside .reloc (tedwindow still equal with the changed simTed.h).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions

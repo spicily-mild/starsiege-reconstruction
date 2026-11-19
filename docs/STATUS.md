@@ -6,14 +6,14 @@ outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing push
 in progress (no uncommitted swaps line, no parked experiment).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 251 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 09:50, 252 swapped files): PASS, identical outside .reloc
-- from source: 252 files: 1017032 B = 36.66% of game code, 116779 B = 27.88% of game data from source
-- status table: functions: functional 59, lib 701, matching 5554, unstarted 7062
-- status table: BYTES matching: 1007120 of 2774280 reconstructable (36.302%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 252 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 09:57, 253 swapped files): PASS, identical outside .reloc
+- from source: 253 files: 1049841 B = 37.84% of game code, 118499 B = 28.29% of game data from source
+- status table: functions: functional 59, lib 701, matching 5681, unstarted 6935
+- status table: BYTES matching: 1039884 of 2774280 reconstructable (37.483%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 114, same order as retail: 114
+- reloc pages fully inside recon files 120, same order as retail: 120
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 
