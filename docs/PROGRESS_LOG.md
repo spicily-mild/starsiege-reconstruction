@@ -1126,3 +1126,12 @@ declarations in `recon/include/PlayerManagerEvents.h`.
   `check_state --full` about 105 s -> 45 s (library placement cached in `work/cache/`; the rest is Python disassembly in the
   delinker, not Wine or RAM: WSL settings need no change). Caching the delinked library parts could halve it again (not done).
 
+
+## 2026-11-18, tenth session: "1999" relabelled as "retail 1.000"; 1.004 status per difference
+"1999" in the differences table and recon comments meant only "what retail 1.000 shows"; 1.003/1.004 are 1999 builds too and some
+differ (GridBlock 268 B in 1.000, 272 B in 1.004: the cover bitmap came during 1999). Now: column `retail_1000`, recon comments
+"reconstruction (retail 1.000)" (125) and "// retail 1.000:" (10), terms in CLAUDE.md. `scripts/diff_1004.py` fills `in_1004` from the
+unpatched Aug 1999 exe (RTTI size and vtable length for layout rows; instructions of the paired function, addresses masked, for code
+rows): 26 same, 19 differs, 4 unclear (equal start, 1.004 list size disagrees), 28 unknown (no 1.004 pair or no address).
+`differs` says only that 1.004 changed the code, not that it took the Tribes form. Not done: the pre-release builds (Jan 1998 to
+Jan 1999) per row, which would date each change. check_state --full ALL CHECKS PASSED (comments only).

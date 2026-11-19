@@ -59,6 +59,10 @@ Scripts expect to run from `work/` with `bin/` and `out/` beside them (see `docs
 - Target exe: `data/builds/Starsiege_1000_retail.exe` (unmodified CD build). **Retail 1.000 is the only target**
   (owner, 2026-11-18). Every other build (1.003, 1.004, the Action Pack exe, demos, pre-releases, tools) is reference only:
   use it for names and evidence, never as something to match. New tools default to retail addresses.
+- **Terms:** "retail 1.000" is what the target exe shows; that is the evidence for every difference we record. Do not write "1999"
+  for it: 1.003, 1.004 and the Aug 1999 Action Pack build are 1999 too and some already differ. `tables/differences_1999.csv`
+  (name kept) column `retail_1000` is what 1.000 shows, `tribes` the Tribes form, `in_1004` whether the unpatched 1.004 still shows
+  the 1.000 form (`scripts/diff_1004.py`). "The 1999 file/scripts" means the original Starsiege source or data, which is fine.
 - Compiler: Borland C++ 5.02 under Wine via `tools/bcc32`; assembler **TASM32 5.2** via `tools/tasm32` (byte-identical for 26
   Tribes `.asm` segments, `docs/TOOLCHAIN.md`); linker **ILINK32** via `tools/ilink32` (calibrated:
   `docs/TOOLCHAIN.md`; the plan's TLINK32 assumption was wrong, see there).

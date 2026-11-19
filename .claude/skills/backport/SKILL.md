@@ -60,7 +60,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`.
 4. Edit the recon file until the table is empty. A class layout or declaration change goes into a **private header copy**:
    `cp tribes/darkstar/<Lib>/Inc/X.h recon/include/X.h` (searched before the Tribes headers), change it there, comment every
-   1999 difference with its retail address, and check the size: `scripts/sizeof_probe.py X.h CLASS` against
+   retail 1.000 difference with its retail address, and check the size: `scripts/sizeof_probe.py X.h CLASS` against
    `grep ',CLASS,' tables/rtti_classes_retail.csv` (`--members CLASS` for offsets; a private nested class cannot be probed).
    A header change reaches every swapped file that includes it: only `check_state --full` clears it.
    Spelling questions (which cast, temporary, declaration or statement order reproduces a Borland pattern): put the
@@ -80,8 +80,8 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    After a passing relink, `.venv/bin/python -I scripts/reloc_pages.py`: every page fully inside recon files must keep retail's `.reloc`
    order; one that differs means the file's fixup targets differ from the 1999 object even though its bytes match.
    A parked line needs the file's real first address (from `port_file.py NAME --all`), never a typed guess.
-6. Record every 1999 difference (what retail shows, what you inferred, the address) in `docs/PROGRESS_LOG.md`, as a row of
-   `tables/differences_1999.csv` (descriptions only, no source text; a guessed name is marked as a guess) and in a comment in
+6. Record every retail 1.000 difference (against Tribes) (what retail shows, what you inferred, the address) in `docs/PROGRESS_LOG.md`, as a row of
+   `tables/differences_1999.csv` (then `.venv/bin/python -I scripts/diff_1004.py` fills `in_1004`; descriptions only, no source text; a guessed name is marked as a guess) and in a comment in
    the recon file; a new compiler pattern in `docs/BORLAND_QUIRKS.md`. Then `python3 -I scripts/status_update.py` (figures
    block of STATUS) and the `handoff` skill's step 6 (commit both repos).
 
