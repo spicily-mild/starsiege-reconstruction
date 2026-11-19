@@ -1839,3 +1839,53 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   TRIBES"), two ZED editing notes). R-006 (no `.pdb`/`.map`/`.tds` in its archive), R-007, R-008, R-009 done; R-005 (Tribes zips) and
   R-011 (complete copies of the four cut-short archives) still open.
 
+## 2026-11-19: paragraphs of STATUS.md about the thirteenth and fourteenth sessions, moved here at the fourteenth session's handoff
+**Fourteenth session so far: the inbox review is done** (`docs/INBOX_REVIEW_2026-11-19.md`; PROGRESS_LOG fourteenth (1)).
+Finds: `Tribes.exe` of the Tribes demo (Aug 1999, the first Tribes build here), the Dynamix source `remapArt.cpp` with shipped
+`RemapArt.exe` builds, more Dynamix tool builds (no symbols: the `.pdb` files are missing), and the scripting agent's command
+reference joined to retail (`tables/cs_command_reference_retail.csv`). Picks in `data/inbox_picks/`. Plan pages for the owner to
+hand over: `docs/AGENT_PLAN_ARCHIVE.md` and
+`docs/AGENT_PLAN_SCRIPTING.md`. New tools in HARNESS.md (last section); four new cheap items in WORK_PACKAGES §4a.
+Second look the same day (owner added the SS.PW collection, 25.9 GB in the inbox, indexed in place: report §6): nothing new for the
+reconstruction; the retail target's sha256 is confirmed by a second disc image (`starsiegedisk1.iso`).
+
+**The three projects (owner, 2026-11-19: the two other agents may be restarted on this machine).** `docs/THREE_PROJECTS.md`
+compares the plans, gives each subject one owner and proposes an exchange folder; the task pages `docs/AGENT_PLAN_*.md` are
+rewritten as scope definitions. **Personal-data rule revised by the owner (2026-11-19, in `CLAUDE.md`):** handles, group names, public figures and the e-mail
+addresses people published with their handle are kept and publishable; only phone numbers, physical addresses and anything
+shared with malicious intent are not; memorials are preserved whole and with respect. The archive agent's register stands as it is (my earlier "mixes persons and groups" finding was a misreading).
+**Exchange folder (owner approved, 2026-11-19): `C:\starsiege_exchange`** (`/mnt/c/starsiege_exchange`): `README.md` with the rules,
+`from_reconstruction/` (53 files, `MANIFEST.csv`, `REQUESTS.md` R-001 to R-010), empty `from_scripting/` and `from_archive/`.
+**At the start of a session:** `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` (new drops, requests
+open for us); if anything is new, skill `inbox-intake` step 6 (`exchange_import.py`, answer, `export_for_agents.py`). Instruction pages
+for the two other projects and the working-together review: `docs/AGENT_PLAN_*.md`, `docs/THREE_PROJECTS.md` §9 (owner decisions §8).
+Tools and skills given to the other two (60 files in the exchange folder) and what this machine still lacks for them: THREE_PROJECTS §11.
+File-loss audit and fixes: THREE_PROJECTS §10. Backups: git bundles now in `C:\starsiege_backup\reconstruction\`; the 10 GB of inputs
+under `data/` wait for the owner's backup location (`python3 -I scripts/backup_data.py DEST`). A guard hook blocks writes into the
+other projects' folders and the inbox (`.claude/hooks/other_projects.txt`). **All three projects run in WSL (owner, 2026-11-19):**
+archive at `/home/olli/claude/starsiege-preservation`, scripting at `/home/olli/claude/starsiege-scripting/starsiege` (the owner unpacks
+them with the commands on the instruction pages §0; not yet done when this was written). New inbox files or a new snapshot: skill `inbox-intake`
+(`scripts/inbox_pass.py`, one command per pass). Overlap decisions: accepted for now, nothing is deleted, to be
+reviewed with the owner (THREE_PROJECTS §2, §8).
+
+**Previous session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
+(35.893% -> 38.658%; 1,089,368 B = 39.267% after the sync fix below), 250 -> 259 files: scan, tedwindow, simTed (+32.8 KB), LSMapper, tedPlugin, LSPlugin, LS_IO, ts_matRender,
+gsdevice. Most came from 1999 layouts and features found in retail: SimTed without mouseProcessAction/drawNeighbors, LSMapper
+1,180 B (new private headers `recon/include/simTed.h`, `tedwindow.h`, `LSMapper.h`), functions/commands absent in 1.000 (checked by
+string search of the exe), 1999 literals (tedwindow compiled Feb 20 1999 17:09:39). Quirks C25 (register-candidate ranking, from
+processEvent) and C26 (a scalar's declaration point decides its slot). P1 done (Sonnet agent, `tables/patch_notes.csv`).
+Ruled out: partial swaps of PlayerManager around processEvent/missionStart (its `_DATA` head holds processEvent's initializers).
+Tools added at the end: find_in_retail, absent_check, class_layout, offset_pairs (HARNESS.md), probes kept in `scripts/probes/`;
+the status sync now credits rows covered by touching swapped files (39.267%). Open: reloc pages now
+127 inside recon files, 126 in retail order (was 112/112): not investigated, the check passes.
+
+## 2026-11-19, fourteenth session (15): handoff
+- `docs/COLLABORATION.md` (new, exported): the operating manual for the three projects: folders, shared places, the protocol in five
+  lines, every tool and skill with who uses it, the common rules, how the protocol is changed, the traps met. `THREE_PROJECTS.md`
+  keeps the reasons and the history. `CLAUDE.md` points to both.
+- Handoff skill: the backup folder is `/mnt/c/starsiege_backup/reconstruction/`; new step 6a (re-export and check the exchange).
+  `NEXT_SESSION_PROMPT.md`: the exchange check after `check_state`. STATUS rewritten for the restart of reconstruction work (69 lines;
+  the session paragraphs moved to the entry before this one).
+- `tools/check_state --full`: ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`. No reconstruction code changed this
+  session; the figures are those of the thirteenth session (1,089,368 B, 39.267%).
+

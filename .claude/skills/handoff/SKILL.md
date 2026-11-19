@@ -27,7 +27,11 @@ description: End-of-session routine for the Starsiege project - verify the commi
 5. **`docs/NEXT_SESSION_PROMPT.md`**: change it only when the way to start a session changed (it must not repeat figures).
 6. **Commit both repos, never push.** Top level: docs, tables, scripts, tools, `.claude/`. `recon/` is its own private repo: commit it
    separately. Never commit `tools/swaps.txt` unless step 1 passed with it. Commit messages state the verified figure.
-   Then `sh tools/backup_repos.sh` (git bundles of both repos in `/mnt/c/starsiege_backup`, outside the WSL disk image; last 10 kept).
+   Then `sh tools/backup_repos.sh` (git bundles of both repos in `/mnt/c/starsiege_backup/reconstruction/`, outside the WSL disk image;
+   last 10 kept, each with a `.sha256`; it warns if the previous bundle changed).
+6a. **Exchange** (since 2026-11-19, `docs/COLLABORATION.md`): if a session changed an exported table or tool, rerun
+   `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`; then
+   `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. Note new or open requests in STATUS.
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
 Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;

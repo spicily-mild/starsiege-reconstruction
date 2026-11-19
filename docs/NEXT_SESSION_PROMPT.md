@@ -1,4 +1,4 @@
-# Prompt for the next session (written 2026-11-18, eighth session; updated 2026-11-19, end of the tenth)
+# Prompt for the next session (written 2026-11-18, eighth session; updated 2026-11-19, end of the fourteenth)
 
 Start Claude Code inside WSL2 Ubuntu (`wsl`, then `cd ~/claude/transfer/linux_kit/starsiege && claude`) and paste the block below.
 It holds no figures on purpose: they are in `docs/STATUS.md`, written by `python3 -I scripts/status_update.py`.
@@ -13,6 +13,10 @@ when a step points at them.
 First run `tools/check_state --full > work/check_full.log 2>&1` in the background (about 1 minute). It must end with
 ALL CHECKS PASSED and the line with ", 0 of them outside .reloc" (with the comma). If it does not, run
 `python3 -I scripts/relink_triage.py`, report what it shows, and change nothing else.
+
+Then run `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction`: if it lists new files or requests
+open for us, handle them first with the inbox-intake skill (step 6), briefly; otherwise go on. Copies, unpacks and backups go
+through the verified-copy skill (this machine flips bits now and then; docs/STATUS.md).
 
 Then work down the "Next" list in docs/STATUS.md (or, when the owner asks for cheap work, the list in docs/WORK_PACKAGES.md
 §4a) with the backport skill (its loop names the tools: next_targets.py,

@@ -25,6 +25,7 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'tables/code_analysis_names_retail.csv', 'hand-decoded function names (guesses with confidence), both address sets'),
  ('scripting', 'docs/RECORDING_FORMAT.md', 'recording file format'), ('scripting', 'docs/SAVEGAME_FORMAT.md', 'savegame format'),
  ('scripting', 'docs/VEHICLE_CONFIG_FORMAT.md', 'vehicle file format'), ('scripting', 'docs/AI_BAYES_NETS.md', 'AI networks'),
+ ('both', 'docs/COLLABORATION.md', 'the operating manual for working together: places, protocol, tools, skills, rules, traps'),
  ('both', 'docs/THREE_PROJECTS.md', 'the three plans compared, who owns what, how to exchange'),
  ('archive', 'docs/AGENT_PLAN_ARCHIVE.md', 'task page for the archive agent (the owner hands it over)'),
  ('scripting', 'docs/AGENT_PLAN_SCRIPTING.md', 'task page for the scripting agent (the owner hands it over)'),

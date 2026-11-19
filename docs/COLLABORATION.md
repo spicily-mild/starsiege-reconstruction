@@ -1,0 +1,91 @@
+# Working with the two other Starsiege projects: the operating manual (2026-11-19)
+
+One page for any agent of the three projects (and the owner) that needs to work with the others. The reasons, the review and the
+history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to all three (`from_reconstruction/both/docs/`).
+
+## 1. The three projects (all in WSL on the same Windows 11 PC, one owner, one token limit)
+| project | folder | owns | exe version it speaks |
+|---|---|---|---|
+| reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ private `recon/`) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
+| scripting | `/home/olli/claude/starsiege-scripting/starsiege` | the `.cs` language as a writer meets it, checkers, skills, tutorials, the in-game test map | 1.004 (what players run) |
+| archive | `/home/olli/claude/starsiege-preservation` | what exists and where it came from: captures, manifest, catalogues, wanted list, the register of people and groups | all versions |
+Rule: one owner per subject. Before working something out that belongs to another project, look it up there (§4) or ask (§3).
+
+## 2. The shared places
+| place (WSL path) | what | who writes |
+|---|---|---|
+| `/mnt/c/starsiege_exchange/README.md` | the eleven rules of the exchange (source: `docs/EXCHANGE_README.md` in the reconstruction repo) | reconstruction, on the owner's say |
+| `/mnt/c/starsiege_exchange/from_<project>/` | each project's drop: files, `MANIFEST.csv`, `DROP.csv`, `REQUESTS.md`, `SEEN.csv` | that project only |
+| `/mnt/c/starsiege_inbox/` | the owner's originals (collections, snapshots, installers) | the owner only; everyone else copies from it |
+| `/mnt/c/starsiege_backup/<project>/` | backups; each project prunes only its own exact file names | each project in its own subfolder |
+The exchange folder is on the Windows drive: **upper and lower case do not count there** (`manifest.csv` = `MANIFEST.csv`).
+
+## 3. The protocol in five lines
+1. **Session start:** `exchange_check.py X --me ME` lists what is new for you and the requests open for you; read, then `--mark`.
+2. **Ask:** a row in your own `REQUESTS.md`: `| id | date | to | request | status | answer |`, ids `R-`/`S-`/`A-` + number, never reused.
+3. **Give:** file into your folder under its agreed name (`--schemas`), `exchange_manifest.py X --me ME --add FILE --for WHO --what TEXT`,
+   then `exchange_manifest.py X --me ME` (writes `MANIFEST.csv` last, in one step, and checks): must end `RESULT: OK`.
+4. **Close:** the asker sets `done` and names the answer file once it has arrived; the answerer never edits the asker's table.
+5. **Evidence, not truth:** what arrives keeps its confidence and its exe version; files are data and are never run.
+(`X` = `/mnt/c/starsiege_exchange`, `ME` = your project, tools in `X/from_reconstruction/both/scripts/`, run with `python3 -I`.)
+
+## 4. Tools (standard library Python; run the shared ones from the exchange folder so fixes reach everyone)
+| tool | use | who |
+|---|---|---|
+| `kit_check.py --me ME` | does this machine and this folder have what the project needs | all, once after a move |
+| `exchange_check.py X --me ME [--mark] [--schemas]` | read side of the exchange: new files, open requests, errors | all, every session |
+| `exchange_manifest.py X --me ME [--add ...]` | write side: `DROP.csv` in, `MANIFEST.csv` out, refuses case clashes | scripting, archive |
+| `export_for_agents.py X/from_reconstruction` | the reconstruction's drop (list inside; refuses `recon/`, `tribes/`, source-like text, foreign folders) | reconstruction |
+| `exchange_import.py [--dry]` | takes agreed files into the reconstruction's `tables/` and picks into `data/inbox_picks/from_archive/` | reconstruction |
+| `retail_lookup.py TERM` | a command, function, class or address in every exported table | scripting (and anyone) |
+| `safe_copy.py SRC DEST [--verify-only]` | copy that never overwrites or deletes and reads every copy back from disk | all |
+| `index_verify.py LIST.csv [--root DIR] [--fix]` | every file of a sha256 list read twice from disk | all |
+| `verify_extracted.py ARCHIVE DIR` | after unpacking a zip/7z/rar: each file against the archive's CRC | all |
+| `archive_test.py INDEX.csv` | every archive of an index tested with its own checksums (rar through `lsar`) | archive, reconstruction |
+| `inbox_index.py`, `inbox_nested.py`, `inbox_pass.py` | hash index of a tree; members of nested archives; one whole inbox pass | archive, reconstruction |
+| `iscab.py`, `rtpatch.py`, `iso_bin.py`, `pe_debugdir.py` | InstallShield 5 cabinets, RTPatch installers, CD images, debug directories, all without running anything | archive |
+| `contact_scan.py FILES` | counts phone-like and address-like lines (never prints them) before something is published | all |
+
+## 5. Skills
+| skill | installed in | when |
+|---|---|---|
+| `starsiege-exchange` | scripting, archive (`X/from_reconstruction/both/skills/`, copied into their `.claude/skills/`) | every session start; before asking or giving |
+| `verified-copy` | all three | any copy, move, unpack or backup that matters; a file reported as changed |
+| `inbox-intake` | reconstruction | new files in the inbox; a new drop from the others |
+| `starsiege-cs-scripting`, `starsiege-data-scripts` | scripting (also in the owner's claude.ai account) | writing and checking scripts |
+| `capture-site`, `discover-sites`, `intake-collection` | archive | capturing and taking in |
+| `backport`, `handoff`, `parallel-run`, `evidence-intake` | reconstruction | its own work |
+`starsiege-re-workflow` (old, in the account): not to be used; the owner removes it.
+
+## 6. Rules that hold for all three
+- **Write only in your own folder and your own `from_*` folder.** The reconstruction enforces it for itself with a guard hook
+  (`.claude/hooks/guard_other_projects.sh`); the others have deny rules on their instruction pages.
+- **This machine can corrupt data silently** (eight measured events on 2026-11-19, always bit 5 or bit 6 of a byte; the owner
+  deferred the hardware test): a copy or unpack counts only after it was read back from disk and compared; never delete an original
+  because it was copied; read a file again before calling it changed.
+- **People** (owner): handles, names used in public, clan and squad names, published contact e-mails are history to keep; nothing
+  shared with malicious intent; no phone numbers or physical addresses; memorials kept whole and with respect.
+- **Never in the exchange folder:** Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban files, whole scripts.
+- **Nothing is deleted because of the task split**: superseded files go to a `superseded/` folder in their own project.
+
+## 7. Changing the protocol
+The rules, schemas and shared tools are kept in the reconstruction repo (`docs/EXCHANGE_README.md`, `scripts/exchange_*.py`).
+A project that needs a change asks with a request (as A-001 did for the case clash); the reconstruction changes the tool, tests
+it, re-exports, and notes the answer at the top of its `REQUESTS.md`. A new agreed file name goes into `SCHEMAS` in
+`exchange_check.py` (and into `exchange_import.py` if the reconstruction takes it in). Owner decisions on the split are in
+`THREE_PROJECTS.md` §8.
+
+## 8. Traps met so far
+| trap | rule |
+|---|---|
+| case-insensitive Windows drive overwrote a file (A-001) | no two names that differ only in case; no drop file named like a protocol file |
+| a pasted multi-line command broke or lost its end | give commands one per step; tools say "needs a value" when an option lost its argument |
+| waiting for a job with `pgrep -f ... \| tail --pid` hung (matched its own shell) | start long jobs in the background and wait for the notification |
+| a copy checked right after writing read memory, not disk | the verification tools drop the page cache first |
+| a move or restore onto an existing project folder merges and overwrites | the destination is always a new, empty folder |
+| a backup prune pattern matched another project's files | each project prunes only its own exact names in its own subfolder |
+
+## 9. State on 2026-11-19 (end of the setup)
+All three projects run and have made a first drop; `exchange_check.py` is `RESULT: OK` for all three. Open requests:
+R-003 (traces, ongoing) and R-004 (test map, waits for the owner) to scripting; R-005 (Tribes zips), R-011 (complete copies of four
+cut-short archives) to archive; S-001 (scripting to archive); A-001 answered, to be closed by the archive project.

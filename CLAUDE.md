@@ -9,7 +9,7 @@ Start a session by reading only `docs/STATUS.md` (short: current milestone, last
 step) and then `docs/WORK_PACKAGES.md` (the current work: ordered packages, each with a gate and a stop
 rule). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
 §0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
-steps) and §5 (cheat sheet). `docs/PRESERVATION_PLAN.md` (the two other agents, the inbox review, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
+steps) and §5 (cheat sheet). `docs/COLLABORATION.md` (working with the two other projects: places, protocol, tools, skills; reasons and history in `docs/THREE_PROJECTS.md`). `docs/PRESERVATION_PLAN.md` (the owner's goals for the three projects, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
 it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
 failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session), `inbox-intake` (new files in `C:\starsiege_inbox`, the exchange with the two other projects: `docs/THREE_PROJECTS.md`), `verified-copy` (any copy, move or backup that matters; a file reported as changed), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`). The account skills `starsiege-cs-scripting`, `starsiege-data-scripts` and `starsiege-re-workflow` belong to the scripting project (older snapshots, 1.004 addresses): do not use `starsiege-re-workflow` for this repo.
 
