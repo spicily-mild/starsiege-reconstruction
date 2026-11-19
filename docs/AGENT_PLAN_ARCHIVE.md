@@ -9,6 +9,11 @@ The owner hands this over. Your owner's instructions come first; nothing here ov
   machine": rebuild `.venv`, `verify.py` (0 missing, 0 changed), `selftest.sh`. The hook that blocks opted-out hosts is in
   the project's `.claude/settings.json` and travels with the folder; the self-test confirms it before any fetch.
 - **Stop fetching on the old machine first** (your rule: capture jobs on one machine only).
+- **Programs missing on this machine** (checked 2026-11-19 with `kit_check.py`; your instructions name them):
+  `sudo apt install unar cabextract catdoc jq genisoimage` and, if wanted, `innoextract unshield par2`.
+  Present: git, wget, curl, rsync, 7z, unzip, python3 with venv.
+- Your collection arrived whole: all 8,128 files of the snapshot, read twice from the disk, match the sha256 in your
+  `data/manifest.csv` (`index_verify.py data/manifest.csv --root .`; run it again yourself after unpacking).
 - First message: "Read `/mnt/c/starsiege_exchange/from_reconstruction/archive/docs/AGENT_PLAN_ARCHIVE.md` and do its §6."
 
 ## 1. Add this to your own `CLAUDE.md`
@@ -61,6 +66,11 @@ Tribes 1.x builds (`Tribes 1.40.655.zip`, `trorbs.zip` first); `.pdb`/`.map`/`.t
 source like `remapArt.cpp`. Not needed for it: anything whose sha256 is in `holdings.csv`.
 
 ## 6. First session
+0. `python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/kit_check.py --me archive` in your project folder:
+   it says what is missing here (programs, skills, settings). Copy the two skill folders from
+   `from_reconstruction/both/skills/` into your `.claude/skills/` (`starsiege-exchange`, `verified-copy`). Then
+   `python3 -I .../index_verify.py data/manifest.csv --root .` (every file read twice from the disk; must end with 0 wrong,
+   0 unstable, 0 gone).
 1. Run the check (§1). Read the files it lists for you; then `--mark`.
 2. Add the block to `CLAUDE.md`; bring `docs/PLAN.md` up to date with `docs/HANDOFF.md`; commit.
 3. Take in the owner's SS.PW folder with your intake procedure: 3,229 of its 4,023 files (7.9 GB) are not among the loose
@@ -73,6 +83,25 @@ source like `remapArt.cpp`. Not needed for it: anything whose sha256 is in `hold
    | `picks.csv` + `picks/` | R-005 to R-007 | copies of requested files (copy, never move); `purpose` = requested, identify or offered |
    | `docs/rock-scripts-notes.md` | | for the scripting project |
 5. `MANIFEST.csv` last; run the check: `RESULT: OK`.
+
+## 6a. Tools and skills you get
+Tools in `from_reconstruction/both/scripts/` and `from_reconstruction/archive/scripts/`; run them from there so fixes reach
+you; standard library only (`inbox_nested.py` also needs `7z`).
+| tool | for |
+|---|---|
+| `kit_check.py --me archive` | once after the move: what this machine and your folder lack |
+| `exchange_check.py X --me archive [--mark]` | start of every session: new files, open requests, errors |
+| `exchange_manifest.py X --me archive [--add FILE --for WHO --what TEXT]` | writes your `MANIFEST.csv` in one step from a small `DROP.csv`, then checks |
+| `safe_copy.py SRC DEST [--verify-only]` | picks, intake from the owner's folders, backups: never overwrites, reads every copy back from disk |
+| `index_verify.py data/manifest.csv --root .` | your whole archive against your manifest, two reads per file from the disk (your `verify.py` reads once and may read memory) |
+| `retail_lookup.py TERM` | is a build, exe or file name known to the reconstruction (also search `holdings.csv` by sha256) |
+| `iscab.py`, `rtpatch.py`, `iso_bin.py` | open InstallShield 5 cabinets, RTPatch installers, raw CD images without running anything |
+| `pe_debugdir.py FILE` | does an exe carry debug information or name a `.pdb` (the reconstruction wants those) |
+| `inbox_index.py`, `inbox_nested.py` | a hash index of any tree; the members of every archive in it without unpacking |
+| `contact_scan.py FILES` | counts phone-like and address-like lines before something is published |
+Skills in `from_reconstruction/both/skills/`: `starsiege-exchange` (check, look up, ask, give; identification by picks) and
+`verified-copy` (copies on a machine that flipped a bit). Your own three skills stay as they are; `intake-collection` should
+copy with `safe_copy.py` here, or be followed by `index_verify.py`.
 
 ## 7. Keep as it is
 The manifest, the WARC files with indexes, the opt-out hook, the full-text index, the capture rules. Backup: the

@@ -204,3 +204,9 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - Overwrite guards inside `export_for_agents.py`, `exchange_import.py`, `inbox_index.py`, `inbox_nested.py` (what each refuses is in
   its docstring or error text). `data/builds` and `data/cd_images` are read-only now: `chmod u+w` the folder to add a build, then
   `chmod a-w` again and rebuild `data/holdings_index.csv`.
+- **Kit for the two other projects** (exported; `docs/THREE_PROJECTS.md` §11): `scripts/kit_check.py --me X` (environment check),
+  `scripts/exchange_manifest.py ROOT --me X` (writes a manifest from `DROP.csv`), `scripts/safe_copy.py SRC DEST` (verified copy of
+  any file or folder; use it here too), `scripts/retail_lookup.py TERM` (search all exported tables; also a quick lookup here),
+  `scripts/index_verify.py` now reads any sha256 list (`--root`). Skills: `.claude/skills/verified-copy` (also ours) and
+  `tools/agent_kit/skills/starsiege-exchange` (theirs; exported as `skills/<name>/SKILL.md`). To test as another project use a
+  scratch exchange folder (`export_for_agents.py <scratch>/from_reconstruction`), never the real `from_scripting`/`from_archive`.

@@ -7,3 +7,4 @@
 /mnt/c/starsiege_exchange/from_archive
 /mnt/c/starsiege_exchange=
 /mnt/c/starsiege_backup=
+/home/olli/claude/starsiege-scripting

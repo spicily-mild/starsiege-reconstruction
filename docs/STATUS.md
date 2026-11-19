@@ -52,6 +52,7 @@ shared with malicious intent are not; memorials are preserved whole and with res
 **At the start of a session:** `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` (new drops, requests
 open for us); if anything is new, skill `inbox-intake` step 6 (`exchange_import.py`, answer, `export_for_agents.py`). Instruction pages
 for the two other projects and the working-together review: `docs/AGENT_PLAN_*.md`, `docs/THREE_PROJECTS.md` §9 (owner decisions §8).
+Tools and skills given to the other two (60 files in the exchange folder) and what this machine still lacks for them: THREE_PROJECTS §11.
 File-loss audit and fixes: THREE_PROJECTS §10. Backups: git bundles now in `C:\starsiege_backup\reconstruction\`; the 10 GB of inputs
 under `data/` wait for the owner's backup location (`python3 -I scripts/backup_data.py DEST`). A guard hook blocks writes into the
 other projects' folders and the inbox (`.claude/hooks/other_projects.txt`: update it when the owner says where they live). New inbox files or a new snapshot: skill `inbox-intake`

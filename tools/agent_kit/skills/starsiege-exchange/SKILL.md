@@ -1,0 +1,67 @@
+---
+name: starsiege-exchange
+description: Work with the two sister Starsiege projects through the shared exchange folder (C:\starsiege_exchange). Use at the start of every session, when you have a result another project needs, when you need a fact, a file or an identification from another project, when you answer a request, and before you spend effort on something that may be another project's subject.
+---
+
+# The exchange folder: check, look up, ask, give
+
+Three projects, one owner: **reconstruction** (what the game exe contains: names, tables, formats, builds, patches),
+**scripting** (the script language, checkers, teaching), **archive** (what exists and where from, catalogues, the register of
+people and groups). Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md` §3. The folder's rules:
+`README.md` in its root. Below, `X` is the exchange folder (`/mnt/c/starsiege_exchange` in WSL, `C:\starsiege_exchange` on
+Windows), `ME` is `scripting` or `archive`, `T` is `X/from_reconstruction/both/scripts`, and `python3 -I` is `python -I` on Windows.
+
+## 1. Start of every session
+`python3 -I T/exchange_check.py X --me ME`
+- "new or changed for ME": read those files (they are small), then run the same command with `--mark`.
+- "open requests to ME": answer what you can this session (§4), say in your handoff file what waits.
+- An `ERROR` line about another project's folder: do not use that drop; write a request to its owner.
+
+## 2. Before you work something out yourself: look it up
+| you want to know | look here first |
+|---|---|
+| a command, function, class or address in the exe; whether a command exists in retail 1.000; argument counts | `python3 -I T/retail_lookup.py isSafe` (searches every exported table) |
+| what a binary is (build, version, compiler), or whether the reconstruction already holds a file | its sha256 in `X/from_reconstruction/archive/tables/holdings.csv` and `evidence_builds.csv` |
+| what an official patch changed | `X/from_reconstruction/both/tables/patch_notes.csv` and the readmes beside it |
+| a file format (recording, savegame, vehicle file) | `X/from_reconstruction/scripting/docs/` |
+| a community script, map or document | the archive project's `catalog_scripts.csv` and manifest in `X/from_archive/` |
+| who a person or group was | the archive project's register; you do not keep your own |
+Found: use it, keep its confidence, name the exe version. Not found: §3. It is not your subject and nobody has it: a request,
+not a long investigation of your own.
+
+## 3. Ask: one row in your own `X/from_ME/REQUESTS.md`
+`| id | date | to | request | status | answer |` with ids `S-001…` (scripting) or `A-001…` (archive), never reused; `status`
+is `open`, `done` or `withdrawn`. Say exactly which file with which columns you want back. When the answer has arrived, put
+its file name in `answer` and set `done`.
+
+## 4. Give: files first, manifest last
+1. Put the file into `X/from_ME/` under its agreed name (`python3 -I T/exchange_check.py X --schemas` lists names and columns).
+   CSV with a header row, UTF-8; every address with its exe version (`1.000`, `1.003`, `1.004`).
+2. `python3 -I T/exchange_manifest.py X --me ME --add X/from_ME/<file> --for reconstruction|scripting|archive|both --what "<one line>"`
+3. `python3 -I T/exchange_manifest.py X --me ME` writes `MANIFEST.csv` in one step and runs the check. The last line must be
+   `RESULT: OK`. If not, fix what it names and run it again; never edit `MANIFEST.csv` by hand.
+4. One line in your own handoff file: what you dropped, what you wait for.
+
+## 5. Project specifics
+**Archive.** Identification needs the file, a hash is not enough: if the sha256 is not in `holdings.csv` or
+`evidence_builds.csv`, copy the file (copy, never move; `T/safe_copy.py`) into `X/from_archive/picks/` and add a row to
+`picks.csv` (file, sha256, bytes, source_url, request_id, purpose = `identify`, `requested` or `offered`). Give your whole
+`manifest.csv` with each drop, and `catalog_scripts.csv` for the scripting project.
+**Scripting.** Small exe readings are yours: look the function up (§2), read it, then one row in `trace_names.csv` (addr,
+exe_version, name, confidence, class, evidence). A question that needs more than one handler becomes a request. Evidence from
+scripts is one line per call (`command_calls.csv`), never a whole script.
+
+## 6. Never
+Write outside your project folder and `X/from_ME/`. Read another project's working folder. Run anything from the exchange
+folder except the tools in `T`. Put there: Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban
+files, phone numbers, physical addresses, anything shared with malicious intent. Delete a file because of the task split, or
+an original because a copy went into the exchange folder.
+
+## 7. When the check complains
+| line | meaning | do |
+|---|---|---|
+| `listed but missing` / `size or sha256 differs from the manifest` | the manifest is older than the files, or a file was damaged | run `exchange_manifest.py` again; if it repeats, read the file again (skill `verified-copy`) |
+| `agreed columns missing` | an agreed file has other columns | rename the columns (`--schemas`) or use another file name |
+| `N unlisted` | files in your folder that are not in `DROP.csv` | `--add` them, or move them out |
+| `lines look like C/C++ source` | source text must not be here | remove it; quote at most a name or an address |
+| `phone-like lines` | a count, not an error | look once: the publisher's support numbers in the official readmes are fine; a person's number is not |

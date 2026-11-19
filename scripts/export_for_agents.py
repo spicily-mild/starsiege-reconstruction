@@ -28,6 +28,13 @@ SETS = [  # (for, path or glob, what)
  ('both', 'docs/THREE_PROJECTS.md', 'the three plans compared, who owns what, how to exchange'),
  ('archive', 'docs/AGENT_PLAN_ARCHIVE.md', 'task page for the archive agent (the owner hands it over)'),
  ('scripting', 'docs/AGENT_PLAN_SCRIPTING.md', 'task page for the scripting agent (the owner hands it over)'),
+ ('both', 'scripts/exchange_manifest.py', 'writes your MANIFEST.csv from a small DROP.csv, in one step, then runs the check'),
+ ('both', 'scripts/safe_copy.py', 'copy a file or folder: never overwrites or deletes, every copy read back from the disk'),
+ ('both', 'scripts/index_verify.py', 'reads every file of a hash list twice from the disk: wrong entries, changed files, unstable reads'),
+ ('both', 'scripts/retail_lookup.py', 'look a command, function, class or address up in the exported tables'),
+ ('both', 'scripts/kit_check.py', 'does this machine and your project folder have what you need: run it once after the move'),
+ ('both', 'tools/agent_kit/skills/starsiege-exchange/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
+ ('both', '.claude/skills/verified-copy/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
  ('both', 'scripts/exchange_check.py', 'checks the exchange folder and shows what is new for you; run it at the start of every session'),
  ('archive', 'tables/holdings.csv', 'every archive, image, build and patch file the reconstruction holds: name, size, sha256'),
  ('both', 'tables/patch_notes.csv', 'the official patch notes 1.002-1.004, one row per note, with the functions they touch'),
@@ -62,9 +69,10 @@ def main():
         for f in files:
             why = check(f)
             if why: refused.append((f, why)); continue
-            b = open(f, 'rb').read(); rows.append((f, who, len(b), hashlib.sha256(b).hexdigest(), what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(f)))))
+            g = f.replace('tools/agent_kit/', '').replace('.claude/skills/', 'skills/')     # skills are exported as skills/<name>/SKILL.md
+            b = open(f, 'rb').read(); rows.append((g, who, len(b), hashlib.sha256(b).hexdigest(), what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(f)))))
             if not dry and out:
-                d = os.path.join(out, who, os.path.dirname(f)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
+                d = os.path.join(out, who, os.path.dirname(g)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
     if not dry and out:
         if os.path.exists('docs/EXCHANGE_REQUESTS.md'): shutil.copy2('docs/EXCHANGE_REQUESTS.md', os.path.join(out, 'REQUESTS.md'))
         if os.path.basename(out.rstrip('/')) == 'from_reconstruction' and os.path.exists('docs/EXCHANGE_README.md'):

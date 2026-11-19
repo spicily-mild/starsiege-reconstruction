@@ -171,3 +171,24 @@ Rules that follow for all three projects:
 What is still open: the three sessions run under one user account, so the operating system does not keep them apart; the
 separation rests on each project's instructions, this project's guard hook, and the same kind of rule in the other two
 (proposed on their instruction pages). All three keep everything on one physical disk until the owner's backup location exists.
+
+## 11. Tools and skills given to the other two projects (2026-11-19; owner: make sure they have what they need)
+All in `C:\starsiege_exchange\from_reconstruction\` (60 files), built by `scripts/export_for_agents.py`; they run the tools
+from there, so a fix here reaches them with the next export. Standard library only.
+| need | what they get |
+|---|---|
+| know what is missing after the move | `kit_check.py --me <project>`: programs, the exchange folder, the shared tools, skills, settings, and whether the folder is inside another project |
+| use the exchange without writing their own tooling | `exchange_check.py` (read side), `exchange_manifest.py` (write side: `DROP.csv` in, `MANIFEST.csv` out in one step), skill `starsiege-exchange` |
+| not redo work that exists | `retail_lookup.py` over every exported table; `holdings.csv` and `evidence_builds.csv` by sha256; the "look here first" table in the skill |
+| copy and back up safely on this machine | `safe_copy.py`, `index_verify.py` (also reads the archive project's own manifest format), skill `verified-copy` |
+| open old installers and images (archive) | `iscab.py`, `rtpatch.py`, `iso_bin.py`, `pe_debugdir.py`, `inbox_index.py`, `inbox_nested.py` |
+| publish without phone numbers or addresses | `contact_scan.py` |
+Checked on this machine by running `kit_check.py` as each project in its snapshot folder against a scratch exchange folder:
+- **Archive project:** `unar`, `cabextract`, `catdoc`, `jq`, `isoinfo` are not installed (its instructions name them), nor the
+  optional `innoextract`, `unshield`, `par2`: `sudo apt install unar cabextract catdoc jq genisoimage innoextract unshield par2`
+  is the owner's step. Its collection arrived whole: 8,128 files match its manifest, each read twice from the disk.
+- **Scripting project:** there is no Windows Python on this machine (the `python.exe` on the path is the Store placeholder), and
+  WSL has no `python` command, only `python3`. Its lint hook calls `python`. Recommended: run it in WSL and change the hook to
+  `python3`. The shared tools were run on Linux only.
+What they do not get, on purpose: `pe_triage.py` and the name pipeline (identification and exe analysis stay here, §3), anything
+under `recon/` or `tribes/`, and this project's own skills (`backport`, `handoff`, `parallel-run`, `inbox-intake`).

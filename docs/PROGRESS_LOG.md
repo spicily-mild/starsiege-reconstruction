@@ -1773,3 +1773,14 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   it is not one disk. One count reported from the morning's index was off by one because of it: 3,229, not 3,230, of the SS.PW files are
   missing from the archive project's snapshot (corrected in the instruction page and the review; older log entries keep the old figure).
 
+## 2026-11-19, fourteenth session (9): tools and skills for the two other projects
+- New shared tools (exported, standard library): `kit_check.py`, `exchange_manifest.py`, `safe_copy.py`, `retail_lookup.py`;
+  `index_verify.py` reads any sha256 list (`--root`). Two skills for them: `starsiege-exchange` (source `tools/agent_kit/skills/`) and
+  `verified-copy` (also installed here). Exchange folder: 60 files, check `RESULT: OK`. Table of needs and tools: THREE_PROJECTS §11.
+- Run as each project in its snapshot folder against a scratch exchange folder: the archive project lacks `unar`, `cabextract`,
+  `catdoc`, `jq`, `isoinfo` on this machine (owner: `sudo apt install ...`); the scripting project has no Windows Python here and
+  no `python` command in WSL (its hook calls `python`): recommended to run it in WSL with `python3`.
+- The archive project's collection arrived whole: `index_verify.py` over its `data/manifest.csv` in the unpacked snapshot: 8,128
+  files read twice from the disk, all ok.
+- `/home/olli/claude/starsiege-scripting` added to the guard's path list and the deny rules.
+

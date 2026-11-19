@@ -2,8 +2,10 @@
 """Re-read every file of a hash index twice from the disk and compare with the recorded sha256: finds a wrong index entry, a file
 that changed, and a machine that reads the same file differently twice (memory or storage fault).
 
-Usage:  python3 -I scripts/index_verify.py INDEX.csv [--fix] [--only SUBSTRING] [--min-mb N]
-  INDEX.csv  an index written by inbox_index.py (columns path, size, sha256, ...)
+Usage:  python3 -I scripts/index_verify.py INDEX.csv [--fix] [--only SUBSTRING] [--min-mb N] [--root DIR]
+  INDEX.csv  an index written by inbox_index.py (columns path, size, sha256, ...), or any CSV with a sha256 column and a path
+             column named path, local_path, name or file (e.g. the archive project's data/manifest.csv)
+  --root     folder the paths in the index are relative to (default: the current folder)
   --fix      rewrite the index entry when two fresh reads agree with each other and not with the index (the old line is printed)
   --min-mb   only files of at least N MB (bit errors are found in the large ones first)
 Between the two reads the file's pages are dropped from the page cache (posix_fadvise DONTNEED), so the second read comes from the
@@ -26,19 +28,25 @@ def sha(p):
     finally: os.close(fd)
     return h.hexdigest()
 def main():
-    a = sys.argv[1:]; fix = '--fix' in a; only = None; minmb = 0
+    a = sys.argv[1:]; fix = '--fix' in a; only = None; minmb = 0; root = ''
+    if '--root' in a: i = a.index('--root'); root = a[i + 1]; del a[i:i + 2]
     if '--only' in a: i = a.index('--only'); only = a[i + 1]; del a[i:i + 2]
     if '--min-mb' in a: i = a.index('--min-mb'); minmb = float(a[i + 1]); del a[i:i + 2]
     a = [x for x in a if x != '--fix']
     if len(a) != 1: sys.exit(__doc__)
     with open(a[0], newline='', encoding='utf-8', errors='surrogateescape') as fh: rows = list(csv.DictReader(fh))
     cols = list(rows[0].keys()); n = collections_counter(); nbytes = 0; t0 = time.time(); changed = False
+    pc = next((c for c in ('path', 'local_path', 'name', 'file') if c in cols), None); zc = next((c for c in ('size', 'bytes') if c in cols), None)
+    if not pc or 'sha256' not in cols: sys.exit('the index needs a sha256 column and one of: path, local_path, name, file')
+    done = set()
     for r in rows:
-        p = r['path']
+        p = os.path.join(root, r[pc]) if root else r[pc]
+        if p in done: continue
+        done.add(p)
         if only and only not in p: continue
-        if int(r['size']) < minmb * 2**20: continue
+        if zc and (r[zc] or '0').isdigit() and int(r[zc]) < minmb * 2**20: continue
         if not os.path.isfile(p): n['gone'] += 1; print('GONE         %s' % p); continue
-        h1 = sha(p); h2 = sha(p); nbytes += 2 * int(r['size'])
+        h1 = sha(p); h2 = sha(p); nbytes += 2 * os.path.getsize(p)
         if h1 == h2 == r['sha256']: n['ok'] += 1; continue
         mt = time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(p)))
         if h1 == h2:

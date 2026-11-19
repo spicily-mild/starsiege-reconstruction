@@ -6,8 +6,12 @@ The owner hands this over. Your owner's instructions come first; nothing here ov
 ## 0. Before the first session (owner)
 - Unpack `C:\starsiege_inbox\claude_ss_skill.7z` and use its `starsiege\` folder as the project, e.g. `C:\starsiege-scripting`
   (not inside the reconstruction's folders, and not the reconstruction's review copy). It carries its git history.
-- It was built for Claude Code on Windows (`python -I`, the lint hook calls `python`). Keep it Windows-native, or, in WSL,
-  change `python` to `python3` in `.claude/settings.json`. Either way the exchange folder is reachable.
+- It was built for Claude Code on Windows (`python -I`, the lint hook calls `python`). **Checked 2026-11-19: this machine has
+  no Windows Python** (the `python.exe` on the path is the Microsoft Store placeholder). So either run the project in WSL,
+  where `python3`, `git`, `7z` and `objdump` are there and every shared tool was tested (recommended; folder e.g.
+  `/home/olli/claude/starsiege-scripting`, and `python` becomes `python3` in `.claude/settings.json` and in your commands),
+  or install Python 3 for Windows first (`WINDOWS_SETUP.md` in your tree; the shared tools are written for both but were only
+  run on Linux). Either way the exchange folder is reachable (`/mnt/c/starsiege_exchange` or `C:\starsiege_exchange`).
 - First message: "Read `C:\starsiege_exchange\from_reconstruction\scripting\docs\AGENT_PLAN_SCRIPTING.md` and do its §5."
 
 ## 1. Put this at the top of your own `CLAUDE.md` (it still describes the project as it was before the split)
@@ -52,6 +56,9 @@ The open traces of `NEXT_STEPS.md` §2 are yours. First look the function up in 
 make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
 
 ## 5. First session
+0. `python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/kit_check.py --me scripting` in your project folder:
+   it says what is missing here (programs, the hook's `python`, skills, settings). Copy the two skill folders from
+   `from_reconstruction/both/skills/` into your `.claude/skills/` (`starsiege-exchange`, `verified-copy`).
 1. Run the check (§1). Read the files it lists for you; then `--mark`.
 2. Edit `CLAUDE.md` (§1) and `NEXT_STEPS.md` (§3); move the superseded files; commit.
 3. Write your first drop into `from_scripting\` (columns: `exchange_check.py --schemas`):
@@ -71,7 +78,19 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
   are taught as 1.000 commands (column `name_in_1000`; known case: `LSCreate` ..., not `LS::Create`).
 - Retail tables for registrations, handlers, definition fields and reads, callbacks, editor commands, names.
 - `patch_notes.csv` (51 official notes with the functions they touch) and the official readmes.
-- Current format documents (recording, savegame, vehicle file, AI networks); `contact_scan.py`; `exchange_check.py`.
+- Current format documents (recording, savegame, vehicle file, AI networks).
+- **Tools** (`from_reconstruction/both/scripts/`; run them from there so fixes reach you; standard library only):
+  | tool | for |
+  |---|---|
+  | `kit_check.py --me scripting` | once after the move: what this machine and your folder lack |
+  | `exchange_check.py X --me scripting [--mark]` | start of every session: new files, open requests, errors |
+  | `exchange_manifest.py X --me scripting [--add FILE --for WHO --what TEXT]` | writes your `MANIFEST.csv` in one step from a small `DROP.csv`, then checks |
+  | `retail_lookup.py TERM` | a command, function, class or address in all exported tables, before you trace anything yourself |
+  | `safe_copy.py SRC DEST [--verify-only]` | every copy that matters (your off-machine copy too): never overwrites, reads back from disk |
+  | `index_verify.py LIST.csv [--root DIR]` | re-reads the files of any sha256 list twice (your `docs/local_inputs.csv` has a sha256 column) |
+  | `contact_scan.py FILES` | counts phone-like and address-like lines before something is published |
+- **Skills** (`from_reconstruction/both/skills/`): `starsiege-exchange` (check, look up, ask, give; the table of where to
+  look before working something out yourself) and `verified-copy` (copies on a machine that flipped a bit).
 
 ## 7. Housekeeping
 The scripting skills in the owner's account are older than the ones in your repository: re-save them after the first

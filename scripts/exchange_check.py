@@ -30,7 +30,7 @@ SCHEMAS = {  # (from, file name): (required columns, what it is)
 }
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 PHONE = re.compile(r'(?<![\w./-])(?:\+?\d{1,2}[ .-])?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])')
-OWN = ('MANIFEST.csv', 'REQUESTS.md', 'SEEN.csv', 'README.md')
+OWN = ('MANIFEST.csv', 'REQUESTS.md', 'SEEN.csv', 'README.md', 'DROP.csv')
 TEXT = ('.csv', '.md', '.txt', '.tsv', '.htm', '.html', '.cs')
 def sha(p):
     h = hashlib.sha256()
