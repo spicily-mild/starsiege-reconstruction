@@ -1811,3 +1811,12 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   one wrong file (`scripts/SS_Radio.zip`, two flipped bits, xor 0x20 and 0x40 again); unpacked again alone it passed, the rename
   followed, `git fsck --full` clean. Every flipped bit measured so far is bit 5 or bit 6 of its byte (THREE_PROJECTS §10a).
 
+## 2026-11-19, fourteenth session (12): the scripting project's first drop taken in
+- Started by the owner in `/home/olli/claude/starsiege-scripting/starsiege`; its first drop passed `exchange_check.py` (5 files).
+  Imported with `exchange_import.py`: `tables/from_scripting_command_calls.csv` (18,829 calls of 449 commands, file and line, 248 script
+  files), `tables/from_scripting_callbacks.csv` (1,073 callback-like functions, 477 names), `tables/from_scripting_docs_checked.csv`
+  (17 claims, for the archive project); `trace_names.csv` empty; the command reference unchanged. R-001, R-002, R-010 done; R-003 ongoing.
+- First cross-check: of the 154 command names not in the 1.000 exe, 89 are called in the stock scripts, every one of them only in the
+  patched (1.003/1.004) script set, none in the retail set. That agrees with `name_in_1000` from both sides.
+- Its request S-001 goes to the archive project (sha256 of the M.I.B. documents and Rock's admin package).
+
