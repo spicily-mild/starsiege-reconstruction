@@ -144,6 +144,10 @@ errors). Each finding has its fix in the instruction pages (`AGENT_PLAN_SCRIPTIN
 | Two unchanged files gave a wrong sha256 once and the right one afterwards: `data/cd_images/STARSIEGE2 - English.zip` when the holdings index was written, `data/archive/DynamixStarsiege/shell.vol` during a copy | `scripts/index_verify.py`: both stable on later double reads |
 | A fourth, found by the last pass: one file on the Windows drive (`C:\starsiege_inbox`, a picture dated 2017) had a wrong sha256 in the morning's index and reads the same twice now | `scripts/index_verify.py data/inbox2_index.csv`: 4,236 files, 1 index entry wrong (fixed), 0 unstable. It lies on another disk and another file system than the first three, which speaks for memory rather than one disk |
 | Four events in roughly 65 GB of reading and writing during the day; the three later verification passes (20, 10 and 48 GB read) found no file that read differently twice | so it is intermittent |
+Not the network (owner's question, 2026-11-19: the collection travelled over unreliable wifi and KDE Connect): all four events are
+local copies and local reads with no transfer in between, and a file damaged in transit reads wrong the same way every time.
+What a broken transfer leaves behind, files cut short, was tested separately (`docs/INBOX_REVIEW_2026-11-19.md` §7: four old
+incomplete downloads, none from this week).
 A single flipped bit is the signature of faulty or unstable memory (or of the path through the host's memory to the virtual
 disk), not of a program. **Until the owner has tested the hardware (Windows Memory Diagnostic or MemTest86 overnight; memory
 profile/overclock settings in the BIOS; the disk's SMART status), every copy made on this machine can be wrong without any

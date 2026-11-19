@@ -210,3 +210,6 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   `scripts/index_verify.py` now reads any sha256 list (`--root`). Skills: `.claude/skills/verified-copy` (also ours) and
   `tools/agent_kit/skills/starsiege-exchange` (theirs; exported as `skills/<name>/SKILL.md`). To test as another project use a
   scratch exchange folder (`export_for_agents.py <scratch>/from_reconstruction`), never the real `from_scripting`/`from_archive`.
+- `scripts/archive_test.py INDEX.csv [--only S] [--max-gb N]`: `7z t` on every archive of an `inbox_index.py` index (each distinct file
+  once; a damaged one is tested twice): DAMAGED, ENCRYPTED, UNREADABLE (also `.rar` methods this 7z lacks). Run it after files arrive
+  from another machine; exported to the other two projects.

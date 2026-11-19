@@ -32,6 +32,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/safe_copy.py', 'copy a file or folder: never overwrites or deletes, every copy read back from the disk'),
  ('both', 'scripts/index_verify.py', 'reads every file of a hash list twice from the disk: wrong entries, changed files, unstable reads'),
  ('both', 'scripts/retail_lookup.py', 'look a command, function, class or address up in the exported tables'),
+ ('both', 'scripts/archive_test.py', 'tests every archive of a hash index with its own checksums: files that arrived cut short or damaged'),
  ('both', 'scripts/kit_check.py', 'does this machine and your project folder have what you need: run it once after the move'),
  ('both', 'tools/agent_kit/skills/starsiege-exchange/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
  ('both', '.claude/skills/verified-copy/SKILL.md', 'skill: copy its folder into your .claude/skills/'),

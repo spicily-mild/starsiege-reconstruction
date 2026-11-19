@@ -94,6 +94,7 @@ you; standard library only (`inbox_nested.py` also needs `7z`).
 | `exchange_manifest.py X --me archive [--add FILE --for WHO --what TEXT]` | writes your `MANIFEST.csv` in one step from a small `DROP.csv`, then checks |
 | `safe_copy.py SRC DEST [--verify-only]` | picks, intake from the owner's folders, backups: never overwrites, reads every copy back from disk |
 | `index_verify.py data/manifest.csv --root .` | your whole archive against your manifest, two reads per file from the disk (your `verify.py` reads once and may read memory) |
+| `archive_test.py INDEX.csv` | tests every zip, 7z, rar, gzip of an `inbox_index.py` index with its own checksums: files that arrived cut short (it found four in the owner's SS.PW folder, request R-011) |
 | `retail_lookup.py TERM` | is a build, exe or file name known to the reconstruction (also search `holdings.csv` by sha256) |
 | `iscab.py`, `rtpatch.py`, `iso_bin.py` | open InstallShield 5 cabinets, RTPatch installers, raw CD images without running anything |
 | `pe_debugdir.py FILE` | does an exe carry debug information or name a `.pdb` (the reconstruction wants those) |

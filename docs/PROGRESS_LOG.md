@@ -1784,3 +1784,10 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   files read twice from the disk, all ok.
 - `/home/olli/claude/starsiege-scripting` added to the guard's path list and the deny rules.
 
+## 2026-11-19, fourteenth session (10): did the transferred files arrive whole? (`scripts/archive_test.py`)
+- Owner's question: could the bit errors come from sharing about 100 GB over unreliable wifi and KDE Connect? No: all four events
+  were local copies or local reads. Tested what a broken transfer does leave: 761 archives of the inbox (17.1 GB) with their own
+  checksums: 751 ok, 4 damaged, 6 `.rar` not testable with this 7z. The 4 damaged ones are cut short at round sizes, dated 2017 and
+  2019, and have the same sizes in the zipped copy of 2025-12-14: old incomplete downloads. Report §7 of the inbox review; request
+  R-011 to the archive project (wanted list). `archive_test.py` exported.
+

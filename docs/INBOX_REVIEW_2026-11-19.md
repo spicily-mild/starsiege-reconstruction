@@ -93,3 +93,20 @@ Of the 4,232 new files, 1,053 (1.8 GB) are already in the first snapshot or the 
 Nothing here changes the reconstruction's inputs. What it is good for: the SS.PW collection is material for the archive agent
 (3,229 files, 7.9 GB, are not among the loose files of its snapshot by hash; its `intake-collection` skill fits), and `my scripts` with the `scripting/` documents
 (all 17 already in the scripting agent's snapshot) for the scripting agent. Both hand-overs are the owner's to make.
+
+## 7. Did the files arrive whole? (owner's question: the collection travelled over unreliable wifi and KDE Connect)
+`scripts/archive_test.py data/inbox2_index.csv` tests every archive in the inbox with the archive's own checksums (`7z t`, a second
+time before calling one damaged): 761 archives, 17.1 GB: **751 ok, 4 damaged, 6 not testable**.
+| file (SS.PW) | size | dated | finding |
+|---|---|---|---|
+| `music/Starsiege_music_1.zip` | 17,825,792 B (exactly 17 MiB) | 2017-09-26 | data error: cut short |
+| `skins/Tem_s Skins- DS_skins.zip` | 65,536 B (exactly 64 KiB) | 2019-02-17 | data error: cut short |
+| `skins/Tem_s Skins- DS_alt_skins.zip` | 40,960 B (exactly 40 KiB) | 2019-02-17 | data error: cut short |
+| `mods/Kestral608.zip` | 20,004 B | 2019-02-17 | data error |
+The same four files have the same sizes inside the zipped copy of the collection made on 2025-12-14, so they were incomplete
+years before this week's transfer: old downloads that stopped early, not damage from the wifi or from this machine. No other copy
+of them is in either snapshot or in this project's holdings: they are candidates for the archive project's wanted list (R-011).
+Not testable here: six `.rar` files that this `7z` cannot decompress ("unsupported method": `duels.rar`, `compendiumwallpapers.rar`,
+`blackhawks_mods.rar`, `duel_mapsandstuff.rar`, `CDMusic.rar`, `mem.rar`); `unar` or `unrar` can (not installed).
+The flipped bit and the wrong hashes of §10a of `THREE_PROJECTS.md` are a separate matter: they happened in local copies and
+local reads on this machine, with no network in between, and a file damaged in transit is wrong the same way every time.
