@@ -1424,6 +1424,26 @@ initializer 0x422974; then the merge.
   variable holds edi over the squad loop in Borland's view (volatile each register variable in turn), or a smaller test file.
 Gate: check_state --full (file not swapped; compile and per-function diff only).
 
+## 2026-11-19, E1b merge: the whole PlayerManager file in one source (`recon/program/code/PlayerManager.cpp` + `recon/include/PlayerManager.h`)
+- Bodies taken from the member files (wip, wpma..wpmt, wpmp) and the swapped partial files (p1..p3, e1..e7, pl), in retail address
+  order; one layout for PlayerManager (1260 B) and PlayerRep (0xe4 B) as in E1B_PLAYERMANAGER_MAP.md "Merge checklist"; the
+  events with IMPLEMENT_PERSISTENT_TAG (20 tags, static initializer 0x422974 generated). The member files are kept.
+- port_file: 133 functions, 131 EXACT/CALLS; `_DATA 6b764c` (whole, 0x12f4 B); `_TEXT NO` only because of processEvent 0x41e00c
+  (register allocation, -S 95.3%, compiled 6,736 B for retail 6,657 B: unchanged from PlayerManager_wpmp.cpp) and missionStart
+  0x41cac8 (two stack slots, raw 91.3%, -S 100%: unchanged; four more variants tried, none better). The tail through PreLoadEvent::unpack
+  (static initializer and terminator) is byte-equal; vtable_check: 250 slots, 0 disagree.
+- Found by the merge: onPlayerKilled 0x420a18 is byte-equal (raw 100%; was 97.8%) with ONE index declared in the team-play block
+  for both loops and the team counter declared between them. `_DATA` needed `char curMission[64] = { 0 }` (with `= ""` Borland
+  pads the array to 68 B) and a header whose inline constructors bring ".dtb", ".dtf" before ".sae" (grdFile.h; the 1999 file
+  probably got them through a vehicle/terrain header, GUESS). The ScoreRep constructor clears +4, +8, +0 (retail 0x422fd0).
+- New globals in _DATA order: 0x6b7694 maxPlayers ($server::MaxPlayers, default 8; GUESS 0.6), 0x6b76c8 versionFormat "V %d.%d"
+  (read by ESCSDelegate::gotMasterServer; GUESS 0.3), 0x6b76c0 a POD float pair (no startup code writes it). Names unified (all
+  GUESS): +0x4c missionSequence, PlayerRep kills/deaths/spawns/ping/flagB8/vehicleDefinition, resetKills 0x41d98c,
+  sendScoreInfoRequest 0x41c460 (posts ScoreInfoRequestEvent), ScoreColumnInfoEvent::isPlayer (true = player columns +0x48c/+0x490).
+- Whole-file swap tried with a private swaps copy (SS_WORK=work/pmmerge, PlayerManager_p1..p3/e1..e7/pl lines commented):
+  placement check fails (externals of processEvent's jump tables resolve to the wrong retail targets: its code differs), so
+  the relink is skipped; communals/pins of the tail are untested until processEvent and missionStart match.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
