@@ -1603,6 +1603,11 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   it (1,086,103 B = 39.15% of game code). The row needs splitting in the split map (toolchain owner); not done here.
 - Gate: check_state --full ALL CHECKS PASSED, 258 recon files (with the ts_shapeInst.h change).
 
+## 2026-11-19, thirteenth session (12): gsdevice back-ported and swapped in (259 files; matching 1,072,472 B = 38.658%)
+- 1999 forms: minimum fullscreen mode 320x240 (Tribes 512x384); getResVector/enumerateModes add no half-resolution modes;
+  setResolution doubles finalRes per field and declares `bool success` at the create() call (slot order; quirk C26).
+  19/19 WHOLE `_TEXT 635594 _DATA 703f14`. Gate: check_state --full ALL CHECKS PASSED, 259 recon files.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions

@@ -6,11 +6,11 @@ outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing push
 in progress (no uncommitted swaps line, no parked experiment).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 257 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 10:09, 258 swapped files): PASS, identical outside .reloc
-- from source: 258 files: 1086103 B = 39.15% of game code, 131959 B = 31.51% of game data from source
-- status table: functions: functional 59, lib 701, matching 5812, unstarted 6804
-- status table: BYTES matching: 1070320 of 2774280 reconstructable (38.580%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 258 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 10:12, 259 swapped files): PASS, identical outside .reloc
+- from source: 259 files: 1088254 B = 39.22% of game code, 132047 B = 31.53% of game data from source
+- status table: functions: functional 59, lib 701, matching 5836, unstarted 6780
+- status table: BYTES matching: 1072472 of 2774280 reconstructable (38.658%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 127, same order as retail: 126

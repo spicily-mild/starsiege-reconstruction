@@ -174,6 +174,7 @@ recon/gfx/code/g_surfac.cpp,g_surfac.obj,0x6257e4,0x625a70,0x7016c0,0x701764,2
 recon/gfx/code/gdmanag.cpp,gdmanag.obj,0x625a70,0x625bec,0x701764,0x701794,2
 recon/gfx/code/gdevice.cpp,gdevice.obj,0x625bec,0x625ecc,,,1
 recon/gfx/code/glLoader.cpp,glLoader.obj,0x633158,0x635594,0x7026b4,0x703f14,2
+recon/gfx/code/gsdevice.cpp,gsdevice.obj,0x635594,0x635dfc,0x703f14,0x703f6c,4
 recon/gfx/code/g_mem.cpp,g_mem.obj,0x635dfc,0x6363e8,,,1
 recon/gfx/code/g_cds.cpp,g_cds.obj,0x6363e8,0x637418,0x703fbc,0x704128,4
 recon/gfx/code/g_ddraw.cpp,g_ddraw.obj,0x637418,0x638404,0x704128,0x7045a4,3

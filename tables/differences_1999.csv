@@ -190,3 +190,6 @@ landscape/code/LSPlugin.cpp,LSPlugin::init/consoleCallback,0x6ffc1c.. (literals)
 landscape/code/LS_IO.cpp,LandScape::parseScript,0x5ee9e8,one argument; clear() always,"clearStack argument, clear() only if set",,,,,
 ts3/code/ts_matRender.cpp,FlatShade macro (matrenderF*),0x60c408..,setShadeSource(CONSTANT) before setConstantShade(sh),setConstantShade first,,,,,
 ts3/code/ts_matRender.cpp,TS::matrenderNTU,0x60d0e8,"sets Material::hazeChanged instead of saving/restoring haze; constant alpha only if value != 1.0; z-test toggled only if ShapeInstance +0x9c (fTranslucentZTest, GUESS 0.3)","saves/restores haze source, always sets alpha, always toggles z-test","fTranslucentZTest (guess 0.3, was unk_9c)",,,,
+gfx/code/gsdevice.cpp,GFXSoftwareDevice::EnumModesCallback,0x63567d,minimum mode 320x240,512x384,,,,,
+gfx/code/gsdevice.cpp,"GFXSoftwareDevice::getResVector, enumerateModes","0x6357b4, 0x635804",no half-resolution (virtual) modes added after EnumDisplayModes,adds virtual modes,,,,,
+gfx/code/gsdevice.cpp,GFXSoftwareDevice::setResolution,0x635a28,bool success declared at the create() call (stack slot order),declared at the top of the else block,,,,,
