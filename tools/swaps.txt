@@ -231,3 +231,4 @@ recon/program/code/PlayerManager_p1.cpp 420f90
 recon/program/code/PlayerManager_p2.cpp 421550
 recon/program/code/PlayerManager_p3.cpp 4216c0
 recon/simobjects/code/fxRenderImage.cpp 5a58b4
+recon/sim/code/simTelnetPlugin.cpp 67130c 714abc
