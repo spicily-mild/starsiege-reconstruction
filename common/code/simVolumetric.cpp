@@ -1,3 +1,10 @@
+// reconstruction (retail 1.000, 0x65d5a0..0x661025): back-port in progress; source text is still the Tribes file.
+// Open (2026-11-18): drawCube 0x65e618, inspectWrite 0x65fce0, inspectRead 0x6600a0, packUpdate 0x6609a8 and
+// write 0x660cd0 have the same instructions as retail but retail keeps a dead 0x74-byte block at the top of the
+// frame ([ebp-0x74..ebp), never referenced; drawCube 'faces' is at ebp-0x76, write 'toggles' at ebp-0x78).
+// These are exactly the five functions that hold a BitSet16 by value (flagsGet() or 'BitSet16 faces = flags').
+// Tried without effect on the frame: explicit BitSet16 copy constructor, BitSet16 destructor.
+
 /* --------------------------------------------------------------------------- 
 
    simVolumetric.cpp  

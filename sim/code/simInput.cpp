@@ -12,7 +12,9 @@
 #include <console.h>
 #include <SimInputDevice.h>
 #include <SimInput.h>
-#include <simAction.h>
+// reconstruction (retail 1.000, _DATA 0x6ee310..0x6eec64): the 1999 file does not include simAction.h:
+//   its inline ResourceTypeSimActionMap ctor would emit the string ".sae" before "dInput.dll" (retail 0x6eeaa4), and retail has none.
+//#include <simAction.h>
 
 
 IMPLEMENT_PERSISTENT_TAG(SimInputEvent, FOURCC('S','I','E','V'));
@@ -150,7 +152,7 @@ SimInputManager::SimInputManager()
    pDirectInput = NULL;
    hDll         = NULL;
    consumer     = NULL;
-   simActionHandler = NULL;
+   // reconstruction (retail 1.000, 0x58f778): no simActionHandler member in 1999 (see recon/include/simInput.h)
    modifierKeys = 0;
    setStable(true);
 }  
@@ -370,15 +372,8 @@ void SimInputManager::onRemove()
 }   
 
 
-void SimInputManager::addMakeEvent(SimInputEvent *ev)
-{
-   makeList.push_back(*ev);
-}
-
-void SimInputManager::removeMakeEvent(int i)
-{
-   makeList.erase(i);
-}
+// reconstruction (retail 1.000, 0x58fc00..0x58fc14): Tribes' addMakeEvent/removeMakeEvent
+// (the makeList of pending make events) do not exist in the 1999 build.
 
 //------------------------------------------------------------------------------
 bool SimInputManager::onSimInputEvent(const SimInputEvent *ev)
@@ -412,6 +407,24 @@ bool SimInputManager::onSimInputEvent(const SimInputEvent *ev)
          }
    }
 
+   // reconstruction (retail 1.000, 0x58fcfb..0x58fd30): 1999-only guard against a stuck ALT
+   // key: a static counter (retail 0x6ee3a8) counts consecutive keyboard events seen while
+   // an ALT modifier is held; at 11 the ALT bits are cleared. Not in Tribes.
+   // The name altCount is a guess (confidence 30).
+   static int altCount = 0;
+   if (event->deviceType == SI_KEYBOARD)
+   {
+      if (modifierKeys & (SI_LALT|SI_RALT))
+         altCount++;
+      else
+         altCount = 0;
+      if (altCount >= 11)
+      {
+         modifierKeys &= ~(SI_LALT|SI_RALT);
+         altCount = 0;
+      }
+   }
+
    //if (event->deviceType == SI_KEYBOARD && event->objType == SI_KEY && !modKey )
    if (!modKey )
       event->modifier = modifierKeys;
@@ -428,35 +441,8 @@ bool SimInputManager::onSimInputEvent(const SimInputEvent *ev)
       if (consumer)
          consumer->deleteNotify( this );
    }
-   if(!simActionHandler)
-   {
-      if(consumer)
-      {
-         SimSet *s = dynamic_cast<SimSet *>(consumer);
-         if(s)
-         {
-            SimSet::iterator i;
-            for(i = s->begin(); i != s->end(); i++)
-            {
-               if(dynamic_cast<SimActionHandler *>(*i) != NULL)
-                  simActionHandler = (SimActionHandler *) *i;
-            }
-         }
-      }
-   }
-
-   if (event->action == SI_BREAK && simActionHandler)
-   {
-      // check if it's in the break list
-      Vector<SimInputEvent>::iterator i = makeList.begin();
-      for (; i != makeList.end(); i++)
-         if (SimActionMap::isMakeBreakPair(i, event))
-         {
-            simActionHandler->onSimInputEvent(event);
-            return true;
-         }
-   }
-
+   // reconstruction (retail 1.000, 0x58fd7b): Tribes' simActionHandler lookup and the
+   // makeList make/break check are not in the 1999 build; the event goes straight to the consumer.
    if (consumer)
       consumer->processEvent( event );
 
@@ -573,7 +559,7 @@ DIKCode DIKCodeList[DIK_LAST+1] = {
    '2',    '2', "numpad2",          // DIK_NUMPAD2         0x50
    '3',    '3', "numpad3",          // DIK_NUMPAD3         0x51
    '0',    '0', "numpad0",          // DIK_NUMPAD0         0x52
-   '.',    '.', "decimal",          // DIK_DECIMAL         0x53
+   '.',    '.', 0,                  // DIK_DECIMAL         0x53   reconstruction (retail 1.000, 0x6ee648): no name in 1999 (Tribes: "decimal")
      0,      0, 0,                  //                     0x54
      0,      0, 0,                  //                     0x55
      0,      0, 0,                  //                     0x56

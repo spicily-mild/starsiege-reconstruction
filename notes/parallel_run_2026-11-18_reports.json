@@ -1,0 +1,1193 @@
+[
+ {
+  "tag": "e1",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e1.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e1.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e1.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x421b88",
+    "name": "PlayerReadyEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(PlayerReadyEvent); the static t stays external"
+   },
+   {
+    "addr": "0x421b90",
+    "name": "PlayerReadyEvent::PlayerReadyEvent(int destManagerId, int playerId, bool ready)",
+    "verdict": "EXACT",
+    "note": "The unnamed function is the constructor (stores vtable 0x6b8bc8 and type 0x456). There is no static post() in the range. Order: type; playerId; ready; value = 0; Guaranteed; Ordered; address.set(PlayerManagerId, destManagerId)."
+   },
+   {
+    "addr": "0x421bf8",
+    "name": "PlayerReadyEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack; bs->write(playerId); bs->write(ready); bs->write(value). The (BYTE)ready cast form compiles to the same bytes."
+   },
+   {
+    "addr": "0x421c64",
+    "name": "PlayerReadyEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack; bs->read(&playerId); bs->read(&ready); bs->read(&value). The bool goes through the inline StreamIO::read(bool *), which explains the zeroed byte temporary and the discarded status test in retail."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e1.cpp 421b88"
+  ],
+  "guesses": [
+   "PlayerReadyEventType = SimRangeNum(AppTypeRange, 36) (0x456): guessed name",
+   "playerId (+0x20, int): guessed name, confidence 0.5",
+   "ready (+0x24, bool): guessed name, confidence 0.5; the bool type itself is retail evidence (unpack uses StreamIO::read(bool *))",
+   "value (+0x28, int): guessed name, confidence 0.2; the constructor clears it and it is sent as 4 bytes",
+   "Constructor default arguments (0, 0, false) are a guess copied from the sibling events; no caller was checked"
+  ],
+  "differences": [],
+  "new_headers": [
+   "recon/include/PlayerManager_e1.h"
+  ],
+  "leads": "All 4 functions are EXACT and the object is swappable: port_file prints \"WHOLE PlayerManager_e1 _TEXT 421b88\" and obj_data.py shows _DATA length 0. Finished at 23:38, well before the deadline. No function was excluded, there are no string literals and no _e1b file. tools/swaps.txt was not touched and check_state was not run, so the relink is still to be confirmed by the lead.\n\nLayout facts: PlayerReadyEvent is 0x2c bytes: SimEvent (0x20), int playerId at +0x20, bool ready at +0x24, int value at +0x28. The constructor takes destManagerId in edx, playerId in ecx and ready at [ebp+8], and ends in ret 4. The event type is 0x456, declared as PlayerReadyEventType = SimRangeNum(AppTypeRange, 36) in the new header recon/include/PlayerManager_e1.h, which includes PlayerManagerEvents.h. When the partial files are merged, the class and the define can move into PlayerManagerEvents.h; AppTypeRange 36 sits just below PlayerSelectVehicleEventType (37).\n\nNotes are in work/uc/e1.txt."
+ },
+ {
+  "tag": "e2",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e2.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e2.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e2.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x421ce8",
+    "name": "ScoreColumnInfoEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY"
+   },
+   {
+    "addr": "0x421cf0",
+    "name": "ScoreColumnInfoEvent::ScoreColumnInfoEvent(int destManagerId, PlayerManagerScoreColumns *pm, bool team, int firstColumn)",
+    "verdict": "EXACT",
+    "note": "Constructor, not a post(). Copies column texts from the manager's vector (team: +0x490, player: +0x47c) into data[400] starting at firstColumn, until the next text would pass 400 bytes."
+   },
+   {
+    "addr": "0x421df0",
+    "name": "ScoreColumnInfoEvent::addColumns(PlayerManagerScoreColumns *pm)",
+    "verdict": "EXACT",
+    "note": "Guessed name (confidence 0.4). Receiving side: new char[] copy of each text, push_back onto the manager's vector. Only caller is at 0x41cab5 (function 0x41ca2c). Retail reads the int at +0x48c/+0x478 into an unused local; reproduced as 'int num = team ? ... : ...;'."
+   },
+   {
+    "addr": "0x421ec4",
+    "name": "ScoreColumnInfoEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack, writeFlag(team), four int writes, then write(dataSize, data)."
+   },
+   {
+    "addr": "0x421f5c",
+    "name": "ScoreColumnInfoEvent::unpack",
+    "verdict": "EXACT",
+    "note": "Mirror of pack, with the inline readFlag."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e2.cpp 421ce8"
+  ],
+  "new_headers": [
+   "recon/include/PlayerManager_e2.h"
+  ],
+  "guesses": [
+   "ScoreColumnInfoEventType = SimRangeNum(AppTypeRange, 45) (retail 0x45f): guessed name",
+   "addColumns (0x421df0): guessed name, confidence 0.4",
+   "Members, all guessed names: team +0x20 (bool), numColumns +0x24, firstColumn +0x28, columnCount +0x2c, dataSize +0x30, data[400] +0x34; enum MaxDataSize = 400",
+   "struct PlayerManagerScoreColumns (a view of PlayerManager, guessed names, confidence 0.4): numPlayerColumns +0x478, Vector<char*> playerColumns +0x47c, numTeamColumns +0x48c, Vector<char*> teamColumns +0x490",
+   "Constructor default arguments (0, NULL, false, 0) are a guess: DECLARE_PERSISTENT's create() needs a default constructor; they do not affect the bytes of this object"
+  ],
+  "differences": [],
+  "leads": "All 5 functions are EXACT and the object is swappable: port_file prints \"WHOLE PlayerManager_e2 _TEXT 421ce8\", obj_data.py shows _DATA length 0, and nothing was excluded (no string literals, no e2b file). The relink (check_state) was not run, per the run rules.\n\nWhat the lead must know:\n- Event size is 0x1c4 (0x34 + 400). The callers at 0x41c26c and 0x41c2b2 allocate 0x1c4, which confirms it.\n- The two unnamed functions are a constructor (0x421cf0) and a receiving-side member (0x421df0); there is no static post().\n- The sender is function 0x41c248 (this = PlayerManager, edx = destManagerId). It loops \"new ScoreColumnInfoEvent(dest, this, true, first)\", posts through the manager at this+0x44 (virtual +0x54), and advances first by ev->columnCount while it is below the int at this+0x48c. It then does the same with team = false, presumably against +0x478 (I did not read that far).\n- PlayerManager layout facts from this: int +0x478 then Vector<char*> +0x47c (player column headers), int +0x48c then Vector<char*> +0x490 (team column headers). The vector layout is element_count +0, array_size +4, array +0xc. This agrees with PlayerManager_wip.cpp, where clients ends at 0x478 and padB/padC cover these ranges.\n- Because PlayerManagerEvents.h declares PlayerManager with PlayerRep only and I could not edit it, the pm parameter is typed as a view struct, PlayerManagerScoreColumns, in PlayerManager_e2.h. When the file is merged, change it to PlayerManager * and move the four members into the real class. The mangled names of the constructor and addColumns change then, and the bytes do not.\n- Vector<char*>::push_back compiled to a call to the out-of-line resize at retail 0x423254; no template body was emitted into this object.\n- Notes are in work/uc/e2.txt."
+ },
+ {
+  "tag": "e3",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e3.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e3.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e3.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x422014",
+    "name": "ScoreRowInfoEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY"
+   },
+   {
+    "addr": "0x42201c",
+    "name": "ScoreRowInfoEvent::ScoreRowInfoEvent(int destManagerId, bool isPlayer, int id, ScoreRow *row)",
+    "verdict": "EXACT",
+    "note": "A constructor, not a post(). Sets the members, type 0x460, Guaranteed and Ordered, address.set(PlayerManagerId, dest), then packs the row's column strings into text[] up to 800 bytes."
+   },
+   {
+    "addr": "0x422114",
+    "name": "ScoreRowInfoEvent::getRow(ScoreRow *row)",
+    "verdict": "EXACT",
+    "note": "Guessed name (confidence 0.4). Reverse of the constructor loop: delete[] each column, then new[] and strcpy from text[]."
+   },
+   {
+    "addr": "0x4221b0",
+    "name": "ScoreRowInfoEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack; writeFlag(isPlayer); write(id); write(textSize); write(textSize, text)"
+   },
+   {
+    "addr": "0x42221c",
+    "name": "ScoreRowInfoEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack; readFlag; read(&id); read(&textSize); read(textSize, text). textSize is not bounds-checked in retail."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e3.cpp 422014"
+  ],
+  "guesses": [
+   "ScoreRowInfoEventType = SimRangeNum(AppTypeRange, 46) (0x460): guessed name",
+   "Members: isPlayer +0x20 (confidence 0.5), id +0x24, textSize +0x28, text[800] +0x2c: all guessed names",
+   "enum MaxTextSize = 800: guessed name",
+   "struct ScoreRow { int numColumns; char **columns; int updateCount; }: guessed names (confidence 0.3); updateCount at +8 is not used by the event",
+   "getRow (0x422114): guessed name, confidence 0.4",
+   "Inline empty default constructor ScoreRowInfoEvent() {}: needed for Persistent create() to compile; whether 1999 had it is unknown"
+  ],
+  "differences": [],
+  "new_headers": [
+   "recon/include/PlayerManager_e3.h"
+  ],
+  "leads": "All 5 functions are EXACT on the first build. port_file prints \"WHOLE PlayerManager_e3 _TEXT 422014\" and obj_data shows _DATA 0, so the object is swappable as one run 0x422014-0x4222b0. Nothing is excluded and there are no literals. I did not touch swaps.txt or run check_state.\n\nLayout facts from retail:\n- The event is 0x34c bytes (both callers allocate 0x34c at 0x41c38e and 0x41c400), which is 0x2c + 800 and confirms text[800].\n- The flag at +0x20 is 1 for a player row and 0 for a team row.\n\nCallers, found by a direct E8 scan of the retail exe because xref.py printed 0 hits for both addresses:\n- Sender, the PlayerManager function at 0x41c340 (this, playerId). It calls PlayerManager::updateScores (0x41c5e4), then:\n  - for each player i < [this+0x468] in the PlayerRep* array at [this+0x474], if rep+0xd4 > receiver rep+0xd8, it posts new ScoreRowInfoEvent(dest, true, rep->id, (ScoreRow*)(rep+0xcc));\n  - for the 4 team rows at this+0x4a8 + 12*team, it compares row+8 the same way and posts with flag false and id = team index;\n  - it then sets receiver rep+0xd8 = [this+0x4a0], a global score update counter.\n  - The player loop is guarded by [this+0x48c], the team loop by [this+0x478].\n  - It posts through [this+0x44]->postCurrentEvent.\n- Receiver, 0x41c2f8 (PlayerManager, ev):\n  - if ev->isPlayer, it finds the player with 0x41d760(this, ev->id) and calls ev->getRow(rep+0xcc);\n  - otherwise, if the byte at 0x6b76b8 is non-zero, it calls ev->getRow(this+0x4a8 + 12*ev->id).\n\nConsequences for the shared header:\n- PlayerRep has a ScoreRow at +0xcc (count +0xcc, columns +0xd0, updateCount +0xd4) and a last-sent counter at +0xd8.\n- PlayerManager has ScoreRow teamRows[4] at +0x4a8 and the counter at +0x4a0.\n- ScoreRow is declared in PlayerManager_e3.h; the headers owner may want to move it into PlayerManagerEvents.h next to PlayerRep.\n\nProcess note: the caller scan read data/builds/Starsiege_1000_retail.exe directly with an inline python3 -I snippet (read-only, nothing from data/ was executed)."
+ },
+ {
+  "tag": "e4",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e4.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e4.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e4.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x4222b0",
+    "name": "ScoreInfoRequestEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY"
+   },
+   {
+    "addr": "0x4222b8",
+    "name": "ScoreInfoRequestEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack, then write(value1), write(value2)"
+   },
+   {
+    "addr": "0x422310",
+    "name": "ScoreInfoRequestEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack, read(&value1) in place, value2 read through a local int then assigned"
+   },
+   {
+    "addr": "0x422364",
+    "name": "HostilitiesChangedEvent::post",
+    "verdict": "EXACT",
+    "note": "The unnamed function. Not a ScoreInfoRequestEvent function: it allocates 0x20 B, sets vtable 0x6b8b2c (HostilitiesChangedEvent) and type 0x468 via an inline constructor, then address.set(PlayerManagerId, destManagerId) and manager->postCurrentEvent(ev)."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e4.cpp 4222b0"
+  ],
+  "guesses": [
+   "HostilitiesChangedEvent::post(SimManager *manager, int destManagerId): name and static-post shape guessed (confidence 0.6); retail has no name for 0x422364",
+   "HostilitiesChangedEventType = SimRangeNum(AppTypeRange, 54) (0x468): guessed name",
+   "ScoreInfoRequestEvent members value1 (+0x20) and value2 (+0x24): guessed names (confidence 0.2), both int",
+   "File name PlayerManager.cpp remains the existing guess (confidence 0.4)"
+  ],
+  "differences": [],
+  "new_headers": [
+   "recon/include/PlayerManager_e4.h"
+  ],
+  "leads": "All 4 functions EXACT; port_file prints \"WHOLE PlayerManager_e4 _TEXT 4222b0 _DATA -\" and obj_data.py shows _DATA length 0. No functions excluded, no string literals, no e4b file. Not run: tools/check_state (per the brief), so the swap itself is unverified in a relink.\n\nWhat the lead must know:\n- **Class clash risk:** PlayerManager_e4.h declares HostilitiesChangedEvent as well as ScoreInfoRequestEvent, because 0x422364 is HostilitiesChangedEvent's post. Whichever worker owns the run starting at 0x4223e4 (getClass 0x4223e4, pack 0x4223ec, unpack 0x4223fc) probably declares the same class in its own header. Merge the two declarations when the headers are combined.\n- **HostilitiesChangedEvent layout:** 0x20 B, no members of its own (post allocates 0x20). Its constructor is inline in retail (expanded inside post): type = 0x468, flags.set(Guaranteed), flags.set(Ordered). My declaration has pack/unpack and DECLARE_PERSISTENT, but only post is defined here.\n- **ScoreInfoRequestEvent:** two int members at +0x20 and +0x24; no constructor or post in this run. Its `t` is at 0x6b7f70.\n- **No caller found:** xref.py finds no direct reference to 0x422364.\n- **Source order:** post sits before its class's getClass, so in the 1999 file the static post came before IMPLEMENT_PERSISTENT_TAG for this class.\n\nNotes are in work/uc/e4.txt. Finished at 23:38, before the 23:52 deadline."
+ },
+ {
+  "tag": "e5",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e5.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e5.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e5.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x4223e4",
+    "name": "HostilitiesChangedEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY; t at 0x6b8008"
+   },
+   {
+    "addr": "0x4223ec",
+    "name": "HostilitiesChangedEvent::pack",
+    "verdict": "EXACT",
+    "note": "only packHostilities(bs) (0x419694, guessed name); no SimEvent::pack"
+   },
+   {
+    "addr": "0x4223fc",
+    "name": "HostilitiesChangedEvent::unpack",
+    "verdict": "EXACT",
+    "note": "unpackHostilities(bs) (0x4196bc, guessed name); address.set(PlayerManagerId, 0); no SimEvent::unpack"
+   },
+   {
+    "addr": "0x422424",
+    "name": "HudMapViewOffsetEvent::getClass",
+    "verdict": "EXACT",
+    "note": "t at 0x6b80a0"
+   },
+   {
+    "addr": "0x42242c",
+    "name": "HudMapViewOffsetEvent::pack",
+    "verdict": "EXACT",
+    "note": "bs->write of two ints at +0x20, +0x24; no SimEvent::pack"
+   },
+   {
+    "addr": "0x422470",
+    "name": "HudMapViewOffsetEvent::unpack",
+    "verdict": "EXACT",
+    "note": "bs->read of both ints; address.set(PlayerManagerId, 0); no SimEvent::unpack"
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e5.cpp 4223e4"
+  ],
+  "guesses": [
+   "packHostilities / unpackHostilities (0x419694 / 0x4196bc), confidence 0.3: declared as extern free functions taking BitStream*; whether they are free functions or static members is unknown",
+   "HudMapViewOffsetEvent::offsetX (+0x20) and offsetY (+0x24), confidence 0.3: two 4-byte values, int type assumed",
+   "File name PlayerManager.cpp, confidence 0.4 (as in the p1/p3 partial files)"
+  ],
+  "differences": [
+   "Neither event calls SimEvent::pack / SimEvent::unpack; both unpack functions set the address to PlayerManagerId with manager id 0 (written address.set(PlayerManagerId, 0))",
+   "HostilitiesChangedEvent has no members of its own: its payload is the 4-byte global table at 0x71e074, sent as four 4-bit ints by the helpers of another file"
+  ],
+  "new_headers": [
+   "recon/include/PlayerManager_e5.h"
+  ],
+  "leads": "All 6 functions are EXACT and the object is swappable: port_file prints \"WHOLE PlayerManager_e5 _TEXT 4223e4 _DATA -\" and obj_data.py shows _DATA length 0. Nothing is excluded and there is no \"#if 0\" block. I did not run check_state or touch tools/swaps.txt, as instructed.\n\n- **No event-type defines:** the range 0x4223e4-0x4224b8 holds no constructor or post() for either class, so it shows no type value. The header has a comment saying so instead of a guessed define.\n- **Where the constructors might be:** the two static `t` objects (0x6b8008, 0x6b80a0) are otherwise referenced only from the startup/exit code at 0x422974 and 0x422edc, which xref labels PreLoadEvent. Any constructor or post() for these events is elsewhere or inline at the posting site; I did not look for it.\n- **The table at 0x71e074:** it is written by functions at 0x4195d4-0x41968b and read at 0x4197ce (all labelled DatPlugin by xref) and at 0x420b4a in PlayerManager. The two helpers at 0x419694 / 0x4196bc belong to that earlier file, so their real names should come from reconstructing it.\n- **Layout:** HostilitiesChangedEvent is 0x20 bytes (SimEvent only). HudMapViewOffsetEvent is at least 0x28 bytes (two 4-byte members at +0x20 and +0x24); no allocation site was seen to confirm the full size.\n- **Header:** recon/include/PlayerManager_e5.h includes PlayerManagerEvents.h and adds only the two class declarations and the two extern helpers; no shared header was edited."
+ },
+ {
+  "tag": "e6",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e6.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e6.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e6.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x4224b8",
+    "name": "GameInfoEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(GameInfoEvent); static t at 0x6b8138 stays external"
+   },
+   {
+    "addr": "0x4224c0",
+    "name": "GameInfoEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack; int len = strlen(info) + 1; bs->write(len); bs->write(len, info). The length is an int and counts the terminator (not the BYTE-length form of the other events)."
+   },
+   {
+    "addr": "0x42251c",
+    "name": "GameInfoEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack; int len; bs->read(&len); bs->read(len, info); address.set(PlayerManagerId). No terminator is written and len is not bounded against the 1024-byte buffer."
+   },
+   {
+    "addr": "0x422578",
+    "name": "PlayerManager_e6::onSimCameraEasyEvent (guessed name)",
+    "verdict": "EXACT",
+    "note": "The brief's 484-byte unnamed block is two functions; this is the first (261 code bytes, padded to 0x422680). Neither a ctor nor a post(): a bool member of a SimObject-derived class. For each GhostManager in GhostManagerSetId (0x24): new SimCameraEasyEvent; *ev = *event; flags.set(Guaranteed | Ordered); int id = gm->getOwner()->getId(); ev->address.set(id, id); manager->postCurrentEvent(ev); returns true."
+   },
+   {
+    "addr": "0x422680",
+    "name": "PlayerManager_e6::onSimCameraOrbitEvent (guessed name)",
+    "verdict": "EXACT",
+    "note": "Second function of the unnamed block (219 code bytes, ends 0x42275c). Same body for SimCameraOrbitEvent (0x30 B, ctor 0x40726c)."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e6.cpp 4224b8"
+  ],
+  "new_headers": [
+   "recon/include/PlayerManager_e6.h"
+  ],
+  "guesses": [
+   "GameInfoEventType = SimRangeNum(AppTypeRange, 61) (0x46f from tables/event_types.csv; define name guessed)",
+   "SimCameraOrbitEventType = AppTypeRange+19 (0x445) and SimCameraEasyEventType = AppTypeRange+21 (0x447): define names guessed, values from the ctors at 0x40726c / 0x40b754; the defines are not used by the code",
+   "GameInfoEvent::info (char[1024] at +0x20): member name guessed, confidence 40; size from the class size 1056 B in tables/class_diff_retail_1004.csv",
+   "Handler class PlayerManager_e6 : SimObject is a placeholder name for the file's SimObject-derived class (probably PlayerManager, confidence 50)",
+   "Handler names onSimCameraEasyEvent / onSimCameraOrbitEvent, confidence 30; return type bool (retail: mov al,1) and the const pointer parameter are also guesses",
+   "SimCameraEasyEvent (11 dwords m20..m48) and SimCameraOrbitEvent (4 dwords m20..m2c): member names are placeholders, confidence 10; class names are from RTTI (tables/rtti_classes_retail.csv)",
+   "Local names set, gm, ev, id are guesses; the set is read as Tribes' GhostManagerSetId (SimIdRange+35 = 0x24) and the elements as Net::GhostManager (getOwner()->getId()), following tribes/program/code/sound.cpp:208"
+  ],
+  "differences": [
+   "GameInfoEvent sends its text as an int length (strlen + 1) followed by the bytes including the terminator, unlike the BYTE-length strings of the other PlayerManager events; unpack does not bound the length against the 1024-byte buffer.",
+   "GameInfoEvent::unpack sets address.set(PlayerManagerId) (managerId 0) after SimEvent::unpack.",
+   "Starsiege-only: two handlers relay SimCameraEasyEvent / SimCameraOrbitEvent to every client by copying the event once per ghost manager, with address objectId and managerId both set to the owner packet stream's id.",
+   "No row was added to tables/differences_1999.csv (not allowed in this run); the lead should add these."
+  ],
+  "leads": "Result: all 5 functions EXACT; port_file prints \"WHOLE PlayerManager_e6 _TEXT 4224b8 _DATA -\"; obj_data.py shows _DATA length 0. Nothing excluded, no #if 0 block, no e6b file. Not relinked (check_state was forbidden in this run).\n\nWhat the lead must know:\n\n1. The brief's \"0x422578 484 (unnamed)\" is TWO functions: 0x422578 (to 0x422680) and 0x422680 (to 0x42275c). tables/function_names_retail.csv has one 484-byte row there and should be split. The next function, 0x42275c, is CDAudioCommandEvent::getClass.\n\n2. Relink risk: the object has two external constructor references into another file, @SimCameraEasyEvent@$bctr$qqrv (retail 0x40b754) and @SimCameraOrbitEvent@$bctr$qqrv (retail 0x40726c). Both addresses are unnamed \"gap\" rows in function_names_retail.csv. If the relink resolves externals by name, those two rows need these names first. The other externals are @GameInfoEvent@t (0x6b8138), SimEvent::pack/unpack, strlen and operator new.\n\n3. The two handlers are not GameInfoEvent members. Their `this` is a SimObject-derived class (this+0x44 is used as SimObject::manager). I used the placeholder class PlayerManager_e6 : public SimObject because PlayerManagerEvents.h already declares PlayerManager without a base class. When the file is made whole they should become members of the real class (probably PlayerManager). I found no callers: xref.py gives 0 hits for 0x422578 and 0x422680 (0x40b754 also gave 0 hits, although Ghidra reports 3 calls to it, so the check is weak). Their real names and how they are dispatched are open.\n\n4. Layout facts:\n- GameInfoEvent is 0x420 B: char[1024] at +0x20; type 0x46f.\n- SimCameraEasyEvent is 0x4c B (new 0x4c): type 0x447, vtable 0x6b5494, 11 dwords at +0x20..+0x48. Its ctor takes the addresses of +0x34 and +0x40, so probably two Point3F there.\n- SimCameraOrbitEvent is 0x30 B: type 0x445, vtable 0x6b5188, 4 dwords at +0x20..+0x2c.\n- Both camera events have inline constructors in an unreconstructed 1999 header; my header only declares them so the object calls the retail copies. If that header is reconstructed later with real members (Point3F etc.), check that the compiler-generated operator= still copies dword by dword.\n- Retail confirms SimSet size at +0x4c and array at +0x58, Net::GhostManager owner at +0x4c, SimObject id at +0x3c, and the SimManager virtuals findObject(id) at +0x68 and postCurrentEvent at +0x54.\n\n5. Source forms that matched on the first build: \"*ev = *event;\" (the compiler-generated assignment copies the derived members, then type/time/address/sourceManagerId, then flags last), \"ev->flags.set(SimEvent::Guaranteed | SimEvent::Ordered)\" as one call (or [ev+8], 9), an index loop \"for (int i = 0; i < set->size(); i++)\" with \"(*set)[i]\", and a named local \"int id\" passed twice to address.set(id, id).\n\n6. The header also includes netGhostManager.h (Tribes) for Net::GhostManager::getOwner().\n\nNotes file: /home/olli/claude/transfer/linux_kit/starsiege/work/uc/e6.txt (5 function lines and the swaps line). docs/STATUS.md, tables and swaps.txt were not touched, as the brief requires."
+ },
+ {
+  "tag": "e7",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_e7.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_e7.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/e7.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x42275c",
+    "name": "CDAudioCommandEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY; static t at retail 0x6b81d0"
+   },
+   {
+    "addr": "0x422764",
+    "name": "CDAudioCommandEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack, then write(command), write(numArgs), loop write(args[i]) for i < numArgs"
+   },
+   {
+    "addr": "0x4227e4",
+    "name": "CDAudioCommandEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack, the mirrored reads, then address.set(PlayerManagerId)"
+   },
+   {
+    "addr": "0x423f74",
+    "name": "compiler-generated destructor (SimObject-derived class with Vector<unsigned long> at +0x6c; tables/function_names_retail.csv has it as CDAudio#7)",
+    "verdict": "NOT DONE",
+    "note": "Not attempted in C++: see leads. Not a partial-file target."
+   },
+   {
+    "addr": "0x42404c",
+    "name": "compiler-generated destructor (SimObject-derived class with a Resource at +0x5c)",
+    "verdict": "NOT DONE",
+    "note": "Not attempted in C++. It sits inside what the table lists as a 232-byte function at 0x423fa8; 0x423fa8-0x42404b is data in _TEXT."
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_e7.cpp 42275c"
+  ],
+  "new_headers": [
+   "recon/include/PlayerManager_e7.h"
+  ],
+  "guesses": [
+   "Member names command (+0x20), numArgs (+0x24), args (+0x28) of CDAudioCommandEvent: guesses, confidence 0.4, marked in the header",
+   "Array bound args[4]: guess. No constructor in this run shows the event's size; pack/unpack only show an int array at +0x28 of which numArgs entries are sent",
+   "File name PlayerManager.cpp: guess, confidence 0.4, as in PlayerManager_p3.cpp"
+  ],
+  "differences": [
+   "CDAudioCommandEvent is Starsiege-only (no Tribes counterpart looked up); no row added to tables/differences_1999.csv because this run may not touch tables/"
+  ],
+  "leads": "PlayerManager_e7.cpp is swappable: port_file prints \"WHOLE PlayerManager_e7 _TEXT 42275c _DATA -\", 3 of 3 functions EXACT, and obj_data.py shows _DATA length 0. Nothing is excluded and there are no string literals. It was not relinked (check_state is off limits in this run).\n\nLayout facts for CDAudioCommandEvent:\n- int at +0x20, int count at +0x24, int array at +0x28. The true array bound and the event's size are unknown.\n- The range 0x42275c-0x42286c holds no constructor and no post(). The event's constructor is probably inline at its user.\n- The static t at 0x6b81d0 is also referenced from 0x422e4e, 0x422e58 (which writes 0x6b8964 into it), 0x422e74 and 0x422ee8. xref labels those PreLoadEvent, but they are probably the file's startup code or the tag registration for CDAudioCommandEvent. An inline constructor near there could give the event's size.\n\nSecond task, 0x423f74-0x424090: not done, and I think it cannot be a partial file. I did not try a compile; this is from reading retail.\n- 0x423f74 (52 B) and 0x42404c (67 B) are compiler-generated destructors of SimObject-derived classes with no user-written destructor. Each calls 0x57f6e0 with edx = 0 (the SimObject destructor, though the tools label it SimObject::SimObject), then delete when bit 0 of the flag is set.\n- The first destroys a Vector<unsigned long> member at +0x6c through 0x4c5548. The second unlocks a Resource at +0x5c through ResourceManager::unlock 0x561130.\n- 0x423fa8-0x42404b between them is not code. It is Borland type-descriptor and destructor-table data emitted in _TEXT, with the names \"Redbook\" and \"Vector<unsigned long>\" and the pointers 0x425a84, 0x40246c and 0x4c5548.\n- The function table's \"0x423fa8, 232 bytes\" entry is therefore wrong: it is 164 B of data followed by the function at 0x42404c.\n- Each destructor is referenced only from a data table: 0x423f74 at file offsets 0x227b8 and 0x2e7f8c, 0x42404c at 0x22750 and 0x2e3dc0. Borland emits such functions together with the class's vtable and RTTI, so an object holding them would carry _DATA and tables. They should join when the whole file, with the full class declarations, is built.\n- Class identity hint: the first class has a Vector<DWORD> at +0x6c and a Redbook-typed member or relation. The second has a Resource at +0x5c.\n\nNotes file: work/uc/e7.txt. Finished at 23:38, well before the deadline."
+ },
+ {
+  "tag": "pmb",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_wpmb.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pmb.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x41d61c",
+    "name": "PlayerManager::removeClient(int id)",
+    "verdict": "EQUAL",
+    "note": "funcdiff without -S: identical after normalisation (323 B, 112 insns). Name from the Tribes sibling role (removeClient / clientDropped), guess 0.5. Iterator loop over clients; prints tag 0x2006f (IDSTR_CONSOLE_DROP) and the id, calls script player::onRemove, unlinks and deletes the object at ClientRep+0xbc, deletes the rep (inline destructor), erases it; every other client gets PlayerRemoveEvent::post(manager, id, (*i)->id)."
+   },
+   {
+    "addr": "0x41d54c",
+    "name": "PlayerManager::makeUniqueName(const char *name, char *out)",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (208 B). Name guess 0.5. Copies 63 chars; while findClient(buf) and i < 100 (i from 2) builds \"%s%d\" from the first 59 chars; an empty or null name becomes tag 0x1fc77 (IDSTR_UNKNOWN, \"unknown\")."
+   },
+   {
+    "addr": "0x41d760",
+    "name": "PlayerManager::findClient(int id)",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (51 B). Name from Tribes findClient, guess 0.6."
+   },
+   {
+    "addr": "0x41d794",
+    "name": "PlayerManager::findClient(SimObject *obj)",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (55 B). Searches by ClientRep+0xbc. Name guess 0.4."
+   },
+   {
+    "addr": "0x41d7cc",
+    "name": "PlayerManager::findClient(const char *name)",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (73 B). stricmp(clients[i]->name, name), name at ClientRep+4. Name guess 0.5."
+   },
+   {
+    "addr": "0x41d818",
+    "name": "PlayerManager::sendReady(bool ready)",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (84 B). Needed the named local (PlayerReadyEvent *ev = new ...; manager->postCurrentEvent(ev);). port_file prints DIFF for this one only because it compares against 370 retail bytes (runs into 0x41d86c); funcdiff at 84 B is the check. Function name guess 0.4; the event class name comes from tables/event_types.csv (0x456 = PlayerReadyEvent)."
+   },
+   {
+    "addr": "0x41d98c",
+    "name": "PlayerManager::resetUnknownA8()",
+    "verdict": "EQUAL",
+    "note": "funcdiff: identical after normalisation (49 B). Clears ClientRep+0xa8 and +0xac for every client. Name guess 0.2 (role of the two fields not established)."
+   }
+  ],
+  "guesses": [
+   "PlayerManager +0x468 Vector<ClientRep *> clients (guess 0.6): same as PlayerManager_wip.cpp; all seven functions index it (count +0x468, array +0x474)",
+   "ClientRep +0x00 int id (guess 0.7): 0x41d760 compares it with the player id; 0x41d61c passes it to player::onRemove as %d",
+   "ClientRep +0x04 char name[] (guess 0.6): 0x41d7cc stricmp(rep+4, arg); 0x41d54c calls that function with the candidate player name. Array length (to +0xa8) is NOT established",
+   "ClientRep +0xa8 int unknownA8 (guess 0.2): 0x41d98c sets it to 0 for all clients",
+   "ClientRep +0xac int unknownAC (guess 0.2): 0x41d98c sets it to 0 for all clients",
+   "ClientRep +0xbc SimObject *playerObj (guess 0.4): 0x41d61c calls 0x477ac8 on it and then SimObject::deleteObject; 0x41d794 searches clients by it",
+   "ClientRep +0xcc ScoreColumns scoreColumns {int count; char **strings} (guess 0.4): 0x41d61c calls 0x41b68c on rep+0xcc from the inline destructor; 0x41b68c deletes strings[0..count) and the array. Agrees with PlayerManager_wip.cpp's char **scoreColumns at +0xd0 (that is this struct's +4)",
+   "ClientRep +0xd4 int scoreSequence, +0xd8 int lastScoreSequence (guess 0.6): carried over from PlayerManager_wip.cpp, not touched here",
+   "ClientRep +0xe0 char *unknownE0 (guess 0.3): delete[] in the inline ClientRep destructor (0x41d61c, before the +0xcc member's destructor)",
+   "ClientRep has an inline destructor ~ClientRep() { delete [] unknownE0; } and ScoreColumns an inline destructor that calls the out-of-line 0x41b68c (guess 0.5 on the shape; it reproduces retail's 'mov [esp],edx; mov eax,[esp]' temporary exactly)",
+   "PlayerReadyEvent (type 0x456, 0x2c bytes; class name from tables/event_types.csv): constructor 0x421b90 (int address /*edx*/, int managerId /*ecx*/, bool ready /*stack*/); members +0x20 int managerId, +0x24 bool ready, +0x28 int unknown28 = 0 (member names guess 0.3)",
+   "0x477ac8 PlayerObj::unlink() (guess 0.2): 160 B function called on ClientRep+0xbc before deleteObject; reads this+0x210. Placeholder class PlayerObj : SimObject",
+   "0x591378 is SimTagDictionary::getString(int) (tables/tu_report.csv, EXACT); tag 0x2006f = IDSTR_CONSOLE_DROP, 0x1fc77 = IDSTR_UNKNOWN (tables/tag_refs_retail.csv, Gui.Strings.cs)"
+  ],
+  "differences": [
+   "None in code: all seven functions are identical to retail after relocation normalisation (funcdiff without -S).",
+   "The file is not swapped (by design of this run): its literals (\"%s%d\" 0x6b84eb, \"%s %d\" 0x6b84f0, \"player::onRemove\" 0x6b84f6 and 0x6b850a, \"%d\" 0x6b8507) belong to the 1999 file's _DATA; port_file reports _TEXT NO / _DATA NO for the object as a whole.",
+   "ClientRep here is a superset of the one in PlayerManager_wip.cpp (which has char **scoreColumns at +0xd0 directly); when the two files are merged, +0xcc..+0xd3 should become the {count, strings} struct with the 0x41b68c clear function, and wip's clients[i]->scoreColumns[c] becomes scoreColumns.strings[c]."
+  ],
+  "leads": "Finished at 23:39, well before the deadline; all seven assigned functions are EQUAL. Leads for the next session: (1) 0x41d86c (288 B, next in the block) is the natural follow-up: it sets Gui::AllStaticsGhosted false, clears this+0x51 and the static 0x6b764c, clears ClientRep+0xc8 (a bool) per client and on the server posts an inline-constructed event of type 0x401 (0x24 bytes, vtable 0x6b5544) to address 0x273 with the client id; it uses the same SimGame::get()->getManager(SimGame::SERVER) != manager test as sendReady. (2) 0x41b68c (64 B, ScoreColumns::clear, at the very start of the block) is a small out-of-line member that should now be easy. (3) Callers were not identified: scripts/xref.py returned '0 hits in 0 functions searched' for all of these addresses (the tool appears to have searched nothing under SS_WORK=work/uc_pmb; rerun with the default work folder) so the role of ClientRep+0xa8/+0xac (resetUnknownA8) and of sendReady's flag is still open; processEvent 0x41e00c is the likely caller. (4) Borland detail confirmed again: 'new T(args)' passed directly as an argument compiled differently from the named local; retail has the named local. (5) Manager id is at SimObject+0x3c (getId()), manager at +0x44; SimManager virtual at vtable+0x54 is postCurrentEvent(SimEvent*) in the Tribes header layout, and that compiles to retail's call."
+ },
+ {
+  "tag": "pmj",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_wpmj.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pmj.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc_pmj/PlayerManager_wpmj.obj"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x41cd88",
+    "name": "PlayerManager::clientAdded (name from the Tribes sibling, guess 0.5)",
+    "verdict": "EQUAL",
+    "note": "Only relocations differ. port_file: EXACT at 41cd88, 1984 of 1984 B (1988 with padding). funcdiff without -S: 'identical after normalisation', 625 instructions on both sides. The object's literals equal retail 0x6b8481-0x6b84ea in order; the 2 differing bytes at 0x6b84eb are the next function's '%s%d' against our padding. Not swapped in, as the brief says."
+   }
+  ],
+  "guesses": [
+   "ClientRep +0x00 int id (0.7): set from the edx argument, passed as destManagerId to the events",
+   "ClientRep +0x04 char name[64] (0.6): output buffer of 0x41d54c(this, name, rep->name), which uses \"%s%d\"",
+   "ClientRep +0x44 char address[32] (0.5): strcpy of tag IDSTR_UNKNOWN, then CSDelegate::getConnectionString(id) copied with at most 32 bytes and [0x63]=0",
+   "ClientRep +0x64 char squad[64] (0.3): strncpy(\u2026, 4th argument, 63) with [0xa3]=0, else tag IDSTR_UNKNOWN; printed as the second quoted string of the join line",
+   "ClientRep +0xa4 BYTE team (0.5): result of 0x41ccc0(team argument), which counts players per team",
+   "ClientRep +0xa8, +0xac, +0xb0, +0xb4 int unknownA8..B4 (no name): cleared in the inline ctor and again in the function",
+   "ClientRep +0xb8 bool flagB8 (no name): 1 in the ctor, then the last stack argument ([ebp+8])",
+   "ClientRep +0xbc int unknownBC, +0xc0 int unknownC0 (no name): cleared",
+   "ClientRep +0xc4 SimObject *psc (0.5): manager->findObject(id)->findObject(\"PlayerPSC\")",
+   "ClientRep +0xc8 bool flagC8 (no name): cleared in the ctor",
+   "ClientRep +0xcc ScoreRep score {int numColumns (0.5); char **scoreColumns; int scoreSequence} (0.5): cleared first in the ctor in the order +4, +8, +0 (a member with its own ctor); 0x41b64c(&score, numPlayerColumns) stores n at +0 and allocates n strings at +4",
+   "ClientRep +0xd8 int lastScoreSequence (0.6, Tribes name): -1 in the ctor",
+   "ClientRep +0xdc int vehicleSize (0.4): pushed last to PlayerSelectVehicleEvent::post",
+   "ClientRep +0xe0 int vehicleData (0.4): pushed fourth to PlayerSelectVehicleEvent::post; sizeof(ClientRep) = 0xe4 (operator new 0xe4)",
+   "PlayerManager +0x4c int missionEndCount (0.4): taken from PlayerManager_wpmm.cpp, not used here",
+   "PlayerManager +0x50 bool missionEnded (0.5): when set, the new player gets a SimMessageEvent (type 0x401, 0x24 B) with message 4",
+   "PlayerManager +0x58 char gameInfo[0x400] (0.4): text of the GameInfoEvent sent to the new player; runs up to +0x458",
+   "PlayerManager +0x458 Vector<int> cdTracks (0.4): size at +0x458, array at +0x464; copied into the CDAudioCommandEvent",
+   "PlayerManager +0x468 Vector<ClientRep *> clients: push_back inline, resize call 0x423544",
+   "PlayerManager +0x48c int numPlayerColumns: passed to 0x41b64c",
+   "0x41ccc0 PlayerManager::pickTeam(BYTE) (0.4): counts players per team and returns the emptiest",
+   "0x41d54c PlayerManager::uniqueName(const char *, char *) (0.4): \"%s%d\"",
+   "0x41b64c ScoreRep::setColumns(int) (0.4)",
+   "GameInfoEvent (class name from the project's class table: vtable 0x6b8d9c, 1056 B): char text[0x400] at +0x20 (0.4); type 0x46f = AppTypeRange+61; inline ctor (destManagerId, text) with strncpy 0x3ff",
+   "CDAudioCommandEvent (class name from the class table: vtable 0x6b8dd0, 296 B): int command +0x20 (1 in ctor, 0 here), int count +0x24, int ids[64] +0x28 (0.3); type 0x471 = AppTypeRange+63",
+   "0x74d85c bool gPlaybackMode (0.2): global byte also read by ESMain, the cameras, Tank, PlayerPacketStreamClient::onRemove; when set, no motd.cs and no GameInfoEvent",
+   "CSDelegateId = 35 (0x23) (0.4): the object is dynamic_cast to Net::CSDelegate; Tribes' SimCSDelegateId is SimIdRange+34",
+   "Tags: 0x2006e IDSTR_CONSOLE_JOIN and 0x1fc77 IDSTR_UNKNOWN (names from tables/tag_refs_retail.csv)",
+   "Signature (guess 0.3-0.4): clientAdded(int id, const char *name, const char *squad, BYTE team, int vehicleSize, int vehicleData, bool flag); setPlayerVehicle(vehicleData, vehicleSize, id)"
+  ],
+  "differences": [
+   "None in the code of 0x41cd88: only relocation operands differ.",
+   "The file is a partial: its _DATA (108 B) is the function's literals only and does not occur whole in retail, because the next function's literals follow at 0x6b84eb."
+  ],
+  "leads": "0x41cd88 now equals retail apart from relocations on the third build, finished at 23:41. Nothing was written to docs/ or tables/, so the points below still need recording there.\n\nWhat made it match:\n- **Loop index:** the CD-track copy loop needs its own block-scope index (`for (int j ...)`). Reusing the function-scope `i` puts the index in edi instead of eax.\n- **Named local:** both GameInfoEvent posts need `GameInfoEvent *ev = new GameInfoEvent(...); manager->postCurrentEvent(ev);`. Passing the `new` expression directly drops the stack temporary retail has.\n- **Inline constructors:** the ClientRep, GameInfoEvent and CDAudioCommandEvent constructors are all inline at this site. The statement order in my file is the retail order.\n\nLeads for the rest of the block:\n- **ClientRep layout:** it is now known in full (0xe4 B) and can replace the partial structs in `PlayerManager_wip.cpp`, `PlayerManager_wpmm.cpp` and the `PlayerManager::PlayerRep` placeholder in `PlayerManagerEvents.h`. That placeholder has `name[96]`, which is really `name[64]` plus `address[32]`; its `value1`/`value2` are +0xa8/+0xac.\n- **ScoreRep:** the score block at ClientRep+0xcc is `{numColumns, scoreColumns, scoreSequence}`. The `TeamScoreRep` in `PlayerManager_wip.cpp` is probably the same 12-byte struct, which would make its `unknown8` the sequence and move its columns to +4. I did not check that against 0x41c5e4.\n- **Callees worth doing next:** 0x41b64c and 0x41b68c (64 B each, the ScoreRep set and free), 0x41ccc0 (200 B, team choice, statics 0x6b76b8, 0x6b76bb, 0x6b76e0) and 0x41d54c (208 B, unique name).\n- **Event type ids:** GameInfoEvent is 0x46f and CDAudioCommandEvent is 0x471, both inline-constructed here; SimMessageEvent message 4 is sent when PlayerManager+0x50 is set.\n- **Name clash:** PlayerManager+0x458 is a `Vector<int>` sent in a CDAudioCommandEvent, which I named `cdTracks`. PlayerManager+0x50 is named `missionEnded` in `PlayerManager_wpmm.cpp`; here it triggers message 4 to a joining player, so the two names should be reconciled."
+ },
+ {
+  "tag": "pms",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_wpms.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pms.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x41c03c",
+    "name": "PlayerManager::initScoreBoard (guess 0.5)",
+    "verdict": "EQUAL",
+    "note": "522 B, funcdiff identical after normalisation. Only matches with the header loops written as for (n = 1; ; ) { ...; if (size() >= 49) break; }; the do-while form puts n in a register."
+   },
+   {
+    "addr": "0x41bfd0",
+    "name": "PlayerManager::sendPlayerInfo(ClientRep *) (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "107 B. Posts a PlayerInfoEvent (0xa8 B, ctor 0x421608) about one player to every client."
+   },
+   {
+    "addr": "0x41bef4",
+    "name": "PlayerManager::clearScoreBoard (guess 0.5)",
+    "verdict": "EQUAL",
+    "note": "217 B."
+   },
+   {
+    "addr": "0x41c248",
+    "name": "PlayerManager::sendScoreBoard(int id) (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "176 B. Only matches with do { ... } while (1) loops and ev/first declared at function scope; for(;;) swaps ebx/edi."
+   },
+   {
+    "addr": "0x41c2f8",
+    "name": "PlayerManager::onScoreEvent(ScoreEvent *) (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "72 B. Applies a received score record (0x422114) to the client's or team's ScoreRep."
+   },
+   {
+    "addr": "0x41c340",
+    "name": "PlayerManager::sendScores(int id) (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "288 B. Calls updateScores (0x41c5e4), then posts a ScoreEvent (0x34c B, ctor 0x42201c) for each record newer than the client's lastScoreSequence. Needs named event locals."
+   },
+   {
+    "addr": "0x41c460",
+    "name": "PlayerManager::sendEvent461(int id) (guess 0.2)",
+    "verdict": "EQUAL",
+    "note": "188 B. Inline-constructed 0x28 B event (vtable 0x6b8ea0, type 0x461, Guaranteed and Ordered, address.set(0x273, ServerManagerId)); skipped when the bool at +0x4a5 is set. Role unknown."
+   },
+   {
+    "addr": "0x41c51c",
+    "name": "PlayerManager::sendPreLoadEvent (guess 0.3)",
+    "verdict": "EQUAL",
+    "note": "197 B plus padding. If $pref::preLoad (default true): inline-constructed 0xa8 B event (vtable 0x6b8e6c, type 0x472, strncpy of \"\" into a 0x81 buffer, manager id), address set to (0x273, ServerManagerId) after construction."
+   },
+   {
+    "addr": "0x41ca2c",
+    "name": "PlayerManager::onScoreBoardEvent(ScoreBoardEvent *) (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "153 B plus padding. funcdiff at 0x41ca2c is identical; port_file prints DIFF for it only because it compares against 0x41c5e4 (the next address after my previous function, which is updateScores in PlayerManager_wip.cpp)."
+   }
+  ],
+  "guesses": [
+   "+0x44 SimManager* manager (verified offset, Tribes name): SimObject::manager; PlayerManager_wip.cpp reads the same slot for getCurrentTime. Events are posted through it with a virtual call at slot 0x54 (SimObject::postCurrentEvent); written as ((SimObject *)manager)->postCurrentEvent(ev) because Tribes' SimManager hides the virtual with non-virtual overloads",
+   "+0x478 int numTeamColumns (guess 0.5): set from teamColumnHeaders.size() in 0x41c03c and from the event's total in 0x41ca2c",
+   "+0x47c Vector<char*> teamColumnHeaders (guess 0.5): count +0x47c, capacity +0x480, array +0x488; filled from $ScoreBoard::TeamColumnHeader%d, freed with delete[] in 0x41bef4",
+   "+0x48c int numPlayerColumns (guess 0.5): same role for players",
+   "+0x490 Vector<char*> playerColumnHeaders (guess 0.5): count +0x490, array +0x49c; filled from $ScoreBoard::PlayerColumnHeader%d, at most 49 entries",
+   "+0x4a0 int curScoreSequence (Tribes name, 0.6): zeroed in 0x41bef4, copied to the client's lastScoreSequence in 0x41c340",
+   "+0x4a4 bool flag4a4 (guess 0.3): set to 1 at the end of 0x41ca2c (a scoreboard event was received)",
+   "+0x4a5 bool flag4a5 (guess 0.2): cleared by 0x41bef4; when set, 0x41c460 posts nothing",
+   "+0x4a8 ScoreRep teams[4] (guess 0.4): 12 B each, indexed i*12 in 0x41bef4, 0x41c03c, 0x41c340, 0x41ca2c. This replaces the wip file's TeamScoreRep at +0x4ac: same bytes, one field earlier",
+   "ScoreRep +0 int numColumns, +4 char** scoreColumns, +8 int scoreSequence (guess 0.4): from 0x41b64c (alloc: free, set count, zero sequence, new char*[n] zero-filled) and 0x41b68c (free)",
+   "ClientRep +4 char name[0x60] (guess 0.4), +0x64 char string64[0x40] (role unknown), +0xa4 bool flagA4 (role unknown): the three values 0x41bfd0 passes to the PlayerInfoEvent constructor 0x421608",
+   "ClientRep +0xcc ScoreRep scores (guess 0.4): so the wip file's scoreColumns +0xd0 and scoreSequence +0xd4 are this record's fields; +0xd8 int lastScoreSequence (Tribes name, 0.6)",
+   "0x6b76b8 static bool teamScoreBoard (guess 0.3): gates every team-column path in 0x41c03c and 0x41c2f8; initial value 0, followed by two bytes 01 01 that I did not identify",
+   "ScoreBoardEvent (name guess 0.3; 0x1c4 B, ctor 0x421cf0(destId, PlayerManager*, bool isPlayer, int firstColumn), apply 0x421df0(PlayerManager*)): +0x20 bool isPlayer, +0x24 int totalColumns, +0x28 int firstColumn, +0x2c int numColumns",
+   "ScoreEvent (name guess 0.3; 0x34c B, ctor 0x42201c(destId, bool isPlayer, int id, ScoreRep*), apply 0x422114(ScoreRep*)): +0x20 bool isPlayer, +0x24 int id (player id or team index)",
+   "Event461 (name guess 0.2; 0x28 B, vtable 0x6b8ea0): +0x20 int targetId (the manager's id), +0x24 int playerId",
+   "Event472 (name guess 0.2; 0xa8 B, vtable 0x6b8e6c): +0x20 char text[0x81], +0xa4 int targetId"
+  ],
+  "differences": [
+   "No byte differences remain in the nine functions: funcdiff at each retail address prints 'identical after normalisation' (relocations only).",
+   "Starsiege polls script functions for scores (ScoreBoard::PlayerColumnFunction<N>) and ships header and score events per client; Tribes has scripts push Client::setScore / Team::setScore. Not yet a row in tables/differences_1999.csv (outside this brief's files).",
+   "SimObject::postCurrentEvent is called virtually (slot 0x54) on the manager in retail; Tribes' SimManager has non-virtual postCurrentEvent overloads that would be chosen instead. Suggests the 1999 SimManager lacked that overload or the call was made through a SimObject pointer."
+  ],
+  "leads": "All nine assigned functions are byte-equal to retail apart from relocations; the file compiles and was not swapped in (as briefed). Finished at 23:44, before the 23:52 deadline.\n\nLeads for the next session:\n- **One 1999 file.** The empty-string literal of 0x41c51c sits at 0x6b841d, directly before the wip file's first literal at 0x6b841e. My object's _DATA (84 B) is the retail run 0x6b83cc-0x6b841d in order. So `PlayerManager_wpms.cpp` and `PlayerManager_wip.cpp` belong in one file in address order: my first eight functions, then updateScores (0x41c5e4), then 0x41ca2c. Merging them needs the wip's `TeamScoreRep` at +0x4ac replaced by `ScoreRep teams[4]` at +0x4a8 and its `ClientRep` fields by `ScoreRep scores` at +0xcc.\n- **Loop form decides register allocation.** Two functions only matched after changing the loop form: `for (n = 1; ; )` with a closing break in 0x41c03c, and `do { } while (1)` in 0x41c248. A do-while with a real condition gives the counter a register, and `for (;;)` swaps registers. Worth adding to HANDOFF_MATCHING \u00a78.\n- **Event posting.** A named local (`T *ev = new T(...); manager->post(ev);`) was needed everywhere. In 0x41c51c the address is set after construction; in 0x41c460 it is set inside the constructor.\n- **Unidentified ids.** Object id 0x273 and event types 0x461 / 0x472 have no name yet. 0x800 is Tribes' `ServerManagerId` (simEvDcl.h), so both events go to the server. The vtables 0x6b8ea0 and 0x6b8e6c (pack/unpack near 0x4222b0) would give the two events' roles.\n- **Next functions that fall out of these declarations:** 0x41b64c / 0x41b68c (ScoreRep alloc and free), 0x41d760 (findClient), and the event members 0x421608, 0x421cf0, 0x421df0, 0x42201c, 0x422114.\n- **Unexplained statics.** The bytes 01 01 at 0x6b76b9-0x6b76ba after the team flag at 0x6b76b8 are probably two more bool file statics.\n\nNot done, because the brief forbade it: no rows in `tables/differences_1999.csv` or docs for the guessed names. They are marked as guesses in the file's comments and listed in /home/olli/claude/transfer/linux_kit/starsiege/work/uc/pms.txt."
+ },
+ {
+  "tag": "pmm",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_wpmm.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pmm.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc_pmm/PlayerManager_wpmm.obj"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x41dbd4",
+    "name": "PlayerManager::missionEnd (name guess 0.5)",
+    "verdict": "EQUAL",
+    "note": "262/262 B, funcdiff 'identical after normalisation'. Runs script onMissionEnd once, sends each client a SimMessageEvent (message 4, Guaranteed|Ordered, address object 0x273 / client manager id), calls 0x41c340 per client, then cycleToNextMission."
+   },
+   {
+    "addr": "0x41de4c",
+    "name": "PlayerManager::cycleToNextMission",
+    "verdict": "EQUAL",
+    "note": "448/448 B, the only hunk is the relocation of curMission[63] (0x6b7693). Needed a local 'const char *cur = curMission' (retail keeps 0x6b7654 in edi) and an inline setter helper for the strncpy (retail copies the pointer before pushing the count)."
+   },
+   {
+    "addr": "0x41cac8",
+    "name": "PlayerManager::missionStart(int id) (name guess 0.4)",
+    "verdict": "STRUCTURAL",
+    "note": "503/503 B, 149/149 insns. Under -S the only hunk is the 0x6b764c relocation. Without -S: 90.6%, 18 differing lines: stack slots of buf and cl swapped (retail buf [esp+8], cl [esp+0x14], ctor temp [esp+0x18]; compiled cl [esp+8], temp [esp+0xc], buf [esp+0x10]) and ecx/edx swapped in the inlined stack constructor of VehicleCreateRequestEvent."
+   },
+   {
+    "addr": "0x41d86c",
+    "name": "PlayerManager::missionReset (name guess 0.3)",
+    "verdict": "EQUAL",
+    "note": "286/286 B, the only hunk is the 0x6b764c relocation. Needed 'manager == SimGame::get()->getManager(SimGame::SERVER)' (manager on the left) and a local 'SimManager *mgr = manager' before findObject(0x15)."
+   },
+   {
+    "addr": "0x41dcdc",
+    "name": "(GoToShellRes / simCanvas function)",
+    "verdict": "NOT DONE",
+    "note": "Only disassembled; see leads."
+   }
+  ],
+  "guesses": [
+   "PlayerManager +0x4c int missionEndCount (guess 0.4): 0x41dbd4 increments it on every call, before the guard",
+   "PlayerManager +0x50 bool missionEnded (guess 0.5): 0x41dbd4 returns if set, else sets it; 0x41de4c clears it",
+   "PlayerManager +0x51 bool missionStartRun (guess 0.5): 0x41cac8 runs script onMissionStart only when clear, then sets it; 0x41d86c clears it",
+   "PlayerManager +0x468 Vector<ClientRep *> clients (already in PlayerManager_wip.cpp): size at +0x468, array at +0x474 in all four functions",
+   "ClientRep +0x00 int id (already known): used as the managerId of event addresses in all four functions",
+   "ClientRep +0xb0 int unknownB0 (no name): 0x41dbd4 clears it for every client",
+   "ClientRep +0xb8 bool wantsVehicle (guess 0.3): 0x41cac8 tests it and then handles a stack VehicleCreateRequestEvent via processEvent (vtable +0x20), else posts message 0 to object 0x275",
+   "ClientRep +0xbc PlayerObjRep *ownedObject (guess 0.3): 0x41dbd4 sets byte +0x430 of the pointed object to 1 when non-null",
+   "PlayerObjRep +0x430 bool missionEnded (guess 0.3): set at 0x41dbd4; the same byte is set at 0x41dcdc on objects found by a set iterator and dynamic_cast",
+   "ClientRep +0xc8 bool unknownC8 (no name): 0x41d86c clears it for every client",
+   "file static 0x6b764c bool missionStarted (guess 0.4): set after onMissionStart at 0x41cac8, cleared at 0x41d86c on the server manager",
+   "file static 0x6b7654 char curMission[64] (guess 0.5): strncpy(.., 63) and [63]=0 at 0x41de4c, passed to script loadMission and to MissionInfoEvent",
+   "MissionInfoEvent (sizeof 0x60 from operator new; constructor 0x4214d8 takes eax this, edx manager id, ecx mission name): member char missionName[0x40] at +0x20 (guess 0.4, from the size only)",
+   "GameStatusEvent (RTTI name, vtable 0x6b8e38, sizeof 32): inline constructor sets type 0x45d and flags |= Guaranteed, |= Ordered (order from retail 0x41cb7f-0x41cb90)",
+   "VehicleCreateRequestEvent (RTTI name, vtable 0x6b8e04, sizeof 40): +0x20 int vehicleId = -2 (guess 0.3), +0x24 int managerId = client id (guess 0.4), type 0x44c; constructor taking the id is a guess (0.4): retail loads the id before the construction",
+   "PlayerManager::findClient(int) at 0x41d760 (guess 0.6, name from Tribes): returns ClientRep * or NULL, called at 0x41cad9",
+   "PlayerManager::clientReset(int id) at 0x41c340 (guess 0.2, placeholder): called per client at 0x41dc27, body not examined",
+   "ClientObject15::fn5af408(int) at 0x5af408 (placeholder names, guess 0.1): object id 0x15 of a non-server manager, called with 0x72bf1 at 0x41d8bf",
+   "inline helper setCurMission(const char *) (guess 0.4): strncpy(curMission, mission ? mission : \"\", 63); curMission[63] = 0",
+   "SimMessageEvent message numbers: 4 = mission end (to object 0x273), 9 = posted to PlayerManager itself 0.5 s after cycleToNextMission, 0 = to object 0x275 (missionStart) and to 0x273 (missionReset): meanings not established"
+  ],
+  "differences": [
+   "0x41cac8 missionStart: stack-slot order only. Retail: id [esp], client [esp+4], buf [esp+8], cl [esp+0x14], ctor temp [esp+0x18], ev [esp+0x1c]. Compiled: cl [esp+8], temp [esp+0xc], buf [esp+0x10]. With it, ecx/edx are swapped in the inlined VehicleCreateRequestEvent stack constructor (retail: xor ecx first, then the two vtable stores).",
+   "Tried for that slot order without effect: buf in the inner block; buf first at function scope; buf, i, cl all at function scope in two orders; loop body as an inline member taking the client pointer; inline member taking the index with its own local; script call (itoa + executef) as an inline helper (worse, 87.2%); client pointer with its address taken (worse, 82.4%); buf wrapped in a struct. An inline member containing the for loop is not inlined by Borland.",
+   "port_file.py prints UNPLACED/DIFF for these functions (no retail names, and calls between them are internal to the object); verdicts above are from funcdiff at the retail addresses.",
+   "0x41d86c: an inline 'bool isServer()' helper for the SimGame comparison is wrong (compiles to sete/and/test); the direct comparison matches."
+  ],
+  "leads": "Deadline 23:52; stopped at 23:45 with the file compiling (object built 23:44). Not swapped, not committed, no docs or tables touched; notes are in work/uc/pmm.txt.\n\n0x41cac8 missionStart, the one open point: in every variant I compiled, Borland puts the 12-byte buffer after the spilled scalars and constructor temps, but retail has it before cl and the temp. So in the 1999 source cl and the SimEvent constructor temp were allocated later than buf. Untried: the VehicleCreateRequestEvent and the buffer in one enclosing block, a different buffer type (e.g. a String-like class with a conversion), or the whole GameStatusEvent loop being shared code from a macro. The ecx/edx swap in the stack constructor probably goes away with the slot order.\n\n0x41dcdc (368 B, not started beyond disassembly), reading of retail:\n- this+0x4d8 = true; Console->evaluate(\"GoToShellRes();\", true, 0, 0); Console->setBoolVariable(\"Gui::AllStaticsGhosted\", false).\n- obj = manager->findObject(\"simCanvas\") (vtable +0x6c), then a base adjustment of -0x150 when non-null (a cast from a secondary base to the canvas class); 0x5b4434 Canvas::getDelegate; dynamic_cast (0x6a9464, pushes 0, 0x4230c4, 0x42305c, vtable, ptr); if NULL, canvas virtual +0x25c with (edx 0, ecx 0x186b3), then getDelegate and the dynamic_cast again; then 0x53de1c(result, 0x1fcd7).\n- this+0x4a5 = true; a 16-byte set iterator on the stack built by 0x5913ac(esp, manager), stepped by 0x5913f4, destroyed by 0x5914bc(esp, 0) (looks like Tribes' SimSetIterator: the '[stack+0xc][count*8-4]' deref is its inline operator*); each object is dynamic_cast with descriptors 0x40246c -> 0x40764c and gets byte +0x430 = 1 (the same byte missionEnd sets through ClientRep+0xbc, so that pointer's class is the target of this cast).\n- finally 0x45bbb8(manager), and if non-null 0x45c3d0(result).\nNew PlayerManager members seen there: +0x4a5 bool, +0x4d8 bool.\n\nPatterns that mattered here and may help the other PlayerManager functions: 'SimMessageEvent *ev = new SimMessageEvent; ev->flags |= Guaranteed; ev->flags |= Ordered; ev->message = N; ev->address.set(0x273, cl->id); manager->postCurrentEvent(ev);' matches as written (flags as two statements; the order of message and address.set follows retail's store order); SimMessageEvent::post(this, manager->getCurrentTime() + 0.5f, 9) from Tribes' simEv.h matches the delayed self-message; when retail reloads 'manager' instead of reusing a register, put manager on the left of the comparison and use a local 'SimManager *mgr = manager'.\n\nObject ids 0x273 and 0x275 (event addresses in the client's manager) and 0x15 are unnamed; types 0x45d (GameStatusEvent) and 0x44c (VehicleCreateRequestEvent) are from the inlined constructors. None of the guessed names are in tables/differences_1999.csv or docs/PROGRESS_LOG.md yet (not allowed in this run)."
+ },
+ {
+  "tag": "bp1",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/simgui/code/simGuiCanvas.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp1.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc_bp1/simGuiCanvas.obj"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x5b2f04",
+    "name": "summary",
+    "verdict": "66 of 66 exact",
+    "note": "port_file prints WHOLE simGuiCanvas _TEXT 5b2f04 _DATA 6f5b68 and vtable_check reports 302 slots checked, 0 disagree. The first run reported 67 functions, the last 66; I did not find out why the count changed. Not relinked: check_state was not run (forbidden in this run)."
+   },
+   {
+    "addr": "0x5b40f8",
+    "name": "canvasMouseHitControl (guessed name, file-static)",
+    "verdict": "EXACT (inside onSimInputEvent's 2140-byte row)",
+    "note": "1999-only 48-byte function between onSimInputEvent and rootMouseDown. It has no public symbol, so port_file counts its bytes in the onSimInputEvent row (0x5b38cc, 2140 B up to 0x5b4128)."
+   },
+   {
+    "addr": "0x5b37dc",
+    "name": "SimGui::Canvas::processMouseEvent",
+    "verdict": "EXACT",
+    "note": "Matches only with recon/include/simInput.h, which another worker added at 23:39 during this run. Before that header existed the compiled code read modifierKeys at +0x90; retail reads +0x7c (0x5b3845)."
+   }
+  ],
+  "swaps_lines": [
+   "recon/simgui/code/simGuiCanvas.cpp 5b2f04 6f5b68"
+  ],
+  "new_headers": [],
+  "differences": [
+   "SimGui::Canvas::Canvas | 0x5b324c, 0x5b3259 | the ctor also clears the bool at +0x33d (right after willCaptureAllInputs) and, as its last store, the pointer at +0x328 | Tribes has neither member",
+   "SimGui::Canvas::makeFirstResponder | 0x5b44cf | when SimActionHandler is found, retail only calls breakAllMadeKeys | Tribes also sets nextKeyTime = 0xFFFFFFFF before the call",
+   "SimGui::Canvas::resetMouse | 0x5b4725 | clears the 1999-only pointer at +0x328 after lastMouseDownTime = 0 | not in Tribes",
+   "SimGui::Canvas::buildUpdateUnion | 0x5b6751, 0x5b6865 | a third old update rect (+0x1d4) is merged into the union, and the history shifts through three rects (old[0]=old[1]; old[1]=old[2]; old[2]=cur) | Tribes has two old rects",
+   "SimGui::Canvas::resetUpdateRegions | 0x5b6a29 | the third old rect (+0x1d4) is also reset from oldUpdateRects[0] | Tribes resets two",
+   "file data (new global bool) | 0x6f5b68 | one more bool, initial value false, in front of canvasCursorTrapped (0x6f5b69) and g_prefPoliteGui (0x6f5b6a); written only by the game's GuiCanvas::onDeviceChange (0x4beb27 sets it, 0x4bec52 clears it) | Tribes has no such variable",
+   "SimGui::Canvas::onMouseMove(int,int,UINT) | 0x5b6ade, 0x5b6b3a | the take-the-mouse condition also requires the bool at 0x6f5b68 to be clear; the pass-to-GWCanvas test is (!useWindowsMouseEvents || that bool) | Tribes tests neither",
+   "SimGui::Canvas::onLButtonDown | 0x5b6cfc, 0x5b6d4d | the same two extra tests of the bool at 0x6f5b68 | Tribes tests neither",
+   "SimGui::Canvas::handleGUIMessage | 0x5b650a | inside the delegate test, after delegate->onNewContentControl, retail evaluates the console string \"flushTextureCache();\" (0x6f5c96, echo true) | Tribes only calls onNewContentControl",
+   "SimGui::Canvas::onSimInputEvent | 0x5b3924 | the device switch runs only when event->deviceInst == 0 and the bool at +0x33d is clear; otherwise control goes straight to the final willCaptureAllInputs test (0x5b40da) | Tribes always runs the switch",
+   "SimGui::Canvas::onSimInputEvent (left button down) | 0x5b3d18, 0x5b3d3a, 0x5b3d79, 0x5b3dbc | if mouseButtonDown is already set, prints \"mouse down while mouse is already down\" (0x6f5b7f) and drops the event; otherwise looks up the control under the mouse (call 0x5b40f8) before GetTickCount, counts a repeat click only when that control equals the non-null pointer at +0x328, then stores the control there | Tribes counts by time only and has no guard",
+   "SimGui::Canvas::onSimInputEvent (left button up) | 0x5b3e46 | if mouseButtonDown is clear, prints \"mouse UP while mouse is already UP\" (0x6f5ba6) instead of calling rootMouseUp | Tribes always calls rootMouseUp",
+   "SimGui::Canvas::onSimInputEvent (right button) | 0x5b3ea2, 0x5b3f24 | the same guards on mouseRightButtonDown: \"right mouse down while mouse is already down\" (0x6f5bc9) and \"mouse UP while mouse is already UP\" (0x6f5bf6, a second copy of the text) | Tribes has no guards",
+   "1999-only function (guessed name canvasMouseHitControl) | 0x5b40f8 | 48-byte function, canvas in eax and event in edx: returns mouseCapturedControl (+0x270) if set, else topContentControl (+0x2b0)->findHitControl(event.ptMouse) (vtable +0x90), else NULL; called once, from 0x5b3d40 | not in Tribes",
+   "SimGui::Canvas::render | 0x5b5427 | before lastCursor = currentCursor: if both cursors are non-null and their hBmp bitmaps differ, calls resetUpdateRegions (0x5b69d8); two more stack temporaries (frame 8 bytes larger) | Tribes has no such test"
+  ],
+  "guesses": [
+   "g_canvasMousePassThrough (bool at 0x6f5b68), confidence 0.2: named from its effect (mouse messages go to GWCanvas while set). Whether it was a global or a static member of Canvas cannot be told from the bytes.",
+   "canvasMouseHitControl (function at 0x5b40f8), confidence 0.3: both the name and its form are guesses. It was most likely a protected member of Canvas; it is written as a file-static function here.",
+   "lastMouseDownCtrl (+0x328) and ignoreInput (+0x33d) are the existing guessed names from recon/include/simGuiCanvas.h (0.4 and 0.3); this file now uses them. The uses agree with the header's comments."
+  ],
+  "leads": "simGuiCanvas is ready to swap in but not yet relinked: every function is EXACT and port_file prints `WHOLE simGuiCanvas _TEXT 5b2f04 _DATA 6f5b68`. Finished at 23:42; `check_state` was not run and `tools/swaps.txt` was not touched, as this run required.\n\nBefore or with the swap:\n\n1. **Dependency on another worker's header.** The match needs `recon/include/simInput.h`, which appeared at 23:39 during this run (not mine). Without it `processMouseEvent` reads `SimInputManager::modifierKeys` at +0x90; retail reads +0x7c (0x5b3845). Commit that header together with this file.\n\n2. **Access workaround in the .cpp.** The first lines of `simGuiCanvas.cpp` wrap the include of `simGuiCanvas.h` in `#define protected public` / `#undef protected`. The 1999-only helper at 0x5b40f8 reads protected Canvas members, and I was not allowed to edit the existing `recon/include/simGuiCanvas.h`. The headers owner should declare it as a protected member, e.g. `Control *<name>(const Event &event);` (this in eax, event in edx, same bytes). Then turn the static function into that member, change the call at the left-button-down case to `<name>(evt)`, and remove the two workaround lines. As a member it gets a public symbol and its own row in port_file.\n\n3. **Global at 0x6f5b68.** It is defined in the .cpp as a plain global `g_canvasMousePassThrough`. The game's `GuiCanvas::onDeviceChange` (0x4be9cc) writes it, so when that file is ported it needs an extern declaration or a static Canvas member in `simGuiCanvas.h`. Reading `onDeviceChange` around 0x4beb27 and 0x4bec52 should give a better name.\n\n4. **Bookkeeping not done** (forbidden in this run): rows in `tables/differences_1999.csv`, `docs/PROGRESS_LOG.md`, and `tables/function_names_recon.csv` for 0x5b40f8.\n\nA copy of the file from before the `onSimInputEvent` edits is at /tmp/claude-1000/-home-olli-claude-transfer-linux-kit-starsiege/149937ab-bb75-4afe-9003-886d7f98dc3c/scratchpad/simGuiCanvas.before_input.cpp."
+ },
+ {
+  "tag": "bp2",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/simobjects/code/simPlanet.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp2.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x691418",
+    "name": "simPlanet (summary)",
+    "verdict": "24 of 24 exact",
+    "note": "port_file prints WHOLE simPlanet _TEXT 691418 _DATA 716e2c. Not relinked: check_state was not run (forbidden in this run), so the file is not done by the project's rule until it is in tools/swaps.txt and check_state --full passes."
+   }
+  ],
+  "swaps_lines": [
+   "recon/simobjects/code/simPlanet.cpp 691418 716e2c"
+  ],
+  "new_headers": [],
+  "differences": [
+   "gNeverDrawShadows (guessed name) | 0x716e52 | retail _DATA has one more bool between SimPlanet::shadows (0x716e51) and SimPlanet::shadowDirection (0x716e54); ESMain registers it at 0x402316 as console variable \"$pref::neverDrawShadows\" | no such variable",
+   "gMaxShadowIncidence (guessed name) | 0x716e60 | retail _DATA has a float 60.0 after shadowDirection, read only by SimPlanet::load (0x692be9) | no such variable",
+   "SimPlanet::load | 0x692be3..0x692cc4 | when castShadows: after shadowDirection = direction, maxZ = cos((90 - float@0x716e60) * pi(float) / 90) (the xword constant at 0x692e58 is 1/90, not 1/180); if -shadowDirection.z < maxZ then z = -maxZ and x,y are rescaled by sqrt(1 - z*z)/sqrt(x*x + y*y) (computed twice, no shared temporary); then shadows = !neverDrawShadows | shadowDirection = direction; shadows = true",
+   "SimPlanet::processArguments | 0x693315 | after parsing the shadows argument: if the $pref::neverDrawShadows bool is set, shadows = false | no such test",
+   "LensFlare::render | 0x691b9e | setTransparency(TRUE) is called only when dynamic_cast<OpenGL::Surface*>(gfxSurface) is NULL (type descriptors 0x4bb920 GFXSurface, 0x4bb968 OpenGL::Surface) | setTransparency(TRUE) unconditionally",
+   "LensFlare::render | 0x6924ca..0x692753 | the full-screen flash polygon (deltaFrac < .3 block) is drawn only on a non-OpenGL surface; on an OpenGL surface a named local holds the cast surface and 0x647200 (writes +0x130 blend, +0x134 colour: OpenGL::Surface::setSurfaceFlareBlend) is called with (&color, 3.3*(.3 - deltaFrac)) when deltaFrac < .3, else (&color, 0.0f) | flash polygon drawn on every surface, no OpenGL branch",
+   "simPlanet.cpp includes | 0x691b9e | the file needs OpenGL::Surface, so it includes gOGLSfc.h | no such include",
+   "PlanetRenderImage::render | 0x69390c..0x693acf | float scale = 1.0; if the SimTerrain static at 0x6eaa14 > 0 and distance > 0, scale = 1.1 * that static / distance; the camera position is kept in its own Point3F, displacement is a copy of it, and after pos += displacement: pos -= camPos; pos *= scale; pos += camPos | no scale; displacement is initialised straight from camera->getTCW().p",
+   "PlanetRenderImage::render | 0x693acf | vpNormal is row 1 of the camera matrix copied directly (getRow(1, &vpNormal)); no v0 vector, no m_mul, no normalize | Point3F v0(0,1,0); m_mul(v0, (RMat3F)camera->getTCW(), &vpNormal); vpNormal.normalize()",
+   "PlanetRenderImage::render | 0x693d1d..0x693d5c | v.len() is taken once into a local, tested with IsEqual(len, 0) and reused as v *= 1.0f/len | IsEqual(v.len(), 0.0f) followed by v.normalize() (a second len call)",
+   "PlanetRenderImage::render | 0x693d5c onward | u and v are multiplied by size*scale (the product is computed twice) | u *= size; v *= size",
+   "SimPlanet::SimPlanet | 0x6927b0 | the constructor is at 0x6927b0 (188 B) and 0x69286c is the destructor; the Ghidra index and carried name table label 0x69286c SimPlanet__SimPlanet and leave 0x6927b0 as FUN_006927b0 | n/a (naming correction, no code difference)"
+  ],
+  "guesses": [
+   "gNeverDrawShadows (0x716e52), confidence 0.6: the storage and the console name \"$pref::neverDrawShadows\" are retail facts; the C++ identifier and whether it is a plain global or a SimPlanet static are guesses (ESMain takes its address, so it has external linkage)",
+   "gMaxShadowIncidence (0x716e60, float 60.0), confidence 0.4: name invented from its use in the shadow-direction clamp in SimPlanet::load",
+   "Locals maxZ, xyLen, newLen (SimPlanet::load) and scale, camPos, vLen, oglSurface (the two render functions), confidence 0.3: invented names; their stack slots match retail",
+   "0x647200 = OpenGL::Surface::setSurfaceFlareBlend, confidence 0.8: it writes +0x130/+0x134 and the function just before it (about 0x6471d4) writes +0x120/+0x124, which fits the Tribes order setSurfaceAlphaBlend then setSurfaceFlareBlend",
+   "SimTerrain::CurrentVisibleDistance (0x6eaa14) is used as already declared in recon/include/simTerrain.h, where that name is itself marked as a guess"
+  ],
+  "leads": "simPlanet is ready for the relink: all 24 functions are EXACT and port_file prints `WHOLE simPlanet _TEXT 691418 _DATA 716e2c`. Nothing was relinked, because check_state, `--apply` and swaps.txt were off limits in this run. I finished at 23:41, ahead of the 23:52 deadline.\n\nNext steps for the owner session:\n- **Swap in:** add the line `recon/simobjects/code/simPlanet.cpp 691418 716e2c` to `tools/swaps.txt` (or run `port_file.py simPlanet --apply`), then `tools/check_state --full`.\n- **Names:** add rows to `tables/function_names_recon.csv` for 0x6927b0 = `SimPlanet::SimPlanet` and 0x69286c = `SimPlanet::~SimPlanet` (the carried name on 0x69286c is wrong), and 0x647200 = `OpenGL::Surface::setSurfaceFlareBlend` (guess, 0.8).\n- **Records:** the 12 entries under differences still need rows in `tables/differences_1999.csv` and an entry in `docs/PROGRESS_LOG.md`; I did not touch docs or tables.\n- **ESMain lead:** the game-side code at 0x402316 does `Console->addVariable(0, \"$pref::neverDrawShadows\", <type 1>, 0x716e52)`, so whichever file holds it needs an extern for this bool. It is currently a plain global `gNeverDrawShadows` in `simPlanet.cpp`; if it should be a `SimPlanet` static instead, that is a change to `simPlanet.h`, which is not in `recon/include` yet. The bytes are the same either way.\n- **Possible bug kept as retail has it:** in `SimPlanet::load` the angle is `(90 - 60) * pi / 90` (divisor 90, not 180), giving cos(60 deg) = 0.5 as the limit on `shadowDirection.z`. Kept because it matches the bytes.\n- **Same pattern elsewhere:** the planet is pulled in to 1.1 times `SimTerrain::CurrentVisibleDistance`. xref shows SimSky (0x573520, 0x5743c3) and `SimStarField::render` (0x6906eb) read the same static, so expect the same scaling when those files are ported.\n\nNo header was added or changed. Notes are in `work/uc/bp2.txt`; backups of intermediate states are in the session scratchpad only."
+ },
+ {
+  "tag": "bp3",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/common/code/simVolumetric.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp3.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x65e618",
+    "name": "SimVolumetric::BoxRenderDmlImage::drawCube",
+    "verdict": "DIFF",
+    "note": "Frame size only: retail add esp,-0x1f8, ours -0x184 (delta 0x74). 695 instructions on both sides; funcdiff --slots shows every slot shifted by exactly 0x74 (faces at ebp-0x76 in retail, ebp-0x2 in ours). Compiled 2832 B vs retail 3072 B."
+   },
+   {
+    "addr": "0x65fce0",
+    "name": "SimVolumetric::inspectWrite",
+    "verdict": "DIFF",
+    "note": "Retail frame 0x214, ours 0x1a0 (delta 0x74). Compiled 902 B vs retail 959 B. Not examined beyond the frame size."
+   },
+   {
+    "addr": "0x6600a0",
+    "name": "SimVolumetric::inspectRead",
+    "verdict": "DIFF",
+    "note": "Frame size only: retail 0x15c, ours 0xe8 (delta 0x74). funcdiff -S shows no structural difference. The dead block is at esp+0xc..esp+0x80, low in the frame; slots esp+0 and esp+8 are unchanged."
+   },
+   {
+    "addr": "0x6609a8",
+    "name": "SimVolumetric::packUpdate",
+    "verdict": "DIFF",
+    "note": "Frame size only: retail 0x98, ours 0x34 (delta 0x64, not 0x74). 124 instructions on both sides. Unused area at the top of the frame is 0x7c in retail and 0x18 in ours."
+   },
+   {
+    "addr": "0x660cd0",
+    "name": "SimVolumetric::write",
+    "verdict": "DIFF",
+    "note": "Frame size only: retail 0x84, ours 0x10 (delta 0x74). 119 instructions on both sides. Retail has position at ebp-0x84, toggles at ebp-0x78, and ebp-0x74..ebp never referenced."
+   },
+   {
+    "addr": "-",
+    "name": "summary",
+    "verdict": "35 of 40 exact",
+    "note": "Unchanged from the start of the run; no source change found that reproduces the retail frames. port_file prints 'simVolumetric _TEXT NO _DATA 712b34', so not WHOLE. The only edit to the file is an evidence comment block at the top; it compiles."
+   }
+  ],
+  "swaps_lines": [],
+  "new_headers": [],
+  "differences": [
+   "SimVolumetric::BoxRenderDmlImage::drawCube | 0x65e618 | frame 0x1f8 with an unreferenced 0x74-byte block at ebp-0x74..ebp; instructions otherwise the same | frame 0x184 (source form that produces the block not yet known)",
+   "SimVolumetric::inspectWrite | 0x65fce0 | frame 0x214 | frame 0x1a0",
+   "SimVolumetric::inspectRead | 0x6600a0 | frame 0x15c, unreferenced block at esp+0xc..esp+0x80 | frame 0xe8",
+   "SimVolumetric::packUpdate | 0x6609a8 | frame 0x98, 0x7c unreferenced at the top | frame 0x34, 0x18 unreferenced at the top",
+   "SimVolumetric::write | 0x660cd0 | frame 0x84, position at ebp-0x84, toggles at ebp-0x78, ebp-0x74..ebp unreferenced | frame 0x10"
+  ],
+  "guesses": [
+   "Guess (confidence 0.6): the dead 0x74 block is tied to a BitSet16 held by value. The five differing functions are the only ones with one (image.flagsGet() in inspectWrite, inspectRead, packUpdate and write; 'BitSet16 faces = flags' in drawCube). Functions that only call flagSet/flagClr/test (read, unpackUpdate, render, loadDml) match.",
+   "Guess (confidence 0.4): the block is a by-value class parameter or class return temporary of an inline function, 0x74 bytes in size, whose copy was elided. Borland drops unused locals of an inline function (tested), so a dead local does not explain it.",
+   "Guess (confidence 0.3): in packUpdate the 0x74 block shares stack with a sibling block scope, which would explain the 0x64 delta there. Not checked."
+  ],
+  "leads": "simVolumetric is not finished: still 35 of 40, and the cause of the larger retail frames is not found.\n\nWhat is established (retail 1.000):\n- Four of the five differing functions (drawCube, inspectRead, packUpdate, write) have the same instructions as retail; only the frame size and slot offsets differ. inspectWrite has the same 0x74 frame delta but I did not diff it further.\n- Retail has one unreferenced 0x74-byte block per function. In drawCube and write it is at the very top of the frame (ebp-0x74..ebp); in inspectRead it is low in the frame (esp+0xc..esp+0x80).\n- packUpdate is the odd one: delta 0x64, with 0x7c unreferenced at the top in retail against 0x18 in ours.\n- The Tribes fetchTransform() is not the cause: onSimObjectTransformQuery (0x6603dc) and onSimImageTransformQuery (0x660484) use it and are EXACT with no frame.\n\nTried, with no effect on any of the five frames (done by prepending a modified copy of Tribes bitset.h to the .cpp under its include guard `_BITSET_H_`, then restoring the file):\n- an explicit BitSet16 copy constructor;\n- a BitSet16 destructor (empty: nothing changed; non-empty: changed the two destructors, so the override does take effect, but not the frames);\n- a copy constructor with an unused char[0x74] or struct local.\nOne further variant (a padded BitSet16 member) probably never applied, so it says nothing.\n\nNext steps I would take:\n1. Find which statement owns the block by removing the BitSet16 uses one at a time in packUpdate and watching the 0x18 unreferenced area.\n2. Try 1999 forms of BoxRenderDmlImage::flagsGet() and of drawCube's 'faces' initialisation that involve a 0x74-byte class by value. One size coincidence worth a look: sizeof(BoxRenderDmlImage) is 0xac, and 0xac minus transform (0x34) minus manager (4) is 0x74.\n3. Check whether other unported files with BitSet16 or BitSet32 by-value locals show the same +0x74 frames; that would point at bitset.h, not simVolumetric.h.\n4. Compare recon/include/bitstream.h, streamio.h and simTerrain.h against Tribes for inline functions with by-value class parameters; I did not get to this.\n\nThe same override trick works for simVolumetric.h (not in recon/include), so experiments need no header edits. No header was added or changed. Notes are in /home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp3.txt."
+ },
+ {
+  "tag": "bp4",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/ts3/code/ts_shadow.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/ts_shadow.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp4.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc_bp4/ts_shadow.obj"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x6119c4",
+    "name": "TS::Shadow::getShadowBitmap",
+    "verdict": "DIFF",
+    "note": "Not started. Compiled 3992 B, retail 4148 B, 49.8% similar. Retail sets up a second material list (0x75dd24) and stores the two new renderers in its first material (0x612034, 0x61203e). See leads."
+   },
+   {
+    "addr": "0x61427c",
+    "name": "TS::Shadow::blurBitmap23",
+    "verdict": "DIFF",
+    "note": "Not done; the file still has the Tribes body (1008 B). Retail is 656 B and a different, table-driven algorithm. See leads for its structure."
+   },
+   {
+    "addr": "0x61450c",
+    "name": "TS::Shadow::blurBitmap5",
+    "verdict": "UNPLACED",
+    "note": "port_file cannot place it because blurBitmap23 before it has the wrong length. funcdiff at 0x61450c shows no difference inside the function's 752 B; the only hunks are the static-init code after it in the object."
+   },
+   {
+    "addr": "-",
+    "name": "fourth entry in port_file's '4 to fix' count",
+    "verdict": "UNKNOWN",
+    "note": "port_file's header says 4 to fix but only three rows are not EXACT/CALLS. I did not identify the fourth; probably the static-init function, whose data will change with getShadowBitmap."
+   },
+   {
+    "addr": "-",
+    "name": "summary",
+    "verdict": "35 of 39 exact",
+    "note": "port_file: 39 functions, 35 EXACT/CALLS, 4 to fix; no WHOLE (_TEXT NO, _DATA 7005ec). At the start it was 23 of 37. Rows showing CALLS: renderPartition, render, cachePolys, blurBitmap. The two static renderers at 0x610338 and 0x6103b0 have no symbol of their own; they match inside emitPoly's 581 B span."
+   }
+  ],
+  "swaps_lines": [],
+  "new_headers": [
+   "recon/include/ts_shadow.h (copied from tribes/darkstar/Ts3/Inc/ts_shadow.h; setLight split into setLight(const Point3F &) and setShapePosition(const RMat3F &, ShapeInstance *); getCacheBox(Box3F &) added; no member layout change; no other recon file includes it)"
+  ],
+  "differences": [
+   "static shadowMatRender / shadowMatRenderFace | 0x610338, 0x6103b0 | two material renderers between partitionNode::emitPoly and Shadow::Shadow. The first does useTextures(false), setFillMode(GFX_FILL_CONSTANT), setTransparency(FALSE), setShadeSource(GFX_SHADE_NONE), setFillColor(1), useIntensities(false), setAlphaSource(GFX_ALPHA_NONE), then pa->drawTriangle(pFace, Material::firstVert); the second only draws. getShadowBitmap stores them at +4/+8 of a material (0x612034, 0x61203e) | Tribes has neither",
+   "TS::Shadow::render | 0x6133e4 | srf->setZTest(GFX_ZTEST) before and setZTest(GFX_ZTEST_AND_WRITE) after renderPlane (0x6136b0, 0x6136cb) and renderPartition (0x61370d, 0x613726) | no setZTest calls",
+   "TS::Shadow::renderCache | 0x613b60 | setZTest(GFX_ZTEST) before the draw loop (0x613d63) and setZTest(GFX_ZTEST_AND_WRITE) after it (0x613dba) | no setZTest calls",
+   "TS::Shadow::cachePolys | 0x61374c | maxPlaneDot = 1 is set after getPlanes(zeroV,zeroV) (0x6137a4) | set before the projectionList.empty() test",
+   "TS::Shadow::setBitmapSize | 0x610db0 | no flush of the old bitmap; the third parameter exists (ret 4 at 0x6112c3) but is not read | starts with if (flushSfc) flushSfc->flushTexture(shadowBmp,false)",
+   "TS::Shadow::setLight | 0x612a0c | takes the direction only (484 B); builds the rotation rows straight into TLW (+0xc0), TLW.flags |= 3, sets vRight and vUp | one function setLight(dir, shape) that builds tc, then copies it to TLW",
+   "TS::Shadow::setShapePosition (name guessed) | 0x612bf0 | separate function (this, matrix in edx, shape in ecx): shadowPolyCenter = lightInWorld * (-radius-2) + m_mul(fCenter + fRootDeltaTransform.p, mat); tc = TLW rotation; tc.p = shadowPolyCenter; tc.inverse() | second half of setLight, with no matrix argument (centre added untransformed)",
+   "TS::Shadow::setAlphaLevel | 0x613de0 | returns if IsEqual(alphaLevel,_alpha,0.001f); otherwise delete[] and NULL of greys2 (0x700794), greys3 (0x70079c), greys23 (0x700798), greys5 (0x7007a0), then stores the level (160 B) | only alphaLevel = _alpha (15 B)",
+   "TS::Shadow::getCacheBox (name guessed) | 0x613e80 | function between setAlphaLevel and blurBitmap: bounding box (min 1e11, max -1e11, then setMin/setMax) of cache.projectedPoints into a Box3F argument (194 B) | not in Tribes",
+   "TS::Shadow::blurBitmap2 | 0x613f70 | grey table = alphaLevel * 255.0f * i / sum (0x613fa9); tally += pixel * weight; *t++ = greys2[tally] | table without alphaLevel; if (pixel) tally += weight; *t++ = alphaLevel * greys2[tally]",
+   "TS::Shadow::blurBitmap3 | 0x6140b0 | same three changes as blurBitmap2 | as blurBitmap2",
+   "TS::Shadow::blurBitmap5 | 0x61450c | grey table = alphaLevel * 255.0f * i / sum (0x614546); pixel tests kept as if (pixel) tally += weight; *t++ = greys5[tally] | table = i / sum (no 255, no alpha); *t++ = alphaLevel * greys5[tally]",
+   "TS::Shadow::blurBitmap23 | 0x61427c | 656 B, table-driven: a guard byte 0x7007a9 and two 64-entry byte tables in BSS (0x75ddd0, 0x75de10) indexed by a 6-bit sliding window of buffer pixels (NOT reconstructed) | 1008 B, six row pointers and 36 pixel tests per output pixel",
+   "TS::Shadow::getShadowBitmap | 0x6119c4 | 4148 B; loads two static material lists (0x75dcf4 and 0x75dd24, MaterialList::load calls at 0x612002 and 0x612011) and sets the two renderer pointers of the second list's first material (NOT reconstructed) | 3992 B; one ShadowMaterial list with the stock MatRGB renderer"
+  ],
+  "guesses": [
+   "shadowMatRender (0x610338): name guessed, confidence 0.3",
+   "shadowMatRenderFace (0x6103b0): name guessed, confidence 0.3",
+   "Shadow::setShapePosition (0x612bf0): name guessed, confidence 0.2; its matrix parameter type (const RMat3F & vs TMat3F &) is also a guess, the bytes match either way, only the mangled name would differ",
+   "Shadow::getCacheBox (0x613e80): name guessed, confidence 0.3; Box3F parameter type inferred from six floats written as min then max",
+   "Assignment of the retail setLight name to 0x612a0c (direction-only half) rather than to 0x612bf0: guess, confidence 0.5; no caller evidence gathered (xref.py returned 0 hits for both addresses)"
+  ],
+  "leads": "ts_shadow is not WHOLE yet: getShadowBitmap and blurBitmap23 remain, and nothing was relinked (no check_state in this run). The file compiles to work/uc_bp4/ts_shadow.obj; the last full port_file run was at 23:44.\n\n1. getShadowBitmap (0x6119c4, 4148 B), not started.\n- Retail has a second static MaterialList at 0x75dd24, right after ShadowMaterial at 0x75dcf4. Both are loaded with the same fake ResourceManager local (ebp-0x70) at 0x612002 and 0x612011.\n- At 0x612016-0x61203e it takes material [0] of the second list (76-byte elements) and stores 0x610338 at +4 and 0x6103b0 at +8, i.e. fnRender = shadowMatRender, fnRenderFace = shadowMatRenderFace.\n- Header change needed in an existing header (not made): in recon/include/ts_material.h, Material::fnRender and fnRenderFace are private with no friend. The 1999 ts_shadow.cpp writes them, so the 1999 header had them public or Shadow as a friend. Until then the two renderers in my file are unreferenced statics.\n- The function-static \"Point3F clear[4]\" is at 0x75dda0 with guard byte 0x7007a8 (vector-constructor call at 0x612063).\n- The frame is 4 bytes larger than Tribes' (add esp,-0x1b4 vs -0x1b0), so one more local.\n- The Ghidra decompilation is saved (484 lines) at /tmp/claude-1000/-home-olli-claude-transfer-linux-kit-starsiege/149937ab-bb75-4afe-9003-886d7f98dc3c/scratchpad/gsb.c; regenerate with gfn.py 0x6119c4 if it is gone.\n- The shadow material fills with colour index 1, which is why blurBitmap2/3 multiply pixels by weights.\n\n2. blurBitmap23 (0x61427c, 656 B), a 1999 rewrite. Structure from the decompilation:\n- Guard: if (!flag@0x7007a9) { flag = true; for i in 0..63: tabA[i] (0x75ddd0) = bit0?1 + bit1?1 + bit2?2 + bit3?2 + bit4?1 + bit5?1; tabB[i] (0x75de10) = bit0?2 + bit1?2 + bit2?3 + bit3?3 + bit4?2 + bit5?2 }.\n- Grey table: sum of convWeights3[0..8], new UInt8[sum*4+1], filled for i < sum*4+1 through the float-to-int helper 0x6adc90; the expression is probably alphaLevel*255*i/sum as in the other three (not checked).\n- Loop: t = shadowBmp->pBits, t2 = t + bmpDim, t3 = t2 + bmpDim. For each y: base = BufferBmp->pBits + ((256 - 2*bmpDim) >> 1) * 257 + y*512; sa = base + 0x202; sb = base + 0x302; a = b = 0. For each x: a = ((a<<1 | sa[0])<<1 | sa[1]) & 0x3f; sa += 2; same for b with sb; if (y == 0) { *t = 0; *t2 = 0; } *t += tabA[a] + tabA[b]; *t = greys23[*t]; t++; if (y < bmpDim-1) { *t2 += tabB[a] + tabB[b]; t2++; } if (y < bmpDim-2) { *t3 = tabA[a] + tabA[...]; t3++; }.\n- The two 64-byte tables sit in BSS right after clear[4] (0x75dda0 + 0x30 = 0x75ddd0), so they are function statics or file statics declared after it.\n- Once its length is right, blurBitmap5 will place; its bytes already match.\n\n3. Callers of the new API (baseShadowRenderImage and others) must call setLight(dir) and the function at 0x612bf0 (matrix, shape) separately, and may call the box function at 0x613e80. xref.py found no direct callers for either address, so I did not confirm the names from call sites.\n\n4. GFX function table: retail offsets are Tribes' d_funcs.h slot offsets + 0x1c for every slot I used (setZTest 0xac, setAlphaSource 0x50, setFillMode 0x7c, setTransparency 0x74, setShadeSource 0x48, setFillColor 0x58). My slot-counting grep started 0x1c low, and the existing headers already produce the right offsets.\n\n5. Data: port_file reports _DATA 7005ec but no data match was checked. The greys2/greys23/greys3/greys5 order equals Tribes (0x700794..0x7007a0); partitionShadow is at 0x7007a4, the guard bytes at 0x7007a8 and 0x7007a9.\n\n6. Not done per the run rules: no vtable_check, no tables/differences_1999.csv rows, no docs. The differences list above is ready to be entered. Notes file: work/uc/bp4.txt."
+ },
+ {
+  "tag": "pl",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/PlayerManager_pl.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_pl.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pl_map.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pl.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x42286c",
+    "name": "PreLoadEvent::getClass",
+    "verdict": "EXACT",
+    "note": "IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(PreLoadEvent); the static t is at retail 0x6b8268"
+   },
+   {
+    "addr": "0x422874",
+    "name": "PreLoadEvent::pack",
+    "verdict": "EXACT",
+    "note": "SimEvent::pack, then an int length (not a BYTE), the bytes only if the length is non-zero, then the int at +0xa4"
+   },
+   {
+    "addr": "0x4228f0",
+    "name": "PreLoadEvent::unpack",
+    "verdict": "EXACT",
+    "note": "SimEvent::unpack; name[0] = 0; int length; bytes if non-zero; terminator; the int; address.set(PlayerManagerId, 0)"
+   },
+   {
+    "addr": "0x422974",
+    "name": "static initializer (20 Persistent::TaggedClass t objects)",
+    "verdict": "NOT DONE",
+    "note": "left alone as briefed; all 20 tags read from it and written to work/uc/pl_map.txt"
+   },
+   {
+    "addr": "0x422edc",
+    "name": "static terminator (20 AbstractTaggedClass destructors)",
+    "verdict": "NOT DONE",
+    "note": "left alone as briefed"
+   },
+   {
+    "addr": "0x4231e8-0x4235dc",
+    "name": "communal Vector-like template functions",
+    "verdict": "NOT DONE",
+    "note": "not part of the self-contained run; shapes described in the map"
+   },
+   {
+    "addr": "0x423d24-0x423f74",
+    "name": "the 20 events' deleting destructors (communal)",
+    "verdict": "NOT DONE",
+    "note": "left alone as briefed"
+   },
+   {
+    "addr": "0x423f74",
+    "name": "CDAudio function (52 B)",
+    "verdict": "NOT DONE",
+    "note": "only one CDAudio function is in this range; what blockmap listed as the second (0x423fa8) is type-descriptor data"
+   }
+  ],
+  "swaps_lines": [
+   "recon/program/code/PlayerManager_pl.cpp 42286c"
+  ],
+  "new_headers": [
+   "recon/include/PlayerManager_pl.h"
+  ],
+  "guesses": [
+   "PreLoadEvent member names: name (+0x20) and value (+0xa4), confidence 0.3",
+   "char name[132] is only the distance to the next member; char[128] plus an unused int would compile to the same bytes here",
+   "PreLoadEventType = SimRangeNum(AppTypeRange, 64) (0x472): the value is from retail (static initializer, 0x422ea9), the macro name is a guess",
+   "File name PlayerManager.cpp remains the existing guess (confidence 0.4), as in PlayerManager_p1/_p3.cpp"
+  ],
+  "differences": [
+   "PreLoadEvent sends its string length as a whole int; the other events in this file send a BYTE length",
+   "PreLoadEvent has no out-of-line constructor and no static post() in 0x42286c-0x422974: the run is only getClass, pack, unpack"
+  ],
+  "leads": "Result: PlayerManager_pl.cpp is swappable as it stands. port_file prints \"WHOLE PlayerManager_pl _TEXT 42286c\", all 3 functions are EXACT, and obj_data.py shows _DATA length 0. Nothing was excluded under \"#if 0\" and no _plb file was needed. I did not touch tools/swaps.txt or run check_state.\n\nWhat the lead should know (details in /home/olli/claude/transfer/linux_kit/starsiege/work/uc/pl_map.txt):\n\n1. The brief's function list for this range is wrong in places, because blockmap.py splits it badly. Borland type descriptors (data) sit in _TEXT between the functions:\n   - 0x423004-0x4231e8: descriptors for ESCSDelegate, SimGui::Delegate, SimGui::WaitRoomDelegate, SimGui::PlayDelegate, CDAudio.\n   - 0x4235dc-0x423d24: descriptors for the 20 events.\n   - 0x423fa8-0x424090: descriptors for Redbook and Vector<unsigned long>.\n   - So the \"28 functions credited to PreLoadEvent\" are really: pack, unpack, the static initializer (0x422974), the static terminator (0x422edc), about 15 communal Vector-like template functions (0x4231e8-0x4235dc), and data.\n   - Only one CDAudio function is here (0x423f74, 52 B).\n\n2. Each event's descriptor gives its sizeof (tpSize, first dword):\n   - GameStatusEvent 0x20, PlayerResumeEvent 0x20, ServerPriorityMessageEvent 0x120, MissionEndNotifyEvent 0x24\n   - VehicleCreateRequestEvent 0x28, PlayerSuicideEvent 0x24, PlayerSelectVehicleEvent 0x2c, MissionInfoEvent 0x60\n   - PlayerInfoEvent 0xa8, PlayerAddEvent 0xb4, PlayerRemoveEvent 0x24, PlayerReadyEvent 0x2c\n   - ScoreColumnInfoEvent 0x1c4, ScoreRowInfoEvent 0x34c, ScoreInfoRequestEvent 0x28, HostilitiesChangedEvent 0x20\n   - HudMapViewOffsetEvent 0x28, GameInfoEvent 0x420, CDAudioCommandEvent 0x128, PreLoadEvent 0xa8\n   - The five sizes already stated in PlayerManagerEvents.h (ServerPriorityMessage, PlayerSelectVehicle, MissionInfo, PlayerInfo, PlayerAdd) agree. A tpid lookup like this gives sizeof for any class with RTTI.\n\n3. The static initializer gives every event's Persistent tag, which is its event type, in file order:\n   - GameStatus 0x45d, PlayerResume 0x462, ServerPriorityMessage 0x465, MissionEndNotify 0x45e\n   - VehicleCreateRequest 0x44c, PlayerSuicide 0x463, PlayerSelectVehicle 0x457, MissionInfo 0x45b\n   - PlayerInfo 0x458, PlayerAdd 0x44d, PlayerRemove 0x44e, PlayerReady 0x456\n   - ScoreColumnInfo 0x45f, ScoreRowInfo 0x460, ScoreInfoRequest 0x461, HostilitiesChanged 0x468\n   - HudMapViewOffset 0x46e, GameInfo 0x46f, CDAudioCommand 0x471, PreLoadEvent 0x472\n   - The six types already defined in PlayerManagerEvents.h agree with these.\n   - The t objects are 0x98 apart, from 0x6b7720 (GameStatusEvent) to 0x6b8268 (PreLoadEvent); the tag is at t+0x90 and a zero at t+0x94.\n   - When the file is whole, each getClass becomes IMPLEMENT_PERSISTENT_TAG(Class, ClassEventType), and this initializer and the terminator at 0x422edc should then come from the compiler.\n\n4. PreLoadEvent layout: char name[132] at +0x20, int at +0xa4, sizeof 0xa8. Its constructor is not out of line in this run. PreLoadEventType is defined in PlayerManager_pl.h; move it to PlayerManagerEvents.h when the parts are merged.\n\n5. The deleting destructors at 0x423d24-0x423f74 are in reverse file order (PreLoadEvent first, GameStatusEvent last). The two 44-byte ones (PlayerSelectVehicleEvent, MissionEndNotifyEvent) are the ones with a delete [] member.\n\n6. The scratch script that lists the descriptors is /tmp/claude-1000/-home-olli-claude-transfer-linux-kit-starsiege/149937ab-bb75-4afe-9003-886d7f98dc3c/scratchpad/tpid.py (pattern: the u16 at tpid+6 is the offset of the class name, the u32 at tpid+0 is sizeof). It may be worth a real script in scripts/.\n\nFinished at 23:40, before the 23:52 deadline. No docs, tables or git state were changed."
+ },
+ {
+  "tag": "pmt",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/PlayerManager_wpmt.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/pmt.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x4201bc",
+    "name": "PlayerManager::selectVehicle (guess 0.3)",
+    "verdict": "EQUAL",
+    "note": "sendSelectVehicle(two globals 0x74c2dc, 0x74c2e0); then 0x41d818(this, true)"
+   },
+   {
+    "addr": "0x4201e0",
+    "name": "PlayerManager::refreshSquad (guess 0.2)",
+    "verdict": "EQUAL",
+    "note": "No use of this (may be static). Loops 4 squad slots (0x74c2cc); local name table {\"PlayerSquad\\\\player\", \"PlayerSquad\\\\squadmate1..3\"} declared inside the loop; dynamic_cast<Vehicle *>(serverManager->findObject(name)); calls 0x47826c, 0x557000 / 0x556fd4 on object 0x74c16c"
+   },
+   {
+    "addr": "0x4202b0",
+    "name": "PlayerManager::sendSelectVehicle",
+    "verdict": "EQUAL",
+    "note": "named local evt = new PlayerSelectVehicleEvent(0x800, manager->getId(), a, b); manager->postCurrentEvent(evt)"
+   },
+   {
+    "addr": "0x4202f0",
+    "name": "PlayerManager::sendPlayerInfo (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "Console->printf(\"sending player info 1 packet\"); new PlayerInfoEvent(0x800, manager->getId(), name, name2, byte)"
+   },
+   {
+    "addr": "0x420354",
+    "name": "PlayerManager::suicide (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "Inline constructor of PlayerSuicideEvent (RTTI 0x4237b8, 36 B, type 0x463, address.set(0x273, 0x800)); needs the named local"
+   },
+   {
+    "addr": "0x4203f0",
+    "name": "PlayerManager::wait_4203f0 (placeholder name, guess 0.1)",
+    "verdict": "EQUAL",
+    "note": "Equal only with a workaround: the Canvas::onMessage(NULL, 0x186b3) call at vtable slot 151 goes through a local shim class (see leads)"
+   },
+   {
+    "addr": "0x4204f0",
+    "name": "PlayerManager::wait_4204f0 (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Wait room delegate call 0x53e040(id)"
+   },
+   {
+    "addr": "0x42055c",
+    "name": "PlayerManager::wait_42055c (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Delegate calls 0x53e0c0(id) then 0x53e188(id)"
+   },
+   {
+    "addr": "0x4205d4",
+    "name": "PlayerManager::wait_4205d4 (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Delegate call 0x53e130(id)"
+   },
+   {
+    "addr": "0x420640",
+    "name": "PlayerManager::wait_420640 (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Delegate call 0x53e188(id)"
+   },
+   {
+    "addr": "0x4206ac",
+    "name": "PlayerManager::wait_4206ac (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Delegate call 0x53e1d0()"
+   },
+   {
+    "addr": "0x420710",
+    "name": "PlayerManager::wait_420710 (placeholder name)",
+    "verdict": "EQUAL",
+    "note": "Delegate call 0x53e1ec(text at this+0x58). port_file lists it as DIFF against a 1626 B retail span (placement artefact); funcdiff at 0x420710 is identical"
+   },
+   {
+    "addr": "0x420d6c",
+    "name": "PlayerManager::listPlayers (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "Console listing; team name through 0x4193d0(BYTE team, SimManager *)"
+   },
+   {
+    "addr": "0x420de0",
+    "name": "PlayerManager::missionEndNotify (guess 0.4)",
+    "verdict": "EQUAL",
+    "note": "One new MissionEndNotifyEvent(client->id, value) per client, posted with postCurrentEvent"
+   },
+   {
+    "addr": "0x420e34",
+    "name": "PlayerManager::setText (guess 0.2)",
+    "verdict": "EQUAL",
+    "note": "strncpy into the 0x400 buffer at +0x58; on the server manager posts a GameInfoEvent (RTTI 0x423c18, 1056 B, type 0x46f, inline constructor) per client, otherwise calls 0x420710"
+   }
+  ],
+  "guesses": [
+   "PlayerManager +0x58 char[0x400] data58 (guess 0.6 for type, name is a placeholder): 0x420e34 strncpy(this+0x58, text, 0x3ff) and zero at +0x457; passed by address to the wait room delegate 0x53e1ec in 0x420710 and to the GameInfoEvent constructor",
+   "PlayerManager +0x468 Vector<ClientRep *> clients (from PlayerManager_wip.cpp): size at +0x468, array at +0x474, used by 0x420d6c, 0x420de0, 0x420e34",
+   "ClientRep +0x04 char[] name (guess 0.6): printed with %-25s under 'Name' in 0x420d6c",
+   "ClientRep +0xa4 BYTE team (guess 0.5): passed with the manager to 0x4193d0, result printed under 'Team'",
+   "ClientRep +0xa8 int kills (guess 0.6): column 'Kills' in 0x420d6c",
+   "ClientRep +0xac int deaths (guess 0.6): column 'Deaths' in 0x420d6c",
+   "ClientRep +0xb4 int ping (guess 0.6): column 'Ping' in 0x420d6c",
+   "PlayerSuicideEvent +0x20 int playerId (guess 0.5): set from manager->getId() in the inline constructor in 0x420354; class name is from retail RTTI",
+   "GameInfoEvent +0x20 char[0x400] text (guess 0.4): strncpy target in the inline constructor in 0x420e34; class name is from retail RTTI",
+   "Global 0x74c2cc SquadSlot *gSquadSlots[4] with bool at +0x10 (guess 0.2): 0x4201e0",
+   "Global 0x74c16c gSquadTable with members 0x556fd4(index) and 0x557000(index, Vehicle *) (guess 0.2): 0x4201e0",
+   "Globals 0x74c2dc and 0x74c2e0, two ints gSelectVehicleA/B (guess 0.2): arguments of sendSelectVehicle in 0x4201bc",
+   "Global 0x74d85c bool gFlag_74d85c (guess 0.1): when set, 0x420e34 only clears the text",
+   "Free function 0x4193d0 getTeamName(BYTE team, SimManager *manager) (guess 0.4): result printed with %-25s under 'Team'",
+   "PlayerManager 0x41d818 setReady(bool) (guess 0.3): called with true from 0x4201bc",
+   "SimGui::WaitRoomDelegate member names wr_53de1c, wr_53def4, wr_53e040, wr_53e0c0, wr_53e130, wr_53e188, wr_53e1d0, wr_53e1ec are placeholders (guess 0.1): only signatures are established; the class name comes from the neighbouring retail vtable names"
+  ],
+  "differences": [
+   "Starsiege PlayerManager has seven client-side functions (0x4203f0-0x420778) that forward to the wait room delegate of the object named \"simCanvas\"; Tribes' PlayerManager has no such functions.",
+   "Retail SimGui::Canvas has onMessage as a virtual in its primary vtable (0x6f5e40, slot 151 = 0x5b6108 Canvas::onMessage); recon/include/simGuiCanvas.h declares it non-virtual.",
+   "Starsiege-only events with inline constructors: PlayerSuicideEvent (type 0x463, 36 B) and GameInfoEvent (type 0x46f, 1056 B, 0x400-character text), both addressed to object 0x273.",
+   "No rows were added to tables/differences_1999.csv (this run may not edit tables/); the three items above need rows."
+  ],
+  "leads": "All 15 assigned functions are equal to retail apart from relocations (funcdiff at each retail address prints \"identical after normalisation\"); the file compiles and is not swapped in, as planned.\n\nThings the next session should know:\n- **Header lead (headers owner):** 0x4203f0 is equal only through a workaround. I could not edit `recon/include/simGuiCanvas.h`, so the call goes through a local class `CanvasSlot151Shim` with 151 dummy virtuals. Making `Canvas::onMessage(SimObject *, DWORD)` virtual at slot 151 would let the shim be replaced by `canvas->onMessage(NULL, 0x186b3)`. With a non-virtual call the function was 87% similar and kept `id` in ebp instead of on the stack.\n- **Source shape of the seven \"simCanvas\" functions:** they match only with an early return, `if (manager->isServer()) return;`, followed by `SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject(\"simCanvas\");` and `dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate())`. The `if (!manager->isServer()) { ... }` form swaps ebx and esi. The same shape probably applies to 0x41dcdc and 0x41fa10.\n- **Events:** `suicide` and `setText` need the named local (`T *evt = new T(...); manager->postCurrentEvent(evt);`). The `GameInfoEvent` and `PlayerSuicideEvent` constructors are inline in the class body with default arguments, and the bodies I wrote should move into the shared events header. Their `DECLARE_PERSISTENT` was not checked against the event functions at 0x4237b8 and 0x423c18.\n- **Placeholders to name:** the `wait_*` functions and the `WaitRoomDelegate` members `wr_*` (retail 0x53de1c-0x53e1ec). Naming the delegate side would name these too. `Vehicle` is declared minimally as a SimObject subclass; retail RTTI says its base is SimMovement.\n- **0x4201e0:** it never reads `this`, so it may be a static member or a free function. The name table at 0x6b7700 is a local array initialised inside the loop.\n- **Not done (the brief forbade docs and tables):** no `tables/differences_1999.csv` rows, no `docs/PROGRESS_LOG.md` entries for the guessed names, no `docs/STATUS.md` update. Per-function lines are in `work/uc/pmt.txt`."
+ },
+ {
+  "tag": "bp5",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/simobjects/code/simSky.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp5.txt",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc_bp5/simSky.obj"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "-",
+    "name": "summary",
+    "verdict": "29 of 29 exact",
+    "note": "port_file prints WHOLE simSky _TEXT 572578 _DATA 6eafa4 (last build 23:44:30). No function is left non-EXACT. Not relinked: check_state was not run (forbidden in this run), so the file is not done by the project's definition. The cpp reaches this only through three temporary macros placed before #include \"simSky.h\" (see leads): the header itself still has the Tribes declarations."
+   }
+  ],
+  "swaps_lines": [
+   "recon/simobjects/code/simSky.cpp 572578 6eafa4"
+  ],
+  "new_headers": [],
+  "differences": [
+   "SimSky::SimSky | 0x572734 | constructor ends with two byte stores: +0xd0 (loaded) = 0 and +0xd1 (new flag) = 0 | Tribes sets neither",
+   "SimSky layout | 0x57273b / 0x5743b6 / 0x57327e | a second bool at +0xd1 directly after loaded (+0xd0): cleared by the constructor, set at the end of initialize, tested by render | Tribes has only bool loaded (the byte is padding)",
+   "SimSky::unload | 0x5727a0 | starts with loaded = false (function begins 7 B earlier than the earlier placement 0x5727a7; 38 B) | Tribes: no such statement",
+   "SimSky::load | 0x5728a7..0x5728d2 | loaded = true before hMaterialList->load; then if (!initialize()) addToSet(12 = SimTimerSetId) (SimObject::addToSet 0x57f9d4) | Tribes: plain initialize()",
+   "SimSky::render | 0x573274..0x573286 | sky band drawn only when also loaded (+0xd0) and the +0xd1 flag are set | Tribes tests only camera type, matListTag, PrefSkyDetail",
+   "SimSky::renderSolid | 0x5732ce | setShadeSource (vtable +0x48) is called before setHazeSource (+0x4c) | Tribes: haze first",
+   "SimSky::initialize | 0x57429c | returns bool; looks up object 8 (SimTerrainId) through manager->findObject, returns false without a terrain, calls SimTerrain::setSky(this) (0x56dd0c), sets the +0xd1 flag and returns true | Tribes: void, no terrain lookup, no flag",
+   "SimSky::onSimTimerEvent (name a guess) | 0x5743a0 | 30 B function Tribes lacks: if (initialize() == true) removeFromSet(12 = SimTimerSetId) (0x57fa54); return true. No call, vtable or data reference to it in retail | not in Tribes",
+   "SimSky::getVisibleRadius (name a guess) | 0x5743c0 | float v = SimTerrain::CurrentVisibleDistance (0x6eaa14); float scale = v * 1.45f / distance; return (distance + size) * scale * 2.0f; constant at 0x5743f8 is 0x3fb9999a = 1.45f | not in Tribes",
+   "SimSky::renderSkyBand | 0x573520 | opens with visDist = SimTerrain::CurrentVisibleDistance and scale = visDist * 1.45f / distance; displacement.z uses distance / (1.5f * visDist) | Tribes: manager->findObject(SimTerrainId), terrain->getVisibleDistance()*1.5f, fallback 5000.0f",
+   "SimSky::renderSkyBand | 0x573646 / 0x573803 | each band point is scaled about the camera position (pt -= camPos; pt *= scale; pt += camPos); upper point raised by scale*size | Tribes: pt += displacement only; pt.z += size",
+   "SimSky::renderSkyBand | 0x573954 / 0x573aa0 | bottom and top points are camPos.z -/+ (camera far distance (+0x1ac) - 5.0f), the top from a fresh copy of camPos | Tribes: displacement.z - 500, then + 100000 + size",
+   "SimSky::renderSkyBand | 0x573c01 / 0x573d44 | dynamic_cast<OpenGL::Surface*>(gfxSurface) (type descriptors 0x4bb920 -> 0x4bb968): solid fans only when not OpenGL; on OpenGL both fans are textured with material textures[0], local Point2F tc[2] = (1-u, 1-v), (u, v), u and v both 1.0f / (bitmap width * 2.0f) | Tribes: always solid fills, no OpenGL test",
+   "SimSky::renderSkyBand | 0x573c29.. / 0x5740c0..0x57410f | render-state order: setFillMode first, shade before haze, setAlphaSource before setConstantShade | Tribes: haze, shade, alpha, fill mode; and fill, haze, shade, constantShade, alpha"
+  ],
+  "guesses": [
+   "SimSky::initialized (bool at +0xd1) - name guessed from its use (set at end of initialize, tested by render), confidence 50",
+   "SimSky::onSimTimerEvent (0x5743a0) - name guessed because it leaves SimTimerSetId after a successful initialize(); retail has no reference to it; an unused event parameter is possible and would not change the bytes; confidence 40",
+   "SimSky::getVisibleRadius (0x5743c0) - name already a guess in recon/include/simSky.h; local names visDist and scale are guesses, confidence 50",
+   "renderSkyBand locals visDist, scale, camPos, tc, u, v - guesses; v reads the bitmap width like u (both +0x10), which may have been meant as height",
+   "SimTerrain::setSky (0x56dd0c) - existing guessed name from recon/include/simTerrain.h, used as is"
+  ],
+  "leads": "simSky.cpp is WHOLE at _TEXT 0x572578 / _DATA 0x6eafa4 with all 29 functions EXACT, but it is not relinked and it depends on a header change I was not allowed to make.\n\nREQUIRED CHANGE in recon/include/simSky.h (existing header, not edited):\n- Add `bool initialized;` directly after `bool loaded;` (+0xd1; evidence 0x57273b, 0x5743b6, 0x57327e). It sits in padding, so the class size and all other offsets stay the same.\n- Change `void initialize();` to `bool initialize();` (0x57429c returns al; load tests it at 0x5728c7).\n- Declare `bool onSimTimerEvent();` (0x5743a0; name a guess).\n- Correct the getVisibleRadius comment: the constant is 1.45 (0x5743f8 = 9a 99 b9 3f), not 1.2. The remark \"the 1999 SimSky layout is not reconstructed\" can go.\n\nUntil then the cpp carries three TEMPORARY macros before `#include \"simSky.h\"` (`#define loaded loaded; bool initialized` and `#define initialize() initialize_tribes(); bool initialize(); bool onSimTimerEvent()`, both #undef'd after the include). They inject exactly those declarations, plus a dummy `void initialize_tribes()` that is never defined. Once the header is changed, delete the macro block and the six pre-includes above it, then re-run port_file; it should still print WHOLE.\n\nNext steps for the owner of the relink:\n- Add the swaps line `recon/simobjects/code/simSky.cpp 572578 6eafa4` and run tools/check_state --full.\n- The cpp now includes gOGLSfc.h for the dynamic_cast, as simPlanet.cpp does.\n- tables/differences_1999.csv and docs/PROGRESS_LOG.md still need the rows listed under differences and guesses; I did not touch them.\n- vtable_check simSky: 51 slots checked, 0 disagree.\n\nUnload starts at 0x5727a0, not 0x5727a7 as earlier placements had it.\n\nBackups of intermediate states are in /tmp/claude-1000/-home-olli-claude-transfer-linux-kit-starsiege/149937ab-bb75-4afe-9003-886d7f98dc3c/scratchpad/ (simSky.whole.cpp is the WHOLE state before the final comment edit)."
+ },
+ {
+  "tag": "bp6",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/sim/code/simInput.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/simInput.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/bp6.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x58f384",
+    "name": "simInput (summary)",
+    "verdict": "31 of 31 exact",
+    "note": "port_file prints: WHOLE simInput _TEXT 58f384 _DATA 6ee310. No function is left unmatched. The count fell from 34 to 31: addMakeEvent and removeMakeEvent are not in retail, plus one further compiled function that I did not identify (probably a Vector<SimInputEvent> helper that went with makeList)."
+   }
+  ],
+  "swaps_lines": [
+   "recon/sim/code/simInput.cpp 58f384 6ee310"
+  ],
+  "new_headers": [
+   "recon/include/simInput.h (copied from tribes/darkstar/Sim/inc/simInput.h; SimInputManager without simActionHandler and makeList, and without the addMakeEvent/removeMakeEvent declarations; evidence comments at the place)"
+  ],
+  "differences": [
+   "SimInputManager (class layout) | 0x58f778 | ctor writes only hDll +0x6c, fnDirectInputCreate +0x70, pDirectInput +0x74, consumer +0x78, modifierKeys +0x7c (byte); dtor 0x58f7b0 destroys no member | Tribes has two more members before modifierKeys: SimActionHandler *simActionHandler and Vector<SimInputEvent> makeList",
+   "SimInputManager::addMakeEvent / removeMakeEvent | 0x58fc00..0x58fc14 | not present: onRemove 0x58fc00 is followed directly by onSimInputEvent 0x58fc14 | Tribes has both (makeList.push_back / makeList.erase)",
+   "SimInputManager::onSimInputEvent | 0x58fcfb..0x58fd30 | 1999-only stuck-ALT guard: a static int at 0x6ee3a8 counts consecutive keyboard events while SI_LALT or SI_RALT is set, is reset to 0 otherwise, and at 11 clears both ALT bits of modifierKeys and resets | Tribes has no such code",
+   "SimInputManager::onSimInputEvent | 0x58fd55..0x58fd89 | after the consumer lookup the event goes straight to consumer->processEvent | Tribes also looks up simActionHandler in the consumer set (dynamic_cast loop) and checks SI_BREAK events against makeList with SimActionMap::isMakeBreakPair",
+   "SimInputManager::processEvent | 0x58fbb4 | same source; SimMessageEventType case writes modifierKeys at +0x7c (59 bytes) | Tribes layout puts modifierKeys later (62 bytes)",
+   "simInput.cpp includes | 0x6eeaa4 | _DATA has no \".sae\" string before \"dInput.dll\", so the 1999 file does not include simAction.h | Tribes includes simAction.h, whose inline ResourceTypeSimActionMap ctor emits \".sae\"",
+   "DIKCodeList[DIK_DECIMAL 0x53] | 0x6ee648 | entry is '.', '.', name pointer 0; no \"decimal\" string in the name pool (\"numpad0\" 0x6eeba9 is followed by \"f11\" 0x6eebb1) | Tribes names it \"decimal\""
+  ],
+  "guesses": [
+   "altCount (function-static int in SimInputManager::onSimInputEvent, retail 0x6ee3a8): the name is a guess, confidence 30; its purpose as a stuck-ALT guard is read from the code, confidence 60"
+  ],
+  "leads": "simInput is finished for this run at 23:40: all 31 functions are EXACT and port_file prints WHOLE simInput _TEXT 58f384 _DATA 6ee310. It is not yet in tools/swaps.txt and tools/check_state --full was not run (both forbidden in this run); the line to add is \"recon/sim/code/simInput.cpp 58f384 6ee310\". I did not read the backport SKILL.md or traps.md, to save time.\n\n- **New shared header:** recon/include/simInput.h now shadows the Tribes header for every recon file. I recompiled the six swapped files that include it (directly or through BayWatch.h, simAction.h or simInputDevice.h) into work/uc_bp6: BayWatch, simMovingShape, LSEditor, simGuiConsolePlugin, simInputDevice and simTerrain all still print WHOLE at their swaps.txt addresses. The includer search was one level deep, so check_state --full remains the real gate.\n- **Unswapped users of the header:** simWorld, simInputPlugin, simTed and tedwindow will now compile against the retail SimInputManager layout (modifierKeys at +0x7c).\n- **simAction.cpp:** when it is back-ported it will not compile against this header as it stands. Tribes simAction.cpp lines 479-494 call getInputManager()->addMakeEvent/removeMakeEvent and SimActionMap::isMakeBreakPair. Retail SimInputManager has neither method, so the 1999 simAction.cpp probably has no make/break list code either; check the retail SimActionHandler event handler and whether isMakeBreakPair exists in retail at all.\n- **simAction.h:** retail simInput.cpp does not pull in the inline ResourceTypeSimActionMap ctor (no \".sae\" string in its _DATA). Either the 1999 simInput.cpp did not include simAction.h (what I applied) or the 1999 simAction.h lacked that inline; the matching bytes cannot tell which.\n\nNotes are in work/uc/bp6.txt."
+ }
+]

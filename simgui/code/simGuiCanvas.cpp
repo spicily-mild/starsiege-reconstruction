@@ -1,4 +1,9 @@
+// reconstruction: workaround, not 1999 text. The 1999-only helper at retail 0x5b40f8 (canvasMouseHitControl below) reads protected
+// members of Canvas; it was most likely a member, but the Canvas declaration in recon/include has no such member yet. Remove these
+// two lines once the header declares it.
+#define protected public
 #include "simGuiCanvas.h"
+#undef protected
 #include "g_surfac.h"
 #include "simGuiCtrl.h"
 #include "simGuiEditCtrl.h"
@@ -18,6 +23,12 @@ namespace SimGui
 {
 extern int dummy_link;
 extern int DelegateLinkFlag;
+
+// reconstruction (retail 1.000, 0x6f5b68): one more bool in front of canvasCursorTrapped (0x6f5b69) and g_prefPoliteGui (0x6f5b6a),
+// initial value false. Written only by the game's GuiCanvas::onDeviceChange (0x4beb27 sets it, 0x4bec52 clears it); while it is set,
+// onMouseMove and onLButtonDown do not take the mouse and pass the message to GWCanvas. Whether it is a global or a static member
+// of Canvas cannot be told from the bytes; the name is a guess (confidence 0.2).
+bool g_canvasMousePassThrough = false;
 
 #ifdef DEBUG
 bool Canvas::canvasCursorTrapped = false;
@@ -98,7 +109,11 @@ Canvas::Canvas()
 	lastMouseDownCount = 0;
 	lastMouseDownTime = 0;
    willCaptureAllInputs = false;
+   // reconstruction (retail 1.000, 0x5b324c): the ctor clears the 1999-only bool at +0x33d (name is a guess, 0.3) ...
+   ignoreInput = false;
 	prevMouseTime = 0.0f;
+   // reconstruction (retail 1.000, 0x5b3259): ... and, as its last store, the 1999-only pointer at +0x328 (name is a guess, 0.4).
+   lastMouseDownCtrl = NULL;
 }
 
 Canvas::~Canvas()
@@ -305,6 +320,10 @@ void Canvas::processMouseEvent(int x, int y, int type)
 }
 
 //------------------------------------------------------------------------------
+// reconstruction (retail 1.000, 0x5b40f8): a 1999-only helper that sits between onSimInputEvent and rootMouseDown; see its
+// definition below. Its name and whether it was a member of Canvas are guesses (confidence 0.3).
+static Control *canvasMouseHitControl(Canvas *canvas, const Event &event);
+
 bool Canvas::onSimInputEvent(const SimInputEvent *event)
 {
    // when we get a simInput event
@@ -320,6 +339,9 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
    if(!hasFocus)
       return false;
 
+   // reconstruction (retail 1.000, 0x5b3924): retail handles the event only for device instance 0 and while the 1999-only
+   // bool at +0x33d is clear; otherwise it goes straight to the willCaptureAllInputs test at the end. Tribes has no such test.
+   if(event->deviceInst == 0 && !ignoreInput)
    switch(event->deviceType)
    {
       case SI_POINTER:
@@ -405,6 +427,14 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                      evt.ptMouse.y = int(cursorPt.y);
                      if(event->action == SI_MAKE)
                      {
+                        // reconstruction (retail 1.000, 0x5b3d18): a second mouse-down without a mouse-up is reported and dropped.
+                        if(mouseButtonDown)
+                        {
+                           Console->printf("mouse down while mouse is already down");
+                           break;
+                        }
+                        // reconstruction (retail 1.000, 0x5b3d3a): the control under the mouse is looked up first (0x5b40f8) ...
+                        Control *hitCtrl = canvasMouseHitControl(this, evt);
                         DWORD curTime = GetTickCount();
                         nextMouseTime = curTime + initialMouseDelay;
                         
@@ -412,7 +442,8 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                         if (leftMouseLast)
                         {
                            //if it was within the double click time count the clicks
-                           if (curTime - lastMouseDownTime <= GetDoubleClickTime())
+                           // reconstruction (retail 1.000, 0x5b3d79): ... and a click only counts as a repeat on the same control.
+                           if (curTime - lastMouseDownTime <= GetDoubleClickTime() && hitCtrl == lastMouseDownCtrl && lastMouseDownCtrl)
                            {
                               lastMouseDownCount++;
                            }
@@ -427,6 +458,7 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                         lastMouseDownTime = curTime;
                         
                         evt.mouseDownCount = lastMouseDownCount;
+                        lastMouseDownCtrl = hitCtrl;   // reconstruction (retail 1.000, 0x5b3dbc)
                         
                         lastMouseEvent = evt;
                         rootMouseDown(evt);
@@ -434,7 +466,11 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                      else
                      {
                         nextMouseTime = 0xFFFFFFFF;
-                        rootMouseUp(evt);
+                        // reconstruction (retail 1.000, 0x5b3e46): a mouse-up without a mouse-down is reported and dropped.
+                        if(!mouseButtonDown)
+                           Console->printf("mouse UP while mouse is already UP");
+                        else
+                           rootMouseUp(evt);
                      }
                      break;
                   }
@@ -443,6 +479,12 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                      evt.ptMouse.y = int(cursorPt.y);
                      if(event->action == SI_MAKE)
                      {
+                        // reconstruction (retail 1.000, 0x5b3ea2): same guard for the right button.
+                        if(mouseRightButtonDown)
+                        {
+                           Console->printf("right mouse down while mouse is already down");
+                           break;
+                        }
                         DWORD curTime = GetTickCount();
                         
                         //if the last button pressed was the right...
@@ -467,7 +509,13 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                         rootRightMouseDown(evt);
                      }
                      else
-                        rootRightMouseUp(evt);
+                     {
+                        // reconstruction (retail 1.000, 0x5b3f24): same guard (and the same text as the left button's).
+                        if(!mouseRightButtonDown)
+                           Console->printf("mouse UP while mouse is already UP");
+                        else
+                           rootRightMouseUp(evt);
+                     }
                      break;
                   }
                }
@@ -523,6 +571,20 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
    if (willCaptureAllInputs)
       return true;
    return false;
+}
+
+// reconstruction (retail 1.000, 0x5b40f8): 1999-only function, 48 bytes, called once from onSimInputEvent (0x5b3d40) with the
+// canvas in eax and the event in edx: the mouse-capturing control if there is one, else the control of the top content control
+// under the mouse, else NULL. Written as a file function because the Canvas declaration in recon/include has no such member;
+// the name is a guess (confidence 0.3).
+static Control *canvasMouseHitControl(Canvas *canvas, const Event &event)
+{
+   Control *ctrl = NULL;
+   if(canvas->mouseCapturedControl)
+      ctrl = canvas->mouseCapturedControl;
+   else if(canvas->topContentControl)
+      ctrl = canvas->topContentControl->findHitControl(event.ptMouse);
+   return ctrl;
 }
 
 void Canvas::rootMouseDown(const Event &event)
@@ -661,9 +723,10 @@ void Canvas::makeFirstResponder(Control *newFirstResponder)
       if ((prevFirstResponder != firstResponder) && ((firstResponder == NULL) || (prevFirstResponder == this)) )
       {
          SimActionHandler *sah = SimActionHandler::find(manager);
+         // reconstruction (retail 1.000, 0x5b44cf): retail only calls breakAllMadeKeys; Tribes also resets
+         // nextKeyTime to 0xFFFFFFFF here.
          if (sah)
          {
-            nextKeyTime = 0xFFFFFFFF;
             sah->breakAllMadeKeys();
          }
       }
@@ -758,6 +821,8 @@ void Canvas::resetMouse()
    evt.mouseDownCount = 0;
 	lastMouseDownCount = 0;
 	lastMouseDownTime = 0;
+   // reconstruction (retail 1.000, 0x5b4725): the 1999-only member at +0x328 is cleared here (name is a guess, 0.4).
+   lastMouseDownCtrl = NULL;
    mouseButtonDown = false;
    mouseRightButtonDown = false;
    rootMouseMove(evt);
@@ -944,6 +1009,10 @@ void Canvas::render()
       
       addUpdateRegion(pos - Point2I(2, 2), Point2I(bmp->getWidth() + 4, bmp->getHeight() + 4));
    }
+   // reconstruction (retail 1.000, 0x5b5427): when the cursor bitmap changes between two frames, retail resets the update
+   // regions (call to resetUpdateRegions 0x5b69d8); Tribes has no such test.
+   if(currentCursor && lastCursor && (GFXBitmap *)currentCursor->hBmp != (GFXBitmap *)lastCursor->hBmp)
+      resetUpdateRegions();
    lastCursor = currentCursor;
    lastCursorON = cursorON;
    lastCursorPt = cursorPos;
@@ -1416,8 +1485,13 @@ void Canvas::handleGUIMessage(const char *guiName)
       }
       setContentControl(newGui, newDlgt, firstTime, delegateClassName);
 
+      // reconstruction (retail 1.000, 0x5b650a): inside the delegate test retail also evaluates "flushTextureCache();"
+      // (string 0x6f5c96, echo true); Tribes only calls onNewContentControl.
       if (delegate) 
+      {
          delegate->onNewContentControl(oldGui, newGui);
+         Console->evaluate("flushTextureCache();");
+      }
 
       sprintf(scriptName, "%s::onOpen", newGui->getName());
       if(Console->isFunction(scriptName))
@@ -1483,6 +1557,21 @@ void Canvas::buildUpdateUnion(RectI *updateUnion)
    else if(oldUpdateRects[1].lowerR.x)
       *updateUnion = oldUpdateRects[1];
 
+   // reconstruction (retail 1.000, 0x5b6751): a third old update rect (+0x1d4) is merged the same way; Tribes has two.
+   if(oldUpdateRects[2].lowerR.x && updateUnion->lowerR.x)
+   {
+      if(oldUpdateRects[2].upperL.x < updateUnion->upperL.x)
+         updateUnion->upperL.x = oldUpdateRects[2].upperL.x;
+      if(oldUpdateRects[2].upperL.y < updateUnion->upperL.y)
+         updateUnion->upperL.y = oldUpdateRects[2].upperL.y;
+      if(oldUpdateRects[2].lowerR.x > updateUnion->lowerR.x)
+         updateUnion->lowerR.x = oldUpdateRects[2].lowerR.x;
+      if(oldUpdateRects[2].lowerR.y > updateUnion->lowerR.y)
+         updateUnion->lowerR.y = oldUpdateRects[2].lowerR.y;
+   }
+   else if(oldUpdateRects[2].lowerR.x)
+      *updateUnion = oldUpdateRects[2];
+
    if(curUpdateRect.lowerR.x && updateUnion->lowerR.x)
    {
       if(curUpdateRect.upperL.x < updateUnion->upperL.x)
@@ -1497,8 +1586,10 @@ void Canvas::buildUpdateUnion(RectI *updateUnion)
    else if(curUpdateRect.lowerR.x)
       *updateUnion = curUpdateRect;
 
+   // reconstruction (retail 1.000, 0x5b6865): the history is three rects deep.
    oldUpdateRects[0] = oldUpdateRects[1];
-   oldUpdateRects[1] = curUpdateRect;
+   oldUpdateRects[1] = oldUpdateRects[2];
+   oldUpdateRects[2] = curUpdateRect;
    curUpdateRect.lowerR.set(0,0);
    curUpdateRect.upperL.set(0,0);
 }
@@ -1553,6 +1644,8 @@ void Canvas::resetUpdateRegions()
    oldUpdateRects[0].upperL.set(0,0);
    oldUpdateRects[0].lowerR.set(srf->getWidth(),srf->getHeight());
    oldUpdateRects[1] = oldUpdateRects[0];
+   // reconstruction (retail 1.000, 0x5b6a29): the third old rect (+0x1d4) is reset too.
+   oldUpdateRects[2] = oldUpdateRects[0];
    curUpdateRect = oldUpdateRects[0];
 }
 
@@ -1576,7 +1669,7 @@ void Canvas::onMouseMove(const Event &theEvent)
 
 void Canvas::onMouseMove(int x, int y, UINT keyFlags)
 {
-   if ( (!canvasCursorTrapped || !isFullScreen() || (GWMap::getWindowCount()>1)) && !cursorOverApp && !g_prefPoliteGui)
+   if ( (!canvasCursorTrapped || !isFullScreen() || (GWMap::getWindowCount()>1)) && !cursorOverApp && !g_prefPoliteGui && !g_canvasMousePassThrough)   // reconstruction (retail 1.000, 0x5b6ade): last test is 1999-only
    {
       cursorOverApp = true;
       SetForegroundWindow(getHandle());
@@ -1585,7 +1678,7 @@ void Canvas::onMouseMove(int x, int y, UINT keyFlags)
       setCursorPos( Point2I(x,y) );
    }
 
-   if(!useWindowsMouseEvents)
+   if(!useWindowsMouseEvents || g_canvasMousePassThrough)   // reconstruction (retail 1.000, 0x5b6b3a): second test is 1999-only
    {
       Parent::onMouseMove(x,y,keyFlags);
       return;
@@ -1629,14 +1722,14 @@ void Canvas::onEnterMenuLoop( bool )
 
 void Canvas::onLButtonDown(BOOL fDoubleClick, int x, int y, UINT keyFlags)
 {
-   if ( (!canvasCursorTrapped || !isFullScreen() || (GWMap::getWindowCount()>1)) && !cursorOverApp )
+   if ( (!canvasCursorTrapped || !isFullScreen() || (GWMap::getWindowCount()>1)) && !cursorOverApp && !g_canvasMousePassThrough)   // reconstruction (retail 1.000, 0x5b6cfc): last test is 1999-only
    {
       cursorOverApp = true;
       SimInputManager *im = SimGame::get()->getInputManager();
       im->activate(SI_MOUSE,0);
       setCursorPos( Point2I(x,y) );
    }
-   if(!useWindowsMouseEvents)
+   if(!useWindowsMouseEvents || g_canvasMousePassThrough)   // reconstruction (retail 1.000, 0x5b6d4d): second test is 1999-only
    {
       Parent::onLButtonDown(fDoubleClick, x,y,keyFlags);
       return;
