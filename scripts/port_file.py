@@ -78,7 +78,7 @@ def place_data(text_addr):
     lo, hi = 0, 1 << 32                                                 # neighbours in tools/swaps.txt, by _TEXT address
     for l in open(ROOT + '/tools/swaps.txt'):
         f = l.split()
-        if l.startswith('#') or len(f) < 3 or f[0] == rel: continue
+        if l.startswith('#') or len(f) < 3 or '=' in f[2] or f[0] == rel: continue
         t, da = int(f[1], 16), int(f[2], 16)
         if t < text_addr: lo = max(lo, da)
         elif t > text_addr: hi = min(hi, da)
@@ -120,7 +120,7 @@ def data_help(text_addr):
     lo, hi = 0x6b4000, 1 << 32                                           # neighbours in tools/swaps.txt, by _TEXT address
     for l in open(ROOT + '/tools/swaps.txt'):
         f = l.split('#')[0].split()
-        if len(f) < 3 or f[0] == rel: continue
+        if len(f) < 3 or '=' in f[2] or f[0] == rel: continue
         t, da = int(f[1], 16), int(f[2], 16)
         if t < text_addr: lo = max(lo, da)
         elif t > text_addr: hi = min(hi, da)

@@ -37,7 +37,7 @@ def main(argv):
             n = os.path.basename(f[0])[:-4]
             if not os.path.isfile(f[0]) or (n in cand and n not in names): continue
             if not os.path.exists('work/m4/%s.obj' % n): print('  no work/m4/%s.obj: run scripts/port_file.py %s first' % (n, n)); return None
-            lines.append('work/m4/%s.obj _TEXT=%s%s' % (n, f[1], ' _DATA=' + f[2] if len(f) > 2 else ''))
+            lines.append('work/m4/%s.obj _TEXT=%s%s' % (n, f[1], ''.join(' ' + x if '=' in x else ' _DATA=' + x for x in f[2:])))   # [_DATA] [KEY=HEX ...]
         open(sw, 'w').write('\n'.join(lines) + '\n'); t = time.time()
         out = subprocess.run([sys.executable, '-I', 'scripts/delink_retail.py', '--swaps', sw], capture_output=True, text=True)
         txt = out.stdout + out.stderr; open(log, 'w').write(txt); open('work/m4/bisect/all.log', 'w').write(txt)

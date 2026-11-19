@@ -7,14 +7,13 @@ one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 211 active, 5 parked | swaps_batch_wip.txt: 211 active, 5 parked
-- last relink (2026-11-18 19:46, 212 swapped files): PASS, identical outside .reloc
-- from source: 212 files: 807572 B = 29.11% of game code, 82421 B = 19.68% of game data from source
-- status table: functions: lib 701, matching 4536, unstarted 8139
-- status table: BYTES matching: 767518 of 2774280 reconstructable (27.665%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 212 active, 4 parked | swaps_batch_wip.txt: 212 active, 4 parked
+- last relink (2026-11-18 19:53, 213 swapped files): PASS, identical outside .reloc
+- from source: 213 files: 807649 B = 29.11% of game code, 82421 B = 19.68% of game data from source
+- status table: functions: lib 701, matching 4537, unstarted 8138
+- status table: BYTES matching: 767538 of 2774280 reconstructable (27.666%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 84, same order as retail: 84
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -39,16 +38,15 @@ Practice the owner asked for this session: fix tools and skills that caused fric
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
-- Not re-tried since the tools changed:
-  SSSimObjectPersTags, itrmetrics, simObjectPersTags ("placement fails"), shellOpenPlugin (trap 17).
+- simObjectPersTags / SSSimObjectPersTags: whole, wait on the 1999 SimLight (352 B, ours 592) / SimStarField (1960, ours 1956) layouts.
+- shellOpenPlugin (trap 17), not re-tried.
 
 **Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` done (ninth session); simGuiComboBox
 and simGuiScrollCtrl.cpp (1999 int thumb code) can now be tried. The class `TedWindow` reads (tedwindow, probably
 `SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
-1. Cheap first: re-try the six parked files of the last "Parked" line with `port_file.py NAME --apply`, then
-   `swap_bisect.py --auto` and `relink_triage.py --dir work/m4/bisect` (polyBSPClip came in that way).
+1. Done (ninth session): parked re-tries; shellOpenPlugin left (trap 17).
 2. Done (ninth session): the 1999 `SimGui::ScrollCtrl` layout; simGuiPersTags in. Next: simGuiComboBox, then simGuiScrollCtrl.cpp.
 3. simContainer (5 to fix; its render-context function 0x57b2c4 sets `SimGame::isContainerRender`, which explains one of them).
 4. E1, the pilot on a Starsiege-only file (plan §0a M5b): about 53% of the code has no Tribes file and nothing of it has been

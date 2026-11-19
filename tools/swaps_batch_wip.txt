@@ -1,5 +1,5 @@
 # Files of recon/ (layout recon/<library>/code/<file>, compiled from recon/<library> as code\<file>, see calibrate.compile_at) that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
-# _DATA may be omitted when the object's own references locate it. A file with no _DATA of its own may be given the address of a vtable it keeps as _DATA. _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap).
+# _DATA may be omitted when the object's own references locate it. A file with no _DATA of its own may be given the address of a vtable it keeps as _DATA. _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap). Extra KEY=HEX tokens go to the delinker as they are (e.g. _BSS=75d9c0 for a BSS global its own code never references).
 recon/gfx/code/g_pal.cpp         6498a0 70e7e8
 recon/dnet/code/loopnet.cpp      66ab60 713a98
 recon/dnet/code/DNet.cpp         668ab8 713790
@@ -88,7 +88,7 @@ recon/landscape/code/LS_Fill.cpp 5eb68c 6fe180
 recon/landscape/code/LS_Fltr.cpp 5eba60 6fe1e8
 recon/landscape/code/LS_Stack.cpp 5ef3c8 6ff1d0
 recon/landscape/code/LS_terrain.cpp 5ea0bc 
-# parked (delink_retail --prep-only fails placement): recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
+# parked (code and data whole; its create() allocates SimStarField: retail 0x7a8 = 1960 B at 0x6a0dda, ours 1956, the 1999 SimStarField layout is 4 B larger): recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
 recon/simgui/code/SimGuiAnimateBMA.cpp 5b26e4 6f5a0c
 recon/simobjects/code/SimPathManager.cpp 5a6750 6f4d9c
 recon/gfx/code/b_draw.cpp 63b214 
@@ -123,7 +123,7 @@ recon/dnet/code/ipxnet.cpp 66b360 713bb0
 recon/interior/code/itrbit.cpp 6009a4 
 recon/interior/code/itrgeometry.cpp 5f4c84 6fffa8
 recon/interior/code/itrlighting.cpp 5fb174 7000d4
-# parked (delink_retail --prep-only fails placement): recon/interior/code/itrmetrics.cpp 600954 
+recon/interior/code/itrmetrics.cpp 600954 _BSS=75d9c0
 recon/interior/code/itrshape.cpp 600c38 700198
 recon/gfx/code/l_draw.cpp 645530 
 recon/dnet/code/logfile.cpp 66be68 
@@ -159,7 +159,7 @@ recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
 recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
 recon/sim/code/simLightGrp.cpp 58405c 6ec834
-# parked (delink_retail --prep-only fails placement): recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
+# parked (code and data whole; its create() allocates SimLight: retail 0x160 = 352 B at 0x5b213a, ours 592, the 1999 SimLight layout is 240 B smaller): recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
 recon/sim/code/simSetIterator.cpp 5913ac 
 recon/common/code/simShapeGroup.cpp 6759c4 
 recon/simobjects/code/simSoundSequence.cpp 5b14b4 6f5670

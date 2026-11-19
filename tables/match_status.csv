@@ -9570,7 +9570,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x6005a4,,class:Persistent::TaggedClass<ITRLighting>,152,unstarted,,0,,,0
 0x60063c,,class:Persistent::TaggedClass<ITRLighting>,196,unstarted,,0,,,0
 0x600700,,class:Persistent::TaggedClass<ITRLighting>,628,unstarted,,0,,,0
-0x600974,,class:Persistent::TaggedClass<ITRLighting>,20,unstarted,,0,,,0
+0x600974,,class:Persistent::TaggedClass<ITRLighting>,20,matching,100.0,0,,integration-relink,0
 0x600988,,class:Persistent::TaggedClass<ITRLighting>,28,unstarted,,0,,,0
 0x6009a4,,class:Persistent::TaggedClass<ITRLighting>,444,matching,100.0,0,,integration-relink,0
 0x600b60,,class:Persistent::TaggedClass<ITRLighting>,40,matching,100.0,0,,integration-relink,0

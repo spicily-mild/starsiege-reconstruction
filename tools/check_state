@@ -31,12 +31,13 @@ if [ "$1" = "--full" ] || [ "$1" = "--m4" ]; then
     fi
     # C++ files (bcc32, calibrated flags): 4 at a time, and only the files whose source, private headers or flags changed (work/m4/*.key)
     $PY scripts/recon_build_all.py tools/swaps.txt -j 4 >> work/m4/failures 2> work/m4/build.log
-    grep -v '^#' tools/swaps.txt | sed 's/[[:space:]]*#.*//' | while read src t d; do   # the order of all.swaps is the order of tools/swaps.txt (link-relevant)
+    grep -v '^#' tools/swaps.txt | sed 's/[[:space:]]*#.*//' | while read src t rest; do   # the order of all.swaps is the order of tools/swaps.txt (link-relevant)
       [ -f "$src" ] || continue
       n=$(basename "$src" .cpp)
-      echo "work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d}" >> work/m4/all.swaps
+      a=""; for x in $rest; do case "$x" in *=*) a="$a $x";; *) a="$a _DATA=$x";; esac; done   # [_DATA] [KEY=HEX ...], e.g. _BSS=75d9c0
+      echo "work/m4/$n.obj _TEXT=$t$a" >> work/m4/all.swaps
       if [ "$2" = "--each" ]; then                  # optional: also each file alone (about 1 minute per file)
-        $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t ${d:+_DATA=$d} > work/m4/$n.swap.log 2>&1
+        $PY scripts/delink_retail.py --swap work/m4/$n.obj _TEXT=$t$a > work/m4/$n.swap.log 2>&1
         printf '%-46s' "  alone: $n"; grep '^VERDICT' work/m4/$n.swap.log | cut -c1-120 || echo FAIL
         grep -q ', 0 of them outside .reloc' work/m4/$n.swap.log || echo "SWAP FAILED: $n" >> work/m4/failures
       fi

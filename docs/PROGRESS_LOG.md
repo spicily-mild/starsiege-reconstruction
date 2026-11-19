@@ -837,3 +837,10 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   file's data address (0x71a0f0) passes. 211 files, 806328 B = 29.06% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
   Rule: when a file's only data is a communal vtable that reaches the next file's data, give the next file's data address.
 - simCollideable swapped in the same way (data address = simExplosion's 0x715ea8, where its vtables end): 212 files, 807572 B = 29.11% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
+- itrmetrics swapped in: its only data is the BSS global `ITRMetrics`, which its own code never references, so the delinker
+  could not place `_BSS`. Retail address 0x75d9c0 (caller of ITRMetricsInfo::reset in ss_690000). Swaps lines now take extra
+  `KEY=HEX` tokens passed to the delinker (`itrmetrics.cpp 600954 _BSS=75d9c0`; check_state, swap_bisect, port_file).
+  213 files, 807649 B = 29.11% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
+- simObjectPersTags and SSSimObjectPersTags now place (code and data whole) but each `create()` allocates a class whose 1999
+  size differs: SimLight retail 352 B (ours 592; 0x5b213a), SimStarField retail 1960 B (ours 1956; 0x6a0dda). Parked with that
+  reason; they wait on those two layouts.
