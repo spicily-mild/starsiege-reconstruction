@@ -145,7 +145,7 @@ recon/core/code/registry.cpp 55cf28 6e98c8
 recon/core/code/resDictionary.cpp 560390 
 recon/core/code/rlerstrm.cpp 561a54 
 recon/core/code/rlewstrm.cpp 561d90 
-# parked (no _DATA; its retail vtables 0x715dfc-0x715ea8 stay in a delinked block nothing references, trap 17): recon/sim/code/simCollideable.cpp 680aac 
+recon/sim/code/simCollideable.cpp 680aac 715ea8
 recon/sim/code/simCollision.cpp 58429c 
 recon/sim/code/simConsolePlugin.cpp 591d78 6eef78
 recon/common/code/simDamageEv.cpp 671b34 714bd0

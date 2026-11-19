@@ -7,11 +7,11 @@ one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 210 active, 6 parked | swaps_batch_wip.txt: 210 active, 6 parked
-- last relink (2026-11-18 19:42, 211 swapped files): PASS, identical outside .reloc
-- from source: 211 files: 806328 B = 29.06% of game code, 82421 B = 19.68% of game data from source
-- status table: functions: lib 701, matching 4531, unstarted 8144
-- status table: BYTES matching: 766274 of 2774280 reconstructable (27.621%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 211 active, 5 parked | swaps_batch_wip.txt: 211 active, 5 parked
+- last relink (2026-11-18 19:46, 212 swapped files): PASS, identical outside .reloc
+- from source: 212 files: 807572 B = 29.11% of game code, 82421 B = 19.68% of game data from source
+- status table: functions: lib 701, matching 4536, unstarted 8139
+- status table: BYTES matching: 767518 of 2774280 reconstructable (27.665%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 84, same order as retail: 84
@@ -39,8 +39,8 @@ Practice the owner asked for this session: fix tools and skills that caused fric
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
-- Not re-tried since the tools changed: simCollideable (no data address: give the next file's data address, as BayesChance; as
-  for the O3 files), SSSimObjectPersTags, itrmetrics, simObjectPersTags ("placement fails"), shellOpenPlugin (trap 17).
+- Not re-tried since the tools changed:
+  SSSimObjectPersTags, itrmetrics, simObjectPersTags ("placement fails"), shellOpenPlugin (trap 17).
 
 **Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` done (ninth session); simGuiComboBox
 and simGuiScrollCtrl.cpp (1999 int thumb code) can now be tried. The class `TedWindow` reads (tedwindow, probably

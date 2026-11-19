@@ -836,3 +836,4 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   BayWatch's data 0x71a0f0) as data address fails: ILINK32 drops a 0-byte delinked object anchored there (trap 17). The next
   file's data address (0x71a0f0) passes. 211 files, 806328 B = 29.06% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
   Rule: when a file's only data is a communal vtable that reaches the next file's data, give the next file's data address.
+- simCollideable swapped in the same way (data address = simExplosion's 0x715ea8, where its vtables end): 212 files, 807572 B = 29.11% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.

@@ -12028,11 +12028,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x680940,Persistent::TaggedClass<SimTrigger>::Persistent::AbstractClass_vfunc_1,class:Persistent::TaggedClass<SimTrigger>::Persistent,28,matching,100.0,0,,integration-relink,0
 0x68095c,,class:Persistent::TaggedClass<SimTrigger>,328,matching,100.0,0,,integration-relink,0
 0x680aa4,SimDropPoint::SimMarker_vfunc_45,class:SimDropPoint,8,unstarted,,0,,,0
-0x680aac,,class:SimDropPoint,212,unstarted,,0,,,0
-0x680b80,,class:SimCollideable,208,unstarted,,0,,,0
-0x680c50,SimCollideable::vfunc_44,class:SimCollideable,128,unstarted,,0,,,0
-0x680cd0,,class:SimCollideable,120,unstarted,,0,,,0
-0x680d48,,class:SimCollideable,576,unstarted,,0,,,0
+0x680aac,,class:SimDropPoint,212,matching,100.0,0,,integration-relink,0
+0x680b80,,class:SimCollideable,208,matching,100.0,0,,integration-relink,0
+0x680c50,SimCollideable::vfunc_44,class:SimCollideable,128,matching,100.0,0,,integration-relink,0
+0x680cd0,,class:SimCollideable,120,matching,100.0,0,,integration-relink,0
+0x680d48,,class:SimCollideable,576,matching,100.0,0,,integration-relink,0
 0x680f88,,class:SimCollideable,288,matching,100.0,0,,integration-relink,0
 0x6810a8,,class:SimCollideable,148,matching,100.0,0,,integration-relink,0
 0x68113c,,class:SimCollideable,156,matching,100.0,0,,integration-relink,0
