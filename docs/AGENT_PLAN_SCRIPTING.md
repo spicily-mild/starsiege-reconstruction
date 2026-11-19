@@ -1,18 +1,28 @@
 # Instructions for the scripting project on this machine (from the reconstruction project, 2026-11-19, revised after reading your `CLAUDE.md`, `NEXT_STEPS.md` and settings in the snapshot of 2026-11-19 06:40 -0800)
 
 The owner hands this over. Your owner's instructions come first; nothing here overrides them. The whole picture:
-`C:\starsiege_exchange\from_reconstruction\both\docs\THREE_PROJECTS.md`. The exchange folder's rules: `C:\starsiege_exchange\README.md`.
+`/mnt/c/starsiege_exchange/from_reconstruction/both/docs/THREE_PROJECTS.md`. The exchange folder's rules: `/mnt/c/starsiege_exchange/README.md`.
 
-## 0. Before the first session (owner)
-- Unpack `C:\starsiege_inbox\claude_ss_skill.7z` and use its `starsiege\` folder as the project, e.g. `C:\starsiege-scripting`
-  (not inside the reconstruction's folders, and not the reconstruction's review copy). It carries its git history.
-- It was built for Claude Code on Windows (`python -I`, the lint hook calls `python`). **Checked 2026-11-19: this machine has
-  no Windows Python** (the `python.exe` on the path is the Microsoft Store placeholder). So either run the project in WSL,
-  where `python3`, `git`, `7z` and `objdump` are there and every shared tool was tested (recommended; folder e.g.
-  `/home/olli/claude/starsiege-scripting`, and `python` becomes `python3` in `.claude/settings.json` and in your commands),
-  or install Python 3 for Windows first (`WINDOWS_SETUP.md` in your tree; the shared tools are written for both but were only
-  run on Linux). Either way the exchange folder is reachable (`/mnt/c/starsiege_exchange` or `C:\starsiege_exchange`).
-- First message: "Read `C:\starsiege_exchange\from_reconstruction\scripting\docs\AGENT_PLAN_SCRIPTING.md` and do its §5."
+## 0. Before the first session (owner). All three projects run in WSL (owner, 2026-11-19)
+```
+cd /home/olli/claude && [ -e starsiege-scripting ] && echo "STOP: the folder exists" || {
+  7z t /mnt/c/starsiege_inbox/claude_ss_skill.7z | grep "Everything is Ok"
+  7z x -o/home/olli/claude /mnt/c/starsiege_inbox/claude_ss_skill.7z && mv claude_ss_skill starsiege-scripting; }
+python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/verify_extracted.py \
+  /mnt/c/starsiege_inbox/claude_ss_skill.7z /home/olli/claude            # must end: wrong 0, missing 0 (run it BEFORE the mv, or give the folder its old name)
+cd /home/olli/claude/starsiege-scripting/starsiege && git fsck --full    # the project is the starsiege/ folder inside
+```
+- **Do not skip the check, and better wait for the memory test.** On 2026-11-19 this machine wrote a 1.3 GB file wrong
+  while unpacking (two flipped bits). `verify_extracted.py` compares every unpacked file, read from the disk, with the CRC
+  in the 7z; a file reported `WRONG` is unpacked again alone (`7z x -o/home/olli/claude <7z> '<member path>' -aoa` after
+  moving the bad one aside) and the check run again. Start `claude` in the folder only when the check is clean.
+- The project folder is `/home/olli/claude/starsiege-scripting/starsiege` (it carries its git history). The folders beside it
+  (`scripting/`, `scripts/`: the community documents and the 249 script archives) stay where they are; the loose files next to
+  them are stale by your own `README_FIRST.md`.
+- It was built for Claude Code on Windows (`python -I`; the lint hook in `.claude/settings.json` calls `python`). In WSL the
+  command is `python3`: change the hook line and read `python3 -I` wherever your documents say `python -I`. `git`, `7z`,
+  `objdump` are installed. `WINDOWS_SETUP.md` no longer applies.
+- First message: "Read `/mnt/c/starsiege_exchange/from_reconstruction/scripting/docs/AGENT_PLAN_SCRIPTING.md` and do its §5."
 
 ## 1. Put this at the top of your own `CLAUDE.md` (it still describes the project as it was before the split)
 ```
@@ -20,18 +30,22 @@ The owner hands this over. Your owner's instructions come first; nothing here ov
 Goal: a correct reference for the Starsiege .cs script language and the dat*.cs data scripts, checkers (cs_lint, dat_lint),
 skills and good example scripts, so the owner and others can learn the language and write good scripts.
 Read first: docs/NEXT_STEPS.md, then docs/STARSIEGE_SCRIPTING.md as needed.
-This project is one of three. The reconstruction project owns everything about what the exe contains (names, tables, formats,
+This project runs in WSL at /home/olli/claude/starsiege-scripting/starsiege (python3 -I, not python -I).
+It is one of three. The reconstruction project owns everything about what the exe contains (names, tables, formats,
 builds, the byte-matching rebuild); the archive project owns the collections and the register of people and groups.
-Exchange: C:\starsiege_exchange (rules in its README.md). At the start of every session run
-  python -I C:\starsiege_exchange\from_reconstruction\both\scripts\exchange_check.py C:\starsiege_exchange --me scripting
-and at the end write new results into from_scripting\, rewrite its MANIFEST.csv last, and run the check again (RESULT: OK).
-Never write outside this project folder and from_scripting\. Never read the other projects' working folders.
+Exchange: /mnt/c/starsiege_exchange (rules in its README.md; skill starsiege-exchange). At the start of every session run
+  python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/exchange_check.py /mnt/c/starsiege_exchange --me scripting
+and at the end write new results into from_scripting/, run exchange_manifest.py (it writes MANIFEST.csv and must end RESULT: OK).
+Never write outside /home/olli/claude/starsiege-scripting and from_scripting/. Never read the other projects' working folders
+(/home/olli/claude/transfer/linux_kit/starsiege = reconstruction, /home/olli/claude/starsiege-preservation = archive).
+Copies that matter go through safe_copy.py (skill verified-copy): this machine flipped a bit in a copy on 2026-11-19.
 Working exe version: 1.004 (what players run); every address and statement names its exe version.
 People: credit authors by handle; no phone numbers or physical addresses; nothing shared with malicious intent; memorials kept whole.
 ```
 Lines of your present `CLAUDE.md` that this replaces or contradicts (found in review):
 | present text | change |
 |---|---|
+| "packed ... for use with Claude Code on Windows 10. `WINDOWS_SETUP.md` covers setup"; "On Windows use `python -I`" | WSL now: `python3 -I`; the hook in `.claude/settings.json` calls `python3` |
 | title "Starsiege reverse-engineering project"; "Read `docs/HANDOFF.md` first ... then `README_Starsiege_Tribes_matching.md`" | the block above; those two files describe the reconstruction as it was and move to `superseded/` |
 | "`bin/` ... patched 1.004 (project target)"; "The larger plan (byte-matching rebuild) ... Ask the owner which track to work on" | there is one track here: scripting. The rebuild is the reconstruction project's (259 files, 39% of the code) |
 | "clone ... TribesRebirth ... into `tribes/`", regenerate `out/src_*.csv` | not needed any more, and safer without: your documents are meant for readers, Tribes source is copyrighted. Engine questions go to the reconstruction as requests |
@@ -61,7 +75,7 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    `from_reconstruction/both/skills/` into your `.claude/skills/` (`starsiege-exchange`, `verified-copy`).
 1. Run the check (§1). Read the files it lists for you; then `--mark`.
 2. Edit `CLAUDE.md` (§1) and `NEXT_STEPS.md` (§3); move the superseded files; commit.
-3. Write your first drop into `from_scripting\` (columns: `exchange_check.py --schemas`):
+3. Write your first drop into `from_scripting/` (columns: `exchange_check.py --schemas`):
    | file | request | note |
    |---|---|---|
    | `cs_command_reference.csv` | | your current table, as it is |
@@ -70,9 +84,9 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    | `callbacks.csv` | R-002 | every callback the stock scripts define |
    | `docs_checked.csv` | R-010 | from `COMMUNITY_DOCS_CHECK.md`; the archive project marks its catalogue from it |
    | `ingame_results.csv` | R-004 | after the owner has run the test map |
-4. `MANIFEST.csv` last; run the check: `RESULT: OK`.
+4. `exchange_manifest.py /mnt/c/starsiege_exchange --me scripting` (it writes `MANIFEST.csv` last and runs the check): `RESULT: OK`.
 
-## 6. What you get (in `from_reconstruction\scripting\` and `\both\`)
+## 6. What you get (in `from_reconstruction/scripting/` and `/both/`)
 - `cs_command_reference_retail.csv`: your reference joined to retail 1.000. 154 of your 763 names are not in the 1.000 exe as
   whole strings; for 86 the short name is there (the prefix is added at registration); the other 68 need a check before they
   are taught as 1.000 commands (column `name_in_1000`; known case: `LSCreate` ..., not `LS::Create`).
@@ -95,7 +109,7 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
 ## 7. Housekeeping
 The scripting skills in the owner's account are older than the ones in your repository: re-save them after the first
 session. Backup: the reconstruction writes git bundles to `C:\starsiege_backup`; ask the owner whether yours go to
-`C:\starsiege_backup\scripting\` (same disk, so not the off-machine copy your plan puts first).
+`/mnt/c/starsiege_backup/scripting/` (same disk, so not the off-machine copy your plan puts first).
 
 ## 8. Safety on this machine (added 2026-11-19 after a file-loss audit; `THREE_PROJECTS.md` §10)
 - **This machine has produced silent corruption** (one flipped bit in a 567 MB copy; two wrong hashes of unchanged files) and

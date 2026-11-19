@@ -85,9 +85,10 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
   `.claude/settings.json` and travels with the folder (an earlier version of this page said it had to be registered again:
   wrong). Fetching stops on the old machine first. Its disk budget (5.9 GB) was the old machine's; here about 925 GB are
   free. It fetches from the internet: keep its permissions to its own folder and the exchange folder.
-- Scripting agent: its `starsiege\` folder to e.g. `C:\starsiege-scripting`; it was built for Claude Code on Windows
-  (`python -I`, a lint hook that calls `python`), which works with the exchange folder as it is; in WSL the hook needs
-  `python3`. The loose files beside `starsiege\` are stale by its own README.
+- **All three run in WSL (owner, 2026-11-19).** Scripting agent: the 7z is unpacked to `/home/olli/claude/starsiege-scripting`
+  and the project is its `starsiege/` folder; it was built for Claude Code on Windows (`python -I`, a lint hook that calls
+  `python`), so the hook and its commands change to `python3`. The loose files beside `starsiege/` are stale by its own
+  README. The unpack commands, with a stop if the folder exists and a test of the archive first, are on each instruction page §0.
 - All three share one token limit. Suggested order when it matters: the archive agent when something online is at risk,
   otherwise the reconstruction (primary line); the scripting agent's most valuable next step (the test map) costs the owner's
   time, few tokens.
@@ -143,7 +144,8 @@ errors). Each finding has its fix in the instruction pages (`AGENT_PLAN_SCRIPTIN
 | A copy of `data/archive/Players Council Nov 13 1998.zip` (567 MB) differs from its source in **one bit** (offset 559,219,517: 0x0F became 0x4F). The source passes the zip's own CRC test, the copy fails it. The copy had passed its sha256 check when it was read back from memory right after writing | `cmp -l`, `7z t`; the bad copy is kept in `work/bitflip_evidence/` |
 | Two unchanged files gave a wrong sha256 once and the right one afterwards: `data/cd_images/STARSIEGE2 - English.zip` when the holdings index was written, `data/archive/DynamixStarsiege/shell.vol` during a copy | `scripts/index_verify.py`: both stable on later double reads |
 | A fourth, found by the last pass: one file on the Windows drive (`C:\starsiege_inbox`, a picture dated 2017) had a wrong sha256 in the morning's index and reads the same twice now | `scripts/index_verify.py data/inbox2_index.csv`: 4,236 files, 1 index entry wrong (fixed), 0 unstable. It lies on another disk and another file system than the first three, which speaks for memory rather than one disk |
-| Four events in roughly 65 GB of reading and writing during the day; the three later verification passes (20, 10 and 48 GB read) found no file that read differently twice | so it is intermittent |
+| **Fifth and sixth, the clearest (evening):** two test unpacks of the archive project's tar (4.5 GB each) into a scratch folder. Both times the largest file, the 1.3 GB vault 7z, did not match the manifest. In the second unpack it has **two flipped bits on disk** (offset 272,991,677: 0xFC became 0xDC; offset 500,616,061: 0x62 became 0x22), the same in three comparisons with the verified morning copy; and one of three reads of it gave yet another hash | `index_verify.py data/manifest.csv --root .` after each unpack; `cmp -l` against the morning copy, which hashes the same three times and equals the manifest. Bad file kept in `work/bitflip_evidence/` |
+| Four events in roughly 65 GB of reading and writing during the day, then two more in two unpacks of 4.5 GB: about one flipped bit per few GB written in the evening; the three later verification passes (20, 10 and 48 GB read) found no file that read differently twice | so it is intermittent |
 Not the network (owner's question, 2026-11-19: the collection travelled over unreliable wifi and KDE Connect): all four events are
 local copies and local reads with no transfer in between, and a file damaged in transit reads wrong the same way every time.
 What a broken transfer leaves behind, files cut short, was tested separately (`docs/INBOX_REVIEW_2026-11-19.md` §7: four old
@@ -159,6 +161,9 @@ Rules that follow for all three projects:
 2. No original is deleted because "it was copied": the old machines, `C:\starsiege_inbox`, the phone. Keep them until the
    copy has been verified on two different days.
 3. A tool that reports a changed or different file reads it again before anyone believes it or acts on it.
+3a. **Unpacking is a copy too.** After unpacking: a zip, 7z or rar with `scripts/verify_extracted.py ARCHIVE DIR` (each file's CRC from the
+   disk against the archive's), a tar against a sha256 list from the source (`index_verify.py`). A wrong file is unpacked again
+   alone and checked again. The two other projects should not be unpacked for real work before the hardware is tested.
 4. The exchange folder is covered: `exchange_check.py` re-hashes every listed file against its manifest on every run.
 
 ### 10b. Our tools and several agents on one machine: found and fixed
@@ -192,7 +197,7 @@ Checked on this machine by running `kit_check.py` as each project in its snapsho
   optional `innoextract`, `unshield`, `par2`: `sudo apt install unar cabextract catdoc jq genisoimage innoextract unshield par2`
   is the owner's step. Its collection arrived whole: 8,128 files match its manifest, each read twice from the disk.
 - **Scripting project:** there is no Windows Python on this machine (the `python.exe` on the path is the Store placeholder), and
-  WSL has no `python` command, only `python3`. Its lint hook calls `python`. Recommended: run it in WSL and change the hook to
-  `python3`. The shared tools were run on Linux only.
+  WSL has no `python` command, only `python3`. Its lint hook calls `python`. Decided by the owner: it runs in WSL like the other two; the hook changes
+  to `python3`. The shared tools were run on Linux, which is now the only place they need to run.
 What they do not get, on purpose: `pe_triage.py` and the name pipeline (identification and exe analysis stay here, §3), anything
 under `recon/` or `tribes/`, and this project's own skills (`backport`, `handoff`, `parallel-run`, `inbox-intake`).

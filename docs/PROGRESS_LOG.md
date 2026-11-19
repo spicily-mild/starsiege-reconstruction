@@ -1791,3 +1791,15 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   2019, and have the same sizes in the zipped copy of 2025-12-14: old incomplete downloads. Report §7 of the inbox review; request
   R-011 to the archive project (wanted list). `archive_test.py` exported.
 
+## 2026-11-19, fourteenth session (11): owner: all three projects run in WSL
+- Instruction pages changed to WSL paths and `python3`: the scripting project unpacks to `/home/olli/claude/starsiege-scripting`
+  (project = its `starsiege/` folder; lint hook `python` -> `python3`), the archive project to
+  `/home/olli/claude/starsiege-preservation`. Each page §0 has the unpack commands (archive tested first, stop if the folder exists).
+  Exchange rules, the `starsiege-exchange` skill, THREE_PROJECTS §6/§11 and STATUS say the same.
+- Testing the unpack commands in a scratch folder showed the fault live, twice: both unpacks of the archive project's tar (4.5 GB)
+  wrote the 1.3 GB vault 7z wrong. Second time measured: two flipped bits on disk (offsets 272,991,677 xor 0x20 and 500,616,061
+  xor 0x40; stable in three `cmp -l` runs against the morning copy, which equals the manifest), and one of three reads gave another
+  hash again. The bad file is in `work/bitflip_evidence/`. New tool `scripts/verify_extracted.py ARCHIVE DIR` (unpacked files from
+  disk against the CRCs in a zip/7z/rar; exported): this repo's morning unpack of the scripting snapshot is whole (1,277 files).
+  Both instruction pages §0 now end with the verification command and say to wait for the memory test.
+

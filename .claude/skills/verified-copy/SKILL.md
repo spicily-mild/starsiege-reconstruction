@@ -29,7 +29,9 @@ The tools are standard-library Python. In the reconstruction repo they are `scri
 5. **A tool says a file changed, is different, or is new: read it again before you believe it or act on it.** One of this
    project's counts was off by one for hours because of a single bad read.
 6. **Archives carry their own check: use it.** `7z t FILE` (zip, 7z, rar), `gzip -t FILE`: test the source before you copy or
-   unpack, and the copy afterwards. An unpacked tree is compared with its manifest by `index_verify.py`.
+   unpack, and the copy afterwards. **Unpacking is a copy too** (a 1.3 GB file came out of a tar with two flipped bits here):
+   after unpacking a zip, 7z or rar run `verify_extracted.py ARCHIVE DIR`; after a tar compare the tree with a sha256 list
+   from the source (`index_verify.py LIST.csv --root DIR`). A wrong file is unpacked again alone and checked again.
 7. **A destination is a new, empty folder.** All three projects have `CLAUDE.md`, `docs/HANDOFF.md` and `scripts/`: a copy or
    restore aimed at an existing project merges into it and overwrites files of the same name.
 8. **A clean-up deletes only what your own tool wrote**, matched by its exact name pattern, in your own subfolder. Shared

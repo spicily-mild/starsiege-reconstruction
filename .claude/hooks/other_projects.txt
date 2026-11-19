@@ -2,6 +2,7 @@
 # A line ending in "=" protects only the folder itself (rm, mv, cp onto it), not what is inside.
 /home/olli/claude/starsiege-preservation
 /mnt/c/starsiege-scripting
+# (all three projects run in WSL since 2026-11-19; the line above stays in case a Windows copy is ever made)
 /mnt/c/starsiege_inbox
 /mnt/c/starsiege_exchange/from_scripting
 /mnt/c/starsiege_exchange/from_archive

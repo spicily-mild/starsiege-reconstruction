@@ -1,5 +1,8 @@
 # Starsiege exchange folder: `C:\starsiege_exchange` (from WSL: `/mnt/c/starsiege_exchange`)
 
+All three projects run in WSL on the same machine (owner, 2026-11-19) and use the path `/mnt/c/starsiege_exchange`; the
+Windows path is for looking at the folder in Explorer.
+
 Three projects share this folder: the **reconstruction** of the retail 1.000 exe, the **scripting** project, the **archive**
 project. Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md`. This file is kept by the reconstruction
 project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it changed.

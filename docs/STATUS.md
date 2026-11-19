@@ -1,7 +1,8 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
 **HARDWARE WARNING (2026-11-19, not resolved): this machine produced silent corruption.** A 567 MB copy differed from its
-source by one flipped bit, and two unchanged files hashed wrong once (`docs/THREE_PROJECTS.md` §10a). Ask the owner at the start of
+source by one flipped bit, unchanged files hashed wrong once, and in the evening two test unpacks of 4.5 GB each wrote a 1.3 GB file
+wrong (two flipped bits; `docs/THREE_PROJECTS.md` §10a): about one flipped bit per few GB written. Ask the owner at the start of
 the next session whether the memory test was run and what it showed. Until it is clean: a copy counts only after
 `scripts/index_verify.py` or `scripts/backup_data.py` read it back from the disk; never delete an original; read a file again before
 calling it changed; if `check_state` fails without a code change, run it again before investigating.
@@ -55,7 +56,9 @@ for the two other projects and the working-together review: `docs/AGENT_PLAN_*.m
 Tools and skills given to the other two (60 files in the exchange folder) and what this machine still lacks for them: THREE_PROJECTS §11.
 File-loss audit and fixes: THREE_PROJECTS §10. Backups: git bundles now in `C:\starsiege_backup\reconstruction\`; the 10 GB of inputs
 under `data/` wait for the owner's backup location (`python3 -I scripts/backup_data.py DEST`). A guard hook blocks writes into the
-other projects' folders and the inbox (`.claude/hooks/other_projects.txt`: update it when the owner says where they live). New inbox files or a new snapshot: skill `inbox-intake`
+other projects' folders and the inbox (`.claude/hooks/other_projects.txt`). **All three projects run in WSL (owner, 2026-11-19):**
+archive at `/home/olli/claude/starsiege-preservation`, scripting at `/home/olli/claude/starsiege-scripting/starsiege` (the owner unpacks
+them with the commands on the instruction pages §0; not yet done when this was written). New inbox files or a new snapshot: skill `inbox-intake`
 (`scripts/inbox_pass.py`, one command per pass). Overlap decisions: accepted for now, nothing is deleted, to be
 reviewed with the owner (THREE_PROJECTS §2, §8).
 

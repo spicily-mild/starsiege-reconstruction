@@ -4,9 +4,20 @@ The owner hands this over. Your owner's instructions come first; nothing here ov
 `/mnt/c/starsiege_exchange/from_reconstruction/both/docs/THREE_PROJECTS.md`. The exchange folder's rules: `/mnt/c/starsiege_exchange/README.md`.
 
 ## 0. Before the first session (owner)
-- Unpack `C:\starsiege_inbox\starsiege-preservation.tar.gz` to `/home/olli/claude/starsiege-preservation` in WSL (the path
-  your `docs/MOVING.md` expects; not inside the reconstruction's folders and not its review copy). Then MOVING.md, "On the new
-  machine": rebuild `.venv`, `verify.py` (0 missing, 0 changed), `selftest.sh`. The hook that blocks opted-out hosts is in
+```
+cd /home/olli/claude && [ -e starsiege-preservation ] && echo "STOP: the folder exists" || {
+  gzip -t /mnt/c/starsiege_inbox/starsiege-preservation.tar.gz && echo "archive ok" &&
+  tar xzf /mnt/c/starsiege_inbox/starsiege-preservation.tar.gz -C /home/olli/claude --no-same-owner --exclude='starsiege-preservation/.venv'; }
+cd /home/olli/claude/starsiege-preservation &&
+  python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/index_verify.py data/manifest.csv --root .   # must end: wrong 0, unstable 0, gone 0
+```
+- **Do not skip the last line, and better wait for the memory test.** Two test unpacks of this tar on this machine on 2026-11-19
+  both wrote the 1.3 GB vault 7z wrong (two flipped bits in one of them). A file reported `INDEX WRONG` or `UNSTABLE` is
+  taken out of the tar again alone (`tar xzf <tar> -C /home/olli/claude '<path of the file>'` after moving the bad one
+  aside) and the check is run again. Start `claude` in the folder only when the check is clean.
+- The folder is `/home/olli/claude/starsiege-preservation` in WSL (the path your `docs/MOVING.md` expects; all three projects
+  run in WSL, owner 2026-11-19). Then MOVING.md, "On the new machine": rebuild `.venv`, `verify.py` (0 missing, 0 changed),
+  `selftest.sh`. The hook that blocks opted-out hosts is in
   the project's `.claude/settings.json` and travels with the folder; the self-test confirms it before any fetch.
 - **Stop fetching on the old machine first** (your rule: capture jobs on one machine only).
 - **Programs missing on this machine** (checked 2026-11-19 with `kit_check.py`; your instructions name them):

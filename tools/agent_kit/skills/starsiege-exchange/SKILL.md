@@ -8,8 +8,8 @@ description: Work with the two sister Starsiege projects through the shared exch
 Three projects, one owner: **reconstruction** (what the game exe contains: names, tables, formats, builds, patches),
 **scripting** (the script language, checkers, teaching), **archive** (what exists and where from, catalogues, the register of
 people and groups). Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md` §3. The folder's rules:
-`README.md` in its root. Below, `X` is the exchange folder (`/mnt/c/starsiege_exchange` in WSL, `C:\starsiege_exchange` on
-Windows), `ME` is `scripting` or `archive`, `T` is `X/from_reconstruction/both/scripts`, and `python3 -I` is `python -I` on Windows.
+`README.md` in its root. Below, `X` is the exchange folder `/mnt/c/starsiege_exchange` (all three projects run in WSL; in Windows Explorer it is
+`C:\starsiege_exchange`), `ME` is `scripting` or `archive`, and `T` is `X/from_reconstruction/both/scripts`.
 
 ## 1. Start of every session
 `python3 -I T/exchange_check.py X --me ME`
