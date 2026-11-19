@@ -853,3 +853,8 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   `SimTerrain::CurrentVisibleDistance` (0x6eaa14); no terrain lookup in render. `setSortValue` sets only the sort value (a
   ternary); `read` clears `initialized`. Private header `recon/include/simStarField.h`. 215 files, 818438 B = 29.50% of game
   code; --full ALL CHECKS PASSED, reloc 84 of 84.
+- SimGuiTextFormat ported, 15/15, swapped in (215 -> 216). 1999 `formatControlString` (0x5b7710): no `setUpdate()` at the
+  start; one more control code `<y#>`/`<Y#>` between `s` and `n` (0x5b7bb4: `atoi` of the argument into a local, subtracted
+  from `curOffset.y`, i.e. moves the cursor up; the local's name `yOffset` is a guess); `<s#>` spacing minimum 1, not 2
+  (0x5b7b7e). Found with the switch's index table (retail cases reach 'y') and a one-byte compare outside fixups.
+  216 files, 826142 B = 29.78% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.

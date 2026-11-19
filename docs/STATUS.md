@@ -7,11 +7,11 @@ one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 214 active, 3 parked | swaps_batch_wip.txt: 214 active, 3 parked
-- last relink (2026-11-18 20:01, 215 swapped files): PASS, identical outside .reloc
-- from source: 215 files: 818438 B = 29.50% of game code, 83773 B = 20.00% of game data from source
-- status table: functions: lib 701, matching 4596, unstarted 8079
-- status table: BYTES matching: 778042 of 2774280 reconstructable (28.045%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 215 active, 3 parked | swaps_batch_wip.txt: 215 active, 3 parked
+- last relink (2026-11-18 20:07, 216 swapped files): PASS, identical outside .reloc
+- from source: 216 files: 826142 B = 29.78% of game code, 84113 B = 20.08% of game data from source
+- status table: functions: lib 701, matching 4620, unstarted 8055
+- status table: BYTES matching: 785746 of 2774280 reconstructable (28.323%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 <!-- figures:end -->

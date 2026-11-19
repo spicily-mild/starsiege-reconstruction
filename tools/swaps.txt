@@ -219,3 +219,4 @@ recon/core/code/volstrm.cpp      562568 6e9ff8
 recon/simobjects/code/MissionEditor.cpp 699ca0 718d20
 recon/simgui/code/simGuiComboBox.cpp 5cd388 6f9d14
 recon/simobjects/code/simStarField.cpp 68f2f4 716d74
+recon/simgui/code/SimGuiTextFormat.cpp 5b73b4 6f6154
