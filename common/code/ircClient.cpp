@@ -629,7 +629,7 @@ bool IRCClient::onSimFrameEndNotifyEvent(const SimFrameEndNotifyEvent*)
          newMessage(NULL, IDIRC_CONNECTING_DONE, ircServerAddress, port);
          state = IDIRC_CONNECTED;
          notify(IDIRC_CONNECTED);
-         // reconstruction (1999): retail 1.000 (0x6653fd) has no auto-join here (no IRC::room lookup, no "/join %s"):
+         // reconstruction (retail 1.000): retail 1.000 (0x6653fd) has no auto-join here (no IRC::room lookup, no "/join %s"):
          // Tribes added it later.
          break;
       }

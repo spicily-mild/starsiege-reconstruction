@@ -2,7 +2,7 @@
 #include "g_surfac.h"
 #include "inspectWindow.h"
 #include <stdlib.h>
-// reconstruction (1999): retail 1.000 names the inspected control with typeid(*ctrl).name() (0x5bb200-0x5bb224: RTL 0x6a91a0 =
+// reconstruction (retail 1.000): retail 1.000 names the inspected control with typeid(*ctrl).name() (0x5bb200-0x5bb224: RTL 0x6a91a0 =
 // typeid lookup, 0x6a918f = type_info::name) where Tribes calls ctrl->getClassName(); same as simTreeView and simBase.
 #include <typeinfo.h>
 
@@ -63,7 +63,7 @@ void EditControl::inspectControl(Control *ctrl)
    InspectWindow *gi= dynamic_cast<InspectWindow *>(manager->findObject("guiInspector"));
    if(gi)
    {
-      gi->setObjToInspect(ctrl, ctrl ? typeid(*ctrl).name() : NULL);   // reconstruction (1999), see top of file
+      gi->setObjToInspect(ctrl, ctrl ? typeid(*ctrl).name() : NULL);   // reconstruction (retail 1.000), see top of file
    }
 }
 
@@ -613,7 +613,7 @@ void EditControl::onKeyDown(const Event &event)
             selectAll();
             break;
          case DIK_C:
-            saveSelection("clipboard.gui");   // reconstruction (1999): retail data 0x6f657e has no "temp\\" folder in the name
+            saveSelection("clipboard.gui");   // reconstruction (retail 1.000): retail data 0x6f657e has no "temp\\" folder in the name
             break;
          case DIK_X:
             saveSelection("clipboard.gui");

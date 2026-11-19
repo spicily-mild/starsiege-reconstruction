@@ -115,7 +115,7 @@ SimTerrain::SimTerrain()
    sky = NULL;
    terrainCrc = 0xffffffff;
    collisionImage.gridFile = NULL;
-   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
+   // reconstruction (retail 1.000): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 
 	setContext(EulerF(.0f,.0f,.0f),Point3F(0.0f,0.0f,0.0f));
 	updateBoundingBox();
@@ -169,7 +169,7 @@ bool SimTerrain::create( const char *terrName, int GFsize, int GFgroundScale, in
    gf->setResourceManager(rm);
    renderImage.gridFile = rm->load(terrName);
 
-   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
+   // reconstruction (retail 1.000): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 
    createGridBlocks( GBsize, GBlightScale );
 
@@ -277,7 +277,7 @@ bool SimTerrain::load(const char *filename)
 
       loadMaterials();  // may or may not load materials, check bool(materialList);
 
-   // reconstruction (1999): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
+   // reconstruction (retail 1.000): no TerrainFile (Tribes' later renderer): retail RenderImage has no terrainFile/myTerrain
 	  	renderImage.gridRender.setHeightRange(renderImage.gridFile->getHeightRange());
 		renderImage.gridRender.setScale(renderImage.gridFile->getScale());
 		setContext(context.rot,context.pos);
@@ -434,7 +434,7 @@ void SimTerrain::applyUserPrefs()
 	}
 	if (database)
 	   database->setFarDist(visibility.visibleDist * containerVisFactor);
-   // reconstruction (1999): retail 0x56d024
+   // reconstruction (retail 1.000): retail 0x56d024
    if (manager && !manager->isServer())
    {
       CurrentVisibleDistance = visibility.visibleDist;
@@ -523,7 +523,7 @@ bool SimTerrain::processEvent(const SimEvent* event)
 	return Parent::processEvent(event);
 }
 
-// reconstruction (1999): retail 0x56d558: no RefreshClientMessage, and the save case has no break (returns false);
+// reconstruction (retail 1.000): retail 0x56d558: no RefreshClientMessage, and the save case has no break (returns false);
 // no SimRegisterTextureEvent handler in 1999.
 bool SimTerrain::onSimMessageEvent(const SimMessageEvent *event)
 {
@@ -554,7 +554,7 @@ bool SimTerrain::onSimMessageEvent(const SimMessageEvent *event)
    return true;
 }
    
-// reconstruction (1999): retail 0x56d61c: one message text for both checks, no refresh message
+// reconstruction (retail 1.000): retail 0x56d61c: one message text for both checks, no refresh message
 bool SimTerrain::onAdd()
 {
 	if (!Parent::onAdd())
@@ -594,7 +594,7 @@ bool SimTerrain::onAdd()
 	return true;
 }
 
-// reconstruction (1999): retail 0x56d720
+// reconstruction (retail 1.000): retail 0x56d720
 void SimTerrain::onRemove()
 {
    if (!manager->isServer())
@@ -605,7 +605,7 @@ void SimTerrain::onRemove()
    Parent::onRemove();
 }
 
-// reconstruction (1999): retail 0x56d74c
+// reconstruction (retail 1.000): retail 0x56d74c
 void SimTerrain::onDeleteNotify(SimObject *obj)
 {
    if (obj == sky)
@@ -718,7 +718,7 @@ bool SimTerrain::processQuery(SimQuery* query)
 	return Parent::processQuery(query);
 }
 
-// reconstruction (1999): retail 0x56dd0c, called by SimSky (0x5742b8)
+// reconstruction (retail 1.000): retail 0x56dd0c, called by SimSky (0x5742b8)
 void SimTerrain::setSky(SimObject *s)
 {
    sky = (SimSky *)s;
@@ -831,7 +831,7 @@ bool SimTerrain::los(const Point3F& start, const Point3F& end)
 
 //----------------------------------------------------------------------------
 
-// reconstruction (1999): retail 0x56e168
+// reconstruction (retail 1.000): retail 0x56e168
 float SimTerrain::getScopeDistance()
 {
    float dist = getVisibleDistance() * 1.5f;
@@ -2063,7 +2063,7 @@ SimTerrain::write(StreamIO &s,int version,int b)
 
 //----------------------------------------------------------------------------
 
-// 1999: no gRenderSimTerrain here (Tribes: `bool gRenderSimTerrain = true;`, the switch for its later TerrainFile renderer). Retail has no such global after the persistent tag object: the typeinfo static of typeid(SimTerrain) follows it directly at 0x6eaad0, and the string "renderSimTerrain" is not in the exe.
+// retail 1.000: no gRenderSimTerrain here (Tribes: `bool gRenderSimTerrain = true;`, the switch for its later TerrainFile renderer). Retail has no such global after the persistent tag object: the typeinfo static of typeid(SimTerrain) follows it directly at 0x6eaad0, and the string "renderSimTerrain" is not in the exe.
 
 
 void SimTerrain::RenderImage::render( TSRenderContext &rc )

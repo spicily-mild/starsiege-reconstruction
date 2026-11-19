@@ -21,7 +21,7 @@ void ShellOpenPlugin::init()
 #endif
    console->addCommand(HTMLOpen, "HTMLOpen", this);
    console->addCommand(HTMLOpenAndGoWin, "HTMLOpenAndGoWin", this);
-   // reconstruction (1999): no Notepad command (retail init 0x5995c0 registers only the two HTML commands; no "Notepad" string).
+   // reconstruction (retail 1.000): no Notepad command (retail init 0x5995c0 registers only the two HTML commands; no "Notepad" string).
 }
 
 const char *ShellOpenPlugin::consoleCallback(CMDConsole* /**/,

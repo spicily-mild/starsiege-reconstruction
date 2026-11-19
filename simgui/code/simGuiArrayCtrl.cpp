@@ -37,7 +37,7 @@ Point2I ArrayCtrl::getSelectedCell()
    return selectedCell;
 }
 
-// reconstruction (1999): no getScrollDimensions (retail getSelectedCell ends at 0x5bd1c2, scrollSelectionVisible starts at
+// reconstruction (retail 1.000): no getScrollDimensions (retail getSelectedCell ends at 0x5bd1c2, scrollSelectionVisible starts at
 // 0x5bd1c4); Tribes added it for ScrollCtrl.
 
 void ArrayCtrl::scrollSelectionVisible()

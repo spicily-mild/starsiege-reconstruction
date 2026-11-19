@@ -97,7 +97,7 @@ private:
    GFXBitmap::CacheInfo* pSubLMCacheInfo;
    UInt32                subLightmapSide;
 
-   // reconstruction (1999): no cover bitmap. Retail 1.000 GridBlock is 268 B (RTTI; 1.004 272) and materialList is at +0xe8
+   // reconstruction (retail 1.000): no cover bitmap. Retail 1.000 GridBlock is 268 B (RTTI; 1.004 272) and materialList is at +0xe8
    // (GridFile::getSurfaceInfo 0x5e1140), where Tribes has m_pCoverBitmap. Added after 1.000, as were buildCoverBitmap and
    // getCoverBitmap below (kept under GRD_COVER_BITMAP, never defined for the 1999 build).
 #ifdef GRD_COVER_BITMAP

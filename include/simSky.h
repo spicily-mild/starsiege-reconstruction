@@ -78,7 +78,7 @@ class SimSky : public SimContainer, SimRenderImage
 
    public:
       static float PrefSkyDetail;
-      // reconstruction (1999): 0x5743c0, (distance + size) * (SimTerrain::CurrentVisibleDistance * 1.2 / distance) * 2;
+      // reconstruction (retail 1.000): 0x5743c0, (distance + size) * (SimTerrain::CurrentVisibleDistance * 1.2 / distance) * 2;
       // called by SimTerrain::getScopeDistance (0x56e18a). Name is a guess; the 1999 SimSky layout is not reconstructed.
       float getVisibleRadius();
 		SimSky();

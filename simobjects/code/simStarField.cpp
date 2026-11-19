@@ -422,7 +422,7 @@ void SimStarField::render(TSRenderContext &rc)
    if (!dynamic_cast<TSPerspectiveCamera *>(camera))
       return;
 
-   // 1999: no terrain lookup here; visibleDistance is the member set by setVisibleDistance
+   // retail 1.000: no terrain lookup here; visibleDistance is the member set by setVisibleDistance
    gfxSurface->setHazeSource(GFX_HAZE_NONE);
    gfxSurface->setShadeSource(GFX_SHADE_NONE);
    gfxSurface->setAlphaSource(GFX_ALPHA_NONE);

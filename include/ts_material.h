@@ -113,7 +113,7 @@ class Material
   static GFXSurface * srf;
   static PointArray * pa;
   static const ShapeInstance * si;
-  // reconstruction (1999): four more statics, in retail BSS right after origin (0x75db04-0x75db0d). prepareRender saves the
+  // reconstruction (retail 1.000): four more statics, in retail BSS right after origin (0x75db04-0x75db0d). prepareRender saves the
   // surface's haze state and a device-cap flag; finishRender (0x60b2e8, called from TS::CelAnimMesh) restores the haze state if a
   // renderer changed it (hazeChanged is set at 0x60d11a, translucent renderer). Tribes saves/restores haze locally in matrenderNTU.
   // Names are guesses (confidence 0.3); types from the calls (fnGetHazeSource, fnGetConstantHaze, getCaps).
@@ -173,7 +173,7 @@ class Material
    // run-time only data members:
    Resource<GFXBitmap> fTextureMap;
    
-   // reconstruction (1999): two renderer pointers, not one. Retail 1.000 Material is 76 bytes (RTTI; Tribes 72) and
+   // reconstruction (retail 1.000): two renderer pointers, not one. Retail 1.000 Material is 76 bytes (RTTI; Tribes 72) and
    // resolveRender (0x60b0ec) stores a pair per material type: +4 = a routine that sets up the surface (fill mode, perspective,
    // alpha, like the start of Tribes' matrenderST), +8 = a routine that draws from the vertex/face data. The default ctor (0x60aef4)
    // clears +4 only, as Tribes' ctor clears fnRender, so +4 is taken to be the member Tribes kept. Tribes merged the two routines.
@@ -215,7 +215,7 @@ class Material
    const GFXBitmap *  getTextureMap() const;
 
    void render(const char * pFace) const { fnRender(this,pFace); }
-   // reconstruction (1999): TS::CelAnimMesh::render (0x606496) calls the +8 pointer for a face whose material equals the previous
+   // reconstruction (retail 1.000): TS::CelAnimMesh::render (0x606496) calls the +8 pointer for a face whose material equals the previous
    // face's (and not noConstAlpha): +4 sets the surface up and draws, +8 only draws. Name is a guess (confidence 0.3).
    void renderNext(const char * pFace) const { fnRenderFace(this,pFace); }
 

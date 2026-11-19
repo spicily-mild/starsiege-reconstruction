@@ -67,7 +67,7 @@ public:
 	Bool    read (int size,void* d);
 
    void readString(char stringBuf[256]);
-   // reconstruction (1999): no maxLen (retail 1.000 BitStream::writeString, 0x55bed4, calls writeHuffBuffer with two arguments).
+   // reconstruction (retail 1.000): no maxLen (retail 1.000 BitStream::writeString, 0x55bed4, calls writeHuffBuffer with two arguments).
    void writeString(const char *stringBuf);
 };
 

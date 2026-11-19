@@ -117,7 +117,7 @@ int _USERENTRY compare(const SimEvent *a,const SimEvent *b)
 	return a->time < b->time;
 }
 
-// reconstruction (1999): no SimEventQueue::subtractTime in retail 1.000. setCurrentTime (0x57edb8; called from the SimManager
+// reconstruction (retail 1.000): no SimEventQueue::subtractTime in retail 1.000. setCurrentTime (0x57edb8; called from the SimManager
 // ctor and from ESBasePlugin::consoleCallback) also moves every queued event to the new time base: time - currentTime + ctime.
 // Tribes split this into subtractTime (rebase to 0) and a setCurrentTime that only sets the time.
 void SimEventQueue::setCurrentTime(SimTime ctime)
@@ -805,7 +805,7 @@ void SimSet::onDeleteNotify(SimObject *object)
    Parent::onDeleteNotify(object);
 }
 
-// reconstruction (1999): retail 1.000 (0x57fe04) has no deletion list: a failed object is deleted inside the loop (1999
+// reconstruction (retail 1.000): retail 1.000 (0x57fe04) has no deletion list: a failed object is deleted inside the loop (1999
 // deleteObject only queues it, see SimManager::deleteObject), and its class is named with typeid.
 bool SimSet::onAdd()
 {
@@ -1210,7 +1210,7 @@ SimManager::SimManager()
    idGenerator.addBlock( idManager.alloc(this) );  // alloc second block for general use id's
    idGenerator.addBlock( idManager.alloc(this) );  // alloc second block for general use id's
 
-   // reconstruction (1999): retail 1.000 (0x5807ae) starts at the game's time, SimGame::get()->getTime() (frameStart), not 0.
+   // reconstruction (retail 1.000): retail 1.000 (0x5807ae) starts at the game's time, SimGame::get()->getTime() (frameStart), not 0.
 	targetTime = SimGame::get()->getTime();
    eventQueue.setCurrentTime(targetTime);
    serverType = -1;
@@ -1316,7 +1316,7 @@ void SimManager::unregisterObject(SimObject* obj)
       {
          SimObject *nobj = nlist.last();
          nlist.pop_back();
-			// reconstruction (1999): retail (0x5809e3) notifies before removing from clearNotifyList; Tribes the other way round.
+			// reconstruction (retail 1.000): retail (0x5809e3) notifies before removing from clearNotifyList; Tribes the other way round.
 			nobj->onDeleteNotify(obj);
 			nobj->clearNotifyList.remove(obj);
       }
@@ -1341,7 +1341,7 @@ SimObject* SimManager::addObject(SimObject* obj)
 {
 	if (!obj->getManager()) {
       if (registerObject(obj) == false) {
-         // reconstruction (1999): typeid name in retail (0x580a85), as in simTreeView.
+         // reconstruction (retail 1.000): typeid name in retail (0x580a85), as in simTreeView.
          Console->printf("Failed to registerObject of type: %s (%s)",
                          typeid(*obj).name(),
                          obj->getName() ? obj->getName() :
@@ -1368,7 +1368,7 @@ void SimManager::deleteObject(SimObject* obj)
 	if (obj->group)
 		obj->group->dictionary.remove(obj);
 	dictionary.remove(obj);
-   // reconstruction (1999): retail 1.000 (0x580ad0) defers the delete: the line Tribes keeps commented out was live, and
+   // reconstruction (retail 1.000): retail 1.000 (0x580ad0) defers the delete: the line Tribes keeps commented out was live, and
    // there is no unregisterObject/delete here (clearDeleteList does it).
 	deleteList.pushBack(obj);
 }
@@ -1419,7 +1419,7 @@ SimObject* SimManager::findObject(SimObjectId id)
 
 
 //--------------------------------------------------------------------------- 
-// reconstruction (1999): no SimManager::resetTime in retail 1.000 (findObject 0x580b94 is followed by advanceToTime 0x580ba4).
+// reconstruction (retail 1.000): no SimManager::resetTime in retail 1.000 (findObject 0x580b94 is followed by advanceToTime 0x580ba4).
 
 int SimManager::advanceToTime(SimTime time)
 {

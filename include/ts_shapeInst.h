@@ -162,9 +162,9 @@ public:
       void animateRoot( ShapeInstance *pShapeInst );
       void animateRootUndo( ShapeInstance *pShapeInst );
       void animateThis( ShapeInstance *pShapeInst );
-      // reconstruction (1999): one argument; retail animates the subtree iteratively (0x61af98)
+      // reconstruction (retail 1.000): one argument; retail animates the subtree iteratively (0x61af98)
       void animate( ShapeInstance *pShapeInst );
-      // reconstruction (1999): render one node (0x61b588; name is a guess, by analogy with animateThis), then the subtree
+      // reconstruction (retail 1.000): render one node (0x61b588; name is a guess, by analogy with animateThis), then the subtree
       // iteratively without a renderSiblings argument (0x61b614)
       void renderThis( ShapeInstance *pShapeInst, RenderContext & rc );
       void render( ShapeInstance *pShapeInst, RenderContext & rc );
@@ -435,7 +435,7 @@ protected:
    //        the right one (chooses the last one if too few).
    //        If animation control turned off, ignore animate() and animateRoot()
    //        asserts on thread creation and animateDetail()
-   // reconstruction (1999): retail 1.000 has one more byte flag here, so fUseAnimation/fUseDetails/fUseOverride sit at
+   // reconstruction (retail 1.000): retail 1.000 has one more byte flag here, so fUseAnimation/fUseDetails/fUseOverride sit at
    // 0x9d/0x9e/0x9f (Tribes: 0x9c-0x9e); size unchanged (264 B, the byte uses padding). ShapeInstance::init sets it to 1
    // after fUseDetails (0x61deba); Vehicle (0x4684c3) clears it on its ESShapeInstance when a data block byte (+0x112) is set.
    // No reader found; name unknown.

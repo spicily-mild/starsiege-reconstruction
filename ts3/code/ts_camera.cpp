@@ -67,7 +67,7 @@ namespace TS
 			fWVPChanged=false;
 		}
 
-      // reconstruction (1999): only the TOC stack exists (retail 0x6044d4); TOS is rebuilt on demand (getTOS).
+      // reconstruction (retail 1.000): only the TOC stack exists (retail 0x6044d4); TOS is rebuilt on demand (getTOS).
       fTOC.push( fTWC );   // TOC = TOW + TWC
       fTOSValid = false;
 
@@ -288,7 +288,7 @@ namespace TS
 
 		if(type == OrthographicCameraType)
       {
-         // reconstruction (1999): retail (0x604afa) has only this return; Tribes adds an unreachable
+         // reconstruction (retail 1.000): retail (0x604afa) has only this return; Tribes adds an unreachable
          // world-viewport/near/far test after it.
          return ClipAllVis;
       }

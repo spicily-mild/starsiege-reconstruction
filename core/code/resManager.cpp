@@ -643,7 +643,7 @@ bool ResourceManager::add(DWORD resType, const char* name, void *resource,
 
 void ResourceManager::purge( bool force )
 {
-   // reconstruction (1999): one pass over the timeout list. Retail 1.000 (0x561440) has no outer do/while(found) loop and no
+   // reconstruction (retail 1.000): one pass over the timeout list. Retail 1.000 (0x561440) has no outer do/while(found) loop and no
    // `found` flag; Tribes added the repeat later (freeing one resource can time out another).
    int time = GetTickCount();
    ResourceObject *obj = timeoutList.getNext();

@@ -53,7 +53,7 @@ CelAnimMesh::validateFace(MaterialList const& mats,
 
    //---------------------------------------------------------------------------
 
-// reconstruction (1999): faceVisibility is not out of line in retail: render (0x605ea8) follows validateFace (0x605ea0, empty
+// reconstruction (retail 1.000): faceVisibility is not out of line in retail: render (0x605ea8) follows validateFace (0x605ea0, empty
 // in a release build) directly and has the face test inline. Declared inline here so it is not emitted.
 inline int
 CelAnimMesh::faceVisibility(PointArray * pa, 
@@ -144,7 +144,7 @@ void CelAnimMesh::render(RenderContext&       rc,
          TSMaterial::prepareRender(fVerts.address(),first,*pScale,*pOrigin,srf,pa,shapeInst);
 
          // render visible faces (lighting vertices as we go):
-         // reconstruction (1999): no fMaterial != -1 test; a face with the same material as the previous one is drawn with the
+         // reconstruction (retail 1.000): no fMaterial != -1 test; a face with the same material as the previous one is drawn with the
          // material's second renderer (renderNext, vtable-like pointer +8) unless noConstAlpha (0x75db0c); after the loop,
          // Material::finishRender (0x60b2e8). Retail 0x6062e0..0x6064c3.
          int prevMaterial = -1;
@@ -1107,7 +1107,7 @@ int CelAnimMesh::importFrame( const Shape::Mesh & fromMesh, int fromFrameIndex)
 
 void CelAnimMesh::setCommonScale( Shape::Mesh & otherMesh )
 {
-   // reconstruction (1999): retail (0x608c4c) keeps the dynamic_cast call but not its result in a register: a bare cast
+   // reconstruction (retail 1.000): retail (0x608c4c) keeps the dynamic_cast call but not its result in a register: a bare cast
    // expression reproduces that (scripts/try_variants.py; a `(void)` cast does too). What the developers wrote is unknown.
    dynamic_cast<CelAnimMesh *>(&otherMesh);
 

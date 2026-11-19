@@ -19,7 +19,7 @@
 #define NET_SERVER_FULL  (3)
 #define NET_BAD_PASSWORD (4)
 
-// reconstruction (1999): no TimeDemo command (retail NetPlugin::init 0x59afe0 registers ids 0-7 without "timeDemo").
+// reconstruction (retail 1.000): no TimeDemo command (retail NetPlugin::init 0x59afe0 registers ids 0-7 without "timeDemo").
 enum CallbackID
 {
    NetStats,

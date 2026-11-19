@@ -69,7 +69,7 @@ class SimStarField : public SimNetObject, SimRenderImage
       bool inFrontOfSky;
       bool visible;
       bool bottomVisible;
-      // reconstruction (1999): one float more at 0xb4 (retail sizeof 1960, type descriptor 0x69123c; Tribes 1956). Ctor 0x68f344
+      // reconstruction (retail 1.000): one float more at 0xb4 (retail sizeof 1960, type descriptor 0x69123c; Tribes 1956). Ctor 0x68f344
       // sets it to -1.0f; 0x68fa74 stores the terrain's visible distance in it, render 0x69067c divides by it where the Tribes
       // render has a local visibleDistance. The name is a guess.
       float visibleDistance;
@@ -78,7 +78,7 @@ class SimStarField : public SimNetObject, SimRenderImage
       Region regions[REGION_COUNT + 1];
 
       void init(GFXPalette *palette);
-      // reconstruction (1999): the Tribes init is three functions in retail: 0x68fa74 (stores the distance, sets
+      // reconstruction (retail 1.000): the Tribes init is three functions in retail: 0x68fa74 (stores the distance, sets
       // STARFIELD_DISTANCE, regenerates), 0x68fb00 (init: palette colours) and 0x68fc10 (the star generation). Names are guesses.
       void setVisibleDistance(float dist);
       void generate();

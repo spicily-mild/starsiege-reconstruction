@@ -147,7 +147,7 @@ public:
    Bool  read(String* out_rStr);
    
    virtual void readString(char stringBuf[256]);
-   // reconstruction (1999): no maxLen. Retail 1.000 StreamIO::writeString (0x5623f8, vtable slot 11) clamps to 255 itself and
+   // reconstruction (retail 1.000): no maxLen. Retail 1.000 StreamIO::writeString (0x5623f8, vtable slot 11) clamps to 255 itself and
    // every caller passes the string only (SimTrigger::write, SimVolume::write/packUpdate). Tribes added maxLen later.
    virtual void writeString(const char *stringBuf);
    const char *readSTString(bool casesens = false);

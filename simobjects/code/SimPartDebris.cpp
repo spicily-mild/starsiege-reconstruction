@@ -142,7 +142,7 @@ SimPartDebrisCloud::SimPartDebrisCloud(SimPartDebris ** _list, int _listSize)
     list = _list;
     listSize = _listSize;
 
-    // reconstruction (1999): retail 1.000 (0x68c51e) also tests listSize
+    // reconstruction (retail 1.000): retail 1.000 (0x68c51e) also tests listSize
     if (*list && listSize)
         transform.p = (*list)->getTransform().p; // used to set initial container position
     else

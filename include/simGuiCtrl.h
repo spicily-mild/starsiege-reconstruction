@@ -177,7 +177,7 @@ public:
    void mouseUnlock() { if(root->getMouseLockedControl() == this) root->mouseUnlock(); }
 
    // allows controls to be included in scroll views
-   // reconstruction (1999): two scroll virtuals, not four. Retail 1.000 Control vtable has 51 slots (Tribes/1.004: 53); slot 47
+   // reconstruction (retail 1.000): two scroll virtuals, not four. Retail 1.000 Control vtable has 51 slots (Tribes/1.004: 53); slot 47
    // (0x5baf30) returns hLineScroll, slot 48 (0x5baf38) vLineScroll. Tribes added the page variants and derives all four from extent.
    // The parameter is kept (the retail bodies ignore it, so its presence is not visible); confidence 0.5.
    virtual Int32 scroll_Line_H(RectI &clientRect);

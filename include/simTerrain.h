@@ -100,7 +100,7 @@ protected:
    class RenderImage: public SimRenderImage
    {
    public:
-      // reconstruction (1999): retail RenderImage is 1,360 B (RTTI; Tribes 1,368) with gridRender at +0x14 and gridFile
+      // reconstruction (retail 1.000): retail RenderImage is 1,360 B (RTTI; Tribes 1,368) with gridRender at +0x14 and gridFile
       // right after it (SimTerrain +0x580): no myTerrain and no terrainFile (Tribes' later TerrainFile renderer).
       GridRender gridRender;
       Resource<GridFile> gridFile;
@@ -119,7 +119,7 @@ protected:
 	const char *tedFile;
 	ContainerProperties containerProperties;
    SimXYDB * database;
-   // reconstruction (1999): retail has a pointer at +0x69c (SimTerrain 1,744 B): the scene's sky registers itself here
+   // reconstruction (retail 1.000): retail has a pointer at +0x69c (SimTerrain 1,744 B): the scene's sky registers itself here
    // (setter 0x56dd0c, called from SimSky 0x5742b8, with deleteNotify; cleared in 0x56d74c when the sky is deleted) and
    // 0x56e168 takes the larger of the terrain's and the sky's distance. Name is a guess.
    SimSky * sky;
@@ -240,7 +240,7 @@ public:
    static float PrefPerspectiveDistance;
    static float PrefDetail;
    static float PrefTerrainTextureDetail;
-   // reconstruction (1999): two more statics in retail _DATA after the four Pref* (0x6eaa10 = -1.0, 0x6eaa14 = 10000.0),
+   // reconstruction (retail 1.000): two more statics in retail _DATA after the four Pref* (0x6eaa10 = -1.0, 0x6eaa14 = 10000.0),
    // set on clients by applyUserPrefs (0x56d03e, 0x56d049), reset to -1 by onRemove, read by game code and SimSky.
    // Names are guesses.
    static float CurrentScopeDistance;
@@ -278,7 +278,7 @@ public:
    float getScopeVisibleDist() const;
 
    GridFile* getGridFile();
-   // reconstruction (1999): no getTerrainFile() (no TerrainFile in the 1999 render image)
+   // reconstruction (retail 1.000): no getTerrainFile() (no TerrainFile in the 1999 render image)
 	virtual void updateBoundingBox();
 
 	void buildLightMap();
@@ -287,7 +287,7 @@ public:
 
 	//
 	bool onAdd();
-   // reconstruction (1999): retail vtable slots 14 (0x56d720) and 18 (0x56d74c)
+   // reconstruction (retail 1.000): retail vtable slots 14 (0x56d720) and 18 (0x56d74c)
    void onRemove();
    void onDeleteNotify(SimObject *obj);
    void setSky(SimObject *s);       // 0x56dd0c, called by SimSky (name a guess)

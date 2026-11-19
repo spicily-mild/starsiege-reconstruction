@@ -64,7 +64,7 @@ bool SimPath::onAdd()
       return (true);
    }
 
-   // reconstruction (1999): retail 1.000 (0x5a7fcc) fails onAdd for an empty path; Tribes allows one (returns true).
+   // reconstruction (retail 1.000): retail 1.000 (0x5a7fcc) fails onAdd for an empty path; Tribes allows one (returns true).
    return (false);
 }
 
@@ -228,7 +228,7 @@ bool SimPath::onSimEditEvent(const SimEditEvent * event)
    if (isCompressed)
       uncompressWaypoints();
 
-   // reconstruction (1999): retail 1.000 (0x5a85e0) does not forward the edit event to the markers; Tribes added that loop.
+   // reconstruction (retail 1.000): retail 1.000 (0x5a85e0) does not forward the edit event to the markers; Tribes added that loop.
    
    // Make sure we only do this once
    if (fEditing == false)

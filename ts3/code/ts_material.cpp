@@ -31,7 +31,7 @@ const PackedVertex * Material::pVerts = NULL;
 GFXSurface * Material::srf = NULL;
 PointArray * Material::pa = NULL;
 const ShapeInstance * Material::si = NULL;
-// reconstruction (1999): see ts_material.h (no initialisers: retail has them in BSS after origin)
+// reconstruction (retail 1.000): see ts_material.h (no initialisers: retail has them in BSS after origin)
 int   Material::hazeSource;
 float Material::constantHaze;
 bool  Material::noConstAlpha;
@@ -62,7 +62,7 @@ extern void matrenderNTU(const Material * mat, const char * pFace);
 // transparent
 extern void matrenderNTA(const Material * mat, const char * pFace);
 
-// reconstruction (1999): retail 1.000 resolveRender (0x60b0ec) stores a second routine per material type at Material+8
+// reconstruction (retail 1.000): retail 1.000 resolveRender (0x60b0ec) stores a second routine per material type at Material+8
 // (fnRenderFace), in a block right after the first set (0x60d364-0x60e19c, same order). Tribes merged each pair into one
 // matrenderXYZ. The names below are guesses (confidence 0.2); only the pairing and order are from retail.
 extern void matrenderSTFace(const Material * mat, const char * pFace);
@@ -248,14 +248,14 @@ void Material::prepareRender(const PackedVertex* _verts, int _first,
    srf = _srf;
    pa = _pa;
    si = _si;
-   // reconstruction (1999): retail 0x60b2a0-0x60b2da
+   // reconstruction (retail 1.000): retail 0x60b2a0-0x60b2da
    hazeSource   = srf->getHazeSource();
    constantHaze = srf->getConstantHaze();
    noConstAlpha = !(srf->getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA);
    hazeChanged  = false;
 }
 
-// reconstruction (1999): retail 0x60b2e8 (name a guess, confidence 0.2); no Tribes counterpart
+// reconstruction (retail 1.000): retail 0x60b2e8 (name a guess, confidence 0.2); no Tribes counterpart
 void Material::finishRender()
 {
    if (hazeChanged) {
@@ -291,7 +291,7 @@ Bool Material::read( StreamIO & sio, int version )
 
 Bool Material::write( StreamIO & sio )
 {
-   // reconstruction (1999): retail 1.000 (0x60b394) writes all 0x40 bytes of fParams, i.e. version 4 with fUseDefaultProps;
+   // reconstruction (retail 1.000): retail 1.000 (0x60b394) writes all 0x40 bytes of fParams, i.e. version 4 with fUseDefaultProps;
    // Tribes writes 0x3c (version 3, "so old show tool can work"), see MaterialList::version.
    return sio.write( sizeof( fParams ), (char *)&fParams );
 }
@@ -301,7 +301,7 @@ Material::getElasticity() const
 {
    if (fParams.fUseDefaultProps != 0) {
       const DefaultMaterialProps* pDefaults = DefaultMaterialProps::getDefaultProps();
-      // reconstruction (1999): retail masks the surface type to a byte (and edx,0xff) before indexing.
+      // reconstruction (retail 1.000): retail masks the surface type to a byte (and edx,0xff) before indexing.
       return pDefaults->m_typeProps[fParams.fType & 0xff].elasticity;
    } else {
       return fParams.fElasticity;
@@ -313,7 +313,7 @@ Material::getFriction() const
 {
    if (fParams.fUseDefaultProps != 0) {
       const DefaultMaterialProps* pDefaults = DefaultMaterialProps::getDefaultProps();
-      // reconstruction (1999): retail masks the surface type to a byte (and edx,0xff) before indexing.
+      // reconstruction (retail 1.000): retail masks the surface type to a byte (and edx,0xff) before indexing.
       return pDefaults->m_typeProps[fParams.fType & 0xff].friction;
    } else {
       return fParams.fFriction;
@@ -460,7 +460,7 @@ IMPLEMENT_PERSISTENT(TS::MaterialList);
 
 int MaterialList::version()
 {
-   // reconstruction (1999): retail 1.000 (0x60b6e4) returns 4. Tribes keeps `return 4;` commented out and returns 3
+   // reconstruction (retail 1.000): retail 1.000 (0x60b6e4) returns 4. Tribes keeps `return 4;` commented out and returns 3
    // "to be old version so old show tool can work with newly exported shapes": a change made after Starsiege shipped.
    return 4; 
 }

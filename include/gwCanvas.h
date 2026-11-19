@@ -90,7 +90,7 @@ public:
 	virtual void render();
 	virtual void flip();
 
-   // reconstruction (1999): not an empty inline. Retail 1.000 has an out-of-line GWCanvas::surfaceChanged (0x569954, inside
+   // reconstruction (retail 1.000): not an empty inline. Retail 1.000 has an out-of-line GWCanvas::surfaceChanged (0x569954, inside
    // gwCanvas.cpp) that re-applies the canvas size, and SimCanvas::surfaceChanged (0x5897e4) calls it.
    virtual void surfaceChanged();
 
@@ -111,7 +111,7 @@ public:
 	virtual void onSize(UINT state, int cx, int cy);
 	virtual BOOL onEraseBkgnd(HDC hdc);
 	virtual BOOL onWindowPosChanging(LPWINDOWPOS lpwpos);
-   // reconstruction (1999): no onWindowPosChanged override in retail 1.000 (see gwCanvas.cpp)
+   // reconstruction (retail 1.000): no onWindowPosChanged override in retail 1.000 (see gwCanvas.cpp)
    virtual void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	virtual void onSysKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	virtual void onSysCommand(UINT cmd, int x, int y);

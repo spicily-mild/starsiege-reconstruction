@@ -150,7 +150,7 @@ public:
 
    DWORD __cdecl exec( LS_OPCODE, ... );    // issue a command to the landscape
    DWORD execV( LS_OPCODE, va_list );
-   // reconstruction (1999): one argument; retail LSEditor::onCommand (0x5f3609) passes only the buffer, and
+   // reconstruction (retail 1.000): one argument; retail LSEditor::onCommand (0x5f3609) passes only the buffer, and
    // parseScript (0x5ee9e8) has no clearStack test. Tribes added clearStack later.
    void  parseScript( char *_buff );
 

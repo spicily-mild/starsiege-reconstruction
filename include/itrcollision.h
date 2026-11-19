@@ -51,7 +51,7 @@ private:
 	static ITRPolyBSPClip polyBSP;
 	Point3F stepVector;
 	float stepHeight;
-	// reconstruction (1999): no hitSolidNode. Retail ITRCollision is 156 B (RTTI; Tribes 160): the ctor (0x5fe430) puts geometry at
+	// reconstruction (retail 1.000): no hitSolidNode. Retail ITRCollision is 156 B (RTTI; Tribes 160): the ctor (0x5fe430) puts geometry at
 	// +0x8c, right after stepHeight (+0x88, ITRCollision::collide(Box3F) 0x5ff444), and collide(Box3F) never sets such a flag.
 #endif
 

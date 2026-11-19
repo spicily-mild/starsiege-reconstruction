@@ -9,7 +9,7 @@
 //
 //------------------------------------------------------------------------------
 
-// reconstruction (1999): retail 1.000 names objects with typeid(*obj).name() (RTL 0x6a91a0 = typeid lookup, 0x6a918f =
+// reconstruction (retail 1.000): retail 1.000 names objects with typeid(*obj).name() (RTL 0x6a91a0 = typeid lookup, 0x6a918f =
 // type_info::name) in all four places where Tribes calls obj->getClassName() (0x575c03, 0x5763fc, 0x576510 and the name helpers).
 #include <typeinfo.h>
 #include "simTreeView.h"
@@ -274,7 +274,7 @@ int SimTreeView::handleGetBitmapIndex( SimObject *obj, bool selected )
 
 int SimTreeView::handleGetBitmapIndex( HTREEITEM hItem, bool selected )
 {
-   // reconstruction (1999): retail keeps this flag as a dword (0x6eb190, mov eax,[..]/test eax,eax), Tribes as a bool.
+   // reconstruction (retail 1.000): retail keeps this flag as a dword (0x6eb190, mov eax,[..]/test eax,eax), Tribes as a bool.
    static BOOL entry=FALSE;  // treeList has a reentry problem when getting info
    if ( entry )
       return 0;

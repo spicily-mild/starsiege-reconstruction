@@ -40,7 +40,7 @@ class DLLAPI AbstractClass
 
    //---------------------------------------------------------------
    // to mangle class names for compiler independence:
-   // reconstruction (1999): no __cdecl. All 294 retail 1.000 calls of convertClassName (0x5649a4) pass eax/edx (register
+   // reconstruction (retail 1.000): no __cdecl. All 294 retail 1.000 calls of convertClassName (0x5649a4) pass eax/edx (register
    // convention), none pops arguments. Same change as m_qsort.h.
    static char *   convertClassName( char const *rawClassName, 
                                             char *className );

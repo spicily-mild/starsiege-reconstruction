@@ -141,7 +141,7 @@ class DLLAPI CSDelegate : public SimObject, public DNet::Session
       virtual void addStreamClients(PacketStream *ps);
       
       virtual bool playDemo(const char *fileName);
-      // reconstruction (1999): no timeDemo virtual: NetPlugin::consoleCallback (retail 0x59b4b0) calls simConnect through slot +0x80
+      // reconstruction (retail 1.000): no timeDemo virtual: NetPlugin::consoleCallback (retail 0x59b4b0) calls simConnect through slot +0x80
       // (Tribes +0x84), and the console has no "timeDemo" command.
       virtual void simDisconnect();
       virtual bool simConnect(const char *transportAddress);

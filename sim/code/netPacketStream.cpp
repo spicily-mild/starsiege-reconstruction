@@ -242,7 +242,7 @@ void PacketStream::handlePacket(BYTE *data, int len)
          CSDelegate *delegate = (CSDelegate *) manager->findObject(SimCSDelegateId);
          if(delegate)
             delegate->onConnectionError(this, error);
-         // reconstruction (1999): retail 1.000 (0x66e270) does not return here; the loop goes on to the next client.
+         // reconstruction (retail 1.000): retail 1.000 (0x66e270) does not return here; the loop goes on to the next client.
       }
    }
 }
@@ -393,7 +393,7 @@ void PacketStream::disconnect()
 {
    if(connection)
    {
-      // reconstruction (1999): retail 1.000 (0x66e8f4) does not clear connection->userData first; Tribes does.
+      // reconstruction (retail 1.000): retail 1.000 (0x66e8f4) does not clear connection->userData first; Tribes does.
       connection->disconnect(NULL, 0);
       connection = NULL;
    }

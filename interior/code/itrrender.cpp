@@ -439,7 +439,7 @@ void ITRRender::renderSurfacesOGL(const bool in_renderPass)
 
       ITRInstance::Surface& isurface = *instance->getSurface(*itr);
       if (gfxSurface->setTextureHandle(gfxHandle)) {
-         {  // reconstruction (1999): checked on both passes (no in_renderPass test)
+         {  // reconstruction (retail 1.000): checked on both passes (no in_renderPass test)
             // Make sure light map hasn't changed
             if (!isurface.isLightMapValid()) {
                ITRMetrics.render.incTextureCache();
@@ -519,7 +519,7 @@ void ITRRender::renderSurfacesOGL(const bool in_renderPass)
    }
 }
 
-#if 0   // reconstruction (1999): renderSurfacesOGLSP is not in retail (0x5fe3dc, where it would follow, is the static initialiser)
+#if 0   // reconstruction (retail 1.000): renderSurfacesOGLSP is not in retail (0x5fe3dc, where it would follow, is the static initialiser)
 void ITRRender::renderSurfacesOGLSP()
 {
    using namespace OpenGL;

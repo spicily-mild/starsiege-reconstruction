@@ -47,7 +47,7 @@ class DLLAPI fxRenderImage: public SimRenderImage
 	void faceDirection(Point3F & direction, Point3F & _rotationAxis);
 
 public:
-	// reconstruction (1999): one more float here, at +0x3c (camDist +0x38 and transform +0x40 in retail 1.000; RTTI size 144, Tribes 140).
+	// reconstruction (retail 1.000): one more float here, at +0x3c (camDist +0x38 and transform +0x40 in retail 1.000; RTTI size 144, Tribes 140).
 	// The inline ctor stores 1.0f to it first; render() calls shape->setAlphaAlways(true, it) when it is not 1.0f.
 	// Name is a guess (confidence 0.3); nothing in the exe names it.
 	float alphaValue;
@@ -84,7 +84,7 @@ public:
 
 	fxRenderImage()
 	{
-		alphaValue = 1.0f;          // reconstruction (1999): first store of the inline ctor in retail
+		alphaValue = 1.0f;          // reconstruction (retail 1.000): first store of the inline ctor in retail
 		drawTranslucent = false;
 		useRotationAxis = false;
 		useAxisSpin = false;

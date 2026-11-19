@@ -100,7 +100,7 @@ void UDPTransport::deactivate()
 {
 }
 
-// reconstruction (1999): no static STgetStringFromAddress/STgetAddressFromString helpers; retail 1.000 has the bodies in the
+// reconstruction (retail 1.000): no static STgetStringFromAddress/STgetAddressFromString helpers; retail 1.000 has the bodies in the
 // virtual methods themselves (0x669504, 0x6695f0). Tribes split them out later.
 void UDPTransport::getStringFromAddress(const LPVOID addr, char *nameBuf)
 {
@@ -153,7 +153,7 @@ bool UDPTransport::getAddressFromString(const  char *addrString, LPVOID addr)
    if(addrString == NULL)
    	return false;
 
-   // reconstruction (1999): retail 1.000 (0x6695f0) accepts "IP:" addresses only (no IPX:/LOOPBACK: test, no bare address),
+   // reconstruction (retail 1.000): retail 1.000 (0x6695f0) accepts "IP:" addresses only (no IPX:/LOOPBACK: test, no bare address),
    // checks the length with the prefix still on, then copies past it.
    if(strnicmp(addrString, "IP:", 3))
       return false;

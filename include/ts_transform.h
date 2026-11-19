@@ -192,7 +192,7 @@ namespace TS
              ~TransformStack();
 
       virtual void push( TMat3F const & );
-      // reconstruction (1999): retail TS::TransformStack has a second virtual (vtable 0x6d8ab4 slot 1, 0x4eda88) that
+      // reconstruction (retail 1.000): retail TS::TransformStack has a second virtual (vtable 0x6d8ab4 slot 1, 0x4eda88) that
       // pushes a translation: the top's rotation is copied, the point transformed by the previous top.
       virtual void push( Point3F const & );
       void         pop();

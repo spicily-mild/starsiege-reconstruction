@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include "m_qsort.h"
 
-// reconstruction (1999): writes " VOL" (0x562c5c; Starsiege .vol files start with it), also reads "PVOL" (name a guess).
+// reconstruction (retail 1.000): writes " VOL" (0x562c5c; Starsiege .vol files start with it), also reads "PVOL" (name a guess).
 // Line count: openFile's AssertISV has __LINE__ 124 in retail (0x5626f9), 122 in Tribes.
 #define VOL_FILE_ID     FOURCC(' ','V','O','L')
 #define VOL_FILE_PID    FOURCC('P','V','O','L')
@@ -610,7 +610,7 @@ Bool VolumeRWStream::createVolume(const char *pVolumeFileName)
       rwSub.open(rwFil, VOLUME_IDS, 0, false);
       rwSub.close();
 
-      // reconstruction (1999): retail 0x562c5c writes the string and item blocks twice; a " VOL" volume starts with an
+      // reconstruction (retail 1.000): retail 0x562c5c writes the string and item blocks twice; a " VOL" volume starts with an
       // empty pair that openVolume skips
       rwSub.open(rwFil, VOLUME_STRING, 0, false);
       rwSub.close();
@@ -672,7 +672,7 @@ Bool VolumeRWStream::openVolume(const char *pVolumeFileName)
          DWORD identifier;
          memRWStream.read(&identifier);
 
-         // reconstruction (1999): retail 0x562db4 accepts " VOL" and "PVOL"
+         // reconstruction (retail 1.000): retail 0x562db4 accepts " VOL" and "PVOL"
          if (identifier != VOL_FILE_ID && identifier != VOL_FILE_PID)
          {
             closeFile();
@@ -687,7 +687,7 @@ Bool VolumeRWStream::openVolume(const char *pVolumeFileName)
          // data size item and the volume data
          memRWStream.setPosition(stringBlockOffset);
 
-         // reconstruction (1999): a " VOL" volume has an empty string and item block first
+         // reconstruction (retail 1.000): a " VOL" volume has an empty string and item block first
          if (identifier == VOL_FILE_ID)
          {
             if (!rSub.open(memRWStream, VOLUME_STRING))
@@ -795,7 +795,7 @@ Bool VolumeRWStream::closeVolume()
    // jump just past the volume data
    fileRWStream.setPosition(stringBlockOffset);
 
-   // reconstruction (1999): retail 0x56307c first writes the empty string and item blocks of a " VOL" volume
+   // reconstruction (retail 1.000): retail 0x56307c first writes the empty string and item blocks of a " VOL" volume
    BlockRWStream emptyBlock;
    emptyBlock.open(fileRWStream, VOLUME_STRING, 0, false);
    emptyBlock.close();
@@ -1360,7 +1360,7 @@ Bool VolumeRStream::openVolume(const char *pVolumeFileName)
          DWORD identifier;
          memRWStream.read(&identifier);
 
-         // reconstruction (1999): retail 0x5639d8 accepts " VOL" and "PVOL"
+         // reconstruction (retail 1.000): retail 0x5639d8 accepts " VOL" and "PVOL"
          if (identifier != VOL_FILE_ID && identifier != VOL_FILE_PID)
          {
             closeFile();
@@ -1372,7 +1372,7 @@ Bool VolumeRStream::openVolume(const char *pVolumeFileName)
          memRWStream.read(&stringBlockOffset);
          memRWStream.setPosition(stringBlockOffset);
 
-         // reconstruction (1999): a " VOL" volume has an empty string and item block first
+         // reconstruction (retail 1.000): a " VOL" volume has an empty string and item block first
          if (identifier == VOL_FILE_ID)
          {
             if (!rSub.open(memRWStream, VOLUME_STRING))

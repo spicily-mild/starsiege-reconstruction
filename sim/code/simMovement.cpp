@@ -175,7 +175,7 @@ float SimMovement::getVolume()
 
 void SimMovement::setContainerCurrent(const Point3F& vel,float drag)
 {
-   // reconstruction (1999): retail 1.000 (0x585b48) has no isZero() test and no else branch; Tribes added both later
+   // reconstruction (retail 1.000): retail 1.000 (0x585b48) has no isZero() test and no else branch; Tribes added both later
    // (its comment: lenf() returns a very small non-zero value for {0,0,0}).
    currentDrag = drag;
    currentSpeed = vel.lenf();
@@ -1463,7 +1463,7 @@ SimMovement::ForceList::const_iterator SimMovement::ForceList::find(int type) co
 	return end();
 }	
 
-// reconstruction (1999): retail 1.000 has no ForceList::forceSumExcept (ContactList::add at 0x588f7c follows find() const at
+// reconstruction (retail 1.000): retail 1.000 has no ForceList::forceSumExcept (ContactList::add at 0x588f7c follows find() const at
 // 0x588f48); Tribes added it for AI jetting. Its header declarations generate no code and stay.
 
 

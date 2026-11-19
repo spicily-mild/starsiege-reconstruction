@@ -31,7 +31,7 @@ void ServerPriorityMessageEvent::pack(SimManager *manager, Net::PacketStream *ps
 
 Persistent::AbstractTaggedClass * MissionEndNotifyEvent::getClass() { return &MissionEndNotifyEvent::t; }
 
-// 1999: `message` is left unset when the text is empty (retail stores it only after the length test).
+// retail 1.000: `message` is left unset when the text is empty (retail stores it only after the length test).
 MissionEndNotifyEvent::MissionEndNotifyEvent(int destManagerId, const char *msg)
 {
    type = MissionEndNotifyEventType;
@@ -70,7 +70,7 @@ void MissionEndNotifyEvent::pack(SimManager *manager, Net::PacketStream *ps, Bit
 
 Persistent::AbstractTaggedClass * VehicleCreateRequestEvent::getClass() { return &VehicleCreateRequestEvent::t; }
 
-// 1999: no SimEvent::unpack/pack (the address is set here, not sent).
+// retail 1.000: no SimEvent::unpack/pack (the address is set here, not sent).
 void VehicleCreateRequestEvent::unpack(SimManager *, Net::PacketStream *ps, BitStream *bs)
 {
    vehicleId = bs->readInt(8) - 2;

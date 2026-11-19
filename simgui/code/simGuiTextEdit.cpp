@@ -325,7 +325,7 @@ void TextEdit::onKeyDown(const Event &event)
             return;
             
          case DIK_V:
-         {   // reconstruction (1999): this case's locals in their own block (else Borland emits a dead jmp after the Ctrl branch, 0x5bf26f)
+         {   // reconstruction (retail 1.000): this case's locals in their own block (else Borland emits a dead jmp after the Ctrl branch, 0x5bf26f)
             char buf[SimpleText::MAX_STRING_LENGTH + 1];
             
             //delete anything hilited

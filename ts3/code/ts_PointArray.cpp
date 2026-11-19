@@ -11,7 +11,7 @@
 #include "ts_PointArray.h"
 #include "ts_RenderContext.h"
 
-// reconstruction (1999): no gPointArrayHack / gPointArrayHackCoords (used only by Tribes Terrain2).
+// reconstruction (retail 1.000): no gPointArrayHack / gPointArrayHackCoords (used only by Tribes Terrain2).
 
 namespace TS {
 
@@ -607,7 +607,7 @@ void PointArray::drawPoly( int count, VertexIndexPair const* indices,
       orVisFlags |= vis;
       andVisFlags &= vis;
    }
-   // reconstruction (1999): no gPointArrayHack paths in drawPoly (retail 0x60eec8); Tribes added them later.
+   // reconstruction (retail 1.000): no gPointArrayHack paths in drawPoly (retail 0x60eec8); Tribes added them later.
    if(andVisFlags)
       return;
 

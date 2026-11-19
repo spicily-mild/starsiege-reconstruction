@@ -145,7 +145,7 @@ GFXDDSurface::~GFXDDSurface()
       pDDPalette->Release();
    pDDPalette = NULL;
 
-   // reconstruction (1999): compares isPrimary with true (retail 0x637715: dec/jne).
+   // reconstruction (retail 1.000): compares isPrimary with true (retail 0x637715: dec/jne).
    if (pSurface != NULL && isPrimary == true)
       pSurface->Release();
    pSurface     = NULL;

@@ -101,7 +101,7 @@ protected:
    bool hasHScrollBar;
    bool hasVScrollBar;
 
-   // 1999: no hBarThumbPos/hBarThumbWidth/vBarThumbPos/vBarThumbWidth floats. Retail ctor 0x5c8c68 zeroes the int
+   // retail 1.000: no hBarThumbPos/hBarThumbWidth/vBarThumbPos/vBarThumbWidth floats. Retail ctor 0x5c8c68 zeroes the int
    // thumb positions at 0x1c8 and 0x1d0; hit test 0x5c96f8 reads 0x1c8+0x1c4 and 0x1d0+0x1cc as pos+size; hThumbSize at 0x1c4.
 
    Int32 hThumbSize;
@@ -119,7 +119,7 @@ protected:
    RectI vTrackRect;
    RectI hTrackRect;
 
-   // 1999: no line_V/line_H/page_V/page_H (retail ctor 0x5c8c68 sets no 0.1f/0.2f; stateDepressed is at 0x238, right
+   // retail 1.000: no line_V/line_H/page_V/page_H (retail ctor 0x5c8c68 sets no 0.1f/0.2f; stateDepressed is at 0x238, right
    // after hTrackRect 0x228-0x237). With the four thumb floats: 32 B, retail sizeof 612 (type descriptor 0x4cddcc).
 
 
@@ -182,7 +182,7 @@ public:
    Int32 forceVScrollBar;
    Int32 pbaTag;
 
-   // 1999: no useConstantHeightThumb (retail inspectWrite 0x5ca900 writes pbaTag 0x25c and one bool 0x260 only).
+   // retail 1.000: no useConstantHeightThumb (retail inspectWrite 0x5ca900 writes pbaTag 0x25c and one bool 0x260 only).
    Bool willFirstRespond;     // for automatically handling arrow keys
 
    ScrollCtrl();

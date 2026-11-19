@@ -85,7 +85,7 @@ GridBlock::GridBlock()
 	for (int i = 0; i < MaxDetailLevel + 1; i++)
 		pinMap[i] = 0;
 
-#ifdef GRD_COVER_BITMAP   // reconstruction (1999): no cover bitmap in retail 1.000 (see recon/include/grdBlock.h)
+#ifdef GRD_COVER_BITMAP   // reconstruction (retail 1.000): no cover bitmap in retail 1.000 (see recon/include/grdBlock.h)
    m_pCoverBitmap = NULL;
 #endif
 }

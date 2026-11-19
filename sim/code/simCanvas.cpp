@@ -75,7 +75,7 @@ bool SimCanvas::processArguments(int argc, const char **argv)
 	{
 		//bool mw = (argc > 2)? atoi(argv[2]) != 0: false;
       if( GWCanvas::create(title,
-   			WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,   // reconstruction (1999): retail 1.000 (0x5895a8) passes 0x02cf0000: no WS_POPUP, no WS_CLIPSIBLINGS
+   			WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,   // reconstruction (retail 1.000): retail 1.000 (0x5895a8) passes 0x02cf0000: no WS_POPUP, no WS_CLIPSIBLINGS
    			Point2I(CW_USEDEFAULT,0),
             Point2I(w, h),
    			NULL,0))

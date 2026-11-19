@@ -452,7 +452,7 @@ ShapeInstance::NodeInstance::animateThis( ShapeInstance *pShapeInst )
 }
 
 //---------------------------------------------------------------------------
-// reconstruction (1999): retail 1.000 (0x61af98) walks the subtree with an explicit stack in a static vector (count at
+// reconstruction (retail 1.000): retail 1.000 (0x61af98) walks the subtree with an explicit stack in a static vector (count at
 // 0x700940) instead of recursing; Tribes recurses and has an animateSiblings argument. The vector's name is a guess.
 static Vector<ShapeInstance::NodeInstance *> animateStack(100);   // retail static init 0x6205fe: 100
 
@@ -644,7 +644,7 @@ ShapeInstance::NodeInstance::renderThis( ShapeInstance *pShapeInst, RenderContex
 }
 
 //---------------------------------------------------------------------------
-// reconstruction (1999): retail 0x61b614 walks the subtree with the same static stack as animate()
+// reconstruction (retail 1.000): retail 0x61b614 walks the subtree with the same static stack as animate()
 void 
 ShapeInstance::NodeInstance::render( ShapeInstance *pShapeInst, RenderContext & rc )
 {
@@ -1090,7 +1090,7 @@ ShapeInstance::ShapeObjectInstance::render( ShapeInstance *pShapeInst, RenderCon
       const Shape &shp = pShapeInst->getShape();
       const Shape::Mesh *pMesh = shp.getMesh( fObject.fMeshIndex );
       
-      // reconstruction (1999): retail 0x61cc98 pushes the object offset as a translation (TransformStack slot 1) and does not
+      // reconstruction (retail 1.000): retail 0x61cc98 pushes the object offset as a translation (TransformStack slot 1) and does not
       // remap the palette here (ShapeInstance::render does it, 0x61fe24)
       rc.getCamera()->pushTransform( fObject.fObjectOffset );
       pMesh->render( rc, pShapeInst, pShapeInst->getMaterialList(), fFrameIndex, fMatIndex, 
@@ -1761,7 +1761,7 @@ void ShapeInstance::init()
    fAlwaysAlpha = false;
    fUseAnimation = true;
    fUseDetails = true;
-   unk_9c = true;   // reconstruction (1999): retail 0x61deba; see recon/include/ts_shapeInst.h
+   unk_9c = true;   // reconstruction (retail 1.000): retail 0x61deba; see recon/include/ts_shapeInst.h
 
    fNodeInstanceList.setSize( fpShape->fNodes.size() );
    fTransformList.setSize( fpShape->fNodes.size() );
@@ -2479,7 +2479,7 @@ void ShapeInstance::render( RenderContext & rc )
    // if we're mapping a single material onto all surfaces,
    // ensure that the RGB's in the material have been
    // resolved to palette indices
-   // reconstruction (1999): retail 0x61fe24 also remaps the shape's own material list when there is no fAlwaysMat
+   // reconstruction (retail 1.000): retail 0x61fe24 also remaps the shape's own material list when there is no fAlwaysMat
    GFXPalette *pal = rc.getSurface()->getPalette();
    if (fAlwaysMat)
    {

@@ -47,7 +47,7 @@ GWCanvas::~GWCanvas()
 void GWCanvas::free()
 {
 	// We don't own the palette so DON'T delete it!
-   // reconstruction (1999): retail 1.000 (0x568a8c) frees the devices without disabling them first (no ->disable() call).
+   // reconstruction (retail 1.000): retail 1.000 (0x568a8c) frees the devices without disabling them first (no ->disable() call).
    if(fullscreenDevice)
       deviceManager.freeDevice(fullscreenDevice);
    if(windowedDevice)
@@ -86,7 +86,7 @@ bool GWCanvas::create(GWWindow* parent)
 bool GWCanvas::create(LPCSTR wname, DWORD style,const Point2I& pos,
 	const Point2I size, GWWindow* parent,int id, bool usePrefPos, bool usePrefSize)
 {
-   // reconstruction (1999): retail 1.000 (0x568b80) does not set ignoreSizeMessages around the create.
+   // reconstruction (retail 1.000): retail 1.000 (0x568b80) does not set ignoreSizeMessages around the create.
    bool ret = Parent::create(windowClass(),wname,style,pos,size,parent,id,usePrefPos, usePrefSize);
    if(ret)
    {
@@ -313,7 +313,7 @@ void GWCanvas::fitParent()
 //------------------------------------------------------------------------------
 void GWCanvas::paint()
 {
-	// reconstruction (1999): retail (0x569124) does not test current before calling getSurface().
+	// reconstruction (retail 1.000): retail (0x569124) does not test current before calling getSurface().
 	if (current->getSurface()) 
 	{
 		lock();
@@ -371,7 +371,7 @@ BOOL GWCanvas::onWindowPosChanging(LPWINDOWPOS lpwpos)
 	return Parent::onWindowPosChanging(lpwpos);
 }
 
-// reconstruction (1999): no GWCanvas::onWindowPosChanged in retail 1.000 (onPaletteChanged follows onSysCommand's
+// reconstruction (retail 1.000): no GWCanvas::onWindowPosChanged in retail 1.000 (onPaletteChanged follows onSysCommand's
 // neighbours directly at 0x569268); Tribes added this pass-through override later. Declaration removed in recon/include/gwCanvas.h.
 
 
@@ -578,7 +578,7 @@ void GWCanvas::onSysCommand(UINT cmd, int x, int y)
             }
             surfaceSwap();
          }
-         // reconstruction (1999): retail 1.000 (0x5696c7, 0x569736) goes on to Parent::onSysCommand here; Tribes returns.
+         // reconstruction (retail 1.000): retail 1.000 (0x5696c7, 0x569736) goes on to Parent::onSysCommand here; Tribes returns.
          break;
 
       case SC_RESTORE:
@@ -662,7 +662,7 @@ void GWCanvas::unlockSize()
 	}
 }
 
-// reconstruction (1999): retail 1.000 0x569954, between unlockSize and getClientSize. Tribes has an empty inline
+// reconstruction (retail 1.000): retail 1.000 0x569954, between unlockSize and getClientSize. Tribes has an empty inline
 // surfaceChanged in gwCanvas.h; the 1999 one re-applies the window's client size (the locked size while the size is locked).
 void GWCanvas::surfaceChanged()
 {

@@ -117,7 +117,7 @@ bool SimVolume::onAdd()
       bool openSuccess = open(fileName);
 
       if (isGhost() == true && openSuccess == false)
-         // reconstruction (1999): retail 1.000 _DATA has the short message; Tribes reworded it for players (download hint).
+         // reconstruction (retail 1.000): retail 1.000 _DATA has the short message; Tribes reworded it for players (download hint).
          Net::setLastError(avar("Could not load Volume: %s", fileName));
 
       return openSuccess;

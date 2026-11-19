@@ -37,7 +37,7 @@ void PlayerInfoEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream
 
 IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(PlayerAddEvent)
 
-// 1999: Guaranteed as well as Ordered (Tribes: Ordered only).
+// retail 1.000: Guaranteed as well as Ordered (Tribes: Ordered only).
 PlayerAddEvent::PlayerAddEvent()
 {
    type = PlayerAddEventType;
@@ -95,7 +95,7 @@ void PlayerAddEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStrea
 
 IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(PlayerRemoveEvent)
 
-// 1999: Guaranteed as well as Ordered (Tribes: Ordered only); otherwise as Tribes' MainPlayerManager.cpp.
+// retail 1.000: Guaranteed as well as Ordered (Tribes: Ordered only); otherwise as Tribes' MainPlayerManager.cpp.
 PlayerRemoveEvent::PlayerRemoveEvent()
 {
    type = PlayerRemoveEventType;

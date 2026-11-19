@@ -42,7 +42,7 @@
       GuiBringToFront,
       SendRootMessage,
       SetCCursor,
-      // reconstruction (1999): no IsCursorOn (retail init 0x5c114c: setCursor 0xf, cursorOn 0x10)
+      // reconstruction (retail 1.000): no IsCursorOn (retail init 0x5c114c: setCursor 0xf, cursorOn 0x10)
       CursorOn,
       CursorOff,
       WindowsMouseEnable,

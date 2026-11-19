@@ -455,7 +455,7 @@ Dictionary::Dictionary(ExprEvalState *state)
 Dictionary::~Dictionary()
 {
    reset();
-   // reconstruction (1999): retail 1.000 (0x5d5808) tests hashTable, deletes it and clears the pointer; Tribes has the bare delete.
+   // reconstruction (retail 1.000): retail 1.000 (0x5d5808) tests hashTable, deletes it and clears the pointer; Tribes has the bare delete.
    if(hashTable)
    {
       delete [] hashTable;

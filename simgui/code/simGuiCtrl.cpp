@@ -22,7 +22,7 @@ Control::Control()
    tag = 0;
    ownObjects = true;
    flags = Visible | DeleteOnLoseContent;
-   vLineScroll = 10;   // reconstruction (1999): retail 1.000 ctor (0x5b92e0) stores 10 to both; Tribes 5
+   vLineScroll = 10;   // reconstruction (retail 1.000): retail 1.000 ctor (0x5b92e0) stores 10 to both; Tribes 5
    hLineScroll = 10;
    mouseCursorTag = 0;
    helpTag = 0;
@@ -617,7 +617,7 @@ void Control::setScriptValue(const char *value)
 
 void Control::setCanvas(Canvas *newCanvas)
 {
-   // reconstruction (1999): retail 1.000 (0x5ba864) tells the old canvas first when the control loses it; Tribes does this only
+   // reconstruction (retail 1.000): retail 1.000 (0x5ba864) tells the old canvas first when the control loses it; Tribes does this only
    // in onRemove.
    if(root && !newCanvas)
       root->invalidateControl(this);
@@ -848,7 +848,7 @@ bool Control::wantsTabListMembership()
    return false;
 }
 
-// reconstruction (1999): the line scroll amounts are the members (retail 0x5baf30, 0x5baf38); no page variants yet.
+// reconstruction (retail 1.000): the line scroll amounts are the members (retail 0x5baf30, 0x5baf38); no page variants yet.
 Int32 Control::scroll_Line_H(RectI &)
 {
    return hLineScroll;

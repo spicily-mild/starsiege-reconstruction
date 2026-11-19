@@ -20,7 +20,7 @@ using namespace OpenGL;
 bool OGLDevice::sm_deviceInitialized = false;
 bool OGLDevice::sm_deviceCreated     = false;
 
-// reconstruction (1999): no g_oglDisabled in retail 1.000 (enumerateModes tests the renderer name instead).
+// reconstruction (retail 1.000): no g_oglDisabled in retail 1.000 (enumerateModes tests the renderer name instead).
 
 RES_VECTOR OGLDevice::sm_resVector;
 
@@ -34,7 +34,7 @@ OGLDevice::OGLDevice(HWND io_hApp, HWND io_hSurface)
  : GFXDevice(io_hApp, io_hSurface),
    m_pSurface(NULL)
 {
-   // reconstruction (1999): retail 1.000 ctor (0x645ab0; missing from the function list, it starts inside the previous
+   // reconstruction (retail 1.000): retail 1.000 ctor (0x645ab0; missing from the function list, it starts inside the previous
    // file's constant pool) has an empty body: no copy of sm_resVector into resVector.
 }
 
@@ -131,7 +131,7 @@ OGLDevice::enumerateModes(GFXDeviceDescriptor* out_pDevDesc)
 //   if (bpp < 15) {
 //      return false;
 //   }
-   // reconstruction (1999): retail 1.000 (0x645bfb) refuses Windows' software renderer directly, the check Tribes keeps
+   // reconstruction (retail 1.000): retail 1.000 (0x645bfb) refuses Windows' software renderer directly, the check Tribes keeps
    // commented out below (without its MGAICD.DLL exception); Tribes tests g_oglDisabled here instead.
    if (stricmp(g_pRendererName, "GDI Generic") == 0)
       return false;
@@ -173,7 +173,7 @@ OGLDevice::refreshResList()
       devMode.dmSize = sizeof(devMode);
 
       test = EnumDisplaySettings(NULL, modeNum++, &devMode);
-      // reconstruction (1999): retail 1.000 (0x645ce2, 0x645d01) caps OpenGL modes at 800x600; Tribes at 1600x1200.
+      // reconstruction (retail 1.000): retail 1.000 (0x645ce2, 0x645d01) caps OpenGL modes at 800x600; Tribes at 1600x1200.
       if (devMode.dmPelsWidth  >= 640 && devMode.dmPelsWidth  <= 800 &&
           devMode.dmPelsHeight >= 480 && devMode.dmPelsHeight <= 600  &&
           devMode.dmBitsPerPel == 16) {
@@ -207,7 +207,7 @@ OGLDevice::setResolution(Point2I& io_rRes)
       return false;
    }
 
-   // reconstruction (1999): retail 1.000 (0x645df0) does not carry the surface gamma over to the new surface (no gamma
+   // reconstruction (retail 1.000): retail 1.000 (0x645df0) does not carry the surface gamma over to the new surface (no gamma
    // local, no setGamma call); Tribes added that later.
 
    // Set res to io_rRes.(x, y)
@@ -386,7 +386,7 @@ initRendererName()
       strcpy(g_pRendererNameBuffer, g_pRendererName);
       g_pRendererName = g_pRendererNameBuffer;
    }
-   // reconstruction (1999): retail 1.000 (0x64604c) does not append the desktop depth (" @%d Bits") to the name.
+   // reconstruction (retail 1.000): retail 1.000 (0x64604c) does not append the desktop depth (" @%d Bits") to the name.
 
    wglMakeCurrent(hDC, NULL);
    ReleaseDC(hWnd, hDC);

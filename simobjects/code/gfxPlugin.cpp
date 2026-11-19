@@ -39,7 +39,7 @@ enum CallbackID {
    UnlockWindowSize,
    SetWindowSize,
    IsGfxDriver,
-   // reconstruction (1999): no ResetUpdateRegion (retail init 0x599738 registers ids 0-0x13 only)
+   // reconstruction (retail 1.000): no ResetUpdateRegion (retail init 0x599738 registers ids 0-0x13 only)
 };
 
 
@@ -96,7 +96,7 @@ void GFXPlugin::init()
 	console->addVariable(0, "$pref::OpenGL::AlwaysRGBA",         CMDConsole::Bool, &g_prefOGLAlwaysRGBA);
 	console->addVariable(0, "$pref::OpenGL::Use32BitTex",        CMDConsole::Bool, &g_prefOGLUse32BitTex);
 	console->addVariable(0, "$pref::OpenGL::NoPalettedTextures", CMDConsole::Bool, &g_prefOGLNoPalettedTex);
-	console->addVariable(0, "$pref::OpenGL::DontBuildMipMaps",   CMDConsole::Bool, &g_dummy);   // 1999: g_dummy (0x6efcb4)
+	console->addVariable(0, "$pref::OpenGL::DontBuildMipMaps",   CMDConsole::Bool, &g_dummy);   // retail 1.000: g_dummy (0x6efcb4)
 	console->addVariable(0, "$pref::OpenGL::NoMipmapping",       CMDConsole::Bool, &g_prefOGLNoMipmapping);
    console->addVariable(0, "$pref::OpenGL::NoPackedTextures",   CMDConsole::Bool, &g_prefOGLNoPackedTex);
 	console->addVariable(0, "$OpenGL::FogStart", CMDConsole::Float, &g_start);
@@ -317,7 +317,7 @@ const char *GFXPlugin::consoleCallback(CMDConsole*,int id,int argc,const char *a
 				}
    		console->printf("flushTextureCache: simCanvasName");
          break;
-#if 0   // reconstruction (1999): not in retail
+#if 0   // reconstruction (retail 1.000): not in retail
       case ResetUpdateRegion:
          if(argc > 1)
          {

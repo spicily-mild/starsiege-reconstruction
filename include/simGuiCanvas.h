@@ -52,7 +52,7 @@ protected:
    BYTE lastDIKCode;
 #endif
 
-   // reconstruction (1999): three old update rects, not two. Retail 1.000 Canvas ctor (0x5b2f2c) constructs a RectI[3] at +0x1b4,
+   // reconstruction (retail 1.000): three old update rects, not two. Retail 1.000 Canvas ctor (0x5b2f2c) constructs a RectI[3] at +0x1b4,
    // and every later member sits 16 bytes further than in Tribes (editControl +0x26c, read by TextWrap::pointInControl 0x5cc4c0).
    RectI oldUpdateRects[3];
    RectI curUpdateRect;
@@ -99,7 +99,7 @@ protected:
 	BYTE lastMouseDownCount;
 	DWORD lastMouseDownTime;
 	bool	leftMouseLast;
-   // reconstruction (1999): one more member here (+0x328 in retail), set to 0 as the ctor's last store. onSimInputEvent stores the
+   // reconstruction (retail 1.000): one more member here (+0x328 in retail), set to 0 as the ctor's last store. onSimInputEvent stores the
    // control hit at a left mouse-down in it and counts a double click only when the same control is hit again (0x5b3d79).
    // Tribes dropped that test. Name is a guess (confidence 0.4).
    Control *lastMouseDownCtrl;
@@ -110,7 +110,7 @@ protected:
    DWORD repeatKeyDelay;
 
    bool willCaptureAllInputs;
-   // reconstruction (1999): one more bool (+0x33d), set to false in the ctor right after willCaptureAllInputs. When set,
+   // reconstruction (retail 1.000): one more bool (+0x33d), set to false in the ctor right after willCaptureAllInputs. When set,
    // onSimInputEvent ignores mouse and keyboard input (0x5b392f). Retail RTTI size 832 (Tribes 812). Name is a guess (confidence 0.3).
    bool ignoreInput;
 

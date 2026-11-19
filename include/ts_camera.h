@@ -60,7 +60,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       TMat3F            fTCW;       // Camera to World, inverse of fTWC
 
    private:
-      // reconstruction (1999): retail 1.000 TS::Camera is 444 bytes (RTTI; Tribes 400). Only fTOC is a stack (+0x10c,
+      // reconstruction (retail 1.000): retail 1.000 TS::Camera is 444 bytes (RTTI; Tribes 400). Only fTOC is a stack (+0x10c,
       // TransformStack vptr at +0x11c); fTOW (+0xa4) and fTOS (+0xd8) are plain matrices derived from it on demand
       // (getTOW recomputes every call, ITRInstance::startRender 0x5f6528; getTOS only while the byte at +0x132 is clear,
       // Camera::transformProject 0x6054fc). There is no camera-centre stack (fCC) and retail has no TS::PointStack class.
@@ -122,7 +122,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
 
       TMat3F const &  setTWC( TMat3F const & mat );
       void            pushTransform( TMat3F const & mat );
-      void            pushTransform( Point3F const & offset );   // reconstruction (1999): translation only (0x61ccd6)
+      void            pushTransform( Point3F const & offset );   // reconstruction (retail 1.000): translation only (0x61ccd6)
       void            popTransform();
 
       // Visibility
@@ -275,7 +275,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       // set visibility unknown:
       fVisibility.push_back( ClipUnknown );
 
-      // reconstruction (1999): no fTOSValid = false here (inlined in SimGui::TSControl's ctor 0x5c5508: no byte store at +0x132)
+      // reconstruction (retail 1.000): no fTOSValid = false here (inlined in SimGui::TSControl's ctor 0x5c5508: no byte store at +0x132)
 
       }
 
@@ -398,7 +398,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
          {
          TMat3F & tos = (TMat3F &)fTOS;
          m_mul( fTOC, fTCS, &tos );
-         // reconstruction (1999): retail stores &fTOSValid in a temporary, then writes the byte through `this`
+         // reconstruction (retail 1.000): retail stores &fTOSValid in a temporary, then writes the byte through `this`
          // (0x6057b5). This spelling reproduces that; what the developers wrote is unknown.
          Bool & valid = (Bool &)fTOSValid;
          (Bool &)fTOSValid = true;
