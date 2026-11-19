@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calibrate as c
 
 ROOT = c.ROOT
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 STATUS = ROOT + '/tables/match_status.csv'
 FIELDS = ['addr', 'name', 'tu', 'size', 'status', 'byte_match', 'calls_only', 'last_fail_class', 'model', 'attempts']
 OUT = ROOT + '/work/ssdiff'
@@ -229,7 +230,7 @@ def main():
     d.add_argument('--flags', default='base'); d.add_argument('-v', action='store_true'); d.add_argument('--update', action='store_true')
     d.add_argument('--model', default=''); d.add_argument('--match', default=''); d.add_argument('--min-conf', type=int, default=50)
     s = sp.add_parser('status'); s.add_argument('--init', action='store_true')
-    s.add_argument('--from-relink', nargs='?', const=ROOT + '/work/m4/all.log', default='', metavar='LOG')
+    s.add_argument('--from-relink', nargs='?', const=M4 + '/all.log', default='', metavar='LOG')
     a = ap.parse_args()
     cmd_diff(a) if a.cmd == 'diff' else cmd_status(a)
 

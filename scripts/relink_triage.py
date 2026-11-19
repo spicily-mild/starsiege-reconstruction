@@ -13,10 +13,12 @@ Reads <dir>/failures, <dir>/prep.log, <dir>/all.log and the relink map. Prints, 
   5 a suggested next command."""
 import os, re, sys, subprocess, bisect
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
+RRR = os.environ.get('SS_RELINK', 'work/retail_relink').rstrip('/')   # relink output folder (per agent when SS_WORK is set)
 arg = sys.argv[1:]
 def opt(name, default):
     return arg[arg.index(name) + 1] if name in arg else default
-D = os.path.join(ROOT, opt('--dir', 'work/m4')); MAP = os.path.join(ROOT, opt('--map', 'work/retail_relink/x.map')); N = int(opt('-n', '8'))
+D = os.path.join(ROOT, opt('--dir', M4R)); MAP = os.path.join(ROOT, opt('--map', RRR + '/x.map')); N = int(opt('-n', '8'))
 def read(p):
     return open(p, errors='replace').read() if os.path.exists(p) else ''
 fail, prep, log, mp = read(D + '/failures'), read(D + '/prep.log'), read(D + '/all.log'), read(MAP)

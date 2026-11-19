@@ -11,6 +11,7 @@ It does not run --full or commit: do that after it passes (and record the parked
 usage: .venv/bin/python scripts/batch_swap.py [--rounds N] [--dry-run]     (from the project root; see docs/HANDOFF_MATCHING.md §8)"""
 import os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 os.chdir(ROOT)
 ROUNDS = 1 if '--dry-run' in sys.argv else int(sys.argv[sys.argv.index('--rounds') + 1]) if '--rounds' in sys.argv else 20
 SW = 'tools/swaps.txt'
@@ -37,7 +38,7 @@ for rnd in range(1, ROUNDS + 1):
     c = cands()
     print('round %d: %d candidates' % (rnd, len(c)), flush=True)
     r = subprocess.run(['tools/check_state', '--m4'], capture_output=True, text=True).stdout
-    prep = open('work/m4/prep.log', errors='replace').read() if os.path.exists('work/m4/prep.log') else ''
+    prep = open(M4R + '/prep.log', errors='replace').read() if os.path.exists(M4R + '/prep.log') else ''
     if re.search(r'^PREP: [1-9]', prep, re.M):
         parked = set()
         for m in re.finditer(r'^SWAP FAILED (\S+?):? (.*)$', prep, re.M):
@@ -48,7 +49,7 @@ for rnd in range(1, ROUNDS + 1):
             if n and n in c and n not in parked: park(n, why[:110]); parked.add(n)
         if not parked: print('placement check fails only for committed files; stopping'); print(prep[-800:]); break
         continue
-    log = open('work/m4/all.log', errors='replace').read()
+    log = open(M4R + '/all.log', errors='replace').read()
     v = re.search(r'^VERDICT.*$', log, re.M)
     if v and ', 0 of them outside .reloc' in v.group(0):
         print('PASS: %s' % v.group(0)[:150]); print('next: tools/check_state --full, swap_coverage.py, PROGRESS_LOG, commit'); break

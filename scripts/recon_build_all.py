@@ -9,6 +9,7 @@ usage: .venv/bin/python scripts/recon_build_all.py [SWAPS=tools/swaps.txt] [-j N
   Prints one `COMPILE FAILED: <src>` line per failure (check_state appends them to work/m4/failures) and a summary on stderr."""
 import concurrent.futures, hashlib, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
 
@@ -34,7 +35,7 @@ def main():
     jobs = int(a[a.index('-j') + 1]) if '-j' in a else 4
     pos = [x for i, x in enumerate(a) if not x.startswith('-') and (i == 0 or a[i - 1] != '-j')]
     swaps = pos[0] if pos else ROOT + '/tools/swaps.txt'
-    out = ROOT + '/work/m4'; os.makedirs(out, exist_ok=True)
+    out = M4; os.makedirs(out, exist_ok=True)
     srcs = []
     for l in open(swaps):
         f = l.split()

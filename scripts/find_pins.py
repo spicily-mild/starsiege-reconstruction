@@ -10,11 +10,12 @@ retail by its bytes (fixups masked). A unique hit outside every swapped range ->
 usage: .venv/bin/python scripts/find_pins.py OBJNAME [SWAPS=work/m4/all.swaps] [--apply]   (OBJNAME e.g. simev)"""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c, obj_externs
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if not args: sys.exit(__doc__)
-name = args[0]; swf = args[1] if len(args) > 1 else ROOT + '/work/m4/all.swaps'
+name = args[0]; swf = args[1] if len(args) > 1 else M4 + '/all.swaps'
 sw = []
 for l in open(swf):
     f = l.split()
@@ -32,7 +33,7 @@ for o in objs[:objs.index(me)]:
     except Exception: pass
 cand = {n: L for n, L in mine.items() if n not in earlier and L}
 # ranges of the swapped objects in retail (from the last relink log, if present)
-log = open(ROOT + '/work/m4/all.log', errors='replace').read() if os.path.exists(ROOT + '/work/m4/all.log') else ''
+log = open(M4 + '/all.log', errors='replace').read() if os.path.exists(M4 + '/all.log') else ''
 rng = [(int(a, 16), int(b, 16), n) for n, a, b in re.findall(r'^SWAP (\S+?)\.obj: text \[(0x[0-9a-f]+), (0x[0-9a-f]+)\)', log, re.M)]
 rng += [(int(a, 16), int(b, 16), n + ' data') for n, a, b in re.findall(r'^SWAP (\S+?)\.obj: text \[[^]]*\) data \[(0x[0-9a-f]+), (0x[0-9a-f]+)\)', log, re.M)]
 d, secs = c.load_exe(); reg = {b: (sz, rp) for b, sz, rp in secs}

@@ -4,6 +4,7 @@ Prints: swap list sizes, the last integration relink's verdict and age, bytes fr
 headline (tools/ssdiff status), per-function totals (tables/tu_report.csv), compile coverage, and the state of both git repos."""
 import os, re, csv, subprocess, sys, time, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 def run(*a, cwd=None):
     r = subprocess.run(a, capture_output=True, text=True, cwd=cwd); return (r.stdout or r.stderr).strip()
 def active(p):
@@ -13,7 +14,7 @@ def parked(p):
 print('swaps.txt: %d active, %d parked | swaps_batch_wip.txt: %d active, %d parked | swaps.txt %s the last commit'
       % (active('tools/swaps.txt'), parked('tools/swaps.txt'), active('tools/swaps_batch_wip.txt'), parked('tools/swaps_batch_wip.txt'),
          'differs from' if run('git', 'status', '--porcelain', 'tools/swaps.txt') else 'equals'))
-log = 'work/m4/all.log'
+log = M4R + '/all.log'
 if os.path.exists(log):
     t = open(log, errors='replace').read(); v = re.findall(r'^VERDICT: .*$', t, re.M)
     n = len(re.findall(r'^SWAP \S+: text', t, re.M))

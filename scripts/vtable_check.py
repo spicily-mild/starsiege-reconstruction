@@ -17,13 +17,14 @@ usage (repo root): .venv/bin/python -I scripts/vtable_check.py NAME [CLASS-SUBST
   Slot counts that differ (a virtual added or removed in the class or a base) are reported first; slots then shift."""
 import csv, os, struct, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 sys.path.insert(0, ROOT + '/scripts')
 import obj_externs as oe, calibrate as c
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if not args: sys.exit(__doc__)
 name = args[0]; want = args[1] if len(args) > 1 else ''; show_all = '--all' in sys.argv
-obj = name if name.endswith('.obj') else ROOT + '/work/m4/%s.obj' % name
+obj = name if name.endswith('.obj') else M4 + '/%s.obj' % name
 name = os.path.basename(obj)[:-4]
 
 rows = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/tu_report.py', os.path.dirname(os.path.abspath(obj)), '--file', name],

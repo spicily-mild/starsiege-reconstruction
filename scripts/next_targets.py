@@ -11,6 +11,7 @@ usage (repo root): .venv/bin/python -I scripts/next_targets.py [--top N] [--all]
   A file is done only when it is in tools/swaps.txt and `tools/check_state --full` passes."""
 import concurrent.futures, csv, glob, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 top = int(sys.argv[sys.argv.index('--top') + 1]) if '--top' in sys.argv else 30
 if '--all' in sys.argv: top = 10 ** 6
 refresh = '--no-refresh' not in sys.argv
@@ -35,9 +36,9 @@ for r in csv.DictReader(open(tab)):
 
 recon = {os.path.basename(p)[:-4]: p for p in glob.glob(ROOT + '/recon/*/code/*.cpp')}
 def live(name):
-    obj = ROOT + '/work/m4/%s.obj' % name
+    obj = M4 + '/%s.obj' % name
     if not os.path.exists(obj): return name, None, 'no obj'
-    out = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/tu_report.py', ROOT + '/work/m4', '--file', name],
+    out = subprocess.run([ROOT + '/.venv/bin/python', '-I', ROOT + '/scripts/tu_report.py', M4, '--file', name],
                          capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
     rows = []
     for l in out[1:]:

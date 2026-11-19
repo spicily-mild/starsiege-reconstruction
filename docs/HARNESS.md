@@ -95,3 +95,15 @@ string literals only if its data ends on a dword boundary in retail. Borland put
 strings of template communals (emitted at the end of the file) after them, so the last literals before those can end mid-dword.
 Leave out the functions that own such literals (the pilot keeps two constructors under `#if 0` in `PlayerManager_p3.cpp`) or cut
 where the data is aligned. Declarations shared by several partial files of one 1999 file go in a header in `recon/include`.
+
+## Parallel agents (2026-11-18, tenth session)
+Each agent sets `SS_WORK=work/<name>` (exactly one level below `work/`) in its shell. Then `tools/check_state`, `port_file.py`,
+`try_variants.py`, `next_targets.py`, `swap_bisect.py`, `relink_triage.py` and the other scripts that used `work/m4` use that folder
+for objects, logs and swap lists, and the relinks write to `work/<name>/relink` (`SS_RELINK` overrides it). `SS_SWAPS=<file>` makes
+`check_state` check another swaps list (an agent's copy of `tools/swaps.txt` with its own line). `check_state` runs one at a time
+(`flock` on `work/.check_state.flock`; a second run waits up to 30 min; about 35 s warm, 70 s for a cold agent folder), so the
+shared outputs (`work/cache`, the stage-1/2 tests) are never written twice at once. Only the default `work/m4` run syncs
+`tables/match_status.csv`: the lead merges agents' swaps lines into `tools/swaps.txt` and runs the gate. Tested: a default and an
+`SS_WORK=work/agentA` run started together both gave ALL CHECKS PASSED, the second after the first, table unchanged by the agent run.
+`tools/tool_compare.py` keeps its own `work/dbg`. The guard hook still keys on `work/.check_state.lock` (any run blocks edits to
+`recon/include` and the delinker, since every run reads them).

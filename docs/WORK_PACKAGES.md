@@ -45,7 +45,7 @@ stood before the rewrite"; nothing in them is left to do.
 | G1 | the `functional` status: **DONE** (`tables/functional.csv`, read by `ssdiff status --from-relink`) | 1 function recorded (0x41c5e4) |
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
-| H1 | agents and parallel work (§4 below) | before agent teams are next used |
+| H1 | agents and parallel work: **DONE** (agent definitions, per-agent work folders, flock) | tested with two runs at once |
 
 ### F1. Function-granular swaps: DONE 2026-11-18 (tenth session; rules in `HARNESS.md`, last section)
 Goal: a file whose functions are only partly reconstructed can still be integration-verified. A swaps line names a recon source
@@ -108,7 +108,7 @@ an experiment. Stop rule: two experiments without a lead, record and park.
 | item | what | when |
 |---|---|---|
 | Agent definitions (H1) | DONE 2026-11-18: matcher and verifier describe the backport-skill loop and the check_state gate; toolchain owns the delinker and linker rules; splitter marked superseded (file kept). | - |
-| Parallel agents (H1) | `work/m4` is hard-coded in 8 scripts; `check_state` has one lock file. Needs a work-folder parameter and `flock`. | with the item above |
+| Parallel agents (H1) | DONE 2026-11-18: `SS_WORK`/`SS_SWAPS`/`SS_RELINK` and a `flock` in `check_state` (`HARNESS.md`, Parallel agents). | - |
 | 1999 differences | DONE 2026-11-18: the prose of `HANDOFF_MATCHING.md` §6 is in `tables/differences_1999.csv` (22 rows, evidence from the recon comments) | - |
 | Communals in `tu_report.py` | inline and template functions are checked only by the relink | when a relink failure points at one |
 | Split map for engine class runs | tie the unnamed engine class runs (Redbook, DebriefDelegate, ...) to files | after F1 (partial files need no file name) |

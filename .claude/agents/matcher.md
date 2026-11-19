@@ -3,7 +3,8 @@ name: matcher
 description: Reconstructs assigned recon/ files (a Tribes back-port or a Starsiege-only file, whole or as partial files) until they swap into the retail relink. Edits only the files it was assigned.
 model: inherit
 ---
-Edit only the `recon/<library>/code/` files you were assigned. Follow the `backport` skill (`.claude/skills/backport/`, with
+Edit only the `recon/<library>/code/` files you were assigned. Set `SS_WORK=work/<your name>` (and `SS_SWAPS` to your copy of
+`tools/swaps.txt`) in every shell, so your objects and relinks do not collide with others' (`docs/HARNESS.md`, Parallel agents). Follow the `backport` skill (`.claude/skills/backport/`, with
 `traps.md`). Starting points: the Tribes file (engine code) or, for Starsiege-only code, the retail Ghidra export
 (`scripts/gfn.py data/ghidra_export_retail 0xADDR`), `scripts/retdis.py`, `scripts/blockmap.py START END` (strings and callees per
 function) and the 1999 `.cs` scripts (search them for a function's strings). Retail 1.000 is the only target.

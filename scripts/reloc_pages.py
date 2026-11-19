@@ -8,6 +8,8 @@ and the order difference is a property of the delinked stand-ins. A fully covere
 fixup targets or fixup order differ from the 1999 object even though its bytes match."""
 import sys, os, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
+RRR = os.environ.get('SS_RELINK', 'work/retail_relink').rstrip('/')   # relink output folder (per agent when SS_WORK is set)
 sys.path.insert(0, ROOT + '/scripts')
 import delink, calibrate as c
 
@@ -21,7 +23,7 @@ rng = []
 for l in open(ROOT + '/tools/swaps.txt'):
     if l.startswith('#') or not l.strip(): continue
     # KEY=HEX tokens (e.g. _BSS=75d9c0) are not a _DATA address
-    p = [x for x in l.split('#')[0].split() if '=' not in x]; n = os.path.basename(p[0]).rsplit('.', 1)[0]; obj = ROOT + '/work/m4/%s.obj' % n
+    p = [x for x in l.split('#')[0].split() if '=' not in x]; n = os.path.basename(p[0]).rsplit('.', 1)[0]; obj = M4 + '/%s.obj' % n
     if not os.path.exists(obj): continue
     pubs, segs, fix, names = c.parse_omf(obj)
     for si, sn in names.items():

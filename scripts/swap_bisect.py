@@ -12,6 +12,7 @@ Then: `python3 -I scripts/relink_triage.py --dir work/m4/bisect` reads the last 
 Not while tools/check_state runs (both use work/retail_relink). Written in the eighth session (2026-11-18) after bisecting by hand."""
 import os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 os.chdir(ROOT)
 
 def active(text):
@@ -28,19 +29,19 @@ def main(argv):
     old = {tuple(f) for f in active(subprocess.run(['git', 'show', 'HEAD:tools/swaps.txt'], capture_output=True, text=True).stdout)}
     cand = [os.path.basename(f[0])[:-4] for f in cur if tuple(f) not in old and os.path.isfile(f[0])]
     print('%d candidate(s): %s' % (len(cand), ' '.join(cand) or '-'))
-    os.makedirs('work/m4/bisect', exist_ok=True)
+    os.makedirs(M4R + '/bisect', exist_ok=True)
     tries = [0]
     def run(names):
-        tries[0] += 1; sw = 'work/m4/bisect_%d.swaps' % tries[0]; log = 'work/m4/bisect_%d.log' % tries[0]
-        lines = ['work/m4/m_matf.obj _TEXT=64d6b0 _DATA=0'] if os.path.exists('work/m4/m_matf.obj') else []
+        tries[0] += 1; sw = M4R + '/bisect_%d.swaps' % tries[0]; log = M4R + '/bisect_%d.log' % tries[0]
+        lines = [M4R + '/m_matf.obj _TEXT=64d6b0 _DATA=0'] if os.path.exists(M4R + '/m_matf.obj') else []
         for f in cur:
             n = os.path.basename(f[0])[:-4]
             if not os.path.isfile(f[0]) or (n in cand and n not in names): continue
-            if not os.path.exists('work/m4/%s.obj' % n): print('  no work/m4/%s.obj: run scripts/port_file.py %s first' % (n, n)); return None
-            lines.append('work/m4/%s.obj _TEXT=%s%s' % (n, f[1], ''.join(' ' + x if '=' in x else ' _DATA=' + x for x in f[2:])))   # [_DATA] [KEY=HEX ...]
+            if not os.path.exists(M4R + '/%s.obj' % n): print('  no work/m4/%s.obj: run scripts/port_file.py %s first' % (n, n)); return None
+            lines.append(M4R + '/%s.obj _TEXT=%s%s' % (n, f[1], ''.join(' ' + x if '=' in x else ' _DATA=' + x for x in f[2:])))   # [_DATA] [KEY=HEX ...]
         open(sw, 'w').write('\n'.join(lines) + '\n'); t = time.time()
         out = subprocess.run([sys.executable, '-I', 'scripts/delink_retail.py', '--swaps', sw], capture_output=True, text=True)
-        txt = out.stdout + out.stderr; open(log, 'w').write(txt); open('work/m4/bisect/all.log', 'w').write(txt)
+        txt = out.stdout + out.stderr; open(log, 'w').write(txt); open(M4R + '/bisect/all.log', 'w').write(txt)
         ok = bool(re.search(r'^VERDICT: .*, 0 of them outside \.reloc', txt, re.M))
         why = 'PASS' if ok else ' | '.join(l.strip()[:150] for l in re.findall(r'^(?:VERDICT: .*|SWAP FAILED .*| +Error: .*)$', txt, re.M)[:2]) or 'no verdict (see the log)'
         print('  try %d (%d swaps, %d s) [%s]: %s' % (tries[0], len(lines), time.time() - t, ' '.join(names) or 'committed only', why))

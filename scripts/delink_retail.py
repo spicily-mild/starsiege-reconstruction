@@ -14,6 +14,8 @@ if __name__ != '__main__':                                          # eighth ses
     raise ImportError('delink_retail.py is a script: importing it would run the delinker and the relink. '   # delinker and relink as a side effect
                       'Use delink.PE(exe) for the PE reader and obj_externs / omf_communal for the object helpers.')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
+RRR = os.environ.get('SS_RELINK', 'work/retail_relink').rstrip('/')   # relink output folder (per agent when SS_WORK is set)
 sys.path.insert(0, ROOT + '/scripts')
 import delink, libsyms as L
 
@@ -358,7 +360,7 @@ if swaps:
     for j in range(1, len(swaps)): assert swaps[j]['tlo'] >= swaps[j - 1]['tnext'], 'overlapping swaps'
     cut = tuple(w['tlo'] for w in swaps)
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
-warn = []; misses = []; W = ROOT + '/work/retail_relink'; os.makedirs(W, exist_ok=True)
+warn = []; misses = []; W = os.path.join(ROOT, RRR); os.makedirs(W, exist_ok=True)
 if cut is None:
     segments = [S('_TEXT', 'CODE', 0xA9, TEXT0, TEXT1 - TEXT0, sweep=sweep), S('_DATA', 'DATA', 0xA9, DATA0, DATA1 - DATA0),
                 S('_BSS', 'BSS', 0xA9, BSS0, BSS1 - BSS0, bss=True),

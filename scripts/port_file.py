@@ -15,6 +15,7 @@ the data address; otherwise the base(s) the code fixups imply and the first diff
 Next step after that: tools/check_state --m4 while iterating, tools/check_state --full before a commit."""
 import glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
 PY = ROOT + '/.venv/bin/python'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if not args: sys.exit(__doc__)
@@ -43,13 +44,13 @@ src = src[0]; rel = os.path.relpath(src, ROOT); name = os.path.basename(src)[:-4
 
 r = subprocess.run([PY, ROOT + '/scripts/recon_build.py', src], capture_output=True, text=True)
 if r.returncode:
-    log = ROOT + '/work/m4/%s.log' % name
+    log = M4 + '/%s.log' % name
     lines = open(log, errors='replace').read().splitlines() if os.path.exists(log) else []
     err = [l for l in lines if re.search(r'\b(Error|Fatal)\b', l)]
     print('COMPILE FAILED: %s (%d errors; log %s)' % (rel, len(err), os.path.relpath(log, ROOT)))
     print('\n'.join(l.strip()[:200] for l in err[:15])); sys.exit(1)
 
-cmd = [PY, ROOT + '/scripts/tu_report.py', ROOT + '/work/m4', '--file', name] + [a for a in sys.argv if a in ('--disp', '--disp-all')]
+cmd = [PY, ROOT + '/scripts/tu_report.py', M4, '--file', name] + [a for a in sys.argv if a in ('--disp', '--disp-all')]
 out = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
 rows = [l for l in out[1:] if re.search(r'\s(EXACT|CALLS|DIFF|UNPLACED)\s', l)]
 rest = [l for l in out[1:] if l not in rows]
@@ -59,7 +60,7 @@ if out and (bad or '--all' in sys.argv):
     print(out[0]); print('\n'.join(rows if '--all' in sys.argv else bad))
 if any(l.strip() for l in rest): print('\n'.join(rest))
 
-fw = subprocess.run([PY, ROOT + '/scripts/find_whole.py', ROOT + '/work/m4', name], capture_output=True, text=True).stdout.strip()
+fw = subprocess.run([PY, ROOT + '/scripts/find_whole.py', M4, name], capture_output=True, text=True).stdout.strip()
 print(fw)
 m = re.match(r'WHOLE\s+\S+\s+_TEXT (\S+)\s+_DATA (\S+)', fw)
 
@@ -67,7 +68,7 @@ def place_data(text_addr):
     """_DATA occurs several times (e.g. a header string every file has): keep the hits between the neighbouring swapped files'
     data (data follows code order), then prefer the hit whose relocated dwords point where the file's own retail code points."""
     sys.path.insert(0, ROOT + '/scripts'); import calibrate as c
-    pubs, segs, fix, names = c.parse_omf(ROOT + '/work/m4/%s.obj' % name)
+    pubs, segs, fix, names = c.parse_omf(M4 + '/%s.obj' % name)
     seg = {sn: si for si, sn in names.items()}
     dat, tx = bytes(segs[seg['_DATA']]), bytes(segs[seg['_TEXT']])
     exe = c.load_exe(); d, secs = exe; reg = {b: (sz, rp) for b, sz, rp in secs}
@@ -105,7 +106,7 @@ seg_text, seg_data = (m.group(1), m.group(2)) if m else (None, None)
 def place_o3():
     """-> not None when nothing references the object's _DATA (quirk O3; data_help below handles it)."""
     sys.path.insert(0, ROOT + '/scripts'); import omf_communal
-    return omf_communal.strip_unreferenced_data(ROOT + '/work/m4/%s.obj' % name)
+    return omf_communal.strip_unreferenced_data(M4 + '/%s.obj' % name)
 mt = re.match(r'\s*\S+\s+_TEXT ([0-9a-f]+)\s+_DATA x\d+', fw)
 if not m and mt and not bad and place_o3() is None:                     # code whole, data ambiguous: place it by neighbours/pointers
     da = place_data(int(mt.group(1), 16))
@@ -116,7 +117,7 @@ def data_help(text_addr):
     out; the swaps line names the file's own vtable), or the 1999 file's data differs: print the base(s) its code fixups imply and
     the first difference at each, with the global that sits there. -> data address for the swaps line, '' for none, None if unknown."""
     sys.path.insert(0, ROOT + '/scripts'); import obj_externs as oe, omf_communal as oc, obj_data, delink
-    obj = ROOT + '/work/m4/%s.obj' % name; pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
+    obj = M4 + '/%s.obj' % name; pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
     lo, hi = 0x6b4000, 1 << 32                                           # neighbours in tools/swaps.txt, by _TEXT address
     for l in open(ROOT + '/tools/swaps.txt'):
         f = l.split('#')[0].split()
@@ -126,7 +127,7 @@ def data_help(text_addr):
         elif t > text_addr: hi = min(hi, da)
     r = oc.strip_unreferenced_data(obj)
     if r:
-        tmp = ROOT + '/work/m4/o3'; os.makedirs(tmp, exist_ok=True); o2 = tmp + '/%s.obj' % name; open(o2, 'wb').write(r[0])
+        tmp = M4 + '/o3'; os.makedirs(tmp, exist_ok=True); o2 = tmp + '/%s.obj' % name; open(o2, 'wb').write(r[0])
         oe.layout(o2); comm = dict(oe.layout.communals)
         found, _ = oe.resolve(o2, {'_TEXT': text_addr}, pe)
         own = sorted((min(v), n) for n, v in found.items() if n in comm and v and lo <= min(v) < hi)
@@ -150,7 +151,7 @@ def data_help(text_addr):
 mn = re.search(r'_TEXT ([0-9a-f]+)\s+_DATA (\S+)', fw)
 if mn and not bad:
     sys.path.insert(0, ROOT + '/scripts'); import omf_communal as _oc
-    o3 = _oc.strip_unreferenced_data(ROOT + '/work/m4/%s.obj' % name) is not None    # O3 overrides any byte hit of its unused literal
+    o3 = _oc.strip_unreferenced_data(M4 + '/%s.obj' % name) is not None    # O3 overrides any byte hit of its unused literal
     if o3 or not seg_data:
         dh = data_help(int(mn.group(1), 16))
         if dh is not None: seg_text, seg_data = mn.group(1), dh or '-'
