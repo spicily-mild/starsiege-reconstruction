@@ -716,6 +716,17 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     layout as simGuiComboBox. Parked with that reason.
   `check_state --full`: ALL CHECKS PASSED, 208 files, 792639 B = 28.57% of game code; `reloc_pages.py`: 84 of 84.
 
+## 2026-11-18: paragraphs of STATUS.md about the seventh session, moved here at the eighth session's handoff
+**What changed this session** (details: `PROGRESS_LOG.md`, entries dated seventh session; `tables/differences_1999.csv`).
+- Seven files swapped in (179 -> 186): ts_partInstance, simMovement, SimPartDebris, LSEditor, ts_shapeInst (iterative node
+  animate/render with a static stack, translation push in `TransformStack`), simdebris, volstrm (1999 `" VOL"` volume format).
+- 1999 layouts in private headers: `TS::ShapeInstance` (one more flag byte), `SimTerrain` (RenderImage without two pointers,
+  a sky pointer at +0x69c), `LandScape::parseScript` (one argument). Old escalations 1, 2 and 5 are closed.
+- The Dynamix tool binaries are debug builds (makefile `dbCPPFLAGS` + `-r-`); indexed in `tables/tool_index.csv`: core,
+  graphics and interior files only, so no help for GUI, terrain or editor code.
+- Tools: `next_targets.py`, `vtable_check.py`, `funcdiff.py -s/-S/--slots`, `xref.py`, `objdis.py`, `status_update.py`,
+  `tool_index.py`, multi-file `try_variants.py` (`docs/HARNESS.md`, last section). Backport and handoff skills rewritten for them.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

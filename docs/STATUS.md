@@ -1,17 +1,13 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Eighth session (2026-11-18), in progress.** Done and committed: E2 solved as quirk O3 (retail has no `_DATA` for an object whose
-`_DATA` nothing references; the relink leaves it out, owner's decision), 15 files in (186 -> 201); ILINK32 record limit found and
-avoided (quirk L8); simTerrain in, 62 of 62 (202); simPalette (1999 message text), redbook, grdHRLM,
-simInteriorGrouping in (206); MissionEditor in, 71 of 71 (207; a third `SimGame` static flag, name guessed); polyBSPClip in (208);
-new tools `swap_bisect.py`, `port_file.py --apply` (HARNESS, last section); `port_file.py` and `relink_triage.py` explain data and linker failures now. `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
-`CLAUDE.md`. Before that: **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
-one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
+**Handoff (2026-11-18, end of the eighth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 208 files in
+one relink, identical to retail outside `.reloc`.
+Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 207 active, 8 parked | swaps_batch_wip.txt: 207 active, 8 parked
-- last relink (2026-11-18 19:11, 208 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 19:16, 208 swapped files): PASS, identical outside .reloc
 - from source: 208 files: 792639 B = 28.57% of game code, 75553 B = 18.04% of game data from source
 - status table: functions: lib 701, matching 4334, unstarted 8341
 - status table: BYTES matching: 752594 of 2774280 reconstructable (27.128%); libraries (linked from the original .lib) 54008 B excluded
@@ -21,45 +17,51 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
-**Owner's standing instructions (seventh session; also in `CLAUDE.md`).** Retail 1.000 is the only target; every other build
-is reference only. Work in small chunks (one result, full check, commit). High-value targets first
-(`scripts/next_targets.py`). Class layouts are decided from retail evidence by the model; they need no owner answer.
+**Owner's standing instructions (also in `CLAUDE.md`).** Retail 1.000 is the only target. Small chunks (one result, full check,
+commit). High-value targets first (`scripts/next_targets.py`). Class layouts are decided from retail evidence by the model.
+New this session: Tribes is the main reference for developer intent and may be quoted in local docs (nothing from `tribes/` or
+`recon/` leaves the machine without the owner); the relink may leave out a swapped object's unreferenced `_DATA` (quirk O3).
+Practice the owner asked for this session: fix tools and skills that caused friction before the handoff (handoff skill, step 0).
 
-**What changed this session** (details: `PROGRESS_LOG.md`, entries dated seventh session; `tables/differences_1999.csv`).
-- Seven files swapped in (179 -> 186): ts_partInstance, simMovement, SimPartDebris, LSEditor, ts_shapeInst (iterative node
-  animate/render with a static stack, translation push in `TransformStack`), simdebris, volstrm (1999 `" VOL"` volume format).
-- 1999 layouts in private headers: `TS::ShapeInstance` (one more flag byte), `SimTerrain` (RenderImage without two pointers,
-  a sky pointer at +0x69c), `LandScape::parseScript` (one argument). Old escalations 1, 2 and 5 are closed.
-- The Dynamix tool binaries are debug builds (makefile `dbCPPFLAGS` + `-r-`); indexed in `tables/tool_index.csv`: core,
-  graphics and interior files only, so no help for GUI, terrain or editor code.
-- Tools: `next_targets.py`, `vtable_check.py`, `funcdiff.py -s/-S/--slots`, `xref.py`, `objdis.py`, `status_update.py`,
-  `tool_index.py`, multi-file `try_variants.py` (`docs/HARNESS.md`, last section). Backport and handoff skills rewritten for them.
+**What changed this session** (details: `PROGRESS_LOG.md`, entries dated eighth session; `tables/differences_1999.csv`).
+- 22 files swapped in (186 -> 208). O3: 15 files whose only data was an unused header literal, then redbook, grdHRLM and
+  simInteriorGrouping (blocked by wrongly placed O3 neighbours). simTerrain (the original `findObject` line; no
+  `gRenderSimTerrain`), simPalette (1999 message text), MissionEditor (a third `SimGame` static flag at 0x6ed60e, declared as
+  `isContainerRender` in a private `simGame.h`: the name is a guess; `typeid` class name in `onCommand`), polyBSPClip.
+- Quirks: O3 solved and modelled (`omf_communal.strip_unreferenced_data`); L8 new (ILINK32 fails on a record of 32768 B or more;
+  the delinker splits EXTDEF/PUBDEF).
+- Tools (`docs/HARNESS.md`, last section): `port_file.py` explains a data mismatch and has `--apply`; `swap_bisect.py`;
+  `relink_triage.py` knows the two ILINK32 errors and lists bytes differing inside swapped files; `vtable_check.py` compares
+  every sub-table; `obj_data.py`; `delink_retail.py` refuses import. Backport skill and `traps.md` updated.
 
-**Parked near misses** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`).
+**Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
+- simGuiPersTags, 27 of 27: three class sizes in type descriptors (`SimGui::MatrixCtrl` 620 in retail, 652 compiled); waits on the
+  `SimGui::ScrollCtrl` layout below.
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
-- SimPlaceContainer: code 10 of 10, `_DATA` is the shared-string case.
+- Not re-tried since the tools changed: simCollideable, BayesChance (no data address: give the vtable or the next file's, as
+  for the O3 files), SSSimObjectPersTags, itrmetrics, simObjectPersTags ("placement fails"), shellOpenPlugin (trap 17).
 
 **Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` is 612 B in retail, 644 compiled
-(`MatrixCtrl` 620 vs 652). It blocks simGuiPersTags (27 of 27, only three class sizes in type descriptors differ) and simGuiComboBox.
-The class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py
-NAME --disp-all`, then `xref.py --member`.
+(`MatrixCtrl` 620 vs 652); it blocks simGuiPersTags and simGuiComboBox. The class `TedWindow` reads (tedwindow, probably
+`SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
-1. DONE this session: O3 and the files that waited on it (PROGRESS_LOG, eighth session).
-2. DONE this session: simTerrain (original `findObject` line; no `gRenderSimTerrain` in 1999).
-3. DONE this session: MissionEditor.
-4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
-5. The two open layouts above: `SimGui::ScrollCtrl` FIRST (it now blocks two files with exact code), then tedwindow.
-6. Move the earlier 1999 differences (prose in `HANDOFF_MATCHING.md` §6 and PROGRESS_LOG) into `tables/differences_1999.csv`;
-   E1 (pilot on a Starsiege-only file, plan §0a M5b); `WORK_PACKAGES.md` §4.
+1. Cheap first: re-try the six parked files of the last "Parked" line with `port_file.py NAME --apply`, then
+   `swap_bisect.py --auto` and `relink_triage.py --dir work/m4/bisect` (polyBSPClip came in that way).
+2. The 1999 `SimGui::ScrollCtrl` layout (32 bytes smaller): unlocks simGuiPersTags (2.4 KB, code exact) and simGuiComboBox.
+3. simContainer (5 to fix; its render-context function 0x57b2c4 sets `SimGame::isContainerRender`, which explains one of them).
+4. E1, the pilot on a Starsiege-only file (plan §0a M5b): about 53% of the code has no Tribes file and nothing of it has been
+   tried. The owner's aim (the lost Starsiege-only files) makes this more important than its place in the old list.
+5. The top of `next_targets.py` (SimGuiTextFormat, simGuiTextEdit, simVolumetric, ...); simCoordDB's 1999 `findIntersections`.
+6. tedwindow's layout; the earlier 1999 differences (prose in `HANDOFF_MATCHING.md` §6) into `tables/differences_1999.csv`.
 
 **Where things are** (all git-ignored): `data/builds` (15 game builds), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj_retail` (retail, use this), `ghidra/proj` (1.004), listings in `data/archive_lists/`; `work/` holds the
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** Commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
-one disk; `tools/make_transfer_bundle.sh` exists).
+**Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
+one disk; `tools/make_transfer_bundle.sh` exists). Is `isContainerRender` an acceptable guessed name, or does the owner know it?
 **Disk:** 936G free.

@@ -5,6 +5,9 @@ description: End-of-session routine for the Starsiege project - verify the commi
 
 # Handoff (end of a session or a milestone)
 
+0. **Tools and skills first** (practice since the eighth session, 2026-11-18, when the owner asked for it before the handoff). If the session met friction (a tool that gave no reason, a hand-written check
+   that will be needed again, a skill line that is now wrong), fix the tool or the skill before handing off, test it on the case that
+   exposed it, and list it in `docs/HARNESS.md` (last section). A throwaway script used three times becomes a `scripts/` tool.
 1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
    and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
    background; it must end with `ALL CHECKS PASSED` and the line `, 0 of them outside .reloc` (with the comma). A passing `--full` also

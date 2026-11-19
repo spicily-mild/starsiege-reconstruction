@@ -162,8 +162,8 @@ placement pass. For E2: the header string is never referenced by the code of the
 - **E1** pilot (plan §0a, M5b): candidates are the event classes with a pack/unpack pair between 0x420fa8 and 0x422764
   (`MissionInfoEvent`, `ServerPriorityMessageEvent`, `PlayerReadyEvent`, ...); probably one source file. Their decompiled code is
   in `data/ghidra_export_retail` (A2).
-- **E2** why some files have no shared-string copy (precompiled headers? a 1999 header difference?) and what kept unreferenced
-  code in the 1999 link. C1's tool binaries may show whether those strings exist in other 1999 builds of the same files.
+- **E2**: the shared-string part is DONE (2026-11-18, eighth session: quirk O3, an unreferenced `_DATA` has no copy in retail; the relink
+  leaves it out, owner's decision; 18 files came in). Still open: what kept unreferenced code in the 1999 link (quirk L3).
 
 ## 4. Proposed in the 2026-11-18 reviews, agreed or noted, NOT done and not packaged above (so they are not lost)
 | item | what | when |

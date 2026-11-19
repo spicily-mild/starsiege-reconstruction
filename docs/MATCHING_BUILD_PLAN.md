@@ -7,8 +7,8 @@ Everything produced under this plan is a **reconstruction**: newly written C++ t
 ## 0a. Current state and order of work (revised 2026-11-18; read this first, the rest is reference)
 
 **Where we are.** M0 (toolchain), M2 (the retail exe relinks from delinked objects and runs) and M4 (first swaps) are met. M5 is in
-progress: 169 source files replace their bytes in one relink that is identical outside `.reloc` (20.72% of game code; figures in
-`STATUS.md`). §1-§3 below are done and kept as the record of how; §4 and §6a/§6b describe machinery that is only partly built.
+progress: the source files in `tools/swaps.txt` replace their bytes in one relink that is identical outside `.reloc` (count and
+percentage: the figures block of `STATUS.md`). §1-§3 below are done and kept as the record of how; §4 and §6a/§6b describe machinery that is only partly built.
 
 **What changed in the plan, and why.**
 1. **The unit of work for Tribes-derived code is the whole file**, not the function: copy the Tribes file, back-port it to the 1999
@@ -18,7 +18,7 @@ progress: 169 source files replace their bytes in one relink that is identical o
 2. **Data and linker layout is its own track (milestone M5a).** Every blocker since M4 was about data or the linker, not code
    generation: communal ownership, objects the linker drops, vtables matched by bytes, shared-string `_DATA`. The rules are collected
    in `docs/BORLAND_QUIRKS.md` §2-§3; each new one gets a check in the delinker's placement pass (`--prep-only`) so it fails in
-   seconds instead of as a shift after a relink. Open: quirks L3 and O3.
+   seconds instead of as a shift after a relink. O3 is solved and modelled (2026-11-18, eighth session); open: quirk L3.
 3. **De-risk the half without source early (milestone M5b, a pilot).** The split map has 1,295,764 B of engine code against
    1,212,544 B of game code plus 266,244 B unassigned: about 53% of the code has no Tribes file to start from, and nothing of it
    has been tried. Pilot: pick ONE small, understood Starsiege-only file (a class with a handful of functions), rebuild it whole

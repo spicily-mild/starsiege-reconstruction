@@ -19,7 +19,8 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - Long-running or noisy commands write to a log file; show only the summary (`| tail -20`).
 - When a sweep or experiment repeats, write a script that runs all of it and prints one table,
   instead of many separate tool calls. Existing ones (`docs/HARNESS.md`, last section): `scripts/next_targets.py` (which file
-  next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`.
+  next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
+  `relink_triage.py`, `obj_data.py`.
 - At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
 
 ## Rules (set by the owner; keep them)

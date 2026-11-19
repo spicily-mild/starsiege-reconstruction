@@ -1,4 +1,4 @@
-# Prompt for the next session (written 2026-11-18, end of the seventh session)
+# Prompt for the next session (written 2026-11-18, end of the eighth session)
 
 Start Claude Code inside WSL2 Ubuntu (`wsl`, then `cd ~/claude/transfer/linux_kit/starsiege && claude`) and paste the block below.
 It holds no figures on purpose: they are in `docs/STATUS.md`, written by `python3 -I scripts/status_update.py`.
@@ -15,7 +15,7 @@ ALL CHECKS PASSED and the line with ", 0 of them outside .reloc" (with the comma
 `python3 -I scripts/relink_triage.py`, report what it shows, and change nothing else.
 
 Then work down the "Next" list in docs/STATUS.md with the backport skill (its loop names the tools: next_targets.py,
-port_file.py, vtable_check.py, funcdiff.py -s/--slots, xref.py, try_variants.py). Rules of work: retail 1.000 is the only
+port_file.py [--apply], vtable_check.py, funcdiff.py -s/--slots, xref.py, try_variants.py, swap_bisect.py, relink_triage.py). Rules of work: retail 1.000 is the only
 target; small chunks (one result, full check, commit both repos, then the next); high-value targets first; a class layout is
 decided from retail evidence and written into a private header copy with the evidence in a comment; when two rounds of
 variants do not move the first difference, park the file with its reason and take the next one. Every claim needs the tool
