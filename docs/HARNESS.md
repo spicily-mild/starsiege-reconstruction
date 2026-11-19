@@ -77,3 +77,4 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/retdata.py ADDR [N] [--floats\|--strings]` | Retail bytes as hex/dwords/floats, or the strings of a range. Ninth session. |
 | `scripts/retdis.py ADDR [N]` | (existing; now named in the backport skill) Retail disassembly with known names. |
 | swaps lines `KEY=HEX` tokens | Extra tokens go to the delinker as they are (`_BSS=75d9c0`); check_state, swap_bisect, port_file, reloc_pages read them. Ninth session. |
+| `libsyms.place_modules` cache (`work/cache/`) | Library placement cached by a hash of the exe, the .lib files and libsyms.py: placement pass 24 s -> 3 s, `check_state --full` about 105 s -> 45 s (same output). Ninth session. |

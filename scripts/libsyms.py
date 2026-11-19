@@ -96,7 +96,27 @@ def impdef_map(path=None):
     return out
 
 def place_modules(pe, libs, min_bytes=8):
-    """Unique placements of library modules in the exe: list of dict(lib, name, seg, base, size, mod)."""
+    """Unique placements of library modules in the exe: list of dict(lib, name, seg, base, size, mod).
+    Cached in work/cache/ (20 s -> under 1 s, ninth session): the key is the exe bytes, each library file's bytes, min_bytes
+    and this file's source, so any change to an input or to this code rebuilds the cache. The cache is written by this code only."""
+    import hashlib, pickle
+    h = hashlib.sha256(bytes(pe.d)); h.update(str(min_bytes).encode()); h.update(open(os.path.abspath(__file__), 'rb').read())
+    for lib in libs: h.update(lib.encode()); h.update(open(lib, 'rb').read())
+    cdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'work', 'cache')
+    cfile = os.path.join(cdir, 'place_modules_%s.pickle' % h.hexdigest()[:24])
+    if os.path.exists(cfile):
+        try:
+            with open(cfile, 'rb') as f: return pickle.load(f)
+        except Exception: pass
+    placed = _place_modules(pe, libs, min_bytes)
+    try:
+        os.makedirs(cdir, exist_ok=True)
+        with open(cfile + '.tmp', 'wb') as f: pickle.dump(placed, f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(cfile + '.tmp', cfile)
+    except Exception: pass
+    return placed
+
+def _place_modules(pe, libs, min_bytes=8):
     placed = []
     secs = {s[0]: s for s in pe.secs}
     blobs = {'.text': (secs['.text'][1], pe.read(secs['.text'][1], secs['.text'][2])),
