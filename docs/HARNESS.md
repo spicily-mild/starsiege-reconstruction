@@ -61,6 +61,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/next_targets.py` | Which file next: every file not in the relink, ranked by retail bytes per function still to fix, parked reason beside it. |
 | `scripts/vtable_check.py NAME` | Is each virtual function where the report placed it? Compiled vtable slots against retail's (`MOVED`, `NEW-1999`, `GONE-1999`, slot counts). |
 | `scripts/funcdiff.py ... -s / -S / --slots` | `-s` ignores stack slots, `-S` also registers; `--slots` prints the stack-slot table compiled vs retail (order of the 1999 locals). Switch tables are one `jumptable` line. |
+| `scripts/blockmap.py START END` | One line per retail function in a range: size, name, strings it loads, named callees (map a file before reconstructing it). |
 | `scripts/xref.py 0xADDR` / `--member 0xOFF --in WHAT` | Every retail read, write, call of an address, or of a member offset inside a file, class or range. |
 | `scripts/objdis.py OBJ [SYMBOL]` | Disassembly of a Borland object with fixup targets named; without a symbol, one line per function. |
 | `scripts/try_variants.py` (`@@@ FILE` sections) | One variant can change a header and its .cpp together. |

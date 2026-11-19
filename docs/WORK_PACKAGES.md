@@ -64,6 +64,8 @@ Remaining: the 58 `PlayerManager` functions from 0x41b64c (layout from retail; `
 0x421b88, `PreLoadEvent` (28 functions), `CDAudio`, the static initializer 0x422974 (`t` objects), the template communals and the
 dtors at 0x423d24-0x423f74. Search the 1999 scripts (`data/extract/pick_nov13/data1_files/scripts/*.cs`, `data/archive/...`) for a
 function's strings first. Merge the partial files into one `PlayerManager.cpp` when it is whole. Gate: `--full` passes with it.
+Function map with roles (join 0x41cd88 `player::onAdd`, leave 0x41d61c `player::onRemove`, scoreboard, mission flow): `docs/E1B_PLAYERMANAGER_MAP.md`.
+Chat is a separate 1999 file (0x557634-0x559f34, `ChatEvent`/`ChatDispatcher`/`ChatScheduler`, plus `ChatPlugin`): a later target.
 Then plan §6a: brief generator (decompile, strings, callers, script hits, nearest Tribes file) and the size-sorted queue.
 
 ### E1. Pilot on Starsiege-only code (plan §0a M5b): DONE 2026-11-18 (tenth session), result and decision in PROGRESS_LOG

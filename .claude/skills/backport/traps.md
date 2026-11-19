@@ -74,3 +74,7 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - `funcdiff.py` shows a large function as mostly different when only the frame differs: use `-s`, then `--slots`.
 - A comment added above an assert changes its `__LINE__`: re-run `port_file.py` after editing comments in a file with asserts.
 - **`cannot place _BSS from the fixups`**: the object's BSS (a global) is referenced only by other files. Find its retail address from a caller (Ghidra export: `FUN_x(&DAT_y)`) and add `_BSS=HEX` to the swaps line (itrmetrics, `ITRMetrics` 0x75d9c0).
+
+- **1.004 addresses in old tables.** `tables/script_callbacks.csv` and `tables/console_commands.csv` hold 1.004 addresses (e.g.
+  `ChatPlugin::init` 0x5537c8 there, 0x54e168 in retail). Map them with `tables/crossbuild_1004_1000.csv` before use;
+  `tables/function_names_retail.csv` and `match_status.csv` are retail.
