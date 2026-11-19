@@ -844,3 +844,12 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 - simObjectPersTags and SSSimObjectPersTags now place (code and data whole) but each `create()` allocates a class whose 1999
   size differs: SimLight retail 352 B (ours 592; 0x5b213a), SimStarField retail 1960 B (ours 1956; 0x6a0dda). Parked with that
   reason; they wait on those two layouts.
+- simStarField ported, 20/20, and swapped in with SSSimObjectPersTags (213 -> 215). 1999 differences (retail addresses): one
+  float member more at 0xb4 (sizeof 1960; ctor 0x68f344 sets -1.0f; name `visibleDistance` is a guess: it takes the place of the
+  Tribes render's local of that name). Tribes `init` is three functions: 0x68fa74 (new; if `!IsEqual(member, d, 0.01f)` store it,
+  `STARFIELD_DISTANCE` = it x 1.15 in front of the sky, x 1.5 behind, regenerate; name `setVisibleDistance` a guess), 0x68fb00
+  `init` (looks up the terrain, returns without it; palette colours; distance from the terrain; `initialized = true`), 0x68fc10 the
+  star generation (name `generate` a guess). `render` returns while not initialised and calls the setter every frame with
+  `SimTerrain::CurrentVisibleDistance` (0x6eaa14); no terrain lookup in render. `setSortValue` sets only the sort value (a
+  ternary); `read` clears `initialized`. Private header `recon/include/simStarField.h`. 215 files, 818438 B = 29.50% of game
+  code; --full ALL CHECKS PASSED, reloc 84 of 84.

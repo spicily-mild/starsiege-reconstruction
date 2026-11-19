@@ -7,11 +7,11 @@ one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 212 active, 4 parked | swaps_batch_wip.txt: 212 active, 4 parked
-- last relink (2026-11-18 19:53, 213 swapped files): PASS, identical outside .reloc
-- from source: 213 files: 807649 B = 29.11% of game code, 82421 B = 19.68% of game data from source
-- status table: functions: lib 701, matching 4537, unstarted 8138
-- status table: BYTES matching: 767538 of 2774280 reconstructable (27.666%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 214 active, 3 parked | swaps_batch_wip.txt: 214 active, 3 parked
+- last relink (2026-11-18 20:01, 215 swapped files): PASS, identical outside .reloc
+- from source: 215 files: 818438 B = 29.50% of game code, 83773 B = 20.00% of game data from source
+- status table: functions: lib 701, matching 4596, unstarted 8079
+- status table: BYTES matching: 778042 of 2774280 reconstructable (28.045%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 <!-- figures:end -->
@@ -38,7 +38,7 @@ Practice the owner asked for this session: fix tools and skills that caused fric
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
-- simObjectPersTags / SSSimObjectPersTags: whole, wait on the 1999 SimLight (352 B, ours 592) / SimStarField (1960, ours 1956) layouts.
+- simObjectPersTags: whole, waits on the 1999 SimLight layout (retail 352 B, ours 592).
 - shellOpenPlugin (trap 17), not re-tried.
 
 **Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` done (ninth session); simGuiComboBox

@@ -88,7 +88,7 @@ recon/landscape/code/LS_Fill.cpp 5eb68c 6fe180
 recon/landscape/code/LS_Fltr.cpp 5eba60 6fe1e8
 recon/landscape/code/LS_Stack.cpp 5ef3c8 6ff1d0
 recon/landscape/code/LS_terrain.cpp 5ea0bc 
-# parked (code and data whole; its create() allocates SimStarField: retail 0x7a8 = 1960 B at 0x6a0dda, ours 1956, the 1999 SimStarField layout is 4 B larger): recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
+recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
 recon/simgui/code/SimGuiAnimateBMA.cpp 5b26e4 6f5a0c
 recon/simobjects/code/SimPathManager.cpp 5a6750 6f4d9c
 recon/gfx/code/b_draw.cpp 63b214 
@@ -218,3 +218,4 @@ recon/sim/code/simTerrain.cpp 56bfa4 6eaa00
 recon/core/code/volstrm.cpp      562568 6e9ff8
 recon/simobjects/code/MissionEditor.cpp 699ca0 718d20
 recon/simgui/code/simGuiComboBox.cpp 5cd388 6f9d14
+recon/simobjects/code/simStarField.cpp 68f2f4 716d74
