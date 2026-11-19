@@ -222,3 +222,4 @@ recon/simobjects/code/simStarField.cpp 68f2f4 716d74
 recon/simgui/code/SimGuiTextFormat.cpp 5b73b4 6f6154
 recon/simgui/code/simGuiTextEdit.cpp 5be7f0 6f6a04
 recon/simgui/code/simGuiTSCtrl.cpp 5c5508 6f918c
+recon/sim/code/simCollisionImages.cpp 5744b4 6eb130

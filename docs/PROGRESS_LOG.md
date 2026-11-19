@@ -867,3 +867,4 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   both camera constructors: the 1999 inline `TS::Camera` ctor in the private `ts_camera.h` does not clear `fTOSValid` (+0x132).
   reloc_pages.py fixed for the `_BSS=` token (it crashed since itrmetrics). 218 files, 842959 B = 30.38% of game code;
   --full ALL CHECKS PASSED, reloc pages 86 of 86.
+- simCollisionImages, 13/13, swapped in (218 -> 219): 1999 `SimCollisionTS3Image::collide` returns false without a shape instance after the asserts (0x57485d). 219 files: 847243 B = 30.54% of game code; --full ALL CHECKS PASSED, reloc pages 87 of 87.
