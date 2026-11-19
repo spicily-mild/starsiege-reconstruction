@@ -1237,3 +1237,6 @@ check_state --full ALL CHECKS PASSED, 230 lines; matching 877,328 B (31.624%).
 - simWorld lead (not swapped; recon copy is the unchanged Tribes file): retail `advanceToTime` (0x58c2f4) returns early when
   `time` equals a double at this+0x4118 and stores it (a 1999 member, not in Tribes: needs the SimWorld layout from retail);
   the 804 B ctor is not placed yet (retail ctor 0x58bf50 per the B3 note).
+- LS_IO: the Tribes file compiles in the coverage run (Tribes include order) but not as a recon copy (`Illegal character '\'` at
+  lines 196 and 255, inside ordinary string literals); the private `recon/include/LS.h` comes first there and is the likely cause.
+  Copy removed again; not investigated.
