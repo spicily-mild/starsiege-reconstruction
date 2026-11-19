@@ -817,3 +817,17 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 
 **Pending owner questions:** commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private).
 **Disk:** plenty (WSL2, ~950 GB free). CD images in `data/cd_images/`, disc 1 unpacked in `data/install1000/`.
+
+## 2026-11-18, ninth session: the 1999 SimGui::ScrollCtrl layout; simGuiPersTags swapped in (208 -> 209)
+- Retail evidence (all retail addresses): type descriptor 0x4cddcc gives 612 B (Tribes header compiles to 644). Constructor
+  0x5c8c68: contentCtrl 0x1b0, borderThickness 0x1b4 = 1, scrollBarThickness/ArrowBtnLength 0x1b8/0x1bc = 16, stateDepressed
+  0x238 = 0, curHitRegion 0x23c = 10 (None), thumbAnchorPos 0x248, disabled 0x250, forceH/V 0x254/0x258, pbaTag 0x25c =
+  0x2bf1e, willFirstRespond 0x260 = 1; no 0.1f/0.2f stores. Hit test 0x5c96f8 and drag 0x5c9960 read int pos+size pairs at
+  0x1c8+0x1c4 and 0x1d0+0x1cc; 0x5c9a64 reads vTrackRect 0x218 and hTrackRect 0x228. inspectWrite 0x5ca900 writes pbaTag and
+  one bool only.
+- Inferred 1999 layout: no float members hBarThumbPos/Width, vBarThumbPos/Width (16 B), no line_V/line_H/page_V/page_H
+  (16 B), no useConstantHeightThumb. Private header `recon/include/simGuiScrollCtrl.h`, each removal commented with its
+  address; sizeof_probe: ScrollCtrl 612 = retail, MatrixCtrl 620 = retail. Row in differences_1999.csv.
+- simGuiPersTags swapped in (its three type descriptors now carry 1999 sizes). check_state --full ALL CHECKS PASSED,
+  209 files, 803203 B = 28.95% of game code; reloc pages 84 of 84.
+- The Tribes simGuiScrollCtrl.cpp uses the removed members; its 1999 version computes thumb positions as ints (to do).

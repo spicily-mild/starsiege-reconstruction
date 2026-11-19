@@ -1,16 +1,17 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-18, end of the eighth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+**Ninth session (2026-11-18), in progress.** 1999 `SimGui::ScrollCtrl` layout decided (612 B, PROGRESS_LOG ninth session);
+simGuiPersTags swapped in (209 files, `--full` ALL CHECKS PASSED). Previous: **handoff of the eighth session.** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 208 files in
 one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 207 active, 8 parked | swaps_batch_wip.txt: 207 active, 8 parked
-- last relink (2026-11-18 19:16, 208 swapped files): PASS, identical outside .reloc
-- from source: 208 files: 792639 B = 28.57% of game code, 75553 B = 18.04% of game data from source
-- status table: functions: lib 701, matching 4334, unstarted 8341
-- status table: BYTES matching: 752594 of 2774280 reconstructable (27.128%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 208 active, 7 parked | swaps_batch_wip.txt: 208 active, 7 parked
+- last relink (2026-11-18 19:34, 209 swapped files): PASS, identical outside .reloc
+- from source: 209 files: 803203 B = 28.95% of game code, 82105 B = 19.60% of game data from source
+- status table: functions: lib 701, matching 4487, unstarted 8188
+- status table: BYTES matching: 763150 of 2774280 reconstructable (27.508%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 84, same order as retail: 84
@@ -35,22 +36,20 @@ Practice the owner asked for this session: fix tools and skills that caused fric
   every sub-table; `obj_data.py`; `delink_retail.py` refuses import. Backport skill and `traps.md` updated.
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
-- simGuiPersTags, 27 of 27: three class sizes in type descriptors (`SimGui::MatrixCtrl` 620 in retail, 652 compiled); waits on the
-  `SimGui::ScrollCtrl` layout below.
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
 - Not re-tried since the tools changed: simCollideable, BayesChance (no data address: give the vtable or the next file's, as
   for the O3 files), SSSimObjectPersTags, itrmetrics, simObjectPersTags ("placement fails"), shellOpenPlugin (trap 17).
 
-**Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` is 612 B in retail, 644 compiled
-(`MatrixCtrl` 620 vs 652); it blocks simGuiPersTags and simGuiComboBox. The class `TedWindow` reads (tedwindow, probably
+**Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` done (ninth session); simGuiComboBox
+and simGuiScrollCtrl.cpp (1999 int thumb code) can now be tried. The class `TedWindow` reads (tedwindow, probably
 `SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
 1. Cheap first: re-try the six parked files of the last "Parked" line with `port_file.py NAME --apply`, then
    `swap_bisect.py --auto` and `relink_triage.py --dir work/m4/bisect` (polyBSPClip came in that way).
-2. The 1999 `SimGui::ScrollCtrl` layout (32 bytes smaller): unlocks simGuiPersTags (2.4 KB, code exact) and simGuiComboBox.
+2. Done (ninth session): the 1999 `SimGui::ScrollCtrl` layout; simGuiPersTags in. Next: simGuiComboBox, then simGuiScrollCtrl.cpp.
 3. simContainer (5 to fix; its render-context function 0x57b2c4 sets `SimGame::isContainerRender`, which explains one of them).
 4. E1, the pilot on a Starsiege-only file (plan §0a M5b): about 53% of the code has no Tribes file and nothing of it has been
    tried. The owner's aim (the lost Starsiege-only files) makes this more important than its place in the old list.
