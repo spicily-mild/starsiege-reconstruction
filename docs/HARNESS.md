@@ -143,6 +143,9 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
     ABSENT? = probably added after 1.000, CHANGED? = a 1999 text differs. `--exe` another build to see when a text appeared.
   - `scripts/class_layout.py HEADER CLASS [--pre H,...] [--range LO-HI]`: our member offsets and sizeof (scratch offsetof TU).
   - `scripts/offset_pairs.py NAME`: all `[reg+N]` ours->retail pairs over a file's DIFF functions; `*` where the delta changes.
+    Potential future uses (owner, 2026-11-19: note them even when unclear): a sweep over every recon file not yet swapped to
+    list which shared classes have 1999 layout differences (one header fix can lift several files at once, as SimTed did);
+    comparing 1.004 or pre-release builds' offsets for `class_history.py`; checking a new private header before a full relink.
   - `scripts/probes/` (README there): kept experiment harnesses (register ranking, flag probe, multi-edit variants, test functions).
 - `scripts/ssdiff.py status --from-relink` now merges touching swapped ranges before testing whether a status row lies inside
   swapped code: 26 rows that straddle two adjacent swapped files are credited (+16,896 B, 1,072,472 -> 1,089,368 B, check_state
