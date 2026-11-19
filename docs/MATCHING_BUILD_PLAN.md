@@ -33,8 +33,14 @@ percentage: the figures block of `STATUS.md`). §1-§3 below are done and kept a
    integration-verified by construction; `scripts/status_figures.py` prints it. Record it in `PROGRESS_LOG.md` at each handoff
    (the throughput measure of §9.6).
 
-**Order from here:** evidence triage -> Ghidra and a retail-address export -> the pilot -> keep back-porting (closest first) while the
-parked causes (L3, O3) are worked -> then decide on §6a tooling from the pilot's numbers.
+**Order from here (revised 2026-11-18, tenth session, after a review of the plan):** evidence triage and the retail export are done.
+Next: function-granular swaps (F1) -> the pilot with two data points and a decision rule fixed beforehand (E1) -> a checkable
+`functional` status (G1) -> then §6a tooling or compiler-quirk work, as the pilot's rule decides. Back-porting continues as filler.
+Reasons (numbers in `WORK_PACKAGES.md` §2): the back-port queue holds about 150 KB (about 5 points); 1.18 MB of unstarted game
+code has no Tribes class; 339 functions of 1 KB or more hold 45% of the unstarted bytes, so a pilot on small event functions alone
+would be too optimistic; and the game half's units are guessed class runs of up to 77 KB, where a whole-file gate lets one
+stubborn function block a file, so partial files are a prerequisite, not a question for the pilot. The pilot candidates named
+earlier (the event classes from 0x420fa8) are part of a 35 KB Starsiege `PlayerManager` block; only two of its events are in Tribes.
 
 ## 0. Decisions to make first
 
@@ -194,7 +200,7 @@ Borland quirks to expect and document as they're found: template and inline-func
 | M4 | first swap | `m_matf.obj` (TASM), then one all-exact C++ TU swapped in; exe still identical. Start the weekly matched-bytes measure here |
 | M5 | all Tribes-derived TUs attempted | % matching reported per directory |
 | M5a | data and linker layout rules written down and checked | every rule of `BORLAND_QUIRKS.md` §2-§3 has a placement-pass check; no parked file with an unexplained cause |
-| M5b | pilot: one Starsiege-only file rebuilt whole and swapped in | `check_state --full` passes with it; attempts and time recorded |
+| M5b | pilot: Starsiege-only functions rebuilt and swapped in (as a partial file, F1) | `check_state --full` passes with them; attempts and time recorded for a small and a 1-4 KB function; the decision rule of `WORK_PACKAGES.md` E1 applied |
 | M6 | understood Starsiege systems matching | reactor, shields, weapons, AI nets, orders, saves |
 | M7 | 100% `.text` matching, then data/resources | identical to `42569d34…` outside the documented uninitialised-byte mask (ILINK32 leaks memory into 540 bytes, so the raw sha256 needs a documented post-link patch of those bytes; `.reloc` order likewise unless its rule is found) |
 | M8 | carry forward to official 1.004 | **not planned** (owner, 2026-11-18: retail 1.000 only) |
@@ -222,6 +228,7 @@ Full matching may never be reached (§8). Each tier below is useful on its own, 
 | V4 | byte-identical `.text`, then the whole exe outside the uninitialised-byte mask | M7 |
 For the owner's goal (preserve the developers' work), V3 is worth more than the last few percent of V4: when a Starsiege-only function resists byte matching, a readable,
 behaviour-checked version with a recorded `functional` status beats no version at all. Keep the rule "only 100% counts as matching"; `functional` is a separate status, not partial credit.
+The checkable rule for `functional` (2026-11-18): `WORK_PACKAGES.md` G1.
 
 ## 10. What f3decomp contributes (checked 2026-11-16)
 

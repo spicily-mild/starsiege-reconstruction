@@ -27,6 +27,7 @@ description: End-of-session routine for the Starsiege project - verify the commi
 5. **`docs/NEXT_SESSION_PROMPT.md`**: change it only when the way to start a session changed (it must not repeat figures).
 6. **Commit both repos, never push.** Top level: docs, tables, scripts, tools, `.claude/`. `recon/` is its own private repo: commit it
    separately. Never commit `tools/swaps.txt` unless step 1 passed with it. Commit messages state the verified figure.
+   Then `sh tools/backup_repos.sh` (git bundles of both repos in `/mnt/c/starsiege_backup`, outside the WSL disk image; last 10 kept).
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
 Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;
