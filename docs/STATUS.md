@@ -17,6 +17,10 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 
+**Token budget (owner, 2026-11-19): about 10 sessions left before the account limit becomes a blocker.** Spend on matched bytes;
+stop a puzzle at its stop rule (the thirteenth session spent a lot on processEvent for no bytes); cheap items go to a cheaper
+subagent model when delegated; read tool output as summaries.
+
 **Owner's standing instructions (also in `CLAUDE.md`).** Retail 1.000 is the only target; 1.004 work is paused until 1.000 is
 complete. Small chunks (one result, full check, commit). High-value targets first (`scripts/next_targets.py`); when the owner asks
 for cheap work, the list in `WORK_PACKAGES.md` §4a. Layouts from retail evidence; guessed names marked and logged. Tribes is the
