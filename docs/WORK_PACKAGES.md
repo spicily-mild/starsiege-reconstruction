@@ -107,7 +107,7 @@ an experiment. Stop rule: two experiments without a lead, record and park.
 ## 4. Noted, not packaged
 | item | what | when |
 |---|---|---|
-| Agent definitions (H1) | `.claude/agents/matcher.md`, `verifier.md` describe the old loop (done = `tools/ssdiff`); point them at the backport skill, `port_file.py`, `check_state --full`. Merge `splitter.md`/`toolchain.md` into one owner of delinker and linker rules. | before agent teams |
+| Agent definitions (H1) | DONE 2026-11-18: matcher and verifier describe the backport-skill loop and the check_state gate; toolchain owns the delinker and linker rules; splitter marked superseded (file kept). | - |
 | Parallel agents (H1) | `work/m4` is hard-coded in 8 scripts; `check_state` has one lock file. Needs a work-folder parameter and `flock`. | with the item above |
 | 1999 differences | the older prose in `HANDOFF_MATCHING.md` §6 into `tables/differences_1999.csv` | any time |
 | Communals in `tu_report.py` | inline and template functions are checked only by the relink | when a relink failure points at one |

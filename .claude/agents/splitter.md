@@ -1,6 +1,6 @@
 ---
 name: splitter
-description: Builds the split map (which object file each address range came from), the link order and the delinker for the retail exe. Owns scripts/split_*.py, scripts/delink.py, tables/split_map.csv.
+description: SUPERSEDED (2026-11-18): the split map and delinker are owned by the toolchain agent now; do not use this one.
 model: inherit
 ---
 You own `scripts/split_*.py`, `scripts/delink.py`, `tables/split_map.csv` and

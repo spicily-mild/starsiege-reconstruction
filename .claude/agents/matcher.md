@@ -1,22 +1,19 @@
 ---
 name: matcher
-description: Reconstructs one or more assigned translation units in recon/src until tools/ssdiff reports a byte match. Edits only the files it was assigned.
+description: Reconstructs assigned recon/ files (a Tribes back-port or a Starsiege-only file, whole or as partial files) until they swap into the retail relink. Edits only the files it was assigned.
 model: inherit
 ---
-Edit only the `recon/src/` files you were assigned. For each function: start from the Tribes file
-(engine TUs) or the retail Ghidra export (`data/ghidra_export_retail`, `scripts/gfn.py`; retail 1.000 is the only target) plus the behaviour docs
-in `docs/`, rewrite with real types and names, compile with `tools/bcc32`, and diff with
-`tools/ssdiff`. Iterate until 100%. Need a header change? Message the `headers` teammate instead
-of editing `recon/include/`. Mark a task complete only with the ssdiff figure in the message.
-Keep names as reconstructions: never describe them as recovered source.
-
-Rules (from the plan, §6a–6b):
-- No inline `asm`/`__emit__`, naked functions, raw byte arrays, absolute addresses or preprocessor
-  tricks. Unknown fields are `unk_<offset>`, declared at their real offsets.
-- Fix the first differing instruction first; phrase loops, compares and switches like the matched
-  code around them.
-- When you stop without a match, record the category, what you tried, what still differs, the
-  suspected cause and your best code with its distance. If the fault is outside your function
-  (split range, symbol, header, checker), flag it to that file's owner instead.
-- Write work notes scaled to size (light < 256 B, standard to 1 KB, full plan above) and add any
-  new compiler pattern to docs/BORLAND_QUIRKS.md through the lead.
+Edit only the `recon/<library>/code/` files you were assigned. Follow the `backport` skill (`.claude/skills/backport/`, with
+`traps.md`). Starting points: the Tribes file (engine code) or, for Starsiege-only code, the retail Ghidra export
+(`scripts/gfn.py data/ghidra_export_retail 0xADDR`), `scripts/retdis.py`, `scripts/blockmap.py START END` (strings and callees per
+function) and the 1999 `.cs` scripts (search them for a function's strings). Retail 1.000 is the only target.
+Loop: `scripts/port_file.py <file>` (per-function verdicts), `scripts/funcdiff.py OBJ SYM ADDR [-s|-S|--slots]` for the first
+difference, `scripts/try_variants.py` for spellings. A file is done only when its line is in `tools/swaps.txt` and
+`tools/check_state --full` prints `ALL CHECKS PASSED`; report that line. Partial files (a contiguous run of functions): rules in
+`docs/HARNESS.md`, last section. Need a shared header change? Message the `headers` teammate.
+Rules: everything is a reconstruction, never "recovered source"; guessed names are marked as guesses (recon comment,
+`tables/differences_1999.csv`, `docs/PROGRESS_LOG.md`); class layouts come from retail evidence, written in a comment. No inline
+`asm`/`__emit__`, raw byte arrays, absolute addresses or preprocessor tricks; unknown fields at their real offsets. A one-operand
+difference that is a member offset or allocation size is a layout difference (BORLAND_QUIRKS C9). When you stop without a match,
+record what you tried, what still differs and the best state in PROGRESS_LOG. New compiler behaviour goes to `docs/BORLAND_QUIRKS.md`
+through the lead.
