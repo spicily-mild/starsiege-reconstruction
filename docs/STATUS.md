@@ -48,8 +48,8 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
 3. E1b: processEvent register choice (quirk C25; PROGRESS_LOG thirteenth (1)) and missionStart's rotation; then the whole-file
    swap of PlayerManager.cpp (about 36 KB). Partial swaps are ruled out.
 4. simVolumetric (35/40): the gap beside each BitSet16 local (PROGRESS_LOG thirteenth (3)).
-5. Check `tables/console_commands_retail.csv` rows at 0x6110bc (LS:: names absent from the 1.000 exe).
-6. Review the 51 names and 67 difference rows the parallel run recorded unreviewed; cheap list (WORK_PACKAGES §4a) when asked.
+5. Cheap list (WORK_PACKAGES §4a) only when the owner asks for cheap work; the console-table check, the parallel-run review and
+   P1 step 3 are there now.
 
 **Where things are** (all git-ignored): `data/builds` (16 game builds incl. the rebuilt 1.002), `data/patches` (official patches, readmes, rebuilt exes in `out/`), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj_retail` (retail, use this), `ghidra/proj` (1.004), listings in `data/archive_lists/`; `work/` holds the

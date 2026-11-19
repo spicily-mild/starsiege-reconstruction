@@ -159,8 +159,10 @@ strike done ones (move the line to PROGRESS_LOG). Done in the tenth session: age
 rows, retail-address tables, parallel-agent settings, handoff-doc fold, class history, four one-fix back-ports.
 | item | what | check |
 |---|---|---|
-| P1 notes | once the README text is in `data/patch_notes/`: one row per note in `tables/patch_notes.csv`, matched to retail strings/functions (package P1) | every note has functions or "none found" |
-| missing function starts | `blockmap.py` flags about 780 table rows that hold more than one function (1,580 candidate starts). Check the candidates inside swapped files against the objects' own function starts (ground truth), then add the confirmed kind to the function table | precision measured; table rows added |
+| P1 step 3 | P1 notes DONE (thirteenth session). Left: functions changed per patch step (rebuilt 1.002 exe; pair functions as `scripts/diff_1004.py` does), paired with the notes | each changed function listed with a note or "none" |
+| console table rows | `tables/console_commands_retail.csv` rows at 0x6110bc (LS::flushTextures, LS::addTerrainTexture ...): none of those strings is in the 1.000 exe; find which build the rows came from and fix or mark them | rows fixed or marked, source named |
+| parallel-run review | the 51 names and 67 `differences_1999.csv` rows the 2026-11-18 parallel run recorded unreviewed: check each against retail | each row confirmed, corrected or marked |
+| missing function starts | (overlaps package T1: do them together) `blockmap.py` flags about 780 table rows that hold more than one function (1,580 candidate starts). Check the candidates inside swapped files against the objects' own function starts (ground truth), then add the confirmed kind to the function table | precision measured; table rows added |
 | one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
 | newly compiling files | simGuiCanvas (12 to fix), simGame (6), simInputDevice (4), simInputPlugin (3), simInput (7): `port_file.py NAME`, take the smallest diffs first | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
