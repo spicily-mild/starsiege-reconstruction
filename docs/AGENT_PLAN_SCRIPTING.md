@@ -50,7 +50,7 @@ Lines of your present `CLAUDE.md` that this replaces or contradicts (found in re
 | title "Starsiege reverse-engineering project"; "Read `docs/HANDOFF.md` first ... then `README_Starsiege_Tribes_matching.md`" | the block above; those two files describe the reconstruction as it was and move to `superseded/` |
 | "`bin/` ... patched 1.004 (project target)"; "The larger plan (byte-matching rebuild) ... Ask the owner which track to work on" | there is one track here: scripting. The rebuild is the reconstruction project's (259 files, 39% of the code) |
 | "clone ... TribesRebirth ... into `tribes/`", regenerate `out/src_*.csv` | not needed any more, and safer without: your documents are meant for readers, Tribes source is copyrighted. Engine questions go to the reconstruction as requests |
-| the `starsiege-re-workflow` skill | frozen (keep the files). It is also in the owner's claude.ai account, where it shows up in other projects' sessions with old addresses: ask the owner to remove that one from the account |
+| the `starsiege-re-workflow` skill | **move** `.claude/skills/starsiege-re-workflow/` to `superseded/` (kept, no longer loaded); the owner removes the account copy (2026-11-19). Its parts now live in the `starsiege-exchange` skill (§2 look up, §5 read and report a trace) for you, and in the reconstruction's own instructions for it |
 
 ## 2. Yours
 The language as a writer meets it: syntax, what each command does, callbacks, orders, key binding, GUI scripts, client and
