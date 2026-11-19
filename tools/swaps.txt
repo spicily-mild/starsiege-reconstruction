@@ -238,3 +238,15 @@ recon/simgui/code/simGuiTestButton.cpp 5bdf58 6f6884
 recon/window/code/gwBase.cpp 565660 6ea1b0
 recon/landscape/code/LS_Math.cpp 5eeca0 6ff018
 recon/sim/code/simInputDevice.cpp 590144 6eed5c
+recon/program/code/PlayerManager_e1.cpp 421b88
+recon/program/code/PlayerManager_e2.cpp 421ce8
+recon/program/code/PlayerManager_e3.cpp 422014
+recon/program/code/PlayerManager_e4.cpp 4222b0
+recon/program/code/PlayerManager_e5.cpp 4223e4
+recon/program/code/PlayerManager_e6.cpp 4224b8
+recon/program/code/PlayerManager_e7.cpp 42275c
+recon/program/code/PlayerManager_pl.cpp 42286c
+recon/sim/code/simInput.cpp 58f384 6ee310
+recon/simgui/code/simGuiCanvas.cpp 5b2f04 6f5b68
+recon/simobjects/code/simPlanet.cpp 691418 716e2c
+recon/simobjects/code/simSky.cpp 572578 6eafa4

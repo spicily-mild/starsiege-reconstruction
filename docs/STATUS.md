@@ -1,18 +1,18 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
 **Handoff (2026-11-18, tenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 226 swap lines (223 files + 3 partial) in
+Committed and verified: `tools/check_state --full` on the committed state, re-run after the parallel run (23:47): ALL CHECKS PASSED, 245 swap lines in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 232 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-18 22:46, 233 swapped files): PASS, identical outside .reloc
-- from source: 233 files: 905174 B = 32.63% of game code, 92057 B = 21.98% of game data from source
-- status table: functions: functional 1, lib 701, matching 5193, unstarted 7481
-- status table: BYTES matching: 896936 of 2774280 reconstructable (32.330%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 244 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-18 23:47, 245 swapped files): PASS, identical outside .reloc
+- from source: 245 files: 951793 B = 34.31% of game code, 97017 B = 23.16% of game data from source
+- status table: functions: functional 30, lib 701, matching 5404, unstarted 7241
+- status table: BYTES matching: 943332 of 2774280 reconstructable (34.003%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 94, same order as retail: 94
+- reloc pages fully inside recon files 101, same order as retail: 101
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -41,7 +41,15 @@ Guessed names (owner, 2026-11-18): mark them as guesses and log them; no owner q
 Recon copies not yet swapped (leads in PROGRESS_LOG): baseShadowRenderImage (an extra 1999 function 0x6615d8, needs the 1999
 ts_shadow API), simVolumetric (frames 0x74 larger: probably a 1999 inline), scan (generated lexer).
 
+**Parallel run (2026-11-18 late, 19 agents, 8 min; PROGRESS_LOG last entry).** +12 swap lines (the remaining PlayerManager event
+classes as partial files, simGuiCanvas, simPlanet, simSky, simInput): matching 943,332 B = 34.003%. 29 more PlayerManager members
+are byte-equal but wait for the whole file (`functional`), including the join (0x41cd88) and leave (0x41d61c) functions.
+Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: use it again for E1b.
+
 **Next (in order).**
+0. Clean-up after the parallel run: review the 67 difference rows and 51 guessed names the agents reported; make the header
+   changes they could not (`simSky.h` `initialized` at +0xd1, the simGuiCanvas and 0x4203f0 leads) and remove the workarounds;
+   merge `PlayerManager_e*.h`/`_pl.h` into `PlayerManagerEvents.h` and the `_w*.cpp` class declarations into one header.
 1. E1b (`WORK_PACKAGES.md`): finish the Starsiege `PlayerManager` file whole (0x41b64c-~0x424090; start from the recon partial
    files and `PlayerManager_wip.cpp`), merge it into one `PlayerManager.cpp`, swap it in.
 2. Plan §6a brief generator and size-sorted queue for Starsiege-only files (decompile, strings, callers, script hits, Tribes sibling).

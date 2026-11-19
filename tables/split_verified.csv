@@ -2,6 +2,14 @@ file,object,text_start,text_end,data_start,data_end,split_map_rows
 recon/program/code/PlayerManager_p1.cpp,PlayerManager_p1.obj,0x420f90,0x4214d8,,,11
 recon/program/code/PlayerManager_p2.cpp,PlayerManager_p2.obj,0x421550,0x421608,,,2
 recon/program/code/PlayerManager_p3.cpp,PlayerManager_p3.obj,0x4216c0,0x421b88,,,5
+recon/program/code/PlayerManager_e1.cpp,PlayerManager_e1.obj,0x421b88,0x421ce8,,,2
+recon/program/code/PlayerManager_e2.cpp,PlayerManager_e2.obj,0x421ce8,0x422014,,,2
+recon/program/code/PlayerManager_e3.cpp,PlayerManager_e3.obj,0x422014,0x4222b0,,,2
+recon/program/code/PlayerManager_e4.cpp,PlayerManager_e4.obj,0x4222b0,0x4223e4,,,2
+recon/program/code/PlayerManager_e5.cpp,PlayerManager_e5.obj,0x4223e4,0x4224b8,,,4
+recon/program/code/PlayerManager_e6.cpp,PlayerManager_e6.obj,0x4224b8,0x42275c,,,2
+recon/program/code/PlayerManager_e7.cpp,PlayerManager_e7.obj,0x42275c,0x42286c,,,2
+recon/program/code/PlayerManager_pl.cpp,PlayerManager_pl.obj,0x42286c,0x422974,,,2
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/crc16.cpp,crc16.obj,0x55c710,0x55c744,0x6e968c,0x6e988c,1
@@ -35,6 +43,7 @@ recon/window/code/gwMsg.cpp,gwMsg.obj,0x56a8a8,0x56a900,,,1
 recon/window/code/gwtool.cpp,gwtool.obj,0x56a900,0x56afec,0x6ea7a4,0x6ea9d8,3
 recon/window/code/GWTreeView.cpp,GWTreeView.obj,0x56afec,0x56bfa4,0x6ea9d8,0x6eaa00,2
 recon/sim/code/simTerrain.cpp,simTerrain.obj,0x56bfa4,0x572578,0x6eaa00,0x6eafa4,6
+recon/simobjects/code/simSky.cpp,simSky.obj,0x572578,0x5744b4,0x6eafa4,0x6eb130,5
 recon/sim/code/simCollisionImages.cpp,simCollisionImages.obj,0x5744b4,0x575570,0x6eb130,0x6eb188,2
 recon/sim/code/simTreeView.cpp,simTreeView.obj,0x575570,0x576f94,0x6eb188,0x6eb964,3
 recon/sim/code/simToolwin.cpp,simToolwin.obj,0x576f94,0x5797b4,0x6eb964,0x6ebc84,6
@@ -53,6 +62,7 @@ recon/sim/code/simCanvas.cpp,simCanvas.obj,0x5894c8,0x589b14,0x6eca2c,0x6ecdd4,4
 recon/sim/code/simVolume.cpp,simVolume.obj,0x589b14,0x58a004,0x6ecdd4,0x6ecf34,4
 recon/sim/code/simResource.cpp,simResource.obj,0x58a004,0x58a128,,,1
 recon/sim/code/simNetObject.cpp,simNetObject.obj,0x58ba20,0x58bf50,0x6ed2dc,0x6ed364,3
+recon/sim/code/simInput.cpp,simInput.obj,0x58f384,0x590144,0x6ee310,0x6eed5c,6
 recon/sim/code/simInputDevice.cpp,simInputDevice.obj,0x590144,0x591348,0x6eed5c,0x6eee00,2
 recon/sim/code/simTagDictionary.cpp,simTagDictionary.obj,0x591348,0x5913ac,,,2
 recon/sim/code/simSetIterator.cpp,simSetIterator.obj,0x5913ac,0x5915a0,,,1
@@ -81,6 +91,7 @@ recon/simobjects/code/soundFXBuffer.cpp,soundFXBuffer.obj,0x5aff20,0x5b14b4,0x6f
 recon/simobjects/code/simSoundSequence.cpp,simSoundSequence.obj,0x5b14b4,0x5b2010,0x6f5670,0x6f57cc,4
 recon/simobjects/code/SimPlaceContainer.cpp,SimPlaceContainer.obj,0x5b227c,0x5b26e4,0x6f5950,0x6f5a0c,2
 recon/simgui/code/SimGuiAnimateBMA.cpp,SimGuiAnimateBMA.obj,0x5b26e4,0x5b2f04,0x6f5a0c,0x6f5b68,3
+recon/simgui/code/simGuiCanvas.cpp,simGuiCanvas.obj,0x5b2f04,0x5b73b4,0x6f5b68,0x6f6154,4
 recon/simgui/code/SimGuiTextFormat.cpp,SimGuiTextFormat.obj,0x5b73b4,0x5b91cc,0x6f6154,0x6f62a8,3
 recon/simgui/code/simGuiBase.cpp,simGuiBase.obj,0x5b91cc,0x5b92e0,0x6f62a8,0x6f62f8,1
 recon/simgui/code/simGuiCtrl.cpp,simGuiCtrl.obj,0x5b92e0,0x5bafcc,0x6f62f8,0x6f642c,2
@@ -218,6 +229,7 @@ recon/simobjects/code/SimPartDebris.cpp,SimPartDebris.obj,0x68bf1c,0x68cf04,,,2
 recon/simobjects/code/simSmoke.cpp,simSmoke.obj,0x68cf04,0x68d714,0x716a54,0x716b10,2
 recon/simobjects/code/simFire.cpp,simFire.obj,0x68d714,0x68f2f4,0x716b10,0x716d74,9
 recon/simobjects/code/simStarField.cpp,simStarField.obj,0x68f2f4,0x691418,0x716d74,0x716e2c,4
+recon/simobjects/code/simPlanet.cpp,simPlanet.obj,0x691418,0x694aac,0x716e2c,0x716fc8,4
 recon/simobjects/code/simMovingInterior.cpp,simMovingInterior.obj,0x6969ec,0x697914,0x71721c,0x7172d8,3
 recon/simobjects/code/skyPlugin.cpp,skyPlugin.obj,0x697914,0x697c48,0x7172d8,0x717330,2
 recon/simobjects/code/interiorPlugin.cpp,interiorPlugin.obj,0x697c48,0x69813c,0x717330,0x71769c,2

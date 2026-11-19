@@ -1258,3 +1258,28 @@ check_state --full ALL CHECKS PASSED, 232 lines; matching 892,324 B (32.164%).
   retail (`WHOLE _TEXT 590144`); the DIFF/UNPLACED verdicts were placement noise from a 4-byte getter that Borland does not pad
   (getName 0x591338). `--apply` refuses while any verdict is not exact, so the line was added by hand; the full check is the gate.
   Lesson (backport skill): when port_file says WHOLE, try the swap even if some verdicts say DIFF.
+
+## 2026-11-18, tenth session: time-boxed parallel run (19 agents, 8 min 12 s; owner's limit: pause within half an hour)
+Workflow `starsiege-timebox` (script and journal under the session's workflows folder; the agents' full reports are in
+`recon/notes/parallel_run_2026-11-18_reports.json`). Each agent had its own `SS_WORK` folder, its own file(s), `port_file`/`funcdiff`
+only (no check_state, no swaps.txt, no edits to existing shared headers). The lead rebuilt every file (`work/uc_wrap.py`), added the
+whole ones and ran the gate once: **ALL CHECKS PASSED, 245 swap lines, matching 896,936 -> 943,332 B (32.330% -> 34.003%)**.
+- **Swapped in (12 lines):** the rest of the PlayerManager event classes as partial files `PlayerManager_e1..e7.cpp` and `_pl.cpp`
+  (PlayerReady, ScoreColumnInfo, ScoreRowInfo, ScoreInfoRequest, HostilitiesChanged + HudMapViewOffset, GameInfo, CDAudioCommand,
+  PreLoadEvent's first run; 35 functions, headers `recon/include/PlayerManager_e*.h`, `_pl.h`), and four back-ports that became
+  whole: simGuiCanvas (66/66), simPlanet (24/24), simSky (29/29), simInput (31/31; new `recon/include/simInput.h`).
+- **PlayerManager members equal to retail but not swappable alone (29 new `functional` rows, files `PlayerManager_w*.cpp`):** among
+  them the 1,988 B join function 0x41cd88 (`clientAdded`, guess; raw 100%), the leave function 0x41d61c (`removeClient`, guess),
+  scoreboard set-up and sending (0x41bef4-0x41ca2c), the console player list, vehicle selection, and 0x41dbd4 (`missionEnd`, guess).
+  Open: 0x41cac8 (`missionStart`: 99.3% under -S, a 12-byte buffer's stack slot), 0x41de4c (99.3%), 0x41d86c (98.9%),
+  one of two functions an agent named `onScoreBoardEvent` (0x41c2f8: wrong symbol picked by the re-check, see its report).
+- **Not finished:** simVolumetric (35/40: same instructions, retail frames larger, cause not found), ts_shadow (35/39:
+  `getShadowBitmap` 0x6119c4 4,148 B and `blurBitmap23` open; new `recon/include/ts_shadow.h`).
+- **Follow-ups from the agents' leads (headers owner):** simSky.cpp is whole through a workaround; the real change is
+  `bool initialized;` after `bool loaded;` in `recon/include/simSky.h` (+0xd1; evidence 0x57273b). simGuiCanvas and
+  `PlayerManager_wpmt.cpp` (0x4203f0) note similar header leads. Merge `PlayerManager_e*.h` into `PlayerManagerEvents.h` and the
+  `_w*.cpp` class declarations into one PlayerManager header (members with offsets are in the reports' `guesses`).
+- Tables: 51 names added to `function_names_recon.csv` (all confidence 40, guesses), 67 rows to `differences_1999.csv` (as the
+  agents reported them: not yet reviewed row by row), 29 rows to `functional.csv` (re-checked by the lead with funcdiff).
+- Method notes: 14 agents at once on 16 cores worked (Wine compiles did not collide); all agents finished before the deadline;
+  rebuilding and gating 19 files took the lead about 2 minutes. Cost: 1,555,111 subagent tokens, 369 tool calls.

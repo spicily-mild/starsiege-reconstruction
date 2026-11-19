@@ -414,51 +414,51 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x41bd1c,148,,,,0x41e48c,callee of 0x45f79c [same-size],
 0x41bdb0,276,PlayerManager::onAdd,carried:vtable-sibling,75,0x41e520,gap [size 276/276],PlayerManager#13
 0x41bec4,48,PlayerManager::onRemove,carried:vtable-sibling,75,0x41e634,vtable PlayerManager#14 [same-size],PlayerManager#14
-0x41bef4,220,,,,0x41e664,callee of 0x41e634 [same-size],
-0x41bfd0,108,,,,0x41e740,gap [size 108/108],
-0x41c03c,524,,,,0x41e7ac,strings,
-0x41c248,176,,,,0x41e9b8,callee of 0x41e7ac [same-size],
-0x41c2f8,72,,,,0x41ea68,gap [size 72/72],
-0x41c340,288,,,,0x41eab0,gap [size 288/288],
-0x41c460,188,,,,0x41ebd0,gap [size 188/188],
-0x41c51c,200,,,,0x41ec8c,gap [size 200/200],
+0x41bef4,220,PlayerManager::clearScoreBoard,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41e664,callee of 0x41e634 [same-size],
+0x41bfd0,108,PlayerManager::sendPlayerInfo,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41e740,gap [size 108/108],
+0x41c03c,524,PlayerManager::initScoreBoard,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41e7ac,strings,
+0x41c248,176,PlayerManager::sendScoreBoard,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41e9b8,callee of 0x41e7ac [same-size],
+0x41c2f8,72,PlayerManager::onScoreEvent,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41ea68,gap [size 72/72],
+0x41c340,288,PlayerManager::sendScores,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41eab0,gap [size 288/288],
+0x41c460,188,PlayerManager::sendEvent461,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41ebd0,gap [size 188/188],
+0x41c51c,200,PlayerManager::sendPreLoadEvent,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41ec8c,gap [size 200/200],
 0x41c5e4,1096,PlayerManager::updateScores,recon:guess: polls $ScoreBoard::*ColumnFunction (missionStdLib.cs initScoreBoard); recon PlayerManager_wip.cpp; functional,40,0x41ed54,strings,
-0x41ca2c,156,,,,0x41f19c,gap [size 156/156],
+0x41ca2c,156,PlayerManager::onScoreBoardEvent,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41f19c,gap [size 156/156],
 0x41cac8,504,fire_onMissionStart,carried:script-callback,60,0x41f238,gap [size 504/504],
 0x41ccc0,200,,,,0x41f430,gap [size 200/200],
-0x41cd88,1988,fire_player_onAdd,carried:script-callback,60,0x41f4f8,gap [size 1988/1988],
-0x41d54c,208,,,,0x41fcbc,gap [size 208/208],
-0x41d61c,324,fire_player_onRemove,carried:script-callback,60,0x41fd8c,strings,
-0x41d760,52,,,,0x41fed0,callee of 0x49dab4 [same-size],
-0x41d794,56,,,,0x41ff04,callee of 0x423250 [same-size],
-0x41d7cc,76,,,,0x41ff3c,gap [size 76/76],
-0x41d818,84,,,,0x41ff88,callee of 0x540848 [same-size],
-0x41d86c,288,,,,0x41ffdc,gap [size 288/288],
-0x41d98c,52,,,,0x4200fc,gap [size 52/52],
+0x41cd88,1988,PlayerManager::clientAdded,recon:guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes; carried name was fire_player_onAdd,40,0x41f4f8,gap [size 1988/1988],
+0x41d54c,208,PlayerManager::makeUniqueName,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41fcbc,gap [size 208/208],
+0x41d61c,324,PlayerManager::removeClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes; carried name was fire_player_onRemove,40,0x41fd8c,strings,
+0x41d760,52,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41fed0,callee of 0x49dab4 [same-size],
+0x41d794,56,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41ff04,callee of 0x423250 [same-size],
+0x41d7cc,76,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41ff3c,gap [size 76/76],
+0x41d818,84,PlayerManager::sendReady,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41ff88,callee of 0x540848 [same-size],
+0x41d86c,288,PlayerManager::missionReset,recon:guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes,40,0x41ffdc,gap [size 288/288],
+0x41d98c,52,PlayerManager::resetUnknownA8,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x4200fc,gap [size 52/52],
 0x41d9c0,532,,,,0x420130,gap [size 532/532],
-0x41dbd4,264,fire_onMissionEnd,carried:script-callback,60,0x420344,gap [size 264/264],
+0x41dbd4,264,PlayerManager::missionEnd,recon:guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes; carried name was fire_onMissionEnd,40,0x420344,gap [size 264/264],
 0x41dcdc,368,,,,0x42044c,strings,
 0x41de4c,448,PlayerManager::cycleToNextMission,carried:code-analysis,55,0x4205bc,gap [size 448/448],
 0x41e00c,6660,PlayerManager::processEvent,carried:vtable-override,80,0x42077c,vtable PlayerManager#8 [changed?],PlayerManager#8
 0x41fa10,1964,,,,,,
-0x4201bc,36,,,,,,
-0x4201e0,208,,,,0x422a18,callee of 0x54042c [same-size],
+0x4201bc,36,PlayerManager::selectVehicle,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,,,
+0x4201e0,208,PlayerManager::refreshSquad,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422a18,callee of 0x54042c [same-size],
 0x4202b0,64,PlayerManager::sendSelectVehicle,carried:code-analysis,65,0x422ae8,callee of 0x541338 [same-size],
-0x4202f0,100,,,,0x422b28,strings,
-0x420354,156,,,,0x422b8c,gap [size 156/156],
-0x4203f0,256,,,,0x422c28,strings,
-0x4204f0,108,,,,0x422d28,gap [size 108/108],
-0x42055c,120,,,,0x422d94,gap [size 120/120],
-0x4205d4,108,,,,0x422e0c,gap [size 108/108],
-0x420640,108,,,,0x422e78,gap [size 108/108],
-0x4206ac,100,,,,0x422ee4,gap [size 100/100],
-0x420710,104,,,,0x422f48,gap [size 104/104],
+0x4202f0,100,PlayerManager::sendPlayerInfo,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422b28,strings,
+0x420354,156,PlayerManager::suicide,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422b8c,gap [size 156/156],
+0x4203f0,256,PlayerManager::wait_4203f0,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422c28,strings,
+0x4204f0,108,PlayerManager::wait_4204f0,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422d28,gap [size 108/108],
+0x42055c,120,PlayerManager::wait_42055c,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422d94,gap [size 120/120],
+0x4205d4,108,PlayerManager::wait_4205d4,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422e0c,gap [size 108/108],
+0x420640,108,PlayerManager::wait_420640,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422e78,gap [size 108/108],
+0x4206ac,100,PlayerManager::wait_4206ac,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422ee4,gap [size 100/100],
+0x420710,104,PlayerManager::wait_420710,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x422f48,gap [size 104/104],
 0x420778,620,PlayerManager::setPlayerVehicle,carried:code-analysis,70,0x422fb0,gap [size 620/620],
 0x4209e4,52,PlayerManager::onDeleteNotify,carried:vtable-sibling,75,0x42321c,vtable PlayerManager#18 [same-size],PlayerManager#18
 0x420a18,852,,,,0x423250,strings,
-0x420d6c,116,,,,0x4235a4,strings,
-0x420de0,84,,,,0x423618,gap [size 84/84],
-0x420e34,348,,,,0x42366c,gap [size 348/348],
+0x420d6c,116,PlayerManager::listPlayers,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x4235a4,strings,
+0x420de0,84,PlayerManager::missionEndNotify,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x423618,gap [size 84/84],
+0x420e34,348,PlayerManager::setText,recon:guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes,40,0x42366c,gap [size 348/348],
 0x420f90,8,GameStatusEvent::getClass,recon:exact recon (PlayerManager_p1); returns &t,90,0x4237c8,vtable GameStatusEvent#5 [same-size],GameStatusEvent#5
 0x420f98,8,PlayerResumeEvent::getClass,recon:exact recon (PlayerManager_p1),90,0x4237d0,vtable PlayerResumeEvent#5 [same-size],PlayerResumeEvent#5
 0x420fa0,8,ServerPriorityMessageEvent::getClass,recon:exact recon (PlayerManager_p1),90,0x4237d8,vtable ServerPriorityMessageEvent#5 [same-size],ServerPriorityMessageEvent#5
@@ -497,38 +497,38 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x421afc,64,PlayerRemoveEvent::post,recon:exact recon; Tribes sibling,85,0x424334,callee of 0x41fd8c [same-size],
 0x421b3c,36,PlayerRemoveEvent::pack,carried:vtable-override,80,0x424374,vtable PlayerRemoveEvent#6 [same-size],PlayerRemoveEvent#6
 0x421b60,40,PlayerRemoveEvent::unpack,carried:vtable-override,80,0x424398,vtable PlayerRemoveEvent#7 [same-size],PlayerRemoveEvent#7
-0x421b88,8,PlayerReadyEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4243c0,vtable PlayerReadyEvent#5 [same-size],PlayerReadyEvent#5
-0x421b90,104,,,,0x4243c8,gap [size 104/104],
+0x421b88,8,PlayerReadyEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes; carried name was PlayerReadyEvent::Persistent::Base_vfunc_5,40,0x4243c0,vtable PlayerReadyEvent#5 [same-size],PlayerReadyEvent#5
+0x421b90,104,PlayerReadyEvent::PlayerReadyEvent,recon:guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes,40,0x4243c8,gap [size 104/104],
 0x421bf8,108,PlayerReadyEvent::pack,carried:vtable-override,80,0x424430,vtable PlayerReadyEvent#6 [same-size],PlayerReadyEvent#6
 0x421c64,132,PlayerReadyEvent::unpack,carried:vtable-override,80,0x42449c,vtable PlayerReadyEvent#7 [same-size],PlayerReadyEvent#7
-0x421ce8,8,ScoreColumnInfoEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424520,vtable ScoreColumnInfoEvent#5 [same-size],ScoreColumnInfoEvent#5
-0x421cf0,256,,,,0x424528,gap [size 256/256],
-0x421df0,212,,,,0x424628,gap [size 212/212],
+0x421ce8,8,ScoreColumnInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes; carried name was ScoreColumnInfoEvent::Persistent::Base_vfunc_5,40,0x424520,vtable ScoreColumnInfoEvent#5 [same-size],ScoreColumnInfoEvent#5
+0x421cf0,256,ScoreColumnInfoEvent::ScoreColumnInfoEvent,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes,40,0x424528,gap [size 256/256],
+0x421df0,212,ScoreColumnInfoEvent::addColumns,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes,40,0x424628,gap [size 212/212],
 0x421ec4,152,ScoreColumnInfoEvent::pack,carried:vtable-override,80,0x4246fc,vtable ScoreColumnInfoEvent#6 [same-size],ScoreColumnInfoEvent#6
 0x421f5c,184,ScoreColumnInfoEvent::unpack,carried:vtable-override,80,0x424794,vtable ScoreColumnInfoEvent#7 [same-size],ScoreColumnInfoEvent#7
-0x422014,8,ScoreRowInfoEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x42484c,vtable ScoreRowInfoEvent#5 [same-size],ScoreRowInfoEvent#5
-0x42201c,248,,,,0x424854,gap [size 248/248],
-0x422114,156,,,,0x42494c,gap [size 156/156],
+0x422014,8,ScoreRowInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes; carried name was ScoreRowInfoEvent::Persistent::Base_vfunc_5,40,0x42484c,vtable ScoreRowInfoEvent#5 [same-size],ScoreRowInfoEvent#5
+0x42201c,248,ScoreRowInfoEvent::ScoreRowInfoEvent,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes,40,0x424854,gap [size 248/248],
+0x422114,156,ScoreRowInfoEvent::getRow,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes,40,0x42494c,gap [size 156/156],
 0x4221b0,108,ScoreRowInfoEvent::pack,carried:vtable-override,80,0x4249e8,vtable ScoreRowInfoEvent#6 [same-size],ScoreRowInfoEvent#6
 0x42221c,148,ScoreRowInfoEvent::unpack,carried:vtable-override,80,0x424a54,vtable ScoreRowInfoEvent#7 [same-size],ScoreRowInfoEvent#7
-0x4222b0,8,ScoreInfoRequestEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424ae8,vtable ScoreInfoRequestEvent#5 [same-size],ScoreInfoRequestEvent#5
+0x4222b0,8,ScoreInfoRequestEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e4; function byte-equal to retail); reports in recon/notes; carried name was ScoreInfoRequestEvent::Persistent::Base_vfunc_5,40,0x424ae8,vtable ScoreInfoRequestEvent#5 [same-size],ScoreInfoRequestEvent#5
 0x4222b8,88,ScoreInfoRequestEvent::pack,carried:vtable-override,80,0x424af0,vtable ScoreInfoRequestEvent#6 [same-size],ScoreInfoRequestEvent#6
 0x422310,84,ScoreInfoRequestEvent::unpack,carried:vtable-override,80,0x424b48,vtable ScoreInfoRequestEvent#7 [same-size],ScoreInfoRequestEvent#7
-0x422364,128,,,,0x424b9c,gap [size 128/128],
-0x4223e4,8,HostilitiesChangedEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424c1c,vtable HostilitiesChangedEvent#5 [same-size],HostilitiesChangedEvent#5
+0x422364,128,HostilitiesChangedEvent::post,recon:guess: parallel run 2026-11-18 (agent e4; function byte-equal to retail); reports in recon/notes,40,0x424b9c,gap [size 128/128],
+0x4223e4,8,HostilitiesChangedEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes; carried name was HostilitiesChangedEvent::Persistent::Base_vfunc_5,40,0x424c1c,vtable HostilitiesChangedEvent#5 [same-size],HostilitiesChangedEvent#5
 0x4223ec,16,HostilitiesChangedEvent::pack,carried:vtable-override,80,0x424c24,vtable HostilitiesChangedEvent#6 [same-size],HostilitiesChangedEvent#6
 0x4223fc,40,HostilitiesChangedEvent::unpack,carried:vtable-override,80,0x424c34,vtable HostilitiesChangedEvent#7 [same-size],HostilitiesChangedEvent#7
-0x422424,8,HudMapViewOffsetEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424c5c,vtable HudMapViewOffsetEvent#5 [same-size],HudMapViewOffsetEvent#5
+0x422424,8,HudMapViewOffsetEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes; carried name was HudMapViewOffsetEvent::Persistent::Base_vfunc_5,40,0x424c5c,vtable HudMapViewOffsetEvent#5 [same-size],HudMapViewOffsetEvent#5
 0x42242c,68,HudMapViewOffsetEvent::pack,carried:vtable-override,80,0x424c64,vtable HudMapViewOffsetEvent#6 [same-size],HudMapViewOffsetEvent#6
 0x422470,72,HudMapViewOffsetEvent::unpack,carried:vtable-override,80,0x424ca8,vtable HudMapViewOffsetEvent#7 [same-size],HudMapViewOffsetEvent#7
-0x4224b8,8,GameInfoEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424cf0,vtable GameInfoEvent#5 [same-size],GameInfoEvent#5
+0x4224b8,8,GameInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; carried name was GameInfoEvent::Persistent::Base_vfunc_5,40,0x424cf0,vtable GameInfoEvent#5 [same-size],GameInfoEvent#5
 0x4224c0,92,GameInfoEvent::pack,carried:vtable-override,80,0x424cf8,vtable GameInfoEvent#6 [same-size],GameInfoEvent#6
 0x42251c,92,GameInfoEvent::unpack,carried:vtable-override,80,0x424d54,vtable GameInfoEvent#7 [same-size],GameInfoEvent#7
-0x422578,484,,,,,,
-0x42275c,8,CDAudioCommandEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x424f94,vtable CDAudioCommandEvent#5 [same-size],CDAudioCommandEvent#5
+0x422578,484,PlayerManager_e6::onSimCameraEasyEvent,recon:guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes,40,,,
+0x42275c,8,CDAudioCommandEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e7; function byte-equal to retail); reports in recon/notes; carried name was CDAudioCommandEvent::Persistent::Base_vfunc_5,40,0x424f94,vtable CDAudioCommandEvent#5 [same-size],CDAudioCommandEvent#5
 0x422764,128,CDAudioCommandEvent::pack,carried:vtable-override,80,0x424f9c,vtable CDAudioCommandEvent#6 [same-size],CDAudioCommandEvent#6
 0x4227e4,136,CDAudioCommandEvent::unpack,carried:vtable-override,80,0x42501c,vtable CDAudioCommandEvent#7 [same-size],CDAudioCommandEvent#7
-0x42286c,8,PreLoadEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4250a4,vtable PreLoadEvent#5 [same-size],PreLoadEvent#5
+0x42286c,8,PreLoadEvent::getClass,recon:guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes; carried name was PreLoadEvent::Persistent::Base_vfunc_5,40,0x4250a4,vtable PreLoadEvent#5 [same-size],PreLoadEvent#5
 0x422874,124,PreLoadEvent::pack,carried:vtable-override,80,0x4250ac,vtable PreLoadEvent#6 [same-size],PreLoadEvent#6
 0x4228f0,132,PreLoadEvent::unpack,carried:vtable-override,80,0x425128,vtable PreLoadEvent#7 [same-size],PreLoadEvent#7
 0x422974,1384,,,,0x4251ac,gap [size 1384/1384],
@@ -7991,7 +7991,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5b356c,624,Canvas::setCursor,carried:verified,95,0x5c5b18,strings,
 0x5b37dc,240,Canvas::processMouseEvent,carried:verified,77,0x5c5d88,gap [size 240/240],
 0x5b38cc,2092,Canvas::onSimInputEvent,carried:verified,95,0x5c5e78,callee of 0x5c5930 [changed?],
-0x5b40f8,48,,,,,,
+0x5b40f8,48,canvasMouseHitControl,recon:guess: parallel run 2026-11-18 (agent bp1; function byte-equal to retail); reports in recon/notes,40,,,
 0x5b4128,100,,,,,,
 0x5b418c,88,,,,,,
 0x5b41e4,120,,,,,,
