@@ -46,7 +46,7 @@ stood before the rewrite"; nothing in them is left to do.
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
 | H1 | agents and parallel work: **DONE** (agent definitions, per-agent work folders, flock) | tested with two runs at once |
-| P1 | official patch notes as name and intent evidence for 1.000 (waits on the owner for the text) | `tables/patch_notes.csv` filled, names recorded |
+| P1 | official patch notes as name and intent evidence for 1.000 (waits on the owner for the text; then a cheap-work item, §4a) | `tables/patch_notes.csv` filled, names recorded |
 
 ### F1. Function-granular swaps: DONE 2026-11-18 (tenth session; rules in `HARNESS.md`, last section)
 Goal: a file whose functions are only partly reconstructed can still be integration-verified. A swaps line names a recon source
@@ -126,6 +126,20 @@ Gate per file: in `tools/swaps.txt` and `--full` ALL CHECKS PASSED.
 ### E2. Quirk L3
 What kept unreferenced code in the 1999 link while ILINK32 drops an unreferenced object. Gate: `BORLAND_QUIRKS.md` L3 closed with
 an experiment. Stop rule: two experiments without a lead, record and park.
+
+## 4a. Cheap work list (owner, 2026-11-18: high-value targets are the default; this list is for when the owner asks for cheap work)
+Each item is small, self-contained and low on tokens; take one, finish it with its check, commit, then the next. Add new ones here,
+strike done ones (move the line to PROGRESS_LOG). Done in the tenth session: agent definitions, `functional` status, 1999-difference
+rows, retail-address tables, parallel-agent settings, handoff-doc fold, class history, four one-fix back-ports.
+| item | what | check |
+|---|---|---|
+| P1 notes | once the README text is in `data/patch_notes/`: one row per note in `tables/patch_notes.csv`, matched to retail strings/functions (package P1) | every note has functions or "none found" |
+| one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
+| `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
+| retail tables | other tables with 1.004 addresses: check headers, make retail copies as `scripts/retail_tables.py` does | rows mapped and checked |
+| check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
+| guessed names | names with confidence < 50 in recon comments that the 1999 `.cs` scripts or strings can now confirm | name and evidence logged |
+| split map fixes | boundaries a swap proved wrong (e.g. simGuiTextList starts at 0x5cb278, not 0x5cb294) into `tables/split_map.csv` | table updated, `--full` passes |
 
 ## 4. Noted, not packaged
 | item | what | when |

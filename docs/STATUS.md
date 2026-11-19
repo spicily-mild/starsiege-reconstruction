@@ -17,7 +17,8 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
 **Owner's standing instructions (also in `CLAUDE.md`).** Retail 1.000 is the only target. Small chunks (one result, full check,
-commit). High-value targets first (`scripts/next_targets.py`). Class layouts are decided from retail evidence by the model.
+commit). High-value targets first (`scripts/next_targets.py`); when the owner asks for cheap work, the list in
+`WORK_PACKAGES.md` §4a. Class layouts are decided from retail evidence by the model.
 Tribes is the main reference for developer intent (nothing from `tribes/` or `recon/` leaves the machine without the owner).
 Fix tools and skills that caused friction before the handoff (handoff skill, step 0).
 Guessed names (owner, 2026-11-18): mark them as guesses and log them; no owner question needed.
