@@ -112,6 +112,11 @@ merged header must reconcile them. Known so far (all offsets from retail):
   come from the compiler when the whole file is compiled; compare them, do not write them.
 
 ## processEvent 0x41e00c (6,660 B): overview for the next session
+**State (twelfth session):** written whole in `recon/program/code/PlayerManager_wpmp.cpp`, funcdiff -S 95.3%; every remaining
+hunk is register allocation (PROGRESS_LOG, "twelfth session"). Case order = retail code order: 0x445, 0x447, 0x401 (message
+cases 0xe, 0xd, 0xc, 0x468, 7, 5, 6, 0, 3, 1, 2, 4, 8, 9), 0x46e, 0x44d, 0x44e, 0x457, 0x458, 0x45e, 0x45b, 0x45d, 0x46f, 0x463,
+0x456, 0x462, 0x44c, 0x461, 0x45f, 0x460, 0x465, 0x472, 0x471, default `return false`. The merge can go ahead with it as is
+(the file swaps only whole; a -S difference in one function is then a byte difference to fix inside the merged file).
 `gfn.py data/ghidra_export_retail 0x41e00c` (804 lines). Three switches on the event type: `type - 0x456` (PlayerReady ->
 onPlayerReady 0x41fbd8, SelectVehicle -> setPlayerVehicle, PlayerInfo ...), `type - 0x45f` (ScoreColumn/Row/Request events ->
 wpms members, priority messages -> queueMessage + showPriorityMessageDialog, HudMapViewOffset -> setMapViewOffset, GameInfo ->

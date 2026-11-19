@@ -1396,6 +1396,34 @@ changes): now `scripts/funcdiff_variants.py`. Gate: check_state --full ALL CHECK
 Gate: check_state --full ALL CHECKS PASSED, matching unchanged. Open in the block: processEvent 0x41e00c (6.6 KB), the static
 initializer 0x422974; then the merge.
 
+## 2026-11-19, twelfth session: processEvent 0x41e00c whole (`PlayerManager_wpmp.cpp`), 95.3% under funcdiff -S
+- All 22 outer cases and the 14 SimMessageEvent cases written from the retail disassembly; case order = order of the case bodies
+  in retail (jump tables 0x41e08d / 0x41e0c2 / 0x41e158 decoded). One `switch (event->type)` as in Tribes' sibling; the
+  literal pool 0x6b85c6-0x6b874d is in the same order as the cases. First build 6,619 B, -S 93.7%; now 6,736 B, -S 95.3%.
+- Forms found: `const char *fmt = SimTagDictionary::getString(...)` as a named local before `sprintf` (retail calls getString
+  before pushing the other arguments; a direct argument is pushed in place); the team mask as a BYTE-returning inline
+  (`!teamPlay ? 0xf : allowedTeams`, widened with `and ecx, 0xff`); the PlayerInfoEvent through a named local (C16);
+  `!gFlag_74d85c ? ev->vehicleId : 0` (C21); `bool isBusy() { return !a && b == 3; }` (retail builds 0/1 in eax).
+- Facts: 0x671af8 is the case-insensitive compare of program/code/stdlib.asm (`stricmp`, cdecl); 0x41b5d8 is the 5-argument
+  sibling of 0x41b59c (both post to object 0x286, the chat dispatcher; `ret 8` / `ret 0xc`); the dynamic_casts go to
+  SimGui::PlayDelegate (0x423128), SimGroup (0x40c010), SimPreLoadManager (0x41afd0, Tribes' inline `get`) and CDAudio
+  (0x423190); the squad of the campaign player is two global arrays (0x74c2cc pointers, 0x74c2dc {data, size}), slot 0 the
+  player, names from a local `{"", "squadmate1", "squadmate2", "squadmate3"}` copied per iteration from 0x6b76f0; 0x40c798 takes
+  a float 1.0e31 (0x72fc6f7c) as its last argument. Tags: IDSTR_PM_JOINED/LEFT/END_WARN, IDCV_60SEC/30SEC_WARN, IDSTR_SERVER_RESET.
+- Guessed names (all GUESS, confidence in the file): broadcastSound 0x41b5d8 (0.2), censorString 0x5596a4 (0.3),
+  setGuiFlags 0x509350 (0.1), closeDialog53b7ec (0.1), gHostilitiesChanged 0x6b72e0 (0.2), gMissionBriefInfo 0x6e8448 (+0x50
+  the pre-debrief cinematic; 0.1), squadDefs/squadVehicles (0.2), PlayerPSC::setControlObject 0x419a58 (0.3),
+  setScopeObject 0x6708f4 (Tribes name, 0.4), Object289::addSquadMember 0x40c798 (0.2), CDAudio::play 0x55a69c (0.3).
+- Open: register allocation only (26 hunks). Retail keeps PlayerAdd's `ev` and one delete temp on the stack and gives `edi`/`ebp`
+  to the squad loop's `mate`, `i`, `j` and `edx` to the preload event; this build does the reverse and also registers the
+  preload and CDAudio loop indices. Probes (scratch, not kept): switch-scope declarations as in Tribes/darkstar
+  (`PlayerAddEvent *pae; pae = ...;`, the BCC "chokes" comment in Tribes' processEvent) and function-scope `mate`/`i`: no change;
+  an inline PlayerAdd handler: no change; dummy locals early or late, even with 10 uses: no displacement (so no hard cap);
+  `volatile` on PlayerAdd's or on CDAudio's `ev`: `mate` gets edi; more uses of `mate`: `mate` gets edi and PlayerAdd's `ev`
+  keeps edi. So priority follows use counts, and the conflict is not the plain live range. Next idea: find which other
+  variable holds edi over the squad loop in Borland's view (volatile each register variable in turn), or a smaller test file.
+Gate: check_state --full (file not swapped; compile and per-function diff only).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
