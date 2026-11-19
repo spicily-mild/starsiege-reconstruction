@@ -1592,6 +1592,17 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   (the file is Latin-1: edit it with encoding='latin-1').
 - Gate: check_state --full ALL CHECKS PASSED, 257 recon files.
 
+## 2026-11-19, thirteenth session (11): ts_matRender back-ported and swapped in (258 files)
+- FlatShade(): the 1999 macro sets the shade source before the constant shade (fixed matrenderFT/FR/FP and the unplaced ones).
+  matrenderNTU is the 1999 form (no haze save/restore but `Material::hazeChanged = true` (0x75db0d), constant alpha only when it is
+  not 1.0, z-test toggled only when ShapeInstance +0x9c is set). That flag (recon/include/ts_shapeInst.h `unk_9c`, "no reader
+  found") now has its reader: renamed `fTranslucentZTest` (GUESS 0.3) and made public (access only). 15/15 WHOLE `_TEXT 60bd38`
+  (no `_DATA`).
+- Figures: the headline did not move (1,070,320 B): `match_status.csv` has one 9,428 B "unstarted" row at 0x60bd00
+  (class:TS::ResourceTypeTSMaterialList+PointArray) spanning this file, so the relink sync credits nothing. "From source" did count
+  it (1,086,103 B = 39.15% of game code). The row needs splitting in the split map (toolchain owner); not done here.
+- Gate: check_state --full ALL CHECKS PASSED, 258 recon files (with the ts_shapeInst.h change).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions

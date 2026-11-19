@@ -160,6 +160,7 @@ recon/ts3/code/ts_camera.cpp,ts_camera.obj,0x6044d4,0x605ea0,,,5
 recon/ts3/code/ts_CelAnimMesh.cpp,ts_CelAnimMesh.obj,0x605ea0,0x60984c,0x700320,0x70042c,7
 recon/ts3/code/ts_light.cpp,ts_light.obj,0x60984c,0x60aef4,0x70042c,0x700558,3
 recon/ts3/code/ts_material.cpp,ts_material.obj,0x60aef4,0x60bd38,0x700558,0x7005ec,5
+recon/ts3/code/ts_matRender.cpp,ts_matRender.obj,0x60bd38,0x60d364,,,1
 recon/ts3/code/ts_PointArray.cpp,ts_PointArray.obj,0x60e1d4,0x60f414,,,3
 recon/ts3/code/ts_RenderContext.cpp,ts_RenderContext.obj,0x60f414,0x60f558,,,1
 recon/ts3/code/ts_shadow.cpp,ts_shadow.obj,0x60f558,0x615434,0x7005ec,0x7007aa,1

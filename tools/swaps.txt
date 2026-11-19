@@ -262,3 +262,4 @@ recon/landscape/code/LSMapper.cpp 5efa18 6ff240
 recon/ted/code/tedPlugin.cpp 6574e0 70f80c
 recon/landscape/code/LS_IO.cpp 5ee73c 6fe748
 recon/landscape/code/LSPlugin.cpp 5f4758 6ffc04
+recon/ts3/code/ts_matRender.cpp 60bd38
