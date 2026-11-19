@@ -1920,3 +1920,19 @@ SetWindowPos; the dtor tests `m_oldPixelFormat` but does not call SetPixelFormat
 vector and three single sentries with 16-byte entries instead of six arenas. Retail disables ARB multitexture by comparing
 against `"GL_ARB_multitextureBOOGY"`. `recon/gfx/code/gOGLTx.cpp` was copied from Tribes but does not compile yet (GL 1.1
 names such as `GL_RGBA8`, `glBindTexture` missing from the GL header in use); its 1999 version differs widely (one cache).
+
+## 2026-11-19, fifteenth session (2): gOGLFn swapped whole (261 files); delinker: BSS publics of swapped objects
+`gOGLFn.cpp` back-ported: 60 functions EXACT/CALLS, `_TEXT 0x62fae8`, `_DATA 0x7025c8`; `check_state --full` ALL CHECKS PASSED
+(261 files, 0 bytes outside `.reloc`, relocation set the same), matching 1,107,496 B = 39.920%. Retail 1.000 differences (rows in
+`tables/differences_1999.csv`): no gamma correction of haze/constant colours; no frame-key statistics or `touchEntryIfNecessary`
+(the 1999 cache entry has no frame key, as the TextureCache layout of (1) showed); no NoAddFade pref (global absent), no edge clamp,
+no NULL test in FlushTexture, haze fans as GL_POLYGON with an `int` index; light-map scale per axis without the minimum of 8;
+`RegisterTextureTerCover` absent; EmitPoly without the LIGHTMAP/TEXTUREP1 fill modes and with the constant colour set per vertex.
+Three locals that a later maintainer commented out as unused ("Altimor: Unused": `float m0[3][3]`, `temp[3][3]` twice,
+`float coords[2]`) are still declared in 1999: retail's frames are 64 and 8 bytes larger. First `_DATA` guess 0x716444 was an
+identical copy elsewhere (two hits); the real one lies between the neighbours' data.
+**Delinker fix** (`scripts/delink_retail.py` `prep_swap`): a swapped object's publics were computed before its `_BSS` was placed, so
+its BSS globals were never symbols for the delinked code; references from delinked code into them resolved only through a
+delinked anchor within 64 KB below. Swapping gOGLFn removed the last such anchor below p_funcs' `GFXMetrics` (0x83f134): 19
+references from Glide code lost their relocations (`absolute references with no symbol: 19`, header byte 0x2a4 differs). The
+BSS publics are now added after placement; the full check passes with all 261 files.

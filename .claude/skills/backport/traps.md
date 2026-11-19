@@ -117,3 +117,7 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
   `add` lands relative to the pushed stack arguments.
 - **A missing static the file defines** shows in the relink as `addefeca` (0xcafedead) at the users' fixups plus a BSS shift:
   e.g. `SimGame::isContainerRender` (used by simContainer and MissionEditor) had to be defined in simGame.cpp.
+
+- `absolute references with no symbol: N` in `all.log` with `relocation entries: same set False`: references from delinked code into a
+  swapped object's BSS (fixed 2026-11-19 in `prep_swap`: BSS publics added after placement). If it reappears, find the target with
+  the `miss at` lines and check that the owning swapped object makes that address a public.

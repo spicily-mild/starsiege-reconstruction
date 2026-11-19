@@ -7,14 +7,14 @@ Nothing in progress. **The fourteenth session changed no reconstruction code**: 
 up the three-project collaboration and fixed file-loss risks (PROGRESS_LOG fourteenth (1)-(14)). Reconstruction work resumes at "Next".
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 259 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 17:11, 260 swapped files): PASS, identical outside .reloc
-- from source: 260 files: 1092446 B = 39.38% of game code, 132199 B = 31.56% of game data from source
-- status table: functions: functional 59, lib 701, matching 5882, unstarted 6734
-- status table: BYTES matching: 1093560 of 2774280 reconstructable (39.418%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 260 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 17:48, 261 swapped files): PASS, identical outside .reloc
+- from source: 261 files: 1106382 B = 39.88% of game code, 132435 B = 31.62% of game data from source
+- status table: functions: functional 59, lib 701, matching 5936, unstarted 6680
+- status table: BYTES matching: 1107496 of 2774280 reconstructable (39.920%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 128, same order as retail: 127
+- reloc pages fully inside recon files 132, same order as retail: 131
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 

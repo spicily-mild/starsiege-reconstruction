@@ -238,6 +238,7 @@ def prep_swap(sobj, pl):
         blo = pl['_BSS']; bhi = blo + lens['_BSS']
     tlo = pl['_TEXT']; thi = ends['_TEXT']
     spubs.update({n: pl[n] for n in kept})                              # communal names: references into the object use them
+    spubs.update({n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl and n not in spubs})   # publics of segments placed above (_BSS): 2026-11-19, gOGLFn
     if kept: print('communals this object defines first (placed after its code/data): %s' % kept)
     if pl.get('_DATA'):
         dlo = pl['_DATA']; dhi = ends['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)

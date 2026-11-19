@@ -173,6 +173,7 @@ recon/ts3/code/ts_vertex.cpp,ts_vertex.obj,0x623924,0x6257e4,0x700ac0,0x7016c0,1
 recon/gfx/code/g_surfac.cpp,g_surfac.obj,0x6257e4,0x625a70,0x7016c0,0x701764,2
 recon/gfx/code/gdmanag.cpp,gdmanag.obj,0x625a70,0x625bec,0x701764,0x701794,2
 recon/gfx/code/gdevice.cpp,gdevice.obj,0x625bec,0x625ecc,,,1
+recon/gfx/code/gOGLFn.cpp,gOGLFn.obj,0x62fae8,0x633158,0x7025c8,0x7026b4,1
 recon/gfx/code/glLoader.cpp,glLoader.obj,0x633158,0x635594,0x7026b4,0x703f14,2
 recon/gfx/code/gsdevice.cpp,gsdevice.obj,0x635594,0x635dfc,0x703f14,0x703f6c,4
 recon/gfx/code/g_mem.cpp,g_mem.obj,0x635dfc,0x6363e8,,,1
