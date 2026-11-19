@@ -14,12 +14,12 @@
 #define ShadowItrFeeler 4
 
 int BaseShadowRenderImage::shadowNum = -1;
-float BaseShadowRenderImage::shadowLiftLo = 0.1f;
+float BaseShadowRenderImage::shadowLiftLo = 0.15f;   // reconstruction (retail 1.000, 0x712c70): 0.15 (Tribes 0.1)
 float BaseShadowRenderImage::shadowLiftHi;
 float BaseShadowRenderImage::shadowLiftStep = 0.03f;
 
-int BaseShadowRenderImage::maxProjectionPolys = 100;
-int BaseShadowRenderImage::maxTerrainPolys    =  50;
+int BaseShadowRenderImage::maxProjectionPolys = 500;   // reconstruction (retail 1.000, 0x712c78): 500 (Tribes 100)
+int BaseShadowRenderImage::maxTerrainPolys    = 500;   // reconstruction (retail 1.000, 0x712c7c): 500 (Tribes 50)
 int BaseShadowRenderImage::maxItrPolys        =  50;
 
 //------------------------------------------------------------
@@ -185,21 +185,51 @@ void BaseShadowRenderImage::setShadowDetailsA(TSRenderContext & rc)
 }
 //------------------------------------------------------------
 
+// reconstruction (retail 1.000, 0x6615d8): 1999-only member; the same light and placement steps as preRenderShadow, then
+// the projection is cached and its box returned. Name a guess (0.3).
+bool BaseShadowRenderImage::getShadowBox(Box3F & box)
+{
+   if (!castShadow)
+      return false;
+
+   Point3F center;
+   m_mul(shape->getShape().fCenter,transform,&center);
+
+   // set light direction, but only if different than before
+   Point3F * pLight = &lightDirection;
+   Point3F tempDirection;
+   if (swingDown != 0.0f)
+   {
+      tempDirection = (lightDirection * (1.0f - swingDown)) + (Point3F(0, 0, -1) * swingDown);
+      tempDirection.normalize();
+      pLight = &tempDirection;
+   }
+   if (m_dot(*pLight,lastLight) < 0.999)
+   {
+      shadow.setLight( *pLight);
+      lastLight = *pLight;
+      nextShadowUpdateTime = -1;
+   }
+
+   shadow.setShapePosition(transform, shape);
+   shadow.setPosition(transform.p);
+   shadow.calcSourceWindow(shape,transform);
+   getPolys();
+   shadow.cachePolys();
+   shadow.getCacheBox(box);
+   return true;
+}
+
 void BaseShadowRenderImage::preRenderShadow(TSRenderContext & rc, float curTime)
 {
    if (!castShadow)
       return;
       
 	// do visibility check for shadow
+   // reconstruction (retail 1.000, 0x661828): the centre is still computed, but there is no visibility test (Tribes returns
+   // when the shadow sphere is not visible)
    Point3F center;
    m_mul(shape->getShape().fCenter,transform,&center);
-	SphereF shadowSphere = SphereF(center,shape->getShape().fRadius);
-	int shadowVis = rc.getCamera()->testVisibility(shadowSphere);
-	if ( shadowVis==TS::ClipNoneVis )
-   {
-      shadowSettings.shadowDetail = -1;
-      return;
-   }
 
    // shape detail to use for shadows
    if (!shadowOwnDetail)
@@ -231,10 +261,14 @@ void BaseShadowRenderImage::preRenderShadow(TSRenderContext & rc, float curTime)
    }
    if (m_dot(*pLight,lastLight) < 0.999)
    {
-      shadow.setLight( *pLight, shape);
+      shadow.setLight( *pLight);
       lastLight = *pLight;
       nextShadowUpdateTime = -1;
    }
+
+   // reconstruction (retail 1.000, 0x661a70): the 1999 shadow API places the shadow for the shape every frame
+   // (Tribes does it inside setLight, only when the light changes)
+   shadow.setShapePosition(transform, shape);
 
    // set position of shadow
    shadow.setPosition(transform.p);
@@ -262,10 +296,11 @@ void BaseShadowRenderImage::preRenderShadow(TSRenderContext & rc, float curTime)
    setShadowDetails(rc);
    
    // set shadow details may veto shadow
-   if (shadowSettings.shadowDetail==-1)
+   int detail = shadowSettings.shadowDetail;
+   if (detail==-1)
       return;
 
-   if (shadowSettings.shadowDetail < shadowSettings.hiShadowDetail)
+   if (detail < shadowSettings.hiShadowDetail)
       shadowSettings.shadowDetail = shadowSettings.hiShadowDetail;
 
    // adjust next update time...
