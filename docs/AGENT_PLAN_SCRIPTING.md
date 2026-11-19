@@ -75,7 +75,8 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    it says what is missing here (programs, the hook's `python`, skills, settings). Copy the two skill folders from
    `from_reconstruction/both/skills/` into your `.claude/skills/` (`starsiege-exchange`, `verified-copy`).
 1. Run the check (§1). Read the files it lists for you; then `--mark`.
-2. Edit `CLAUDE.md` (§1) and `NEXT_STEPS.md` (§3); move the superseded files; commit.
+2. Edit `CLAUDE.md` (§1) and `NEXT_STEPS.md` (§3); move the superseded files, including `.claude/skills/starsiege-re-workflow/`, into
+   `superseded/`; commit. Re-save only `starsiege-cs-scripting` and `starsiege-data-scripts` to the owner's account.
 3. Write your first drop into `from_scripting/` (columns: `exchange_check.py --schemas`):
    | file | request | note |
    |---|---|---|

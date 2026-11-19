@@ -47,8 +47,10 @@ its file name in `answer` and set `done`.
 `evidence_builds.csv`, copy the file (copy, never move; `T/safe_copy.py`) into `X/from_archive/picks/` and add a row to
 `picks.csv` (file, sha256, bytes, source_url, request_id, purpose = `identify`, `requested` or `offered`). Give your whole
 `manifest.csv` with each drop, and `catalog_scripts.csv` for the scripting project.
-**Scripting.** Small exe readings are yours: look the function up (§2), read it, then one row in `trace_names.csv` (addr,
-exe_version, name, confidence, class, evidence). A question that needs more than one handler becomes a request. Evidence from
+**Scripting.** Small exe readings are yours (this replaces the old `starsiege-re-workflow` skill): look the function up (§2),
+read it with your own tools (`scripts/ss.py func|code|asm|xref|cmd ADDR`, your 1.004 decompilation), then one row in
+`trace_names.csv` (addr, exe_version, name, confidence 0-100, class, evidence: what in the code shows it). A name is a guess with
+its confidence until the reconstruction has matched the function; never call a reading "recovered source". A question that needs more than one handler becomes a request. Evidence from
 scripts is one line per call (`command_calls.csv`), never a whole script.
 
 ## 6. Never

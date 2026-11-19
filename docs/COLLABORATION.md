@@ -55,7 +55,8 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 | `starsiege-cs-scripting`, `starsiege-data-scripts` | scripting (also in the owner's claude.ai account) | writing and checking scripts |
 | `capture-site`, `discover-sites`, `intake-collection` | archive | capturing and taking in |
 | `backport`, `handoff`, `parallel-run`, `evidence-intake` | reconstruction | its own work |
-`starsiege-re-workflow` (old, in the account): not to be used; the owner removes it.
+`starsiege-re-workflow` (old): retired. The owner removes the account copy; the scripting project moves its copy to `superseded/`.
+Its parts: reconstruction routine in this repo's `CLAUDE.md` and skills; small traces in `starsiege-exchange` §2/§5.
 
 ## 6. Rules that hold for all three
 - **Write only in your own folder and your own `from_*` folder.** The reconstruction enforces it for itself with a guard hook

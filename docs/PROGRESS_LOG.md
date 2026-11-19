@@ -1889,3 +1889,5 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
 - `tools/check_state --full`: ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`. No reconstruction code changed this
   session; the figures are those of the thirteenth session (1,089,368 B, 39.267%).
 - Owner reviewed the nine overlap decisions of `THREE_PROJECTS.md` §2 and approved all of them ("I concur"). The question is closed.
+- `starsiege-re-workflow` retired: the owner deletes the account copy; the scripting page now says to move its project copy to
+  `superseded/`; `starsiege-exchange` §5 takes over the small-trace routine (look up, read with `ss.py`, report with a confidence).
