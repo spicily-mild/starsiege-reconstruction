@@ -1656,3 +1656,24 @@ classes as partial files, simGuiCanvas, simPlanet, simSky, simInput): matching 9
 are byte-equal but wait for the whole file (`functional`), including the join (0x41cd88) and leave (0x41d61c) functions.
 Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: use it again for E1b.
 
+## 2026-11-19, fourteenth session (1): the inbox review (PRESERVATION_PLAN §3)
+- Start: `tools/check_state --full` ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`. No code changed this entry.
+- The owner confirmed the inbox copy finished and whole. Four files: the scripting agent's workspace (523 MB 7z), the archive
+  agent's collection (4.06 GB tar.gz), its `patches.md`, the public RTPatch tool. Copied to `data/inbox_scripting`, `data/inbox_archive`,
+  unpacked to `data/inbox_extract/`, indexed by script: 14,568 files, 5.32 GB (`data/inbox_index.csv`), 523 nested archives listed
+  (`data/inbox_nested.csv`), 59 + 56 distinct exes/dlls triaged (`work/triage/inbox*.csv`). Nothing from it was run.
+- Finds (report `docs/INBOX_REVIEW_2026-11-19.md` §2): (a) `Tribes.exe` of the Tribes demo, build strings Jul 27 / Aug 9 1999,
+  Borland with the 1998 runtime banner, 1,073 RTTI classes, 575 shared with retail: the first Tribes build here; (b) `remapArt.cpp`,
+  Dynamix source of the Starsiege artwork remapper whose window strings are in the Action Pack and beta1 `RemapArt.exe`; the
+  `g_bitmap.cpp/.h` beside it equal the Tribes files except one comment line; (c) Dynamix tool builds in `Starsiege Tools v3.zip`
+  (`Vt.exe` with 202 classes, zed tools, `BaBuild`, `Extract`, `VTList`; `Zed.exe` and `matilda2.exe` are MSVC debug builds whose
+  symbols are in external `.pdb` files not in the collection); (d) the scripting agent's command reference, joined to retail in
+  `tables/cs_command_reference_retail.csv` (argument-count evidence for 492 of 763 commands; 154 names not in the 1.000 exe as
+  whole strings, 68 of them not by short name either). Picks in `data/inbox_picks/`, triage rows in `tables/evidence_inbox.csv`.
+- Not found: engine source beyond those files, a Borland compiler, any `.pdb`/`.tds`/`.map`, SDK documentation. The five Players
+  Council builds listed on the Internet Archive are already held. Listed by the archive agent, not fetched: `Tribes 1.40.655.zip`,
+  `trorbs.zip`.
+- The two agents' own state was summarised by two Sonnet subagents (about 123k subagent tokens together) and spot-checked from
+  the listings and git. The archive agent's tracked `data/groups.csv` mixes persons and groups: first item of its plan page.
+- New tools: `inbox_index.py`, `inbox_nested.py`, `pe_debugdir.py`, `cs_reference_join.py` (HARNESS.md, last section). New cheap
+  items in WORK_PACKAGES §4a: RemapArt from its own source, Tribes demo exe, console built-ins, `name_in_1000` check.

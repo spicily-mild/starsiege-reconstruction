@@ -1,0 +1,71 @@
+# Inbox review, 2026-11-19 (fourteenth session; PRESERVATION_PLAN §3)
+
+The owner confirmed the copy to `C:\starsiege_inbox` finished and whole. Four files arrived (not two folders):
+`claude_ss_skill.7z` (523 MB, scripting agent), `starsiege-preservation.tar.gz` (4.06 GB, archive agent), `patches.md` (a copy of the
+archive agent's `docs/patches.md`), `rtptool-main.zip` (the public Rust RTPatch tool that `scripts/rtpatch.py` was ported from).
+Everything is untrusted data and was only read by script; nothing from it was run. The originals stay in the inbox.
+
+## 1. Where it is and how it was indexed
+| what | where (all git-ignored) |
+|---|---|
+| the four files as delivered | `data/inbox_scripting/`, `data/inbox_archive/` |
+| unpacked (the archive agent's `.venv` left out) | `data/inbox_extract/{scripting,archive,rtptool,nested,tribesdemo}/` (`data/extract` is read-only, hence the new folder) |
+| full index: path, size, sha1, sha256, kind (14,568 files, 5.32 GB; `.git` folders counted only) | `data/inbox_index.csv` (`scripts/inbox_index.py`) |
+| members of the 523 nested archives, not unpacked | `data/inbox_nested.csv` (`scripts/inbox_nested.py`) |
+| the files picked for this project | `data/inbox_picks/` |
+
+The full index stays under `data/` because paths of mirrored pages can hold personal names (CLAUDE.md, personal data). Committed:
+`tables/inbox_summary.csv` (folder, kind, files, bytes), `tables/evidence_inbox.csv` (triage rows of the picks, columns as
+`evidence_builds.csv`), `tables/cs_command_reference_retail.csv`. Triage of the exes/dlls (59 distinct loose, 56 distinct inside nested archives): `work/triage/inbox*.csv`.
+1,297 files (321 MB) are copies of another indexed file; 2 nested archives could not be listed (a tripod map pack, one Sierra patch preview).
+
+## 2. What helps the reconstruction (checked here, not taken from the agents' own claims)
+| find | evidence | use |
+|---|---|---|
+| **`Tribes.exe` of the Tribes demo** (`data/inbox_picks/tribes_demo/`, 2,632,192 B, sha256 `307ca894…`) | from `archive/www.the-flet.com/dynamix/t1/tribesdemo.exe` (InstallShield 5, read with `scripts/iscab.py`); build strings `Jul 27 1999`, `Aug  9 1999`; Borland, 1998 runtime banner, relocations, 1,073 RTTI classes, 575 shared with retail Starsiege | the first Tribes build here (owner reminder (a)). Reference only: a Dynamix build of the shared engine five months after retail; class sizes for `class_history.py`, and a second binary to test the Tribes source against |
+| **`remapArt.cpp`**, the Dynamix source of the Starsiege artwork remapper (`data/inbox_picks/dynamix_source/`; also on the-flet mirror, identical) | its window strings (`Starsiege Artwork Remapper`, `SSRemapper`) are in two shipped `RemapArt.exe` builds we hold (Action Pack 125,952 B and beta1 193,536 B, both with the 1996 banner; not in the dec11 build of 76,288 B, which was not looked at further) | the only original Starsiege-team source file with a shipped Borland binary: a direct test of the calibrated flags on non-Tribes code (new cheap item, WORK_PACKAGES §4a) |
+| `g_bitmap.cpp`, `g_bitmap.h` beside it | equal to the Tribes files except one revision-comment line in the `.cpp`; g_bitmap is already swapped in | confirms that the file the Starsiege tool was built from is the Tribes file |
+| Dynamix tool builds in `Starsiege Tools v3.zip` (`data/inbox_picks/starsiege_tools_v3/`) | Borland 1998 banner: `Vt.exe` 259,072 B (202 classes, 154 not in retail), `vt.exe` 158,720 B, `VTList.exe`, `Extract.exe`, `BaBuild.exe`, `zedBuild/zedlight/zedShape` (other versions than the ones in `evidence_builds.csv`). MSVC debug builds: `Zed.exe` (1999-04-08, 121 source paths, pdb path `D:\darkstar\Tools\zed\Debug\Zed.pdb`), `matilda2.exe` (1999-02-23, `D:\darkstar\Tools\Matilda\Exe\matilda2.pdb`) | class names and source paths; the debug information itself is in external `.pdb` files that are not in the collection (`scripts/pe_debugdir.py`), so no symbols |
+| the scripting agent's `cs_command_reference.csv` (763 commands: plugin, usage text, stock-script call counts, argument counts seen) | joined to retail addresses in `tables/cs_command_reference_retail.csv` (`scripts/cs_reference_join.py`): argument-count evidence for 492 commands, 112 of DatPlugin's 117 and 128 of ESBasePlugin's 171 | names and argument counts for the two largest unmatched blocks (DatPlugin 0x41092c, ESBasePlugin 0x4afd38). Its other tables (`console_commands`, `command_handlers`, `definition_fields`, `definition_reads`, `definition_ctors`, `ted_commands`, `script_callbacks`) are this project's own, unchanged except line endings |
+
+Not found anywhere in the two collections: Starsiege or Tribes engine source beyond the three files above, a Borland C++ compiler,
+a `.pdb`/`.tds`/`.map` file, SDK documentation. The five Players Council builds listed on the Internet Archive (Aug 26 to Nov 13 1998)
+are already in `data/` (`pc_19980826`, `pick/sep18`, `oct07`, `oct28`, `nov13`). Listed by the archive agent but not fetched:
+`Tribes 1.40.655.zip` (83 MB) and `trorbs.zip` (109 MB) on the-flet `dynamix/t1/`.
+
+Two things this project's tables lack, seen in the cross-match: 15 console built-ins (`echo`, `exec`, `eval`, `cls`, `debug`,
+`export`, ...) are in the 1.000 exe but not in `console_commands_retail.csv`; and 154 of the 763 reference names are not in the
+1.000 exe as whole strings (84 `Ted::`, 29 `ME::`, 17 `LS::`, 14 mission-editor list/popup names, 10 others). For `Ted::` the
+short name is there in 75 cases (the prefix is added at registration); the rest need a per-command check before anyone treats
+them as 1.000 commands (column `name_in_1000`).
+
+## 3. Scripting agent (snapshot of 2026-11-19 06:40 -0800, 6 commits, 623 MB)
+- **Finished:** `STARSIEGE_SCRIPTING.md` (691 lines), `AI_ORDERS.md`, `AI_BAYES_NETS.md`, `COMPONENTS.md`, `DEFINITION_USAGE.md`,
+  `PATCH_SCRIPT_CHANGES.md`, `COMMUNITY_DOCS_CHECK.md`, `DESIGN_DOCS_CHECK.md`; the linters `cs_lint.py` (with tests) and
+  `dat_lint.py`, the lookup tool `ss.py`, `mis_tree.py`; three packaged skills (cs-scripting, data-scripts, re-workflow).
+- **In progress (its `docs/NEXT_STEPS.md`):** nothing has been run in the game; about 70 statements rest on community documents
+  only; a test map with 10 checks is planned for the owner to run; nine open traces in the exe (setChannel arguments, isSafe's
+  fourth argument, the `<S#>` tag, ...); argument ranges for 150 of 763 commands.
+- **Overlap:** its workspace started from an early copy of this project (old plan, old README, Ghidra export, listings,
+  builds): about 115 MB of it is stale copies. All its addresses are 1.004; this project works in retail 1.000 addresses.
+- **Helps this project:** the command reference above. **Would help more:** script file and line per command and callback
+  (it records counts only), and the full list of callback names the stock scripts define.
+
+## 4. Archive agent (snapshot of 2026-11-19 10:06, about 30 commits, 4.5 GB)
+- **Finished:** 8,128 fetched files (7,621 distinct) with `data/manifest.csv` (date, source URL, path, bytes, sha256), 17 WARC
+  files with indexes, 7 mirrored sites, Wayback recoveries for about 30 dead sites, a full-text index
+  (`index/archive-index.sqlite`: 69,006 files including nested archive members, 39,545 documents), 34 scripts, three skills, and
+  a hook that blocks hosts that opted out of AI access.
+- **In progress / deferred:** large files (SSP installer and server, 15 disc-image files of 5.1 GB on the-flet), starsiege2845.com
+  (9,490 Wayback addresses), the Junkyard forums, Google Drive files, 26 StarsiegePlayers GitHub repositories, 13 "wanted" items
+  still lost. Its `docs/PLAN.md` is out of date against `docs/HANDOFF.md`.
+- **Overlap:** it holds the patch installers but not their contents; it lists README_1 and README_2 as missing. This project has
+  all three readmes byte-exact (`scripts/rtpatch.py`, `data/patches/readmes/`) and `tables/patch_notes.csv`. Its "Borland, from
+  text only" for BaBuild/VTList is confirmed by `pe_triage.py` (1998 runtime banner, RTTI classes).
+- **Personal data, needs a change:** `data/groups.csv` (68 rows) is tracked in its git repository and mixes persons and groups,
+  each row with a "leads" field; `docs/groups.md`, `docs/squad-tags.md` and `docs/LOG.md` are tracked and generated from it or
+  name individuals. The owner's rule (two stores, never mixed; personal details only in an untracked private file) is not met
+  yet. The contents were not read here. Nothing of it was copied into this repo's tracked files.
+
+## 5. Plan pages for the owner to hand over
+`docs/AGENT_PLAN_ARCHIVE.md` and `docs/AGENT_PLAN_SCRIPTING.md` (one page each; neither quotes `recon/` or Tribes source).

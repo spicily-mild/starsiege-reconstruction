@@ -1,9 +1,9 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-19, end of the thirteenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+**State (2026-11-19, fourteenth session, after the inbox review).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 259 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup`. Nothing
-in progress (no uncommitted swaps line, no parked experiment).
+in progress (no uncommitted swaps line, no parked experiment). The fourteenth session changed no code so far (docs, tables, tools only).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 258 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
@@ -27,7 +27,14 @@ for cheap work, the list in `WORK_PACKAGES.md` §4a. Layouts from retail evidenc
 main reference for intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs only on the owner's opt-in
 (skill `parallel-run`); the owner's account has a usage limit that stopped one run.
 
-**This session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
+**Fourteenth session so far: the inbox review is done** (`docs/INBOX_REVIEW_2026-11-19.md`; PROGRESS_LOG fourteenth (1)).
+Finds: `Tribes.exe` of the Tribes demo (Aug 1999, the first Tribes build here), the Dynamix source `remapArt.cpp` with shipped
+`RemapArt.exe` builds, more Dynamix tool builds (no symbols: the `.pdb` files are missing), and the scripting agent's command
+reference joined to retail (`tables/cs_command_reference_retail.csv`). Picks in `data/inbox_picks/`. Plan pages for the owner to
+hand over: `docs/AGENT_PLAN_ARCHIVE.md` (first item: its tracked `data/groups.csv` mixes persons and groups) and
+`docs/AGENT_PLAN_SCRIPTING.md`. New tools in HARNESS.md (last section); four new cheap items in WORK_PACKAGES §4a.
+
+**Previous session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
 (35.893% -> 38.658%; 1,089,368 B = 39.267% after the sync fix below), 250 -> 259 files: scan, tedwindow, simTed (+32.8 KB), LSMapper, tedPlugin, LSPlugin, LS_IO, ts_matRender,
 gsdevice. Most came from 1999 layouts and features found in retail: SimTed without mouseProcessAction/drawNeighbors, LSMapper
 1,180 B (new private headers `recon/include/simTed.h`, `tedwindow.h`, `LSMapper.h`), functions/commands absent in 1.000 (checked by
@@ -43,8 +50,7 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
-0. **When the owner says the inbox copy is finished: the review in `docs/PRESERVATION_PLAN.md` §3** (index by script, intake,
-   report, one plan page per agent). Copying to `C:\starsiege_inbox` began 2026-11-19; do not look before the owner says so.
+0. Inbox review: DONE (fourteenth session). A later snapshot: repeat with `scripts/inbox_index.py` and compare by sha1.
 1. `scripts/next_targets.py` back-ports with the method that worked today (port_file `--init`, then for each DIFF/UNPLACED read
    what retail has at that address: absent functions, 1999 literals, layouts via `scripts/class_history.py` and an offsetof TU as in
    PROGRESS_LOG (6)): gOGLSfc, gOGLFn, gbase, NullNet (a different 1999 version), simLight (1999 352 B layout; also unblocks
@@ -68,7 +74,7 @@ one disk; `tools/make_transfer_bundle.sh` exists). Unchanged as of 2026-11-19.
 (2) Report a second tier "function-exact, not integrated"? (3) At the token limit: highest percentage or widest readable
 coverage of Starsiege-only code? (both: PRESERVATION_PLAN §5; they can wait for the intake report). (4) T1 before or after PlayerManager (now before).
 **Owner reminders (ask at the start of the next session):** (a) the owner will look for **Tribes builds** (exes, older source
-snapshots) and bring them next session or the one after; (b) **the two other agents' files** (scripting, archive) are being copied to `C:\starsiege_inbox`: ask whether the copy is
-finished, its date, and whether it is whole (`docs/PRESERVATION_PLAN.md` §2-§4); (c) any other **Borland C++ 5.0x** build (5.01, a patched 5.02) or Borland optimizer notes would let us test the open
+snapshots) and bring them next session or the one after; (b) the two plan pages (`docs/AGENT_PLAN_*.md`): has the owner handed them over, and is a new snapshot in `C:\starsiege_inbox`? The archive agent
+listed `Tribes 1.40.655.zip` and `trorbs.zip` (the-flet) without fetching them; (c) any other **Borland C++ 5.0x** build (5.01, a patched 5.02) or Borland optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section: flags are ruled out, the compiler itself is confirmed).
 **Disk:** 935G free.

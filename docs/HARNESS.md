@@ -150,3 +150,18 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/ssdiff.py status --from-relink` now merges touching swapped ranges before testing whether a status row lies inside
   swapped code: 26 rows that straddle two adjacent swapped files are credited (+16,896 B, 1,072,472 -> 1,089,368 B, check_state
   --full ALL CHECKS PASSED). Rows only partly inside swapped code are still not credited: WORK_PACKAGES T1.
+
+## Fourteenth session (2026-11-19): inbox and archive tools (usage in each docstring)
+- `scripts/inbox_index.py OUT.csv ROOT... [--known tables/evidence_builds.csv] [--summary tables/inbox_summary.csv]`: path, size, sha1,
+  sha256, kind of every file of an unpacked tree; prints kinds, distinct exes known/unknown by hash, duplicates. The full index goes
+  under `data/` (paths can hold personal names); the summary is safe to commit. Future uses: compare two snapshots by sha1 to review
+  only what an agent added; index the old PCs' archives.
+- `scripts/inbox_nested.py INDEX.csv OUT.csv`: members of every archive named in an index (`7z l -slt`, nothing unpacked or run).
+  `grep` OUT for a file name before unpacking anything. Future uses: `data/archive`, any later snapshot.
+- `scripts/pe_debugdir.py FILE...`: debug directory entries of a PE file: whether CodeView data is inside the file (NB09/NB11) or
+  only names an external `.pdb` (NB10/RSDS), and the developer's pdb path. Use when `pe_triage.py` says `codeview`.
+- `scripts/cs_reference_join.py REF.csv [OUT.csv]`: joins the scripting agent's `cs_command_reference.csv` to retail handler and
+  registration addresses and marks names not in the 1.000 exe (`tables/cs_command_reference_retail.csv`). Re-run on each snapshot;
+  `grep` a plugin name in OUT before reconstructing its command switch.
+- Unpacking a snapshot: `data/extract` is read-only, so inbox material goes to `data/inbox_extract/<name>/`; an InstallShield 5
+  self-extractor is opened with `7z x` and then `scripts/iscab.py` (the Tribes demo was read this way).
