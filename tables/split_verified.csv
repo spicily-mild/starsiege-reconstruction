@@ -53,6 +53,7 @@ recon/sim/code/simCanvas.cpp,simCanvas.obj,0x5894c8,0x589b14,0x6eca2c,0x6ecdd4,4
 recon/sim/code/simVolume.cpp,simVolume.obj,0x589b14,0x58a004,0x6ecdd4,0x6ecf34,4
 recon/sim/code/simResource.cpp,simResource.obj,0x58a004,0x58a128,,,1
 recon/sim/code/simNetObject.cpp,simNetObject.obj,0x58ba20,0x58bf50,0x6ed2dc,0x6ed364,3
+recon/sim/code/simInputDevice.cpp,simInputDevice.obj,0x590144,0x591348,0x6eed5c,0x6eee00,2
 recon/sim/code/simTagDictionary.cpp,simTagDictionary.obj,0x591348,0x5913ac,,,2
 recon/sim/code/simSetIterator.cpp,simSetIterator.obj,0x5913ac,0x5915a0,,,1
 recon/sim/code/simConsoleEvent.cpp,simConsoleEvent.obj,0x5915a0,0x591d78,0x6eee00,0x6eef78,8

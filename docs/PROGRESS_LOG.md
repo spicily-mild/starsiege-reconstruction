@@ -1254,3 +1254,7 @@ not swapped, 19 of them with retail bytes. Several fail only on symbols from SDK
 - LS_Math: file-local `fmin`/`fmax` inlines active -> 12/12, swapped. simTed compiles with `sqrt` (71/136).
 - Not cheap: gOGLTx needs OpenGL 1.1 declarations (`glGenTextures`, `GL_RGBA8`; BC5's gl.h is 1.0) -> a header decision; copy removed.
 check_state --full ALL CHECKS PASSED, 232 lines; matching 892,324 B (32.164%).
+- simInputDevice swapped in (233 lines; matching 896,936 B = 32.330%): `port_file` reported 4 to fix, but the object is whole in
+  retail (`WHOLE _TEXT 590144`); the DIFF/UNPLACED verdicts were placement noise from a 4-byte getter that Borland does not pad
+  (getName 0x591338). `--apply` refuses while any verdict is not exact, so the line was added by hand; the full check is the gate.
+  Lesson (backport skill): when port_file says WHOLE, try the swap even if some verdicts say DIFF.

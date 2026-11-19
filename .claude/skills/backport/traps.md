@@ -80,3 +80,6 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
   missing_functions, verified_matches, crossbuild addr_A) hold 1.004 addresses. Use `tables/<name>_retail.csv`, written by
   `scripts/retail_tables.py`: each address column has a `<col>_retail` column beside it (empty where it could not be mapped and
   checked). `function_names_retail.csv`, `match_status.csv`, `tu_report.csv` and `split_verified.csv` are retail.
+- **WHOLE beats per-function verdicts.** If `port_file.py` prints `WHOLE NAME _TEXT addr`, the object's code occurs whole in
+  retail even when some rows say DIFF/UNPLACED (a tiny unpadded function shifts the report's placement, e.g. simInputDevice
+  getName). `--apply` refuses then; add the line by hand and let `check_state --full` decide.

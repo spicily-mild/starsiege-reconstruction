@@ -237,3 +237,4 @@ recon/simgui/code/simGuiTestButton.cpp 5bdf58 6f6884
 # parked (functional, not swappable alone: its literals start at 0x6b841e and it uses file statics; joins the whole PlayerManager file, E1b): recon/program/code/PlayerManager_wip.cpp 41c5e4
 recon/window/code/gwBase.cpp 565660 6ea1b0
 recon/landscape/code/LS_Math.cpp 5eeca0 6ff018
+recon/sim/code/simInputDevice.cpp 590144 6eed5c
