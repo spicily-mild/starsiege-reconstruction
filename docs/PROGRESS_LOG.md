@@ -1805,4 +1805,5 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
 - Owner installed the archive project's programs (`unar`, `cabextract`, `catdoc`, `jq`, `isoinfo`, `innoextract`, `unshield`, `par2`):
   `kit_check.py --me archive` shows every program ok. The six `.rar` files 7z could not test pass `lsar -t` (89 members, 0 failed);
   `archive_test.py` now falls back to `lsar -t` for them. Inbox: 757 of 761 archives whole, the 4 others old incomplete downloads.
-
+- Owner: the memory test is deferred ("ignore that for now"). Not to be raised again until the owner does; the verification rules
+  (read copies back from disk, verify every unpack, keep originals) stay in force and cost little.

@@ -11,7 +11,7 @@ cd /home/olli/claude && [ -e starsiege-preservation ] && echo "STOP: the folder 
 cd /home/olli/claude/starsiege-preservation &&
   python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/index_verify.py data/manifest.csv --root .   # must end: wrong 0, unstable 0, gone 0
 ```
-- **Do not skip the last line, and better wait for the memory test.** Two test unpacks of this tar on this machine on 2026-11-19
+- **The owner has deferred the hardware test (2026-11-19); the verification is what protects you meanwhile.** Do not skip the last line.** Two test unpacks of this tar on this machine on 2026-11-19
   both wrote the 1.3 GB vault 7z wrong (two flipped bits in one of them). A file reported `INDEX WRONG` or `UNSTABLE` is
   taken out of the tar again alone (`tar xzf <tar> -C /home/olli/claude '<path of the file>'` after moving the bad one
   aside) and the check is run again. Start `claude` in the folder only when the check is clean.

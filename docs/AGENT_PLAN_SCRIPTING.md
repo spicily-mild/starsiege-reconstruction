@@ -13,7 +13,7 @@ cd /home/olli/claude && [ -e starsiege-scripting ] || [ -e claude_ss_skill ] && 
   mv claude_ss_skill starsiege-scripting; }
 cd /home/olli/claude/starsiege-scripting/starsiege && git fsck --full        # the project is the starsiege/ folder inside
 ```
-- **Do not skip the check, and better wait for the memory test.** On 2026-11-19 this machine wrote a 1.3 GB file wrong
+- **The owner has deferred the hardware test (2026-11-19); the verification is what protects you meanwhile.** Do not skip the check.** On 2026-11-19 this machine wrote a 1.3 GB file wrong
   while unpacking (two flipped bits). `verify_extracted.py` compares every unpacked file, read from the disk, with the CRC
   in the 7z, and the rename happens only when it passes. A file reported `WRONG` is unpacked again alone
   (`7z x -o/home/olli/claude <7z> '<member path>' -aoa` after moving the bad one aside), then run the check and the `mv` again. Start `claude` in the folder only when the check is clean.

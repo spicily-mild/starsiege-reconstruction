@@ -2,8 +2,7 @@
 
 **HARDWARE WARNING (2026-11-19, not resolved): this machine produced silent corruption.** A 567 MB copy differed from its
 source by one flipped bit, unchanged files hashed wrong once, and in the evening two test unpacks of 4.5 GB each wrote a 1.3 GB file
-wrong (two flipped bits; `docs/THREE_PROJECTS.md` §10a): about one flipped bit per few GB written. Ask the owner at the start of
-the next session whether the memory test was run and what it showed. Until it is clean: a copy counts only after
+wrong (two flipped bits; `docs/THREE_PROJECTS.md` §10a): about one flipped bit per few GB written. **The owner deferred the memory test (2026-11-19): do not ask about it again until the owner brings it up.** Meanwhile: a copy counts only after
 `scripts/index_verify.py` or `scripts/backup_data.py` read it back from the disk; never delete an original; read a file again before
 calling it changed; if `check_state` fails without a code change, run it again before investigating.
 

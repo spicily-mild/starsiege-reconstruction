@@ -109,7 +109,7 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
    Owner, later the same day: the `starsiege-re-workflow` account skill is to be removed (owner's action in the claude.ai
    settings); the two Tribes zips are approved (R-005); the archive project moves to this machine and the owner will name a
    backup location; which project runs when is the owner's to delegate; file-loss risks come before token cost (§10).
-   **First: test this machine's memory (§10a).**
+   Memory test (§10a): deferred by the owner the same day; the verification rules of §10a stay in force.
 2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).
 3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
    its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)
@@ -163,7 +163,7 @@ Rules that follow for all three projects:
 3. A tool that reports a changed or different file reads it again before anyone believes it or acts on it.
 3a. **Unpacking is a copy too.** After unpacking: a zip, 7z or rar with `scripts/verify_extracted.py ARCHIVE DIR` (each file's CRC from the
    disk against the archive's), a tar against a sha256 list from the source (`index_verify.py`). A wrong file is unpacked again
-   alone and checked again. The two other projects should not be unpacked for real work before the hardware is tested.
+   alone and checked again. The owner deferred the hardware test (2026-11-19), so unpacking is verified every time instead.
 4. The exchange folder is covered: `exchange_check.py` re-hashes every listed file against its manifest on every run.
 
 ### 10b. Our tools and several agents on one machine: found and fixed
