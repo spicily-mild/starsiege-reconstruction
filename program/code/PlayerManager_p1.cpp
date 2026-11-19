@@ -1,4 +1,4 @@
-// Reconstruction (E1 pilot, partial file: WORK_PACKAGES F1). Retail 1.000 0x420f90-0x4214d0.
+// Reconstruction (E1 pilot, partial file p1: WORK_PACKAGES F1). Retail 1.000 0x420f90-0x4214d8.
 // File name "PlayerManager.cpp" is a GUESS (confidence 0.4): the functions sit in the block 0x41b64c-~0x424090 that starts with the
 // PlayerManager class (58 functions) and holds the network events; Tribes' sibling is program/code/PlayerManager.cpp. No retail
 // string names the file. Class and member-function names are from the retail vtable-override names; data member names are guesses.
@@ -6,93 +6,7 @@
 // Partial-file note: in the 1999 file each getClass() came from IMPLEMENT_PERSISTENT_TAG, which also defines the static `t`
 // (in _DATA, built by the file's startup code). Here getClass is written out and `t` stays in the delinked part until the
 // file is whole.
-#include "simBase.h"
-#include "bitstream.h"
-#include "netPacketStream.h"
-
-#define PlayerManagerId                 SimRangeNum(AppIdRange, 115)     // 0x273, guessed name
-#define MissionEndNotifyEventType       SimRangeNum(AppTypeRange, 44)    // 0x45e, guessed name
-#define PlayerSelectVehicleEventType    SimRangeNum(AppTypeRange, 37)    // 0x457, guessed name
-#define ServerManagerId                 2048                             // 0x800, guessed name (VehicleCreateRequestEvent::unpack)
-
-class GameStatusEvent : public SimEvent
-{
-public:
-   DECLARE_PERSISTENT(GameStatusEvent);
-};
-
-class PlayerResumeEvent : public SimEvent
-{
-public:
-   DECLARE_PERSISTENT(PlayerResumeEvent);
-};
-
-class ServerPriorityMessageEvent : public SimEvent
-{
-public:
-   char message[256];                    // +0x20, guess: a byte length is sent, so at most 255 characters and the terminator
-
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-
-   DECLARE_PERSISTENT(ServerPriorityMessageEvent);
-};
-
-class MissionEndNotifyEvent : public SimEvent
-{
-public:
-   char *message;                        // +0x20, allocated by the ctor and unpack; freed by the dtor (0x423ef4)
-
-   MissionEndNotifyEvent(int destManagerId = 0, const char *msg = NULL);
-   ~MissionEndNotifyEvent() { delete [] message; }
-
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-
-   DECLARE_PERSISTENT(MissionEndNotifyEvent);
-};
-
-class VehicleCreateRequestEvent : public SimEvent
-{
-public:
-   int vehicleId;                        // +0x20, sent as an 8-bit int biased by 2 (so -2..253), guessed name
-   int sourceId;                         // +0x24, the sending packet stream's object id (unpack), guessed name
-
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-
-   DECLARE_PERSISTENT(VehicleCreateRequestEvent);
-};
-
-class PlayerSuicideEvent : public SimEvent
-{
-public:
-   int playerId;                         // +0x20, guessed name
-
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-
-   DECLARE_PERSISTENT(PlayerSuicideEvent);
-};
-
-class PlayerSelectVehicleEvent : public SimEvent
-{
-public:
-   int dataSize;                         // +0x20, guessed name
-   char *data;                           // +0x24, guessed name (a block of at most 255 bytes: the size is sent in 8 bits)
-   int vehicle;                          // +0x28, guessed name; the event is 0x2c B (post allocates 0x2c)
-
-   PlayerSelectVehicleEvent(int destManagerId = 0, int vehicle = 0, const void *data = NULL, int size = 0);
-   ~PlayerSelectVehicleEvent() { delete [] data; }
-   // retail 0x421370 (named PlayerManager::postSelectVehicle at confidence 55 before): its `this` is a SimManager whose
-   // postCurrentEvent it calls, and it sits right after the ctor, where Tribes puts the events' static post(): a guess.
-   static void post(SimManager *manager, int destManagerId, int vehicle, const void *data, int size);
-
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-
-   DECLARE_PERSISTENT(PlayerSelectVehicleEvent);
-};
+#include "PlayerManagerEvents.h"
 
 Persistent::AbstractTaggedClass * GameStatusEvent::getClass() { return &GameStatusEvent::t; }
 Persistent::AbstractTaggedClass * PlayerResumeEvent::getClass() { return &PlayerResumeEvent::t; }
@@ -233,3 +147,6 @@ void PlayerSelectVehicleEvent::pack(SimManager *manager, Net::PacketStream *ps, 
       bs->write(dataSize, data);
    }
 }
+
+Persistent::AbstractTaggedClass * MissionInfoEvent::getClass() { return &MissionInfoEvent::t; }
+
