@@ -111,3 +111,15 @@ The six `.rar` files that this `7z` cannot decompress (`duels.rar`, `compendiumw
 all six pass (89 members, 0 failed). Result: 757 of 761 archives whole; only the four old incomplete downloads above.
 The flipped bit and the wrong hashes of §10a of `THREE_PROJECTS.md` are a separate matter: they happened in local copies and
 local reads on this machine, with no network in between, and a file damaged in transit is wrong the same way every time.
+
+## 8. Tribes builds from the archive project (request R-005, picks of 2026-11-19)
+`Tribes 1.40.655.zip` (87 MB) and `trorbs.zip` (114 MB) from the-flet `dynamix/t1/`, both whole (`7z t`); unpacked to
+`data/inbox_extract/tribes_140/` and `data/inbox_extract/trorbs/` and verified file by file (`verify_extracted.py`: one file of the
+first came out wrong, re-extracted, then 875/875 and 378/378). Triage rows: `tables/evidence_tribes.csv`.
+| exe | built | compiler | classes (shared with retail Starsiege) | use |
+|---|---|---|---|---|
+| `trorbs/missionlighting.exe` (2,336,256 B) | Apr 30 1999 | Borland, 1998 runtime banner | 989 (537) | **the Dynamix build of the shared engine nearest in time to retail 1.000** (a tool linked with the engine, about two months after the game shipped): class sizes for `class_history.py`, function comparison for engine files |
+| `trorbs/Tribes.exe` (2,632,192 B) | Apr 24/26 2000 | Borland, 1998 runtime banner | 1,071 (575) | Tribes 1.11, Dynamix's last patch; with the demo (Aug 1999) a second dated Borland build |
+| `trorbs/tribes130-v-ws.exe` | Apr 2000 | Borland | same | a variant of the 1.11 exe of the same size (differs in some bytes) |
+| `trorbs/tribes18to111.exe` | - | 16-bit patch program | - | may hold earlier versions as patch data (`rtpatch.py` reads RTPatch): a lead for Tribes 1.0-1.10 |
+| `tribes_140/Tribes.exe`, `Editor.exe`, `MissionLighting.exe` | Jun 15 2009 | MSVC 2005 (linker 8.00), external `.pdb` (`d:\Tribes\Tribes\buildFiles\...\Tribes-release.pdb`) | - | the 2009 community build from source: not Dynamix's compiler, so no code comparison; a dated view of the source |

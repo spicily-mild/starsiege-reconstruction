@@ -22,10 +22,19 @@ def find(d, name):
     for dd, _, fs in os.walk(d):
         if name in fs: return os.path.join(dd, name)
 def sha(p):
-    h = hashlib.sha256()
-    with open(p, 'rb') as f:
-        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    h = hashlib.sha256(); fd = os.open(p, os.O_RDONLY)          # from the disk, not the page cache (this PC flips bits)
+    try:
+        try: os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+        except (AttributeError, OSError): pass
+        for b in iter(lambda: os.read(fd, 1 << 20), b''): h.update(b)
+    finally: os.close(fd)
     return h.hexdigest()
+def copy_checked(src, dst, want):
+    for _ in range(3):
+        shutil.copy2(src, dst + '.part')
+        if sha(dst + '.part') == want: os.replace(dst + '.part', dst); os.chmod(dst, 0o444); return True
+        os.chmod(dst + '.part', 0o600); os.remove(dst + '.part')
+    return False
 def main():
     a = [x for x in sys.argv[1:] if x != '--dry']; dry = '--dry' in sys.argv
     root = a[0] if a else '/mnt/c/starsiege_exchange'
@@ -52,7 +61,7 @@ def main():
     if p:
         did.append('cs_command_reference.csv: joined to retail')
         if not dry: subprocess.run([sys.executable, '-I', HERE + '/cs_reference_join.py', p], stdout=subprocess.DEVNULL)
-    for n in ('command_calls.csv', 'callbacks.csv', 'ingame_results.csv', 'docs_checked.csv'):
+    for n in ('command_calls.csv', 'callbacks.csv', 'ingame_results.csv', 'docs_checked.csv', 'mission_objects.csv', 'console_vars.csv'):
         p = find(S, n)
         if p:
             did.append('%s: %d rows -> tables/from_scripting_%s' % (n, len(rd(p)), n))
@@ -71,6 +80,12 @@ def main():
         if not dry:
             with open('tables/build_provenance.csv', 'w', newline='') as fh:
                 w = csv.writer(fh, lineterminator='\n'); w.writerow(['sha256', 'our_path', 'size', 'source_host', 'date_fetched_utc']); w.writerows(sorted(out))
+    p = find(A, 'build_candidates.csv')
+    if p:
+        hs = {x['sha256'] for x in rd('tables/holdings.csv')} | {x['sha256'] for x in rd('tables/evidence_builds.csv')}
+        rows = rd(p); new = [x for x in rows if x['sha256'] not in hs]
+        did.append('build_candidates.csv: %d rows, %d not held here -> tables/from_archive_build_candidates.csv (ask for those as picks)' % (len(rows), len(new)))
+        if not dry: open('tables/from_archive_build_candidates.csv', 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
     p = find(A, 'picks.csv')
     if p:
         dst = 'data/inbox_picks/from_archive'; n = bad = 0
@@ -82,7 +97,9 @@ def main():
             if os.path.exists(t):                      # never overwrite a pick: same content = already here, other content = keep both
                 if sha(t) == x['sha256'].lower(): continue
                 b, e = os.path.splitext(t); t = '%s.%s%s' % (b, x['sha256'][:8].lower(), e)
-            if not dry and not os.path.exists(t): os.makedirs(dst, exist_ok=True); shutil.copy2(f, t); os.chmod(t, 0o444)
+            if not dry and not os.path.exists(t):
+                os.makedirs(dst, exist_ok=True)
+                if not copy_checked(f, t, x['sha256'].lower()): n -= 1; bad += 1; print('COPY WRONG THREE TIMES, not kept: %s' % f)
         did.append('picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
     print('--- import%s: %s' % (' (dry run)' if dry else '', 'nothing to import' if not did else ''))
     for d in did: print('  ' + d)

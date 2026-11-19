@@ -86,6 +86,8 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    | `callbacks.csv` | R-002 | every callback the stock scripts define |
    | `docs_checked.csv` | R-010 | from `COMMUNITY_DOCS_CHECK.md`; the archive project marks its catalogue from it |
    | `ingame_results.csv` | R-004 | after the owner has run the test map |
+   | `mission_objects.csv` | R-012 | classes and the field names set on them in the stock `.mis` files |
+   | `console_vars.csv` | R-013 | every `$variable` set or read in the stock scripts |
 4. `exchange_manifest.py /mnt/c/starsiege_exchange --me scripting` (it writes `MANIFEST.csv` last and runs the check): `RESULT: OK`.
 
 ## 6. What you get (in `from_reconstruction/scripting/` and `/both/`)
@@ -126,3 +128,19 @@ session. Backup: the reconstruction writes git bundles to `C:\starsiege_backup`;
   clean-up deletes only files your own tool wrote there, matched by their exact name pattern.
 - Suggested for your `.claude/settings.json` (file tools only; shell commands are not covered by it):
   `"deny": ["Edit(//home/olli/claude/transfer/**)", "Edit(//mnt/c/starsiege_inbox/**)", "Edit(//mnt/c/starsiege_exchange/from_reconstruction/**)", "Edit(//mnt/c/starsiege_exchange/from_archive/**)"]`
+
+## 9. A focused `.cs` scripting skill (owner's wish, 2026-11-19)
+The owner wants a focused skill for writing `.cs` scripts; it is yours to build (scripting owns the language and its skills;
+`THREE_PROJECTS.md` §2). The owner names the focus (suggested: multiplayer map and server scripting, where your material is
+richest) and sends you a prompt like this:
+```
+I want a focused Starsiege .cs scripting skill. Focus: [...]. Build it from your existing starsiege-cs-scripting skill and
+docs/STARSIEGE_SCRIPTING.md, kept small: the core rules in SKILL.md, details in references/, and cs_lint.py bundled so the
+skill can check what it writes. Mark every statement [E] (read in the exe), [S] (seen in the stock scripts) or [C] (community
+only), and say when a command does not exist in retail 1.000 (name_in_1000 in
+/mnt/c/starsiege_exchange/from_reconstruction/scripting/tables/cs_command_reference_retail.csv). Use the skill-creator skill
+to test it on a few real tasks before you package it. Ask me first if the focus is unclear.
+```
+What the reconstruction gives for it: which commands exist in retail 1.000 and where their handlers are; argument counts read
+from the code; answers to "what does this command really do" questions sent as `S-` requests.
+

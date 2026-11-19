@@ -88,5 +88,7 @@ it, re-exports, and notes the answer at the top of its `REQUESTS.md`. A new agre
 
 ## 9. State on 2026-11-19 (end of the setup)
 All three projects run and have made a first drop; `exchange_check.py` is `RESULT: OK` for all three. Open requests:
-R-003 (traces, ongoing) and R-004 (test map, waits for the owner) to scripting; R-005 (Tribes zips), R-011 (complete copies of four
-cut-short archives) to archive; S-001 (scripting to archive); A-001 answered, to be closed by the archive project.
+R-003 (traces, ongoing), R-004 (test map, waits for the owner), R-012 (mission object fields), R-013 ($variables) to scripting;
+R-005 (Tribes zips), R-011 (complete copies of four cut-short archives), R-014 (build candidates), R-015 (engine documents when met)
+to archive; S-001 (scripting to archive); A-001 answered, to be closed by the archive project. Owner's wish: a focused `.cs` skill
+from the scripting project (`AGENT_PLAN_SCRIPTING.md` §9).

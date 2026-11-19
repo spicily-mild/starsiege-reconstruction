@@ -50,8 +50,11 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 4. simVolumetric (35/40): the gap beside each BitSet16 local (PROGRESS_LOG thirteenth (3)).
 5. Cheap list (WORK_PACKAGES §4a) only when the owner asks for cheap work; the console-table check, the parallel-run review and
    P1 step 3 are there now.
-6. From the other projects when it arrives: Tribes builds (R-005, approved), names from the scripting project's traces (R-003,
-   `exchange_import.py` appends them as guesses). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
+6. **New evidence, cheap to use:** Dynamix Borland builds of the shared engine arrived (R-005, `INBOX_REVIEW` §8): `missionlighting.exe`
+   (Apr 30 1999, the nearest to retail) and Tribes 1.11 (Apr 2000) in `data/inbox_extract/trorbs/`; add them to `class_history.py` and
+   compare engine functions of unmatched files against them before reconstructing (the backport skill's loop). From the other projects
+   when it arrives (`exchange_check.py` at session start, `exchange_import.py`): other build candidates (R-014: early Tribes 1.0-1.11 first; identify with `evidence-intake`); trace names (R-003, appended as
+   guesses); mission object fields (R-012, for class layouts and persist tags) and `$variables` (R-013, for naming globals). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
    give real argument lists for the DatPlugin/ESBasePlugin command switches when Starsiege-only code is reconstructed.
 
 **Where things are** (all git-ignored): `data/builds`, `data/cd_images` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`,

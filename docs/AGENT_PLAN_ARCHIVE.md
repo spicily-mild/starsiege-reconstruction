@@ -92,6 +92,7 @@ source like `remapArt.cpp`. Not needed for it: anything whose sha256 is in `hold
    | `catalog_scripts.csv` | R-009 | scripts, maps and documents the scripting project reads: path, sha256, bytes, kind, title, author |
    | `picks.csv` + `picks/` | R-005 to R-007 | copies of requested files (copy, never move); `purpose` = requested, identify or offered |
    | `docs/rock-scripts-notes.md` | | for the scripting project |
+   | `build_candidates.csv` | R-014 | exes and installers that may be builds the reconstruction lacks (early Tribes first) |
 5. `MANIFEST.csv` last; run the check: `RESULT: OK`.
 
 ## 6a. Tools and skills you get

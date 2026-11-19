@@ -1891,3 +1891,19 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
 - Owner reviewed the nine overlap decisions of `THREE_PROJECTS.md` §2 and approved all of them ("I concur"). The question is closed.
 - `starsiege-re-workflow` retired: the owner deletes the account copy; the scripting page now says to move its project copy to
   `superseded/`; `starsiege-exchange` §5 takes over the small-trace routine (look up, read with `ss.py`, report with a confidence).
+
+## 2026-11-19, fourteenth session (16): requests for the reconstruction's next steps; the focused .cs skill goes to the scripting project
+- The owner wants a focused `.cs` scripting skill: recorded as the scripting project's job (`AGENT_PLAN_SCRIPTING.md` §9, prompt for
+  the owner to send; this project supplies engine facts on request), so the language is not documented in two places.
+- New requests for evidence the reconstruction will use: R-012 (scripting: object classes and field names in the stock `.mis` files,
+  for class layouts and persist tags), R-013 (scripting: every `$variable` in the stock scripts, for naming globals), R-014 (archive:
+  build candidates not in `holdings.csv`, early Tribes 1.0-1.11 first), R-015 (archive: engine documents and Dynamix source when met).
+  Agreed names and columns in `exchange_check.py` (`--schemas`); `exchange_import.py` takes all three files in.
+
+## 2026-11-19, fourteenth session (17): Tribes builds arrived from the archive project (R-005); handoff
+- Imported the archive project's updated drop (manifest 11,579 entries, 262 of our files with provenance; 12 picks). `exchange_import.py`
+  now reads every copied pick back from disk (three tries) before keeping it.
+- The two Tribes zips: whole, unpacked and verified (one file came out wrong and was re-extracted: ninth event). Dynamix Borland builds
+  found: `missionlighting.exe` Apr 30 1999 (989 classes, 537 shared with retail) and Tribes 1.11 Apr 2000 (1,071/575); the 1.40.655 build
+  is the 2009 community MSVC rebuild. INBOX_REVIEW §8, `tables/evidence_tribes.csv`, RELEASE_BUILDS. R-005 done.
+- Handoff check: `tools/check_state --full` ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`; figures unchanged.
