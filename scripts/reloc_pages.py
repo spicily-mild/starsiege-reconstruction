@@ -20,7 +20,8 @@ R = pages(c.EXE); N = pages(sys.argv[1] if len(sys.argv) > 1 else ROOT + '/work/
 rng = []
 for l in open(ROOT + '/tools/swaps.txt'):
     if l.startswith('#') or not l.strip(): continue
-    p = l.split(); n = os.path.basename(p[0]).rsplit('.', 1)[0]; obj = ROOT + '/work/m4/%s.obj' % n
+    # KEY=HEX tokens (e.g. _BSS=75d9c0) are not a _DATA address
+    p = [x for x in l.split('#')[0].split() if '=' not in x]; n = os.path.basename(p[0]).rsplit('.', 1)[0]; obj = ROOT + '/work/m4/%s.obj' % n
     if not os.path.exists(obj): continue
     pubs, segs, fix, names = c.parse_omf(obj)
     for si, sn in names.items():

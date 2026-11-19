@@ -7,13 +7,14 @@ one relink, identical to retail outside `.reloc`.
 Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 216 active, 3 parked | swaps_batch_wip.txt: 216 active, 3 parked
-- last relink (2026-11-18 20:16, 217 swapped files): PASS, identical outside .reloc
-- from source: 217 files: 832274 B = 30.00% of game code, 84473 B = 20.17% of game data from source
-- status table: functions: lib 701, matching 4651, unstarted 8024
-- status table: BYTES matching: 791878 of 2774280 reconstructable (28.544%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 217 active, 3 parked | swaps_batch_wip.txt: 217 active, 3 parked
+- last relink (2026-11-18 20:22, 218 swapped files): PASS, identical outside .reloc
+- from source: 218 files: 842959 B = 30.38% of game code, 85049 B = 20.31% of game data from source
+- status table: functions: lib 701, matching 4682, unstarted 7993
+- status table: BYTES matching: 802350 of 2774280 reconstructable (28.921%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
+- reloc pages fully inside recon files 86, same order as retail: 86
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 

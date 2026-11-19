@@ -862,3 +862,8 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   '<' and '>' in the text become spaces (0x5bf138; no TextFormat control codes from the clipboard). The last byte difference was
   a dead jmp: the Ctrl-V case's locals are in their own block in 1999 (new quirk C11, found with try_variants: default/break/
   return spellings had no effect). 217 files, 832274 B = 30.00% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
+- simGuiTSCtrl ported, 25/25, swapped in (217 -> 218). 1999 `setupCamera` (0x5c6202): the camera query's `alphaColor` is cleared
+  too (`set(0,0,0)` after `alphaBlend = 0`). The constructor (0x5c5508, found by its size: 3072 B up to the destructor) inlines
+  both camera constructors: the 1999 inline `TS::Camera` ctor in the private `ts_camera.h` does not clear `fTOSValid` (+0x132).
+  reloc_pages.py fixed for the `_BSS=` token (it crashed since itrmetrics). 218 files, 842959 B = 30.38% of game code;
+  --full ALL CHECKS PASSED, reloc pages 86 of 86.
