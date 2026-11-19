@@ -135,6 +135,7 @@ rows, retail-address tables, parallel-agent settings, handoff-doc fold, class hi
 |---|---|---|
 | P1 notes | once the README text is in `data/patch_notes/`: one row per note in `tables/patch_notes.csv`, matched to retail strings/functions (package P1) | every note has functions or "none found" |
 | one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
+| newly compiling files | simGuiCanvas (12 to fix), simGame (6), simInputDevice (4), simInputPlugin (3), simInput (7): `port_file.py NAME`, take the smallest diffs first | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
 | retail tables | DONE 2026-11-18: 14 tables have `_retail` copies (`scripts/retail_tables.py`); function columns map well, sites inside changed functions less (e.g. definition_fields 25/445, ted call sites 0/84): improving those needs instruction-level alignment | - |
 | check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |

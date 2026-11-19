@@ -1243,3 +1243,14 @@ check_state --full ALL CHECKS PASSED, 230 lines; matching 877,328 B (31.624%).
 - Line endings: the CSV writers added this session wrote `\r\n` (Python's csv default); the project's tables use `\n`. All 20
   tables written this session converted back; `apply_recon_names`, `retail_tables`, `diff_1004`, `class_history`, `split_verified`
   now pass `lineterminator='\n'`. (`export_gaps.csv` and `rtti_classes_retail.csv` had `\r\n` before; left as they were.)
+
+## 2026-11-18, tenth session: compile failures from newer SDKs (cheap work)
+`compile_coverage_all.csv` compiles the Tribes originals against the 1999 headers, so its 65 failures include swapped files; 60 are
+not swapped, 19 of them with retail bytes. Several fail only on symbols from SDKs newer than 1999:
+- DirectInput 8 names: new `recon/include/simInputDevice.h` with the DirectInput 5 `DIDEVTYPE_*` (retail `SimInputManager::enumerate`
+  0x58f98c pushes 2, 3, 4); simInput uses them directly. Now compiling: simGuiCanvas 55/67, simGame 21/27, simInputPlugin 7/10,
+  simInputDevice 21/25, simInput 27/34 (not swapped; the rest is back-port work).
+- gwBase: no `WM_POWERBROADCAST` case in retail -> 167/167, swapped (+13 KB).
+- LS_Math: file-local `fmin`/`fmax` inlines active -> 12/12, swapped. simTed compiles with `sqrt` (71/136).
+- Not cheap: gOGLTx needs OpenGL 1.1 declarations (`glGenTextures`, `GL_RGBA8`; BC5's gl.h is 1.0) -> a header decision; copy removed.
+check_state --full ALL CHECKS PASSED, 232 lines; matching 892,324 B (32.164%).
