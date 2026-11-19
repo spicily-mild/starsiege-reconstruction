@@ -8,7 +8,7 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   -C N     lines of context around each hunk (default 2)
   -s       structural: also ignore which stack slot a local is in (`[ebp - N]`, `[esp + N]`, the frame size), so only
            added, removed or changed instructions show. Use it when the first difference is `add esp, -N`.
-  -S       as -s, and ignore which general register is used (a renamed register hides nothing else that differs)
+  -S       as -s, and ignore which general register is used, ebp included (a renamed register hides nothing else that differs)
   --slots  no diff: the table of stack slots, compiled vs retail, taken from the instructions that are equal under -s.
            One row per compiled slot with the retail slot(s) it pairs with: read the order of the 1999 locals from it
            (Borland gives slots in declaration order; a slot that moves by 4 or 12 marks where a local was added or
@@ -98,7 +98,7 @@ def norm(m, ops, fx):
         ops = SLOT.sub(lambda x: x.group() if x.group(1) == 'ebp' and x.group(2) != '-' else '[SLOT]', ops)
         if m in ('add', 'sub') and ops.startswith('esp,'): ops = 'esp, FRAME'
     if structural > 1:
-        ops = re.sub(r'\be(?:[abcd]x|[sd]i)\b', 'R', ops); ops = re.sub(r'\b[abcd][lh]\b', 'r8', ops); ops = re.sub(r'\b(?:[abcd]x|[sd]i)\b', 'r16', ops)
+        ops = re.sub(r'\be(?:[abcd]x|[sd]i|bp)\b', 'R', ops); ops = re.sub(r'\b[abcd][lh]\b', 'r8', ops); ops = re.sub(r'\b(?:[abcd]x|[sd]i)\b', 'r16', ops)
     if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
         if isinstance(fx, set) and fx == {'disp'}:   # only the memory operand's displacement is an address: an immediate stays
             def _d(b_):                               # a zeroed displacement is not printed ("[ebx]"): add the placeholder

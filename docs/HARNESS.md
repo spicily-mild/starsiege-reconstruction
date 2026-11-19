@@ -116,3 +116,12 @@ shared outputs (`work/cache`, the stage-1/2 tests) are never written twice at on
 A whole run with many agents (choosing items, the workflow `starsiege-timebox`, the timer, the wrap-up): skill `.claude/skills/parallel-run`.
 `port_file.py` also proposes the swaps line when the object is WHOLE although some verdicts are not exact, and for a partial file whose
 bytes occur several times in retail (address of its first function). `xref.py 0xADDR` finds relative calls (a function's callers).
+
+## Twelfth session (2026-11-19)
+- `scripts/funcdiff.py -S` now also renames `ebp` (Borland uses it as a general register in frameless functions; before, `[ebp]`
+  vs `[edi]` showed as a difference). processEvent 0x41e00c: 95.3% / 26 hunks -> 97.1% / 23 hunks, all real allocation
+  differences; figures quoted earlier for processEvent are the old measure.
+- `scripts/rtpatch.py`: stdlib RTPatch 5.00 reader/applier (port of rtptool, MIT): `inspect`, `list`, `records`, `extract`, `ops`,
+  `apply`; accepts the self-extracting patch exes (payload offset from the "DKNJ" trailer). Use on `data/patches/*.exe`.
+- Waiting for a background command: do not `pgrep -f check_state` inside the loop (it matches the loop's own command line);
+  run the command itself with `run_in_background` and wait for the notification.
