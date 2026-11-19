@@ -1325,3 +1325,6 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
 - **baseShadowRenderImage swapped in (14/14; 247 lines; matching 973,096 B = 35.076%).** With ts_shadow's 1999 API: setLight(dir) then
   setShapePosition(transform, shape) every frame; no visibility test in preRenderShadow; the 1999-only member at 0x6615d8
   (`getShadowBox`, guess; exact on the first compile); static values 0.15 / 500 / 500. New `recon/include/baseShadowRenderImage.h`.
+- **simGame swapped in (26/26; 248 lines; matching 983,856 B = 35.463%).** destroy without heap checks; forceSetTime(double, bool);
+  consoleCallback: typeid names (3 places), shorter newObject message, no digit test; `isContainerRender` defined here (its users
+  simContainer and MissionEditor were unresolved until then). New `recon/include/simWorld.h`: `double lastAdvanceTime` at +0x4118.
