@@ -1,14 +1,15 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-19, end of the fourteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 259 recon files, identical to retail
+**Handoff (2026-11-19, end of the fifteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 263 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup/reconstruction/`.
-Nothing in progress. **The fourteenth session changed no reconstruction code**: it reviewed the other two projects' material, set
-up the three-project collaboration and fixed file-loss risks (PROGRESS_LOG fourteenth (1)-(14)). Reconstruction work resumes at "Next".
+Nothing in progress. This session: gOGLSfc, gOGLFn, simLight whole, simObjectPersTags unparked (+25,184 B matching, 39.267% ->
+40.174%); a delinker bug fixed (BSS publics of swapped objects); gbase found to be a copy of Core base.cpp; new tools
+`class_vtable.py`, `reloc_diff.py` (PROGRESS_LOG fifteenth (1)-(5)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 262 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 18:13, 263 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-19 18:28, 263 swapped files): PASS, identical outside .reloc
 - from source: 263 files: 1113073 B = 40.12% of game code, 133287 B = 31.82% of game data from source
 - status table: functions: functional 59, lib 701, matching 5958, unstarted 6658
 - status table: BYTES matching: 1114552 of 2774280 reconstructable (40.174%); libraries (linked from the original .lib) 54008 B excluded
@@ -35,27 +36,20 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin (quirk C10), simCoordDB (`DimensionList::findIntersections` another algorithm, helper 0x57d484),
-  simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
+  shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
-**Next (in order).**
-1. `scripts/next_targets.py` back-ports with the method that worked in the thirteenth session (port_file `--init`, then for each DIFF/UNPLACED read
-   what retail has at that address: absent functions, 1999 literals, layouts via `scripts/class_history.py` and an offsetof TU as in
-   PROGRESS_LOG (6)): gOGLSfc, gOGLFn, gbase, NullNet (a different 1999 version), simLight (1999 352 B layout; also unblocks
-   simObjectPersTags). Unchecked lead: `console/code/GRAM.CPP` (14,192 B at 0x5ceb04, generated like scan.cpp). Only about 14 KB of
-   easy back-ports are left: see the plan evaluation, PRESERVATION_PLAN §5.
-2. T1 (WORK_PACKAGES): split the status rows that lie partly in swapped code (largest 0x60bd00, which holds ts_matRender);
-   rows covered by touching swapped files are already credited (+16,896 B, ssdiff.py).
-3. E1b: processEvent register choice (quirk C25; PROGRESS_LOG thirteenth (1)) and missionStart's rotation; then the whole-file
-   swap of PlayerManager.cpp (about 36 KB). Partial swaps are ruled out.
-4. simVolumetric (35/40): the gap beside each BitSet16 local (PROGRESS_LOG thirteenth (3)).
-5. Cheap list (WORK_PACKAGES §4a) only when the owner asks for cheap work; the console-table check, the parallel-run review and
-   P1 step 3 are there now.
-6. **New evidence, cheap to use:** Dynamix Borland builds of the shared engine arrived (R-005, `INBOX_REVIEW` §8): `missionlighting.exe`
-   (Apr 30 1999, the nearest to retail) and Tribes 1.11 (Apr 2000) in `data/inbox_extract/trorbs/`; add them to `class_history.py` and
-   compare engine functions of unmatched files against them before reconstructing (the backport skill's loop). From the other projects
-   when it arrives (`exchange_check.py` at session start, `exchange_import.py`): other build candidates (R-014: early Tribes 1.0-1.11 first; identify with `evidence-intake`); trace names (R-003, appended as
-   guesses); mission object fields (R-012, for class layouts and persist tags) and `$variables` (R-013, for naming globals). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
-   give real argument lists for the DatPlugin/ESBasePlugin command switches when Starsiege-only code is reconstructed.
+**Next (in order; value = retail bytes per token).** The easy Tribes back-ports are used up (`next_targets.py`: what is left is
+PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
+1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
+   PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
+2. **T1 (WORK_PACKAGES):** split the status rows that lie partly in swapped code (largest 0x60bd00, ts_matRender); cheap credit.
+3. **simVolumetric (35/40) and simCoordDB (38/42):** gaps beside BitSet16 locals (thirteenth (3)); findIntersections helper 0x57d484.
+4. **Starsiege-only files (the bulk of what is left, PRESERVATION_PLAN §5):** pick a class with `class_vtable.py CLASS` (its virtuals
+   and sizes), then the method of M5b (E1). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
+   give argument lists for console-command switches.
+5. NullNet (different 1999 null-modem version; connect/process about 3x Tribes; ~1.9 KB): only if 1-4 stall.
+6. Cheap list (WORK_PACKAGES §4a) when the owner asks; the Tribes builds of R-005 (`missionlighting.exe`, Tribes 1.11 in
+   `data/inbox_extract/trorbs/`) are still to be added to `class_history.py`.
 
 **Where things are** (all git-ignored): `data/builds`, `data/cd_images` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`,
 `data/extract` (read-only), the two snapshots and their indexes (`data/inbox_*`), picks from the inbox and the archive project

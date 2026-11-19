@@ -213,3 +213,6 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/archive_test.py INDEX.csv [--only S] [--max-gb N]`: `7z t` on every archive of an `inbox_index.py` index (each distinct file
   once; a damaged one is tested twice): DAMAGED, ENCRYPTED, UNREADABLE (also `.rar` methods this 7z lacks). Run it after files arrive
   from another machine; exported to the other two projects.
+| `scripts/class_vtable.py CLASS [OTHER]` | Retail vtable of a class slot by slot beside its base (or OTHER): overridden slots, names, sizes, and slots that fall inside another listed function (the function list is wrong there). Decided the 1999 SimLight. Fifteenth session. |
+| `scripts/reloc_diff.py [EXE]` | Relocation entries only in retail / only in the relink, grouped by target; `relink_triage.py` runs it when the verdict says `same set False`. Found the delinker's missing BSS publics. Fifteenth session. |
+

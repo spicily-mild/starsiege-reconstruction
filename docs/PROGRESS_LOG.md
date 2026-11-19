@@ -1954,3 +1954,11 @@ destroys only the base, and retail's onAdd/processEvent/processQuery (decompiled
 `initPersistFields` looked absent (the function list showed unpackUpdate running into write) but its `addField` calls sit at the
 end of unpackUpdate's span; and the two constructors with arguments, which nothing calls, are still in the 1999 file: leaving them
 out made ILINK32 drop the delinked block 0x5a8a08-0x5a8c44 (trap 17).
+
+## 2026-11-19, fifteenth session (5): tools and skill lessons; handoff
+New `scripts/class_vtable.py CLASS [OTHER]` (retail vtable beside the base: overridden slots, names, sizes, slots inside another
+listed function = function list wrong there) and `scripts/reloc_diff.py` (relocation entries only in retail / only in the relink,
+grouped by target), which `relink_triage.py` now runs when the verdict says `same set False`. Both listed in `docs/HARNESS.md`.
+Backport skill step 1c holds the session's lessons (base-class change, maintainer-commented locals, unused functions kept in
+1999, cross-file features, duplicate `_DATA` copies, duplicate Tribes files). Handoff: `check_state --full` ALL CHECKS PASSED,
+263 files, 1,114,552 B = 40.174%.

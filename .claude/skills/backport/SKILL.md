@@ -30,6 +30,22 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
      per build). The member that moves is the one the 1999 class lacks or adds: a private header copy in `recon/include/`.
    - A literal line number in an assert (`push 0xfe` vs `0xfd`) is `__LINE__`: add or remove one line above it.
    - `__DATE__`/`__TIME__` in `_DATA`: write retail's text as literals (tedwindow: "Feb 20 1999", "17:09:39").
+1c. **Lessons of the fifteenth session (four files whole: gOGLSfc, gOGLFn, simLight, simObjectPersTags):**
+   - Many members off by one constant from the first member on: the 1999 **base class** differs (SimLight: SimNetObject, not
+     SimContainer; -44). `python3 -I scripts/class_vtable.py CLASS [OTHER]` lists the retail vtable beside the base's: the slots the
+     1999 class overrides are the virtuals it has; slot addresses "inside" another listed function show where the function list
+     (and Ghidra's index) is wrong: sizes in `function_names_retail.csv` can swallow a whole function (initPersistFields looked
+     absent; it sat in unpackUpdate's span). A destructor that destroys only the base = the 1999 class has no members with destructors.
+   - Retail frame larger by exactly N and the Tribes file has a commented-out local ("Altimor: Unused", a later maintainer):
+     restore it; 1999 still declared it (gOGLFn: `float m0[3][3]`, `temp[3][3]`, `coords[2]`).
+   - A function nothing calls can still be in the 1999 file: if leaving it out gives trap 17 (ILINK32 drops the delinked block
+     before the file), disassemble that block: SimLight's two unused constructors.
+   - A feature added after 1.000 shows across files at once (texture-cache frame keys: TextureCache layout, Draw3dEnd statistics,
+     touchEntryIfNecessary). Fix the class first; the functions follow.
+   - `_DATA` reported whole at one place can be an identical copy of another file's data (gOGLFn 0x716444); the swap then fails
+     with `externals resolve to no or several retail addresses`: the code's own fixups give the real base.
+   - Tribes keeps duplicate files (Dgfx `gbase.cpp` = Core `base.cpp`); a WHOLE result whose BSS overlaps a swapped file is one.
+     Add it to `SAME_AS` in `scripts/next_targets.py`.
 2. **Before trusting a function name**, `.venv/bin/python -I scripts/vtable_check.py NAME`: the report places a function that
    differs by order and name, and it has been wrong (simTerrain: retail's `onAdd` was shown as `onSimRegisterTextureEvent`; names
    carried from 1.004 are guesses). A vtable slot is fixed by the class: `MOVED` = wrong placement or another virtual in 1999,

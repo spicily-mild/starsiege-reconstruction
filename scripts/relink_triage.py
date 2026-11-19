@@ -126,6 +126,13 @@ for s in ('text', 'data', 'bss'):
         print('    shift %+6d (step %+5d) at %#x; span %#x-%#x: %s' % (sh, d, r_, span[0], span[1], ', '.join(own[:6]) or 'no swapped file (delinked bytes only)'))
 if not anc: print('  no anc_ publics in the map (%s)' % os.path.relpath(MAP, ROOT))
 
+if vs and 'same set False' in vs[-1]:                       # 2026-11-19: relocations lost from delinked code (reloc_diff.py)
+    print('== 4b relocation entries that differ')
+    mm = re.findall(r'^absolute references with no symbol: .*$', log, re.M)
+    if mm: print('  ' + mm[-1][:160])
+    r = subprocess.run([sys.executable, '-I', ROOT + '/scripts/reloc_diff.py'], capture_output=True, text=True)
+    [print('  ' + l) for l in r.stdout.splitlines()[:14]]
+    print('  (traps.md: a swapped object must make every BSS address the delinked code refers to a public; xref.py TARGET)')
 print('== 5 next')
 first = min(((st[0][0], s) for s, st in steps.items()), default=None)
 if steps.get('text'):
