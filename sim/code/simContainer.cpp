@@ -687,6 +687,7 @@ SimContainerRenderContext::~SimContainerRenderContext()
 
 void SimContainerRenderContext::lock(SimObject* vp,TSRenderContext* renderContext)
 {
+	SimGame::isContainerRender = true;   // reconstruction (1999, 0x57b2c8; flag name a guess, see simGame.h)
 	tag = SimContainer::getNextTag();
 	viewportObject = vp;
 
@@ -800,6 +801,7 @@ void SimContainerRenderContext::unlock()
       (*ptr)->render(tsrc);
 
 	pop();
+	SimGame::isContainerRender = false;   // reconstruction (1999, unlock end)
 }
 
 void SimContainerRenderContext::render(SimObject* object)
@@ -981,10 +983,13 @@ bool SimDefaultContainerDatabase::findIntersections(const SimContainerQuery& que
 {
 	// Find all objects that intersect the query box
 	for (SimContainerList::iterator itr = objectList.begin();
-			itr != objectList.end(); itr++)
+			itr != objectList.end(); itr++) {
+		if ((*itr)->isRemoved())   // reconstruction (1999, 0x57bf6e): removed objects are skipped
+			continue;
 		if (((*itr)->isOpen() && (*itr)->isIntersecting(query.box)) ||
 				(*itr)->isIntersecting(query))
 			intersectionList->push_back(*itr);
+	}
 	return !intersectionList->empty();
 }
 
@@ -1026,6 +1031,8 @@ void SimDefaultContainerDatabase::render(SimContainerRenderContext& rc)
 			itr != objectList.end(); itr++ ) {
 
 		// Recurse into local containers we haven't hit already
+		if ((*itr)->isRemoved())   // reconstruction (1999, 0x57c07e): removed objects are skipped
+			continue;
 		if ((*itr)->isOpen()) {
 			if (rc.getTag() != (*itr)->getTag())
 				(*itr)->render(rc);
