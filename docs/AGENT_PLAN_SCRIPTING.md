@@ -28,7 +28,7 @@ finding (address, exe version, proposed name, confidence, evidence) into your ex
 (11 of your names are in already). Say in every statement which exe it was read in. Your working version can stay 1.004, since
 that is what your readers run; the reconstruction supplies the 1.000 side.
 
-## 4. What you get
+## 4. What you get (in `C:\starsiege_exchange\from_reconstruction\`; rules in the folder's `README.md`; you write only into `from_scripting\`)
 - `cs_command_reference_retail.csv`: your reference joined to retail 1.000 (handler addresses, `name_in_1000`). 154 of your 763
   names are not in the 1.000 exe as whole strings (84 `Ted::`, 29 `ME::`, 17 `LS::`, 14 mission-editor list and popup names, 10
   others); for 86 of them the short name is there (the prefix is added at registration). The other 68 need a check before

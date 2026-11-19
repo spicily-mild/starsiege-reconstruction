@@ -41,8 +41,11 @@ compares the plans, gives each subject one owner and proposes an exchange folder
 rewritten as scope definitions. **Personal-data rule revised by the owner (2026-11-19, in `CLAUDE.md`):** handles, group names, public figures and the e-mail
 addresses people published with their handle are kept and publishable; only phone numbers, physical addresses and anything
 shared with malicious intent are not; memorials are preserved whole and with respect. The archive agent's register stands as it is (my earlier "mixes persons and groups" finding was a misreading).
-Waiting for the owner: the exchange folder and the first export list (`scripts/export_for_agents.py`,
-preview in `work/export_preview/`), the overlap decisions (THREE_PROJECTS §8). Until then nothing is written outside this repo.
+**Exchange folder (owner approved, 2026-11-19): `C:\starsiege_exchange`** (`/mnt/c/starsiege_exchange`): `README.md` with the rules,
+`from_reconstruction/` (51 files, `MANIFEST.csv`, `REQUESTS.md`), empty `from_scripting/` and `from_archive/`. Rerun
+`python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction` after a session that changed a listed table;
+at the start of a session look for new files in the other two folders. Overlap decisions: accepted for now, nothing is deleted, to be
+reviewed with the owner (THREE_PROJECTS §2, §8).
 
 **Previous session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
 (35.893% -> 38.658%; 1,089,368 B = 39.267% after the sync fix below), 250 -> 259 files: scan, tedwindow, simTed (+32.8 KB), LSMapper, tedPlugin, LSPlugin, LS_IO, ts_matRender,

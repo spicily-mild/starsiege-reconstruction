@@ -1716,3 +1716,12 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   respect, which is usual and not doxxing: be mindful of them. The owner knows of no malicious share in the community's history;
   if one is seen, it is not shared. `CLAUDE.md`, `PRESERVATION_PLAN.md` §4/§6 and the pages above now say this instead of "shared
   unwillingly".
+
+## 2026-11-19, fourteenth session (5): the exchange folder is set up
+- Owner confirmed `C:\starsiege_exchange` (WSL: `/mnt/c/starsiege_exchange`). Created with `README.md` (eight rules), `from_reconstruction/`
+  (51 files, 922,176 B, `MANIFEST.csv`, `REQUESTS.md` with eight requests), and empty `from_scripting/`, `from_archive/`.
+- Checked after writing: no file refused by the export check; `contact_scan.py` hits are only the publisher's own support
+  telephone numbers and business address inside the three official readmes (36 phone-like lines) and one false hit.
+- `scripts/export_for_agents.py` list extended by `THREE_PROJECTS.md` and the two task pages, so the owner can hand them over
+  from the folder.
+

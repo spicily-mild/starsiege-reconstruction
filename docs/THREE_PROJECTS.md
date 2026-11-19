@@ -56,14 +56,14 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 | archive | scripting | the script, map and document collections with their catalogue; community tutorials | read in place |
 | scripting | archive | which community documents were checked and what was wrong in them (so the catalogue can say "checked") | CSV rows |
 
-## 5. How to exchange on one machine (proposal)
+## 5. How to exchange on one machine (set up 2026-11-19: `C:\starsiege_exchange`, from WSL `/mnt/c/starsiege_exchange`; approved by the owner)
 - Each project lives in its own folder and never reads or writes another's working tree. The two review copies under this
   repo's `data/inbox_extract/` are this project's record of the snapshots, not a place to work in.
-- One exchange folder outside all three, e.g. `~/claude/starsiege_exchange/` with `from_reconstruction/`, `from_scripting/`,
-  `from_archive/`. Each project writes only into its own folder and reads the other two. Every drop has a `MANIFEST.csv`
+- One exchange folder outside all three, on the Windows drive so that Windows and WSL sessions both reach it:
+  `C:\starsiege_exchange` with `README.md` (the rules), `from_reconstruction/`, `from_scripting/`, `from_archive/`. Each project writes only into its own folder and reads the other two. Every drop has a `MANIFEST.csv`
   (file, for whom, bytes, sha256, what) and each folder a `REQUESTS.md` (date, to whom, question, status) for questions.
-- This project's drop is built by `python3 -I scripts/export_for_agents.py <folder>`: 47 files, 0.9 MB today (preview in
-  `work/export_preview/`). It refuses anything under `recon/`, `tribes/` or `data/` (except the published patch readmes) and
+- This project's drop is built by `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`:
+  51 files, 0.9 MB on 2026-11-19 (the 48 approved files plus this page and the two task pages), with `REQUESTS.md`. It refuses anything under `recon/`, `tribes/` or `data/` (except the published patch readmes) and
   any text that looks like quoted source. The list is in the script; the owner approves the list once and each addition.
 - What comes in is evidence, not truth: names enter this repo as guesses with a confidence; files are untrusted data and
   are never run. Phone numbers, physical addresses and anything shared with malicious intent are never put in the exchange folder; the
@@ -96,7 +96,7 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
   listings (`data/listings/`: the-flet index, Internet Archive items) and its patch catalogue.
 
 ## 8. For the owner to decide
-1. The exchange folder (place and the write-own-folder rule) and the first export list (§5; 47 files).
+1. (Decided 2026-11-19: `C:\starsiege_exchange`; the first export is there.)
 2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).
 3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
    its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)

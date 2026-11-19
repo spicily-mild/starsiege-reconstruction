@@ -47,7 +47,7 @@ The owner's SS.PW folder (4,023 files, 9.3 GB: installers and disc images, maps,
 3,230 files (7.9 GB) that are not among the loose files of your snapshot by sha256 (members of your nested archives not
 compared). Ask the owner for it and take it in with your intake procedure; the reconstruction has its hash index.
 
-## 6. What you give and get (exchange folder, `THREE_PROJECTS.md` §5)
+## 6. What you give and get (exchange folder `C:\starsiege_exchange`, from WSL `/mnt/c/starsiege_exchange`; rules in its `README.md`; you write only into `from_archive/`)
 - You give: the manifest; the catalogue; files picked by hash on request.
 - You get: identification rows for binaries (`evidence_builds.csv`), `patch_notes.csv`, the readmes, the reader tools, the
   hash-index tools (`inbox_index.py`, `inbox_nested.py`), `contact_scan.py`, and on request names found inside game files (credits, server and

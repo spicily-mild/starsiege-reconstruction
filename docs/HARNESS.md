@@ -167,8 +167,8 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   self-extractor is opened with `7z x` and then `scripts/iscab.py` (the Tribes demo was read this way).
 - `scripts/export_for_agents.py OUTDIR [--list]`: builds the cleaned export set for the archive and scripting agents (retail command
   tables, names, format documents, patch notes and readmes, build identification, the installer readers) with a `MANIFEST.csv`.
-  Refuses files under `recon/`, `tribes/`, `data/` and text that looks like quoted source. Preview: `work/export_preview/`; the
-  shared exchange folder only after the owner approved the list (`docs/THREE_PROJECTS.md` §5). Rerun after a session that
+  Refuses files under `recon/`, `tribes/`, `data/` and text that looks like quoted source. The exchange folder is `/mnt/c/starsiege_exchange/from_reconstruction`
+  (owner approved 2026-11-19; `docs/THREE_PROJECTS.md` §5); a new kind of file on the list needs the owner's OK first. Rerun after a session that
   changed a listed table.
 - `scripts/contact_scan.py FILE_OR_DIR... [--lines]`: counts phone-like, street-address-like and postal-like lines and e-mail
   addresses per text file, with line numbers on request and never the text. Run before an export or publication of a register,
