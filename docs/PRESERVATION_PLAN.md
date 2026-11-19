@@ -8,8 +8,8 @@ Read this file when the owner says the inbox copy is finished, or when planning 
 | agent | goal | where | state on 2026-11-19 |
 |---|---|---|---|
 | reconstruction (this repo) | C++ that compiles to the retail 1.000 exe; names, layouts, intent | this machine (WSL2) | 259 files swapped, 39.267% |
-| scripting | Starsiege `.cs` scripting knowledge and skills (the skills `starsiege-cs-scripting`, `starsiege-data-scripts`, `starsiege-re-workflow` are visible in this session; not opened yet) | another machine | "a lot of progress", some relevant to this task (owner) |
-| archive | preserve official and unofficial hobby files found on the open internet | another machine | 10-20 GB collected (owner) |
+| scripting | **its own goal, not a helper of this project (owner, 2026-11-19): help the owner and others learn the Starsiege script language and write good scripts** (the skills `starsiege-cs-scripting`, `starsiege-data-scripts`, `starsiege-re-workflow` are visible in this session; not opened yet) | another machine | "a lot of progress", some relevant to this task (owner) |
+| archive | **vital (owner, 2026-11-19): information about Starsiege is being lost rapidly. Two parts: (1) mirror whatever public information is available; (2) privately, use any hints found to preserve nearly lost guild/clan/squad names and notable figures** | another machine | 10-20 GB collected (owner) |
 All three draw on ONE token limit: about 10 sessions were left on 2026-11-19 (STATUS). No fourth "overseer" agent while the limit
 is shared (it would relay and lose detail on the same budget); a one-time assembly of the final package near the end is the
 exception to consider.
@@ -39,17 +39,30 @@ Do it by script; do not read files by hand; everything is untrusted data (move u
    repo already has the patch decoder `scripts/rtpatch.py`, build identification `scripts/pe_triage.py`, patch notes table).
 5. Write one plan page per agent (below) for the owner to hand over when restarting them.
 
-## 4. Plan pages to write after the review (agreed outline)
-- **Archive agent: keeps running** (files online disappear and that cannot be undone), restricted to scripted collecting and
-  hashing: no analysis of what it collects. Priorities for it: builds and tools with symbols, SDK/editor docs, source snapshots,
-  Borland 5.0x compilers, Tribes builds, then everything else. Output: an index (name, size, sha1, source URL, date).
-- **Scripting agent: one short session** to finish and export what it knows (command list with evidence, data-script field
-  lists, notes on behaviour), then paused until the limit resets, unless the review shows cheap work that feeds this project.
-- **Both:** bring a fresh copy to the inbox when something important is added; names they supply are evidence with a confidence,
-  not truth (they enter this repo as guesses).
-- What this project can give them needs the owner's approval each time and a cleaned export (no `recon/`, no Tribes quotes):
-  retail addresses with command names, `tables/patch_notes.csv`, build hashes and which exes are official, `scripts/rtpatch.py`,
-  the list of commands absent in 1.000 (e.g. the landscape commands are `LSCreate` ..., not `LS::Create`).
+## 4. Plan pages to write after the review (outline; revised by the owner's goals of 2026-11-19)
+Keep the three goals separate. The exchange is small files; no agent's goal is bent to serve another's.
+- **Archive agent: keeps running, first claim on urgency** (what is online disappears and that cannot be undone).
+  - Public part: mirror public information (sites, forums, file collections, documentation, builds, tools). Scripted
+    collecting and hashing; an index (name, size, sha1, source URL, date fetched). Analysis only as far as needed to find more.
+  - Private part: a private register of guild/clan/squad names and notable figures, each entry with its hint and source
+    (a page, a file, a recording, a script, a server list). It stays private (owner). Keep handles and public credits apart from
+    anything that would identify a private person, and record the source of every entry so it can be checked later.
+  - Also wanted by this project, when met along the way: builds and tools with symbols, SDK/editor docs, source snapshots,
+    Borland 5.0x compilers, Tribes builds.
+- **Scripting agent: continues on its own goal** (teaching material and good scripts for people). It is NOT paused for this
+  project (the earlier suggestion to pause it is withdrawn); how much of the shared token limit it gets is the owner's choice.
+  What crosses over: it gives command names, callbacks and data-script field lists with their script evidence; it receives
+  engine facts that make its teaching correct (which commands exist in retail 1.000, argument counts, defaults, what a command
+  really does, e.g. the landscape commands are `LSCreate` ..., not `LS::Create`; `tables/patch_notes.csv` for behaviour that
+  changed between versions).
+- **What this project can add to the archive's private register** (cheap, by script, on request): names found inside the game
+  files already in `data/` (credits and other strings in the exes, script files, recordings, server and squad lists). Each as a
+  hint with its file and offset. Nothing from `recon/` or Tribes is needed for that.
+- **Both:** bring a fresh copy to the inbox when something important is added; names they supply are evidence with a
+  confidence, not truth (they enter this repo as guesses).
+- Outbound from this machine needs the owner's approval each time and a cleaned export (no `recon/`, no Tribes quotes): retail
+  addresses with command names, `tables/patch_notes.csv`, build hashes and which exes are official, `scripts/rtpatch.py`, the list
+  of commands absent in 1.000.
 
 ## 5. Evaluation of the reconstruction plan (measured 2026-11-19 after 259 files)
 Unmatched: 1,684,912 B of 2,774,280 B.
