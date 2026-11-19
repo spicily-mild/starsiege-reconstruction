@@ -80,7 +80,7 @@ recon/gfx/code/g_ddraw.cpp       637418 704128
 recon/simobjects/code/netPlugin.cpp 59afe0 6f078c
 recon/common/code/BWEditNode.cpp 6a44b4 71a854
 recon/common/code/BWNEdit.cpp 6a577c 71a8a8
-# parked (no _DATA and no later startup record to place the data/BSS cut): recon/common/code/BayesChance.cpp 6a2728 
+recon/common/code/BayesChance.cpp 6a2728 71a0f0
 recon/common/code/BayesNet.cpp 6a1c28 719ecc
 recon/landscape/code/LS_Cmplx.cpp 5ea858 6fe0e8
 recon/landscape/code/LS_Exec.cpp 5ead54 

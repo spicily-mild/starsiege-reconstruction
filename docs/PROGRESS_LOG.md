@@ -832,3 +832,7 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   209 files, 803203 B = 28.95% of game code; reloc pages 84 of 84.
 - The Tribes simGuiScrollCtrl.cpp uses the removed members; its 1999 version computes thumb positions as ints (to do).
 - simGuiComboBox swapped in (22/22; O3 `.sae` literal, data address its ComboPopUp data communal 0x6f9d14), 210 files, 804919 B = 29.01% of game code; --full ALL CHECKS PASSED, reloc pages 84 of 84.
+- BayesChance swapped in (16/16, no _DATA of its own). Its own vtable (ChanceNode 0x71a0b0, 16 slots, the whole gap up to
+  BayWatch's data 0x71a0f0) as data address fails: ILINK32 drops a 0-byte delinked object anchored there (trap 17). The next
+  file's data address (0x71a0f0) passes. 211 files, 806328 B = 29.06% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
+  Rule: when a file's only data is a communal vtable that reaches the next file's data, give the next file's data address.
