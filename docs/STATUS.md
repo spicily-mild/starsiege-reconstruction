@@ -1,12 +1,12 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-18, end of the ninth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 223 files in
+**Handoff (2026-11-18, tenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 226 swap lines (223 files + 3 partial) in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 225 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-18 21:35, 226 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 21:44, 226 swapped files): PASS, identical outside .reloc
 - from source: 226 files: 876561 B = 31.59% of game code, 89677 B = 21.41% of game data from source
 - status table: functions: lib 701, matching 4927, unstarted 7748
 - status table: BYTES matching: 868632 of 2774280 reconstructable (31.310%); libraries (linked from the original .lib) 54008 B excluded
@@ -22,18 +22,16 @@ Tribes is the main reference for developer intent (nothing from `tribes/` or `re
 Fix tools and skills that caused friction before the handoff (handoff skill, step 0).
 Guessed names (owner, 2026-11-18): mark them as guesses and log them; no owner question needed.
 
-**What changed this session** (details: `PROGRESS_LOG.md`, ninth-session entries; `tables/differences_1999.csv`, 17 new rows).
-- 15 files swapped in (208 -> 223; 28.57% -> 31.50% of game code). Layouts from retail: `SimGui::ScrollCtrl` 612 B (no thumb/
-  line/page floats; private `simGuiScrollCtrl.h`), `SimStarField` +1 float. Then simGuiPersTags, simGuiComboBox, BayesChance,
-  simCollideable, itrmetrics, simStarField (1999 init split in three), SSSimObjectPersTags, SimGuiTextFormat (`<y#>` code),
-  simGuiTextEdit (paste filter), simGuiTSCtrl (1999 inline `TS::Camera` ctor), simCollisionImages, itrrender, simGuiPlugin,
-  gfxPlugin (1999 console command/variable lists), simContainer (sets/clears the 0x6ed60e flag: confirms `isContainerRender`'s role).
-- Quirk C11 (dead `jmp` after an if-branch whose switch declares locals without braces). Data/BSS placement: a vtable-only file
-  takes the next file's data address; a BSS global only others use takes `_BSS=HEX` on its swaps line (new token form).
-- Tools: `retdata.py` (new), `retdis.py` named in the skill, KEY=HEX tokens in check_state/swap_bisect/port_file/reloc_pages.
-  `check_state --full` about 105 s -> 45 s (library placement cached in `work/cache/`; the rest is Python disassembly in the
-  delinker, not Wine or RAM: WSL settings need no change). Caching the delinked library parts could halve it again (not done).
-
+**What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
+- Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`
+  (git bundles of both repos in `/mnt/c/starsiege_backup`; also a handoff step).
+- F1 done: **partial files** (a contiguous run of a 1999 file's functions) swap in; rules in `HARNESS.md`, last section (cut at
+  function starts; the run's `_DATA` must end dword-aligned in retail). Status sync fix: the last function of a file whose code
+  ended short of a dword was not counted (+125 functions, +33,442 B).
+- E1 done: first **Starsiege-only code** in the relink, 36 functions of the `PlayerManager` file (events, three partial files);
+  a 1,096 B function with no Tribes counterpart matched apart from one relocation (`PlayerManager_wip.cpp`, not swappable alone).
+  Decision: Starsiege-only code is the main line. Quirks C12 (local placement changes register allocation), C13 (`strcmp` inline).
+  The 1999 `.cs` scripts explain Starsiege-only code (owner's hint): search them for a function's strings first.
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function).
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
@@ -43,19 +41,16 @@ Recon copies not yet swapped (leads in PROGRESS_LOG): baseShadowRenderImage (an 
 ts_shadow API), simVolumetric (frames 0x74 larger: probably a 1999 inline), scan (generated lexer).
 
 **Next (in order).**
-1. E1, the pilot on a Starsiege-only file (plan §0a M5b): about 53% of the code has no Tribes file and nothing of it has been
-   tried. The owner's aim (the lost Starsiege-only files) makes this the most important open item.
-2. ts_shadow (5 to fix), then baseShadowRenderImage (its extra 1999 function).
-3. The top of `next_targets.py`: simVolumetric, simPlanet (6), fxRenderImage (1), simTelnetPlugin (1), simGuiTextList (1).
-4. simGuiScrollCtrl.cpp (the 1999 int thumb code; layout done); the `SimLight` layout (unlocks simObjectPersTags).
-5. tedwindow's layout (`SimTed`, retail 760 B, offsets 4 lower); simCoordDB's 1999 `findIntersections`.
-6. The earlier 1999 differences (prose in `HANDOFF_MATCHING.md` §6) into `tables/differences_1999.csv`.
-
+1. E1b (`WORK_PACKAGES.md`): finish the Starsiege `PlayerManager` file whole (0x41b64c-~0x424090; start from the recon partial
+   files and `PlayerManager_wip.cpp`), merge it into one `PlayerManager.cpp`, swap it in.
+2. Plan §6a brief generator and size-sorted queue for Starsiege-only files (decompile, strings, callers, script hits, Tribes sibling).
+3. G1 (`functional` status, checkable rule in WORK_PACKAGES), then B3 back-ports as filler (ts_shadow, baseShadowRenderImage,
+   simVolumetric, simPlanet, ...), E2 (quirk L3).
 **Where things are** (all git-ignored): `data/builds` (15 game builds), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj_retail` (retail, use this), `ghidra/proj` (1.004), listings in `data/archive_lists/`; `work/` holds the
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
+**Pending owner questions:** commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936G free.

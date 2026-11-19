@@ -1093,3 +1093,36 @@ question; the two commit hashes. Nothing else is needed.
 - F1 done: gwtool split in two partial objects relinks identically (`PREP: 0 of 224 swaps fail`, `224 recon files swapped in at
   once ... , 0 of them outside .reloc`, ALL CHECKS PASSED). Status sync fix (swap end rounded to a dword): matching
   832,430 B -> 865,872 B (30.005% -> 31.211% of reconstructable), 4,766 -> 4,891 functions; no swap changed. The test files are not kept.
+
+## 2026-11-18, tenth session: E1 pilot result (Starsiege-only code), decision taken
+File: the Starsiege `PlayerManager` block 0x41b64c-~0x424090 (file name `PlayerManager.cpp` a guess, 0.4). Recon:
+`recon/program/code/PlayerManager_p1.cpp`, `_p2`, `_p3` (partial files, swapped), `PlayerManager_wip.cpp` (not swapped),
+declarations in `recon/include/PlayerManagerEvents.h`.
+- **(a) small:** 38 event functions (getClass, ctors, post, pack/unpack of 12 event classes, 6-216 B each): all exact, 45 compiles,
+  median 1 per function. Fixes needed: an include, Borland's left-to-right stack-argument order (ctor parameter order), a local
+  for `new`, dropping Tribes' `manager; ps;`. 36 swapped in three partial files (226 lines, ALL CHECKS PASSED, matching
+  868,632 B); 2 ctors exact but unswapped (their `""` literals end the file's data mid-dword).
+- **(b) large:** 0x41c5e4, 1,096 B, no Tribes counterpart (owner's hint: the 1999 scripts, `missionStdLib.cs initScoreBoard`,
+  explained it; Tribes' `PlayerManager` gave the sequence names). Equal to retail but for one relocation after 12 compiles and
+  4 ideas (`stricmp`, hoisting two locals: quirks C12, C13), about 30 min. Not swappable alone: its literals start at 0x6b841e
+  and it uses two file statics, so it waits for the whole file (or for data-aligned cuts around it).
+- **Decision (rule of WORK_PACKAGES E1, first case):** (a) median 1 <= 3 and (b) matched in the session -> Starsiege-only code
+  becomes the main line; build the brief generator and size-sorted queue (plan §6a) next, back-porting is filler.
+  Two lessons change the plan: (1) the binding limit is integration, not code generation: a partial file needs its data to end
+  dword-aligned, and file statics, `t` objects, startup code and template communals tie functions to whole files; so work file by
+  file in address order and swap runs as they close. (2) The 1999 `.cs` scripts are evidence for names and roles of Starsiege-only
+  code (scoreboard columns, `playerManager::getPlayerCount`, ...): search them first for a function's strings.
+
+## STATUS paragraph of the ninth session (moved at the tenth session)
+**What changed this session** (details: `PROGRESS_LOG.md`, ninth-session entries; `tables/differences_1999.csv`, 17 new rows).
+- 15 files swapped in (208 -> 223; 28.57% -> 31.50% of game code). Layouts from retail: `SimGui::ScrollCtrl` 612 B (no thumb/
+  line/page floats; private `simGuiScrollCtrl.h`), `SimStarField` +1 float. Then simGuiPersTags, simGuiComboBox, BayesChance,
+  simCollideable, itrmetrics, simStarField (1999 init split in three), SSSimObjectPersTags, SimGuiTextFormat (`<y#>` code),
+  simGuiTextEdit (paste filter), simGuiTSCtrl (1999 inline `TS::Camera` ctor), simCollisionImages, itrrender, simGuiPlugin,
+  gfxPlugin (1999 console command/variable lists), simContainer (sets/clears the 0x6ed60e flag: confirms `isContainerRender`'s role).
+- Quirk C11 (dead `jmp` after an if-branch whose switch declares locals without braces). Data/BSS placement: a vtable-only file
+  takes the next file's data address; a BSS global only others use takes `_BSS=HEX` on its swaps line (new token form).
+- Tools: `retdata.py` (new), `retdis.py` named in the skill, KEY=HEX tokens in check_state/swap_bisect/port_file/reloc_pages.
+  `check_state --full` about 105 s -> 45 s (library placement cached in `work/cache/`; the rest is Python disassembly in the
+  delinker, not Wine or RAM: WSL settings need no change). Caching the delinked library parts could halve it again (not done).
+

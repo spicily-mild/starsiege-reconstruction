@@ -39,14 +39,15 @@ stood before the rewrite"; nothing in them is left to do.
 ## 3. Open packages, in order
 | id | package | gate (short) |
 |---|---|---|
-| F1 | function-granular swaps: swap a contiguous run of functions cut out of a file | `--full` passes with one partial-file line |
-| E1 | pilot on Starsiege-only code, two data points, decision rule written beforehand | numbers in PROGRESS_LOG, decision taken |
+| F1 | function-granular swaps: **DONE** (partial files, `HARNESS.md` last section) | `--full` passed with gwtool split in two |
+| E1 | pilot on Starsiege-only code: **DONE**, decision: Starsiege-only code is the main line (PROGRESS_LOG, tenth session) | 36 functions swapped; 1,096 B function equal |
+| E1b | finish the `PlayerManager` file (0x41b64c-~0x424090) whole, then the brief generator and size-sorted queue (plan §6a) | `--full` passes with the whole file |
 | G1 | the `functional` status: a checkable rule and a place to record it | one function recorded `functional` by the rule |
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
 | H1 | agents and parallel work (§4 below) | before agent teams are next used |
 
-### F1. Function-granular swaps
+### F1. Function-granular swaps: DONE 2026-11-18 (tenth session; rules in `HARNESS.md`, last section)
 Goal: a file whose functions are only partly reconstructed can still be integration-verified. A swaps line names a recon source
 that holds only a contiguous run of retail functions (a "partial file"); everything around it stays delinked.
 Steps: (1) Make one partial source from a file already known to match (e.g. two functions of a swapped file, compiled alone) and
@@ -57,7 +58,15 @@ must not emit a vtable the 1999 file emitted elsewhere: keep the key virtual out
 Gate: `check_state --full` ALL CHECKS PASSED with at least one partial-file line. Stop rule: if the communal placement cannot be
 made to work in two sessions, record why and restrict partial files to runs with no virtuals and no `_DATA`.
 
-### E1. Pilot on Starsiege-only code (plan §0a M5b)
+### E1b. Next: the whole Starsiege PlayerManager file, then §6a tooling
+Start from `recon/program/code/PlayerManager_p1..p3.cpp`, `PlayerManager_wip.cpp` and `recon/include/PlayerManagerEvents.h`.
+Remaining: the 58 `PlayerManager` functions from 0x41b64c (layout from retail; `updateScores` gives +0x44..+0x4b8), the events after
+0x421b88, `PreLoadEvent` (28 functions), `CDAudio`, the static initializer 0x422974 (`t` objects), the template communals and the
+dtors at 0x423d24-0x423f74. Search the 1999 scripts (`data/extract/pick_nov13/data1_files/scripts/*.cs`, `data/archive/...`) for a
+function's strings first. Merge the partial files into one `PlayerManager.cpp` when it is whole. Gate: `--full` passes with it.
+Then plan §6a: brief generator (decompile, strings, callers, script hits, nearest Tribes file) and the size-sorted queue.
+
+### E1. Pilot on Starsiege-only code (plan §0a M5b): DONE 2026-11-18 (tenth session), result and decision in PROGRESS_LOG
 Two data points, so the answer is not biased towards small functions:
 - **(a) small:** the event `pack`/`unpack` pairs of 0x420fa8-0x42286c (Starsiege-only; layouts from the `unpack` stores and
   the Tribes sibling `MainPlayerManager.cpp` for the style). Up to 20 functions.
