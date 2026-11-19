@@ -157,17 +157,19 @@ an experiment. Stop rule: two experiments without a lead, record and park.
 Each item is small, self-contained and low on tokens; take one, finish it with its check, commit, then the next. Add new ones here,
 strike done ones (move the line to PROGRESS_LOG). Done in the tenth session: agent definitions, `functional` status, 1999-difference
 rows, retail-address tables, parallel-agent settings, handoff-doc fold, class history, four one-fix back-ports.
+**Blocker / multiplier rule (owner, 2026-11-19):** items marked **blocker** (they stop or mislead value work) or **multiplier** (they
+make every package cheaper) are done as soon as the value work needs them, not only when cheap work is asked for. Mark new items when found.
 | item | what | check |
 |---|---|---|
 | P1 step 3 | P1 notes DONE (thirteenth session). Left: functions changed per patch step (rebuilt 1.002 exe; pair functions as `scripts/diff_1004.py` does), paired with the notes | each changed function listed with a note or "none" |
 | console table rows | `tables/console_commands_retail.csv` rows at 0x6110bc (LS::flushTextures, LS::addTerrainTexture ...): none of those strings is in the 1.000 exe; find which build the rows came from and fix or mark them | rows fixed or marked, source named |
 | parallel-run review | the 51 names and 67 `differences_1999.csv` rows the 2026-11-18 parallel run recorded unreviewed: check each against retail | each row confirmed, corrected or marked |
-| missing function starts | (overlaps package T1: do them together) `blockmap.py` flags about 780 table rows that hold more than one function (1,580 candidate starts). Check the candidates inside swapped files against the objects' own function starts (ground truth), then add the confirmed kind to the function table | precision measured; table rows added |
+| missing function starts | **blocker** (with T1: rows holding several functions undercount the headline and mislead `next_targets.py`; do them together) `blockmap.py` flags about 780 table rows that hold more than one function (1,580 candidate starts). Check the candidates inside swapped files against the objects' own function starts (ground truth), then add the confirmed kind to the function table | precision measured; table rows added |
 | one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
 | newly compiling files | simGuiCanvas (12 to fix), simGame (6), simInputDevice (4), simInputPlugin (3), simInput (7): `port_file.py NAME`, take the smallest diffs first | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
 | retail tables | DONE 2026-11-18: 14 tables have `_retail` copies (`scripts/retail_tables.py`); function columns map well, sites inside changed functions less (e.g. definition_fields 25/445, ted call sites 0/84): improving those needs instruction-level alignment | - |
-| check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
+| check_state speed | **multiplier** (`--full` ran about 12 times in the thirteenth session): cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
 | guessed names | names from reconstruction go in `tables/function_names_recon.csv` (applied by `scripts/apply_recon_names.py`, also run by `carry_names_retail.py`); 20 pilot names in. Still open: low-confidence names the `.cs` scripts or strings can confirm | name and evidence logged |
 | split map fixes | DONE 2026-11-18 as a table: `tables/split_verified.csv` (230 files, written by `check_state --full` via `scripts/split_verified.py`) overrides `split_map.csv` where they disagree (179 of 230 swaps did); rewriting split_map rows themselves is not cheap | - |
 

@@ -45,6 +45,8 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
   evidence in a comment, and needs no owner answer. A 1999 difference also gets a row in `tables/differences_1999.csv`.
 - **Cheap work (owner, 2026-11-18):** high-value targets are the default, but when the owner asks for cheap or low-token work,
   take items from `docs/WORK_PACKAGES.md` §4a (cheap work list) instead, and keep each one small; add new cheap items there.
+  Exception (owner, 2026-11-19): a cheap item marked **blocker** or **multiplier** in §4a (it stops or misleads value work, or
+  makes every package cheaper) is done as soon as the value work needs it, without waiting to be asked; mark new ones when found.
 - Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
 
 ## Layout
