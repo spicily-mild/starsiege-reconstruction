@@ -1,0 +1,33 @@
+statement,command,result,exe_version,date,check,got,evidence
+file-scope %x is kept for later top-level statements,(language),confirmed,1.004,2026-11-19,filescope_var_next_statement,5,run2 opus55test_results.txt
+file-scope %x is invisible inside functions,(language),confirmed,1.004,2026-11-19,filescope_var_inside_function,(empty),run2
+%x++ yields the new value,(language),confirmed,1.004,2026-11-19,postincrement_returns,2,run2
+division by zero gives an empty string [C],(language),refuted,1.004,2026-11-19,divide_by_zero,+INF,run2
+strAlign cuts to width,strAlign,confirmed,1.004,2026-11-19,strAlign_cuts,abc,run2
+strAlign right-aligns with spaces,strAlign,confirmed,1.004,2026-11-19,strAlign_pads_right,|    ab|,run2
+randomInt with max below min always gives min,randomInt,confirmed,1.004,2026-11-19,randomInt_max_below_min,5555555555,run2
+text comparison is case-sensitive,(language),confirmed,1.004,2026-11-19,compare_text_case_sensitive,0,run2
+text compared with a number literal converts to 0,(language),confirmed,1.004,2026-11-19,compare_text_vs_number_zero,1,run2
+%x == true holds for any non-zero %x,(language),unclear,1.004,2026-11-19,compare_true_word_nonzero,0 for the literal 5 == true (number-literal rule may apply; variable case untested),run2
+numeric strings compare as numbers,(language),confirmed,1.004,2026-11-19,compare_numeric_strings,1,run2
+an unset variable reads as empty,(language),confirmed,1.004,2026-11-19,unset_variable,||,run2
+starred team tag gives the team name text,(tags),confirmed,1.004,2026-11-19,tag_starred_text,Red Team,run2; already known: the tag's text in gui.strings.cs
+unstarred tag gives its number,(tags),confirmed,1.004,2026-11-19,tag_unstarred_value,130119,run2
+schedule returns the fire time on the getCurrentTime clock,schedule,confirmed,1.004,2026-11-19,schedule_returns,89 (now+3),run2
+scheduled text fires after the delay,schedule,confirmed,1.004,2026-11-19,schedule_fired_at,89,run2
+the host of a non-dedicated game is player 2049,playerManager::getPlayerNum,confirmed,1.004,2026-11-19,player_num_host,2049,run2; console JOIN: 2049
+playerNumToVehicleId is 0 in the wait room,playerManager::playerNumToVehicleId,unclear,1.004,2026-11-19,vehicle_id_while_waiting,8343 (host had already dropped),run2
+vehicleIdToPlayerNum inverts playerNumToVehicleId,playerManager::vehicleIdToPlayerNum,confirmed,1.004,2026-11-19,vehicleIdToPlayerNum,2049,run2
+getTeam accepts a player number,getTeam,confirmed,1.004,2026-11-19,getTeam_player_number,Red Team (same as vehicle),run2
+getPosition r is the heading in radians and d in degrees,getPosition,confirmed,1.004,2026-11-19,getPosition_r / getPosition_d,-1.480720 / -84.839009,run2
+newObject(name; Herc; 1) creates a named Herc,newObject,confirmed,1.004,2026-11-19,newObject_TestHercA,8351 named TestHercA,run2
+a named <name>::vehicle::onAdd fires during newObject,newObject,confirmed,1.004,2026-11-19,callback_named_onAdd_A,8351,run2
+setPosition takes the heading in degrees [C],setPosition,unclear,1.004,2026-11-19,setPosition_rot90_read_d,0.000000,run2
+setTeam with a starred tag sets the team,setTeam,confirmed,1.004,2026-11-19,setTeam_starred,Red Team,run2
+setTeam with an unstarred tag makes the object neutral,setTeam,confirmed,1.004,2026-11-19,setTeam_unstarred,False (getTeam of a neutral object),run2
+a named <name>::vehicle::onDestroyed replaces the general one,(callbacks),confirmed,1.004,2026-11-19,callback_named_A,name only,run2
+an unnamed vehicle gets the general vehicle::onDestroyed,(callbacks),confirmed,1.004,2026-11-19,callback_general_B,general,run2
+healObject with -50000 destroys a vehicle [C],healObject,confirmed,1.004,2026-11-19,healObject_negative_C,general onDestroyed fired,run2
+a destroyed vehicle is still an object 4 s later,isObject,confirmed,1.004,2026-11-19,isObject_A_after_destroy,True,run2
+$Console::logMode set in a map script writes console.log,(console),confirmed,1.004,2026-11-19,,console.log appeared; appends across launches,run1 and run2
+a join runs motd.cs,(server),confirmed,1.004,2026-11-19,,exec: invalid script file motd.cs. after JOIN,run1 and run2 console.log

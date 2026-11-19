@@ -1,1 +1,9 @@
 addr,exe_version,name,confidence,class,evidence
+0x5e6274,1.004,c_exec,80,,"read 2026-11-19: copies the name, ResourceManager::load(rm, name, 1); null or empty resource -> prints 'exec: invalid script file %s.' and returns False"
+0x572c3c,1.004,ResourceManager::load,80,ResourceManager,"read 2026-11-19: find() in the index, then reads the file through the stored volume/offset; returns 0 when not indexed (no disk fallback)"
+0x572d5c,1.004,ResourceManager::find,80,ResourceManager,"read 2026-11-19: splits path and name, looks them up in the dictionary at rm+0x49C only"
+0x463a24,1.004,ResourceManager_assignDirectoryToBasepath,70,,"read 2026-11-19: sets $consoleWorld::appendedSearchPath to the argument and $consoleWorld::defaultSearchPath to $basePath (plus the argument); the variable callback rebuilds the index"
+0x4b3e7d,1.004,ESBasePlugin case appendSearchPath,85,ESBasePlugin,"read 2026-11-19: getVariable($consoleWorld::appendedSearchPath) then 0x463A24 with it: re-applies the current appended path, which rescans"
+0x5a0ad8,1.004,SimGame::init,70,SimGame,"read 2026-11-19: registers console variable ConsoleWorld::DefaultSearchPath with callback id 100 (FUN_005e6cf4)"
+0x59efec,1.004,SimGame::consoleCallback,70,SimGame,"read 2026-11-19: case 100 calls SimGame::setDefaultSearchPath(value) 0x59EF18 -> ResourceManager::setSearchPath 0x572860"
+0x53f378,1.004,SimGui::MainMenuDelegate::vfunc_32,60,SimGui::MainMenuDelegate,"read 2026-11-19: on the Multiplayer button calls 0x463A24(""multiplayer""): the main menu's Multiplayer button rebuilds the resource index"

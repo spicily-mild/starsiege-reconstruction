@@ -1962,3 +1962,9 @@ grouped by target), which `relink_triage.py` now runs when the verdict says `sam
 Backport skill step 1c holds the session's lessons (base-class change, maintainer-commented locals, unused functions kept in
 1999, cross-file features, duplicate `_DATA` copies, duplicate Tribes files). Handoff: `check_state --full` ALL CHECKS PASSED,
 263 files, 1,114,552 B = 40.174%.
+
+## 2026-11-19, fifteenth session (6): exchange intake
+`ingame_results.csv` (scripting project, R-004, 32 rows, 1.004) imported as `tables/from_scripting_ingame_results.csv`, with
+`docs_checked.csv`, the archive manifest (262 of our files found) and 12 archive picks (sha256 verified). Owner: in this first
+in-game run only the logs (`got`, `evidence`) are correct; the `statement`/`result` interpretations are often wrong and are being
+corrected on their side. Not used as evidence here.

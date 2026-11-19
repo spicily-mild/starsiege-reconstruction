@@ -57,8 +57,10 @@ PlayerManager, parked files and small remainders); the value is now in the large
 projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation` (never written by this project;
 guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
 
-**Exchange:** new at handoff, not yet taken in: `from_scripting/ingame_results.csv` (R-004, first in-game test run on 1.004);
-next session: skill `inbox-intake` step 6, briefly. No requests open for us.
+**Exchange:** `from_scripting/ingame_results.csv` (R-004, first in-game test run on 1.004) imported as
+`tables/from_scripting_ingame_results.csv`. **Owner, 2026-11-19: in this first run only the logs (`got`, `evidence`) are right; the
+`statement`/`result` interpretations are often wrong** (the test script made wrong assumptions; the owner is correcting it).
+Never cite those two columns as evidence; wait for the corrected run. No requests open for us.
 
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?
