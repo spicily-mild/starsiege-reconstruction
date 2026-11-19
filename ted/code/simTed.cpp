@@ -137,7 +137,6 @@ void SimTed::init()
    // the mouse actions to be independant of end events
    addAction( "adjustControlPoint", &SimTed::adjustControlPointAction, true, "Adjust the control point for this brush" );
    addAction( "adjustCorner", &SimTed::adjustCornerAction, false, "Adjust the corner of a brush" );
-   addAction( "adjustHeight", &SimTed::adjustHeightAction, true, "Adjust the height of terrain" );
    addAction( "clearFlags", &SimTed::clearFlagsAction, true, "Clear masked flags" );
    addAction( "clearPin", &SimTed::clearPinAction, true, "Clear terrain pinning" );
    addAction( "copy", &SimTed::copyAction, false, "Copy terrain info" );
@@ -169,18 +168,10 @@ void SimTed::init()
    setLButtonAction( "select" );
    setRButtonAction( "deselect" );
 
-   // need to get rid of the simted object on server deletion
-   SimObject * notifyObj = static_cast<SimObject*>(SimGame::get()->getManager(SimGame::SERVER)->findObject("ConsoleScheduler"));
-   if(notifyObj)
-      deleteNotify(notifyObj);
+   // retail 1.000: no "adjustHeight" action and no delete notify on the server's ConsoleScheduler (Tribes has both)
 }
 
-void SimTed::onDeleteNotify(SimObject * obj)
-{
-   // just check if it's a SimConsoleScheduler object (already removed from the manager)
-   if(dynamic_cast<SimConsoleScheduler*>(obj))
-      deleteObject();
-}
+// retail 1.000: SimTed::onDeleteNotify is not in the 1999 file (Tribes has it).
 
 
 bool SimTed::getActionInfo( int index, TedAction & info )
@@ -230,7 +221,6 @@ void SimTed::adjustCornerAction( SimTed::BrushAction action, Selection & sel, Se
       {
          // enter into grab mode
          grabMode = true;         
-         drawNeighbors = true;
          grabPoint = brushPos;
          
          grabHeight = getHeight( grabPoint );
@@ -244,8 +234,8 @@ void SimTed::adjustCornerAction( SimTed::BrushAction action, Selection & sel, Se
       case update:
       {
          // save off the info into the undo buffer
-         float mouseAdj = CMDConsole::getLocked()->getFloatVariable("$TED::mouseAdjustValue", 0.25);
-         grabHeight -= ( ( float )cursorDif.y ) * mouseAdj;
+         // retail 1.000: a fixed 0.25 (Tribes reads $TED::mouseAdjustValue); no drawNeighbors in begin
+         grabHeight -= ( ( float )cursorDif.y ) * 0.25f;
          
          setBrushCornerHeight( grabPoint, undo, grabHeight, false );
 
@@ -283,67 +273,7 @@ void SimTed::setControlHeightAction( SimTed::BrushAction action, Selection & sel
    }
 }
 
-void SimTed::adjustHeightAction( SimTed::BrushAction action, Selection & sel, Selection & undo )
-{
-   static Selection initialSel;
-
-   if(!sel.points.getSize())
-      return;
-   unsigned int i;
-   switch(action)
-   {
-      // add to undo on begin
-      case begin:
-      
-         initialSel.points.clear();
-         
-         // enter into grab mode
-         grabMode = true;
-         drawNeighbors = false;
-         grabPoint = brushPos;
-         grabHeight = getHeight(grabPoint);
-         
-         // copy the current selection into undo and initial
-         for(i = 0; i < sel.points.getSize(); i++)
-         {
-            Selection::Info info;
-            if(getInfo(sel.points[i].pos, info))
-            {
-               initialSel.addPoint(info);
-               undo.addPoint(info);
-            }
-         }
-         
-         break;
-         
-      case update:
-      {
-         if(cursorDif.y == 0)
-            break;
-            
-         // get the adjust value
-         float mouseAdj = CMDConsole::getLocked()->getFloatVariable("$TED::mouseAdjustValue", 0.25);
-         float adjVal = ((float)-cursorDif.y) * mouseAdj;
-         
-         for(i = 0; i < initialSel.points.getSize(); i++)
-         {
-            float height = getHeight(initialSel.points[i].pos) + adjVal;
-            setHeight(initialSel.points[i].pos, height);
-         }
-         
-         // do the feathering
-         if(feather)
-            featherAction(action, initialSel, undo, true, adjVal);
-            
-         break;
-      }
-         
-      case end:
-         grabMode = false;
-         getGridFile()->updateHeightRange();
-         break;
-   }
-}
+// retail 1.000: SimTed::adjustHeightAction is not in the 1999 file (Tribes has it).
 
 // control adjustment mode
 void SimTed::adjustControlPointAction( SimTed::BrushAction action, Selection & sel, Selection & undo )
@@ -363,7 +293,6 @@ void SimTed::adjustControlPointAction( SimTed::BrushAction action, Selection & s
          grabPoint = brushPos;
          grabHeight = getHeight( grabPoint );
          grabMode = true;         
-         drawNeighbors = true;
          
          // save all the heights...
          for( int y = 0; y < brushDim; y++ )
@@ -388,8 +317,8 @@ void SimTed::adjustControlPointAction( SimTed::BrushAction action, Selection & s
          if( cursorDif.y == 0 )
             break;
             
-         float mouseAdj = CMDConsole::getLocked()->getFloatVariable("$TED::mouseAdjustValue", 0.25);
-         float diff = ((float)-cursorDif.y) * mouseAdj;
+         // retail 1.000: a fixed 0.2 (Tribes reads $TED::mouseAdjustValue); no drawNeighbors in begin
+         float diff = ((float)-cursorDif.y) * 0.2f;
          
          // do the zero'th lvl
          Selection::Info info;

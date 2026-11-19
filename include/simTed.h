@@ -294,7 +294,7 @@ class SimTed : public SimObject, public SimRenderImage
       void adjustControlPointAction( SimTed::BrushAction action, Selection & sel, Selection & undo );
       void setControlHeightAction( SimTed::BrushAction action, Selection & sel, Selection & undo );
       void clearPinAction( SimTed::BrushAction action, Selection & sel, Selection & undo );
-      void adjustHeightAction( SimTed::BrushAction action, Selection & sel, Selection & undo );
+      // retail 1.000: no adjustHeightAction (Tribes has it)
       
       // actions that are internal only
       void flagAction( SimTed::BrushAction action, Selection & sel, Selection & undo, SimTed::FlagOps flagOp );
@@ -376,7 +376,7 @@ class SimTed : public SimObject, public SimRenderImage
       bool attachToTerrain( const char * terrain );      
       bool onSim3DMouseEvent( const Sim3DMouseEvent * event );
       bool onAdd();
-      void onDeleteNotify(SimObject * obj);
+      // retail 1.000: no onDeleteNotify (Tribes has it)
       void onRemove();
       bool processEvent( const SimEvent * event );
       bool processQuery( SimQuery * query );
