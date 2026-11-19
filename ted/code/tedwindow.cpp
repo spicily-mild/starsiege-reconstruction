@@ -7,6 +7,10 @@
 
 #define VERSION_HIGH 1
 #define VERSION_LOW  30
+// __DATE__ / __TIME__ as the 1999 build stored them (retail 1.000 literals 0x71248c / 0x712498): tedwindow.cpp was compiled
+// on Feb 20 1999 at 17:09:39. Written as literals so the reconstruction compiles to the same bytes today.
+#define BUILD_DATE "Feb 20 1999"
+#define BUILD_TIME "17:09:39"
 
 #define RESULTVAR "$dlgResult"
 #define CANCEL_STR "[cancel]"
@@ -339,7 +343,7 @@ void TedWindow::onCommand(int id, HWND hwndCtl, UINT codeNotify)
          break;
          
       case TM_MISCLANDSCAPER:
-         Console->evaluate( "LS::Editor( $TED::mainWindow );", false );
+         Console->evaluate( "LSEditor( $TED::mainWindow );", false );   // retail 1.000 literal 0x7122c7 (Tribes "LS::Editor")
          Console->evaluate( "flushTextureCache();", false );
          break;
          
@@ -842,7 +846,7 @@ LRESULT AboutDlg::windowProc( UINT message, WPARAM wParam, LPARAM lParam )
       
          char text[ 120 ];
          sprintf( text, "Version: %d.%d\nDate: %s\nTime: %s\n",
-            VERSION_HIGH, VERSION_LOW, __DATE__, __TIME__ );
+            VERSION_HIGH, VERSION_LOW, BUILD_DATE, BUILD_TIME );
          SetWindowText( hStatic, text );
          
          break;

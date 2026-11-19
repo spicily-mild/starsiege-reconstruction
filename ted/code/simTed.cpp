@@ -50,7 +50,6 @@ SimTed::SimTed() :
    selectLastPnt( -1, -1 ),
    mouseLButtonAction( -1 ),
    mouseRButtonAction( -1 ),
-   mouseProcessAction(-1),
    feather( true ),
    snap( true ),
    brushPos( 0, 0 ),
@@ -2073,6 +2072,7 @@ void SimTed::setBrushPos( const Point2I & pos )
 
 void SimTed::mouseAction( int button, SimTed::BrushAction action )
 {
+   int mouseProcessAction = -1;   // retail 1.000: a local (the 1999 SimTed has no such member; form not checked yet)
    Point2I hitPnt;
 
    cursorPos = getCanvas()->getCursorPos();
