@@ -455,7 +455,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x420710,,class:PlayerManager,104,functional,,0,,functional.csv,0
 0x420778,PlayerManager::setPlayerVehicle,class:PlayerManager,620,functional,,0,,functional.csv,0
 0x4209e4,PlayerManager::onDeleteNotify,class:PlayerManager,52,functional,,0,,functional.csv,0
-0x420a18,,class:PlayerManager,852,unstarted,,0,,,0
+0x420a18,,class:PlayerManager,852,functional,,0,,functional.csv,0
 0x420d6c,,class:PlayerManager,116,functional,,0,,functional.csv,0
 0x420de0,,class:PlayerManager,84,functional,,0,,functional.csv,0
 0x420e34,,class:PlayerManager,348,functional,,0,,functional.csv,0

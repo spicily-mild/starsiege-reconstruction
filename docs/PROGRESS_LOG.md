@@ -1372,6 +1372,15 @@ PASSED (250 swap lines, matching unchanged at 995,768 B: functional rows count o
 Gate: `check_state --full` ALL CHECKS PASSED (250 lines; matching unchanged, 995,768 B). Open in the block now: 0x41cac8 (91%),
 0x41dcdc, 0x41e00c processEvent (6.6 KB), 0x41fa10 (2 KB), 0x420a18 (kill handler: frag and spawn limits), the static initializer.
 
+## 2026-11-19, eleventh session (3): the kill handler 0x420a18 (`PlayerManager_wpme.cpp`)
+onPlayerKilled (guess 0.4; 852 B): kills/deaths/spawns per player, console lines with the IDSTR_CONSOLE_KILL / TEAMKILL tags, and the
+mission end at $server::FragLimit or $server::SpawnLimit (differences_1999.csv row). funcdiff -S 100%, raw 97.8% (the registers of
+the 4-iteration team count loop are permuted; 9 forms tried). What moved it from 95.2%: separate Vehicle variables for victim
+and killer; the declaration order `BYTE victimTeam` before `int victimManager` (97.2%); and an own index for the team-count loop
+(a shared `i` gives `this` esi instead of ebx, and the spawn-limit flag then sits in bl instead of on the stack). Helper used for
+such searches: a variant runner scored by funcdiff instead of port_file (try_variants' summary cannot see an UNPLACED function's
+changes): now `scripts/funcdiff_variants.py`. Gate: check_state --full ALL CHECKS PASSED, matching unchanged.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
 - Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`

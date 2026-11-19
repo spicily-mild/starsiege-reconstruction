@@ -61,6 +61,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/next_targets.py` | Which file next: every file not in the relink, ranked by retail bytes per function still to fix, parked reason beside it. |
 | `scripts/vtable_check.py NAME` | Is each virtual function where the report placed it? Compiled vtable slots against retail's (`MOVED`, `NEW-1999`, `GONE-1999`, slot counts). |
 | `scripts/funcdiff.py ... -s / -S / --slots` | `-s` ignores stack slots, `-S` also registers; `--slots` prints the stack-slot table compiled vs retail (order of the 1999 locals). Switch tables are one `jumptable` line. |
+| `scripts/funcdiff_variants.py NAME FILE VARIANTS SYM ADDR SIZE` | try_variants.py scored by funcdiff (one line per variant; `FDS=1` for -S): for functions port_file cannot place. |
 | `scripts/parallel_wrap.py` | Wrap-up of a multi-agent run (skill `parallel-run`): rebuild every new/changed recon file, candidate swaps lines, funcdiff re-check of member functions; `--record` turns the agents' reports into names, differences and functional rows. |
 | `scripts/variant_sim.py FILE VARIANTS 0xADDR SIZE SYM` | Like `try_variants.py`, but prints each variant's similarity to retail at a given address (functions without a retail name). |
 | `scripts/split_verified.py` | `tables/split_verified.csv`: the code/data range of every swapped file from the last passing relink (run by `check_state --full`); overrides `split_map.csv`. |
