@@ -160,7 +160,7 @@ recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
 recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
 recon/sim/code/simLightGrp.cpp 58405c 6ec834
-# parked (code and data whole; its create() allocates SimLight: retail 0x160 = 352 B at 0x5b213a, ours 592, the 1999 SimLight layout is 240 B smaller): recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
+recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
 recon/sim/code/simSetIterator.cpp 5913ac 
 recon/common/code/simShapeGroup.cpp 6759c4 
 recon/simobjects/code/simSoundSequence.cpp 5b14b4 6f5670
@@ -266,3 +266,4 @@ recon/ts3/code/ts_matRender.cpp 60bd38
 recon/gfx/code/gsdevice.cpp 635594 703f14
 recon/gfx/code/gOGLSfc.cpp 6461e8 70e560
 recon/gfx/code/gOGLFn.cpp 62fae8 7025c8
+recon/simobjects/code/simLight.cpp 5a8a08 6f4fa0

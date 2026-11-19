@@ -1942,3 +1942,15 @@ BSS publics are now added after placement; the full check passes with all 261 fi
 `recon/core/code/base.cpp` has been swapped there for sessions with the same 1999 forms (assert.log, 1024-byte buffer, log first,
 no FlushFileBuffers). The back-port reached WHOLE but its placement check failed on base.obj's BSS (same addresses); the copy was
 deleted and `scripts/next_targets.py` now maps such duplicates (`SAME_AS`) so they are not offered again.
+
+## 2026-11-19, fifteenth session (4): simLight swapped whole, simObjectPersTags unparked (263 files)
+`simLight.cpp`: 16 functions EXACT/CALLS, `_TEXT 0x5a8a08`, `_DATA 0x6f4fa0`; `simObjectPersTags.cpp` (parked for the 1999 SimLight
+size) now swaps at `0x5b2010 / 0x6f57cc`. `check_state --full` ALL CHECKS PASSED (263 files, 0 bytes outside `.reloc`), matching
+1,114,552 B = 40.174%. The 1999 SimLight (private header `recon/include/simLight.h`) is a SimNetObject (RTTI: 352 B,
+SimNetObject@0, 28 vtable slots) holding only `ambientIntensity` and `TSLight light`; the editor shape, render and collision
+images, bounding box, `editMode` and the transform/edit/collision/render handlers came later. The class was decided from retail
+alone: every member offset of read/write shifted by -44 (SimContainer 148 - SimNetObject 104), the destructor at 0x5aa190
+destroys only the base, and retail's onAdd/processEvent/processQuery (decompiled) have no shape part. Two traps on the way:
+`initPersistFields` looked absent (the function list showed unpackUpdate running into write) but its `addField` calls sit at the
+end of unpackUpdate's span; and the two constructors with arguments, which nothing calls, are still in the 1999 file: leaving them
+out made ILINK32 drop the delinked block 0x5a8a08-0x5a8c44 (trap 17).

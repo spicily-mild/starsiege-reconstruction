@@ -89,9 +89,11 @@ recon/simobjects/code/fxRenderImage.cpp,fxRenderImage.obj,0x5a58b4,0x5a6074,,,2
 recon/simobjects/code/boxRender.cpp,boxRender.obj,0x5a6074,0x5a6750,,,2
 recon/simobjects/code/SimPathManager.cpp,SimPathManager.obj,0x5a6750,0x5a7f50,0x6f4d9c,0x6f4f0c,3
 recon/simobjects/code/simPath.cpp,simPath.obj,0x5a7f50,0x5a8a08,0x6f4f0c,0x6f4fa0,2
+recon/simobjects/code/simLight.cpp,simLight.obj,0x5a8a08,0x5aa1c4,0x6f4fa0,0x6f5170,4
 recon/simobjects/code/MissionSelect.cpp,MissionSelect.obj,0x5aa1c4,0x5add34,0x6f5170,0x6f52bc,3
 recon/simobjects/code/soundFXBuffer.cpp,soundFXBuffer.obj,0x5aff20,0x5b14b4,0x6f5540,0x6f5670,2
 recon/simobjects/code/simSoundSequence.cpp,simSoundSequence.obj,0x5b14b4,0x5b2010,0x6f5670,0x6f57cc,4
+recon/simobjects/code/simObjectPersTags.cpp,simObjectPersTags.obj,0x5b2010,0x5b227c,0x6f57cc,0x6f5950,4
 recon/simobjects/code/SimPlaceContainer.cpp,SimPlaceContainer.obj,0x5b227c,0x5b26e4,0x6f5950,0x6f5a0c,2
 recon/simgui/code/SimGuiAnimateBMA.cpp,SimGuiAnimateBMA.obj,0x5b26e4,0x5b2f04,0x6f5a0c,0x6f5b68,3
 recon/simgui/code/simGuiCanvas.cpp,simGuiCanvas.obj,0x5b2f04,0x5b73b4,0x6f5b68,0x6f6154,4
