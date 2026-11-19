@@ -1307,3 +1307,7 @@ The three workarounds from the parallel run are replaced by real declarations; c
 - `PlayerManager_wpmt.cpp`: the 151-virtual shim was never needed: `Canvas::onMessage` is virtual through a base class and the plain
   call is identical to retail. All 15 functional rows of that file re-checked equal.
 Lesson (parallel-run skill): check an agent's "header lead" before acting on it; one of three was a misreading.
+- funcdiff fix: on the compiled side every number of an instruction with a fixup became `A`, so `mov byte ptr [static+63], 0`
+  (compiled `[0], 0`, retail `[0x6b7693], 0`) showed as a difference. capstone's displacement/immediate offsets now decide which
+  operand the fixup covers. Result: cycleToNextMission (0x41de4c) and missionReset (0x41d86c) are equal (were 99.3% / 98.9%):
+  35 functional rows. missionStart (0x41cac8) stays at 91.3% (a 12-byte buffer's stack slot).

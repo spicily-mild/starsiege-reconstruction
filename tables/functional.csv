@@ -32,3 +32,5 @@ addr,file,reason,checked
 0x41d760,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
 0x41d794,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
 0x41d7cc,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
+0x41de4c,recon/program/code/PlayerManager_wpmm.cpp,byte-equal to retail apart from relocations (cycleToNextMission raw 100% after the funcdiff displacement fix); not swapped alone,2026-11-19 funcdiff
+0x41d86c,recon/program/code/PlayerManager_wpmm.cpp,byte-equal to retail apart from relocations (missionReset raw 100% after the funcdiff displacement fix); not swapped alone,2026-11-19 funcdiff

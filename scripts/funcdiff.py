@@ -49,7 +49,7 @@ else:
 exe = c.load_exe()
 if rsize is None: rsize = (c.retail_sizes() or {}).get(addr, len(cb))
 ret = c.strip_pad(c.retail_bytes(exe, addr, rsize)); cb = c.strip_pad(cb)
-md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
 
 def dis(b, base, fixups=(), rawb=None):
     """-> [(address, mnemonic, operands, has_fixup)]; rawb: the compiled bytes before masking (jump-table entries are fixups)"""
@@ -58,7 +58,15 @@ def dis(b, base, fixups=(), rawb=None):
         got = list(md.disasm(b[o:o + 16], base + o, 1))
         if not got: out.append((base + o, '(bad)', 'db %#x' % b[o], False)); o += 1; continue
         i = got[0]; o += i.size
-        out.append((i.address, i.mnemonic, i.op_str, any(i.address - base <= x < i.address - base + i.size for x in fixups)))
+        fx = [x - (i.address - base) for x in fixups if i.address - base <= x < i.address - base + i.size]
+        if fx:                                # which part the fixup covers: the displacement ('disp'), the immediate ('imm'), or both
+            kind = set()
+            try:
+                if i.disp_offset and any(i.disp_offset <= x < i.disp_offset + 4 for x in fx): kind.add('disp')
+                if i.imm_offset and any(i.imm_offset <= x < i.imm_offset + 4 for x in fx): kind.add('imm')
+            except Exception: pass
+            fx = kind or True
+        out.append((i.address, i.mnemonic, i.op_str, fx or False))
         if i.mnemonic == 'jmp' and re.search(r'\[e..\*4', i.op_str):          # switch: the table follows the jmp
             n, tg = 0, []
             while o + 4 * n + 4 <= len(b):
@@ -92,6 +100,11 @@ def norm(m, ops, fx):
     if structural > 1:
         ops = re.sub(r'\be(?:[abcd]x|[sd]i)\b', 'R', ops); ops = re.sub(r'\b[abcd][lh]\b', 'r8', ops); ops = re.sub(r'\b(?:[abcd]x|[sd]i)\b', 'r16', ops)
     if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
+        if isinstance(fx, set) and fx == {'disp'}:   # only the memory operand's displacement is an address: an immediate stays
+            return m + ' ' + re.sub(r'\[[^\]]*\]', lambda b_: re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', b_.group()), ops)
+        if isinstance(fx, set) and fx == {'imm'}:    # only the immediate is an address: a displacement in brackets stays
+            parts = re.split(r'(\[[^\]]*\])', ops)
+            return m + ' ' + ''.join(p_ if p_.startswith('[') else re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', p_) for p_ in parts)
         return m + ' ' + re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', ops)
     return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if int(x.group(), 16) >= 0x400000 else x.group(), ops)
 

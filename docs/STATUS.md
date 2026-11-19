@@ -8,7 +8,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 244 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
 - last relink (2026-11-19 05:58, 245 swapped files): PASS, identical outside .reloc
 - from source: 245 files: 951793 B = 34.31% of game code, 97017 B = 23.16% of game data from source
-- status table: functions: functional 33, lib 701, matching 5404, unstarted 7238
+- status table: functions: functional 35, lib 701, matching 5404, unstarted 7236
 - status table: BYTES matching: 943332 of 2774280 reconstructable (34.003%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
