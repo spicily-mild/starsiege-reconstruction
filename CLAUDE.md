@@ -9,7 +9,7 @@ Start a session by reading only `docs/STATUS.md` (short: current milestone, last
 step) and then `docs/WORK_PACKAGES.md` (the current work: ordered packages, each with a gate and a stop
 rule). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
 §0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
-steps) and §5 (cheat sheet). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
+steps) and §5 (cheat sheet). `docs/PRESERVATION_PLAN.md` (the two other agents, the inbox review, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
 it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
 failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`).
 
