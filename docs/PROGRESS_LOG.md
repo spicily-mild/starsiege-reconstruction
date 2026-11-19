@@ -1608,6 +1608,16 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   setResolution doubles finalRes per field and declares `bool success` at the create() call (slot order; quirk C26).
   19/19 WHOLE `_TEXT 635594 _DATA 703f14`. Gate: check_state --full ALL CHECKS PASSED, 259 recon files.
 
+## STATUS paragraph of the twelfth session, moved at the thirteenth handoff (2026-11-19)
+**This session (twelfth; details: `PROGRESS_LOG.md`, "twelfth session" (1) and (2)).** E1b: processEvent written whole, then the
+whole file merged into `recon/program/code/PlayerManager.cpp` + `recon/include/PlayerManager.h` (133 functions, 131 EXACT/CALLS,
+`_DATA` whole at 0x6b764c; onPlayerKilled became byte-equal). The swap is blocked by two functions: **processEvent 0x41e00c**
+(funcdiff -S 97.1% after the `ebp` fix to -S; register allocation only) and **missionStart 0x41cac8** (raw 95.3%; slots fixed with
+`char buf[10]`; one register rotation in an inline SimEvent ctor). The member/partial files stay as they were (the 11 event
+partial files are still the swapped ones). Official patches decoded with the new `scripts/rtpatch.py`: patch notes in
+`data/patches/readmes/`, reference build `data/builds/Starsiege_1002_patch.exe`; official 1.004 = the Action Pack exe.
+
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions

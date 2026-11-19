@@ -1,7 +1,7 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-19, end of the twelfth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 250 swap lines, identical to retail
+**Handoff (2026-11-19, end of the thirteenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 259 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup`. Nothing
 in progress (no uncommitted swaps line, no parked experiment).
 <!-- figures:begin -->
@@ -23,32 +23,31 @@ for cheap work, the list in `WORK_PACKAGES.md` §4a. Layouts from retail evidenc
 main reference for intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs only on the owner's opt-in
 (skill `parallel-run`); the owner's account has a usage limit that stopped one run.
 
-**This session (twelfth; details: `PROGRESS_LOG.md`, "twelfth session" (1) and (2)).** E1b: processEvent written whole, then the
-whole file merged into `recon/program/code/PlayerManager.cpp` + `recon/include/PlayerManager.h` (133 functions, 131 EXACT/CALLS,
-`_DATA` whole at 0x6b764c; onPlayerKilled became byte-equal). The swap is blocked by two functions: **processEvent 0x41e00c**
-(funcdiff -S 97.1% after the `ebp` fix to -S; register allocation only) and **missionStart 0x41cac8** (raw 95.3%; slots fixed with
-`char buf[10]`; one register rotation in an inline SimEvent ctor). The member/partial files stay as they were (the 11 event
-partial files are still the swapped ones). Official patches decoded with the new `scripts/rtpatch.py`: patch notes in
-`data/patches/readmes/`, reference build `data/builds/Starsiege_1002_patch.exe`; official 1.004 = the Action Pack exe.
+**This session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
+(35.893% -> 38.658%), 250 -> 259 files: scan, tedwindow, simTed (+32.8 KB), LSMapper, tedPlugin, LSPlugin, LS_IO, ts_matRender,
+gsdevice. Most came from 1999 layouts and features found in retail: SimTed without mouseProcessAction/drawNeighbors, LSMapper
+1,180 B (new private headers `recon/include/simTed.h`, `tedwindow.h`, `LSMapper.h`), functions/commands absent in 1.000 (checked by
+string search of the exe), 1999 literals (tedwindow compiled Feb 20 1999 17:09:39). Quirks C25 (register-candidate ranking, from
+processEvent) and C26 (a scalar's declaration point decides its slot). P1 done (Sonnet agent, `tables/patch_notes.csv`).
+Ruled out: partial swaps of PlayerManager around processEvent/missionStart (its `_DATA` head holds processEvent's initializers).
+Open observations: ts_matRender's bytes are not in the headline (one 9,428 B status row at 0x60bd00 spans it); reloc pages now
+127 inside recon files, 126 in retail order (was 112/112): not investigated, the check passes.
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin (quirk C10), simCoordDB (`DimensionList::findIntersections` another algorithm, helper 0x57d484),
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
-1. E1b (thirteenth session: the rule behind it is quirk C25, a ~30-candidate register cap ranked by weighted uses; probes
-   and the next test in PROGRESS_LOG "thirteenth session"), in the main thread: processEvent's register allocation in `PlayerManager.cpp` (what was probed:
-   the function's header comment in `PlayerManager_wpmp.cpp` and PROGRESS_LOG "twelfth session"; measure with
-   `.venv/bin/python -I scripts/funcdiff.py work/m4/PlayerManager.obj processEvent 0x41e00c 6660 -S`), and missionStart's
-   rotation. Build with `port_file.py PlayerManager`. When both are exact: trial swap (`SS_SWAPS` copy with
-   `recon/program/code/PlayerManager.cpp 41b64c 6b764c`, the p1..p3/e1..e7/pl lines commented), `scripts/find_pins.py
-   PlayerManager`, then `--full`. This moves the headline by about 36 KB.
-2. P1 DONE (thirteenth session, Sonnet agent): `tables/patch_notes.csv`, 51 notes, 35 with retail leads; step 3 (functions changed
-   per patch) open: the rebuilt 1.002 exe needs pairing as in `scripts/diff_1004.py`.
-3. simVolumetric (35/40: the five `BitSet16`-by-value functions have a 0x74 phantom frame in retail; PROGRESS_LOG).
-4. `scripts/next_targets.py` top: simCoordDB, tedwindow (`SimTed` layout), scan, simTed (71/136), gOGLTx.
-5. Review the 51 names and 67 difference rows the parallel run recorded unreviewed.
-6. Cheap list (WORK_PACKAGES §4a) when asked.
+1. `scripts/next_targets.py` back-ports with the method that worked today (port_file `--init`, then for each DIFF/UNPLACED read
+   what retail has at that address: absent functions, 1999 literals, layouts via `scripts/class_history.py` and an offsetof TU as in
+   PROGRESS_LOG (6)): gOGLSfc, gOGLFn, gbase, NullNet (a different 1999 version), simLight (1999 352 B layout; also unblocks
+   simObjectPersTags).
+2. Split the status row 0x60bd00 (9,428 B, class:TS::ResourceTypeTSMaterialList+PointArray) so ts_matRender counts (toolchain).
+3. E1b: processEvent register choice (quirk C25; PROGRESS_LOG thirteenth (1)) and missionStart's rotation; then the whole-file
+   swap of PlayerManager.cpp (about 36 KB). Partial swaps are ruled out.
+4. simVolumetric (35/40): the gap beside each BitSet16 local (PROGRESS_LOG thirteenth (3)).
+5. Check `tables/console_commands_retail.csv` rows at 0x6110bc (LS:: names absent from the 1.000 exe).
+6. Review the 51 names and 67 difference rows the parallel run recorded unreviewed; cheap list (WORK_PACKAGES §4a) when asked.
 
 **Where things are** (all git-ignored): `data/builds` (16 game builds incl. the rebuilt 1.002), `data/patches` (official patches, readmes, rebuilt exes in `out/`), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj_retail` (retail, use this), `ghidra/proj` (1.004), listings in `data/archive_lists/`; `work/` holds the

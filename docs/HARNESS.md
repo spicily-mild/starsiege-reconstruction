@@ -125,3 +125,14 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   `apply`; accepts the self-extracting patch exes (payload offset from the "DKNJ" trailer). Use on `data/patches/*.exe`.
 - Waiting for a background command: do not `pgrep -f check_state` inside the loop (it matches the loop's own command line);
   run the command itself with `run_in_background` and wait for the notification.
+
+## Thirteenth session (2026-11-19)
+- port_file's placement guesses ("prev"/"next") were wrong several times (scan: CMDlex 0x90 too early; tedPlugin: a "length" DIFF
+  because a removed helper was guessed inside the previous function). When a DIFF starts at +0 or says only "length", read retail at
+  that address (`scripts/retdis.py`) before changing code; an "UNPLACED after X" hint often means the function is absent in 1999.
+- Absent-in-1999 test: search the 1.000 exe for the function's or command's name strings (`python3 -I` over
+  `data/builds/Starsiege_1000_retail.exe`); none of them present = remove the function.
+- Member offsets of a Tribes class: compile a scratch TU with `offsetof(...)` values as initialized data (copy the header with
+  private/protected made public) via `calibrate.compile_at`, read `_DATA` with `calibrate.parse_omf` (PROGRESS_LOG thirteenth (6)).
+- Several Tribes sources are Latin-1 (LS_IO.cpp, ts_*.cpp, gsdevice.cpp): edit them with encoding='latin-1'.
+- `scripts/variant_sim.py` works on any function by address and is the fastest way to test declaration placements.
