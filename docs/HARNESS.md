@@ -174,3 +174,7 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   addresses per text file, with line numbers on request and never the text. Run before an export or publication of a register,
   catalogue or log (owner's personal-data rule as revised 2026-11-19: handles, group names and published e-mail addresses are
   kept; phone numbers, physical addresses and anything shared with malicious intent are not published; memorials are preserved whole). A hit is a candidate to look at.
+- **`scripts/inbox_pass.py NAME ROOT...` (skill `inbox-intake`)**: one whole inbox pass in one command: index, nested members, exe
+  triage and the comparison with every earlier pass, one table printed (25 lines per section) and the full report in
+  `work/inbox_NAME_report.txt`. It replaces the inline comparisons of the first two passes. Run it in the background and wait for
+  the notification; never wait with `pgrep -f ... | tail --pid` (it matches the waiting shell and hangs).

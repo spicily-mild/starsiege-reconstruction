@@ -44,7 +44,8 @@ shared with malicious intent are not; memorials are preserved whole and with res
 **Exchange folder (owner approved, 2026-11-19): `C:\starsiege_exchange`** (`/mnt/c/starsiege_exchange`): `README.md` with the rules,
 `from_reconstruction/` (51 files, `MANIFEST.csv`, `REQUESTS.md`), empty `from_scripting/` and `from_archive/`. Rerun
 `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction` after a session that changed a listed table;
-at the start of a session look for new files in the other two folders. Overlap decisions: accepted for now, nothing is deleted, to be
+at the start of a session look for new files in the other two folders. New inbox files or a new snapshot: skill `inbox-intake`
+(`scripts/inbox_pass.py`, one command per pass). Overlap decisions: accepted for now, nothing is deleted, to be
 reviewed with the owner (THREE_PROJECTS §2, §8).
 
 **Previous session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B

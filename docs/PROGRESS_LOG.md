@@ -1725,3 +1725,10 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
 - `scripts/export_for_agents.py` list extended by `THREE_PROJECTS.md` and the two task pages, so the owner can hand them over
   from the folder.
 
+## 2026-11-19, fourteenth session (6): the inbox pass as one tool and a skill (owner: keep a tight ship)
+- A helper that waited for the second index with `pgrep -f ... | tail --pid` hung for 73 minutes (it matched its own shell); no
+  result depended on it, it was stopped. Cause and rule are in the new skill's traps.
+- `scripts/inbox_pass.py NAME ROOT...` runs index, nested listing, triage and the comparison with all earlier passes and prints one
+  table (tested on `data/inbox_picks` and the rtptool tree: 44 files, 40 seen before). Skill `.claude/skills/inbox-intake/SKILL.md`:
+  seven steps, the rules (people, exchange, untrusted data) and six traps met in this session. `CLAUDE.md` names the skill.
+
