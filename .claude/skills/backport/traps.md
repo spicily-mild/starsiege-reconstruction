@@ -18,6 +18,15 @@ The swap isolated a delinked block that nothing references (dead code or data), 
 everything after it moves. Park the swap that borders the block (comment it in `tools/swaps.txt` with the reason). How the 1999
 link kept that code is open.
 
+## Nothing moved, but N bytes differ outside `.reloc` (triage section 2 lists them per file)
+The file is at its address and a few bytes inside it differ: a constant or a fixup target, not layout.
+- A dword that is a **class size** (in a type descriptor `@$xt$...`, just before the class name; or `push SIZE` before `operator new`):
+  a class layout is not the 1999 one. The file can match function by function and still fail here, because descriptors are
+  communals the function report does not cover (simGuiPersTags: `SimGui::MatrixCtrl` 620 in retail, 652 compiled; it waits on the
+  1999 `SimGui::ScrollCtrl` layout). Park it with the class and both sizes.
+- Otherwise read the instruction at that address in retail (`xref.py`, `funcdiff.py`): an external that resolved to another copy
+  of an identical communal (trap 13) or a wrong data base.
+
 ## Code moved (triage section 3)
 - The file just before the first moved one **grew**: it lays out communals (inline/template functions) that retail has elsewhere.
   `.venv/bin/python -I scripts/find_pins.py OBJ` prints `tools/communal_pins.txt` lines for them. The linker lays a communal out with the

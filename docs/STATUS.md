@@ -3,17 +3,18 @@
 **Eighth session (2026-11-18), in progress.** Done and committed: E2 solved as quirk O3 (retail has no `_DATA` for an object whose
 `_DATA` nothing references; the relink leaves it out, owner's decision), 15 files in (186 -> 201); ILINK32 record limit found and
 avoided (quirk L8); simTerrain in, 62 of 62 (202); simPalette (1999 message text), redbook, grdHRLM,
-simInteriorGrouping in (206); MissionEditor in, 71 of 71 (207; a third `SimGame` static flag, name guessed); `port_file.py` and `relink_triage.py` explain data and linker failures now. `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
+simInteriorGrouping in (206); MissionEditor in, 71 of 71 (207; a third `SimGame` static flag, name guessed); polyBSPClip in (208);
+new tools `swap_bisect.py`, `port_file.py --apply` (HARNESS, last section); `port_file.py` and `relink_triage.py` explain data and linker failures now. `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
 `CLAUDE.md`. Before that: **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 206 active, 9 parked | swaps_batch_wip.txt: 206 active, 9 parked
-- last relink (2026-11-18 19:04, 207 swapped files): PASS, identical outside .reloc
-- from source: 207 files: 788537 B = 28.42% of game code, 75553 B = 18.04% of game data from source
-- status table: functions: lib 701, matching 4316, unstarted 8359
-- status table: BYTES matching: 748642 of 2774280 reconstructable (26.985%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 207 active, 8 parked | swaps_batch_wip.txt: 207 active, 8 parked
+- last relink (2026-11-18 19:11, 208 swapped files): PASS, identical outside .reloc
+- from source: 208 files: 792639 B = 28.57% of game code, 75553 B = 18.04% of game data from source
+- status table: functions: lib 701, matching 4334, unstarted 8341
+- status table: BYTES matching: 752594 of 2774280 reconstructable (27.128%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 84, same order as retail: 84
@@ -40,8 +41,9 @@ is reference only. Work in small chunks (one result, full check, commit). High-v
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
 - SimPlaceContainer: code 10 of 10, `_DATA` is the shared-string case.
 
-**Open layouts** (evidence: PROGRESS_LOG, B2 entry): `SimGui::ScrollCtrl` (simGuiComboBox: retail 612 B, compiled 644) and the
-class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py
+**Open layouts** (evidence: PROGRESS_LOG, B2 entry and eighth session): `SimGui::ScrollCtrl` is 612 B in retail, 644 compiled
+(`MatrixCtrl` 620 vs 652). It blocks simGuiPersTags (27 of 27, only three class sizes in type descriptors differ) and simGuiComboBox.
+The class `TedWindow` reads (tedwindow, probably `SimTed`, retail 760 B; every offset 4 lower in retail). Method: `port_file.py
 NAME --disp-all`, then `xref.py --member`.
 
 **Next (in order).**
@@ -49,7 +51,7 @@ NAME --disp-all`, then `xref.py --member`.
 2. DONE this session: simTerrain (original `findObject` line; no `gRenderSimTerrain` in 1999).
 3. DONE this session: MissionEditor.
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
-5. The two open layouts above (simGuiComboBox, tedwindow).
+5. The two open layouts above: `SimGui::ScrollCtrl` FIRST (it now blocks two files with exact code), then tedwindow.
 6. Move the earlier 1999 differences (prose in `HANDOFF_MATCHING.md` §6 and PROGRESS_LOG) into `tables/differences_1999.csv`;
    E1 (pilot on a Starsiege-only file, plan §0a M5b); `WORK_PACKAGES.md` §4.
 

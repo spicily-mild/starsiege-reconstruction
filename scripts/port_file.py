@@ -6,9 +6,12 @@ usage: .venv/bin/python scripts/port_file.py NAME [--init] [--all] [--disp|--dis
   --init      if recon/<library>/code/NAME.cpp does not exist, copy it from tribes/darkstar/<Library>/code/ first
   --all       list every function (default: only the ones not EXACT/CALLS, plus a tally)
   --disp      pass through to tu_report.py (offset table compiled vs retail)
+  --apply     when the object is whole, write its line into tools/swaps.txt (replacing the file's parked line, else appending)
 Output: compile errors (first 15) or the function table, the find_whole line, and the swaps.txt line when the object is whole.
 When _TEXT is whole but _DATA occurs several times, the hit between the neighbouring swapped files' data whose pointers match
 the file's own code is chosen (place_data); otherwise the candidates are listed.
+When the code is whole and the data is not (data_help): an object whose _DATA nothing references (quirk O3) gets its own vtable as
+the data address; otherwise the base(s) the code fixups imply and the first difference at each are printed.
 Next step after that: tools/check_state --m4 while iterating, tools/check_state --full before a commit."""
 import glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -153,4 +156,18 @@ if mn and not bad:
         if dh is not None: seg_text, seg_data = mn.group(1), dh or '-'
 listed = any(l.split()[:1] == [rel] for l in open(ROOT + '/tools/swaps.txt') if not l.startswith('#'))
 if listed: print('already in tools/swaps.txt')
-elif seg_text and not bad: print('add to tools/swaps.txt:  %-32s %s %s' % (rel, seg_text, '' if seg_data == '-' else seg_data))
+elif seg_text and not bad:
+    line = ('%s %s %s' % (rel, seg_text, '' if seg_data == '-' else seg_data)).rstrip()
+    if '--apply' in sys.argv:                                           # write it: the file's parked line is replaced in place (its position
+        sw = ROOT + '/tools/swaps.txt'; L = open(sw).read().split('\n')   # in the list is kept), else the line is appended
+        hit = [i for i, l in enumerate(L) if l.startswith('#') and re.search(r'(^|\s)%s(\s|$)' % re.escape(rel), l)]
+        if hit: old_ = L[hit[0]]; L[hit[0]] = line
+        else:
+            old_ = None
+            while L and not L[-1]: L.pop()
+            L.append(line)
+        open(sw, 'w').write('\n'.join(L) + ('' if hit else '\n'))
+        print('tools/swaps.txt: %s  %s' % ('replaced its parked line:' if hit else 'appended:', line))
+        if old_: print('  was: ' + old_[:200])
+        print('next: tools/check_state --m4 (then --full before a commit); the list is NOT committed until --full passes')
+    else: print('add to tools/swaps.txt:  %s   (or run again with --apply)' % line)

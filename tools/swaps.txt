@@ -138,7 +138,7 @@ recon/ml/code/m_mulf.cpp 64dc0c
 recon/ml/code/m_plane.cpp 64e6e0 
 recon/ml/code/m_quat.cpp 64eb68 
 recon/core/code/memstrm.cpp 56014c 
-# parked (delink_retail --prep-only fails placement): recon/interior/code/polyBSPClip.cpp 601658 
+recon/interior/code/polyBSPClip.cpp 601658
 recon/gfx/code/r_draw.cpp 63bd10 
 recon/simobjects/code/redbook.cpp 5a48dc 6f4bc0
 recon/core/code/registry.cpp 55cf28 6e98c8
@@ -154,7 +154,7 @@ recon/simobjects/code/simExplosion.cpp 680f88 715ea8
 recon/simobjects/code/simExplosionCloud.cpp 683058 716108
 recon/simobjects/code/simExplosionTable.cpp 682988 71603c
 recon/simobjects/code/simFire.cpp 68d714 716b10
-# parked (delink_retail --prep-only fails placement): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
+# parked (code 27/27 and data whole, but 3 type descriptors it keeps record 1999 class sizes: SimGui::MatrixCtrl 620 (ours 652) at 5c3374, 5c3aa6, and 612 (ours 644) at 5c3c2e; waits on the 1999 SimGui::ScrollCtrl layout, 32 B smaller): recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
 recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
 recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
 recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c

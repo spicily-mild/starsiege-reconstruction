@@ -21,7 +21,8 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
 2. **Before trusting a function name**, `.venv/bin/python -I scripts/vtable_check.py NAME`: the report places a function that
    differs by order and name, and it has been wrong (simTerrain: retail's `onAdd` was shown as `onSimRegisterTextureEvent`; names
    carried from 1.004 are guesses). A vtable slot is fixed by the class: `MOVED` = wrong placement or another virtual in 1999,
-   `NEW-1999` = an override the 1999 file has and Tribes does not, a differing slot count = a virtual added or removed.
+   `NEW-1999` = an override the 1999 file has and Tribes does not, a differing slot count = a virtual added or removed. Every sub-table of a class with several
+   bases is compared; the count is checked for the first table only.
 3. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
    (aligned compiled | retail, only the differing hunks; a switch table is one `jumptable` line). Read the first difference:
    - `add esp, -N` differs, or only `[ebp - N]` operands: add `-s` (ignores stack slots, shows the real changes) and
@@ -34,6 +35,14 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    - a pushed small constant before an assert call: `__LINE__`. Retail's value minus ours = lines the 1999 file had more
      above that point (volstrm: 124 vs 122); keep the count right when adding comments above it.
    - `push type descriptor; call typeid`: quirk C8, `typeid(*obj).name()`.
+   - a global byte read into a local on entry, cleared, and written back before the return: a saved and restored flag.
+     `xref.py 0xADDR` lists its other users; the statics beside it name its class (MissionEditor render: the byte after
+     `SimGame::isPlayback`/`isRecording`). Declare it in a private header copy; its name is a guess unless a string names it.
+   - a local loaded before a call and stored after it without being set first: the 1999 line passes the uninitialised
+     variable (simTerrain `calcIntensity`). Look for a comment at that line in the Tribes file: the repository's later
+     maintainers sometimes say what a line "used to" be, which is the 1999 spelling.
+   - code whole but `_DATA NO`: `port_file.py` prints the base(s) the code implies and the first difference. A string that
+     differs is a 1999 text (simPalette); two bases a few bytes apart are a global the 1999 file has more or fewer (simTerrain).
    Retail behaviour beyond that: `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses;
    `data/ghidra_export` is the older 1.004 export), `python3 -I scripts/func_summary.py 0xADDR` (calls and strings).
    The Dynamix tools hold debug builds of core stream and graphics files only (`tables/tool_index.csv`,
@@ -51,10 +60,13 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    `.venv/bin/python -I scripts/objdis.py OBJ [SYMBOL]` (objdump cannot read these objects).
    **Stop rule:** when two rounds of variants do not move the first difference, park the file with its reason and take the
    next one (toolPlugin: quirk C10 cannot be reached from the source).
-5. Add the printed line to `tools/swaps.txt`, then `tools/check_state --m4` (recon compile + one integration relink, about 2.5 min)
-   while iterating and `tools/check_state --full` before committing. If it does not pass: `python3 -I scripts/relink_triage.py`
-   (one report: compile and placement failures, verdict, first moved file, every step in the data shift, a suggested next command),
-   then `traps.md` in this folder for the section the report points at.
+5. `port_file.py NAME --apply` writes the line into `tools/swaps.txt` (it replaces the file's parked line), then
+   `tools/check_state --m4` (recon compile + one integration relink, about 2.5 min) while iterating and `tools/check_state --full`
+   before committing. If it does not pass: `python3 -I scripts/relink_triage.py` (one report: compile and placement failures,
+   the verdict, ILINK32's own errors, bytes that differ inside swapped files, the first moved file, every step in the data shift,
+   a suggested next command), then `traps.md` in this folder for the section the report points at. With several new lines,
+   `.venv/bin/python -I scripts/swap_bisect.py --auto` finds the one that breaks the relink (35 s per try, no compile), then
+   `relink_triage.py --dir work/m4/bisect`.
    After a passing relink, `.venv/bin/python -I scripts/reloc_pages.py`: every page fully inside recon files must keep retail's `.reloc`
    order; one that differs means the file's fixup targets differ from the 1999 object even though its bytes match.
    A parked line needs the file's real first address (from `port_file.py NAME --all`), never a typed guess.

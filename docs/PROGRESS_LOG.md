@@ -703,6 +703,19 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     `vtable_check.py` compares agree, and the file relinks identically; the retail table's count is short.
   `check_state --full`: ALL CHECKS PASSED, 207 files, 788537 B = 28.42% of game code; `reloc_pages.py`: 84 of 84.
 
+- **More tools from this session's friction; polyBSPClip in (207 -> 208); simGuiPersTags' real blocker (2026-11-18, eighth session).**
+  - `port_file.py NAME --apply` writes the swaps line (replacing the file's parked line). `swap_bisect.py` relinks the committed
+    list plus chosen new files (35 s per try; `--auto` halves the candidates). `vtable_check.py` compares every sub-table of a
+    class with several bases (MissionEditor: 431 slots, 0 disagree; the "count differs" alarm was the second sub-table).
+    `relink_triage.py` lists bytes that differ inside swapped files when nothing moved. `delink_retail.py` refuses to be imported
+    (an import ran the whole delinker).
+  - **polyBSPClip** (5 of 5, no data): parked as "placement fails"; it passes now (`swap_bisect.py --auto`, try 3).
+  - **simGuiPersTags** (27 of 27, data whole at 0x6f76a4): the relink leaves 3 bytes different inside it, all class sizes in type
+    descriptors it keeps: `SimGui::MatrixCtrl` 620 in retail against 652 compiled (0x5c3374, 0x5c3aa6) and 612 against 644
+    (0x5c3c2e, `SimGui::ScrollCtrl`'s size). So it waits on the 1999 `SimGui::ScrollCtrl` layout (32 bytes smaller), the same open
+    layout as simGuiComboBox. Parked with that reason.
+  `check_state --full`: ALL CHECKS PASSED, 208 files, 792639 B = 28.57% of game code; `reloc_pages.py`: 84 of 84.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

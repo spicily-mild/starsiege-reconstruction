@@ -10,6 +10,9 @@ symbol (names recovered from the libraries, scripts/libsyms.py) so that it pulls
 relink checks (sizes and bytes); they are the parameters at the top of this file.
 Output: work/retail_relink/ (game.obj, the response file, xrBStarsiege.exe) and a report of differing bytes by section."""
 import sys, os, re, struct, subprocess, collections, csv, shutil
+if __name__ != '__main__':                                          # eighth session: an `import delink_retail` for its PE reader ran the whole
+    raise ImportError('delink_retail.py is a script: importing it would run the delinker and the relink. '   # delinker and relink as a side effect
+                      'Use delink.PE(exe) for the PE reader and obj_externs / omf_communal for the object helpers.')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import delink, libsyms as L

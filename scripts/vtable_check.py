@@ -56,10 +56,18 @@ for seg in sorted(fx):
         print('%s: no retail RTTI vtable (class absent or renamed in 1999)' % cls); continue
     vt = rtti[cls]['vtables'].split(';')[0]; va = int(vt.split('(')[0], 16); nret = int(vt.split('(')[1].rstrip(')'))
     first = 12 if fx[seg].get(0, ('', '', 0))[1].startswith('@$xt$') else 0
-    slots = [fx[seg][o] for o in sorted(fx[seg]) if o >= first]
-    print('%s: vtable %#x, retail %d slots, compiled %d%s' % (cls, va, nret, len(slots), '' if nret == len(slots) else '   <-- COUNT DIFFERS: a virtual was added or removed; later slots shift'))
-    for k in range(min(nret, len(slots))):
-        kind, tgt, add = slots[k]; ra = u32(va + 4 * k); total += 1
+    offs = [o for o in sorted(fx[seg]) if o >= first]
+    # The communal holds every sub-table of the class (one per base with virtuals, each after a few non-pointer dwords); the RTTI table
+    # counts the first one only. So the count is compared for the first contiguous run, and every slot is compared at its own offset
+    # (eighth session: MissionEditor, 178 + 23 slots, was reported as "count differs" although all slots agree).
+    run = 0
+    while run < len(offs) and offs[run] == first + 4 * run: run += 1
+    more = len(offs) - run
+    print('%s: vtable %#x, retail %d slots, compiled %d%s%s' % (cls, va, nret, run, ' (+%d in further sub-tables, compared too)' % more if more else '',
+          '' if nret == run else '   <-- COUNT DIFFERS in the first table: a virtual was added or removed; later slots shift'))
+    for o in offs:
+        k = (o - first) // 4
+        kind, tgt, add = fx[seg][o]; ra = u32(va + (o - first)); total += 1
         if kind == 'seg' and tgt == '_TEXT':
             sym = text_at.get(add, '_TEXT+%#x' % add); pa, how, verdict = placed.get(sym[:60], (None, '', '?'))
             if pa == ra: tag = 'ok'

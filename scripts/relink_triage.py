@@ -68,6 +68,32 @@ for l in re.findall(r'^  \.\w+ +retail .*differing bytes.*$', log, re.M): print(
 if ok and not cf and not sf:
     print('PASS: identical outside .reloc; %d swapped files. Nothing to triage.' % len(swaps)); sys.exit(0)
 
+# Bytes that differ INSIDE swapped files although nothing moved (eighth session: simGuiPersTags, 3 bytes = the class size in three type
+# descriptors, i.e. a class layout that is not the 1999 one). Listed per file so the cause is read off without a hex compare.
+def _pe(path):
+    import struct
+    d = open(path, 'rb').read(); pe_ = struct.unpack_from('<I', d, 0x3c)[0]; n = struct.unpack_from('<H', d, pe_ + 6)[0]
+    o = pe_ + 24 + struct.unpack_from('<H', d, pe_ + 20)[0]; ib = struct.unpack_from('<I', d, pe_ + 24 + 28)[0]
+    secs = [struct.unpack_from('<IIII', d, o + 40 * i + 8) for i in range(n)]
+    def rd(a, k):
+        for vs, va, rs, ro in secs:
+            if ib + va <= a < ib + va + rs: return d[ro + a - ib - va: ro + a - ib - va + k]
+        return b''
+    return rd
+import glob
+exes = [f for f in glob.glob(ROOT + '/work/retail_relink/*.exe') + glob.glob(ROOT + '/work/retail_relink/*.EXE')]
+if vs and not ok and exes and swaps:
+    ra, rb = _pe(ROOT + '/data/builds/Starsiege_1000_retail.exe'), _pe(exes[0]); shown = 0
+    for t0, t1, nm, d0, d1 in sorted(swaps):
+        for lo_, hi_, what in ((t0, t1, 'code'), (d0, d1, 'data')):
+            if lo_ is None or hi_ is None or hi_ <= lo_: continue
+            a_, b_ = ra(lo_, hi_ - lo_), rb(lo_, hi_ - lo_)
+            df = [lo_ + i for i in range(min(len(a_), len(b_))) if a_[i] != b_[i]]
+            if df and shown < N:
+                shown += 1
+                print('  %s: %d byte(s) differ inside its %s, first at %s' % (nm, len(df), what, ', '.join('%#x (retail %s, relink %s)' % (x, ra(x, 4).hex(), rb(x, 4).hex()) for x in df[:3])))
+                hint.append('%s is at its address but %d byte(s) inside its %s differ: a constant or a fixup target. A dword that is a class size (in a type descriptor `@$xt$`, before the class name) means a class layout is not the 1999 one: `grep ,CLASS, tables/rtti_classes_retail.csv`, `scripts/sizeof_probe.py`' % (nm, len(df), what))
+
 print('== 3 code: swapped files that moved')
 if os.path.exists(MAP):
     r = subprocess.run([sys.executable, '-I', ROOT + '/scripts/swap_shift.py', D + '/all.log', MAP, '-n', '4'], capture_output=True, text=True)
