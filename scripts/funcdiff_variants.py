@@ -7,6 +7,7 @@ usage (repo root): .venv/bin/python -I scripts/funcdiff_variants.py NAME FILE VA
 import sys, subprocess, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/')
+if len(sys.argv) < 7: sys.exit(__doc__)
 name, path, vf, sym, addr, size = sys.argv[1:7]
 txt=open(vf).read().split('\n')
 blocks=[]; cur=None
