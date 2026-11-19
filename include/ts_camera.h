@@ -275,7 +275,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       // set visibility unknown:
       fVisibility.push_back( ClipUnknown );
 
-      fTOSValid = false;
+      // reconstruction (1999): no fTOSValid = false here (inlined in SimGui::TSControl's ctor 0x5c5508: no byte store at +0x132)
 
       }
 
