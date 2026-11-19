@@ -225,3 +225,4 @@ recon/simgui/code/simGuiTextEdit.cpp 5be7f0 6f6a04
 recon/simgui/code/simGuiTSCtrl.cpp 5c5508 6f918c
 recon/sim/code/simCollisionImages.cpp 5744b4 6eb130
 recon/simgui/code/simGuiPlugin.cpp 5c114c 6f6f74
+recon/simobjects/code/gfxPlugin.cpp 599738 6efcb4
