@@ -60,6 +60,9 @@ Gate: `check_state --full` ALL CHECKS PASSED with at least one partial-file line
 made to work in two sessions, record why and restrict partial files to runs with no virtuals and no `_DATA`.
 
 ### E1b. Next: the whole Starsiege PlayerManager file, then §6a tooling
+State after the parallel run of 2026-11-18: all event classes are swapped in as partial files; 32 member functions are byte-equal
+(`tables/functional.csv`, files `PlayerManager_w*.cpp`); open are the rest of the 58 members, the three near misses (0x41cac8, 0x41de4c,
+0x41d86c), the static initializer, the destructors, CDAudio, and the merge into one source and header. Use the `parallel-run` skill.
 Start from `recon/program/code/PlayerManager_p1..p3.cpp`, `PlayerManager_wip.cpp` and `recon/include/PlayerManagerEvents.h`.
 Remaining: the 58 `PlayerManager` functions from 0x41b64c (layout from retail; `updateScores` gives +0x44..+0x4b8), the events after
 0x421b88, `PreLoadEvent` (28 functions), `CDAudio`, the static initializer 0x422974 (`t` objects), the template communals and the
@@ -134,6 +137,7 @@ rows, retail-address tables, parallel-agent settings, handoff-doc fold, class hi
 | item | what | check |
 |---|---|---|
 | P1 notes | once the README text is in `data/patch_notes/`: one row per note in `tables/patch_notes.csv`, matched to retail strings/functions (package P1) | every note has functions or "none found" |
+| missing function starts | `blockmap.py` flags about 780 table rows that hold more than one function (1,580 candidate starts). Check the candidates inside swapped files against the objects' own function starts (ground truth), then add the confirmed kind to the function table | precision measured; table rows added |
 | one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
 | newly compiling files | simGuiCanvas (12 to fix), simGame (6), simInputDevice (4), simInputPlugin (3), simInput (7): `port_file.py NAME`, take the smallest diffs first | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |

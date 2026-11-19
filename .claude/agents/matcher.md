@@ -18,3 +18,6 @@ Rules: everything is a reconstruction, never "recovered source"; guessed names a
 difference that is a member offset or allocation size is a layout difference (BORLAND_QUIRKS C9). When you stop without a match,
 record what you tried, what still differs and the best state in PROGRESS_LOG. New compiler behaviour goes to `docs/BORLAND_QUIRKS.md`
 through the lead.
+In a time-boxed parallel run the brief overrides the done-rule above: no `check_state`, no `tools/swaps.txt`, no edits to existing
+shared headers (report the needed change instead), notes in `work/uc/<tag>.txt`; the lead rebuilds and runs the gate
+(`.claude/skills/parallel-run`).

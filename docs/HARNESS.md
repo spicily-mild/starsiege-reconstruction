@@ -61,11 +61,13 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/next_targets.py` | Which file next: every file not in the relink, ranked by retail bytes per function still to fix, parked reason beside it. |
 | `scripts/vtable_check.py NAME` | Is each virtual function where the report placed it? Compiled vtable slots against retail's (`MOVED`, `NEW-1999`, `GONE-1999`, slot counts). |
 | `scripts/funcdiff.py ... -s / -S / --slots` | `-s` ignores stack slots, `-S` also registers; `--slots` prints the stack-slot table compiled vs retail (order of the 1999 locals). Switch tables are one `jumptable` line. |
+| `scripts/parallel_wrap.py` | Wrap-up of a multi-agent run (skill `parallel-run`): rebuild every new/changed recon file, candidate swaps lines, funcdiff re-check of member functions; `--record` turns the agents' reports into names, differences and functional rows. |
+| `scripts/variant_sim.py FILE VARIANTS 0xADDR SIZE SYM` | Like `try_variants.py`, but prints each variant's similarity to retail at a given address (functions without a retail name). |
 | `scripts/split_verified.py` | `tables/split_verified.csv`: the code/data range of every swapped file from the last passing relink (run by `check_state --full`); overrides `split_map.csv`. |
 | `scripts/class_history.py [CLASS]` | Size and vtable length of a class in all 14 game builds, date order (RTTI in `work/rtti/`); without arguments fills `history` in `differences_1999.csv`. |
 | `scripts/diff_1004.py` | Fills `in_1004` in `differences_1999.csv` (1.004 vs retail per row). |
 | `scripts/retail_tables.py` | `tables/<name>_retail.csv` for the 14 tables with 1.004 addresses: a `<col>_retail` column beside each address column (function via the pair table; a site inside a function only if its byte matches). |
-| `scripts/blockmap.py START END` | One line per retail function in a range: size, name, strings it loads, named callees (map a file before reconstructing it). |
+| `scripts/blockmap.py START END` | One line per retail function in a range: size, name, strings it loads, named callees (map a file before reconstructing it); `MORE STARTS?` marks rows that hold more than one function. |
 | `scripts/xref.py 0xADDR` / `--member 0xOFF --in WHAT` | Every retail read, write, call of an address, or of a member offset inside a file, class or range. |
 | `scripts/objdis.py OBJ [SYMBOL]` | Disassembly of a Borland object with fixup targets named; without a symbol, one line per function. |
 | `scripts/try_variants.py` (`@@@ FILE` sections) | One variant can change a header and its .cpp together. |
@@ -110,3 +112,6 @@ shared outputs (`work/cache`, the stage-1/2 tests) are never written twice at on
 `SS_WORK=work/agentA` run started together both gave ALL CHECKS PASSED, the second after the first, table unchanged by the agent run.
 `tools/tool_compare.py` keeps its own `work/dbg`. The guard hook still keys on `work/.check_state.lock` (any run blocks edits to
 `recon/include` and the delinker, since every run reads them).
+A whole run with many agents (choosing items, the workflow `starsiege-timebox`, the timer, the wrap-up): skill `.claude/skills/parallel-run`.
+`port_file.py` also proposes the swaps line when the object is WHOLE although some verdicts are not exact, and for a partial file whose
+bytes occur several times in retail (address of its first function). `xref.py 0xADDR` finds relative calls (a function's callers).

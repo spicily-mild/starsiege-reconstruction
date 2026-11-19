@@ -1,5 +1,7 @@
 """Per retail function in [START,END): size, name, the strings it loads and its retail-named callees (one line each).
-usage (repo root): .venv/bin/python -I scripts/blockmap.py START END   (retail addresses; names from tables/function_names_retail.csv)"""
+usage (repo root): .venv/bin/python -I scripts/blockmap.py START END   (retail addresses; names from tables/function_names_retail.csv)
+"MORE STARTS? addr" marks a place inside a listed function where another function probably starts (a ret, padding, a dword boundary and no
+jump across it): the function table (tables/match_status.csv) misses some starts, so one row can be two functions (e.g. 0x422578 = 0x422578 + 0x422680)."""
 import sys, os, csv, re
 ROOT = os.getcwd(); sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c, capstone
@@ -16,7 +18,15 @@ def cstr(a):
     return s.decode('latin1') if len(s) >= 3 and all(32 <= x < 127 or x in (9, 10) for x in s) else None
 for a, n in fns:
     code = c.retail_bytes(exe, a, n); strs = []; calls = []
-    for i in md.disasm(code, a):
+    ins = list(md.disasm(code, a)); jumps = []; rets = []; more = []
+    for i in ins:
+        if i.mnemonic.startswith('j') and re.fullmatch(r'0x[0-9a-f]+', i.op_str): jumps.append((i.address, int(i.op_str, 16)))
+        if i.mnemonic == 'ret': rets.append(i.address + i.size)
+    for r in rets:                                    # after a ret (and its nop padding), at a dword boundary, with no jump crossing
+        k = r                                         # the point in either direction: probably another function the table lacks
+        while k < a + n and code[k - a] == 0x90: k += 1
+        if a < k < a + n and k % 4 == 0 and not any((f < k) != (t < k) for f, t in jumps): more.append(k)
+    for i in ins:
         for m in re.findall(r'0x[0-9a-f]{6}', i.op_str):
             v = int(m, 16)
             if i.mnemonic == 'call':
@@ -25,4 +35,5 @@ for a, n in fns:
                 s = cstr(v)
                 if s and s not in strs: strs.append(s)
     nm = names.get(a) or cb.get(a) or ''
-    print('%x %5d %-34s | %s | calls: %s' % (a, n, nm[:34], ' ; '.join(repr(s)[1:-1][:40] for s in strs[:6]), ', '.join(sorted(set(calls)))[:110]))
+    print('%x %5d %-34s | %s | calls: %s%s' % (a, n, nm[:34], ' ; '.join(repr(s)[1:-1][:40] for s in strs[:6]), ', '.join(sorted(set(calls)))[:110],
+          ' | MORE STARTS? ' + ' '.join('%x' % k for k in more) if more else ''))

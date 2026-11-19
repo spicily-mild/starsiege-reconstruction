@@ -429,9 +429,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x41cd88,fire_player_onAdd,class:PlayerManager,1988,functional,,0,,functional.csv,0
 0x41d54c,,class:PlayerManager,208,functional,,0,,functional.csv,0
 0x41d61c,fire_player_onRemove,class:PlayerManager,324,functional,,0,,functional.csv,0
-0x41d760,,class:PlayerManager,52,unstarted,,0,,,0
-0x41d794,,class:PlayerManager,56,unstarted,,0,,,0
-0x41d7cc,,class:PlayerManager,76,unstarted,,0,,,0
+0x41d760,,class:PlayerManager,52,functional,,0,,functional.csv,0
+0x41d794,,class:PlayerManager,56,functional,,0,,functional.csv,0
+0x41d7cc,,class:PlayerManager,76,functional,,0,,functional.csv,0
 0x41d818,,class:PlayerManager,84,functional,,0,,functional.csv,0
 0x41d86c,,class:PlayerManager,288,unstarted,,0,,,0
 0x41d98c,,class:PlayerManager,52,functional,,0,,functional.csv,0

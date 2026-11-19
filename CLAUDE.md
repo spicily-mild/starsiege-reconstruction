@@ -11,7 +11,7 @@ rule). Open other docs only for the section the task needs: `docs/MATCHING_BUILD
 §0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
 steps) and §5 (cheat sheet). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
 it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
-failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session).
+failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`).
 
 ## Keeping token use down
 - Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
@@ -20,7 +20,8 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - When a sweep or experiment repeats, write a script that runs all of it and prints one table,
   instead of many separate tool calls. Existing ones (`docs/HARNESS.md`, last section): `scripts/next_targets.py` (which file
   next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
-  `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data).
+  `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data), `blockmap.py` (strings and callees per function of a range),
+  `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`.
 - At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
 
 ## Rules (set by the owner; keep them)

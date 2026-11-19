@@ -47,8 +47,17 @@ if where:
 exe = c.load_exe()
 if not member:                                        # absolute address: only functions whose bytes contain the dword
     pat = struct.pack('<I', val); keep = []
+    def rel_hit(b, base):                             # a call/jmp rel32 (e8/e9) or jcc rel32 (0f 8x) whose target is the address:
+        for op in (b'\xe8', b'\xe9', b'\x0f'):        # a relative branch does not contain the absolute dword (tenth session: callers
+            i = b.find(op)                            # of a function were never found, "0 hits in 0 functions searched")
+            while i >= 0:
+                k = i + (2 if op == b'\x0f' else 1)
+                if k + 4 <= len(b) and (op != b'\x0f' or 0x80 <= b[i + 1] <= 0x8f) and base + k + 4 + struct.unpack_from('<i', b, k)[0] == val: return True
+                i = b.find(op, i + 1)
+        return False
     for a in sel:
-        if pat in c.retail_bytes(exe, a, funcs[a][0]): keep.append(a)
+        b = c.retail_bytes(exe, a, funcs[a][0])
+        if pat in b or rel_hit(b, a): keep.append(a)
     sel = keep
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 WR = ('mov', 'add', 'sub', 'or', 'and', 'xor', 'inc', 'dec', 'neg', 'not', 'shl', 'shr', 'sar', 'fstp', 'fst', 'fistp', 'fist', 'xchg', 'movs', 'stos', 'adc', 'sbb', 'imul')

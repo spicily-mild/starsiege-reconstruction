@@ -83,3 +83,18 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - **WHOLE beats per-function verdicts.** If `port_file.py` prints `WHOLE NAME _TEXT addr`, the object's code occurs whole in
   retail even when some rows say DIFF/UNPLACED (a tiny unpadded function shifts the report's placement, e.g. simInputDevice
   getName). `--apply` refuses then; add the line by hand and let `check_state --full` decide.
+- **Compile errors on names from newer SDKs are 1999 differences.** Tribes moved to later SDKs: `DI8DEVTYPE_*` (retail: DirectInput 5
+  `DIDEVTYPE_*`, values 2/3/4), a `WM_POWERBROADCAST` case (absent in retail gwBase), `sqrtf`/`fmin` (BC5 has none: `sqrt`, file-local
+  inlines), OpenGL 1.1 calls (BC5's gl.h is 1.0: open, gOGLTx). Look in retail for the value or the code before choosing the fix.
+- **`tables/compile_coverage_all.csv` compiles the Tribes originals against the 1999 headers**, so its failures include files that
+  are already swapped in as recon copies. Rank failures by unstarted retail bytes and skip swapped names before reading it as a to-do list.
+- **The function table misses starts.** One row of `tables/match_status.csv` can be two functions (0x422578 = 0x422578 + 0x422680).
+  `scripts/blockmap.py` prints `MORE STARTS?` for such rows (about 780 rows, 1,580 candidate starts in the game code).
+- **Starsiege-only code: scripts first.** Grep the 1999 `.cs` scripts (`data/extract/pick_nov13/data1_files/scripts`, `multiplayer`)
+  for a function's strings before reading its code: they name the feature (scoreboard columns, `player::onAdd`), and the Tribes
+  sibling then gives member names. For functions without a retail name use `funcdiff.py OBJ SYM 0xADDR SIZE` (and
+  `scripts/variant_sim.py` for variants): `port_file` and `try_variants` only say UNPLACED there.
+- **Callers:** `scripts/xref.py 0xADDR` finds relative calls since the tenth session (before, a function's callers were never found).
+- **Tables are written with `\n` line endings.** Python's csv module defaults to `\r\n`: pass `lineterminator='\n'`, or a
+  20-row change shows as the whole file in git.
+

@@ -103,6 +103,12 @@ def place_data(text_addr):
     return best[0] if len(best) == 1 and score[best[0]] > 0 else None
 
 seg_text, seg_data = (m.group(1), m.group(2)) if m else (None, None)
+mx = re.search(r'_TEXT x(\d+)\s+_DATA (\S+)', fw)
+if not m and mx and not bad and rows and mx.group(2) == '-':          # e.g. a partial file whose bytes occur twice in retail (two event
+    fa = rows[0].split()[1]                                           # classes with the same code): the address of its first function
+    if re.fullmatch(r'[0-9a-f]{6}', fa):
+        seg_text, seg_data = fa, '-'
+        print('_TEXT occurs %s times in retail: address %s is where the first function was placed (check it is the run you mean)' % (mx.group(1), fa))
 def place_o3():
     """-> not None when nothing references the object's _DATA (quirk O3; data_help below handles it)."""
     sys.path.insert(0, ROOT + '/scripts'); import omf_communal
@@ -157,7 +163,8 @@ if mn and not bad:
         if dh is not None: seg_text, seg_data = mn.group(1), dh or '-'
 listed = any(l.split()[:1] == [rel] for l in open(ROOT + '/tools/swaps.txt') if not l.startswith('#'))
 if listed: print('already in tools/swaps.txt')
-elif seg_text and not bad:
+elif seg_text and (not bad or m):
+    if bad: print('note: the object is WHOLE in retail although %d verdict(s) are not exact (the report misplaces tiny unpadded functions): the full check decides' % len(bad))
     line = ('%s %s %s' % (rel, seg_text, '' if seg_data == '-' else seg_data)).rstrip()
     if '--apply' in sys.argv:                                           # write it: the file's parked line is replaced in place (its position
         sw = ROOT + '/tools/swaps.txt'; L = open(sw).read().split('\n')   # in the list is kept), else the line is appended

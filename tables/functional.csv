@@ -29,3 +29,6 @@ addr,file,reason,checked
 0x420e34,recon/program/code/PlayerManager_wpmt.cpp,byte-equal to retail apart from relocations (setText raw 100.0% -S 100%); not swapped: uses literals and file statics of the whole PlayerManager file,2026-11-18 funcdiff
 0x4203f0,recon/program/code/PlayerManager_wpmt.cpp,byte-equal to retail apart from relocations (wait_4203f0 raw 100.0% -S 100%); not swapped: uses literals and file statics of the whole PlayerManager file,2026-11-18 funcdiff
 0x4201e0,recon/program/code/PlayerManager_wpmt.cpp,byte-equal to retail apart from relocations (refreshSquad raw 100.0% -S 100%); not swapped: uses literals and file statics of the whole PlayerManager file,2026-11-18 funcdiff
+0x41d760,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
+0x41d794,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
+0x41d7cc,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff

@@ -1283,3 +1283,17 @@ whole ones and ran the gate once: **ALL CHECKS PASSED, 245 swap lines, matching 
   agents reported them: not yet reviewed row by row), 29 rows to `functional.csv` (re-checked by the lead with funcdiff).
 - Method notes: 14 agents at once on 16 cores worked (Wine compiles did not collide); all agents finished before the deadline;
   rebuilding and gating 19 files took the lead about 2 minutes. Cost: 1,555,111 subagent tokens, 369 tool calls.
+
+## 2026-11-18/19, tenth session: lessons of the session put into tools and skills
+- New skill `.claude/skills/parallel-run` and named workflow `.claude/workflows/starsiege-timebox.js` (args: deadline, items of kind
+  partial / member / backport; the generalised file is not yet run as a whole, the original run's script is in `recon/notes/`).
+- New tools: `scripts/parallel_wrap.py` (rebuild, candidates, funcdiff re-check; `--record` for the agents' reports),
+  `scripts/variant_sim.py` (variants scored by similarity at a given retail address).
+- Fixed: `xref.py` never found a function's callers (its prefilter looked for the absolute dword; relative calls now match);
+  `port_file.py` proposes the swaps line when the object is WHOLE although verdicts disagree, and for a partial file whose bytes
+  occur several times; `blockmap.py` marks rows that hold more than one function (`MORE STARTS?`: about 780 rows, 1,580 candidate
+  starts: the function table misses starts; cheap-work item added).
+- The re-check with the symbol chosen by name and size confirmed three more members (the `findClient` overloads): 33 `functional` rows.
+- Quirks C14 (stack arguments pushed left to right), C15 (a statement naming a parameter spills it), C16 (named local for `new`).
+  Traps: newer-SDK names are 1999 differences; the coverage table compiles Tribes originals; scripts first for Starsiege-only code;
+  tables use `\n`. Matcher agent, HARNESS, CLAUDE.md skill and tool lists updated.
