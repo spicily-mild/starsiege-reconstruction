@@ -63,7 +63,7 @@ source like `remapArt.cpp`. Not needed for it: anything whose sha256 is in `hold
 ## 6. First session
 1. Run the check (§1). Read the files it lists for you; then `--mark`.
 2. Add the block to `CLAUDE.md`; bring `docs/PLAN.md` up to date with `docs/HANDOFF.md`; commit.
-3. Take in the owner's SS.PW folder with your intake procedure: 3,230 of its 4,023 files (7.9 GB) are not among the loose
+3. Take in the owner's SS.PW folder with your intake procedure: 3,229 of its 4,023 files (7.9 GB) are not among the loose
    files of your snapshot by sha256, among them 176 of the 249 script archives the scripting project works from.
 4. Write your first drop into `from_archive/` (columns: `exchange_check.py --schemas`):
    | file | request | note |
