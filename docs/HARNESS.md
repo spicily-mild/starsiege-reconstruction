@@ -78,3 +78,13 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/retdis.py ADDR [N]` | (existing; now named in the backport skill) Retail disassembly with known names. |
 | swaps lines `KEY=HEX` tokens | Extra tokens go to the delinker as they are (`_BSS=75d9c0`); check_state, swap_bisect, port_file, reloc_pages read them. Ninth session. |
 | `libsyms.place_modules` cache (`work/cache/`) | Library placement cached by a hash of the exe, the .lib files and libsyms.py: placement pass 24 s -> 3 s, `check_state --full` about 105 s -> 45 s (same output). Ninth session. |
+
+## Partial files (WORK_PACKAGES F1, 2026-11-18, tenth session)
+A swaps line may name a recon source that holds only a contiguous run of a 1999 file's functions; the delinked parts fill the rest.
+Tested: `gwtool.cpp` split into two partial objects (functions 1-4 at 0x56a900, 5-23 at 0x56ab08, the second with the class's
+vtable and `_DATA`) gave `ALL CHECKS PASSED` with 224 lines, same matching bytes as the whole file. Rules: cut at function starts
+(Borland 5.02 pads each function of an object to a dword, so every cut is dword-aligned and the linker's padding between objects
+reproduces it); give the second part its own `_TEXT` address; the part holding the key virtual emits the vtable and needs the
+`_DATA` placement as a whole file would. Status sync (`ssdiff status --from-relink`) rounds each swap's end up to the dword: before
+this, the last function of any file whose code ended short of a dword was not counted (125 functions, 33,442 B were missing).
+A partial file is named `<file>_pN.cpp` (N = part number) with a first-line comment giving the retail range.

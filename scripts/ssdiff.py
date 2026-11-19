@@ -190,7 +190,8 @@ def sync_relink(st, log):
     txt = open(log, errors='replace').read()
     if ', 0 of them outside .reloc' not in txt:
         print('status not synced: %s has no passing VERDICT (", 0 of them outside .reloc")' % os.path.relpath(log, ROOT)); return False
-    rng = sorted((int(m.group(2), 16), int(m.group(3), 16), m.group(1)) for m in re.finditer(r'SWAP (\S+): text \[0x([0-9a-f]+), 0x([0-9a-f]+)\)', txt))
+    rng = sorted((int(m.group(2), 16), (int(m.group(3), 16) + 3) & ~3, m.group(1))   # end rounded up to the dword the linker pads to (a partial file, F1, can end 1-3 B short of it)
+           for m in re.finditer(r'SWAP (\S+): text \[0x([0-9a-f]+), 0x([0-9a-f]+)\)', txt))
     starts = [r[0] for r in rng]; n = b = back = 0
     for r in st.values():
         if r['status'] == 'lib': continue

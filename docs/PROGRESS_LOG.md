@@ -1084,3 +1084,12 @@ the two new skills and the backport skill's `traps.md`.
 ### 5. What to report at the end of a session
 The figures block from `python3 -I scripts/status_figures.py`; per package: gate output, or the stop reason; any escalation
 question; the two commit hashes. Nothing else is needed.
+
+## 2026-11-18, tenth session: plan review applied; F1 partial files work
+- Plan review: back-port queue about 150 KB; 1.18 MB of unstarted game code has no Tribes class; 339 functions >= 1 KB hold 45% of
+  the unstarted bytes; the E1 candidates are part of a 35 KB Starsiege `PlayerManager` block (only `PlayerAddEvent`/`PlayerRemoveEvent`
+  are in Tribes, `MainPlayerManager.cpp`). WORK_PACKAGES rewritten (F1, E1 with a fixed decision rule, G1, B3, E2, H1).
+- Backup: `tools/backup_repos.sh`, git bundles of both repos in `/mnt/c/starsiege_backup` (first run: 8008 KB and 792 KB).
+- F1 done: gwtool split in two partial objects relinks identically (`PREP: 0 of 224 swaps fail`, `224 recon files swapped in at
+  once ... , 0 of them outside .reloc`, ALL CHECKS PASSED). Status sync fix (swap end rounded to a dword): matching
+  832,430 B -> 865,872 B (30.005% -> 31.211% of reconstructable), 4,766 -> 4,891 functions; no swap changed. The test files are not kept.
