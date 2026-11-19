@@ -1028,51 +1028,51 @@ YYDECL {
 	break;
 	case 53:
 //#line 103 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwBREAK); }
+	{ return(rwBREAK); }   // retail 1.000: the keyword actions do not set CMDlval.i (Tribes does)
 	break;
 	case 54:
 //#line 104 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwNIL); }
+	{ return(rwNIL); }
 	break;
 	case 55:
 //#line 105 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwCLASS); }
+	{ return(rwCLASS); }
 	break;
 	case 56:
 //#line 106 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwRETURN); }
+	{ return(rwRETURN); }
 	break;
 	case 57:
 //#line 107 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwELSE); }
+	{ return(rwELSE); }
 	break;
 	case 58:
 //#line 108 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwGLOBAL); }
+	{ return(rwGLOBAL); }
 	break;
 	case 59:
 //#line 109 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwWHILE); }
+	{ return(rwWHILE); }
 	break;
 	case 60:
 //#line 110 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwIF); }
+	{ return(rwIF); }
 	break;
 	case 61:
 //#line 111 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwFOR); }
+	{ return(rwFOR); }
 	break;
 	case 62:
 //#line 112 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwCONTINUE); }
+	{ return(rwCONTINUE); }
 	break;
 	case 63:
 //#line 113 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwDEFINE); }
+	{ return(rwDEFINE); }
 	break;
 	case 64:
 //#line 114 "code\scan.l"
-	{ CMDlval.i = lineIndex; return(rwDECLARE); }
+	{ return(rwDECLARE); }
 	break;
 	case 65:
 //#line 115 "code\scan.l"
@@ -1275,10 +1275,11 @@ static const char *scanBuffer;
 static const char *fileName;
 static int scanIndex;
  
+// retail 1.000: the 1999 message has 66 '*' and a space before it and says SYNTAX ERROR (literal 0x6fd5d6).
 void CMDerror(char * s, ...)
 {
    s;
-   CMDConsole::getLocked()->printf("%s Line: %d - Syntax error.",
+   CMDConsole::getLocked()->printf("****************************************************************** %s Line: %d - SYNTAX ERROR.",
       fileName, lineIndex);
 }
 
