@@ -43,7 +43,8 @@ partial files are still the swapped ones). Official patches decoded with the new
    rotation. Build with `port_file.py PlayerManager`. When both are exact: trial swap (`SS_SWAPS` copy with
    `recon/program/code/PlayerManager.cpp 41b64c 6b764c`, the p1..p3/e1..e7/pl lines commented), `scripts/find_pins.py
    PlayerManager`, then `--full`. This moves the headline by about 36 KB.
-2. P1 patch notes (cheap, fits a Sonnet subagent): `tables/patch_notes.csv` from `data/patches/readmes/` (WORK_PACKAGES P1).
+2. P1 DONE (thirteenth session, Sonnet agent): `tables/patch_notes.csv`, 51 notes, 35 with retail leads; step 3 (functions changed
+   per patch) open: the rebuilt 1.002 exe needs pairing as in `scripts/diff_1004.py`.
 3. simVolumetric (35/40: the five `BitSet16`-by-value functions have a 0x74 phantom frame in retail; PROGRESS_LOG).
 4. `scripts/next_targets.py` top: simCoordDB, tedwindow (`SimTed` layout), scan, simTed (71/136), gOGLTx.
 5. Review the 51 names and 67 difference rows the parallel run recorded unreviewed.
