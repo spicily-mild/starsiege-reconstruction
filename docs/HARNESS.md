@@ -64,7 +64,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/split_verified.py` | `tables/split_verified.csv`: the code/data range of every swapped file from the last passing relink (run by `check_state --full`); overrides `split_map.csv`. |
 | `scripts/class_history.py [CLASS]` | Size and vtable length of a class in all 14 game builds, date order (RTTI in `work/rtti/`); without arguments fills `history` in `differences_1999.csv`. |
 | `scripts/diff_1004.py` | Fills `in_1004` in `differences_1999.csv` (1.004 vs retail per row). |
-| `scripts/retail_tables.py` | Retail-address copies of `console_commands.csv` and `script_callbacks.csv` (1.004 addresses), call sites checked in retail. |
+| `scripts/retail_tables.py` | `tables/<name>_retail.csv` for the 14 tables with 1.004 addresses: a `<col>_retail` column beside each address column (function via the pair table; a site inside a function only if its byte matches). |
 | `scripts/blockmap.py START END` | One line per retail function in a range: size, name, strings it loads, named callees (map a file before reconstructing it). |
 | `scripts/xref.py 0xADDR` / `--member 0xOFF --in WHAT` | Every retail read, write, call of an address, or of a member offset inside a file, class or range. |
 | `scripts/objdis.py OBJ [SYMBOL]` | Disassembly of a Borland object with fixup targets named; without a symbol, one line per function. |

@@ -1,13 +1,13 @@
-addr,proposed_name,evidence,addr_1004
-0x41cac8,fire_onMissionStart,calls script onMissionStart; only caller 0x42240C,0x41f238
-0x41cd88,fire_player_onAdd,calls script player::onAdd; reached from ESCSDelegate::onConnectionRequested,0x41f4f8
-,Vehicle::onSimMessageEvent,"Vehicle::processEvent case 0x401; switch on message id. Fires onSPClientInit, sends vehicle::onMessage strings (ArtilleryHit/Missed/InRange/OutOfRange, TargetDestroyed), and has a ""cheater kicked"" check",0x46dae4
-0x4784a8,fire_vehicleScriptCallback,calls vehicle::onAdd/onDestroyed/onArrived/onScan/onAttacked/onDisabled/onMessage/onNewLeader/onSpot,0x47a220
-0x41d61c,fire_player_onRemove,calls script player::onRemove,0x41fd8c
-0x41dbd4,fire_onMissionEnd,calls script onMissionEnd,0x420344
-0x53c0c0,fire_onMissionEnd_2,second caller of script onMissionEnd,0x540d00
-0x442e20,fire_turretScriptCallback,calls <name>::turret::onAttacked / onDestroyed (Turret StaticShape vfunc 65),0x445670
-0x4506d0,fire_structureScriptCallback,calls <name>::structure::onAttacked / onScan (StaticShape vfunc 65),0x452e20
-0x48e3cc,fire_cameraWaypoint,calls <path>::camera::waypoint%d when a camera path reaches a waypoint,0x4955e8
-0x479954,send_ArtilleryOutOfAmmo,"sends vehicle::onMessage ""ArtilleryOutOfAmmo"" (AI artillery)",0x47b6cc
-0x672258,SimTrigger::buildCallbackNames,"builds the six trigger callback names, prefixed by the trigger's script class: trigger::onEnter, onContact, onLeave, onAdd, onEnabled, onDisabled (the MIB tutorial documents the first three)",0x69467c
+addr,addr_retail,proposed_name,evidence
+0x41f238,0x41cac8,fire_onMissionStart,calls script onMissionStart; only caller 0x42240C
+0x41f4f8,0x41cd88,fire_player_onAdd,calls script player::onAdd; reached from ESCSDelegate::onConnectionRequested
+0x46dae4,,Vehicle::onSimMessageEvent,"Vehicle::processEvent case 0x401; switch on message id. Fires onSPClientInit, sends vehicle::onMessage strings (ArtilleryHit/Missed/InRange/OutOfRange, TargetDestroyed), and has a ""cheater kicked"" check"
+0x47a220,0x4784a8,fire_vehicleScriptCallback,calls vehicle::onAdd/onDestroyed/onArrived/onScan/onAttacked/onDisabled/onMessage/onNewLeader/onSpot
+0x41fd8c,0x41d61c,fire_player_onRemove,calls script player::onRemove
+0x420344,0x41dbd4,fire_onMissionEnd,calls script onMissionEnd
+0x540d00,0x53c0c0,fire_onMissionEnd_2,second caller of script onMissionEnd
+0x445670,0x442e20,fire_turretScriptCallback,calls <name>::turret::onAttacked / onDestroyed (Turret StaticShape vfunc 65)
+0x452e20,0x4506d0,fire_structureScriptCallback,calls <name>::structure::onAttacked / onScan (StaticShape vfunc 65)
+0x4955e8,0x48e3cc,fire_cameraWaypoint,calls <path>::camera::waypoint%d when a camera path reaches a waypoint
+0x47b6cc,0x479954,send_ArtilleryOutOfAmmo,"sends vehicle::onMessage ""ArtilleryOutOfAmmo"" (AI artillery)"
+0x69467c,0x672258,SimTrigger::buildCallbackNames,"builds the six trigger callback names, prefixed by the trigger's script class: trigger::onEnter, onContact, onLeave, onAdd, onEnabled, onDisabled (the MIB tutorial documents the first three)"

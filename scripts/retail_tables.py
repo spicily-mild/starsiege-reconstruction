@@ -1,31 +1,48 @@
-"""Write retail-address copies of the tables that hold 1.004 addresses: tables/console_commands_retail.csv and
-tables/script_callbacks_retail.csv. Functions are mapped with tables/crossbuild_1004_1000.csv; a call site keeps its offset inside
-the function and is accepted only if retail has a `call` (0xe8) there. Rows that do not map get an empty retail address.
+"""Retail-address copies of the tables that hold 1.004 addresses. For each listed table, every listed column gets a column
+`<col>_retail` beside it; the result is tables/<name>_retail.csv (the original stays as it is).
+Mapping: the 1.004 function holding the address (tables/function_names_master.csv starts) is paired to retail with
+tables/crossbuild_1004_1000.csv; the address keeps its offset in the function. A function start is accepted as paired; a site
+inside a function only if its first byte equals the 1.004 byte (unpatched Action Pack 1.004 exe). Otherwise the cell is empty.
 usage (repo root): python3 -I scripts/retail_tables.py"""
-import csv, os, sys
+import bisect, csv, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
-exe = c.load_exe()
+TABLES = {   # table: columns with 1.004 addresses (checked 2026-11-18: 60-100% of the values are 1.004 function starts)
+    'console_commands': ['register_func', 'call_site'], 'script_callbacks': ['addr'], 'code_analysis_names': ['addr'],
+    'command_handlers': ['dispatcher', 'case_addr'], 'ctor_dtor_candidates': ['func'], 'definition_ctors': ['addr'],
+    'definition_fields': ['case_addr'], 'definition_reads': ['func'], 'event_dispatch': ['processEvent', 'case_addr', 'first_call'],
+    'missing_functions': ['addr'], 'mission_classes': ['version_func', 'read_func'], 'persist_classes': ['read_func'],
+    'tag_refs': ['func', 'insn'], 'ted_commands': ['handler', 'call_site'],
+}
+def load(path):
+    d = open(path, 'rb').read(); pe = struct.unpack_from('<I', d, 0x3c)[0]
+    n = struct.unpack_from('<H', d, pe + 6)[0]; opt = struct.unpack_from('<H', d, pe + 20)[0]; ib = struct.unpack_from('<I', d, pe + 52)[0]
+    return d, [(ib + struct.unpack_from('<I', d, pe + 24 + opt + 40 * i + 12)[0], max(struct.unpack_from('<II', d, pe + 24 + opt + 40 * i + 8)),
+                struct.unpack_from('<I', d, pe + 24 + opt + 40 * i + 20)[0]) for i in range(n)]
+ret = c.load_exe(); v4 = load(ROOT + '/data/builds/Starsiege_1004_19990813_actionpack.exe')
 pair = {int(r['addr_A'], 16): int(r['addr_B'], 16) for r in csv.DictReader(open(ROOT + '/tables/crossbuild_1004_1000.csv'))}
-def is_call(a):
-    try: return c.retail_bytes(exe, a, 1)[0] == 0xe8
-    except Exception: return False
-out = {}
-rows = list(csv.DictReader(open(ROOT + '/tables/console_commands.csv')))
-ok = 0
-with open(ROOT + '/tables/console_commands_retail.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['register_func', 'call_site', 'id', 'name', 'register_func_1004', 'call_site_1004'])
+starts = sorted(int(r['addr'], 16) for r in csv.DictReader(open(ROOT + '/tables/function_names_master.csv')))
+def to_retail(x):
+    k = bisect.bisect_right(starts, x) - 1
+    if k < 0: return None
+    f = starts[k]; r = pair.get(f)
+    if r is None: return None
+    if x == f: return r
+    a = c.retail_bytes(ret, r + (x - f), 1); b = c.retail_bytes(v4, x, 1)
+    return r + (x - f) if a and a == b else None
+for name, cols in TABLES.items():
+    p = '%s/tables/%s.csv' % (ROOT, name)
+    if not os.path.exists(p): print('%s: missing' % name); continue
+    rows = list(csv.DictReader(open(p, errors='replace'))); f0 = list(rows[0].keys()); fields = []
+    for f in f0: fields += [f, f + '_retail'] if f in cols else [f]
+    got = {c_: [0, 0] for c_ in cols}
     for r in rows:
-        fa = int(r['register_func'], 16); sa = int(r['call_site'], 16); rf = pair.get(fa)
-        rs = rf + (sa - fa) if rf is not None else None
-        if rs is not None and not is_call(rs): rs = None
-        ok += rs is not None
-        w.writerow(['%#x' % rf if rf else '', '%#x' % rs if rs else '', r['id'], r['name'], r['register_func'], r['call_site']])
-print('console_commands_retail.csv: %d of %d call sites mapped and checked' % (ok, len(rows)))
-rows = list(csv.DictReader(open(ROOT + '/tables/script_callbacks.csv'))); ok = 0
-with open(ROOT + '/tables/script_callbacks_retail.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['addr', 'proposed_name', 'evidence', 'addr_1004'])
-    for r in rows:
-        ra = pair.get(int(r['addr'], 16)); ok += ra is not None
-        w.writerow(['%#x' % ra if ra else '', r['proposed_name'], r['evidence'], r['addr']])
-print('script_callbacks_retail.csv: %d of %d functions mapped' % (ok, len(rows)))
+        if None in r: r[f0[-1]] = ','.join([r[f0[-1]] or ''] + r.pop(None))   # row longer than the header: keep the overflow
+        for c_ in cols:
+            v = (r.get(c_) or '').strip(); m = re.fullmatch(r'0x[0-9a-fA-F]+', v)
+            if not m: r[c_ + '_retail'] = ''; continue
+            y = to_retail(int(v, 16)); got[c_][1] += 1; got[c_][0] += y is not None
+            r[c_ + '_retail'] = '%#x' % y if y is not None else ''
+    with open('%s/tables/%s_retail.csv' % (ROOT, name), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    print('%-22s ' % name + ', '.join('%s %d/%d' % (k, a, b) for k, (a, b) in got.items()))

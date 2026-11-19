@@ -136,7 +136,7 @@ rows, retail-address tables, parallel-agent settings, handoff-doc fold, class hi
 | P1 notes | once the README text is in `data/patch_notes/`: one row per note in `tables/patch_notes.csv`, matched to retail strings/functions (package P1) | every note has functions or "none found" |
 | one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it turns out to need a class layout: log the lead, see simWorld, LS_IO) | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
-| retail tables | other tables with 1.004 addresses: check headers, make retail copies as `scripts/retail_tables.py` does | rows mapped and checked |
+| retail tables | DONE 2026-11-18: 14 tables have `_retail` copies (`scripts/retail_tables.py`); function columns map well, sites inside changed functions less (e.g. definition_fields 25/445, ted call sites 0/84): improving those needs instruction-level alignment | - |
 | check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
 | guessed names | names with confidence < 50 in recon comments that the 1999 `.cs` scripts or strings can now confirm | name and evidence logged |
 | split map fixes | DONE 2026-11-18 as a table: `tables/split_verified.csv` (230 files, written by `check_state --full` via `scripts/split_verified.py`) overrides `split_map.csv` where they disagree (179 of 230 swaps did); rewriting split_map rows themselves is not cheap | - |
