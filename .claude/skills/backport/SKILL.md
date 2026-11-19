@@ -75,7 +75,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    before committing. If it does not pass: `python3 -I scripts/relink_triage.py` (one report: compile and placement failures,
    the verdict, ILINK32's own errors, bytes that differ inside swapped files, the first moved file, every step in the data shift,
    a suggested next command), then `traps.md` in this folder for the section the report points at. With several new lines,
-   `.venv/bin/python -I scripts/swap_bisect.py --auto` finds the one that breaks the relink (35 s per try, no compile), then
+   `.venv/bin/python -I scripts/swap_bisect.py --auto` finds the one that breaks the relink (about 15 s per try, no compile), then
    `relink_triage.py --dir work/m4/bisect`.
    After a passing relink, `.venv/bin/python -I scripts/reloc_pages.py`: every page fully inside recon files must keep retail's `.reloc`
    order; one that differs means the file's fixup targets differ from the 1999 object even though its bytes match.

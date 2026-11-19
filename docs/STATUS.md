@@ -6,7 +6,7 @@ one relink, identical to retail outside `.reloc`. Both repos are committed, noth
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 222 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-18 20:45, 223 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-18 20:54, 223 swapped files): PASS, identical outside .reloc
 - from source: 223 files: 873807 B = 31.50% of game code, 89677 B = 21.41% of game data from source
 - status table: functions: lib 701, matching 4766, unstarted 7909
 - status table: BYTES matching: 832430 of 2774280 reconstructable (30.005%); libraries (linked from the original .lib) 54008 B excluded
@@ -30,6 +30,8 @@ Fix tools and skills that caused friction before the handoff (handoff skill, ste
 - Quirk C11 (dead `jmp` after an if-branch whose switch declares locals without braces). Data/BSS placement: a vtable-only file
   takes the next file's data address; a BSS global only others use takes `_BSS=HEX` on its swaps line (new token form).
 - Tools: `retdata.py` (new), `retdis.py` named in the skill, KEY=HEX tokens in check_state/swap_bisect/port_file/reloc_pages.
+  `check_state --full` about 105 s -> 45 s (library placement cached in `work/cache/`; the rest is Python disassembly in the
+  delinker, not Wine or RAM: WSL settings need no change). Caching the delinked library parts could halve it again (not done).
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function).

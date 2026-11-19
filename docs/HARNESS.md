@@ -70,7 +70,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/obj_data.py OBJ... [--literal-only]` | An object's `_DATA` and the offsets its code references; `--literal-only` lists the objects whose `_DATA` nothing references (quirk O3: retail has no `_DATA` for them). Added 2026-11-18, eighth session. |
 | `scripts/port_file.py` (data report) | Code whole, data not: O3 files get their vtable as the data address; otherwise the bases the code implies and the first difference at each. Eighth session. |
 | `scripts/relink_triage.py` (linker rules) | `Error processing module` (a record of 32768 B or more) and `Unresolved external` from a swapped object (needs its vtable address). Eighth session. |
-| `scripts/swap_bisect.py NAME... / --none / --auto` | Which new swaps line breaks the relink: committed list plus chosen candidates, 35 s per try, no compile. Eighth session. |
+| `scripts/swap_bisect.py NAME... / --none / --auto` | Which new swaps line breaks the relink: committed list plus chosen candidates, about 15 s per try, no compile. Eighth session. |
 | `scripts/port_file.py NAME --apply` | Writes the swaps line (replaces the file's parked line). Eighth session. |
 | `scripts/vtable_check.py` (sub-tables) | Compares every sub-table of a class with several bases; the count is checked for the first table only. Eighth session. |
 | `scripts/relink_triage.py` (bytes inside files) | When nothing moved but bytes differ: lists them per swapped file with retail and relinked values. Eighth session. |

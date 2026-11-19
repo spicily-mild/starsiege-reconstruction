@@ -1,4 +1,4 @@
-"""Which new swap breaks the relink? Relinks the COMMITTED swap list plus chosen new files, about 35 s per try (no compile, no stage 1-3).
+"""Which new swap breaks the relink? Relinks the COMMITTED swap list plus chosen new files, about about 15 s per try (no compile, no stage 1-3).
 
 New files (candidates) are the active lines of tools/swaps.txt that are not active in the last commit (`git show HEAD:tools/swaps.txt`).
 Their objects must exist already (work/m4/NAME.obj: `scripts/port_file.py NAME` or a `tools/check_state --m4` run builds them).
