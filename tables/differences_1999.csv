@@ -80,3 +80,6 @@ fxRenderImage.cpp,fxRenderImage::render,0x5a5fcf,"when alphaValue (+0x3c) is not
 simTelnetPlugin.cpp,SimTelnetPlugin::endFrame,0x67166c,on a recv error other than WSAEWOULDBLOCK the client is erased without closesocket,"closesocket, then erase",,port_file exact; swapped,,,
 simGuiTextList.cpp,SimGui::TextList::onRenderCell,0x5cb3d8,selection rectangle drawn in colour 254,colour 249,,port_file exact; swapped. The file starts at 0x5cb278 (the split map gave 0x5cb294 and the 216 B createEntry to the ScrollCtrl/MatrixCtrl run),,,
 simGuiTestButton.cpp,SimGui::TestButton::onRender,0x5bdfd0,"colours: back 7, inside border 0 (first responder) or 255, outside border 248","249, 245/255, 249",,port_file exact; swapped,,,
+simInputDevice.h,SI_DEVICE/SI_MOUSE/SI_KEYBOARD/SI_JOYSTICK,0x58f9a2,"DirectInput 5 device types (DIDEVTYPE_*: 1, 2, 3, 4; dinput.h version 0x0500)",DirectInput 8 names (DI8DEVTYPE_*),,"SimInputManager::enumerate pushes 2, 3, 4",,,
+simInput.cpp,SimInputManager::enumerate,0x58f98c,EnumDevices with DIDEVTYPE_MOUSE/KEYBOARD/JOYSTICK,DI8DEVTYPE_*,,"retail pushes 2, 3, 4",,,
+gwBase.cpp,GWWindow::windowProc,0x5663b4,no WM_POWERBROADCAST case,denies APM suspend (BROADCAST_QUERY_DENY),,"no 0x218 compare and no 0x424d5144 in retail; 167/167 exact, swapped",,,

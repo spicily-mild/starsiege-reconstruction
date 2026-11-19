@@ -24,6 +24,7 @@ recon/core/code/resManager.cpp,resManager.obj,0x560620,0x561a54,0x6e9ea0,0x6e9f4
 recon/core/code/rlerstrm.cpp,rlerstrm.obj,0x561a54,0x561d90,,,1
 recon/core/code/rlewstrm.cpp,rlewstrm.obj,0x561d90,0x56220c,,,1
 recon/core/code/volstrm.cpp,volstrm.obj,0x562568,0x5649a4,0x6e9ff8,0x6ea14c,3
+recon/window/code/gwBase.cpp,gwBase.obj,0x565660,0x5689d4,0x6ea1b0,0x6ea4b4,2
 recon/window/code/gwCanvas.cpp,gwCanvas.obj,0x5689d4,0x569b50,0x6ea4b4,0x6ea744,2
 recon/window/code/gwDeviceManager.cpp,gwDeviceManager.obj,0x569b50,0x569dbc,,,4
 recon/window/code/gwDialog.cpp,gwDialog.obj,0x569dbc,0x56a160,0x6ea744,0x6ea76c,1
