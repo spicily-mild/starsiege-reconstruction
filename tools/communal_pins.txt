@@ -3,3 +3,7 @@
 @$xt$11CMDCallback 404374
 @$xt$15SimMessageEvent 40c84c
 @$xt$15SimConsoleEvent 58f2d0
+# for PlayerManager (setPlayerVehicle 0x420778 dynamic_casts to these; tables/rtti_classes_retail.csv)
+@$xt$17VehicleDefinition 418c84
+@$xt$14HercDefinition 418cf4
+@$xt$14TankDefinition 418d4c

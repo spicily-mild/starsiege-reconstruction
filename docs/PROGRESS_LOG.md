@@ -1352,6 +1352,26 @@ PlayerManager of a manager id, strncpy 255). The 1999 code empties `clients` wit
 0x423544). onAdd posts SimMessageEvents 5 and 6 at the absolute times 475170 and 475200. Gate: `check_state --full` ALL CHECKS
 PASSED (250 swap lines, matching unchanged at 995,768 B: functional rows count only when the whole file swaps in).
 
+## 2026-11-19, eleventh session (2): more PlayerManager members; the $server:: globals; the map offset is a Point2F
+- `PlayerManager_wpma.cpp`: setMapViewOffset 0x41b9e8 now matches, so all 13 functions of 0x41b64c-0x41bec4 are functional. The
+  offset is a **Point2F** (retail's data image has -4096.0f, 4096.0f at 0x6b76c0, and ESCSDelegate::onAdd stores the same two
+  floats), copied by one inline `setOffset(Point2F)` that assigns x and y; `HudMapViewOffsetEvent` holds a Point2F (e5 still exact).
+- New `PlayerManager_wpmc.cpp`: chooseTeam 0x41ccc0 (fewest players among the allowed teams; the `int count[4] = {0}` template is
+  the 1999 data at 0x6b76e0; `!teamPlay ? 0xf : allowedTeams` order matters), startTimeLimit 0x41d9c0 (timer messages 3/1/2 at the
+  end, one minute and 30 s before; `limit > 1 ? ... : ...` as a ternary, the if/else gives other code), onDeleteNotify 0x4209e4.
+- New `PlayerManager_wpmd.cpp`: setPlayerVehicle 0x420778 (retail name; Herc/Tank rebuilt from the definition when
+  $server::FactoryVehOnly is set). It is WHOLE by port_file, but swapping it alone fails by 3 bytes: its _DATA is the one-byte
+  global 0x6b76bc, and the 3 bytes after it are linker padding where retail has the 1999 compiler's padding before the float pair.
+  Its dynamic_casts made the object emit stub type descriptors; pinned to retail in `tools/communal_pins.txt` (VehicleDefinition
+  0x418c84, HercDefinition 0x418cf4, TankDefinition 0x418d4c).
+- Already matching but unrecorded, now in `functional.csv`: onScoreEvent 0x41c2f8 (wpms), the MissionInfoEvent and PlayerInfoEvent
+  constructors 0x4214d8 / 0x421608 (p3, under `#if 0` for the data rule).
+- **Globals of the file, from ESCSDelegate::onAdd 0x45e57c:** 0x6b7698 $server::SpawnLimit, 0x6b769c FragLimit, 0x6b76a0 TimeLimit,
+  0x6b76b8 TeamPlay (wpms' `teamScoreBoard` renamed `teamPlay`), 0x6b76b9 DropInProgress, 0x6b76ba AllowMixedTech, 0x6b76bb the
+  allowed-team mask, 0x6b76bc FactoryVehOnly (differences_1999.csv row). They are globals, not file statics (other files read them).
+Gate: `check_state --full` ALL CHECKS PASSED (250 lines; matching unchanged, 995,768 B). Open in the block now: 0x41cac8 (91%),
+0x41dcdc, 0x41e00c processEvent (6.6 KB), 0x41fa10 (2 KB), 0x420a18 (kill handler: frag and spawn limits), the static initializer.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
 - Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`
