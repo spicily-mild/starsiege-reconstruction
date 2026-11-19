@@ -156,7 +156,9 @@ public:
 
    static SimGame* get();
    void setTime(double newTime);
-   void forceSetTime(double newTime);
+   // reconstruction (retail 1.000, 0x58cd84): a second parameter; when set, frameStart = newTime and absFrameStart = 0.
+   // Its name is a guess (0.3); the only caller (ESMain, 0x401ec7) passes it.
+   void forceSetTime(double newTime, bool resetFrame);
    bool processQuery(SimQuery*);
    bool processEvent(const SimEvent *evt);
 };   

@@ -24,6 +24,7 @@
 SimGame* SimGame::theGame = NULL;
 bool SimGame::isPlayback = false;
 bool SimGame::isRecording = false;
+bool SimGame::isContainerRender = false;   // reconstruction (retail 1.000, 0x6ed60e): 1999 flag, set while the container renders
 
 #define SimConsoleEvalVar  "ConsoleWorld::Eval"
 
@@ -146,23 +147,8 @@ void SimGame::destroy()
       delete plugins[i];
    plugins.clear();
 
-#ifdef _MSC_VER
-   int hc = _heapchk();
-   AssertFatal((hc == _HEAPOK) || (hc == _HEAPEMPTY), "Heap error.");
-#else
-   int hc = heapcheck();
-   AssertFatal(hc != _HEAPCORRUPT, "Heap error.");
-#endif
-
+   // reconstruction (retail 1.000, 0x58cb98): no heap checks before and after the purge (Tribes calls heapcheck twice)
    resourceObject.get()->purge(true);
-
-#ifdef _MSC_VER
-   hc = _heapchk();
-   AssertFatal((hc == _HEAPOK) || (hc == _HEAPEMPTY), "Heap error.");
-#else
-   hc = heapcheck();
-   AssertFatal(hc != _HEAPCORRUPT, "Heap error.");
-#endif
 }   
 
 
@@ -216,11 +202,16 @@ void SimGame::setTime(double newTime)
    }
 }
 
-void SimGame::forceSetTime(double newTime)
+void SimGame::forceSetTime(double newTime, bool resetFrame)
 {
    // can set backwards in time
    timeOffset = newTime;
    timer.reset();
+   if (resetFrame)
+   {
+      frameStart = newTime;
+      absFrameStart = 0;
+   }
 }
 
 static const char *intToStr(int i)
@@ -429,16 +420,17 @@ const char *SimGame::consoleCallback(CMDConsole *console, int id, int argc, cons
             obj = manager;
          if ( (set = dynamic_cast<SimSet*>(obj)) != NULL )
          {
+            // reconstruction (retail 1.000, 0x58d679): class names from typeid (Tribes: getClassName), as in simGuiEditCtrl
             for ( itr = set->begin();
                   itr != set->end(); itr++) {
                bool isSet = dynamic_cast<SimSet*>(*itr) != 0;
                const char* name = (*itr)->getName();
                if (name)
                   console->printf("   %d,\"%s\": %s %s",(*itr)->getId(),
-                     name,(*itr)->getClassName(),isSet?"(g)":"");
+                     name,typeid(**itr).name(),isSet?"(g)":"");
                else
                   console->printf("   %d: %s %s",(*itr)->getId(),
-                     (*itr)->getClassName(),isSet?"(g)":"");
+                     typeid(**itr).name(),isSet?"(g)":"");
             }
          }
          else
@@ -486,7 +478,7 @@ const char *SimGame::consoleCallback(CMDConsole *console, int id, int argc, cons
                }
             }
             else {
-               console->printf("newObject: persistent create failed (%s)", argv[2]);
+               console->printf("newObject: persistent create failed");
                return "0";
             }
          }
@@ -544,11 +536,8 @@ const char *SimGame::consoleCallback(CMDConsole *console, int id, int argc, cons
                if (id)
                {
                   SimActionEvent* action = new SimActionEvent;
-						SimObject* ref = 0;
-						char c = argv[3][0];
-						if (!isdigit(c) && c != '.' && c != '-')
-							// Object ref by name
-	                  ref = manager->findObject(argv[3]);
+                  // reconstruction (retail 1.000, 0x58db5d): the reference is always looked up by name (no digit test)
+                  SimObject* ref = manager->findObject(argv[3]);
                   if (ref)
                      action->fValue = ref->getId();
                   else
@@ -691,7 +680,7 @@ const char *SimGame::consoleCallback(CMDConsole *console, int id, int argc, cons
                   manager->addObject(oi,"objectInspector");
                }
 
-               oi->setObjToInspect( obj, obj ? obj->getClassName() : NULL );
+               oi->setObjToInspect( obj, obj ? typeid(*obj).name() : NULL );   // reconstruction (retail 1.000, 0x58e25e): typeid
             } else {
                console->printf("object %s not found", argv[1]);
             }
