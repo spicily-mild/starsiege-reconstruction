@@ -79,3 +79,4 @@ simGuiArrayCtrl.cpp,SimGui::ArrayCtrl::getScrollDimensions,0x5bd1c2,"function ab
 fxRenderImage.cpp,fxRenderImage::render,0x5a5fcf,"when alphaValue (+0x3c) is not 1.0f the shape is drawn with a fixed alpha (setAlphaAlways(true, alphaValue))",no alpha call (and no member),alphaValue: guess (0.3),port_file exact; swapped,,,
 simTelnetPlugin.cpp,SimTelnetPlugin::endFrame,0x67166c,on a recv error other than WSAEWOULDBLOCK the client is erased without closesocket,"closesocket, then erase",,port_file exact; swapped,,,
 simGuiTextList.cpp,SimGui::TextList::onRenderCell,0x5cb3d8,selection rectangle drawn in colour 254,colour 249,,port_file exact; swapped. The file starts at 0x5cb278 (the split map gave 0x5cb294 and the 216 B createEntry to the ScrollCtrl/MatrixCtrl run),,,
+simGuiTestButton.cpp,SimGui::TestButton::onRender,0x5bdfd0,"colours: back 7, inside border 0 (first responder) or 255, outside border 248","249, 245/255, 249",,port_file exact; swapped,,,
