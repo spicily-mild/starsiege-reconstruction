@@ -29,9 +29,12 @@ def sha(p):
             h.update(b)
     finally: os.close(fd)
     return h.hexdigest()
+def _need(a, i, name):
+    if i + 1 >= len(a) or a[i + 1].startswith('--'): sys.exit('%s needs a value (was the end of the command lost when it was pasted?)' % name)
+
 def main():
     a = sys.argv[1:]; ex = set(); verify = '--verify-only' in a
-    while '--exclude' in a: i = a.index('--exclude'); ex.add(a[i + 1]); del a[i:i + 2]
+    while '--exclude' in a: i = a.index('--exclude'); _need(a, i, '--exclude'); ex.add(a[i + 1]); del a[i:i + 2]
     a = [x for x in a if x != '--verify-only']
     if len(a) != 2: sys.exit(__doc__)
     src, dest = os.path.abspath(a[0]), os.path.abspath(a[1])

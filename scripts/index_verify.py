@@ -27,11 +27,14 @@ def sha(p):
             h.update(b)
     finally: os.close(fd)
     return h.hexdigest()
+def _need(a, i, name):
+    if i + 1 >= len(a) or a[i + 1].startswith('--'): sys.exit('%s needs a value (was the end of the command lost when it was pasted?)' % name)
+
 def main():
     a = sys.argv[1:]; fix = '--fix' in a; only = None; minmb = 0; root = ''
-    if '--root' in a: i = a.index('--root'); root = a[i + 1]; del a[i:i + 2]
-    if '--only' in a: i = a.index('--only'); only = a[i + 1]; del a[i:i + 2]
-    if '--min-mb' in a: i = a.index('--min-mb'); minmb = float(a[i + 1]); del a[i:i + 2]
+    if '--root' in a: i = a.index('--root'); _need(a, i, '--root'); root = a[i + 1]; del a[i:i + 2]
+    if '--only' in a: i = a.index('--only'); _need(a, i, '--only'); only = a[i + 1]; del a[i:i + 2]
+    if '--min-mb' in a: i = a.index('--min-mb'); _need(a, i, '--min-mb'); minmb = float(a[i + 1]); del a[i:i + 2]
     a = [x for x in a if x != '--fix']
     if len(a) != 1: sys.exit(__doc__)
     with open(a[0], newline='', encoding='utf-8', errors='surrogateescape') as fh: rows = list(csv.DictReader(fh))

@@ -37,9 +37,12 @@ def copy_checked(p, t, s):
         if sha(t + '.part') == s: os.replace(t + '.part', t); return True
         os.remove(t + '.part')
     return False
+def _need(a, i, name):
+    if i + 1 >= len(a) or a[i + 1].startswith('--'): sys.exit('%s needs a value (was the end of the command lost when it was pasted?)' % name)
+
 def main():
     a = sys.argv[1:]; only = None; verify = '--verify-only' in a
-    if '--only' in a: i = a.index('--only'); only = a[i + 1]; del a[i:i + 2]
+    if '--only' in a: i = a.index('--only'); _need(a, i, '--only'); only = a[i + 1]; del a[i:i + 2]
     a = [x for x in a if x != '--verify-only']
     if len(a) != 1: sys.exit(__doc__)
     dest = os.path.join(a[0], 'reconstruction_data')

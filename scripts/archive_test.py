@@ -26,10 +26,13 @@ def test(p):
         if m and m.group(2) == '0': return 'OK', ''
         if m: return 'DAMAGED', 'lsar: %s failed' % m.group(2)
     return 'UNREADABLE', (o.strip().split('\n')[-1] if o.strip() else 'no output')[:80]
+def _need(a, i, name):
+    if i + 1 >= len(a) or a[i + 1].startswith('--'): sys.exit('%s needs a value (was the end of the command lost when it was pasted?)' % name)
+
 def main():
     a = sys.argv[1:]; only = None; mx = None
-    if '--only' in a: i = a.index('--only'); only = a[i + 1]; del a[i:i + 2]
-    if '--max-gb' in a: i = a.index('--max-gb'); mx = float(a[i + 1]) * 2**30; del a[i:i + 2]
+    if '--only' in a: i = a.index('--only'); _need(a, i, '--only'); only = a[i + 1]; del a[i:i + 2]
+    if '--max-gb' in a: i = a.index('--max-gb'); _need(a, i, '--max-gb'); mx = float(a[i + 1]) * 2**30; del a[i:i + 2]
     if len(a) != 1: sys.exit(__doc__)
     rows = list(csv.DictReader(open(a[0], newline='', encoding='utf-8', errors='surrogateescape')))
     seen = set(); n = dict(OK=0, DAMAGED=0, ENCRYPTED=0, UNREADABLE=0); nb = 0; t0 = time.time(); skipped = 0

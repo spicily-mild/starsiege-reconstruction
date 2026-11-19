@@ -1820,3 +1820,10 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   patched (1.003/1.004) script set, none in the retail set. That agrees with `name_in_1000` from both sides.
 - Its request S-001 goes to the archive project (sha256 of the M.I.B. documents and Rock's admin package).
 
+## 2026-11-19, fourteenth session (13): the archive project unpacked by the owner
+- `/home/olli/claude/starsiege-preservation` unpacked step by step (the one-block command had broken in the paste; `gzip -t` ok). The
+  verification found two small files wrong and unstable on reads; both re-extracted from the tar, now identical to the verified
+  copy; `index_verify.py data/manifest.csv --root .`: 8,128 files, all ok. Bad copies kept in `work/bitflip_evidence/`.
+- A pasted command lost its last ` .` and the verifier crashed with an IndexError; the shared tools now say "needs a value (was the end
+  of the command lost when it was pasted?)" instead.
+
