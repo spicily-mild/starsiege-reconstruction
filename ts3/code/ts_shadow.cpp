@@ -51,6 +51,9 @@ Point2F Shadow::sourceTextures[4] = { Point2F(0.0f,0.0f), Point2F(1.0f,0.0f),
 #define BufferBmpDim 256
 static PointArray ShadowPointArray;
 static MaterialList ShadowMaterial;
+// reconstruction (retail 1.000, 0x75dd24): a second material list right after ShadowMaterial; getShadowBitmap loads it and sets the
+// renderers of its first material to shadowMatRender/shadowMatRenderFace (0x612016-0x61203e). Name a guess (0.3).
+static MaterialList ShadowRenderMaterial;
 static GFXBitmap * BufferBmp = NULL;
 static GFXSurface * BufferSfc = NULL;
 static int PrevBufferInset = 0;
@@ -787,6 +790,10 @@ Shadow::getShadowBitmap(ShapeInstance * shape, GFXPalette * pal, RMat3F & shapeT
       ShadowMaterial[0].fParams.fRGB.fRed = 10;
       ShadowMaterial[0].fParams.fRGB.fGreen = 10;
       ShadowMaterial[0].fParams.fRGB.fBlue = 10;
+      // reconstruction (retail 1.000, 0x611fae): the second list draws in palette colour 1 with the shadow renderers
+      ShadowRenderMaterial.setSize(1,1);
+      ShadowRenderMaterial[0].fParams.fFlags = Material::MatPalette | Material::ShadingNone;
+      ShadowRenderMaterial[0].fParams.fIndex = 1;
       
       // ok, let's call a spade a spade -- this is dangerous
       // we're casting a float to a resource manager -- yikes
@@ -794,6 +801,10 @@ Shadow::getShadowBitmap(ShapeInstance * shape, GFXPalette * pal, RMat3F & shapeT
       // without some trouble, so...)
       float fool;
       ShadowMaterial.load((ResourceManager&)fool,true);
+      ShadowRenderMaterial.load((ResourceManager&)fool,true);
+      Material * mat = &ShadowRenderMaterial[0];
+      mat->fnRender = shadowMatRender;
+      mat->fnRenderFace = shadowMatRenderFace;
    }
    
    // clear the bitmap
@@ -896,7 +907,11 @@ Shadow::getShadowBitmap(ShapeInstance * shape, GFXPalette * pal, RMat3F & shapeT
    float alAlphaVal = shape->getAlwaysAlphaValue();
    shape->setAlphaAlways(false, 1.0);
    // set material list to shadow material and render
-   ShapeInstance::setAlwaysMat(&ShadowMaterial);
+   // reconstruction (retail 1.000, 0x6128cd): with blur the second list (shadow renderers) is used
+   if (useBlur)
+      ShapeInstance::setAlwaysMat(&ShadowRenderMaterial);
+   else
+      ShapeInstance::setAlwaysMat(&ShadowMaterial);
    shape->render(renderContext);
    ShapeInstance::setAlwaysMat(NULL);
    shape->setAlphaAlways(alAlpha, alAlphaVal);
@@ -1482,136 +1497,77 @@ void Shadow::blurBitmap3()
 // 3 x 3 blur with oversampling -- 3 x 3 refers to destination
 //-----------------------------------------------------------------------------
 
+// reconstruction (retail 1.000, 0x61427c): a 1999 rewrite. Each source pixel row pair is read as a 6-bit sliding window
+// (three pixels of two rows), and two 64-entry tables give the weighted counts for the current and the next output row. Tribes
+// tests 36 pixels per output pixel. The third row's term adds tabA[a] twice in retail (both indexes use the same register).
+// Table and flag names are guesses (0.3).
 void Shadow::blurBitmap23()
 {
+   static bool tablesBuilt = false;
+   static UInt8 tabA[64];
+   static UInt8 tabB[64];
+
+   if (!tablesBuilt)
+   {
+      tablesBuilt = true;
+      for (int i = 0; i < 64; i++)
+      {
+         tabA[i] = (UInt8)((i & 1 ? 1 : 0) + (i & 2 ? 1 : 0) + (i & 4 ? 2 : 0) + (i & 8 ? 2 : 0) + (i & 16 ? 1 : 0) + (i & 32 ? 1 : 0));
+         tabB[i] = (UInt8)((i & 1 ? 2 : 0) + (i & 2 ? 2 : 0) + (i & 4 ? 3 : 0) + (i & 8 ? 3 : 0) + (i & 16 ? 2 : 0) + (i & 32 ? 2 : 0));
+      }
+   }
+
    if (!greys23)
    {
       int i , sum = 0;
       for (i=0; i < 9; i++)
          sum += convWeights3[i];
       sum *= 4;
-         
+
       greys23 = new UInt8[sum+1];
       // only need to set up once
       for (i=0;i<sum+1;i++)
-         greys23[i] = 255.0f * ((float)i)/(float)sum;
+         greys23[i] = alphaLevel * 255.0f * ((float)i)/(float)sum;
    }
-   
+
+   UInt8 * t  = shadowBmp->pBits;
+   UInt8 * t2 = t + bmpDim;
+   UInt8 * t3 = t2 + bmpDim;
    int inset = (BufferBmpDim - bmpDim - bmpDim) >> 1;
 
-   UInt8 * s1  = BufferBmp->pBits + (inset-2) * BufferBmpDim + inset - 2;
-   UInt8 * s12 = BufferBmp->pBits + (inset-1) * BufferBmpDim + inset - 2;
-   UInt8 * s2  = BufferBmp->pBits +     inset * BufferBmpDim + inset - 2;
-   UInt8 * s22 = BufferBmp->pBits + (inset+1) * BufferBmpDim + inset - 2;
-   UInt8 * s3  = BufferBmp->pBits + (inset+2) * BufferBmpDim + inset - 2;
-   UInt8 * s32 = BufferBmp->pBits + (inset+3) * BufferBmpDim + inset - 2;
-
-   int skip = (BufferBmpDim - bmpDim - bmpDim) + BufferBmpDim;
-
-   UInt8 * t = shadowBmp->pBits;
-   UInt8 * e = shadowBmp->pBits + bmpDim * bmpDim;   
-
-   for (; t!=e;)
+   for (int y = 0; y < bmpDim; y++)
    {
-      UInt8 * lineEnd = t + bmpDim;
-      for (; t!= lineEnd;)
+      // retail computes the row offset first and adds the buffer address after it: only integer arithmetic gives that order
+      // (a pointer expression loads pBits first); the 1999 spelling is unknown.
+      UInt8 * sa;
+      sa = (UInt8 *)(((2 * y + inset) << 8) + (int)BufferBmp->pBits + inset + 0x202);
+      UInt8 a = 0, b = 0;
+      UInt8 * sb = sa + 0x100;
+      for (int x = 0; x < bmpDim; x++)
       {
-         int tally = 0;
-         UInt8 * s;
-
-         if (*s1++)
-            tally += convWeights3[0];
-         s=s1++;
-         if (*s++)
-            tally += convWeights3[0];
-         if (*s++)
-            tally += convWeights3[1];
-         if (*s++)
-            tally += convWeights3[1];
-         if (*s++)
-            tally += convWeights3[2];
-         if (*s)
-            tally += convWeights3[2];
-
-         if (*s12++)
-            tally += convWeights3[0];
-         s=s12++;
-         if (*s++)
-            tally += convWeights3[0];
-         if (*s++)
-            tally += convWeights3[1];
-         if (*s++)
-            tally += convWeights3[1];
-         if (*s++)
-            tally += convWeights3[2];
-         if (*s)
-            tally += convWeights3[2];
-
-         if (*s2++)
-            tally += convWeights3[3];
-         s=s2++;
-         if (*s++)
-            tally += convWeights3[3];
-         if (*s++)
-            tally += convWeights3[4];
-         if (*s++)
-            tally += convWeights3[4];
-         if (*s++)
-            tally += convWeights3[5];
-         if (*s)
-            tally += convWeights3[5];
-
-         if (*s22++)
-            tally += convWeights3[3];
-         s=s22++;
-         if (*s++)
-            tally += convWeights3[3];
-         if (*s++)
-            tally += convWeights3[4];
-         if (*s++)
-            tally += convWeights3[4];
-         if (*s++)
-            tally += convWeights3[5];
-         if (*s)
-            tally += convWeights3[5];
-
-         if (*s3++)
-            tally += convWeights3[6];
-         s=s3++;
-         if (*s++)
-            tally += convWeights3[6];
-         if (*s++)
-            tally += convWeights3[7];
-         if (*s++)
-            tally += convWeights3[7];
-         if (*s++)
-            tally += convWeights3[8];
-         if (*s)
-            tally += convWeights3[8];
-
-         if (*s32++)
-            tally += convWeights3[6];
-         s=s32++;
-         if (*s++)
-            tally += convWeights3[6];
-         if (*s++)
-            tally += convWeights3[7];
-         if (*s++)
-            tally += convWeights3[7];
-         if (*s++)
-            tally += convWeights3[8];
-         if (*s)
-            tally += convWeights3[8];
-
-         *t++ = alphaLevel * greys23[tally];
+         a <<= 1; b <<= 1;
+         b |= *sb; a |= *sa;
+         sa++; sb++;
+         a <<= 1; b <<= 1;
+         b |= *sb; a |= *sa;
+         a &= 0x3f; sa++;
+         b &= 0x3f; sb++;
+         if (y == 0)
+            *t2 = *t = 0;
+         *t += tabA[a] + tabA[b];
+         *t = greys23[*t];
+         t++;
+         if (y < bmpDim - 1)
+         {
+            *t2 += tabB[a] + tabB[b];
+            t2++;
+         }
+         if (y < bmpDim - 2)
+         {
+            *t3 = tabA[a] + tabA[a];
+            t3++;
+         }
       }
-      
-      s1  += skip;
-      s12 += skip;
-      s2  += skip;
-      s22 += skip;
-      s3  += skip;
-      s32 += skip;
    }
 }
 

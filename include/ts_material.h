@@ -180,6 +180,9 @@ class Material
    // The +8 name is a guess (confidence 0.3); CelAnimMesh::render calls +4 for a new material, +8 for a repeat (renderNext).
    MatRenderer fnRender;
    MatRenderer fnRenderFace;
+   // reconstruction (retail 1.000): TS::Shadow::getShadowBitmap sets both pointers of a material it owns (0x612034, 0x61203e), so the
+   // 1999 header let Shadow reach them; a friend declaration is the guess (it changes no layout or code).
+   friend class Shadow;
 
   public:
 
