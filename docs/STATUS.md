@@ -42,9 +42,10 @@ rewritten as scope definitions. **Personal-data rule revised by the owner (2026-
 addresses people published with their handle are kept and publishable; only phone numbers, physical addresses and anything
 shared with malicious intent are not; memorials are preserved whole and with respect. The archive agent's register stands as it is (my earlier "mixes persons and groups" finding was a misreading).
 **Exchange folder (owner approved, 2026-11-19): `C:\starsiege_exchange`** (`/mnt/c/starsiege_exchange`): `README.md` with the rules,
-`from_reconstruction/` (51 files, `MANIFEST.csv`, `REQUESTS.md`), empty `from_scripting/` and `from_archive/`. Rerun
-`python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction` after a session that changed a listed table;
-at the start of a session look for new files in the other two folders. New inbox files or a new snapshot: skill `inbox-intake`
+`from_reconstruction/` (53 files, `MANIFEST.csv`, `REQUESTS.md` R-001 to R-010), empty `from_scripting/` and `from_archive/`.
+**At the start of a session:** `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` (new drops, requests
+open for us); if anything is new, skill `inbox-intake` step 6 (`exchange_import.py`, answer, `export_for_agents.py`). Instruction pages
+for the two other projects and the working-together review: `docs/AGENT_PLAN_*.md`, `docs/THREE_PROJECTS.md` §9 (owner decisions §8). New inbox files or a new snapshot: skill `inbox-intake`
 (`scripts/inbox_pass.py`, one command per pass). Overlap decisions: accepted for now, nothing is deleted, to be
 reviewed with the owner (THREE_PROJECTS §2, §8).
 

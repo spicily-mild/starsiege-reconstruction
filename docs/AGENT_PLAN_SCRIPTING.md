@@ -1,50 +1,79 @@
-# Task page for the scripting agent (reconstruction project, 2026-11-19; from your snapshot of 2026-11-19 06:40 -0800)
+# Instructions for the scripting project on this machine (from the reconstruction project, 2026-11-19, revised after reading your `CLAUDE.md`, `NEXT_STEPS.md` and settings in the snapshot of 2026-11-19 06:40 -0800)
 
-For the owner to hand over. It proposes how your work and the two other projects fit together (`THREE_PROJECTS.md` in the
-reconstruction repo has the whole picture). Your owner's instructions come first; nothing here overrides them.
+The owner hands this over. Your owner's instructions come first; nothing here overrides them. The whole picture:
+`C:\starsiege_exchange\from_reconstruction\both\docs\THREE_PROJECTS.md`. The exchange folder's rules: `C:\starsiege_exchange\README.md`.
 
-## 1. Yours
-The script language as a writer meets it: syntax, what each command does, callbacks, orders, key binding and GUI scripts,
-client and server, tutorials, example scripts, the checkers (`cs_lint.py`, `dat_lint.py`), the skills, and checking community
-scripting documents. Verification in the running game with the owner (your test map, `NEXT_STEPS.md` §1) is yours and is the
-most valuable next step: nothing has been run yet and about 70 statements rest on community documents only.
+## 0. Before the first session (owner)
+- Unpack `C:\starsiege_inbox\claude_ss_skill.7z` and use its `starsiege\` folder as the project, e.g. `C:\starsiege-scripting`
+  (not inside the reconstruction's folders, and not the reconstruction's review copy). It carries its git history.
+- It was built for Claude Code on Windows (`python -I`, the lint hook calls `python`). Keep it Windows-native, or, in WSL,
+  change `python` to `python3` in `.claude/settings.json`. Either way the exchange folder is reachable.
+- First message: "Read `C:\starsiege_exchange\from_reconstruction\scripting\docs\AGENT_PLAN_SCRIPTING.md` and do its §5."
 
-## 2. Not yours any more (so the work is not done twice)
-| drop from your plan | who does it |
+## 1. Put this at the top of your own `CLAUDE.md` (it still describes the project as it was before the split)
+```
+# Starsiege scripting project
+Goal: a correct reference for the Starsiege .cs script language and the dat*.cs data scripts, checkers (cs_lint, dat_lint),
+skills and good example scripts, so the owner and others can learn the language and write good scripts.
+Read first: docs/NEXT_STEPS.md, then docs/STARSIEGE_SCRIPTING.md as needed.
+This project is one of three. The reconstruction project owns everything about what the exe contains (names, tables, formats,
+builds, the byte-matching rebuild); the archive project owns the collections and the register of people and groups.
+Exchange: C:\starsiege_exchange (rules in its README.md). At the start of every session run
+  python -I C:\starsiege_exchange\from_reconstruction\both\scripts\exchange_check.py C:\starsiege_exchange --me scripting
+and at the end write new results into from_scripting\, rewrite its MANIFEST.csv last, and run the check again (RESULT: OK).
+Never write outside this project folder and from_scripting\. Never read the other projects' working folders.
+Working exe version: 1.004 (what players run); every address and statement names its exe version.
+People: credit authors by handle; no phone numbers or physical addresses; nothing shared with malicious intent; memorials kept whole.
+```
+Lines of your present `CLAUDE.md` that this replaces or contradicts (found in review):
+| present text | change |
 |---|---|
-| `NEXT_STEPS.md` §5: recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild; §4 "master name table" | the reconstruction project (it is at 259 files, 39% of the code, with the compiler working) |
-| keeping `function_names_master.csv`, `crossbuild_*`, `verified_matches.csv`, the Ghidra export, the format documents, `MATCHING_BUILD_PLAN.md`, the long README (about 115 MB copied from an early stage of the reconstruction) | the reconstruction project; once you read the exchange tables, move them to a `superseded/` folder (nothing is deleted) |
-| the `starsiege-re-workflow` skill | freeze as it is (keep the files); the routine lives in the reconstruction repo |
-| your own copy of the community script archives (`scripts/`, the same 249 files as the owner's collection) | the archive agent holds the one collection; read it there, and keep your copy until its manifest shows all 249 by sha256 (it has 73 so far) |
-| a register of people and squads | the archive agent curates the one register; credit script and tool authors by their handle as before, cite its entries, and send it authors you meet in script headers (file and line) instead of keeping a list of your own |
+| title "Starsiege reverse-engineering project"; "Read `docs/HANDOFF.md` first ... then `README_Starsiege_Tribes_matching.md`" | the block above; those two files describe the reconstruction as it was and move to `superseded/` |
+| "`bin/` ... patched 1.004 (project target)"; "The larger plan (byte-matching rebuild) ... Ask the owner which track to work on" | there is one track here: scripting. The rebuild is the reconstruction project's (259 files, 39% of the code) |
+| "clone ... TribesRebirth ... into `tribes/`", regenerate `out/src_*.csv` | not needed any more, and safer without: your documents are meant for readers, Tribes source is copyrighted. Engine questions go to the reconstruction as requests |
+| the `starsiege-re-workflow` skill | frozen (keep the files). It is also in the owner's claude.ai account, where it shows up in other projects' sessions with old addresses: ask the owner to remove that one from the account |
 
-Nothing is deleted by this table (owner, 2026-11-19): items leave your plan onto a "handed over" list, files move to
-`superseded/`, and the decisions will be reviewed with the owner.
+## 2. Yours
+The language as a writer meets it: syntax, what each command does, callbacks, orders, key binding, GUI scripts, client and
+server, tutorials, example scripts, the checkers, the two scripting skills, checking community scripting documents, and
+verification in the running game with the owner. The test map (`NEXT_STEPS.md` §1) is the most valuable next step.
 
-## 3. Small exe readings stay with you, with one rule
-The traces in `NEXT_STEPS.md` §2 (setChannel, isSafe, `<S#>`, the squad order byte, `Control::*`, player numbering, getTeam,
-healObject, setPosition) are yours: look the function up in the exchange tables first, read the handler, then write one row per
-finding (address, exe version, proposed name, confidence, evidence) into your exchange folder. The reconstruction imports them
-(11 of your names are in already). Say in every statement which exe it was read in. Your working version can stay 1.004, since
-that is what your readers run; the reconstruction supplies the 1.000 side.
+## 3. Handed over (nothing is deleted: items go onto a "handed over" list, files into `superseded/`)
+| item | now with |
+|---|---|
+| `NEXT_STEPS.md` §5 (recording readers, untraced systems, patch diff, order handlers, movement, build ladder, byte-matching) and §4 "master name table" | reconstruction |
+| `function_names_master.csv`, `crossbuild_*`, `verified_matches.csv`, the Ghidra export, the format documents, `MATCHING_BUILD_PLAN.md`, the long README | reconstruction; you read its current tables from the exchange folder |
+| your copy of the community script archives (249 files) | archive project keeps the one collection (it has 73 so far); keep yours until its `catalog_scripts.csv` shows all 249 by sha256 |
+| a list of people and squads | archive project curates the register; you credit authors by handle and send it authors you meet (file and line) |
 
-## 4. What you get (in `C:\starsiege_exchange\from_reconstruction\`; rules in the folder's `README.md`; you write only into `from_scripting\`)
-- `cs_command_reference_retail.csv`: your reference joined to retail 1.000 (handler addresses, `name_in_1000`). 154 of your 763
-  names are not in the 1.000 exe as whole strings (84 `Ted::`, 29 `ME::`, 17 `LS::`, 14 mission-editor list and popup names, 10
-  others); for 86 of them the short name is there (the prefix is added at registration). The other 68 need a check before
-  they are taught as 1.000 commands; known case: `LSCreate` ..., not `LS::Create`.
+## 4. Small exe readings stay with you
+The open traces of `NEXT_STEPS.md` §2 are yours. First look the function up in `code_analysis_names_retail.csv` and
+`command_handlers_retail.csv`; then read it; then add a row to `trace_names.csv`. If a question needs more than one handler,
+make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
+
+## 5. First session
+1. Run the check (§1). Read the files it lists for you; then `--mark`.
+2. Edit `CLAUDE.md` (§1) and `NEXT_STEPS.md` (§3); move the superseded files; commit.
+3. Write your first drop into `from_scripting\` (columns: `exchange_check.py --schemas`):
+   | file | request | note |
+   |---|---|---|
+   | `cs_command_reference.csv` | | your current table, as it is |
+   | `trace_names.csv` | R-003 | new rows only; the 11 names of your snapshot are in |
+   | `command_calls.csv` | R-001 | one line per call; single argument texts, never whole scripts |
+   | `callbacks.csv` | R-002 | every callback the stock scripts define |
+   | `docs_checked.csv` | R-010 | from `COMMUNITY_DOCS_CHECK.md`; the archive project marks its catalogue from it |
+   | `ingame_results.csv` | R-004 | after the owner has run the test map |
+4. `MANIFEST.csv` last; run the check: `RESULT: OK`.
+
+## 6. What you get (in `from_reconstruction\scripting\` and `\both\`)
+- `cs_command_reference_retail.csv`: your reference joined to retail 1.000. 154 of your 763 names are not in the 1.000 exe as
+  whole strings; for 86 the short name is there (the prefix is added at registration); the other 68 need a check before they
+  are taught as 1.000 commands (column `name_in_1000`; known case: `LSCreate` ..., not `LS::Create`).
 - Retail tables for registrations, handlers, definition fields and reads, callbacks, editor commands, names.
-- `patch_notes.csv` (51 official notes with the functions they touch) and the three official readmes, for your
-  `PATCH_SCRIPT_CHANGES.md`.
-- Current format documents (recording, savegame, vehicle file, AI networks): yours are older copies.
+- `patch_notes.csv` (51 official notes with the functions they touch) and the official readmes.
+- Current format documents (recording, savegame, vehicle file, AI networks); `contact_scan.py`; `exchange_check.py`.
 
-## 5. What the reconstruction asks of you (CSV rows in your exchange folder)
-1. The command reference with **script file and line** for at least one call per command, and the argument texts seen.
-2. **Every callback the stock scripts define**: name, file, line, arguments (`script_callbacks.csv` has 12 rows).
-3. Definition field lists per data-script command kept current; mark fields the stock files never set.
-4. The test-map results: each statement confirmed or refuted, with the command it concerns.
-5. Checked community documents: which document, which claim, right or wrong (the archive agent marks its catalogue from it).
-
-## 6. Housekeeping from the snapshot
-The skills in the owner's account are older than the ones in your repository; the loose files beside `starsiege/` are stale by
-your own README; make the off-machine copy your `NEXT_STEPS.md` puts first.
+## 7. Housekeeping
+The scripting skills in the owner's account are older than the ones in your repository: re-save them after the first
+session. Backup: the reconstruction writes git bundles to `C:\starsiege_backup`; ask the owner whether yours go to
+`C:\starsiege_backup\scripting\` (same disk, so not the off-machine copy your plan puts first).

@@ -1732,3 +1732,19 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   table (tested on `data/inbox_picks` and the rtptool tree: 44 files, 40 seen before). Skill `.claude/skills/inbox-intake/SKILL.md`:
   seven steps, the rules (people, exchange, untrusted data) and six traps met in this session. `CLAUDE.md` names the skill.
 
+## 2026-11-19, fourteenth session (7): instructions for the two other projects improved; working-together review
+- Read both projects' own instruction files in the snapshots (`CLAUDE.md`, plans, settings, the archive project's `MOVING.md`).
+  Twelve findings with fixes: `docs/THREE_PROJECTS.md` §9. The main ones: the scripting project's `CLAUDE.md` still describes it as
+  the reverse-engineering project and tells it to clone the Tribes source; its `starsiege-re-workflow` skill in the owner's account
+  is offered in this repo's sessions (now excluded in `CLAUDE.md`); the archive project's moving notes could lead it to take this
+  repo's `data/` in as a collection; identification by hash alone works only for files we hold.
+- `docs/AGENT_PLAN_SCRIPTING.md` and `docs/AGENT_PLAN_ARCHIVE.md` rewritten as instructions: setup on this machine, a block for each
+  project's own `CLAUDE.md`, the lines it replaces, scope, what is handed over (nothing deleted), a first-session list with the
+  exact files to drop.
+- Exchange protocol made checkable: `docs/EXCHANGE_README.md` (ten rules), request ids (`docs/EXCHANGE_REQUESTS.md`, R-001 to R-010),
+  agreed file names and columns, `SEEN.csv`. New tools `scripts/exchange_check.py` (one check for all three) and
+  `scripts/exchange_import.py`; tested on a made-up folder with three faults (all reported, nothing imported until fixed).
+- `tables/holdings.csv`: 1,516 files, 10.0 GB of `data/archive`, `iso`, `cd_images`, `builds`, `patches` with sha256, for the archive
+  project. The real exchange folder now holds 53 files; the check ends `RESULT: OK` for all three roles (5 requests open for each
+  of the other two).
+

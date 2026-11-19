@@ -1,0 +1,13 @@
+# Requests from the reconstruction project (kept in its repo as `docs/EXCHANGE_REQUESTS.md`)
+| id | date | to | request | status | answer |
+|---|---|---|---|---|---|
+| R-001 | 2026-11-19 | scripting | `command_calls.csv`: at least one real call per command from the stock scripts (command, file, line, argc, args as written) | open | |
+| R-002 | 2026-11-19 | scripting | `callbacks.csv`: every callback function the stock scripts define (name, file, line, args) | open | |
+| R-003 | 2026-11-19 | scripting | `trace_names.csv`: one row per function you read in the exe (addr, exe_version, name, confidence, class, evidence); 11 names were taken from your snapshot of 2026-11-19 | open | |
+| R-004 | 2026-11-19 | scripting | `ingame_results.csv` after the owner has run the test map (statement, command, result, exe_version, date) | open | |
+| R-005 | 2026-11-19 | archive | `picks/`: `Tribes 1.40.655.zip` and `trorbs.zip` (the-flet `dynamix/t1/`; over 50 MB each, so your rule needs the owner's OK), and any other Tribes 1.x build, patch or demo | open | |
+| R-006 | 2026-11-19 | archive | `picks/`: `.pdb` for `Zed.exe` (1999-04-08) and `matilda2.exe` (1999-02-23); any `.map`, `.tds`, `.sym` beside a Dynamix tool | open | |
+| R-007 | 2026-11-19 | archive | `picks/`: Borland C++ 5.01 or a patched 5.02 (the compiler); Dynamix SDK, editor or tool documentation; Dynamix source files | open | |
+| R-008 | 2026-11-19 | archive | `manifest.csv` with each drop (your whole capture manifest), so builds are matched by sha256 | open | |
+| R-009 | 2026-11-19 | archive | `catalog_scripts.csv` for the scripting project: the community script, map and document collection with sha256 (it reads the collection through this list) | open | |
+| R-010 | 2026-11-19 | scripting | `docs_checked.csv` for the archive project: community documents you checked (document, sha256 as the archive holds it, claim, verdict, evidence) | open | |

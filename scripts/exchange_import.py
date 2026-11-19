@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Take the other two projects' drops from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
+
+Usage (repo root):  python3 -I scripts/exchange_import.py [ROOT] [--dry]
+  ROOT   the exchange folder, default /mnt/c/starsiege_exchange          --dry   say what would be done, change nothing
+It first runs scripts/exchange_check.py; a drop with errors is not imported. Then, by agreed file name (exchange_check.py --schemas):
+  from_scripting  trace_names.csv          rows read in 1.004 whose address is new are appended to tables/code_analysis_names.csv as
+                                           guesses, then scripts/retail_tables.py is rerun; the whole file is kept as
+                                           tables/from_scripting_trace_names.csv
+                  cs_command_reference.csv scripts/cs_reference_join.py -> tables/cs_command_reference_retail.csv
+                  command_calls.csv, callbacks.csv, ingame_results.csv, docs_checked.csv -> tables/from_scripting_<name>
+  from_archive    manifest.csv             tables/build_provenance.csv (our identified builds and holdings found in it by sha256)
+                  picks.csv + picks/       files copied to data/inbox_picks/from_archive/ after a sha256 check (never run);
+                                           identify them with pe_triage.py (skill `evidence-intake`)
+Everything taken in is evidence with a confidence, not truth. Afterwards: exchange_check.py --me reconstruction --mark, answer the
+open requests, rerun export_for_agents.py.
+"""
+import sys, os, csv, hashlib, shutil, subprocess, collections
+HERE = os.path.dirname(os.path.abspath(__file__))
+def rd(p): return list(csv.DictReader(open(p, newline='', encoding='utf-8', errors='replace')))
+def find(d, name):
+    for dd, _, fs in os.walk(d):
+        if name in fs: return os.path.join(dd, name)
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+def main():
+    a = [x for x in sys.argv[1:] if x != '--dry']; dry = '--dry' in sys.argv
+    root = a[0] if a else '/mnt/c/starsiege_exchange'
+    r = subprocess.run([sys.executable, '-I', HERE + '/exchange_check.py', root, '--me', 'reconstruction'], capture_output=True, text=True)
+    print(r.stdout.rstrip())
+    if r.returncode: sys.exit('the exchange folder has errors: nothing imported')
+    S, A = os.path.join(root, 'from_scripting'), os.path.join(root, 'from_archive'); did = []
+    p = find(S, 'trace_names.csv')
+    if p:
+        t = rd(p); have = {x['addr'].lower() for x in rd('tables/code_analysis_names.csv')}
+        new = [x for x in t if x['exe_version'].strip().startswith('1.004') and x['addr'].lower() not in have]
+        did.append('trace_names.csv: %d rows, %d new 1.004 names' % (len(t), len(new)))
+        if not dry:
+            shutil.copy2(p, 'tables/from_scripting_trace_names.csv')
+            if new:
+                raw = open('tables/code_analysis_names.csv', 'rb').read(); eol = '\r\n' if b'\r\n' in raw[:2000] else '\n'
+                with open('tables/code_analysis_names.csv', 'a', newline='', encoding='utf-8') as fh:
+                    w = csv.writer(fh, lineterminator=eol)
+                    for x in new: w.writerow([x['addr'], x['name'], x['confidence'], x['class'], x['evidence'] + ' [from the scripting project via the exchange folder; a guess, 1.004 address]'])
+                subprocess.run([sys.executable, '-I', HERE + '/retail_tables.py'], stdout=subprocess.DEVNULL)
+    p = find(S, 'cs_command_reference.csv')
+    if p:
+        did.append('cs_command_reference.csv: joined to retail')
+        if not dry: subprocess.run([sys.executable, '-I', HERE + '/cs_reference_join.py', p], stdout=subprocess.DEVNULL)
+    for n in ('command_calls.csv', 'callbacks.csv', 'ingame_results.csv', 'docs_checked.csv'):
+        p = find(S, n)
+        if p:
+            did.append('%s: %d rows -> tables/from_scripting_%s' % (n, len(rd(p)), n))
+            if not dry: open('tables/from_scripting_' + n, 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
+    p = find(A, 'manifest.csv')
+    if p:
+        ms = collections.defaultdict(list)
+        for x in rd(p): ms[x['sha256']].append(x)
+        out = set()
+        for tb, pc in (('tables/evidence_builds.csv', 'path'), ('tables/evidence_inbox.csv', 'path'), ('tables/holdings.csv', 'name')):
+            if not os.path.exists(tb): continue
+            for x in rd(tb):
+                for m in ms.get(x['sha256'], []):
+                    u = m['source_url']; out.add((x['sha256'], x[pc], x['size'], u.split('/')[2] if '://' in u else 'owner-contributed', m['date_utc'][:10]))
+        did.append('manifest.csv: %d entries, %d of our files found in it -> tables/build_provenance.csv' % (sum(len(v) for v in ms.values()), len({o[0] for o in out})))
+        if not dry:
+            with open('tables/build_provenance.csv', 'w', newline='') as fh:
+                w = csv.writer(fh, lineterminator='\n'); w.writerow(['sha256', 'our_path', 'size', 'source_host', 'date_fetched_utc']); w.writerows(sorted(out))
+    p = find(A, 'picks.csv')
+    if p:
+        dst = 'data/inbox_picks/from_archive'; n = bad = 0
+        for x in rd(p):
+            f = os.path.join(os.path.dirname(p), x['file'].replace('\\', '/'))
+            if not os.path.isfile(f): f = os.path.join(A, 'picks', os.path.basename(x['file']))
+            if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; continue
+            n += 1
+            if not dry: os.makedirs(dst, exist_ok=True); shutil.copy2(f, os.path.join(dst, os.path.basename(f)))
+        did.append('picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
+    print('--- import%s: %s' % (' (dry run)' if dry else '', 'nothing to import' if not did else ''))
+    for d in did: print('  ' + d)
+main()

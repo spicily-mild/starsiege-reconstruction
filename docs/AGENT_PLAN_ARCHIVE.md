@@ -1,59 +1,79 @@
-# Task page for the archive agent (reconstruction project, 2026-11-19; from your snapshot of 2026-11-19 10:06)
+# Instructions for the archive (preservation) project on this machine (from the reconstruction project, 2026-11-19, revised after reading your `CLAUDE.md`, `PLAN.md`, `MOVING.md` and settings in the snapshot of 2026-11-19 10:06)
 
-For the owner to hand over. It proposes how your work and the two other projects fit together (`THREE_PROJECTS.md` in the
-reconstruction repo has the whole picture). Your owner's instructions come first; nothing here overrides them.
+The owner hands this over. Your owner's instructions come first; nothing here overrides them. The whole picture:
+`/mnt/c/starsiege_exchange/from_reconstruction/both/docs/THREE_PROJECTS.md`. The exchange folder's rules: `/mnt/c/starsiege_exchange/README.md`.
 
-## 1. Yours
-Finding, capturing and organising what exists: sites, files, WARCs, the manifest (date, source, path, bytes, sha256), the
-full-text index, catalogues of maps, skins, mods, tools and documents, the wanted list, and the community's history (groups,
-squads, public handles). Lost community-made media come first (owner, 2026-11-19). You hold the one collection of community
-scripts, maps and documents; the scripting agent reads it there (of its 249 script archives you have 73 so far; see §5).
+## 0. Before the first session (owner)
+- Unpack `C:\starsiege_inbox\starsiege-preservation.tar.gz` to `/home/olli/claude/starsiege-preservation` in WSL (the path
+  your `docs/MOVING.md` expects; not inside the reconstruction's folders and not its review copy). Then MOVING.md, "On the new
+  machine": rebuild `.venv`, `verify.py` (0 missing, 0 changed), `selftest.sh`. The hook that blocks opted-out hosts is in
+  the project's `.claude/settings.json` and travels with the folder; the self-test confirms it before any fetch.
+- **Stop fetching on the old machine first** (your rule: capture jobs on one machine only).
+- First message: "Read `/mnt/c/starsiege_exchange/from_reconstruction/archive/docs/AGENT_PLAN_ARCHIVE.md` and do its §6."
 
-## 2. People and groups: your register stands as it is (owner, 2026-11-19)
-- The register (`data/groups.csv`, `docs/groups.md`, `docs/squad-tags.md`) is part of what is being saved: handles, clan and squad
-  names (some are one prominent person's name, or a fictional one), notable figures and their role, and the e-mail address a
-  person published with their handle for feedback and outreach, so that a solicited message can still reach a creator.
-  Persons and groups in one table is right. An earlier version of this page asked you to split it; that was the
-  reconstruction project's misreading and is withdrawn.
-- Doxxing stays strictly forbidden, and the owner's test is intent: nothing is shared with malicious intent. Memorials for
-  members who were ill or have died hold personal details shared out of respect: preserve them whole and with respect, in
-  their own context. Phone numbers and physical addresses are not published, nor is anything that was shared to harm
-  someone (the owner knows of none; if you meet one, do not repeat it and tell the owner). Your own rule that forum pages,
-  member lists and admin files stay private stays as it is. A count over your 27 tracked text files found no phone-like and no
-  postal-address lines (`contact_scan.py`, in the tools you get; it prints counts and line numbers, never the text).
-- You are the curator of the register; the other two projects send you names they meet (credits and lists inside game files,
-  script authors) with file and position, and may cite your entries.
-
-## 3. Not yours (so the work is not done twice)
-| leave to | what |
+## 1. Add this to your own `CLAUDE.md`
+```
+## The two sister projects and the exchange folder
+This project is one of three. The reconstruction project owns everything about what a binary is (build, version, compiler,
+contents of patches and installers); the scripting project owns what scripts do and the checking of scripting documents.
+This project owns what exists and where it came from, the catalogues, and the register of people and groups.
+Exchange: /mnt/c/starsiege_exchange (rules in its README.md). At the start of every session run
+  python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/exchange_check.py /mnt/c/starsiege_exchange --me archive
+and at the end write new results into from_archive/, rewrite its MANIFEST.csv last, and run the check again (RESULT: OK).
+Never write outside this project folder and from_archive/. Never read the other projects' working folders
+(/home/olli/claude/transfer/linux_kit/starsiege is the reconstruction: off limits, also for intake).
+People (owner, 2026-11-19): handles, names used in public, clan and squad names and the e-mail addresses published with a
+handle are history to keep. Nothing is shared with malicious intent; no phone numbers or physical addresses; memorials for
+members who were ill or have died are kept whole and with respect.
+```
+Points in your present instructions that need care on this machine (found in review):
+| present text | on this machine |
 |---|---|
-| reconstruction | saying what a binary is (build, version, compiler, date): send the sha256, get a row back. `docs/patches.md` calls `BaBuild.exe`/`VTList.exe` Borland "from their text only": confirmed (1998 runtime banner). `1.005test.exe` is identified there too |
-| reconstruction | reading patch installers, InstallShield cabinets and CD images: it gives you `rtpatch.py`, `iscab.py`, `iso_bin.py` (standard library only, nothing is run), so `innoextract`/`unshield` are not needed for those. The three official patch readmes (you list two as missing) come with them |
-| scripting agent | analysing what scripts do and checking scripting documents (your `docs/rock-scripts-notes.md` is that kind of work): you record that the files exist and where from; it records what they do and gives you "checked" marks for the catalogue |
+| MOVING.md: "hand the new machine's own collection to the `intake-collection` skill" | the collections here are the owner's folders in `C:\starsiege_inbox` (`starsiege archive\SS.PW`, `my scripts`), not the reconstruction's `data/` folder. What the reconstruction holds is listed for you in `holdings.csv` (1,516 files, 10 GB, with sha256) |
+| "never let free space drop below 3 GB"; `docs/PLAN.md` disk budget of 5.9 GB | the rule stays; the budget was the old machine's. Ask the owner for the figure here; disc images are no longer blocked by space |
+| "Ask the user before downloading any file over ~50 MB" | stays. The reconstruction's request R-005 (two Tribes zips, 83 and 109 MB) needs that OK |
+| tools "not installed (need the user's sudo): innoextract, unshield" | InstallShield 5 cabinets, RTPatch installers and raw CD images open with the reconstruction's `iscab.py`, `rtpatch.py`, `iso_bin.py` (in `from_reconstruction/archive/scripts/`; they only read). Inno Setup installers still need `innoextract` |
+| "do not touch the unused drives in this PC" | was about the old machine; here: stay inside your folder and `from_archive/` |
 
-## 4. Wanted by the reconstruction (fetch when met)
-| item | where you listed it | why |
+## 2. Yours
+Finding, capturing and organising what exists: sites, files, WARCs, the manifest, the full-text index, catalogues of maps,
+skins, mods, tools and documents, the wanted list, and the community's history. Lost community-made media come first (owner,
+2026-11-19). You hold the one collection of community scripts, maps and documents; the scripting project reads it through
+your `catalog_scripts.csv`.
+
+## 3. People and groups: your register stands as it is
+`data/groups.csv`, `docs/groups.md` and `docs/squad-tags.md` are part of what is being saved; persons and groups in one table
+is right (some group names are one prominent person's name, or a fictional one). You are the curator: the other two projects
+send you names they meet (credits and lists inside game files, script authors) with file and position, and cite your entries.
+Your own rule that forum pages, member lists and admin files stay private stays. A count over your 27 tracked text files
+found no phone-like and no postal-address lines (`contact_scan.py`; counts and line numbers, never the text).
+
+## 4. Left to the others (so the work is not done twice)
+| what | who | how |
 |---|---|---|
-| `Tribes 1.40.655.zip` (83 MB), `trorbs.zip` (109 MB) | the-flet `dynamix/t1/`, deferred as over 50 MB | Tribes builds are the reference for the shared engine; the Tribes demo you fetched was already useful |
-| other Tribes 1.x builds, patches, demos; Tribes or Darkstar source older than the public one | anywhere | same |
-| `.pdb` files for `Zed.exe` (1999-04-08) and `matilda2.exe` (1999-02-23); any `.map`, `.tds`, `.sym` beside a Dynamix tool | tool packs, editor kits | the debug builds are held, their symbols are not |
-| Borland C++ 5.01 or a patched 5.02 (the compiler) | vendor and abandonware archives | open compiler-behaviour cases |
-| Dynamix SDK, editor or tool documentation; more Dynamix source like `remapArt.cpp` | tool packs, the-flet `dynamix/ss/code/` | names and intent |
-Not needed for it (already held): the Players Council builds, the ATR builds, the retail discs, 1.003, 1.004, the Action Pack
-disc, the March 1999 demo, the official patch installers, the 15 deferred disc images unless one is a build not in that list.
+| saying what a binary is | reconstruction | look the sha256 up in `evidence_builds.csv` and `holdings.csv`. If it is there, the row is the answer. If not, copy the file into `from_archive/picks/` with a `picks.csv` row, purpose `identify`: identification needs the file, a hash is not enough |
+| reading patch installers, InstallShield cabinets, CD images | reconstruction | its tools are in `from_reconstruction/archive/scripts/`; the three official patch readmes (you list two as missing) are in `from_reconstruction/both/` |
+| what scripts do; checking scripting documents | scripting | you record that a file exists and where from; its `docs_checked.csv` gives you "checked" marks. Offer `docs/rock-scripts-notes.md` to it in your drop (`for` = `scripting`) |
 
-## 5. A collection the owner holds (seen 2026-11-19)
-The owner's SS.PW folder (4,023 files, 9.3 GB: installers and disc images, maps, skins, tools, books, music, recordings) has
-3,230 files (7.9 GB) that are not among the loose files of your snapshot by sha256 (members of your nested archives not
-compared). Ask the owner for it and take it in with your intake procedure; the reconstruction has its hash index.
+## 5. Wanted by the reconstruction (requests R-005 to R-009 in `from_reconstruction/REQUESTS.md`)
+Tribes 1.x builds (`Tribes 1.40.655.zip`, `trorbs.zip` first); `.pdb`/`.map`/`.tds` files for Dynamix tools (`Zed.exe`
+1999-04-08, `matilda2.exe` 1999-02-23); Borland C++ 5.01 or a patched 5.02; Dynamix SDK, editor or tool documentation and
+source like `remapArt.cpp`. Not needed for it: anything whose sha256 is in `holdings.csv`.
 
-## 6. What you give and get (exchange folder `C:\starsiege_exchange`, from WSL `/mnt/c/starsiege_exchange`; rules in its `README.md`; you write only into `from_archive/`)
-- You give: the manifest; the catalogue; files picked by hash on request.
-- You get: identification rows for binaries (`evidence_builds.csv`), `patch_notes.csv`, the readmes, the reader tools, the
-  hash-index tools (`inbox_index.py`, `inbox_nested.py`), `contact_scan.py`, and on request names found inside game files (credits, server and
-  squad lists in scripts and recordings) with file and offset, for the register.
+## 6. First session
+1. Run the check (§1). Read the files it lists for you; then `--mark`.
+2. Add the block to `CLAUDE.md`; bring `docs/PLAN.md` up to date with `docs/HANDOFF.md`; commit.
+3. Take in the owner's SS.PW folder with your intake procedure: 3,230 of its 4,023 files (7.9 GB) are not among the loose
+   files of your snapshot by sha256, among them 176 of the 249 script archives the scripting project works from.
+4. Write your first drop into `from_archive/` (columns: `exchange_check.py --schemas`):
+   | file | request | note |
+   |---|---|---|
+   | `manifest.csv` | R-008 | your whole capture manifest |
+   | `catalog_scripts.csv` | R-009 | scripts, maps and documents the scripting project reads: path, sha256, bytes, kind, title, author |
+   | `picks.csv` + `picks/` | R-005 to R-007 | copies of requested files (copy, never move); `purpose` = requested, identify or offered |
+   | `docs/rock-scripts-notes.md` | | for the scripting project |
+5. `MANIFEST.csv` last; run the check: `RESULT: OK`.
 
 ## 7. Keep as it is
-The manifest, the WARC files with indexes, the opt-out hook (register it again after the move, before any fetch), the
-full-text index. Bring `docs/PLAN.md` up to date with `docs/HANDOFF.md`. The 5.9 GB disk rule came from the old machine;
-ask the owner for the new figure.
+The manifest, the WARC files with indexes, the opt-out hook, the full-text index, the capture rules. Backup: the
+reconstruction writes git bundles to `C:\starsiege_backup`; your owner's decision "no backups yet" stands until changed.

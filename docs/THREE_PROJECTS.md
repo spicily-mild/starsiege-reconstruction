@@ -60,7 +60,13 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 - Each project lives in its own folder and never reads or writes another's working tree. The two review copies under this
   repo's `data/inbox_extract/` are this project's record of the snapshots, not a place to work in.
 - One exchange folder outside all three, on the Windows drive so that Windows and WSL sessions both reach it:
-  `C:\starsiege_exchange` with `README.md` (the rules), `from_reconstruction/`, `from_scripting/`, `from_archive/`. Each project writes only into its own folder and reads the other two. Every drop has a `MANIFEST.csv`
+  `C:\starsiege_exchange` with `README.md` (ten rules; source `docs/EXCHANGE_README.md`), `from_reconstruction/`,
+  `from_scripting/`, `from_archive/`.
+- **The protocol (added in the working-together review, §9):** a drop is files first and `MANIFEST.csv` last; requests have
+  ids (`R-`, `S-`, `A-` plus a number) in each project's `REQUESTS.md` (ours: `docs/EXCHANGE_REQUESTS.md`); agreed file names
+  have agreed columns; each project records what it has read in its `SEEN.csv`. One tool checks all of it for all three:
+  `scripts/exchange_check.py ROOT --me <project>` (new files for you, open requests for you, `RESULT: OK` or the errors).
+  This project takes drops in with `scripts/exchange_import.py` (skill `inbox-intake`, step 6). Each project writes only into its own folder and reads the other two. Every drop has a `MANIFEST.csv`
   (file, for whom, bytes, sha256, what) and each folder a `REQUESTS.md` (date, to whom, question, status) for questions.
 - This project's drop is built by `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`:
   51 files, 0.9 MB on 2026-11-19 (the 48 approved files plus this page and the two task pages), with `REQUESTS.md`. It refuses anything under `recon/`, `tribes/` or `data/` (except the published patch readmes) and
@@ -74,12 +80,14 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 ## 6. Running them on this machine: practical notes
 - Unpack fresh copies from `C:\starsiege_inbox` (`starsiege-preservation.tar.gz`, `claude_ss_skill.7z`) into their own
   folders outside this repo; both carry their git history.
-- Archive agent: its `.venv` must be recreated (`docs/MOVING.md`, `scripts/move-to.sh` in its tree); its hook that blocks
-  opted-out hosts must be registered again in the new place before any fetch; its disk rule (5.9 GB usable) came from the
-  old machine, here 935 GB are free, so the deferred large files are no longer blocked by space (still the owner's OK).
-  It fetches from the internet: keep its permissions to its own folder and the exchange folder.
-- Scripting agent: the loose files beside its `starsiege/` folder are stale by its own README; this project's old files inside
-  `starsiege/` (overlap 1) can go once it has the exchange tables.
+- Archive agent: to `/home/olli/claude/starsiege-preservation` in WSL (the path its `docs/MOVING.md` expects); `.venv` is
+  rebuilt, then its `verify.py` and `selftest.sh`. Its hook that blocks opted-out hosts is in the project's own
+  `.claude/settings.json` and travels with the folder (an earlier version of this page said it had to be registered again:
+  wrong). Fetching stops on the old machine first. Its disk budget (5.9 GB) was the old machine's; here about 925 GB are
+  free. It fetches from the internet: keep its permissions to its own folder and the exchange folder.
+- Scripting agent: its `starsiege\` folder to e.g. `C:\starsiege-scripting`; it was built for Claude Code on Windows
+  (`python -I`, a lint hook that calls `python`), which works with the exchange folder as it is; in WSL the hook needs
+  `python3`. The loose files beside `starsiege\` are stale by its own README.
 - All three share one token limit. Suggested order when it matters: the archive agent when something online is at risk,
   otherwise the reconstruction (primary line); the scripting agent's most valuable next step (the test map) costs the owner's
   time, few tokens.
@@ -101,3 +109,25 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
    its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)
 4. Which project gets the tokens when two want to run.
+5. The `starsiege-re-workflow` skill in the claude.ai account: remove it? (§9, 3)
+6. The archive project's request for the owner's OK on the two Tribes zips (83 and 109 MB), and the free-space figure for this machine.
+7. Backups of the two other projects (§9, 11).
+
+## 9. Review: can the three work together? (2026-11-19, after reading both projects' own instruction files)
+Found by reading `CLAUDE.md`, the plan and the settings of each snapshot, and by testing the exchange tools against a made-up
+folder with faults in it (a missing column, an unlisted file, a wrong sha256: all reported; nothing imported while a drop has
+errors). Each finding has its fix in the instruction pages (`AGENT_PLAN_SCRIPTING.md`, `AGENT_PLAN_ARCHIVE.md`).
+| # | finding | fix |
+|---|---|---|
+| 1 | The scripting project's `CLAUDE.md` still says "Starsiege reverse-engineering project", sends a new session to the matching README, calls patched 1.004 "the project target" and ends "ask the owner which track". A restarted session would not know it is the scripting project | a block for the top of its `CLAUDE.md` (its page §1) |
+| 2 | It is told to clone the Tribes source and rebuild Tribes-derived indexes, while its documents are meant for readers | not needed after the split; engine questions come here as requests. Only this project handles Tribes source |
+| 3 | Its `starsiege-re-workflow` skill is in the owner's claude.ai account and is offered in this project's sessions too, with the old routine and 1.004 addresses | not used here (`CLAUDE.md`); the owner removes it from the account or the scripting project replaces it |
+| 4 | The archive project's `MOVING.md` ends with "hand the new machine's own collection to intake". On this machine that could be read as this repo's `data/` | its page §1: the collections are the owner's inbox folders; what we hold is given as `tables/holdings.csv` (1,516 files, 10 GB, sha256) |
+| 5 | "Send the sha256, get the identification" only works for files we already hold | its page §4: look up the sha256 first; otherwise the file comes in `picks/` with purpose `identify` |
+| 6 | Requests could not be matched to answers; a half-written drop looked like a whole one; nobody could see whether a drop had been read | ids, manifest written last, `SEEN.csv`, one checker for all three (§5) |
+| 7 | File names and columns were described in prose only, so each import would have needed a new one-off script | agreed names and columns in `exchange_check.py --schemas`; this project's `exchange_import.py` reads exactly those |
+| 8 | Two requests of ours are over the archive project's 50 MB rule (the Tribes zips) | stated in R-005: it needs the owner's OK there |
+| 9 | Windows `python` and Linux `python3`, CRLF and LF, `\` and `/` in paths | the tools are standard library only, read both line endings and both separators; manifests use `/` |
+| 10 | The three share one token limit and nothing tells a session that another is running | not solved by tooling: the owner starts them; each project's handoff file says in one line what it dropped and what it waits for |
+| 11 | Backups differ: this project writes bundles to `C:\starsiege_backup`; the scripting project plans an off-machine copy; the archive project has none by the owner's decision; everything is on one physical disk | owner's decision (§8) |
+| 12 | Inno Setup installers: no project can open them without `innoextract` (ours reads InstallShield 5, RTPatch and CD images only) | stated on the archive page; the owner installs `innoextract` if wanted |

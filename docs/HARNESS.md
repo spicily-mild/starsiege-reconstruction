@@ -178,3 +178,13 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   triage and the comparison with every earlier pass, one table printed (25 lines per section) and the full report in
   `work/inbox_NAME_report.txt`. It replaces the inline comparisons of the first two passes. Run it in the background and wait for
   the notification; never wait with `pgrep -f ... | tail --pid` (it matches the waiting shell and hangs).
+- **Exchange with the two other projects** (`/mnt/c/starsiege_exchange`; rules `docs/EXCHANGE_README.md`; skill `inbox-intake` step 6):
+  - `scripts/exchange_check.py ROOT --me reconstruction [--mark] [--all] [--schemas]`: validates all three `from_*` folders (manifest,
+    sizes, sha256, unlisted files, agreed columns, source-like lines, phone-like lines), lists what is new for us and the requests
+    open for us. Exported to the others; all three use the same check.
+  - `scripts/exchange_import.py [ROOT] [--dry]`: takes the agreed files into `tables/` (`trace_names.csv` into
+    `code_analysis_names.csv` as guesses, the command reference through `cs_reference_join.py`, the manifest into
+    `build_provenance.csv`, picks into `data/inbox_picks/from_archive/`). Imports nothing while a drop has errors.
+  - `scripts/export_for_agents.py OUT`: now also writes the folder's `README.md` and our `REQUESTS.md` from `docs/EXCHANGE_*.md`.
+  - `tables/holdings.csv` (from `data/holdings_index.csv`, made with `inbox_index.py` over `data/archive iso cd_images builds
+    patches`): rebuild it when files are added there, so the archive project sees what we hold.

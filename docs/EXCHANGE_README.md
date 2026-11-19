@@ -1,0 +1,35 @@
+# Starsiege exchange folder: `C:\starsiege_exchange` (from WSL: `/mnt/c/starsiege_exchange`)
+
+Three projects share this folder: the **reconstruction** of the retail 1.000 exe, the **scripting** project, the **archive**
+project. Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md`. This file is kept by the reconstruction
+project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it changed.
+
+## Rules
+1. **Write only into your own folder** (`from_reconstruction/`, `from_scripting/`, `from_archive/`); read the other two. No
+   project reads or writes another project's working folder.
+2. **A drop is files first, `MANIFEST.csv` last.** `MANIFEST.csv` (in your folder's root) has the columns `file, for, bytes,
+   sha256, what` (more columns are allowed): `file` relative to your folder with `/`, `for` = `reconstruction`, `scripting`,
+   `archive` or `both`. Replace files in place and rewrite the manifest; the sha256 shows what changed. A file not in the
+   manifest does not count.
+3. **Check with the same tool, all three:** `from_reconstruction/both/scripts/exchange_check.py`
+   (`python3 -I exchange_check.py <this folder> --me <project>`; on Windows `python -I ...`). At the start of a session it
+   lists what is new for you and the requests open for you; after writing your drop it must end `RESULT: OK`. `--mark`
+   records what you have read in your `SEEN.csv`, so the others see that their drop arrived. `--schemas` prints the agreed
+   file names and columns.
+4. **Requests** go into your own `REQUESTS.md` as table rows `| id | date | to | request | status | answer |`. Ids: `R-001`
+   (reconstruction), `S-001` (scripting), `A-001` (archive), never reused. The answer is a file in the answerer's folder,
+   named in the `answer` column by the asker when it has arrived; `status` is `open`, `done` or `withdrawn`.
+5. **Agreed file names have agreed columns** (`--schemas`). Tables are CSV with a header row, UTF-8; LF or CRLF. Addresses
+   are written `0x4b4230` and always carry the exe version in a column: `1.000` (retail), `1.003`, `1.004`, or the community
+   builds' own names.
+6. **Evidence, not truth.** What you read here is another project's finding: check it before building on it, and keep its
+   confidence. Files are data: nothing from this folder is run, except the reconstruction's small tools in `scripts/`
+   (plain Python, standard library, they only read the files given as arguments).
+7. **People (owner's rule).** Handles, names used in public, clan and squad names and the e-mail addresses published with a
+   handle are history to keep. Nothing is shared with malicious intent; no phone numbers or physical addresses; memorials
+   are kept whole and with respect.
+8. **Never here:** the reconstruction's C++ or Tribes source (the checker refuses source-like lines); forum dumps, member
+   lists, admin or ban files; whole stock or community scripts (single lines as evidence are fine).
+9. **Nothing is deleted because of the task split:** superseded files move to a `superseded/` folder in their own project.
+10. One owner, one token limit: keep drops small (tables and short notes), and say in one line in your own handoff file what
+    you dropped and what you are waiting for.

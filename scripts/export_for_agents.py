@@ -8,10 +8,12 @@ Usage (repo root): python3 -I scripts/export_for_agents.py OUTDIR [--list]
 Each file is checked before it is copied: a file is REFUSED when it lies under recon/, tribes/ or data/ (except the patch readmes,
 which are Dynamix's published texts), or when a text line looks like quoted C/C++ source (#include, a `::` definition with a
 brace, `class X :`), or names a path under recon/ or tribes/. Refused files are listed; fix or drop them, do not force them.
-Writes OUTDIR/MANIFEST.csv (file, for, bytes, sha256, what) so the receivers can see what changed between exports.
+Writes OUTDIR/MANIFEST.csv last (file, for, bytes, sha256, what, changed), copies docs/EXCHANGE_REQUESTS.md to OUTDIR/REQUESTS.md and,
+when OUTDIR is the real from_reconstruction folder, docs/EXCHANGE_README.md to the exchange folder's README.md. Check the result
+with scripts/exchange_check.py.
 Future uses: rerun after every session that changes a listed table; extend SETS when a new table is worth sharing.
 """
-import sys, os, re, csv, hashlib, glob, shutil
+import sys, os, re, csv, hashlib, glob, shutil, time
 SETS = [  # (for, path or glob, what)
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
@@ -26,6 +28,8 @@ SETS = [  # (for, path or glob, what)
  ('both', 'docs/THREE_PROJECTS.md', 'the three plans compared, who owns what, how to exchange'),
  ('archive', 'docs/AGENT_PLAN_ARCHIVE.md', 'task page for the archive agent (the owner hands it over)'),
  ('scripting', 'docs/AGENT_PLAN_SCRIPTING.md', 'task page for the scripting agent (the owner hands it over)'),
+ ('both', 'scripts/exchange_check.py', 'checks the exchange folder and shows what is new for you; run it at the start of every session'),
+ ('archive', 'tables/holdings.csv', 'every archive, image, build and patch file the reconstruction holds: name, size, sha256'),
  ('both', 'tables/patch_notes.csv', 'the official patch notes 1.002-1.004, one row per note, with the functions they touch'),
  ('both', 'data/patches/readmes/**/*', 'the three official patch readmes, extracted byte-exact from the patch installers'),
  ('archive', 'tables/evidence_builds.csv', 'identification of every exe/dll held: sha256, protocol string, compiler banner, build date strings, classes'),
@@ -53,12 +57,15 @@ def main():
         for f in files:
             why = check(f)
             if why: refused.append((f, why)); continue
-            b = open(f, 'rb').read(); rows.append((f, who, len(b), hashlib.sha256(b).hexdigest(), what))
+            b = open(f, 'rb').read(); rows.append((f, who, len(b), hashlib.sha256(b).hexdigest(), what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(f)))))
             if not dry and out:
                 d = os.path.join(out, who, os.path.dirname(f)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
     if not dry and out:
-        w = csv.writer(open(os.path.join(out, 'MANIFEST.csv'), 'w', newline=''), lineterminator='\n')
-        w.writerow(['file', 'for', 'bytes', 'sha256', 'what']); w.writerows(rows)
+        if os.path.exists('docs/EXCHANGE_REQUESTS.md'): shutil.copy2('docs/EXCHANGE_REQUESTS.md', os.path.join(out, 'REQUESTS.md'))
+        if os.path.basename(out.rstrip('/')) == 'from_reconstruction' and os.path.exists('docs/EXCHANGE_README.md'):
+            shutil.copy2('docs/EXCHANGE_README.md', os.path.join(os.path.dirname(out.rstrip('/')), 'README.md'))   # the folder's rules, kept in this repo
+        with open(os.path.join(out, 'MANIFEST.csv'), 'w', newline='') as fh:    # written last: a reader never sees half a drop as valid
+            w = csv.writer(fh, lineterminator='\n'); w.writerow(['file', 'for', 'bytes', 'sha256', 'what', 'changed']); w.writerows(rows)
     print('%d files, %d B %s; refused %d' % (len(rows), sum(r[2] for r in rows), 'listed' if dry or not out else 'written to ' + out, len(refused)))
     for f, why in refused: print('  REFUSED %s: %s' % (f, why))
 main()
