@@ -217,3 +217,4 @@ recon/simobjects/code/SimPlaceContainer.cpp 5b227c 6f5950
 recon/sim/code/simTerrain.cpp 56bfa4 6eaa00
 recon/core/code/volstrm.cpp      562568 6e9ff8
 recon/simobjects/code/MissionEditor.cpp 699ca0 718d20
+recon/simgui/code/simGuiComboBox.cpp 5cd388 6f9d14

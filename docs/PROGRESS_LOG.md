@@ -831,3 +831,4 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
 - simGuiPersTags swapped in (its three type descriptors now carry 1999 sizes). check_state --full ALL CHECKS PASSED,
   209 files, 803203 B = 28.95% of game code; reloc pages 84 of 84.
 - The Tribes simGuiScrollCtrl.cpp uses the removed members; its 1999 version computes thumb positions as ints (to do).
+- simGuiComboBox swapped in (22/22; O3 `.sae` literal, data address its ComboPopUp data communal 0x6f9d14), 210 files, 804919 B = 29.01% of game code; --full ALL CHECKS PASSED, reloc pages 84 of 84.
