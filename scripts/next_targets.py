@@ -24,6 +24,10 @@ for l in open(ROOT + '/tools/swaps.txt'):
         r = re.search(r'parked \((.*)\): recon/', l); parked[m.group(1).lower()] = r.group(1) if r else '?'
     else: swapped.add(m.group(1).lower())
 
+# Tribes files that are copies of another file; retail has the code once, under the other name (2026-11-19: gbase = Core base.cpp)
+SAME_AS = {'gbase': 'base'}
+swapped |= {k for k, v in SAME_AS.items() if v in swapped}
+
 F = {}
 def add(name, verdict, size, rsize, src):
     f = F.setdefault(name, dict(ex=0, exb=0, d=0, db=0, u=0, src=src))

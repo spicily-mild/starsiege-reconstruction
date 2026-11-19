@@ -1936,3 +1936,9 @@ its BSS globals were never symbols for the delinked code; references from delink
 delinked anchor within 64 KB below. Swapping gOGLFn removed the last such anchor below p_funcs' `GFXMetrics` (0x83f134): 19
 references from Glide code lost their relocations (`absolute references with no symbol: 19`, header byte 0x2a4 differs). The
 BSS publics are now added after placement; the full check passes with all 261 files.
+
+## 2026-11-19, fifteenth session (3): gbase is Core base.cpp (no new swap)
+`Dgfx/code/gbase.cpp` is a copy of `Core/code/base.cpp` (Phoenix_Assert); retail has the code once, at 0x55b1fc, and
+`recon/core/code/base.cpp` has been swapped there for sessions with the same 1999 forms (assert.log, 1024-byte buffer, log first,
+no FlushFileBuffers). The back-port reached WHOLE but its placement check failed on base.obj's BSS (same addresses); the copy was
+deleted and `scripts/next_targets.py` now maps such duplicates (`SAME_AS`) so they are not offered again.
