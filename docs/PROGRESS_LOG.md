@@ -1584,6 +1584,14 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   inside it). When a DIFF says only "length", check where retail's next function really starts.
 - Gate: check_state --full ALL CHECKS PASSED, 255 recon files.
 
+## 2026-11-19, thirteenth session (10): LSPlugin and LS_IO back-ported and swapped in (257 files; matching 1,070,320 B = 38.580%)
+- LSPlugin: the 1.000 exe has no "LS::" string; the 1999 commands are "LSCreate" ... "LSEditor" (literals 0x6ffc1c-0x6ffc62), the
+  nine newer ones are absent, and each case prints "<cmd>: Must first exec LSCreate" itself (LSTextures/LSScript reuse the LSRules
+  text). atoi_ex/boolify are not in the 1999 file. 2/2 WHOLE `_TEXT 5f4758 _DATA 6ffc04`.
+- LS_IO: parseScript has one argument (as recon/include/LS.h) and calls clear() every time. 3/3 WHOLE `_TEXT 5ee73c _DATA 6fe748`
+  (the file is Latin-1: edit it with encoding='latin-1').
+- Gate: check_state --full ALL CHECKS PASSED, 257 recon files.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
