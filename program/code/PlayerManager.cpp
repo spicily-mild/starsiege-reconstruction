@@ -1223,6 +1223,10 @@ void PlayerManager::cycleToNextMission()
 }
 
 // reconstruction (retail 1.000, 0x41e00c, 6,660 B). Name: retail (vtable override). Structure from Tribes' sibling.
+// OPEN (thirteenth session): register choice only (funcdiff -S 97.1%). BCC32 registers only the ~30 best-weighted candidates of
+// the whole function (BORLAND_QUIRKS C25), so the squad loop losing edi/ebp is decided by variables of other cases. Probes in
+// PROGRESS_LOG "thirteenth session": early `break`s for `rep->vehicleData`/`vehicle` move the ranking (-S 97.6%, 6,606 B) but
+// register `vehicle`, which retail keeps on the stack.
 bool PlayerManager::processEvent(const SimEvent *event)
 {
    switch (event->type)
