@@ -285,3 +285,5 @@ recon/gfx/code/b_blit.asm 63a530
 recon/gfx/code/rn_fill.asm 63be1c
 recon/gfx/code/p_txrc.asm 6393e0
 recon/gfx/code/l_raster.asm 645680
+# parked (code identical; its dup (?) arrays at 0x70dba0-0x70e314 hold 1,578 nonzero bytes of 1999 linker leftovers (DDRAW.DLL strings, offset tables) that a fresh link cannot reproduce: owner question, mask or literal bytes): recon/gfx/code/p_rastdc.asm 63fb10
+# parked (code identical; its dup (?) arrays from 0x7049b8 hold 4,623 bytes of 1999 linker leftovers (DDRAW.DLL strings first), as p_rastdc: owner question, mask or literal bytes): recon/gfx/code/p_scane.asm 638404

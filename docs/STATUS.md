@@ -8,8 +8,8 @@ Nothing in progress. This session: gOGLSfc, gOGLFn, simLight whole, simObjectPer
 `class_vtable.py`, `reloc_diff.py`; 17 assembler modules swapped in and T1 done after the handoff (PROGRESS_LOG fifteenth (1)-(7)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 280 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 18:50, 281 swapped files): PASS, identical outside .reloc
+- swaps.txt: 280 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 18:54, 281 swapped files): PASS, identical outside .reloc
 - from source: 281 files: 1135472 B = 40.93% of game code, 159545 B = 38.09% of game data from source
 - status table: functions: functional 59, lib 701, matching 5985, unstarted 6649
 - status table: BYTES matching: 1141485 of 2774280 reconstructable (41.145%); libraries (linked from the original .lib) 54008 B excluded
@@ -42,8 +42,8 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
 1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
    PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
-2. **Assembler leftovers:** p_rastdc and p_scane (code identical, data not found in retail: the 1999 tables differ; compare with
-   `retdata.py` at the address their code refers to), then the asm files not found at all (PROGRESS_LOG fifteenth (7)). T1 is done.
+2. **Assembler leftovers:** p_rastdc and p_scane wait on owner question (4) below (10.9 KB of identical code); then the asm files not
+   found at all (PROGRESS_LOG fifteenth (7)). T1 is done.
 3. **simVolumetric (35/40) and simCoordDB (38/42):** gaps beside BitSet16 locals (thirteenth (3)); findIntersections helper 0x57d484.
 4. **Starsiege-only files (the bulk of what is left, PRESERVATION_PLAN §5):** pick a class with `class_vtable.py CLASS` (its virtuals
    and sizes), then the method of M5b (E1). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
@@ -66,6 +66,8 @@ Never cite those two columns as evidence; wait for the corrected run. No request
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?
 (3) At the token limit: highest percentage or widest readable coverage of Starsiege-only code? (PRESERVATION_PLAN §5).
+(4) p_rastdc/p_scane: their `dup (?)` arrays hold 1999 linker leftovers (PROGRESS_LOG fifteenth (8)). Mask those ranges as
+uninitialised, or write the leftover bytes into the private copy as data?
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section). Remove the old `starsiege-re-workflow` skill from the claude.ai account (no replacement needed there: THREE_PROJECTS §2, 8).
 **Disk:** about 925G free.

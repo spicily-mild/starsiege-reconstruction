@@ -1981,3 +1981,11 @@ delinker places it from the code's own references). g_timer was dropped: it has 
 spans two modules); 18 rows split, total bytes unchanged (2,828,288 B). Matching 40.174% -> 41.145% (1,141,485 B) with these swaps.
 Still open among the asm modules: p_rastdc (code identical, 1,712 B data not found), p_scane (code identical, 8,420 B data not
 found), and the modules not found at all (p_rastn, c_raster, rn_filln, r_raster, m_atan, m_atrig, ...): 1999 versions differ.
+
+## 2026-11-19, fifteenth session (8): p_rastdc and p_scane parked: 1999 linker leftovers in their uninitialised arrays
+Both assemble to retail's code byte for byte and their data matches up to the arrays declared `dup (?)`. TASM writes no bytes for
+`?`; in retail those ranges hold leaked ILINK32 memory (both start with `DDRAW.DLL`, `DirectDrawCreate`, then offset tables):
+p_rastdc 1,578 nonzero bytes in 0x70dba0-0x70e314 (its code refers to addresses up to 0x70e310, so the range is its own), p_scane
+4,623 from 0x7049b8. A fresh link leaves zeros, so the swap fails only on those bytes. **Owner question:** count them as linker
+leftovers (add the ranges to the uninitialised mask, like the 541 header bytes), or write the retail bytes into a private copy as
+initialised data (exact bytes, but not the 1999 text). About 10.9 KB of identical code waits on it.
