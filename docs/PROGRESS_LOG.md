@@ -690,6 +690,19 @@ with the details; `HANDOFF_MATCHING.md` is the curated summary.
     placed on a string inside these files' data (grdHeight at 0x6fd965 = grdHRLM's data + 37). With O3 modelled they pass placement.
   `check_state --full`: ALL CHECKS PASSED, 206 files, 760985 B = 27.43% of game code; `reloc_pages.py`: 78 of 78.
 
+- **MissionEditor swapped in, 71 of 71 (2026-11-18, eighth session).** Two functions were left; both are 1999 differences from retail:
+  - `RenderImage::render` 0x69d334: retail reads the byte 0x6ed60e into a local, clears it, and writes the local back after the
+    loop (0x69d345-0x69d351, 0x69d670). `xref.py 0x6ed60e`: the only other users are the two writes in the container render
+    context's render function 0x57b2c4 (1 on entry, 0 at 0x57b9bb). The byte follows `SimGame::isPlayback` (0x6ed60c) and
+    `SimGame::isRecording` (0x6ed60d), so it is a third `SimGame` static that Tribes no longer has (Tribes: the context member
+    `notRenderingContainers` and `SimRenderQueryImage::containerRenderQuery`). Declared in a private `recon/include/simGame.h` as
+    `isContainerRender`; **the name is a guess**. simGame.cpp itself is not ported, so its definition is still retail's bytes.
+  - `onCommand` 0x69dbfc: the macro-save message box names the class with `typeid(*obj).name()` (0x69e052-0x69e078, quirk C8),
+    as `handleItemNameChange` does; Tribes calls `getClassName()`.
+  - The vtable count difference noted before (201 slots compiled, 178 in the retail table) was not a difference: all 408 slots
+    `vtable_check.py` compares agree, and the file relinks identically; the retail table's count is short.
+  `check_state --full`: ALL CHECKS PASSED, 207 files, 788537 B = 28.42% of game code; `reloc_pages.py`: 84 of 84.
+
 ## 2026-11-18: paragraphs of STATUS.md about the sixth session, moved here at the seventh session's handoff
 **Handoff (2026-11-18, end of the sixth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 All packages of `docs/WORK_PACKAGES.md` meant for the cheaper model are done (A3, B1, B2, C1 with result no-go, C2, D1, D2, D3), each

@@ -3,20 +3,20 @@
 **Eighth session (2026-11-18), in progress.** Done and committed: E2 solved as quirk O3 (retail has no `_DATA` for an object whose
 `_DATA` nothing references; the relink leaves it out, owner's decision), 15 files in (186 -> 201); ILINK32 record limit found and
 avoided (quirk L8); simTerrain in, 62 of 62 (202); simPalette (1999 message text), redbook, grdHRLM,
-simInteriorGrouping in (206); `port_file.py` and `relink_triage.py` explain data and linker failures now. `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
+simInteriorGrouping in (206); MissionEditor in, 71 of 71 (207; a third `SimGame` static flag, name guessed); `port_file.py` and `relink_triage.py` explain data and linker failures now. `check_state --full` ALL CHECKS PASSED on the committed state. Owner's rule change on Tribes quotes is in
 `CLAUDE.md`. Before that: **Handoff (2026-11-18, end of the seventh session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state, re-run at handoff: ALL CHECKS PASSED, 186 files in
 one relink, identical to retail outside `.reloc`. Both repos are committed, nothing is pushed. Nothing is in progress.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 205 active, 9 parked | swaps_batch_wip.txt: 205 active, 9 parked
-- last relink (2026-11-18 18:58, 206 swapped files): PASS, identical outside .reloc
-- from source: 206 files: 760985 B = 27.43% of game code, 72273 B = 17.26% of game data from source
-- status table: functions: lib 701, matching 4247, unstarted 8428
-- status table: BYTES matching: 721090 of 2774280 reconstructable (25.992%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 206 active, 9 parked | swaps_batch_wip.txt: 206 active, 9 parked
+- last relink (2026-11-18 19:04, 207 swapped files): PASS, identical outside .reloc
+- from source: 207 files: 788537 B = 28.42% of game code, 75553 B = 18.04% of game data from source
+- status table: functions: lib 701, matching 4316, unstarted 8359
+- status table: BYTES matching: 748642 of 2774280 reconstructable (26.985%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 78, same order as retail: 78
+- reloc pages fully inside recon files 84, same order as retail: 84
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §0a).
 
@@ -35,8 +35,6 @@ is reference only. Work in small chunks (one result, full check, commit). High-v
   `tool_index.py`, multi-file `try_variants.py` (`docs/HARNESS.md`, last section). Backport and handoff skills rewritten for them.
 
 **Parked near misses** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`).
-- MissionEditor, 69 of 71: `RenderImage::render` 0x69d334, `onCommand` 0x69dbfc; `vtable_check.py MissionEditor`: 201 slots
-  compiled, 178 in retail (look at the base classes first).
 - toolPlugin, 51 of 53: quirk C10 (phantom stack space; depends on the code before the function). No effect: const/sized/
   reordered `seps`, removing statements, comment padding, file name, the macro's literal concatenation.
 - simCoordDB, 38 of 42: both `DimensionList::findIntersections` are another algorithm in 1999 (helper 0x57d484).
@@ -49,7 +47,7 @@ NAME --disp-all`, then `xref.py --member`.
 **Next (in order).**
 1. DONE this session: O3 and the files that waited on it (PROGRESS_LOG, eighth session).
 2. DONE this session: simTerrain (original `findObject` line; no `gRenderSimTerrain` in 1999).
-3. MissionEditor (vtable difference, then the two functions).
+3. DONE this session: MissionEditor.
 4. simContainer (5 to fix), then the top of `next_targets.py`; simCoordDB's 1999 `findIntersections`.
 5. The two open layouts above (simGuiComboBox, tedwindow).
 6. Move the earlier 1999 differences (prose in `HANDOFF_MATCHING.md` §6 and PROGRESS_LOG) into `tables/differences_1999.csv`;
