@@ -140,7 +140,7 @@ public:
    ClientRep *findClient(int id);             // 0x41d760
 };
 
-static bool teamScoreBoard = false;      // 0x6b76b8 (GUESS 0.3: gates every team-column path)
+static bool teamPlay = false;            // 0x6b76b8: $server::TeamPlay (ESCSDelegate::onAdd; name GUESS 0.6; was teamPlay)
 
 // reconstruction (retail 1.000, 0x41bef4, 220 B). Name GUESS (0.5).
 void PlayerManager::clearScoreBoard()
@@ -208,7 +208,7 @@ void PlayerManager::initScoreBoard()
       for (i = 0; i < clients.size(); i++)
          clients[i]->scores.alloc(numPlayerColumns);
 
-   if (teamScoreBoard)
+   if (teamPlay)
    {
       for (n = 1; ; )
       {
@@ -270,7 +270,7 @@ void PlayerManager::onScoreEvent(ScoreEvent *ev)
       if (cr)
          ev->apply(&cr->scores);
    }
-   else if (teamScoreBoard)
+   else if (teamPlay)
       ev->apply(&teams[ev->id]);
 }
 

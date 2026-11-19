@@ -29,12 +29,12 @@ public:
 class HudMapViewOffsetEvent : public SimEvent
 {
 public:
-   Point2I offset;                       // +0x20, guessed name (confidence 0.3): x and y sent as 4-byte values. One Point2I,
+   Point2F offset;                       // +0x20, guessed name (confidence 0.3): x and y sent as 4-byte values. One Point2F,
                                          // not two ints: the inline constructor in retail 0x41b9e8 copies it as one struct
 
    HudMapViewOffsetEvent() {}
    // inline in retail 0x41b9e8 (PlayerManager_wpma.cpp): guaranteed, ordered, to the PlayerManager of `managerId`
-   HudMapViewOffsetEvent(int managerId, Point2I _offset)
+   HudMapViewOffsetEvent(int managerId, Point2F _offset)
    {
       type = 0x46e;
       flags.set(SimEvent::Guaranteed);

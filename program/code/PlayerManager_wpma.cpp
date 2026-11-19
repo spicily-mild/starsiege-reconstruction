@@ -74,7 +74,7 @@ public:
    void scheduleMessage(SimTime delay);  // 0x41b8a8
    void queueMessage(const char *msg);   // 0x41b940
    void dequeueMessage();                // 0x41b9a0
-   void setMapViewOffset(Point2I offset);    // 0x41b9e8
+   void setMapViewOffset(Point2F offset);    // 0x41b9e8
    void sendPriorityMessage(const char *msg, unsigned char teamMask, int playerId, bool excludeLocal);   // 0x41bb3c
    void showPriorityMessage(const char *msg);  // 0x41bc94
    void removeAllClients();              // 0x41bd1c
@@ -88,12 +88,14 @@ public:
 
 static bool unknown6b764c = false;       // 0x6b764c (cleared by the constructor, and by onRemove on the server)
 static int messageCounter = 0;           // 0x6b7650 (GUESS 0.2: the high word of each scheduled message)
-Point2I mapViewOffset;                   // 0x6b76c0 (GUESS 0.3)
+// 0x6b76c0: retail's data image holds (-4096.0f, 4096.0f) here and ESCSDelegate::onAdd stores the same two floats, so it is a
+// float pair with a static initializer (in the 1999 file a Point2F-like type without a constructor; here only declared, since a
+// Point2F definition would need a run-time constructor). Name GUESS (0.3).
+extern Point2F mapViewOffset;
 
-// retail 0x41b9e8 copies the offset to a temporary before each store: an inline function with a by-value Point2I.
-// Name and form GUESS (0.2).
-static inline void setOffset(Point2I offset) { mapViewOffset.set(offset.x, offset.y); }
-static inline void copyOffset(Point2I offset) { mapViewOffset = offset; }
+// retail 0x41b9e8 copies the offset to a temporary before each store, then stores x and y: an inline function with a by-value
+// Point2F that assigns the fields (a whole-struct copy or set() give other code). Name and form GUESS (0.2).
+static inline void setOffset(Point2F offset) { mapViewOffset.x = offset.x; mapViewOffset.y = offset.y; }
 
 extern void flushMapView();              // 0x512b94 (in the HudMapView file; name GUESS 0.2)
 
@@ -183,7 +185,7 @@ void PlayerManager::dequeueMessage()
 
 // reconstruction (retail 1.000, 0x41b9e8, 340 B): on the server, sends the offset to every client; on a client, keeps it and
 // redraws (`flushTextureCache();`). Name GUESS (0.4, from HudMapViewOffsetEvent).
-void PlayerManager::setMapViewOffset(Point2I offset)
+void PlayerManager::setMapViewOffset(Point2F offset)
 {
    if (SimGame::get()->getManager(SimGame::SERVER) == manager)
    {
@@ -196,7 +198,7 @@ void PlayerManager::setMapViewOffset(Point2I offset)
    }
    else
    {
-      copyOffset(offset);
+      setOffset(offset);
       flushMapView();
       Console->evaluate("flushTextureCache();", false);
    }
