@@ -77,3 +77,17 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
 The scripting skills in the owner's account are older than the ones in your repository: re-save them after the first
 session. Backup: the reconstruction writes git bundles to `C:\starsiege_backup`; ask the owner whether yours go to
 `C:\starsiege_backup\scripting\` (same disk, so not the off-machine copy your plan puts first).
+
+## 8. Safety on this machine (added 2026-11-19 after a file-loss audit; `THREE_PROJECTS.md` §10)
+- **This machine has produced silent corruption** (one flipped bit in a 567 MB copy; two wrong hashes of unchanged files) and
+  is not yet tested. A copy counts only when its sha256, read back from the disk, equals the source's. Never delete an
+  original because it was copied. A "changed file" report is read again before it is believed.
+- Write only inside your own project folder and your `from_*` exchange folder. `C:\starsiege_inbox` holds the owner's
+  originals: copy from it, never move, rename or delete there. The reconstruction's folder
+  (`/home/olli/claude/transfer/linux_kit/starsiege`) is off limits.
+- A move or restore goes into a **new, empty** folder. All three projects have `CLAUDE.md`, `docs/HANDOFF.md` and `scripts/`:
+  copying one project onto another overwrites them without a warning.
+- Backups go into your own subfolder of the backup location (`C:\starsiege_backup\scripting\` until the owner names another) and a
+  clean-up deletes only files your own tool wrote there, matched by their exact name pattern.
+- Suggested for your `.claude/settings.json` (file tools only; shell commands are not covered by it):
+  `"deny": ["Edit(//home/olli/claude/transfer/**)", "Edit(//mnt/c/starsiege_inbox/**)", "Edit(//mnt/c/starsiege_exchange/from_reconstruction/**)", "Edit(//mnt/c/starsiege_exchange/from_archive/**)"]`

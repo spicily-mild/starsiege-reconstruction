@@ -33,6 +33,8 @@ def main():
     print(r.stdout.rstrip())
     if r.returncode: sys.exit('the exchange folder has errors: nothing imported')
     S, A = os.path.join(root, 'from_scripting'), os.path.join(root, 'from_archive'); did = []
+    g = subprocess.run(['git', 'status', '--porcelain', '--', 'tables'], capture_output=True, text=True).stdout.strip()
+    if g and not dry: sys.exit('tables/ has uncommitted changes; commit or stash them first, the import rewrites tables:\n' + g)
     p = find(S, 'trace_names.csv')
     if p:
         t = rd(p); have = {x['addr'].lower() for x in rd('tables/code_analysis_names.csv')}
@@ -76,8 +78,11 @@ def main():
             f = os.path.join(os.path.dirname(p), x['file'].replace('\\', '/'))
             if not os.path.isfile(f): f = os.path.join(A, 'picks', os.path.basename(x['file']))
             if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; continue
-            n += 1
-            if not dry: os.makedirs(dst, exist_ok=True); shutil.copy2(f, os.path.join(dst, os.path.basename(f)))
+            n += 1; t = os.path.join(dst, os.path.basename(f))
+            if os.path.exists(t):                      # never overwrite a pick: same content = already here, other content = keep both
+                if sha(t) == x['sha256'].lower(): continue
+                b, e = os.path.splitext(t); t = '%s.%s%s' % (b, x['sha256'][:8].lower(), e)
+            if not dry and not os.path.exists(t): os.makedirs(dst, exist_ok=True); shutil.copy2(f, t); os.chmod(t, 0o444)
         did.append('picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
     print('--- import%s: %s' % (' (dry run)' if dry else '', 'nothing to import' if not did else ''))
     for d in did: print('  ' + d)

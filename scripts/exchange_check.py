@@ -105,9 +105,10 @@ def main():
         for who, f, s, k, what, rel in new: seen[(who, f)] = s
         old = {(r['from'], r['file']): r.get('date_read', '') for r in rows(seen_p)} if os.path.exists(seen_p) else {}
         today = time.strftime('%Y-%m-%d', time.gmtime()); changed = {(w, f) for w, f, *_ in new}
-        with open(seen_p, 'w', newline='', encoding='utf-8') as fh:
+        with open(seen_p + '.tmp', 'w', newline='', encoding='utf-8') as fh:
             w = csv.writer(fh, lineterminator='\n'); w.writerow(['from', 'file', 'sha256', 'date_read'])
             for (who, f), s in sorted(seen.items()): w.writerow([who, f, s, today if (who, f) in changed else old.get((who, f), today)])
+        os.replace(seen_p + '.tmp', seen_p)
         print('marked %d files as read in %s' % (len(new), seen_p))
     print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
     return 1 if err else 0

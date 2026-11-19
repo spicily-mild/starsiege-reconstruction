@@ -31,5 +31,7 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
 8. **Never here:** the reconstruction's C++ or Tribes source (the checker refuses source-like lines); forum dumps, member
    lists, admin or ban files; whole stock or community scripts (single lines as evidence are fine).
 9. **Nothing is deleted because of the task split:** superseded files move to a `superseded/` folder in their own project.
-10. One owner, one token limit: keep drops small (tables and short notes), and say in one line in your own handoff file what
+10. **Copies can be wrong on this machine** (a flipped bit was measured on 2026-11-19): trust a file from this folder only
+    when the checker has compared it with its manifest in the same session, and never delete your original after dropping a copy here.
+11. One owner, one token limit: keep drops small (tables and short notes), and say in one line in your own handoff file what
     you dropped and what you are waiting for.

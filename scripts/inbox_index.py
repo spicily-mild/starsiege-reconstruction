@@ -36,6 +36,14 @@ def kind_of(path, head):
     e = path.rsplit('.', 1)[-1].lower() if '.' in os.path.basename(path) else ''
     return EXT.get(e, 'other:' + e if e else 'other')
 
+def _safe_out(out, header):
+    """Refuse to overwrite anything that is not an earlier output of this tool (a wrong first argument once wrote a file named --help)."""
+    if out.startswith('-'): sys.exit('the first argument is the output file, not an option: %s' % out)
+    if os.path.isdir(out): sys.exit('the output path is a folder: %s' % out)
+    if os.path.exists(out) and os.path.getsize(out):
+        with open(out, encoding='utf-8', errors='replace') as fh: first = fh.readline().strip()
+        if first != header: sys.exit('REFUSED: %s exists and is not an output of this tool' % out)
+
 def main():
     a = sys.argv[1:]
     known = summ = None
@@ -44,6 +52,7 @@ def main():
     if '--summary' in a:
         i = a.index('--summary'); summ = a[i + 1]; del a[i:i + 2]
     out, roots = a[0], a[1:]
+    _safe_out(out, 'path,size,sha1,sha256,kind')
     kn = {}
     if known:
         for r in csv.DictReader(open(known, newline='', encoding='utf-8', errors='replace')):

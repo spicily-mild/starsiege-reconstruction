@@ -1748,3 +1748,24 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   project. The real exchange folder now holds 53 files; the check ends `RESULT: OK` for all three roles (5 requests open for each
   of the other two).
 
+## 2026-11-19, fourteenth session (8): file-loss audit; silent corruption measured on this machine
+- Owner's decisions: remove the `starsiege-re-workflow` account skill (owner's action); the two Tribes zips approved (R-005); the
+  archive project moves to this machine and gets a backup location from the owner; file-loss risks before token cost.
+- **Hardware:** a test copy of the 10 GB of inputs produced a 567 MB file with one flipped bit (offset 559,219,517, 0x0F -> 0x4F; the
+  source passes `7z t`, the copy fails), and two unchanged files had hashed wrong once (`STARSIEGE2 - English.zip` in the holdings
+  index, `shell.vol` during the copy). `scripts/index_verify.py` (new: two reads from disk per file) over all 1,516 holdings files:
+  1,515 ok, 1 index entry from a bad read (fixed, `tables/holdings.csv` rebuilt), 0 unstable. Checked whole: `git fsck --full` on both
+  repos, the newest bundles, the target exe's sha256, the two large inbox copies against their originals. The owner must test the
+  machine's memory; rules until then in `THREE_PROJECTS.md` §10a and at the top of `STATUS.md`.
+- **Tools, found and fixed** (§10b): the bundle pruning pattern in the shared backup folder (now own subfolder, exact names, a
+  `.sha256` per bundle); the export tool could overwrite another project's manifest (now refuses); the import overwrote picks of the
+  same name (now never); the index tools overwrote their first argument (now refuse foreign files); the new `backup_data.py`
+  accepted the repo as its destination in its first version and copied 9.7 GB into it (fixed, stray copy removed, bad copy kept as
+  evidence in `work/bitflip_evidence/`).
+- **Guard:** `.claude/hooks/guard_other_projects.sh` blocks writes into the other projects' folders, the owner's inbox and the others'
+  exchange folders (22 test cases; proven live by a blocked `rm` of a file that does not exist); `permissions.deny` rules added.
+  `data/builds` and `data/cd_images` made read-only. `tools/check_state --full` afterwards: ALL CHECKS PASSED, 259 files, 0 bytes
+  differ outside `.reloc`.
+- The other two projects' scripts (read in the snapshots): no destructive step outside their own folders; one trap (a move aimed at
+  an existing folder merges into it). Safety sections added to both instruction pages and the exchange rules.
+

@@ -1,5 +1,11 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
+**HARDWARE WARNING (2026-11-19, not resolved): this machine produced silent corruption.** A 567 MB copy differed from its
+source by one flipped bit, and two unchanged files hashed wrong once (`docs/THREE_PROJECTS.md` §10a). Ask the owner at the start of
+the next session whether the memory test was run and what it showed. Until it is clean: a copy counts only after
+`scripts/index_verify.py` or `scripts/backup_data.py` read it back from the disk; never delete an original; read a file again before
+calling it changed; if `check_state` fails without a code change, run it again before investigating.
+
 **State (2026-11-19, fourteenth session, after the inbox review).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 259 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup`. Nothing
@@ -45,7 +51,10 @@ shared with malicious intent are not; memorials are preserved whole and with res
 `from_reconstruction/` (53 files, `MANIFEST.csv`, `REQUESTS.md` R-001 to R-010), empty `from_scripting/` and `from_archive/`.
 **At the start of a session:** `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` (new drops, requests
 open for us); if anything is new, skill `inbox-intake` step 6 (`exchange_import.py`, answer, `export_for_agents.py`). Instruction pages
-for the two other projects and the working-together review: `docs/AGENT_PLAN_*.md`, `docs/THREE_PROJECTS.md` §9 (owner decisions §8). New inbox files or a new snapshot: skill `inbox-intake`
+for the two other projects and the working-together review: `docs/AGENT_PLAN_*.md`, `docs/THREE_PROJECTS.md` §9 (owner decisions §8).
+File-loss audit and fixes: THREE_PROJECTS §10. Backups: git bundles now in `C:\starsiege_backup\reconstruction\`; the 10 GB of inputs
+under `data/` wait for the owner's backup location (`python3 -I scripts/backup_data.py DEST`). A guard hook blocks writes into the
+other projects' folders and the inbox (`.claude/hooks/other_projects.txt`: update it when the owner says where they live). New inbox files or a new snapshot: skill `inbox-intake`
 (`scripts/inbox_pass.py`, one command per pass). Overlap decisions: accepted for now, nothing is deleted, to be
 reviewed with the owner (THREE_PROJECTS §2, §8).
 

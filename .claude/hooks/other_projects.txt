@@ -1,0 +1,9 @@
+# Paths this project must never write to (one per line; read by guard_other_projects.py). Edit when a folder moves.
+# A line ending in "=" protects only the folder itself (rm, mv, cp onto it), not what is inside.
+/home/olli/claude/starsiege-preservation
+/mnt/c/starsiege-scripting
+/mnt/c/starsiege_inbox
+/mnt/c/starsiege_exchange/from_scripting
+/mnt/c/starsiege_exchange/from_archive
+/mnt/c/starsiege_exchange=
+/mnt/c/starsiege_backup=

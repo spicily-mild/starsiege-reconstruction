@@ -188,3 +188,19 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   - `scripts/export_for_agents.py OUT`: now also writes the folder's `README.md` and our `REQUESTS.md` from `docs/EXCHANGE_*.md`.
   - `tables/holdings.csv` (from `data/holdings_index.csv`, made with `inbox_index.py` over `data/archive iso cd_images builds
     patches`): rebuild it when files are added there, so the archive project sees what we hold.
+
+## Fourteenth session (2026-11-19): safety tools (file-loss audit, `docs/THREE_PROJECTS.md` §10)
+- `scripts/index_verify.py INDEX.csv [--fix] [--only S] [--min-mb N]`: reads every file of a hash index twice from the disk (page cache
+  dropped) and compares with the index: OK, INDEX WRONG (written from a bad read, or the file changed), UNSTABLE (two reads differ:
+  hardware). Run it after writing any index and before trusting a "changed" or "new" verdict. Found the bit errors of 2026-11-19.
+- `scripts/backup_data.py DEST [--only S] [--verify-only]`: copies the inputs listed in `data/holdings_index.csv` and `data/inbox_picks`
+  to `DEST/reconstruction_data/`; copy only, never deletes or overwrites, every copy read back from the disk, three tries. Run it
+  twice on different days once the owner has named DEST.
+- `tools/backup_repos.sh`: now writes to `/mnt/c/starsiege_backup/reconstruction/`, prunes only its own exact file names, stores a
+  `.sha256` beside each bundle and re-checks the previous bundle at every run.
+- `.claude/hooks/guard_other_projects.sh` (+ `.py`, `other_projects.txt`): blocks writes into the other projects' folders, the owner's
+  inbox and the others' exchange folders. Test: `python3 -I scripts/hook_test_projects.py` ("all 22 as expected"); the older
+  `sh scripts/hook_test.sh` must still pass, since the new guard reuses `guard_check_state.py`'s analysis.
+- Overwrite guards inside `export_for_agents.py`, `exchange_import.py`, `inbox_index.py`, `inbox_nested.py` (what each refuses is in
+  its docstring or error text). `data/builds` and `data/cd_images` are read-only now: `chmod u+w` the folder to add a build, then
+  `chmod a-w` again and rebuild `data/holdings_index.csv`.

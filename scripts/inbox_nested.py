@@ -11,8 +11,17 @@ Future uses: any archive tree (data/archive, a later inbox snapshot); grep the O
 import sys, csv, subprocess, collections, os
 DEV = {'exe', 'dll', 'map', 'tds', 'pdb', 'sym', 'dbg', 'lib', 'obj', 'cpp', 'h', 'c', 'asm', 'mak', 'def', 'rc', 'ide', 'hpp', 'inc',
        'doc', 'pdf', 'hlp', 'chm', 'rtf', 'vxd', 'ocx', 'bpr', 'dsp', 'dsw'}
+def _safe_out(out, header):
+    """Refuse to overwrite anything that is not an earlier output of this tool (a wrong first argument once wrote a file named --help)."""
+    if out.startswith('-'): sys.exit('the first argument is the output file, not an option: %s' % out)
+    if os.path.isdir(out): sys.exit('the output path is a folder: %s' % out)
+    if os.path.exists(out) and os.path.getsize(out):
+        with open(out, encoding='utf-8', errors='replace') as fh: first = fh.readline().strip()
+        if first != header: sys.exit('REFUSED: %s exists and is not an output of this tool' % out)
+
 def main():
     idx, out = sys.argv[1], sys.argv[2]
+    _safe_out(out, 'archive,member,size,crc')
     rows = list(csv.DictReader(open(idx, newline='', encoding='utf-8', errors='surrogateescape')))
     seen = set(); n_ok = n_fail = 0; ext = collections.Counter(); extb = collections.Counter(); fails = []
     w = csv.writer(open(out, 'w', newline='', encoding='utf-8', errors='surrogateescape'))

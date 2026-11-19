@@ -21,7 +21,12 @@
       "Bash(.venv/bin/python scripts/obj_externs.py *)"
     ],
     "deny": [
-      "Bash(git push*)"
+      "Bash(git push*)",
+      "Edit(//home/olli/claude/starsiege-preservation/**)",
+      "Edit(//mnt/c/starsiege-scripting/**)",
+      "Edit(//mnt/c/starsiege_inbox/**)",
+      "Edit(//mnt/c/starsiege_exchange/from_scripting/**)",
+      "Edit(//mnt/c/starsiege_exchange/from_archive/**)"
     ]
   },
   "hooks": {
@@ -32,6 +37,11 @@
           {
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_check_state.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard_other_projects.sh",
+            "timeout": 10
           }
         ]
       }

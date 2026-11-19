@@ -105,6 +105,10 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 
 ## 8. For the owner to decide
 1. (Decided 2026-11-19: `C:\starsiege_exchange`; the first export is there.)
+   Owner, later the same day: the `starsiege-re-workflow` account skill is to be removed (owner's action in the claude.ai
+   settings); the two Tribes zips are approved (R-005); the archive project moves to this machine and the owner will name a
+   backup location; which project runs when is the owner's to delegate; file-loss risks come before token cost (§10).
+   **First: test this machine's memory (§10a).**
 2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).
 3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
    its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)
@@ -131,3 +135,38 @@ errors). Each finding has its fix in the instruction pages (`AGENT_PLAN_SCRIPTIN
 | 10 | The three share one token limit and nothing tells a session that another is running | not solved by tooling: the owner starts them; each project's handoff file says in one line what it dropped and what it waits for |
 | 11 | Backups differ: this project writes bundles to `C:\starsiege_backup`; the scripting project plans an off-machine copy; the archive project has none by the owner's decision; everything is on one physical disk | owner's decision (§8) |
 | 12 | Inno Setup installers: no project can open them without `innoextract` (ours reads InstallShield 5, RTPatch and CD images only) | stated on the archive page; the owner installs `innoextract` if wanted |
+
+## 10. File-loss audit (2026-11-19; owner: fix any risk of file loss with our tools and several agents at once)
+### 10a. The machine itself: silent corruption was measured. Most urgent item on this page
+| what was seen | evidence |
+|---|---|
+| A copy of `data/archive/Players Council Nov 13 1998.zip` (567 MB) differs from its source in **one bit** (offset 559,219,517: 0x0F became 0x4F). The source passes the zip's own CRC test, the copy fails it. The copy had passed its sha256 check when it was read back from memory right after writing | `cmp -l`, `7z t`; the bad copy is kept in `work/bitflip_evidence/` |
+| Two unchanged files gave a wrong sha256 once and the right one afterwards: `data/cd_images/STARSIEGE2 - English.zip` when the holdings index was written, `data/archive/DynamixStarsiege/shell.vol` during a copy | `scripts/index_verify.py`: both stable on later double reads |
+| Three events in roughly 40 GB of reading and writing; a later pass of 20 GB read twice was clean | so it is intermittent |
+A single flipped bit is the signature of faulty or unstable memory (or of the path through the host's memory to the virtual
+disk), not of a program. **Until the owner has tested the hardware (Windows Memory Diagnostic or MemTest86 overnight; memory
+profile/overclock settings in the BIOS; the disk's SMART status), every copy made on this machine can be wrong without any
+error message.** Checked and found whole on 2026-11-19: both git repositories (`git fsck --full`), the newest backup bundles,
+the target exe's sha256, this morning's two large inbox copies against their originals, all 1,516 holdings files (two reads).
+Rules that follow for all three projects:
+1. A copy counts only after its sha256 was read back **from the disk** and equals the source's (`scripts/backup_data.py` and
+   `scripts/index_verify.py` drop the page cache before reading; a check right after writing reads memory, not the disk).
+2. No original is deleted because "it was copied": the old machines, `C:\starsiege_inbox`, the phone. Keep them until the
+   copy has been verified on two different days.
+3. A tool that reports a changed or different file reads it again before anyone believes it or acts on it.
+4. The exchange folder is covered: `exchange_check.py` re-hashes every listed file against its manifest on every run.
+
+### 10b. Our tools and several agents on one machine: found and fixed
+| risk | fix |
+|---|---|
+| `tools/backup_repos.sh` pruned old bundles with the pattern `starsiege_*.bundle` in the shared `C:\starsiege_backup`: it would have deleted another project's bundles with a similar name | writes and prunes only in `C:\starsiege_backup\reconstruction\`, only files named `<repo>_YYYYMMDD_HHMM.bundle`; the 20 existing bundles were moved there. Each bundle now has a `.sha256` beside it and the previous one is re-checked at every run |
+| `scripts/export_for_agents.py` pointed at the wrong folder would overwrite another project's `MANIFEST.csv` and `REQUESTS.md` | refuses every folder of the exchange except `from_reconstruction`; the manifest is written in one step |
+| `scripts/exchange_import.py` copied picks over existing files of the same name in git-ignored `data/` | never overwrites: same content is skipped, other content gets the sha256 in its name; picks are made read-only. It also refuses to run while `tables/` has uncommitted changes |
+| `scripts/inbox_index.py` / `inbox_nested.py` overwrote whatever their first argument named (a file called `--help` was once created) | refuse an option as output, a folder, and any existing file that is not their own earlier output |
+| `scripts/backup_data.py` (new) accepted the repo itself as destination in its first version and copied 9.7 GB into it | fixed (refuses the repo and anything inside it); the stray copy was removed |
+| Nothing stopped this project's session from writing into another project's folder, the owner's inbox, or the others' exchange folders | a guard hook (`.claude/hooks/guard_other_projects.sh`, paths in `other_projects.txt`, test `scripts/hook_test_projects.py`: 22 cases) blocks shell and file-tool writes there; `permissions.deny` rules for the file tools. Limit: a path built from a shell variable or inside a called program is not seen, hence the guards in the tools themselves |
+| The irreplaceable inputs under git-ignored `data/` (10 GB: builds, archives, disc images) had no backup at all and some were writable | `data/builds` and `data/cd_images` are now read-only like `data/archive`, `data/iso`, `data/pick`, `data/extract`; `scripts/backup_data.py DEST` copies them (copy only, never deletes or overwrites, every copy read back from disk) as soon as the owner names a location |
+| The other two projects' own scripts (read in the snapshots) | no destructive step outside their own folders: the archive project's intake copies and never overwrites (`.dupN` names), its `move-to.sh` is `rsync -a` without `--delete`. One trap: aimed at an existing folder it merges into it and overwrites files of the same name (`CLAUDE.md`, `docs/HANDOFF.md`, `scripts/` exist in all three). The destination of a move must be a new, empty folder |
+What is still open: the three sessions run under one user account, so the operating system does not keep them apart; the
+separation rests on each project's instructions, this project's guard hook, and the same kind of rule in the other two
+(proposed on their instruction pages). All three keep everything on one physical disk until the owner's backup location exists.

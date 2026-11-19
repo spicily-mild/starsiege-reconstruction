@@ -51,6 +51,11 @@ def check(p):
 def main():
     a = [x for x in sys.argv[1:] if x != '--list']; dry = '--list' in sys.argv
     out = a[0] if a else None; rows = []; refused = []
+    if out and not dry:      # never write into a folder that is not ours (the other projects' MANIFEST.csv and REQUESTS.md would be overwritten)
+        o = os.path.abspath(out); b = os.path.basename(o); par = os.path.dirname(o)
+        sib = os.path.isdir(par) and any(x.startswith('from_') for x in os.listdir(par))
+        if (b.startswith('from_') and b != 'from_reconstruction') or (sib and b != 'from_reconstruction') or any(x.startswith('from_') for x in (os.listdir(o) if os.path.isdir(o) else [])):
+            sys.exit('REFUSED: %s is not this project\'s exchange folder (only .../from_reconstruction, or a preview folder outside the exchange folder)' % out)
     for who, pat, what in SETS:
         files = [f for f in sorted(glob.glob(pat, recursive=True)) if os.path.isfile(f)]
         if not files: refused.append((pat, 'missing')); continue
@@ -64,8 +69,9 @@ def main():
         if os.path.exists('docs/EXCHANGE_REQUESTS.md'): shutil.copy2('docs/EXCHANGE_REQUESTS.md', os.path.join(out, 'REQUESTS.md'))
         if os.path.basename(out.rstrip('/')) == 'from_reconstruction' and os.path.exists('docs/EXCHANGE_README.md'):
             shutil.copy2('docs/EXCHANGE_README.md', os.path.join(os.path.dirname(out.rstrip('/')), 'README.md'))   # the folder's rules, kept in this repo
-        with open(os.path.join(out, 'MANIFEST.csv'), 'w', newline='') as fh:    # written last: a reader never sees half a drop as valid
+        with open(os.path.join(out, 'MANIFEST.csv.tmp'), 'w', newline='') as fh:   # written last and in one step: a reader never sees half a drop as valid
             w = csv.writer(fh, lineterminator='\n'); w.writerow(['file', 'for', 'bytes', 'sha256', 'what', 'changed']); w.writerows(rows)
+        os.replace(os.path.join(out, 'MANIFEST.csv.tmp'), os.path.join(out, 'MANIFEST.csv'))
     print('%d files, %d B %s; refused %d' % (len(rows), sum(r[2] for r in rows), 'listed' if dry or not out else 'written to ' + out, len(refused)))
     for f, why in refused: print('  REFUSED %s: %s' % (f, why))
 main()
