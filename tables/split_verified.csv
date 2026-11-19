@@ -193,6 +193,7 @@ recon/ml/m_matf.asm,m_matf.obj,0x64d6b0,0x64dbe8,,,2
 recon/ml/code/m_mulf.cpp,m_mulf.obj,0x64dc0c,0x64e6e0,,,1
 recon/ml/code/m_plane.cpp,m_plane.obj,0x64e6e0,0x64eb68,,,1
 recon/ml/code/m_quat.cpp,m_quat.obj,0x64eb68,0x64f34c,,,1
+recon/common/code/baseShadowRenderImage.cpp,baseShadowRenderImage.obj,0x661100,0x662854,0x712c6c,0x712cb4,3
 recon/common/code/ircClient.cpp,ircClient.obj,0x662854,0x668430,0x712cb4,0x71352c,4
 recon/common/code/commonPersTags.cpp,commonPersTags.obj,0x668430,0x66856c,0x71352c,0x7135f0,2
 recon/common/code/ircPlugin.cpp,ircPlugin.obj,0x66856c,0x668ab8,0x7135f0,0x713790,2

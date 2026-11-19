@@ -426,9 +426,9 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x41ca2c,156,PlayerManager::onScoreBoardEvent,recon:guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes,40,0x41f19c,gap [size 156/156],
 0x41cac8,504,fire_onMissionStart,carried:script-callback,60,0x41f238,gap [size 504/504],
 0x41ccc0,200,,,,0x41f430,gap [size 200/200],
-0x41cd88,1988,PlayerManager::clientAdded,recon:guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes; carried name was fire_player_onAdd,40,0x41f4f8,gap [size 1988/1988],
+0x41cd88,1988,PlayerManager::clientAdded,recon:guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes,40,0x41f4f8,gap [size 1988/1988],
 0x41d54c,208,PlayerManager::makeUniqueName,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41fcbc,gap [size 208/208],
-0x41d61c,324,PlayerManager::removeClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes; carried name was fire_player_onRemove,40,0x41fd8c,strings,
+0x41d61c,324,PlayerManager::removeClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41fd8c,strings,
 0x41d760,52,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41fed0,callee of 0x49dab4 [same-size],
 0x41d794,56,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41ff04,callee of 0x423250 [same-size],
 0x41d7cc,76,PlayerManager::findClient,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x41ff3c,gap [size 76/76],
@@ -436,7 +436,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x41d86c,288,PlayerManager::missionReset,recon:guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes,40,0x41ffdc,gap [size 288/288],
 0x41d98c,52,PlayerManager::resetUnknownA8,recon:guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes,40,0x4200fc,gap [size 52/52],
 0x41d9c0,532,,,,0x420130,gap [size 532/532],
-0x41dbd4,264,PlayerManager::missionEnd,recon:guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes; carried name was fire_onMissionEnd,40,0x420344,gap [size 264/264],
+0x41dbd4,264,PlayerManager::missionEnd,recon:guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes,40,0x420344,gap [size 264/264],
 0x41dcdc,368,,,,0x42044c,strings,
 0x41de4c,448,PlayerManager::cycleToNextMission,carried:code-analysis,55,0x4205bc,gap [size 448/448],
 0x41e00c,6660,PlayerManager::processEvent,carried:vtable-override,80,0x42077c,vtable PlayerManager#8 [changed?],PlayerManager#8
@@ -497,38 +497,38 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x421afc,64,PlayerRemoveEvent::post,recon:exact recon; Tribes sibling,85,0x424334,callee of 0x41fd8c [same-size],
 0x421b3c,36,PlayerRemoveEvent::pack,carried:vtable-override,80,0x424374,vtable PlayerRemoveEvent#6 [same-size],PlayerRemoveEvent#6
 0x421b60,40,PlayerRemoveEvent::unpack,carried:vtable-override,80,0x424398,vtable PlayerRemoveEvent#7 [same-size],PlayerRemoveEvent#7
-0x421b88,8,PlayerReadyEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes; carried name was PlayerReadyEvent::Persistent::Base_vfunc_5,40,0x4243c0,vtable PlayerReadyEvent#5 [same-size],PlayerReadyEvent#5
+0x421b88,8,PlayerReadyEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes,40,0x4243c0,vtable PlayerReadyEvent#5 [same-size],PlayerReadyEvent#5
 0x421b90,104,PlayerReadyEvent::PlayerReadyEvent,recon:guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes,40,0x4243c8,gap [size 104/104],
 0x421bf8,108,PlayerReadyEvent::pack,carried:vtable-override,80,0x424430,vtable PlayerReadyEvent#6 [same-size],PlayerReadyEvent#6
 0x421c64,132,PlayerReadyEvent::unpack,carried:vtable-override,80,0x42449c,vtable PlayerReadyEvent#7 [same-size],PlayerReadyEvent#7
-0x421ce8,8,ScoreColumnInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes; carried name was ScoreColumnInfoEvent::Persistent::Base_vfunc_5,40,0x424520,vtable ScoreColumnInfoEvent#5 [same-size],ScoreColumnInfoEvent#5
+0x421ce8,8,ScoreColumnInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes,40,0x424520,vtable ScoreColumnInfoEvent#5 [same-size],ScoreColumnInfoEvent#5
 0x421cf0,256,ScoreColumnInfoEvent::ScoreColumnInfoEvent,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes,40,0x424528,gap [size 256/256],
 0x421df0,212,ScoreColumnInfoEvent::addColumns,recon:guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes,40,0x424628,gap [size 212/212],
 0x421ec4,152,ScoreColumnInfoEvent::pack,carried:vtable-override,80,0x4246fc,vtable ScoreColumnInfoEvent#6 [same-size],ScoreColumnInfoEvent#6
 0x421f5c,184,ScoreColumnInfoEvent::unpack,carried:vtable-override,80,0x424794,vtable ScoreColumnInfoEvent#7 [same-size],ScoreColumnInfoEvent#7
-0x422014,8,ScoreRowInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes; carried name was ScoreRowInfoEvent::Persistent::Base_vfunc_5,40,0x42484c,vtable ScoreRowInfoEvent#5 [same-size],ScoreRowInfoEvent#5
+0x422014,8,ScoreRowInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes,40,0x42484c,vtable ScoreRowInfoEvent#5 [same-size],ScoreRowInfoEvent#5
 0x42201c,248,ScoreRowInfoEvent::ScoreRowInfoEvent,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes,40,0x424854,gap [size 248/248],
 0x422114,156,ScoreRowInfoEvent::getRow,recon:guess: parallel run 2026-11-18 (agent e3; function byte-equal to retail); reports in recon/notes,40,0x42494c,gap [size 156/156],
 0x4221b0,108,ScoreRowInfoEvent::pack,carried:vtable-override,80,0x4249e8,vtable ScoreRowInfoEvent#6 [same-size],ScoreRowInfoEvent#6
 0x42221c,148,ScoreRowInfoEvent::unpack,carried:vtable-override,80,0x424a54,vtable ScoreRowInfoEvent#7 [same-size],ScoreRowInfoEvent#7
-0x4222b0,8,ScoreInfoRequestEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e4; function byte-equal to retail); reports in recon/notes; carried name was ScoreInfoRequestEvent::Persistent::Base_vfunc_5,40,0x424ae8,vtable ScoreInfoRequestEvent#5 [same-size],ScoreInfoRequestEvent#5
+0x4222b0,8,ScoreInfoRequestEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e4; function byte-equal to retail); reports in recon/notes,40,0x424ae8,vtable ScoreInfoRequestEvent#5 [same-size],ScoreInfoRequestEvent#5
 0x4222b8,88,ScoreInfoRequestEvent::pack,carried:vtable-override,80,0x424af0,vtable ScoreInfoRequestEvent#6 [same-size],ScoreInfoRequestEvent#6
 0x422310,84,ScoreInfoRequestEvent::unpack,carried:vtable-override,80,0x424b48,vtable ScoreInfoRequestEvent#7 [same-size],ScoreInfoRequestEvent#7
 0x422364,128,HostilitiesChangedEvent::post,recon:guess: parallel run 2026-11-18 (agent e4; function byte-equal to retail); reports in recon/notes,40,0x424b9c,gap [size 128/128],
-0x4223e4,8,HostilitiesChangedEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes; carried name was HostilitiesChangedEvent::Persistent::Base_vfunc_5,40,0x424c1c,vtable HostilitiesChangedEvent#5 [same-size],HostilitiesChangedEvent#5
+0x4223e4,8,HostilitiesChangedEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes,40,0x424c1c,vtable HostilitiesChangedEvent#5 [same-size],HostilitiesChangedEvent#5
 0x4223ec,16,HostilitiesChangedEvent::pack,carried:vtable-override,80,0x424c24,vtable HostilitiesChangedEvent#6 [same-size],HostilitiesChangedEvent#6
 0x4223fc,40,HostilitiesChangedEvent::unpack,carried:vtable-override,80,0x424c34,vtable HostilitiesChangedEvent#7 [same-size],HostilitiesChangedEvent#7
-0x422424,8,HudMapViewOffsetEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes; carried name was HudMapViewOffsetEvent::Persistent::Base_vfunc_5,40,0x424c5c,vtable HudMapViewOffsetEvent#5 [same-size],HudMapViewOffsetEvent#5
+0x422424,8,HudMapViewOffsetEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes,40,0x424c5c,vtable HudMapViewOffsetEvent#5 [same-size],HudMapViewOffsetEvent#5
 0x42242c,68,HudMapViewOffsetEvent::pack,carried:vtable-override,80,0x424c64,vtable HudMapViewOffsetEvent#6 [same-size],HudMapViewOffsetEvent#6
 0x422470,72,HudMapViewOffsetEvent::unpack,carried:vtable-override,80,0x424ca8,vtable HudMapViewOffsetEvent#7 [same-size],HudMapViewOffsetEvent#7
-0x4224b8,8,GameInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; carried name was GameInfoEvent::Persistent::Base_vfunc_5,40,0x424cf0,vtable GameInfoEvent#5 [same-size],GameInfoEvent#5
+0x4224b8,8,GameInfoEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes,40,0x424cf0,vtable GameInfoEvent#5 [same-size],GameInfoEvent#5
 0x4224c0,92,GameInfoEvent::pack,carried:vtable-override,80,0x424cf8,vtable GameInfoEvent#6 [same-size],GameInfoEvent#6
 0x42251c,92,GameInfoEvent::unpack,carried:vtable-override,80,0x424d54,vtable GameInfoEvent#7 [same-size],GameInfoEvent#7
 0x422578,484,PlayerManager_e6::onSimCameraEasyEvent,recon:guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes,40,,,
-0x42275c,8,CDAudioCommandEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e7; function byte-equal to retail); reports in recon/notes; carried name was CDAudioCommandEvent::Persistent::Base_vfunc_5,40,0x424f94,vtable CDAudioCommandEvent#5 [same-size],CDAudioCommandEvent#5
+0x42275c,8,CDAudioCommandEvent::getClass,recon:guess: parallel run 2026-11-18 (agent e7; function byte-equal to retail); reports in recon/notes,40,0x424f94,vtable CDAudioCommandEvent#5 [same-size],CDAudioCommandEvent#5
 0x422764,128,CDAudioCommandEvent::pack,carried:vtable-override,80,0x424f9c,vtable CDAudioCommandEvent#6 [same-size],CDAudioCommandEvent#6
 0x4227e4,136,CDAudioCommandEvent::unpack,carried:vtable-override,80,0x42501c,vtable CDAudioCommandEvent#7 [same-size],CDAudioCommandEvent#7
-0x42286c,8,PreLoadEvent::getClass,recon:guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes; carried name was PreLoadEvent::Persistent::Base_vfunc_5,40,0x4250a4,vtable PreLoadEvent#5 [same-size],PreLoadEvent#5
+0x42286c,8,PreLoadEvent::getClass,recon:guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes,40,0x4250a4,vtable PreLoadEvent#5 [same-size],PreLoadEvent#5
 0x422874,124,PreLoadEvent::pack,carried:vtable-override,80,0x4250ac,vtable PreLoadEvent#6 [same-size],PreLoadEvent#6
 0x4228f0,132,PreLoadEvent::unpack,carried:vtable-override,80,0x425128,vtable PreLoadEvent#7 [same-size],PreLoadEvent#7
 0x422974,1384,,,,0x4251ac,gap [size 1384/1384],

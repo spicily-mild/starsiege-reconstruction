@@ -1322,3 +1322,6 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   getShadowBitmap: the second list set up (MatPalette|ShadingNone, index 1), loaded, its renderers set; with blur it is the
   always-material (if/else: a ternary makes a temporary). `recon/include/ts_material.h`: `friend class Shadow;` (no layout change).
 - funcdiff: a zeroed displacement with a fixup ("[ebx]") is now normalised too; it showed relocations as differences.
+- **baseShadowRenderImage swapped in (14/14; 247 lines; matching 973,096 B = 35.076%).** With ts_shadow's 1999 API: setLight(dir) then
+  setShapePosition(transform, shape) every frame; no visibility test in preRenderShadow; the 1999-only member at 0x6615d8
+  (`getShadowBox`, guess; exact on the first compile); static values 0.15 / 500 / 500. New `recon/include/baseShadowRenderImage.h`.

@@ -251,3 +251,4 @@ recon/simgui/code/simGuiCanvas.cpp 5b2f04 6f5b68
 recon/simobjects/code/simPlanet.cpp 691418 716e2c
 recon/simobjects/code/simSky.cpp 572578 6eafa4
 recon/ts3/code/ts_shadow.cpp 60f558 7005ec
+recon/common/code/baseShadowRenderImage.cpp 661100 712c6c

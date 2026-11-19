@@ -11333,11 +11333,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x660fd0,,?gap,92,unstarted,,0,,,0
 0x66102c,,?gap,104,unstarted,,0,,,0
 0x661094,,?gap,376,unstarted,,0,,,0
-0x66120c,,class:BaseShadowRenderImage,160,unstarted,,0,,,0
-0x6612ac,,class:BaseShadowRenderImage,768,unstarted,,0,,,0
-0x6615ac,,class:BaseShadowRenderImage,636,unstarted,,0,,,0
-0x661828,,?gap,2208,unstarted,,0,,,0
-0x6620c8,,?gap,1708,unstarted,,0,,,0
+0x66120c,,class:BaseShadowRenderImage,160,matching,100.0,0,,integration-relink,0
+0x6612ac,,class:BaseShadowRenderImage,768,matching,100.0,0,,integration-relink,0
+0x6615ac,,class:BaseShadowRenderImage,636,matching,100.0,0,,integration-relink,0
+0x661828,,?gap,2208,matching,100.0,0,,integration-relink,0
+0x6620c8,,?gap,1708,matching,100.0,0,,integration-relink,0
 0x662774,,?gap,232,unstarted,,0,,,0
 0x66285c,,?gap,28,matching,100.0,0,,integration-relink,0
 0x662878,,?gap,88,matching,100.0,0,,integration-relink,0

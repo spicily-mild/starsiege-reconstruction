@@ -70,3 +70,4 @@ addr,name,confidence,evidence
 0x420d6c,PlayerManager::listPlayers,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x420de0,PlayerManager::missionEndNotify,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x420e34,PlayerManager::setText,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
+0x6615d8,BaseShadowRenderImage::getShadowBox,30,guess: 1999-only member returning the cached shadow projection's box (calls Shadow::getCacheBox); recon baseShadowRenderImage.cpp exact
