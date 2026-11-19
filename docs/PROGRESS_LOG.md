@@ -1381,6 +1381,21 @@ and killer; the declaration order `BYTE victimTeam` before `int victimManager` (
 such searches: a variant runner scored by funcdiff instead of port_file (try_variants' summary cannot see an UNPLACED function's
 changes): now `scripts/funcdiff_variants.py`. Gate: check_state --full ALL CHECKS PASSED, matching unchanged.
 
+## 2026-11-19, eleventh session (4): missionStart, enterWaitRoom, the priority dialog, onPlayerReady
+- missionStart 0x41cac8 (wpmm, earlier agent): funcdiff -S 100%, so functional; raw 91.3% (two stack slots swap; 7 forms tried).
+- New `PlayerManager_wpmf.cpp`: enterWaitRoom 0x41dcdc (GoToShellRes, IDGUI_WAIT_ROOM, IDSTR_TAB_SCOREBOARD, SimSetIterator marks
+  every Vehicle +0x430), first build.
+- New `PlayerManager_wpmg.cpp`: the status table's "0x41fa10, 1964 B" is three functions: showPriorityMessageDialog 0x41fa10 (timer
+  message 8; $Dlg::PriorityMesg; IDDLG_PRIORITY_MESSAGE / _HUD), onPriorityMessageClosed 0x41fb34 (called from
+  GuiPriorityDlgCtrl 0x500380), and onPlayerReady 0x41fbd8. Both small ones matched on the first build.
+- New `PlayerManager_wpmh.cpp`: onPlayerReady 0x41fbd8 (1,504 B), identical after normalisation (differences_1999.csv row; more
+  $server:: globals: TechLevelLimit 0x6b76a4, CombatValueLimit, MassLimit, TeamCombatValueLimit, TeamMassLimit). What it took
+  (97.5% -> 100%): the team loop's vehicle-data test as its own `if`; a named local for both PlayerResumeEvent posts (an inline
+  constructor added to `PlayerManagerEvents.h`); and `if (clients[i]->ready)` right after `clients[i]->ready = ready;` where the
+  compiler reuses the stored value but keeps a dead reload of the array base (the tell-tale for this form).
+Gate: check_state --full ALL CHECKS PASSED, matching unchanged. Open in the block: processEvent 0x41e00c (6.6 KB), the static
+initializer 0x422974; then the merge.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
 - Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`

@@ -17,7 +17,8 @@ controls players joining and leaving the server and chat. What retail shows:
 - **Console listing:** 0x420d6c prints `Id Name Team Kills Deaths Ping`.
 
 Done 2026-11-19 (eleventh session): 0x41b64c-0x41bec4 (`PlayerManager_wpma.cpp`, all 13), 0x41ccc0/0x41d9c0/0x4209e4 (`_wpmc`),
-0x420778 (`_wpmd`); open: 0x41cac8, 0x41dcdc, 0x41e00c, 0x41fa10, 0x420a18 (PROGRESS_LOG).
+0x420778 (`_wpmd`), 0x420a18 (`_wpme`), 0x41dcdc (`_wpmf`), 0x41fa10/0x41fb34 (`_wpmg`), 0x41fbd8 (`_wpmh`: 0x41fa10's
+1964 B are three functions); open: processEvent 0x41e00c, the static initializer (PROGRESS_LOG).
 
 Per function (`blockmap.py`: strings each function loads, retail-named callees; `\OV` is a data pointer, not text):
 ```
