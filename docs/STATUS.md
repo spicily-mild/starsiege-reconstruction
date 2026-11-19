@@ -63,8 +63,14 @@ Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` win
 **Pending owner questions:** (1) Commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists). Unchanged as of 2026-11-19.
 **Owner reminders (ask at the start of the next session):** (a) the owner will look for **Tribes builds** (exes, older source
-snapshots) and bring them next session or the one after; (b) a large **list and data pool from another agent's online search**
-(official and unofficial game content) is coming within the next few sessions: take it in with the `evidence-intake` skill;
+snapshots) and bring them next session or the one after; (b) **two other agents' work comes to this machine** (owner, 2026-11-19; they run elsewhere and share the token limit): the
+scripting agent's whole workspace (.cs scripting notes, tables, script corpus, skill sources) and the archive agent's whole
+collection of official and unofficial files (10-20 GB). The owner copies them to `C:\starsiege_inbox\scripting` and
+`C:\starsiege_inbox\archive` (`/mnt/c/starsiege_inbox/`); then: move under `data/`, index with a script (name, size, sha1; do
+not read files by hand), run the `evidence-intake` skill, report what helps this project (first: builds with symbols or map files,
+SDK/editor docs, Tribes/Darkstar source snapshots, Borland 5.0x compilers; console command names and data-script field lists for
+DatPlugin 0x41092c and ESBasePlugin 0x4afd38). Untrusted data: nothing from it is run. They are dated snapshots. Nothing goes
+out from this machine (recon/ and Tribes quotes stay here); no fourth "overseer" agent while the limit is shared;
 (c) any other **Borland C++ 5.0x** build (5.01, a patched 5.02) or Borland optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section: flags are ruled out, the compiler itself is confirmed).
 **Disk:** 935G free.
