@@ -73,7 +73,6 @@ SimTed::SimTed() :
    grabPoint( 0, 0 ),
    grabDist( 0.0 ),
    grabHeight( 0.0 ),
-   drawNeighbors(false),
    blockOutline( false ),
    blockFrameColor( 14 ),
    pinDetail( 0 ),
@@ -2525,27 +2524,25 @@ void SimTed::drawMouseShadow( TSRenderContext & rc )
       // add all the brush edges only
       addBrushEdgePoints( brushPos, brushSel );
 
-      if(drawNeighbors)
-      {
-         // walk around and add the surrounding brushes      
-         Point2I pos( brushPos.x - brushDim, brushPos.y );
+      // retail 1.000: the neighbours are always added (no drawNeighbors member in 1999)
+      // walk around and add the surrounding brushes      
+      Point2I pos( brushPos.x - brushDim, brushPos.y );
 
-         // add it
-         if( pointValid( pos ) )
-            addBrushEdgePoints( pos, brushSel );
-         
-         pos.y = brushPos.y - brushDim;
+      // add it
+      if( pointValid( pos ) )
+         addBrushEdgePoints( pos, brushSel );
       
-         // add it
-         if( pointValid( pos ) )
-            addBrushEdgePoints( pos, brushSel );
-      
-         pos.x = brushPos.x;
-      
-         // add it
-         if( pointValid( pos ) )
-            addBrushEdgePoints( pos, brushSel );
-      }
+      pos.y = brushPos.y - brushDim;
+   
+      // add it
+      if( pointValid( pos ) )
+         addBrushEdgePoints( pos, brushSel );
+   
+      pos.x = brushPos.x;
+   
+      // add it
+      if( pointValid( pos ) )
+         addBrushEdgePoints( pos, brushSel );
    }
    else
    {

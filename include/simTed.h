@@ -193,7 +193,7 @@ class SimTed : public SimObject, public SimRenderImage
       bool feather;
       bool snap;
       bool grabMode;
-      bool drawNeighbors;
+      // retail 1.000: no drawNeighbors (Tribes has it here; grabPoint stays at +0x26c by alignment)
       Point2I grabPoint;
       float grabDist;
       float grabHeight;
