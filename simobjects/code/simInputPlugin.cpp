@@ -41,6 +41,7 @@ enum CallbackID
    BindCommand,
    Bind,
    SaveActionMap,
+   Unbind,               // reconstruction (retail 1.000, 0x59c3d9): a 1999 command (16)
 };
 
 
@@ -66,6 +67,7 @@ void SimInputPlugin::init()
    console->addCommand(BindCommand,          "bindCommand", this );
    console->addCommand(Bind,                  "bind", this );
    console->addCommand(SaveActionMap,          "saveActionMap", this );
+   console->addCommand(Unbind,                 "unbind", this );
 }
 
 
@@ -433,6 +435,36 @@ const char *SimInputPlugin::consoleCallback(CMDConsole *, int id,int argc,const 
          }
          return "False";
       }
+      // reconstruction (retail 1.000, consoleCallback case 16): removes a binding from the SimGame action map
+      case Unbind:
+      {
+         SimInputEvent event;
+         if (argc > 3)
+         {
+            Resource<SimActionMap> hMap = SimResource::get( manager )->load( SimGameActionMapName );
+            if ((bool)hMap)
+            {
+               if (parseSimInputEvent( 3, ++argv, &event ))
+               {
+                  hMap->unmapEvent( &event );
+                  return "true";
+               }
+               console->printf( "unbind: parse error" );
+            }
+            else
+               console->printf( "unbind error: no SimGame action map" );
+         }
+         else
+         {
+            console->printf( "unbind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, key}");
+            console->printf( "unbind joystick[0-n] [make, break] {ctrl, alt, shift} button[0-N]");
+            console->printf( "unbind joystick[0-n] move[x,y,z,r,u,v] ");
+            console->printf( "unbind mouse[0-n]    [make, break] {ctrl, alt, shift} button[0-N]");
+            console->printf( "unbind mouse[0-n]    move[x,y,z,r,u,v] ");
+         }
+         return "false";
+      }
+
       case BindCommand:
       {
          if (argc > 4)
@@ -611,6 +643,7 @@ const char *SimInputPlugin::consoleCallback(CMDConsole *, int id,int argc,const 
             console->printf("saveactionMap filename.cs mapname1 {mapname2 ...}");
          return "False";
       }
+
 
 
    }
