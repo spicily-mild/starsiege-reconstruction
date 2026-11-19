@@ -1807,3 +1807,7 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   `archive_test.py` now falls back to `lsar -t` for them. Inbox: 757 of 761 archives whole, the 4 others old incomplete downloads.
 - Owner: the memory test is deferred ("ignore that for now"). Not to be raised again until the owner does; the verification rules
   (read copies back from disk, verify every unpack, keep originals) stay in force and cost little.
+- The owner unpacked the scripting project to `/home/olli/claude/starsiege-scripting` with the page's commands. The verification caught
+  one wrong file (`scripts/SS_Radio.zip`, two flipped bits, xor 0x20 and 0x40 again); unpacked again alone it passed, the rename
+  followed, `git fsck --full` clean. Every flipped bit measured so far is bit 5 or bit 6 of its byte (THREE_PROJECTS §10a).
+
