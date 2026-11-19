@@ -259,3 +259,4 @@ recon/console/code/scan.cpp 5d7e78 6fbae4
 recon/ted/code/tedwindow.cpp 65b130 711dc4
 recon/ted/code/simTed.cpp 64f4b4 70f154
 recon/landscape/code/LSMapper.cpp 5efa18 6ff240
+recon/ted/code/tedPlugin.cpp 6574e0 70f80c

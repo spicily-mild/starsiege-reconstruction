@@ -183,3 +183,6 @@ Ted/Inc/simTed.h,SimTed::drawNeighbors,0x653848 (drawMouseShadow),no member; the
 Landscape/Inc/LSMapper.h,LSMapper::terrainTypeList/textureList/commandList,0x655758 (new 0x49c),"LSMapper 1,180 B, ends with flags","three Vectors (1,228 B, as 1.004)",,"class_history: 1000:1180, 1004:1228",,,
 landscape/code/LSMapper.cpp,LSMapper::flushTextures ... parseCommands (8 methods),-,absent; the 1.000 exe has none of their names,"present (Tribes ""new methods"")",,string search of the 1.000 exe; file whole without them,,,
 landscape/code/LSMapper.cpp,LSMapper::saveRules,0x5f0038,AssertISV line 253,line 254,,__LINE__ pushed as 0xfd,,,
+ted/code/tedPlugin.cpp,TedPlugin::init (8 commands),-,"no getLButtonActionIndex, getRButtonActionIndex, terrainAction, getMaterialCount, getMaterialName, getMaterialIndex, mirrorGridBlock, getWorldName (handlers and intToStr absent too)",present,,none of the 8 names in the 1.000 exe; file whole without them,,,
+ted/code/tedPlugin.cpp,TedPlugin::FinitTed,0x65876c,"returns TED::ERROR if simTed exists; always new SimTed, TED::ERROR if that fails","reuses an object named ""TedObject""",,,,,
+ted/code/tedPlugin.cpp,TedPlugin::Frelight,0x658dd8,simTed->relight(boolify(argv[1])),relight(!boolify(argv[1])),,,,,

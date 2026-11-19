@@ -1575,6 +1575,15 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   "LS::Create") occurs in the 1.000 exe; those rows look like another build's. Not fixed here (check the table's source).
 - Gate: check_state --full ALL CHECKS PASSED, 254 recon files.
 
+## 2026-11-19, thirteenth session (9): tedPlugin back-ported and swapped in (255 files; matching 1,067,616 B = 38.483%, +15,284 B)
+- `port_file.py tedPlugin --init`; with the 1999 simTed.h: 8 of the 83 Tribes console commands have no name string in the 1.000
+  exe (getL/RButtonActionIndex, terrainAction, getMaterialCount/Name/Index, mirrorGridBlock, getWorldName): removed with their
+  handlers and the helper intToStr (only they used it). FinitTed refuses a second init and always news SimTed (0x2f8 B, equal to
+  the 1999 layout); Frelight passes boolify() not negated. 86/86, WHOLE `_TEXT 6574e0 _DATA 70f80c`.
+- Placement note: port_file's "next/prev" sizes were wrong twice here (FselectNamedSelection "104 B" because intToStr was guessed
+  inside it). When a DIFF says only "length", check where retail's next function really starts.
+- Gate: check_state --full ALL CHECKS PASSED, 255 recon files.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
