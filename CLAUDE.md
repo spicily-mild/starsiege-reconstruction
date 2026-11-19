@@ -43,10 +43,12 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
   is to be saved, not hidden.** People who published under a handle are this community's public figures: their handles, the names of
   their clans and squads (some group names are one prominent person's name, or a fictional one), their public role, and the e-mail
   address they published with their handle for feedback and outreach belong to the record and may be written in `docs/`, `tables/`
-  and exports. Never publish phone numbers, physical addresses, or details that were shared unwillingly (taken from a leak, a ban or
-  admin file, a member list, a registration record or the like, not published by the person): those stay under git-ignored `data/`
-  as leads. A real-life name follows the same test. When it is unclear whether something was shared willingly, treat it as not and
-  ask the owner (`docs/PRESERVATION_PLAN.md` §4, §6; candidates are counted by `scripts/contact_scan.py`).
+  and exports; so may the real-life names people used in public. **The test is intent (owner): nothing is shared with malicious
+  intent.** Never publish phone numbers or physical addresses, and never pass on something that was shared to harm someone or that
+  would serve that; the owner knows of no malicious share in this community's history, so if one turns up, do not repeat it and tell
+  the owner. **Be mindful of memorials:** the community has remembered members who were ill or have died, and such pages hold
+  personal details shared out of respect; that is not doxxing. Preserve them whole and with respect, in their own context
+  (`docs/PRESERVATION_PLAN.md` §4, §6; `scripts/contact_scan.py` counts candidates to look at).
 - Durable findings go in `docs/` and `tables/`; keep `docs/HANDOFF.md` current (status, next steps).
 - **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
   next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the

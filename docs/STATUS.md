@@ -39,8 +39,8 @@ reconstruction; the retail target's sha256 is confirmed by a second disc image (
 **The three projects (owner, 2026-11-19: the two other agents may be restarted on this machine).** `docs/THREE_PROJECTS.md`
 compares the plans, gives each subject one owner and proposes an exchange folder; the task pages `docs/AGENT_PLAN_*.md` are
 rewritten as scope definitions. **Personal-data rule revised by the owner (2026-11-19, in `CLAUDE.md`):** handles, group names, public figures and the e-mail
-addresses people published with their handle are kept and publishable; only phone numbers, physical addresses and unwillingly
-shared details are not. The archive agent's register stands as it is (my earlier "mixes persons and groups" finding was a misreading).
+addresses people published with their handle are kept and publishable; only phone numbers, physical addresses and anything
+shared with malicious intent are not; memorials are preserved whole and with respect. The archive agent's register stands as it is (my earlier "mixes persons and groups" finding was a misreading).
 Waiting for the owner: the exchange folder and the first export list (`scripts/export_for_agents.py`,
 preview in `work/export_preview/`), the overlap decisions (THREE_PROJECTS §8). Until then nothing is written outside this repo.
 

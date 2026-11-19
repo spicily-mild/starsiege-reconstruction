@@ -51,9 +51,10 @@ Keep the three goals separate. The exchange is small files; no agent's goal is b
     the register of the community is part of what is being saved. Handles, clan and squad names (some are one prominent
     person's name, or a fictional one), notable figures and their public role, credits, and the e-mail address a person
     published with their handle for feedback and outreach are kept and may be published, so that a solicited message can
-    still reach a creator. **Doxxing is strictly forbidden:** phone numbers, physical addresses and details that were shared
-    unwillingly (from a leak, a ban or admin file, a member list, a registration record) are not published; they stay in a
-    private file and serve only as leads. Persons and groups may share one table. Every entry keeps its hint and source.
+    still reach a creator. **Doxxing is strictly forbidden; the test is intent:** nothing is shared with malicious intent, phone
+    numbers and physical addresses are not published, and a share made to harm someone is not repeated (the owner knows of
+    none in this community). **Memorials:** pages remembering members who were ill or have died hold personal details shared
+    out of respect; they are preserved whole, with respect, in their own context. Persons and groups may share one table. Every entry keeps its hint and source.
   - Also wanted by this project, when met along the way: builds and tools with symbols, SDK/editor docs, source snapshots,
     Borland 5.0x compilers, Tribes builds.
 - **Scripting agent: continues on its own goal** (teaching material and good scripts for people). It is NOT paused for this
@@ -94,8 +95,8 @@ Starsiege-only code (names, layouts, behaviour), even where not byte-exact? Both
 
 ## 6. Rules agreed in the same conversation (also in CLAUDE.md / WORK_PACKAGES §4a / memory)
 - **Personal data (owner, 2026-11-19, hard rule, revised the same day):** doxxing is strictly forbidden. Not published and not
-  written into `docs/`, `tables/`, commit messages or exports: phone numbers, physical addresses, and details shared unwillingly
-  (they stay under git-ignored `data/` as leads). Kept and publishable: handles, group names, public figures and their role, and
+  written into `docs/`, `tables/`, commit messages or exports: phone numbers, physical addresses, and anything shared with
+  malicious intent. Memorials are preserved whole and with respect. Kept and publishable: handles, group names, public figures and their role, and
   the e-mail addresses people published with their handle. The full wording is in `CLAUDE.md`.
 - Save and document every session-made tool or probe, with possible future uses, even when unclear (`scripts/probes/README.md`).
 - Value work first; cheap work on request (§4a), except items marked **blocker** or **multiplier** (multiplier = saves tokens;

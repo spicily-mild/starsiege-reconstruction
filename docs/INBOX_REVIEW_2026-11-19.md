@@ -66,7 +66,7 @@ them as 1.000 commands (column `name_in_1000`).
   paragraph called it a fault that `data/groups.csv` (68 rows) holds persons and groups in one tracked table. That was a
   misreading of the owner's rule: handles, group names (some are one person's name, or fictional), public figures and the
   e-mail addresses published with a handle are the history being saved. What must stay out is phone numbers, physical
-  addresses and details shared unwillingly. Measured with `scripts/contact_scan.py` over its 27 tracked text files: 0
+  addresses and anything shared with malicious intent. Measured with `scripts/contact_scan.py` over its 27 tracked text files: 0
   phone-like lines, 0 postal-address lines, 1 street-like line that is a false hit (a sentence in `data/sites.csv`), 8 e-mail
   addresses (kept). The forum, member-list and admin-file material it marks private in its own rules is untracked.
 

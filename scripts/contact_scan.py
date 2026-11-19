@@ -3,7 +3,7 @@
 
 Usage: python3 -I scripts/contact_scan.py FILE_OR_DIR... [--lines]
 Owner's rule (2026-11-19, revised): community members' handles, public names and the e-mail addresses they published with their
-handle are part of the history and are kept; phone numbers, physical addresses and details shared unwillingly are not published.
+handle are part of the history and are kept; phone numbers, physical addresses and anything shared with malicious intent are not published; memorials are preserved whole.
 This prints per file: lines, e-mail addresses (kept; for information), phone-like lines, street-address-like lines, postal-like
 lines. --lines adds the line numbers so a person can look; the matched text is never printed. A pattern hit is a candidate, not
 a finding: dates, version numbers and ICQ numbers look like phone numbers. Future uses: before any export or publication of a

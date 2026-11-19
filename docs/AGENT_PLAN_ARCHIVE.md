@@ -15,9 +15,11 @@ scripts, maps and documents; the scripting agent reads it there (of its 249 scri
   person published with their handle for feedback and outreach, so that a solicited message can still reach a creator.
   Persons and groups in one table is right. An earlier version of this page asked you to split it; that was the
   reconstruction project's misreading and is withdrawn.
-- Doxxing stays strictly forbidden: phone numbers, physical addresses and details shared unwillingly (from a leak, a ban or
-  admin file, a member list, a registration record) are not published and not tracked; your own rule that forum pages, member
-  lists and admin files stay private covers this. A count over your 27 tracked text files found no phone-like and no
+- Doxxing stays strictly forbidden, and the owner's test is intent: nothing is shared with malicious intent. Memorials for
+  members who were ill or have died hold personal details shared out of respect: preserve them whole and with respect, in
+  their own context. Phone numbers and physical addresses are not published, nor is anything that was shared to harm
+  someone (the owner knows of none; if you meet one, do not repeat it and tell the owner). Your own rule that forum pages,
+  member lists and admin files stay private stays as it is. A count over your 27 tracked text files found no phone-like and no
   postal-address lines (`contact_scan.py`, in the tools you get; it prints counts and line numbers, never the text).
 - You are the curator of the register; the other two projects send you names they meet (credits and lists inside game files,
   script authors) with file and position, and may cite your entries.

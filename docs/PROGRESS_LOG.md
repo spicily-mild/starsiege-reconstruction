@@ -1711,4 +1711,8 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   0 phone-like lines, 0 postal lines, 1 street-like false hit, 8 e-mail addresses.
 - Owner on the overlap decisions: go ahead, lose nothing. `THREE_PROJECTS.md` §2 and the task pages now say that nothing is deleted
   (superseded files move to a `superseded/` folder; a duplicate collection is given up only after a sha256 check).
-
+- Owner, later the same day, on real-life names and the test to apply: the test is intent ("no sharing with malicious intent"), not
+  whether a detail was shared willingly. Memorials for members who were ill or have died hold personal details shared out of
+  respect, which is usual and not doxxing: be mindful of them. The owner knows of no malicious share in the community's history;
+  if one is seen, it is not shared. `CLAUDE.md`, `PRESERVATION_PLAN.md` §4/§6 and the pages above now say this instead of "shared
+  unwillingly".

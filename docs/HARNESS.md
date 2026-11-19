@@ -173,4 +173,4 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/contact_scan.py FILE_OR_DIR... [--lines]`: counts phone-like, street-address-like and postal-like lines and e-mail
   addresses per text file, with line numbers on request and never the text. Run before an export or publication of a register,
   catalogue or log (owner's personal-data rule as revised 2026-11-19: handles, group names and published e-mail addresses are
-  kept; phone numbers, physical addresses and unwillingly shared details are not published). A hit is a candidate to look at.
+  kept; phone numbers, physical addresses and anything shared with malicious intent are not published; memorials are preserved whole). A hit is a candidate to look at.

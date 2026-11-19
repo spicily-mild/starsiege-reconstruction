@@ -5,7 +5,7 @@ Usage (from the repo root, python3 -I):
   python3 -I scripts/inbox_index.py OUT.csv ROOT [ROOT...] [--known tables/evidence_builds.csv] [--summary tables/inbox_summary.csv]
 
 The full index holds file paths taken from web mirrors, which can include forum and member-list dumps: write OUT.csv under
-git-ignored data/ (CLAUDE.md, personal data rule: details shared unwillingly are not published). --summary writes a committed-safe table: per top folder and kind, the count and bytes only.
+git-ignored data/ (CLAUDE.md, personal data rule). --summary writes a committed-safe table: per top folder and kind, the count and bytes only.
 Prints: totals per root, per kind, PE files (distinct sha256) known / not known in the --known table, nested archives.
 Kind is from magic bytes first, then the extension. .git and __pycache__ folders are counted, not indexed.
 Future uses: any later inbox snapshot (compare two OUT.csv by sha1 to see what an agent added), the old PCs' archives.
