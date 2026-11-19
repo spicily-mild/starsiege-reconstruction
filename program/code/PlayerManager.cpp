@@ -769,7 +769,7 @@ void PlayerManager::onScoreBoardEvent(const ScoreColumnInfoEvent *ev)
 void PlayerManager::missionStart(int id)
 {
    PlayerRep *client = findClient(id);
-   char buf[12];
+   char buf[10];
    if (!client)
       return;
    if (!missionStartRun)
@@ -779,9 +779,10 @@ void PlayerManager::missionStart(int id)
       missionStarted = true;
    }
    missionStartRun = true;
-   // OPEN (stack slots only): retail has buf at [esp+8] and cl at [esp+0x14]; this compiles to cl at [esp+8] and buf
-   // at [esp+0x10]. Tried without effect: buf in the inner block, all locals at function scope, the loop body as an
-   // inline member taking the client or the index, the script call as an inline helper.
+   // buf[10] (twelfth session): with [12] the loop's spilled client pointer was placed before buf; with 9 or 10 bytes every
+   // slot equals retail (a 10-byte buffer suits itoa of a non-negative id). OPEN: raw 95.3%, only the register rotation of
+   // the stack VehicleCreateRequestEvent's inline SimEvent constructor (retail xor ecx first, here edx). Tried without
+   // effect: ctor init list / member order / two ctors, `ev.sourceId = id` after a default ctor, a cast at processEvent.
    for (int i = 0; i < clients.size(); i++)
    {
       PlayerRep *cl = clients[i];
