@@ -1907,3 +1907,16 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
   found: `missionlighting.exe` Apr 30 1999 (989 classes, 537 shared with retail) and Tribes 1.11 Apr 2000 (1,071/575); the 1.40.655 build
   is the 2009 community MSVC rebuild. INBOX_REVIEW §8, `tables/evidence_tribes.csv`, RELEASE_BUILDS. R-005 done.
 - Handoff check: `tools/check_state --full` ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`; figures unchanged.
+
+## 2026-11-19, fifteenth session (1): gOGLSfc swapped whole (260 files)
+`gOGLSfc.cpp` (OpenGL surface) back-ported from Tribes: 20 functions EXACT/CALLS, `_TEXT 0x6461e8`, `_DATA 0x70e560`;
+`check_state --full` ALL CHECKS PASSED (260 files, 0 bytes outside `.reloc`), matching 1,093,560 B = 39.418%.
+Retail 1.000 differences (rows in `tables/differences_1999.csv`): `OpenGL::Surface` has no `m_zTest` (348 B, RTTI); the two
+light-update bools `g_oglDisableLightUpdates`/`g_prefOGLOverrideLights` are absent (ctor/dtor, `_DATA` 4 B shorter); `create`
+picks a 16-bit mode with the lowest refresh of at least 60 Hz and sets it with dmFields 0x7c0000, flags 0, no FRAMECHANGED
+SetWindowPos; the dtor tests `m_oldPixelFormat` but does not call SetPixelFormat; `flip` has no `glFinish`. Private headers
+`recon/include/gOGLSfc.h` and `recon/include/gOGLTx.h`: the 1999 `TextureCache` (0xc17c B, ctor 0x62bcd4) has a proc pointer at
+0x18 fetched as `glColorTableEXT` (name guessed), one bool (packed pixels; no edge clamp string in 1.000), one dynamic cache
+vector and three single sentries with 16-byte entries instead of six arenas. Retail disables ARB multitexture by comparing
+against `"GL_ARB_multitextureBOOGY"`. `recon/gfx/code/gOGLTx.cpp` was copied from Tribes but does not compile yet (GL 1.1
+names such as `GL_RGBA8`, `glBindTexture` missing from the GL header in use); its 1999 version differs widely (one cache).
