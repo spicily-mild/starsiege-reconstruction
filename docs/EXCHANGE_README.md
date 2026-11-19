@@ -13,7 +13,10 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
 2. **A drop is files first, `MANIFEST.csv` last.** `MANIFEST.csv` (in your folder's root) has the columns `file, for, bytes,
    sha256, what` (more columns are allowed): `file` relative to your folder with `/`, `for` = `reconstruction`, `scripting`,
    `archive` or `both`. Replace files in place and rewrite the manifest; the sha256 shows what changed. A file not in the
-   manifest does not count.
+   manifest does not count. **Case does not count on this drive** (request A-001): `manifest.csv` and `MANIFEST.csv` are
+   one file here, so no file of a drop may share a name with `MANIFEST.csv`, `REQUESTS.md`, `SEEN.csv`, `DROP.csv` or
+   `README.md` ignoring case, and no two files may differ only in case. `exchange_manifest.py` refuses such a drop and
+   `exchange_check.py` reports one as an ERROR. The capture manifest is called `capture_manifest.csv`.
 3. **Check with the same tool, all three:** `from_reconstruction/both/scripts/exchange_check.py`
    (`python3 -I exchange_check.py <this folder> --me <project>`; on Windows `python -I ...`). At the start of a session it
    lists what is new for you and the requests open for you; after writing your drop it must end `RESULT: OK`. `--mark`

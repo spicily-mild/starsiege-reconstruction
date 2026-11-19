@@ -75,6 +75,12 @@ def main():
             b = open(f, 'rb').read(); rows.append((g, who, len(b), hashlib.sha256(b).hexdigest(), what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(f)))))
             if not dry and out:
                 d = os.path.join(out, who, os.path.dirname(g)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
+    low = {}
+    for r in rows:
+        k = r[0].lower()
+        if k in low and low[k] != r[0]: sys.exit('REFUSED: %s and %s differ only in case; on the Windows drive they would be one file' % (low[k], r[0]))
+        if '/' not in k and k in ('manifest.csv', 'requests.md', 'seen.csv', 'drop.csv', 'readme.md'): sys.exit('REFUSED: %s has the name of a protocol file' % r[0])
+        low[k] = r[0]
     if not dry and out:
         if os.path.exists('docs/EXCHANGE_REQUESTS.md'): shutil.copy2('docs/EXCHANGE_REQUESTS.md', os.path.join(out, 'REQUESTS.md'))
         if os.path.basename(out.rstrip('/')) == 'from_reconstruction' and os.path.exists('docs/EXCHANGE_README.md'):

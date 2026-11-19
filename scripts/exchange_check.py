@@ -22,7 +22,8 @@ SCHEMAS = {  # (from, file name): (required columns, what it is)
  ('scripting', 'callbacks.csv'): (['name', 'file', 'line', 'args'], 'every callback function the stock scripts define'),
  ('scripting', 'ingame_results.csv'): (['statement', 'command', 'result', 'exe_version', 'date'], 'test-map results; result = confirmed, refuted or unclear'),
  ('scripting', 'docs_checked.csv'): (['document', 'sha256', 'claim', 'verdict', 'evidence'], 'community documents checked; sha256 of the document as the archive holds it'),
- ('archive', 'manifest.csv'): (['date_utc', 'source_url', 'local_path', 'bytes', 'sha256'], 'the capture manifest, whole'),
+ ('archive', 'capture_manifest.csv'): (['date_utc', 'source_url', 'local_path', 'bytes', 'sha256'], 'the capture manifest, whole (renamed from manifest.csv, request A-001: on the Windows drive manifest.csv and MANIFEST.csv are one file)'),
+ ('archive', 'manifest.csv'): (['date_utc', 'source_url', 'local_path', 'bytes', 'sha256'], 'old name of capture_manifest.csv; allowed only below the folder root, e.g. tables/manifest.csv'),
  ('archive', 'picks.csv'): (['file', 'sha256', 'bytes', 'source_url', 'request_id', 'purpose'], 'files copied into picks/ for another project; purpose = requested, identify or offered'),
  ('archive', 'catalog_scripts.csv'): (['local_path', 'sha256', 'bytes', 'kind', 'title', 'author'], 'the community script, map and document collection the scripting project reads'),
  ('reconstruction', 'holdings.csv'): (['name', 'size', 'sha256', 'kind'], 'every archive, image, build and patch file the reconstruction holds'),
@@ -79,6 +80,12 @@ def main():
                         if PHONE.search(l): phones += 1
             if who != me and r['for'].strip().lower() in (me, 'both', 'all') and seen.get((who, f)) != s:
                 new.append((who, f, s, 'CHANGED' if (who, f) in seen else 'NEW', r['what'], os.path.relpath(p, root).replace('\\', '/')))
+        low = {}                                    # the exchange folder is on the Windows drive: names that differ only in case are ONE file
+        for r in m:
+            f = r['file'].replace('\\', '/'); k = f.lower()
+            if k in low and low[k] != f: print('ERROR from_%s: %s and %s differ only in case: on the Windows drive they are one file' % (who, low[k], f)); bad += 1
+            low[k] = f
+            if '/' not in f and f.lower() in {o.lower() for o in OWN}: print('ERROR from_%s: %s has the name of a protocol file (ignoring case): it would be overwritten' % (who, f)); bad += 1
         unl = []
         for dd, _, fs in os.walk(d):
             for f in fs:

@@ -57,7 +57,7 @@ def main():
         if p:
             did.append('%s: %d rows -> tables/from_scripting_%s' % (n, len(rd(p)), n))
             if not dry: open('tables/from_scripting_' + n, 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
-    p = find(A, 'manifest.csv')
+    p = find(A, 'capture_manifest.csv') or find(A, 'manifest.csv')     # find() compares names exactly, so the root MANIFEST.csv is never taken
     if p:
         ms = collections.defaultdict(list)
         for x in rd(p): ms[x['sha256']].append(x)

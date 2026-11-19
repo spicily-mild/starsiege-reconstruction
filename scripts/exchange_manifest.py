@@ -38,11 +38,21 @@ def main():
         f = os.path.relpath(os.path.abspath(add), os.path.abspath(d)).replace('\\', '/') if os.path.isabs(add) or os.path.exists(add) else add.replace('\\', '/')
         if f.startswith('..'): sys.exit('%s is not inside %s' % (add, d))
         if not who or who not in ('reconstruction', 'scripting', 'archive', 'both'): sys.exit('--add needs --for reconstruction|scripting|archive|both and --what TEXT')
+        if '/' not in f and f.lower() in {o.lower() for o in OWN}:
+            sys.exit('REFUSED: %s has the name of a protocol file ignoring case (%s); the exchange folder is on the Windows drive, where case does not count' % (f, ', '.join(OWN)))
+        clash = [r['file'] for r in rows if r['file'].lower() == f.lower() and r['file'] != f]
+        if clash: sys.exit('REFUSED: %s differs from %s only in case: on the Windows drive they are one file' % (f, clash[0]))
         rows = [r for r in rows if r['file'] != f] + [{'file': f, 'for': who, 'what': what or ''}]
         with open(dp + '.tmp', 'w', newline='', encoding='utf-8') as fh:
             w = csv.DictWriter(fh, ['file', 'for', 'what'], lineterminator='\n', extrasaction='ignore'); w.writeheader(); w.writerows(rows)
         os.replace(dp + '.tmp', dp); print('DROP.csv: %d files listed' % len(rows)); return 0
     if not rows: sys.exit('nothing listed in %s (use --add)' % dp)
+    seen_l = {}
+    for r in rows:
+        k = r['file'].lower()
+        if ('/' not in k and k in {o.lower() for o in OWN}) or (k in seen_l and seen_l[k] != r['file']):
+            sys.exit('REFUSED: %s clashes with %s ignoring case (the exchange folder is on the Windows drive); nothing written' % (r['file'], seen_l.get(k, 'a protocol file')))
+        seen_l[k] = r['file']
     out = []
     for r in rows:
         p = os.path.join(d, r['file'])
