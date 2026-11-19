@@ -88,5 +88,5 @@ Of the 4,232 new files, 1,053 (1.8 GB) are already in the first snapshot or the 
 | development files inside archives | only `ConvTED.cpp`, `SQCGen.c`/`SQCFilter.c` (community tools) and the tool-pack copies of the three files above |
 
 Nothing here changes the reconstruction's inputs. What it is good for: the SS.PW collection is material for the archive agent
-(about 3,180 files it does not have by hash; its `intake-collection` skill fits), and `my scripts` with the `scripting/` documents
+(3,230 files, 7.9 GB, are not among the loose files of its snapshot by hash; its `intake-collection` skill fits), and `my scripts` with the `scripting/` documents
 (all 17 already in the scripting agent's snapshot) for the scripting agent. Both hand-overs are the owner's to make.

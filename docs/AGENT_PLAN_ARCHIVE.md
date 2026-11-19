@@ -35,8 +35,8 @@ Already held by the reconstruction project, no need to fetch for it: the five Pl
   offset, for the private register.
 
 ## 3a. A collection the owner holds (seen 2026-11-19)
-The owner's SS.PW folder (4,028 files, 9.3 GB: installers and disc images, maps, skins, tools, books, music, recordings) has about
-3,180 files that are not in your snapshot by sha256. Ask the owner for it and take it in with your intake procedure; the
+The owner's SS.PW folder (4,028 files, 9.3 GB: installers and disc images, maps, skins, tools, books, music, recordings) has
+3,230 files (7.9 GB) that are not among the loose files of your snapshot by sha256 (members of your nested archives not compared). Ask the owner for it and take it in with your intake procedure; the
 reconstruction project has its index with hashes if you want to fetch only what is missing.
 
 ## 4. Keep as it is
