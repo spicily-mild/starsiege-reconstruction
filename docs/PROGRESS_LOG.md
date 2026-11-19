@@ -1608,6 +1608,21 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   setResolution doubles finalRes per field and declares `bool success` at the create() call (slot order; quirk C26).
   19/19 WHOLE `_TEXT 635594 _DATA 703f14`. Gate: check_state --full ALL CHECKS PASSED, 259 recon files.
 
+## 2026-11-19, thirteenth session (13): tools, status sync, compiler question, plan for the remaining budget
+- Tools from the session's hand-made checks: `scripts/find_in_retail.py`, `absent_check.py`, `class_layout.py`, `offset_pairs.py`
+  (HARNESS.md, backport skill step 1b); probes kept in `scripts/probes/`. Each tested on a case of this session (CMDlex found at
+  0x5d7e78; Tribes scan.cpp's CMDerror flagged ABSENT?; SimTed 760 B; tedwindow's -4 shift from +0x26c with the Tribes header).
+- `ssdiff.py status --from-relink` merges touching swapped ranges: 26 rows credited, 1,072,472 -> 1,089,368 B (39.267%),
+  check_state --full ALL CHECKS PASSED. Rows partly in swapped code: package T1 (measured: 44 rows, 28,850 B before the fix).
+- Compiler question (owner): flags ruled out with `scripts/probes/flag_probe.py` (16 optimizer variants on processEvent,
+  missionStart, updateScores, simVolumetric write/inspectRead: none better than the project flags); compiler confirmed by the 1996
+  runtime banner, linker 2.25 and 4,025 exact functions. TOOLCHAIN.md, last section.
+- Rules from the owner: keep and document every tool; cheap items marked blocker/multiplier are done when needed (multiplier =
+  saves tokens); about 10 sessions of token budget left, shared with two other agents (scripting, archive).
+- Plan evaluation and the three-agent arrangement: `docs/PRESERVATION_PLAN.md` (unmatched 1,684,912 B: 14 KB easy back-ports,
+  about 75 KB behind puzzles, 1,458 KB class runs without a Tribes file). The other agents' files come to
+  `C:\starsiege_inbox`; the review is the next session's first job.
+
 ## STATUS paragraph of the twelfth session, moved at the thirteenth handoff (2026-11-19)
 **This session (twelfth; details: `PROGRESS_LOG.md`, "twelfth session" (1) and (2)).** E1b: processEvent written whole, then the
 whole file merged into `recon/program/code/PlayerManager.cpp` + `recon/include/PlayerManager.h` (133 functions, 131 EXACT/CALLS,

@@ -43,10 +43,13 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
+0. **When the owner says the inbox copy is finished: the review in `docs/PRESERVATION_PLAN.md` §3** (index by script, intake,
+   report, one plan page per agent). Copying to `C:\starsiege_inbox` began 2026-11-19; do not look before the owner says so.
 1. `scripts/next_targets.py` back-ports with the method that worked today (port_file `--init`, then for each DIFF/UNPLACED read
    what retail has at that address: absent functions, 1999 literals, layouts via `scripts/class_history.py` and an offsetof TU as in
    PROGRESS_LOG (6)): gOGLSfc, gOGLFn, gbase, NullNet (a different 1999 version), simLight (1999 352 B layout; also unblocks
-   simObjectPersTags).
+   simObjectPersTags). Unchecked lead: `console/code/GRAM.CPP` (14,192 B at 0x5ceb04, generated like scan.cpp). Only about 14 KB of
+   easy back-ports are left: see the plan evaluation, PRESERVATION_PLAN §5.
 2. T1 (WORK_PACKAGES): split the status rows that lie partly in swapped code (largest 0x60bd00, which holds ts_matRender);
    rows covered by touching swapped files are already credited (+16,896 B, ssdiff.py).
 3. E1b: processEvent register choice (quirk C25; PROGRESS_LOG thirteenth (1)) and missionStart's rotation; then the whole-file
@@ -62,15 +65,10 @@ Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` win
 
 **Pending owner questions:** (1) Commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists). Unchanged as of 2026-11-19.
+(2) Report a second tier "function-exact, not integrated"? (3) At the token limit: highest percentage or widest readable
+coverage of Starsiege-only code? (both: PRESERVATION_PLAN §5; they can wait for the intake report). (4) T1 before or after PlayerManager (now before).
 **Owner reminders (ask at the start of the next session):** (a) the owner will look for **Tribes builds** (exes, older source
-snapshots) and bring them next session or the one after; (b) **two other agents' work comes to this machine** (owner, 2026-11-19; they run elsewhere and share the token limit): the
-scripting agent's whole workspace (.cs scripting notes, tables, script corpus, skill sources) and the archive agent's whole
-collection of official and unofficial files (10-20 GB). The owner copies them to `C:\starsiege_inbox\scripting` and
-`C:\starsiege_inbox\archive` (`/mnt/c/starsiege_inbox/`); then: move under `data/`, index with a script (name, size, sha1; do
-not read files by hand), run the `evidence-intake` skill, report what helps this project (first: builds with symbols or map files,
-SDK/editor docs, Tribes/Darkstar source snapshots, Borland 5.0x compilers; console command names and data-script field lists for
-DatPlugin 0x41092c and ESBasePlugin 0x4afd38). Untrusted data: nothing from it is run. They are dated snapshots. Nothing goes
-out from this machine (recon/ and Tribes quotes stay here); no fourth "overseer" agent while the limit is shared;
-(c) any other **Borland C++ 5.0x** build (5.01, a patched 5.02) or Borland optimizer notes would let us test the open
+snapshots) and bring them next session or the one after; (b) **the two other agents' files** (scripting, archive) are being copied to `C:\starsiege_inbox`: ask whether the copy is
+finished, its date, and whether it is whole (`docs/PRESERVATION_PLAN.md` §2-§4); (c) any other **Borland C++ 5.0x** build (5.01, a patched 5.02) or Borland optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section: flags are ruled out, the compiler itself is confirmed).
 **Disk:** 935G free.
