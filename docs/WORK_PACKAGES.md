@@ -42,7 +42,7 @@ stood before the rewrite"; nothing in them is left to do.
 | F1 | function-granular swaps: **DONE** (partial files, `HARNESS.md` last section) | `--full` passed with gwtool split in two |
 | E1 | pilot on Starsiege-only code: **DONE**, decision: Starsiege-only code is the main line (PROGRESS_LOG, tenth session) | 36 functions swapped; 1,096 B function equal |
 | E1b | finish the `PlayerManager` file (0x41b64c-~0x424090) whole, then the brief generator and size-sorted queue (plan §6a) | `--full` passes with the whole file |
-| G1 | the `functional` status: a checkable rule and a place to record it | one function recorded `functional` by the rule |
+| G1 | the `functional` status: **DONE** (`tables/functional.csv`, read by `ssdiff status --from-relink`) | 1 function recorded (0x41c5e4) |
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
 | H1 | agents and parallel work (§4 below) | before agent teams are next used |
@@ -82,7 +82,7 @@ Record per function: compile attempts, minutes, result (`matching`, closest diff
   (quirks) before more Starsiege-only reconstruction.
 Gate: the numbers and the decision in one PROGRESS_LOG entry, plan §0a updated.
 
-### G1. The `functional` status
+### G1. The `functional` status: DONE 2026-11-18 (tenth session). Add a row to `tables/functional.csv` (`addr, file, reason, checked`); `check_state --full` sets the status; the figures show the count separately.
 Rule (plan §9a, made checkable): a function is `functional` when (1) its recon C++ compiles with the calibrated flags,
 (2) `scripts/funcdiff.py OBJ SYM ADDR -S` shows no added, removed or changed instruction other than register choice, stack slot
 and instruction order inside one basic block, or else each remaining hunk is explained in the recon comment (e.g. "1999 compiler

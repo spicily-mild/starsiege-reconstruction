@@ -16,7 +16,7 @@ such), `NOSYM`, `COMPILE-FAIL (include | blueprint-gap | syntax)` (heuristic cla
 type/member, anything else). Exit info: counts, and bytes exact.
 
 **match_status.csv** (13,376 retail functions): `addr, name, tu, size, status, byte_match, calls_only, last_fail_class, model,
-attempts`. `status` = `unstarted | wip | matching | lib` (`functional`: the rule of `WORK_PACKAGES.md` G1, never counted as matching). `lib` = in a
+attempts`. `status` = `unstarted | wip | matching | lib` (`functional`: the rule of `WORK_PACKAGES.md` G1, listed in `tables/functional.csv`, set by `ssdiff status --from-relink`, never counted as matching). `lib` = in a
 library range of the split map (linked from the original `.lib`, not reconstructed, excluded from the headline). `--update`
 sets `matching` only for `EXACT`. `EXACT+calls` stays `wip` with `calls_only=1`, because a match counts only after integration
 (the whole TU compiled and linked in order); "almost right counts as zero". `last_fail_class` is `compile-error:<class>`,

@@ -130,6 +130,7 @@ def headline(st):
           % (nb['matching'], work, 100 * nb['matching'] / work, nb['lib']))
     print('  call-target-only matches not counted (status wip, calls_only=1): %d B (%.3f%%)' % (co, 100 * co / work))
     print('  function count matching: %d of %d' % (by['matching'], sum(v for k, v in by.items() if k != 'lib')))
+    if by['functional']: print('  functional (behaviour-equal, not byte-matching, never counted above): %d functions, %d B' % (by['functional'], nb['functional']))
     sm = ROOT + '/tables/split_map.csv'
     if os.path.exists(sm):   # byte-identical modules (assembly sources assembled with TASM32): exact file ranges, not function-based
         ex = sum(int(r['end'], 16) - int(r['start'], 16) for r in csv.DictReader(open(sm)) if r['confidence'] == 'exact')
@@ -201,10 +202,19 @@ def sync_relink(st, log):
             r.update(status='matching', byte_match='100.0', calls_only=0, last_fail_class='', model='integration-relink'); n += 1; b += int(r['size'])
         elif r['model'] == 'integration-relink':
             r.update(status='unstarted', byte_match='', model=''); back += 1
+    # `functional` (WORK_PACKAGES G1): rows listed in tables/functional.csv that are not matching; never counted as matching.
+    fpath = ROOT + '/tables/functional.csv'
+    fun = {int(x['addr'], 16) for x in csv.DictReader(open(fpath))} if os.path.exists(fpath) else set()
+    nf = 0
+    for r in st.values():
+        a = int(r['addr'], 16)
+        if r['status'] == 'matching' or r['status'] == 'lib': continue
+        if a in fun: r.update(status='functional', model='functional.csv'); nf += 1
+        elif r['status'] == 'functional': r.update(status='unstarted', model='')
     write_status(list(st.values()))
     tb = sum(r[1] - r[0] for r in rng)
     print('synced from %s: %d swapped files, %d functions (%d B) inside them; file ranges total %d B (padding, communals and merged short functions included)%s'
-          % (os.path.relpath(log, ROOT), len(rng), n, b, tb, '; %d rows reset' % back if back else ''))
+          % (os.path.relpath(log, ROOT), len(rng), n, b, tb, '; %d rows reset' % back if back else '') + ('; %d functional' % nf if nf else ''))
     return True
 
 def cmd_status(a):

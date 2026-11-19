@@ -1,0 +1,2 @@
+addr,file,reason,checked
+0x41c5e4,recon/program/code/PlayerManager_wip.cpp,"equal to retail but for one relocation (funcdiff -S 100%); not swapped: its literals start at 0x6b841e (not dword-aligned) and it uses two file statics, so it needs the whole file",2026-11-18 funcdiff -S
