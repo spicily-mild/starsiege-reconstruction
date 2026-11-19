@@ -1,5 +1,6 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
+**Eleventh session (2026-11-19):** E1b `PlayerManager_wpma.cpp` (12 more functional members; PROGRESS_LOG); `--full` PASSED.
 **Handoff (2026-11-19, end of the tenth session).** Machine: Windows PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state at handoff: ALL CHECKS PASSED, 250 swap lines in one
 relink, identical to retail outside `.reloc`. Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup`. Nothing in progress.
@@ -34,8 +35,10 @@ split_verified, diff_1004; fixes to funcdiff (fixup operands), xref (callers), p
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
-1. E1b: the whole Starsiege `PlayerManager` file (`WORK_PACKAGES.md` E1b; map `docs/E1B_PLAYERMANAGER_MAP.md`): about 20 members
-   open (the 6.6 KB `processEvent`, `missionStart` 0x41cac8 at 91%), the static initializer, then merge partial and member files.
+1. E1b: the whole Starsiege `PlayerManager` file (`WORK_PACKAGES.md` E1b; map `docs/E1B_PLAYERMANAGER_MAP.md`). Eleventh session:
+   0x41b64c-0x41bec4 done in `PlayerManager_wpma.cpp` (12 functional, `setMapViewOffset` 0x41b9e8 at 99.5% -S). Open: 0x41c2f8,
+   0x41cac8 (91%), 0x41ccc0, 0x41d9c0, 0x41dcdc, `processEvent` 0x41e00c (6.6 KB), 0x41fa10 (2 KB), 0x420778, 0x4209e4, 0x420a18,
+   0x4214d8, 0x421608; the static initializer; then merge the partial and member files into one PlayerManager.cpp/.h.
 2. simVolumetric (35/40: the five functions with a `BitSet16` by value have a 0x74 phantom frame in retail; PROGRESS_LOG).
 3. `scripts/next_targets.py` top: simCoordDB, tedwindow (`SimTed` layout), scan, simTed (71/136), gOGLTx (needs OpenGL 1.1 declarations).
 4. Review the 51 names and 67 difference rows the parallel run recorded unreviewed; merge `PlayerManager_e*.h` into one header.

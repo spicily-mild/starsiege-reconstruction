@@ -16,6 +16,8 @@ controls players joining and leaving the server and chat. What retail shows:
 - **Mission flow:** 0x41cac8 `onMissionStart`, 0x41dbd4 `onMissionEnd`, 0x41de4c `cycleToNextMission` (`$MissionCycling::Stage%d`).
 - **Console listing:** 0x420d6c prints `Id Name Team Kills Deaths Ping`.
 
+Done 2026-11-19 (eleventh session): 0x41b64c-0x41bec4 in `PlayerManager_wpma.cpp`, 12 functional, 0x41b9e8 at 99.5% (PROGRESS_LOG).
+
 Per function (`blockmap.py`: strings each function loads, retail-named callees; `\OV` is a data pointer, not text):
 ```
 41b64c    64                                    |  | calls: 

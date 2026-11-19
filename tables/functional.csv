@@ -34,3 +34,15 @@ addr,file,reason,checked
 0x41d7cc,recon/program/code/PlayerManager_wpmb.cpp,byte-equal to retail apart from relocations (findClient raw 100.0% -S 100%); not swapped alone,2026-11-18 funcdiff
 0x41de4c,recon/program/code/PlayerManager_wpmm.cpp,byte-equal to retail apart from relocations (cycleToNextMission raw 100% after the funcdiff displacement fix); not swapped alone,2026-11-19 funcdiff
 0x41d86c,recon/program/code/PlayerManager_wpmm.cpp,byte-equal to retail apart from relocations (missionReset raw 100% after the funcdiff displacement fix); not swapped alone,2026-11-19 funcdiff
+0x41b64c,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (ScoreRep::alloc EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41b68c,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (ScoreRep::free EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41b6cc,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (PlayerManager ctor EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41b79c,recon/program/code/PlayerManager_wpma.cpp,"byte-equal to retail apart from relocations (PlayerManager dtor CALLS, identical after normalisation); not swapped alone: needs the whole PlayerManager file",2026-11-19 port_file/funcdiff
+0x41b8a8,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (scheduleMessage EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41b940,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (queueMessage EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41b9a0,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (dequeueMessage EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41bb3c,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (sendPriorityMessage EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41bc94,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (showPriorityMessage EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41bd1c,recon/program/code/PlayerManager_wpma.cpp,"byte-equal to retail apart from relocations (removeAllClients CALLS, identical after normalisation); not swapped alone: needs the whole PlayerManager file",2026-11-19 port_file/funcdiff
+0x41bdb0,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (onAdd EXACT); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff
+0x41bec4,recon/program/code/PlayerManager_wpma.cpp,byte-equal to retail apart from relocations (onRemove equal; the compiled object has one trailing byte after its last function); not swapped alone: needs the whole PlayerManager file,2026-11-19 port_file/funcdiff

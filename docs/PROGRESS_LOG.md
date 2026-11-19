@@ -1335,6 +1335,23 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   `parseSimInputEvent(3, ++argv, &event)`, usage strings from retail data (one trailing space).
   Method note: the letters of funcdiff's `jumptable` line give each case's position in the code, i.e. the case order in the source.
 
+## 2026-11-19, eleventh session: E1b, the first thirteen PlayerManager functions (`PlayerManager_wpma.cpp`)
+New partial source `recon/program/code/PlayerManager_wpma.cpp` (0x41b64c-0x41bef0, not swapped: needs the whole file). 12 of 13
+functions byte-equal apart from relocations, recorded in `tables/functional.csv` (ScoreRep::alloc/free, the PlayerManager
+constructor and destructor, scheduleMessage, queueMessage, dequeueMessage, sendPriorityMessage, showPriorityMessage,
+removeAllClients, onAdd, onRemove; all but ctor/dtor/onAdd/onRemove are guessed names, 0.2-0.4). Near miss: setMapViewOffset
+0x41b9e8 at 99.5% under `funcdiff -S` (the server branch loads the Point2I copy into eax/edx and stores both; every inline form
+tried, 15 variants, reuses a register or adds a frame slot; the client branch matches with an inline `copyOffset(Point2I)`).
+Layout evidence (constructor/destructor): +0x458 Vector (type unknown, template code 0x42331c), +0x468 clients, +0x47c/+0x490 the
+column-header Vectors, ScoreRep teams[4] at +0x4a8 (ScoreRep has an inline ctor/dtor: array helpers 0x422fd0/0x422fe0), +0x4d8 bool,
++0x4dc a VectorPtr<char*> message queue (its code is Vector<void*>'s at 0x402558). The player record is the struct
+`PlayerManagerEvents.h` calls `PlayerManager::PlayerRep` (that header's stub class is now under `#ifndef PLAYERMANAGER_CLASS`).
+Findings: `HudMapViewOffsetEvent` holds one `Point2I` (+0x20), not two ints: the inline constructor copies it as one struct
+(`PlayerManager_e5.h/.cpp` changed, e5 still exact); `ServerPriorityMessageEvent` got its inline constructor (type 0x465, to the
+PlayerManager of a manager id, strncpy 255). The 1999 code empties `clients` with `setSize(0)` (retail: `array_size < 0` test, call
+0x423544). onAdd posts SimMessageEvents 5 and 6 at the absolute times 475170 and 475200. Gate: `check_state --full` ALL CHECKS
+PASSED (250 swap lines, matching unchanged at 995,768 B: functional rows count only when the whole file swaps in).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
 - Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`
