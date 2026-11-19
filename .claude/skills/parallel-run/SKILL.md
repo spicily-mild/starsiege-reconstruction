@@ -69,7 +69,8 @@ syntax error, fix the file and relaunch; nothing has started at that point.
 ## 5. After the run (next session, not in the time box)
 - **Header leads.** Agents that needed a change in an existing shared header used a workaround and reported the real change
   (2026-11-18: `simSky.h` `bool initialized` at +0xd1; `simGuiCanvas.h` access/member leads; a 151-virtual shim for a canvas call).
-  Apply them one at a time with `check_state --full`, then remove the workarounds.
+  Apply them one at a time with `check_state --full`, then remove the workarounds. Check each lead first: of three on
+  2026-11-18, one was a misreading (the shim for `Canvas::onMessage`: that member was already virtual through a base class).
 - **Merge** per-agent headers and files of one 1999 file (`<Base>_<tag>.h`, `<Base>_w<tag>.cpp`) into the file's own header and
   source; shared constants (ids, event types) first, so the next run's agents can include them.
 - **Review** the names (confidence 40) and difference rows the agents reported; they were recorded unreviewed.

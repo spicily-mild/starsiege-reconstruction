@@ -1297,3 +1297,13 @@ whole ones and ran the gate once: **ALL CHECKS PASSED, 245 swap lines, matching 
 - Quirks C14 (stack arguments pushed left to right), C15 (a statement naming a parameter spills it), C16 (named local for `new`).
   Traps: newer-SDK names are 1999 differences; the coverage table compiles Tribes originals; scripts first for Starsiege-only code;
   tables use `\n`. Matcher agent, HARNESS, CLAUDE.md skill and tool lists updated.
+
+## 2026-11-19, tenth session (solo after the account's usage limit stopped a second parallel run, which was undone)
+The three workarounds from the parallel run are replaced by real declarations; check_state --full ALL CHECKS PASSED, 245 lines.
+- `recon/include/simSky.h`: `bool initialized` at +0xd1 (in padding: class size unchanged), `bool initialize()`, `bool onSimTimerEvent()`
+  (0x5743a0, name a guess); the macro block in simSky.cpp is gone. simSky, simPlanet, simStarField, SSSimObjectPersTags still whole.
+- `recon/include/simGuiCanvas.h`: `Control *mouseHitControl(const Event &)` (0x5b40f8, 1999-only, name a guess); the
+  `#define protected public` in simGuiCanvas.cpp is gone; 67/67 (the helper now has its own symbol).
+- `PlayerManager_wpmt.cpp`: the 151-virtual shim was never needed: `Canvas::onMessage` is virtual through a base class and the plain
+  call is identical to retail. All 15 functional rows of that file re-checked equal.
+Lesson (parallel-run skill): check an agent's "header lead" before acting on it; one of three was a misreading.
