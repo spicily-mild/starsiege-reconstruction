@@ -99,7 +99,9 @@ Steps: let `scripts/status_update.py` (or the tool that writes `match_status.csv
 (`addr, file, reason, checked`) and set the status from it; report the count separately in the figures block.
 Gate: one function recorded `functional` and shown in the figures block. Stop rule: none (small tooling task).
 
-### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; TEXT RECOVERED 2026-11-19, ready to do)
+### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; DONE 2026-11-19: steps 1, 2 and 4 in `tables/patch_notes.csv`, 51 notes; step 3 open)
+**DONE (thirteenth session 2):** gate met: `tables/patch_notes.csv` has every note of the 1.002/1.003/1.004 readmes, each with retail functions or "none found" (35 with addresses, 12 "none found", 4 absence-only). Step 3 (changed-function pairing for 1.002) not done: the patched exe has a shifted layout. See PROGRESS_LOG.
+
 **2026-11-19 (twelfth session):** the notes are recovered byte-exact from the patches without running them: `scripts/rtpatch.py`
 (stdlib port of rtptool; the readmes are compressed type-2 records), text in `data/patches/readmes/<patch>/` (readme_1 = 1.002,
 readme_2 = 1.003, readme_3 = 1.004, Mission_Editor_Readme.html, patched readme.txt/htm). Patched exes in `data/patches/out/`

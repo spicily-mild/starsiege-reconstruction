@@ -1,0 +1,52 @@
+version,note,strings_terms,retail_functions,confidence
+1.002,Memory manager improved; no longer allocates 200mb of virtual memory up front,VirtualAlloc 0xc800000 (200 MB),"0x447e90 (allocator init: VirtualAlloc 0xc800000 and 12800000 reserve; suggested name MemMgr init, guess)",0.9
+1.002,Fixes some texture cache problems on Voodoo based cards and increases performance slightly,flushTextureCache; Glide,flushTextureCache callers 0x459560 0x41b9e8 0x4dd878; Glide device init 0x626150 (strings Glide); no specific function identifiable,0.25
+1.002,Some improvements in OpenGL performance,$pref::OpenGL::*; GL_EXT_*,GFXPlugin::init 0x599738 ($pref::OpenGL::AlwaysRGBA/Use32BitTex/NoPalettedTextures); GL_EXT strings 0x70252a-0x702560 (OpenGL driver code range 0x70xxxx data),0.3
+1.002,Many more resolutions available in OpenGL,OpenGL; wglChoosePixelFormat,none found,0.0
+1.002,"Support for additional OpenGL cards (i740, Savage3D, TNT2)",i740; Savage; TNT absent from 1.000 strings (no card name list),absent in 1.000: no card-name strings; GL driver init at wglChoosePixelFormat strings 0x703d05 and 0x705bf5 (two copies),0.3
+1.002,32bit support in OpenGL on the TNT2 chipset,$pref::OpenGL::Use32BitTex,GFXPlugin::init 0x599738,0.35
+1.002,Save game name == planet name crash bug,savedGames\%s; getPlanet,SaveLoadDelegate::onSave 0x5420bc (savedGames\%s); 0x541b90 (savedGames\* listing); 0x542330 (load); name collision with a planet name is a guess,0.3
+1.002,Rogue pilot server crash bug,pilot; server,none found,0.0
+1.002,Frozen join screen bug,SimGui::JoinDelegate,SimGui::JoinDelegate class string 0x52d7f8 (no function identified),0.15
+1.002,Infinite join screen ping bug,Net::CSDelegate::PingEntry; serverPingTimeout,ESCSDelegate::serverPingTimeout 0x4604cc (name carried from vtable); Vector<Net::CSDelegate::PingEntry> 0x4259f4,0.4
+1.002,Misc. bugs,,none found,0.0
+1.003,Mission Editor can now be used (Mission_Editor_Readme.html; started with the -me argument),-me; Mission Editor only runs on Server; SimTed,"MissionPlugin::consoleCallback 0x698c8c (string ""Mission Editor only runs on Server"" 0x717aae); MissionPlugin::init 0x6989e0; the string ""-me"" is not in 1.000 (editor code exists but the switch is absent or hashed)",0.5
+1.003,3DFX Voodoo 3 based cards are now fully supported,Voodoo; Banshee; Glide,$pref::useBansheeOverV2 used in GFXPlugin::endFrame 0x59a994; Glide device init 0x626150 (Voodoo name absent in 1.000),0.3
+1.003,Team damage can be turned off on MP servers ($server::TeamDamage = false; default ON),$server::TeamDamage,$server::TeamDamage absent in 1.000 (team damage always on); server variables ($server::Password/Mission/MaxPlayers/SpawnLimit/CombatValueLimit) read in ESCSDelegate::onAdd 0x45e57c; damage code not located,0.3
+1.003,OpenGL available for cards not specifically supported (default OpenGL settings fallback),opengl32.dll; wglCreateContext,opengl32.dll string 0x703efc referenced from 0x6354ec; wgl strings 0x703d29 0x705c19; card-specific path in 1.000 only,0.3
+1.003,Cheat that mounts artillery guns on conventional vehicles in MP patched,vehicleArtillery; mountableInfo2,DatPlugin::init 0x40ff00 (vehicleArtillery) / DatPlugin::consoleCallback 0x41092c (mountable data),0.25
+1.003,Several cheats allowing hacked vehicles to enter a server patched,vehicle data; $server::CombatValueLimit,"ESCSDelegate::onConnectionRequested 0x45c8a0 (connection checks, password and ban); no vehicle validation string found; 1.004 moved vehicle data to the server",0.2
+1.003,+connect command line argument now operates correctly (Starsiege.exe +connect IP:addr:port),+connect; $client::ConnectTo; connect($client::ConnectTo);,+connect string absent in 1.000; $client::ConnectTo used by ESBasePlugin::consoleCallback 0x4afd38 and FGIRCView::parseEmbeddedCmds 0x4c429c; command line handled in FearMain::initInstance 0x4019c4 (unverified),0.35
+1.003,Query of secondary and tertiary master servers was broken (fixed),$Inet::Master%d; Polling master server %d [%s],"function 0x536758 (Polling master server, reads $Inet::Master%d and $inet::IPBroadcast%d; suggested name MasterPoll, guess); ESCSDelegate::serverPingTimeout 0x4604cc also reads $Inet::Master%d. Retail bug fixed by 1.003: intended-in-1.000 candidate",0.6
+1.003,"allowVehicle(%id, T/F) now acts on ALL vehicles incl. cheat vehicles",allowVehicle,"DatPlugin::consoleCallback 0x41092c (usage text ""allowVehicle(<short name or id>, <bool>)"", ""all"" form); registered in DatPlugin::init 0x40ff00. Retail bug fixed by 1.003: intended-in-1.000 candidate",0.8
+1.003,"scripts/disallow.cs added, called on the server after mission setup",disallow.cs,absent in 1.000 (string not found); would be an exec() call in the server mission-start code,0.1
+1.003,Localization changes incl. ability to specify the ascii returned by all key strokes,bind keyboard ... ascii,SimInputPlugin::consoleCallback 0x59c4b4 (bind/bindCommand/bindAction text with ascii),0.3
+1.003,Bug with mines not exploding patched,newMine,newMine registered in DatPlugin::init 0x40ff00; explosion code not located,0.1
+1.003,New scripting function isEqualIP() compares an IP address to an IP mask (ban users),isEqualIP,"absent in 1.000 (string not found); existing ban text in ESCSDelegate::onConnectionRequested 0x45c8a0 (""You have been banned from this server for %d minutes."")",0.2
+1.003,Optimized float to int floating point conversions,,none found,0.0
+1.003,"""Did I say MISSION EDITOR !!!"" (joke line)",,none found,0.0
+1.004,Integrated terrain and interior changes to work around some OpenGL driver architectures (faster on TNT/TNT2); pinning behaves strangely in the editor,SimTerrain; SimInterior; pinInfo,SimTed::Selection::pinInfo vector 0x657488 (RTTI); terrain/interior render code not located by strings,0.1
+1.004,VTlist supports volumes with more than 1024 files,VTlist,VTlist tool; not in the game exe (no string),0.0
+1.004,Fixed a hack that allowed vehicles to turn faster than normal,turn rate; vehicle data,DatPlugin::consoleCallback 0x41092c (vehicle data parser) is the likely data path; no specific function,0.1
+1.004,Fixed firing arc blind spot (introduced in v1.003),firing arc,"arc blind spot introduced in 1.003, so 1.000 is not affected; no function",0.0
+1.004,Fixed a pinning bug that crashed the mission editor,pinInfo,SimTed::Selection::pinInfo 0x657488 (RTTI string only),0.15
+1.004,Fixed drop-down combo boxes in the mission editor,combo,none found,0.0
+1.004,Fixed the inability to name simobjects,,none found,0.0
+1.004,Fixed a crash when saving a mission several times in one session,,none found,0.0
+1.004,Fixed bad HTML link in mission_editor_readme.html,,none found,0.0
+1.004,Fixed bug where some objects could not be named in the mission editor,,none found,0.0
+1.004,"Platinum Adjudicator, Platinum Executioner, Harabec's Predator now enabled by default",allowVehicle; vehicle ids,"DatPlugin::consoleCallback 0x41092c (allowVehicle storage); the default is set in data scripts, not the exe",0.2
+1.004,Fixed IRC based attack which made everyone in a channel crash,"FGIRCView::parseEmbeddedCmds; $Client::ConnectTo = ""IP:%s:%s""","FGIRCView::parseEmbeddedCmds 0x4c429c (executes embedded script text from IRC lines, strings $Client::ConnectTo / GuiPush); likely site of the hole, guess",0.5
+1.004,"Chat wav files with no associated text show as ""player: (no text)""",(no text),"absent in 1.000; ChatPlugin::consoleCallback 0x54e1d4 (say, say3D, setChannel, killChannel, flushChannel; .wav at 0x6e7288)",0.4
+1.004,Chat wave files longer than 15 seconds are ignored,.wav; say3D wave filename too long,ChatPlugin::consoleCallback 0x54e1d4 (only a filename-length check in 1.000),0.35
+1.004,"Ability to ignore chat from specific players (keymap action ""Ignore target chat on/off"")",Ignore target chat,absent in 1.000 (no string); chat path ChatPlugin::consoleCallback 0x54e1d4,0.2
+1.004,"Ability to stop/flush all current chat sounds (keymap action ""Flush Chat Sound Files"")",flushChannel,"flushChannel(channel) already in 1.000: ChatPlugin::init 0x54e168, ChatPlugin::consoleCallback 0x54e1d4 (case 4, handler 0x554262 per tables/command_handlers_retail.csv)",0.4
+1.004,"New console command ignorePlayer(id, true/false); IDs from playerList()",ignorePlayer; playerList,"absent in 1.000; no playerList command string found (only classes SimGui::GuiPlayerList 0x4c8888, GuiAdminPlayerList 0x4c9ce4)",0.15
+1.004,Network protocol enhanced: all vehicle data downloaded from the server,vehicle data; Version,"ESCSDelegate::onAdd 0x45e57c (""Version"" string 0x6c40a5); ESCSDelegate::onConnectionRequested 0x45c8a0; no downloader in 1.000",0.25
+1.004,"Checks that players cannot use hacked combat value, vehicle weight etc. to lower team values",$server::CombatValueLimit; $server::TeamCombatValueLimit,ESCSDelegate::onAdd 0x45e57c reads both limits; the check site is the connection request ESCSDelegate::onConnectionRequested 0x45c8a0 (guess),0.4
+1.004,Hotchatting fixed: chats to target team/target player need a target,hotchat; Vape em!,say/say3D handlers in ChatPlugin::consoleCallback 0x54e1d4; hotchat strings not found in the exe (they are script data),0.1
+1.004,Servers allow only version 1.004+ clients by default ($allowOldClients=true overrides),$allowOldClients,"absent in 1.000; version exchange: ""Version"" string in ESCSDelegate::onAdd 0x45e57c",0.2
+1.004,Team damage now defaults to off,$server::TeamDamage,see 1.003 team damage row; $server::TeamDamage absent in 1.000,0.3
+1.004,Radiation guns no longer usable to team kill for free,radiation,none found,0.0
+1.004,Removed many cheat commands in multiplayer (AllowWeapon etc.); server uses focusServer() for mods,allowWeapon; focusServer,"allowWeapon: DatPlugin::init 0x40ff00 / consoleCallback 0x41092c; focusServer(); strings already in 1.000 at 0x41e00c (PlayerManager::processEvent), 0x46ab2c, 0x4afd38 (ESBasePlugin::consoleCallback), 0x527c7c",0.6
+1.004,Known issue: vehicle parameters are not reset between multiplayer sessions,vehicle data,none found,0.0

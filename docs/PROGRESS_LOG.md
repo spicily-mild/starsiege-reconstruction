@@ -1482,6 +1482,23 @@ Gate: check_state --full (file not swapped; compile and per-function diff only).
   the top-ranked ones. Next: a test function with the squad loop copied whole plus 25 filler variables, to see where `mate` ranks.
 Gate: check_state --full (no code change; comment and docs only).
 
+## 2026-11-19, thirteenth session (2): P1 patch notes
+`tables/patch_notes.csv` (51 rows: 1.002 11, 1.003 15, 1.004 25; the community readme.txt/htm in the patch dirs is the game readme v1.02, not
+a change list, so no rows). The duplicate readmes in the patch dirs were merged (readme_1/2/3 = 1.002/1.003/1.004 notes).
+Method: each note's terms searched as strings in retail 1.000 (case-insensitive) and mapped to the function containing the push of the
+string address. Result: 35 notes got retail addresses (many only a plausible function, confidence 0.1-0.4), 12 are "none found", 4 only record that the term is absent from 1.000.
+Names below are GUESSES with the note as evidence (not verified):
+- 0x447e90 allocator init (VirtualAlloc 0xc800000 + 12800000): 1.002 "no longer allocates 200mb up front" (0.9).
+- 0x536758 master-server polling (`Polling master server %d`, `$Inet::Master%d`) and ESCSDelegate::serverPingTimeout 0x4604cc: 1.003
+  "secondary/tertiary master servers not queried" (0.6). A retail bug fixed later: intended in 1.000, do not "fix" from Tribes.
+- DatPlugin::consoleCallback 0x41092c allowVehicle: 1.003 changed it to act on all vehicles (0.8); also a retail bug fixed later.
+- FGIRCView::parseEmbeddedCmds 0x4c429c: 1.004 "IRC based attack crashes a channel" (0.5, guess).
+- focusServer() strings already exist in 1.000 (0x41e00c, 0x46ab2c, 0x4afd38, 0x527c7c): 1.004 removed cheat commands but kept focusServer.
+- Absent in 1.000 (so new later): $server::TeamDamage, isEqualIP, disallow.cs, +connect, $allowOldClients, ignorePlayer, "(no text)",
+  card names (i740/Savage/TNT/Voodoo), and "-me" (the editor code, MissionPlugin 0x698c8c, is already there).
+Step 3 (functions changed 1.000 -> 1.002) skipped: the rebuilt 1.002 exe has a shifted layout (3453952 B vs 3442688 B, thousands of raw
+byte differences), so a diff needs the pairing as in diff_1004.py; left open. Scripts used: ad hoc string-xref scan (scratch only).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
