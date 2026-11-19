@@ -54,3 +54,25 @@ PlayerManager.cpp (guess),PlayerAddEvent / PlayerRemoveEvent ctors,0x42182c,flag
 PlayerManager.cpp (guess),"PlayerAddEvent (layout, pack/unpack)",0x421928,"pid, name[64] at +0x24, second string[64] at +0x64, ints at +0xa4/+0xa8, byte at +0xb0; event 0xb4 B; all sent","pid, name only","name2, value1, value2, byteValue: guesses",post copies them from the player record; pack/unpack exact
 PlayerManager.cpp (guess),"PlayerAddEvent::pack / unpack, PlayerRemoveEvent::unpack",0x421928,no `manager; ps;` statements (unused parameters not touched),`manager; ps;` at the top,,with them Borland spills the parameters (larger frame); without them exact
 PlayerManager.cpp (guess),PlayerManager::updateScores (guess),0x41c5e4,"the server polls $ScoreBoard::PlayerColumnFunction<N>/TeamColumnFunction<N> once per sim time and keeps each column's text, bumping score sequences","scripts push scores (Client::setScore, Team::setScore)","updateScores, scoreColumns, numPlayerColumns, numTeamColumns, teamIds: guesses; curScoreSequence/scoreSequence/lastScoreSequence: Tribes names (0.6)",missionStdLib.cs initScoreBoard; recon PlayerManager_wip.cpp equal to retail but for one relocation
+m_matf.asm,FLOAT_2PI (data),,no FLOAT_2PI dword in the file's _DATA (the only 2pi dword is types.asm's at 0x6e9958),unused FLOAT_2PI DD,,relink of m_matf (M4); PROGRESS_LOG 2026-11-17
+gwDeviceManager.cpp,gfxDll,,neither the string nor the pointer exists,defined (GFX_DLL builds only),,recon kept under GFX_DLL; retail data has no such string
+m_qsort.h,m_qsort,,register calling convention (eax/edx/ecx + one push),__cdecl,,retail call sites; TOOLCHAIN.md
+persist.h,Persistent::convertClassName,0x5649a4,register calling convention,__cdecl,,all 294 retail calls pass eax/edx
+stringTable.cpp,~StringTable / ~DataChunker,,no heap check in the destructors (5 bytes shorter: no heapcheck() call),heapcheck() call,,"per-function diff, file swapped"
+streamio.h / bitstream.h,"StreamIO::writeString, BitStream::writeString","0x5623f8, 0x55bed4",no maxLen parameter; StreamIO clamps to 255 itself (vtable slot 11); BitStream calls writeHuffBuffer with two arguments,"writeString(str, maxLen)",,"callers pass the string only (SimTrigger::write, SimVolume::write/packUpdate)"
+fxRenderImage.h,FXRenderImage (layout),,"one more float at +0x3c (camDist +0x38, transform +0x40); RTTI size 144",140 B,the float's name: unknown,RTTI size; inline ctor stores
+ts_material.h,TS::Material (layout),,two renderer pointers; 76 B (RTTI),"one pointer, 72 B",,RTTI size; ts_material swapped
+simGuiCanvas.h,SimGui::Canvas (layout),0x5b2f2c,three old update rects (RectI[3] at +0x1b4) and two more members,two update rects,,Canvas ctor
+simGuiCtrl.h,SimGui::Control (vtable),,two scroll virtuals: 51 vtable slots,"four scroll virtuals, 53 slots",,retail vtable length
+simGuiCtrl.cpp,SimGui::Control ctor / scrolling,"0x5b92e0, 0x5ba864, 0x5baf30","line scroll 10 for both directions; the old canvas is told first when the control loses it; line scroll amounts are the members, no page variants",5; other order; page variants,,"per-function diff, file swapped"
+grdBlock.h,GridBlock (layout),,"no cover bitmap: 268 B (1.004: 272), materialList at +0xe8",cover bitmap,,RTTI sizes
+gwCanvas.h,GWCanvas::surfaceChanged,0x569954,out of line; re-applies the window's client size (the locked size while locked),empty inline,,retail function present
+resManager.cpp,ResourceManager timeout purge,0x561440,one pass over the timeout list (no outer do/while(found)),loops until nothing found,,per-function diff
+consoleInternal.cpp,hash table delete,0x5d5808,"tests the hash table, deletes it and clears the pointer",bare delete,,per-function diff
+simVolume.cpp,volume load message,,short message text in _DATA,reworded for players (download hint),,retail _DATA string
+UDPNet.cpp,address helpers / parsing,0x6695f0,"no static STgetStringFromAddress/STgetAddressFromString helpers (bodies inline); accepts ""IP:"" addresses only (no IPX:, LOOPBACK:, bare address)",helpers; more address forms,,"per-function diff, file swapped"
+simPath.cpp,SimPath::onAdd / edit event,"0x5a7fcc, 0x5a85e0",onAdd fails for an empty path; the edit event is not forwarded to the markers,empty path allowed; forwards to markers,,"per-function diff, file swapped"
+netPacketStream.cpp,Net::PacketStream client loop / disconnect,"0x66e270, 0x66e8f4",the loop goes on to the next client instead of returning; connection->userData is not cleared first,returns; clears userData,,"per-function diff, file swapped"
+simCanvas.cpp,SimCanvas window style,0x5895a8,"style 0x02cf0000: no WS_POPUP, no WS_CLIPSIBLINGS",WS_POPUP | WS_CLIPSIBLINGS added,,CreateWindow argument
+gOGLDev.cpp,OpenGL device enumeration,0x645bfb,no g_oglDisabled; refuses Windows' software renderer by its name directly,g_oglDisabled flag,,"per-function diff, file swapped"
+simGuiArrayCtrl.cpp,SimGui::ArrayCtrl::getScrollDimensions,0x5bd1c2,"function absent (getSelectedCell ends at 0x5bd1c2, scrollSelectionVisible follows)",present,,retail function order

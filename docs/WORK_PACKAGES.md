@@ -109,7 +109,7 @@ an experiment. Stop rule: two experiments without a lead, record and park.
 |---|---|---|
 | Agent definitions (H1) | DONE 2026-11-18: matcher and verifier describe the backport-skill loop and the check_state gate; toolchain owns the delinker and linker rules; splitter marked superseded (file kept). | - |
 | Parallel agents (H1) | `work/m4` is hard-coded in 8 scripts; `check_state` has one lock file. Needs a work-folder parameter and `flock`. | with the item above |
-| 1999 differences | the older prose in `HANDOFF_MATCHING.md` §6 into `tables/differences_1999.csv` | any time |
+| 1999 differences | DONE 2026-11-18: the prose of `HANDOFF_MATCHING.md` §6 is in `tables/differences_1999.csv` (22 rows, evidence from the recon comments) | - |
 | Communals in `tu_report.py` | inline and template functions are checked only by the relink | when a relink failure points at one |
 | Split map for engine class runs | tie the unnamed engine class runs (Redbook, DebriefDelegate, ...) to files | after F1 (partial files need no file name) |
 | Handoff docs | six overlap (`HANDOFF.md`, `HANDOFF_MATCHING.md`, `HANDOFF_REVIEW.md`, `HANDOFF_UPDATE_2026-11-16b.md`, `STATUS.md`, `NEXT_SESSION_PROMPT.md`) | owner's call |
