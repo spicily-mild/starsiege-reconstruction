@@ -36,7 +36,8 @@ partial files are still the swapped ones). Official patches decoded with the new
   simObjectPersTags (1999 `SimLight` 352 B), shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
 
 **Next (in order).**
-1. E1b, in the main thread with a clean context: processEvent's register allocation in `PlayerManager.cpp` (what was probed:
+1. E1b (thirteenth session: the rule behind it is quirk C25, a ~30-candidate register cap ranked by weighted uses; probes
+   and the next test in PROGRESS_LOG "thirteenth session"), in the main thread: processEvent's register allocation in `PlayerManager.cpp` (what was probed:
    the function's header comment in `PlayerManager_wpmp.cpp` and PROGRESS_LOG "twelfth session"; measure with
    `.venv/bin/python -I scripts/funcdiff.py work/m4/PlayerManager.obj processEvent 0x41e00c 6660 -S`), and missionStart's
    rotation. Build with `port_file.py PlayerManager`. When both are exact: trial swap (`SS_SWAPS` copy with

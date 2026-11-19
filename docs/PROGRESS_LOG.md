@@ -1464,6 +1464,24 @@ Gate: check_state --full (file not swapped; compile and per-function diff only).
   Full patched installs in `data/patches/out/full_100{2,3,4}_usa` (from `data/install1000`); the UK patch needs a UK 1.000 exe.
 - Patch notes recovered byte-exact: `data/patches/readmes/` (WORK_PACKAGES P1 now ready to do).
 
+## 2026-11-19, thirteenth session: processEvent register choice; BCC32 register-candidate cap (quirk C25)
+- Rule found with generated test functions (`work/ra/`, scratch): BCC32 ranks every register candidate of a function by weighted use
+  count and gives ebx/esi/edi/ebp to the first ~30 only; the rest stay on the stack even where a register is free (ties: earlier in
+  source). Loop uses weigh about 3-5x, uses inside an `if` about half (once, not per level); a `names[4]` initializer in the loop body
+  changes nothing. Recorded as BORLAND_QUIRKS C25. This explains the twelfth session's "conflict is not the live range".
+- processEvent 0x41e00c (merged `PlayerManager.cpp`): the swap is 3 for 3. Retail registers squad `mate` (edi), `i` and `j` (ebp) and
+  keeps PlayerAdd's `ev` ([esp+0x2c]), the preload loop index and the CDAudio loop index on the stack; this build the reverse, and in
+  the CDAudio case `ce` and its address temp have edi/ebp swapped.
+- Probes (none kept): PlayerAdd without `ev` (direct casts): retail has the copy, worse (-S 96.9%). `ev` declared after `rep`: no
+  change. volatile PlayerAdd `ev` + CDAudio `i` (+ preload `i`): `mate` gets edi, squad `i` still on the stack, `ce` takes ebp.
+  The 15 combinations of early-exit forms in the VehicleCreateRequest case (`if (missionEnded) break;`, `if (!rep->vehicleDataSize ||
+  !rep->vehicleData) break;`, `if (!vehicle) break;`, `continue` in the squad loop): the first and last change nothing; the vehicle
+  breaks give 6,606-6,614 B, best -S 97.6% (21 hunks) but register `vehicle` (retail: stack [esp+0xa0]) and give `mate` ebp.
+- Contradiction left: by the measured weights `mate` (about 10 uses in a loop) should outrank PlayerAdd's `ev` (7 uses, straight);
+  so either the loop's strength-reduction temps ([esp+0x14c..0x154] in retail) fill the top 30, or interference still matters for
+  the top-ranked ones. Next: a test function with the squad loop copied whole plus 25 filler variables, to see where `mate` ranks.
+Gate: check_state --full (no code change; comment and docs only).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
