@@ -23,13 +23,13 @@ IMPLEMENT_PERSISTENT_TAG_GETCLASS_ONLY(HudMapViewOffsetEvent)
 
 void HudMapViewOffsetEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   bs->write(offsetX);
-   bs->write(offsetY);
+   bs->write(offset.x);
+   bs->write(offset.y);
 }
 
 void HudMapViewOffsetEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   bs->read(&offsetX);
-   bs->read(&offsetY);
+   bs->read(&offset.x);
+   bs->read(&offset.y);
    address.set(PlayerManagerId, 0);
 }

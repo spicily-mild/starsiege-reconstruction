@@ -4,9 +4,10 @@
 #ifndef _PLAYERMANAGER_E5_H_
 #define _PLAYERMANAGER_E5_H_
 #include "PlayerManagerEvents.h"
+#include "m_point.h"
 
-// No event-type defines here: neither class has a constructor or post() inside this retail range, so the range
-// shows no type value for them.
+// No event-type defines here: neither class has a constructor or post() inside this retail range (the inline constructor
+// of HudMapViewOffsetEvent, type 0x46e, is in 0x41b9e8).
 
 // reconstruction (retail 1.000, 0x419694 / 0x4196bc): functions of another file (just before the PlayerManager block).
 // Each loops over the 4 bytes of a table at 0x71e074 and sends / receives each one as a 4-bit int
@@ -28,8 +29,19 @@ public:
 class HudMapViewOffsetEvent : public SimEvent
 {
 public:
-   int offsetX;                          // +0x20, guessed name (confidence 0.3): sent as a 4-byte value
-   int offsetY;                          // +0x24, guessed name (confidence 0.3): sent as a 4-byte value
+   Point2I offset;                       // +0x20, guessed name (confidence 0.3): x and y sent as 4-byte values. One Point2I,
+                                         // not two ints: the inline constructor in retail 0x41b9e8 copies it as one struct
+
+   HudMapViewOffsetEvent() {}
+   // inline in retail 0x41b9e8 (PlayerManager_wpma.cpp): guaranteed, ordered, to the PlayerManager of `managerId`
+   HudMapViewOffsetEvent(int managerId, Point2I _offset)
+   {
+      type = 0x46e;
+      flags.set(SimEvent::Guaranteed);
+      flags.set(SimEvent::Ordered);
+      address.set(0x273, managerId);
+      offset = _offset;
+   }
 
    void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
    void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);

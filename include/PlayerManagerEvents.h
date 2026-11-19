@@ -36,6 +36,17 @@ class ServerPriorityMessageEvent : public SimEvent
 public:
    char message[256];                    // +0x20, guess: a byte length is sent, so at most 255 characters and the terminator
 
+   ServerPriorityMessageEvent() {}
+   // inline in retail 0x41bb3c and 0x41bc94 (PlayerManager_wpma.cpp): guaranteed, ordered, to the PlayerManager of `managerId`
+   ServerPriorityMessageEvent(int managerId, const char *msg)
+   {
+      type = 0x465;
+      flags.set(SimEvent::Guaranteed);
+      flags.set(SimEvent::Ordered);
+      address.set(PlayerManagerId, managerId);
+      strncpy(message, msg, 255);
+   }
+
    void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
    void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
 
@@ -128,7 +139,8 @@ public:
 };
 
 // The 1999 PlayerManager's player record, as far as PlayerAddEvent::post reads it (all names guessed; Tribes:
-// MainPlayerManager::PlayerRep {id, name, player}).
+// MainPlayerManager::PlayerRep {id, name, player}). A file that declares the whole class defines PLAYERMANAGER_CLASS first.
+#ifndef PLAYERMANAGER_CLASS
 class PlayerManager
 {
 public:
@@ -142,6 +154,7 @@ public:
       int value2;                        // +0xac
    };
 };
+#endif
 
 class PlayerAddEvent : public SimEvent
 {
