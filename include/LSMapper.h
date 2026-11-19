@@ -139,18 +139,7 @@ private:
   
 public:
 
-   // new methods
-   void  flushTextures();
-   bool  addTerrainType(UInt8 tag, const char * description);
-   int   getMaterialType(const char * name);
-   bool  addTerrainTexture(const char * fileName, UInt32 sides, UInt8 rotations,
-      UInt8 percentage, const char * type, float elasticity, float friction);
-   bool  createGridFile(const char * gridFile, const char * matlist);
-   void  flushRules(){ruleList.clear();}
-   void  addRule(const RuleInfo & rule){ruleList.push_back(rule);}
-   bool  getTerrainTypeIndex(const UInt8 tag, int & index);
-   bool  addCommand(const char * str);
-   void  parseCommands();
+   // retail 1.000: none of the Tribes "new methods" (flushTextures ... parseCommands; see LSMapper.cpp)
       
 private:
    SimTerrain  *terrain();
