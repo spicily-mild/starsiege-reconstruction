@@ -868,3 +868,4 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   reloc_pages.py fixed for the `_BSS=` token (it crashed since itrmetrics). 218 files, 842959 B = 30.38% of game code;
   --full ALL CHECKS PASSED, reloc pages 86 of 86.
 - simCollisionImages, 13/13, swapped in (218 -> 219): 1999 `SimCollisionTS3Image::collide` returns false without a shape instance after the asserts (0x57485d). 219 files: 847243 B = 30.54% of game code; --full ALL CHECKS PASSED, reloc pages 87 of 87.
+- itrrender ported, 10/10, swapped in (219 -> 220; data address from the code's fixups, 0x700184). 1999 `renderSurfacesOGL` (0x5fdfc8): `startRender` and the light-map/texture checks run on both passes (no `in_renderPass == false` tests); `renderSurfacesOGLSP` does not exist (0x5fe3dc is the static initialiser), kept under `#if 0`. 220 files: 852992 B = 30.75% of game code; --full ALL CHECKS PASSED, reloc pages 88 of 88.

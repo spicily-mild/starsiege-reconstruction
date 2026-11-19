@@ -124,6 +124,7 @@ recon/interior/code/itrbit.cpp 6009a4
 recon/interior/code/itrgeometry.cpp 5f4c84 6fffa8
 recon/interior/code/itrlighting.cpp 5fb174 7000d4
 recon/interior/code/itrmetrics.cpp 600954 _BSS=75d9c0
+recon/interior/code/itrrender.cpp 5fcdb8 700184
 recon/interior/code/itrshape.cpp 600c38 700198
 recon/gfx/code/l_draw.cpp 645530 
 recon/dnet/code/logfile.cpp 66be68 
