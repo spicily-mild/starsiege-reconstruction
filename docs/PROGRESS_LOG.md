@@ -1227,3 +1227,13 @@ control flow; the `unclear` class is gone) and finds missing 1.004 pairs by a un
 evidence only (dating a retail difference), not matching work. Owner (2026-11-18): hold 1.004 work until 1.000 is complete; then the
 official patch's changed ranges (read statically, or the patched exe if the owner runs the patcher; the patch programs are not run
 by sessions) show which functions need 1.004 work. The Action Pack exe is an unpatched 1.004 already.
+
+## 2026-11-18, tenth session: four one-fix back-ports swapped (226 -> 230 lines), simWorld lead
+- fxRenderImage (14/14): `render` calls `shape->setAlphaAlways(true, alphaValue)` when the extra float (+0x3c) is not 1.0f.
+- simTelnetPlugin (6/6): no `closesocket` on a real recv error, the client is only erased.
+- simGuiTextList (30/30): selection colour 254 (Tribes 249); the file starts at 0x5cb278 (split map: createEntry credited to ScrollCtrl).
+- simGuiTestButton (3/3): colours 7, 0/255, 248 (Tribes 249, 245/255, 249).
+check_state --full ALL CHECKS PASSED, 230 lines; matching 877,328 B (31.624%).
+- simWorld lead (not swapped; recon copy is the unchanged Tribes file): retail `advanceToTime` (0x58c2f4) returns early when
+  `time` equals a double at this+0x4118 and stores it (a 1999 member, not in Tribes: needs the SimWorld layout from retail);
+  the 804 B ctor is not placed yet (retail ctor 0x58bf50 per the B3 note).
