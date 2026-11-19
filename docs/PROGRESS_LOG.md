@@ -858,3 +858,7 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   from `curOffset.y`, i.e. moves the cursor up; the local's name `yOffset` is a guess); `<s#>` spacing minimum 1, not 2
   (0x5b7b7e). Found with the switch's index table (retail cases reach 'y') and a one-byte compare outside fixups.
   216 files, 826142 B = 29.78% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
+- simGuiTextEdit ported, 23/23, swapped in (216 -> 217; 30.00% of game code). 1999 `onKeyDown` (0x5bec14): after a Ctrl-V paste,
+  '<' and '>' in the text become spaces (0x5bf138; no TextFormat control codes from the clipboard). The last byte difference was
+  a dead jmp: the Ctrl-V case's locals are in their own block in 1999 (new quirk C11, found with try_variants: default/break/
+  return spellings had no effect). 217 files, 832274 B = 30.00% of game code; --full ALL CHECKS PASSED, reloc 84 of 84.
