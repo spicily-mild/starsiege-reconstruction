@@ -112,7 +112,7 @@ an experiment. Stop rule: two experiments without a lead, record and park.
 | 1999 differences | DONE 2026-11-18: the prose of `HANDOFF_MATCHING.md` §6 is in `tables/differences_1999.csv` (22 rows, evidence from the recon comments) | - |
 | Communals in `tu_report.py` | inline and template functions are checked only by the relink | when a relink failure points at one |
 | Split map for engine class runs | tie the unnamed engine class runs (Redbook, DebriefDelegate, ...) to files | after F1 (partial files need no file name) |
-| Handoff docs | six overlap (`HANDOFF.md`, `HANDOFF_MATCHING.md`, `HANDOFF_REVIEW.md`, `HANDOFF_UPDATE_2026-11-16b.md`, `STATUS.md`, `NEXT_SESSION_PROMPT.md`) | owner's call |
+| Handoff docs | DONE 2026-11-18: `HANDOFF_REVIEW.md` and `HANDOFF_UPDATE_2026-11-16b.md` folded into `PROGRESS_LOG.md` (verbatim, at the end); kept: `HANDOFF.md` (naming pipeline), `HANDOFF_MATCHING.md` (matching track), `STATUS.md`, `NEXT_SESSION_PROMPT.md` (used by the handoff skill). | - |
 | Runtime banner (F6 of the old list) | which compiler release the 1998-banner builds used | any time |
 
 ## 5. What to report at the end of a session
