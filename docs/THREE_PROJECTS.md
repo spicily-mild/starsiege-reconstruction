@@ -193,9 +193,8 @@ from there, so a fix here reaches them with the next export. Standard library on
 | open old installers and images (archive) | `iscab.py`, `rtpatch.py`, `iso_bin.py`, `pe_debugdir.py`, `inbox_index.py`, `inbox_nested.py` |
 | publish without phone numbers or addresses | `contact_scan.py` |
 Checked on this machine by running `kit_check.py` as each project in its snapshot folder against a scratch exchange folder:
-- **Archive project:** `unar`, `cabextract`, `catdoc`, `jq`, `isoinfo` are not installed (its instructions name them), nor the
-  optional `innoextract`, `unshield`, `par2`: `sudo apt install unar cabextract catdoc jq genisoimage innoextract unshield par2`
-  is the owner's step. Its collection arrived whole: 8,128 files match its manifest, each read twice from the disk.
+- **Archive project:** `unar`, `cabextract`, `catdoc`, `jq`, `isoinfo`, `innoextract`, `unshield`, `par2` were missing; **the
+  owner installed them the same day** (`kit_check.py --me archive`: every program ok). Its collection arrived whole: 8,128 files match its manifest, each read twice from the disk.
 - **Scripting project:** there is no Windows Python on this machine (the `python.exe` on the path is the Store placeholder), and
   WSL has no `python` command, only `python3`. Its lint hook calls `python`. Decided by the owner: it runs in WSL like the other two; the hook changes
   to `python3`. The shared tools were run on Linux, which is now the only place they need to run.

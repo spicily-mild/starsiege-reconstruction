@@ -1802,4 +1802,7 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   hash again. The bad file is in `work/bitflip_evidence/`. New tool `scripts/verify_extracted.py ARCHIVE DIR` (unpacked files from
   disk against the CRCs in a zip/7z/rar; exported): this repo's morning unpack of the scripting snapshot is whole (1,277 files).
   Both instruction pages §0 now end with the verification command and say to wait for the memory test.
+- Owner installed the archive project's programs (`unar`, `cabextract`, `catdoc`, `jq`, `isoinfo`, `innoextract`, `unshield`, `par2`):
+  `kit_check.py --me archive` shows every program ok. The six `.rar` files 7z could not test pass `lsar -t` (89 members, 0 failed);
+  `archive_test.py` now falls back to `lsar -t` for them. Inbox: 757 of 761 archives whole, the 4 others old incomplete downloads.
 

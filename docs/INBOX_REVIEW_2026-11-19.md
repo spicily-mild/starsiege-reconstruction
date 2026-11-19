@@ -106,7 +106,8 @@ time before calling one damaged): 761 archives, 17.1 GB: **751 ok, 4 damaged, 6 
 The same four files have the same sizes inside the zipped copy of the collection made on 2025-12-14, so they were incomplete
 years before this week's transfer: old downloads that stopped early, not damage from the wifi or from this machine. No other copy
 of them is in either snapshot or in this project's holdings: they are candidates for the archive project's wanted list (R-011).
-Not testable here: six `.rar` files that this `7z` cannot decompress ("unsupported method": `duels.rar`, `compendiumwallpapers.rar`,
-`blackhawks_mods.rar`, `duel_mapsandstuff.rar`, `CDMusic.rar`, `mem.rar`); `unar` or `unrar` can (not installed).
+The six `.rar` files that this `7z` cannot decompress (`duels.rar`, `compendiumwallpapers.rar`, `blackhawks_mods.rar`,
+`duel_mapsandstuff.rar`, `CDMusic.rar`, `mem.rar`) were tested with `lsar -t` once the owner had installed `unar` (same day):
+all six pass (89 members, 0 failed). Result: 757 of 761 archives whole; only the four old incomplete downloads above.
 The flipped bit and the wrong hashes of §10a of `THREE_PROJECTS.md` are a separate matter: they happened in local copies and
 local reads on this machine, with no network in between, and a file damaged in transit is wrong the same way every time.

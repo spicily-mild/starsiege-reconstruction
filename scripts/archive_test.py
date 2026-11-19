@@ -6,11 +6,11 @@ Usage:  python3 -I scripts/archive_test.py INDEX.csv [--only SUBSTRING] [--max-g
   INDEX.csv  an index written by inbox_index.py (kinds zip, 7z, rar, gzip, mscab are tested; each distinct sha256 once)
   --max-gb   skip archives larger than N GB (default: none skipped)
 Prints one line per archive that is not OK: DAMAGED (checksum or data error, or unexpected end: the file is incomplete or
-changed), ENCRYPTED (cannot be tested without its password), UNREADABLE (7z cannot open it: not an archive of that kind, or the
-header is cut off). A DAMAGED line on a machine with unreliable memory is tested a second time before it is printed.
+changed), ENCRYPTED (cannot be tested without its password), UNREADABLE (neither 7z nor, for rar methods 7z lacks, unar's `lsar -t` can test it: not an archive
+of that kind, or the header is cut off). A DAMAGED line on a machine with unreliable memory is tested a second time before it is printed.
 Use it after files arrive over a network or from another machine, and before an original elsewhere is given up.
 """
-import sys, csv, subprocess, time
+import sys, csv, subprocess, time, shutil, re
 def test(p):
     try: r = subprocess.run(['7z', 't', '-p', '-bd', '-y', p], capture_output=True, timeout=7200)
     except subprocess.TimeoutExpired: return 'UNREADABLE', 'timeout'
@@ -19,6 +19,12 @@ def test(p):
     if 'Wrong password' in o or 'encrypted' in o.lower() and 'CRC Failed' not in o: return 'ENCRYPTED', ''
     for k in ('CRC Failed', 'Data Error', 'Unexpected end', 'Headers Error', 'Unconfirmed start'):
         if k in o: return 'DAMAGED', k
+    if 'Unsupported Method' in o and shutil.which('lsar'):            # rar methods this 7z lacks: ask unar's lsar instead
+        try: l = subprocess.run(['lsar', '-t', p], capture_output=True, timeout=7200).stdout.decode('utf-8', 'replace')
+        except subprocess.TimeoutExpired: return 'UNREADABLE', 'lsar timeout'
+        m = re.search(r'(\d+) passed, (\d+) failed', l)
+        if m and m.group(2) == '0': return 'OK', ''
+        if m: return 'DAMAGED', 'lsar: %s failed' % m.group(2)
     return 'UNREADABLE', (o.strip().split('\n')[-1] if o.strip() else 'no output')[:80]
 def main():
     a = sys.argv[1:]; only = None; mx = None

@@ -20,9 +20,8 @@ cd /home/olli/claude/starsiege-preservation &&
   `selftest.sh`. The hook that blocks opted-out hosts is in
   the project's `.claude/settings.json` and travels with the folder; the self-test confirms it before any fetch.
 - **Stop fetching on the old machine first** (your rule: capture jobs on one machine only).
-- **Programs missing on this machine** (checked 2026-11-19 with `kit_check.py`; your instructions name them):
-  `sudo apt install unar cabextract catdoc jq genisoimage` and, if wanted, `innoextract unshield par2`.
-  Present: git, wget, curl, rsync, 7z, unzip, python3 with venv.
+- **Programs:** all that your instructions name are installed on this machine, including `innoextract`, `unshield` and `par2`
+  (owner, 2026-11-19; checked with `kit_check.py`). Your note "not installed (need the user's sudo)" no longer applies.
 - Your collection arrived whole: all 8,128 files of the snapshot, read twice from the disk, match the sha256 in your
   `data/manifest.csv` (`index_verify.py data/manifest.csv --root .`; run it again yourself after unpacking).
 - First message: "Read `/mnt/c/starsiege_exchange/from_reconstruction/archive/docs/AGENT_PLAN_ARCHIVE.md` and do its §6."
@@ -105,7 +104,7 @@ you; standard library only (`inbox_nested.py` also needs `7z`).
 | `exchange_manifest.py X --me archive [--add FILE --for WHO --what TEXT]` | writes your `MANIFEST.csv` in one step from a small `DROP.csv`, then checks |
 | `safe_copy.py SRC DEST [--verify-only]` | picks, intake from the owner's folders, backups: never overwrites, reads every copy back from disk |
 | `index_verify.py data/manifest.csv --root .` | your whole archive against your manifest, two reads per file from the disk (your `verify.py` reads once and may read memory) |
-| `archive_test.py INDEX.csv` | tests every zip, 7z, rar, gzip of an `inbox_index.py` index with its own checksums: files that arrived cut short (it found four in the owner's SS.PW folder, request R-011) |
+| `archive_test.py INDEX.csv` | tests every zip, 7z, rar, gzip of an `inbox_index.py` index with its own checksums (rar methods 7z lacks through `lsar -t`): files that arrived cut short (it found four in the owner's SS.PW folder, request R-011) |
 | `retail_lookup.py TERM` | is a build, exe or file name known to the reconstruction (also search `holdings.csv` by sha256) |
 | `iscab.py`, `rtpatch.py`, `iso_bin.py` | open InstallShield 5 cabinets, RTPatch installers, raw CD images without running anything |
 | `pe_debugdir.py FILE` | does an exe carry debug information or name a `.pdb` (the reconstruction wants those) |
