@@ -8,7 +8,7 @@ up the three-project collaboration and fixed file-loss risks (PROGRESS_LOG fourt
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 258 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 16:07, 259 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-19 16:22, 259 swapped files): PASS, identical outside .reloc
 - from source: 259 files: 1088254 B = 39.22% of game code, 132047 B = 31.53% of game data from source
 - status table: functions: functional 59, lib 701, matching 5862, unstarted 6754
 - status table: BYTES matching: 1089368 of 2774280 reconstructable (39.267%); libraries (linked from the original .lib) 54008 B excluded
