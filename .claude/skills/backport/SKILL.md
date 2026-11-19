@@ -43,6 +43,16 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
      maintainers sometimes say what a line "used to" be, which is the 1999 spelling.
    - code whole but `_DATA NO`: `port_file.py` prints the base(s) the code implies and the first difference. A string that
      differs is a 1999 text (simPalette); two bases a few bytes apart are a global the 1999 file has more or fewer (simTerrain).
+   - a switch whose bound (`cmp eax, N` before the jump table) differs: the 1999 file has another case. Decode retail's
+     index table (`retdata.py`) to see which letters/ids map to the new target (SimGuiTextFormat: `<y#>`).
+   - a console plugin (`addCommand`/`addVariable`) whose callback switch is shifted by one: list the retail ids and strings of
+     `init` (`gfn.py` on it, or `retdis.py`) and drop or add the command (simGuiPlugin `isCursorOn`, gfxPlugin variables).
+   - one dead `jmp` after an if-branch: quirk C11 (a case's locals need their own braces), found with `try_variants.py`.
+   - `cannot place _BSS from the fixups`: a global only other files use; add `_BSS=HEX` to the swaps line (traps.md).
+   - a 1999 function Tribes lacks shows as a long `ret` size: `awk` the Ghidra index (`data/ghidra_export_retail/index.tsv`)
+     for function starts in the range; one Tribes function may be several in 1999 (simStarField init, baseShadowRenderImage).
+   Raw retail code and data: `.venv/bin/python -I scripts/retdis.py ADDR [N]` (disassembly with names) and
+   `python3 -I scripts/retdata.py ADDR [N] [--floats|--strings]` (constants, string pools, a file's data).
    Retail behaviour beyond that: `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses;
    `data/ghidra_export` is the older 1.004 export), `python3 -I scripts/func_summary.py 0xADDR` (calls and strings).
    The Dynamix tools hold debug builds of core stream and graphics files only (`tables/tool_index.csv`,

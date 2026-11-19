@@ -20,7 +20,7 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - When a sweep or experiment repeats, write a script that runs all of it and prints one table,
   instead of many separate tool calls. Existing ones (`docs/HARNESS.md`, last section): `scripts/next_targets.py` (which file
   next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
-  `relink_triage.py`, `obj_data.py`.
+  `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data).
 - At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
 
 ## Rules (set by the owner; keep them)

@@ -74,3 +74,6 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/port_file.py NAME --apply` | Writes the swaps line (replaces the file's parked line). Eighth session. |
 | `scripts/vtable_check.py` (sub-tables) | Compares every sub-table of a class with several bases; the count is checked for the first table only. Eighth session. |
 | `scripts/relink_triage.py` (bytes inside files) | When nothing moved but bytes differ: lists them per swapped file with retail and relinked values. Eighth session. |
+| `scripts/retdata.py ADDR [N] [--floats\|--strings]` | Retail bytes as hex/dwords/floats, or the strings of a range. Ninth session. |
+| `scripts/retdis.py ADDR [N]` | (existing; now named in the backport skill) Retail disassembly with known names. |
+| swaps lines `KEY=HEX` tokens | Extra tokens go to the delinker as they are (`_BSS=75d9c0`); check_state, swap_bisect, port_file, reloc_pages read them. Ninth session. |

@@ -878,3 +878,20 @@ Prompt for a new session: `NEXT_SESSION_PROMPT.md`. Step-by-step history and eve
   0x613e80 (shadow, arg); returns true. Tribes has that code inside preRenderShadow (retail 1736 B, ours 1844). Needs the 1999
   ts_shadow API (ts_shadow: 5 to fix) first.
 - simContainer, 52/52, swapped in (222 -> 223). 1999: `SimContainerRenderContext::lock` sets and `unlock` clears the SimGame static flag at 0x6ed60e (declared last session as `isContainerRender`, a guess; this confirms what it marks: a container render is in progress); `SimDefaultContainerDatabase::findIntersections` and `render` skip objects with `isRemoved()` (`continue` form). 223 files: 873807 B = 31.50% of game code; --full ALL CHECKS PASSED, reloc pages 90 of 90.
+- simVolumetric (recon copy made, not swapped; 35 of 40): five functions have frames larger in retail by 0x74 (drawCube,
+  inspectWrite, inspectRead, write) or 0x64 (packUpdate). In `write` (0x660cd0) the extra space is an unused gap between the
+  2-byte flags copy (-0x78) and the toggles local: probably a 1999 inline (BitSet16 / flagsGet temporaries) that allocates
+  stack, not this file's statements. Next step: `funcdiff.py work/m4/simVolumetric.obj write --slots`, then compare the
+  inline helpers used in all five.
+
+## STATUS paragraph of the eighth session (moved at the ninth handoff)
+**What changed this session** (details: `PROGRESS_LOG.md`, entries dated eighth session; `tables/differences_1999.csv`).
+- 22 files swapped in (186 -> 208). O3: 15 files whose only data was an unused header literal, then redbook, grdHRLM and
+  simInteriorGrouping (blocked by wrongly placed O3 neighbours). simTerrain (the original `findObject` line; no
+  `gRenderSimTerrain`), simPalette (1999 message text), MissionEditor (a third `SimGame` static flag at 0x6ed60e, declared as
+  `isContainerRender` in a private `simGame.h`: the name is a guess; `typeid` class name in `onCommand`), polyBSPClip.
+- Quirks: O3 solved and modelled (`omf_communal.strip_unreferenced_data`); L8 new (ILINK32 fails on a record of 32768 B or more;
+  the delinker splits EXTDEF/PUBDEF).
+- Tools (`docs/HARNESS.md`, last section): `port_file.py` explains a data mismatch and has `--apply`; `swap_bisect.py`;
+  `relink_triage.py` knows the two ILINK32 errors and lists bytes differing inside swapped files; `vtable_check.py` compares
+  every sub-table; `obj_data.py`; `delink_retail.py` refuses import. Backport skill and `traps.md` updated.
