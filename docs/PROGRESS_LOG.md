@@ -1888,4 +1888,4 @@ the status sync now credits rows covered by touching swapped files (39.267%). Op
   the session paragraphs moved to the entry before this one).
 - `tools/check_state --full`: ALL CHECKS PASSED, 259 files, 0 bytes differ outside `.reloc`. No reconstruction code changed this
   session; the figures are those of the thirteenth session (1,089,368 B, 39.267%).
-
+- Owner reviewed the nine overlap decisions of `THREE_PROJECTS.md` §2 and approved all of them ("I concur"). The question is closed.

@@ -28,7 +28,7 @@ The owner decides; where this page proposes something it says so (§8).
 | 8 | The `starsiege-re-workflow` skill (scripting agent) describes reverse-engineering routine | **Reconstruction's domain.** The skill is frozen as a snapshot (kept, not deleted); the routine lives in this repo's `CLAUDE.md` and skills |
 | 9 | People, squads, handles | **Archive curates the one register** (persons and groups together; it stands as it is). All three may name the community's public figures by handle, credit authors and cite the register; the other two send names they meet (credits in game files, script authors) instead of keeping lists of their own. Phone numbers, physical addresses and anything shared with malicious intent are published by nobody; memorials are preserved whole and with respect (owner's rule, `CLAUDE.md`) |
 
-**Nothing is lost by these decisions (owner, 2026-11-19: go ahead, but lose nothing in case of a mistake).** No project deletes a
+**Approved by the owner (2026-11-19, "I concur"), all nine.** **Nothing is lost by these decisions (owner, 2026-11-19: go ahead, but lose nothing in case of a mistake).** No project deletes a
 file because of this page: superseded files are moved to a `superseded/` folder inside the same project and stay in its git
 history; a duplicate collection is given up only after the keeper's manifest shows every file by sha256. Both workspaces as
 they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting/` and `data/inbox_archive/` and in
