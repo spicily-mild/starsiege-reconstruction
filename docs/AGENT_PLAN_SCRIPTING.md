@@ -5,17 +5,18 @@ The owner hands this over. Your owner's instructions come first; nothing here ov
 
 ## 0. Before the first session (owner). All three projects run in WSL (owner, 2026-11-19)
 ```
-cd /home/olli/claude && [ -e starsiege-scripting ] && echo "STOP: the folder exists" || {
-  7z t /mnt/c/starsiege_inbox/claude_ss_skill.7z | grep "Everything is Ok"
-  7z x -o/home/olli/claude /mnt/c/starsiege_inbox/claude_ss_skill.7z && mv claude_ss_skill starsiege-scripting; }
-python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/verify_extracted.py \
-  /mnt/c/starsiege_inbox/claude_ss_skill.7z /home/olli/claude            # must end: wrong 0, missing 0 (run it BEFORE the mv, or give the folder its old name)
-cd /home/olli/claude/starsiege-scripting/starsiege && git fsck --full    # the project is the starsiege/ folder inside
+cd /home/olli/claude && [ -e starsiege-scripting ] || [ -e claude_ss_skill ] && echo "STOP: a folder exists" || {
+  7z t /mnt/c/starsiege_inbox/claude_ss_skill.7z | grep "Everything is Ok" &&
+  7z x -o/home/olli/claude /mnt/c/starsiege_inbox/claude_ss_skill.7z > /dev/null &&
+  python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/verify_extracted.py \
+      /mnt/c/starsiege_inbox/claude_ss_skill.7z /home/olli/claude &&      # must end: wrong 0, missing 0; only then the rename
+  mv claude_ss_skill starsiege-scripting; }
+cd /home/olli/claude/starsiege-scripting/starsiege && git fsck --full        # the project is the starsiege/ folder inside
 ```
 - **Do not skip the check, and better wait for the memory test.** On 2026-11-19 this machine wrote a 1.3 GB file wrong
   while unpacking (two flipped bits). `verify_extracted.py` compares every unpacked file, read from the disk, with the CRC
-  in the 7z; a file reported `WRONG` is unpacked again alone (`7z x -o/home/olli/claude <7z> '<member path>' -aoa` after
-  moving the bad one aside) and the check run again. Start `claude` in the folder only when the check is clean.
+  in the 7z, and the rename happens only when it passes. A file reported `WRONG` is unpacked again alone
+  (`7z x -o/home/olli/claude <7z> '<member path>' -aoa` after moving the bad one aside), then run the check and the `mv` again. Start `claude` in the folder only when the check is clean.
 - The project folder is `/home/olli/claude/starsiege-scripting/starsiege` (it carries its git history). The folders beside it
   (`scripting/`, `scripts/`: the community documents and the 249 script archives) stay where they are; the loose files next to
   them are stale by your own `README_FIRST.md`.
