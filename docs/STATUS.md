@@ -20,6 +20,7 @@ Milestones: M0, M2, M4 met; **M5 in progress** (plan `MATCHING_BUILD_PLAN.md` §
 commit). High-value targets first (`scripts/next_targets.py`). Class layouts are decided from retail evidence by the model.
 Tribes is the main reference for developer intent (nothing from `tribes/` or `recon/` leaves the machine without the owner).
 Fix tools and skills that caused friction before the handoff (handoff skill, step 0).
+Guessed names (owner, 2026-11-18): mark them as guesses and log them; no owner question needed.
 
 **What changed this session** (details: `PROGRESS_LOG.md`, ninth-session entries; `tables/differences_1999.csv`, 17 new rows).
 - 15 files swapped in (208 -> 223; 28.57% -> 31.50% of game code). Layouts from retail: `SimGui::ScrollCtrl` 612 B (no thumb/
@@ -56,5 +57,5 @@ objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`pyth
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
 **Pending owner questions:** commit/push policy and a backup (nothing is pushed; `recon/` has no remote; all work is on this
-one disk; `tools/make_transfer_bundle.sh` exists). Is `isContainerRender` an acceptable guessed name, or does the owner know it?
+one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 936G free.

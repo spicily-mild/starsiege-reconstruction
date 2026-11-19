@@ -26,7 +26,8 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 ## Rules (set by the owner; keep them)
 - **Never call anything "recovered source".** Everything here is a reconstruction (names,
   structure, behaviour, or newly written C++ that compiles to the same bytes). Non-`verified` names
-  are guesses with a confidence number.
+  are guesses with a confidence number. A guessed name needs no owner answer (owner, 2026-11-18): mark it as a guess in the
+  recon comment, `tables/differences_1999.csv` (names column) and `docs/PROGRESS_LOG.md`, and carry on.
 - **Tribes is the main reference for developer intent** (owner, 2026-11-18): Tribes and Starsiege were developed at the
   same time on the shared engine, and some Starsiege-only files were lost. Read it, compile it locally, base reconstruction
   files on it inside `recon/`, and quote it in local `docs/` and `tables/` where that records evidence (a declaration, a
