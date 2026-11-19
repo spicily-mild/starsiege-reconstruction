@@ -98,3 +98,9 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - **Tables are written with `\n` line endings.** Python's csv module defaults to `\r\n`: pass `lineterminator='\n'`, or a
   20-row change shows as the whole file in git.
 
+- **Case order from the jump table.** In `funcdiff`'s `jumptable N entries abc...` line each letter is the position of that case's
+  code; Borland lays cases out in source order, so differing letters mean a case sits elsewhere in the 1999 source (simInputPlugin:
+  `unbind` right after `bind`). A pre-increment inside a call (`f(3, ++argv, &e)`) and a separate `argv++;` differ in where the
+  `add` lands relative to the pushed stack arguments.
+- **A missing static the file defines** shows in the relink as `addefeca` (0xcafedead) at the users' fixups plus a BSS shift:
+  e.g. `SimGame::isContainerRender` (used by simContainer and MissionEditor) had to be defined in simGame.cpp.
