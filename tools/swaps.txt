@@ -228,3 +228,5 @@ recon/simgui/code/simGuiPlugin.cpp 5c114c 6f6f74
 recon/simobjects/code/gfxPlugin.cpp 599738 6efcb4
 recon/sim/code/simContainer.cpp 579cdc 6ebee4
 recon/program/code/PlayerManager_p1.cpp 420f90
+recon/program/code/PlayerManager_p2.cpp 421550
+recon/program/code/PlayerManager_p3.cpp 4216c0

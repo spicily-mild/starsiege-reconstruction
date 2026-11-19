@@ -88,3 +88,8 @@ reproduces it); give the second part its own `_TEXT` address; the part holding t
 `_DATA` placement as a whole file would. Status sync (`ssdiff status --from-relink`) rounds each swap's end up to the dword: before
 this, the last function of any file whose code ended short of a dword was not counted (125 functions, 33,442 B were missing).
 A partial file is named `<file>_pN.cpp` (N = part number) with a first-line comment giving the retail range.
+Data rule (found on the E1 pilot): an object's `_DATA` starts dword-aligned and is padded to a dword, so a partial file can hold
+string literals only if its data ends on a dword boundary in retail. Borland puts a file's literals in function order and the
+strings of template communals (emitted at the end of the file) after them, so the last literals before those can end mid-dword.
+Leave out the functions that own such literals (the pilot keeps two constructors under `#if 0` in `PlayerManager_p3.cpp`) or cut
+where the data is aligned. Declarations shared by several partial files of one 1999 file go in a header in `recon/include`.
