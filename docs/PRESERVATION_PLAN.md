@@ -44,9 +44,12 @@ Keep the three goals separate. The exchange is small files; no agent's goal is b
 - **Archive agent: keeps running, first claim on urgency** (what is online disappears and that cannot be undone).
   - Public part: mirror public information (sites, forums, file collections, documentation, builds, tools). Scripted
     collecting and hashing; an index (name, size, sha1, source URL, date fetched). Analysis only as far as needed to find more.
-  - Private part: a private register of guild/clan/squad names and notable figures, each entry with its hint and source
-    (a page, a file, a recording, a script, a server list). It stays private (owner). Keep handles and public credits apart from
-    anything that would identify a private person, and record the source of every entry so it can be checked later.
+  - Private part (owner, 2026-11-19): real-life names, addresses and similar personal details that turn up are kept INSIDE
+    our own work and used only as leads (a lost domain, an old site, a contact trail, a squad roster). **They are never
+    published: doxxing is strictly forbidden.** What may become public is the community history itself: guild/clan/squad
+    names, handles as they were used in public, notable figures by their public role, and credits the game itself shows.
+    Every entry keeps its hint and source so it can be checked later. Two stores: a public-safe register (names of groups,
+    public handles, sources) and a private leads file (anything personal), never mixed.
   - Also wanted by this project, when met along the way: builds and tools with symbols, SDK/editor docs, source snapshots,
     Borland 5.0x compilers, Tribes builds.
 - **Scripting agent: continues on its own goal** (teaching material and good scripts for people). It is NOT paused for this
@@ -86,6 +89,9 @@ collaborator-ready state (what is done, what is open, how to resume).
 Starsiege-only code (names, layouts, behaviour), even where not byte-exact? Both can wait for the intake report.
 
 ## 6. Rules agreed in the same conversation (also in CLAUDE.md / WORK_PACKAGES §4a / memory)
+- **Personal data (owner, 2026-11-19, hard rule):** real-life names, addresses and other personal details of community members
+  stay private and serve only as leads. Never publish them; never write them into `docs/`, `tables/`, commit messages or any
+  export (those are committed and may be published): keep them only under git-ignored `data/`. Doxxing is strictly forbidden.
 - Save and document every session-made tool or probe, with possible future uses, even when unclear (`scripts/probes/README.md`).
 - Value work first; cheap work on request (§4a), except items marked **blocker** or **multiplier** (multiplier = saves tokens;
   saving only wall-clock time does not count: `check_state` speed stays a cheap-day item).

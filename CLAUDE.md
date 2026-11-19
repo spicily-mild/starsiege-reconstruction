@@ -39,6 +39,9 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
   that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
   paths as arguments.
+- **Personal data (owner, 2026-11-19): doxxing is strictly forbidden.** Real-life names, addresses and similar details of community
+  members (from the archive material or anywhere else) are private leads only: never publish them and never write them into `docs/`,
+  `tables/`, commit messages or exports; keep them under git-ignored `data/` (`docs/PRESERVATION_PLAN.md` §4, §6).
 - Durable findings go in `docs/` and `tables/`; keep `docs/HANDOFF.md` current (status, next steps).
 - **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
   next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the
