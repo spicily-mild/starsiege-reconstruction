@@ -13,5 +13,5 @@ for r in rows:
     old = r['best_name']; ev = o['evidence'] + ('; carried name was %s' % old if old and old != o['name'] else '')
     r.update(best_name=o['name'], method='recon:' + ev.replace(',', ';'), confidence=o['confidence']); n += 1
 with open(T, 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 print('function_names_retail.csv: %d of %d recon names applied' % (n, len(ov)))

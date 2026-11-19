@@ -44,5 +44,5 @@ for name, cols in TABLES.items():
             y = to_retail(int(v, 16)); got[c_][1] += 1; got[c_][0] += y is not None
             r[c_ + '_retail'] = '%#x' % y if y is not None else ''
     with open('%s/tables/%s_retail.csv' % (ROOT, name), 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(fh, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
     print('%-22s ' % name + ', '.join('%s %d/%d' % (k, a, b) for k, (a, b) in got.items()))

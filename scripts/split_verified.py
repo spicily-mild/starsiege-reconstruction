@@ -22,5 +22,5 @@ for m in re.finditer(r'SWAP (\S+): text \[0x([0-9a-f]+), 0x([0-9a-f]+)\) data (n
                  len(touch)])
 rows.sort(key=lambda r: int(r[2], 16))
 with open(ROOT + '/tables/split_verified.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['file', 'object', 'text_start', 'text_end', 'data_start', 'data_end', 'split_map_rows']); w.writerows(rows)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['file', 'object', 'text_start', 'text_end', 'data_start', 'data_end', 'split_map_rows']); w.writerows(rows)
 print('tables/split_verified.csv: %d files, %d B of code' % (len(rows), sum(int(r[3], 16) - int(r[2], 16) for r in rows)))

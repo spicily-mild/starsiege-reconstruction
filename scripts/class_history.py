@@ -34,4 +34,4 @@ for r in rows:
     r['history'] = history(m.group(1)) if m else r.get('history', '')
     if m: print('%-26s %s' % (m.group(1), r['history']))
 with open(T, 'w', newline='') as fh:
-    w = csv.DictWriter(fh, fieldnames=f); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(fh, fieldnames=f, lineterminator='\n'); w.writeheader(); w.writerows(rows)

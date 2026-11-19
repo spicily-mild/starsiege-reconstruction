@@ -1240,3 +1240,6 @@ check_state --full ALL CHECKS PASSED, 230 lines; matching 877,328 B (31.624%).
 - LS_IO: the Tribes file compiles in the coverage run (Tribes include order) but not as a recon copy (`Illegal character '\'` at
   lines 196 and 255, inside ordinary string literals); the private `recon/include/LS.h` comes first there and is the likely cause.
   Copy removed again; not investigated.
+- Line endings: the CSV writers added this session wrote `\r\n` (Python's csv default); the project's tables use `\n`. All 20
+  tables written this session converted back; `apply_recon_names`, `retail_tables`, `diff_1004`, `class_history`, `split_verified`
+  now pass `lineterminator='\n'`. (`export_gaps.csv` and `rtti_classes_retail.csv` had `\r\n` before; left as they were.)

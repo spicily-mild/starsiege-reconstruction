@@ -83,5 +83,5 @@ for r in rows:
     else: ev = 'no retail address in the row'
     r['in_1004'], r['in_1004_evidence'] = res, ev
 with open(T, 'w', newline='') as f:
-    w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 import collections; print(collections.Counter(r['in_1004'] for r in rows))
