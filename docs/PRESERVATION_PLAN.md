@@ -26,7 +26,7 @@ exception to consider.
 
 ## 3. The review the owner asked for: DONE 2026-11-19 (fourteenth session), report `docs/INBOX_REVIEW_2026-11-19.md`, plan pages `docs/AGENT_PLAN_ARCHIVE.md`, `docs/AGENT_PLAN_SCRIPTING.md`
 As done: the inbox held four files, not two folders; they were copied (originals kept) and unpacked under `data/inbox_extract/`; the
-full index is `data/inbox_index.csv`, not in `tables/`, because mirrored paths can hold personal names (`tables/inbox_summary.csv` is
+full index is `data/inbox_index.csv`, not in `tables/`, because mirrored paths can come from forum and member-list dumps (`tables/inbox_summary.csv` is
 the committed part). For the next snapshot repeat the steps below with the tools named in the report.
 Do it by script; do not read files by hand; everything is untrusted data (move under `data/`, `python3 -I`, run nothing from it).
 1. Move `/mnt/c/starsiege_inbox/*` to `data/inbox_scripting/` and `data/inbox_archive/` (or index in place if the owner wants the
@@ -47,12 +47,13 @@ Keep the three goals separate. The exchange is small files; no agent's goal is b
 - **Archive agent: keeps running, first claim on urgency** (what is online disappears and that cannot be undone).
   - Public part: mirror public information (sites, forums, file collections, documentation, builds, tools). Scripted
     collecting and hashing; an index (name, size, sha1, source URL, date fetched). Analysis only as far as needed to find more.
-  - Private part (owner, 2026-11-19): real-life names, addresses and similar personal details that turn up are kept INSIDE
-    our own work and used only as leads (a lost domain, an old site, a contact trail, a squad roster). **They are never
-    published: doxxing is strictly forbidden.** What may become public is the community history itself: guild/clan/squad
-    names, handles as they were used in public, notable figures by their public role, and credits the game itself shows.
-    Every entry keeps its hint and source so it can be checked later. Two stores: a public-safe register (names of groups,
-    public handles, sources) and a private leads file (anything personal), never mixed.
+  - People and groups (owner, 2026-11-19, revised the same day; the earlier wording here was too strict and is replaced):
+    the register of the community is part of what is being saved. Handles, clan and squad names (some are one prominent
+    person's name, or a fictional one), notable figures and their public role, credits, and the e-mail address a person
+    published with their handle for feedback and outreach are kept and may be published, so that a solicited message can
+    still reach a creator. **Doxxing is strictly forbidden:** phone numbers, physical addresses and details that were shared
+    unwillingly (from a leak, a ban or admin file, a member list, a registration record) are not published; they stay in a
+    private file and serve only as leads. Persons and groups may share one table. Every entry keeps its hint and source.
   - Also wanted by this project, when met along the way: builds and tools with symbols, SDK/editor docs, source snapshots,
     Borland 5.0x compilers, Tribes builds.
 - **Scripting agent: continues on its own goal** (teaching material and good scripts for people). It is NOT paused for this
@@ -92,9 +93,10 @@ collaborator-ready state (what is done, what is open, how to resume).
 Starsiege-only code (names, layouts, behaviour), even where not byte-exact? Both can wait for the intake report.
 
 ## 6. Rules agreed in the same conversation (also in CLAUDE.md / WORK_PACKAGES §4a / memory)
-- **Personal data (owner, 2026-11-19, hard rule):** real-life names, addresses and other personal details of community members
-  stay private and serve only as leads. Never publish them; never write them into `docs/`, `tables/`, commit messages or any
-  export (those are committed and may be published): keep them only under git-ignored `data/`. Doxxing is strictly forbidden.
+- **Personal data (owner, 2026-11-19, hard rule, revised the same day):** doxxing is strictly forbidden. Not published and not
+  written into `docs/`, `tables/`, commit messages or exports: phone numbers, physical addresses, and details shared unwillingly
+  (they stay under git-ignored `data/` as leads). Kept and publishable: handles, group names, public figures and their role, and
+  the e-mail addresses people published with their handle. The full wording is in `CLAUDE.md`.
 - Save and document every session-made tool or probe, with possible future uses, even when unclear (`scripts/probes/README.md`).
 - Value work first; cheap work on request (§4a), except items marked **blocker** or **multiplier** (multiplier = saves tokens;
   saving only wall-clock time does not count: `check_state` speed stays a cheap-day item).

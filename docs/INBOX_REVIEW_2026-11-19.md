@@ -14,7 +14,7 @@ Everything is untrusted data and was only read by script; nothing from it was ru
 | members of the 523 nested archives, not unpacked | `data/inbox_nested.csv` (`scripts/inbox_nested.py`) |
 | the files picked for this project | `data/inbox_picks/` |
 
-The full index stays under `data/` because paths of mirrored pages can hold personal names (CLAUDE.md, personal data). Committed:
+The full index stays under `data/` because mirrored paths can come from forum and member-list dumps (CLAUDE.md, personal data). Committed:
 `tables/inbox_summary.csv` (folder, kind, files, bytes), `tables/evidence_inbox.csv` (triage rows of the picks, columns as
 `evidence_builds.csv`), `tables/cs_command_reference_retail.csv`. Triage of the exes/dlls (59 distinct loose, 56 distinct inside nested archives): `work/triage/inbox*.csv`.
 1,297 files (321 MB) are copies of another indexed file; 2 nested archives could not be listed (a tripod map pack, one Sierra patch preview).
@@ -62,10 +62,13 @@ them as 1.000 commands (column `name_in_1000`).
 - **Overlap:** it holds the patch installers but not their contents; it lists README_1 and README_2 as missing. This project has
   all three readmes byte-exact (`scripts/rtpatch.py`, `data/patches/readmes/`) and `tables/patch_notes.csv`. Its "Borland, from
   text only" for BaBuild/VTList is confirmed by `pe_triage.py` (1998 runtime banner, RTTI classes).
-- **Personal data, needs a change:** `data/groups.csv` (68 rows) is tracked in its git repository and mixes persons and groups,
-  each row with a "leads" field; `docs/groups.md`, `docs/squad-tags.md` and `docs/LOG.md` are tracked and generated from it or
-  name individuals. The owner's rule (two stores, never mixed; personal details only in an untracked private file) is not met
-  yet. The contents were not read here. Nothing of it was copied into this repo's tracked files.
+- **Personal data: no change needed (corrected 2026-11-19 after the owner's clarification).** An earlier version of this
+  paragraph called it a fault that `data/groups.csv` (68 rows) holds persons and groups in one tracked table. That was a
+  misreading of the owner's rule: handles, group names (some are one person's name, or fictional), public figures and the
+  e-mail addresses published with a handle are the history being saved. What must stay out is phone numbers, physical
+  addresses and details shared unwillingly. Measured with `scripts/contact_scan.py` over its 27 tracked text files: 0
+  phone-like lines, 0 postal-address lines, 1 street-like line that is a false hit (a sentence in `data/sites.csv`), 8 e-mail
+  addresses (kept). The forum, member-list and admin-file material it marks private in its own rules is untracked.
 
 ## 5. Plan pages for the owner to hand over
 `docs/AGENT_PLAN_ARCHIVE.md` and `docs/AGENT_PLAN_SCRIPTING.md` (one page each; neither quotes `recon/` or Tribes source).

@@ -5,7 +5,7 @@ Usage: python3 -I scripts/inbox_nested.py data/inbox_index.csv data/inbox_nested
 Reads the index of scripts/inbox_index.py, lists kinds zip/7z/rar/mscab/gzip(.tar.gz only) and PE files (self-extractors),
 writes archive,member,size,crc and prints: archives listed/failed, members per extension class, and the members that matter to the
 reconstruction (binaries, debug/map files, C/C++ source, makefiles, libs, objects, docs).
-Paths can hold personal names: OUT stays under git-ignored data/.
+Paths can come from forum and member-list dumps: OUT stays under git-ignored data/.
 Future uses: any archive tree (data/archive, a later inbox snapshot); grep the OUT csv for a file name before unpacking anything.
 """
 import sys, csv, subprocess, collections, os

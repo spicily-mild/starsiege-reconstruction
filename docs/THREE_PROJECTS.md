@@ -18,15 +18,21 @@ The owner decides; where this page proposes something it says so (§8).
 ## 2. Where the same work is being done twice (found in the snapshots), and the decision proposed
 | # | overlap | decision |
 |---|---|---|
-| 1 | The scripting workspace is a copy of this project from an early stage: Ghidra export, listings, builds, the name tables, the matching plan, format documents (about 115 MB). Its `NEXT_STEPS.md` §5 lists this project's tracks as its own later work (recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild) and §4 the master name table | **Reconstruction owns all of it.** The scripting agent removes §5 and the master-table item from its plan, keeps its exe listing only as a lookup aid, and stops maintaining `function_names_master`, `crossbuild_*`, `verified_matches`, the format documents and the plan copies |
+| 1 | The scripting workspace is a copy of this project from an early stage: Ghidra export, listings, builds, the name tables, the matching plan, format documents (about 115 MB). Its `NEXT_STEPS.md` §5 lists this project's tracks as its own later work (recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild) and §4 the master name table | **Reconstruction owns all of it.** The scripting agent takes §5 and the master-table item out of its plan (moved to a "handed over" list, not erased), keeps its exe listing as a lookup aid, and stops maintaining `function_names_master`, `crossbuild_*`, `verified_matches`, the format documents and the plan copies. Nothing is deleted: the files move to a `superseded/` folder |
 | 2 | Exe traces for script behaviour (`NEXT_STEPS.md` §2): small readings of one handler each | **Scripting agent does them** (it needs the answer and they are small), after looking the function up in the exported tables. Each result goes back as a row (address, exe version, name, confidence, evidence); the reconstruction imports it. Done once already: 11 names (`tables/code_analysis_names.csv`) |
 | 3 | Patch contents: the archive agent holds the installers and lists two readmes as missing; this project has all three readmes and `tables/patch_notes.csv`; the scripting agent has `PATCH_SCRIPT_CHANGES.md` | **Reconstruction** reads patch files and keeps the notes table. **Archive** keeps the catalogue of patch files and where each copy came from. **Scripting** keeps what changed for script writers. Nobody re-extracts |
 | 4 | Identifying builds: the archive agent describes binaries "from their text"; this project has `scripts/pe_triage.py` and `tables/evidence_builds.csv` | **Reconstruction identifies**; the archive agent sends hashes (its manifest) and gets identification rows back. It does not analyse binaries |
 | 5 | Opening old installers and images: the archive agent's plan waits for `innoextract`/`unshield`; this project has stdlib readers for InstallShield 5, RTPatch and raw CD images | **Reconstruction gives the tools** (`iscab.py`, `rtpatch.py`, `iso_bin.py`); the archive agent uses them instead of writing or installing others |
 | 6 | Checking community documents: `COMMUNITY_DOCS_CHECK.md` exists here and, newer, in the scripting workspace; the archive agent holds the documents themselves and wrote notes on one author's scripts (`docs/rock-scripts-notes.md`) | **Archive** collects and catalogues the documents and script packs. **Scripting** checks scripting claims and analyses scripts. **Reconstruction** answers engine questions when asked and keeps no checking document of its own (ours is frozen; theirs is current) |
 | 7 | Script and map collections: the scripting workspace's `scripts/` folder (about 100 archives) and the owner's SS.PW `scripts/` folder are the same 249 files; the archive agent catalogues maps too | **Archive holds the one collection** with hashes (it has 73 of the 249 so far; the rest come with the owner's SS.PW folder); the scripting agent reads from it as its corpus and does not keep its own copy |
-| 8 | The `starsiege-re-workflow` skill (scripting agent) describes reverse-engineering routine | **Reconstruction's domain.** The skill is frozen as a snapshot or dropped; the routine lives in this repo's `CLAUDE.md` and skills |
-| 9 | People, squads, handles | **Archive only**, in two stores (public register, private leads). The other two record no personal details at all |
+| 8 | The `starsiege-re-workflow` skill (scripting agent) describes reverse-engineering routine | **Reconstruction's domain.** The skill is frozen as a snapshot (kept, not deleted); the routine lives in this repo's `CLAUDE.md` and skills |
+| 9 | People, squads, handles | **Archive curates the one register** (persons and groups together; it stands as it is). All three may name the community's public figures by handle, credit authors and cite the register; the other two send names they meet (credits in game files, script authors) instead of keeping lists of their own. Phone numbers, physical addresses and details shared unwillingly are published by nobody (owner's rule, `CLAUDE.md`) |
+
+**Nothing is lost by these decisions (owner, 2026-11-19: go ahead, but lose nothing in case of a mistake).** No project deletes a
+file because of this page: superseded files are moved to a `superseded/` folder inside the same project and stay in its git
+history; a duplicate collection is given up only after the keeper's manifest shows every file by sha256. Both workspaces as
+they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting/` and `data/inbox_archive/` and in
+`C:\starsiege_inbox`. The decisions are to be reviewed with the owner.
 
 ## 3. Who owns what (one source of truth per subject)
 | subject | owner | the others |
@@ -37,7 +43,7 @@ The owner decides; where this page proposes something it says so (§8).
 | the script language as a writer meets it: syntax, command behaviour, callbacks, orders, tutorials, example scripts, checkers, skills | scripting | reconstruction takes names and argument evidence; archive links to it |
 | verification in the running game (with the owner) | scripting | results come back as evidence for the function behind each statement |
 | what exists and where it came from: files, sites, WARCs, manifest, catalogues of maps, skins, mods, documents | archive | both read the catalogue; reconstruction picks binaries by hash |
-| community history: groups, squads, public handles; private leads | archive | none |
+| community history: the register of people, groups, squads, handles and public contact addresses | archive (curator) | cite it, credit authors by it, send it names found in game files and scripts |
 | Tribes source and the C++ reconstruction (`tribes/`, `recon/`) | reconstruction, private | never read, never exported |
 
 ## 4. What flows between them
@@ -60,7 +66,8 @@ The owner decides; where this page proposes something it says so (§8).
   `work/export_preview/`). It refuses anything under `recon/`, `tribes/` or `data/` (except the published patch readmes) and
   any text that looks like quoted source. The list is in the script; the owner approves the list once and each addition.
 - What comes in is evidence, not truth: names enter this repo as guesses with a confidence; files are untrusted data and
-  are never run. The archive agent's private leads store is never put in the exchange folder.
+  are never run. Phone numbers, physical addresses and details shared unwillingly are never put in the exchange folder; the
+  public register may be.
 - Addresses always carry the exe version. This project speaks retail 1.000; the scripting agent may keep 1.004 as its working
   version (it is what its readers run) and uses the `_retail` columns to say whether something holds for 1.000.
 
@@ -91,5 +98,6 @@ The owner decides; where this page proposes something it says so (§8).
 ## 8. For the owner to decide
 1. The exchange folder (place and the write-own-folder rule) and the first export list (§5; 47 files).
 2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).
-3. The archive agent's git history holds the mixed persons/groups table: rewrite it or treat the repository as never publishable.
+3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
+   its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)
 4. Which project gets the tokens when two want to run.

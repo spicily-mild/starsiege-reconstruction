@@ -1674,7 +1674,7 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   Council builds listed on the Internet Archive are already held. Listed by the archive agent, not fetched: `Tribes 1.40.655.zip`,
   `trorbs.zip`.
 - The two agents' own state was summarised by two Sonnet subagents (about 123k subagent tokens together) and spot-checked from
-  the listings and git. The archive agent's tracked `data/groups.csv` mixes persons and groups: first item of its plan page.
+  the listings and git. The archive agent's tracked `data/groups.csv` mixes persons and groups: first item of its plan page. [Wrong: corrected in entry (4).]
 - New tools: `inbox_index.py`, `inbox_nested.py`, `pe_debugdir.py`, `cs_reference_join.py` (HARNESS.md, last section). New cheap
   items in WORK_PACKAGES §4a: RemapArt from its own source, Tribes demo exe, console built-ins, `name_in_1000` check.
 
@@ -1697,3 +1697,18 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   `tables/build_provenance.csv` (24 rows: our identified builds in the archive agent's manifest, host and date).
 - New tool `scripts/export_for_agents.py`; preview of the first export in `work/export_preview/` (47 files, 0.9 MB, none refused).
   Nothing was written outside this repo: the exchange folder and the list wait for the owner.
+
+## 2026-11-19, fourteenth session (4): the personal-data rule corrected by the owner; "lose nothing" added to the overlap decisions
+- The owner corrected two statements of entries (1) and (3). (a) People and squads are not a private subject of the archive agent:
+  many are the community's public figures; handles, group names and the e-mail addresses published with a handle for feedback and
+  outreach are kept and may be published; only phone numbers, physical addresses and details shared unwillingly are excluded.
+  (b) A table holding persons and groups together is not a fault: some group names are one prominent person's name, or fictional.
+  The finding had been made from the table's column names and the old wording of the rule, without reading the contents.
+- Changed: the rule in `CLAUDE.md`, `PRESERVATION_PLAN.md` §4 and §6, the memory note; `INBOX_REVIEW` §4, `AGENT_PLAN_ARCHIVE.md` §2
+  (the request to split the register and the git-history question are withdrawn), `THREE_PROJECTS.md` (row 9, §3, §5, §8),
+  `AGENT_PLAN_SCRIPTING.md`. The archive agent curates the one register; all three may name public figures and credit authors.
+- Measured instead of assumed: `scripts/contact_scan.py` (new; counts, never text) over the archive agent's 27 tracked text files:
+  0 phone-like lines, 0 postal lines, 1 street-like false hit, 8 e-mail addresses.
+- Owner on the overlap decisions: go ahead, lose nothing. `THREE_PROJECTS.md` §2 and the task pages now say that nothing is deleted
+  (superseded files move to a `superseded/` folder; a duplicate collection is given up only after a sha256 check).
+

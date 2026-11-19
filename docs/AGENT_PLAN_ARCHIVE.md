@@ -9,15 +9,18 @@ full-text index, catalogues of maps, skins, mods, tools and documents, the wante
 squads, public handles). Lost community-made media come first (owner, 2026-11-19). You hold the one collection of community
 scripts, maps and documents; the scripting agent reads it there (of its 249 script archives you have 73 so far; see §5).
 
-## 2. Fix first: personal data (owner's hard rule, 2026-11-19: doxxing is strictly forbidden)
-- Two stores, never mixed: a **public-safe register** (group, clan and squad names, handles as used in public, sources) and a
-  **private leads file** (real-life names, addresses, e-mail, anything personal).
-- In the snapshot `data/groups.csv` is tracked in git, holds persons and groups in one table, and every row has a `leads` field;
-  `docs/groups.md`, `docs/squad-tags.md` and `docs/LOG.md` are tracked too. Move person rows and all `leads` content to a file in
-  an untracked folder; generate the public pages from the public register only; keep personal details out of logs and commit
-  messages. The old commits still hold the mixed file: ask the owner whether to rewrite the history or to treat the repository
-  as never publishable.
-- The private store never goes into the exchange folder. The two other projects record no personal details.
+## 2. People and groups: your register stands as it is (owner, 2026-11-19)
+- The register (`data/groups.csv`, `docs/groups.md`, `docs/squad-tags.md`) is part of what is being saved: handles, clan and squad
+  names (some are one prominent person's name, or a fictional one), notable figures and their role, and the e-mail address a
+  person published with their handle for feedback and outreach, so that a solicited message can still reach a creator.
+  Persons and groups in one table is right. An earlier version of this page asked you to split it; that was the
+  reconstruction project's misreading and is withdrawn.
+- Doxxing stays strictly forbidden: phone numbers, physical addresses and details shared unwillingly (from a leak, a ban or
+  admin file, a member list, a registration record) are not published and not tracked; your own rule that forum pages, member
+  lists and admin files stay private covers this. A count over your 27 tracked text files found no phone-like and no
+  postal-address lines (`contact_scan.py`, in the tools you get; it prints counts and line numbers, never the text).
+- You are the curator of the register; the other two projects send you names they meet (credits and lists inside game files,
+  script authors) with file and position, and may cite your entries.
 
 ## 3. Not yours (so the work is not done twice)
 | leave to | what |
@@ -45,7 +48,7 @@ compared). Ask the owner for it and take it in with your intake procedure; the r
 ## 6. What you give and get (exchange folder, `THREE_PROJECTS.md` §5)
 - You give: the manifest; the catalogue; files picked by hash on request.
 - You get: identification rows for binaries (`evidence_builds.csv`), `patch_notes.csv`, the readmes, the reader tools, the
-  hash-index tools (`inbox_index.py`, `inbox_nested.py`), and on request names found inside game files (credits, server and
+  hash-index tools (`inbox_index.py`, `inbox_nested.py`), `contact_scan.py`, and on request names found inside game files (credits, server and
   squad lists in scripts and recordings) with file and offset, for the register.
 
 ## 7. Keep as it is

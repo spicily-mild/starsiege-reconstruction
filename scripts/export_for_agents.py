@@ -30,6 +30,7 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'tables/build_provenance.csv', 'which of your manifest entries are builds identified here'),
  ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 cabinets'),
  ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
+ ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
 ]
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)

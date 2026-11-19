@@ -154,7 +154,7 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 ## Fourteenth session (2026-11-19): inbox and archive tools (usage in each docstring)
 - `scripts/inbox_index.py OUT.csv ROOT... [--known tables/evidence_builds.csv] [--summary tables/inbox_summary.csv]`: path, size, sha1,
   sha256, kind of every file of an unpacked tree; prints kinds, distinct exes known/unknown by hash, duplicates. The full index goes
-  under `data/` (paths can hold personal names); the summary is safe to commit. Future uses: compare two snapshots by sha1 to review
+  under `data/` (paths can come from forum and member-list dumps); the summary is safe to commit. Future uses: compare two snapshots by sha1 to review
   only what an agent added; index the old PCs' archives.
 - `scripts/inbox_nested.py INDEX.csv OUT.csv`: members of every archive named in an index (`7z l -slt`, nothing unpacked or run).
   `grep` OUT for a file name before unpacking anything. Future uses: `data/archive`, any later snapshot.
@@ -170,3 +170,7 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   Refuses files under `recon/`, `tribes/`, `data/` and text that looks like quoted source. Preview: `work/export_preview/`; the
   shared exchange folder only after the owner approved the list (`docs/THREE_PROJECTS.md` §5). Rerun after a session that
   changed a listed table.
+- `scripts/contact_scan.py FILE_OR_DIR... [--lines]`: counts phone-like, street-address-like and postal-like lines and e-mail
+  addresses per text file, with line numbers on request and never the text. Run before an export or publication of a register,
+  catalogue or log (owner's personal-data rule as revised 2026-11-19: handles, group names and published e-mail addresses are
+  kept; phone numbers, physical addresses and unwillingly shared details are not published). A hit is a candidate to look at.

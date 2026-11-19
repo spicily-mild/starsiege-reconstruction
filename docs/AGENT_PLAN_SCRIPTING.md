@@ -13,10 +13,13 @@ most valuable next step: nothing has been run yet and about 70 statements rest o
 | drop from your plan | who does it |
 |---|---|
 | `NEXT_STEPS.md` §5: recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild; §4 "master name table" | the reconstruction project (it is at 259 files, 39% of the code, with the compiler working) |
-| keeping `function_names_master.csv`, `crossbuild_*`, `verified_matches.csv`, the Ghidra export, the format documents, `MATCHING_BUILD_PLAN.md`, the long README (about 115 MB copied from an early stage of the reconstruction) | the reconstruction project; delete them or mark them stale once you read the exchange tables |
-| the `starsiege-re-workflow` skill | freeze or drop; the routine lives in the reconstruction repo |
-| your own copy of the community script archives (`scripts/`, the same 249 files as the owner's collection) | the archive agent holds the one collection; read it there |
-| names of people, squads, contact details | the archive agent only; keep none |
+| keeping `function_names_master.csv`, `crossbuild_*`, `verified_matches.csv`, the Ghidra export, the format documents, `MATCHING_BUILD_PLAN.md`, the long README (about 115 MB copied from an early stage of the reconstruction) | the reconstruction project; once you read the exchange tables, move them to a `superseded/` folder (nothing is deleted) |
+| the `starsiege-re-workflow` skill | freeze as it is (keep the files); the routine lives in the reconstruction repo |
+| your own copy of the community script archives (`scripts/`, the same 249 files as the owner's collection) | the archive agent holds the one collection; read it there, and keep your copy until its manifest shows all 249 by sha256 (it has 73 so far) |
+| a register of people and squads | the archive agent curates the one register; credit script and tool authors by their handle as before, cite its entries, and send it authors you meet in script headers (file and line) instead of keeping a list of your own |
+
+Nothing is deleted by this table (owner, 2026-11-19): items leave your plan onto a "handed over" list, files move to
+`superseded/`, and the decisions will be reviewed with the owner.
 
 ## 3. Small exe readings stay with you, with one rule
 The traces in `NEXT_STEPS.md` §2 (setChannel, isSafe, `<S#>`, the squad order byte, `Control::*`, player numbering, getTeam,

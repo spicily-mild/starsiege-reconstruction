@@ -39,9 +39,14 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
 - **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
   that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
   paths as arguments.
-- **Personal data (owner, 2026-11-19): doxxing is strictly forbidden.** Real-life names, addresses and similar details of community
-  members (from the archive material or anywhere else) are private leads only: never publish them and never write them into `docs/`,
-  `tables/`, commit messages or exports; keep them under git-ignored `data/` (`docs/PRESERVATION_PLAN.md` §4, §6).
+- **Personal data (owner, 2026-11-19, revised by the owner the same day): doxxing is strictly forbidden, and the community's history
+  is to be saved, not hidden.** People who published under a handle are this community's public figures: their handles, the names of
+  their clans and squads (some group names are one prominent person's name, or a fictional one), their public role, and the e-mail
+  address they published with their handle for feedback and outreach belong to the record and may be written in `docs/`, `tables/`
+  and exports. Never publish phone numbers, physical addresses, or details that were shared unwillingly (taken from a leak, a ban or
+  admin file, a member list, a registration record or the like, not published by the person): those stay under git-ignored `data/`
+  as leads. A real-life name follows the same test. When it is unclear whether something was shared willingly, treat it as not and
+  ask the owner (`docs/PRESERVATION_PLAN.md` §4, §6; candidates are counted by `scripts/contact_scan.py`).
 - Durable findings go in `docs/` and `tables/`; keep `docs/HANDOFF.md` current (status, next steps).
 - **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
   next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the
