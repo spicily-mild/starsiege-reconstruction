@@ -1334,3 +1334,20 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   the 1.004 table is a 1.004 addition): case placed right after `bind` (the jump table's target order shows source order),
   `parseSimInputEvent(3, ++argv, &event)`, usage strings from retail data (one trailing space).
   Method note: the letters of funcdiff's `jumptable` line give each case's position in the code, i.e. the case order in the source.
+
+## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
+**What changed this session (tenth)** (details: `PROGRESS_LOG.md`, tenth-session entries; `differences_1999.csv`, 4 new rows).
+- Plan reviewed and revised (`WORK_PACKAGES.md` rewritten to the open packages; plan §0a). Backup: `sh tools/backup_repos.sh`
+  (git bundles of both repos in `/mnt/c/starsiege_backup`; also a handoff step).
+- F1 done: **partial files** (a contiguous run of a 1999 file's functions) swap in; rules in `HARNESS.md`, last section (cut at
+  function starts; the run's `_DATA` must end dword-aligned in retail). Status sync fix: the last function of a file whose code
+  ended short of a dword was not counted (+125 functions, +33,442 B).
+- E1 done: first **Starsiege-only code** in the relink, 36 functions of the `PlayerManager` file (events, three partial files);
+  a 1,096 B function with no Tribes counterpart matched apart from one relocation (`PlayerManager_wip.cpp`, not swappable alone).
+  Decision: Starsiege-only code is the main line. Quirks C12 (local placement changes register allocation), C13 (`strcmp` inline).
+  The 1999 `.cs` scripts explain Starsiege-only code (owner's hint): search them for a function's strings first.
+**Parallel run (2026-11-18 late, 19 agents, 8 min; PROGRESS_LOG last entry).** +12 swap lines (the remaining PlayerManager event
+classes as partial files, simGuiCanvas, simPlanet, simSky, simInput): matching 943,332 B = 34.003%. 29 more PlayerManager members
+are byte-equal but wait for the whole file (`functional`), including the join (0x41cd88) and leave (0x41d61c) functions.
+Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: use it again for E1b.
+
