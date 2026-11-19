@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Build the cleaned export set for the two other agents (archive, scripting): docs/THREE_PROJECTS.md §5.
+
+Usage (repo root): python3 -I scripts/export_for_agents.py OUTDIR [--list]
+  OUTDIR   where the set is written. Default practice: a preview under work/export_preview/ ; the shared exchange folder only
+           after the owner approved the list (CLAUDE.md: outbound needs the owner's approval; nothing from recon/ or tribes/).
+  --list   print the list and the checks, write nothing.
+Each file is checked before it is copied: a file is REFUSED when it lies under recon/, tribes/ or data/ (except the patch readmes,
+which are Dynamix's published texts), or when a text line looks like quoted C/C++ source (#include, a `::` definition with a
+brace, `class X :`), or names a path under recon/ or tribes/. Refused files are listed; fix or drop them, do not force them.
+Writes OUTDIR/MANIFEST.csv (file, for, bytes, sha256, what) so the receivers can see what changed between exports.
+Future uses: rerun after every session that changes a listed table; extend SETS when a new table is worth sharing.
+"""
+import sys, os, re, csv, hashlib, glob, shutil
+SETS = [  # (for, path or glob, what)
+ ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
+ ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
+ ('scripting', 'tables/command_handlers_retail.csv', 'command handler cases per plugin, both address sets'),
+ ('scripting', 'tables/definition_fields_retail.csv', 'data-script definition fields with the storing code'),
+ ('scripting', 'tables/definition_reads_retail.csv', 'where definition fields are read'),
+ ('scripting', 'tables/script_callbacks_retail.csv', 'functions that fire script callbacks'),
+ ('scripting', 'tables/ted_commands_retail.csv', 'terrain editor commands'),
+ ('scripting', 'tables/code_analysis_names_retail.csv', 'hand-decoded function names (guesses with confidence), both address sets'),
+ ('scripting', 'docs/RECORDING_FORMAT.md', 'recording file format'), ('scripting', 'docs/SAVEGAME_FORMAT.md', 'savegame format'),
+ ('scripting', 'docs/VEHICLE_CONFIG_FORMAT.md', 'vehicle file format'), ('scripting', 'docs/AI_BAYES_NETS.md', 'AI networks'),
+ ('both', 'tables/patch_notes.csv', 'the official patch notes 1.002-1.004, one row per note, with the functions they touch'),
+ ('both', 'data/patches/readmes/**/*', 'the three official patch readmes, extracted byte-exact from the patch installers'),
+ ('archive', 'tables/evidence_builds.csv', 'identification of every exe/dll held: sha256, protocol string, compiler banner, build date strings, classes'),
+ ('archive', 'tables/evidence_inbox.csv', 'the same for the files picked from your collection'),
+ ('archive', 'tables/build_provenance.csv', 'which of your manifest entries are builds identified here'),
+ ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 cabinets'),
+ ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
+ ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
+]
+SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
+def check(p):
+    if p.startswith(('recon/', 'tribes/')) or (p.startswith('data/') and not p.startswith('data/patches/readmes/')): return 'under a private folder'
+    if p.endswith(('.py',)) or p.startswith('data/patches/readmes/'): return ''
+    try: txt = open(p, encoding='utf-8', errors='replace').read()
+    except OSError as e: return 'unreadable: %s' % e
+    hits = [i + 1 for i, l in enumerate(txt.split('\n')) if SRC.search(l)]
+    return ('source-like or private-path lines: %s' % hits[:8]) if hits else ''
+def main():
+    a = [x for x in sys.argv[1:] if x != '--list']; dry = '--list' in sys.argv
+    out = a[0] if a else None; rows = []; refused = []
+    for who, pat, what in SETS:
+        files = [f for f in sorted(glob.glob(pat, recursive=True)) if os.path.isfile(f)]
+        if not files: refused.append((pat, 'missing')); continue
+        for f in files:
+            why = check(f)
+            if why: refused.append((f, why)); continue
+            b = open(f, 'rb').read(); rows.append((f, who, len(b), hashlib.sha256(b).hexdigest(), what))
+            if not dry and out:
+                d = os.path.join(out, who, os.path.dirname(f)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
+    if not dry and out:
+        w = csv.writer(open(os.path.join(out, 'MANIFEST.csv'), 'w', newline=''), lineterminator='\n')
+        w.writerow(['file', 'for', 'bytes', 'sha256', 'what']); w.writerows(rows)
+    print('%d files, %d B %s; refused %d' % (len(rows), sum(r[2] for r in rows), 'listed' if dry or not out else 'written to ' + out, len(refused)))
+    for f, why in refused: print('  REFUSED %s: %s' % (f, why))
+main()

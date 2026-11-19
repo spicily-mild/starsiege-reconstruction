@@ -1,38 +1,47 @@
-# Plan page for the scripting agent (written 2026-11-19 by the reconstruction project, from the snapshot of 2026-11-19 06:40 -0800)
+# Task page for the scripting agent (reconstruction project, 2026-11-19; from your snapshot of 2026-11-19 06:40 -0800)
 
-Your goal is unchanged: material and tools that help people learn the Starsiege script language and write good scripts. You are
-not paused for the reconstruction. This page lists facts from the engine side that make the teaching correct, and what would
-help in return. It contains no instructions that override your owner's.
+For the owner to hand over. It proposes how your work and the two other projects fit together (`THREE_PROJECTS.md` in the
+reconstruction repo has the whole picture). Your owner's instructions come first; nothing here overrides them.
 
-## 1. Facts to take over
-- **Which exe.** All addresses in your documents are 1.004. The reconstruction works on retail 1.000 only and keeps every table
-  in retail addresses as well (`tables/*_retail.csv`). When a statement depends on the version, say which exe it was read in.
-- **Commands that may not exist in 1.000.** Of the 763 names in `cs_command_reference.csv`, 154 are not in the retail 1.000 exe
-  as whole strings: 84 `Ted::`, 29 `ME::`, 17 `LS::`, 14 mission-editor list and popup names, 10 others (`appendSearchPath`,
-  `convertSpaces`, `ignorePlayer`, `isEqualIP`, `defineKey`, `loadSky`, `reCalcCRC`, `resetUpdateRegion`, ...). For `Ted::` the
-  short name is present in 75 cases (the prefix is added when the command is registered), so those exist; the others need a
-  check per command before they are taught as available in 1.000. Known case: the landscape commands are `LSCreate` ..., not
-  `LS::Create`, in 1.000. The list with a `name_in_1000` column is `tables/cs_command_reference_retail.csv`.
-- **Patch notes.** The three official readmes (1.002, 1.003, 1.004) are extracted and tabulated (`tables/patch_notes.csv`, 51
-  notes with the functions they touch). Use them with your `PATCH_SCRIPT_CHANGES.md` for behaviour that changed between versions.
-- **Stale copies.** Your workspace still carries the reconstruction project's files from an early stage (matching plan, long
-  README, Ghidra export, listings, builds; about 115 MB). They are out of date; mark them as such or drop them so they are not read as
-  current. The six shared tables (`console_commands`, `command_handlers`, `definition_fields`, `definition_reads`,
-  `definition_ctors`, `ted_commands`) are unchanged from the reconstruction's copies.
-- The skills uploaded to the owner's account are older than the ones in your repository (your own note): upload the current ones.
+## 1. Yours
+The script language as a writer meets it: syntax, what each command does, callbacks, orders, key binding and GUI scripts,
+client and server, tutorials, example scripts, the checkers (`cs_lint.py`, `dat_lint.py`), the skills, and checking community
+scripting documents. Verification in the running game with the owner (your test map, `NEXT_STEPS.md` §1) is yours and is the
+most valuable next step: nothing has been run yet and about 70 statements rest on community documents only.
 
-## 2. What would help the reconstruction (small files; send with the next snapshot)
-- `cs_command_reference.csv` with **script file and line** for at least one call per command (now it has counts only), and the
-  argument texts seen, so a handler's argument handling can be checked against real calls.
-- **Every callback the stock scripts define** (`onMissionStart`, `vehicle::onDestroyed`, ...): name, script file, line, argument
-  list. The exe builds these names from strings; the list tells which function fires which callback. `script_callbacks.csv`
-  has 12 rows only.
-- **Field lists of the data scripts** per definition command, with the comment columns of the stock `dat*.cs` files (already in
-  `definition_fields.csv`; keep it current, mark fields the stock files never set).
-- Results of the in-game test map when the owner has run it: each statement confirmed or refuted is evidence for the function
-  behind it.
+## 2. Not yours any more (so the work is not done twice)
+| drop from your plan | who does it |
+|---|---|
+| `NEXT_STEPS.md` §5: recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild; §4 "master name table" | the reconstruction project (it is at 259 files, 39% of the code, with the compiler working) |
+| keeping `function_names_master.csv`, `crossbuild_*`, `verified_matches.csv`, the Ghidra export, the format documents, `MATCHING_BUILD_PLAN.md`, the long README (about 115 MB copied from an early stage of the reconstruction) | the reconstruction project; delete them or mark them stale once you read the exchange tables |
+| the `starsiege-re-workflow` skill | freeze or drop; the routine lives in the reconstruction repo |
+| your own copy of the community script archives (`scripts/`, the same 249 files as the owner's collection) | the archive agent holds the one collection; read it there |
+| names of people, squads, contact details | the archive agent only; keep none |
 
-## 3. Your open exe traces
-The nine open traces in `docs/NEXT_STEPS.md` (setChannel's arguments, isSafe's fourth argument, the `<S#>` tag, the squad order
-byte, how `Control::*` finds a control, player numbering, getTeam, negative healObject, setPosition units) are in code the
-reconstruction has not reached. No promise of a date; when one of those functions is reconstructed the answer goes to the owner.
+## 3. Small exe readings stay with you, with one rule
+The traces in `NEXT_STEPS.md` §2 (setChannel, isSafe, `<S#>`, the squad order byte, `Control::*`, player numbering, getTeam,
+healObject, setPosition) are yours: look the function up in the exchange tables first, read the handler, then write one row per
+finding (address, exe version, proposed name, confidence, evidence) into your exchange folder. The reconstruction imports them
+(11 of your names are in already). Say in every statement which exe it was read in. Your working version can stay 1.004, since
+that is what your readers run; the reconstruction supplies the 1.000 side.
+
+## 4. What you get
+- `cs_command_reference_retail.csv`: your reference joined to retail 1.000 (handler addresses, `name_in_1000`). 154 of your 763
+  names are not in the 1.000 exe as whole strings (84 `Ted::`, 29 `ME::`, 17 `LS::`, 14 mission-editor list and popup names, 10
+  others); for 86 of them the short name is there (the prefix is added at registration). The other 68 need a check before
+  they are taught as 1.000 commands; known case: `LSCreate` ..., not `LS::Create`.
+- Retail tables for registrations, handlers, definition fields and reads, callbacks, editor commands, names.
+- `patch_notes.csv` (51 official notes with the functions they touch) and the three official readmes, for your
+  `PATCH_SCRIPT_CHANGES.md`.
+- Current format documents (recording, savegame, vehicle file, AI networks): yours are older copies.
+
+## 5. What the reconstruction asks of you (CSV rows in your exchange folder)
+1. The command reference with **script file and line** for at least one call per command, and the argument texts seen.
+2. **Every callback the stock scripts define**: name, file, line, arguments (`script_callbacks.csv` has 12 rows).
+3. Definition field lists per data-script command kept current; mark fields the stock files never set.
+4. The test-map results: each statement confirmed or refuted, with the command it concerns.
+5. Checked community documents: which document, which claim, right or wrong (the archive agent marks its catalogue from it).
+
+## 6. Housekeeping from the snapshot
+The skills in the owner's account are older than the ones in your repository; the loose files beside `starsiege/` are stale by
+your own README; make the off-machine copy your `NEXT_STEPS.md` puts first.

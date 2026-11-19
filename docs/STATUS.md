@@ -36,6 +36,11 @@ hand over: `docs/AGENT_PLAN_ARCHIVE.md` (first item: its tracked `data/groups.cs
 Second look the same day (owner added the SS.PW collection, 25.9 GB in the inbox, indexed in place: report §6): nothing new for the
 reconstruction; the retail target's sha256 is confirmed by a second disc image (`starsiegedisk1.iso`).
 
+**The three projects (owner, 2026-11-19: the two other agents may be restarted on this machine).** `docs/THREE_PROJECTS.md`
+compares the plans, gives each subject one owner and proposes an exchange folder; the task pages `docs/AGENT_PLAN_*.md` are
+rewritten as scope definitions. Waiting for the owner: the exchange folder and the first export list (`scripts/export_for_agents.py`,
+preview in `work/export_preview/`), the overlap decisions (THREE_PROJECTS §8). Until then nothing is written outside this repo.
+
 **Previous session (thirteenth; details: `PROGRESS_LOG.md`, "thirteenth session" (1)-(12)).** Matching 995,768 -> 1,072,472 B
 (35.893% -> 38.658%; 1,089,368 B = 39.267% after the sync fix below), 250 -> 259 files: scan, tedwindow, simTed (+32.8 KB), LSMapper, tedPlugin, LSPlugin, LS_IO, ts_matRender,
 gsdevice. Most came from 1999 layouts and features found in retail: SimTed without mouseProcessAction/drawNeighbors, LSMapper

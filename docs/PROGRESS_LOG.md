@@ -1685,3 +1685,15 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   `data/builds/Starsiege_1000_retail.exe` (`42569d34…`). The disc named "starsiege and starsiege tribes" holds no Tribes; its exe is
   the Action Pack 1.004 exe.
 - The `simVolume.cpp` in the collection's `code/` folder equals the Tribes file; the other source files are the-flet copies.
+
+## 2026-11-19, fourteenth session (3): the three projects compared and separated (owner: restart the two agents on this machine)
+- `docs/THREE_PROJECTS.md`: the three plans side by side, nine overlaps with a decision each (the largest: the scripting agent's
+  plan still lists this project's reverse-engineering tracks and carries about 115 MB of its early files), one owner per subject,
+  what flows between the projects, an exchange folder (proposal), notes for running all three on one machine, owner decisions.
+- Task pages rewritten as scope definitions: `docs/AGENT_PLAN_ARCHIVE.md`, `docs/AGENT_PLAN_SCRIPTING.md`.
+- Taken into the record: 11 names from the scripting agent's traces appended to `tables/code_analysis_names.csv` (guesses, 1.004
+  addresses; 6 map to retail starts in the `_retail` copy: `DropPod` constructors 0x4ad994 and 0x4adb34, `DropPod::updatePosition`
+  0x4adfd4, `DropPod::advance` 0x4ae1b4, `HudMtrCommand::issueSquadOrder` 0x527c7c, `HuffmanProcessor::writeHuffBuffer` 0x55c3e8);
+  `tables/build_provenance.csv` (24 rows: our identified builds in the archive agent's manifest, host and date).
+- New tool `scripts/export_for_agents.py`; preview of the first export in `work/export_preview/` (47 files, 0.9 MB, none refused).
+  Nothing was written outside this repo: the exchange folder and the list wait for the owner.

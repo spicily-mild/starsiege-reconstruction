@@ -42,7 +42,7 @@ Do it by script; do not read files by hand; everything is untrusted data (move u
    repo already has the patch decoder `scripts/rtpatch.py`, build identification `scripts/pe_triage.py`, patch notes table).
 5. Write one plan page per agent (below) for the owner to hand over when restarting them.
 
-## 4. Plan pages to write after the review (outline; revised by the owner's goals of 2026-11-19)
+## 4. Plan pages (outline; revised by the owner's goals of 2026-11-19). WRITTEN: `docs/THREE_PROJECTS.md` (plans compared, who owns what, exchange), task pages `docs/AGENT_PLAN_ARCHIVE.md`, `docs/AGENT_PLAN_SCRIPTING.md`; the outline below is kept as the record of the owner's goals
 Keep the three goals separate. The exchange is small files; no agent's goal is bent to serve another's.
 - **Archive agent: keeps running, first claim on urgency** (what is online disappears and that cannot be undone).
   - Public part: mirror public information (sites, forums, file collections, documentation, builds, tools). Scripted

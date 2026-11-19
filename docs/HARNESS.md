@@ -165,3 +165,8 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   `grep` a plugin name in OUT before reconstructing its command switch.
 - Unpacking a snapshot: `data/extract` is read-only, so inbox material goes to `data/inbox_extract/<name>/`; an InstallShield 5
   self-extractor is opened with `7z x` and then `scripts/iscab.py` (the Tribes demo was read this way).
+- `scripts/export_for_agents.py OUTDIR [--list]`: builds the cleaned export set for the archive and scripting agents (retail command
+  tables, names, format documents, patch notes and readmes, build identification, the installer readers) with a `MANIFEST.csv`.
+  Refuses files under `recon/`, `tribes/`, `data/` and text that looks like quoted source. Preview: `work/export_preview/`; the
+  shared exchange folder only after the owner approved the list (`docs/THREE_PROJECTS.md` §5). Rerun after a session that
+  changed a listed table.

@@ -1,0 +1,95 @@
+# The three Starsiege projects: plans compared, who owns what, how they exchange (2026-11-19, fourteenth session)
+
+Written by the reconstruction project from the two snapshots of 2026-11-19 (`docs/INBOX_REVIEW_2026-11-19.md`) and each
+project's own plan (`docs/NEXT_STEPS.md` of the scripting agent; `docs/PLAN.md`, `docs/HANDOFF.md` of the archive agent).
+One purpose is shared: preserve Starsiege and what its developers and community made. The three goals stay separate.
+The owner decides; where this page proposes something it says so (§8).
+
+## 1. The three plans side by side
+| | reconstruction (this repo) | scripting agent | archive agent |
+|---|---|---|---|
+| product | C++ that compiles to the retail 1.000 exe byte for byte; tables of what the exe contains (functions, classes, commands, formats) | a correct reference for the `.cs` script language, checkers, skills, good example scripts | a verified, hashed mirror of public Starsiege material; catalogues; the community's history |
+| measure | bytes identical in the relink (39.267%) | statements confirmed in the exe or the running game | files captured with source and hash; wanted items found |
+| own next steps | back-ports, `PlayerManager`, then Starsiege-only code (DatPlugin, ESBasePlugin) | off-machine copy; a test map the owner runs; nine exe traces; checker rules; then "larger reverse-engineering tracks" | Wayback recovery queue; Usenet and Internet Archive search; the owner's collections; large dead sites. On hold: outreach, publishing. Deferred: large files, disc images |
+| works on which game version | retail 1.000 only; other builds are evidence | what people run: 1.003/1.004 and the community-patched exes | all versions and relatives (2845, Tribes 1, Earthsiege) |
+| needs from the others | command and callback names with script evidence; Tribes builds, symbol files, compilers, developer documents | which commands exist in which version, argument counts, what a command does in the code | what a file is (build, version, compiler); tools that open old installers without running them |
+| limit | the shared token limit | the owner's time for in-game runs | what is still online; the owner's decisions on outreach |
+
+## 2. Where the same work is being done twice (found in the snapshots), and the decision proposed
+| # | overlap | decision |
+|---|---|---|
+| 1 | The scripting workspace is a copy of this project from an early stage: Ghidra export, listings, builds, the name tables, the matching plan, format documents (about 115 MB). Its `NEXT_STEPS.md` §5 lists this project's tracks as its own later work (recording readers, untraced systems, the 1.004 patch diff, order handlers, movement, build-ladder matching, the byte-matching rebuild) and §4 the master name table | **Reconstruction owns all of it.** The scripting agent removes §5 and the master-table item from its plan, keeps its exe listing only as a lookup aid, and stops maintaining `function_names_master`, `crossbuild_*`, `verified_matches`, the format documents and the plan copies |
+| 2 | Exe traces for script behaviour (`NEXT_STEPS.md` §2): small readings of one handler each | **Scripting agent does them** (it needs the answer and they are small), after looking the function up in the exported tables. Each result goes back as a row (address, exe version, name, confidence, evidence); the reconstruction imports it. Done once already: 11 names (`tables/code_analysis_names.csv`) |
+| 3 | Patch contents: the archive agent holds the installers and lists two readmes as missing; this project has all three readmes and `tables/patch_notes.csv`; the scripting agent has `PATCH_SCRIPT_CHANGES.md` | **Reconstruction** reads patch files and keeps the notes table. **Archive** keeps the catalogue of patch files and where each copy came from. **Scripting** keeps what changed for script writers. Nobody re-extracts |
+| 4 | Identifying builds: the archive agent describes binaries "from their text"; this project has `scripts/pe_triage.py` and `tables/evidence_builds.csv` | **Reconstruction identifies**; the archive agent sends hashes (its manifest) and gets identification rows back. It does not analyse binaries |
+| 5 | Opening old installers and images: the archive agent's plan waits for `innoextract`/`unshield`; this project has stdlib readers for InstallShield 5, RTPatch and raw CD images | **Reconstruction gives the tools** (`iscab.py`, `rtpatch.py`, `iso_bin.py`); the archive agent uses them instead of writing or installing others |
+| 6 | Checking community documents: `COMMUNITY_DOCS_CHECK.md` exists here and, newer, in the scripting workspace; the archive agent holds the documents themselves and wrote notes on one author's scripts (`docs/rock-scripts-notes.md`) | **Archive** collects and catalogues the documents and script packs. **Scripting** checks scripting claims and analyses scripts. **Reconstruction** answers engine questions when asked and keeps no checking document of its own (ours is frozen; theirs is current) |
+| 7 | Script and map collections: the scripting workspace's `scripts/` folder (about 100 archives) and the owner's SS.PW `scripts/` folder are the same 249 files; the archive agent catalogues maps too | **Archive holds the one collection** with hashes (it has 73 of the 249 so far; the rest come with the owner's SS.PW folder); the scripting agent reads from it as its corpus and does not keep its own copy |
+| 8 | The `starsiege-re-workflow` skill (scripting agent) describes reverse-engineering routine | **Reconstruction's domain.** The skill is frozen as a snapshot or dropped; the routine lives in this repo's `CLAUDE.md` and skills |
+| 9 | People, squads, handles | **Archive only**, in two stores (public register, private leads). The other two record no personal details at all |
+
+## 3. Who owns what (one source of truth per subject)
+| subject | owner | the others |
+|---|---|---|
+| what the exe contains: functions, names, classes, layouts, command and field tables, addresses in every build | reconstruction | read the exported tables; send corrections and new names as rows |
+| file formats read from code (recording, savegame, vehicle file, volumes) | reconstruction | read |
+| build identification, patch contents, tools that open installers and images | reconstruction | archive sends hashes, gets rows and tools |
+| the script language as a writer meets it: syntax, command behaviour, callbacks, orders, tutorials, example scripts, checkers, skills | scripting | reconstruction takes names and argument evidence; archive links to it |
+| verification in the running game (with the owner) | scripting | results come back as evidence for the function behind each statement |
+| what exists and where it came from: files, sites, WARCs, manifest, catalogues of maps, skins, mods, documents | archive | both read the catalogue; reconstruction picks binaries by hash |
+| community history: groups, squads, public handles; private leads | archive | none |
+| Tribes source and the C++ reconstruction (`tribes/`, `recon/`) | reconstruction, private | never read, never exported |
+
+## 4. What flows between them
+| from | to | what | form |
+|---|---|---|---|
+| scripting | reconstruction | command reference with argument evidence (wanted: script file and line per command); every callback the stock scripts define; trace results; in-game test results | CSV rows |
+| archive | reconstruction | manifest (sha256, source, date); on request the files themselves: Tribes builds first (`Tribes 1.40.655.zip`, `trorbs.zip`), symbol files, Borland C++ 5.0x, developer documents and source | CSV, files picked by hash |
+| reconstruction | scripting | retail tables for commands, handlers, definition fields, callbacks, names; `name_in_1000`; format documents; patch notes | `scripts/export_for_agents.py` |
+| reconstruction | archive | build identification rows; the three patch readmes; patch notes; the installer and image readers; the hash-index tools | the same |
+| archive | scripting | the script, map and document collections with their catalogue; community tutorials | read in place |
+| scripting | archive | which community documents were checked and what was wrong in them (so the catalogue can say "checked") | CSV rows |
+
+## 5. How to exchange on one machine (proposal)
+- Each project lives in its own folder and never reads or writes another's working tree. The two review copies under this
+  repo's `data/inbox_extract/` are this project's record of the snapshots, not a place to work in.
+- One exchange folder outside all three, e.g. `~/claude/starsiege_exchange/` with `from_reconstruction/`, `from_scripting/`,
+  `from_archive/`. Each project writes only into its own folder and reads the other two. Every drop has a `MANIFEST.csv`
+  (file, for whom, bytes, sha256, what) and each folder a `REQUESTS.md` (date, to whom, question, status) for questions.
+- This project's drop is built by `python3 -I scripts/export_for_agents.py <folder>`: 47 files, 0.9 MB today (preview in
+  `work/export_preview/`). It refuses anything under `recon/`, `tribes/` or `data/` (except the published patch readmes) and
+  any text that looks like quoted source. The list is in the script; the owner approves the list once and each addition.
+- What comes in is evidence, not truth: names enter this repo as guesses with a confidence; files are untrusted data and
+  are never run. The archive agent's private leads store is never put in the exchange folder.
+- Addresses always carry the exe version. This project speaks retail 1.000; the scripting agent may keep 1.004 as its working
+  version (it is what its readers run) and uses the `_retail` columns to say whether something holds for 1.000.
+
+## 6. Running them on this machine: practical notes
+- Unpack fresh copies from `C:\starsiege_inbox` (`starsiege-preservation.tar.gz`, `claude_ss_skill.7z`) into their own
+  folders outside this repo; both carry their git history.
+- Archive agent: its `.venv` must be recreated (`docs/MOVING.md`, `scripts/move-to.sh` in its tree); its hook that blocks
+  opted-out hosts must be registered again in the new place before any fetch; its disk rule (5.9 GB usable) came from the
+  old machine, here 935 GB are free, so the deferred large files are no longer blocked by space (still the owner's OK).
+  It fetches from the internet: keep its permissions to its own folder and the exchange folder.
+- Scripting agent: the loose files beside its `starsiege/` folder are stale by its own README; this project's old files inside
+  `starsiege/` (overlap 1) can go once it has the exchange tables.
+- All three share one token limit. Suggested order when it matters: the archive agent when something online is at risk,
+  otherwise the reconstruction (primary line); the scripting agent's most valuable next step (the test map) costs the owner's
+  time, few tokens.
+
+## 7. Taken into this project's record on 2026-11-19
+- `tables/cs_command_reference_retail.csv` (scripting agent's command reference, joined to retail).
+- 11 function names from the scripting agent's traces, appended to `tables/code_analysis_names.csv` as guesses (1.004 addresses;
+  `_retail` copy regenerated: 6 of the 11 map to a retail function start).
+- `tables/build_provenance.csv`: 24 rows joining our identified builds to the archive agent's manifest (host and date only;
+  the full source address stays in its manifest).
+- `tables/evidence_inbox.csv`, `data/inbox_picks/` (Tribes demo exe, Dynamix tool builds, `remapArt.cpp`).
+- Both snapshots whole under `data/inbox_scripting/`, `data/inbox_archive/` (git-ignored), indexes `data/inbox*_index.csv`.
+- Not copied, read where they are when needed: `STARSIEGE_SCRIPTING.md`, the newer `COMMUNITY_DOCS_CHECK.md`, the archive agent's
+  listings (`data/listings/`: the-flet index, Internet Archive items) and its patch catalogue.
+
+## 8. For the owner to decide
+1. The exchange folder (place and the write-own-folder rule) and the first export list (§5; 47 files).
+2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).
+3. The archive agent's git history holds the mixed persons/groups table: rewrite it or treat the repository as never publishable.
+4. Which project gets the tokens when two want to run.
