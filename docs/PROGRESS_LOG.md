@@ -1534,12 +1534,25 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   `names[4]` source at 0x6b76f0 (pointers to its literals at 0x6b86b7...) and a table of code/data pointer pairs at 0x6b830c
   (0x423634/0x6b512c, ...). So PlayerManager swaps only as the whole file; E1b stays as planned.
 
-## 2026-11-19, thirteenth session (5): scan swapped in (252 lines; matching 998,360 B = 35.986%, +2,592 B)
+## 2026-11-19, thirteenth session (5): scan swapped in (251 files; matching 998,360 B = 35.986%, +2,592 B)
 - port_file placed CMDlex at 0x5d7de8 ("prev"), which is the previous file's RTTI data and deleting destructor; retail CMDlex is
   at 0x5d7e78 (found by its prologue bytes). Two 1999 differences from the Tribes lex output: the 12 keyword actions only
   `return(rwX);` (Tribes sets `CMDlval.i = lineIndex` first: 144 B), and CMDerror's message is 66 '*', a space, then
   "%s Line: %d - SYNTAX ERROR." (literal 0x6fd5d6). With both: 6/6 EXACT, WHOLE, `_TEXT 5d7e78 _DATA 6fbae4` (lex tables equal).
   Rows in differences_1999.csv. Gate: check_state --full ALL CHECKS PASSED, 251 recon files, 0 outside .reloc.
+
+## 2026-11-19, thirteenth session (6): tedwindow swapped in (252 files; matching 1,007,120 B = 36.302%, +8,760 B); simTed 71 -> 116/133
+- The 1999 SimTed has no `mouseProcessAction` member (Tribes: int at +0x268). Evidence: SimTed::mouseAction 0x6529a0 reads
+  mouseLButtonAction/mouseRButtonAction at +0x260/+0x264 like ours but keeps the action index in esi; every member from feather
+  (+0x268 retail, +0x26c ours) up is 4 B lower in tedwindow.cpp and simTed.cpp (0x26d->0x269 ... 0x2f8->0x2f4). New private
+  headers `recon/include/simTed.h` (member removed, comment) and `recon/include/tedwindow.h` (copy, so its quoted "simted.h"
+  resolves to the 1999 one). simTed.cpp: the ctor init removed, a local `mouseProcessAction` in mouseAction (form not checked).
+- tedwindow.cpp: 21/21 EXACT with the header; `_DATA` needed the 1999 literal "LSEditor( $TED::mainWindow );" (Tribes
+  "LS::Editor(") and the 1999 `__DATE__`/`__TIME__`: tedwindow.cpp was compiled on **Feb 20 1999 at 17:09:39** (literals
+  0x71248c/0x712498; written as BUILD_DATE/BUILD_TIME macros). WHOLE `_TEXT 65b130 _DATA 711dc4`. Rows in differences_1999.csv.
+  Gate: check_state --full ALL CHECKS PASSED, 252 recon files, 0 outside .reloc.
+- simTed.cpp with the same header: 116 of 133 EXACT/CALLS (was 71 of 136 with other placements); 17 left (init, adjustCornerAction,
+  mouseAction, terrainAction, drawMouseShadow, newLandscaper `new` size 0x4cc vs 0x49c, InfoArray::add, ...).
 
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
