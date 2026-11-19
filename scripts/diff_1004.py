@@ -2,8 +2,9 @@
 what retail 1.000 shows? Writes columns in_1004 and in_1004_evidence (and renames retail_1999 to retail_1000).
 - layout/vtable rows: RTTI size and vtable length, retail vs 1.004 (tables/class_diff_retail_1004.csv);
 - code rows (first retail address): the function's instructions compared with its 1.004 pair (tables/crossbuild_1004_1000.csv),
-  absolute addresses and branch/call targets masked. Values: `same` (as 1.000), `differs` (form not decided), `unclear` (the retail
-  length is equal but the 1.004 function list gives another size: a missing start in the list, or more code), `unknown`.
+  absolute addresses and branch/call targets masked. Values: `same` (as 1.000: every instruction equal, direct jump targets
+  equal as offsets, so no extra 1.004 code is reachable), `differs` (form not decided), `unknown`. The size column of the evidence
+  is informational (the 1.004 function list has gaps and extra starts).
 A `differs` says only that 1.004 changed the code; whether it took the Tribes form needs a look (then write `Tribes form` by hand).
 usage (repo root): .venv/bin/python -I scripts/diff_1004.py"""
 import csv, os, re, struct, sys
@@ -31,10 +32,21 @@ md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 def norm(exe, a, n):
     out = []
     for i in md.disasm(c.retail_bytes(exe, a, n), a):
-        op = i.op_str if i.mnemonic not in ('call', 'jmp') and not i.mnemonic.startswith('j') else 'T'
+        if i.mnemonic.startswith('j') and re.fullmatch(r'0x[0-9a-f]+', i.op_str):    # direct jump: target as offset in the function
+            op = 'J%+d' % (int(i.op_str, 16) - a)
+        elif i.mnemonic in ('call', 'jmp') or i.mnemonic.startswith('j'): op = 'T'
+        else: op = i.op_str
         out.append(i.mnemonic + ' ' + re.sub(r'0x[0-9a-f]{6,}', 'A', op))
         if i.mnemonic == 'ret' and i.address + i.size >= a + n - 3: break
     return out
+_pref = {}
+def find_pair(f0, n, k=24):
+    A = norm(ret, f0, n)[:k]
+    if len(A) < 8: return None                                   # too short to be unique
+    if not _pref:
+        for a in starts4: _pref[a] = None
+    hits = [a for a in starts4 if norm(v4, a, 8 * k)[:len(A)] == A]
+    return hits[0] if len(hits) == 1 else None
 rows = list(csv.DictReader(open(T))); fields = list(rows[0].keys())
 fields = ['retail_1000' if f == 'retail_1999' else f for f in fields if f not in ('in_1004', 'in_1004_evidence')] + ['in_1004', 'in_1004_evidence']
 for r in rows:
@@ -57,9 +69,17 @@ for r in rows:
             pa, meth = to1004[f0]; n = size[f0]
             A, B = norm(ret, f0, n), norm(v4, pa, n + 64)[:len(norm(ret, f0, n))]
             n4 = size4(pa); szok = n4 is None or (n4 + 3) // 4 == (n + 3) // 4
-            res = ('same' if szok else 'unclear') if A == B else 'differs'   # unclear: same start, 1.004 size disagrees (list gap or longer code)
+            res = 'same' if A == B else 'differs'   # jump targets compared as offsets: equal = same control flow
             ev = 'function %#x vs 1.004 %#x (%s): %s, size %d/%s' % (f0, pa, meth.split(' ')[0], 'instructions equal' if A == B else 'instructions differ', n, n4 if n4 is not None else '?')
-        else: ev = 'no 1.004 pair for function %s' % ('%#x' % f0 if f0 else '?')
+        elif f0 is not None:                                       # no table pair: a unique 1.004 function with the same first 24 instructions
+            pa = find_pair(f0, size[f0])
+            if pa:
+                n = size[f0]; A = norm(ret, f0, n); B = norm(v4, pa, n + 64)[:len(A)]
+                n4 = size4(pa); szok = n4 is None or (n4 + 3) // 4 == (n + 3) // 4
+                res = 'same' if A == B else 'differs'
+                ev = 'function %#x vs 1.004 %#x (prefix search, unique): %s, size %d/%s' % (f0, pa, 'instructions equal' if A == B else 'instructions differ', n, n4 if n4 is not None else '?')
+            else: ev = 'no 1.004 pair for function %#x (table and prefix search)' % f0
+        else: ev = 'no 1.004 pair for function ?'
     else: ev = 'no retail address in the row'
     r['in_1004'], r['in_1004_evidence'] = res, ev
 with open(T, 'w', newline='') as f:

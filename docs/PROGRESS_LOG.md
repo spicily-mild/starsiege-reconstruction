@@ -1220,3 +1220,10 @@ Changed: `scripts/delink_retail.py` (`--cut`, metric), `docs/STATUS.md`. Already
 - Growth that stays: `SimTerrain` 1652 -> 1744 B by retail, 1752 in 1.004; `GridBlock` 96 -> 268, 272 in 1.004 (the cover
   bitmap is a post-retail 1999 addition); `TS::Material` 52 -> 76 by retail; `fxRenderImage` 132 -> 144 by retail;
   `TS::ShapeInstance` shrank 316 -> 264 between Sep and Nov 1998; `MissionEditor` 4332 B in Jan 1998, 2312 in Jul 1998.
+
+## 2026-11-18, tenth session: 1.004 comparison paused
+`scripts/diff_1004.py` now compares direct jump targets as offsets from the function start (equal instructions then mean equal
+control flow; the `unclear` class is gone) and finds missing 1.004 pairs by a unique 24-instruction prefix. The column `in_1004` is
+evidence only (dating a retail difference), not matching work. Owner (2026-11-18): hold 1.004 work until 1.000 is complete; then the
+official patch's changed ranges (read statically, or the patched exe if the owner runs the patcher; the patch programs are not run
+by sessions) show which functions need 1.004 work. The Action Pack exe is an unpatched 1.004 already.
