@@ -1481,6 +1481,17 @@ Gate: check_state --full (file not swapped; compile and per-function diff only).
   so either the loop's strength-reduction temps ([esp+0x14c..0x154] in retail) fill the top 30, or interference still matters for
   the top-ranked ones. Next: a test function with the squad loop copied whole plus 25 filler variables, to see where `mate` ranks.
 Gate: check_state --full (no code change; comment and docs only).
+- Later in the session (ranking measured in the real function with filler cases, `work/pe/rank.py` and `work/pe/probe_all.py`, scratch):
+  with only the VehicleCreateRequest case, `mate` stays registered against filler variables of 5 straight uses and drops against 6;
+  PlayerAdd's `ev` alone stays against 7 and drops against 8. So `mate` weighs about 5 despite about 10 uses in a loop: the loop
+  factor does not show, and the `if` before its uses lowers it (removing that `if` alone lifts it above 6). Retail needs `mate` above
+  `ev`. Spelling `ev` as a reference or non-const changed nothing. Adding one filler case at the end of the full switch (filler left
+  on the stack) gave `mate` edi and took ebp from the CDAudio index: the dispatch shape enters the weights. Small tests: a branch in an
+  inline function or one that folds away does not lower weights, an `if` before the uses does (also after its join). Moving the
+  squad block into an inline helper failed: BCC32 does not inline a function with a loop (compiled out of line, 5,780 B).
+  Quirk C25 rewritten with this. Open ideas: the exact factors (finer filler steps), then which earlier `if` in the
+  VehicleCreateRequest case the 1999 source did not have as a source `if` (e.g. an inline helper without a loop: the
+  `rep->playerObj` cleanup, the `PlayerSquad` lookup), and the same for the preload/CDAudio indices.
 
 ## 2026-11-19, thirteenth session (2): P1 patch notes
 `tables/patch_notes.csv` (51 rows: 1.002 11, 1.003 15, 1.004 25; the community readme.txt/htm in the patch dirs is the game readme v1.02, not
