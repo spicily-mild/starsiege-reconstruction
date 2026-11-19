@@ -1207,3 +1207,16 @@ Conclusions I drew (challenge them): (1) `.reloc` is a weak oracle for file boun
 ### 5. Files added or changed this session
 Added: `scripts/reloc_runs.py`, `scripts/startup_anchors.py`, `scripts/startup_refs.py`, `scripts/reloc_ctl/` (sources, `build.sh`, `runs.py`, `by_object.py`), `tables/reloc_cuts.csv` (**invalid, see §2.2**), `tables/startup_anchors.csv`, this file.
 Changed: `scripts/delink_retail.py` (`--cut`, metric), `docs/STATUS.md`. Already uncommitted before this session: `docs/HANDOFF_MATCHING.md`, `docs/PROGRESS_LOG.md`, `tools/check_state`, plus staged changes listed in the first `git status`.
+
+## 2026-11-18, tenth session: class history across the 14 game builds (dates the layout differences)
+`scripts/class_history.py` (RTTI of every build via `extract_rtti.py` into `work/rtti/`) fills column `history` of
+`tables/differences_1999.csv` for the layout rows. Format `build:size/vtable slots`, printed where the value changes.
+- **Retail 1.000 is not a point on a straight line.** `SimGui::ScrollCtrl` is 644/67 from Nov 1998 (0230) to Jan 1999 (0263),
+  612/65 in retail and the March demo, 644/67 again in 1.004. `SimGui::Control` likewise (53 slots in 0230-0263, 51 in retail,
+  53 in 1.004). So the Tribes form of these two is OLDER than retail: retail and the demo lack members and virtuals that the builds
+  on both sides have. Possible causes (not tested): retail built from a branch that dropped the scroll-control work, or the work
+  removed for release and restored. For reconstruction this changes nothing (retail is the target), but such rows are not
+  "Tribes added it later".
+- Growth that stays: `SimTerrain` 1652 -> 1744 B by retail, 1752 in 1.004; `GridBlock` 96 -> 268, 272 in 1.004 (the cover
+  bitmap is a post-retail 1999 addition); `TS::Material` 52 -> 76 by retail; `fxRenderImage` 132 -> 144 by retail;
+  `TS::ShapeInstance` shrank 316 -> 264 between Sep and Nov 1998; `MissionEditor` 4332 B in Jan 1998, 2312 in Jul 1998.
