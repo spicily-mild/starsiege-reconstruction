@@ -54,6 +54,8 @@ class SimSky : public SimContainer, SimRenderImage
       };
             
       bool    loaded;
+      bool    initialized;   // reconstruction (retail 1.000): +0xd1, cleared by the ctor (0x57273b), set by initialize (0x5743b6),
+                             // tested by render (0x57327e); name a guess (0.5). Sits in padding: the class size is unchanged.
 		int     matListTag; 
       int     bottomColor;
       int     textures[16];
@@ -68,7 +70,8 @@ class SimSky : public SimContainer, SimRenderImage
       void load();
       void unload();   
       void calcPoints();
-      void initialize();
+      bool initialize();      // reconstruction (retail 1.000, 0x57429c): returns bool (load tests al at 0x5728c7)
+      bool onSimTimerEvent(); // reconstruction (retail 1.000): unreferenced member at 0x5743a0 that retries initialize(); name a guess (0.3)
       void makeBoundingBox();
       void setFillColor(GFXSurface *surface, int &index, ColorF &color);
 

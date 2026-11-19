@@ -1,9 +1,4 @@
-// reconstruction: workaround, not 1999 text. The 1999-only helper at retail 0x5b40f8 (canvasMouseHitControl below) reads protected
-// members of Canvas; it was most likely a member, but the Canvas declaration in recon/include has no such member yet. Remove these
-// two lines once the header declares it.
-#define protected public
 #include "simGuiCanvas.h"
-#undef protected
 #include "g_surfac.h"
 #include "simGuiCtrl.h"
 #include "simGuiEditCtrl.h"
@@ -320,10 +315,6 @@ void Canvas::processMouseEvent(int x, int y, int type)
 }
 
 //------------------------------------------------------------------------------
-// reconstruction (retail 1.000, 0x5b40f8): a 1999-only helper that sits between onSimInputEvent and rootMouseDown; see its
-// definition below. Its name and whether it was a member of Canvas are guesses (confidence 0.3).
-static Control *canvasMouseHitControl(Canvas *canvas, const Event &event);
-
 bool Canvas::onSimInputEvent(const SimInputEvent *event)
 {
    // when we get a simInput event
@@ -434,7 +425,7 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
                            break;
                         }
                         // reconstruction (retail 1.000, 0x5b3d3a): the control under the mouse is looked up first (0x5b40f8) ...
-                        Control *hitCtrl = canvasMouseHitControl(this, evt);
+                        Control *hitCtrl = mouseHitControl(evt);
                         DWORD curTime = GetTickCount();
                         nextMouseTime = curTime + initialMouseDelay;
                         
@@ -577,13 +568,14 @@ bool Canvas::onSimInputEvent(const SimInputEvent *event)
 // canvas in eax and the event in edx: the mouse-capturing control if there is one, else the control of the top content control
 // under the mouse, else NULL. Written as a file function because the Canvas declaration in recon/include has no such member;
 // the name is a guess (confidence 0.3).
-static Control *canvasMouseHitControl(Canvas *canvas, const Event &event)
+// reconstruction (retail 1.000, 0x5b40f8): a 1999-only member between onSimInputEvent and rootMouseDown; name a guess (0.3)
+Control *Canvas::mouseHitControl(const Event &event)
 {
    Control *ctrl = NULL;
-   if(canvas->mouseCapturedControl)
-      ctrl = canvas->mouseCapturedControl;
-   else if(canvas->topContentControl)
-      ctrl = canvas->topContentControl->findHitControl(event.ptMouse);
+   if(mouseCapturedControl)
+      ctrl = mouseCapturedControl;
+   else if(topContentControl)
+      ctrl = topContentControl->findHitControl(event.ptMouse);
    return ctrl;
 }
 

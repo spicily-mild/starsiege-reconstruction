@@ -120,21 +120,8 @@ public:
 };
 };
 
-// WORKAROUND, not a reconstruction of the 1999 declaration: retail 0x4203f0 calls slot 151 (+0x25c) of the SimGui::Canvas
-// vtable (retail 0x6f5e40, 153 slots; the slot holds 0x5b6108) with (NULL, 0x186b3). recon/include/simGuiCanvas.h declares
-// no virtual there (its onMessage / handleDLGMessage are non-virtual), and this run may not edit shared headers, so the
-// call goes through a shim class with 151 dummy virtuals. LEAD for the headers owner: make that member virtual.
-#define SHIM_V1(n)  virtual void pad##n();
-#define SHIM_V10(n) SHIM_V1(n##0) SHIM_V1(n##1) SHIM_V1(n##2) SHIM_V1(n##3) SHIM_V1(n##4) SHIM_V1(n##5) SHIM_V1(n##6) SHIM_V1(n##7) SHIM_V1(n##8) SHIM_V1(n##9)
-class CanvasSlot151Shim
-{
-public:
-   SHIM_V10(0) SHIM_V10(1) SHIM_V10(2) SHIM_V10(3) SHIM_V10(4) SHIM_V10(5) SHIM_V10(6) SHIM_V10(7) SHIM_V10(8) SHIM_V10(9)
-   SHIM_V10(10) SHIM_V10(11) SHIM_V10(12) SHIM_V10(13) SHIM_V10(14)
-   SHIM_V1(150)
-   virtual DWORD onMessage(SimObject *sender, DWORD msg);   // slot 151; name GUESS 0.3 (header comment: "root handles IDGUI and IDCMD messages")
-};
-
+// retail 0x4203f0 calls SimGui::Canvas::onMessage through vtable slot 151 (+0x25c): it is virtual through a base class, so the
+// plain call below compiles to it.
 const char *getTeamName(BYTE team, SimManager *manager);   // retail 0x4193d0, name GUESS 0.4
 extern int gSelectVehicleA;              // retail 0x74c2dc GUESS 0.2
 extern int gSelectVehicleB;              // retail 0x74c2e0 GUESS 0.2
@@ -235,7 +222,7 @@ void PlayerManager::wait_4203f0(int id, int state)
    if (!del && state == 3 && manager->getId() == id)
    {
       Console->evaluate("GoToShellRes();");
-      ((CanvasSlot151Shim *) canvas)->onMessage(NULL, 0x186b3);
+      canvas->onMessage(NULL, 0x186b3);
       del = dynamic_cast<SimGui::WaitRoomDelegate *>(canvas->getDelegate());
       del->wr_53de1c(0x1fcd7);
    }

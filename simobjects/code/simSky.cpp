@@ -10,24 +10,13 @@
 #include <g_bitmap.h>
 #include <simTerrain.h>
 #include <editor.strings.h>
-// reconstruction (retail 1.000): TEMPORARY, until recon/include/simSky.h carries the 1999 declarations (this run may not
-// edit that header). The two macros add what retail shows and the header lacks:
-//   - a bool at +0xd1, directly after `loaded` (+0xd0): cleared by the constructor (0x57273b), set by initialize (0x5743b6),
-//     tested by render (0x57327e). Name `initialized` is a guess (confidence 50).
-//   - initialize() returns bool (0x57429c: xor eax,eax / mov al,1; load tests al at 0x5728c7).
-// Remove both macros when the header has `bool loaded; bool initialized;` and `bool initialize();`.
 #include <simNetObject.h>
 #include <simRenderGrp.h>
 #include <ts_shapeInst.h>
 #include <move.h>
 #include <inspect.h>
 #include <simContainer.h>
-#define loaded loaded; bool initialized
-//   - an unreferenced member at 0x5743a0 that retries initialize() (declared here as onSimTimerEvent, a guess).
-#define initialize() initialize_tribes(); bool initialize(); bool onSimTimerEvent()
 #include "simSky.h"
-#undef loaded
-#undef initialize
 #include "g_surfac.h"
 #include "simResource.h"
 #include "console.h"

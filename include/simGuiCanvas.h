@@ -196,6 +196,7 @@ public:
 
 	void surfaceChanged();
 
+   Control *mouseHitControl(const Event &event);   // reconstruction (retail 1.000, 0x5b40f8): 1999-only; name a guess (0.3)
    void rootMouseDown(const Event &event);
    void rootMouseUp(const Event &event);
    void rootMouseMove(const Event &event);
