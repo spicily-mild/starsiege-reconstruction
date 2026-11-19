@@ -1444,6 +1444,26 @@ Gate: check_state --full (file not swapped; compile and per-function diff only).
   placement check fails (externals of processEvent's jump tables resolve to the wrong retail targets: its code differs), so
   the relink is skipped; communals/pins of the tail are untested until processEvent and missionStart match.
 
+## 2026-11-19, twelfth session (2): missionStart slots; the official patches decoded (P1 unblocked)
+- missionStart 0x41cac8 in the merged PlayerManager.cpp: `char buf[10]` instead of [12] puts every stack slot where retail has
+  it (with 12 the loop's spilled client pointer and a temp were placed before buf; 9 or 10 both match). Raw 91.3% -> 95.3%.
+  Left: register rotation in the inline SimEvent constructor of the stack VehicleCreateRequestEvent (retail `xor ecx` first,
+  ours edx); ctor spellings and call-site forms tried without effect (list in the file). Whole-file swap still blocked by it and
+  by processEvent.
+- Owner supplied the official patches and rtptool (MIT, Rust); moved to `data/patches/`. New `scripts/rtpatch.py` (stdlib port;
+  inspect/list/records/extract/ops/apply; reads the payload offset from the self-extracting exe's "DKNJ" trailer). Facts: RTPatch
+  5.00 (0x01f4); an installer-command block after the header (cmd_flags 0x10); record nibble 2 is a new file with compressed
+  data (rtptool: "RENAME"), which is how README_1..3 are stored; seek VLIs index the directory table. Records: 1.000->1.002
+  7 MODIFY + 2 new; ->1.003 33 + 11 (CDAudioTracks.cs, defaultVehicles.cs, keyboardSetup.cs, vt.exe, vtList.exe, extract.exe,
+  texTable.exe, Mission_Editor_Readme.html); ->1.004 113 + 12 (gameObjects.vol, 79 logos). Listings `data/patches/listing_*.txt`.
+- Starsiege.exe rebuilt from retail 1.000 (read-only, sha1 checked after): 1.002 878974182a28... (3,453,952 B, new reference build
+  `data/builds/Starsiege_1002_patch.exe`), 1.003 f31968765deb... (3,545,600 B), 1.004 175af085fbb0... (3,615,232 B), all patch
+  checksums OK; chained 1.003->1.004 and OEM 1.002->1.004 give the same 1.004. **Official 1.004 = `Starsiege_1004_19990813_
+  actionpack.exe`.** `data/archive/Starsiege_1004.exe` and `DynamixStarsiege/Starsiege.exe` are official 1.004 / 1.003 with a
+  46-byte post-release change (import `wglGetDefaultProcAddress` renamed `glGetTexLevelParameteriv`, community 1.003r/1.004r).
+  Full patched installs in `data/patches/out/full_100{2,3,4}_usa` (from `data/install1000`); the UK patch needs a UK 1.000 exe.
+- Patch notes recovered byte-exact: `data/patches/readmes/` (WORK_PACKAGES P1 now ready to do).
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions

@@ -99,7 +99,12 @@ Steps: let `scripts/status_update.py` (or the tool that writes `match_status.csv
 (`addr, file, reason, checked`) and set the status from it; report the count separately in the figures block.
 Gate: one function recorded `functional` and shown in the figures block. Stop rule: none (small tooling task).
 
-### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; waits on the owner)
+### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; TEXT RECOVERED 2026-11-19, ready to do)
+**2026-11-19 (twelfth session):** the notes are recovered byte-exact from the patches without running them: `scripts/rtpatch.py`
+(stdlib port of rtptool; the readmes are compressed type-2 records), text in `data/patches/readmes/<patch>/` (readme_1 = 1.002,
+readme_2 = 1.003, readme_3 = 1.004, Mission_Editor_Readme.html, patched readme.txt/htm). Patched exes in `data/patches/out/`
+(1.002 also as `data/builds/Starsiege_1002_patch.exe`; official 1.004 = the Action Pack exe). The "Needs from the owner" below is
+done; go to the steps. It is a cheap-work item (§4a).
 Goal: use Dynamix's patch notes (1.000 -> 1.002/1.003/1.004) to name and explain retail 1.000 code. This changes no target bytes; it
 serves names, roles and the "is this bug intended" question.
 - **Have:** the official patches in `data/archive` (`s1000to1003usa.exe`, `s1000to1004_usa.exe`/`_uk.exe`, `s1002to1003usa.exe`,

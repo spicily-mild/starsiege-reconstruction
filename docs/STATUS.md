@@ -7,7 +7,7 @@ relink, identical to retail outside `.reloc` (log `work/check_full.log`). Both r
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 249 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 08:03, 250 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-19 08:41, 250 swapped files): PASS, identical outside .reloc
 - from source: 250 files: 1005115 B = 36.23% of game code, 106343 B = 25.39% of game data from source
 - status table: functions: functional 59, lib 701, matching 5523, unstarted 7093
 - status table: BYTES matching: 995768 of 2774280 reconstructable (35.893%); libraries (linked from the original .lib) 54008 B excluded
@@ -26,7 +26,10 @@ main reference for intent (nothing from `tribes/` or `recon/` leaves the machine
 **This session (twelfth; details: `PROGRESS_LOG.md`, "twelfth session").** Solo, E1b. `processEvent` 0x41e00c written whole
 (`PlayerManager_wpmp.cpp`, all 36 cases): funcdiff -S 93.7% on the first build, 95.3% now; the 26 hunks left are register
 allocation only (which locals get edi/ebp), with the probes tried listed in PROGRESS_LOG. Not functional yet; nothing swapped.
-(Eleventh session: every other member of the file functional, `PlayerManager_wpma..wpmh`; PROGRESS_LOG.)
+Then the merge: `PlayerManager.cpp`/`PlayerManager.h` whole, 131 of 133 functions EXACT/CALLS, `_DATA` whole; the swap is blocked
+by processEvent and missionStart (now 95.3% raw, slots fixed, one register rotation left). The official patches are decoded
+(`scripts/rtpatch.py`): patch notes in `data/patches/readmes/`, a new reference build `Starsiege_1002_patch.exe`, official 1.004 =
+the Action Pack exe (PROGRESS_LOG, "twelfth session (2)"). (Eleventh session: every other member of the file functional, `PlayerManager_wpma..wpmh`; PROGRESS_LOG.)
 
 **Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
 - toolPlugin (quirk C10), simCoordDB (`DimensionList::findIntersections` another algorithm, helper 0x57d484),
@@ -42,14 +45,13 @@ allocation only (which locals get edi/ebp), with the probes tried listed in PROG
 3. `scripts/next_targets.py` top: simCoordDB, tedwindow (`SimTed` layout), scan, simTed (71/136), gOGLTx (needs OpenGL 1.1 declarations).
 4. Review the 51 names and 67 difference rows the parallel run recorded unreviewed; merge `PlayerManager_e*.h` into one header.
 5. Cheap list (§4a) when asked: e.g. the ~780 rows `blockmap.py` marks `MORE STARTS?`.
-6. Patch notes (P1) once the owner provides the README text.
+6. Patch notes (P1): the text is recovered (`data/patches/readmes/`); fill `tables/patch_notes.csv` (cheap work).
 
 **Where things are** (all git-ignored): `data/builds` (15 game builds), `data/archive`, `data/pick`, `data/iso`, `data/extract`,
 `data/ida`, `ghidra/proj_retail` (retail, use this), `ghidra/proj` (1.004), listings in `data/archive_lists/`; `work/` holds the
 objects and logs and is regenerated. Old machines: Linux PC 192.168.1.127 (`python3 -m http.server 8000`, owner starts it),
 Windows PC `\\192.168.1.107\claude` (owner types the password in a `net use` window opened from WSL; never store it).
 
-**Pending owner questions:** (1) the official patch notes (README_1..3 inside the patches; `WORK_PACKAGES.md` P1): copy them from
-an installed patched game, run the patches on a scratch 1.000 install, or give public copies. (2) Commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
+**Pending owner questions:** (1) Commit/push policy (nothing is pushed; `recon/` has no remote; local bundles in `/mnt/c/starsiege_backup` are on the same physical disk; all work is on this
 one disk; `tools/make_transfer_bundle.sh` exists).
 **Disk:** 935G free.
