@@ -139,7 +139,7 @@ rows, retail-address tables, parallel-agent settings, handoff-doc fold, class hi
 | retail tables | other tables with 1.004 addresses: check headers, make retail copies as `scripts/retail_tables.py` does | rows mapped and checked |
 | check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
 | guessed names | names with confidence < 50 in recon comments that the 1999 `.cs` scripts or strings can now confirm | name and evidence logged |
-| split map fixes | boundaries a swap proved wrong (e.g. simGuiTextList starts at 0x5cb278, not 0x5cb294) into `tables/split_map.csv` | table updated, `--full` passes |
+| split map fixes | DONE 2026-11-18 as a table: `tables/split_verified.csv` (230 files, written by `check_state --full` via `scripts/split_verified.py`) overrides `split_map.csv` where they disagree (179 of 230 swaps did); rewriting split_map rows themselves is not cheap | - |
 
 ## 4. Noted, not packaged
 | item | what | when |

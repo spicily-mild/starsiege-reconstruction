@@ -61,6 +61,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/next_targets.py` | Which file next: every file not in the relink, ranked by retail bytes per function still to fix, parked reason beside it. |
 | `scripts/vtable_check.py NAME` | Is each virtual function where the report placed it? Compiled vtable slots against retail's (`MOVED`, `NEW-1999`, `GONE-1999`, slot counts). |
 | `scripts/funcdiff.py ... -s / -S / --slots` | `-s` ignores stack slots, `-S` also registers; `--slots` prints the stack-slot table compiled vs retail (order of the 1999 locals). Switch tables are one `jumptable` line. |
+| `scripts/split_verified.py` | `tables/split_verified.csv`: the code/data range of every swapped file from the last passing relink (run by `check_state --full`); overrides `split_map.csv`. |
 | `scripts/class_history.py [CLASS]` | Size and vtable length of a class in all 14 game builds, date order (RTTI in `work/rtti/`); without arguments fills `history` in `differences_1999.csv`. |
 | `scripts/diff_1004.py` | Fills `in_1004` in `differences_1999.csv` (1.004 vs retail per row). |
 | `scripts/retail_tables.py` | Retail-address copies of `console_commands.csv` and `script_callbacks.csv` (1.004 addresses), call sites checked in retail. |

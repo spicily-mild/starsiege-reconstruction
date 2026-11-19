@@ -62,7 +62,7 @@ if [ "$1" = "--full" ] || [ "$1" = "--m4" ]; then
     printf '%-46s' "M4+: $(wc -l < $M4/all.swaps) recon files swapped in at once"; grep '^VERDICT' $M4/all.log | cut -c1-200 || echo FAIL
     if grep -q ', 0 of them outside .reloc' $M4/all.log; then
       # a passing --full relink is the only thing that sets `matching` in tables/match_status.csv (a match counts after integration)
-      [ "$1" = "--full" ] && [ "$M4" = work/m4 ] && { printf '%-46s' "status table synced from the relink"; tools/ssdiff status --from-relink $M4/all.log | sed -n 3p | cut -c1-120; }
+      [ "$1" = "--full" ] && [ "$M4" = work/m4 ] && { printf '%-46s' "status table synced from the relink"; tools/ssdiff status --from-relink $M4/all.log | sed -n 3p | cut -c1-120; python3 -I scripts/split_verified.py $M4/all.log >/dev/null; }
     else echo "INTEGRATION FAILED (run: python3 -I scripts/relink_triage.py)" >> $M4/failures
     fi
     else
