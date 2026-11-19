@@ -1311,3 +1311,8 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   (compiled `[0], 0`, retail `[0x6b7693], 0`) showed as a difference. capstone's displacement/immediate offsets now decide which
   operand the fixup covers. Result: cycleToNextMission (0x41de4c) and missionReset (0x41d86c) are equal (were 99.3% / 98.9%):
   35 functional rows. missionStart (0x41cac8) stays at 91.3% (a 12-byte buffer's stack slot).
+- simVolumetric (35/40) lead, sharpened: the five open functions are exactly the five that hold a `BitSet16` by value
+  (drawCube `faces = flags`, inspectRead `newFlags`, packUpdate `toggles = image.flagsGet() & ALL`, inspectWrite, write); in retail each
+  has an unreferenced 0x74-byte block in its frame (packUpdate 0x7c), ours none. Tribes' BitSet16 (bitset.h) is a plain 2-byte class
+  with inline members: nothing in it explains 116 bytes. Looks like quirk C10 (phantom stack space) appearing in retail rather than
+  ours. Next experiment: remove the BitSet16 uses one at a time in packUpdate and watch the unreferenced area (agent bp3's plan).
