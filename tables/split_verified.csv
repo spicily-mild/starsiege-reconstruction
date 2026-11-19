@@ -155,6 +155,7 @@ recon/ts3/code/ts_light.cpp,ts_light.obj,0x60984c,0x60aef4,0x70042c,0x700558,3
 recon/ts3/code/ts_material.cpp,ts_material.obj,0x60aef4,0x60bd38,0x700558,0x7005ec,5
 recon/ts3/code/ts_PointArray.cpp,ts_PointArray.obj,0x60e1d4,0x60f414,,,3
 recon/ts3/code/ts_RenderContext.cpp,ts_RenderContext.obj,0x60f414,0x60f558,,,1
+recon/ts3/code/ts_shadow.cpp,ts_shadow.obj,0x60f558,0x615434,0x7005ec,0x7007aa,1
 recon/ts3/code/ts_shape.cpp,ts_shape.obj,0x615434,0x61a31c,0x7007ac,0x70093c,7
 recon/ts3/code/ts_shapeInst.cpp,ts_shapeInst.obj,0x61a31c,0x620a28,0x70093c,0x700a50,7
 recon/ts3/code/ts_partInstance.cpp,ts_partInstance.obj,0x620a28,0x622cfc,,,1

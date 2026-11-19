@@ -101,7 +101,10 @@ def norm(m, ops, fx):
         ops = re.sub(r'\be(?:[abcd]x|[sd]i)\b', 'R', ops); ops = re.sub(r'\b[abcd][lh]\b', 'r8', ops); ops = re.sub(r'\b(?:[abcd]x|[sd]i)\b', 'r16', ops)
     if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
         if isinstance(fx, set) and fx == {'disp'}:   # only the memory operand's displacement is an address: an immediate stays
-            return m + ' ' + re.sub(r'\[[^\]]*\]', lambda b_: re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', b_.group()), ops)
+            def _d(b_):                               # a zeroed displacement is not printed ("[ebx]"): add the placeholder
+                t_ = re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', b_.group())
+                return t_ if 'A' in t_ else t_[:-1] + ' + A]'
+            return m + ' ' + re.sub(r'\[[^\]]*\]', _d, ops)
         if isinstance(fx, set) and fx == {'imm'}:    # only the immediate is an address: a displacement in brackets stays
             parts = re.split(r'(\[[^\]]*\])', ops)
             return m + ' ' + ''.join(p_ if p_.startswith('[') else re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', p_) for p_ in parts)

@@ -1316,3 +1316,9 @@ Lesson (parallel-run skill): check an agent's "header lead" before acting on it;
   has an unreferenced 0x74-byte block in its frame (packUpdate 0x7c), ours none. Tribes' BitSet16 (bitset.h) is a plain 2-byte class
   with inline members: nothing in it explains 116 bytes. Looks like quirk C10 (phantom stack space) appearing in retail rather than
   ours. Next experiment: remove the BitSet16 uses one at a time in packUpdate and watch the unreferenced area (agent bp3's plan).
+- **ts_shadow swapped in (38/38; 246 lines; matching 967,616 B = 34.878%, +24,284 B).** Finished from agent bp4's state:
+  blurBitmap23 (the 1999 table-driven blur: static flag and two 64-entry tables; the source pointer only matches as integer
+  arithmetic), the second static MaterialList at BSS+0xec (which also fixed the static initializer, so blurBitmap5 placed), and
+  getShadowBitmap: the second list set up (MatPalette|ShadingNone, index 1), loaded, its renderers set; with blur it is the
+  always-material (if/else: a ternary makes a temporary). `recon/include/ts_material.h`: `friend class Shadow;` (no layout change).
+- funcdiff: a zeroed displacement with a fixup ("[ebx]") is now normalised too; it showed relocations as differences.
