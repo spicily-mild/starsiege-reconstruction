@@ -376,6 +376,7 @@ class SimTed : public SimObject, public SimRenderImage
       bool attachToTerrain( const char * terrain );      
       bool onSim3DMouseEvent( const Sim3DMouseEvent * event );
       bool onAdd();
+      // retail 1.000: no terrainAction/mirrorTerrain (added after 1.000)
       // retail 1.000: no onDeleteNotify (Tribes has it)
       void onRemove();
       bool processEvent( const SimEvent * event );
@@ -446,8 +447,6 @@ class SimTed : public SimObject, public SimRenderImage
       void setUndoLimit( int limit ){ undoStack.setLimit( limit ); redoStack.setLimit( limit ); }
       void setPasteValue( UInt8 val ){ pasteVal = val; }
       UInt8 getPasteValue(){ return( pasteVal ); }
-      bool mirrorTerrain(UInt32 sides);
-      bool terrainAction(const char * action);
 };
 
 #endif

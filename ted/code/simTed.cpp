@@ -2001,7 +2001,8 @@ void SimTed::setBrushPos( const Point2I & pos )
 
 void SimTed::mouseAction( int button, SimTed::BrushAction action )
 {
-   int mouseProcessAction = -1;   // retail 1.000: a local (the 1999 SimTed has no such member; form not checked yet)
+   // retail 1.000: the action index is a local, taken on every call (Tribes: the member mouseProcessAction, set on begin only)
+   int mouseProcessAction;
    Point2I hitPnt;
 
    cursorPos = getCanvas()->getCursorPos();
@@ -2031,14 +2032,7 @@ void SimTed::mouseAction( int button, SimTed::BrushAction action )
          VK_LBUTTON : VK_RBUTTON ) & 0x8000 )
          return;
 
-      if(action == begin)         
-      {
-         // protect against multiple begins (can happen when
-         // lost the mouse and the mouse up event)..
-         if(mouseProcessAction != -1)
-            return;
-         mouseProcessAction = mouseLButtonAction;
-      }
+      mouseProcessAction = mouseLButtonAction;
    }
    else
    {
@@ -2047,12 +2041,7 @@ void SimTed::mouseAction( int button, SimTed::BrushAction action )
          VK_RBUTTON : VK_LBUTTON ) & 0x8000 )
          return;
 
-      if(action == begin)
-      {
-         if(mouseProcessAction != -1)
-            return;
-         mouseProcessAction = mouseRButtonAction;
-      }
+      mouseProcessAction = mouseRButtonAction;
    }
    
    // check if floating
@@ -2064,8 +2053,7 @@ void SimTed::mouseAction( int button, SimTed::BrushAction action )
          selFloating = false;
          return;
       }
-      else if(action == begin)
-         mouseProcessAction = getActionIndex( "paste" );
+      mouseProcessAction = getActionIndex( "paste" );
    }     
    
    // only do the comman on new position
@@ -2117,7 +2105,6 @@ void SimTed::mouseAction( int button, SimTed::BrushAction action )
    
          // update the toolbar
          Console->evaluate( "Ted::updateToolBar();", false );
-         mouseProcessAction = -1;
       }
    }
 }
@@ -2139,124 +2126,7 @@ void SimTed::fillSelection( Selection & sel )
       }
 }
 
-// apply an action to the entire terrain block.. only
-// works with oneBlockmapstoall.... 
-bool SimTed::terrainAction(const char * action)
-{
-   if(getGridFile()->getBlockPattern() != GridFile::OneBlockMapsToAll)
-      return(false);
-
-   // get the width of a blcok
-   int n = 1 << (getMaxBrushDetail() - 1);
-
-   int actionIndex = getActionIndex(action);
-   if(actionIndex == -1)
-      return(false);
-      
-   // create a selection of the entire terrain
-   Selection sel;
-   sel.createMap(n,n);
-   for(int i = 0; i < n; i++)
-      for(int j = 0; j < n; j++)
-         sel.addPoint(Point2I(i,j));
-         
-   // create an undo selection
-   Selection * undo = new Selection;
-   undo->createMap(n,n);
-
-   // call the function
-   int detail = getBrushDetail();
-   setBrushDetail(0);
-   ( this->*actions[actionIndex]->callback )( begin, sel, *undo );
-   ( this->*actions[actionIndex]->callback )( end, sel, *undo );
-   setBrushDetail(detail);
-      
-   undo->deleteMap();
-   
-   // add to the undo stack and remove the redo stack
-   undoStack.push( undo );
-   redoStack.clear();
-   dataChanged = true;
-   return(true);
-}
-
-// this will mirror the terrain according the flags... only
-// mirrors the center block of a oneblockmapstoall pattern
-bool SimTed::mirrorTerrain(UInt32 sides)
-{
-   if(getGridFile()->getBlockPattern() != GridFile::OneBlockMapsToAll)
-      return(false);
-
-   // check the sides
-   if((sides & top) && (sides & bottom))
-      return(false);
-   if((sides & left) && (sides & right))
-      return(false);
-
-   // get the width of a blcok
-   int n = 1 << (getMaxBrushDetail() - 1);
-
-   Point2I src((sides & right) ? (n - 1) : 0, (sides & bottom) ? (n - 1) : 0);
-   Point2I dest((sides & left) ? (n - 1) : 0, (sides & top) ? (n - 1) : 0);
-   Point2I origSrc(src);
-   Point2I origDest(dest);
-
-   // check if diag...
-   bool diag = ((sides & right)||(sides & left)) && ((sides & top)||(sides & bottom));
-   
-   // determine the run length
-   int minStride = ((sides & top) || (sides & bottom)) ? n : n / 2;
-   int majStride = ((sides & left) || (sides & right)) ? n : n / 2;
-   
-   Point2I srcStep((sides & right) ? -1 : 1, (sides & bottom) ? -1 : 1);
-   Point2I destStep((sides & left) ? -1 : 1, (sides & top) ? -1 : 1);
-   
-   // create an undo stack for this operation
-   Selection * undo = new Selection;
-   
-   // walk through all the positions
-   for(int i = 0; i < majStride; i++)
-   {
-      for(int j = 0; j < minStride; j++)
-      {
-         // skip the same position
-         if(src != dest)
-         {   
-            // set only the height...
-            SimTed::Selection::Info info;
-            if(getInfo(dest, info))
-            {
-               undo->addPoint(info);
-               float height = getHeight(src);
-               setHeight(dest, height);
-            }
-         }
-         
-         // get to the new position
-         src.x += srcStep.x;
-         diag ? (dest.y += destStep.y) : (dest.x += destStep.x);
-      }
-      
-      // get the next position for a run
-      src.y += srcStep.y;
-      diag ? (dest.x += destStep.x) : (dest.y += destStep.y);
-
-      // reset the minor run
-      src.x = origSrc.x;
-      diag ? (dest.y = origDest.y) : (dest.x = origDest.x);
-               
-      // shorten the run length for diag runs   
-      if(diag)
-         minStride--;
-   }
-   
-   // add to the undo stack
-   undoStack.push(undo);
-   redoStack.clear();
-   dataChanged = true;
-      
-   return(true);
-}
+// retail 1.000: no SimTed::terrainAction and no SimTed::mirrorTerrain here (1.004 has both before pointValid; Tribes too).
 
 bool SimTed::pointValid( const Point2I & pnt )
 {
