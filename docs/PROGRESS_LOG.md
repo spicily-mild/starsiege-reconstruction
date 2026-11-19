@@ -1566,6 +1566,15 @@ byte differences), so a diff needs the pairing as in diff_1004.py; left open. Sc
   (getActionInfo after init, pointValid after fillSelection).
 - Gate: check_state --full ALL CHECKS PASSED, 253 recon files, 0 outside .reloc (tedwindow still equal with the changed simTed.h).
 
+## 2026-11-19, thirteenth session (8): LSMapper back-ported and swapped in (254 files; matching 1,052,332 B = 37.932%, +12,448 B)
+- `port_file.py LSMapper --init` with the new 1999 `recon/include/LSMapper.h` (no terrainTypeList/textureList/commandList): the
+  eight Tribes "new methods" (flushTextures, addTerrainType, getMaterialType, getTerrainTypeIndex, addTerrainTexture,
+  createGridFile, addCommand, parseCommands) do not compile without those members and none of their names is in the 1.000 exe:
+  removed. saveRules' AssertISV is on line 253 in 1999 (one line less above it). 39/39, WHOLE `_TEXT 5efa18 _DATA 6ff240`.
+- Note: `tables/console_commands_retail.csv` lists LS::flushTextures / LS::addTerrainTexture at 0x6110bc, but neither string (nor
+  "LS::Create") occurs in the 1.000 exe; those rows look like another build's. Not fixed here (check the table's source).
+- Gate: check_state --full ALL CHECKS PASSED, 254 recon files.
+
 ## STATUS paragraphs of the tenth session, moved at its handoff (2026-11-19)
 **This session (tenth; details: `PROGRESS_LOG.md`, entries dated 2026-11-18/19).** Matching 832,430 -> 995,768 B (30.0% -> 35.9%).
 Plan reviewed (WORK_PACKAGES rewritten); partial files (F1); the Starsiege-only pilot (E1, 38 PlayerManager event functions
