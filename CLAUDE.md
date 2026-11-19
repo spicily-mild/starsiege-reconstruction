@@ -21,7 +21,8 @@ failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a 
   instead of many separate tool calls. Existing ones (`docs/HARNESS.md`, last section): `scripts/next_targets.py` (which file
   next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
   `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data), `blockmap.py` (strings and callees per function of a range),
-  `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`.
+  `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`, `find_in_retail.py` (where a function really is),
+  `absent_check.py` (strings not in the 1.000 exe), `class_layout.py`, `offset_pairs.py`; experiment harnesses in `scripts/probes/`.
 - At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
 
 ## Rules (set by the owner; keep them)
@@ -66,7 +67,8 @@ Scripts expect to run from `work/` with `bin/` and `out/` beside them (see `docs
   for it: 1.003, 1.004 and the Aug 1999 Action Pack build are 1999 too and some already differ. `tables/differences_1999.csv`
   (name kept) column `retail_1000` is what 1.000 shows, `tribes` the Tribes form, `in_1004` whether the unpatched 1.004 still shows
   the 1.000 form (`scripts/diff_1004.py`; evidence only, 1.004 work paused until 1.000 is complete), `history` the class size per build (`scripts/class_history.py`; retail is not always
-  between the pre-releases and 1.004: ScrollCtrl and Control lost and regained members around it). "The 1999 file/scripts" means the original Starsiege source or data, which is fine.
+  between the pre-releases and 1.004: ScrollCtrl and Control lost and regained members around it). "The 1999 file/scripts" means the original Starsiege source or data, which is fine. "Absent in 1.000" = a function or command whose
+  strings are not in the retail 1.000 exe (`scripts/absent_check.py`); it is removed from the recon copy with a `// retail 1.000:` note.
 - Compiler: Borland C++ 5.02 under Wine via `tools/bcc32`; assembler **TASM32 5.2** via `tools/tasm32` (byte-identical for 26
   Tribes `.asm` segments, `docs/TOOLCHAIN.md`); linker **ILINK32** via `tools/ilink32` (calibrated:
   `docs/TOOLCHAIN.md`; the plan's TLINK32 assumption was wrong, see there).

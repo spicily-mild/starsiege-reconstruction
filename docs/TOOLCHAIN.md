@@ -174,3 +174,14 @@ module's `LEDATA` does not define (alignment gaps). Total for the whole exe: 540
 `VT.EXE`, `mpMerger.exe`, `TexTable.exe`, `zedLight.exe` were compiled with the Tribes makefile's debug configuration:
 release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkstrm: 17 of 21 functions byte-identical in VT.EXE
 (fixups wildcarded). `scripts/tool_compare.py --compile SRC` uses this set. Reference only; retail 1.000 is the target. PROGRESS_LOG C1b.
+
+## Is the compiler right for the hard cases? (thirteenth session, 2026-11-19, owner's question)
+- Version: retail 1.000 carries the runtime banner `Borland C++ - Copyright 1996 Borland Intl.` (BORLAND_QUIRKS T1), the
+  linker version 2.25 matches, and 4,025 functions compile byte-identical with bcc32 5.2 (BC++ 5.02). Some 1998/Jan 1999
+  pre-release builds carry a `Copyright 1998` runtime (a later Borland release); retail does not.
+- Per-file flags: `scripts/probes/flag_probe.py` compiled PlayerManager.cpp (processEvent, missionStart, updateScores) and
+  simVolumetric.cpp (write, inspectRead) with 16 optimizer variants (`-O-e -O-c -O-v -O-l -O-m -O-p -O-g -O-i -Ot -Os -r- -rd
+  -Ox -O1 -O-b -Oi`). None came closer than the project flags; `-O-e` (global register allocation off) changed nothing at all.
+  So the open register/stack cases (quirks C10, C25, the BitSet16 gap) are source forms or compiler state, not flags.
+- What could still help: another BC++ 5.0x build (5.01, or a patched 5.02 bcc32) to test the same cases; Borland's own
+  optimizer notes. No better public tool is known to us for this; the open cases are a small share of the remaining bytes.

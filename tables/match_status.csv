@@ -6058,7 +6058,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x55e39c,,class:BlockStream+BlockRWStream+BlockRStream,44,matching,100.0,0,,integration-relink,0
 0x55e3c8,,class:BlockStream+BlockRWStream+BlockRStream,100,matching,100.0,0,,integration-relink,0
 0x55e42c,,class:BlockStream+BlockRWStream+BlockRStream,156,matching,100.0,0,,integration-relink,0
-0x55e4c8,,class:BlockStream+BlockRWStream+BlockRStream,268,unstarted,,0,,,0
+0x55e4c8,,class:BlockStream+BlockRWStream+BlockRStream,268,matching,100.0,0,,integration-relink,0
 0x55e5d4,,class:BlockStream+BlockRWStream+BlockRStream,56,matching,100.0,0,,integration-relink,0
 0x55e60c,,class:BlockStream+BlockRWStream+BlockRStream,68,matching,100.0,0,,integration-relink,0
 0x55e650,,class:FileRStream+FileRWStream,60,matching,100.0,0,,integration-relink,0
@@ -6629,7 +6629,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x56ad64,,?gap,148,matching,100.0,0,,integration-relink,0
 0x56adf8,,?gap,56,matching,100.0,0,,integration-relink,0
 0x56ae30,,?gap,360,matching,100.0,0,,integration-relink,0
-0x56af98,,?gap,312,unstarted,,0,,,0
+0x56af98,,?gap,312,matching,100.0,0,,integration-relink,0
 0x56b0d0,GWTreeView::registerBitmap,darkstar/Window/Code/GWTreeView.cpp,500,matching,100.0,0,,integration-relink,0
 0x56b2c4,GWTreeView::clear,darkstar/Window/Code/GWTreeView.cpp,28,matching,100.0,0,,integration-relink,0
 0x56b2e0,GWTreeView::refresh,darkstar/Window/Code/GWTreeView.cpp,276,matching,100.0,0,,integration-relink,0
@@ -6750,7 +6750,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x572270,,class:Persistent::TaggedClass<SimTerrain>,8,matching,100.0,0,,integration-relink,0
 0x572278,,class:Persistent::TaggedClass<SimTerrain>,112,matching,100.0,0,,integration-relink,0
 0x5722e8,,class:Persistent::TaggedClass<SimTerrain>,160,matching,100.0,0,,integration-relink,0
-0x572388,,class:SimTerrain,736,unstarted,,0,,,0
+0x572388,,class:SimTerrain,736,matching,100.0,0,,integration-relink,0
 0x572668,,class:SimTerrain,224,matching,100.0,0,,integration-relink,0
 0x572748,,class:SimSky,88,matching,100.0,0,,integration-relink,0
 0x5727a0,,class:SimSky,40,matching,100.0,0,,integration-relink,0
@@ -7633,7 +7633,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x59abc0,MovPlayPlugin::startFrame,darkstar/SimObjects/Code/movPlayPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x59abc4,MovPlayPlugin::endFrame,darkstar/SimObjects/Code/movPlayPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x59abc8,MovPlayPlugin::consoleCallback,darkstar/SimObjects/Code/movPlayPlugin.cpp,968,matching,100.0,0,,integration-relink,0
-0x59af90,NetPlugin::init,darkstar/SimObjects/Code/netPlugin.cpp,312,unstarted,,0,,,0
+0x59af90,NetPlugin::init,darkstar/SimObjects/Code/netPlugin.cpp,312,matching,100.0,0,,integration-relink,0
 0x59b0c8,NetPlugin::startFrame,darkstar/SimObjects/Code/netPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x59b0cc,NetPlugin::endFrame,darkstar/SimObjects/Code/netPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x59b0d0,,darkstar/SimObjects/Code/netPlugin.cpp,28,matching,100.0,0,,integration-relink,0
@@ -7643,7 +7643,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x59b5c0,RedbookPlugin::init,darkstar/SimObjects/Code/redbookPlugin.cpp,356,matching,100.0,0,,integration-relink,0
 0x59b724,RedbookPlugin::startFrame,darkstar/SimObjects/Code/redbookPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x59b728,RedbookPlugin::endFrame,darkstar/SimObjects/Code/redbookPlugin.cpp,4,matching,100.0,0,,integration-relink,0
-0x59b72c,RedbookPlugin::consoleCallback,darkstar/SimObjects/Code/redbookPlugin.cpp,3268,unstarted,,0,,,0
+0x59b72c,RedbookPlugin::consoleCallback,darkstar/SimObjects/Code/redbookPlugin.cpp,3268,matching,100.0,0,,integration-relink,0
 0x59c3f0,,class:SimInputPlugin,4,matching,100.0,0,,integration-relink,0
 0x59c3f4,,class:SimInputPlugin,4,matching,100.0,0,,integration-relink,0
 0x59c3f8,SimInputPlugin::getInput,darkstar/SimObjects/Code/simInputPlugin.cpp,96,matching,100.0,0,,integration-relink,0
@@ -7761,9 +7761,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5a5ea4,,?gap,140,matching,100.0,0,,integration-relink,0
 0x5a5f30,,?gap,32,matching,100.0,0,,integration-relink,0
 0x5a5f50,,?gap,96,matching,100.0,0,,integration-relink,0
-0x5a5fb0,,class:fxRenderImage,1232,unstarted,,0,,,0
+0x5a5fb0,,class:fxRenderImage,1232,matching,100.0,0,,integration-relink,0
 0x5a6480,,class:BoxRenderImage,540,matching,100.0,0,,integration-relink,0
-0x5a669c,BoxRenderImage::render,class:BoxRenderImage,220,unstarted,,0,,,0
+0x5a669c,BoxRenderImage::render,class:BoxRenderImage,220,matching,100.0,0,,integration-relink,0
 0x5a6778,SimPathManager::~SimPathManager,class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,108,matching,100.0,0,,integration-relink,0
 0x5a67e4,,class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,160,matching,100.0,0,,integration-relink,0
 0x5a6884,,class:SimPathManager+SimPathEvent+SimPathEvent::Persistent+Persistent::TaggedClass<SimPathEvent>::Persistent+Persistent::TaggedClass<SimPathEvent>,172,matching,100.0,0,,integration-relink,0
@@ -7925,7 +7925,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5b0c88,,?gap,212,matching,100.0,0,,integration-relink,0
 0x5b0d5c,,?gap,420,matching,100.0,0,,integration-relink,0
 0x5b0f00,,?gap,96,matching,100.0,0,,integration-relink,0
-0x5b0f60,,?gap,1372,unstarted,,0,,,0
+0x5b0f60,,?gap,1372,matching,100.0,0,,integration-relink,0
 0x5b14bc,SimSoundSequenceEvent::pack,class:SimSoundSequenceEvent+SimSoundSequence,112,matching,100.0,0,,integration-relink,0
 0x5b152c,SimSoundSequenceEvent::unpack,class:SimSoundSequenceEvent+SimSoundSequence,184,matching,100.0,0,,integration-relink,0
 0x5b15e4,,class:SimSoundSequenceEvent+SimSoundSequence,72,matching,100.0,0,,integration-relink,0
@@ -8364,7 +8364,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5c1484,,darkstar/SimGui/code/simGuiPlugin.cpp,4,matching,100.0,0,,integration-relink,0
 0x5c1488,,darkstar/SimGui/code/simGuiPlugin.cpp,252,matching,100.0,0,,integration-relink,0
 0x5c1584,Plugin::consoleCallback,darkstar/SimGui/code/simGuiPlugin.cpp,4180,matching,100.0,0,,integration-relink,0
-0x5c25d8,,?gap,336,unstarted,,0,,,0
+0x5c25d8,,?gap,336,matching,100.0,0,,integration-relink,0
 0x5c2728,SimGui::ArrayCtrl::Persistent::Base_vfunc_5,class:SimGui::ArrayCtrl::Persistent+SimGui::TestControl::Persistent+SimGui::BitmapCtrl::Persistent+SimGui::PaletteCtrl::Persistent+SimGui::ActiveCtrl::Persistent+SimGui::SimpleText::Persistent+SimGui::TestButton::Persistent+SimGui::TestRadial::Persistent+SimGui::TestCheck::Persistent+SimGui::TSControl::Persistent+SimGui::TextEdit::Persistent+SimGui::TimerCtrl::Persistent+SimGui::BitmapBox::Persistent+SimGui::TextList::Persistent+SimGui::TextWrap::Persistent+SimGui::TextFormat::Persistent+SimGui::Slider::Persistent,8,matching,100.0,0,,integration-relink,0
 0x5c2730,SimGui::TestControl::Persistent::Base_vfunc_5,class:SimGui::ArrayCtrl::Persistent+SimGui::TestControl::Persistent+SimGui::BitmapCtrl::Persistent+SimGui::PaletteCtrl::Persistent+SimGui::ActiveCtrl::Persistent+SimGui::SimpleText::Persistent+SimGui::TestButton::Persistent+SimGui::TestRadial::Persistent+SimGui::TestCheck::Persistent+SimGui::TSControl::Persistent+SimGui::TextEdit::Persistent+SimGui::TimerCtrl::Persistent+SimGui::BitmapBox::Persistent+SimGui::TextList::Persistent+SimGui::TextWrap::Persistent+SimGui::TextFormat::Persistent+SimGui::Slider::Persistent,8,matching,100.0,0,,integration-relink,0
 0x5c2738,SimGui::BitmapCtrl::Persistent::Base_vfunc_5,class:SimGui::ArrayCtrl::Persistent+SimGui::TestControl::Persistent+SimGui::BitmapCtrl::Persistent+SimGui::PaletteCtrl::Persistent+SimGui::ActiveCtrl::Persistent+SimGui::SimpleText::Persistent+SimGui::TestButton::Persistent+SimGui::TestRadial::Persistent+SimGui::TestCheck::Persistent+SimGui::TSControl::Persistent+SimGui::TextEdit::Persistent+SimGui::TimerCtrl::Persistent+SimGui::BitmapBox::Persistent+SimGui::TextList::Persistent+SimGui::TextWrap::Persistent+SimGui::TextFormat::Persistent+SimGui::Slider::Persistent,8,matching,100.0,0,,integration-relink,0
@@ -9091,7 +9091,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5dc744,,class:Persistent::TaggedClass<GridBlock>,8,matching,100.0,0,,integration-relink,0
 0x5dc74c,,class:Persistent::TaggedClass<GridBlock>,76,matching,100.0,0,,integration-relink,0
 0x5dc798,,class:ResourceTypeGridBlock,16,matching,100.0,0,,integration-relink,0
-0x5dc7a8,,class:ResourceTypeGridBlock,316,unstarted,,0,,,0
+0x5dc7a8,,class:ResourceTypeGridBlock,316,matching,100.0,0,,integration-relink,0
 0x5dc8e4,GridCollision::GetMaterial,darkstar/Terrain/Code/grdcollision.cpp,124,matching,100.0,0,,integration-relink,0
 0x5dc960,,?gap,104,matching,100.0,0,,integration-relink,0
 0x5dc9c8,,?gap,144,matching,100.0,0,,integration-relink,0
@@ -9159,7 +9159,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5e2010,,?gap,64,matching,100.0,0,,integration-relink,0
 0x5e2050,,?gap,44,matching,100.0,0,,integration-relink,0
 0x5e207c,,?gap,76,matching,100.0,0,,integration-relink,0
-0x5e20c8,,?gap,996,unstarted,,0,,,0
+0x5e20c8,,?gap,996,matching,100.0,0,,integration-relink,0
 0x5e24ac,,?gap,140,matching,100.0,0,,integration-relink,0
 0x5e2538,,?gap,24,matching,100.0,0,,integration-relink,0
 0x5e2550,,?gap,96,matching,100.0,0,,integration-relink,0
@@ -9273,7 +9273,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5eade4,,?gap,92,matching,100.0,0,,integration-relink,0
 0x5eae40,,?gap,24,matching,100.0,0,,integration-relink,0
 0x5eae58,,?gap,2100,matching,100.0,0,,integration-relink,0
-0x5eb68c,,darkstar/Landscape/code/LS_Fill.cpp,2296,unstarted,,0,,,0
+0x5eb68c,,darkstar/Landscape/code/LS_Fill.cpp,2296,matching,100.0,0,,integration-relink,0
 0x5ebf84,,?gap,92,matching,100.0,0,,integration-relink,0
 0x5ebfe0,LandScape::tile,darkstar/Landscape/code/LS_Fltr.cpp,492,matching,100.0,0,,integration-relink,0
 0x5ec1cc,,darkstar/Landscape/code/LS_Fltr.cpp,1944,matching,100.0,0,,integration-relink,0
@@ -9416,7 +9416,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5f5f38,,class:Persistent::TaggedClass<ITRGeometry>::Persistent,152,matching,100.0,0,,integration-relink,0
 0x5f5fd0,,class:Persistent::TaggedClass<ITRGeometry>::Persistent,1040,matching,100.0,0,,integration-relink,0
 0x5f63e0,Persistent::TaggedClass<ITRGeometry>::Persistent::AbstractClass_vfunc_1,class:Persistent::TaggedClass<ITRGeometry>::Persistent,28,matching,100.0,0,,integration-relink,0
-0x5f63fc,,class:Persistent::TaggedClass<ITRGeometry>,264,unstarted,,0,,,0
+0x5f63fc,,class:Persistent::TaggedClass<ITRGeometry>,264,matching,100.0,0,,integration-relink,0
 0x5f6504,,?gap,36,matching,100.0,0,,integration-relink,0
 0x5f6528,,?gap,288,matching,100.0,0,,integration-relink,0
 0x5f6648,,?gap,132,matching,100.0,0,,integration-relink,0
@@ -9485,7 +9485,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5fabf0,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,16,matching,100.0,0,,integration-relink,0
 0x5fac00,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,124,matching,100.0,0,,integration-relink,0
 0x5fac7c,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,100,matching,100.0,0,,integration-relink,0
-0x5face0,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,1180,unstarted,,0,,,0
+0x5face0,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,1180,matching,100.0,0,,integration-relink,0
 0x5fb17c,,class:ResourceTypeITRShape+ResourceTypeITRLighting+ResourceTypeITRGeometry,148,matching,100.0,0,,integration-relink,0
 0x5fb210,,class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting,160,matching,100.0,0,,integration-relink,0
 0x5fb2b0,,class:ITRLighting+ITRMissionLighting::Persistent+ITRMissionLighting,140,matching,100.0,0,,integration-relink,0
@@ -9635,7 +9635,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x605a90,,class:TS::OrthographicCamera,692,matching,100.0,0,,integration-relink,0
 0x605d44,TS::OrthographicCamera::TS::Camera_vfunc_3,class:TS::OrthographicCamera::TS,52,matching,100.0,0,,integration-relink,0
 0x605d78,TS::OrthographicCamera::TS::Camera_vfunc_4,class:TS::OrthographicCamera::TS,100,matching,100.0,0,,integration-relink,0
-0x605ddc,TS::OrthographicCamera::TS::Camera_vfunc_1,class:TS::OrthographicCamera::TS,204,unstarted,,0,,,0
+0x605ddc,TS::OrthographicCamera::TS::Camera_vfunc_1,class:TS::OrthographicCamera::TS,204,matching,100.0,0,,integration-relink,0
 0x605ea8,TS::CelAnimMesh::TS::Shape::Mesh_vfunc_7,class:TS::CelAnimMesh::TS::Shape,1616,matching,100.0,0,,integration-relink,0
 0x6064f8,CelAnimMesh::render,class:CelAnimMesh,216,matching,100.0,0,,integration-relink,0
 0x6065d0,CelAnimMesh::collideLine,darkstar/Ts3/code/ts_CelAnimMesh.cpp,832,matching,100.0,0,,integration-relink,0
@@ -10088,7 +10088,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x625b6c,GFXDeviceManager::vfunc_5,class:GFXDeviceManager+GFXDevice,8,matching,100.0,0,,integration-relink,0
 0x625b74,GFXDeviceManager::vfunc_6,class:GFXDeviceManager+GFXDevice,20,matching,100.0,0,,integration-relink,0
 0x625b88,,class:GFXDeviceManager+GFXDevice,40,matching,100.0,0,,integration-relink,0
-0x625bb0,,class:GFXDeviceManager+GFXDevice,216,unstarted,,0,,,0
+0x625bb0,,class:GFXDeviceManager+GFXDevice,216,matching,100.0,0,,integration-relink,0
 0x625c88,,class:GFXDeviceManager+GFXDevice,36,matching,100.0,0,,integration-relink,0
 0x625cac,GFXDevice::vfunc_0,class:GFXDeviceManager+GFXDevice,28,matching,100.0,0,,integration-relink,0
 0x625cc8,,class:GFXDeviceManager+GFXDevice,44,matching,100.0,0,,integration-relink,0
@@ -10798,7 +10798,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x641e88,,class:GFXDeviceManager,176,matching,100.0,0,,integration-relink,0
 0x641f38,,class:GFXDeviceManager,32,matching,100.0,0,,integration-relink,0
 0x641f58,,class:GFXDeviceManager,2712,matching,100.0,0,,integration-relink,0
-0x6429f0,,class:GFXDeviceManager,44,unstarted,,0,,,0
+0x6429f0,,class:GFXDeviceManager,44,matching,100.0,0,,integration-relink,0
 0x642a1c,,class:GFXDeviceManager,8,matching,100.0,0,,integration-relink,0
 0x642a24,,class:GFXDeviceManager,444,matching,100.0,0,,integration-relink,0
 0x642be0,,class:GFXDeviceManager,8,matching,100.0,0,,integration-relink,0
@@ -11276,7 +11276,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x65af8c,,?gap,152,matching,100.0,0,,integration-relink,0
 0x65b024,,?gap,104,matching,100.0,0,,integration-relink,0
 0x65b08c,,?gap,8,matching,100.0,0,,integration-relink,0
-0x65b094,TedWindow::TedWindow,darkstar/Ted/Code/tedwindow.cpp,548,unstarted,,0,,,0
+0x65b094,TedWindow::TedWindow,darkstar/Ted/Code/tedwindow.cpp,548,matching,100.0,0,,integration-relink,0
 0x65b2b8,TedWindow::onShowToolBar,darkstar/Ted/Code/tedwindow.cpp,356,matching,100.0,0,,integration-relink,0
 0x65b41c,TedWindow::~TedWindow,darkstar/Ted/Code/tedwindow.cpp,88,matching,100.0,0,,integration-relink,0
 0x65b474,TedWindow::onCommand,darkstar/Ted/Code/tedwindow.cpp,3112,matching,100.0,0,,integration-relink,0
@@ -11338,7 +11338,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x6615ac,,class:BaseShadowRenderImage,636,matching,100.0,0,,integration-relink,0
 0x661828,,?gap,2208,matching,100.0,0,,integration-relink,0
 0x6620c8,,?gap,1708,matching,100.0,0,,integration-relink,0
-0x662774,,?gap,232,unstarted,,0,,,0
+0x662774,,?gap,232,matching,100.0,0,,integration-relink,0
 0x66285c,,?gap,28,matching,100.0,0,,integration-relink,0
 0x662878,,?gap,88,matching,100.0,0,,integration-relink,0
 0x6628d0,,?gap,56,matching,100.0,0,,integration-relink,0
@@ -11509,7 +11509,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x669d48,,class:UDPVC+DNet::UDPVC,152,matching,100.0,0,,integration-relink,0
 0x669de0,,class:UDPVC+DNet::UDPVC,92,matching,100.0,0,,integration-relink,0
 0x669e3c,,class:UDPVC+DNet::UDPVC,12,matching,100.0,0,,integration-relink,0
-0x669e48,,?gap,204,unstarted,,0,,,0
+0x669e48,,?gap,204,matching,100.0,0,,integration-relink,0
 0x669f14,VCProtocol::~VCProtocol,darkstar/DNet/code/VCProtocol.cpp,36,matching,100.0,0,,integration-relink,0
 0x669f38,VCProtocol::buildAckHeader,darkstar/DNet/code/VCProtocol.cpp,228,matching,100.0,0,,integration-relink,0
 0x66a01c,VCProtocol::prepare_data_for_send,darkstar/DNet/code/VCProtocol.cpp,716,matching,100.0,0,,integration-relink,0
@@ -11537,7 +11537,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x66b290,,class:LOOPVC,96,matching,100.0,0,,integration-relink,0
 0x66b2f0,DNet::LOOPVC::DNet::VC_vfunc_2,class:DNet::LOOPVC::DNet,8,matching,100.0,0,,integration-relink,0
 0x66b2f8,,class:DNet::LOOPVC,12,matching,100.0,0,,integration-relink,0
-0x66b304,IPXTransport::IPXTransport,darkstar/DNet/code/ipxnet.cpp,208,unstarted,,0,,,0
+0x66b304,IPXTransport::IPXTransport,darkstar/DNet/code/ipxnet.cpp,208,matching,100.0,0,,integration-relink,0
 0x66b3d4,DNet::IPXTransport::~IPXTransport,darkstar/DNet/code/ipxnet.cpp,56,matching,100.0,0,,integration-relink,0
 0x66b40c,IPXTransport::IPXTransport,darkstar/DNet/code/ipxnet.cpp,564,matching,100.0,0,,integration-relink,0
 0x66b640,DNet::IPXTransport::deactivate,darkstar/DNet/code/ipxnet.cpp,4,matching,100.0,0,,integration-relink,0
@@ -11558,7 +11558,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x66bd88,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,28,matching,100.0,0,,integration-relink,0
 0x66bda4,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,92,matching,100.0,0,,integration-relink,0
 0x66be00,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,12,matching,100.0,0,,integration-relink,0
-0x66be0c,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,100,unstarted,,0,,,0
+0x66be0c,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,100,matching,100.0,0,,integration-relink,0
 0x66be70,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,20,matching,100.0,0,,integration-relink,0
 0x66be84,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,8,matching,100.0,0,,integration-relink,0
 0x66be8c,,class:DNet::IPXTransport::DNet+DNet::IPXTransport+DNet::IPXVC::DNet+DNet::IPXVC,8,matching,100.0,0,,integration-relink,0
@@ -11645,7 +11645,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x66eff4,PacketStreamClient::processRecorderStream,darkstar/Sim/code/netPacketStream.cpp,4,matching,100.0,0,,integration-relink,0
 0x66eff8,,?gap,12,matching,100.0,0,,integration-relink,0
 0x66f004,,?gap,108,matching,100.0,0,,integration-relink,0
-0x66f070,,?gap,648,unstarted,,0,,,0
+0x66f070,,?gap,648,matching,100.0,0,,integration-relink,0
 0x66f2f8,EventManager::onDeleteNotify,darkstar/Sim/code/netEventManager.cpp,24,matching,100.0,0,,integration-relink,0
 0x66f310,EventManager::onRemove,darkstar/Sim/code/netEventManager.cpp,36,matching,100.0,0,,integration-relink,0
 0x66f334,EventManager::allocEventLink,darkstar/Sim/code/netEventManager.cpp,40,matching,100.0,0,,integration-relink,0
@@ -12079,7 +12079,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x682e10,,class:SimExplosionTable+SimExplosionCloud,48,matching,100.0,0,,integration-relink,0
 0x682e40,,class:SimExplosionTable+SimExplosionCloud,28,matching,100.0,0,,integration-relink,0
 0x682e5c,,class:SimExplosionTable+SimExplosionCloud,156,matching,100.0,0,,integration-relink,0
-0x682ef8,,class:SimExplosionTable+SimExplosionCloud,764,unstarted,,0,,,0
+0x682ef8,,class:SimExplosionTable+SimExplosionCloud,764,matching,100.0,0,,integration-relink,0
 0x6831f4,,class:SimExplosionTable+SimExplosionCloud,260,matching,100.0,0,,integration-relink,0
 0x6832f8,,class:SimExplosionTable+SimExplosionCloud,280,matching,100.0,0,,integration-relink,0
 0x683410,,class:SimExplosionTable+SimExplosionCloud,36,matching,100.0,0,,integration-relink,0
@@ -12195,7 +12195,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x68bd38,Persistent::TaggedClass<SimDebris>::Persistent::AbstractClass_vfunc_1,class:Persistent::TaggedClass<SimDebris>::Persistent,28,matching,100.0,0,,integration-relink,0
 0x68bd54,,class:Persistent::TaggedClass<SimDebris>,8,matching,100.0,0,,integration-relink,0
 0x68bd5c,,class:Persistent::TaggedClass<SimDebris>,96,matching,100.0,0,,integration-relink,0
-0x68bdbc,,class:debrisRenderImage,424,unstarted,,0,,,0
+0x68bdbc,,class:debrisRenderImage,424,matching,100.0,0,,integration-relink,0
 0x68bf64,,class:SimPartDebris+SimPartDebrisCloud,1032,matching,100.0,0,,integration-relink,0
 0x68c36c,SimPartDebris::SimDebris_vfunc_55,class:SimPartDebris+SimPartDebrisCloud,388,matching,100.0,0,,integration-relink,0
 0x68c4f0,,class:SimPartDebris+SimPartDebrisCloud,120,matching,100.0,0,,integration-relink,0
@@ -12375,7 +12375,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x697580,SimMovingInterior::inspectWrite,class:SimMovingInterior,308,matching,100.0,0,,integration-relink,0
 0x6976b4,SimMovingInterior::read,class:SimMovingInterior,252,matching,100.0,0,,integration-relink,0
 0x6977b0,SimMovingInterior::write,class:SimMovingInterior,264,matching,100.0,0,,integration-relink,0
-0x6978b8,,darkstar/SimObjects/Code/skyPlugin.cpp,196,unstarted,,0,,,0
+0x6978b8,,darkstar/SimObjects/Code/skyPlugin.cpp,196,matching,100.0,0,,integration-relink,0
 0x69797c,,class:SkyPlugin,4,matching,100.0,0,,integration-relink,0
 0x697980,,class:SkyPlugin,4,matching,100.0,0,,integration-relink,0
 0x697984,SkyPlugin::consoleCallback,class:SkyPlugin,708,matching,100.0,0,,integration-relink,0

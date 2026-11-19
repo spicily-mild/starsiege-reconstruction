@@ -46,6 +46,7 @@ stood before the rewrite"; nothing in them is left to do.
 | B3 | back-port queue (`next_targets.py`), as filler between the above | per file: `--full` passes with it |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | quirk L3 closed in `BORLAND_QUIRKS.md` |
 | H1 | agents and parallel work: **DONE** (agent definitions, per-agent work folders, flock) | tested with two runs at once |
+| T1 | status rows partly in swapped code: split them (plan in §3 T1; touching ranges already merged) | no partly covered row larger than one function |
 | P1 | official patch notes as name and intent evidence for 1.000 (waits on the owner for the text; then a cheap-work item, §4a) | `tables/patch_notes.csv` filled, names recorded |
 
 ### F1. Function-granular swaps: DONE 2026-11-18 (tenth session; rules in `HARNESS.md`, last section)
@@ -98,6 +99,19 @@ A play check (the relinked exe run with the function swapped) upgrades nothing b
 Steps: let `scripts/status_update.py` (or the tool that writes `match_status.csv`) accept a list `tables/functional.csv`
 (`addr, file, reason, checked`) and set the status from it; report the count separately in the figures block.
 Gate: one function recorded `functional` and shown in the figures block. Stop rule: none (small tooling task).
+
+### T1. Status rows that lie partly in swapped code (added 2026-11-19, thirteenth session; owner: make a plan)
+Problem: `tables/match_status.csv` has rows that are one "function" in the split map but several retail functions (split-map kinds
+`class-merged`, `class-run`, `?gap`). The relink sync credits a row only when it lies whole inside swapped code. Measured
+2026-11-19: 44 non-matching rows overlapped swapped code by 28,850 B; merging touching ranges (done, `ssdiff.py`) credited 26 of
+them (+16,896 B); the rest overlap only partly, the largest 0x60bd00 (9,428 B, 5,726 B of it inside ts_material + ts_matRender).
+Plan: (1) a script that lists the partly covered rows (the measurement above, as `scripts/status_overlaps.py`); (2) split each such
+row at retail function starts (`work/out1000/functions.csv` from analyze_binary, or `data/ghidra_export_retail` via gfn.py), keeping
+names from `function_names_retail.csv`; the split map row (`tables/split_map.csv`) splits the same way (toolchain owner, since the
+delinker reads it); (3) re-run `check_state --full` and compare the headline: it may only rise by bytes now inside swapped ranges.
+Gate: `--full` passes and the overlap script prints no partly covered row larger than one function. Stop rule: if the delinker
+needs the old rows, keep the split in match_status only and record why. Saves tokens later: the headline stops undercounting, so
+sessions stop investigating "why did the figure not move".
 
 ### P1. Official patch notes as evidence for 1.000 (added 2026-11-18; DONE 2026-11-19: steps 1, 2 and 4 in `tables/patch_notes.csv`, 51 notes; step 3 open)
 **DONE (thirteenth session 2):** gate met: `tables/patch_notes.csv` has every note of the 1.002/1.003/1.004 readmes, each with retail functions or "none found" (35 with addresses, 12 "none found", 4 absence-only). Step 3 (changed-function pairing for 1.002) not done: the patched exe has a shifted layout. See PROGRESS_LOG.

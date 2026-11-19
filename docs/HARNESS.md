@@ -136,3 +136,14 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   private/protected made public) via `calibrate.compile_at`, read `_DATA` with `calibrate.parse_omf` (PROGRESS_LOG thirteenth (6)).
 - Several Tribes sources are Latin-1 (LS_IO.cpp, ts_*.cpp, gsdevice.cpp): edit them with encoding='latin-1'.
 - `scripts/variant_sim.py` works on any function by address and is the fastest way to test declaration placements.
+- **New tools (end of the thirteenth session; usage in each docstring):**
+  - `scripts/find_in_retail.py OBJ [SYMBOL...] [--near 0xADDR]`: where a compiled function's bytes are in retail 1.000 (fixups and
+    rel32 call distances are wildcards; 100% = found). Use when port_file's placement looks wrong (DIFF at +0 or "length" only).
+  - `scripts/absent_check.py OBJ [--all] [--exe PATH]`: per function, its string literals and whether each is in the 1.000 exe;
+    ABSENT? = probably added after 1.000, CHANGED? = a 1999 text differs. `--exe` another build to see when a text appeared.
+  - `scripts/class_layout.py HEADER CLASS [--pre H,...] [--range LO-HI]`: our member offsets and sizeof (scratch offsetof TU).
+  - `scripts/offset_pairs.py NAME`: all `[reg+N]` ours->retail pairs over a file's DIFF functions; `*` where the delta changes.
+  - `scripts/probes/` (README there): kept experiment harnesses (register ranking, flag probe, multi-edit variants, test functions).
+- `scripts/ssdiff.py status --from-relink` now merges touching swapped ranges before testing whether a status row lies inside
+  swapped code: 26 rows that straddle two adjacent swapped files are credited (+16,896 B, 1,072,472 -> 1,089,368 B, check_state
+  --full ALL CHECKS PASSED). Rows only partly inside swapped code are still not credited: WORK_PACKAGES T1.

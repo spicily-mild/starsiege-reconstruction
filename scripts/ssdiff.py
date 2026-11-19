@@ -194,6 +194,13 @@ def sync_relink(st, log):
         print('status not synced: %s has no passing VERDICT (", 0 of them outside .reloc")' % os.path.relpath(log, ROOT)); return False
     rng = sorted((int(m.group(2), 16), (int(m.group(3), 16) + 3) & ~3, m.group(1))   # end rounded up to the dword the linker pads to (a partial file, F1, can end 1-3 B short of it)
            for m in re.finditer(r'SWAP (\S+): text \[0x([0-9a-f]+), 0x([0-9a-f]+)\)', txt))
+    # merge touching ranges: a row that straddles two adjacent swapped files is covered whole (thirteenth session: 44 rows, about
+    # 28.9 KB, overlapped swapped code without lying inside one file; the merged test credits those covered whole)
+    nfiles = len(rng); merged = []
+    for lo, hi, nm in rng:
+        if merged and lo <= merged[-1][1]: merged[-1] = (merged[-1][0], max(merged[-1][1], hi), merged[-1][2] + '+' + nm)
+        else: merged.append((lo, hi, nm))
+    rng = merged
     starts = [r[0] for r in rng]; n = b = back = 0
     for r in st.values():
         if r['status'] == 'lib': continue
@@ -214,8 +221,8 @@ def sync_relink(st, log):
         elif r['status'] == 'functional': r.update(status='unstarted', model='')
     write_status(list(st.values()))
     tb = sum(r[1] - r[0] for r in rng)
-    print('synced from %s: %d swapped files, %d functions (%d B) inside them; file ranges total %d B (padding, communals and merged short functions included)%s'
-          % (os.path.relpath(log, ROOT), len(rng), n, b, tb, '; %d rows reset' % back if back else '') + ('; %d functional' % nf if nf else ''))
+    print('synced from %s: %d swapped files (%d contiguous ranges), %d functions (%d B) inside them; file ranges total %d B (padding, communals and merged short functions included)%s'
+          % (os.path.relpath(log, ROOT), nfiles, len(rng), n, b, tb, '; %d rows reset' % back if back else '') + ('; %d functional' % nf if nf else ''))
     return True
 
 def cmd_status(a):

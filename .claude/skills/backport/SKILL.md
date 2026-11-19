@@ -18,6 +18,18 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    (first time only), builds it to `work/m4/NAME.obj`, prints the functions that are not EXACT/CALLS with their first difference,
    the find_whole line, and the `tools/swaps.txt` line to add once everything matches. Later runs: drop `--init`.
    `--all` lists every function; `--disp` / `--disp-all` add the member-offset table (compiled vs retail).
+1b. **Check placement and absence first** (thirteenth session; it found most of nine swapped files). A DIFF whose first difference
+   is at +0 or says only "length", and every UNPLACED, may be a wrong placement or a function the 1999 file does not have:
+   - `.venv/bin/python -I scripts/find_in_retail.py work/m4/NAME.obj [SYMBOL] [--near 0xADDR]`: where the compiled bytes really
+     are in retail (100% = there). port_file's "prev/next/order" guesses were wrong three times in one session.
+   - `.venv/bin/python -I scripts/absent_check.py work/m4/NAME.obj`: functions whose strings/command names are not in the 1.000 exe
+     (ABSENT? = most likely added after 1.000: remove with a `// retail 1.000:` comment and a differences row; CHANGED? = a 1999 text,
+     read the retail neighbours with `retdata.py ADDR 0x100 --strings`). Then read what retail has at the next address (`retdis.py`).
+   - Member offsets 4 or 8 off over a whole run: `.venv/bin/python -I scripts/offset_pairs.py NAME` (where the shift starts),
+     `scripts/class_layout.py HEADER CLASS --range ...` (our member at that offset), `scripts/class_history.py CLASS` (retail size
+     per build). The member that moves is the one the 1999 class lacks or adds: a private header copy in `recon/include/`.
+   - A literal line number in an assert (`push 0xfe` vs `0xfd`) is `__LINE__`: add or remove one line above it.
+   - `__DATE__`/`__TIME__` in `_DATA`: write retail's text as literals (tedwindow: "Feb 20 1999", "17:09:39").
 2. **Before trusting a function name**, `.venv/bin/python -I scripts/vtable_check.py NAME`: the report places a function that
    differs by order and name, and it has been wrong (simTerrain: retail's `onAdd` was shown as `onSimRegisterTextureEvent`; names
    carried from 1.004 are guesses). A vtable slot is fixed by the class: `MOVED` = wrong placement or another virtual in 1999,
