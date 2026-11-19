@@ -1768,4 +1768,7 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   differ outside `.reloc`.
 - The other two projects' scripts (read in the snapshots): no destructive step outside their own folders; one trap (a move aimed at
   an existing folder merges into it). Safety sections added to both instruction pages and the exchange rules.
+- Last pass (both inbox indexes, every file read twice): `data/inbox_index.csv` 14,568 files all ok; `data/inbox2_index.csv` 4,236 files,
+  1 index entry wrong (a 2017 picture on `C:`, hashed wrong in the morning, fixed), 0 unstable. A fourth event, on the Windows drive:
+  it is not one disk. The counts reported from the morning's index stand (checked again after the fix).
 
