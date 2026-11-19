@@ -1677,3 +1677,11 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
   the listings and git. The archive agent's tracked `data/groups.csv` mixes persons and groups: first item of its plan page.
 - New tools: `inbox_index.py`, `inbox_nested.py`, `pe_debugdir.py`, `cs_reference_join.py` (HARNESS.md, last section). New cheap
   items in WORK_PACKAGES §4a: RemapArt from its own source, Tribes demo exe, console built-ins, `name_in_1000` check.
+
+## 2026-11-19, fourteenth session (2): second look at the inbox (owner added the SS.PW collection, SSP packs, own scripts)
+- 4,236 files, 25.9 GB, hashed in place (`data/inbox2_index.csv`), 768 nested archives listed (`data/inbox2_nested.csv`); report
+  `docs/INBOX_REVIEW_2026-11-19.md` §6. No new Dynamix build, source, debug information or compiler.
+- **Target confirmed by a second disc image:** `Starsiege.exe` inside `starsiegedisk1.iso` (SS.PW collection) has the sha256 of
+  `data/builds/Starsiege_1000_retail.exe` (`42569d34…`). The disc named "starsiege and starsiege tribes" holds no Tribes; its exe is
+  the Action Pack 1.004 exe.
+- The `simVolume.cpp` in the collection's `code/` folder equals the Tribes file; the other source files are the-flet copies.

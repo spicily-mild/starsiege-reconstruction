@@ -34,6 +34,11 @@ Already held by the reconstruction project, no need to fetch for it: the five Pl
 - On request: names found inside game files (credits, server and squad lists in scripts and recordings), each with file and
   offset, for the private register.
 
+## 3a. A collection the owner holds (seen 2026-11-19)
+The owner's SS.PW folder (4,028 files, 9.3 GB: installers and disc images, maps, skins, tools, books, music, recordings) has about
+3,180 files that are not in your snapshot by sha256. Ask the owner for it and take it in with your intake procedure; the
+reconstruction project has its index with hashes if you want to fetch only what is missing.
+
 ## 4. Keep as it is
 The manifest (date, source URL, path, bytes, sha256), the WARC files with indexes, the opt-out hook, the full-text index. Bring
 `docs/PLAN.md` up to date with `docs/HANDOFF.md` (file counts differ). For the next snapshot: the same single archive without

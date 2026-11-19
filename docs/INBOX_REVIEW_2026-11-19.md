@@ -69,3 +69,24 @@ them as 1.000 commands (column `name_in_1000`).
 
 ## 5. Plan pages for the owner to hand over
 `docs/AGENT_PLAN_ARCHIVE.md` and `docs/AGENT_PLAN_SCRIPTING.md` (one page each; neither quotes `recon/` or Tribes source).
+
+## 6. Second look, same day: the owner added files (indexed in place, nothing copied except five small source files)
+New in `C:\starsiege_inbox`: the folder `starsiege archive` (the owner's SS.PW collection, 4,028 files, 9.3 GB, and the same again
+as five zip files, 8.1 GB), `my scripts` (36 files, 2.6 GB: the owner's own maps and scripts, two SSP development packs of 1.3 GB
+each, a Nova beta), the SSP 7-1-2021 installer (555 MB) and server (folder and zip), `arrayFunctions.cs`, `duels.rar`.
+Index: `data/inbox2_index.csv` (4,236 files, 25.9 GB, hashed in place), nested members `data/inbox2_nested.csv` (768 archives,
+45,943 members; the five duplicate zips not listed), triage `work/triage/inbox2.csv`, summary `tables/inbox2_summary.csv`.
+Of the 4,232 new files, 1,053 (1.8 GB) are already in the first snapshot or the builds table by hash.
+
+| checked | result |
+|---|---|
+| `installers_and_iso/starsiegedisk1.iso` (a retail disc 1 image from another source than ours) | its `Starsiege.exe` has sha256 `42569d34…`, the same as `data/builds/Starsiege_1000_retail.exe`: **the target exe is confirmed by a second disc image** |
+| `installers_and_iso/starsiegeandstarsiegetribes.iso` | a Starsiege disc only (no Tribes on it); its `Starsiege.exe` equals the Action Pack 1.004 exe we hold |
+| the other installers and disc images | ATR 1 (Jan 21, Feb 6 1998), ATR 2, ATR 2.1 update, the demo, the Win2k update: already held by hash. Players Council and beta images: the same discs we hold in `data/iso` in other containers (`.mdf`), not re-extracted. `starsiege_complete.exe` (2015) and `starsiege_v1004b.exe` (2013) are community repacks (Clickteam installer), not unpacked |
+| `code/` | `g_bitmap.cpp`, `g_bitmap.h`, `remapart.cpp` equal the-flet copies; `simVolume.cpp` equals the Tribes file; `dual.h` is a script, not C. Copies in `data/inbox_picks/sspw_code/` |
+| 40 loose and 47 nested exes/dlls not seen before | community mods, installers, RAD video tools, memstar `mem.dll` builds, the SSP exes (community-patched): no Dynamix build, no debug information, no compiler |
+| development files inside archives | only `ConvTED.cpp`, `SQCGen.c`/`SQCFilter.c` (community tools) and the tool-pack copies of the three files above |
+
+Nothing here changes the reconstruction's inputs. What it is good for: the SS.PW collection is material for the archive agent
+(about 3,180 files it does not have by hash; its `intake-collection` skill fits), and `my scripts` with the `scripting/` documents
+(all 17 already in the scripting agent's snapshot) for the scripting agent. Both hand-overs are the owner's to make.
