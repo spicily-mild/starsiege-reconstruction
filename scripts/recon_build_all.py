@@ -39,7 +39,7 @@ def main():
     srcs = []
     for l in open(swaps):
         f = l.split()
-        if not f or l.startswith('#'): continue
+        if not f or l.startswith('#') or f[0].lower().endswith('.asm'): continue   # .asm: assembled by tools/check_state (TASM)
         p = os.path.join(ROOT, f[0])
         if os.path.isfile(p) and p not in srcs: srcs.append(p)
     shared = shared_key()

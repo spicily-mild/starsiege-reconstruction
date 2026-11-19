@@ -1968,3 +1968,16 @@ Backport skill step 1c holds the session's lessons (base-class change, maintaine
 `docs_checked.csv`, the archive manifest (262 of our files found) and 12 archive picks (sha256 verified). Owner: in this first
 in-game run only the logs (`got`, `evidence`) are correct; the `statement`/`result` interpretations are often wrong and are being
 corrected on their side. Not used as evidence here.
+
+## 2026-11-19, fifteenth session (7): 17 assembler modules swapped in; T1 done (status rows split at swapped edges)
+The TASM scan of the second session (`tables/asm_scan_retail.csv`) had found 26 segments byte-identical, but only `m_matf` was
+ever in the relink (hard-wired in `tools/check_state`). check_state now assembles any `.asm` line of `tools/swaps.txt` (same flags,
+include dirs Ml/Core/Dgfx/Ts3/Terrain; `scripts/recon_build_all.py` skips `.asm`). Swapped in: rn_persp (9,642 B code + 15,765 B
+data), rn_nptex, rn_nontx, rn_fill, b_blit, p_txrc, l_raster (Dgfx), ts_fast (Ts3), mipBlit (Terrain), m_trig, m_sqrt, m_mdiv,
+m_quatf, m_dot, m_base, m_fpuCW (Ml), g_cleara, g_bm. Modules whose data occurs several times swap without a data address (the
+delinker places it from the code's own references). g_timer was dropped: it has data that nothing places (11 bytes differed).
+`check_state --full` ALL CHECKS PASSED with 281 files; from source 40.93% of game code, 38.09% of game data (was 39.88% / 31.62%).
+**T1:** `scripts/ssdiff.py` `sync_relink` now splits a status row that crosses the start or end of a swapped range (no function
+spans two modules); 18 rows split, total bytes unchanged (2,828,288 B). Matching 40.174% -> 41.145% (1,141,485 B) with these swaps.
+Still open among the asm modules: p_rastdc (code identical, 1,712 B data not found), p_scane (code identical, 8,420 B data not
+found), and the modules not found at all (p_rastn, c_raster, rn_filln, r_raster, m_atan, m_atrig, ...): 1999 versions differ.

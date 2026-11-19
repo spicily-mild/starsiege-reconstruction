@@ -1,21 +1,21 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
 **Handoff (2026-11-19, end of the fifteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 263 recon files, identical to retail
+Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 281 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup/reconstruction/`.
 Nothing in progress. This session: gOGLSfc, gOGLFn, simLight whole, simObjectPersTags unparked (+25,184 B matching, 39.267% ->
 40.174%); a delinker bug fixed (BSS publics of swapped objects); gbase found to be a copy of Core base.cpp; new tools
-`class_vtable.py`, `reloc_diff.py` (PROGRESS_LOG fifteenth (1)-(5)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
+`class_vtable.py`, `reloc_diff.py`; 17 assembler modules swapped in and T1 done after the handoff (PROGRESS_LOG fifteenth (1)-(7)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 262 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 18:28, 263 swapped files): PASS, identical outside .reloc
-- from source: 263 files: 1113073 B = 40.12% of game code, 133287 B = 31.82% of game data from source
-- status table: functions: functional 59, lib 701, matching 5958, unstarted 6658
-- status table: BYTES matching: 1114552 of 2774280 reconstructable (40.174%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 280 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 18:50, 281 swapped files): PASS, identical outside .reloc
+- from source: 281 files: 1135472 B = 40.93% of game code, 159545 B = 38.09% of game data from source
+- status table: functions: functional 59, lib 701, matching 5985, unstarted 6649
+- status table: BYTES matching: 1141485 of 2774280 reconstructable (41.145%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 133, same order as retail: 132
+- reloc pages fully inside recon files 137, same order as retail: 136
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 
@@ -42,7 +42,8 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
 1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
    PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
-2. **T1 (WORK_PACKAGES):** split the status rows that lie partly in swapped code (largest 0x60bd00, ts_matRender); cheap credit.
+2. **Assembler leftovers:** p_rastdc and p_scane (code identical, data not found in retail: the 1999 tables differ; compare with
+   `retdata.py` at the address their code refers to), then the asm files not found at all (PROGRESS_LOG fifteenth (7)). T1 is done.
 3. **simVolumetric (35/40) and simCoordDB (38/42):** gaps beside BitSet16 locals (thirteenth (3)); findIntersections helper 0x57d484.
 4. **Starsiege-only files (the bulk of what is left, PRESERVATION_PLAN §5):** pick a class with `class_vtable.py CLASS` (its virtuals
    and sizes), then the method of M5b (E1). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)

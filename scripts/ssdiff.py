@@ -201,6 +201,22 @@ def sync_relink(st, log):
         if merged and lo <= merged[-1][1]: merged[-1] = (merged[-1][0], max(merged[-1][1], hi), merged[-1][2] + '+' + nm)
         else: merged.append((lo, hi, nm))
     rng = merged
+    # T1 (fifteenth session): a row that crosses the start or end of a swapped range cannot be one function (no function spans two
+    # modules); split it at that boundary so the part inside is credited and the rest stays as it was (rn_persp: 0x63d90e, 13,993 B,
+    # ran on into p_rastdc). The pieces keep the row's tu; their names are empty.
+    bounds = sorted({x for lo, hi, _ in rng for x in (lo, hi)}); nsplit = 0
+    for key in list(st):
+        r = st[key]
+        if r['status'] == 'lib': continue
+        a0 = int(r['addr'], 16); e0 = a0 + int(r['size'])
+        cuts = [x for x in bounds[bisect.bisect_right(bounds, a0):bisect.bisect_left(bounds, e0)]]
+        if not cuts: continue
+        pts = [a0] + cuts + [e0]; r['size'] = str(pts[1] - pts[0]); nsplit += 1
+        for lo, hi in zip(pts[1:], pts[2:]):
+            k = '%#x' % lo
+            if k in st: continue
+            st[k] = {f: '' for f in r}; st[k].update(addr=k, tu=r['tu'], size=str(hi - lo), status='unstarted', calls_only=0, attempts=0)
+    if nsplit: print('split %d rows at the edges of swapped ranges' % nsplit)
     starts = [r[0] for r in rng]; n = b = back = 0
     for r in st.values():
         if r['status'] == 'lib': continue
@@ -219,7 +235,7 @@ def sync_relink(st, log):
         if r['status'] == 'matching' or r['status'] == 'lib': continue
         if a in fun: r.update(status='functional', model='functional.csv'); nf += 1
         elif r['status'] == 'functional': r.update(status='unstarted', model='')
-    write_status(list(st.values()))
+    write_status(sorted(st.values(), key=lambda r: int(r['addr'], 16)))
     tb = sum(r[1] - r[0] for r in rng)
     print('synced from %s: %d swapped files (%d contiguous ranges), %d functions (%d B) inside them; file ranges total %d B (padding, communals and merged short functions included)%s'
           % (os.path.relpath(log, ROOT), nfiles, len(rng), n, b, tb, '; %d rows reset' % back if back else '') + ('; %d functional' % nf if nf else ''))

@@ -267,3 +267,21 @@ recon/gfx/code/gsdevice.cpp 635594 703f14
 recon/gfx/code/gOGLSfc.cpp 6461e8 70e560
 recon/gfx/code/gOGLFn.cpp 62fae8 7025c8
 recon/simobjects/code/simLight.cpp 5a8a08 6f4fa0
+recon/gfx/code/rn_persp.asm 63d564 7099f4
+recon/gfx/code/rn_nontx.asm 63c2e4
+recon/gfx/code/rn_nptex.asm 63c52c 7099c0
+recon/ml/code/m_trig.asm 64f40c 70e950
+recon/ts3/code/ts_fast.asm 602e18
+recon/terrain/code/mipBlit.asm 5e9380
+recon/ml/code/m_sqrt.asm 64f3b8
+recon/ml/code/m_mdiv.asm 64dbe8
+recon/ml/code/m_quatf.asm 64f34c
+recon/ml/code/m_dot.asm 64d3ec
+recon/ml/code/m_base.asm 64add8
+recon/ml/code/m_fpuCW.asm 64d68c
+recon/gfx/code/g_cleara.asm 63a4e4
+recon/gfx/code/g_bm.asm 64986c
+recon/gfx/code/b_blit.asm 63a530
+recon/gfx/code/rn_fill.asm 63be1c
+recon/gfx/code/p_txrc.asm 6393e0
+recon/gfx/code/l_raster.asm 645680
