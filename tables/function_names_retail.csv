@@ -422,7 +422,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x41c340,288,,,,0x41eab0,gap [size 288/288],
 0x41c460,188,,,,0x41ebd0,gap [size 188/188],
 0x41c51c,200,,,,0x41ec8c,gap [size 200/200],
-0x41c5e4,1096,,,,0x41ed54,strings,
+0x41c5e4,1096,PlayerManager::updateScores,recon:guess: polls $ScoreBoard::*ColumnFunction (missionStdLib.cs initScoreBoard); recon PlayerManager_wip.cpp; functional,40,0x41ed54,strings,
 0x41ca2c,156,,,,0x41f19c,gap [size 156/156],
 0x41cac8,504,fire_onMissionStart,carried:script-callback,60,0x41f238,gap [size 504/504],
 0x41ccc0,200,,,,0x41f430,gap [size 200/200],
@@ -459,42 +459,42 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x420d6c,116,,,,0x4235a4,strings,
 0x420de0,84,,,,0x423618,gap [size 84/84],
 0x420e34,348,,,,0x42366c,gap [size 348/348],
-0x420f90,8,GameStatusEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4237c8,vtable GameStatusEvent#5 [same-size],GameStatusEvent#5
-0x420f98,8,PlayerResumeEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4237d0,vtable PlayerResumeEvent#5 [same-size],PlayerResumeEvent#5
-0x420fa0,8,ServerPriorityMessageEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4237d8,vtable ServerPriorityMessageEvent#5 [same-size],ServerPriorityMessageEvent#5
+0x420f90,8,GameStatusEvent::getClass,recon:exact recon (PlayerManager_p1); returns &t; carried name was GameStatusEvent::Persistent::Base_vfunc_5,90,0x4237c8,vtable GameStatusEvent#5 [same-size],GameStatusEvent#5
+0x420f98,8,PlayerResumeEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was PlayerResumeEvent::Persistent::Base_vfunc_5,90,0x4237d0,vtable PlayerResumeEvent#5 [same-size],PlayerResumeEvent#5
+0x420fa0,8,ServerPriorityMessageEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was ServerPriorityMessageEvent::Persistent::Base_vfunc_5,90,0x4237d8,vtable ServerPriorityMessageEvent#5 [same-size],ServerPriorityMessageEvent#5
 0x420fa8,84,ServerPriorityMessageEvent::unpack,carried:vtable-override,80,0x4237e0,vtable ServerPriorityMessageEvent#7 [same-size],ServerPriorityMessageEvent#7
 0x420ffc,92,ServerPriorityMessageEvent::pack,carried:vtable-override,80,0x423834,vtable ServerPriorityMessageEvent#6 [same-size],ServerPriorityMessageEvent#6
-0x421058,8,MissionEndNotifyEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423890,vtable MissionEndNotifyEvent#5 [same-size],MissionEndNotifyEvent#5
-0x421060,176,,,,0x423898,gap [size 176/176],
+0x421058,8,MissionEndNotifyEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was MissionEndNotifyEvent::Persistent::Base_vfunc_5,90,0x423890,vtable MissionEndNotifyEvent#5 [same-size],MissionEndNotifyEvent#5
+0x421060,176,MissionEndNotifyEvent::MissionEndNotifyEvent,recon:exact recon; vtable store of the class,90,0x423898,gap [size 176/176],
 0x421110,112,MissionEndNotifyEvent::unpack,carried:vtable-override,80,0x423948,vtable MissionEndNotifyEvent#7 [same-size],MissionEndNotifyEvent#7
 0x421180,104,MissionEndNotifyEvent::pack,carried:vtable-override,80,0x4239b8,vtable MissionEndNotifyEvent#6 [same-size],MissionEndNotifyEvent#6
-0x4211e8,8,VehicleCreateRequestEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423a20,vtable VehicleCreateRequestEvent#5 [same-size],VehicleCreateRequestEvent#5
+0x4211e8,8,VehicleCreateRequestEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was VehicleCreateRequestEvent::Persistent::Base_vfunc_5,90,0x423a20,vtable VehicleCreateRequestEvent#5 [same-size],VehicleCreateRequestEvent#5
 0x4211f0,64,VehicleCreateRequestEvent::unpack,carried:vtable-override,80,0x423a28,vtable VehicleCreateRequestEvent#7 [same-size],VehicleCreateRequestEvent#7
 0x421230,28,VehicleCreateRequestEvent::pack,carried:vtable-override,80,0x423a68,vtable VehicleCreateRequestEvent#6 [same-size],VehicleCreateRequestEvent#6
-0x42124c,8,PlayerSuicideEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423a84,vtable PlayerSuicideEvent#5 [same-size],PlayerSuicideEvent#5
+0x42124c,8,PlayerSuicideEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was PlayerSuicideEvent::Persistent::Base_vfunc_5,90,0x423a84,vtable PlayerSuicideEvent#5 [same-size],PlayerSuicideEvent#5
 0x421254,52,PlayerSuicideEvent::unpack,carried:vtable-override,80,0x423a8c,vtable PlayerSuicideEvent#7 [same-size],PlayerSuicideEvent#7
 0x421288,56,PlayerSuicideEvent::pack,carried:vtable-override,80,0x423ac0,vtable PlayerSuicideEvent#6 [same-size],PlayerSuicideEvent#6
-0x4212c0,8,PlayerSelectVehicleEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423af8,vtable PlayerSelectVehicleEvent#5 [same-size],PlayerSelectVehicleEvent#5
+0x4212c0,8,PlayerSelectVehicleEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was PlayerSelectVehicleEvent::Persistent::Base_vfunc_5,90,0x423af8,vtable PlayerSelectVehicleEvent#5 [same-size],PlayerSelectVehicleEvent#5
 0x4212c8,168,PlayerSelectVehicleEvent::PlayerSelectVehicleEvent,carried:code-analysis,80,0x423b00,gap [size 168/168],
-0x421370,72,PlayerManager::postSelectVehicle,carried:code-analysis,55,0x423ba8,gap [size 72/72],
+0x421370,72,PlayerSelectVehicleEvent::post,recon:guess: static post() after the ctor as in Tribes events; was PlayerManager::postSelectVehicle (55); carried name was PlayerManager::postSelectVehicle,50,0x423ba8,gap [size 72/72],
 0x4213b8,164,PlayerSelectVehicleEvent::unpack,carried:code-analysis,85,0x423bf0,vtable PlayerSelectVehicleEvent#7 [same-size],PlayerSelectVehicleEvent#7
 0x42145c,116,PlayerSelectVehicleEvent::pack,carried:code-analysis,85,0x423c94,vtable PlayerSelectVehicleEvent#6 [same-size],PlayerSelectVehicleEvent#6
-0x4214d0,8,MissionInfoEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423d08,vtable MissionInfoEvent#5 [same-size],MissionInfoEvent#5
-0x4214d8,120,,,,0x423d10,gap [size 120/120],
+0x4214d0,8,MissionInfoEvent::getClass,recon:exact recon (PlayerManager_p1); carried name was MissionInfoEvent::Persistent::Base_vfunc_5,90,0x423d08,vtable MissionInfoEvent#5 [same-size],MissionInfoEvent#5
+0x4214d8,120,MissionInfoEvent::MissionInfoEvent,recon:exact recon (PlayerManager_p3; unswapped); vtable store,90,0x423d10,gap [size 120/120],
 0x421550,84,MissionInfoEvent::unpack,carried:vtable-override,80,0x423d88,vtable MissionInfoEvent#7 [same-size],MissionInfoEvent#7
 0x4215a4,92,MissionInfoEvent::pack,carried:vtable-override,80,0x423ddc,vtable MissionInfoEvent#6 [same-size],MissionInfoEvent#6
-0x421600,8,PlayerInfoEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x423e38,vtable PlayerInfoEvent#5 [same-size],PlayerInfoEvent#5
-0x421608,184,,,,0x423e40,gap [size 184/184],
+0x421600,8,PlayerInfoEvent::getClass,recon:exact recon (PlayerManager_p2); carried name was PlayerInfoEvent::Persistent::Base_vfunc_5,90,0x423e38,vtable PlayerInfoEvent#5 [same-size],PlayerInfoEvent#5
+0x421608,184,PlayerInfoEvent::PlayerInfoEvent,recon:exact recon (PlayerManager_p3; unswapped); vtable store,90,0x423e40,gap [size 184/184],
 0x4216c0,164,PlayerInfoEvent::unpack,carried:vtable-override,80,0x423ef8,vtable PlayerInfoEvent#7 [same-size],PlayerInfoEvent#7
 0x421764,192,PlayerInfoEvent::pack,carried:vtable-override,80,0x423f9c,vtable PlayerInfoEvent#6 [same-size],PlayerInfoEvent#6
-0x421824,8,PlayerAddEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x42405c,vtable PlayerAddEvent#5 [same-size],PlayerAddEvent#5
-0x42182c,60,,,,0x424064,gap [size 60/60],
-0x421868,192,,,,0x4240a0,gap [size 192/192],
+0x421824,8,PlayerAddEvent::getClass,recon:exact recon (PlayerManager_p3); carried name was PlayerAddEvent::Persistent::Base_vfunc_5,90,0x42405c,vtable PlayerAddEvent#5 [same-size],PlayerAddEvent#5
+0x42182c,60,PlayerAddEvent::PlayerAddEvent,recon:exact recon; Tribes MainPlayerManager.cpp sibling,90,0x424064,gap [size 60/60],
+0x421868,192,PlayerAddEvent::post,recon:exact recon; Tribes MainPlayerManager.cpp sibling,85,0x4240a0,gap [size 192/192],
 0x421928,216,PlayerAddEvent::pack,carried:vtable-override,80,0x424160,vtable PlayerAddEvent#6 [same-size],PlayerAddEvent#6
 0x421a00,184,PlayerAddEvent::unpack,carried:vtable-override,80,0x424238,vtable PlayerAddEvent#7 [same-size],PlayerAddEvent#7
-0x421ab8,8,PlayerRemoveEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4242f0,vtable PlayerRemoveEvent#5 [same-size],PlayerRemoveEvent#5
-0x421ac0,60,,,,0x4242f8,gap [size 60/60],
-0x421afc,64,,,,0x424334,callee of 0x41fd8c [same-size],
+0x421ab8,8,PlayerRemoveEvent::getClass,recon:exact recon (PlayerManager_p3); carried name was PlayerRemoveEvent::Persistent::Base_vfunc_5,90,0x4242f0,vtable PlayerRemoveEvent#5 [same-size],PlayerRemoveEvent#5
+0x421ac0,60,PlayerRemoveEvent::PlayerRemoveEvent,recon:exact recon; Tribes sibling,90,0x4242f8,gap [size 60/60],
+0x421afc,64,PlayerRemoveEvent::post,recon:exact recon; Tribes sibling,85,0x424334,callee of 0x41fd8c [same-size],
 0x421b3c,36,PlayerRemoveEvent::pack,carried:vtable-override,80,0x424374,vtable PlayerRemoveEvent#6 [same-size],PlayerRemoveEvent#6
 0x421b60,40,PlayerRemoveEvent::unpack,carried:vtable-override,80,0x424398,vtable PlayerRemoveEvent#7 [same-size],PlayerRemoveEvent#7
 0x421b88,8,PlayerReadyEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x4243c0,vtable PlayerReadyEvent#5 [same-size],PlayerReadyEvent#5

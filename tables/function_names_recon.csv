@@ -1,0 +1,21 @@
+addr,name,confidence,evidence
+0x420f90,GameStatusEvent::getClass,90,exact recon (PlayerManager_p1); returns &t
+0x420f98,PlayerResumeEvent::getClass,90,exact recon (PlayerManager_p1)
+0x420fa0,ServerPriorityMessageEvent::getClass,90,exact recon (PlayerManager_p1)
+0x421058,MissionEndNotifyEvent::getClass,90,exact recon (PlayerManager_p1)
+0x421060,MissionEndNotifyEvent::MissionEndNotifyEvent,90,exact recon; vtable store of the class
+0x4211e8,VehicleCreateRequestEvent::getClass,90,exact recon (PlayerManager_p1)
+0x42124c,PlayerSuicideEvent::getClass,90,exact recon (PlayerManager_p1)
+0x4212c0,PlayerSelectVehicleEvent::getClass,90,exact recon (PlayerManager_p1)
+0x421370,PlayerSelectVehicleEvent::post,50,guess: static post() after the ctor as in Tribes events; was PlayerManager::postSelectVehicle (55)
+0x4214d0,MissionInfoEvent::getClass,90,exact recon (PlayerManager_p1)
+0x4214d8,MissionInfoEvent::MissionInfoEvent,90,"exact recon (PlayerManager_p3, unswapped); vtable store"
+0x421600,PlayerInfoEvent::getClass,90,exact recon (PlayerManager_p2)
+0x421608,PlayerInfoEvent::PlayerInfoEvent,90,"exact recon (PlayerManager_p3, unswapped); vtable store"
+0x421824,PlayerAddEvent::getClass,90,exact recon (PlayerManager_p3)
+0x42182c,PlayerAddEvent::PlayerAddEvent,90,exact recon; Tribes MainPlayerManager.cpp sibling
+0x421868,PlayerAddEvent::post,85,exact recon; Tribes MainPlayerManager.cpp sibling
+0x421ab8,PlayerRemoveEvent::getClass,90,exact recon (PlayerManager_p3)
+0x421ac0,PlayerRemoveEvent::PlayerRemoveEvent,90,exact recon; Tribes sibling
+0x421afc,PlayerRemoveEvent::post,85,exact recon; Tribes sibling
+0x41c5e4,PlayerManager::updateScores,40,"guess: polls $ScoreBoard::*ColumnFunction (missionStdLib.cs initScoreBoard); recon PlayerManager_wip.cpp, functional"

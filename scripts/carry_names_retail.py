@@ -33,3 +33,5 @@ with open(T('function_names_retail.csv'), 'w', newline='') as fh:
         w.writerow([f['start'], f['size'], m['best_name'] if m else '', 'carried:' + m['method'] if m else '',
                     m['confidence'] if m else '', p[0] if p else '', p[1] if p else '', v])
 print('%d retail functions; %d carry a 1.004 name; %d are in a retail-RTTI vtable (own slot)' % (len(funcs), n_named, n_vt))
+import subprocess as _sp   # names from reconstruction work win over carried ones (tables/function_names_recon.csv)
+_sp.run([sys.executable, '-I', os.path.join(ROOT, 'scripts', 'apply_recon_names.py')], check=True)

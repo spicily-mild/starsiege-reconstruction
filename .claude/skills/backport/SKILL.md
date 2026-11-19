@@ -109,3 +109,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
 
 **Partial files** (`docs/HARNESS.md`, last section): when only some functions of a file match, swap the matching contiguous run as
 `<file>_pN.cpp` with its own `_TEXT` address; the rest stays delinked. Cut at function starts.
+
+**Names from reconstruction:** when a matched function's name is established (or guessed) by the work, add a row to
+`tables/function_names_recon.csv` (`addr, name, confidence, evidence`) and run `python3 -I scripts/apply_recon_names.py`; a
+regenerated `function_names_retail.csv` keeps them.

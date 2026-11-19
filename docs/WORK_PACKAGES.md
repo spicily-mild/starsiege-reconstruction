@@ -138,7 +138,7 @@ rows, retail-address tables, parallel-agent settings, handoff-doc fold, class hi
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused, so low priority) | row filled or reason given |
 | retail tables | DONE 2026-11-18: 14 tables have `_retail` copies (`scripts/retail_tables.py`); function columns map well, sites inside changed functions less (e.g. definition_fields 25/445, ted call sites 0/84): improving those needs instruction-level alignment | - |
 | check_state speed | cache the delinked library parts (STATUS: could halve `--full` again) | same verdict lines, time measured |
-| guessed names | names with confidence < 50 in recon comments that the 1999 `.cs` scripts or strings can now confirm | name and evidence logged |
+| guessed names | names from reconstruction go in `tables/function_names_recon.csv` (applied by `scripts/apply_recon_names.py`, also run by `carry_names_retail.py`); 20 pilot names in. Still open: low-confidence names the `.cs` scripts or strings can confirm | name and evidence logged |
 | split map fixes | DONE 2026-11-18 as a table: `tables/split_verified.csv` (230 files, written by `check_state --full` via `scripts/split_verified.py`) overrides `split_map.csv` where they disagree (179 of 230 swaps did); rewriting split_map rows themselves is not cheap | - |
 
 ## 4. Noted, not packaged
