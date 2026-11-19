@@ -1827,3 +1827,15 @@ Reports: `recon/notes/parallel_run_2026-11-18_reports.json`. The method works: u
 - A pasted command lost its last ` .` and the verifier crashed with an IndexError; the shared tools now say "needs a value (was the end
   of the command lost when it was pasted?)" instead.
 
+## 2026-11-19, fourteenth session (14): the archive project's first drop; its request A-001 fixed a data-loss trap in the protocol
+- Started by the owner in `/home/olli/claude/starsiege-preservation`; it took in the SS.PW collection and dropped 14 files (check ok).
+- **A-001 (archive project):** on the Windows drive `manifest.csv` and `MANIFEST.csv` are one file: writing the drop's `MANIFEST.csv`
+  overwrote its capture manifest (it recovered by moving it to `tables/`). Fixed here: agreed name `capture_manifest.csv`;
+  `exchange_manifest.py` refuses a file that clashes with a protocol file or another file ignoring case; `exchange_check.py` reports
+  it as an ERROR; `export_for_agents.py` refuses such a list; README rule 2. `safe_copy.py` and `backup_data.py` were already safe
+  against it (an existing file of another content is reported, never overwritten).
+- Imported: the capture manifest (11,551 entries; `tables/build_provenance.csv` now 259 of our files with source and date); 10 picks
+  into `data/inbox_picks/from_archive/` (7 already held here; new: `Matilda.txt` (Matilda 3.21 user documentation, "for Starsiege
+  TRIBES"), two ZED editing notes). R-006 (no `.pdb`/`.map`/`.tds` in its archive), R-007, R-008, R-009 done; R-005 (Tribes zips) and
+  R-011 (complete copies of the four cut-short archives) still open.
+
