@@ -3,13 +3,18 @@
 **Handoff (2026-11-19, end of the fifteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
 Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 281 recon files, identical to retail
 outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup/reconstruction/`.
-Nothing in progress. This session: gOGLSfc, gOGLFn, simLight whole, simObjectPersTags unparked (+25,184 B matching, 39.267% ->
-40.174%); a delinker bug fixed (BSS publics of swapped objects); gbase found to be a copy of Core base.cpp; new tools
-`class_vtable.py`, `reloc_diff.py`; 17 assembler modules swapped in and T1 done after the handoff (PROGRESS_LOG fifteenth (1)-(7)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
+Nothing in progress. This session (PROGRESS_LOG fifteenth (1)-(12)): gOGLSfc, gOGLFn, simLight whole, simObjectPersTags unparked;
+17 assembler modules swapped in (check_state assembles `.asm` lines); T1 done; delinker BSS-publics fix; tools `class_vtable.py`,
+`reloc_diff.py`; simInteriorShape all 72 functions EXACT but parked on template order; p_rastdc/p_scane parked (owner question 4).
+Matching 39.267% -> 41.145%. Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
+**Role (owner, 2026-11-19): this project is the reconstruction agent only (the binaries), one of three peers; the archive handles
+lost media, the scripting project is a tool for making projects within the original game. Do not plan or set rules for them; answer
+their requests and serve file requests; decisions about all three are the owner's.** Exchange rules 1 and 8 were corrected by the
+owner: everything is available to all three, read in place or copied (same machine); only nothing from `tribes/`/`recon/` leaves it.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 280 active, 6 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 19:03, 281 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-19 19:24, 281 swapped files): PASS, identical outside .reloc
 - from source: 281 files: 1135472 B = 40.93% of game code, 159545 B = 38.09% of game data from source
 - status table: functions: functional 59, lib 701, matching 5985, unstarted 6649
 - status table: BYTES matching: 1141485 of 2774280 reconstructable (41.145%); libraries (linked from the original .lib) 54008 B excluded
@@ -63,7 +68,8 @@ guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\c
 **Exchange:** `from_scripting/ingame_results.csv` (R-004, first in-game test run on 1.004) imported as
 `tables/from_scripting_ingame_results.csv`. **Owner, 2026-11-19: in this first run only the logs (`got`, `evidence`) are right; the
 `statement`/`result` interpretations are often wrong** (the test script made wrong assumptions; the owner is correcting it).
-Never cite those two columns as evidence; wait for the corrected run. No requests open for us.
+Never cite those two columns as evidence; wait for the corrected run. A-002 answered (rules 1 and 8); it stays `open` until the
+archive project marks it. Requests can arrive mid-session: run `exchange_check.py` again before a handoff.
 
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?

@@ -2020,3 +2020,9 @@ and §8, AGENT_PLAN_ARCHIVE; answer exported.
 ## 2026-11-19, fifteenth session (12): one machine
 Owner: all three projects share this machine. README rule 8 and COLLABORATION §6: Tribes source and recon/ may be read in place by
 the other projects; the copyright rule (nothing from them leaves this machine) is unchanged; they are not copied into the exchange.
+
+## 2026-11-19, fifteenth session (13): roles; handoff
+Owner: "you are only the reconstruction agent, not the orchestrator. You handle binaries, the archive handles lost media, and
+scripting is a tool for making projects within the original game." COLLABORATION §1 states the three peer roles; §2/§7 keep the
+exchange text and tools as a service that records the owner's decisions; AGENT_PLAN_ARCHIVE/SCRIPTING marked superseded (records,
+not instructions; export labels changed). Handoff: check_state --full ALL CHECKS PASSED, 281 files, 41.145%.

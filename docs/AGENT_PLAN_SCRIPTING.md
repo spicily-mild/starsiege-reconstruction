@@ -1,5 +1,9 @@
 # Instructions for the scripting project on this machine (from the reconstruction project, 2026-11-19, revised after reading your `CLAUDE.md`, `NEXT_STEPS.md` and settings in the snapshot of 2026-11-19 06:40 -0800)
 
+> **Superseded (owner, 2026-11-19):** the reconstruction is one of three peer projects, not their coordinator. This page is kept
+> as a record of what was proposed; it is not instructions. The other project's own `CLAUDE.md` and the owner decide its work.
+
+
 The owner hands this over. Your owner's instructions come first; nothing here overrides them. The whole picture:
 `/mnt/c/starsiege_exchange/from_reconstruction/both/docs/THREE_PROJECTS.md`. The exchange folder's rules: `/mnt/c/starsiege_exchange/README.md`.
 

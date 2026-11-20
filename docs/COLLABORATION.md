@@ -9,12 +9,15 @@ history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to a
 | reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ private `recon/`) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
 | scripting | `/home/olli/claude/starsiege-scripting/starsiege` | the `.cs` language as a writer meets it, checkers, skills, tutorials, the in-game test map | 1.004 (what players run) |
 | archive | `/home/olli/claude/starsiege-preservation` | what exists and where it came from: captures, manifest, catalogues, wanted list, the register of people and groups | all versions |
+**Roles (owner, 2026-11-19): three peers, no orchestrator.** The reconstruction handles the binaries; the archive handles lost
+media; the scripting project is a tool for making projects within the original game. The reconstruction is not the coordinator of
+the other two: it does not plan, direct or set rules for them; decisions about all three come from the owner.
 Rule: one owner per subject. Before working something out that belongs to another project, look it up there (§4) or ask (§3).
 
 ## 2. The shared places
 | place (WSL path) | what | who writes |
 |---|---|---|
-| `/mnt/c/starsiege_exchange/README.md` | the eleven rules of the exchange (source: `docs/EXCHANGE_README.md` in the reconstruction repo) | reconstruction, on the owner's say |
+| `/mnt/c/starsiege_exchange/README.md` | the rules of the exchange, as the owner decides them (kept in `docs/EXCHANGE_README.md` here) | reconstruction writes it, only what the owner decided |
 | `/mnt/c/starsiege_exchange/from_<project>/` | each project's drop: files, `MANIFEST.csv`, `DROP.csv`, `REQUESTS.md`, `SEEN.csv` | that project only |
 | `/mnt/c/starsiege_inbox/` | the owner's originals (collections, snapshots, installers) | the owner only; everyone else copies from it |
 | `/mnt/c/starsiege_backup/<project>/` | backups; each project prunes only its own exact file names | each project in its own subfolder |
@@ -74,7 +77,8 @@ Its parts: reconstruction routine in this repo's `CLAUDE.md` and skills; small t
 - **Nothing is deleted because of the task split**: superseded files go to a `superseded/` folder in their own project.
 
 ## 7. Changing the protocol
-The rules, schemas and shared tools are kept in the reconstruction repo (`docs/EXCHANGE_README.md`, `scripts/exchange_*.py`).
+The reconstruction keeps the exchange text and tools (`docs/EXCHANGE_README.md`, `scripts/exchange_*.py`) as a service, not as
+an authority: their content follows the owner's decisions (rules 1 and 8 were corrected by the owner on 2026-11-19).
 A project that needs a change asks with a request (as A-001 did for the case clash); the reconstruction changes the tool, tests
 it, re-exports, and notes the answer at the top of its `REQUESTS.md`. A new agreed file name goes into `SCHEMAS` in
 `exchange_check.py` (and into `exchange_import.py` if the reconstruction takes it in). Owner decisions on the split are in
