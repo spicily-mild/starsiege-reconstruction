@@ -1,0 +1,76 @@
+addr,n,bytes,verdict,checks,note
+0x4e404c,1,35,swapped,1,classes.csv bytes 492 wrong (real 35 B); file under int/code/ because port_file needs a code/ dir
+0x50050c,2,97,swapped,3,first try failed: class name SimGui::TSControl collided with a real swapped symbol (vtable slots resolved to my functions); renamed to HiddenButtonG; real bytes 97 not 344
+0x50abec,4,264,swapped,1,real names SimGui::HudForceExitButton + HudButton callees
+0x4f4fa4,1,256,swapped,1,class named AnimateBMAG (real AnimateBMA exists)
+0x4e2c90,2,244,swapped,2,port_file shows UNPLACED (bytes ambiguous in retail; funcdiff 100% for both) so the swaps line was added by hand; check_state passed
+0x4e3984,1,34,swapped,1,real size 34 B not 224; UNPLACED in port_file (ambiguous bytes) so swaps line added by hand; code identical
+0x4453a4,1,49,swapped,1,real size 49 B
+0x4be338,2,184,swapped,1,base SimGui::BitmapCtrl real names
+0x4d73ac,3,156,swapped,1,real size 156 B (3x52); SimResource::loadByTag + ResourceManager::unlock real names
+0x4e7d08,2,152,swapped,1,
+0x5e6d4c,1,129,swapped,1,
+0x40f84c,1,122,swapped,1,
+0x4e99d8,2,112,swapped,1,
+0x4616dc,2,105,swapped,2,base SimEvent real names (vptr pad, no virtuals)
+0x4d74c8,2,104,skip,2,ILINK32 drops dead gap g16 0x4d7448-0x4d74c8 (trap 17) once this swap borders it; function itself EXACT
+0x4e77a0,1,103,swapped,2,const long in _write signature (mangled xl)
+0x500820,3,101,skip,0,retail calls SimGui::Control::resize (2 Point2I refs) with no argument setup (eax only); no matching C++ call (editResized/setFont parts were SAME-SHAPE)
+0x501460,3,101,skip,0,same as 0x500820: retail calls SimGui::Control::resize with eax=this only (no Point2I args), no matching C++ call
+0x50c8bc,1,97,swapped,1,
+0x58b0a8,4,95,swapped,1,SimObject real base (addToSet/onAdd/onDeleteNotify); left1 processEvent form
+0x50c780,1,89,swapped,1,
+0x4dbf80,1,78,swapped,1,inline read(int*) wrapper needed for retail codegen; SimGui::SimpleText::read real
+0x501068,1,78,swapped,1,class renamed PaletteCtrlTag_g (PaletteCtrl_g name taken by 0x4dbf80)
+0x501ca0,1,78,swapped,1,
+0x4dd49c,2,77,swapped,1,ComboBox run; SimManager/SimSet/SimObject real names
+0x66091c,1,70,swapped,1,virtual leaveContainer defined as non-virtual leaveContainerG (no vtable)
+0x4f49dc,1,67,swapped,1,
+0x5aed14,1,67,swapped,2,stricmp declared __cdecl (first try in register convention differed)
+0x49a170,1,64,swapped,1,real size 64 (classes bytes 65); port_file UNPLACED (shape occurs elsewhere), swaps line added by hand
+0x4e7718,1,64,skip,3,callers GuiCellList_4e7d08 and GuiCompList_4e99d8 (and retail s-objects) reference 0x4e7718 under two names (BitmapBoxParent__write free fn; GuiContainer::write); one definition cannot satisfy both
+0x629fc8,1,62,swapped,1,
+0x4e3280,1,61,swapped,1,
+0x628544,1,61,swapped,1,
+0x443a4c,1,58,swapped,2,switch case lines reordered (0x494 before 0x493) to match retail block layout; port_file UNPLACED, swaps line by hand
+0x4dc8c0,1,58,swapped,1,SimSet::onDeleteNotify(SimObject*) declared real; swaps by apply
+0x4c3e08,1,55,swapped,1,real size 55 (classes bytes 56)
+0x43b1c4,1,64,swapped,1,real size 64 (classes bytes 53); __stdcall as in twin
+0x446fc4,1,49,swapped,1,real size 49 (classes bytes 52)
+0x479fbc,1,49,swapped,2,class EditControl_g renamed EditControl_gG (EditControlSel_4453a4 defines EditControl_g::selectionContains: linked to the other copy)
+0x50dc4c,1,49,swapped,1,real size 49 (classes bytes 52)
+0x4e0308,1,48,swapped,1,real class SimGui::SimpleText::onAdd declared minimally
+0x5649a4,1,48,skip,1,retail is Borland inline strcpy (repne scasb + rep movsd); compiled call to strcpy places at 0x64d678 (17 B), not this address
+0x44cc30,1,47,swapped,2,SimObject::processEvent(const SimEvent*) real name; case lines reordered (0x40a first) to match retail block layout; port_file UNPLACED (shape repeats), swaps by hand
+0x559674,1,47,swapped,1,default calls real SimObject::processEvent; retail case order = source order
+0x45c808,1,46,swapped,1,real size 46 (classes bytes 46? status 48); plain cdecl compare
+0x62aa08,1,45,swapped,1,
+0x4f59c0,2,44,swapped,1,two functions (ChatController 0x4f59c0 and EventManager 0x4f59d8, 22 B each); port_file UNPLACED (shape repeats), swaps by hand; callees real names removeObject and SimSet::onDeleteNotify
+0x51f820,1,43,swapped,1,base call qualified (SimObject_g::onAdd, delinked)
+0x6261bc,1,40,swapped,3,real name GFXGlideDevice::create (caller gdmanag.cpp; file renamed GFXGlideDevice_6261bc.cpp); HWND as struct HWND__ pointer so the mangled name matches; port_file UNPLACED (shape repeats), swaps by hand
+0x419a58,1,39,swapped,1,real callees SimObject::clearNotify and deleteNotify (swapped simBase.cpp), declared minimally
+0x45c3a8,2,39,swapped,1,
+0x4ddc88,1,39,swapped,1,port_file UNPLACED (bytes occur twice); swaps line by hand; Control base padded to 0x6c so the Responder base is at +0x6c; no virtual specifiers
+0x626e3c,1,38,swapped,1,bytes 39 in classes.csv; function 38 B (status 40); no callees
+0x44fb18,2,38,swapped,1,callee SimShapeGroupRep::_addObject(SimObject*) forwards the argument (edx untouched); port UNPLACED (occurs twice); swaps by hand
+0x49a5f0,1,37,swapped,1,
+0x4dde90,1,35,swapped,1,port UNPLACED (bytes occur twice); funcdiff identical; swaps by hand; same Slider_g layout as 4ddc88
+0x4f2838,1,35,swapped,1,
+0x553738,1,35,swapped,1,destructor; port UNPLACED (shape occurs 9 times); funcdiff identical; swaps by hand
+0x62bc50,1,35,swapped,1,port UNPLACED (shape occurs 3 times); funcdiff identical; swaps by hand; name nextPow2 guessed from twin
+0x493170,1,34,swapped,1,base call SimObject::processEvent(const SimEvent*) is real (simBase.cpp); port UNPLACED (occurs twice); funcdiff identical; swaps by hand
+0x4dd3b8,1,34,swapped,1,setText virtual slot 65 declared only (no vtable); port WHOLE
+0x4f52f4,1,33,swapped,1,bytes 34 in classes.csv; function 33 B; callee real SimGui::Control::renderChildControls; port UNPLACED (occurs twice); funcdiff identical; swaps by hand
+0x660584,1,33,swapped,1,
+0x53b188,1,32,swapped,1,file named MainMenuDelegate_g; twin similarity 87.0 but EXACT in port; callee SimObject::processEvent real
+0x43760c,1,31,swapped,1,port WHOLE first try
+0x626220,1,31,swapped,1,bytes 32 in classes.csv; function 31 B; delete via virtual dtor (no virtual defined); port UNPLACED (occurs twice); funcdiff identical; swaps by hand
+0x4095a8,1,30,swapped,1,port UNPLACED (occurs twice); funcdiff identical; swaps by hand
+0x48f368,1,30,swapped,1,port UNPLACED (occurs twice); funcdiff identical; swaps by hand
+0x4e2f90,1,30,swapped,1,onKeyDown virtual slot 59 declared only (no vtable); port UNPLACED (occurs 5 times); funcdiff identical; swaps by hand
+0x4e71fc,1,30,swapped,1,onKeyDown slot 59 declared only; port UNPLACED (occurs 5 times); funcdiff identical; swaps by hand
+0x4ed474,1,30,swapped,1,same vtable-slot pattern (slot 59; root +0x80; responder +0x6c); port UNPLACED (x5); funcdiff identical; swaps by hand
+0x4f7ffc,1,30,swapped,1,renamed ArrayCtrlB_g (ArrayCtrl_g is in the 4e71fc file); port UNPLACED (x5); funcdiff identical; swaps by hand
+0x5c9940,1,30,swapped,2,first try used slot 59; retail call is [eax+0xdc] = slot 55 (virtuals before onKeyDown); fixed (fix try 1) and passed
+0x423234,1,29,skip,2,dead code: ILINK32 drops the object (nothing references it; HANDOFF_MATCHING trap 17); swap removed; file deleted
+0x4d63d4,1,29,swapped,1,twin comment said DebugBreak body mismatch; port EXACT with the trace body (cdecl)
