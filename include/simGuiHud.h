@@ -1,0 +1,306 @@
+//------------------------------------------------------------------------------
+// Reconstruction (retail 1.000), Starsiege-only. Private header of simGuiHud*.cpp (nothing else includes it): the layout of
+// SimGui::HudBaseCtrl, SimGui::HudMtrCtrl and the HUD meter classes SimGui::HudMtrWeapDisplay, HudMtrDamage, HudMtrTarget
+// and HudMtrIntDamage. Header and member names are GUESSES (confidence 0.3 unless noted); class names are retail RTTI (verified).
+//
+// Layout evidence (retail 1.000, RTTI rows of tables/rtti_classes_retail.csv, decompilation of the constructors):
+//  Control (428 B, 0x1ac) -> ActiveCtrl (444 B, 0x1bc; Tribes layout) -> HudBaseCtrl (488 B, vtable 0x6dd4bc, 66 slots)
+//   -> HudMtrCtrl (664 B, vtable 0x6ddf94, 82 slots, ctor 0x5137a4) -> the meters (vtables of 82 or 83 slots).
+//  HudBaseCtrl (ctor 0x50c118): 0x1bc bool (1), 0x1c0/0x1c4 float 0.5, 0x1c8 bool, 0x1cc int (1; WeapDisplay indexes its two
+//   DispConsts with it), 0x1d0 bool, 0x1e4 int (0); 0x1d4-0x1e0 not written by the constructor (padding here).
+//  HudMtrCtrl (ctor 0x5137a4): 0x1e8 bool, 0x1e9 bool, 0x1ea bool (1), 0x1ec pointer (an object whose +0x204 holds a
+//   structure with a count at +0x118 and +0x318 a pointer: the vehicle/player; WeapDisplay::onAdd walks it), 0x1fc int (0),
+//   0x200 int (100), 0x204 int (0), 0x214 (0), 0x218 (1), 0x21c (0), 0x220 (1), 0x224 state int (0; 2 = pressed state of
+//   WeapDisplay), 0x238 Vector<int> (the set ids the constructors push: 1, 0), 0x248 ResourceSet[2] (40 B each: four (tag,
+//   Resource) pairs and a width/height pair preset to 100; RTTI SimGui::HudMtrCtrl::ResourceSet 40 B).
+//  The vtable is HudBaseCtrl's 66 slots plus slots 66-81 (guessed names `hudSlotNN`), the second vtable (+0x6c) is
+//  Responder's, with the compiler's this-adjusting thunks.
+//------------------------------------------------------------------------------
+#ifndef _SIMGUIHUD_H_
+#define _SIMGUIHUD_H_
+
+#include "simBase.h"
+#include "simGuiActiveCtrl.h"
+#include "simResource.h"
+#include "simGuiTextWrap.h"
+#include "tVector.h"
+#include <g_bitmap.h>
+#include <g_barray.h>
+#include <g_font.h>
+
+namespace SimGui
+{
+
+// What HudMtrCtrl::target points to (the player's vehicle; offsets from the retail code of the meters, names GUESSES 0.2).
+// retail 0x419354 is called on a 8-byte element of the vector at +0x718 (a mount slot; the test it makes is not decoded).
+struct HudMountSlot
+{
+   int a;
+   int b;
+   int isUsed();                 // 0x419354 (GUESS 0.2)
+};
+struct HudWeaponInfo { char pad118[0x118]; int mountCount; };               // +0x118 count of mounts
+struct HudSystemInfo { char pad60[0x60]; int weaponCount; };                // +0x60
+struct HudStatusList { int a, b, c, d; };   // opaque (0x234 of the vehicle, 16 bytes assumed)
+void copyStatusIds(HudStatusList *src, Vector<Int32> *dst);   // 0x4622f8 (GUESS 0.2)
+// One row of the vehicle's system status list (0x462398 finds it by id); +8 name, +0x14 tag, +0x18 maximum, +0x1c current (GUESSES 0.2).
+struct HudSystemEntry
+{
+   char pad0[8];
+   const char *name;        // +8
+   char padc[0x14 - 0xc];
+   int tag;                 // +0x14 (-1: none)
+   float maximum;           // +0x18
+   float current;           // +0x1c
+};
+HudSystemEntry *findSystemEntry(HudStatusList *list, int id);       // 0x462398 (GUESS 0.2)
+struct HudVehicle
+{
+   virtual void vslot0();
+   virtual void vslot1();
+   virtual void vslot2();
+   virtual void vslot3();
+   virtual void vslot4();
+   virtual void vslot5();
+   virtual void vslot6();
+   virtual void vslot7();
+   virtual void vslot8();
+   void announce(int tag, int arg);                                         // 0x474d98 (GUESS 0.2: the damaged-system message/sound)
+   virtual bool hasProperty(int *id);                                       // slot 9 (+0x24): the query the meters ask (ids 0x495, 0x496)
+   char pad0[0x204 - 4];
+   HudWeaponInfo *weapons;                                                    // +0x204
+   char pad208[0x234 - 0x208];
+   HudStatusList statusList;                                                  // +0x234 (IntDamage::updateLines reads it)
+   char pad244[0x318 - 0x244];
+   HudSystemInfo *systems;                                                    // +0x318
+   char pad31c[0x5d8 - 0x31c];
+   unsigned int statusFlags;                                                  // +0x5d8 (bit 10: the "system damaged" message was announced)
+   bool wasAnnounced() { bool r = (statusFlags & 0x400) != 0; return r; }       // inline (GUESS 0.2; retail materialises the bool)
+   char pad5dc[0x604 - 0x5dc];
+   HudVehicle *targetShape;                                                    // +0x604 (HudMtrTarget::onPreRender)
+   char pad608[0x610 - 0x608];
+   const char *targetInt;                                                     // +0x610 (the name pointer)
+   char pad614[0x63c - 0x614];
+   bool damageChanged;                                                        // +0x63c
+   char pad63d[0x718 - 0x63d];
+   Vector<HudMountSlot> mounts;                                               // +0x718
+   HudMountSlot *getMount(int i) { if (i < 0 || i >= mounts.size()) return 0; return &mounts[i]; }
+};
+
+class HudBaseCtrl : public ActiveCtrl
+{
+private:
+   typedef ActiveCtrl Parent;
+public:
+   bool hudFlag1bc;            // 0x1bc (1)
+   Point2F hudScale;           // 0x1c0 (0.5, 0.5; passed by value to slot 63 by WeapDisplay::onPreRender)
+   bool hudFlag1c8;            // 0x1c8
+   Int32 hudMode;              // 0x1cc (1)
+   bool hudFlag1d0;            // 0x1d0
+   char padBase1d4[0x1e4 - 0x1d4];
+   Int32 hudInt1e4;            // 0x1e4
+
+   HudBaseCtrl();
+   virtual bool onAdd();
+   virtual void onRemove();
+   virtual void hudSlot62();
+   virtual void hudSlot63(Point2F);
+   virtual void hudSlot64();
+   virtual void hudSlot65(int);
+};
+
+class HudMtrCtrl : public HudBaseCtrl
+{
+private:
+   typedef HudBaseCtrl Parent;
+public:
+   struct ResourceSet
+   {
+      Int32 tag0;
+      Resource<GFXFont> res0;        // a font (Damage::onRender draws text with it; tags 0x24a46/0x24a47 are fonts)
+      Int32 tag1;
+      Resource<GFXBitmap> res1;      // a bitmap (Damage::onRender draws it)
+      Int32 tag2;
+      Resource<GFXBitmap> res2;
+      Int32 tag3;
+      Resource<GFXBitmap> res3;
+      Point2I size;
+   };
+
+   bool mtrFlag1e8;            // 0x1e8
+   bool mtrFlag1e9;            // 0x1e9
+   bool mtrFlag1ea;            // 0x1ea (1)
+   HudVehicle *target;         // 0x1ec
+   char padMtr1f0[0x1fc - 0x1f0];
+   Int32 mtrInt1fc;            // 0x1fc
+   Int32 mtrInt200;            // 0x200 (100)
+   Int32 mtrInt204;            // 0x204
+   Int32 mtrInt208;            // 0x208 (animation phase of the damage symbol, Damage 0x522eac / 0x523010)
+   char padMtr20c[0x214 - 0x20c];
+   Int32 mtrInt214;            // 0x214
+   Int32 mtrInt218;            // 0x218
+   Int32 mtrInt21c;            // 0x21c
+   Int32 mtrInt220;            // 0x220
+   Int32 mtrState;             // 0x224 (bit set; memset together with the next four words by slot 70)
+   char padMtr228[0x230 - 0x228];
+   Int32 mtrInt230;            // 0x230
+   char padMtr234[0x238 - 0x234];
+   Vector<int> setIds;         // 0x238
+   ResourceSet resourceSets[2];// 0x248
+
+   HudMtrCtrl();
+   virtual bool onAdd();
+   virtual void onRemove();
+   void inspectRead(Inspect *insp);
+   void inspectWrite(Inspect *insp);
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   virtual void hudSlot65(int);
+   virtual void hudSlot66();
+   virtual void hudSlot67();
+   virtual bool hudSlot68();        // called by slot 73: false -> state 1
+   virtual void hudSlot69();        // state -> flag bytes (Damage 0x523178)
+   virtual void hudSlot70();        // flag bytes -> state words (Damage 0x5231c4)
+   virtual void hudSlot71(int);
+   virtual void hudSlot72();
+   virtual int hudSlot73();
+   virtual void hudSlot74();
+   virtual bool hudSlot75();
+   virtual void hudSlot76();
+   virtual bool hudSlot77();
+   virtual void hudSlot78();
+   virtual void hudSlot79();
+   virtual void hudSlot80();
+   virtual void hudSlot81();
+};
+
+class HudMtrWeapDisplay : public HudMtrCtrl
+{
+private:
+   typedef HudMtrCtrl Parent;
+public:
+   struct DispConsts
+   {
+      Resource<GFXBitmap> bmpA;     // +0x00
+      Resource<GFXBitmap> bmpB;     // +0x04
+      Int32 v[8];                   // +0x08
+   };
+   DispConsts disp[2];              // 0x298
+   Int32 freeCount;                 // 0x2e8
+   Int32 firstFree;                 // 0x2ec
+   Int32 hudInt2f0;                 // 0x2f0
+
+   HudMtrWeapDisplay();
+   bool onAdd();
+   virtual void hudSlot71(int);
+   virtual int hudSlot73();
+   virtual void onPreRender();
+};
+
+// retail 0x60f414 (the constructor of the 0x14-byte object at HudMtrDamage+0x2bc: four ints and two bytes, zeroed; name GUESS 0.2)
+struct HudRegion
+{
+   int a, b, c, d;
+   bool e;
+   bool f;
+   HudRegion();          // retail 0x60f414: f = 0 (+0x11), a..d = 0, e = 0 (+0x10); defined in another file
+};
+
+// 5 ints per HUD size mode (0x14 B); the empty constructor makes the compiler build the array with __vector_new (ctor 0x5232f8, a `ret`)
+struct HudDamageConsts
+{
+   Point2I a;       // +0 (offset of the second symbol; Damage onRender 0x522b68 adds it to the origin)
+   Point2I b;       // +8 (offset of the main symbol)
+   int c;           // +0x10
+   HudDamageConsts() {}
+};
+
+// retail: HudMtrDamage 780 B (0x30c), 83 slots (slot 82, 0x522b48, is new: it consumes the vehicle's damage-changed flag).
+class HudMtrDamage : public HudMtrCtrl
+{
+private:
+   typedef HudMtrCtrl Parent;
+public:
+   GFXBitmap *damageSfc;            // 0x298 (0; a bitmap used as render target and texture)
+   int damageInt29c;                // 0x29c
+   int damageInt2a0;                // 0x2a0
+   char padDmg2a4[0x2bc - 0x2a4];
+   HudRegion region;                // 0x2bc
+   bool dmgFlag2d0;                 // 0x2d0 (1)
+   int dmgInt2d4;                   // 0x2d4
+   bool dmgFlag2d8;                 // 0x2d8 (1)
+   bool dmgDirty;                   // 0x2d9 (1)
+   bool dmgFlag2da;                 // 0x2da
+   bool dmgPending;                 // 0x2db
+   int dmgTag;                      // 0x2dc (0x1fc06)
+   const char *dmgName;             // 0x2e0 (the shown name: the vehicle's, 0x610 of it)
+   HudDamageConsts dc[2];           // 0x2e4  (set 0 at 0x2e4, set 1 at 0x2f8; ends 0x30c)
+
+   HudMtrDamage();
+   virtual bool onAdd();
+   virtual void inspectRead(Inspect *insp);
+   virtual void inspectWrite(Inspect *insp);
+   virtual void onPreRender();
+   virtual void hudSlot69();
+   virtual void hudSlot70();
+   virtual void hudSlot71(int);
+   virtual int hudSlot73();
+   virtual void hudSlot76();
+   virtual void hudSlot82();
+   void drawFlashIn(GFXSurface *sfc, Point2I p);        // 0x522eac (GUESS 0.2)
+   void drawFlashOut(GFXSurface *sfc, Point2I p);       // 0x523010 (GUESS 0.2)
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   void renderShape(HudVehicle *veh, bool force);     // 0x521794 (GUESS 0.2)
+};
+
+// retail: HudMtrTarget 792 B (0x318), base HudMtrDamage, 83 slots.
+class HudMtrTarget : public HudMtrDamage
+{
+private:
+   typedef HudMtrDamage Parent;
+public:
+   const char *tgtName30c;          // 0x30c (default name)
+   bool tgtFlag310;                 // 0x310
+   HudVehicle *tgtObject;           // 0x314 (the vehicle's current target object, 0x604 of the vehicle)
+
+   HudMtrTarget();
+   virtual bool onAdd();
+   virtual void onPreRender();
+   virtual void hudSlot69();
+   virtual void hudSlot70();
+   virtual void hudSlot71(int);
+   virtual int hudSlot73();
+   virtual void hudSlot76();
+   virtual void hudSlot82();
+};
+
+// retail: HudMtrIntDamage 728 B (0x2d8), base HudMtrCtrl.
+class HudMtrIntDamage : public HudMtrCtrl
+{
+private:
+   typedef HudMtrCtrl Parent;
+public:
+   struct IntConsts { Int32 fontTag; Point2I size; Int32 extra; Int32 unk; IntConsts() {} };
+   IntConsts ic[2];                 // 0x298 (0x14 B each)
+   Control *listCtrl;               // 0x2c0 (created in onAdd; its children are TextWrap lines)
+   Vector<Int32> sysIds;            // 0x2c4
+   bool idsDirty;                   // 0x2d4
+
+   HudMtrIntDamage();
+   virtual bool onAdd();
+   virtual void onRemove();
+   virtual void hudSlot65(int);
+   virtual void hudSlot69();
+   virtual void hudSlot70();
+   virtual void hudSlot71(int);
+   virtual int hudSlot73();
+   virtual void hudSlot76();
+   virtual void onPreRender();
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   void layoutLines();                                   // 0x523df0 (GUESS 0.2)
+   TextWrap *nextLine(Control::iterator *cursor, int y);  // 0x5241a8 (GUESS 0.2)
+   void updateLines(HudStatusList *list);                         // 0x524284 (GUESS 0.2)
+};
+
+};
+
+#endif
