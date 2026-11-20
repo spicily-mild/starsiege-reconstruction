@@ -9,8 +9,8 @@ Everything produced under this plan is a **reconstruction**: newly written C++ t
 **Since 2026-11-20 (eighteenth session) the order of work is the "Next" list of `STATUS.md` and nowhere else** (gates and stop rules:
 `WORK_PACKAGES.md` §3). Owner's decisions of that day: Starsiege-only code is the main line (the back-port line is used up: 13.26%,
 34.003%, 42.415%, 42.928% over four days); a second tier "function-exact, not integrated" is reported beside the headline; at the
-token limit the widest readable coverage of Starsiege-only code comes first (value tier V3 of §9a); the last two sessions are for a
-collaborator-ready end state (package Z1). What follows is the record of how the plan got here.
+token limit the widest readable coverage of Starsiege-only code comes first (value tier V3 of §9a); a collaborator-ready end state
+(package Z1) comes when the owner calls it (no session count, owner, 2026-11-20). What follows is the record of how the plan got here.
 
 **Where we are.** M0 (toolchain), M2 (the retail exe relinks from delinked objects and runs) and M4 (first swaps) are met. M5 is in
 progress: the source files in `tools/swaps.txt` replace their bytes in one relink that is identical outside `.reloc` (count and

@@ -39,7 +39,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
   partial files. The limit is integration (data cuts, file statics, register and spill choices), not writing the code.
 - **Owner's decisions of 2026-11-20:** Starsiege-only code is the main line; report the second tier; at the token limit prefer
   the widest readable coverage of Starsiege-only code (names, layouts, behaviour; `functional` where not byte-exact) over the
-  last points of the headline; the last two sessions are kept for the end state (Z1).
+  last points of the headline; the end state (Z1) starts when the owner says so (no session count, owner, 2026-11-20).
 - **Backup:** `sh tools/backup_repos.sh` writes git bundles of both repos to `/mnt/c/starsiege_backup` (outside the WSL disk
   image, same physical disk). Nothing is pushed. `data/` (10 GB of inputs) has no second copy until the owner names a place.
 
@@ -54,7 +54,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
 | E2 | quirk L3 (what kept unreferenced code in the 1999 link) | L3 closed in `BORLAND_QUIRKS.md` | two experiments without a lead |
 | T1 | status rows that lie partly in swapped code: split them | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
-| Z1 | end state for a collaborator (the last two sessions) | a fresh session resumes from `docs/START_HERE.md` alone | none |
+| Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from `docs/START_HERE.md` alone | none |
 
 ### S1. Starsiege-only main line
 Goal: readable, named, laid-out C++ for Starsiege-only classes, byte-exact and integrated where that comes cheaply.
@@ -113,13 +113,13 @@ covered rows; (2) split each at retail function starts (`tables/function_starts_
 split map row the same way (toolchain owner); (3) `--full` and compare the headline: it may only rise by bytes inside swapped
 ranges. Gate: no partly covered row larger than one function.
 
-### Z1. End state (reserved: the last two sessions of the budget)
+### Z1. End state (started when the owner says so)
 Goal: someone else, or a later session with no memory of this work, can resume. Steps: `docs/START_HERE.md` (what the project
 is, what is proven, how to rebuild and check, where every table comes from, what is open and why); regenerate the stale tables
 (`tu_report.csv`); `second_tier.py`; every parked file with its reason; the exchange export refreshed; both repos bundled and
 `data/` backed up off this disk (`scripts/backup_data.py DEST`, needs the owner's location); a final `check_state --full`.
 Gate: a fresh session given only `docs/START_HERE.md` reaches ALL CHECKS PASSED and names the next step. Start it when the
-STATUS budget line says two sessions are left, whatever else is open.
+owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
 Each item is small, self-contained and low on tokens; take one, finish it with its check, commit, then the next. Add new ones

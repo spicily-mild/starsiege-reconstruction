@@ -8,8 +8,7 @@ new skill `starsiege-only`, tools `file_bounds.py`, `second_tier.py`, `script_in
 starts at the constructor, twin job files and results now kept in `recon/twins/`, agent `splitter` deleted.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
-**Sessions left: owner to confirm** (about 10 on 2026-11-19; sessions 14-18 ran since). The handoff lowers this number by one.
-**The last two are reserved for the end state (WORK_PACKAGES Z1).** Tokens, not time, are the limit: stop a puzzle at its stop
+**No session count (owner, 2026-11-20): the end state (WORK_PACKAGES Z1) starts when the owner says so.** Tokens, not time, are the limit: stop a puzzle at its stop
 rule, repetitive work to ONE cheap agent at a time, read tool output as summaries. File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
@@ -27,7 +26,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Owner's decisions of 2026-11-20:** Starsiege-only code is the main line; the second tier is reported; at the token limit the
 widest readable coverage of Starsiege-only code (names, layouts, behaviour) comes before the last points of the headline.
 **Seven rules added to `CLAUDE.md` on 2026-11-20** (one order of work, STATUS instead of HANDOFF.md, when a Starsiege-only class is
-closed, nothing only in `work/`, tools get a gate and a stop rule, cheapest model that works, budget counter).
+closed, nothing only in `work/`, tools get a gate and a stop rule, cheapest model that works, budget; the session counter was removed by the owner later that day).
 **Role (owner, 2026-11-19):** this project is the reconstruction agent only, one of three peers. Do not plan or set rules for the
 other two; answer their requests (`docs/COLLABORATION.md`); decisions about all three are the owner's.
 **Hardware (owner deferred the test; do not raise it unless new corruption appears):** this PC flips bits now and then. Copies
@@ -46,7 +45,7 @@ count only after a read-back from disk (skill `verified-copy`); if `check_state`
    recipe `.claude/skills/starsiege-only/twin-integration.md`.
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
 5. **PK parked puzzles** (simGuiFancyList 43/50, simVolumetric 35/40, toolPlugin, shellOpenPlugin): after S2, only with a new idea.
-6. **Z1 end state** when two sessions are left. Filler: B3 back-ports, cheap list §4a (two items there are marked blocker/multiplier).
+6. **Z1 end state** when the owner says so. Filler: B3 back-ports, cheap list §4a (two items there are marked blocker/multiplier).
 
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 
@@ -60,8 +59,8 @@ guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\c
 `got`/`evidence` are right). A-002 answered, stays `open` until the archive marks it. Export refreshed 2026-11-20. Run
 `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` before a handoff.
 
-**Pending owner questions ((1) and (2) deferred by the owner on 2026-11-20: do not raise them until the owner does):** (1) A backup location off this disk: then `scripts/backup_data.py DEST` for the 10 GB of inputs and
-the bundles; everything is on one physical disk of a PC that flips bits. (2) How many sessions are left (the line above)?
+**Pending owner questions ((1) deferred by the owner on 2026-11-20: do not raise them until the owner does):** (1) A backup location off this disk: then `scripts/backup_data.py DEST` for the 10 GB of inputs and
+the bundles; everything is on one physical disk of a PC that flips bits.
 (3) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)?
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (`TOOLCHAIN.md`, section "Is the compiler right for the hard cases?"). Remove the old `starsiege-re-workflow` skill from the claude.ai account.

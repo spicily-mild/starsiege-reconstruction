@@ -23,9 +23,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
    - **In progress**: the exact commands to resume, and what was tried and reverted;
    - **Next (in order)**: at most six items, each an id of `docs/WORK_PACKAGES.md` §3 (the order lives ONLY here; a new item gets
      its gate and stop rule there);
-   - **Sessions left**: lower the number by one; when it reaches two, the next session starts WORK_PACKAGES Z1 (end state);
    - **Pending owner questions**: open ones only; an answered question becomes a dated decision line and leaves the list.
-   `python3 -I scripts/status_update.py --check` warns about the length, answered questions and a missing budget line.
+   `python3 -I scripts/status_update.py --check` warns about the length and answered questions.
    If the tables changed, rerun `.venv/bin/python -I scripts/second_tier.py` (about two minutes) before step 2.
    Move paragraphs about earlier sessions into `docs/PROGRESS_LOG.md` instead of stacking them.
 4. **`docs/PROGRESS_LOG.md`**: one dated entry per result: what retail shows, what was inferred, the address, the command that shows it.

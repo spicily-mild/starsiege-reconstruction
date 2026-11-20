@@ -2565,3 +2565,4 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   onAdd (`_p1` 0x5286a8); slot 65 exact but holds the "simCanvas" literal. **HudDlgChat, HudDlgPrefPopUp** not started (need a
   TextEdit-based control). Headers: `simGuiHud.h` (+mtrInt228), new `simGuiHud2.h`, `simGuiHudTimerEvent.h`. The `.sae` 8-byte
   `_DATA` in these parts is `SimGameActionMapName` from the shared `simGame.h`, unreferenced, dropped by the relink (O3). Quirk C31.
+- **2026-11-20 (owner):** the "Sessions left" counter is removed (CLAUDE.md, STATUS, WORK_PACKAGES Z1, plan, handoff skill, status_update.py); Z1 starts when the owner says so.

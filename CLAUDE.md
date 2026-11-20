@@ -62,8 +62,8 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
 - **Cheapest model that works (owner, 2026-11-19; written here 2026-11-20):** repetitive work (twin jobs, per-function matching,
   table checks) goes to the cheapest agent model that passed a pilot on that kind of work, ONE agent at a time, no swarm; every
   claim of an agent is re-checked with the tools before it is committed. Multi-agent runs only on the owner's opt-in.
-- **Budget counter (owner, 2026-11-20):** tokens, not time, are the limit. `docs/STATUS.md` carries a "Sessions left" line; the
-  handoff lowers it by one; when it says two, the end state (`WORK_PACKAGES.md` Z1) starts, whatever else is open.
+- **Budget (owner, 2026-11-20; session counter removed by the owner the same day):** tokens, not time, are the limit. There is no
+  session count; the end state (`WORK_PACKAGES.md` Z1) starts when the owner says so.
 - **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
   next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the
   evidence in a comment, and needs no owner answer. A 1999 difference also gets a row in `tables/differences_1999.csv`.
