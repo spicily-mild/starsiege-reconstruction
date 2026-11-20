@@ -65,7 +65,8 @@ recon/twins/int/code/TextEdit_50c8bc.cpp,TextEdit_50c8bc.obj,0x50c8bc,0x50c920,,
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp,HudMtrAimReticle_51f820.obj,0x51f820,0x51f84c,,,1
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp,MainMenuDelegate_g_53b188.obj,0x53b188,0x53b1a8,,,1
-recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553738,0x554bc4,,,2
+recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
+recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1
 recon/twins/int/code/ChatScheduler_559674.cpp,ChatScheduler_559674.obj,0x559674,0x5596a4,,,1
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1

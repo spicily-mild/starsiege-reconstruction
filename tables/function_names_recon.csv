@@ -97,3 +97,16 @@ addr,name,confidence,evidence
 0x554b5c,SaveGame::Inventory::setC,40,exact recon (SaveGame_p1); guess (0.4) from retail use and the DatPilot_hu.cs field list
 0x554b7c,SaveGame::Inventory::addC,40,exact recon (SaveGame_p1); guess (0.4) from retail use and the DatPilot_hu.cs field list
 0x554ba4,SaveGame::Inventory::setD,40,exact recon (SaveGame_p1); guess (0.4) from retail use and the DatPilot_hu.cs field list
+0x553718,SaveGame::Pilot::Pilot,40,exact recon (SaveGame_p1); guess (0.4) from retail use
+0x554bc4,SaveGame::Campaign::Campaign,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x554c18,SaveGame::Campaign::clear,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x554cd8,SaveGame::Campaign::operator=,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x554d9c,SaveGame::Campaign::setInventoryA,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x554df0,SaveGame::Campaign::setInventoryB,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x554e44,SaveGame::Campaign::write,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x55519c,SaveGame::Campaign::read,40,exact recon (SaveGame_p2); guess (0.4) from retail use
+0x555574,SaveGame::SaveGame,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555634,SaveGame::loadCampaign,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555908,SaveGame::clear,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555ab0,SaveGame::dump,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555c40,SaveGame::setError,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)

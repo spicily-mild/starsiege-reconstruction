@@ -2477,3 +2477,14 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   no virtuals; Campaign holds ten Inventories from +0x34. Compiler: BC5 STDLIB.H `min`/`max` templates with the limits as
   non-const float locals (`min(limit, value)`, `max(floor, value)`). Pilot result for the pilot rule: sonnet made a 5.2 KB part
   exact in one run (main-model pilots: E1, 36 functions); sonnet is the matcher model for S1 parts from now on, verified per part.
+- **S1 SaveGame, part 2 swapped:** `SaveGame_p2.cpp` 0x554bc4-0x555574 (Campaign: ctor, clear, operator=, two inventory setters,
+  write, read; 7 functions EXACT, no literals); p1 now starts at 0x553718 (`Pilot::Pilot`, 32 B, a gap row called by
+  SaveGame::SaveGame); shared private header renamed `recon/include/SaveGame.h`. `check_state --full` ALL CHECKS PASSED, 356
+  files, 43.206%. `SaveGame_p2b.cpp` 0x555574-0x555cb8 (SaveGame ctor, loadCampaign, clear, dump, setError; 5 EXACT, 472 B of
+  literals byte-identical incl. the retail typo "Encyclopeida") is second tier: the SaveGame constructor uses the `Vector<T>`
+  instances that retail emits at the end of the file's code (0x5573ec, 0x5574d0), so a part holding it pulls the delinker's range
+  to 0x5574e9; only one tail part 0x555574-0x557634 can swap. Compiler forms (agent, re-checked only through the exact result):
+  inline `StreamIO::write(x)` copies x to a stack temp, `write(true)` folds to an immediate byte; `read(Bool*)` overload differs
+  from a char temp; one shared `int len` in Pilot::write (distinct ones change registers from the 8th string); a `0,-1,0` header
+  before member ctors is an inline base ctor (`SaveObject`, guess); `delete p` has its own null test; `Vector::clear()` is
+  `count = 0` while `setSize(0)` tests array_size; reads guard `if (len > 1024) return false`.
