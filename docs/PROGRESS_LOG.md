@@ -2433,8 +2433,9 @@ Asked to review everything and then to fix what the review found. What changed, 
   session's own stop rule). Not tried: the INIT/EXIT records as boundary marks (`tables/startup_anchors.csv`).
 - **Second tier measured:** `scripts/second_tier.py` -> `tables/second_tier.csv`: 188 function-exact functions, 47,766 B, in
   unswapped recon files (PlayerManager 15,893 B, toolPlugin 14,459, simVolumetric 9,142, simGuiFancyList 7,898, shellOpenPlugin
-  374) and 102 twin functions of the same shape, 5,880 B. The earlier estimate "about 88 KB" counted bytes that partial files
-  had already brought into the relink.
+  374) and 102 twin functions of the same shape, 5,880 B. The earlier estimate "about 88 KB" is not reproduced: 9,148 B of it
+  is simCoordDB (swapped since) and 7,788 B of PlayerManager is already in the relink through partial files; the rest of the
+  difference is unexplained (the estimate's method was not recorded).
 - **Backups.** The matched twin sources were already in `recon/twins/` (twin_verify.py); the job files (sizes, briefs), the
   class table and the integration results log were only in `work/` (git-ignored, in no backup). Copied with `safe_copy.py` to
   `recon/twins/jobs/`, `recon/twins/classes.csv`, `recon/twins/integrate_results.csv`; the recipe moved to
