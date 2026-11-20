@@ -26,7 +26,13 @@ p = 'tables/tu_report.csv'
 if os.path.exists(p):
     c = collections.Counter(); b = collections.Counter()
     for r in csv.DictReader(open(p)): k = r['verdict'].split()[0]; c[k] += 1; b[k] += int(r['size'] or 0)
-    print('tu_report: ' + ', '.join('%s %d (%d B)' % (k, c[k], b[k]) for k in ('EXACT', 'CALLS', 'DIFF', 'UNPLACED') if c[k]))
+    print('tu_report (table of %s): ' % time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(p))) + ', '.join('%s %d (%d B)' % (k, c[k], b[k]) for k in ('EXACT', 'CALLS', 'DIFF', 'UNPLACED') if c[k]))
+p = 'tables/second_tier.csv'                                # written by scripts/second_tier.py; never part of the headline
+if os.path.exists(p):
+    c = collections.Counter(); b = collections.Counter()
+    for r in csv.DictReader(open(p)): c[r['source']] += 1; b[r['source']] += int(r['size'])
+    print('second tier, function-exact but NOT in the relink (second_tier.py, %s): recon files %d functions, %d B; twins (same shape) %d functions, %d B'
+          % (time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(p))), c['recon'], b['recon'], c['twin'], b['twin']))
 p = 'tables/compile_coverage_all.csv'
 if os.path.exists(p):
     c = collections.Counter(r['status'] for r in csv.DictReader(open(p))); print('compile coverage: %d of %d Tribes files compile' % (c['ok'], sum(c.values())))

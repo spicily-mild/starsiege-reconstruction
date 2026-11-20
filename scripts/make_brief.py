@@ -3,7 +3,10 @@ so an attempt starts from the brief instead of from the whole project. Written t
 Sections: RTTI rows (size, bases, subclasses), the vtable beside its base (class_vtable.py), the run's functions with their strings and
 callees (blockmap.py), Tribes headers that declare the base classes (for structure and names), and the Ghidra decompilation of every
 function of the run. The retail bytes are not copied in: compare with scripts/funcdiff.py / port_file.py after each compile.
-usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]   (START/END default: the class run in tables/class_queue.py's sense)"""
+usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
+START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
+range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
+up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file."""
 import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ROOT + '/.venv/bin/python'
@@ -21,7 +24,13 @@ else:
         else: cl.append([r])
     rr = max(cl, key=lambda c: sum(int(r['size']) for r in c))
     lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
+fb = subprocess.run(['python3', '-I', 'scripts/file_bounds.py'] + ([hex(lo), hex(hi)] if len(sys.argv) > 3 else [cls]), cwd=ROOT, capture_output=True, text=True).stdout
+ml, mh = lo, hi
+m = re.search(r'file, at least\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb); m2 = re.search(r'file, may reach\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb)
+if m and len(sys.argv) <= 3: lo, hi = min(lo, int(m.group(1), 16)), max(hi, int(m.group(2), 16))
+if m2: ml, mh = min(lo, int(m2.group(1), 16)), max(hi, int(m2.group(2), 16))
 funcs = [r for r in ms if lo <= int(r['addr'], 16) < hi]
+margin = [r for r in ms if ml <= int(r['addr'], 16) < lo or hi <= int(r['addr'], 16) < mh]
 rt = list(csv.DictReader(open(ROOT + '/tables/rtti_classes_retail.csv', newline='', encoding='utf-8', errors='replace')))
 me = [r for r in rt if r['name'] == cls]; subs = [r for r in rt if (cls + '@') in r['bases']]
 o = ['# Brief: %s (retail %#x-%#x, %d functions, %d B; %d unstarted)' % (cls, lo, hi, len(funcs), sum(int(r['size']) for r in funcs),
@@ -29,6 +38,9 @@ o = ['# Brief: %s (retail %#x-%#x, %d functions, %d B; %d unstarted)' % (cls, lo
      'Reconstruction rules: CLAUDE.md; method: PROGRESS_LOG tenth session (E1); a partial file needs its data to end dword-aligned.',
      'Names below that are not `verified` are guesses: mark new names as guesses (confidence) in the recon comment.', '', '## RTTI']
 for r in me + subs: o.append('- %s: %s B, bases %s, vtables %s, type descriptor %s' % (r['name'], r['size'], r['bases'], r['vtables'], r['tpid']))
+o += ['', '## File extent (evidence from scripts/file_bounds.py: a lower-bound hint, not the file; decide the bounds before writing)', '```', fb.rstrip(), '```',
+      'Functions between this brief\'s range and `may reach` (not decompiled here; `scripts/gfn.py data/ghidra_export_retail 0xADDR`):', '```']
+o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in margin] + ['```']
 o += ['', '## Vtable', '```', run('scripts/class_vtable.py', cls), '```', '', '## Functions in the range (strings, callees)', '```',
       run('scripts/blockmap.py', hex(lo), hex(hi)), '```', '', '## Status rows', '```']
 o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in funcs] + ['```', '']

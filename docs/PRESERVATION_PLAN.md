@@ -1,5 +1,10 @@
 # Preservation plan: three agents, one goal (owner and session, 2026-11-19, end of the thirteenth session)
 
+**Read with care (note of 2026-11-20): §1-§3 and the figures of §5 describe 2026-11-19.** Current state and order: `STATUS.md`. All three
+projects are on this machine now (paths in STATUS, protocol in `COLLABORATION.md`); the inbox review of §3 is done. The two open
+decisions of §5 were answered by the owner on 2026-11-20: (a) yes, the second tier is reported (`scripts/second_tier.py`);
+(b) widest readable coverage of Starsiege-only code. The goals in §4 and the rules in §6 stand.
+
 Goal (owner): preserve Starsiege (the game, its developers' work, and the community's files) before a nearly 30-year-old
 community's data is lost. This reconstruction project is the primary line; two other agents serve the same goal.
 Read this file when the owner says the inbox copy is finished, or when planning beyond the next session.

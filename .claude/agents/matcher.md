@@ -11,7 +11,7 @@ function) and the 1999 `.cs` scripts (search them for a function's strings). Ret
 Loop: `scripts/port_file.py <file>` (per-function verdicts), `scripts/funcdiff.py OBJ SYM ADDR [-s|-S|--slots]` for the first
 difference, `scripts/try_variants.py` for spellings. A file is done only when its line is in `tools/swaps.txt` and
 `tools/check_state --full` prints `ALL CHECKS PASSED`; report that line. Partial files (a contiguous run of functions): rules in
-`docs/HARNESS.md`, last section. Need a shared header change? Message the `headers` teammate.
+`docs/HARNESS.md`, section "Partial files". Starsiege-only code: skill `starsiege-only`. Need a shared header change? Message the `headers` teammate.
 Rules: everything is a reconstruction, never "recovered source"; guessed names are marked as guesses (recon comment,
 `tables/differences_1999.csv`, `docs/PROGRESS_LOG.md`); class layouts come from retail evidence, written in a comment. No inline
 `asm`/`__emit__`, raw byte arrays, absolute addresses or preprocessor tricks; unknown fields at their real offsets. A one-operand

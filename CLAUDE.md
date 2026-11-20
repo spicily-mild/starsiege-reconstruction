@@ -5,20 +5,21 @@ C++ that compiles with the original toolchain to a **byte-identical** retail exe
 (`docs/MATCHING_BUILD_PLAN.md`). The owner's wider goal: get as close as possible to the original
 source, to preserve the developers' work. Prefer work that recovers developer intent and names.
 
-Start a session by reading only `docs/STATUS.md` (short: current milestone, last result, next
-step) and then `docs/WORK_PACKAGES.md` (the current work: ordered packages, each with a gate and a stop
-rule). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
+Start a session by reading only `docs/STATUS.md` (short: last result, the figures, and the "Next" list, which is the only
+order of work) and running `python3 -I scripts/session_start.py`. Then open `docs/WORK_PACKAGES.md` for the package you are about
+to work (§3: its gate and stop rule; §1: how every package is worked; §4a: the cheap list). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
 §0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
 steps) and §5 (cheat sheet). `docs/COLLABORATION.md` (working with the two other projects: places, protocol, tools, skills; reasons and history in `docs/THREE_PROJECTS.md`). `docs/PRESERVATION_PLAN.md` (the owner's goals for the three projects, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
 it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
-failed relink), `evidence-intake` (a new build or archive), `handoff` (end of a session), `inbox-intake` (new files in `C:\starsiege_inbox`, the exchange with the two other projects: `docs/THREE_PROJECTS.md`), `verified-copy` (any copy, move or backup that matters; a file reported as changed), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`). The account skills `starsiege-cs-scripting`, `starsiege-data-scripts` and `starsiege-re-workflow` belong to the scripting project (older snapshots, 1.004 addresses): do not use `starsiege-re-workflow` for this repo.
+failed relink), `starsiege-only` (a class or file with no Tribes source: queue, brief, file bounds, partial swaps, twins), `evidence-intake` (a new build or archive), `handoff` (end of a session), `inbox-intake` (new files in `C:\starsiege_inbox`, the exchange with the two other projects: `docs/THREE_PROJECTS.md`), `verified-copy` (any copy, move or backup that matters; a file reported as changed), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`). The account skills `starsiege-cs-scripting`, `starsiege-data-scripts` and `starsiege-re-workflow` belong to the scripting project (older snapshots, 1.004 addresses): do not use `starsiege-re-workflow` for this repo.
 
 ## Keeping token use down
 - Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
   with a short `python3 -I` filter, `scripts/func_summary.py` or `scripts/gfn.py <dir> 0xADDR`.
 - Long-running or noisy commands write to a log file; show only the summary (`| tail -20`).
 - When a sweep or experiment repeats, write a script that runs all of it and prints one table,
-  instead of many separate tool calls. Existing ones (`docs/HARNESS.md`, last section): `scripts/next_targets.py` (which file
+  instead of many separate tool calls. Every existing tool has one line in `docs/TOOL_INDEX.md` (generated: `grep -i WORD` it before
+  writing a new one; details by named section in `docs/HARNESS.md`). New tools go there, not into this list. The most used: `scripts/next_targets.py` (which file
   next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
   `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data), `blockmap.py` (strings and callees per function of a range),
   `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`, `find_in_retail.py` (where a function really is),

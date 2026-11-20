@@ -1,0 +1,184 @@
+# Tool index (written by `python3 -I scripts/script_index.py`; do not edit by hand)
+
+One line per tool: the first sentence of its docstring. Usage is in each docstring (`sed -n 1,15p scripts/NAME.py`); how the tools
+fit together is in `docs/HARNESS.md` (by section) and the skills. Search this file, do not read it whole.
+
+## scripts/ (run from the repo root unless the docstring says `work/`)
+- `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
+- `analyze_binary.py`: Recover functions, call graph and string/constant references from a Borland-linked Win32 PE, using only the stdlib plus an objdump listing.
+- `anchor_shift.py`: After a failed relink
+- `apply_asm_ranges.py`: Put the exact assembly-module ranges into the split maps (strongest evidence
+- `apply_recon_names.py`: Apply tables/function_names_recon.csv (names established by reconstruction work, retail addresses) to tables/function_names_retail.csv
+- `archive_test.py`: Test every archive named in a hash index with the archive's own checksums (7z t)
+- `backup_data.py`: Copy the irreplaceable git-ignored inputs to a backup folder and verify every copy by sha256.
+- `batch_swap.py`: Bring a batch of new swaps.txt lines to a passing integration relink, parking the files that break it (one round = one tools/check_state --m4, about 70-100 s).
+- `blockmap.py`: Per retail function in [START,END)
+- `build_master.py`: Merge all naming evidence into one row per function we can say something about.
+- `calibrate.py`: Toolchain calibration (M0)
+- `calibrate_asm.py`: Assemble every Tribes .asm with TASM32 (tools/tasm32) and look for its code/data in the retail exe.
+- `carry_names_retail.py`: Carry the 1.004 function names over to retail 1.000 and attach retail-native facts.
+- `class_diff_retail.py`: Compare RTTI classes of retail 1.000 (work/out1000/classes.csv) with 1.004 (tables/rtti_classes.csv).
+- `class_history.py`: Class size and vtable length of a class in every game build, in date order (RTTI from scripts/extract_rtti.py).
+- `class_layout.py`: Member offsets and size of a class as our toolchain lays it out (bcc32 5.2, the project flags), from its header.
+- `class_queue.py`: Work queue for Starsiege-only code (plan §6a)
+- `class_vtable.py`: Retail vtable of a class, slot by slot, beside its first base class (or any other class)
+- `comdat_order.py`: Order of the communal (virtual segment) functions of a Borland OMF object
+- `compile_coverage.py`: Compile-coverage probe (plan §9 step 3)
+- `contact_scan.py`: Count lines that look like a phone number or a street address in text files, without printing the text itself.
+- `crossbuild_match.py`: Match functions between two builds of the same game (here 1.004 <-> 1.003) without symbols.
+- `cs_reference_join.py`: Join the scripting agent's command reference (argument counts, usage texts, stock-script call counts) to retail 1.000 addresses.
+- `decode_command_handlers.py`: Map console command ids to handler code via IDA's resolved switch tables.
+- `decode_event_switch.py`: Decode which handler a processEvent override runs for each SimEvent type.
+- `decode_vehicle_config.py`: Decode Starsiege vehicle configurations (.fvh/.veh files, and HERC/TANK/FLYR objects in .mis).
+- `defn_reads.py`: Find reads of vehicle-definition fields (vehicle+0x204 -> definition) in the Ghidra export and label them with definition_fields.csv.
+- `delink.py`: Delink one translation unit out of a linked PE into a relinkable OMF object (docs/DELINK.md, stage 2).
+- `delink_retail.py`: Stage 3 (docs/DELINK.md)
+- `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv
+- `exchange_check.py`: Check the shared exchange folder and show what is new for one project.
+- `exchange_import.py`: Take the other two projects' drops from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
+- `exchange_manifest.py`: Write your project's MANIFEST.csv for the exchange folder the right way, then check the drop.
+- `export_for_agents.py`: Build the cleaned export set for the two other agents (archive, scripting)
+- `export_gaps.py`: Classify the rows of tables/function_names_retail.csv that the Ghidra retail export lacks (WORK_PACKAGES A3).
+- `extract_console_commands.py`: Extract console-command registrations
+- `extract_rtti.py`: Extract Borland C++ RTTI (tpid records) and vtables from a Win32 PE.
+- `extract_ted_commands.py`: Extract TedPlugin command registrations made through its helper (0x67A284).
+- `extract_vol.py`: Extract a Darkstar PVOL volume (as used by Starsiege), stdlib only.
+- `file_bounds.py`: Evidence for the extent of the 1999 source file that holds a Starsiege-only class run
+- `find_in_retail.py`: Find where a compiled function (or every function of an object) sits in retail 1.000 code, by its bytes.
+- `find_pins.py`: After a relink where a swapped file GREW (swap_shift.py
+- `find_ready.py`: Find Tribes files that are ready to swap in unchanged
+- `find_whole.py`: Find compiled objects whose _TEXT and _DATA appear whole in retail (fixup bytes as wildcards)
+- `fix_dtor_names.py`: Find destructors that tables/verified_matches.csv names as constructors, and optionally rename them.
+- `func_summary.py`: Summarise one retail 1.000 function
+- `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
+- `funcdiff_variants.py`: Like try_variants.py, but scores each variant with funcdiff.py (works for UNPLACED functions, whose port_file row shows nothing).
+- `function_starts.py`: Write tables/function_starts_extra.csv
+- `gen_strings_h.py`: Regenerate the Tribes `*.strings.h` headers (made by Dynamix's tag2bin, not in the repo) from their `*.strings.cs` sources.
+- `gfn.py`: Print Ghidra-exported functions by address or name substring
+- `hook_test_projects.py`: Test of .claude/hooks/guard_other_projects.sh
+- `inbox_index.py`: Index an unpacked inbox tree (untrusted data)
+- `inbox_nested.py`: List the members of every archive named in an inbox index without unpacking (7z l -slt; nothing is executed).
+- `inbox_pass.py`: One whole inbox pass in one command
+- `index_source_strings.py`: Index string literals in a C/C++ source tree by enclosing function.
+- `index_verify.py`: Re-read every file of a hash index twice from the disk and compare with the recorded sha256
+- `iscab.py`: Minimal InstallShield cabinet reader (data1.hdr + data1.cab, or a single-file .cab given twice), standard library only.
+- `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system.
+- `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
+- `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
+- `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
+- `make_brief.py`: Brief for one Starsiege-only class run (plan §6a step 2, file-level as the E1 pilot taught)
+- `make_codeonly_exe.py`: Write an analysis-only copy of the exe in which every .text byte outside a listed function is replaced by 0x90 (NOP).
+- `make_ida_apply_script.py`: Generate an IDAPython script that applies this project's results to the user's .i64.
+- `make_ida_idc.py`: Generate an IDC script (IDA Free has no IDAPython) that applies this project's current results to the owner's Starsiege_1004 database.
+- `make_retail_function_list.py`: Make work/out1000/function_list.csv for the retail exe, so the 1.004 pipeline passes can run on it.
+- `match_strings.py`: Attribute binary functions to Tribes source functions via shared string literals.
+- `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
+- `mission_class_table.py`: Build mission_classes.csv
+- `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
+- `near_miss.py`: Disassembly diff of one calibration function
+- `next_targets.py`: Rank the files that are not in the relink yet
+- `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference.
+- `obj_externs.py`: Resolve a compiled OMF object's external symbols to retail addresses (for swapping the object into a relink, M4+).
+- `objdis.py`: Disassemble public functions of an OMF object (objdump cannot read Borland objects).
+- `offset_pairs.py`: Where a file's member offsets part from retail
+- `omf.py`: Minimal OMF (Intel/Borland) reader and writer for the delinker (docs/DELINK.md, stage 1).
+- `omf_communal.py`: Remove communal definitions (Borland virtual segments, COMDEF 0xB0) from an OMF object, keeping its references to them.
+- `omf_smoketest.py`: Stage 1 of docs/DELINK.md
+- `parallel_wrap.py`: Wrap-up of a parallel (multi-agent) run, .claude/skills/parallel-run.
+- `parse_ai_bnet.py`: Parse Starsiege .ai files (extras/AI/*.ai)
+- `parse_function_list.py`: Parse the IDA function list exported as OpenOffice XHTML.
+- `parse_mission.py`: Parse a Starsiege .mis (Darkstar persistent object stream) into an object tree.
+- `parse_recording.py`: Split a Starsiege recording (.rec) into records.
+- `parse_recording2.py`: Walk a Starsiege .rec file (untimed / frame-stepped format), per the 1.004 code
+- `parse_save.py`: Parse a Starsiege campaign save (savedGames/<name>), per the 1.004 save writer 0x55B838.
+- `parse_src_classes.py`: Parse class declarations from a C++ tree
+- `pe_debugdir.py`: Print each PE file's debug directory entries
+- `pe_triage.py`: Evidence triage: one line per Win32 executable (exe/dll) found under the given paths.
+- `persist_tags.py`: Recover Persistent class registrations (class -> tag/id) from static initialisers, then count which tags occur in the game's saved-object files.
+- `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6)
+- `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
+- `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
+- `recon_build.py`: Compile a file of the private reconstruction tree (recon/) with the calibrated BC5.02 flags and the Tribes include paths.
+- `recon_build_all.py`: Compile every file listed in tools/swaps.txt for tools/check_state
+- `recover_definition_layouts.py`: Recover field layouts of the *Definition objects built by DatPlugin script commands.
+- `relink_triage.py`: One report after an integration relink (tools/check_state --m4 | --full)
+- `reloc_diff.py`: Relocation entries that only retail or only the relink has (the verdict's `relocation entries
+- `reloc_pages.py`: Per-page .reloc order check
+- `reloc_runs.py`: Boundaries of objects from retail .reloc order.
+- `reloc_sim.py`: Learn ILINK32's .reloc order rule
+- `retail_lookup.py`: Look a command, function, class or address up in the reconstruction project's exported tables.
+- `retail_recon.py`: Reconnaissance for the retail delink (docs/DELINK.md stage 3)
+- `retail_tables.py`: Retail-address copies of the tables that hold 1.004 addresses.
+- `retdata.py`: Show retail bytes at an address as hex, dwords, floats and the strings in the range (game data, constants, string pools).
+- `retdis.py`: Disassemble retail code at an address, with known function names as comments.
+- `rsrc_to_res.py`: Rebuild a .res file from the resource section of a linked exe (docs/DELINK.md stage 3
+- `rtpatch.py`: RTPatch (.rtp) parser / applier, stdlib only.
+- `safe_copy.py`: Copy a file or a folder so that nothing can be lost
+- `scan_lib.py`: Find Borland library/startup modules inside an exe
+- `script_index.py`: Rewrite docs/TOOL_INDEX.md
+- `second_tier.py`: Second tier: functions that are function-exact but NOT in the integration relink (owner, 2026-11-20
+- `session_start.py`: One-screen session start (token saver)
+- `sibling_finder.py`: Sibling finder (token saver)
+- `sizeof_probe.py`: sizeof() of classes as compiled now (calibrated flags; recon/include before the Tribes headers) next to the retail RTTI size.
+- `split_data.py`: Split map for the retail exe's .data (plan section 2.5), stage A
+- `split_gaps.py`: Split map stage B: cut the `unknown` gaps of tables/split_map.csv into class-based ranges.
+- `split_text.py`: Split map for the retail exe's .text (plan section 2, stage A)
+- `split_verified.py`: File boundaries proven by the integration relink
+- `ssbits.py`: Minimal bit reader matching the game's BitStream
+- `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
+- `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour observed in the 1.004 exe).
+- `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
+- `startup_anchors.py`: Startup-table anchors.
+- `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret).
+- `status_figures.py`: The headline figures for docs/STATUS.md and a handoff, computed (never copied by hand).
+- `status_update.py`: Rewrite the figures block of docs/STATUS.md from the tools' own output, so no number is retyped.
+- `swap_bisect.py`: Which new swap breaks the relink? Relinks the COMMITTED swap list plus chosen new files, about about 15 s per try (no compile, no stage 1-3).
+- `swap_coverage.py`: Bytes of game code/data that come from source in the last integration relink (work/m4/all.log, written by tools/check_state --full).
+- `swap_shift.py`: After a failed integration relink
+- `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
+- `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
+- `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
+- `tool_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
+- `try_func.py`: One-command loop for cheap agents
+- `try_variants.py`: Try several spellings of one snippet in a recon file (or header) and rebuild the TU after each
+- `tu_report.py`: Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).
+- `twin_calls.py`: List the direct call targets of a retail range
+- `twin_classify.py`: Classify the twin runs (scripts/twin_runs.py) for integration as partial files
+- `twin_jobs.py`: Job files for cheap agents (twin matching)
+- `twin_leftovers.py`: Build a leftovers job (sonnet pass) from the DIFF/ERROR rows of earlier twin jobs.
+- `twin_runs.py`: Where the confirmed twin matches sit in retail order, for integration (STATUS Next 2).
+- `twin_verify.py`: Re-verify a twin job's SAME-SHAPE claims (work/twins/results.csv) with try_func.py, and keep the job's source in recon/twins/.
+- `variant_sim.py`: Try several spellings of one snippet and print each variant's similarity to retail at a GIVEN address (for functions that tu_report cannot place
+- `verify_extracted.py`: After unpacking a zip, 7z or rar
+- `verify_matches.py`: Score each named (Class__method) function in the IDA list against the Tribes source function of the same name, using evidence taken from the binary.
+- `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
+- `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
+
+## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
+- `flag_probe.py`: (no description)
+- `multi_variants.py`: (no description)
+- `probe_all_cases.py`: (no description)
+- `ra_tests`: (no description)
+- `rank_fillers.py`: print which fillers and which probe variables got registers.
+- `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
+- `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
+
+## tools/ (toolchain wrappers and checks)
+- `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.
+- `bcc32`: Borland C++ compiler under Wine.
+- `bcwine`: Run a Borland C++ 5.0x tool under Wine.
+- `bsim_build`: Build the local BSim database of retail 1.000 (about 40 s)
+- `bsim_similar`: Similar functions inside retail 1.000 with Ghidra BSim (local H2 database work/bsim/retail, built by `tools/bsim_build`).
+- `check_state`: Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md).
+- `check_target`: Verify the matching-build setup.
+- `ghidra_export`: Headless Ghidra: import + analyse the RETAIL 1.000 exe (first run), apply the retail names, export decompiled C with retail addresses.
+- `ilink32`: Borland ILINK32 (the linker named in darkstar/makes/BORLAND.MAK; it reproduces the retail PE layout) under Wine.
+- `make_transfer_bundle.sh`: Pack everything needed to continue the project on another machine (Windows PC with WSL2
+- `setup_linux.sh`: One-time setup on Debian/Ubuntu.
+- `ssdiff`: Per-function byte diff against retail 1.000 (M3 harness).
+- `tasm32`: Borland Turbo Assembler 5.2 (Win32) under Wine; the assembler BORLAND.MAK expects at C:\TASM\tasm32.exe.
+- `tdump`: Borland's object/exe dumper; useful for reading OMF .obj files.
+- `tlink32`: (no description)
+
+## Without a description (add a docstring)
+`scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`

@@ -139,7 +139,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
 - Don't edit `recon/include/` or `scripts/delink_retail.py` while check_state runs (a hook blocks it).
 - Communals (inline/template functions) are not in tu_report; the swap relink checks them.
 
-**Partial files** (`docs/HARNESS.md`, last section): when only some functions of a file match, swap the matching contiguous run as
+**Partial files** (`docs/HARNESS.md`, section "Partial files"): when only some functions of a file match, swap the matching contiguous run as
 `<file>_pN.cpp` with its own `_TEXT` address; the rest stays delinked. Cut at function starts.
 
 **Names from reconstruction:** when a matched function's name is established (or guessed) by the work, add a row to

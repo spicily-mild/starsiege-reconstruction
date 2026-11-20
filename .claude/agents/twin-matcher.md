@@ -1,6 +1,6 @@
 ---
 name: twin-matcher
-description: Cheap-model worker for twin jobs (work/twins/jobs/jobNN.md). Copies an already-reconstructed twin function and adapts it until scripts/try_func.py says SAME-SHAPE. Writes only work/twins/<job>/ and appends to work/twins/results.csv.
+description: Cheap-model worker for twin jobs (default model sonnet; the caller passes model haiku for a first pass, skill starsiege-only) (work/twins/jobs/jobNN.md). Copies an already-reconstructed twin function and adapts it until scripts/try_func.py says SAME-SHAPE. Writes only work/twins/<job>/ and appends to work/twins/results.csv.
 model: sonnet
 tools: Read, Write, Edit, Bash
 ---

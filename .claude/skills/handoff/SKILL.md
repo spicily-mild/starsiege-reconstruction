@@ -7,7 +7,9 @@ description: End-of-session routine for the Starsiege project - verify the commi
 
 0. **Tools and skills first** (practice since the eighth session, 2026-11-18, when the owner asked for it before the handoff). If the session met friction (a tool that gave no reason, a hand-written check
    that will be needed again, a skill line that is now wrong), fix the tool or the skill before handing off, test it on the case that
-   exposed it, and list it in `docs/HARNESS.md` (last section). A throwaway script used three times becomes a `scripts/` tool.
+   exposed it, and list it in `docs/HARNESS.md` (a section for the session, at the end), then `python3 -I scripts/script_index.py`
+   (rewrites `docs/TOOL_INDEX.md`). A throwaway script used three times becomes a `scripts/` tool. Anything in `work/` that cost
+   tokens to make (job files, results, recipes) is copied to `recon/` or `docs/` first: `work/` is not backed up.
 1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
    and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
    background; it must end with `ALL CHECKS PASSED` and the line `, 0 of them outside .reloc` (with the comma). A passing `--full` also
@@ -19,8 +21,12 @@ description: End-of-session routine for the Starsiege project - verify the commi
 3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines):
    - top paragraph: date, machine, the figures block from step 2, what is committed and verified versus in progress;
    - **In progress**: the exact commands to resume, and what was tried and reverted;
-   - **Next (in order)**: at most six items;
-   - **Pending owner questions**.
+   - **Next (in order)**: at most six items, each an id of `docs/WORK_PACKAGES.md` §3 (the order lives ONLY here; a new item gets
+     its gate and stop rule there);
+   - **Sessions left**: lower the number by one; when it reaches two, the next session starts WORK_PACKAGES Z1 (end state);
+   - **Pending owner questions**: open ones only; an answered question becomes a dated decision line and leaves the list.
+   `python3 -I scripts/status_update.py --check` warns about the length, answered questions and a missing budget line.
+   If the tables changed, rerun `.venv/bin/python -I scripts/second_tier.py` (about two minutes) before step 2.
    Move paragraphs about earlier sessions into `docs/PROGRESS_LOG.md` instead of stacking them.
 4. **`docs/PROGRESS_LOG.md`**: one dated entry per result: what retail shows, what was inferred, the address, the command that shows it.
    New compiler or linker behaviour also goes into `docs/BORLAND_QUIRKS.md`; a new trap into the backport skill's `traps.md`.

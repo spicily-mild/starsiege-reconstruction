@@ -1,5 +1,8 @@
 # Matching harness (plan §4) — first version, 2026-11-16
 
+**Every tool by name, one line each: `docs/TOOL_INDEX.md` (written by `python3 -I scripts/script_index.py`; grep it). This file is in the
+order the tools were made; sections are named, so point at a section by its name, never as "the last section".**
+
 `tools/ssdiff` (`scripts/ssdiff.py`) is the per-function diff; `tables/match_status.csv` is the status table it fills in.
 
     tools/ssdiff diff --src <file.cpp> [--as darkstar/Core/code/stringTable.cpp] [--flags base] [-v] [--update --model NAME]
@@ -233,5 +236,24 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   function-level only (call/data targets unchecked); integration into recon/ files is a later, stronger pass.
 - **Leftovers job (2026-11-20):** `python3 -I scripts/twin_leftovers.py left2 job06 job08 ...` collects the non-SAME-SHAPE targets of those jobs (last row per address in results.csv) with their earlier attempt into work/twins/jobs/left2.md, for one sonnet pass. Reuse after any new batch of haiku jobs.
 - **Twin runs (2026-11-20):** `python3 -I scripts/twin_runs.py [--all]`: twin SAME-SHAPE functions grouped into runs of consecutive retail functions, with bytes and the neighbours' status (integration planning; PROGRESS_LOG seventeenth (2)).
-- **Twin classes (2026-11-20):** `.venv/bin/python -I scripts/twin_classify.py [--all] [--csv work/twins/classes.csv]`: each not-yet-swapped twin run classed A (no literals, no vptr stores), B (vptr stores), C (string literals), with counts of calls into swapped/delinked code. `bytes` = real code (twin job sizes; the status table merges unstarted functions). Recipe for integrating class A runs as partial files in `recon/twins/int/code/`: `work/twins/integrate.md` (one agent, one run per `check_state --full`).
+- **Twin classes (2026-11-20):** `.venv/bin/python -I scripts/twin_classify.py [--all] [--csv work/twins/classes.csv]`: each not-yet-swapped twin run classed A (no literals, no vptr stores), B (vptr stores), C (string literals), with counts of calls into swapped/delinked code. `bytes` = real code (twin job sizes; the status table merges unstarted functions). Recipe for integrating class A runs as partial files in `recon/twins/int/code/`: `.claude/skills/starsiege-only/twin-integration.md` (one agent, one run per `check_state --full`).
 - **Twin calls (2026-11-20):** `.venv/bin/python -I scripts/twin_calls.py 0xSTART BYTES [OBJ]`: call targets of a retail range, the swapped file each lies in and its real name in `work/retail_relink/x.map` (such callees need the exact mangled name); with OBJ, warns when a class of the object also has code elsewhere (name collision: the relink then routes the real class's vtable slots to your functions).
+
+## Eighteenth session (2026-11-20): review tools
+- `python3 -I scripts/file_bounds.py CLASS | START END` / `--eval [--skip N] [--tol N] [-v]`: evidence for the extent of the 1999 file
+  around a class run, from the exe's `.reloc` table alone (no disassembly): vtable users (constructors), a lower-bound range (no file
+  boundary is possible inside it by the order of code and data references), how far it may reach. Measured on 184 swapped files:
+  exact 10, inside the real file 118, too wide 46, shifted 10: a hint, not the file. Future uses: the `--eval` harness scores any
+  new boundary rule against the swapped files (try the INIT/EXIT records of `tables/startup_anchors.csv`); the reference list
+  (code site -> data target) is a cheap xref source for other tools.
+- `.venv/bin/python -I scripts/make_brief.py CLASS`: now widens the class run to `file_bounds.py`'s lower-bound range (the constructor
+  is often before the run), prints the evidence in a "File extent" section and lists the functions up to `may reach`.
+- `.venv/bin/python -I scripts/second_tier.py [--list]` (about two minutes): function-exact functions outside the relink (EXACT/CALLS
+  of unswapped recon files via `port_file.py --all`, twin SAME-SHAPE with sizes from `recon/twins/jobs/`), each address once ->
+  `tables/second_tier.csv`; `status_figures.py` prints its totals with the table's date. Future use: the list of functions that are
+  one integration step from the headline (S2 and PK targets); `--list` shows them by address.
+- `python3 -I scripts/script_index.py`: rewrites `docs/TOOL_INDEX.md` (every script, probe and wrapper with the first sentence of
+  its docstring). Run it at each handoff. Future use: a check that every tool has a docstring (it lists the ones without).
+- `scripts/status_update.py` now warns when STATUS is longer than about 60 lines, holds answered questions, or lacks the
+  "Sessions left" line; `status_figures.py` dates the `tu_report` line (the table is of 2026-11-18).
+

@@ -22,9 +22,16 @@ if not m:                                              # first run: replace the 
     m = re.search(r'^Figures \(.*?\n(?:- .*\n)+', t, re.M)
     if not m: sys.exit('no figures block in docs/STATUS.md: add the two marker lines where it should go')
     block += '\n'
+def warn(t):                                           # handoff checks (eighteenth session): length, answered questions, budget line
+    n = len(t.splitlines())
+    if n > 66: print('WARNING: docs/STATUS.md has %d lines (rule: about 60): move older paragraphs to PROGRESS_LOG.md' % n)
+    q = re.search(r'\*\*Pending owner questions:\*\*(.*?)\*\*Owner reminders', t, re.S)
+    if q and re.search(r'ANSWERED|DONE', q.group(1)): print('WARNING: answered questions are still in "Pending owner questions": remove them')
+    if not re.search(r'\*\*Sessions left:', t): print('WARNING: no "**Sessions left:" line in docs/STATUS.md (the handoff lowers it by one)')
 if '--check' in sys.argv:
+    warn(t)
     same = m.group() == block
     print('STATUS figures are current' if same else 'STATUS figures are OUT OF DATE: run python3 -I scripts/status_update.py')
     sys.exit(0 if same else 1)
-open(p, 'w').write(t[:m.start()] + block + t[m.end():])
+open(p, 'w').write(t[:m.start()] + block + t[m.end():]); warn(t[:m.start()] + block + t[m.end():])
 print(block)

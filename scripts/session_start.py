@@ -8,7 +8,7 @@ def rd(p):
 def run(*a):
     p = subprocess.run(list(a), capture_output=True, text=True, errors='replace'); return (p.stdout + p.stderr).strip()
 st = rd('docs/STATUS.md')
-print('== figures'); [print(l[:170]) for l in st.splitlines() if re.match(r'- (swaps|last relink|status table|from source)', l)]
+print('== figures'); [print(l[:170]) for l in st.splitlines() if re.match(r'- (swaps|last relink|status table|from source|second tier)', l)]
 log = rd('work/check_full.log'); print('== last full check:', log.strip().splitlines()[-1] if log.strip() else 'none', '| log age %d min' % ((__import__('time').time() - os.path.getmtime('work/check_full.log')) / 60) if os.path.exists('work/check_full.log') else '')
 print('== git:', run('git', 'log', '--oneline', '-1')[:100], '| dirty files:', len(run('git', 'status', '--short').splitlines()), '| recon dirty:', len(run('git', '-C', 'recon', 'status', '--short').splitlines()))
 print('== parked swaps (tools/swaps.txt)')
