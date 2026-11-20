@@ -60,3 +60,4 @@ addr,file,reason,checked
 0x41fa10,recon/program/code/PlayerManager_wpmg.cpp,byte-equal to retail apart from relocations (showPriorityMessageDialog: identical after normalisation); not swapped alone: needs the whole PlayerManager file,2026-11-19 funcdiff
 0x41fb34,recon/program/code/PlayerManager_wpmg.cpp,byte-equal to retail apart from relocations (onPriorityMessageClosed: identical after normalisation); not swapped alone: needs the whole PlayerManager file,2026-11-19 funcdiff
 0x41fbd8,recon/program/code/PlayerManager_wpmh.cpp,byte-equal to retail apart from relocations (onPlayerReady: identical after normalisation); not swapped alone: needs the whole PlayerManager file,2026-11-19 funcdiff
+0x556b4c,recon/program/code/SaveGame.cpp,"register choice only (funcdiff -S identical): retail this=ebx slot=esi, ours swapped (C25); not swapped: the whole SaveGame file is needed (Vector<T> instances at its end, literals)",2026-11-20 funcdiff -S

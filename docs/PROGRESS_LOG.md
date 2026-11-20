@@ -2488,3 +2488,29 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   from a char temp; one shared `int len` in Pilot::write (distinct ones change registers from the 8th string); a `0,-1,0` header
   before member ctors is an inline base ctor (`SaveObject`, guess); `delete p` has its own null test; `Vector::clear()` is
   `count = 0` while `setSize(0)` tests array_size; reads guard `if (len > 1024) return false`.
+
+- **S1 SaveGame, whole file (matcher teammate on sonnet, then the lead):**
+- Whole-file reconstruction `recon/program/code/SaveGame.cpp` (+ private header `recon/include/SaveGame.h`) for retail 0x553650-0x557584 (guessed
+  file name, 0.5): the file starts at 0x553650 (first user of the literals "%07d" ..., which follow the unreferenced ".dtb" ".dtf" ".sae"),
+  ends after the two start-up/exit functions and the Vector<Pilot*> / Vector<VarPair> instances; 0x557584-0x557634 are the Chat file's.
+  Data 0x6e8648-0x6e89ac places whole (version int 22, table of ten inventory tag ids, the three dead extension strings written as char
+  arrays because a literal needs a use, then literals in use order). Two globals gSaveGame (0x74c16c) and gSaveGame2 (0x74d860);
+  `gSaveGame.pilot.race` is the old "currentRaceName" (0x74c198).
+- Matcher's state: 59 of 61 functions exact. Not matched (stop rule, two rounds each): `SaveGame::loadSlotFile` 0x556b4c (ebx/esi swapped: ours ebx=slot esi=this,
+  retail ebx=this esi=slot; tried Blob&, early return, nested ifs, hoisted locals) and `SaveGame::compactSlots` 0x557178 (retail keeps `this` and
+  the counter on the stack, five pointers in registers, frame 0x38; tried index form, pointer form with int* into blobs (the retail pointers
+  point at `.size`), array sizes 5/6, separate loop counters). Because the file cannot be cut around them (Vector<T> instances make an object's swap
+  range reach their address; literals must end on a dword), no part of the tail is swappable until both match. p1 (0x553718) and p2 (0x554bc4)
+  stay valid and swapped.
+- Compiler notes: an unused literal needs a file-scope char array; an inline helper function (getResourceManager) copies its parameter
+  (`mov edi,ebp`); `Vector<T>::clear()` is a direct count=0 and `setSize(0)` the `array_size < 0` form; implicit destructor of a global's class
+  is expanded inline into the exit function (do not declare `~SaveGame()`); `a ? b : c` forms and `x = size(); os->write(x)` pick registers
+  (see BORLAND_QUIRKS C25-C27).
+- **Lead, same day:** `compactSlots` 0x557178 now EXACT: two arrays of four indexed by slot number (`Pilot *p[4]; Blob b[4];`,
+  `p[n] = current[i]`, entry 0 unused), field-wise copies size first; the frame (0x38 = this, n, p[4], b[4]) gave it away under
+  `funcdiff --slots` (index form with `[n - 1]` and arrays of three was already structurally equal, slots +4/+12). `loadSlotFile`
+  0x556b4c is `functional` (funcdiff -S identical; this/slot in ebx/esi swapped, C25); two more rounds (locals at the top, this->,
+  != NULL, inline accessor, inline range test, Blob&) did not move it: stop rule, row in `tables/functional.csv`.
+  **SaveGame.cpp: 60 functions, 59 EXACT, 1 functional** (port_file counts 60: the 61st of the matcher is the missing start
+  0x556d10 `findPilotIndex` inside a status row). The whole file (0x553650-0x557584, about 16 KB) waits only for loadSlotFile's
+  register choice; p1 and p2 stay swapped meanwhile. Class closed under the S1 rule.

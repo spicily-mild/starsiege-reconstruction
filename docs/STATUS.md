@@ -13,15 +13,15 @@ starts at the constructor, twin job files and results now kept in `recon/twins/`
 rule, repetitive work to ONE cheap agent at a time, read tool output as summaries. File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 354 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 12:35, 355 swapped files): PASS, identical outside .reloc
-- from source: 355 files: 1195607 B = 43.09% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 60, lib 701, matching 6853, unstarted 6703
-- status table: BYTES matching: 1196156 of 2774280 reconstructable (43.116%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 355 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 13:21, 356 swapped files): PASS, identical outside .reloc
+- from source: 356 files: 1198118 B = 43.18% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 61, lib 701, matching 6861, unstarted 6694
+- status table: BYTES matching: 1198668 of 2774280 reconstructable (43.206%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 188 functions, 47766 B; twins (same shape) 102 functions, 5880 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 213 functions, 55357 B; twins (same shape) 102 functions, 5880 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 149, same order as retail: 148
+- reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Owner's decisions of 2026-11-20:** Starsiege-only code is the main line; the second tier is reported; at the token limit the
@@ -36,6 +36,8 @@ count only after a read-back from disk (skill `verified-copy`); if `check_state`
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS`, decide the file bounds
    (the brief's "File extent" is a lower-bound hint), layout, whole file, partial swaps. Per function two rounds, then go on.
+   Done 2026-11-20: SaveGame (closed: p1+p2 swapped, whole file 59/60 exact + 1 functional, waits on loadSlotFile 0x556b4c
+   registers). S1 parts go to ONE `matcher` agent on sonnet (pilot passed), each part re-checked by the lead. Next class: `class_queue.py`.
 2. **S2 missing-code scan: DONE 2026-11-20, no missing code** (`scripts/missing_code_scan.py`, PROGRESS_LOG nineteenth).
 3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
    recipe `.claude/skills/starsiege-only/twin-integration.md`.
