@@ -18,6 +18,11 @@ last = {}
 for r in csv.DictReader(open('work/twins/results.csv')):
     last[int(r['addr'], 16)] = r
 same = {a for a, r in last.items() if r['verdict'] == 'SAME-SHAPE'}
+import glob
+realsize = {}   # the twin jobs give each target's real size; the status table merges an unstarted function with what follows it
+for f in glob.glob('work/twins/jobs/*.md'):
+    for m in re.finditer(r'(?m)^## target (0x[0-9a-fA-F]+) \((\d+) B\)', open(f).read()):
+        realsize[int(m.group(1), 16)] = int(m.group(2))
 rows = sorted(csv.DictReader(open('tables/match_status.csv')), key=lambda r: int(r['addr'], 16))
 swaps = []   # text ranges of swapped files from the last passing relink
 for r in csv.DictReader(open('tables/split_verified.csv')):
@@ -40,8 +45,9 @@ while i < len(rows):
 out = []
 for run in runs:
     a0 = int(run[0]['addr'], 16); n = sum(int(r['size']) for r in run)
+    real = sum(realsize.get(int(r['addr'], 16), int(r['size'])) for r in run)
     lit, vpt, glob, sw, dl = set(), set(), set(), set(), set()
-    for ins in md.disasm(c.retail_bytes(exe, a0, n), a0):
+    for ins in (i for r in run for i in md.disasm(c.retail_bytes(exe, int(r['addr'], 16), realsize.get(int(r['addr'], 16), int(r['size']))), int(r['addr'], 16))):
         if ins.mnemonic in ('call', 'jmp') and ins.op_str.startswith('0x'):
             t = int(ins.op_str, 16)
             if a0 <= t < a0 + n: continue
@@ -56,12 +62,13 @@ for run in runs:
             else:
                 glob.add(v)
     cl = 'C' if lit else ('B' if vpt else 'A')
-    out.append(dict(cls=cl, addr=hex(a0), n=len(run), bytes=n, lit=len(lit), vpt=len(vpt), glob=len(glob), sw=len(sw), dl=len(dl),
+    out.append(dict(cls=cl, addr=hex(a0), n=len(run), bytes=real, extent=n, lit=len(lit), vpt=len(vpt), glob=len(glob), sw=len(sw), dl=len(dl),
                     lit_first=hex(min(lit)) if lit else '', name=last[a0]['guessed_name'], tu=run[0]['tu']))
 out.sort(key=lambda d: (d['cls'], -d['bytes']))
 from collections import defaultdict
 tot = defaultdict(lambda: [0, 0])
 for d in out: tot[d['cls']][0] += 1; tot[d['cls']][1] += d['bytes']
+# bytes = real code of the run's functions (job sizes); extent = status-table span (disassembled for references: may include unmatched code)
 print('  '.join(f"{k}: {v[0]} runs {v[1]} B" for k, v in sorted(tot.items())), f'| swapped ranges known: {len(swaps)}')
 if '--csv' in sys.argv:
     w = csv.DictWriter(open(sys.argv[sys.argv.index('--csv') + 1], 'w', newline=''), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
