@@ -1,12 +1,14 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-19, end of the fifteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 281 recon files, identical to retail
-outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed; bundles in `/mnt/c/starsiege_backup/reconstruction/`.
-Nothing in progress. This session (PROGRESS_LOG fifteenth (1)-(12)): gOGLSfc, gOGLFn, simLight whole, simObjectPersTags unparked;
-17 assembler modules swapped in (check_state assembles `.asm` lines); T1 done; delinker BSS-publics fix; tools `class_vtable.py`,
-`reloc_diff.py`; simInteriorShape all 72 functions EXACT but parked on template order; p_rastdc/p_scane parked (owner question 4).
-Matching 39.267% -> 41.145%. Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
+**Handoff (2026-11-19, sixteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 284 recon files, identical to retail outside `.reloc`
+(log `work/check_full.log`). Both repos committed, nothing pushed. Nothing in progress. This session (PROGRESS_LOG sixteenth (1)-(5)):
+p_rastdc/p_scane swapped (owner: mask the 1999 linker leftovers, `tables/linker_leftovers.csv`, 6,201 B masked; 6,742 B of the exe
+are not compared in all: 541 + 6,201), simInteriorShape swapped (BCC32 emits template functions in class-instantiation order,
+BORLAND_QUIRKS O4), Starsiege-only queue and briefs (`class_queue.py`, `make_brief.py`), GuiFancyList pilot (41 of 50 functions
+exact, parked: whole file only), missing function starts fixed (918 extra starts), `session_start.py`. Matching 41.145% -> 42.415%.
+**Session start in ONE command:** `python3 -I scripts/session_start.py` (figures, last check, parked, exchange, queues, questions).
+Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 **Role (owner, 2026-11-19): this project is the reconstruction agent only (the binaries), one of three peers; the archive handles
 lost media, the scripting project is a tool for making projects within the original game. Do not plan or set rules for them; answer
 their requests and serve file requests; decisions about all three are the owner's.** Exchange rules 1 and 8 were corrected by the
@@ -45,8 +47,7 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 
 **Next (in order; value = retail bytes per token).** The easy Tribes back-ports are used up (`next_targets.py`: what is left is
 PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
-0. **simInteriorShape (27.7 KB, every function EXACT already):** only the order of its Vector template functions differs
-   (PROGRESS_LOG fifteenth (9)); a small probe of Borland's template emission order should settle it.
+0. **Done this session:** simInteriorShape, p_rastdc, p_scane. Next: the 9 GuiFancyList functions (Point2I accessor temporaries: one header idea), then the next class of the queue.
 1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
    PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
 2. **Assembler leftovers:** p_rastdc and p_scane wait on owner question (4) below (10.9 KB of identical code); then the asm files not
@@ -74,8 +75,7 @@ archive project marks it. Requests can arrive mid-session: run `exchange_check.p
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?
 (3) At the token limit: highest percentage or widest readable coverage of Starsiege-only code? (PRESERVATION_PLAN §5).
-(4) p_rastdc/p_scane: their `dup (?)` arrays hold 1999 linker leftovers (PROGRESS_LOG fifteenth (8)). Mask those ranges as
-uninitialised, or write the leftover bytes into the private copy as data?
+(4) ANSWERED 2026-11-19: mask. (5) Try Ghidra BSim as a sibling finder (local)? (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)?
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section). Remove the old `starsiege-re-workflow` skill from the claude.ai account (no replacement needed there: THREE_PROJECTS §2, 8).
 **Disk:** about 925G free.
