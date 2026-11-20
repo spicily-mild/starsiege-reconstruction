@@ -2196,3 +2196,9 @@ by message before it touched anything outside the correct list. Lessons added to
 (dead code: nothing references it, ILINK32 drops it, trap 17). Fixes seen: the twin's call form was wrong twice (0x44fb18 forwards
 edx; 0x5c9940 is slot 55 not 59): the relink, not funcdiff, decides. Cost per byte rose with smaller runs: 81 (sonnet), 127, 161, 210
 tokens per byte (haiku). Left: class A 57 runs about 1.7 KB (minus skips), B 22 / 1.7 KB (vptr stores), C 8 / 2.5 KB (literals).
+
+## 2026-11-20, seventeenth session (6): GuiFancyList bounded retry: 41 -> 43 of 50, parked again
+onPreRender 0x4fa2dc exact with a named copy (`Point2I p = scroll; list->scrollPos = p;`; the planned inline by-value accessor gave
+93.2%, not 100%); onMouseUp 0x4f8860 exact with nested ifs instead of `&&` (BORLAND_QUIRKS C27). No change from 6 + 3 variants of
+onMouseDown (92.0%, pt.y in edi vs retail eax) or 4 of scrollSelectionVisible (90.6%, retail keeps fixedSize.y in ecx from the
+compare). The whole file is needed (no partial cut), so nothing swaps yet; 7 functions left.

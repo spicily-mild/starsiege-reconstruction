@@ -52,7 +52,8 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
    Done: pilot + batches 1-4 (70 runs, +5,068 B; PROGRESS_LOG seventeenth (5); PROGRESS_LOG seventeenth (2), (3); results `work/twins/integrate_results.csv`).
    Left (`twin_classify.py`): class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB. Skips: 0x4d74c8 (trap 17), 0x500820, 0x501460, 0x4e7718, 0x5649a4, 0x423234; not verified, do not integrate: 0x4c4fb0, 0x40a1ac.
    Batches paused: about 210 tokens per byte now; B/C runs need a new technique (vtable externals, aligned literal pools).
-3. **GuiFancyList (9 of 50 left, parked):** one bounded try of 1999-style inline `Point2I` accessors (temporaries); then park again.
+3. **GuiFancyList (43 of 50, parked again 2026-11-20):** onPreRender, onMouseUp fixed (C27); left: onMouseDown (pt.y edi vs eax, 2 rounds),
+   scrollSelectionVisible (1 round), findColumnHit, onRender, renderColumn, onRenderColumnHeader, resizeChildren. Only with a new idea.
 4. **E1b PlayerManager whole file (about 36 KB):** processEvent register choice (quirk C25), missionStart; stop after two rounds.
 5. **simVolumetric (35/40), simCoordDB (38/42), toolPlugin (C10):** parked puzzles; only with a new idea.
 6. **New Starsiege-only classes:** `class_queue.py`, `make_brief.py CLASS` (fix first: the brief must find the real file bounds,
