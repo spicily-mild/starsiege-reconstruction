@@ -493,13 +493,34 @@ while a_ < 0x6b376a:                                           # thunk block: 2 
     else: a_ += 1
 mask.update((0x6b376a + t0, 0x6b376b + t0))                     # the last thunk's 2 spare bytes (both leak; 0x6b376b seen in cut 80 and the WinTools swap)
 d0 = sec['.data'][3] - sec['.data'][1]; mask.update(range(0x6b4768 + d0, 0x6b4770 + d0))     # 8 bytes between the startup table and c0ntw's data
-diff = [i for i in range(min(len(ref.d), len(new.d))) if ref.d[i] != new.d[i] and i not in mask] + list(range(min(len(ref.d), len(new.d)), max(len(ref.d), len(new.d))))
+# 1999 linker leftovers in uninitialised (dup (?)) arrays of swapped asm modules: tables/linker_leftovers.csv (owner, 2026-11-19).
+# Masked only where the relink has 0 there (a fresh link leaves zeros); any nonzero difference still counts.
+import csv as _csv
+_lo = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tables', 'linker_leftovers.csv')
+leftover = set()
+if os.path.exists(_lo):
+    for r_ in _csv.DictReader(open(_lo, newline='')):
+        for va_ in range(int(r_['va_start'], 16), int(r_['va_end'], 16)):
+            fo_ = ref.va2off(va_) if hasattr(ref, 'va2off') else va_ + d0
+            if fo_ is not None and fo_ < len(new.d) and new.d[fo_] == 0: leftover.add(fo_)
+diff = [i for i in range(min(len(ref.d), len(new.d))) if ref.d[i] != new.d[i] and i not in mask and i not in leftover] + list(range(min(len(ref.d), len(new.d)), max(len(ref.d), len(new.d))))
 rl = sec['.reloc']; outside_reloc = [i for i in diff if not rl[3] <= i < rl[3] + rl[4]]
 same_set = set(ref.relocs) == set(new.relocs)
 print('VERDICT: file sizes %s; %d bytes differ outside the documented uninitialised set (mask %d bytes), %d of them outside .reloc; relocation entries: same set %s (%d), same order %s' % (
     'equal' if len(ref.d) == len(new.d) else 'DIFFER', len(diff), len(mask), len(outside_reloc), same_set, len(ref.relocs),
     sorted(ref.reloc_order, key=ref.reloc_order.get) == sorted(new.reloc_order, key=new.reloc_order.get)))
 if outside_reloc: print('  differing offsets outside .reloc (first 10):', [hex(i) for i in outside_reloc[:10]])
+if leftover: print('  linker leftovers masked (tables/linker_leftovers.csv, relink byte 0): %d bytes differ there' % sum(1 for i in leftover if ref.d[i] != new.d[i]))
+if outside_reloc:                                              # differing ranges as VAs (merged when under 16 bytes apart), first 12
+    rg_ = []
+    for i in outside_reloc:
+        if rg_ and i - rg_[-1][1] <= 16: rg_[-1][1] = i
+        else: rg_.append([i, i])
+    def _va(o):
+        for nm_, b_, vs_, rp_, rs_ in ref.secs:
+            if rp_ <= o < rp_ + rs_: return '%s %#x' % (nm_, b_ + o - rp_)
+        return 'off %#x' % o
+    print('  differing ranges (%d): %s' % (len(rg_), '; '.join('%s +%d' % (_va(a), b - a + 1) for a, b in rg_[:12])))
 # .reloc agreement metric: how many of the .reloc bytes equal retail's (a correct cut should move this towards 100%)
 rl_new = new.section('.reloc'); rl_ref = ref.section('.reloc'); nn = min(len(rl_new[0:0]) or rl_ref[4], rl_new[4])
 eq = sum(1 for i in range(nn) if ref.d[rl_ref[3] + i] == new.d[rl_new[3] + i])

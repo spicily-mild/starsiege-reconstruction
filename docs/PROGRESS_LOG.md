@@ -2026,3 +2026,10 @@ Owner: "you are only the reconstruction agent, not the orchestrator. You handle 
 scripting is a tool for making projects within the original game." COLLABORATION §1 states the three peer roles; §2/§7 keep the
 exchange text and tools as a service that records the owner's decisions; AGENT_PLAN_ARCHIVE/SCRIPTING marked superseded (records,
 not instructions; export labels changed). Handoff: check_state --full ALL CHECKS PASSED, 281 files, 41.145%.
+
+## 2026-11-19, sixteenth session (1): p_rastdc and p_scane swapped (283 files); linker leftovers masked
+Owner's answer to question 4: mask. `tables/linker_leftovers.csv` lists the two `dup (?)` ranges (p_scane 0x7049b8-0x705e04,
+p_rastdc 0x70dba0-0x70e314); `scripts/delink_retail.py` masks a byte there only where the relink writes 0, so any nonzero
+difference still fails, and prints how many bytes differ inside them (6,201 = 4,623 + 1,578, exactly the leftovers counted in
+fifteenth (8)). The verdict now also prints the differing ranges as section VAs (first 12). `check_state --full`: ALL CHECKS
+PASSED, 283 files; 41.145% -> 41.336%.

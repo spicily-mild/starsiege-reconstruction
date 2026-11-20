@@ -285,6 +285,8 @@ recon/gfx/code/b_blit.asm 63a530
 recon/gfx/code/rn_fill.asm 63be1c
 recon/gfx/code/p_txrc.asm 6393e0
 recon/gfx/code/l_raster.asm 645680
-# parked (code identical; its dup (?) arrays at 0x70dba0-0x70e314 hold 1,578 nonzero bytes of 1999 linker leftovers (DDRAW.DLL strings, offset tables) that a fresh link cannot reproduce: owner question, mask or literal bytes): recon/gfx/code/p_rastdc.asm 63fb10
-# parked (code identical; its dup (?) arrays from 0x7049b8 hold 4,623 bytes of 1999 linker leftovers (DDRAW.DLL strings first), as p_rastdc: owner question, mask or literal bytes): recon/gfx/code/p_scane.asm 638404
+# 1999 linker leftovers in its dup (?) arrays masked where the relink writes 0 (tables/linker_leftovers.csv; owner, 2026-11-19, question 4)
+recon/gfx/code/p_rastdc.asm 63fb10
+# 1999 linker leftovers in its dup (?) arrays masked where the relink writes 0 (tables/linker_leftovers.csv; owner, 2026-11-19, question 4)
+recon/gfx/code/p_scane.asm 638404
 # parked (all 72 functions EXACT, code and data whole; the Vector communals after its code are in another order: retail puts Vector<ITRInstance::LightThread*> first (0x67e0e8), ours after LightAnimParam, so calls from itrrender/shadowRenderImage land 228 B off; a VectorPtr->Vector base in itrinstance.h moved the functions into itrinstance instead (tried, reverted)): recon/common/code/simInteriorShape.cpp 677470 715390
