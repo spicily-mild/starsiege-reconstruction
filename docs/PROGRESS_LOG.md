@@ -2009,3 +2009,10 @@ The archive project relayed the owner's decision (request A-002, added 19:08, af
 was wrong. README rule 8 and COLLABORATION §6 now make every archive file, vanilla first, available to the other two projects;
 whole scripts are no longer excluded; rule 1 allows reading the archive collection in place, read-only. exchange_check.py does not
 refuse scripts (its source test matches none of the 893 .cs files). Answer in EXCHANGE_REQUESTS.md; THREE_PROJECTS §8 item 5.
+
+## 2026-11-19, fifteenth session (11): rule 8 corrected again (owner)
+Owner: "Rule 8 is still wrong. All of that has been public and out of date for 30 years. If you find evidence of malicious forum
+posts *in the future* then you should ask before sharing." Forum pages, member lists, admin and ban files removed from the
+never-here list; rule 1 now allows every project to read the others in place and copy (A-002, owner confirmations relayed by the
+archive project); only Tribes source and recon/ C++ stay out. Changed README rules 1 and 8, COLLABORATION §6, THREE_PROJECTS §5
+and §8, AGENT_PLAN_ARCHIVE; answer exported.

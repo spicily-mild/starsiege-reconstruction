@@ -60,7 +60,8 @@ your `catalog_scripts.csv`.
 `data/groups.csv`, `docs/groups.md` and `docs/squad-tags.md` are part of what is being saved; persons and groups in one table
 is right (some group names are one prominent person's name, or a fictional one). You are the curator: the other two projects
 send you names they meet (credits and lists inside game files, script authors) with file and position, and cite your entries.
-Your own rule that forum pages, member lists and admin files stay private stays. A count over your 27 tracked text files
+(Corrected 2026-11-19 by the owner: forum pages, member lists and admin files are public and 30 years old and are shared like
+everything else; only evidence of a malicious post found from now on is asked about before sharing.) A count over your 27 tracked text files
 found no phone-like and no postal-address lines (`contact_scan.py`; counts and line numbers, never the text).
 
 ## 4. Left to the others (so the work is not done twice)

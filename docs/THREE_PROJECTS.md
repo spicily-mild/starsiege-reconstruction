@@ -57,7 +57,8 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 | scripting | archive | which community documents were checked and what was wrong in them (so the catalogue can say "checked") | CSV rows |
 
 ## 5. How to exchange on one machine (set up 2026-11-19: `C:\starsiege_exchange`, from WSL `/mnt/c/starsiege_exchange`; approved by the owner)
-- Each project lives in its own folder and never reads or writes another's working tree. The two review copies under this
+- Each project writes only in its own folder (and its own `from_*` folder); reading the others' folders in place, read-only, and
+  copying from them is allowed (owner, 2026-11-19, A-002). The two review copies under this
   repo's `data/inbox_extract/` are this project's record of the snapshots, not a place to work in.
 - One exchange folder outside all three, on the Windows drive so that Windows and WSL sessions both reach it:
   `C:\starsiege_exchange` with `README.md` (ten rules; source `docs/EXCHANGE_README.md`), `from_reconstruction/`,
@@ -117,7 +118,9 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 5. (Decided 2026-11-19, A-002, owner's words: "That rule 8 is incorrect. Fix it. The scripting project needs scripts, just as the
    reconstruction project needs binaries, they need to be available. All files MUST be available to the reconstruction project,
    *especially vanilla files." README rule 8 and COLLABORATION §6 changed: every archive file, vanilla first, is available;
-   the archive collection may be read in place, read-only (README rule 1 exception).)
+   the archive collection may be read in place, read-only (README rule 1 exception).) Corrected the same day, owner: "All of that has been public and out of date for 30 years. If you find evidence of malicious forum posts *in the future* then you should ask before sharing";
+   "Read in place should have always been allowed"; requests for files are always served; copying is allowed. README rules 1 and 8
+   now say so; only Tribes source and the reconstruction's C++ stay out.
 5. The `starsiege-re-workflow` skill in the claude.ai account: remove it? (§9, 3)
 6. The archive project's request for the owner's OK on the two Tribes zips (83 and 109 MB), and the free-space figure for this machine.
 7. Backups of the two other projects (§9, 11).
