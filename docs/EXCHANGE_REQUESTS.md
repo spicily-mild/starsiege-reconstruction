@@ -3,6 +3,12 @@
 Owner's wish (2026-11-19), for the scripting project: **a focused `.cs` scripting skill** (the owner names the focus and sends the
 prompt in `AGENT_PLAN_SCRIPTING.md` §8). The reconstruction answers its engine questions as requests.
 
+Delivered without a request (2026-11-20, for **scripting**, at the owner's word "provide them anything that may help"): `docs/SCRIPT_FACTS_FROM_RECON.md`, script-visible behaviour read while rebuilding files byte for byte in retail 1.000: campaign
+start (`campaign.cs` exec, one `Campaign` definition, `usePlanetInv`), `$mission::` variables kept across save/load and deleted on
+load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0.02 per point to 1.0; frequency floors), rank and
+skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
+timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
+
 Answered: **A-002** (archive, owner's decisions on rules 1 and 8): done 2026-11-19, corrected the same day. README rule 8: every
 file is available to the other projects, vanilla first: scripts, binaries, forum pages, member lists, admin and ban files alike
 (owner: public and out of date for 30 years; evidence of a malicious post found from now on is asked about before sharing). Only

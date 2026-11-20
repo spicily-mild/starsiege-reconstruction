@@ -25,6 +25,8 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'tables/code_analysis_names_retail.csv', 'hand-decoded function names (guesses with confidence), both address sets'),
  ('scripting', 'docs/RECORDING_FORMAT.md', 'recording file format'), ('scripting', 'docs/SAVEGAME_FORMAT.md', 'savegame format'),
  ('scripting', 'docs/VEHICLE_CONFIG_FORMAT.md', 'vehicle file format'), ('scripting', 'docs/AI_BAYES_NETS.md', 'AI networks'),
+ ('scripting', 'docs/AI_ORDERS.md', 'how order() reaches a vehicle (1.004 addresses)'),
+ ('scripting', 'docs/SCRIPT_FACTS_FROM_RECON.md', 'script-visible behaviour read while rebuilding files byte for byte (retail 1.000): saves, $mission:: variables, pilot experience, order masks, key mapping, HUD timers'),
  ('both', 'docs/COLLABORATION.md', 'the operating manual for working together: places, protocol, tools, skills, rules, traps'),
  ('both', 'docs/THREE_PROJECTS.md', 'the three plans compared, who owns what, how to exchange'),
  ('archive', 'docs/AGENT_PLAN_ARCHIVE.md', 'superseded record of a proposal to the archive project (not instructions; owner 2026-11-19: three peers, no coordinator)'),

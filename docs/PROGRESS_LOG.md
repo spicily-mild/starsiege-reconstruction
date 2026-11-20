@@ -2584,3 +2584,9 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   usage text with parameter names, field offsets, guessed names); skill `starsiege-only` step 2 says so. First use: the
   InputConfig range also holds DatabasePlugin (dataStore/dataRetrieve/dataRelease, callback 0x40f51c) and ToggledSystem
   (0x40eae0), so it is more than one 1999 file. The exchange copy of cs_command_reference is the same 764 rows (no new delivery).
+- **Export to the scripting project (owner: "provide them anything that may help", 2026-11-20):** new
+  `docs/SCRIPT_FACTS_FROM_RECON.md` (behaviour only, no code: campaign start and `usePlanetInv`, `$mission::` variables across
+  save/load, pilot experience rules and rank/skill words, vehicle order masks and the callbacks the order code fires, key-mapping
+  command behaviour, DatabasePlugin, three HUD timers; retail 1.000 addresses) and `docs/AI_ORDERS.md` added to
+  `export_for_agents.py`; exported to `from_reconstruction` (65 files, refused 0, contact scan 0), a delivery note at the top of
+  `docs/EXCHANGE_REQUESTS.md`; `exchange_check.py --mark` RESULT: OK; both files read back identical. `retail_tables.py` rerun.
