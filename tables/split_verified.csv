@@ -106,6 +106,7 @@ recon/sim/code/simTreeView.cpp,simTreeView.obj,0x575570,0x576f94,0x6eb188,0x6eb9
 recon/sim/code/simToolwin.cpp,simToolwin.obj,0x576f94,0x5797b4,0x6eb964,0x6ebc84,6
 recon/sim/code/WinTools.cpp,WinTools.obj,0x5797b4,0x579cdc,0x6ebc84,0x6ebee4,2
 recon/sim/code/simContainer.cpp,simContainer.obj,0x579cdc,0x57c468,0x6ebee4,0x6ec090,2
+recon/sim/code/simCoordDB.cpp,simCoordDB.obj,0x57c468,0x57e824,,,2
 recon/sim/code/simPalette.cpp,simPalette.obj,0x57e824,0x57eb9c,0x6ec090,0x6ec140,2
 recon/sim/code/simBase.cpp,simBase.obj,0x57eb9c,0x58138c,0x6ec140,0x6ec574,6
 recon/sim/code/simDictionary.cpp,simDictionary.obj,0x58138c,0x5815a8,,,1

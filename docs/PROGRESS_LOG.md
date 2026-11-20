@@ -2208,3 +2208,10 @@ funcdiff -S 97.1% (23 hunks; compiled 6,736 B vs retail 6,657 B). Each of the si
 into nested ifs, one at a time (`funcdiff_variants.py`, FDS=1): all 97.1%, no change. The hunks are spill choices (which local
 lives in a register: [esp+0x2c], [esp+0xc4], [esp+0xd0], ebp counters), i.e. C25's register-variable ranking, not the condition form.
 Next idea needed before another round (E1b stop rule): a model of C25's weights (scripts/probes/ra_tests), or another BC 5.0x build.
+
+## 2026-11-20, seventeenth session (8): simCoordDB swapped in (42/42; +9,148 B, 42.598% -> 42.928%)
+The four open functions (SimXDB/SimXYDB::render, both DimensionList::findIntersections) all lacked one 1999 behaviour: removed
+objects are skipped (`test byte [obj+0x10], 3` = SimObject::isRemoved(), Deleted|Removed). Added to both render loops and to both
+`isIntersectingYZ` inlines; the earlier note ("integer index ranges through a helper, a larger rewrite") was wrong: only the test
+was missing. port_file's sizes for these had hidden it (SimXYDB::render looked same-size). `check_state --full` ALL CHECKS PASSED.
+Row in `tables/differences_1999.csv`. Lesson: read the first `+` hunk of funcdiff -S before calling a function a register puzzle.

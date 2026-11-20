@@ -17,14 +17,14 @@ their requests and serve file requests; decisions about all three are the owner'
 owner: everything is available to all three, read in place or copied (same machine); only nothing from `tribes/`/`recon/` leaves it.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 353 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 09:48, 354 swapped files): PASS, identical outside .reloc
-- from source: 354 files: 1181236 B = 42.58% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 60, lib 701, matching 6795, unstarted 6761
-- status table: BYTES matching: 1181784 of 2774280 reconstructable (42.598%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 354 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 11:03, 355 swapped files): PASS, identical outside .reloc
+- from source: 355 files: 1190384 B = 42.91% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 60, lib 701, matching 6828, unstarted 6728
+- status table: BYTES matching: 1190932 of 2774280 reconstructable (42.928%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 147, same order as retail: 146
+- reloc pages fully inside recon files 149, same order as retail: 148
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 
@@ -56,7 +56,7 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
    scrollSelectionVisible (1 round), findColumnHit, onRender, renderColumn, onRenderColumnHeader, resizeChildren. Only with a new idea.
 4. **E1b PlayerManager whole file (about 36 KB):** processEvent 97.1% -S, 79 B longer: spill choices (C25). Nested ifs (C27) tried
    2026-11-20: no change. Needs a C25 model first (`scripts/probes/ra_tests`); missionStart still open.
-5. **simVolumetric (35/40), simCoordDB (38/42), toolPlugin (C10):** parked puzzles; only with a new idea.
+5. **simVolumetric (35/40), toolPlugin (C10)** (simCoordDB DONE 2026-11-20): parked puzzles; only with a new idea.
 6. **New Starsiege-only classes:** `class_queue.py`, `make_brief.py CLASS` (fix first: the brief must find the real file bounds,
    ctor via the vtable xref and the file's data block; GuiFancyList ran 0x4f7804-0x4fa8c4, not the class run).
 
