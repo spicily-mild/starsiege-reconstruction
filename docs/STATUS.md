@@ -48,9 +48,9 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 **Next (in order; value = retail bytes per token; repetitive work goes to ONE cheap agent at a time, owner 2026-11-19).**
 1. **Twin jobs: DONE** (01-12, sonnet passes left1, left2): **192 of 237 functions SAME-SHAPE, verified** (PROGRESS_LOG seventeenth (1)).
    Leftovers are register-choice cases (BORLAND_QUIRKS kind); no further pass planned. New batch: `twin_jobs.py`, then `twin_leftovers.py`.
-2. **Integrate the twin matches** (A left: about 57 runs, 1.7 KB): recipe `work/twins/integrate.md`, one agent at a time (haiku: about 130 tokens per byte).
+2. **Integrate the twin matches** (A left: about 57 runs, 1.7 KB): recipe `work/twins/integrate.md`, one agent at a time (haiku).
    Done: pilot + batches 1-4 (70 runs, +5,068 B; PROGRESS_LOG seventeenth (5); PROGRESS_LOG seventeenth (2), (3); results `work/twins/integrate_results.csv`).
-   Left (`twin_classify.py`): class A about 97 runs / 3.4 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB. Skips: 0x4d74c8 (trap 17), 0x500820, 0x501460, 0x4e7718, 0x5649a4, 0x423234; not verified, do not integrate: 0x4c4fb0, 0x40a1ac.
+   Left (`twin_classify.py`): class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB. Skips: 0x4d74c8 (trap 17), 0x500820, 0x501460, 0x4e7718, 0x5649a4, 0x423234; not verified, do not integrate: 0x4c4fb0, 0x40a1ac.
    Batches paused: about 210 tokens per byte now; B/C runs need a new technique (vtable externals, aligned literal pools).
 3. **GuiFancyList (9 of 50 left, parked):** one bounded try of 1999-style inline `Point2I` accessors (temporaries); then park again.
 4. **E1b PlayerManager whole file (about 36 KB):** processEvent register choice (quirk C25), missionStart; stop after two rounds.
