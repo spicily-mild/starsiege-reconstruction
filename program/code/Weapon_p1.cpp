@@ -1,5 +1,5 @@
 // Reconstruction (Starsiege-only; the work file for 0x4943d0-0x497760, compiled and compared function by function, NOT swapped as
-// a whole: the exact runs are swapped as the partial files Weapon_p2.cpp ... Weapon_p21.cpp, each holding contiguous functions of
+// a whole: the exact runs are swapped as the partial files Weapon_p2.cpp ... Weapon_p23.cpp, each holding contiguous functions of
 // this file). Retail 1.000. Names are GUESSES (confidence 0.3-0.5), see Weapon.h.
 //
 // File bounds (evidence). The first function of this 1999 file is 0x4943d0 (WeaponMount::setShape): the swapped file before it
@@ -14,11 +14,11 @@
 // the part 0x4943d0-0x495794 cannot be cut before applyList (0x495794) either; applyList is not exact yet, hence the whole first
 // part is not swapped (see "Status" below).
 //
-// Status (retail 1.000, this file, 77 functions incl. WeaponGroup and the collide function): 44 exact or exact but call targets,
+// Status (retail 1.000, this file, 78 functions incl. WeaponGroup, setCurrentMode and the collide function): 47 exact or exact but call targets (second pass: updateGroupTime and setCurrentMode now exact; canFire is 82 B like retail with `getWeapon(i)` but differs),
 // the rest DIFF. Not exact: canFire (inline Weapon::isReady materialises a bool and keeps the Vector size in memory), fire and trigger
 // (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, applyList (register allocation: the list
 // pointer lives in memory and i/p swap registers), getList, getTotalCost/Mass (this stays in eax), getMaxSize, readSelection,
-// writeSelection, readIds, onRemove, processEvent, processQuery, updateGroupTime, selectInitial, selectBest, inspectRead, inspectWrite
+// writeSelection, readIds, onRemove, processEvent, processQuery, selectInitial, selectBest, inspectRead, inspectWrite
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
 #include "Weapon.h"
@@ -232,9 +232,7 @@ void WeaponMount::setInfo(MountInfo *i)
 // 0x4952d4
 bool WeaponArray::canFire(int i)
 {
-   if (mounts.size() <= i)
-      return false;
-   Weapon *w = mounts[i].weapon;
+   Weapon *w = getWeapon(i);
    if (w)
    {
       if (w->isReady())
@@ -916,7 +914,7 @@ void WeaponArray::updateGroupTime()
 {
    WeaponGroup *g = getGroup(curGroup);
    float now = manager->getCurrentTime();
-   if (g->nextTime <= now)
+   if (now >= g->nextTime)
    {
       if (g->mode == 0)
       {
@@ -934,14 +932,28 @@ void WeaponArray::updateGroupTime()
                }
             }
          }
-         if (n == 0)
-            g->nextTime = now;
+         if (n != 0)
+         {
+            float t = sum / ((float)n * (float)n) + now;
+            g->nextTime = t;
+         }
          else
-            g->nextTime = sum / (n * n) + now;
+         {
+            float t2 = now;
+            g->nextTime = t2;
+         }
       }
       else
          g->nextTime = 0;
    }
+}
+
+// 0x4966fc
+void WeaponArray::setCurrentMode(int m)
+{
+   WeaponGroup *g = getGroup(curGroup);
+   int v = m;
+   g->mode = v;
 }
 
 // 0x496714

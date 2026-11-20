@@ -93,6 +93,7 @@ public:
    float chargeTime;                     // +0x13c (GUESS 0.3)
    float chargeRate;                     // +0x140 (GUESS 0.3)
    int   shotCount;                      // +0x144
+   bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }
 };
 
 // The projectile definition a Weapon points to (+0x194 of the weapon). Offsets read by the weapon code only (GUESSES 0.3).
@@ -156,6 +157,17 @@ public:
    unsigned char flags5d5[3];
    unsigned char flags5d8;               // +0x5d8
    void  recalcMass();
+};
+
+// The effect manager object (found in the sim manager by id 0x15) that plays a weapon's effect; a stub, member names GUESSES (0.2).
+class EffectManager : public SimObject
+{
+public:
+   int   isPlaying(int handle);          // 0x5aedac
+   void  stop();                         // 0x5af654
+   void  setTransform(TMat3F *tm, const Point3F &p);   // 0x5af72c
+   int   start();                        // 0x5af5d0
+   int   create(int id, TMat3F *tm, const Point3F &p);   // 0x5aefe8
 };
 
 // One weapon (retail RTTI: Weapon 608 B, base SimObject@0, vtable 0x6c793c, 25 slots; the fxRenderImage member at +0x1d0 has the
@@ -233,8 +245,7 @@ public:
    bool  usesReactor() { return data->useAmmo == 0; }
    bool  cooldownReady()
    {
-      if (!data->hasCooldown) return false;
-      return data->cooldownTime <= manager->getCurrentTime() - cooldownTime;
+      return data->cooldownDone(manager->getCurrentTime() - cooldownTime);
    }
    void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }
    void  setMount(WeaponMount *m);       // 0x497d4c
@@ -249,7 +260,7 @@ public:
    void  attachToReactor(void *reactor); // 0x498420
    void  detachFromReactor(void *reactor);   // 0x498464
    void  fireProjectile(int index);      // 0x498b54
-   float getReloadTime() { return data->reloadTime; }   // 0x499ff4
+   float getReloadTime();                // 0x499ff4
    TMat3F *getMountTransform();          // 0x49a000
 };
 
@@ -339,6 +350,7 @@ struct WeaponSetQuery : public SimQuery
    Weapon  *old;                         // +0xc
 };
 
+extern bool         weaponFlashesInSet;  // 0x6c785c (GUESS 0.2: the muzzle flash joins set 0xe)
 extern int          weaponDataCount;     // 0x7208c0 (the number of weapon definitions)
 extern WeaponData **weaponDataList;      // 0x7208cc
 extern int          inspectCounts[];     // 0x720494 (the list sizes inspectWrite stored, read back by inspectRead; GUESS 0.3)
@@ -407,6 +419,7 @@ public:
    void  configure(Vector<MountInfo> &list);             // 0x4964f4
    Weapon *getCurrentWeapon();                           // 0x4965f8
    void  updateGroupTime();                              // 0x49662c
+   void  setCurrentMode(int m);                          // 0x4966fc
    int   getCurrentMode();                               // 0x496714
    void  prevInGroup();                                  // 0x496724
    void  nextInGroup();                                  // 0x496774
