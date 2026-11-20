@@ -126,3 +126,57 @@ addr,job,verdict,tries,similarity,guessed_name
 0x66091c,job05,SAME-SHAPE,1,100,SimVolumetric::leaveContainer
 0x660584,job05,DIFF,2,54.5,SimVolumetric::processEvent
 0x6603dc,job05,DIFF,2,90.0,SimMarker::onSimImageTransformQuery
+0x49a5f0,left1,SAME-SHAPE,5,100,CMDConsole::addConsumer
+0x4add14,left1,SAME-SHAPE,2,100,DropPod::~DropPod
+0x47a850,left1,DIFF,2,52.8,SimSoundSource::~SimSoundSource
+0x628544,left1,SAME-SHAPE,2,100,GFXGlideDevice::clearToIndex
+0x4657bc,left1,DIFF,2,97.6,Cam::scaleToInt
+0x465818,left1,DIFF,4,75.9,f465818_clampRange
+0x484658,left1,DIFF,4,89.9,Point2I::octagonDistance
+0x58b0dc,left1,SAME-SHAPE,2,100,SimActionHandler::processEvent
+0x50aaf8,left1,SAME-SHAPE,2,100,HudButton::read
+0x50ab84,left1,SAME-SHAPE,2,100,HudButton::inspectWrite
+0x50ac18,left1,SAME-SHAPE,1,100,HudForceExitButton::inspectWrite
+0x50ab58,left1,SAME-SHAPE,2,100,HudButton::inspectRead
+0x50abec,left1,SAME-SHAPE,2,100,HudForceExitButton::inspectRead
+0x50ac94,left1,SAME-SHAPE,2,100,HudForceExitButton::read
+0x4f4fa4,left1,SAME-SHAPE,5,100,AnimateBMA::read
+0x4f4da0,left1,DIFF,2,44.0,AnimateBMA::inspectWrite
+0x479fbc,left1,SAME-SHAPE,1,100,EditControl::selectionContains
+0x443c74,left1,DIFF,3,82.4,wrapAngle (code identical; only constant pool after ret differs)
+0x47e534,left1,DIFF,3,82.4,AngleWrap::wrap (code identical; only constant pool after ret differs)
+0x446370,left1,DIFF,2,95.9,curve (code identical; only constant pool after ret differs)
+0x4dc410,left1,DIFF,3,52.9,GuiComboPopUp::onPreRender
+0x426a54,left1,DIFF,0,4.8,Point2F-distance-select (skipped; inlined float vector code)
+0x4d74fc,left1,SAME-SHAPE,1,100,SimpleText::setFont
+0x4d74c8,left1,SAME-SHAPE,1,100,SimpleText::setFont
+0x4d7414,left1,SAME-SHAPE,1,100,SimpleText::setFont
+0x4d73e0,left1,SAME-SHAPE,1,100,SimpleText::setFont
+0x4d73ac,left1,SAME-SHAPE,1,100,SimpleText::setFont
+0x501474,left1,SAME-SHAPE,1,100,TextWrap::setFont
+0x500834,left1,SAME-SHAPE,1,100,TextWrap::setFont
+0x4be3a0,left1,SAME-SHAPE,2,100,PaletteCtrl::read
+0x501ca0,left1,SAME-SHAPE,1,100,GuiScanxEntry::read
+0x501068,left1,SAME-SHAPE,1,100,PaletteCtrl::read
+0x50c8bc,left1,SAME-SHAPE,3,100,TextEdit::inspectWrite
+0x4be338,left1,SAME-SHAPE,1,100,SimSoundSource::inspectWrite
+0x481d10,left1,ERROR,1,0,static init of persistent TaggedClass FOURCC VEHI (no symbol to compare)
+0x5134c0,left1,SAME-SHAPE,2,100,ProgressCtrl::ProgressCtrl
+0x513504,left1,DIFF,4,89.5,SimContainer::SimContainer
+0x4cb024,left1,DIFF,3,98.2,HudMtrShields::~HudMtrShields (only the vptr store differs)
+0x4cadc4,left1,DIFF,3,98.2,HudMtrSelectPopUp::~HudMtrSelectPopUp (only the vptr store differs)
+0x6260ec,left1,SAME-SHAPE,2,100,GFXDevice::~GFXDevice
+0x626128,left1,DIFF,3,63.6,GFXSoftwareDevice::lock (pointer register ecx vs edx)
+0x5afa68,left1,DIFF,2,92.5,logScale (code identical; only constants after ret differ)
+0x5aed14,left1,SAME-SHAPE,1,100,IRCClient::findPerson
+0x4f9ee0,left1,DIFF,3,63.2,GuiFancyScrollList::GuiFancyScrollList
+0x4f7ffc,left1,SAME-SHAPE,1,100,ArrayCtrl::onKeyRepeat
+0x517170,left1,DIFF,2,27.1,DistOwner::distanceTo (inlined Point3F ops with spilled pointer copies)
+0x461ba8,left1,SAME-SHAPE,5,100,SimTimerSet::DoubleSet::onAdd
+0x4619d8,left1,SAME-SHAPE,1,100,SimTimerSet::FullSet::onAdd
+0x40fe7c,left1,SAME-SHAPE,1,100,CSDispatch::echoCall
+0x660584,left1,SAME-SHAPE,1,100,SimVolumetric::processEvent
+0x6603dc,left1,SAME-SHAPE,2,100,SimMarker::onSimImageTransformQuery
+0x4f4a20,left1,DIFF,4,79.6,AnimateBMA::loadBma
+0x4f4b4c,left1,DIFF,4,90.2,AnimateBMA::onPreRender
+0x4f4c2c,left1,DIFF,2,31.2,AnimateBMA::onRender
