@@ -37,7 +37,9 @@ count only after a read-back from disk (skill `verified-copy`); if `check_state`
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS`, decide the file bounds
    (the brief's "File extent" is a lower-bound hint), layout, whole file, partial swaps. Per function two rounds, then go on.
    Done 2026-11-20: SaveGame (closed: p1+p2 swapped, whole file 59/60 exact + 1 functional, waits on loadSlotFile 0x556b4c
-   registers). S1 parts go to ONE `matcher` agent on sonnet (pilot passed), each part re-checked by the lead. Next class: `class_queue.py`.
+   registers); Weapon (two passes, 20 parts in, +3,192 B; open: applyList/canFire/fire/trigger/fireGroup at stop rule, unwritten
+   Weapon functions and WeaponArrayMountEvent, PROGRESS_LOG nineteenth). S1 parts go to ONE `matcher` agent on sonnet (pilot
+   passed), each part re-checked by the lead. Next class: `class_queue.py` (ESPluginInstance, HUD dialogs, Tank).
 2. **S2 missing-code scan: DONE 2026-11-20, no missing code** (`scripts/missing_code_scan.py`, PROGRESS_LOG nineteenth).
 3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
    recipe `.claude/skills/starsiege-only/twin-integration.md`.
