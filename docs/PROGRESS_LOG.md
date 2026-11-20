@@ -2119,3 +2119,10 @@ all re-verified here. Two were held up by funcdiff, now fixed: a zeroed displace
 similarity 1.0 (small functions: a terrain lerp, a Glide call, two stricmp qsort comparators); the decompilation in the job let the
 agent match them anyway. Ghidra's size can leave out float constants after `ret` (0x5e6d4c: 129 B in the job, 140 B real).
 SAME-SHAPE is function-level: not integrated, not in the headline. Source: work/twins/job02/code/job02.cpp (git-ignored work/).
+
+## 2026-11-19, sixteenth session (8): haiku on a twin job (owner: one agent, no swarm)
+job07 (20 functions, twin source found for 17) with `twin-matcher` on haiku: **12 of 20 SAME-SHAPE, 32 tries**, all 12 re-verified.
+The 8 DIFFs: 3 targets whose retail bytes hold x87 arithmetic the decompilation hides (0x465818, 0x4657bc, 0x484658), 1 wrong twin
+(0x628544 glAccum, a per-context table lookup), 4 register/order gaps (0x58b0dc, 0x49a5f0, 0x4add14 array-destructor helper,
+0x47a850 member destruction order). Compare sonnet on job02: 22 of 22, 27 tries (job07 is harder: 3 twins without source, x87).
+Use: haiku for the first pass of a job, sonnet only for haiku's leftover DIFFs, one agent at a time.
