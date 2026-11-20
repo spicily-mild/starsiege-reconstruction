@@ -2566,3 +2566,14 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   TextEdit-based control). Headers: `simGuiHud.h` (+mtrInt228), new `simGuiHud2.h`, `simGuiHudTimerEvent.h`. The `.sae` 8-byte
   `_DATA` in these parts is `SimGameActionMapName` from the shared `simGame.h`, unreferenced, dropped by the relink (O3). Quirk C31.
 - **2026-11-20 (owner):** the "Sessions left" counter is removed (CLAUDE.md, STATUS, WORK_PACKAGES Z1, plan, handoff skill, status_update.py); Z1 starts when the owner says so.
+- **S1 Vehicle order code (fresh `matcher` on sonnet; lead re-checked):** file (guessed name `vehicleOrders.cpp`) 0x4abbe0-0x4ad8a8
+  (start: 0x4abbe0 is called only from Vehicle 0x468078; end: after the OrderFormation/OrderGuard type descriptors, DropPod's
+  inline getters follow). 39 functions, 24 exact; **6 partial files swapped** (`vehicleOrders_p1,p2,p3,p4,p6,p7`),
+  `check_state --full` ALL CHECKS PASSED, 397 files, 43.586% -> 43.677% (+2,512 B). Exact runs: onLocalNavigation*,
+  onIssueOrderEvent, applyOrderClear, applyOrderSpeed, HoldFire..Acknowledge, pushOrder, popOrder, OrderFormation/OrderSwing
+  accept/update, OrderGuard::accept, updateTopOrder, promoteLeader, isFleeing, the static ctor/dtor of the global
+  `Vector<ManeuverZone>` (0x7208f0, 0xc0-byte entries looked up by "Att%i"). nextLiveMember 0x4ad1e0 exact but has no caller
+  (ILINK32 drops it, trap 17: second tier). Not exact (two rounds): applyOrderAttack/Guard/Formation/Retreat/Rotation (73-84%),
+  applyOrderMakeLeader (270 of 312 B: missing code?), removeOrder, OrderGuard::update, OrderAttack accept/update,
+  aiUpdateManeuver, nearestGroupMember, OrderRetreat accept/update. `OrderSwing` (guessed) is never constructed: no vtable.
+  Names: carried from code analysis, kept (guesses). Second tier 60,199 B. Quirk C32.

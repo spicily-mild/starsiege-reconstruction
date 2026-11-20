@@ -399,3 +399,9 @@ recon/program/code/simGuiHudScoreBoard_p1.cpp 5286a8
 recon/program/code/simGuiHudTimerEvent.cpp 5269b0
 recon/program/code/simGuiHudTimer_p1.cpp 525ec8
 recon/program/code/simGuiHudTimer_p2.cpp 526428
+recon/program/code/vehicleOrders_p1.cpp 4abbe0
+recon/program/code/vehicleOrders_p2.cpp 4abe70
+recon/program/code/vehicleOrders_p3.cpp 4ac4f4
+recon/program/code/vehicleOrders_p4.cpp 4ac884
+recon/program/code/vehicleOrders_p6.cpp 4ad648
+recon/program/code/vehicleOrders_p7.cpp 4ac1d4

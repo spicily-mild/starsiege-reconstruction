@@ -192,6 +192,8 @@ addr,size,source,file,symbol
 0x50b8a0,52,twin,left2,FileRStream::FileRStream
 0x50d6a4,18,twin,job04,SimLight::processEvent
 0x5134c0,67,twin,left1,ProgressCtrl::ProgressCtrl
+0x5246b8,378,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@$bctr$qqrv
+0x524c48,186,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@onPreRender$qqrv
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528e78,19,twin,job12,J12C1::paint
 0x52ac5c,21,twin,job10,J10M52ac5c
