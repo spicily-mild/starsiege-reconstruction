@@ -75,7 +75,7 @@ archive project marks it. Requests can arrive mid-session: run `exchange_check.p
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?
 (3) At the token limit: highest percentage or widest readable coverage of Starsiege-only code? (PRESERVATION_PLAN §5).
-(4) ANSWERED 2026-11-19: mask. (5) Try Ghidra BSim as a sibling finder (local)? (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)?
+(4) ANSWERED 2026-11-19: mask. (5) ANSWERED/DONE: BSim runs locally (HARNESS.md): 534 unstarted functions (33.9 KB) have a matched twin; next: try a batch of them cheaply (`scripts/sibling_finder.py`). (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)?
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section). Remove the old `starsiege-re-workflow` skill from the claude.ai account (no replacement needed there: THREE_PROJECTS §2, 8).
 **Disk:** about 925G free.

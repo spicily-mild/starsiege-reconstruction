@@ -2102,3 +2102,9 @@ precision (150 of 157), 24% recall; the two sets do not overlap (union 68% preci
 `scripts/function_starts.py` writes `tables/function_starts_extra.csv` (623 confirmed + 295 call targets, 0.9) and `ssdiff.py`
 `sync_relink` splits rows at them. Functions: matching 5,985 -> 6,704, unstarted 6,649 -> 6,847; the byte total is unchanged
 (42.415%); `check_state --full` ALL CHECKS PASSED. Re-run `missing_starts.py --csv` and `function_starts.py` after new swaps.
+
+## 2026-11-19, sixteenth session (6): Ghidra BSim runs headless; sibling finder
+`tools/bsim_build` + `tools/bsim_similar` (HARNESS.md): local H2 database, no server; 31,744 similar pairs (>= 0.7) in retail 1.000.
+`scripts/sibling_finder.py`: 534 unstarted functions (33,892 B; 395 of <= 64 B, 123 of 65-256 B, 16 larger) have a `matching`
+near-twin at similarity >= 0.90; 447 (22,788 B) at >= 0.99. Best classes: GuiBmaAnimate 1,624 B, StaticShape, GuiSlider, GuiTextEdit/
+GuiTextList, Turret+HercPlugin. Use: start from the twin's recon source (same shape, other offsets and names). Not yet tried on a batch.

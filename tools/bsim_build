@@ -1,0 +1,6 @@
+#!/bin/sh
+# Build the local BSim database of retail 1.000 (about 40 s): work/bsim/retail. 3 functions fail to sign (the two giant consoleCallbacks and one vfunc).
+cd "$(dirname "$0")/.." || exit 1; R=$(pwd); B=ghidra/ghidra_12.2_PUBLIC/support/bsim; mkdir -p work/bsim; rm -f work/bsim/retail.mv.db
+$B createdatabase "file:$R/work/bsim/retail" medium_32 --name retail1000 > work/bsim/create.log 2>&1
+$B generatesigs "ghidra:$R/ghidra/proj_retail/StarsiegeRetail?/" --bsim "file:$R/work/bsim/retail" --commit > work/bsim/gen.log 2>&1
+$B getexecount "file:$R/work/bsim/retail" 2>&1 | grep 'executable count'

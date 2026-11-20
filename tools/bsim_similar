@@ -1,0 +1,6 @@
+#!/bin/sh
+# Similar functions inside retail 1.000 with Ghidra BSim (local H2 database work/bsim/retail, built by `tools/bsim_build`). usage: tools/bsim_similar [thresh] [minsize]  -> work/bsim/similar.csv
+cd "$(dirname "$0")/.." || exit 1; R=$(pwd)
+ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless "$R/ghidra/proj_retail" StarsiegeRetail -process Starsiege_1000_retail.exe -noanalysis -readOnly \
+  -scriptPath "$R/scripts/bsim" -postScript SimilarFunctions.java "file:$R/work/bsim/retail" "$R/work/bsim/similar.csv" ${1:-0.7} ${2:-16} > work/bsim/similar.log 2>&1
+wc -l work/bsim/similar.csv; grep -i -E 'error|exception' work/bsim/similar.log | grep -v -i 'logging\|appender' | head -5
