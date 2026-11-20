@@ -2215,3 +2215,6 @@ objects are skipped (`test byte [obj+0x10], 3` = SimObject::isRemoved(), Deleted
 `isIntersectingYZ` inlines; the earlier note ("integer index ranges through a helper, a larger rewrite") was wrong: only the test
 was missing. port_file's sizes for these had hidden it (SimXYDB::render looked same-size). `check_state --full` ALL CHECKS PASSED.
 Row in `tables/differences_1999.csv`. Lesson: read the first `+` hunk of funcdiff -S before calling a function a register puzzle.
+- Same check on the other parked files: simVolumetric's five are instruction-identical to retail (funcdiff -s 99.8-100%; only
+  the 0x74 frame block differs: stays parked); GuiFancyList's seven have no missing code (renderColumn's 10 extra retail
+  instructions are a parameter copied to a local and Point2I temporaries built field by field); toolPlugin is C10. All stay parked.
