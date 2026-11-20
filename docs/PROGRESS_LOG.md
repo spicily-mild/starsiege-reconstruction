@@ -2190,3 +2190,9 @@ port_file needs a `code/` folder; UNPLACED from repeated bytes: swaps line by ha
 all, each checked to start at a twin SAME-SHAPE address). Skipped: 0x4e7718 (callers use two names for it), 0x5649a4 (retail uses
 the inline strcpy intrinsic). The batch was first given a wrong address list (the lead wrote it before computing it) and corrected
 by message before it touched anything outside the correct list. Lessons added to `work/twins/integrate.md` (last section).
+
+## 2026-11-20, seventeenth session (5): twin integration batch 4 (haiku, 25 runs); batches paused
+**24 swapped, +840 B, about 176k tokens; ALL CHECKS PASSED re-run by the lead: 69 twin partial files, 42.598%.** Skipped: 0x423234
+(dead code: nothing references it, ILINK32 drops it, trap 17). Fixes seen: the twin's call form was wrong twice (0x44fb18 forwards
+edx; 0x5c9940 is slot 55 not 59): the relink, not funcdiff, decides. Cost per byte rose with smaller runs: 81 (sonnet), 127, 161, 210
+tokens per byte (haiku). Left: class A 57 runs about 1.7 KB (minus skips), B 22 / 1.7 KB (vptr stores), C 8 / 2.5 KB (literals).
