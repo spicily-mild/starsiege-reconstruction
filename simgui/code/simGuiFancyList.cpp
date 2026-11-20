@@ -515,8 +515,10 @@ void GuiFancyList::onMouseUp(const Event &event)
          {
             int col;
             bool onEdge, leftHalf;
-            if (pt.y <= headerHeight && findColumnHit(true, &col, pt, &onEdge, &leftHalf) && col == mouseColumn)
-               onColumnSelect(col);
+            if (pt.y <= headerHeight)   // nested ifs, not &&: retail keeps pt.y in esi (0x4f889f)
+               if (findColumnHit(true, &col, pt, &onEdge, &leftHalf))
+                  if (col == mouseColumn)
+                     onColumnSelect(col);
             break;
          }
          case DraggingColumn:
