@@ -7,6 +7,8 @@
 #include "stringTable.h"
 #include "simTagDictionary.h"
 #include "tVector.h"
+#include "simBase.h"
+#include "resManager.h"
 
 // The 0xc-byte header that Pilot, Inventory and Campaign start with (their constructors 0x553718, 0x5548cc, 0x554bc4 all begin by
 // storing 0, -1, 0 at +0, +4, +8, before any member is constructed), so it is written as a base class with an inline constructor.
@@ -155,6 +157,12 @@ public:
 // sides, by flag31 of the pilot), +0x160 four pointers and +0x170 four pairs of ints (the first pointer points at +4),
 // +0x190 the Campaign, +0x194 a bool (campaign owned by the file), +0x198 a vector of an unknown element type,
 // +0x1a8 a Vector<const char *> (filled by exportVariables), +0x1b8 an Inventory, +0x16e8/+0x16ec two strings.
+struct VarPair
+{
+   StringTableEntry name;
+   StringTableEntry value;
+};
+
 class SaveGame
 {
 public:
@@ -163,30 +171,61 @@ public:
    Vector<Pilot *> pilotsA;              // +0x140
    Vector<Pilot *> pilotsB;              // +0x150
    Pilot *current[4];                    // +0x160
-   int  slots[4][2];                     // +0x170
+   struct Blob { char *data; int size; } blobs[4];   // +0x170 (a size and a heap copy of a file's bytes)
    Campaign *campaign;                   // +0x190
    bool ownsCampaign;                    // +0x194
    char pad195[3];
-   Vector<Campaign *> unknownVec;        // +0x198 (element type unknown: guess)
-   Vector<const char *> variableNames;   // +0x1a8
+   Vector<VarPair> variables;            // +0x198 (script variable name/value pairs, see exportVariables 0x557030)
+   Vector<const char *> inventoryNames;  // +0x1a8
    Inventory inventory;                  // +0x1b8
    StringTableEntry str16e8;             // +0x16e8
    StringTableEntry str16ec;             // +0x16ec
-   bool flag16f0;                        // +0x16f0
+   bool flag16f0;                        // +0x16f0 (initialized: a game is loaded)
    bool flag16f1;                        // +0x16f1
 
    SaveGame();
+   SaveGame &operator=(const SaveGame &o);               // 0x556d34
+   bool saveToFile(const char *fileName);                // 0x555cb8
+   bool loadFromFile(const char *fileName);              // 0x555e24
+   void loadVehicleFiles(SimManager *manager, int slot); // 0x555ef8
+   bool write(StreamIO *os);                             // 0x5561a8
+   bool read(StreamIO *is);                              // 0x556570
+   bool installCampaign();                               // 0x556a18
+   void selectPilot(int slot, int id);                   // 0x556ad8
+   void selectPilotByName(int slot, const char *name);   // 0x556b24
+   void loadSlotFile(SimManager *manager, int slot, const char *name);   // 0x556b4c
+   int  findPilotId(const char *pilotName);              // 0x556c94
+   Pilot *findPilot(int id);                             // 0x556cdc
+   int  findPilotIndex(Pilot *p);                        // 0x556d10
+   void clearBlob(int i);                                // 0x556fd4
+   void saveVehicle(int i, void *vehicle);               // 0x557000
+   void exportVariables();                               // 0x557030
+   void importVariables();                               // 0x557100
+   void addInventoryName(Inventory *inv);                // 0x557148
+   void compactSlots();                                  // 0x557178
+   void promotePilots();                                 // 0x557230
    bool loadCampaign(const char *campaignName, const char *playerName, const char *face, const char *squadName,
                      const char *squadLogo, bool training);
    void clear();
    void dump();
    void setError(int tagId, const char *what);
-   ~SaveGame();
 };
 
 // Global at retail 0x74c198 (read by 0x5539d8): a string compared case-blind with the tag text of IDSTR_RACE_CYBRID, so it
 // holds the player's race name. Guessed name and type (confidence 0.4).
-extern const char *currentRaceName;
+// Functions of other files used by SaveGame::loadVehicleFiles (retail 0x4ef150, 0x4f0a6c, 0x4ef76c, 0x4eec60, 0x4eebc4); guessed names.
+struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // the object the manager returns for id 2 (guess): resource manager at +0x60
+void vehicleLab_prepare();
+void vehicleLab_getVehicleFileNames(char *name);
+bool vehicleLab_isLoaded(int a, const char *name, SimManager *manager, char b);
+bool vehicleLab_check(SimObject *vehicle, SimManager *manager);
+void vehicleLab_unload(SimObject *vehicle);
+extern int saveVersion;                   // retail 0x6e8648, initialised to 22 (the file format version; guessed name)
+void Vehicle_saveToMemory(void *vehicle, char **data, int *size);   // retail 0x4eeb? (another file), guessed name
+SimObject *findFvhObject(const char *name, SimManager *manager);    // retail 0x467dc8 (another file), guessed name
+extern const char *currentRaceName;      // retail 0x74c198 = gSaveGame.pilot.race (the whole-file SaveGame.cpp reads it that way; SaveGame_p1.cpp still uses this name)
+extern SaveGame gSaveGame;                // retail 0x74c16c (guessed name); gSaveGame.pilot.race is what 0x5539d8 reads (0x74c198)
+extern SaveGame gSaveGame2;               // retail 0x74d860
 
 // A registry of the objects that the .cs scripts define (guessed: retail 0x74c064, "DatPlugin"-like, owned by another file). Lists 4
 // (pilots) and 5 (Campaign) are used by SaveGame::loadCampaign; each list is a Vector of {id, object} pairs (8 B entries, object
