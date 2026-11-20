@@ -118,6 +118,7 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
       TMat3F const &  getTCS() const;
       TMat3F const &  getTOW() const;
       TMat3F const &  getTOC() const;
+      Point3F         getCC() const;   // reconstruction (retail 1.000): computed from fTOC (no fCC); see the inline below
       TMat3F const &  getTOS() const;
 
       TMat3F const &  setTWC( TMat3F const & mat );
@@ -387,6 +388,15 @@ extern "C" void __cdecl transform_project_prepare(TMat3F const &toc, TMat3F cons
          "TS::Camera::getTOC: must call lock() first" );
 
       return fTOC;
+      }
+
+   // reconstruction (retail 1.000): there is no fCC; SimInteriorShape (RenderImage::render 0x679d79, renderLinks, correctOutsideBits)
+   //  inlines a copy of the top of fTOC, inverts it and takes the translation; the 12-byte temporary is the returned Point3F.
+   inline Point3F Camera::getCC() const
+      {
+      TMat3F mat = getTOC();
+      mat.inverse();
+      return mat.p;
       }
 
    inline TMat3F const & Camera::getTOS() const
