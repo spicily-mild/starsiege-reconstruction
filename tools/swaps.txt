@@ -366,7 +366,6 @@ recon/twins/int/code/J11Dbg_4d63d4.cpp 4d63d4
 recon/sim/code/simCoordDB.cpp 57c468
 recon/program/code/Weapon_p10.cpp 4962f0
 recon/program/code/Weapon_p11.cpp 4965e8
-recon/program/code/Weapon_p12.cpp 496714
 recon/program/code/Weapon_p13.cpp 496c94
 recon/program/code/Weapon_p14.cpp 496d64
 recon/program/code/Weapon_p15.cpp 496ef8
@@ -383,3 +382,5 @@ recon/program/code/Weapon_p5.cpp 495684
 recon/program/code/Weapon_p6.cpp 495f30
 recon/program/code/Weapon_p7.cpp 495fc8
 recon/program/code/Weapon_p9.cpp 496284
+recon/program/code/Weapon_p22.cpp 498494
+recon/program/code/Weapon_p23.cpp 499ff4

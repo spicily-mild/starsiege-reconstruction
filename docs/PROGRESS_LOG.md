@@ -2524,3 +2524,12 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   WeaponArray draft) 45/77 exact; `Weapon_c.cpp` 17 written, 7 exact; WeaponArrayMountEvent read/write unwritten. Second tier
   59,635 B (was 55,357). All names guesses (0.3-0.5) from retail use. Open: canFire/fire/trigger/fireGroup/applyList (retail keeps a
   redundant test or materialises a bool from an inline helper; ours shorter), many near-misses (register or branch order).
+- **S1 Weapon, second pass (same agent; lead re-checked):** new exact: WeaponArray `updateGroupTime`, `setCurrentMode` (a missed
+  start at 0x4966fc), Weapon `update` 0x498494, `canTrigger` 0x498540, `getReloadTime` 0x499ff4, `getMountTransform` 0x49a000;
+  parts 11+12 merged (0x4965e8-0x4967e0), new parts p22 (0x498494) and p23 (0x499ff4): 20 Weapon parts in the relink.
+  `check_state --full` ALL CHECKS PASSED, 376 files, 43.298% -> 43.322% (+644 B). At the stop rule (two rounds each): applyList
+  (808 B, size equal; retail keeps the list pointer at [esp], i in ebp, p in edi), canFire (82 B, size equal; retail's early
+  return with `cmp edx,[eax+0x60]`), fire, trigger (332 B, size equal; retail m in esi, frame 0x1c), fireGroup (registers of g,
+  mode, cur). So the WeaponMount run 0x4943d0-0x495280 (10 exact, aim 2,504 B) stays out. Not written yet: fireProjectile,
+  forceTrigger, Weapon::fire, 0x498a70, Weapon_c 0x49797c onward, WeaponArrayMountEvent read/write/unpack 0x49a014-0x49a170.
+  Weapon_p1 draft 47/78, Weapon_c 11/21. Pass closed for token cost (second pass: +644 B); the unwritten functions are open S1 work.

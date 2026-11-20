@@ -2085,7 +2085,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4964f4,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,244,unstarted,,0,,,0
 0x4965e8,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,16,matching,100.0,0,,integration-relink,0
 0x4965f8,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,52,matching,100.0,0,,integration-relink,0
-0x49662c,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,232,unstarted,,0,,,0
+0x49662c,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,232,matching,100.0,0,,integration-relink,0
 0x496714,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,16,matching,100.0,0,,integration-relink,0
 0x496724,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,80,matching,100.0,0,,integration-relink,0
 0x496774,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,108,matching,100.0,0,,integration-relink,0
@@ -2144,8 +2144,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49841c,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,4,matching,100.0,0,,integration-relink,0
 0x498420,WeaponMount::attachToReactor,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,68,unstarted,,0,,,0
 0x498464,WeaponMount::detachFromReactor,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,48,unstarted,,0,,,0
-0x498494,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,172,unstarted,,0,,,0
-0x498540,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,216,unstarted,,0,,,0
+0x498494,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,172,matching,100.0,0,,integration-relink,0
+0x498540,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,216,matching,100.0,0,,integration-relink,0
 0x498618,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,336,unstarted,,0,,,0
 0x498768,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,428,unstarted,,0,,,0
 0x498914,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,348,unstarted,,0,,,0
@@ -2155,8 +2155,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x498f78,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,652,unstarted,,0,,,0
 0x499204,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,2312,unstarted,,0,,,0
 0x499b0c,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,1256,unstarted,,0,,,0
-0x499ff4,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,12,unstarted,,0,,,0
-0x49a000,,class:WeaponArrayMountEvent::Persistent,12,unstarted,,0,,,0
+0x499ff4,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,12,matching,100.0,0,,integration-relink,0
+0x49a000,,class:WeaponArrayMountEvent::Persistent,12,matching,100.0,0,,integration-relink,0
 0x49a00c,WeaponArrayMountEvent::Persistent::Base_vfunc_5,class:WeaponArrayMountEvent::Persistent,8,unstarted,,0,,,0
 0x49a014,WeaponArrayMountEvent::read,class:WeaponArrayMountEvent,92,unstarted,,0,,,0
 0x49a070,WeaponArrayMountEvent::write,class:WeaponArrayMountEvent,104,unstarted,,0,,,0
