@@ -2173,3 +2173,14 @@ site), but a callee inside an already swapped file must be declared with its rea
 offset = VA - 0x401000; `strings -a work/m4/FILE.obj` gives the mangled form); (2) the data rule blocks runs whose literals start
 mid-dword (0x4504cc fnLookup: its "::" pool starts at 0x6ba28f); (3) runs with vptr stores (ctors/dtors, e.g. 0x461ddc) need
 the vtables as externals, not emitted: not tried yet. Twin code must be rewritten to the real class/base names on the way in.
+
+## 2026-11-20, seventeenth session (3): twin integration batches 1-2 (one agent at a time), `twin_classify.py`, `twin_calls.py`
+Recipe `work/twins/integrate.md` (one partial file per twin run in `recon/twins/int/code/`, one `check_state --full` per run).
+Batch 1 (sonnet, 10 runs): **10 swapped, +1,480 B, about 120k tokens**. Batch 2 (haiku, 15 runs): **12 swapped, +1,208 B, about
+154k tokens**; skipped: 0x4d74c8 (function EXACT, but swapping it isolates the dead delinked gap 0x4d7448-0x4d74c8 that ILINK32
+drops: trap 17), 0x500820 and 0x501460 (Control::resize call form not reproduced; not looked into). Each batch ended with ALL
+CHECKS PASSED, re-run by the lead: **307 files, 42.415% -> 42.522%** this session. Lessons (in the recipe): real sizes are the twin
+job sizes (the status table merges unstarted functions; the run totals were overstated: 12,764 B -> about 9.1 KB, of it class A
+4,918 B); a guessed class name that is a real class with code elsewhere sends that class's vtable slots to the new functions
+(`twin_calls.py OBJ` warns); real bases (`SimEvent`, `Inspect::_write(Type, const long, ...)`) by their exact mangled names;
+port_file needs a `code/` folder; UNPLACED from repeated bytes: swaps line by hand. Names are guesses (files say so).

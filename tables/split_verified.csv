@@ -1,4 +1,5 @@
 file,object,text_start,text_end,data_start,data_end,split_map_rows
+recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
 recon/program/code/PlayerManager_p1.cpp,PlayerManager_p1.obj,0x420f90,0x4214d8,,,11
 recon/program/code/PlayerManager_p2.cpp,PlayerManager_p2.obj,0x421550,0x421608,,,2
 recon/program/code/PlayerManager_p3.cpp,PlayerManager_p3.obj,0x4216c0,0x421b88,,,5
@@ -11,16 +12,25 @@ recon/program/code/PlayerManager_e6.cpp,PlayerManager_e6.obj,0x4224b8,0x42275c,,
 recon/program/code/PlayerManager_e7.cpp,PlayerManager_e7.obj,0x42275c,0x42286c,,,2
 recon/program/code/PlayerManager_pl.cpp,PlayerManager_pl.obj,0x42286c,0x422974,,,2
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
+recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
 recon/twins/int/code/GuiButton_4d73ac.cpp,GuiButton_4d73ac.obj,0x4d73ac,0x4d7448,,,1
+recon/twins/int/code/PaletteCtrl_4dbf80.cpp,PaletteCtrl_4dbf80.obj,0x4dbf80,0x4dbfd0,,,1
+recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_4dd49c.obj,0x4dd49c,0x4dd4ec,,,1
 recon/twins/int/code/GuiTextList_4e2c90.cpp,GuiTextList_4e2c90.obj,0x4e2c90,0x4e2d84,,,1
 recon/twins/int/code/GuiTextList_4e3984.cpp,GuiTextList_4e3984.obj,0x4e3984,0x4e39a8,,,1
 recon/twins/int/code/GuiAddrList_4e404c.cpp,GuiAddrList_4e404c.obj,0x4e404c,0x4e4070,,,1
+recon/twins/int/code/SimSoundSource_g_4e77a0.cpp,SimSoundSource_g_4e77a0.obj,0x4e77a0,0x4e7808,,,1
 recon/twins/int/code/GuiCellList_4e7d08.cpp,GuiCellList_4e7d08.obj,0x4e7d08,0x4e7da0,,,1
+recon/twins/int/code/GuiCompList_4e99d8.cpp,GuiCompList_4e99d8.obj,0x4e99d8,0x4e9a48,,,1
 recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp,GuiBmaAnimate_4f4fa4.obj,0x4f4fa4,0x4f50a4,,,1
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
+recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
+recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1
+recon/twins/int/code/ActiveCtrl_50c780.cpp,ActiveCtrl_50c780.obj,0x50c780,0x50c7dc,,,1
+recon/twins/int/code/TextEdit_50c8bc.cpp,TextEdit_50c8bc.obj,0x50c8bc,0x50c920,,,1
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/crc16.cpp,crc16.obj,0x55c710,0x55c744,0x6e968c,0x6e988c,1
@@ -72,6 +82,7 @@ recon/sim/code/simTimerGrp.cpp,simTimerGrp.obj,0x58928c,0x5894c8,,,2
 recon/sim/code/simCanvas.cpp,simCanvas.obj,0x5894c8,0x589b14,0x6eca2c,0x6ecdd4,4
 recon/sim/code/simVolume.cpp,simVolume.obj,0x589b14,0x58a004,0x6ecdd4,0x6ecf34,4
 recon/sim/code/simResource.cpp,simResource.obj,0x58a004,0x58a128,,,1
+recon/twins/int/code/SimActionHandler_g_58b0a8.cpp,SimActionHandler_g_58b0a8.obj,0x58b0a8,0x58b108,,,1
 recon/sim/code/simNetObject.cpp,simNetObject.obj,0x58ba20,0x58bf50,0x6ed2dc,0x6ed364,3
 recon/sim/code/simWorld.cpp,simWorld.obj,0x58bf50,0x58c97c,0x6ed364,0x6ed608,3
 recon/sim/code/simGame.cpp,simGame.obj,0x58c97c,0x58f384,0x6ed608,0x6ee310,5
@@ -146,6 +157,7 @@ recon/terrain/code/grdEdgeTable.cpp,grdEdgeTable.obj,0x5df4b0,0x5e0754,,,1
 recon/terrain/code/grdFile.cpp,grdFile.obj,0x5e0754,0x5e1e44,0x6fd800,0x6fd940,6
 recon/terrain/code/grdHeight.cpp,grdHeight.obj,0x5e1e44,0x5e2498,,,1
 recon/terrain/code/grdHRLM.cpp,grdHRLM.obj,0x5e2498,0x5e3df0,0x6fd940,0x6fd96c,1
+recon/twins/int/code/GridMorph_5e6d4c.cpp,GridMorph_5e6d4c.obj,0x5e6d4c,0x5e6dd8,,,1
 recon/terrain/code/mipBlit.asm,mipBlit.obj,0x5e9380,0x5e93f8,,,2
 recon/terrain/code/viewcone.cpp,viewcone.obj,0x5e93f8,0x5ea0bc,,,1
 recon/landscape/code/LS_terrain.cpp,LS_terrain.obj,0x5ea0bc,0x5ea858,,,1

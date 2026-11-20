@@ -303,3 +303,15 @@ recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
 recon/twins/int/code/GuiButton_4d73ac.cpp 4d73ac
 recon/twins/int/code/GuiCellList_4e7d08.cpp 4e7d08
+recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
+recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
+recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
+recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
+recon/twins/int/code/SimSoundSource_g_4e77a0.cpp 4e77a0
+recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
+recon/twins/int/code/SimActionHandler_g_58b0a8.cpp 58b0a8
+recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
+recon/twins/int/code/PaletteCtrl_4dbf80.cpp 4dbf80
+recon/twins/int/code/PaletteCtrl_501068.cpp 501068
+recon/twins/int/code/GuiScanxEntry_501ca0.cpp 501ca0
+recon/twins/int/code/ComboBox_4dd49c.cpp 4dd49c
