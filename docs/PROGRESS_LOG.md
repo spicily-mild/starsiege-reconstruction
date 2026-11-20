@@ -2533,3 +2533,14 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   mode, cur). So the WeaponMount run 0x4943d0-0x495280 (10 exact, aim 2,504 B) stays out. Not written yet: fireProjectile,
   forceTrigger, Weapon::fire, 0x498a70, Weapon_c 0x49797c onward, WeaponArrayMountEvent read/write/unpack 0x49a014-0x49a170.
   Weapon_p1 draft 47/78, Weapon_c 11/21. Pass closed for token cost (second pass: +644 B); the unwritten functions are open S1 work.
+- **S1 HUD meters, first half (`matcher` on sonnet, fresh agent; lead re-checked):** retail 0x51fab4-0x5244d4. Bounds (agent):
+  0x51f84c-0x51fab4 is HudMtrAimReticle's tail, not this file; each meter class ends with nine 8-byte Responder thunks and a
+  252-B block (0x520d04, 0x5232cc, 0x5238f4, 0x5244cc), so WeapDisplay (0x51fab4-0x520e40), Damage (-0x523438), Target
+  (-0x523a30) and IntDamage (0x523a30-~0x5246b8) are probably separate 1999 files (the brief's 39.8 KB "file" is several).
+  **6 partial files swapped** (`simGuiHud_p2,p3,p4,p6,p8,p9`: 30 functions, 2,800 B, no `_DATA`), `check_state --full` ALL
+  CHECKS PASSED, 382 files, 43.322% -> 43.422%. Exact but not swappable: the four constructors (they emit vtable and thunks).
+  DIFF at the stop rule: WeapDisplay onAdd (316/317 B), IntDamage onAdd (440/453), onRender (416/414), updateLines (576/573,
+  bool/register); fewer rounds: WeapDisplay onPreRender (257/273), Damage onRender (828/835). Not written: 0x51fea8 (3,676 B),
+  0x520ffc (1,896), 0x521764, 0x521794 (5,000), 0x523758, 0x523884. Layout (guess): Control > ActiveCtrl > HudBaseCtrl 488 B >
+  HudMtrCtrl 664 B, in `recon/include/simGuiHud.h`. Names are slot-number placeholders (0.2-0.3), not in the names table.
+  Quirk C30.

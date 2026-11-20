@@ -384,3 +384,9 @@ recon/program/code/Weapon_p7.cpp 495fc8
 recon/program/code/Weapon_p9.cpp 496284
 recon/program/code/Weapon_p22.cpp 498494
 recon/program/code/Weapon_p23.cpp 499ff4
+recon/program/code/simGuiHud_p2.cpp 51fd50
+recon/program/code/simGuiHud_p3.cpp 522b1c
+recon/program/code/simGuiHud_p4.cpp 522eac
+recon/program/code/simGuiHud_p6.cpp 523520
+recon/program/code/simGuiHud_p8.cpp 523cec
+recon/program/code/simGuiHud_p9.cpp 5241a8
