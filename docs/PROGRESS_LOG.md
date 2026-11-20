@@ -2126,3 +2126,8 @@ The 8 DIFFs: 3 targets whose retail bytes hold x87 arithmetic the decompilation 
 (0x628544 glAccum, a per-context table lookup), 4 register/order gaps (0x58b0dc, 0x49a5f0, 0x4add14 array-destructor helper,
 0x47a850 member destruction order). Compare sonnet on job02: 22 of 22, 27 tries (job07 is harder: 3 twins without source, x87).
 Use: haiku for the first pass of a job, sonnet only for haiku's leftover DIFFs, one agent at a time.
+
+## 2026-11-19, sixteenth session (9): phone-like lines in the export are company contacts, kept (owner)
+`exchange_check.py` counts 36 phone-like lines in from_reconstruction: all are Sierra/Dynamix support, sales and fax numbers in the
+official patch readmes (data/patches/readmes, 1.002-1.004, .txt and .htm). Owner: "Keep them. Sierra went out of business like 20
+years ago if not more." The phone/address rule protects people; published contacts of defunct companies stay in the original files.
