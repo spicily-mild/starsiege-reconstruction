@@ -1,0 +1,20 @@
+@@ old
+   tw->position.set(0, y);
+   listCtrl->addObject(tw);
+   return y + tw->extent.y;
+@@ A
+   tw->position.set(0, y);
+   listCtrl->addObject(tw);
+   y += tw->extent.y;
+   return y;
+@@ B
+   tw->position.x = 0;
+   tw->position.y = y;
+   listCtrl->addObject(tw);
+   return y + tw->extent.y;
+@@ C
+   tw->position.x = 0;
+   tw->position.y = y;
+   listCtrl->addObject(tw);
+   y += tw->extent.y;
+   return y;

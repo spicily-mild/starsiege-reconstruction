@@ -1,0 +1,18 @@
+@@ old
+         int ft = 0x24a46;
+         if (hudMode != 0)
+            ft++;
+         setFontSet(t, ft);
+         t->formatControlString(0, t->extent.x, true, true);
+@@ A
+         setFontSet(t, hudMode == 0 ? 0x24a46 : 0x24a47);
+         t->formatControlString(0, t->extent.x, true, true);
+@@ B
+         setFontSet(t, 0x24a46 + (hudMode ? 1 : 0));
+         t->formatControlString(0, t->extent.x, true, true);
+@@ C
+         setFontSet(t, 0x24a46 + !!hudMode);
+         t->formatControlString(0, t->extent.x, true, true);
+@@ D
+         setFontSet(t, hudMode != 0 ? 0x24a47 : 0x24a46);
+         t->formatControlString(0, t->extent.x, true, true);

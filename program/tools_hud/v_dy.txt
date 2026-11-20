@@ -1,0 +1,24 @@
+@@ old
+      int dy = static_cast<Control *>(*listCtrl->begin())->extent.y + 3;
+      p1.y += dy;
+      p4.y += dy;
+@@ A
+      Control *first = static_cast<Control *>(*listCtrl->begin());
+      p1.y += first->extent.y + 3;
+      p4.y += first->extent.y + 3;
+@@ B
+      int dy;
+      dy = static_cast<Control *>(*listCtrl->begin())->extent.y + 3;
+      p1.y += dy;
+      p4.y += dy;
+@@ C
+      Control *first = static_cast<Control *>(*listCtrl->begin());
+      int dy = first->extent.y;
+      dy += 3;
+      p1.y += dy;
+      p4.y += dy;
+@@ D
+      SimObject *first = *listCtrl->begin();
+      int dy = static_cast<Control *>(first)->extent.y + 3;
+      p1.y += dy;
+      p4.y += dy;

@@ -1,0 +1,18 @@
+@@ old
+         if (!mtrFlag1e8)
+         {
+            chatSize = 0;
+            hudSlot71(0);
+         }
+@@ A
+         if (!mtrFlag1e8)
+         {
+            hudSlot71(chatSize = 0);
+         }
+@@ B
+         if (!mtrFlag1e8)
+         {
+            int z = 0;
+            chatSize = z;
+            hudSlot71(z);
+         }

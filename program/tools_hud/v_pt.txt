@@ -1,0 +1,9 @@
+@@ old
+      Point2I a = r.upperL;
+@@ A
+      Point2I a(r.upperL);
+@@ B
+      Point2I a;
+      a = r.upperL;
+@@ C
+      Point2I a(r.upperL.x, r.upperL.y);

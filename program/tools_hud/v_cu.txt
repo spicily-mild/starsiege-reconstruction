@@ -1,0 +1,13 @@
+@@ old
+   s->countUp = countUp > 0;
+@@ A
+   s->countUp = (countUp > 0) ? 1 : 0;
+@@ B
+   s->countUp = 0 < countUp;
+@@ C
+   int up = 0;
+   if (countUp > 0)
+      up = 1;
+   s->countUp = up;
+@@ D
+   s->countUp = (0 < countUp) ? 1 : 0;

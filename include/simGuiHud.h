@@ -142,7 +142,8 @@ public:
    Int32 mtrInt21c;            // 0x21c
    Int32 mtrInt220;            // 0x220
    Int32 mtrState;             // 0x224 (bit set; memset together with the next four words by slot 70)
-   char padMtr228[0x230 - 0x228];
+   Int32 mtrInt228;            // 0x228 (ChatRecieve slots 69/70 copy its size state to/from it; second half, matcher4)
+   char padMtr22c[0x230 - 0x22c];
    Int32 mtrInt230;            // 0x230
    char padMtr234[0x238 - 0x234];
    Vector<int> setIds;         // 0x238
