@@ -1,0 +1,919 @@
+addr,kind,confidence,evidence
+0x40191c,call_target,0.9,call at 0x402455
+0x402528,call_target,0.9,call at 0x4043b6
+0x404968,call_target,0.9,call at 0x46a4e9
+0x4055c8,call_target,0.9,call at 0x4054cd
+0x4064c0,call_target,0.9,call at 0x4069fa
+0x40682c,call_target,0.9,call at 0x41a2ea
+0x409860,call_target,0.9,call at 0x4095bd
+0x40a514,call_target,0.9,call at 0x4098c1
+0x40a9c0,call_target,0.9,call at 0x4098ac
+0x40b2ac,call_target,0.9,call at 0x40a183
+0x40b36c,call_target,0.9,call at 0x40b6c4
+0x40db2c,call_target,0.9,call at 0x476e08
+0x40dba0,call_target,0.9,call at 0x477f4d
+0x40e028,call_target,0.9,call at 0x46c225
+0x40e084,call_target,0.9,call at 0x477fdd
+0x40e338,call_target,0.9,call at 0x520acf
+0x40e5ac,call_target,0.9,call at 0x46716f
+0x40e898,call_target,0.9,call at 0x477f0a
+0x40eabc,call_target,0.9,call at 0x46717a
+0x40eda8,call_target,0.9,call at 0x477f1f
+0x40f814,call_target,0.9,call at 0x468810
+0x40fc08,call_target,0.9,call at 0x477ee0
+0x41fb34,call_target,0.9,call at 0x5003c9
+0x422680,confirmed,1.0,@PlayerManager_e6@onSimCameraOrbitEvent$qqrpx19SimCameraOrbi
+0x4231e8,call_target,0.9,call at 0x41b854
+0x4261d0,call_target,0.9,call at 0x4262f5
+0x42659c,call_target,0.9,call at 0x4aca58
+0x4267e8,call_target,0.9,call at 0x4271b2
+0x426a54,call_target,0.9,call at 0x426bf5
+0x426b60,call_target,0.9,call at 0x42732a
+0x426ca4,call_target,0.9,call at 0x429aa6
+0x426e54,call_target,0.9,call at 0x429fba
+0x4270b8,call_target,0.9,call at 0x429fc7
+0x427948,call_target,0.9,call at 0x427e08
+0x427ca0,call_target,0.9,call at 0x427de0
+0x427fb8,call_target,0.9,call at 0x428bef
+0x429478,call_target,0.9,call at 0x429ff4
+0x42a1e0,call_target,0.9,call at 0x4322b8
+0x42a30c,call_target,0.9,call at 0x426b98
+0x42a4b4,call_target,0.9,call at 0x46a87f
+0x42a728,call_target,0.9,call at 0x42925a
+0x42a890,call_target,0.9,call at 0x42af90
+0x42b44c,call_target,0.9,call at 0x42a224
+0x42b700,call_target,0.9,call at 0x42a76e
+0x42c480,call_target,0.9,call at 0x42a768
+0x42cb64,call_target,0.9,call at 0x42a774
+0x42d078,call_target,0.9,call at 0x42d7cd
+0x42d698,call_target,0.9,call at 0x42d79d
+0x42df20,call_target,0.9,call at 0x42e7d1
+0x42e070,call_target,0.9,call at 0x42dba1
+0x42e890,call_target,0.9,call at 0x42dca3
+0x42fa44,call_target,0.9,call at 0x42fa30
+0x430f70,call_target,0.9,call at 0x42f204
+0x431414,call_target,0.9,call at 0x4303ba
+0x432790,call_target,0.9,call at 0x42f96a
+0x433154,call_target,0.9,call at 0x42e6bb
+0x43329c,call_target,0.9,call at 0x4336a5
+0x43337c,call_target,0.9,call at 0x432e1c
+0x433d9c,call_target,0.9,call at 0x432da5
+0x434434,call_target,0.9,call at 0x42f5d5
+0x434784,call_target,0.9,call at 0x432e2a
+0x4349a8,call_target,0.9,call at 0x434d1d
+0x4372fc,call_target,0.9,call at 0x442970
+0x4376bc,call_target,0.9,call at 0x437722
+0x439854,call_target,0.9,call at 0x438760
+0x43a1a4,call_target,0.9,call at 0x439b38
+0x43a9f0,call_target,0.9,call at 0x43a825
+0x43b53c,call_target,0.9,call at 0x43bde6
+0x43bc88,call_target,0.9,call at 0x43be25
+0x43bfec,call_target,0.9,call at 0x43bedc
+0x43ceb4,call_target,0.9,call at 0x43d0ca
+0x43d630,call_target,0.9,call at 0x437c65
+0x43d904,call_target,0.9,call at 0x43fa4d
+0x43e59c,call_target,0.9,call at 0x43e059
+0x43ea20,call_target,0.9,call at 0x43e066
+0x43ec28,call_target,0.9,call at 0x43e0b1
+0x43f4f4,call_target,0.9,call at 0x43dbb8
+0x43f948,call_target,0.9,call at 0x43dbd8
+0x43f9d0,call_target,0.9,call at 0x43fa97
+0x444c78,call_target,0.9,call at 0x443764
+0x4453a4,call_target,0.9,call at 0x4453e2
+0x445c9c,call_target,0.9,call at 0x442f55
+0x4461e0,call_target,0.9,call at 0x4431a3
+0x446414,call_target,0.9,call at 0x444d76
+0x448d3c,call_target,0.9,call at 0x44e6e2
+0x44a4e8,call_target,0.9,call at 0x44925f
+0x44a6f0,call_target,0.9,call at 0x44ba55
+0x44a71c,call_target,0.9,call at 0x44922f
+0x44b1fc,call_target,0.9,call at 0x44b00c
+0x44b9ec,call_target,0.9,call at 0x449849
+0x44b9ee,call_target,0.9,call at 0x447974
+0x44bb58,call_target,0.9,call at 0x44bbea
+0x44bd3c,call_target,0.9,call at 0x44bbda
+0x44d030,call_target,0.9,call at 0x44cc4d
+0x450344,call_target,0.9,call at 0x442e07
+0x450d9c,call_target,0.9,call at 0x442eee
+0x45171c,call_target,0.9,call at 0x443a80
+0x4522a4,call_target,0.9,call at 0x451557
+0x452428,call_target,0.9,call at 0x450f53
+0x4526e4,call_target,0.9,call at 0x450f16
+0x454a20,call_target,0.9,call at 0x454d4d
+0x4563cc,call_target,0.9,call at 0x443ce3
+0x4594b8,call_target,0.9,call at 0x45e49f
+0x459750,call_target,0.9,call at 0x547262
+0x459b98,call_target,0.9,call at 0x459d24
+0x45c1dc,call_target,0.9,call at 0x45c2e5
+0x45dff8,call_target,0.9,call at 0x45e112
+0x46070c,call_target,0.9,call at 0x45fb74
+0x4622f8,call_target,0.9,call at 0x523c77
+0x462f20,call_target,0.9,call at 0x436be0
+0x464b60,call_target,0.9,call at 0x46308f
+0x465500,call_target,0.9,call at 0x465557
+0x46565c,call_target,0.9,call at 0x44bcdb
+0x4656d4,call_target,0.9,call at 0x465711
+0x465704,call_target,0.9,call at 0x4683f8
+0x465840,call_target,0.9,call at 0x465858
+0x4658a4,call_target,0.9,call at 0x4438a2
+0x465bf0,call_target,0.9,call at 0x4658c5
+0x465dd0,call_target,0.9,call at 0x443172
+0x4662f8,call_target,0.9,call at 0x47fa49
+0x466438,call_target,0.9,call at 0x4807e1
+0x466680,call_target,0.9,call at 0x476681
+0x466800,call_target,0.9,call at 0x47727e
+0x466950,call_target,0.9,call at 0x476695
+0x466dc8,call_target,0.9,call at 0x477f99
+0x466f90,call_target,0.9,call at 0x476356
+0x466fd4,call_target,0.9,call at 0x4672b4
+0x468690,call_target,0.9,call at 0x40f78f
+0x46b6f8,call_target,0.9,call at 0x4302e8
+0x46d0c0,call_target,0.9,call at 0x46bd66
+0x46f0ac,call_target,0.9,call at 0x46f263
+0x47170c,call_target,0.9,call at 0x46c25d
+0x471854,call_target,0.9,call at 0x42f5ab
+0x472688,call_target,0.9,call at 0x471ee8
+0x4728fc,call_target,0.9,call at 0x481005
+0x473b44,call_target,0.9,call at 0x474354
+0x473f88,call_target,0.9,call at 0x4747e6
+0x4757d4,call_target,0.9,call at 0x4320f4
+0x475dc0,call_target,0.9,call at 0x431e29
+0x4760ac,call_target,0.9,call at 0x43d6a1
+0x4766cc,call_target,0.9,call at 0x436920
+0x47766c,call_target,0.9,call at 0x41a2c0
+0x477c54,call_target,0.9,call at 0x467fb2
+0x478eb0,call_target,0.9,call at 0x432dda
+0x478f90,call_target,0.9,call at 0x432e05
+0x479718,call_target,0.9,call at 0x48131e
+0x4798f4,call_target,0.9,call at 0x44cf48
+0x479c2c,call_target,0.9,call at 0x46b9b6
+0x47c498,call_target,0.9,call at 0x47b8b9
+0x47c8fc,call_target,0.9,call at 0x47c876
+0x47d8cc,call_target,0.9,call at 0x47c647
+0x47d93c,call_target,0.9,call at 0x47b82f
+0x47e1ac,call_target,0.9,call at 0x47b892
+0x47f184,call_target,0.9,call at 0x47fab6
+0x483efc,call_target,0.9,call at 0x483dfb
+0x483fa4,call_target,0.9,call at 0x430149
+0x484010,call_target,0.9,call at 0x404465
+0x4845a4,call_target,0.9,call at 0x48461b
+0x4846c0,call_target,0.9,call at 0x485262
+0x48c948,call_target,0.9,call at 0x48cb01
+0x48cb94,call_target,0.9,call at 0x48bf75
+0x48d1c0,call_target,0.9,call at 0x48b6c6
+0x48d930,call_target,0.9,call at 0x48d89a
+0x48db18,call_target,0.9,call at 0x48ddb2
+0x48dfec,call_target,0.9,call at 0x48d8a5
+0x48e120,call_target,0.9,call at 0x490171
+0x48eaa0,call_target,0.9,call at 0x48de8c
+0x4901bc,call_target,0.9,call at 0x48f278
+0x490378,call_target,0.9,call at 0x41b135
+0x490564,call_target,0.9,call at 0x435da3
+0x490884,call_target,0.9,call at 0x44dc8a
+0x491394,call_target,0.9,call at 0x4936ab
+0x491d64,call_target,0.9,call at 0x491c97
+0x49234c,call_target,0.9,call at 0x4923d9
+0x4929c4,call_target,0.9,call at 0x4924ea
+0x492cf8,call_target,0.9,call at 0x4927cc
+0x492f58,call_target,0.9,call at 0x492f43
+0x493360,call_target,0.9,call at 0x493180
+0x494dd0,call_target,0.9,call at 0x494e44
+0x495174,call_target,0.9,call at 0x4958a0
+0x495794,call_target,0.9,call at 0x44358a
+0x497310,call_target,0.9,call at 0x47ee83
+0x498618,call_target,0.9,call at 0x4954e2
+0x498768,call_target,0.9,call at 0x49554e
+0x498b54,call_target,0.9,call at 0x49795b
+0x498f78,call_target,0.9,call at 0x498a5e
+0x499204,call_target,0.9,call at 0x4459ce
+0x499b0c,call_target,0.9,call at 0x499253
+0x499ff4,call_target,0.9,call at 0x4468a7
+0x49ada0,call_target,0.9,call at 0x4a4d20
+0x49be10,call_target,0.9,call at 0x49b315
+0x49c82c,call_target,0.9,call at 0x49c77e
+0x49d1b8,call_target,0.9,call at 0x49be16
+0x49d620,call_target,0.9,call at 0x49c681
+0x49ded4,call_target,0.9,call at 0x49b331
+0x49e22c,call_target,0.9,call at 0x49c801
+0x49e8c0,call_target,0.9,call at 0x49ec51
+0x49f1b8,call_target,0.9,call at 0x49fa46
+0x49f8b4,call_target,0.9,call at 0x49fa51
+0x49feb0,call_target,0.9,call at 0x4a00a2
+0x4a298c,call_target,0.9,call at 0x49b6be
+0x4a3354,call_target,0.9,call at 0x49bea5
+0x4a8eb0,call_target,0.9,call at 0x4a79e4
+0x4ad611,call_target,0.9,call at 0x4a919c
+0x4adc94,call_target,0.9,call at 0x4aec04
+0x4be558,call_target,0.9,call at 0x4d0ec0
+0x4c1d3c,call_target,0.9,call at 0x4d034c
+0x4c4034,call_target,0.9,call at 0x4d0ae8
+0x4de0c4,call_target,0.9,call at 0x4dddfb
+0x4de27c,call_target,0.9,call at 0x4ddde8
+0x4e1b58,call_target,0.9,call at 0x4e1e29
+0x4eb4ac,call_target,0.9,call at 0x4ede1c
+0x4ebc54,call_target,0.9,call at 0x4f1ee2
+0x4ebd6c,call_target,0.9,call at 0x502f63
+0x4ed5d8,call_target,0.9,call at 0x50333a
+0x50a190,call_target,0.9,call at 0x404be6
+0x50c348,call_target,0.9,call at 0x50af2b
+0x50d6a4,call_target,0.9,call at 0x50f651
+0x50e648,call_target,0.9,call at 0x50f636
+0x50fa54,call_target,0.9,call at 0x50f9d5
+0x50fb7c,call_target,0.9,call at 0x50f8c6
+0x5102fc,call_target,0.9,call at 0x51027e
+0x510840,call_target,0.9,call at 0x510299
+0x510fb8,call_target,0.9,call at 0x5102b4
+0x5112b4,call_target,0.9,call at 0x5102ea
+0x5132cc,call_target,0.9,call at 0x4cb4e4
+0x514ebc,call_target,0.9,call at 0x517983
+0x515b84,call_target,0.9,call at 0x51513e
+0x5169a8,call_target,0.9,call at 0x51821a
+0x516b84,call_target,0.9,call at 0x517d61
+0x51a208,call_target,0.9,call at 0x51a27d
+0x51b644,call_target,0.9,call at 0x51b220
+0x51c474,call_target,0.9,call at 0x51b40f
+0x51f0e0,call_target,0.9,call at 0x51b3f8
+0x526310,call_target,0.9,call at 0x525e97
+0x536a44,call_target,0.9,call at 0x5373bd
+0x53afb4,call_target,0.9,call at 0x53ab2e
+0x53f460,call_target,0.9,call at 0x53f421
+0x549d4c,call_target,0.9,call at 0x549a00
+0x54b8d0,call_target,0.9,call at 0x54b40f
+0x54bf24,call_target,0.9,call at 0x54bb0c
+0x54cabc,call_target,0.9,call at 0x46838f
+0x54cb44,call_target,0.9,call at 0x46d151
+0x54cbf0,call_target,0.9,call at 0x42f0dc
+0x54ce24,call_target,0.9,call at 0x40dc22
+0x54d06c,call_target,0.9,call at 0x44314f
+0x54d688,call_target,0.9,call at 0x516022
+0x54d6d0,call_target,0.9,call at 0x54dc1e
+0x54d884,call_target,0.9,call at 0x54d919
+0x54de90,call_target,0.9,call at 0x54d5c8
+0x5539ac,call_target,0.9,call at 0x54308e
+0x553bb0,call_target,0.9,call at 0x4d9edf
+0x553c70,call_target,0.9,call at 0x5561d4
+0x558760,call_target,0.9,call at 0x5584e3
+0x558b9c,call_target,0.9,call at 0x559317
+0x558f2c,call_target,0.9,call at 0x41a38b
+0x55a8d0,call_target,0.9,call at 0x55a988
+0x55aa48,call_target,0.9,call at 0x401fb1
+0x55b2a4,confirmed,1.0,@Phoenix_Assert@setFlags$qqrul
+0x55b2a8,confirmed,1.0,@Phoenix_Assert@installCallback$qqrpqqrpxct1$v
+0x55bbe0,call_target,0.9,call at 0x419b95
+0x55bcc0,call_target,0.9,call at 0x493f7c
+0x55bd98,call_target,0.9,call at 0x44dcfa
+0x55bec4,call_target,0.9,call at 0x45c9d2
+0x55cc58,confirmed,1.0,@FileName@setBase$qqrpxc
+0x55cd34,confirmed,1.0,@FileName@setTitle$qqrpxc
+0x55cdf0,confirmed,1.0,@FileName@setPath$qqrpxc
+0x55cfac,confirmed,1.0,@Registry@getCurrentKeyName$qqrv
+0x55d29c,confirmed,1.0,@Registry@remove$qqrpxc
+0x55d3fc,confirmed,1.0,@Registry@writeMultiString$qqrpxct1
+0x55d4c4,confirmed,1.0,@Registry@read$qqrpxcpf
+0x55dcf4,confirmed,1.0,@Timer@reset$qqrv
+0x55e1bc,confirmed,1.0,@BlockRWStream@open$qqrr8StreamIOl
+0x55e5cc,confirmed,1.0,@a_min$qqrii
+0x55e6dc,confirmed,1.0,@FileRStream@setHandle$qqrpv
+0x55ea3c,confirmed,1.0,@FileRWStream@$bctr$qqrpv4bool
+0x55ee14,confirmed,1.0,@FileWStream@$bctr$qqrpv4bool
+0x55eee0,confirmed,1.0,@FileWStream@setHandle$qqrpv
+0x55f034,confirmed,1.0,@FileWStream@getSize$xqqrv
+0x560820,confirmed,1.0,@ResourceManager@setOutsideSearch$qqr4bool
+0x561db4,confirmed,1.0,@RLEWStream@$bctr$qqrr8StreamIO
+0x562958,confirmed,1.0,@VolumeStream@lock$qqrpxc
+0x562990,confirmed,1.0,@VolumeStream@lock$qqrul
+0x563eb0,confirmed,1.0,@VolumeRStream@setSearchPath$qqrpxct1
+0x5642cc,confirmed,1.0,@FindMatch@$bctr$qqrl
+0x56460c,confirmed,1.0,@VolumeStream@getSize$xqqrv
+0x568b34,confirmed,1.0,@GWCanvas@create$qqrp8GWWindow
+0x568ce0,confirmed,1.0,@GWCanvas@getDeviceId$qqrpxc
+0x5690e8,confirmed,1.0,@GWCanvas@fitParent$qqrv
+0x569870,confirmed,1.0,@GWCanvas@setBPP$qqri
+0x569878,confirmed,1.0,@GWCanvas@getBPP$qqrv
+0x56a2b0,confirmed,1.0,@GWEditBox@setText$qqrpc
+0x56a2c0,confirmed,1.0,@GWEditBox@getText$qqrv
+0x56a734,confirmed,1.0,@GWMenu@$bctr$qqrpxc
+0x56a744,confirmed,1.0,@GWMenu@$bctr$qqri
+0x56a9ac,confirmed,1.0,@GWToolWin@windowTitle$qqrpxc
+0x56ab68,confirmed,1.0,@GWToolWin@setMessageWin$qqrp8GWWindow
+0x56ac08,confirmed,1.0,@GWToolWin@enableButton$qqri4bool
+0x56ac50,confirmed,1.0,@GWToolWin@hideButton$qqri4bool
+0x56ac98,confirmed,1.0,@GWToolWin@insertButton$qqrip9_TBBUTTON
+0x56ae7c,confirmed,1.0,@GWToolWin@getStatusTextLen$qqri
+0x56aec0,confirmed,1.0,@GWToolWin@getStatusText$qqripc
+0x56af08,confirmed,1.0,@GWToolWin@setStatusParts$qqripi
+0x56af54,confirmed,1.0,@GWToolWin@getStatusParts$qqripi
+0x56afec,confirmed,1.0,@GWTreeView@createWin$qqrp8GWWindowpxcr5RectIululul
+0x56d2e8,confirmed,1.0,@SimTerrain@setContainerProperties$qqrrx30SimTerrain@Contain
+0x56d534,confirmed,1.0,@SimTerrain@processEvent$qqrpx8SimEvent
+0x56f4ec,confirmed,1.0,@SimTerrain@buildLightMap$qqrrx5Box2F
+0x56f7e8,confirmed,1.0,@SimTerrain@LightInfoStrip@LightInfo@$bctr$qqrv
+0x56f804,confirmed,1.0,@SimTerrain@LightInfoStrip@LightInfo@$bdtr$qqrv
+0x570328,confirmed,1.0,@SimTerrain@LightInfoStrip@loresStrip$qqrp25SimTerrain@Light
+0x5705b0,confirmed,1.0,@SimTerrain@LightInfoStrip@hiresStrip$qqrv
+0x570b2c,confirmed,1.0,@SimTerrain@lightArea$qqrrx5Box2F
+0x572578,confirmed,1.0,@SimSky@makeBoundingBox$qqrv
+0x57429c,confirmed,1.0,@SimSky@initialize$qqrv
+0x5743a0,confirmed,1.0,@SimSky@onSimTimerEvent$qqrv
+0x574d88,confirmed,1.0,@SimCollisionTS3Image@checkSphere$qqrp23SimCollisionSphereIm
+0x5751b8,confirmed,1.0,@SimCollisionTS3Image@checkInterior$qqrp20SimCollisionItrIma
+0x57549c,confirmed,1.0,@SimCollisionTS3Image@checkOtherShape$qqrp20SimCollisionTS3I
+0x579aa8,confirmed,1.0,@FileInfo@addFilter$qqrpxct1
+0x579b68,confirmed,1.0,@FileInfo@multipleFileName$qqrv
+0x57ab3c,confirmed,1.0,@SimContainer@findLOS$qqrrx17SimContainerQueryp20SimCollisio
+0x57aec0,confirmed,1.0,@SimContainer@render$qqrr25SimContainerRenderContext
+0x57b15c,confirmed,1.0,@SimContainer@getHazeValue$qqrrx7Point3Ft1
+0x57b180,confirmed,1.0,@SimContainer@onDeleteNotify$qqrp9SimObject
+0x57b5e0,confirmed,1.0,@SimContainerRenderContext@unlock$qqrv
+0x57b9d0,confirmed,1.0,@SimContainerRenderContext@render$qqrp9SimObject
+0x57e8f0,confirmed,1.0,@SimPalette@setInGame$qqrv
+0x57eef8,confirmed,1.0,@SimEventQueue@signal$qqrv
+0x57f170,confirmed,1.0,@SimIdBlockManager@free$qqrui
+0x57f1f8,confirmed,1.0,@SimIdBlockManager@free$qqrp9SimObject
+0x57f294,confirmed,1.0,@SimIdBlockManager@findBlock$qqrui
+0x57f3a0,confirmed,1.0,@SimIdGenerator@numIdsUsed$qqrv
+0x57f400,confirmed,1.0,@SimObjectList@pushFront$qqrp9SimObject
+0x57fa94,confirmed,1.0,@SimObject@removeFromSet$qqrpxc
+0x5842d0,confirmed,1.0,@SimCollisionInfoList@transform$qqrr6TMat3F
+0x584668,confirmed,1.0,@SimCollisionImage@test$qqrp17SimCollisionImaget1p20Collisio
+0x584710,confirmed,1.0,@SimCollisionSphereImage@$bctr$qqrv
+0x5848f8,confirmed,1.0,@SimCollisionBoxImage@$bctr$qqrv
+0x585398,confirmed,1.0,@SimCollisionTubeImage@$bctr$qqrv
+0x5857e4,confirmed,1.0,@SimMovement@$bdtr$qqrv
+0x5858c8,confirmed,1.0,@SimMovement@addForce$qqrirx7Point3F4bool
+0x585b30,confirmed,1.0,@SimMovement@getVolume$qqrv
+0x585b48,confirmed,1.0,@SimMovement@setContainerCurrent$qqrrx7Point3Ff
+0x585bbc,confirmed,1.0,@SimMovement@applyImpulse$qqrrx7Point3F
+0x585d48,confirmed,1.0,@SimMovement@collide$qqrrx7Point3Ft1
+0x586014,confirmed,1.0,@SimMovement@setAngulerVelocity$qqrrx7Point3F
+0x5861a4,confirmed,1.0,@SimMovement@updateLinearVelocity$qqrv
+0x586388,confirmed,1.0,@SimMovement@updateAngulerVelocity$qqrv
+0x586784,confirmed,1.0,@SimMovement@setRotation$qqrrx6RMat3F4bool
+0x586d80,confirmed,1.0,@SimMovement@moveSphere$qqr6TMat3Ff
+0x58704c,confirmed,1.0,@SimMovement@movePoint$qqr6TMat3F
+0x587310,confirmed,1.0,@SimMovement@testRestCondition$qqrv
+0x587d0c,confirmed,1.0,@SimMovement@addContact$qqrp11SimMovement
+0x587d34,confirmed,1.0,@SimMovement@removeContact$qqrp11SimMovement
+0x588ae4,confirmed,1.0,@SimMovement@processSurface$qqr7Point3Frx16CollisionSurface8
+0x588c9c,confirmed,1.0,@SimMovement@notifyTrigger$qqrp9SimObject
+0x58ad2c,call_target,0.9,call at 0x58af69
+0x58bb08,confirmed,1.0,@SimNetObject@getGhostedIndex$qqrp16Net@GhostManager
+0x58bc18,confirmed,1.0,@SimNetObject@getGhostTag$qqrv
+0x58c4c0,confirmed,1.0,@SimWorld@setPalette$qqrpxci
+0x58c5e4,confirmed,1.0,@SimWorld@delPalette$qqrv
+0x58cc5c,confirmed,1.0,@SimGame@parseManagerName$qqrpxcpp10SimManager
+0x58eea4,confirmed,1.0,@SimGame@focus$qqrp10SimManager
+0x590d64,confirmed,1.0,@SimInputDevice@findObjInstance$qqrul
+0x591338,confirmed,1.0,@SimInputDevice@getName$qqrv
+0x591dfc,confirmed,1.0,@Inspect@writeString$qqrxpc
+0x591e78,confirmed,1.0,@Inspect@readString$qqrpc
+0x598e6c,confirmed,1.0,A3dUninitialize
+0x59afe0,confirmed,1.0,@NetPlugin@init$qqrv
+0x59c260,confirmed,1.0,@SimInputPlugin@init$qqrv
+0x59e098,confirmed,1.0,@SimInputPlugin@buildConsoleCommand$qqrippxc
+0x5a4d7c,confirmed,1.0,@Redbook@getTrackCount$qqrv
+0x5a5168,confirmed,1.0,@Redbook@setVolume$qqrf
+0x5a526c,confirmed,1.0,@Redbook@initVolume$qqrv
+0x5a5aa4,confirmed,1.0,@fxRenderImage@faceDirection$qqrr7Point3Ft1
+0x5a5cd4,confirmed,1.0,@fxRenderImage@setAxisSpin$qqrxf
+0x5a5ce8,confirmed,1.0,@fxRenderImage@clearAxisSpin$qqrv
+0x5a5e04,confirmed,1.0,@fxRenderImage@faceCamera$qqrr16TS@RenderContext4bool
+0x5a5e84,confirmed,1.0,@fxRenderImage@setRotationAxis$qqrrx7Point3F
+0x5a5e9c,confirmed,1.0,@fxRenderImage@clearRotationAxis$qqrv
+0x5a5ed4,confirmed,1.0,@fxRenderImage@setTranslucent$qqr4bool
+0x5a6074,call_target,0.9,call at 0x5a65db
+0x5a6750,confirmed,1.0,@SimPathManager@$bctr$qqrv
+0x5a6a08,confirmed,1.0,@SimPathManager@updateClient$qqrp16Net@PacketStream
+0x5a6b18,confirmed,1.0,@SimPathManager@deletePath$qqrl
+0x5a6b44,confirmed,1.0,@SimPathManager@fullReset$qqrv
+0x5a6c78,confirmed,1.0,@SimPathManager@Path@$bctr$qqrrx19SimPathManager@Path
+0x5a6dec,confirmed,1.0,@SimPathManager@Path@$basg$qqrrx19SimPathManager@Path
+0x5a6e60,confirmed,1.0,@SimPathManager@Path@$basg$qqrpx19SimPathManager@Path
+0x5a6f24,confirmed,1.0,@SimPathManager@Path@$beql$xqqrpx19SimPathManager@Path
+0x5a6f74,confirmed,1.0,@SimPathManager@Path@$bneq$xqqrpx19SimPathManager@Path
+0x5a6f80,confirmed,1.0,@SimPathManager@Path@$bneq$xqqrrx19SimPathManager@Path
+0x5a7048,confirmed,1.0,@SimPathManager@Waypoint@$basg$qqrrx23SimPathManager@Waypoin
+0x5a7090,confirmed,1.0,@SimPathManager@Waypoint@$basg$qqrpx23SimPathManager@Waypoin
+0x5a73e0,confirmed,1.0,@SimPathManager@Waypoint@$beql$xqqrpx23SimPathManager@Waypoi
+0x5a76e8,confirmed,1.0,@SimPathManager@Waypoint@$bneq$xqqrpx23SimPathManager@Waypoi
+0x5a76f4,confirmed,1.0,@SimPathManager@Waypoint@$bneq$xqqrrx23SimPathManager@Waypoi
+0x5a781c,confirmed,1.0,@SimPathEvent@$bctr$qqrl
+0x5a85e0,confirmed,1.0,@SimPath@onSimEditEvent$qqrpx12SimEditEvent
+0x5a8680,confirmed,1.0,@SimPath@processEvent$qqrpx8SimEvent
+0x5a8a08,confirmed,1.0,@SimLight@$bctr$qqrrx6ColorFrx7Point3Ft1
+0x5a8b38,confirmed,1.0,@SimLight@$bctr$qqrfrx6ColorFrx7Point3Ft2
+0x5a923c,confirmed,1.0,@SimLight@onAdd$qqrv
+0x5a9640,confirmed,1.0,@SimLight@inspectWrite$qqrp7Inspect
+0x5a9d94,confirmed,1.0,@SimLight@initPersistFields$qqrv
+0x5aa134,confirmed,1.0,@SimLight@version$qqrv
+0x5aa4b0,confirmed,1.0,@MissionEditor@SelectionSet@getPlaneIntercepts$qqrpx15Sim3DM
+0x5ad6ac,confirmed,1.0,@MissionEditor@SelectionSet@calculateCentroid$qqrv
+0x5af258,call_target,0.9,call at 0x5ae70f
+0x5af350,call_target,0.9,call at 0x543059
+0x5af408,call_target,0.9,call at 0x41d8bf
+0x5af4d8,call_target,0.9,call at 0x4fdbf3
+0x5af5d0,call_target,0.9,call at 0x4986a6
+0x5af654,call_target,0.9,call at 0x42fb25
+0x5af7c8,call_target,0.9,call at 0x55ae76
+0x5b00c8,confirmed,1.0,@Sfx@SoundBuffer@$bdtr$qqrv
+0x5b0244,confirmed,1.0,@Sfx@SoundBuffer@close$qqrv
+0x5b0be0,confirmed,1.0,@Sfx@SoundBuffer@adjStopFlags$qqrv
+0x5b0d9c,confirmed,1.0,@Sfx@SoundBuffer@estimateVolume$qqrv
+0x5b0eb0,confirmed,1.0,@Sfx@SoundBuffer@commit$qqrv
+0x5b14b4,confirmed,1.0,@SimSoundSequenceEvent@getClass$qqrv
+0x5b1994,confirmed,1.0,@SimSoundSequence@processEvent$qqrpx8SimEvent
+0x5b1a44,confirmed,1.0,@SimSoundSequence@Queue$qqrp10SimManagercul
+0x5b1ba0,confirmed,1.0,@SimSoundSequence@BroadcastQueue$qqrp10SimManagercul
+0x5b227c,confirmed,1.0,@SimPlaceContainer@$bctr$qqrl4bool
+0x5b2518,confirmed,1.0,@SimPlaceContainer@getHazeValue$qqrr16TS@RenderContextrx7Poi
+0x5b2564,confirmed,1.0,@SimPlaceContainer@enterContainer$qqrp12SimContainer
+0x5b274c,confirmed,1.0,@SimGui@AnimateBMA@startAnim$qqrv
+0x5b60c4,confirmed,1.0,@SimGui@Canvas@getDialogNumber$qqri
+0x5b60dc,confirmed,1.0,@SimGui@Canvas@findDialogNumber$qqrp14SimGui@Control
+0x5b7084,confirmed,1.0,@SimGui@Canvas@lock$qqrv
+0x5b75c0,confirmed,1.0,@SimGui@TextFormat@setFont$qqripxc
+0x5b902c,confirmed,1.0,@SimGui@TextFormat@getWidth$qqrv
+0x5b9034,confirmed,1.0,@SimGui@TextFormat@getMinWidth$qqrv
+0x5ba4fc,confirmed,1.0,@SimGui@Control@getConsoleCommand$qqrv
+0x5ba578,confirmed,1.0,@SimGui@Control@getVariable$qqrv
+0x5ba598,confirmed,1.0,@SimGui@Control@getIntVariable$qqrv
+0x5ba5b8,confirmed,1.0,@SimGui@Control@getFloatVariable$qqrv
+0x5ba5e0,confirmed,1.0,@SimGui@Control@addObject$qqrp9SimObject
+0x5ba824,confirmed,1.0,@SimGui@Control@findRootControlWithTag$qqrul
+0x5ba840,confirmed,1.0,@SimGui@Control@findRootNamedControl$qqrpxc
+0x5baf08,confirmed,1.0,@SimGui@Control@addControl$qqrp14SimGui@Control
+0x5bcba0,confirmed,1.0,@SimGui@ActiveCtrl@getMessage$qqrv
+0x5bd120,confirmed,1.0,@SimGui@ArrayCtrl@getSize$qqrv
+0x5bd1b0,confirmed,1.0,@SimGui@ArrayCtrl@getSelectedCell$qqrv
+0x5be8c4,confirmed,1.0,@SimGui@TextEdit@setText$qqrl
+0x5bfe70,confirmed,1.0,@SimGui@TextEdit@hasText$qqrv
+0x5c2720,confirmed,1.0,@SimGui@Control@getClass$qqrv
+0x5c50b0,confirmed,1.0,@SimGui@ProgressCtrl@offsetPos$qqri
+0x5c50f4,confirmed,1.0,@SimGui@ProgressCtrl@stepIt$qqrv
+0x5c51d4,confirmed,1.0,@SimGui@ProgressCtrl@onRender$qqrp10GFXSurface7Point2Irx5Box
+0x5c6108,confirmed,1.0,@SimGui@TSControl@$bdtr$qqrv
+0x5c7028,confirmed,1.0,@SimGui@TSControl@onPreRender$qqrv
+0x5c7470,confirmed,1.0,@SimGui@TSControl@pickObject$qqrv
+0x5cb6fc,confirmed,1.0,@SimGui@TextList@sort$qqrv
+0x5cbb34,confirmed,1.0,@SimGui@TextList@addEntryFront$qqrl
+0x5cbbdc,confirmed,1.0,@SimGui@TextList@addEntryFront$qqrpxc
+0x5cbc88,confirmed,1.0,@SimGui@TextList@addEntryBack$qqrl
+0x5cbdb4,confirmed,1.0,@SimGui@TextList@removeEntryFront$qqrv
+0x5cbf84,confirmed,1.0,@SimGui@TextList@getSelectedTag$qqrv
+0x5cbfa0,confirmed,1.0,@SimGui@TextList@deleteSelected$qqrv
+0x5cd45c,confirmed,1.0,@SimGui@ComboPopUp@getDim$qqrr7Point2I
+0x5ce2ec,confirmed,1.0,@ChunkedBitmap@drawBitmap$qqrp8GWCanvas
+0x5ce308,confirmed,1.0,@ChunkedBitmap@drawBitmap$qqrp8GWCanvasr5Box2I
+0x5ce614,confirmed,1.0,@TagDictionary@writeHeader$qqrr8StreamIO
+0x5ce81c,confirmed,1.0,@TagDictionary@defineToString$qqrpxc
+0x5d4154,confirmed,1.0,@CMDConsole@removeDataManager$qqrp14CMDDataManager
+0x5d4c78,call_target,0.9,call at 0x5d5132
+0x5d4e50,confirmed,1.0,@canTabComplete$qqrpxct1t1i4bool
+0x5d500c,confirmed,1.0,@AliasDictionary@lookup$qqrpxc
+0x5d5030,confirmed,1.0,@AliasDictionary@add$qqrpxct1
+0x5d5ac4,confirmed,1.0,@Dictionary@getVariable$qqrpxcp4bool
+0x5d6174,confirmed,1.0,@ExprEvalState@getFloatValue$qqrv
+0x5d6184,confirmed,1.0,@ExprEvalState@getIntValue$qqrv
+0x5d61c0,confirmed,1.0,@ExprEvalState@setBoolValue$qqr4bool
+0x5d6458,confirmed,1.0,@cplExecuteBreak$qqrpulrip13ExprEvalState
+0x5d6460,confirmed,1.0,@cplExecuteContinue$qqrpulrip13ExprEvalState
+0x5d6468,confirmed,1.0,@cplExecuteReturn$qqrpulrip13ExprEvalState
+0x5d6494,confirmed,1.0,@cplExecuteIf$qqrpulrip13ExprEvalState
+0x5d6524,confirmed,1.0,@cplExecuteLoop$qqrpulrip13ExprEvalState
+0x5d6720,confirmed,1.0,@TTagSetStmtNode@execute$qqrp13ExprEvalState
+0x5d6cb4,confirmed,1.0,@FloatBinaryExprNode@evalInt$qqrp13ExprEvalState
+0x5d7064,confirmed,1.0,@IntUnaryExprNode@evalFloat$qqrp13ExprEvalState
+0x5d897c,confirmed,1.0,@GridBlock@$bdtr$qqrv
+0x5d9224,confirmed,1.0,@GridBlock@load$qqrpxcp12VolumeStream
+0x5d9d3c,confirmed,1.0,@GridBlock@getSurfaceHeight$qqrirx7Point2Fpf4bool
+0x5dbadc,confirmed,1.0,@GridBlockList@closeVolume$qqrv
+0x5dbc90,confirmed,1.0,@GridBlockList@findBlock$qqrp9GridBlock
+0x5dbcc8,confirmed,1.0,@GridBlockList@clearHiresLightmaps$qqrv
+0x5dbd1c,confirmed,1.0,@GridBlockList@findBlock$qqrpc
+0x5dbe04,confirmed,1.0,@GridBlockList@deleteBlock$qqrpc
+0x5dc034,confirmed,1.0,@GridBlockList@unloadBlock$qqrr17GridBlockListElem
+0x5dc8dc,confirmed,1.0,@GridCollision@$bctr$qqrp8GridFilep6TMat3F
+0x5df4f0,confirmed,1.0,@GridEdgeTable@$bdtr$qqrv
+0x5dff9c,confirmed,1.0,@GridEdgeTable@setDetailCamera$qqrr7Point3F
+0x5e0914,confirmed,1.0,@GridFile@stripPath$qqrpxc
+0x5e0d58,confirmed,1.0,@GridFile@invalidateId$qqri
+0x5e1028,confirmed,1.0,@GridFile@pinSquare$qqrirx7Point2F
+0x5e1970,confirmed,1.0,@GridFile@getPolys$qqrrx5Box2Frx6TMat3Fr11TS@PolyListi
+0x5e2730,confirmed,1.0,@HiresLightMap@merge$qqrrx13HiresLightMap
+0x5e2900,confirmed,1.0,@HiresLightMap@axeSquareData$qqrs
+0x5e2cb0,confirmed,1.0,@HiresLightMap@$bctr$qqrrx7Point2Ipus
+0x5e39ac,confirmed,1.0,@GridHrlmList@removeInvalidSquares$qqrv
+0x5e4534,call_target,0.9,call at 0x571c32
+0x5e5e28,call_target,0.9,call at 0x5e8896
+0x5e6dd8,call_target,0.9,call at 0x5e7099
+0x5e6fb0,call_target,0.9,call at 0x5e70f6
+0x5e7490,call_target,0.9,call at 0x5e6d03
+0x5e7ee0,call_target,0.9,call at 0x5e5174
+0x5e8478,call_target,0.9,call at 0x5e787d
+0x5e9cf0,confirmed,1.0,@ViewCone@clip$qqrr6Poly3Fp6Poly3F
+0x5ea56c,confirmed,1.0,@LandScape@plasma$qqrif
+0x5eac4c,confirmed,1.0,@LandScape@flipX$qqrv
+0x5eba60,confirmed,1.0,@LandScape@wrap$qqrv
+0x5ebeec,call_target,0.9,call at 0x5ec024
+0x5ec32c,confirmed,1.0,@LandScape@smooth$qqrff
+0x5ec694,confirmed,1.0,@LandScape@floor$qqrfff
+0x5ec76c,confirmed,1.0,@LandScape@ceil$qqrfff
+0x5ec844,confirmed,1.0,@LandScape@rot$qqrv
+0x5ecc70,confirmed,1.0,@LandScape@slope$qqrfi
+0x5ecf58,confirmed,1.0,@LandScape@shaveArea$qqrfff
+0x5ed3bc,call_target,0.9,call at 0x5ed43a
+0x5ee664,confirmed,1.0,@LandScape@clipMin$qqrf
+0x5ef008,confirmed,1.0,@LandScape@addStack$qqri
+0x5ef32c,confirmed,1.0,@normalProbability$qqrfffff
+0x5f0b68,confirmed,1.0,@LSMapper@setHeightField$qqrrx7Point2I
+0x5f0bf8,confirmed,1.0,@getCornerType$qqrulii
+0x5f1148,confirmed,1.0,@LSMapper@pickType$qqriiii
+0x5f14a8,confirmed,1.0,@LSMapper@worldToHFCoords$qqr7Point3Fr7Point2I
+0x5f1684,confirmed,1.0,@LSMapper@resetTextures$qqrp9GridBlock
+0x5f1bd0,confirmed,1.0,@LSMapper@applyLocalTextures$qqrrx5RectI
+0x5f1e34,confirmed,1.0,@LSMapper@forceCornerType$qqrr7Point2Iuc
+0x5f283c,confirmed,1.0,@LSMapper@worldToGrid$qqrr7Point2F
+0x5f7004,confirmed,1.0,@ITRInstance@incLightState$qqri
+0x5f7340,confirmed,1.0,@ITRInstance@updateLight$qqrr17ITRInstance@Lightr17ITRLighti
+0x5f7660,confirmed,1.0,@ITRInstance@getLightTime$qqri
+0x5f768c,confirmed,1.0,@ITRInstance@getLightState$qqri
+0x5f82f4,confirmed,1.0,@ITRInstance@mergeDynamicLight$qqrp11GFXLightMapip8TS@Lightf
+0x5f8954,confirmed,1.0,@ITRInstance@findLeaf$qqrrx7Point3Fl
+0x5f9250,confirmed,1.0,@ITRInstance@getPolys$qqrirx5Box3Frx6TMat3Fr11TS@PolyList
+0x5f9460,confirmed,1.0,@ITRInstance@getPolysLeaf$qqrirx5Box3Frx6TMat3Fr11TS@PolyLis
+0x5f9ab8,confirmed,1.0,@ITRInstance@getSurfaceInfo$qqrr16CollisionSurfacepus
+0x5fa168,confirmed,1.0,@ITRInstance@LightThread@setState$qqrxi
+0x5fa230,confirmed,1.0,@ITRInstance@LightThreadList@isThreadActive$qqrxi
+0x5fb174,confirmed,1.0,@ITRLighting@getClass$qqrv
+0x5fb480,confirmed,1.0,@ITRLighting@buildColorWOMono$qqrfff
+0x5fb554,confirmed,1.0,@ITRLighting@buildColor$qqrffff
+0x5fb668,confirmed,1.0,@ITRLighting@changeRGB$qqrpusfff
+0x5fb7b0,confirmed,1.0,@ITRLighting@findLight$qqrpxc
+0x5fbd9c,confirmed,1.0,@ITRLighting@decNextColor16$qqrr9BitStream
+0x5fbe4c,confirmed,1.0,@ITRLighting@decodeNextColor16$qqrr9BitStream
+0x5fc0a0,confirmed,1.0,@ITRLighting@constructHuff16Table$qqrv
+0x5fc374,confirmed,1.0,@ITRLighting@getCheckVal$xqqrv
+0x5fd470,confirmed,1.0,@ITRRender@leafVisible$qqrr23ITRGeometry@BSPLeafWrap
+0x5fdfc8,confirmed,1.0,@ITRRender@renderSurfacesOGL$qqrx4bool
+0x5fe768,call_target,0.9,call at 0x5fe5a2
+0x5ff158,call_target,0.9,call at 0x574782
+0x5fff40,call_target,0.9,call at 0x5ffe6f
+0x6009e0,confirmed,1.0,@ITRBitVector@set$qqri
+0x600a38,confirmed,1.0,@ITRBitVector@set$qqrr12ITRBitVector
+0x600a90,confirmed,1.0,@ITRBitVector@compress$qqrp12%Vector$tuc%
+0x600d04,confirmed,1.0,@ITRShape@addFileName$qqrpxc
+0x600d60,confirmed,1.0,@ITRShape@sortLODs$qqrv
+0x602760,confirmed,1.0,@TPlaneF@set$qqripp7Point3F
+0x602894,confirmed,1.0,@TPlaneF@intersect$xqqrrx7Point3Ft1pf
+0x602970,confirmed,1.0,@TPlaneF@intersect$xqqrrx9LineSeg3Fp7Point3F
+0x602a84,confirmed,1.0,@TPlaneF@split$xqqrrx6Poly3Fp6Poly3Ft2
+0x602e4e,confirmed,1.0,_persp_transform_project
+0x602f7c,confirmed,1.0,_ortho_transform_project
+0x603087,confirmed,1.0,_clip_intersect
+0x604114,confirmed,1.0,@TS@BoundingBox@render$xqqrr16TS@RenderContexti
+0x604630,confirmed,1.0,@TS@Camera@unlock$qqrv
+0x604694,confirmed,1.0,@TS@Camera@transformProject2Inverse$xqqrp20TS@TransformedVer
+0x6048f0,confirmed,1.0,@TS@Camera@testVisibility$xqqrrx7Point3F
+0x60537c,confirmed,1.0,@TS@Camera@transformProject$xqqrlpx15TS@PackedVertexrx7Point
+0x605650,confirmed,1.0,@TS@PerspectiveCamera@buildProjectionMatrix$qqrv
+0x605740,confirmed,1.0,@TS@PerspectiveCamera@transform$xqqrrx7Point3Fp20TS@Transfor
+0x605890,confirmed,1.0,@TS@PerspectiveCamera@projectRadius$xqqrff
+0x605a8c,confirmed,1.0,@TS@PerspectiveCamera@castRay$qqrr7Point2Ip7Point3F
+0x605b64,confirmed,1.0,@TS@OrthographicCamera@transform$xqqrrx7Point3Fp20TS@Transfo
+0x605ce0,confirmed,1.0,@TS@OrthographicCamera@projectRadius$xqqrff
+0x605ea0,confirmed,1.0,@TS@CelAnimMesh@validateFace$xqqrrx15TS@MaterialListrx19TS@C
+0x606c84,confirmed,1.0,@TS@CelAnimMesh@collideTubeBox$xqqrirx7Point3Ft2frf
+0x607a78,confirmed,1.0,@TS@CelAnimMesh@collideSphereBox$xqqrirx7Point3Ff
+0x608244,confirmed,1.0,@TS@CelAnimMesh@collideShapeBox$xqqrir6TMat3Fr25%Vector$t13T
+0x608620,confirmed,1.0,@TS@CelAnimMesh@collideBox$xqqrirx6TMat3Ft2rx7Point3Fr16Coll
+0x60a288,confirmed,1.0,@TS@Light@directionalNonlinearIntensityVertex$xqqrrx9TS@Vert
+0x60a324,confirmed,1.0,@TS@Light@directionalWrapIntensityVertex$xqqrrx9TS@Vertexp6C
+0x60a604,confirmed,1.0,@TS@Light@invalidIntensityVertexWorld$xqqrrx9TS@Vertexp6Colo
+0x60a7fc,confirmed,1.0,@TS@Light@invalidIntensityPointWorld$xqqrrx7Point3Fp6ColorF
+0x60a8b8,confirmed,1.0,@TS@Light@pointIntensityPointWorld$xqqrrx7Point3Fp6ColorF
+0x60a9b0,confirmed,1.0,@TS@SceneLighting@$bctr$qqrv
+0x60aa6c,confirmed,1.0,@TS@SceneLighting@removeLight$qqrp8TS@Light
+0x60abe0,confirmed,1.0,@TS@SceneLighting@calcIntensityWorld$xqqrrx9TS@Vertexp6Color
+0x60ace0,confirmed,1.0,@TS@SceneLighting@calcIntensity$xqqrrx7Point3Fp6ColorF
+0x60ade0,confirmed,1.0,@TS@SceneLighting@calcIntensityWorld$xqqrrx7Point3Fp6ColorF
+0x60aee0,call_target,0.9,call at 0x60aa42
+0x60afb8,confirmed,1.0,@TS@Material@$beql$qqrrx11TS@Material
+0x60b048,confirmed,1.0,@TS@Material@load$qqrr15ResourceManager4bool
+0x60b0c8,confirmed,1.0,@TS@Material@isReady$xqqrv
+0x60b44c,confirmed,1.0,@TS@MaterialList@$bctr$qqrii
+0x60b5cc,confirmed,1.0,@TS@MaterialList@unlock$qqrv
+0x60bd38,confirmed,1.0,@TS@matrenderST$qqrpx11TS@Materialpxc
+0x60c0dc,confirmed,1.0,@TS@matrenderFT$qqrpx11TS@Materialpxc
+0x60c340,confirmed,1.0,@TS@matrenderNR$qqrpx11TS@Materialpxc
+0x60c408,confirmed,1.0,@TS@matrenderFR$qqrpx11TS@Materialpxc
+0x60c62c,confirmed,1.0,@TS@matrenderNT$qqrpx11TS@Materialpxc
+0x60c730,confirmed,1.0,@TS@matrenderSR$qqrpx11TS@Materialpxc
+0x60ca94,confirmed,1.0,@TS@matrenderNP$qqrpx11TS@Materialpxc
+0x60cb5c,confirmed,1.0,@TS@matrenderFP$qqrpx11TS@Materialpxc
+0x60cd80,confirmed,1.0,@TS@matrenderSP$qqrpx11TS@Materialpxc
+0x60d0e4,confirmed,1.0,@TS@matrenderSTU$qqrpx11TS@Materialpxc
+0x60d0e8,confirmed,1.0,@TS@matrenderNTU$qqrpx11TS@Materialpxc
+0x60d254,confirmed,1.0,@TS@matrenderFTU$qqrpx11TS@Materialpxc
+0x60d258,confirmed,1.0,@TS@matrenderSTA$qqrpx11TS@Materialpxc
+0x60d25c,confirmed,1.0,@TS@matrenderNTA$qqrpx11TS@Materialpxc
+0x60d360,confirmed,1.0,@TS@matrenderFTA$qqrpx11TS@Materialpxc
+0x60e6b0,confirmed,1.0,@TS@PointArray@addProjectedPoint$qqrrx7Point3F
+0x60e924,confirmed,1.0,@TS@PointArray@drawProjectedPoly$qqripx18TS@VertexIndexPairi
+0x610a7c,confirmed,1.0,@TS@Shadow@buildPartitionTree$qqrv
+0x610db0,confirmed,1.0,@TS@Shadow@setBitmapSize$qqrp16GFXDeviceManagerip10GFXSurfac
+0x6112e4,confirmed,1.0,@TS@Shadow@clearResources$qqrp16GFXDeviceManager4bool
+0x6129f8,confirmed,1.0,@TS@Shadow@setPosition$qqrrx7Point3F
+0x612bf0,confirmed,1.0,@TS@Shadow@setShapePosition$qqrrx6RMat3Fp16TS@ShapeInstance
+0x612f10,confirmed,1.0,@TS@Shadow@project$qqrrx7Point3Ft1ff
+0x6133e4,confirmed,1.0,@TS@Shadow@render$qqrr16TS@RenderContext
+0x613e80,confirmed,1.0,@TS@Shadow@getCacheBox$qqrr5Box3F
+0x615500,confirmed,1.0,@TS@Shape@Sequence@getIndex$xqqrrx8TS@Shape
+0x615a0c,confirmed,1.0,@TS@Shape@SubSequence@interpolateTransform$xqqrrx8TS@Shapeii
+0x615e9c,confirmed,1.0,@TS@Shape@addSubSequence$qqrirx20TS@Shape@SubSequencers
+0x61617c,confirmed,1.0,@TS@Shape@importSequence$qqrpx8TS@Shapei
+0x616994,confirmed,1.0,@TS@Shape@getSequenceIndex$xqqrpxc
+0x616b84,confirmed,1.0,@TS@Shape@getClass$qqrv
+0x6185b8,confirmed,1.0,@TS@Shape@write$qqrr8StreamIOii
+0x61a7e0,confirmed,1.0,@TS@ShapeInstance@NodeInstance@accumulatePathTransform$qqrrx
+0x61abec,confirmed,1.0,@TS@ShapeInstance@Thread@setPriority$qqri
+0x61abf8,confirmed,1.0,@TS@ShapeInstance@NodeInstance@animateRootUndo$qqrp16TS@Shap
+0x61b8e4,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@selectThread$qqrp16TS@
+0x61bcd8,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@collideLine$qqrr16Coll
+0x61c058,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@collidePlane$qqrr16Col
+0x61c3c8,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@collideTube$qqrr16Coll
+0x61c748,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@collideSphere$qqrr20Co
+0x61cb04,confirmed,1.0,@TS@ShapeInstance@ShapeObjectInstance@collideBoxObj$qqrr6TMa
+0x61ce40,confirmed,1.0,@TS@ShapeInstance@Thread@SetTransition$qqrpx19TS@Shape@Trans
+0x61d098,confirmed,1.0,@TS@ShapeInstance@Thread@SetSequence$qqrpcf4bool
+0x61d0e8,confirmed,1.0,@TS@ShapeInstance@Thread@GetSequenceIndex$qqrpc
+0x61d1f8,confirmed,1.0,@TS@ShapeInstance@Thread@AdvanceTimeUndo$qqrv
+0x61d9a8,confirmed,1.0,@TS@ShapeInstance@Thread@$blss$qqrrx23TS@ShapeInstance@Threa
+0x61e340,confirmed,1.0,@TS@ShapeInstance@$bdtr$qqrv
+0x61e53c,confirmed,1.0,@TS@ShapeInstance@animateRootUndo$qqrv
+0x61ea40,confirmed,1.0,@TS@ShapeInstance@collidePlaneParts$qqrirx7Point3Ffpx6TMat3F
+0x61f5c8,confirmed,1.0,@TS@ShapeInstance@collideBoxParts$qqrirx7Point3Fpx6TMat3Fr25
+0x61fc9c,confirmed,1.0,@TS@ShapeInstance@collideShape$qqriir16TS@ShapeInstancepx6TM
+0x61fd98,confirmed,1.0,@TS@ShapeInstance@getPolys$qqrir19TS@unpackedFaceList
+0x61fe04,confirmed,1.0,@TS@ShapeInstance@getObjects$qqrir25%Vector$t13TS@ObjectInfo
+0x61ff68,confirmed,1.0,@TS@ShapeInstance@getNodeAtCurrentDetail$qqrpxc
+0x620190,confirmed,1.0,@TS@ShapeInstance@CreateThread$qqrv
+0x620568,confirmed,1.0,@TS@ShapeInstance@resetActiveFlag$qqrv
+0x621df0,confirmed,1.0,@TS@PartInstance@generateDetails$qqrp15TS@PartInstancep29TS@
+0x622eb8,confirmed,1.0,@TS@TSPlaneF@set$qqrrx7Point3Ft1t1
+0x622fa0,confirmed,1.0,@TS@TSPlaneF@set$qqripp7Point3F
+0x623098,confirmed,1.0,@TS@TSPlaneF@intersect$qqrrx7Point3Ft1pf
+0x623174,confirmed,1.0,@TS@TSPlaneF@intersect$qqrrx9LineSeg3Fp7Point3F
+0x623288,confirmed,1.0,@TS@TSPlaneF@split$qqrrx6Poly3Fp6Poly3Ft2
+0x6236b8,call_target,0.9,call at 0x5e54e7
+0x6237b4,call_target,0.9,call at 0x6238fd
+0x623944,confirmed,1.0,@TS@PackedVertex@encodeNormal$qqrrx7Point3F
+0x6258d0,confirmed,1.0,@GFXSurface@findPrimary$qqrv
+0x625944,confirmed,1.0,@GFXSurface@disposeRasterList$qqrv
+0x625bec,confirmed,1.0,@GFXDevice@setWindow$qqrp7Point2I
+0x626600,call_target,0.9,call at 0x62860a
+0x628d08,call_target,0.9,call at 0x6294b1
+0x629120,call_target,0.9,call at 0x629424
+0x62936c,call_target,0.9,call at 0x62948b
+0x62fe14,confirmed,1.0,@OpenGL@__UNNS__gOGLFn@setupBitmapPoints$qqrp10GFXSurfaceiii
+0x630044,confirmed,1.0,@OpenGL@__UNNS__gOGLFn@setupBitmapTexCoords$qqrp10GFXSurface
+0x630130,confirmed,1.0,@OpenGL@externCheckCache$qqrp14OpenGL@Surface
+0x6302b8,confirmed,1.0,@OpenGL@finishPoly2PassSGI$qqrp14OpenGL@Surface
+0x630674,confirmed,1.0,@OpenGL@EmitPoly2Pass$qqrp14OpenGL@Surface
+0x630a48,confirmed,1.0,@OpenGL@EmitPoly$qqrp10GFXSurface
+0x632c20,confirmed,1.0,@OpenGL@DrawBitmap2d_sf$qqrp10GFXSurfacepx9GFXBitmappx7Point
+0x6338d8,confirmed,1.0,glEndList
+0x633a0c,confirmed,1.0,glFinish
+0x633a14,confirmed,1.0,glFlush
+0x633b34,confirmed,1.0,glGetError
+0x633eec,confirmed,1.0,glInitNames
+0x634518,confirmed,1.0,glPopAttrib
+0x634520,confirmed,1.0,glPopClientAttrib
+0x634528,confirmed,1.0,glPopMatrix
+0x634530,confirmed,1.0,glPopName
+0x63457c,confirmed,1.0,glPushMatrix
+0x6352ec,confirmed,1.0,wglGetCurrentContext
+0x6352f4,confirmed,1.0,wglGetCurrentDC
+0x636188,confirmed,1.0,@GFXMemSurface@setBitmap$qqrp9GFXBitmap
+0x6364f8,confirmed,1.0,@PaletteManager@destruct$qqrp5HDC__
+0x636560,confirmed,1.0,@PaletteManager@animate16$qqrp5HDC__p6LogPal
+0x636ddc,confirmed,1.0,@GFXCDSSurface@_setPalette$qqrp10GFXPalettell4bool
+0x637d5c,confirmed,1.0,@GFXDDSurface@update$qqrpx5RectI
+0x6382b8,confirmed,1.0,@GFXDDClearScreen$qqrp10GFXSurfaceul
+0x639b8c,confirmed,1.0,@rectClip$qqrp13GFXRasterListp5RectIt2
+0x639fc4,confirmed,1.0,@rectClip$qqrp5RectIt1px5RectI
+0x63a39c,confirmed,1.0,@rectUnion$qqrpx5RectIt1p5RectI
+0x63a3f0,confirmed,1.0,@validateRect$qqrpx5RectIt1
+0x63afcb,confirmed,1.0,_gfx_draw_bm_16
+0x63b0b4,confirmed,1.0,_gfx_draw_transparent_bm_16
+0x63b155,confirmed,1.0,_RemapDIBBits
+0x63c0c2,confirmed,1.0,_gfx_draw_fill_gour_raster
+0x63c1f0,confirmed,1.0,_gfx_draw_fill_gour_raster_tri
+0x63c33d,confirmed,1.0,_GFXRenderSpanC
+0x63c396,confirmed,1.0,_GFXRenderSpanS
+0x63c482,confirmed,1.0,_GFXRenderSpanA
+0x63c52c,confirmed,1.0,_GFXRenderSpanUVCT
+0x63c6d7,confirmed,1.0,_GFXRenderSpanUVA
+0x63c884,confirmed,1.0,_GFXRenderSpanUVC
+0x63ca27,confirmed,1.0,_GFXRenderSpanUVS
+0x63ccfe,confirmed,1.0,_GFXRenderSpanUVST
+0x63cf2a,confirmed,1.0,_GFXRenderSpanUVSR
+0x63d16f,confirmed,1.0,_GFXRenderSpanUV
+0x63d34f,confirmed,1.0,_GFXRenderSpanUVT
+0x63da4b,confirmed,1.0,_GFXRenderSpanUVWNew
+0x63df0e,confirmed,1.0,_GFXRenderSpanUVW
+0x63e2c7,confirmed,1.0,_GFXRenderSpanUVWC
+0x63e5dd,confirmed,1.0,_GFXRenderSpanUVWA
+0x63e8f1,confirmed,1.0,_GFXRenderSpanUVWS
+0x63ec43,confirmed,1.0,_GFXRenderSpanUVWST
+0x63ef9d,confirmed,1.0,_GFXRenderSpanUVWCT
+0x63f2b5,confirmed,1.0,_GFXRenderSpanUVWR
+0x63f4bd,confirmed,1.0,_GFXRenderSpanUVWTR
+0x63f6ce,confirmed,1.0,_GFXRenderSpanUVWCR
+0x63f8e5,confirmed,1.0,_GFXRenderSpanUVWCTR
+0x63fe13,confirmed,1.0,_DeltaCalcTriUVQWH
+0x6400af,confirmed,1.0,_DeltaCalcTriUVWS
+0x64039a,confirmed,1.0,_DeltaCalcTriUVWH
+0x64061e,confirmed,1.0,_DeltaCalcTriWS
+0x640819,confirmed,1.0,_DeltaCalcTriWH
+0x6409ad,confirmed,1.0,_DeltaCalcTriUVW
+0x640baf,confirmed,1.0,_DeltaCalcTriUVQW
+0x640dc9,confirmed,1.0,_DeltaCalcPolyUVQW
+0x6419e0,confirmed,1.0,@GFXSort3dEnd$qqrp10GFXSurface
+0x641cc4,confirmed,1.0,@GFXSortEmitPoly$qqrp10GFXSurface
+0x641f78,confirmed,1.0,@ScanEdges$qqri
+0x6426e0,confirmed,1.0,@DrawSpans$qqrp10GFXSurface
+0x642a18,confirmed,1.0,@badRendererCalled$qv
+0x6430dc,confirmed,1.0,@GFXSetConstantShadeCF$qqrp10GFXSurfacepx6ColorF
+0x643120,confirmed,1.0,@GFXSetTextureHandle$qqrp10GFXSurface16GFXTextureHandle
+0x6437c4,confirmed,1.0,@GFXAddVertexVTC$qqrp10GFXSurfacepx7Point3Fpx7Point2Fpx13GFX
+0x6438d8,confirmed,1.0,@GFXEmitPolyLines$qqrp10GFXSurface
+0x643aac,confirmed,1.0,@GFXDraw3DBeginLines$qqrp10GFXSurface
+0x645064,confirmed,1.0,@GFXTextureCache@enablePadding$qqrx4bool
+0x645828,confirmed,1.0,_GFXasmLine2D_g
+0x647140,confirmed,1.0,@OpenGL@Surface@processMessage$qqrippxc
+0x6471bc,confirmed,1.0,@OpenGL@translateOpenGLError$qqrxul
+0x647350,confirmed,1.0,@GFXBitmap@createSubBitmap$qqrpx5RectI
+0x648298,confirmed,1.0,@GFXBitmapArray@load$qqrpxcul
+0x64860c,confirmed,1.0,@GFXBitmapArray@write$qqrpxcul
+0x648984,confirmed,1.0,@GFXFont@dump$qqrv
+0x649134,confirmed,1.0,@GFXFont@load$qqrpxc
+0x649298,confirmed,1.0,@GFXFont@write$qqrpxc
+0x649330,confirmed,1.0,@GFXFont@getSaveSize$qqrv
+0x6493b8,confirmed,1.0,@GFXFont@wrapStr$qqrpcl
+0x649484,confirmed,1.0,@GFXObsoleteFont@dump$qqrv
+0x6498b0,confirmed,1.0,@GFXPalette@isAllowed$xqqri
+0x649b50,confirmed,1.0,@GFXPalette@get$qqrp15tagPALETTEENTRY
+0x649b68,confirmed,1.0,@GFXPalette@get$qqrp10tagRGBQUAD
+0x649b94,confirmed,1.0,@GFXPalette@create$qqrpx15tagPALETTEENTRY
+0x649bd4,confirmed,1.0,@GFXPalette@create$qqrpx10tagRGBQUAD
+0x649c14,confirmed,1.0,@GFXPalette@load$qqrpxcul
+0x64a4c0,confirmed,1.0,@GFXPalette@write$qqrpxcul
+0x64a85c,confirmed,1.0,@GFXPalette@initQuantizationInfo$qqrv
+0x64ae1b,confirmed,1.0,_m_log2_RealF
+0x64ae24,confirmed,1.0,_m_log2f_RealF
+0x64ae42,confirmed,1.0,_m_pow2f_RealF
+0x64ae63,confirmed,1.0,_m_fog_RealF
+0x64b180,confirmed,1.0,@m_pointInPoly$qqrrx7Point3Ft1px7Point3Fi
+0x64c2dc,confirmed,1.0,@m_rectOBox$qqrrx7Point3Ft1rx6TMat3Fr7Point3Ft4
+0x64d421,confirmed,1.0,_m_dotSign3
+0x64d460,confirmed,1.0,_m_dotSign3e
+0x64d678,confirmed,1.0,@EulerF@makeMatrix$xqqrp6RMat3F
+0x64d747,confirmed,1.0,_m_Point3F_Point3I
+0x64d760,confirmed,1.0,_m_Point2F_RMat2F_mul
+0x64d78b,confirmed,1.0,_m_Point2F_TMat2F_mul
+0x64dc60,confirmed,1.0,@m_mul$qqrrx6TMat2Ft1p6TMat2F
+0x64dcd8,confirmed,1.0,@m_mul$qqrrx6RMat2Frx6TMat2Fp6TMat2F
+0x64dd38,confirmed,1.0,@m_mul$qqrrx6TMat2Frx6RMat2Fp6TMat2F
+0x64df9c,confirmed,1.0,@m_mul$qqrrx6TMat3Frx6RMat3Fp6TMat3F
+0x64e0f8,confirmed,1.0,@m_mul$qqrrx7Point2Frx6RMat2Fp7Point2F
+0x64e11c,confirmed,1.0,@m_mul$qqrrx7Point2Frx6TMat2Fp7Point2F
+0x64e158,confirmed,1.0,@m_mulInverse$qqrrx7Point3Frx6TMat3Fp7Point3F
+0x64e220,confirmed,1.0,@m_mul$qqrrx7Point3Frx6TQuatFp7Point3F
+0x64ec0c,confirmed,1.0,@AngAxisF@set$qqrrx6RMat3F
+0x64ecf0,confirmed,1.0,@QuatF@$brdiv$qqrrx5QuatF
+0x64ed28,confirmed,1.0,@QuatF@$brplu$qqrrx5QuatF
+0x64ed4c,confirmed,1.0,@QuatF@$brmin$qqrrx5QuatF
+0x64edc8,confirmed,1.0,@QuatF@square$qqrv
+0x64eebc,confirmed,1.0,@QuatF@set$qqrrx8AngAxisF
+0x64efa0,confirmed,1.0,@QuatF@normalize$qqrv
+0x64f1e0,confirmed,1.0,@QuatF@slerp$qqrrx5QuatFf
+0x64f40c,confirmed,1.0,@m_AngleX_cos
+0x64f445,confirmed,1.0,@m_AngleX_sin
+0x64f497,confirmed,1.0,@m_AngleF_reduce
+0x64f4a4,confirmed,1.0,@m_AngleD_reduce
+0x65015c,confirmed,1.0,@SimTed@setControlHeightAction$qqr18SimTed@BrushActionr16Sim
+0x650488,confirmed,1.0,@SimTed@scaleAction$qqr18SimTed@BrushActionr16SimTed@Selecti
+0x650690,confirmed,1.0,@SimTed@pinSquareCallback$qqrp25GridBlock@pinCallbackInfo
+0x651494,confirmed,1.0,@SimTed@smoothAction$qqr18SimTed@BrushActionr16SimTed@Select
+0x65209c,confirmed,1.0,@SimTed@selectAction$qqr18SimTed@BrushActionr16SimTed@Select
+0x653848,confirmed,1.0,@SimTed@drawMouseShadow$qqrr16TS@RenderContext
+0x654ab4,confirmed,1.0,@SimTed@setHeight$qqrrx7Point2Irxf
+0x654f00,confirmed,1.0,@SimTed@getMaterial$qqrrx7Point2I
+0x655044,confirmed,1.0,@SimTed@open$qqrpxc
+0x6586c4,confirmed,1.0,@TedPlugin@getSuccess$qqrv
+0x65b130,confirmed,1.0,@TedWindow@$bctr$qqrp6SimTedp8GWWindow
+0x65cd20,confirmed,1.0,@TedWindow@onUpdate$qqrv
+0x65cd28,confirmed,1.0,@TedWindow@createMaterialView$qqrv
+0x65cd2c,confirmed,1.0,@TedWindow@showMaterialView$qqr4bool
+0x65cd30,confirmed,1.0,@TedWindow@setMaterialView$qqrv
+0x6603d8,call_target,0.9,call at 0x660572
+0x6613b4,confirmed,1.0,@BaseShadowRenderImage@drawShadow$qqrr16TS@RenderContext
+0x661460,confirmed,1.0,@BaseShadowRenderImage@setShadowDetails$qqrr16TS@RenderConte
+0x6615d8,confirmed,1.0,@BaseShadowRenderImage@getShadowBox$qqrr5Box3F
+0x661ef0,confirmed,1.0,@BaseShadowRenderImage@getPolys$qqrv
+0x662770,confirmed,1.0,@BaseShadowRenderImage@getUnknownPolys$qqrp12SimContainer
+0x66279c,confirmed,1.0,@BaseShadowRenderImage@setSortValue$qqrp9TS@Camera
+0x6627f0,confirmed,1.0,@BaseShadowRenderImage@setImageType$qqrv
+0x662854,confirmed,1.0,@IRCClient@getClass$qqrv
+0x665b84,confirmed,1.0,@IRCClient@onPong$qqrpct1
+0x665f74,confirmed,1.0,@IRCClient@onUsers$qqrpct1
+0x667354,confirmed,1.0,@IRCClient@send$qqrpxct1
+0x668dcc,confirmed,1.0,@DNet@Session@disconnect$qqrp7DNet@VC
+0x668dd8,confirmed,1.0,@DNet@Session@disconnect$qqrv
+0x668e00,confirmed,1.0,@DNet@Session@deactivate$qqrp14DNet@Transport
+0x668e0c,confirmed,1.0,@DNet@Session@deactivate$qqrv
+0x668e34,confirmed,1.0,@DNet@Session@getTransportName$qqri
+0x668e64,confirmed,1.0,@DNet@Session@numConnections$qqrv
+0x668ea8,confirmed,1.0,@DNet@Session@getConnectionName$qqri
+0x669070,confirmed,1.0,@DNet@Transport@disconnect$qqrp7DNet@VC
+0x669ea4,confirmed,1.0,@DNet@VCProtocol@$bctr$qqrp12DNet@Sessionp7DNet@VC
+0x66aa70,confirmed,1.0,@DNet@VCProtocol@flushNotifies$qqrv
+0x66b360,confirmed,1.0,@DNet@IPXTransport@$bctr$qqrp12DNet@Session
+0x66be68,confirmed,1.0,@LogFile@$bctr$qqr4boolt1ipc
+0x66cf14,call_target,0.9,call at 0x66c1ef
+0x66e9d0,confirmed,1.0,@Net@PacketStream@processRecorder$qqrul
+0x66ed80,confirmed,1.0,@Net@PacketStream@getAverageRTT$qqrv
+0x66f2dc,confirmed,1.0,@SimEvent@verifyNotServer$qqrp10SimManager
+0x66ff40,confirmed,1.0,@Net@GhostManager@UpdateQueueEntry@$blss$xqqrrx33Net@GhostMa
+0x670d38,confirmed,1.0,@Net@GhostManager@displayFreeListStats$qqrv
+0x670d74,confirmed,1.0,@Net@GhostManager@reset$qqrv
+0x67285c,confirmed,1.0,@SimTrigger@onSimTimerEvent$qqrpx13SimTimerEvent
+0x6749c0,confirmed,1.0,@SimShape@getDamageParent$xqqrv
+0x674ed8,confirmed,1.0,@SimShape@onSimMessageEvent$qqrpx15SimMessageEvent
+0x67597c,confirmed,1.0,@SimShape@getFrameKey$xqqrv
+0x675a78,confirmed,1.0,@SimShapeGroup@returnGroupRep$xqqrv
+0x676794,confirmed,1.0,@SimMovingShape@updateMovement$qqrv
+0x67890c,confirmed,1.0,@SimInteriorShape@inspectWrite$qqrp7Inspect
+0x679264,confirmed,1.0,@SimInteriorShape@read$qqrr8StreamIOii
+0x679494,confirmed,1.0,@SimInteriorShape@write$qqrr8StreamIOii
+0x67b8fc,confirmed,1.0,@SimInteriorShape@getITRSpaceBBox$xqqrpx16SimInteriorShape
+0x67c9a0,confirmed,1.0,@SimInteriorShape@correctOutsideBits$qqrxip9TS@Camerap13TS@P
+0x67d110,confirmed,1.0,@SimInteriorShape@getWeatherDistance$qqrrx7Point3Frf
+0x67d594,confirmed,1.0,@SimInteriorShapeDatabasePVS@$bctr$qqrp16SimInteriorShape
+0x67fc4c,confirmed,1.0,@SimTSShape@RenderImage@getImageType$xqqrv
+0x67fde8,confirmed,1.0,@ShadowRenderImage@getUnknownPolys$qqrp12SimContainer
+0x680124,confirmed,1.0,@SimTSShapeLINKLinkForce$qqrv
+0x680b54,confirmed,1.0,@SimCollideable@$bdtr$qqrv
+0x680d00,confirmed,1.0,@SimCollideable@movePosition$qqrr6TMat3Fp20SimCollisionInfoL
+0x6810f0,confirmed,1.0,@SimExplosion@setObject$qqrp9SimObjectrx7Point3F
+0x6814a8,confirmed,1.0,@SimExplosion@onSimTimerEvent$qqrpx13SimTimerEvent
+0x6819c4,confirmed,1.0,@SimExplosion@processQuery$qqrp8SimQuery
+0x681cdc,confirmed,1.0,@SimExplosion@updateBBox$qqrrx7Point3F
+0x682a68,confirmed,1.0,@SimExplosionTable@add$qqrrx18SimExplosionRecordp10SimManage
+0x682bac,confirmed,1.0,@SimExplosionTable@load$qqrip10SimManager
+0x683058,confirmed,1.0,@SimExplosionCloud@$bctr$qqrfli4boolrx7Point3Ffpx6TMat3F
+0x68342c,confirmed,1.0,@SimExplosionCloud@setSound$qqri
+0x683950,confirmed,1.0,@SimExplosionCloud@processQuery$qqrp8SimQuery
+0x684634,confirmed,1.0,@SimExplosionCloud@createOnClients$qqrp17SimExplosionCloudp1
+0x685310,confirmed,1.0,@GridPolyStore@lockPoly$qqri
+0x6859b0,confirmed,1.0,@SimDebris@$bctr$qqrrx9SimDebris
+0x686240,confirmed,1.0,@SimDebris@initShape$qqrv
+0x687ce0,confirmed,1.0,@SimDebris@bounce$qqrp24SimMovement@MovementInfo
+0x687eb8,confirmed,1.0,@SimDebris@processCollision$qqrp24SimMovement@MovementInfo
+0x688360,confirmed,1.0,@SimDebrisTable@add$qqrrx15SimDebrisRecordp10SimManager
+0x6884c4,confirmed,1.0,@SimDebrisTable@load$qqrip10SimManager
+0x688914,confirmed,1.0,@SimDebrisCloud@toss$qqrp9SimDebrisrx7Point3Fft2fpx7Point3Ff
+0x688c8c,confirmed,1.0,@SimDebrisCloud@createOnClients$qqrp14SimDebrisCloudp10SimMa
+0x6896ac,confirmed,1.0,@SimDebrisCloud@onSimTimerEvent$qqrpx13SimTimerEvent
+0x6897d0,confirmed,1.0,@SimDebrisCloud@onSimMessageEvent$qqrpx15SimMessageEvent
+0x6897d8,call_target,0.9,call at 0x689ab3
+0x689b94,call_target,0.9,call at 0x68a1b3
+0x689f80,confirmed,1.0,@SimDebris@packUpdate$qqrp16Net@GhostManagerulp9BitStream
+0x68a368,confirmed,1.0,@SimDebrisCloud@packUpdate$qqrp16Net@GhostManagerulp9BitStre
+0x68bf1c,confirmed,1.0,@SimPartDebris@$bctr$qqrp15TS@PartInstanceif
+0x68c0c8,confirmed,1.0,@SimPartDebris@initShape$qqrv
+0x68dbc8,confirmed,1.0,@SimFire@setSmokePosVel$qqrrx7Point3Ft1
+0x68dc20,confirmed,1.0,@SimFire@setPosition$qqrrx7Point3F
+0x68dc7c,confirmed,1.0,@SimFire@setSound$qqri
+0x68e568,confirmed,1.0,@SimFire@updateBBox$qqrrx7Point3F
+0x68e670,confirmed,1.0,@SimFire@createOnClients$qqrp7SimFirep10SimManager
+0x68eba4,confirmed,1.0,@SimFireTable@add$qqrrx13SimFireRecordp10SimManager
+0x68ec18,confirmed,1.0,@SimFireTable@load$qqrip10SimManager
+0x691a50,confirmed,1.0,@LensFlare@setSunPos$qqr4boolrx7Point3Ft2
+0x6927b0,confirmed,1.0,@SimPlanet@$bctr$qqrv
+0x694fb4,call_target,0.9,call at 0x694b7d
+0x696e18,confirmed,1.0,@SimMovingInterior@updatePosition$qqrv
+0x6972dc,confirmed,1.0,@SimMovingInterior@onSimMessageEvent$qqrpx15SimMessageEvent
+0x6972e8,confirmed,1.0,@SimMovingInterior@onSimTimerEvent$qqrpx13SimTimerEvent
+0x697914,confirmed,1.0,@SkyPlugin@init$qqrv
+0x69b3cc,confirmed,1.0,@MissionEditor@getObjectFullName$qqrp9SimObject
+0x69bfdc,confirmed,1.0,@MissionEditor@processEvent$qqrpx8SimEvent
+0x69c974,confirmed,1.0,@MissionEditor@rotateObject$qqrp9SimObjectf
+0x69cb28,confirmed,1.0,@MissionEditor@rotateObject$qqrp9SimObjectr7Point3Fr6EulerF
+0x69cf5c,confirmed,1.0,@MissionEditor@rotateObject$qqrp9SimObjectr6EulerF
+0x69d334,confirmed,1.0,@MissionEditor@RenderImage@render$qqrr16TS@RenderContext
+0x6a1408,confirmed,1.0,@BayesNode@delState$qqri
+0x6a2fc4,confirmed,1.0,@BayWatch@setBayesNet$qqrp8BayesNet
+0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
+0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
+0x6a5540,confirmed,1.0,@EditNet@clear$qqrv

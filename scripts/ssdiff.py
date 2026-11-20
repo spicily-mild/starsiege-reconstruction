@@ -205,6 +205,10 @@ def sync_relink(st, log):
     # modules); split it at that boundary so the part inside is credited and the rest stays as it was (rn_persp: 0x63d90e, 13,993 B,
     # ran on into p_rastdc). The pieces keep the row's tu; their names are empty.
     bounds = sorted({x for lo, hi, _ in rng for x in (lo, hi)}); nsplit = 0
+    # Missing function starts (tables/function_starts_extra.csv, scripts/function_starts.py): split rows that hold more than one function.
+    xp = ROOT + '/tables/function_starts_extra.csv'
+    extra = sorted(int(x['addr'], 16) for x in csv.DictReader(open(xp))) if os.path.exists(xp) else []
+    bounds = sorted(set(bounds) | set(extra))
     for key in list(st):
         r = st[key]
         if r['status'] == 'lib': continue
@@ -216,7 +220,7 @@ def sync_relink(st, log):
             k = '%#x' % lo
             if k in st: continue
             st[k] = {f: '' for f in r}; st[k].update(addr=k, tu=r['tu'], size=str(hi - lo), status='unstarted', calls_only=0, attempts=0)
-    if nsplit: print('split %d rows at the edges of swapped ranges' % nsplit)
+    if nsplit: print('split %d rows at the edges of swapped ranges and at %d extra function starts' % (nsplit, len(extra)))
     starts = [r[0] for r in rng]; n = b = back = 0
     for r in st.values():
         if r['status'] == 'lib': continue

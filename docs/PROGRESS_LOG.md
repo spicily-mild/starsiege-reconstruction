@@ -2093,3 +2093,12 @@ Starsiege-only class without a Tribes file, from the brief `work/briefs/SimGui_G
   contentCtrl, lastScroll, lastContentExtent, lastContentPos, headerColor, lineColor, pbaTag, setList 0x4fa070, resizeChildren 0x4fa0c4,
   setActive 0x4fa2b0; GuiScrollCtrl (verified by RTTI) declared with only a ctor and a bitmap-array accessor (guess). Tag names verified from
   the 1999 scripts (Gui.Strings.cs: IDCUR_HAND/GRAB/COLUMN_RESIZE, IDFNT_FONTIS_10_4, IDBMP_SORT_ARROW, IDBMP_COLUMN_REPOS, IDPBA_SCROLL).
+
+## 2026-11-19, sixteenth session (5): missing function starts (WORK_PACKAGES §4a blocker) measured and fixed
+Ground truth: the 284 swapped objects hold 5,384 public functions; 623 start strictly inside a row of `match_status.csv`
+(`scripts/missing_starts.py`). Measured against it (`scripts/probes/starts_heuristic_eval.py`, rows inside swapped code only):
+`blockmap.py`'s MORE STARTS? (ret + padding + dword + no jump across) 59% precision, 47% recall; call targets inside a row 96%
+precision (150 of 157), 24% recall; the two sets do not overlap (union 68% precision, 71% recall); data pointers 13%, useless.
+`scripts/function_starts.py` writes `tables/function_starts_extra.csv` (623 confirmed + 295 call targets, 0.9) and `ssdiff.py`
+`sync_relink` splits rows at them. Functions: matching 5,985 -> 6,704, unstarted 6,649 -> 6,847; the byte total is unchanged
+(42.415%); `check_state --full` ALL CHECKS PASSED. Re-run `missing_starts.py --csv` and `function_starts.py` after new swaps.

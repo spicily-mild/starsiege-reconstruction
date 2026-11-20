@@ -13,14 +13,14 @@ their requests and serve file requests; decisions about all three are the owner'
 owner: everything is available to all three, read in place or copied (same machine); only nothing from `tribes/`/`recon/` leaves it.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 280 active, 6 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 19:24, 281 swapped files): PASS, identical outside .reloc
-- from source: 281 files: 1135472 B = 40.93% of game code, 159545 B = 38.09% of game data from source
-- status table: functions: functional 59, lib 701, matching 5985, unstarted 6649
-- status table: BYTES matching: 1141485 of 2774280 reconstructable (41.145%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 283 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 21:01, 284 swapped files): PASS, identical outside .reloc
+- from source: 284 files: 1176285 B = 42.40% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 60, lib 701, matching 6704, unstarted 6847
+- status table: BYTES matching: 1176716 of 2774280 reconstructable (42.415%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 137, same order as retail: 136
+- reloc pages fully inside recon files 147, same order as retail: 146
 <!-- figures:end -->
 Milestones: M0, M2, M4 met; M5 in progress; **M5b (Starsiege-only pilot) met** (E1, PROGRESS_LOG).
 
