@@ -17,11 +17,11 @@ their requests and serve file requests; decisions about all three are the owner'
 owner: everything is available to all three, read in place or copied (same machine); only nothing from `tribes/`/`recon/` leaves it.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 284 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 04:46, 285 swapped files): PASS, identical outside .reloc
-- from source: 285 files: 1176546 B = 42.41% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 60, lib 701, matching 6708, unstarted 6843
-- status table: BYTES matching: 1176980 of 2774280 reconstructable (42.425%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 294 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 08:13, 295 swapped files): PASS, identical outside .reloc
+- from source: 295 files: 1178008 B = 42.46% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 60, lib 701, matching 6727, unstarted 6829
+- status table: BYTES matching: 1178460 of 2774280 reconstructable (42.478%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 147, same order as retail: 146
