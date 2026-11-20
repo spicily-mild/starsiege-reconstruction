@@ -224,3 +224,4 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `.venv/bin/python -I scripts/make_brief.py CLASS [START END]`: work/briefs/<CLASS>.md with RTTI, vtable, functions with strings
   and callees, the Tribes headers of the bases, and the Ghidra decompilation of each function (about 65 KB for 37 functions).
 - `python3 -I scripts/comdat_order.py OBJ [SUBSTRING]`: communal order in an object (template emission order, BORLAND_QUIRKS O4).
+- `python3 -I scripts/swaps.py park NAME "reason" | unpark NAME | list`: park or unpark a tools/swaps.txt line (then run check_state --full).
