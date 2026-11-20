@@ -2108,3 +2108,14 @@ precision (150 of 157), 24% recall; the two sets do not overlap (union 68% preci
 `scripts/sibling_finder.py`: 534 unstarted functions (33,892 B; 395 of <= 64 B, 123 of 65-256 B, 16 larger) have a `matching`
 near-twin at similarity >= 0.90; 447 (22,788 B) at >= 0.99. Best classes: GuiBmaAnimate 1,624 B, StaticShape, GuiSlider, GuiTextEdit/
 GuiTextList, Turret+HercPlugin. Use: start from the twin's recon source (same shape, other offsets and names). Not yet tried on a batch.
+
+## 2026-11-19, sixteenth session (7): twin jobs for cheap agents, first job
+Tools: `scripts/try_func.py`, `scripts/twin_jobs.py`, agent `twin-matcher` (model sonnet) (HARNESS.md). Sibling sizes now come from
+Ghidra's function bodies (a table row can hold several functions): 534 unstarted functions, 30,108 B, have a matched twin at >= 0.90
+(not 33,892 B); 19,680 B at >= 0.99. Without 210 template instances (TaggedClass create: they come with their file) the jobs hold 237
+functions, 14,372 B, in 12 jobs. **job02 (22 functions) with the sonnet agent: 22 of 22 SAME-SHAPE, 27 tries (1.2 per function)**,
+all re-verified here. Two were held up by funcdiff, now fixed: a zeroed displacement with a scale (`[ecx*2 + table]` read as
+`[ecx*A]`) and a disp8 before an imm32 counted as 4 bytes (`mov [esp+4], vtable`). Lessons: 4 of 22 twins were wrong at BSim
+similarity 1.0 (small functions: a terrain lerp, a Glide call, two stricmp qsort comparators); the decompilation in the job let the
+agent match them anyway. Ghidra's size can leave out float constants after `ret` (0x5e6d4c: 129 B in the job, 140 B real).
+SAME-SHAPE is function-level: not integrated, not in the headline. Source: work/twins/job02/code/job02.cpp (git-ignored work/).

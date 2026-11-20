@@ -62,7 +62,8 @@ def dis(b, base, fixups=(), rawb=None):
         if fx:                                # which part the fixup covers: the displacement ('disp'), the immediate ('imm'), or both
             kind = set()
             try:
-                if i.disp_offset and any(i.disp_offset <= x < i.disp_offset + 4 for x in fx): kind.add('disp')
+                dend = i.imm_offset if i.imm_offset > i.disp_offset else i.disp_offset + 4   # a disp8 before an imm32 is 1 byte, not 4
+                if i.disp_offset and any(i.disp_offset <= x < dend for x in fx): kind.add('disp')
                 if i.imm_offset and any(i.imm_offset <= x < i.imm_offset + 4 for x in fx): kind.add('imm')
             except Exception: pass
             fx = kind or True
@@ -102,7 +103,7 @@ def norm(m, ops, fx):
     if fx:                                  # compiled side, instruction holds a fixup: its constant is an address (zeroed here)
         if isinstance(fx, set) and fx == {'disp'}:   # only the memory operand's displacement is an address: an immediate stays
             def _d(b_):                               # a zeroed displacement is not printed ("[ebx]"): add the placeholder
-                t_ = re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', b_.group())
+                t_ = re.sub(r'(?<!\*)\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', b_.group())   # not a scale (ecx*2)
                 return t_ if 'A' in t_ else t_[:-1] + ' + A]'
             return m + ' ' + re.sub(r'\[[^\]]*\]', _d, ops)
         if isinstance(fx, set) and fx == {'imm'}:    # only the immediate is an address: a displacement in brackets stays
