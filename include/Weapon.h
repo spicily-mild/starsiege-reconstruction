@@ -1,0 +1,428 @@
+// Reconstruction (private header of Weapon_p*.cpp; nothing else includes it). Not a 1999 header: where the 1999 source declared
+// WeaponMount, WeaponArray and Weapon is unknown. All class and member names are GUESSES (confidence 0.3-0.5); layouts come from the
+// offsets the retail 1.000 functions use (decompilation data/ghidra_export_retail, 0x4943d0-0x49a000), RTTI sizes (WeaponArray 268 B,
+// WeaponCollisionImage 104 B, Weapon 608 B) and the vtables (0x6c77c8, 0x6c7838, 0x6c793c).
+#ifndef _WEAPON_H_
+#define _WEAPON_H_
+#include "simBase.h"
+#include <ts.h>
+#include "simCollision.h"
+#include "simCollisionImages.h"
+#include "tVector.h"
+#include "bitstream.h"
+#include "fxRenderImage.h"
+#include "simGame.h"
+#include "simTagDictionary.h"
+#include "simEv.h"
+#include "inspect.h"
+
+class Weapon;
+class WeaponData;
+
+// retail RTTI: ESShapeInstance 444 B (base TS::ShapeInstance 264 B, vtable 0x6ccb80), ESPluginInstance 496 B (vtable 0x6c79ac,
+// created by Weapon::vfunc_23). Only the TMat3F that ESPluginInstance adds at +0x1bc is known (0x494408 writes it, the
+// constructor 0x4bbf94 / the code in 0x497d98 initialise it to the identity). Names from RTTI, members GUESSES.
+class ESShapeInstance : public TSShapeInstance
+{
+public:
+   char padES[444 - 264];
+};
+class ESPluginInstance : public ESShapeInstance
+{
+public:
+   TMat3F offset;                        // +0x1bc
+};
+class WeaponMount;
+
+class Vehicle;
+class WeaponEffectList;
+
+// The hard point definition a WeaponMount points to (+0x24 of the mount). Offsets from WeaponMount::aim, getBaseRotation,
+// getLocalTransform and setWeapon: +4 level (compared with WeaponData::minLevel), +8 type (0 and 4 = free turret, 1..3 = fixed
+// facing, see getBaseRotation), +0xc int, +0x10 float, +0x14 name (copied to the mount, 32 bytes), +0x34 position, +0x40..+0x54
+// the two angle ranges (GUESS: a min/max pair per axis, the middle pair unused).
+class MountInfo
+{
+public:
+   int   index;                          // +0x00 (the mount index in WeaponArray::configure)
+   int   level;                          // +0x04
+   int   type;                           // +0x08
+   int   id;                             // +0x0c
+   float value;                          // +0x10
+   char  name[0x20];                     // +0x14
+   Point3F position;                     // +0x34
+   float minAngleA;                      // +0x40
+   float unk44;                          // +0x44
+   float minAngleB;                      // +0x48
+   float maxAngleA;                      // +0x4c
+   float unk50;                          // +0x50
+   float maxAngleB;                      // +0x54
+   int   unk58;                          // +0x58 (the entries are 0x5c bytes apart)
+   // inline in a 1999 header (retail materialises the compare as a bool before the test, 0x496000 and 0x495794); name GUESS (0.3)
+   bool  isShapeless() { return type == 4; }
+};
+
+// The weapon type definition a Weapon points to (+0x54 of the weapon); 0x49839c finds it by id in a global list, 0x498360 by tag.
+// Only the offsets that the code in these files reads are named (GUESSES 0.3); the rest is padding at its real offsets.
+class WeaponData
+{
+public:
+   int   id;                             // +0x00 (the list lookup compares it with the id)
+   int   size;                           // +0x04 (0x495d88 takes the maximum over the mounted weapons)
+   float mass;                           // +0x08 (0x495cf0 sums it)
+   float cost;                           // +0x0c (0x495c58 sums it)
+   char  pad10[0x98 - 0x10];
+   int   effectId;                       // +0x98 (-1: none)
+   int   tag;                            // +0x9c
+   int   typeId;                         // +0xa0
+   int   minLevel;                       // +0xa4
+   int   projectileId;                   // +0xa8
+   char  loadName[0x20];                 // +0xac
+   float pad_cc;                         // +0xcc
+   float reloadTime;                     // +0xd0 (GUESS)
+   bool  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0)
+   bool  hasCooldown;                    // +0xd5
+   bool  flagD6;                         // +0xd6
+   bool  flagD7;                         // +0xd7
+   bool  hasFlash;                       // +0xd8
+   char  padD9[0x12c - 0xd9];
+   float cooldownTime;                   // +0x12c
+   int   ammoPerShot;                    // +0x130 (GUESS)
+   int   ammoStart;                      // +0x134 (GUESS 0.3: the ammunition a new weapon has, times the multiplier)
+   int   ammoCost;                       // +0x138 (GUESS 0.3: ammunition used per shot)
+   float chargeTime;                     // +0x13c (GUESS 0.3)
+   float chargeRate;                     // +0x140 (GUESS 0.3)
+   int   shotCount;                      // +0x144
+};
+
+// The projectile definition a Weapon points to (+0x194 of the weapon). Offsets read by the weapon code only (GUESSES 0.3).
+class ProjectileData
+{
+public:
+   char  pad00[0x60];
+   float speedA;                         // +0x60
+   float speedB;                         // +0x64
+   char  pad68[4];
+   float range;                          // +0x6c (WeaponArray::getMaxRange)
+   char  pad70[0x79 - 0x70];
+   bool  flag79;                         // +0x79
+   bool  flag7a;                         // +0x7a
+   char  pad7b[0x90 - 0x7b];
+   bool  flag90;                         // +0x90 (set: the projectile is created through 0x498c40, else through 0x498f78)
+   char  pad91[0x137 - 0x91];
+   bool  flag137;                        // +0x137
+};
+
+// The mount's collision image (retail RTTI: WeaponCollisionImage 104 B, base SimCollisionTS3Image@0, vtable 0x6c7838 with 9 slots;
+// slot 1 is collide: returns false without a shape instance, else the base's collide). The destructor is the implicit one.
+class WeaponCollisionImage : public SimCollisionTS3Image
+{
+public:
+   bool collide(SimCollisionImage *image, CollisionSurfaceList *list);
+};
+
+// One of the 12 mount slots of a weapon group (0x1c bytes, four per array at WeaponArray+0x70). Member names are GUESSES (0.3).
+class WeaponGroup
+{
+public:
+   bool  mask[12];                       // +0x00 which mounts belong to the group
+   int   current;                        // +0x0c current mount in the group (-1: none)
+   int   mode;                           // +0x10 (0: one at a time, 1: all together, 2: the current one; GUESS 0.3)
+   float nextTime;                       // +0x14
+   int   count;                          // +0x18 number of valid mounts
+   WeaponGroup();                        // 0x496d64
+   void  setMember(int i, bool v);       // 0x496d88
+   void  toggle(int i);                  // 0x496d98
+   bool  isMember(int i);                // 0x496db0
+   void  setCount(int n);                // 0x496dc0
+   int   countMembers();                 // 0x496dc4
+   void  clear();                        // 0x496dec
+   void  setCurrent(int i);              // 0x496dfc
+   int   getCurrent();                   // 0x496e14
+   int   next();                         // 0x496e58
+   int   prev();                         // 0x496ea4
+};
+
+// The vehicle a weapon array belongs to (retail RTTI: Vehicle). A stub with the offsets this file reads (GUESS names):
+// +0x598 a pointer, +0x5d4 a flag byte (bit 5 set: the vehicle is being controlled), +0x5d8 a flag byte (bit 0 set: the owner
+// is told to refresh), and recalcMass (retail name, 0x...).
+class Vehicle : public SimObject
+{
+public:
+   char  pad4c[0x598 - 0x4c];
+   void *unk598;                         // +0x598
+   char  pad59c[0x5d4 - 0x59c];
+   unsigned char flags5d4;               // +0x5d4
+   unsigned char flags5d5[3];
+   unsigned char flags5d8;               // +0x5d8
+   void  recalcMass();
+};
+
+// One weapon (retail RTTI: Weapon 608 B, base SimObject@0, vtable 0x6c793c, 25 slots; the fxRenderImage member at +0x1d0 has the
+// RTTI size 144 and runs to the end). Layout from the constructor 0x498188 and every function that reads a field. Names GUESSES (0.3).
+class Weapon : public SimObject
+{
+public:
+   int   typeId;                         // +0x4c (the constructor argument; WeaponData::id)
+   bool  loaded;                         // +0x50 (set by vfunc_23 once the shape is loaded, cleared by vfunc_24)
+   bool  attached;                       // +0x51 (attached to the reactor)
+   WeaponData *data;                     // +0x54
+   bool  ready;                          // +0x58 (GUESS: the weapon can fire; cleared by setMount)
+   WeaponMount *mount;                   // +0x5c
+   int   ownerId;                        // +0x60
+   bool  noShape;                        // +0x64 (no shape name: server or shapeless weapon)
+   bool  flag65;                         // +0x65 (= not WeaponData::flagD7)
+   int   effectHandle;                   // +0x68
+   TSShape *shapeRes;                    // +0x6c (loaded resource)
+   ESPluginInstance *shapeInst;          // +0x70
+   TSShapeInstance::Thread *thread;      // +0x74
+   bool  firing;                         // +0x78
+   float lastTime;                       // +0x7c
+   float nextFireTime;                   // +0x80
+   float cooldownTime;                   // +0x84
+   TSShape *flashRes;                    // +0x88 (resource)
+   bool  flashActive;                    // +0x8c
+   bool  flashInSet;                     // +0x8d
+   float flashDuration;                  // +0x90
+   float flashEndTime;                   // +0x94
+   bool  flashFlag98;                    // +0x98
+   bool  flashFlag99;                    // +0x99
+   int   unk9c;                          // +0x9c
+   char  light[0x18c - 0xa0];            // +0xa0 a light object (constructor 0x60984c; fields +0xa4, +0xe4..+0xf0, +0x124 set by vfunc_23)
+   float projSpeed;                      // +0x18c
+   bool  flag190;                        // +0x190
+   char  pad191[3];
+   ProjectileData *projData;             // +0x194 (projectile definition)
+   const char *tagString;                // +0x198
+   bool  flag19c;                        // +0x19c
+   char  pad19d[3];
+   int   ammo;                           // +0x1a0
+   int   ammoPerShot;                    // +0x1a4 (GUESS)
+   float charge;                         // +0x1a8
+   float chargeFraction;                 // +0x1ac
+   int   pending1b0;                     // +0x1b0
+   Point3F pendingTarget;                // +0x1b4
+   Point3F *pendingTargetPtr;            // +0x1c0
+   float pendingSpeed;                   // +0x1c4
+   int   pending1c8;                     // +0x1c8
+   void *effects;                        // +0x1cc (WeaponEffectList, owned by the array)
+   fxRenderImage image;                  // +0x1d0 (the muzzle flash)
+   Weapon(int id);                       // 0x498188
+   virtual ~Weapon();                    // 0x4982f4
+   virtual bool processEvent(const SimEvent *);          // 0x497964
+   virtual bool processQuery(SimQuery *);                // 0x49797c
+   virtual bool onAdd();                                 // 0x49813c
+   virtual void onRemove();                              // 0x49815c
+   virtual void loadShape();                             // 0x497d98 (vtable slot 23)
+   virtual void unloadShape();                           // 0x498080 (vtable slot 24)
+   bool  handleMessage(const SimEvent *);                // 0x497958
+   void  setFlag65();                                    // 0x497d78
+   bool  noProjectileFlag();                             // 0x497d80
+   float getChargeFraction();                            // 0x4983d0
+   // inline in the headers (the retail code of 0x4952d4 and 0x495354 shows the tests inlined, with the redundant inner test)
+   bool  isReady()
+   {
+      bool r;
+      if (!ready || manager->getCurrentTime() < nextFireTime)
+         r = false;
+      else
+         r = true;
+      return r;
+   }
+   bool  usesCooldown() { return data->hasCooldown; }
+   bool  usesReactor() { return data->useAmmo == 0; }
+   bool  cooldownReady()
+   {
+      if (!data->hasCooldown) return false;
+      return data->cooldownTime <= manager->getCurrentTime() - cooldownTime;
+   }
+   void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }
+   void  setMount(WeaponMount *m);       // 0x497d4c
+   void  setNoShape();                   // 0x497d70
+   void  setEffectList(WeaponEffectList *l);   // 0x49a1b4
+   void  update();                       // 0x498494
+   bool  canTrigger();                   // 0x498540
+   bool  trigger();                      // 0x498618
+   bool  forceTrigger();                 // 0x498768
+   bool  fire(int target, Point3F *pos, int arg4, int arg5);   // 0x498914 (GUESS signature)
+   void  setOwner(int id);               // 0x49841c
+   void  attachToReactor(void *reactor); // 0x498420
+   void  detachFromReactor(void *reactor);   // 0x498464
+   void  fireProjectile(int index);      // 0x498b54
+   float getReloadTime() { return data->reloadTime; }   // 0x499ff4
+   TMat3F *getMountTransform();          // 0x49a000
+};
+
+// One weapon hard point of a vehicle (0x138 bytes, stride of WeaponArray::mounts). Name is a GUESS (0.4: retail names the
+// functions 0x4983d0-0x498494 WeaponMount::..., but those are Weapon members; the mount struct is not in RTTI, it has no virtual).
+class WeaponMount
+{
+public:
+   char  name[0x20];                     // +0x00 node name copied from MountInfo (or "head0")
+   int   node;                           // +0x20 node index in the vehicle shape (-1: none)
+   MountInfo *info;                      // +0x24
+   bool  dirty;                          // +0x28 the transform must be recomputed
+   TMat3F fixed;                         // +0x2c (identity, never read in this file)
+   TMat3F aimMat;                        // +0x60 rotation set by aim
+   TMat3F world;                         // +0x94 transform used by getTransform
+   Weapon *weapon;                       // +0xc8
+   TSShapeInstance *shapeInst;           // +0xcc the vehicle's shape instance
+   WeaponCollisionImage image;           // +0xd0 (the transform of the image is +0xe0)
+   WeaponMount();                        // 0x495058
+   void  setShape(TSShapeInstance *s);   // 0x4943d0
+   void  update();                       // 0x4943ec
+   void  aim(float *angles, TMat3F *base, char force);   // 0x494408
+   EulerF getBaseRotation();             // 0x494dd0
+   TMat3F getLocalTransform();           // 0x494e34
+   TMat3F *getTransform();               // 0x494ee0
+   bool  setWeapon(Weapon *w, Weapon **old);   // 0x495174
+   unsigned char getWeaponId();          // 0x49526c
+   void  setInfo(MountInfo *i);          // 0x495280
+};
+
+// The list of weapons a client shows effects for (+0xf4 of the array, 0x44 bytes; its destructor 0x49a670 and the functions
+// 0x49a1b4, 0x49a1e4, 0x49a5f0, 0x49a618 are in the file after this one). Inline constructor as in 0x497230. GUESS (0.3).
+class WeaponEffectList
+{
+public:
+   SimManager *manager;                  // +0x00 (set by init 0x49a1e4)
+   Vector<Weapon *> weapons;             // +0x04
+   char  pad14[0x40 - 0x14];
+   bool  destroying;                     // +0x40
+   WeaponEffectList() { destroying = false; }
+   ~WeaponEffectList();                  // 0x49a670
+   void  init(SimManager *m, float arg);   // 0x49a1e4
+};
+
+// The 0x50-byte entry the array adds to the HUD list at +0xec (0x495684). GUESS (0.2): fields at their offsets.
+class WeaponHudItem
+{
+public:
+   int   type;                           // +0x00 (0x36: weapon with a shape, 0x44: without)
+   int   slot;                           // +0x04 (mount index + 0x38)
+   int   unk08;                          // +0x08
+   int   id;                             // +0x0c (MountInfo::id)
+   int   unk10;                          // +0x10
+   int   weaponType;                     // +0x14 (WeaponData::typeId)
+   float valueA;                         // +0x18
+   float valueB;                         // +0x1c
+   bool  flag20;                         // +0x20
+   bool  flag21;                         // +0x21
+   int   unk24;                          // +0x24
+   int   unk28;                          // +0x28
+   int   unk2c;                          // +0x2c
+   int   unk30;                          // +0x30
+   int   unk34;                          // +0x34
+   int   unk38;                          // +0x38
+   int   unk3c;                          // +0x3c
+   VectorPtr<void *> list;               // +0x40 (its template code is Vector<void*>'s, 0x402558)
+   WeaponHudItem()
+   {
+      unk28 = -1; flag20 = false; valueB = 0; unk34 = 0; unk38 = 0; unk3c = 0; unk2c = -1; unk30 = -1; unk08 = 0; flag21 = false;
+   }
+};
+
+// The event that puts a weapon on a mount (type 0x44a; retail RTTI: WeaponArrayMountEvent 40 B, base SimEvent, read/write/unpack in
+// the next file part). Only the fields; weaponType 0 takes the weapon off.
+class WeaponArrayMountEvent : public SimEvent
+{
+public:
+   int   mount;                          // +0x20
+   int   weaponType;                     // +0x24
+};
+
+// The query that sets a weapon on a mount (type 0x492); the old weapon comes back in `old`.
+struct WeaponSetQuery : public SimQuery
+{
+   int      mount;                       // +4
+   Weapon  *weapon;                      // +8
+   Weapon  *old;                         // +0xc
+};
+
+extern int          weaponDataCount;     // 0x7208c0 (the number of weapon definitions)
+extern WeaponData **weaponDataList;      // 0x7208cc
+extern int          inspectCounts[];     // 0x720494 (the list sizes inspectWrite stored, read back by inspectRead; GUESS 0.3)
+
+// A count and up to 12 weapon ids, one per mount (13 bytes; copied as a struct in retail: rep movsd + movsb). GUESS name (0.4).
+struct WeaponList
+{
+   unsigned char count;                  // +0
+   unsigned char ids[12];                // +1
+};
+
+// The weapon array of a vehicle (retail RTTI: WeaponArray 268 B, base SimSet@0, vtable 0x6c77c8 with 25 slots). Layout from the
+// constructor 0x496204 and the functions that read fields. Names GUESSES (0.3-0.5).
+class WeaponArray : public SimSet
+{
+public:
+   Vector<WeaponMount> mounts;           // +0x60
+   WeaponGroup groups[4];                // +0x70 (three user groups and a fourth, "all", set to mode 2 by configure)
+   int   curGroup;                       // +0xe0
+   unsigned char firedMask;              // +0xe4 mounts fired since the last send (12 bits)
+   bool  flagE5;                         // +0xe5
+   bool  isClient;                       // +0xe6
+   bool  flagE7;                         // +0xe7 (the first selection was made)
+   int   ownerId;                        // +0xe8
+   void *hud;                            // +0xec (HUD list object; null on a server)
+   void *reactor;                        // +0xf0
+   WeaponEffectList *effects;            // +0xf4
+   int   multiplier;                     // +0xf8
+   bool  hasSel;                         // +0xfc
+   WeaponList sel;                       // +0xfd the selection (count and up to 12 weapon ids)
+   WeaponArray();                        // 0x496204
+   ~WeaponArray();                       // 0x4962a0
+   virtual bool processEvent(const SimEvent *);          // 0x496368
+   virtual bool processQuery(SimQuery *);                // 0x496434
+   virtual void inspectRead(Inspect *);                  // 0x4969d4
+   virtual void inspectWrite(Inspect *);                 // 0x496ad0
+   virtual void onRemove();                              // 0x496330
+   virtual void removeObject(SimObject *);               // 0x4962f0
+   WeaponGroup *getGroup(int i);                         // 0x4965e8
+   Weapon *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (0x496c94 and others)
+   bool  canFire(int i);                                 // 0x4952d4
+   bool  groupReady();                                   // 0x495328
+   bool  fire(int i, int a, int b, int c, Point3F *p);   // 0x495354
+   bool  trigger(int i, char force);                     // 0x49545c
+   bool  forceTrigger(int i);                            // 0x495520
+   void  fireGroup(char force);                          // 0x49557c
+   void  addToHud(int i, Weapon *w);                     // 0x495684
+   void  applyList(WeaponList *list);                  // 0x495794
+   void  getList(WeaponList *out);                    // 0x495af0
+   int   getCount();                                     // 0x495b28
+   void  writeAmmo(BitStream *s);                        // 0x495b2c
+   void  readAmmo(BitStream *s);                         // 0x495bac
+   float getTotalCost();                                 // 0x495c58
+   float getTotalMass();                                 // 0x495cf0
+   int   getMaxSize();                                   // 0x495d88
+   void  readSelection(StreamIO *s);                     // 0x495e48
+   void  writeSelection(StreamIO *s);                    // 0x495e94
+   void  writeIds(BitStream *s);                         // 0x495f30
+   void  readIds(BitStream *s);                          // 0x495f6c
+   void  clearAll();              // 0x495fc8
+   bool  setWeaponAt(int i, Weapon *w, Weapon **old);    // 0x496000
+   void  aimAll(float *angles, TMat3F *base, char force);   // 0x496128
+   void  updateAll();                                    // 0x496168
+   void  setupClient(TSShapeInstance *shape, void *hud, int owner, void *reactor);   // 0x496190
+   void  setSelection(WeaponList *src);               // 0x496284
+   void  configure(Vector<MountInfo> &list);             // 0x4964f4
+   Weapon *getCurrentWeapon();                           // 0x4965f8
+   void  updateGroupTime();                              // 0x49662c
+   int   getCurrentMode();                               // 0x496714
+   void  prevInGroup();                                  // 0x496724
+   void  nextInGroup();                                  // 0x496774
+   void  selectInitial();                                // 0x4967e0
+   int   selectBest(char allowCooldown);                 // 0x496870
+   void  resetCooldowns();                               // 0x496c94
+   bool  anyCooldownReady();                             // 0x496ce4
+   void  writeFiredMask(BitStream *s);                   // 0x496ef8
+   void  readFiredMask(BitStream *s);                    // 0x496f2c
+   void  command(int id, int unused, float arg);         // 0x496f88
+   void  removeAt(int i);                   // 0x49720c
+   void  updateEffects(int unused1, int unused2, float arg);   // 0x497230
+   float getMaxRange();                                  // 0x497310
+   void  applyMultiplier(int m, Weapon *w);              // 0x49736c
+   void  removeMultiplier(Weapon *w);                    // 0x4973b0
+   bool  setMultiplier(int m);                           // 0x4973fc
+};
+
+#endif
