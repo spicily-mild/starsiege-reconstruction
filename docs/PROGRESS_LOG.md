@@ -2590,3 +2590,18 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   command behaviour, DatabasePlugin, three HUD timers; retail 1.000 addresses) and `docs/AI_ORDERS.md` added to
   `export_for_agents.py`; exported to `from_reconstruction` (65 files, refused 0, contact scan 0), a delivery note at the top of
   `docs/EXCHANGE_REQUESTS.md`; `exchange_check.py --mark` RESULT: OK; both files read back identical. `retail_tables.py` rerun.
+- **S1 InputConfig plugin (fresh `matcher` on sonnet; lead re-checked):** `recon/program/code/inputConfig.cpp` (guessed name)
+  is WHOLE: `_TEXT` 0x40c8c0-0x40d546, `_DATA` 0x6b556c-0x6b580c, `_BSS` 0x71d3c0-0x71d3e0; 13 functions (ctor, dtor, startFrame,
+  endFrame, init, consoleCallback, getTag, getBool, getRangeType, addButton, addAxial, getAction, findAction, findMapType,
+  echoTable) and 15 compiler communals (Vector dtor/ctor/resize for ButtonDefault, AxialDefault, Int32, ActionDefault*,
+  ActionMapType*; the Plugin type descriptor) all exact (port_file 15/15). **Not swapped:** the 1999 file's object also emits the
+  `Vector<const char*>` communals that `console.h` instantiates (228 B); retail has them at 0x4233d0/0x423400/0x42341c, LATER in
+  link order in an unswapped block, so a pin (trap 18) cannot redirect them (pins at 0x402528/0x402558 only fake the size and
+  rebind callers in console, gwMain, simGuiHud2_p1). Lead's test on the real files with 3 + 6 pins: relink sizes differ (1,350,938
+  B, unchanged by the pins); reverted, `--full` passes. With the three communals dropped (agent's throwaway copy) a BSS shift of
+  -376 at 0x71d394 and 0x30 B short text before 0x40d074 remain, cause unknown. Probably clears when the code at 0x4233d0 (a
+  PlayerManager neighbour) is swapped. Second tier. **Bounds:** the brief's range was wrong: 0x40d548 starts another file (a
+  float getter, a class with ctor 0x40d560); 0x40d548-0x40f5ec holds the toggled-system code (0x40eae0) and DatabasePlugin
+  (callback 0x40f51c): later S1 targets. Compiler: `atoi` is a macro calling `atol` 0x6ae17c; header default-argument literals
+  (`.dtb`/`.dtf`/`.sae`) open `_DATA`, so include order decides it; communal order follows the declaration order of the static
+  Vectors. Names (ButtonDefault, AxialDefault, ActionDefault, ActionMapType) guesses from actionTable.cs and the usage strings.

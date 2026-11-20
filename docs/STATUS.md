@@ -13,12 +13,12 @@ rule, repetitive work to ONE cheap agent at a time, read tool output as summarie
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 396 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 17:24, 397 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 18:02, 397 swapped files): PASS, identical outside .reloc
 - from source: 397 files: 1211108 B = 43.65% of game code, 175585 B = 41.92% of game data from source
 - status table: functions: functional 61, lib 701, matching 6989, unstarted 6568
 - status table: BYTES matching: 1211712 of 2774280 reconstructable (43.677%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 226 functions, 59635 B; twins (same shape) 101 functions, 5857 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 243 functions, 62140 B; twins (same shape) 100 functions, 5733 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->
@@ -38,7 +38,7 @@ count only after a read-back from disk (skill `verified-copy`); if `check_state`
    Done 2026-11-20: SaveGame (closed: p1+p2 swapped, whole file 59/60 exact + 1 functional, waits on loadSlotFile 0x556b4c
    registers); Weapon (two passes, 20 parts in, +3,192 B; open: applyList/canFire/fire/trigger/fireGroup at stop rule, unwritten
    Weapon functions and WeaponArrayMountEvent, PROGRESS_LOG nineteenth). S1 parts go to ONE `matcher` agent on sonnet (pilot
-   passed), each part re-checked by the lead. Vehicle orders: 6 parts in (+2,512 B; 15 functions open). HUD meters: 15 parts in (+7,340 B); open: HudDlgChat, HudDlgPrefPopUp, the ctors (whole classes), big onRenders.
+   passed), each part re-checked by the lead. Vehicle orders: 6 parts in (+2,512 B; 15 functions open). InputConfig: whole file exact, blocked by the Vector<const char*> communals (trap 18, retail copy later in link order). HUD meters: 15 parts in (+7,340 B); open: HudDlgChat, HudDlgPrefPopUp, the ctors (whole classes), big onRenders.
    Next class: `class_queue.py` (ESPluginInstance, HUD dialogs, Tank).
 2. **S2 missing-code scan: DONE 2026-11-20, no missing code** (`scripts/missing_code_scan.py`, PROGRESS_LOG nineteenth).
 3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
