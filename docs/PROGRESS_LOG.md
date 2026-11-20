@@ -2514,3 +2514,13 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   **SaveGame.cpp: 60 functions, 59 EXACT, 1 functional** (port_file counts 60: the 61st of the matcher is the missing start
   0x556d10 `findPilotIndex` inside a status row). The whole file (0x553650-0x557584, about 16 KB) waits only for loadSlotFile's
   register choice; p1 and p2 stay swapped meanwhile. Class closed under the S1 rule.
+- **S1 Weapon file, first pass (`matcher` on sonnet, one agent; lead re-checked):** bounds (agent): the file starts at 0x4943d0
+  (WeaponMount::setShape; ESBeam2's swap ends there) and the WeaponArray code runs to 0x497760 (Vector instances 0x4974a0-0x497630,
+  type descriptors 0x49766c/0x4976c8, WeaponCollisionImage dtor/collide 0x497728/0x497750); the Weapon class 0x497958-0x49a00c is
+  probably a second 1999 file (`Weapon_c.cpp`, unconfirmed: own vtable far off at 0x6c793c). **19 partial files swapped**
+  (`Weapon_p2`..`p21`, no p8: 43 functions, all whole), `check_state --full` ALL CHECKS PASSED, 375 files, 43.206% -> 43.298%
+  (+2,548 B). Not swappable yet: the first run 0x4943d0-0x495280 (WeaponMount, 10 EXACT incl. `aim` 2,504 B) because its literals
+  ("", `coll0`, `head0`) end one byte past a dword; the cut must follow `applyList`, which is DIFF. `Weapon_p1.cpp` (the whole
+  WeaponArray draft) 45/77 exact; `Weapon_c.cpp` 17 written, 7 exact; WeaponArrayMountEvent read/write unwritten. Second tier
+  59,635 B (was 55,357). All names guesses (0.3-0.5) from retail use. Open: canFire/fire/trigger/fireGroup/applyList (retail keeps a
+  redundant test or materialises a bool from an inline helper; ours shorter), many near-misses (register or branch order).
