@@ -1,14 +1,12 @@
 # Status (the file a new session reads first; keep it short; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-19, sixteenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
-Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 284 recon files, identical to retail outside `.reloc`
-(log `work/check_full.log`). Both repos committed, nothing pushed. Nothing in progress. This session (PROGRESS_LOG sixteenth (1)-(5)):
-p_rastdc/p_scane swapped (owner: mask the 1999 linker leftovers, `tables/linker_leftovers.csv`, 6,201 B masked; 6,742 B of the exe
-are not compared in all: 541 + 6,201), simInteriorShape swapped (BCC32 emits template functions in class-instantiation order,
-BORLAND_QUIRKS O4), Starsiege-only queue and briefs (`class_queue.py`, `make_brief.py`), GuiFancyList pilot (41 of 50 functions
-exact, parked: whole file only), missing function starts fixed (918 extra starts), `session_start.py`. Matching 41.145% -> 42.415%.
-**Twin jobs (cheap agents, one at a time, owner 2026-11-19):** 6 of 12 jobs done + sonnet pass on the leftovers: 106 of 127 functions SAME-SHAPE (verified, in recon/twins,
-not integrated; PROGRESS_LOG sixteenth (10), (11)). Tools: `twin_jobs.py`, `try_func.py`, `twin_verify.py`, agent `twin-matcher`.
+**Handoff (2026-11-20, seventeenth session).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`).
+Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 355 swapped files, identical to retail outside `.reloc`
+(log `work/check_full.log`). Both repos committed, nothing pushed. Nothing in progress. This session (PROGRESS_LOG seventeenth (1)-(8)):
+twin jobs finished (192 of 237 SAME-SHAPE); 70 twin runs integrated as partial files in `recon/twins/int/code/` (+5,068 B; recipe
+`work/twins/integrate.md`; tools `twin_leftovers.py`, `twin_runs.py`, `twin_classify.py`, `twin_calls.py`); **simCoordDB swapped
+(+9,148 B: the 1999 file skips removed objects, `isRemoved()`, in four places)**; GuiFancyList 41 -> 43/50 (quirk C27: nested ifs vs
+`&&`, named Point2I copy). Matching 42.415% -> 42.928%. Lesson: read funcdiff -s's first `+` hunk before calling a function a register puzzle.
 **Session start in ONE command:** `python3 -I scripts/session_start.py` (figures, last check, parked, exchange, queues, questions).
 Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 **Role (owner, 2026-11-19): this project is the reconstruction agent only (the binaries), one of three peers; the archive handles
@@ -18,7 +16,7 @@ owner: everything is available to all three, read in place or copied (same machi
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 354 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 11:03, 355 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 11:24, 355 swapped files): PASS, identical outside .reloc
 - from source: 355 files: 1190384 B = 42.91% of game code, 175585 B = 41.92% of game data from source
 - status table: functions: functional 60, lib 701, matching 6828, unstarted 6728
 - status table: BYTES matching: 1190932 of 2774280 reconstructable (42.928%); libraries (linked from the original .lib) 54008 B excluded
@@ -46,12 +44,12 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`; `session_start.py` prints them).
 
 **Next (in order; value = retail bytes per token; repetitive work goes to ONE cheap agent at a time, owner 2026-11-19).**
-1. **Twin jobs: DONE** (01-12, sonnet passes left1, left2): **192 of 237 functions SAME-SHAPE, verified** (PROGRESS_LOG seventeenth (1)).
-   Leftovers are register-choice cases (BORLAND_QUIRKS kind); no further pass planned. New batch: `twin_jobs.py`, then `twin_leftovers.py`.
-2. **Integrate the twin matches** (A left: about 57 runs, 1.7 KB): recipe `work/twins/integrate.md`, one agent at a time (haiku).
-   Done: pilot + batches 1-4 (70 runs, +5,068 B; PROGRESS_LOG seventeenth (5); PROGRESS_LOG seventeenth (2), (3); results `work/twins/integrate_results.csv`).
-   Left (`twin_classify.py`): class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB. Skips: 0x4d74c8 (trap 17), 0x500820, 0x501460, 0x4e7718, 0x5649a4, 0x423234; not verified, do not integrate: 0x4c4fb0, 0x40a1ac.
-   Batches paused: about 210 tokens per byte now; B/C runs need a new technique (vtable externals, aligned literal pools).
+1. **Missing-code scan (new, cheap, from the simCoordDB lesson):** for every DIFF function of an unswapped recon file, compare
+   instruction counts under funcdiff -s; where retail has more, read the first `+` hunk (a 1999 test or call Tribes lacks). Build it
+   as a script over tu_report's DIFF rows (270 functions, 149 KB) and work the hits in small chunks.
+2. **Twin integration** (paused, about 210 tokens/B): class A about 57 runs / 1.7 KB left, B (vptr stores) 22 / 1.7 KB, C (literals)
+   8 / 2.5 KB (`twin_classify.py`, recipe `work/twins/integrate.md`, skips in PROGRESS_LOG seventeenth (3)-(5); 0x4c4fb0, 0x40a1ac
+   unverified). Two twin files sit inside simVolumetric's range (0x66091c, 0x660584): drop their lines if that file ever swaps whole.
 3. **GuiFancyList (43 of 50, parked again 2026-11-20):** onPreRender, onMouseUp fixed (C27); left: onMouseDown (pt.y edi vs eax, 2 rounds),
    scrollSelectionVisible (1 round), findColumnHit, onRender, renderColumn, onRenderColumnHeader, resizeChildren. Only with a new idea.
 4. **E1b PlayerManager whole file (about 36 KB):** processEvent 97.1% -S, 79 B longer: spill choices (C25). Nested ifs (C27) tried
@@ -66,11 +64,9 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation` (never written by this project;
 guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
 
-**Exchange:** `from_scripting/ingame_results.csv` (R-004, first in-game test run on 1.004) imported as
-`tables/from_scripting_ingame_results.csv`. **Owner, 2026-11-19: in this first run only the logs (`got`, `evidence`) are right; the
-`statement`/`result` interpretations are often wrong** (the test script made wrong assumptions; the owner is correcting it).
-Never cite those two columns as evidence; wait for the corrected run. A-002 answered (rules 1 and 8); it stays `open` until the
-archive project marks it. Requests can arrive mid-session: run `exchange_check.py` again before a handoff.
+**Exchange:** never cite `tables/from_scripting_ingame_results.csv` columns `statement`/`result` (owner: wrong in that first run; logs
+`got`/`evidence` are right). A-002 answered, stays `open` until the archive marks it. `from_scripting/docs/BASICS.md` (2026-11-20) read:
+the scripting project's own writing rules, nothing for us. Export refreshed 2026-11-20 (63 files). Run `exchange_check.py` before a handoff.
 
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
 10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated" (about 88 KB in parked files, plus the twin matches)?
@@ -78,4 +74,3 @@ archive project marks it. Requests can arrive mid-session: run `exchange_check.p
 (4) ANSWERED 2026-11-19: mask. (5) ANSWERED/DONE: BSim runs locally (HARNESS.md): 534 unstarted functions (33.9 KB) have a matched twin; next: try a batch of them cheaply (`scripts/sibling_finder.py`). (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)? Sierra numbers in the patch readmes: ANSWERED, keep.
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section). Remove the old `starsiege-re-workflow` skill from the claude.ai account (no replacement needed there: THREE_PROJECTS §2, 8).
-**Disk:** about 925G free.
