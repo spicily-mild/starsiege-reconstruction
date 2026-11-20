@@ -2465,3 +2465,15 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   register choice (the parked puzzle, nothing new). (c) NullNet (the untouched Tribes copy, B3 back-port) differs everywhere.
   The rest are frame or register differences, 13 identical under -s. No file unparked. Table: `recon/notes/s2_scan_2026-11-20.txt`.
   Gate/score of the tool: a scan read by hand, not a classifier (docstring).
+- **S1 SaveGame, part 1 swapped (cheaper matcher pilot, `matcher` on sonnet, one agent):** `recon/program/code/SaveGame_p1.cpp`
+  (private header `recon/include/SaveGame_p1.h`), retail 0x553738-0x554bc4: 26 functions, all EXACT, 5,224 B; whole, no `_DATA`.
+  `check_state --full` ALL CHECKS PASSED, 355 files, 42.928% -> 43.116%. Lead re-checked: port_file 26 EXACT, full check run by
+  the lead on the real swaps. Bounds: the 1999 SaveGame file is 0x553738-0x557634 (Chat follows): 0x553c70 is Pilot::write
+  (writes the fields Pilot::read reads), 0x553738 is Pilot's scalar deleting destructor (calls 0x5537f0 as Pilot::read does
+  first). The twin file `recon/twins/int/code/Chunker_g_553738.cpp` had that destructor as `Chunker_g::~Chunker_g` (a wrong guess
+  from shape); its swaps line was replaced by SaveGame_p1. Names (all guesses, 0.4): Pilot fields at +0xf0..+0x114 follow the
+  DatPilot_hu.cs field list (skill, accuracy, aggressiveness, activateDist, deactivateBuff, five frequencies; raiseSkills adds
+  0.02 per point up to 1.0, trackFreq/fireFreq/LOSFreq fall by 0.05 to 0.2/0.4/0.2, orderFreq by 0.2 to 2.0); Inventory 0x1530 B,
+  no virtuals; Campaign holds ten Inventories from +0x34. Compiler: BC5 STDLIB.H `min`/`max` templates with the limits as
+  non-const float locals (`min(limit, value)`, `max(floor, value)`). Pilot result for the pilot rule: sonnet made a 5.2 KB part
+  exact in one run (main-model pilots: E1, 36 functions); sonnet is the matcher model for S1 parts from now on, verified per part.

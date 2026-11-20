@@ -14,10 +14,10 @@ rule, repetitive work to ONE cheap agent at a time, read tool output as summarie
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 354 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 12:10, 355 swapped files): PASS, identical outside .reloc
-- from source: 355 files: 1190384 B = 42.91% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 60, lib 701, matching 6828, unstarted 6728
-- status table: BYTES matching: 1190932 of 2774280 reconstructable (42.928%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-11-20 12:35, 355 swapped files): PASS, identical outside .reloc
+- from source: 355 files: 1195607 B = 43.09% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 60, lib 701, matching 6853, unstarted 6703
+- status table: BYTES matching: 1196156 of 2774280 reconstructable (43.116%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 188 functions, 47766 B; twins (same shape) 102 functions, 5880 B
 - compile coverage: 307 of 372 Tribes files compile
