@@ -2139,3 +2139,15 @@ job07 12/20 (444 B), job01 9/21 (2,009 B), job03 16/20 (735 B), job04 8/22 (259 
 misses are register/call order, float code that Ghidra decompiles as stubs or thunks, and wrong twins (BSim 1.0 on unrelated small
 functions). Paused: the jobs left (06, 08-12) hold small functions (about 600-1,600 B each), so the bytes per run are falling. Next
 choice for the owner: sonnet (one agent) on haiku's 54 leftovers, or the remaining jobs, or stop. Still not integrated (no headline gain).
+
+## 2026-11-20, sixteenth session (11): sonnet pass on haiku's 54 leftovers (one agent)
+`work/twins/jobs/left1.md` (each leftover with its earlier attempt): **33 of 54 SAME-SHAPE, about 115 tries; all 33 confirmed**
+(`twin_verify.py`, now over several source files and every candidate symbol; one row logged the wrong name: 0x628544 is
+clearToIndex in the code). Twin run total: **106 of 127 functions SAME-SHAPE** (job02 22 sonnet; haiku 51; sonnet leftovers 33).
+Of the 21 left: 5 are only the float constant pool after `ret` (0x443c74, 0x47e534, 0x446370, 0x5afa68, 0x4657bc: code equal,
+try_func compares the constants too), 1 static initialiser without a symbol (0x481d10). Causes of the rest: inline helpers on
+sub-objects (handle operator=, Point set, Vector push_back/begin/end, Point3F -=) must be written as the 1999 inline; register
+choice after a pointer copy; large inline Point2F/Point3F arithmetic. Reusable fixes (sonnet): fastcall stack arguments are pushed
+left to right; a `read(int*)` overload on StreamIO; an inline Vector with push_back/increment; dtor flag 2 for a member with a
+virtual base (DropPod); a two-base Control sets its second vtable in its own constructor. Cost pattern: haiku for the first pass,
+sonnet for its leftovers, worked: 84% of the attempted functions match. Not integrated yet (no headline gain).
