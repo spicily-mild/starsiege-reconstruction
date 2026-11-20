@@ -46,7 +46,7 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`; `session_start.py` prints them).
 
 **Next (in order; value = retail bytes per token; repetitive work goes to ONE cheap agent at a time, owner 2026-11-19).**
-1. **Twin jobs:** done: 01-11 (+ sonnet leftovers of 01-05,07): 171 of 230 functions SAME-SHAPE (job09: 5 of 20, job10: 17 of 21, job11: 20 of 20); next job12 (haiku, `twin_verify.py JOB` after each), then one sonnet
+1. **Twin jobs:** done: 01-12 (+ sonnet leftovers of 01-05,07): 176 of 237 functions SAME-SHAPE (job09: 5 of 20, job10: 17 of 21, job11: 20 of 20, job12: 5 of 7); next (haiku, `twin_verify.py JOB` after each), then one sonnet
    pass on haiku's leftovers (build it as `left1.md` was: PROGRESS_LOG sixteenth (11)). Agent `twin-matcher`, tools in HARNESS.md.
 2. **Integrate the twin matches** (118+ functions SAME-SHAPE in `recon/twins/`, not in the headline): move each into its real file
    by class run, starting where a run is nearly whole; a whole file must pass `check_state --full`. This is where the bytes count.
