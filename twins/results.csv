@@ -290,3 +290,43 @@ addr,job,verdict,tries,similarity,guessed_name
 0x4d6550,job12,SAME-SHAPE,1,100,J12C4::paint
 0x4bec80,job12,DIFF,4,14.3,J12C5::onActivate
 0x4592e0,job12,SAME-SHAPE,1,100,J12Ci::onDeleteNotify
+0x48eb88,left2,DIFF,4,72.0,SimCameraWaypoint::~SimCameraWaypoint
+0x4ac80c,left2,DIFF,4,64.1,EditNet::removeNode
+0x404988,left2,DIFF,4,88.6,SimCameraOrbit::~SimCameraOrbit
+0x4fc40c,left2,SAME-SHAPE,4,100,SimCollisionTS3Image::SimCollisionTS3Image
+0x4faedc,left2,DIFF,4,50.0,SimTerrainSky::callFirst
+0x4faec8,left2,DIFF,4,50.0,SimTerrainSky::callSecond
+0x44fbb4,left2,DIFF,4,53.3,ShapeGroupRep::write
+0x44fb90,left2,DIFF,2,53.3,ShapeGroupRep::read
+0x50b8a0,left2,SAME-SHAPE,1,100,FileRStream::FileRStream
+0x45b6c0,left2,DIFF,4,98.2,HudMtrCtrl::~HudMtrCtrl (extra vptr store)
+0x45b1bc,left2,DIFF,1,98.2,HudMtrChatRecieve::~HudMtrChatRecieve (extra vptr store)
+0x4dbf80,left2,SAME-SHAPE,2,100,PaletteCtrl::read
+0x4f52f4,left2,SAME-SHAPE,2,100,ComboPopUp::onRender
+0x45c3bc,left2,SAME-SHAPE,1,100,DustManager::processEvent
+0x45c3a8,left2,SAME-SHAPE,1,100,DustManager::processQuery
+0x493fe8,left2,DIFF,3,32.8,ESBeam::vfunc23 (float; inline flag test + local copy not reproduced)
+0x50b298,left2,DIFF,1,53.3,HudTitleWin::write (4-arg forwarder; callee-saved copies of args not reproduced)
+0x50b274,left2,DIFF,1,53.3,HudTitleWin::read (4-arg forwarder; callee-saved copies of args not reproduced)
+0x4881b0,left2,DIFF,1,53.3,ESDropPointGroup::write (4-arg forwarder; callee-saved copies of args not reproduced)
+0x48818c,left2,DIFF,1,53.3,ESDropPointGroup::read (4-arg forwarder; callee-saved copies of args not reproduced)
+0x4e250c,left2,SAME-SHAPE,2,100,BlockStream::BlockStream
+0x66c734,left2,SAME-SHAPE,2,100,CSDelegate::onConnectionRejected
+0x66da7c,left2,DIFF,4,50.0,CSDelegate::getGameInfo (retail has unexplained push ebp/mov ebp,esp frame)
+0x5c9940,left2,SAME-SHAPE,1,100,ArrayCtrl::onKeyRepeat
+0x49c490,left2,DIFF,3,27.6,Herc::vfunc68 (inline copy of 12-byte member; esi/ebx register vars not reproduced)
+0x49be10,left2,SAME-SHAPE,3,100,SimMovingInterior::onSimTimerEvent
+0x430318,left2,SAME-SHAPE,1,100,SimMovingInterior::onSimTimerEvent
+0x507f20,left2,SAME-SHAPE,2,100,ProgressCtrl::ProgressCtrl
+0x5a3df0,left2,DIFF,4,94.1,ListBox::addItem (grow arg reloaded from memory instead of eax)
+0x5a3a94,left2,DIFF,4,66.7,EditBox::setTexts (stack arg held in ebx register var in retail)
+0x4095a8,left2,SAME-SHAPE,1,100,SimCameraEasy::processQuery
+0x40a1ac,left2,SAME-SHAPE,1,100,GFXPalette::clearQuantizationBlock
+0x493170,left2,SAME-SHAPE,2,100,ESBeam::processEvent
+0x4933b0,left2,SAME-SHAPE,1,100,ESBeam::processQuery
+0x54ee30,left2,SAME-SHAPE,1,100,SimSoundCockpit::processEvent
+0x4c4fb0,left2,SAME-SHAPE,3,100,HostilitiesChangedEvent::unpack (really a void helper: base init + 3 zero stores)
+0x557d4c,left2,DIFF,3,81.5,SimExplosionTable::SimExplosionTable (member ctor this kept in esi not reproduced)
+0x4bec80,left2,DIFF,1,14.3,GuiCanvas::onActivate (stack arg held in ebx register var in retail)
+0x407854,left2,DIFF,4,63.6,dynamic_cast wrapper (null-check kept in ebx register var in retail)
+0x48cf30,left2,DIFF,3,61.9,IRCClient::_sendf (fastcall callee arg layout unclear; register-var copies not reproduced)
