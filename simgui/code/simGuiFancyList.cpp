@@ -1095,7 +1095,8 @@ void GuiFancyScrollList::onPreRender()
       scroll = contentCtrl->position;
       if (lastContentPos != scroll)
       {
-         list->scrollPos = Point2I(scroll.x, scroll.y);
+         Point2I p = scroll;   // a named copy: retail builds it before loading list (0x4fa478)
+         list->scrollPos = p;
          lastScroll = scroll;
          lastContentPos = scroll;
          list->setUpdate();
