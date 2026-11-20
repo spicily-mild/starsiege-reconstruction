@@ -1,0 +1,25 @@
+@@ old
+   {
+      ActionDefault *a = actionDefaults[i];
+      Console->printf("%s num: def button: %d: def axial: %d", SimTagDictionary::getString(actionDefaults[i]->tag), a->buttons.size(), a->axials.size());
+   }
+@@ direct
+   {
+      Console->printf("%s num: def button: %d: def axial: %d", SimTagDictionary::getString(actionDefaults[i]->tag), actionDefaults[i]->buttons.size(), actionDefaults[i]->axials.size());
+   }
+@@ strs
+   {
+      ActionDefault *a = actionDefaults[i];
+      const char *name = SimTagDictionary::getString(actionDefaults[i]->tag);
+      Console->printf("%s num: def button: %d: def axial: %d", name, a->buttons.size(), a->axials.size());
+   }
+@@ ref
+   {
+      ActionDefault &a = *actionDefaults[i];
+      Console->printf("%s num: def button: %d: def axial: %d", SimTagDictionary::getString(actionDefaults[i]->tag), a.buttons.size(), a.axials.size());
+   }
+@@ ref2
+   {
+      ActionDefault &a = *actionDefaults[i];
+      Console->printf("%s num: def button: %d: def axial: %d", SimTagDictionary::getString(actionDefaults[i]->tag), a.buttons.size(), a.axials.size());
+   }

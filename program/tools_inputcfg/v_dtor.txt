@@ -1,0 +1,39 @@
+@@ old
+   for (int i = 0; i < actionDefaults.size(); i++)
+      delete actionDefaults[i];
+   actionDefaults.setSize(0);
+   for (int i = 0; i < actionMapTypes.size(); i++)
+      delete actionMapTypes[i];
+@@ a
+   int i;
+   for (i = 0; i < actionDefaults.size(); i++)
+      delete actionDefaults[i];
+   actionDefaults.setSize(0);
+   for (i = 0; i < actionMapTypes.size(); i++)
+      delete actionMapTypes[i];
+@@ b
+   for (int i = 0; i < actionDefaults.size(); i++)
+   {
+      ActionDefault *a = actionDefaults[i];
+      delete a;
+   }
+   actionDefaults.setSize(0);
+   for (int j = 0; j < actionMapTypes.size(); j++)
+   {
+      ActionMapType *m = actionMapTypes[j];
+      delete m;
+   }
+@@ c
+   for (int i = 0; i < actionDefaults.size(); i++)
+   {
+      ActionDefault *a = actionDefaults[i];
+      if (a)
+         delete a;
+   }
+   actionDefaults.setSize(0);
+   for (int j = 0; j < actionMapTypes.size(); j++)
+   {
+      ActionMapType *m = actionMapTypes[j];
+      if (m)
+         delete m;
+   }

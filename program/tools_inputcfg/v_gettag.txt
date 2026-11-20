@@ -1,0 +1,14 @@
+@@ old
+   tag = toInt(s);
+   if (!tag)
+@@ atoi1
+   int t = atoi(s);
+   tag = t;
+   if (!t)
+@@ atoi2
+   tag = atoi(s);
+   if (!tag)
+@@ atoi3
+   int t;
+   tag = t = atoi(s);
+   if (!t)

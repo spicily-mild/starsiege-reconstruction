@@ -1,0 +1,30 @@
+@@ old
+   ActionDefault *a = findAction(tag);
+   if (!a)
+   {
+      a = new ActionDefault;
+      a->tag = tag;
+      actionDefaults.push_back(a);
+      a = actionDefaults.last();
+   }
+   return a;
+@@ n
+   ActionDefault *a = findAction(tag);
+   if (!a)
+   {
+      ActionDefault *n = new ActionDefault;
+      n->tag = tag;
+      actionDefaults.push_back(n);
+      a = actionDefaults.last();
+   }
+   return a;
+@@ n2
+   ActionDefault *a = findAction(tag);
+   if (a == 0)
+   {
+      ActionDefault *n = new ActionDefault;
+      n->tag = tag;
+      actionDefaults.push_back(n);
+      a = actionDefaults.last();
+   }
+   return a;
