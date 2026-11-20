@@ -1,15 +1,21 @@
-// Reconstruction (partial file p1, Starsiege-only). Retail 1.000 0x553738-0x554bc4.
+// Reconstruction (partial file p1, Starsiege-only). Retail 1.000 0x553718-0x554bc4.
 // File bounds (lead's decision): the 1999 SaveGame file runs 0x553738-0x557634 (lead set 0x55375c; the destructor 0x553738 moved the start, see below) (the Chat file follows); this is its first part:
 // SaveGame::Pilot (0x55375c-0x55497c), SaveGame::Inventory (0x5548cc-0x554ba4) and Campaign::getInventory (0x554a98).
 // File name "SaveGame.cpp" is a GUESS (confidence 0.5): retail names SaveGame::saveToFile/loadFromFile/write/read (0x555cb8-0x556570).
-// All class, member and function names below are guesses (see SaveGame_p1.h); the data members of Pilot follow DatPilot_hu.cs.
+// All class, member and function names below are guesses (see SaveGame.h); the data members of Pilot follow DatPilot_hu.cs.
 // No string literal in this part (the tag text comes from tagDictionary.idToString at run time). 0x553af0 and 0x553bb0 keep
 // their double constants in the code segment after the function, as in retail.
-#include "SaveGame_p1.h"
+#include "SaveGame.h"
 #include <string.h>
 #include <stdlib.h>
 
 const int NumPilotSounds = 45;
+
+// 0x553718: constructor (the 0xc-byte header is shared with Inventory and Campaign, see SaveGame.h).
+Pilot::Pilot()
+{
+   reset();
+}
 
 // 0x553738: the scalar deleting destructor of Pilot (flag 1 = delete this): calls clear(). The twin integration had this 35 B
 // function as Chunker_g::~Chunker_g (recon/twins/int/code/Chunker_g_553738.cpp, a guess from a similar shape): it is Pilot's,
@@ -422,9 +428,6 @@ void Pilot::copyFrom(const Pilot &p)
 // 0x5548cc
 Inventory::Inventory()
 {
-   byte0 = 0;
-   int4 = -1;
-   int8 = 0;
    name = 0;
    clear();
 }

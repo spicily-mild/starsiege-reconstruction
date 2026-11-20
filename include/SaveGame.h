@@ -1,0 +1,208 @@
+// Reconstruction (private header of SaveGame_p1.cpp, SaveGame_p2.cpp and SaveGame_p2b.cpp; nothing else includes it). Not a 1999 header: where the 1999 source
+// declared SaveGame, its Pilot, Inventory and Campaign is unknown. Names are guesses (class and member names confidence 0.3-0.5;
+// the Pilot data members follow the field list in the 1999 script DatPilot_hu.cs, "Pilot pilotData<n> { ... }", confidence 0.4).
+#ifndef _SAVEGAME_H_
+#define _SAVEGAME_H_
+#include "streamio.h"
+#include "stringTable.h"
+#include "simTagDictionary.h"
+#include "tVector.h"
+
+// The 0xc-byte header that Pilot, Inventory and Campaign start with (their constructors 0x553718, 0x5548cc, 0x554bc4 all begin by
+// storing 0, -1, 0 at +0, +4, +8, before any member is constructed), so it is written as a base class with an inline constructor.
+// Guessed name and member names (0.3); what they mean is unknown.
+struct SaveObject
+{
+   char byte0;                           // +0x00
+   int  int4;                            // +0x04, -1
+   int  int8;                            // +0x08
+   SaveObject() { byte0 = 0; int4 = -1; int8 = 0; }
+};
+
+// SaveGame::Pilot, 0x13c B (guess: the next member of SaveGame starts at 0x13c; reset 0x55375c clears up to +0x138 as a field,
+// Pilot::operator= 0x554774 copies +0x138 last). Layout from the offsets read/written by reset 0x55375c, write 0x553c70, read 0x554240:
+//   +0x00..0x0b  never touched by any function of this run (unknown)
+//   +0x0c id (int, first in the file stream)          +0x10 bool, reset to 1 (guess: active)
+//   +0x14 and +0x18 two ints (DatPilot fields combatDrops, kills; 0x5537f8 returns 2*[+0x14] + [+0x18], a rank score)
+//   +0x1c,+0x20,+0x24,+0x28,+0x2c strings (+0x20 is inserted case-sensitively: the name; DatPilot order name, headMedia, race ...)
+//   +0x30,+0x31 two bool bytes     +0x34 string (the "has sounds" test) with +0x38 int and 45 strings at +0x3c (the sound effects
+//   CR1..: the 1999 DatPilot list has about 45 entries)     +0xf0..+0x114 ten floats = DatPilot skill, accuracy, aggressiveness,
+//   activateDist, deactivateBuff, targetFreq, trackFreq, fireFreq, LOSFreq, orderFreq (confirmed by 0x553808: skill/accuracy rise by
+//   0.02 per score point up to 1.0, trackFreq/fireFreq/LOSFreq fall by 0.05 to 0.2/0.4/0.2, orderFreq by 0.2 to 2.0)
+//   +0x118..+0x134 eight strings    +0x138 int, the score at the last skill update (0x5539ac)
+class Pilot : public SaveObject
+{
+public:
+   int id;                               // +0x0c
+   bool flag10;                          // +0x10, reset to true
+   int combatDrops;                      // +0x14
+   int kills;                            // +0x18
+   StringTableEntry str1c;               // +0x1c
+   StringTableEntry name;                // +0x20
+   StringTableEntry headMedia;           // +0x24
+   StringTableEntry race;                // +0x28
+   StringTableEntry str2c;               // +0x2c
+   bool flag30;                          // +0x30
+   bool flag31;                          // +0x31
+   StringTableEntry soundVolName;        // +0x34
+   int int38;                            // +0x38
+   StringTableEntry sounds[45];          // +0x3c
+   float skill;                          // +0xf0
+   float accuracy;                       // +0xf4
+   float aggressiveness;                 // +0xf8
+   float activateDist;                   // +0xfc
+   float deactivateBuff;                 // +0x100
+   float targetFreq;                     // +0x104
+   float trackFreq;                      // +0x108
+   float fireFreq;                       // +0x10c
+   float LOSFreq;                        // +0x110
+   float orderFreq;                      // +0x114
+   StringTableEntry str118;              // +0x118
+   StringTableEntry str11c;              // +0x11c
+   StringTableEntry str120;              // +0x120
+   StringTableEntry str124;              // +0x124
+   StringTableEntry str128;              // +0x128
+   StringTableEntry str12c;              // +0x12c
+   StringTableEntry str130;              // +0x130
+   StringTableEntry str134;              // +0x134
+   int lastScore;                        // +0x138
+
+   ~Pilot();
+   void clear();
+   Pilot();
+   void reset();
+   int  getScore() const;
+   void raiseSkills(int points);
+   void updateSkills();
+   StringTableEntry printRank();
+   StringTableEntry printAccuracyLevel();
+   StringTableEntry printSkillLevel();
+   bool write(StreamIO *os);
+   bool read(StreamIO *is);
+   void copyFrom(const Pilot &p);
+};
+
+// SaveGame::Inventory, 0x1530 B (Campaign::getInventory 0x554a98 steps 0x1530 B from Campaign+0x34 and compares the
+// name at Inventory+0xc). Arrays from write 0x5549d8: 0x400, 0x1000, 0x100 and 0x20 bytes at +0x10, +0x410, +0x1410, +0x1510.
+// No virtuals. +0x00..0x0b: constructor 0x5548cc sets a byte, -1, 0 (purpose unknown).
+class Inventory : public SaveObject
+{
+public:
+   StringTableEntry name;                // +0x0c
+   int  a[256];                          // +0x010
+   int  b[1024];                         // +0x410
+   int  c[64];                           // +0x1410
+   char d[32];                           // +0x1510
+
+   Inventory();
+   ~Inventory();
+   void clear();
+   Inventory &operator=(const Inventory &o);
+   bool write(StreamIO *os);
+   bool read(StreamIO *is);
+   void setA(int i, int v);              // i == -1: all entries
+   void addA(int i, int v);              // unless the entry is -1; never below 0
+   void setB(int i, int v);
+   void addB(int i, int v);
+   void setC(int i, int v);
+   void addC(int i, int v);
+   void setD(int i, char v);
+};
+
+// SaveGame::Campaign, 0xfe90 B (SaveGame::Campaign::Campaign 0x554bc4, clear 0x554c18, write 0x554e44, read 0x55519c).
+// Layout from the offsets those functions use; names are guesses (0.3). Strings are written in the order
+// +0xc +0x10 +0x18 +0x1c +0x20, byte +0x30, +0x24 +0x28 +0x2c, byte +0x14, the count 10, the ten inventories, ints
+// +0xfe78 +0xfe74 +0xfe7c, strings +0xfe88 +0xfe8c. The ten inventories are named by the tag ids in the data table at retail 0x6e864c
+// (IDSTR numbers 0x1fe39-0x1fe42, resolved through SimTagDictionary::getString); two more Inventory objects follow them.
+extern int campaignInventoryTags[10];      // retail 0x6e864c (initialised data of the 1999 file, guessed name)
+
+class Campaign : public SaveObject
+{
+public:
+   StringTableEntry str0c;               // +0x0c
+   StringTableEntry str10;               // +0x10
+   bool flag14;                          // +0x14
+   StringTableEntry str18;               // +0x18
+   StringTableEntry str1c;               // +0x1c
+   StringTableEntry str20;               // +0x20
+   StringTableEntry str24;               // +0x24
+   StringTableEntry str28;               // +0x28
+   StringTableEntry str2c;               // +0x2c
+   bool flag30;                          // +0x30
+   Inventory inventory[10];              // +0x34, named by campaignInventoryTags
+   Inventory extraInventory1;            // +0xd414
+   Inventory extraInventory2;            // +0xe944
+   int  intfe74;                         // +0xfe74
+   int  intfe78;                         // +0xfe78
+   int  intfe7c;                         // +0xfe7c, 1 after clear
+   bool flagfe80;                        // +0xfe80
+   int  intfe84;                         // +0xfe84
+   StringTableEntry strfe88;             // +0xfe88
+   StringTableEntry strfe8c;             // +0xfe8c
+
+   Campaign();
+   void clear();
+   Campaign &operator=(const Campaign &o);
+   Inventory *getInventory(const char *name);
+   void setInventoryA(const char *name, int i, int v);   // guessed names: 0x554d9c
+   void setInventoryB(const char *name, int i, int v);   // 0x554df0
+   bool write(StreamIO *os);
+   bool read(StreamIO *is);
+};
+
+// SaveGame (the retail strings name "SaveGame::File"), 0x16f4 B. Layout from the constructor 0x555574 and the clear function
+// 0x555908. Everything but the first part is a guess: +4 holds a Pilot, +0x140 and +0x150 two Vector<Pilot *> (the two
+// sides, by flag31 of the pilot), +0x160 four pointers and +0x170 four pairs of ints (the first pointer points at +4),
+// +0x190 the Campaign, +0x194 a bool (campaign owned by the file), +0x198 a vector of an unknown element type,
+// +0x1a8 a Vector<const char *> (filled by exportVariables), +0x1b8 an Inventory, +0x16e8/+0x16ec two strings.
+class SaveGame
+{
+public:
+   bool initialized;                     // +0x000, the message "SaveGame::File not yet initialized" tests +0x16f0, see below
+   Pilot pilot;                          // +0x004
+   Vector<Pilot *> pilotsA;              // +0x140
+   Vector<Pilot *> pilotsB;              // +0x150
+   Pilot *current[4];                    // +0x160
+   int  slots[4][2];                     // +0x170
+   Campaign *campaign;                   // +0x190
+   bool ownsCampaign;                    // +0x194
+   char pad195[3];
+   Vector<Campaign *> unknownVec;        // +0x198 (element type unknown: guess)
+   Vector<const char *> variableNames;   // +0x1a8
+   Inventory inventory;                  // +0x1b8
+   StringTableEntry str16e8;             // +0x16e8
+   StringTableEntry str16ec;             // +0x16ec
+   bool flag16f0;                        // +0x16f0
+   bool flag16f1;                        // +0x16f1
+
+   SaveGame();
+   bool loadCampaign(const char *campaignName, const char *playerName, const char *face, const char *squadName,
+                     const char *squadLogo, bool training);
+   void clear();
+   void dump();
+   void setError(int tagId, const char *what);
+   ~SaveGame();
+};
+
+// Global at retail 0x74c198 (read by 0x5539d8): a string compared case-blind with the tag text of IDSTR_RACE_CYBRID, so it
+// holds the player's race name. Guessed name and type (confidence 0.4).
+extern const char *currentRaceName;
+
+// A registry of the objects that the .cs scripts define (guessed: retail 0x74c064, "DatPlugin"-like, owned by another file). Lists 4
+// (pilots) and 5 (Campaign) are used by SaveGame::loadCampaign; each list is a Vector of {id, object} pairs (8 B entries, object
+// at +4). 0x551aac empties a list and deletes the objects, 0x551b0c empties it and only forgets them. Layout from 0x555634.
+struct DatEntry
+{
+   int id;
+   void *object;
+};
+struct DatRegistry
+{
+   int a, b;
+   Vector<DatEntry> lists[6];
+   void deleteList(int i);               // 0x551aac
+   void forgetList(int i);               // 0x551b0c
+};
+extern DatRegistry datRegistry;           // retail 0x74c064
+
+#endif
