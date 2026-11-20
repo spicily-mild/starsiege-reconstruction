@@ -2544,3 +2544,12 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   0x520ffc (1,896), 0x521764, 0x521794 (5,000), 0x523758, 0x523884. Layout (guess): Control > ActiveCtrl > HudBaseCtrl 488 B >
   HudMtrCtrl 664 B, in `recon/include/simGuiHud.h`. Names are slot-number placeholders (0.2-0.3), not in the names table.
   Quirk C30.
+- **S1 HUD meters, second half, first try (same agent, stopped early):** HudMtrSelectPopUp 0x525354-0x525a70 written
+  (`recon/program/code/simGuiHud2.cpp`); part `simGuiHud2_p1` (setItems 0x52554c with a by-value `Vector<Int32>`, slot 67
+  0x525694; 460 B) swapped: `check_state --full` ALL CHECKS PASSED, 383 files, 43.439%. Exact but not swappable: the ctor (emits
+  vtable and thunks), two 1-B empty slots (shape occurs 75 times). DIFF: onRender (444 B, registers only), onAdd (260/262), slot 62
+  (retail spills two limits), slot 65 (loop/array form). Not started: ChatRecieve, GuiTextFormat, HudMtrTimer, HudTimerEvent,
+  HudMtrCommand, the three dialogs. The agent skipped HudMtrTimer for "a BSS array needs absolute addresses": wrong, a file-static
+  array (0x10c-byte slots near 0x72b464) is placed by the linker; retry it. Target helper 0x523884 calls atan2 (0x6ad7cc).
+  Compiler: `Point2I p(x,y); p += offset;` keeps retail's add order (a pre-summed form does not); `.set(a,b)` gives paired stores.
+  The agent's part generator (was in /tmp) saved to `recon/program/tools_hud/`.

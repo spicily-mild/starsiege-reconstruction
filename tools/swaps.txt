@@ -390,3 +390,4 @@ recon/program/code/simGuiHud_p4.cpp 522eac
 recon/program/code/simGuiHud_p6.cpp 523520
 recon/program/code/simGuiHud_p8.cpp 523cec
 recon/program/code/simGuiHud_p9.cpp 5241a8
+recon/program/code/simGuiHud2_p1.cpp 52554c

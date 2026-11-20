@@ -13,11 +13,11 @@ starts at the constructor, twin job files and results now kept in `recon/twins/`
 rule, repetitive work to ONE cheap agent at a time, read tool output as summaries. File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 381 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 15:39, 382 swapped files): PASS, identical outside .reloc
-- from source: 382 files: 1204070 B = 43.40% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 61, lib 701, matching 6937, unstarted 6619
-- status table: BYTES matching: 1204660 of 2774280 reconstructable (43.422%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 382 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 16:06, 383 swapped files): PASS, identical outside .reloc
+- from source: 383 files: 1204528 B = 43.42% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 61, lib 701, matching 6939, unstarted 6617
+- status table: BYTES matching: 1205120 of 2774280 reconstructable (43.439%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 226 functions, 59635 B; twins (same shape) 101 functions, 5857 B
 - compile coverage: 307 of 372 Tribes files compile
