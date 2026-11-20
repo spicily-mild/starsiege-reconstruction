@@ -307,6 +307,8 @@ SimCoordinateDB::DimensionList::isIntersectingYZ(SimCoordinateDB::ObjectListEntr
                                                  float minZ, float maxZ)
 {
    SimContainer * obj = entry->object;
+   if (obj->isRemoved())   // retail 1.000 (0x57cb33, 0x57cc6d): removed objects never intersect; not in Tribes
+      return false;
    if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
       return false;
 
@@ -384,6 +386,8 @@ SimCoordinateDB::DimensionList::isIntersectingYZ(SimCoordinateDB::ObjectListEntr
                                                  float minZ, float maxZ)
 {
    SimContainer * obj = entry->object;
+   if (obj->isRemoved())   // retail 1.000 (0x57cb33, 0x57cc6d): removed objects never intersect; not in Tribes
+      return false;
    if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
       return false;
 
@@ -1005,6 +1009,9 @@ SimXDB::render(SimContainerRenderContext & rc)
 			itr != list.end(); itr++ )
 	{
 		SimContainer * object = *itr;
+		// retail 1.000 (0x57dcc8): removed objects are skipped (test [object+0x10], Deleted|Removed); not in Tribes
+		if (object->isRemoved())
+			continue;
 
 		const Box3F & box = object->getBoundingBox();
 
@@ -1279,6 +1286,9 @@ SimXYDB::render(SimContainerRenderContext & rc)
 			itr != list.end(); itr++ )
 	{
 		SimContainer * object = *itr;
+		// retail 1.000 (0x57e534): removed objects are skipped, as in SimXDB::render; not in Tribes
+		if (object->isRemoved())
+			continue;
 
 		const Box3F & box = object->getBoundingBox();
 
