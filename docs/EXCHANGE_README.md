@@ -9,7 +9,9 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
 
 ## Rules
 1. **Write only into your own folder** (`from_reconstruction/`, `from_scripting/`, `from_archive/`); read the other two. No
-   project reads or writes another project's working folder.
+   project writes into another project's working folder. **Exception for reading (owner, 2026-11-19, A-002):** the archive's
+   collection `/home/olli/claude/starsiege-preservation/archive/` may be read in place, read-only, by the other two projects
+   (index: `from_archive/catalog_scripts.csv` and the capture manifest, path + sha256), so nothing has to be copied.
 2. **A drop is files first, `MANIFEST.csv` last.** `MANIFEST.csv` (in your folder's root) has the columns `file, for, bytes,
    sha256, what` (more columns are allowed): `file` relative to your folder with `/`, `for` = `reconstruction`, `scripting`,
    `archive` or `both`. Replace files in place and rewrite the manifest; the sha256 shows what changed. A file not in the
@@ -34,8 +36,11 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
 7. **People (owner's rule).** Handles, names used in public, clan and squad names and the e-mail addresses published with a
    handle are history to keep. Nothing is shared with malicious intent; no phone numbers or physical addresses; memorials
    are kept whole and with respect.
-8. **Never here:** the reconstruction's C++ or Tribes source (the checker refuses source-like lines); forum dumps, member
-   lists, admin or ban files; whole stock or community scripts (single lines as evidence are fine).
+8. **Every file the archive holds is available to the other two projects, stock (vanilla) files first** (owner, 2026-11-19:
+   "All files MUST be available to the reconstruction project, *especially vanilla files"; the scripting project needs scripts
+   as the reconstruction needs binaries): read them in place (rule 1) or ask for them as picks under `from_archive/picks/`.
+   **Never here:** the reconstruction's C++ or Tribes source (the checker refuses source-like lines; none of the archive's 893
+   `.cs` scripts trips it); forum dumps, member lists, admin or ban files.
 9. **Nothing is deleted because of the task split:** superseded files move to a `superseded/` folder in their own project.
 10. **Copies can be wrong on this machine** (a flipped bit was measured on 2026-11-19): trust a file from this folder only
     when the checker has compared it with its manifest in the same session, and never delete your original after dropping a copy here.

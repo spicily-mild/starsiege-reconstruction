@@ -114,6 +114,10 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 3. (Withdrawn 2026-11-19: the question about the archive agent's git history rested on a misreading of the personal-data rule;
    its register stands as it is. See `docs/INBOX_REVIEW_2026-11-19.md` §4.)
 4. Which project gets the tokens when two want to run.
+5. (Decided 2026-11-19, A-002, owner's words: "That rule 8 is incorrect. Fix it. The scripting project needs scripts, just as the
+   reconstruction project needs binaries, they need to be available. All files MUST be available to the reconstruction project,
+   *especially vanilla files." README rule 8 and COLLABORATION §6 changed: every archive file, vanilla first, is available;
+   the archive collection may be read in place, read-only (README rule 1 exception).)
 5. The `starsiege-re-workflow` skill in the claude.ai account: remove it? (§9, 3)
 6. The archive project's request for the owner's OK on the two Tribes zips (83 and 109 MB), and the free-space figure for this machine.
 7. Backups of the two other projects (§9, 11).

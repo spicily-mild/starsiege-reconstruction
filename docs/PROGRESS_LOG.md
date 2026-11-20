@@ -2003,3 +2003,9 @@ rest in the same order; calls from itrrender and shadowRenderImage then land 228
 link) and everything after simInteriorShape moved -228; reverted. Next idea: what makes Borland emit one template instance before
 the others in a TU (BORLAND_QUIRKS; a probe with two members of different Vector types in both orders, and with a typedef or an
 inline use in an earlier header).
+
+## 2026-11-19, fifteenth session (10): A-002, rule 8 corrected (owner decision via the archive project)
+The archive project relayed the owner's decision (request A-002, added 19:08, after this session's last exchange check): rule 8
+was wrong. README rule 8 and COLLABORATION §6 now make every archive file, vanilla first, available to the other two projects;
+whole scripts are no longer excluded; rule 1 allows reading the archive collection in place, read-only. exchange_check.py does not
+refuse scripts (its source test matches none of the 893 .cs files). Answer in EXCHANGE_REQUESTS.md; THREE_PROJECTS §8 item 5.

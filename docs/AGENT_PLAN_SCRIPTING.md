@@ -82,7 +82,7 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    |---|---|---|
    | `cs_command_reference.csv` | | your current table, as it is |
    | `trace_names.csv` | R-003 | new rows only; the 11 names of your snapshot are in |
-   | `command_calls.csv` | R-001 | one line per call; single argument texts, never whole scripts |
+   | `command_calls.csv` | R-001 | one line per call; single argument texts (the whole scripts are read in place: README rule 8) |
    | `callbacks.csv` | R-002 | every callback the stock scripts define |
    | `docs_checked.csv` | R-010 | from `COMMUNITY_DOCS_CHECK.md`; the archive project marks its catalogue from it |
    | `ingame_results.csv` | R-004 | after the owner has run the test map |

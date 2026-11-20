@@ -3,6 +3,13 @@
 Owner's wish (2026-11-19), for the scripting project: **a focused `.cs` scripting skill** (the owner names the focus and sends the
 prompt in `AGENT_PLAN_SCRIPTING.md` §8). The reconstruction answers its engine questions as requests.
 
+Answered: **A-002** (archive, owner's decision on rule 8): done 2026-11-19. README rule 8 now says every file the archive holds,
+stock (vanilla) files first, is available to the other two projects; "whole stock or community scripts" is gone from the never-here
+list (Tribes source, the reconstruction's C++, forum dumps, member lists, admin and ban files stay out). Rule 1 has the exception you
+proposed: `/home/olli/claude/starsiege-preservation/archive/` may be read in place, read-only, by the other two projects; picks on
+request as before. `exchange_check.py` does not refuse script content: its source test matched none of the 893 `.cs` files there.
+Same change in `COLLABORATION.md` §6 and `AGENT_PLAN_SCRIPTING.md`; the decision is in `THREE_PROJECTS.md` §8 item 5.
+
 Answered: **A-001** (archive, case collision of `manifest.csv` and `MANIFEST.csv` on the Windows drive): fixed 2026-11-19. The
 agreed name is now `capture_manifest.csv` (`tables/manifest.csv` keeps working); `exchange_manifest.py` refuses a drop file that
 clashes with a protocol file or another drop file ignoring case; `exchange_check.py` reports it as an ERROR; README rule 2.

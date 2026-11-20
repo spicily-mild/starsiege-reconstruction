@@ -66,7 +66,10 @@ Its parts: reconstruction routine in this repo's `CLAUDE.md` and skills; small t
   because it was copied; read a file again before calling it changed.
 - **People** (owner): handles, names used in public, clan and squad names, published contact e-mails are history to keep; nothing
   shared with malicious intent; no phone numbers or physical addresses; memorials kept whole and with respect.
-- **Never in the exchange folder:** Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban files, whole scripts.
+- **All files available (owner, 2026-11-19, A-002):** every file the archive holds, stock (vanilla) files first, is available to the
+  other two projects: read in place, read-only, at `/home/olli/claude/starsiege-preservation/archive/` (the one folder of another
+  project that may be read), or as picks on request. Scripts are not excluded.
+- **Never in the exchange folder:** Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban files.
 - **Nothing is deleted because of the task split**: superseded files go to a `superseded/` folder in their own project.
 
 ## 7. Changing the protocol
