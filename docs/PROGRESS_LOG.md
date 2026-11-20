@@ -2151,3 +2151,14 @@ choice after a pointer copy; large inline Point2F/Point3F arithmetic. Reusable f
 left to right; a `read(int*)` overload on StreamIO; an inline Vector with push_back/increment; dtor flag 2 for a member with a
 virtual base (DropPod); a two-base Control sets its second vtable in its own constructor. Cost pattern: haiku for the first pass,
 sonnet for its leftovers, worked: 84% of the attempted functions match. Not integrated yet (no headline gain).
+
+## 2026-11-20, seventeenth session (1): twin jobs 09-12 and the second sonnet pass (one agent at a time)
+Haiku: job09 5 of 20, job10 17 of 21, job11 20 of 20, job12 5 of 7 (all confirmed by `twin_verify.py`). Sonnet pass `left2`
+(40 leftovers of job06, 08-12, built by the new `scripts/twin_leftovers.py`): 18 claimed, **16 confirmed** (602 B); not confirmed:
+0x40a1ac (memset form) and 0x4c4fb0 (void helper), not looked into. Twin run total: **192 of 237 functions SAME-SHAPE** (not
+integrated, no headline gain). Fixes found (sonnet): switch with `default` first (0x49be10, 0x430318); case order matters in
+processEvent/processQuery; a call result in its own statement first (0x66c734 getLocked); two-base Control ctors with the derived
+class overriding the virtuals. The 22 still DIFF are register choice: four-argument forwarders copying this/sio/a into ebx/esi/edi
+(6, 53.3%), stack argument kept in ebx (0x5a3a94, 0x4bec80), pointer kept in ebx/esi across a call (0x407854, 0x557d4c), ecx vs edx
+(0x4faedc, 0x4faec8), dtor delete-flag spill (0x404988), an extra vptr store in HudMtr dtors (0x45b6c0, 0x45b1bc, 98.2%), an
+unexplained frame (0x66da7c). Names are guesses.
