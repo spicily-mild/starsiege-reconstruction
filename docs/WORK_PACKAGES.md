@@ -69,6 +69,12 @@ Gate per class: a PROGRESS_LOG entry with the counts (functions written, exact, 
 ALL CHECKS PASSED with the partial files it added, `second_tier.py` rerun. Stop rule: per function two rounds of variants that
 do not move the first difference; the class is finished when every function is exact, `functional` (rule G1, in the log) or
 at its stop. Do not hold a class open for its last stubborn functions.
+**The `functional` status (rule G1, 2026-11-18; plan §9a):** a function is `functional` when (1) its recon C++ compiles with the
+calibrated flags, (2) `scripts/funcdiff.py OBJ SYM ADDR -S` shows no added, removed or changed instruction other than register
+choice, stack slot and instruction order inside one basic block, or else each remaining hunk is explained in the recon comment,
+(3) the call targets and member offsets equal retail's, and (4) the reason it does not byte-match is in the recon comment and in
+`match_status.csv` column `last_fail_class`. Add a row to `tables/functional.csv` (`addr, file, reason, checked`);
+`check_state --full` sets the status. It is never counted as matching.
 
 ### S2. Missing-code scan (from the simCoordDB lesson, seventeenth session: +9,148 B)
 For every DIFF function of an unswapped recon file compare instruction counts under `funcdiff.py -s`; where retail has more,

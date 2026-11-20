@@ -2447,3 +2447,10 @@ Asked to review everything and then to fix what the review found. What changed, 
   `twin-matcher` says how haiku is chosen. Notes of the day in MATCHING_BUILD_PLAN §0a and at the top of PRESERVATION_PLAN.
 - **Found stale, not fixed:** `tables/tu_report.csv` is of 2026-11-18 (the figures line now shows its date; cheap list, blocker);
   the "about 10 sessions left" count was never lowered (owner to confirm the number).
+
+## 2026-11-20, eighteenth session (2): seven rules agreed by the owner, written into CLAUDE.md
+One order of work (STATUS "Next" only); `docs/STATUS.md` replaces `docs/HANDOFF.md` as the file to keep current; a Starsiege-only
+class is closed when every function is exact, `functional` or at its stop rule (the headline rule is unchanged); nothing that cost
+tokens lives only in `work/`; tools get a measured gate and two rounds; cheapest agent model that passed a pilot, one at a time;
+the handoff lowers "Sessions left" and the end state starts at two. The `functional` rule (G1) is back in WORK_PACKAGES (S1): the
+rewrite had left the plan's and the skill's pointer to it dangling. Owner deferred the backup location and the session count.

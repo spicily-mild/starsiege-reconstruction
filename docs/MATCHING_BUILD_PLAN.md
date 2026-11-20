@@ -239,7 +239,7 @@ Full matching may never be reached (§8). Each tier below is useful on its own, 
 | V4 | byte-identical `.text`, then the whole exe outside the uninitialised-byte mask | M7 |
 For the owner's goal (preserve the developers' work), V3 is worth more than the last few percent of V4: when a Starsiege-only function resists byte matching, a readable,
 behaviour-checked version with a recorded `functional` status beats no version at all. Keep the rule "only 100% counts as matching"; `functional` is a separate status, not partial credit.
-The checkable rule for `functional` (2026-11-18): `WORK_PACKAGES.md` G1.
+The checkable rule for `functional` (2026-11-18): `WORK_PACKAGES.md` S1 (rule G1).
 
 ## 10. What f3decomp contributes (checked 2026-11-16)
 

@@ -17,5 +17,5 @@ for l in rd('tools/swaps.txt').splitlines():
 print('== exchange'); print('\n'.join('  ' + l[:150] for l in run('python3', '-I', 'scripts/exchange_check.py', '/mnt/c/starsiege_exchange', '--me', 'reconstruction').splitlines()[-4:]))
 print('== next targets (Tribes back-ports)'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/next_targets.py').splitlines()[:6]))
 print('== Starsiege-only queue'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/class_queue.py', '--top', '5').splitlines()))
-m = re.search(r'\*\*Pending owner questions:\*\*(.*?)\*\*Owner reminders', st, re.S)
+m = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*Owner reminders', st, re.S)
 print('== pending owner questions'); print('  ' + re.sub(r'\s+', ' ', m.group(1))[:600] if m else '  (none found)')

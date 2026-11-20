@@ -31,7 +31,7 @@ confidence until a string, a script or a patch note confirms it.
    `scripts/funcdiff.py OBJ SYM ADDR -s`: read the FIRST `+` hunk before anything else (a 1999 test or call the draft lacks
    looks like a register puzzle further down; simCoordDB, seventeenth session). `scripts/try_variants.py` for spellings.
    **Stop rule: two rounds of variants that do not move the first difference: leave the function, note what differs in the
-   recon comment, go on.** It still counts in the second tier if it is exact, and as `functional` (WORK_PACKAGES G1 rule,
+   recon comment, go on.** It still counts in the second tier if it is exact, and as `functional` (the rule in WORK_PACKAGES S1,
    `tables/functional.csv`) if only register choice, stack slots or order inside a block differ.
 7. **Integrate what matches.** Whole file exact: `port_file.py NAME --apply`, then `tools/check_state --full`. Otherwise cut
    partial files `<file>_pN.cpp` at function starts (`docs/HARNESS.md`, section "Partial files": a part's literals must end on a
