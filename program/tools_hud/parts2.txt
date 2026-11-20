@@ -1,0 +1,2 @@
+[('p1','52554c',['52554c','525694'],'0x52554c-0x525718 (HudMtrSelectPopUp setItems, slot 67)'),
+ ('p2','525a68',['525a68','525a6c'],'0x525a68-0x525a70 (HudMtrSelectPopUp slots 64, 66)')]

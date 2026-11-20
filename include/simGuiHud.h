@@ -103,7 +103,7 @@ public:
    HudBaseCtrl();
    virtual bool onAdd();
    virtual void onRemove();
-   virtual void hudSlot62();
+   virtual bool hudSlot62(Point2I);
    virtual void hudSlot63(Point2F);
    virtual void hudSlot64();
    virtual void hudSlot65(int);
@@ -299,6 +299,63 @@ public:
    void layoutLines();                                   // 0x523df0 (GUESS 0.2)
    TextWrap *nextLine(Control::iterator *cursor, int y);  // 0x5241a8 (GUESS 0.2)
    void updateLines(HudStatusList *list);                         // 0x524284 (GUESS 0.2)
+};
+
+
+// ---- second half (0x5244d4-0x52962c) ----
+// Three Starsiege-only widgets that HudMtrSelectPopUp creates (constructors at 0x50b8a0, 0x50bdd0, 0x50ba2c, in files not reconstructed here;
+// sizes from the `push` before operator new, offsets from the code of HudMtrSelectPopUp; names GUESSES 0.2). Only the members used are named.
+class HudPopWidget : public ActiveCtrl
+{
+public:
+   char padW[0x1e8 - 0x1bc];
+   Point2I sizeA;                   // 0x1e8
+   char padW2[0x204 - 0x1f0];
+   Point2I sizeB;                   // 0x204
+};
+class HudPopTitle : public HudPopWidget      // 0x27c B (constructor 0x50b8a0)
+{
+public:
+   char padT[0x278 - 0x20c];
+   Int32 textTag;                   // 0x278 (setter 0x50b8d4)
+   HudPopTitle();
+   void setTextTag(Int32 tag);
+};
+class HudPopList : public HudPopWidget       // 0x27c B (constructor 0x50bdd0)
+{
+public:
+   char padL[0x27c - 0x20c];
+   HudPopList();
+};
+class HudPopItem : public HudPopWidget       // 0x284 B (constructor 0x50ba2c)
+{
+public:
+   char padI[0x284 - 0x20c];
+   HudPopItem();
+   void setItemTag(Int32 tag);      // 0x50ba94
+};
+
+// retail: HudMtrSelectPopUp 704 B (0x2c0), base HudMtrCtrl, 82 slots; ctor 0x525354.
+class HudMtrSelectPopUp : public HudMtrCtrl
+{
+private:
+   typedef HudMtrCtrl Parent;
+public:
+   Int32 padX[2];                   // 0x298 (2, 4)
+   Int32 padY[2];                   // 0x2a0 (1, 2)
+   Point2I dims[2];                 // 0x2a8 (0x78,0xb) (0xa5,0xe)
+   HudPopTitle *titleCtrl;          // 0x2b8
+   HudPopList *listCtrl;            // 0x2bc
+
+   HudMtrSelectPopUp();
+   virtual bool onAdd();
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   virtual bool hudSlot62(Point2I p);
+   virtual void hudSlot64();
+   virtual void hudSlot65(int);
+   virtual void hudSlot66();
+   virtual void hudSlot67();
+   void setItems(Vector<Int32> items);          // 0x52554c (GUESS 0.2)
 };
 
 };
