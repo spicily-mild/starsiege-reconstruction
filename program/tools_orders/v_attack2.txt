@@ -1,0 +1,14 @@
+@@ old
+   orderFlags.clear(ORD_HoldPosition);
+   orderFlags.clear(ORD_HoldFire);
+   pushAttack(ev->targetId);
+@@ A
+   getOrderFlags().clear(ORD_HoldPosition);
+   getOrderFlags().clear(ORD_HoldFire);
+   pushAttack(ev->targetId);
+@@@ recon/include/vehicleOrders.h
+@@ old
+   bool isFlagged() const { return flags5d8.test(1); }
+@@ A
+   bool isFlagged() const { return flags5d8.test(1); }
+   BitSet32 &getOrderFlags() { return orderFlags; }

@@ -1,0 +1,28 @@
+@@ old
+         Point3F d = q.pos;
+         d -= getTransform().p;
+         float len = d.len();
+@@ A
+         const Point3F &p = getTransform().p;
+         Point3F d = q.pos;
+         d -= p;
+         float len = d.len();
+@@ B
+         const Point3F &p = getTransform().p;
+         Point3F d = q.pos;
+         d.x -= p.x;
+         d.y -= p.y;
+         d.z -= p.z;
+         float len = d.len();
+@@ C
+         const Point3F &p = getTransform().p;
+         Point3F d = q.pos;
+         d.x = d.x - p.x;
+         d.y = d.y - p.y;
+         d.z = d.z - p.z;
+         float len = d.len();
+@@ D
+         const Point3F &p = getTransform().p;
+         Point3F d = q.pos;
+         (d.x -= p.x, d.y -= p.y, d.z -= p.z);
+         float len = d.len();

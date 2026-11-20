@@ -1,0 +1,13 @@
+@@ old
+   int s = (orderSpeed = ev->speed);
+   if (nav->unk78 == 0)
+      nav->speed = s;
+@@ A
+   orderSpeed = ev->speed;
+   nav->setSpeed(orderSpeed);
+@@ B
+   int s = ev->speed;
+   orderSpeed = s;
+   nav->setSpeed(s);
+@@ C
+   nav->setSpeed(orderSpeed = ev->speed);

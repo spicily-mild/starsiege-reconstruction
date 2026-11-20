@@ -1,0 +1,34 @@
+@@ old
+   if (ev->targetId == id)
+      return false;
+   orderFlags.clear(ORD_HoldPosition);
+   orderFlags.clear(ORD_HoldFire);
+   OrderAttack *o = new OrderAttack;
+   o->type = ORD_Attack;
+   o->target = ev->targetId;
+@@ E
+   if (ev->targetId == id)
+      return false;
+   orderFlags &= ~ORD_HoldPosition;
+   orderFlags &= ~ORD_HoldFire;
+   int tgt = ev->targetId;
+   OrderAttack *o = new OrderAttack;
+   o->type = ORD_Attack;
+   o->target = tgt;
+@@ F
+   if (ev->targetId == id)
+      return false;
+   orderFlags &= ~ORD_HoldPosition;
+   orderFlags &= ~ORD_HoldFire;
+   OrderAttack *o = new OrderAttack;
+   o->type = ORD_Attack;
+   o->target = ev->targetId;
+@@ G
+   if (ev->targetId == id)
+      return false;
+   (orderFlags &= ~ORD_HoldPosition);
+   (orderFlags &= ~ORD_HoldFire);
+   int tgt = ev->targetId;
+   OrderAttack *o = new OrderAttack;
+   o->type = ORD_Attack;
+   o->target = tgt;

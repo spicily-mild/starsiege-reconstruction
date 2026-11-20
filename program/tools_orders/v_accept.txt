@@ -1,0 +1,28 @@
+@@ old
+bool Vehicle::OrderFormation::accept()
+{
+   vehicle->orders.push_back(this);
+   return true;
+}
+@@ A
+bool Vehicle::OrderFormation::accept()
+{
+   Order *self = this;
+   vehicle->orders.push_back(self);
+   return true;
+}
+@@ B
+bool Vehicle::OrderFormation::accept()
+{
+   Order *self = this;
+   Vehicle *v = vehicle;
+   v->orders.push_back(self);
+   return true;
+}
+@@ C
+bool Vehicle::OrderFormation::accept()
+{
+   Vector<Order *> &list = vehicle->orders;
+   list.push_back(this);
+   return true;
+}
