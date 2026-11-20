@@ -9,8 +9,8 @@ best = {}
 for r in csv.DictReader(open('work/bsim/similar.csv')):
     a, m, s = int(r['addr'], 16), int(r['match_addr'], 16), float(r['similarity'])
     if s < MIN or a not in st or m not in st or st[a]['status'] != 'unstarted' or st[m]['status'] != 'matching': continue
-    if a not in best or s > best[a][0]: best[a] = (s, m, float(r['significance']))
-rows = sorted(((int(st[a]['size']), a) + v for a, v in best.items()), reverse=True)
+    if a not in best or s > best[a][0]: best[a] = (s, m, float(r['significance']), int(r['size']))   # Ghidra's function size: a table row can hold several functions
+rows = sorted(((v[3], a) + v[:3] for a, v in best.items()), reverse=True)
 tot = sum(r[0] for r in rows); print('%d unstarted functions (%d B) have a matching near-twin at similarity >= %.2f' % (len(rows), tot, MIN))
 print('by size: <=64 B: %d B in %d | 65-256: %d B in %d | >256: %d B in %d' % tuple(x for lo, hi in ((0, 64), (65, 256), (257, 1 << 30)) for x in (sum(r[0] for r in rows if lo <= r[0] <= hi), sum(1 for r in rows if lo <= r[0] <= hi))))
 print('by class run:'); c = collections.Counter(); [c.update({st[r[1]]['tu'][:48]: r[0]}) for r in rows]

@@ -226,3 +226,8 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `python3 -I scripts/comdat_order.py OBJ [SUBSTRING]`: communal order in an object (template emission order, BORLAND_QUIRKS O4).
 - `python3 -I scripts/swaps.py park NAME "reason" | unpark NAME | list`: park or unpark a tools/swaps.txt line (then run check_state --full).
 - **BSim (Ghidra, local, 2026-11-19):** `tools/bsim_build` (about 40 s; H2 database `work/bsim/retail`, no server) then `tools/bsim_similar [thresh] [minsize]` (about 50 s; `scripts/bsim/SimilarFunctions.java`, headless) writes `work/bsim/similar.csv` (function pairs inside retail 1.000). `python3 -I scripts/sibling_finder.py [MIN_SIM] [--csv OUT]` joins it with the status table: unstarted functions that have a `matching` near-twin. Not signed: the two giant consoleCallbacks and one vfunc (decompiler errors).
+- **Twin jobs for cheap agents (2026-11-19):** `scripts/twin_jobs.py work/bsim/siblings_090.csv --min 0.99` writes work/twins/jobs/jobNN.md
+  (about 20 functions each, the twin's recon source pasted in, the target's decompilation; template instances skipped: they come with
+  their file). Agent `twin-matcher` (model sonnet, `.claude/agents/twin-matcher.md`) works one job with `scripts/try_func.py SRC SYMBOL
+  0xADDR SIZE` (verdict line: COMPILE-ERROR / NO-SYMBOL / SAME-SHAPE / DIFF) and appends to work/twins/results.csv. SAME-SHAPE is
+  function-level only (call/data targets unchecked); integration into recon/ files is a later, stronger pass.
