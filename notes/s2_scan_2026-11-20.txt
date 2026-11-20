@@ -1,0 +1,38 @@
+file               function                                       addr    ours   ret delta  hk  first + (retail)                         | first difference
+simVolumetric      @SimVolumetric@BoxRenderDmlImage@drawCube$qqrr 65e618   695   999   304   1                                           | b0d  (bad) db 0xbc                          | 65f215  mov esp, 0x56532
+NullNet            @DNet@NULLTransport@process$qqrv               66adc4    50   127    77   4  66adc7  add esp, -0x28                   | | 66adc7  add esp, -0x28
+NullNet            @DNet@NULLTransport@connect$qqrpxc             66abf0    26    95    69   1  66abf2  mov esi, eax                     | 1  mov ebx, eax                           |
+NullNet            @DNet@NULLVC@$bdtr$qqrv                        66b018    26    43    17   1  66b028  mov eax, dword ptr [ebx + 0xa8]  | | 66b028  mov eax, dword ptr [ebx + 0xa8]
+simGuiFancyList    @SimGui@GuiFancyList@renderColumn$qqrp10GFXSur 4f953c   257   267    10   8  4f9556  mov edx, dword ptr [ebp + 8]     | 14  mov eax, dword ptr [ebp + 8]           | 4f9550  mov eax, dword pt
+simGuiFancyList    @SimGui@GuiFancyScrollList@resizeChildren$qqrv 4fa0c4   129   134     5   3                                           | 9  mov edx, dword ptr [ebx + 0x1b0]       | 4fa0cd  mov eax, dword ptr
+NullNet            @DNet@NULLTransport@send$qqrpxcpuci            66acf4    30    33     3   1  66ad1e  mov eax, dword ptr [edx]         | | 66ad1e  mov eax, dword ptr [edx]
+simVolumetric      @SimVolumetric@inspectRead$qqrp7Inspect        6600a0   210   212     2   1                                           | 2fe  (bad) db 0x80                          | 6603d1  add byte ptr [ea
+NullNet            @DNet@NULLTransport@deactivate$qqrv            66abe8     1     3     2   1  66abe8  xor eax, eax                     | | 66abe8  xor eax, eax
+PlayerManager      @PlayerManager@missionStart$qqri               41cac8   149   149     0   1  41cbeb  mov dword ptr [esp + 0x24], ecx  | 111  xor edx, edx                           | 41cbd9  xor ecx, ecx
+PlayerManager_wpmc @PlayerManager@chooseTeam$qqruc                41ccc0    73    73     0   0                                           | identical under -s
+PlayerManager_wpmc @PlayerManager@startTimeLimit$qqrv             41d9c0   173   173     0   0                                           | identical under -s
+toolPlugin         @ToolPlugin@tbarCallback$qqrip6HWND__uipxc     5a0f18    96    96     0   0                                           | identical under -s
+toolPlugin         @ToolPlugin@FlistToolButtons$qqrippxc          5a17ac   102   102     0   0                                           | identical under -s
+simVolumetric      @SimVolumetric@inspectWrite$qqrp7Inspect       65fce0   263   263     0   0                                           | identical under -s
+simVolumetric      @SimVolumetric@packUpdate$qqrp16Net@GhostManag 6609a8   124   124     0   0                                           | identical under -s
+simVolumetric      @SimVolumetric@write$qqrr8StreamIOii           660cd0   119   119     0   0                                           | identical under -s
+PlayerManager_wpmt @PlayerManager@wait_420710$qqrv                420710    41    41     0   0                                           | identical under -s
+simGuiFancyList    @SimGui@GuiFancyList@findColumnHit$qqr4boolpi7 4f8f0c   151   151     0   2  4f8f14  mov ebx, ecx                     | 7  mov ebx, eax                           |
+PlayerManager_wpms @PlayerManager@sendPreLoadEvent$qqrv           41c51c    62    62     0   0                                           | identical under -s
+PlayerManager_wpmb @PlayerManager@sendReady$qqr4bool              41d818    34    34     0   0                                           | identical under -s
+PlayerManager_wpmm @PlayerManager@missionReset$qqrv               41d86c    90    90     0   0                                           | identical under -s
+PlayerManager_wpmm @PlayerManager@missionEnd$qqrv                 41dbd4    83    83     0   0                                           | identical under -s
+NullNet            @DNet@NULLVC@windowFull$qqrv                   66b00c     3     3     0   1                                           | 0  mov eax, dword ptr [eax + 0x698]       | 66b00c  mov eax, dword ptr
+NullNet            @DNet@NULLVC@receivePacket$qqrpuciul           66b144    11    11     0   1                                           | 8  mov eax, dword ptr [eax + 0x698]       | 66b14c  mov eax, dword ptr
+simGuiFancyList    @SimGui@GuiFancyList@scrollSelectionVisible$qq 4f90a4    70    69    -1   1                                           | 77  mov ecx, dword ptr [esp + 4]           | 4f911b  mov esi, dword pt
+NullNet            @DNet@NULLVC@send$qqrpuciuli                   66b0a4    67    66    -1   2  66b130  xor eax, eax                     | 19  mov eax, dword ptr [ebx + 0x694]       | 66b0bd  mov eax, dword pt
+simGuiFancyList    @SimGui@GuiFancyList@onMouseDown$qqrrx12SimGui 4f830c   150   148    -2   3  4f836f  mov eax, ebx                     | 2  push edi                               |
+simGuiFancyList    @SimGui@GuiFancyList@onRenderColumnHeader$qqrp 4f9914   274   272    -2   1  4f9b19  lea eax, [ebp + edi - 0x130]     | 1ff  mov edi, eax                           |
+simGuiFancyList    @SimGui@GuiFancyList@onRender$qqrp10GFXSurface 4f91e0   280   277    -3   3  4f91e9  mov esi, ecx                     | | 4f91e9  mov esi, ecx
+NullNet            @DNet@NULLTransport@getAddressFromString$qqrpx 66ad48    48    42    -6   1  66ad5d  push esi                         | | 66ad5d  push esi
+PlayerManager      @PlayerManager@processEvent$qqrpx8SimEvent     41e00c  1679  1672    -7  20  41e69e  mov edx, dword ptr [esp + 0x2c]  | 58f  mov edi, esi                           | 41e59b  mov dword ptr [e
+PlayerManager_wpmp @PlayerManager@processEvent$qqrpx8SimEvent     41e00c  1679  1672    -7  20  41e69e  mov edx, dword ptr [esp + 0x2c]  | 58f  mov edi, esi                           | 41e59b  mov dword ptr [e
+NullNet            @DNet@NULLVC@$bctr$qqrpxcp12DNet@Sessionp14DNe 66af68    77    64   -13   3  66af6b  push ecx                         | | 66af6b  push ecx
+NullNet            @DNet@NULLVC@receive_data_from_comm_port$qqrpu 66b1fc    87    47   -40   1  66b1fd  mov ebx, eax                     | | 66b1fd  mov ebx, eax
+NullNet            @DNet@NULLTransport@activate$qqri              66abe0    69     3   -66   1                                           | 0  push ebx                               | 66abe0  mov dword ptr [0x7
+36 functions scanned in 19 files; 9 with retail longer under -s
