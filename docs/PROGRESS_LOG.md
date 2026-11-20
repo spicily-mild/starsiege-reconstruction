@@ -2577,3 +2577,10 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   applyOrderMakeLeader (270 of 312 B: missing code?), removeOrder, OrderGuard::update, OrderAttack accept/update,
   aiUpdateManeuver, nearestGroupMember, OrderRetreat accept/update. `OrderSwing` (guessed) is never constructed: no vtable.
   Names: carried from code analysis, kept (guesses). Second tier 60,199 B. Quirk C32.
+- **Scripting project's tables in the briefs (owner's question, 2026-11-20):** the scripting project's command tables were imported
+  on 2026-11-19 at retail addresses (`tables/command_handlers_retail.csv` 621 cases, 173 with a retail case address;
+  `cs_command_reference_retail.csv` 764 commands with the exe's usage text; `definition_fields_retail.csv`; `code_analysis_names_retail.csv`)
+  but no brief or skill used them. `make_brief.py` now prints a "Script evidence" section from them (command id, case address,
+  usage text with parameter names, field offsets, guessed names); skill `starsiege-only` step 2 says so. First use: the
+  InputConfig range also holds DatabasePlugin (dataStore/dataRetrieve/dataRelease, callback 0x40f51c) and ToggledSystem
+  (0x40eae0), so it is more than one 1999 file. The exchange copy of cs_command_reference is the same 764 rows (no new delivery).

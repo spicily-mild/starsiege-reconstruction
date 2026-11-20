@@ -6,7 +6,10 @@ function of the run. The retail bytes are not copied in: compare with scripts/fu
 usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
-up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file."""
+up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
+Section "Script evidence" (2026-11-20): rows of the scripting project's tables at retail addresses (tables/*_retail.csv from
+retail_tables.py) that fall in the range: console commands with usage text, script argument -> member offset, guessed names.
+Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
 import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ROOT + '/.venv/bin/python'
@@ -44,6 +47,20 @@ o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r i
 o += ['', '## Vtable', '```', run('scripts/class_vtable.py', cls), '```', '', '## Functions in the range (strings, callees)', '```',
       run('scripts/blockmap.py', hex(lo), hex(hi)), '```', '', '## Status rows', '```']
 o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in funcs] + ['```', '']
+def _in(x):
+    try: return lo <= int(x, 16) < hi
+    except (TypeError, ValueError): return False
+def _rows(name): return list(csv.DictReader(open(ROOT + '/tables/%s.csv' % name))) if os.path.exists(ROOT + '/tables/%s.csv' % name) else []
+usage = {r['name']: r for r in _rows('cs_command_reference_retail')}
+cmds = [r for r in _rows('command_handlers_retail') if _in(r['dispatcher_retail']) or _in(r['case_addr_retail'])]
+flds = [r for r in _rows('definition_fields_retail') if _in(r['case_addr_retail'])]
+cans = [r for r in _rows('code_analysis_names_retail') if _in(r['addr_retail'])]
+if cmds or flds or cans:   # scripting project's tables at retail addresses (retail_tables.py); added 2026-11-20
+    o += ['## Script evidence (scripting project tables at retail addresses: command_handlers / cs_command_reference / definition_fields / code_analysis_names)', '```']
+    o += ['cmd %s id %s dispatcher %s case %s  %s' % (r['plugin'], r['command_id'], r['dispatcher_retail'], r['case_addr_retail'] or '?',
+          (usage.get(r['command'], {}).get('usage_text_in_exe') or r['command'])[:150]) for r in cmds]
+    o += ['field %s argv %s -> %s+%s %s %s' % (r['command'], r['argv_index'], r['base'], r['offset'], r['store_type'], r['column_name']) for r in flds]
+    o += ['name %s %s (%s): %s' % (r['addr_retail'], r['name'], r['confidence'], r['evidence'][:120]) for r in cans] + ['```', '']
 bases = [b.split('@')[0] for r in me for b in r['bases'].split(';') if b]
 o.append('## Tribes declarations of the bases')
 for b in bases:

@@ -16,6 +16,10 @@ confidence until a string, a script or a patch note confirms it.
    (`ESBasePlugin::consoleCallback` 47 KB, `DatPlugin::consoleCallback` 32 KB) for the `functional` tier.
 2. **Brief.** `.venv/bin/python -I scripts/make_brief.py CLASS` writes `work/briefs/<CLASS>.md` (RTTI, vtable, strings and callees
    per function, Tribes headers of the bases, Ghidra decompilation). Read it instead of the project.
+   Its "Script evidence" section (since 2026-11-20) lists the console commands handled in the range (command id, case address,
+   the exe's usage text with parameter names), script argument -> member offset rows and guessed names, from the scripting
+   project's tables at retail addresses (`tables/*_retail.csv`, made by `scripts/retail_tables.py`). It names plugins and
+   classes the RTTI does not.
 3. **Decide the file's bounds before writing.** A class run is not the 1999 file. The brief's "File extent" section
    (`scripts/file_bounds.py`) gives the vtable users (a class's first constructor is usually the file start), a lower-bound
    range and how far the file may reach. It is a hint (measured: right or too narrow in 70% of 184 swapped files, too wide in
