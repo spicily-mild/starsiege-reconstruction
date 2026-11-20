@@ -2184,3 +2184,9 @@ job sizes (the status table merges unstarted functions; the run totals were over
 4,918 B); a guessed class name that is a real class with code elsewhere sends that class's vtable slots to the new functions
 (`twin_calls.py OBJ` warns); real bases (`SimEvent`, `Inspect::_write(Type, const long, ...)`) by their exact mangled names;
 port_file needs a `code/` folder; UNPLACED from repeated bytes: swaps line by hand. Names are guesses (files say so).
+
+## 2026-11-20, seventeenth session (4): twin integration batch 3 (haiku, 25 runs)
+**23 swapped, +1,276 B, about 206k tokens; ALL CHECKS PASSED re-run by the lead: 340 swaps lines, 42.568%** (45 twin partial files in
+all, each checked to start at a twin SAME-SHAPE address). Skipped: 0x4e7718 (callers use two names for it), 0x5649a4 (retail uses
+the inline strcpy intrinsic). The batch was first given a wrong address list (the lead wrote it before computing it) and corrected
+by message before it touched anything outside the correct list. Lessons added to `work/twins/integrate.md` (last section).
