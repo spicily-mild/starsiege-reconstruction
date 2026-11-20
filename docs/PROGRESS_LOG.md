@@ -2131,3 +2131,11 @@ Use: haiku for the first pass of a job, sonnet only for haiku's leftover DIFFs, 
 `exchange_check.py` counts 36 phone-like lines in from_reconstruction: all are Sierra/Dynamix support, sales and fax numbers in the
 official patch readmes (data/patches/readmes, 1.002-1.004, .txt and .htm). Owner: "Keep them. Sierra went out of business like 20
 years ago if not more." The phone/address rule protects people; published contacts of defunct companies stay in the original files.
+
+## 2026-11-20, sixteenth session (10): haiku twin run paused after five jobs (owner: one agent, no swarm)
+One haiku agent at a time, each job re-verified with `scripts/twin_verify.py` (source kept in recon/twins, read back):
+job07 12/20 (444 B), job01 9/21 (2,009 B), job03 16/20 (735 B), job04 8/22 (259 B), job05 6/22 (222 B); with sonnet's job02 (22/22):
+**73 of 127 functions SAME-SHAPE, 197 tries; every claim confirmed, none false.** Haiku's rate falls with the job (75% -> 27%); the
+misses are register/call order, float code that Ghidra decompiles as stubs or thunks, and wrong twins (BSim 1.0 on unrelated small
+functions). Paused: the jobs left (06, 08-12) hold small functions (about 600-1,600 B each), so the bytes per run are falling. Next
+choice for the owner: sonnet (one agent) on haiku's 54 leftovers, or the remaining jobs, or stop. Still not integrated (no headline gain).

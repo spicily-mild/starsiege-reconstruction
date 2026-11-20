@@ -7,6 +7,8 @@ p_rastdc/p_scane swapped (owner: mask the 1999 linker leftovers, `tables/linker_
 are not compared in all: 541 + 6,201), simInteriorShape swapped (BCC32 emits template functions in class-instantiation order,
 BORLAND_QUIRKS O4), Starsiege-only queue and briefs (`class_queue.py`, `make_brief.py`), GuiFancyList pilot (41 of 50 functions
 exact, parked: whole file only), missing function starts fixed (918 extra starts), `session_start.py`. Matching 41.145% -> 42.415%.
+**Twin jobs (cheap agents, one at a time, owner 2026-11-19):** 6 of 12 jobs done, 73 of 127 functions SAME-SHAPE (verified, in recon/twins,
+not integrated); paused (PROGRESS_LOG sixteenth (10)). Tools: `twin_jobs.py`, `try_func.py`, `twin_verify.py`, agent `twin-matcher`.
 **Session start in ONE command:** `python3 -I scripts/session_start.py` (figures, last check, parked, exchange, queues, questions).
 Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 **Role (owner, 2026-11-19): this project is the reconstruction agent only (the binaries), one of three peers; the archive handles
