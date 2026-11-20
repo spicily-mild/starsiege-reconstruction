@@ -1989,3 +1989,17 @@ p_rastdc 1,578 nonzero bytes in 0x70dba0-0x70e314 (its code refers to addresses 
 4,623 from 0x7049b8. A fresh link leaves zeros, so the swap fails only on those bytes. **Owner question:** count them as linker
 leftovers (add the ranges to the uninitialised mask, like the 541 header bytes), or write the retail bytes into a private copy as
 initialised data (exact bytes, but not the 1999 text). About 10.9 KB of identical code waits on it.
+
+## 2026-11-19, fifteenth session (9): simInteriorShape: all 72 functions EXACT, parked on communal order
+`simInteriorShape.cpp` (27.7 KB unstarted, a Tribes file outside tu_report because it did not compile): the only compile errors
+were three calls of `TS::Camera::getCC()`. The 1999 camera has no `fCC` (private `recon/include/ts_camera.h`), but retail's three
+callers inline a copy of the top of fTOC, invert it and return the translation by value (a 12-byte temporary): the 1999 header
+had `getCC()` as an inline computing it. Added to the private header; the Tribes lines stay as they are; all 72 functions EXACT,
+code and data whole (`_TEXT 0x677470`, `_DATA 0x715390`). It does not relink yet: the Vector<...> template functions after its
+code (dtor, ctor(short), resize per type) come out in the order PointM, InteriorLink, LightAnimParam, LightThread*, ObjectEntry,
+BSPObjectEntry, BSPNodeEntry; retail has LightThread* first (0x67e0e8, called by the constructor's cleanup and restartLights), the
+rest in the same order; calls from itrrender and shadowRenderImage then land 228 B off. Tried: `LightThreadList` deriving from
+`Vector<LightThread*>` instead of `VectorPtr` in a private itrinstance.h: the functions then came from itrinstance (earlier in the
+link) and everything after simInteriorShape moved -228; reverted. Next idea: what makes Borland emit one template instance before
+the others in a TU (BORLAND_QUIRKS; a probe with two members of different Vector types in both orders, and with a typedef or an
+inline use in an earlier header).

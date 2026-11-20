@@ -8,8 +8,8 @@ Nothing in progress. This session: gOGLSfc, gOGLFn, simLight whole, simObjectPer
 `class_vtable.py`, `reloc_diff.py`; 17 assembler modules swapped in and T1 done after the handoff (PROGRESS_LOG fifteenth (1)-(7)). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 280 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 18:54, 281 swapped files): PASS, identical outside .reloc
+- swaps.txt: 280 active, 6 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-19 19:03, 281 swapped files): PASS, identical outside .reloc
 - from source: 281 files: 1135472 B = 40.93% of game code, 159545 B = 38.09% of game data from source
 - status table: functions: functional 59, lib 701, matching 5985, unstarted 6649
 - status table: BYTES matching: 1141485 of 2774280 reconstructable (41.145%); libraries (linked from the original .lib) 54008 B excluded
@@ -40,6 +40,8 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 
 **Next (in order; value = retail bytes per token).** The easy Tribes back-ports are used up (`next_targets.py`: what is left is
 PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
+0. **simInteriorShape (27.7 KB, every function EXACT already):** only the order of its Vector template functions differs
+   (PROGRESS_LOG fifteenth (9)); a small probe of Borland's template emission order should settle it.
 1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
    PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
 2. **Assembler leftovers:** p_rastdc and p_scane wait on owner question (4) below (10.9 KB of identical code); then the asm files not
