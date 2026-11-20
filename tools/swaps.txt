@@ -291,3 +291,4 @@ recon/gfx/code/p_rastdc.asm 63fb10
 recon/gfx/code/p_scane.asm 638404
 # all 72 functions EXACT; template order from a typedef of Vector<ITRInstance::LightThread*> in the private itrinstance.h (BCC32 emits template functions in class-instantiation order; scripts/probes/template_order.py)
 recon/common/code/simInteriorShape.cpp 677470 715390
+# parked (GuiFancyList pilot 2026-11-19: 41/50 functions exact, 9 differ by register choice or temporaries (onMouseDown, onMouseUp, findColumnHit, scrollSelectionVisible, onRender, renderColumn, onRenderColumnHeader, GuiFancyScrollList resizeChildren/onPreRender); _DATA whole at 6d9f6c; no partial cut possible: literals end mid-dword at 0x6d9fc6 and the vtables follow the whole file data): recon/simgui/code/simGuiFancyList.cpp 4f7804 6d9f6c

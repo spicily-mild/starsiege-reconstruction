@@ -2050,3 +2050,46 @@ Eight objects now also define the three LightThread* communals; trap 18's automa
 (ESBasePlugin::consoleCallback 47,668 B, DatPlugin::consoleCallback 32,680 B) are single functions (Ghidra: 5,476 decompiled lines
 for the first), not missing function starts; giant switches are no pilot material. Pilot chosen from the queue:
 SimGui::GuiFancyList (0x4f7950-0x4f9f54, 37 functions, 9,732 B, largest 892 B, base SimpleText from Tribes).
+
+## 2026-11-19, sixteenth session (4): GuiFancyList pilot
+Starsiege-only class without a Tribes file, from the brief `work/briefs/SimGui_GuiFancyList.md`. Recon: `recon/simgui/code/simGuiFancyList.cpp`
+(file name a guess, 0.3) and the private header `recon/include/simGuiFancyList.h` (layout evidence in its comment; nothing else includes it).
+- **Extent of the 1999 file:** the GuiFancyList constructor is at 0x4f7804 (before the brief's range; xref of the vtable 0x6da110), and the
+  file goes on with SimGui::GuiFancyScrollList (ctor 0x4f9ee0, 13 functions to 0x4fa788), Vector<Column> template functions
+  0x4fa788-0x4fa870, the inline `sort()` 0x4fa870 and 10 Responder thunks to 0x4fa8c4. Data 0x6d9f6c-0x6da280: `.sae` (O3 header literal),
+  the console formats, three `"..."`, `"$Gui::NoAutoCreate"`, then ScrollList's vtables before GuiFancyList's. `_DATA` already occurs whole at
+  0x6d9f6c. No partial file is possible: the literals end at 0x6d9fc6 (mid-dword) and the vtables come after all of the file's literals, so
+  only the whole file can swap. Parked line in `tools/swaps.txt` (0x4f7804, 0x6d9f6c).
+- **Result:** 50 functions written (whole file), 41 EXACT/CALLS (7,004 of 12,073 B); of the brief's 37 (0x4f7950-0x4f9f54) 30 exact
+  (5,659 of 9,732 B). Not exact (best similarity): onMouseDown 0x4f830c (98% -S: one register, pt.y in edi vs eax), onMouseUp 0x4f8860 (94%,
+  pt.y in eax vs esi), findColumnHit 0x4f8f0c (93% -S: this/col in ebx/esi swapped, loop compare order), scrollSelectionVisible 0x4f90a4 (91%,
+  fixedSize.y not kept in ecx), onRender 0x4f91e0 (87%, updateRect not in esi; drop-marker Point2I built through a pointer local),
+  renderColumn 0x4f953c (frame 0x88 vs 0xa8: retail spills x/top/bottom into separate locals, probably inline-function temporaries; one round),
+  onRenderColumnHeader 0x4f9914 (98.9%: `lea edi,[eax-1]` / `lea eax,[ebp+edi-0x130]` for the truncation loop start),
+  GuiFancyScrollList::resizeChildren 0x4fa0c4 (frame 0x18 vs 0x24, an inline bitmap-array accessor with its own locals), onPreRender
+  0x4fa2dc (80%, one Point2I temporary). Likely next step for several of them: inline accessors in the 1999 headers (`Point2I getScrollPos()`,
+  `setScrollPos(Point2I)`, a GuiScrollCtrl bitmap-width inline) whose by-value parameters and return values make the temporaries retail shows.
+- **Layout found:** fixed column/row counts at 0x2f0 and the column/row scroll at 0x304 are Point2I members (the ctor sets them with
+  `set()`, inspectRead reads 0x2f0 as one Point2I). Column record 0x68 B (width, minWidth, maxWidth, +0xc, name +0x10, id +0x64).
+  Virtuals new in GuiFancyList: slots 66-72 = sort (inline, empty), setSelectedRow, onColumnSelect, onCellSelect (empty), onKeyRepeat
+  (Responder override listed among them), onRenderColumnHeader, onRenderCell. GuiFancyScrollList adds slot 51 (resizeChildren, guess).
+- **Retail 1.000 behaviour worth noting:** the column drag-and-drop `memmove` sizes are one byte short (`n * sizeof(Column) - 1`, both
+  directions, 0x4f8860); the console variables are `<prefix><id> = width`, `<prefix>Pos<id> = index`, `<prefix>Sort`, `<prefix>SortInc`;
+  all three inspector fields use the tag IDITG_ENUMERATE_LIST (1100029).
+- **Compiler forms that mattered** (for BORLAND_QUIRKS through the lead): the order of a relational compare's operands is kept
+  (`numColumns > fixedSize.x ? ...` and `fixedSize.x < numColumns ? ...` load in opposite order; several fixes were only this);
+  `bool r = true; if (!f()) r = false;` gives retail's `mov bl,1 / test / jne / xor ebx,ebx` where `bool r = f();` does not;
+  `if (a >= b) return false; return true;` gives `jl / xor eax,eax / ret / mov al,1` where `return a < b` gives `setl`; a named temporary
+  (`int n = last - m - 1; if (n > 0)`, `int w = c.width; x += w;`, `int delta = ev.x - down.x;`) changes register choice or the evaluation
+  order of `+=`; switch bodies laid out as retail when the source order was (ClickingColumn, ResizingColumn, DraggingColumn).
+- **Names (all guesses, 0.3 unless said):** file simGuiFancyList.cpp; members sortColumn, numColumns, cellHeight, headerHeight, fixedSize,
+  columns, numRows, selectedRow, scrollPos, mouseState, mouseColumn, mouseDownPt, hSortBmp, hReposBmp, sortKey, sortIncreasing, resizeMin,
+  resizeMax, resizingFixed, resizeStartWidth, varPrefix, dropColumn, dropPos, headerColor, headerLineColor, gridColor, sortBmpTag,
+  reposBmpTag; functions saveColumns 0x4f7a60, loadColumns 0x4f7b44, findColumn 0x4f7ccc, setNumRows 0x4f7d04, setSelectedRow 0x4f7d5c (0.5),
+  setColumnWidth 0x4f7d80, setColumnLimits 0x4f7de0, fitColumns 0x4f7e44, onColumnSelect 0x4f7fa8, onCellSelect 0x4f7ff8, getScrollArea
+  0x4f801c, getColumnsRect 0x4f805c, getRowsRect 0x4f80c0, findDropColumn 0x4f87a4, calcResizeLimits 0x4f8a04, resizeFixedColumn 0x4f8acc,
+  resizeColumn 0x4f8d00, findColumnHit 0x4f8f0c, scrollSelectionVisible 0x4f90a4 (0.4, Tribes ArrayCtrl has the name), getContentExtent
+  0x4f916c, renderColumn 0x4f953c, onRenderCell 0x4f98b8 (0.4), onRenderColumnHeader 0x4f9914 (0.4); GuiFancyScrollList list, scrollCtrl,
+  contentCtrl, lastScroll, lastContentExtent, lastContentPos, headerColor, lineColor, pbaTag, setList 0x4fa070, resizeChildren 0x4fa0c4,
+  setActive 0x4fa2b0; GuiScrollCtrl (verified by RTTI) declared with only a ctor and a bitmap-array accessor (guess). Tag names verified from
+  the 1999 scripts (Gui.Strings.cs: IDCUR_HAND/GRAB/COLUMN_RESIZE, IDFNT_FONTIS_10_4, IDBMP_SORT_ARROW, IDBMP_COLUMN_REPOS, IDPBA_SCROLL).
