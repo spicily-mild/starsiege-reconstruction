@@ -2617,3 +2617,41 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   the HudManager +0x260 member's element type is what decides it. `check_state --full` ALL CHECKS PASSED, 397 files, 43.677% ->
   43.776% (+2,748 B net). The BSS anchor shift (-376 at 0x71d394) seen by triage is in the passing state too (the gate's relocation
   set is equal). Lesson in `backport/traps.md`: pin the copy retail's callers really call; one retail copy per element type.
+
+## 2026-11-20, nineteenth session: review of the first session of Starsiege-only class runs (owner's request)
+**Figures:** headline 42.928% -> 43.776% (+23,528 B in the relink, 355 -> 397 files); second tier 47,766 -> about 60 KB; five
+class runs worked by ONE sonnet `matcher` at a time (seven agent runs), every claim re-checked by the lead.
+**What worked:** sonnet writes Starsiege-only files that match (SaveGame part 1: 26 of 26 in one run); partial files carry most
+of the gain; a fresh agent per class; the lead's single look at the top blocker (compactSlots: `--slots` showed two arrays of
+four); the scripting project's command tables as name evidence.
+**What went wrong, and the fix made:**
+- Agent reports were cut off five times (compiler notes and file lists lost until re-asked). Fix: the full report goes to
+  `recon/notes/reports/`, the reply is 25 lines (`.claude/agents/matcher.md`).
+- The lead retyped the same rules into every prompt and they still slipped: one agent's `--apply` wrote into the real
+  `tools/swaps.txt` (**bug: `port_file.py` ignored `SS_SWAPS` in four places; fixed and tested**), one put its generator in `/tmp`,
+  one called two functions `functional` that are not (funcdiff -S: +3 and +19 instructions), one edited `docs/PROGRESS_LOG.md`.
+  Fix: standing rules in `matcher.md` (model now sonnet), the prompt keeps only the target.
+- The lead accepted each run by hand (diff, grep, port_file per part, merge, check): `scripts/parallel_wrap.py` already does the
+  rebuild, the candidate lines and the `functional` re-check and was not used. Fix: step 3 of the new skill section.
+- Names: the rule asks for a row per guessed name; only SaveGame had them. Fix: `scripts/names_from_recon.py` (score 94 agree,
+  0 differ against the hand-entered SaveGame rows): 185 rows added for Weapon, HUD, orders, InputConfig; 29 slot-number
+  placeholders skipped (HUD meters: better names still wanted), 14 unplaced.
+- A second agent pass over functions at the stop rule returned +644 B (Weapon). Fix: rule in `matcher.md` and the skill: no
+  second pass; the lead takes one look at the function that blocks the most exact bytes.
+- No list said which puzzle frees how much. Fix: `tables/blockers.csv` (exact bytes waiting, blocker, what differs, rounds):
+  SaveGame 7,591 B waits on ONE 327-B function's register choice; simVolumetric 9,142 B on one cause (a 0x74 frame gap in five
+  functions); Weapon's 4,278 B on applyList, where the lead's look found an iterator object on the stack (row in the table).
+- `file_bounds.py`'s range was several 1999 files in three of five briefs. The end markers met are in the skill; putting them in
+  the tool is a cheap-list item (multiplier).
+- The scripting project's tables sat unused in `tables/` for a day (fixed earlier today: "Script evidence" in the brief).
+**Corrections to this session's own entries (claims made without the check):**
+- "The BSS anchor shift (-376 at 0x71d394) is in the passing state too": NOT verified. `relink_triage.py` prints no anchor section
+  when the relink passes; `.text` has 0 differing bytes in the passing state, so every code reference to BSS is right. The shift
+  was seen only in the failing relinks. What triage does list on a pass (`.data` 6,201 and `.rsrc` 156 differing bytes against a
+  verdict of 0 outside `.reloc`) is not explained here: cheap-list item "gate wording check".
+- S2, drawCube: "its 240-byte length difference comes from the 0x74 frame gap (disp8 -> disp32)" is an inference from the diff
+  being empty up to the function's end, not a measured fact.
+**Still open from the review (not done):** verifier on haiku; file-end markers in `file_bounds.py`; token cost per agent run was
+not recorded (the lead does not see an agent's usage: the owner's `/cost` or usage page is the only measure, so "tokens per byte"
+for this session is unknown); agents' new function starts (0x556d10, 0x4966fc, 0x4ac984, 0x4ac9b4, 0x5232f8, 0x5244c4, render
+after 0x65f214) are in the recon files and this log but not in a table (package T1).

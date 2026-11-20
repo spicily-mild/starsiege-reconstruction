@@ -76,6 +76,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
+- `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
 - `near_miss.py`: Disassembly diff of one calibration function
 - `next_targets.py`: Rank the files that are not in the relink yet
 - `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference.

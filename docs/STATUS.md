@@ -1,11 +1,10 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**Handoff (2026-11-20, eighteenth session: review and clean-up, no new matched bytes).** Machine: Windows 11 PC, WSL2 Ubuntu 24.04
-(`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 355 swapped files, identical to
-retail outside `.reloc` (log `work/check_full.log`). Both repos committed, nothing pushed. Nothing in progress. This session
-(PROGRESS_LOG eighteenth): plan re-ordered (Starsiege-only code is the main line), `docs/WORK_PACKAGES.md` and this file rewritten,
-new skill `starsiege-only`, tools `file_bounds.py`, `second_tier.py`, `script_index.py` (`docs/TOOL_INDEX.md`), `make_brief.py`
-starts at the constructor, twin job files and results now kept in `recon/twins/`, agent `splitter` deleted.
+**State (2026-11-20, nineteenth session, not yet handed off): first session of Starsiege-only class runs.** Machine: Windows 11 PC,
+WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full` ALL CHECKS PASSED, figures below.
+Both repos committed, nothing pushed. Worked: SaveGame, Weapon, HUD meters, Vehicle orders, InputConfig (PROGRESS_LOG nineteenth);
+S2 scan done; delinker later-communal rule; session review (`docs/PROGRESS_LOG.md`, "review"): `tables/blockers.csv` ranks the
+matched bytes that wait on one cause; standing agent rules in `.claude/agents/matcher.md`; names by `names_from_recon.py`.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **No session count (owner, 2026-11-20): the end state (WORK_PACKAGES Z1) starts when the owner says so.** Tokens, not time, are the limit: stop a puzzle at its stop
@@ -13,12 +12,12 @@ rule, repetitive work to ONE cheap agent at a time, read tool output as summarie
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 396 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 18:38, 397 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 18:54, 397 swapped files): PASS, identical outside .reloc
 - from source: 397 files: 1213856 B = 43.75% of game code, 176257 B = 42.08% of game data from source
 - status table: functions: functional 61, lib 701, matching 7020, unstarted 6538
 - status table: BYTES matching: 1214460 of 2774280 reconstructable (43.776%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 243 functions, 62140 B; twins (same shape) 100 functions, 5733 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 238 functions, 62484 B; twins (same shape) 100 functions, 5733 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->

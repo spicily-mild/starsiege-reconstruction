@@ -61,6 +61,27 @@ leftovers from `scripts/twin_leftovers.py`); `scripts/twin_verify.py JOB` re-che
 call names from `scripts/twin_calls.py`, results appended to `recon/twins/integrate_results.csv`).
 `work/` is not backed up: anything worth keeping from a job goes to `recon/twins/` (sources, job files, results).
 
+## Working a class with ONE agent (how the 2026-11-20 session ran; sonnet `matcher`, the lead checks)
+1. Lead: queue, brief, a first look at the bounds (what precedes the first constructor, what follows the last vtable user, the
+   brief's "Script evidence"). A brief's `file, at least` range was several 1999 files three times out of five: tell the agent so.
+2. Agent prompt = target range, what is known about the bounds, the brief path, the private header name, nothing else: the
+   standing rules (work folder, no edits outside its files, verdicts, parts, stop rule, gate, report to a file) are in
+   `.claude/agents/matcher.md`. One agent per class, a fresh one per class (a second task in the same agent stopped early).
+3. Lead accepts: `diff` of the agent's swaps copy against `tools/swaps.txt`; `python3 -I scripts/parallel_wrap.py` (rebuilds the
+   new and changed recon files, prints exact/total and the candidate lines, re-checks `functional` claims with funcdiff -S);
+   merge the lines; `tools/check_state --full`; on a failure `relink_triage.py`, then revert or park (never leave it failing).
+   Then `.venv/bin/python -I scripts/names_from_recon.py <draft files>` (names table), `status_update.py`, `second_tier.py`,
+   log entry, a row in `tables/blockers.csv` for the largest exact run that could not go in, commit both repos.
+4. **No second pass by the agent on functions at the stop rule** (Weapon: +644 B for a whole pass). The lead takes ONE look at
+   the function that blocks the most exact bytes (`tables/blockers.csv`), `funcdiff -s` then `--slots` first: compactSlots fell to
+   the frame layout in three variant runs.
+File-end markers seen (use them for bounds): a GUI class ends with nine 8-byte Responder thunks and a 252-byte block; a file's
+template instances (Vector<T> dtor/ctor/resize triples of 48/28/152 B), its static constructor/destructor pair and its type
+descriptors come last; a plugin's commands (`Script evidence`) mark its file; a function called from only one place outside the
+range belongs to the caller's file. Yields that day (bytes into the relink per agent run): SaveGame 7.7 KB, Weapon 3.2 KB in two
+runs, HUD 2.8 + 0.5 + 4.1 KB, Vehicle orders 2.5 KB, InputConfig 3.2 KB (after a delinker rule); about a third of the bytes
+written went in on the first pass, the rest waits in `tables/blockers.csv` and the second tier.
+
 ## Reporting
 The headline counts only code inside swapped files. Function-exact code that is not integrated is the second tier
 (`.venv/bin/python -I scripts/second_tier.py`, table `tables/second_tier.csv`, a line in the STATUS figures block). Report both,

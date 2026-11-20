@@ -131,3 +131,188 @@ addr,name,confidence,evidence
 0x557148,SaveGame::addInventoryName,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
 0x557178,SaveGame::compactSlots,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
 0x557230,SaveGame::promotePilots,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
+0x40c8c0,InputConfig::Plugin::Plugin,30,exact recon (inputConfig); guess from retail use
+0x40c8dc,InputConfig::Plugin::~Plugin,30,exact recon (inputConfig); guess from retail use
+0x40c9b8,InputConfig::Plugin::startFrame,30,exact recon (inputConfig); guess from retail use
+0x40c9bc,InputConfig::Plugin::endFrame,30,exact recon (inputConfig); guess from retail use
+0x40c9c0,InputConfig::Plugin::init,30,exact recon (inputConfig); guess from retail use
+0x40ca3c,InputConfig::Plugin::consoleCallback,30,exact recon (inputConfig); guess from retail use
+0x40cd78,InputConfig::Plugin::getTag,30,exact recon (inputConfig); guess from retail use
+0x40cdc0,InputConfig::Plugin::getBool,30,exact recon (inputConfig); guess from retail use
+0x40ce08,InputConfig::Plugin::getRangeType,30,exact recon (inputConfig); guess from retail use
+0x40ce70,InputConfig::Plugin::addButton,30,exact recon (inputConfig); guess from retail use
+0x40ceb4,InputConfig::Plugin::addAxial,30,exact recon (inputConfig); guess from retail use
+0x40cef8,InputConfig::Plugin::getAction,30,exact recon (inputConfig); guess from retail use
+0x40cf80,InputConfig::Plugin::findAction,30,exact recon (inputConfig); guess from retail use
+0x40cfa8,InputConfig::Plugin::findMapType,30,exact recon (inputConfig); guess from retail use
+0x40cfe4,InputConfig::Plugin::echoTable,30,exact recon (inputConfig); guess from retail use
+0x4943d0,WeaponMount::setShape,30,exact recon (Weapon_p1); guess from retail use
+0x4943ec,WeaponMount::update,30,exact recon (Weapon_p1); guess from retail use
+0x494408,WeaponMount::aim,30,exact recon (Weapon_p1); guess from retail use
+0x494dd0,WeaponMount::getBaseRotation,30,exact recon (Weapon_p1); guess from retail use
+0x494e34,WeaponMount::getLocalTransform,30,exact recon (Weapon_p1); guess from retail use
+0x494ee0,WeaponMount::getTransform,30,exact recon (Weapon_p1); guess from retail use
+0x495058,WeaponMount::WeaponMount,30,exact recon (Weapon_p1); guess from retail use
+0x495174,WeaponMount::setWeapon,30,exact recon (Weapon_p1); guess from retail use
+0x49526c,WeaponMount::getWeaponId,30,exact recon (Weapon_p1); guess from retail use
+0x495280,WeaponMount::setInfo,30,exact recon (Weapon_p1); guess from retail use
+0x4952d4,WeaponArray::canFire,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495328,WeaponArray::groupReady,30,exact recon (Weapon_p1); guess from retail use
+0x495354,WeaponArray::fire,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x49545c,WeaponArray::trigger,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495520,WeaponArray::forceTrigger,30,exact recon (Weapon_p1); guess from retail use
+0x49557c,WeaponArray::fireGroup,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495684,WeaponArray::addToHud,30,exact recon (Weapon_p1); guess from retail use
+0x495794,WeaponArray::applyList,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495af0,WeaponArray::getList,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495b28,WeaponArray::getCount,30,exact recon (Weapon_p1); guess from retail use
+0x495b2c,WeaponArray::writeAmmo,30,exact recon (Weapon_p1); guess from retail use
+0x495bac,WeaponArray::readAmmo,30,exact recon (Weapon_p1); guess from retail use
+0x495c58,WeaponArray::getTotalCost,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495cf0,WeaponArray::getTotalMass,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495d88,WeaponArray::getMaxSize,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495e48,WeaponArray::readSelection,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495e94,WeaponArray::writeSelection,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495f30,WeaponArray::writeIds,30,exact recon (Weapon_p1); guess from retail use
+0x495f6c,WeaponArray::readIds,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495fc8,WeaponArray::clearAll,30,exact recon (Weapon_p1); guess from retail use
+0x496000,WeaponArray::setWeaponAt,30,exact recon (Weapon_p1); guess from retail use
+0x496128,WeaponArray::aimAll,30,exact recon (Weapon_p1); guess from retail use
+0x496168,WeaponArray::updateAll,30,exact recon (Weapon_p1); guess from retail use
+0x496190,WeaponArray::setupClient,30,exact recon (Weapon_p1); guess from retail use
+0x496204,WeaponArray::WeaponArray,30,exact recon (Weapon_p1); guess from retail use
+0x496284,WeaponArray::setSelection,30,exact recon (Weapon_p1); guess from retail use
+0x4962a0,WeaponArray::~WeaponArray,30,exact recon (Weapon_p1); guess from retail use
+0x4962f0,WeaponArray::removeObject,30,exact recon (Weapon_p1); guess from retail use
+0x496330,WeaponArray::onRemove,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496368,WeaponArray::processEvent,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496434,WeaponArray::processQuery,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x4964f4,WeaponArray::configure,30,exact recon (Weapon_p1); guess from retail use
+0x4965e8,WeaponArray::getGroup,30,exact recon (Weapon_p1); guess from retail use
+0x4965f8,WeaponArray::getCurrentWeapon,30,exact recon (Weapon_p1); guess from retail use
+0x49662c,WeaponArray::updateGroupTime,30,exact recon (Weapon_p1); guess from retail use
+0x4966fc,WeaponArray::setCurrentMode,30,exact recon (Weapon_p1); guess from retail use
+0x496714,WeaponArray::getCurrentMode,30,exact recon (Weapon_p1); guess from retail use
+0x496724,WeaponArray::prevInGroup,30,exact recon (Weapon_p1); guess from retail use
+0x496774,WeaponArray::nextInGroup,30,exact recon (Weapon_p1); guess from retail use
+0x4967e0,WeaponArray::selectInitial,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496870,WeaponArray::selectBest,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x4969d4,WeaponArray::inspectRead,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496ad0,WeaponArray::inspectWrite,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496c94,WeaponArray::resetCooldowns,30,exact recon (Weapon_p1); guess from retail use
+0x496ce4,WeaponArray::anyCooldownReady,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496d64,WeaponGroup::WeaponGroup,30,exact recon (Weapon_p1); guess from retail use
+0x496d88,WeaponGroup::setMember,30,exact recon (Weapon_p1); guess from retail use
+0x496d98,WeaponGroup::toggle,30,exact recon (Weapon_p1); guess from retail use
+0x496db0,WeaponGroup::isMember,30,exact recon (Weapon_p1); guess from retail use
+0x496dc0,WeaponGroup::setCount,30,exact recon (Weapon_p1); guess from retail use
+0x496dc4,WeaponGroup::countMembers,30,exact recon (Weapon_p1); guess from retail use
+0x496dec,WeaponGroup::clear,30,exact recon (Weapon_p1); guess from retail use
+0x496dfc,WeaponGroup::setCurrent,30,exact recon (Weapon_p1); guess from retail use
+0x496e14,WeaponGroup::getCurrent,30,exact recon (Weapon_p1); guess from retail use
+0x496e58,WeaponGroup::next,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496ea4,WeaponGroup::prev,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496ef8,WeaponArray::writeFiredMask,30,exact recon (Weapon_p1); guess from retail use
+0x496f2c,WeaponArray::readFiredMask,30,exact recon (Weapon_p1); guess from retail use
+0x496f88,WeaponArray::command,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x49736c,WeaponArray::applyMultiplier,30,exact recon (Weapon_p1); guess from retail use
+0x4973b0,WeaponArray::removeMultiplier,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x497964,Weapon::processEvent,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x497d4c,Weapon::setMount,30,exact recon (Weapon_c); guess from retail use
+0x497d70,Weapon::setNoShape,30,exact recon (Weapon_c); guess from retail use
+0x497d78,Weapon::setFlag65,30,exact recon (Weapon_c); guess from retail use
+0x497d80,Weapon::noProjectileFlag,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x49813c,Weapon::onAdd,30,exact recon (Weapon_c); guess from retail use
+0x49815c,Weapon::onRemove,30,exact recon (Weapon_c); guess from retail use
+0x498188,findWeaponIdByTag,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x4983d0,Weapon::getChargeFraction,30,exact recon (Weapon_c); guess from retail use
+0x49841c,Weapon::setOwner,30,exact recon (Weapon_c); guess from retail use
+0x498420,Weapon::attachToReactor,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x498464,Weapon::detachFromReactor,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x498494,Weapon::update,30,exact recon (Weapon_c); guess from retail use
+0x498540,Weapon::canTrigger,30,exact recon (Weapon_c); guess from retail use
+0x498618,Weapon::trigger,20,"draft, not exact recon (Weapon_c); guess from retail use"
+0x499ff4,Weapon::getReloadTime,30,exact recon (Weapon_c); guess from retail use
+0x49a000,Weapon::getMountTransform,30,exact recon (Weapon_c); guess from retail use
+0x4abbe0,Vehicle::onHostArrived,30,exact recon (vehicleOrders); guess from retail use
+0x4abc20,Vehicle::onNavigationStopped,30,exact recon (vehicleOrders); guess from retail use
+0x4abc30,Vehicle::onLocalNavigationArrived,30,exact recon (vehicleOrders); guess from retail use
+0x4abc90,Vehicle::onLocalNavigationTimedOut,30,exact recon (vehicleOrders); guess from retail use
+0x4abca8,Vehicle::onIssueOrderEvent,30,exact recon (vehicleOrders); guess from retail use
+0x4abe70,Vehicle::applyOrderClear,30,exact recon (vehicleOrders); guess from retail use
+0x4abe9c,Vehicle::applyOrderAttack,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4abf08,Vehicle::applyOrderGuard,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac010,Vehicle::applyOrderFormation,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac1d4,Vehicle::applyOrderSpeed,30,exact recon (vehicleOrders); guess from retail use
+0x4ac1f4,Vehicle::applyOrderRetreat,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac290,Vehicle::applyOrderRotation,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac3bc,Vehicle::applyOrderMakeLeader,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac4f4,Vehicle::applyOrderHoldFire,30,exact recon (vehicleOrders); guess from retail use
+0x4ac578,Vehicle::applyOrderHoldPosition,30,exact recon (vehicleOrders); guess from retail use
+0x4ac5a8,Vehicle::applyOrderCloak,30,exact recon (vehicleOrders); guess from retail use
+0x4ac5f0,Vehicle::applyOrderUseActiveRadar,30,exact recon (vehicleOrders); guess from retail use
+0x4ac650,Vehicle::applyOrderShutDown,30,exact recon (vehicleOrders); guess from retail use
+0x4ac710,Vehicle::applyOrderZigZag,30,exact recon (vehicleOrders); guess from retail use
+0x4ac740,Vehicle::applyOrderAcknowledge,30,exact recon (vehicleOrders); guess from retail use
+0x4ac760,Vehicle::pushOrder,30,exact recon (vehicleOrders); guess from retail use
+0x4ac798,Vehicle::popOrder,30,exact recon (vehicleOrders); guess from retail use
+0x4ac80c,Vehicle::removeOrder,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ac884,Vehicle::OrderFormation::accept,30,exact recon (vehicleOrders); guess from retail use
+0x4ac8b4,Vehicle::OrderFormation::update,30,exact recon (vehicleOrders); guess from retail use
+0x4ac984,Vehicle::OrderSwing::accept,30,exact recon (vehicleOrders); guess from retail use
+0x4ac9b4,Vehicle::OrderSwing::update,30,exact recon (vehicleOrders); guess from retail use
+0x4aca6c,Vehicle::OrderGuard::accept,30,exact recon (vehicleOrders); guess from retail use
+0x4aca9c,Vehicle::OrderGuard::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4acd9c,Vehicle::OrderAttack::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ace84,Vehicle::OrderAttack::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ad060,Vehicle::aiUpdateManeuver,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ad0c8,Vehicle::nearestGroupMember,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ad1e0,Vehicle::nextLiveMember,30,exact recon (vehicleOrders); guess from retail use
+0x4ad238,Vehicle::OrderRetreat::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ad2ec,Vehicle::OrderRetreat::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ad648,Vehicle::updateTopOrder,30,exact recon (vehicleOrders); guess from retail use
+0x4ad684,Vehicle::promoteLeader,30,exact recon (vehicleOrders); guess from retail use
+0x4ad7a0,Vehicle::isFleeing,30,exact recon (vehicleOrders); guess from retail use
+0x51fab4,SimGui::HudMtrWeapDisplay::HudMtrWeapDisplay,30,exact recon (simGuiHud); guess from retail use
+0x51fc10,SimGui::HudMtrWeapDisplay::onAdd,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x520e40,SimGui::HudMtrDamage::HudMtrDamage,30,exact recon (simGuiHud); guess from retail use
+0x522b24,SimGui::HudMtrDamage::onPreRender,30,exact recon (simGuiHud); guess from retail use
+0x522b68,SimGui::HudMtrDamage::onRender,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x522eac,SimGui::HudMtrDamage::drawFlashIn,30,exact recon (simGuiHud); guess from retail use
+0x523010,SimGui::HudMtrDamage::drawFlashOut,30,exact recon (simGuiHud); guess from retail use
+0x5232cc,SimGui::HudMtrDamage::inspectRead,30,exact recon (simGuiHud); guess from retail use
+0x5232d4,SimGui::HudMtrDamage::inspectWrite,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x523438,SimGui::HudMtrTarget::HudMtrTarget,30,exact recon (simGuiHud); guess from retail use
+0x5234fc,SimGui::HudMtrTarget::onAdd,30,exact recon (simGuiHud); guess from retail use
+0x523528,SimGui::HudMtrTarget::onPreRender,30,exact recon (simGuiHud); guess from retail use
+0x523a30,SimGui::HudMtrIntDamage::HudMtrIntDamage,30,exact recon (simGuiHud); guess from retail use
+0x523b24,SimGui::HudMtrIntDamage::onAdd,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x523cec,SimGui::HudMtrIntDamage::onRemove,30,exact recon (simGuiHud); guess from retail use
+0x523df0,SimGui::HudMtrIntDamage::layoutLines,30,exact recon (simGuiHud); guess from retail use
+0x523fa0,SimGui::HudMtrIntDamage::onPreRender,30,exact recon (simGuiHud); guess from retail use
+0x524008,SimGui::HudMtrIntDamage::onRender,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x5241a8,SimGui::HudMtrIntDamage::nextLine,30,exact recon (simGuiHud); guess from retail use
+0x52427c,SimGui::HudMtrIntDamage::updateLines,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x5246b8,SimGui::HudMtrChatRecieve::HudMtrChatRecieve,30,exact recon (simGuiHudChat); guess from retail use
+0x524834,SimGui::HudMtrChatRecieve::onAdd,30,exact recon (simGuiHudChat); guess from retail use
+0x524948,SimGui::HudMtrChatRecieve::onRemove,30,exact recon (simGuiHudChat); guess from retail use
+0x524ad0,SimGui::HudMtrChatRecieve::layoutLines,30,exact recon (simGuiHudChat); guess from retail use
+0x524c48,SimGui::HudMtrChatRecieve::onPreRender,30,exact recon (simGuiHudChat); guess from retail use
+0x524d04,SimGui::HudMtrChatRecieve::onRender,30,exact recon (simGuiHudChat); guess from retail use
+0x524ef8,SimGui::HudMtrChatRecieve::addLine,20,"draft, not exact recon (simGuiHudChat); guess from retail use"
+0x5251dc,SimGui::HudMtrChatRecieve::setChatSize,30,exact recon (simGuiHudChat); guess from retail use
+0x525230,SimGui::HudMtrChatRecieve::processEvent,20,"draft, not exact recon (simGuiHudChat); guess from retail use"
+0x525354,SimGui::HudMtrSelectPopUp::HudMtrSelectPopUp,30,exact recon (simGuiHud2); guess from retail use
+0x525444,SimGui::HudMtrSelectPopUp::onAdd,20,"draft, not exact recon (simGuiHud2); guess from retail use"
+0x52554c,SimGui::HudMtrSelectPopUp::setItems,30,exact recon (simGuiHud2); guess from retail use
+0x525ec8,SimGui::HudMtrTimer::onRemove,30,exact recon (simGuiHudTimer); guess from retail use
+0x525f88,SimGui::HudMtrTimer::layoutLines,30,exact recon (simGuiHudTimer); guess from retail use
+0x52614c,SimGui::hudSetTimer,30,exact recon (simGuiHudTimer); guess from retail use
+0x526248,SimGui::HudMtrTimer::startFromSlot,20,"draft, not exact recon (simGuiHudTimer); guess from retail use"
+0x526428,SimGui::HudMtrTimer::onPreRender,30,exact recon (simGuiHudTimer); guess from retail use
+0x52645c,SimGui::HudMtrTimer::onRender,30,exact recon (simGuiHudTimer); guess from retail use
+0x5265fc,SimGui::HudMtrTimer::addLine,30,exact recon (simGuiHudTimer); guess from retail use
+0x5266ec,SimGui::HudMtrTimer::lineAt,30,exact recon (simGuiHudTimer); guess from retail use
+0x526708,SimGui::HudMtrTimer::nextChild,30,exact recon (simGuiHudTimer); guess from retail use
+0x5269b0,HudTimerEvent::pack,30,exact recon (simGuiHudTimerEvent); guess from retail use
+0x526a34,HudTimerEvent::unpack,30,exact recon (simGuiHudTimerEvent); guess from retail use
