@@ -17,11 +17,11 @@ their requests and serve file requests; decisions about all three are the owner'
 owner: everything is available to all three, read in place or copied (same machine); only nothing from `tribes/`/`recon/` leaves it.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 283 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 03:35, 284 swapped files): PASS, identical outside .reloc
-- from source: 284 files: 1176285 B = 42.40% of game code, 175585 B = 41.92% of game data from source
-- status table: functions: functional 60, lib 701, matching 6704, unstarted 6847
-- status table: BYTES matching: 1176716 of 2774280 reconstructable (42.415%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 284 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 04:46, 285 swapped files): PASS, identical outside .reloc
+- from source: 285 files: 1176546 B = 42.41% of game code, 175585 B = 41.92% of game data from source
+- status table: functions: functional 60, lib 701, matching 6708, unstarted 6843
+- status table: BYTES matching: 1176980 of 2774280 reconstructable (42.425%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report: EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 147, same order as retail: 146
@@ -48,8 +48,10 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
 **Next (in order; value = retail bytes per token; repetitive work goes to ONE cheap agent at a time, owner 2026-11-19).**
 1. **Twin jobs: DONE** (01-12, sonnet passes left1, left2): **192 of 237 functions SAME-SHAPE, verified** (PROGRESS_LOG seventeenth (1)).
    Leftovers are register-choice cases (BORLAND_QUIRKS kind); no further pass planned. New batch: `twin_jobs.py`, then `twin_leftovers.py`.
-2. **Integrate the twin matches** (192 functions SAME-SHAPE in `recon/twins/`, not in the headline): move each into its real file
-   by class run, starting where a run is nearly whole; a whole file must pass `check_state --full`. This is where the bytes count.
+2. **Integrate the twin matches** (192 SAME-SHAPE in `recon/twins/`): `twin_runs.py` shows 165 runs (12.8 KB), almost none next to
+   matching code, so one partial file per run. **Pilot done** (simGuiHudButton_p1, +264 B, PROGRESS_LOG seventeenth (2): callees in
+   swapped files need their real mangled names; literals must start dword-aligned). Next: classify the runs (no literals / no vptr
+   stores first), then a recipe for one cheap agent; each file `check_state --full`.
 3. **GuiFancyList (9 of 50 left, parked):** one bounded try of 1999-style inline `Point2I` accessors (temporaries); then park again.
 4. **E1b PlayerManager whole file (about 36 KB):** processEvent register choice (quirk C25), missionStart; stop after two rounds.
 5. **simVolumetric (35/40), simCoordDB (38/42), toolPlugin (C10):** parked puzzles; only with a new idea.

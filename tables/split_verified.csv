@@ -10,6 +10,7 @@ recon/program/code/PlayerManager_e5.cpp,PlayerManager_e5.obj,0x4223e4,0x4224b8,,
 recon/program/code/PlayerManager_e6.cpp,PlayerManager_e6.obj,0x4224b8,0x42275c,,,2
 recon/program/code/PlayerManager_e7.cpp,PlayerManager_e7.obj,0x42275c,0x42286c,,,2
 recon/program/code/PlayerManager_pl.cpp,PlayerManager_pl.obj,0x42286c,0x422974,,,2
+recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/crc16.cpp,crc16.obj,0x55c710,0x55c744,0x6e968c,0x6e988c,1

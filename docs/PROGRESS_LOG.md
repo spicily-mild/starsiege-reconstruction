@@ -2162,3 +2162,14 @@ class overriding the virtuals. The 22 still DIFF are register choice: four-argum
 (6, 53.3%), stack argument kept in ebx (0x5a3a94, 0x4bec80), pointer kept in ebx/esi across a call (0x407854, 0x557d4c), ecx vs edx
 (0x4faedc, 0x4faec8), dtor delete-flag spill (0x404988), an extra vptr store in HudMtr dtors (0x45b6c0, 0x45b1bc, 98.2%), an
 unexplained frame (0x66da7c). Names are guesses.
+
+## 2026-11-20, seventeenth session (2): first twin integration (pilot), `twin_runs.py`
+`scripts/twin_runs.py`: the 194 twin SAME-SHAPE functions lie in **165 runs (12,764 B)**; only one run (48 B) touches matching code,
+so each run needs its own partial file. Pilot `recon/simgui/code/simGuiHudButton_p1.cpp` (0x50aab4-0x50abbc, HudButton
+write/read/inspectRead/inspectWrite, 264 B, no `_DATA`; file and member names guesses): `check_state --full` **ALL CHECKS
+PASSED, 285 files, 42.415% -> 42.425%**. Rules found: (1) a callee in delinked code takes any name (resolved at retail's fixup
+site), but a callee inside an already swapped file must be declared with its real mangled name, qualifiers included
+(`Inspect::_read(Type, const long, int, void*)`; the relink map `work/retail_relink/x.map` gives the name at an address:
+offset = VA - 0x401000; `strings -a work/m4/FILE.obj` gives the mangled form); (2) the data rule blocks runs whose literals start
+mid-dword (0x4504cc fnLookup: its "::" pool starts at 0x6ba28f); (3) runs with vptr stores (ctors/dtors, e.g. 0x461ddc) need
+the vtables as externals, not emitted: not tried yet. Twin code must be rewritten to the real class/base names on the way in.
