@@ -2454,3 +2454,14 @@ class is closed when every function is exact, `functional` or at its stop rule (
 tokens lives only in `work/`; tools get a measured gate and two rounds; cheapest agent model that passed a pilot, one at a time;
 the handoff lowers "Sessions left" and the end state starts at two. The `functional` rule (G1) is back in WORK_PACKAGES (S1): the
 rewrite had left the plan's and the skill's pointer to it dangling. Owner deferred the backup location and the session count.
+
+## 2026-11-20, nineteenth session: S2 missing-code scan (done, no hit), S1 SaveGame started
+- **S2 (WORK_PACKAGES S2) done in one script:** `scripts/missing_code_scan.py` (new; table of every not-EXACT/CALLS function of
+  the unswapped recon files under `funcdiff -s`: our/retail instruction counts, first `+` line). 36 functions in 19 files; 9 with
+  retail longer; **none is missing 1999 code.** (a) `drawCube` 0x65e618 (+304 insns) is structurally equal; retail's status row
+  (0x65e618, 4,028 B, one `?gap` row) also holds the next function `render` (start after the float literals at 0x65f20b-0x65f214),
+  so it is a missing function start in `tables/match_status.csv`, not missing code; drawCube's 240 B length difference comes from
+  the known 0x74-byte frame gap (disp8 -> disp32). (b) simGuiFancyList `renderColumn` +10, `resizeChildren` +5: spills and
+  register choice (the parked puzzle, nothing new). (c) NullNet (the untouched Tribes copy, B3 back-port) differs everywhere.
+  The rest are frame or register differences, 13 identical under -s. No file unparked. Table: `recon/notes/s2_scan_2026-11-20.txt`.
+  Gate/score of the tool: a scan read by hand, not a classifier (docstring).

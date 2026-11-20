@@ -36,8 +36,7 @@ count only after a read-back from disk (skill `verified-copy`); if `check_state`
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS`, decide the file bounds
    (the brief's "File extent" is a lower-bound hint), layout, whole file, partial swaps. Per function two rounds, then go on.
-2. **S2 missing-code scan** (cheap, once, early: it may unpark files): one script over the not-exact functions of the unswapped
-   recon files (188 exact functions, 47,766 B wait in them), first `+` hunk of `funcdiff -s` per function.
+2. **S2 missing-code scan: DONE 2026-11-20, no missing code** (`scripts/missing_code_scan.py`, PROGRESS_LOG nineteenth).
 3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
    recipe `.claude/skills/starsiege-only/twin-integration.md`.
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
