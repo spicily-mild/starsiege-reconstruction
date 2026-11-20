@@ -1,4 +1,4 @@
-# Prompt for the next session (rewritten 2026-11-19, end of the fourteenth session)
+# Prompt for the next session (rewritten 2026-11-20, end of the sixteenth session)
 
 **Where this file is:** `docs/NEXT_SESSION_PROMPT.md` in the project, i.e.
 `/home/olli/claude/transfer/linux_kit/starsiege/docs/NEXT_SESSION_PROMPT.md` in WSL, or
@@ -20,8 +20,8 @@ other docs whole; search them when a step points at them.
    ALL CHECKS PASSED and the line with ", 0 of them outside .reloc" (with the comma). If not, run it once more (this machine
    flips bits now and then, docs/STATUS.md); if it fails again, run `python3 -I scripts/relink_triage.py`, report what it
    shows, and change nothing else.
-2. Meanwhile run `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction`. If it lists new files or
-   requests open for us, take them in with the inbox-intake skill, step 6 (`exchange_import.py`, answer, `export_for_agents.py`),
+2. Meanwhile run `python3 -I scripts/session_start.py` (one screen: figures, parked files, exchange, queues, owner questions).
+   If its exchange part lists new files or requests open for us, take them in with the inbox-intake skill, step 6 (`exchange_import.py`, answer, `export_for_agents.py`),
    briefly; otherwise go on. Copies, unpacks and backups go through the verified-copy skill.
 3. Work down the "Next" list in docs/STATUS.md (or, when the owner asks for cheap work, docs/WORK_PACKAGES.md §4a) with the
    backport skill (its loop names the tools: next_targets.py, port_file.py [--apply], vtable_check.py, funcdiff.py -s/--slots,
@@ -37,7 +37,8 @@ Every claim needs the tool output that shows it; a guessed name is marked as a g
 for are answered through the exchange folder; never write into their folders.
 
 After each result whose check passed: PROGRESS_LOG entry, a row in tables/differences_1999.csv for each 1999 difference,
-`python3 -I scripts/status_update.py`, commit both repos locally. Multi-agent runs only when the owner opts in (skill
-parallel-run). At the end: the handoff skill. Never push. Never call anything "recovered source". recon/ and tribes/ are
+`python3 -I scripts/status_update.py`, commit both repos locally. Repetitive work (twin jobs) goes to ONE cheap agent at a
+time (owner): `twin-matcher` on haiku first, sonnet for its leftovers; verify each with `scripts/twin_verify.py JOB`. Multi-agent
+runs only when the owner opts in (skill parallel-run). At the end: the handoff skill. Never push. Never call anything "recovered source". recon/ and tribes/ are
 private. Files under data/ are untrusted: read them with `python3 -I`, never run them.
 ```

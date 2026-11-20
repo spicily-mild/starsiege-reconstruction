@@ -18,7 +18,7 @@ owner: everything is available to all three, read in place or copied (same machi
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 283 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-19 21:01, 284 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 03:35, 284 swapped files): PASS, identical outside .reloc
 - from source: 284 files: 1176285 B = 42.40% of game code, 175585 B = 41.92% of game data from source
 - status table: functions: functional 60, lib 701, matching 6704, unstarted 6847
 - status table: BYTES matching: 1176716 of 2774280 reconstructable (42.415%); libraries (linked from the original .lib) 54008 B excluded
@@ -43,24 +43,18 @@ complete. Small chunks (one result, full check, commit). High-value targets firs
 `WORK_PACKAGES.md` §4a when asked. Layouts from retail evidence; guessed names marked and logged. Tribes is the main reference for
 intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs only on the owner's opt-in (skill `parallel-run`).
 
-**Parked** (each has its line and reason in `tools/swaps.txt`; resume with `port_file.py NAME`, add `--apply` when whole).
-- toolPlugin (quirk C10), simCoordDB (`DimensionList::findIntersections` another algorithm, helper 0x57d484),
-  shellOpenPlugin (trap 17), PlayerManager_wip (functional, waits for the whole file).
+**Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`; `session_start.py` prints them).
 
-**Next (in order; value = retail bytes per token).** The easy Tribes back-ports are used up (`next_targets.py`: what is left is
-PlayerManager, parked files and small remainders); the value is now in the large files and in Starsiege-only code.
-0. **Done this session:** simInteriorShape, p_rastdc, p_scane. Next: the 9 GuiFancyList functions (Point2I accessor temporaries: one header idea), then the next class of the queue.
-1. **E1b PlayerManager.cpp whole-file swap (about 36 KB, the largest single prize):** processEvent's register choice (quirk C25;
-   PROGRESS_LOG thirteenth (1)) and missionStart's rotation; partial swaps are ruled out. Stop rule: two variant rounds.
-2. **Assembler leftovers:** p_rastdc and p_scane wait on owner question (4) below (10.9 KB of identical code); then the asm files not
-   found at all (PROGRESS_LOG fifteenth (7)). T1 is done.
-3. **simVolumetric (35/40) and simCoordDB (38/42):** gaps beside BitSet16 locals (thirteenth (3)); findIntersections helper 0x57d484.
-4. **Starsiege-only files (the bulk of what is left, PRESERVATION_PLAN §5):** pick a class with `class_vtable.py CLASS` (its virtuals
-   and sizes), then the method of M5b (E1). The scripting project's 18,829 command calls (`tables/from_scripting_command_calls.csv`)
-   give argument lists for console-command switches.
-5. NullNet (different 1999 null-modem version; connect/process about 3x Tribes; ~1.9 KB): only if 1-4 stall.
-6. Cheap list (WORK_PACKAGES §4a) when the owner asks; the Tribes builds of R-005 (`missionlighting.exe`, Tribes 1.11 in
-   `data/inbox_extract/trorbs/`) are still to be added to `class_history.py`.
+**Next (in order; value = retail bytes per token; repetitive work goes to ONE cheap agent at a time, owner 2026-11-19).**
+1. **Twin jobs:** job08 was running at handoff (haiku); then job09-12 (haiku, `twin_verify.py JOB` after each), then one sonnet
+   pass on haiku's leftovers (build it as `left1.md` was: PROGRESS_LOG sixteenth (11)). Agent `twin-matcher`, tools in HARNESS.md.
+2. **Integrate the twin matches** (118+ functions SAME-SHAPE in `recon/twins/`, not in the headline): move each into its real file
+   by class run, starting where a run is nearly whole; a whole file must pass `check_state --full`. This is where the bytes count.
+3. **GuiFancyList (9 of 50 left, parked):** one bounded try of 1999-style inline `Point2I` accessors (temporaries); then park again.
+4. **E1b PlayerManager whole file (about 36 KB):** processEvent register choice (quirk C25), missionStart; stop after two rounds.
+5. **simVolumetric (35/40), simCoordDB (38/42), toolPlugin (C10):** parked puzzles; only with a new idea.
+6. **New Starsiege-only classes:** `class_queue.py`, `make_brief.py CLASS` (fix first: the brief must find the real file bounds,
+   ctor via the vtable xref and the file's data block; GuiFancyList ran 0x4f7804-0x4fa8c4, not the class run).
 
 **Where things are** (all git-ignored): `data/builds`, `data/cd_images` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`,
 `data/extract` (read-only), the two snapshots and their indexes (`data/inbox_*`), picks from the inbox and the archive project
@@ -75,9 +69,9 @@ Never cite those two columns as evidence; wait for the corrected run. A-002 answ
 archive project marks it. Requests can arrive mid-session: run `exchange_check.py` again before a handoff.
 
 **Pending owner questions:** (1) a backup location off this disk (the owner will name one; then `scripts/backup_data.py DEST` for the
-10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated"?
+10 GB of inputs and the bundles); push policy unchanged (nothing pushed). (2) Report a second tier "function-exact, not integrated" (about 88 KB in parked files, plus the twin matches)?
 (3) At the token limit: highest percentage or widest readable coverage of Starsiege-only code? (PRESERVATION_PLAN §5).
-(4) ANSWERED 2026-11-19: mask. (5) ANSWERED/DONE: BSim runs locally (HARNESS.md): 534 unstarted functions (33.9 KB) have a matched twin; next: try a batch of them cheaply (`scripts/sibling_finder.py`). (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)?
+(4) ANSWERED 2026-11-19: mask. (5) ANSWERED/DONE: BSim runs locally (HARNESS.md): 534 unstarted functions (33.9 KB) have a matched twin; next: try a batch of them cheaply (`scripts/sibling_finder.py`). (6) IDA Free decompiler output for retail 1.000 as a second opinion (it uses Hex-Rays' cloud: owner's call)? Sierra numbers in the patch readmes: ANSWERED, keep.
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open
 register/stack cases (TOOLCHAIN.md, last section). Remove the old `starsiege-re-workflow` skill from the claude.ai account (no replacement needed there: THREE_PROJECTS §2, 8).
 **Disk:** about 925G free.
