@@ -108,7 +108,7 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 ## 8. For the owner to decide
 1. (Decided 2026-11-19: `C:\starsiege_exchange`; the first export is there.)
    Owner, later the same day: the `starsiege-re-workflow` account skill is to be removed (owner's action in the claude.ai
-   settings); the two Tribes zips are approved (R-005); the archive project moves to this machine and the owner will name a
+   settings); the two Tribes zips are approved (R-005); the archive project moves to this machine (done: all three projects share this PC, owner 2026-11-19) and the owner will name a
    backup location; which project runs when is the owner's to delegate; file-loss risks come before token cost (§10).
    Memory test (§10a): deferred by the owner the same day; the verification rules of §10a stay in force.
 2. Overlap decisions 1-9 in §2, as far as they change the other agents' plans (the task pages assume them).

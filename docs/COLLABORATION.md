@@ -69,7 +69,8 @@ Its parts: reconstruction routine in this repo's `CLAUDE.md` and skills; small t
 - **All files available (owner, 2026-11-19, A-002):** every project may read the others' folders in place, read-only, copy what it
   needs into its own folder, and gets every file it asks for, vanilla files first. Forum pages, member lists, admin and ban files are
   public and 30 years old: share them; only evidence of a malicious post found from now on is asked about before sharing.
-- **Never in the exchange folder:** Tribes source or the reconstruction's private C++ (owner's copyright rule, CLAUDE.md).
+- **One machine (owner, 2026-11-19):** all three projects run on this PC, so Tribes source and `recon/` may be read in place by the
+  others too; the copyright rule (CLAUDE.md) is that nothing from them leaves this machine. They are not copied into the exchange.
 - **Nothing is deleted because of the task split**: superseded files go to a `superseded/` folder in their own project.
 
 ## 7. Changing the protocol

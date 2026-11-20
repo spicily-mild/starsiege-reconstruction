@@ -2016,3 +2016,7 @@ posts *in the future* then you should ask before sharing." Forum pages, member l
 never-here list; rule 1 now allows every project to read the others in place and copy (A-002, owner confirmations relayed by the
 archive project); only Tribes source and recon/ C++ stay out. Changed README rules 1 and 8, COLLABORATION §6, THREE_PROJECTS §5
 and §8, AGENT_PLAN_ARCHIVE; answer exported.
+
+## 2026-11-19, fifteenth session (12): one machine
+Owner: all three projects share this machine. README rule 8 and COLLABORATION §6: Tribes source and recon/ may be read in place by
+the other projects; the copyright rule (nothing from them leaves this machine) is unchanged; they are not copied into the exchange.
