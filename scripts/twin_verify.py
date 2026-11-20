@@ -21,7 +21,7 @@ for r in rows:
     cand = ([s for s in syms if '$bdtr' in s and cls in s] if meth.startswith('~') else []) or [s for s in syms if '@%s$' % meth in s] or [s for s in syms if meth and meth in s]
     hit = None
     for sym in cand:                                                  # every candidate: method names repeat across classes
-        for sz in (sizes.get(r['addr'], 0) + d for d in (0, 4, 8, 12)):
+        for sz in (sizes.get(r['addr'], 0) + d for d in (0, 4, 8, 12, 16, 20, 24, 28, 32)):
             v = subprocess.run([PY, '-I', 'scripts/try_func.py', symsrc[sym], sym, r['addr'], str(sz)], capture_output=True, text=True).stdout
             if v.startswith('SAME-SHAPE'): hit = sz; break
         if hit: break
