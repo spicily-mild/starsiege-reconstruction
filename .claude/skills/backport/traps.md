@@ -35,6 +35,11 @@ The file is at its address and a few bytes inside it differ: a constant or a fix
 - The file just before the first moved one **grew**: it lays out communals (inline/template functions) that retail has elsewhere.
   `.venv/bin/python -I scripts/find_pins.py OBJ` prints `tools/communal_pins.txt` lines for them. The linker lays a communal out with the
   FIRST object in link order that defines it (trap 18).
+  Since 2026-11-20 a pin also works when retail's copy lies LATER in link order: `delink_retail.py` drops every pinned name from the
+  swapped objects that define it but do not keep it in their own range. `find_pins.py` suggests the FIRST byte match, which may be
+  the wrong copy: identical template functions (Vector<T> dtors of 4-byte T) have one retail copy per T, so pin the address
+  retail's callers of THIS object really call (`xref.py`), and never pin a name that other swapped files use with another copy
+  (a `Vector<unsigned int>` pin rebound six Tribes files). Two retail copies of one shape = two element types in 1999.
 - The file is **short**: a function was cut off. UNPLACED is not "absent from retail": `work/out1000/functions.csv` merges short
   functions into a neighbour or its constant pool (a 1-byte empty function, a 7-byte one after a float constant). Read tu_report's
   `hint:` lines and the trailing bytes in `funcdiff` before deleting anything (ts_camera: all 6 "missing" functions were there). Trap 15.

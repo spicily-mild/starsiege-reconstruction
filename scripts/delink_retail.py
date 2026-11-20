@@ -343,10 +343,18 @@ for w in swaps: publics.update(w['newpub'])
 # Communal pins (tools/communal_pins.txt: NAME ADDR): communals whose retail copy lies in a delinked part, exported there by name, so the
 # linker uses that copy and discards the swapped objects' communal copies. Needed when a swapped object's communal references them only
 # indirectly (a type descriptor naming its base class's), so no fixup reveals the address (2026-11-18, @$xt$11CMDCallback at 0x404374).
+# Since 2026-11-20 a pinned name is also dropped from the swapped objects that define it (below), whichever comes first in link order.
 if os.path.exists(ROOT + '/tools/communal_pins.txt'):
     for l in open(ROOT + '/tools/communal_pins.txt'):
         f_ = l.split('#')[0].split()
-        if len(f_) == 2 and not any(w['tlo'] <= int(f_[1], 16) < w['thi'] for w in swaps): publics[f_[0]] = int(f_[1], 16)
+        if len(f_) == 2 and not any(w['tlo'] <= int(f_[1], 16) < w['thi'] for w in swaps):
+            publics[f_[0]] = int(f_[1], 16)
+            # Later-communal rule (2026-11-20, InputConfig): ILINK32 lays a communal out with the FIRST object that defines it, so a
+            # swapped object's copy wins over a pinned copy in a delinked part that comes LATER in link order (retail 0x4233d0
+            # Vector<const char*> vs inputConfig at 0x40c8c0). Drop the pinned name from every swapped object that defines it but does
+            # not keep it in its own range: its references then resolve to the delinked copy, as in the 1999 link.
+            for w in swaps:
+                if f_[0] in w['defines'] and f_[0] not in w['kept']: drop_from[w['obj']].add(f_[0])
 if swaps:
     # one boundary pair per swap and section: (lo, next) of its contribution, or a single point when it has none (the startup-record guess,
     # clamped between its neighbours so the chunks stay in order)

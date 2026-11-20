@@ -7,3 +7,8 @@
 @$xt$17VehicleDefinition 418c84
 @$xt$14HercDefinition 418cf4
 @$xt$14TankDefinition 418d4c
+# for inputConfig.cpp: Vector<const char*> dtor/ctor/resize (console.h instantiates them); retail copies 0x4233d0.., LATER in link order
+# in a delinked block: the later-communal rule of delink_retail.py drops them from inputConfig.obj (2026-11-20)
+@%Vector$tpxc%@$bdtr$qqrv 4233d0
+@%Vector$tpxc%@$bctr$qqrs 423400
+@%Vector$tpxc%@resize$qqri 42341c

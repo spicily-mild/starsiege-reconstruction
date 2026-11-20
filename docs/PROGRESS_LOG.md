@@ -2605,3 +2605,15 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   (callback 0x40f51c): later S1 targets. Compiler: `atoi` is a macro calling `atol` 0x6ae17c; header default-argument literals
   (`.dtb`/`.dtf`/`.sae`) open `_DATA`, so include order decides it; communal order follows the declaration order of the static
   Vectors. Names (ButtonDefault, AxialDefault, ActionDefault, ActionMapType) guesses from actionTable.cs and the usage strings.
+- **Later-communal rule in the delinker (owner: "the rule", 2026-11-20):** `delink_retail.py` now drops every name of
+  `tools/communal_pins.txt` (pinned to an address outside all swaps) from the swapped objects that define it but do not keep it in
+  their own range, so a pin works whichever object comes first in link order (before, a swapped object's copy won over a LATER
+  delinked copy: trap 18). Regression: the committed 397 files still pass. Then **inputConfig.cpp swapped** with three pins at
+  retail's real copies (`Vector<const char*>` dtor/ctor/resize 0x4233d0/0x423400/0x42341c, in the PreLoadEvent block): the size
+  difference and 1.2 MB of moved bytes went; 6 bytes remained in `simGuiHud2_p1` (setItems' by-value vector: retail destroys it
+  with its own copy 0x50a204, one of several identical 4-byte-element Vector dtors; it had bound to inputConfig's `Vector<Int32>`
+  0x40d240). Tried element types int (-> 0x4232ec), UInt32 (-> 0x4c5548), unsigned int (fresh name, no address; with a pin at
+  0x50a204 it rebound six Tribes files using that type: 138 B). Stop rule: **simGuiHud2_p1 parked** (460 B), reason in swaps.txt;
+  the HudManager +0x260 member's element type is what decides it. `check_state --full` ALL CHECKS PASSED, 397 files, 43.677% ->
+  43.776% (+2,748 B net). The BSS anchor shift (-376 at 0x71d394) seen by triage is in the passing state too (the gate's relocation
+  set is equal). Lesson in `backport/traps.md`: pin the copy retail's callers really call; one retail copy per element type.
