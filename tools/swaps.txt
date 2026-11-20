@@ -289,4 +289,5 @@ recon/gfx/code/l_raster.asm 645680
 recon/gfx/code/p_rastdc.asm 63fb10
 # 1999 linker leftovers in its dup (?) arrays masked where the relink writes 0 (tables/linker_leftovers.csv; owner, 2026-11-19, question 4)
 recon/gfx/code/p_scane.asm 638404
-# parked (all 72 functions EXACT, code and data whole; the Vector communals after its code are in another order: retail puts Vector<ITRInstance::LightThread*> first (0x67e0e8), ours after LightAnimParam, so calls from itrrender/shadowRenderImage land 228 B off; a VectorPtr->Vector base in itrinstance.h moved the functions into itrinstance instead (tried, reverted)): recon/common/code/simInteriorShape.cpp 677470 715390
+# all 72 functions EXACT; template order from a typedef of Vector<ITRInstance::LightThread*> in the private itrinstance.h (BCC32 emits template functions in class-instantiation order; scripts/probes/template_order.py)
+recon/common/code/simInteriorShape.cpp 677470 715390

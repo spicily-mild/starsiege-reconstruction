@@ -183,6 +183,7 @@ recon/gfx/code/gsdevice.cpp,gsdevice.obj,0x635594,0x635dfc,0x703f14,0x703f6c,4
 recon/gfx/code/g_mem.cpp,g_mem.obj,0x635dfc,0x6363e8,,,1
 recon/gfx/code/g_cds.cpp,g_cds.obj,0x6363e8,0x637418,0x703fbc,0x704128,4
 recon/gfx/code/g_ddraw.cpp,g_ddraw.obj,0x637418,0x638404,0x704128,0x7045a4,3
+recon/gfx/code/p_scane.asm,p_scane.obj,0x638404,0x6393e0,0x7045a4,0x707688,2
 recon/gfx/code/p_txrc.asm,p_txrc.obj,0x6393e0,0x63965c,0x707688,0x7096bc,2
 recon/gfx/code/g_fontrend.cpp,g_fontrend.obj,0x63965c,0x639b08,,,1
 recon/gfx/code/g_point.cpp,g_point.obj,0x639b08,0x639b60,,,1
@@ -197,6 +198,7 @@ recon/gfx/code/writfunc.cpp,writfunc.obj,0x63c2c8,0x63c2e4,,,1
 recon/gfx/code/rn_nontx.asm,rn_nontx.obj,0x63c2e4,0x63c52c,0x7099b4,0x7099c0,2
 recon/gfx/code/rn_nptex.asm,rn_nptex.obj,0x63c52c,0x63d564,0x7099c0,0x7099f4,2
 recon/gfx/code/rn_persp.asm,rn_persp.obj,0x63d564,0x63fb10,0x7099f4,0x70d789,2
+recon/gfx/code/p_rastdc.asm,p_rastdc.obj,0x63fb10,0x6415ac,0x70d78c,0x70e314,2
 recon/gfx/code/p_edge.cpp,p_edge.obj,0x6415ac,0x642a18,0x70e314,0x70e34c,1
 recon/gfx/code/p_funcs.cpp,p_funcs.obj,0x642a18,0x643cf0,0x70e34c,0x70e3b8,4
 recon/gfx/code/p_txcach.cpp,p_txcach.obj,0x643cf0,0x645530,0x70e3b8,0x70e41c,3
@@ -253,6 +255,7 @@ recon/common/code/simShapePlugin.cpp,simShapePlugin.obj,0x675984,0x6759c4,0x7151
 recon/common/code/simShapeGroup.cpp,simShapeGroup.obj,0x6759c4,0x675afc,,,2
 recon/common/code/simShapeGroupRep.cpp,simShapeGroupRep.obj,0x675afc,0x67633c,0x7151a8,0x715270,3
 recon/common/code/simMovingShape.cpp,simMovingShape.obj,0x67633c,0x677470,0x715270,0x715390,1
+recon/common/code/simInteriorShape.cpp,simInteriorShape.obj,0x677470,0x67e968,0x715390,0x7155cc,2
 recon/common/code/simTSShape.cpp,simTSShape.obj,0x67e968,0x67fc60,0x7155cc,0x715704,2
 recon/common/code/shadowRenderImage.cpp,shadowRenderImage.obj,0x67fc60,0x6800e4,,,1
 recon/common/code/esfObjectPersTags.cpp,esfObjectPersTags.obj,0x6800e4,0x680aac,0x715704,0x715de8,17

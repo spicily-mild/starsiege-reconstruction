@@ -2033,3 +2033,14 @@ p_rastdc 0x70dba0-0x70e314); `scripts/delink_retail.py` masks a byte there only 
 difference still fails, and prints how many bytes differ inside them (6,201 = 4,623 + 1,578, exactly the leftovers counted in
 fifteenth (8)). The verdict now also prints the differing ranges as section VAs (first 12). `check_state --full`: ALL CHECKS
 PASSED, 283 files; 41.145% -> 41.336%.
+
+## 2026-11-19, sixteenth session (2): simInteriorShape swapped whole (284 files), template emission order settled
+`scripts/probes/template_order.py` (8 generated TUs): BCC32 5.02 emits template member functions in the order the CLASS template is
+first instantiated; a typedef, a pointer member or a sizeof is enough, the order of calls does not matter (BORLAND_QUIRKS, new O-row).
+Our order (PointM from itrRender.h, InteriorLink from the `InteriorLinkList` typedef, then the members) follows that rule, so the 1999
+headers named Vector<ITRInstance::LightThread*> before itrRender.h. The private `recon/include/itrinstance.h` (copy of Tribes) adds
+`typedef Vector<LightThread*> LightThreadVector;` inside ITRInstance (name and form a guess, 0.5; differences_1999 row). The earlier
+try (LightThreadList deriving from Vector<LightThread*>) was wrong for itrinstance itself: its calls go to Vector<void*>::resize.
+Eight objects now also define the three LightThread* communals; trap 18's automatic drop handles them. New tool
+`scripts/comdat_order.py OBJ [SUBSTRING]` (communal order in an object). `check_state --full`: ALL CHECKS PASSED, 284 files;
+41.336% -> 42.415%.
