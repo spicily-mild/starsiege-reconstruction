@@ -216,3 +216,11 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 | `scripts/class_vtable.py CLASS [OTHER]` | Retail vtable of a class slot by slot beside its base (or OTHER): overridden slots, names, sizes, and slots that fall inside another listed function (the function list is wrong there). Decided the 1999 SimLight. Fifteenth session. |
 | `scripts/reloc_diff.py [EXE]` | Relocation entries only in retail / only in the relink, grouped by target; `relink_triage.py` runs it when the verdict says `same set False`. Found the delinker's missing BSS publics. Fifteenth session. |
 
+
+### Starsiege-only queue and briefs (2026-11-19, sixteenth session)
+- `python3 -I scripts/class_queue.py [--small N] [--top N] [--all]`: untouched class runs ranked by bytes in functions <= 1 KB
+  (754 runs, 1,336,852 B, 767,622 B of it in small functions); large functions (e.g. the 47 KB ESBasePlugin::consoleCallback and
+  32 KB DatPlugin::consoleCallback, single giant switches, NOT mis-split rows) are counted apart.
+- `.venv/bin/python -I scripts/make_brief.py CLASS [START END]`: work/briefs/<CLASS>.md with RTTI, vtable, functions with strings
+  and callees, the Tribes headers of the bases, and the Ghidra decompilation of each function (about 65 KB for 37 functions).
+- `python3 -I scripts/comdat_order.py OBJ [SUBSTRING]`: communal order in an object (template emission order, BORLAND_QUIRKS O4).

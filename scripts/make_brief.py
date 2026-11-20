@@ -1,0 +1,48 @@
+"""Brief for one Starsiege-only class run (plan §6a step 2, file-level as the E1 pilot taught): everything a matcher needs in ONE file,
+so an attempt starts from the brief instead of from the whole project. Written to work/briefs/<CLASS>.md (git-ignored; regenerate).
+Sections: RTTI rows (size, bases, subclasses), the vtable beside its base (class_vtable.py), the run's functions with their strings and
+callees (blockmap.py), Tribes headers that declare the base classes (for structure and names), and the Ghidra decompilation of every
+function of the run. The retail bytes are not copied in: compare with scripts/funcdiff.py / port_file.py after each compile.
+usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]   (START/END default: the class run in tables/class_queue.py's sense)"""
+import csv, os, re, subprocess, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = ROOT + '/.venv/bin/python'
+cls = sys.argv[1]
+def run(*a):
+    p = subprocess.run([PY, '-I'] + list(a), cwd=ROOT, capture_output=True, text=True, errors='replace'); return (p.stdout + p.stderr).rstrip()
+ms = list(csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
+if len(sys.argv) > 3: lo, hi = int(sys.argv[2], 16), int(sys.argv[3], 16)
+else:
+    rr = [r for r in ms if r['tu'].startswith('class:') and r['tu'][6:].split('+')[0] == cls]
+    if not rr: sys.exit('no class run starts with %s; give START END' % cls)
+    rr.sort(key=lambda r: int(r['addr'], 16)); cl = [[rr[0]]]          # rows of a run can be scattered (a stray ctor elsewhere):
+    for r in rr[1:]:                                                    # keep the cluster with the most bytes (gaps under 4 KB)
+        if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
+        else: cl.append([r])
+    rr = max(cl, key=lambda c: sum(int(r['size']) for r in c))
+    lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
+funcs = [r for r in ms if lo <= int(r['addr'], 16) < hi]
+rt = list(csv.DictReader(open(ROOT + '/tables/rtti_classes_retail.csv', newline='', encoding='utf-8', errors='replace')))
+me = [r for r in rt if r['name'] == cls]; subs = [r for r in rt if (cls + '@') in r['bases']]
+o = ['# Brief: %s (retail %#x-%#x, %d functions, %d B; %d unstarted)' % (cls, lo, hi, len(funcs), sum(int(r['size']) for r in funcs),
+     sum(1 for r in funcs if r['status'] == 'unstarted')), '',
+     'Reconstruction rules: CLAUDE.md; method: PROGRESS_LOG tenth session (E1); a partial file needs its data to end dword-aligned.',
+     'Names below that are not `verified` are guesses: mark new names as guesses (confidence) in the recon comment.', '', '## RTTI']
+for r in me + subs: o.append('- %s: %s B, bases %s, vtables %s, type descriptor %s' % (r['name'], r['size'], r['bases'], r['vtables'], r['tpid']))
+o += ['', '## Vtable', '```', run('scripts/class_vtable.py', cls), '```', '', '## Functions in the range (strings, callees)', '```',
+      run('scripts/blockmap.py', hex(lo), hex(hi)), '```', '', '## Status rows', '```']
+o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in funcs] + ['```', '']
+bases = [b.split('@')[0] for r in me for b in r['bases'].split(';') if b]
+o.append('## Tribes declarations of the bases')
+for b in bases:
+    short = b.split('::')[-1]
+    hits = subprocess.run(['grep', '-rlE', r'(class|struct)\s+(DLLAPI\s+)?%s\b[^;]*$' % re.escape(short), 'tribes/darkstar', 'tribes/program',
+                           '--include=*.h'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    o.append('- %s: %s' % (b, ', '.join(hits[:4]) or 'not in Tribes'))
+o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
+for r in funcs:
+    o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']
+os.makedirs(ROOT + '/work/briefs', exist_ok=True)
+path = ROOT + '/work/briefs/%s.md' % cls.replace('::', '_')
+open(path, 'w').write('\n'.join(o) + '\n')
+print('%s: %d functions, %d lines, %d KB' % (os.path.relpath(path, ROOT), len(funcs), len(o), os.path.getsize(path) // 1024))

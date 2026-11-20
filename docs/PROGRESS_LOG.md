@@ -2036,7 +2036,7 @@ PASSED, 283 files; 41.145% -> 41.336%.
 
 ## 2026-11-19, sixteenth session (2): simInteriorShape swapped whole (284 files), template emission order settled
 `scripts/probes/template_order.py` (8 generated TUs): BCC32 5.02 emits template member functions in the order the CLASS template is
-first instantiated; a typedef, a pointer member or a sizeof is enough, the order of calls does not matter (BORLAND_QUIRKS, new O-row).
+first instantiated; a typedef, a pointer member or a sizeof is enough, the order of calls does not matter (BORLAND_QUIRKS O4).
 Our order (PointM from itrRender.h, InteriorLink from the `InteriorLinkList` typedef, then the members) follows that rule, so the 1999
 headers named Vector<ITRInstance::LightThread*> before itrRender.h. The private `recon/include/itrinstance.h` (copy of Tribes) adds
 `typedef Vector<LightThread*> LightThreadVector;` inside ITRInstance (name and form a guess, 0.5; differences_1999 row). The earlier
@@ -2044,3 +2044,9 @@ try (LightThreadList deriving from Vector<LightThread*>) was wrong for itrinstan
 Eight objects now also define the three LightThread* communals; trap 18's automatic drop handles them. New tool
 `scripts/comdat_order.py OBJ [SUBSTRING]` (communal order in an object). `check_state --full`: ALL CHECKS PASSED, 284 files;
 41.336% -> 42.415%.
+
+## 2026-11-19, sixteenth session (3): queue and brief generator for Starsiege-only code (plan §6a steps 1-2)
+`scripts/class_queue.py` and `scripts/make_brief.py` (HARNESS.md, last section). Finding: the two largest rows of the table
+(ESBasePlugin::consoleCallback 47,668 B, DatPlugin::consoleCallback 32,680 B) are single functions (Ghidra: 5,476 decompiled lines
+for the first), not missing function starts; giant switches are no pilot material. Pilot chosen from the queue:
+SimGui::GuiFancyList (0x4f7950-0x4f9f54, 37 functions, 9,732 B, largest 892 B, base SimpleText from Tribes).
