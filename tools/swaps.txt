@@ -391,3 +391,11 @@ recon/program/code/simGuiHud_p6.cpp 523520
 recon/program/code/simGuiHud_p8.cpp 523cec
 recon/program/code/simGuiHud_p9.cpp 5241a8
 recon/program/code/simGuiHud2_p1.cpp 52554c
+recon/program/code/simGuiHudChat_p1.cpp 524834
+recon/program/code/simGuiHudChat_p2.cpp 5251dc
+recon/program/code/simGuiHudChat_p3.cpp 524d04
+recon/program/code/simGuiHudCommand_p1.cpp 527748
+recon/program/code/simGuiHudScoreBoard_p1.cpp 5286a8
+recon/program/code/simGuiHudTimerEvent.cpp 5269b0
+recon/program/code/simGuiHudTimer_p1.cpp 525ec8
+recon/program/code/simGuiHudTimer_p2.cpp 526428

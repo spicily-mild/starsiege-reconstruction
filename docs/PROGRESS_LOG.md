@@ -2553,3 +2553,15 @@ rewrite had left the plan's and the skill's pointer to it dangling. Owner deferr
   array (0x10c-byte slots near 0x72b464) is placed by the linker; retry it. Target helper 0x523884 calls atan2 (0x6ad7cc).
   Compiler: `Point2I p(x,y); p += offset;` keeps retail's add order (a pre-summed form does not); `.set(a,b)` gives paired stores.
   The agent's part generator (was in /tmp) saved to `recon/program/tools_hud/`.
+- **S1 HUD meters, second half (fresh `matcher` on sonnet; lead re-checked):** 8 files swapped, `check_state --full` ALL CHECKS
+  PASSED, 391 files, 43.439% -> 43.586% (+4,080 B). Per class: **HudMtrChatRecieve** 0x5246b8-0x525308, 14 written, 12 exact,
+  parts `simGuiHudChat_p1` 0x524834 (8 functions), `_p3` 0x524d04 (onRender), `_p2` 0x5251dc (setChatSize); ctor exact but out
+  (C30); onPreRender exact but out (uses the static float at 0x6ded90). The agent called addLine 0x524ef8 and processEvent
+  0x525230 `functional`: **not so** (lead, funcdiff -S: retail +3 and +19 instructions), so they are DIFF. "GuiTextFormat" at
+  0x524ef8 is a ChatRecieve member, not a class. **HudMtrTimer** 0x525bac-0x526708: 12 written, all exact, parts `_p1` 0x525ec8
+  (7, with the file-static `timers[3]`) and `_p2` 0x526428 (5); ctor, dtor, onAdd, 0x525e8c, 0x526310, 0x526710 unwritten (ctor
+  or literals in the shared _DATA zone 0x6ded90-0x6df218). **HudTimerEvent** pack/unpack exact, swapped whole
+  (`simGuiHudTimerEvent.cpp`, 0x5269b0). **HudMtrCommand** slots 71/73 (`_p1` 0x527748); rest unwritten. **HudDlgScoreBoard**
+  onAdd (`_p1` 0x5286a8); slot 65 exact but holds the "simCanvas" literal. **HudDlgChat, HudDlgPrefPopUp** not started (need a
+  TextEdit-based control). Headers: `simGuiHud.h` (+mtrInt228), new `simGuiHud2.h`, `simGuiHudTimerEvent.h`. The `.sae` 8-byte
+  `_DATA` in these parts is `SimGameActionMapName` from the shared `simGame.h`, unreferenced, dropped by the relink (O3). Quirk C31.
