@@ -2202,3 +2202,9 @@ onPreRender 0x4fa2dc exact with a named copy (`Point2I p = scroll; list->scrollP
 93.2%, not 100%); onMouseUp 0x4f8860 exact with nested ifs instead of `&&` (BORLAND_QUIRKS C27). No change from 6 + 3 variants of
 onMouseDown (92.0%, pt.y in edi vs retail eax) or 4 of scrollSelectionVisible (90.6%, retail keeps fixedSize.y in ecx from the
 compare). The whole file is needed (no partial cut), so nothing swaps yet; 7 functions left.
+
+## 2026-11-20, seventeenth session (7): PlayerManager processEvent, one round with C27: no gain, stopped
+funcdiff -S 97.1% (23 hunks; compiled 6,736 B vs retail 6,657 B). Each of the six `if (a && b)` in `PlayerManager_wpmp.cpp` turned
+into nested ifs, one at a time (`funcdiff_variants.py`, FDS=1): all 97.1%, no change. The hunks are spill choices (which local
+lives in a register: [esp+0x2c], [esp+0xc4], [esp+0xd0], ebp counters), i.e. C25's register-variable ranking, not the condition form.
+Next idea needed before another round (E1b stop rule): a model of C25's weights (scripts/probes/ra_tests), or another BC 5.0x build.

@@ -54,7 +54,8 @@ intent (nothing from `tribes/` or `recon/` leaves the machine). Multi-agent runs
    Batches paused: about 210 tokens per byte now; B/C runs need a new technique (vtable externals, aligned literal pools).
 3. **GuiFancyList (43 of 50, parked again 2026-11-20):** onPreRender, onMouseUp fixed (C27); left: onMouseDown (pt.y edi vs eax, 2 rounds),
    scrollSelectionVisible (1 round), findColumnHit, onRender, renderColumn, onRenderColumnHeader, resizeChildren. Only with a new idea.
-4. **E1b PlayerManager whole file (about 36 KB):** processEvent register choice (quirk C25), missionStart; stop after two rounds.
+4. **E1b PlayerManager whole file (about 36 KB):** processEvent 97.1% -S, 79 B longer: spill choices (C25). Nested ifs (C27) tried
+   2026-11-20: no change. Needs a C25 model first (`scripts/probes/ra_tests`); missionStart still open.
 5. **simVolumetric (35/40), simCoordDB (38/42), toolPlugin (C10):** parked puzzles; only with a new idea.
 6. **New Starsiege-only classes:** `class_queue.py`, `make_brief.py CLASS` (fix first: the brief must find the real file bounds,
    ctor via the vtable xref and the file's data block; GuiFancyList ran 0x4f7804-0x4fa8c4, not the class run).
