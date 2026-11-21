@@ -25,6 +25,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
      its gate and stop rule there);
    - **Pending owner questions**: open ones only; an answered question becomes a dated decision line and leaves the list.
    `python3 -I scripts/status_update.py --check` warns about the length and answered questions.
+   After a session of class runs: every agent run accepted has its names (`names_from_recon.py`), its starts
+   (`missing_starts.py` + `function_starts.py`) and, when an exact run stayed out, a row in `tables/blockers.csv`.
    If the tables changed, rerun `.venv/bin/python -I scripts/second_tier.py` (about two minutes) before step 2.
    Move paragraphs about earlier sessions into `docs/PROGRESS_LOG.md` instead of stacking them.
 4. **`docs/PROGRESS_LOG.md`**: one dated entry per result: what retail shows, what was inferred, the address, the command that shows it.
@@ -37,6 +39,9 @@ description: End-of-session routine for the Starsiege project - verify the commi
 6a. **Exchange** (since 2026-11-19, `docs/COLLABORATION.md`): if a session changed an exported table or tool, rerun
    `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`; then
    `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. Note new or open requests in STATUS.
+   Script-visible behaviour a class run found (what a command does, a constant, a callback, a file format) is added to
+   `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
+   project anything that may help).
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
 Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;

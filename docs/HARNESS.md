@@ -257,3 +257,24 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/status_update.py` now warns when STATUS is longer than about 60 lines, holds answered questions, or lacks the
   "Sessions left" line; `status_figures.py` dates the `tu_report` line (the table is of 2026-11-18).
 
+## Nineteenth session (2026-11-20): Starsiege-only class runs
+- `scripts/missing_code_scan.py`: the S2 scan (every not-exact function of the unswapped recon files under `funcdiff -s`, instruction
+  counts, first `+` line). A scan read by hand. Run once; rerun when a file is parked with many DIFF functions.
+- `scripts/names_from_recon.py NAME...`: guessed names from recon files into `tables/function_names_recon.csv` (symbol and retail
+  address from `port_file --all`; constructors, destructors, operator=; slot-number placeholders skipped). Score 94 agree, 0 differ
+  against hand-entered rows. `--dry`, `--score`. After every accepted class run.
+- `scripts/make_brief.py`: new section "Script evidence" (console commands with usage text, script argument -> member offset,
+  guessed names) from the scripting project's tables at retail addresses (`tables/*_retail.csv`, `retail_tables.py`).
+- `scripts/function_starts.py`: merges into `tables/function_starts_extra.csv` instead of rewriting; kinds `recon_exact` (exact
+  functions of unswapped recon files, from `tables/second_tier.csv`) and `recon_reported` (by hand after `retdis.py`). Run
+  `missing_starts.py --csv work/ms.csv` first; the next `check_state --full` splits the status rows.
+- `scripts/port_file.py`: honours `SS_SWAPS` (neighbour lookups and `--apply`); before, an agent's `--apply` wrote the real list.
+- `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
+  from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
+  retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).
+- `scripts/export_for_agents.py`: `docs/SCRIPT_FACTS_FROM_RECON.md` and `docs/AI_ORDERS.md` on the list for the scripting project.
+- `tables/blockers.csv` (by hand): exact bytes that wait on one cause, the blocker, what differs, rounds spent. The order for PK.
+- Agents: `.claude/agents/matcher.md` (sonnet; standing rules for a class run; full report to `recon/notes/reports/`),
+  `.claude/agents/verifier.md` (haiku; numbered claims, one line each). `scripts/parallel_wrap.py` is the accept tool for a
+  single agent's run too (rebuild, candidate lines, `functional` re-check).
+- Agents' part generators are kept in `recon/program/tools_hud/`, `tools_orders/`, `tools_inputcfg/` (regenerate parts from a draft).

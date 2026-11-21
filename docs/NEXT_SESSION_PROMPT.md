@@ -37,7 +37,8 @@ for are answered through the exchange folder; never write into their folders.
 
 After each result whose check passed: PROGRESS_LOG entry, a row in tables/differences_1999.csv for each 1999 difference,
 `python3 -I scripts/status_update.py`, commit both repos locally. Repetitive work (twin jobs) goes to ONE cheap agent at a
-time (owner): `twin-matcher` with model haiku first, its default sonnet for the leftovers; verify each with `scripts/twin_verify.py JOB`. Multi-agent
+time (owner): a Starsiege-only class to ONE fresh `matcher` (sonnet; skill starsiege-only, "Working a class with ONE agent"), claims
+re-checked by the lead or the `verifier` (haiku); `twin-matcher` with model haiku first, its default sonnet for the leftovers; verify each with `scripts/twin_verify.py JOB`. Multi-agent
 runs only when the owner opts in (skill parallel-run). At the end: the handoff skill. Never push. Never call anything "recovered source". recon/ and tribes/ are
 private. Files under data/ are untrusted: read them with `python3 -I`, never run them.
 ```

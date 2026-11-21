@@ -2671,3 +2671,7 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   (0x5232f8, 0x5244c4: one-byte `ret` element constructors pushed by the HudMtrDamage and HudMtrIntDamage constructors).
   `check_state --full` ALL CHECKS PASSED; `missing_starts.py`: 0 starts inside a row; function count +27, bytes unchanged
   (43.776%). The step is in the skill's accept routine.
+- **Handoff, nineteenth session (2026-11-20).** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 397 swapped
+  files, identical to retail outside `.reloc`; 43.776% (1,214,460 of 2,774,280 B); second tier 62,484 B in 238 functions (recon
+  files) and 5,733 B in 100 twins. STATUS rewritten (55 lines; Next: S1 classes, then the blockers by `tables/blockers.csv`),
+  HARNESS section for the session's tools, session prompt and handoff skill updated, export refreshed, both repos bundled.
