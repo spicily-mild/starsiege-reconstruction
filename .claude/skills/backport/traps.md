@@ -15,8 +15,9 @@ sections below are ordered the way its report is.
 
 ## Verdict `ILINK32 DROPPED gNN.obj` (trap 17)
 The swap isolated a delinked block that nothing references (dead code or data), and ILINK32 leaves such objects out silently;
-everything after it moves. Park the swap that borders the block (comment it in `tools/swaps.txt` with the reason). How the 1999
-link kept that code is open.
+everything after it moves. **Solved 2026-11-21 (delink1):** `delink.py` gives every delinked part one self-relative keep reference
+to each object after it (on 4 free bytes, bytes unchanged, no .reloc entry; `SS_NO_KEEPREFS=1` turns it off), so the chain from g00
+keeps every object. If the verdict still appears, report it to the toolchain owner instead of parking.
 
 ## Nothing moved, but N bytes differ outside `.reloc` (triage section 2 lists them per file)
 The file is at its address and a few bytes inside it differ: a constant or a fixup target, not layout.

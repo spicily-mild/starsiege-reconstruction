@@ -156,7 +156,7 @@ def prep_swap(sobj, pl):
     spubs = {n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl}
     # communals (Borland virtual segments: inline functions, template members, vtables) that this object is the first to define are placed by
     # the linker right after its _TEXT (code) or _DATA (vtables), dword-aligned; follow the chain found in retail, place them, resolve again
-    comm = obj_externs.layout.communals; kept = []
+    comm = obj_externs.layout.communals; kept = []; outside = {}
     ends = {'_TEXT': pl['_TEXT'] + lens['_TEXT']}
     if lens.get('_DATA') and not pl.get('_DATA'):                       # _DATA base not given: where the object's own _DATA fixups point
         f0, _ = obj_externs.resolve(sobj, pl, pe)
@@ -188,8 +188,16 @@ def prep_swap(sobj, pl):
         grew = False
         for a, n in sorted(at.items()):                                 # a communal of this object found AFTER its code/data was kept by it
             sg = '_TEXT' if TEXT0 <= a < TEXT1 else '_DATA' if DATA0 <= a < DATA1 else None   # (an earlier definer would have placed it before)
-            if sg in ends and a >= pl[sg] + lens[sg]:
-                kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True
+            # Outside-communal rule (2026-11-21, vehicle_m1a): a kept communal continues the chain, i.e. starts at most 3 bytes (dword
+            # alignment) after the end of the object's code/data or of a communal kept before it (measured over the 469 swaps of
+            # 2026-11-21: 1,694 kept communals, every gap 0..3 B). One whose retail copy (located by the object's own fixups) lies further
+            # away was laid out by ANOTHER file of the 1999 link (vehicle_m1a's ESDestroyEvent vtable, descriptor and deleting destructor
+            # at 0x47acb0.., 28 KB on, after vehicle_m1b and others): it does not extend this object's range; its references go to the
+            # retail copy (a public of the delinked part, like any external) and its definition is dropped from the object (below), so
+            # ILINK32 does not lay the object's copy out first. The gap may be filled by communals found by bytes in a later round.
+            if sg in ends and pl[sg] + lens[sg] <= a <= ends[sg] + 3:
+                kept.append(n); pl[n] = a; ends[sg] = max(ends[sg], a + comm[n]); grew = True; outside.pop(n, None)
+            elif sg in ends and a > ends[sg] + 3: outside[n] = a
         if not grew:                                                    # communals this object keeps but never references itself (a later file
             cb_ = obj_externs.communal_bytes(sobj)                       # calls them): find by bytes, only where they continue or fill the chain
             order = {n: k for k, n in enumerate(cb_)}                    # the object's own order of its communals
@@ -240,6 +248,8 @@ def prep_swap(sobj, pl):
     spubs.update({n: pl[n] for n in kept})                              # communal names: references into the object use them
     spubs.update({n: pl[sn] + o for n, (sn, o) in opubs.items() if sn in pl and n not in spubs})   # publics of segments placed above (_BSS): 2026-11-19, gOGLFn
     if kept: print('communals this object defines first (placed after its code/data): %s' % kept)
+    if outside: print('communals this object defines whose retail copy lies outside its range (dropped from it; references go to retail): %s'
+                      % ', '.join('%s %#x' % (n, a) for n, a in sorted(outside.items(), key=lambda x: x[1])))
     if pl.get('_DATA'):
         dlo = pl['_DATA']; dhi = ends['_DATA']; cd = dlo; cb = BSS0 + 4 * ((BSS1 - BSS0) // 8)
         import startup_refs
@@ -262,7 +272,7 @@ def prep_swap(sobj, pl):
     if blo is not None: cb = blo
     found = {n: v for n, v in found.items() if n not in pl}
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
-    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
+    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, outside=dict(outside), blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
         os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
     return swap
@@ -338,7 +348,9 @@ for k, w in enumerate(swaps):
             if n in v['defines']: drop_from[v['obj']].add(n)
 if os.environ.get('DROP_ONLY'):                                         # debugging: drop only from this object ('none': nowhere)
     drop_from = {o: ns for o, ns in drop_from.items() if os.path.basename(o)[:-4] == os.environ['DROP_ONLY']}
-for o, ns in drop_from.items(): print('communals dropped from %s (a later swap keeps them): %s' % (os.path.basename(o), sorted(ns)))
+for w in swaps:                                                         # outside-communal rule (prep_swap): the object's copy goes, retail's stays
+    if w['outside']: drop_from[w['obj']] |= set(w['outside'])
+for o, ns in drop_from.items(): print('communals dropped from %s (a later swap keeps them or retail has them outside it): %s' % (os.path.basename(o), sorted(ns)))
 for w in swaps: publics.update(w['newpub'])
 # Communal pins (tools/communal_pins.txt: NAME ADDR): communals whose retail copy lies in a delinked part, exported there by name, so the
 # linker uses that copy and discards the swapped objects' communal copies. Needed when a swapped object's communal references them only
@@ -403,6 +415,24 @@ else:
     for w in swaps:
         for n, a in w['pubs'].items(): ext2[a] = n                      # references into a swapped object go to its own publics
     for n, a in anchors.items(): ext2.setdefault(a, n)
+    # Keep references (quirk L3, trap 17; 2026-11-21): every listed object is in retail, so the 1999 link kept it (a dead block shared a
+    # live file's object). Each delinked part with bytes references the objects after it up to the next such part (a swapped object by
+    # its first own public, a delinked part by its anchor) through a byte-neutral self-relative fixup (delink.delink_tu keep=), so the
+    # chain from g00 keeps every object and ILINK32 drops none. SS_NO_KEEPREFS=1 turns it off (to reproduce trap 17).
+    keep_for = collections.defaultdict(list); host = None
+    for p_ in parts:
+        if p_[0] == 'SWAP':
+            w = p_[1]; own_ = sorted((a, n) for n, a in w['pubs'].items() if n not in w['defines'])
+            own_t = [x for x in own_ if w['tlo'] <= x[0] < w['thi']]
+            tgt = (own_t or own_ or [None])[0]
+            nhost = host
+        else:
+            rg_ = [lo for lo, hi in p_[1:] if hi > lo]
+            tgt = ('anc_%x' % rg_[0], rg_[0]) if rg_ else None
+            tgt = (tgt[1], tgt[0]) if tgt else None
+            nhost = p_[0] if (p_[1][1] > p_[1][0] or p_[2][1] > p_[2][0]) else host
+        if tgt and host and not os.environ.get('SS_NO_KEEPREFS'): keep_for[host].append((tgt[1], tgt[0]))
+        host = nhost
     objs = []
     for p_ in parts:
         # short file names: ILINK32 misorders objects once the object FILE NAMES add up past some limit (2026-11-17: with 28 swaps named
@@ -422,7 +452,7 @@ else:
         if er: segs.append(S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=er))
         ex = [n for n in exp_names if inr(publics[n])]
         e2 = {a: n for a, n in ext2.items()}
-        objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses)))
+        objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses, keep=keep_for.get(fname, ()))))
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))

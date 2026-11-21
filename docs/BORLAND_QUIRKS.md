@@ -71,7 +71,7 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 |---|---|---|
 | L1 | Objects are laid out in link order in every segment class; a file's code position fixes its data and BSS position. | the relink; `tools/swaps.txt` |
 | L2 | A communal is laid out with the **first** object in link order that defines it, right after that object's code (functions) or data (vtables), dword-aligned. | trap 18; `simGuiConsolePlugin` +52 B |
-| L3 | An object that nothing references is **left out silently** (no message), and everything after it moves. How the 1999 link kept such code is open. | trap 17; `shellOpenPlugin`, -1,884 B |
+| L3 | An object that nothing references is **left out silently** (no message), and everything after it moves. How the 1999 link kept such code is open. **Handled 2026-11-21:** the delinked parts carry keep references (`delink.py`, delink1), so no object is dropped. | trap 17; `shellOpenPlugin`, -1,884 B |
 | L4 | Fixups are processed in object order, which sets the order of `.reloc` entries: real objects reproduce retail's order, delinked blocks do not. | `scripts/reloc_pages.py`, `DELINK.md` |
 | L5 | The output has uninitialised bytes (541-byte mask): compare with the mask, never by raw hash. | `TOOLCHAIN.md` |
 | L6 | Objects after `c0w32.obj+` on the command line are dropped: always use a response file. Long object names past a total limit misorder objects: keep names short. The export name must equal the output file name. | traps 1, 9 |

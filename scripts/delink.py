@@ -107,7 +107,7 @@ class PE:
         return m
     def section(self, name): return next(s for s in self.secs if s[0] == name)
 
-def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), misses=None):
+def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), misses=None, keep=()):
     warnings = warnings if warnings is not None else []
     misses = misses if misses is not None else []
     segs = segments
@@ -200,6 +200,21 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), 
                                   % (s.name, len(stray), s.start + min(stray)))
     if unnamed_rel: warnings.append('rel32 targets outside the TU with no symbol (data decoded as code, or unnamed): %d distinct, %d sites' % (len(unnamed_rel), sum(unnamed_rel.values())))
     delink_tu.unnamed_rel = unnamed_rel
+    # 2b. keep references (quirk L3, docs/BORLAND_QUIRKS.md; 2026-11-21): ILINK32 silently leaves out a listed object that no kept object
+    # references, so a dead block that a swap cuts off (in 1999 it shared a live file's object) vanishes and everything after it moves.
+    # keep = [(NAME, ADDR)]: for each, one self-relative 32-bit fixup to NAME on 4 bytes of this object that carry no other fixup, with
+    # the addend chosen so that the linked bytes are the retail ones (V + site + 4 - ADDR): the bytes do not change and a self-relative
+    # fixup makes no .reloc entry, but the reference keeps NAME's object in the link. Needs every segment at its retail address.
+    for nm, ta in keep:
+        for i, s in enumerate(segs):
+            if s.bss or s.synthetic: continue
+            used = {o_ + k for o_, m, tm, t in fix[i] for k in range(4)}
+            site = next((o_ for o_ in range(0, s.length - 3, 4) if not any(o_ + k in used for k in range(4))), None)
+            if site is None: continue
+            v = struct.unpack_from('<I', data[i], site)[0]
+            struct.pack_into('<I', data[i], site, (v + s.start + site + 4 - ta) & 0xffffffff)
+            fix[i].append((site, 0, 2, nm)); break
+        else: warnings.append('%s: no free 4 bytes for the keep reference to %s' % (name, nm))
     # 3. object records
     big = any(s.length >= 0x10000 for s in segs)
     # LNAMES in bcc32's order: first segment name and class, then '' (the overlay name), then each further segment's name and class,

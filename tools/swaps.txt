@@ -476,4 +476,5 @@ recon/program/code/vehicle_p0a.cpp 47766c
 recon/program/code/vehicle_p0b.cpp 4757d4
 recon/program/code/vehicle_p0c.cpp 475dc0
 recon/program/code/vehicle_p0d.cpp 47621c
+recon/program/code/vehicle_m1a.cpp 473b44 6c6264
 recon/program/code/vehicle_m1b.cpp 474d68

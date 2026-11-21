@@ -271,6 +271,13 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   functions of unswapped recon files, from `tables/second_tier.csv`) and `recon_reported` (by hand after `retdis.py`). Run
   `missing_starts.py --csv work/ms.csv` first; the next `check_state --full` splits the status rows.
 - `scripts/port_file.py`: honours `SS_SWAPS` (neighbour lookups and `--apply`); before, an agent's `--apply` wrote the real list.
+- `scripts/delink_retail.py` (2026-11-21, delink1): outside-communal rule: a communal a swapped object defines and its own fixups locate
+  extends the object's range only if it continues the chain (starts at most 3 B after the code/data or the last kept communal; measured
+  over 469 swaps: every kept gap 0..3 B). One further away is dropped from the object and its references go to the retail copy (a public
+  of the delinked part); prep.log prints "communals this object defines whose retail copy lies outside its range". Pins work for such names.
+- `scripts/delink.py` (2026-11-21, delink1): keep references: every delinked part with bytes gets one self-relative fixup per object after
+  it, up to the next such part, on 4 free bytes (addend chosen so the bytes stay the same; no .reloc entry), so ILINK32 drops no object
+  (quirk L3, trap 17). `SS_NO_KEEPREFS=1` turns it off.
 - `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
   from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
   retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).

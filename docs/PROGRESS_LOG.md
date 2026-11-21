@@ -3049,3 +3049,13 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   boundary in the range. Header: `VehicleDef::slots[18]` split (slots[14], f180, slots2[2]); new `recon/include/vehicle_m.h`.
   Compiler notes as C49. Names are guesses (report `recon/notes/reports/veh6_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 469 files; 45.212% -> 45.214% (1,254,356 B); second tier 66,582 B.
+- **Delinker rules (toolchain agent delink1; blocker from WORK_PACKAGES §4a).** `scripts/delink_retail.py`: outside-communal rule
+  (a communal the object's fixups locate extends its range only when it continues the chain within 3 B; measured over the 469 swaps:
+  1,694 kept communals, every gap 0..3 B, the only larger one vehicle_m1a's 27,944 B; others are dropped from the object and resolve to
+  the retail copy). `scripts/delink.py`: keep references (one self-relative fixup per object after each delinked part, on 4 free
+  bytes, bytes unchanged, no .reloc entry), which solves quirk L3 / trap 17 (with the first rule vehicle_m1a and g57 formed a dead
+  island and ILINK32 dropped s56 and g57). Lead's gate: unchanged lists ALL CHECKS PASSED with the same figures as before (M4+ 72,489,
+  stage 3 120,013, 0 outside .reloc); with `vehicle_m1a.cpp 473b44 6c6264` (0x473b44, 1,092 B, exact) ALL CHECKS PASSED, 470 files;
+  45.214% -> 45.253% (1,255,448 B). Follow-ups found: Tank processEvent now places but 15 B of WeaponArrayMountEvent vtable slots
+  differ (a header declaration); Tank 0x4336e8 needs the real name SimMovement::setPosition for 0x586878; shellOpenPlugin (parked for
+  trap 17) can be retried. Report `recon/notes/reports/delink1_2026-11-21.md`.

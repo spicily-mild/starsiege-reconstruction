@@ -1758,7 +1758,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x472724,,class:Vehicle+VehicleCollisionImage,472,unstarted,,0,,,0
 0x4728fc,,class:Vehicle+VehicleCollisionImage,4088,unstarted,,0,,,0
 0x4738f4,,class:Vehicle+VehicleCollisionImage,592,unstarted,,0,,,0
-0x473b44,,class:Vehicle+VehicleCollisionImage,1092,unstarted,,0,,,0
+0x473b44,,class:Vehicle+VehicleCollisionImage,1092,matching,100.0,0,,integration-relink,0
 0x473f88,,class:Vehicle+VehicleCollisionImage,320,unstarted,,0,,,0
 0x4740c8,,class:Vehicle+VehicleCollisionImage,3232,unstarted,,0,,,0
 0x474d68,,class:Vehicle+VehicleCollisionImage,48,matching,100.0,0,,integration-relink,0
