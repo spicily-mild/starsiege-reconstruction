@@ -3027,3 +3027,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   0x47868c (exact; callers declare other parameter lists: cheap item), four literal owners (blockers.csv). Compiler notes as C47.
   Names are guesses (report `recon/notes/reports/veh4_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 463 files; 44.996% -> 45.062% (1,250,136 B).
+- **executeVehicleScript 0x47868c (109 B) swapped** (cheap item from veh4): `vehicleOrders.h` declared two fixed-argument overloads, the
+  definition in `vehicle_p1d.cpp` is the variadic cdecl `(Vehicle *, int, char **, ...)`; the header now has only that form and the
+  callers in `vehicleOrders_p1.cpp` (swapped, still 5/5 exact) and the draft `vehicleOrders.cpp` cast the name to `char **`. The
+  unswapped Tank/Herc drafts still declare their own `vehicleEvent`; they need the same form when their callers are swapped.
+  `tools/check_state --full`: ALL CHECKS PASSED, 464 files.

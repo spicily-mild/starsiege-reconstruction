@@ -1791,7 +1791,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x47826c,,class:Vehicle+VehicleCollisionImage,56,matching,100.0,0,,integration-relink,0
 0x4782a4,,class:Vehicle+VehicleCollisionImage,516,unstarted,,0,,,0
 0x4784a8,fire_vehicleScriptCallback,class:Vehicle+VehicleCollisionImage,484,unstarted,,0,,,0
-0x47868c,vehicleEvent__executeScript,class:Vehicle+VehicleCollisionImage,112,unstarted,,0,,,0
+0x47868c,vehicleEvent__executeScript,class:Vehicle+VehicleCollisionImage,112,matching,100.0,0,,integration-relink,0
 0x4786fc,,class:Vehicle+VehicleCollisionImage,456,unstarted,,0,,,0
 0x4788c4,,class:Vehicle+VehicleCollisionImage,260,unstarted,,0,,,0
 0x4789c8,,class:Vehicle+VehicleCollisionImage,488,unstarted,,0,,,0
@@ -1804,7 +1804,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4792fc,,class:Vehicle+VehicleCollisionImage,112,matching,100.0,0,,integration-relink,0
 0x47936c,Vehicle::writeRecordedControls,class:Vehicle+VehicleCollisionImage,4,matching,100.0,0,,integration-relink,0
 0x479370,Vehicle::readRecordedControls,class:Vehicle+VehicleCollisionImage,4,matching,100.0,0,,integration-relink,0
-0x479374,,class:Vehicle+VehicleCollisionImage,108,matching,100.0,0,,integration-relink,0
+0x479374,,class:Vehicle+VehicleCollisionImage,80,matching,100.0,0,,integration-relink,0
+0x4793c4,,class:Vehicle+VehicleCollisionImage,28,matching,100.0,0,,integration-relink,0
 0x4793e0,,class:Vehicle+VehicleCollisionImage,112,matching,100.0,0,,integration-relink,0
 0x479450,,class:Vehicle+VehicleCollisionImage,24,matching,100.0,0,,integration-relink,0
 0x479468,Vehicle::saveToMemory,class:Vehicle+VehicleCollisionImage,180,matching,100.0,0,,integration-relink,0

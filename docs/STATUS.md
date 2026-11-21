@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the tail of A (nineteen parts); 463 files, 45.062%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the tail of A (twenty parts); 464 files, 45.066%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
@@ -13,11 +13,11 @@ day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`, `small_jobs.py`;
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 462 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 06:15, 463 swapped files): PASS, identical outside .reloc
-- from source: 463 files: 1249458 B = 45.04% of game code, 177405 B = 42.36% of game data from source
-- status table: functions: functional 63, lib 701, matching 7198, unstarted 6875
-- status table: BYTES matching: 1250136 of 2774280 reconstructable (45.062%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 463 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-21 06:20, 464 swapped files): PASS, identical outside .reloc
+- from source: 464 files: 1249567 B = 45.04% of game code, 177405 B = 42.36% of game data from source
+- status table: functions: functional 63, lib 701, matching 7200, unstarted 6874
+- status table: BYTES matching: 1250248 of 2774280 reconstructable (45.066%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 231 functions, 65578 B; twins (same shape) 94 functions, 4973 B
 - compile coverage: 307 of 372 Tribes files compile

@@ -59,6 +59,7 @@ recon/program/code/vehicle_p1j.cpp,vehicle_p1j.obj,0x477cc0,0x477d44,,,1
 recon/program/code/vehicle_p1a.cpp,vehicle_p1a.obj,0x478028,0x478054,,,1
 recon/program/code/vehicle_p1b.cpp,vehicle_p1b.obj,0x4780c4,0x478128,,,1
 recon/program/code/vehicle_p1c.cpp,vehicle_p1c.obj,0x47826c,0x4782a4,,,1
+recon/program/code/vehicle_p1d.cpp,vehicle_p1d.obj,0x47868c,0x4786fc,,,1
 recon/program/code/vehicle_p1e.cpp,vehicle_p1e.obj,0x4792fc,0x47953c,,,1
 recon/program/code/vehicle_p1f.cpp,vehicle_p1f.obj,0x479640,0x479850,,,1
 recon/program/code/vehicle_p1k.cpp,vehicle_p1k.obj,0x479898,0x4798f4,,,1
