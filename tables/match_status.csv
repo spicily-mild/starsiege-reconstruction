@@ -1284,7 +1284,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4515b8,StaticShape::onScanEvent,class:StaticShape,76,matching,100.0,0,,integration-relink,0
 0x451604,,class:StaticShape,224,matching,100.0,0,,integration-relink,0
 0x4516e4,,class:StaticShape,56,matching,100.0,0,,integration-relink,0
-0x45171c,,class:StaticShape,76,unstarted,,0,,,0
+0x45171c,,class:StaticShape,76,matching,100.0,0,,integration-relink,0
 0x451768,,class:StaticShape,64,matching,100.0,0,,integration-relink,0
 0x4517a8,,class:StaticShape,88,matching,100.0,0,,integration-relink,0
 0x451800,,class:StaticShape,88,matching,100.0,0,,integration-relink,0

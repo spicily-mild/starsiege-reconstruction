@@ -2969,3 +2969,7 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   fTimeScale private; SimManager::postEvent through the vtable): stand-ins used. Compiler notes as C41. All names are guesses
   (confidences in the recon comments; report `recon/notes/reports/sshape1_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS
   PASSED, 439 files; 44.248% -> 44.372% (1,231,000 B); second tier 64,932 B.
+- **StaticShape processQuery 0x45171c (76 B) swapped** (the cheap item from part 1): the swapped Turret twin `Turret_443a4c.cpp` now calls
+  `StaticShape::processQuery` through a one-line stand-in declaration (real mangled name, direct call as in retail) instead of the
+  placeholder `Turret__parentProcessQuery`; processQuery appended to part `staticShape_p1e.cpp` (same start 0x45152c, now to 0x451768).
+  `tools/check_state --full`: ALL CHECKS PASSED, 439 files; 44.375% (1,231,076 B).

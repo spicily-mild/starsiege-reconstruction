@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape part 1 (seven parts); 439 files, 44.372%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape part 1 (seven parts, plus processQuery); 439 files, 44.375%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
@@ -14,10 +14,10 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 438 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 01:41, 439 swapped files): PASS, identical outside .reloc
-- from source: 439 files: 1230350 B = 44.35% of game code, 176753 B = 42.20% of game data from source
-- status table: functions: functional 63, lib 701, matching 7136, unstarted 6927
-- status table: BYTES matching: 1231000 of 2774280 reconstructable (44.372%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-11-21 01:46, 439 swapped files): PASS, identical outside .reloc
+- from source: 439 files: 1230426 B = 44.35% of game code, 176753 B = 42.20% of game data from source
+- status table: functions: functional 63, lib 701, matching 7137, unstarted 6926
+- status table: BYTES matching: 1231076 of 2774280 reconstructable (44.375%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 243 functions, 64932 B; twins (same shape) 97 functions, 5027 B
 - compile coverage: 307 of 372 Tribes files compile
