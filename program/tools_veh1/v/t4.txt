@@ -1,0 +1,15 @@
+@@ old
+      if (stream->writeFlag(((mask & 8) && sub_46fc4c(gm->getOwner()->getId())) || (mask & 0x10)))
+@@ a
+      if (stream->writeFlag(wantsTransform(mask, gm->getOwner()->getId())))
+@@ b
+      bool w = ((mask & 8) && sub_46fc4c(gm->getOwner()->getId())) || (mask & 0x10);
+      if (stream->writeFlag(w))
+@@ c
+      if (stream->writeFlag((((mask & 8) && sub_46fc4c(gm->getOwner()->getId())) || (mask & 0x10)) ? true : false))
+@@@ recon/include/vehicle_p.h
+@@ old
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+@@ a
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+   bool   wantsTransform(DWORD m, int id) { return ((m & 8) && sub_46fc4c(id)) || (m & 0x10); }

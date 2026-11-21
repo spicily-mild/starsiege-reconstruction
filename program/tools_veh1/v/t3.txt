@@ -1,0 +1,24 @@
+@@ old
+   BitSet32 t = type;
+   if (stream->writeFlag(t.test(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ k
+   if (stream->writeFlag(typeHas(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ l
+   if (stream->writeFlag(typeHas2(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ m
+   BitSet32 &t = type;
+   bool b = t.test(0x4000000);
+   if (stream->writeFlag(b))
+      stream->writeInt((type >> 27) & 3, 2);
+@@@ recon/include/vehicle_p.h
+@@ old
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+@@ k
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+   bool   typeHas(BitMask32 m) { BitSet32 t = type; return t.test(m); }
+@@ l
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+   bool   typeHas2(BitMask32 m) { return type.test(m); }

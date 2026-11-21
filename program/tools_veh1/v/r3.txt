@@ -1,0 +1,15 @@
+@@ old
+      int i;
+      int j;
+      Int8 ver;
+@@ a
+      Int8 ver;
+@@ b
+      int i;
+      Int8 ver;
+@@ c
+      Int8 ver;
+      int i;
+      int k;
+      int j;
+@@@ x

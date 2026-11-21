@@ -1,0 +1,5 @@
+@@ old
+         SimObjectTransformEvent ev(TMat3F(EulerF(0, 0, heading), pos));
+         processEvent(&ev);
+@@ noev
+         heading = heading + pos.x;

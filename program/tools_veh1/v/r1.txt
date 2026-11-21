@@ -1,0 +1,8 @@
+@@ old
+            delete [] name59c;
+            name59c = new char[len + 1];
+            sio.read(len, (char *)name59c);
+            ((char *)name59c)[len] = 0;
+@@ nonew
+            sio.read(len, (char *)name59c);
+            ((char *)name59c)[len] = 0;

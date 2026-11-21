@@ -1,0 +1,14 @@
+@@ old
+      stream->writeInt((type >> 27) & 3, 2);
+@@ a
+      stream->writeInt(typeField(), 2);
+@@ b
+      stream->writeInt(BitSet32(type).mask() >> 27 & 3, 2);
+@@@ recon/include/vehicle_p.h
+@@ old
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+@@ a
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+   int    typeField() { return (type >> 27) & 3; }
+@@ b
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)

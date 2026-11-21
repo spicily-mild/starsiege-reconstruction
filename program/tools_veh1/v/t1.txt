@@ -1,0 +1,24 @@
+@@ old
+   BitSet32 t = type;
+   if (stream->writeFlag(t.test(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ a
+   if (stream->writeFlag((type & 0x4000000) != 0))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ b
+   BitSet32 t = type;
+   bool hasT = t.test(0x4000000);
+   if (stream->writeFlag(hasT))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ c
+   BitSet32 &t = type;
+   if (stream->writeFlag(t.test(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ d
+   BitSet32 t = type;
+   if (stream->writeFlag((bool)t.test(0x4000000)))
+      stream->writeInt((type >> 27) & 3, 2);
+@@ e
+   BitSet32 t = type;
+   if (stream->writeFlag(t.mask() & 0x4000000))
+      stream->writeInt((type >> 27) & 3, 2);

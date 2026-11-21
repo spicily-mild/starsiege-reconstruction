@@ -1,0 +1,8 @@
+@@ old
+      char hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+@@ a
+      Int8 hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+@@ b
+      UInt8 hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+@@ c
+      bool hasName = name59c || (obj594 && obj594->sub_4bc6fc());

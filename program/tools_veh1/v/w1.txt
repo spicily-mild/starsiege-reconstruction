@@ -1,0 +1,10 @@
+@@ old
+      hasName = (name59c == 0 && (obj594 == 0 || !obj594->sub_4bc6fc())) ? 0 : 1;
+@@ a
+      hasName = !(name59c == 0 && (obj594 == 0 || !obj594->sub_4bc6fc()));
+@@ b
+      hasName = name59c != 0 || (obj594 != 0 && obj594->sub_4bc6fc());
+@@ c
+      hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+@@ d
+      if (name59c == 0 && (obj594 == 0 || !obj594->sub_4bc6fc())) hasName = 0; else hasName = 1;
