@@ -2761,3 +2761,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   SaveGame::read 40 -> 50 ("Cannot read saved game, wrong version"). Left: the 52 by hand.
   [Correction, same session: the first commit of this entry did not change the table (21 rows with unquoted commas in `evidence`,
   from a hand append in the SaveGame commit 3a156bd, broke the writer); the rows are repaired and the raises applied in the next commit.]
+- **Cheap list: function starts no call reaches, done: 461 new starts (kind `data_ref`).** A code address referenced from a data
+  section (vtable slot, function table; .reloc site outside .text, not into a type descriptor) as a start: 94.7% precise inside
+  swapped code (2,788 of 2,945; 152 of the 157 misses begin with a prologue byte, mostly `push ebx`: statics the truth table merges
+  into the row before, so a lower bound). Probe `scripts/probes/dataref_starts_eval.py` (two rounds: the second dropped type
+  descriptors); `function_starts.py --dataref CSV`. `tools/check_state --full`: ALL CHECKS PASSED; status rows split (unstarted
+  6,539 -> 7,000 functions, bytes unchanged).

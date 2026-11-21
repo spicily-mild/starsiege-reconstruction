@@ -6,7 +6,10 @@ scripts/ssdiff.py sync_relink, which splits the row at each of them (the byte to
   The table is merged, not rewritten (2026-11-20): rows whose split is already in match_status stay as the record of why.
   call_target (confidence 0.9): a `call` target that lies inside a row, measured 96% precise inside swapped code
     (scripts/probes/starts_heuristic_eval.py: 150 of 157), so used outside swapped code too
-usage: .venv/bin/python -I scripts/function_starts.py MISSING_STARTS_CSV   (the --csv output of missing_starts.py; run after check_state --full)"""
+  data_ref (0.9, since 2026-11-20): a code address referenced from a data section (--dataref CSV from
+    scripts/probes/dataref_starts_eval.py --csv): 94.7% inside swapped code (2,788 of 2,945; 152 of the 157 misses begin with a
+    prologue byte, statics the truth table merges), so a lower bound
+usage: .venv/bin/python -I scripts/function_starts.py MISSING_STARTS_CSV [--dataref CSV]   (the --csv output of missing_starts.py; run after check_state --full)"""
 import csv, os, re, sys, bisect
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c, capstone
@@ -30,6 +33,10 @@ for a, n, st in rows:
         if i.mnemonic == 'call' and re.fullmatch(r'0x[0-9a-f]+', i.op_str):
             v = int(i.op_str, 16)
             if inside(v) and v not in out: out[v] = ('call_target', 0.9, 'call at %#x' % i.address)
+if '--dataref' in sys.argv:                                               # data_ref (2026-11-20): a code address a DATA section references
+    for r in csv.DictReader(open(sys.argv[sys.argv.index('--dataref') + 1])):  # (vtable slot, function table; not into a type descriptor)
+        v = int(r['addr'], 16)
+        if inside(v) and v not in out: out[v] = ('data_ref', 0.9, r['evidence'])
 with open('tables/function_starts_extra.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['addr', 'kind', 'confidence', 'evidence'])
     for a in sorted(out): w.writerow(['%#x' % a, *out[a]])

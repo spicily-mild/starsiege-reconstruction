@@ -13,9 +13,9 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 403 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 20:35, 404 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 20:56, 404 swapped files): PASS, identical outside .reloc
 - from source: 404 files: 1215234 B = 43.80% of game code, 176257 B = 42.08% of game data from source
-- status table: functions: functional 63, lib 701, matching 7047, unstarted 6539
+- status table: functions: functional 63, lib 701, matching 7047, unstarted 7000
 - status table: BYTES matching: 1215848 of 2774280 reconstructable (43.826%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 239 functions, 62871 B; twins (same shape) 99 functions, 5711 B
