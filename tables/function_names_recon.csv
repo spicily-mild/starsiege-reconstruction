@@ -32,8 +32,8 @@ addr,name,confidence,evidence
 0x4223e4,HostilitiesChangedEvent::getClass,40,guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes
 0x422424,HudMapViewOffsetEvent::getClass,40,guess: parallel run 2026-11-18 (agent e5; function byte-equal to retail); reports in recon/notes
 0x4224b8,GameInfoEvent::getClass,40,guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes
-0x422578,PlayerManager_e6::onSimCameraEasyEvent,40,guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes
-0x422680,PlayerManager_e6::onSimCameraOrbitEvent,40,guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes
+0x422578,PlayerManager_e6::onSimCameraEasyEvent,40,"guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; review 2026-11-20: `PlayerManager_e6` is the agent's file tag, not a class name (read PlayerManager::)"
+0x422680,PlayerManager_e6::onSimCameraOrbitEvent,40,"guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; review 2026-11-20: `PlayerManager_e6` is the agent's file tag, not a class name (read PlayerManager::)"
 0x42275c,CDAudioCommandEvent::getClass,40,guess: parallel run 2026-11-18 (agent e7; function byte-equal to retail); reports in recon/notes
 0x41d61c,PlayerManager::removeClient,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41d54c,PlayerManager::makeUniqueName,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
@@ -44,7 +44,7 @@ addr,name,confidence,evidence
 0x41d98c,PlayerManager::resetUnknownA8,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41cd88,PlayerManager::clientAdded,40,guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes
 0x41c03c,PlayerManager::initScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
-0x41bfd0,PlayerManager::sendPlayerInfo,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
+0x41bfd0,PlayerManager::sendPlayerInfo,40,"guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right"
 0x41bef4,PlayerManager::clearScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c248,PlayerManager::sendScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c2f8,PlayerManager::onScoreEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
@@ -58,15 +58,15 @@ addr,name,confidence,evidence
 0x42286c,PreLoadEvent::getClass,40,guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes
 0x4201bc,PlayerManager::selectVehicle,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x4201e0,PlayerManager::refreshSquad,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4202f0,PlayerManager::sendPlayerInfo,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
+0x4202f0,PlayerManager::sendPlayerInfo,40,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right"
 0x420354,PlayerManager::suicide,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4203f0,PlayerManager::wait_4203f0,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4204f0,PlayerManager::wait_4204f0,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x42055c,PlayerManager::wait_42055c,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4205d4,PlayerManager::wait_4205d4,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x420640,PlayerManager::wait_420640,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4206ac,PlayerManager::wait_4206ac,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x420710,PlayerManager::wait_420710,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
+0x4203f0,PlayerManager::wait_4203f0,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x4204f0,PlayerManager::wait_4204f0,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x42055c,PlayerManager::wait_42055c,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x4205d4,PlayerManager::wait_4205d4,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x420640,PlayerManager::wait_420640,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x4206ac,PlayerManager::wait_4206ac,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
+0x420710,PlayerManager::wait_420710,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
 0x420d6c,PlayerManager::listPlayers,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x420de0,PlayerManager::missionEndNotify,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x420e34,PlayerManager::setText,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes

@@ -2784,3 +2784,14 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   function, not processEvent (that is 0x42f510). Blocker: processEvent (881 B exact): the placement step finds `@$xt$9SimObject`
   and `@$bdele$qpv` twice in retail; a pin `@$xt$9SimObject 40246c` (retail push 0x42f73a) did not help (placement resolves before
   pins), reverted; blockers row. Quirk C36. `tools/check_state --full`: ALL CHECKS PASSED, 410 files, 43.911%.
+- **Cheap list: parallel-run review (51 names, 67 difference rows of 2026-11-18), done by ONE `verifier` (haiku), every
+  challenge re-checked by the lead.** Names: agent 28 confirmed, 16 plausible, 7 contradicted (the seven `PlayerManager::wait_*`
+  placeholders 0x4203f0-0x420710: they read simCanvas through getDelegate, no wait callee: lead confirmed with blockmap, confidence
+  40 -> 20), plus two notes kept (`sendPlayerInfo` given to both 0x41bfd0 and 0x4202f0; `PlayerManager_e6::` is a file tag).
+  Differences: agent 41 confirmed, 22 cannot check, and 4 challenges of which the lead upheld ONE: SimSky layout's middle address
+  is 0x574394 (`mov byte ptr [ebx+0xd1],1`, end of initialize), not 0x5743b6 (fixed). Rejected after checking: SimPlanet
+  processArguments (the flag 0x716e52 IS read at 0x693316 inside processArguments 0x6932ac; the agent missed it), DIKCodeList
+  (Tribes' struct is {lower, upper, name}: the entry at 0x6ee644 is '.', '.', name 0, as the row says; the agent read the layout
+  the wrong way round), simInput includes (the `.sae` at 0x6b4823 is another file's data, not simInput's). So haiku's contradictions
+  of table rows were wrong 3 times in 4 here: keep re-checking every one. The agent also wrote no report file (it read its rules as
+  forbidding it); this entry is the record.
