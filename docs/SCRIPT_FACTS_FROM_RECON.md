@@ -92,3 +92,30 @@ The HUD timer meter keeps **three timer slots** (a file-level array of three 0x1
   landscape editors).
 - **`MissionObjectList::` (9):** in neither exe as names (`ExpandToObject` nowhere); a 1.000 script cannot call them.
 Per name: `name_in_1000_answers.csv` if you want it as a table (ask; it is not on the export list yet).
+
+## 6. What scripts cost in the interpreter, and what an AI vehicle does per tick (2026-11-21, for the lab's large AI battle tests)
+From the retail 1.000 code (the console files are part of the byte-identical relink: eval 0x5d6424.., dictionary 0x5d4d5c..,
+string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, names are guesses unless marked).
+- **Scripts are parsed once into a tree and the tree is walked at every run** (no re-parse per call, no compilation).
+- **Every value is a string.** `if (x)` evaluates `x` to text, compares it case-insensitively with "True", then runs `atof`. A
+  comparison of two expressions the parser could not type as numbers evaluates both to text and tests each for "True"/"False" and
+  digits before `atof` or `strcmp`; numeric literals on both sides skip that.
+- **`@` (and the comma form, which inserts `_`)** writes into the evaluator's buffer and runs `strlen` over the left side: the cost
+  grows with string length; there is no allocation per `@`.
+- **A function call** evaluates all arguments to text, looks the name up in the global dictionary (15 buckets at the start, grown
+  to 4n-1 when the entries pass 2x the buckets), pushes a local frame (reused, reset on return) and assigns each argument as a local.
+- **Arrays are names.** `$a[%i]` builds the text `a` + the index, interns it in the global string table and looks that up as an
+  ordinary variable (`[%i, %j]` joins with `_`). The string table has no remove function: every distinct element name ever used
+  stays in memory until the game exits, and each element is its own global variable. Indices that keep rising (object ids,
+  counters) grow memory for the whole server run; a fixed index range does not.
+- **AI per vehicle, per server tick** (`aiTick` 0x47b56c, called from Tank::tick and Herc::tick; server only, flagged vehicle with
+  a pilot, mode 0, after mission start): seven reaction timers (Tribes DeltaTimers at Vehicle +0x878, periods from the pilot record
+  with random jitter, set by `Vehicle::loadAIData` 0x47b0bc, retail name) trigger target update, visibility, target part and aim,
+  fire, maneuver (0x4ad060), a nearby search and voice lines. The nearby search (0x47ba48) asks the container database for objects
+  (mask 0x21400100) within 40 units and, on a hostile one, pushes an Attack order and runs a script event with its id.
+- **Script callbacks per AI vehicle** (names set by the mission script, kept at Vehicle +0x33c..+0x370): onAdd, onAttacked,
+  onEnabled, onDisabled, onDestroyed, onArrived, onNewLeader, onNewTarget, onScan, onSpot, onTargeted, onMessage, onAction; each is
+  a full script function call through `vehicleEvent__executeScript` 0x47868c (retail name; server only). The script cost of a large
+  battle scales with AI count x callbacks per AI x the work in each handler.
+- Each pilot loads four Bayes nets (`.dtb .dtf .sae .bay`); the retreat and fire decisions evaluate them on the timers. No hard
+  cap on the AI count has been found in the code; limits and timings need the in-game increments.
