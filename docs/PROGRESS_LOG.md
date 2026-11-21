@@ -2795,3 +2795,7 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   the wrong way round), simInput includes (the `.sae` at 0x6b4823 is another file's data, not simInput's). So haiku's contradictions
   of table rows were wrong 3 times in 4 here: keep re-checking every one. The agent also wrote no report file (it read its rules as
   forbidding it); this entry is the record.
+- **PK lead look, Tank::processEvent (881 B).** Both of its code references to `@$xt$9SimObject` read 0x40246c in retail
+  (objdis: object offsets 0x22a, 0x331; retail pushes 0x42f73a, 0x42f841), so `delink_retail.py`'s "several retail addresses" comes
+  from the type-descriptor communal the object emits (its body refers to `@$bdele$qpv`), not from the code. Likely fix (toolchain):
+  drop a descriptor communal whose retail copy lies outside the file, like the later-communal rule. Blockers row updated.
