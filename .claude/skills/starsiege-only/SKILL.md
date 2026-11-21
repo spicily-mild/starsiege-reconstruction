@@ -16,7 +16,8 @@ confidence until a string, a script or a patch note confirms it.
    (`ESBasePlugin::consoleCallback` 47 KB, `DatPlugin::consoleCallback` 32 KB) for the `functional` tier.
 2. **Brief.** `.venv/bin/python -I scripts/make_brief.py CLASS` writes `work/briefs/<CLASS>.md` (RTTI, vtable, strings and callees
    per function, Tribes headers of the bases, Ghidra decompilation). Read it instead of the project.
-   Its "Script evidence" section (since 2026-11-20) lists the console commands handled in the range (command id, case address,
+   Its "Twin code" section (2026-11-20) lists functions of the range a twin job already wrote: the agent copies them (85 of
+   the 119 twin runs lie inside queued classes). Its "Script evidence" section (since 2026-11-20) lists the console commands handled in the range (command id, case address,
    the exe's usage text with parameter names), script argument -> member offset rows and guessed names, from the scripting
    project's tables at retail addresses (`tables/*_retail.csv`, made by `scripts/retail_tables.py`). It names plugins and
    classes the RTTI does not.

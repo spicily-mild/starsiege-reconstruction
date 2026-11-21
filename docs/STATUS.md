@@ -41,8 +41,9 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 2. **PK blockers** by `tables/blockers.csv`: all leads looked at on 2026-11-20 (twentieth session): Weapon `applyList` now
    functional (registers of one condition left), simVolumetric's 0x74 block placed beside `flagsGet()` (C33), toolPlugin and
    SaveGame `loadSlotFile` unchanged. Only with a new idea; the next new blocker rows come from S1 runs.
-3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
-   recipe `.claude/skills/starsiege-only/twin-integration.md`.
+3. **TW twin integration** (paused; looked at again 2026-11-20): 119 runs, about 6.7 KB, class A only 28 B per run; 85 of them
+   (5,127 B) lie inside the top-40 class runs, so twins now go in THROUGH class runs: `make_brief.py` lists a range's twin code
+   (section "Twin code"). Separate twin runs only for the 34 outside any queued class, and only if their cost per byte drops.
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
 5. **Cheap list §4a** when it helps the value work: file-end markers in `file_bounds.py` (multiplier), gate wording check, stale `tu_report.csv`.
 6. **Z1 end state** when the owner says so. Filler: B3 back-ports.

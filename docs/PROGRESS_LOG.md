@@ -2848,3 +2848,8 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   cache in the gate is not worth that. The tool is unchanged.
 - **Cheap list state:** left only `in_1004` unknowns (1.004 paused) and the IDA Free second opinion (needs the owner's My Hex-Rays
   account first: download and cloud decompiler both require it).
+- **TW twin integration looked at again (owner: "if it makes sense"): it does not, as separate runs.** `twin_classify.py`: 119
+  runs, about 6.7 KB (A 89 runs 2,531 B, B 22 runs 1,677 B, C 8 runs 2,495 B); class A averages 28 B per run, each needing its own
+  partial file and full check (the measured ~210 tokens/B). 85 runs (5,127 B) lie inside the top-40 class runs, so `make_brief.py`
+  now prints a "Twin code" section (recon/twins/results.csv, last row SAME-SHAPE per address) and class-run agents copy the twin
+  code; the skill says so. STATUS item 3 rewritten.

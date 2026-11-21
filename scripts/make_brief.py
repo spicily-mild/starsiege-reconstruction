@@ -7,6 +7,7 @@ usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
+Section "Twin code" (2026-11-20): twin-job functions of the range (recon/twins/results.csv, SAME-SHAPE) to copy.
 Section "Script evidence" (2026-11-20): rows of the scripting project's tables at retail addresses (tables/*_retail.csv from
 retail_tables.py) that fall in the range: console commands with usage text, script argument -> member offset, guessed names.
 Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
@@ -61,6 +62,16 @@ if cmds or flds or cans:   # scripting project's tables at retail addresses (ret
           (usage.get(r['command'], {}).get('usage_text_in_exe') or r['command'])[:150]) for r in cmds]
     o += ['field %s argv %s -> %s+%s %s %s' % (r['command'], r['argv_index'], r['base'], r['offset'], r['store_type'], r['column_name']) for r in flds]
     o += ['name %s %s (%s): %s' % (r['addr_retail'], r['name'], r['confidence'], r['evidence'][:120]) for r in cans] + ['```', '']
+tw = {}                    # twin code (2026-11-20): the LAST row per address of recon/twins/results.csv; SAME-SHAPE = reusable code
+if os.path.exists(ROOT + '/recon/twins/results.csv'):
+    for r in csv.DictReader(open(ROOT + '/recon/twins/results.csv')): tw[r['addr']] = r
+tws = sorted((a, r) for a, r in tw.items() if r['verdict'] == 'SAME-SHAPE' and _in(a))
+if tws:
+    o += ['## Twin code (functions of this range already written by a twin job: copy them, do not rewrite)',
+          'Source: recon/twins/<job>.cpp (left1 also recon/twins/left1_left1_j0*.cpp), search the address or the name. A twin is same-shape',
+          'only: check its call names with `.venv/bin/python -I scripts/twin_calls.py 0xADDR SIZE` (callees in swapped files need their real',
+          'mangled names) and its member offsets against this class.', '```']
+    o += ['%s %-7s %s' % (a, r['job'], r['guessed_name']) for a, r in tws] + ['```', '']
 bases = [b.split('@')[0] for r in me for b in r['bases'].split(';') if b]
 o.append('## Tribes declarations of the bases')
 for b in bases:
