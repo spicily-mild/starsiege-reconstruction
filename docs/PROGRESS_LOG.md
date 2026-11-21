@@ -2885,3 +2885,5 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   real names `weapons->getCount()`/`aimAll()`; `herc_p1a.cpp` extended to 0x49b26c. Saved gate plants renamed `*.cpp.txt` and the
   permuter now writes `best.cpp.txt` (a `.cpp` under recon/ made port_file.py find two `herc_p1.cpp`). `tools/check_state --full`:
   ALL CHECKS PASSED, 431 files, 44.236%.
+- **Tank::read 0x4369f0 swapped** (herc2's C40 hint): `switch (v) { case 1: break; }` gives retail's `dec al`; funcdiff 100.0%;
+  `tank_p3c.cpp` extended from getClass to read (0x4369e8-0x436a84). `tools/check_state --full`: ALL CHECKS PASSED.
