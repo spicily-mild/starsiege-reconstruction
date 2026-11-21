@@ -68,8 +68,8 @@ addr,size,source,file,symbol
 0x421608,180,recon,PlayerManager,@PlayerInfoEvent@$bctr$qqriipxct3uc
 0x423234,29,twin,job11,J11P423234::step
 0x42d8f0,18,twin,job03,findInt_guess
-0x42fcd4,19,twin,job10,J10U42fcd4::onRemove
-0x430318,22,twin,left2,SimMovingInterior::onSimTimerEvent
+0x42ee70,98,recon,tank_p1,@Tank@$bdtr$qqrv
+0x42f510,881,recon,tank_p1g,@Tank@processEvent$qqrpx8SimEvent
 0x4386cc,22,twin,job06,SimMovingInterior::onSimTimerEvent
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
 0x444da4,19,twin,job03,Canvas_g::paint
@@ -200,8 +200,6 @@ addr,size,source,file,symbol
 0x5246b8,378,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@$bctr$qqrv
 0x524c48,186,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@onPreRender$qqrv
 0x525354,240,recon,simGuiHud2,@SimGui@HudMtrSelectPopUp@$bctr$qqrv
-0x52554c,326,recon,simGuiHud2_p1,@SimGui@HudMtrSelectPopUp@setItems$qqr11%Vector$tl%
-0x525694,130,recon,simGuiHud2_p1,@SimGui@HudMtrSelectPopUp@hudSlot67$qqrv
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528748,245,recon,simGuiHudScoreBoard,@SimGui@HudDlgScoreBoard@hudSlot65$qqri
 0x528e78,19,twin,job12,J12C1::paint

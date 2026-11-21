@@ -2774,3 +2774,13 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   Notes with a changed function (the function containing an address the note lists): Voodoo texture cache (0x4dd854, 0x626148),
   OpenGL performance and TNT2 32-bit (GFXPlugin::init 0x599738), infinite join-screen ping (0x42591c); the memory-manager note's
   function (around 0x447e90) shows no change in its pair, so that change is elsewhere. 502 changed functions have no note.
+- **S1 Tank file head (one sonnet `matcher`, tank1), accepted: 6 partial files swapped, 13 functions, 2,368 B.** `tank_p1a..f.cpp`
+  (lines 42eed4 42fbb4 42fe64 430318 430674 4308fc; p1c-p1f have twins in Herc/Flyer: lead's funcdiff 100.0% each). Bounds
+  (agent): the file starts at 0x42dafc (before it the previous file's end block: LocalNavigation* descriptors 0x42d904/0x42d988 and
+  eight unreferenced inline virtuals); the lead's descriptor hint (0x4309e0-0x430b4c) is NOT the file end: Tank's inline virtuals
+  and more Tank code (0x430bd8, slot 72 0x430cc4) follow it, so either the file runs on or a second Tank file starts there (a miss
+  of the 62% end hint). 27 written: 14 exact (13 swapped), destructor functional, 12 DIFF at the stop rule; not written: the x87
+  hull code 0x42dafc-0x42e37c, Vector<CollisionSurface> helpers, onSimRenderQueryImage. Agent's note: 0x42f278 is the aim-easing
+  function, not processEvent (that is 0x42f510). Blocker: processEvent (881 B exact): the placement step finds `@$xt$9SimObject`
+  and `@$bdele$qpv` twice in retail; a pin `@$xt$9SimObject 40246c` (retail push 0x42f73a) did not help (placement resolves before
+  pins), reverted; blockers row. Quirk C36. `tools/check_state --full`: ALL CHECKS PASSED, 410 files, 43.911%.

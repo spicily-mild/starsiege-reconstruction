@@ -12,13 +12,13 @@ C28-C32; tools `missing_code_scan.py`, `names_from_recon.py`, "Script evidence" 
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 403 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 20:56, 404 swapped files): PASS, identical outside .reloc
-- from source: 404 files: 1215234 B = 43.80% of game code, 176257 B = 42.08% of game data from source
-- status table: functions: functional 63, lib 701, matching 7047, unstarted 7000
-- status table: BYTES matching: 1215848 of 2774280 reconstructable (43.826%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 409 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 21:00, 410 swapped files): PASS, identical outside .reloc
+- from source: 410 files: 1217595 B = 43.89% of game code, 176257 B = 42.08% of game data from source
+- status table: functions: functional 63, lib 701, matching 7060, unstarted 6987
+- status table: BYTES matching: 1218216 of 2774280 reconstructable (43.911%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 239 functions, 62871 B; twins (same shape) 99 functions, 5711 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 239 functions, 63394 B; twins (same shape) 97 functions, 5670 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->
@@ -32,7 +32,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    `make_brief.py CLASS` (read its "Script evidence"), a first look at the bounds, ONE fresh sonnet `matcher` per class (standing
    rules in `.claude/agents/matcher.md`: the prompt gives only the target), then the accept routine (parallel_wrap, full check,
    names, starts, blockers row). Herc head done 2026-11-20 (file 0x49aacc-0x49c4c4, 6 parts; the queue's "ESPluginInstance" run is the Weapon tail plus
-   this file); next: the file after it (0x49c4c4-, literals from 0x6c7c0c; the rest of Herc to 0x4a4d48 is perhaps more files), then the HUD dialogs (HudDlgChat, HudDlgPrefPopUp need a TextEdit
+   this file); Tank head done 2026-11-20 (0x42dafc-0x430918, 6 parts; a descriptor block at 0x4309e0-0x430b4c sits MID-file: Tank code follows it);
+   next: Tank from 0x430918 (slots 69-72 on), the Herc file after 0x49c4c4 (float code, few strings), then the HUD dialogs (HudDlgChat, HudDlgPrefPopUp need a TextEdit
    control), Tank, StaticShape, and the files after InputConfig (0x40d548-0x40f5ec: toggled-system code, DatabasePlugin).
    Open in the classes worked: PROGRESS_LOG nineteenth (unwritten Weapon functions and WeaponArrayMountEvent, HUD constructors
    and big onRenders, 15 order functions).

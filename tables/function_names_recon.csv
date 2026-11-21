@@ -330,3 +330,18 @@ addr,name,confidence,evidence
 0x49bae0,Herc::onSimMessageEvent,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
 0x49c148,Herc::processQuery,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
 0x49c204,Herc::onSimCameraQuery,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x42ee70,Tank::~Tank,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42eed4,Tank::stepGate,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42ef30,Tank::onSimTimerEvent,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42ef4c,Tank::stepIfDue,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42ef94,Tank::tick,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42f278,Tank::aimStep,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42f510,Tank::processEvent,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42f884,Tank::initialize,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x42fbb4,Tank::setPowered,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42fbfc,Tank::onAdd,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42fccc,Tank::onDeleteNotify,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42fcd4,Tank::onRemove,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42fce8,Tank::inspectRead,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x42fe64,Tank::inspectWrite,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
+0x42ff44,Tank::onSimActionEvent,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"

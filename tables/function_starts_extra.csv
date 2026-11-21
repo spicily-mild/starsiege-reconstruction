@@ -112,6 +112,7 @@ addr,kind,confidence,evidence
 0x42df20,call_target,0.9,call at 0x42e7d1
 0x42e070,call_target,0.9,call at 0x42dba1
 0x42e890,call_target,0.9,call at 0x42dca3
+0x42ed88,call_target,0.9,call at 0x436f10
 0x42f510,data_ref,0.9,referenced from .data 0x6b913c
 0x42fa44,call_target,0.9,call at 0x42fa30
 0x42fccc,data_ref,0.9,referenced from .data 0x6b9164
@@ -791,6 +792,7 @@ addr,kind,confidence,evidence
 0x587d34,confirmed,1.0,@SimMovement@removeContact$qqrp11SimMovement
 0x588ae4,confirmed,1.0,@SimMovement@processSurface$qqr7Point3Frx16CollisionSurface8
 0x588c9c,confirmed,1.0,@SimMovement@notifyTrigger$qqrp9SimObject
+0x58a864,call_target,0.9,call at 0x58b8aa
 0x58ad2c,call_target,0.9,call at 0x58af69
 0x58b768,data_ref,0.9,referenced from .data 0x6ed1e4
 0x58b818,data_ref,0.9,referenced from .data 0x6ed1fc
