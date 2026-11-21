@@ -2887,3 +2887,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   ALL CHECKS PASSED, 431 files, 44.236%.
 - **Tank::read 0x4369f0 swapped** (herc2's C40 hint): `switch (v) { case 1: break; }` gives retail's `dec al`; funcdiff 100.0%;
   `tank_p3c.cpp` extended from getClass to read (0x4369e8-0x436a84). `tools/check_state --full`: ALL CHECKS PASSED.
+- **Exchange (2026-11-21):** scripting re-ran R-016 in three modes (server, client, hosted server: 2,289 rows) and R-017 in client
+  mode. The 9 `Ted::` names our static answer listed as absent answer "unknown command" in all three modes (exactly our set);
+  the bare short names are still untested. Start-up values: client = server except $cargc/$cargv1/$cargv2. Archive: R-014
+  answered (`build_candidates.csv`, 39 exes/installers/images not held here; leads by name only, e.g. starsiegewin2k_us.exe,
+  starsiege_v1004b.exe, early Tribes exes; a German reissue zip fails its CRC there). New request A-003 (archive) done: the
+  exported `starsiege-exchange` skill no longer forbids reading another project's folder (README rule 1, A-002). Imported, exported.

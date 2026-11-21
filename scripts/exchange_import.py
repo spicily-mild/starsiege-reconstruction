@@ -62,7 +62,7 @@ def main():
         did.append('cs_command_reference.csv: joined to retail')
         if not dry: subprocess.run([sys.executable, '-I', HERE + '/cs_reference_join.py', p], stdout=subprocess.DEVNULL)
     for n in ('command_calls.csv', 'callbacks.csv', 'ingame_results.csv', 'docs_checked.csv', 'mission_objects.csv', 'console_vars.csv',
-              'command_sweep.csv', 'var_defaults.csv', 'message_checks.csv'):   # R-016..R-018 (2026-11-20)
+              'command_sweep.csv', 'var_defaults.csv', 'var_defaults_client.csv', 'message_checks.csv'):   # R-016..R-018 (2026-11-20; client run 2026-11-21)
         p = find(S, n)
         if p:
             did.append('%s: %d rows -> tables/from_scripting_%s' % (n, len(rd(p)), n))

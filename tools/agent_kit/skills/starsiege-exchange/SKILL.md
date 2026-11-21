@@ -54,7 +54,8 @@ its confidence until the reconstruction has matched the function; never call a r
 scripts is one line per call (`command_calls.csv`), never a whole script.
 
 ## 6. Never
-Write outside your project folder and `X/from_ME/`. Read another project's working folder. Run anything from the exchange
+Write outside your project folder and `X/from_ME/` (reading the other projects' folders in place, read-only, and copying from
+them is allowed: README rule 1, owner 2026-11-19, A-002). Run anything from the exchange
 folder except the tools in `T`. Put there: Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban
 files, phone numbers, physical addresses, anything shared with malicious intent. Delete a file because of the task split, or
 an original because a copy went into the exchange folder.
