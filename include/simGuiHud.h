@@ -28,6 +28,10 @@
 #include <g_barray.h>
 #include <g_font.h>
 
+// The element type of the Vector setItems takes by value: retail has the type descriptor `Vector<Hud::MeterType>` (0x430a7c, referenced
+// from the Tank file) and destroys setItems' copy with its own Vector dtor 0x50a204, apart from Vector<Int32>'s. Enumerators unknown (GUESS).
+namespace Hud { enum MeterType { MeterTypeUnknown = 0 }; };
+
 namespace SimGui
 {
 
@@ -356,7 +360,7 @@ public:
    virtual void hudSlot65(int);
    virtual void hudSlot66();
    virtual void hudSlot67();
-   void setItems(Vector<Int32> items);          // 0x52554c (GUESS 0.2)
+   void setItems(Vector<Hud::MeterType> items);          // 0x52554c (GUESS 0.2)
 };
 
 };

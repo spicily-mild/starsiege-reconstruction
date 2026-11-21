@@ -57,7 +57,7 @@ bool HudMtrSelectPopUp::onAdd()
 }
 
 // 0x52554c
-void HudMtrSelectPopUp::setItems(Vector<Int32> items)
+void HudMtrSelectPopUp::setItems(Vector<Hud::MeterType> items)
 {
    if (listCtrl == 0 || titleCtrl == 0)
       return;
