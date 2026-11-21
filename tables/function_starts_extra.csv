@@ -125,6 +125,7 @@ addr,kind,confidence,evidence
 0x431480,data_ref,0.9,referenced from .data 0x6b920c
 0x432328,data_ref,0.9,referenced from .data 0x6b91f8
 0x432790,call_target,0.9,call at 0x42f96a
+0x432a58,confirmed,1.0,@Tank@sub_432a58$qqrp22SimImageTransformQuery
 0x432ae0,data_ref,0.9,referenced from .data 0x6b4068
 0x433154,call_target,0.9,call at 0x42e6bb
 0x43329c,call_target,0.9,call at 0x4336a5

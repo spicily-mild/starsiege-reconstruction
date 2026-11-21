@@ -20,6 +20,11 @@ recon/program/code/tank_p1c.cpp,tank_p1c.obj,0x42fe64,0x42ff44,,,1
 recon/program/code/tank_p1d.cpp,tank_p1d.obj,0x430318,0x430330,,,1
 recon/program/code/tank_p1e.cpp,tank_p1e.obj,0x430674,0x430730,,,1
 recon/program/code/tank_p1f.cpp,tank_p1f.obj,0x4308fc,0x430918,,,1
+recon/program/code/tank_p2a.cpp,tank_p2a.obj,0x430918,0x4309c0,,,1
+recon/program/code/tank_p2c.cpp,tank_p2c.obj,0x430eac,0x431064,,,1
+recon/program/code/tank_p2d.cpp,tank_p2d.obj,0x431414,0x431480,,,1
+recon/program/code/tank_p2e.cpp,tank_p2e.obj,0x4324f0,0x432790,,,1
+recon/program/code/tank_p2f.cpp,tank_p2f.obj,0x43296c,0x432ae0,,,1
 recon/twins/int/code/SelectionSet_43760c.cpp,SelectionSet_43760c.obj,0x43760c,0x43762c,,,1
 recon/twins/int/code/clampedScale_43b1c4.cpp,clampedScale_43b1c4.obj,0x43b1c4,0x43b204,,,1
 recon/twins/int/code/Turret_443a4c.cpp,Turret_443a4c.obj,0x443a4c,0x443a88,,,1

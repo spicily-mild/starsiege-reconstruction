@@ -2799,3 +2799,14 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   (objdis: object offsets 0x22a, 0x331; retail pushes 0x42f73a, 0x42f841), so `delink_retail.py`'s "several retail addresses" comes
   from the type-descriptor communal the object emits (its body refers to `@$bdele$qpv`), not from the code. Likely fix (toolchain):
   drop a descriptor communal whose retail copy lies outside the file, like the later-communal rule. Blockers row updated.
+- **S1 Tank part 2 (one sonnet `matcher`, tank2), accepted: 5 partial files swapped, 11 functions, 1,760 B.** `tank_p2a,c,d,e,f`
+  (lines 430918 430eac 431414 4324f0 43296c; p2d has Herc/Flyer twins: lead's funcdiff 100.0%). Bounds (agent, from the data):
+  tank1's file A ends at 0x430bd0 (static ctor/dtor, the four type descriptors and the inline virtuals 0x4309c0-0x430bc8 are its
+  end block; slots 69/70 are its tail); file B is 0x430bd0-0x432be8 (literals `.dtb .dtf .sae orbitCamera focusCamera(...) head0
+  head` at 0x6b9250-0x6b9293; end: ctor/dtor 0x432ae0/0x432af0 for the global 0x71e494 and a Vector triple); the next file starts
+  at 0x432be8. So the descriptor block DID end a file (file A), only later than 0x430b4c. An Axis/Timer helper set occurs three
+  times in retail (0x430bd0, 0x4315b8, 0x432be8): unexplained. 18 written: 11 exact, getEyePosition functional (return temp slot
+  order), 5 DIFF (getEyeTransform 85.7%, 0x431064 one register, initShapeNodes 93.9%, setMode 93.6%, 0x432790 97.4%); not written
+  0x4316a4 (3204 B) and the helper sets. The agent edited tank1's unswapped draft `tank_p1.cpp` (two lines) and `tank_p.h`
+  (`unkC44` float); the full check covers the swapped p1 parts. Quirk C37. `tools/check_state --full`: ALL CHECKS PASSED, 415 files,
+  43.975%.

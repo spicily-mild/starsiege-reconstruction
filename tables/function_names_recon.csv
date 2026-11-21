@@ -345,3 +345,11 @@ addr,name,confidence,evidence
 0x42fce8,Tank::inspectRead,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
 0x42fe64,Tank::inspectWrite,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
 0x42ff44,Tank::onSimActionEvent,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x430918,Tank::updateAimVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x430940,Tank::setAimFromVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x4309c0,Tank::getEyePosition,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use"
+0x430df8,Tank::getEyeTransform,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use"
+0x4324f0,Tank::vfunc58,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x43296c,Tank::vfunc59,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x432a30,Tank::getMountPosition,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x432a88,Tank::addForce,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
