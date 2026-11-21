@@ -1,0 +1,42 @@
+@@ old
+   int i = 0;
+   while (i < hercDefs.size())
+   {
+      if (id == hercDefs[i]->id)
+         return hercDefs[i];
+      i++;
+   }
+   return 0;
+@@ forloop
+   for (int i = 0; i < hercDefs.size(); i++)
+   {
+      if (id == hercDefs[i]->id)
+         return hercDefs[i];
+   }
+   return 0;
+@@ idx2
+   int i;
+   for (i = 0; i < hercDefs.size(); i++)
+      if (id == hercDefs[i]->id)
+         break;
+   if (i < hercDefs.size())
+      return hercDefs[i];
+   return 0;
+@@ ptrvec
+   for (int i = 0; i < hercDefs.size(); ++i)
+   {
+      VehicleDef *d = hercDefs[i];
+      if (d->id == id)
+         return hercDefs[i];
+   }
+   return 0;
+@@ dowhile
+   int i = 0;
+   do {
+      if (i >= hercDefs.size())
+         return 0;
+      if (id == hercDefs[i]->id)
+         break;
+      i++;
+   } while (true);
+   return hercDefs[i];

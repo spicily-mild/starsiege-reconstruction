@@ -1,0 +1,25 @@
+@@ old
+   for (int i = 0; i < hercDefs.size(); ++i)
+   {
+      VehicleDef *d = hercDefs[i];
+      if (d->id == id)
+         return hercDefs[i];
+   }
+   return 0;
+@@ bytes
+   for (int i = 0; i < hercDefs.size(); i++)
+   {
+      if (id == (*(VehicleDef **)((char *)hercDefs.address() + i * 4))->id)
+         return *(VehicleDef **)((char *)hercDefs.address() + i * 4);
+   }
+   return 0;
+@@ while
+   int i = 0;
+   while (i < hercDefs.size())
+   {
+      VehicleDef **p = (VehicleDef **)((char *)hercDefs.address() + i * 4);
+      if (id == (*p)->id)
+         return *p;
+      i++;
+   }
+   return 0;

@@ -1,0 +1,38 @@
+@@ old
+   for (int i = 0; i < hercDefs.size(); ++i)
+   {
+      VehicleDef *d = hercDefs[i];
+      if (d->id == id)
+         return hercDefs[i];
+   }
+   return 0;
+@@ constvec
+   const Vector<VehicleDef *> &v = hercDefs;
+   for (int i = 0; i < v.size(); ++i)
+   {
+      if (id == v[i]->id)
+         return v[i];
+   }
+   return 0;
+@@ addr
+   for (int i = 0; i < hercDefs.size(); i++)
+   {
+      if (id == (*(hercDefs.address() + i))->id)
+         return *(hercDefs.address() + i);
+   }
+   return 0;
+@@ volat
+   int i = 0;
+   while (i < hercDefs.size())
+   {
+      VehicleDef *d = hercDefs[i];
+      if (id == d->id)
+         return hercDefs[i];
+      i = i + 1;
+   }
+   return 0;
+@@ ptrcmp
+   for (int i = 0; i < hercDefs.size(); i++)
+      if (hercDefs[i]->id == id)
+         return hercDefs[i];
+   return 0;
