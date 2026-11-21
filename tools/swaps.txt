@@ -429,6 +429,7 @@ recon/program/code/tank_p3e.cpp 436c48 6b9324
 recon/program/code/tank_p3c.cpp 4369e8
 recon/program/code/tank_p3d.cpp 436a84
 recon/program/code/tank_p4a.cpp 433154
+recon/program/code/tank_p4b.cpp 4336e8
 recon/program/code/tank_p4c.cpp 434784
 recon/program/code/herc_p2a.cpp 4a1bfc
 recon/program/code/herc_p2b.cpp 4a2b88

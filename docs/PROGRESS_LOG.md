@@ -3059,3 +3059,7 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   45.214% -> 45.253% (1,255,448 B). Follow-ups found: Tank processEvent now places but 15 B of WeaponArrayMountEvent vtable slots
   differ (a header declaration); Tank 0x4336e8 needs the real name SimMovement::setPosition for 0x586878; shellOpenPlugin (parked for
   trap 17) can be retried. Report `recon/notes/reports/delink1_2026-11-21.md`.
+- **Tank 0x4336e8 (65 B) swapped** as `tank_p4b.cpp` after `tank_p4a`: the call to 0x586878 now uses the real name
+  `SimMovement::setPosition(xform, true)` (Tribes simMovement.h) instead of the stub `sub_586878`; trap 17 no longer drops the block
+  0x43372c-0x434784 (keep references). funcdiff at 0x4336e8: identical (the bytes occur three times in retail, so placed by hand).
+  `tools/check_state --full`: ALL CHECKS PASSED, 471 files.

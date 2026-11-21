@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-six parts); delinker rules (outside communals, keep references: trap 17 solved); 470 files, 45.253%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-six parts); delinker rules (outside communals, keep references: trap 17 solved), Tank 0x4336e8; 471 files, 45.256%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
@@ -13,11 +13,11 @@ day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`, `small_jobs.py`;
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 469 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 10:17, 470 swapped files): PASS, identical outside .reloc
-- from source: 470 files: 1254763 B = 45.23% of game code, 177457 B = 42.37% of game data from source
-- status table: functions: functional 63, lib 701, matching 7213, unstarted 6861
-- status table: BYTES matching: 1255448 of 2774280 reconstructable (45.253%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 470 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-21 10:19, 471 swapped files): PASS, identical outside .reloc
+- from source: 471 files: 1254828 B = 45.23% of game code, 177457 B = 42.37% of game data from source
+- status table: functions: functional 63, lib 701, matching 7214, unstarted 6860
+- status table: BYTES matching: 1255516 of 2774280 reconstructable (45.256%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 231 functions, 66582 B; twins (same shape) 94 functions, 4973 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -39,7 +39,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    GuiProfilePack (GUI tier) starts
    from the pilot's `recon/twins/small01.cpp` (2 of 14 functions same-shape).
 2. **PK blockers** by `tables/blockers.csv`: every lead has had its look. Open by kind: the delinker rules are done (2026-11-21);
-   now cheap: Tank `processEvent` 881 B (WeaponArrayMountEvent declaration), Tank 0x4336e8 (setPosition name), and the parked
+   now cheap: Tank `processEvent` 881 B (WeaponArrayMountEvent declaration; Tank 0x4336e8 went in), and the parked
    shellOpenPlugin (trap 17 solved: retry); literal alignment (Herc camera 1,032 B waits on initShapeNodes; Herc initialize), register-only
    (SaveGame `loadSlotFile`, Weapon `applyList`, Tank `getEyePosition`: no source form or flag moves them; the open test is a
    Borland C++ 5.01 compiler, R-007), simVolumetric (0x74 block of a 1999 inline), toolPlugin (C10). A stuck function goes

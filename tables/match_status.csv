@@ -878,7 +878,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x433154,,class:Tank,328,matching,100.0,0,,integration-relink,0
 0x43329c,,class:Tank,224,matching,100.0,0,,integration-relink,0
 0x43337c,,class:Tank,876,unstarted,,0,,,0
-0x4336e8,,class:Tank,68,unstarted,,0,,,0
+0x4336e8,,class:Tank,68,matching,100.0,0,,integration-relink,0
 0x43372c,,class:Tank,412,unstarted,,0,,,0
 0x4338c8,,class:Tank,1236,unstarted,,0,,,0
 0x433d9c,,class:Tank,1688,unstarted,,0,,,0
