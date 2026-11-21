@@ -32,8 +32,7 @@ enum VehicleOrderType
 };
 
 class Vehicle;
-void __cdecl executeVehicleScript(Vehicle *v, int argc, const char *name, const char *a, const char *b);   // 0x47868c (cdecl; vehicleEvent__executeScript, GUESS signature)
-void __cdecl executeVehicleScript(Vehicle *v, int argc, const char *name, const char *a);
+const char *__cdecl executeVehicleScript(Vehicle *v, int argc, char **name, ...);   // 0x47868c (retail name vehicleEvent__executeScript; cdecl, variadic: the one form of vehicle_p1d.cpp, so every caller has the same mangled name; 2026-11-21)
 
 // retail RTTI IssueOrderEvent 52 B, base SimEvent; the type 0x464 is set by the constructor (0x4ad684 builds one on the stack).
 class IssueOrderEvent : public SimEvent

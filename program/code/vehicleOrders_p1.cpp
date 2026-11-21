@@ -27,7 +27,7 @@ bool Vehicle::onLocalNavigationArrived(const VehicleNavEvent *ev)
    char buf[12];
    itoa(id, idString, 10);
    itoa(ev->waypoint, buf, 10);
-   executeVehicleScript(this, 3, scriptName, idString, buf);
+   executeVehicleScript(this, 3, (char **)scriptName, idString, buf);
    updateTopOrder(ev->waypoint);
    orderChanged();
    return true;
