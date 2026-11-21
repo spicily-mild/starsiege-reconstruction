@@ -240,12 +240,12 @@ def main():
             scored.append((s, nb, hist + [name]))
             if s > best[0]:
                 best = scored[-1]; say('  better: %s  exact %s same size %s -S %.1f raw %.1f' % ('+'.join(hist + [name]), *s))
-                open(os.path.join(outd, 'best.cpp'), 'w', encoding='latin-1').write(nb)
+                open(os.path.join(outd, 'best.cpp.txt'), 'w', encoding='latin-1').write(nb)
             if s[0]: break
         if best[0][0]: say('EXACT after %s' % '+'.join(best[2])); break
         scored.sort(key=lambda x: x[0], reverse=True)
         front = scored[:beam] or front
     say('best: %s -> exact %s same size %s -S %.1f raw %.1f (start -S %.1f raw %.1f); body in %s' % (
-        '+'.join(best[2]) or '(none)', *best[0], base[2], base[3], os.path.join(outd, 'best.cpp') if best[2] else '-'))
+        '+'.join(best[2]) or '(none)', *best[0], base[2], base[3], os.path.join(outd, 'best.cpp.txt') if best[2] else '-'))
 
 if __name__ == '__main__': main()

@@ -12,13 +12,13 @@ C28-C32; tools `missing_code_scan.py`, `names_from_recon.py`, "Script evidence" 
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 421 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 22:40, 422 swapped files): PASS, identical outside .reloc
-- from source: 422 files: 1222425 B = 44.06% of game code, 176505 B = 42.14% of game data from source
-- status table: functions: functional 63, lib 701, matching 7088, unstarted 6973
-- status table: BYTES matching: 1223056 of 2774280 reconstructable (44.086%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 430 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-21 00:11, 431 swapped files): PASS, identical outside .reloc
+- from source: 431 files: 1226579 B = 44.21% of game code, 176753 B = 42.20% of game data from source
+- status table: functions: functional 63, lib 701, matching 7110, unstarted 6952
+- status table: BYTES matching: 1227220 of 2774280 reconstructable (44.236%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 237 functions, 62909 B; twins (same shape) 97 functions, 5670 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 237 functions, 63843 B; twins (same shape) 97 functions, 5670 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->

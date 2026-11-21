@@ -68,7 +68,6 @@ addr,size,source,file,symbol
 0x421608,180,recon,PlayerManager,@PlayerInfoEvent@$bctr$qqriipxct3uc
 0x423234,29,twin,job11,J11P423234::step
 0x42d8f0,18,twin,job03,findInt_guess
-0x42ee70,98,recon,tank_p1,@Tank@$bdtr$qqrv
 0x42f510,881,recon,tank_p1g,@Tank@processEvent$qqrpx8SimEvent
 0x4386cc,22,twin,job06,SimMovingInterior::onSimTimerEvent
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
@@ -108,6 +107,7 @@ addr,size,source,file,symbol
 0x4962a0,80,recon,Weapon_p1,@WeaponArray@$bdtr$qqrv
 0x4964f4,243,recon,Weapon_p1,@WeaponArray@configure$qqrr20%Vector$t9MountInfo%
 0x49b5ec,387,recon,herc_p1,@Herc@initialize$qqrv
+0x4a2f4c,1032,recon,herc_p2,@Herc@sub_4a2f4c$qqrv
 0x4ad1e0,88,recon,vehicleOrders,@Vehicle@nextLiveMember$qqrp6SimSeti
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4adfbc,22,twin,job07,DropPod_g::onDeleteNotify

@@ -377,6 +377,7 @@ addr,kind,confidence,evidence
 0x4a1144,data_ref,0.9,referenced from .data 0x6c79c0
 0x4a27e0,data_ref,0.9,referenced from .data 0x6c7bb0
 0x4a298c,call_target,0.9,call at 0x49b6be
+0x4a2c48,confirmed,1.0,@Herc@sub_4a2c48$qqrp22SimImageTransformQuery
 0x4a2d4c,data_ref,0.9,referenced from .data 0x6b4122
 0x4a3354,call_target,0.9,call at 0x49bea5
 0x4a33c0,data_ref,0.9,referenced from .data 0x6c7bc4

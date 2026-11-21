@@ -362,3 +362,18 @@ addr,name,confidence,evidence
 0x436c48,Tank::processArguments,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
 0x436d04,Tank::writeRecordedControls,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
 0x436dc4,Tank::readRecordedControls,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x4a1bfc,Herc::getMountPosition,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a2b88,Herc::vfunc59,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a2cf4,Herc::addForce,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x4a2e60,Herc::getEyeTransform,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a33c0,Herc::initShapeNodes,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x4a3c1c,Herc::packUpdate,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x4a464c,Herc::writePacketControlled,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4730,Herc::readPacketControlled,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x4a47f8,Herc::getClass,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4800,Herc::read,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4894,Herc::write,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4920,Herc::setVehicleType,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4a58,Herc::processArguments,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4b14,Herc::writeRecordedControls,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
+0x4a4bd4,Herc::readRecordedControls,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"

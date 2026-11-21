@@ -2872,3 +2872,16 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   swap Herc::tick by extending herc_p1a.cpp (0x49aefc-0x49afbc ends where tick starts) once the running herc2 agent is done with
   herc_p.h: `StopWatch` -> Tribes `Timer` (getElapsed/reset are in the swapped timer.cpp), `weaponsAny` -> `weapons->getCount()`,
   `weaponsUpdate` -> `weapons->aimAll(...)` (real names of swapped Weapon files, C36).
+- **S1 Herc tail (one sonnet `matcher`, herc2), accepted: 9 partial files, 16 functions, about 3,430 B.** Lines 4a1bfc 4a2b88
+  4a2cf4 4a2e60 4a3354 4a3534 4a464c 4a47f8 4a4a58+6c7c78; p2c addForce (88 B; the status row is 104 B with a second start
+  0x4a2d48), p2d2 and p2g (getClass, 6 B) given by hand: lead's funcdiff 100.0% each. Bounds (agent): three files, A' to 0x4a2d6c
+  (getMountPosition, initFromDefinition, friction, slot 59, addForce, static ctor/dtor of the 0x7208e0 Vector), B 0x4a2d6c-0x4a3440
+  (eye/camera, image flag test, initShapeNodes, a helper-set copy), C 0x4a3440-0x4a4d48 (second helper copy, net, persist, end
+  block): the same three-file pattern as Tank. Function-list corrections: 0x4a3534 is the net-state update, packUpdate is 0x4a3920,
+  slot 73 0x4a464c, getClass 0x4a47f8, initShapeNodes 0x4a33c0. 4 DIFF (0x4a298c 98.6%, initShapeNodes 86%, packUpdate 92.5%,
+  readPacketControlled 91%); blocker: 0x4a2f4c (1,032 B exact) waits on initShapeNodes for file B's literal alignment (row).
+  herc_p.h Vehicle section rewritten to tank_p.h's superset (same offsets, sizeof 3360). Quirk C40.
+- **Herc::tick swapped** (the permuter's find): herc_p.h `StopWatch` -> Tribes `Timer` (watchA/B, only the draft used them),
+  real names `weapons->getCount()`/`aimAll()`; `herc_p1a.cpp` extended to 0x49b26c. Saved gate plants renamed `*.cpp.txt` and the
+  permuter now writes `best.cpp.txt` (a `.cpp` under recon/ made port_file.py find two `herc_p1.cpp`). `tools/check_state --full`:
+  ALL CHECKS PASSED, 431 files, 44.236%.
