@@ -102,7 +102,7 @@ extern int weaponsAny(WeaponArray *w);          // 0x495b28 (WeaponArray, GUESS 
 extern bool hercSimpleMode;                      // 0x6c9a1c (GUESS 0.2)
 extern bool timerStep(void *timer, float dt);    // 0x54cbf0 (GUESS 0.2)
 extern void vehicleClientStep(Vehicle *v, float dt);       // 0x47b56c (GUESS 0.2)
-extern void vehicleGhostStep(Vehicle *v);                  // 0x468e78 (GUESS 0.2)
+extern void sub_468e78(Vehicle *v);                  // 0x468e78 (GUESS 0.2; the one name of vehicle_m5b.cpp and the Tank files since 2026-11-21, was vehicleGhostStep)
 extern void vehicleAimStep(Vehicle *v);                    // 0x470894 (GUESS 0.2)
 extern void weaponsUpdate(WeaponArray *w, AimData *aim, TMat3F *xf, bool remote);   // 0x496128 (GUESS 0.2)
 extern void vehicleFinishStep(Vehicle *v, float dt);       // 0x469938 (GUESS 0.2)
@@ -143,7 +143,7 @@ void Herc::tick()
       if (isPlayable())
          sub_49c5b0();
       if (isGhost())
-         vehicleGhostStep(this);
+         sub_468e78(this);
       if (isGhost() || (weapons && weapons->firedMask))
       {
          if (isFlagged())
