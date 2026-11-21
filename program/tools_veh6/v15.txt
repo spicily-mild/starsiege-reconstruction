@@ -1,0 +1,14 @@
+@@ old
+   float  level() { return rec54 ? rec54->f1c * scale58 : 0.0f; }   // veh6 inline (GUESS name 0.2)
+@@ L1
+   float  level() { float r = 0.0f; if (rec54) r = rec54->f1c * scale58; return r; }   // veh6 inline (GUESS name 0.2)
+@@ L2
+   float  level() { if (rec54 == 0) return 0.0f; return rec54->f1c * scale58; }   // veh6 inline (GUESS name 0.2)
+@@ L3
+   float  level() { return rec54 ? rec54->f1c * scale58 : 0; }   // veh6 inline (GUESS name 0.2)
+@@ L4
+   float  level() { if (rec54 != 0) return rec54->f1c * scale58; else return 0.0f; }   // veh6 inline (GUESS name 0.2)
+@@ L5
+   float  level() { return (rec54 != 0) ? (rec54->f1c * scale58) : 0.0f; }   // veh6 inline (GUESS name 0.2)
+@@ L6
+   float  level() { double r = 0.0; if (rec54) r = rec54->f1c * scale58; return r; }   // veh6 inline (GUESS name 0.2)

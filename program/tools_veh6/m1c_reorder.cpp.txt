@@ -1,0 +1,236 @@
+// scratch 3 (veh6): 0x4740c8
+#include "vehicle_m.h"
+#include <string.h>
+#include <stdlib.h>
+#include "console.h"
+#include <m_base.h>
+#include "simTagDictionary.h"
+#include <stdarg.h>
+#include <memstrm.h>
+#include <stdio.h>
+#include <m_trig.h>
+#include <m_quat.h>
+#include <m_euler.h>
+#include "simAction.h"
+#include "netGhostManager.h"
+#include "simTerrain.h"
+#include "simDamageEv.h"
+#include <m_dot.h>
+#include <m_mul.h>
+#include <m_mat3.h>
+
+// inline in retail (GUESS name): the side bits `b` are hostile to the side `a` (neither may be 0)
+inline bool isHostile(char a, char b)
+{
+   if (a == 0 || b == 0)
+      return false;
+   return (hostileMask[sub_4194c4(a)] & b) != 0;
+}
+
+// 0x4740c8 (GUESS name 0.3)
+char Vehicle::sub_4740c8(SimDamageEvent *ev)
+{
+   if (mode != 0)
+      return 0;
+   bool aimed = false;
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager || isFlagged())
+   {
+      unk9ac = obj234.sub_4622dc(0x41);
+      unk9b0 = obj234.sub_4622dc(0x42);
+   }
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager && isFlagged() && !flags5d8.test(0x200))
+   {
+      if (sub0a04.ref.p != 0 && sub0a04.level() == 0.0f)
+      {
+         flags5d8.set(0x200);
+         if (sub0a04.ref.p != 0)
+            announce(0x72c18, 0);
+      }
+      else if (!flags5d8.test(0x100))
+      {
+         if (sub0a04.level() < 0.25f)
+         {
+            flags5d8.set(0x100);
+            if (sub0a04.ref.p != 0)
+               announce(0x72c1e, 0);
+         }
+      }
+   }
+   Vector<DmgNote *> *dl = &obj234.destroyed;
+   for (int i = 0; i < dl->size(); i++)
+   {
+      switch ((*dl)[i]->part)
+      {
+      case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         {
+            if (!aimed)
+               weapons->aimAll((float *)&aimBlock, &xform, 0);
+            aimed = true;
+            sub_474ec0((*dl)[i]->part - 0x38, ev);
+         }
+         weapons->removeAt((*dl)[i]->part - 0x38);
+         setMaskBits(0x80);
+         break;
+      case 0x00: case 0x01: case 0x02: case 0x03: case 0x04: case 0x05: case 0x06: case 0x07: case 0x08: case 0x09: case 0x0a: case 0x0b: case 0x0c: case 0x0d: case 0x0e: case 0x0f:
+      case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: case 0x1d: case 0x1e: case 0x1f:
+      case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27: case 0x28: case 0x29: case 0x2a: case 0x2b: case 0x2c: case 0x2d: case 0x2e: case 0x2f:
+      case 0x30: case 0x31: case 0x32:
+      {
+         int p = (*dl)[i]->part;
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+            sub_473b44(p, ev);
+         if (p == 0x2a || p == 0x2c || p == 0x2b || p == 0x2d)
+            setMaskBits(0x10);
+         break;
+      }
+      case 0x43:
+         if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+            SimMessageEvent::post(this, manager->getCurrentTime() + 2.5f, 8);
+         else if (isFlagged())
+         {
+            ShakeObj *sh = sub_45920c(manager);
+            sh->v54 = Point3F(0.3f, 0.0f, 0.01f);
+            sh->mode50 = 2;
+            sh->f64 = 2.5f;
+            sh->f60 = 0;
+            SimMessageEvent::post(this, manager->getCurrentTime() + 2.5f, 8);
+         }
+         break;
+      }
+   }
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (flagA00 == 0)
+      {
+         bool ok;
+         if (ptr9e8 == 0 || ptr9e8->f20 != 0)
+            ok = true;
+         else
+            ok = false;
+         if (ok)
+         {
+            flagA00 = 1;
+            if (!isFlagged())
+               sub_46d208(0x15);
+            SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+            goto afterAlerts;
+         }
+      }
+      if (flag3a0 == 0)
+      {
+         bool ok;
+         if (ptr398 == 0 || ptr398->f20 != 0)
+            ok = true;
+         else
+            ok = false;
+         if (ok)
+         {
+            flag3a0 = 1;
+            SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+         }
+      }
+   }
+afterAlerts:
+   if (mode != 0)
+   {
+      for (int j = 0x38; j < 0x40; j++)
+      {
+         if (obj234.sub_462348(j) && obj234.sub_462398(j)[0x20] == 0)
+            sub_474ec0(j - 0x38, ev);
+      }
+   }
+   Vector<DmgNote *> *rl = &obj234.regen;
+   for (int k = 0; k < rl->size(); k++)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         sub_473f88((*rl)[k]->part);
+   }
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager && mode == 0 && ev != 0 && (ev->damageType == 0 || ev->damageType == 1))
+   {
+      char buf[10];
+      itoa(ev->origin ? ev->origin : id, buf, 10);
+      executeVehicleScript(this, 3, &scr340, idString, buf);
+      if (timer994.getElapsed() > 15.0f)
+      {
+         if (isHostile(unk428, ev->team))
+            playOrderSound(0x1a, 2, 0.1f, 0, 0);
+         else if (ev->projectileId != -1)
+            playOrderSound(0x22, 2, 0.1f, 0, 0);
+      }
+   }
+   if (type & 0x208000)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged() && unk604 == 0 && !flags750.test(0x10000000) && !aiOutOfAmmo() && ev != 0
+          && isHostile(unk428, ev->team))
+      {
+         int attacker = ev->origin ? ev->origin : id;
+         if (attacker != id && !sub_479fbc(attacker))
+            pushAttack(attacker);
+      }
+   }
+   if (ev != 0 && ev->origin != 0)
+      attackerId = ev->origin;
+   if (mode != 0)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+      {
+         unk9b4 = 0;
+         PlayerMgrObj *pm = (PlayerMgrObj *)manager->findObject(0x273);
+         if (pm)
+         {
+            int killer;
+            if (ev != 0 && ev->origin != 0)
+               killer = ev->origin;
+            else
+               killer = sub_46fd84();
+            pm->sub_420a18(killer, id);
+            Obj604 *ko = (Obj604 *)manager->findObject(killer);
+            int tgt = 0;
+            if (ko)
+            {
+               BitSet32 t = ko->getType();
+               if (t & 0x4200)
+               {
+                  ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ko->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ko->getType();
+                  if (t2 & 0x801000)
+                     tgt = ko->sub_454a78(-1);
+               }
+            }
+            if (tgt != 0 && controlType != 0x800)
+               sub_40741c(manager, controlType, tgt);
+            char buf[10];
+            itoa(killer, buf, 10);
+            promoteLeader();
+            executeVehicleScript(this, 3, &scr34c, idString, buf);
+            ChannelEvent *ce = new ChannelEvent;
+            ce->senderId = id;
+            ce->kind = 1;
+            ce->flags |= 1;
+            ce->flags |= 8;
+            ce->address.set(0x286, 0x800);
+            ce->time = manager->getCurrentTime();
+            ce->address.set(0x286, 0);
+            manager->postEvent(ce, true);
+            playOrderSound(0x2c, 1, 1.0f, 0, 1);
+            setTarget(0);
+            if (hudExtra)
+               reporter.report(manager, killer, this);
+         }
+      }
+   }
+   SimGui::HudManager *hud = dynamic_cast<SimGui::HudManager *>(manager->findObject(0x28b));
+   if (hud)
+      hud->sub_509ca4(0xc);
+   if (weapons)
+   {
+      if (weapons->sub_4973fc(getAmmoMultiplier()))
+         setMaskBits(0x100);
+   }
+   return obj234.destroyed.size() != 0;
+}

@@ -33,6 +33,7 @@ struct WeaponList
 struct Weapon;
 struct WeaponGroup { char pad[0x10]; bool isMember(int i); void setMember(int i, bool b); int countMembers(); void clear(); void setCurrent(int i); int getCurrent(); };   // + veh5: 0x496dc4, 0x496dec, 0x496dfc, 0x496e14 (Weapon.h)   // 0x496db0, 0x496d88 (Weapon.h)
 class SimVolume;
+struct SimDamageEvent;
 class SimPreLoadManager;
 // veh3 (GUESS 0.3: the AI pilot record that Vehicle +0x9c4 points to; +0x9bc is its id): found by id in the global list 0x74c0ac or, for ids 1..15, in the table 0x74c16c.
 // +0x34 names a volume file that is opened once (the SimVolume is kept at +0x38); +0x104..+0x114 scale the AI reaction timers, +0xf4 is handed to the weapons.
@@ -96,7 +97,8 @@ class WeaponData
 public:
    char  pad00[0xa8];
    int   effectId;                       // +0xa8 (veh4 GUESS 0.3: the id of the weapon's effect record)
-   char  pada8[0xd4 - 0xac];
+   char  loadName[0x20];                // +0xac (veh6: Weapon.h; the shape name of the weapon, used for its debris)
+   char  pad_cc[0xd4 - 0xcc];
    bool  useAmmo;                        // +0xd4 (Weapon.h)
    bool  hasCooldown;                    // +0xd5
    char  padD6[0xd9 - 0xd6];
@@ -115,7 +117,9 @@ public:
    int   typeId;                         // +0x4c
    char  pad50[0x54 - 0x50];
    WeaponData *data;                     // +0x54
-   char  pad58[0x80 - 0x58];
+   char  pad58[0x64 - 0x58];
+   bool  noShape;                        // +0x64 (veh6: Weapon.h; no shape name: server or shapeless weapon)
+   char  pad65[0x80 - 0x65];
    float nextFireTime;                   // +0x80
    float cooldownTime;                   // +0x84
    char  pad88[0x194 - 0x88];
@@ -131,6 +135,7 @@ public:
    }
    void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }                                // Weapon.h
    float getReloadTime();                // 0x499ff4 (Weapon.h)
+   TMat3F *getMountTransform();          // 0x49a000 (veh6; Weapon.h)
    bool  sub_499204(Vehicle *v, struct Obj604 *target, Point3F *out, int zero, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target for the mount)
    void  setNextFireTime(float t) { nextFireTime = t; }   // GUESS name (an inline in retail: the value goes through a stack temporary)
 };
@@ -161,6 +166,7 @@ public:
    void   readAmmo(BitStream *s);        // 0x495bac
    void   readSelection(StreamIO *s);    // 0x495e48
    void   writeSelection(StreamIO *s);   // 0x495e94
+   void   removeAt(int i);               // 0x49720c (veh6; Weapon_p16.cpp)
    Weapon *getCurrentWeapon();           // 0x4965f8
    void   nextInGroup();                 // 0x496774
    void   selectInitial();               // 0x4967e0
@@ -198,7 +204,9 @@ public:
    struct Shape *shape;                  // +0x70 (findNode is a member of it, 0x615ddc)
    char   pad74[0xa0 - 0x74];
    TMat3F headXform;                     // +0xa0 (set to identity by the node set-up)
-   char   padd4[0x1bc - 0xd4];           // tank3: the allocation size 0x1bc is in setVehicleType (operator new 0x1bc)
+   char   padd4[0x1b0 - 0xd4];
+   int    numDetails;                    // +0x1b0 (veh6 GUESS 0.3: the number of detail levels the explosion animates)
+   char   pad1b4[0x1bc - 0x1b4];           // tank3: the allocation size 0x1bc is in setVehicleType (operator new 0x1bc)
    AimObj(Resource<ShapeHdr> *res, ResourceManager *rm);   // 0x4bbf94 (GUESS 0.3)
    TMat3F &xformAt(int i) { return xforms[i]; }   // GUESS name (an inline accessor in retail)
    void   sub_4bc124();
@@ -308,7 +316,9 @@ public:
    char  list138[0x10];                  // +0x138 (tank3: a list passed to Obj234::sub_463b08)
    char  list148[0x10];                  // +0x148
    unsigned char bytes[0x164 - 0x158];   // +0x158 (copied into a local buffer for the weapon array)
-   short slots[18];                      // +0x164 (numSlots shorts, copied to the vehicle at +0x728; the array runs on past +0x188)
+   short slots[14];                      // +0x164 (numSlots shorts, copied to the vehicle at +0x728; the array runs on past +0x188; veh6: the int at +0x180 is read by the damage code)
+   int   f180;                           // +0x180 (veh6 GUESS 0.2: nonzero -> the vehicle replicates part damage/repair to the clients; overlaps the slot array in the old layout)
+   short slots2[2];                      // +0x184
    float aimRate;                        // +0x188 (GUESS 0.3: the largest change of an aim angle per second)
    short slotsTail[6];                   // +0x18c
    int   soundId;                        // +0x1a0 (GUESS 0.3: the id of the vehicle's looping sound; -1: none)
@@ -339,6 +349,7 @@ struct HercImage
    char   pad225[0x234 - 0x225];
    AimObj *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
    char   pad238[0x2e4 - 0x238];
+   void   sub_4831bc();                  // 0x4831bc (veh6 GUESS 0.1)
 };
 
 struct RecordHost;
@@ -359,7 +370,8 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 };
 struct ShapeDef { char pad[0xc0]; int count; };
 class AimObj;
-struct Obj234 { char pad[0xc0]; float sub_4622dc(int a); void sub_463164(int a); int sub_463538(int a, int b, int c); unsigned char *sub_462398(int a); void sub_462f20(int a, AimObj *o); void sub_463b08(bool a, bool b, void *l1, void *l2); void sub_46409c(BitStream *s); void sub_4646d0(BitStream *s); void sub_4623f8(int lo, int hi, Vector<int> *out); void sub_4642ac(BitStream *s); void sub_4646f0(BitStream *s); };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
+struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of the damage lists of Obj234 (+4: the part code: < 0x33 vehicle parts, 0x38..0x3f weapon mounts, 0x43 ...)
+struct Obj234 { char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58]; char sub_462348(int a); float sub_4622dc(int a); void sub_463164(int a); int sub_463538(int a, int b, int c); unsigned char *sub_462398(int a); void sub_462f20(int a, AimObj *o); void sub_463b08(bool a, bool b, void *l1, void *l2); void sub_46409c(BitStream *s); void sub_4646d0(BitStream *s); void sub_4623f8(int lo, int hi, Vector<int> *out); void sub_4642ac(BitStream *s); void sub_4646f0(BitStream *s); };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
 struct Part4 { char pad[0x98]; Point3F pos98; };
@@ -403,7 +415,7 @@ struct ToggledSystem                                   // at Vehicle +0x3fc (ret
    bool   sub_47f184();                                // 0x47f184 (retail out-of-line copy of an inline)
    void   setActive(bool on, int a);                   // 0x40eae0 (retail name)
 };
-struct Obj9c8 { int ref; char pad04[4]; void sub_54cf3c(Net::GhostManager *gm, DWORD mask, BitStream *stream); void sub_54cf98(Net::GhostManager *gm, BitStream *stream, bool initial); void sub_54d06c(int a, int b); void sub_54cb74(int a); void sub_54cabc(float f); };   // 0x54cf98 (the reader twin)   // 0x54cf3c (GUESS 0.2: packs the state of the embedded object at +0x9c8)
+struct Obj9c8 { int ref; char pad04[4]; void sub_54cf3c(Net::GhostManager *gm, DWORD mask, BitStream *stream); void sub_54cf98(Net::GhostManager *gm, BitStream *stream, bool initial); void sub_54d06c(int a, int b); void sub_54cb74(int a); void sub_54cabc(float f); char sub_54cb00(); };   // 0x54cf98 (the reader twin)   // 0x54cf3c (GUESS 0.2: packs the state of the embedded object at +0x9c8)
 struct ToggleB { int pad0; bool v; char pad5[3]; void sub_40dacc(bool b); void sub_40dba0(int a, int b, struct Obj9c8 *o); };   // the object at Vehicle +0xad0 (GUESS 0.2: a flag byte at +4; 0x40dacc sets it)
 class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; };   // veh4 GUESS 0.2
@@ -412,7 +424,8 @@ struct C374 { char pad[0x14]; void sub_40fc08(int a, int b); };   // 0x40fc08 (v
 struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); };   // 0x40f924 (veh4 GUESS 0.1)
 struct Part3a4 { char pad[0x20]; char flag20; };               // the ammo pack component (veh4 GUESS 0.2)
 struct C0ae4 { char pad[0x14]; void sub_40f000(int a, int b, Obj9c8 *o); };   // 0x40f000 (veh4 GUESS 0.1)
-struct C0af8 { char pad[0xc]; void sub_40e084(int a, int b); };   // 0x40e084 (veh4 GUESS 0.1)
+struct TeamRec { char pad00[0x14]; int kind; };   // veh6 GUESS 0.2: what Vehicle +0xafc points to (+0x14: 1 or 2, a side/difficulty selector that shifts the message ids by 200)
+struct C0af8 { char pad00[4]; TeamRec *rec04; char pad08[4]; void sub_40e084(int a, int b); };   // veh6: +0xafc is a pointer (still 0xc bytes)   // 0x40e084 (veh4 GUESS 0.1)
 struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh4 GUESS 0.1)
 struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
 struct C44 { char pad[8]; void sub_40d954(int id); };   // 0x40d954 (veh4 GUESS 0.1)
@@ -433,7 +446,11 @@ struct Sub0a04                                          // the object at Vehicle
    char   f32;                                         // +0x32 (vehicle +0xa36)
    char   pad33[0x3c - 0x33];
    char   f3c, f3d, f3e;                               // +0x3c.. (set by packUpdate when mask & 0x200)
-   char   pad3f[0x60 - 0x3f];
+   char   pad3f[0x54 - 0x3f];
+   ShieldRec *rec54;                                   // +0x54 (vehicle +0xa58; veh6 GUESS 0.2: a record with a value at +0x1c)
+   float  scale58;                                     // +0x58
+   char   pad5c[0x60 - 0x5c];
+   float  level() { return rec54 ? rec54->f1c * scale58 : 0.0f; }   // veh6 inline (GUESS name 0.2)
    Part60 p60;                                         // +0x60 (vehicle +0xa64, veh3 GUESS 0.2)
    PartBC pbc;                                         // +0xbc (vehicle +0xac0)
    ToggleB tgl;                                        // +0xcc (vehicle +0xad0; tgl.v = +0xad4 is a bool: retail passes the byte to writeFlag unchanged)
@@ -591,7 +608,11 @@ public:
    char  *scr35c, *scr360, *scr364, *scr368, *scr36c, *scr370;   // +0x35c onScan, 360 onSpot, 364 (unused), 368 onTargeted, 36c onMessage, 370 onAction
    C374   obj374;                        // +0x374 (veh4: 0x14 B, GUESS 0.1; initComponentState type 4)
    float  unk388;                        // +0x388 (tank4 GUESS 0.2: a factor of the turn rate in sub_43372c)
-   char   pad38c[0x3a4 - 0x38c];
+   char   pad38c[0x398 - 0x38c];
+   char   pad398[4];                     // +0x398 (veh6: the status reference of the embedded object at +0x374, see vehicle_m.h SysStatus24; the +0x3a0 flag tells that its failure was announced)
+   char   pad39c[4];
+   char   flag3a0;                       // +0x3a0
+   char   pad3a1[3];
    Part3a4 *ammoPack;                    // +0x3a4 (veh4 GUESS 0.3: the mounted ammo pack component, +0x20 a flag; 0 when none)
    float  f3a8;                          // +0x3a8 (vehicle-p3: sent with writeFloat(f, 3) by packUpdate; GUESS 0.2)
    C3ac   obj3ac;                        // +0x3ac (veh4: 0x38 B, GUESS 0.1; initComponentState type 0x40)
@@ -639,7 +660,9 @@ public:
    int    unk610;                        // +0x610 (veh4 GUESS 0.2: what the target object's member returned for this vehicle's team)
    char   pad614[0x61c - 0x614];
    float  f61c;                          // +0x61c (veh5 GUESS 0.2: a time the packet writer compares with the manager's time)
-   char   pad620[0x63d - 0x620];
+   char   pad620[0x634 - 0x620];
+   int    attackerId;                    // +0x634 (veh6 GUESS 0.3: the id of whoever damaged the vehicle last)
+   char   pad638[0x63d - 0x638];
    char   outOfAmmoSent;                 // +0x63d (veh4 GUESS 0.3: the ArtilleryOutOfAmmo script event was sent)
    char   pad63e[0x644 - 0x63e];
    class SimTerrain *terrain;            // +0x644 (veh5 GUESS 0.3: the terrain object, found by a message when 0; sub_4760ac asks it for the ground height)
@@ -653,6 +676,8 @@ public:
    char   *unk67c;                       // +0x67c (the damage lookup table, indexed by part minus unk660)
    int    unk680;                        // +0x680 (vehicle-p3: a part index, -1: none)
    float  f684, f688, f68c, f690, f694, f698;   // +0x684.. (vehicle-p3: velocity components sent scaled)
+   Point3F &hitMomentum() { return *(Point3F *)&f684; }   // veh6 (typed view of the three floats at +0x684: the momentum of the hit that destroyed a part)
+   Point3F &hitPos() { return *(Point3F *)&f690; }         // veh6 (typed view of +0x690: the hit position relative to the vehicle)
    Part69c *part69c;                     // +0x69c
    TMat3F xform6a0;                      // +0x6a0 (GUESS 0.3: the base transform of the part)
    char   pad6d4[0x714 - 0x6a0 - sizeof(TMat3F)];
@@ -692,7 +717,7 @@ public:
    float  f96c, f970;                    // +0x96c, +0x970 (veh3: the sound/voice intervals compared with timer94c)
    char pad974[0x984 - 0x974];
    Vector<int> ignoreIds;                // +0x984 (veh4 GUESS 0.3: object ids this vehicle's pilot does not attack: count +0x984, array +0x990; 0x479fbc finds an id in it)
-   char pad994[0x9ac - 0x994];
+   Timer  timer994;                      // +0x994 (veh6 GUESS 0.3: the time since the last hostile hit message)
    float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
    char   unk9b8;                        // +0x9b8 (a flag byte: no pilot AI when set)
    char   pad9b9[3];
@@ -701,7 +726,11 @@ public:
    struct Obj9c4 *obj9c4;
    Obj9c8 obj9c8;                   // +0x9c8 (an object with a member taking the step time, 0x54cbf0)
    bool   powered;                       // +0x9d0
-   char   pad9d1[0xa04 - 0x9d1];
+   char   pad9d1[0x9e8 - 0x9d1];
+   char   pad9e8[4];                     // +0x9e8 (veh6: the status reference of the embedded object at +0x9c8, see vehicle_m.h SysStatus20)
+   char   pad9ec[0xa00 - 0x9ec];
+   char   flagA00;                       // +0xa00 (its flag)
+   char   padA01[3];
    Sub0a04 sub0a04;                      // +0xa04 (vehicle-p3: the object tank_p.h calls refA04; ref at its +0)
    char   padA04b[0xae4 - 0xa04 - sizeof(Sub0a04)];
    C0ae4  obj0ae4;                       // +0xae4 (veh4 GUESS 0.1)
@@ -749,7 +778,7 @@ public:
    void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26 (Vehicle: address unknown, GUESS)
    bool   sub_46fc4c(int id);            // 0x46fc4c (vehicle-p3)
    void   sub_468690(bool b);            // 0x468690
-   char   sub_4740c8(int a);             // 0x4740c8
+   char   sub_4740c8(SimDamageEvent *ev);   // 0x4740c8 (veh6 GUESS 0.3: applies a damage event: the lists of destroyed/regenerated parts, the alert messages, orders and, once the vehicle is dead, the kill reports; true while parts are destroyed)
    void   sub_478d0c(char a, int b);     // 0x478d0c (veh4: sets or clears the team bits and the team marker; GUESS name setTeam 0.3)
    void   sub_4728fc(int a);             // 0x4728fc
    void   sub_4738f4();                  // 0x4738f4
@@ -869,6 +898,15 @@ public:
    void   sub_475220(Vehicle *other, const Point3F &hit);   // 0x475220 (veh5 GUESS 0.3: two vehicles collide at hit: builds the collision events and sends each vehicle the other's)
    float  ratioB08() { return unkB08 ? ((ShieldRec *)unkB08)->f1c / ((ShieldRec *)unkB08)->f18 : 0.0f; }   // inline in retail (veh5 GUESS 0.2: the part at +0xb08 (type 0x800000): current over maximum)
    void   sub_477ac8();                             // 0x477ac8 (PlayerManager_wpmb.cpp declares it as PlayerObj::unlink: a Vehicle member in retail; called by PlayerManager::removeClient)
+   // ---- veh6 (0x4728fc-0x475220; names GUESSES 0.2-0.3) ----
+   void   sub_474d68();                             // 0x474d68 (veh6 GUESS 0.2: a client whose +0x9c8 object says so announces message 0x72bfa)
+   void   sub_474ec0(int mount, SimDamageEvent *ev);   // 0x474ec0 (veh6 GUESS 0.3: the weapon of a destroyed mount flies off as debris)
+   void   sub_47233c(int part);                     // 0x47233c (veh6: called by 0x473b44)
+   void   sub_471f70(int part, Point3F *out, int zero);   // 0x471f70 (veh6: the position of a part)
+   void   sub_473b44(int part, SimDamageEvent *ev);   // 0x473b44 (veh6 GUESS 0.3: a part is destroyed: the vehicle's state and the radius damage on the server, an ESDestroyEvent to every client)
+   void   sub_472368(int part);                     // 0x472368 (veh6: called by 0x473f88)
+   void   sub_473f88(int part);                     // 0x473f88 (veh6 GUESS 0.3: a part of the vehicle is regenerated: tells every client with an ESRegenEvent)
+   void   announce(int msg, const char *text);      // 0x474d98 (veh6 GUESS 0.3: the server sends the message to the controlling client, a client posts a ChatEvent to the object 0x287; the ids shift by 200 for rec04->kind 1 or 2)
    float  sumComponentMass();                       // 0x477b68
    unsigned short *getSlotCopy() { unsigned short *r = (unsigned short *)slotCopy; return r; }   // inline in retail (veh5 GUESS: the lea into a temporary before the loop pointer is set)
    float  sumComponentF18();                        // 0x477be0

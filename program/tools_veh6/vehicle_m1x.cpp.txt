@@ -1,0 +1,47 @@
+// scratch (veh6)
+#include "vehicle_m.h"
+#include <string.h>
+#include <stdlib.h>
+#include "console.h"
+#include <m_base.h>
+#include "simTagDictionary.h"
+#include <stdarg.h>
+#include <memstrm.h>
+#include <stdio.h>
+#include <m_trig.h>
+#include <m_quat.h>
+#include <m_euler.h>
+#include "simAction.h"
+#include "netGhostManager.h"
+#include "simTerrain.h"
+#include "simDamageEv.h"
+#include <m_dot.h>
+#include <m_mul.h>
+#include <m_mat3.h>
+
+// 0x473f88 (GUESS name 0.3)
+void Vehicle::sub_473f88(int part)
+{
+   if (mode == 0 && def->f180 != 0)
+   {
+      int lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+      sub_472368(part);
+      SimSet *clients = (SimSet *)manager->findObject(0x24);
+      for (int i = 0; i < clients->size(); i++)
+      {
+         Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+         int index = gm->getGhostIndex(this);
+         if (index != -1)
+         {
+            ESRegenEvent *ev = new ESRegenEvent;
+            ev->flags |= 0x11;
+            ev->part = part;
+            ev->address.set(index, gm->getOwner()->getId());
+            manager->postCurrentEvent(ev);
+         }
+      }
+   }
+   }
+}

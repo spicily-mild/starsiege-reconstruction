@@ -1,0 +1,42 @@
+@@ old
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager && isFlagged() && !flags5d8.test(0x200))
+   {
+      if (sub0a04.ref.p != 0 && sub0a04.level() == 0.0f)
+      {
+         flags5d8.set(0x200);
+         if (sub0a04.ref.p != 0)
+            announce(0x72c18, 0);
+      }
+      else if (!flags5d8.test(0x100))
+      {
+         if (sub0a04.level() < 0.25f)
+         {
+            flags5d8.set(0x100);
+            if (sub0a04.ref.p != 0)
+               announce(0x72c1e, 0);
+         }
+      }
+   }
+@@ A
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager && isFlagged() && !flags5d8.test(0x200))
+   {
+      Sub0a04 *s = &sub0a04;
+      float lv = s->rec54 ? s->rec54->f1c * s->scale58 : 0.0f;
+      if (sub0a04.ref.p != 0 && lv == 0.0f)
+      {
+         flags5d8.set(0x200);
+         if (sub0a04.ref.p != 0)
+            announce(0x72c18, 0);
+      }
+      else if (!flags5d8.test(0x100))
+      {
+         Sub0a04 *s2 = &sub0a04;
+         float lv2 = s2->rec54 ? s2->rec54->f1c * s2->scale58 : 0.0f;
+         if (lv2 < 0.25f)
+         {
+            flags5d8.set(0x100);
+            if (sub0a04.ref.p != 0)
+               announce(0x72c1e, 0);
+         }
+      }
+   }

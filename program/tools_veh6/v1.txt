@@ -1,0 +1,31 @@
+@@ old
+         manager->findObject(controlType);
+         if (text == 0)
+            text = "";
+         if (controlType > 0x800)
+            sub_46704c(manager, controlType, 0x6f158, text, msg);
+@@ A
+         manager->findObject(controlType);
+         int ct = controlType;
+         if (text == 0)
+            text = "";
+         if (ct > 0x800)
+            sub_46704c(manager, ct, 0x6f158, text, msg);
+@@ B
+         SimObject *o = manager->findObject(controlType);
+         if (text == 0)
+            text = "";
+         if (controlType > 0x800)
+            sub_46704c(manager, controlType, 0x6f158, text, msg);
+@@ C
+         manager->findObject(controlType);
+         const char *t = text ? text : "";
+         if (controlType > 0x800)
+            sub_46704c(manager, controlType, 0x6f158, t, msg);
+@@ D
+         manager->findObject(controlType);
+         if (text == 0)
+            text = "";
+         if (controlType <= 0x800)
+            return;
+         sub_46704c(manager, controlType, 0x6f158, text, msg);

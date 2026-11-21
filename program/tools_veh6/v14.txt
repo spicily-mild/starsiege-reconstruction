@@ -1,0 +1,21 @@
+@@ old
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { int r; if (rec != 0 && rec->f20 == 0) r = 0; else r = 1; return r; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { int r; if (rec != 0 && rec->f20 == 0) r = 0; else r = 1; return r; } };
+@@ F1
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { if (rec == 0 || rec->f20 != 0) return true; return false; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { if (rec == 0 || rec->f20 != 0) return true; return false; } };
+@@ F2
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { return rec == 0 || rec->f20 != 0; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { return rec == 0 || rec->f20 != 0; } };
+@@ F3
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { if (rec == 0) return true; if (rec->f20 != 0) return true; return false; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { if (rec == 0) return true; if (rec->f20 != 0) return true; return false; } };
+@@ F4
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { if (rec != 0 && rec->f20 == 0) return false; return true; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { if (rec != 0 && rec->f20 == 0) return false; return true; } };
+@@ F5
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { bool r = true; if (rec != 0 && rec->f20 == 0) r = false; return r; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { bool r = true; if (rec != 0 && rec->f20 == 0) r = false; return r; } };
+@@ F6
+struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { bool r; if (rec != 0 && rec->f20 == 0) r = false; else r = true; return r; } };
+struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { bool r; if (rec != 0 && rec->f20 == 0) r = false; else r = true; return r; } };

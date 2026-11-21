@@ -1,0 +1,224 @@
+@@ old
+void Vehicle::sub_474ec0(int mount, SimDamageEvent *ev)
+{
+   Weapon *w = weapons->getWeapon(mount);
+   if (!w->noShape)
+   {
+      SimObject *root = manager->findObject(7);
+      SimDebris *d = new SimDebris(0x5dfe8, -1, 10.0f, false);
+      d->setShape(w->data->loadName, 800, -1, -1.0f);
+      d->setPosition(*w->getMountTransform(), false);
+      d->setLinearVelocity(getLinearVelocity());
+      float light;
+      if (sub_482b68(&light, &xform, obj594, root))
+         d->setLighting(light);
+      Point3F pos;
+      Point3F imp;
+      if (ev && ev->collisionInfo)
+      {
+         m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &pos);
+         pos -= w->getMountTransform()->p;
+         pos *= 1.5f;
+         imp = ev->mv;
+         imp *= 0.6f;
+      }
+      else
+      {
+         pos = getTransform().p;
+         pos -= w->getMountTransform()->p;
+         imp = pos;
+         imp *= 1000.0f;
+      }
+      if (imp.z < 0.0f)
+         imp.z = 1000.0f;
+      else
+         imp.z += 1000.0f;
+      d->applyImpulse(pos, imp);
+      Point3F av = getAngulerVelocity();
+      av *= 0.5f;
+      d->setAngulerVelocity(av);
+      DebrisTracker *t = new DebrisTracker(d, &w->getMountTransform()->p);
+      manager->addObject(t);
+   }
+}
+
+@@ A
+void Vehicle::sub_474ec0(int mount, SimDamageEvent *ev)
+{
+   SimDebris *d;
+   Weapon *w = weapons->getWeapon(mount);
+   if (!w->noShape)
+   {
+      SimObject *root = manager->findObject(7);
+      d = new SimDebris(0x5dfe8, -1, 10.0f, false);
+      d->setShape(w->data->loadName, 800, -1, -1.0f);
+      d->setPosition(*w->getMountTransform(), false);
+      d->setLinearVelocity(getLinearVelocity());
+      float light;
+      if (sub_482b68(&light, &xform, obj594, root))
+         d->setLighting(light);
+      Point3F pos;
+      Point3F imp;
+      if (ev && ev->collisionInfo)
+      {
+         m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &pos);
+         pos -= w->getMountTransform()->p;
+         pos *= 1.5f;
+         imp = ev->mv;
+         imp *= 0.6f;
+      }
+      else
+      {
+         pos = getTransform().p;
+         pos -= w->getMountTransform()->p;
+         imp = pos;
+         imp *= 1000.0f;
+      }
+      if (imp.z < 0.0f)
+         imp.z = 1000.0f;
+      else
+         imp.z += 1000.0f;
+      d->applyImpulse(pos, imp);
+      Point3F av = getAngulerVelocity();
+      av *= 0.5f;
+      d->setAngulerVelocity(av);
+      DebrisTracker *t = new DebrisTracker(d, &w->getMountTransform()->p);
+      manager->addObject(t);
+   }
+}
+
+@@ B
+void Vehicle::sub_474ec0(int mount, SimDamageEvent *ev)
+{
+   Weapon *w = weapons->getWeapon(mount);
+   if (!w->noShape)
+   {
+      SimDebris *d;
+      SimObject *root = manager->findObject(7);
+      d = new SimDebris(0x5dfe8, -1, 10.0f, false);
+      d->setShape(w->data->loadName, 800, -1, -1.0f);
+      d->setPosition(*w->getMountTransform(), false);
+      d->setLinearVelocity(getLinearVelocity());
+      float light;
+      if (sub_482b68(&light, &xform, obj594, root))
+         d->setLighting(light);
+      Point3F pos;
+      Point3F imp;
+      if (ev && ev->collisionInfo)
+      {
+         m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &pos);
+         pos -= w->getMountTransform()->p;
+         pos *= 1.5f;
+         imp = ev->mv;
+         imp *= 0.6f;
+      }
+      else
+      {
+         pos = getTransform().p;
+         pos -= w->getMountTransform()->p;
+         imp = pos;
+         imp *= 1000.0f;
+      }
+      if (imp.z < 0.0f)
+         imp.z = 1000.0f;
+      else
+         imp.z += 1000.0f;
+      d->applyImpulse(pos, imp);
+      Point3F av = getAngulerVelocity();
+      av *= 0.5f;
+      d->setAngulerVelocity(av);
+      DebrisTracker *t = new DebrisTracker(d, &w->getMountTransform()->p);
+      manager->addObject(t);
+   }
+}
+
+@@ C
+void Vehicle::sub_474ec0(int mount, SimDamageEvent *ev)
+{
+   Weapon *w;
+   SimDebris *d;
+   w = weapons->getWeapon(mount);
+   if (!w->noShape)
+   {
+      SimObject *root = manager->findObject(7);
+      d = new SimDebris(0x5dfe8, -1, 10.0f, false);
+      d->setShape(w->data->loadName, 800, -1, -1.0f);
+      d->setPosition(*w->getMountTransform(), false);
+      d->setLinearVelocity(getLinearVelocity());
+      float light;
+      if (sub_482b68(&light, &xform, obj594, root))
+         d->setLighting(light);
+      Point3F pos;
+      Point3F imp;
+      if (ev && ev->collisionInfo)
+      {
+         m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &pos);
+         pos -= w->getMountTransform()->p;
+         pos *= 1.5f;
+         imp = ev->mv;
+         imp *= 0.6f;
+      }
+      else
+      {
+         pos = getTransform().p;
+         pos -= w->getMountTransform()->p;
+         imp = pos;
+         imp *= 1000.0f;
+      }
+      if (imp.z < 0.0f)
+         imp.z = 1000.0f;
+      else
+         imp.z += 1000.0f;
+      d->applyImpulse(pos, imp);
+      Point3F av = getAngulerVelocity();
+      av *= 0.5f;
+      d->setAngulerVelocity(av);
+      DebrisTracker *t = new DebrisTracker(d, &w->getMountTransform()->p);
+      manager->addObject(t);
+   }
+}
+
+@@ D
+void Vehicle::sub_474ec0(int mount, SimDamageEvent *ev)
+{
+   Point3F pos;
+   Point3F imp;
+   Weapon *w = weapons->getWeapon(mount);
+   if (!w->noShape)
+   {
+      SimObject *root = manager->findObject(7);
+      SimDebris *d = new SimDebris(0x5dfe8, -1, 10.0f, false);
+      d->setShape(w->data->loadName, 800, -1, -1.0f);
+      d->setPosition(*w->getMountTransform(), false);
+      d->setLinearVelocity(getLinearVelocity());
+      float light;
+      if (sub_482b68(&light, &xform, obj594, root))
+         d->setLighting(light);
+      if (ev && ev->collisionInfo)
+      {
+         m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &pos);
+         pos -= w->getMountTransform()->p;
+         pos *= 1.5f;
+         imp = ev->mv;
+         imp *= 0.6f;
+      }
+      else
+      {
+         pos = getTransform().p;
+         pos -= w->getMountTransform()->p;
+         imp = pos;
+         imp *= 1000.0f;
+      }
+      if (imp.z < 0.0f)
+         imp.z = 1000.0f;
+      else
+         imp.z += 1000.0f;
+      d->applyImpulse(pos, imp);
+      Point3F av = getAngulerVelocity();
+      av *= 0.5f;
+      d->setAngulerVelocity(av);
+      DebrisTracker *t = new DebrisTracker(d, &w->getMountTransform()->p);
+      manager->addObject(t);
+   }
+}
+

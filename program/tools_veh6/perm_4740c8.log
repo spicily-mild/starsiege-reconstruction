@@ -1,0 +1,4 @@
+start _Vehicle_sub_4740c8__0x4740c8: exact False, same size True, -S 98.0%, raw 80.5%
+round 1: 80 candidates
+round 2: 234 candidates
+best: (none) -> exact False same size True -S 98.0 raw 80.5 (start -S 98.0 raw 80.5); body in -

@@ -1,0 +1,6 @@
+start _Vehicle_sub_474ec0_qqrip14SimDamageEven_0x474ec0: exact False, same size True, -S 81.8%, raw 52.6%
+round 1: 26 candidates
+  better: reverse_if  exact False same size True -S 98.8 raw 91.7
+round 2: 73 candidates
+round 3: 73 candidates
+best: reverse_if -> exact False same size True -S 98.8 raw 91.7 (start -S 81.8 raw 52.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_sub_474ec0_qqrip14SimDamageEven_0x474ec0/best.cpp.txt

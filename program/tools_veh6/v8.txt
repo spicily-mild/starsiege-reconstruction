@@ -1,0 +1,12 @@
+@@ old
+      if (lo <= part && lo + unk664 > part)
+@@ A
+      if (lo <= part && part < lo + unk664)
+@@ B
+      if (lo <= part && unk664 + lo > part)
+@@ C
+      if (lo <= part && (lo + unk664) > part)
+@@ D
+      if (part >= lo && lo + unk664 > part)
+@@ E
+      if (lo <= part && lo + unk664 > part && 1)

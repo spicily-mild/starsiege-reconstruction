@@ -1,0 +1,40 @@
+@@ old
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (flagA00 == 0)
+      {
+         if (((SysStatus20 *)&obj9c8)->ok())
+         {
+            flagA00 = 1;
+            if (!isFlagged())
+               sub_46d208(0x15);
+            SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+            goto afterAlerts;
+         }
+      }
+      if (flag3a0 == 0)
+      {
+         if (((SysStatus24 *)&obj374)->ok())
+         {
+            flag3a0 = 1;
+            SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+         }
+      }
+   }
+afterAlerts:
+@@ A
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (flagA00 == 0 && ((SysStatus20 *)&obj9c8)->ok())
+      {
+         flagA00 = 1;
+         if (!isFlagged())
+            sub_46d208(0x15);
+         SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+      }
+      else if (flag3a0 == 0 && ((SysStatus24 *)&obj374)->ok())
+      {
+         flag3a0 = 1;
+         SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
+      }
+   }

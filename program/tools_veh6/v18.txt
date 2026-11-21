@@ -1,0 +1,90 @@
+@@ old
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(0), 0, parts, true, *rm);
+      int explId = 0x55c6d;
+      float explImpulse = 600.0f;
+      vehPartInfoA[0].p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, &vehPartInfoA[0], 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(explId, explImpulse);
+@@ A
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      int explId = 0x55c6d;
+      float explImpulse = 600.0f;
+      vehPartInfoA[0].p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, &vehPartInfoA[0], 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(explId, explImpulse);
+@@ B
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      int explId = 0x55c6d;
+      float explImpulse = 600.0f;
+      SimDebrisPartInfo *pi = &vehPartInfoA[0];
+      pi->p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, pi, 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(explId, explImpulse);
+@@ C
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      SimDebrisPartInfo *pi = &vehPartInfoA[0];
+      pi->p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, pi, 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(0x55c6d, 600.0f);
+@@ D
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      const int explId = 0x55c6d;
+      const float explImpulse = 600.0f;
+      SimDebrisPartInfo *pi = &vehPartInfoA[0];
+      pi->p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, pi, 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(explId, explImpulse);

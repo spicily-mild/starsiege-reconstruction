@@ -1,0 +1,62 @@
+// scratch 4 (veh6): 0x4738f4
+#include "vehicle_m.h"
+#include <string.h>
+#include <stdlib.h>
+#include "console.h"
+#include <m_base.h>
+#include "simTagDictionary.h"
+#include <stdarg.h>
+#include <memstrm.h>
+#include <stdio.h>
+#include <m_trig.h>
+#include <m_quat.h>
+#include <m_euler.h>
+#include "simAction.h"
+#include "netGhostManager.h"
+#include "simTerrain.h"
+#include "simDamageEv.h"
+#include <m_dot.h>
+#include <m_mul.h>
+#include <m_mat3.h>
+
+// 0x4738f4 (GUESS name 0.3): on a client the destroyed vehicle breaks up: the shape is split into parts and the first part is thrown off as a piece of debris
+void Vehicle::sub_4738f4()
+{
+   if (mode == 0)
+   {
+      Vector<TS::PartInstance *> parts(5);
+      ResHolder *rh = (ResHolder *)manager->findObject(2);
+      ResourceManager *rm;
+      if (rh == 0)
+         rm = 0;
+      else
+         rm = rh->rm;
+      sub_472724(1);
+      if (isFlagged())
+      {
+         Obj275 *o = (Obj275 *)manager->findObject(0x275);
+         o->sub_45990c(this);
+      }
+      image->sub_4831bc();
+      for (int i = 0; i < obj594->numDetails; i++)
+         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      int explId = 0x55c6d;
+      float explImpulse = 600.0f;
+      SimDebrisPartInfo *pi = &vehPartInfoA[0];
+      pi->p = 0.8f - 0.6f * debrisDetail;
+      if (parts.size() != 0)
+      {
+         TS::PartInstance *part0 = parts[0];
+         TMat3F tm;
+         m_mul(part0->fRootDeltaTransform, xform, &tm);
+         SimPartDebris *d = new SimPartDebris(part0, pi, 1000.0f);
+         d->setPosition(tm, true);
+         d->setLinearVelocity(getLinearVelocity());
+         part0->fRootDeltaTransform.identity();
+         d->setExplosion(explId, explImpulse);
+         manager->addObject(d);
+      }
+   }
+}

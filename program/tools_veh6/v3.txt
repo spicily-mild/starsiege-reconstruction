@@ -1,0 +1,15 @@
+@@ old
+         SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
+@@ A
+         register SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
+@@ B
+         SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
+         if (m == 0)
+            return;
+@@ C
+         SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
+         m = 0;

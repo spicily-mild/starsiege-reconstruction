@@ -1,0 +1,111 @@
+@@ old
+void Vehicle::sub_473f88(int part)
+{
+   if (mode == 0 && def->f180 != 0)
+   {
+      int lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+      sub_472368(part);
+      SimSet *clients = (SimSet *)manager->findObject(0x24);
+      for (int i = 0; i < clients->size(); i++)
+      {
+         Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+         int index = gm->getGhostIndex(this);
+         if (index != -1)
+         {
+            ESRegenEvent *ev = new ESRegenEvent;
+            ev->flags |= 0x11;
+            ev->part = part;
+            ev->address.set(index, gm->getOwner()->getId());
+            manager->postCurrentEvent(ev);
+         }
+      }
+   }
+   }
+}
+
+@@ A
+void Vehicle::sub_473f88(int part)
+{
+   int lo;
+   if (mode == 0 && def->f180 != 0)
+   {
+      lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+      sub_472368(part);
+      SimSet *clients = (SimSet *)manager->findObject(0x24);
+      for (int i = 0; i < clients->size(); i++)
+      {
+         Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+         int index = gm->getGhostIndex(this);
+         if (index != -1)
+         {
+            ESRegenEvent *ev = new ESRegenEvent;
+            ev->flags |= 0x11;
+            ev->part = part;
+            ev->address.set(index, gm->getOwner()->getId());
+            manager->postCurrentEvent(ev);
+         }
+      }
+   }
+   }
+}
+
+@@ B
+void Vehicle::sub_473f88(int part)
+{
+   ESRegenEvent *ev;
+   if (mode == 0 && def->f180 != 0)
+   {
+      int lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+      sub_472368(part);
+      SimSet *clients = (SimSet *)manager->findObject(0x24);
+      for (int i = 0; i < clients->size(); i++)
+      {
+         Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+         int index = gm->getGhostIndex(this);
+         if (index != -1)
+         {
+            ev = new ESRegenEvent;
+            ev->flags |= 0x11;
+            ev->part = part;
+            ev->address.set(index, gm->getOwner()->getId());
+            manager->postCurrentEvent(ev);
+         }
+      }
+   }
+   }
+}
+
+@@ C
+void Vehicle::sub_473f88(int part)
+{
+   int i;
+   if (mode == 0 && def->f180 != 0)
+   {
+      int lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+      sub_472368(part);
+      SimSet *clients = (SimSet *)manager->findObject(0x24);
+      for (i = 0; i < clients->size(); i++)
+      {
+         Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+         int index = gm->getGhostIndex(this);
+         if (index != -1)
+         {
+            ESRegenEvent *ev = new ESRegenEvent;
+            ev->flags |= 0x11;
+            ev->part = part;
+            ev->address.set(index, gm->getOwner()->getId());
+            manager->postCurrentEvent(ev);
+         }
+      }
+   }
+   }
+}
+

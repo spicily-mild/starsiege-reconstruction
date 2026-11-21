@@ -1,0 +1,225 @@
+@@ old
+void Vehicle::sub_473b44(int part, SimDamageEvent *ev)
+{
+   if (mode == 0 && def->f180 != 0)
+   {
+      int lo = unk660;
+      if (lo <= part && lo + unk664 > part)
+      {
+         if (unk67c[part - lo])
+         {
+            sub_472724(1);
+            collisionMask = 0x3002;
+            lVelocity.set(0, 0, 0);
+            unk500 = 0;
+            unk680 = part;
+            if (ev && ev->collisionInfo)
+            {
+               hitMomentum() = ev->mv;
+               m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &hitPos());
+               hitPos() -= xform.p;
+            }
+            else
+            {
+               hitMomentum().set(0, 0, 0);
+               hitPos().set(0, 0, 0);
+            }
+            if (unk680 == unk660)
+            {
+               SimDamageEvent dev;
+               dev.origin = id;
+               dev.damageType = 2;
+               if (obj9c8.ref)
+               {
+                  dev.damageValue = ((Obj9c8Target *)obj9c8.ref)->f0c0;
+                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->shape->radius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
+               }
+            }
+         }
+         else
+         {
+            sub_47233c(part);
+            Point3F pos;
+            sub_471f70(part, &pos, 0);
+            Point3F out;
+            if (ev && ev->collisionInfo)
+            {
+               m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &out);
+               out -= pos;
+            }
+            else
+               out.set(0, 0, 0);
+            SimSet *clients = (SimSet *)manager->findObject(0x24);
+            for (int i = 0; i < clients->size(); i++)
+            {
+               Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+               int index = gm->getGhostIndex(this);
+               if (index != -1)
+               {
+                  ESDestroyEvent *e = new ESDestroyEvent;
+                  e->flags |= 0x11;
+                  e->part = part;
+                  e->v24 = out;
+                  if (ev)
+                     e->v30 = ev->mv;
+                  else
+                     e->v30.set(0, 0, 0);
+                  e->address.set(index, gm->getOwner()->getId());
+                  manager->postCurrentEvent(e);
+               }
+            }
+         }
+      }
+   }
+}
+
+@@ A
+void Vehicle::sub_473b44(int part, SimDamageEvent *ev)
+{
+   if (mode == 0 && def->f180 != 0)
+   {
+      if (unk660 <= part && unk660 + unk664 > part)
+      {
+         if (unk67c[part - unk660])
+         {
+            sub_472724(1);
+            collisionMask = 0x3002;
+            lVelocity.set(0, 0, 0);
+            unk500 = 0;
+            unk680 = part;
+            if (ev && ev->collisionInfo)
+            {
+               hitMomentum() = ev->mv;
+               m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &hitPos());
+               hitPos() -= xform.p;
+            }
+            else
+            {
+               hitMomentum().set(0, 0, 0);
+               hitPos().set(0, 0, 0);
+            }
+            if (unk680 == unk660)
+            {
+               SimDamageEvent dev;
+               dev.origin = id;
+               dev.damageType = 2;
+               if (obj9c8.ref)
+               {
+                  dev.damageValue = ((Obj9c8Target *)obj9c8.ref)->f0c0;
+                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->shape->radius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
+               }
+            }
+         }
+         else
+         {
+            sub_47233c(part);
+            Point3F pos;
+            sub_471f70(part, &pos, 0);
+            Point3F out;
+            if (ev && ev->collisionInfo)
+            {
+               m_mul(ev->collisionInfo->surfaces[0].position, ev->collisionInfo->surfaces.tWorld, &out);
+               out -= pos;
+            }
+            else
+               out.set(0, 0, 0);
+            SimSet *clients = (SimSet *)manager->findObject(0x24);
+            for (int i = 0; i < clients->size(); i++)
+            {
+               Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+               int index = gm->getGhostIndex(this);
+               if (index != -1)
+               {
+                  ESDestroyEvent *e = new ESDestroyEvent;
+                  e->flags |= 0x11;
+                  e->part = part;
+                  e->v24 = out;
+                  if (ev)
+                     e->v30 = ev->mv;
+                  else
+                     e->v30.set(0, 0, 0);
+                  e->address.set(index, gm->getOwner()->getId());
+                  manager->postCurrentEvent(e);
+               }
+            }
+         }
+      }
+   }
+}
+
+@@ B
+void Vehicle::sub_473b44(int part, SimDamageEvent *ev)
+{
+   if (mode == 0 && def->f180 != 0)
+   {
+      if (unk660 <= part && unk660 + unk664 > part)
+      {
+         if (unk67c[part - unk660])
+         {
+            sub_472724(1);
+            collisionMask = 0x3002;
+            lVelocity.set(0, 0, 0);
+            unk500 = 0;
+            unk680 = part;
+            if (ev && ev->collisionInfo)
+            {
+               hitMomentum() = ev->mv;
+               CollisionSurfaceList &sl = ev->collisionInfo->surfaces;
+               m_mul(sl[0].position, sl.tWorld, &hitPos());
+               hitPos() -= xform.p;
+            }
+            else
+            {
+               hitMomentum().set(0, 0, 0);
+               hitPos().set(0, 0, 0);
+            }
+            if (unk680 == unk660)
+            {
+               SimDamageEvent dev;
+               dev.origin = id;
+               dev.damageType = 2;
+               if (obj9c8.ref)
+               {
+                  dev.damageValue = ((Obj9c8Target *)obj9c8.ref)->f0c0;
+                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->shape->radius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
+               }
+            }
+         }
+         else
+         {
+            sub_47233c(part);
+            Point3F pos;
+            sub_471f70(part, &pos, 0);
+            Point3F out;
+            if (ev && ev->collisionInfo)
+            {
+               CollisionSurfaceList &sl = ev->collisionInfo->surfaces;
+               m_mul(sl[0].position, sl.tWorld, &out);
+               out -= pos;
+            }
+            else
+               out.set(0, 0, 0);
+            SimSet *clients = (SimSet *)manager->findObject(0x24);
+            for (int i = 0; i < clients->size(); i++)
+            {
+               Net::GhostManager *gm = (Net::GhostManager *)(*clients)[i];
+               int index = gm->getGhostIndex(this);
+               if (index != -1)
+               {
+                  ESDestroyEvent *e = new ESDestroyEvent;
+                  e->flags |= 0x11;
+                  e->part = part;
+                  e->v24 = out;
+                  if (ev)
+                     e->v30 = ev->mv;
+                  else
+                     e->v30.set(0, 0, 0);
+                  e->address.set(index, gm->getOwner()->getId());
+                  manager->postCurrentEvent(e);
+               }
+            }
+         }
+      }
+   }
+}
+

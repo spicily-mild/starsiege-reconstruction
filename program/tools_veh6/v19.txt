@@ -1,0 +1,22 @@
+@@ old
+      ResHolder *rh = (ResHolder *)manager->findObject(2);
+      ResourceManager *rm;
+      if (rh == 0)
+         rm = 0;
+      else
+         rm = rh->rm;
+@@ A
+      ResHolder *rh = (ResHolder *)getManager()->findObject(2);
+      ResourceManager *rm;
+      if (rh == 0)
+         rm = 0;
+      else
+         rm = rh->rm;
+@@ B
+      SimManager *m = manager;
+      ResHolder *rh = (ResHolder *)m->findObject(2);
+      ResourceManager *rm;
+      if (rh == 0)
+         rm = 0;
+      else
+         rm = rh->rm;

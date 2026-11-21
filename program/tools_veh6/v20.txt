@@ -1,0 +1,7 @@
+@@ old
+      int dl = 0;
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+@@ A
+      int dl = 0;
+      TS::ShapeInstance::NodeInstance *nd = ((TS::ShapeInstance *)obj594)->getDetail(dl);
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, nd, 0, parts, true, *rm);

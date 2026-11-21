@@ -1,0 +1,5 @@
+start _Vehicle_sub_4738f4__0x4738f4: exact False, same size False, -S 43.9%, raw 42.1%
+round 1: 30 candidates
+  better: reverse_if  exact False same size False -S 44.7 raw 42.4
+round 2: 82 candidates
+best: reverse_if -> exact False same size False -S 44.7 raw 42.4 (start -S 43.9 raw 42.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_sub_4738f4__0x4738f4/best.cpp.txt

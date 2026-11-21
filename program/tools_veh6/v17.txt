@@ -1,0 +1,93 @@
+@@ old
+            Obj604 *ko = (Obj604 *)manager->findObject(killer);
+            int tgt = 0;
+            if (ko)
+            {
+               BitSet32 t = ko->getType();
+               if (t & 0x4200)
+               {
+                  ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ko->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ko->getType();
+                  if (t2 & 0x801000)
+                     tgt = ko->sub_454a78(-1);
+               }
+            }
+@@ A
+            SimObject *ko = manager->findObject(killer);
+            int tgt = 0;
+            if (ko)
+            {
+               BitSet32 t = ((Obj604 *)ko)->getType();
+               if (t & 0x4200)
+               {
+                  ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ((Obj604 *)ko)->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ((Obj604 *)ko)->getType();
+                  if (t2 & 0x801000)
+                     tgt = ((Obj604 *)ko)->sub_454a78(-1);
+               }
+            }
+@@ B
+            int tgt = 0;
+            Obj604 *ko = (Obj604 *)manager->findObject(killer);
+            if (ko)
+            {
+               BitSet32 t = ko->getType();
+               if (t & 0x4200)
+               {
+                  ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ko->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ko->getType();
+                  if (t2 & 0x801000)
+                     tgt = ko->sub_454a78(-1);
+               }
+            }
+@@ C
+            Obj604 *ko = (Obj604 *)manager->findObject(killer);
+            int tgt = 0;
+            if (ko)
+            {
+               BitSet32 t = ko->getType();
+               if (t & 0x4200)
+               {
+                  Vehicle *kv = (Vehicle *)ko;
+                  kv->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ko->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ko->getType();
+                  if (t2 & 0x801000)
+                     tgt = ko->sub_454a78(-1);
+               }
+            }
+@@ D
+            Obj604 *ko = (Obj604 *)manager->findObject(killer);
+            int tgt;
+            if (ko == 0)
+               tgt = 0;
+            else
+            {
+               BitSet32 t = ko->getType();
+               if (t & 0x4200)
+               {
+                  ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
+                  tgt = ko->sub_46fca4(-1);
+               }
+               else
+               {
+                  BitSet32 t2 = ko->getType();
+                  if (t2 & 0x801000)
+                     tgt = ko->sub_454a78(-1);
+               }
+            }

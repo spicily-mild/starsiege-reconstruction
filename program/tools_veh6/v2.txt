@@ -1,0 +1,9 @@
+@@ old
+         ChatScheduler *cs = (ChatScheduler *)manager->findObject(0x287);
+@@ A
+         SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
+@@ B
+         ev.msg = msg;
+         SimManager *m = manager;
+         ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
