@@ -3099,3 +3099,11 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `recon/notes/reports/veh10_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 486 files; 45.400% -> 45.494% (1,262,132 B).
 - **Vehicle class, ten runs (2026-11-21):** files C (0x47f128-0x481e10), B (0x47ae00-0x47f128) and A (0x466f1c-0x47ae00) each run once;
   about 22 KB swapped in 37 parts; 44.659% -> 45.494% with the delinker rules and the small fixes between the runs.
+- **Address-comment lint (cheap item, owner's request for a cheap task).** New `scripts/addr_comment_lint.py`: 465 swapped .cpp files,
+  481 functions whose `// 0xADDR` comment agrees with the relinked address, 0 mismatches (round 1 flagged two notes that name a
+  neighbour's address first; round 2 accepts any address of the comment block). Gate: three planted wrong comments caught (one
+  mismatch, two padding), files restored byte for byte. The getEyeTransform comment `0x430df4` is right (retail pads 0x430df1-3 with
+  nops; port_file's "retail 430df8" was its own guess). differences_1999.csv: every retail_addr checked against the status-table
+  function that contains it: 0 wrong (SimTerrain::processEvent 0x56d534 and the SimInputPlugin unbind registration 0x59c3d9 are right
+  in the relink). Found on the way: function_names_retail.csv has 1,113 sizes that run over later starts and lacks 1,462 starts:
+  new cheap item (multiplier).

@@ -6,6 +6,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 ## scripts/ (run from the repo root unless the docstring says `work/`)
 - `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
 - `accept_run.py`: Accept routine for one agent's class run, as commands instead of hand steps (skill `starsiege-only`, "Working a class with ONE agent").
+- `addr_comment_lint.py`: Address-comment lint (cheap list item, idea from reccmp's "decomplint", 2026-11-21)
 - `analyze_binary.py`: Recover functions, call graph and string/constant references from a Borland-linked Win32 PE, using only the stdlib plus an objdump listing.
 - `anchor_shift.py`: After a failed relink
 - `apply_asm_ranges.py`: Put the exact assembly-module ranges into the split maps (strongest evidence

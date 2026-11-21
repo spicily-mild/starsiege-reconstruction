@@ -278,6 +278,10 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/delink.py` (2026-11-21, delink1): keep references: every delinked part with bytes gets one self-relative fixup per object after
   it, up to the next such part, on 4 free bytes (addend chosen so the bytes stay the same; no .reloc entry), so ILINK32 drops no object
   (quirk L3, trap 17). `SS_NO_KEEPREFS=1` turns it off.
+- `scripts/addr_comment_lint.py` (2026-11-21, cheap item): the `// 0xADDR` comment above each function of a swapped recon file against
+  its relinked address (swaps address + offset in work/m4/<stem>.obj); any address of the block counts; `pad` = the comment names the
+  alignment before the function. Gate in its docstring (3 of 3 plants caught; 481 agree, 0 mismatches on 2026-11-21). Run it after a
+  class run's accept, before the commit.
 - `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
   from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
   retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).
