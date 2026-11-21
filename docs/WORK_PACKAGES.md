@@ -141,8 +141,6 @@ them, not only when cheap work is asked for. Mark new items when found.
 | Tribes demo exe | `data/inbox_picks/tribes_demo/Tribes.exe` (Jul 27 / Aug 9 1999). Reference only. Add it to `class_history.py`; count how many functions of already-swapped Tribes files are byte-equal in it | a row per class in the history; one count logged |
 | console built-ins | 15 console built-ins (`echo`, `exec`, `eval`, `cls`, `debug`, `export`, `deleteFunctions`, ...) are in the 1.000 exe but not in `tables/console_commands_retail.csv`: find the registration and add the rows | rows added with retail call sites |
 | `name_in_1000` check | the 68 names of `tables/cs_command_reference_retail.csv` with `name_in_1000` = n whose short name is not in the exe either: find what 1.000 registers instead, or mark absent; the scripting project needs the answer | each name: retail name or "absent in 1.000" |
-| one-fix back-ports | top of `scripts/next_targets.py` with `fix` = 1 and few unplaced (stop if it needs a class layout: log the lead) | `--full` ALL CHECKS PASSED |
-| newly compiling files | simGuiCanvas (12 to fix), simGame (6), simInputDevice (4), simInputPlugin (3), simInput (7): `port_file.py NAME`, smallest diffs first | `--full` ALL CHECKS PASSED |
 | `in_1004` unknowns | the 18 rows of `differences_1999.csv` still `unknown` (evidence only; 1.004 work is paused) | row filled or reason given |
 | guessed names | low-confidence names in `tables/function_names_recon.csv` that the `.cs` scripts or strings can confirm | name and evidence logged |
 | check_state speed | time only, NOT a token saver: cache the delinked library parts. Leave it for a cheap-work day | same verdict lines, time measured |

@@ -2729,3 +2729,6 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   `simGuiHud.h` (HUD files only). Blockers row dropped.
 - **Cheap list: stale tu_report, done.** `scripts/tu_report.py work/cov/all` (the unchanged Tribes objects): EXACT 4,026 (was
   4,025), DIFF 272, UNPLACED 765 (new function starts); the figures line now carries today's date.
+- **Cheap list cleaned:** "one-fix back-ports" and "newly compiling files" were out of date: simGuiCanvas, simGame,
+  simInputDevice, simInputPlugin and simInput are all swapped, and `next_targets.py` lists one Tribes-table file only
+  (MainPlayerManager: 7 to fix, 8 unplaced). Both rows removed.
