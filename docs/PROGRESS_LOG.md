@@ -2810,3 +2810,8 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   0x4316a4 (3204 B) and the helper sets. The agent edited tank1's unswapped draft `tank_p1.cpp` (two lines) and `tank_p.h`
   (`unkC44` float); the full check covers the swapped p1 parts. Quirk C37. `tools/check_state --full`: ALL CHECKS PASSED, 415 files,
   43.975%.
+- **Requests to scripting R-016..R-021 (owner's request: tests the scripting project can run, servers included):** a command
+  existence sweep (our `console_commands_retail.csv` + their reference), startup values of the 1,349 `$` variables, messages that tie
+  functions to behaviour (Tank/Herc without arguments, wrong-version save, terrain CRC), callback order on a dedicated server with
+  one client, short `.rec` recordings of a Herc and a Tank (one action each), and a check of our [inferred] script facts. All on
+  retail 1.000; each uses only files already on the export list (no new export kind).
