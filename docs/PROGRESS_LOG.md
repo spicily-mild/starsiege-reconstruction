@@ -2732,3 +2732,11 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
 - **Cheap list cleaned:** "one-fix back-ports" and "newly compiling files" were out of date: simGuiCanvas, simGame,
   simInputDevice, simInputPlugin and simInput are all swapped, and `next_targets.py` lists one Tribes-table file only
   (MainPlayerManager: 7 to fix, 8 unplaced). Both rows removed.
+- **Cheap list: console table rows, done.** The 70 rows of `tables/console_commands_retail.csv` without a retail address: 22 filled
+  (input plugin 0x59c260 and sky plugin 0x697914: the call to `CMDConsole::addCommand` after each name's string reference; two
+  checked with retdis), 48 marked absent in 1.000 in a new `note` column (`ME::` mission editor 0x56ba94, `LS::` landscape 0x6110bc,
+  `defineKey`, `loadSky`: names only in the 1.004 Action Pack exe, searched in all `data/builds` exes). `cs_command_reference_retail.csv`
+  re-joined.
+- **Cheap list: `name_in_1000` check, done (the scripting project's question).** The 154 names with `n`: 75 `Ted::` commands are
+  registered unprefixed by TedPlugin in 1.000, 9 `Ted::` absent, 61 only in the 1.004 Action Pack exe, 9 `MissionObjectList::` in
+  neither exe. Table `tables/name_in_1000_answers.csv`; summary for scripting in `docs/SCRIPT_FACTS_FROM_RECON.md` §5 (exported).

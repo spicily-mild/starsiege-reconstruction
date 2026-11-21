@@ -82,3 +82,17 @@ this file is in progress; more facts may follow.
 
 The HUD timer meter keeps **three timer slots** (a file-level array of three 0x10c-byte entries) and is driven by a network event
 (HudTimerEvent: pack 0x5269b0 / unpack). So at most three HUD timers exist at once [inferred from the array size].
+
+## 5. Commands your reference marks `name_in_1000 = n` (154 names; checked 2026-11-20 against every exe in our builds folder)
+
+- **`Ted::` terrain-editor commands (84):** retail 1.000 registers 75 of them **without the prefix**, through `TedPlugin`
+  (`initTed`, `quitTed`, `setBrushDetail`, `setHilightShow`, `copy`, `paste`, `undo`, ... : the short name is among the TedPlugin
+  command strings of the exe). The `Ted::` strings in the exe are message texts only. Absent in 1.000 even without the prefix (9):
+  `getLButtonActionIndex`, `getRButtonActionIndex`, `getMaterialCount`, `getMaterialIndex`, `getMaterialName`, `getWorldName`,
+  `mirrorGridBlock`, `setPlanet`, `terrainAction`.
+- **`ME::` (29), `LS::` (17), `Popup::`/`PopupButton::` (5) and 10 plain names** (`appendSearchPath`, `convertSpaces`,
+  `defineKey`, `ignorePlayer`, `isEqualIP`, `loadSky`, `reCalcCRC`, `regEqual`, `resetUpdateRegion`, `unFocusCamera`): absent in
+  1.000; their names appear only in the 1.004 Action Pack exe (Aug 1999), so they came with the Action Pack (the mission and
+  landscape editors).
+- **`MissionObjectList::` (9):** in neither exe as names (`ExpandToObject` nowhere); a 1.000 script cannot call them.
+Per name: `name_in_1000_answers.csv` if you want it as a table (ask; it is not on the export list yet).

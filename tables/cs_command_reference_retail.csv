@@ -20,9 +20,9 @@ armorInfo1,DatPlugin,,6,1,7:6,,,,DatPlugin,0x41092c,,0x4106c9,y
 armorInfo2,DatPlugin,,6,1,6:6,,,,DatPlugin,0x41092c,,0x4106de,y
 armorInfoSpecial,DatPlugin,,3,1,3:3,,,,DatPlugin,0x41092c,,0x4106f3,y
 ban,ESBasePlugin,"ban(playerId, minutes, <reason>);",0,0,,2,3,traced,ESBasePlugin,0x4afd38,,0x4af067,y
-bind,SimInputPlugin,"bind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",35,5,3:10 5:14 6:11,,,,SimInputPlugin,0x59c4b4,,,y
-bindAction,SimInputPlugin,"bindAction keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",815,27,4:2 5:190 6:433 7:128 8:43 9:17 10:2,,,,SimInputPlugin,0x59c4b4,,,y
-bindCommand,SimInputPlugin,"bindCommand keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",30,2,5:20 6:10,,,,SimInputPlugin,0x59c4b4,,,y
+bind,SimInputPlugin,"bind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",35,5,3:10 5:14 6:11,,,,SimInputPlugin,0x59c4b4,,0x59c3bc,y
+bindAction,SimInputPlugin,"bindAction keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",815,27,4:2 5:190 6:433 7:128 8:43 9:17 10:2,,,,SimInputPlugin,0x59c4b4,,0x59c392,y
+bindCommand,SimInputPlugin,"bindCommand keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",30,2,5:20 6:10,,,,SimInputPlugin,0x59c4b4,,0x59c3a7,y
 browseBox,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e5f,0x5a082b,y
 cameraLockFocus,HercPlugin,cameraLockFocus(on);,3,2,1:3,1,1,usage,HercPlugin,0x4a5268,,0x4a5077,y
 CampaignEcho,DynamicDataPlugin,CampaignEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x55057a,0x54f498,y
@@ -108,7 +108,7 @@ dynDataWriteClassType,DynamicDataPlugin,"dynDataWriteClassType(className, <fileN
 dynDataWriteObject,DynamicDataPlugin,,0,0,,,,,DynamicDataPlugin,0x5500c0,0x550144,0x54f348,y
 echo,,,103,26,1:98 2:4 3:1,1,,traced,,,,,y
 edit2Box,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e88,0x5a0840,y
-editActionMap,SimInputPlugin,,20,19,1:20,,,,SimInputPlugin,0x59c4b4,,,y
+editActionMap,SimInputPlugin,,20,19,1:20,,,,SimInputPlugin,0x59c4b4,,0x59c368,y
 editBox,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e36,0x5a0816,y
 editWG,ESBasePlugin,editWG: group[A|B|C] wp1 wp2 wp3...,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af0a6,y
 EncyclopediaEcho,DynamicDataPlugin,EncyclopediaEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x55047b,0x54f42f,y
@@ -173,7 +173,7 @@ getFancyDeathMessage,ESBasePlugin,"getFancyDeathMessage(destroyedName, destroyer
 getGroup,,,66,15,1:66,,,,,,,0x58eb84,y
 getGroupDistance,ESBasePlugin,,1,1,2:1,,,,ESBasePlugin,0x4afd38,,0x4af2dd,y
 getHUDName,ESBasePlugin,GetHUDName( objectId );,32,3,1:32,1,1,usage,ESBasePlugin,0x4afd38,,0x4af29e,y
-getInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+getInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c2ab,y
 getKills,ESBasePlugin,getKills( id );,2,1,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4af139,y
 GetLeader,ESBasePlugin,,7,4,1:7,,,,ESBasePlugin,0x4afd38,,0x4af42d,y
 getMarkerName,ESBasePlugin,getMarkerName( id ),0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af18d,y
@@ -209,7 +209,7 @@ getVehicleTechBase,HercPlugin,getVehicleTechBase(%vehicleId),4,2,1:4,1,1,usage,H
 getWeaponCount,HercPlugin,getWeaponCount(%objectId),1,1,1:1,1,1,usage,HercPlugin,0x4a5268,,0x4a5149,y
 getWeaponId,HercPlugin,"getWeaponId(%objectId, %weaponIndex)",1,1,2:1,2,2,usage,HercPlugin,0x4a5268,,0x4a515e,y
 getWindowTitle,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4afb11,y
-globeLines,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,,y
+globeLines,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,0x697935,y
 GoFullWhenBoth640x480,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4af03d,y
 goto,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a4e7f,y
 GoToShellRes,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aeffe,y
@@ -254,12 +254,12 @@ icEchoDefaultActionTable,InputConfig::Plugin,,0,0,,,,,InputConfig::Plugin,0x40ca
 icNewActionMapType,InputConfig::Plugin,"icNewActionMapType(<action map desc>, <sae name>);",3,1,2:3,2,2,usage,InputConfig::Plugin,0x40ca3c,0x40cc1a,0x40ca20,y
 ignorePlayer,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,,n
 initializeServer,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aedf1,y
-inputActivate,SimInputPlugin,inputActivate {[all/joystick/mouse/keyboard/device][0-n]},3,2,1:3,,,,SimInputPlugin,0x59c4b4,,,y
-inputCapture,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
-inputClose,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
-inputDeactivate,SimInputPlugin,inputDeactivate {[joystick/mouse/keyboard/device][0-n]},1,1,1:1,,,,SimInputPlugin,0x59c4b4,,,y
-inputOpen,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
-inputRelease,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+inputActivate,SimInputPlugin,inputActivate {[all/joystick/mouse/keyboard/device][0-n]},3,2,1:3,,,,SimInputPlugin,0x59c4b4,,0x59c33e,y
+inputCapture,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c314,y
+inputClose,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c2ff,y
+inputDeactivate,SimInputPlugin,inputDeactivate {[joystick/mouse/keyboard/device][0-n]},1,1,1:1,,,,SimInputPlugin,0x59c4b4,,0x59c353,y
+inputOpen,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c2ea,y
+inputRelease,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c329,y
 inspectObject,,,0,0,,,,,,,,0x58eaf8,y
 inventoryComponentAdjust,DatPlugin,inventoryComponentAdjust: no save game loaded,742,5,3:742,,,,DatPlugin,0x41092c,,0x410771,y
 inventoryComponentSet,DatPlugin,inventoryComponentSet: no save game loaded,627,2,3:627,,,,DatPlugin,0x41092c,,0x41075c,y
@@ -299,7 +299,7 @@ killChannel,ChatPlugin,,30,16,1:30,1,1,traced,ChatPlugin,0x54e1d4,,0x54e1b7,y
 lightTerrain,TerrainPlugin,lightTerrain: objectName [minx miny maxx maxy],1,1,1:1,,,,TerrainPlugin,0x5a4498,,0x5a4490,y
 listDevices,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x599883,y
 listHostilities,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af57d,y
-listInputDevices,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+listInputDevices,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c296,y
 listObjects,,,0,0,,,,,,,,0x58e9e0,y
 listToolButtons,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b2b,0x5a0687,y
 listToolWindows,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b54,0x5a069c,y
@@ -393,7 +393,7 @@ mountInfo1,DatPlugin,,27,1,7:27,,,,DatPlugin,0x41092c,,0x4104bc,y
 mountInfo2,DatPlugin,,27,1,6:27,,,,DatPlugin,0x41092c,,0x4104d1,y
 net::kick,NetPlugin,,1,1,2:1,,,,NetPlugin,0x59b0ec,0x59b30b,,y
 netStats,NetPlugin,,0,0,,,,,NetPlugin,0x59b0ec,0x59b4cb,,y
-newActionMap,SimInputPlugin,,11,10,1:11,,,,SimInputPlugin,0x59c4b4,,,y
+newActionMap,SimInputPlugin,,11,10,1:11,,,,SimInputPlugin,0x59c4b4,,0x59c37d,y
 newAmplifier,DatPlugin,,1,1,3:1,,,,DatPlugin,0x41092c,,0x41060c,y
 newArmor,DatPlugin,,6,1,11:6,,,,DatPlugin,0x41092c,,0x4106b4,y
 newBattery,DatPlugin,,1,1,3:1,,,,DatPlugin,0x41092c,,0x410732,y
@@ -416,7 +416,7 @@ newFormation,DatPlugin,,102,44,4:1 7:4 10:33 13:49 16:7 19:2 22:2 25:1 28:2 31:1
 newHardPoint,DatPlugin,,171,55,11:171,,,,DatPlugin,0x41092c,,0x4102ee,y
 newHardPointExt,DatPlugin,,27,1,11:27,,,,DatPlugin,0x41092c,,0x410318,y
 newHerc,DatPlugin,,1,1,2:1,,,,DatPlugin,0x41092c,,0x40ff3d,y
-newInputManager,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+newInputManager,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c281,y
 newMine,DatPlugin,,3,1,25:3,,,,DatPlugin,0x41092c,,0x41047d,y
 newMissile,DatPlugin,,9,1,35:9,,,,DatPlugin,0x41092c,,0x41043e,y
 newMissionGroup,MissionPlugin,newMissionGroup MissionGroup already exists,0,0,,,,,MissionPlugin,0x698c8c,,,y
@@ -524,9 +524,9 @@ resetPlayerManager,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aee06,y
 resetSimTimer,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,0x4b030d,0x4aee30,y
 resetUpdateRegion,GFXPlugin,resetUpdateRegion: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x59982f,n
 roundingErrorTest,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af943,y
-saveActionMap,SimInputPlugin,saveactionMap filename.cs mapname1 {mapname2 ...},0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+saveActionMap,SimInputPlugin,saveactionMap filename.cs mapname1 {mapname2 ...},0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c3d1,y
 saveFileAs,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0eee,0x5a087f,y
-saveInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y
+saveInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,0x59c2d5,y
 saveTerrain,TerrainPlugin,saveTerrain: objectName volumeName,2,2,2:2,,,,TerrainPlugin,0x5a4498,,0x5a443c,y
 say,ChatPlugin,,354,62,3:147 4:197 5:9 6:1,3,,traced,ChatPlugin,0x54e1d4,0x54e229,0x54e178,y
 say3D,ChatPlugin,"say3D(to, channel, ""message"", wav, profileid, [{x,y,z} | {simObject}] );",1,1,8:1,5,8,usage,ChatPlugin,0x54e1d4,,0x54e18d,y
@@ -571,8 +571,8 @@ setPlayerCamera,HercPlugin,,1,1,0:1,,,,HercPlugin,0x4a5268,,0x4a504d,y
 setPosition,ESBasePlugin,setPosition objName x y z [zrot [xrot]],105,28,4:105,4,6,traced,ESBasePlugin,0x4afd38,,0x4aee45,y
 setScreenShotSeq,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x599808,y
 setShapeVisibility,HercPlugin,setShapeVisibility id t/f,24,6,2:24,,,,HercPlugin,0x4a5268,,0x4a4f66,y
-setSkyMaterialListTag,SkyPlugin,,8,4,1:8,,,,SkyPlugin,0x697984,,,y
-setStarsVisibility,SkyPlugin,,8,3,1:8,,,,SkyPlugin,0x697984,,,y
+setSkyMaterialListTag,SkyPlugin,,8,4,1:8,,,,SkyPlugin,0x697984,,0x697974,y
+setStarsVisibility,SkyPlugin,,8,3,1:8,,,,SkyPlugin,0x697984,,0x69795f,y
 setStaticShapeLongName,ESBasePlugin,"setStaticShapeLongName(shapeId, string)",1,1,2:1,2,2,usage,ESBasePlugin,0x4afd38,,0x4af9ac,y
 setStaticShapeShortName,ESBasePlugin,"setStaticShapeShortName(shapeId, string)",8,2,2:8,2,2,usage,ESBasePlugin,0x4afd38,,0x4af997,y
 setStatusField,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0d92,0x5a07c2,y
@@ -611,7 +611,7 @@ sfxSetVolume,SoundFXPlugin,sfxSetVolume float {SFX_HANDLE},0,0,,,,,SoundFXPlugin
 sfxStop,SoundFXPlugin,sfxStop id,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59fc49,0x59efef,y
 shieldInfo1,DatPlugin,,16,1,7:16,,,,DatPlugin,0x41092c,,0x4105cd,y
 shieldInfo2,DatPlugin,,16,1,6:16,,,,DatPlugin,0x41092c,,0x4105e2,y
-showLowerStars,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,,y
+showLowerStars,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,0x69794a,y
 showMem,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,0x4b1713,0x4aeeed,y
 showToolWin,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0c73,0x5a06c6,y
 showToolWinAll,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0cee,0x5a06db,y
@@ -742,7 +742,7 @@ TRForceToDebrief,ESBasePlugin,TRForceToDebrief: must be called from a single pla
 TRMissionObjStatus,ESBasePlugin,"TRMissionObjStatus() returns ""ALL_COMPLETED"", ""ONE_OR_MORE_FAILED"", ""IN_PROGRESS""",0,0,,0,0,usage,ESBasePlugin,0x4afd38,0x4b7bc5,0x4af592,y
 turretAI,DatPlugin,,10,1,1:10,,,,DatPlugin,0x41092c,,0x4102d9,y
 turretBase,DatPlugin,,34,1,10:34,,,,DatPlugin,0x41092c,,0x4102c4,y
-unbind,SimInputPlugin,"unbind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, key}",2,1,3:2,,,,SimInputPlugin,0x59c4b4,,,y
+unbind,SimInputPlugin,"unbind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, key}",2,1,3:2,,,,SimInputPlugin,0x59c4b4,,0x59c3e6,y
 unfocus,,,7,2,1:7,,,,,,,0x58ea44,y
 unFocusCamera,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af10f,n
 unlockWindowSize,GFXPlugin,unlockWindowSize: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5998ec,y

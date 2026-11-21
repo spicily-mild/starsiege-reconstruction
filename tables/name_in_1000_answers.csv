@@ -1,0 +1,155 @@
+name,answer_1000
+appendSearchPath,absent in 1.000; registered in the 1.004 Action Pack exe
+convertSpaces,absent in 1.000; registered in the 1.004 Action Pack exe
+defineKey,absent in 1.000; registered in the 1.004 Action Pack exe
+ignorePlayer,absent in 1.000; registered in the 1.004 Action Pack exe
+isEqualIP,absent in 1.000; registered in the 1.004 Action Pack exe
+loadSky,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::addCommand,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::addRule,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::addTerrainTexture,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::addTerrainType,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::ApplyLandScape,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::ApplyTextures,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::Create,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::createGridFile,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::Editor,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::flushCommands,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::flushRules,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::flushTextures,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::flushTypes,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::parseCommands,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::Rules,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::Script,absent in 1.000; registered in the 1.004 Action Pack exe
+LS::Textures,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::CameraToObject,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::CopySelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::Create,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::CreateGroup,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::CreateObject,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::CutSelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::DeleteSelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::DropSelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::DuplicateSelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::GetConsoleOptions,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::GotoBookmark,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::MissionLight,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::ObjectToCamera,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::ObjectToSC,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::onSelected,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::onSelectionCleared,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::onUnselected,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::onUseTerrainGrid,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::PasteFile,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::PasteSelection,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::PlaceBookmark,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::RebuildCommandMap,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::Redo,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::RegisterType,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::Save,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::SetDefaultPlaceMask,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::SetGrabMask,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::SetPlaceMask,absent in 1.000; registered in the 1.004 Action Pack exe
+ME::Undo,absent in 1.000; registered in the 1.004 Action Pack exe
+MissionObjectList::AddDisplayGroup,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::Apply,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::ClearDisplayGroups,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::ClearSelection,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::ExpandToObject,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::Inspect,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::SelectObject,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::SetSelMode,absent in 1.000 and in 1.004 (from the scripts only)
+MissionObjectList::UnselectObject,absent in 1.000 and in 1.004 (from the scripts only)
+Popup::addLine,absent in 1.000; registered in the 1.004 Action Pack exe
+Popup::clear,absent in 1.000; registered in the 1.004 Action Pack exe
+Popup::getSelected,absent in 1.000; registered in the 1.004 Action Pack exe
+Popup::setSelected,absent in 1.000; registered in the 1.004 Action Pack exe
+PopupButton::makeCurrent,absent in 1.000; registered in the 1.004 Action Pack exe
+reCalcCRC,absent in 1.000; registered in the 1.004 Action Pack exe
+regEqual,absent in 1.000; registered in the 1.004 Action Pack exe
+resetUpdateRegion,absent in 1.000; registered in the 1.004 Action Pack exe
+Ted::addNamedSelection,"1.000 registers it unprefixed as `addNamedSelection` (TedPlugin command strings, file offset 0x30f279)"
+Ted::assignMatList,"1.000 registers it unprefixed as `assignMatList` (TedPlugin command strings, file offset 0x30f636)"
+Ted::attachToTerrain,"1.000 registers it unprefixed as `attachToTerrain` (TedPlugin command strings, file offset 0x30ea59)"
+Ted::clearFlags,"1.000 registers it unprefixed as `clearFlags` (TedPlugin command strings, file offset 0x30e140)"
+Ted::clearPinMaps,"1.000 registers it unprefixed as `clearPinMaps` (TedPlugin command strings, file offset 0x30f503)"
+Ted::clearSelect,"1.000 registers it unprefixed as `clearSelect` (TedPlugin command strings, file offset 0x30ee88)"
+Ted::close,"1.000 registers it unprefixed as `close` (TedPlugin command strings, file offset 0x30e4e6)"
+Ted::copy,"1.000 registers it unprefixed as `copy` (TedPlugin command strings, file offset 0x30e17d)"
+Ted::floatPaste,"1.000 registers it unprefixed as `floatPaste` (TedPlugin command strings, file offset 0x30f9d7)"
+Ted::floatSelection,"1.000 registers it unprefixed as `floatSelection` (TedPlugin command strings, file offset 0x30f9a9)"
+Ted::focus,"1.000 registers it unprefixed as `focus` (TedPlugin command strings, file offset 0x30f3bb)"
+Ted::forceTerrainType,"1.000 registers it unprefixed as `forceTerrainType` (TedPlugin command strings, file offset 0x30f3f5)"
+Ted::getActionName,"1.000 registers it unprefixed as `getActionName` (TedPlugin command strings, file offset 0x30f938)"
+Ted::getBrushDetail,"1.000 registers it unprefixed as `getBrushDetail` (TedPlugin command strings, file offset 0x30f52d)"
+Ted::GetConsoleOptions,"1.000 registers it unprefixed as `GetConsoleOptions` (TedPlugin command strings, file offset 0x30f8d5)"
+Ted::getLButtonActionIndex,absent in 1.000: no `getLButtonActionIndex` among the TedPlugin command strings
+Ted::getMaterialCount,absent in 1.000: no `getMaterialCount` among the TedPlugin command strings
+Ted::getMaterialIndex,absent in 1.000: no `getMaterialIndex` among the TedPlugin command strings
+Ted::getMaterialName,absent in 1.000: no `getMaterialName` among the TedPlugin command strings
+Ted::getMaxBrushDetail,"1.000 registers it unprefixed as `getMaxBrushDetail` (TedPlugin command strings, file offset 0x30f564)"
+Ted::getNumActions,"1.000 registers it unprefixed as `getNumActions` (TedPlugin command strings, file offset 0x30f909)"
+Ted::getNumTerrainTypes,"1.000 registers it unprefixed as `getNumTerrainTypes` (TedPlugin command strings, file offset 0x30f596)"
+Ted::getRButtonActionIndex,absent in 1.000: no `getRButtonActionIndex` among the TedPlugin command strings
+Ted::getTerrainType,"1.000 registers it unprefixed as `getTerrainType` (TedPlugin command strings, file offset 0x30f461)"
+Ted::getTerrainTypeName,"1.000 registers it unprefixed as `getTerrainTypeName` (TedPlugin command strings, file offset 0x30f5c5)"
+Ted::getWorldName,absent in 1.000: no `getWorldName` among the TedPlugin command strings
+Ted::initTed,"1.000 registers it unprefixed as `initTed` (TedPlugin command strings, file offset 0x30ea19)"
+Ted::isActionMouseable,"1.000 registers it unprefixed as `isActionMouseable` (TedPlugin command strings, file offset 0x30f973)"
+Ted::listCommands,"1.000 registers it unprefixed as `listCommands` (TedPlugin command strings, file offset 0x30f252)"
+Ted::listNamedSelections,"1.000 registers it unprefixed as `listNamedSelections` (TedPlugin command strings, file offset 0x30f7a2)"
+Ted::loadMatList,"1.000 registers it unprefixed as `loadMatList` (TedPlugin command strings, file offset 0x30f67a)"
+Ted::loadPalette,"1.000 registers it unprefixed as `loadPalette` (TedPlugin command strings, file offset 0x30f5fd)"
+Ted::loadSelection,"1.000 registers it unprefixed as `loadSelection` (TedPlugin command strings, file offset 0x30f89b)"
+Ted::mirrorGridBlock,absent in 1.000: no `mirrorGridBlock` among the TedPlugin command strings
+Ted::new,"1.000 registers it unprefixed as `new` (TedPlugin command strings, file offset 0x30f6bf)"
+Ted::open,"1.000 registers it unprefixed as `open` (TedPlugin command strings, file offset 0x30f6e6)"
+Ted::paste,"1.000 registers it unprefixed as `paste` (TedPlugin command strings, file offset 0x30e21e)"
+Ted::processAction,"1.000 registers it unprefixed as `processAction` (TedPlugin command strings, file offset 0x30f0bd)"
+Ted::quitTed,"1.000 registers it unprefixed as `quitTed` (TedPlugin command strings, file offset 0x30ea3c)"
+Ted::redo,"1.000 registers it unprefixed as `redo` (TedPlugin command strings, file offset 0x30e26d)"
+Ted::relight,"1.000 registers it unprefixed as `relight` (TedPlugin command strings, file offset 0x30e28b)"
+Ted::removeNamedSelection,"1.000 registers it unprefixed as `removeNamedSelection` (TedPlugin command strings, file offset 0x30f2b3)"
+Ted::rotate,"1.000 registers it unprefixed as `rotate` (TedPlugin command strings, file offset 0x30e9d7)"
+Ted::save,"1.000 registers it unprefixed as `save` (TedPlugin command strings, file offset 0x30f738)"
+Ted::saveSelection,"1.000 registers it unprefixed as `saveSelection` (TedPlugin command strings, file offset 0x30f861)"
+Ted::selectMaterial,"1.000 registers it unprefixed as `selectMaterial` (TedPlugin command strings, file offset 0x30f37f)"
+Ted::selectNamedSelection,"1.000 registers it unprefixed as `selectNamedSelection` (TedPlugin command strings, file offset 0x30f2eb)"
+Ted::setAdjustVal,"1.000 registers it unprefixed as `setAdjustVal` (TedPlugin command strings, file offset 0x30eff3)"
+Ted::setBlockFrameColor,"1.000 registers it unprefixed as `setBlockFrameColor` (TedPlugin command strings, file offset 0x30ed5b)"
+Ted::setBlockOutline,"1.000 registers it unprefixed as `setBlockOutline` (TedPlugin command strings, file offset 0x30ed1d)"
+Ted::setBrushDetail,"1.000 registers it unprefixed as `setBrushDetail` (TedPlugin command strings, file offset 0x30eefb)"
+Ted::setBrushPos,"1.000 registers it unprefixed as `setBrushPos` (TedPlugin command strings, file offset 0x30ed97)"
+Ted::setFeather,"1.000 registers it unprefixed as `setFeather` (TedPlugin command strings, file offset 0x30eac1)"
+Ted::setFlags,"1.000 registers it unprefixed as `setFlags` (TedPlugin command strings, file offset 0x30e373)"
+Ted::setFlagVal,"1.000 registers it unprefixed as `setFlagVal` (TedPlugin command strings, file offset 0x30f03d)"
+Ted::setHeightVal,"1.000 registers it unprefixed as `setHeightVal` (TedPlugin command strings, file offset 0x30efbf)"
+Ted::setHilightFillColor,"1.000 registers it unprefixed as `setHilightFillColor` (TedPlugin command strings, file offset 0x30eba9)"
+Ted::setHilightFrameColor,"1.000 registers it unprefixed as `setHilightFrameColor` (TedPlugin command strings, file offset 0x30eb69)"
+Ted::setHilightShow,"1.000 registers it unprefixed as `setHilightShow` (TedPlugin command strings, file offset 0x30ec9f)"
+Ted::setLButtonAction,"1.000 registers it unprefixed as `setLButtonAction` (TedPlugin command strings, file offset 0x30edcd)"
+Ted::setMatIndexVal,"1.000 registers it unprefixed as `setMatIndexVal` (TedPlugin command strings, file offset 0x30f766)"
+Ted::setPasteVal,"1.000 registers it unprefixed as `setPasteVal` (TedPlugin command strings, file offset 0x30f4c3)"
+Ted::setPinDetailMax,"1.000 registers it unprefixed as `setPinDetailMax` (TedPlugin command strings, file offset 0x30ef7b)"
+Ted::setPinDetailVal,"1.000 registers it unprefixed as `setPinDetailVal` (TedPlugin command strings, file offset 0x30ef3b)"
+Ted::setPlanet,absent in 1.000: no `setPlanet` among the TedPlugin command strings
+Ted::setRButtonAction,"1.000 registers it unprefixed as `setRButtonAction` (TedPlugin command strings, file offset 0x30ee0f)"
+Ted::setScaleVal,"1.000 registers it unprefixed as `setScaleVal` (TedPlugin command strings, file offset 0x30f096)"
+Ted::setSelectFillColor,"1.000 registers it unprefixed as `setSelectFillColor` (TedPlugin command strings, file offset 0x30eb2d)"
+Ted::setSelectFrameColor,"1.000 registers it unprefixed as `setSelectFrameColor` (TedPlugin command strings, file offset 0x30eaef)"
+Ted::setSelectShow,"1.000 registers it unprefixed as `setSelectShow` (TedPlugin command strings, file offset 0x30ec61)"
+Ted::setShadowFillColor,"1.000 registers it unprefixed as `setShadowFillColor` (TedPlugin command strings, file offset 0x30ec25)"
+Ted::setShadowFrameColor,"1.000 registers it unprefixed as `setShadowFrameColor` (TedPlugin command strings, file offset 0x30ebe7)"
+Ted::setShadowShow,"1.000 registers it unprefixed as `setShadowShow` (TedPlugin command strings, file offset 0x30ecdf)"
+Ted::setSmoothVal,"1.000 registers it unprefixed as `setSmoothVal` (TedPlugin command strings, file offset 0x30f48c)"
+Ted::setSnap,"1.000 registers it unprefixed as `setSnap` (TedPlugin command strings, file offset 0x30ea95)"
+Ted::setStatusText,"1.000 registers it unprefixed as `setStatusText` (TedPlugin command strings, file offset 0x30f827)"
+Ted::setTerrainType,"1.000 registers it unprefixed as `setTerrainType` (TedPlugin command strings, file offset 0x30e3d1)"
+Ted::setUndoLimit,"1.000 registers it unprefixed as `setUndoLimit` (TedPlugin command strings, file offset 0x30f221)"
+Ted::terrainAction,absent in 1.000: no `terrainAction` among the TedPlugin command strings
+Ted::toggleFlags,"1.000 registers it unprefixed as `toggleFlags` (TedPlugin command strings, file offset 0x30f1a0)"
+Ted::undo,"1.000 registers it unprefixed as `undo` (TedPlugin command strings, file offset 0x30e41a)"
+Ted::unfocus,"1.000 registers it unprefixed as `unfocus` (TedPlugin command strings, file offset 0x30f3d6)"
+Ted::updateToolBar,"1.000 registers it unprefixed as `updateToolBar` (TedPlugin command strings, file offset 0x30f7d7)"
+Ted::window,"1.000 registers it unprefixed as `window` (TedPlugin command strings, file offset 0x30f803)"
+unFocusCamera,absent in 1.000; registered in the 1.004 Action Pack exe
