@@ -18,3 +18,10 @@ ask for one line per claim: number, CONFIRMED / REFUTED / CANNOT TELL, the comma
 `SS_WORK=work/verifier`. `functional` means `funcdiff -S` prints `identical after normalisation`; an UNPLACED row of a tiny
 function proves nothing (use funcdiff at the claimed address).
 
+
+## Standing rules from the 2026-11-20 review (3 of 4 contradictions of table rows were wrong)
+- A "contradicted" or "corrected" verdict needs the exact retail instruction or bytes that show it, with its address.
+- Read a data layout from the Tribes declaration first (`grep -rn` in `tribes/`), not from the bytes alone.
+- "Nothing reads X" needs a whole-exe byte search for the address (all sections), not one code range.
+- A string elsewhere in a section says nothing about one file's data: check the file's own data range.
+- Write the report file you are asked for (`recon/notes/reports/`): reports are allowed, table and doc edits are not.
