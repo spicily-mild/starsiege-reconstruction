@@ -2993,3 +2993,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
 - **StaticShape class run, total (2026-11-21, three sonnet runs):** 38 functions, 11,391 B swapped in twelve parts (processQuery joined p1e);
   44.248% -> 44.659%. Waiting: the literal owners (about 6.4 KB exact) need the whole file (constructor/destructor, the stop-rule
   functions, spawnExplosion and buildContainerBox).
+- **Vehicle file C, net/persist (matcher veh1, sonnet).** The file starts at 0x47f128 (the previous file ends with type-descriptor
+  data 0x47f0c4-0x47f110 and an inline virtual at 0x47f110), with the Axis/Timer helper-set copy 0x47f128-0x47f204 as in Herc/Tank,
+  and ends with the end block 0x481d10-0x481e10 (`Vehicle::t`, tag 'VEHI'). 6 functions written, 4 exact and swapped (1,738 B):
+  `vehicle_p3a.cpp` (0x47f204, sub_47f204/sub_47f2f4), `vehicle_p3c.cpp` (getClass 0x481380, 6 B, placed by hand: x760),
+  `vehicle_p3b.cpp` (write 0x48194c plus the end block, data 0x6c66d0); `accept_run.py veh1`: all 100%. At the stop rule: packUpdate
+  (-S 99.1%, the team-bits block) and the persist read (-S 86%, frame). unpackUpdate 0x47fd5c (5,668 B) unwritten (Ghidra inverts
+  the isFlagged() nesting). New private header `recon/include/vehicle_p.h` (sizeof 0xb30 by class_layout). Eight starts recorded as
+  recon_reported. Compiler notes as C44. Names are guesses (report `recon/notes/reports/veh1_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 447 files; 44.659% -> 44.729% (1,240,912 B).

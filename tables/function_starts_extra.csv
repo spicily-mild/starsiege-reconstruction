@@ -209,6 +209,7 @@ addr,kind,confidence,evidence
 0x4526e4,call_target,0.9,call at 0x450f16
 0x454a20,call_target,0.9,call at 0x454d4d
 0x4563cc,call_target,0.9,call at 0x443ce3
+0x457580,recon_reported,0.8,"after ret 0x45757c and three nops; 16-byte body (xor edx,edx / stores / ret): AnimSlot constructor, GUESS (matcher sshape3 report 2026-11-21; retdis)"
 0x4576e4,data_ref,0.9,referenced from .data 0x6ba4a8
 0x458338,data_ref,0.9,referenced from .data 0x6ba764
 0x4585b4,data_ref,0.9,referenced from .data 0x6eb16c
@@ -1421,4 +1422,11 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x457580,recon_reported,0.8,"after ret 0x45757c and three nops; 16-byte body (xor edx,edx / stores / ret): AnimSlot constructor, GUESS (matcher sshape3 report 2026-11-21; retdis)"
+0x47f110,recon_reported,0.7,inline virtual after the previous file's type descriptors 0x47f0c4-0x47f110 (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f128,recon_reported,0.7,Axis::clear of the helper-set copy (file start of the Vehicle net/persist file) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f130,recon_reported,0.7,Axis::get (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f168,recon_reported,0.7,probe pair (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f1ac,recon_reported,0.7,probe pair (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f1c8,recon_reported,0.7,probe (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f1dc,recon_reported,0.7,Timer::reset (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
+0x47f1e8,recon_reported,0.7,Timer::getElapsed (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)

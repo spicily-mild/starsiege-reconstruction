@@ -56,6 +56,9 @@ recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
 recon/twins/int/code/EditControl_479fbc.cpp,EditControl_479fbc.obj,0x479fbc,0x479ff0,,,1
+recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
+recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
+recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3
 recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp,SimCameraWaypoint_g_48f368.obj,0x48f368,0x48f388,,,1
 recon/twins/int/code/ESBeam2_493170.cpp,ESBeam2_493170.obj,0x493170,0x493194,,,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1

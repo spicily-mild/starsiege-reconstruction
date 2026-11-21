@@ -424,3 +424,7 @@ addr,name,confidence,evidence
 0x457074,StaticShape::processArguments,30,exact recon (recon/program/code/staticShape_p3.cpp); guess from retail use
 0x4570e8,StaticShape::version,30,exact recon (recon/program/code/staticShape_p3.cpp); guess from retail use
 0x4570f0,StaticShape::setQueryId,30,exact recon (recon/program/code/staticShape_p3.cpp); guess from retail use
+0x47f4b0,Vehicle::packUpdate,20,"draft, not exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use"
+0x47fd5c,Vehicle::getClass,20,"draft, not exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use"
+0x481388,Vehicle::read,20,"draft, not exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use"
+0x48194c,Vehicle::write,30,exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use
