@@ -459,3 +459,5 @@ recon/program/code/vehicle_p2a.cpp 47c498 6c6500
 recon/program/code/vehicle_p2c.cpp 47e534
 recon/program/code/vehicle_p2d.cpp 47e744
 recon/program/code/vehicle_p2e.cpp 47efd4
+recon/program/code/vehicle_p2ha.cpp 47b0a8
+recon/program/code/vehicle_p2hb.cpp 47bd10

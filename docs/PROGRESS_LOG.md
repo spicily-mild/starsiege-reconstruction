@@ -3010,3 +3010,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   aiRangeScale and aiUpdateTarget at the stop rule; four x87 functions (6.3 KB) unwritten. File B starts at or before 0x47ae00
   (Axis/Timer helper copy 0x47ae00-0x47b0a8). Compiler notes as C45. Names are guesses (report `recon/notes/reports/veh2_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 451 files; 44.729% -> 44.882% (1,245,160 B).
+- **Vehicle file B head (matcher veh3, sonnet).** File B is 0x47ae00-0x47f128: the previous file (A) ends with type descriptors
+  0x47a3d8-0x47ad84 and 4-byte inline virtuals 0x47ada0-0x47adb8; file B opens with the helper-set copy 0x47ae00-0x47b0a8 (left to the
+  delinker). 5 functions after it: setPilotId 0x47b0a8 and loadAIData 0x47b0bc (the retail name) exact, swapped as `vehicle_p2ha.cpp`;
+  aiUpdateAim 0x47bd10 (1,928 B) exact, `vehicle_p2hb.cpp`; `accept_run.py veh3`: 3 functions, 3,148 B, all 100%. aiTick 0x47b56c
+  functional (SimEvent zeroing registers); aiAcquireNearby 0x47ba48 at the stop rule (90.7%). The seven AI timers at +0x878 are Tribes
+  DeltaTimers. veh3 also changed veh2's `vehicle_p2a.cpp`: `loadManeuverAI(const char *)` without the unused second parameter (still
+  exact; the relink rebuilt it). Request for the headers owner: `WeaponArray::updateEffects` in Weapon.h declares (int, int, float);
+  retail callers pass one float (C46). Names are guesses (report `recon/notes/reports/veh3_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 453 files; 44.882% -> 44.996% (1,248,308 B).

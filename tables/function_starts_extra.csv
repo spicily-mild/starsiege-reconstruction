@@ -292,6 +292,7 @@ addr,kind,confidence,evidence
 0x47d8cc,call_target,0.9,call at 0x47c647
 0x47d93c,call_target,0.9,call at 0x47b82f
 0x47e1ac,call_target,0.9,call at 0x47b892
+0x47e534,recon_reported,0.9,"wrapAngle (84 B), exact and swapped at this address in vehicle_p2c.cpp (matcher veh2 report 2026-11-21)"
 0x47f110,recon_reported,0.7,inline virtual after the previous file's type descriptors 0x47f0c4-0x47f110 (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
 0x47f128,recon_reported,0.7,Axis::clear of the helper-set copy (file start of the Vehicle net/persist file) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
 0x47f130,recon_reported,0.7,Axis::get (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
@@ -1430,4 +1431,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x47e534,recon_reported,0.9,"wrapAngle (84 B), exact and swapped at this address in vehicle_p2c.cpp (matcher veh2 report 2026-11-21)"

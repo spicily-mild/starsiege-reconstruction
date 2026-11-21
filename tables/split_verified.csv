@@ -56,6 +56,8 @@ recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
 recon/twins/int/code/EditControl_479fbc.cpp,EditControl_479fbc.obj,0x479fbc,0x479ff0,,,1
+recon/program/code/vehicle_p2ha.cpp,vehicle_p2ha.obj,0x47b0a8,0x47b56c,,,1
+recon/program/code/vehicle_p2hb.cpp,vehicle_p2hb.obj,0x47bd10,0x47c498,,,1
 recon/program/code/vehicle_p2a.cpp,vehicle_p2a.obj,0x47c498,0x47d2c8,0x6c6500,0x6c66bc,1
 recon/program/code/vehicle_p2c.cpp,vehicle_p2c.obj,0x47e534,0x47e648,,,1
 recon/program/code/vehicle_p2d.cpp,vehicle_p2d.obj,0x47e744,0x47e7a8,,,1

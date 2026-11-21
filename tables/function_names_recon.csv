@@ -442,3 +442,8 @@ addr,name,confidence,evidence
 0x47e744,Vehicle::aiUpdateVisible,30,exact recon (recon/program/code/vehicle_p2d.cpp); guess from retail use
 0x47efd4,Vehicle::aiEvaluateRetreat,30,exact recon (recon/program/code/vehicle_p2e.cpp); guess from retail use
 0x47efe8,Vehicle::aiOutOfAmmo,30,exact recon (recon/program/code/vehicle_p2e.cpp); guess from retail use
+0x47b0a8,Vehicle::setPilotId,30,exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use
+0x47b0bc,Vehicle::loadAIData,30,exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use
+0x47b56c,Vehicle::aiTick,20,"draft, not exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use"
+0x47ba48,Vehicle::aiAcquireNearby,20,"draft, not exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use"
+0x47bd10,Vehicle::aiUpdateAim,30,exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use
