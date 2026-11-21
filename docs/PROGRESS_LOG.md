@@ -3072,3 +3072,10 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   literals; 0x4704a4, 0x470894, 0x471854 unwritten. No file boundary in the range (the cast type descriptors 0x47a2e4.. sit in file A's
   end block). New private header `recon/include/vehicle_m2.h`. Compiler notes as C50. Names are guesses (report
   `recon/notes/reports/veh7_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 476 files; 45.269% -> 45.311% (1,257,064 B).
+- **Vehicle file A, 0x46d6c4-0x4701c4 (matcher veh8, sonnet).** 16 of 19 functions written: 9 exact, 6 of them swapped (708 B) in
+  `vehicle_m3a.cpp` (0x46f0ac), `vehicle_m3b.cpp` (0x46f10c), `vehicle_m3c.cpp` (0x46fb34); `accept_run.py veh8`: all 100%. The other
+  three exact ones (0x46fe20, 0x46fe98, 0x46ff84, 932 B) own `$hudPref::` literals that start mid-dword after the unwritten
+  inspectWrite's (blockers.csv). 7 at the stop rule (no permuter run); inspectRead, inspectWrite, 0x46e174 and setTarget 0x46f30c
+  unwritten. No file boundary. Header: named members at +0x514/+0x608/+0x710/+0x20c, Vector<PairB> at +0x31c, offsets unchanged; new
+  `recon/include/vehicle_m3.h`. Compiler notes as C51. Names are guesses (report `recon/notes/reports/veh8_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 479 files; 45.311% -> 45.337% (1,257,772 B).
