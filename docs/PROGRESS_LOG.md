@@ -2675,3 +2675,13 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   files, identical to retail outside `.reloc`; 43.776% (1,214,460 of 2,774,280 B); second tier 62,484 B in 238 functions (recon
   files) and 5,733 B in 100 twins. STATUS rewritten (55 lines; Next: S1 classes, then the blockers by `tables/blockers.csv`),
   HARNESS section for the session's tools, session prompt and handoff skill updated, export refreshed, both repos bundled.
+
+## 2026-11-20, twentieth session: PK blockers (Next item 2) and the Herc file (S1)
+- **simVolumetric, lead's look (PK, 9,142 B waiting).** `funcdiff --slots` on the five DIFF functions: every retail slot is the
+  ours shifted by exactly 0x74, and the dead block sits right beside the BitSet16 that `flagsGet()` returns (write 0x660cd0:
+  `toggles` at ebp-2, block, flagsGet temp at ebp-0x78, position at ebp-0x84; drawCube 0x65e618: block, then `faces` at ebp-0x76).
+  An unused `char[0x74]` at the top of write gives retail's size (380 B) but the wrong place (probe only, reverted). No bcc32 flag
+  makes the block: 16 tried (`scripts/probes/flag_probe2.py`; -xd and -po do not compile). Probe `scripts/probes/bitset_hole/gen2.py`:
+  an inline getter with a named return leaves a dead 4-byte slot in each caller (new quirk C33); other spellings add none.
+  Inferred (not shown): the block is the dead locals of a 1999 inline `flagsGet()` or BitSet16 copy, and drawCube called
+  `flagsGet()` in 1999. Stop rule reached (two rounds: flags, inline-body variants); `tables/blockers.csv` row updated.

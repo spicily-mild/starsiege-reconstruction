@@ -157,7 +157,9 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
+- `bitset_hole`: (no description)
 - `flag_probe.py`: (no description)
+- `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `multi_variants.py`: (no description)
 - `probe_all_cases.py`: (no description)
 - `ra_tests`: (no description)
@@ -183,4 +185,4 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tlink32`: (no description)
 
 ## Without a description (add a docstring)
-`scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`
+`scripts/probes/bitset_hole`, `scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`
