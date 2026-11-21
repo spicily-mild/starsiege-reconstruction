@@ -852,7 +852,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x430bd0,,class:Tank,8,unstarted,,0,,,0
 0x430bd8,,class:Tank,236,unstarted,,0,,,0
 0x430cc4,Tank::Vehicle_vfunc_72,class:Tank,304,unstarted,,0,,,0
-0x430df4,Tank::Vehicle_vfunc_62,class:Tank,184,unstarted,,0,,,0
+0x430df4,Tank::Vehicle_vfunc_62,class:Tank,184,matching,100.0,0,,integration-relink,0
 0x430eac,,class:Tank,196,matching,100.0,0,,integration-relink,0
 0x430f70,,class:Tank,244,matching,100.0,0,,integration-relink,0
 0x431064,,class:Tank,944,unstarted,,0,,,0

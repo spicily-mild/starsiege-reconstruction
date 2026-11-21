@@ -21,6 +21,7 @@ recon/program/code/tank_p1d.cpp,tank_p1d.obj,0x430318,0x430330,,,1
 recon/program/code/tank_p1e.cpp,tank_p1e.obj,0x430674,0x430730,,,1
 recon/program/code/tank_p1f.cpp,tank_p1f.obj,0x4308fc,0x430918,,,1
 recon/program/code/tank_p2a.cpp,tank_p2a.obj,0x430918,0x4309c0,,,1
+recon/program/code/tank_p2g.cpp,tank_p2g.obj,0x430df4,0x430eac,,,1
 recon/program/code/tank_p2c.cpp,tank_p2c.obj,0x430eac,0x431064,,,1
 recon/program/code/tank_p2d.cpp,tank_p2d.obj,0x431414,0x431480,,,1
 recon/program/code/tank_p2e.cpp,tank_p2e.obj,0x4324f0,0x432790,,,1

@@ -2949,3 +2949,14 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   in 237 functions (recon files) and 5,670 B in 97 twins. Exchange at handoff: scripting's `ingame_results.csv` now 93 rows (1.004
   and 1.003r-2021 only; R-004 stays open), imported; check RESULT OK. STATUS brought to the end of the session (60 lines; open
   owner question: only the deferred backup location). Next session: StaticShape, the first class of the confirmed order.
+
+## 2026-11-21, twenty-first session: Tank file B, the C40 member (cheap list item, value)
+
+- `tank_p.h` AimObj: the raw `TMat3F *nodeXforms` at +0x30 became `Vector<TMat3F> xforms` at +0x24 (its array at +0x30; no offset
+  moved), as in `herc_p.h` (quirk C40). `Tank::getEyeTransform` 0x430df8 (178 B) went 57.3% -> EXACT; swapped alone as
+  `recon/program/code/tank_p2g.cpp` at 0x430df4. 0x431064 did not move (99.8%, first difference +0x149 `mov edx` vs `mov ecx`).
+- The first relink failed: unresolved `AimObj::sub_61ffec(int)`. 0x61ffec is `TS::ShapeInstance::setDetailLevel` (swapped
+  ts_shapeInst, EXACT), so the stub now forwards to it inline (GUESS 0.4 that AimObj is a shape instance; herc_p.h still has the
+  old declaration, harmless while no swapped Herc file calls it).
+- `tools/check_state --full`: ALL CHECKS PASSED, 432 swapped files, 0 bytes outside `.reloc`; 44.241% -> 44.248% (1,227,552 B).
+  Exchange at start: nothing new to import (ingame_results still has no 1.000 rows).

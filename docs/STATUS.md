@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g), 432 files, 44.248%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
@@ -13,11 +13,11 @@ day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`, `small_jobs.py`;
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 430 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 00:59, 431 swapped files): PASS, identical outside .reloc
-- from source: 431 files: 1226728 B = 44.22% of game code, 176753 B = 42.20% of game data from source
-- status table: functions: functional 63, lib 701, matching 7112, unstarted 6951
-- status table: BYTES matching: 1227368 of 2774280 reconstructable (44.241%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 431 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-21 01:07, 432 swapped files): PASS, identical outside .reloc
+- from source: 432 files: 1226910 B = 44.22% of game code, 176753 B = 42.20% of game data from source
+- status table: functions: functional 63, lib 701, matching 7113, unstarted 6950
+- status table: BYTES matching: 1227552 of 2774280 reconstructable (44.248%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 237 functions, 63843 B; twins (same shape) 97 functions, 5670 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -36,7 +36,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    Damage / ESDamage, ESCSDelegate, StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control), ShellOpenPlugin (trap 17).
-   Cheap fix before a new class: Tank file B with a `Vector<TMat3F>` member (C40; cheap list). GuiProfilePack (GUI tier) starts
+   GuiProfilePack (GUI tier) starts
    from the pilot's `recon/twins/small01.cpp` (2 of 14 functions same-shape).
 2. **PK blockers** by `tables/blockers.csv`: every lead has had its look. Open by kind: a delinker rule (Tank `processEvent`
    881 B; cheap list, blocker), literal alignment (Herc camera 1,032 B waits on initShapeNodes; Herc initialize), register-only
