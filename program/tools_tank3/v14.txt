@@ -1,0 +1,10 @@
+@@ old
+      if (stream->writeFlag(nav->unkA4))
+@@ a
+      if (stream->writeFlag(nav->unkA4 ? 1 : 0))
+@@ b
+      if (stream->writeFlag(nav->unkA4 ? true : false))
+@@ c
+      if (stream->writeFlag(!!nav->unkA4))
+@@ d
+      if (stream->writeFlag(nav->unkA4 != 0 ? 1 : 0))

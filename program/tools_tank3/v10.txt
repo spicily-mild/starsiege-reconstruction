@@ -1,0 +1,21 @@
+@@ old
+   for (i = 0; i < wl.count; i++)
+   {
+      *dst = *src;
+      dst++;
+      src++;
+   }
+@@ a
+   for (i = 0; i < wl.count; i++)
+      *dst++ = *src++;
+@@ b
+   for (i = 0; i < wl.count; i++)
+   {
+      *dst = *src;
+      dst++;
+      i++;
+      src++;
+   }
+@@ c
+   for (i = 0; i < wl.count; i++, dst++, src++)
+      *dst = *src;

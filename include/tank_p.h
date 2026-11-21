@@ -37,6 +37,7 @@ public:
    void   setSelection(WeaponList *src); // 0x496284
    int    getCount();                    // 0x495b28 (Weapon.h)
    void   aimAll(float *angles, TMat3F *base, char force);   // 0x496128 (Weapon.h)
+   void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
 };
 // The effect manager object (found in the sim manager by id 0x15); a stub, as in Weapon.h (names GUESSES 0.2)
 class EffectManager : public SimObject
@@ -51,6 +52,8 @@ public:
 
 
 // What Vehicle +0x594 points to (owned; deleted through its virtual destructor). A stub: the flag at +0x44 and one member (0x4bc124). GUESS (0.2).
+struct SeqThread;
+struct ShapeHdr;
 class AimObj
 {
 public:
@@ -65,8 +68,12 @@ public:
    struct Shape *shape;                  // +0x70 (findNode is a member of it, 0x615ddc)
    char   pad74[0xa0 - 0x74];
    TMat3F headXform;                     // +0xa0 (set to identity by the node set-up)
+   char   padd4[0x1bc - 0xd4];           // tank3: the allocation size 0x1bc is in setVehicleType (operator new 0x1bc)
+   AimObj(Resource<ShapeHdr> *res, ResourceManager *rm);   // 0x4bbf94 (GUESS 0.3)
    TMat3F &xformAt(int i) { return nodeXforms[i]; }   // GUESS name (an inline accessor in retail)
    void   sub_4bc124();
+   int    sub_4bc040(const char *name);   // 0x4bc040 (tank3 GUESS 0.4: the index of a named animation sequence, -1 if none)
+   struct SeqThread *sub_620190();       // 0x620190 (tank3 GUESS 0.3: makes a thread for a sequence)
    void   sub_61ffec(int n);             // GUESS 0.2 (called with 0 and with the node counter)
 };
 // a node transform of the shape instance: the same 13 dwords as a TMat3F, but retail copies it with one `rep movsd`, so it is a plain struct
@@ -106,11 +113,19 @@ struct IntRef
 struct Sub04 { char pad[0x20]; char f20; };   // what +0xb04 points to (GUESS 0.2: a flag byte at +0x20 blocks the controls)
 struct Navigator
 {
-   char   pad[0x195];
+   char   pad[0xa4];
+   int    unkA4;
+   char   pada8[0x195 - 0xa8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
 };
 
 // What +0x204 of a vehicle points to (the vehicle definition read from the datablock scripts, 1999 `hercData`). GUESS names.
+// a pair of ints with Point2I's inline operator== (Point2I itself has a constructor, which a union member cannot have)
+struct Int3 { int x, y, z; int operator ==(const Int3 &c) const { return (x == c.x) && (y == c.y) && (z == c.z); }
+                          int operator !=(const Int3 &c) const { return (x != c.x) || (y != c.y) || (z != c.z); } };   // like a Point3I (no constructor)
+struct IntPair { int x, y; int operator ==(const IntPair &c) const { return (x == c.x) && (y == c.y); } };
+struct PosCode { char pad[0x28]; void sub_49045c(Point3F *pos, char *moved, char *zoneChanged); void sub_490564(BitStream *stream, bool full); };   // 0x49045c, 0x490564 (tank3 GUESS 0.2)
+struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as in SaveGame.h, GUESS)
 class VehicleDef
 {
 public:
@@ -118,7 +133,8 @@ public:
    int   id;                             // +0x04 (the lookup 0x49aacc compares it with the vehicle id)
    char  pad08[0x0c - 0x08];
    char  noSim;                          // +0x0c (GUESS 0.2: set -> the per-step client/ghost/aim work is skipped)
-   char  pad0d[0x48 - 0x0d];
+   char  pad0d[0x19 - 0x0d];
+   char  shapeName[0x48 - 0x19];         // +0x19 (tank3: the shape resource name setVehicleType loads, GUESS 0.4)
    Point3F pos48;                        // +0x48 (GUESS 0.2: passed by value to the setup of the embedded object at Vehicle +0x518)
    float unk54;                          // +0x54 (passed to the navigator setup; a float: retail pushes it from memory)
    float unk58;                          // +0x58 (the mass: passed to the mass setter)
@@ -128,7 +144,9 @@ public:
    int   numSlots;                       // +0x118
    char  pad11c[0x128 - 0x11c];
    unsigned char numBytes;               // +0x128
-   char  pad129[0x158 - 0x129];
+   char  pad129[0x138 - 0x129];
+   char  list138[0x10];                  // +0x138 (tank3: a list passed to Obj234::sub_463b08)
+   char  list148[0x10];                  // +0x148
    unsigned char bytes[0x164 - 0x158];   // +0x158 (copied into a local buffer for the weapon array)
    short slots[18];                      // +0x164 (numSlots shorts, copied to the vehicle at +0x728; the array runs on past +0x188)
    float aimRate;                        // +0x188 (GUESS 0.3: the largest change of an aim angle per second)
@@ -159,10 +177,12 @@ struct HercImage
    char   pad8c[0x224 - 0x8c];
    char   flag224;                       // +0x224 (GUESS 0.2)
    char   pad225[0x234 - 0x225];
-   int    unk234;                        // +0x234
+   AimObj *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
    char   pad238[0x2e4 - 0x238];
 };
 
+struct RecordHost;
+StreamIO *sub_41a498(RecordHost *host, class Vehicle *v);   // 0x41a498 (tank3 GUESS 0.2: the recorder's stream for an object, or 0)
 float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
 
 struct Sub518 { char pad[0x78]; void sub_46d460(AimObj *o, bool b, Point3F v, float f); };   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
@@ -175,7 +195,9 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
    char    pad1a0[0x308 - 0x1a0];
    float   t308;                         // +0x308
 };
-struct ShapeDef { char pad[0xc0]; int count; };         // +0xc0
+struct ShapeDef { char pad[0xc0]; int count; };
+class AimObj;
+struct Obj234 { char pad[0xc0]; void sub_462f20(int a, AimObj *o); void sub_463b08(bool a, bool b, void *l1, void *l2); };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
 struct Part4 { char pad[0x98]; Point3F pos98; };
@@ -194,10 +216,12 @@ public:
    char   pad20b[0x210 - 0x20b];
    int    mode;                          // +0x210 (0: normal, 1 and 2: other modes)
    char   pad214[0x220 - 0x214];
-   char   zone220[0x14];                 // +0x220 (memset by reset)
-   char   pad234[0x2f4 - 0x234];
+   union { char zone220[0x14];           // +0x220 (memset by reset)
+           struct { char pad220[0xc]; IntPair lastAim; } ctl; };   // tank3: +0x22c (the last quantised aim and turn values sent: a Point2I, GUESS 0.3)
+   Obj234 obj234;                        // +0x234 (0xc0 B; tank3: only the two members setVehicleType calls)
    Navigator *nav;                // +0x2f4 (the Navigator object)
-   char   pad2f8[0x2fd - 0x2f8];
+   struct RecordHost *recHost;           // +0x2f8 (tank3: the object the recorded-controls functions ask for a stream; GUESS 0.2)
+   char   pad2fc[1];
    bool   flag2fd;                       // +0x2fd
    char   pad2fe[0x314 - 0x2fe];
    int    controlType;                   // +0x314 (0x800 = remote?)
@@ -222,7 +246,7 @@ public:
    int    unk504;                        // +0x504
    char   pad508[0x518 - 0x508];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
-   ShapeHdr *hdr590;                     // +0x590 (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
+   Resource<ShapeHdr> hdr590;            // +0x590 (tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
    AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
    HercImage *image;                     // +0x598
    char   pad59c[0x5b0 - 0x59c];
@@ -236,7 +260,7 @@ public:
    BitSet32 flags5d0;                    // +0x5d0
    BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
-   char   pad5dc[0x604 - 0x5dc];
+   PosCode pos5dc;                       // +0x5dc (0x28 B: three words, the last position code sent; tank3)
    int    unk604;                        // +0x604
    char   pad608[0x648 - 0x608];
    Point3F v648;                         // +0x648 (GUESS 0.2: a direction the vehicle keeps normalised)
@@ -288,10 +312,15 @@ public:
    virtual void setAimFromVector(const Point3F *v);   // slot 70 (Tank 0x430940; scripting-table name)
    virtual void getMountPosition(int mount, Point3F *out);   // slot 71 (retail: Vehicle 0x470218; scripting-table name)
    virtual Point3F getEyePosition();     // slot 72 (Tank 0x430cc4; scripting-table name)
-   virtual void vfunc73();
-   virtual void vfunc74();
-   virtual void vfunc75();
-   virtual void vfunc76();
+   virtual void writePacketControlled(BitStream *stream);   // slot 73 (Vehicle 0x47621c; GUESS name from the Tank twin of slot 74, retail name readPacketControlled)
+   virtual void readPacketControlled(BitStream *stream);    // slot 74 (Vehicle 0x4766cc, retail name Tank::readPacketControlled)
+   virtual void writeRecordedControls();                    // slot 75 (retail name)
+   virtual void readRecordedControls(StreamIO *stream);     // slot 76 (retail name)
+   Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, Vehicle 0x481388
+   Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, Vehicle 0x48194c
+   DWORD  packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);   // slot 25, Vehicle 0x47f4b0
+   void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26 (Vehicle: address unknown, GUESS)
+   void   sub_477cc0();                  // 0x477cc0 (tank3 GUESS 0.2: copies the definition's slot list)
    void   sub_46cd58();                  // 0x46cd58 (GUESS 0.1)
    void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
@@ -300,6 +329,7 @@ public:
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    bool   isFlagged() const { return flags5d8.test(1); }
    bool   isFlag10() const { return flags5d8.test(0x10); }
+   bool   isFlag4() const { return flags5d8.test(4); }       // inline in retail (tank3, GUESS name: the packUpdate tests show a bool-returning helper)
    bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
    bool   isPlayable() { return mode == 0 && !disabled; }   // inline in retail (the 0x49afbc test)
 };
@@ -310,8 +340,33 @@ public:
 
 struct EmptyMember
 {
-   int    v;
+   float  v;                             // tank3: the time of the last net-state update (read as a float by 0x43579c; the type was int)
    EmptyMember() {}
+};
+
+// A thread of the shape instance (what AimObj makes for an animation sequence; GUESS 0.2: +0x18 is the time scale)
+struct SeqThread
+{
+   char   pad00[0x18];
+   float  timeScale;                     // +0x18
+   void   sub_61d114(int seq, bool a, int b);   // 0x61d114 (GUESS 0.3: start the sequence on the thread)
+};
+// The recorded values of Tank::readRecordedControls (tank3, GUESS names 0.2): five floats at +0xb38, +0xb3c, +0xb5c, +0xb60, +0xb64
+struct TankRecorded
+{
+   char   padb34[4];
+   float  heading, b3c;                  // +0xb38, +0xb3c
+   char   padb40[0xb5c - 0xb40];
+   float  b5c, b60, b64;                 // +0xb5c.. (the recorded 0x4f4 value, aim angle and turn angle)
+};
+// The tread/flashlight animation state at +0xc54 (0x24 B, memset by reset; tank3 GUESS names 0.3 from 0x435478)
+struct TankTreads
+{
+   char   haveBoth;                      // +0xc54 (left and right tread sequences exist)
+   char   haveAny;                       // +0xc55
+   char   padc56[2];
+   SeqThread *left, *right, *rear;       // +0xc58, +0xc5c, +0xc60 (threads)
+   int    seqLeft, seqLeftRev, seqRight, seqRightRev, seqStand;   // +0xc64, +0xc68, +0xc6c, +0xc70, +0xc74
 };
 
 // Tank layout from retail: reset (0x42ea8c) zeroes 0xb34 (0x34 B), 0xb68 (0x54 B), 0xbec (0x40 B), 0xc2c (0x10 B), 0xc3c (0x18 B),
@@ -346,9 +401,18 @@ class Tank : public Vehicle
 {
 public:
    Resource<SimActionMap> sae;           // +0xb30 (the sound/animation events, "Herc.sae" as in Herc; unlocked by the destructor)
-   char   zoneB34[0x34];                 // +0xb34
+   union { char zoneB34[0x34]; TankRecorded rec; };   // +0xb34
    EmptyMember emptyB68;                 // +0xb68 (a member with an empty inline constructor: retail only takes its address, as in Herc)
-   char   zoneB6c[0x54 - 4];             // +0xb6c (reset memsets 0xb68, 0x54 B)
+   // +0xb6c..+0xbbc (reset memsets 0xb68, 0x54 B). tank3, GUESS names 0.3 from 0x43579c: the values last sent (sent*) and the current ones
+   int    nb6c;                          // +0xb6c
+   int    sentB70, sentB74;              // +0xb70, +0xb74 (last sent curB98, curB9c: the heading and the aim)
+   Int3   sentVel;                       // +0xb78 (last sent curVel: the velocity)
+   int    sentB84, sentB88;              // +0xb84, +0xb88 (last sent curBac, curBb0)
+   int    sentB8c, sentB90;              // +0xb8c, +0xb90 (last sent curBb4, curBb8)
+   int    curB94;                        // +0xb94
+   int    curB98, curB9c;                // +0xb98, +0xb9c
+   Int3   curVel;                        // +0xba0 (the velocity, quantised)
+   int    curBac, curBb0, curBb4, curBb8;   // +0xbac..
    Timer  watchA;                     // +0xbbc
    Timer  watchB;                     // +0xbd4
    char   zoneBec[1];                    // +0xbec (reset memsets 0x40 B from here)
@@ -366,8 +430,8 @@ public:
    char   padc49[3];
    int    unkC4c;                        // +0xc4c
    float  unkC50;                        // +0xc50
-   char   zoneC54[0x24];                 // +0xc54 .. 0xc78
-   int    unkC78;                        // +0xc78
+   union { char zoneC54[0x24]; TankTreads treads; };   // +0xc54 .. 0xc78
+   SeqThread *unkC78;                  // +0xc78 (the "Seq04_FLASHLIGHT" thread; tank3: was int)
    bool   sndPlaying;                    // +0xc7c (GUESS 0.3: the looping sound is playing)
    bool   sndStopped;                    // +0xc7d
    int    sndHandle;                     // +0xc80
@@ -412,7 +476,7 @@ public:
    bool   sub_432a80(SimQuery *q);
    float  sub_471734();   // a Vehicle member in retail
    void   sub_432790();                  // 0x432790 (GUESS 0.3: sets up the bounding box, flags and mass from the definition)
-   void   sub_435478();
+   void   sub_435478();                  // 0x435478 (tank3 GUESS 0.4: starts the tread and flashlight animation sequences)
    void   aimStep();                     // 0x42f278 (GUESS 0.3: eases the turret/aim angles, ends with the virtual at slot 69)
    void   soundStart();                  // 0x42fa44 (GUESS 0.3: start the looping vehicle sound)
    void   soundStop();                   // 0x42fadc
@@ -427,6 +491,18 @@ public:
    virtual void onDeleteNotify(SimObject *);             // slot 18, 0x42fccc
    virtual void setPowered(bool on);                     // slot 57, 0x42fbb4
    virtual void initialize();                            // slot 67, 0x42f884
+   // ---- the end of file C (tank_p3*.cpp) ----
+   virtual void writePacketControlled(BitStream *stream);   // slot 73, 0x436804
+   virtual void readPacketControlled(BitStream *stream);    // slot 74, 0x436914
+   virtual void writeRecordedControls();                    // slot 75, 0x436d04
+   virtual void readRecordedControls(StreamIO *stream);     // slot 76, 0x436dc4
+   virtual void setVehicleType(int id);                     // slot 64, 0x436b10
+   Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, 0x4369f0
+   Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, 0x436a84
+   DWORD  packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);   // slot 25, 0x435b7c
+   void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26, 0x435e5c
+   virtual bool processArguments(int argc, const char **argv);   // 0x436c48 (a SimObject virtual)
+   DECLARE_PERSISTENT(Tank);             // slot 5 getClass 0x4369e8, retail static 0x6b9324 (TaggedClass<Tank>)
    bool   onSimMessageEvent(const SimMessageEvent *ev);  // 0x430318 (processEvent case 0x401)
    bool   onSimActionEvent(const SimActionEvent *ev);    // 0x42ff44 (processEvent case 0x40b)
    bool   onSimRenderQueryImage(SimRenderQueryImage *q); // 0x430330 (processQuery case 0x402)

@@ -1,0 +1,35 @@
+@@ old
+   char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() ? ReadError : Ok;
+@@ a
+   unsigned char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   if (v - 1) {}
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ b
+   unsigned char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   if (v == 1) {}
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ c
+   unsigned char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   (v != 1);
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ d
+   unsigned char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   if (v < 1) {}
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;

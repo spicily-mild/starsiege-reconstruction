@@ -1,0 +1,16 @@
+@@ old
+         mask |= 0x2000;
+         sentVel = curVel;
+@@ a
+         sentVel = curVel;
+         mask |= 0x2000;
+@@ b
+         sentVel.x = curVel.x;
+         mask |= 0x2000;
+         sentVel.y = curVel.y;
+         sentVel.z = curVel.z;
+@@ c
+         mask |= 0x2000;
+         sentVel.x = curVel.x;
+         sentVel.y = curVel.y;
+         sentVel.z = curVel.z;

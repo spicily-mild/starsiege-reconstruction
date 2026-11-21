@@ -1,0 +1,31 @@
+@@ old
+   char v;
+   lzh.read(1, &v);
+   v--;
+   lzh.detach();
+   recalcMass();
+   if (sio.getStatus())
+      return ReadError;
+   return Ok;
+@@ A
+   char v;
+   StreamIO &s = lzh;
+   s.read(1, &v);
+   v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() ? ReadError : Ok;
+@@ B
+   char v;
+   ((StreamIO *)&lzh)->read(1, &v);
+   v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() ? ReadError : Ok;
+@@ C
+   char v;
+   lzh.read(1, &v);
+   v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() ? ReadError : Ok;

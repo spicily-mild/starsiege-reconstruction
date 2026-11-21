@@ -1,0 +1,25 @@
+@@ old
+   void  *unkA4;                         // +0xa4 (tank3: tested by packUpdate; a pointer: the flag is made with the xor/inc idiom)
+@@ a
+   int    unkA4;
+   bool   test() { return unkA4 != 0; }
+@@ b
+   int    unkA4;
+   int    test() { return unkA4 != 0; }
+@@ c
+   int    unkA4;
+   bool   test() { bool r = false; if (unkA4) r = true; return r; }
+@@ d
+   int    unkA4;
+   int    test() { return unkA4 ? 1 : 0; }
+@@@ recon/program/code/tank_p3.cpp
+@@ old
+      if (stream->writeFlag(nav->unkA4))
+@@ a
+      if (stream->writeFlag(nav->test()))
+@@ b
+      if (stream->writeFlag(nav->test()))
+@@ c
+      if (stream->writeFlag(nav->test()))
+@@ d
+      if (stream->writeFlag(nav->test()))

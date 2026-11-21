@@ -1,0 +1,30 @@
+@@ old
+   v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() ? ReadError : Ok;
+@@ A
+   if (v - 1) {}
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ B
+   char d = v - 1;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ C
+   v--;
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ D
+   if (v != 1) {}
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+@@ E
+   AssertFatal(v == 1, "version");
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;

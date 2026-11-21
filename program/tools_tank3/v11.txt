@@ -1,0 +1,23 @@
+@@ old
+   Vehicle::readPacketControlled(stream);
+   if (stream->readFlag())
+   {
+      int i = stream->readInt(10);
+@@ top
+   int i;
+   Vehicle::readPacketControlled(stream);
+   if (stream->readFlag())
+   {
+      i = stream->readInt(10);
+@@ top2
+   int i, j;
+   Vehicle::readPacketControlled(stream);
+   if (stream->readFlag())
+   {
+      i = stream->readInt(10);
+@@ flag
+   Vehicle::readPacketControlled(stream);
+   bool f = stream->readFlag();
+   if (f)
+   {
+      int i = stream->readInt(10);

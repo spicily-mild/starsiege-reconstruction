@@ -1,0 +1,24 @@
+@@ old
+            t = obj594->sub_620190();
+            treads.right = t;
+            t->timeScale = 1.0f;
+            t->sub_61d114(treads.seqRight, 1, 0);
+@@ after
+            t = obj594->sub_620190();
+            treads.right = t;
+            t->sub_61d114(treads.seqRight, 1, 0);
+            t->timeScale = 1.0f;
+@@ reg
+            register SeqThread *r = obj594->sub_620190();
+            treads.right = r;
+            r->timeScale = 1.0f;
+            r->sub_61d114(treads.seqRight, 1, 0);
+@@ ref
+            SeqThread &r = *obj594->sub_620190();
+            treads.right = &r;
+            r.timeScale = 1.0f;
+            r.sub_61d114(treads.seqRight, 1, 0);
+@@ mem
+            treads.right = obj594->sub_620190();
+            treads.right->timeScale = 1.0f;
+            treads.right->sub_61d114(treads.seqRight, 1, 0);

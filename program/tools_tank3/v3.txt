@@ -1,0 +1,4 @@
+@@ old
+      int i = stream->readInt(10);
+@@ reg
+      register int i = stream->readInt(10);

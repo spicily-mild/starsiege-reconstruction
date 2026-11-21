@@ -1,0 +1,8 @@
+@@ old
+      if (stream->writeFlag(!(p == ctl.lastAim)))
+@@ direct
+      if (stream->writeFlag(!(p.x == ctl.lastAim.x && p.y == ctl.lastAim.y)))
+@@ ne
+      if (stream->writeFlag(p.x != ctl.lastAim.x || p.y != ctl.lastAim.y))
+@@ tern
+      if (stream->writeFlag((p.x == ctl.lastAim.x && p.y == ctl.lastAim.y) ? 0 : 1))
