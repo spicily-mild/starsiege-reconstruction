@@ -2718,3 +2718,7 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   `file_bounds.py` as `end hint` lines only (score in the docstring). On the Herc range the hint (0x49a95c) differs from the
   agent's Weapon-file end 0x49aacc; for Tank the four descriptors 0x4309e0-0x430b4c (split by status rows, so no hint printed)
   were passed to the running agent `tank1` as bounds evidence.
+- **Cheap list: gate wording check, done.** On the passing relink `relink_triage.py` shows `.data` 6,201 and `.rsrc` 156 differing
+  bytes: `.rsrc` = 39 resource-directory timestamps x 4 B; `.data` = all 6,201 inside the `linker_leftovers.csv` ranges with 0 in
+  the relink (shown by a byte compare of `work/retail_relink/xrBStarsiege.exe`), both masked by the verdict. The verdict wording is
+  right; the explanation is now in `docs/HARNESS.md` beside the triage rows.

@@ -85,6 +85,8 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/port_file.py NAME --apply` | Writes the swaps line (replaces the file's parked line). Eighth session. |
 | `scripts/vtable_check.py` (sub-tables) | Compares every sub-table of a class with several bases; the count is checked for the first table only. Eighth session. |
 | `scripts/relink_triage.py` (bytes inside files) | When nothing moved but bytes differ: lists them per swapped file with retail and relinked values. Eighth session. |
+
+**Why a PASSING relink still shows differing `.data` and `.rsrc` bytes in `relink_triage.py` (checked 2026-11-20):** triage counts raw section bytes, the verdict (`delink_retail.py`) masks them. `.rsrc` 156 B = the timestamps of the 39 resource directories (4 B each); `.data` 6,201 B = all inside the two `tables/linker_leftovers.csv` ranges (p_scane 0x7049b8-0x705e04, p_rastdc 0x70dba0-0x70e314: 1999 ILINK32 leaked memory in `dup (?)` arrays), every one with 0 in the relink, the only case the verdict masks. Also masked: the PE and import timestamps and section-header pointer fields (`delink.py` `uninitialised_fields`), thunk-block spare bytes, 8 B at 0x6b4768.
 | `scripts/retdata.py ADDR [N] [--floats\|--strings]` | Retail bytes as hex/dwords/floats, or the strings of a range. Ninth session. |
 | `scripts/retdis.py ADDR [N]` | (existing; now named in the backport skill) Retail disassembly with known names. |
 | swaps lines `KEY=HEX` tokens | Extra tokens go to the delinker as they are (`_BSS=75d9c0`); check_state, swap_bisect, port_file, reloc_pages read them. Ninth session. |
