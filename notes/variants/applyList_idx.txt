@@ -1,0 +1,40 @@
+@@ old
+   int i = 0;
+   unsigned char *p = list->ids;
+   for (; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++, p++)
+   {
+      if (mounts[i].getWeaponId() != *p)
+      {
+         Weapon *neww = 0;
+         if (*p != 0)
+         {
+            neww = new Weapon(*p);
+@@ idx
+   for (int i = 0; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++)
+   {
+      if (mounts[i].getWeaponId() != list->ids[i])
+      {
+         Weapon *neww = 0;
+         if (list->ids[i] != 0)
+         {
+            neww = new Weapon(list->ids[i]);
+@@ idxp
+   unsigned char *p = list->ids;
+   for (int i = 0; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++)
+   {
+      if (mounts[i].getWeaponId() != p[i])
+      {
+         Weapon *neww = 0;
+         if (p[i] != 0)
+         {
+            neww = new Weapon(p[i]);
+@@ idxid
+   for (int i = 0; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++)
+   {
+      int id = list->ids[i];
+      if (mounts[i].getWeaponId() != id)
+      {
+         Weapon *neww = 0;
+         if (id != 0)
+         {
+            neww = new Weapon(id);

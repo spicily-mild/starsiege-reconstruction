@@ -1,0 +1,54 @@
+@@ old
+void WeaponArray::applyList(WeaponList *list)
+{
+   SimObject *obj = manager->findObject(ownerId);
+   Vehicle *owner = 0;
+   if (obj)
+   {
+      BitSet32 t = obj->getType();
+      if (t & SimVehicleObjectType)
+         owner = (Vehicle *)obj;
+   }
+@@ inlvar
+static inline Vehicle *vehicleOf(SimObject *obj)
+{
+   Vehicle *v = 0;
+   if (obj)
+   {
+      BitSet32 t = obj->getType();
+      if (t & SimVehicleObjectType)
+         v = (Vehicle *)obj;
+   }
+   return v;
+}
+
+void WeaponArray::applyList(WeaponList *list)
+{
+   Vehicle *owner = vehicleOf(manager->findObject(ownerId));
+@@ inlret
+static inline Vehicle *vehicleOf(SimObject *obj)
+{
+   if (obj)
+   {
+      BitSet32 t = obj->getType();
+      if (t & SimVehicleObjectType)
+         return (Vehicle *)obj;
+   }
+   return 0;
+}
+
+void WeaponArray::applyList(WeaponList *list)
+{
+   Vehicle *owner = vehicleOf(manager->findObject(ownerId));
+@@ inlvar2
+static inline Vehicle *vehicleOf(SimObject *obj)
+{
+   Vehicle *v = 0;
+   if (obj && (obj->getType() & SimVehicleObjectType))
+      v = (Vehicle *)obj;
+   return v;
+}
+
+void WeaponArray::applyList(WeaponList *list)
+{
+   Vehicle *owner = vehicleOf(manager->findObject(ownerId));

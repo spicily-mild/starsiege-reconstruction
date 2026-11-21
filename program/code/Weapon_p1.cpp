@@ -16,8 +16,8 @@
 //
 // Status (retail 1.000, this file, 78 functions incl. WeaponGroup, setCurrentMode and the collide function): 47 exact or exact but call targets (second pass: updateGroupTime and setCurrentMode now exact; canFire is 82 B like retail with `getWeapon(i)` but differs),
 // the rest DIFF. Not exact: canFire (inline Weapon::isReady materialises a bool and keeps the Vector size in memory), fire and trigger
-// (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, applyList (register allocation: the list
-// pointer lives in memory and i/p swap registers), getList, getTotalCost/Mass (this stays in eax), getMaxSize, readSelection,
+// (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, applyList (functional since 2026-11-20, tables/functional.csv:
+// only the scratch registers of its last condition rotate), getList, getTotalCost/Mass (this stays in eax), getMaxSize, readSelection,
 // writeSelection, readIds, onRemove, processEvent, processQuery, selectInitial, selectBest, inspectRead, inspectWrite
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
@@ -401,16 +401,14 @@ void WeaponArray::applyList(WeaponList *list)
       if (t & SimVehicleObjectType)
          owner = (Vehicle *)obj;
    }
-   int i = 0;
-   unsigned char *p = list->ids;
-   for (; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++, p++)
+   for (int i = 0; i < ((list->count < mounts.size()) ? (int)list->count : mounts.size()); i++)
    {
-      if (mounts[i].getWeaponId() != *p)
+      if (mounts[i].getWeaponId() != list->ids[i])
       {
          Weapon *neww = 0;
-         if (*p != 0)
+         if (list->ids[i] != 0)
          {
-            neww = new Weapon(*p);
+            neww = new Weapon(list->ids[i]);
             if (mounts[i].info->isShapeless())
                neww->setNoShape();
             manager->addObject(neww);
@@ -419,17 +417,7 @@ void WeaponArray::applyList(WeaponList *list)
             neww->setEffectList(effects);
          }
          Weapon *old;
-         if (!mounts[i].setWeapon(neww, &old))
-         {
-            if (neww)
-            {
-               neww->detachFromReactor(reactor);
-               neww->setOwner(0);
-               Console->printf("Can't mount %s on this hard point of %s", SimTagDictionary::getString(neww->data->typeId), owner->getName());
-               manager->deleteObject(neww);
-            }
-         }
-         else
+         if (mounts[i].setWeapon(neww, &old))
          {
             if (old)
             {
@@ -449,16 +437,25 @@ void WeaponArray::applyList(WeaponList *list)
                   addToHud(i, neww);
                if (multiplier != 1)
                   applyMultiplier(multiplier, neww);
-               SimManager *server = SimGame::get()->getManager(SimGame::SERVER);
-               if (server != manager)
+               if (SimGame::get()->getManager(SimGame::SERVER) != manager)
                {
                   Vehicle *v = (Vehicle *)manager->findObject(ownerId);
-                  if ((v->getType() & SimVehicleObjectType) && (v->flags5d4 & 0x20))
+                  if ((v->getType() & SimVehicleObjectType) && v->isFlag20())
                      notifyVehicle(v->unk598);
                }
             }
-            if (old && !neww && owner && (owner->flags5d8 & 1))
+            if (old && !neww && owner && owner->isFlagged())
                SimMessageEvent::post(owner, 5);
+         }
+         else
+         {
+            if (neww)
+            {
+               neww->detachFromReactor(reactor);
+               neww->setOwner(0);
+               Console->printf("Can't mount %s on this hard point of %s", SimTagDictionary::getString(neww->data->typeId), obj->getName());
+               manager->deleteObject(neww);
+            }
          }
       }
    }

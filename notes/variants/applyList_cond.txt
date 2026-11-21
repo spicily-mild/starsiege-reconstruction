@@ -1,0 +1,23 @@
+@@ old
+            if (old && !neww && owner && owner->isFlagged())
+               SimMessageEvent::post(owner, 5);
+@@ nest2
+            if (old && !neww)
+               if (owner && owner->isFlagged())
+                  SimMessageEvent::post(owner, 5);
+@@ nest4
+            if (old)
+               if (!neww)
+                  if (owner)
+                     if (owner->isFlagged())
+                        SimMessageEvent::post(owner, 5);
+@@ nest_a
+            if (old && !neww && owner)
+               if (owner->isFlagged())
+                  SimMessageEvent::post(owner, 5);
+@@ eq0
+            if (old && neww == 0 && owner && owner->isFlagged())
+               SimMessageEvent::post(owner, 5);
+@@ bool1
+            if (old != 0 && !neww && owner != 0 && owner->isFlagged() == true)
+               SimMessageEvent::post(owner, 5);

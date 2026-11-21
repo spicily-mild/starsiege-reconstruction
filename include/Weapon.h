@@ -153,9 +153,10 @@ public:
    char  pad4c[0x598 - 0x4c];
    void *unk598;                         // +0x598
    char  pad59c[0x5d4 - 0x59c];
-   unsigned char flags5d4;               // +0x5d4
-   unsigned char flags5d5[3];
-   unsigned char flags5d8;               // +0x5d8
+   BitSet32 flags5d4;                    // +0x5d4 (retail tests it through an inline bool accessor: setne twice, applyList)
+   BitSet32 flags5d8;                    // +0x5d8 (the same; vehicleOrders.h has isFlagged() = flags5d8.test(1))
+   bool  isFlag20() const { return flags5d4.test(0x20); }   // GUESS name (0.2)
+   bool  isFlagged() const { return flags5d8.test(1); }
    void  recalcMass();
 };
 

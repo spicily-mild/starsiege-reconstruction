@@ -1,0 +1,7 @@
+@@ old
+               SimManager *server = SimGame::get()->getManager(SimGame::SERVER);
+               if (server != manager)
+@@ noloc
+               if (SimGame::get()->getManager(SimGame::SERVER) != manager)
+@@ noloc_rev
+               if (manager != SimGame::get()->getManager(SimGame::SERVER))

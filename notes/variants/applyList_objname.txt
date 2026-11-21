@@ -1,0 +1,4 @@
+@@ old
+SimTagDictionary::getString(neww->data->typeId), owner->getName());
+@@ objname
+SimTagDictionary::getString(neww->data->typeId), obj->getName());
