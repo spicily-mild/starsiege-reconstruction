@@ -2815,3 +2815,11 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   functions to behaviour (Tank/Herc without arguments, wrong-version save, terrain CRC), callback order on a dedicated server with
   one client, short `.rec` recordings of a Herc and a Tank (one action each), and a check of our [inferred] script facts. All on
   retail 1.000; each uses only files already on the export list (no new export kind).
+- **S1 Tank file C tail (one sonnet `matcher`, tank3), accepted: 5 partial files swapped, 9 functions, 2,484 B.** `tank_p3a..e`
+  (lines 43579c 436804 4369e8 436a84 436c48+6b9324; p3c getClass (6 B, 760 places) and p3d write/setVehicleType (Herc twins) given
+  by hand: lead's funcdiff 100.0% each, the relink proves the place). Bounds: file C ends at 0x436f40 (0x436f38 is the 8-B
+  TaggedClass<Tank>::initFields); 0x435478 is 560 B, followed by a second copy of the Axis/Timer helper set 0x4356a8-0x43579c
+  (10 starts added as recon_reported after the lead's retdis check). The end-block part is whole in code and data once it includes
+  grdBlock.h and grdFile.h before tank_p.h (quirk C38). DIFF at the stop rule: sub_435478, packUpdate (-S 96.8%),
+  readPacketControlled, read (one instruction); unpackUpdate not written. tank_p.h extended (class_layout: no offset moved;
+  `hdr590` now Resource<ShapeHdr>, used only by the unswapped tank_p2 draft). `tools/check_state --full`: ALL CHECKS PASSED, 420 files.

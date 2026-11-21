@@ -423,3 +423,8 @@ recon/program/code/tank_p2c.cpp 430eac
 recon/program/code/tank_p2d.cpp 431414
 recon/program/code/tank_p2e.cpp 4324f0
 recon/program/code/tank_p2f.cpp 43296c
+recon/program/code/tank_p3a.cpp 43579c
+recon/program/code/tank_p3b.cpp 436804
+recon/program/code/tank_p3e.cpp 436c48 6b9324
+recon/program/code/tank_p3c.cpp 4369e8
+recon/program/code/tank_p3d.cpp 436a84

@@ -353,3 +353,12 @@ addr,name,confidence,evidence
 0x43296c,Tank::vfunc59,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x432a30,Tank::getMountPosition,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x432a88,Tank::addForce,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
+0x435e5c,Tank::packUpdate,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
+0x436804,Tank::writePacketControlled,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x436914,Tank::readPacketControlled,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
+0x4369f0,Tank::read,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
+0x436a84,Tank::write,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x436b10,Tank::setVehicleType,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x436c48,Tank::processArguments,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x436d04,Tank::writeRecordedControls,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x436dc4,Tank::readRecordedControls,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
