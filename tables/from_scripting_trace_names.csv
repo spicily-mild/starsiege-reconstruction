@@ -8,3 +8,6 @@ addr,exe_version,name,confidence,class,evidence
 0x59efec,1.004,SimGame::consoleCallback,70,SimGame,"read 2026-11-19: case 100 calls SimGame::setDefaultSearchPath(value) 0x59EF18 -> ResourceManager::setSearchPath 0x572860"
 0x53f378,1.004,SimGui::MainMenuDelegate::vfunc_32,60,SimGui::MainMenuDelegate,"read 2026-11-19: on the Multiplayer button calls 0x463A24(""multiplayer""): the main menu's Multiplayer button rebuilds the resource index"
 0x68f210,1.004,CSDelegate::sendHeartbeat,77,CSDelegate,"read 2026-11-20: sends to each $inet::Master%d only if getBoolVariable(Server::HostPublicGame, default true) and getBoolVariable(ServerHeartBeat, default true); the same strings are in the 2021 community exe"
+0x41f238,1.004,fire_onMissionStart,70,PlayerManager,"read 2026-11-20: on the first player entering: calls script onMissionStart, sets the global flag 0x6DAD94 = 1 (the only code that sets it), sends event 0x45D per entry of a list"
+0x47d2bc,1.004,Vehicle::aiThink,60,Vehicle,"read 2026-11-20: runs only while the flag 0x6DAD94 is set (with other conditions); Herc/Tank updateMovement, updateTurnRate, updateVelocity also read the flag"
+0x41ffdc,1.004,PlayerManager_reset (guess),50,PlayerManager,"read 2026-11-20: clears 0x6DAD94 and +0x51; called by PlayerManager::processEvent and from an ESBasePlugin console case (0x4B4F9A, very likely resetPlayerManager)"

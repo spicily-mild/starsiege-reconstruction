@@ -5,7 +5,8 @@ Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified:
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
 44.241%; every PK blocker looked at once; the cheap list emptied; exchange requests R-016..R-021 written, three answered the same
-day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`; quirks C33-C40; `tables/class_runs.csv` (state per file worked).
+day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`, `small_jobs.py`; quirks C33-C40; `tables/class_runs.csv`
+(state per file worked); small-function pilot (haiku, no twin): 2 of 14, line not continued. Handoff check 2026-11-21: ALL CHECKS PASSED.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **Tokens, not time, are the limit:** stop a puzzle at its stop rule, ONE cheap agent at a time, read tool output as summaries.
@@ -13,7 +14,7 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 430 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 00:38, 431 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-21 00:59, 431 swapped files): PASS, identical outside .reloc
 - from source: 431 files: 1226728 B = 44.22% of game code, 176753 B = 42.20% of game data from source
 - status table: functions: functional 63, lib 701, matching 7112, unstarted 6951
 - status table: BYTES matching: 1227368 of 2774280 reconstructable (44.241%); libraries (linked from the original .lib) 54008 B excluded
@@ -35,7 +36,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    Damage / ESDamage, ESCSDelegate, StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control), ShellOpenPlugin (trap 17).
-   Cheap fix before a new class: Tank file B with a `Vector<TMat3F>` member (C40; cheap list).
+   Cheap fix before a new class: Tank file B with a `Vector<TMat3F>` member (C40; cheap list). GuiProfilePack (GUI tier) starts
+   from the pilot's `recon/twins/small01.cpp` (2 of 14 functions same-shape).
 2. **PK blockers** by `tables/blockers.csv`: every lead has had its look. Open by kind: a delinker rule (Tank `processEvent`
    881 B; cheap list, blocker), literal alignment (Herc camera 1,032 B waits on initShapeNodes; Herc initialize), register-only
    (SaveGame `loadSlotFile`, Weapon `applyList`, Tank `getEyePosition`: no source form or flag moves them; the open test is a
@@ -53,5 +55,6 @@ The other two projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/hom
 
 **Exchange (2026-11-21):** scripting answered R-016 (command sweep, three modes), R-017 (variable defaults), R-018 (a) on retail 1.000: `tables/from_scripting_command_sweep.csv`, `_var_defaults*.csv`, `_message_checks.csv`; `cs_command_reference_retail.csv` column `sweep_1000` is the ground truth for "does 1.000 know this command" (the static `name_in_1000` cannot see names built at run time). Open with scripting: R-004 (test map on 1.000), R-018 (b, c), R-019 callbacks, R-020 recordings, R-021 facts, R-022; with archive: R-005..R-011, R-015; archive's R-014 answered (`tables/from_archive_build_candidates.csv`: 39 leads by name, none pulled). Requests to us: A-002 answered (open until the archive marks it), A-003 done. Never cite `tables/from_scripting_ingame_results.csv` columns `statement`/`result` (owner: wrong in that first run; `got`/`evidence` are right). Before a handoff: `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction`.
 
-**Pending owner questions:** (1, deferred by the owner on 2026-11-20: do not raise it until the owner does) a backup location off this disk, then `scripts/backup_data.py DEST`. Answered 2026-11-21: the class order is confirmed; IDA Free shelved (cheap-list item kept, not run); a pilot of the small-function job line: yes (WORK_PACKAGES §4a).
+**Pending owner questions:** (1, deferred by the owner on 2026-11-20: do not raise it until the owner does) a backup location off this disk, then `scripts/backup_data.py DEST`.
+**Owner's decisions 2026-11-21:** class order in Next item 1 confirmed; IDA Free shelved; small-function pilot run (haiku missed: WORK_PACKAGES §4a).
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open register/stack cases (`TOOLCHAIN.md`); remove the old `starsiege-re-workflow` skill from the claude.ai account; a Dynamix `.map`/`.tds`/`.lib`/`.obj` or a DLL exporting C++ names would give real 1999 signatures (a demangler is only worth getting then).

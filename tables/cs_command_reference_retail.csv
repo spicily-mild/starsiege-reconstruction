@@ -1,764 +1,764 @@
-name,registered_by,usage_text_in_exe,stock_calls,stock_files,argc_seen(argc:count),min_args,max_args,args_basis,plugin,dispatcher_retail,case_addr_retail,call_site_retail,name_in_1000,sweep_1000
-activateObject,,,0,0,,,,,ESFPlugin,0x6737b0,,0x673794,y,known
-addComponentToPlanetSalvage,DatPlugin,AddComponentToPlanetSalvage: no save game loaded,1,1,2:1,,,,DatPlugin,0x41092c,,0x410819,y,known
-addComponentToStashSalvage,DatPlugin,AddComponentToStashSalvage: no save game loaded,1,1,2:1,,,,DatPlugin,0x41092c,,0x410843,y,known
-addGeneralOrder,ESBasePlugin,"addGeneralOrder(<label>, <consoleExecStr>)",20,12,2:20,2,2,usage,ESBasePlugin,0x4afd38,,0x4af6b8,y,known
-addMissionButton,MissionPlugin,addMissionButton buttonName bitmap helpString commandA commandB,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-addSquadOrder,ESBasePlugin,"addSquadOrder(<label>, <consoleExecStr>)",7,1,2:7,2,2,usage,ESBasePlugin,0x4afd38,,0x4af68e,y,known
-addStatusBar,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0d40,0x5a0798,y,known
-addToolButton,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b7d,0x5a071a,y,known
-addToolGap,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0bcf,0x5a0744,y,known
-addToSet,,,8,4,2:6 4:1 5:1,1,,traced,,,,0x58ea08,y,known
-addVehicleMass,HercPlugin,addVehicleMass id metricTons,0,0,,,,,HercPlugin,0x4a5268,,0x4a4f51,y,known
-addWeaponToPlanetSalvage,DatPlugin,"AddWeaponToPlanetSalvage(weapon, amount)",1,1,2:1,2,2,usage,DatPlugin,0x41092c,,0x41082e,y,known
-addWeaponToStashSalvage,DatPlugin,AddWeaponToStashSalvage: no save game loaded,1,1,2:1,,,,DatPlugin,0x41092c,,0x410858,y,known
-allowComponent,DatPlugin,"allowComponent(<short name or id>, <bool>);",915,16,2:915,2,2,usage,DatPlugin,0x41092c,,0x410882,y,known
-allowVehicle,DatPlugin,"allowVehicle(<short name or id>, <bool>);",339,16,2:339,2,2,usage,DatPlugin,0x41092c,,0x41086d,y,known
-allowWeapon,DatPlugin,"allowWeapon(<short name or keyword>, <bool>);",293,15,2:293,2,2,usage,DatPlugin,0x41092c,,0x410897,y,known
-appendSearchPath,ESBasePlugin,,3,2,0:3,,,,ESBasePlugin,0x4afd38,,,n,unknown
-armorInfo1,DatPlugin,,6,1,7:6,,,,DatPlugin,0x41092c,,0x4106c9,y,known
-armorInfo2,DatPlugin,,6,1,6:6,,,,DatPlugin,0x41092c,,0x4106de,y,known
-armorInfoSpecial,DatPlugin,,3,1,3:3,,,,DatPlugin,0x41092c,,0x4106f3,y,known
-ban,ESBasePlugin,"ban(playerId, minutes, <reason>);",0,0,,2,3,traced,ESBasePlugin,0x4afd38,,0x4af067,y,known
-bind,SimInputPlugin,"bind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",35,5,3:10 5:14 6:11,,,,SimInputPlugin,0x59c4b4,,,y,known
-bindAction,SimInputPlugin,"bindAction keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",815,27,4:2 5:190 6:433 7:128 8:43 9:17 10:2,,,,SimInputPlugin,0x59c4b4,,,y,known
-bindCommand,SimInputPlugin,"bindCommand keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",30,2,5:20 6:10,,,,SimInputPlugin,0x59c4b4,,,y,known
-browseBox,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e5f,0x5a082b,y,known
-cameraLockFocus,HercPlugin,cameraLockFocus(on);,3,2,1:3,1,1,usage,HercPlugin,0x4a5268,,0x4a5077,y,known
-CampaignEcho,DynamicDataPlugin,CampaignEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x55057a,0x54f498,y,known
-CampaignLoad,DynamicDataPlugin,"CampaignLoad(<campaign>,<playerName>)",0,0,,2,2,usage,DynamicDataPlugin,0x5500c0,0x55052f,0x54f483,y,known
-cdAudioCycle,ESBasePlugin,cdAudioCycle <track num 1> <track num 2> <track num n>,60,59,2:11 3:46 4:3,1,,traced,ESBasePlugin,0x4afd38,,0x4af847,y,known
-cdAudioFadeStop,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af871,y,known
-cdAudioGetVolume,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af89b,y,known
-cdAudioNew,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4af832,y,known
-cdAudioStop,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af85c,y,known
-cdAudioStoponEndCurTrack,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af886,y,known
-checkDirectXVersion,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4afae7,y,known
-checkDisk,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4afafc,y,known
-checkDiskFreeSpace,ESBasePlugin,checkDiskFreeSpace(<sizeInMB>);,1,1,1:1,1,1,usage,ESBasePlugin,0x4afd38,,,y,known
-CheckForDups,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aefaa,y,known
-checkForFile,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4afad2,y,known
-clearStatusField,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0de4,0x5a07ec,y,known
-clientCursorOff,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af760,y,known
-clientCursorOn,ESBasePlugin,,5,3,0:5,,,,ESBasePlugin,0x4afd38,,0x4af74b,y,known
-cloakInfo1,DatPlugin,,0,0,,,,,DatPlugin,0x41092c,,0x41068a,y,known
-cloakInfo2,DatPlugin,,0,0,,,,,DatPlugin,0x41092c,,0x41069f,y,known
-cloneVehicle,HercPlugin,"cloneVehicle(%id), returns id of clone",1,1,1:1,1,1,usage,HercPlugin,0x4a5268,,0x4a4f27,y,known
-closeMovie,MovPlayPlugin,closeMovie <movObjId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59ad52,0x59ab62,y,known
-cls,,,1,1,0:1,,,,,,,,y,known
-CollisionDetail,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a4f12,y,unknown
-combatCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a50a1,y,known
-componentIsInPlanetInventory,HercPlugin,componentIsInPlanetInventory(%componentId),1,1,1:1,1,1,usage,HercPlugin,0x4a5268,,0x4a51dc,y,known
-confirmBox,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0eaa,0x5a0855,y,known
-connect,NetPlugin,Connect: <net_address>,2,2,1:2,,,,NetPlugin,0x59b0ec,0x59b478,,y,known
-Console::enable,,,2,1,1:2,,,,SimGuiConsolePlugin,0x58392c,,0x5838c9,y,known
-Control::getActive,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c138f,y,known
-Control::getText,SimGui::Plugin,,14,1,1:14,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13e3,y,known
-Control::getValue,SimGui::Plugin,,2,1,1:2,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c1365,y,known
-Control::getVisible,SimGui::Plugin,,24,1,1:24,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13b9,y,known
-Control::performClick,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c133b,y,known
-Control::setActive,SimGui::Plugin,,5,1,2:5,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c137a,y,known
-Control::setText,SimGui::Plugin,,9,1,2:9,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13ce,y,known
-Control::setValue,SimGui::Plugin,,5,1,2:5,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c1350,y,known
-Control::setVisible,SimGui::Plugin,,34,1,2:34,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13a4,y,known
-convertSpaces,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af5d1,n,unknown
-copyVolToDisk,ESBasePlugin,copyVolToDisk(<volName>);,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af7b4,y,known
-createServer,ESBasePlugin,createServer serverName [noPlayers] [password],1,1,2:1,,,,ESBasePlugin,0x4afd38,,0x4aef95,y,known
-createSSMutex,ESBasePlugin,,2,1,0:2,,,,ESBasePlugin,0x4afd38,,,y,known
-cursorOff,SimGui::Plugin,,2,2,1:2,,,,SimGui::Plugin,0x5c1584,0x5c1ef1,0x5c12d2,y,known
-cursorOn,SimGui::Plugin,,6,3,1:6,,,,SimGui::Plugin,0x5c1584,0x5c1ef1,0x5c12bd,y,known
-cycleCamera,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aef80,y,known
-damage,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aef17,y,known
-damageArea,ESBasePlugin,"damageArea( objectId, posx, posy, posz, radius, damage );",6,3,6:6,6,6,usage,ESBasePlugin,0x4afd38,,0x4af35b,y,known
-damageDetail,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aef2c,y,known
-damageObject,ESBasePlugin,"damageObject( targetId, fValue );",53,18,2:53,2,2,usage,ESBasePlugin,0x4afd38,,0x4af346,y,known
-dataRelease,,,2,1,2:2,,,,DatabasePlugin,0x40f51c,,0x40f513,y,known
-dataRetrieve,,,60,7,2:60,,,,DatabasePlugin,0x40f51c,,0x40f4fe,y,known
-dataStore,,,107,10,3:107,,,,DatabasePlugin,0x40f51c,,0x40f4e9,y,known
-dbecho,,,233,7,2:205 4:14 9:14,2,,traced,,,,,y,known
-deactivateObject,,,0,0,,,,,ESFPlugin,0x6737b0,,0x6737a9,y,known
-debug,,,0,0,,,,,,,,,y,known
-defaultMountables,DatPlugin,,70,70,2:7 3:1 4:1 5:4 6:5 8:52,,,,DatPlugin,0x41092c,,0x40ff28,y,known
-defaultWeapons,DatPlugin,,54,54,1:7 2:21 3:1 4:19 6:6,,,,DatPlugin,0x41092c,,0x40ff13,y,known
-defineKey,SimInputPlugin,defineKey expected 4 parameters,120,1,4:120,,,,SimInputPlugin,0x59c4b4,,,n,unknown
-deleteClient,,,0,0,,,,,,,,0x58eabc,y,known
-deleteFunctions,,,18,2,1:18,,,,,,,,y,known
-deleteObject,,,8,3,1:8,1,,traced,,,,0x58e990,y,known
-deleteServer,,,4,3,0:4,,,,,,,0x58ead0,y,known
-deleteVariables,,,12,4,1:12,,,,,,,,y,known
-delStatusBar,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0d69,0x5a07ad,y,known
-delToolButton,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0ba6,0x5a072f,y,known
-disconnect,NetPlugin,Disconnect: no CSDelegate.,1,1,0:1,,,,NetPlugin,0x59b0ec,0x59b40e,,y,known
-dist,ESBasePlugin,"dist(<x y z>, <x y z>);",1,1,2:1,2,2,usage,ESBasePlugin,0x4afd38,,0x4afa00,y,known
-DNet::TranslateAddress,NetPlugin,,0,0,,,,,NetPlugin,0x59b0ec,0x59b3b2,,y,known
-droneAnim,DatPlugin,,8,8,2:8,,,,DatPlugin,0x41092c,,0x41015f,y,known
-droneBase,DatPlugin,,19,19,8:19,,,,DatPlugin,0x41092c,,0x41010b,y,known
-droneColl,DatPlugin,,8,8,4:8,,,,DatPlugin,0x41092c,,0x41014a,y,known
-droneExplosion,DatPlugin,droneExplosion allwaysFieryDeath_t/f extraExplosionImpulse,28,28,2:28,,,,DatPlugin,0x41092c,,0x41019e,y,known
-dronePos,DatPlugin,,8,8,4:8,,,,DatPlugin,0x41092c,,0x410120,y,known
-droneRot,DatPlugin,,8,8,4:8,,,,DatPlugin,0x41092c,,0x410135,y,known
-droneSlide,DatPlugin,,0,0,,,,,DatPlugin,0x41092c,0x416516,0x410189,y,known
-droneSound,DatPlugin,,8,8,2:8,,,,DatPlugin,0x41092c,,0x410174,y,known
-drop,HercPlugin,drop [dropPointNo],1,1,0:1,,,,HercPlugin,0x4a5268,,0x4a4e94,y,known
-dropPod,ESBasePlugin,"dropPod(marker,[vehicle]); or dropPod(x,y,z,[vehicle]); or",45,14,1:2 2:21 3:6 4:2 6:12 7:2,1,7,traced,ESBasePlugin,0x4afd38,,0x4aef41,y,known
-dumpDamage,HercPlugin,dumpDamage(%vehicle),1,1,1:1,1,1,usage,HercPlugin,0x4a5268,0x4a83c0,0x4a519d,y,known
-dynDataReadClassType,DynamicDataPlugin,dynDataReadClassType(<fileName>);,0,0,,1,1,usage,DynamicDataPlugin,0x5500c0,0x5502b2,0x54f387,y,known
-dynDataReadObject,DynamicDataPlugin,"dynDataReadObject(<objectName>, <fileName>);",0,0,,2,2,usage,DynamicDataPlugin,0x5500c0,0x55019f,0x54f35d,y,known
-dynDataWriteClassType,DynamicDataPlugin,"dynDataWriteClassType(className, <fileName>);",0,0,,2,2,usage,DynamicDataPlugin,0x5500c0,0x550204,0x54f372,y,known
-dynDataWriteObject,DynamicDataPlugin,,0,0,,,,,DynamicDataPlugin,0x5500c0,0x550144,0x54f348,y,known
-echo,,,103,26,1:98 2:4 3:1,1,,traced,,,,,y,known
-edit2Box,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e88,0x5a0840,y,known
-editActionMap,SimInputPlugin,,20,19,1:20,,,,SimInputPlugin,0x59c4b4,,,y,known
-editBox,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0e36,0x5a0816,y,known
-editWG,ESBasePlugin,editWG: group[A|B|C] wp1 wp2 wp3...,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af0a6,y,known
-EncyclopediaEcho,DynamicDataPlugin,EncyclopediaEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x55047b,0x54f42f,y,known
-EncyclopediaFlush,DynamicDataPlugin,EncyclopediaFlush(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x55044e,0x54f41a,y,known
-EncyclopediaLoad,DynamicDataPlugin,EncyclopediaLoad(<filename>),0,0,,1,1,usage,DynamicDataPlugin,0x5500c0,0x5503de,0x54f3f0,y,known
-EncyclopediaWrite,DynamicDataPlugin,encyclopediaWrite(<dest filename>,2,1,1:2,,,,DynamicDataPlugin,0x5500c0,0x550410,0x54f405,y,known
-engineInfo1,DatPlugin,,32,1,7:32,,,,DatPlugin,0x41092c,,0x4104fb,y,known
-engineInfo2,DatPlugin,,32,1,6:32,,,,DatPlugin,0x41092c,,0x410510,y,known
-eval,,,10,5,1:10,,,,,,,,y,known
-exec,,,195,70,1:195,,,,,,,,y,known
-export,,,2,1,2:1 3:1,,,,,,,,y,known
-exportFunctions,,,0,0,,,,,,,,,y,known
-fadeEvent,ESBasePlugin,fadeEvent id In/Out duration redF greenF blueF,59,21,6:59,,,,ESBasePlugin,0x4afd38,,0x4af403,y,known
-ffEvent,ESBasePlugin,ffEvent: PlayerPacketStreamClient doesn't exist,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af091,y,known
-fileWrite,ESBasePlugin,"fileWrite(filename, append/overwrite, string0, ... , stringn)",2,1,12:1 14:1,3,,traced,ESBasePlugin,0x4afd38,,0x4af4c0,y,known
-floor,,,0,0,,,,,,,,,y,known
-flushChannel,ChatPlugin,flushChannel(channel);,1,1,1:1,1,1,usage,ChatPlugin,0x54e1d4,,0x54e1cc,y,known
-flushConsoleScheduler,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4afb26,y,known
-flushDustManager,ESBasePlugin,flushDustManager: no client manager,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4afaa8,y,known
-FlushPilots,DynamicDataPlugin,FlushPilots(),2,2,0:2,0,0,usage,DynamicDataPlugin,0x5500c0,0x55071f,0x54f501,y,known
-flushTextureCache,GFXPlugin,flushTextureCache: simCanvasName,18,5,0:16 1:2,,,,GFXPlugin,0x599a14,,0x59981a,y,known
-flushVolFromDisk,ESBasePlugin,flushVolFromDisk(<volName>);,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af7c9,y,known
-flybyCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a50f5,y,known
-FlyerAI,DatPlugin,,11,11,1:11,,,,DatPlugin,0x41092c,,0x41025b,y,known
-FlyerBase,DatPlugin,,11,11,8:11,,,,DatPlugin,0x41092c,0x41694b,0x4101c8,y,known
-FlyerColl,DatPlugin,,11,11,4:11,,,,DatPlugin,0x41092c,,0x41021c,y,known
-FlyerCpit,DatPlugin,,11,11,3:11,,,,DatPlugin,0x41092c,,0x410207,y,known
-FlyerExhaust,DatPlugin,"flyerExhaust(shapeT,shapeNT,numSources)",8,8,3:8,3,3,usage,DatPlugin,0x41092c,,0x410231,y,known
-FlyerExhaustOffset,DatPlugin,,2,1,4:2,,,,DatPlugin,0x41092c,,0x410246,y,known
-FlyerNav,DatPlugin,flyerNav: maxlean maxBank,11,11,5:11,,,,DatPlugin,0x41092c,,0x410270,y,known
-FlyerPos,DatPlugin,,11,11,6:11,,,,DatPlugin,0x41092c,,0x4101dd,y,known
-FlyerRot,DatPlugin,,11,11,3:11,,,,DatPlugin,0x41092c,,0x4101f2,y,known
-FlyerSound,DatPlugin,flyerSound: startup shutdown fly damagedFly,11,11,4:11,,,,DatPlugin,0x41092c,,0x410285,y,known
-focus,,,4,2,1:4,,,,,,,0x58ea30,y,known
-focusCamera,ESBasePlugin,,13,13,2:13,,,,ESBasePlugin,0x4afd38,,0x4af0fa,y,known
-focusClient,,,20,8,0:20,,,,,,,0x58ea6c,y,known
-focusServer,,,20,8,0:20,,,,,,,0x58ea80,y,known
-forceCommandPopup,HercPlugin,,2,2,0:2,,,,HercPlugin,0x4a5268,,0x4a51c7,y,known
-forceFrameRender,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4aeec3,y,known
-forceScope,HercPlugin,"forceScope(%object, [%timeoutTime])",48,6,2:48,1,2,usage,HercPlugin,0x4a5268,,0x4a5173,y,known
-forceToDebrief,ESBasePlugin,forceToDebrief(<reason>),55,20,0:45 1:10,0,1,traced,ESBasePlugin,0x4afd38,,0x4af6f7,y,known
-ForceToShellRes,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4af013,y,known
-fov,HercPlugin,fov radians,0,0,,,,,HercPlugin,0x4a5268,,0x4a4ebe,y,known
-FPU_setCW,ESBasePlugin,FPU_setCW: control word is set to 0x%x,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af96d,y,known
-FPU_showCW,ESBasePlugin,FPU_showCW: control word is set to 0x%x,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af958,y,known
-freeLookCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a50e0,y,known
-GameLoad,DynamicDataPlugin,gameLoad(<filename>),0,0,,1,1,usage,DynamicDataPlugin,0x5500c0,0x550605,0x54f4ad,y,known
-GameSave,DynamicDataPlugin,gameSave(<filename>),0,0,,1,1,usage,DynamicDataPlugin,0x5500c0,0x5505ac,0x54f4c2,y,known
-GameSetSquadMate,DynamicDataPlugin,"gameSetSquadMate(<1-3>, <name of pilot>)",0,0,,2,2,usage,DynamicDataPlugin,0x5500c0,0x55068a,0x54f4d7,y,known
-GameSetVehicle,DynamicDataPlugin,"gameSetVehicle(<0-3>, <*.fvh or *.veh>)",0,0,,2,2,usage,DynamicDataPlugin,0x5500c0,0x5506cd,0x54f4ec,y,known
-getCDRomDrive,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4afabd,y,known
-getComponentCount,HercPlugin,getComponentCount(%objectId),1,1,1:1,1,1,usage,HercPlugin,0x4a5268,,0x4a511f,y,known
-getComponentId,HercPlugin,"getComponentId(%objectId, %componentIndex)",1,1,2:1,2,2,usage,HercPlugin,0x4a5268,,0x4a5134,y,known
-getConnectedClient,ESBasePlugin,getConnectedClient();,2,1,0:2,0,0,usage,ESBasePlugin,0x4afd38,,0x4af052,y,known
-getConnection,ESBasePlugin,,5,1,1:5,,,,ESBasePlugin,0x4afd38,,0x4af4ab,y,known
-getCurrentTargetID,ESBasePlugin,getCurrentTargetID(<Vehicle ID>);,7,2,1:7,1,1,usage,ESBasePlugin,0x4afd38,,0x4afa69,y,known
-getCurrentTime,ESBasePlugin,,6,2,0:6,,,,ESBasePlugin,0x4afd38,,0x4af4ff,y,known
-getDate,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af4d5,y,known
-getDeaths,ESBasePlugin,getDeaths( id );,4,2,1:4,1,1,usage,ESBasePlugin,0x4afd38,,0x4af14e,y,known
-getDistance,ESBasePlugin,"getDistance( obj1, obj2 );",148,31,2:148,2,2,usage,ESBasePlugin,0x4afd38,,0x4af2f2,y,known
-getFancyDeathMessage,ESBasePlugin,"getFancyDeathMessage(destroyedName, destroyerName)",5,3,2:5,2,2,usage,ESBasePlugin,0x4afd38,0x4b773f,0x4af514,y,known
-getGroup,,,66,15,1:66,,,,,,,0x58eb84,y,known
-getGroupDistance,ESBasePlugin,,1,1,2:1,,,,ESBasePlugin,0x4afd38,,0x4af2dd,y,known
-getHUDName,ESBasePlugin,GetHUDName( objectId );,32,3,1:32,1,1,usage,ESBasePlugin,0x4afd38,,0x4af29e,y,known
-getInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-getKills,ESBasePlugin,getKills( id );,2,1,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4af139,y,known
-GetLeader,ESBasePlugin,,7,4,1:7,,,,ESBasePlugin,0x4afd38,,0x4af42d,y,known
-getMarkerName,ESBasePlugin,getMarkerName( id ),0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af18d,y,known
-getName,ESBasePlugin,getName( id );,18,3,1:18,1,1,usage,ESBasePlugin,0x4afd38,,0x4af178,y,known
-getNavMarkerStatus,ESBasePlugin,getNavMarkerStatus(<Nav Marker ID>);,2,1,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4afb3b,y,known
-getNextObject,,,71,12,2:71,,,,,,,0x58ebac,y,known
-getObjectId,ESBasePlugin,getObjectId: objectName,683,49,1:683,,,,ESBasePlugin,0x4afd38,,0x4af1b7,y,known
-getObjectName,ESBasePlugin,getObjectName: objectId,28,13,1:28,,,,ESBasePlugin,0x4afd38,,0x4af1a2,y,known
-getPathOf,,,0,0,,,,,,,,0x58eb70,y,known
-getPing,ESBasePlugin,getPing( id );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af163,y,known
-getPlanet,DatPlugin,,2,1,0:2,,,,DatPlugin,0x41092c,,0x410804,y,known
-getPosition,ESBasePlugin,"getPosition(%object, [ x | y | z | rot ])",102,17,1:1 2:101,1,2,traced,ESBasePlugin,0x4afd38,,0x4aee5a,y,known
-getShieldDirStr,ESBasePlugin,getShieldDirStr(<Vehicle ID>);,1,1,1:1,1,1,usage,ESBasePlugin,0x4afd38,,0x4afa7e,y,known
-getSimTime,,,0,0,,,,,,,,0x58eb48,y,known
-getSquad,ESBasePlugin,getSquad( id );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af1cc,y,known
-getStatusField,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0dbb,0x5a07d7,y,known
-getTargetId,HercPlugin,getTargetId(%vehicle),2,2,1:2,1,1,usage,HercPlugin,0x4a5268,0x4a8470,0x4a5188,y,known
-getTeam,ESBasePlugin,getTeam( id );,161,30,1:161,1,1,usage,ESBasePlugin,0x4afd38,,0x4af1e1,y,known
-getTeamAvgPing,ESBasePlugin,getTeamAvgPing( id );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af24a,y,known
-getTeamBitsFromColor,ESBasePlugin,getTeamBitsFromColor( color );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af220,y,known
-getTeamColorFromBits,ESBasePlugin,getTeamColorFromBits( color );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af20b,y,known
-getTeamDeaths,ESBasePlugin,,2,1,1:2,,,,ESBasePlugin,0x4afd38,,0x4af274,y,known
-getTeamKills,ESBasePlugin,getTeamKills( id );,2,1,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4af25f,y,known
-getTeamNameFromTeamId,ESBasePlugin,getTeamNameFromTeamId( id );,9,4,1:9,1,1,usage,ESBasePlugin,0x4afd38,,0x4af1f6,y,known
-getTerrainHeight,HercPlugin,"getTerrainHeight(x, y) returns a negative value if no terrain at x,y",26,13,2:26,2,2,usage,HercPlugin,0x4a5268,,0x4a51b2,y,known
-getTime,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af4ea,y,known
-getVehicleAvailableMass,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a4f90,y,known
-getVehicleHUDName,ESBasePlugin,GetVehicleHUDName( vehicleId );,11,1,1:11,1,1,usage,ESBasePlugin,0x4afd38,,0x4af289,y,known
-getVehicleName,HercPlugin,getVehicleName id,0,0,,,,,HercPlugin,0x4a5268,,0x4a4f7b,y,known
-getVehicleNavMarkerId,ESBasePlugin,getVehicleNavMarkerId(<Vehicle ID>);,1,1,1:1,1,1,usage,ESBasePlugin,0x4afd38,,0x4af9eb,y,known
-getVehicleNavMarkerLocation,ESBasePlugin,getVehicleNavMarkerLocation(<Vehicle ID>);,3,1,1:3,1,1,usage,ESBasePlugin,0x4afd38,0x4ba4f5,0x4af9d6,y,known
-getVehicleTechBase,HercPlugin,getVehicleTechBase(%vehicleId),4,2,1:4,1,1,usage,HercPlugin,0x4a5268,,0x4a5230,y,known
-getWeaponCount,HercPlugin,getWeaponCount(%objectId),1,1,1:1,1,1,usage,HercPlugin,0x4a5268,,0x4a5149,y,known
-getWeaponId,HercPlugin,"getWeaponId(%objectId, %weaponIndex)",1,1,2:1,2,2,usage,HercPlugin,0x4a5268,,0x4a515e,y,known
-getWindowTitle,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4afb11,y,known
-globeLines,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,,y,known
-GoFullWhenBoth640x480,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4af03d,y,known
-goto,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a4e7f,y,known
-GoToShellRes,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aeffe,y,known
-GoToSimRes,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af028,y,known
-GuiBringToFront,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c20ef,0x5c127e,y,known
-GuiEditMode,SimGui::Plugin,,3,2,1:3,,,,SimGui::Plugin,0x5c1584,0x5c25a0,0x5c1170,y,known
-GuiEditNewControl,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c251b,0x5c1185,y,known
-GuiInspect,SimGui::Plugin,GuiInspect: simCanvas [simTagDictionary],3,2,1:3,,,,SimGui::Plugin,0x5c1584,0x5c20fc,0x5c122a,y,known
-GuiJustify,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c20a1,0x5c123f,y,known
-GuiLoadContentCtrl,SimGui::Plugin,,13,5,2:13,,,,SimGui::Plugin,0x5c1584,0x5c232b,0x5c11d9,y,known
-GuiLoadSelection,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c22ba,0x5c1218,y,known
-GuiNewContentCtrl,SimGui::Plugin,,2,2,2:2,,,,SimGui::Plugin,0x5c1584,0x5c235a,0x5c11c4,y,known
-GuiPopDialog,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c2273,0x5c1326,y,known
-GuiPushDialog,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c2298,0x5c1311,y,known
-GuiSaveContentCtrl,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c22ca,0x5c11ee,y,known
-GuiSaveSelection,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c22aa,0x5c1203,y,known
-GuiSendRootMessage,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c1f5c,0x5c1293,y,known
-GuiSendToBack,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c20e2,0x5c1269,y,known
-GuiSetAddSet,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c23ca,0x5c119a,y,known
-GuiSetSelection,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c2471,0x5c11af,y,known
-GuiToolbar,SimGui::Plugin,GuiToolbar is already running,2,1,1:2,,,,SimGui::Plugin,0x5c1584,0x5c1f85,0x5c1254,y,known
-hardPointDamage,DatPlugin,,33,20,1:33,,,,DatPlugin,0x41092c,,0x410342,y,known
-hardPointSpecial,DatPlugin,,10,8,1:10,,,,DatPlugin,0x41092c,,0x41032d,y,known
-healObject,ESBasePlugin,"healObject( targetId, fValue );",21,9,2:21,2,2,usage,ESBasePlugin,0x4afd38,,0x4af331,y,known
-heapCheck,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4afa3f,y,known
-hercAI,DatPlugin,,33,33,3:1 4:32,,,,DatPlugin,0x41092c,,0x40ffe5,y,known
-hercAnim,DatPlugin,,33,33,4:33,,,,DatPlugin,0x41092c,,0x40ff91,y,known
-hercBase,DatPlugin,,33,33,8:33,,,,DatPlugin,0x41092c,,0x40ff52,y,known
-hercColl,DatPlugin,,33,33,4:33,,,,DatPlugin,0x41092c,,0x40ffd0,y,known
-hercCpit,DatPlugin,,33,33,3:33,,,,DatPlugin,0x41092c,,0x40ffbb,y,known
-hercFootprint,DatPlugin,,6,6,1:6,,,,DatPlugin,0x41092c,,0x40ffa6,y,known
-hercPos,DatPlugin,,33,33,4:33,,,,DatPlugin,0x41092c,,0x40ff67,y,known
-hercRot,DatPlugin,,33,33,3:33,,,,DatPlugin,0x41092c,,0x40ff7c,y,known
-hideToolWin,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0c9c,0x5a06b1,y,known
-hideToolWinAll,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0cc5,0x5a06f0,y,known
-HTMLOpen,,,0,0,,,,,ShellOpenPlugin,0x599600,,0x5995e4,y,known
-HTMLOpenAndGoWin,,,0,0,,,,,ShellOpenPlugin,0x599600,,0x5995f9,y,known
-icActionAllowed,InputConfig::Plugin,icActionAllowed(<action tag>);,76,1,1:76,1,1,usage,InputConfig::Plugin,0x40ca3c,0x40ccf6,0x40ca35,y,known
-icDefaultAxialAction,InputConfig::Plugin,"icDefaultAxialAction(<action tag>, <axisFlipped>, <deadzone>, <scale>, <centered>, <rangeType;linear;squared;cubed>, <optional moreInfoDesc>);",16,1,6:16,,,,InputConfig::Plugin,0x40ca3c,0x40cb2a,0x40c9f6,y,known
-icDefaultButtonAction,InputConfig::Plugin,"icDefaultButtonAction(<action tag>, <make-break paired>, <make value>, <break value>, <optional moreInfoDesc>);",123,1,4:63 5:60,,,,InputConfig::Plugin,0x40ca3c,0x40ca7a,0x40c9e1,y,known
-icEchoDefaultActionTable,InputConfig::Plugin,,0,0,,,,,InputConfig::Plugin,0x40ca3c,0x40cc09,0x40ca0b,y,known
-icNewActionMapType,InputConfig::Plugin,"icNewActionMapType(<action map desc>, <sae name>);",3,1,2:3,2,2,usage,InputConfig::Plugin,0x40ca3c,0x40cc1a,0x40ca20,y,known
-ignorePlayer,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,,n,unknown
-initializeServer,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aedf1,y,known
-inputActivate,SimInputPlugin,inputActivate {[all/joystick/mouse/keyboard/device][0-n]},3,2,1:3,,,,SimInputPlugin,0x59c4b4,,,y,known
-inputCapture,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-inputClose,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-inputDeactivate,SimInputPlugin,inputDeactivate {[joystick/mouse/keyboard/device][0-n]},1,1,1:1,,,,SimInputPlugin,0x59c4b4,,,y,known
-inputOpen,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-inputRelease,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-inspectObject,,,0,0,,,,,,,,0x58eaf8,y,known
-inventoryComponentAdjust,DatPlugin,inventoryComponentAdjust: no save game loaded,742,5,3:742,,,,DatPlugin,0x41092c,,0x410771,y,known
-inventoryComponentSet,DatPlugin,inventoryComponentSet: no save game loaded,627,2,3:627,,,,DatPlugin,0x41092c,,0x41075c,y,known
-inventoryList,DatPlugin,inventoryList: no save game loaded,0,0,,,,,DatPlugin,0x41092c,,0x4107ef,y,known
-inventoryPilotSet,DatPlugin,inventoryPilotSet: no save game loaded,129,3,3:129,,,,DatPlugin,0x41092c,,0x4107da,y,known
-inventoryVehicleAdjust,DatPlugin,inventoryVehicleAdjust: no save game loaded,91,4,3:91,,,,DatPlugin,0x41092c,,0x4107c5,y,known
-inventoryVehicleSet,DatPlugin,inventoryVehicleSet: no save game loaded,0,0,,,,,DatPlugin,0x41092c,,0x4107b0,y,known
-inventoryWeaponAdjust,DatPlugin,inventoryWeaponAdjust: no save game loaded,175,12,3:175,,,,DatPlugin,0x41092c,,0x41079b,y,known
-inventoryWeaponSet,DatPlugin,inventoryWeaponSet: no save game loaded,415,3,3:415,,,,DatPlugin,0x41092c,,0x410786,y,known
-ircConnect,IRCPlugin,"ircConnect( ircServerAddress, {port} );",0,0,,1,2,usage,IRCPlugin,0x668644,0x66869c,0x668580,y,known
-ircDisconnect,IRCPlugin,ircDisconnect();,0,0,,0,0,usage,IRCPlugin,0x668644,0x668707,0x668595,y,known
-ircEcho,IRCPlugin,ircEcho( {all|system|current|none} );,0,0,,0,1,usage,IRCPlugin,0x668644,0x668a13,0x66863d,y,known
-ircListChannels,IRCPlugin,,0,0,,,,,IRCPlugin,0x668644,0x66883b,0x6685fe,y,known
-ircListPeople,IRCPlugin,,0,0,,,,,IRCPlugin,0x668644,0x6688a5,0x668613,y,known
-ircName,IRCPlugin,ircName( realname );,0,0,,1,1,usage,IRCPlugin,0x668644,0x668793,0x6685bf,y,known
-ircNick,IRCPlugin,ircNick( nickname );,0,0,,1,1,usage,IRCPlugin,0x668644,0x668749,0x6685aa,y,known
-ircSend,IRCPlugin,"ircSend( ""message"" );",0,0,,1,1,usage,IRCPlugin,0x668644,0x6687dd,0x6685d4,y,known
-ircSetChannel,IRCPlugin,ircSetChannel( channel_name );,0,0,,1,1,usage,IRCPlugin,0x668644,0x6689cb,0x668628,y,known
-ircWho,IRCPlugin,,0,0,,,,,IRCPlugin,0x668644,0x668aa9,0x6685e9,y,known
-isButtonDown,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0c4a,0x5a0783,y,known
-isCloaked,ESBasePlugin,isCloaked(<Vehicle ID>);,6,1,1:6,1,1,usage,ESBasePlugin,0x4afd38,,0x4af2c8,y,known
-isEqualIP,ESBasePlugin,"isEqualIP( address, mask );",0,0,,2,2,usage,ESBasePlugin,0x4afd38,,,n,unknown
-isFile,,,9,3,1:9,,,,,,,0x58e9b8,y,known
-isFullscreenMode,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x599775,y,known
-isGfxDriver,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,,y,known
-isGroupDestroyed,ESBasePlugin,"isGroupDestroyed: groupId [, objectId, groupId,...]",80,17,1:80,1,,traced,ESBasePlugin,0x4afd38,,0x4af664,y,known
-isMember,,,0,0,,,,,,,,0x58eb98,y,known
-isMissionButtonChecked,MissionPlugin,isMissionButtonChecked [name],0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-isMissionButtonEnabled,MissionPlugin,isMissionButtonEnabled [name],0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-isMultiplayer,ESBasePlugin,,4,1,0:4,,,,ESBasePlugin,0x4afd38,,0x4af982,y,known
-isObject,,,5,3,1:5,1,,traced,,,,0x58e9a4,y,known
-isSafe,ESBasePlugin,,53,25,3:52 4:1,3,4,traced,ESBasePlugin,0x4afd38,,0x4af418,y,known
-isShutdown,ESBasePlugin,isShutdown( vehicle );,9,3,1:9,1,1,usage,ESBasePlugin,0x4afd38,,0x4af2b3,y,known
-isVirtualFS,GFXPlugin,isVirtualFS: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5997b4,y,known
-joinServer,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af79f,y,known
-killChannel,ChatPlugin,,30,16,1:30,1,1,traced,ChatPlugin,0x54e1d4,,0x54e1b7,y,known
-lightTerrain,TerrainPlugin,lightTerrain: objectName [minx miny maxx maxy],1,1,1:1,,,,TerrainPlugin,0x5a4498,,0x5a4490,y,known
-listDevices,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x599883,y,known
-listHostilities,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af57d,y,known
-listInputDevices,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-listObjects,,,0,0,,,,,,,,0x58e9e0,y,known
-listToolButtons,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b2b,0x5a0687,y,known
-listToolWindows,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b54,0x5a069c,y,known
-listVolumes,,,0,0,,,,,,,,0x58e9cc,y,known
-loadExplosionTables,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4aefbf,y,known
-loadMissionSoundVolume,ESBasePlugin,loadMissionSoundVolume();,1,1,0:1,0,0,usage,ESBasePlugin,0x4afd38,,0x4af7de,y,known
-loadObject,,,2,2,2:2,,,,,,,0x58e968,y,known
-loadSinglePlayMission,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af5bc,y,known
-loadSky,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,,n,unknown
-loadTerrain,,,0,0,,,,,TerrainPlugin,0x5a4498,,0x5a4427,y,known
-localMessageBox,ESBasePlugin,localMessageBox( mesg );,0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af3ee,y,known
-localNavIgnoreEverything,HercPlugin,"localNavIgnoreEverything(%object, t/f); causes %object to ignore all obsticles",0,0,,2,2,usage,HercPlugin,0x4a5268,,0x4a521b,y,known
-localNavIgnoreObject,HercPlugin,localNavIgnoreObject(%object);,0,0,,1,1,usage,HercPlugin,0x4a5268,,0x4a5206,y,known
-lockUserInput,ESBasePlugin,lockUserInput(<true / false>);,2,2,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4af9c1,y,known
-lockWindowSize,GFXPlugin,lockWindowSize: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5998d7,y,known
-logPacketStats,NetPlugin,,0,0,,,,,NetPlugin,0x59b0ec,0x59b138,,y,known
-LS::addCommand,LSPlugin,,55,1,1:55,,,,LSPlugin,,,,n,unknown
-LS::addRule,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::addTerrainTexture,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::addTerrainType,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::ApplyLandScape,LSPlugin,,2,2,0:2,,,,LSPlugin,,,,n,unknown
-LS::ApplyTextures,LSPlugin,,2,2,0:2,,,,LSPlugin,,,,n,unknown
-LS::Create,LSPlugin,,1,1,0:1,,,,LSPlugin,,,,n,unknown
-LS::createGridFile,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::Editor,LSPlugin,,1,1,1:1,,,,LSPlugin,,,,n,unknown
-LS::flushCommands,LSPlugin,,2,2,0:2,,,,LSPlugin,,,,n,unknown
-LS::flushRules,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::flushTextures,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::flushTypes,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::parseCommands,LSPlugin,,2,2,0:2,,,,LSPlugin,,,,n,unknown
-LS::Rules,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::Script,LSPlugin,,0,0,,,,,LSPlugin,,,,n,unknown
-LS::Textures,LSPlugin,,1,1,2:1,,,,LSPlugin,,,,n,unknown
-ME::CameraToObject,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::CopySelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::Create,FearMissionPlugin,,1,1,1:1,,,,FearMissionPlugin,,,,n,unknown
-ME::CreateGroup,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::CreateObject,FearMissionPlugin,ME::CreateObject: failed on addObject,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::CutSelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::DeleteSelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::DropSelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::DuplicateSelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::GetConsoleOptions,FearMissionPlugin,,3,1,0:3,,,,FearMissionPlugin,,,,n,unknown
-ME::GotoBookmark,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::MissionLight,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::ObjectToCamera,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::ObjectToSC,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::onSelected,FearMissionPlugin,,1,1,2:1,,,,FearMissionPlugin,,,,n,unknown
-ME::onSelectionCleared,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::onUnselected,FearMissionPlugin,,1,1,2:1,,,,FearMissionPlugin,,,,n,unknown
-ME::onUseTerrainGrid,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::PasteFile,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::PasteSelection,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::PlaceBookmark,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::RebuildCommandMap,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::Redo,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-ME::RegisterType,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::Save,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::SetDefaultPlaceMask,FearMissionPlugin,,1,1,1:1,,,,FearMissionPlugin,,,,n,unknown
-ME::SetGrabMask,FearMissionPlugin,,1,1,1:1,,,,FearMissionPlugin,,,,n,unknown
-ME::SetPlaceMask,FearMissionPlugin,,0,0,,,,,FearMissionPlugin,,,,n,unknown
-ME::Undo,FearMissionPlugin,,1,1,0:1,,,,FearMissionPlugin,,,,n,unknown
-messageBox,ESBasePlugin,"messageBox( id, mesg ); - id of 0 implies broadcast",7,4,2:7,2,2,usage,ESBasePlugin,0x4afd38,,0x4af3d9,y,known
-messageCanvasDevice,GFXPlugin,messageCanvasDevice: simCanvasName string,1,1,3:1,,,,GFXPlugin,0x599a14,,0x5998ad,y,known
-MissionAddObject,MissionPlugin,MissionAddObject: Must call MissionCreate first,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-MissionBriefEcho,DynamicDataPlugin,MissionBriefEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x550502,0x54f46e,y,known
-MissionBriefFlush,DynamicDataPlugin,MissionBriefFlush(),1,1,0:1,0,0,usage,DynamicDataPlugin,0x5500c0,0x5504d5,0x54f459,y,known
-MissionBriefLoad,DynamicDataPlugin,MissionBriefLoad(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x5504a8,0x54f444,y,known
-MissionCreateObject,MissionPlugin,MissionCreateObject: failed argument list,1,1,4:1,,,,MissionPlugin,0x698c8c,,,y,known
-missionEndConditionMet,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af0bb,y,unknown
-missionLoadObjectPersist,MissionPlugin,missionLoadObjectPersist: parentobj filename,1,1,2:1,,,,MissionPlugin,0x698c8c,,,y,known
-MissionLoadObjects,MissionPlugin,MissionLoadObjects fileName.mis,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-MissionObjectList::AddDisplayGroup,MEObjectList,,2,1,2:2,,,,,,,,n,unknown
-MissionObjectList::Apply,MEObjectList,,1,1,0:1,,,,,,,,n,unknown
-MissionObjectList::ClearDisplayGroups,MEObjectList,,2,2,0:2,,,,,,,,n,unknown
-MissionObjectList::ClearSelection,MEObjectList,,0,0,,,,,,,,,n,unknown
-MissionObjectList::ExpandToObject,MEObjectList,,0,0,,,,,,,,,n,unknown
-MissionObjectList::Inspect,MEObjectList,,5,1,2:5,,,,,,,,n,unknown
-MissionObjectList::SelectObject,MEObjectList,,0,0,,,,,,,,,n,unknown
-MissionObjectList::SetSelMode,MEObjectList,,1,1,1:1,,,,,,,,n,unknown
-MissionObjectList::UnselectObject,MEObjectList,,0,0,,,,,,,,,n,unknown
-missionObjStatus,ESBasePlugin,"missionObjStatus() returns ""ALL_COMPLETED"", ""ONE_OR_MORE_FAILED"", ""IN_PROGRESS"", ""NO_PRIMARY_OBJS""",6,3,0:6,0,0,usage,ESBasePlugin,0x4afd38,,0x4af5a7,y,known
-MissionRegObject,MissionPlugin,MissionRegObject: Must call MissionCreate first,577,1,1:4 2:39 5:18 6:292 7:221 9:2 16:1,,,,MissionPlugin,0x698c8c,,,y,known
-MissionRegTerrain,MissionPlugin,MissionRegTerrain: Must call MissionCreate first,30,1,5:30,,,,MissionPlugin,0x698c8c,,,y,known
-MissionRegType,MissionPlugin,MissionRegType: Must call MissionCreate first,5,1,2:5,,,,MissionPlugin,0x698c8c,,,y,known
-missionSaveObjectPersist,MissionPlugin,"missionSaveObjectPersist: objName, fileName",1,1,2:1,,,,MissionPlugin,0x698c8c,,,y,known
-missionSetAutoSaveInterval,MissionPlugin,missionSetAutoSaveInterval: < minutes > - 0 to turn off,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-missionSetAutoSaveName,MissionPlugin,missionSetAutoSaveName: < autosave.mis >,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-missionUndoMoveRotate,MissionPlugin,missionUndoMoveRotate: must call MissionCreate first,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-mountInfo1,DatPlugin,,27,1,7:27,,,,DatPlugin,0x41092c,,0x4104bc,y,known
-mountInfo2,DatPlugin,,27,1,6:27,,,,DatPlugin,0x41092c,,0x4104d1,y,known
-net::kick,NetPlugin,,1,1,2:1,,,,NetPlugin,0x59b0ec,0x59b30b,,y,known
-netStats,NetPlugin,,0,0,,,,,NetPlugin,0x59b0ec,0x59b4cb,,y,known
-newActionMap,SimInputPlugin,,11,10,1:11,,,,SimInputPlugin,0x59c4b4,,,y,known
-newAmplifier,DatPlugin,,1,1,3:1,,,,DatPlugin,0x41092c,,0x41060c,y,known
-newArmor,DatPlugin,,6,1,11:6,,,,DatPlugin,0x41092c,,0x4106b4,y,known
-newBattery,DatPlugin,,1,1,3:1,,,,DatPlugin,0x41092c,,0x410732,y,known
-newBeam,DatPlugin,,18,1,32:13 33:5,,,,DatPlugin,0x41092c,,0x410468,y,known
-newBomb,DatPlugin,,3,1,19:3,,,,DatPlugin,0x41092c,,0x410492,y,known
-newBooster,DatPlugin,,2,1,6:2,,,,DatPlugin,0x41092c,,0x41064b,y,known
-newBullet,DatPlugin,,7,1,23:4 24:3,,,,DatPlugin,0x41092c,,0x410429,y,known
-newCapacitor,DatPlugin,,2,1,5:2,,,,DatPlugin,0x41092c,,0x410621,y,known
-newClient,,,0,0,,,,,,,,0x58ea94,y,known
-newCloak,DatPlugin,,2,1,6:2,,,,DatPlugin,0x41092c,,0x410675,y,known
-newComponent,DatPlugin,,765,72,5:765,,,,DatPlugin,0x41092c,,0x410357,y,known
-newComputer,DatPlugin,,6,1,8:6,,,,DatPlugin,0x41092c,,0x410636,y,known
-newConfiguration,DatPlugin,,756,71,3:756,,,,DatPlugin,0x41092c,,0x41036c,y,known
-newDrone,DatPlugin,,1,1,1:1,,,,DatPlugin,0x41092c,,0x4100f6,y,known
-newECM,DatPlugin,,4,1,6:4,,,,DatPlugin,0x41092c,0x417bf0,0x410708,y,known
-newEnergy,DatPlugin,,9,1,24:6 25:3,,,,DatPlugin,0x41092c,,0x410453,y,known
-newEngine,DatPlugin,,32,1,4:32,,,,DatPlugin,0x41092c,,0x4104e6,y,known
-newFlyer,DatPlugin,,1,1,1:1,,,,DatPlugin,0x41092c,,0x4101b3,y,known
-newFormation,DatPlugin,,102,44,4:1 7:4 10:33 13:49 16:7 19:2 22:2 25:1 28:2 31:1,,,,DatPlugin,0x41092c,,0x410747,y,known
-newHardPoint,DatPlugin,,171,55,11:171,,,,DatPlugin,0x41092c,,0x4102ee,y,known
-newHardPointExt,DatPlugin,,27,1,11:27,,,,DatPlugin,0x41092c,,0x410318,y,known
-newHerc,DatPlugin,,1,1,2:1,,,,DatPlugin,0x41092c,,0x40ff3d,y,known
-newInputManager,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-newMine,DatPlugin,,3,1,25:3,,,,DatPlugin,0x41092c,,0x41047d,y,known
-newMissile,DatPlugin,,9,1,35:9,,,,DatPlugin,0x41092c,,0x41043e,y,known
-newMissionGroup,MissionPlugin,newMissionGroup MissionGroup already exists,0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-newModulator,DatPlugin,,1,1,3:1,,,,DatPlugin,0x41092c,0x4185f3,0x4105f7,y,known
-newMountable,DatPlugin,,6,1,2:6,,,,DatPlugin,0x41092c,,0x4104a7,y,known
-newMountPoint,DatPlugin,newMountPoint: vehicle already has the max # of mount points (%d),501,71,4:357 5:14 6:5 10:1 11:1 16:55 17:6 19:61 20:1,,,,DatPlugin,0x41092c,,0x410303,y,known
-newMovPlay,MovPlayPlugin,newMovPlay <objId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59ac10,0x59ab38,y,known
-newNavigation,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aeed8,y,known
-newObject,,,51,7,2:19 3:20 4:1 5:3 7:1 8:1 9:2 10:1 13:1 15:2,2,,traced,,,,0x58e9f4,y,known
-newReactor,DatPlugin,,12,1,4:12,,,,DatPlugin,0x41092c,,0x410579,y,known
-newRedbook,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bb9c,0x59b5e1,y,known
-newRepair,DatPlugin,,1,1,4:1,,,,DatPlugin,0x41092c,,0x410660,y,known
-newSensor,DatPlugin,,18,1,2:18,,,,DatPlugin,0x41092c,,0x410525,y,known
-newServer,,,3,3,0:3,,,,,,,0x58eaa8,y,known
-newSfx,SoundFXPlugin,,1,1,0:1,,,,SoundFXPlugin,0x59f0e8,0x59f173,0x59ef1d,y,known
-newShield,DatPlugin,,16,1,5:16,,,,DatPlugin,0x41092c,0x418503,0x4105b8,y,known
-newTank,DatPlugin,,1,1,2:1,,,,DatPlugin,0x41092c,,0x41000f,y,known
-newTerrain,,,0,0,,,,,TerrainPlugin,0x5a4498,,0x5a43fd,y,known
-newTerrainParam,,,0,0,,,,,TerrainPlugin,0x5a4498,,0x5a4412,y,known
-newThermal,DatPlugin,,1,1,6:1,,,,DatPlugin,0x41092c,0x417d7c,0x41071d,y,known
-newToolStrip,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0b02,0x5a0672,y,known
-newToolWindow,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0ad9,0x5a065d,y,known
-newTurret,DatPlugin,,34,1,1:34,,,,DatPlugin,0x41092c,,0x4102af,y,known
-newWeapon,DatPlugin,,64,1,6:9 7:55,,,,DatPlugin,0x41092c,,0x410381,y,known
-nextRes,GFXPlugin,nextRes: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5997c9,y,known
-nightVision,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a4ed3,y,known
-notifyMissionEnd,ESBasePlugin,NotifyMissionEnd <SimTag/Text>,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af0d0,y,known
-objectsWithinRadius,ESBasePlugin,objectsWithinRadius: (object-id) x y radius,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af679,y,known
-openFile,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0ecc,0x5a086a,y,known
-openMovie,MovPlayPlugin,"openMovie <movObjId> <avi, mpg, mov file>",0,0,,,,,MovPlayPlugin,0x59abc8,0x59acbd,0x59ab4d,y,known
-orbitCamera,ESBasePlugin,orbitCamera objName,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aee6f,y,known
-orbitPlayer,HercPlugin,"orbitPlayer(dist, az, inc)",0,0,,3,3,usage,HercPlugin,0x4a5268,,0x4a508c,y,known
-order,HercPlugin,"Order: too few arguments. Order( obj, order, [params] );",1454,53,2:14 3:1414 4:26,2,,traced,HercPlugin,0x4a5268,0x4a61fc,0x4a4ee8,y,known
-orderSquadMate,HercPlugin,,21,2,2:2 3:18 5:1,2,,traced,HercPlugin,0x4a5268,,0x4a4efd,y,known
-pauseMovie,MovPlayPlugin,pauseMovie <movObjId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59af17,0x59abb6,y,known
-Pick,ESBasePlugin,pick() no objects to pick from,141,22,1:128 2:5 3:3 5:2 6:3,1,,traced,ESBasePlugin,0x4afd38,,0x4af7f3,y,known
-PickStaticShape,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af81d,y,known
-PickVehicle,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af808,y,known
-playAnimSequence,ESBasePlugin,playAnimSequence: shape-id seq-num [forward(t/f)],28,12,2:8 3:20,,,,ESBasePlugin,0x4afd38,,0x4af5fb,y,known
-playDemo,NetPlugin,PlayDemo: no CSDelegate.,0,0,,,,,NetPlugin,0x59b0ec,0x59b443,,y,known
-PlayerDropNavMarker,ESBasePlugin,"playerDropNavMarker(x,y)",0,0,,2,2,usage,ESBasePlugin,0x4afd38,,0x4af64f,y,known
-playerFocusCamera,ESBasePlugin,,5,1,1:5,,,,ESBasePlugin,0x4afd38,,0x4af0e5,y,known
-playerList,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aefe9,y,known
-playerManager::getPlayer,ESBasePlugin,playerManager::getPlayer(index),0,0,,1,1,usage,ESBasePlugin,0x4afd38,,0x4af457,y,known
-playerManager::getPlayerCount,ESBasePlugin,,13,5,0:13,,,,ESBasePlugin,0x4afd38,,0x4af442,y,known
-playerManager::getPlayerNum,ESBasePlugin,playerManager::getPlayerNum(index),14,5,1:14,1,1,usage,ESBasePlugin,0x4afd38,,0x4af46c,y,known
-playerManager::playerNumToVehicleId,ESBasePlugin,playerManager::playerNumToVehicleId(playerNum),40,29,1:40,1,1,usage,ESBasePlugin,0x4afd38,,0x4af496,y,known
-playerManager::vehicleIdToPlayerNum,ESBasePlugin,playerManager::vehicleIdToPlayerNum(vehicleId),102,36,1:102,1,1,usage,ESBasePlugin,0x4afd38,,0x4af481,y,known
-players,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aefd4,y,known
-playMovie,MovPlayPlugin,playMovie <movObjId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59adc4,0x59ab77,y,known
-playMovieToComp,MovPlayPlugin,playMovieToComp <movObjId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59ae36,0x59ab8c,y,known
-playSound,ESBasePlugin,"playSound( id, soundName, soundProfile, {,object or (x,y,z position) } );",38,11,3:33 4:3 6:2,3,7,usage,ESBasePlugin,0x4afd38,,0x4af385,y,known
-playVoice,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af39a,y,known
-Popup::addLine,MEPopup,,8,2,3:8,,,,,,,,n,unknown
-Popup::clear,MEPopup,,8,2,1:8,,,,,,,,n,unknown
-Popup::getSelected,MEPopup,,3,1,1:3,,,,,,,,n,unknown
-Popup::setSelected,MEPopup,,8,2,2:8,,,,,,,,n,unknown
-PopupButton::makeCurrent,MEPopupButton,,1,1,1:1,,,,,,,,n,unknown
-postAction,,,4,1,3:4,,,,,,,0x58ea1c,y,known
-preLoad,ESBasePlugin,$pref::preLoad,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4af8c5,y,known
-preLoadDTS,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af8ef,y,known
-PreLoadEcho,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af92e,y,known
-PreLoadExplosionTables,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4af919,y,known
-preLoadFile,ESBasePlugin,preLoadFile(<filename>);,62,11,1:62,1,1,usage,ESBasePlugin,0x4afd38,,0x4af8da,y,known
-preLoadMaterialList,ESBasePlugin,preLoadMaterialList(<filename>);,1,1,1:1,1,1,usage,ESBasePlugin,0x4afd38,,0x4af904,y,known
-prevRes,GFXPlugin,prevRes: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5997de,y,known
-purgeDebris,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aef02,y,known
-purgeResources,,,2,1,0:2,,,,,,,0x58ea58,y,known
-quit,,,0,0,,,,,,,,,y,known
-randomfloat,ESBasePlugin,randomFloat( limit );,14,5,2:14,2,2,traced,ESBasePlugin,0x4afd38,0x4b6797,0x4af31c,y,known
-randomInt,ESBasePlugin,"randomInt( min, max );",230,40,2:230,2,2,usage,ESBasePlugin,0x4afd38,0x4b6675,0x4af307,y,known
-rbClose,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bbd5,0x59b60b,y,known
-rbEject,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bbe8,0x59b620,y,known
-rbGetStatus,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bbc2,0x59b64a,y,known
-rbGetTrackCount,RedbookPlugin,rbGetTrackCount <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bc58,0x59b65f,y,known
-rbGetTrackInfo,RedbookPlugin,rbGetTrackInfo <obj Id> <track num>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bce2,0x59b674,y,known
-rbGetTrackPosition,RedbookPlugin,rbGetTrackPosition <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bda4,0x59b689,y,known
-rbGetVolume,RedbookPlugin,rbGetVolume <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59c139,0x59b707,y,known
-rbOpen,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bbaf,0x59b5f6,y,known
-rbPause,RedbookPlugin,rbPause <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bf75,0x59b6c8,y,known
-rbPlay,RedbookPlugin,rbPlay <obj Id> <track num>,0,0,,,,,RedbookPlugin,0x59b72c,0x59be38,0x59b69e,y,known
-rbResume,RedbookPlugin,rbResume <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bff2,0x59b6dd,y,known
-rbRetract,RedbookPlugin,,0,0,,,,,RedbookPlugin,0x59b72c,0x59bbfb,0x59b635,y,known
-rbSetPlayMode,RedbookPlugin,"rbSetPlayMode <obj Id> <play mode [0=oneshot, 1=loop, 2=continuous]>",0,0,,,,,RedbookPlugin,0x59b72c,0x59c1cd,0x59b71c,y,known
-rbSetVolume,RedbookPlugin,rbSetVolume <obj Id> <volume>,0,0,,,,,RedbookPlugin,0x59b72c,0x59c06f,0x59b6f2,y,known
-rbStop,RedbookPlugin,rbStop <obj Id>,0,0,,,,,RedbookPlugin,0x59b72c,0x59bf03,0x59b6b3,y,known
-reactorInfo1,DatPlugin,,12,1,7:12,,,,DatPlugin,0x41092c,,0x41058e,y,known
-reactorInfo2,DatPlugin,,12,1,6:12,,,,DatPlugin,0x41092c,,0x4105a3,y,known
-reCalcCRC,TerrainPlugin,,2,1,0:2,,,,TerrainPlugin,0x5a4498,,,n,unknown
-record,ESBasePlugin,already recording,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af07c,y,known
-redrop,HercPlugin,,4,2,1:4,,,,HercPlugin,0x4a5268,,0x4a4ea9,y,known
-regEqual,ESBasePlugin,"regEqual(<path>,<tag>,<value>);",1,1,3:1,3,3,usage,ESBasePlugin,0x4afd38,,0x4afb65,n,unknown
-registerCdAudioTrack,ESBasePlugin,"registerCdAudioTrack(%trackNo, %trackName)",17,1,2:17,2,2,usage,ESBasePlugin,0x4afd38,,0x4af8b0,y,known
-regOk,ESBasePlugin,"regOk(<path>,<tag>);",0,0,,2,2,usage,ESBasePlugin,0x4afd38,,0x4afb50,y,known
-reloadObject,ESBasePlugin,"reloadObject( targetId, fValue );",11,7,2:11,2,2,usage,ESBasePlugin,0x4afd38,,0x4af370,y,known
-remoteEval,,,0,0,,2,32,traced,,,,0x58eae4,y,known
-removeGeneralOrder,ESBasePlugin,removeGeneralOrder(<label>),38,11,1:38,1,1,usage,ESBasePlugin,0x4afd38,,0x4af6cd,y,known
-removeMissionButton,MissionPlugin,removeMissionButton [buttonName],0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-removeMissionButtons,MissionPlugin,removeMissionButtons: failed to remove button(s),0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-removeSquadOrder,ESBasePlugin,removeSquadOrder(<label>),7,1,1:7,1,1,usage,ESBasePlugin,0x4afd38,,0x4af6a3,y,known
-renameObject,,,16,1,2:16,,,,,,,0x58eb0c,y,known
-resetGhostManager,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aee1b,y,known
-resetLastHitBy,ESBasePlugin,resetLastHitBy(vehicleId);,4,1,1:4,1,1,usage,ESBasePlugin,0x4afd38,,0x4afa54,y,known
-resetPlayerManager,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4aee06,y,known
-resetSimTimer,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,0x4b030d,0x4aee30,y,known
-resetUpdateRegion,GFXPlugin,resetUpdateRegion: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x59982f,n,unknown
-roundingErrorTest,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af943,y,known
-saveActionMap,SimInputPlugin,saveactionMap filename.cs mapname1 {mapname2 ...},0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-saveFileAs,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0eee,0x5a087f,y,known
-saveInputDeviceInfo,SimInputPlugin,,0,0,,,,,SimInputPlugin,0x59c4b4,,,y,known
-saveTerrain,TerrainPlugin,saveTerrain: objectName volumeName,2,2,2:2,,,,TerrainPlugin,0x5a4498,,0x5a443c,y,known
-say,ChatPlugin,,354,62,3:147 4:197 5:9 6:1,3,,traced,ChatPlugin,0x54e1d4,0x54e229,0x54e178,y,known
-say3D,ChatPlugin,"say3D(to, channel, ""message"", wav, profileid, [{x,y,z} | {simObject}] );",1,1,8:1,5,8,usage,ChatPlugin,0x54e1d4,,0x54e18d,y,known
-scanXEcho,DynamicDataPlugin,scanXEcho(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x5503b1,0x54f3db,y,known
-scanXFlush,DynamicDataPlugin,scanXFlush(),0,0,,0,0,usage,DynamicDataPlugin,0x5500c0,0x550384,0x54f3c6,y,known
-scanXLoad,DynamicDataPlugin,scanXLoad(<filename>),0,0,,1,1,usage,DynamicDataPlugin,0x5500c0,0x550314,0x54f39c,y,known
-scanXWrite,DynamicDataPlugin,scanXWrite(<dest filename>,2,1,1:2,,,,DynamicDataPlugin,0x5500c0,0x550346,0x54f3b1,y,known
-schedule,,,1539,62,1:1 2:1538,2,3,traced,,,,0x58eb34,y,known
-screenShot,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x5997f3,y,known
-sensorInfo1,DatPlugin,,18,1,7:18,,,,DatPlugin,0x41092c,,0x41053a,y,known
-sensorInfo2,DatPlugin,,18,1,6:18,,,,DatPlugin,0x41092c,,0x41054f,y,known
-sensorMode,DatPlugin,,36,1,13:36,,,,DatPlugin,0x41092c,,0x410564,y,known
-serverInitScoreBoard,ESBasePlugin,,6,4,0:6,,,,ESBasePlugin,0x4afd38,,0x4af3af,y,known
-serverResetScores,ESBasePlugin,,2,2,0:2,,,,ESBasePlugin,0x4afd38,,0x4af3c4,y,known
-setAnimSequence,ESBasePlugin,setAnimSequence: shape-id seq-num pos,4,2,3:4,,,,ESBasePlugin,0x4afd38,,0x4af625,y,known
-setButtonHelp,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0c21,0x5a076e,y,known
-setChannel,ChatPlugin,,0,0,,3,3,traced,ChatPlugin,0x54e1d4,,0x54e1a2,y,known
-setCombatCamera,HercPlugin,"setCombatCamera(object0, object1, L | R, angle",0,0,,,,,HercPlugin,0x4a5268,,0x4a4ff9,y,known
-setCursor,SimGui::Plugin,,1,1,2:1,,,,SimGui::Plugin,0x5c1584,0x5c1e36,0x5c12a8,y,known
-setDominantCamera,HercPlugin,"setDominantCamera(object0, object1, [ x, y, z ]",11,9,2:9 5:2,,,,HercPlugin,0x4a5268,,0x4a500e,y,known
-setDropPodParams,ESBasePlugin,"setDropPodParams(dir.x,dir.y,dir.z,[dropHeight],[dropSpeed],[dropNearDist]);",6,6,4:3 6:3,3,6,usage,ESBasePlugin,0x4afd38,,0x4aef56,y,known
-setFlybyCamera,HercPlugin,"setFlybyCamera(object, [ cameraOffsetX, Y, Z, objectOffsetX, Y, Z]",2,2,4:2,,,,HercPlugin,0x4a5268,,0x4a5023,y,known
-setFSResolution,GFXPlugin,setFSResolution: simCanvasName CxC,0,0,,,,,GFXPlugin,0x599a14,,0x59979f,y,known
-setFullscreenDevice,GFXPlugin,setFullscreenDevice: simCanvasName deviceName,1,1,2:1,,,,GFXPlugin,0x599a14,,0x599859,y,known
-setFullscreenMode,GFXPlugin,setFullscreenMode: simCanvasName (true/false),0,0,,,,,GFXPlugin,0x599a14,,0x59978a,y,known
-setGameInfo,ESBasePlugin,setGameInfo(mesg);,11,9,1:11,1,1,usage,ESBasePlugin,0x4afd38,,0x4af78a,y,known
-setGamma,GFXPlugin,setGamma: simCanvasName gammaValue,0,0,,,,,GFXPlugin,0x599a14,,0x599844,y,known
-setHercOwner,HercPlugin,,48,15,2:48,,,,HercPlugin,0x4a5268,,0x4a4fba,y,known
-setHostile,ESBasePlugin,,22,9,1:8 2:14,,,,ESBasePlugin,0x4afd38,,0x4af568,y,known
-setHudChatDisplayType,ESBasePlugin,setHudChatDisplayType(<Type ID>);,1,1,1:1,1,1,usage,ESBasePlugin,0x4afd38,,,y,known
-setHudLabel,ESBasePlugin,"setHudLabel(index, txt, posX, posY, visible);",0,0,,5,5,usage,ESBasePlugin,0x4afd38,,0x4afa2a,y,known
-setHudMapViewOffset,ESBasePlugin,"setHudMapViewOffset(originX, originY);",2,2,2:2,2,2,usage,ESBasePlugin,0x4afd38,,0x4af775,y,known
-setHudTimer,ESBasePlugin,setHudTimer: elapse direction header timerSet [playerId],24,10,4:19 5:5,4,5,traced,ESBasePlugin,0x4afd38,,0x4af5e6,y,known
-setMainWindow,ToolPlugin,,2,2,1:2,,,,ToolPlugin,0x5a0a48,0x5a0e0d,0x5a0801,y,known
-setMissionButtonChecked,MissionPlugin,setMissionButtonChecked [name] [true|false],0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-setMissionButtonEnabled,MissionPlugin,setMissionButtonEnabled [name] [true|false],0,0,,,,,MissionPlugin,0x698c8c,,,y,known
-setNavMarker,ESBasePlugin,"setNavMarker(markerId,active)",147,32,2:58 3:89,2,3,traced,ESBasePlugin,0x4afd38,,0x4af63a,y,known
-setObjectId,,,0,0,,,,,,,,0x58eb20,y,known
-setOrbitCamera,HercPlugin,"setOrbitCamera(object, [ distance, azimuthDegrees, incidenceDegrees ])",3,3,1:1 3:1 4:1,1,4,usage,HercPlugin,0x4a5268,,0x4a5062,y,known
-setPilotId,HercPlugin,"SetPilotId( vehicleId, pilotId );",0,0,,2,2,usage,HercPlugin,0x4a5268,,0x4a4fcf,y,known
-setPlayerCamera,HercPlugin,,1,1,0:1,,,,HercPlugin,0x4a5268,,0x4a504d,y,known
-setPosition,ESBasePlugin,setPosition objName x y z [zrot [xrot]],105,28,4:105,4,6,traced,ESBasePlugin,0x4afd38,,0x4aee45,y,known
-setScreenShotSeq,GFXPlugin,,0,0,,,,,GFXPlugin,0x599a14,,0x599808,y,known
-setShapeVisibility,HercPlugin,setShapeVisibility id t/f,24,6,2:24,,,,HercPlugin,0x4a5268,,0x4a4f66,y,known
-setSkyMaterialListTag,SkyPlugin,,8,4,1:8,,,,SkyPlugin,0x697984,,,y,known
-setStarsVisibility,SkyPlugin,,8,3,1:8,,,,SkyPlugin,0x697984,,,y,known
-setStaticShapeLongName,ESBasePlugin,"setStaticShapeLongName(shapeId, string)",1,1,2:1,2,2,usage,ESBasePlugin,0x4afd38,,0x4af9ac,y,known
-setStaticShapeShortName,ESBasePlugin,"setStaticShapeShortName(shapeId, string)",8,2,2:8,2,2,usage,ESBasePlugin,0x4afd38,,0x4af997,y,known
-setStatusField,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0d92,0x5a07c2,y,known
-setTeam,ESBasePlugin,"setTeam( id/name, team );",34,11,2:34,2,2,usage,ESBasePlugin,0x4afd38,,0x4af235,y,known
-setTerrainContainer,TerrainPlugin,setTerrainContainer NEEDS: objectName Gravity Drag Height,1,1,4:1,,,,TerrainPlugin,0x5a4498,,0x5a447b,y,known
-setTerrainDetail,TerrainPlugin,setTerrainDetail: objectName perspectiveDist screenSquareSize,3,3,3:3,,,,TerrainPlugin,0x5a4498,,0x5a4466,y,known
-setTerrainVisibility,TerrainPlugin,setTerrainVisibility: objectName visibleDist hazeDist hazeVerticalMin hazeVerticalMax,2,2,5:2,,,,TerrainPlugin,0x5a4498,,0x5a4451,y,known
-setToolCommand,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0bf8,0x5a0759,y,known
-setToolWinPos,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0d17,0x5a0705,y,known
-setTowerCamera,HercPlugin,"setTowerCamera(object, cameraPositionX, Y, Z, [ objectOffsetX, Y, Z]",5,4,4:4 7:1,,,,HercPlugin,0x4a5268,,0x4a5038,y,known
-setTurretOwner,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,0x4a5b08,0x4a4fa5,y,known
-setVehicleRadarVisible,HercPlugin,"setVehicleRadarVisible(%object, true | false)",66,7,2:66,2,2,usage,HercPlugin,0x4a5268,,0x4a4fe4,y,known
-setVehicleSpecialIdentity,HercPlugin,setVehicleSpecialIdentity id on/off [Yellow/B/R/P],8,4,2:3 3:5,,,,HercPlugin,0x4a5268,,0x4a4f3c,y,known
-setWidescreen,ESBasePlugin,setWidescreen(<bool>);,15,15,1:15,1,1,usage,ESBasePlugin,0x4afd38,,0x4afa15,y,known
-setWindowedDevice,GFXPlugin,setWindowedDevice: simCanvasName deviceName,0,0,,,,,GFXPlugin,0x599a14,,0x59986e,y,known
-setWindowSize,GFXPlugin,setWindowSize: simCanvasName width height,0,0,,,,,GFXPlugin,0x599a14,,0x5998c2,y,known
-setWindowTitle,,,1,1,1:1,,,,,,,0x58eb5c,y,known
-sfxAdd2DProfile,SoundFXPlugin,"sfxAdd2DProfile( id, baseVolume, [flags] )",4,1,2:2 3:1 4:1,,,,SoundFXPlugin,0x59f0e8,0x59f633,0x59ef71,y,known
-sfxAdd3DProfile,SoundFXPlugin,"sfxAdd3DProfile( id, baseVolume, minDist, maxDist, [coneVolume, coneInside, coneOutside, vector.x, vector.y, vector.z,] [flags]",12,1,4:8 5:4,,,,SoundFXPlugin,0x59f0e8,0x59f7c1,0x59ef86,y,known
-sfxAddPair,SoundFXPlugin,"sfxAddPair( id, profileId, wav_name. [0.0-1.0 priority] )",228,1,3:228,3,4,usage,SoundFXPlugin,0x59f0e8,0x59fa87,0x59ef9b,y,known
-sfxClose,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59f370,0x59ef47,y,known
-sfxGetFormat,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59f57c,0x59f06d,y,known
-sfxGetMaxBuffers,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x5a01ee,0x59f0ac,y,known
-sfxMute,SoundFXPlugin,sfxMute( true/false );,0,0,,1,1,usage,SoundFXPlugin,0x59f0e8,0x59ffd5,0x59f004,y,known
-sfxOpen,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59f2ce,0x59ef32,y,known
-sfxPlay,SoundFXPlugin,sfxPlay handle = %d,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59fb8c,0x59efda,y,known
-sfxQuery,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59f3f5,0x59ef5c,y,known
-sfxRemovePair,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x5a025e,0x59efc5,y,known
-sfxRemoveProfile,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x5a025e,0x59efb0,y,known
-sfxSetFormat,SoundFXPlugin,sfxSetFormat kHz bits bool(stereo),1,1,3:1,,,,SoundFXPlugin,0x59f0e8,0x59f4a6,0x59f058,y,known
-sfxSetListenerPosition,SoundFXPlugin,sfxSetListenerPosition x y z,0,0,,,,,SoundFXPlugin,0x59f0e8,0x5a006b,0x59f043,y,known
-sfxSetMaxBuffers,SoundFXPlugin,,0,0,,,,,SoundFXPlugin,0x59f0e8,0x5a0168,0x59f097,y,known
-sfxSetPan,SoundFXPlugin,sfxSetPan id fPan(-1.0 to +1.0),0,0,,,,,SoundFXPlugin,0x59f0e8,0x59ff02,0x59f02e,y,known
-sfxSetPosition,SoundFXPlugin,sfxSetPosition id x y z,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59fdd3,0x59f019,y,known
-sfxSetVolume,SoundFXPlugin,sfxSetVolume float {SFX_HANDLE},0,0,,,,,SoundFXPlugin,0x59f0e8,0x59fcdd,0x59f082,y,known
-sfxStop,SoundFXPlugin,sfxStop id,0,0,,,,,SoundFXPlugin,0x59f0e8,0x59fc49,0x59efef,y,known
-shieldInfo1,DatPlugin,,16,1,7:16,,,,DatPlugin,0x41092c,,0x4105cd,y,known
-shieldInfo2,DatPlugin,,16,1,6:16,,,,DatPlugin,0x41092c,,0x4105e2,y,known
-showLowerStars,SkyPlugin,,0,0,,,,,SkyPlugin,0x697984,,,y,known
-showMem,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,0x4b1713,0x4aeeed,y,known
-showToolWin,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0c73,0x5a06c6,y,known
-showToolWinAll,ToolPlugin,,0,0,,,,,ToolPlugin,0x5a0a48,0x5a0cee,0x5a06db,y,known
-showVersion,ESBasePlugin,,1,1,0:1,,,,ESBasePlugin,0x4afd38,,0x4af553,y,known
-simTreeAddSet,SimTreePlugin,simTreeAddSet: TreeName TargetSimSet [TargetSimSet...],2,1,2:2,,,,SimTreePlugin,0x59e8c8,0x59eb5f,0x59e882,y,known
-simTreeCreate,SimTreePlugin,simTreeCreate: TreeName parentWindowName [Server|Client],2,1,2:1 3:1,,,,SimTreePlugin,0x59e8c8,0x59e903,0x59e86d,y,known
-simTreeRegBitmaps,SimTreePlugin,simTreeRegBitmaps: TreeName bitmap1.bmp [bitmapn.bmp] ...,10,2,3:10,,,,SimTreePlugin,0x59e8c8,0x59ec7d,0x59e897,y,known
-simTreeRegClass,SimTreePlugin,,10,2,4:10,,,,SimTreePlugin,0x59e8c8,0x59ee10,0x59e8ac,y,known
-simTreeRegScript,SimTreePlugin,simTreeRegScript: TreeName menuText scriptName,16,1,1:2 3:14,,,,SimTreePlugin,0x59e8c8,0x59ee84,0x59e8c1,y,known
-smoothCameraPath,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aee84,y,known
-snow,ESBasePlugin,snow: intensity [wind-x wind-y],0,0,,,,,ESBasePlugin,0x4afd38,,0x4aef6b,y,known
-sqrt,,,2,1,1:2,,,,,,,,y,known
-SquadVictoryYell,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af70c,y,known
-squawkChatEnabled,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af736,y,known
-squawkEnabled,ESBasePlugin,"squawkEnabled( squadmateId, t/f );",6,4,1:4 2:2,,,,ESBasePlugin,0x4afd38,,0x4af721,y,known
-stopAnimSequence,ESBasePlugin,stopAnimSequence: shape-id seq-num,8,2,2:8,,,,ESBasePlugin,0x4afd38,,0x4af610,y,known
-stopMovie,MovPlayPlugin,stopMovie <movObjId>,0,0,,,,,MovPlayPlugin,0x59abc8,0x59aea8,0x59aba1,y,known
-stopPlayerVehicle,ESBasePlugin,stopPlayerVehicle(<Player ID>);,2,1,1:2,1,1,usage,ESBasePlugin,0x4afd38,,0x4afa93,y,known
-storeObject,,,1,1,2:1,,,,,,,0x58e97c,y,known
-strAlign,ESBasePlugin,"strAlign(width, left/right, string)",6,1,3:6,3,3,usage,ESBasePlugin,0x4afd38,,0x4af53e,y,known
-strcat,,,115,21,2:72 3:35 4:1 5:4 9:2 12:1,1,,traced,,,,,y,known
-strlen,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af529,y,known
-swapSurfaces,GFXPlugin,swapSurfaces: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x599760,y,known
-tagGetString,ESBasePlugin,tagGetString id,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aeeae,y,known
-tankAI,DatPlugin,,19,19,4:19,,,,DatPlugin,0x41092c,,0x4100cc,y,known
-tankAnim,DatPlugin,,19,19,2:19,,,,DatPlugin,0x41092c,,0x41008d,y,known
-TankBase,DatPlugin,,19,19,8:19,,,,DatPlugin,0x41092c,,0x410024,y,known
-TankColl,DatPlugin,,19,19,4:19,,,,DatPlugin,0x41092c,,0x410078,y,known
-TankCpit,DatPlugin,,19,19,3:19,,,,DatPlugin,0x41092c,,0x410063,y,known
-TankPos,DatPlugin,,19,19,4:19,,,,DatPlugin,0x41092c,,0x410039,y,known
-TankRot,DatPlugin,,19,19,4:19,,,,DatPlugin,0x41092c,,0x41004e,y,known
-tankSlide,DatPlugin,,3,3,1:3,,,,DatPlugin,0x41092c,0x416516,0x4100b7,y,known
-tankSound,DatPlugin,,19,19,2:19,,,,DatPlugin,0x41092c,,0x4100a2,y,known
-targetPrimaryCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a50b6,y,known
-targetSecondaryCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a50cb,y,known
-Ted::addNamedSelection,TedPlugin,< name >,0,0,,,,,,,,,part,known
-Ted::assignMatList,TedPlugin,< material list file >,0,0,,,,,,,,,part,known
-Ted::attachToTerrain,TedPlugin,<terrain name>,3,3,0:3,,,,,,,,n,known
-Ted::clearFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,,,,n,known
-Ted::clearPinMaps,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::clearSelect,TedPlugin,,0,0,,,,,,,,,n,known
-Ted::close,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::copy,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::floatPaste,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::floatSelection,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::focus,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::forceTerrainType,TedPlugin,,0,0,,,,,,,,,n,known
-Ted::getActionName,TedPlugin,<action index>,6,2,1:6,,,,,,,,n,known
-Ted::getBrushDetail,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::GetConsoleOptions,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::getLButtonActionIndex,TedPlugin,,1,1,0:1,,,,,,,,n,unknown
-Ted::getMaterialCount,TedPlugin,,1,1,0:1,,,,,,,,n,unknown
-Ted::getMaterialIndex,TedPlugin,,1,1,0:1,,,,,,,,n,unknown
-Ted::getMaterialName,TedPlugin,<material index>,1,1,1:1,,,,,,,,n,unknown
-Ted::getMaxBrushDetail,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::getNumActions,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::getNumTerrainTypes,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::getRButtonActionIndex,TedPlugin,,0,0,,,,,,,,,n,unknown
-Ted::getTerrainType,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::getTerrainTypeName,TedPlugin,< index >,1,1,1:1,,,,,,,,n,known
-Ted::getWorldName,TedPlugin,,1,1,0:1,,,,,,,,n,unknown
-Ted::initTed,TedPlugin,,2,2,0:2,,,,,,,,n,known
-Ted::isActionMouseable,TedPlugin,<action index>,1,1,1:1,,,,,,,,n,known
-Ted::listCommands,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::listNamedSelections,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::loadMatList,TedPlugin,< material list file >,0,0,,,,,,,,,part,known
-Ted::loadPalette,TedPlugin,< palette file >,0,0,,,,,,,,,part,known
-Ted::loadSelection,TedPlugin,<name>,0,0,,,,,,,,,part,known
-Ted::mirrorGridBlock,TedPlugin,"<top|bottom|left|right> [x,y - block position]",0,0,,,,,,,,,n,unknown
-Ted::new,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::open,TedPlugin,< filename >,0,0,,,,,,,,,part,known
-Ted::paste,TedPlugin,< material | height | all >,0,0,,,,,,,,,part,known
-Ted::processAction,TedPlugin,<action>,1,1,1:1,,,,,,,,part,known
-Ted::quitTed,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::redo,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::relight,TedPlugin,<hires - bool>,0,0,,,,,,,,,n,known
-Ted::removeNamedSelection,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::rotate,TedPlugin,,0,0,,,,,,,,,n,known
-Ted::save,TedPlugin,< filename >,0,0,,,,,,,,,part,known
-Ted::saveSelection,TedPlugin,<name>,0,0,,,,,,,,,part,known
-Ted::selectMaterial,TedPlugin,< material index >,0,0,,,,,,,,,part,known
-Ted::selectNamedSelection,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::setAdjustVal,TedPlugin,< height adjustment >,2,2,1:2,,,,,,,,part,known
-Ted::setBlockFrameColor,TedPlugin,<color>,0,0,,,,,,,,,n,known
-Ted::setBlockOutline,TedPlugin,< bool >,2,2,1:2,,,,,,,,n,known
-Ted::setBrushDetail,TedPlugin,<detail level>,1,1,1:1,,,,,,,,n,known
-Ted::setBrushPos,TedPlugin,< x > < y >,0,0,,,,,,,,,n,known
-Ted::setFeather,TedPlugin,<bool>,2,2,1:2,,,,,,,,n,known
-Ted::setFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,,,,n,known
-Ted::setFlagVal,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,,,,part,known
-Ted::setHeightVal,TedPlugin,< height >,2,2,1:2,,,,,,,,part,known
-Ted::setHilightFillColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setHilightFrameColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setHilightShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,,,,n,known
-Ted::setLButtonAction,TedPlugin,<action>,6,2,1:6,,,,,,,,n,known
-Ted::setMatIndexVal,TedPlugin,< value >,3,3,1:3,,,,,,,,n,known
-Ted::setPasteVal,TedPlugin,<material | height | all>,0,0,,,,,,,,,part,known
-Ted::setPinDetailMax,TedPlugin,< detail level >,2,2,1:2,,,,,,,,part,known
-Ted::setPinDetailVal,TedPlugin,< detail level >,2,2,1:2,,,,,,,,part,known
-Ted::setPlanet,TedPlugin,setPlanet( planetName );,0,0,,,,,,,,,n,unknown
-Ted::setRButtonAction,TedPlugin,<action>,5,1,1:5,,,,,,,,n,known
-Ted::setScaleVal,TedPlugin,,2,2,1:2,,,,,,,,part,known
-Ted::setSelectFillColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setSelectFrameColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setSelectShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,,,,n,known
-Ted::setShadowFillColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setShadowFrameColor,TedPlugin,<color>,2,2,1:2,,,,,,,,n,known
-Ted::setShadowShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,,,,n,known
-Ted::setSmoothVal,TedPlugin,<smooth value>,2,2,1:2,,,,,,,,part,known
-Ted::setSnap,TedPlugin,<bool>,2,2,1:2,,,,,,,,n,known
-Ted::setStatusText,TedPlugin,< pane > < text >,0,0,,,,,,,,,part,known
-Ted::setTerrainType,TedPlugin,< type index >,1,1,1:1,,,,,,,,part,known
-Ted::setUndoLimit,TedPlugin,< limit >,0,0,,,,,,,,,n,known
-Ted::terrainAction,TedPlugin,<action>,0,0,,,,,,,,,n,unknown
-Ted::toggleFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,,,,n,known
-Ted::undo,TedPlugin,,1,1,0:1,,,,,,,,n,known
-Ted::unfocus,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::updateToolBar,TedPlugin,,0,0,,,,,,,,,part,known
-Ted::window,TedPlugin,,2,2,1:2,,,,,,,,n,known
-testDevice,GFXPlugin,testDevice <deviceName>,0,0,,,,,GFXPlugin,0x599a14,,0x599898,y,known
-TextList::AddLine,SimGui::Plugin,,2,1,2:2,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c140d,y,known
-TextList::Clear,SimGui::Plugin,,3,1,1:3,,,,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13f8,y,known
-toggleFPS,ESBasePlugin,,0,0,,,,,ESBasePlugin,0x4afd38,,0x4af124,y,known
-towerCamera,HercPlugin,,0,0,,,,,HercPlugin,0x4a5268,,0x4a510a,y,known
-trace,,,0,0,,,,,,,,,y,known
-translucentCockpit,DatPlugin,,2,2,0:2,,,,DatPlugin,0x41092c,,0x41029a,y,known
-TRForceToDebrief,ESBasePlugin,TRForceToDebrief: must be called from a single player training,1,1,1:1,1,1,traced,ESBasePlugin,0x4afd38,,0x4af6e2,y,known
-TRMissionObjStatus,ESBasePlugin,"TRMissionObjStatus() returns ""ALL_COMPLETED"", ""ONE_OR_MORE_FAILED"", ""IN_PROGRESS""",0,0,,0,0,usage,ESBasePlugin,0x4afd38,0x4b7bc5,0x4af592,y,known
-turretAI,DatPlugin,,10,1,1:10,,,,DatPlugin,0x41092c,,0x4102d9,y,known
-turretBase,DatPlugin,,34,1,10:34,,,,DatPlugin,0x41092c,,0x4102c4,y,known
-unbind,SimInputPlugin,"unbind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, key}",2,1,3:2,,,,SimInputPlugin,0x59c4b4,,,y,known
-unfocus,,,7,2,1:7,,,,,,,0x58ea44,y,known
-unFocusCamera,ESBasePlugin,,1,1,1:1,,,,ESBasePlugin,0x4afd38,,0x4af10f,n,unknown
-unlockWindowSize,GFXPlugin,unlockWindowSize: simCanvasName,0,0,,,,,GFXPlugin,0x599a14,,0x5998ec,y,known
-vehicleArtillery,DatPlugin,,3,3,1:3,,,,DatPlugin,0x41092c,,0x4100e1,y,known
-vehiclePilotable,DatPlugin,,19,19,1:19,,,,DatPlugin,0x41092c,,0x40fffa,y,known
-violate,HercPlugin,violate must be called from server,2,1,1:2,,,,HercPlugin,0x4a5268,,0x4a5245,y,known
-warpObject,ESBasePlugin,warpObject objName,0,0,,,,,ESBasePlugin,0x4afd38,,0x4aee99,y,known
-weaponAmmo,DatPlugin,,38,1,4:38,,,,DatPlugin,0x41092c,,0x4103ff,y,known
-weaponEnergy,DatPlugin,,26,1,3:26,,,,DatPlugin,0x41092c,,0x410414,y,known
-weaponGeneral,DatPlugin,,64,1,3:64,,,,DatPlugin,0x41092c,,0x4103d5,y,known
-weaponInfo1,DatPlugin,,64,1,6:64,,,,DatPlugin,0x41092c,,0x410396,y,known
-weaponInfo2,DatPlugin,,64,1,3:64,,,,DatPlugin,0x41092c,,0x4103ab,y,known
-weaponIsInPlanetInventory,HercPlugin,,1,1,1:1,,,,HercPlugin,0x4a5268,,0x4a51f1,y,known
-weaponMuzzle,DatPlugin,,49,1,7:49,,,,DatPlugin,0x41092c,,0x4103c0,y,known
-weaponShot,DatPlugin,,79,1,3:66 4:13,,,,DatPlugin,0x41092c,,0x4103ea,y,known
-windowsKeyboardDisable,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c1f48,0x5c1463,y,known
-windowsKeyboardEnable,SimGui::Plugin,,0,0,,,,,SimGui::Plugin,0x5c1584,0x5c1f34,0x5c144e,y,known
-windowsMouseDisable,SimGui::Plugin,,1,1,1:1,,,,SimGui::Plugin,0x5c1584,0x5c1f20,0x5c12fc,y,known
-windowsMouseEnable,SimGui::Plugin,,1,1,1:1,,,,SimGui::Plugin,0x5c1584,0x5c1f0c,0x5c12e7,y,known
+name,registered_by,usage_text_in_exe,stock_calls,stock_files,argc_seen(argc:count),min_args,max_args,args_basis,side,retail_1000,plugin,dispatcher_retail,case_addr_retail,call_site_retail,name_in_1000,sweep_1000
+activateObject,,,0,0,,,,,,yes,ESFPlugin,0x6737b0,,0x673794,y,known
+addComponentToPlanetSalvage,DatPlugin,AddComponentToPlanetSalvage: no save game loaded,1,1,2:1,,,,,yes,DatPlugin,0x41092c,,0x410819,y,known
+addComponentToStashSalvage,DatPlugin,AddComponentToStashSalvage: no save game loaded,1,1,2:1,,,,,yes,DatPlugin,0x41092c,,0x410843,y,known
+addGeneralOrder,ESBasePlugin,"addGeneralOrder(<label>, <consoleExecStr>)",20,12,2:20,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af6b8,y,known
+addMissionButton,MissionPlugin,addMissionButton buttonName bitmap helpString commandA commandB,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+addSquadOrder,ESBasePlugin,"addSquadOrder(<label>, <consoleExecStr>)",7,1,2:7,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af68e,y,known
+addStatusBar,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0d40,0x5a0798,y,known
+addToolButton,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0b7d,0x5a071a,y,known
+addToolGap,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0bcf,0x5a0744,y,known
+addToSet,,,8,4,2:6 4:1 5:1,1,,traced,,yes,,,,0x58ea08,y,known
+addVehicleMass,HercPlugin,addVehicleMass id metricTons,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4f51,y,known
+addWeaponToPlanetSalvage,DatPlugin,"AddWeaponToPlanetSalvage(weapon, amount)",1,1,2:1,2,2,usage,,yes,DatPlugin,0x41092c,,0x41082e,y,known
+addWeaponToStashSalvage,DatPlugin,AddWeaponToStashSalvage: no save game loaded,1,1,2:1,,,,,yes,DatPlugin,0x41092c,,0x410858,y,known
+allowComponent,DatPlugin,"allowComponent(<short name or id>, <bool>);",915,16,2:915,2,2,usage,,yes,DatPlugin,0x41092c,,0x410882,y,known
+allowVehicle,DatPlugin,"allowVehicle(<short name or id>, <bool>);",339,16,2:339,2,2,usage,,yes,DatPlugin,0x41092c,,0x41086d,y,known
+allowWeapon,DatPlugin,"allowWeapon(<short name or keyword>, <bool>);",293,15,2:293,2,2,usage,,yes,DatPlugin,0x41092c,,0x410897,y,known
+appendSearchPath,ESBasePlugin,,3,2,0:3,,,,,no,ESBasePlugin,0x4afd38,,,n,unknown
+armorInfo1,DatPlugin,,6,1,7:6,,,,,yes,DatPlugin,0x41092c,,0x4106c9,y,known
+armorInfo2,DatPlugin,,6,1,6:6,,,,,yes,DatPlugin,0x41092c,,0x4106de,y,known
+armorInfoSpecial,DatPlugin,,3,1,3:3,,,,,yes,DatPlugin,0x41092c,,0x4106f3,y,known
+ban,ESBasePlugin,"ban(playerId, minutes, <reason>);",0,0,,2,3,traced,,yes,ESBasePlugin,0x4afd38,,0x4af067,y,known
+bind,SimInputPlugin,"bind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",35,5,3:10 5:14 6:11,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+bindAction,SimInputPlugin,"bindAction keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",815,27,4:2 5:190 6:433 7:128 8:43 9:17 10:2,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+bindCommand,SimInputPlugin,"bindCommand keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, keyName}",30,2,5:20 6:10,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+browseBox,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0e5f,0x5a082b,y,known
+cameraLockFocus,HercPlugin,cameraLockFocus(on);,3,2,1:3,1,1,usage,server,yes,HercPlugin,0x4a5268,,0x4a5077,y,known
+CampaignEcho,DynamicDataPlugin,CampaignEcho(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x55057a,0x54f498,y,known
+CampaignLoad,DynamicDataPlugin,"CampaignLoad(<campaign>,<playerName>)",0,0,,2,2,usage,,yes,DynamicDataPlugin,0x5500c0,0x55052f,0x54f483,y,known
+cdAudioCycle,ESBasePlugin,cdAudioCycle <track num 1> <track num 2> <track num n>,60,59,2:11 3:46 4:3,1,,traced,,yes,ESBasePlugin,0x4afd38,,0x4af847,y,known
+cdAudioFadeStop,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af871,y,known
+cdAudioGetVolume,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af89b,y,known
+cdAudioNew,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af832,y,known
+cdAudioStop,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af85c,y,known
+cdAudioStoponEndCurTrack,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af886,y,known
+checkDirectXVersion,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4afae7,y,known
+checkDisk,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4afafc,y,known
+checkDiskFreeSpace,ESBasePlugin,checkDiskFreeSpace(<sizeInMB>);,1,1,1:1,1,1,usage,,yes,ESBasePlugin,0x4afd38,,,y,known
+CheckForDups,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aefaa,y,known
+checkForFile,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4afad2,y,known
+clearStatusField,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0de4,0x5a07ec,y,known
+clientCursorOff,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af760,y,known
+clientCursorOn,ESBasePlugin,,5,3,0:5,,,,,yes,ESBasePlugin,0x4afd38,,0x4af74b,y,known
+cloakInfo1,DatPlugin,,0,0,,,,,,yes,DatPlugin,0x41092c,,0x41068a,y,known
+cloakInfo2,DatPlugin,,0,0,,,,,,yes,DatPlugin,0x41092c,,0x41069f,y,known
+cloneVehicle,HercPlugin,"cloneVehicle(%id), returns id of clone",1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a4f27,y,known
+closeMovie,MovPlayPlugin,closeMovie <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59ad52,0x59ab62,y,known
+cls,,,1,1,0:1,,,,,yes,,,,,y,known
+CollisionDetail,HercPlugin,,0,0,,,,,,no,HercPlugin,0x4a5268,,0x4a4f12,y,unknown
+combatCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50a1,y,known
+componentIsInPlanetInventory,HercPlugin,componentIsInPlanetInventory(%componentId),1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a51dc,y,known
+confirmBox,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0eaa,0x5a0855,y,known
+connect,NetPlugin,Connect: <net_address>,2,2,1:2,,,,,yes,NetPlugin,0x59b0ec,0x59b478,,y,known
+Console::enable,,,2,1,1:2,,,,,yes,SimGuiConsolePlugin,0x58392c,,0x5838c9,y,known
+Control::getActive,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c138f,y,known
+Control::getText,SimGui::Plugin,,14,1,1:14,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13e3,y,known
+Control::getValue,SimGui::Plugin,,2,1,1:2,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c1365,y,known
+Control::getVisible,SimGui::Plugin,,24,1,1:24,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13b9,y,known
+Control::performClick,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c133b,y,known
+Control::setActive,SimGui::Plugin,,5,1,2:5,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c137a,y,known
+Control::setText,SimGui::Plugin,,9,1,2:9,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13ce,y,known
+Control::setValue,SimGui::Plugin,,5,1,2:5,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c1350,y,known
+Control::setVisible,SimGui::Plugin,,34,1,2:34,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13a4,y,known
+convertSpaces,ESBasePlugin,,1,1,1:1,,,,,no,ESBasePlugin,0x4afd38,,0x4af5d1,n,unknown
+copyVolToDisk,ESBasePlugin,copyVolToDisk(<volName>);,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af7b4,y,known
+createServer,ESBasePlugin,createServer serverName [noPlayers] [password],1,1,2:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef95,y,known
+createSSMutex,ESBasePlugin,,2,1,0:2,,,,,yes,ESBasePlugin,0x4afd38,,,y,known
+cursorOff,SimGui::Plugin,,2,2,1:2,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1ef1,0x5c12d2,y,known
+cursorOn,SimGui::Plugin,,6,3,1:6,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1ef1,0x5c12bd,y,known
+cycleCamera,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef80,y,known
+damage,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef17,y,known
+damageArea,ESBasePlugin,"damageArea( objectId, posx, posy, posz, radius, damage );",6,3,6:6,6,6,usage,,yes,ESBasePlugin,0x4afd38,,0x4af35b,y,known
+damageDetail,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef2c,y,known
+damageObject,ESBasePlugin,"damageObject( targetId, fValue );",53,18,2:53,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af346,y,known
+dataRelease,,,2,1,2:2,,,,,yes,DatabasePlugin,0x40f51c,,0x40f513,y,known
+dataRetrieve,,,60,7,2:60,,,,,yes,DatabasePlugin,0x40f51c,,0x40f4fe,y,known
+dataStore,,,107,10,3:107,,,,,yes,DatabasePlugin,0x40f51c,,0x40f4e9,y,known
+dbecho,,,233,7,2:205 4:14 9:14,2,,traced,,yes,,,,,y,known
+deactivateObject,,,0,0,,,,,,yes,ESFPlugin,0x6737b0,,0x6737a9,y,known
+debug,,,0,0,,,,,,yes,,,,,y,known
+defaultMountables,DatPlugin,,70,70,2:7 3:1 4:1 5:4 6:5 8:52,,,,,yes,DatPlugin,0x41092c,,0x40ff28,y,known
+defaultWeapons,DatPlugin,,54,54,1:7 2:21 3:1 4:19 6:6,,,,,yes,DatPlugin,0x41092c,,0x40ff13,y,known
+defineKey,SimInputPlugin,defineKey expected 4 parameters,120,1,4:120,,,,,no,SimInputPlugin,0x59c4b4,,,n,unknown
+deleteClient,,,0,0,,,,,,yes,,,,0x58eabc,y,known
+deleteFunctions,,,18,2,1:18,,,,,yes,,,,,y,known
+deleteObject,,,8,3,1:8,1,,traced,,yes,,,,0x58e990,y,known
+deleteServer,,,4,3,0:4,,,,,yes,,,,0x58ead0,y,known
+deleteVariables,,,12,4,1:12,,,,,yes,,,,,y,known
+delStatusBar,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0d69,0x5a07ad,y,known
+delToolButton,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0ba6,0x5a072f,y,known
+disconnect,NetPlugin,Disconnect: no CSDelegate.,1,1,0:1,,,,,yes,NetPlugin,0x59b0ec,0x59b40e,,y,known
+dist,ESBasePlugin,"dist(<x y z>, <x y z>);",1,1,2:1,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa00,y,known
+DNet::TranslateAddress,NetPlugin,,0,0,,,,,,yes,NetPlugin,0x59b0ec,0x59b3b2,,y,known
+droneAnim,DatPlugin,,8,8,2:8,,,,,yes,DatPlugin,0x41092c,,0x41015f,y,known
+droneBase,DatPlugin,,19,19,8:19,,,,,yes,DatPlugin,0x41092c,,0x41010b,y,known
+droneColl,DatPlugin,,8,8,4:8,,,,,yes,DatPlugin,0x41092c,,0x41014a,y,known
+droneExplosion,DatPlugin,droneExplosion allwaysFieryDeath_t/f extraExplosionImpulse,28,28,2:28,,,,,yes,DatPlugin,0x41092c,,0x41019e,y,known
+dronePos,DatPlugin,,8,8,4:8,,,,,yes,DatPlugin,0x41092c,,0x410120,y,known
+droneRot,DatPlugin,,8,8,4:8,,,,,yes,DatPlugin,0x41092c,,0x410135,y,known
+droneSlide,DatPlugin,,0,0,,,,,,yes,DatPlugin,0x41092c,0x416516,0x410189,y,known
+droneSound,DatPlugin,,8,8,2:8,,,,,yes,DatPlugin,0x41092c,,0x410174,y,known
+drop,HercPlugin,drop [dropPointNo],1,1,0:1,,,,client,yes,HercPlugin,0x4a5268,,0x4a4e94,y,known
+dropPod,ESBasePlugin,"dropPod(marker,[vehicle]); or dropPod(x,y,z,[vehicle]); or",45,14,1:2 2:21 3:6 4:2 6:12 7:2,1,7,traced,server,yes,ESBasePlugin,0x4afd38,,0x4aef41,y,known
+dumpDamage,HercPlugin,dumpDamage(%vehicle),1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,0x4a83c0,0x4a519d,y,known
+dynDataReadClassType,DynamicDataPlugin,dynDataReadClassType(<fileName>);,0,0,,1,1,usage,,yes,DynamicDataPlugin,0x5500c0,0x5502b2,0x54f387,y,known
+dynDataReadObject,DynamicDataPlugin,"dynDataReadObject(<objectName>, <fileName>);",0,0,,2,2,usage,,yes,DynamicDataPlugin,0x5500c0,0x55019f,0x54f35d,y,known
+dynDataWriteClassType,DynamicDataPlugin,"dynDataWriteClassType(className, <fileName>);",0,0,,2,2,usage,,yes,DynamicDataPlugin,0x5500c0,0x550204,0x54f372,y,known
+dynDataWriteObject,DynamicDataPlugin,,0,0,,,,,,yes,DynamicDataPlugin,0x5500c0,0x550144,0x54f348,y,known
+echo,,,103,26,1:98 2:4 3:1,1,,traced,,yes,,,,,y,known
+edit2Box,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0e88,0x5a0840,y,known
+editActionMap,SimInputPlugin,,20,19,1:20,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+editBox,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0e36,0x5a0816,y,known
+editWG,ESBasePlugin,editWG: group[A|B|C] wp1 wp2 wp3...,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af0a6,y,known
+EncyclopediaEcho,DynamicDataPlugin,EncyclopediaEcho(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x55047b,0x54f42f,y,known
+EncyclopediaFlush,DynamicDataPlugin,EncyclopediaFlush(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x55044e,0x54f41a,y,known
+EncyclopediaLoad,DynamicDataPlugin,EncyclopediaLoad(<filename>),0,0,,1,1,usage,,yes,DynamicDataPlugin,0x5500c0,0x5503de,0x54f3f0,y,known
+EncyclopediaWrite,DynamicDataPlugin,encyclopediaWrite(<dest filename>,2,1,1:2,,,,,yes,DynamicDataPlugin,0x5500c0,0x550410,0x54f405,y,known
+engineInfo1,DatPlugin,,32,1,7:32,,,,,yes,DatPlugin,0x41092c,,0x4104fb,y,known
+engineInfo2,DatPlugin,,32,1,6:32,,,,,yes,DatPlugin,0x41092c,,0x410510,y,known
+eval,,,10,5,1:10,,,,,yes,,,,,y,known
+exec,,,195,70,1:195,,,,,yes,,,,,y,known
+export,,,2,1,2:1 3:1,,,,,yes,,,,,y,known
+exportFunctions,,,0,0,,,,,,yes,,,,,y,known
+fadeEvent,ESBasePlugin,fadeEvent id In/Out duration redF greenF blueF,59,21,6:59,,,,,yes,ESBasePlugin,0x4afd38,,0x4af403,y,known
+ffEvent,ESBasePlugin,ffEvent: PlayerPacketStreamClient doesn't exist,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af091,y,known
+fileWrite,ESBasePlugin,"fileWrite(filename, append/overwrite, string0, ... , stringn)",2,1,12:1 14:1,3,,traced,,yes,ESBasePlugin,0x4afd38,,0x4af4c0,y,known
+floor,,,0,0,,,,,,yes,,,,,y,known
+flushChannel,ChatPlugin,flushChannel(channel);,1,1,1:1,1,1,usage,,yes,ChatPlugin,0x54e1d4,,0x54e1cc,y,known
+flushConsoleScheduler,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4afb26,y,known
+flushDustManager,ESBasePlugin,flushDustManager: no client manager,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4afaa8,y,known
+FlushPilots,DynamicDataPlugin,FlushPilots(),2,2,0:2,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x55071f,0x54f501,y,known
+flushTextureCache,GFXPlugin,flushTextureCache: simCanvasName,18,5,0:16 1:2,,,,,yes,GFXPlugin,0x599a14,,0x59981a,y,known
+flushVolFromDisk,ESBasePlugin,flushVolFromDisk(<volName>);,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af7c9,y,known
+flybyCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50f5,y,known
+FlyerAI,DatPlugin,,11,11,1:11,,,,,yes,DatPlugin,0x41092c,,0x41025b,y,known
+FlyerBase,DatPlugin,,11,11,8:11,,,,,yes,DatPlugin,0x41092c,0x41694b,0x4101c8,y,known
+FlyerColl,DatPlugin,,11,11,4:11,,,,,yes,DatPlugin,0x41092c,,0x41021c,y,known
+FlyerCpit,DatPlugin,,11,11,3:11,,,,,yes,DatPlugin,0x41092c,,0x410207,y,known
+FlyerExhaust,DatPlugin,"flyerExhaust(shapeT,shapeNT,numSources)",8,8,3:8,3,3,usage,,yes,DatPlugin,0x41092c,,0x410231,y,known
+FlyerExhaustOffset,DatPlugin,,2,1,4:2,,,,,yes,DatPlugin,0x41092c,,0x410246,y,known
+FlyerNav,DatPlugin,flyerNav: maxlean maxBank,11,11,5:11,,,,,yes,DatPlugin,0x41092c,,0x410270,y,known
+FlyerPos,DatPlugin,,11,11,6:11,,,,,yes,DatPlugin,0x41092c,,0x4101dd,y,known
+FlyerRot,DatPlugin,,11,11,3:11,,,,,yes,DatPlugin,0x41092c,,0x4101f2,y,known
+FlyerSound,DatPlugin,flyerSound: startup shutdown fly damagedFly,11,11,4:11,,,,,yes,DatPlugin,0x41092c,,0x410285,y,known
+focus,,,4,2,1:4,,,,,yes,,,,0x58ea30,y,known
+focusCamera,ESBasePlugin,,13,13,2:13,,,,,yes,ESBasePlugin,0x4afd38,,0x4af0fa,y,known
+focusClient,,,20,8,0:20,,,,,yes,,,,0x58ea6c,y,known
+focusServer,,,20,8,0:20,,,,,yes,,,,0x58ea80,y,known
+forceCommandPopup,HercPlugin,,2,2,0:2,,,,,yes,HercPlugin,0x4a5268,,0x4a51c7,y,known
+forceFrameRender,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4aeec3,y,known
+forceScope,HercPlugin,"forceScope(%object, [%timeoutTime])",48,6,2:48,1,2,usage,,yes,HercPlugin,0x4a5268,,0x4a5173,y,known
+forceToDebrief,ESBasePlugin,forceToDebrief(<reason>),55,20,0:45 1:10,0,1,traced,,yes,ESBasePlugin,0x4afd38,,0x4af6f7,y,known
+ForceToShellRes,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af013,y,known
+fov,HercPlugin,fov radians,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4ebe,y,known
+FPU_setCW,ESBasePlugin,FPU_setCW: control word is set to 0x%x,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af96d,y,known
+FPU_showCW,ESBasePlugin,FPU_showCW: control word is set to 0x%x,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af958,y,known
+freeLookCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50e0,y,known
+GameLoad,DynamicDataPlugin,gameLoad(<filename>),0,0,,1,1,usage,,yes,DynamicDataPlugin,0x5500c0,0x550605,0x54f4ad,y,known
+GameSave,DynamicDataPlugin,gameSave(<filename>),0,0,,1,1,usage,,yes,DynamicDataPlugin,0x5500c0,0x5505ac,0x54f4c2,y,known
+GameSetSquadMate,DynamicDataPlugin,"gameSetSquadMate(<1-3>, <name of pilot>)",0,0,,2,2,usage,,yes,DynamicDataPlugin,0x5500c0,0x55068a,0x54f4d7,y,known
+GameSetVehicle,DynamicDataPlugin,"gameSetVehicle(<0-3>, <*.fvh or *.veh>)",0,0,,2,2,usage,,yes,DynamicDataPlugin,0x5500c0,0x5506cd,0x54f4ec,y,known
+getCDRomDrive,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4afabd,y,known
+getComponentCount,HercPlugin,getComponentCount(%objectId),1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a511f,y,known
+getComponentId,HercPlugin,"getComponentId(%objectId, %componentIndex)",1,1,2:1,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a5134,y,known
+getConnectedClient,ESBasePlugin,getConnectedClient();,2,1,0:2,0,0,usage,,yes,ESBasePlugin,0x4afd38,,0x4af052,y,known
+getConnection,ESBasePlugin,,5,1,1:5,,,,server,yes,ESBasePlugin,0x4afd38,,0x4af4ab,y,known
+getCurrentTargetID,ESBasePlugin,getCurrentTargetID(<Vehicle ID>);,7,2,1:7,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa69,y,known
+getCurrentTime,ESBasePlugin,,6,2,0:6,,,,,yes,ESBasePlugin,0x4afd38,,0x4af4ff,y,known
+getDate,ESBasePlugin,,1,1,1:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af4d5,y,known
+getDeaths,ESBasePlugin,getDeaths( id );,4,2,1:4,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af14e,y,known
+getDistance,ESBasePlugin,"getDistance( obj1, obj2 );",148,31,2:148,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af2f2,y,known
+getFancyDeathMessage,ESBasePlugin,"getFancyDeathMessage(destroyedName, destroyerName)",5,3,2:5,2,2,usage,,yes,ESBasePlugin,0x4afd38,0x4b773f,0x4af514,y,known
+getGroup,,,66,15,1:66,,,,,yes,,,,0x58eb84,y,known
+getGroupDistance,ESBasePlugin,,1,1,2:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af2dd,y,known
+getHUDName,ESBasePlugin,GetHUDName( objectId );,32,3,1:32,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af29e,y,known
+getInputDeviceInfo,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+getKills,ESBasePlugin,getKills( id );,2,1,1:2,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af139,y,known
+GetLeader,ESBasePlugin,,7,4,1:7,,,,,yes,ESBasePlugin,0x4afd38,,0x4af42d,y,known
+getMarkerName,ESBasePlugin,getMarkerName( id ),0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af18d,y,known
+getName,ESBasePlugin,getName( id );,18,3,1:18,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af178,y,known
+getNavMarkerStatus,ESBasePlugin,getNavMarkerStatus(<Nav Marker ID>);,2,1,1:2,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afb3b,y,known
+getNextObject,,,71,12,2:71,,,,,yes,,,,0x58ebac,y,known
+getObjectId,ESBasePlugin,getObjectId: objectName,683,49,1:683,,,,,yes,ESBasePlugin,0x4afd38,,0x4af1b7,y,known
+getObjectName,ESBasePlugin,getObjectName: objectId,28,13,1:28,,,,,yes,ESBasePlugin,0x4afd38,,0x4af1a2,y,known
+getPathOf,,,0,0,,,,,,yes,,,,0x58eb70,y,known
+getPing,ESBasePlugin,getPing( id );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af163,y,known
+getPlanet,DatPlugin,,2,1,0:2,,,,,yes,DatPlugin,0x41092c,,0x410804,y,known
+getPosition,ESBasePlugin,"getPosition(%object, [ x | y | z | rot ])",102,17,1:1 2:101,1,2,traced,,yes,ESBasePlugin,0x4afd38,,0x4aee5a,y,known
+getShieldDirStr,ESBasePlugin,getShieldDirStr(<Vehicle ID>);,1,1,1:1,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa7e,y,known
+getSimTime,,,0,0,,,,,,yes,,,,0x58eb48,y,known
+getSquad,ESBasePlugin,getSquad( id );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af1cc,y,known
+getStatusField,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0dbb,0x5a07d7,y,known
+getTargetId,HercPlugin,getTargetId(%vehicle),2,2,1:2,1,1,usage,,yes,HercPlugin,0x4a5268,0x4a8470,0x4a5188,y,known
+getTeam,ESBasePlugin,getTeam( id );,161,30,1:161,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af1e1,y,known
+getTeamAvgPing,ESBasePlugin,getTeamAvgPing( id );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af24a,y,known
+getTeamBitsFromColor,ESBasePlugin,getTeamBitsFromColor( color );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af220,y,known
+getTeamColorFromBits,ESBasePlugin,getTeamColorFromBits( color );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af20b,y,known
+getTeamDeaths,ESBasePlugin,,2,1,1:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4af274,y,known
+getTeamKills,ESBasePlugin,getTeamKills( id );,2,1,1:2,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af25f,y,known
+getTeamNameFromTeamId,ESBasePlugin,getTeamNameFromTeamId( id );,9,4,1:9,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af1f6,y,known
+getTerrainHeight,HercPlugin,"getTerrainHeight(x, y) returns a negative value if no terrain at x,y",26,13,2:26,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a51b2,y,known
+getTime,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af4ea,y,known
+getVehicleAvailableMass,HercPlugin,,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4f90,y,known
+getVehicleHUDName,ESBasePlugin,GetVehicleHUDName( vehicleId );,11,1,1:11,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af289,y,known
+getVehicleName,HercPlugin,getVehicleName id,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4f7b,y,known
+getVehicleNavMarkerId,ESBasePlugin,getVehicleNavMarkerId(<Vehicle ID>);,1,1,1:1,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af9eb,y,known
+getVehicleNavMarkerLocation,ESBasePlugin,getVehicleNavMarkerLocation(<Vehicle ID>);,3,1,1:3,1,1,usage,,yes,ESBasePlugin,0x4afd38,0x4ba4f5,0x4af9d6,y,known
+getVehicleTechBase,HercPlugin,getVehicleTechBase(%vehicleId),4,2,1:4,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a5230,y,known
+getWeaponCount,HercPlugin,getWeaponCount(%objectId),1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a5149,y,known
+getWeaponId,HercPlugin,"getWeaponId(%objectId, %weaponIndex)",1,1,2:1,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a515e,y,known
+getWindowTitle,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4afb11,y,known
+globeLines,SkyPlugin,,0,0,,,,,,yes,SkyPlugin,0x697984,,,y,known
+GoFullWhenBoth640x480,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af03d,y,known
+goto,HercPlugin,,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4e7f,y,known
+GoToShellRes,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aeffe,y,known
+GoToSimRes,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af028,y,known
+GuiBringToFront,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c20ef,0x5c127e,y,known
+GuiEditMode,SimGui::Plugin,,3,2,1:3,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25a0,0x5c1170,y,known
+GuiEditNewControl,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c251b,0x5c1185,y,known
+GuiInspect,SimGui::Plugin,GuiInspect: simCanvas [simTagDictionary],3,2,1:3,,,,,yes,SimGui::Plugin,0x5c1584,0x5c20fc,0x5c122a,y,known
+GuiJustify,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c20a1,0x5c123f,y,known
+GuiLoadContentCtrl,SimGui::Plugin,,13,5,2:13,,,,,yes,SimGui::Plugin,0x5c1584,0x5c232b,0x5c11d9,y,known
+GuiLoadSelection,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c22ba,0x5c1218,y,known
+GuiNewContentCtrl,SimGui::Plugin,,2,2,2:2,,,,,yes,SimGui::Plugin,0x5c1584,0x5c235a,0x5c11c4,y,known
+GuiPopDialog,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c2273,0x5c1326,y,known
+GuiPushDialog,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c2298,0x5c1311,y,known
+GuiSaveContentCtrl,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c22ca,0x5c11ee,y,known
+GuiSaveSelection,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c22aa,0x5c1203,y,known
+GuiSendRootMessage,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f5c,0x5c1293,y,known
+GuiSendToBack,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c20e2,0x5c1269,y,known
+GuiSetAddSet,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c23ca,0x5c119a,y,known
+GuiSetSelection,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c2471,0x5c11af,y,known
+GuiToolbar,SimGui::Plugin,GuiToolbar is already running,2,1,1:2,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f85,0x5c1254,y,known
+hardPointDamage,DatPlugin,,33,20,1:33,,,,,yes,DatPlugin,0x41092c,,0x410342,y,known
+hardPointSpecial,DatPlugin,,10,8,1:10,,,,,yes,DatPlugin,0x41092c,,0x41032d,y,known
+healObject,ESBasePlugin,"healObject( targetId, fValue );",21,9,2:21,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af331,y,known
+heapCheck,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4afa3f,y,known
+hercAI,DatPlugin,,33,33,3:1 4:32,,,,,yes,DatPlugin,0x41092c,,0x40ffe5,y,known
+hercAnim,DatPlugin,,33,33,4:33,,,,,yes,DatPlugin,0x41092c,,0x40ff91,y,known
+hercBase,DatPlugin,,33,33,8:33,,,,,yes,DatPlugin,0x41092c,,0x40ff52,y,known
+hercColl,DatPlugin,,33,33,4:33,,,,,yes,DatPlugin,0x41092c,,0x40ffd0,y,known
+hercCpit,DatPlugin,,33,33,3:33,,,,,yes,DatPlugin,0x41092c,,0x40ffbb,y,known
+hercFootprint,DatPlugin,,6,6,1:6,,,,,yes,DatPlugin,0x41092c,,0x40ffa6,y,known
+hercPos,DatPlugin,,33,33,4:33,,,,,yes,DatPlugin,0x41092c,,0x40ff67,y,known
+hercRot,DatPlugin,,33,33,3:33,,,,,yes,DatPlugin,0x41092c,,0x40ff7c,y,known
+hideToolWin,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0c9c,0x5a06b1,y,known
+hideToolWinAll,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0cc5,0x5a06f0,y,known
+HTMLOpen,,,0,0,,,,,,yes,ShellOpenPlugin,0x599600,,0x5995e4,y,known
+HTMLOpenAndGoWin,,,0,0,,,,,,yes,ShellOpenPlugin,0x599600,,0x5995f9,y,known
+icActionAllowed,InputConfig::Plugin,icActionAllowed(<action tag>);,76,1,1:76,1,1,usage,,yes,InputConfig::Plugin,0x40ca3c,0x40ccf6,0x40ca35,y,known
+icDefaultAxialAction,InputConfig::Plugin,"icDefaultAxialAction(<action tag>, <axisFlipped>, <deadzone>, <scale>, <centered>, <rangeType;linear;squared;cubed>, <optional moreInfoDesc>);",16,1,6:16,,,,,yes,InputConfig::Plugin,0x40ca3c,0x40cb2a,0x40c9f6,y,known
+icDefaultButtonAction,InputConfig::Plugin,"icDefaultButtonAction(<action tag>, <make-break paired>, <make value>, <break value>, <optional moreInfoDesc>);",123,1,4:63 5:60,,,,,yes,InputConfig::Plugin,0x40ca3c,0x40ca7a,0x40c9e1,y,known
+icEchoDefaultActionTable,InputConfig::Plugin,,0,0,,,,,,yes,InputConfig::Plugin,0x40ca3c,0x40cc09,0x40ca0b,y,known
+icNewActionMapType,InputConfig::Plugin,"icNewActionMapType(<action map desc>, <sae name>);",3,1,2:3,2,2,usage,,yes,InputConfig::Plugin,0x40ca3c,0x40cc1a,0x40ca20,y,known
+ignorePlayer,ESBasePlugin,,0,0,,,,,,no,ESBasePlugin,0x4afd38,,,n,unknown
+initializeServer,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4aedf1,y,known
+inputActivate,SimInputPlugin,inputActivate {[all/joystick/mouse/keyboard/device][0-n]},3,2,1:3,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inputCapture,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inputClose,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inputDeactivate,SimInputPlugin,inputDeactivate {[joystick/mouse/keyboard/device][0-n]},1,1,1:1,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inputOpen,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inputRelease,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+inspectObject,,,0,0,,,,,,yes,,,,0x58eaf8,y,known
+inventoryComponentAdjust,DatPlugin,inventoryComponentAdjust: no save game loaded,742,5,3:742,,,,,yes,DatPlugin,0x41092c,,0x410771,y,known
+inventoryComponentSet,DatPlugin,inventoryComponentSet: no save game loaded,627,2,3:627,,,,,yes,DatPlugin,0x41092c,,0x41075c,y,known
+inventoryList,DatPlugin,inventoryList: no save game loaded,0,0,,,,,,yes,DatPlugin,0x41092c,,0x4107ef,y,known
+inventoryPilotSet,DatPlugin,inventoryPilotSet: no save game loaded,129,3,3:129,,,,,yes,DatPlugin,0x41092c,,0x4107da,y,known
+inventoryVehicleAdjust,DatPlugin,inventoryVehicleAdjust: no save game loaded,91,4,3:91,,,,,yes,DatPlugin,0x41092c,,0x4107c5,y,known
+inventoryVehicleSet,DatPlugin,inventoryVehicleSet: no save game loaded,0,0,,,,,,yes,DatPlugin,0x41092c,,0x4107b0,y,known
+inventoryWeaponAdjust,DatPlugin,inventoryWeaponAdjust: no save game loaded,175,12,3:175,,,,,yes,DatPlugin,0x41092c,,0x41079b,y,known
+inventoryWeaponSet,DatPlugin,inventoryWeaponSet: no save game loaded,415,3,3:415,,,,,yes,DatPlugin,0x41092c,,0x410786,y,known
+ircConnect,IRCPlugin,"ircConnect( ircServerAddress, {port} );",0,0,,1,2,usage,,yes,IRCPlugin,0x668644,0x66869c,0x668580,y,known
+ircDisconnect,IRCPlugin,ircDisconnect();,0,0,,0,0,usage,,yes,IRCPlugin,0x668644,0x668707,0x668595,y,known
+ircEcho,IRCPlugin,ircEcho( {all|system|current|none} );,0,0,,0,1,usage,,yes,IRCPlugin,0x668644,0x668a13,0x66863d,y,known
+ircListChannels,IRCPlugin,,0,0,,,,,,yes,IRCPlugin,0x668644,0x66883b,0x6685fe,y,known
+ircListPeople,IRCPlugin,,0,0,,,,,,yes,IRCPlugin,0x668644,0x6688a5,0x668613,y,known
+ircName,IRCPlugin,ircName( realname );,0,0,,1,1,usage,,yes,IRCPlugin,0x668644,0x668793,0x6685bf,y,known
+ircNick,IRCPlugin,ircNick( nickname );,0,0,,1,1,usage,,yes,IRCPlugin,0x668644,0x668749,0x6685aa,y,known
+ircSend,IRCPlugin,"ircSend( ""message"" );",0,0,,1,1,usage,,yes,IRCPlugin,0x668644,0x6687dd,0x6685d4,y,known
+ircSetChannel,IRCPlugin,ircSetChannel( channel_name );,0,0,,1,1,usage,,yes,IRCPlugin,0x668644,0x6689cb,0x668628,y,known
+ircWho,IRCPlugin,,0,0,,,,,,yes,IRCPlugin,0x668644,0x668aa9,0x6685e9,y,known
+isButtonDown,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0c4a,0x5a0783,y,known
+isCloaked,ESBasePlugin,isCloaked(<Vehicle ID>);,6,1,1:6,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af2c8,y,known
+isEqualIP,ESBasePlugin,"isEqualIP( address, mask );",0,0,,2,2,usage,,no,ESBasePlugin,0x4afd38,,,n,unknown
+isFile,,,9,3,1:9,,,,,yes,,,,0x58e9b8,y,known
+isFullscreenMode,GFXPlugin,,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599775,y,known
+isGfxDriver,GFXPlugin,,0,0,,,,,,yes,GFXPlugin,0x599a14,,,y,known
+isGroupDestroyed,ESBasePlugin,"isGroupDestroyed: groupId [, objectId, groupId,...]",80,17,1:80,1,,traced,,yes,ESBasePlugin,0x4afd38,,0x4af664,y,known
+isMember,,,0,0,,,,,,yes,,,,0x58eb98,y,known
+isMissionButtonChecked,MissionPlugin,isMissionButtonChecked [name],0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+isMissionButtonEnabled,MissionPlugin,isMissionButtonEnabled [name],0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+isMultiplayer,ESBasePlugin,,4,1,0:4,,,,,yes,ESBasePlugin,0x4afd38,,0x4af982,y,known
+isObject,,,5,3,1:5,1,,traced,,yes,,,,0x58e9a4,y,known
+isSafe,ESBasePlugin,,53,25,3:52 4:1,3,4,traced,,yes,ESBasePlugin,0x4afd38,,0x4af418,y,known
+isShutdown,ESBasePlugin,isShutdown( vehicle );,9,3,1:9,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af2b3,y,known
+isVirtualFS,GFXPlugin,isVirtualFS: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5997b4,y,known
+joinServer,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af79f,y,known
+killChannel,ChatPlugin,,30,16,1:30,1,1,traced,,yes,ChatPlugin,0x54e1d4,,0x54e1b7,y,known
+lightTerrain,TerrainPlugin,lightTerrain: objectName [minx miny maxx maxy],1,1,1:1,,,,,yes,TerrainPlugin,0x5a4498,,0x5a4490,y,known
+listDevices,GFXPlugin,,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599883,y,known
+listHostilities,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af57d,y,known
+listInputDevices,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+listObjects,,,0,0,,,,,,yes,,,,0x58e9e0,y,known
+listToolButtons,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0b2b,0x5a0687,y,known
+listToolWindows,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0b54,0x5a069c,y,known
+listVolumes,,,0,0,,,,,,yes,,,,0x58e9cc,y,known
+loadExplosionTables,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4aefbf,y,known
+loadMissionSoundVolume,ESBasePlugin,loadMissionSoundVolume();,1,1,0:1,0,0,usage,,yes,ESBasePlugin,0x4afd38,,0x4af7de,y,known
+loadObject,,,2,2,2:2,,,,,yes,,,,0x58e968,y,known
+loadSinglePlayMission,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af5bc,y,known
+loadSky,SkyPlugin,,0,0,,,,,,no,SkyPlugin,0x697984,,,n,unknown
+loadTerrain,,,0,0,,,,,,yes,TerrainPlugin,0x5a4498,,0x5a4427,y,known
+localMessageBox,ESBasePlugin,localMessageBox( mesg );,0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af3ee,y,known
+localNavIgnoreEverything,HercPlugin,"localNavIgnoreEverything(%object, t/f); causes %object to ignore all obsticles",0,0,,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a521b,y,known
+localNavIgnoreObject,HercPlugin,localNavIgnoreObject(%object);,0,0,,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a5206,y,known
+lockUserInput,ESBasePlugin,lockUserInput(<true / false>);,2,2,1:2,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af9c1,y,known
+lockWindowSize,GFXPlugin,lockWindowSize: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5998d7,y,known
+logPacketStats,NetPlugin,,0,0,,,,,,yes,NetPlugin,0x59b0ec,0x59b138,,y,known
+LS::addCommand,LSPlugin,,55,1,1:55,,,,,no,LSPlugin,,,,n,unknown
+LS::addRule,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::addTerrainTexture,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::addTerrainType,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::ApplyLandScape,LSPlugin,,2,2,0:2,,,,,no,LSPlugin,,,,n,unknown
+LS::ApplyTextures,LSPlugin,,2,2,0:2,,,,,no,LSPlugin,,,,n,unknown
+LS::Create,LSPlugin,,1,1,0:1,,,,,no,LSPlugin,,,,n,unknown
+LS::createGridFile,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::Editor,LSPlugin,,1,1,1:1,,,,,no,LSPlugin,,,,n,unknown
+LS::flushCommands,LSPlugin,,2,2,0:2,,,,,no,LSPlugin,,,,n,unknown
+LS::flushRules,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::flushTextures,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::flushTypes,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::parseCommands,LSPlugin,,2,2,0:2,,,,,no,LSPlugin,,,,n,unknown
+LS::Rules,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::Script,LSPlugin,,0,0,,,,,,no,LSPlugin,,,,n,unknown
+LS::Textures,LSPlugin,,1,1,2:1,,,,,no,LSPlugin,,,,n,unknown
+ME::CameraToObject,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::CopySelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::Create,FearMissionPlugin,,1,1,1:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::CreateGroup,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::CreateObject,FearMissionPlugin,ME::CreateObject: failed on addObject,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::CutSelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::DeleteSelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::DropSelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::DuplicateSelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::GetConsoleOptions,FearMissionPlugin,,3,1,0:3,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::GotoBookmark,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::MissionLight,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::ObjectToCamera,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::ObjectToSC,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::onSelected,FearMissionPlugin,,1,1,2:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::onSelectionCleared,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::onUnselected,FearMissionPlugin,,1,1,2:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::onUseTerrainGrid,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::PasteFile,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::PasteSelection,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::PlaceBookmark,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::RebuildCommandMap,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::Redo,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::RegisterType,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::Save,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::SetDefaultPlaceMask,FearMissionPlugin,,1,1,1:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::SetGrabMask,FearMissionPlugin,,1,1,1:1,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::SetPlaceMask,FearMissionPlugin,,0,0,,,,,,no,FearMissionPlugin,,,,n,unknown
+ME::Undo,FearMissionPlugin,,1,1,0:1,,,,,no,FearMissionPlugin,,,,n,unknown
+messageBox,ESBasePlugin,"messageBox( id, mesg ); - id of 0 implies broadcast",7,4,2:7,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af3d9,y,known
+messageCanvasDevice,GFXPlugin,messageCanvasDevice: simCanvasName string,1,1,3:1,,,,,yes,GFXPlugin,0x599a14,,0x5998ad,y,known
+MissionAddObject,MissionPlugin,MissionAddObject: Must call MissionCreate first,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+MissionBriefEcho,DynamicDataPlugin,MissionBriefEcho(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x550502,0x54f46e,y,known
+MissionBriefFlush,DynamicDataPlugin,MissionBriefFlush(),1,1,0:1,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x5504d5,0x54f459,y,known
+MissionBriefLoad,DynamicDataPlugin,MissionBriefLoad(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x5504a8,0x54f444,y,known
+MissionCreateObject,MissionPlugin,MissionCreateObject: failed argument list,1,1,4:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+missionEndConditionMet,ESBasePlugin,,0,0,,,,,,no,ESBasePlugin,0x4afd38,,0x4af0bb,y,unknown
+missionLoadObjectPersist,MissionPlugin,missionLoadObjectPersist: parentobj filename,1,1,2:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+MissionLoadObjects,MissionPlugin,MissionLoadObjects fileName.mis,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+MissionObjectList::AddDisplayGroup,MEObjectList,,2,1,2:2,,,,,no,,,,,n,unknown
+MissionObjectList::Apply,MEObjectList,,1,1,0:1,,,,,no,,,,,n,unknown
+MissionObjectList::ClearDisplayGroups,MEObjectList,,2,2,0:2,,,,,no,,,,,n,unknown
+MissionObjectList::ClearSelection,MEObjectList,,0,0,,,,,,no,,,,,n,unknown
+MissionObjectList::ExpandToObject,MEObjectList,,0,0,,,,,,no,,,,,n,unknown
+MissionObjectList::Inspect,MEObjectList,,5,1,2:5,,,,,no,,,,,n,unknown
+MissionObjectList::SelectObject,MEObjectList,,0,0,,,,,,no,,,,,n,unknown
+MissionObjectList::SetSelMode,MEObjectList,,1,1,1:1,,,,,no,,,,,n,unknown
+MissionObjectList::UnselectObject,MEObjectList,,0,0,,,,,,no,,,,,n,unknown
+missionObjStatus,ESBasePlugin,"missionObjStatus() returns ""ALL_COMPLETED"", ""ONE_OR_MORE_FAILED"", ""IN_PROGRESS"", ""NO_PRIMARY_OBJS""",6,3,0:6,0,0,usage,,yes,ESBasePlugin,0x4afd38,,0x4af5a7,y,known
+MissionRegObject,MissionPlugin,MissionRegObject: Must call MissionCreate first,577,1,1:4 2:39 5:18 6:292 7:221 9:2 16:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+MissionRegTerrain,MissionPlugin,MissionRegTerrain: Must call MissionCreate first,30,1,5:30,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+MissionRegType,MissionPlugin,MissionRegType: Must call MissionCreate first,5,1,2:5,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+missionSaveObjectPersist,MissionPlugin,"missionSaveObjectPersist: objName, fileName",1,1,2:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+missionSetAutoSaveInterval,MissionPlugin,missionSetAutoSaveInterval: < minutes > - 0 to turn off,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+missionSetAutoSaveName,MissionPlugin,missionSetAutoSaveName: < autosave.mis >,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+missionUndoMoveRotate,MissionPlugin,missionUndoMoveRotate: must call MissionCreate first,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+mountInfo1,DatPlugin,,27,1,7:27,,,,,yes,DatPlugin,0x41092c,,0x4104bc,y,known
+mountInfo2,DatPlugin,,27,1,6:27,,,,,yes,DatPlugin,0x41092c,,0x4104d1,y,known
+net::kick,NetPlugin,,1,1,2:1,,,,,yes,NetPlugin,0x59b0ec,0x59b30b,,y,known
+netStats,NetPlugin,,0,0,,,,,,yes,NetPlugin,0x59b0ec,0x59b4cb,,y,known
+newActionMap,SimInputPlugin,,11,10,1:11,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+newAmplifier,DatPlugin,,1,1,3:1,,,,,yes,DatPlugin,0x41092c,,0x41060c,y,known
+newArmor,DatPlugin,,6,1,11:6,,,,,yes,DatPlugin,0x41092c,,0x4106b4,y,known
+newBattery,DatPlugin,,1,1,3:1,,,,,yes,DatPlugin,0x41092c,,0x410732,y,known
+newBeam,DatPlugin,,18,1,32:13 33:5,,,,,yes,DatPlugin,0x41092c,,0x410468,y,known
+newBomb,DatPlugin,,3,1,19:3,,,,,yes,DatPlugin,0x41092c,,0x410492,y,known
+newBooster,DatPlugin,,2,1,6:2,,,,,yes,DatPlugin,0x41092c,,0x41064b,y,known
+newBullet,DatPlugin,,7,1,23:4 24:3,,,,,yes,DatPlugin,0x41092c,,0x410429,y,known
+newCapacitor,DatPlugin,,2,1,5:2,,,,,yes,DatPlugin,0x41092c,,0x410621,y,known
+newClient,,,0,0,,,,,,yes,,,,0x58ea94,y,known
+newCloak,DatPlugin,,2,1,6:2,,,,,yes,DatPlugin,0x41092c,,0x410675,y,known
+newComponent,DatPlugin,,765,72,5:765,,,,,yes,DatPlugin,0x41092c,,0x410357,y,known
+newComputer,DatPlugin,,6,1,8:6,,,,,yes,DatPlugin,0x41092c,,0x410636,y,known
+newConfiguration,DatPlugin,,756,71,3:756,,,,,yes,DatPlugin,0x41092c,,0x41036c,y,known
+newDrone,DatPlugin,,1,1,1:1,,,,,yes,DatPlugin,0x41092c,,0x4100f6,y,known
+newECM,DatPlugin,,4,1,6:4,,,,,yes,DatPlugin,0x41092c,0x417bf0,0x410708,y,known
+newEnergy,DatPlugin,,9,1,24:6 25:3,,,,,yes,DatPlugin,0x41092c,,0x410453,y,known
+newEngine,DatPlugin,,32,1,4:32,,,,,yes,DatPlugin,0x41092c,,0x4104e6,y,known
+newFlyer,DatPlugin,,1,1,1:1,,,,,yes,DatPlugin,0x41092c,,0x4101b3,y,known
+newFormation,DatPlugin,,102,44,4:1 7:4 10:33 13:49 16:7 19:2 22:2 25:1 28:2 31:1,,,,,yes,DatPlugin,0x41092c,,0x410747,y,known
+newHardPoint,DatPlugin,,171,55,11:171,,,,,yes,DatPlugin,0x41092c,,0x4102ee,y,known
+newHardPointExt,DatPlugin,,27,1,11:27,,,,,yes,DatPlugin,0x41092c,,0x410318,y,known
+newHerc,DatPlugin,,1,1,2:1,,,,,yes,DatPlugin,0x41092c,,0x40ff3d,y,known
+newInputManager,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+newMine,DatPlugin,,3,1,25:3,,,,,yes,DatPlugin,0x41092c,,0x41047d,y,known
+newMissile,DatPlugin,,9,1,35:9,,,,,yes,DatPlugin,0x41092c,,0x41043e,y,known
+newMissionGroup,MissionPlugin,newMissionGroup MissionGroup already exists,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+newModulator,DatPlugin,,1,1,3:1,,,,,yes,DatPlugin,0x41092c,0x4185f3,0x4105f7,y,known
+newMountable,DatPlugin,,6,1,2:6,,,,,yes,DatPlugin,0x41092c,,0x4104a7,y,known
+newMountPoint,DatPlugin,newMountPoint: vehicle already has the max # of mount points (%d),501,71,4:357 5:14 6:5 10:1 11:1 16:55 17:6 19:61 20:1,,,,,yes,DatPlugin,0x41092c,,0x410303,y,known
+newMovPlay,MovPlayPlugin,newMovPlay <objId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59ac10,0x59ab38,y,known
+newNavigation,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aeed8,y,known
+newObject,,,51,7,2:19 3:20 4:1 5:3 7:1 8:1 9:2 10:1 13:1 15:2,2,,traced,,yes,,,,0x58e9f4,y,known
+newReactor,DatPlugin,,12,1,4:12,,,,,yes,DatPlugin,0x41092c,,0x410579,y,known
+newRedbook,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bb9c,0x59b5e1,y,known
+newRepair,DatPlugin,,1,1,4:1,,,,,yes,DatPlugin,0x41092c,,0x410660,y,known
+newSensor,DatPlugin,,18,1,2:18,,,,,yes,DatPlugin,0x41092c,,0x410525,y,known
+newServer,,,3,3,0:3,,,,,yes,,,,0x58eaa8,y,known
+newSfx,SoundFXPlugin,,1,1,0:1,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f173,0x59ef1d,y,known
+newShield,DatPlugin,,16,1,5:16,,,,,yes,DatPlugin,0x41092c,0x418503,0x4105b8,y,known
+newTank,DatPlugin,,1,1,2:1,,,,,yes,DatPlugin,0x41092c,,0x41000f,y,known
+newTerrain,,,0,0,,,,,,yes,TerrainPlugin,0x5a4498,,0x5a43fd,y,known
+newTerrainParam,,,0,0,,,,,,yes,TerrainPlugin,0x5a4498,,0x5a4412,y,known
+newThermal,DatPlugin,,1,1,6:1,,,,,yes,DatPlugin,0x41092c,0x417d7c,0x41071d,y,known
+newToolStrip,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0b02,0x5a0672,y,known
+newToolWindow,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0ad9,0x5a065d,y,known
+newTurret,DatPlugin,,34,1,1:34,,,,,yes,DatPlugin,0x41092c,,0x4102af,y,known
+newWeapon,DatPlugin,,64,1,6:9 7:55,,,,,yes,DatPlugin,0x41092c,,0x410381,y,known
+nextRes,GFXPlugin,nextRes: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5997c9,y,known
+nightVision,HercPlugin,,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4ed3,y,known
+notifyMissionEnd,ESBasePlugin,NotifyMissionEnd <SimTag/Text>,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af0d0,y,known
+objectsWithinRadius,ESBasePlugin,objectsWithinRadius: (object-id) x y radius,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af679,y,known
+openFile,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0ecc,0x5a086a,y,known
+openMovie,MovPlayPlugin,"openMovie <movObjId> <avi, mpg, mov file>",0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59acbd,0x59ab4d,y,known
+orbitCamera,ESBasePlugin,orbitCamera objName,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aee6f,y,known
+orbitPlayer,HercPlugin,"orbitPlayer(dist, az, inc)",0,0,,3,3,usage,,yes,HercPlugin,0x4a5268,,0x4a508c,y,known
+order,HercPlugin,"Order: too few arguments. Order( obj, order, [params] );",1454,53,2:14 3:1414 4:26,2,,traced,,yes,HercPlugin,0x4a5268,0x4a61fc,0x4a4ee8,y,known
+orderSquadMate,HercPlugin,,21,2,2:2 3:18 5:1,2,,traced,,yes,HercPlugin,0x4a5268,,0x4a4efd,y,known
+pauseMovie,MovPlayPlugin,pauseMovie <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59af17,0x59abb6,y,known
+Pick,ESBasePlugin,pick() no objects to pick from,141,22,1:128 2:5 3:3 5:2 6:3,1,,traced,,yes,ESBasePlugin,0x4afd38,,0x4af7f3,y,known
+PickStaticShape,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af81d,y,known
+PickVehicle,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af808,y,known
+playAnimSequence,ESBasePlugin,playAnimSequence: shape-id seq-num [forward(t/f)],28,12,2:8 3:20,,,,,yes,ESBasePlugin,0x4afd38,,0x4af5fb,y,known
+playDemo,NetPlugin,PlayDemo: no CSDelegate.,0,0,,,,,,yes,NetPlugin,0x59b0ec,0x59b443,,y,known
+PlayerDropNavMarker,ESBasePlugin,"playerDropNavMarker(x,y)",0,0,,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af64f,y,known
+playerFocusCamera,ESBasePlugin,,5,1,1:5,,,,,yes,ESBasePlugin,0x4afd38,,0x4af0e5,y,known
+playerList,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aefe9,y,known
+playerManager::getPlayer,ESBasePlugin,playerManager::getPlayer(index),0,0,,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af457,y,known
+playerManager::getPlayerCount,ESBasePlugin,,13,5,0:13,,,,,yes,ESBasePlugin,0x4afd38,,0x4af442,y,known
+playerManager::getPlayerNum,ESBasePlugin,playerManager::getPlayerNum(index),14,5,1:14,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af46c,y,known
+playerManager::playerNumToVehicleId,ESBasePlugin,playerManager::playerNumToVehicleId(playerNum),40,29,1:40,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af496,y,known
+playerManager::vehicleIdToPlayerNum,ESBasePlugin,playerManager::vehicleIdToPlayerNum(vehicleId),102,36,1:102,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af481,y,known
+players,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aefd4,y,known
+playMovie,MovPlayPlugin,playMovie <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59adc4,0x59ab77,y,known
+playMovieToComp,MovPlayPlugin,playMovieToComp <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59ae36,0x59ab8c,y,known
+playSound,ESBasePlugin,"playSound( id, soundName, soundProfile, {,object or (x,y,z position) } );",38,11,3:33 4:3 6:2,3,7,usage,,yes,ESBasePlugin,0x4afd38,,0x4af385,y,known
+playVoice,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af39a,y,known
+Popup::addLine,MEPopup,,8,2,3:8,,,,,no,,,,,n,unknown
+Popup::clear,MEPopup,,8,2,1:8,,,,,no,,,,,n,unknown
+Popup::getSelected,MEPopup,,3,1,1:3,,,,,no,,,,,n,unknown
+Popup::setSelected,MEPopup,,8,2,2:8,,,,,no,,,,,n,unknown
+PopupButton::makeCurrent,MEPopupButton,,1,1,1:1,,,,,no,,,,,n,unknown
+postAction,,,4,1,3:4,,,,,yes,,,,0x58ea1c,y,known
+preLoad,ESBasePlugin,$pref::preLoad,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4af8c5,y,known
+preLoadDTS,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af8ef,y,known
+PreLoadEcho,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af92e,y,known
+PreLoadExplosionTables,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4af919,y,known
+preLoadFile,ESBasePlugin,preLoadFile(<filename>);,62,11,1:62,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af8da,y,known
+preLoadMaterialList,ESBasePlugin,preLoadMaterialList(<filename>);,1,1,1:1,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af904,y,known
+prevRes,GFXPlugin,prevRes: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5997de,y,known
+purgeDebris,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef02,y,known
+purgeResources,,,2,1,0:2,,,,,yes,,,,0x58ea58,y,known
+quit,,,0,0,,,,,,yes,,,,,y,known
+randomfloat,ESBasePlugin,randomFloat( limit );,14,5,2:14,2,2,traced,,yes,ESBasePlugin,0x4afd38,0x4b6797,0x4af31c,y,known
+randomInt,ESBasePlugin,"randomInt( min, max );",230,40,2:230,2,2,usage,,yes,ESBasePlugin,0x4afd38,0x4b6675,0x4af307,y,known
+rbClose,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bbd5,0x59b60b,y,known
+rbEject,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bbe8,0x59b620,y,known
+rbGetStatus,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bbc2,0x59b64a,y,known
+rbGetTrackCount,RedbookPlugin,rbGetTrackCount <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bc58,0x59b65f,y,known
+rbGetTrackInfo,RedbookPlugin,rbGetTrackInfo <obj Id> <track num>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bce2,0x59b674,y,known
+rbGetTrackPosition,RedbookPlugin,rbGetTrackPosition <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bda4,0x59b689,y,known
+rbGetVolume,RedbookPlugin,rbGetVolume <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59c139,0x59b707,y,known
+rbOpen,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bbaf,0x59b5f6,y,known
+rbPause,RedbookPlugin,rbPause <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bf75,0x59b6c8,y,known
+rbPlay,RedbookPlugin,rbPlay <obj Id> <track num>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59be38,0x59b69e,y,known
+rbResume,RedbookPlugin,rbResume <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bff2,0x59b6dd,y,known
+rbRetract,RedbookPlugin,,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bbfb,0x59b635,y,known
+rbSetPlayMode,RedbookPlugin,"rbSetPlayMode <obj Id> <play mode [0=oneshot, 1=loop, 2=continuous]>",0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59c1cd,0x59b71c,y,known
+rbSetVolume,RedbookPlugin,rbSetVolume <obj Id> <volume>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59c06f,0x59b6f2,y,known
+rbStop,RedbookPlugin,rbStop <obj Id>,0,0,,,,,,yes,RedbookPlugin,0x59b72c,0x59bf03,0x59b6b3,y,known
+reactorInfo1,DatPlugin,,12,1,7:12,,,,,yes,DatPlugin,0x41092c,,0x41058e,y,known
+reactorInfo2,DatPlugin,,12,1,6:12,,,,,yes,DatPlugin,0x41092c,,0x4105a3,y,known
+reCalcCRC,TerrainPlugin,,2,1,0:2,,,,,no,TerrainPlugin,0x5a4498,,,n,unknown
+record,ESBasePlugin,already recording,0,0,,,,,client,yes,ESBasePlugin,0x4afd38,,0x4af07c,y,known
+redrop,HercPlugin,,4,2,1:4,,,,server,yes,HercPlugin,0x4a5268,,0x4a4ea9,y,known
+regEqual,ESBasePlugin,"regEqual(<path>,<tag>,<value>);",1,1,3:1,3,3,usage,,no,ESBasePlugin,0x4afd38,,0x4afb65,n,unknown
+registerCdAudioTrack,ESBasePlugin,"registerCdAudioTrack(%trackNo, %trackName)",17,1,2:17,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af8b0,y,known
+regOk,ESBasePlugin,"regOk(<path>,<tag>);",0,0,,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4afb50,y,known
+reloadObject,ESBasePlugin,"reloadObject( targetId, fValue );",11,7,2:11,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af370,y,known
+remoteEval,,,0,0,,2,32,traced,,yes,,,,0x58eae4,y,known
+removeGeneralOrder,ESBasePlugin,removeGeneralOrder(<label>),38,11,1:38,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af6cd,y,known
+removeMissionButton,MissionPlugin,removeMissionButton [buttonName],0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+removeMissionButtons,MissionPlugin,removeMissionButtons: failed to remove button(s),0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+removeSquadOrder,ESBasePlugin,removeSquadOrder(<label>),7,1,1:7,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af6a3,y,known
+renameObject,,,16,1,2:16,,,,,yes,,,,0x58eb0c,y,known
+resetGhostManager,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4aee1b,y,known
+resetLastHitBy,ESBasePlugin,resetLastHitBy(vehicleId);,4,1,1:4,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa54,y,known
+resetPlayerManager,ESBasePlugin,,2,2,0:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4aee06,y,known
+resetSimTimer,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,0x4b030d,0x4aee30,y,known
+resetUpdateRegion,GFXPlugin,resetUpdateRegion: simCanvasName,0,0,,,,,,no,GFXPlugin,0x599a14,,0x59982f,n,unknown
+roundingErrorTest,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af943,y,known
+saveActionMap,SimInputPlugin,saveactionMap filename.cs mapname1 {mapname2 ...},0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+saveFileAs,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0eee,0x5a087f,y,known
+saveInputDeviceInfo,SimInputPlugin,,0,0,,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+saveTerrain,TerrainPlugin,saveTerrain: objectName volumeName,2,2,2:2,,,,,yes,TerrainPlugin,0x5a4498,,0x5a443c,y,known
+say,ChatPlugin,,354,62,3:147 4:197 5:9 6:1,3,,traced,,yes,ChatPlugin,0x54e1d4,0x54e229,0x54e178,y,known
+say3D,ChatPlugin,"say3D(to, channel, ""message"", wav, profileid, [{x,y,z} | {simObject}] );",1,1,8:1,5,8,usage,,yes,ChatPlugin,0x54e1d4,,0x54e18d,y,known
+scanXEcho,DynamicDataPlugin,scanXEcho(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x5503b1,0x54f3db,y,known
+scanXFlush,DynamicDataPlugin,scanXFlush(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x550384,0x54f3c6,y,known
+scanXLoad,DynamicDataPlugin,scanXLoad(<filename>),0,0,,1,1,usage,,yes,DynamicDataPlugin,0x5500c0,0x550314,0x54f39c,y,known
+scanXWrite,DynamicDataPlugin,scanXWrite(<dest filename>,2,1,1:2,,,,,yes,DynamicDataPlugin,0x5500c0,0x550346,0x54f3b1,y,known
+schedule,,,1539,62,1:1 2:1538,2,3,traced,,yes,,,,0x58eb34,y,known
+screenShot,GFXPlugin,,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5997f3,y,known
+sensorInfo1,DatPlugin,,18,1,7:18,,,,,yes,DatPlugin,0x41092c,,0x41053a,y,known
+sensorInfo2,DatPlugin,,18,1,6:18,,,,,yes,DatPlugin,0x41092c,,0x41054f,y,known
+sensorMode,DatPlugin,,36,1,13:36,,,,,yes,DatPlugin,0x41092c,,0x410564,y,known
+serverInitScoreBoard,ESBasePlugin,,6,4,0:6,,,,server,yes,ESBasePlugin,0x4afd38,,0x4af3af,y,known
+serverResetScores,ESBasePlugin,,2,2,0:2,,,,server,yes,ESBasePlugin,0x4afd38,,0x4af3c4,y,known
+setAnimSequence,ESBasePlugin,setAnimSequence: shape-id seq-num pos,4,2,3:4,,,,,yes,ESBasePlugin,0x4afd38,,0x4af625,y,known
+setButtonHelp,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0c21,0x5a076e,y,known
+setChannel,ChatPlugin,,0,0,,3,3,traced,,yes,ChatPlugin,0x54e1d4,,0x54e1a2,y,known
+setCombatCamera,HercPlugin,"setCombatCamera(object0, object1, L | R, angle",0,0,,,,,server,yes,HercPlugin,0x4a5268,,0x4a4ff9,y,known
+setCursor,SimGui::Plugin,,1,1,2:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1e36,0x5c12a8,y,known
+setDominantCamera,HercPlugin,"setDominantCamera(object0, object1, [ x, y, z ]",11,9,2:9 5:2,,,,server,yes,HercPlugin,0x4a5268,,0x4a500e,y,known
+setDropPodParams,ESBasePlugin,"setDropPodParams(dir.x,dir.y,dir.z,[dropHeight],[dropSpeed],[dropNearDist]);",6,6,4:3 6:3,3,6,usage,,yes,ESBasePlugin,0x4afd38,,0x4aef56,y,known
+setFlybyCamera,HercPlugin,"setFlybyCamera(object, [ cameraOffsetX, Y, Z, objectOffsetX, Y, Z]",2,2,4:2,,,,server,yes,HercPlugin,0x4a5268,,0x4a5023,y,known
+setFSResolution,GFXPlugin,setFSResolution: simCanvasName CxC,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x59979f,y,known
+setFullscreenDevice,GFXPlugin,setFullscreenDevice: simCanvasName deviceName,1,1,2:1,,,,,yes,GFXPlugin,0x599a14,,0x599859,y,known
+setFullscreenMode,GFXPlugin,setFullscreenMode: simCanvasName (true/false),0,0,,,,,,yes,GFXPlugin,0x599a14,,0x59978a,y,known
+setGameInfo,ESBasePlugin,setGameInfo(mesg);,11,9,1:11,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4af78a,y,known
+setGamma,GFXPlugin,setGamma: simCanvasName gammaValue,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599844,y,known
+setHercOwner,HercPlugin,,48,15,2:48,,,,,yes,HercPlugin,0x4a5268,,0x4a4fba,y,known
+setHostile,ESBasePlugin,,22,9,1:8 2:14,,,,server,yes,ESBasePlugin,0x4afd38,,0x4af568,y,known
+setHudChatDisplayType,ESBasePlugin,setHudChatDisplayType(<Type ID>);,1,1,1:1,1,1,usage,,yes,ESBasePlugin,0x4afd38,,,y,known
+setHudLabel,ESBasePlugin,"setHudLabel(index, txt, posX, posY, visible);",0,0,,5,5,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa2a,y,known
+setHudMapViewOffset,ESBasePlugin,"setHudMapViewOffset(originX, originY);",2,2,2:2,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af775,y,known
+setHudTimer,ESBasePlugin,setHudTimer: elapse direction header timerSet [playerId],24,10,4:19 5:5,4,5,traced,,yes,ESBasePlugin,0x4afd38,,0x4af5e6,y,known
+setMainWindow,ToolPlugin,,2,2,1:2,,,,,yes,ToolPlugin,0x5a0a48,0x5a0e0d,0x5a0801,y,known
+setMissionButtonChecked,MissionPlugin,setMissionButtonChecked [name] [true|false],0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+setMissionButtonEnabled,MissionPlugin,setMissionButtonEnabled [name] [true|false],0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
+setNavMarker,ESBasePlugin,"setNavMarker(markerId,active)",147,32,2:58 3:89,2,3,traced,,yes,ESBasePlugin,0x4afd38,,0x4af63a,y,known
+setObjectId,,,0,0,,,,,,yes,,,,0x58eb20,y,known
+setOrbitCamera,HercPlugin,"setOrbitCamera(object, [ distance, azimuthDegrees, incidenceDegrees ])",3,3,1:1 3:1 4:1,1,4,usage,server,yes,HercPlugin,0x4a5268,,0x4a5062,y,known
+setPilotId,HercPlugin,"SetPilotId( vehicleId, pilotId );",0,0,,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a4fcf,y,known
+setPlayerCamera,HercPlugin,,1,1,0:1,,,,server,yes,HercPlugin,0x4a5268,,0x4a504d,y,known
+setPosition,ESBasePlugin,setPosition objName x y z [zrot [xrot]],105,28,4:105,4,6,traced,,yes,ESBasePlugin,0x4afd38,,0x4aee45,y,known
+setScreenShotSeq,GFXPlugin,,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599808,y,known
+setShapeVisibility,HercPlugin,setShapeVisibility id t/f,24,6,2:24,,,,,yes,HercPlugin,0x4a5268,,0x4a4f66,y,known
+setSkyMaterialListTag,SkyPlugin,,8,4,1:8,,,,,yes,SkyPlugin,0x697984,,,y,known
+setStarsVisibility,SkyPlugin,,8,3,1:8,,,,,yes,SkyPlugin,0x697984,,,y,known
+setStaticShapeLongName,ESBasePlugin,"setStaticShapeLongName(shapeId, string)",1,1,2:1,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af9ac,y,known
+setStaticShapeShortName,ESBasePlugin,"setStaticShapeShortName(shapeId, string)",8,2,2:8,2,2,usage,,yes,ESBasePlugin,0x4afd38,,0x4af997,y,known
+setStatusField,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0d92,0x5a07c2,y,known
+setTeam,ESBasePlugin,"setTeam( id/name, team );",34,11,2:34,2,2,usage,server,yes,ESBasePlugin,0x4afd38,,0x4af235,y,known
+setTerrainContainer,TerrainPlugin,setTerrainContainer NEEDS: objectName Gravity Drag Height,1,1,4:1,,,,,yes,TerrainPlugin,0x5a4498,,0x5a447b,y,known
+setTerrainDetail,TerrainPlugin,setTerrainDetail: objectName perspectiveDist screenSquareSize,3,3,3:3,,,,,yes,TerrainPlugin,0x5a4498,,0x5a4466,y,known
+setTerrainVisibility,TerrainPlugin,setTerrainVisibility: objectName visibleDist hazeDist hazeVerticalMin hazeVerticalMax,2,2,5:2,,,,,yes,TerrainPlugin,0x5a4498,,0x5a4451,y,known
+setToolCommand,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0bf8,0x5a0759,y,known
+setToolWinPos,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0d17,0x5a0705,y,known
+setTowerCamera,HercPlugin,"setTowerCamera(object, cameraPositionX, Y, Z, [ objectOffsetX, Y, Z]",5,4,4:4 7:1,,,,server,yes,HercPlugin,0x4a5268,,0x4a5038,y,known
+setTurretOwner,HercPlugin,,0,0,,,,,,yes,HercPlugin,0x4a5268,0x4a5b08,0x4a4fa5,y,known
+setVehicleRadarVisible,HercPlugin,"setVehicleRadarVisible(%object, true | false)",66,7,2:66,2,2,usage,,yes,HercPlugin,0x4a5268,,0x4a4fe4,y,known
+setVehicleSpecialIdentity,HercPlugin,setVehicleSpecialIdentity id on/off [Yellow/B/R/P],8,4,2:3 3:5,,,,,yes,HercPlugin,0x4a5268,,0x4a4f3c,y,known
+setWidescreen,ESBasePlugin,setWidescreen(<bool>);,15,15,1:15,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa15,y,known
+setWindowedDevice,GFXPlugin,setWindowedDevice: simCanvasName deviceName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x59986e,y,known
+setWindowSize,GFXPlugin,setWindowSize: simCanvasName width height,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5998c2,y,known
+setWindowTitle,,,1,1,1:1,,,,,yes,,,,0x58eb5c,y,known
+sfxAdd2DProfile,SoundFXPlugin,"sfxAdd2DProfile( id, baseVolume, [flags] )",4,1,2:2 3:1 4:1,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f633,0x59ef71,y,known
+sfxAdd3DProfile,SoundFXPlugin,"sfxAdd3DProfile( id, baseVolume, minDist, maxDist, [coneVolume, coneInside, coneOutside, vector.x, vector.y, vector.z,] [flags]",12,1,4:8 5:4,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f7c1,0x59ef86,y,known
+sfxAddPair,SoundFXPlugin,"sfxAddPair( id, profileId, wav_name. [0.0-1.0 priority] )",228,1,3:228,3,4,usage,,yes,SoundFXPlugin,0x59f0e8,0x59fa87,0x59ef9b,y,known
+sfxClose,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f370,0x59ef47,y,known
+sfxGetFormat,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f57c,0x59f06d,y,known
+sfxGetMaxBuffers,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x5a01ee,0x59f0ac,y,known
+sfxMute,SoundFXPlugin,sfxMute( true/false );,0,0,,1,1,usage,,yes,SoundFXPlugin,0x59f0e8,0x59ffd5,0x59f004,y,known
+sfxOpen,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f2ce,0x59ef32,y,known
+sfxPlay,SoundFXPlugin,sfxPlay handle = %d,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59fb8c,0x59efda,y,known
+sfxQuery,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f3f5,0x59ef5c,y,known
+sfxRemovePair,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x5a025e,0x59efc5,y,known
+sfxRemoveProfile,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x5a025e,0x59efb0,y,known
+sfxSetFormat,SoundFXPlugin,sfxSetFormat kHz bits bool(stereo),1,1,3:1,,,,,yes,SoundFXPlugin,0x59f0e8,0x59f4a6,0x59f058,y,known
+sfxSetListenerPosition,SoundFXPlugin,sfxSetListenerPosition x y z,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x5a006b,0x59f043,y,known
+sfxSetMaxBuffers,SoundFXPlugin,,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x5a0168,0x59f097,y,known
+sfxSetPan,SoundFXPlugin,sfxSetPan id fPan(-1.0 to +1.0),0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59ff02,0x59f02e,y,known
+sfxSetPosition,SoundFXPlugin,sfxSetPosition id x y z,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59fdd3,0x59f019,y,known
+sfxSetVolume,SoundFXPlugin,sfxSetVolume float {SFX_HANDLE},0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59fcdd,0x59f082,y,known
+sfxStop,SoundFXPlugin,sfxStop id,0,0,,,,,,yes,SoundFXPlugin,0x59f0e8,0x59fc49,0x59efef,y,known
+shieldInfo1,DatPlugin,,16,1,7:16,,,,,yes,DatPlugin,0x41092c,,0x4105cd,y,known
+shieldInfo2,DatPlugin,,16,1,6:16,,,,,yes,DatPlugin,0x41092c,,0x4105e2,y,known
+showLowerStars,SkyPlugin,,0,0,,,,,,yes,SkyPlugin,0x697984,,,y,known
+showMem,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,0x4b1713,0x4aeeed,y,known
+showToolWin,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0c73,0x5a06c6,y,known
+showToolWinAll,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0cee,0x5a06db,y,known
+showVersion,ESBasePlugin,,1,1,0:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af553,y,known
+simTreeAddSet,SimTreePlugin,simTreeAddSet: TreeName TargetSimSet [TargetSimSet...],2,1,2:2,,,,,yes,SimTreePlugin,0x59e8c8,0x59eb5f,0x59e882,y,known
+simTreeCreate,SimTreePlugin,simTreeCreate: TreeName parentWindowName [Server|Client],2,1,2:1 3:1,,,,,yes,SimTreePlugin,0x59e8c8,0x59e903,0x59e86d,y,known
+simTreeRegBitmaps,SimTreePlugin,simTreeRegBitmaps: TreeName bitmap1.bmp [bitmapn.bmp] ...,10,2,3:10,,,,,yes,SimTreePlugin,0x59e8c8,0x59ec7d,0x59e897,y,known
+simTreeRegClass,SimTreePlugin,,10,2,4:10,,,,,yes,SimTreePlugin,0x59e8c8,0x59ee10,0x59e8ac,y,known
+simTreeRegScript,SimTreePlugin,simTreeRegScript: TreeName menuText scriptName,16,1,1:2 3:14,,,,,yes,SimTreePlugin,0x59e8c8,0x59ee84,0x59e8c1,y,known
+smoothCameraPath,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aee84,y,known
+snow,ESBasePlugin,snow: intensity [wind-x wind-y],0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aef6b,y,known
+sqrt,,,2,1,1:2,,,,,yes,,,,,y,known
+SquadVictoryYell,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af70c,y,known
+squawkChatEnabled,ESBasePlugin,,1,1,1:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af736,y,known
+squawkEnabled,ESBasePlugin,"squawkEnabled( squadmateId, t/f );",6,4,1:4 2:2,,,,,yes,ESBasePlugin,0x4afd38,,0x4af721,y,known
+stopAnimSequence,ESBasePlugin,stopAnimSequence: shape-id seq-num,8,2,2:8,,,,,yes,ESBasePlugin,0x4afd38,,0x4af610,y,known
+stopMovie,MovPlayPlugin,stopMovie <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59aea8,0x59aba1,y,known
+stopPlayerVehicle,ESBasePlugin,stopPlayerVehicle(<Player ID>);,2,1,1:2,1,1,usage,,yes,ESBasePlugin,0x4afd38,,0x4afa93,y,known
+storeObject,,,1,1,2:1,,,,,yes,,,,0x58e97c,y,known
+strAlign,ESBasePlugin,"strAlign(width, left/right, string)",6,1,3:6,3,3,usage,,yes,ESBasePlugin,0x4afd38,,0x4af53e,y,known
+strcat,,,115,21,2:72 3:35 4:1 5:4 9:2 12:1,1,,traced,,yes,,,,,y,known
+strlen,ESBasePlugin,,1,1,1:1,,,,,yes,ESBasePlugin,0x4afd38,,0x4af529,y,known
+swapSurfaces,GFXPlugin,swapSurfaces: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599760,y,known
+tagGetString,ESBasePlugin,tagGetString id,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aeeae,y,known
+tankAI,DatPlugin,,19,19,4:19,,,,,yes,DatPlugin,0x41092c,,0x4100cc,y,known
+tankAnim,DatPlugin,,19,19,2:19,,,,,yes,DatPlugin,0x41092c,,0x41008d,y,known
+TankBase,DatPlugin,,19,19,8:19,,,,,yes,DatPlugin,0x41092c,,0x410024,y,known
+TankColl,DatPlugin,,19,19,4:19,,,,,yes,DatPlugin,0x41092c,,0x410078,y,known
+TankCpit,DatPlugin,,19,19,3:19,,,,,yes,DatPlugin,0x41092c,,0x410063,y,known
+TankPos,DatPlugin,,19,19,4:19,,,,,yes,DatPlugin,0x41092c,,0x410039,y,known
+TankRot,DatPlugin,,19,19,4:19,,,,,yes,DatPlugin,0x41092c,,0x41004e,y,known
+tankSlide,DatPlugin,,3,3,1:3,,,,,yes,DatPlugin,0x41092c,0x416516,0x4100b7,y,known
+tankSound,DatPlugin,,19,19,2:19,,,,,yes,DatPlugin,0x41092c,,0x4100a2,y,known
+targetPrimaryCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50b6,y,known
+targetSecondaryCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50cb,y,known
+Ted::addNamedSelection,TedPlugin,< name >,0,0,,,,,,yes,,,,,part,known
+Ted::assignMatList,TedPlugin,< material list file >,0,0,,,,,,yes,,,,,part,known
+Ted::attachToTerrain,TedPlugin,<terrain name>,3,3,0:3,,,,,yes,,,,,n,known
+Ted::clearFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,yes,,,,,n,known
+Ted::clearPinMaps,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::clearSelect,TedPlugin,,0,0,,,,,,yes,,,,,n,known
+Ted::close,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::copy,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::floatPaste,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::floatSelection,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::focus,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::forceTerrainType,TedPlugin,,0,0,,,,,,yes,,,,,n,known
+Ted::getActionName,TedPlugin,<action index>,6,2,1:6,,,,,yes,,,,,n,known
+Ted::getBrushDetail,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::GetConsoleOptions,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::getLButtonActionIndex,TedPlugin,,1,1,0:1,,,,,no,,,,,n,unknown
+Ted::getMaterialCount,TedPlugin,,1,1,0:1,,,,,no,,,,,n,unknown
+Ted::getMaterialIndex,TedPlugin,,1,1,0:1,,,,,no,,,,,n,unknown
+Ted::getMaterialName,TedPlugin,<material index>,1,1,1:1,,,,,no,,,,,n,unknown
+Ted::getMaxBrushDetail,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::getNumActions,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::getNumTerrainTypes,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::getRButtonActionIndex,TedPlugin,,0,0,,,,,,no,,,,,n,unknown
+Ted::getTerrainType,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::getTerrainTypeName,TedPlugin,< index >,1,1,1:1,,,,,yes,,,,,n,known
+Ted::getWorldName,TedPlugin,,1,1,0:1,,,,,no,,,,,n,unknown
+Ted::initTed,TedPlugin,,2,2,0:2,,,,,yes,,,,,n,known
+Ted::isActionMouseable,TedPlugin,<action index>,1,1,1:1,,,,,yes,,,,,n,known
+Ted::listCommands,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::listNamedSelections,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::loadMatList,TedPlugin,< material list file >,0,0,,,,,,yes,,,,,part,known
+Ted::loadPalette,TedPlugin,< palette file >,0,0,,,,,,yes,,,,,part,known
+Ted::loadSelection,TedPlugin,<name>,0,0,,,,,,yes,,,,,part,known
+Ted::mirrorGridBlock,TedPlugin,"<top|bottom|left|right> [x,y - block position]",0,0,,,,,,no,,,,,n,unknown
+Ted::new,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::open,TedPlugin,< filename >,0,0,,,,,,yes,,,,,part,known
+Ted::paste,TedPlugin,< material | height | all >,0,0,,,,,,yes,,,,,part,known
+Ted::processAction,TedPlugin,<action>,1,1,1:1,,,,,yes,,,,,part,known
+Ted::quitTed,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::redo,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::relight,TedPlugin,<hires - bool>,0,0,,,,,,yes,,,,,n,known
+Ted::removeNamedSelection,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::rotate,TedPlugin,,0,0,,,,,,yes,,,,,n,known
+Ted::save,TedPlugin,< filename >,0,0,,,,,,yes,,,,,part,known
+Ted::saveSelection,TedPlugin,<name>,0,0,,,,,,yes,,,,,part,known
+Ted::selectMaterial,TedPlugin,< material index >,0,0,,,,,,yes,,,,,part,known
+Ted::selectNamedSelection,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::setAdjustVal,TedPlugin,< height adjustment >,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setBlockFrameColor,TedPlugin,<color>,0,0,,,,,,yes,,,,,n,known
+Ted::setBlockOutline,TedPlugin,< bool >,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setBrushDetail,TedPlugin,<detail level>,1,1,1:1,,,,,yes,,,,,n,known
+Ted::setBrushPos,TedPlugin,< x > < y >,0,0,,,,,,yes,,,,,n,known
+Ted::setFeather,TedPlugin,<bool>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,yes,,,,,n,known
+Ted::setFlagVal,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,yes,,,,,part,known
+Ted::setHeightVal,TedPlugin,< height >,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setHilightFillColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setHilightFrameColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setHilightShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,yes,,,,,n,known
+Ted::setLButtonAction,TedPlugin,<action>,6,2,1:6,,,,,yes,,,,,n,known
+Ted::setMatIndexVal,TedPlugin,< value >,3,3,1:3,,,,,yes,,,,,n,known
+Ted::setPasteVal,TedPlugin,<material | height | all>,0,0,,,,,,yes,,,,,part,known
+Ted::setPinDetailMax,TedPlugin,< detail level >,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setPinDetailVal,TedPlugin,< detail level >,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setPlanet,TedPlugin,setPlanet( planetName );,0,0,,,,,,no,,,,,n,unknown
+Ted::setRButtonAction,TedPlugin,<action>,5,1,1:5,,,,,yes,,,,,n,known
+Ted::setScaleVal,TedPlugin,,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setSelectFillColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setSelectFrameColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setSelectShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,yes,,,,,n,known
+Ted::setShadowFillColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setShadowFrameColor,TedPlugin,<color>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setShadowShow,TedPlugin,<frame fill outline>,2,2,3:2,,,,,yes,,,,,n,known
+Ted::setSmoothVal,TedPlugin,<smooth value>,2,2,1:2,,,,,yes,,,,,part,known
+Ted::setSnap,TedPlugin,<bool>,2,2,1:2,,,,,yes,,,,,n,known
+Ted::setStatusText,TedPlugin,< pane > < text >,0,0,,,,,,yes,,,,,part,known
+Ted::setTerrainType,TedPlugin,< type index >,1,1,1:1,,,,,yes,,,,,part,known
+Ted::setUndoLimit,TedPlugin,< limit >,0,0,,,,,,yes,,,,,n,known
+Ted::terrainAction,TedPlugin,<action>,0,0,,,,,,no,,,,,n,unknown
+Ted::toggleFlags,TedPlugin,[rotate] [flipx] [flipy] [empty{0-7}] [edit] [all],0,0,,,,,,yes,,,,,n,known
+Ted::undo,TedPlugin,,1,1,0:1,,,,,yes,,,,,n,known
+Ted::unfocus,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::updateToolBar,TedPlugin,,0,0,,,,,,yes,,,,,part,known
+Ted::window,TedPlugin,,2,2,1:2,,,,,yes,,,,,n,known
+testDevice,GFXPlugin,testDevice <deviceName>,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x599898,y,known
+TextList::AddLine,SimGui::Plugin,,2,1,2:2,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c140d,y,known
+TextList::Clear,SimGui::Plugin,,3,1,1:3,,,,,yes,SimGui::Plugin,0x5c1584,0x5c25cb,0x5c13f8,y,known
+toggleFPS,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af124,y,known
+towerCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a510a,y,known
+trace,,,0,0,,,,,,yes,,,,,y,known
+translucentCockpit,DatPlugin,,2,2,0:2,,,,,yes,DatPlugin,0x41092c,,0x41029a,y,known
+TRForceToDebrief,ESBasePlugin,TRForceToDebrief: must be called from a single player training,1,1,1:1,1,1,traced,,yes,ESBasePlugin,0x4afd38,,0x4af6e2,y,known
+TRMissionObjStatus,ESBasePlugin,"TRMissionObjStatus() returns ""ALL_COMPLETED"", ""ONE_OR_MORE_FAILED"", ""IN_PROGRESS""",0,0,,0,0,usage,,yes,ESBasePlugin,0x4afd38,0x4b7bc5,0x4af592,y,known
+turretAI,DatPlugin,,10,1,1:10,,,,,yes,DatPlugin,0x41092c,,0x4102d9,y,known
+turretBase,DatPlugin,,34,1,10:34,,,,,yes,DatPlugin,0x41092c,,0x4102c4,y,known
+unbind,SimInputPlugin,"unbind keyboard[0-n] [make, break] {ctrl, alt, shift} {ascii, key}",2,1,3:2,,,,,yes,SimInputPlugin,0x59c4b4,,,y,known
+unfocus,,,7,2,1:7,,,,,yes,,,,0x58ea44,y,known
+unFocusCamera,ESBasePlugin,,1,1,1:1,,,,,no,ESBasePlugin,0x4afd38,,0x4af10f,n,unknown
+unlockWindowSize,GFXPlugin,unlockWindowSize: simCanvasName,0,0,,,,,,yes,GFXPlugin,0x599a14,,0x5998ec,y,known
+vehicleArtillery,DatPlugin,,3,3,1:3,,,,,yes,DatPlugin,0x41092c,,0x4100e1,y,known
+vehiclePilotable,DatPlugin,,19,19,1:19,,,,,yes,DatPlugin,0x41092c,,0x40fffa,y,known
+violate,HercPlugin,violate must be called from server,2,1,1:2,,,,,yes,HercPlugin,0x4a5268,,0x4a5245,y,known
+warpObject,ESBasePlugin,warpObject objName,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4aee99,y,known
+weaponAmmo,DatPlugin,,38,1,4:38,,,,,yes,DatPlugin,0x41092c,,0x4103ff,y,known
+weaponEnergy,DatPlugin,,26,1,3:26,,,,,yes,DatPlugin,0x41092c,,0x410414,y,known
+weaponGeneral,DatPlugin,,64,1,3:64,,,,,yes,DatPlugin,0x41092c,,0x4103d5,y,known
+weaponInfo1,DatPlugin,,64,1,6:64,,,,,yes,DatPlugin,0x41092c,,0x410396,y,known
+weaponInfo2,DatPlugin,,64,1,3:64,,,,,yes,DatPlugin,0x41092c,,0x4103ab,y,known
+weaponIsInPlanetInventory,HercPlugin,,1,1,1:1,,,,,yes,HercPlugin,0x4a5268,,0x4a51f1,y,known
+weaponMuzzle,DatPlugin,,49,1,7:49,,,,,yes,DatPlugin,0x41092c,,0x4103c0,y,known
+weaponShot,DatPlugin,,79,1,3:66 4:13,,,,,yes,DatPlugin,0x41092c,,0x4103ea,y,known
+windowsKeyboardDisable,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f48,0x5c1463,y,known
+windowsKeyboardEnable,SimGui::Plugin,,0,0,,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f34,0x5c144e,y,known
+windowsMouseDisable,SimGui::Plugin,,1,1,1:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f20,0x5c12fc,y,known
+windowsMouseEnable,SimGui::Plugin,,1,1,1:1,,,,,yes,SimGui::Plugin,0x5c1584,0x5c1f0c,0x5c12e7,y,known

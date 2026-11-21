@@ -2944,3 +2944,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `lea` of the address; cellSelected: argument order and a spilled variable), and it used one try on 9 functions. Its sources are
   kept in recon/twins (twin_verify). Conclusion: no haiku line for no-twin functions; GuiProfilePack goes to a sonnet class run
   (STATUS order, GUI tier), starting from small01.cpp. Memory `cheapest-agents-repetitive` updated (haiku for twin copying only).
+- **Handoff, twentieth session (2026-11-21).** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 431 swapped
+  files, identical to retail outside `.reloc`, table lint 88 tables clean; 44.241% (1,227,368 of 2,774,280 B); second tier 63,843 B
+  in 237 functions (recon files) and 5,670 B in 97 twins. Exchange at handoff: scripting's `ingame_results.csv` now 93 rows (1.004
+  and 1.003r-2021 only; R-004 stays open), imported; check RESULT OK. STATUS brought to the end of the session (60 lines; open
+  owner question: only the deferred backup location). Next session: StaticShape, the first class of the confirmed order.
