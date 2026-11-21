@@ -51,7 +51,7 @@ bool Tank::sub_432a58(SimImageTransformQuery *q)
 // 0x432a80 (processQuery case 0x495)
 bool Tank::sub_432a80(SimQuery *q)
 {
-   sub_46cd58();
+   sub_46cd58(q);
    return true;
 }
 

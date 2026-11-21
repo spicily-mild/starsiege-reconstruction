@@ -312,7 +312,7 @@ public:
    virtual void onRemove();
    virtual void onDeleteNotify(SimObject *);
    virtual void setMode(int newMode);    // slot 55 (GUESS 0.3, Tank 0x432328)
-   virtual void vfunc56();
+   virtual int vfunc56();
    virtual void setPowered(bool on);       // slot 57 (retail name Vehicle::setPowered)
    virtual void vfunc58(const Point3F *v);   // slot 58 (Tank 0x4324f0)
    virtual void vfunc59();               // slot 59 (Tank 0x43296c; builds the damage lookup)
@@ -338,7 +338,7 @@ public:
    DWORD  packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);   // slot 25, Vehicle 0x47f4b0
    void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26 (Vehicle: address unknown, GUESS)
    void   sub_477cc0();                  // 0x477cc0 (tank3 GUESS 0.2: copies the definition's slot list)
-   void   sub_46cd58();                  // 0x46cd58 (GUESS 0.1)
+   bool   sub_46cd58(SimQuery *q);       // 0x46cd58 (Vehicle processQuery case 0x495, vehicle_m4b.cpp; the query is passed through)
    void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
    void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)

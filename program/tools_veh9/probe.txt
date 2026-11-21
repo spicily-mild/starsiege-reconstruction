@@ -1,0 +1,3 @@
+#include "vehicle_m4.h"
+#include <stddef.h>
+unsigned offs[] = { offsetof(SimMovement, transform), offsetof(SimMovement, lPosition), offsetof(SimMovement, lVelocity), offsetof(SimMovement, lAcceleration), offsetof(SimMovement, aPosition), offsetof(SimMovement, aVelocity), offsetof(SimMovement, aAcceleration), offsetof(SimMovement, coefficient), offsetof(SimMovement, flags) };

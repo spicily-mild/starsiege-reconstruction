@@ -1,0 +1,7 @@
+start _Vehicle_processQuery__0x46c7dc: exact False, same size False, -S 97.5%, raw 92.4%
+round 1: 10 candidates
+  better: split_and  exact False same size True -S 98.0 raw 94.9
+round 2: 25 candidates
+  better: split_and+hoist_decl  exact False same size True -S 99.0 raw 95.9
+round 3: 24 candidates
+best: split_and+hoist_decl -> exact False same size True -S 99.0 raw 95.9 (start -S 97.5 raw 92.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_processQuery__0x46c7dc/best.cpp.txt

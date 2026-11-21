@@ -196,7 +196,7 @@ public:
    bool isFlagged() const { return flags5d8.test(1); }
    // virtual stubs so that setPowered lands in slot 57 (retail vtable 0x6c62ec)
    virtual void vfunc55();
-   virtual void vfunc56();
+   virtual int vfunc56();
    virtual void setPowered(bool on);                       // slot 57, 0x46881c
 
    // retail functions outside this file, called by the order code (names GUESSES)

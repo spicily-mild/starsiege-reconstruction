@@ -1,0 +1,51 @@
+{
+   TeamMarker * m;
+   switch (q->type)
+   {
+   case 0x493:
+      return sub_46caf0(q);
+   case 0x494:
+      return sub_46cd0c(q);
+   case 0x495:
+      return sub_46cd58q(q);
+   case 0x401:
+      return sub_46c930(q);
+   case 0x496:
+      {
+         bool r = flag63c;
+         flag63c = 0;
+         return r;
+      }
+   case 0x403:
+      {
+         if (mode != 0)
+            return false;
+         m = marker218;
+         const Point3F &p = getTransform().p;
+         m->pos = p;
+         m->hidden = 0;
+         Query403 *r = (Query403 *)q;
+         r->count = 1;
+         r->light0 = marker218;
+         r->ambient.set(0.0f, 0.0f, 0.0f);
+      }
+      break;
+   case 0x407:
+      {
+         SimCollisionImageQuery *r = (SimCollisionImageQuery *)q;
+         r->count = 1;
+         r->image[0] = (SimCollisionImage *)&sub518;
+         sub518.f44 = r->detail;
+         *(NodeXform *)((char *)&sub518 + 0x10) = *(NodeXform *)&getTransform();
+         if (r->detail == 3) if (weapons)
+         {
+            weapons->aimAll((float *)&aimBlock, &xform, 0);
+            weapons->processQuery(r);
+         }
+      }
+      break;
+   default:
+      return SimMovement::processQuery(q);
+   }
+   return true;
+}
