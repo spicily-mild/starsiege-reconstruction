@@ -485,3 +485,4 @@ addr,name,confidence,evidence
 0x4778cc,Vehicle::writeRecordedTarget,30,exact recon (recon/program/code/vehicle_p0.cpp); guess from retail use
 0x477a30,Vehicle::readRecordedGroups,30,exact recon (recon/program/code/vehicle_p0.cpp); guess from retail use
 0x477b68,Vehicle::sumComponentMass,20,"draft, not exact recon (recon/program/code/vehicle_p0.cpp); guess from retail use"
+0x474d98,Vehicle::announce,20,"draft, not exact recon (recon/program/code/vehicle_m1.cpp); guess from retail use"

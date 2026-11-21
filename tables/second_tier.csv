@@ -94,12 +94,12 @@ addr,size,source,file,symbol
 0x461ddc,133,twin,job02,SSTimerSet::FixedSet::onAdd
 0x461e64,265,twin,job02,SSTimerSet::FixedSet::processEvent
 0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
+0x473b44,1092,recon,vehicle_m1a,@Vehicle@sub_473b44$qqrip14SimDamageEvent
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup
 0x48d554,48,twin,job10,J10G48d554::J10G48d554
 0x48e3b4,23,twin,job06,SimCameraPathRep::processEvent
 0x4933b0,22,twin,left2,ESBeam::processQuery
 0x4a2f4c,1032,recon,herc_p2,@Herc@sub_4a2f4c$qqrv
-0x4ad1e0,88,recon,vehicleOrders,@Vehicle@nextLiveMember$qqrp6SimSeti
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4adfbc,22,twin,job07,DropPod_g::onDeleteNotify
 0x4ae19c,23,twin,job07,DropPod_g::processEvent

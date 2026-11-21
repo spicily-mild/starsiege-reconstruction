@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-four parts); 468 files, 45.212%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-five parts); 469 files, 45.214%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
@@ -13,13 +13,13 @@ day; tools `accept_run.py`, `cpp_permuter.py`, `table_lint.py`, `small_jobs.py`;
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 467 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-21 06:59, 468 swapped files): PASS, identical outside .reloc
-- from source: 468 files: 1253625 B = 45.19% of game code, 177405 B = 42.36% of game data from source
-- status table: functions: functional 63, lib 701, matching 7211, unstarted 6863
-- status table: BYTES matching: 1254308 of 2774280 reconstructable (45.212%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 468 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-21 07:53, 469 swapped files): PASS, identical outside .reloc
+- from source: 469 files: 1253671 B = 45.19% of game code, 177405 B = 42.36% of game data from source
+- status table: functions: functional 63, lib 701, matching 7212, unstarted 6862
+- status table: BYTES matching: 1254356 of 2774280 reconstructable (45.214%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 231 functions, 65578 B; twins (same shape) 94 functions, 4973 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-21): recon files 231 functions, 66582 B; twins (same shape) 94 functions, 4973 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -32,7 +32,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
-   worked and what is left in it: `tables/class_runs.csv`. **Class order (confirmed by the owner, 2026-11-21):** StaticShape (twin code, 182 mission-file rows; part 1 0x44ff74-0x4527d4 done 2026-11-21 (sshape1, 23 functions swapped), part 2 0x4527d4-0x454b74 done (sshape2, 7 functions swapped; inspectRead/Write exact, wait on the literals), part 3 0x454b74-0x457720 done (sshape3, 7 functions swapped); left: blockers.csv rows (unpackUpdate 4,124 B register allocation; literal owners wait for a whole-file swap)), Vehicle (the rest; base of Herc and Tank; methods 0x4679ec-0x481e10, about 107 KB, several files: file C 0x47f128-0x481e10 run 2026-11-21 (veh1, 4 functions swapped; unpackUpdate 5,668 B unwritten), file B tail 0x47c498-0x47f128 run (veh2, 14 functions swapped); file B head 0x47ae00-0x47c498 (veh3, 3 functions swapped; file B is 0x47ae00-0x47f128); file A tail 0x477cc0-0x47ae00 (veh4, 21 functions swapped; code ends 0x47a19c); file A middle 0x475220-0x477cc0 (veh5, 11 functions swapped); next: file A 0x4679ec-0x475220 (about 55 KB), backwards), SSTimerSet /
+   worked and what is left in it: `tables/class_runs.csv`. **Class order (confirmed by the owner, 2026-11-21):** StaticShape (twin code, 182 mission-file rows; part 1 0x44ff74-0x4527d4 done 2026-11-21 (sshape1, 23 functions swapped), part 2 0x4527d4-0x454b74 done (sshape2, 7 functions swapped; inspectRead/Write exact, wait on the literals), part 3 0x454b74-0x457720 done (sshape3, 7 functions swapped); left: blockers.csv rows (unpackUpdate 4,124 B register allocation; literal owners wait for a whole-file swap)), Vehicle (the rest; base of Herc and Tank; methods 0x4679ec-0x481e10, about 107 KB, several files: file C 0x47f128-0x481e10 run 2026-11-21 (veh1, 4 functions swapped; unpackUpdate 5,668 B unwritten), file B tail 0x47c498-0x47f128 run (veh2, 14 functions swapped); file B head 0x47ae00-0x47c498 (veh3, 3 functions swapped; file B is 0x47ae00-0x47f128); file A tail 0x477cc0-0x47ae00 (veh4, 21 functions swapped; code ends 0x47a19c); file A middle 0x475220-0x477cc0 (veh5, 11 functions swapped); 0x4728fc-0x475220 (veh6, 1 function swapped; 0x473b44 exact, 1,092 B, waits on a delinker rule); next: file A 0x4679ec-0x4728fc (about 45 KB), backwards), SSTimerSet /
    Damage / ESDamage, ESCSDelegate, StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control), ShellOpenPlugin (trap 17).

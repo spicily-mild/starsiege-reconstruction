@@ -3039,3 +3039,13 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   literals). Note for a later PlayerManager swap: `PlayerManager_wpmb.cpp` declares 0x477ac8 as `PlayerObj::unlink`; it is defined
   as `Vehicle::sub_477ac8` (vehicle mode, scripts, killer). Compiler notes as C48. Names are guesses (report
   `recon/notes/reports/veh5_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 468 files; 45.066% -> 45.212% (1,254,308 B).
+- **Vehicle file A, 0x4728fc-0x475220 (matcher veh6, sonnet).** 7 of 8 functions written: 2 exact, 2 functional, 3 DIFF (0x4740c8
+  3,232 B at -S 98.0%); explode 0x4728fc (4,088 B) unwritten. Swapped: `vehicle_m1b.cpp` (0x474d68, 46 B; accept_run 100%). The other
+  exact function, 0x473b44 (1,092 B, `vehicle_m1a.cpp`), inlines the ESDestroyEvent constructor, so its object defines that class's
+  communals and the delinker stretches its text to 0x47ad24. The lead tried veh6's three pins (`@$xt$14ESDestroyEvent 47acb0`,
+  `@ESDestroyEvent@$bdtr$qqrv 47ad08`, `@ESDestroyEvent@3 6c6270`; the destructor address checked with retdis): delink_retail.py
+  ignores a pin whose address lies inside a swap's range, and the stretched range covers them; placement failed, both lists restored
+  from the copies, check passed again. A delinker rule (toolchain), recorded in blockers.csv beside Tank processEvent. No file
+  boundary in the range. Header: `VehicleDef::slots[18]` split (slots[14], f180, slots2[2]); new `recon/include/vehicle_m.h`.
+  Compiler notes as C49. Names are guesses (report `recon/notes/reports/veh6_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 469 files; 45.212% -> 45.214% (1,254,356 B); second tier 66,582 B.
