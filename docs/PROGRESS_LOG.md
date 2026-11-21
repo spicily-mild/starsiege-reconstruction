@@ -2829,3 +2829,10 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   434788 46%, 4349a8 82.3%); 7 not written (0x432e54, 0x43337c, 0x4338c8, 0x433d9c, 0x434434, 0x434bf0, 0x435110). File C's head
   owns no data (float constants in _TEXT after each function), so it can be cut at any function start. Quirk C39. `tools/check_state
   --full`: ALL CHECKS PASSED, 422 files.
+- **Exchange: R-016, R-017, R-018 answered by scripting on retail 1.000** (sha256 checked against `data/builds`), imported
+  (`exchange_import.py` now takes command_sweep, var_defaults, message_checks). **Correction:** the sweep shows the `Ted::` names
+  callable in 1.000 (35 usage texts with the prefix, 29 crash the dedicated server, 1 ran), so our static answer "registered without
+  the prefix" was wrong (the full names sit inside longer usage strings; the whole-string search missed them): `name_in_1000_answers.csv`
+  and `SCRIPT_FACTS_FROM_RECON.md` §5 corrected. Agreed: all 72 names we called absent (ME::, LS::, ...) answer "unknown". Confirmed:
+  "Tank/Herc: one argment required (base tag)"; `$pref::canvasCursorTrapped` True at start-up = retail byte 0x6f5b69 `01`, the byte
+  before it `00` (differences row bp1). R-018 (b, c) not run.

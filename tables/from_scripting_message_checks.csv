@@ -1,0 +1,6 @@
+statement,command,result,exe_version,date,case,console_text
+newObject of a Tank with no base tag prints the expected message,newObject,confirmed,1.000,2026-11-20,"a: Tank, no base tag",Tank: one argment required (base tag) | newObject for: Tank failed arg list: ; returned 0
+newObject of a Herc with no base tag prints the same message for Herc,newObject,confirmed,1.000,2026-11-20,"a: Herc, no base tag",Herc: one argment required (base tag) | newObject for: Herc failed arg list: ; returned 0
+newObject with no arguments prints its usage,newObject,confirmed,1.000,2026-11-20,a: no arguments,newObject: objectName className ; returned 0
+(b) a saved game from another version,(save game),unclear,1.000,2026-11-20,b,not run: needs a saved game from another version and a client
+(c) a terrain whose CRC fails,(terrain),unclear,1.000,2026-11-20,c,not run: needs a damaged terrain file
