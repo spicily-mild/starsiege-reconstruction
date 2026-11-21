@@ -52,7 +52,7 @@ addr,name,confidence,evidence
 0x41c460,PlayerManager::sendEvent461,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c51c,PlayerManager::sendPreLoadEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41ca2c,PlayerManager::onScoreBoardEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
-0x41dbd4,PlayerManager::missionEnd,40,guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes
+0x41dbd4,PlayerManager::missionEnd,55,"guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes; its only string is the script callback name ""onMissionEnd"" (probe name_strings.py, 2026-11-20)"
 0x41d86c,PlayerManager::missionReset,40,guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes
 0x5b40f8,canvasMouseHitControl,40,guess: parallel run 2026-11-18 (agent bp1; function byte-equal to retail); reports in recon/notes
 0x42286c,PreLoadEvent::getClass,40,guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes
@@ -110,27 +110,27 @@ addr,name,confidence,evidence
 0x555908,SaveGame::clear,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
 0x555ab0,SaveGame::dump,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
 0x555c40,SaveGame::setError,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
-0x553650,makeFileName,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x555cb8,SaveGame::saveToFile,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x555e24,SaveGame::loadFromFile,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x555ef8,SaveGame::loadVehicleFiles,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x5561a8,SaveGame::write,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556570,SaveGame::read,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556a18,SaveGame::installCampaign,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556ad8,SaveGame::selectPilot,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556b24,SaveGame::selectPilotByName,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556b4c,SaveGame::loadSlotFile,40,functional recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556c94,SaveGame::findPilotId,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556cdc,SaveGame::findPilot,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556d10,SaveGame::findPilotIndex,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556d34,SaveGame::operator=,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x556fd4,SaveGame::clearBlob,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557000,SaveGame::saveVehicle,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557030,SaveGame::exportVariables,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557100,SaveGame::importVariables,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557148,SaveGame::addInventoryName,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557178,SaveGame::compactSlots,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
-0x557230,SaveGame::promotePilots,40,exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use
+0x553650,makeFileName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x555cb8,SaveGame::saveToFile,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x555e24,SaveGame::loadFromFile,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x555ef8,SaveGame::loadVehicleFiles,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x5561a8,SaveGame::write,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556570,SaveGame::read,50,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; prints ""Cannot read saved game, wrong version"" (probe name_strings.py, 2026-11-20)"
+0x556a18,SaveGame::installCampaign,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556ad8,SaveGame::selectPilot,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556b24,SaveGame::selectPilotByName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556b4c,SaveGame::loadSlotFile,40,"functional recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556c94,SaveGame::findPilotId,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556cdc,SaveGame::findPilot,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556d10,SaveGame::findPilotIndex,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556d34,SaveGame::operator=,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556fd4,SaveGame::clearBlob,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557000,SaveGame::saveVehicle,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557030,SaveGame::exportVariables,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557100,SaveGame::importVariables,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557148,SaveGame::addInventoryName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557178,SaveGame::compactSlots,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557230,SaveGame::promotePilots,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x40c8c0,InputConfig::Plugin::Plugin,30,exact recon (inputConfig); guess from retail use
 0x40c8dc,InputConfig::Plugin::~Plugin,30,exact recon (inputConfig); guess from retail use
 0x40c9b8,InputConfig::Plugin::startFrame,30,exact recon (inputConfig); guess from retail use

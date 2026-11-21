@@ -2757,5 +2757,7 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   none of BWEditNode, Bayes*, SimPartDebris.
 - **Cheap list: guessed names, automatic part.** `scripts/probes/name_strings.py` reads the strings each low-confidence
   function references (.reloc): 312 names below 50; 256 reference no string, 4 have one naming them, 52 have strings that do not.
-  Raised: 0x41dbd4 PlayerManager::missionEnd 30 -> 55 (its only string is the script callback "onMissionEnd"), 0x556570
-  SaveGame::read -> 50 ("Cannot read saved game, wrong version"). Left: the 52 by hand.
+  Raised: 0x41dbd4 PlayerManager::missionEnd 40 -> 55 (its only string is the script callback "onMissionEnd"), 0x556570
+  SaveGame::read 40 -> 50 ("Cannot read saved game, wrong version"). Left: the 52 by hand.
+  [Correction, same session: the first commit of this entry did not change the table (21 rows with unquoted commas in `evidence`,
+  from a hand append in the SaveGame commit 3a156bd, broke the writer); the rows are repaired and the raises applied in the next commit.]
