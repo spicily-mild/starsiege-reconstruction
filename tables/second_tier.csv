@@ -78,7 +78,9 @@ addr,size,source,file,symbol
 0x4508a4,110,recon,staticShape_p1,@StaticShape@playAnimSequence$qqric
 0x450914,52,recon,staticShape_p1,@StaticShape@stopAnimSequence$qqri
 0x450948,105,recon,staticShape_p1,@StaticShape@setAnimSequence$qqrif
-0x45171c,76,recon,staticShape_p1,@StaticShape@processQuery$qqrp8SimQuery
+0x4527d4,2549,recon,staticShape_p2,@StaticShape@inspectRead$qqrp7Inspect
+0x4531cc,3032,recon,staticShape_p2,@StaticShape@inspectWrite$qqrp7Inspect
+0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x4570f0,17,twin,job01,SimStarField::setBottomVisible
 0x45792c,513,twin,job01,StaticShapeC::fnLookup
 0x457d18,22,twin,job01,StaticInterior::processQuery
@@ -241,8 +243,6 @@ addr,size,source,file,symbol
 0x55c570,29,twin,job02,Vector::reserve
 0x5649a4,48,twin,job02,copyString
 0x58a358,57,twin,job02,SimActionEvent::SimActionEvent
-0x5995c0,64,recon,shellOpenPlugin,@ShellOpenPlugin@init$qqrv
-0x599600,310,recon,shellOpenPlugin,@ShellOpenPlugin@consoleCallback$qqrp10CMDConsoleiippxc
 0x5a0614,38,recon,toolPlugin,@ToolPlugin@getMainWindow$qqrv
 0x5a063c,586,recon,toolPlugin,@ToolPlugin@init$qqrv
 0x5a0888,1,recon,toolPlugin,@ToolPlugin@startFrame$qqrv

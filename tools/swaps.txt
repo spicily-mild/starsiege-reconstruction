@@ -447,3 +447,5 @@ recon/program/code/staticShape_p1d.cpp 4513a8
 recon/program/code/staticShape_p1e.cpp 45152c
 recon/program/code/staticShape_p1f.cpp 4522a4
 recon/program/code/staticShape_p1g.cpp 451768
+recon/program/code/staticShape_p2a.cpp 453da4
+recon/program/code/staticShape_p2b.cpp 454240

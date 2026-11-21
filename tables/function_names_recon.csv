@@ -410,3 +410,11 @@ addr,name,confidence,evidence
 0x452428,StaticShape::startDestruction,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x4525ec,StaticShape::postSelfDestruct,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x4526e4,StaticShape::spawnDebrisBurst,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4527d4,StaticShape::inspectRead,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x4531cc,StaticShape::inspectWrite,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x453da4,StaticShape::onSimEditEvent,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x454200,SSRenderImage::SSRenderImage,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x454240,SSRenderImage::setShadowDetails,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x454274,SSRenderImage::render,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x454a20,StaticShape::hasTargetValue,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use
+0x454a54,StaticShape::findTarget,30,exact recon (recon/program/code/staticShape_p2.cpp); guess from retail use

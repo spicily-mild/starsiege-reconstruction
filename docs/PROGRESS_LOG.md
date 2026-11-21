@@ -2973,3 +2973,11 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `StaticShape::processQuery` through a one-line stand-in declaration (real mangled name, direct call as in retail) instead of the
   placeholder `Turret__parentProcessQuery`; processQuery appended to part `staticShape_p1e.cpp` (same start 0x45152c, now to 0x451768).
   `tools/check_state --full`: ALL CHECKS PASSED, 439 files; 44.375% (1,231,076 B).
+- **StaticShape part 2 (matcher sshape2, sonnet).** Range 0x4527d4-0x454b74: 11 functions written, 10 exact, 7 (3,220 B) swapped as
+  `staticShape_p2a.cpp` (0x453da4: onSimEditEvent, render and collision queries) and `staticShape_p2b.cpp` (0x454240: SSRenderImage
+  setShadowDetails/render, two vector helpers); `accept_run.py sshape2`: all 100%. Exact but waiting: inspectRead and inspectWrite
+  (5,581 B; their literals start mid-dword at 0x6ba3da, blockers.csv) and the SSRenderImage constructor (vtables, C30). 0x45323e is
+  not a function start (inside inspectWrite 0x4531cc, 3,032 B). sub_454a78 at the stop rule (register choice, -S 98.2%). The
+  `IDITG_*` ids are the 1999 script names; the render query reads SimPlanet::shadows/shadowDirection. Header extended without moving
+  a member (part 1 parts relink unchanged). Compiler notes as C42. Names are guesses (report `recon/notes/reports/sshape2_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 441 files; 44.375% -> 44.491% (1,234,296 B); second tier 70,124 B.
