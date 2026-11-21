@@ -2740,3 +2740,6 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
 - **Cheap list: `name_in_1000` check, done (the scripting project's question).** The 154 names with `n`: 75 `Ted::` commands are
   registered unprefixed by TedPlugin in 1.000, 9 `Ted::` absent, 61 only in the 1.004 Action Pack exe, 9 `MissionObjectList::` in
   neither exe. Table `tables/name_in_1000_answers.csv`; summary for scripting in `docs/SCRIPT_FACTS_FROM_RECON.md` §5 (exported).
+- **Cheap list: console built-ins, done.** The 15 built-ins (cls ... trace) are registered in `CMDConsole::CMDConsole` 0x5d3f38
+  through the callback overload `CMDConsole::addCommand` 0x5d4620 (plugins use 0x5d4658), in the Tribes `console.cpp` order;
+  15 rows added to `tables/console_commands_retail.csv` with each retail call site (from each name's string reference).

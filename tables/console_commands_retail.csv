@@ -651,3 +651,18 @@ register_func,register_func_retail,register_func_name,call_site,call_site_retail
 0x6bb030,0x6989e0,MissionPlugin__init,0x6bb1a4,,18,missionSaveObjectPersist,
 0x6bb030,0x6989e0,MissionPlugin__init,0x6bb1b9,,19,missionLoadObjectPersist,
 0x6bb030,0x6989e0,MissionPlugin__init,0x6bb1ce,,20,missionUndoMoveRotate,
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3f84,0,cls,"console built-in: addCommand(0, name, c_cls) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3f99,0,floor,"console built-in: addCommand(0, name, c_floor) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3fae,0,sqrt,"console built-in: addCommand(0, name, c_sqrt) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3fc3,0,echo,"console built-in: addCommand(0, name, c_echo) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3fd8,0,dbecho,"console built-in: addCommand(0, name, c_dbecho) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d3fed,0,strcat,"console built-in: addCommand(0, name, c_strcat) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4002,0,quit,"console built-in: addCommand(0, name, c_quit) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4017,0,export,"console built-in: addCommand(0, name, c_export) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d402c,0,deleteVariables,"console built-in: addCommand(0, name, c_deleteVariables) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4041,0,exportFunctions,"console built-in: addCommand(0, name, c_exportFunctions) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4056,0,deleteFunctions,"console built-in: addCommand(0, name, c_deleteFunctions) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d406b,0,exec,"console built-in: addCommand(0, name, c_exec) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4080,0,eval,"console built-in: addCommand(0, name, c_eval) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d4095,0,debug,"console built-in: addCommand(0, name, c_debug) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
+,0x5d3f38,CMDConsole::CMDConsole,,0x5d40aa,0,trace,"console built-in: addCommand(0, name, c_trace) with a callback function (Tribes console.cpp has the same 15 in this order); call target 0x5d4620; added 2026-11-20"
