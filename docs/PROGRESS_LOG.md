@@ -2931,3 +2931,9 @@ the permuter on its gate (4 of 4) and on one real function.
 **Not decided or not done:** the class order after Herc and Tank (the lead's proposal is in STATUS, unconfirmed); IDA Free (needs
 the owner's account); a small-function job line (pilot not started); the delinker rule for descriptor communals (blocker, 881 B);
 Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PACKAGES §4a or STATUS "Pending owner questions".
+- **Owner's answers (2026-11-21):** the class order in STATUS Next item 1 is confirmed; IDA Free is shelved; a pilot of the
+  small-function job line: yes. Pilot started: new tool `scripts/small_jobs.py` (the no-twin counterpart of `twin_jobs.py`: each
+  target's Ghidra decompilation, strings and callees, class RTTI and the Tribes base header; skips Vector<T> triples and 8-B
+  thunks), job `small01` = SimGui::GuiProfilePack 0x4d6444-0x4d6f60 (14 functions, 2,588 B; the whole Starsiege-only GUI file
+  ends with a Vector<CellItem*> triple and nine Responder thunks), ONE haiku `twin-matcher`; check with `twin_verify.py small01`.
+  NetStats was the first pick but its range is mostly Vector<T> template triples (come with their files): not a pilot.

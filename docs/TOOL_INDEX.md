@@ -124,6 +124,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `session_start.py`: One-screen session start (token saver)
 - `sibling_finder.py`: Sibling finder (token saver)
 - `sizeof_probe.py`: sizeof() of classes as compiled now (calibrated flags; recon/include before the Tribes headers) next to the retail RTTI size.
+- `small_jobs.py`: Job file for a cheap agent (small-function line, pilot 2026-11-21)
 - `split_data.py`: Split map for the retail exe's .data (plan section 2.5), stage A
 - `split_gaps.py`: Split map stage B: cut the `unknown` gaps of tables/split_map.csv into class-based ranges.
 - `split_text.py`: Split map for the retail exe's .text (plan section 2, stage A)
