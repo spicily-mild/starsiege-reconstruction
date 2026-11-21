@@ -291,3 +291,23 @@ accident: keep only sensible changes, the decomp-permuter authors' advice). Gate
 Usage: `.venv/bin/python -I scripts/cpp_permuter.py FILE "Class::func(" '@Class@func$' 0xADDR [--depth 3 --beam 3]`; batch:
 recon/notes/permuter/run_20261120.sh.
 
+## Twentieth session (2026-11-20/21): accept routine, lint, guards, probes
+| tool | what it does, when to use it |
+|---|---|
+| `scripts/accept_run.py NAME` / `--merge` / `--post` / `--since REV` | The lead's accept routine for one agent run: added swaps lines, every function of every added part against retail at its swaps address (raw bytes, fixups masked), merge, and after the full check the records (names, starts, second tier, lint, figures). Gate: 34 parts, 63 functions, 11,611 B all 100%; a part 16 B off reads 2%. A byte-identical twin also reads 100% at its sibling's address: the relink decides. |
+| `scripts/table_lint.py` | Every `tables/*.csv` row has the header's field count. A `check_state` step (every mode). Gate: flags the 21 bad rows of commit 3a156bd. |
+| `scripts/cpp_permuter.py` | Section above. Results as `best.cpp.txt` under `recon/notes/permuter/` (never `.cpp` there). |
+| `scripts/function_starts.py` | Now makes the `data_ref` starts itself (code addresses that data references; 94.7% precise in swapped code); `--no-dataref` to skip. |
+| `scripts/find_in_retail.py --exe PATH` | Search a compiled object's functions in another exe (a tool binary, another build). Used for RemapArt (8 of 9 byte-equal) and the Tribes demo. |
+| `scripts/cs_reference_join.py` | `name_in_1000` is now y / part / n and `sweep_1000` joins the scripting project's in-game sweep: use `sweep_1000` for "does 1.000 know this command"; a name can be built at run time (TedPlugin: `"%s%s"` of `Ted::` and the short name). |
+| `scripts/diff_1004.py` | A rerun never turns `same`/`differs` back into `unknown` (new function starts lose 1.004 pairs). |
+| `scripts/port_file.py` | Ignores `recon/notes` and `recon/twins` when it looks a file up by name. |
+| `scripts/second_tier.py` | Counts files `next_targets.py` marks `stale` too. |
+| `scripts/make_brief.py` | New section "Twin code": functions of the range a twin job already wrote. |
+| `scripts/exchange_import.py` | Takes `command_sweep.csv`, `var_defaults.csv`, `var_defaults_client.csv`, `message_checks.csv` (R-016..R-018). |
+| probes (`scripts/probes/`) | `end_markers.py` (file-end marks scored), `dataref_starts_eval.py`, `name_strings.py [--misses]` (strings of low-confidence names), `flag_probe2.py` and `remap_flags.py` (flag variants), `bitset_hole/gen2.py` (inline dead slots, C33), `tribes_demo_equal.py`, `patch_step_pairs.sh` + `patch_step_diff.py` (1.000 -> 1.002 changed functions). |
+
+**Waiting for a long command in this harness:** start it with the Bash tool's background option and wait with a second background
+command `until grep -qE "ALL CHECKS PASSED|FAIL" work/check_full.log; do sleep 5; done`; a foreground `sleep` is refused. Always
+match the failure words too, or a failed run waits for ever.
+

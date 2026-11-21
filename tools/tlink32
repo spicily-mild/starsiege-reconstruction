@@ -1,2 +1,3 @@
 #!/bin/sh
+# Wrapper: runs Borland TLINK32.EXE under Wine (tools/bcwine). Reference only: the retail exe was linked with ILINK32 (docs/TOOLCHAIN.md).
 exec "$(dirname "$0")/bcwine" TLINK32.EXE "$@"

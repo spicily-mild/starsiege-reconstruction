@@ -6,6 +6,7 @@ what retail 1.000 shows? Writes columns in_1004 and in_1004_evidence (and rename
   equal as offsets, so no extra 1.004 code is reachable), `differs` (form not decided), `unknown`. The size column of the evidence
   is informational (the 1.004 function list has gaps and extra starts).
 A `differs` says only that 1.004 changed the code; whether it took the Tribes form needs a look (then write `Tribes form` by hand).
+A rerun never turns a `same`/`differs` row back into `unknown` (since 2026-11-21: after new function starts the pairing loses pairs).
 usage (repo root): .venv/bin/python -I scripts/diff_1004.py"""
 import csv, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT + '/scripts')
@@ -47,7 +48,7 @@ def find_pair(f0, n, k=24):
         for a in starts4: _pref[a] = None
     hits = [a for a in starts4 if norm(v4, a, 8 * k)[:len(A)] == A]
     return hits[0] if len(hits) == 1 else None
-rows = list(csv.DictReader(open(T))); fields = list(rows[0].keys())
+rows = list(csv.DictReader(open(T))); fields = list(rows[0].keys()); kept = 0
 fields = ['retail_1000' if f == 'retail_1999' else f for f in fields if f not in ('in_1004', 'in_1004_evidence')] + ['in_1004', 'in_1004_evidence']
 for r in rows:
     if 'retail_1999' in r: r['retail_1000'] = r.pop('retail_1999')
@@ -81,7 +82,9 @@ for r in rows:
             else: ev = 'no 1.004 pair for function %#x (table and prefix search)' % f0
         else: ev = 'no 1.004 pair for function ?'
     else: ev = 'no retail address in the row'
-    r['in_1004'], r['in_1004_evidence'] = res, ev
+    if res == 'unknown' and r.get('in_1004') in ('same', 'differs', 'Tribes form'): kept += 1; continue   # never downgrade (2026-11-21): new function
+    r['in_1004'], r['in_1004_evidence'] = res, ev                                               # starts change the pairing and lose pairs
 with open(T, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
 import collections; print(collections.Counter(r['in_1004'] for r in rows))
+if kept: print('%d rows kept their earlier same/differs verdict (this run found no 1.004 pair for them)' % kept)

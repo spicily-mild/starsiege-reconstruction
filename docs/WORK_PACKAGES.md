@@ -21,16 +21,25 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    push; commit `tools/swaps.txt` unless `--full` passed with it; run an exe from `data/` or the code-only exe; store a password.
 6. **Cost habits:** long commands to a log in `work/`, summary only. Filter `tables/*.csv`, `data/ghidra_export*`, `work/*.log`.
    Find a tool in `docs/TOOL_INDEX.md` (grep it) before writing one. `work/` is not backed up: keep nothing there that cost tokens.
-7. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
+7. **Writes are checked before the commit that names them** (2026-11-21: a commit message once claimed two table changes a failed
+   script had not written): chain the steps with `&&`, never `;`; a table is appended with `csv.writer`, never by `echo`/`cat >>` of
+   a hand-made line (`scripts/table_lint.py`, a `check_state` step, fails on a shifted row). A count quoted in a log entry is read
+   back from the file.
+8. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
 
-## 2. Facts that steer the open work (measured 2026-11-20, eighteenth session)
-- **Headline by day:** 13.26% (11-17), 34.003% (11-18), 42.415% (11-19), 42.928% (11-20). The Tribes back-port line is used up:
-  `next_targets.py` lists 27 files not in the relink, 19 of them our own unfinished recon files; the 8 Tribes rows left have at
-  most 3 exact functions each.
-- **What is left:** 6,728 unstarted functions, 1,566,852 B: class runs with no Tribes file 1,413,360 B, rows in Tribes-named
-  files 83,888 B, gaps 69,604 B. By size: 5,341 under 256 B (401,101 B), 1,126 of 256 B-1 KB (542,897 B), 247 of 1-4 KB
-  (445,290 B), 14 of 4 KB or more (177,564 B). `class_queue.py`: 709 untouched class runs, 877,008 B, 541,646 B of it in
-  functions of at most 1 KB.
+## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)
+- **Headline by day:** 13.26% (11-17), 34.003% (11-18), 42.415% (11-19), 43.776% (11-20), 44.241% (11-21, +12,908 B in one
+  session of class runs). The Tribes back-port line is used up (one Tribes file left, MainPlayerManager).
+- **What is left:** 1,546,912 B not in the relink (6,951 unstarted function rows after 461 new starts from data references);
+  `class_queue.py`: 690 untouched class runs, 725,284 B, 450,910 B of it in functions of at most 1 KB.
+- **What a class run yields (six sonnet runs on Herc and Tank, 2026-11-20/21):** 0.6-3.4 KB into the relink per run of about
+  10 KB, 11.5 KB in all; about half the functions written come out exact, the rest stop on register choice, one loop shape or a
+  frame slot. Runs with a matched sibling class to copy from, and file tails (named persist/net functions), yield most; float-heavy
+  code with no strings yields least. The lead's part per run is three commands (`accept_run.py`).
+- **What moves a stuck function and what does not (2026-11-21):** source spelling (the permuter's passes: condition shape, branch
+  order, chains, declaration order, a named local) moved 1 of 8 stop-rule functions and all 4 planted ones; nothing moved the
+  register-only cases (no spelling, none of 31 compiler flags tried on simVolumetric and RemapArt). The calibrated flags are
+  right: Dynamix's own RemapArt source compiles to 8 of 9 byte-equal functions. Open test: Borland C++ 5.01 (R-007).
 - **Second tier (function-exact, not in the relink), `scripts/second_tier.py`:** recon files 188 functions, 47,766 B
   (PlayerManager 15,893, toolPlugin 14,459, simVolumetric 9,142, simGuiFancyList 7,898 B); twins of the same shape 102 functions,
   5,880 B. Never added to the headline.
@@ -62,6 +71,9 @@ Steps: the loop of `.claude/skills/starsiege-only/SKILL.md` (queue, brief, file 
 check, partial files, records). Choose runs by cheapness as well as size: many small functions, many strings, names the `.cs`
 scripts or the patch notes confirm (`class_queue.py`; top on 2026-11-20: Tank 37,564 B, the Weapon classes 16,440 B, SaveGame
 13,300 B, ESPluginInstance 23,668 B, the HUD dialogs 20,344 B).
+State per file worked: `tables/class_runs.csv` (written, swapped, waiting, DIFF, unwritten, report). Vehicle classes are three 1999
+files each (skill). Accepting a run: `scripts/accept_run.py` (check, `--merge`, `--post`). A stuck function: the skill's section
+"When a function is stuck" (`funcdiff -s`, `--slots`, `-S`, then `scripts/cpp_permuter.py`, then the sibling's spelling).
 Tools made for it: `scripts/make_brief.py` (since 2026-11-20 the brief starts at the constructor and prints the file-extent
 evidence), `scripts/file_bounds.py` (a lower-bound hint only: exact for 10 of 184 swapped files, inside the real file for 118,
 too wide for 46; the real bounds still need the neighbours read by hand), `scripts/second_tier.py`.
@@ -83,8 +95,9 @@ reports as not exact (the files of `next_targets.py` with `from` = recon; `table
 printing one table: file, function, retail and our instruction counts, the first `+` hunk. Then work the hits in small chunks.
 Gate: the table in PROGRESS_LOG and each hit fixed (`--full` passes) or logged. Stop rule: two rounds per hit.
 
-### TW. Twin integration (paused 2026-11-20 at about 210 tokens/B)
-Left: class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB (`scripts/twin_classify.py`). Recipe
+### TW. Twin integration (paused 2026-11-20 at about 210 tokens/B; since 2026-11-21 twins go in through class runs)
+119 runs, about 6.7 KB (`twin_classify.py`, 2026-11-21); 85 lie inside the top-40 class runs and are listed in each brief's "Twin code"
+section, so a class-run agent copies them. Separate runs only for the 34 outside any queued class, if ever. Earlier figures: class A about 57 runs / 1.7 KB, B (vptr stores) 22 / 1.7 KB, C (literals) 8 / 2.5 KB (`scripts/twin_classify.py`). Recipe
 and lessons: `.claude/skills/starsiege-only/twin-integration.md`; skips and open addresses (0x4c4fb0, 0x40a1ac unverified):
 PROGRESS_LOG seventeenth (3)-(5). Two twin files sit inside simVolumetric's range (0x66091c, 0x660584): drop their lines if that
 file ever swaps whole. Classes B and C need a recipe step each (vtable emission, literal placement) before a cheap agent runs them.
@@ -96,10 +109,12 @@ C25; nested ifs, C27, tried 2026-11-20 without change) and `missionStart`. Map, 
 `docs/E1B_PLAYERMANAGER_MAP.md`. Needs a model of C25 first (`scripts/probes/ra_tests`). Chat is a separate 1999 file
 (0x557634-0x559f34), a later S1 target. Gate: `--full` passes with the whole file.
 
-### PK. Parked puzzles (reasons: `python3 -I scripts/swaps.py list`)
-simGuiFancyList 43 of 50 (left: onMouseDown, scrollSelectionVisible, findColumnHit, onRender, renderColumn, onRenderColumnHeader,
-resizeChildren); simVolumetric 35 of 40 (frames 0x74 larger); toolPlugin (quirk C10, frame 0x104 vs 0xc); shellOpenPlugin (trap 17,
-waits on quirk L3 = E2). Run S2 over them first: a missing 1999 test looks like a register puzzle. Otherwise only with a new idea.
+### PK. Parked puzzles and blockers (`tables/blockers.csv`; parked lines: `python3 -I scripts/swaps.py list`)
+Every row has had its lead look (2026-11-20/21, PROGRESS_LOG twentieth). By kind: **delinker** (Tank processEvent: cheap list,
+blocker); **literal alignment** (Herc camera 0x4a2f4c waits on initShapeNodes; Herc initialize + loadSoundAnimEvents; Tank
+0x4336e8 waits on its neighbours); **register-only** (SaveGame loadSlotFile, Weapon applyList, Tank getEyePosition: `-S` 100%,
+nothing moves them); **frame** (simVolumetric: a dead 0x74 block beside the `flagsGet()` result, C33; toolPlugin: C10);
+**whole-file** (simGuiFancyList, PlayerManager). Method for a new row: the skill's "When a function is stuck". Only with a new idea.
 
 ### B3. Back-port queue (filler)
 `python3 -I scripts/next_targets.py`, top unparked Tribes file, `backport` skill. Leads: ts_shadow (5 to fix) then
@@ -129,6 +144,12 @@ here; move done ones to PROGRESS_LOG.
 them, not only when cheap work is asked for. Mark new items when found.
 | item | what | check |
 |---|---|---|
+| delinker rule: type-descriptor communal (**blocker**, 881 B; toolchain) | `Tank::processEvent` 0x42f510 is exact but `delink_retail.py` stops with "externals resolve to no or several retail addresses" for `@$xt$9SimObject` and `@$bdele$qpv`: the object emits the SimObject descriptor as a communal (its body refers to delete[]); both code references read 0x40246c in retail. Rule to add: drop a descriptor communal whose retail copy lies outside the file, as the later-communal rule does; a pin does not help (placement resolves before pins). The same will meet every `dynamic_cast` in a partial file | `tank_p1g.cpp 42f510 6b90dc` in swaps.txt, `--full` ALL CHECKS PASSED |
+| Tank file B: `Vector<TMat3F>` member (value, cheap) | herc2's finding (C40): a `Vector<TMat3F>` at AimObj +0x24 gives retail's node indexing; `tank_p.h` still has a raw `TMat3F *`. Change it (class_layout: no offset may move), rebuild `tank_p2`, expect getEyeTransform 0x430df4 and 0x431064 to move; then `accept_run.py` style check of the swapped Tank parts | functions exact and swapped, or the first difference logged |
+| permuter passes from this session's finds (**multiplier**) | add to `cpp_permuter.py`: `if (v == K) {}` <-> `switch (v) { case K: break; }` (Tank::read), a flag tested directly <-> through an inline bool accessor (C34/C36), `T a = b;` <-> `T a; a = b;` (C37), a by-value temporary <-> a reference (C37), `T e(x, y, z)` <-> field stores. Gate again with one planted reversion per new pass | gate score in the docstring |
+| context test for quirk C10 (idea from reccmp's "aggregate") | compile a stuck function in several file contexts (alone, with the functions before it removed one by one) and keep the best score: toolPlugin's `tbarCallback` is 0xc alone and 0x104 in the file. A small driver around `funcdiff`; two rounds | the context that gives retail's frame, or "none" logged |
+| address-comment lint (idea from reccmp's "decomplint") | every `// 0xADDR` comment above a function in a swapped recon file against the address the relink placed that function at (`work/retail_relink` map or `accept_run.py`'s offsets); also `tables/differences_1999.csv` `retail_addr` values that are not inside the named function (the SimSky row had one) | mismatches listed and fixed |
+| small-function job line (pilot; the owner has not decided) | `twin_jobs.py` makes jobs only where a twin exists. Generalise it to any unstarted function under about 200 B with Ghidra's decompilation as the start, ONE haiku `twin-matcher` job of about 20 functions, `twin_verify.py`, then `batch_swap.py`; expect most results in the second tier | pilot counts: exact / same-shape / failed, tokens per byte from the owner's usage page |
 | `in_1004` unknowns (1.004 is paused: do only with the owner's go) | 40 rows `unknown`: data rows (no retail address, or addresses such as 0x6b3764 with no 1.004 pair) and functions without a 1.004 pair; they need a data compare by hand. **Trap (2026-11-20):** do not rerun `diff_1004.py` after new function starts: it re-pairs by the current function list, loses pairs (36 rows changed, `differs` -> `unknown` for SimTerrain::processEvent) and was reverted | row filled or reason given |
 | IDA Free second opinion (owner's OK 2026-11-20: the cloud decompiler is fine) | **needs the owner first:** IDA Free and its cloud decompiler need a My Hex-Rays account (Hex-Rays FAQ, 2026-11-20); the owner downloads the Linux `.run` installer into `data/tools/` and signs in. Then: install IDA Free, load retail 1.000, export the decompiler output for the functions that stopped at the stop rule (blockers.csv, DIFF lists of the class runs) and compare with Ghidra's; send only the retail 1.000 exe (no recon/, tribes/) | output stored under data/, a count of functions where it reads differently |
 

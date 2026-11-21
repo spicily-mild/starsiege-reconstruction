@@ -68,23 +68,38 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
 2. Agent prompt = target range, what is known about the bounds, the brief path, the private header name, nothing else: the
    standing rules (work folder, no edits outside its files, verdicts, parts, stop rule, gate, report to a file) are in
    `.claude/agents/matcher.md`. One agent per class, a fresh one per class (a second task in the same agent stopped early).
-3. Lead accepts: `diff` of the agent's swaps copy against `tools/swaps.txt`; `python3 -I scripts/parallel_wrap.py` (rebuilds the
-   new and changed recon files, prints exact/total and the candidate lines, re-checks `functional` claims with funcdiff -S);
-   merge the lines; `tools/check_state --full`; on a failure `relink_triage.py`, then revert or park (never leave it failing).
-   Then `.venv/bin/python -I scripts/names_from_recon.py <draft files>` (names table), `second_tier.py`, the function starts
-   (`missing_starts.py --csv work/ms.csv`, `function_starts.py work/ms.csv`: starts of swapped objects and of exact functions in
-   unswapped drafts go to `tables/function_starts_extra.csv`; a start an agent only reports is added by hand as `recon_reported`
-   after `retdis.py` shows it; the next `check_state --full` splits the status rows), `status_update.py`,
-   log entry, a row in `tables/blockers.csv` for the largest exact run that could not go in, commit both repos.
+3. Lead accepts (since 2026-11-21 three commands; `scripts/accept_run.py`, gate in its docstring):
+   `.venv/bin/python -I scripts/accept_run.py NAME` (what the agent's swaps copy adds; every function of every added part compared
+   with retail at its swaps address, raw bytes: this replaces funcdiff by hand for twin-placed `x2`/`x3` parts), `... NAME --merge`
+   (appends the lines when all read 100%), `tools/check_state --full > work/check_full.log 2>&1` in the background (wait with a
+   background `until grep -qE "ALL CHECKS PASSED|FAIL" work/check_full.log; do sleep 5; done`; on a failure `relink_triage.py`,
+   then revert or park: never leave it failing), then `.venv/bin/python -I scripts/accept_run.py --post` (names, function starts
+   with data references, second tier, table lint, figures). By hand after it: a start an agent only reports (`retdis.py`, then a
+   `recon_reported` row), quirk rows from the report's compiler notes, a `tables/blockers.csv` row for the largest exact run that
+   could not go in, the log entry, STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
+   its sibling's address too: for twins only the relink proves the place.
 4. **No second pass by the agent on functions at the stop rule** (Weapon: +644 B for a whole pass). The lead takes ONE look at
    the function that blocks the most exact bytes (`tables/blockers.csv`), `funcdiff -s` then `--slots` first: compactSlots fell to
    the frame layout in three variant runs.
+Vehicle classes (Tank, Herc; expect the same of Flyer and Drone) are THREE files each: A sim/events ending with a static
+ctor/dtor pair, type descriptors and four inline virtuals; B eye/camera/mount starting with an Axis/Timer helper-set copy; C net and
+persist ending with the TaggedClass block. A block of type descriptors ends a file in 62% of cases only (`file_bounds.py` end hints).
 File-end markers seen (use them for bounds): a GUI class ends with nine 8-byte Responder thunks and a 252-byte block; a file's
 template instances (Vector<T> dtor/ctor/resize triples of 48/28/152 B), its static constructor/destructor pair and its type
 descriptors come last; a plugin's commands (`Script evidence`) mark its file; a function called from only one place outside the
-range belongs to the caller's file. Yields that day (bytes into the relink per agent run): SaveGame 7.7 KB, Weapon 3.2 KB in two
+range belongs to the caller's file. Yields on 2026-11-20/21 (vehicle classes, per agent run): Herc head 0.9 KB, Tank head 2.4, Tank B 1.8, Tank C tail 2.5, Tank C
+head 0.6, Herc tail 3.4 KB (the tails and the runs with a matched sibling yield most). Yields the day before: SaveGame 7.7 KB, Weapon 3.2 KB in two
 runs, HUD 2.8 + 0.5 + 4.1 KB, Vehicle orders 2.5 KB, InputConfig 3.2 KB (after a delinker rule); about a third of the bytes
 written went in on the first pass, the rest waits in `tables/blockers.csv` and the second tier.
+
+## When a function is stuck (order of cheapness)
+1. `funcdiff -s`: the FIRST `+` hunk (a missing 1999 call or test; a variable kept on the stack is one that is used again later, C34).
+2. `funcdiff --slots` (frame layout, declared sizes, C28) and `-S` (100% = register choice only: record `functional`, stop).
+3. `scripts/cpp_permuter.py` (no agent, compile time only; gate 4 of 4): condition shapes, branch order, chained assignments,
+   declaration order, a named local against an inline expression. Results in `recon/notes/permuter/`; apply only sensible changes.
+4. The sibling class's matched spelling (Herc::tick took Tank::tick's form; Tank::read took Herc::read's `switch`).
+5. Then the stop rule. Register-only cases have not moved for any source form or flag (2026-11-21); the open test is a Borland
+   C++ 5.01 compiler (request R-007; an outside project reports 5.01 and 5.02 generate different code).
 
 ## Reporting
 The headline counts only code inside swapped files. Function-exact code that is not integrated is the second tier

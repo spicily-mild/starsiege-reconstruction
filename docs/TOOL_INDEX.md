@@ -5,6 +5,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 
 ## scripts/ (run from the repo root unless the docstring says `work/`)
 - `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
+- `accept_run.py`: (no description)
 - `analyze_binary.py`: Recover functions, call graph and string/constant references from a Borland-linked Win32 PE, using only the stdlib plus an objdump listing.
 - `anchor_shift.py`: After a failed relink
 - `apply_asm_ranges.py`: Put the exact assembly-module ranges into the split maps (strongest evidence
@@ -139,6 +140,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `swap_coverage.py`: Bytes of game code/data that come from source in the last integration relink (work/m4/all.log, written by tools/check_state --full).
 - `swap_shift.py`: After a failed integration relink
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
+- `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
 - `tool_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
@@ -158,18 +160,18 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
-- `bitset_hole`: (no description)
+- `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
-- `flag_probe.py`: (no description)
+- `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
-- `multi_variants.py`: (no description)
+- `multi_variants.py`: multi-replacement variants
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
-- `patch_step_pairs.sh`: (no description)
-- `probe_all_cases.py`: (no description)
-- `ra_tests`: (no description)
-- `rank_fillers.py`: print which fillers and which probe variables got registers.
+- `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
+- `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
+- `ra_tests`: compile $1.cpp and disassemble function f
+- `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
@@ -190,7 +192,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `ssdiff`: Per-function byte diff against retail 1.000 (M3 harness).
 - `tasm32`: Borland Turbo Assembler 5.2 (Win32) under Wine; the assembler BORLAND.MAK expects at C:\TASM\tasm32.exe.
 - `tdump`: Borland's object/exe dumper; useful for reading OMF .obj files.
-- `tlink32`: (no description)
+- `tlink32`: Wrapper: runs Borland TLINK32.EXE under Wine (tools/bcwine).
 
 ## Without a description (add a docstring)
-`scripts/probes/bitset_hole`, `scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/patch_step_pairs.sh`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`
+`scripts/accept_run.py`

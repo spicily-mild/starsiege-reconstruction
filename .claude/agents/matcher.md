@@ -44,3 +44,31 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   at most 25 lines: the swaps lines, the gate line, counts (written / exact / functional / DIFF / not written), the blocker of the
   largest exact run that could not be swapped, and the path of the full report. Longer replies are cut off.
 
+## Added after the 2026-11-20/21 session (seven class runs: Herc, Tank; what each agent had to find out again)
+- **Copy before you write.** The brief's "Twin code" section lists functions a twin job already wrote. Sibling classes share code:
+  Herc, Tank and Flyer have byte-identical or near-identical functions (inspectWrite, onSimMessageEvent, processQuery, getClass,
+  read, write, setVehicleType, the recorded-controls and packet functions). Look for the sibling's swapped part
+  (`ls recon/program/code/ | grep -i`), copy it and adapt the member offsets. A byte-identical twin makes port_file print
+  `x2`/`x3`/UNPLACED: write the swaps line with the retail address by hand and say so in the report.
+- **A vehicle class is three 1999 files, not one** (Tank and Herc both): A = constructors, sim events, tick, inspect, ending with
+  a static ctor/dtor pair, the type descriptors and four inline virtuals; B = eye, camera, mount and shape nodes, starting with
+  a copy of the Axis/Timer helper set; C = net state, pack/unpack, persist functions and the TaggedClass end block. A head or
+  tail may own no data (cut anywhere) or all of the file's literals (then only the whole end part goes in).
+- **Real names across swapped files.** A call into a swapped file must use the real mangled name or ILINK32 reports an unresolved
+  external (`Timer::getElapsed/reset`, `WeaponArray::getCount/aimAll`, `EulerF::makeMatrix`): `.venv/bin/python -I
+  scripts/twin_calls.py 0xSTART SIZE` lists every call target of a range and whether it is swapped. Placeholder classes for such
+  objects (a `StopWatch` for a Tribes `Timer`) block the swap later: use the Tribes class.
+- **Default-argument literals come from headers** (`.dtb` grdBlock.h, `.dtf` grdFile.h, `.sae` simAction.h, in that order): a part
+  that must reproduce them includes those headers before the class header (C38).
+- **Before a function goes to the stop rule, run the permuter once** (no tokens, minutes of compile):
+  `.venv/bin/python -I scripts/cpp_permuter.py FILE "Class::func(" '@Class@func$' 0xADDR`. It counts as one of the two rounds. It
+  finds condition shapes, branch order, chains and declaration order; it does not move register-only differences (`-S` 100%):
+  record those as `functional` at once and go on.
+- **The shared private header** (`herc_p.h`, `tank_p.h`: swapped parts of earlier runs include it): extend it, never move a
+  member; check with `scripts/class_layout.py`; list every change in the report. Do not edit another run's draft file beyond
+  what keeps it compiling, and list that too.
+- **No `.cpp` outside `recon/<lib>/code/`** and no stray files in `recon/program/`: saved variants are `.txt` under
+  `recon/program/tools_<name>/`. The report file `recon/notes/reports/<name>_<date>.md` is required.
+- The lead accepts with `scripts/accept_run.py <name>`: it compares every function of every added part with retail at the swaps
+  address. Give each part's line exactly as it must go into `tools/swaps.txt`.
+

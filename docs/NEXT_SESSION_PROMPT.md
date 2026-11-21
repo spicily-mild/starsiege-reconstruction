@@ -1,4 +1,4 @@
-# Prompt for the next session (rewritten 2026-11-20, end of the sixteenth session; order of work and skills updated in the eighteenth)
+# Prompt for the next session (rewritten 2026-11-20, end of the sixteenth session; order of work and skills updated in the eighteenth; accept routine and waiting-on-owner list in the twentieth)
 
 **Where this file is:** `docs/NEXT_SESSION_PROMPT.md` in the project, i.e.
 `/home/olli/claude/transfer/linux_kit/starsiege/docs/NEXT_SESSION_PROMPT.md` in WSL, or
@@ -9,8 +9,8 @@ It holds no figures on purpose: they are in `docs/STATUS.md`, written by `python
 existing session type `/clear` first.) The other two projects are started in their own folders, never from here
 (`docs/COLLABORATION.md` §1).
 
-**Waiting on the owner** (also at the end of `docs/STATUS.md`): a backup location off this disk; how many sessions are left; deleting
-the old `starsiege-re-workflow` skill from the claude.ai account.
+**Waiting on the owner** (the list is `docs/STATUS.md`, "Pending owner questions"): the class order in Next item 1; the IDA Free
+account and installer; whether to pilot a small-function job line; a backup location off this disk (deferred by the owner).
 
 ```
 Continue the Starsiege reconstruction (retail 1.000 byte-matching build). Read CLAUDE.md, then docs/STATUS.md. Do not read
@@ -25,6 +25,8 @@ other docs whole; search them when a step points at them.
    briefly; otherwise go on. Copies, unpacks and backups go through the verified-copy skill.
 3. Work down the "Next" list in docs/STATUS.md: it is the only order of work; each item's gate and stop rule are in
    docs/WORK_PACKAGES.md §3 (open only the package you work on). Starsiege-only code (the main line): skill starsiege-only.
+   A class run is accepted with
+   `scripts/accept_run.py NAME`, `--merge`, the full check, `--post`; what is left per file is in tables/class_runs.csv.
    Tribes files: skill backport. Cheap work only when the owner asks (WORK_PACKAGES §4a), except items marked blocker or
    multiplier. Find a tool with `grep -i WORD docs/TOOL_INDEX.md` before writing one.
 

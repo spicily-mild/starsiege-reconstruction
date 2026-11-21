@@ -2893,3 +2893,41 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   answered (`build_candidates.csv`, 39 exes/installers/images not held here; leads by name only, e.g. starsiegewin2k_us.exe,
   starsiege_v1004b.exe, early Tribes exes; a German reissue zip fails its CRC there). New request A-003 (archive) done: the
   exported `starsiege-exchange` skill no longer forbids reading another project's folder (README rule 1, A-002). Imported, exported.
+
+## 2026-11-21, twentieth session: review (owner's request: improve tools, skills and documents)
+**Figures:** headline 43.776% -> 44.241% (+12,908 B in the relink, 397 -> 431 files); second tier 62,484 -> 63,843 B; six sonnet
+`matcher` runs (Herc, Tank: 11.5 KB), one haiku `verifier` run, every claim re-checked by the lead; quirks C33-C40; 461 function
+starts from data references; exchange: six requests written, three answered by scripting on retail 1.000 the same day.
+**What worked:** one agent per run of about 10 KB with a matched sibling to copy from (Tank after Herc, Herc's tail after Tank);
+lessons crossing files (Herc::tick from Tank's form, Tank::read from Herc's `switch`); reading retail for what the 1999 source
+did (applyList: `obj->getName()`, the indexed loop); the scripting project's in-game runs as ground truth for static tables;
+the permuter on its gate (4 of 4) and on one real function.
+**What went wrong, and the fix made:**
+- The lead ran the accept routine by hand seven times (eleven steps; funcdiff by hand for every twin-placed part; two false
+  alarms: a status row longer than the function, float constants disassembled as code). Fix: `scripts/accept_run.py` (check,
+  `--merge`, `--post`; raw bytes at the swaps address; gate 34 parts / 63 functions all 100%, a wrong address reads 2%).
+- A commit message claimed two table changes a failed script had not written; the cause was 21 hand-appended rows with unquoted
+  commas, a day old. Fix: `scripts/table_lint.py` as a `check_state` step (it found one more bad row, in `code_analysis_names.csv`
+  since 2026-11-16), and WORK_PACKAGES §1 item 7 (chain with `&&`, append with `csv.writer`, read counts back).
+- A static answer to the scripting project was wrong: "1.000 registers the Ted commands without the prefix". The search looked
+  for whole strings; TedPlugin builds its names at run time (`"%s%s"` of `Ted::` and the short name), so 43 names are nowhere in
+  the exe. Fix: `cs_reference_join.py` writes `name_in_1000` = y / part / n and joins the in-game sweep as `sweep_1000`; the docs
+  say that neither part nor n proves absence; request R-022 asks for the bare names.
+- Four tools misled or lost work: `second_tier.py` skipped edited files (figure fell by 13 KB), `diff_1004.py` turned 36 rows to
+  `unknown` after new function starts, `port_file.py` found a second `herc_p1.cpp` under `recon/notes`, the data-reference starts
+  needed a second command each time. All four fixed (HARNESS, twentieth-session table).
+- The lead's bounds hint for Tank was wrong by one function group (a descriptor block is a file end in 62% only); three agents
+  found the same three-file pattern for vehicle classes on their own. Fix: the pattern is in the skill and in `matcher.md`.
+- Each agent found out again: real mangled names for calls into swapped files, twin placement by hand, header-supplied literals,
+  no `.cpp` outside `code/`. Fix: a new block of standing rules in `.claude/agents/matcher.md`.
+- The haiku verifier's contradictions of table rows were wrong 3 times in 4 and it wrote no report file. Fix: standing rules in
+  `verifier.md` (evidence per contradiction, layouts from Tribes first, whole-exe searches, report files allowed).
+- Names from the status table and the scripting tables misled briefs three times (0x4a3534 is not packUpdate, 0x49be28 is not
+  getCollisionSphere, 0x42f278 is not processEvent): they are guesses at 45-75; the agents corrected them from the query and
+  event numbers. No tool change; the corrected names are in `function_names_recon.csv`.
+- STATUS item 1 had grown into a log of ranges. Fix: `tables/class_runs.csv` (state per file worked), STATUS rewritten (58 lines).
+- Permuter gate plants lay only in `work/` and its results were `.cpp` under `recon/notes`. Fix: plants in
+  `recon/notes/permuter/gate/` as `.cpp.txt`; the tool writes `best.cpp.txt`.
+**Not decided or not done:** the class order after Herc and Tank (the lead's proposal is in STATUS, unconfirmed); IDA Free (needs
+the owner's account); a small-function job line (pilot not started); the delinker rule for descriptor communals (blocker, 881 B);
+Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PACKAGES §4a or STATUS "Pending owner questions".

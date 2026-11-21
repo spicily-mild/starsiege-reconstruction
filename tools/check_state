@@ -27,6 +27,7 @@ sh scripts/delink_test/build.sh >/dev/null 2>&1
 step "stage 2: delink a TU, relink, compare"   $PY scripts/delink_test/run_stage2.py
 step "match status (bytes matching)"           tools/ssdiff status
 fi
+step "tables well-formed (table_lint.py)"       python3 -I scripts/table_lint.py     # every mode: a shifted row breaks writers silently
 if [ "$1" = "--full" ]; then
   mkdir -p $M4
   $PY scripts/delink_retail.py > $RUNLOG 2>&1

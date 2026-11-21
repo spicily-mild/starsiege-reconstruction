@@ -28,7 +28,8 @@ def find(tree):
     out = []
     for p in glob.glob(ROOT + '/' + tree + '/**/*.cpp', recursive=True):
         parts = [x.lower() for x in os.path.relpath(p, ROOT + '/' + tree).split(os.sep)]
-        if parts[-1][:-4] == name.lower() and len(parts) >= 3 and parts[-2] == 'code' and 'tools' not in parts and 'unused' not in parts:
+        if parts[-1][:-4] == name.lower() and len(parts) >= 3 and parts[-2] == 'code' and 'tools' not in parts and 'unused' not in parts \
+           and parts[0] not in ('notes', 'twins'):     # recon/notes (saved variants, reports) and recon/twins are never the file (2026-11-21)
             out.append(p)
     return out
 

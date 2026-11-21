@@ -7,13 +7,18 @@ the index of engine source files inside the Dynamix tool binaries)."""
 import ast, glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 def desc(p):
+    if os.path.isdir(p):                                   # a probe folder: its README, else its first script with a description (2026-11-21)
+        for q in sorted(glob.glob(p + '/README*')) + sorted(glob.glob(p + '/*.py')) + sorted(glob.glob(p + '/*.sh')):
+            d = desc(q)
+            if d: return d
+        return ''
     try: t = open(p, errors='replace').read()
     except (OSError, IsADirectoryError): return ''
     d = ''
     if p.endswith('.py'):
         try: d = ast.get_docstring(ast.parse(t)) or ''
         except SyntaxError: d = ''
-    if not d: d = ' '.join(l.lstrip('#/ ').strip() for l in t.splitlines()[1:6] if l.startswith(('#', '//')) and not l.startswith('#!'))
+    if not d: d = ' '.join(l.lstrip('#/ ').strip() for l in t.splitlines()[0:6] if l.startswith(('#', '//')) and not l.startswith('#!'))   # line 1 too (2026-11-21)
     d = ' '.join(d.split()); m = re.match(r'(.{20,}?[.:])(\s|$)', d)
     return (m.group(1) if m else d)[:230].rstrip(':')
 groups = [('scripts/ (run from the repo root unless the docstring says `work/`)', sorted(glob.glob('scripts/*.py'))),
