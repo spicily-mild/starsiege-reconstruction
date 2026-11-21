@@ -170,6 +170,17 @@ Additional uninitialised bytes found in the retail relink (2026-11-17, `DELINK.m
 thunk padding (2 bytes after a 6-byte thunk followed by padding, and the byte after the last thunk), the 8 bytes between the startup tables and `c0ntw`'s data, and bytes a library
 module's `LEDATA` does not define (alignment gaps). Total for the whole exe: 540 bytes (0.016%), everything else matches except the order of `.reloc` entries.
 
+## Original non-Tribes source: RemapArt (2026-11-20)
+The first test of the calibrated flags on Dynamix source that is not a Tribes file: `data/inbox_picks/dynamix_source/remapArt.cpp`
+(`$Workfile: ESRemap.cpp`, "Starsiege Artwork Remapper") compiled with `calibrate.BASE` against the Tribes headers without an error;
+its 9 functions searched in the three RemapArt.exe versions we hold (`find_in_retail.py OBJ --exe EXE`). In the retail-CD /
+Action Pack exe (sha256 6f84bc41...) **8 of 9 are byte-equal (100%)**: yield, cleanup, findBitmapsForPalette, findPalettes,
+initWindow, WndProc, initClass, WinMain. The ninth, processBitmaps (1,500 B, same size), differs in register and spill choice
+only in places (funcdiff -S 86.9%: retail keeps the 8-bit bitmap pointer in edi, ours in a stack slot), the C25 kind; 15 flag
+variants (`scripts/probes/remap_flags.py`) do not fix it and most make the other eight worse, so the base flags are confirmed and
+the open register cases are not a flag. Either the archived source is a later revision of that one function or the compiler state
+differed. The beta1 and Oct-Dec 1998 builds of RemapArt match 1-2 functions only: the source changed after them.
+
 ## Dynamix tool binaries (reference builds, 2026-11-18)
 `VT.EXE`, `mpMerger.exe`, `TexTable.exe`, `zedLight.exe` were compiled with the Tribes makefile's debug configuration:
 release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkstrm: 17 of 21 functions byte-identical in VT.EXE

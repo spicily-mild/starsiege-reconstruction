@@ -165,6 +165,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `probe_all_cases.py`: (no description)
 - `ra_tests`: (no description)
 - `rank_fillers.py`: print which fillers and which probe variables got registers.
+- `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 

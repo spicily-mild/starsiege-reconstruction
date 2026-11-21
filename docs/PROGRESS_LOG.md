@@ -2743,3 +2743,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
 - **Cheap list: console built-ins, done.** The 15 built-ins (cls ... trace) are registered in `CMDConsole::CMDConsole` 0x5d3f38
   through the callback overload `CMDConsole::addCommand` 0x5d4620 (plugins use 0x5d4658), in the Tribes `console.cpp` order;
   15 rows added to `tables/console_commands_retail.csv` with each retail call site (from each name's string reference).
+- **Cheap list: RemapArt from its own source, done: 8 of 9 functions byte-equal** in the retail-CD RemapArt.exe, compiled from
+  the Dynamix `remapArt.cpp` with the calibrated flags (the first test on original non-Tribes source); processBitmaps differs in
+  register/spill choice only in places (-S 86.9%), and 15 flag variants do not fix it (`scripts/probes/remap_flags.py`). Details:
+  `docs/TOOLCHAIN.md`, "Original non-Tribes source". `find_in_retail.py` takes `--exe PATH` now.
+- **`in_1004` unknowns:** left (1.004 is paused); a `diff_1004.py` rerun after today's new function starts lost 1.004 pairs (36
+  rows changed, `differs` -> `unknown`) and was reverted: trap noted in the §4a row.

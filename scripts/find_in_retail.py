@@ -5,6 +5,7 @@ usage: .venv/bin/python -I scripts/find_in_retail.py OBJ [SYMBOL-SUBSTRING ...] 
   SYMBOL    one or more name substrings; none = every function of the object
   --near A  rank hits by distance to A as well (port_file's guessed address, for instance)
   --top N   hits shown per function (default 3)
+  --exe P   search another exe instead of retail 1.000 (a tool or another build; reference only)
 
 Why (thirteenth session, 2026-11-19): port_file.py places functions by name/order guesses ("prev", "next", "order"). Three times
 in one session the guess was wrong (scan CMDlex 0x90 too early; tedPlugin's FselectNamedSelection "104 B" because a removed
@@ -74,6 +75,7 @@ def main():
     near = None; top = 3
     if '--near' in args: k = args.index('--near'); near = int(args[k + 1], 16); del args[k:k + 2]
     if '--top' in args: k = args.index('--top'); top = int(args[k + 1]); del args[k:k + 2]
+    if '--exe' in args: k = args.index('--exe'); c.EXE = os.path.abspath(args[k + 1]); del args[k:k + 2]   # another build (2026-11-20)
     obj, subs = args[0], args[1:]
     secs = code_sections(c.load_exe())
     for nm, raw, wild in functions(obj):
