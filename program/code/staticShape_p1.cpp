@@ -26,8 +26,8 @@
 // setupHulk (72%: retail takes the shape pointer in ecx, ours eax), animationParamsChanged (retail indexes the sequence array with an extra add: 84%),
 // playingAnimationsChanged (86%: register allocation of the changed-bit test), onTargeteurChangedEvent (97.7% after the permuter's swap_decls: retail keeps
 // the event pointer in a stack slot, an extra 4-byte local). Not swappable now although exact: fnLookup/fnResolve/play/stop/setAnimSequence/initCollision own
-// literals (see above); processQuery 0x45171c is called by the swapped Turret twin (recon/twins/int/code/Turret_443a4c.cpp) under the placeholder name
-// Turret__parentProcessQuery, so it stays out of the parts until that twin calls StaticShape::processQuery.
+// literals (see above); processQuery 0x45171c was called by the swapped Turret twin (recon/twins/int/code/Turret_443a4c.cpp) under the placeholder name
+// Turret__parentProcessQuery; since 2026-11-21 the twin uses the real name and processQuery is in part p1e.
 #include "staticShape_p.h"
 #include <string.h>
 #include <stdarg.h>

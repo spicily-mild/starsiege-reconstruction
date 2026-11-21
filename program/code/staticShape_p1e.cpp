@@ -1,4 +1,4 @@
-// Reconstruction (partial file of the StaticShape head, Starsiege-only; retail 1.000 0x45152c-0x45171c: onSimMessageEvent, onScanEvent, onDamageEvent, event 0x420). Exact functions of staticShape_p1.cpp (see there; names are GUESSES, see staticShape_p.h). No literals. processQuery (0x45171c) is not in a part: the swapped Turret twin (Turret_443a4c) calls it by the placeholder name Turret__parentProcessQuery.
+// Reconstruction (partial file of the StaticShape head, Starsiege-only; retail 1.000 0x45152c-0x451768: onSimMessageEvent, onScanEvent, onDamageEvent, event 0x420, processQuery). Exact functions of staticShape_p1.cpp (see there; names are GUESSES, see staticShape_p.h). No literals. processQuery (0x45171c) joined 2026-11-21 once the Turret twin (Turret_443a4c) called it by its real name.
 #include "staticShape_p.h"
 #include <string.h>
 #include <stdarg.h>
@@ -69,4 +69,23 @@ bool StaticShape::onEvent420(const SimEvent *ev)
    if (e->value < 0.0f)
       acceptForwardedDamage(-e->value);
    return true;
+}
+
+// 0x45171c (slot 9)
+bool StaticShape::processQuery(SimQuery *query)
+{
+   switch (query->type)
+   {
+   case 0x402:
+      return sub_453db8(query);
+   case 0x407:
+      return sub_454064(query);
+   case 0x493:
+      return onQuery493(query);
+   case 0x494:
+      return onQuery494(query);
+   case 0x495:
+      return onQuery495(query);
+   }
+   return SimShape::processQuery(query);
 }
