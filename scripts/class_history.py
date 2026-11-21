@@ -9,7 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = ['Starsiege_0040_19980121', 'Starsiege_0064_19980206', 'Starsiege_0147_19980721', 'Starsiege_atr2_19980803',
          'Starsiege_0183_19980918', 'Starsiege_0198_19981007', 'Starsiege_0215_19981026', 'Starsiege_0230_19981112',
          'Starsiege_0249_19981210', 'Starsiege_0263_19990108', 'Starsiege_1000_retail', 'Starsiege_demo_19990326',
-         'Starsiege_1004_19990813_actionpack']
+         'Starsiege_1004_19990813_actionpack', 'Tribes_tdemo_19990809']   # tdemo: the Tribes demo exe (another game on the shared
+         # engine, data/inbox_picks/tribes_demo; RTTI: extract_rtti.py ... work/rtti/Tribes_tdemo_19990809; added 2026-11-20)
 label = lambda b: b.split('_')[1]
 slots = lambda s: (re.findall(r'\((\d+)\)', s or '') or ['?'])[0]
 data = {}

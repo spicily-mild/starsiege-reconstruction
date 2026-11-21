@@ -2749,3 +2749,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   `docs/TOOLCHAIN.md`, "Original non-Tribes source". `find_in_retail.py` takes `--exe PATH` now.
 - **`in_1004` unknowns:** left (1.004 is paused); a `diff_1004.py` rerun after today's new function starts lost 1.004 pairs (36
   rows changed, `differs` -> `unknown`) and was reverted: trap noted in the §4a row.
+- **Cheap list: Tribes demo exe, done (reference only).** RTTI extracted (`work/rtti/Tribes_tdemo_19990809`, 1,056 classes) and the
+  build added to `class_history.py` as `tdemo` (last in the order); `differences_1999.csv` history refreshed (11 rows: e.g.
+  SimTerrain 1000:1744 tdemo:1748 1004:1752, so the Tribes demo sits between retail and 1.004). Count
+  (`scripts/probes/tribes_demo_equal.py`): of the 5,246 functions of the 253 swapped Tribes files, 2,880 (55%; 401,997 of
+  1,045,515 B) are byte-equal in the Tribes demo; whole files equal include simDictionary, simTagDictionary, simWinConsolePlugin;
+  none of BWEditNode, Bayes*, SimPartDebris.
