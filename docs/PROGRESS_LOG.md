@@ -3066,3 +3066,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
 - **shellOpenPlugin unparked** (parked since the Tribes back-ports for trap 17: swapping it cut off simWinConsolePlugin
   0x598e64-0x5995c0 and ILINK32 dropped it). With the keep references of 2026-11-21 it relinks: `swaps.py unpark shellOpenPlugin`,
   `tools/check_state --full`: ALL CHECKS PASSED, 472 files.
+- **Vehicle file A, 0x4701c4-0x4728fc (matcher veh7, sonnet).** 15 of 18 functions written, 7 exact and swapped (1,167 B) in
+  `vehicle_m2a.cpp` (0x47170c), `vehicle_m2b.cpp` (0x471ee4), `vehicle_m2c.cpp` (0x4721e4), `vehicle_m2d.cpp` (0x471390);
+  `accept_run.py veh7`: all 100%. 8 at the stop rule (four at -S 97-99.6%, register roles), 0x471520 and 0x472724 also own mid-dword
+  literals; 0x4704a4, 0x470894, 0x471854 unwritten. No file boundary in the range (the cast type descriptors 0x47a2e4.. sit in file A's
+  end block). New private header `recon/include/vehicle_m2.h`. Compiler notes as C50. Names are guesses (report
+  `recon/notes/reports/veh7_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 476 files; 45.269% -> 45.311% (1,257,064 B).
