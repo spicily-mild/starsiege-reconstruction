@@ -2685,3 +2685,10 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   an inline getter with a named return leaves a dead 4-byte slot in each caller (new quirk C33); other spellings add none.
   Inferred (not shown): the block is the dead locals of a 1999 inline `flagsGet()` or BitSet16 copy, and drawCube called
   `flagsGet()` in 1999. Stop rule reached (two rounds: flags, inline-body variants); `tables/blockers.csv` row updated.
+- **Weapon `applyList` 0x495794, lead's look (PK, 4,278 B waiting): DIFF -> functional.** Retail shows `obj` in a stack slot re-read
+  by the "Can't mount" printf (`[esp+4]`+4 = the name): the 1999 line used `obj->getName()`; with it the frame is 0x24 as retail.
+  Then (each from `funcdiff -s`/`-S`): the loop indexes `list->ids[i]` (860 B as retail), the `setWeapon` success branch comes
+  first, the 0x5d4/0x5d8 Vehicle flags are BitSet32 read through inline bool accessors (`isFlag20` GUESS name, `isFlagged` as in
+  vehicleOrders.h; private `Weapon.h`), and the server compare has no named local. `funcdiff -S`: identical after normalisation.
+  Left: the scratch registers of the last condition rotate by one; six spellings did not move it (stop rule). The part still
+  cannot be cut before 0x495794, so the 4,278 B still wait (blockers row updated). Quirk C34. Variant files: `recon/notes/variants/applyList_*.txt`.
