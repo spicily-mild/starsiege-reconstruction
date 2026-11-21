@@ -255,7 +255,11 @@ Persistent::Base::Error Tank::read(StreamIO &sio, int version, int user)
       return err;
    unsigned char v;
    ((StreamIO *)&lzh)->read(1, &v);   // retail calls the stream through its vtable
-   if (v != 1) {}   // retail: `mov al, v; dec al` (an unused comparison, perhaps a dropped assertion); ours compiles `cmp al, 1`
+   switch (v)   // an empty switch on the version byte gives retail's `dec al` (an `if` gives `cmp al,1`; herc2 2026-11-21, C40)
+   {
+   case 1:
+      break;
+   }
    lzh.detach();
    recalcMass();
    return sio.getStatus() == 0 ? Ok : ReadError;
