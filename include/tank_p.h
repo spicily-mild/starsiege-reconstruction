@@ -111,12 +111,20 @@ struct IntRef
    int    get() { return p ? *p : 0; }   // GUESS 0.3: retail reads it through an inline member (lea this, test, load)
 };
 struct Sub04 { char pad[0x20]; char f20; };   // what +0xb04 points to (GUESS 0.2: a flag byte at +0x20 blocks the controls)
+struct NavTarget { char pad[0x48]; BitSet32 flags48; char pad4c[0x214 - 0x4c]; int unk214; };   // tank4 GUESS 0.2 (a Vehicle)
 struct Navigator
 {
-   char   pad[0xa4];
+   char   pad[0x78];
+   NavTarget *target78;                  // +0x78 (tank4 GUESS 0.2: the object the navigator follows; a Vehicle: +0x48 flags, +0x214)
+   char   pad7c[0xa4 - 0x7c];
    int    unkA4;
-   char   pada8[0x195 - 0xa8];
+   char   pada8[0xe4 - 0xa8];
+   int    maneuver;                      // +0xe4 (tank4: 7 is tested by sub_432cd8; as vehicleOrders.h)
+   char   pade8[0x195 - 0xe8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
+   void   sub_429e54(int a, int b);      // 0x429e54 (tank4 GUESS 0.2)
+   int    getManeuver() { return maneuver; }   // inline in retail (tank4 GUESS: sub_432cd8 reloads the navigator pointer for each)
+   NavTarget *getTarget() { return target78; }
 };
 
 // What +0x204 of a vehicle points to (the vehicle definition read from the datablock scripts, 1999 `hercData`). GUESS names.
@@ -138,7 +146,11 @@ public:
    Point3F pos48;                        // +0x48 (GUESS 0.2: passed by value to the setup of the embedded object at Vehicle +0x518)
    float unk54;                          // +0x54 (passed to the navigator setup; a float: retail pushes it from memory)
    float unk58;                          // +0x58 (the mass: passed to the mass setter)
-   char  pad5c[0x110 - 0x5c];
+   char  pad5c[0x7c - 0x5c];
+   float turn7c;                         // +0x7c (tank4 GUESS 0.2: turn rate terms of sub_43372c)
+   char  pad80[0x88 - 0x80];
+   float turn88, turn8c;                 // +0x88, +0x8c
+   char  pad90[0x110 - 0x90];
    char  smooth;                         // +0x110 (GUESS 0.3: 0 = the aim angles jump to their targets, else they ease by aimRate)
    char  pad111[0x118 - 0x111];
    int   numSlots;                       // +0x118
@@ -210,12 +222,14 @@ public:
    // ---- 0x200 .. 0xb30; names GUESSES (0.2), only what the Tank functions of this file use ----
    int    vehicleId;                     // +0x200
    VehicleDef *def;                      // +0x204
+   VehicleDef *getDef() { return def; }  // inline in retail (tank4 GUESS: sub_43372c loads the definition twice)
    char   pad208[0x209 - 0x208];
    bool   ready;                         // +0x209 (set at the end of the initialisation, vfunc 67)
    bool   flag20a;                       // +0x20a (set for the vehicle the local player drives?)
    char   pad20b[0x210 - 0x20b];
    int    mode;                          // +0x210 (0: normal, 1 and 2: other modes)
-   char   pad214[0x220 - 0x214];
+   int    unk214;                        // +0x214 (tank4 GUESS 0.2: compared with a global by sub_432cd8)
+   char   pad218[0x220 - 0x218];
    union { char zone220[0x14];           // +0x220 (memset by reset)
            struct { char pad220[0xc]; IntPair lastAim; } ctl; };   // tank3: +0x22c (the last quantised aim and turn values sent: a Point2I, GUESS 0.3)
    Obj234 obj234;                        // +0x234 (0xc0 B; tank3: only the two members setVehicleType calls)
@@ -230,7 +244,9 @@ public:
    char   idString[0x33c - 0x32d];       // +0x32d (the id as text, passed to the scripts)
    char   scriptA[0x344 - 0x33c];        // +0x33c (script event names, GUESS)
    char   scriptB[0x350 - 0x344];        // +0x344
-   char   pad350[0x42c - 0x350];
+   char   pad350[0x388 - 0x350];
+   float  unk388;                        // +0x388 (tank4 GUESS 0.2: a factor of the turn rate in sub_43372c)
+   char   pad38c[0x42c - 0x38c];
    int    unk42c;                        // +0x42c (-1: none)
    bool   disabled;                      // +0x430
    char   pad431[0x444 - 0x431];
@@ -243,7 +259,7 @@ public:
    bool   controlled;                    // +0x4ec (a char: retail tests it with cmp byte ptr)
    char   pad4ed[0x4f0 - 0x4ed];
    float  unk4f0, unk4f4, unk4f8, unk4fc, unk500;   // +0x4f0..+0x500
-   int    unk504;                        // +0x504
+   float  unk504;                        // +0x504 (tank4: a float, the turn input; was int)
    char   pad508[0x518 - 0x508];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
    Resource<ShapeHdr> hdr590;            // +0x590 (tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
@@ -324,6 +340,7 @@ public:
    void   sub_46cd58();                  // 0x46cd58 (GUESS 0.1)
    void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
+   void   sub_586878(TMat3F tm, bool flag);   // 0x586878 (tank4 GUESS 0.2: a SimMovement member taking the transform by value)
    void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
@@ -354,9 +371,10 @@ struct SeqThread
 // The recorded values of Tank::readRecordedControls (tank3, GUESS names 0.2): five floats at +0xb38, +0xb3c, +0xb5c, +0xb60, +0xb64
 struct TankRecorded
 {
-   char   padb34[4];
+   float  time34;                        // +0xb34 (tank4 GUESS 0.2: copied to +0xbf8 by sub_4349a8)
    float  heading, b3c;                  // +0xb38, +0xb3c
-   char   padb40[0xb5c - 0xb40];
+   struct { float x, y, z; } pos40;      // +0xb40 (tank4 GUESS 0.3: the recorded position, copied to the transform)
+   char   padb4c[0xb5c - 0xb4c];
    float  b5c, b60, b64;                 // +0xb5c.. (the recorded 0x4f4 value, aim angle and turn angle)
 };
 // The tread/flashlight animation state at +0xc54 (0x24 B, memset by reset; tank3 GUESS names 0.3 from 0x435478)
@@ -397,6 +415,7 @@ struct TankEvent24 : public SimEvent
    float  b24;
 };
 
+struct TankFrame { int pad0; Point3F a, b, c; void setC(const Point3F &s) { c.x = s.x; c.y = s.y; c.z = s.z; } };   // tank4 GUESS 0.2: what sub_433154 fills (+4, +0x10, +0x1c)
 class Tank : public Vehicle
 {
 public:
@@ -417,7 +436,18 @@ public:
    Timer  watchB;                     // +0xbd4
    char   zoneBec[1];                    // +0xbec (reset memsets 0x40 B from here)
    bool   flagBed;                       // +0xbed
-   char   zoneBee[0x3e];
+   char   zoneBee[0xbf4 - 0xbee];
+   float  netTime;                       // +0xbf4 (tank4 GUESS 0.2: the time of the newest net correction)
+   float  netBf8;                        // +0xbf8 (tank4 GUESS 0.1: set from rec.time34 by sub_4349a8)
+   Point3F netVel;                       // +0xbfc (the corrected linear velocity)
+   float  netAngZ;                       // +0xc08 (aVelocity.z)
+   float  net4f0, net4f4;                // +0xc0c, +0xc10
+   char   netFlag;                       // +0xc14
+   char   padc15[0xc1c - 0xc15];
+   float  netC1c;                        // +0xc1c (tank4 GUESS 0.1: cleared by sub_4349a8)
+   char   padc20[4];
+   float  netC24;                        // +0xc24 (tank4 GUESS 0.1)
+   char   padc28[0xc2c - 0xc28];
    float  stepDelta;                     // +0xc2c (time since the last step, set by stepGate)
    float  lastStep;                      // +0xc30
    float  prevStep;                      // +0xc34
@@ -450,7 +480,9 @@ public:
    float   unkCd8;                       // +0xcd8 (GUESS 0.3: the time of the last ghost correction)
    float   padCdc;
    float   unkCe0;                       // +0xce0 (-1000 after sub_432790)
-   char    padCe4[0xcf0 - 0xce4];
+   char    padCe4[0xcec - 0xce4];
+   char    flagCec;                      // +0xcec (tank4 GUESS 0.2: set while the followed vehicle holds the order)
+   char    padCed[0xcf0 - 0xced];
 
    Tank();                               // 0x42ed88
    Tank(int type, int control);          // 0x42edd4
@@ -462,8 +494,21 @@ public:
    void   stepIfDue();                   // 0x42ef4c
    void   tick();                        // 0x42ef94
    void   sub_43579c();                  // GUESS names: sub_ADDR = a Tank function after this run (or not yet written), name unknown
-   void   sub_434788();
+   void   sub_434788();                  // 0x434788
    void   sub_434bf0();
+   void   sub_4338c8();                  // tank4 (file C head; GUESS names sub_ADDR)
+   void   sub_433d9c();
+   void   sub_43337c();
+   void   sub_435110();
+   void   sub_434784();
+   void   sub_42e37c();
+   void   sub_478eb0();                  // a Vehicle member in retail
+   void   sub_478f90();                  // a Vehicle member in retail
+   void   sub_432e54(Point3F *pos, char flag);
+   void   sub_433154(TankFrame *out);
+   void   sub_43329c();
+   float  sub_43372c();
+   void   sub_4349a8();
    void   sub_432cd8();
    void   sub_430f70();
    float  sub_430eac();                  // 0x430eac (GUESS 0.2: the eased turn when the turn control is released)
