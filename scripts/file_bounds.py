@@ -18,7 +18,10 @@ MEASURED 2026-11-20 (--eval: 184 swapped files with data, core = the middle thir
 side hidden): `at least` is the real file in 10, lies inside the real file in 118, is too wide in 46, shifted in 10. So it is a
 LOWER-BOUND HINT (right or too narrow in 70%), not the file: the real bounds still come from reading the neighbours (the hand
 method of PROGRESS_LOG sixteenth session (4)) and are proven only by a swap. A vtable-order rule tried first was worse (3 exact).
---tol N lets N references disagree per boundary (fewer too-wide results, more too-narrow ones)."""
+--tol N lets N references disagree per boundary (fewer too-wide results, more too-narrow ones).
+END HINTS (2026-11-20, scripts/probes/end_markers.py on 284 whole swapped files): a block of >= 2 RTTI type descriptors with no
+function between them is the last item of its file in 30 of 48 (62%); a single descriptor in 140 of 388; INIT/EXIT records in
+6 of 71 and 8 of 53. Missed the gate for a hard cut (two rounds), so they are only printed as `end hint` lines."""
 import bisect, csv, os, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = ROOT + '/data/builds/Starsiege_1000_retail.exe'
@@ -151,3 +154,13 @@ if cls or True:
         c = vt_of(t)
         if c and (not names or c in names or e['lo'] <= s < e['hi']): users.setdefault(c, set()).add(fstart(s))
     for c in sorted(users): print('vtable users    %-40s %s' % (c, ' '.join('%#x' % a for a in sorted(users[c]))))
+td = sorted(int(r['tpid'], 16) for r in rows('tables/rtti_classes_retail.csv') if r['tpid'])
+tpname = {int(r['tpid'], 16): r['name'] for r in rows('tables/rtti_classes_retail.csv') if r['tpid']}
+blk = []
+for m in td:
+    if not e['mlo'] <= m < e['mhi']: continue
+    if blk and bisect.bisect_right(starts, m) == bisect.bisect_right(starts, blk[-1][-1]): blk[-1].append(m)
+    else: blk.append([m])
+for b in blk:
+    if len(b) >= 2: print('end hint        %#x  (block of %d type descriptors: %s; a file end follows in 62%% of such blocks)' % (fnext(b[-1]), len(b), ', '.join(tpname[m] for m in b)[:90]))
+

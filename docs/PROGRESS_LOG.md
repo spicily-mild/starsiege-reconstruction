@@ -2712,3 +2712,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   `recon/notes/reports/herc1_2026-11-20.md`.
 - **Tool fix: `second_tier.py` skipped `stale` files** (edited since the last table: Weapon_p1, simVolumetric), so the figure fell
   to 193 functions; it now compiles them too (it compiles every file anyway): 239 functions, 62,871 B.
+- **Cheap list §4a: file-end markers in `file_bounds.py` (multiplier), two rounds, missed the gate for hard cuts.** Probe
+  `scripts/probes/end_markers.py` on 284 whole swapped files: one type descriptor is its file's last item in 140 of 388, a block
+  of >= 2 descriptors (no function start between) in 30 of 48 (62%), INIT records 6 of 71, EXIT 8 of 53. Added to
+  `file_bounds.py` as `end hint` lines only (score in the docstring). On the Herc range the hint (0x49a95c) differs from the
+  agent's Weapon-file end 0x49aacc; for Tank the four descriptors 0x4309e0-0x430b4c (split by status rows, so no hint printed)
+  were passed to the running agent `tank1` as bounds evidence.

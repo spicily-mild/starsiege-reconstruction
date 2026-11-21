@@ -158,6 +158,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: (no description)
+- `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: (no description)
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `multi_variants.py`: (no description)
