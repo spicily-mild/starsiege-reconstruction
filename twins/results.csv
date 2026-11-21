@@ -330,3 +330,17 @@ addr,job,verdict,tries,similarity,guessed_name
 0x4bec80,left2,DIFF,1,14.3,GuiCanvas::onActivate (stack arg held in ebx register var in retail)
 0x407854,left2,DIFF,4,63.6,dynamic_cast wrapper (null-check kept in ebx register var in retail)
 0x48cf30,left2,DIFF,3,61.9,IRCClient::_sendf (fastcall callee arg layout unclear; register-var copies not reproduced)
+0x4d6444,small01,DIFF,1,68.7,GuiProfilePack::~GuiProfilePack
+0x4d64a8,small01,DIFF,1,46.2,GuiProfilePack::onAdd
+0x4d6564,small01,DIFF,1,47.8,GuiProfilePack::clearCells
+0x4d65b8,small01,DIFF,1,59.8,GuiProfilePack::loadSet
+0x4d67cc,small01,DIFF,1,60.2,GuiProfilePack::setMode
+0x4d6860,small01,SAME-SHAPE,4,100,GuiProfilePack::onMouseMove
+0x4d6888,small01,DIFF,1,32.9,GuiProfilePack::selectCellByName
+0x4d68e8,small01,SAME-SHAPE,1,100,GuiProfilePack::selectedTag
+0x4d6928,small01,DIFF,1,50.7,GuiProfilePack::cellSelected
+0x4d6980,small01,DIFF,1,27.0,GuiProfilePack::onRenderCell
+0x4d6c5c,small01,DIFF,3,72.3,GuiProfilePack::inspectWrite
+0x4d6c9c,small01,DIFF,1,73.1,GuiProfilePack::inspectRead
+0x4d6ce8,small01,DIFF,2,59.0,GuiProfilePack::read
+0x4d6da4,small01,DIFF,2,59.0,GuiProfilePack::write
