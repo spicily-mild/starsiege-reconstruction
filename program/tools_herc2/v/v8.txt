@@ -1,0 +1,52 @@
+@@ old
+   else if (nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      base = obj594->xformAt(nodeA);
+      base.p.y = 0;
+   }
+   else
+   {
+      int i = nodeIndex;
+      TMat3F *n = &obj594->xformAt(i);
+      base = *n;
+   }
+@@ a
+   else if (nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      int i = nodeA;
+      base = obj594->xformAt(i);
+      base.p.y = 0;
+   }
+   else
+   {
+      int i = nodeIndex;
+      base = obj594->xformAt(i);
+   }
+@@ b
+   else if (nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      int i = nodeA;
+      base = *(&obj594->xformAt(i));
+      base.p.y = 0;
+   }
+   else
+   {
+      int i = nodeIndex;
+      base = *(&obj594->xformAt(i));
+   }
+@@ c
+   else if (nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      TMat3F *n = &obj594->xformAt(nodeA);
+      base = *n;
+      base.p.y = 0;
+   }
+   else
+   {
+      TMat3F *n = &obj594->xformAt(nodeIndex);
+      base = *n;
+   }

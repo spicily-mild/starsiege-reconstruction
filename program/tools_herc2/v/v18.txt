@@ -1,0 +1,10 @@
+@@ old
+   setMass(def->unk58);
+   sub_407854(manager, 7, 0)->addObject(this);
+@@ a
+   coefficient.mass = def->unk58;
+   sub_407854(manager, 7, 0)->addObject(this);
+@@ b
+   coefficient.mass = def->unk58;
+   SimContainer *cont = sub_407854(manager, 7, 0);
+   cont->addObject(this);

@@ -1,0 +1,30 @@
+@@ old
+   else
+      base = obj594->xformAt(nodeIndex);
+   rm.set(
+@@ a
+   else
+   {
+      TMat3F *arr = obj594->nodeXforms;
+      base = arr[nodeIndex];
+   }
+   rm.set(
+@@ b
+   else
+      base = *(obj594->nodeXforms + nodeIndex);
+   rm.set(
+@@ c
+   else
+   {
+      TMat3F *n = &obj594->xformAt(nodeIndex);
+      base = *n;
+   }
+   rm.set(
+@@ d
+   else
+   {
+      int i = nodeIndex;
+      TMat3F *n = &obj594->xformAt(i);
+      base = *n;
+   }
+   rm.set(

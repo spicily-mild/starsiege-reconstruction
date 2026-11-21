@@ -1,0 +1,23 @@
+@@ old
+   if ((nodeA = res590->findNode("cam")) < 0)
+      nodeA = res590->findNode("camera");
+   if ((nodeB = res590->findDetail("cam")) < 0)
+      nodeB = res590->findDetail("camera");
+@@ a
+   register int n = res590->findNode("cam");
+   nodeA = n;
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   n = res590->findDetail("cam");
+   nodeB = n;
+   if (n < 0)
+      nodeB = res590->findDetail("camera");
+@@ b
+   int n = res590->findNode("cam");
+   nodeA = n;
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   n = res590->findDetail("cam");
+   nodeB = n;
+   if (n < 0)
+      nodeB = res590->findDetail("camera");

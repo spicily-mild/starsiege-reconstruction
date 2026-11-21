@@ -1,0 +1,13 @@
+@@ old
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
+@@ a
+   Point3F *pp = &d->pos48;
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, *pp, d->unk54);
+@@ b
+   Point3F &pr = d->pos48;
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, pr, d->unk54);
+@@ c
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, *(Point3F *)((char *)d + 0x48), d->unk54);
+@@ d
+   Point3F pp = d->pos48;
+   sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, pp, d->unk54);

@@ -1,0 +1,62 @@
+@@ old
+   int n;
+   nodeA = n = res590->findNode("cam");
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   int d;
+   nodeB = d = res590->findDetail("cam");
+   if (d < 0)
+      nodeB = res590->findDetail("camera");
+@@ a
+   int n, d;
+   n = res590->findNode("cam");
+   nodeA = n;
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   d = res590->findDetail("cam");
+   nodeB = d;
+   if (d < 0)
+      nodeB = res590->findDetail("camera");
+@@ b
+   int n;
+   n = res590->findNode("cam");
+   nodeA = n;
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   int d;
+   d = res590->findDetail("cam");
+   nodeB = d;
+   if (d < 0)
+      nodeB = res590->findDetail("camera");
+@@ c
+   int n;
+   nodeA = n = res590->findNode("cam");
+   if (n < 0)
+   {
+      n = res590->findNode("camera");
+      nodeA = n;
+   }
+   int d;
+   nodeB = d = res590->findDetail("cam");
+   if (d < 0)
+   {
+      d = res590->findDetail("camera");
+      nodeB = d;
+   }
+@@ d
+   int n;
+   nodeA = n = res590->findNode("cam");
+   if (n < 0)
+      nodeA = n = res590->findNode("camera");
+   int d;
+   nodeB = d = res590->findDetail("cam");
+   if (d < 0)
+      nodeB = d = res590->findDetail("camera");
+@@ e
+   int n;
+   nodeA = n = res590->findNode("cam");
+   if (n < 0)
+      nodeA = res590->findNode("camera");
+   nodeB = n = res590->findDetail("cam");
+   if (n < 0)
+      nodeB = res590->findDetail("camera");

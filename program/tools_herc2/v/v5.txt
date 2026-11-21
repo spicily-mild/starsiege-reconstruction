@@ -1,0 +1,30 @@
+@@ old
+   TMat3F node;
+   if (nodeA != -1)
+      node = obj594->xformAt(nodeA);
+   else
+      node = obj594->xformAt(nodeIndex);
+@@ a
+   TMat3F node;
+   if (nodeA != -1)
+   {
+      TMat3F *np = obj594->nodeXforms + nodeA;
+      node = *np;
+   }
+   else
+   {
+      TMat3F *np = obj594->nodeXforms + nodeIndex;
+      node = *np;
+   }
+@@ b
+   TMat3F node;
+   if (nodeA != -1)
+   {
+      TMat3F *np = &obj594->xformAt(nodeA);
+      node = *np;
+   }
+   else
+   {
+      TMat3F *np = &obj594->xformAt(nodeIndex);
+      node = *np;
+   }

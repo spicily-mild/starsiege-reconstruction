@@ -1,0 +1,330 @@
+// Reconstruction (private header of herc_p1.cpp; nothing else includes it). Not a 1999 header: where the 1999 source declared Herc
+// is unknown. Every name is a GUESS (confidence 0.2-0.4 unless a string or a script names it). Layout evidence: retail RTTI Herc 3,360 B
+// (0x49c40c, base Vehicle 2,864 B = 0xb30, vtable 0x6c7ad4, 77 slots) and the offsets the retail 1.000 functions 0x49aacc-0x49c4c4 use
+// (decompilation data/ghidra_export_retail). Herc's own members start at 0xb30; the Vehicle members below are only the ones these
+// functions touch (the rest is padding at its real offsets). SimMovement is the Tribes class (508 B in retail, as in
+// vehicleOrders.h). Vehicle virtuals from slot 55 are stubs named by slot number (retail names from the scripting project's tables
+// are in the comments).
+#ifndef _HERC_P_H_
+#define _HERC_P_H_
+#include "simBase.h"
+#include "simMovement.h"
+#include "simGame.h"
+#include "tVector.h"
+#include "inspect.h"
+#include "simEv.h"
+#include "simAction.h"
+#include "simResource.h"
+#include <resManager.h>
+#include "simRenderGrp.h"
+#include "simCollision.h"
+#include <m_mat3.h>
+
+// A control axis (the objects at Vehicle +0x5b0..+0x5bc), as in tank_p.h (GUESS 0.2).
+struct Axis
+{
+   char   pad[0x44];
+   float  value;                         // +0x44
+   float  scale;                         // +0x48
+   void   clear();                       // 0x4a2d6c (GUESS 0.3: value = 0)
+   float  get();                         // 0x4a2d74 (GUESS 0.3: updates from the device (0x484010), returns value)
+};
+// What Vehicle +0x594 points to (owned; deleted through its virtual destructor). A stub as in tank_p.h (GUESS 0.2).
+struct ShapeNode;
+struct Shape
+{
+   char pad00[4];
+   float radius;                         // +4 (GUESS 0.2)
+   Point3F center;                       // +8 (GUESS 0.2)
+   int findNode(const char *name);       // 0x615ddc (retail name Shape::findNode)
+   int findDetail(const char *name);     // 0x615da4 (retail name Shape::findDetail)
+};
+class AimObj
+{
+public:
+   virtual ~AimObj();
+   char   pad04[0x24 - 4];
+   Vector<TMat3F> xforms;                // +0x24 (a Vector: its array is at +0x30; the 0x34-byte node transforms; GUESS 0.3 from the lea/shl indexing)
+   char   pad34[0x44 - 0x34];
+   char   flag44;                        // +0x44
+   char   pad45[0x54 - 0x45];
+   ShapeNode **nodes;                    // +0x54
+   char   pad58[0x70 - 0x58];
+   Shape *shape;                         // +0x70
+   char   pad74[0xa0 - 0x74];
+   TMat3F headXform;                     // +0xa0
+   char   padd4[0x1bc - 0xd4];
+   TMat3F &xformAt(int i) { return xforms[i]; }   // GUESS name (an inline accessor in retail)
+   void   sub_4bc124();
+   void   sub_61ffec(int n);             // GUESS 0.2 (called with 0 and with the node counter)
+   void   sub_61e5b8(int n);             // 0x61e5b8 (GUESS 0.1, Herc 0x4a2ca8: called with a node index)
+};
+class WeaponArray : public SimSet
+{
+public:
+   char   pad60[0xe4 - 0x60];
+   unsigned char firedMask;              // +0xe4
+};    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
+class Herc;
+
+// What +0x204 of a vehicle points to (the vehicle definition read from the datablock scripts, 1999 `hercData`). GUESS names.
+class VehicleDef
+{
+public:
+   int   id0;                            // +0x00
+   int   id;                             // +0x04 (the lookup 0x49aacc compares it with the vehicle id)
+   char  pad08[0x48 - 0x08];
+   Point3F pos48;                        // +0x48 (GUESS 0.2: the height lift at +0x50 is added to the transform of the image query)
+   float unk54;                          // +0x54 (passed to the navigator setup; a float: retail pushes it from memory)
+   char  pad58[0x118 - 0x58];
+   int   numSlots;                       // +0x118
+   char  pad11c[0x128 - 0x11c];
+   unsigned char numBytes;               // +0x128
+   char  pad129[0x158 - 0x129];
+   unsigned char bytes[0x164 - 0x158];   // +0x158 (copied into a local buffer for the weapon array)
+   short slots[1];                       // +0x164 (numSlots shorts, copied to the vehicle at +0x728)
+};
+
+// Retail: a global Vector of the Herc definitions (0x7208d0 count, 0x7208dc array; initial size 5, static constructor 0x49c3ec,
+// destructor 0x49c3fc). GUESS name.
+extern Vector<VehicleDef *> hercDefs;
+// the global Vector<int> of the first Herc file after the definitions (retail 0x7208e0; static constructor 0x4a2d50, destructor 0x4a2d5c)
+extern Vector<int> hercDamageLists;
+
+struct AimData
+{
+   int d[7];
+};
+
+// The 0x2e4-byte record at Vehicle +0x598 (allocated by Herc::onAdd on clients, constructor 0x481f34); only what onAdd uses. GUESS (0.2).
+struct HercImage
+{
+   HercImage();                          // 0x481f34
+   char   pad00[0x58];
+   TMat3F xform;                         // +0x58
+   char   pad8c[0x224 - 0x8c];
+   char   flag224;                       // +0x224 (GUESS 0.2: set while the camera point is within 1 unit of the eye)
+   char   pad225[0x234 - 0x225];
+   int    unk234;                        // +0x234
+   char   pad238[0x2e4 - 0x238];
+};
+
+float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
+
+struct Part4 { char pad[0x98]; Point3F pos98; };
+struct ShapeHdr2 { char pad[4]; Part4 *p4; };
+struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity; Tank twin)
+{
+   char    pad00[0x94];
+   TMat3F  xf94;                         // +0x94
+   char    pad_c8[0x194 - 0x94 - sizeof(TMat3F)];
+   Point3F vel194;                       // +0x194
+   char    pad1a0[0x308 - 0x1a0];
+   float   t308;                         // +0x308
+};
+class Vehicle : public SimMovement
+{
+public:
+   Vehicle();                            // 0x4670f8
+   ~Vehicle();                           // virtual in retail (slot 7); the base destructor
+   char   pad1fc[4];
+   // ---- 0x200 .. 0xb30; names GUESSES (0.2), only what the Herc functions of this file use ----
+   int    vehicleId;                     // +0x200
+   VehicleDef *def;                      // +0x204
+   char   pad208[0x209 - 0x208];
+   bool   ready;                         // +0x209 (set at the end of the initialisation, vfunc 67)
+   bool   flag20a;                       // +0x20a (set for the vehicle the local player drives?)
+   char   pad20b[0x210 - 0x20b];
+   int    mode;                          // +0x210 (0: normal, 1 and 2: other modes)
+   char   pad214[0x2f4 - 0x214];
+   void  *nav;                           // +0x2f4 (the Navigator object)
+   char   pad2f8[0x2fd - 0x2f8];
+   bool   flag2fd;                       // +0x2fd
+   char   pad2fe[0x314 - 0x2fe];
+   int    controlType;                   // +0x314 (0x800 = remote?)
+   WeaponArray *weapons;                 // +0x318
+   char   pad31c[0x32d - 0x31c];
+   char   idString[0x33c - 0x32d];       // +0x32d (the id as text, passed to the scripts)
+   char   scriptA[0x344 - 0x33c];        // +0x33c (script event names, GUESS)
+   char   scriptB[0x350 - 0x344];        // +0x344
+   char   pad350[0x42c - 0x350];
+   int    unk42c;                        // +0x42c (-1: none)
+   bool   disabled;                      // +0x430
+   char   pad431[0x444 - 0x431];
+   Point3F aimVec;                       // +0x444 (Tank twin: the aim vector, GUESS 0.3)
+   char   pad450[0x45c - 0x450];
+   AimData aimBlock;                     // +0x45c (0x1c B; the aim vector, see updateAimVector)
+   TMat3F xform;                         // +0x478 (its translation at +0x28 = +0x4a0)
+   TMat3F xform2;                        // +0x4ac (copied into the camera query reply)
+   Point3F eyePos;                       // +0x4e0 (GUESS 0.3: the eye/camera offset the eye transform is built with; Tank twin)
+   char   controlled;                    // +0x4ec (a char: retail tests it with cmp byte ptr)
+   char   pad4ed[0x4f0 - 0x4ed];
+   float  unk4f0, unk4f4, unk4f8, unk4fc, unk500;   // +0x4f0..+0x500
+   int    unk504;                        // +0x504
+   char   pad508[0x590 - 0x508];
+   Resource<Shape> res590;               // +0x590 (the shape resource of the vehicle; retail: a ResourceObject*, +0x14 the Shape; GUESS 0.2)
+   AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
+   HercImage *image;                     // +0x598
+   char   pad59c[0x5b0 - 0x59c];
+   Axis  *axisA;                         // +0x5b0 (control axis objects: 0x5b0, 0x5b4, 0x5b8, 0x5bc)
+   Axis  *axisB;                         // +0x5b4
+   Axis  *axisC;                         // +0x5b8
+   Axis  *axisD;                         // +0x5bc
+   char   pad5c0[4];
+   int    nodeIndex;                     // +0x5c4 (GUESS 0.3: the index of the vehicle's own node/transform in the obj594 arrays; the eye transform's fallback)
+   int    nodeA;                         // +0x5c8 (GUESS 0.3: the index of the eye/camera node in the obj594 arrays; -1: none)
+   int    nodeB;                         // +0x5cc (GUESS 0.3: a second node/detail index; -1: none)
+   BitSet32 flags5d0;                    // +0x5d0
+   BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
+   BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
+   char   pad5dc[0x660 - 0x5dc];
+   int    unk660;                        // +0x660 (the first index of the damage lookup table; Tank twin)
+   int    unk664;                        // +0x664
+   Vector<int> *unk668;                  // +0x668 (points at a global Vector in the Herc file: 0x7208e0)
+   char   pad66c[0x67c - 0x66c];
+   char   *unk67c;                       // +0x67c (the damage lookup table, indexed by part minus unk660)
+   char   pad680[0x69c - 0x680];
+   Part69c *part69c;                     // +0x69c
+   TMat3F xform6a0;                      // +0x6a0 (GUESS 0.3: the base transform of the part; Tank twin)
+   char   pad6d4[0x728 - 0x6a0 - sizeof(TMat3F)];
+   short  slotCopy[1];                   // +0x728 (VehicleDef::slots are copied here)
+   char   pad72a[0x9ac - 0x72a];
+   float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
+   char   pad9b8[0x9c8 - 0x9b8];
+   char   timer9c8[8];                   // +0x9c8 (an object with a member taking the step time, 0x54cbf0)
+   bool   powered;                       // +0x9d0
+   char   pad9d1[0xa04 - 0x9d1];
+   int  **ptrA04;                        // +0xa04
+   char   padA08[0xb04 - 0xa08];
+   char  *ptrB04;                        // +0xb04
+   char   padB08[0xb30 - 0xb08];
+   virtual bool processEvent(const SimEvent *);
+   virtual bool processQuery(SimQuery *);
+   virtual void inspectRead(Inspect *);
+   virtual void inspectWrite(Inspect *);
+   virtual bool onAdd();
+   virtual void onRemove();
+   virtual void onDeleteNotify(SimObject *);
+   virtual void vfunc55();
+   virtual void vfunc56();
+   virtual void vfunc57();
+   virtual void vfunc58();
+   virtual void vfunc59();               // slot 59 (Herc 0x4a2b88; builds the damage lookup)
+   virtual void initShapeNodes();        // slot 60 (retail name Vehicle::initShapeNodes)
+   virtual int vfunc61();
+   virtual void getEyeTransform(TMat3F *out);   // slot 62 (Herc 0x4a2e60; scripting-table name)
+   virtual void *vfunc63();
+   virtual void setVehicleType(int id);  // slot 64 (retail name Vehicle::setVehicleType, scripting tables)
+   virtual bool vfunc65();
+   virtual void loadSoundAnimEvents();   // slot 66 (retail name Vehicle::loadSoundAnimEvents, scripting tables)
+   virtual void initialize();            // slot 67 (retail name Vehicle::initialize, scripting tables)
+   virtual void vfunc68();
+   virtual void updateAimVector();       // slot 69 (retail name Vehicle::updateAimVector, scripting tables)
+   virtual void vfunc70();
+   virtual void getMountPosition(int mount, Point3F *out);   // slot 71 (Herc 0x4a1bfc; Vehicle 0x470218; scripting-table name)
+   virtual void vfunc72();
+   virtual void vfunc73();
+   virtual void vfunc74();
+   virtual void vfunc75();
+   virtual void vfunc76();
+   void   sub_46cd58(SimQuery *q);       // 0x46cd58 (GUESS 0.1)
+   void   buildDamageLookup(int a, int b, int c);   // 0x468950 (retail name Vehicle::buildDamageLookup; retail pushes 2 for c here, Tank 1)
+   bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
+   bool   isFlagged() const { return flags5d8.test(1); }
+   bool   isFlag10() const { return flags5d8.test(0x10); }   // inline in retail (GUESS)
+   bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
+   bool   isPlayable() { return mode == 0 && !disabled; }   // inline in retail (the 0x49afbc test)
+};
+
+// The 0x18-byte timer object at Herc +0xbc0 and +0xbd8 (constructor 0x55dcb8, restart 0x55dcf4, elapsed 0x55dd14). GUESS (0.2).
+class StopWatch
+{
+public:
+   char   pad[0x18];
+   StopWatch();                          // 0x55dcb8
+   void   restart();                     // 0x55dcf4
+   float  elapsed();                     // 0x55dd14
+};
+
+struct EmptyMember
+{
+   int    v;
+   EmptyMember() {}
+};
+
+class Herc : public Vehicle
+{
+public:
+   Resource<SimActionMap> sae;           // +0xb30 (the "Herc.sae" sound/animation events, unlocked by the destructor)
+   SimObject *unkB34;                    // +0xb34 (an object notified through onDeleteNotify)
+   char   padb38[0xb6c - 0xb38];
+   EmptyMember unkB6c;                   // +0xb6c (a member with an empty inline constructor: retail only takes its address)
+   char   padb70[0xbc0 - 0xb70];
+   StopWatch watchA;                     // +0xbc0
+   StopWatch watchB;                     // +0xbd8
+   char   padbf0[0xbf1 - 0xbf0];
+   bool   flagBf1;                       // +0xbf1
+   char   padbf2[0xc50 - 0xbf2];
+   int    unkC50, unkC54, unkC58;        // +0xc50.. (set to 2 by initialize)
+   char   padc5c[0xcb4 - 0xc5c];
+   float  stepDelta;                     // +0xcb4 (time since the last step, set by stepGate)
+   float  lastStep;                      // +0xcb8
+   float  prevStep;                      // +0xcbc
+   char   padcc0[0xcc4 - 0xcc0];
+   int    unkCc4;                        // +0xcc4
+   char   padcc8[0xccc - 0xcc8];
+   float  unkCcc;                        // +0xccc
+   char   padcd0[0xcd8 - 0xcd0];
+   float  unkCd8;                        // +0xcd8
+   char   padcdc[0xce4 - 0xcdc];
+   int    unkCe4;                        // +0xce4
+   char   padce8[0xd04 - 0xce8];
+   char   unkD04[0xd20 - 0xd04];         // +0xd04 (an object, returned by vfunc 63)
+   Herc();                               // 0x49ada0
+   Herc(int type, int control);          // 0x49adf4
+   ~Herc();                              // 0x49ae98
+   void   reset();                       // 0x49ab04 (GUESS 0.3: clears the state; called by both constructors)
+   static VehicleDef *findDef(int id);   // 0x49aacc
+   bool   stepGate(float interval);      // 0x49aefc
+   void   onSimTimerEvent();             // 0x49af58 (retail name from the scripting tables: processEvent case 0x40a)
+   void   stepIfDue();                   // 0x49af74 (GUESS 0.2)
+   void   tick();                        // 0x49afbc (GUESS 0.2: the per-step update, called by the two above)
+   void   sub_49eb08();                  // GUESS names: sub_ADDR = a Herc function of the next 1999 file, name unknown
+   void   sub_49e6b4();
+   void   sub_4a3534();
+   void   sub_49c5b0();
+   void   sub_4a2f4c();
+   void   sub_4a3354(struct ShapeHdr2 *o);   // 0x4a3354 (GUESS 0.2; Tank twin 0x431414)
+   void   sub_4a02c4();
+   void   sub_4a298c();
+   float  sub_471734();
+   bool   sub_4a2c70(SimQuery *q);
+   bool   sub_4a2c48(SimImageTransformQuery *q);   // 0x4a2c48 (GUESS 0.1; nothing calls it)
+   void   sub_49d1b8();
+   // ---- virtuals this file defines (retail vtable 0x6c7ad4 slot; the constructor and destructor stay in the draft only) ----
+   virtual void getMountPosition(int mount, Point3F *out);   // slot 71 override (0x4a1bfc)
+   virtual void vfunc59();                               // slot 59 override (0x4a2b88)
+   virtual void getEyeTransform(TMat3F *out);            // slot 62 override (0x4a2e60)
+   virtual void initShapeNodes();                        // slot 60 override (0x4a33c0)
+   virtual bool addForce(int ftype, const Point3F &vector, bool ignoreMass);   // SimMovement slot 53 override (0x4a2cf4)
+   virtual bool processEvent(const SimEvent *);          // slot 8, 0x49b26c
+   virtual bool processQuery(SimQuery *);                // slot 9, 0x49c148
+   virtual void inspectRead(Inspect *);                  // slot 11, 0x49b884
+   virtual void inspectWrite(Inspect *);                 // slot 12, 0x49ba00
+   virtual bool onAdd();                                 // slot 13, 0x49b79c
+   virtual void onRemove();                              // slot 14, 0x49b774
+   virtual void onDeleteNotify(SimObject *);             // slot 18, 0x49b86c
+   // inline virtuals (emitted after the type descriptor in retail)
+   virtual void loadSoundAnimEvents();                   // slot 66, 0x49c2e0
+   virtual void initialize();                            // slot 67, 0x49b5ec
+   virtual int vfunc61() { return 6; }                   // 0x49c46c
+   virtual void *vfunc63() { return &unkD04; }           // 0x49c474 (the object at +0xd04)
+   virtual bool vfunc65() { return mode == 0; }          // 0x49c47c
+   virtual void vfunc68() {}                             // 0x49c490
+   bool   onSimMessageEvent(const SimMessageEvent *ev);  // 0x49be10 (retail name from the scripting tables is Vehicle::onSimMessageEvent)
+   bool   onSimActionEvent(const SimActionEvent *ev);    // 0x49bae0 (processEvent case 0x40b; GUESS 0.4: the actions 0x7a121.. are the controls)
+   bool   onSimRenderQueryImage(SimRenderQueryImage *q); // 0x49be28 (processQuery case 0x402; retail name Herc::getCollisionSphere is a script-table guess)
+   bool   onSimCameraQuery(SimCameraQuery *q);           // 0x49c204 (processQuery case 0x400)
+   bool   onSimObjectTransformQuery(SimQuery *q);        // 0x49c3d0 (processQuery case 0x401)
+};
+#endif

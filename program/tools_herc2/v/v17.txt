@@ -1,0 +1,28 @@
+@@ old
+      int i = stream->readInt(10);
+      aimVec.x = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.x - v450.x);
+      i = stream->readInt(10);
+      aimVec.z = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.z - v450.z);
+@@ a
+      register int i = stream->readInt(10);
+      aimVec.x = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.x - v450.x);
+      i = stream->readInt(10);
+      aimVec.z = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.z - v450.z);
+@@ b
+      int i = stream->readInt(10);
+      int j;
+      aimVec.x = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.x - v450.x);
+      j = stream->readInt(10);
+      aimVec.z = (float)(j * (1.0L / 1022.0L) * 2.0f * v450.z - v450.z);
+@@ c
+      int i, j;
+      i = stream->readInt(10);
+      aimVec.x = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.x - v450.x);
+      j = stream->readInt(10);
+      aimVec.z = (float)(j * (1.0L / 1022.0L) * 2.0f * v450.z - v450.z);
+@@ d
+      for (int k = 0; k < 2; k++) ;
+      int i = stream->readInt(10);
+      aimVec.x = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.x - v450.x);
+      i = stream->readInt(10);
+      aimVec.z = (float)(i * (1.0L / 1022.0L) * 2.0f * v450.z - v450.z);

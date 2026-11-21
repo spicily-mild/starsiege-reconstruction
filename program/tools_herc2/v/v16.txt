@@ -1,0 +1,25 @@
+@@ old
+   if (v == 1)
+      ;
+@@ a
+   switch (v)
+   {
+   case 1:
+      break;
+   }
+@@ b
+   switch (v)
+   {
+   case 1:
+      break;
+   default:
+      break;
+   }
+@@ c
+   bool b = v == 1;
+@@ d
+   if (v == 1)
+      v = 1;
+@@ e
+   if (v != 1)
+      ;

@@ -1,0 +1,14 @@
+@@ old
+      TMat3F *base = obj594->nodeXforms;
+      ((Query495 *)qq)->pos = base[nodeA].p;
+@@ a
+      TMat3F *base = obj594->nodeXforms;
+      Point3F *pp = &base[nodeA].p;
+      ((Query495 *)qq)->pos = *pp;
+@@ b
+      TMat3F *n = obj594->nodeXforms + nodeA;
+      ((Query495 *)qq)->pos = n->p;
+@@ c
+      TMat3F *base = obj594->nodeXforms;
+      TMat3F *n = &base[nodeA];
+      ((Query495 *)qq)->pos = n->p;

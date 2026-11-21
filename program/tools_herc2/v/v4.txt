@@ -1,0 +1,8 @@
+@@ old
+      TMat3F &n = obj594->xformAt(nodeA);
+      ((Query495 *)qq)->pos = n.p;
+@@ a
+      TMat3F *n = nodeAt(obj594, nodeA);
+      ((Query495 *)qq)->pos = n->p;
+@@ b
+      ((Query495 *)qq)->pos = nodeAt(obj594, nodeA)->p;

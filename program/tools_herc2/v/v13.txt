@@ -1,0 +1,14 @@
+@@ old
+      if (stream->writeFlag(nav->unkA4))
+@@ a
+      bool fa4 = false;
+      if (nav->unkA4)
+         fa4 = true;
+      if (stream->writeFlag(fa4))
+@@ b
+      if (stream->writeFlag(nav->unkA4 ? 1 : 0))
+@@ c
+      int fa4 = 0;
+      if (nav->unkA4)
+         fa4++;
+      if (stream->writeFlag(fa4))

@@ -1,0 +1,25 @@
+@@ old
+   TMat3F node;
+   if (nodeA != -1)
+      node = obj594->xformAt(nodeA);
+   else
+      node = obj594->xformAt(nodeIndex);
+@@ d
+   TMat3F node;
+   if (nodeA != -1)
+      node = *(TMat3F *)((char *)obj594->nodeXforms + nodeA * sizeof(TMat3F));
+   else
+      node = *(TMat3F *)((char *)obj594->nodeXforms + nodeIndex * sizeof(TMat3F));
+@@ e
+   TMat3F node;
+   int i = nodeA;
+   if (i == -1)
+      i = nodeIndex;
+   node = obj594->xformAt(i);
+@@ f
+   TMat3F node;
+   if (nodeA != -1)
+      node = obj594->xformAt(nodeA);
+   else
+      node = obj594->xformAt(nodeIndex);
+   if (0) ;

@@ -1,0 +1,34 @@
+@@ old
+   Query495 *q = (Query495 *)qq;
+   sub_46cd58(qq);
+   if (unkC54 == 3 && nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      q->pos = obj594->xformAt(nodeA).p;
+   }
+   else
+      q->pos.z = 0.0f + q->pos.z;
+   return true;
+@@ a
+   Query495 *q = (Query495 *)qq;
+   sub_46cd58(q);
+   if (unkC54 == 3 && nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      Point3F *p = &obj594->xformAt(nodeA).p;
+      q->pos = *p;
+   }
+   else
+      q->pos.z = 0.0f + q->pos.z;
+   return true;
+@@ b
+   sub_46cd58(qq);
+   if (unkC54 == 3 && nodeA != -1 && nodeB != -1)
+   {
+      obj594->sub_61e5b8(nodeB);
+      TMat3F *base = obj594->nodeXforms;
+      ((Query495 *)qq)->pos = base[nodeA].p;
+   }
+   else
+      ((Query495 *)qq)->pos.z = 0.0f + ((Query495 *)qq)->pos.z;
+   return true;

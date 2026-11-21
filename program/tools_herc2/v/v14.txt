@@ -1,0 +1,35 @@
+@@ old
+      bool fa4 = false;
+      if (nav->unkA4)
+         fa4 = true;
+      if (stream->writeFlag(fa4))
+@@ d
+      bool fa4 = nav->unkA4 != 0;
+      if (stream->writeFlag(fa4))
+@@ e
+      bool fa4;
+      if (nav->unkA4)
+         fa4 = true;
+      else
+         fa4 = false;
+      if (stream->writeFlag(fa4))
+@@ f
+      unsigned char fa4 = 0;
+      if (nav->unkA4)
+         fa4++;
+      if (stream->writeFlag(fa4))
+@@ g
+      char fa4 = 0;
+      if (nav->unkA4)
+         fa4 = 1;
+      if (stream->writeFlag(fa4))
+@@ h
+      int fa4 = 0;
+      if (nav->unkA4)
+         fa4 = 1;
+      if (stream->writeFlag(fa4))
+@@ i
+      int fa4 = 0;
+      if (nav->unkA4 != 0)
+         fa4++;
+      if (stream->writeFlag(fa4 != 0))

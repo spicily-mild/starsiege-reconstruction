@@ -1,0 +1,30 @@
+@@ old
+   ((StreamIO *)&lzh)->read(1, &v);
+   recalcMass();
+   lzh.detach();
+@@ a
+   ((StreamIO *)&lzh)->read(1, &v);
+   lzh.detach();
+   recalcMass();
+@@ b
+   ((StreamIO *)&lzh)->read(1, &v);
+   v--;
+   lzh.detach();
+   recalcMass();
+@@ c
+   ((StreamIO *)&lzh)->read(1, &v);
+   v - 1;
+   lzh.detach();
+   recalcMass();
+@@ d
+   ((StreamIO *)&lzh)->read(1, &v);
+   if (v == 1)
+      ;
+   lzh.detach();
+   recalcMass();
+@@ e
+   ((StreamIO *)&lzh)->read(1, &v);
+   if (v - 1)
+      ;
+   lzh.detach();
+   recalcMass();

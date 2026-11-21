@@ -128,12 +128,12 @@ void Herc::tick()
    }
    else
    {
-      if (watchB.elapsed() > 7.0f)
+      if (watchB.getElapsed() > 7.0f)
       {
-         watchB.restart();
+         watchB.reset();
          setMaskBits(0x1bdec);
       }
-      type.set(0x40000, weapons && weaponsAny(weapons));
+      type.set(0x40000, weapons && weapons->getCount());
       type.set(0x30000, isMode0());
       if (SimGame::get()->getManager(SimGame::SERVER) == manager || isFlagged())
          if (timerStep(timer9c8, stepDelta) && controlType != 0x800)
@@ -150,7 +150,7 @@ void Herc::tick()
             if (!isFlag10() && !flag2fd)                     // nested form found by cpp_permuter (join_if), 2026-11-21: exact
                   vehicleAimStep(this);
          updateAimVector();
-         weaponsUpdate(weapons, &aimBlock, &xform, SimGame::get()->getManager(SimGame::SERVER) == manager && !isFlagged());
+         weapons->aimAll((float *)&aimBlock, &xform, SimGame::get()->getManager(SimGame::SERVER) == manager && !isFlagged());
       }
       vehicleFinishStep(this, stepDelta);
    }
