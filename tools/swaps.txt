@@ -461,3 +461,13 @@ recon/program/code/vehicle_p2d.cpp 47e744
 recon/program/code/vehicle_p2e.cpp 47efd4
 recon/program/code/vehicle_p2ha.cpp 47b0a8
 recon/program/code/vehicle_p2hb.cpp 47bd10
+recon/program/code/vehicle_p1j.cpp 477cc0
+recon/program/code/vehicle_p1a.cpp 478028
+recon/program/code/vehicle_p1b.cpp 4780c4
+recon/program/code/vehicle_p1c.cpp 47826c
+recon/program/code/vehicle_p1e.cpp 4792fc
+recon/program/code/vehicle_p1g.cpp 479ed4
+recon/program/code/vehicle_p1h.cpp 479ff0
+recon/program/code/vehicle_p1i.cpp 47a090
+recon/program/code/vehicle_p1f.cpp 479640
+recon/program/code/vehicle_p1k.cpp 479898

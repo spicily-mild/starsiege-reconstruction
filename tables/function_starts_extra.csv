@@ -279,6 +279,7 @@ addr,kind,confidence,evidence
 0x477c54,call_target,0.9,call at 0x467fb2
 0x478eb0,call_target,0.9,call at 0x432dda
 0x478f90,call_target,0.9,call at 0x432e05
+0x4793c4,confirmed,1.0,@Vehicle@sub_4793c4$qqrv
 0x479718,call_target,0.9,call at 0x48131e
 0x4798f4,call_target,0.9,call at 0x44cf48
 0x479c2c,call_target,0.9,call at 0x46b9b6
@@ -1431,3 +1432,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x4793c4,recon_reported,0.9,26-byte function the tables missed; exact and swapped at this address in vehicle_p1e.cpp (matcher veh4 report 2026-11-21)

@@ -447,3 +447,33 @@ addr,name,confidence,evidence
 0x47b56c,Vehicle::aiTick,20,"draft, not exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use"
 0x47ba48,Vehicle::aiAcquireNearby,20,"draft, not exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use"
 0x47bd10,Vehicle::aiUpdateAim,30,exact recon (recon/program/code/vehicle_p2h.cpp); guess from retail use
+0x477d44,Vehicle::initComponentState,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x478028,Vehicle::getAmmoMultiplier,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x478054,Vehicle::updateComponentMask,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4780c4,Vehicle::unmountComponent,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x478128,Vehicle::mountComponent,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4782a4,Vehicle::findScriptFn,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4784a8,Vehicle::resolveScripts,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x47868c,executeVehicleScript,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x4786fc,Vehicle::withinLimits,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x478cc4,findGhostPlayer,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x478de0,Vehicle::weaponMass,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x47936c,Vehicle::writeRecordedControls,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479370,Vehicle::readRecordedControls,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479374,Vehicle::getPrimaryRange,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x4793e0,tmatHeading,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479450,quatHeading,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479468,Vehicle::saveToMemory,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x47951c,Vehicle::getDisplayName,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x47953c,Vehicle::setDisplayName,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4797c4,Vehicle::getWeaponCount,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479850,Vehicle::countLiveComponents,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x479898,Vehicle::liveComponent,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x479954,Vehicle::aiArtilleryFired,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4799f8,Vehicle::aiArtilleryFire,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x479da4,Vehicle::onPreLoad,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x479ed4,Vehicle::getUnk1fc,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x479edc,Vehicle::addIgnoredId,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x479ff0,Vehicle::removeIgnoredId,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
+0x47a068,Vehicle::getNetFlags,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x47a090,Vehicle::clearAmmo,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use

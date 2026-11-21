@@ -3019,3 +3019,11 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   exact; the relink rebuilt it). Request for the headers owner: `WeaponArray::updateEffects` in Weapon.h declares (int, int, float);
   retail callers pass one float (C46). Names are guesses (report `recon/notes/reports/veh3_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 453 files; 44.882% -> 44.996% (1,248,308 B).
+- **Vehicle file A tail (matcher veh4, sonnet).** Range 0x477cc0-0x47ae00 (file A's code ends at 0x47a19c; then type descriptors, five
+  Vector template groups, holder functions, the static pair 0x47ad24/0x47ad84 and the inline virtuals 0x47ada0-0x47adb8, unwritten).
+  42 of 47 starts written: 26 exact, 6 functional, 10 DIFF. 21 functions (1,815 B, by accept_run; the agent's report says 17)
+  swapped in ten parts `vehicle_p1a..k.cpp` (no _DATA; none
+  contains the twin at 0x479fbc); `accept_run.py veh4`: all 100%. A start the tables missed: 0x4793c4 (26 B). Blocked: executeVehicleScript
+  0x47868c (exact; callers declare other parameter lists: cheap item), four literal owners (blockers.csv). Compiler notes as C47.
+  Names are guesses (report `recon/notes/reports/veh4_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 463 files; 44.996% -> 45.062% (1,250,136 B).
