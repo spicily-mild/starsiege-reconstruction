@@ -56,6 +56,10 @@ recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
 recon/twins/int/code/EditControl_479fbc.cpp,EditControl_479fbc.obj,0x479fbc,0x479ff0,,,1
+recon/program/code/vehicle_p2a.cpp,vehicle_p2a.obj,0x47c498,0x47d2c8,0x6c6500,0x6c66bc,1
+recon/program/code/vehicle_p2c.cpp,vehicle_p2c.obj,0x47e534,0x47e648,,,1
+recon/program/code/vehicle_p2d.cpp,vehicle_p2d.obj,0x47e744,0x47e7a8,,,1
+recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
 recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
 recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3

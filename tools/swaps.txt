@@ -455,3 +455,7 @@ recon/program/code/staticShape_p3d.cpp 456aa8
 recon/program/code/vehicle_p3a.cpp 47f204
 recon/program/code/vehicle_p3b.cpp 48194c 6c66d0
 recon/program/code/vehicle_p3c.cpp 481380
+recon/program/code/vehicle_p2a.cpp 47c498 6c6500
+recon/program/code/vehicle_p2c.cpp 47e534
+recon/program/code/vehicle_p2d.cpp 47e744
+recon/program/code/vehicle_p2e.cpp 47efd4

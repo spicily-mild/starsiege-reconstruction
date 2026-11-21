@@ -428,3 +428,17 @@ addr,name,confidence,evidence
 0x47fd5c,Vehicle::getClass,20,"draft, not exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use"
 0x481388,Vehicle::read,20,"draft, not exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use"
 0x48194c,Vehicle::write,30,exact recon (recon/program/code/vehicle_p3.cpp); guess from retail use
+0x47c498,Vehicle::aiFire,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47c638,Vehicle::aiSetRange,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47c6f4,Vehicle::aiSetReady,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47c7b4,Vehicle::aiSpreadFire,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47c8fc,Vehicle::nextSameType,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47c9d8,Vehicle::loadFireAI,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47cbc0,Vehicle::loadTargetPartAI,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47cd94,Vehicle::loadManeuverAI,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47d130,Vehicle::loadRetreatAI,30,exact recon (recon/program/code/vehicle_p2a.cpp); guess from retail use
+0x47e534,wrapAngle,30,exact recon (recon/program/code/vehicle_p2c.cpp); guess from retail use
+0x47e588,Vehicle::setAimFromVector,30,exact recon (recon/program/code/vehicle_p2c.cpp); guess from retail use
+0x47e744,Vehicle::aiUpdateVisible,30,exact recon (recon/program/code/vehicle_p2d.cpp); guess from retail use
+0x47efd4,Vehicle::aiEvaluateRetreat,30,exact recon (recon/program/code/vehicle_p2e.cpp); guess from retail use
+0x47efe8,Vehicle::aiOutOfAmmo,30,exact recon (recon/program/code/vehicle_p2e.cpp); guess from retail use

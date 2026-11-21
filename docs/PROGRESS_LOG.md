@@ -3002,3 +3002,11 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   the isFlagged() nesting). New private header `recon/include/vehicle_p.h` (sizeof 0xb30 by class_layout). Eight starts recorded as
   recon_reported. Compiler notes as C44. Names are guesses (report `recon/notes/reports/veh1_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 447 files; 44.659% -> 44.729% (1,240,912 B).
+- **Vehicle file B tail, AI code (matcher veh2, sonnet).** Range 0x47c498-0x47f128: 14 functions exact and swapped (4,240 B):
+  `vehicle_p2a.cpp` (0x47c498-0x47d2c8, aiFire .. loadRetreatAI, with the file's data pool 0x6c6500-0x6c66bc: .dtb .dtf .sae .bay and
+  the AI state names), `vehicle_p2c.cpp` (wrapAngle 0x47e534, a start not in the tables; setAimFromVector), `vehicle_p2d.cpp`
+  (aiUpdateVisible 0x47e744), `vehicle_p2e.cpp` (aiEvaluateRetreat 0x47efd4, aiOutOfAmmo; 0x47efd4 was twin job04's
+  "SimTerrain::updateBoundingBox", it is Vehicle code); `accept_run.py veh2`: all 100%. canSee functional (operand order);
+  aiRangeScale and aiUpdateTarget at the stop rule; four x87 functions (6.3 KB) unwritten. File B starts at or before 0x47ae00
+  (Axis/Timer helper copy 0x47ae00-0x47b0a8). Compiler notes as C45. Names are guesses (report `recon/notes/reports/veh2_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 451 files; 44.729% -> 44.882% (1,245,160 B).

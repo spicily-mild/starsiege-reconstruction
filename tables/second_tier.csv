@@ -96,7 +96,6 @@ addr,size,source,file,symbol
 0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup
 0x47b0a8,19,twin,job04,SimSky::setMaterialListTag
-0x47efd4,18,twin,job04,SimTerrain::updateBoundingBox
 0x48d554,48,twin,job10,J10G48d554::J10G48d554
 0x48e3b4,23,twin,job06,SimCameraPathRep::processEvent
 0x4933b0,22,twin,left2,ESBeam::processQuery
