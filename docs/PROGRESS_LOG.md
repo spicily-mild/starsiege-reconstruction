@@ -2755,3 +2755,7 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   (`scripts/probes/tribes_demo_equal.py`): of the 5,246 functions of the 253 swapped Tribes files, 2,880 (55%; 401,997 of
   1,045,515 B) are byte-equal in the Tribes demo; whole files equal include simDictionary, simTagDictionary, simWinConsolePlugin;
   none of BWEditNode, Bayes*, SimPartDebris.
+- **Cheap list: guessed names, automatic part.** `scripts/probes/name_strings.py` reads the strings each low-confidence
+  function references (.reloc): 312 names below 50; 256 reference no string, 4 have one naming them, 52 have strings that do not.
+  Raised: 0x41dbd4 PlayerManager::missionEnd 30 -> 55 (its only string is the script callback "onMissionEnd"), 0x556570
+  SaveGame::read -> 50 ("Cannot read saved game, wrong version"). Left: the 52 by hand.
