@@ -73,8 +73,12 @@ addr,size,source,file,symbol
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
 0x444da4,19,twin,job03,Canvas_g::paint
 0x44f98c,22,twin,job11,J11Q44f98c::processQuery
-0x4504cc,513,twin,job01,StaticShape::fnLookup
-0x4506d0,234,twin,job01,StaticShape::fnResolve
+0x4504cc,512,recon,staticShape_p1,@StaticShape@fnLookup$qqrpxct1ppc
+0x4506d0,234,recon,staticShape_p1,@StaticShape@fnResolve$qqrv
+0x4508a4,110,recon,staticShape_p1,@StaticShape@playAnimSequence$qqric
+0x450914,52,recon,staticShape_p1,@StaticShape@stopAnimSequence$qqri
+0x450948,105,recon,staticShape_p1,@StaticShape@setAnimSequence$qqrif
+0x45171c,76,recon,staticShape_p1,@StaticShape@processQuery$qqrp8SimQuery
 0x4570f0,17,twin,job01,SimStarField::setBottomVisible
 0x45792c,513,twin,job01,StaticShapeC::fnLookup
 0x457d18,22,twin,job01,StaticInterior::processQuery
@@ -120,6 +124,8 @@ addr,size,source,file,symbol
 0x4c4890,19,twin,job09,SimGui::GuiIRCView::onRemove
 0x4c4fb0,36,twin,left2,HostilitiesChangedEvent::unpack (really a void helper: base init + 3 zero stores)
 0x4d6550,19,twin,job12,J12C4::paint
+0x4d6860,40,twin,small01,GuiProfilePack::onMouseMove
+0x4d68e8,64,twin,small01,GuiProfilePack::selectedTag
 0x4d74c8,52,twin,left1,SimpleText::setFont
 0x4d74fc,52,twin,left1,SimpleText::setFont
 0x4dc3f0,29,twin,job03,ComboPopUp_g::setPos

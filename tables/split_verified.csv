@@ -40,6 +40,13 @@ recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a
 recon/twins/int/code/Turret_446fc4.cpp,Turret_446fc4.obj,0x446fc4,0x446ff8,,,1
 recon/twins/int/code/J10I44cc30_44cc30.cpp,J10I44cc30_44cc30.obj,0x44cc30,0x44cc60,,,1
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp,ShapeGroupRep_44fb18.obj,0x44fb18,0x44fb40,,,1
+recon/program/code/staticShape_p1a.cpp,staticShape_p1a.obj,0x450408,0x4504cc,,,1
+recon/program/code/staticShape_p1b.cpp,staticShape_p1b.obj,0x4507bc,0x45082c,,,1
+recon/program/code/staticShape_p1c.cpp,staticShape_p1c.obj,0x450fbc,0x451100,,,1
+recon/program/code/staticShape_p1d.cpp,staticShape_p1d.obj,0x4513a8,0x451448,,,1
+recon/program/code/staticShape_p1e.cpp,staticShape_p1e.obj,0x45152c,0x45171c,,,1
+recon/program/code/staticShape_p1g.cpp,staticShape_p1g.obj,0x451768,0x451aa8,,,1
+recon/program/code/staticShape_p1f.cpp,staticShape_p1f.obj,0x4522a4,0x4527d4,,,1
 recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45c3d0,,,1
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1

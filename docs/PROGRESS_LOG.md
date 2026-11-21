@@ -2960,3 +2960,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   old declaration, harmless while no swapped Herc file calls it).
 - `tools/check_state --full`: ALL CHECKS PASSED, 432 swapped files, 0 bytes outside `.reloc`; 44.241% -> 44.248% (1,227,552 B).
   Exchange at start: nothing new to import (ingame_results still has no 1.000 rows).
+- **StaticShape part 1 (S1, first class of the confirmed order; matcher sshape1, sonnet).** Range 0x44ff74-0x4527d4 (the file starts at
+  0x44ff74: 0x44fdc8 is the ShapeGroupRep file's TaggedClass block). 36 of 41 starts written, 30 exact; 23 functions (3,440 B) swapped as
+  seven parts `staticShape_p1a..g.cpp`; `accept_run.py sshape1`: all 100% at their swaps addresses. Not swappable yet: fnLookup/fnResolve
+  and four more own the file's literals (they start mid-dword; blockers.csv), processQuery 0x45171c (the swapped Turret twin calls it
+  as `Turret__parentProcessQuery`; cheap fix). Six at the stop rule; constructor/destructor (vtable, C30), buildContainerBox and
+  spawnExplosion unwritten. Layout 0x768 B in `recon/include/staticShape_p.h` (evidence there). Two header requests (ShapeInstance::Thread
+  fTimeScale private; SimManager::postEvent through the vtable): stand-ins used. Compiler notes as C41. All names are guesses
+  (confidences in the recon comments; report `recon/notes/reports/sshape1_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS
+  PASSED, 439 files; 44.248% -> 44.372% (1,231,000 B); second tier 64,932 B.

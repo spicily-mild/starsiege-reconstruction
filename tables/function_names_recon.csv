@@ -377,3 +377,36 @@ addr,name,confidence,evidence
 0x4a4a58,Herc::processArguments,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
 0x4a4b14,Herc::writeRecordedControls,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
 0x4a4bd4,Herc::readRecordedControls,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x450408,StaticShape::onDeleteNotify,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x450448,StaticShape::setupImage,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4504cc,StaticShape::fnLookup,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4506d0,StaticShape::fnResolve,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4507bc,StaticShape::callFn,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x45082c,StaticShape::initNode,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x4508a4,StaticShape::playAnimSequence,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x450914,StaticShape::stopAnimSequence,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x450948,StaticShape::setAnimSequence,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4509b4,StaticShape::initCollision,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x450fbc,StaticShape::unloadingResources,30,exact recon (recon/program/code/staticShape_p1c.cpp); guess from retail use
+0x45104c,StaticShape::loadedResources,30,exact recon (recon/program/code/staticShape_p1c.cpp); guess from retail use
+0x4513a8,StaticShape::updateFaces,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4513ec,StaticShape::unloadingResources,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x451448,StaticShape::onTargeteurChangedEvent,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x45152c,StaticShape::onSimMessageEvent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4515b8,StaticShape::onScanEvent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451604,StaticShape::onDamageEvent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4516e4,StaticShape::onEvent420,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x45171c,StaticShape::processQuery,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451768,StaticShape::onQuery493,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4517a8,StaticShape::onQuery494,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451800,StaticShape::onQuery495,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451858,StaticShape::onAdd,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4519e4,StaticShape::onRemove,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451a34,StaticShape::setDamageParent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451a5c,StaticShape::clearDamageParent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451a70,StaticShape::acceptForwardedDamage,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x451aa8,StaticShape::shapeFlagsChanged,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x4522a4,StaticShape::playExplosion,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x452428,StaticShape::startDestruction,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4525ec,StaticShape::postSelfDestruct,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
+0x4526e4,StaticShape::spawnDebrisBurst,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use

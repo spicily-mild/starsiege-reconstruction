@@ -440,3 +440,10 @@ recon/program/code/herc_p2h.cpp 4a4a58 6c7c78
 recon/program/code/herc_p2d.cpp 4a2e60
 recon/program/code/herc_p2d2.cpp 4a3354
 recon/program/code/tank_p2g.cpp 430df4
+recon/program/code/staticShape_p1a.cpp 450408
+recon/program/code/staticShape_p1b.cpp 4507bc
+recon/program/code/staticShape_p1c.cpp 450fbc
+recon/program/code/staticShape_p1d.cpp 4513a8
+recon/program/code/staticShape_p1e.cpp 45152c
+recon/program/code/staticShape_p1f.cpp 4522a4
+recon/program/code/staticShape_p1g.cpp 451768
