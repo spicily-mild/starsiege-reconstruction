@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-six parts); delinker rules (outside communals, keep references: trap 17 solved), Tank 0x4336e8, shellOpenPlugin unparked; 472 files,  Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
+**State (2026-11-21, twenty-first session: Tank getEyeTransform swapped via C40 (tank_p2g); StaticShape, all three runs (twelve parts, plus processQuery); Vehicle files C and B and the back of A (twenty-six parts); delinker rules (outside communals, keep references: trap 17 solved), Tank 0x4336e8, shellOpenPlugin unparked; 472 files, 45.269%. Before that, twentieth session: vehicle class runs, blockers, the cheap list, new tools; reviewed the same day).** Machine:
 Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This
 session (PROGRESS_LOG twentieth, with its review): Herc and Tank worked in six agent runs (three 1999 files each), 43.776% ->
