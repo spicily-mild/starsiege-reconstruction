@@ -2937,3 +2937,10 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   thunks), job `small01` = SimGui::GuiProfilePack 0x4d6444-0x4d6f60 (14 functions, 2,588 B; the whole Starsiege-only GUI file
   ends with a Vector<CellItem*> triple and nine Responder thunks), ONE haiku `twin-matcher`; check with `twin_verify.py small01`.
   NetStats was the first pick but its range is mostly Vector<T> template triples (come with their files): not a pilot.
+- **Small-function pilot (small01, owner's yes): haiku does not pass it.** One haiku `twin-matcher` on GuiProfilePack
+  (0x4d6444-0x4d6f60, 14 functions, 2,588 B, written from Ghidra decompilation, no twin): `twin_verify.py small01`: 2 SAME-SHAPE
+  confirmed (onMouseMove 0x4d6860, selectedTag 0x4d68e8; 104 B), 12 DIFF at 27-73%, 21 tries in all. The agent called the rest
+  "register and frame choices"; `try_func.py -S` shows 60-93% with shape differences (inspectWrite: argument push order and an
+  `lea` of the address; cellSelected: argument order and a spilled variable), and it used one try on 9 functions. Its sources are
+  kept in recon/twins (twin_verify). Conclusion: no haiku line for no-twin functions; GuiProfilePack goes to a sonnet class run
+  (STATUS order, GUI tier), starting from small01.cpp. Memory `cheapest-agents-repetitive` updated (haiku for twin copying only).
