@@ -489,3 +489,7 @@ recon/program/code/vehicle_m3c.cpp 46fb34
 recon/program/code/vehicle_m4a.cpp 46b474
 recon/program/code/vehicle_m4b.cpp 46c930
 recon/program/code/vehicle_m4c.cpp 46d0c0
+recon/program/code/vehicle_m5a.cpp 467d54 6c5c10
+recon/program/code/vehicle_m5b.cpp 468e78
+recon/program/code/vehicle_m5c.cpp 469530
+recon/program/code/vehicle_m5d.cpp 4690b8

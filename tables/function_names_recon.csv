@@ -489,3 +489,12 @@ addr,name,confidence,evidence
 0x46f0c8,Vehicle::getEyePosition,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
 0x4701c4,Vehicle::getUpdatePriority,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
 0x46cd58,Vehicle::sub_46cd58q,30,exact recon (recon/program/code/vehicle_m4.cpp); guess from retail use
+0x467da0,loadVehicleFromMemory,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
+0x467dc8,findFvhObject,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
+0x467ef8,Vehicle::recalcMass,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
+0x46881c,Vehicle::setPowered,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
+0x468e24,Vehicle::vfunc58,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
+0x469530,Vehicle::orderChanged,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
+0x46a4fc,Vehicle::onRemove,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
+0x46a654,Vehicle::onGroupAdd,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
+0x46a71c,Vehicle::onDeleteNotify,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"

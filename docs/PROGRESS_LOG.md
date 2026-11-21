@@ -3088,3 +3088,14 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   file boundary. veh9 also changed vfunc56's return type to int in tank_p.h, herc_p.h, vehicleOrders.h (slot 56's result is stored by
   0x46cd0c). Compiler notes as C52. Names are guesses (report `recon/notes/reports/veh9_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 482 files; 45.337% -> 45.400% (1,259,532 B).
+- **Vehicle file A head (matcher veh10, sonnet).** File A starts at 0x466f1c: 0x466ec8/0x466ef4 is a static ctor/dtor pair over three
+  global Vectors (0x71f434/444/454) that ends the previous file; 0x4670f8 is the Vehicle constructor (it calls the ESDamage constructor
+  0x462f60 for the embedded object at +0x234, hence the ESDamage vtable use). File A's data starts at 0x6c5c10 (`.dtb .dtf .sae .bay`,
+  then its literals; literal map in the report). 20 functions written, 13 exact: 12 swapped (2,021 B) in `vehicle_m5a.cpp` (0x467d54,
+  data 0x6c5c10), `vehicle_m5c.cpp` (0x469530), `vehicle_m5d.cpp` (0x4690b8); `accept_run.py veh10`: all 100%. The 13th, 0x468e78
+  (576 B, eye shake), went in as `vehicle_m5b.cpp` after the lead renamed the Herc callers (herc_p1.cpp, herc_p1a.cpp:
+  vehicleGhostStep -> sub_468e78, the Tank name; herc_p1a still exact). 2 functional, 9 at the stop rule (seven differ only in how
+  this->manager is loaded: blockers.csv), 6 unwritten plus the constructor. Compiler notes as C53. Names are guesses (report
+  `recon/notes/reports/veh10_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 486 files; 45.400% -> 45.494% (1,262,132 B).
+- **Vehicle class, ten runs (2026-11-21):** files C (0x47f128-0x481e10), B (0x47ae00-0x47f128) and A (0x466f1c-0x47ae00) each run once;
+  about 22 KB swapped in 37 parts; 44.659% -> 45.494% with the delinker rules and the small fixes between the runs.
