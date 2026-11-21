@@ -16,7 +16,7 @@ PY = ROOT + '/.venv/bin/python'
 sw = sorted((int(r['text_start'], 16), int(r['text_end'], 16)) for r in csv.DictReader(open('tables/split_verified.csv')))
 def swapped(a): return any(lo <= a < hi for lo, hi in sw)
 nt = subprocess.run(['python3', '-I', 'scripts/next_targets.py'], capture_output=True, text=True).stdout
-names = [l.split()[0] for l in nt.splitlines()[2:] if len(l.split()) > 1 and l.split()[1] == 'recon']
+names = [l.split()[0] for l in nt.splitlines()[2:] if len(l.split()) > 1 and l.split()[1] in ('recon', 'stale')]   # stale = edited since the last table: compiled fresh here anyway (fix 2026-11-20)
 out = {}
 for n in names:
     t = subprocess.run([PY, '-I', '../scripts/port_file.py', n, '--all'], cwd=ROOT + '/work', capture_output=True, text=True, errors='replace').stdout

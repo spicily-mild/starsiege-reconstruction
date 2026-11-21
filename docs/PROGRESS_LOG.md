@@ -2700,3 +2700,15 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   tags) and `console_vars.csv` (R-013, 9,487 uses of 1,349 `$variables`, 1,379 spellings by case: names for globals and preference
   code), both done; `ingame_results.csv` (R-004) now 62 rows, on 1.004 and 1.003r only, so R-004 stays open for a 1.000 run.
   Imported by `exchange_import.py`, export refreshed, check `--mark`: RESULT OK. A-002 unchanged (waits on the archive).
+- **S1 Herc file head (one sonnet `matcher`, herc1), accepted: 6 partial files swapped, 12 functions, 928 B.** `herc_p1a..f.cpp`
+  (lines 49aefc 49b774 49ba00 49be10 49c148 49c3d0; p1c, p1d, p1f have twins in Tank and Flyer, so their addresses are given by
+  hand: lead's funcdiff 100.0% each). Bounds (agent, from retail): one 1999 file 0x49aacc-0x49c4c4 (static ctor/dtor pair for the
+  list at 0x7208d0, Herc's type descriptor and four inline virtuals at its end; data 0x6c7aa4-0x6c7ac8 `.dtb .dtf .sae orbitCamera
+  Herc.sae`, then the Herc vtable). Before 0x49aacc is the Weapon file's tail (ESPluginInstance is not its own file there); after
+  0x49c4c4 another file (literals from 0x6c7c0c). Names are guesses; query/event numbers follow the Tribes SimTypeRange values
+  (0x49be28 `onSimRenderQueryImage`, 0x49c204 `onSimCameraQuery`, 0x49bae0 `onSimActionEvent`). 17 of 24 written; DIFF: tick,
+  loadSoundAnimEvents (98.8%), inspectRead, both ctors, findDef, onSimCameraQuery; 7 not written. Blockers row; quirk C35; start
+  0x49c2e0 (`recon_reported`). Gate: `tools/check_state --full` ALL CHECKS PASSED, 403 files, 43.809%. Full report:
+  `recon/notes/reports/herc1_2026-11-20.md`.
+- **Tool fix: `second_tier.py` skipped `stale` files** (edited since the last table: Weapon_p1, simVolumetric), so the figure fell
+  to 193 functions; it now compiles them too (it compiles every file anyway): 239 functions, 62,871 B.

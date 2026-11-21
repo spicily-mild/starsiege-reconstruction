@@ -107,7 +107,7 @@ addr,size,source,file,symbol
 0x496204,126,recon,Weapon_p1,@WeaponArray@$bctr$qqrv
 0x4962a0,80,recon,Weapon_p1,@WeaponArray@$bdtr$qqrv
 0x4964f4,243,recon,Weapon_p1,@WeaponArray@configure$qqrr20%Vector$t9MountInfo%
-0x49be10,22,twin,left2,SimMovingInterior::onSimTimerEvent
+0x49b5ec,387,recon,herc_p1,@Herc@initialize$qqrv
 0x4ad1e0,88,recon,vehicleOrders,@Vehicle@nextLiveMember$qqrp6SimSeti
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4adfbc,22,twin,job07,DropPod_g::onDeleteNotify
@@ -200,8 +200,8 @@ addr,size,source,file,symbol
 0x5246b8,378,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@$bctr$qqrv
 0x524c48,186,recon,simGuiHudChat,@SimGui@HudMtrChatRecieve@onPreRender$qqrv
 0x525354,240,recon,simGuiHud2,@SimGui@HudMtrSelectPopUp@$bctr$qqrv
-0x52554c,326,recon,simGuiHud2,@SimGui@HudMtrSelectPopUp@setItems$qqr11%Vector$tl%
-0x525694,130,recon,simGuiHud2,@SimGui@HudMtrSelectPopUp@hudSlot67$qqrv
+0x52554c,326,recon,simGuiHud2_p1,@SimGui@HudMtrSelectPopUp@setItems$qqr11%Vector$tl%
+0x525694,130,recon,simGuiHud2_p1,@SimGui@HudMtrSelectPopUp@hudSlot67$qqrv
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528748,245,recon,simGuiHudScoreBoard,@SimGui@HudDlgScoreBoard@hudSlot65$qqri
 0x528e78,19,twin,job12,J12C1::paint

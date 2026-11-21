@@ -316,3 +316,17 @@ addr,name,confidence,evidence
 0x526708,SimGui::HudMtrTimer::nextChild,30,exact recon (simGuiHudTimer); guess from retail use
 0x5269b0,HudTimerEvent::pack,30,exact recon (simGuiHudTimerEvent); guess from retail use
 0x526a34,HudTimerEvent::unpack,30,exact recon (simGuiHudTimerEvent); guess from retail use
+0x49ae98,Herc::~Herc,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x49aefc,Herc::stepGate,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49af58,Herc::onSimTimerEvent,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49af74,Herc::stepIfDue,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49afbc,Herc::tick,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x49b5ec,Herc::initialize,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49b774,Herc::onRemove,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49b79c,Herc::onAdd,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49b86c,Herc::onDeleteNotify,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49b884,Herc::inspectRead,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x49ba00,Herc::inspectWrite,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49bae0,Herc::onSimMessageEvent,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x49c148,Herc::processQuery,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
+0x49c204,Herc::onSimCameraQuery,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"

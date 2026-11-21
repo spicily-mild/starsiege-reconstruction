@@ -195,6 +195,7 @@ addr,kind,confidence,evidence
 0x499b0c,call_target,0.9,call at 0x499253
 0x499ff4,call_target,0.9,call at 0x4468a7
 0x49ada0,call_target,0.9,call at 0x4a4d20
+0x49b86c,confirmed,1.0,@Herc@onDeleteNotify$qqrp9SimObject
 0x49be10,call_target,0.9,call at 0x49b315
 0x49c82c,call_target,0.9,call at 0x49c77e
 0x49d1b8,call_target,0.9,call at 0x49be16
@@ -944,3 +945,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x49c2e0,recon_reported,0.8,push ebx / mov ebx eax after a data block 0x49c2d0-0x49c2df inside row 0x49c204: Herc loadSoundAnimEvents GUESS (herc1 matcher report 2026-11-20; retdis)
