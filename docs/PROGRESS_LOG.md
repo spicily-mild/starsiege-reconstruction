@@ -3032,3 +3032,10 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   callers in `vehicleOrders_p1.cpp` (swapped, still 5/5 exact) and the draft `vehicleOrders.cpp` cast the name to `char **`. The
   unswapped Tank/Herc drafts still declare their own `vehicleEvent`; they need the same form when their callers are swapped.
   `tools/check_state --full`: ALL CHECKS PASSED, 464 files.
+- **Vehicle file A middle (matcher veh5, sonnet).** Range 0x475220-0x477cc0, no file boundary inside. 17 of 18 functions written:
+  11 exact and swapped (4,058 B) in `vehicle_p0a.cpp` (0x47766c-0x477b68: the recorded-controls functions and sub_477ac8),
+  `vehicle_p0b.cpp` (0x4757d4, setMode), `vehicle_p0c.cpp` (0x475dc0), `vehicle_p0d.cpp` (writePacketControlled 0x47621c, 1,200 B);
+  `accept_run.py veh5`: all 100%. One functional, five at the stop rule; readPacketControlled 0x4766cc (4,000 B) unwritten (owns
+  literals). Note for a later PlayerManager swap: `PlayerManager_wpmb.cpp` declares 0x477ac8 as `PlayerObj::unlink`; it is defined
+  as `Vehicle::sub_477ac8` (vehicle mode, scripts, killer). Compiler notes as C48. Names are guesses (report
+  `recon/notes/reports/veh5_2026-11-21.md`). `tools/check_state --full`: ALL CHECKS PASSED, 468 files; 45.066% -> 45.212% (1,254,308 B).

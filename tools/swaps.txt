@@ -472,3 +472,7 @@ recon/program/code/vehicle_p1i.cpp 47a090
 recon/program/code/vehicle_p1f.cpp 479640
 recon/program/code/vehicle_p1k.cpp 479898
 recon/program/code/vehicle_p1d.cpp 47868c
+recon/program/code/vehicle_p0a.cpp 47766c
+recon/program/code/vehicle_p0b.cpp 4757d4
+recon/program/code/vehicle_p0c.cpp 475dc0
+recon/program/code/vehicle_p0d.cpp 47621c
