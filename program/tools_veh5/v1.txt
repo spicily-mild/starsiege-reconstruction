@@ -1,0 +1,41 @@
+@@ old
+   int i;
+   unsigned short *p;
+   for (i = 0, p = (unsigned short *)slotCopy; i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         if (c)
+            total += c->b24 ? c->f1c * d->massLimit5c : c->f1c;
+@@ a
+   int i;
+   unsigned short *p = (unsigned short *)slotCopy;
+   for (i = 0; i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         if (c)
+            total += c->b24 ? c->f1c * d->massLimit5c : c->f1c;
+@@ b
+   int i;
+   unsigned short *p;
+   for (i = 0, p = &(unsigned short &)slotCopy[0]; i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         if (c)
+            total += c->b24 ? c->f1c * d->massLimit5c : c->f1c;
+@@ c
+   int i;
+   unsigned short *p;
+   p = (unsigned short *)slotCopy;
+   for (i = 0; i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         if (c)
+            total += c->b24 ? c->f1c * d->massLimit5c : c->f1c;

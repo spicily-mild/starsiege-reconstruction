@@ -1,0 +1,12 @@
+@@ old
+   m_dot(hit, hit);
+   m_dot(other->lVelocity, other->lVelocity);
+
+@@ a
+   dot2(hit, hit);
+   dot2(other->lVelocity, other->lVelocity);
+
+@@ b
+   dot3(&hit, &hit);
+   dot3(&other->lVelocity, &other->lVelocity);
+

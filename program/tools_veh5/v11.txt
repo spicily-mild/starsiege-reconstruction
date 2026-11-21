@@ -1,0 +1,37 @@
+@@ old
+   char plain;
+   if (hz == 0 || hz->notBit2())
+      plain = 1;
+   else
+      plain = 0;
+   SimDamageEvent ev;
+   ev.origin = id;
+   (ev.mv = *p) -= getTransform().p;
+
+@@ a
+   char plain = (hz == 0 || hz->notBit2());
+   SimDamageEvent ev;
+   ev.origin = id;
+   (ev.mv = *p) -= getTransform().p;
+
+@@ b
+   char plain = (hz == 0 || hz->notBit2());
+   SimDamageEvent ev;
+   ev.origin = id;
+   const Point3F &q = getTransform().p;
+   ev.mv = *p;
+   ev.mv -= q;
+
+@@ c
+   char plain = (hz == 0 || hz->notBit2());
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = *p;
+   ev.mv -= getTransform().p;
+
+@@ d
+   char plain = (hz == 0 || hz->notBit2());
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = *p - getTransform().p;
+

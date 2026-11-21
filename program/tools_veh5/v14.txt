@@ -1,0 +1,48 @@
+@@ old
+   for (int i = 0; i < q.count; i++)
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+
+@@ a
+   int i;
+   SimCollisionImage **ip;
+   for (i = 0, ip = q.image; i < q.count; i++, ip++, ev.collisionInfo->surfaces.clear())
+   {
+      if (SimCollisionImage::test(&sphere, *ip, &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+   }
+
+@@ b
+   for (int i = 0; i < q.count; i++, ev.collisionInfo->surfaces.clear())
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+   }
+

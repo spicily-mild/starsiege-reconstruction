@@ -1,0 +1,75 @@
+@@ old
+   if (terrain != 0)
+   {
+      Point2F p(pos->x, pos->y);
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ a
+   if (terrain != 0)
+   {
+      Point2F p = Point2F(pos->x, pos->y);
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ b
+   if (terrain != 0)
+   {
+      Point2F p;
+      p.x = pos->x;
+      p.y = pos->y;
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ c
+   if (terrain != 0)
+   {
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(*(Point2F *)pos, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ d
+   if (terrain != 0)
+   {
+      Point2F p(pos->x, pos->y);
+      CollisionSurface info;
+      bool ok = terrain->getSurfaceInfo(p, &info);
+      if (ok)
+         *z = info.position.z;
+      return ok;
+   }
+   return false;
+}
+
+

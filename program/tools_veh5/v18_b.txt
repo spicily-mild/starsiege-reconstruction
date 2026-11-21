@@ -1,0 +1,7 @@
+@@ old
+         stream->writeInt(unk604->getGhostId(), 10);
+
+@@ x
+         int g = unk604->getGhostId();
+         stream->writeInt(g, 10);
+

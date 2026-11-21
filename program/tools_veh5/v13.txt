@@ -1,0 +1,243 @@
+@@ old
+void Vehicle::sub_475dc0(const Point3F *pos, int id, float radius, float dmg)
+{
+   SimObject *target = manager->findObject(id);
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = getTransform().p;
+   ev.mv -= *pos;
+   ev.damageValue = dmg;
+   ev.damageType = 1;
+   ev.collisionInfo = new SimCollisionInfo;
+   ev.collisionInfo->object = target;
+   ev.collisionInfo->image = 0;
+   Vehicle *tv = dynamic_cast<Vehicle *>(target);
+   if (tv)
+      ev.team = tv->unk428;
+   SimCollisionSphereImage sphere;
+   sphere.center = *pos;
+   sphere.radius = radius;
+   sphere.transform.identity();
+   int saved = sub518.f44;
+   SimCollisionImageQuery q;
+   q.detail = SimCollisionImageQuery::High;
+   processQuery(&q);
+   CollImg *own = sub518.img48;
+   own->xf10 = q.image[0]->transform;
+   own->flag44 = 0;
+   q.image[0] = (SimCollisionImage *)own;
+   for (int i = 0; i < q.count; i++)
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+   sub518.img48->flag44 = 1;
+   sub518.f44 = saved;
+   delete ev.collisionInfo;
+}
+
+
+@@ a
+void Vehicle::sub_475dc0(const Point3F *pos, int id, float radius, float dmg)
+{
+   SimObject *target = manager->findObject(id);
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = getTransform().p;
+   ev.mv -= *pos;
+   ev.damageValue = dmg;
+   ev.damageType = 1;
+   ev.collisionInfo = new SimCollisionInfo;
+   ev.collisionInfo->object = target;
+   ev.collisionInfo->image = 0;
+   Vehicle *tv = dynamic_cast<Vehicle *>(target);
+   if (tv)
+      ev.team = tv->unk428;
+   SimCollisionSphereImage sphere;
+   sphere.center = *pos;
+   sphere.radius = radius;
+   sphere.transform.identity();
+   int saved = sub518.f44;
+   SimCollisionImageQuery q;
+   q.detail = SimCollisionImageQuery::High;
+   processQuery(&q);
+   CollImg *own = sub518.img48;
+   own->xf10 = q.image[0]->transform;
+   own->flag44 = 0;
+   q.image[0] = (SimCollisionImage *)own;
+   SimCollisionImage **ip = q.image;
+   for (int i = 0; i < q.count; i++, ip++)
+   {
+      if (SimCollisionImage::test(&sphere, *ip, &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+   sub518.img48->flag44 = 1;
+   sub518.f44 = saved;
+   delete ev.collisionInfo;
+}
+
+
+@@ b
+void Vehicle::sub_475dc0(const Point3F *pos, int id, float radius, float dmg)
+{
+   SimObject *target = manager->findObject(id);
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = getTransform().p;
+   ev.mv -= *pos;
+   ev.damageValue = dmg;
+   ev.damageType = 1;
+   ev.collisionInfo = new SimCollisionInfo;
+   ev.collisionInfo->object = target;
+   ev.collisionInfo->image = 0;
+   Vehicle *tv = dynamic_cast<Vehicle *>(target);
+   if (tv)
+      ev.team = tv->unk428;
+   SimCollisionSphereImage sphere;
+   sphere.center = *pos;
+   sphere.radius = radius;
+   sphere.transform.identity();
+   SimCollisionImageQuery q;
+   int saved = sub518.f44;
+   q.detail = SimCollisionImageQuery::High;
+   processQuery(&q);
+   CollImg *own = sub518.img48;
+   own->xf10 = q.image[0]->transform;
+   own->flag44 = 0;
+   q.image[0] = (SimCollisionImage *)own;
+   for (int i = 0; i < q.count; i++)
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+   sub518.img48->flag44 = 1;
+   sub518.f44 = saved;
+   delete ev.collisionInfo;
+}
+
+
+@@ c
+void Vehicle::sub_475dc0(const Point3F *pos, int id, float radius, float dmg)
+{
+   SimObject *target = manager->findObject(id);
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv = getTransform().p;
+   ev.mv -= *pos;
+   ev.damageValue = dmg;
+   ev.damageType = 1;
+   ev.collisionInfo = new SimCollisionInfo;
+   ev.collisionInfo->object = target;
+   ev.collisionInfo->image = 0;
+   Vehicle *tv = dynamic_cast<Vehicle *>(target);
+   if (tv)
+      ev.team = tv->unk428;
+   SimCollisionSphereImage sphere;
+   Vehicle *self = this;
+   sphere.center = *pos;
+   sphere.radius = radius;
+   sphere.transform.identity();
+   int saved = sub518.f44;
+   SimCollisionImageQuery q;
+   q.detail = SimCollisionImageQuery::High;
+   processQuery(&q);
+   CollImg *own = sub518.img48;
+   own->xf10 = q.image[0]->transform;
+   own->flag44 = 0;
+   q.image[0] = (SimCollisionImage *)own;
+   for (int i = 0; i < q.count; i++)
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+   sub518.img48->flag44 = 1;
+   sub518.f44 = saved;
+   delete ev.collisionInfo;
+}
+
+
+@@ d
+void Vehicle::sub_475dc0(const Point3F *pos, int id, float radius, float dmg)
+{
+   SimObject *target = manager->findObject(id);
+   SimDamageEvent ev;
+   ev.origin = id;
+   ev.mv.x = getTransform().p.x - pos->x;
+   ev.mv.y = getTransform().p.y - pos->y;
+   ev.mv.z = getTransform().p.z - pos->z;
+   ev.damageValue = dmg;
+   ev.damageType = 1;
+   ev.collisionInfo = new SimCollisionInfo;
+   ev.collisionInfo->object = target;
+   ev.collisionInfo->image = 0;
+   Vehicle *tv = dynamic_cast<Vehicle *>(target);
+   if (tv)
+      ev.team = tv->unk428;
+   SimCollisionSphereImage sphere;
+   sphere.center = *pos;
+   sphere.radius = radius;
+   sphere.transform.identity();
+   int saved = sub518.f44;
+   SimCollisionImageQuery q;
+   q.detail = SimCollisionImageQuery::High;
+   processQuery(&q);
+   CollImg *own = sub518.img48;
+   own->xf10 = q.image[0]->transform;
+   own->flag44 = 0;
+   q.image[0] = (SimCollisionImage *)own;
+   for (int i = 0; i < q.count; i++)
+   {
+      if (SimCollisionImage::test(&sphere, q.image[i], &ev.collisionInfo->surfaces))
+      {
+         ev.collisionInfo->imageIndex = i;
+         if (i == 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.damageValue = ev.damageValue / (float)ev.collisionInfo->surfaces.size();
+         if (i != 0 && ev.collisionInfo->surfaces.size() != 0)
+            ev.collisionInfo->surfaces.setSize(1);
+         if (ev.collisionInfo->surfaces.size() != 0)
+            sub_471854(&ev);
+      }
+      ev.collisionInfo->surfaces.clear();
+   }
+   sub518.img48->flag44 = 1;
+   sub518.f44 = saved;
+   delete ev.collisionInfo;
+}
+
+

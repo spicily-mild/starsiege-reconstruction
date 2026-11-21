@@ -1,0 +1,23 @@
+@@ old
+   int i;
+   unsigned short *p;
+   for (i = 0, p = (unsigned short *)slotCopy; i < d->slotList.getCount(); i++, p++)
+   {
+@@ h
+   int i = 0;
+   unsigned short *p = (unsigned short *)slotCopy;
+   for (; i < d->slotList.getCount(); i++, p++)
+   {
+@@ i
+   int i;
+   unsigned short *p;
+   i = 0;
+   p = (unsigned short *)slotCopy;
+   for (; i < d->slotList.getCount(); i++, p++)
+   {
+@@ j
+   int i;
+   unsigned short *p;
+   for (i = 0, p = (unsigned short *)slotCopy; i < d->slotList.getCount(); i++, p++)
+   {
+      CompRec *c;

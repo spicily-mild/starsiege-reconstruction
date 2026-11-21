@@ -1,0 +1,96 @@
+@@ old
+int Vehicle::maxComponentSize()
+{
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   int best = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+         if (v >= best)
+            best = c ? c->i10 : 0;
+      }
+   }
+   return best;
+}
+
+@@ e
+int Vehicle::maxComponentSize()
+{
+   VehicleDef *d = sub_4670c0(vehicleId);
+   int best;
+   if (d == 0)
+      best = 0;
+   else
+   {
+      best = 0;
+      int i;
+      unsigned short *p;
+      for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+      {
+         if (*p)
+         {
+            CompRec *c = findComponent(*p);
+            int v = c ? c->i10 : 0;
+            if (v >= best)
+               best = c ? c->i10 : 0;
+         }
+      }
+   }
+   return best;
+}
+
+@@ f
+int Vehicle::maxComponentSize()
+{
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   int best = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+         if (best <= v)
+            best = c ? c->i10 : 0;
+      }
+   }
+   return best;
+}
+
+@@ g
+int Vehicle::maxComponentSize()
+{
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   int best = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v;
+         if (c)
+            v = c->i10;
+         else
+            v = 0;
+         if (v >= best)
+            best = c ? c->i10 : 0;
+      }
+   }
+   return best;
+}
+

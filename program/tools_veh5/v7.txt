@@ -1,0 +1,66 @@
+@@ old
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   int best = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+@@ a
+   int best = 0;
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+@@ b
+   int best;
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   best = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+@@ c
+   int best = 0;
+   int i;
+   unsigned short *p;
+   VehicleDef *d = sub_4670c0(vehicleId);
+   if (d == 0)
+      return 0;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;
+@@ d
+   VehicleDef *d = sub_4670c0(vehicleId);
+   int best = 0;
+   if (d == 0)
+      return 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+   {
+      if (*p)
+      {
+         CompRec *c = findComponent(*p);
+         int v = c ? c->i10 : 0;

@@ -1,0 +1,8 @@
+@@ old
+   unsigned short *getSlotCopy() { return (unsigned short *)slotCopy; }
+@@ a
+   unsigned short *getSlotCopy() { unsigned short *r = (unsigned short *)slotCopy; return r; }
+@@ b
+   unsigned short *getSlotCopy() { return &((unsigned short *)slotCopy)[0]; }
+@@ c
+   unsigned short *getSlotCopy() { if (this) return (unsigned short *)slotCopy; return 0; }

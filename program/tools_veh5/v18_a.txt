@@ -1,0 +1,7 @@
+@@ old
+   stream->writeInt(quant6((axisB->sub_466f3c() * unk4fc + 1.0f) * 0.5f), 6);
+
+@@ x
+   int q = quant6((axisB->sub_466f3c() * unk4fc + 1.0f) * 0.5f);
+   stream->writeInt(q, 6);
+

@@ -1,0 +1,8 @@
+@@ old
+   for (i = 0, ip = q.image; i < q.count; i++, ip++, ev.collisionInfo->surfaces.clear())
+@@ c
+   for (i = 0, ip = q.image; i < q.count; ev.collisionInfo->surfaces.clear(), i++, ip++)
+@@ d
+   for (i = 0, ip = q.image; i < q.count; i++, ev.collisionInfo->surfaces.clear(), ip++)
+@@ e
+   for (i = 0, ip = q.image; i < q.count; ip++, i++, ev.collisionInfo->surfaces.clear())

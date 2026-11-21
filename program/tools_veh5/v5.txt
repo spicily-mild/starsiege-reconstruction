@@ -1,0 +1,26 @@
+@@ old
+   float total = 0;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+@@ a
+   float total = 0.0f;
+   int i;
+   unsigned short *p;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+@@ b
+   int i;
+   unsigned short *p;
+   float total = 0;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+@@ c
+   float total;
+   int i;
+   unsigned short *p;
+   total = 0;
+   for (i = 0, p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)
+@@ d
+   float total = 0;
+   int i = 0;
+   unsigned short *p;
+   for (p = getSlotCopy(); i < d->slotList.getCount(); i++, p++)

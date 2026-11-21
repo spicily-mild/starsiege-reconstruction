@@ -1,0 +1,59 @@
+@@ old
+   if (terrain != 0)
+   {
+      Point2F p(pos->x, pos->y);
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ e
+   SimTerrain *t = terrain;
+   if (t != 0)
+   {
+      Point2F p = Point2F(pos->x, pos->y);
+      CollisionSurface info;
+      if (t->getSurfaceInfo(p, &info))
+      {
+         *z = info.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ f
+   if (terrain != 0)
+   {
+      Point2F p = Point2F(pos->x, pos->y);
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+      {
+         float h = info.position.z;
+         *z = h;
+         return true;
+      }
+   }
+   return false;
+}
+
+
+@@ g
+   if (terrain != 0)
+   {
+      Point2F p = Point2F(pos->x, pos->y);
+      CollisionSurface info;
+      if (terrain->getSurfaceInfo(p, &info))
+         return *z = info.position.z, true;
+   }
+   return false;
+}
+
+

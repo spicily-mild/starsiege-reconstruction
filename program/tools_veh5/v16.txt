@@ -1,0 +1,27 @@
+@@ old
+   m_dot(*hit, *hit);
+   m_dot(other->lVelocity, other->lVelocity);
+
+@@ a
+   const Point3F &h1 = *hit;
+   const Point3F &h2 = *hit;
+   m_dot(h1, h2);
+   const Point3F &v1 = other->lVelocity;
+   const Point3F &v2 = other->lVelocity;
+   m_dot(v1, v2);
+
+@@ b
+   Point3F hh = *hit;
+   m_dot(hh, hh);
+   Point3F vv = other->lVelocity;
+   m_dot(vv, vv);
+
+@@ c
+   m_dot(*hit, *hit);
+   const Point3F &vl = other->lVelocity;
+   m_dot(vl, vl);
+
+@@ d
+   m_dot(*hit, *hit);
+   m_dot((Point3F &)other->lVelocity, (Point3F &)other->lVelocity);
+
