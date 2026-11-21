@@ -1,0 +1,8 @@
+start _Tank_sub_431064__0x431064: exact False, same size False, -S 66.2%, raw 65.6%
+round 1: 18 candidates
+  better: swap_decls  exact False same size False -S 66.3 raw 62.9
+  better: swap_decls  exact False same size False -S 66.3 raw 63.2
+round 2: 45 candidates
+  better: swap_decls+hoist_decl  exact False same size False -S 66.5 raw 64.4
+round 3: 42 candidates
+best: swap_decls+hoist_decl -> exact False same size False -S 66.5 raw 64.4 (start -S 66.2 raw 65.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Tank_sub_431064__0x431064/best.cpp

@@ -1,0 +1,5 @@
+start _Tank_read__0x4369f0: exact False, same size True, -S 98.2%, raw 98.2%
+round 1: 5 candidates
+round 2: 10 candidates
+round 3: 7 candidates
+best: (none) -> exact False same size True -S 98.2 raw 98.2 (start -S 98.2 raw 98.2); body in -

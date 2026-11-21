@@ -1,0 +1,17 @@
+start _Tank_tick__0x42ef94: exact True, same size True, -S 100.0%, raw 100.0%
+EXACT after 
+best: (none) -> exact True same size True -S 100.0 raw 100.0 (start -S 100.0 raw 100.0); body in -
+start _Tank_tick__0x42ef94: exact False, same size False, -S 98.9%, raw 94.8%
+EXACT after split_and
+best: split_and -> exact True same size True -S 100.0 raw 100.0 (start -S 98.9 raw 94.8); body in work/perm_gate/out_g1/best.cpp
+start _Herc_initialize__0x49b5ec: exact False, same size False, -S 87.3%, raw 87.3%
+  better: chain_assign  exact False same size False -S 89.5 raw 87.7
+  better: chain_assign+chain_assign  exact False same size False -S 90.7 raw 89.0
+best: chain_assign+chain_assign -> exact False same size False -S 90.7 raw 89.0 (start -S 87.3 raw 87.3); body in work/perm_gate/out_g2/best.cpp
+start _WeaponArray_applyList__0x495794: exact False, same size True, -S 100.0%, raw 95.5%
+start _WeaponArray_applyList__0x495794: exact False, same size False, -S 91.0%, raw 85.0%
+  better: reverse_if  exact False same size True -S 100.0 raw 95.5
+best: reverse_if -> exact False same size True -S 100.0 raw 95.5 (start -S 91.0 raw 85.0); body in work/perm_gate/out_g3/best.cpp
+start _WeaponArray_applyList__0x495794: exact False, same size False, -S 99.6%, raw 94.4%
+  better: inline_var  exact False same size True -S 100.0 raw 95.5
+best: inline_var -> exact False same size True -S 100.0 raw 95.5 (start -S 99.6 raw 94.4); body in work/perm_gate/out_g4/best.cpp

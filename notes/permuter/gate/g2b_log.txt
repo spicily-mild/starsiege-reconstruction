@@ -1,0 +1,14 @@
+start _Herc_initialize__0x49b5ec: exact False, same size False, -S 87.3%, raw 87.3%
+round 1: 21 candidates
+  better: chain_assign  exact False same size False -S 89.5 raw 87.7
+  better: chain_assign  exact False same size False -S 90.4 raw 88.6
+round 2: 74 candidates
+  better: chain_assign+chain_assign  exact False same size False -S 91.6 raw 89.9
+  better: chain_assign+chain_assign  exact False same size False -S 91.6 raw 91.6
+round 3: 67 candidates
+  better: chain_assign+chain_assign+chain_assign  exact False same size False -S 92.9 raw 92.9
+round 4: 61 candidates
+  better: chain_assign+chain_assign+chain_assign+chain_assign  exact False same size False -S 93.3 raw 93.3
+  better: chain_assign+chain_assign+chain_assign+chain_assign  exact False same size False -S 94.2 raw 94.2
+round 5: 57 candidates
+best: chain_assign+chain_assign+chain_assign+chain_assign -> exact False same size False -S 94.2 raw 94.2 (start -S 87.3 raw 87.3); body in work/perm_gate/out_g2b/best.cpp

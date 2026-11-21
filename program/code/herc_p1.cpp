@@ -147,8 +147,7 @@ void Herc::tick()
       if (isGhost() || (weapons && weapons->firedMask))
       {
          if (isFlagged())
-            if (!isFlag10())
-               if (!flag2fd)
+            if (!isFlag10() && !flag2fd)                     // nested form found by cpp_permuter (join_if), 2026-11-21: exact
                   vehicleAimStep(this);
          updateAimVector();
          weaponsUpdate(weapons, &aimBlock, &xform, SimGame::get()->getManager(SimGame::SERVER) == manager && !isFlagged());
