@@ -70,7 +70,10 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
 3. Lead accepts: `diff` of the agent's swaps copy against `tools/swaps.txt`; `python3 -I scripts/parallel_wrap.py` (rebuilds the
    new and changed recon files, prints exact/total and the candidate lines, re-checks `functional` claims with funcdiff -S);
    merge the lines; `tools/check_state --full`; on a failure `relink_triage.py`, then revert or park (never leave it failing).
-   Then `.venv/bin/python -I scripts/names_from_recon.py <draft files>` (names table), `status_update.py`, `second_tier.py`,
+   Then `.venv/bin/python -I scripts/names_from_recon.py <draft files>` (names table), `second_tier.py`, the function starts
+   (`missing_starts.py --csv work/ms.csv`, `function_starts.py work/ms.csv`: starts of swapped objects and of exact functions in
+   unswapped drafts go to `tables/function_starts_extra.csv`; a start an agent only reports is added by hand as `recon_reported`
+   after `retdis.py` shows it; the next `check_state --full` splits the status rows), `status_update.py`,
    log entry, a row in `tables/blockers.csv` for the largest exact run that could not go in, commit both repos.
 4. **No second pass by the agent on functions at the stop rule** (Weapon: +644 B for a whole pass). The lead takes ONE look at
    the function that blocks the most exact bytes (`tables/blockers.csv`), `funcdiff -s` then `--slots` first: compactSlots fell to

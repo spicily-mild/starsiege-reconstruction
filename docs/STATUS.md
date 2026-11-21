@@ -12,9 +12,9 @@ rule, repetitive work to ONE cheap agent at a time, read tool output as summarie
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 396 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 18:54, 397 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-20 19:09, 397 swapped files): PASS, identical outside .reloc
 - from source: 397 files: 1213856 B = 43.75% of game code, 176257 B = 42.08% of game data from source
-- status table: functions: functional 61, lib 701, matching 7020, unstarted 6538
+- status table: functions: functional 62, lib 701, matching 7035, unstarted 6549
 - status table: BYTES matching: 1214460 of 2774280 reconstructable (43.776%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 238 functions, 62484 B; twins (same shape) 100 functions, 5733 B

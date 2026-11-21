@@ -22,6 +22,7 @@ addr,kind,confidence,evidence
 0x40f814,call_target,0.9,call at 0x468810
 0x40fc08,call_target,0.9,call at 0x477ee0
 0x41fb34,call_target,0.9,call at 0x5003c9
+0x41fbd8,recon_exact,0.95,PlayerManager @PlayerManager@onPlayerReady$qqrpx16PlayerReadyEvent
 0x422680,confirmed,1.0,@PlayerManager_e6@onSimCameraOrbitEvent$qqrpx19SimCameraOrbi
 0x4231e8,call_target,0.9,call at 0x41b854
 0x4261d0,call_target,0.9,call at 0x4262f5
@@ -111,9 +112,11 @@ addr,kind,confidence,evidence
 0x462f20,call_target,0.9,call at 0x436be0
 0x464b60,call_target,0.9,call at 0x46308f
 0x465500,call_target,0.9,call at 0x465557
+0x465548,call_target,0.9,call at 0x466908
 0x46565c,call_target,0.9,call at 0x44bcdb
 0x4656d4,call_target,0.9,call at 0x465711
 0x465704,call_target,0.9,call at 0x4683f8
+0x4657f4,call_target,0.9,call at 0x4668ad
 0x465840,call_target,0.9,call at 0x465858
 0x4658a4,call_target,0.9,call at 0x4438a2
 0x465bf0,call_target,0.9,call at 0x4658c5
@@ -180,7 +183,10 @@ addr,kind,confidence,evidence
 0x494dd0,call_target,0.9,call at 0x494e44
 0x495174,call_target,0.9,call at 0x4958a0
 0x495794,call_target,0.9,call at 0x44358a
+0x4966fc,confirmed,1.0,@WeaponArray@setCurrentMode$qqri
+0x496d98,confirmed,1.0,@WeaponGroup@toggle$qqri
 0x497310,call_target,0.9,call at 0x47ee83
+0x497d78,confirmed,1.0,@Weapon@setFlag65$qqrv
 0x498618,call_target,0.9,call at 0x4954e2
 0x498768,call_target,0.9,call at 0x49554e
 0x498b54,call_target,0.9,call at 0x49795b
@@ -202,6 +208,9 @@ addr,kind,confidence,evidence
 0x4a298c,call_target,0.9,call at 0x49b6be
 0x4a3354,call_target,0.9,call at 0x49bea5
 0x4a8eb0,call_target,0.9,call at 0x4a79e4
+0x4ac984,confirmed,1.0,@Vehicle@OrderSwing@accept$qqrv
+0x4ac9b4,confirmed,1.0,@Vehicle@OrderSwing@update$qqri
+0x4ad1e0,recon_exact,0.95,vehicleOrders @Vehicle@nextLiveMember$qqrp6SimSeti
 0x4ad611,call_target,0.9,call at 0x4a919c
 0x4adc94,call_target,0.9,call at 0x4aec04
 0x4be558,call_target,0.9,call at 0x4d0ec0
@@ -217,6 +226,7 @@ addr,kind,confidence,evidence
 0x50a190,call_target,0.9,call at 0x404be6
 0x50c348,call_target,0.9,call at 0x50af2b
 0x50d6a4,call_target,0.9,call at 0x50f651
+0x50d9b8,call_target,0.9,call at 0x50d6aa
 0x50e648,call_target,0.9,call at 0x50f636
 0x50fa54,call_target,0.9,call at 0x50f9d5
 0x50fb7c,call_target,0.9,call at 0x50f8c6
@@ -233,7 +243,10 @@ addr,kind,confidence,evidence
 0x51b644,call_target,0.9,call at 0x51b220
 0x51c474,call_target,0.9,call at 0x51b40f
 0x51f0e0,call_target,0.9,call at 0x51b3f8
+0x5232f8,recon_reported,0.8,1-byte ret: element ctor pushed at 0x520e69 by the HudMtrDamage ctor 0x520e40 (matcher report 2026-11-20; retdis)
+0x5244c4,recon_reported,0.8,1-byte ret: element ctor pushed at 0x523a54 by the HudMtrIntDamage ctor 0x523a30 (matcher report 2026-11-20; retdis)
 0x526310,call_target,0.9,call at 0x525e97
+0x526a34,confirmed,1.0,@HudTimerEvent@unpack$qqrp10SimManagerp16Net@PacketStreamp9B
 0x536a44,call_target,0.9,call at 0x5373bd
 0x53afb4,call_target,0.9,call at 0x53ab2e
 0x53f460,call_target,0.9,call at 0x53f421
@@ -252,6 +265,7 @@ addr,kind,confidence,evidence
 0x5539ac,call_target,0.9,call at 0x54308e
 0x553bb0,call_target,0.9,call at 0x4d9edf
 0x553c70,call_target,0.9,call at 0x5561d4
+0x556d10,recon_exact,0.95,SaveGame @SaveGame@findPilotIndex$qqrp5Pilot
 0x558760,call_target,0.9,call at 0x5584e3
 0x558b9c,call_target,0.9,call at 0x559317
 0x558f2c,call_target,0.9,call at 0x41a38b
@@ -326,6 +340,15 @@ addr,kind,confidence,evidence
 0x57b180,confirmed,1.0,@SimContainer@onDeleteNotify$qqrp9SimObject
 0x57b5e0,confirmed,1.0,@SimContainerRenderContext@unlock$qqrv
 0x57b9d0,confirmed,1.0,@SimContainerRenderContext@render$qqrp9SimObject
+0x57d65c,confirmed,1.0,@SimCoordinateDB@DimensionList@checkList$qqrv
+0x57d82c,confirmed,1.0,@SimXDB@add$qqrp12SimContainer
+0x57d858,confirmed,1.0,@SimXDB@remove$qqrp12SimContainer
+0x57d884,confirmed,1.0,@SimXDB@update$qqrp12SimContainer
+0x57d970,confirmed,1.0,@SimXDB@findIntersections$qqrrx17SimContainerQueryp26%RVecto
+0x57d9a0,confirmed,1.0,@SimXDB@findOpenContainer$qqrrx17SimContainerQuery
+0x57daa8,confirmed,1.0,@SimXDB@findContained$qqrrx5Box3Fp26%RVector$tp12SimContaine
+0x57db74,confirmed,1.0,@SimXDB@findContained$qqrrx17SimContainerQueryp26%RVector$tp
+0x57dc40,confirmed,1.0,@SimXDB@render$qqrr25SimContainerRenderContext
 0x57e8f0,confirmed,1.0,@SimPalette@setInGame$qqrv
 0x57eef8,confirmed,1.0,@SimEventQueue@signal$qqrv
 0x57f170,confirmed,1.0,@SimIdBlockManager@free$qqrui
@@ -816,7 +839,11 @@ addr,kind,confidence,evidence
 0x65cd28,confirmed,1.0,@TedWindow@createMaterialView$qqrv
 0x65cd2c,confirmed,1.0,@TedWindow@showMaterialView$qqr4bool
 0x65cd30,confirmed,1.0,@TedWindow@setMaterialView$qqrv
+0x65e204,recon_exact,0.95,simVolumetric @SimVolumetric@BoxRenderDmlImage@set_text_coords$qqrrx7Point
+0x65f218,recon_exact,0.95,simVolumetric @SimVolumetric@BoxRenderDmlImage@render$qqrr16TS@RenderConte
 0x6603d8,call_target,0.9,call at 0x660572
+0x660484,recon_exact,0.95,simVolumetric @SimVolumetric@onSimImageTransformQuery$qqrp22SimImageTransf
+0x6608d0,recon_exact,0.95,simVolumetric @SimVolumetric@enterContainer$qqrp12SimContainer
 0x6613b4,confirmed,1.0,@BaseShadowRenderImage@drawShadow$qqrr16TS@RenderContext
 0x661460,confirmed,1.0,@BaseShadowRenderImage@setShadowDetails$qqrr16TS@RenderConte
 0x6615d8,confirmed,1.0,@BaseShadowRenderImage@getShadowBox$qqrr5Box3F

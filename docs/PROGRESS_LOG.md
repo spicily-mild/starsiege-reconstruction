@@ -2655,3 +2655,19 @@ four); the scripting project's command tables as name evidence.
 not recorded (the lead does not see an agent's usage: the owner's `/cost` or usage page is the only measure, so "tokens per byte"
 for this session is unknown); agents' new function starts (0x556d10, 0x4966fc, 0x4ac984, 0x4ac9b4, 0x5232f8, 0x5244c4, render
 after 0x65f214) are in the recon files and this log but not in a table (package T1).
+- **Verifier on haiku: pilot passed (owner's request after the review).** Eleven claims from the day's matcher reports, numbered,
+  with the tool recipe in the prompt; the lead's own answers were made separately (port_file / funcdiff -S). Haiku: 11 of 11,
+  each with the command and the deciding output line: confirmed 8 true claims (Chat p1 8 exact, onPreRender exact, Timer p1/p2,
+  nextLiveMember exact, applyOrderMakeLeader 270 vs 312 B, loadSlotFile functional not exact, inputConfig 15/15 WHOLE, no inline
+  asm in the HUD files) and refuted the 3 false ones (addLine and processEvent "functional": 268/271 and 52/71 instructions under
+  -S; the planted "compactSlots is DIFF": EXACT). It edited nothing. `.claude/agents/verifier.md`: model haiku, with the limits
+  (per-function claims only; the lead still runs the full gate).
+- **Function starts into the table (owner's request after the review).** `tables/function_starts_extra.csv` already fed
+  `ssdiff.py sync_relink`; the day's starts had not reached it. `function_starts.py` now merges instead of rewriting and has two
+  new kinds: `recon_exact` (exact functions of unswapped recon files, from `tables/second_tier.csv`) and `recon_reported` (by hand,
+  after `retdis.py`). Added 27: 15 confirmed (swapped objects: setCurrentMode 0x4966fc, WeaponGroup::toggle, Weapon::setFlag65,
+  HudTimerEvent::unpack, OrderSwing accept/update 0x4ac984/0x4ac9b4, nine of simCoordDB/SimXDB), 7 recon_exact (findPilotIndex
+  0x556d10, simVolumetric render 0x65f218 and three more, onPlayerReady, nextLiveMember), 3 call targets, 2 recon_reported
+  (0x5232f8, 0x5244c4: one-byte `ret` element constructors pushed by the HudMtrDamage and HudMtrIntDamage constructors).
+  `check_state --full` ALL CHECKS PASSED; `missing_starts.py`: 0 starts inside a row; function count +27, bytes unchanged
+  (43.776%). The step is in the skill's accept routine.
