@@ -1,0 +1,5 @@
+start _Vehicle_sub_472688_qqri_0x472688: exact False, same size True, -S 98.1%, raw 74.1%
+round 1: 12 candidates
+round 2: 31 candidates
+round 3: 29 candidates
+best: (none) -> exact False same size True -S 98.1 raw 74.1 (start -S 98.1 raw 74.1); body in -

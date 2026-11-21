@@ -1,0 +1,6 @@
+start _Vehicle_initShapeNodes_qqrv_0x471520: exact False, same size False, -S 81.9%, raw 68.1%
+round 1: 17 candidates
+  better: reverse_if  exact False same size False -S 87.5 raw 74.4
+round 2: 45 candidates
+round 3: 44 candidates
+best: reverse_if -> exact False same size False -S 87.5 raw 74.4 (start -S 81.9 raw 68.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_initShapeNodes_qqrv_0x471520/best.cpp.txt

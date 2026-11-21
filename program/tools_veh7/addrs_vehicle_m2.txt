@@ -1,0 +1,15 @@
+@Vehicle@sub_4701c4$qqrv 0x4701c4
+@Vehicle@sub_47170c$qqrf 0x47170c
+@Vehicle@sub_471734$qqrv 0x471734
+@Vehicle@sub_471ee4$qqrpx8SimEvent 0x471ee4
+@Vehicle@sub_471ef0$qqrv 0x471ef0
+@Vehicle@sub_47233c$qqri 0x47233c
+@Vehicle@sub_472368$qqri 0x472368
+@Vehicle@sub_472688$qqri 0x472688
+@Vehicle@sub_472724$qqri 0x472724
+@Vehicle@initShapeNodes$qqrv 0x471520
+@Vehicle@sub_471390$qqrv 0x471390
+@Vehicle@sub_471f70$qqrip7Point3Fc 0x471f70
+@Vehicle@sub_4721e4$qqrip5Box3F 0x4721e4
+@Vehicle@sub_472394 0x472394
+@Vehicle@getMountPosition$qqriP7Point3F 0x470218

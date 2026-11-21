@@ -1,0 +1,7 @@
+{
+   if (ref424.ok())
+   {
+
+      (getSink(manager))->sub_58b2f8(this, ref424.val());
+   }
+}

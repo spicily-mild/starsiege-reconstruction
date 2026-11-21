@@ -1,0 +1,44 @@
+{
+   xform2.identity();
+   aimVec.set(0, 0, 0);
+   eyePos = def->eyeOffset;
+   char *name = "cockpit_";
+   name[7] = 0;
+   int node;
+   int first = -1;
+   while ((node = hdrShape(hdr590)->findNode(name)) != -1)
+   {
+      if (first == -1)
+         first = node;
+      if (image)
+         image->cockpitNodes.push_back(node);
+      if (name[7] == 0)
+         name[7] = '1';
+      else
+         name[7]++;
+   }
+   if (first != -1)
+{
+      nodeIndex = first;
+      if (image)
+         image->unk2e0 = vfunc61();
+   }
+else
+{
+      nodeIndex = hdrShape(hdr590)->findNode("head0");
+      if (image)
+         image->unk2e0 = -1;
+   }
+   if (image)
+   {
+      char *hn = "head ";
+      hn[4] = '0';
+      while ((node = hdrShape(hdr590)->findNode(hn)) != -1)
+      {
+         image->headNodes.push_back(node);
+         hn[4]++;
+      }
+   }
+   controlled = false;
+   pos5dc.lastPos = obj594->xformAt(nodeIndex).p;
+}
