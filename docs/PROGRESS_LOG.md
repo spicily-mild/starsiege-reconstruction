@@ -2695,3 +2695,8 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
 - **toolPlugin (PK), one idea tested, negative:** C10's phantom space as a stale array dimension (tbarCallback's unsized
   `char seps[] = "\n\\"` sized like endFrame's `char Line[MAXLINE]`)? No: MAXLINE is 1024 and the excess is 0xf8. SaveGame
   `loadSlotFile` and simGuiFancyList: no new idea, left at their stop rules. PK leads of `tables/blockers.csv` all looked at once.
+- **Exchange pass (owner's request).** From scripting: `mission_objects.csv` (R-012, 664 rows: object classes of the 51 retail
+  `.mis` files with the fields set on them; StaticShape 182, Tank 49, Herc 42 rows: evidence for the S1 class layouts and persist
+  tags) and `console_vars.csv` (R-013, 9,487 uses of 1,349 `$variables`, 1,379 spellings by case: names for globals and preference
+  code), both done; `ingame_results.csv` (R-004) now 62 rows, on 1.004 and 1.003r only, so R-004 stays open for a 1.000 run.
+  Imported by `exchange_import.py`, export refreshed, check `--mark`: RESULT OK. A-002 unchanged (waits on the archive).

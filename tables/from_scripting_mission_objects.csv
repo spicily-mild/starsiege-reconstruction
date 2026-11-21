@@ -1,0 +1,665 @@
+class,field,value_example,file,line,count
+ESDropPointGroup,(payload_bytes),4,retail/multiplayer/CTF_Balance_of_Power.mis,10908,18
+ESDropPointGroup,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,16,129
+ESNavMarker,(payload_bytes),84,retail/campaign/Cybrid (Advanced)/CA4.MIS,18636,178
+ESNavMarker,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,18636,178
+ESPalette,(payload_bytes),31,retail/campaign/Cybrid (Advanced)/CB1.MIS,160,24
+ESPalette,(payload_bytes),32,retail/campaign/Human/CIN_HE2.mis,164,18
+ESPalette,(payload_bytes),30,retail/campaign/Cybrid (Advanced)/CC1.MIS,158,10
+ESPalette,(payload_bytes),36,retail/campaign/Cybrid (Advanced)/CD4.mis,164,9
+ESPalette,(payload_bytes),34,retail/campaign/Cybrid (Advanced)/CA4.MIS,274,8
+ESPalette,(payload_bytes),33,retail/campaign/Cybrid (Advanced)/CE2.mis,428,6
+ESPalette,(string),Mars.d.ppl,retail/campaign/Human/Cin_HB.mis,434,10
+ESPalette,(string),Mercury.d.ppl,retail/campaign/Cybrid (Advanced)/CA4.MIS,274,7
+ESPalette,(string),Ice.t.ppl,retail/campaign/Cybrid (Advanced)/CC2.MIS,158,6
+ESPalette,(string),Moon.d.ppl,retail/campaign/Cybrid (Advanced)/CB1.MIS,160,5
+ESPalette,(string),Temperate.n.ppl,retail/campaign/Cybrid (Advanced)/CD4.mis,164,5
+ESPalette,(string),Mars.t.ppl,retail/campaign/Human/Cin_HB3.mis,434,4
+ESPalette,(string),Mars.n.ppl,retail/campaign/Human/HA1.mis,426,4
+ESPalette,(string),Desert.n.ppl,retail/campaign/Cybrid (Advanced)/CE2.mis,428,3
+ESPalette,(string),Titan.d.ppl,retail/campaign/Human/Cin_HD.mis,434,3
+ESPalette,(string),Venus.t.ppl,retail/campaign/Human/HC2.MIS,160,3
+ESPalette,(string),Ice.n.ppl,retail/campaign/Cybrid (Advanced)/CC1.MIS,158,2
+ESPalette,(string),Pluto.d.ppl,retail/campaign/Human/CIN_HE2.mis,164,2
+ESPalette,(string),Titan.n.ppl,retail/campaign/Human/Cin_HE.mis,434,2
+ESPalette,(string),Pluto.t.ppl,retail/campaign/Human/He2.mis,160,2
+ESPalette,(string),Temperate.t.ppl,retail/multiplayer/CTF_Balance_of_Power.mis,182,2
+ESPalette,(string),Titan.t.ppl,retail/multiplayer/CTF_Titanic_Assault.mis,458,2
+ESPalette,(string),Ice.d.ppl,retail/multiplayer/CTF_Winter_Wasteland.mis,176,2
+ESPalette,(string),Desert.d.ppl,retail/campaign/Cybrid (Advanced)/CE3.mis,428,1
+ESPalette,(string),desert.d.ppl,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,436,1
+ESPalette,(string),Mercury.t.ppl,retail/campaign/Cybrid (Advanced)/ca1.mis,246,1
+ESPalette,(string),Temperate.d.ppl,retail/campaign/Cybrid (Advanced)/cd1.mis,164,1
+ESPalette,(string),moon.d.ppl,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,276,1
+ESPalette,(string),temperate.d.ppl,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,168,1
+ESPalette,(string),Pluto.n.ppl,retail/campaign/Human/HE3.MIS,160,1
+ESPalette,(string),Venus.d.ppl,retail/campaign/Human/hc3.MIS,426,1
+ESPalette,(string),titan.n.ppl,retail/multiplayer/DM_Cold_Titan_Night.mis,458,1
+ESPalette,(string),Europa.t.ppl,retail/multiplayer/DM_Impact.mis,2072,1
+ESPalette,(string),titan.t.ppl,retail/multiplayer/DM_The_Guardian.mis,450,1
+ESPalette,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,274,75
+Flyer,(payload_bytes),63,retail/campaign/Cybrid (Advanced)/CA4.MIS,2358,10
+Flyer,(payload_bytes),60,retail/campaign/Cybrid (Advanced)/CC2.MIS,2358,9
+Flyer,(payload_bytes),55,retail/campaign/Cybrid (Advanced)/CC3.mis,2436,9
+Flyer,(payload_bytes),62,retail/campaign/Cybrid (Advanced)/CA4.MIS,2284,7
+Flyer,(payload_bytes),59,retail/campaign/Cybrid (Advanced)/CC2.MIS,2502,6
+Flyer,(payload_bytes),67,retail/campaign/Cybrid (Advanced)/CE2.mis,15106,6
+Flyer,(payload_bytes),64,retail/campaign/Cybrid (Advanced)/CA4.MIS,2208,3
+Flyer,(payload_bytes),56,retail/campaign/Cybrid (Advanced)/CB4.mis,12996,3
+Flyer,(payload_bytes),52,retail/campaign/Cybrid (Advanced)/CC3.mis,2504,3
+Flyer,(payload_bytes),75,retail/campaign/Cybrid (Advanced)/CE2.mis,15018,3
+Flyer,(payload_bytes),66,retail/campaign/Cybrid (Advanced)/ca2.mis,1986,3
+Flyer,(payload_bytes),54,retail/campaign/Human/HA3.MIS,2554,3
+Flyer,(payload_bytes),61,retail/campaign/Cybrid (Advanced)/CD4.mis,2224,2
+Flyer,(payload_bytes),83,retail/campaign/Cybrid (Advanced)/CE2.mis,14922,2
+Flyer,(payload_bytes),81,retail/campaign/Cybrid (Advanced)/cd3.MIS,9206,2
+Flyer,(payload_bytes),69,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,27170,2
+Flyer,(payload_bytes),68,retail/campaign/Human/HB3.mis,8520,2
+Flyer,(payload_bytes),76,retail/campaign/Cybrid (Advanced)/CB4.mis,12846,1
+Flyer,(payload_bytes),50,retail/campaign/Cybrid (Advanced)/CB4.mis,12934,1
+Flyer,(payload_bytes),65,retail/campaign/Cybrid (Advanced)/CC1.MIS,15970,1
+Flyer,(payload_bytes),72,retail/campaign/Cybrid (Advanced)/CE3.mis,9310,1
+Flyer,(payload_bytes),82,retail/campaign/Human/HA1.mis,10648,1
+Flyer,(payload_bytes),57,retail/campaign/Human/HB3.mis,8140,1
+Flyer,(payload_bytes),74,retail/campaign/Human/hd2.MIS,5022,1
+Flyer,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,2208,82
+Herc,(payload_bytes),83,retail/campaign/Cybrid (Advanced)/CC1.MIS,15658,39
+Herc,(payload_bytes),86,retail/campaign/Cybrid (Advanced)/CC3.mis,2820,32
+Herc,(payload_bytes),90,retail/campaign/Cybrid (Advanced)/CD4.mis,750,30
+Herc,(payload_bytes),91,retail/campaign/Cybrid (Advanced)/CB1.MIS,12046,25
+Herc,(payload_bytes),92,retail/campaign/Cybrid (Advanced)/CB1.MIS,12516,22
+Herc,(payload_bytes),89,retail/campaign/Cybrid (Advanced)/CB4.mis,7324,20
+Herc,(payload_bytes),88,retail/campaign/Cybrid (Advanced)/CB4.mis,11706,20
+Herc,(payload_bytes),93,retail/campaign/Cybrid (Advanced)/CA4.MIS,1384,19
+Herc,(payload_bytes),70,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,8360,18
+Herc,(payload_bytes),87,retail/campaign/Cybrid (Advanced)/CE3.mis,7212,17
+Herc,(payload_bytes),84,retail/campaign/Cybrid (Advanced)/CC1.MIS,15442,16
+Herc,(payload_bytes),94,retail/campaign/Cybrid (Advanced)/CA4.MIS,1510,15
+Herc,(payload_bytes),95,retail/campaign/Cybrid (Advanced)/CA4.MIS,1616,12
+Herc,(payload_bytes),100,retail/campaign/Cybrid (Advanced)/CC1.MIS,14576,12
+Herc,(payload_bytes),85,retail/campaign/Cybrid (Advanced)/CD4.mis,1388,12
+Herc,(payload_bytes),66,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,10728,12
+Herc,(payload_bytes),96,retail/campaign/Cybrid (Advanced)/CA4.MIS,762,11
+Herc,(payload_bytes),98,retail/campaign/Cybrid (Advanced)/CC1.MIS,14688,11
+Herc,(payload_bytes),82,retail/campaign/Cybrid (Advanced)/CC3.mis,2316,11
+Herc,(payload_bytes),101,retail/campaign/Cybrid (Advanced)/CA4.MIS,1004,10
+Herc,(payload_bytes),67,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,10090,9
+Herc,(payload_bytes),99,retail/campaign/Cybrid (Advanced)/CE3.mis,6386,8
+Herc,(payload_bytes),102,retail/campaign/Cybrid (Advanced)/CA4.MIS,1246,7
+Herc,(payload_bytes),81,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,13464,6
+Herc,(payload_bytes),63,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,9856,5
+Herc,(payload_bytes),78,retail/campaign/Human/HB4.MIS,12468,5
+Herc,(payload_bytes),71,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,694,4
+Herc,(payload_bytes),69,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,800,4
+Herc,(payload_bytes),103,retail/campaign/Cybrid (Advanced)/ca3.mis,950,3
+Herc,(payload_bytes),105,retail/campaign/Cybrid (Advanced)/ca3.mis,1328,3
+Herc,(payload_bytes),65,retail/campaign/Cybrid (Advanced)/cin_CA.MIS,25180,3
+Herc,(payload_bytes),80,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,2420,3
+Herc,(payload_bytes),72,retail/campaign/Human/Cin_HB3.mis,6102,3
+Herc,(payload_bytes),68,retail/campaign/Human/Cin_HD.mis,9566,3
+Herc,(payload_bytes),104,retail/campaign/Human/HA0.mis,6308,3
+Herc,(payload_bytes),97,retail/campaign/Cybrid (Advanced)/CA4.MIS,870,2
+Herc,(payload_bytes),77,retail/campaign/Human/HB4.MIS,12558,2
+Herc,(payload_bytes),62,retail/campaign/Human/Cin_HE.mis,8818,1
+Herc,(payload_bytes),75,retail/campaign/Human/HB4.MIS,12118,1
+Herc,(payload_bytes),108,retail/campaign/Human/He2.mis,1432,1
+Herc,(string),=s.pk,retail/campaign/Human/hc3.MIS,10312,1
+Herc,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,762,440
+ShapeGroupRep,(payload_bytes),21,retail/campaign/Cybrid (Advanced)/CC1.MIS,1618,8
+ShapeGroupRep,(version),1,retail/campaign/Cybrid (Advanced)/CC1.MIS,1618,8
+SimCameraPathGroup,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,19594,77
+SimCameraPathRep,(payload_bytes),24,retail/campaign/Cybrid (Advanced)/CA4.MIS,19610,77
+SimCameraPathRep,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,19610,77
+SimCameraWaypoint,(payload_bytes),108,retail/campaign/Cybrid (Advanced)/CA4.MIS,19646,283
+SimCameraWaypoint,(string),D8&P,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,27720,2
+SimCameraWaypoint,(string),=*Pm?,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,15730,1
+SimCameraWaypoint,(string),N?/',retail/campaign/Human/Cin_HB3.mis,4482,1
+SimCameraWaypoint,(string),.U>;,retail/campaign/Human/cin_HA.mis,11830,1
+SimCameraWaypoint,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,19646,283
+SimDropPoint,(payload_bytes),72,retail/campaign/Cybrid (Advanced)/CA4.MIS,32,970
+SimDropPoint,(string),\x?bNx,retail/multiplayer/DM_State_of_Confusion.mis,11562,1
+SimDropPoint,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,32,970
+SimGroup,(payload_bytes),4,retail/campaign/Cybrid (Advanced)/CB1.MIS,13010,24
+SimGroup,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,0,1175
+SimMarker,(payload_bytes),72,retail/campaign/Cybrid (Advanced)/CA4.MIS,3470,869
+SimMarker,(string),"D<d,E",retail/campaign/Human/HA3.MIS,5098,1
+SimMarker,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,3470,869
+SimPlanet,(payload_bytes),66,retail/campaign/Cybrid (Advanced)/CA4.MIS,432,75
+SimPlanet,(version),1,retail/campaign/Cybrid (Advanced)/CA4.MIS,432,75
+SimShapeGroup,(version),0,retail/campaign/Cybrid (Advanced)/CC1.MIS,1100,109
+SimSky,(payload_bytes),64,retail/campaign/Cybrid (Advanced)/CA4.MIS,510,75
+SimSky,(version),2,retail/campaign/Cybrid (Advanced)/CA4.MIS,510,75
+SimStarField,(payload_bytes),57,retail/campaign/Cybrid (Advanced)/CA4.MIS,586,38
+SimStarField,(version),2,retail/campaign/Cybrid (Advanced)/CA4.MIS,586,38
+SimTerrain,(payload_bytes),100,retail/campaign/Cybrid (Advanced)/CA4.MIS,320,36
+SimTerrain,(payload_bytes),103,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,166,9
+SimTerrain,(payload_bytes),117,retail/multiplayer/CTF_Balance_of_Power.mis,230,6
+SimTerrain,(payload_bytes),110,retail/multiplayer/DM_Moonstrike.mis,214,5
+SimTerrain,(payload_bytes),115,retail/multiplayer/CTF_Circular_Logic.mis,176,3
+SimTerrain,(payload_bytes),112,retail/multiplayer/CTF_Stab_n_Grab.mis,224,3
+SimTerrain,(payload_bytes),116,retail/multiplayer/CTF_Titanic_Assault.mis,176,3
+SimTerrain,(payload_bytes),104,retail/campaign/Human/CIN_HE2.mis,208,2
+SimTerrain,(payload_bytes),109,retail/multiplayer/DM_Avalanche.mis,412,2
+SimTerrain,(payload_bytes),106,retail/multiplayer/DM_Impact.mis,1800,2
+SimTerrain,(payload_bytes),113,retail/multiplayer/DM_Bloody_Brunch.mis,174,1
+SimTerrain,(payload_bytes),114,retail/multiplayer/DM_Mercury_Rising.mis,2152,1
+SimTerrain,(payload_bytes),120,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,304,1
+SimTerrain,(payload_bytes),118,retail/multiplayer/DM_State_of_Confusion.mis,178,1
+SimTerrain,(string),training_dusk.ted.dtf,retail/training/training2.mis,342,3
+SimTerrain,(string),CA1.ted.dtf,retail/campaign/Cybrid (Advanced)/ca1.mis,292,2
+SimTerrain,(string),CA4.ted.dtf,retail/campaign/Cybrid (Advanced)/CA4.MIS,320,1
+SimTerrain,(string),CB1.ted.dtf,retail/campaign/Cybrid (Advanced)/CB1.MIS,204,1
+SimTerrain,(string),CB4.ted.dtf,retail/campaign/Cybrid (Advanced)/CB4.mis,204,1
+SimTerrain,(string),CC1.ted.dtf,retail/campaign/Cybrid (Advanced)/CC1.MIS,200,1
+SimTerrain,(string),CC2.ted.dtf,retail/campaign/Cybrid (Advanced)/CC2.MIS,200,1
+SimTerrain,(string),CC3.ted.dtf,retail/campaign/Cybrid (Advanced)/CC3.mis,284,1
+SimTerrain,(string),CD4.ted.dtf,retail/campaign/Cybrid (Advanced)/CD4.mis,212,1
+SimTerrain,(string),CE2.ted.dtf,retail/campaign/Cybrid (Advanced)/CE2.mis,162,1
+SimTerrain,(string),CE3.ted.dtf,retail/campaign/Cybrid (Advanced)/CE3.mis,162,1
+SimTerrain,(string),cin_CE.ted.dtf,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,166,1
+SimTerrain,(string),CA0.ted.dtf,retail/campaign/Cybrid (Advanced)/ca0.MIS,320,1
+SimTerrain,(string),ca2.ted.dtf,retail/campaign/Cybrid (Advanced)/ca3.mis,208,1
+SimTerrain,(string),cb3.ted.dtf,retail/campaign/Cybrid (Advanced)/cb3.MIS,288,1
+SimTerrain,(string),cd1.ted.dtf,retail/campaign/Cybrid (Advanced)/cd1.mis,212,1
+SimTerrain,(string),cd3.ted.dtf,retail/campaign/Cybrid (Advanced)/cd3.MIS,212,1
+SimTerrain,(string),ce4.ted.dtf,retail/campaign/Cybrid (Advanced)/ce4.MIS,162,1
+SimTerrain,(string),cin_CA.ted.dtf,retail/campaign/Cybrid (Advanced)/cin_CA.MIS,296,1
+SimTerrain,(string),Mercury.dtf,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,296,1
+SimTerrain,(string),cin_CC.ted.dtf,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,320,1
+SimTerrain,(string),cin_CD.ted.dtf,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,216,1
+SimTerrain,(string),CIN_HE2.ted.dtf,retail/campaign/Human/CIN_HE2.mis,208,1
+SimTerrain,(string),cin_hb.ted.dtf,retail/campaign/Human/Cin_HB.mis,164,1
+SimTerrain,(string),cin_HB3.ted.dtf,retail/campaign/Human/Cin_HB3.mis,164,1
+SimTerrain,(string),cin_hd.ted.dtf,retail/campaign/Human/Cin_HD.mis,164,1
+SimTerrain,(string),cin_HE.ted.dtf,retail/campaign/Human/Cin_HE.mis,164,1
+SimTerrain,(string),ha0.ted.dtf,retail/campaign/Human/HA0.mis,160,1
+SimTerrain,(string),ha1.ted.dtf,retail/campaign/Human/HA1.mis,160,1
+SimTerrain,(string),HA2.ted.dtf,retail/campaign/Human/HA2.mis,244,1
+SimTerrain,(string),HA3.ted.dtf,retail/campaign/Human/HA3.MIS,244,1
+SimTerrain,(string),HA4.ted.dtf,retail/campaign/Human/HA4.MIS,160,1
+SimTerrain,(string),HA5.ted.dtf,retail/campaign/Human/HA5.MIS,160,1
+SimTerrain,(string),HB1.ted.dtf,retail/campaign/Human/HB1.MIS,244,1
+SimTerrain,(string),HB3.ted.dtf,retail/campaign/Human/HB3.mis,160,1
+SimTerrain,(string),HB4.ted.dtf,retail/campaign/Human/HB4.MIS,244,1
+SimTerrain,(string),HC2.ted.dtf,retail/campaign/Human/HC2.MIS,204,1
+SimTerrain,(string),HD1.ted.dtf,retail/campaign/Human/HD1.mis,160,1
+SimTerrain,(string),HE1.ted.dtf,retail/campaign/Human/HE1.MIS,204,1
+SimTerrain,(string),HE3.ted.dtf,retail/campaign/Human/HE3.MIS,204,1
+SimTerrain,(string),he2.ted.dtf,retail/campaign/Human/He2.mis,204,1
+SimTerrain,(string),cin_HA.ted.dtf,retail/campaign/Human/cin_HA.mis,180,1
+SimTerrain,(string),cin_HC.ted.dtf,retail/campaign/Human/cin_HC.mis,164,1
+SimTerrain,(string),ha6.ted.dtf,retail/campaign/Human/ha6.mis,366,1
+SimTerrain,(string),hc1.ted.dtf,retail/campaign/Human/hc1.MIS,204,1
+SimTerrain,(string),hc3.ted.dtf,retail/campaign/Human/hc3.MIS,160,1
+SimTerrain,(string),hd2.ted.dtf,retail/campaign/Human/hd2.MIS,244,1
+SimTerrain,(string),CTF_Balance_of_Power.ted.dtf,retail/multiplayer/CTF_Balance_of_Power.mis,230,1
+SimTerrain,(string),CTF_Circular_Logic.ted.dtf,retail/multiplayer/CTF_Circular_Logic.mis,176,1
+SimTerrain,(string),CTF_City_on_the_Edge.ted.dtf,retail/multiplayer/CTF_City_on_the_Edge.mis,178,1
+SimTerrain,(string),CTF_Stab_n_Grab.ted.dtf,retail/multiplayer/CTF_Stab_n_Grab.mis,224,1
+SimTerrain,(string),CTF_Titanic_Assault.ted.dtf,retail/multiplayer/CTF_Titanic_Assault.mis,176,1
+SimTerrain,(string),CTF_Winter_Wasteland.ted.dtf,retail/multiplayer/CTF_Winter_Wasteland.mis,218,1
+SimTerrain,(string),DM_Avalanche.ted.dtf,retail/multiplayer/DM_Avalanche.mis,412,1
+SimTerrain,(string),DM_Bloody_Brunch.ted.dtf,retail/multiplayer/DM_Bloody_Brunch.mis,174,1
+SimTerrain,(string),DM_City_on_the_Edge.ted.dtf,retail/multiplayer/DM_City_on_the_Edge.mis,176,1
+SimTerrain,(string),DM_Cold_Titan_Night.ted.dtf,retail/multiplayer/DM_Cold_Titan_Night.mis,176,1
+SimTerrain,(string),DM_Fear_in_Isolation.ted.dtf,retail/multiplayer/DM_Fear_in_Isolation.mis,222,1
+SimTerrain,(string),DM_Heavens_Peak.ted.dtf,retail/multiplayer/DM_Heavens_Peak.mis,224,1
+SimTerrain,(string),DM_Impact.ted.dtf,retail/multiplayer/DM_Impact.mis,1800,1
+SimTerrain,(string),DM_Lunacy.ted.dtf,retail/multiplayer/DM_Lunacy.mis,210,1
+SimTerrain,(string),DM_Mercury_Rising.ted.dtf,retail/multiplayer/DM_Mercury_Rising.mis,2152,1
+SimTerrain,(string),DM_Moonstrike.ted.dtf,retail/multiplayer/DM_Moonstrike.mis,214,1
+SimTerrain,(string),DM_Requiem_for_Gen_Lanz.ted.dtf,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,304,1
+SimTerrain,(string),DM_Sacrifice_to_Bast.ted.dtf,retail/multiplayer/DM_Sacrifice_to_Bast.mis,180,1
+SimTerrain,(string),DM_State_of_Confusion.ted.dtf,retail/multiplayer/DM_State_of_Confusion.mis,178,1
+SimTerrain,(string),DM_Terran_Conquest.ted.dtf,retail/multiplayer/DM_Terran_Conquest.mis,228,1
+SimTerrain,(string),DM_The_Guardian.ted.dtf,retail/multiplayer/DM_The_Guardian.mis,172,1
+SimTerrain,(string),DM_Twin_Siege.ted.dtf,retail/multiplayer/DM_Twin_Siege.mis,2852,1
+SimTerrain,(string),Starsiege_Football.ted.dtf,retail/multiplayer/Starsiege_Football.mis,228,1
+SimTerrain,(string),WAR_Martian_Standoff.ted.dtf,retail/multiplayer/WAR_Martian_Standoff.MIS,178,1
+SimTerrain,(string),training_day.ted.dtf,retail/training/training1.mis,342,1
+SimTerrain,(version),3,retail/campaign/Cybrid (Advanced)/CA4.MIS,320,75
+SimTrigger,(payload_bytes),117,retail/multiplayer/CTF_Circular_Logic.mis,7940,55
+SimTrigger,(payload_bytes),114,retail/multiplayer/CTF_Balance_of_Power.mis,4954,41
+SimTrigger,(payload_bytes),115,retail/multiplayer/CTF_Circular_Logic.mis,8200,36
+SimTrigger,(payload_bytes),116,retail/campaign/Human/hd2.MIS,1786,11
+SimTrigger,(payload_bytes),122,retail/multiplayer/CTF_Balance_of_Power.mis,6904,8
+SimTrigger,(payload_bytes),124,retail/multiplayer/CTF_Balance_of_Power.mis,10590,8
+SimTrigger,(payload_bytes),113,retail/multiplayer/CTF_Circular_Logic.mis,724,7
+SimTrigger,(payload_bytes),121,retail/multiplayer/CTF_Titanic_Assault.mis,11784,5
+SimTrigger,(payload_bytes),112,retail/campaign/Human/HA1.mis,1832,4
+SimTrigger,(payload_bytes),119,retail/campaign/Human/HB4.MIS,10378,2
+SimTrigger,(payload_bytes),118,retail/multiplayer/Starsiege_Football.mis,654,2
+SimTrigger,(payload_bytes),107,retail/campaign/Human/HA3.MIS,5468,1
+SimTrigger,(string),PurpleAmmo,retail/multiplayer/CTF_Circular_Logic.mis,8070,17
+SimTrigger,(string),BlueAmmo,retail/multiplayer/CTF_Circular_Logic.mis,8200,17
+SimTrigger,(string),PurpleHeal,retail/multiplayer/CTF_Circular_Logic.mis,7940,16
+SimTrigger,(string),BlueHeal,retail/multiplayer/CTF_Circular_Logic.mis,8328,16
+SimTrigger,(string),RedHeal,retail/multiplayer/DM_Avalanche.mis,1262,14
+SimTrigger,(string),RedAmmo,retail/multiplayer/DM_Avalanche.mis,1388,13
+SimTrigger,(string),YellowAmmo,retail/multiplayer/DM_Avalanche.mis,1004,11
+SimTrigger,(string),YellowHeal,retail/multiplayer/DM_Avalanche.mis,1644,11
+SimTrigger,(string),BlueZen,retail/multiplayer/CTF_Balance_of_Power.mis,4954,7
+SimTrigger,(string),BlueFlagTrigger,retail/multiplayer/CTF_Balance_of_Power.mis,6904,6
+SimTrigger,(string),RedZen,retail/multiplayer/CTF_Circular_Logic.mis,5010,6
+SimTrigger,(string),PurpleFlagTrigger,retail/multiplayer/CTF_Balance_of_Power.mis,10590,5
+SimTrigger,(string),YellowZen,retail/multiplayer/DM_Avalanche.mis,876,5
+SimTrigger,(string),PurpleZen,retail/multiplayer/CTF_Balance_of_Power.mis,4826,3
+SimTrigger,(string),ThumpTrigger,retail/campaign/Human/HB4.MIS,10378,2
+SimTrigger,(string),Door1,retail/multiplayer/DM_Impact.mis,4672,2
+SimTrigger,(string),EasterEgg,retail/multiplayer/DM_Lunacy.mis,4656,2
+SimTrigger,(string),OutOfBounds,retail/multiplayer/Starsiege_Football.mis,654,2
+SimTrigger,(string),flyby,retail/campaign/Human/HA1.mis,1832,1
+SimTrigger,(string),AtCassell,retail/campaign/Human/hd2.MIS,1786,1
+SimTrigger,(string),ZenAll,retail/multiplayer/CTF_Circular_Logic.mis,724,1
+SimTrigger,(string),purpleFlagTrigger,retail/multiplayer/CTF_Titanic_Assault.mis,5746,1
+SimTrigger,(string),vanishTrigger1,retail/multiplayer/CTF_Titanic_Assault.mis,11784,1
+SimTrigger,(string),vanishTrigger2,retail/multiplayer/CTF_Titanic_Assault.mis,11918,1
+SimTrigger,(string),vanishTrigger3,retail/multiplayer/CTF_Titanic_Assault.mis,12052,1
+SimTrigger,(string),teleportTrigger,retail/multiplayer/CTF_Titanic_Assault.mis,12186,1
+SimTrigger,(string),ZenAmmo,retail/multiplayer/DM_Bloody_Brunch.mis,19816,1
+SimTrigger,(string),ZenHeal,retail/multiplayer/DM_Bloody_Brunch.mis,19942,1
+SimTrigger,(string),Door2,retail/multiplayer/DM_Impact.mis,4548,1
+SimTrigger,(string),ZenAll4,retail/multiplayer/DM_Lunacy.mis,4530,1
+SimTrigger,(string),ZenAll3,retail/multiplayer/DM_Lunacy.mis,4784,1
+SimTrigger,(string),<D\4HC,retail/multiplayer/DM_Lunacy.mis,4784,1
+SimTrigger,(string),ZenAll2,retail/multiplayer/DM_Lunacy.mis,4910,1
+SimTrigger,(string),ZenAll1,retail/multiplayer/DM_Lunacy.mis,5036,1
+SimTrigger,(string),ZenTransporter,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,696,1
+SimTrigger,(string),YellowTransporter,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,9848,1
+SimTrigger,(string),RedTransporter,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,9984,1
+SimTrigger,(string),BlueTransporter,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,10118,1
+SimTrigger,(string),PurpleTransporter,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,10252,1
+SimTrigger,(string),AirChina,retail/multiplayer/DM_State_of_Confusion.mis,1320,1
+SimTrigger,(string),BlueHEal,retail/multiplayer/DM_Twin_Siege.mis,9052,1
+SimTrigger,(string),RedGoal,retail/multiplayer/Starsiege_Football.mis,914,1
+SimTrigger,(string),BlueGoal,retail/multiplayer/Starsiege_Football.mis,1040,1
+SimTrigger,(version),0,retail/campaign/Human/HA1.mis,1832,180
+SimVolume,(payload_bytes),32,retail/campaign/Cybrid (Advanced)/CA4.MIS,192,45
+SimVolume,(payload_bytes),33,retail/campaign/Cybrid (Advanced)/CB1.MIS,32,24
+SimVolume,(payload_bytes),34,retail/campaign/Human/CIN_HE2.mis,32,18
+SimVolume,(payload_bytes),35,retail/campaign/Cybrid (Advanced)/CE2.mis,32,16
+SimVolume,(payload_bytes),38,retail/campaign/Cybrid (Advanced)/CD4.mis,32,11
+SimVolume,(payload_bytes),36,retail/campaign/Cybrid (Advanced)/CA4.MIS,144,10
+SimVolume,(payload_bytes),49,retail/multiplayer/CTF_Balance_of_Power.mis,82,6
+SimVolume,(payload_bytes),42,retail/multiplayer/DM_Moonstrike.mis,78,5
+SimVolume,(payload_bytes),28,retail/training/training1.mis,214,4
+SimVolume,(payload_bytes),47,retail/multiplayer/CTF_Circular_Logic.mis,78,3
+SimVolume,(payload_bytes),44,retail/multiplayer/CTF_Stab_n_Grab.mis,82,3
+SimVolume,(payload_bytes),48,retail/multiplayer/CTF_Titanic_Assault.mis,78,3
+SimVolume,(payload_bytes),41,retail/multiplayer/DM_Avalanche.mis,278,2
+SimVolume,(payload_bytes),45,retail/multiplayer/DM_Bloody_Brunch.mis,78,1
+SimVolume,(payload_bytes),46,retail/multiplayer/DM_Mercury_Rising.mis,2010,1
+SimVolume,(payload_bytes),52,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,160,1
+SimVolume,(payload_bytes),50,retail/multiplayer/DM_State_of_Confusion.mis,78,1
+SimVolume,(string),Mars.Sim.vol,retail/campaign/Human/Cin_HB.mis,32,18
+SimVolume,(string),Ice.Sim.vol,retail/campaign/Cybrid (Advanced)/CC1.MIS,32,10
+SimVolume,(string),Temperate.Sim.vol,retail/campaign/Cybrid (Advanced)/CD4.mis,32,9
+SimVolume,(string),Titan.Sim.vol,retail/campaign/Human/Cin_HD.mis,32,9
+SimVolume,(string),Mercury.Sim.vol,retail/campaign/Cybrid (Advanced)/CA4.MIS,144,8
+SimVolume,(string),Moon.Sim.vol,retail/campaign/Cybrid (Advanced)/CB1.MIS,32,6
+SimVolume,(string),Desert.Sim.vol,retail/campaign/Cybrid (Advanced)/CE2.mis,32,5
+SimVolume,(string),Pluto.Sim.vol,retail/campaign/Human/CIN_HE2.mis,32,5
+SimVolume,(string),Venus.Sim.vol,retail/campaign/Human/HC2.MIS,32,4
+SimVolume,(string),training_dusk.ted.vol,retail/training/training2.mis,160,3
+SimVolume,(string),CA4.ted.vol,retail/campaign/Cybrid (Advanced)/CA4.MIS,192,1
+SimVolume,(string),CB1.ted.vol,retail/campaign/Cybrid (Advanced)/CB1.MIS,78,1
+SimVolume,(string),CB4.ted.vol,retail/campaign/Cybrid (Advanced)/CB4.mis,78,1
+SimVolume,(string),CC1.ted.vol,retail/campaign/Cybrid (Advanced)/CC1.MIS,76,1
+SimVolume,(string),CC2.ted.vol,retail/campaign/Cybrid (Advanced)/CC2.MIS,76,1
+SimVolume,(string),CC3.ted.vol,retail/campaign/Cybrid (Advanced)/CC3.mis,160,1
+SimVolume,(string),CD4.ted.vol,retail/campaign/Cybrid (Advanced)/CD4.mis,82,1
+SimVolume,(string),CE2.ted.vol,retail/campaign/Cybrid (Advanced)/CE2.mis,80,1
+SimVolume,(string),CE3.ted.vol,retail/campaign/Cybrid (Advanced)/CE3.mis,80,1
+SimVolume,(string),cin_CE.ted.vol,retail/campaign/Cybrid (Advanced)/Cin_CE.mis,80,1
+SimVolume,(string),CA0.ted.vol,retail/campaign/Cybrid (Advanced)/ca0.MIS,192,1
+SimVolume,(string),CA1.ted.vol,retail/campaign/Cybrid (Advanced)/ca1.mis,164,1
+SimVolume,(string),CA2.ted.vol,retail/campaign/Cybrid (Advanced)/ca2.mis,164,1
+SimVolume,(string),ca3.ted.vol,retail/campaign/Cybrid (Advanced)/ca3.mis,80,1
+SimVolume,(string),cb3.ted.vol,retail/campaign/Cybrid (Advanced)/cb3.MIS,162,1
+SimVolume,(string),cd1.ted.vol,retail/campaign/Cybrid (Advanced)/cd1.mis,82,1
+SimVolume,(string),cd3.ted.vol,retail/campaign/Cybrid (Advanced)/cd3.MIS,82,1
+SimVolume,(string),ce4.ted.vol,retail/campaign/Cybrid (Advanced)/ce4.MIS,80,1
+SimVolume,(string),cin_CA.ted.vol,retail/campaign/Cybrid (Advanced)/cin_CA.MIS,164,1
+SimVolume,(string),cin_CB.ted.vol,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,164,1
+SimVolume,(string),cin_CC.ted.vol,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,190,1
+SimVolume,(string),cin_CD.ted.vol,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,82,1
+SimVolume,(string),CIN_HE2.ted.vol,retail/campaign/Human/CIN_HE2.mis,78,1
+SimVolume,(string),cin_hb.ted.vol,retail/campaign/Human/Cin_HB.mis,78,1
+SimVolume,(string),cin_HB3.ted.vol,retail/campaign/Human/Cin_HB3.mis,78,1
+SimVolume,(string),cin_hd.ted.vol,retail/campaign/Human/Cin_HD.mis,78,1
+SimVolume,(string),cin_HE.ted.vol,retail/campaign/Human/Cin_HE.mis,78,1
+SimVolume,(string),HA0.ted.vol,retail/campaign/Human/HA0.mis,78,1
+SimVolume,(string),HA1.ted.vol,retail/campaign/Human/HA1.mis,78,1
+SimVolume,(string),HA2.ted.vol,retail/campaign/Human/HA2.mis,162,1
+SimVolume,(string),HA3.ted.vol,retail/campaign/Human/HA3.MIS,162,1
+SimVolume,(string),Ha4.ted.vol,retail/campaign/Human/HA4.MIS,78,1
+SimVolume,(string),HA5.ted.vol,retail/campaign/Human/HA5.MIS,78,1
+SimVolume,(string),HB1.ted.vol,retail/campaign/Human/HB1.MIS,162,1
+SimVolume,(string),HB3.ted.vol,retail/campaign/Human/HB3.mis,78,1
+SimVolume,(string),HB4.ted.vol,retail/campaign/Human/HB4.MIS,162,1
+SimVolume,(string),HC2.ted.vol,retail/campaign/Human/HC2.MIS,78,1
+SimVolume,(string),HD1.ted.vol,retail/campaign/Human/HD1.mis,78,1
+SimVolume,(string),HE1.ted.vol,retail/campaign/Human/HE1.MIS,78,1
+SimVolume,(string),HE3.ted.vol,retail/campaign/Human/HE3.MIS,78,1
+SimVolume,(string),he2.ted.vol,retail/campaign/Human/He2.mis,78,1
+SimVolume,(string),cin_HA.ted.vol,retail/campaign/Human/cin_HA.mis,78,1
+SimVolume,(string),cin_HC.ted.vol,retail/campaign/Human/cin_HC.mis,78,1
+SimVolume,(string),ha6.ted.vol,retail/campaign/Human/ha6.mis,284,1
+SimVolume,(string),hc1.ted.vol,retail/campaign/Human/hc1.MIS,78,1
+SimVolume,(string),hc3.ted.vol,retail/campaign/Human/hc3.MIS,78,1
+SimVolume,(string),hd2.ted.vol,retail/campaign/Human/hd2.MIS,162,1
+SimVolume,(string),CTF_Balance_of_Power.ted.vol,retail/multiplayer/CTF_Balance_of_Power.mis,82,1
+SimVolume,(string),CTF_Circular_Logic.ted.vol,retail/multiplayer/CTF_Circular_Logic.mis,78,1
+SimVolume,(string),CTF_City_on_the_Edge.ted.vol,retail/multiplayer/CTF_City_on_the_Edge.mis,78,1
+SimVolume,(string),CTF_Stab_n_Grab.ted.vol,retail/multiplayer/CTF_Stab_n_Grab.mis,82,1
+SimVolume,(string),CTF_Titanic_Assault.ted.vol,retail/multiplayer/CTF_Titanic_Assault.mis,78,1
+SimVolume,(string),CTF_Winter_Wasteland.ted.vol,retail/multiplayer/CTF_Winter_Wasteland.mis,76,1
+SimVolume,(string),DM_Avalanche.ted.vol,retail/multiplayer/DM_Avalanche.mis,278,1
+SimVolume,(string),DM_Bloody_Brunch.ted.vol,retail/multiplayer/DM_Bloody_Brunch.mis,78,1
+SimVolume,(string),DM_City_on_the_Edge.ted.vol,retail/multiplayer/DM_City_on_the_Edge.mis,78,1
+SimVolume,(string),DM_Cold_Titan_Night.ted.vol,retail/multiplayer/DM_Cold_Titan_Night.mis,78,1
+SimVolume,(string),DM_Fear_in_Isolation.ted.vol,retail/multiplayer/DM_Fear_in_Isolation.mis,78,1
+SimVolume,(string),DM_Heavens_Peak.ted.vol,retail/multiplayer/DM_Heavens_Peak.mis,82,1
+SimVolume,(string),Europa.Sim.vol,retail/multiplayer/DM_Impact.mis,1664,1
+SimVolume,(string),DM_Impact.ted.vol,retail/multiplayer/DM_Impact.mis,1712,1
+SimVolume,(string),DM_Lunacy.ted.vol,retail/multiplayer/DM_Lunacy.mis,78,1
+SimVolume,(string),DM_Mercury_Rising.ted.vol,retail/multiplayer/DM_Mercury_Rising.mis,2010,1
+SimVolume,(string),DM_Moonstrike.ted.vol,retail/multiplayer/DM_Moonstrike.mis,78,1
+SimVolume,(string),DM_Requiem_for_Gen_Lanz.ted.vol,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,160,1
+SimVolume,(string),DM_Sacrifice_to_Bast.ted.vol,retail/multiplayer/DM_Sacrifice_to_Bast.mis,80,1
+SimVolume,(string),DM_State_of_Confusion.ted.vol,retail/multiplayer/DM_State_of_Confusion.mis,78,1
+SimVolume,(string),DM_Terran_Conquest.ted.vol,retail/multiplayer/DM_Terran_Conquest.mis,82,1
+SimVolume,(string),DM_The_Guardian.ted.vol,retail/multiplayer/DM_The_Guardian.mis,78,1
+SimVolume,(string),DM_Twin_Siege.ted.vol,retail/multiplayer/DM_Twin_Siege.mis,2760,1
+SimVolume,(string),Starsiege_Football.ted.vol,retail/multiplayer/Starsiege_Football.mis,82,1
+SimVolume,(string),WAR_Martian_Standoff.ted.vol,retail/multiplayer/WAR_Martian_Standoff.MIS,78,1
+SimVolume,(string),training_day.ted.vol,retail/training/training1.mis,160,1
+SimVolume,(string),tr1.vol,retail/training/training1.mis,214,1
+SimVolume,(string),tr2.vol,retail/training/training2.mis,214,1
+SimVolume,(string),tr3.vol,retail/training/training3.mis,214,1
+SimVolume,(string),tr4.vol,retail/training/training4.mis,214,1
+SimVolume,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,144,154
+Snowfall,(payload_bytes),38,retail/campaign/Cybrid (Advanced)/CC1.MIS,512,8
+Snowfall,(version),0,retail/campaign/Cybrid (Advanced)/CC1.MIS,512,8
+StaticInterior,(payload_bytes),164,retail/campaign/Cybrid (Advanced)/CB1.MIS,7272,131
+StaticInterior,(payload_bytes),165,retail/campaign/Cybrid (Advanced)/CE2.mis,3444,95
+StaticInterior,(payload_bytes),163,retail/campaign/Cybrid (Advanced)/ce4.MIS,10014,45
+StaticInterior,(payload_bytes),166,retail/campaign/Cybrid (Advanced)/cd1.mis,1258,12
+StaticInterior,(payload_bytes),160,retail/campaign/Human/Cin_HD.mis,4860,9
+StaticInterior,(payload_bytes),168,retail/campaign/Human/HA5.MIS,1362,6
+StaticInterior,(payload_bytes),167,retail/campaign/Human/HB3.mis,17742,5
+StaticInterior,(payload_bytes),196,retail/campaign/Cybrid (Advanced)/CB4.mis,10660,4
+StaticInterior,(payload_bytes),177,retail/multiplayer/CTF_Winter_Wasteland.mis,6944,4
+StaticInterior,(payload_bytes),178,retail/campaign/Human/hd2.MIS,2368,3
+StaticInterior,(payload_bytes),180,retail/campaign/Cybrid (Advanced)/CB4.mis,11044,2
+StaticInterior,(payload_bytes),169,retail/campaign/Human/ha6.mis,738,2
+StaticInterior,(payload_bytes),195,retail/campaign/Human/hc1.MIS,628,2
+StaticInterior,(payload_bytes),159,retail/campaign/Human/hc1.MIS,1250,2
+StaticInterior,(payload_bytes),197,retail/multiplayer/CTF_City_on_the_Edge.mis,5088,2
+StaticInterior,(payload_bytes),182,retail/multiplayer/DM_State_of_Confusion.mis,4092,2
+StaticInterior,(payload_bytes),181,retail/campaign/Human/HA2.mis,1368,1
+StaticInterior,(payload_bytes),225,retail/campaign/Human/HA3.MIS,7784,1
+StaticInterior,(payload_bytes),199,retail/campaign/Human/HC2.MIS,8198,1
+StaticInterior,(payload_bytes),171,retail/campaign/Human/HC2.MIS,8946,1
+StaticInterior,(payload_bytes),193,retail/campaign/Human/hc1.MIS,1044,1
+StaticInterior,(payload_bytes),176,retail/multiplayer/DM_Bloody_Brunch.mis,818,1
+StaticInterior,(payload_bytes),162,retail/multiplayer/DM_Impact.mis,3398,1
+StaticInterior,(string),BlueTriggerDown,retail/multiplayer/DM_City_on_the_Edge.mis,7494,1
+StaticInterior,(version),4,retail/campaign/Cybrid (Advanced)/CB1.MIS,7272,333
+StaticShape,(payload_bytes),366,retail/campaign/Cybrid (Advanced)/CA4.MIS,11404,364
+StaticShape,(payload_bytes),361,retail/campaign/Cybrid (Advanced)/CC2.MIS,17934,208
+StaticShape,(payload_bytes),370,retail/campaign/Cybrid (Advanced)/CA4.MIS,11802,147
+StaticShape,(payload_bytes),364,retail/campaign/Cybrid (Advanced)/CA4.MIS,18842,93
+StaticShape,(payload_bytes),365,retail/campaign/Cybrid (Advanced)/CC1.MIS,3658,78
+StaticShape,(payload_bytes),367,retail/campaign/Cybrid (Advanced)/CB1.MIS,1454,71
+StaticShape,(payload_bytes),371,retail/campaign/Cybrid (Advanced)/ca1.mis,19912,67
+StaticShape,(payload_bytes),376,retail/campaign/Cybrid (Advanced)/CC2.MIS,12642,66
+StaticShape,(payload_bytes),368,retail/campaign/Cybrid (Advanced)/CB1.MIS,5360,60
+StaticShape,(payload_bytes),390,retail/campaign/Cybrid (Advanced)/CE2.mis,10112,59
+StaticShape,(payload_bytes),374,retail/campaign/Cybrid (Advanced)/CA4.MIS,10044,56
+StaticShape,(payload_bytes),372,retail/campaign/Cybrid (Advanced)/CE2.mis,1882,41
+StaticShape,(payload_bytes),391,retail/campaign/Cybrid (Advanced)/cd1.mis,6888,40
+StaticShape,(payload_bytes),386,retail/campaign/Cybrid (Advanced)/CE2.mis,12578,39
+StaticShape,(payload_bytes),373,retail/campaign/Cybrid (Advanced)/CE3.mis,664,33
+StaticShape,(payload_bytes),392,retail/campaign/Cybrid (Advanced)/cd1.mis,5626,31
+StaticShape,(payload_bytes),387,retail/campaign/Cybrid (Advanced)/CE2.mis,10514,29
+StaticShape,(payload_bytes),385,retail/campaign/Cybrid (Advanced)/CE2.mis,13374,28
+StaticShape,(payload_bytes),362,retail/campaign/Cybrid (Advanced)/ca1.mis,20678,28
+StaticShape,(payload_bytes),389,retail/campaign/Cybrid (Advanced)/cd1.mis,4410,27
+StaticShape,(payload_bytes),375,retail/campaign/Cybrid (Advanced)/CB1.MIS,8212,25
+StaticShape,(payload_bytes),416,retail/campaign/Cybrid (Advanced)/ca1.mis,5254,24
+StaticShape,(payload_bytes),330,retail/campaign/Human/HA5.MIS,4954,23
+StaticShape,(payload_bytes),369,retail/campaign/Cybrid (Advanced)/CA4.MIS,9662,22
+StaticShape,(payload_bytes),443,retail/campaign/Cybrid (Advanced)/CA4.MIS,6768,21
+StaticShape,(payload_bytes),380,retail/campaign/Cybrid (Advanced)/cb3.MIS,2050,21
+StaticShape,(payload_bytes),388,retail/campaign/Cybrid (Advanced)/cd3.MIS,1730,20
+StaticShape,(payload_bytes),395,retail/campaign/Cybrid (Advanced)/ca0.MIS,2564,18
+StaticShape,(payload_bytes),377,retail/campaign/Cybrid (Advanced)/CC2.MIS,11496,17
+StaticShape,(payload_bytes),334,retail/campaign/Cybrid (Advanced)/ca1.mis,24622,17
+StaticShape,(payload_bytes),350,retail/campaign/Human/HA4.MIS,11870,14
+StaticShape,(payload_bytes),383,retail/campaign/Cybrid (Advanced)/CE2.mis,11786,13
+StaticShape,(payload_bytes),363,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,1068,13
+StaticShape,(payload_bytes),346,retail/campaign/Cybrid (Advanced)/CE3.mis,1436,12
+StaticShape,(payload_bytes),441,retail/campaign/Cybrid (Advanced)/CC1.MIS,7012,11
+StaticShape,(payload_bytes),440,retail/campaign/Cybrid (Advanced)/CC1.MIS,11814,10
+StaticShape,(payload_bytes),378,retail/campaign/Cybrid (Advanced)/ce4.MIS,3930,10
+StaticShape,(payload_bytes),408,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,3618,9
+StaticShape,(payload_bytes),411,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,5398,9
+StaticShape,(payload_bytes),382,retail/campaign/Cybrid (Advanced)/ca0.MIS,1658,8
+StaticShape,(payload_bytes),397,retail/campaign/Cybrid (Advanced)/cd3.MIS,1320,8
+StaticShape,(payload_bytes),424,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,13136,8
+StaticShape,(payload_bytes),421,retail/campaign/Human/HB1.MIS,9776,8
+StaticShape,(payload_bytes),384,retail/multiplayer/CTF_Stab_n_Grab.mis,5694,8
+StaticShape,(payload_bytes),437,retail/campaign/Cybrid (Advanced)/CC1.MIS,7920,7
+StaticShape,(payload_bytes),439,retail/campaign/Cybrid (Advanced)/CC2.MIS,18308,7
+StaticShape,(payload_bytes),396,retail/campaign/Cybrid (Advanced)/ca1.mis,6966,7
+StaticShape,(payload_bytes),379,retail/campaign/Cybrid (Advanced)/ce4.MIS,702,7
+StaticShape,(payload_bytes),394,retail/campaign/Cybrid (Advanced)/CE2.mis,10914,6
+StaticShape,(payload_bytes),393,retail/campaign/Cybrid (Advanced)/CE3.mis,3364,6
+StaticShape,(payload_bytes),451,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,11744,6
+StaticShape,(payload_bytes),415,retail/campaign/Human/cin_HA.mis,4410,6
+StaticShape,(payload_bytes),410,retail/multiplayer/CTF_City_on_the_Edge.mis,4268,6
+StaticShape,(payload_bytes),435,retail/campaign/Cybrid (Advanced)/CC2.MIS,5052,5
+StaticShape,(payload_bytes),407,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,646,5
+StaticShape,(payload_bytes),409,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,4960,5
+StaticShape,(payload_bytes),381,retail/campaign/Human/HB1.MIS,2544,5
+StaticShape,(payload_bytes),398,retail/campaign/Human/hc1.MIS,1788,5
+StaticShape,(payload_bytes),453,retail/multiplayer/DM_Cold_Titan_Night.mis,10602,5
+StaticShape,(payload_bytes),438,retail/campaign/Cybrid (Advanced)/CA4.MIS,7224,4
+StaticShape,(payload_bytes),484,retail/campaign/Cybrid (Advanced)/CC1.MIS,1652,4
+StaticShape,(payload_bytes),442,retail/campaign/Cybrid (Advanced)/CC1.MIS,6558,4
+StaticShape,(payload_bytes),454,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,2728,4
+StaticShape,(payload_bytes),422,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,13992,4
+StaticShape,(payload_bytes),417,retail/campaign/Human/hc3.MIS,532,4
+StaticShape,(payload_bytes),414,retail/campaign/Human/hc3.MIS,2296,4
+StaticShape,(payload_bytes),413,retail/multiplayer/DM_Avalanche.mis,24078,4
+StaticShape,(payload_bytes),477,retail/campaign/Cybrid (Advanced)/CA4.MIS,8648,3
+StaticShape,(payload_bytes),483,retail/campaign/Cybrid (Advanced)/CC1.MIS,604,3
+StaticShape,(payload_bytes),449,retail/campaign/Cybrid (Advanced)/CC1.MIS,9788,3
+StaticShape,(payload_bytes),412,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,3194,3
+StaticShape,(payload_bytes),482,retail/campaign/Cybrid (Advanced)/CA4.MIS,15348,2
+StaticShape,(payload_bytes),480,retail/campaign/Cybrid (Advanced)/CA4.MIS,15842,2
+StaticShape,(payload_bytes),489,retail/campaign/Cybrid (Advanced)/CC1.MIS,1116,2
+StaticShape,(payload_bytes),434,retail/campaign/Cybrid (Advanced)/CC2.MIS,18760,2
+StaticShape,(payload_bytes),399,retail/campaign/Cybrid (Advanced)/CE3.mis,2152,2
+StaticShape,(payload_bytes),354,retail/campaign/Cybrid (Advanced)/ca0.MIS,5408,2
+StaticShape,(payload_bytes),450,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,4038,2
+StaticShape,(payload_bytes),404,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,7498,2
+StaticShape,(payload_bytes),402,retail/campaign/Human/HA5.MIS,534,2
+StaticShape,(payload_bytes),458,retail/campaign/Human/cin_HA.mis,2636,2
+StaticShape,(payload_bytes),405,retail/campaign/Human/cin_HA.mis,3992,2
+StaticShape,(payload_bytes),423,retail/campaign/Human/ha6.mis,4814,2
+StaticShape,(payload_bytes),356,retail/multiplayer/CTF_Stab_n_Grab.mis,6090,2
+StaticShape,(payload_bytes),427,retail/multiplayer/DM_Cold_Titan_Night.mis,5716,2
+StaticShape,(payload_bytes),478,retail/campaign/Cybrid (Advanced)/CA4.MIS,5784,1
+StaticShape,(payload_bytes),481,retail/campaign/Cybrid (Advanced)/CA4.MIS,6274,1
+StaticShape,(payload_bytes),476,retail/campaign/Cybrid (Advanced)/CA4.MIS,7674,1
+StaticShape,(payload_bytes),457,retail/campaign/Cybrid (Advanced)/CA4.MIS,8178,1
+StaticShape,(payload_bytes),360,retail/campaign/Cybrid (Advanced)/ca1.mis,9086,1
+StaticShape,(payload_bytes),406,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,6226,1
+StaticShape,(payload_bytes),400,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,7914,1
+StaticShape,(payload_bytes),333,retail/campaign/Human/HA5.MIS,5638,1
+StaticShape,(payload_bytes),433,retail/campaign/Human/HB3.mis,6130,1
+StaticShape,(payload_bytes),445,retail/campaign/Human/HC2.MIS,7308,1
+StaticShape,(payload_bytes),312,retail/campaign/Human/HD1.mis,9334,1
+StaticShape,(string),prime,retail/campaign/Cybrid (Advanced)/CE3.mis,2152,59
+StaticShape,(string),base,retail/campaign/Cybrid (Advanced)/CA4.MIS,5784,30
+StaticShape,(string),PurpleHeal,retail/multiplayer/CTF_Circular_Logic.mis,11176,15
+StaticShape,(string),node,retail/campaign/Cybrid (Advanced)/ce4.MIS,1094,14
+StaticShape,(string),orphir,retail/campaign/Human/HB1.MIS,600,14
+StaticShape,(string),rock,retail/campaign/Human/HB3.mis,27418,14
+StaticShape,(string),PurpleAmmo,retail/multiplayer/CTF_Circular_Logic.mis,10788,14
+StaticShape,(string),BlueAmmo,retail/multiplayer/CTF_Circular_Logic.mis,11564,14
+StaticShape,(string),temple,retail/campaign/Cybrid (Advanced)/cd1.mis,3546,12
+StaticShape,(string),BlueHeal,retail/multiplayer/CTF_Circular_Logic.mis,11950,12
+StaticShape,(string),RedHeal,retail/multiplayer/DM_Avalanche.mis,3406,12
+StaticShape,(string),YellowAmmo,retail/multiplayer/DM_Avalanche.mis,2244,11
+StaticShape,(string),RedAmmo,retail/multiplayer/DM_Avalanche.mis,3792,11
+StaticShape,(string),YellowHeal,retail/multiplayer/DM_Avalanche.mis,2632,10
+StaticShape,(string),cybrid,retail/campaign/Human/HC2.MIS,13986,9
+StaticShape,(string),base2,retail/campaign/Cybrid (Advanced)/CC1.MIS,5114,8
+StaticShape,(string),SecondaryObjective,retail/campaign/Cybrid (Advanced)/CE2.mis,10112,8
+StaticShape,(string),dish,retail/campaign/Cybrid (Advanced)/ca0.MIS,2078,8
+StaticShape,(string),Ammo,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,3252,8
+StaticShape,(string),launch,retail/campaign/Human/HD1.mis,6508,6
+StaticShape,(string),base1,retail/campaign/Cybrid (Advanced)/CC1.MIS,1116,5
+StaticShape,(string),base3,retail/campaign/Cybrid (Advanced)/CC1.MIS,9788,5
+StaticShape,(string),imperial,retail/campaign/Cybrid (Advanced)/ca3.mis,2290,5
+StaticShape,(string),depot,retail/campaign/Cybrid (Advanced)/cb3.MIS,2050,5
+StaticShape,(string),Abandoned,retail/campaign/Human/HA5.MIS,2272,5
+StaticShape,(string),BlueZen,retail/multiplayer/CTF_Balance_of_Power.mis,7604,5
+StaticShape,(string),YellowZen,retail/multiplayer/DM_Avalanche.mis,1858,5
+StaticShape,(string),hang,retail/campaign/Human/HA4.MIS,4908,4
+StaticShape,(string),fuel,retail/campaign/Human/HB3.mis,660,4
+StaticShape,(string),landing,retail/campaign/Human/HC2.MIS,17542,4
+StaticShape,(string),power,retail/campaign/Human/hc3.MIS,532,4
+StaticShape,(string),BlueStructures,retail/multiplayer/CTF_City_on_the_Edge.mis,7110,4
+StaticShape,(string),RedStructures,retail/multiplayer/DM_City_on_the_Edge.mis,4344,4
+StaticShape,(string),RedZen,retail/multiplayer/DM_City_on_the_Edge.mis,11836,4
+StaticShape,(string),CommTower,retail/campaign/Cybrid (Advanced)/ca2.mis,2084,3
+StaticShape,(string),station,retail/campaign/Human/hc1.MIS,1788,3
+StaticShape,(string),wreck,retail/campaign/Human/HC2.MIS,5958,2
+StaticShape,(string),command,retail/campaign/Human/hc3.MIS,2296,2
+StaticShape,(string),barracks,retail/campaign/Human/hc3.MIS,3166,2
+StaticShape,(string),Detector1,retail/campaign/Human/hd2.MIS,7220,2
+StaticShape,(string),Detector2,retail/campaign/Human/hd2.MIS,8004,2
+StaticShape,(string),PurpleZen,retail/multiplayer/CTF_Balance_of_Power.mis,7988,2
+StaticShape,(string),BlueWaterStructures,retail/multiplayer/CTF_City_on_the_Edge.mis,8614,2
+StaticShape,(string),wUUU@,retail/multiplayer/CTF_Stab_n_Grab.mis,13980,2
+StaticShape,(string),destructo,retail/multiplayer/DM_Cold_Titan_Night.mis,7656,2
+StaticShape,(string),BlastDamageLarge,retail/multiplayer/DM_Lunacy.mis,10168,2
+StaticShape,(string),defence,retail/campaign/Cybrid (Advanced)/ca0.MIS,1658,1
+StaticShape,(string),Gate,retail/campaign/Cybrid (Advanced)/ca1.mis,2824,1
+StaticShape,(string),Power,retail/campaign/Cybrid (Advanced)/ca1.mis,19528,1
+StaticShape,(string),Listen,retail/campaign/Cybrid (Advanced)/ca2.mis,4804,1
+StaticShape,(string),turretcontrol,retail/campaign/Cybrid (Advanced)/cd3.MIS,1320,1
+StaticShape,(string),salvage,retail/campaign/Human/HA0.mis,4540,1
+StaticShape,(string),comm,retail/campaign/Human/HA4.MIS,6556,1
+StaticShape,(string),launcher,retail/campaign/Human/HD1.mis,8944,1
+StaticShape,(string),caanon,retail/campaign/Human/HE1.MIS,3786,1
+StaticShape,(string),navare,retail/campaign/Human/ha6.mis,2638,1
+StaticShape,(string),cache,retail/campaign/Human/ha6.mis,4018,1
+StaticShape,(string),ComTower,retail/campaign/Human/hd2.MIS,3126,1
+StaticShape,(string),PowerY,retail/multiplayer/DM_Bloody_Brunch.mis,1006,1
+StaticShape,(string),PowerB,retail/multiplayer/DM_Bloody_Brunch.mis,5718,1
+StaticShape,(string),PowerR,retail/multiplayer/DM_Bloody_Brunch.mis,9176,1
+StaticShape,(string),PowerP,retail/multiplayer/DM_Bloody_Brunch.mis,13888,1
+StaticShape,(string),FrostyClass,retail/multiplayer/DM_Cold_Titan_Night.mis,7262,1
+StaticShape,(string),"""Cp& E",retail/multiplayer/DM_Fear_in_Isolation.mis,11232,1
+StaticShape,(string),doorway2,retail/multiplayer/DM_Impact.mis,2164,1
+StaticShape,(string),doorway1,retail/multiplayer/DM_Impact.mis,2556,1
+StaticShape,(string),D33S@,retail/multiplayer/DM_Moonstrike.mis,16330,1
+StaticShape,(string),Ball1,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,1208,1
+StaticShape,(string),Ball2,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,1590,1
+StaticShape,(string),Ball3,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,1972,1
+StaticShape,(string),Ball4,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,2354,1
+StaticShape,(string),D@6e,retail/multiplayer/DM_Terran_Conquest.mis,16942,1
+StaticShape,(string),Buddha,retail/multiplayer/DM_Terran_Conquest.mis,40040,1
+StaticShape,(string),redHQ,retail/multiplayer/WAR_Martian_Standoff.MIS,552,1
+StaticShape,(string),redGen3,retail/multiplayer/WAR_Martian_Standoff.MIS,3132,1
+StaticShape,(string),redGen1,retail/multiplayer/WAR_Martian_Standoff.MIS,3566,1
+StaticShape,(string),redGen5,retail/multiplayer/WAR_Martian_Standoff.MIS,4764,1
+StaticShape,(string),redGen2,retail/multiplayer/WAR_Martian_Standoff.MIS,6138,1
+StaticShape,(string),redGen4,retail/multiplayer/WAR_Martian_Standoff.MIS,7336,1
+StaticShape,(string),yellowGen3,retail/multiplayer/WAR_Martian_Standoff.MIS,9532,1
+StaticShape,(string),yellowGen2,retail/multiplayer/WAR_Martian_Standoff.MIS,14032,1
+StaticShape,(string),yellowGen4,retail/multiplayer/WAR_Martian_Standoff.MIS,14468,1
+StaticShape,(string),yellowHQ,retail/multiplayer/WAR_Martian_Standoff.MIS,14904,1
+StaticShape,(string),yellowGen1,retail/multiplayer/WAR_Martian_Standoff.MIS,16250,1
+StaticShape,(string),yellowGen5,retail/multiplayer/WAR_Martian_Standoff.MIS,17450,1
+StaticShape,(version),7,retail/campaign/Cybrid (Advanced)/CA4.MIS,5784,2085
+Tank,(payload_bytes),56,retail/campaign/Cybrid (Advanced)/CA4.MIS,2838,22
+Tank,(payload_bytes),48,retail/campaign/Cybrid (Advanced)/CB4.mis,6664,18
+Tank,(payload_bytes),55,retail/campaign/Cybrid (Advanced)/CC2.MIS,2616,15
+Tank,(payload_bytes),90,retail/campaign/Cybrid (Advanced)/CC2.MIS,1634,14
+Tank,(payload_bytes),60,retail/campaign/Human/HA3.MIS,8022,11
+Tank,(payload_bytes),84,retail/campaign/Cybrid (Advanced)/CC1.MIS,15538,9
+Tank,(payload_bytes),92,retail/campaign/Cybrid (Advanced)/CC3.mis,1636,9
+Tank,(payload_bytes),77,retail/campaign/Human/Cin_HB3.mis,6186,9
+Tank,(payload_bytes),57,retail/campaign/Cybrid (Advanced)/CC3.mis,1276,8
+Tank,(payload_bytes),91,retail/campaign/Cybrid (Advanced)/CB1.MIS,12386,7
+Tank,(payload_bytes),61,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,17802,7
+Tank,(payload_bytes),73,retail/campaign/Cybrid (Advanced)/CA4.MIS,3234,6
+Tank,(payload_bytes),49,retail/campaign/Cybrid (Advanced)/CB4.mis,6784,6
+Tank,(payload_bytes),58,retail/campaign/Cybrid (Advanced)/cb3.MIS,1004,6
+Tank,(payload_bytes),83,retail/campaign/Cybrid (Advanced)/CE2.mis,15248,5
+Tank,(payload_bytes),47,retail/campaign/Cybrid (Advanced)/CE2.mis,15898,5
+Tank,(payload_bytes),69,retail/campaign/Cybrid (Advanced)/CE3.mis,7548,5
+Tank,(payload_bytes),68,retail/campaign/Cybrid (Advanced)/cd1.mis,32736,5
+Tank,(payload_bytes),96,retail/campaign/Cybrid (Advanced)/CA4.MIS,1138,4
+Tank,(payload_bytes),85,retail/campaign/Cybrid (Advanced)/CD4.mis,1718,4
+Tank,(payload_bytes),95,retail/campaign/Cybrid (Advanced)/cb3.MIS,4558,4
+Tank,(payload_bytes),54,retail/campaign/Cybrid (Advanced)/CA4.MIS,2706,3
+Tank,(payload_bytes),86,retail/campaign/Cybrid (Advanced)/CD4.mis,1520,3
+Tank,(payload_bytes),65,retail/campaign/Cybrid (Advanced)/CE2.mis,15646,3
+Tank,(payload_bytes),52,retail/campaign/Cybrid (Advanced)/CE3.mis,8142,3
+Tank,(payload_bytes),89,retail/campaign/Cybrid (Advanced)/ca3.mis,618,3
+Tank,(payload_bytes),98,retail/campaign/Cybrid (Advanced)/cb3.MIS,768,3
+Tank,(payload_bytes),59,retail/campaign/Cybrid (Advanced)/cd3.MIS,718,3
+Tank,(payload_bytes),93,retail/campaign/Cybrid (Advanced)/cd3.MIS,8024,3
+Tank,(payload_bytes),76,retail/campaign/Cybrid (Advanced)/ce4.MIS,11462,3
+Tank,(payload_bytes),79,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,13290,3
+Tank,(payload_bytes),45,retail/campaign/Cybrid (Advanced)/CB4.mis,11832,2
+Tank,(payload_bytes),81,retail/campaign/Cybrid (Advanced)/CE2.mis,15466,2
+Tank,(payload_bytes),94,retail/campaign/Cybrid (Advanced)/CE3.mis,8566,2
+Tank,(payload_bytes),67,retail/campaign/Cybrid (Advanced)/cin_CB.MIS,5454,2
+Tank,(payload_bytes),78,retail/campaign/Cybrid (Advanced)/cin_CC.MIS,2722,2
+Tank,(payload_bytes),66,retail/campaign/Cybrid (Advanced)/cin_CD.MIS,17876,2
+Tank,(payload_bytes),70,retail/campaign/Human/HB3.mis,9064,2
+Tank,(payload_bytes),53,retail/campaign/Cybrid (Advanced)/CA4.MIS,2772,1
+Tank,(payload_bytes),44,retail/campaign/Cybrid (Advanced)/CB4.mis,12008,1
+Tank,(payload_bytes),88,retail/campaign/Cybrid (Advanced)/CD4.mis,1618,1
+Tank,(payload_bytes),87,retail/campaign/Cybrid (Advanced)/CE3.mis,6868,1
+Tank,(payload_bytes),99,retail/campaign/Cybrid (Advanced)/ca2.mis,954,1
+Tank,(payload_bytes),100,retail/campaign/Cybrid (Advanced)/ca3.mis,1446,1
+Tank,(payload_bytes),71,retail/campaign/Cybrid (Advanced)/cb3.MIS,1906,1
+Tank,(payload_bytes),80,retail/campaign/Human/Cin_HE.mis,10786,1
+Tank,(payload_bytes),51,retail/campaign/Human/He2.mis,3056,1
+Tank,(payload_bytes),75,retail/campaign/Human/hc1.MIS,5250,1
+Tank,(version),0,retail/campaign/Cybrid (Advanced)/CA4.MIS,1138,233
+Turret,(payload_bytes),461,retail/campaign/Cybrid (Advanced)/CE2.mis,8042,23
+Turret,(payload_bytes),460,retail/campaign/Cybrid (Advanced)/cd3.MIS,4960,22
+Turret,(payload_bytes),459,retail/multiplayer/DM_Requiem_for_Gen_Lanz.mis,4586,18
+Turret,(payload_bytes),463,retail/campaign/Human/HD1.mis,9686,8
+Turret,(payload_bytes),528,retail/campaign/Cybrid (Advanced)/CA4.MIS,16452,7
+Turret,(payload_bytes),486,retail/campaign/Cybrid (Advanced)/CE2.mis,6032,7
+Turret,(payload_bytes),464,retail/campaign/Human/hc1.MIS,3068,6
+Turret,(payload_bytes),533,retail/campaign/Cybrid (Advanced)/ca1.mis,21276,5
+Turret,(payload_bytes),444,retail/campaign/Cybrid (Advanced)/CB1.MIS,13718,4
+Turret,(payload_bytes),445,retail/campaign/Cybrid (Advanced)/CB4.mis,8796,4
+Turret,(payload_bytes),466,retail/campaign/Cybrid (Advanced)/CE3.mis,4248,4
+Turret,(payload_bytes),481,retail/campaign/Cybrid (Advanced)/ca1.mis,3222,4
+Turret,(payload_bytes),553,retail/campaign/Cybrid (Advanced)/CC1.MIS,16404,3
+Turret,(payload_bytes),462,retail/campaign/Human/HA4.MIS,644,2
+Turret,(payload_bytes),487,retail/campaign/Human/HA4.MIS,1592,2
+Turret,(payload_bytes),470,retail/training/training4.mis,15930,2
+Turret,(payload_bytes),491,retail/campaign/Human/HB3.mis,17230,1
+Turret,(payload_bytes),498,retail/campaign/Human/hd2.MIS,4442,1
+Turret,(payload_bytes),472,retail/multiplayer/DM_Cold_Titan_Night.mis,8440,1
+Turret,(string),Exterior,retail/campaign/Cybrid (Advanced)/ca1.mis,21276,5
+Turret,(string),prime,retail/campaign/Cybrid (Advanced)/CE3.mis,4248,4
+Turret,(string),mfac,retail/campaign/Human/hc3.MIS,6172,4
+Turret,(string),base,retail/campaign/Human/hc1.MIS,3068,2
+Turret,(string),turret,retail/campaign/Human/HB3.mis,17230,1
+Turret,(string),blastyerass,retail/multiplayer/DM_Cold_Titan_Night.mis,8440,1
+Turret,(version),6,retail/campaign/Cybrid (Advanced)/CA4.MIS,16452,124

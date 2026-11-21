@@ -31,3 +31,33 @@ healObject with -50000 destroys a vehicle [C],healObject,confirmed,1.004,2026-11
 a destroyed vehicle is still an object 4 s later,isObject,confirmed,1.004,2026-11-19,isObject_A_after_destroy,True,run2
 $Console::logMode set in a map script writes console.log,(console),confirmed,1.004,2026-11-19,,console.log appeared; appends across launches,run1 and run2
 a join runs motd.cs,(server),confirmed,1.004,2026-11-19,,exec: invalid script file motd.cs. after JOIN,run1 and run2 console.log
+a local named inside scheduled text is empty when the text runs,schedule,confirmed,1.003r-2021,2026-11-19,A2,"eval 4242, schedule empty","run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+a local concatenated into scheduled text keeps its value,schedule,confirmed,1.003r-2021,2026-11-19,A16,4242,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+"a quoted ""%p"" inside eval or scheduled text is the literal text %p",schedule,confirmed,1.003r-2021,2026-11-19,A1,%p,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+a global named inside scheduled text is read when the text runs,schedule,confirmed,1.003r-2021,2026-11-19,A9,second (changed after the call),"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+a global concatenated into scheduled text keeps its value at the call,schedule,confirmed,1.003r-2021,2026-11-19,A9c,first,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+single-quoted and double-quoted strings both work in eval and schedule,eval,confirmed,1.003r-2021,2026-11-19,A6 A7 A14,two words / a b,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+an unquoted two-word argument in scheduled text does not run,schedule,confirmed,1.003r-2021,2026-11-19,A8b,no GOT line,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+eval text without a final ; does not set the global,eval,confirmed,1.003r-2021,2026-11-19,A11,unset,"run5 claude_test3_results.txt (WAR_Claude_Test3, hosted by the client)"
+a dot variable on an array entry that holds no object fails,(language),confirmed,1.003r-2021,2026-11-19,B3 L2a L2b,"Could not locate object:, reads False","run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+"set the entry to the object id first, then the dot variable works",(language),confirmed,1.003r-2021,2026-11-19,L2c,5,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+$name[2049] and $name2049 are the same variable,(language),confirmed,1.003r-2021,2026-11-19,L2d,both 5,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+"$a[i,j] is the variable $ai_j",(language),confirmed,1.003r-2021,2026-11-19,L3,$t4M1_2,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+$a[i][j] (two bracket pairs) is a syntax error,(language),confirmed,1.003r-2021,2026-11-19,L3,SYNTAX ERROR,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+Function with a capital F is a syntax error and the rest of the file is lost,(language),confirmed,1.003r-2021,2026-11-19,B6,SYNTAX ERROR; later functions Unknown command,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+a deleted vehicle's dot variables and dataStore keys are gone,deleteObject,confirmed,1.003r-2021,2026-11-19,B4,isObject False; dot Could not locate object; key empty,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+"schedule(text, s, object) does not run if the object is deleted first",schedule,confirmed,1.003r-2021,2026-11-19,B5,keep and none ran; gone did not,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+the player count still includes the leaving player inside player::onRemove,playerManager::getPlayerCount,confirmed,1.003r-2021,2026-11-19,B8,"1 inside, 0 one second later","run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+"a rejoining player can get the same player number, with nothing stored from before",(server),confirmed,1.003r-2021,2026-11-19,B8,2049 again; key and dot empty,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+a deleted object's id is given to the next new object,newObject,confirmed,1.003r-2021,2026-11-19,ids,8381 reused,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+exec of a rewritten file in the server window replaces its functions,exec,confirmed,1.003r-2021,2026-11-19,L1,"version 2, version 3","run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+scheduled text with 0 s runs only after the current function ends,schedule,confirmed,1.003r-2021,2026-11-19,L5a,"after the 50,000-step loop","run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+"schedule($var, s) runs the text as it was at the call; schedule(""eval($var);"", s) reads it at run",schedule,confirmed,1.003r-2021,2026-11-19,G3,version A / version B,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+a global named by eval ($t4dyn7) is the same as $t4dyn[7],eval,confirmed,1.003r-2021,2026-11-19,G5,same value,"run6 NOTES.md (WAR_Claude_Test4, dedicated server)"
+a scoreboard column function gets the player number for a player row,(scoreboard),confirmed,1.003r-2021,2026-11-20,P3,2049,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+"a team column function gets the team bit (Yellow 1, Blue 2, Red 4, Purple 8)",(scoreboard),confirmed,1.003r-2021,2026-11-20,T1,1 2 4 8,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+a bare number returned by a column function shows,(scoreboard),confirmed,1.003r-2021,2026-11-20,P1,111,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+a cell with \n in it shows empty,(scoreboard),confirmed,1.003r-2021,2026-11-20,P8,empty,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+a font tag <f1> in a cell shows as text,(scoreboard),confirmed,1.003r-2021,2026-11-20,T5,<f1>T5:font tag,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+headers are cut to the column width,(scoreboard),confirmed,1.003r-2021,2026-11-20,headers,H-P1 num...,2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
+"team columns returning a string or bare number (T3, T4) show",(scoreboard),unclear,1.003r-2021,2026-11-20,T3 T4,empty; the board was being remade every 10 s by the test (owner: the refresh breaks it),2026-11-20_board NOTES.md + board_picture_1/2.jpg (owner photos)
