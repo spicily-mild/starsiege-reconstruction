@@ -3079,3 +3079,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   unwritten. No file boundary. Header: named members at +0x514/+0x608/+0x710/+0x20c, Vector<PairB> at +0x31c, offsets unchanged; new
   `recon/include/vehicle_m3.h`. Compiler notes as C51. Names are guesses (report `recon/notes/reports/veh8_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 479 files; 45.311% -> 45.337% (1,257,772 B).
+- **Vehicle file A, 0x46ab2c-0x46d6c4 (matcher veh9, sonnet).** 12 of 19 functions written, 9 exact; 8 swapped (1,653 B) in
+  `vehicle_m4a.cpp` (0x46b474), `vehicle_m4b.cpp` (0x46c930), `vehicle_m4c.cpp` (0x46d0c0); `accept_run.py veh9`: all 100%. The ninth,
+  0x46cd58 (processQuery case 0x495, 104 B), was called by the swapped Tank and Herc files under two signatures; the lead gave it one,
+  `bool Vehicle::sub_46cd58(SimQuery *)`, in vehicle_p.h, tank_p.h, herc_p.h and the Tank call (`sub_46cd58(q)`; tank_p2f and herc_p2b
+  still exact) and appended it to part m4b. 3 at the stop rule (processQuery 0x46c7dc -S 99.0% after the permuter); 0x46ab2c, 0x46b6f8,
+  0x46cdc0 and four VehicleCollisionImage functions (0x46d2b8-0x46d6c4, vtable 0x6c62d8, the object at Vehicle +0x518) unwritten. No
+  file boundary. veh9 also changed vfunc56's return type to int in tank_p.h, herc_p.h, vehicleOrders.h (slot 56's result is stored by
+  0x46cd0c). Compiler notes as C52. Names are guesses (report `recon/notes/reports/veh9_2026-11-21.md`).
+  `tools/check_state --full`: ALL CHECKS PASSED, 482 files; 45.337% -> 45.400% (1,259,532 B).

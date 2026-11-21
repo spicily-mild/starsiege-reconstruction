@@ -488,3 +488,4 @@ addr,name,confidence,evidence
 0x474d98,Vehicle::announce,20,"draft, not exact recon (recon/program/code/vehicle_m1.cpp); guess from retail use"
 0x46f0c8,Vehicle::getEyePosition,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
 0x4701c4,Vehicle::getUpdatePriority,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
+0x46cd58,Vehicle::sub_46cd58q,30,exact recon (recon/program/code/vehicle_m4.cpp); guess from retail use
