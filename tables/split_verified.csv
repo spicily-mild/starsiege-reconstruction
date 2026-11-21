@@ -49,6 +49,9 @@ recon/program/code/staticShape_p1g.cpp,staticShape_p1g.obj,0x451768,0x451aa8,,,1
 recon/program/code/staticShape_p1f.cpp,staticShape_p1f.obj,0x4522a4,0x4527d4,,,1
 recon/program/code/staticShape_p2a.cpp,staticShape_p2a.obj,0x453da4,0x454200,,,1
 recon/program/code/staticShape_p2b.cpp,staticShape_p2b.obj,0x454240,0x454a78,,,1
+recon/program/code/staticShape_p3a.cpp,staticShape_p3a.obj,0x454b74,0x4553b0,,,1
+recon/program/code/staticShape_p3d.cpp,staticShape_p3d.obj,0x456aa8,0x457074,,,1
+recon/program/code/staticShape_p3c.cpp,staticShape_p3c.obj,0x4570f0,0x457518,,,1
 recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45c3d0,,,1
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1

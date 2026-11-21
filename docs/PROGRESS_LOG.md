@@ -2981,3 +2981,15 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `IDITG_*` ids are the 1999 script names; the render query reads SimPlanet::shadows/shadowDirection. Header extended without moving
   a member (part 1 parts relink unchanged). Compiler notes as C42. Names are guesses (report `recon/notes/reports/sshape2_2026-11-21.md`).
   `tools/check_state --full`: ALL CHECKS PASSED, 441 files; 44.375% -> 44.491% (1,234,296 B); second tier 70,124 B.
+- **StaticShape part 3 (matcher sshape3, sonnet).** Range 0x454b74-0x457720: 11 functions written, 9 exact, 7 (4,655 B) swapped as
+  `staticShape_p3a.cpp` (packUpdate 0x454b74), `staticShape_p3d.cpp` (write 0x456aa8) and `staticShape_p3c.cpp` (0x4570f0-0x457518:
+  setQueryId slot 66, the lighting probe 0x457104, 0x4573b8, sub_4573e8, sub_457480); `accept_run.py sshape3`: all 100%. Findings:
+  0x4553b0 is unpackUpdate (slot 26), not read; 0x4563cc is the persist read; 0x457580 is a start (AnimSlot constructor, GUESS;
+  function_starts_extra row); 0x457674-0x4576e4 is 112 B of type-descriptor data in the code segment. The end block is reproduced
+  (`StaticShape::t` tag 0x100 at 0x6ba164, `Random ssRandom` at 0x71ea40 in _BSS) but not swapped. Exact, not swappable:
+  processArguments (literals), version (data at 0x6ba1fc). At the stop rule: unpackUpdate (-S 80.5%, register allocation) and
+  the persist read (-S 88%). Only a whole-file swap can own all the literals (sshape3's data map). Compiler notes as C43.
+  `tools/check_state --full`: ALL CHECKS PASSED, 444 files; 44.491% -> 44.659% (1,238,952 B); second tier 65,965 B.
+- **StaticShape class run, total (2026-11-21, three sonnet runs):** 38 functions, 11,391 B swapped in twelve parts (processQuery joined p1e);
+  44.248% -> 44.659%. Waiting: the literal owners (about 6.4 KB exact) need the whole file (constructor/destructor, the stop-rule
+  functions, spawnExplosion and buildContainerBox).
