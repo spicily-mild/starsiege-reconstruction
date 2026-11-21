@@ -12,13 +12,13 @@ C28-C32; tools `missing_code_scan.py`, `names_from_recon.py`, "Script evidence" 
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 419 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 22:23, 420 swapped files): PASS, identical outside .reloc
-- from source: 420 files: 1221872 B = 44.04% of game code, 176505 B = 42.14% of game data from source
-- status table: functions: functional 63, lib 701, matching 7085, unstarted 6966
-- status table: BYTES matching: 1222500 of 2774280 reconstructable (44.065%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 421 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 22:40, 422 swapped files): PASS, identical outside .reloc
+- from source: 422 files: 1222425 B = 44.06% of game code, 176505 B = 42.14% of game data from source
+- status table: functions: functional 63, lib 701, matching 7088, unstarted 6973
+- status table: BYTES matching: 1223056 of 2774280 reconstructable (44.086%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 238 functions, 63154 B; twins (same shape) 97 functions, 5670 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 237 functions, 62909 B; twins (same shape) 97 functions, 5670 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
 <!-- figures:end -->
@@ -33,8 +33,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    rules in `.claude/agents/matcher.md`: the prompt gives only the target), then the accept routine (parallel_wrap, full check,
    names, starts, blockers row). Herc head done 2026-11-20 (file 0x49aacc-0x49c4c4, 6 parts; the queue's "ESPluginInstance" run is the Weapon tail plus
    this file); Tank head done 2026-11-20 (0x42dafc-0x430918, 6 parts; a descriptor block at 0x4309e0-0x430b4c sits MID-file: Tank code follows it);
-   Tank part 2 done (0x430918-0x432b00; file A ends 0x430bd0, file B 0x430bd0-0x432be8); file C tail done (0x435478-0x436f40, file end 0x436f40); next: Tank
-   file C head 0x432be8-0x435478 (0x4316a4 3204 B unwritten in file B; 0x435e5c unpackUpdate 2472 B unwritten), the Herc file after 0x49c4c4 (float code, few strings), then the HUD dialogs (HudDlgChat, HudDlgPrefPopUp need a TextEdit
+   Tank part 2 done (0x430918-0x432b00; file A ends 0x430bd0, file B 0x430bd0-0x432be8); file C tail done (0x435478-0x436f40, file end 0x436f40); file C head first pass done (2 parts; no data of its own, cut anywhere); left in Tank:
+   file C head DIFFs and 7 unwritten functions 0x432e54-0x435110 (0x4316a4 3204 B unwritten in file B; 0x435e5c unpackUpdate 2472 B unwritten), the Herc file after 0x49c4c4 (float code, few strings), then the HUD dialogs (HudDlgChat, HudDlgPrefPopUp need a TextEdit
    control), Tank, StaticShape, and the files after InputConfig (0x40d548-0x40f5ec: toggled-system code, DatabasePlugin).
    Open in the classes worked: PROGRESS_LOG nineteenth (unwritten Weapon functions and WeaponArrayMountEvent, HUD constructors
    and big onRenders, 15 order functions).

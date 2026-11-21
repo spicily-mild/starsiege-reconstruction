@@ -134,6 +134,16 @@ addr,kind,confidence,evidence
 0x434434,call_target,0.9,call at 0x42f5d5
 0x434784,call_target,0.9,call at 0x432e2a
 0x4349a8,call_target,0.9,call at 0x434d1d
+0x4356a8,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x4356b0,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x4356c0,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x4356d8,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x435700,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x43571c,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x435744,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x435760,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x435774,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
+0x435780,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
 0x435b7c,data_ref,0.9,referenced from .data 0x6b9180
 0x436804,data_ref,0.9,referenced from .data 0x6b9240
 0x4369e8,data_ref,0.9,referenced from .data 0x6b9130
@@ -1410,13 +1420,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x4356a8,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x4356b0,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x4356c0,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x4356d8,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x435700,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x43571c,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x435744,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x435760,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x435774,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"
-0x435780,recon_reported,0.8,"Axis/Timer helper set copy 0x4356a8-0x43579c (tank3 matcher report 2026-11-20); after ret or zero padding (lead, retdis)"

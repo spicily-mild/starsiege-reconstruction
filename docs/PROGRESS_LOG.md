@@ -2823,3 +2823,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   grdBlock.h and grdFile.h before tank_p.h (quirk C38). DIFF at the stop rule: sub_435478, packUpdate (-S 96.8%),
   readPacketControlled, read (one instruction); unpackUpdate not written. tank_p.h extended (class_layout: no offset moved;
   `hdr590` now Resource<ShapeHdr>, used only by the unswapped tank_p2 draft). `tools/check_state --full`: ALL CHECKS PASSED, 420 files.
+- **S1 Tank file C head (one sonnet `matcher`, tank4), accepted: 2 partial files swapped, 3 functions.** `tank_p4a` (0x433154,
+  0x43329c) and `tank_p4c` (0x434784, a 1-byte `ret`: 30,364 byte matches, given by hand; the relink proves the place). 8 written:
+  4 exact (0x4336e8 waits: trap 17, ILINK32 then drops the block 0x43372c-0x434784; blockers row), 4 DIFF (432cd8 89%, 43372c 98.3%,
+  434788 46%, 4349a8 82.3%); 7 not written (0x432e54, 0x43337c, 0x4338c8, 0x433d9c, 0x434434, 0x434bf0, 0x435110). File C's head
+  owns no data (float constants in _TEXT after each function), so it can be cut at any function start. Quirk C39. `tools/check_state
+  --full`: ALL CHECKS PASSED, 422 files.
