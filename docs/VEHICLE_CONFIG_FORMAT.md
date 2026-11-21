@@ -53,6 +53,38 @@ part is not decoded yet. `Vehicle::read` (0x484B58) is the place to name each fi
 `scripts/decode_vehicle_config.py <file…>` prints these fields for `.fvh`/`.veh` files and
 for vehicle objects inside `.mis` files.
 
+## Full record layout and a builder (2026-11-21)
+The record is exactly what `Vehicle::write` (0x48194c, byte-exact in the reconstruction since 2026-11-21) writes, followed by one
+byte `01` from `Herc::write` / `Tank::write`. This replaces the guessed reading of the bytes after the mounts above (the "4 bytes,
+4 zero bytes" are three bools, then a u32, then an empty one-byte-length string):
+
+| field | type | notes |
+|---|---|---|
+| header | 20 B | `SimMovement::write`; stock files: 12 zero bytes, `ff ff ff ff`, 4 zero bytes |
+| marker | u8 | **6** = the retail record version (pre-release files carry 2 or 4 and another layout) |
+| vehicle id | u8 | |
+| mounts | u8 n + u16[n] | n = the vehicle datablock's mount points (8 in every sample) |
+| flags | 3 x u8 | bools (Vehicle +0x5d8 bits 0x10, 0x20, 0x40); 1 1 1 in samples |
+| unk428 | u32 | 1 in samples |
+| name338 | u8 len + chars | empty in samples |
+| weapons | u8 n + u8[n] | `WeaponArray::writeSelection`; weapon id per hardpoint, 0 = empty |
+| position, heading | 3 x f32, f32 | 0 in loadout files |
+| fire groups | u8 n + 3 x u8 each | per weapon mount: member of group 1/2/3 (stock .fvh: n = 0) |
+| skin | bool, then u32 len + chars | the custom skin path, e.g. `skins\eman_cow.bmp` |
+| unk9bc | u32 | |
+| name | u32 len + chars | the custom vehicle name (e.g. `Rock's Judge.veh`) |
+| end | u8 | 1 (Herc/Tank write) |
+
+**Compression detail:** the writer pads the last byte with zero bits and then writes one more zero byte, always. A decoder that
+runs to the end of the input (as `lzh_decode.py` does) can turn that padding into one extra symbol: the `01 74` ending of 100 of the
+117 records is the real `01` plus a decoded `t` that the game never reads.
+
+**Tools:** `scripts/lzh_encode.py` (the encoder) and `scripts/build_vehicle_config.py` (`dump FILE` to an editable JSON spec,
+`build spec.json OUT.veh`, `check FILE...`). Gate: of the 117 distinct vehicle files held here (217 with duplicates), all 84 of
+record version 6 are byte-identical after dump + build; the encoder alone reproduces all 117 payloads. 33 files of the older versions
+(2: 4 files from the 1998 pre-releases; 4: 29 files of `pick_oct28`) are refused, not misread. A built vehicle for multiplayer must
+stay at 255 B or less after the 8-byte container header (the loadout length is sent in 8 bits); `build` warns.
+
 ## The same format in other places
 - **Saved games:** the four squad vehicles are stored as length-prefixed blobs in this
   format (`SAVEGAME_FORMAT.md`).

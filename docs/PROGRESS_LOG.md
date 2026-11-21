@@ -3107,3 +3107,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   function that contains it: 0 wrong (SimTerrain::processEvent 0x56d534 and the SimInputPlugin unbind registration 0x59c3d9 are right
   in the relink). Found on the way: function_names_retail.csv has 1,113 sizes that run over later starts and lacks 1,462 starts:
   new cheap item (multiplier).
+- **Vehicle file builder for the scripting project's lab (owner: "the lab needs a tool to build .veh files"; request S-004).** New
+  `scripts/lzh_encode.py` (Darkstar LZH encoder: LZHUF with a binary-tree match search; the writer pads the last byte and then writes
+  one more zero byte, always) and `scripts/build_vehicle_config.py` (`dump` a .veh/.fvh to JSON, `build` one from JSON, `check`).
+  The record layout is that of the byte-exact `Vehicle::write` 0x48194c plus Herc/Tank's final `01`: docs/VEHICLE_CONFIG_FORMAT.md,
+  which corrects the earlier guess for the bytes after the mounts (three bools, a u32, an empty string). Gate on the 117 distinct
+  vehicle files held here (217 with duplicates): the encoder reproduces all 117 payloads; dump + build gives byte-identical files
+  for all 84 of record version 6; 33 pre-release files (versions 2 and 4) are refused. A test vehicle (the stock Goad with two
+  weapons, fire groups and a name) reads back with both tools. Exported to from_reconstruction/scripting/ (copies verified);
+  S-004's answer updated. The in-game test is the scripting project's part.

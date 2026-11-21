@@ -18,9 +18,9 @@ script content (its source test matched none of the 893 `.cs` files). Also chang
 and §8 item 5, `AGENT_PLAN_ARCHIVE.md`. This project's guard hook blocks writes only, never reads.
 
 Answered: **S-004** (scripting, 2026-11-21: the vehicle file decoders): `scripts/lzh_decode.py` and `scripts/decode_vehicle_config.py` put on the
-export list (from_reconstruction/scripting/) the same day. No LZH encoder exists here; we accept their offer to write it and test it
-in the game; the decoder's docstring has the parameters (N=4096, F=60, threshold 2, adaptive Huffman, fixed prefix code for the high 6
-position bits), and a round trip through `lzh_decode.py` is a cheap first check of an encoder.
+export list (from_reconstruction/scripting/) the same day. Later the same day (owner: "the lab needs a tool to build .veh files") we wrote it ourselves: `scripts/lzh_encode.py`
+(byte-exact on all 117 distinct vehicle files) and `scripts/build_vehicle_config.py` (dump to JSON, build from JSON; 84 of 84 retail-version
+files byte-identical after dump + build), both exported; layout in `docs/VEHICLE_CONFIG_FORMAT.md` (exported). Their in-game test is the open part.
 Answered: **A-003** (archive, 2026-11-21: the exported skill `starsiege-exchange` §6 still forbade reading another project's working folder,
 against README rule 1 as changed for A-002): fixed 2026-11-21 in `tools/agent_kit/skills/starsiege-exchange/SKILL.md` (reading in place, read-only,
 and copying are allowed) and re-exported.

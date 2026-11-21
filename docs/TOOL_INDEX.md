@@ -16,6 +16,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `batch_swap.py`: Bring a batch of new swaps.txt lines to a passing integration relink, parking the files that break it (one round = one tools/check_state --m4, about 70-100 s).
 - `blockmap.py`: Per retail function in [START,END)
 - `build_master.py`: Merge all naming evidence into one row per function we can say something about.
+- `build_vehicle_config.py`: Build Starsiege vehicle files (.veh / .fvh
 - `calibrate.py`: Toolchain calibration (M0)
 - `calibrate_asm.py`: Assemble every Tribes .asm with TASM32 (tools/tasm32) and look for its code/data in the retail exe.
 - `carry_names_retail.py`: Carry the 1.004 function names over to retail 1.000 and attach retail-native facts.
@@ -69,6 +70,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
 - `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
+- `lzh_encode.py`: Encoder for Darkstar LZH streams (LZHWStream), the counterpart of lzh_decode.py
 - `make_brief.py`: Brief for one Starsiege-only class run (plan §6a step 2, file-level as the E1 pilot taught)
 - `make_codeonly_exe.py`: Write an analysis-only copy of the exe in which every .text byte outside a listed function is replaced by 0x90 (NOP).
 - `make_ida_apply_script.py`: Generate an IDAPython script that applies this project's results to the user's .i64.
