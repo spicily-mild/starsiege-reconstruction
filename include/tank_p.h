@@ -13,6 +13,7 @@
 #include "tVector.h"
 #include "inspect.h"
 #include "simEv.h"
+#include "ts_shapeinst.h"
 #include "simAction.h"
 #include "simResource.h"
 #include <resManager.h>
@@ -58,8 +59,8 @@ class AimObj
 {
 public:
    virtual ~AimObj();
-   char   pad04[0x30 - 4];
-   TMat3F *nodeXforms;                   // +0x30 (an array of 0x34-byte transforms, indexed by Vehicle +0x5c4)
+   char   pad04[0x24 - 4];
+   Vector<TMat3F> xforms;                // +0x24 (a Vector: its array is at +0x30; the 0x34-byte node transforms indexed by Vehicle +0x5c4; quirk C40, as herc_p.h: Vector::operator[] gives retail's indexing where a raw TMat3F * does not)
    char   pad34[0x44 - 0x34];
    char   flag44;                        // +0x44
    char   pad45[0x54 - 0x45];
@@ -70,11 +71,11 @@ public:
    TMat3F headXform;                     // +0xa0 (set to identity by the node set-up)
    char   padd4[0x1bc - 0xd4];           // tank3: the allocation size 0x1bc is in setVehicleType (operator new 0x1bc)
    AimObj(Resource<ShapeHdr> *res, ResourceManager *rm);   // 0x4bbf94 (GUESS 0.3)
-   TMat3F &xformAt(int i) { return nodeXforms[i]; }   // GUESS name (an inline accessor in retail)
+   TMat3F &xformAt(int i) { return xforms[i]; }   // GUESS name (an inline accessor in retail)
    void   sub_4bc124();
    int    sub_4bc040(const char *name);   // 0x4bc040 (tank3 GUESS 0.4: the index of a named animation sequence, -1 if none)
    struct SeqThread *sub_620190();       // 0x620190 (tank3 GUESS 0.3: makes a thread for a sequence)
-   void   sub_61ffec(int n);             // GUESS 0.2 (called with 0 and with the node counter)
+   void   sub_61ffec(int n) { ((TS::ShapeInstance *)this)->setDetailLevel(n); }   // 0x61ffec is TS::ShapeInstance::setDetailLevel (swapped ts_shapeInst; GUESS 0.4: AimObj is a shape instance); called with 0 and with the node counter
 };
 // a node transform of the shape instance: the same 13 dwords as a TMat3F, but retail copies it with one `rep movsd`, so it is a plain struct
 struct NodeXform { int flags; float m[9]; float p[3]; };
