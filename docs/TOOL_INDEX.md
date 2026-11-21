@@ -5,7 +5,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 
 ## scripts/ (run from the repo root unless the docstring says `work/`)
 - `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
-- `accept_run.py`: (no description)
+- `accept_run.py`: Accept routine for one agent's class run, as commands instead of hand steps (skill `starsiege-only`, "Working a class with ONE agent").
 - `analyze_binary.py`: Recover functions, call graph and string/constant references from a Borland-linked Win32 PE, using only the stdlib plus an objdump listing.
 - `anchor_shift.py`: After a failed relink
 - `apply_asm_ranges.py`: Put the exact assembly-module ranges into the split maps (strongest evidence
@@ -193,6 +193,3 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tasm32`: Borland Turbo Assembler 5.2 (Win32) under Wine; the assembler BORLAND.MAK expects at C:\TASM\tasm32.exe.
 - `tdump`: Borland's object/exe dumper; useful for reading OMF .obj files.
 - `tlink32`: Wrapper: runs Borland TLINK32.EXE under Wine (tools/bcwine).
-
-## Without a description (add a docstring)
-`scripts/accept_run.py`

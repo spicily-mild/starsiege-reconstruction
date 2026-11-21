@@ -84,7 +84,7 @@ def post():
     for l in open('docs/STATUS.md'):
         if l.startswith('- status table: BYTES') or l.startswith('- last relink'): print('%-16s %s' % ('figures', l[2:].strip()[:170]))
     print('left by hand: quirk rows (BORLAND_QUIRKS), blockers.csv row, starts an agent only reports (retdis, then recon_reported),'
-          ' the file's row in tables/class_runs.csv, PROGRESS_LOG entry, commit both repos, tools/backup_repos.sh')
+          ' the row of the file in tables/class_runs.csv, PROGRESS_LOG entry, commit both repos, tools/backup_repos.sh')
 
 SINCE = sys.argv.pop(sys.argv.index('--since') + 1) if '--since' in sys.argv else None
 a = [x for x in sys.argv[1:] if not x.startswith('--')]
