@@ -1,0 +1,23 @@
+{
+   if (((const TargetEvent *)ev)->added)
+   {
+      TargetEntry e;
+      e.id = ((const TargetEvent *)ev)->object->getId();
+      e.value = ((const TargetEvent *)ev)->object->targetValue;
+      targets.push_back(e);
+      setMaskBits(0x80);
+   }
+   else
+   {
+      int id = ((const TargetEvent *)ev)->object->getId();
+      TargetEntry *p = targets.begin();
+      while (p != targets.end())
+      {
+         if (p->id == id)
+            targets.erase(p);
+         else
+            p++;
+      }
+   }
+   return true;
+}

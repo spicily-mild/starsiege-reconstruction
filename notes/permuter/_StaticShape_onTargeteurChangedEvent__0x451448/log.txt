@@ -1,0 +1,6 @@
+start _StaticShape_onTargeteurChangedEvent__0x451448: exact False, same size True, -S 96.6%, raw 86.4%
+round 1: 10 candidates
+  better: swap_decls  exact False same size True -S 97.7 raw 89.8
+round 2: 23 candidates
+round 3: 20 candidates
+best: swap_decls -> exact False same size True -S 97.7 raw 89.8 (start -S 96.6 raw 86.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_StaticShape_onTargeteurChangedEvent__0x451448/best.cpp.txt
