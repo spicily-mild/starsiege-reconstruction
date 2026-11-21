@@ -2767,3 +2767,10 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   into the row before, so a lower bound). Probe `scripts/probes/dataref_starts_eval.py` (two rounds: the second dropped type
   descriptors); `function_starts.py --dataref CSV`. `tools/check_state --full`: ALL CHECKS PASSED; status rows split (unstarted
   6,539 -> 7,000 functions, bytes unchanged).
+- **Cheap list: P1 step 3 (functions changed 1.000 -> 1.002), done as a first pass.** `scripts/probes/patch_step_pairs.sh`
+  (objdump + analyze_binary + extract_rtti for both exes, `crossbuild_match.py`: 5,916 pairs) and `scripts/probes/patch_step_diff.py`
+  (masked compare): 5,410 same, 506 changed, listed in `tables/patch_1002_changed.csv` with a note or `none`. Pair methods of the
+  changed: 156 vtable, 21 strings, 329 gap (position only: some of these may be wrong pairs, not changes); 432 kept their size.
+  Notes with a changed function (the function containing an address the note lists): Voodoo texture cache (0x4dd854, 0x626148),
+  OpenGL performance and TNT2 32-bit (GFXPlugin::init 0x599738), infinite join-screen ping (0x42591c); the memory-manager note's
+  function (around 0x447e90) shows no change in its pair, so that change is elsewhere. 502 changed functions have no note.

@@ -158,16 +158,21 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: (no description)
+- `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: (no description)
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `multi_variants.py`: (no description)
+- `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
+- `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
+- `patch_step_pairs.sh`: (no description)
 - `probe_all_cases.py`: (no description)
 - `ra_tests`: (no description)
 - `rank_fillers.py`: print which fillers and which probe variables got registers.
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
+- `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
 
 ## tools/ (toolchain wrappers and checks)
 - `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.
@@ -187,4 +192,4 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tlink32`: (no description)
 
 ## Without a description (add a docstring)
-`scripts/probes/bitset_hole`, `scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`
+`scripts/probes/bitset_hole`, `scripts/probes/flag_probe.py`, `scripts/probes/multi_variants.py`, `scripts/probes/patch_step_pairs.sh`, `scripts/probes/probe_all_cases.py`, `scripts/probes/ra_tests`, `tools/tlink32`
