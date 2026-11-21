@@ -8,6 +8,7 @@ history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to a
 |---|---|---|---|
 | reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ private `recon/`) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
 | scripting | `/home/olli/claude/starsiege-scripting/starsiege` | the `.cs` language as a writer meets it, checkers, skills, tutorials, the in-game test map | 1.004 (what players run) |
+| lab (since 2026-11-21) | `/home/olli/claude/starsiege-lab` | in-game tests: scripts run on dedicated test servers and a test client, results with their log lines (`from_lab/FINDINGS.md`, `ingame_results.csv`, `RUNS.md`); requests `L-001`.. | 1.000 and 1.003r (2021 community exe) |
 | archive | `/home/olli/claude/starsiege-preservation` | what exists and where it came from: captures, manifest, catalogues, wanted list, the register of people and groups | all versions |
 **Roles (owner, 2026-11-19): three peers, no orchestrator.** The reconstruction handles the binaries; the archive handles lost
 media; the scripting project is a tool for making projects within the original game. The reconstruction is not the coordinator of

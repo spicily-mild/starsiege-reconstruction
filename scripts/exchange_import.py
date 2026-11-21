@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Take the other two projects' drops from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
+"""Take the other projects' drops (scripting, archive, lab) from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
 
 Usage (repo root):  python3 -I scripts/exchange_import.py [ROOT] [--dry]
   ROOT   the exchange folder, default /mnt/c/starsiege_exchange          --dry   say what would be done, change nothing
@@ -9,6 +9,7 @@ It first runs scripts/exchange_check.py; a drop with errors is not imported. The
                                            tables/from_scripting_trace_names.csv
                   cs_command_reference.csv scripts/cs_reference_join.py -> tables/cs_command_reference_retail.csv
                   command_calls.csv, callbacks.csv, ingame_results.csv, docs_checked.csv -> tables/from_scripting_<name>
+  from_lab        ingame_results.csv, callback_order.csv -> tables/from_lab_<name> (FINDINGS.md, LAB_REPORT_*.md, RUNS.md: read in place)
   from_archive    manifest.csv             tables/build_provenance.csv (our identified builds and holdings found in it by sha256)
                   picks.csv + picks/       files copied to data/inbox_picks/from_archive/ after a sha256 check (never run);
                                            identify them with pe_triage.py (skill `evidence-intake`)
@@ -18,6 +19,18 @@ open requests, rerun export_for_agents.py.
 import sys, os, csv, hashlib, shutil, subprocess, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 def rd(p): return list(csv.DictReader(open(p, newline='', encoding='utf-8', errors='replace')))
+def ragged(p):
+    """line numbers of rows whose field count differs from the header's (table_lint.py would fail on the copy, and with it check_state)"""
+    r = list(csv.reader(open(p, newline='', encoding='utf-8', errors='replace')))
+    return [i + 1 for i, row in enumerate(r[1:], 1) if row and len(row) != len(r[0])] if r else []
+def take(p, dst, did, dry):
+    """copy one agreed table, unless it has ragged rows: then report it (ask the owner of the drop to fix it) and keep the old copy"""
+    bad = ragged(p)
+    if bad:
+        did.append('NOT IMPORTED %s: %d rows with a field count other than the header\'s (lines %s); old copy kept, ask its owner to fix it'
+                   % ('/'.join(p.replace(os.sep, '/').split('/')[-2:]), len(bad), ', '.join(map(str, bad[:6])))); return
+    did.append('%s: %d rows -> %s' % (os.path.basename(p), len(rd(p)), dst))
+    if not dry: open(dst, 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
 def find(d, name):
     for dd, _, fs in os.walk(d):
         if name in fs: return os.path.join(dd, name)
@@ -42,6 +55,7 @@ def main():
     print(r.stdout.rstrip())
     if r.returncode: sys.exit('the exchange folder has errors: nothing imported')
     S, A = os.path.join(root, 'from_scripting'), os.path.join(root, 'from_archive'); did = []
+    L = os.path.join(root, 'from_lab')     # the test lab (owner, 2026-11-21; request L-001)
     g = subprocess.run(['git', 'status', '--porcelain', '--', 'tables'], capture_output=True, text=True).stdout.strip()
     if g and not dry: sys.exit('tables/ has uncommitted changes; commit or stash them first, the import rewrites tables:\n' + g)
     p = find(S, 'trace_names.csv')
@@ -65,9 +79,10 @@ def main():
               'command_sweep.csv', 'var_defaults.csv', 'var_defaults_client.csv', 'message_checks.csv',
               'ted_bare_names.csv'):   # R-016..R-018 (2026-11-20; client run 2026-11-21), R-022 (2026-11-21)
         p = find(S, n)
-        if p:
-            did.append('%s: %d rows -> tables/from_scripting_%s' % (n, len(rd(p)), n))
-            if not dry: open('tables/from_scripting_' + n, 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
+        if p: take(p, 'tables/from_scripting_' + n, did, dry)
+    for n in ('ingame_results.csv', 'callback_order.csv'):     # the lab's tables (2026-11-21); its .md reports are read in place
+        p = find(L, n) if os.path.isdir(L) else None
+        if p: take(p, 'tables/from_lab_' + n, did, dry)
     p = find(A, 'capture_manifest.csv') or find(A, 'manifest.csv')     # find() compares names exactly, so the root MANIFEST.csv is never taken
     if p:
         ms = collections.defaultdict(list)

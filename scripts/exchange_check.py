@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the shared exchange folder and show what is new for one project. Standard library only; runs on Windows and Linux.
 
-Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive [--mark] [--all] [--schemas]
+Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|lab [--mark] [--all] [--schemas]
   ROOT       the exchange folder (C:\\starsiege_exchange, from WSL /mnt/c/starsiege_exchange)
   --me       which project is asking; decides what counts as "for you" and where SEEN.csv is kept
   --mark     after reading the new files, record them in ROOT/from_<me>/SEEN.csv (the others see that you read their drop)
@@ -14,7 +14,7 @@ number (owner's rule: none are published; the publisher's own support numbers in
 ERROR lines make the exit code 1. A drop is written files first, MANIFEST.csv last, so a reader never sees half a drop as valid.
 """
 import sys, os, csv, hashlib, re, time
-PROJECTS = ('reconstruction', 'scripting', 'archive')
+PROJECTS = ('reconstruction', 'scripting', 'archive', 'lab')     # lab: from_lab/, ids L-001.. (owner, 2026-11-21; requests L-001, S-005)
 SCHEMAS = {  # (from, file name): (required columns, what it is)
  ('scripting', 'trace_names.csv'): (['addr', 'exe_version', 'name', 'confidence', 'class', 'evidence'], 'one row per function read in the exe; addr as 0x..., exe_version like 1.004 or 1.000'),
  ('scripting', 'cs_command_reference.csv'): (['name', 'registered_by', 'min_args', 'max_args'], 'the command reference (its other columns as they are)'),

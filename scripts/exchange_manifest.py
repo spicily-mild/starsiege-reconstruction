@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Write your project's MANIFEST.csv for the exchange folder the right way, then check the drop. Standard library only.
 
-Usage:  python3 -I exchange_manifest.py ROOT --me scripting|archive|reconstruction
+Usage:  python3 -I exchange_manifest.py ROOT --me scripting|archive|reconstruction|lab
         python3 -I exchange_manifest.py ROOT --me scripting --add FILE --for reconstruction --what "one line saying what it is"
   ROOT   the exchange folder (C:\\starsiege_exchange, from WSL /mnt/c/starsiege_exchange)
 You keep one small list, ROOT/from_<me>/DROP.csv, with the columns file, for, what (file relative to your folder, with /;
-for = reconstruction, scripting, archive or both). --add puts a row into it (or replaces the row of that file).
+for = reconstruction, scripting, archive, lab or both). --add puts a row into it (or replaces the row of that file).
 Without --add the tool reads DROP.csv, hashes every listed file from the disk, and writes MANIFEST.csv in one step (file, for,
 bytes, sha256, what, changed), so nobody ever sees half a drop. Then it runs exchange_check.py (beside this file) for you: the
 last line must be RESULT: OK. It writes only inside ROOT/from_<me>. A file in your folder that is not in DROP.csv is reported
@@ -28,7 +28,7 @@ def opt(a, name):
     if name in a: i = a.index(name); v = a[i + 1]; del a[i:i + 2]; return v
 def main():
     a = sys.argv[1:]; me = opt(a, '--me'); add = opt(a, '--add'); who = opt(a, '--for'); what = opt(a, '--what')
-    if not me or len(a) != 1 or me not in ('reconstruction', 'scripting', 'archive'): sys.exit(__doc__)
+    if not me or len(a) != 1 or me not in ('reconstruction', 'scripting', 'archive', 'lab'): sys.exit(__doc__)
     d = os.path.join(a[0], 'from_' + me); dp = os.path.join(d, 'DROP.csv')
     if not os.path.isdir(d): sys.exit('no such folder: %s' % d)
     rows = []
@@ -37,7 +37,7 @@ def main():
     if add:
         f = os.path.relpath(os.path.abspath(add), os.path.abspath(d)).replace('\\', '/') if os.path.isabs(add) or os.path.exists(add) else add.replace('\\', '/')
         if f.startswith('..'): sys.exit('%s is not inside %s' % (add, d))
-        if not who or who not in ('reconstruction', 'scripting', 'archive', 'both'): sys.exit('--add needs --for reconstruction|scripting|archive|both and --what TEXT')
+        if not who or who not in ('reconstruction', 'scripting', 'archive', 'lab', 'both'): sys.exit('--add needs --for reconstruction|scripting|archive|lab|both and --what TEXT')
         if '/' not in f and f.lower() in {o.lower() for o in OWN}:
             sys.exit('REFUSED: %s has the name of a protocol file ignoring case (%s); the exchange folder is on the Windows drive, where case does not count' % (f, ', '.join(OWN)))
         clash = [r['file'] for r in rows if r['file'].lower() == f.lower() and r['file'] != f]

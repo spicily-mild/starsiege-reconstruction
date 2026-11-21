@@ -3116,3 +3116,11 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   for all 84 of record version 6; 33 pre-release files (versions 2 and 4) are refused. A test vehicle (the stock Goad with two
   weapons, fire groups and a name) reads back with both tools. Exported to from_reconstruction/scripting/ (copies verified);
   S-004's answer updated. The in-game test is the scripting project's part.
+- **The lab joins the exchange (owner: "Do so"; requests L-001 from the lab and S-005 from scripting).** `exchange_check.py` and
+  `exchange_manifest.py` know "lab" (`from_lab/`, ids L-...); `exchange_import.py` takes the lab's `ingame_results.csv` and
+  `callback_order.csv` into `tables/from_lab_*` and now refuses any agreed table whose rows have the wrong field count (it keeps the old
+  copy and says so): both the lab's and the scripting project's new `ingame_results.csv` have rows with a ninth field (lab lines 335,
+  345, 347; scripting 335), which would have failed our table lint and with it check_state; request R-023. Exchange README (from
+  `docs/EXCHANGE_README.md`) and COLLABORATION.md name the lab. Imported: `tables/from_lab_callback_order.csv` (18 rows), which
+  answers our R-019 (callback order on 1.000 with one client; marked done). L-002 (a .veh writer) was already answered by
+  `build_vehicle_config.py`. Exported, copies verified, exchange check RESULT OK.

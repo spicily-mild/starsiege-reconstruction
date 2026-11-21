@@ -1,20 +1,21 @@
 # Starsiege exchange folder: `C:\starsiege_exchange` (from WSL: `/mnt/c/starsiege_exchange`)
 
-All three projects run in WSL on the same machine (owner, 2026-11-19) and use the path `/mnt/c/starsiege_exchange`; the
+All the projects run in WSL on the same machine (owner, 2026-11-19) and use the path `/mnt/c/starsiege_exchange`; the
 Windows path is for looking at the folder in Explorer.
 
-Three projects share this folder: the **reconstruction** of the retail 1.000 exe, the **scripting** project, the **archive**
-project. Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md`. This file is kept by the reconstruction
+Four projects share this folder: the **reconstruction** of the retail 1.000 exe, the **scripting** project, the **archive**
+project, and since 2026-11-21 the **lab** (`/home/olli/claude/starsiege-lab`: runs scripts in the game on test servers and reports
+what the logs show; it writes `from_lab/`; owner, 2026-11-21, requests L-001 and S-005). Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md`. This file is kept by the reconstruction
 project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it changed.
 
 ## Rules
-1. **Write only into your own folder** (`from_reconstruction/`, `from_scripting/`, `from_archive/`) and your own working folder.
+1. **Write only into your own folder** (`from_reconstruction/`, `from_scripting/`, `from_archive/`, `from_lab/`) and your own working folder.
    **Reading is open (owner, 2026-11-19, A-002: "Read in place should have always been allowed"):** every project may read the
    other projects' folders in place, read-only, and copy what it needs into its own folder ("If they want to copy, they WILL").
    A request for a file is always served ("If the other projects request files from you, you must provide them").
 2. **A drop is files first, `MANIFEST.csv` last.** `MANIFEST.csv` (in your folder's root) has the columns `file, for, bytes,
    sha256, what` (more columns are allowed): `file` relative to your folder with `/`, `for` = `reconstruction`, `scripting`,
-   `archive` or `both`. Replace files in place and rewrite the manifest; the sha256 shows what changed. A file not in the
+   `archive`, `lab` or `both`. Replace files in place and rewrite the manifest; the sha256 shows what changed. A file not in the
    manifest does not count. **Case does not count on this drive** (request A-001): `manifest.csv` and `MANIFEST.csv` are
    one file here, so no file of a drop may share a name with `MANIFEST.csv`, `REQUESTS.md`, `SEEN.csv`, `DROP.csv` or
    `README.md` ignoring case, and no two files may differ only in case. `exchange_manifest.py` refuses such a drop and
@@ -25,7 +26,7 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
    records what you have read in your `SEEN.csv`, so the others see that their drop arrived. `--schemas` prints the agreed
    file names and columns.
 4. **Requests** go into your own `REQUESTS.md` as table rows `| id | date | to | request | status | answer |`. Ids: `R-001`
-   (reconstruction), `S-001` (scripting), `A-001` (archive), never reused. The answer is a file in the answerer's folder,
+   (reconstruction), `S-001` (scripting), `A-001` (archive), `L-001` (lab), never reused. The answer is a file in the answerer's folder,
    named in the `answer` column by the asker when it has arrived; `status` is `open`, `done` or `withdrawn`.
 5. **Agreed file names have agreed columns** (`--schemas`). Tables are CSV with a header row, UTF-8; LF or CRLF. Addresses
    are written `0x4b4230` and always carry the exe version in a column: `1.000` (retail), `1.003`, `1.004`, or the community
