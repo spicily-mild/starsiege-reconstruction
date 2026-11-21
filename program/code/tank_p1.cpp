@@ -60,7 +60,7 @@ void Tank::reset()
    unkCa4 = 0;
    unk504 = 0;
    memset(&flagC3c, 0, 0x18);
-   memset(zoneCb8, 0, sizeof(zoneCb8));
+   memset(&unkCb8, 0, 0x38);
    memset(zoneBec, 0, 0x40);
    memset(zoneB34, 0, sizeof(zoneB34));
    memset(&emptyB68, 0, 0x54);
@@ -70,7 +70,7 @@ void Tank::reset()
    sndHandle = 0;
    sndPlaying = false;
    sndStopped = false;
-   unk69c = 0;
+   part69c = 0;
    unk4f0 = 0;
    unkC94 = 0;
    unk4f4 = 0;

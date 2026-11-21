@@ -55,9 +55,38 @@ class AimObj
 {
 public:
    virtual ~AimObj();
-   char   pad04[0x44 - 4];
+   char   pad04[0x30 - 4];
+   TMat3F *nodeXforms;                   // +0x30 (an array of 0x34-byte transforms, indexed by Vehicle +0x5c4)
+   char   pad34[0x44 - 0x34];
    char   flag44;                        // +0x44
+   char   pad45[0x54 - 0x45];
+   struct ShapeNode **nodes;             // +0x54 (an array of node pointers, indexed by Vehicle +0x5c4; probably inside a Vector at +0x48)
+   char   pad58[0x70 - 0x58];
+   struct Shape *shape;                  // +0x70 (findNode is a member of it, 0x615ddc)
+   char   pad74[0xa0 - 0x74];
+   TMat3F headXform;                     // +0xa0 (set to identity by the node set-up)
+   TMat3F &xformAt(int i) { return nodeXforms[i]; }   // GUESS name (an inline accessor in retail)
    void   sub_4bc124();
+   void   sub_61ffec(int n);             // GUESS 0.2 (called with 0 and with the node counter)
+};
+// a node transform of the shape instance: the same 13 dwords as a TMat3F, but retail copies it with one `rep movsd`, so it is a plain struct
+struct NodeXform { int flags; float m[9]; float p[3]; };
+struct Shape
+{
+   char pad00[4];
+   float radius;                         // +4 (GUESS 0.2)
+   Point3F center;                       // +8 (GUESS 0.2)
+   int findNode(const char *name);
+};   // 0x615ddc (retail name Shape::findNode)
+struct ShapeNode
+{
+   RMat3F *mat;                          // +0
+   RMat3F *parentMat;                    // +4 (of a child node: the matrix of its parent)
+   char    pad08[9 - 8];
+   char    flag9;                        // +9
+   char    pad0a[0x10 - 0xa];
+   ShapeNode *next;                      // +0x10 (a sibling chain)
+   ShapeNode *child;                     // +0x14
 };
 
 // A control axis (the objects at Vehicle +0x5b0..+0x5bc); functions 0x483d68, 0x483fa4, 0x4843b0, 0x4843e0, 0x484428. GUESS (0.2).
@@ -65,6 +94,9 @@ struct Axis
 {
    char   pad[0x44];
    float  value;                         // +0x44
+   float  scale;                         // +0x48 (GUESS 0.2: the gain the controls multiply the value with)
+   void   clear();                       // 0x430bd0 (GUESS 0.3: value = 0)
+   float  get();                         // 0x430bd8 (GUESS 0.3: updates from the device (0x484010), returns value)
 };
 struct IntRef
 {
@@ -86,9 +118,11 @@ public:
    int   id;                             // +0x04 (the lookup 0x49aacc compares it with the vehicle id)
    char  pad08[0x0c - 0x08];
    char  noSim;                          // +0x0c (GUESS 0.2: set -> the per-step client/ghost/aim work is skipped)
-   char  pad0d[0x54 - 0x0d];
+   char  pad0d[0x48 - 0x0d];
+   Point3F pos48;                        // +0x48 (GUESS 0.2: passed by value to the setup of the embedded object at Vehicle +0x518)
    float unk54;                          // +0x54 (passed to the navigator setup; a float: retail pushes it from memory)
-   char  pad58[0x110 - 0x58];
+   float unk58;                          // +0x58 (the mass: passed to the mass setter)
+   char  pad5c[0x110 - 0x5c];
    char  smooth;                         // +0x110 (GUESS 0.3: 0 = the aim angles jump to their targets, else they ease by aimRate)
    char  pad111[0x118 - 0x111];
    int   numSlots;                       // +0x118
@@ -101,6 +135,9 @@ public:
    short slotsTail[6];                   // +0x18c
    int   soundId;                        // +0x1a0 (GUESS 0.3: the id of the vehicle's looping sound; -1: none)
 };
+
+// the global Vector<int> of the second Tank file (retail 0x71e494; defined in tank_p2.cpp, its static constructor/destructor are 0x432ae0/0x432af0)
+extern Vector<int> tankDamageLists;
 
 // Retail: a global Vector of the Tank definitions (0x71e484 count, 0x71e490 array; its static constructor
 // and destructor are in the end block of the file). GUESS name.
@@ -119,13 +156,29 @@ struct HercImage
    HercImage();                          // 0x481f34
    char   pad00[0x58];
    TMat3F xform;                         // +0x58
-   char   pad8c[0x234 - 0x8c];
+   char   pad8c[0x224 - 0x8c];
+   char   flag224;                       // +0x224 (GUESS 0.2)
+   char   pad225[0x234 - 0x225];
    int    unk234;                        // +0x234
    char   pad238[0x2e4 - 0x238];
 };
 
 float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
 
+struct Sub518 { char pad[0x78]; void sub_46d460(AimObj *o, bool b, Point3F v, float f); };   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
+struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity)
+{
+   char    pad00[0x94];
+   TMat3F  xf94;                         // +0x94
+   char    pad_c8[0x194 - 0x94 - sizeof(TMat3F)];
+   Point3F vel194;                       // +0x194
+   char    pad1a0[0x308 - 0x1a0];
+   float   t308;                         // +0x308
+};
+struct ShapeDef { char pad[0xc0]; int count; };         // +0xc0
+struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
+struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
+struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
 {
 public:
@@ -162,12 +215,14 @@ public:
    AimData aimBlock;                     // +0x45c (0x1c B; the aim vector, see updateAimVector)
    TMat3F xform;                         // +0x478 (its translation at +0x28 = +0x4a0)
    TMat3F xform2;                        // +0x4ac (copied into the camera query reply)
-   char   pad4e0[0x4ec - 0x4e0];
+   Point3F eyePos;                       // +0x4e0 (GUESS 0.3: the eye/camera offset the eye transform is built with)
    bool   controlled;                    // +0x4ec (a char: retail tests it with cmp byte ptr)
    char   pad4ed[0x4f0 - 0x4ed];
    float  unk4f0, unk4f4, unk4f8, unk4fc, unk500;   // +0x4f0..+0x500
    int    unk504;                        // +0x504
-   char   pad508[0x594 - 0x508];
+   char   pad508[0x518 - 0x508];
+   Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
+   ShapeHdr *hdr590;                     // +0x590 (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
    AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
    HercImage *image;                     // +0x598
    char   pad59c[0x5b0 - 0x59c];
@@ -175,15 +230,28 @@ public:
    Axis  *axisB;                         // +0x5b4
    Axis  *axisC;                         // +0x5b8
    Axis  *axisD;                         // +0x5bc
-   char   pad5c0[0x5d0 - 0x5c0];
+   char   pad5c0[4];
+   int    nodeIndex;                     // +0x5c4 (GUESS 0.3: the index of the vehicle's node/transform in the obj594 arrays)
+   char   pad5c8[0x5d0 - 0x5c8];
    BitSet32 flags5d0;                    // +0x5d0
    BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
    char   pad5dc[0x604 - 0x5dc];
    int    unk604;                        // +0x604
-   char   pad608[0x69c - 0x608];
-   int    unk69c;                        // +0x69c
-   char   pad6a0[0x728 - 0x6a0];
+   char   pad608[0x648 - 0x608];
+   Point3F v648;                         // +0x648 (GUESS 0.2: a direction the vehicle keeps normalised)
+   char   pad654[0x660 - 0x654];
+   int    unk660;                        // +0x660 (the first index of the damage lookup table)
+   int    unk664;                        // +0x664
+   Vector<int> *unk668;                  // +0x668 (points at a global Vector in the Tank file)
+   char   pad66c[0x67c - 0x66c];
+   char   *unk67c;                       // +0x67c (the damage lookup table, indexed by part minus unk660)
+   char   pad680[0x69c - 0x680];
+   Part69c *part69c;                     // +0x69c
+   TMat3F xform6a0;                      // +0x6a0 (GUESS 0.3: the base transform of the part)
+   char   pad6d4[0x714 - 0x6a0 - sizeof(TMat3F)];
+   BitSet32 flags714;                    // +0x714 (bit 0x8000 tested by setMode: GUESS 0.2)
+   char   pad718[0x728 - 0x718];
    short  slotCopy[1];                   // +0x728 (VehicleDef::slots are copied here)
    char   pad72a[0x9ac - 0x72a];
    float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
@@ -202,14 +270,14 @@ public:
    virtual bool onAdd();
    virtual void onRemove();
    virtual void onDeleteNotify(SimObject *);
-   virtual void vfunc55();
+   virtual void setMode(int newMode);    // slot 55 (GUESS 0.3, Tank 0x432328)
    virtual void vfunc56();
    virtual void setPowered(bool on);       // slot 57 (retail name Vehicle::setPowered)
-   virtual void vfunc58();
-   virtual void vfunc59();
+   virtual void vfunc58(const Point3F *v);   // slot 58 (Tank 0x4324f0)
+   virtual void vfunc59();               // slot 59 (Tank 0x43296c; builds the damage lookup)
    virtual void initShapeNodes();        // slot 60 (retail name Vehicle::initShapeNodes)
    virtual int vfunc61();
-   virtual void vfunc62();
+   virtual void getEyeTransform(TMat3F *out);   // slot 62 (Tank 0x430df4; scripting-table name)
    virtual void *vfunc63();
    virtual void setVehicleType(int id);  // slot 64 (retail name Vehicle::setVehicleType, scripting tables)
    virtual bool vfunc65();
@@ -217,13 +285,15 @@ public:
    virtual void initialize();            // slot 67 (retail name Vehicle::initialize, scripting tables)
    virtual void vfunc68();
    virtual void updateAimVector();       // slot 69 (retail name Vehicle::updateAimVector, scripting tables)
-   virtual void vfunc70();
-   virtual void vfunc71();
-   virtual void vfunc72();
+   virtual void setAimFromVector(const Point3F *v);   // slot 70 (Tank 0x430940; scripting-table name)
+   virtual void getMountPosition(int mount, Point3F *out);   // slot 71 (retail: Vehicle 0x470218; scripting-table name)
+   virtual Point3F getEyePosition();     // slot 72 (Tank 0x430cc4; scripting-table name)
    virtual void vfunc73();
    virtual void vfunc74();
    virtual void vfunc75();
    virtual void vfunc76();
+   void   sub_46cd58();                  // 0x46cd58 (GUESS 0.1)
+   void   buildDamageLookup(int a, int b, bool c);   // 0x468950 (retail name Vehicle::buildDamageLookup)
    void   recalcMass();                  // 0x467ef8 (retail name Vehicle::recalcMass)
    void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
@@ -291,7 +361,7 @@ public:
    char   padc39[3];
    char   flagC3c;                       // +0xc3c (memset by reset: 0x18 B from here)
    char   padc3d[7];
-   int    unkC44;                        // +0xc44
+   float  unkC44;                        // +0xc44 (a float: sub_430f70 compares the turn input with it)
    char   flagC48;                       // +0xc48
    char   padc49[3];
    int    unkC4c;                        // +0xc4c
@@ -308,7 +378,16 @@ public:
    char   flagCac;                       // +0xcac
    char   padcad[3];
    float  unkCb0, unkCb4;                // +0xcb0 and +0xcb4: the target angles (aimStep eases aimVec.x towards unkCb0 and unkC88 towards unkCb4)
-   char   zoneCb8[0x38];                 // +0xcb8 .. 0xcf0
+   // +0xcb8 .. 0xcf0 (reset clears it as one block: memset(&unkCb8, 0, 0x38); the members are named from setMode and sub_432790)
+   float   unkCb8;
+   Point3F vCbc;                         // +0xcbc
+   Point3F vCc8;                         // +0xcc8 (0, 0, 1 after sub_432790)
+   float   padCd4;
+   float   unkCd8;                       // +0xcd8 (GUESS 0.3: the time of the last ghost correction)
+   float   padCdc;
+   float   unkCe0;                       // +0xce0 (-1000 after sub_432790)
+   char    padCe4[0xcf0 - 0xce4];
+
    Tank();                               // 0x42ed88
    Tank(int type, int control);          // 0x42edd4
    ~Tank();                              // 0x42ee70
@@ -323,14 +402,16 @@ public:
    void   sub_434bf0();
    void   sub_432cd8();
    void   sub_430f70();
+   float  sub_430eac();                  // 0x430eac (GUESS 0.2: the eased turn when the turn control is released)
+   void   sub_431064();                  // 0x431064 (GUESS 0.2: builds the eye transform and normalises it; mode 1: follows the part, else orbitCamera)
+   void   sub_431414(ShapeHdr2 *o);      // 0x431414 (GUESS 0.2: sets the image flag at +0x224 when a point is near the eye)
    void   sub_4336e8();
    bool   sub_434434(const SimEvent *ev);
    bool   sub_471854(const SimEvent *ev);   // a Vehicle member in retail
    bool   sub_475b18(const SimEvent *ev);   // a Vehicle member in retail
-   void   sub_431064();
    bool   sub_432a80(SimQuery *q);
    float  sub_471734();   // a Vehicle member in retail
-   void   sub_432790();
+   void   sub_432790();                  // 0x432790 (GUESS 0.3: sets up the bounding box, flags and mass from the definition)
    void   sub_435478();
    void   aimStep();                     // 0x42f278 (GUESS 0.3: eases the turret/aim angles, ends with the virtual at slot 69)
    void   soundStart();                  // 0x42fa44 (GUESS 0.3: start the looping vehicle sound)
@@ -352,5 +433,17 @@ public:
    bool   onSimCameraQuery(SimCameraQuery *q);           // 0x430730 (processQuery case 0x400)
    bool   onSimObjectTransformQuery(SimQuery *q);        // 0x4308fc (processQuery case 0x401)
    virtual void loadSoundAnimEvents();                   // slot 66, 0x43080c
+   // ---- the middle of the Tank sources (tank_p2*.cpp) ----
+   virtual void updateAimVector();                       // slot 69, 0x430918
+   virtual void setAimFromVector(const Point3F *v);      // slot 70, 0x430940
+   virtual Point3F getEyePosition();                     // slot 72, 0x430cc4
+   virtual void getEyeTransform(TMat3F *out);            // slot 62, 0x430df4
+   virtual void initShapeNodes();                        // slot 60, 0x431480
+   virtual void setMode(int newMode);                    // slot 55, 0x432328
+   virtual void vfunc58(const Point3F *v);               // slot 58, 0x4324f0
+   virtual void vfunc59();                               // slot 59, 0x43296c
+   virtual void getMountPosition(int mount, Point3F *out);   // slot 71, 0x432a30
+   virtual bool addForce(int ftype, const Point3F &vector, bool ignoreMass = false);   // SimMovement slot 53, 0x432a88
+   bool   sub_432a58(SimImageTransformQuery *q);                       // 0x432a58 (nothing calls it: GUESS 0.1)
 };
 #endif
