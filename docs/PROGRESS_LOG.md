@@ -2842,3 +2842,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   plugin's usage texts and range types, applyList, WeaponArray::command), evidence in each row; 0x41bfd0 `sendPlayerInfo` lowered to
   25 (the "sending player info 1 packet" string is 0x4202f0's). The rest reference only vtable or unrelated data and stay.
   Owner, same day: IDA Free's cloud decompiler is fine (pending question 2 closed; new cheap item).
+- **Cheap list: check_state speed, closed by measurement (time only, no change).** Timed alone on 2026-11-20 (422 swaps): stage-3
+  retail relink 20 s, placement check 4 s, M4 relink of all swaps 15 s. Caching the delinked library parts (the item's idea) could
+  save at most part of the 20 s of a run of several minutes, whose rest is the incremental C++ builds and the status sync; a stale
+  cache in the gate is not worth that. The tool is unchanged.
+- **Cheap list state:** left only `in_1004` unknowns (1.004 paused) and the IDA Free second opinion (needs the owner's My Hex-Rays
+  account first: download and cloud decompiler both require it).

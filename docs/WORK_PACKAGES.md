@@ -130,8 +130,7 @@ them, not only when cheap work is asked for. Mark new items when found.
 | item | what | check |
 |---|---|---|
 | `in_1004` unknowns (1.004 is paused: do only with the owner's go) | 40 rows `unknown`: data rows (no retail address, or addresses such as 0x6b3764 with no 1.004 pair) and functions without a 1.004 pair; they need a data compare by hand. **Trap (2026-11-20):** do not rerun `diff_1004.py` after new function starts: it re-pairs by the current function list, loses pairs (36 rows changed, `differs` -> `unknown` for SimTerrain::processEvent) and was reverted | row filled or reason given |
-| IDA Free second opinion (owner's OK 2026-11-20: the cloud decompiler is fine) | install IDA Free, load retail 1.000, export the decompiler output for the functions that stopped at the stop rule (blockers.csv, DIFF lists of the class runs) and compare with Ghidra's; send only the retail 1.000 exe (no recon/, tribes/) | output stored under data/, a count of functions where it reads differently |
-| check_state speed | time only, NOT a token saver: cache the delinked library parts. Leave it for a cheap-work day | same verdict lines, time measured |
+| IDA Free second opinion (owner's OK 2026-11-20: the cloud decompiler is fine) | **needs the owner first:** IDA Free and its cloud decompiler need a My Hex-Rays account (Hex-Rays FAQ, 2026-11-20); the owner downloads the Linux `.run` installer into `data/tools/` and signs in. Then: install IDA Free, load retail 1.000, export the decompiler output for the functions that stopped at the stop rule (blockers.csv, DIFF lists of the class runs) and compare with Ghidra's; send only the retail 1.000 exe (no recon/, tribes/) | output stored under data/, a count of functions where it reads differently |
 
 ## 4. Noted, not packaged
 | item | what | when |
