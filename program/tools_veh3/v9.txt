@@ -1,0 +1,14 @@
+@@ old
+void Vehicle::aiTick(float dt)
+{
+   if (unk6b4810 != 0.0f)
+@@ top
+void Vehicle::aiTick(float dt)
+{
+   IssueOrderEvent ev;
+   if (unk6b4810 != 0.0f)
+@@ topc
+void Vehicle::aiTick(float dt)
+{
+   IssueOrderEvent ev(true, ORD_Attack, 0, 0, 0);
+   if (unk6b4810 != 0.0f)

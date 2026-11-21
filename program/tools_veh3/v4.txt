@@ -1,0 +1,21 @@
+@@ old
+      if (getType() & 0x200)
+         r = team428;
+      else if (getType() & 0x800000)
+         r = team360;
+@@ mask
+      if (getType().mask() & 0x200)
+         r = team428;
+      else if (getType().mask() & 0x800000)
+         r = team360;
+@@ testc
+      if (getType().test(0x200) != 0)
+         r = team428;
+      else if (getType().test(0x800000) != 0)
+         r = team360;
+@@ localbs
+      BitSet32 t = getType();
+      if (t & 0x200)
+         r = team428;
+      else if (t & 0x800000)
+         r = team360;

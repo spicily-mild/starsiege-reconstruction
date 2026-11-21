@@ -1,0 +1,59 @@
+@@ old
+      unsigned char r = 0;
+      if (getType() & 0x200)
+         r = team428;
+      else if (getType() & 0x800000)
+         r = team360;
+      return r;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+@@ u32ret
+      unsigned char r = 0;
+      if (getTypeBits() & 0x200)
+         r = team428;
+      else if (getTypeBits() & 0x800000)
+         r = team360;
+      return r;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+   UInt32 getTypeBits() { return type; }
+@@ two
+      unsigned char r = 0;
+      BitSet32 a = type;
+      if (a & 0x200)
+         r = team428;
+      else
+      {
+         BitSet32 b = type;
+         if (b & 0x800000)
+            r = team360;
+      }
+      return r;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+@@ cast
+      unsigned char r = 0;
+      if ((UInt32)getType() & 0x200)
+         r = team428;
+      else if ((UInt32)getType() & 0x800000)
+         r = team360;
+      return r;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+@@ testplain
+      unsigned char r = 0;
+      if (getType().test(0x200))
+         r = team428;
+      else if (getType().test(0x800000))
+         r = team360;
+      return r;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+@@ early
+      if (getType() & 0x200)
+         return team428;
+      if (getType() & 0x800000)
+         return team360;
+      return 0;
+   }
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)

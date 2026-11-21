@@ -187,7 +187,7 @@ bool Vehicle::loadTargetPartAI(const char *name)
 }
 
 // 0x47cd94 (retail name Vehicle::loadManeuverAI): the net named at data+0xd0, kept at +0x76c; binds the 30 maneuver states
-bool Vehicle::loadManeuverAI(const char *name, int unused)
+bool Vehicle::loadManeuverAI(const char *name)
 {
    if (obj9c4 == 0)
       return false;

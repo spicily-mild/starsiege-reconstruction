@@ -32,7 +32,24 @@ struct WeaponList
 };
 struct Weapon;
 struct WeaponGroup { char pad[0x10]; bool isMember(int i); void setMember(int i, bool b); };   // 0x496db0, 0x496d88 (Weapon.h)
-struct Obj9c4 { char pad[0x20]; char *name; char pad24[0x10c - 0x24]; float f10c; };   // what +0x9c4 points to (veh2: +0x10c is read by the fire spreading)
+class SimVolume;
+// veh3 (GUESS 0.3: the AI pilot record that Vehicle +0x9c4 points to; +0x9bc is its id): found by id in the global list 0x74c0ac or, for ids 1..15, in the table 0x74c16c.
+// +0x34 names a volume file that is opened once (the SimVolume is kept at +0x38); +0x104..+0x114 scale the AI reaction timers, +0xf4 is handed to the weapons.
+struct Obj9c4 { char pad[0xc]; int id; char pad10[0x20 - 0x10]; char *name; char pad24[0x34 - 0x24]; char *volName; SimVolume *vol; char pad3c[0xf4 - 0x3c]; float f0f4;
+                char padf8[0x104 - 0xf8]; float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
+struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the global Vector at 0x74c0ac (8 B)
+struct PilotTable { char pad[0x140]; int count; char pad144[0x14c - 0x144]; Obj9c4 **list; Obj9c4 *find(int id); };   // 0x74c16c (the find function is 0x556cdc; GUESS 0.2)
+extern PilotTable pilotTable;                               // 0x74c16c
+extern Vector<PilotRef> pilotList;                          // 0x74c0ac (count), array at +0xc
+// the generator at 0x71f464 (getInt = 0x645938, as vehicleOrders.h) and its inline float form
+class RandomGen
+{
+public:
+   unsigned getInt();
+   float getFloat(float lo, float hi) { float range = hi - lo; return getInt() * 2.3283064e-10f * range + lo; }   // GUESS inline (retail: fild qword of the unsigned, * 2^-32 * (hi - lo) + lo; the difference sits in a stack temporary)
+};
+extern RandomGen globalRandom;
+// (the reaction timers at Vehicle +0x878.. are Tribes DeltaTimers (timer.h; set 0x55dd84, reset 0x55dda4, update 0x55ddb0, operator bool = the trip bits): veh3 found them)
 // Order type masks (copied from vehicleOrders.h; GUESS names)
 enum VehicleOrderType
 {
@@ -40,6 +57,12 @@ enum VehicleOrderType
    ORD_ZigZag = 0x200, ORD_Acknowledge = 0x400, ORD_MakeLeader = 0x4000000, ORD_HoldFire = 0x8000000, ORD_HoldPosition = 0x10000000,
    ORD_Cloak = 0x20000000, ORD_UseActiveRadar = 0x40000000, ORD_ShutDown = 0x80000000
 };
+extern double unk6b4810;                  // 0x6b4810 (veh3 GUESS 0.1: a double the AI tick compares with 0)
+extern bool missionStarted;               // 0x6b764c (as tank_p.h)
+extern bool unk6c5b04;                    // 0x6c5b04 (as tank_p.h)
+extern bool unk6c5b12;                    // 0x6c5b12 (veh3 GUESS 0.1: voice sounds enabled)
+int  sub_4194c4(char team);               // 0x4194c4 (veh3 GUESS 0.2: 1, 2, 4, 8 -> 0, 1, 2, 3; else -1)
+extern char hostileMask[];                // 0x71e074 (veh3 GUESS 0.2: per team index the teams that are hostile to it)
 class Vehicle;
 void __cdecl executeVehicleScript(Vehicle *v, int argc, const char *name, const char *a, const char *b);   // 0x47868c (cdecl; vehicleEvent__executeScript, GUESS signature; as vehicleOrders.h)
 void sub_4bd0d0(SimObject *o, Point3F *out);   // 0x4bd0d0 (GUESS 0.2: the position of an object)
@@ -75,6 +98,7 @@ public:
    }
    void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }                                // Weapon.h
    float getReloadTime();                // 0x499ff4 (Weapon.h)
+   bool  sub_499204(Vehicle *v, struct Obj604 *target, Point3F *out, int zero, int part);   // 0x499204 (veh3 GUESS 0.2: finds an aim point on the target for the mount)
    void  setNextFireTime(float t) { nextFireTime = t; }   // GUESS name (an inline in retail: the value goes through a stack temporary)
 };
 struct WeaponMount { char pad00[0xc8]; Weapon *weapon; char padcc[0x138 - 0xcc]; };   // 0x138-byte element of WeaponArray::mounts (Weapon.h, GUESS names)
@@ -92,6 +116,7 @@ public:
    void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
    WeaponGroup *getGroup(int i);         // 0x4965e8 (Weapon.h)
    void   writeIds(BitStream *s);        // 0x495f30
+   void   updateEffects(float arg);   // 0x497230 (Weapon.h has (int, int, float): the retail callers load no edx/ecx, so this stub declares the float only)
    void   writeAmmo(BitStream *s);       // 0x495b2c
    void   readIds(BitStream *s);         // 0x495f6c
    void   readAmmo(BitStream *s);        // 0x495bac
@@ -194,6 +219,7 @@ struct Navigator
    char   pade8[0x195 - 0xe8];
    char   flag195;                       // +0x195 (set to the same value navInit was given)
    void   sub_429e54(int a, int b);      // 0x429e54 (tank4 GUESS 0.2)
+   void   sub_42d834(bool b);            // 0x42d834 (veh3 GUESS 0.2: set by aiTick from the zigzag output / true)
    int    getManeuver() { return maneuver; }   // inline in retail (tank4 GUESS: sub_432cd8 reloads the navigator pointer for each)
    NavTarget *getTarget() { return target78; }
 };
@@ -222,7 +248,10 @@ public:
    float turn7c;                         // +0x7c (tank4 GUESS 0.2: turn rate terms of sub_43372c)
    char  pad80[0x88 - 0x80];
    float turn88, turn8c;                 // +0x88, +0x8c
-   char  pad90[0x110 - 0x90];
+   char  fireNet[0x20];                  // +0x90 (veh3: the names of the four .ai nets, passed by loadAIData)
+   char  targetPartNet[0x20];            // +0xb0
+   char  maneuverNet[0x20];              // +0xd0
+   char  retreatNet[0x20];               // +0xf0
    char  smooth;                         // +0x110 (GUESS 0.3: 0 = the aim angles jump to their targets, else they ease by aimRate)
    char  pad111[0x118 - 0x111];
    struct { int count; int getCount() { return count; } } slotList;   // +0x118 (the slot count; read through an inline member in retail: write() takes the address first)
@@ -310,21 +339,30 @@ struct ToggledSystem                                   // at Vehicle +0x3fc (ret
 };
 struct Obj9c8 { char pad[8]; void sub_54cf3c(Net::GhostManager *gm, DWORD mask, BitStream *stream); void sub_54cf98(Net::GhostManager *gm, BitStream *stream, bool initial); };   // 0x54cf98 (the reader twin)   // 0x54cf3c (GUESS 0.2: packs the state of the embedded object at +0x9c8)
 struct ToggleB { int pad0; bool v; char pad5[3]; void sub_40dacc(bool b); };   // the object at Vehicle +0xad0 (GUESS 0.2: a flag byte at +4; 0x40dacc sets it)
+class Vehicle;
+struct Part60 { char pad[0x5c]; void sub_54d938(Vehicle *v, int zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
+struct PartBC { char pad[0x10]; void sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
+struct FloatTarget { char pad[0xb4]; float f0b4; };
 struct Sub0a04                                          // the object at Vehicle +0xa04 (GUESS 0.2, size unknown beyond +0xd4)
 {
    IntRef ref;                                         // +0
-   char   pad04[0x30 - 4];
+   char   pad04[0x20 - 4];
+   float  f20;                                         // +0x20 (vehicle +0xa24: veh3, passed to the helper 0x40e204)
+   char   pad24[0x30 - 0x24];
    char   f30;                                         // +0x30 (vehicle +0xa34: read by unpackUpdate)
    char   pad31;
    char   f32;                                         // +0x32 (vehicle +0xa36)
    char   pad33[0x3c - 0x33];
    char   f3c, f3d, f3e;                               // +0x3c.. (set by packUpdate when mask & 0x200)
-   char   pad3f[0xcc - 0x3f];
+   char   pad3f[0x60 - 0x3f];
+   Part60 p60;                                         // +0x60 (vehicle +0xa64, veh3 GUESS 0.2)
+   PartBC pbc;                                         // +0xbc (vehicle +0xac0)
    ToggleB tgl;                                        // +0xcc (vehicle +0xad0; tgl.v = +0xad4 is a bool: retail passes the byte to writeFlag unchanged)
    float  sub_46565c();                                // 0x46565c (GUESS 0.2: returns a 0..1 float)
    void   sub_4662f8(BitStream *stream, int a, int c, int b);   // 0x4662f8 (retail pushes the last two arguments in the order 7, 5)
    void   sub_466438(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin)
    void   sub_465704(bool a, int b, float c);          // 0x465704 (GUESS 0.1)
+   float  getTargetF() { return ref.p ? ((FloatTarget *)ref.p)->f0b4 : 0.0f; }   // inline in retail (GUESS: reads +0xb4 of what the pointer at +0 refers to)
    void   markAll() { f3c = f3d = f3e = 1; }          // inline in retail (lea eax,[this]; mov dl,1; three byte stores)
 };
 
@@ -338,13 +376,52 @@ struct MountAI                           // one record per weapon mount (0x38 B;
    float  weaponLock;                    // +0x20 ("Weapon Lock")
    float  weaponReady;                   // +0x24 ("Weapon Ready")
    float  fire;                          // +0x28 ("Fire")
-   char   pad2c[0x34 - 0x2c];
+   char   pad2c[0x30 - 0x2c];
+   char   hasAim;                        // +0x30 (veh3 GUESS 0.3: the weapon found an aim point)
+   char   pad31[0x34 - 0x31];
    BayesNetInstance *net;                // +0x34
 };
 struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh2 GUESS 0.2: the controlling/target object: a SimMovement, its position is read, +0x48 type bits)
 {
+   char   pad1fc[0x360 - 0x1fc];
+   unsigned char team360;                // +0x360 (veh3 GUESS 0.2: a side/team bit mask of the non-vehicle objects (type bit 0x800000))
+   char   pad361[0x428 - 0x361];
+   unsigned char team428;                // +0x428 (the same for vehicles (type bit 0x200); Vehicle +0x428 is this value)
+   unsigned char getSide()               // inline in retail (GUESS name)
+   {
+      unsigned char r = 0;
+      BitSet32 a = type;
+      if (a & 0x200)
+         r = team428;
+      else
+      {
+         BitSet32 b = type;
+         if (b & 0x800000)
+            r = team360;
+      }
+      return r;
+   }
    BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
    void    sub_46963c(int controlType, int a);   // 0x46963c (GUESS 0.1)
+};
+// retail RTTI IssueOrderEvent (52 B, base SimEvent; a copy of vehicleOrders.h, which cannot be included here because it declares its own Vehicle)
+class IssueOrderEvent : public SimEvent
+{
+public:
+   bool  playSound;      // +0x20
+   int   order;          // +0x24
+   int   targetId;       // +0x28
+   void *param;          // +0x2c
+   int   speed;          // +0x30
+   IssueOrderEvent() { type = 0x464; }
+};
+// 0x1c B: a Timer plus a started flag at +0x18 (inline pair in retail; the copies 0x47b080/0x47b08c belong to the helper set of this file). GUESS 0.3.
+struct RunTimer
+{
+   Timer t;
+   bool  started;
+   void   reset();            // 0x47b080 (not expanded inline in retail: a call; the copies are in the helper set of each Vehicle file)
+   double getElapsed();       // 0x47b08c
 };
 class Vehicle : public SimMovement
 {
@@ -396,7 +473,8 @@ public:
    char   pad20e[0x210 - 0x20e];
    int    mode;                          // +0x210 (0: normal, 1 and 2: other modes)
    int    unk214;                        // +0x214 (tank4 GUESS 0.2: compared with a global by sub_432cd8)
-   char   pad218[0x220 - 0x218];
+   char   pad218[0x21c - 0x218];
+   int    id21c;                         // +0x21c (veh3 GUESS 0.2: an object id; the container query results are read through it)
    union { char zone220[0x14];           // +0x220 (memset by reset)
            struct { char pad220[0xc]; IntPair lastAim; } ctl; };   // tank3: +0x22c (the last quantised aim and turn values sent: a Point2I, GUESS 0.3)
    Obj234 obj234;                        // +0x234 (0xc0 B; tank3: only the two members setVehicleType calls)
@@ -410,7 +488,8 @@ public:
    char   pad31c[0x32d - 0x31c];
    char   idString[0x338 - 0x32d];       // +0x32d (the id as text, passed to the scripts)
    char  *name338;                       // +0x338 (vehicle-p3: a name string written by write(), writeCharString; GUESS 0.3)
-   char   scriptA[0x344 - 0x33c];        // +0x33c (script event names, GUESS)
+   char   pad33c[0x340 - 0x33c];
+   char   scriptA[0x344 - 0x340];        // +0x340 (script event names, GUESS; the attack announcement passes +0x340)
    char   scriptB[0x350 - 0x344];        // +0x344
    char   pad350[0x358 - 0x350];
    char   scriptC[0x388 - 0x358];        // +0x358 (veh2: the script name passed to executeVehicleScript with the target id, GUESS 0.2)
@@ -473,7 +552,7 @@ public:
    short  slotCopy[1];                   // +0x728 (VehicleDef::slots are copied here)
    char   pad72a[0x750 - 0x72a];
    BitSet32 flags750;                    // +0x750 (veh2: bit 0x8000000 skips the fire AI, GUESS 0.2)
-   char   pad754[0x764 - 0x754];
+   Vector<Order *> orders;               // +0x754 (veh3: as vehicleOrders.h; count, max, block, array +0x760)
    // ---- the AI state floats (veh2: the names are the state names the four .ai nets are bound to by loadFireAI/loadTargetPartAI/loadManeuverAI/loadRetreatAI,
    // 0x47c9d8-0x47d2c8; the member names are GUESSES 0.4, the offsets are the bound addresses). Several nets bind the same float.
    float  ai_zigzag;                     // +0x764
@@ -491,11 +570,21 @@ public:
    float  ai_Veteran, ai_Rookie, ai_retreat;                   // +0x7e8..+0x7f0
    float  ai_Left, ai_Right, ai_Straight;                      // +0x7f4..+0x7fc
    float  ai_targetLeftBody, ai_targetRightBody, ai_targetBody, ai_targetWeapon, ai_targetRandom;   // +0x800..+0x810
-   char   pad814[0x82c - 0x814];
+   char   pad814[0x828 - 0x814];
+   int    targetPart;                    // +0x828 (veh2/veh3: the part index aiChooseTargetPart picked)
    MountAI *mountAI;                     // +0x82c (a new[] array with one 0x38-byte record per weapon mount)
-   char   pad830[0x9ac - 0x830];
+   char pad830[0x86c - 0x830];
+   Point3F aimCenter;                    // +0x86c (veh3 GUESS 0.3: the mean aim point of the mounts, or the target position)
+   DeltaTimer aiTimer[7];                // +0x878..+0x8e8 (veh3 GUESS 0.3: aiTick: 0 target, 1 target part + maneuver pick, 2 fire, 3 visibility, 4 (set only), 5 nearby targets, 6 maneuver)
+   RunTimer timer8e8;                    // +0x8e8 (0x1c B: a Timer and a started flag; reset 0x47b080, getElapsed 0x47b08c)
+   char pad904[0x94c - 0x904];
+   Timer  timer94c;                      // +0x94c (0x18 B)
+   char pad964[0x96c - 0x964];
+   float  f96c, f970;                    // +0x96c, +0x970 (veh3: the sound/voice intervals compared with timer94c)
+   char pad974[0x9ac - 0x974];
    float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
-   int    unk9b8;
+   char   unk9b8;                        // +0x9b8 (a flag byte: no pilot AI when set)
+   char   pad9b9[3];
    int    unk9bc;                        // +0x9bc (vehicle-p3: written by write())
    char  *str9c0;                        // +0x9c0 (vehicle-p3: a string read by the initial unpackUpdate; GUESS 0.2)
    struct Obj9c4 *obj9c4;
@@ -564,6 +653,16 @@ public:
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
    // veh2: the AI net loaders (0x47c9d8-0x47d2c8; retail names, scripting tables) and the other members of the file before the net file (GUESS names 0.2)
    bool   aiArtilleryFire();                     // 0x479954 (retail name Vehicle::aiArtilleryFire)
+   void   setPilotId(int id);                    // 0x47b0a8 (veh3 GUESS 0.3: stores the pilot id +0x9bc; loads the AI data when the vehicle is in a manager)
+   Obj9c4 *loadAIData();                         // 0x47b0bc (retail name; returns the pilot record)
+   void   aiTick(float dt);                      // 0x47b56c (veh3 GUESS 0.3: the per-step AI/timer update, called from the Tank/Herc tick)
+   void   aiAcquireNearby();
+   void   aiUpdateAim();                         // 0x47bd10 (veh3 GUESS 0.3: the aim point of the weapons, sets the aim vector)
+   void   aiChooseTargetPart();                  // 0x47e1ac (veh2 GUESS)
+   void   aiUpdateManeuver();                    // 0x4ad060 (vehicleOrders.h)
+   void   popOrder();                            // 0x4ac798 (vehicleOrders.h)
+   bool   isFlag20() const { return flags5d8.test(0x20); }                     // 0x47ba48 (veh3 GUESS 0.3)
+   bool   sub_479fbc(int id);                    // 0x479fbc (veh3 GUESS 0.2: the id is in the vector at +0x984)
    void   aiFire();                              // 0x47c498 (GUESS name 0.3: the per-step fire AI of the weapon mounts)
    void   aiSetRange();                          // 0x47c638 (GUESS 0.3: the Range inputs of the fire nets)
    void   aiSetReady();                          // 0x47c6f4 (GUESS 0.3: the Weapon Lock inputs)
@@ -579,11 +678,11 @@ public:
    int    nextSameType(int mount);               // 0x47c8fc (GUESS 0.3: the next mount holding a weapon of the same type, -1: none)
    bool   loadFireAI(const char *name);          // 0x47c9d8
    bool   loadTargetPartAI(const char *name);    // 0x47cbc0
-   bool   loadManeuverAI(const char *name, int unused);   // 0x47cd94
+   bool   loadManeuverAI(const char *name);   // 0x47cd94 (veh3: the second int parameter veh2 had is not needed: the 4-byte local is the Resource)
    bool   loadRetreatAI(const char *name);       // 0x47d130
    void   pushOrder(Order *o);                   // 0x4ac760 (vehicleOrders)
    void   setTarget(SimObject *obj);             // 0x46f30c (vehicleOrders.h)
-   void   playOrderSound(int sound, int prio, float a, float b, int unk);   // 0x4799f8 (vehicleOrders.h)
+   bool   playOrderSound(int sound, int prio, float a, float b, int unk);   // 0x4799f8 (vehicleOrders.h)
    void   pushAttack(int tgt)                    // inline in retail (as vehicleOrders.h)
    {
       OrderAttack *o = new OrderAttack;

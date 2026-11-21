@@ -1,0 +1,7 @@
+start _Vehicle_aiAcquireNearby__0x47ba48: exact False, same size False, -S 95.9%, raw 73.7%
+round 1: 20 candidates
+  better: hoist_decl  exact False same size False -S 95.9 raw 76.3
+  better: inline_var  exact False same size False -S 96.4 raw 68.9
+round 2: 52 candidates
+round 3: 47 candidates
+best: inline_var -> exact False same size False -S 96.4 raw 68.9 (start -S 95.9 raw 73.7); body in recon/program/tools_veh3/perm_acq/best.cpp.txt

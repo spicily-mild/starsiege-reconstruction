@@ -1,0 +1,39 @@
+@@ old
+         if (o && (Obj604 *)this != o)
+         {
+            char otherSide = o->getSide();
+            char mySide = unk428;
+@@ a
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = o->getSide();
+            char mySide = unk428;
+@@ b
+         if (o && o != (Obj604 *)this)
+         {
+            char mySide = unk428;
+            char otherSide = o->getSide();
+@@ c
+         if (o && (SimObject *)this != o)
+         {
+            char otherSide = o->getSide();
+            char mySide = unk428;
+@@ d
+         if (o && o != (Obj604 *)this)
+         {
+            char otherSide = o->getSide();
+            char mySide = unk428;
+            bool h = isHostile(mySide, otherSide);
+            if (h && unk604 == 0 && !sub_479fbc(o->getId()) && !flags750.test(0x10000000) && !aiOutOfAmmo())
+            {
+               pushAttack(o->getId());
+               char buf[8];
+               itoa(o->getId(), buf, 10);
+               executeVehicleScript(this, 3, scriptA, idString, buf);
+               timer8e8.reset();
+               playOrderSound(0x16, 4, 0, 0, 0.6f);
+               break;
+            }
+         }
+         if (0)
+         {

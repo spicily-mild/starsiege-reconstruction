@@ -1,0 +1,14 @@
+@@ old
+         SimVolume *vol = new SimVolume;
+         obj9c4->vol = vol;
+         manager->addObject(vol);
+         obj9c4->vol->open(obj9c4->volName);
+@@ direct
+         obj9c4->vol = new SimVolume;
+         manager->addObject(obj9c4->vol);
+         obj9c4->vol->open(obj9c4->volName);
+@@ local2
+         SimVolume *vol;
+         obj9c4->vol = vol = new SimVolume;
+         manager->addObject(vol);
+         obj9c4->vol->open(obj9c4->volName);

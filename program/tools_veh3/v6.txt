@@ -1,0 +1,14 @@
+@@ old
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = ORD_Attack;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+@@ ctor
+         IssueOrderEvent ev(true, ORD_Attack, 0, 0, 0);
+@@@ recon/include/vehicle_p.h
+@@ old
+   IssueOrderEvent() { type = 0x464; }
+@@ ctor
+   IssueOrderEvent(bool snd, int ord, int tgt, void *p, int spd) { type = 0x464; playSound = snd; order = ord; targetId = tgt; param = p; speed = spd; }

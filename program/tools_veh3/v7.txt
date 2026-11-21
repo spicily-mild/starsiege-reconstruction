@@ -1,0 +1,22 @@
+@@ old
+      if (unk604 && !unk604->getType().test(0x10000))
+      {
+         flags5d8.clear(0x80);
+         IssueOrderEvent ev;
+@@ a
+      if (unk604 && !unk604->getType().test(0x10000))
+      {
+         IssueOrderEvent ev;
+         flags5d8.clear(0x80);
+@@ b
+      Obj604 *t = unk604;
+      if (t && !t->getType().test(0x10000))
+      {
+         flags5d8.clear(0x80);
+         IssueOrderEvent ev;
+@@ c
+      if (unk604 && !unk604->getType().test(0x10000))
+      {
+         flags5d8.clear(0x80);
+         SimEvent *pe;
+         IssueOrderEvent ev;

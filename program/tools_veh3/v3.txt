@@ -1,0 +1,9 @@
+@@ old
+void WeaponArray::updateEffects(int unused1, int unused2, float arg)
+@@ one
+void WeaponArray::updateEffects(float arg)
+@@@ recon/include/Weapon.h
+@@ old
+   void  updateEffects(int unused1, int unused2, float arg);   // 0x497230
+@@ one
+   void  updateEffects(float arg);   // 0x497230

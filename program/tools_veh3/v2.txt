@@ -1,0 +1,9 @@
+@@ old
+bool Vehicle::loadManeuverAI(const char *name, int unused)
+@@ one
+bool Vehicle::loadManeuverAI(const char *name)
+@@@ recon/include/vehicle_p.h
+@@ old
+   bool   loadManeuverAI(const char *name, int unused);   // 0x47cd94
+@@ one
+   bool   loadManeuverAI(const char *name);   // 0x47cd94
