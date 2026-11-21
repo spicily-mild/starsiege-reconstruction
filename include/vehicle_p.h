@@ -31,7 +31,7 @@ struct WeaponList
    unsigned char ids[12];
 };
 struct Weapon;
-struct WeaponGroup { char pad[0x10]; bool isMember(int i); void setMember(int i, bool b); int countMembers(); void clear(); void setCurrent(int i); int getCurrent(); };   // + veh5: 0x496dc4, 0x496dec, 0x496dfc, 0x496e14 (Weapon.h)   // 0x496db0, 0x496d88 (Weapon.h)
+struct WeaponGroup { char pad[0x10]; int mode; /* +0x10 (veh8; Weapon.h) */ bool isMember(int i); void setMember(int i, bool b); int countMembers(); void clear(); void setCurrent(int i); int getCurrent(); };   // + veh5: 0x496dc4, 0x496dec, 0x496dfc, 0x496e14 (Weapon.h)   // 0x496db0, 0x496d88 (Weapon.h)
 class SimVolume;
 struct SimDamageEvent;
 class SimPreLoadManager;
@@ -68,6 +68,8 @@ extern bool unk6c5b12;                    // 0x6c5b12 (veh3 GUESS 0.1: voice sou
 int  sub_4194c4(char team);               // 0x4194c4 (veh3 GUESS 0.2: 1, 2, 4, 8 -> 0, 1, 2, 3; else -1)
 extern char hostileMask[];                // 0x71e074 (veh3 GUESS 0.2: per team index the teams that are hostile to it)
 extern bool hudExtra;                     // 0x74d85c (veh5; as staticShape_p.h / tank_p1.cpp)
+extern int visibleDistance;               // 0x6c5b18 (veh8 GUESS 0.2: an int that divides the distance in getUpdatePriority)
+extern bool unk6c5b1c;                    // 0x6c5b1c (veh8 GUESS 0.1: set once sub_46ff84 has sent the 2-weapon group command)
 struct ShieldRec { char pad[0x18]; float f18; float f1c; };   // veh5 GUESS 0.2: what Vehicle +0xb08 points to (maximum and current value)
 struct ObjHazard { char pad[0x1fc]; unsigned char flags1fc; char pad1fd[0x20c - 0x1fd]; float f20c; bool notBit2() { return !(flags1fc & 2); } };   // veh5 GUESS 0.2: what an object with type bit 0x1000 is read as (+0x1fc bit 2, a float at +0x20c)
 struct Reporter { void report(SimManager *m, int victimId, SimObject *o); };   // 0x55302c (veh5; as staticShape_p.h: reports a kill to the HUD/score object at 0x74c13c)
@@ -169,6 +171,9 @@ public:
    void   writeSelection(StreamIO *s);   // 0x495e94
    void   removeAt(int i);               // 0x49720c (veh6; Weapon_p16.cpp)
    Weapon *getCurrentWeapon();           // 0x4965f8
+   void   resetCooldowns();              // 0x496c94 (veh8; Weapon.h)
+   bool   anyCooldownReady();            // 0x496ce4 (veh8; Weapon.h)
+   void   command(int id, float arg);    // 0x496f88 (veh8; Weapon.h has (int, int, float): the retail caller loads no ecx, so this stub declares the two arguments)
    void   nextInGroup();                 // 0x496774
    void   selectInitial();               // 0x4967e0
    Weapon *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (Weapon.h)
@@ -444,7 +449,10 @@ struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh
 struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
 struct C44 { char pad[8]; void sub_40d954(int id); };   // 0x40d954 (veh4 GUESS 0.1)
 struct C4c { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); };   // 0x40e37c (veh4 GUESS 0.1)
-struct Part60 { char pad00[0x44]; C44 o44; C4c o4c; int sub_54d5d0(); void sub_54de0c(int a, int b); void sub_54d938(Vehicle *v, int zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
+// the sensor contact list at Part60 +0x24 (Vehicle +0xa88; veh8 GUESS 0.3): a plain Vector layout (count, max, block, array at +0xc) of 0x20-byte contacts; no constructor, so Part60 stays trivial
+struct SensorEntry { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x20 - 0x19]; };
+struct SensorList { int count; int max; void *block; SensorEntry *array; SensorEntry *begin() { return array; } SensorEntry *end() { return array + count; } int size() { return count; } };
+struct Part60 { char pad00[8]; float sensorRange; /* +8 (Vehicle +0xa6c; veh8 GUESS 0.3: clamped to 0.01..1 when read from $hudPref::sensorRange) */ char pad0c[0x24 - 0xc]; SensorList contacts; char pad34[0x44 - 0x34]; C44 o44; C4c o4c; int sub_54d5d0(); void sub_54d5bc(int on); /* 0x54d5bc (veh8 GUESS 0.2: the setter of sub_54d5d0's value) */ void sub_54de0c(int a, int b); void sub_54d938(Vehicle *v, char zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
 struct PartBC { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); void sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
 struct FloatTarget { char pad[0xb4]; float f0b4; float f0b8; };   // +0xb8 (veh4 GUESS 0.2: added to the weapon mass by weaponMass)
 struct PackBuf { char pad[16]; void sub_466950(BitStream *stream, int a, int c, int b); };   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
@@ -503,6 +511,8 @@ struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh
    char   flag363;                       // +0x363 (veh4 GUESS 0.2: set by the vehicle that targets a static shape)
    char   pad364[0x428 - 0x364];
    unsigned char team428;                // +0x428 (the same for vehicles (type bit 0x200); Vehicle +0x428 is this value)
+   unsigned char getTeam() { return team428; }   // inline in retail (veh8 GUESS name: 0x46fd84 evaluates the argument through a stack temporary)
+   bool   isVehicleType() { BitSet32 a = type; return a & 0x200; }   // inline (veh8 GUESS)
    DWORD  getGhostId() { return netIndex; }   // veh5 GUESS 0.2 (+0x50: the ghost index the recorded target is written as)
    unsigned char getSide()               // inline in retail (GUESS name)
    {
@@ -520,7 +530,7 @@ struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh
    }
    BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
    void    sub_46963c(int controlType, int a);   // 0x46963c (GUESS 0.1)
-   int     sub_46fca4(int team);          // 0x46fca4 (veh4 GUESS 0.1: a Vehicle member, called for type bit 0x200)
+   int     sub_46fca4(int team);          // 0x46fca4 (veh4 GUESS 0.1: a Vehicle member, called for type bit 0x200; veh8: returns a name string, as an int here because the older callers store it in unk610)
    int     sub_454a78(int team);          // 0x454a78 (veh4 GUESS 0.1: a StaticShape member, called for type bit 0x20)
 };
 // retail RTTI IssueOrderEvent (52 B, base SimEvent; a copy of vehicleOrders.h, which cannot be included here because it declares its own Vehicle)
@@ -588,7 +598,7 @@ public:
    bool   ready;                         // +0x209 (set at the end of the initialisation, vfunc 67)
    bool   flag20a;                       // +0x20a (set for the vehicle the local player drives?)
    char   flag20b;                       // +0x20b (veh4 GUESS 0.3: the team marker is in the set 0xe)
-   char   pad20c;
+   char   flag20c;                       // +0x20c (veh8 GUESS 0.2: set by the vehicle that targets this one; sub_46fca4 and sub_46fd84 read it; Obj604 has the same byte)
    bool   flag20d;                       // +0x20d (vehicle-p3, GUESS 0.2: a flag packUpdate sends right after the controlled flag)
    char   pad20e[0x210 - 0x20e];
    int    mode;                          // +0x210 (0: normal, 1 and 2: other modes)
@@ -609,7 +619,7 @@ public:
    char   pad310[0x314 - 0x310];
    int    controlType;                   // +0x314 (0x800 = remote?)
    WeaponArray *weapons;                 // +0x318
-   char   pad31c[0x32c - 0x31c];
+   Vector<PairB> list31c;               // +0x31c (veh8 GUESS 0.2: count +0x31c, array +0x328; 8-byte elements, searched by sub_46fc4c (second word) and sub_46fc80 (first word))
    char   scriptsPending;                // +0x32c (veh4 GUESS 0.3: set until the script handler names are looked up: fire_vehicleScriptCallback)
    char   idString[0x338 - 0x32d];       // +0x32d (the id as text, passed to the scripts)
    char  *name338;                       // +0x338 (vehicle-p3: a name string written by write(), writeCharString; GUESS 0.3)
@@ -657,7 +667,9 @@ public:
    char   pad4ed[0x4f0 - 0x4ed];
    float  unk4f0, unk4f4, unk4f8, unk4fc, unk500;   // +0x4f0..+0x500
    float  unk504;                        // +0x504 (tank4: a float, the turn input; was int)
-   char   pad508[0x518 - 0x508];
+   char   pad508[0x514 - 0x508];
+   char   flag514;                       // +0x514 (veh8 GUESS 0.1: tested by sub_46f244: when clear the lock is dropped)
+   char   pad515[3];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
    Resource<ShapeHdr> hdr590;            // +0x590 (tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
    AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
@@ -676,7 +688,8 @@ public:
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
    PosCode pos5dc;                       // +0x5dc (0x28 B: three words, the last position code sent; tank3)
    struct Obj604 *unk604;                // +0x604 (veh2: an object with the type bits at +0x48, GUESS 0.2: the controlling player/client object)
-   char   pad608[0x610 - 0x608];
+   struct Obj604 *unk608;               // +0x608 (veh8 GUESS 0.2: the target the weapons were last locked/reset for; see sub_46f0ac, sub_46f1bc)
+   char   pad60c[0x610 - 0x60c];
    int    unk610;                        // +0x610 (veh4 GUESS 0.2: what the target object's member returned for this vehicle's team)
    char   pad614[0x61c - 0x614];
    float  f61c;                          // +0x61c (veh5 GUESS 0.2: a time the packet writer compares with the manager's time)
@@ -700,7 +713,9 @@ public:
    Point3F &hitPos() { return *(Point3F *)&f690; }         // veh6 (typed view of +0x690: the hit position relative to the vehicle)
    Part69c *part69c;                     // +0x69c
    TMat3F xform6a0;                      // +0x6a0 (GUESS 0.3: the base transform of the part)
-   char   pad6d4[0x714 - 0x6a0 - sizeof(TMat3F)];
+   char   pad6d4[0x710 - 0x6a0 - sizeof(TMat3F)];
+   char   flag710;                       // +0x710 (veh8 GUESS 0.2: the lock-on notice was sent for the current target)
+   char   pad711[3];
    BitSet32 flags714;                    // +0x714 (bit 0x8000 tested by setMode: GUESS 0.2)
    Vector<PairB> list718;                // +0x718 (vehicle-p3: count +0x718, array +0x724; elements of 8 bytes)
    short  slotCopy[1];                  // +0x728 (VehicleDef::slots are copied here)
@@ -769,6 +784,7 @@ public:
    virtual bool onAdd();
    virtual void onRemove();
    virtual void onDeleteNotify(SimObject *);
+   virtual float getUpdatePriority(CameraInfo *camInfo, DWORD updateMask, int updateSkips);   // slot 23 (SimNetObject; Vehicle 0x46eed0, veh8)
    virtual void setMode(int newMode);    // slot 55 (GUESS 0.3, Tank 0x432328)
    virtual void vfunc56();
    virtual void setPowered(bool on);       // slot 57 (retail name Vehicle::setPowered)
@@ -949,5 +965,18 @@ public:
    bool   isFlag4() const { return flags5d8.test(4); }       // inline in retail (tank3, GUESS name: the packUpdate tests show a bool-returning helper)
    bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
    bool   isPlayable() { return mode == 0 && !disabled; }   // inline in retail (the 0x49afbc test)
+   // ---- veh8 (0x46d6c4-0x4701c4; names GUESSES 0.1-0.3) ----
+   void   sub_46f0ac();                              // 0x46f0ac (veh8 GUESS 0.2: the weapons' cooldowns are reset and the locked target becomes the current one)
+   bool   sub_46f10c(Point3F *out);                  // 0x46f10c (veh8 GUESS 0.2: the target's position (stored in out when given) lies in front of the eye position)
+   bool   sub_46f1bc();                              // 0x46f1bc (veh8 GUESS 0.2: the current target is the locked one, the current weapon is ready and the target is in front)
+   bool   sub_46f244();                              // 0x46f244 (veh8 GUESS 0.2: lock-on test: a target that is not the locked one resets the lock; on the server's own manager the lock is kept while a weapon is ready and the target is in front, and a vehicle target (bit 0x200) is told once)
+   int    sub_46fca4(int team);                      // 0x46fca4 (veh8: the Vehicle member that Obj604::sub_46fca4 stands for; returns a name string, as an int because the older callers store it in unk610)
+   void   sub_46fb34(char friendly);                 // 0x46fb34 (veh8 GUESS 0.3: updates the sensor and targets the first contact (type bits 0x800200) that is hostile (friendly set: allied) to this side; none: no target)
+   void   sub_46fe20();                              // 0x46fe20 (veh8 GUESS 0.3: on a client for the local player's vehicle: stores the sensor state and the weapon group settings in the $hudPref:: variables)
+   void   sub_46fe98();                              // 0x46fe98 (veh8 GUESS 0.3: the weapon group part of it)
+   void   sub_46ff84();                              // 0x46ff84 (veh8 GUESS 0.3: the reverse: loads the $hudPref:: variables; and, once, selects the 2-weapon group command 0x7a126)
+   void   sub_46f844(char friendly);                 // 0x46f844 (veh8 GUESS 0.3: the next such contact after the current target, wrapping around; the current target again ends in no target)
+   void   sub_46f9c0(char friendly);                 // 0x46f9c0 (veh8 GUESS 0.3: the previous such contact)
+   int    sub_46fc80(int id);                        // 0x46fc80 (veh8 GUESS 0.2: the index of an id in the vector at +0x31c, -1: none)
 };
 #endif

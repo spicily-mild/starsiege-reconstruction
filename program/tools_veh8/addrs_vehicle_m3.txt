@@ -1,0 +1,16 @@
+@Vehicle@sub_46f0ac$qqrv 46f0ac
+@Vehicle@sub_46f10c$qqrp7Point3F 46f10c
+@Vehicle@sub_46f1bc$qqrv 46f1bc
+@Vehicle@sub_46f244$qqrv 46f244
+@Vehicle@sub_46fc4c$qqri 46fc4c
+@Vehicle@sub_46fc80$qqri 46fc80
+@Vehicle@sub_46fca4$qqri 46fca4
+@Vehicle@sub_46fd84$qqrv 46fd84
+@Vehicle@sub_46fb34$qqrc 46fb34
+@Vehicle@sub_46f844$qqrc 46f844
+@Vehicle@sub_46f9c0$qqrc 46f9c0
+@Vehicle@sub_46fe20$qqrv 46fe20
+@Vehicle@sub_46fe98$qqrv 46fe98
+@Vehicle@sub_46ff84$qqrv 46ff84
+@Vehicle@getUpdatePriority$qqrp23SimNetObject@CameraInfouli 46eed0
+@Vehicle@getEyePosition$qqrv 46f0c8
