@@ -1,7 +1,7 @@
 """Probe (2026-11-20, cheap item "guessed names"): for each name in tables/function_names_recon.csv with confidence < 50, the
 strings its retail function references (absolute references from the .reloc table into data, read as C strings) and whether one
-of them contains the guessed method name or class name (case-insensitive, at least 4 characters). usage: python3 -I scripts/probes/name_strings.py"""
-import csv, struct, bisect, re
+of them contains the guessed method name or class name (case-insensitive, at least 4 characters). usage: python3 -I scripts/probes/name_strings.py [--misses]"""
+import csv, struct, bisect, re, sys
 d = open('data/builds/Starsiege_1000_retail.exe', 'rb').read(); pe = struct.unpack_from('<I', d, 0x3c)[0]
 n, opt = struct.unpack_from('<H', d, pe + 6)[0], struct.unpack_from('<H', d, pe + 20)[0]; base = struct.unpack_from('<I', d, pe + 52)[0]
 S = []
@@ -38,5 +38,7 @@ for r in csv.DictReader(open('tables/function_names_recon.csv')):
     m = [s for s in strs if any(k.lower() in s.lower() for k in keys)]
     if not strs: nostr += 1; continue
     if m: hit += 1; print('HIT  %s %-45s %s' % (r['addr'], r['name'][:45], ' | '.join(m)[:90]))
-    else: miss += 1
+    else:
+        miss += 1
+        if '--misses' in sys.argv: print('MISS %s %-45s %s' % (r['addr'], r['name'][:45], ' | '.join(strs)[:150]))
 print('low-confidence names: %d with a confirming string, %d with strings but none matching, %d without strings' % (hit, miss, nostr))

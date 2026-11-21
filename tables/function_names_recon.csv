@@ -18,7 +18,7 @@ addr,name,confidence,evidence
 0x421ab8,PlayerRemoveEvent::getClass,90,exact recon (PlayerManager_p3)
 0x421ac0,PlayerRemoveEvent::PlayerRemoveEvent,90,exact recon; Tribes sibling
 0x421afc,PlayerRemoveEvent::post,85,exact recon; Tribes sibling
-0x41c5e4,PlayerManager::updateScores,40,"guess: polls $ScoreBoard::*ColumnFunction (missionStdLib.cs initScoreBoard); recon PlayerManager_wip.cpp, functional"
+0x41c5e4,PlayerManager::updateScores,50,"guess: polls $ScoreBoard::*ColumnFunction (missionStdLib.cs initScoreBoard); recon PlayerManager_wip.cpp, functional; lead review of its strings 2026-11-20: calls the ScoreBoard::PlayerColumnFunction%d / TeamColumnFunction%d script functions"
 0x421b88,PlayerReadyEvent::getClass,40,guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes
 0x421b90,PlayerReadyEvent::PlayerReadyEvent,40,guess: parallel run 2026-11-18 (agent e1; function byte-equal to retail); reports in recon/notes
 0x421ce8,ScoreColumnInfoEvent::getClass,40,guess: parallel run 2026-11-18 (agent e2; function byte-equal to retail); reports in recon/notes
@@ -35,22 +35,22 @@ addr,name,confidence,evidence
 0x422578,PlayerManager_e6::onSimCameraEasyEvent,40,"guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; review 2026-11-20: `PlayerManager_e6` is the agent's file tag, not a class name (read PlayerManager::)"
 0x422680,PlayerManager_e6::onSimCameraOrbitEvent,40,"guess: parallel run 2026-11-18 (agent e6; function byte-equal to retail); reports in recon/notes; review 2026-11-20: `PlayerManager_e6` is the agent's file tag, not a class name (read PlayerManager::)"
 0x42275c,CDAudioCommandEvent::getClass,40,guess: parallel run 2026-11-18 (agent e7; function byte-equal to retail); reports in recon/notes
-0x41d61c,PlayerManager::removeClient,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
-0x41d54c,PlayerManager::makeUniqueName,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
+0x41d61c,PlayerManager::removeClient,60,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: calls the script callback player::onRemove
+0x41d54c,PlayerManager::makeUniqueName,50,"guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: formats ""%s%d"" (a name with a number appended)"
 0x41d760,PlayerManager::findClient,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41d794,PlayerManager::findClient,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41d7cc,PlayerManager::findClient,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41d818,PlayerManager::sendReady,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
 0x41d98c,PlayerManager::resetUnknownA8,40,guess: parallel run 2026-11-18 (agent pmb; function byte-equal to retail); reports in recon/notes
-0x41cd88,PlayerManager::clientAdded,40,guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes
-0x41c03c,PlayerManager::initScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
-0x41bfd0,PlayerManager::sendPlayerInfo,40,"guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right"
+0x41cd88,PlayerManager::clientAdded,60,"guess: parallel run 2026-11-18 (agent pmj; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: calls player::onAdd, execs motd.cs, says the motd"
+0x41c03c,PlayerManager::initScoreBoard,55,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: reads $ScoreBoard::PlayerColumnHeader%d / TeamColumnHeader%d
+0x41bfd0,PlayerManager::sendPlayerInfo,25,"guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right; lead review of its strings 2026-11-20: the string ""sending player info 1 packet"" belongs to 0x4202f0, so this second sendPlayerInfo is the weaker guess"
 0x41bef4,PlayerManager::clearScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c248,PlayerManager::sendScoreBoard,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c2f8,PlayerManager::onScoreEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c340,PlayerManager::sendScores,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41c460,PlayerManager::sendEvent461,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
-0x41c51c,PlayerManager::sendPreLoadEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
+0x41c51c,PlayerManager::sendPreLoadEvent,55,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: reads $pref::preLoad
 0x41ca2c,PlayerManager::onScoreBoardEvent,40,guess: parallel run 2026-11-18 (agent pms; function byte-equal to retail); reports in recon/notes
 0x41dbd4,PlayerManager::missionEnd,55,"guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes; its only string is the script callback name ""onMissionEnd"" (probe name_strings.py, 2026-11-20)"
 0x41d86c,PlayerManager::missionReset,40,guess: parallel run 2026-11-18 (agent pmm; function byte-equal to retail); reports in recon/notes
@@ -58,7 +58,7 @@ addr,name,confidence,evidence
 0x42286c,PreLoadEvent::getClass,40,guess: parallel run 2026-11-18 (agent pl; function byte-equal to retail); reports in recon/notes
 0x4201bc,PlayerManager::selectVehicle,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x4201e0,PlayerManager::refreshSquad,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
-0x4202f0,PlayerManager::sendPlayerInfo,40,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right"
+0x4202f0,PlayerManager::sendPlayerInfo,60,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: the same name is given to 0x41bfd0 and 0x4202f0, so at most one is right; lead review of its strings 2026-11-20: prints ""sending player info 1 packet"""
 0x420354,PlayerManager::suicide,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x4203f0,PlayerManager::wait_4203f0,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
 0x4204f0,PlayerManager::wait_4204f0,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
@@ -67,7 +67,7 @@ addr,name,confidence,evidence
 0x420640,PlayerManager::wait_420640,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
 0x4206ac,PlayerManager::wait_4206ac,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
 0x420710,PlayerManager::wait_420710,20,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; review 2026-11-20: placeholder name; the function reads simCanvas through Canvas::getDelegate (and isServer), no wait or timer callee"
-0x420d6c,PlayerManager::listPlayers,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
+0x420d6c,PlayerManager::listPlayers,65,"guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes; lead review of its strings 2026-11-20: prints the table ""Id Name Team Kills Deaths Ping"""
 0x420de0,PlayerManager::missionEndNotify,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x420e34,PlayerManager::setText,40,guess: parallel run 2026-11-18 (agent pmt; function byte-equal to retail); reports in recon/notes
 0x6615d8,BaseShadowRenderImage::getShadowBox,30,guess: 1999-only member returning the cached shadow projection's box (calls Shadow::getCacheBox); recon baseShadowRenderImage.cpp exact
@@ -106,28 +106,28 @@ addr,name,confidence,evidence
 0x554e44,SaveGame::Campaign::write,40,exact recon (SaveGame_p2); guess (0.4) from retail use
 0x55519c,SaveGame::Campaign::read,40,exact recon (SaveGame_p2); guess (0.4) from retail use
 0x555574,SaveGame::SaveGame,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
-0x555634,SaveGame::loadCampaign,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555634,SaveGame::loadCampaign,60,"exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end); lead review of its strings 2026-11-20: execs training\campaign.cs / campaign\%s\campaign.cs, campaign definition errors"
 0x555908,SaveGame::clear,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
 0x555ab0,SaveGame::dump,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
-0x555c40,SaveGame::setError,40,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end)
+0x555c40,SaveGame::setError,50,exact recon (SaveGame_p2b); guess (0.4) from retail use; not in the relink (Vector<T> instances at the file end); lead review of its strings 2026-11-20: uses the Dlg::Error dialog
 0x553650,makeFileName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x555cb8,SaveGame::saveToFile,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x555e24,SaveGame::loadFromFile,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x555ef8,SaveGame::loadVehicleFiles,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x555cb8,SaveGame::saveToFile,55,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: writes into savedGames\%s"
+0x555e24,SaveGame::loadFromFile,55,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: reads savedGames\%s"
+0x555ef8,SaveGame::loadVehicleFiles,60,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: lists vehicles\*.fvh"
 0x5561a8,SaveGame::write,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556570,SaveGame::read,50,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; prints ""Cannot read saved game, wrong version"" (probe name_strings.py, 2026-11-20)"
-0x556a18,SaveGame::installCampaign,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556a18,SaveGame::installCampaign,65,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: prints ""Error: could not install Campaign defintions"" (sic) and defines campaignInfo"
 0x556ad8,SaveGame::selectPilot,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556b24,SaveGame::selectPilotByName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x556b4c,SaveGame::loadSlotFile,40,"functional recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x556b4c,SaveGame::loadSlotFile,55,"functional recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: opens vehicles\%s, then training\%s"
 0x556c94,SaveGame::findPilotId,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556cdc,SaveGame::findPilot,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556d10,SaveGame::findPilotIndex,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556d34,SaveGame::operator=,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x556fd4,SaveGame::clearBlob,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x557000,SaveGame::saveVehicle,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x557030,SaveGame::exportVariables,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
-0x557100,SaveGame::importVariables,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
+0x557030,SaveGame::exportVariables,60,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: exports $mission::*"
+0x557100,SaveGame::importVariables,60,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use; lead review of its strings 2026-11-20: runs deleteVariables(""$mission::*"") first"
 0x557148,SaveGame::addInventoryName,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x557178,SaveGame::compactSlots,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
 0x557230,SaveGame::promotePilots,40,"exact recon (SaveGame.cpp, whole file, not in the relink); guess (0.4) from retail use"
@@ -136,16 +136,16 @@ addr,name,confidence,evidence
 0x40c9b8,InputConfig::Plugin::startFrame,30,exact recon (inputConfig); guess from retail use
 0x40c9bc,InputConfig::Plugin::endFrame,30,exact recon (inputConfig); guess from retail use
 0x40c9c0,InputConfig::Plugin::init,30,exact recon (inputConfig); guess from retail use
-0x40ca3c,InputConfig::Plugin::consoleCallback,30,exact recon (inputConfig); guess from retail use
-0x40cd78,InputConfig::Plugin::getTag,30,exact recon (inputConfig); guess from retail use
-0x40cdc0,InputConfig::Plugin::getBool,30,exact recon (inputConfig); guess from retail use
-0x40ce08,InputConfig::Plugin::getRangeType,30,exact recon (inputConfig); guess from retail use
+0x40ca3c,InputConfig::Plugin::consoleCallback,65,exact recon (inputConfig); guess from retail use; lead review of its strings 2026-11-20: holds the usage texts of icDefaultButtonAction / icDefaultAxialAction ...
+0x40cd78,InputConfig::Plugin::getTag,55,"exact recon (inputConfig); guess from retail use; lead review of its strings 2026-11-20: prints ""invalid action tag"""
+0x40cdc0,InputConfig::Plugin::getBool,50,"exact recon (inputConfig); guess from retail use; lead review of its strings 2026-11-20: compares with ""true"" / ""false"""
+0x40ce08,InputConfig::Plugin::getRangeType,65,"exact recon (inputConfig); guess from retail use; lead review of its strings 2026-11-20: compares with ""linear"" / ""squared"" / ""cubed"""
 0x40ce70,InputConfig::Plugin::addButton,30,exact recon (inputConfig); guess from retail use
 0x40ceb4,InputConfig::Plugin::addAxial,30,exact recon (inputConfig); guess from retail use
 0x40cef8,InputConfig::Plugin::getAction,30,exact recon (inputConfig); guess from retail use
 0x40cf80,InputConfig::Plugin::findAction,30,exact recon (inputConfig); guess from retail use
 0x40cfa8,InputConfig::Plugin::findMapType,30,exact recon (inputConfig); guess from retail use
-0x40cfe4,InputConfig::Plugin::echoTable,30,exact recon (inputConfig); guess from retail use
+0x40cfe4,InputConfig::Plugin::echoTable,65,"exact recon (inputConfig); guess from retail use; lead review of its strings 2026-11-20: prints ""%s num: def button: %d: def axial: %d"" (icEchoDefaultActionTable)"
 0x4943d0,WeaponMount::setShape,30,exact recon (Weapon_p1); guess from retail use
 0x4943ec,WeaponMount::update,30,exact recon (Weapon_p1); guess from retail use
 0x494408,WeaponMount::aim,30,exact recon (Weapon_p1); guess from retail use
@@ -163,7 +163,7 @@ addr,name,confidence,evidence
 0x495520,WeaponArray::forceTrigger,30,exact recon (Weapon_p1); guess from retail use
 0x49557c,WeaponArray::fireGroup,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x495684,WeaponArray::addToHud,30,exact recon (Weapon_p1); guess from retail use
-0x495794,WeaponArray::applyList,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495794,WeaponArray::applyList,55,"draft, not exact recon (Weapon_p1); guess from retail use; lead review of its strings 2026-11-20: prints ""Can't mount %s on this hard point of %s"""
 0x495af0,WeaponArray::getList,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x495b28,WeaponArray::getCount,30,exact recon (Weapon_p1); guess from retail use
 0x495b2c,WeaponArray::writeAmmo,30,exact recon (Weapon_p1); guess from retail use
@@ -214,7 +214,7 @@ addr,name,confidence,evidence
 0x496ea4,WeaponGroup::prev,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x496ef8,WeaponArray::writeFiredMask,30,exact recon (Weapon_p1); guess from retail use
 0x496f2c,WeaponArray::readFiredMask,30,exact recon (Weapon_p1); guess from retail use
-0x496f88,WeaponArray::command,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x496f88,WeaponArray::command,55,"draft, not exact recon (Weapon_p1); guess from retail use; lead review of its strings 2026-11-20: writes $Client::WeaponGroup%dMode and $Client::Weapon%dInGroup%d"
 0x49736c,WeaponArray::applyMultiplier,30,exact recon (Weapon_p1); guess from retail use
 0x4973b0,WeaponArray::removeMultiplier,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x497964,Weapon::processEvent,20,"draft, not exact recon (Weapon_c); guess from retail use"
@@ -286,7 +286,7 @@ addr,name,confidence,evidence
 0x5234fc,SimGui::HudMtrTarget::onAdd,30,exact recon (simGuiHud); guess from retail use
 0x523528,SimGui::HudMtrTarget::onPreRender,30,exact recon (simGuiHud); guess from retail use
 0x523a30,SimGui::HudMtrIntDamage::HudMtrIntDamage,30,exact recon (simGuiHud); guess from retail use
-0x523b24,SimGui::HudMtrIntDamage::onAdd,20,"draft, not exact recon (simGuiHud); guess from retail use"
+0x523b24,SimGui::HudMtrIntDamage::onAdd,50,"draft, not exact recon (simGuiHud); guess from retail use; lead review of its strings 2026-11-20: draws ""Internals Status:"""
 0x523cec,SimGui::HudMtrIntDamage::onRemove,30,exact recon (simGuiHud); guess from retail use
 0x523df0,SimGui::HudMtrIntDamage::layoutLines,30,exact recon (simGuiHud); guess from retail use
 0x523fa0,SimGui::HudMtrIntDamage::onPreRender,30,exact recon (simGuiHud); guess from retail use
@@ -299,7 +299,7 @@ addr,name,confidence,evidence
 0x524ad0,SimGui::HudMtrChatRecieve::layoutLines,30,exact recon (simGuiHudChat); guess from retail use
 0x524c48,SimGui::HudMtrChatRecieve::onPreRender,30,exact recon (simGuiHudChat); guess from retail use
 0x524d04,SimGui::HudMtrChatRecieve::onRender,30,exact recon (simGuiHudChat); guess from retail use
-0x524ef8,SimGui::HudMtrChatRecieve::addLine,20,"draft, not exact recon (simGuiHudChat); guess from retail use"
+0x524ef8,SimGui::HudMtrChatRecieve::addLine,50,"draft, not exact recon (simGuiHudChat); guess from retail use; lead review of its strings 2026-11-20: formats ""%s: %s"" with colour codes <F0>..<F5>"
 0x5251dc,SimGui::HudMtrChatRecieve::setChatSize,30,exact recon (simGuiHudChat); guess from retail use
 0x525230,SimGui::HudMtrChatRecieve::processEvent,20,"draft, not exact recon (simGuiHudChat); guess from retail use"
 0x525354,SimGui::HudMtrSelectPopUp::HudMtrSelectPopUp,30,exact recon (simGuiHud2); guess from retail use

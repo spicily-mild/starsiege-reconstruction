@@ -130,7 +130,7 @@ them, not only when cheap work is asked for. Mark new items when found.
 | item | what | check |
 |---|---|---|
 | `in_1004` unknowns (1.004 is paused: do only with the owner's go) | 40 rows `unknown`: data rows (no retail address, or addresses such as 0x6b3764 with no 1.004 pair) and functions without a 1.004 pair; they need a data compare by hand. **Trap (2026-11-20):** do not rerun `diff_1004.py` after new function starts: it re-pairs by the current function list, loses pairs (36 rows changed, `differs` -> `unknown` for SimTerrain::processEvent) and was reverted | row filled or reason given |
-| guessed names (automatic part done 2026-11-20) | `scripts/probes/name_strings.py`: of 312 names below 50, 256 reference no string, 4 have a string containing the name (2 raised: missionEnd, SaveGame::read), 52 have strings that do not name them: those 52 need a look by hand | name and evidence logged |
+| IDA Free second opinion (owner's OK 2026-11-20: the cloud decompiler is fine) | install IDA Free, load retail 1.000, export the decompiler output for the functions that stopped at the stop rule (blockers.csv, DIFF lists of the class runs) and compare with Ghidra's; send only the retail 1.000 exe (no recon/, tribes/) | output stored under data/, a count of functions where it reads differently |
 | check_state speed | time only, NOT a token saver: cache the delinked library parts. Leave it for a cheap-work day | same verdict lines, time measured |
 
 ## 4. Noted, not packaged

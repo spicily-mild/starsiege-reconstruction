@@ -2836,3 +2836,9 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   and `SCRIPT_FACTS_FROM_RECON.md` §5 corrected. Agreed: all 72 names we called absent (ME::, LS::, ...) answer "unknown". Confirmed:
   "Tank/Herc: one argment required (base tag)"; `$pref::canvasCursorTrapped` True at start-up = retail byte 0x6f5b69 `01`, the byte
   before it `00` (differences row bp1). R-018 (b, c) not run.
+- **Cheap list: guessed names, the 52 by hand, done.** Read with `scripts/probes/name_strings.py --misses` (each function's strings):
+  27 names raised to 50-65 where a string fits the name by meaning (listPlayers "Id Name Team Kills Deaths Ping", installCampaign,
+  removeClient -> player::onRemove, clientAdded -> player::onAdd and motd.cs, the SaveGame file/campaign functions, the InputConfig
+  plugin's usage texts and range types, applyList, WeaponArray::command), evidence in each row; 0x41bfd0 `sendPlayerInfo` lowered to
+  25 (the "sending player info 1 packet" string is 0x4202f0's). The rest reference only vtable or unrelated data and stay.
+  Owner, same day: IDA Free's cloud decompiler is fine (pending question 2 closed; new cheap item).
