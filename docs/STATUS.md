@@ -12,12 +12,12 @@ C28-C32; tools `missing_code_scan.py`, `names_from_recon.py`, "Script evidence" 
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 402 active, 5 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-20 19:56, 403 swapped files): PASS, identical outside .reloc
-- from source: 403 files: 1214776 B = 43.79% of game code, 176257 B = 42.08% of game data from source
-- status table: functions: functional 63, lib 701, matching 7044, unstarted 6540
-- status table: BYTES matching: 1215388 of 2774280 reconstructable (43.809%); libraries (linked from the original .lib) 54008 B excluded
-- tu_report (table of 2026-11-18): EXACT 4025 (686804 B), CALLS 235 (53388 B), DIFF 270 (149368 B), UNPLACED 768 (217718 B)
+- swaps.txt: 403 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-20 20:35, 404 swapped files): PASS, identical outside .reloc
+- from source: 404 files: 1215234 B = 43.80% of game code, 176257 B = 42.08% of game data from source
+- status table: functions: functional 63, lib 701, matching 7047, unstarted 6539
+- status table: BYTES matching: 1215848 of 2774280 reconstructable (43.826%); libraries (linked from the original .lib) 54008 B excluded
+- tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-20): recon files 239 functions, 62871 B; twins (same shape) 99 functions, 5711 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 150, same order as retail: 148
@@ -45,7 +45,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 5. **Cheap list §4a** when it helps the value work: file-end markers in `file_bounds.py` (multiplier), gate wording check, stale `tu_report.csv`.
 6. **Z1 end state** when the owner says so. Filler: B3 back-ports.
 
-**Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`; new: `simGuiHud2_p1`, a Vector element type). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
+**Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`; `simGuiHud2_p1` unparked 2026-11-20: `Vector<Hud::MeterType>`). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
 
 **Where things are** (all git-ignored): `data/builds`, `data/cd_images` and `data/extract` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`, `data/inbox_*`, `data/inbox_picks/`, `work/bitflip_evidence/`; `ghidra/proj_retail` (retail, use this). `work/` is NOT backed up.
 The other two projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation` (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).

@@ -2722,3 +2722,10 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   bytes: `.rsrc` = 39 resource-directory timestamps x 4 B; `.data` = all 6,201 inside the `linker_leftovers.csv` ranges with 0 in
   the relink (shown by a byte compare of `work/retail_relink/xrBStarsiege.exe`), both masked by the verdict. The verdict wording is
   right; the explanation is now in `docs/HARNESS.md` beside the triage rows.
+- **Cheap list: element type at HudManager +0x260, done: `simGuiHud2_p1` unparked and swapped (404 files).** Retail has a type
+  descriptor `Vector<Hud::MeterType>` (0x430a7c, referenced from the Tank file, beside HudManager's descriptor 0x4309e0); with
+  `setItems(Vector<Hud::MeterType>)` (enum, enumerators unknown: GUESS) the by-value vector's dtor binds to retail's own copy
+  0x50a204 instead of inputConfig's `Vector<Int32>` one. `tools/check_state --full`: ALL CHECKS PASSED. Private header
+  `simGuiHud.h` (HUD files only). Blockers row dropped.
+- **Cheap list: stale tu_report, done.** `scripts/tu_report.py work/cov/all` (the unchanged Tribes objects): EXACT 4,026 (was
+  4,025), DIFF 272, UNPLACED 765 (new function starts); the figures line now carries today's date.

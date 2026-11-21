@@ -390,7 +390,7 @@ recon/program/code/simGuiHud_p4.cpp 522eac
 recon/program/code/simGuiHud_p6.cpp 523520
 recon/program/code/simGuiHud_p8.cpp 523cec
 recon/program/code/simGuiHud_p9.cpp 5241a8
-# parked (setItems' by-value Vector<T>: retail destroys it with its own copy 0x50a204 (HudManager +0x260 element type unknown); with inputConfig swapped, Vector<Int32> binds to inputConfig's 0x40d240 (6 B); tried int, UInt32, unsigned int (+pin: rebinds Tribes users), 2026-11-20): recon/program/code/simGuiHud2_p1.cpp 52554c
+recon/program/code/simGuiHud2_p1.cpp 52554c
 recon/program/code/simGuiHudChat_p1.cpp 524834
 recon/program/code/simGuiHudChat_p2.cpp 5251dc
 recon/program/code/simGuiHudChat_p3.cpp 524d04
