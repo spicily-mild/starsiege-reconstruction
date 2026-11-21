@@ -38,7 +38,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    control), Tank, StaticShape, and the files after InputConfig (0x40d548-0x40f5ec: toggled-system code, DatabasePlugin).
    Open in the classes worked: PROGRESS_LOG nineteenth (unwritten Weapon functions and WeaponArrayMountEvent, HUD constructors
    and big onRenders, 15 order functions).
-2. **PK blockers** by `tables/blockers.csv`: all leads looked at on 2026-11-20 (twentieth session): Weapon `applyList` now
+2. **PK blockers** (new tool for them: `scripts/cpp_permuter.py`, gate 4/4; register-only cases do not move; pending: swap Herc::tick, see PROGRESS_LOG 2026-11-21) by `tables/blockers.csv`: all leads looked at on 2026-11-20 (twentieth session): Weapon `applyList` now
    functional (registers of one condition left), simVolumetric's 0x74 block placed beside `flagsGet()` (C33), toolPlugin and
    SaveGame `loadSlotFile` unchanged. Only with a new idea; the next new blocker rows come from S1 runs.
 3. **TW twin integration** (paused; looked at again 2026-11-20): 119 runs, about 6.7 KB, class A only 28 B per run; 85 of them

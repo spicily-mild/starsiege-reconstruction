@@ -25,6 +25,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `comdat_order.py`: Order of the communal (virtual segment) functions of a Borland OMF object
 - `compile_coverage.py`: Compile-coverage probe (plan §9 step 3)
 - `contact_scan.py`: Count lines that look like a phone number or a street address in text files, without printing the text itself.
+- `cpp_permuter.py`: C++ permuter for BCC32 5.02 (2026-11-20)
 - `crossbuild_match.py`: Match functions between two builds of the same game (here 1.004 <-> 1.003) without symbols.
 - `cs_reference_join.py`: Join the scripting agent's command reference (argument counts, usage texts, stock-script call counts) to retail 1.000 addresses.
 - `decode_command_handlers.py`: Map console command ids to handler code via IDA's resolved switch tables.

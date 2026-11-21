@@ -2853,3 +2853,22 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   partial file and full check (the measured ~210 tokens/B). 85 runs (5,127 B) lie inside the top-40 class runs, so `make_brief.py`
   now prints a "Twin code" section (recon/twins/results.csv, last row SAME-SHAPE per address) and class-run agents copy the twin
   code; the skill says so. STATUS item 3 rewritten.
+- **New tool `scripts/cpp_permuter.py` (owner's request: an automatic method for the stuck functions), gate passed 4/4.** Survey
+  first: decomp-permuter (github.com/simonlindholm/decomp-permuter: random source passes with weights, e.g. perm_temp_for_expr,
+  perm_reorder_decls, perm_chain_assignment, perm_reverse_cond, perm_condition, a diff score, "best towards the end, when mostly
+  regalloc changes remain") parses C only and targets MIPS/PPC/ARM; objdiff and reccmp (isledecomp) are MSVC-era diff/progress
+  tools (nothing for Borland OMF); ReCBMake (nmlgc) needs Borland C++ 5.01 exactly ("4.52 is too old, 5.02 is too new"), outside
+  evidence that 5.01 and 5.02 generate different code (supports request R-007 for a 5.01 compiler); decomp.me would upload recon/,
+  ruled out; a marketplace "decomp-permuter" skill is unverified third-party code, not installed. Ideas taken: decomp-permuter's
+  passes as C++ text rewrites, its score; from reccmp: stackcmp (= our funcdiff --slots), "aggregate" over several builds (a test
+  for quirk C10: compile a stuck function in different file contexts), decomplint (lint recon `// 0x...` address comments). Gate:
+  planted reversions in work/perm_gate/ (Tank::tick nested if, applyList branch order and `server` local, Herc::initialize chain),
+  all recovered to the original score; the chain needed round 2 (extend an existing chain). HARNESS.md section.
+- **cpp_permuter.py on 8 stop-rule functions (2026-11-21; `recon/notes/permuter/run_20261120.sh` and `.log`):** 1 fixed:
+  **Herc::tick 0x49afbc exact** (join_if: `if (isFlagged()) if (!isFlag10() && !flag2fd)`, the Tank form of C36; applied to the
+  draft herc_p1.cpp). Not moved: the three register-only ones (SaveGame::loadSlotFile, WeaponArray::applyList, Tank::getEyePosition:
+  -S 100%), Tank::read, readPacketControlled, packUpdate; Tank 0x431064's "improvement" raised -S but lowered raw (an accident,
+  ignored). So the source forms do not reach the C25 register ranking; a 5.01 compiler (R-007) stays the open test. Pending:
+  swap Herc::tick by extending herc_p1a.cpp (0x49aefc-0x49afbc ends where tick starts) once the running herc2 agent is done with
+  herc_p.h: `StopWatch` -> Tribes `Timer` (getElapsed/reset are in the swapped timer.cpp), `weaponsAny` -> `weapons->getCount()`,
+  `weaponsUpdate` -> `weapons->aimAll(...)` (real names of swapped Weapon files, C36).

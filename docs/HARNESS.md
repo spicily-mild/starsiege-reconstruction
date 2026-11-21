@@ -280,3 +280,14 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   `.claude/agents/verifier.md` (haiku; numbered claims, one line each). `scripts/parallel_wrap.py` is the accept tool for a
   single agent's run too (rebuild, candidate lines, `functional` re-check).
 - Agents' part generators are kept in `recon/program/tools_hud/`, `tools_orders/`, `tools_inputcfg/` (regenerate parts from a draft).
+
+## C++ permuter: `scripts/cpp_permuter.py` (2026-11-20)
+Rewrites one function of a recon file with source passes that decided earlier matches (BORLAND_QUIRKS C20-C39) and keeps the variants that
+raise the score (exact, same size, funcdiff -S, raw similarity). The idea is decomp-permuter's (weighted passes + a diff score); that tool
+parses C only and targets MIPS/PPC/ARM, so this one rewrites C++ text. Passes: split_and/join_if, swap_cmp, not_form, swap_decls,
+hoist_decl/sink_decl, inline_var, reverse_if, chain_assign/split_chain, compound, incr_form, for_init. The source is never edited: the best
+body goes to recon/notes/permuter/<tag>/best.cpp with a log of the passes that improved; a human applies it (an improvement can be an
+accident: keep only sensible changes, the decomp-permuter authors' advice). Gate: 4 of 4 planted reversions recovered (docstring).
+Usage: `.venv/bin/python -I scripts/cpp_permuter.py FILE "Class::func(" '@Class@func$' 0xADDR [--depth 3 --beam 3]`; batch:
+recon/notes/permuter/run_20261120.sh.
+
