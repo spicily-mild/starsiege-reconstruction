@@ -22,6 +22,7 @@
 #include "simCollision.h"
 #include <m_mat3.h>
 #include <timer.h>
+class BayesNetInstance;   // (BayesNet.h is included by vehicle_p2.cpp only: it emits the ".bay" literal, which file C does not have)
 
 // A count and up to 12 weapon ids (13 bytes), as in Weapon.h
 struct WeaponList
@@ -31,7 +32,52 @@ struct WeaponList
 };
 struct Weapon;
 struct WeaponGroup { char pad[0x10]; bool isMember(int i); void setMember(int i, bool b); };   // 0x496db0, 0x496d88 (Weapon.h)
-struct WeaponMount { char pad00[0xc8]; void *weapon; char padcc[0x138 - 0xcc]; };   // 0x138-byte element of WeaponArray::mounts (Weapon.h, GUESS names)
+struct Obj9c4 { char pad[0x20]; char *name; char pad24[0x10c - 0x24]; float f10c; };   // what +0x9c4 points to (veh2: +0x10c is read by the fire spreading)
+// Order type masks (copied from vehicleOrders.h; GUESS names)
+enum VehicleOrderType
+{
+   ORD_Clear = 0x1, ORD_Attack = 0x2, ORD_Guard = 0x4, ORD_Formation = 0x8, ORD_Speed = 0x10, ORD_Retreat = 0x20, ORD_Rotation = 0x40,
+   ORD_ZigZag = 0x200, ORD_Acknowledge = 0x400, ORD_MakeLeader = 0x4000000, ORD_HoldFire = 0x8000000, ORD_HoldPosition = 0x10000000,
+   ORD_Cloak = 0x20000000, ORD_UseActiveRadar = 0x40000000, ORD_ShutDown = 0x80000000
+};
+class Vehicle;
+void __cdecl executeVehicleScript(Vehicle *v, int argc, const char *name, const char *a, const char *b);   // 0x47868c (cdecl; vehicleEvent__executeScript, GUESS signature; as vehicleOrders.h)
+void sub_4bd0d0(SimObject *o, Point3F *out);   // 0x4bd0d0 (GUESS 0.2: the position of an object)
+// the weapon stubs: the same names and offsets as Weapon.h (veh2: the file before the net file reads them; Weapon.h cannot be included here, it declares its own Vehicle)
+class WeaponData
+{
+public:
+   char  pad00[0xd4];
+   bool  useAmmo;                        // +0xd4 (Weapon.h)
+   bool  hasCooldown;                    // +0xd5
+   char  padD6[0x12c - 0xd6];
+   float cooldownTime;                   // +0x12c
+   bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }   // Weapon.h
+};
+class ProjectileData { public: char pad00[0x6c]; float range; };   // +0x6c (Weapon.h)
+class Weapon : public SimObject
+{
+public:
+   int   typeId;                         // +0x4c
+   char  pad50[0x54 - 0x50];
+   WeaponData *data;                     // +0x54
+   char  pad58[0x80 - 0x58];
+   float nextFireTime;                   // +0x80
+   float cooldownTime;                   // +0x84
+   char  pad88[0x194 - 0x88];
+   ProjectileData *projData;             // +0x194
+   char  pad198[0x1a0 - 0x198];
+   int   ammo;                           // +0x1a0
+   bool  usesCooldown() { return data->hasCooldown; }   // Weapon.h
+   bool  cooldownReady()                 // Weapon.h has data->cooldownDone(time - cooldownTime); retail 0x47c6f4 shows the test first, the elapsed time after it
+   {
+      return data->hasCooldown ? (data->cooldownTime <= manager->getCurrentTime() - cooldownTime) : false;
+   }
+   void  stampCooldown() { cooldownTime = manager->getCurrentTime(); }                                // Weapon.h
+   float getReloadTime();                // 0x499ff4 (Weapon.h)
+   void  setNextFireTime(float t) { nextFireTime = t; }   // GUESS name (an inline in retail: the value goes through a stack temporary)
+};
+struct WeaponMount { char pad00[0xc8]; Weapon *weapon; char padcc[0x138 - 0xcc]; };   // 0x138-byte element of WeaponArray::mounts (Weapon.h, GUESS names)
 class WeaponArray : public SimSet
 {
 public:
@@ -54,7 +100,8 @@ public:
    Weapon *getCurrentWeapon();           // 0x4965f8
    void   nextInGroup();                 // 0x496774
    void   selectInitial();               // 0x4967e0
-   void  *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (Weapon.h)
+   Weapon *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (Weapon.h)
+   bool   fire(int i, Vehicle *v, void *p, struct Obj604 *c, int b);   // 0x495354 (Weapon.h; the arguments are GUESSES)
 };
 // The effect manager object (found in the sim manager by id 0x15); a stub, as in Weapon.h (names GUESSES 0.2)
 class EffectManager : public SimObject
@@ -282,9 +329,58 @@ struct Sub0a04                                          // the object at Vehicle
 };
 
 namespace SimGui { class HudManager : public SimObject { public: char pad4c[0x288 - 0x4c]; void sub_509ca4(int a); }; }   // 0x509ca4 (GUESS 0.1; RTTI size 0x288, as tank_p.h)
+struct MountAI                           // one record per weapon mount (0x38 B; GUESS names 0.3): the state floats bound to the fire net
+{
+   char   pad00[4];
+   Point3F target;                       // +4 (GUESS 0.2: passed to WeaponArray::fire)
+   char   pad10[0x1c - 0x10];
+   float  range;                         // +0x1c ("Range")
+   float  weaponLock;                    // +0x20 ("Weapon Lock")
+   float  weaponReady;                   // +0x24 ("Weapon Ready")
+   float  fire;                          // +0x28 ("Fire")
+   char   pad2c[0x34 - 0x2c];
+   BayesNetInstance *net;                // +0x34
+};
+struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh2 GUESS 0.2: the controlling/target object: a SimMovement, its position is read, +0x48 type bits)
+{
+   BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
+   void    sub_46963c(int controlType, int a);   // 0x46963c (GUESS 0.1)
+};
 class Vehicle : public SimMovement
 {
 public:
+   // ---- nested order classes (copied from vehicleOrders.h: GUESS names; the RTTI names are Vehicle::OrderAttack, Vehicle::OrderRetreat) ----
+   class Order
+   {
+   public:
+      Vehicle *vehicle;     // +4
+      int      type;        // +8   VehicleOrderType
+      int      target;      // +0xc object id (0: none)
+      Order() {}
+      virtual bool accept();            // slot 0: put the order on the stack
+      virtual void update(int arg) = 0; // slot 1
+   };
+   class OrderAttack : public Order          // 0x1c B
+   {
+   public:
+      int   unk10;
+      float unk14;
+      float unk18;                           // +0x18
+      OrderAttack() {}
+      virtual bool accept();
+      virtual void update(int arg);
+   };
+   class OrderRetreat : public Order         // 0x28 B
+   {
+   public:
+      int     unk10;
+      Point3F pos;                           // +0x14
+      int     groupId;                       // +0x20
+      int     index;                         // +0x24
+      OrderRetreat() {}
+      virtual bool accept();
+      virtual void update(int arg);
+   };
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
    char   pad1fc[4];
@@ -316,7 +412,8 @@ public:
    char  *name338;                       // +0x338 (vehicle-p3: a name string written by write(), writeCharString; GUESS 0.3)
    char   scriptA[0x344 - 0x33c];        // +0x33c (script event names, GUESS)
    char   scriptB[0x350 - 0x344];        // +0x344
-   char   pad350[0x388 - 0x350];
+   char   pad350[0x358 - 0x350];
+   char   scriptC[0x388 - 0x358];        // +0x358 (veh2: the script name passed to executeVehicleScript with the target id, GUESS 0.2)
    float  unk388;                        // +0x388 (tank4 GUESS 0.2: a factor of the turn rate in sub_43372c)
    char   pad38c[0x3a8 - 0x38c];
    float  f3a8;                          // +0x3a8 (vehicle-p3: sent with writeFloat(f, 3) by packUpdate; GUESS 0.2)
@@ -356,7 +453,7 @@ public:
    BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
    PosCode pos5dc;                       // +0x5dc (0x28 B: three words, the last position code sent; tank3)
-   int    unk604;                        // +0x604
+   struct Obj604 *unk604;                // +0x604 (veh2: an object with the type bits at +0x48, GUESS 0.2: the controlling player/client object)
    char   pad608[0x648 - 0x608];
    Point3F v648;                         // +0x648 (GUESS 0.2: a direction the vehicle keeps normalised)
    char   pad654[0x660 - 0x654];
@@ -374,12 +471,34 @@ public:
    BitSet32 flags714;                    // +0x714 (bit 0x8000 tested by setMode: GUESS 0.2)
    Vector<PairB> list718;                // +0x718 (vehicle-p3: count +0x718, array +0x724; elements of 8 bytes)
    short  slotCopy[1];                   // +0x728 (VehicleDef::slots are copied here)
-   char   pad72a[0x9ac - 0x72a];
+   char   pad72a[0x750 - 0x72a];
+   BitSet32 flags750;                    // +0x750 (veh2: bit 0x8000000 skips the fire AI, GUESS 0.2)
+   char   pad754[0x764 - 0x754];
+   // ---- the AI state floats (veh2: the names are the state names the four .ai nets are bound to by loadFireAI/loadTargetPartAI/loadManeuverAI/loadRetreatAI,
+   // 0x47c9d8-0x47d2c8; the member names are GUESSES 0.4, the offsets are the bound addresses). Several nets bind the same float.
+   float  ai_zigzag;                     // +0x764
+   BayesNetInstance *netTargetPart;      // +0x768 (loadTargetPartAI)
+   BayesNetInstance *netManeuver;        // +0x76c (loadManeuverAI)
+   BayesNetInstance *netRetreat;         // +0x770 (loadRetreatAI)
+   float  ai_TrgtYes, ai_TrgtNo, ai_TFYes, ai_TFNo;            // +0x774..+0x780
+   float  ai_Undetected, ai_Detected;                          // +0x784, +0x788
+   float  ai_Targetuers1, ai_Targetuers2, ai_Targetuersn;      // +0x78c..+0x794
+   float  ai_AgrHi, ai_AgrLo, ai_fitHi, ai_f7a4, ai_fitLo;     // +0x798..+0x7a8
+   float  ai_Frontal, ai_Behind, ai_armed, ai_unarmed;         // +0x7ac..+0x7b8
+   float  ai_imArmed, ai_imUnarmed;                            // +0x7bc, +0x7c0
+   float  ai_DmgHi, ai_DmgMed, ai_DmgLo;                       // +0x7c4..+0x7cc
+   float  ai_circle, ai_flank, ai_snipe, ai_ram, ai_straffe, ai_straightstop;   // +0x7d0..+0x7e4
+   float  ai_Veteran, ai_Rookie, ai_retreat;                   // +0x7e8..+0x7f0
+   float  ai_Left, ai_Right, ai_Straight;                      // +0x7f4..+0x7fc
+   float  ai_targetLeftBody, ai_targetRightBody, ai_targetBody, ai_targetWeapon, ai_targetRandom;   // +0x800..+0x810
+   char   pad814[0x82c - 0x814];
+   MountAI *mountAI;                     // +0x82c (a new[] array with one 0x38-byte record per weapon mount)
+   char   pad830[0x9ac - 0x830];
    float  unk9ac, unk9b0, unk9b4;        // +0x9ac..
    int    unk9b8;
    int    unk9bc;                        // +0x9bc (vehicle-p3: written by write())
    char  *str9c0;                        // +0x9c0 (vehicle-p3: a string read by the initial unpackUpdate; GUESS 0.2)
-   struct { char pad[0x20]; char *name; } *obj9c4;
+   struct Obj9c4 *obj9c4;
    Obj9c8 obj9c8;                   // +0x9c8 (an object with a member taking the step time, 0x54cbf0)
    bool   powered;                       // +0x9d0
    char   pad9d1[0xa04 - 0x9d1];
@@ -443,6 +562,48 @@ public:
    void   setTransformMat(TMat3F *tm);   // 0x586508 (GUESS 0.2: a SimMovement member)
    bool   baseMessageEvent(const SimMessageEvent *ev);   // 0x46ab2c (GUESS)
    bool   baseActionEvent(const SimActionEvent *ev);   // 0x46b6f8 (GUESS 0.2: the Vehicle handler of the other actions)
+   // veh2: the AI net loaders (0x47c9d8-0x47d2c8; retail names, scripting tables) and the other members of the file before the net file (GUESS names 0.2)
+   bool   aiArtilleryFire();                     // 0x479954 (retail name Vehicle::aiArtilleryFire)
+   void   aiFire();                              // 0x47c498 (GUESS name 0.3: the per-step fire AI of the weapon mounts)
+   void   aiSetRange();                          // 0x47c638 (GUESS 0.3: the Range inputs of the fire nets)
+   void   aiSetReady();                          // 0x47c6f4 (GUESS 0.3: the Weapon Lock inputs)
+   void   aiSetMountInputs(Weapon *w, int mount);   // 0x47d2c8 (GUESS 0.3: the other inputs of one mount's fire net)
+   float  aiRangeScale(Obj604 *o);               // 0x47d8cc (GUESS 0.2)
+   void   aiSpreadFire(int mount);
+   bool   aiOutOfAmmo();                         // 0x47efe8 (GUESS 0.3: all weapons that use ammunition are empty: sets flags750 bit 0x2000000)
+   bool   canSee(const Point3F *to, int objId);    // 0x47e648 (GUESS 0.3: a line from the vehicle to `to` hits the object with this id first; true for artillery)
+   void   aiUpdateVisible();                     // 0x47e744 (GUESS 0.3: sets flags5d8 bit 0x80 from canSee of the target)
+   void   aiUpdateTarget();                      // 0x47d93c (GUESS 0.3)
+   Obj604 *aiChooseTarget();                  // 0x47dae4 (GUESS 0.3)
+   void   aiEvaluateRetreat();                   // 0x47efd4 (GUESS 0.3: evaluates the retreat net)               // 0x47c7b4 (GUESS 0.3)
+   int    nextSameType(int mount);               // 0x47c8fc (GUESS 0.3: the next mount holding a weapon of the same type, -1: none)
+   bool   loadFireAI(const char *name);          // 0x47c9d8
+   bool   loadTargetPartAI(const char *name);    // 0x47cbc0
+   bool   loadManeuverAI(const char *name, int unused);   // 0x47cd94
+   bool   loadRetreatAI(const char *name);       // 0x47d130
+   void   pushOrder(Order *o);                   // 0x4ac760 (vehicleOrders)
+   void   setTarget(SimObject *obj);             // 0x46f30c (vehicleOrders.h)
+   void   playOrderSound(int sound, int prio, float a, float b, int unk);   // 0x4799f8 (vehicleOrders.h)
+   void   pushAttack(int tgt)                    // inline in retail (as vehicleOrders.h)
+   {
+      OrderAttack *o = new OrderAttack;
+      o->type = ORD_Attack;
+      o->target = tgt;
+      o->unk18 = 0;
+      pushOrder(o);
+   }
+   void   pushRetreat(int tgt, const Point3F *p)   // inline in retail (as vehicleOrders.h)
+   {
+      OrderRetreat *o = new OrderRetreat;
+      o->type = ORD_Retreat;
+      o->target = tgt;
+      o->unk10 = 0;
+      if (p)
+         o->pos = *p;
+      else
+         o->pos.set(0, 0, 0);
+      pushOrder(o);
+   }
    bool   isFlagged() const { return flags5d8.test(1); }
    bool   isFlag10() const { return flags5d8.test(0x10); }
    bool   isFlag4() const { return flags5d8.test(4); }       // inline in retail (tank3, GUESS name: the packUpdate tests show a bool-returning helper)

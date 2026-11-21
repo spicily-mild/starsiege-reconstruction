@@ -1,0 +1,27 @@
+{
+   Obj604 *t = aiChooseTarget();
+   if (!(flags750.test(0x10000000)))
+{
+      if (t != unk604)
+      {
+         int id = t ? t->getId() : 0;
+         if (t && unk604 == 0 && t->getType().test(0x10000))
+            playOrderSound(0x1f, 1, 0.25f, 0, 0);
+         char buf[12];
+         itoa(id, buf, 10);
+         executeVehicleScript(this, 3, scriptC, idString, buf);
+         pushAttack(id);
+      }
+      if (def->smooth == 0 && unk604 != 0)
+      {
+         aiEvaluateRetreat();
+         if (ai_retreat > 0.6)
+         {
+            pushRetreat(0, 0);
+            playOrderSound(0x1c, 2, 0.25f, 3.0f, 0);
+         }
+      }
+   }
+else
+setTarget(t);
+}

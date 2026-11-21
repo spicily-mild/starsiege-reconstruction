@@ -1,0 +1,6 @@
+start _Vehicle_aiUpdateTarget__0x47d93c: exact False, same size False, -S 97.0%, raw 90.4%
+round 1: 10 candidates
+  better: reverse_if  exact False same size True -S 93.8 raw 87.3
+round 2: 26 candidates
+round 3: 26 candidates
+best: reverse_if -> exact False same size True -S 93.8 raw 87.3 (start -S 97.0 raw 90.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_Vehicle_aiUpdateTarget__0x47d93c/best.cpp.txt
