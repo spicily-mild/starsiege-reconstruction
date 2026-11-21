@@ -4,6 +4,9 @@
 // frame ([ebp-0x74..ebp), never referenced; drawCube 'faces' is at ebp-0x76, write 'toggles' at ebp-0x78).
 // These are exactly the five functions that hold a BitSet16 by value (flagsGet() or 'BitSet16 faces = flags').
 // Tried without effect on the frame: explicit BitSet16 copy constructor, BitSet16 destructor.
+// 2026-11-20 (lead, --slots): the hole sits right beside the flagsGet() result (write: toggles -2, hole, temp -0x78), so it is
+// likely the dead locals of a 1999 inline flagsGet()/BitSet16 copy (BORLAND_QUIRKS C33: an inline's dead locals stay in the
+// caller's frame); drawCube probably called flagsGet() in 1999 too. No bcc32 flag gives the block (16 tried, flag_probe2.py).
 
 /* --------------------------------------------------------------------------- 
 
