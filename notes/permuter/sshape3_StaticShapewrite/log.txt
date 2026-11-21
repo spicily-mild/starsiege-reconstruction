@@ -1,0 +1,4 @@
+start _StaticShape_write__0x456aa8: exact False, same size True, -S 99.1%, raw 99.1%
+round 1: 37 candidates
+round 2: 71 candidates
+best: (none) -> exact False same size True -S 99.1 raw 99.1 (start -S 99.1 raw 99.1); body in -

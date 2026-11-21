@@ -241,6 +241,18 @@ public:
    bool  hasTargetValue(int value);                                  // 0x454a20 (GUESS name 0.3: does a target entry carry this value)
    int   findTarget(int id);                                         // 0x454a54 (GUESS name 0.3: index of the entry with this object id, -1)
 
+   // ---- members written in staticShape_p3.cpp (the tail of the file, retail 0x454b74-0x457720) ----
+   StaticShape();                                                    // 0x44ff7c (part 1 range, not written: it emits the vtable; declared here because TaggedClass<StaticShape>::create calls it)
+   static Persistent::TaggedClass<StaticShape> t;                    // 0x6ba164 (retail static table: tag 0x100; getClass 0x44ff74 returns its address)
+   virtual Persistent::AbstractTaggedClass *getClass();              // slot 5, 0x44ff74 (part 1 range, not written)
+   DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);   // slot 25, 0x454b74
+   void  unpackUpdate(Net::GhostManager *gm, BitStream *stream);     // slot 26, 0x4553b0 (the brief calls it read; it reads a BitStream)
+   Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, 0x4563cc
+   Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, 0x456aa8
+   int   version();                                                  // slot 2, 0x4570e8
+   bool  processArguments(int argc, const char **argv);              // slot 10, 0x457074
+   int   sub_4573b8();                                               // 0x4573b8 (GUESS name 0.3: the tag id of the first name: tagVal1 or a default by the type flag 0x800000)
+
    // ---- virtuals this file defines (retail vtable 0x6ba520 slot) ----
    virtual bool processEvent(const SimEvent *);                      // slot 8, 0x4513ec
    virtual bool processQuery(SimQuery *);                            // slot 9, 0x45171c
@@ -258,5 +270,6 @@ public:
    virtual void fnResolve();                                         // slot 65, 0x4506d0
    virtual void animationParamsChanged();                            // slot 63, 0x451244
    virtual void playingAnimationsChanged(const UInt8 oldPlaying);    // slot 64, 0x451324
+   virtual void setQueryId(char id);                                 // slot 66, 0x4570f0 (GUESS name 0.3: stores the byte given to queries, sends mask 0x80000)
 };
 #endif

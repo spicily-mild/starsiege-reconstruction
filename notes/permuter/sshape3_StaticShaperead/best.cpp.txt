@@ -1,0 +1,144 @@
+{
+   if (Parent::read(sio, version, user) != Ok)
+      return ReadError;
+   effectId[0] = m_explosionTag;
+   int ver;
+   sio.read(4, &ver);
+   if (ver > 4)
+   {
+      sio.read((Bool *)&queryOk2);
+      sio.read((Bool *)&queryOk1);
+   }
+   sio.read((UInt8 *)&queryId);
+   sio.readCharString((char **)&className);
+   sio.read((Bool *)&facesAlive);
+   sio.read((Bool *)&facesDestroyed);
+   sio.read((Bool *)&translucent);
+   sio.read((Bool *)&noCollide);
+   sio.read(&i744);
+   char isName = 0;
+   sio.read(1, &isName);
+   bool nameStr = isName != 0;
+   if (nameStr)
+   {
+      int len;
+      sio.read(4, &len);
+      if (len > 0)
+      {
+         delete [] tagName1;
+         tagName1 = new char[len + 1];
+         sio.read(len, tagName1);
+         tagName1[len] = 0;
+      }
+   }
+   else
+      sio.read(&tagVal1);
+   char isName2 = 0;
+   sio.read(1, &isName2);
+   bool nameStr2 = isName2 != 0;
+   if (nameStr2)
+   {
+      int len;
+      sio.read(4, &len);
+      if (len > 0)
+      {
+         delete [] tagName2;
+         tagName2 = new char[len + 1];
+         sio.read(len, tagName2);
+         tagName2[len] = 0;
+      }
+   }
+   else
+      sio.read(&tagVal2);
+   unsigned char b1;
+   sio.read(1, &b1);
+   if ((b1 & 0x80) == 0)
+   {
+      CMDConsole::getLocked()->printf("Old static shape version");
+      return ReadError;
+   }
+   if (b1 & 0x20)
+      type &= ~0x10000;
+   else
+      type |= 0x10000;
+   unsigned char b2;
+   sio.read(1, &b2);
+   smokeOn = (b1 & 1) != 0;
+   hasHulk = (b1 & 4) != 0;
+   flag67c = (b1 & 8) != 0;
+   char has0 = (b2 & 1) != 0;
+   char has1 = (b2 & 2) != 0;
+   char has2 = (b2 & 4) != 0;
+   char has3 = (b2 & 8) != 0;
+   char has4 = (b2 & 0x10) != 0;
+   char has5 = (b2 & 0x20) != 0;
+   if (smokeOn)
+   {
+      sio.read(4, &debrisId);
+      sio.read(12, &impulseOffset);
+      sio.read(4, &f720);
+      sio.read(4, &f728);
+      sio.read(4, &f72c);
+      sio.read(4, &f730);
+      sio.read(4, &f724);
+   }
+   if (ver >= 6)
+sio.read(4, &selfDestructDelay);
+else
+selfDestructDelay = 500.0f;
+   if (has0)
+   {
+      sio.read(12, &effectOffset[0]);
+      sio.read(4, &effectTime[0]);
+   }
+   if (has1)
+   {
+      sio.read(4, &effectId[1]);
+      sio.read(12, &effectOffset[1]);
+      sio.read(4, &effectTime[1]);
+   }
+   else
+      effectId[1] = 0;
+   if (has2)
+   {
+      sio.read(4, &effectId[2]);
+      sio.read(12, &effectOffset[2]);
+      sio.read(4, &effectTime[2]);
+   }
+   else
+      effectId[2] = 0;
+   if (has3)
+   {
+      sio.read(4, &explId[0]);
+      sio.read(12, &explPos[0]);
+      sio.read(4, &explTime[0]);
+   }
+   else
+      explId[0] = 0;
+   if (has4)
+   {
+      sio.read(4, &explId[1]);
+      sio.read(12, &explPos[1]);
+      sio.read(&explTime[1]);
+      sio.read(&explDelay[0]);
+   }
+   else
+      explId[1] = 0;
+   if (has5)
+   {
+      sio.read(&explId[2]);
+      sio.read(12, &explPos[2]);
+      sio.read(&explTime[2]);
+      sio.read(&explDelay[1]);
+   }
+   else
+      explId[2] = 0;
+   sio.read(4, &damageLimit);
+   sio.read(4, &selfDamage);
+   if (ver > 6)
+   {
+      sio.read((Bool *)&flag670);
+      sio.read(4, &f66c);
+   }
+   return sio.getStatus() == 0 ? Ok : ReadError;
+}

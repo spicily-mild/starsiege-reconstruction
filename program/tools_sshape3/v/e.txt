@@ -1,0 +1,3 @@
+      int dmg = stream->readInt(8);
+      float frac = dmg / 254.0f;
+      m_currentDamage = frac;

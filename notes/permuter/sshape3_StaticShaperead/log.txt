@@ -1,0 +1,5 @@
+start _StaticShape_read__0x4563cc: exact False, same size False, -S 87.7%, raw 81.7%
+round 1: 56 candidates
+  better: reverse_if  exact False same size False -S 88.2 raw 82.6
+round 2: 110 candidates
+best: reverse_if -> exact False same size False -S 88.2 raw 82.6 (start -S 87.7 raw 81.7); body in recon/notes/permuter/sshape3_StaticShaperead/best.cpp.txt

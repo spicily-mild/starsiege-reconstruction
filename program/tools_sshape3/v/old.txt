@@ -1,0 +1,2 @@
+      register int dmg = stream->readInt(8);
+      m_currentDamage = dmg / 254.0f;
