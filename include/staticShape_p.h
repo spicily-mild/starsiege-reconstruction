@@ -43,12 +43,30 @@
 #include "ts_shapeInst.h"
 #include "ts_partInstance.h"
 #include "simResource.h"
+#include "simPlanet.h"      // SimPlanet::shadows (0x716e51) and SimPlanet::shadowDirection (0x716e54), used by the render query (staticShape_p2.cpp)
 #include <resManager.h>
 #include "simRenderGrp.h"
 #include "simCollision.h"
 #include <m_mat3.h>
 
 class StaticShape;
+extern int teamIndex(BYTE team);                        // 0x4194c4 (as PlayerManager.cpp: 1, 2, 4, 8 -> 0..3, else -1; GUESS 0.4)
+extern unsigned char teamMask[4];                       // 0x71e074 (GUESS 0.2: per team index a bit mask of the teams it is allied with / sees)
+extern char sub_419748(Inspect *insp);                  // 0x419748 (inspector: reads the team selection; another file; GUESS 0.4)
+extern void sub_4196e4(Inspect *insp, int team);       // 0x4196e4 (inspector: writes the team selection; GUESS 0.4)
+
+// Inspect description ids (1999 script names, data/extract/pick_nov13/data1_files/scripts/Itag.Strings.cs, commonEditor.strings.cs; pick_dec11 for the shadow ones)
+enum SSInspectIds
+{
+   IDITG_SHORTNAME = 400044, IDITG_LONGNAME = 400045, IDITG_TEAM = 400057, IDITG_SENSORABLE = 400058, IDITG_TARGETABLE = 400025,
+   IDITG_SHAPECOLLFACES = 400039, IDITG_HULKCOLLFACES = 400040, IDITG_ISSHAPETRANSPARENT = 400041, IDITG_DISABLECOLLISIONS = 400042,
+   IDITG_TARGETPRIORITY = 400043, IDITG_DODEBRIS = 400090, IDITG_EXPLODEIMPULSE = 400091, IDITG_DEBRISTIMEOUT = 400092,
+   IDITG_DEBRISFALLTHRU = 400093, IDITG_FIRETAG = 400094, IDITG_FIREOFFSET = 400095, IDITG_FIREDURATION = 400096,
+   IDITG_FIREDAMAGETHRESH = 400097, IDITG_FIREDAMAGERATE = 400098, IDITG_FIRENOANIM = 400099, IDITG_IMPULSEOFFSET = 400100,
+   IDITG_DEBRIS_EXP_PROB = 400101, IDITG_DEBRIS_ELASTIC = 400102, IDITG_DEBRIS_SINK = 400103, IDITG_EXPOFFSET = 400104,
+   IDITG_EXPTIME = 400105, IDITG_FIRETIME = 400106, IDITG_HULKFROM = 400107, IDITG_BLAST = 400108, IDITG_DRAWSHADOW = 400143,
+   IDITG_SHADOWPERIOD = 400144, IDCOMEDIT_ITG_CLASSNAME = 1010001, IDITG_VISIBLE = 1100011, IDITG_SSP_EXPLOSIONTAG = 1010108
+};
 
 // small local stand-ins for events and queries whose 1999 classes are unknown (every name and member a GUESS 0.2; offsets from retail)
 struct TargetObj : SimObject { char pad[0x314 - sizeof(SimObject)]; int targetValue; };   // what event 0x452 carries: id at +0x3c, a value at +0x314
@@ -65,6 +83,11 @@ class ShapeGroupRep : public SimShapeGroupRep { public: void resetUpdateRegions(
 struct Reporter { void report(SimManager *m, int victimId, SimObject *o); };          // 0x55302c (GUESS 0.2: reports a kill to the HUD/score object at 0x74c13c)
 extern Reporter reporter;                                                              // 0x74c13c (GUESS 0.2)
 extern bool hudExtra;                                                                  // 0x74d85c (the flag tank_p1.cpp calls hudExtra)
+extern bool ssAimMode;                                                                 // 0x6c7d70 (GUESS 0.2: a byte flag that routes the shape instance through the AimObj helpers)
+extern float ssShadowScale;                                                            // 0x6ba200 (data of this file; GUESS 0.3: the shadow detail scale, 0 = no shadow)
+extern float ssAimTime;                                                                // 0x6ba204 (data of this file; GUESS 0.2)
+extern float ssPerspective;                                                            // 0x6ba208 (data of this file; the perspective scale of the render, GUESS 0.3)
+extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);                // 0x407854 (as herc_p2.cpp: a container of the manager by id)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (GUESS 0.2)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (GUESS 0.2; names guessed: Borland __fastcall pushes the stack parameters left to right, so the retail pushes (radius*1.5, 1000.0, event, -1, manager) give this order)
 
@@ -80,12 +103,13 @@ class SSRenderImage : public ShadowRenderImage, public SimShapeImageDet
 {
 public:
    StaticShape *owner;                     // +0x228 (set by 0x450448; ShadowRenderImage is 0x224 B, SimShapeImageDet 4 B)
-   int         unk22c;                     // +0x22c (size 0x230 from retail RTTI)
+   float       lightScale;                 // +0x22c (size 0x230 from retail RTTI; render() multiplies the scene's ambient and first light by it; GUESS name 0.4)
    void resetShadow() { nextShadowUpdateTime = -1.0f; shadowSettings.recacheProjection = true; }   // GUESS name (0x3b4 = +0x50 float -1.0, 0x395 = +0x31 = shadowSettings.recacheProjection)
    SSRenderImage();                        // 0x454200
    ~SSRenderImage();
    ShapeImageType getImageType() const;
-   void render(TS::RenderContext &rc);
+   void setShadowDetails(TS::RenderContext &rc);   // 0x454240 (virtual of BaseShadowRenderImage)
+   void render(TS::RenderContext &rc);             // 0x454274
 };
 
 // retail writes the time scale of a TS::ShapeInstance::Thread directly (+0x18); the Tribes class keeps it private behind setTimeScale (a call): this view
@@ -110,6 +134,12 @@ public:
    TS::MaterialList matList;               // +0x168
    char pad198[0x1bc - 0x198];
    AimObj(Resource<TSShape> *res, ResourceManager *rm);   // 0x4bbf94
+   void sub_4bc09c();                      // 0x4bc09c, 0x4bc784, 0x4bc0e0, 0x4bc7c4, 0x4bca50, 0x4bca18: AimObj methods of another file, render-time (GUESS names 0.1)
+   void sub_4bc784(bool on);
+   void sub_4bc0e0();
+   void sub_4bc7c4();
+   int  sub_4bca50(TS::RenderContext &rc, int minDetail, int maxDetail);
+   void sub_4bca18(float t);
 };
 
 class StaticShape : public SimTSShape
@@ -133,8 +163,9 @@ public:
    unsigned char facesAlive;               // +0x604
    unsigned char facesDestroyed;            // +0x605
    unsigned char translucent;              // +0x606
-   char        pad607;
-   char        pad608[4];
+   char        noCollide;                  // +0x607 (IDITG_DISABLECOLLISIONS, GUESS name 0.5: read/written by inspectRead/Write, gates the collision query)
+   char        flag608;                    // +0x608 (set by onSimEditEvent from the event's state byte, GUESS name 0.3: the collision query ignores noCollide while it is set)
+   char        pad609[3];
    AnimSlot    anim[8];                    // +0x60c
    float       f66c;                       // +0x66c
    char        flag670;
@@ -148,14 +179,15 @@ public:
    char        destroyedNotified;          // +0x67f
    float       selfDestructDelay;          // +0x680
    int         effectId[3];                // +0x684
-   char        pad690[0x6c0 - 0x690];
+   Point3F     effectOffset[3];            // +0x690 (IDITG_EXPOFFSET, inspectRead/Write; GUESS name 0.5)
+   float       effectTime[3];              // +0x6b4 (IDITG_EXPTIME)
    int         explId[3];                  // +0x6c0
    Point3F     explPos[3];                 // +0x6cc
    int         explTime[3];                // +0x6f0
    int         explDelay[2];               // +0x6fc
    SimObject  *explObj[3];                 // +0x704
-   int         debrisId;                   // +0x710
-   char        pad714[0x720 - 0x714];
+   float       debrisId;                   // +0x710 (IDITG_EXPLODEIMPULSE, a float: 500.0; name kept from part 1, unused there)
+   Point3F     impulseOffset;              // +0x714 (IDITG_IMPULSEOFFSET)
    float       f720;                       // +0x720
    float       f724;                       // +0x724
    float       f728;                       // +0x728
@@ -184,7 +216,7 @@ public:
    bool  onTargeteurChangedEvent(const SimEvent *ev);                // 0x451448 (script name "Targeteur", the event 0x452)
    bool  onSimMessageEvent(const SimMessageEvent *ev);               // 0x45152c
    bool  onScanEvent(const SimEvent *ev);
-   bool  onSimEditEvent(const SimEvent *ev);                         // 0x453da4 (a later run)                            // 0x4515b8
+   bool  onSimEditEvent(const SimEvent *ev);                         // 0x453da4 (parameter type kept as part 1 calls it)                            // 0x4515b8
    bool  onDamageEvent(const SimDamageEvent *ev);                    // 0x451604 (event 0x433; GUESS name)
    bool  onEvent420(const SimEvent *ev);                             // 0x4516e4 (event 0x420; GUESS name)
    bool  onQuery493(SimQuery *q);                                    // 0x451768
@@ -201,6 +233,13 @@ public:
    bool  sub_453db8(SimQuery *q);
    bool  sub_454064(SimQuery *q);
    void  sub_457104();
+   // ---- members written in staticShape_p2.cpp (retail address) ----
+   void  sub_4573e8(const char *name);                               // 0x4573e8 (a later run: sets tagName1/tagVal1 from an inspector string; GUESS)
+   void  sub_457480(const char *name);                               // 0x457480 (same for tagName2/tagVal2)
+   void  inspectRead(Inspect *insp);                                 // 0x4527d4 (slot 11, retail name StaticShape::inspectRead)
+   void  inspectWrite(Inspect *insp);                                // 0x4531cc (slot 12; Ghidra put a false start at 0x45323e inside it)
+   bool  hasTargetValue(int value);                                  // 0x454a20 (GUESS name 0.3: does a target entry carry this value)
+   int   findTarget(int id);                                         // 0x454a54 (GUESS name 0.3: index of the entry with this object id, -1)
 
    // ---- virtuals this file defines (retail vtable 0x6ba520 slot) ----
    virtual bool processEvent(const SimEvent *);                      // slot 8, 0x4513ec

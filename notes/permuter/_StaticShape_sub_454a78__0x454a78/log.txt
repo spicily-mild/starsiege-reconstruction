@@ -1,0 +1,4 @@
+start _StaticShape_sub_454a78__0x454a78: exact False, same size False, -S 98.2%, raw 89.6%
+round 1: 15 candidates
+round 2: 40 candidates
+round 3: 39 candidates
