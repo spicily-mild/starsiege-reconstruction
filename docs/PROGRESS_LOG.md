@@ -2692,3 +2692,6 @@ after 0x65f214) are in the recon files and this log but not in a table (package 
   vehicleOrders.h; private `Weapon.h`), and the server compare has no named local. `funcdiff -S`: identical after normalisation.
   Left: the scratch registers of the last condition rotate by one; six spellings did not move it (stop rule). The part still
   cannot be cut before 0x495794, so the 4,278 B still wait (blockers row updated). Quirk C34. Variant files: `recon/notes/variants/applyList_*.txt`.
+- **toolPlugin (PK), one idea tested, negative:** C10's phantom space as a stale array dimension (tbarCallback's unsized
+  `char seps[] = "\n\\"` sized like endFrame's `char Line[MAXLINE]`)? No: MAXLINE is 1024 and the excess is 0xf8. SaveGame
+  `loadSlotFile` and simGuiFancyList: no new idea, left at their stop rules. PK leads of `tables/blockers.csv` all looked at once.

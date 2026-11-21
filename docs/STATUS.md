@@ -35,9 +35,9 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    control), Tank, StaticShape, and the files after InputConfig (0x40d548-0x40f5ec: toggled-system code, DatabasePlugin).
    Open in the classes worked: PROGRESS_LOG nineteenth (unwritten Weapon functions and WeaponArrayMountEvent, HUD constructors
    and big onRenders, 15 order functions).
-2. **PK blockers** by `tables/blockers.csv` (exact bytes waiting on one cause): ONE lead look each, `funcdiff -s` then `--slots`.
-   Leads: Weapon `applyList` 0x495794 (an iterator object on the stack; frees 4,278 B), SaveGame `loadSlotFile` 0x556b4c
-   (registers only; frees 7,591 B), simVolumetric (one 0x74 frame gap in five functions; 9,142 B). Older: simGuiFancyList, toolPlugin.
+2. **PK blockers** by `tables/blockers.csv`: all leads looked at on 2026-11-20 (twentieth session): Weapon `applyList` now
+   functional (registers of one condition left), simVolumetric's 0x74 block placed beside `flagsGet()` (C33), toolPlugin and
+   SaveGame `loadSlotFile` unchanged. Only with a new idea; the next new blocker rows come from S1 runs.
 3. **TW twin integration** (paused at about 210 tokens/B): classes A 57 runs, B 22, C 8; one cheap agent;
    recipe `.claude/skills/starsiege-only/twin-integration.md`.
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
