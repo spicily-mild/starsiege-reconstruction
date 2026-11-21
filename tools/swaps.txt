@@ -76,7 +76,7 @@ recon/simobjects/code/soundFXBuffer.cpp 5aff20 6f5540
 recon/simgui/code/simGuiArrayCtrl.cpp 5bd100 6f6718
 recon/simgui/code/simGuiActiveCtrl.cpp 5bcb58 6f65a8
 recon/gfx/code/g_ddraw.cpp       637418 704128
-# parked (trap 17: swapping it cuts off simWinConsolePlugin 0x598e64-0x5995c0, which nothing references, and ILINK32 drops it): recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
+recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
 recon/simobjects/code/netPlugin.cpp 59afe0 6f078c
 recon/common/code/BWEditNode.cpp 6a44b4 71a854
 recon/common/code/BWNEdit.cpp 6a577c 71a8a8

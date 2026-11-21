@@ -3063,3 +3063,6 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `SimMovement::setPosition(xform, true)` (Tribes simMovement.h) instead of the stub `sub_586878`; trap 17 no longer drops the block
   0x43372c-0x434784 (keep references). funcdiff at 0x4336e8: identical (the bytes occur three times in retail, so placed by hand).
   `tools/check_state --full`: ALL CHECKS PASSED, 471 files.
+- **shellOpenPlugin unparked** (parked since the Tribes back-ports for trap 17: swapping it cut off simWinConsolePlugin
+  0x598e64-0x5995c0 and ILINK32 dropped it). With the keep references of 2026-11-21 it relinks: `swaps.py unpark shellOpenPlugin`,
+  `tools/check_state --full`: ALL CHECKS PASSED, 472 files.

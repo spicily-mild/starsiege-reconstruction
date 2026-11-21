@@ -250,6 +250,7 @@ recon/sim/code/inspectWindow.cpp,inspectWindow.obj,0x5920c8,0x598844,0x6ef000,0x
 recon/sim/code/simPreLoadManager.cpp,simPreLoadManager.obj,0x598844,0x598e64,0x6efa50,0x6efad4,2
 recon/simobjects/code/ia3d.cpp,ia3d.obj,0x598e64,0x598f3c,,,1
 recon/simobjects/code/simWinConsolePlugin.cpp,simWinConsolePlugin.obj,0x598f3c,0x5995c0,0x6efad4,0x6efba8,5
+recon/simobjects/code/shellOpenPlugin.cpp,shellOpenPlugin.obj,0x5995c0,0x599738,0x6efba8,0x6efcb4,1
 recon/simobjects/code/gfxPlugin.cpp,gfxPlugin.obj,0x599738,0x59ab28,0x6efcb4,0x6f0590,1
 recon/simobjects/code/movPlayPlugin.cpp,movPlayPlugin.obj,0x59ab28,0x59afe0,0x6f0590,0x6f078c,2
 recon/simobjects/code/netPlugin.cpp,netPlugin.obj,0x59afe0,0x59b5c0,0x6f078c,0x6f0910,2
