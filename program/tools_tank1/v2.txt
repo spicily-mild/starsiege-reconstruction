@@ -1,0 +1,26 @@
+@@ old
+      unsigned char *d = wl.ids;
+      unsigned char *sp = def->bytes;
+      for (int i = 0; i < wl.count; i++, d++, sp++)
+         *d = *sp;
+@@ A
+      int i = 0;
+      unsigned char *d = wl.ids;
+      unsigned char *sp = def->bytes;
+      for (; i < wl.count; i++, d++, sp++)
+         *d = *sp;
+@@ B
+      int i;
+      unsigned char *d;
+      unsigned char *sp;
+      for (i = 0, d = wl.ids, sp = def->bytes; i < wl.count; i++, d++, sp++)
+         *d = *sp;
+@@ C
+      int i = 0;
+      unsigned char *d = wl.ids;
+      unsigned char *sp = &def->bytes[0];
+      while (i < wl.count)
+      {
+         *d++ = *sp++;
+         i++;
+      }
