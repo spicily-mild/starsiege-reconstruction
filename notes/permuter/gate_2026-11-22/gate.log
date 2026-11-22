@@ -1,0 +1,5 @@
+if_switch   EXACT after if_switch | best: if_switch -> exact True same size True -S 100.0 raw 100.0 (start -S 98.2 raw 98.2); body in recon/notes/permuter/gate_2026-11-22/if_switch/best.cpp.txt
+name_cond   EXACT after name_cond | best: name_cond -> exact True same size True -S 100.0 raw 100.0 (start -S 98.9 raw 97.7); body in recon/notes/permuter/gate_2026-11-22/name_cond/best.cpp.txt
+ref_local   best: value_local -> exact False same size False -S 87.7 raw 87.7 (start -S 69.0 raw 48.3); body in recon/notes/permuter/gate_2026-11-22/ref_local/best.cpp.txt
+ctor_fields best: fields_ctor -> exact False same size False -S 57.8 raw 57.8 (start -S 56.4 raw 55.4); body in recon/notes/permuter/gate_2026-11-22/ctor_fields/best.cpp.txt
+gate done; all files restored

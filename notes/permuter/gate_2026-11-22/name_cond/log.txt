@@ -1,0 +1,7 @@
+start _StaticShape_packUpdate__0x454b74: exact False, same size False, -S 98.9%, raw 97.7%
+round 1: 78 candidates
+  better: name_cond  exact False same size False -S 98.9 raw 98.0
+  better: name_cond  exact False same size True -S 99.7 raw 99.3
+  better: name_cond  exact True same size True -S 100.0 raw 100.0
+EXACT after name_cond
+best: name_cond -> exact True same size True -S 100.0 raw 100.0 (start -S 98.9 raw 97.7); body in recon/notes/permuter/gate_2026-11-22/name_cond/best.cpp.txt

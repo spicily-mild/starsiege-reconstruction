@@ -1,0 +1,4 @@
+start _Tank_aimStep__0x42f278: exact False, same size False, -S 56.4%, raw 55.4%
+round 1: 48 candidates
+  better: fields_ctor  exact False same size False -S 57.8 raw 57.8
+best: fields_ctor -> exact False same size False -S 57.8 raw 57.8 (start -S 56.4 raw 55.4); body in recon/notes/permuter/gate_2026-11-22/ctor_fields/best.cpp.txt

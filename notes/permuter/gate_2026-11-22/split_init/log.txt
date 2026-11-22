@@ -1,0 +1,5 @@
+start _Tank_getEyeTransform__0x430df4: exact False, same size False, -S 83.9%, raw 82.3%
+round 1: 5 candidates
+  better: hoist_decl  exact True same size True -S 100.0 raw 100.0
+EXACT after hoist_decl
+best: hoist_decl -> exact True same size True -S 100.0 raw 100.0 (start -S 83.9 raw 82.3); body in recon/notes/permuter/gate_2026-11-22/split_init/best.cpp.txt

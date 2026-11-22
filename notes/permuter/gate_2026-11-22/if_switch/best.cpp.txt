@@ -1,0 +1,16 @@
+{
+   LZHRStream lzh(sio);
+   Persistent::Base::Error err = Vehicle::read(lzh, version, user);
+   if (err)
+      return err;
+   unsigned char v;
+   ((StreamIO *)&lzh)->read(1, &v);   // retail calls the stream through its vtable
+   switch (v)
+   {
+   case 1:
+      break;
+   }
+   lzh.detach();
+   recalcMass();
+   return sio.getStatus() == 0 ? Ok : ReadError;
+}

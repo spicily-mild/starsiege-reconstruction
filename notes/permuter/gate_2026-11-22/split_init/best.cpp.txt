@@ -1,0 +1,10 @@
+{
+   TMat3F node;
+   obj594->sub_61ffec(0);
+   obj594->sub_4bc124();
+   node = obj594->xformAt(nodeIndex);
+   TMat3F rm(*(EulerF *)&aimBlock, eyePos);
+   TMat3F tmp;
+   m_mul(rm, node, &tmp);
+   m_mul(tmp, xform, out);
+}

@@ -1,0 +1,56 @@
+{
+   flagCac = 0;
+   bool r = isFlagged() || (weapons && weapons->firedMask);
+   if (isFlagged())
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager || (!flags5d8.test(0x10) && !flag2fd))
+      {
+         if (def->smooth != 0)
+         {
+            float k = 1.0f / stepDelta;
+            float rate = def->aimRate;
+            flagCac = 1;
+            float d = (unkCb0 - aimVec.x) * k;
+            if (d > rate)
+               aimVec.x = stepDelta * rate + aimVec.x;
+            else if (-rate > d)
+               aimVec.x = -stepDelta * rate + aimVec.x;
+            else if (aimVec.x == unkCb0)
+            {
+               flagCac = 0;
+               r = false;
+            }
+            else
+               aimVec.x = unkCb0;
+            float a = aimVec.x;
+            float lim = v450.x;
+            aimVec.x = a >= lim ? lim : (-lim >= a ? -lim : a);
+            float d2 = (unkCb4 - unkC88) * k;
+            if (d2 > rate)
+               unkC88 = stepDelta * rate + unkC88;
+            else if (-rate > d2)
+               unkC88 = -stepDelta * rate + unkC88;
+            else if (unkC88 == unkCb0)
+            {
+               flagCac = 0;
+               r = false;
+            }
+            else
+               unkC88 = unkCb4;
+         }
+         else
+         {
+            unkC88 = unkCb4;
+            aimVec.x = unkCb0;
+         }
+      }
+   }
+   EulerF e(0, 0, unkC88);
+   e.makeMatrix(turretMat);
+   if (r)
+   {
+      obj594->flag44 = 1;
+      obj594->sub_4bc124();
+   }
+   updateAimVector();
+}

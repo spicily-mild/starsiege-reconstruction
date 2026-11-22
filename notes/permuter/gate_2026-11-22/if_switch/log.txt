@@ -1,0 +1,5 @@
+start _Tank_read__0x4369f0: exact False, same size True, -S 98.2%, raw 98.2%
+round 1: 9 candidates
+  better: if_switch  exact True same size True -S 100.0 raw 100.0
+EXACT after if_switch
+best: if_switch -> exact True same size True -S 100.0 raw 100.0 (start -S 98.2 raw 98.2); body in recon/notes/permuter/gate_2026-11-22/if_switch/best.cpp.txt
