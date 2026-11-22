@@ -51,3 +51,13 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
     when the checker has compared it with its manifest in the same session, and never delete your original after dropping a copy here.
 11. One owner, one token limit: keep drops small (tables and short notes), and say in one line in your own handoff file what
     you dropped and what you are waiting for.
+12. **One writer per run table (owner, 2026-11-22: "One writer per run table").** The tables made by game runs
+    (`ingame_results.csv`, `engine_facts.csv`, `callback_order.csv`, `command_sweep.csv`, `ted_bare_names.csv`, `var_defaults.csv`,
+    `var_defaults_client.csv`, `message_checks.csv`) are published by the lab, in `from_lab/`, and by nobody else; a reader takes
+    them from there. `exchange_check.py` prints `TWICE` while such a table has two writers and `NOTE` while another project
+    still publishes one alone (neither is an error: the copies go when their projects next publish). Rule 9 holds: a copy
+    that leaves a drop moves to its project's `superseded/` folder, it is not deleted.
+13. **What the exe does is asked of the reconstruction (owner, 2026-11-22: "Requests answered from retail 1.000 for now").**
+    A question that needs the code read (what a command's handler does, what an argument sets, how a lookup works) is a
+    request `to = reconstruction`; it is answered from retail 1.000, with the address and, where it is known, whether 1.004
+    differs. What the running game shows is asked of the lab. "For now": the owner may change it.

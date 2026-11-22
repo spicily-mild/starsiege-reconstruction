@@ -3314,4 +3314,16 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   exception filter path (SCRIPT_FACTS section 6, note added). Which code inside Windows ends the process is still a reading.
 - **For the owner** (STATUS, pending question 3): one writer per run table between the lab and the scripting project; whether the
   scripting project's seven open exe traces stay there or come here as requests.
+- **The owner's three decisions on the review (2026-11-22, his words):** "One writer per run table"; "Requests answered from
+  retail 1.000 for now"; "Wait for parallel run for now". Done for them: exchange README rules 12 and 13 (the owner's rules, in his
+  words); `exchange_check.py` knows the eight run tables (`RUN_TABLES`), has the lab's schemas, says on a `TWICE` line whose copy is
+  to go and prints `NOTE` for a run table another project still publishes alone (today five: command_sweep, message_checks,
+  ted_bare_names, var_defaults, var_defaults_client, all from the scripting project); `exchange_import.py` moves our old
+  `tables/from_scripting_<name>` to `tables/superseded/` when the lab's copy of that name arrives; `make_brief.py` and
+  `cs_reference_join.py` read the lab's command sweep once it exists. The exported skill and `COLLABORATION.md` say exe questions
+  are requests to us (this replaces decision 2 of 2026-11-19); R-003 closed (12 rows taken; no further readings awaited). The
+  scripting project's seven open traces are located in retail in `EXCHANGE_REQUESTS.md` (pairing of function starts, a pointer):
+  the `<S#>` tag (0x5b7710) and the `Control::` lookup (0x5c1584, 0x5c114c) sit in byte-exact code; setChannel, isSafe and the
+  whole-squad order sit in code not started. None was read: they are answered when filed. The parallel run waits; STATUS says not
+  to raise it. The lab took R-018 (b, c), R-020, R-021 under our ids and closed L-001; its drop of the exit-code run was imported.
 

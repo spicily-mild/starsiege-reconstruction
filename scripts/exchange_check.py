@@ -18,7 +18,8 @@ number (owner's rule: none are published; the publisher's own support numbers in
 ERROR lines make the exit code 1. A drop is written files first, MANIFEST.csv last, so a reader never sees half a drop as valid.
 Against doubled work (2026-11-22; never an ERROR, the owner decides): a TWICE line names a .csv that two projects publish under one
 name with at least half of the smaller copy's lines the same (one table, two writers: a reader imports one of them and the copies
-drift apart). Requests to you that you answered in your own REQUESTS.md (a line starting "Answered:" or "Noted:" with the id in
+drift apart). Owner, 2026-11-22: "One writer per run table": the tables made by game runs (RUN_TABLES) are published by the lab
+only (README rule 12); a NOTE line names a run table that another project still publishes alone. Requests to you that you answered in your own REQUESTS.md (a line starting "Answered:" or "Noted:" with the id in
 **bold**) are counted apart from the open ones until the asker closes them; a row whose status starts with answered or note is not
 open. "your open requests" lists what you still wait for, by addressee.
 Checked 2026-11-22 against the live folder: TWICE found the one known doubled table (ingame_results.csv, lab and scripting, 403
@@ -41,12 +42,22 @@ SCHEMAS = {  # (from, file name): (required columns, what it is)
  ('archive', 'manifest.csv'): (['date_utc', 'source_url', 'local_path', 'bytes', 'sha256'], 'old name of capture_manifest.csv; allowed only below the folder root, e.g. tables/manifest.csv'),
  ('archive', 'picks.csv'): (['file', 'sha256', 'bytes', 'source_url', 'request_id', 'purpose'], 'files copied into picks/ for another project; purpose = requested, identify or offered'),
  ('archive', 'catalog_scripts.csv'): (['local_path', 'sha256', 'bytes', 'kind', 'title', 'author'], 'the community script, map and document collection the scripting project reads'),
+ ('lab', 'ingame_results.csv'): (['statement', 'command', 'result', 'exe_version', 'date'], 'one row per statement seen in the game; result = confirmed, refuted or unclear'),
+ ('lab', 'engine_facts.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'category'], 'the findings about the engine, by category'),
+ ('lab', 'callback_order.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'step', 'callback', 'args', 'order'], 'the order of script callbacks in a run'),
+ ('lab', 'command_sweep.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'answer', 'console_text', 'mode'], 'every command called once with no arguments; answer = unknown, usage, ran, crash, hung or not called'),
+ ('lab', 'ted_bare_names.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'answer', 'console_text', 'mode'], 'as command_sweep.csv, for the bare Ted names'),
+ ('lab', 'var_defaults.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'value', 'when'], 'start-up values of the script variables on a dedicated server'),
+ ('lab', 'var_defaults_client.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'value', 'when'], 'the same on a client'),
+ ('lab', 'message_checks.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'case', 'console_text'], 'console messages that tie a function to behaviour'),
  ('reconstruction', 'holdings.csv'): (['name', 'size', 'sha256', 'kind'], 'every archive, image, build and patch file the reconstruction holds'),
  ('reconstruction', 'evidence_builds.csv'): (['path', 'size', 'sha256', 'tool', 'proto'], 'identification of exes and dlls'),
 }
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 PHONE = re.compile(r'(?<![\w./-])(?:\+?\d{1,2}[ .-])?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])')
 OWN = ('MANIFEST.csv', 'REQUESTS.md', 'SEEN.csv', 'README.md', 'DROP.csv')
+RUN_TABLES = ('ingame_results.csv', 'engine_facts.csv', 'callback_order.csv', 'command_sweep.csv', 'ted_bare_names.csv', 'var_defaults.csv',
+              'var_defaults_client.csv', 'message_checks.csv')   # made by game runs: published by the lab only (owner, 2026-11-22; README rule 12)
 TEXT = ('.csv', '.md', '.txt', '.tsv', '.htm', '.html', '.cs')
 def sha(p):
     h = hashlib.sha256()
@@ -127,7 +138,10 @@ def main():
                 if ws[i][0] == ws[j][0]: continue
                 la, lb = (set(open(q, encoding='utf-8', errors='replace').read().splitlines()[1:]) for q in (ws[i][1], ws[j][1]))
                 if min(len(la), len(lb)) >= 2 and 2 * len(la & lb) >= min(len(la), len(lb)):
-                    print('TWICE %s: from_%s (%d lines) and from_%s (%d lines), %d lines the same: one table, two writers' % (name, ws[i][0], len(la), ws[j][0], len(lb), len(la & lb)))
+                    print('TWICE %s: from_%s (%d lines) and from_%s (%d lines), %d lines the same: one table, two writers%s' % (name, ws[i][0], len(la), ws[j][0], len(lb), len(la & lb),
+                          '' if name not in RUN_TABLES else '; a run table is the lab\'s (README rule 12): the other copy is to go'))
+    for name, ws in sorted(pub.items()):          # a run table that the lab does not publish yet (owner, 2026-11-22: one writer per run table)
+        if name in RUN_TABLES and not any(w == 'lab' for w, _ in ws): print('NOTE  %s: a run table, published by from_%s only; README rule 12 makes it the lab\'s' % (name, ', from_'.join(sorted({w for w, _ in ws}))))
     CLOSED = ('done', 'closed', 'withdrawn', 'answered', 'note')
     ans = set(); own = os.path.join(root, 'from_' + me, 'REQUESTS.md')
     if os.path.exists(own):

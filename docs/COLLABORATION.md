@@ -21,12 +21,15 @@ Rule: one owner per subject. Before working something out that belongs to anothe
 | what the running game does: a return value, a crash, the order of callbacks, a limit, a recording | **lab** (`to = lab`; its `engine_facts.csv`, `FINDINGS.md` first) | scripting (it starts no game since 2026-11-21) |
 | what the stock and community scripts do: calls, callbacks, variables, the language, a checker rule | **scripting** | the lab (it runs tests, it does not keep the corpus) |
 | a file, a build, a lost item, a near-copy search, research outside the game | **archive** (its catalogue and wanted list) | a second wanted list elsewhere |
-| what the exe contains: a function, a name, a class, a file format, what a build is, a tool that reads or writes a game file | **reconstruction** | a reader or writer of your own for the same format |
+| what the exe contains: a function, a name, a class, a file format, what a build is, a tool that reads or writes a game file; **what a command or handler does in the code** (owner, 2026-11-22, "for now": a request, answered from retail 1.000; README rule 13) | **reconstruction** | a reader or writer of your own for the same format; a reading of your own in a 1.004 listing |
 **How the same work was done twice so far, and what stops it** (measured 2026-11-22): (1) `ingame_results.csv` was published by
 the lab and by the scripting project (403 of 404 rows equal; the copies drifted, R-023): a table has one writer, its maker; the
 checker prints `TWICE`, and the reconstruction imports only the maker's copy. (2) A `.veh` writer was asked for (L-002) on the day
 it had been dropped (S-004), and a second writer was planned elsewhere: `exchange_check.py X --find WORD` before asking or
 building. (3) Requests for game runs stayed addressed to the scripting project after the lab took the runs over: `to = lab`.
+**Decided by the owner on 2026-11-22:** "One writer per run table" (README rule 12: the lab publishes every table its runs make,
+nobody re-publishes them); "Requests answered from retail 1.000 for now" (README rule 13: exe questions come to the
+reconstruction as requests; this replaces decision 2 of 2026-11-19, under which small readings stayed with the scripting project).
 (4) Answered requests stayed "open" in every session start until the asker closed them: the answerer writes
 `Answered: **ID**` in its own `REQUESTS.md` and the checker counts them apart; askers close rows whose answer has arrived.
 

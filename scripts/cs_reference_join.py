@@ -22,8 +22,9 @@ cc = {}
 for r in rd('tables/console_commands_retail.csv'): cc.setdefault(r['name'].lower(), r)
 exe = open('data/builds/Starsiege_1000_retail.exe', 'rb').read().lower()
 sw = {}                      # the scripting project's command sweep on retail 1.000 (R-016): ground truth where it exists
-if os.path.exists('tables/from_scripting_command_sweep.csv'):
-    for r in rd('tables/from_scripting_command_sweep.csv'):
+SWEEP = next((t for t in ('tables/from_lab_command_sweep.csv', 'tables/from_scripting_command_sweep.csv') if os.path.exists(t)), None)   # the lab's copy once it
+if SWEEP:                                                                                    # publishes it (owner, 2026-11-22: one writer per run table)
+    for r in rd(SWEEP):
         if r.get('exe_version', '').startswith('1.000'): sw.setdefault(r['name'].lower(), {})[r.get('mode') or 'server'] = r['answer']
 def swept(n):
     a = sw.get(n)

@@ -39,6 +39,25 @@ clashes with a protocol file or another drop file ignoring case; `exchange_check
 The reconstruction's other tools were checked for the same trap: copies onto the Windows drive (`safe_copy.py`, `backup_data.py`)
 report such a file as DIFFERENT and never overwrite it; bundle names are fixed.
 
+**Decided by the owner, 2026-11-22 (his words in quotes; README rules 12 and 13; nothing here is the reconstruction's ruling):**
+1. "One writer per run table": the tables made by game runs are published by the **lab** in `from_lab/` and by nobody else
+   (`ingame_results.csv`, `engine_facts.csv`, `callback_order.csv`, `command_sweep.csv`, `ted_bare_names.csv`, `var_defaults.csv`,
+   `var_defaults_client.csv`, `message_checks.csv`). For the **scripting** project: its copies of `ingame_results.csv` and of the
+   five it still publishes alone leave `from_scripting/` once the lab publishes them (to its `superseded/`, rule 9). For the
+   **lab**: the five are yours to publish under those names (columns: `exchange_check.py --schemas`). We import from the lab.
+2. "Requests answered from retail 1.000 for now": a question that needs the exe read is a request to us. **Scripting:** the
+   seven open traces of your `NEXT_STEPS.md` section 2 can be filed as `S-` requests, the ones you need first; say what a
+   script writer needs to know. Where they sit in retail 1.000 (your 1.004 address -> the retail function that holds it, by our
+   pairing of function starts; a pointer, not checked by hand):
+   | your item | 1.004 | retail 1.000 | state here |
+   |---|---|---|---|
+   | `<S#>` text tag (`TextFormat`, case `S`) | 0x5c9d20 | 0x5b7710 | in the relink, byte-exact: cheap to answer |
+   | how `Control::*` finds a control (SimGui plugin dispatcher; `Plugin::init`) | 0x5d3b3c, 0x5d3704 | 0x5c1584, 0x5c114c | in the relink, byte-exact: cheap to answer |
+   | `setChannel` and channel queuing (`ChatScheduler::onGroupAdd`) | 0x55e274, 0x55e308 | near 0x5589e0 | not started (the Chat file, a later class run) |
+   | `isSafe`'s fourth argument | 0x4b4230 -> 0x4c1750 | inside ESBasePlugin 0x4afd38; callee near 0x4bce4c | not started (the largest unmatched block) |
+   | "whole squad" order mode (byte 0x703b05) | 0x46e784, 0x52b84c | 0x46b4cc (`Vehicle::onSimActionEvent`), near 0x526c90 | not started |
+   | the [C] items the exe can settle; more argument ranges | (several) | per command: `retail_lookup.py NAME` | per request |
+
 **Who is asked what (2026-11-22, from the owner's split of 2026-11-21 and each project's own handoff note):** a question only a game
 run can answer goes `to = lab`; the script corpus and the language (calls, callbacks, variables in the stock and community scripts)
 `to = scripting`; a file, a lost item or research outside the game `to = archive`. Before asking: `exchange_check.py X --find WORD`
@@ -50,7 +69,7 @@ In-game requests R-016 to R-021 (2026-11-20): output for each is a CSV in your e
 |---|---|---|---|---|---|
 | R-001 | 2026-11-19 | scripting | `command_calls.csv`: at least one real call per command from the stock scripts (command, file, line, argc, args as written) | done | from_scripting/command_calls.csv (18,829 calls, 449 commands; two stock files cut at a syntax error) |
 | R-002 | 2026-11-19 | scripting | `callbacks.csv`: every callback function the stock scripts define (name, file, line, args) | done | from_scripting/callbacks.csv (1,073 rows, 477 names) |
-| R-003 | 2026-11-19 | scripting | `trace_names.csv`: one row per function you read in the exe (addr, exe_version, name, confidence, class, evidence); 11 names were taken from your snapshot of 2026-11-19 | open (standing) | ongoing: from_scripting/trace_names.csv (no new rows in the first drop) |
+| R-003 | 2026-11-19 | scripting | `trace_names.csv`: one row per function you read in the exe (addr, exe_version, name, confidence, class, evidence); 11 names were taken from your snapshot of 2026-11-19 | done | ongoing: from_scripting/trace_names.csv (no new rows in the first drop); closed 2026-11-22: 12 rows taken in as guesses (`tables/from_scripting_trace_names.csv`); from that day exe questions come to us as requests (owner, README rule 13), so no further rows are awaited |
 | R-004 | 2026-11-19 | scripting | `ingame_results.csv` after the owner has run the test map (statement, command, result, exe_version, date) | done | 62 rows so far (2026-11-20 import): 1.004 (32) and 1.003r-2021 (30); none on retail 1.000 yet, the build this project matches; closed 2026-11-22: the standing table is the lab's `from_lab/ingame_results.csv` (404 rows on 2026-11-22: 124 on retail 1.000, 244 on 1.003r-2021, 35 on 1.004, 1 on both), imported as `tables/from_lab_ingame_results.csv`; a new run is asked of the lab with its own request |
 | R-005 | 2026-11-19 | archive | `picks/`: `Tribes 1.40.655.zip` and `trorbs.zip` (the-flet `dynamix/t1/`; over 50 MB each: **the owner approved both on 2026-11-19**), and any other Tribes 1.x build, patch or demo | done | from_archive/picks/tribes/ (both zips; identified in the reconstruction: INBOX_REVIEW §8) |
 | R-006 | 2026-11-19 | archive | `picks/`: `.pdb` for `Zed.exe` (1999-04-08) and `matilda2.exe` (1999-02-23); any `.map`, `.tds`, `.sym` beside a Dynamix tool | done | none found in the archive (picks.csv notes, 2026-11-19); ask again with later collections |

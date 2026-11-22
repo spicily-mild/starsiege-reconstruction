@@ -51,14 +51,18 @@ a file, a lost item, research outside the game: `archive`; what the exe contains
 4. One line in your own handoff file: what you dropped, what you wait for.
 
 ## 5. Project specifics
+**Lab.** The tables made by game runs are yours alone (owner, 2026-11-22: "One writer per run table"; README rule 12):
+`ingame_results.csv`, `engine_facts.csv`, `callback_order.csv`, `command_sweep.csv`, `ted_bare_names.csv`, `var_defaults.csv`,
+`var_defaults_client.csv`, `message_checks.csv`, each under that name in `from_lab/`. No other project re-publishes them.
 **Archive.** Identification needs the file, a hash is not enough: if the sha256 is not in `holdings.csv` or
 `evidence_builds.csv`, copy the file (copy, never move; `T/safe_copy.py`) into `X/from_archive/picks/` and add a row to
 `picks.csv` (file, sha256, bytes, source_url, request_id, purpose = `identify`, `requested` or `offered`). Give your whole
 `manifest.csv` with each drop, and `catalog_scripts.csv` for the scripting project.
-**Scripting.** Small exe readings are yours (this replaces the old `starsiege-re-workflow` skill): look the function up (§2),
-read it with your own tools (`scripts/ss.py func|code|asm|xref|cmd ADDR`, your 1.004 decompilation), then one row in
-`trace_names.csv` (addr, exe_version, name, confidence 0-100, class, evidence: what in the code shows it). A name is a guess with
-its confidence until the reconstruction has matched the function; never call a reading "recovered source". A question that needs more than one handler becomes a request. Evidence from
+**Scripting.** A question that needs the exe read (what a handler does, what an argument sets) is a request to the
+reconstruction, answered from retail 1.000 (owner, 2026-11-22: "Requests answered from retail 1.000 for now"; README rule 13;
+before that day small readings were yours). Look the function up first (§2): the answer may be in an exported table or in
+`SCRIPT_FACTS_FROM_RECON.md`. Say in the request what a script writer needs to know, and your 1.004 address if you have one.
+Your earlier readings stay in `trace_names.csv` as guesses with their confidence; never call a reading "recovered source". Evidence from
 scripts is one line per call (`command_calls.csv`), never a whole script.
 
 ## 6. Never

@@ -68,7 +68,7 @@ names = {r['command'].lower() for r in cmds if r['command']}   # what the runnin
 if names:                                                      # facts and the 1.000 sweep, so behaviour is not worked out a second time
     lab = [r for r in _rows('from_lab_engine_facts') if r['command'].strip().lower() in names]
     lab.sort(key=lambda r: ('1.000' not in r['exe_version'], r['command'].lower()))
-    odd = [r for r in _rows('from_scripting_command_sweep') if r['name'].lower() in names and '1.000' in r['exe_version'] and r['answer'] not in ('usage', 'ran', 'not called')]
+    odd = [r for r in (_rows('from_lab_command_sweep') or _rows('from_scripting_command_sweep')) if r['name'].lower() in names and '1.000' in r['exe_version'] and r['answer'] not in ('usage', 'ran', 'not called')]
     seen = {}; pick = [r for r in lab if seen.setdefault(r['command'].lower(), []).append(1) or len(seen[r['command'].lower()]) <= 3][:36]
     if pick or odd:
         o += ['## Game evidence (the lab\'s runs: tables/from_lab_engine_facts.csv, at most 3 per command; 1.000 sweep answers unknown, crash or hung)',

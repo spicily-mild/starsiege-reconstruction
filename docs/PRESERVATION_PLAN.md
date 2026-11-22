@@ -6,7 +6,7 @@ no orchestrator, one token limit; each has ONE goal and ONE measure, and none do
 | project | goal | measure | does not do |
 |---|---|---|---|
 | reconstruction (this repo) | C++ that compiles to the retail 1.000 exe; names, layouts and intent of the developers' code; file formats and what a build is | bytes identical in the relink (the headline); second tier and `functional` reported apart | game runs; script teaching; collecting; a wanted list; a register of people |
-| scripting | people can learn the script language and write good scripts: reference, checkers, skills, examples | statements with their evidence tag | game runs (the lab's since 2026-11-21); exe work beyond one handler; format readers or writers |
+| scripting | people can learn the script language and write good scripts: reference, checkers, skills, examples | statements with their evidence tag | game runs (the lab's since 2026-11-21); reading the exe (asked of the reconstruction, owner 2026-11-22, "for now"); format readers or writers |
 | lab | what the running game does: tests on servers and a client, with their log lines | findings with a run folder | conclusions about the code (it asks); keeping the corpus |
 | archive | what exists and where it came from; the community's history and its register | files captured with source and hash; wanted items found | analysing binaries (it sends picks); checking script claims |
 **This project's goals, in order** (owner's decisions of 2026-11-18/20; the order of work itself is only STATUS "Next"):
@@ -14,10 +14,11 @@ no orchestrator, one token limit; each has ONE goal and ONE measure, and none do
    `functional` or at its stop rule otherwise. A class is closed then; it is not held open for its last functions.
 2. The verified headline (relink identical outside `.reloc`) never mixed with the second tier.
 3. Requests of the other three are served as they come (a table, a tool, a reading of the code), small and by script; nothing is
-   planned or ruled for them.
+   planned or ruled for them. Owner, 2026-11-22: what the exe does is answered here, from retail 1.000 ("for now"); a request
+   that needs a whole class worked joins the class order of STATUS Next 1 instead of jumping it.
 4. The end state Z1 when the owner says so.
 **Against doubled work through the exchange** (the four cases found on 2026-11-22 and their fixes: `COLLABORATION.md` §1): one
-owner per subject; one writer per table; `exchange_check.py X --find WORD` before asking or building; a game run is asked of the
+owner per subject; one writer per table (owner, 2026-11-22: the run tables are the lab's, README rule 12); `exchange_check.py X --find WORD` before asking or building; a game run is asked of the
 lab; a lost file lives on the archive's wanted list only; a fact has one home (code readings: `SCRIPT_FACTS_FROM_RECON.md`; run
 results: the lab's `engine_facts.csv`; teaching: the scripting reference) and the others cite it.
 **Documents held twice (measured 2026-11-22), and which copy counts:** the notes of 2026-11-16 with 1.004 addresses (`AI_ORDERS.md`,
