@@ -89,6 +89,7 @@ def post():
     for l in out.splitlines():
         if 'inside row' in l: print('    ' + l.strip()[:150])
     run('function starts', [PY, '-I', 'scripts/function_starts.py', 'work/ms.csv'])
+    run('names sizes', ['python3', '-I', 'scripts/names_sizes_sync.py'])      # 2026-11-22: sizes clipped at the next known start
     run('second tier', [PY, '-I', 'scripts/second_tier.py'])
     run('table lint', ['python3', '-I', 'scripts/table_lint.py'])
     subprocess.run(['python3', '-I', 'scripts/status_update.py'], capture_output=True)

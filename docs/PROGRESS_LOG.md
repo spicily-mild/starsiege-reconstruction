@@ -3166,3 +3166,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   UNRESOLVED 0x47868c; tank_p2g rebuilt with the old declaration, header restored from a copy: UNRESOLVED 0x61ffec). Current tree:
   0 unresolved, 20 TWO-NAMES (0x40e204 0x454a78 0x462f20 0x463164 0x468690 0x468950 0x469938 0x46a71c 0x46fca4 0x47b56c 0x4bbf94 0x4bc124 0x4e3504 0x4e7718 0x4e775c 0x514290 0x54cbf0 0x645938 0x671af8 0x7024d8), a cheap
   value item. `accept_run.py` runs it and refuses --merge on UNRESOLVED; matcher.md tells agents to run it. About 1 s per run.
+- **Multiplier 2 of 3: `scripts/names_sizes_sync.py`.** tables/function_names_retail.csv now agrees with the known starts: 1,113 sizes
+  clipped at the next start (333,974 B) and 1,462 rows added (from match_status.csv and function_starts_extra.csv); diff exactly those
+  lines; idempotent; run by `accept_run.py --post` from now on. The tools that find "the function containing an address" through it
+  (xref, blockmap, class_vtable, func_summary, split_gaps, startup_anchors, export_gaps, parallel_wrap, ssdiff) gain from it. Then
+  apply_recon_names.py: 498 of 499 recon names in place. New cheap item: names for the swapped Tribes functions from the relink.
