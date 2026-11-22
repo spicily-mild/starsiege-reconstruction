@@ -1,0 +1,467 @@
+file,text_bytes,functions_exact_in_retail,alike,differ_only_52_form_in_retail,differ_both_forms_match,not_in_53_object,verdict
+recon/gfx/code/g_pal.cpp,4106,20,18,2,0,0,5.2 form in retail
+recon/dnet/code/loopnet.cpp,1840,15,15,0,0,0,no function tells the compilers apart
+recon/dnet/code/DNet.cpp,1648,19,15,3,1,0,5.2 form in retail
+recon/sim/code/WinTools.cpp,1320,9,9,0,0,0,no function tells the compilers apart
+recon/console/code/console.cpp,4808,30,27,1,2,0,5.2 form in retail
+recon/console/code/eval.cpp,6574,45,38,1,6,0,5.2 form in retail
+recon/common/code/BayWatch.cpp,5878,35,34,0,1,0,no function tells the compilers apart
+recon/window/code/GWTreeView.cpp,4023,34,34,0,0,0,no function tells the compilers apart
+recon/simgui/code/chunkedBitmap.cpp,1263,12,12,0,0,0,no function tells the compilers apart
+recon/gfx/code/g_cds.cpp,4135,15,14,0,1,0,no function tells the compilers apart
+recon/sim/code/inspectWindow.cpp,22797,68,58,9,1,0,5.2 form in retail
+recon/simobjects/code/movPlay.cpp,1028,10,10,0,0,0,no function tells the compilers apart
+recon/gfx/code/p_txcach.cpp,6207,22,16,5,1,0,5.2 form in retail
+recon/sim/code/simGuiConsolePlugin.cpp,9520,10,9,1,0,0,5.2 form in retail
+recon/common/code/simMagnet.cpp,323,5,5,0,0,0,no function tells the compilers apart
+recon/common/code/simMarker.cpp,2319,19,17,2,0,0,5.2 form in retail
+recon/common/code/simMovingShape.cpp,4403,16,13,1,2,0,5.2 form in retail
+recon/sim/code/simResource.cpp,290,4,4,0,0,0,no function tells the compilers apart
+recon/common/code/simSoundSource.cpp,562,6,6,0,0,0,no function tells the compilers apart
+recon/common/code/simTSShape.cpp,4839,19,17,2,0,0,5.2 form in retail
+recon/simgui/code/simGuiBase.cpp,276,1,1,0,0,0,no function tells the compilers apart
+recon/gfx/code/g_bitmap.cpp,3772,12,11,1,0,0,5.2 form in retail
+recon/common/code/simShapeGroupRep.cpp,2090,18,16,2,0,0,5.2 form in retail
+recon/sim/code/netEventManager.cpp,2308,14,10,4,0,0,5.2 form in retail
+recon/core/code/filwstrm.cpp,782,14,10,4,0,0,5.2 form in retail
+recon/window/code/gwDeviceManager.cpp,620,10,8,1,1,0,5.2 form in retail
+recon/console/code/tagDictionary.cpp,1784,13,11,0,2,0,no function tells the compilers apart
+recon/core/code/stringTable.cpp,1008,12,11,0,1,0,no function tells the compilers apart
+recon/common/code/simShape.cpp,4586,24,18,1,5,0,5.2 form in retail
+recon/sim/code/simPreLoadManager.cpp,1336,14,14,0,0,0,no function tells the compilers apart
+recon/common/code/simTrigger.cpp,6056,27,22,5,0,0,5.2 form in retail
+recon/sim/code/simVolume.cpp,1049,12,,,,,5.3 does not compile it
+recon/core/code/resManager.cpp,4709,27,24,1,2,0,5.2 form in retail
+recon/ts3/code/ts_shape.cpp,13836,27,,,,,5.3 does not compile it
+recon/sim/code/netGhostManager.cpp,4986,25,,,,,5.3 does not compile it
+recon/console/code/consoleInternal.cpp,5604,47,39,6,2,0,5.2 form in retail
+recon/simgui/code/simGuiCtrl.cpp,7404,46,33,13,0,0,5.2 form in retail
+recon/simgui/code/simGuiSimpleText.cpp,2013,11,9,2,0,0,5.2 form in retail
+recon/simobjects/code/MissionSelect.cpp,14981,19,18,0,1,0,no function tells the compilers apart
+recon/dnet/code/UDPNet.cpp,2564,15,13,0,2,0,no function tells the compilers apart
+recon/simobjects/code/simPath.cpp,2304,15,15,0,0,0,no function tells the compilers apart
+recon/sim/code/netPacketStream.cpp,4375,24,21,3,0,0,5.2 form in retail
+recon/sim/code/simCanvas.cpp,1337,10,10,0,0,0,no function tells the compilers apart
+recon/terrain/code/grdBlock.cpp,15113,56,,,,,5.3 does not compile it
+recon/terrain/code/grdFile.cpp,5157,26,,,,,5.3 does not compile it
+recon/ts3/code/ts_material.cpp,2824,32,,,,,5.3 does not compile it
+recon/sim/code/simTreeView.cpp,6227,35,,,,,5.3 does not compile it
+recon/window/code/gwCanvas.cpp,4475,39,34,4,1,0,5.2 form in retail
+recon/common/code/ircClient.cpp,23029,98,,,,,5.3 does not compile it
+recon/sim/code/simBase.cpp,8877,84,,,,,5.3 does not compile it
+recon/gfx/code/gOGLDev.cpp,1764,13,11,1,1,0,5.2 form in retail
+recon/ts3/code/ts_camera.cpp,6604,21,9,10,2,0,5.2 form in retail
+recon/ts3/code/ts_PointArray.cpp,4411,17,13,4,0,0,5.2 form in retail
+recon/interior/code/itrinstance.cpp,16110,46,32,14,0,0,5.2 form in retail
+recon/ts3/code/ts_CelAnimMesh.cpp,13566,21,,,,,5.3 does not compile it
+recon/simobjects/code/MissionPlugin.cpp,4505,3,3,0,0,0,no function tells the compilers apart
+recon/dnet/code/VCProtocol.cpp,3257,8,4,4,0,0,5.2 form in retail
+recon/core/code/base.cpp,844,5,4,0,1,0,no function tells the compilers apart
+recon/common/code/esfPlugin.cpp,392,2,2,0,0,0,no function tells the compilers apart
+recon/gfx/code/gfxRes.cpp,888,3,2,0,1,0,no function tells the compilers apart
+recon/terrain/code/grdcollision.cpp,11220,5,4,0,1,0,no function tells the compilers apart
+recon/common/code/ircPlugin.cpp,1355,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/movPlayPlugin.cpp,1127,2,2,0,0,0,no function tells the compilers apart
+recon/gfx/code/p_funcs.cpp,4824,25,20,3,2,0,5.2 form in retail
+recon/simobjects/code/redbookPlugin.cpp,3232,2,2,0,0,0,no function tells the compilers apart
+recon/sim/code/simConsoleEvent.cpp,1373,6,,,,,5.3 does not compile it
+recon/simgui/code/simGuiBitmapBox.cpp,2258,8,7,1,0,0,5.2 form in retail
+recon/simgui/code/simGuiBitmapCtrl.cpp,1799,12,12,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiPaletteCtrl.cpp,496,6,5,1,0,0,5.2 form in retail
+recon/sim/code/simNetObject.cpp,1100,12,9,3,0,0,5.2 form in retail
+recon/common/code/simShapePlugin.cpp,63,1,1,0,0,0,no function tells the compilers apart
+recon/sim/code/simTagDictionary.cpp,100,0,0,0,0,0,no function tells the compilers apart
+recon/simobjects/code/soundFXBuffer.cpp,5524,23,20,3,0,0,5.2 form in retail
+recon/simgui/code/simGuiArrayCtrl.cpp,3436,19,10,9,0,0,5.2 form in retail
+recon/simgui/code/simGuiActiveCtrl.cpp,1344,16,8,8,0,0,5.2 form in retail
+recon/gfx/code/g_ddraw.cpp,3986,18,17,1,0,0,5.2 form in retail
+recon/simobjects/code/shellOpenPlugin.cpp,375,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/netPlugin.cpp,1270,3,2,0,1,0,no function tells the compilers apart
+recon/common/code/BWEditNode.cpp,3813,19,15,4,0,0,5.2 form in retail
+recon/common/code/BWNEdit.cpp,3343,12,12,0,0,0,no function tells the compilers apart
+recon/common/code/BayesChance.cpp,1407,16,8,8,0,0,5.2 form in retail
+recon/common/code/BayesNet.cpp,2097,16,,,,,5.3 does not compile it
+recon/landscape/code/LS_Cmplx.cpp,1275,4,4,0,0,0,no function tells the compilers apart
+recon/landscape/code/LS_Exec.cpp,2359,4,4,0,0,0,no function tells the compilers apart
+recon/landscape/code/LS_Fill.cpp,980,1,1,0,0,0,no function tells the compilers apart
+recon/landscape/code/LS_Fltr.cpp,11483,20,13,1,6,0,5.2 form in retail
+recon/landscape/code/LS_Stack.cpp,1483,8,8,0,0,0,no function tells the compilers apart
+recon/landscape/code/LS_terrain.cpp,1720,3,3,0,0,0,no function tells the compilers apart
+recon/simobjects/code/SSSimObjectPersTags.cpp,633,1,,,,,5.3 does not compile it
+recon/simgui/code/SimGuiAnimateBMA.cpp,1849,10,10,0,0,0,no function tells the compilers apart
+recon/simobjects/code/SimPathManager.cpp,5193,34,,,,,5.3 does not compile it
+recon/gfx/code/b_draw.cpp,2811,3,3,0,0,0,no function tells the compilers apart
+recon/core/code/bitset.cpp,513,3,3,0,0,0,no function tells the compilers apart
+recon/core/code/blkstrm.cpp,1739,18,17,1,0,0,5.2 form in retail
+recon/simobjects/code/boxRender.cpp,1756,1,1,0,0,0,no function tells the compilers apart
+recon/common/code/commonPersTags.cpp,93,1,,,,,5.3 does not compile it
+recon/core/code/crc16.cpp,52,1,1,0,0,0,no function tells the compilers apart
+recon/common/code/esfObjectPersTags.cpp,733,1,,,,,5.3 does not compile it
+recon/core/code/fileName.cpp,1934,8,8,0,0,0,no function tells the compilers apart
+recon/core/code/filrstrm.cpp,1084,14,12,2,0,0,5.2 form in retail
+recon/core/code/filstrm.cpp,896,15,10,5,0,0,5.2 form in retail
+recon/gfx/code/g_barray.cpp,1832,12,12,0,0,0,no function tells the compilers apart
+recon/gfx/code/g_clear.cpp,194,1,1,0,0,0,no function tells the compilers apart
+recon/gfx/code/g_clip.cpp,2237,10,5,5,0,0,5.2 form in retail
+recon/gfx/code/g_font.cpp,3477,18,,,,,5.3 does not compile it
+recon/gfx/code/g_fontrend.cpp,1195,2,0,1,1,0,5.2 form in retail
+recon/gfx/code/g_mem.cpp,1422,7,7,0,0,0,no function tells the compilers apart
+recon/gfx/code/g_point.cpp,86,1,0,1,0,0,5.2 form in retail
+recon/gfx/code/gdevice.cpp,733,7,6,1,0,0,5.2 form in retail
+recon/gfx/code/glLoader.cpp,9274,204,0,0,0,204,no function tells the compilers apart
+recon/terrain/code/grdEdgeTable.cpp,4483,9,5,4,0,0,5.2 form in retail
+recon/terrain/code/grdHRLM.cpp,5797,37,28,8,1,0,5.2 form in retail
+recon/terrain/code/grdHeight.cpp,1620,11,11,0,0,0,no function tells the compilers apart
+recon/window/code/gwEditBox.cpp,380,3,3,0,0,0,no function tells the compilers apart
+recon/window/code/gwMain.cpp,980,7,4,0,1,2,no function tells the compilers apart
+recon/window/code/gwMenu.cpp,379,6,6,0,0,0,no function tells the compilers apart
+recon/window/code/gwMsg.cpp,86,1,1,0,0,0,no function tells the compilers apart
+recon/simobjects/code/ia3d.cpp,215,1,0,0,0,1,no function tells the compilers apart
+recon/simobjects/code/interiorPlugin.cpp,1267,2,1,1,0,0,5.2 form in retail
+recon/dnet/code/ipxnet.cpp,2628,15,15,0,0,0,no function tells the compilers apart
+recon/interior/code/itrbit.cpp,658,7,5,2,0,0,5.2 form in retail
+recon/interior/code/itrgeometry.cpp,3557,8,,,,,5.3 does not compile it
+recon/interior/code/itrlighting.cpp,4817,26,,,,,5.3 does not compile it
+recon/interior/code/itrmetrics.cpp,77,3,3,0,0,0,no function tells the compilers apart
+recon/interior/code/itrrender.cpp,5749,10,5,4,1,0,5.2 form in retail
+recon/interior/code/itrshape.cpp,1689,9,,,,,5.3 does not compile it
+recon/gfx/code/l_draw.cpp,333,1,1,0,0,0,no function tells the compilers apart
+recon/dnet/code/logfile.cpp,41,1,1,0,0,0,no function tells the compilers apart
+recon/landscape/code/ls_block.cpp,131,1,0,1,0,0,5.2 form in retail
+recon/core/code/lzhrstrm.cpp,782,9,8,1,0,0,5.2 form in retail
+recon/core/code/lzhuff.cpp,1414,13,12,1,0,0,5.2 form in retail
+recon/core/code/lzhwstrm.cpp,1818,12,10,2,0,0,5.2 form in retail
+recon/ml/code/m_coll.cpp,9404,10,4,0,6,0,no function tells the compilers apart
+recon/ml/code/m_collision.cpp,151,2,2,0,0,0,no function tells the compilers apart
+recon/ml/code/m_euler.cpp,349,1,1,0,0,0,no function tells the compilers apart
+recon/ml/code/m_mulf.cpp,2769,15,8,7,0,0,5.2 form in retail
+recon/ml/code/m_plane.cpp,1159,2,1,0,1,0,no function tells the compilers apart
+recon/ml/code/m_quat.cpp,2020,16,14,0,2,0,no function tells the compilers apart
+recon/core/code/memstrm.cpp,456,10,8,2,0,0,5.2 form in retail
+recon/interior/code/polyBSPClip.cpp,3054,5,1,4,0,0,5.2 form in retail
+recon/gfx/code/r_draw.cpp,268,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/redbook.cpp,3025,21,18,2,1,0,5.2 form in retail
+recon/core/code/registry.cpp,1744,20,18,2,0,0,5.2 form in retail
+recon/core/code/resDictionary.cpp,656,8,8,0,0,0,no function tells the compilers apart
+recon/core/code/rlerstrm.cpp,701,9,7,2,0,0,5.2 form in retail
+recon/core/code/rlewstrm.cpp,1062,11,6,5,0,0,5.2 form in retail
+recon/sim/code/simCollideable.cpp,1244,7,6,1,0,0,5.2 form in retail
+recon/sim/code/simCollision.cpp,4398,13,13,0,0,0,no function tells the compilers apart
+recon/sim/code/simConsolePlugin.cpp,88,0,0,0,0,0,no function tells the compilers apart
+recon/common/code/simDamageEv.cpp,309,2,,,,,5.3 does not compile it
+recon/sim/code/simDictionary.cpp,539,9,9,0,0,0,no function tells the compilers apart
+recon/simobjects/code/simExplosion.cpp,6257,22,,,,,5.3 does not compile it
+recon/simobjects/code/simExplosionCloud.cpp,7449,19,,,,,5.3 does not compile it
+recon/simobjects/code/simExplosionTable.cpp,1096,12,9,3,0,0,5.2 form in retail
+recon/simobjects/code/simFire.cpp,6121,32,,,,,5.3 does not compile it
+recon/simgui/code/simGuiPersTags.cpp,2405,1,,,,,5.3 does not compile it
+recon/simgui/code/simGuiTestCtrl.cpp,145,1,1,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiTestRadial.cpp,1096,8,6,2,0,0,5.2 form in retail
+recon/simobjects/code/simInteriorGrouping.cpp,2124,9,8,0,1,0,no function tells the compilers apart
+recon/sim/code/simLightGrp.cpp,573,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/simObjectPersTags.cpp,185,1,,,,,5.3 does not compile it
+recon/sim/code/simSetIterator.cpp,272,2,1,1,0,0,5.2 form in retail
+recon/common/code/simShapeGroup.cpp,184,3,3,0,0,0,no function tells the compilers apart
+recon/simobjects/code/simSoundSequence.cpp,2457,11,,,,,5.3 does not compile it
+recon/sim/code/simTimerGrp.cpp,445,3,3,0,0,0,no function tells the compilers apart
+recon/sim/code/simToolwin.cpp,7290,25,23,2,0,0,5.2 form in retail
+recon/simobjects/code/simTreePlugin.cpp,1711,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/simWinConsolePlugin.cpp,1513,6,6,0,0,0,no function tells the compilers apart
+recon/sim/code/simev.cpp,957,4,,,,,5.3 does not compile it
+recon/simgui/code/simguitestcheck.cpp,1020,7,5,2,0,0,5.2 form in retail
+recon/simobjects/code/skyPlugin.cpp,819,2,2,0,0,0,no function tells the compilers apart
+recon/simobjects/code/soundFXPlugin.cpp,4988,2,1,0,1,0,no function tells the compilers apart
+recon/simobjects/code/terrainPlugin.cpp,1279,3,2,1,0,0,5.2 form in retail
+recon/core/code/threadBase.cpp,263,5,4,1,0,0,5.2 form in retail
+recon/core/code/timer.cpp,323,5,3,2,0,0,5.2 form in retail
+recon/interior/code/tplane.cpp,1975,5,3,0,2,0,no function tells the compilers apart
+recon/ts3/code/ts_BoundingBox.cpp,4531,5,2,3,0,0,5.2 form in retail
+recon/ts3/code/ts_RenderContext.cpp,323,6,4,2,0,0,5.2 form in retail
+recon/ts3/code/ts_plane.cpp,1891,5,3,0,2,0,no function tells the compilers apart
+recon/ts3/code/ts_transform.cpp,288,1,1,0,0,0,no function tells the compilers apart
+recon/ts3/code/ts_vertex.cpp,7869,2,1,0,1,0,no function tells the compilers apart
+recon/terrain/code/viewcone.cpp,3262,6,0,6,0,0,5.2 form in retail
+recon/gfx/code/writfunc.cpp,26,1,0,0,0,1,no function tells the compilers apart
+recon/core/code/RVecAlloc.cpp,228,3,2,0,1,0,no function tells the compilers apart
+recon/gfx/code/g_surfac.cpp,644,6,6,0,0,0,no function tells the compilers apart
+recon/gfx/code/gdmanag.cpp,309,5,4,0,1,0,no function tells the compilers apart
+recon/window/code/gwDialog.cpp,932,8,8,0,0,0,no function tells the compilers apart
+recon/window/code/gwtool.cpp,1685,21,20,1,0,0,5.2 form in retail
+recon/sim/code/inspect.cpp,759,11,8,3,0,0,5.2 form in retail
+recon/gfx/code/p_edge.cpp,5220,12,10,0,2,0,no function tells the compilers apart
+recon/ts3/code/ts_light.cpp,5780,24,18,0,6,0,no function tells the compilers apart
+recon/simgui/code/SimGuiHelpCtrl.cpp,290,4,4,0,0,0,no function tells the compilers apart
+recon/common/code/simDropPoint.cpp,150,1,1,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiProgressCtrl.cpp,1114,10,8,2,0,0,5.2 form in retail
+recon/simgui/code/simGuiTimerCtrl.cpp,918,7,5,1,1,0,5.2 form in retail
+recon/simobjects/code/simSmoke.cpp,1900,11,10,0,1,0,no function tells the compilers apart
+recon/common/code/shadowRenderImage.cpp,892,3,3,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiSlider.cpp,1722,18,14,4,0,0,5.2 form in retail
+recon/simgui/code/simGuiTextWrap.cpp,2693,13,11,2,0,0,5.2 form in retail
+recon/common/code/BWEditNet.cpp,992,12,11,1,0,0,5.2 form in retail
+recon/common/code/BayesNode.cpp,2398,14,12,2,0,0,5.2 form in retail
+recon/simobjects/code/simMovingInterior.cpp,3786,14,12,0,2,0,no function tells the compilers apart
+recon/sim/code/simPalette.cpp,887,11,11,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiDelegate.cpp,29,0,0,0,0,0,no function tells the compilers apart
+recon/simgui/code/simGuiEditCtrl.cpp,6760,23,,,,,5.3 does not compile it
+recon/ts3/code/ts_partInstance.cpp,8416,22,17,3,2,0,5.2 form in retail
+recon/sim/code/simMovement.cpp,15068,58,42,12,4,0,5.2 form in retail
+recon/simobjects/code/SimPartDebris.cpp,3812,11,10,1,0,0,5.2 form in retail
+recon/landscape/code/LSEditor.cpp,6955,27,26,1,0,0,5.2 form in retail
+recon/ts3/code/ts_shapeInst.cpp,25363,107,90,14,3,0,5.2 form in retail
+recon/simobjects/code/simdebris.cpp,27496,66,,,,,5.3 does not compile it
+recon/simobjects/code/SimPlaceContainer.cpp,994,10,7,1,2,0,5.2 form in retail
+recon/sim/code/simTerrain.cpp,23892,56,,,,,5.3 does not compile it
+recon/core/code/volstrm.cpp,8452,65,61,4,0,0,5.2 form in retail
+recon/simobjects/code/MissionEditor.cpp,27433,68,,,,,5.3 does not compile it
+recon/simgui/code/simGuiComboBox.cpp,1542,18,10,8,0,0,5.2 form in retail
+recon/simobjects/code/simStarField.cpp,7752,16,14,2,0,0,5.2 form in retail
+recon/simgui/code/SimGuiTextFormat.cpp,7382,12,8,4,0,0,5.2 form in retail
+recon/simgui/code/simGuiTextEdit.cpp,6051,22,17,5,0,0,5.2 form in retail
+recon/simgui/code/simGuiTSCtrl.cpp,9860,23,12,10,1,0,5.2 form in retail
+recon/sim/code/simCollisionImages.cpp,4284,13,12,0,1,0,no function tells the compilers apart
+recon/simgui/code/simGuiPlugin.cpp,5258,3,2,1,0,0,5.2 form in retail
+recon/simobjects/code/gfxPlugin.cpp,5103,3,2,1,0,0,5.2 form in retail
+recon/sim/code/simContainer.cpp,9359,45,35,7,3,0,5.2 form in retail
+recon/program/code/PlayerManager_p1.cpp,1350,13,13,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_p2.cpp,182,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_p3.cpp,1222,10,10,0,0,0,no function tells the compilers apart
+recon/simobjects/code/fxRenderImage.cpp,1984,12,10,1,1,0,5.2 form in retail
+recon/sim/code/simTelnetPlugin.cpp,1579,6,5,1,0,0,5.2 form in retail
+recon/simgui/code/simGuiTextList.cpp,3562,26,17,9,0,0,5.2 form in retail
+recon/simgui/code/simGuiTestButton.cpp,802,3,2,1,0,0,5.2 form in retail
+recon/window/code/gwBase.cpp,13170,99,94,5,0,0,5.2 form in retail
+recon/landscape/code/LS_Math.cpp,1832,12,11,0,1,0,no function tells the compilers apart
+recon/sim/code/simInputDevice.cpp,4606,17,14,3,0,0,5.2 form in retail
+recon/program/code/PlayerManager_e1.cpp,349,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e2.cpp,810,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e3.cpp,668,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e4.cpp,307,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e5.cpp,211,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e6.cpp,675,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_e7.cpp,271,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/PlayerManager_pl.cpp,261,2,2,0,0,0,no function tells the compilers apart
+recon/sim/code/simInput.cpp,2941,28,,,,,5.3 does not compile it
+recon/simgui/code/simGuiCanvas.cpp,17064,60,47,11,2,0,5.2 form in retail
+recon/simobjects/code/simPlanet.cpp,13239,22,18,2,2,0,5.2 form in retail
+recon/simobjects/code/simSky.cpp,7873,26,23,2,1,0,5.2 form in retail
+recon/ts3/code/ts_shadow.cpp,21529,36,25,5,6,0,5.2 form in retail
+recon/common/code/baseShadowRenderImage.cpp,5972,13,9,2,2,0,5.2 form in retail
+recon/sim/code/simGame.cpp,10177,21,,,,,5.3 does not compile it
+recon/sim/code/simWorld.cpp,1873,8,7,1,0,0,5.2 form in retail
+recon/simobjects/code/simInputPlugin.cpp,9707,7,5,0,2,0,no function tells the compilers apart
+recon/console/code/scan.cpp,2589,5,4,0,1,0,no function tells the compilers apart
+recon/ted/code/tedwindow.cpp,8933,17,15,1,1,0,5.2 form in retail
+recon/ted/code/simTed.cpp,31329,119,102,15,2,0,5.2 form in retail
+recon/landscape/code/LSMapper.cpp,12036,39,35,4,0,0,5.2 form in retail
+recon/ted/code/tedPlugin.cpp,14941,79,46,31,2,0,5.2 form in retail
+recon/landscape/code/LS_IO.cpp,1379,3,3,0,0,0,no function tells the compilers apart
+recon/landscape/code/LSPlugin.cpp,1322,2,1,1,0,0,5.2 form in retail
+recon/ts3/code/ts_matRender.cpp,5673,11,11,0,0,0,no function tells the compilers apart
+recon/gfx/code/gsdevice.cpp,1968,16,10,5,1,0,5.2 form in retail
+recon/gfx/code/gOGLSfc.cpp,4192,13,9,2,2,0,5.2 form in retail
+recon/gfx/code/gOGLFn.cpp,13936,47,43,3,1,0,5.2 form in retail
+recon/simobjects/code/simLight.cpp,5938,14,14,0,0,0,no function tells the compilers apart
+recon/common/code/simInteriorShape.cpp,27767,67,52,14,1,0,5.2 form in retail
+recon/simgui/code/simGuiHudButton_p1.cpp,261,4,4,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiAddrList_4e404c.cpp,35,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiHiddenButton_50050c.cpp,97,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/HudButton_50abec.cpp,264,4,4,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp,253,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiTextList_4e2c90.cpp,242,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiTextList_4e3984.cpp,34,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/EditControlSel_4453a4.cpp,49,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,182,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiButton_4d73ac.cpp,156,3,3,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiCellList_4e7d08.cpp,150,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GridMorph_5e6d4c.cpp,140,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/ScopeOwner_40f84c.cpp,136,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiCompList_4e99d8.cpp,112,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,105,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimSoundSource_g_4e77a0.cpp,103,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/TextEdit_50c8bc.cpp,97,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimActionHandler_g_58b0a8.cpp,96,4,4,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ActiveCtrl_50c780.cpp,89,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/PaletteCtrl_4dbf80.cpp,78,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/PaletteCtrl_501068.cpp,78,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiScanxEntry_501ca0.cpp,78,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ComboBox_4dd49c.cpp,77,2,2,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimVolumetric_66091c.cpp,70,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/AnimateBMA_4f49dc.cpp,67,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/IRCClient_5aed14.cpp,67,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp,65,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GlideTMU_629fc8.cpp,62,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/TextList_4e3280.cpp,61,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GFXGlideDevice_628544.cpp,61,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/Turret_443a4c.cpp,58,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ComboPopUp_4dc8c0.cpp,58,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/BitmapBox_4c3e08.cpp,56,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/clampedScale_43b1c4.cpp,64,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/Turret_446fc4.cpp,49,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/EditControl_479fbc.cpp,49,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/SimExplosionTable_50dc4c.cpp,49,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J10F4e0308_4e0308.cpp,48,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J10I44cc30_44cc30.cpp,47,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ChatScheduler_559674.cpp,47,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J10J45c808_45c808.cpp,46,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/TextureCache_62aa08.cpp,45,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ChatController_4f59c0.cpp,46,2,0,2,0,0,5.2 form in retail
+recon/twins/int/code/HudMtrAimReticle_51f820.cpp,43,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GFXGlideDevice_6261bc.cpp,40,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J11A419a58_419a58.cpp,39,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/DustManager_45c3a8.cpp,40,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/Slider_g_4ddc88.cpp,39,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/Surface_g_626e3c.cpp,39,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ShapeGroupRep_44fb18.cpp,39,0,0,0,0,0,no function tells the compilers apart
+recon/twins/int/code/CMDConsole_g_49a5f0.cpp,37,1,0,1,0,0,5.2 form in retail
+recon/twins/int/code/Slider_g_4dde90.cpp,35,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J11B4f2838_4f2838.cpp,35,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/SaveGame_p1.cpp,5290,25,24,1,0,0,5.2 form in retail
+recon/program/code/SaveGame_p2.cpp,2479,7,6,1,0,0,5.2 form in retail
+recon/twins/int/code/nextPow2_62bc50.cpp,35,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ESBeam2_493170.cpp,34,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ComboBox_g_4dd3b8.cpp,34,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ComboPopUp_4f52f4.cpp,34,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimVolumetric_g_660584.cpp,33,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/MainMenuDelegate_g_53b188.cpp,32,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SelectionSet_43760c.cpp,31,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GFXGlideDevice_g_626220.cpp,31,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/TextList_g_4e2f90.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ArrayCtrl_g_4e71fc.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/GuiShapeView_g_4ed474.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/twins/int/code/J11Dbg_4d63d4.cpp,29,1,1,0,0,0,no function tells the compilers apart
+recon/sim/code/simCoordDB.cpp,9148,40,31,7,2,0,5.2 form in retail
+recon/program/code/Weapon_p10.cpp,61,1,0,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p11.cpp,504,6,6,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p13.cpp,77,1,0,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p14.cpp,241,6,5,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p15.cpp,141,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p16.cpp,35,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p17.cpp,65,1,0,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p18.cpp,35,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p19.cpp,74,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p2.cpp,304,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p20.cpp,73,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p21.cpp,80,1,0,0,1,0,no function tells the compilers apart
+recon/program/code/Weapon_p3.cpp,41,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p4.cpp,91,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p5.cpp,272,1,0,0,1,0,no function tells the compilers apart
+recon/program/code/Weapon_p6.cpp,58,1,0,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p7.cpp,569,5,3,2,0,0,5.2 form in retail
+recon/program/code/Weapon_p9.cpp,28,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/Weapon_p22.cpp,388,2,1,1,0,0,5.2 form in retail
+recon/program/code/Weapon_p23.cpp,21,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/simGuiHud_p2.cpp,68,2,0,2,0,0,5.2 form in retail
+recon/program/code/simGuiHud_p3.cpp,75,2,1,1,0,0,5.2 form in retail
+recon/program/code/simGuiHud_p4.cpp,1070,6,4,2,0,0,5.2 form in retail
+recon/program/code/simGuiHud_p6.cpp,565,6,4,2,0,0,5.2 form in retail
+recon/program/code/simGuiHud_p8.cpp,796,5,1,4,0,0,5.2 form in retail
+recon/program/code/simGuiHud_p9.cpp,220,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/simGuiHud2_p1.cpp,458,2,0,2,0,0,5.2 form in retail
+recon/program/code/simGuiHudChat_p1.cpp,1044,6,2,4,0,0,5.2 form in retail
+recon/program/code/simGuiHudChat_p2.cpp,83,1,0,1,0,0,5.2 form in retail
+recon/program/code/simGuiHudChat_p3.cpp,499,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/simGuiHudCommand_p1.cpp,76,2,0,2,0,0,5.2 form in retail
+recon/program/code/simGuiHudScoreBoard_p1.cpp,158,1,0,1,0,0,5.2 form in retail
+recon/program/code/simGuiHudTimerEvent.cpp,376,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/simGuiHudTimer_p1.cpp,1096,6,1,4,1,0,5.2 form in retail
+recon/program/code/simGuiHudTimer_p2.cpp,744,4,3,1,0,0,5.2 form in retail
+recon/program/code/vehicleOrders_p1.cpp,655,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/vehicleOrders_p2.cpp,42,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicleOrders_p3.cpp,792,9,5,4,0,0,5.2 form in retail
+recon/program/code/vehicleOrders_p4.cpp,533,5,2,3,0,0,5.2 form in retail
+recon/program/code/vehicleOrders_p6.cpp,452,3,1,1,1,0,5.2 form in retail
+recon/program/code/vehicleOrders_p7.cpp,30,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/inputConfig.cpp,1971,13,12,0,1,0,no function tells the compilers apart
+recon/program/code/herc_p1a.cpp,880,4,3,1,0,0,5.2 form in retail
+recon/program/code/herc_p1b.cpp,270,3,2,1,0,0,5.2 form in retail
+recon/program/code/herc_p1e.cpp,187,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p1c.cpp,224,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p1d.cpp,22,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p1f.cpp,25,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1a.cpp,1596,5,2,3,0,0,5.2 form in retail
+recon/program/code/tank_p1b.cpp,307,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1c.cpp,224,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1d.cpp,22,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1e.cpp,187,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1f.cpp,25,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2a.cpp,168,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2c.cpp,440,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2d.cpp,108,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2e.cpp,672,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2f.cpp,372,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p3a.cpp,992,1,0,1,0,0,5.2 form in retail
+recon/program/code/tank_p3b.cpp,272,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p3e.cpp,585,3,,,,,5.3 does not compile it
+recon/program/code/tank_p3c.cpp,155,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p3d.cpp,450,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p4a.cpp,552,2,1,0,1,0,no function tells the compilers apart
+recon/program/code/tank_p4b.cpp,65,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p4c.cpp,1,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2a.cpp,37,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2b.cpp,364,3,2,0,1,0,no function tells the compilers apart
+recon/program/code/herc_p2c.cpp,88,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2e.cpp,1004,1,0,1,0,0,5.2 form in retail
+recon/program/code/herc_p2f.cpp,228,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2g.cpp,606,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2h.cpp,585,3,,,,,5.3 does not compile it
+recon/program/code/herc_p2d.cpp,234,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/herc_p2d2.cpp,108,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p2g.cpp,182,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p1a.cpp,194,2,1,1,0,0,5.2 form in retail
+recon/program/code/staticShape_p1b.cpp,112,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p1c.cpp,322,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p1d.cpp,158,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p1e.cpp,572,5,4,1,0,0,5.2 form in retail
+recon/program/code/staticShape_p1f.cpp,1328,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p1g.cpp,830,7,7,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p2a.cpp,1116,3,2,1,0,0,5.2 form in retail
+recon/program/code/staticShape_p2b.cpp,2104,4,2,2,0,0,5.2 form in retail
+recon/program/code/staticShape_p3a.cpp,2108,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p3c.cpp,1063,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/staticShape_p3d.cpp,1484,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p3a.cpp,683,2,1,0,1,0,no function tells the compilers apart
+recon/program/code/vehicle_p3b.cpp,1049,1,,,,,5.3 does not compile it
+recon/program/code/vehicle_p3c.cpp,6,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p2a.cpp,3629,9,5,4,0,0,5.2 form in retail
+recon/program/code/vehicle_p2c.cpp,274,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p2d.cpp,99,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p2e.cpp,238,1,0,1,0,0,5.2 form in retail
+recon/program/code/vehicle_p2ha.cpp,1220,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p2hb.cpp,1928,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1j.cpp,132,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1a.cpp,43,1,0,1,0,0,5.2 form in retail
+recon/program/code/vehicle_p1b.cpp,98,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1c.cpp,54,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1e.cpp,573,6,3,1,2,0,5.2 form in retail
+recon/program/code/vehicle_p1g.cpp,7,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1h.cpp,118,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1i.cpp,172,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p1f.cpp,526,4,3,1,0,0,5.2 form in retail
+recon/program/code/vehicle_p1k.cpp,92,1,0,0,1,0,no function tells the compilers apart
+recon/program/code/vehicle_p1d.cpp,109,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p0a.cpp,1276,7,7,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p0b.cpp,834,2,2,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p0c.cpp,748,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_p0d.cpp,1200,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m1a.cpp,1092,1,0,1,0,0,5.2 form in retail
+recon/program/code/vehicle_m1b.cpp,46,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m2a.cpp,328,2,1,0,1,0,no function tells the compilers apart
+recon/program/code/vehicle_m2b.cpp,12,0,0,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m2c.cpp,430,3,1,2,0,0,5.2 form in retail
+recon/program/code/vehicle_m2d.cpp,397,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m3a.cpp,28,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m3b.cpp,312,2,0,1,1,0,5.2 form in retail
+recon/program/code/vehicle_m3c.cpp,368,3,2,1,0,0,5.2 form in retail
+recon/program/code/vehicle_m4a.cpp,88,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m4b.cpp,1168,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m4c.cpp,501,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m5a.cpp,803,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m5b.cpp,576,1,1,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m5c.cpp,1032,4,4,0,0,0,no function tells the compilers apart
+recon/program/code/vehicle_m5d.cpp,186,3,3,0,0,0,no function tells the compilers apart
+recon/program/code/tank_p1g.cpp,881,1,1,0,0,0,no function tells the compilers apart

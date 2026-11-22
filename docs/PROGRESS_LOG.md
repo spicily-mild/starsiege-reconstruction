@@ -3523,3 +3523,16 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   `evidence-intake` (where an intake goes when the holdings are read-only); `docs/HARNESS.md` section for this session.
   **Not done: the two traces for the scripting project** that STATUS had first for this session; they stay first in Next.
   Open for the owner: whether two notes go through the exchange (the `vol` packer fault, the history of the community exe).
+- **Owner, 2026-11-22, after the handoff: "Is there a chance that some of our functions that we've marked as completed may be
+  incorrect and instead be compiled by the second compiler?"** Measured (new `scripts/probes/compiler_census.py`,
+  `tables/compiler_census.csv`; the first start failed on a missing log folder and was repeated): every swapped `.cpp` (466)
+  compiled with bcc32 5.3 too and compared with the relink's verified 5.2 objects. 5.3 compiled 429, rejects 37. Of 3,879
+  functions exact in retail: 2,997 identical under both compilers, 533 differ with only the 5.2 form in retail, 141 differ but
+  both forms match the search, 208 not comparable by name. 169 files (638,823 B) are shown as 5.2 output, at least one in each
+  of the 17 libraries; 260 files (254,068 B) have no function that tells the compilers apart; 37 files (245,384 B) are not tested.
+  **Answer: no sign of 5.3 code in retail.** A completed function is byte-identical as 5.2 output; for it to be "really" 5.3
+  output its true source would have to differ from ours in exactly the way that makes 5.3 emit 5.2's bytes, 533 times over.
+  One function outside the relink matches retail as 5.3 output and not as ours: `ToolPlugin::tbarCallback` (the C10 phantom is
+  absent in both); three other functions of that file (`getMainWindow`, `checkMainCanvas`, `ListBox::addItem`) only match as 5.2
+  output, so the file is a 5.2 build. None of the other stuck functions checked (SaveGame 1, simVolumetric 5, simGuiFancyList 7,
+  Weapon_p1 27) matches retail as 5.3 output.

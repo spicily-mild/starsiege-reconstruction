@@ -214,6 +214,15 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   quirk C10 is compiler state (C10); and `scripts/probes/source_check.py FILE` now tests a stuck function's source against the
   five 5.3 pre-releases, a second oracle beside retail. Limit: 5.3 rejects files that instantiate `Persistent::TaggedClass<T>`
   (`persist.h` line 227). Tables: `recon/notes/second_compiler_2026-11-22.txt`.
+- **No file of the relink is a 5.3 build (census 2026-11-22, the owner's question; `scripts/probes/compiler_census.py`,
+  `tables/compiler_census.csv`):** all 466 swapped `.cpp` files were compiled with 5.3 as well and compared with the objects the
+  relink verified. 5.3 compiled 429 (it rejects 37, the `persist.h` template limit). Of their 3,879 functions that are exact in
+  retail, 2,997 are the same under both compilers (nothing depends on the compiler there), 533 differ and only the 5.2 form
+  stands in retail, 141 differ but the search matches both forms, 208 are not in the 5.3 object under the same name. 169 files
+  (638,823 B of code) hold at least one function that only matches as 5.2 output, in every one of the 17 libraries; 260 files
+  (254,068 B) hold none that tells the compilers apart. The reverse case, 5.3 output in retail where 5.2 output is not, exists
+  once outside the relink: `ToolPlugin::tbarCallback`, which is simply the function without the phantom of quirk C10 (three
+  other functions of that file only match as 5.2 output).
 - **No earlier 5.0x release can be retail's compiler (2026-11-22, the repository read again on the owner's link):** our whole
   `C:\BC5` tree has the same 10,118 paths and sizes as the repository's 5.02 commit. The 5.02 `README.TXT` says "New 32-bit
   compiler (BCC32.EXE) provided with this release" and lists the incremental linker as new; the 5.0 tree has `TLINK32.EXE` only
