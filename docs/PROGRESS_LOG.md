@@ -3641,3 +3641,8 @@ what had come in since and what that one missed. Everything below was measured o
   dropping it when the stream still decodes the same gives 755 of 755 byte for byte (the rule lives in `mis_tool.py`;
   `lzh_encode.py` itself is unchanged). One exchange check printed 4 ERRORS, the next two runs OK (a drop caught mid-write, not
   looked into further).
+- **Cheap item, carried names the relink contradicts:** `names_from_relink.py --replace` (new mode): 713 names in
+  `function_names_retail.csv` replaced by the byte-exact relinked file's name (272 lacked the namespace, 41 destructors, 400 other,
+  most carried from 1.004 and several shifted by one function); old names kept in `tables/names_replaced_relink.csv`. Gate: 711
+  of 713 names occur in `tribes/`; 0x56e168 `SimTerrain::getScopeDistance` and 0x5b40f8 `SimGui::Canvas::mouseHitControl` are
+  our guesses for 1999-only functions (confidence 30). table_lint 0 bad.
