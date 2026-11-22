@@ -3171,3 +3171,7 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   lines; idempotent; run by `accept_run.py --post` from now on. The tools that find "the function containing an address" through it
   (xref, blockmap, class_vtable, func_summary, split_gaps, startup_anchors, export_gaps, parallel_wrap, ssdiff) gain from it. Then
   apply_recon_names.py: 498 of 499 recon names in place. New cheap item: names for the swapped Tribes functions from the relink.
+- **github.com/morluto/rea/tests looked at (owner's request, 2026-11-22):** fixtures for MIPS, PowerPC, RISC-V, DOL, PSP, DOS and x86-64;
+  nothing for 32-bit Borland. ReaSwitchEvidenceProbe only tests how Ghidra's switch cases are labelled (no recognition). One rule
+  taken from ReaPrototypeConflictProbe: `RET n` must agree with the declared stack-parameter bytes. New cheap item (multiplier): a
+  stack-width check of our declarations of retail callees from their mangled names against retail's `ret N`.
