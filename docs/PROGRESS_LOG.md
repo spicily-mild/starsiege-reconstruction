@@ -3204,3 +3204,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   Checked our retail export for that fault: only 2 "Subroutine does not return" warnings in data/ghidra_export_retail, both calls to
   ExitProcess (correct), so no caller is truncated by a false no-return flag. ReaGhidraAnalysisOptions only disables analyzers named
   at run time. Nothing more taken from the repository.
+- **github.com/PNGpic/3space-studio looked at (owner's request, 2026-11-22):** a C++ viewer/converter (MIT, last push 2021-02-02) with
+  readers for Darkstar DTS (Darkstar and Torque structures), VOL, BMP/PBA, PAL/PPL, sound and a partial mission parser; no .veh code
+  (a goal). For the reconstruction its formats add nothing the Tribes source does not define. Its support table points to four
+  repositories by the same author (a Starsiege .veh editor, a mission extractor, two VOL extractors) that are gone from GitHub: request
+  R-026 to the archive to find copies (the .veh editor would cross-check our VEHICLE_CONFIG_FORMAT layout).
