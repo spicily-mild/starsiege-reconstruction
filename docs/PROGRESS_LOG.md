@@ -3210,3 +3210,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   repositories by the same author (a Starsiege .veh editor, a mission extractor, two VOL extractors) that are gone from GitHub: request
   R-026 to the archive to find copies (the .veh editor would cross-check our VEHICLE_CONFIG_FORMAT layout).
 - R-026 narrowed (owner: the original Dynamix VOL tools are in our installs): we hold vt.exe/extract.exe (1999-01-27, Borland, in the 1.003/1.004 patches), VTLIST.EXE and the ZEDs VT.EXE (TOOLCHAIN.md: Tribes debug configuration); VXTool.exe is a 1999 Visual Basic community tool. The archive's search now puts the .veh editor and the mission extractor first.
+- **Handoff, twenty-first session (2026-11-22).** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 486 swapped
+  files (485 active lines), identical to retail outside `.reloc` (M4+ 72,495 and stage 3 120,013 bytes differ, 0 of them outside .reloc);
+  status table: BYTES matching: 1262132 of 2774280 reconstructable (45.494%); libraries (linked from the original .lib) 54008 B excluded; second tier 65,490 B in 230 functions (recon files) and 4,973 B in 94 twins. Session: 44.241% -> 45.494% (StaticShape, Vehicle,
+  the delinker rules and small fixes); tools and fixes as in STATUS; exchange with the lab and scripting answered, R-023..R-026 open.
+  STATUS rewritten (59 lines). Open owner question: whether to ask the archive for the 3Space 2 / 2.5 era binaries.
