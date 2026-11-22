@@ -65,7 +65,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 | E1b | whole `PlayerManager` file (0x41b64c-~0x424090) | `--full` passes with the whole file | needs a model of quirk C25 first |
 | PK | parked puzzles and blockers: simGuiFancyList, simVolumetric, the rows of `tables/blockers.csv` (toolPlugin closed as `functional` 2026-11-22; shellOpenPlugin is in the relink) | `--full` passes with the file | only with a new idea; one bounded attempt each |
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
-| T1 | status rows that lie partly in swapped code: split them (worked with the cheap list, STATUS Next 5: the headline under-counts them) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
+| T1 | **closed 2026-11-22:** status rows that lie partly in swapped code (`scripts/probes/t1_partial_rows.py`: 0 of 14,137 partly covered, 0 covered but not matching; the sync's split at range edges already did it) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
 | Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from `docs/START_HERE.md` alone | none |
 
 ### X1. Requests of the other three projects (exchange README rule 13; goal 3 in `PRESERVATION_PLAN.md` §0)

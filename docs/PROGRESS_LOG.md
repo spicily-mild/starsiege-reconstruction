@@ -3652,3 +3652,4 @@ what had come in since and what that one missed. Everything below was measured o
   GridBlockList, GridFile, GridRender). So these date from 3Space 2.5 or earlier; 17 changed size by 1.000 (GridRender 72 -> 1232,
   GridFile 2449 -> 152, GFXFont gained Persistent::VersionedBase). The 48 source paths are all the demo's own game files
   (`s\c\WLOADE.C` ... `WORLD.C`: actor, damage, gun, hud, weapon ...), C not C++, none an engine file.
+- **T1 closed:** `scripts/probes/t1_partial_rows.py` on the last relink: 0 of 14,137 status rows partly in swapped code, 0 covered but not matching (the sync already splits rows at range edges); the headline does not under-count.
