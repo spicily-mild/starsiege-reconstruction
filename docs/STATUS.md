@@ -1,8 +1,8 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-22, twenty-fifth session: second review of plans, exchange, tools, skills and docs on the owner's word; no reconstruction work, figures unchanged).**
+**State (2026-11-22, end of the twenty-fifth session: second review of plans, exchange, tools, skills and docs on the owner's word; no reconstruction work, figures unchanged).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
-`PREP: 0 of 487 swaps fail`, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
+`PREP: 0 of 487 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
 This session (PROGRESS_LOG twenty-fifth): requests of the other projects are a package now (X1: cut by cost, gate, stop rule; Next item 0); `exchange_check.py --find` reads inside dropped files; `scripts/held_twice.py` (files two projects hold); stale lines of WORK_PACKAGES fixed (nine "open" back-ports were already swapped); the owner's four decisions on it are carried out (below).
 Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C:\CB3` beside `C:\BC5` and retail is the stock 5.02 (`TOOLCHAIN.md`); `scripts/probes/source_check.py FILE` is the second oracle for stuck functions; **the two traces and L-007 are NOT done** (Next item 0); workflow `starsiege-classruns` is ready, not launched (`recon/notes/classruns_2026-11-22_args.json`); lead at the stop rule: Vehicle manager reloads.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
@@ -12,7 +12,7 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 486 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 17:06, 487 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-22 17:11, 487 swapped files): PASS, identical outside .reloc
 - from source: 487 files: 1262313 B = 45.50% of game code, 177769 B = 42.44% of game data from source
 - status table: functions: functional 65, lib 701, matching 7252, unstarted 6820
 - status table: BYTES matching: 1263016 of 2774280 reconstructable (45.526%); libraries (linked from the original .lib) 54008 B excluded

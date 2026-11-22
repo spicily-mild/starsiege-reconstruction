@@ -21,7 +21,8 @@ other docs whole; search them when a step points at them.
    shows, and change nothing else.
 2. Meanwhile run `python3 -I scripts/session_start.py` (one screen: figures, parked files, exchange, queues, owner questions).
    If its exchange part lists new files or requests open for us, take them in with the inbox-intake skill, step 6 (`exchange_import.py`, answer, `export_for_agents.py`),
-   briefly; otherwise go on. Copies, unpacks and backups go through the verified-copy skill.
+   briefly; otherwise go on. Requests are item 0 of the "Next" list (package X1 in docs/WORK_PACKAGES.md: each is cut by cost,
+   only its cheap part is answered now, the rest waits for its class). Copies, unpacks and backups go through the verified-copy skill.
 3. Work down the "Next" list in docs/STATUS.md: it is the only order of work; each item's gate and stop rule are in
    docs/WORK_PACKAGES.md §3 (open only the package you work on). Starsiege-only code (the main line): skill starsiege-only.
    A class run is accepted with

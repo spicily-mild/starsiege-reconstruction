@@ -3608,4 +3608,13 @@ what had come in since and what that one missed. Everything below was measured o
   (`both/docs/...`); my three test words of the first round were all in other projects' drops. Fixed (the path is resolved as
   the checker's main part does it, and the real path is printed); `--find parse_mission` now gives three lines: the index, note
   N-003 and L-007. The copy of `exchange_check.py` exported between the two fixes had that fault until this fix, the same session.
+- **Handoff, end of the twenty-fifth session (2026-11-22).** `tools/check_state --full` on the committed state (after commit
+  57eca72): ALL CHECKS PASSED, `PREP: 0 of 487 swaps fail`, 487 recon files swapped in at once, 0 bytes of the difference outside
+  `.reloc`; 1263016 of 2774280 B matching (45.526%), unchanged in this session (no reconstruction work). `tools/swaps.txt` is the
+  committed list; nothing in progress; `recon/` unchanged (head bdc8997; the untracked Tribes copy `dnet/code/NullNet.cpp` left
+  as it is). Exchange: export of 71 files, `exchange_check.py --me reconstruction` ends `RESULT: OK`; open for us S-009 and
+  L-007 (Next item 0), ours open R-015 (standing), R-026, R-018 (partly), R-020, R-021; 13 changed files of the others are not
+  taken in yet (not marked as seen). `held_twice.py`: 53 equal, 6 differ (three known ones in the scripting project, and the
+  exported skill `starsiege-exchange` in all three until they take the new copy). No owner question is open.
+  `NEXT_SESSION_PROMPT.md`: one sentence added (requests are Next item 0, package X1).
 
