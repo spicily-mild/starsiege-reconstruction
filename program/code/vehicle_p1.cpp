@@ -122,7 +122,7 @@ void Vehicle::unmountComponent(int slot)
    {
       CompRec *c = findComponent(list718[slot].b);
       initComponentState(c->typeMask, 0, 0);
-      obj234.sub_463164(slot + 0x46);
+      obj234.removePart(slot + 0x46);
       list718[slot].b = 0;
       slotCopy[slot] = 0;
       updateComponentMask();
@@ -168,7 +168,7 @@ void Vehicle::sub_47826c()
 {
    for (int i = 0; i < 12; i++)
    {
-      unsigned char *r = obj234.sub_462398(i + 0x46);
+      unsigned char *r = obj234.getPart(i + 0x46);
       if (r && r[0x20] && !(r[0] & 0x34))
          unmountComponent(i);
    }
@@ -639,7 +639,7 @@ int Vehicle::countLiveComponents()
    int n = 0;
    for (int i = 0; i < list718.size(); i++)
       if (list718[i].b)
-         if (obj234.sub_4622dc(i + 0x46) > 0)
+         if (obj234.getHealthFraction(i + 0x46) > 0)
             n++;
    return n;
 }
@@ -652,7 +652,7 @@ int Vehicle::liveComponent(int n)
    {
       int comp = list718[i].b;
       if (comp)
-         if (obj234.sub_4622dc(i + 0x46) > 0)
+         if (obj234.getHealthFraction(i + 0x46) > 0)
          {
             if (k == n)
                return comp;

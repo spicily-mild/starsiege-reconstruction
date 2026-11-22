@@ -402,7 +402,16 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 struct ShapeDef { char pad[0xc0]; int count; };
 class AimObj;
 struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of the damage lists of Obj234 (+4: the part code: < 0x33 vehicle parts, 0x38..0x3f weapon mounts, 0x43 ...)
-struct Obj234 { char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58]; char sub_462348(int a); int sub_4647e4(); /* 0x4647e4 (veh9 GUESS 0.2) */ char sub_462e44(int a, float v); /* 0x462e44 (veh9 GUESS 0.2) */ float sub_4622dc(int a); void sub_463164(int a); int sub_463538(int a, int b, int c); unsigned char *sub_462398(int a); void sub_462f20(int a, AimObj *o); void sub_463b08(bool a, bool b, void *l1, void *l2); void sub_46409c(BitStream *s); void sub_4646d0(BitStream *s); void sub_4623f8(int lo, int hi, Vector<int> *out); void sub_4642ac(BitStream *s); void sub_4646f0(BitStream *s); };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
+// The vehicle files' view of the embedded damage object at Vehicle +0x234 (was struct Obj234): Damage and its subclass ESDamage, whose
+// full declarations are recon/include/esDamage.h (class run sstimer, 2026-11-22; names there are guesses). Members keep the class that
+// defines them, so a swapped vehicle file reaches the same mangled name as the swapped esDamage part; sub_ names wait for their function.
+struct Damage { char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
+   char hasPart(int a); char sub_462e44(int a, float v); /* 0x462e44 adjustAll (veh9 GUESS 0.2) */ float getHealthFraction(int a); void removePart(int a);
+   int sub_463538(int a, int b, int c); /* 0x463538 addPart */ unsigned char *getPart(int a); void sub_462f20(int a, AimObj *o); /* 0x462f20 addProfile */
+   void collectIds(int lo, int hi, Vector<int> *out); };
+struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
+   void writeStates(BitStream *s); void unpackUpdate(BitStream *s); void readStates(BitStream *s); };   // +0xc0
+typedef ESDamage Obj234;   // the older name of this view
 struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
 struct Part4 { char pad[0x98]; Point3F pos98; };

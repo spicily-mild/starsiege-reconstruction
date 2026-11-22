@@ -26,7 +26,7 @@ void Vehicle::sub_47826c()
 {
    for (int i = 0; i < 12; i++)
    {
-      unsigned char *r = obj234.sub_462398(i + 0x46);
+      unsigned char *r = obj234.getPart(i + 0x46);
       if (r && r[0x20] && !(r[0] & 0x34))
          unmountComponent(i);
    }

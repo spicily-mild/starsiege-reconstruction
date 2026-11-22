@@ -121,7 +121,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
          ((StreamIO *)stream)->write(4, &zero);
       }
       Vector<int> list(5);
-      obj234.sub_4623f8(unk660, unk660 + unk664 - 1, &list);
+      obj234.collectIds(unk660, unk660 + unk664 - 1, &list);
       if (stream->writeFlag(list.size() != 0))
       {
          stream->writeInt(list.size(), 5);
@@ -159,7 +159,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
    {
       obj9c8.sub_54cf3c(gm, mask, stream);
       if (stream->writeFlag((mask & 4) != 0))
-         obj234.sub_46409c(stream);
+         obj234.packUpdate(stream);
       if (stream->writeFlag((mask & 0x100) != 0))
          weapons->writeAmmo(stream);
       if (stream->writeFlag((mask & 0x20000) != 0))
@@ -184,7 +184,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
       stream->writeFlag(sub0a04.sub_46565c() > 0.4f);
       bool w = ((mask & 8) && sub_46fc4c(gm->getOwner()->getId())) || (mask & 0x10);
       if (stream->writeFlag(w))
-         obj234.sub_4646d0(stream);
+         obj234.writeStates(stream);
       if (stream->writeFlag((mask & 0x7f80000) != 0))
       {
          for (int i = 0; i < weapons->mounts.size(); i++)

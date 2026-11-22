@@ -213,7 +213,9 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
 };
 struct ShapeDef { char pad[0xc0]; int count; };
 class AimObj;
-struct Obj234 { char pad[0xc0]; void sub_462f20(int a, AimObj *o); void sub_463b08(bool a, bool b, void *l1, void *l2); };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
+struct Damage { char pad[0xc0]; void sub_462f20(int a, AimObj *o);  };   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
+struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
+typedef ESDamage Obj234;
 struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
 struct Part4 { char pad[0x98]; Point3F pos98; };

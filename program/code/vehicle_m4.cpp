@@ -291,7 +291,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
    {
    case 3:
       {
-         int before = obj234.sub_4647e4();
+         int before = obj234.computeStates();
          if (obj234.sub_462e44(0, ev->value))
          {
             setMaskBits(4);
@@ -321,7 +321,7 @@ bool Vehicle::sub_46c4d0(const TriggerEvent *ev)
                }
             }
          }
-         if (obj234.sub_4647e4() != before)
+         if (obj234.computeStates() != before)
             setMaskBits(8);
       }
       break;

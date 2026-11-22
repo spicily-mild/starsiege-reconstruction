@@ -29,7 +29,7 @@ int Vehicle::liveComponent(int n)
    {
       int comp = list718[i].b;
       if (comp)
-         if (obj234.sub_4622dc(i + 0x46) > 0)
+         if (obj234.getHealthFraction(i + 0x46) > 0)
          {
             if (k == n)
                return comp;

@@ -28,7 +28,7 @@ void Vehicle::unmountComponent(int slot)
    {
       CompRec *c = findComponent(list718[slot].b);
       initComponentState(c->typeMask, 0, 0);
-      obj234.sub_463164(slot + 0x46);
+      obj234.removePart(slot + 0x46);
       list718[slot].b = 0;
       slotCopy[slot] = 0;
       updateComponentMask();

@@ -216,8 +216,8 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
    bool aimed = false;
    if (SimGame::get()->getManager(SimGame::SERVER) == manager || isFlagged())
    {
-      unk9ac = obj234.sub_4622dc(0x41);
-      unk9b0 = obj234.sub_4622dc(0x42);
+      unk9ac = obj234.getHealthFraction(0x41);
+      unk9b0 = obj234.getHealthFraction(0x42);
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager && isFlagged() && !flags5d8.test(0x200))
    {
@@ -299,7 +299,7 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
    {
       for (int j = 0x38; j <= 0x3f; j++)
       {
-         if (obj234.sub_462348(j) && obj234.sub_462398(j)[0x20] == 0)
+         if (obj234.hasPart(j) && obj234.getPart(j)[0x20] == 0)
             sub_474ec0(j - 0x38, ev);
       }
    }
