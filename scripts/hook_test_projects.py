@@ -32,6 +32,16 @@ CASES = [
  ('block', 'git checkout inside another project', bash('git -C /home/olli/claude/starsiege-preservation checkout docs/x.md')),
  ('block', 'git commit inside another project',   bash('git -C /home/olli/claude/starsiege-scripting/starsiege commit -am x')),
  ('pass',  'git log of another project',          bash('git -C /home/olli/claude/starsiege-preservation log --oneline -3')),
+ # 2026-11-22 (owner: "Please fix the guard hook issue"): only the MODE argument of open() decides, not a file name or an encoding
+ ('pass',  'python READ, file name with w and a', bash("python3 -I - <<'EOF'\nX='/mnt/c/starsiege_exchange/from_archive/tables/'\nw=list(open(X+'wanted.csv',encoding='utf-8'))\nEOF")),
+ ('pass',  'python read with mode rb',            bash("python3 -I - <<'EOF'\nd=open('/mnt/c/starsiege_inbox/patches.md','rb').read()\nEOF")),
+ ('pass',  'python read, newline and errors given', bash("python3 -I - <<'EOF'\nimport csv\nr=list(csv.reader(open('/mnt/c/starsiege_exchange/from_lab/picks.csv', newline='', encoding='utf-8', errors='replace')))\nEOF")),
+ ('pass',  'python reads theirs, writes ours',    bash("python3 -I - <<'EOF'\nopen('work/x.txt','w').write(open('/mnt/c/starsiege_exchange/from_lab/README.md').read())\nEOF")),
+ ('block', 'python open(join(protected), w)',     bash("python3 -I - <<'EOF'\nimport os\nopen(os.path.join('/mnt/c/starsiege_exchange/from_archive','x.csv'),'w').write('x')\nEOF")),
+ ('block', 'python open(name + file, mode=a)',    bash("python3 -I - <<'EOF'\nX='/mnt/c/starsiege_exchange/from_archive/tables/'\nopen(X+'wanted.csv', mode='a').write('x')\nEOF")),
+ ('block', 'python open, mode chosen by if',      bash("python3 -I - <<'EOF'\nopen('/mnt/c/starsiege_inbox/a.txt', 'w' if 1 else 'r')\nEOF")),
+ ('block', 'python Path(protected).open(w)',      bash("python3 -I - <<'EOF'\nfrom pathlib import Path\nPath('/mnt/c/starsiege_inbox/a.txt').open('w')\nEOF")),
+ ('pass',  'python Path(protected).open() read',  bash("python3 -I - <<'EOF'\nfrom pathlib import Path\nd=Path('/mnt/c/starsiege_inbox/a.txt').open('rb').read()\nEOF")),
 ]
 bad = 0
 for want, name, call in CASES:

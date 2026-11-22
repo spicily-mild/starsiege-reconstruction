@@ -3344,4 +3344,11 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   words: the number refers to that list, not to STATUS pending question 2 (the guard false positive), which I had named in the
   same message. Nothing else changed.
 - **Owner, 2026-11-22: "The trace is for the next session".** STATUS Next names it first: the two traces in byte-exact code.
+- **Guard hook fixed on the owner's word (2026-11-22: "Please fix the guard hook issue").** `python_writes()` in
+  `.claude/hooks/guard_check_state.py` (shared by both guards) now decides an `open()` by its mode argument only (second
+  positional argument, first of `.open()`, or `mode=`), with the protected path anywhere in the first argument. Compared with the
+  copy from before on 9 snippets: the false refusal (`open(X + 'wanted.csv', encoding='utf-8')`) is gone, and two writes that used
+  to pass are refused (`open(os.path.join(<protected>, n), 'w')`, `Path(<protected>).open('w')`). Gate: `hook_test_projects.py`
+  "all 35 as expected" (9 new cases), `hook_test.sh` 34 ok lines and "extended set: 24 of 24", the refused read run live (wanted
+  26 rows, groups 68 rows). Left unchanged and reported: a read with a string `.replace()` on the same statement is still refused.
 

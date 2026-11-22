@@ -57,15 +57,57 @@ def python_writes(code):
         except Exception: v = t.string
         if isinstance(v, bytes): v = v.decode('latin1')
         return isinstance(v, str) and len(v) < 300 and not re.search(r'\s', v) and PROT.search(v) is not None
+    OPENERS, CLOSERS = ('(', '[', '{'), (')', ']', '}')
+    def mode_writes(t):
+        v = t.string.lstrip('rRbBuUfF').strip('\'"')
+        return re.fullmatch(r'[rwaxbtU+]{1,4}', v) is not None and re.search(r'[wax+]', v) is not None
+    def call_args(s, j):
+        """the call whose '(' is s[j], cut at its top-level commas -> [(first token, end)] per argument"""
+        args = []; d = 0; a = i = j + 1
+        while i < len(s):
+            if s[i] in OPENERS: d += 1
+            elif s[i] in CLOSERS:
+                if d == 0: break
+                d -= 1
+            elif s[i] == ',' and d == 0: args.append((a, i)); a = i + 1
+            i += 1
+        args.append((a, i)); return args
+    def mode_in(line, s, args, pos):
+        """a string that is a write mode ('w', 'ab', 'r+', ...) in positional argument `pos` or in mode=..."""
+        for n, (a, b) in enumerate(args):
+            kw = b - a >= 2 and line[a].type == tokenize.NAME and s[a + 1] == '='
+            if (s[a] == 'mode') if kw else (n == pos):
+                if any(line[i].type == tokenize.STRING and mode_writes(line[i]) for i in range(a, b)): return True
+        return False
+    def open_writes(line, s, k):
+        """Token k is a protected path (or a name bound to one). True when it lies in the FIRST argument of an enclosing
+        open()/fdopen()/x.open() call whose mode writes, or when .open(<write mode>) is called on the expression holding it.
+        A file name or an encoding is not a mode: open(X + 'wanted.csv', encoding='utf-8') is a read (false positive of 2026-11-22;
+        before that day any string within seven tokens holding w, a, x or + counted, and a path inside os.path.join() was missed)."""
+        d = 0
+        for j in range(k - 1, -1, -1):                       # every bracket that encloses token k, innermost first
+            if s[j] in CLOSERS: d += 1
+            elif s[j] in OPENERS:
+                if d: d -= 1; continue
+                if s[j] == '(' and j >= 1 and s[j - 1] in ('open', 'fdopen'):
+                    args = call_args(s, j)
+                    if args[0][0] <= k < args[0][1] and mode_in(line, s, args, 1): return True
+        d = 0; i = k + 1                                     # X.open('w'), Path(X).open('a'), Path(os.path.join(X, n)).open('w')
+        if s[i:i + 3] == ['.', 'open', '(']: return mode_in(line, s, call_args(s, i + 2), 0)
+        while i < len(s):
+            if s[i] in OPENERS: d += 1
+            elif s[i] in CLOSERS:
+                if d: d -= 1
+                elif s[i + 1:i + 4] == ['.', 'open', '('] and mode_in(line, s, call_args(s, i + 3), 0): return True
+            i += 1
+        return False
     def writes(line, names):
         s = [t.string for t in line]
         for k, t in enumerate(line):
             hit = pathlit(t) or (t.type == tokenize.NAME and t.string in names)
             if not hit: continue
-            # open(X, 'w') / open(X, mode='a')
-            if k >= 2 and s[k - 1] == '(' and s[k - 2] in ('open', 'fdopen'):
-                rest = line[k + 1:k + 8]
-                if any(r.type == tokenize.STRING and re.search(r'[wax+]', r.string.strip('rRbBuU').strip('\'"')) for r in rest): return True
+            # open(X, 'w') / open(os.path.join(X, n), mode='a') / Path(X).open('w'): only the MODE argument counts (2026-11-22)
+            if open_writes(line, s, k): return True
             # X.write_text(...), Path(X).unlink(), os.remove(X), shutil.copy(a, X), os.rename(X, b)
             if any(w in s for w in PY_WRITERS):
                 for j, w in enumerate(s):
