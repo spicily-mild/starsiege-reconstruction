@@ -80,7 +80,7 @@ def main():
               'ted_bare_names.csv'):   # R-016..R-018 (2026-11-20; client run 2026-11-21), R-022 (2026-11-21)
         p = find(S, n)
         if p: take(p, 'tables/from_scripting_' + n, did, dry)
-    for n in ('ingame_results.csv', 'callback_order.csv'):     # the lab's tables (2026-11-21); its .md reports are read in place
+    for n in ('ingame_results.csv', 'callback_order.csv', 'engine_facts.csv'):     # the lab's tables (2026-11-21); its .md reports are read in place
         p = find(L, n) if os.path.isdir(L) else None
         if p: take(p, 'tables/from_lab_' + n, did, dry)
     p = find(A, 'capture_manifest.csv') or find(A, 'manifest.csv')     # find() compares names exactly, so the root MANIFEST.csv is never taken

@@ -3127,3 +3127,7 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
 - R-023: the lab fixed its `ingame_results.csv` the same day (lab commit bfdbb6f: the evidence field CSV-quoted; our first reading,
   "the run name as an extra field", was wrong): imported, 356 rows, `tables/from_lab_ingame_results.csv`. The scripting copy (line 335)
   is still refused until scripting refreshes it.
+- **The lab's engine facts** (`from_lab/ENGINE_FACTS_FOR_RECONSTRUCTION.md`, `engine_facts.csv` imported as
+  `tables/from_lab_engine_facts.csv`, 345 rows): two explained from exact code (SCRIPT_FACTS §6): "False" is the interpreter's text for a
+  NULL callback result; setPilotId with ids 1..15 and no Pilot block ends a 1.000 server because `Vehicle::loadAIData` 0x47b0bc reads
+  the table record without a null test (a prediction for ids 2..15 sent to the lab). The 1.003r client crash offsets need that exe.

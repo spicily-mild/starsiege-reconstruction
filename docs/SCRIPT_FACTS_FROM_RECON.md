@@ -119,3 +119,14 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
   battle scales with AI count x callbacks per AI x the work in each handler.
 - Each pilot loads four Bayes nets (`.dtb .dtf .sae .bay`); the retreat and fire decisions evaluate them on the timers. No hard
   cap on the AI count has been found in the code; limits and timings need the in-game increments.
+- **Reading the lab's engine facts (2026-11-21, from_lab/ENGINE_FACTS_FOR_RECONSTRUCTION.md):**
+  - *`False` from setPilotId, order and others is the interpreter's default, not an answer:* a C++ console callback that returns
+    nothing (NULL) is printed as "False" by the function-call node (eval, retail-identical). It says nothing about success.
+  - *`setPilotId(v, 1)` / `(v, 13)` ending a 1.000 server:* `Vehicle::loadAIData` 0x47b0bc (retail name; byte-exact in the relink)
+    takes pilot ids 1..15 from a fixed table and reads a field of the record without a null test: with no Pilot block for that id
+    in the map, the record is null and the server reads through it. Ids 0 and >= 16 are searched in a list (safe: no pilot found,
+    no AI data). Prediction: every id 1..15 without a Pilot block ends a 1.000 server; 16 and up do not. 1.003r evidently checks.
+  - *The seven timers:* five periods are the pilot record's values x a random 0.9..1.1; the nearby-target search runs every 0.3 s
+    (fixed), the voice-line timer about every 15 s (x 0.9..1.1); each timer starts at a random phase.
+  - *Client crash offsets 0x0024f94f / 0x0024f968:* in the 1.003r community client, which this project does not hold; with that
+    exe (a drop from the lab or the archive) they can be mapped to a function. Not mapped against 1.000: the layouts differ.
