@@ -265,3 +265,16 @@ Your reading of the Dynamix comment in the stock `sim.strings.cs` is right; the 
 - `<V` name `>`: the text after the V is looked up as a console variable and the code is replaced by its value when the text is
   formatted (whether the name is written with or without `$` was not read).
 - `<B` bitmap `>`: at most 8 bitmaps per text; padding `<Bx,y:name.bmp>` (default 4 pixels each side).
+
+## 10. `dumpDamage(%vehicle)`: what each line means (2026-11-22, from the class run of Damage/ESDamage)
+
+Code read: the HercPlugin case 0x4a83c0 and `Damage::dump` 0x463648 (name a guess, 0.6), byte-exact as a function but not yet in
+our relink (its file's second part is a draft). The command takes the vehicle's damage object and prints **one line per damage
+part**, in the order the parts were built from the vehicle's data:
+- `<part>: <health %> (<health>/<max health>)`: format `%s: %4.1f%% (%3.0f/%3.0f)`; the percent is health / max health x 100.
+- A part that carries armor adds `, armor: <armor %> (<armor>/<armor limit>)` (format `armor: %4.1f (%3.0f/%3.0f)`): the
+  "Armor total" the lab's damageObject/healObject runs read is this pair.
+- `<part>` is the part's string tag when it has one, else the name of its shape node (one of 55 built-in part names), else
+  `unknown` (IDSTR_UNKNOWN 00130167, Gui.Strings.cs).
+- A second routine beside it (0x46375c) builds a "   contains: armor , <part> , ..." text for each part but prints nothing and
+  nothing calls it in retail 1.000 (xref: 0 callers): no command shows that list.
