@@ -3150,3 +3150,6 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   (7dde1c9c...). Already held: Starsiege_1004.exe, TexTable.exe, refresh.dll, patchw32.dll. New: mem.dll = MemStar (2021 community
   run-time patch DLL), so 1.003r results may reflect MemStar patches (SCRIPT_FACTS §6); third-party DLLs (dxwnd, glide2x wrapper,
   dinput, ogg/vorbis, smackw32) registered in holdings only.
+- **Retail 1.000 loads mem.dll** (the lab's question): operator new/new[]/delete/delete[] 0x448474..0x44854c call 0x448398, which
+  does LoadLibraryA("mem.dll") once (thunk 0x6b31a2) and takes MS_Malloc/MS_Free/MS_Realloc/MS_Calloc by GetProcAddress (0x6b313c);
+  MemStar (2021) exports exactly these four. So the lab's 1.000 runs with mem.dll in the folder had MemStar. SCRIPT_FACTS §6.
