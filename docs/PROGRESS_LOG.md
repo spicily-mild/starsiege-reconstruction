@@ -3361,4 +3361,8 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   (3) One writer per run table carried out: the lab publishes all eight; `exchange_import.py` took its copies and moved our five
   old `tables/from_scripting_<name>` import copies to `tables/superseded/` (first live run of that path); the scripting project's
   five copies still stand in its folder (five `TWICE` lines until it drops them).
+- **Handoff, end of the twenty-third session (2026-11-22).** `tools/check_state --full`: ALL CHECKS PASSED, `PREP: 0 of 487 swaps
+  fail`, "0 of them outside .reloc"; BYTES matching 1263016 of 2774280 (45.526%), unchanged all session. Exchange `RESULT: OK`,
+  nothing open for us; ours: R-015 (standing) and R-026 to the archive, R-018 (b), R-020, R-021 to the lab. No `TWICE` line is
+  left: the scripting project dropped its copies of the run tables. First next session (owner): the two traces in byte-exact code.
 
