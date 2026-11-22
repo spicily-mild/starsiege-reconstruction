@@ -3368,3 +3368,16 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
 - **Owner, 2026-11-22, on the guard's remaining refusal (a read with `.replace()` on the same statement):** "use the workaround to
   do the replace on the next line from now on". The guard stays as it is; the rule is in the `inbox-intake` skill (Traps) and HARNESS.
 
+- **Owner's link checked, 2026-11-22: `github.com/StarsiegePlayers/vol`** (a fork of `iambob314/vol`, Go, Apache-2.0, 9 commits, all
+  2022-07-31 to 2022-08-07; clone in `data/github/StarsiegePlayers_vol`, git-ignored, untrusted data; read, not built or run).
+  **Nothing in it for the reconstruction:** it lists, unpacks and packs stored files only; it cannot read LZH or RLE items, its LZH
+  decoder is unfinished (`lzh/lzh.go`: tree set-up only) and `cmd/lzh.c.bak` is the public LZHUF.C of 1989, already named as the base
+  of Darkstar LZH in `SAVEGAME_FORMAT.md`. We hold more: `scripts/extract_vol.py` (stored and LZH), `lzh_decode.py`/`lzh_encode.py`,
+  and the format itself in byte-exact code (`volstrm.cpp` 0x562568, `lzhuff.cpp`, `resManager.cpp` are in the relink). Its two
+  "unknown" index fields are `VolumeItem::ID` and `::string` (the name's offset in the `vols` block, `volstrm.h`).
+  **A fault in its packer, read from the code, not tested:** `revol.go` writes 0 in both fields for every item and `vol.go` drops the
+  compression type on reading; the engine adds `string` to the start of the name block (`volstrm.cpp`, the loop after `VOLUME_IDS`),
+  so every file of a volume it packed would carry the first file's name, and a re-packed volume with LZH items would mark them as
+  stored. It matters only if a peer project packs volumes with this tool. The same organisation's other repositories (memstar,
+  open-siege, ss-rerelease, archive-ss-release) were not looked at: the archive project has the 26 repositories on its deferred list
+  (`INBOX_REVIEW_2026-11-19.md`).
