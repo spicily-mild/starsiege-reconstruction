@@ -34,10 +34,10 @@ void Tank::stepIfDue()
 }
 
 extern bool hercSimpleMode;                      // 0x6c9a1c (GUESS 0.2; the same flag Herc::tick reads)
-extern bool sub_54cbf0(void *timer, float dt);    // 0x54cbf0 (GUESS 0.2)
-extern void sub_47b56c(Vehicle *v, float dt);       // 0x47b56c (GUESS 0.2)
+extern bool timerStep(void *timer, float dt);    // 0x54cbf0 (GUESS 0.2)
+extern void vehicleClientStep(Vehicle *v, float dt);       // 0x47b56c (GUESS 0.2)
 extern void sub_468e78(Vehicle *v);                  // 0x468e78 (GUESS 0.2)
-extern void sub_469938(Vehicle *v, float dt);       // 0x469938 (GUESS 0.2)
+extern void vehicleFinishStep(Vehicle *v, float dt);       // 0x469938 (GUESS 0.2)
 
 // 0x42ef94: the per-step update of the vehicle (GUESS name; the twin of Herc::tick 0x49afbc)
 void Tank::tick()
@@ -68,10 +68,10 @@ void Tank::tick()
       type.set(0x40000, weapons && weapons->getCount());
       type.set(0x30000, isMode0());
       if (SimGame::get()->getManager(SimGame::SERVER) == manager || isFlagged())
-         if (sub_54cbf0(timer9c8, stepDelta) && controlType != 0x800)
+         if (timerStep(timer9c8, stepDelta) && controlType != 0x800)
             setMaskBits(0x40);
       if (SimGame::get()->getManager(SimGame::SERVER) == manager && !def->noSim)
-         sub_47b56c(this, stepDelta);
+         vehicleClientStep(this, stepDelta);
       if (isPlayable())
          sub_432cd8();
       if (isGhost() && !def->noSim)
@@ -84,7 +84,7 @@ void Tank::tick()
          aimStep();
          weapons->aimAll((float *)&aimBlock, &xform, SimGame::get()->getManager(SimGame::SERVER) == manager && !isFlagged());
       }
-      sub_469938(this, stepDelta);
+      vehicleFinishStep(this, stepDelta);
    }
 }
 

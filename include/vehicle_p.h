@@ -371,7 +371,7 @@ struct HercImage
    char   flag224;                       // +0x224 (GUESS 0.2)
    char   pad225[0x234 - 0x225];
    AimObj *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
-   char   flag238;                       // +0x238 (veh10 GUESS 0.2: set by Vehicle::sub_468690 to the on/off choice)
+   char   flag238;                       // +0x238 (veh10 GUESS 0.2: set by Vehicle::setCloaked to the on/off choice)
    char   pad239[0x2c0 - 0x239];
    Vector<int> cockpitNodes;             // +0x2c0 (veh7 GUESS 0.2: the indices of the shape nodes "cockpit", "cockpit1", ... found by Vehicle::initShapeNodes)
    Vector<int> headNodes;                // +0x2d0 (veh7 GUESS 0.2: the nodes "head", "head0", "head1", ...)
@@ -463,7 +463,7 @@ class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; char pad54[0xa4 - 0x54]; Point3F pos; };   // veh4 GUESS 0.2
 void sub_419558(int team, Point3F *out);   // 0x419558 (veh4 GUESS 0.2: the colour of a team)
 struct C374 { char pad[0x14]; void sub_40fc08(int a, int b); void sub_40fae8(VehicleDef *def, float mass); };   // 0x40fae8 (veh10 GUESS 0.3: Vehicle::recalcMass sets the vehicle definition and the mass; writes +0x18.. of the object, i.e. beyond the 0x14 B above)   // 0x40fc08 (veh4 GUESS 0.1)
-struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); void sub_40f910(VehicleDef *def, float mass); char sub_40f734(float t); void sub_40f8d4(float t); void sub_40f814(bool on, struct Obj9c8 *o); };   // veh10: 0x40f734 (GUESS 0.2: starts, false when too soon), 0x40f8d4 (stops), 0x40f814 (updates with the +0x9c8 object); callers of Vehicle::sub_468690   // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for the object at +0x3ac; writes +0x14..0x1c)   // 0x40f924 (veh4 GUESS 0.1)
+struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); void sub_40f910(VehicleDef *def, float mass); char sub_40f734(float t); void sub_40f8d4(float t); void sub_40f814(bool on, struct Obj9c8 *o); };   // veh10: 0x40f734 (GUESS 0.2: starts, false when too soon), 0x40f8d4 (stops), 0x40f814 (updates with the +0x9c8 object); callers of Vehicle::setCloaked   // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for the object at +0x3ac; writes +0x14..0x1c)   // 0x40f924 (veh4 GUESS 0.1)
 struct Part3a4 { char pad[0x20]; char flag20; };               // the ammo pack component (veh4 GUESS 0.2)
 struct C0ae4 { char pad[0x14]; void sub_40f000(int a, int b, Obj9c8 *o); };   // 0x40f000 (veh4 GUESS 0.1)
 struct TeamRec { char pad00[0x14]; int kind; };   // veh6 GUESS 0.2: what Vehicle +0xafc points to (+0x14: 1 or 2, a side/difficulty selector that shifts the message ids by 200)
@@ -854,7 +854,7 @@ public:
    DWORD  packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);   // slot 25, Vehicle 0x47f4b0
    void   unpackUpdate(Net::GhostManager *gm, BitStream *stream);          // slot 26 (Vehicle: address unknown, GUESS)
    bool   sub_46fc4c(int id);            // 0x46fc4c (vehicle-p3)
-   void   sub_468690(bool b);            // 0x468690
+   void   setCloaked(bool b);            // 0x468690
    char   sub_4740c8(SimDamageEvent *ev);   // 0x4740c8 (veh6 GUESS 0.3: applies a damage event: the lists of destroyed/regenerated parts, the alert messages, orders and, once the vehicle is dead, the kill reports; true while parts are destroyed)
    void   sub_478d0c(char a, int b);     // 0x478d0c (veh4: sets or clears the team bits and the team marker; GUESS name setTeam 0.3)
    void   sub_4728fc(int a);             // 0x4728fc

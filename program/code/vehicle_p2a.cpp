@@ -33,7 +33,7 @@ void Vehicle::aiFire()
             mountAI[i].net->evaluateNetwork();
             if (mountAI[i].fire > 0.5f)
             {
-               sub_468690(false);
+               setCloaked(false);
                setMaskBits(0x80000 << i);
                weapons->fire(i, this, &mountAI[i].target, unk604, 2);
                if (w->usesCooldown() && unk604->getType().test(0x200))

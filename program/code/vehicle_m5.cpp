@@ -10,7 +10,7 @@
 // as single functions with their literals unless the next literal owner goes in with them (0x4692dc ends at 0x6c5c4d, mid-dword).
 // Written (retail order): see the table in recon/notes/reports/veh10_2026-11-21.md. Swapped parts: vehicle_m5a (0x467d54-0x468078), vehicle_m5c (0x469530-0x469938), vehicle_m5d (0x4690b8-0x469174);
 // vehicle_m5b (0x468e78, the eye shake) is exact but waits for herc_p1.cpp/herc_p1a.cpp to call it sub_468e78 (they call it vehicleGhostStep).
-// Recurring difference (not reproduced): where retail reloads `this->manager` (+0x44) at every use and loads the receiver before the id constant of `manager->findObject(0x15)` (setPowered, sub_468690,
+// Recurring difference (not reproduced): where retail reloads `this->manager` (+0x44) at every use and loads the receiver before the id constant of `manager->findObject(0x15)` (setPowered, setCloaked,
 // sub_4693b8, onRemove, onGroupAdd), our bcc32 keeps the manager in a register (esi) across the uses and loads the constant first. getManager(), local copies, casts to SimGroup, 0x15u and the permuter did not move it.
 #include "grdBlock.h"
 #include "grdFile.h"
@@ -129,7 +129,7 @@ void Vehicle::recalcMass()
 }
 
 // 0x468690 (GUESS 0.2): switches the shield-like system at +0x3ac on or off (client: its sounds; server: its own state and a net update), mirrors the choice in flag 0x20 of flags5d4
-void Vehicle::sub_468690(bool on)
+void Vehicle::setCloaked(bool on)
 {
    if (SimGame::get()->getManager(SimGame::SERVER) == manager)
    {
