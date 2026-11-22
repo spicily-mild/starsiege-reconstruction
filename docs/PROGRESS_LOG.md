@@ -3153,3 +3153,4 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
 - **Retail 1.000 loads mem.dll** (the lab's question): operator new/new[]/delete/delete[] 0x448474..0x44854c call 0x448398, which
   does LoadLibraryA("mem.dll") once (thunk 0x6b31a2) and takes MS_Malloc/MS_Free/MS_Realloc/MS_Calloc by GetProcAddress (0x6b313c);
   MemStar (2021) exports exactly these four. So the lab's 1.000 runs with mem.dll in the folder had MemStar. SCRIPT_FACTS §6.
+- setPilotId ids 1..15 confirmed on pure retail 1.000 without mem.dll (lab run 2026-11-21_pilotsweep1000_nomemdll): the server end is the exe's own null read in loadAIData, not MemStar.

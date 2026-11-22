@@ -129,7 +129,8 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     0x74c0ac, which loadAIData searches only for ids outside 1..15. So on a dedicated server ids 1..15 always hit an empty squad
     slot and the server reads through a null record, whatever the map defines; 0 and 16 and up are safe. The lab's sweep on 1.000
     (2026-11-21_pilotsweep1000): ids 1-15 each end the server, also 5 and 12 with map Pilot blocks of those ids; 0 and 16-30 do not.
-    (Our first prediction, "a map block for the id avoids it", was wrong; the lab's test showed it.) 1.003r evidently checks.
+    (Our first prediction, "a map block for the id avoids it", was wrong; the lab's test showed it.) Confirmed on pure retail
+    1.000 without mem.dll (2026-11-21_pilotsweep1000_nomemdll): ids 1-15 end the server, 0 and 16 do not: the fault is the exe's own.
     For map AI: give Pilot blocks ids of 16 or more.
   - *The seven timers:* five periods are the pilot record's values x a random 0.9..1.1; the nearby-target search runs every 0.3 s
     (fixed), the voice-line timer about every 15 s (x 0.9..1.1); each timer starts at a random phase.
