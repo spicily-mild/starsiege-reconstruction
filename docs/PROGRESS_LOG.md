@@ -3181,3 +3181,10 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   plant EXACT by hoist_decl; value_local and fields_ctor restore the original text exactly, but the permuter scores those two exact
   functions 57.8/87.7 even unmodified: new cheap item (multiplier), the permuter's score for some exact functions. Files restored
   byte for byte after every case.
+- **Multiplier found by the gate: wrong retail extents in `calibrate.retail_sizes()`** (used by funcdiff.py, tu_report.py and the
+  permuter's score): it read only the early analyze_binary extents (work/out1000/functions.csv, not backed up), which did not know later
+  starts (Tank::aimStep 0x42f278: 1,545 B against 664; Vehicle::aiUpdateAim 0x47bd10: 2,344 against 1,928). Now the status table wins
+  and the old extents are clipped at the next known start: both read 100% in funcdiff, and the two remaining permuter gate cases are
+  EXACT by their own pass (value_local 78.9 -> 100, fields_ctor 97.8 -> 100). Gate 2 of the passes: 4 of 5 EXACT by their own pass,
+  split_init's plant EXACT by hoist_decl. Every funcdiff/permuter result on a function whose old extent ran long was understated
+  before; tables/tu_report.csv shows the change at its next coverage rebuild (work/cov/cov is not on disk).

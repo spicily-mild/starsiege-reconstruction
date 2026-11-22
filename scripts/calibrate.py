@@ -181,11 +181,26 @@ def load_pairs():
         m[int(r['addr_A'], 16)] = (int(r['addr_B'], 16), same)
     return m
 
+_RSZ = []
 def retail_sizes():
-    """retail addr -> size, from analyze_binary.py run on the retail exe (work/out1000/functions.csv)."""
+    """retail addr -> size. Since 2026-11-22: the status table tables/match_status.csv (split by check_state from every known function
+    start) wins; the early analyze_binary.py extents (work/out1000/functions.csv) fill the rest, each clipped at the next known start.
+    Before, only the early extents were used, and they did not know later starts: funcdiff compared Tank::aimStep 0x42f278 (664 B)
+    against 1,545 B of retail running into processEvent, and the permuter scored that exact function 57.8 (gate 2026-11-22)."""
+    if _RSZ: return _RSZ[0]
+    import bisect
+    out = {}
     fn = ROOT + '/work/out1000/functions.csv'
-    if not os.path.exists(fn): return None
-    return {int(r['start'], 16): int(r['size']) for r in csv.DictReader(open(fn))}
+    if os.path.exists(fn): out = {int(r['start'], 16): int(r['size']) for r in csv.DictReader(open(fn))}
+    st = ROOT + '/tables/match_status.csv'
+    if os.path.exists(st):
+        for r in csv.DictReader(open(st)):
+            if r['addr'].startswith('0x') and (r['size'] or '0') != '0': out[int(r['addr'], 16)] = int(r['size'])
+    if not out: return None
+    ks = sorted(out)
+    for i, a in enumerate(ks[:-1]):
+        if a + out[a] > ks[i + 1]: out[a] = ks[i + 1] - a
+    _RSZ.append(out); return out
 
 def load_targets(tus, min_conf, max_funcs, same_size_only=False):
     starts = func_starts()      # 1.004 function starts (Ghidra export); verified_matches.csv is in 1.004 addresses

@@ -27,10 +27,9 @@ GATE 2 (2026-11-22, five new passes, one planted reversion each in a swapped exa
 recon/notes/permuter/gate_2026-11-22/): if_switch (Tank::read: `if (v == 1) {}` -> the one-case switch) EXACT by if_switch, -S 98.2 ->
 100; name_cond (StaticShape::packUpdate: the bool local animFlag inlined) EXACT by name_cond, 98.9 -> 100; split_init (Tank::getEyeTransform:
 `TMat3F node = ...` joined) EXACT, but by hoist_decl (split_init's own output is the original text, checked without compiling);
-value_local (Vehicle::aiUpdateAim: by-value TMat3F made a const reference) and fields_ctor (Tank::aimStep: EulerF ctor written as three
-field stores) restore the original text exactly, but this permuter scores those two functions 87.7 and 57.8 even unmodified (they are
-exact in the relink), so their score cannot confirm it. LIMIT found: the score is wrong for some exact functions (to look into: what
-funcdiff compares for aimStep and aiUpdateAim). name_cond never moves an expression with a call (side effects); like every pass, apply
+value_local (Vehicle::aiUpdateAim: by-value TMat3F made a const reference) EXACT by value_local, 78.9 -> 100; fields_ctor (Tank::aimStep:
+EulerF ctor written as three field stores) EXACT by fields_ctor, 97.8 -> 100. (Round 1 of those two read 87.7/57.8 even unmodified:
+calibrate.retail_sizes() took retail extents from the early analysis, which ran into the next function; fixed the same day.) name_cond never moves an expression with a call (side effects); like every pass, apply
 only sensible changes.
 Cost: compile time only (no agent); a 3-round search of one function is 50-200 compiles, several minutes.
 """
