@@ -1,0 +1,56 @@
+The second compiler: C++Builder 3 (bcc32 5.3) beside Borland C++ 5.02 (bcc32 5.2). Made 2026-11-22 (owner: "download C++Builder 3 from
+the Internet Archive", "You can run whatever compilers you keed as needed").
+Source: archive.org item Borland_C_Builder_Pro_V3, Borland_C++_Builder_Pro_V3.iso, 576,333,824 B, sha1 8582275eb290b93ace40bf0205f5eb2a0b6c3c50,
+md5 a099d711eeccd4e7a58176cc261e0251 (both equal the item's metadata, read back from disk). Kept in data/toolchain/cbuilder3/ (read-only);
+its tree IMAGE/BORLAND/CBUILDER unpacked to data/toolchain/cbuilder3/image; BIN, LIB, INCLUDE copied to C:\CB3 of the Wine prefix
+(1,669 files, read back equal). C:\CB3\BIN\BCC32.CFG is ours: -IC:\BC5\INCLUDE -LC:\CB3\LIB (its own stdlib.h rejects our sources:
+"Only one of a set of overloaded functions can be C"). Use: BC5_DIR='C:\CB3' before any tool that calls tools/bcc32. C:\BC5 untouched.
+From its files: SOURCE/RTL/SOURCE/STARTUP/C0NT.ASM has 'Borland C++ - Copyright 1998 Borland Intl.'; BCC32.EXE says "Borland C++ 5.3 for
+Win32 Copyright (c) 1993, 1998"; BIN/CW3240MT.DLL sha256 1ebd990c... is the DLL found beside Dynamix's tools.
+bcc32 5.3 with our flags puts EVERY function in its own virtual segment (COMDEF 0xB0), 5.2 only inline and template functions:
+scripts/vseg_funcs.py reads both.
+
+1. Which compiler made which build (scripts/probes/compiler_compare.py --detail; release flags; blkstrm, filrstrm, volstrm)
+   Functions both compilers compile alike: found in all four game builds (16/16, 12/12 or 11/12, 74/74 retail).
+   Functions they compile differently:                          5.2 form in              5.3 form in
+     BlockStream::getPosition            29 B / 29 B            retail, 0215             0183, 0263
+     FileRStream::close                  75 B / 78 B            retail, 0215             0183, 0263
+     FileRStream::getPosition            40 B / 40 B            retail, 0215             0183, 0263
+     VolumeStream::compareItemIDs        98 B / 98 B            retail, 0215             0183, 0263
+     VolumeStream::findMatches           72 B / 72 B            retail, 0215             0183, 0263
+     FindMatch::findMatch               146 B / 148 B           retail, 0215             0183, 0263
+     VolumeStream::openFile             197 B / 198 B           retail                   -
+     (four `open` functions differ by one byte and both forms match everywhere: the search cannot tell them apart)
+   retail 1.000 and 0215 (Oct 26 1998) carry the 1996 banner; 0183 (Sep 18 1998) and 0263 (Jan 8 1999) the 1998 banner.
+   With dBshow.exe's flags (-pc -DDEBUG -x -k -r-): alike functions found in dBshow.exe 21/21, 13/14, 49/68; of the differing
+   ones the 5.3 form is in dBshow.exe (2/2, 14/18), the 5.2 form never.
+
+2. toolPlugin.cpp, the two C10 functions: the frame in every compile (true locals: 0xc and 0x14)
+                                                   tbarCallback    FlistToolButtons
+     ours, 5.2, release flags                      0x104           0x14
+     ours, 5.2, a precompiled header in use        0x104           0x1c
+     ours, 5.3, release flags                      0xc             0x80
+     retail 1.000 (5.2)                            0xc             0x54
+     0183 Sep 18 1998, 0263 Jan 8 1999 (5.3)       0xc             0x14
+     ours, 5.2, dBshow's flags                     0x108           0x4c
+     ours, 5.3, dBshow's flags                     0xc             0x4c
+     dBshow.exe Sep 11 1998 (5.3)                  0xc             0x4c
+   Our tbarCallback under 5.3 is found whole in all five 5.3 game builds and in dBshow.exe; our FlistToolButtons under 5.3 and
+   dBshow's flags is found whole in dBshow.exe. With 5.3 and dBshow's flags 61 of 121 toolPlugin functions are found whole in
+   dBshow.exe (5.2: 34 of 112).
+   Reading: the source of both functions is the developers'. The phantom space falls on a different function in every compile,
+   ours and Dynamix's, with either compiler: it is compiler state (what the compiler parsed before), not source.
+
+3. scripts/probes/source_check.py: our 5.3 output searched in the five 5.3 pre-releases (0183, 0198, 0230, 0249, 0263)
+   file                 stuck functions (5.2 form not in retail)             5.3 form in a 5.3 build    baseline: exact functions found in 0263
+   toolPlugin.cpp       tbarCallback                                          all five                   47 of 47
+                        FlistToolButtons                                      none (our 5.3 phantom)
+   simVolumetric.cpp    drawCube, inspectWrite, inspectRead, packUpdate, write  none                      29 of 32
+   simGuiFancyList.cpp  onMouseDown, findColumnHit, scrollSelectionVisible, onRender, renderColumn, onRenderColumnHeader,
+                        GuiFancyScrollList::resizeChildren                    none                       36 of 40
+   SaveGame.cpp         loadSlotFile                                          none                       40 of 57
+   Weapon_p1.cpp        27 functions (a partial file)                         1                          32 of 43
+   Reading: where the baseline is high and the stuck functions are missing (simVolumetric, simGuiFancyList), their source is not
+   the developers' yet: a right spelling must be found in the 5.3 builds as well as in retail. A second oracle for every variant.
+   Limit: 5.3 rejects files that instantiate Persistent::TaggedClass<T> (persist.h line 227, "type is not yet defined"):
+   vehicle_p3, vehicle_p3b, staticShape_p3, herc_p2h do not compile with it.
