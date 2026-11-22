@@ -26,7 +26,8 @@ groups = [('scripts/ (run from the repo root unless the docstring says `work/`)'
           ('tools/ (toolchain wrappers and checks)', sorted(p for p in glob.glob('tools/*') if os.path.isfile(p) and not p.endswith('.txt')))]
 o = ['# Tool index (written by `python3 -I scripts/script_index.py`; do not edit by hand)', '',
      'One line per tool: the first sentence of its docstring. Usage is in each docstring (`sed -n 1,15p scripts/NAME.py`); how the tools',
-     'fit together is in `docs/HARNESS.md` (by section) and the skills. Search this file, do not read it whole.', '']
+     'fit together is in `docs/HARNESS.md` (by section) and the skills. Search this file, do not read it whole.',
+     '**Almost no tool takes `--help`:** the first argument is usually a path, and 13 tools would write a file or folder named `--help`.', '']
 missing = []
 for title, files in groups:
     o += ['## ' + title]

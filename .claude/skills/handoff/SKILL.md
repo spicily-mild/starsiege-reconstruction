@@ -22,9 +22,11 @@ description: End-of-session routine for the Starsiege project - verify the commi
 3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines):
    - top paragraph: date, machine, the figures block from step 2, what is committed and verified versus in progress;
    - **In progress**: the exact commands to resume, and what was tried and reverted;
-   - **Next (in order)**: at most six items, each an id of `docs/WORK_PACKAGES.md` §3 (the order lives ONLY here; a new item gets
-     its gate and stop rule there);
-   - **Pending owner questions**: open ones only; an answered question becomes a dated decision line and leaves the list.
+   - **Next (in order)**: item 0 is X1 (the other projects' open requests, cut by cost), then at most six items, each an id of
+     `docs/WORK_PACKAGES.md` §3 (the order lives ONLY here; a new item gets its gate and stop rule there);
+   - **Pending owner questions**: open ones only, one line each, numbered as they were put to the owner; an answered question
+     becomes a decision line and leaves the list. Decisions are not stacked here: the full words go to `PROGRESS_LOG.md`
+     (and `CLAUDE.md` when they are rules), STATUS keeps one line of those in force.
    `python3 -I scripts/status_update.py --check` warns about the length and answered questions.
    After a session of class runs: every agent run accepted has its names (`names_from_recon.py`), its starts
    (`missing_starts.py` + `function_starts.py`) and, when an exact run stayed out, a row in `tables/blockers.csv`.
@@ -40,7 +42,9 @@ description: End-of-session routine for the Starsiege project - verify the commi
 6a. **Exchange** (since 2026-11-19, `docs/COLLABORATION.md`): if a session changed an exported table or tool, rerun
    `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`; then
    `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. STATUS holds no list of requests (the checker and `session_start.py` print them, by addressee): note only
-   what needs the owner. Close our rows whose answer has arrived; an answered request of theirs gets its `Answered: **ID**` line.
+   what needs the owner. Close our rows whose answer has arrived; an answered request of theirs gets its `Answered: **ID**` line
+   (`Part of **ID**` when a part waits for its class: package X1). After changing a tool or note that another project also holds:
+   `python3 -I scripts/held_twice.py` (which copies still equal ours; ours is the master for the exe and the file formats).
    Script-visible behaviour a class run found (what a command does, a constant, a callback, a file format) is added to
    `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
    project anything that may help).

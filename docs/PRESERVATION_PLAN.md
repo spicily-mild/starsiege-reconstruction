@@ -15,7 +15,9 @@ no orchestrator, one token limit; each has ONE goal and ONE measure, and none do
 2. The verified headline (relink identical outside `.reloc`) never mixed with the second tier.
 3. Requests of the other three are served as they come (a table, a tool, a reading of the code), small and by script; nothing is
    planned or ruled for them. Owner, 2026-11-22: what the exe does is answered here, from retail 1.000 ("for now"); a request
-   that needs a whole class worked joins the class order of STATUS Next 1 instead of jumping it.
+   that needs a whole class worked joins the class order of STATUS Next 1 instead of jumping it. How a request is cut by cost
+   (a reading in byte-exact code now; of a format tool the container now and each class's fields with its class run), its gate
+   and its stop rule: package X1 in `WORK_PACKAGES.md` (2026-11-22, second review).
 4. The end state Z1 when the owner says so.
 5. After the reconstruction is complete (owner, 2026-11-22): improvements to the binary, "to make it run better, more efficiently,
    or with less bugs". Not worked now; what could serve it is collected in `docs/AFTER_RECONSTRUCTION.md` as it is met.
@@ -23,12 +25,25 @@ no orchestrator, one token limit; each has ONE goal and ONE measure, and none do
 owner per subject; one writer per table (owner, 2026-11-22: the run tables are the lab's, README rule 12); `exchange_check.py X --find WORD` before asking or building; a game run is asked of the
 lab; a lost file lives on the archive's wanted list only; a fact has one home (code readings: `SCRIPT_FACTS_FROM_RECON.md`; run
 results: the lab's `engine_facts.csv`; teaching: the scripting reference) and the others cite it.
-**Documents held twice (measured 2026-11-22), and which copy counts:** the notes of 2026-11-16 with 1.004 addresses (`AI_ORDERS.md`,
-`COMPONENTS.md`, `DEFINITION_USAGE.md`, `DESIGN_DOCS_CHECK.md`, `STARSIEGE_ONLY_NOTES.md`, `PRERELEASE_FINDINGS.md`,
-`definition_layouts.md`) are byte for byte the same here and in the scripting project's `docs/`. What the exe contains is this
-project's subject, so this copy is the master; they are frozen at 1.004: a correction goes into the retail tables or
-`SCRIPT_FACTS_FROM_RECON.md` and is exported, not into a second copy. The other way round: `COMMUNITY_DOCS_CHECK.md` (checking
-community documents is the scripting project's; its copy is current, ours is frozen).
+**Second review, 2026-11-22 (twenty-fifth session), two more cases measured:** (5) the lab asked for a `.mis` reader (L-007) that
+this project holds (`scripts/parse_mission.py`) but had not exported, and `--find .mis` could not show it, because it read only
+file names and request rows: `--find` now reads inside the dropped text files too, and whether the one-line tool index goes into
+the export as a catalogue is asked of the owner (a new kind of file). (6) Tools are held twice as well as notes (next paragraph).
+**Files held twice (measured 2026-11-22; `python3 -I scripts/held_twice.py` prints the state), and which copy counts.**
+Notes: eight notes of 2026-11-16 with 1.004 addresses (`AI_ORDERS.md`, `COMPONENTS.md`, `DEFINITION_USAGE.md`,
+`DESIGN_DOCS_CHECK.md`, `STARSIEGE_ONLY_NOTES.md`, `PRERELEASE_FINDINGS.md`, `definition_layouts.md`, `PATCH_SCRIPT_CHANGES.md`)
+are byte for byte the same here and in the scripting project's `docs/`. What the exe contains is this project's subject, so
+this copy is the master; they are frozen at 1.004: a correction goes into the retail tables or `SCRIPT_FACTS_FROM_RECON.md` and
+is exported, not into a second copy. `RELEASE_BUILDS.md` is ours and current here (changed 2026-11-22); the scripting project's
+copy is the one of 2026-11-16. The other way round: `COMMUNITY_DOCS_CHECK.md` (checking community documents is the scripting
+project's; its copy is current, ours is frozen).
+Tools: 38 of our scripts sit byte for byte in the scripting project's `scripts/` (both projects grew out of the same first
+project): the format readers (`parse_mission.py`, `parse_recording.py`, `parse_save.py`, `extract_vol.py`,
+`decode_vehicle_config.py`, `lzh_decode.py`) and the exe readers (`gfn.py`, `decode_command_handlers.py`, `extract_rtti.py`, ...);
+its `func_summary.py` is ours as it stood on 2026-11-16. Reading the exe and the game's file formats are this project's
+subject (table above), so our copy is the master: a fix is made here and, where the tool is on the export list, reaches the
+others through the exchange; the lab keeps the exported tools in its own `scripts/from_reconstruction/` (4 files, all equal).
+Nothing is asked of the scripting project by this paragraph (it may keep its copies; whether it is told is the owner's call).
 
 **Read with care (note of 2026-11-20): §1-§3 and the figures of §5 describe 2026-11-19** ("three agents", "another machine", "ten
 sessions" are of that day). Current state and order: `STATUS.md`. The inbox review of §3 is done. The two open

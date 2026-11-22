@@ -29,7 +29,10 @@ or `tables/` except names, sizes, hashes and short findings.
    - `src` / `asrt` far above retail: `__FILE__` paths and assert texts name source files and conditions (`strings -n 6 FILE | grep -i '\.cpp'`).
    - `cls t/sh/new`: Borland RTTI classes total / shared with retail / absent from retail. `new` classes are developer history
      (`work/triage/<sha>/classes.csv` has names, sizes, bases; compare layouts with `scripts/class_diff_retail.py`).
-   - `tool`: `borland 1998` means the 1998 runtime (several pre-release builds), so code generation may differ from retail's compiler;
+   - `tool`: `borland 1998` means the 1998 runtime: such a build was made with C++Builder 3 (bcc32 5.3, installed as `C:\CB3`;
+     settled 2026-11-22), retail with the stock 5.02. Which compiler made a build is measured, not read off the banner:
+     `.venv/bin/python -I scripts/probes/compiler_compare.py EXE...` (functions the two compilers compile differently, and
+     which form the binary holds). A 5.3 build is still an oracle for source spelling (`scripts/probes/source_check.py`).
      `msvc` binaries share no code generation with retail but can still carry names, strings and asserts.
    - `rel` = y and Darkstar class names present (CSV column `dark`): a second build of shared engine files; candidates for comparing
      functions against retail and against the Tribes source.

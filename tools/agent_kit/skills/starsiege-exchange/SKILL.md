@@ -22,8 +22,10 @@ people and groups), **lab** (since 2026-11-21: what the running game does, on te
 - An `ERROR` line about another project's folder: do not use that drop; write a request to its owner.
 
 ## 2. Before you work something out yourself, or build a tool: look it up
-`python3 -I T/exchange_check.py X --find WORD` lists every dropped file and every request that names WORD (2026-11-21: a `.veh`
-writer was asked for a second time on the day it had been dropped). Then:
+`python3 -I T/exchange_check.py X --find WORD` lists every dropped file and every request that names WORD, and every dropped
+`.md`, `.txt` and `.csv` that holds WORD inside (2026-11-21: a `.veh` writer was asked for a second time on the day it had been
+dropped; 2026-11-22: a `.mis` reader was asked for that the reconstruction held and had not exported). A tool another project
+holds is asked for, not written again. Then:
 | you want to know | look here first |
 |---|---|
 | what the running game does with a call (return value, crash, order of callbacks, limits) | the lab's `X/from_lab/engine_facts.csv` and `FINDINGS.md`; not there: a request `to = lab` |

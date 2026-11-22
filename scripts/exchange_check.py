@@ -7,7 +7,8 @@ Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|
   --me       which project is asking; decides what counts as "for you" and where SEEN.csv is kept
   --mark     after reading the new files, record them in ROOT/from_<me>/SEEN.csv (the others see that you read their drop)
   --schemas  print the agreed file names and columns, then stop
-  --find W   list the files (MANIFEST.csv: file, what) and the requests (any project's REQUESTS.md) that name W, then stop;
+  --find W   list the files (MANIFEST.csv: file, what), the text files of every drop that hold W inside (.md, .txt, .csv: one
+             line per file with the count and the first line) and the requests (any project's REQUESTS.md) that name W, then stop;
              run it before asking for something or building a tool: it may already be in the exchange (2026-11-21: the lab asked
              for a .veh writer on the day it had been dropped for the scripting project)
 Run it at the start of a session (what is new, which requests are open for you) and after writing your own drop (is it valid).
@@ -25,6 +26,9 @@ open. "your open requests" lists what you still wait for, by addressee.
 Checked 2026-11-22 against the live folder: TWICE found the one known doubled table (ingame_results.csv, lab and scripting, 403
 lines the same) and none of the 2 same-named tables that differ (picks.csv); the 3 requests listed as open for the reconstruction
 (A-002, L-001, L-004) were all answered ones; --find veh named the builder that request L-002 had asked for again.
+--find reads inside the dropped text files since 2026-11-22 (twenty-fifth session; before, only names and the manifest's "what"
+were searched, so an answer or a tool named inside a document was not found): checked on three words that stand only inside a
+file (SWHID: the archive's answers.md; MIS_BUILD: no file, the request L-007 only; taskkill: the lab's FINDINGS.md and RUNS.md).
 """
 import sys, os, csv, hashlib, re, time
 PROJECTS = ('reconstruction', 'scripting', 'archive', 'lab')     # lab: from_lab/, ids L-001.. (owner, 2026-11-21; requests L-001, S-005)
@@ -170,13 +174,19 @@ def main():
         print('marked %d files as read in %s' % (len(new), seen_p))
     print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
     return 1 if err else 0
+TEXT_EXT = ('.md', '.txt', '.csv'); FIND_MAX = 8 << 20
 def find(root, word):
     w = word.lower(); n = 0
     for who in PROJECTS:
         d = os.path.join(root, 'from_' + who); mp = os.path.join(d, 'MANIFEST.csv')
         if os.path.exists(mp):
             for r in rows(mp):
-                if w in (r.get('file', '') + ' ' + r.get('what', '')).lower(): n += 1; print('file     from_%s/%s (for %s): %s' % (who, r.get('file', ''), r.get('for', ''), r.get('what', '')[:120]))
+                f = r.get('file', ''); named = w in (f + ' ' + r.get('what', '')).lower()
+                if named: n += 1; print('file     from_%s/%s (for %s): %s' % (who, f, r.get('for', ''), r.get('what', '')[:120]))
+                fp = os.path.join(d, f)     # also inside the text files of a drop: one line per file (how many lines, the first one)
+                if named or not f.lower().endswith(TEXT_EXT) or not os.path.isfile(fp) or os.path.getsize(fp) > FIND_MAX: continue
+                hits = [(i + 1, l.strip()) for i, l in enumerate(open(fp, encoding='utf-8', errors='replace')) if w in l.lower()]
+                if hits: n += 1; print('inside   from_%s/%s: %d line%s, first at line %d: %s' % (who, f, len(hits), '' if len(hits) == 1 else 's', hits[0][0], hits[0][1][:110]))
         rp = os.path.join(d, 'REQUESTS.md')
         if os.path.exists(rp):
             for l in open(rp, encoding='utf-8', errors='replace'):

@@ -41,7 +41,9 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 - **What moves a stuck function and what does not (2026-11-21):** source spelling (the permuter's passes: condition shape, branch
   order, chains, declaration order, a named local) moved 1 of 8 stop-rule functions and all 4 planted ones; nothing moved the
   register-only cases (no spelling, none of 31 compiler flags tried on simVolumetric and RemapArt). The calibrated flags are
-  right: Dynamix's own RemapArt source compiles to 8 of 9 byte-equal functions. Open test: Borland C++ 5.01 (R-007).
+  right: Dynamix's own RemapArt source compiles to 8 of 9 byte-equal functions. The compiler question is closed (2026-11-22):
+  retail is the stock 5.02 we have, 5.0 and 5.01 are ruled out (`TOOLCHAIN.md`); for a stuck function the second oracle is
+  `scripts/probes/source_check.py` (our 5.3 output searched in the five 5.3 pre-releases).
 - **Second tier (function-exact, not in the relink), `scripts/second_tier.py`:** recon files 188 functions, 47,766 B
   (PlayerManager 15,893, toolPlugin 14,459, simVolumetric 9,142, simGuiFancyList 7,898 B); twins of the same shape 102 functions,
   5,880 B. Never added to the headline.
@@ -57,13 +59,33 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 ## 3. Open packages (order: STATUS "Next")
 | id | package | gate (short) | stop rule (short) |
 |---|---|---|---|
+| X1 | requests of the other three projects (exchange): answered once, here, cut by cost | per request: answer file in the export, the checker ends `RESULT: OK` and no longer lists it as open | a part that needs code not started joins the class order; it is not worked ahead of it |
 | S1 | Starsiege-only main line: one class run at a time, skill `starsiege-only` | per class: log entry with written / exact / functional / swapped; `--full` passes | per function: two rounds of variants |
 | TW | twin integration, classes A, B, C (`starsiege-only/twin-integration.md`), one cheap agent | per run: `--full` passes or `skip` logged | 2 tries per run; pause above about 250 tokens/B |
 | E1b | whole `PlayerManager` file (0x41b64c-~0x424090) | `--full` passes with the whole file | needs a model of quirk C25 first |
-| PK | parked puzzles: simGuiFancyList, simVolumetric, toolPlugin, shellOpenPlugin | `--full` passes with the file | only with a new idea; one bounded attempt each |
+| PK | parked puzzles and blockers: simGuiFancyList, simVolumetric, the rows of `tables/blockers.csv` (toolPlugin closed as `functional` 2026-11-22; shellOpenPlugin is in the relink) | `--full` passes with the file | only with a new idea; one bounded attempt each |
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
 | T1 | status rows that lie partly in swapped code: split them (worked with the cheap list, STATUS Next 5: the headline under-counts them) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
 | Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from `docs/START_HERE.md` alone | none |
+
+### X1. Requests of the other three projects (exchange README rule 13; goal 3 in `PRESERVATION_PLAN.md` §0)
+Goal: what the others need from the exe (a reading of the code, a table, a tool for a game file) is answered once, here, from
+retail 1.000, and the main line does not stop for it. Open ones: `session_start.py` prints them (no list is kept in a doc).
+Steps: (1) **Look before building:** `exchange_check.py X --find WORD` (names, requests, and since 2026-11-22 the text inside
+dropped files) and `grep -i WORD docs/TOOL_INDEX.md`: the thing asked for may be held already (L-007 asked for a `.mis` reader
+that was here and not in the export; L-002 for a writer dropped the same day). (2) **Cut the request by cost** and say the cut
+in the answer: a reading in **byte-exact code** (the function is in the relink) is answered now, as behaviour in
+`SCRIPT_FACTS_FROM_RECON.md`, never as code; a **format tool** is cut in three: the container (the framing of the file, a dump
+and a build that give the retail files back byte for byte, payloads not yet understood carried as bytes) now; the fields of a
+class with that class's run (its persist read and write functions give them, and they are file tails, the cheapest part of a
+run); a part that needs **code not started** joins the class order of STATUS Next 1 under its class. (3) **Answer:** the file
+on the export list (a new KIND of file needs the owner's OK, skill `inbox-intake` step 6), a line `Answered: **ID**` above the
+table of `docs/EXCHANGE_REQUESTS.md`, or `Part of **ID**: ...` when a part waits (the checker then keeps it open, which is
+right), `export_for_agents.py`, the check. A finding nobody asked for is a note (`EXCHANGE_NOTES.md`), sent on the owner's word.
+Gate: per request the answer file in the export, `exchange_check.py X --me reconstruction` ends `RESULT: OK`, and the request
+is listed as answered, or as open with its waiting part named in the answer. Stop rule: a part that is not done within about
+one class run's worth of reading (one fresh context, about 10 KB of code) was not cheap: stop, say so in the answer, file it
+under its class. A request never moves a class up the order by itself: the order is the owner's (STATUS Next 1).
 
 ### S1. Starsiege-only main line
 Goal: readable, named, laid-out C++ for Starsiege-only classes, byte-exact and integrated where that comes cheaply.
@@ -109,9 +131,11 @@ nothing moves them); **frame** (simVolumetric: a dead 0x74 block beside the `fla
 **whole-file** (simGuiFancyList, PlayerManager). Method for a new row: the skill's "When a function is stuck". Only with a new idea.
 
 ### B3. Back-port queue (filler)
-`python3 -I scripts/next_targets.py`, top unparked Tribes file, `backport` skill. Leads: ts_shadow (5 to fix) then
-baseShadowRenderImage (an extra 1999 function 0x6615d8); simPlanet (6); fxRenderImage, simTelnetPlugin, simGuiTextList (1 each);
-simGuiScrollCtrl.cpp (int thumb code); `SimLight` layout (unlocks simObjectPersTags); tedwindow (`SimTed` 760 B, offsets 4 lower).
+`python3 -I scripts/next_targets.py`, top unparked Tribes file, `backport` skill. What is left (checked against
+`tools/swaps.txt` on 2026-11-22): MainPlayerManager (the one Tribes file with rows in `tables/tu_report.csv` that is not swapped)
+and the lead simGuiScrollCtrl.cpp (int thumb code; no recon file and no swap line yet). The older leads of this section
+(ts_shadow, baseShadowRenderImage, simPlanet, fxRenderImage, simTelnetPlugin, simGuiTextList, simObjectPersTags, tedwindow) are
+all in the relink.
 
 ### T1. Status rows that lie partly in swapped code
 `tables/match_status.csv` has rows that are several retail functions (split-map kinds `class-merged`, `class-run`, `?gap`); the

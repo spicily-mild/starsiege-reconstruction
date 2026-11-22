@@ -12,6 +12,8 @@ Writes OUTDIR/MANIFEST.csv last (file, for, bytes, sha256, what, changed), copie
 when OUTDIR is the real from_reconstruction folder, docs/EXCHANGE_README.md to the exchange folder's README.md. Check the result
 with scripts/exchange_check.py.
 Future uses: rerun after every session that changes a listed table; extend SETS when a new table is worth sharing.
+An OUTDIR that starts with "-" (or none) prints this text and writes nothing (2026-11-22: `--help` was taken for OUTDIR and a
+whole export of 70 files was written into a folder of that name in the repo root).
 """
 import sys, os, re, csv, hashlib, glob, shutil, time
 SETS = [  # (for, path or glob, what)
@@ -67,6 +69,7 @@ def check(p):
     return ('source-like or private-path lines: %s' % hits[:8]) if hits else ''
 def main():
     a = [x for x in sys.argv[1:] if x != '--list']; dry = '--list' in sys.argv
+    if not a or any(x.startswith('-') for x in a): sys.exit(__doc__)      # no OUTDIR, -h, --help or a mistyped option: usage, write nothing
     out = a[0] if a else None; rows = []; refused = []
     if out and not dry:      # never write into a folder that is not ours (the other projects' MANIFEST.csv and REQUESTS.md would be overwritten)
         o = os.path.abspath(out); b = os.path.basename(o); par = os.path.dirname(o)

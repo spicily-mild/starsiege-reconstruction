@@ -20,5 +20,6 @@ print('== exchange (requests to us, answered ones, our own open ones by addresse
 print('\n'.join('  ' + l[:190] for l in ([l for l in ex[:k] if l.startswith(('ERROR', 'TWICE'))] + ex[k:])[:16]))
 print('== next targets (Tribes back-ports)'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/next_targets.py').splitlines()[:6]))
 print('== Starsiege-only queue'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/class_queue.py', '--top', '5').splitlines()))
-m = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*Owner reminders', st, re.S)
-print('== pending owner questions'); print('  ' + re.sub(r'\s+', ' ', m.group(1))[:600] if m else '  (none found)')
+m = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*(?:Decisions in force|Owner reminders)', st, re.S)
+print('== pending owner questions')      # one line per question (the list in STATUS holds open ones only), 230 characters each
+for q in ([x for x in m.group(1).split('\n') if x.strip()] if m else ['(none found)']): print('  ' + re.sub(r'\s+', ' ', q)[:230])

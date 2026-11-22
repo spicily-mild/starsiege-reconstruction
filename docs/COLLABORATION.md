@@ -32,6 +32,14 @@ nobody re-publishes them); "Requests answered from retail 1.000 for now" (README
 reconstruction as requests; this replaces decision 2 of 2026-11-19, under which small readings stayed with the scripting project).
 (4) Answered requests stayed "open" in every session start until the asker closed them: the answerer writes
 `Answered: **ID**` in its own `REQUESTS.md` and the checker counts them apart; askers close rows whose answer has arrived.
+(5) A reader for `.mis` files was asked for (L-007) while the reconstruction held one that was not in its export, and
+`--find .mis` did not show it: `--find` read only file names, the manifests' `what` and request rows. Since 2026-11-22 it also
+reads inside every dropped `.md`, `.txt` and `.csv` (one line per file: how many lines, the first one), so a tool or an answer
+that a document names is found. A tool the reconstruction holds and has not exported is asked for with a request (the table
+above: no second reader or writer for the same format). (6) Tools are held in two projects: 38 of the reconstruction's scripts
+lie byte for byte in the scripting project too (from the first common project), the lab keeps the four exported vehicle tools.
+The reconstruction keeps its own copy current and its fixes reach the others only through the export; its `held_twice.py`
+shows which copies still equal. What follows from that for the other projects is the owner's to say (asked 2026-11-22).
 
 ## 2. The shared places
 | place (WSL path) | what | who writes |
@@ -44,7 +52,7 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 
 ## 3. The protocol in five lines
 1. **Session start:** `exchange_check.py X --me ME` lists what is new for you and the requests open for you; read, then `--mark`.
-2. **Ask:** first `exchange_check.py X --find WORD` (is it there already?), then a row in your own `REQUESTS.md`:
+2. **Ask:** first `exchange_check.py X --find WORD` (is it there already? names, requests, and the text inside dropped files), then a row in your own `REQUESTS.md`:
    `| id | date | to | request | status | answer |`, ids `R-`/`S-`/`A-`/`L-` + number, never reused; `to` as in §1, "Who is asked what".
 3. **Give:** file into your folder under its agreed name (`--schemas`), `exchange_manifest.py X --me ME --add FILE --for WHO --what TEXT`,
    then `exchange_manifest.py X --me ME` (writes `MANIFEST.csv` last, in one step, and checks): must end `RESULT: OK`.
@@ -60,7 +68,7 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 |---|---|---|
 | `kit_check.py --me ME` | does this machine and this folder have what the project needs | all, once after a move |
 | `exchange_check.py X --me ME [--mark] [--schemas]` | read side of the exchange: new files, requests open for you, those you answered, your own open ones by addressee, `TWICE` (one table from two projects), errors | all, every session |
-| `exchange_check.py X --find WORD` | every dropped file and request that names WORD | all, before asking or building |
+| `exchange_check.py X --find WORD` | every dropped file and request that names WORD, and every dropped `.md`/`.txt`/`.csv` that holds it inside | all, before asking or building |
 | `exchange_manifest.py X --me ME [--add ...]` | write side: `DROP.csv` in, `MANIFEST.csv` out, refuses case clashes | scripting, archive |
 | `export_for_agents.py X/from_reconstruction` | the reconstruction's drop (list inside; refuses `recon/`, `tribes/`, source-like text, foreign folders) | reconstruction |
 | `exchange_import.py [--dry]` | takes agreed files into the reconstruction's `tables/` (each table from the project that makes it) and picks into `data/inbox_picks/` | reconstruction |

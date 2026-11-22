@@ -3548,3 +3548,46 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   for the archive, the three versions of `Starsiege.exe` in the public `ss-rerelease` history with dates, sha1 and the author of
   the 1.004r change. Neither fact was in the exchange before (`exchange_check.py --find`). Notes of this kind now have a place
   and a rule (`COLLABORATION.md` section 3, line 6): information, not a request; sent on the owner's word.
+
+## STATUS decisions paragraph, moved 2026-11-22 (twenty-fifth session; verbatim, as it stood under "Pending owner questions")
+**Owner's decisions 2026-11-22 (twenty-fourth session, his words):** improvements to the binary come "after our reconstruction is complete": material is collected in `docs/AFTER_RECONSTRUCTION.md` as it is met. "You can run whatever compilers you keed as needed, ask for any compiler you dont have if you ever need another" (both rules in `CLAUDE.md`). toolPlugin's two C10 functions: "Your recommendation" = recorded as `functional`, the file stays out of the relink. "Put thru The two notes": sent as `docs/EXCHANGE_NOTES.md` (N-001 the `vol` packer fault, N-002 the history of the community exes), the place for further notes to the other projects. **Twenty-third session:** "One writer per run table" (exchange README rule 12: the lab publishes its run tables, nobody re-publishes them; we import from the lab). "Requests answered from retail 1.000 for now", confirmed later the same day: "Question 2 answer is use retail 1.000" (README rule 13: exe questions of the other projects come here as requests; small ones are answered as they come, one that needs a whole class joins the class order of Next 1; the scripting project's seven traces are located in `EXCHANGE_REQUESTS.md`, three sit in byte-exact code). "Wait for parallel run for now": do not raise it again; S1 goes on with ONE agent at a time. "Please fix the guard hook issue": done (only the mode argument of `open()` decides; HARNESS twenty-third; `hook_test_projects.py` all 35, `hook_test.sh` 34 ok). The guard still refuses a read of a protected path with a string `.replace()` on the same statement: left as it is, "use the workaround to do the replace on the next line from now on". **Earlier that day:** "Fix the guard hook issues": done (HARNESS twenty-second; both hook test suites pass). **Owner's decisions 2026-11-21:** class order in Next item 1 confirmed; IDA Free shelved; small-function pilot run (haiku missed: WORK_PACKAGES §4a). 2026-11-21/22: executables may be requested via the exchange; multipliers worked; the original Dynamix VOL tools are already held. 2026-11-22: yes to the 3Space 2 / 2.5 binaries (R-027; triage with pe_triage.py when picks arrive).
+
+## 2026-11-22, twenty-fifth session: second review of plans, exchange, tools, skills, docs (owner: "Review our plans, suggest improvements and tighten up our goals so work isnt doubling up via the exchange. After that, Review our tools, skills, and docs and improve them")
+No reconstruction work: 487 files, 45.526%. The twenty-third session had done this review once (entry above); this one took
+what had come in since and what that one missed. Everything below was measured on the day.
+- **Doubled work through the exchange, state now.** No table has two writers any more (`exchange_check.py`: no `TWICE` line; the
+  only shared file name in the four drops is `picks.csv`, two different tables). Two cases the first review did not have:
+  (5) **L-007** (lab, 2026-11-22) asks for a `.mis` reader and builder; the reader half is `scripts/parse_mission.py` here, not
+  exported, and `--find .mis` gave five lines, none of them ours: `--find` read file names, the manifests' `what` and request
+  rows only. Now it reads inside the dropped `.md`/`.txt`/`.csv` too (17 lines for `.mis`). (6) **Tools held twice:** 38 of our
+  scripts are byte for byte in the scripting project's `scripts/` (the format readers and the exe readers; one more,
+  `func_summary.py`, in its state of 2026-11-16); the lab holds the 4 exported vehicle tools, equal; the archive none. Notes: the
+  first review listed seven equal notes, there are eight (`PATCH_SCRIPT_CHANGES.md`), and the scripting project's
+  `RELEASE_BUILDS.md` is ours of 2026-11-16 (ours changed 2026-11-22). New tool `scripts/held_twice.py` prints this (53 equal, 3
+  differ; after this session's change to the exported skill, 3 more until the others take the new copy).
+- **Plans.** `WORK_PACKAGES.md`: requests had no package, gate or stop rule, and the two newest sessions (twenty-third,
+  twenty-fourth) added nothing to the relink; new package **X1** (cut a request by cost; `Part of **ID**`); the PK row named
+  toolPlugin (closed) and shellOpenPlugin (in the relink); B3 named eight leads that are all swapped in (ts_shadow,
+  baseShadowRenderImage, simPlanet, fxRenderImage, simTelnetPlugin, simGuiTextList, simObjectPersTags, tedwindow: one line each
+  in `tools/swaps.txt`); "Open test: Borland C++ 5.01" was settled on 2026-11-22. `PRESERVATION_PLAN.md` §0: cases 5 and 6,
+  "Files held twice" with which copy counts. `COLLABORATION.md` §1 (exported): the same two cases as facts for all four.
+  `STATUS.md`: the unnumbered "First" is Next item 0 (X1: S-009, L-007 cut in three, the changed files); the paragraph of stacked
+  decisions under "Pending owner questions" moved here verbatim (section above), one line of decisions in force kept; 11,411 B
+  before, 10,574 B after.
+- **Tools.** `exchange_check.py --find` (inside files), `held_twice.py` (new, gate in its docstring), `export_for_agents.py`
+  (an OUTDIR starting with `-` is refused: my own `--help` had written a full export into `./--help`, removed at once),
+  `session_start.py` (owner questions line by line), `script_index.py` (the `--help` trap in the index header). 181 of 186
+  Python tools take no help option and 13 of those write to a path from their first argument; left as they are (HARNESS).
+- **Skills.** `inbox-intake` (answering: the X1 cut; `--find` inside files; the `--help` trap), `handoff` (Next item 0, open
+  questions one line each, decisions not stacked in STATUS, `held_twice.py` in step 6a), `evidence-intake` (which compiler made
+  a build is measured with `probes/compiler_compare.py`, not read off the banner), the exported `starsiege-exchange` (a tool
+  another project holds is asked for, not written again). `doc_refs.py`: 3 names, the same three known ones.
+- **Found and not changed: the guard hook does not protect the lab.** `.claude/hooks/other_projects.txt` has no line for
+  `/home/olli/claude/starsiege-lab` or `/mnt/c/starsiege_exchange/from_lab`; STATUS said "never written by this project; guard
+  hook" for all three. Four synthetic tool calls fed to `guard_other_projects.sh` (a redirect and an Edit into `from_lab/`,
+  `sed -i` and an Edit in the lab project) returned exit 0; the control (Edit in `from_archive/`) exit 2. Nothing was written
+  there. The hooks are the owner's to change: owner question 1.
+- **For the owner (numbered as in STATUS):** 1 the guard lines for the lab; 2 the tool index in the export as a catalogue;
+  3 a note N-003 to the scripting project about its frozen copies; 4 whether L-007 moves the `.mis` classes up the class order.
+  Suggested, not done: a share of each session for requests is not fixed; X1's stop rule bounds one request, not a session.
+

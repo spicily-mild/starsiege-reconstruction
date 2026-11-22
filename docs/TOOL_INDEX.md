@@ -2,6 +2,7 @@
 
 One line per tool: the first sentence of its docstring. Usage is in each docstring (`sed -n 1,15p scripts/NAME.py`); how the tools
 fit together is in `docs/HARNESS.md` (by section) and the skills. Search this file, do not read it whole.
+**Almost no tool takes `--help`:** the first argument is usually a path, and 13 tools would write a file or folder named `--help`.
 
 ## scripts/ (run from the repo root unless the docstring says `work/`)
 - `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
@@ -61,6 +62,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `gen_strings_h.py`: Regenerate the Tribes `*.strings.h` headers (made by Dynamix's tag2bin, not in the repo) from their `*.strings.cs` sources.
 - `gfn.py`: Print Ghidra-exported functions by address or name substring
 - `github_org_survey.py`: List every repository of a GitHub organisation with its file tree (no clone)
+- `held_twice.py`: Files of this project that another Starsiege project also holds under the same name
 - `hook_test_projects.py`: Test of .claude/hooks/guard_other_projects.sh
 - `inbox_index.py`: Index an unpacked inbox tree (untrusted data)
 - `inbox_nested.py`: List the members of every archive named in an inbox index without unpacking (7z l -slt; nothing is executed).
