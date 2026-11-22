@@ -3536,3 +3536,9 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   absent in both); three other functions of that file (`getMainWindow`, `checkMainCanvas`, `ListBox::addItem`) only match as 5.2
   output, so the file is a 5.2 build. None of the other stuck functions checked (SaveGame 1, simVolumetric 5, simGuiFancyList 7,
   Weapon_p1 27) matches retail as 5.3 output.
+- **Handoff again, end of the twenty-fourth session (2026-11-22, owner's `/handoff` after the census).** `tools/check_state --full`
+  on the committed state: ALL CHECKS PASSED, `PREP: 0 of 487 swaps fail`, "0 of them outside .reloc"; BYTES matching 1263016 of
+  2774280 (45.526%); functional 65. Since the first handoff only the census was added (`scripts/probes/compiler_census.py`,
+  `tables/compiler_census.csv`, `TOOLCHAIN.md`, a HARNESS line). Still first for the next session: the two traces for the
+  scripting project (one is request S-009) and the eight changed exchange files (skill `inbox-intake`). Open for the owner: whether
+  two notes go through the exchange (the `vol` packer fault, the history of the community exe).

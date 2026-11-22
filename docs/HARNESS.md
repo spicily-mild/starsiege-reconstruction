@@ -367,5 +367,10 @@ match the failure words too, or a failed run waits for ever.
 - `scripts/probes/tool_flags_sweep.py SRC EXE...` (which flags built a tool binary: `dBshow.exe` is release flags plus
   `-pc -DDEBUG -x -k -r-`), `tool_frames.py OBJ EXE START` (frames of a file's functions beside the tool's, paired in order; 5.2
   objects only), `multi_compile.py SRC...` (several files in one compiler process, as Dynamix's makefile did; changes nothing for C10).
+- `scripts/probes/compiler_census.py [-j N] [--reuse]`: every swapped `.cpp` compiled with 5.3 too and compared with the relink's
+  verified objects in `work/m4` (run `tools/check_state --full` first); `tables/compiler_census.csv`. Answers whether a file of the
+  relink could be a 5.3 build (2026-11-22: none; 533 functions in 169 files only match as 5.2 output). About 15 minutes with `-j 8`.
+- A background command that writes its log into a folder the tool itself creates fails before the tool starts (the census, first
+  start): `mkdir -p` the log folder in the same command line.
 - Friction met: `data/archive`, `data/iso`, `data/extract` are read-only, so new intakes went to `data/github`, `data/web` and
   `data/toolchain` (skill `evidence-intake` now says so); `pgrep -f check_state` matches the shell that runs it (use `pgrep -x`).
