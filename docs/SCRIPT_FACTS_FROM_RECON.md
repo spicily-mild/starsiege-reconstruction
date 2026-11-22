@@ -130,3 +130,10 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     (fixed), the voice-line timer about every 15 s (x 0.9..1.1); each timer starts at a random phase.
   - *Client crash offsets 0x0024f94f / 0x0024f968:* in the 1.003r community client, which this project does not hold; with that
     exe (a drop from the lab or the archive) they can be mapped to a function. Not mapped against 1.000: the layouts differ.
+  - *Why a crashed 1.000 server leaves no Windows crash record (lab section 9):* the game installs its own unhandled-exception filter
+    (`ESMain` 0x4019ac: `SetUnhandledExceptionFilter(0x401968)`). The filter calls 0x569d90 on the global at 0x757818, destroys the
+    two global objects at 0x6c3bdc (the ESCSDelegate instance: set in its onAdd 0x45e57c, cleared in its destructor 0x4605e4) and
+    0x6c3bd8 through their virtual destructors, and returns 1 (`EXCEPTION_EXECUTE_HANDLER`): Windows then ends the process
+    without its crash reporting, so no event-log or WER record. A server ended by an access violation (setPilotId 1..15 without a
+    Pilot block; probably the newObject forms too) therefore just stops, with the console's last line the one before the call. The
+    client crashes the lab logged are the 1.003r client, whose filter (if any) is not this one.

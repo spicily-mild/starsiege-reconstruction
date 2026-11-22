@@ -3131,3 +3131,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   `tables/from_lab_engine_facts.csv`, 345 rows): two explained from exact code (SCRIPT_FACTS §6): "False" is the interpreter's text for a
   NULL callback result; setPilotId with ids 1..15 and no Pilot block ends a 1.000 server because `Vehicle::loadAIData` 0x47b0bc reads
   the table record without a null test (a prediction for ids 2..15 sent to the lab). The 1.003r client crash offsets need that exe.
+- **Why a crashed 1.000 server leaves no Windows record** (the lab's ENGINE_FACTS §9, windows_crash_records.csv): `ESMain` 0x4019ac
+  installs the unhandled-exception filter 0x401968 (`xref.py` on the import thunk 0x6b322c: one caller); the filter calls 0x569d90 on
+  the global 0x757818, destroys the ESCSDelegate instance (0x6c3bdc) and the object at 0x6c3bd8 and returns 1
+  (EXCEPTION_EXECUTE_HANDLER), so Windows ends the process without crash reporting. SCRIPT_FACTS §6, exported; told the lab with the
+  setPilotId explanation and a prediction (ids 2..15 without a Pilot block also end a 1.000 server).
