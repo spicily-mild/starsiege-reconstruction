@@ -169,6 +169,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
+- `c10_context.py`: Context test for quirk C10 (phantom stack space before a `char x[] = "..."` local; BORLAND_QUIRKS C10, WORK_PACKAGES 4a).
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function

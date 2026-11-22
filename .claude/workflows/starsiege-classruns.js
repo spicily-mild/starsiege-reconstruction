@@ -1,0 +1,63 @@
+export const meta = {
+  name: 'starsiege-classruns',
+  description: 'Parallel S1 class runs: one sonnet matcher per Starsiege-only class, own work folder and swaps copy; the lead accepts with accept_run.py',
+  whenToUse: 'The owner asked for a multi-agent run on Starsiege-only class runs (STATUS Next item 1). args: {date: "YYYY-MM-DD", deadline?: "HH:MM:SS", items: [...]}; see .claude/skills/parallel-run/SKILL.md, section "Class runs in parallel"',
+  phases: [{ title: 'Class runs', detail: 'one matcher per class, files and work folders disjoint', model: 'sonnet' }],
+}
+// args.items: one object per agent (independent classes only: no two items share a range, a private header or a class family):
+//   {name, what, range, limits, brief, header, stem, lib?, facts?, model?, effort?}
+//   name    short, unique, letters/digits: the agent's work folder work/<name>, its tools folder and its report file
+//   what    the class or classes, in words;  range: the brief's `file, at least`;  limits: the addresses the agent may write inside
+//   brief   work/briefs/<CLASS>.md from scripts/make_brief.py;  header: private header name in recon/include;  stem: source file stem
+// The standing rules of a class run are in .claude/agents/matcher.md: this prompt adds only the target and the rules of a parallel run.
+const DATE = args.date
+const D = args.deadline
+if (!DATE) throw new Error('args.date (YYYY-MM-DD) is missing: it names the report files')
+const REPORT = {
+  type: 'object',
+  properties: {
+    name: { type: 'string' },
+    swaps_lines: { type: 'array', items: { type: 'string' } },
+    gate: { type: 'string' },
+    written: { type: 'integer' }, exact: { type: 'integer' }, functional: { type: 'integer' }, diff: { type: 'integer' }, unwritten: { type: 'integer' },
+    bytes_in_parts: { type: 'integer' },
+    bounds: { type: 'string' },
+    blocker: { type: 'string' },
+    requests: { type: 'array', items: { type: 'string' } },
+    report: { type: 'string' },
+  },
+  required: ['name', 'swaps_lines', 'gate', 'written', 'exact', 'report'],
+}
+const prompt = (it) => `Class run "${it.name}" in a PARALLEL S1 run of the Starsiege reconstruction (repo root /home/olli/claude/transfer/linux_kit/starsiege). Other matcher agents work other classes at the same time; the lead accepts every run afterwards with scripts/accept_run.py.
+Your standing rules are the two class-run sections of your agent definition and the skill .claude/skills/starsiege-only/SKILL.md. Do NOT read docs/STATUS.md or docs/WORK_PACKAGES.md and do not run scripts/session_start.py: this prompt and the brief are the whole task.
+
+TARGET: ${it.what}; retail ${it.range}. That range is the brief's "file, at least": a lower-bound hint from references, and such a range was several 1999 files three times out of five. Decide the file bounds first (what precedes the first constructor, what follows the last vtable user, the end markers named in the skill) and write the evidence into the file's first comment.
+HARD LIMITS: write only functions inside ${it.limits}. Code outside belongs to another agent of this run or to a swapped file: report what you learn about it, do not write it.
+BRIEF: ${it.brief} (RTTI, vtables, strings and callees per function, twin code to copy, script evidence, Ghidra output). Read it instead of the project.
+YOUR NAME: ${it.name}. In every shell: cd /home/olli/claude/transfer/linux_kit/starsiege && export SS_WORK=work/${it.name} SS_SWAPS=work/${it.name}/swaps.txt   (first: mkdir -p work/${it.name} && cp tools/swaps.txt work/${it.name}/swaps.txt)
+YOUR FILES: the private header recon/include/${it.header} (new; nothing else includes it), the source recon/${it.lib || 'program'}/code/${it.stem}.cpp and its parts ${it.stem}_pN.cpp, saved variants and helper scripts under recon/program/tools_${it.name}/, the full report recon/notes/reports/${it.name}_${DATE}.md.
+${it.facts ? 'KNOWN: ' + it.facts : ''}
+RULES OF A PARALLEL RUN (they override the standing rules where they differ)
+- tools/check_state is serialised across all agents: a run waits for the others, and while ANY check runs the guard hook refuses writes into recon/include. A refused header edit is not an error: wait 60 seconds and repeat it. Iterate with scripts/port_file.py and scripts/funcdiff.py (your own folder, no lock).
+- Run the gate (tools/check_state --full > work/${it.name}/check_full.log 2>&1, then read its last 5 lines) only when parts are ready to prove, at most three times in the whole run.
+- Never edit an existing header in recon/include, tools/swaps.txt, tools/communal_pins.txt, docs/, tables/ or a recon file that is not yours; never commit; never run git checkout, stash, reset or clean. A needed change outside your files is a line under requests (file, member or line, the retail evidence).
+- If your gate fails only for a reason the lead must fix (a communal pin, a shared header, a swapped caller's name), keep the part, list its line under swaps_lines with the suffix " # unproven: <reason>" and say so under gate.
+- Before reporting a part: .venv/bin/python -I scripts/name_conflicts.py --objs work/${it.name} --list work/${it.name}/swaps.txt
+${D ? '- HARD DEADLINE ' + D + ' local time (date +%T, check it every few steps). At the deadline: make sure your files compile, write the report file, return. The run is stopped about a minute later.' : ''}
+RETURN: name; swaps_lines exactly as they must go into tools/swaps.txt; gate (the ALL CHECKS PASSED line of your last check, or why there is none); counts written / exact / functional / diff / unwritten; bytes_in_parts (bytes of the parts in swaps_lines); bounds (the file bounds you decided, one line); blocker (the largest exact run that could not be swapped and why); requests; report (the path of the full report).`
+const items = args.items || []
+if (!items.length) throw new Error('args.items is empty: see .claude/skills/parallel-run/SKILL.md, "Class runs in parallel"')
+const names = items.map(it => it.name)
+if (new Set(names).size !== names.length) throw new Error('item names must be unique')
+const span = (s) => { const m = /0x([0-9a-f]+)-0x([0-9a-f]+)/i.exec(s || ''); return m ? [parseInt(m[1], 16), parseInt(m[2], 16)] : null }
+for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+  const a = span(items[i].limits), b = span(items[j].limits)
+  if (!a || !b) throw new Error('every item needs limits "0xLO-0xHI"')
+  if (a[0] < b[1] && b[0] < a[1]) throw new Error(`limits overlap: ${items[i].name} and ${items[j].name}`)
+}
+log(`${items.length} class runs${D ? ', deadline ' + D : ''}: ${names.join(', ')}`)
+phase('Class runs')
+const results = await parallel(items.map(it => () =>
+  agent(prompt(it), { label: it.name, phase: 'Class runs', schema: REPORT, agentType: 'matcher', model: it.model || 'sonnet', ...(it.effort ? { effort: it.effort } : {}) })
+    .then(r => r ? { ...r, name: it.name } : { name: it.name, swaps_lines: [], gate: 'no report (agent stopped or failed)', written: 0, exact: 0, report: '' })))
+return results.filter(Boolean)

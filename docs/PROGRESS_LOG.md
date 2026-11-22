@@ -3216,3 +3216,47 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   the delinker rules and small fixes); tools and fixes as in STATUS; exchange with the lab and scripting answered, R-023..R-026 open.
   STATUS rewritten (59 lines). Open owner question: whether to ask the archive for the 3Space 2 / 2.5 era binaries.
 - **R-027 to the archive** (owner: "Yes"): the 3Space 2 / 2.5 era exes, DLLs and tools (Earthsiege 2 first, debug files if any) as picks, for a one-line pe_triage each.
+
+## 2026-11-22, twenty-second session: handoff check, exchange intake, a parallel class-run workflow, PK blockers
+- **Session start.** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, `PREP: 0 of 486 swaps fail`, 486 files, 0 bytes
+  outside .reloc. STATUS and the handoff read consistently (the three requests the check lists as open to us, A-002, L-001 and L-004, are
+  answered: `docs/EXCHANGE_REQUESTS.md`; their status lines are the other projects' to change).
+- **Exchange (59 new or changed files from the archive).** `exchange_import.py`: 80 archive picks and 13 lab picks copied, 0 with a wrong
+  sha256; export refreshed (69 files, 0 refused); check `--mark`: RESULT OK. Answers taken into `docs/EXCHANGE_REQUESTS.md`: R-025 done (13
+  build exes), R-027 done (29 picks: Earthsiege 1 and 2, CyberStorm patch, Hunter Hunted setup, the Silent Thunder and pinball demos),
+  R-011 (one of the four cut archives is held whole by the archive; three stay wanted), R-015 (the Starsiege writers guide, 26 Word
+  files, lore), R-026 interim (all four deleted repositories are in Software Heritage; tarballs queued).
+  `pe_triage.py data/inbox_picks --csv tables/evidence_inbox.csv`: 82 rows (56 new). 3Space lineage in one line each: ES2 `DBSIM.EXE`
+  Borland (linker 2.25, 1995 RTL), 428-429 RTTI classes, 10-11 shared with retail, 25 source paths; `STDEMO.EXE` (Silent Thunder, 3Space
+  2.5) 217 classes, 28 shared, 48 source paths; `VSHELL.EXE` 217 classes, 11 shared, 60 source paths, built Mar 8 1996. No debug
+  information in any of them. Not followed further (few shared classes; the names they could confirm are engine names Tribes already
+  gives). Open cheap item: list the 28 shared class names of STDEMO.EXE and their source paths (WORK_PACKAGES 4a).
+- **Parallel class runs prepared (owner: "prepare to spin up extra agents to do bulk work"); nothing launched.** New workflow
+  `.claude/workflows/starsiege-classruns.js` (one sonnet `matcher` per class, own `SS_WORK`/`SS_SWAPS`, structured report, limits
+  checked for overlap; the 2026-11-18 workflow `starsiege-timebox` predates the class-run method and stays for partial/member/back-port
+  items). Skill `parallel-run` section 7: items, launch, what differs from a single run (the `check_state` flock and the guard hook on
+  `recon/include`), wrap-up with `accept_run.py`. Items: `recon/notes/classruns_2026-11-22_args.json`, wave 1 = sstimer, escs, sint,
+  camwp, navm, ppsc, joindel, optdel (the owner's class order; `file, at least` ranges together 85,984 B), wave 2 = recdel, waitdel,
+  icdel, hudmgr, vehcust. Briefs made for all 13 (`work/briefs`, regenerate). The workflow file was checked for balanced brackets only
+  (no node here); the harness lists it as a named workflow.
+- **PK blocker solved: Tank::processEvent 0x42f510 (881 B) is in the relink.** `WeaponArrayMountEvent` now declares what retail's vtable
+  0x6b90e8 holds: `DECLARE_PERSISTENT` (getClass 0x49a00c) and `read`, `write`, `pack`, `unpack` out of line (0x49a014, 0x49a070,
+  0x49a170, 0x49a0d8), in `tank_p.h` and `Weapon.h` (one declaration, as ESDestroyEvent). Gate: `PREP: 0 of 487 swaps fail`, `487 recon
+  files swapped in at once ... , 0 of them outside .reloc`, ALL CHECKS PASSED; 45.494% -> 45.526% (1,263,016 B).
+- **PK blocker, new lead, stop rule: the Vehicle `this->manager` reloads (seven functions, about 1.4 KB).** Five variants on setPowered
+  0x46881c: an inline helper that takes the manager as an argument (`f(SimManager *m) { return (EffectManager *)m->findObject(0x15); }`,
+  called `f(manager)`) gives retail's reload at every use and the receiver before the id constant, but keeps the argument in esi (+4 B);
+  a reference parameter gives `lea esi,[ebx+0x44]`, an object parameter `mov esi,ebx`; an inline member wrapper compiles like the direct
+  spelling; a volatile read reloads at retail's size but loads the constant first. So the 1999 source used a helper with the manager
+  as an argument (Tribes' simBase.h has one: the template `findObject(manager, id, (T*)0)`); what puts the argument temporary in eax
+  is open. Row in `tables/blockers.csv` updated; files restored.
+- **Cheap-list item done, result "none": the context test for quirk C10** (new `scripts/probes/c10_context.py`; gate met: the unchanged
+  toolPlugin prints the known state, `tbarCallback` with everything before it removed prints retail's 240 B). Round 1 (one preceding
+  function removed per variant, 16 compiles): only removing `consoleCallback`, the function directly before it, makes `tbarCallback`
+  exact; nothing changes `FlistToolButtons`. Round 2 (the first n of the 27 `HANDLE_CON_CMD` cases kept): the phantom is all (+248 B on
+  the 3-byte `seps`) or nothing, on for n = 2, 7, 10-12, 16, 17, 22-27; one variant (n = 23) adds +8 to `FlistToolButtons` (retail has
+  +64 there). No threshold on the cumulative literal size modulo a power of two separates on from off. Stop rule; C10 in
+  BORLAND_QUIRKS extended; table in `recon/notes/c10_context_2026-11-22.txt`. toolPlugin stays parked (14,459 B waiting).
+- **Figures after the session's check:** 487 swapped files, 1,263,016 B matching (45.526%); second tier 232 functions, 65,538 B (recon
+  files) and 94 twins, 4,973 B. Gate: `PREP: 0 of 487 swaps fail`, `487 recon files swapped in at once ... , 0 of them outside .reloc`,
+  ALL CHECKS PASSED (work/check_full.log, 2026-11-22 11:45).

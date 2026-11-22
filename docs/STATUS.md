@@ -1,26 +1,25 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-22, twenty-first session: StaticShape and Vehicle class runs, delinker rules, five multiplier tools, the lab joins).**
+**State (2026-11-22, twenty-second session: exchange intake, a parallel class-run workflow prepared, PK blockers).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 identical to retail outside `.reloc`, figures below. Both repos committed and bundled, nothing pushed, no agent running. This session
-(PROGRESS_LOG 2026-11-21/22): 44.241% -> 45.494%: StaticShape (3 sonnet runs) and Vehicle (10 runs: files A 0x466f1c-0x47ae00, B, C each
-once), Tank C40 fix, small name/signature fixes; delinker rules (outside communals, keep references: trap 17 solved, shellOpenPlugin
-in); tools `name_conflicts.py`, `names_sizes_sync.py`, `names_from_relink.py`, `stack_width_check.py`, `addr_comment_lint.py`,
-`build_vehicle_config.py` + `lzh_encode.py` (S-004), five permuter passes, `calibrate.retail_sizes()` fixed (funcdiff understated
-functions whose early extent ran long); quirks C41-C53; engine facts for the lab (SCRIPT_FACTS §6). Handoff check 2026-11-22: ALL CHECKS PASSED.
+(PROGRESS_LOG twenty-second): 45.494% -> 45.526%: Tank::processEvent in (WeaponArrayMountEvent declaration); archive drop imported and
+triaged (R-025, R-027 done; `tables/evidence_inbox.csv` 82 rows); **workflow `starsiege-classruns` and its items are ready, not
+launched** (skill `parallel-run` section 7; `recon/notes/classruns_2026-11-22_args.json`: wave 1 = 8 class runs, wave 2 = 5);
+leads recorded at the stop rule: Vehicle manager reloads (a helper with the manager as an argument), C10 (`scripts/probes/c10_context.py`).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **Tokens, not time, are the limit:** stop a puzzle at its stop rule, ONE cheap agent at a time, read tool output as summaries.
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 485 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 10:50, 486 swapped files): PASS, identical outside .reloc
-- from source: 486 files: 1261432 B = 45.47% of game code, 177769 B = 42.44% of game data from source
-- status table: functions: functional 63, lib 701, matching 7251, unstarted 6823
-- status table: BYTES matching: 1262132 of 2774280 reconstructable (45.494%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 486 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-22 11:45, 487 swapped files): PASS, identical outside .reloc
+- from source: 487 files: 1262313 B = 45.50% of game code, 177769 B = 42.44% of game data from source
+- status table: functions: functional 63, lib 701, matching 7252, unstarted 6822
+- status table: BYTES matching: 1263016 of 2774280 reconstructable (45.526%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 230 functions, 65490 B; twins (same shape) 94 functions, 4973 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 232 functions, 65538 B; twins (same shape) 94 functions, 4973 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -33,13 +32,14 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
-   worked and what is left in it: `tables/class_runs.csv`. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
+   worked and what is left in it: `tables/class_runs.csv`. **Parallel run (owner, 2026-11-22: prepare extra agents for bulk work):** on the owner's go, `Workflow starsiege-classruns` with
+   wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
    what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); next: SSTimerSet /
    Damage / ESDamage, ESCSDelegate, StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control). GuiProfilePack: `recon/twins/small01.cpp`.
-2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Cheap: Tank `processEvent` 881 B (a WeaponArrayMountEvent
-   declaration). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
+2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
+   an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
    `applyList`; test: a Borland C++ 5.01, R-007), simVolumetric, toolPlugin (C10). A stuck function: skill "When a function is stuck".
 3. **TW twin integration:** paused as separate runs (28 B per class-A run); twins go in through class runs (brief "Twin code").
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
@@ -52,7 +52,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 The other two projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation` (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
 
 **Exchange (2026-11-22):** four members: the lab (`/home/olli/claude/starsiege-lab`, `from_lab/`, ids L-..) tests in the game (FINDINGS.md,
-LAB_REPORT_<date>.md read in place; tables `tables/from_lab_*`). Open from us: R-025, R-026, R-027 (archive: build exes; the deleted .veh editor; 3Space 2 era binaries),
+LAB_REPORT_<date>.md read in place; tables `tables/from_lab_*`). Open from us: R-026 (archive: the deleted .veh editor, Software Heritage tarballs queued; R-025 and R-027 done 2026-11-22),
 R-023 (scripting `ingame_results.csv` line 335), R-004/R-018..R-022, R-005..R-011/R-015. Exes may be requested via the exchange (owner).
 **Pending owner questions:** (1, deferred by the owner on 2026-11-20: do not raise it until the owner does) a backup location off this disk, then `scripts/backup_data.py DEST`.
 **Owner's decisions 2026-11-21:** class order in Next item 1 confirmed; IDA Free shelved; small-function pilot run (haiku missed: WORK_PACKAGES §4a). 2026-11-21/22: executables may be requested via the exchange; multipliers worked; the original Dynamix VOL tools are already held. 2026-11-22: yes to the 3Space 2 / 2.5 binaries (R-027; triage with pe_triage.py when picks arrive).

@@ -493,3 +493,4 @@ recon/program/code/vehicle_m5a.cpp 467d54 6c5c10
 recon/program/code/vehicle_m5b.cpp 468e78
 recon/program/code/vehicle_m5c.cpp 469530
 recon/program/code/vehicle_m5d.cpp 4690b8
+recon/program/code/tank_p1g.cpp 42f510

@@ -82,3 +82,25 @@ syntax error, fix the file and relaunch; nothing has started at that point.
 - The lead's own rebuild is the verification: do not swap on an agent's word. One gate at the end found no bad line in 12.
 - Notes files in free form are fine for people but not for tools: the brief asks for `0xADDR | name | VERDICT`, and the
   re-check does not trust the verdict anyway.
+
+## 7. Class runs in parallel (S1; workflow `starsiege-classruns`, made 2026-11-22, not yet run)
+The 2026-11-18 workflow above predates the class-run method (brief, sonnet `matcher`, `accept_run.py`). For S1 bulk work use
+`.claude/workflows/starsiege-classruns.js`: one sonnet `matcher` per class, each with its own `SS_WORK`/`SS_SWAPS`, the standing
+rules from `.claude/agents/matcher.md`, no verifier agents (the lead's `accept_run.py` and the relink are the check).
+- **Items** (`recon/notes/classruns_<date>_args.json`: wave 1 = 8 runs in the owner's class order, wave 2 = 5 GUI runs): per class
+  `make_brief.py CLASS` (regenerate: `work/briefs` is not kept), `range` = the brief's `file, at least`, `limits` = its `may reach`
+  clipped at the neighbouring items and swapped files (the script refuses overlapping limits), a new private header and file stem
+  per item. Never two items of one class family or one private header (herc_p.h, tank_p.h, vehicle_p.h, staticShape_p.h runs stay
+  single). Check every path named in `facts` with `ls` before the launch (two were wrong in the first draft).
+- **Before:** both repos clean, the full check passed, `sh tools/backup_repos.sh`, `mkdir -p recon/notes/reports`.
+- **Launch:** `Workflow({ name: "starsiege-classruns", args: { date: "YYYY-MM-DD", items: [...] } })`; `deadline: "HH:MM:SS"` only for
+  a time box (then also the stop timer of section 3). No node on this machine: a syntax error shows at the launch, before any agent starts.
+- **What differs from a single run:** `check_state` is serialised by `flock`, and while any check runs the guard hook refuses writes
+  to `recon/include`; the prompt tells agents to wait and retry and allows three gate runs each. The lead does NOT edit shared
+  headers or run the default check while the run is on (same lock, and a header change invalidates the agents' objects).
+- **Wrap-up (the lead):** for each name `.venv/bin/python -I scripts/accept_run.py NAME --merge > work/accept_NAME.log 2>&1; tail -4`
+  (merges only parts that read 100% and have no UNRESOLVED-AFTER-SWAP); requests from the reports that need a pin or a header
+  change are done one at a time; ONE `tools/check_state --full`; on a failure `relink_triage.py`, then `swap_bisect.py` over the
+  new lines and park or drop the offender; `accept_run.py --post`; then per run the hand steps of the skill `starsiege-only`
+  (reported starts, quirk rows, `tables/class_runs.csv` and `tables/blockers.csv` rows, log entry), commit both repos, backup.
+- **Cost:** the lead cannot see agent tokens; note the owner's usage page before and after and write the difference in the log.

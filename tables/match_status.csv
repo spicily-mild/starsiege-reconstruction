@@ -817,7 +817,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x42ef4c,,class:Tank,72,matching,100.0,0,,integration-relink,0
 0x42ef94,,class:Tank,740,matching,100.0,0,,integration-relink,0
 0x42f278,,class:Tank,664,matching,100.0,0,,integration-relink,0
-0x42f510,,class:Tank,884,unstarted,,0,,,0
+0x42f510,,class:Tank,884,matching,100.0,0,,integration-relink,0
 0x42f884,Tank::Vehicle_vfunc_67,class:Tank,448,unstarted,,0,,,0
 0x42fa44,,class:Tank,152,unstarted,,0,,,0
 0x42fadc,,class:Tank,96,unstarted,,0,,,0
