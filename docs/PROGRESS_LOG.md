@@ -3618,3 +3618,20 @@ what had come in since and what that one missed. Everything below was measured o
   exported skill `starsiege-exchange` in all three until they take the new copy). No owner question is open.
   `NEXT_SESSION_PROMPT.md`: one sentence added (requests are Next item 0, package X1).
 
+
+## 2026-11-22, twenty-sixth session: requests of the other projects (package X1, STATUS Next item 0)
+- Start: `check_state --full` ALL CHECKS PASSED, 487 files, 45.526%.
+- **S-009 answered** from byte-exact code: `SCRIPT_FACTS_FROM_RECON.md` §8 (how `Control::` finds a control: atoi non-zero = tag,
+  else a case-insensitive name, looked up in the client manager's NamedGuiSet / tagged set, first added wins, not found gives ""
+  silently; the getters' two usage lines come from a fall-through into the setters' part) and §9 (`<S#>` and the other text
+  format codes, 0x5b7710).
+- **L-007 part 1** (the container): `scripts/mis_tool.py` dump/build/check; 75 of 75 `.mis` of the retail 1.000 install byte for
+  byte (7,852 objects; groups with their children's names; 37 files end without the last pad byte); `docs/MIS_FORMAT.md`;
+  exported for the lab with `persist_classes_retail.csv` and `lzh_decode.py`. Part 2 (fields per class: position, the pilot)
+  waits for the class runs; the pilot field is not known (stock mission vehicles carry only the skin string).
+- **(c)** exchange import (5 tables changed); **R-021 done** (the lab's 15 rows); two of our claims corrected: §3 "invalid action
+  tag" is in the string pool but nothing references it by address (xref 0 hits); §2 the arrival callback's number is an object
+  id (the lab saw a drop point), our field name "waypoint" is a guess.
+- **For the owner:** §6's `if (x)` reading (the text compared with "True", then `atof`: a non-numeric string is false) stands on
+  byte-exact code (IfStmtNode::execute -> ExprNode::evalFloat; the compiled path's `cplTable` is never filled, so it is dead) and
+  differs from his settled word "all strings return true"; the lab does not test it again. Put to him, not changed.
