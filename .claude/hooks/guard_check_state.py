@@ -18,10 +18,11 @@ GIT_WRITE = {'checkout', 'restore', 'reset', 'stash', 'clean', 'apply', 'am', 'm
 PY_WRITERS = {'write_text', 'write_bytes', 'unlink', 'rename', 'replace', 'remove', 'rmtree', 'move', 'copy', 'copy2', 'copyfile', 'copytree', 'truncate', 'touch'}
 
 
+RECON_REL = True                                 # `include/...` after `cd recon` / `git -C recon` is recon/include (guard_other_projects.py sets False: not its paths)
 def prot(tok, in_recon=False):
     t = tok.strip('\'"')
     if PROT.search(t): return True
-    return in_recon and re.match(r'(\./)?include(/|$)', t) is not None
+    return RECON_REL and in_recon and re.match(r'(\./)?include(/|$)', t) is not None
 
 
 def split_heredocs(cmd):
@@ -160,12 +161,13 @@ def shell_writes(cmd, depth=0):
         if w in ('mv', 'rm', 'rmdir', 'unlink', 'truncate', 'touch', 'chmod', 'chown', 'patch', 'shred') and (anyp or (w in ('mv', 'rm') and parent)):
             return '%s on a protected path' % w
         if w == 'git':
-            j = 0; gdir = in_recon
+            j = 0; gdir = in_recon; cdir = ''
             while j < len(rest) and rest[j].startswith('-'):
-                if rest[j] == '-C' and j + 1 < len(rest): gdir = gdir or rest[j + 1].rstrip('/').endswith('recon'); j += 2
+                if rest[j] == '-C' and j + 1 < len(rest): cdir = rest[j + 1]; gdir = gdir or rest[j + 1].rstrip('/').endswith('recon'); j += 2
                 elif rest[j] == '-c': j += 2
                 else: j += 1
             if j < len(rest) and rest[j] in GIT_WRITE and any(prot(a, gdir) for a in rest[j + 1:]): return 'git %s on a protected path' % rest[j]
+            if j < len(rest) and rest[j] in GIT_WRITE | {'commit', 'add', 'push'} and cdir and prot(cdir): return 'git -C a protected path: %s' % rest[j]   # 2026-11-22: the -C folder itself
         if w.startswith('python') and '-c' in rest and rest.index('-c') + 1 < len(rest):
             r = python_writes(rest[rest.index('-c') + 1])
             if r: return r

@@ -3273,3 +3273,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   under the thread start then ends the process (Windows behaviour, a prediction: exit code 0xC0000005). `ExitProcess` is called only
   from `Phoenix_Assert::process` 0x55b51e and the runtime exit routine 0x6b2158; `TerminateProcess` is not imported. Commands:
   `retdis.py 0x6a6f5c 0xf0`, `xref.py 0x6b3250`, `xref.py 0x6b30a0`. In `docs/SCRIPT_FACTS_FROM_RECON.md`; sent to the lab directly.
+- **Guard hooks fixed on the owner's word (2026-11-22: "Fix the guard hook issues").** `guard_other_projects` no longer refuses
+  `git -C recon checkout <file> include/<header>` (flag `RECON_REL` in the shared `prot()`), and both guards now block a git write
+  whose `-C` folder is a protected path (`git -C <other project> checkout|commit|add|...` passed before). Gate: `hook_test_projects.py`
+  "all 26 as expected" (4 new cases), `hook_test.sh` 10 of 10 and "extended set: 24 of 24", the refused command run live on the clean
+  recon tree ("Updated 0 paths from the index").

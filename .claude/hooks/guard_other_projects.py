@@ -14,6 +14,7 @@ assert src.rstrip().endswith('main()'), 'guard_check_state.py no longer ends wit
 ns = {'__name__': 'guard_other_projects'}
 exec(compile(src.rstrip()[:-len('main()')], 'guard_check_state.py', 'exec'), ns)                   # the functions, without running it
 ns['PROT'] = re.compile('|'.join(inside + exact))
+ns['RECON_REL'] = False                                                                            # 2026-11-22: `git -C recon checkout include/x.h` is our own repo
 ns['PARENTS'] = {'/mnt/c', '/home/olli', '/home/olli/claude', '~', '/'}
 ns['OLD'] = re.compile(r"sed\s+-i|>\s*\S*starsiege|\b(cp|mv|tee|rm|rsync)\b|open\([^)]*[\x27\x22][wa]|\.write\(|git (checkout|restore|clean)")
 ns['main']()

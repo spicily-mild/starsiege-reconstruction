@@ -28,6 +28,10 @@ CASES = [
  ('pass',  'Edit tool in this repo',             edit(root + '/docs/STATUS.md')),
  ('pass',  'Edit tool in our exchange folder',   edit('/mnt/c/starsiege_exchange/from_reconstruction/REQUESTS.md')),
  ('pass',  'an ordinary command',                bash('git status --short | head -5')),
+ ('pass',  'git checkout in our own recon repo',  bash('git -C recon checkout program/code/vehicle_m5.cpp include/vehicle_p.h')),
+ ('block', 'git checkout inside another project', bash('git -C /home/olli/claude/starsiege-preservation checkout docs/x.md')),
+ ('block', 'git commit inside another project',   bash('git -C /home/olli/claude/starsiege-scripting/starsiege commit -am x')),
+ ('pass',  'git log of another project',          bash('git -C /home/olli/claude/starsiege-preservation log --oneline -3')),
 ]
 bad = 0
 for want, name, call in CASES:
