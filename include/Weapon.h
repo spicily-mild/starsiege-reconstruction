@@ -336,11 +336,18 @@ public:
 
 // The event that puts a weapon on a mount (type 0x44a; retail RTTI: WeaponArrayMountEvent 40 B, base SimEvent, read/write/unpack in
 // the next file part). Only the fields; weaponType 0 takes the weapon off.
+// retail 1.000 (vtable 0x6b90e8, 2026-11-22): the class overrides getClass, read, write, pack and unpack (the functions are in the
+// Weapon file, 0x49a00c-0x49a1b4), so the 1999 declaration had DECLARE_PERSISTENT and the four out of line, as ESDestroyEvent.
 class WeaponArrayMountEvent : public SimEvent
 {
 public:
    int   mount;                          // +0x20
    int   weaponType;                     // +0x24
+   DECLARE_PERSISTENT(WeaponArrayMountEvent);                             // slot 5 getClass, retail 0x49a00c
+   Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, retail 0x49a014
+   Persistent::Base::Error write(StreamIO &sio, int version, int user);   // slot 1, retail 0x49a070
+   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);     // slot 6, retail 0x49a170
+   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);   // slot 7, retail 0x49a0d8
 };
 
 // The query that sets a weapon on a mount (type 0x492); the old weapon comes back in `old`.

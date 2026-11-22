@@ -1,0 +1,138 @@
+{
+ "_note": "Arguments for the workflow starsiege-classruns (parallel S1 class runs). wave1.items go to Workflow args as they are; wave2_items after wave 1 was accepted (regenerate the briefs with make_brief.py first: work/ is not kept). Made 2026-11-22 from scripts/make_brief.py file-extent hints; limits are disjoint.",
+ "wave1": {
+  "date": "2026-11-22",
+  "items": [
+   {
+    "name": "sstimer",
+    "what": "the classes SSTimerSet (FullSet, DoubleSet, FixedSet), Damage and ESDamage",
+    "range": "0x4619d8-0x464c44",
+    "limits": "0x461748-0x465474",
+    "brief": "work/briefs/SSTimerSet_FullSet.md",
+    "header": "ssTimerSet_p.h",
+    "stem": "ssTimerSet",
+    "facts": "Smaller SSTimerSet class runs lie just before the range (0x461790-0x4620b8): they may be the same 1999 file or its own. The class run ShieldState starts at 0x465474 (not yours). 51 of the functions are small; start with the event classes and their TaggedClass blocks."
+   },
+   {
+    "name": "escs",
+    "what": "the class ESCSDelegate (the Starsiege client/server delegate, base CSDelegate) and ESCSDelegate::Net",
+    "range": "0x45c838-0x460a44",
+    "limits": "0x45c838-0x460cc4",
+    "brief": "work/briefs/ESCSDelegate.md",
+    "header": "esCSDelegate_p.h",
+    "stem": "esCSDelegate",
+    "facts": "The Tribes sibling is tribes/program/code/FearCSDelegate.cpp (same base, recon/include/netCSDelegate.h is the swapped base header: read it, do not edit it). 16.9 KB is more than one run usually finishes: work in address order from the file start, the small functions first where they form a contiguous part, and list what is unwritten."
+   },
+   {
+    "name": "sint",
+    "what": "the class StaticInterior and the OneShotScoper class beside it",
+    "range": "0x457854-0x458e48",
+    "limits": "0x457720-0x459218",
+    "brief": "work/briefs/StaticInterior.md",
+    "header": "staticInterior_p.h",
+    "stem": "staticInterior",
+    "facts": "The StaticShape file ends at 0x457720 (its end block is reconstructed in recon/program/code/staticShape*.cpp and staticShape_p.h: read them for the sibling spelling of persist, inspect and net functions; do not edit them). OneShotScoper (vtable users 0x458644-0x458e00) may be a second 1999 file."
+   },
+   {
+    "name": "camwp",
+    "what": "the classes SimCameraWaypoint, SimCameraPathRep and SimCameraPathGroup",
+    "range": "0x48d53c-0x4909f8",
+    "limits": "0x48cea4-0x4909f8",
+    "brief": "work/briefs/SimCameraWaypoint.md",
+    "header": "simCameraWaypoint_p.h",
+    "stem": "simCameraWaypoint",
+    "facts": "The class run SimCameraFly (0x48b5a8-0x48d53c) precedes the range and is nobody's in this run: only its tail from 0x48cea4 is inside your limits, in case the file starts there. 82 functions, none above 524 B: several small classes with TaggedClass blocks, probably more than one 1999 file."
+   },
+   {
+    "name": "navm",
+    "what": "the classes ESNavMarker, ESNavMarkerEvent and Footprints (Footprints::Image)",
+    "range": "0x48840c-0x48b5a8",
+    "limits": "0x4882e8-0x48b5a8",
+    "brief": "work/briefs/ESNavMarker.md",
+    "header": "esNavMarker_p.h",
+    "stem": "esNavMarker",
+    "facts": "Probably three 1999 files: ESNavMarker from 0x48840c (TaggedClass block near 0x489994), ESNavMarkerEvent 0x489474-0x489974, Footprints 0x4899b8-0x48b4d0 (two functions above 1 KB, one of 3,684 B: leave that one for last). SimCameraFly starts at 0x48b5a8 (not yours)."
+   },
+   {
+    "name": "ppsc",
+    "what": "the class PlayerPacketStreamClient (with its Net descriptor and DummyScopeObject)",
+    "range": "0x419a80-0x41ab38",
+    "limits": "0x419a80-0x41b64c",
+    "brief": "work/briefs/PlayerPacketStreamClient.md",
+    "header": "playerPacketStream_p.h",
+    "stem": "playerPacketStream",
+    "facts": "The Tribes sibling is tribes/program/code/FearPlayerPSC.cpp (class PlayerPSC) with the base in tribes/darkstar/Sim/inc/netPacketStream.h. A vtable user of the class sits at 0x41b3ec, beyond the hint: the file probably reaches it. The Starsiege PlayerManager file starts at 0x41b64c (reconstructed in recon/program/code/PlayerManager_*.cpp; not yours)."
+   },
+   {
+    "name": "joindel",
+    "what": "the class SimGui::JoinDelegate (the join-game screen) with GuiPhoneScrollList and GuiPlayerScrollList",
+    "range": "0x53542c-0x537ea8",
+    "limits": "0x53517c-0x538444",
+    "brief": "work/briefs/SimGui_JoinDelegate.md",
+    "header": "joinDelegate_p.h",
+    "stem": "joinDelegate",
+    "facts": "A GUI class file ends with nine 8-byte Responder thunks and a 252-byte block. The Recruit/Host delegate file lies before the range (a later run): 0x53517c-0x53542c is inside your limits only in case your file starts there. The 1999 GUI scripts in data/extract name the controls; the base class is in tribes/darkstar/SimGui/inc/simGuiDelegate.h, and the Tribes GUI classes tribes/program/code/FearGui*.cpp show the style of list and controller classes."
+   },
+   {
+    "name": "optdel",
+    "what": "the class SimGui::OptionsDelegate (the options screen)",
+    "range": "0x538444-0x53a82c",
+    "limits": "0x538444-0x53b188",
+    "brief": "work/briefs/SimGui_OptionsDelegate.md",
+    "header": "optionsDelegate_p.h",
+    "stem": "optionsDelegate",
+    "facts": "The constructor is at 0x538444 (first vtable user): the file probably starts there. A swapped file starts at 0x53b188. A GUI class file ends with nine 8-byte Responder thunks and a 252-byte block. Many preference names appear as strings: the 1999 scripts (grep $pref::) name the members."
+   }
+  ]
+ },
+ "wave2_items": [
+  {
+   "name": "recdel",
+   "what": "the classes SimGui::RecruitDelegate and SimGui::HostDelegate",
+   "range": "0x530b24-0x53542c",
+   "limits": "0x530a28-0x53542c",
+   "brief": "work/briefs/SimGui_RecruitDelegate.md",
+   "header": "recruitDelegate_p.h",
+   "stem": "recruitDelegate",
+   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc)."
+  },
+  {
+   "name": "waitdel",
+   "what": "the classes SimGui::WaitRoomDelegate and RecPlayerDelegate",
+   "range": "0x53bbac-0x53f1f0",
+   "limits": "0x53bbac-0x53f2ec",
+   "brief": "work/briefs/SimGui_WaitRoomDelegate.md",
+   "header": "waitRoomDelegate_p.h",
+   "stem": "waitRoomDelegate"
+  },
+  {
+   "name": "icdel",
+   "what": "the class SimGui::InputConfigDelegate",
+   "range": "0x547b64-0x54a95c",
+   "limits": "0x547b4c-0x54aaa4",
+   "brief": "work/briefs/SimGui_InputConfigDelegate.md",
+   "header": "inputConfigDelegate_p.h",
+   "stem": "inputConfigDelegate",
+   "facts": "recon/include/inputConfig.h and recon/program/code/inputConfig.cpp (the InputConfig plugin, swapped) are the sibling: read, do not edit."
+  },
+  {
+   "name": "hudmgr",
+   "what": "the class SimGui::HudManager and Hud::HudLayout",
+   "range": "0x508aa0-0x50a548",
+   "limits": "0x507f60-0x50a548",
+   "brief": "work/briefs/SimGui_HudManager.md",
+   "header": "hudManager_p.h",
+   "stem": "hudManager",
+   "facts": "recon/include/simGuiHud.h and simGuiHud2.h are swapped HUD headers: read, do not edit."
+  },
+  {
+   "name": "vehcust",
+   "what": "the class SimGui::GuiVehCustController (vehicle customisation screen) and GuiStatusDisp",
+   "range": "0x4ee97c-0x4f2838",
+   "limits": "0x4ee64c-0x4f2838",
+   "brief": "work/briefs/SimGui_GuiVehCustController.md",
+   "header": "vehCustController_p.h",
+   "stem": "vehCustController"
+  }
+ ]
+}

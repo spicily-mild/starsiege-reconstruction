@@ -1,0 +1,48 @@
+# C10 context probe, 2026-11-22 (scripts/probes/c10_context.py; toolPlugin.cpp; targets tbarCallback 0x5a0f18 retail 240 B frame 0xc, FlistToolButtons 0x5a17ac retail frame 0x54)
+## round 1: one preceding function removed per variant
+unchanged                          tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::getMainWindow (45-55) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::init (59-94)          tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::startFrame (98-101)   tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::endFrame (105-150)    tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::~ToolPlugin (154-156) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-*ToolPlugin::consoleCallback (160 tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::tbarCallback (201-225 tbarCallback: - | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::checkMainCanvas (229- tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::resultCheck (241-259) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::Checkparams (263-271) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::WindowCheck (275-285) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::ButtonCheck (290-304) tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::ShowToolWindowAll (30 tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::FnewToolWindow (346-3 tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-ToolPlugin::FnewToolStrip (399-44 tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-all before ToolPlugin::tbarCallba tbarCallback: 240 B DIFF add    esp,0xffffffec | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+## round 2: consoleCallback's HANDLE_CON_CMD case lines removed from line N to 192 (N = 165 keeps 0 cases, 192 keeps 26)
+unchanged                          tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 165-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 166-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 167-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 168-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 169-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 170-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 171-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 172-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 173-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 174-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 175-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 176-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 177-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 178-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 179-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 180-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 181-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 182-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 183-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 184-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 186-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 187-192                     tbarCallback: 240 B EXACT  | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 188-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 189-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffe4
+-lines 190-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 191-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
+-lines 192-192                     tbarCallback: 270 B DIFF add    esp,0xfffffefc | FlistToolButtons: 252 B DIFF add    esp,0xffffffec
