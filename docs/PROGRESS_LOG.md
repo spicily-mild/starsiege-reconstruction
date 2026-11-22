@@ -3209,3 +3209,4 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   (a goal). For the reconstruction its formats add nothing the Tribes source does not define. Its support table points to four
   repositories by the same author (a Starsiege .veh editor, a mission extractor, two VOL extractors) that are gone from GitHub: request
   R-026 to the archive to find copies (the .veh editor would cross-check our VEHICLE_CONFIG_FORMAT layout).
+- R-026 narrowed (owner: the original Dynamix VOL tools are in our installs): we hold vt.exe/extract.exe (1999-01-27, Borland, in the 1.003/1.004 patches), VTLIST.EXE and the ZEDs VT.EXE (TOOLCHAIN.md: Tribes debug configuration); VXTool.exe is a 1999 Visual Basic community tool. The archive's search now puts the .veh editor and the mission extractor first.
