@@ -536,3 +536,33 @@ addr,name,confidence,evidence
 0x4646d0,ESDamage::writeStates,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
 0x4646f0,ESDamage::readStates,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
 0x464710,ESDamage::setStates,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x45c800,ESCSDelegate::getClass,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45c838,ESCSDelegate::processArguments,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45c8a0,ESCSDelegate::onConnectionRequested,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45cd58,ESCSDelegate::addStreamClients,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45ce20,ESCSDelegate::playDemo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45cecc,ESCSDelegate::sendConnectInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45d5c8,ESCSDelegate::onConnectionAccepted,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45dff8,ESCSDelegate::useLoopbackPrefs,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45e084,ESCSDelegate::restorePrefs,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45e0cc,ESCSDelegate::simConnect,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45e444,ESCSDelegate::simDisconnect,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45e4b0,ESCSDelegate::onGhostAlwaysDone,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45e57c,ESCSDelegate::onAdd,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45e8e0,ESCSDelegate::onConnectionRejected,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45ea20,ESCSDelegate::onConnectionError,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45eb44,ESCSDelegate::onConnectionDropped,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45eed0,ESCSDelegate::onGameInfoPacket,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45f380,ESCSDelegate::writeGameInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45f6c8,ESCSDelegate::readGameInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45fa54,ESCSDelegate::gotGameInfo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45fb84,ESCSDelegate::getGameInfo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45fbf8,ESCSDelegate::gotPingInfo,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x45fdf8,ESCSDelegate::getPingInfo,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x45ff3c,ESCSDelegate::gotMasterServer,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x460350,expireBans,30,exact recon (recon/program/code/esCSDelegate_p3.cpp); guess from retail use
+0x4603c8,findBan,30,exact recon (recon/program/code/esCSDelegate_p3.cpp); guess from retail use
+0x46040c,ESCSDelegate::findTransport,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x460454,ESCSDelegate::activateTransport,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x4604cc,ESCSDelegate::serverPingTimeout,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
+0x4605e4,ESCSDelegate::~ESCSDelegate,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use

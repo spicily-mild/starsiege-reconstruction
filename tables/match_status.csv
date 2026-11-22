@@ -1500,9 +1500,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x46009c,ESCSDelegate::Net::CSDelegate_vfunc_37,class:ESCSDelegate+ESCSDelegate::Net,228,unstarted,,0,,,0
 0x460180,,class:ESCSDelegate+ESCSDelegate::Net,312,unstarted,,0,,,0
 0x4602b8,,class:ESCSDelegate+ESCSDelegate::Net,152,unstarted,,0,,,0
-0x460350,,class:ESCSDelegate+ESCSDelegate::Net,120,unstarted,,0,,,0
-0x4603c8,,class:ESCSDelegate+ESCSDelegate::Net,68,unstarted,,0,,,0
-0x46040c,,class:ESCSDelegate+ESCSDelegate::Net,72,unstarted,,0,,,0
+0x460350,,class:ESCSDelegate+ESCSDelegate::Net,120,matching,100.0,0,,integration-relink,0
+0x4603c8,,class:ESCSDelegate+ESCSDelegate::Net,68,matching,100.0,0,,integration-relink,0
+0x46040c,,class:ESCSDelegate+ESCSDelegate::Net,72,matching,100.0,0,,integration-relink,0
 0x460454,,class:ESCSDelegate+ESCSDelegate::Net,120,unstarted,,0,,,0
 0x4604cc,ESCSDelegate::serverPingTimeout,class:ESCSDelegate+ESCSDelegate::Net,280,unstarted,,0,,,0
 0x4605e4,ESCSDelegate::~ESCSDelegate,class:ESCSDelegate+ESCSDelegate::Net,76,unstarted,,0,,,0

@@ -3670,3 +3670,11 @@ what had come in since and what that one missed. Everything below was measured o
   doc_refs' three hits are not faults (START_HERE.md is planned for Z1, capture_manifest.csv is an exchange name, functions.csv a
   pipeline output in work/).
 - **L-007:** `mis_tool.py` `"file"` for SimVolume (0x14) and SimTerrain v3 (0x44): 154 + 75 names, editable; 75 of 75 still SAME.
+- **Class run `escs`** (ESCSDelegate, one sonnet matcher, after the handoff on the owner's word): file 0x45c838 to the descriptor blocks
+  near 0x460b60; 34 of 44 functions written, 17 exact. `esCSDelegate_p3.cpp` 0x460350 (expireBans, findBan, findTransport, 260 B)
+  swapped: check_state --full ALL CHECKS PASSED, 490 files, 45.661%. `esCSDelegate_p2.cpp` 0x45fa54 (932 B, exact) needs the communal
+  pins `@$xt$8StreamIO 460b60` and `@$xt$9BitStream 460ae4` (find_pins.py agrees); with them even the stage-3 delinked relink differs
+  (120,013 B) and M4+ by 1.3 MB: reverted (pins and line), blockers.csv row, a toolchain question. Behaviour for the scripting project:
+  `SCRIPT_FACTS` §11 (connect packet, rejections, accept reply, query and ping packets; the community ping layout agrees, the code adds
+  the 0xfd header and the counts). Lead's slip the same hour: a stray `git reset --soft HEAD~1` undid the AFTER_RECONSTRUCTION commit;
+  its change was still staged and was committed again (59b5991), nothing lost.

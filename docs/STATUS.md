@@ -1,9 +1,9 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-22, end of the twenty-sixth session: requests S-009 and L-007 answered (L-007 in part), cheap items, one class run: SSTimerSet whole and Damage part 1 swapped).**
+**State (2026-11-22, end of the twenty-sixth session: requests S-009 and L-007 answered (L-007 in part), cheap items, two class runs: SSTimerSet whole, Damage part 1 and ESCSDelegate part 3 swapped).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
-`PREP: 0 of 489 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
-This session (PROGRESS_LOG twenty-sixth): S-009 answered (`SCRIPT_FACTS` §8-9); `scripts/mis_tool.py` for the lab (75 of 75 `.mis` byte for byte, places of 4,226 objects, vehicles with pilot id); R-021 closed, two claims corrected, R-028 to the lab (the `if (x)` test, owner's word); 713 carried names replaced from the relink; Silent Thunder classes; T1 closed; class run `sstimer`: ssTimerSet.cpp and esDamage_p1.cpp swapped (vehicle headers now name the damage object Damage/ESDamage).
+`PREP: 0 of 490 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
+This session (PROGRESS_LOG twenty-sixth): S-009 answered (`SCRIPT_FACTS` §8-9); `scripts/mis_tool.py` for the lab (75 of 75 `.mis` byte for byte, places of 4,226 objects, vehicles with pilot id); R-021 closed, two claims corrected, R-028 to the lab (the `if (x)` test, owner's word); 713 carried names replaced from the relink; Silent Thunder classes; T1 closed; class run `sstimer`: ssTimerSet.cpp and esDamage_p1.cpp swapped (vehicle headers now name the damage object Damage/ESDamage); class run `escs`: esCSDelegate_p3 swapped, p2 waits for a pin fix (toolchain question, blockers.csv); TWO-NAMES fixes prepared in `recon/notes/two_names_plan_2026-11-22.md` (three ready to apply).
 Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C:\CB3` beside `C:\BC5` and retail is the stock 5.02 (`TOOLCHAIN.md`); `scripts/probes/source_check.py FILE` is the second oracle for stuck functions; **the two traces and L-007 are NOT done** (Next item 0); workflow `starsiege-classruns` is ready, not launched (`recon/notes/classruns_2026-11-22_args.json`); lead at the stop rule: Vehicle manager reloads.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
@@ -11,13 +11,13 @@ Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 488 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 18:09, 489 swapped files): PASS, identical outside .reloc
-- from source: 489 files: 1265790 B = 45.62% of game code, 180565 B = 43.11% of game data from source
-- status table: functions: functional 65, lib 701, matching 7287, unstarted 6787
-- status table: BYTES matching: 1266496 of 2774280 reconstructable (45.651%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 489 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-22 18:52, 490 swapped files): PASS, identical outside .reloc
+- from source: 490 files: 1266048 B = 45.63% of game code, 180565 B = 43.11% of game data from source
+- status table: functions: functional 65, lib 701, matching 7290, unstarted 6784
+- status table: BYTES matching: 1266756 of 2774280 reconstructable (45.661%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 232 functions, 65538 B; twins (same shape) 90 functions, 4309 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 245 functions, 69491 B; twins (same shape) 90 functions, 4309 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -33,7 +33,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
    worked and what is left in it: `tables/class_runs.csv`. **Parallel run: waits (owner, 2026-11-22: "Wait for parallel run for now"; do not raise it).** When he calls it: `Workflow starsiege-classruns` with
    wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
-   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); next: ESCSDelegate (ping reply hint: PROGRESS_LOG 2026-11-22, "Check the rest"), StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
+   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); ESCSDelegate worked 2026-11-22 (p3 swapped; p2 waits for a pin fix, blockers.csv); next: StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control). GuiProfilePack: `recon/twins/small01.cpp`.
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts

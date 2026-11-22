@@ -278,3 +278,41 @@ part**, in the order the parts were built from the vehicle's data:
   `unknown` (IDSTR_UNKNOWN 00130167, Gui.Strings.cs).
 - A second routine beside it (0x46375c) builds a "   contains: armor , <part> , ..." text for each part but prints nothing and
   nothing calls it in retail 1.000 (xref: 0 callers): no command shows that list.
+
+
+## 11. Joining a server, server queries and the ping reply (ESCSDelegate, 2026-11-22, class run escs)
+
+Read from the ESCSDelegate code 0x45c838-0x460a44 (Tribes counterpart FearCSDelegate; names are guesses). **Not all of it is byte-exact
+yet** (17 of 44 functions exact, 3 in our relink: findTransport, expireBans, findBan); the rest is our reading of the retail code, as
+behaviour. The community's ping-reply layout (darkstar-query-go) agrees with the code on "es3a", the status bits from bit 0
+(password, dedicated, drop-in, mission started, dynamix, wonnet), the 10-byte version and the host name; the code shows the
+header byte 0xfd and the player and max-player counts beside it.
+Connection protocol (server answers a client's connect request; "es3a" is the 4-byte tag, "V 001.000r" the version string):
+- Client connect request (simConnect, packet through DNet connect): "es3a" (4 raw bytes), version string, $client::Password (max 22 chars), a flag +
+  (when $client::Vehicle names a saved vehicle: 8-bit size and the vehicle bytes), then three bytes: number of vehicle definitions, weapon definitions,
+  component definitions, then $client::Name and $client::SquadName (max 22 chars, "no name" when unset), $client::Team (byte, default 0),
+  $client::autoDrop (flag, default true). A LOOPBACK address switches $pref::PacketRate/PacketSize to $pref::LoopbackPacketRate (30) / LoopbackPacketSize (1024)
+  until onGhostAlwaysDone restores them.
+- Server rejects (rejection text shown in Error.dlg): not a server; wrong tag; wrong version; server full ($server::MaxPlayers reached);
+  "Invalid Password" (skipped for addresses starting "COM"); "no drop in progress" ($server::DropInProgress false and the mission started); a different
+  number of vehicle/weapon/component definitions; a banned address ("You have been banned from this server for %d minutes.").
+- Accept reply: manager ids, mission name, $server:: limits (MaxPlayers default 8, SpawnLimit, FragLimit, TimeLimit clamped to 1-1440 min, TechLevelLimit,
+  CombatValueLimit, MassLimit, TeamCombatValueLimit, TeamMassLimit as floats), TeamPlay, DropInProgress, AllowMixedTech, the team mask
+  (AllowTeamRed 4, Yellow 1, Blue 2, Purple 8; 0xf without team play), FactoryVehOnly, map view offset (-4096, 4096), the hostility table, then one allowed flag
+  per vehicle/component/weapon definition sorted by id (restricted vehicle ids 0x1d 0x28 0x2a-0x2d 0x85 0x86 0x89 0x8a are forced off on the client).
+- Console variables set/read: Dlg::Error / $Dlg::Error (error text), Gui::OnErrScreen (a script evaluated on rejection), $Gui::PlayingDemo,
+  $Gui::LoadedSavedVehicle, $Gui::RebuildMap, Gui::AllStaticsGhosted, $Gui::ServerCreated, $Gui::AbortCampaign, recorderFileName (a recording stream when set;
+  reset to "" on accept), Version (defaults to the version string), $Inet::Master1..3 (master servers, polled in turn on a ping timeout).
+- Script text evaluated: cdAudioStop(); clientCursorOff(); clientCursorOn(); GoToShellRes(); InitQuickChat(); deleteServer(); missionObjStatus() (the result
+  "ALL_COMPLETED" with a debrief cinematic starts the pre-debrief playback), setHudTimer(-1,1,"",1) .. (...,3) when the ghosts are done.
+- Query packets (onGameInfoPacket): 3-byte 'p'/'r' probes are answered with 'q'/'s' + the two bytes + 'r', "Starsiege", the version, host name ($server::HostName
+  or the "no name" string, 22 chars), flags (password, dedicated, drop-in, mission started), player count, max players, team play; 'r' adds mission, CPU speed
+  (2 bytes), factory-only, mixed tech, limits and as many (name, team) pairs as fit in 1400 bytes.
+- Game info packets (getGameInfo/gotGameInfo): "es3a", version, host name, game type 1, mission, status flags (bit 0 password, 1 dedicated, 2 drop-in,
+  3 mission started, 4 $server::dynamix, 5 $server::wonnet), CPU speed, mode byte (2 team play, else 1), limits, players (name, team, vehicle id).
+  Ping reply (getPingInfo): 0xfd, player and max counts, name area "es3a" + status byte (same bits) + 10-byte version + 16-char host name.
+- kick(playerId, reason): server only ("not a server" otherwise); sends the reason (default text when empty) in the disconnect and removes the player;
+  the non-virtual 0x460180 additionally bans the stream's address for the given minutes (negative minutes: nothing). No caller of 0x460180 was found
+  (xref: 0 hits): it is reached from a table or a script handler of another file.
+- gotMasterServer: the master's first packet carries its newest version string in the message of the day; a newer one shows the "newer version" priority message,
+  and the rest of the message (after the 10-byte version) is shown with "Message of the day from <master>".
