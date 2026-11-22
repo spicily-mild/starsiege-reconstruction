@@ -25,6 +25,7 @@ Part 2 (2026-11-22): StaticShape, Turret (Euler form) and SimMarker, SimDropPoin
 bytes of "data", so editing the position there moves the object. Herc, Tank, Flyer get "vehicle": {vehicle_id, position, heading (radians), skin, pilot, veh_file}, read from the LZH-compressed
 Vehicle record (Vehicle::read 0x481388, version 6); "pilot" is the pilot id (Vehicle::loadAIData 0x47b0bc: 1-15 the stock
 DatPilot ids, others a Pilot the mission's .cs defines, -1 none); build re-encodes only an edited vehicle.
+SimVolume and SimTerrain get "file" (the volume file, e.g. Mars.Sim.vol; the terrain's .ted file); build writes it back.
 Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
@@ -53,6 +54,23 @@ def get_place(cls, d):
         return {'kind': 'matrix', 'position': list(struct.unpack_from('<3f', d, 0x3c)),
                 'matrix': list(struct.unpack_from('<9f', d, 0x18))}
     return None
+
+# File names (2026-11-22, L-007): SimVolume::read (byte-exact Tribes form) = the base data (0x14 B), then readSTString (u8 length,
+# the bytes) = the volume file; SimTerrain::read version 3 = the base data, context, visibility and detail (fixed sizes), then the
+# .ted file name at 0x44 the same way. Checked on all 75 retail files (154 volumes, 75 terrains).
+FILE_AT = {'SimVolume': 0x14, 'SimTerrain': 0x44}
+
+def get_file(cls, d):
+    at = FILE_AT.get(cls)
+    if at is None or len(d) <= at or at + 1 + d[at] > len(d): return None
+    s = d[at + 1:at + 1 + d[at]]
+    if not s or not all(32 <= c < 127 for c in s): return None
+    return s.decode('latin-1')
+
+def put_file(cls, d, name):
+    at = FILE_AT[cls]; s = name.encode('latin-1')
+    if len(s) > 255: raise SystemExit('file name longer than 255 bytes: %r' % name)
+    return d[:at] + bytes([len(s)]) + s + d[at + 1 + d[at]:]
 
 VEHICLES = ('Herc', 'Tank', 'Flyer')
 
@@ -156,6 +174,8 @@ class Parser:
                 node['data'] = body[4:].hex()
                 pl = get_place(cls, body[4:])
                 if pl: node['place'] = pl
+                fn = get_file(cls, body[4:])
+                if fn is not None: node['file'] = fn
                 if cls in VEHICLES:
                     v = vehicle_view(body[4:])
                     if v: node['vehicle'] = v
@@ -214,6 +234,7 @@ def build_obj(n, parent_named=False):
             d = bytes.fromhex(n.get('data', ''))
             if 'place' in n: d = put_place(d, n['place'])
             if 'vehicle' in n: d = vehicle_put(d, n['vehicle'])
+            if 'file' in n: d = put_file(n['class'], d, n['file'])
             body += d
     else:
         body = bytes.fromhex(n.get('data', ''))

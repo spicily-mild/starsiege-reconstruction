@@ -3669,3 +3669,4 @@ what had come in since and what that one missed. Everything below was measured o
   0x469938; Vehicle::setCloaked for 0x468690 as vehicleOrders.h has it; all guesses); check_state --full ALL CHECKS PASSED, 489 files.
   doc_refs' three hits are not faults (START_HERE.md is planned for Z1, capture_manifest.csv is an exchange name, functions.csv a
   pipeline output in work/).
+- **L-007:** `mis_tool.py` `"file"` for SimVolume (0x14) and SimTerrain v3 (0x44): 154 + 75 names, editable; 75 of 75 still SAME.

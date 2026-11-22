@@ -35,7 +35,11 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
   `Pilot` objects the scripts define (WAR_Martian_Standoff: its vehicles carry 28 and 29, the ids of the two `Pilot` blocks in
   its `.cs`). **0 is the most common value (462 of 755)**: no `Pilot` has id 0, so such a vehicle gets no pilot record, which is
   most likely what the mission editor leaves (a guess; a lab run settles it). Retail counts: -1 x11, 0 x462, 16-30 x273, 50-52 x9.
-- **Not decoded yet:** the rest of the five classes' data above, and the data of the other classes. Herc, Tank and Flyer data is an LZH
+- **File names:** `"file"` for SimVolume (data 0x14: u8 length and the name, e.g. `Mars.Sim.vol`, `DM_City_on_the_Edge.ted.vol`;
+  SimVolume::read, byte-exact) and SimTerrain (version 3, data 0x44: the terrain file, e.g. `DM_City_on_the_Edge.ted.dtf`; SimTerrain::read,
+  byte-exact): 154 volumes and 75 terrains; `build` writes an edited name back (any length up to 255; the sizes around it follow).
+  A built mission still has to name files the game has (the lab's rule: no `.ted.vol` is changed or copied).
+- **Not decoded yet:** the rest of these classes' data, StaticInterior and SimTrigger (with their class runs), and the other classes. Herc, Tank and Flyer data is an LZH
   stream holding the Vehicle record (`lzh_decode.py`; the start of it: `decode_vehicle_config.py`); the stock mission vehicles
   carry one string in it, the skin bitmap name. **Which field is the pilot is not known yet**: the Vehicle record has an optional
   name and two other strings, all empty except the skin in the stock files.
