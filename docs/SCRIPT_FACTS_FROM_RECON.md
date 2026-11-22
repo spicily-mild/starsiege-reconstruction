@@ -148,3 +148,7 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     0x64f947). The read walks outside the texture. So the client was drawing in SOFTWARE mode when it crashed; whether the crash
     belongs to the software renderer can be tested by running the same ramp with the OpenGL or Glide renderer. (Exe from from_lab,
     sha256 7dde1c9c..., kept in data/inbox_picks/from_lab/; never run here.)
+  - *1.003r is retail plus community patches at run time:* the lab's installs load `mem.dll`, which is **MemStar** (2021 community
+    DLL, "Copyright (C) 2021 Starsiege Players Community", initial versions by NoFix and floodyberry; MSVC 14.28, 2021-07-01). It
+    changes the game while it runs, so a difference between 1.003r and 1.000 seen in the lab (setPilotId with ids 1..15,
+    appendSearchPath) may come from MemStar rather than from the exe. A 1.003r result without mem.dll loaded would tell them apart.

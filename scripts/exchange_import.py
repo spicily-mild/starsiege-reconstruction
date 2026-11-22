@@ -11,7 +11,7 @@ It first runs scripts/exchange_check.py; a drop with errors is not imported. The
                   command_calls.csv, callbacks.csv, ingame_results.csv, docs_checked.csv -> tables/from_scripting_<name>
   from_lab        ingame_results.csv, callback_order.csv -> tables/from_lab_<name> (FINDINGS.md, LAB_REPORT_*.md, RUNS.md: read in place)
   from_archive    manifest.csv             tables/build_provenance.csv (our identified builds and holdings found in it by sha256)
-                  picks.csv + picks/       files copied to data/inbox_picks/from_archive/ after a sha256 check (never run);
+                  picks.csv + picks/       files copied to data/inbox_picks/from_archive/ (from_lab: .../from_lab/) after a sha256 check (never run);
                                            identify them with pe_triage.py (skill `evidence-intake`)
 Everything taken in is evidence with a confidence, not truth. Afterwards: exchange_check.py --me reconstruction --mark, answer the
 open requests, rerun export_for_agents.py.
@@ -103,21 +103,22 @@ def main():
         rows = rd(p); new = [x for x in rows if x['sha256'] not in hs]
         did.append('build_candidates.csv: %d rows, %d not held here -> tables/from_archive_build_candidates.csv (ask for those as picks)' % (len(rows), len(new)))
         if not dry: open('tables/from_archive_build_candidates.csv', 'wb').write(open(p, 'rb').read().replace(b'\r\n', b'\n'))
-    p = find(A, 'picks.csv')
-    if p:
-        dst = 'data/inbox_picks/from_archive'; n = bad = 0
-        for x in rd(p):
-            f = os.path.join(os.path.dirname(p), x['file'].replace('\\', '/'))
-            if not os.path.isfile(f): f = os.path.join(A, 'picks', os.path.basename(x['file']))
-            if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; continue
-            n += 1; t = os.path.join(dst, os.path.basename(f))
-            if os.path.exists(t):                      # never overwrite a pick: same content = already here, other content = keep both
-                if sha(t) == x['sha256'].lower(): continue
-                b, e = os.path.splitext(t); t = '%s.%s%s' % (b, x['sha256'][:8].lower(), e)
-            if not dry and not os.path.exists(t):
-                os.makedirs(dst, exist_ok=True)
-                if not copy_checked(f, t, x['sha256'].lower()): n -= 1; bad += 1; print('COPY WRONG THREE TIMES, not kept: %s' % f)
-        did.append('picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
+    for SRC, who in ((A, 'from_archive'), (L, 'from_lab')):     # picks from the archive, and from the lab (R-024, 2026-11-21)
+     p = find(SRC, 'picks.csv') if os.path.isdir(SRC) else None
+     if p:
+         dst = 'data/inbox_picks/' + who; n = bad = 0
+         for x in rd(p):
+             f = os.path.join(os.path.dirname(p), x['file'].replace('\\', '/'))
+             if not os.path.isfile(f): f = os.path.join(SRC, 'picks', os.path.basename(x['file']))
+             if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; continue
+             n += 1; t = os.path.join(dst, os.path.basename(f))
+             if os.path.exists(t):                      # never overwrite a pick: same content = already here, other content = keep both
+                 if sha(t) == x['sha256'].lower(): continue
+                 b, e = os.path.splitext(t); t = '%s.%s%s' % (b, x['sha256'][:8].lower(), e)
+             if not dry and not os.path.exists(t):
+                 os.makedirs(dst, exist_ok=True)
+                 if not copy_checked(f, t, x['sha256'].lower()): n -= 1; bad += 1; print('COPY WRONG THREE TIMES, not kept: %s' % f)
+         did.append(who + ' picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
     print('--- import%s: %s' % (' (dry run)' if dry else '', 'nothing to import' if not did else ''))
     for d in did: print('  ' + d)
 main()

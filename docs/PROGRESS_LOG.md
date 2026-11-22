@@ -3145,3 +3145,8 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   0x63ca27, the same loop bytes at 0x63cc8b), the software renderer. (3) Requests R-024 (lab: the 1.003r server exe and other
   non-retail exes; the client arrived) and R-025 (archive: the 12 exe rows of build_candidates.csv first, disc images later).
   match_status.csv labels 0x63ca27 with tu rn_nontx.asm; the swapped rn_nptex.obj places _GFXRenderSpanUVS there (label wrong).
+- **R-024 delivered by the lab** (owner: "All"): 13 files in from_lab/picks/, taken in by `exchange_import.py` (now also reads the
+  lab's picks; sha256-checked copies to data/inbox_picks/from_lab/, never run). The 1.003r server exe is the same file as the client
+  (7dde1c9c...). Already held: Starsiege_1004.exe, TexTable.exe, refresh.dll, patchw32.dll. New: mem.dll = MemStar (2021 community
+  run-time patch DLL), so 1.003r results may reflect MemStar patches (SCRIPT_FACTS §6); third-party DLLs (dxwnd, glide2x wrapper,
+  dinput, ogg/vorbis, smackw32) registered in holdings only.
