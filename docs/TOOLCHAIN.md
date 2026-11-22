@@ -204,6 +204,13 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   `TLINK32.EXE`, `CW32*.LIB`, `C0W32.OBJ`, `C0X32.OBJ`, `IMPORT32.LIB` and `CW3230*.DLL` have the same git hashes as that repository's
   5.02 commit (e4e43fae, from WinWorld). Banner by release: BORLAND_QUIRKS T1. C++Builder 3 would be the compiler of the
   1998-banner pre-releases and tools (`dBshow.exe`, `VT.EXE`); running a downloaded compiler needs the owner's word.
+- **No earlier 5.0x release can be retail's compiler (2026-11-22, the repository read again on the owner's link):** our whole
+  `C:\BC5` tree has the same 10,118 paths and sizes as the repository's 5.02 commit. The 5.02 `README.TXT` says "New 32-bit
+  compiler (BCC32.EXE) provided with this release" and lists the incremental linker as new; the 5.0 tree has `TLINK32.EXE` only
+  (and a separate optimizing `BCC32I.EXE`), no `ILINK32.EXE`. Retail's link is reproduced with ILINK32 and its banner is 5.02's.
+  So 5.0, and by the notes' wording 5.01, are an older compiler and linker: testing the open cases with them would say nothing
+  about retail. Only a patched 5.02 could still differ from ours; we know of none. The Borland documents in the tree (`DOC/`,
+  `README.TXT`) hold no optimizer notes.
 - **How Dynamix called the compiler (Tribes `BORLAND.MAK` line 319) against how we do:** `-H=$(PCH) -Hu` on every compile and
   every out-of-date `.cpp` of a library in ONE process; we start one process per file without `-H`. Tested on the two frame
   blockers 2026-11-22 (`scripts/probes/multi_compile.py`): several files in one process change nothing; the `-H` options without

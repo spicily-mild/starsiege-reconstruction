@@ -3484,3 +3484,11 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
     `PRECOMPILED_HEADER=esCore.cpp`: a developer's file name for the Starsiege side, not in retail's strings (a hint, not checked further).
   - *The recompilation repository* lifts the EarthSiege 2 exes to native C with `pcrecomp`; recorded in
     `docs/AFTER_RECONSTRUCTION.md` as a way to run unreconstructed code, with the Borland releases as later compilers.
+- **Owner, 2026-11-22: "And here" (`github.com/earthsiege2/borland-cpp-ide`).** The repository was read in the entry above; read
+  again for what else it holds (its README, the file lists, the release notes of 5.0 and 5.02; `data/github/borland-cpp-ide/`).
+  Still nothing downloaded but text, nothing run. (1) Our installed `C:\BC5` is its 5.02 commit path for path: 10,118 files, no
+  size differs. (2) By the 5.02 release notes that release brought a new `BCC32.EXE` and the incremental linker; the 5.0 tree has
+  no `ILINK32.EXE`. With retail's 5.02 banner and its ILINK32 link this rules out 5.0 and 5.01 as retail's compiler, so the old
+  wish for "a Borland C++ 5.01" is closed: only a patched 5.02 could still differ (`TOOLCHAIN.md`). (3) No optimizer notes in the
+  tree's documents. (4) Of use later: C++Builder 5 and 6 as compilers for an improved build (`AFTER_RECONSTRUCTION.md`). C++Builder
+  3, the likely compiler of the 1998-banner builds, is not in the repository (Internet Archive only).
