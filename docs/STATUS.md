@@ -29,7 +29,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more.
 
-**Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
+**Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).** **First, next session (owner, 2026-11-22: "The trace is for the next session"):** answer the scripting project's two traces that sit in byte-exact code (the `<S#>` text tag, retail 0x5b7710; how `Control::*` finds a control, 0x5c1584 / 0x5c114c; table in `EXCHANGE_REQUESTS.md`) as behaviour in `SCRIPT_FACTS_FROM_RECON.md`, export; the other three (setChannel, isSafe, whole-squad order) come with their class runs.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
