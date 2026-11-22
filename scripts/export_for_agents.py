@@ -35,6 +35,7 @@ SETS = [  # (for, path or glob, what)
  ('lab', 'tables/persist_classes_retail.csv', 'L-007: persistent classes of retail 1.000 by tag or id, with their read functions (mis_tool.py reads it)'),
  ('lab', 'docs/MIS_FORMAT.md', 'L-007: the .mis container layout and what is not decoded yet'),
  ('lab', 'scripts/lzh_decode.py', 'L-007: decoder for the LZH stream inside Herc, Tank and Flyer data'),
+ ('lab', 'scripts/lzh_encode.py', 'L-007: the LZH encoder; mis_tool.py re-encodes an edited vehicle with it'),
  ('scripting', 'docs/AI_ORDERS.md', 'how order() reaches a vehicle (1.004 addresses)'),
  ('scripting', 'docs/SCRIPT_FACTS_FROM_RECON.md', 'script-visible behaviour read while rebuilding files byte for byte (retail 1.000): saves, $mission:: variables, pilot experience, order masks, key mapping, HUD timers'),
  ('both', 'docs/COLLABORATION.md', 'the operating manual for working together: places, protocol, tools, skills, rules, traps'),

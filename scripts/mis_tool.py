@@ -22,7 +22,10 @@ JSON node: {"header": "SIMG" | "#268", "class": name or "?", "version": n, "chil
 To add an object, copy a node of the same class (e.g. a HERC from another mission) into a group's "children".
 Part 2 (2026-11-22): StaticShape, Turret (Euler form) and SimMarker, SimDropPoint, ESNavMarker (matrix form) also get "place":
 {"kind", "position": [x, y, z], "rotation": [x, y, z] radians | "matrix": 9 floats, rows}; build writes "place" back over those
-bytes of "data", so editing the position there moves the object. Other classes: no "place" yet (with their class runs).
+bytes of "data", so editing the position there moves the object. Herc, Tank, Flyer get "vehicle": {vehicle_id, position, heading (radians), skin, pilot, veh_file}, read from the LZH-compressed
+Vehicle record (Vehicle::read 0x481388, version 6); "pilot" is the pilot id (Vehicle::loadAIData 0x47b0bc: 1-15 the stock
+DatPilot ids, others a Pilot the mission's .cs defines, -1 none); build re-encodes only an edited vehicle.
+Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
 byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.py.
@@ -50,6 +53,61 @@ def get_place(cls, d):
         return {'kind': 'matrix', 'position': list(struct.unpack_from('<3f', d, 0x3c)),
                 'matrix': list(struct.unpack_from('<9f', d, 0x18))}
     return None
+
+VEHICLES = ('Herc', 'Tank', 'Flyer')
+
+def _lzh():
+    sys.path.insert(0, HERE)
+    from lzh_decode import lzh_decode
+    from lzh_encode import lzh_encode
+    return lzh_decode, lzh_encode
+
+def vehicle_split(plain):
+    """the Vehicle record (Vehicle::read 0x481388, byte-exact, version 6) cut into (head, fields, tail); None if not that form"""
+    p = plain
+    if len(p) < 0x18 or p[0x14] != 6: return None
+    try:
+        cnt = p[0x16]; q = 0x17 + 2 * cnt + 3 + 4          # mount ids (u16), three flag bytes, an int
+        nl = p[q]; q += 1 + nl                             # a u8-length string (empty in every retail file)
+        nw = p[q]; q += 1 + nw                             # weapon selection: u8 count, a byte each
+        head_end = q
+        pos = list(struct.unpack_from('<3f', p, q)); hdg = struct.unpack_from('<f', p, q + 12)[0]; q += 16
+        ng = p[q]; q += 1 + 3 * ng                         # fire groups: u8 count, three member bytes each
+        mid_end = q
+        has = p[q]; q += 1; skin = None
+        if has:
+            n = struct.unpack_from('<i', p, q)[0]; skin = p[q + 4:q + 4 + n].decode('latin-1'); q += 4 + n
+        pilot = struct.unpack_from('<i', p, q)[0]; q += 4
+        n = struct.unpack_from('<i', p, q)[0]; s2 = p[q + 4:q + 4 + n].decode('latin-1'); q += 4 + n
+        if q > len(p): return None
+    except (IndexError, struct.error):
+        return None
+    f = {'vehicle_id': p[0x15], 'position': pos, 'heading': hdg, 'skin': skin, 'pilot': pilot, 'veh_file': s2}
+    return p[:head_end], p[head_end + 16:mid_end], f, p[q:]
+
+def vehicle_join(head, mid, f, tail):
+    out = bytearray(head); out[0x15] = f['vehicle_id']
+    out += struct.pack('<3ff', *f['position'], f['heading']) + mid
+    if f['skin'] is None: out += b'\0'
+    else: s = f['skin'].encode('latin-1'); out += b'\1' + struct.pack('<i', len(s)) + s
+    s = f['veh_file'].encode('latin-1')
+    return bytes(out) + struct.pack('<i', f['pilot']) + struct.pack('<i', len(s)) + s + tail
+
+def vehicle_view(data):
+    dec, _ = _lzh()
+    try: plain = dec(data)
+    except Exception: return None
+    r = vehicle_split(plain)
+    return r and r[2]
+
+def vehicle_put(data, f):
+    dec, enc = _lzh()
+    plain = dec(data); head, mid, old, tail = vehicle_split(plain)
+    new = vehicle_join(head, mid, f, tail)
+    if new == plain: return data
+    e = enc(new)
+    if e and e[-1] == 0 and dec(e[:-1]) == new: e = e[:-1]   # the retail streams have no final zero byte (755 of 755 vehicles)
+    return e
 
 def put_place(d, pl):
     d = bytearray(d)
@@ -98,6 +156,9 @@ class Parser:
                 node['data'] = body[4:].hex()
                 pl = get_place(cls, body[4:])
                 if pl: node['place'] = pl
+                if cls in VEHICLES:
+                    v = vehicle_view(body[4:])
+                    if v: node['vehicle'] = v
             else:
                 node['children'], p = kids
                 if p < oend: node['tail'] = self.d[p:oend].hex()
@@ -152,6 +213,7 @@ def build_obj(n, parent_named=False):
         else:
             d = bytes.fromhex(n.get('data', ''))
             if 'place' in n: d = put_place(d, n['place'])
+            if 'vehicle' in n: d = vehicle_put(d, n['vehicle'])
             body += d
     else:
         body = bytes.fromhex(n.get('data', ''))

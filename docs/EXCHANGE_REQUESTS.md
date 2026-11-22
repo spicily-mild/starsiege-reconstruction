@@ -32,7 +32,10 @@ with `persist_classes_retail.csv` and `lzh_decode.py`. `check` gives the 75 `.mi
 kept as hex. So (b) a bare arena (take StaticShape/StaticInterior nodes out of their groups) and (c) N copies of an object work now;
 (a) adding a Herc works as a copy of a Herc node from another retail mission (tested: copied into DM_City_on_the_Edge with the props
 taken out; the built file reads back and rebuilds the same; not loaded in the game: that is your part). **Part 2 started the same day:** `"place"` (position and rotation, editable; `build` writes it back) for StaticShape, Turret,
-SimMarker, SimDropPoint and ESNavMarker, 4,226 objects, checked on all 75 files (`MIS_FORMAT.md`). **Waiting:** the rest of part 2, the
+SimMarker, SimDropPoint and ESNavMarker, 4,226 objects, checked on all 75 files (`MIS_FORMAT.md`). Then **vehicles**: `"vehicle"` (position, heading,
+skin, **pilot id**, vehicle id) for all 755 Herc/Tank/Flyer objects, re-encoded when edited; the pilot is an int read by
+`Vehicle::loadAIData` (-1 none, 1-15 stock pilots, others a `Pilot` of the mission's `.cs`; 0 in 462 retail vehicles, most likely the
+editor's "no pilot": please confirm with EditorPilot). **Waiting:** the rest of part 2, the
 fields of each class (position, the pilot), with that class's run in our class order (Vehicle, StaticShape, SimMarker,
 ESNavMarker, SimDropPoint ...); which Vehicle field holds the pilot is not known yet (stock vehicles carry only the skin string).
 Part 3, no `.ted.vol` work, as asked. Built files to run first: a stock mission with its props removed, and one with a copied Herc.

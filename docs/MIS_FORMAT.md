@@ -22,10 +22,22 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
     the 3x3 **matrix** (rows) at 0x18, **position** at 0x3c. To turn a marker, write a rotation matrix (rows orthonormal).
   - Checked on every object of the 75 files: matrices orthonormal, angles and positions in range; a moved file differs only in
     the moved floats and reads back.
-- **Not decoded yet:** the rest of these five classes' data, and the data of the other classes. Herc, Tank and Flyer data is an LZH
+- **Vehicles (Herc 440, Tank 233, Flyer 82 in the retail files):** the data is an LZH stream (`lzh_decode.py`) holding the
+  Vehicle record (Vehicle::read 0x481388, byte-exact, version 6 in every retail file): a 0x14-byte base part, version, vehicle id
+  (u8), mount count and the mount ids (u16 each), three flag bytes, an int, a u8-length string (empty), the weapon selection (u8
+  count, a byte each), **position** (3 floats) and **heading** (radians), the fire groups (u8 count, 3 bytes each), the **skin**
+  (a flag byte; when set an int length and the name, e.g. `Myrm_tr.BMP`), the **pilot id** (int), a string (empty in 753 of 755;
+  `Caan Basilisk.veh` and `DiMarco.veh` in two: the vehicle file it was made from, a guess 0.6), then the Herc/Tank/Flyer byte.
+  `dump` shows these as `"vehicle"`; `build` re-encodes an edited vehicle (`lzh_encode.py`, without the final zero byte the
+  encoder adds: the retail streams have none; with that rule 755 of 755 re-encode byte for byte).
+- **The pilot** (the lab's EditorPilot test): the pilot id is read by `Vehicle::loadAIData` 0x47b0bc (byte-exact): -1 = no AI
+  pilot; 1-15 = the stock pilots of `DatPilot_hu.cs` / `DatPilot_cy.cs` (a fixed table); any other id is looked up among the
+  `Pilot` objects the scripts define (WAR_Martian_Standoff: its vehicles carry 28 and 29, the ids of the two `Pilot` blocks in
+  its `.cs`). **0 is the most common value (462 of 755)**: no `Pilot` has id 0, so such a vehicle gets no pilot record, which is
+  most likely what the mission editor leaves (a guess; a lab run settles it). Retail counts: -1 x11, 0 x462, 16-30 x273, 50-52 x9.
+- **Not decoded yet:** the rest of the five classes' data above, and the data of the other classes. Herc, Tank and Flyer data is an LZH
   stream holding the Vehicle record (`lzh_decode.py`; the start of it: `decode_vehicle_config.py`); the stock mission vehicles
   carry one string in it, the skin bitmap name. **Which field is the pilot is not known yet**: the Vehicle record has an optional
   name and two other strings, all empty except the skin in the stock files.
 - What can be done now: take objects out of a group (the name goes with the node), add a copy of an object from any retail
-  mission, make N copies, and move or turn the five classes above. A copied Herc, Tank or Flyer keeps the place of the one it was
-  copied from (its data is LZH-compressed; part 2 for vehicles comes next); until then a script can move it after the load.
+  mission, make N copies, and move or turn the five classes above. Herc, Tank and Flyer can be moved, turned and given another pilot id or skin.
