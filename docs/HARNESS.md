@@ -351,3 +351,21 @@ match the failure words too, or a failed run waits for ever.
 | one writer per run table (owner's decision, same day) | `exchange_check.py` `RUN_TABLES`, `exchange_import.py`, README rule 12 | `TWICE` names whose copy goes; `NOTE` = a run table another project still publishes alone; the importer moves our superseded `tables/from_scripting_<name>` to `tables/superseded/` when the lab's copy arrives; readers of the command sweep take the lab's copy if there is one |
 | guard: a Python READ refused as a write (fixed on the owner's word, 2026-11-22: "Please fix the guard hook issue") | `.claude/hooks/guard_check_state.py`: `open_writes()`, `mode_in()`, `call_args()`, `mode_writes()` inside `python_writes()` (shared by `guard_other_projects.py`) | before: any string within seven tokens after `open(<protected path>` holding w, a, x or + counted as a write mode, so `open(X + 'wanted.csv', encoding='utf-8')` was refused, while `open(os.path.join(<protected>, n), 'w')` and `Path(<protected>).open('w')` passed. Now only the mode decides: the second positional argument of an enclosing `open()`/`fdopen()` (the first of `.open()`) or `mode=`, when a string in it is made of mode letters and has w, a, x or +; the path may sit anywhere in the first argument. Old against new on 9 snippets: 3 wrong before (1 false refusal, 2 misses), 1 now (below). Suites: `hook_test_projects.py` "all 35 as expected" (9 new cases), `hook_test.sh` 34 ok lines, "extended set: 24 of 24"; the refused read run live. **Not changed:** a read with a string `.replace()` on the same statement (`open(P).read().replace(...)`) is still refused, because `replace`, `copy`, `remove`, `move` are writer names (`os.replace`, `Path.replace`); narrowing that could let `Path(P).replace(dst)` through, so it stays (owner, 2026-11-22: "use the workaround to do the replace on the next line from now on"): assign the text on one line, replace on the next |
 
+
+## Twenty-fourth session (2026-11-22): the owner's links, the second compiler
+- `scripts/github_org_survey.py ORG OUTDIR`: every repository of a GitHub organisation with its file tree through the public API (60
+  requests an hour, answers cached), no clone; prints sizes, kinds and the binaries, symbols and archives of each.
+- `scripts/memstar_sites.py [DIR]`: `tables/memstar_sites_retail.csv`, every patch site of the community `mem.dll` source with its
+  1.004 function and that function's retail partner (gate 332 of 338 against `tables/memstar_function_pairs.csv`). For the work
+  after the goal: `docs/AFTER_RECONSTRUCTION.md`.
+- **Two compilers.** `C:\BC5` (bcc32 5.2, calibrated, never touched) and `C:\CB3` (bcc32 5.3, C++Builder 3): set
+  `BC5_DIR='C:\CB3'` before any tool that calls `tools/bcc32`. 5.3 writes every function into its own virtual segment, which
+  `calibrate.parse_omf` and `tool_compare.functions` do not read: use `scripts/vseg_funcs.py` (`funcs`, `same`, `found`).
+- `scripts/probes/compiler_compare.py EXE...`: which compiler made a build (functions the two compile differently, and which form
+  each binary holds). `scripts/probes/source_check.py FILE`: a stuck function's source tested against the five 5.3 pre-releases,
+  with a baseline line; skill `starsiege-only`, "When a function is stuck", step 5.
+- `scripts/probes/tool_flags_sweep.py SRC EXE...` (which flags built a tool binary: `dBshow.exe` is release flags plus
+  `-pc -DDEBUG -x -k -r-`), `tool_frames.py OBJ EXE START` (frames of a file's functions beside the tool's, paired in order; 5.2
+  objects only), `multi_compile.py SRC...` (several files in one compiler process, as Dynamix's makefile did; changes nothing for C10).
+- Friction met: `data/archive`, `data/iso`, `data/extract` are read-only, so new intakes went to `data/github`, `data/web` and
+  `data/toolchain` (skill `evidence-intake` now says so); `pgrep -f check_state` matches the shell that runs it (use `pgrep -x`).

@@ -3368,6 +3368,8 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
 - **Owner, 2026-11-22, on the guard's remaining refusal (a read with `.replace()` on the same statement):** "use the workaround to
   do the replace on the next line from now on". The guard stays as it is; the rule is in the `inbox-intake` skill (Traps) and HARNESS.
 
+
+## 2026-11-22, twenty-fourth session: the owner's links (evidence intake), material for after the goal, the second compiler
 - **Owner's link checked, 2026-11-22: `github.com/StarsiegePlayers/vol`** (a fork of `iambob314/vol`, Go, Apache-2.0, 9 commits, all
   2022-07-31 to 2022-08-07; clone in `data/github/StarsiegePlayers_vol`, git-ignored, untrusted data; read, not built or run).
   **Nothing in it for the reconstruction:** it lists, unpacks and packs stored files only; it cannot read LZH or RLE items, its LZH
@@ -3511,3 +3513,13 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
     it). simGuiFancyList: baseline 36 of 40, its seven stuck functions in none: source, not compiler. SaveGame `loadSlotFile`:
     not found, baseline 40 of 57 (weaker). Limit: 5.3 rejects files that instantiate `Persistent::TaggedClass<T>` (`persist.h`
     line 227), so the Vehicle, StaticShape and Herc parts are not checked yet. Tables: `recon/notes/second_compiler_2026-11-22.txt`.
+- **Owner, 2026-11-22, on toolPlugin: "Your recommendation."** Read as: record the two C10 functions as `functional` and keep the
+  file out of the relink. Done by rule G1: `funcdiff -S` "identical after normalisation" for `tbarCallback` 0x5a0f18 (96
+  instructions) and `FlistToolButtons` 0x5a17ac (102); reason in the recon comments, two rows in `tables/functional.csv`, the parked
+  line of `tools/swaps.txt` and the `tables/blockers.csv` row say so. Status table after the check: functional 65 (was 63).
+- **Handoff, end of the twenty-fourth session (2026-11-22).** `tools/check_state --full`: ALL CHECKS PASSED, `PREP: 0 of 487 swaps
+  fail`, "0 of them outside .reloc"; BYTES matching 1263016 of 2774280 (45.526%), unchanged all session (no file was added to the
+  relink). Before the handoff: skills `starsiege-only` (the second oracle as step 5 of "When a function is stuck") and
+  `evidence-intake` (where an intake goes when the holdings are read-only); `docs/HARNESS.md` section for this session.
+  **Not done: the two traces for the scripting project** that STATUS had first for this session; they stay first in Next.
+  Open for the owner: whether two notes go through the exchange (the `vol` packer fault, the history of the community exe).

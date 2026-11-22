@@ -102,8 +102,13 @@ written went in on the first pass, the rest waits in `tables/blockers.csv` and t
 3. `scripts/cpp_permuter.py` (no agent, compile time only; gate 4 of 4): condition shapes, branch order, chained assignments,
    declaration order, a named local against an inline expression. Results in `recon/notes/permuter/`; apply only sensible changes.
 4. The sibling class's matched spelling (Herc::tick took Tank::tick's form; Tank::read took Herc::read's `switch`).
-5. Then the stop rule. Register-only cases have not moved for any source form or flag (2026-11-21); the open test is a Borland
-   C++ 5.01 compiler (request R-007; an outside project reports 5.01 and 5.02 generate different code).
+5. The second oracle (since 2026-11-22): `.venv/bin/python -I scripts/probes/source_check.py FILE` compiles the file with bcc32 5.3
+   (C++Builder 3, `C:\CB3`) and looks for each stuck function in the five pre-releases that compiler made. Found there: the source
+   is the developers', the difference is compiler state: record `functional`, stop. Missing while the file's baseline line is
+   high: the source is not right yet, and every new spelling can be tested against both oracles. It does not compile files that
+   instantiate `Persistent::TaggedClass<T>` yet.
+6. Then the stop rule. Register-only cases have not moved for any source form or flag (2026-11-21). Retail's compiler is the
+   stock 5.02 we have; 5.0 and 5.01 are ruled out (`docs/TOOLCHAIN.md`), so no other compiler is waited for.
 
 ## Reporting
 The headline counts only code inside swapped files. Function-exact code that is not integrated is the second tier

@@ -12,6 +12,10 @@ or `tables/` except names, sizes, hashes and short findings.
 ## Steps
 1. **Where it goes.** Original archives: `data/archive/`. Disc images: `data/iso/` or `data/cd_images/`. Game exes worth keeping:
    `data/builds/Starsiege_<protocol>_<yyyymmdd>.exe`. Unpacked trees: `data/extract/<archive-name>/`. Make copies read-only (`chmod -R a-w`).
+   Those folders are read-only themselves: do not change their mode. A new intake gets a new folder beside them (used 2026-11-22:
+   `data/github/<owner>_<repo>` for a clone and `..._extract/` for its unpacked zips, `data/web/<site>/` for captured pages,
+   `data/toolchain/<name>/` for a compiler image). A whole GitHub organisation is surveyed without cloning:
+   `python3 -I scripts/github_org_survey.py ORG data/github/_survey`. A compiler may be run (owner, 2026-11-22; `CLAUDE.md`); nothing else.
 2. **Unpack without running anything.**
    - zip / 7z / rar / WinZip self-extractor: `7z l FILE`, then `7z x -o<new dir> FILE`.
    - raw CD image (`.bin` MODE1/2352, `.iso`): `python3 -I scripts/iso_bin.py IMAGE list | extractall PATTERN OUTDIR`.

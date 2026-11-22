@@ -211,7 +211,7 @@ recon/ts3/code/ts_partInstance.cpp 620a28
 recon/sim/code/simMovement.cpp   585564 6ec89c
 recon/simobjects/code/SimPartDebris.cpp 68bf1c 
 recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
-# parked (tbarCallback frame 0x104 vs retail 0xc: compiler-state quirk C10, BORLAND_QUIRKS; FlistToolButtons frame 0x14 vs 0x54): recon/simobjects/code/toolPlugin.cpp 5a0614 6f2bb4
+# parked (functional since 2026-11-22 by the owner's decision: tbarCallback frame 0x104 vs retail 0xc and FlistToolButtons 0x14 vs 0x54 are compiler state, quirk C10, shown with bcc32 5.3; no spelling fixes it): recon/simobjects/code/toolPlugin.cpp 5a0614 6f2bb4
 recon/ts3/code/ts_shapeInst.cpp  61a31c 70093c
 recon/simobjects/code/simdebris.cpp 684e94 7161cc
 recon/simobjects/code/SimPlaceContainer.cpp 5b227c 6f5950
