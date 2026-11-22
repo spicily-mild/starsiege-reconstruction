@@ -198,6 +198,9 @@ const char *ToolPlugin::consoleCallback(CMDConsole*, int id,
 // callback when a toolbar button is clicked
 // Toolbar commands are strings to be evaluated by the console. A backslash or
 // newline character separate multiple commands in a single string
+// FUNCTIONAL, not exact (owner's decision 2026-11-22; retail 0x5a0f18): funcdiff -S identical, 96 instructions each. Retail's frame
+// is 0xc, ours 0x104: phantom stack space after `char seps[] = ...` (BORLAND_QUIRKS C10). Compiler state, not source: with bcc32 5.3
+// this function is found whole in all five 5.3 pre-release builds and in dBshow.exe (recon/notes/second_compiler_2026-11-22.txt).
 void ToolPlugin::tbarCallback(int id, HWND hwndCtl, UINT codeNotify, 
          const char *ConCommand)
 {
@@ -449,6 +452,9 @@ bool ToolPlugin::FnewToolStrip (int argc, const char *argv[])
 }
 
 //----------------------------------------------------------------------------
+// FUNCTIONAL, not exact (owner's decision 2026-11-22; retail 0x5a17ac): funcdiff -S identical, 102 instructions each. Retail's frame
+// is 0x54, ours 0x14 (the true size): retail has the phantom stack space of quirk C10 here, ours has it in tbarCallback. Compiler
+// state, not source: with bcc32 5.3 and the tool flags this function is found whole in dBshow.exe (same notes file).
 bool ToolPlugin::FlistToolButtons(int argc, const char *argv[]) 
 {
    const char fnname[] = "listToolButtons: ";
