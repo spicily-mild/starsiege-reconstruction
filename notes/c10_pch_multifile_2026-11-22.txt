@@ -1,0 +1,29 @@
+C10 (phantom stack space) against two things Dynamix's makefile did and our pipeline does not. Made 2026-11-22.
+Source of the lead: tribes/darkstar/makes/BORLAND.MAK line 319: `$(CPPFLAGS) -I$(.PATH.h) -Ti$(.PATH.h) -n$(OBJdest) -c -H=$(PCH) -Hu $(SRC)`
+  (a) precompiled header options -H=<file> -Hu on every compile; (b) $(SRC) = every out-of-date .cpp of the library: ONE compiler process.
+  Ours (calibrate.compile_at): one process per file, no -H option. PRECOMPILED_HEADER is empty or commented out in the Tribes library
+  makefiles; tribes/darkstar/Tools/TexTable/MAKEFILE.MAK line 47 has the comment `%do %.exe PRECOMPILED_HEADER=esCore.cpp`.
+Retail 1.000: tbarCallback 240 B frame 0xc; FlistToolButtons frame 0x54.
+Tools: scripts/tool_compare.py --compile (single file, extra flags), scripts/probes/multi_compile.py (several files, one process).
+
+toolPlugin.cpp (recon/simobjects/code), calibrated flags plus:              tbarCallback        FlistToolButtons
+  nothing                                                                    272 B frame 0x104   252 B frame 0x14
+  -H= -Hu                                                                    272 B frame 0x104   252 B frame 0x14
+  -Hu                                                                        272 B frame 0x104   252 B frame 0x14
+  -H=bc.csm -Hu   (no such file)                                             272 B frame 0x104   252 B frame 0x14
+  -H-                                                                        272 B frame 0x104   252 B frame 0x14
+  -H -H=tp.csm        first run (the header image is written)                272 B frame 0x104   252 B frame 0x14
+  -H -H=tp.csm        second run (the header image is used)                  272 B frame 0x104   252 B frame 0x1c
+  -H -Hc -H=tpc.csm   first / second run                                     0x104 / 0x104       0x14 / 0x1c
+  soundFXPlugin.cpp then toolPlugin.cpp in one process                       272 B frame 0x104   252 B frame 0x14
+  the 28 files before it in the SimObjects makefile order, one process       272 B frame 0x104   252 B frame 0x14
+  the same 28 with one shared image (-H -H=sim.csm), first run               272 B frame 0x104   252 B frame 0x14
+  the same 28 with one shared image, second run                              272 B frame 0x104   252 B frame 0x1c
+  toolPlugin.cpp alone with -H=sim.csm -Hu (that shared image)               272 B frame 0x104   252 B frame 0x1c
+Reading: a precompiled header in use changes the state C10 depends on (FlistToolButtons gains 8 bytes; retail has 64 more there),
+several files in one process do not. tbarCallback never moved. Two rounds, stopped.
+Not tried: which headers the image holds (#pragma hdrstop, a common header such as the esCore.cpp of the TexTable comment).
+
+simVolumetric.cpp (recon/common/code), the other frame blocker (retail frames larger by 0x74): plain, image written, image used:
+  drawCube 2832 B frame 0x184, inspectWrite 904 B 0x1a0, inspectRead 772 B 0xe8, packUpdate 400 B 0x34, write 372 B 0x10 in all three.
+  A precompiled header changes nothing there.
