@@ -3441,3 +3441,18 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
     a guess: the cause is not chance state from the visible code but something our file gives the compiler that both Dynamix builds
     did not (the literal pool, or what stands before the first function), or the compiler release. Not pursued: C10 is at its stop
     rule; one round of tests is on the cheap list (`WORK_PACKAGES.md` 4a, multiplier). Tables: `recon/notes/c10_dbshow_2026-11-22.txt`.
+- **Owner, 2026-11-22: "And also check this" (`github.com/PlagueDog/memstar`) and a new instruction:** "make sure to document
+  anything that could be used after your primary goal, we will want to make improvements to the binary to make it run better, more
+  efficiently, or with less bugs after our reconstruction is complete."
+  - The repository is at 8725ed8 (2026-08-09, 141 commits, MIT, a fork of StarsiegePlayers/memstar): the very commit our
+    `tables/memstar_multipointers.csv` was made from, so nothing new for names. Clone: `data/github/PlagueDog_memstar`.
+  - **New `docs/AFTER_RECONSTRUCTION.md`:** the sources for later improvement work (Dynamix's own patches, the Tribes source, memstar,
+    the community exes and distribution, the lab's results, our own code readings, asserts, open-siege, the network material), the
+    candidates noted so far, and what was not looked at. The rule is in `CLAUDE.md` (Rules) and `PRESERVATION_PLAN.md` §0 item 5:
+    such things are collected as they are met; nothing is fixed before the reconstruction is complete.
+  - **New `scripts/memstar_sites.py` and `tables/memstar_sites_retail.csv`:** every memstar patch site (1,369: each `MultiPointer`
+    and each `CodePatch` with a literal address) with its heading comment, its 1.004 function and that function's retail 1.000
+    partner, name, file and status. 887 sites are in code; 458 lie in a function with a retail partner (182 retail functions, 93 of
+    them `matching`); 429 lie in 154 functions of 1.004 without a partner; 480 are data addresses. Gate: 332 of 338 names agree with
+    the hand-made `tables/memstar_function_pairs.csv` (two rounds; the Ghidra export of 1.004 alone misses function starts, so the
+    1.004 names table and the cross-build pairs are added).

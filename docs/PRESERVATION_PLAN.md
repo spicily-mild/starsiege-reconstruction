@@ -17,6 +17,8 @@ no orchestrator, one token limit; each has ONE goal and ONE measure, and none do
    planned or ruled for them. Owner, 2026-11-22: what the exe does is answered here, from retail 1.000 ("for now"); a request
    that needs a whole class worked joins the class order of STATUS Next 1 instead of jumping it.
 4. The end state Z1 when the owner says so.
+5. After the reconstruction is complete (owner, 2026-11-22): improvements to the binary, "to make it run better, more efficiently,
+   or with less bugs". Not worked now; what could serve it is collected in `docs/AFTER_RECONSTRUCTION.md` as it is met.
 **Against doubled work through the exchange** (the four cases found on 2026-11-22 and their fixes: `COLLABORATION.md` §1): one
 owner per subject; one writer per table (owner, 2026-11-22: the run tables are the lab's, README rule 12); `exchange_check.py X --find WORD` before asking or building; a game run is asked of the
 lab; a lost file lives on the archive's wanted list only; a fact has one home (code readings: `SCRIPT_FACTS_FROM_RECON.md`; run

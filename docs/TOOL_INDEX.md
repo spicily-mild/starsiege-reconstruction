@@ -79,6 +79,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `make_ida_idc.py`: Generate an IDC script (IDA Free has no IDAPython) that applies this project's current results to the owner's Starsiege_1004 database.
 - `make_retail_function_list.py`: Make work/out1000/function_list.csv for the retail exe, so the 1.004 pipeline passes can run on it.
 - `match_strings.py`: Attribute binary functions to Tribes source functions via shared string literals.
+- `memstar_sites.py`: Map every patch site of the community mem.dll (memstar source) to the retail 1.000 function it lies in.
 - `missing_code_scan.py`: S2 missing-code scan (WORK_PACKAGES S2)
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv

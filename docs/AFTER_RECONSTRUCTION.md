@@ -1,0 +1,72 @@
+# After the reconstruction: material for improving the binary
+
+**Owner, 2026-11-22:** "make sure to document anything that could be used after your primary goal, we will want to make
+improvements to the binary to make it run better, more efficiently, or with less bugs after our reconstruction is complete."
+
+This file collects that material. **Nothing in it is done now.** The proof of the reconstruction is an exe identical to retail
+1.000; every fix makes the exe differ, so fixes wait until the owner says the reconstruction is complete (my reading of "after").
+Rule for every session: when the work meets a bug, a community fix, a limit or a slow path, add it here (section 3) or to the
+table it belongs to, with its source and its retail 1.000 address, and carry on. Names taken from community tools are hints.
+
+## 1. What the state of the reconstruction means for a fix
+- A function that is `matching` in `tables/match_status.csv` exists as C++ that compiles to retail's bytes: a fix can be made in
+  the source and rebuilt. On 2026-11-22 that is 45.5% of the reconstructable code (`docs/STATUS.md`, figures).
+- A function that is not reconstructed can only be patched at an address, the way the community's `mem.dll` does at run time.
+- Suggestion, not decided: keep the identical build as it is and make the improved exe a second build target, so the proof stays.
+
+## 2. Sources (what each holds, where it is, how far it is mapped to retail 1.000)
+| source | where | what it offers | mapped to retail 1.000 |
+|---|---|---|---|
+| **Dynamix's own patches** 1.002, 1.003, 1.004 | `data/patches/out/`, `data/builds/` | the developers' own fixes after release: the first candidates | `tables/patch_1002_changed.csv` (506 functions the first patch changed), `tables/crossbuild_1004_1000.csv` (7,117 function pairs), `tables/class_diff_retail_1004.csv` (732 rows), `tables/strings_new_in_1004.csv` (78), `tables/differences_1999.csv` column `in_1004` (27 places where 1.004 has left the 1.000 form); scripts: `docs/PATCH_SCRIPT_CHANGES.md`. Tool: `scripts/diff_1004.py` |
+| **Tribes source** (the shared engine files, later state) | `tribes/` (private) | where Tribes differs from retail 1.000 the later code may be a fix (or a Tribes-only change: read it) | `tables/differences_1999.csv` (182 rows, with evidence) |
+| **memstar**, the community's run-time patch DLL (`mem.dll`, "Nova") | `data/github/PlagueDog_memstar` @ 8725ed8 (2026-08-09, 141 commits, MIT); older state `data/github/StarsiegePlayers_memstar` @ 9e5e9b6 | crash fixes, bug fixes, compatibility with current Windows and GPUs, raised limits, HUD scaling, a mod loader; its commit log says what each change was for and what was rolled back | **`tables/memstar_sites_retail.csv`** (`scripts/memstar_sites.py`): 1,369 sites; 887 in code, 458 of them in a function with a retail partner (182 retail functions, 93 `matching`); 429 in 154 functions of 1.004 that have no retail partner yet; 480 data addresses (362 are the OpenGL driver's tables) |
+| **Community exes** 1.003r, 1.004r | `data/archive/DynamixStarsiege/`; history in `github.com/StarsiegePlayers/ss-rerelease` | 1.004r is 1.004 with the "OpenGL Hooking Fix (Authored by surprising_steve)" of 2020-02-09: a 46-byte import change (`wglGetDefaultProcAddress` renamed `glGetTexLevelParameteriv`) | by address (`docs/CROSSBUILD_1003.md`, PROGRESS_LOG "46-byte post-release change") |
+| **The 2021 community distribution** (SSP) | `ss-rerelease` (not cloned: 514 MB; exes and 9 of 11 DLLs held) | what the community put beside the exe to run it today: `dxwnd.dll`/`dxwplay.dll`, `glide2x.dll`, `dinput.dll`, `mem.dll`, Ogg music (`libogg`, `libvorbis`); the NSIS `installer`. None of these DLLs was examined | a list of what the exe does not do itself; not mapped |
+| **The lab's results** | `tables/from_lab_engine_facts.csv` (353 rows), its `FINDINGS.md`; code readings in `docs/SCRIPT_FACTS_FROM_RECON.md` | faults and limits seen in the running game, with log lines | section 3; SCRIPT_FACTS §6, §7 |
+| **Our own code readings** | `tables/differences_1999.csv`, `docs/BORLAND_QUIRKS.md`, `tables/functional.csv` | bugs visible in byte-exact code; what the 1996 compiler wastes (dead reloads, phantom stack space, spills): a current compiler removes those once the source is whole | by address |
+| **Asserts** | the Tribes-based recon files; debug tool builds `dBshow.exe`, `picaTool.exe`, `VT.EXE` | retail has the developers' `AssertFatal`/`AssertWarn` checks compiled out. A build of the reconstructed source with them on (`-DDEBUG`; flag sets in `scripts/tool_compare.py` and `scripts/probes/tool_flags_sweep.py`) is a bug finder the developers themselves used | not applicable |
+| **open-siege** | `data/github/StarsiegePlayers_open-siege` (a 2024-06 copy; upstream Open-Siege/Open-Siege is newer) | a script host hooked at `ConsoleEval` for 1.000, 1.002, 1.003, 1.004; readers for the file formats | 1.000: 0x5d3d00 (`console.cpp`, in the relink) |
+| **Server query and network** | `data/github/StarsiegePlayers_darkstar-query-go`; `TribesEngineNetworkingModel.doc` in `data/github/kingtomato_tribes.tools` | the master and game server query as the community reimplemented it; the developers' own paper on the engine's network model (for any work on net performance) | packet types: Tribes `netCSDelegate.h`; ping reply: `ESCSDelegate::getPingInfo` 0x45fdf8 |
+
+## 3. Candidates noted so far
+### 3a. From memstar (the bulk: read the table, these are the headings of `ExeFixes.cpp` and the commit log)
+Retail function in brackets where the site is mapped; an address without a name is a retail function not named yet.
+- **Crashes:** nav crash exploit on servers (`Parent__updateObject`); `atan2` for navs at invalid locations
+  (`SimGui::HudMtrRadar::onRender`); no terrain; volumetric DML render (`PointArray::drawPoly`); invalid damage part for internal
+  mounts (0x4e85f0); keymap editor; interior property apply under OpenGL; "No computer" (`Vehicle::announce`); WaitroomGUI to
+  WaitroomGUI (0x53e3bc); map load (`GFXLightMapCache::release`); a vehicle with modded weapons from a server
+  (`Weapon::vfunc_23`); loading vehicles client-side on a server; null pointers for undefined campaign maps (0x503a34, 0x53fdf4,
+  0x53fe7c); high-resolution shadows; missing textures on structures.
+- **Bugs:** player vehicle data cannot be changed through the tree or mission editor (`Vehicle::inspectWrite`); the
+  `IDACTION_COLLISION_DETAIL` key binding (0x459218); chat control characters (`TextFormat::formatControlString`: the number
+  part is not checked for digits); a memory leak in terrain rendering; recording against 1.004r (version check); `isFile` with
+  quoted variables; the master server query (changed to "query the entire master server array").
+- **Security:** script functions could reach files outside the game directory (fixed 2025-06); the nav crash exploit above; the
+  2020 `mem.dll` in `ss-rerelease` is described as "DDoS and Vista Mouse FIx by NoFiX".
+- **Compatibility:** registry opened with write access; the CD check; operating system checks; window style, z-order and the
+  F10 system menu; obsolete `GL_SGIS_multitexture` calls; bitmap cache and indices on AMD GPUs; the `glGetTexLevelParameteriv`
+  import "to add support for custom opengl32.dlls".
+- **Limits and speed:** packet rate caps, vehicle net update caps, `remoteEval` buffers, `server::maxFileSize`, shadow map
+  resolution, frame caps of the HUD damage displays, terrain mip detail.
+- **What the community rolled back (as useful as the fixes):** uncapped net sync ("Breaks Hercs when they shoot"); the Herc and
+  Tank net update caps; a SimVolumetric fix ("causing massive fps loss"; re-enabled in 2025-11); dropping fade-event
+  packets ("breaks recording and several other packet related events"); surface texture and bitmap caching; a chunked-bitmap fix.
+- **Features, not fixes:** HUD scaling (134 sites), GUI scale and widescreen, ScriptGL, file downloads, fonts, gamepad, Glide.
+Limits of the table: memstar's names are nicknames of hook sites; its addresses are for 1.004 (it dropped 1.003r in 2025-05);
+two of its 1.003 values are known to be wrong (`docs/CROSSBUILD_1003.md`); a `CodePatch` with a literal address is taken as 1.004;
+the heading column is the nearest comment above the site, found by a rule of thumb.
+
+### 3b. From our own work and the lab
+| what | where in retail 1.000 | source |
+|---|---|---|
+| `SimTerrain::calcIntensity` passes the local `root` uninitialised as the third argument of `findObject` | 0x570d58 | `tables/differences_1999.csv` |
+| a fault at `setPilotId`, located in byte-exact `Vehicle::loadAIData` | `docs/SCRIPT_FACTS_FROM_RECON.md` §6 | lab run, R-018 |
+| a joining client is dropped with "Could not verify Terrain" after one changed padding byte; the server says nothing | SCRIPT_FACTS §7 (the terrain CRC check) | lab run, R-018 (c) |
+| phantom stack space and dead reloads in retail code (compiler, not source) | `ToolPlugin::FlistToolButtons` 0x5a17ac: frame 0x54 where the locals need 0x14; others in `docs/BORLAND_QUIRKS.md` | C10, C17 |
+
+## 4. Not looked at yet (for whoever starts this work)
+- The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).
+- The data addresses of memstar (480): no 1.004-to-1.000 data map exists.
+- What `mem.dll` replaces at load time besides its patches (the allocator: SCRIPT_FACTS, "MemStar").
+- The two `mem.dll` builds in `ss-rerelease` we do not hold, and the `dinput.dll` there.
+- Upstream Open-Siege after 2024-06.

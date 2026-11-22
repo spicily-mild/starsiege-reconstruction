@@ -71,6 +71,11 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   take items from `docs/WORK_PACKAGES.md` §4a (cheap work list) instead, and keep each one small; add new cheap items there.
   Exception (owner, 2026-11-19): a cheap item marked **blocker** or **multiplier** in §4a (it stops or misleads value work, or
   makes every package cheaper) is done as soon as the value work needs it, without waiting to be asked; mark new ones when found.
+- **After the reconstruction (owner, 2026-11-22):** "we will want to make improvements to the binary to make it run better, more
+  efficiently, or with less bugs after our reconstruction is complete." Until then such things are only collected: a bug, a community
+  fix, a limit or a slow path met on the way gets a line in `docs/AFTER_RECONSTRUCTION.md` (the community `mem.dll` patch sites by
+  retail function: `tables/memstar_sites_retail.csv`), and the work carries on. No fix goes into `recon/` now: it would make the exe
+  differ from retail 1.000.
 - Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
 
 ## Layout
