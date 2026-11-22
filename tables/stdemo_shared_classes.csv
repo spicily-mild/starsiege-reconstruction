@@ -1,0 +1,26 @@
+class,group,size_stdemo_1995,size_retail_1000,bases_stdemo,bases_retail,size_changed
+BlockRStream,streams,32,32,BlockStream@0,BlockStream@0,
+BlockRWStream,streams,32,32,BlockStream@0,BlockStream@0,
+BlockStream,streams,32,32,StreamIO@0,StreamIO@0,
+FileRStream,streams,2077,2080,StreamIO@0,StreamIO@0,y
+FileRWStream,streams,17,20,StreamIO@0,StreamIO@0,y
+FileWStream,streams,18,20,StreamIO@0,StreamIO@0,y
+GFXBitmapArray,gfx,20,20,,,
+GFXCDSSurface,gfx,176,180,GFXSurface@0,GFXSurface@0,y
+GFXDDSurface,gfx,124,176,GFXSurface@0,GFXSurface@0,y
+GFXFont,gfx,68,88,,Persistent::VersionedBase@0,y
+GFXMemSurface,gfx,125,116,GFXSurface@0,GFXSurface@0,y
+GFXSurface,gfx,120,108,,,y
+GridBlock,terrain grid,50,268,,Persistent::VersionedBase@0,y
+GridBlockList,terrain grid,20,56,,Vector<GridBlockListElem *>@0,y
+GridFile,terrain grid,2449,152,,Persistent::VersionedBase@0,y
+GridRender,terrain grid,72,1232,,,y
+LZHRStream,streams,44,44,StreamIO@0,StreamIO@0,
+LZHWStream,streams,72,76,StreamIO@0,StreamIO@0,y
+MemRWStream,streams,24,28,StreamIO@0,StreamIO@0,y
+RLERStream,streams,150,150,StreamIO@0,StreamIO@0,
+RLEWStream,streams,150,150,StreamIO@0,StreamIO@0,
+StreamIO,streams,12,12,,,
+VolumeRStream,streams,2376,2448,VolumeStream@0,VolumeStream@0,y
+VolumeRWStream,streams,550,608,VolumeStream@0,VolumeStream@0,y
+VolumeStream,streams,295,352,StreamIO@0,StreamIO@0,y

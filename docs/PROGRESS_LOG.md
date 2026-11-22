@@ -3646,3 +3646,9 @@ what had come in since and what that one missed. Everything below was measured o
   most carried from 1.004 and several shifted by one function); old names kept in `tables/names_replaced_relink.csv`. Gate: 711
   of 713 names occur in `tribes/`; 0x56e168 `SimTerrain::getScopeDistance` and 0x5b40f8 `SimGui::Canvas::mouseHitControl` are
   our guesses for 1999-only functions (confidence 30). table_lint 0 bad.
+- **Cheap item, Silent Thunder demo** (`STDEMO.EXE`, Borland 1995, 3Space 2.5): `extract_rtti.py` on it and on retail 1.000:
+  25 class names in both (a 26th, `B`, is a misread record), now `tables/stdemo_shared_classes.csv`: the stream library (StreamIO,
+  Block/File/Mem/Volume/LZH/RLE streams, 15), the GFX surfaces, font and bitmap array (6), the terrain grid (GridBlock,
+  GridBlockList, GridFile, GridRender). So these date from 3Space 2.5 or earlier; 17 changed size by 1.000 (GridRender 72 -> 1232,
+  GridFile 2449 -> 152, GFXFont gained Persistent::VersionedBase). The 48 source paths are all the demo's own game files
+  (`s\c\WLOADE.C` ... `WORLD.C`: actor, damage, gun, hud, weapon ...), C not C++, none an engine file.
