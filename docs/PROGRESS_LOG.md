@@ -3192,3 +3192,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   the retail callee's `ret N`. Current tree: 2,085 agree, 13 agree as static members, 0 mismatches. Gate: 45 of 57 planted width errors
   caught; blind to width-keeping errors (float vs int with the registers full, register-only parameters). In HARNESS and in the
   starsiege-only skill's "When a function is stuck" step; not in accept_run (the byte check catches a wrong push anyway).
+- **Cheap task: names for the swapped Tribes functions** (new `scripts/names_from_relink.py`): 2,984 empty names in
+  tables/function_names_retail.csv filled from the byte-exact relinked objects (demangled publics at swaps address + offset; method
+  `tribes:relinked`, confidence 85; twins and Starsiege-only parts left to the guessed-name route). Scored first against the 2,365
+  already named: 1,965 agree (272 of them only without the namespace), 41 destructors lack `~`, 399 carried 1.004 names disagree, some
+  shifted by one function: a new cheap item. E.g. 0x56d534 SimTerrain::processEvent, 0x59c260 SimInputPlugin::init, 0x63ca27
+  GFXRenderSpanUVS now named.
