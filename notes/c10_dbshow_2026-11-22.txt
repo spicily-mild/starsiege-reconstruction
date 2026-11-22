@@ -1,0 +1,117 @@
+C10, second witness: toolPlugin.cpp in dBshow.exe (Dynamix tool build, PE date 1998-09-11; from github.com/kingtomato/tribes.tools, TribesModels(3DSMax).zip, dbshow/)
+Made 2026-11-22. Our object: tool_compare.py --compile recon/simobjects/code/toolPlugin.cpp --flags '-pc -DDEBUG -x -k -r-' --out work/dbg_tp
+
+== tool_frames.py work/dbg_tp/toolPlugin.obj dBshow.exe 0x498658 --skip 1 (getMainWindow is at 0x498624 without a frame)
+function (our object, in order)                        size   frame |  tool at   size   frame  
+@ToolPlugin@init$qv                                     784       - |   498658    784       -  =size whole
+@ToolPlugin@startFrame$qv                                 8       - |   498968      8       -  =size whole
+@ToolPlugin@endFrame$qv                                 648   0x42c |   498970    648   0x42c  =size
+@ToolPlugin@$bdtr$qv                                    104    0x24 |   498bf8    104    0x24  =size whole
+@ToolPlugin@consoleCallback$qp10CMDConsoleiippxc       1544       - |   498c60   1544       -  =size
+@ToolPlugin@tbarCallback$qip6HWND__uipxc                312   0x108 |   499268    272     0xc  SIZE DIFFERS  FRAME DIFFERS
+@ToolPlugin@checkMainCanvas$qpxc                         52       - |   499378     52       -  =size
+@ToolPlugin@resultCheck$qpxc                            132     0x4 |   4993ac    136     0x4  SIZE DIFFERS
+@ToolPlugin@Checkparams$q4boolpxct2                      44       - |   499434     44       -  =size
+@ToolPlugin@WindowCheck$q6Stringpxc                     164    0x2c |   499460    164    0x2c  =size
+@ToolPlugin@ButtonCheck$q6Stringt1pxc                   444    0x30 |   499504    464    0x30  SIZE DIFFERS
+@ToolPlugin@ShowToolWindowAll$qi                        404    0x1c |   4996d4    404    0x1c  =size
+@ToolPlugin@FnewToolWindow$qippxc                       900    0x60 |   499868    952    0x64  SIZE DIFFERS  FRAME DIFFERS
+@ToolPlugin@FnewToolStrip$qippxc                        896    0x60 |   499c20    912    0x64  SIZE DIFFERS  FRAME DIFFERS
+@ToolPlugin@FlistToolButtons$qippxc                     376    0x4c |   499fb0    376    0x4c  =size
+@ToolPlugin@FlistToolWindows$qippxc                     836    0x4c |   49a128    836    0x4c  =size
+@ToolPlugin@FaddToolButton$qippxc                       900    0x68 |   49a46c    912    0x68  SIZE DIFFERS
+@ToolPlugin@FdelToolButton$qippxc                       556    0x44 |   49a7fc    556    0x44  =size
+@ToolPlugin@FaddToolGap$qippxc                          616    0x44 |   49aa28    616    0x44  =size
+@ToolPlugin@FsetToolCommand$qippxc                      808    0x54 |   49ac90    808    0x54  =size
+@ToolPlugin@FsetButtonHelp$qippxc                       688    0x4c |   49afb8    688    0x4c  =size
+@ToolPlugin@FisButtonDown$qippxc                        712    0x4c |   49b268    712    0x4c  =size
+@ToolPlugin@FhideToolWin$qippxc                         304    0x40 |   49b530    304    0x40  =size
+@ToolPlugin@FsetToolWinPos$qippxc                       304    0x44 |   49b660    304    0x44  =size
+@ToolPlugin@FshowToolWin$qippxc                         304    0x40 |   49b790    304    0x40  =size
+@ToolPlugin@FhideToolWinAll$qippxc                       20       - |   49b8c0     20       -  =size
+@ToolPlugin@FshowToolWinAll$qippxc                       20       - |   49b8d4     20       -  =size
+@ToolPlugin@FaddStatusBar$qippxc                        604    0xa0 |   49b8e8    604    0xa0  =size
+@ToolPlugin@FdelStatusBar$qippxc                        264    0x3c |   49bb44    264    0x3c  =size
+@ToolPlugin@FsetStatusField$qippxc                      608    0x4c |   49bc4c    608    0x4c  =size
+@ToolPlugin@FgetStatusField$qippxc                      528    0x50 |   49beac    528    0x50  =size
+@ToolPlugin@FclearStatusField$qippxc                    408    0x48 |   49c0bc    408    0x48  =size
+@ToolPlugin@FsetMainWindow$qippxc                       164    0x18 |   49c254    164    0x18  =size
+@ToolPlugin@FeditVar$qippxc                             600   0x174 |   49c2f8   2228   0x174  SIZE DIFFERS
+27 of 34 paired functions agree in size and frame
+
+== tool_compare.py (functions found whole)
+toolPlugin.obj: 53 public functions in _TEXT, 52 with at least 16 fixed bytes
+  dBshow.exe       @ToolPlugin@getMainWindow$qv                                  52 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@init$qv                                          781 B once      498658
+  dBshow.exe       @ToolPlugin@startFrame$qv                                      5 B several   4046e8
+  dBshow.exe       @ToolPlugin@endFrame$qv                                      646 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@$bdtr$qv                                         101 B once      498bf8
+  dBshow.exe       @ToolPlugin@consoleCallback$qp10CMDConsoleiippxc            1542 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@tbarCallback$qip6HWND__uipxc                     311 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@checkMainCanvas$qpxc                              49 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@resultCheck$qpxc                                 132 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@Checkparams$q4boolpxct2                           42 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@WindowCheck$q6Stringpxc                          163 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@ButtonCheck$q6Stringt1pxc                        443 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@ShowToolWindowAll$qi                             401 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FnewToolWindow$qippxc                            897 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FnewToolStrip$qippxc                             895 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FlistToolButtons$qippxc                          374 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FlistToolWindows$qippxc                          833 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FaddToolButton$qippxc                            900 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FdelToolButton$qippxc                            553 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FaddToolGap$qippxc                               614 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FsetToolCommand$qippxc                           806 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FsetButtonHelp$qippxc                            688 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FisButtonDown$qippxc                             710 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FhideToolWin$qippxc                              302 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FsetToolWinPos$qippxc                            302 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FshowToolWin$qippxc                              302 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FhideToolWinAll$qippxc                            19 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FshowToolWinAll$qippxc                            19 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FaddStatusBar$qippxc                             604 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FdelStatusBar$qippxc                             261 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FsetStatusField$qippxc                           606 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FgetStatusField$qippxc                           526 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FclearStatusField$qippxc                         408 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FsetMainWindow$qippxc                            162 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FeditVar$qippxc                                  597 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FbrowseBox$qippxc                                770 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@Fedit2Vars$qippxc                                711 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@FconfirmBox$qippxc                               235 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@setupOFN$qr7tagOFNAipct3p6HWND__                 212 B once      49cc98
+  dBshow.exe       @ToolPlugin@FopenFile$qippxc                                  74 B once      49cd6c
+  dBshow.exe       @ToolPlugin@FsaveFileAs$qippxc                                56 B once      49cdb8
+  dBshow.exe       @ToolPlugin@FopenOrSave$qippxcpxc4bool                       651 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@BaseBox@setTexts$qpxct1                           29 B once      49d07c
+  dBshow.exe       @ToolPlugin@BaseBox@showIt$qp8GWWindow                        39 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@BaseBox@windowProc$quiuil                        423 B once      49d0c4
+  dBshow.exe       @ToolPlugin@EditBox@setTexts$qpxct1t1                         37 B once      49d26c
+  dBshow.exe       @ToolPlugin@EditBox@windowProc$quiuil                        307 B once      49d294
+  dBshow.exe       @ToolPlugin@BrowseBox@windowProc$quiuil                      197 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@Edit2Box@setTexts$qpxct1t1t1t1t1                  65 B once      49d490
+  dBshow.exe       @ToolPlugin@Edit2Box@windowProc$quiuil                       404 B once      49d4d4
+  dBshow.exe       @ToolPlugin@ListBox@addItem$qpxc                             210 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@ListBox@$bctr$q4bool                             171 B NOT FOUND 
+  dBshow.exe       @ToolPlugin@ListBox@windowProc$quiuil                        896 B NOT FOUND 
+dBshow.exe       12 of 53 functions found whole; with at least 16 fixed bytes: 11 of 52
+
+== tool_flags_sweep.py recon/core/code/blkstrm.cpp dBshow.exe picaTool.exe mergerTool.exe (round 1)
+blkstrm.cpp                          dBshow.exe        picaTool.exe      mergerTool.exe  
+release (calibrated retail flags)    0/20              0/20              0/20            
+release -DDEBUG                      0/21              0/21              0/21            
+calibrated debug                     2/21              13/21             0/21            
+debug, -r (register variables)       0/21              2/21              0/21            
+debug, no -Od                        12/21             2/21              0/21            
+debug, -O2                           12/21             2/21              0/21            
+debug, -pr                           0/21              0/21              0/21            
+debug, no -k                         2/21              13/21             0/21            
+debug, -x-                           2/21              11/21             0/21            
+debug, no -v                         2/21              9/21              0/21            
+debug, -vi                           2/21              9/21              0/21            
+debug, no -DDEBUG                    1/21              7/21              0/21            
+--set -pc -DDEBUG -x -k -r-          17/21             2/21              0/21            
+--set -v -vi -pc -DDEBUG -x -k -r-   17/21             2/21              0/21            
+--set -pc -DDEBUG -x -k- -r-         17/21             2/21              0/21            
+
+Round 2 (dBshow.exe only), best set '-pc -DDEBUG -x -k -r-': blkstrm 17/21, filrstrm 9/16, volstrm 19/70; '-v -vi -pc -DDEBUG -x -k -r-' the same counts.
