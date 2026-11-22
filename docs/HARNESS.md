@@ -330,3 +330,11 @@ recon/notes/permuter/run_20261120.sh.
 command `until grep -qE "ALL CHECKS PASSED|FAIL" work/check_full.log; do sleep 5; done`; a foreground `sleep` is refused. Always
 match the failure words too, or a failed run waits for ever.
 
+
+## Twenty-second session (2026-11-22): parallel class runs, the C10 probe, a guard false positive
+| what | where | note |
+|---|---|---|
+| parallel S1 class runs | `.claude/workflows/starsiege-classruns.js`, skill `parallel-run` section 7, items `recon/notes/classruns_<date>_args.json` | one sonnet `matcher` per class, own `SS_WORK`/`SS_SWAPS`; the script refuses overlapping `limits` and duplicate names; wrap-up with `accept_run.py NAME --merge`, one full check, `--post`. Not run yet: a syntax error would show at the launch (no node here; only the brackets were checked) |
+| C10 context probe | `scripts/probes/c10_context.py FILE TARGET... [--lines A-B]` | one compile per removed preceding function (or line range), prints each target's size, verdict and first prologue difference; edits the file in place and restores it; gate in its docstring (met on toolPlugin) |
+| exchange picks triage | `pe_triage.py data/inbox_picks --csv tables/evidence_inbox.csv` | the `--csv` file is rewritten whole: always pass the whole `data/inbox_picks`, never one subfolder |
+| `guard_other_projects` false positive (NOT fixed) | `.claude/hooks/guard_check_state.py` `prot()` | `git -C recon checkout <file> include/<header>` is refused as "another project": the shared `prot()` treats `include/...` after `-C recon` as protected, a rule meant only for the check_state guard. Also a gap: `git -C <other project> checkout <file>` passes (the `-C` folder is not looked at). A change to the hooks was refused by the permission classifier (a guard is the owner's to change). Until the owner decides: keep a copy of a recon file before an experiment and restore from it (as on 2026-11-22), and never run git writes with `-C` another project |

@@ -7,6 +7,7 @@ identical to retail outside `.reloc`, figures below. Both repos committed and bu
 triaged (R-025, R-027 done; `tables/evidence_inbox.csv` 82 rows); **workflow `starsiege-classruns` and its items are ready, not
 launched** (skill `parallel-run` section 7; `recon/notes/classruns_2026-11-22_args.json`: wave 1 = 8 class runs, wave 2 = 5);
 leads recorded at the stop rule: Vehicle manager reloads (a helper with the manager as an argument), C10 (`scripts/probes/c10_context.py`).
+Handoff check 2026-11-22 (second of the day): ALL CHECKS PASSED, `PREP: 0 of 487 swaps fail`.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **Tokens, not time, are the limit:** stop a puzzle at its stop rule, ONE cheap agent at a time, read tool output as summaries.
@@ -14,7 +15,7 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 486 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 11:45, 487 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-22 11:57, 487 swapped files): PASS, identical outside .reloc
 - from source: 487 files: 1262313 B = 45.50% of game code, 177769 B = 42.44% of game data from source
 - status table: functions: functional 63, lib 701, matching 7252, unstarted 6822
 - status table: BYTES matching: 1263016 of 2774280 reconstructable (45.526%); libraries (linked from the original .lib) 54008 B excluded
@@ -54,6 +55,6 @@ The other two projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/hom
 **Exchange (2026-11-22):** four members: the lab (`/home/olli/claude/starsiege-lab`, `from_lab/`, ids L-..) tests in the game (FINDINGS.md,
 LAB_REPORT_<date>.md read in place; tables `tables/from_lab_*`). Open from us: R-026 (archive: the deleted .veh editor, Software Heritage tarballs queued; R-025 and R-027 done 2026-11-22),
 R-023 (scripting `ingame_results.csv` line 335), R-004/R-018..R-022, R-005..R-011/R-015. Exes may be requested via the exchange (owner).
-**Pending owner questions:** (1, deferred by the owner on 2026-11-20: do not raise it until the owner does) a backup location off this disk, then `scripts/backup_data.py DEST`.
+**Pending owner questions:** (1, deferred by the owner on 2026-11-20: do not raise it until the owner does) a backup location off this disk, then `scripts/backup_data.py DEST`. (2) **Go for the parallel run** (wave 1, eight sonnet agents; a deadline if it should be time-boxed). (3) The guard hook `guard_other_projects` refuses `git -C recon checkout ... include/x.h` (our own repo) and lets `git -C <other project> checkout` through: may the lead fix both in `.claude/hooks/guard_check_state.py` `prot()` (HARNESS twenty-second; the change was refused as a change to a guard)?
 **Owner's decisions 2026-11-21:** class order in Next item 1 confirmed; IDA Free shelved; small-function pilot run (haiku missed: WORK_PACKAGES §4a). 2026-11-21/22: executables may be requested via the exchange; multipliers worked; the original Dynamix VOL tools are already held. 2026-11-22: yes to the 3Space 2 / 2.5 binaries (R-027; triage with pe_triage.py when picks arrive).
 **Owner reminders:** any other Borland C++ 5.0x build (5.01, a patched 5.02) or optimizer notes would let us test the open register/stack cases (`TOOLCHAIN.md`); remove the old `starsiege-re-workflow` skill from the claude.ai account; a Dynamix `.map`/`.tds`/`.lib`/`.obj` or a DLL exporting C++ names would give real 1999 signatures (a demangler is only worth getting then).
