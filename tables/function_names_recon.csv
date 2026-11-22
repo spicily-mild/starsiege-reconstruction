@@ -498,3 +498,41 @@ addr,name,confidence,evidence
 0x46a4fc,Vehicle::onRemove,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
 0x46a654,Vehicle::onGroupAdd,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
 0x46a71c,Vehicle::onDeleteNotify,20,"draft, not exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use"
+0x461748,SSTimerSet::SSTimerSet,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461780,SSTimerSet::setFullMasks,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461788,SSTimerSet::setDoubleMasks,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461790,SSTimerSet::onDeleteNotify,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x4617bc,SSTimerSet::getSet,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x4618dc,SSTimerSet::addObject,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x46190c,SSTimerSet::removeObject,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461960,SSTimerSet::onAdd,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x4619d8,SSTimerSet::FullSet::onAdd,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461a60,SSTimerSet::FullSet::processEvent,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461ba8,SSTimerSet::DoubleSet::onAdd,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461c30,SSTimerSet::DoubleSet::processEvent,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461ddc,SSTimerSet::FixedSet::onAdd,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x461e64,SSTimerSet::FixedSet::processEvent,30,exact recon (recon/program/code/ssTimerSet.cpp); guess from retail use
+0x462268,DamageSourceRef::getScale,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x462280,damagePartId,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x4622b8,damagePartName,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x4622dc,Damage::getHealthFraction,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x4622f8,Damage::collectMainIds,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x462348,Damage::hasPart,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x462398,Damage::getPart,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x4623f8,Damage::collectIds,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x462478,Damage::resolve,30,exact recon (recon/program/code/esDamage_p1.cpp); guess from retail use
+0x462b4c,Damage::transfer,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x462b94,Damage::applyHit,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x462d84,Damage::findPart,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x462e44,Damage::adjustAll,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x462f20,Damage::addProfile,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x462f60,Damage::Damage,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x462fd0,Damage::~Damage,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x463538,Damage::addPart,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x463648,Damage::dump,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x46375c,Damage::dumpContains,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x463aac,ESDamage::resolve,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x463b08,ESDamage::build,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"
+0x4646d0,ESDamage::writeStates,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x4646f0,ESDamage::readStates,30,exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use
+0x464710,ESDamage::setStates,20,"draft, not exact recon (recon/program/code/esDamage_p2.cpp); guess from retail use"

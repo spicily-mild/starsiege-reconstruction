@@ -57,6 +57,7 @@ recon/program/code/staticShape_p3c.cpp,staticShape_p3c.obj,0x4570f0,0x457518,,,1
 recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45c3d0,,,1
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
+recon/program/code/ssTimerSet.cpp,ssTimerSet.obj,0x461748,0x462268,,,8
 recon/program/code/vehicle_m5a.cpp,vehicle_m5a.obj,0x467d54,0x468078,0x6c5c10,0x6c5c3c,1
 recon/program/code/vehicle_m5b.cpp,vehicle_m5b.obj,0x468e78,0x4690b8,,,1
 recon/program/code/vehicle_m5d.cpp,vehicle_m5d.obj,0x4690b8,0x469174,,,1

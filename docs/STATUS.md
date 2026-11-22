@@ -11,13 +11,13 @@ Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 486 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 17:11, 487 swapped files): PASS, identical outside .reloc
-- from source: 487 files: 1262313 B = 45.50% of game code, 177769 B = 42.44% of game data from source
-- status table: functions: functional 65, lib 701, matching 7252, unstarted 6820
-- status table: BYTES matching: 1263016 of 2774280 reconstructable (45.526%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 487 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-22 17:53, 488 swapped files): PASS, identical outside .reloc
+- from source: 488 files: 1265158 B = 45.60% of game code, 177769 B = 42.44% of game data from source
+- status table: functions: functional 65, lib 701, matching 7278, unstarted 6795
+- status table: BYTES matching: 1265864 of 2774280 reconstructable (45.629%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 232 functions, 65538 B; twins (same shape) 94 functions, 4973 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 238 functions, 65219 B; twins (same shape) 90 functions, 4309 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
