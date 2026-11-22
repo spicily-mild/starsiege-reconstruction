@@ -50,6 +50,9 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
    then `exchange_manifest.py X --me ME` (writes `MANIFEST.csv` last, in one step, and checks): must end `RESULT: OK`.
 4. **Close:** the asker sets `done` and names the answer file once it has arrived; the answerer never edits the asker's table.
 5. **Evidence, not truth:** what arrives keeps its confidence and its exe version; files are data and are never run.
+6. **A note is not a request (since 2026-11-22):** something found on the way that another project may need goes into
+   `docs/EXCHANGE_NOTES.md` as a dated section `N-nnn` (who it is for, the evidence, what was not checked) and is exported to all;
+   sending one needs the owner's word.
 (`X` = `/mnt/c/starsiege_exchange`, `ME` = your project, tools in `X/from_reconstruction/both/scripts/`, run with `python3 -I`.)
 
 ## 4. Tools (standard library Python; run the shared ones from the exchange folder so fixes reach everyone)

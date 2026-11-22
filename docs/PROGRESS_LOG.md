@@ -3542,3 +3542,9 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   `tables/compiler_census.csv`, `TOOLCHAIN.md`, a HARNESS line). Still first for the next session: the two traces for the
   scripting project (one is request S-009) and the eight changed exchange files (skill `inbox-intake`). Open for the owner: whether
   two notes go through the exchange (the `vol` packer fault, the history of the community exe).
+- **Owner, 2026-11-22: "Put thru The two notes."** Sent through the exchange as one new document, `docs/EXCHANGE_NOTES.md`
+  (exported to all as `both/docs/EXCHANGE_NOTES.md`, read back identical, exchange check `RESULT: OK`): N-001 for scripting and lab,
+  the community Go tool `vol` packs volumes the game would misread (read from its source, not run, not tried in the game); N-002
+  for the archive, the three versions of `Starsiege.exe` in the public `ss-rerelease` history with dates, sha1 and the author of
+  the 1.004r change. Neither fact was in the exchange before (`exchange_check.py --find`). Notes of this kind now have a place
+  and a rule (`COLLABORATION.md` section 3, line 6): information, not a request; sent on the owner's word.
