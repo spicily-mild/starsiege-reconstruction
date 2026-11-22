@@ -3154,3 +3154,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   does LoadLibraryA("mem.dll") once (thunk 0x6b31a2) and takes MS_Malloc/MS_Free/MS_Realloc/MS_Calloc by GetProcAddress (0x6b313c);
   MemStar (2021) exports exactly these four. So the lab's 1.000 runs with mem.dll in the folder had MemStar. SCRIPT_FACTS §6.
 - setPilotId ids 1..15 confirmed on pure retail 1.000 without mem.dll (lab run 2026-11-21_pilotsweep1000_nomemdll): the server end is the exe's own null read in loadAIData, not MemStar.
+- **github.com/morluto/rea/scripts looked at (owner's request, 2026-11-22).** REA (MIT) is an MCP toolkit that drives Hopper, Ghidra,
+  IDA or Kuna for AI agents; its scripts are build, release, client and conformance harnesses (JavaScript). Nothing reusable as code:
+  verify-native-pascal-calls is a macOS Free Pascal test, the Ghidra and doc-fact scripts are harnesses whose logic lives elsewhere.
+  Its TH04 showcase (Turbo C++ 4.0J, a 2,139-byte section matched) adds nothing beyond ReC98, already noted here. One idea taken: a
+  one-name-per-address lint (cheap list, multiplier), after the Ghidra prototype-conflict probe; it would have caught the four relinks
+  that failed on name/signature disagreements on 2026-11-21.
