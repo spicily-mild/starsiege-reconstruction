@@ -3664,3 +3664,8 @@ what had come in since and what that one missed. Everything below was measured o
   vehicle files' calls renamed; check_state --full ALL CHECKS PASSED, 489 files, 45.651%. `esDamage_p2.cpp` draft: 6 exact, 28
   DIFF (blockers.csv). Agent's open requests: a `friend class SSTimerSet;` in SimObject (simBase.h, shared header: for the `headers`
   owner; the stand-in cast at +0x14 is exact, so not needed for bytes).
+- **Cheap, while `escs` runs:** `SCRIPT_FACTS` §10 (`dumpDamage` line format; HercPlugin case 0x4a83c0, Damage::dump 0x463648;
+  0x46375c builds a "contains" text nobody calls); TWO-NAMES 21 -> 17 (tank files use the herc names for 0x54cbf0, 0x47b56c,
+  0x469938; Vehicle::setCloaked for 0x468690 as vehicleOrders.h has it; all guesses); check_state --full ALL CHECKS PASSED, 489 files.
+  doc_refs' three hits are not faults (START_HERE.md is planned for Z1, capture_manifest.csv is an exchange name, functions.csv a
+  pipeline output in work/).
