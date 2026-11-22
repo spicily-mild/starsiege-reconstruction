@@ -387,3 +387,12 @@ match the failure words too, or a failed run waits for ever.
 | the tool index is exported as a catalogue (owner agreed 2026-11-22) | `scripts/export_for_agents.py` (`SETS`), `from_reconstruction/both/docs/TOOL_INDEX.md` | 71 files in the export; `--find parse_mission` now shows it. The index changes whenever a tool is added: the others then see one `CHANGED` line |
 | **Guard gap, fixed on the owner's word (2026-11-22: "I agree with all of your suggestions"):** the two paths are in the list, `scripts/hook_test_projects.py` has six lab cases (four block, two reads pass): "all 41 as expected"; `hook_test.sh` 34 ok lines, "extended set: 24 of 24"; two deny lines in `.claude/settings.json`. As found: | `.claude/hooks/other_projects.txt` | the lab's working folder and `from_lab/` are not listed: a redirect and an Edit into `from_lab/`, `sed -i` and an Edit in the lab project all leave the hook with exit 0 (the same Edit in `from_archive/` exits 2). Proposed: the two paths, four `block` cases in `scripts/hook_test_projects.py`, `Edit(//home/olli/claude/starsiege-lab/**)` and `Edit(//mnt/c/starsiege_exchange/from_lab/**)` in the deny list of `.claude/settings.json`. STATUS, owner question 1 |
 
+
+## Twenty-sixth session (2026-11-22): tools made or changed
+| what | where | note |
+|---|---|---|
+| `.mis` container and fields | `scripts/mis_tool.py` (`dump`, `build`, `check`) | L-007 for the lab; gate 75 of 75 retail missions byte for byte; `place` (5 classes, 4,226 objects) and `vehicle` (755, pilot id) views; layout in `docs/MIS_FORMAT.md`; exported |
+| LZH final byte rule | inside `mis_tool.py` (`vehicle_put`) | `lzh_encode.py` adds one final zero byte the retail streams lack: dropped when the stream still decodes the same (755 of 755 byte for byte); `lzh_encode.py` unchanged |
+| replace carried names | `scripts/names_from_relink.py --replace` | 713 names replaced, old ones in `tables/names_replaced_relink.csv`; check names not in `tribes/` by hand (they are guesses) |
+| T1 measurement | `scripts/probes/t1_partial_rows.py` | 0 of 14,137 status rows partly in swapped code |
+| note | `xref.py` | "0 hits in 0 functions searched" means no function holds the address as a dword (the count is after the filter), not a broken tool |

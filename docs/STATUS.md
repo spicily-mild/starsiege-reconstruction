@@ -1,9 +1,9 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-22, end of the twenty-fifth session: second review of plans, exchange, tools, skills and docs on the owner's word; no reconstruction work, figures unchanged).**
+**State (2026-11-22, end of the twenty-sixth session: requests S-009 and L-007 answered (L-007 in part), cheap items, one class run: SSTimerSet whole and Damage part 1 swapped).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
-`PREP: 0 of 487 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
-This session (PROGRESS_LOG twenty-fifth): requests of the other projects are a package now (X1: cut by cost, gate, stop rule; Next item 0); `exchange_check.py --find` reads inside dropped files; `scripts/held_twice.py` (files two projects hold); stale lines of WORK_PACKAGES fixed (nine "open" back-ports were already swapped); the owner's four decisions on it are carried out (below).
+`PREP: 0 of 489 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
+This session (PROGRESS_LOG twenty-sixth): S-009 answered (`SCRIPT_FACTS` §8-9); `scripts/mis_tool.py` for the lab (75 of 75 `.mis` byte for byte, places of 4,226 objects, vehicles with pilot id); R-021 closed, two claims corrected, R-028 to the lab (the `if (x)` test, owner's word); 713 carried names replaced from the relink; Silent Thunder classes; T1 closed; class run `sstimer`: ssTimerSet.cpp and esDamage_p1.cpp swapped (vehicle headers now name the damage object Damage/ESDamage).
 Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C:\CB3` beside `C:\BC5` and retail is the stock 5.02 (`TOOLCHAIN.md`); `scripts/probes/source_check.py FILE` is the second oracle for stuck functions; **the two traces and L-007 are NOT done** (Next item 0); workflow `starsiege-classruns` is ready, not launched (`recon/notes/classruns_2026-11-22_args.json`); lead at the stop rule: Vehicle manager reloads.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
@@ -12,9 +12,9 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 488 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 18:01, 489 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-22 18:09, 489 swapped files): PASS, identical outside .reloc
 - from source: 489 files: 1265790 B = 45.62% of game code, 180565 B = 43.11% of game data from source
-- status table: functions: functional 65, lib 701, matching 7286, unstarted 6787
+- status table: functions: functional 65, lib 701, matching 7287, unstarted 6787
 - status table: BYTES matching: 1266496 of 2774280 reconstructable (45.651%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 232 functions, 65538 B; twins (same shape) 90 functions, 4309 B
@@ -27,7 +27,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (first; owner, 2026-11-22: "The trace is for the next session"; open ones: `session_start.py`). (a) **S-009 answered 2026-11-22** (`SCRIPT_FACTS_FROM_RECON.md` §8, the `<S#>` codes §9; exported; waits for the asker to close it). (b) **L-007 part 1 done 2026-11-22** (`scripts/mis_tool.py` dump/build/check, 75 of 75 retail `.mis` byte for byte; `docs/MIS_FORMAT.md`; exported for the lab); part 2 the same day for the classes already run: place of StaticShape, Turret, SimMarker, SimDropPoint, ESNavMarker and the vehicle view (position, heading, skin, **pilot id**) of all 755 Herc/Tank/Flyer; waiting: StaticInterior, SimTrigger, the terrain/volume names, with their class runs. (c) exchange import done 2026-11-22, R-021 done (two claims corrected). `if (x)`: R-028 to the lab (owner's word). The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
+0. **X1 requests of the other three** (open ones: `session_start.py`). S-009 answered (waits for the asker to close it); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), the rest (StaticInterior, SimTrigger, terrain/volume names) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
