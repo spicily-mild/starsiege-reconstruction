@@ -3381,3 +3381,30 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   stored. It matters only if a peer project packs volumes with this tool. The same organisation's other repositories (memstar,
   open-siege, ss-rerelease, archive-ss-release) were not looked at: the archive project has the 26 repositories on its deferred list
   (`INBOX_REVIEW_2026-11-19.md`).
+- **Owner, 2026-11-22: "Check the rest of these too" (the 26 repositories of `github.com/orgs/StarsiegePlayers`).** Checked for
+  what they tell about the exe, not catalogued (the archive has them on its deferred list). New tool `scripts/github_org_survey.py ORG
+  OUTDIR`: every repository's file tree through the public API, no clone; answers kept in `data/github/_survey/` (report:
+  `_report.txt`). Four small repositories cloned beside it (vol, memstar, open-siege, darkstar-query-go); all untrusted data, nothing run.
+  **Result: no new build, no symbols, no Dynamix source; one hint for the ESCSDelegate class run.**
+  - *Binaries:* `archive-ss-release` (archived, 564 MB) is the retail 1.000 install: its 4 exes and 3 DLLs are files we hold, by
+    content (`Starsiege.exe` = `data/builds/Starsiege_1000_retail.exe`). `ss-rerelease` (514 MB, the SSP distribution of 2021-07-01):
+    3 exes and 11 DLLs, 12 held by content (`Starsiege.exe` = the community 1.003r, `Starsiege_1004.exe` = 1.004r, both in
+    `data/archive/DynamixStarsiege`); not held: this `mem.dll` (361,984 B) and `dinput.dll` (58,368 B), community hooks, not fetched.
+    Its history has three versions of `Starsiege.exe`, all held: 2020-01-30 "1.004 Initial Commit" = the unpatched 1.004
+    (sha1 175af085…); 2020-02-09 "OpenGL Hooking Fix (Authored by surprising_steve)" = 1.004r (55ba3548…); 2021-07-01 = 1.003r
+    (41488b4d…). So the 46-byte import change that makes 1.004r (line "46-byte post-release change" above) has an author and a date.
+    The two `-vol` repositories hold unpacked volume contents (scripts, art, sound) by their description and file kinds; not
+    compared with our extracts. The only binaries in `installer` are NSIS plug-in DLLs.
+  - *memstar* (9e5e9b6, 2021-08-05): an older state of what we imported from PlagueDog/memstar @ 8725ed86: 407 `MultiPointer` entries
+    against our 1,293 rows, 2 names we lack (`ptr_patchSubdivideTest`, `ptrWideScreen`: 1.003/1.004 only), 2 entries with a 1.000 value.
+  - *open-siege* (a 2024-06-16 copy of Open-Siege/Open-Siege): file-format readers and a script-host hook; for the exe it carries one
+    function per version, `ConsoleEval` at 1.000 0x5d3d00, 1.002 0x5d4dd8, 1.003 0x5e2bbc, 1.004 0x5e6460. Three agree with our
+    cross-build pairs (1.004-1.003, 1.004-1.000); 1.002 not checked (no table). Retail 0x5d3d00 is in `console.cpp`, in the relink.
+  - *darkstar-query-go* (7c2e266, 2022-01-26; with it neos-thicc-master, MasterSite, the PHP query scripts): the server query
+    protocol. Its packet types are the developers' own, `CSDelegate::GameInfoPacketType` in Tribes `netCSDelegate.h` (0x03-0x08).
+    **Hint, community names, guesses until read in the code:** its layout of the ping reply: header `total` byte used as a game
+    mode ("??" in its source), header `id` = players (low byte) and max players (high byte), then "es3a", one status byte, the
+    10-byte version "V 001.000r", the server name; status bits from bit 0: Protected, Dedicated, AllowOldClients, Started, Dynamix,
+    WON. In retail both strings are used by `ESCSDelegate::getPingInfo` 0x45fdf8 and `gotPingInfo` 0x45fbf8 (`xref.py 0x6c3ba7`).
+  - *The rest* (api, launcher, both Discord bots, www and its content, the docker and lutris files, gh-actions, torque3d-master-php,
+    shortlink-landing-page; `docker-gameserver` holds 13 server `.cs` scripts, the scripting project's subject): nothing about the exe.

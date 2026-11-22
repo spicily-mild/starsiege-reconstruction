@@ -36,7 +36,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    worked and what is left in it: `tables/class_runs.csv`. **Parallel run: waits (owner, 2026-11-22: "Wait for parallel run for now"; do not raise it).** When he calls it: `Workflow starsiege-classruns` with
    wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
    what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); next: SSTimerSet /
-   Damage / ESDamage, ESCSDelegate, StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
+   Damage / ESDamage, ESCSDelegate (ping reply hint: PROGRESS_LOG 2026-11-22, "Check the rest"), StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control). GuiProfilePack: `recon/twins/small01.cpp`.
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
