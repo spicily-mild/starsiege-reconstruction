@@ -3136,3 +3136,12 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   the global 0x757818, destroys the ESCSDelegate instance (0x6c3bdc) and the object at 0x6c3bd8 and returns 1
   (EXCEPTION_EXECUTE_HANDLER), so Windows ends the process without crash reporting. SCRIPT_FACTS §6, exported; told the lab with the
   setPilotId explanation and a prediction (ids 2..15 without a Pilot block also end a 1.000 server).
+- **Lab follow-ups (2026-11-21, owner: "You should have access to any executable that you could learn from, i give permission to
+  request them via the exchange"; memory saved).** (1) The pilot table 0x74c16c that loadAIData reads for ids 1..15 is the campaign
+  SQUAD (written only by GuiSquadController, read by PlayerManager::refreshSquad and the profile/recruit/SP menus; xref.py); map Pilot
+  blocks go to the list 0x74c0ac, searched only for other ids. That explains the lab's sweep (ids 1-15 all end a 1.000 server, also
+  with map blocks 5 and 12; 0 and 16-30 do not), against our first prediction. (2) The 1.003r client from from_lab (sha256 7dde1c9c...,
+  data/inbox_picks/from_lab/, holdings row): both crash offsets are the texel read of `_GFXRenderSpanUVS` (rn_nptex.asm; retail
+  0x63ca27, the same loop bytes at 0x63cc8b), the software renderer. (3) Requests R-024 (lab: the 1.003r server exe and other
+  non-retail exes; the client arrived) and R-025 (archive: the 12 exe rows of build_candidates.csv first, disc images later).
+  match_status.csv labels 0x63ca27 with tu rn_nontx.asm; the swapped rn_nptex.obj places _GFXRenderSpanUVS there (label wrong).

@@ -123,9 +123,14 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
   - *`False` from setPilotId, order and others is the interpreter's default, not an answer:* a C++ console callback that returns
     nothing (NULL) is printed as "False" by the function-call node (eval, retail-identical). It says nothing about success.
   - *`setPilotId(v, 1)` / `(v, 13)` ending a 1.000 server:* `Vehicle::loadAIData` 0x47b0bc (retail name; byte-exact in the relink)
-    takes pilot ids 1..15 from a fixed table and reads a field of the record without a null test: with no Pilot block for that id
-    in the map, the record is null and the server reads through it. Ids 0 and >= 16 are searched in a list (safe: no pilot found,
-    no AI data). Prediction: every id 1..15 without a Pilot block ends a 1.000 server; 16 and up do not. 1.003r evidently checks.
+    takes pilot ids 1..15 from a fixed table and reads a field of the record without a null test. That table (0x74c16c) is the
+    single-player campaign SQUAD: it is written only by the squad screen (GuiSquadController 0x503d40, 0x503fb4) and read by
+    PlayerManager::refreshSquad and the profile, recruit and single-player menus. Map-defined `Pilot` blocks go into the list
+    0x74c0ac, which loadAIData searches only for ids outside 1..15. So on a dedicated server ids 1..15 always hit an empty squad
+    slot and the server reads through a null record, whatever the map defines; 0 and 16 and up are safe. The lab's sweep on 1.000
+    (2026-11-21_pilotsweep1000): ids 1-15 each end the server, also 5 and 12 with map Pilot blocks of those ids; 0 and 16-30 do not.
+    (Our first prediction, "a map block for the id avoids it", was wrong; the lab's test showed it.) 1.003r evidently checks.
+    For map AI: give Pilot blocks ids of 16 or more.
   - *The seven timers:* five periods are the pilot record's values x a random 0.9..1.1; the nearby-target search runs every 0.3 s
     (fixed), the voice-line timer about every 15 s (x 0.9..1.1); each timer starts at a random phase.
   - *Client crash offsets 0x0024f94f / 0x0024f968:* in the 1.003r community client, which this project does not hold; with that
@@ -137,3 +142,9 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     without its crash reporting, so no event-log or WER record. A server ended by an access violation (setPilotId 1..15 without a
     Pilot block; probably the newObject forms too) therefore just stops, with the console's last line the one before the call. The
     client crashes the lab logged are the 1.003r client, whose filter (if any) is not this one.
+  - *The two 1.003r client crashes (c0000005 at module offsets 0x0024f94f and 0x0024f968):* both are the texel read `mov al, [esi]`
+    of the inner loop of `_GFXRenderSpanUVS`, the software renderer's non-perspective textured shaded span filler (Tribes Dgfx
+    assembly `rn_nptex.asm`; retail 1.000 0x63ca27, the identical loop at 0x63cc8b; in the 1.003r client 0x12cbc higher, around
+    0x64f947). The read walks outside the texture. So the client was drawing in SOFTWARE mode when it crashed; whether the crash
+    belongs to the software renderer can be tested by running the same ramp with the OpenGL or Glide renderer. (Exe from from_lab,
+    sha256 7dde1c9c..., kept in data/inbox_picks/from_lab/; never run here.)
