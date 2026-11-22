@@ -3175,3 +3175,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   nothing for 32-bit Borland. ReaSwitchEvidenceProbe only tests how Ghidra's switch cases are labelled (no recognition). One rule
   taken from ReaPrototypeConflictProbe: `RET n` must agree with the declared stack-parameter bytes. New cheap item (multiplier): a
   stack-width check of our declarations of retail callees from their mangled names against retail's `ret N`.
+- **Multiplier 3 of 3: five permuter passes** (`cpp_permuter.py`): if_switch/switch_if, name_cond (a condition or bool argument held
+  in a bool local; never an expression with a call), split_init, ref_local/value_local, ctor_fields/fields_ctor. Gate (one plant per
+  pass in a swapped exact function, one round): if_switch and name_cond EXACT by their own pass (98.2 and 98.9 -> 100); split_init's
+  plant EXACT by hoist_decl; value_local and fields_ctor restore the original text exactly, but the permuter scores those two exact
+  functions 57.8/87.7 even unmodified: new cheap item (multiplier), the permuter's score for some exact functions. Files restored
+  byte for byte after every case.

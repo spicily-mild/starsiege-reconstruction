@@ -15,13 +15,23 @@ usage (repo root): .venv/bin/python -I scripts/cpp_permuter.py FILE FUNC SYMBOL 
 Score per variant (higher is better): (exact, same size, funcdiff -S similarity, raw similarity). A variant counts as better only
 if the score rises; the log lists every pass that improved, so a human reads WHAT changed (the permuter's own advice: pick out the
 sensible changes; random improvements can be accidents).
-Passes (decomp-permuter names in brackets): split_and / join_if [perm_condition, perm_ins_block], swap_cmp [perm_commutative,
+Passes (decomp-permuter names in brackets; since 2026-11-22 also if_switch/switch_if, name_cond, split_init, ref_local/value_local,
+ctor_fields/fields_ctor): split_and / join_if [perm_condition, perm_ins_block], swap_cmp [perm_commutative,
 perm_inequalities], not_form, swap_decls [perm_reorder_decls], hoist_decl / sink_decl [perm_var_cond_block], inline_var [perm_remove_var],
 reverse_if [perm_reverse_cond], chain_assign / split_chain [perm_chain_assignment], compound [perm_compound_assignment], incr_form,
 for_init.
 GATE (2026-11-20, two rounds): 4 of 4 planted reversions of known matches recovered to the original score: Tank::tick `&&` -> nested if
 (split_and, exact again, 1 round), WeaponArray::applyList branches swapped (reverse_if) and named `server` local (inline_var), Herc::initialize
 five-way chain split (chain_assign x4 after the round-2 fix that extends a chain). Plants and logs: work/perm_gate/ (run.sh), HARNESS.md.
+GATE 2 (2026-11-22, five new passes, one planted reversion each in a swapped exact function, one round; script and logs
+recon/notes/permuter/gate_2026-11-22/): if_switch (Tank::read: `if (v == 1) {}` -> the one-case switch) EXACT by if_switch, -S 98.2 ->
+100; name_cond (StaticShape::packUpdate: the bool local animFlag inlined) EXACT by name_cond, 98.9 -> 100; split_init (Tank::getEyeTransform:
+`TMat3F node = ...` joined) EXACT, but by hoist_decl (split_init's own output is the original text, checked without compiling);
+value_local (Vehicle::aiUpdateAim: by-value TMat3F made a const reference) and fields_ctor (Tank::aimStep: EulerF ctor written as three
+field stores) restore the original text exactly, but this permuter scores those two functions 87.7 and 57.8 even unmodified (they are
+exact in the relink), so their score cannot confirm it. LIMIT found: the score is wrong for some exact functions (to look into: what
+funcdiff compares for aimStep and aiUpdateAim). name_cond never moves an expression with a call (side effects); like every pass, apply
+only sensible changes.
 Cost: compile time only (no agent); a 3-round search of one function is 50-200 compiles, several minutes.
 """
 import os, re, sys, subprocess, itertools, shutil, hashlib
@@ -188,7 +198,70 @@ def p_for_init(b):
         yield 'for_init', b[:m.start()] + '%sfor (%s %s = %s;' % (m.group(1), m.group(2), m.group(3), m.group(4).strip()) + b[m.end():]
     for m in re.finditer(r'^([ \t]+)for\s*\(\s*(int|unsigned int|UInt32|Int32)\s+(\w+)\s*=\s*([^;]+);', b, re.M):
         yield 'for_init', b[:m.start()] + '%s%s %s = %s;\n%sfor (;' % (m.group(1), m.group(2), m.group(3), m.group(4).strip(), m.group(1)) + b[m.end():]
-PASSES = [p_split_and, p_join_if, p_swap_cmp, p_not_form, p_swap_decls, p_hoist_sink, p_inline_var, p_reverse_if, p_chain, p_compound, p_incr, p_for_init]
+# ---- passes added 2026-11-22 (cheap-list multiplier: the forms that decided matches on 2026-11-20/21, BORLAND_QUIRKS C34-C50)
+def _args(s):                                # split at top-level commas
+    d = 0; out = []; last = 0
+    for j, ch in enumerate(s):
+        if ch in '([': d += 1
+        elif ch in ')]': d -= 1
+        elif ch == ',' and d == 0: out.append(s[last:j].strip()); last = j + 1
+    out.append(s[last:].strip()); return out
+def p_if_switch(b):                          # `if (v == K) S` <-> `switch (v) { case K: S break; }` (Tank::read, C40: dec al vs cmp al,1)
+    for m in re.finditer(r'\bif\s*\(\s*(%s)\s*==\s*(-?\d+|0x[0-9a-fA-F]+)\s*\)' % ID, b):
+        e = _stmt_end(b, m.end())
+        if e < 0 or re.match(r'\s*else\b', b[e:]): continue
+        body = b[m.end():e].strip()
+        if body.startswith('{'): body = body[1:-1].strip()
+        ind = re.search(r'[^\n]*$', b[:m.start()]).group(0)
+        inner = (body + ' ' if body else '')
+        yield 'if_switch', b[:m.start()] + 'switch (%s)\n%s{\n%scase %s:\n%s   %sbreak;\n%s}' % (m.group(1), ind, ind, m.group(2), ind, inner, ind) + b[e:]
+    for m in re.finditer(r'\bswitch\s*\(\s*(%s)\s*\)\s*\{\s*case\s+(-?\d+|0x[0-9a-fA-F]+)\s*:\s*((?:(?!\bcase\b|\bdefault\b)[^{}])*?)\bbreak\s*;\s*\}' % ID, b):
+        body = m.group(3).strip()
+        yield 'switch_if', b[:m.start()] + 'if (%s == %s)\n   {\n   %s\n   }' % (m.group(1), m.group(2), body) + b[m.end():]
+def p_name_cond(b):                          # a condition or bool argument held in a `bool` local (C34/C36/C41: setne/and/test forms)
+    top = re.match(r'\{[ \t]*\n', b)
+    if not top: return
+    lead = top.end(); k = lead; spots = {lead}
+    for dm in _decls(b):                     # the leading declarations: the new local may go before, between or after them
+        if dm.start() != k: break
+        k = dm.end() + 1; spots.add(k)
+    spots = sorted(spots)
+    n = 0
+    for m in re.finditer(r'\b(if|writeFlag)\s*\(', b):
+        p0 = m.end() - 1; p1 = _close_paren(b, p0); e = b[p0 + 1:p1 - 1].strip()
+        if not e or re.fullmatch(ID, e) or '=' not in e and '&' not in e and '<' not in e and '>' not in e: continue
+        if re.search(r'[A-Za-z_]\w*\s*\(', e): continue        # no calls: moving one would change the order of side effects
+        n += 1; v = '_pc%d' % n
+        nb = b[:p0 + 1] + v + b[p1 - 1:]
+        line0 = b.rfind('\n', 0, m.start()) + 1; ind = re.match(r'[ \t]*', b[line0:]).group(0)
+        yield 'name_cond', nb[:line0] + '%sbool %s = %s;\n' % (ind, v, e) + nb[line0:]
+        for sp in spots:
+            yield 'name_cond', nb[:sp] + '   bool %s = %s;\n' % (v, e) + nb[sp:]
+def p_split_init(b):                         # `T a = b;` -> `T a; a = b;` in place (C37; getEyeTransform's TMat3F node)
+    for m in _decls(b):
+        if not m.group(5): continue
+        yield 'split_init', b[:m.start()] + '%s%s%s;\n%s%s = %s;' % (m.group(1), m.group(2), m.group(3), m.group(1), m.group(3), m.group(5).strip()) + b[m.end():]
+REFT = r'(?:TMat3F|RMat3F|Point3F|Point2F|Point2I|EulerF|Box3F|Box2I|ColorF|BitSet32)'
+def p_ref_local(b):                          # a by-value class local <-> a const reference (C37)
+    for m in re.finditer(r'^([ \t]+)(%s)\s+(%s)\s*=\s*([^;]+);' % (REFT, ID), b, re.M):
+        yield 'ref_local', b[:m.start()] + '%sconst %s &%s = %s;' % (m.group(1), m.group(2), m.group(3), m.group(4).strip()) + b[m.end():]
+    for m in re.finditer(r'^([ \t]+)const\s+(%s)\s*&\s*(%s)\s*=\s*([^;]+);' % (REFT, ID), b, re.M):
+        yield 'value_local', b[:m.start()] + '%s%s %s = %s;' % (m.group(1), m.group(2), m.group(3), m.group(4).strip()) + b[m.end():]
+FIELDS = {'Point3F': 'xyz', 'EulerF': 'xyz', 'Point3I': 'xyz', 'Point2F': 'xy', 'Point2I': 'xy'}
+def p_ctor_fields(b):                        # `T e(x, y, z);` <-> `T e; e.x = x; e.y = y; e.z = z;` (C42/C50)
+    for m in re.finditer(r'^([ \t]+)(%s)\s+(%s)\s*\(([^;]*)\);' % ('|'.join(FIELDS), ID), b, re.M):
+        a = _args(m.group(4)); f = FIELDS[m.group(2)]
+        if len(a) != len(f): continue
+        ind = m.group(1)
+        yield 'ctor_fields', b[:m.start()] + '%s%s %s;\n' % (ind, m.group(2), m.group(3)) + '\n'.join('%s%s.%s = %s;' % (ind, m.group(3), c, x) for c, x in zip(f, a)) + b[m.end():]
+    for m in re.finditer(r'^([ \t]+)(%s)\s+(%s)\s*;[ \t]*\n' % ('|'.join(FIELDS), ID), b, re.M):
+        f = FIELDS[m.group(2)]; v = m.group(3)
+        rx = ''.join(r'[ \t]*%s\.%s\s*=\s*([^;]+);[ \t]*\n' % (re.escape(v), c) for c in f)
+        mm = re.match(rx, b[m.end():])
+        if not mm: continue
+        yield 'fields_ctor', b[:m.start()] + '%s%s %s(%s);\n' % (m.group(1), m.group(2), v, ', '.join(x.strip() for x in mm.groups())) + b[m.end() + mm.end():]
+PASSES = [p_split_and, p_join_if, p_swap_cmp, p_not_form, p_swap_decls, p_hoist_sink, p_inline_var, p_reverse_if, p_chain, p_compound, p_incr, p_for_init,
+          p_if_switch, p_name_cond, p_split_init, p_ref_local, p_ctor_fields]
 
 # ------------------------------------------------------------------ compile + score
 def score(src_text, path, sym, addr, scratch):
