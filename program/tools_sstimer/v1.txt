@@ -1,0 +1,24 @@
+@@ old
+   if (amount > 0.0f)
+   {
+      float rest = amount;
+      while (rest > 0.0f && i < mainParts.size())
+         repair(mainParts[i++], &rest, flag);
+@@ A
+   if (!(amount <= 0.0f))
+   {
+      float rest = amount;
+      while (!(rest <= 0.0f) && i < mainParts.size())
+         repair(mainParts[i++], &rest, flag);
+@@ B
+   if (amount > 0)
+   {
+      float rest = amount;
+      while (rest > 0 && i < mainParts.size())
+         repair(mainParts[i++], &rest, flag);
+@@ C
+   if (amount > 0.0f)
+   {
+      float rest = amount;
+      while (i < mainParts.size() && rest > 0.0f)
+         repair(mainParts[i++], &rest, flag);

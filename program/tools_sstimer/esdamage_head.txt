@@ -1,0 +1,21 @@
+// Reconstruction (retail 1.000), Starsiege-only. Second of two 1999 files in 0x461748-0x464974 (the first is ssTimerSet.cpp, 0x461748-0x462268):
+// Damage and ESDamage, retail 0x462268-0x464974, data 0x6c4f74-0x6c5af0.
+// Bounds (evidence): 0x462268 is the first function that reads the name table 0x6c4f74 (data of this file; the SSTimerSet vtables end at
+// 0x6c4f74) and nothing between the SSTimerSet type descriptors and it belongs to Damage. The file ends with the static constructor 0x46492c
+// (the Random generator 0x71ef08 and the four TS::Material statics at 0x71f304) and its destructor 0x464958, then the Vector<Damage::
+// CollisionImageProfile> dtor/ctor/resize triple 0x464b60/0x464b90/0x464bac is the tail (type descriptors of TS::Shape::Mesh etc. between
+// 0x464974 and 0x464b60 belong to the next file, ESShapeInstance). Damage and ESDamage are ONE file: the startup entry 0x46492c covers
+// the statics of both (tables/startup_anchors.csv). The ESDamage vtable 0x6b9aa8 is a communal, ESDamage's constructor and destructor are
+// inline elsewhere (Vehicle's constructor 0x4670f8 calls the Damage constructor 0x462f60 for the ESDamage at +0x234).
+// File name esDamage.cpp and every name are GUESSES (confidence 0.3), see esDamage.h. Several argument lists and offsets of foreign objects
+// (DamageHit, DamageSource, DamageShapeOwner) are stand-ins with the retail offsets, named by use only.
+#include <sim.h>
+#include <simev.h>
+#include <console.h>
+#include <string.h>
+#include <ts_CelAnimMesh.h>
+#include <ts_material.h>
+#include "esDamage.h"
+
+struct DamageName { int id; const char *name; };
+int stricmp(const char *, const char *);
