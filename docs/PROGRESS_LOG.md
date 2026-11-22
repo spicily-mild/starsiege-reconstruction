@@ -3365,4 +3365,6 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   fail`, "0 of them outside .reloc"; BYTES matching 1263016 of 2774280 (45.526%), unchanged all session. Exchange `RESULT: OK`,
   nothing open for us; ours: R-015 (standing) and R-026 to the archive, R-018 (b), R-020, R-021 to the lab. No `TWICE` line is
   left: the scripting project dropped its copies of the run tables. First next session (owner): the two traces in byte-exact code.
+- **Owner, 2026-11-22, on the guard's remaining refusal (a read with `.replace()` on the same statement):** "use the workaround to
+  do the replace on the next line from now on". The guard stays as it is; the rule is in the `inbox-intake` skill (Traps) and HARNESS.
 
