@@ -25,6 +25,11 @@ Answered: **L-001** (lab) and **S-005** (scripting), 2026-11-21: the lab is a me
 "lab" (`--me lab`, `from_lab/`, ids `L-...`), `exchange_manifest.py` takes `--me lab` and `--for lab`, `exchange_import.py` takes the
 lab's `ingame_results.csv` and `callback_order.csv` (and now refuses a table whose rows have the wrong field count, see R-023), and the
 exchange README (from `docs/EXCHANGE_README.md`) names the lab, its folder and its ids. Re-exported the same day.
+Answered: **S-009** (scripting, 2026-11-22: how the `Control::` commands find a control): `SCRIPT_FACTS_FROM_RECON.md` §8, read from
+byte-exact code (0x5c1584, lookup 0x5c1488): a non-zero number is a tag, else a case-insensitive name; looked up in two global sets of
+the client manager (every loaded control, shown or not; first added wins); not found gives `""` silently; the getters' two usage lines
+come from a fall-through into the setters' part (with two arguments a getter returns "True"). The `<S#>` tag (0x5b7710) was not read:
+your own reading of the stock `sim.strings.cs` closed it.
 Answered: **L-002** (lab, 2026-11-21: a tool that writes `.veh` files): `scripting/scripts/build_vehicle_config.py` with
 `lzh_encode.py` (exported the same day, before the request was read): `build spec.json OUT.veh` from vehicle id, mounts, weapons, fire
 groups, skin path and name; `dump FILE` gives a spec to start from; `check FILE...` dumps, rebuilds and compares the bytes (84 of 84

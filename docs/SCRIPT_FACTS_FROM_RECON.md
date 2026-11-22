@@ -211,3 +211,54 @@ manager's CRC function, the terrain block list, the packet stream loop near 0x66
   `DM_Avalanche.ted#0.dtb` starts at file offset 0x3bc with `GBLK`, its size and version 5; the name `block-0` is at 0x3c8, its
   terminating zero at 0x3cf, unused padding 0x3d0-0x3d7. The heights behind it are compressed (version 4 and later): not there.
 
+
+## 8. How the `Control::` commands find a control (2026-11-22, for the scripting project's S-009)
+
+Code read: the SimGui plugin's command callback 0x5c1584-0x5c25d8 (`Plugin::consoleCallback`), its lookup 0x5c1488 (`findControl`,
+name a guess, 0.8), `Control::onAdd`/`setTag`/`onNameChange` (0x5b92e0 file), the two sets made at start (0x58bf50 file), the
+string table (0x55d7c0) and the interpreter's call of a command (0x5d6424 file). All are byte-exact in our relink.
+Commands covered: `Control::performClick`, `getValue`, `getVisible`, `getActive`, `getText`, `TextList::Clear` (one argument) and
+`Control::setValue`, `setVisible`, `setActive`, `setText`, `TextList::AddLine` (two arguments).
+
+- **The lookup.** The first argument is read as a number first (C `atoi`): if it gives a non-zero number, the control is looked up
+  **by tag**; otherwise **by name**. So `Control::getValue(1234)` and `Control::getValue("1234")` are tag lookups, and a name that
+  begins with digits (`"2ndList"`) is taken as tag 2. A name cannot be found if it starts with a non-zero number.
+- **Where it looks.** Not in the canvas or the top window: in two global sets of the **client** sim manager, `NamedGuiSet` (every
+  control that has a name; it joins when it is added or renamed) and an unnamed tagged set (every control with a non-zero tag).
+  So a control of any loaded GUI can be found, also one of a dialog or screen that is not shown, as long as the control object
+  still exists (a deleted control leaves the sets). The **first** match in the order the controls were added wins; two controls
+  with the same name or tag: the older one is used.
+- **Names are not case-sensitive** (both go through the string table, which is case-insensitive by default): `"GroupList"` and
+  `"grouplist"` are the same control. A tag must match exactly.
+- **Not found:** nothing is printed; the command returns an empty string (`""`), for the getters and the setters alike.
+- **Returns when found.** `performClick`: `""` (it sends one mouse-down at the control's top left corner, not a mouse-up).
+  `getValue`: the control's own value text; a control class without one gives `"False"` (the command returns no string and the
+  interpreter turns that into "False"). Classes with a value we have read: SimpleText (and its kin), TextList, the test check
+  box and radial; ProgressCtrl takes a value but gives none back. `getVisible`: "True"/"False". `getActive`: "True"/"False"
+  ("False" also for a control that is not an active control). `getText`: the text of a text control, `""` for any other.
+  `TextList::Clear`: "True" (also when the control is no text list, which is then left alone). Every setter returns **"True"**
+  once the control is found, also when the control is of the wrong class and nothing changed (`setText` on a non-text control,
+  `setActive` on a non-active one). `setVisible` changes visibility only (no redraw request of its own).
+- **Wrong argument count: the two usage lines.** A one-argument command with the wrong count prints `<command>(control);` and
+  then runs on into the two-argument part, so: with **two** arguments it does the lookup and returns "True" (or `""` if not
+  found) and changes nothing, `Control::getValue(c, x)` prints `Control::getValue(control);` and returns "True"; with **no** or
+  three or more arguments it also prints `<command>(control, value);` and returns "False". This is why the lab's sweep shows both
+  usage forms for the getters. A two-argument command with the wrong count prints only `<command>(control, value);` and returns
+  "False".
+- Every command returns "False" before anything else if the plugin has no sim manager (not met in a running game).
+
+## 9. Text format control codes in GUI text (`<S#>` and the rest; 2026-11-22, with S-009)
+
+Code read: `TextFormat::formatControlString` 0x5b7710-0x5b8ec4 (name from the 1.004 symbols' class, 0.8), byte-exact in our relink.
+Your reading of the Dynamix comment in the stock `sim.strings.cs` is right; the details as the exe has them:
+- A code is `<` letter argument `>`; letters are not case-sensitive. `<<` draws a `<`. A `<` with no `>` after it ends the
+  formatting.
+- `<S#>` line spacing: each new line moves down by **#/2 times the font height**; default 2 (single spacing), `<S1>` half, `<S4>`
+  double. Retail 1.000 clamps it to at least 1 (`<S0>` acts as `<S1>`; Tribes' form of this file clamps to 2).
+- `<Y#>` (not in the Tribes form): moves the current line **up** by # pixels.
+- `<N>` new line (also clears past a bitmap's bottom). `<J>` justify: `<JC>` centre, `<JR>` right, anything else left.
+- `<F#>` font number 0-9 (clamped; a number with no font loaded falls back to font 0).
+- `<L#>` / `<R#>` left / right margin in space widths.
+- `<V` name `>`: the text after the V is looked up as a console variable and the code is replaced by its value when the text is
+  formatted (whether the name is written with or without `$` was not read).
+- `<B` bitmap `>`: at most 8 bitmaps per text; padding `<Bx,y:name.bmp>` (default 4 pixels each side).
