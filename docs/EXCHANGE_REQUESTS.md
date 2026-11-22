@@ -25,6 +25,16 @@ Answered: **L-001** (lab) and **S-005** (scripting), 2026-11-21: the lab is a me
 "lab" (`--me lab`, `from_lab/`, ids `L-...`), `exchange_manifest.py` takes `--me lab` and `--for lab`, `exchange_import.py` takes the
 lab's `ingame_results.csv` and `callback_order.csv` (and now refuses a table whose rows have the wrong field count, see R-023), and the
 exchange README (from `docs/EXCHANGE_README.md`) names the lab, its folder and its ids. Re-exported the same day.
+Part of **L-007** (lab, 2026-11-22: a `.mis` reader and builder), cut as package X1 says: **part 1 done**, the container:
+`lab/scripts/mis_tool.py` (`dump FILE.mis [OUT.json]`, `build SPEC.json OUT.mis`, `check FILE...`), `lab/docs/MIS_FORMAT.md` (the layout note),
+with `persist_classes_retail.csv` and `lzh_decode.py`. `check` gives the 75 `.mis` files of the retail 1.000 install back byte for byte
+(7,852 objects, 24 classes); groups are decoded with their children and the children's names; the data of the 20 other classes is
+kept as hex. So (b) a bare arena (take StaticShape/StaticInterior nodes out of their groups) and (c) N copies of an object work now;
+(a) adding a Herc works as a copy of a Herc node from another retail mission (tested: copied into DM_City_on_the_Edge with the props
+taken out; the built file reads back and rebuilds the same; not loaded in the game: that is your part). **Waiting:** part 2, the
+fields of each class (position, the pilot), with that class's run in our class order (Vehicle, StaticShape, SimMarker,
+ESNavMarker, SimDropPoint ...); which Vehicle field holds the pilot is not known yet (stock vehicles carry only the skin string).
+Part 3, no `.ted.vol` work, as asked. Built files to run first: a stock mission with its props removed, and one with a copied Herc.
 Answered: **S-009** (scripting, 2026-11-22: how the `Control::` commands find a control): `SCRIPT_FACTS_FROM_RECON.md` §8, read from
 byte-exact code (0x5c1584, lookup 0x5c1488): a non-zero number is a tag, else a case-insensitive name; looked up in two global sets of
 the client manager (every loaded control, shown or not; first added wins); not found gives `""` silently; the getters' two usage lines

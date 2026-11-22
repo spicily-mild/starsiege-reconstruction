@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Dump, build and check Starsiege .mis mission files at container level (the object tree), retail 1.000.
+
+usage:  python3 -I mis_tool.py dump  FILE.mis [OUT.json] [--classes persist_classes_retail.csv]
+        python3 -I mis_tool.py build SPEC.json OUT.mis
+        python3 -I mis_tool.py check FILE.mis [FILE.mis ...]     (dump, build, compare the bytes; one line per file)
+Standard library only. Written 2026-11-22 for the lab's request L-007 (part 1 of 3, the container; the fields of each class
+come with that class's run of the reconstruction).
+
+Framing (read from byte-exact retail code: Persistent::Base::store/load, SimSet::read 0x5800a0, SimGroup::read 0x58064c,
+read_string; the Tribes form of persist.cpp has the same framing):
+  object  = header u32 (a FOURCC tag, or the numeric id of a class registered without one), u32 size (bytes after this field),
+            then u32 version and the class's own data; an odd size is followed by one pad byte (the block is even-length)
+  group   = a class whose read is SimGroup::read (SimGroup, SimShapeGroup, SimCameraPathGroup, ESDropPointGroup ...):
+            u32 child count, the children (objects as above), then one name per child (u8 length, the bytes; 0 = no name)
+  set     = a class whose read is SimSet::read: the count and the children, no names
+  other   = the class's data kept as hex ("data"); its fields are not decoded yet
+  DICT / PERS blocks (a back-reference to an object already stored / a class stored by name) are kept as hex too.
+JSON node: {"header": "SIMG" | "#268", "class": name or "?", "version": n, "children": [...], "data": hex, "tail": hex,
+"pad": n or null}; a child of a group has "name" (null for none). "size" is written by dump for reading only; build recomputes it.
+"pad" appears only when the pad byte is not 0, or as null when the file ends without it. The top level is {"format": "mis_tool 1", "objects": [...], "trailer": hex}.
+To add an object, copy a node of the same class (e.g. a HERC from another mission) into a group's "children".
+
+Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
+byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.py.
+"""
+import sys, os, json, struct, csv
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_CLASSES = os.path.join(HERE, '..', 'tables', 'persist_classes_retail.csv')
+GROUP_READS = {0x58064c, 0x48818c}   # SimGroup::read; ESDropPointGroup::read (calls SimGroup::read and nothing else)
+SET_READS = {0x5800a0}               # SimSet::read
+
+def load_classes(path):
+    tags, ids = {}, {}
+    for r in csv.DictReader(open(path, encoding='utf-8')):
+        rf = int(r['read_func_retail'], 16) if r.get('read_func_retail') else 0
+        if r['fourcc']: tags[r['fourcc']] = (r['class'], rf)
+        elif r['id']: ids[int(r['id'])] = (r['class'], rf)
+    return tags, ids
+
+class Parser:
+    def __init__(self, d, tags, ids): self.d, self.tags, self.ids = d, tags, ids
+    def header(self, o):
+        b = self.d[o:o + 4]
+        if len(b) < 4: return None
+        if all(32 < c < 127 for c in b):
+            t = b.decode('ascii'); return t, self.tags.get(t, ('?', 0))
+        n = struct.unpack('<I', b)[0]
+        if n in self.ids: return '#%d' % n, self.ids[n]
+        return None
+    def obj(self, o, end):
+        """one object at o; returns (node, next offset) or None"""
+        h = self.header(o)
+        if h is None or o + 8 > end: return None
+        hdr, (cls, rf) = h
+        size = struct.unpack_from('<I', self.d, o + 4)[0]
+        oend = o + 8 + size
+        if oend > end: return None
+        node = {'header': hdr, 'class': cls, 'size': size}
+        body = self.d[o + 8:oend]
+        if hdr in ('DICT', 'PERS') or size < 4:
+            node['data'] = body.hex()
+        else:
+            node['version'] = struct.unpack_from('<I', body, 0)[0]
+            kids = None
+            if rf in GROUP_READS or rf in SET_READS:
+                kids = self.children(o + 12, oend, rf in GROUP_READS)
+            if kids is None:
+                node['data'] = body[4:].hex()
+            else:
+                node['children'], p = kids
+                if p < oend: node['tail'] = self.d[p:oend].hex()
+        nxt = oend
+        if size & 1:
+            if oend >= len(self.d): node['pad'] = None   # the file ends without the pad byte (37 of the 75 retail files)
+            else:
+                if self.d[oend]: node['pad'] = self.d[oend]
+                nxt += 1
+        return node, nxt
+    def children(self, p, end, named):
+        if p + 4 > end: return None
+        cnt = struct.unpack_from('<I', self.d, p)[0]; p += 4
+        kids = []
+        for _ in range(cnt):
+            r = self.obj(p, end)
+            if r is None: return None
+            kids.append(r[0]); p = r[1]
+        if named:
+            for k in kids:
+                if p >= end: return None
+                n = self.d[p]
+                if p + 1 + n > end: return None
+                k['name'] = self.d[p + 1:p + 1 + n].decode('latin-1') if n else None
+                p += 1 + n
+        return kids, p
+
+def dump(path, classes):
+    d = open(path, 'rb').read()
+    tags, ids = load_classes(classes)
+    ps = Parser(d, tags, ids); objs = []; o = 0
+    while o < len(d):
+        r = ps.obj(o, len(d))
+        if r is None: break
+        objs.append(r[0]); o = r[1]
+    return {'format': 'mis_tool 1', 'source': os.path.basename(path), 'objects': objs, 'trailer': d[o:].hex()}
+
+def build_obj(n, parent_named=False):
+    h = n['header']
+    head = struct.pack('<I', int(h[1:])) if h.startswith('#') else h.encode('ascii')
+    if 'version' in n:
+        body = struct.pack('<I', n['version'])
+        if 'children' in n:
+            ks = n['children']
+            body += struct.pack('<I', len(ks)) + b''.join(build_obj(k) for k in ks)
+            if any('name' in k for k in ks):
+                for k in ks:
+                    s = (k.get('name') or '').encode('latin-1')
+                    if len(s) > 255: raise SystemExit('name longer than 255 bytes: %r' % k['name'])
+                    body += bytes([len(s)]) + s
+            body += bytes.fromhex(n.get('tail', ''))
+        else:
+            body += bytes.fromhex(n.get('data', ''))
+    else:
+        body = bytes.fromhex(n.get('data', ''))
+    out = head + struct.pack('<I', len(body)) + body
+    if len(body) & 1 and n.get('pad', 0) is not None: out += bytes([n.get('pad', 0)])
+    return out
+
+def build(spec):
+    return b''.join(build_obj(n) for n in spec['objects']) + bytes.fromhex(spec.get('trailer', ''))
+
+def main(a):
+    classes = DEFAULT_CLASSES
+    if '--classes' in a:
+        i = a.index('--classes'); classes = a[i + 1]; del a[i:i + 2]
+    if len(a) < 2 or a[0] not in ('dump', 'build', 'check'):
+        print(__doc__); return 2
+    if a[0] == 'dump':
+        s = json.dumps(dump(a[1], classes), indent=1)
+        if len(a) > 2: open(a[2], 'w', encoding='utf-8').write(s + '\n')
+        else: print(s)
+    elif a[0] == 'build':
+        spec = json.load(open(a[1], encoding='utf-8'))
+        open(a[2], 'wb').write(build(spec))
+    else:
+        bad = 0
+        for f in a[1:]:
+            d = open(f, 'rb').read()
+            sp = dump(f, classes)
+            sp = json.loads(json.dumps(sp))   # through JSON, as a user's spec would be
+            same = build(sp) == d
+            n = [0]
+            def count(ns):
+                for x in ns:
+                    n[0] += 1; count(x.get('children', []))
+            count(sp['objects'])
+            bad += not same
+            print('%s  %s  objects %d  trailer %d B' % ('SAME' if same else 'DIFF', f, n[0], len(sp['trailer']) // 2))
+        print('RESULT: %d of %d files SAME' % (len(a) - 1 - bad, len(a) - 1))
+        return 1 if bad else 0
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
