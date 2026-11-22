@@ -286,6 +286,10 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   external lands on (obj_externs.resolve) against the swapped definitions: UNRESOLVED-AFTER-SWAP (a caller uses another name than the
   swapped definition: the relink fails) and TWO-NAMES (two names for a not-yet-swapped address: breaks when it is swapped). `--new OBJ
   ADDR` checks a part before its swap; `accept_run.py NAME` runs it and refuses --merge on UNRESOLVED. Gate: 4 of 4 failures of 2026-11-21.
+- `scripts/stack_width_check.py` (2026-11-22): the stack bytes a Borland mangled name implies (__fastcall: this and up to three
+  integer-sized arguments in registers, the callee pops the rest) against the retail callee's `ret N`. Current tree: 0 mismatches of
+  2,098 judged; catches 45 of 57 planted width errors, blind to width-keeping ones (gate in its docstring). Use it when a call site's
+  pushes differ.
 - `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
   from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
   retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).

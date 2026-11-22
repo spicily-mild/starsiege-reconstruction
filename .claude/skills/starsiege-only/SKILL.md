@@ -94,6 +94,8 @@ written went in on the first pass, the rest waits in `tables/blockers.csv` and t
 
 ## When a function is stuck (order of cheapness)
 1. `funcdiff -s`: the FIRST `+` hunk (a missing 1999 call or test; a variable kept on the stack is one that is used again later, C34).
+   A call whose pushes differ: `.venv/bin/python -I scripts/stack_width_check.py` (does a callee's declared stack width disagree with
+   retail's `ret N`?) and `scripts/name_conflicts.py` (does a caller use another name?).
 2. `funcdiff --slots` (frame layout, declared sizes, C28) and `-S` (100% = register choice only: record `functional`, stop).
 3. `scripts/cpp_permuter.py` (no agent, compile time only; gate 4 of 4): condition shapes, branch order, chained assignments,
    declaration order, a named local against an inline expression. Results in `recon/notes/permuter/`; apply only sensible changes.

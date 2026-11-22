@@ -3188,3 +3188,7 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   EXACT by their own pass (value_local 78.9 -> 100, fields_ctor 97.8 -> 100). Gate 2 of the passes: 4 of 5 EXACT by their own pass,
   split_init's plant EXACT by hoist_decl. Every funcdiff/permuter result on a function whose old extent ran long was understated
   before; tables/tu_report.csv shows the change at its next coverage rebuild (work/cov/cov is not on disk).
+- **Last multiplier: `scripts/stack_width_check.py`** (rea's RET n rule): declared stack bytes from the Borland mangled name against
+  the retail callee's `ret N`. Current tree: 2,085 agree, 13 agree as static members, 0 mismatches. Gate: 45 of 57 planted width errors
+  caught; blind to width-keeping errors (float vs int with the registers full, register-only parameters). In HARNESS and in the
+  starsiege-only skill's "When a function is stuck" step; not in accept_run (the byte check catches a wrong push anyway).

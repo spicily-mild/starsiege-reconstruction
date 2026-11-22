@@ -137,6 +137,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `ssbits.py`: Minimal bit reader matching the game's BitStream
 - `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
 - `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour observed in the 1.004 exe).
+- `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe
 - `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
 - `startup_anchors.py`: Startup-table anchors.
 - `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret).
