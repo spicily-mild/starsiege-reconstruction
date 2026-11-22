@@ -1,0 +1,55 @@
+// ---- the banned-address list (retail 0x71eee8, a global Vector of {address, expiry time}; its static constructor is 0x460630)
+struct BanEntry { char *address; float expires; };
+Vector<BanEntry> banList;                // 0x71eee8 (name GUESS 0.4: filled by kick, read by onConnectionRequested)
+
+// 0x4602b8 (name GUESS 0.4)
+static void addBan(const char *address, SimObject *object, int seconds, float expires)
+{
+   BanEntry e;
+   if (address)
+   {
+      e.address = new char[strlen(address) + 1];
+      strcpy(e.address, address);
+   }
+   else
+      e.address = 0;
+   e.expires = expires;
+   banList.push_back(e);
+}
+
+// 0x460350 (GUESS 0.4): removes the bans that ran out
+static void expireBans(float now)
+{
+   for (int i = banList.size() - 1; i >= 0; i--)
+   {
+      if (banList[i].expires <= now)
+      {
+         delete [] banList[i].address;
+         banList.erase(i);
+      }
+   }
+}
+
+// 0x4603c8 (GUESS 0.4): is the address banned (the expiry time comes back)
+static bool findBan(const char *address, float &expires)
+{
+   for (int i = 0; i < banList.size(); i++)
+   {
+      if (!stricmp(banList[i].address, address))
+      {
+         expires = banList[i].expires;
+         return true;
+      }
+   }
+   return false;
+}
+
+// 0x45c808 (twin-integrated as J10J45c808): the sort order of the id/flag pairs the connect info sends, highest id first
+struct SortPair { int id; bool flag; };
+static int __cdecl comparePairs(const void *a, const void *b)
+{
+   SortPair x = *(const SortPair *)a;
+   SortPair y = *(const SortPair *)b;
+   return y.id - x.id;
+}
+
