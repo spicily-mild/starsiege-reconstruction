@@ -20,6 +20,9 @@ JSON node: {"header": "SIMG" | "#268", "class": name or "?", "version": n, "chil
 "pad": n or null}; a child of a group has "name" (null for none). "size" is written by dump for reading only; build recomputes it.
 "pad" appears only when the pad byte is not 0, or as null when the file ends without it. The top level is {"format": "mis_tool 1", "objects": [...], "trailer": hex}.
 To add an object, copy a node of the same class (e.g. a HERC from another mission) into a group's "children".
+Part 2 (2026-11-22): StaticShape, Turret (Euler form) and SimMarker, SimDropPoint, ESNavMarker (matrix form) also get "place":
+{"kind", "position": [x, y, z], "rotation": [x, y, z] radians | "matrix": 9 floats, rows}; build writes "place" back over those
+bytes of "data", so editing the position there moves the object. Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
 byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.py.
@@ -30,6 +33,31 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CLASSES = os.path.join(HERE, '..', 'tables', 'persist_classes_retail.csv')
 GROUP_READS = {0x58064c, 0x48818c}   # SimGroup::read; ESDropPointGroup::read (calls SimGroup::read and nothing else)
 SET_READS = {0x5800a0}               # SimSet::read
+
+# Part 2 of L-007 (2026-11-22): where a class keeps its place in its data (offsets into "data", i.e. after the class version word).
+# Euler form, read by SimShape::read (byte-exact Tribes form): after the version words of SimTSShape, SimMovingShape and SimShape
+# (2, 2, 2) come flags, damage values, then Point3F position at 0x2c and EulerF rotation (radians) at 0x38.
+# Matrix form, read by SimMarker::read (byte-exact): after the base data a TMat3F at 0x14 = Int32 flags, float m[3][3] at 0x18
+# (rows), Point3F position at 0x3c (SimDropPoint and ESNavMarker derive from SimMarker).
+PLACE = {'StaticShape': 'euler', 'Turret': 'euler', 'SimMarker': 'matrix', 'SimDropPoint': 'matrix', 'ESNavMarker': 'matrix'}
+
+def get_place(cls, d):
+    kind = PLACE.get(cls)
+    if kind == 'euler' and len(d) >= 0x44 and d[:12] == bytes.fromhex('020000000200000002000000'):
+        return {'kind': 'euler', 'position': list(struct.unpack_from('<3f', d, 0x2c)),
+                'rotation': list(struct.unpack_from('<3f', d, 0x38))}
+    if kind == 'matrix' and len(d) >= 0x48:
+        return {'kind': 'matrix', 'position': list(struct.unpack_from('<3f', d, 0x3c)),
+                'matrix': list(struct.unpack_from('<9f', d, 0x18))}
+    return None
+
+def put_place(d, pl):
+    d = bytearray(d)
+    if pl['kind'] == 'euler':
+        struct.pack_into('<3f', d, 0x2c, *pl['position']); struct.pack_into('<3f', d, 0x38, *pl['rotation'])
+    else:
+        struct.pack_into('<3f', d, 0x3c, *pl['position']); struct.pack_into('<9f', d, 0x18, *pl['matrix'])
+    return bytes(d)
 
 def load_classes(path):
     tags, ids = {}, {}
@@ -68,6 +96,8 @@ class Parser:
                 kids = self.children(o + 12, oend, rf in GROUP_READS)
             if kids is None:
                 node['data'] = body[4:].hex()
+                pl = get_place(cls, body[4:])
+                if pl: node['place'] = pl
             else:
                 node['children'], p = kids
                 if p < oend: node['tail'] = self.d[p:oend].hex()
@@ -120,7 +150,9 @@ def build_obj(n, parent_named=False):
                     body += bytes([len(s)]) + s
             body += bytes.fromhex(n.get('tail', ''))
         else:
-            body += bytes.fromhex(n.get('data', ''))
+            d = bytes.fromhex(n.get('data', ''))
+            if 'place' in n: d = put_place(d, n['place'])
+            body += d
     else:
         body = bytes.fromhex(n.get('data', ''))
     out = head + struct.pack('<I', len(body)) + body

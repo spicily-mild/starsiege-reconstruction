@@ -13,10 +13,19 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
   child: u8 length and the bytes, 0 for no name. A child's name lives in its parent group, not in the child.
   A set (SimSet) would be the same without the names; none occurs in the retail missions.
 - Header-to-class mapping: `tables/persist_classes_retail.csv` (tag or id, class, the retail read function of each class).
-- **Not decoded yet (part 2, with each class's run):** the data of the 20 leaf classes. Herc, Tank and Flyer data is an LZH
+- **Place of an object (part 2, started 2026-11-22):** `dump` adds `"place"` for five classes, 4,226 of the 7,852 objects;
+  `build` writes it back, so editing `position` moves the object (offsets into `data`, after the class version word):
+  - **StaticShape, Turret** (read by SimShape::read, byte-exact): the version words of SimTSShape, SimMovingShape, SimShape (2, 2, 2),
+    shape flags, damage distribution and destruction event, sustainable and current damage, explosion tag, damage attenuation,
+    destruction damage, then **position** (3 floats) at 0x2c and **rotation** (Euler, radians) at 0x38.
+  - **SimMarker, SimDropPoint, ESNavMarker** (SimMarker::read, byte-exact): a TMat3F at 0x14: flags (not used; often junk),
+    the 3x3 **matrix** (rows) at 0x18, **position** at 0x3c. To turn a marker, write a rotation matrix (rows orthonormal).
+  - Checked on every object of the 75 files: matrices orthonormal, angles and positions in range; a moved file differs only in
+    the moved floats and reads back.
+- **Not decoded yet:** the rest of these five classes' data, and the data of the other classes. Herc, Tank and Flyer data is an LZH
   stream holding the Vehicle record (`lzh_decode.py`; the start of it: `decode_vehicle_config.py`); the stock mission vehicles
   carry one string in it, the skin bitmap name. **Which field is the pilot is not known yet**: the Vehicle record has an optional
   name and two other strings, all empty except the skin in the stock files.
 - What can be done now: take objects out of a group (the name goes with the node), add a copy of an object from any retail
-  mission (it keeps the position and fields of the object it was copied from), make N copies. Moving an object needs its class's
-  fields (part 2); until then a script can move it after the load.
+  mission, make N copies, and move or turn the five classes above. A copied Herc, Tank or Flyer keeps the place of the one it was
+  copied from (its data is LZH-compressed; part 2 for vehicles comes next); until then a script can move it after the load.
