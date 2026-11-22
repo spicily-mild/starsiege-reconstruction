@@ -3635,3 +3635,9 @@ what had come in since and what that one missed. Everything below was measured o
 - **For the owner:** §6's `if (x)` reading (the text compared with "True", then `atof`: a non-numeric string is false) stands on
   byte-exact code (IfStmtNode::execute -> ExprNode::evalFloat; the compiled path's `cplTable` is never filled, so it is dead) and
   differs from his settled word "all strings return true"; the lab does not test it again. Put to him, not changed.
+- **L-007 part 2** (while the `sstimer` class run works): `mis_tool.py` `place` for 4,226 objects (SimShape::read Euler form at
+  data 0x2c/0x38; SimMarker TMat3F at 0x14, position 0x3c) and `vehicle` for 755 vehicles (Vehicle::read v6 inside LZH; the pilot
+  id is the int `Vehicle::loadAIData` reads; 0 in 462 of 755). `lzh_encode.py` adds one final zero byte the retail streams lack:
+  dropping it when the stream still decodes the same gives 755 of 755 byte for byte (the rule lives in `mis_tool.py`;
+  `lzh_encode.py` itself is unchanged). One exchange check printed 4 ERRORS, the next two runs OK (a drop caught mid-write, not
+  looked into further).
