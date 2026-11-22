@@ -7,7 +7,7 @@ running. This session (PROGRESS_LOG twenty-third): goals per project (`PRESERVAT
 the exchange (`COLLABORATION.md` §1); the owner's decisions below, carried out (run tables come from the lab, exe questions are answered here); new
 `scripts/doc_refs.py`; briefs carry the lab's findings ("Game evidence"); guard hook fixed on the owner's word; two lab runs explained from byte-exact code (SCRIPT_FACTS §6: the setPilotId fault is in `Vehicle::loadAIData`; §7: the terrain CRC check).
 Carried over: **workflow `starsiege-classruns` and its items are ready, not launched** (skill `parallel-run` section 7; `recon/notes/classruns_2026-11-22_args.json`:
-wave 1 = 8 class runs, wave 2 = 5); leads at the stop rule: Vehicle manager reloads, C10 (`scripts/probes/c10_context.py`).
+wave 1 = 8 class runs, wave 2 = 5); leads at the stop rule: Vehicle manager reloads, C10 (`scripts/probes/c10_context.py`; new 2026-11-22: a second Dynamix build, `dBshow.exe`, also has frame 0xc: cheap list 4a, multiplier).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **Tokens, not time, are the limit:** stop a puzzle at its stop rule, ONE cheap agent at a time, read tool output as summaries.

@@ -3408,3 +3408,36 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
     WON. In retail both strings are used by `ESCSDelegate::getPingInfo` 0x45fdf8 and `gotPingInfo` 0x45fbf8 (`xref.py 0x6c3ba7`).
   - *The rest* (api, launcher, both Discord bots, www and its content, the docker and lutris files, gh-actions, torque3d-master-php,
     shortlink-landing-page; `docker-gameserver` holds 13 server `.cs` scripts, the scripting project's subject): nothing about the exe.
+- **Owner, 2026-11-22: "Check this" (`github.com/kingtomato/tribes.tools`: 17 files, 25 MB, one commit of 2022-01-06, no licence).**
+  Skill `evidence-intake`. Clone in `data/github/kingtomato_tribes.tools`, its 8 zips unpacked to
+  `data/github/kingtomato_tribes.tools_extract/` (read-only now; `data/extract` is not writable and was left so). Nothing was run.
+  - *What it is:* a community collection for Tribes: volume tools (VXTool, VolExtract, Volumer, winvol, the 16-bit VisualVT),
+    TribesFunctionViewer, two script libraries, scripting documents (one "provided by Sierra/Dynamix", one from TribesPlayers.com),
+    netcode notes (`PacketStructure.txt`, `Netcode-rev20.zip`), the developers' paper `TribesEngineNetworkingModel.doc`,
+    `TribesModelingInstructions.pdf`, and `ScriptProgramming.pdf` (the archive holds it as `TRIBES_Script_Programming.pdf`). The
+    documents were not read: Tribes scripting and art are other projects' subjects.
+  - **`TribesModels(3DSMax).zip` (README: ".max files for some of the Tribes models. These are from Dynamix") has a `dbshow/`
+    folder of Dynamix binaries; five are new to us by content:** `dBshow.exe` (2,141,696 B, PE date 1998-09-11, linker 2.25, 1998
+    runtime banner, imports `cw3240mt.dll`, relocations, no debug directory), `dMdgfx.dll` (MSVC 5 debug build, 1998-03-25; its
+    CodeView record only names `C:\work\ds\Dgfx\dmdgfx.PDB`, not held), `dBdgfx.dll` (1998-06-23, two months before the one we hold),
+    `mergerTool.exe` (1998-07-07), `picaTool.exe` (1998-06-23); also `cw3230mt.lib`. Held before: `ViconCombiningExporter.DLO`,
+    `helpers.dlo`, both `cw32*mt.dll`. No `.tds`, `.map`, `.pdb` or `.obj`; no C++ names in any export table (dgfx: Get/FreeDeviceManager;
+    dBshow.exe: three `m_Point3F_*`). 12 rows appended to `tables/evidence_builds.csv` (`pe_triage.py`, log `work/triage/kingtomato_tribes_tools.csv`).
+  - *`dBshow.exe` is the largest Dynamix tool build we hold:* 1,165 RTTI classes, 535 shared with retail, engine only (Sim 195,
+    SimGui 66, TS 68, DNet 34, ToolPlugin 7; no Starsiege game class). Its assert paths (`code\...`, `c:\phenx\inc`) name 107 `.cpp`
+    files and 24 headers, all in the Tribes tree. 93 of the 107 are in the relink; of the rest only four have retail code that is
+    not reconstructed (grdRender 1,044 B, streamio 840 B, simGuiScrollCtrl 228 B, persist 120 B). So it adds little to the headline.
+  - **Its build options (new `scripts/probes/tool_flags_sweep.py`, two rounds, stopped):** an optimised build with asserts on. The
+    calibrated release flags plus `-pc -DDEBUG -x -k -r-` find 17 of 21 blkstrm, 9 of 16 filrstrm and 19 of 70 volstrm functions
+    whole; the calibrated debug set (`-Od`, right for picaTool.exe: 13 of 21) finds 2 of 21. `-k` and `-k-` score the same; one
+    function without a frame (`getMainWindow`, 0x498624) says `-k-`, not tested. `mergerTool.exe` matched no set (0 of 21).
+  - **A second witness for quirk C10 (toolPlugin.cpp, 14,459 B waiting).** The file is in `dBshow.exe` at 0x498624-0x49d9e0 (it
+    has no assert, so no path names it). With those flags 12 of 53 functions are found whole, and paired in order (new
+    `scripts/probes/tool_frames.py`) 27 of the first 34 agree in size and frame. **`tbarCallback` is at 0x499268 with 272 B and
+    frame 0xc; ours with the same flags has 312 B and frame 0x108.** The function before it, `consoleCallback` 0x498c60, the
+    trigger by the context probe, is ours byte for byte apart from call displacements (37 bytes, all inside call operands);
+    `FlistToolButtons` has frame 0x4c in both. So a Dynamix build made five months before retail, with other options and the 1998
+    runtime, has no phantom in `tbarCallback` either, after the same preceding code; ours has it under both option sets. My reading,
+    a guess: the cause is not chance state from the visible code but something our file gives the compiler that both Dynamix builds
+    did not (the literal pool, or what stands before the first function), or the compiler release. Not pursued: C10 is at its stop
+    rule; one round of tests is on the cheap list (`WORK_PACKAGES.md` 4a, multiplier). Tables: `recon/notes/c10_dbshow_2026-11-22.txt`.

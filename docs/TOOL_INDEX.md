@@ -186,6 +186,8 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
+- `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
+- `tool_frames.py`: Probe: frame size of every function of a compiled recon object beside the same file's functions in a Dynamix tool binary.
 - `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
 
 ## tools/ (toolchain wrappers and checks)
