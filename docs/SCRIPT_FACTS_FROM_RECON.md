@@ -143,6 +143,20 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     without its crash reporting, so no event-log or WER record. A server ended by an access violation (setPilotId 1..15 without a
     Pilot block; probably the newObject forms too) therefore just stops, with the console's last line the one before the call. The
     client crashes the lab logged are the 1.003r client, whose filter (if any) is not this one.
+  - *Which way that filter ends the process (lab question, 2026-11-22; run 2026-11-22_silentexit1000 recorded no silent-exit event):*
+    the exe never ends the process itself on this path. From the exe: (1) the Borland runtime's base exception frame (handler 0x6a6f5c,
+    CW32MT.LIB, linked into the chain at fs:[0] by 0x6a7010/0x6a9700) is the last frame of the program; for a fault that is not a
+    C++ exception it calls the Windows API `UnhandledExceptionFilter` (import thunk 0x6b3250; this is its only caller) and returns
+    that function's result unchanged as its own answer to the exception dispatcher. (2) `UnhandledExceptionFilter` calls the game's
+    filter 0x401968, which unloads Glide, destroys the two globals and returns 1. (3) The runtime frame therefore returns 1, which as a
+    frame handler's answer means "continue the search": the dispatcher goes on to the frame Windows itself put under the thread's
+    start. The exe's only `ExitProcess` callers are `Phoenix_Assert::process` 0x55b51e and the runtime's exit routine 0x6b2158; it
+    does not import `TerminateProcess`. What follows is Windows' behaviour, not read from the exe (so: to be tested): the thread-start
+    frame calls the unhandled-exception filter again (the game's filter runs a second time; its two globals are now null), gets 1,
+    and its handler ends the process from inside with the exception code, by a direct system call rather than through `ExitProcess`.
+    That would explain an exit that the silent-exit monitor does not see. Test: the server's exit code should be 0xC0000005
+    (-1073741819), not 0 or 1. A record of the fault needs something that sees the exception before any filter (a debugger-style
+    first-chance monitor); the crash-report settings act after the filter and will stay empty.
   - *The two 1.003r client crashes (c0000005 at module offsets 0x0024f94f and 0x0024f968):* both are the texel read `mov al, [esi]`
     of the inner loop of `_GFXRenderSpanUVS`, the software renderer's non-perspective textured shaded span filler (Tribes Dgfx
     assembly `rn_nptex.asm`; retail 1.000 0x63ca27, the identical loop at 0x63cc8b; in the 1.003r client 0x12cbc higher, around

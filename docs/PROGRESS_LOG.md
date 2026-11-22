@@ -3267,3 +3267,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   files (lab and scripting result tables; 23 archive picks for the scripting project's S-007, scripts only, nothing to triage), export
   refreshed, `--mark`, RESULT: OK. A fix of the guard hook's false positive (`git -C recon checkout ... include/x.h` refused as another
   project) was refused by the permission classifier as a change to a guard: left as owner question 3 in STATUS, described in HARNESS.
+- **Lab question answered after the handoff (2026-11-22): which way the 1.000 exception filter ends the process.** The exe never does:
+  the Borland runtime's base frame handler 0x6a6f5c calls `UnhandledExceptionFilter` (thunk 0x6b3250, its only caller), which calls
+  the game's filter 0x401968 (returns 1), and hands the 1 back to the dispatcher as "continue the search"; the frame Windows put
+  under the thread start then ends the process (Windows behaviour, a prediction: exit code 0xC0000005). `ExitProcess` is called only
+  from `Phoenix_Assert::process` 0x55b51e and the runtime exit routine 0x6b2158; `TerminateProcess` is not imported. Commands:
+  `retdis.py 0x6a6f5c 0xf0`, `xref.py 0x6b3250`, `xref.py 0x6b30a0`. In `docs/SCRIPT_FACTS_FROM_RECON.md`; sent to the lab directly.
