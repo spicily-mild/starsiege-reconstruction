@@ -3215,3 +3215,4 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   status table: BYTES matching: 1262132 of 2774280 reconstructable (45.494%); libraries (linked from the original .lib) 54008 B excluded; second tier 65,490 B in 230 functions (recon files) and 4,973 B in 94 twins. Session: 44.241% -> 45.494% (StaticShape, Vehicle,
   the delinker rules and small fixes); tools and fixes as in STATUS; exchange with the lab and scripting answered, R-023..R-026 open.
   STATUS rewritten (59 lines). Open owner question: whether to ask the archive for the 3Space 2 / 2.5 era binaries.
+- **R-027 to the archive** (owner: "Yes"): the 3Space 2 / 2.5 era exes, DLLs and tools (Earthsiege 2 first, debug files if any) as picks, for a one-line pe_triage each.
