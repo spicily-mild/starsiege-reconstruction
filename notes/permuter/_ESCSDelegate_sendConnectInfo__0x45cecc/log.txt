@@ -1,0 +1,4 @@
+start _ESCSDelegate_sendConnectInfo__0x45cecc: exact False, same size True, -S 99.1%, raw 97.7%
+round 1: 26 candidates
+round 2: 72 candidates
+best: (none) -> exact False same size True -S 99.1 raw 97.7 (start -S 99.1 raw 97.7); body in -
