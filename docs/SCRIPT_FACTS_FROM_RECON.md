@@ -175,3 +175,25 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     (GetProcAddress) for every allocation; without the DLL it sets a flag (0x71e4d8) and uses its own allocator. MemStar exports
     exactly those four names, so any 1.000 or 1.003r folder holding mem.dll runs MemStar. The lab's check: appendSearchPath on
     1.003r gives the same result without mem.dll (run 2026-11-21_files_nomemdll). For a pure 1.000 result, run without mem.dll.
+
+## 7. Terrain verification: "Could not verify Terrain: %s" (2026-11-22, for the lab's test R-018 c)
+Read in files that are byte-exact in the relink (`SimTerrain::onAdd` retail 0x56d61c, the terrain's CRC routine, the resource
+manager's CRC function, the terrain block list, the packet stream loop near 0x66e270). One text serves two checks:
+- **Server (the terrain object is not a ghost), at mission load, when the terrain object is added.** It computes the CRC of its
+  own terrain files and keeps it to send. It compares with nothing: changed contents are accepted. The text is set only when a
+  file cannot be found through the resource manager (the grid file, one of its blocks, or the material list); the add then fails.
+  Nothing in the code read sends or prints the text on this path; what a dedicated server's console shows is not known.
+- **Client (ghost), at a join, when the terrain ghost arrives.** The server's 32-bit value comes with the terrain's first update.
+  The client computes the CRC of its own files and compares; a difference or a missing file sets the text and the add fails
+  **before the terrain is loaded**. The ghost manager stops, and the packet stream hands the text to the client-server
+  delegate's connection-error function on the client. That delegate (`ESCSDelegate`, 0x45c838-0x4609f0) is not rebuilt yet: what
+  the player sees (console line, dialog, back to the shell) is what a run would add. The text comes from the client's exe.
+- **What the CRC covers**, in this order, as one running CRC over each member's bytes as they lie in the volume (or loose
+  file), read raw: (1) the grid file the mission's terrain names (`.dtf`); (2) every block of its block list, members named
+  `<grid file base>#<id>.dtb`; (3) the material list the grid file names (`.dml`, usually in another volume). The volume's own
+  header and directory are not covered. The grid file is also parsed (for its block list) before the comparison; the blocks
+  are not.
+- **A byte that is checked and harmless:** a block's 16-byte name field. Stock `dm_avalanche.ted.vol` (630,725 B): member
+  `DM_Avalanche.ted#0.dtb` starts at file offset 0x3bc with `GBLK`, its size and version 5; the name `block-0` is at 0x3c8, its
+  terminating zero at 0x3cf, unused padding 0x3d0-0x3d7. The heights behind it are compressed (version 4 and later): not there.
+

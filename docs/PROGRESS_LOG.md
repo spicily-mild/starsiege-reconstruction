@@ -3326,4 +3326,17 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   the `<S#>` tag (0x5b7710) and the `Control::` lookup (0x5c1584, 0x5c114c) sit in byte-exact code; setChannel, isSafe and the
   whole-squad order sit in code not started. None was read: they are answered when filed. The parallel run waits; STATUS says not
   to raise it. The lab took R-018 (b, c), R-020, R-021 under our ids and closed L-001; its drop of the exit-code run was imported.
+- **Exchange, later the same session.** (1) The lab asked which side prints "Could not verify Terrain: %s" and what the CRC covers
+  (its test R-018 c; the owner allowed it one damaged `.ted.vol` copy). Answered from byte-exact files (`SimTerrain::onAdd` retail
+  0x56d61c and what it calls): the server only computes the CRC and sends it (the text there means a file was not found); the
+  joining client compares and fails the add before loading the terrain; the text then goes to the client-server delegate's
+  connection-error function (`ESCSDelegate`, not rebuilt: what the client shows is the open part). Covered: the `.dtf`, every
+  `<base>#<id>.dtb`, the `.dml`, raw member bytes, not the volume directory. A harmless checked byte: a block's name padding
+  (stock `dm_avalanche.ted.vol`, 630,725 B: `GBLK` at 0x3bc, name `block-0` at 0x3c8, padding 0x3d0-0x3d7; member names checked in
+  the file). SCRIPT_FACTS section 7, exported. (2) The scripting project dropped its second `ingame_results.csv` (owner's word to
+  the lab): no `TWICE` line is left; five `NOTE` lines remain until the lab publishes the other run tables. (3) Archive A-004
+  answered: `tables/wanted.csv` and `tables/groups.csv` are agreed names in `SCHEMAS`; its drop taken in (`build_candidates.csv` 27
+  rows, manifest 11,629 entries, 290 of our files found in it); its `docs/SERVICES.md` names the wanted list as the one list.
+  (4) A guard false positive met and left for the owner (STATUS pending question 2): a Python read of a protected path is
+  refused when a later string in the `open()` call holds w, a, x or + (`'wanted.csv'`, `'utf-8'`).
 

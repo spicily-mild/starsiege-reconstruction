@@ -50,6 +50,8 @@ SCHEMAS = {  # (from, file name): (required columns, what it is)
  ('lab', 'var_defaults.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'value', 'when'], 'start-up values of the script variables on a dedicated server'),
  ('lab', 'var_defaults_client.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'name', 'value', 'when'], 'the same on a client'),
  ('lab', 'message_checks.csv'): (['statement', 'command', 'result', 'exe_version', 'date', 'case', 'console_text'], 'console messages that tie a function to behaviour'),
+ ('archive', 'wanted.csv'): (['id', 'name', 'name_regex', 'content_regex', 'status', 'notes', 'asked_by'], 'the one wanted list of the four projects (request A-004): lost files; status = lost, partly recovered or recovered; asked_by = the request id an item stands for'),
+ ('archive', 'groups.csv'): (['id', 'name', 'kind', 'aliases', 'tags', 'era', 'sites', 'leads', 'status', 'source'], 'the register of people, squads and groups (request A-004); cite an entry by its id'),
  ('reconstruction', 'holdings.csv'): (['name', 'size', 'sha256', 'kind'], 'every archive, image, build and patch file the reconstruction holds'),
  ('reconstruction', 'evidence_builds.csv'): (['path', 'size', 'sha256', 'tool', 'proto'], 'identification of exes and dlls'),
 }
