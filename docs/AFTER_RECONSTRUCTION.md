@@ -64,6 +64,9 @@ the heading column is the nearest comment above the site, found by a rule of thu
 | `SimTerrain::calcIntensity` passes the local `root` uninitialised as the third argument of `findObject` | 0x570d58 | `tables/differences_1999.csv` |
 | a fault at `setPilotId`, located in byte-exact `Vehicle::loadAIData` | `docs/SCRIPT_FACTS_FROM_RECON.md` §6 | lab run, R-018 |
 | a joining client is dropped with "Could not verify Terrain" after one changed padding byte; the server says nothing | SCRIPT_FACTS §7 (the terrain CRC check) | lab run, R-018 (c) |
+| `Control::getValue(c, x)` (any one-argument `Control::`/`TextList::Clear` command given two arguments) prints the usage line and then does the lookup and returns "True": a missing `break` after the usage print | SCRIPT_FACTS §8 (`Plugin::consoleCallback` 0x5c1584) | read 2026-11-22 (S-009) |
+| dead text and code: "invalid action tag" in the InputConfig plugin's strings with no code that prints it; `Damage` 0x46375c builds a per-part "contains" text that nothing calls | SCRIPT_FACTS §3, §10 | read 2026-11-22 |
+| `lzh_encode.py` (ours) writes one final zero byte the retail streams lack; the game's reader does not mind (for our tools, not the exe) | `scripts/mis_tool.py` `vehicle_put` | 2026-11-22 |
 | phantom stack space and dead reloads in retail code (compiler, not source) | `ToolPlugin::FlistToolButtons` 0x5a17ac: frame 0x54 where the locals need 0x14; others in `docs/BORLAND_QUIRKS.md` | C10, C17 |
 
 ## 4. Not looked at yet (for whoever starts this work)
