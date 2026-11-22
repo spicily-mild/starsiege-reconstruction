@@ -238,6 +238,7 @@ addr,kind,confidence,evidence
 0x462140,data_ref,0.9,referenced from .data 0x6c4e4c
 0x4621c4,data_ref,0.9,referenced from .data 0x6c4ebc
 0x462240,data_ref,0.9,referenced from .data 0x6c4f2c
+0x4622b8,confirmed,1.0,@damagePartName$qqri
 0x4622f8,call_target,0.9,call at 0x523c77
 0x462954,data_ref,0.9,referenced from .data 0x6b9ab4
 0x462f20,call_target,0.9,call at 0x436be0

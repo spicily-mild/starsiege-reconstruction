@@ -3653,3 +3653,14 @@ what had come in since and what that one missed. Everything below was measured o
   GridFile 2449 -> 152, GFXFont gained Persistent::VersionedBase). The 48 source paths are all the demo's own game files
   (`s\c\WLOADE.C` ... `WORLD.C`: actor, damage, gun, hud, weapon ...), C not C++, none an engine file.
 - **T1 closed:** `scripts/probes/t1_partial_rows.py` on the last relink: 0 of 14,137 status rows partly in swapped code, 0 covered but not matching (the sync already splits rows at range edges); the headline does not under-count.
+- **Class run `sstimer`** (one sonnet matcher, STATUS Next 1, class order SSTimerSet / Damage / ESDamage): two 1999 files.
+  `ssTimerSet.cpp` 0x461748-0x462268 whole and exact (14 functions; 0x461748 is the SSTimerSet constructor, not Ghidra's
+  SplineUpdateEvent), swapped: 488 files, 45.629%. Damage + ESDamage are one file 0x462268-0x464974 (static ctor/dtor 0x46492c/
+  0x464958; the type descriptors from 0x464974 belong to the ESShapeInstance file): `esDamage_p1.cpp` (9 functions,
+  0x462268-0x4624e0, data 0x6c4f74) was blocked by two names: swapped vehicle files called the embedded object as
+  `Obj234::sub_462398/sub_4622dc`. The lead's fix: the vehicle views in `vehicle_p.h`, `tank_p.h`, `herc_p.h` are now
+  `struct Damage` + `struct ESDamage : Damage` (typedef Obj234 kept), members in the class that defines them, 10 renamed to the
+  run's names where the signatures agree (4 keep `sub_` names: adjustAll, addPart, addProfile, build differ in parameters), 7
+  vehicle files' calls renamed; check_state --full ALL CHECKS PASSED, 489 files, 45.651%. `esDamage_p2.cpp` draft: 6 exact, 28
+  DIFF (blockers.csv). Agent's open requests: a `friend class SSTimerSet;` in SimObject (simBase.h, shared header: for the `headers`
+  owner; the stand-in cast at +0x14 is exact, so not needed for bytes).

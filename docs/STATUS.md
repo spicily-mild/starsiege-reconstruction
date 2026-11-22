@@ -11,13 +11,13 @@ Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 487 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 17:53, 488 swapped files): PASS, identical outside .reloc
-- from source: 488 files: 1265158 B = 45.60% of game code, 177769 B = 42.44% of game data from source
-- status table: functions: functional 65, lib 701, matching 7278, unstarted 6795
-- status table: BYTES matching: 1265864 of 2774280 reconstructable (45.629%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 488 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-22 18:01, 489 swapped files): PASS, identical outside .reloc
+- from source: 489 files: 1265790 B = 45.62% of game code, 180565 B = 43.11% of game data from source
+- status table: functions: functional 65, lib 701, matching 7286, unstarted 6787
+- status table: BYTES matching: 1266496 of 2774280 reconstructable (45.651%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 238 functions, 65219 B; twins (same shape) 90 functions, 4309 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 232 functions, 65538 B; twins (same shape) 90 functions, 4309 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -33,8 +33,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
    worked and what is left in it: `tables/class_runs.csv`. **Parallel run: waits (owner, 2026-11-22: "Wait for parallel run for now"; do not raise it).** When he calls it: `Workflow starsiege-classruns` with
    wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
-   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); next: SSTimerSet /
-   Damage / ESDamage, ESCSDelegate (ping reply hint: PROGRESS_LOG 2026-11-22, "Check the rest"), StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
+   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); next: ESCSDelegate (ping reply hint: PROGRESS_LOG 2026-11-22, "Check the rest"), StaticInterior, SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
    screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code), the HUD dialogs (need a TextEdit control). GuiProfilePack: `recon/twins/small01.cpp`.
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
