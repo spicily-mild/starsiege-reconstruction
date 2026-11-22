@@ -42,6 +42,13 @@ CASES = [
  ('block', 'python open, mode chosen by if',      bash("python3 -I - <<'EOF'\nopen('/mnt/c/starsiege_inbox/a.txt', 'w' if 1 else 'r')\nEOF")),
  ('block', 'python Path(protected).open(w)',      bash("python3 -I - <<'EOF'\nfrom pathlib import Path\nPath('/mnt/c/starsiege_inbox/a.txt').open('w')\nEOF")),
  ('pass',  'python Path(protected).open() read',  bash("python3 -I - <<'EOF'\nfrom pathlib import Path\nd=Path('/mnt/c/starsiege_inbox/a.txt').open('rb').read()\nEOF")),
+ # 2026-11-22 (owner agreed, second review): the lab's folders were not on the hook's list, these four writes passed
+ ('block', 'redirection into from_lab',           bash('echo x > /mnt/c/starsiege_exchange/from_lab/MANIFEST.csv')),
+ ('block', 'Edit tool in from_lab',               edit('/mnt/c/starsiege_exchange/from_lab/REQUESTS.md')),
+ ('block', 'sed -i in the lab project',           bash("sed -i 's/a/b/' /home/olli/claude/starsiege-lab/CLAUDE.md")),
+ ('block', 'Edit tool in the lab project',        edit('/home/olli/claude/starsiege-lab/CLAUDE.md')),
+ ('pass',  'reading the lab project',             bash('head -5 /home/olli/claude/starsiege-lab/README.md > work/x.txt')),
+ ('pass',  'git log of the lab project',          bash('git -C /home/olli/claude/starsiege-lab log --oneline -3')),
 ]
 bad = 0
 for want, name, call in CASES:

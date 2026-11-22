@@ -35,11 +35,13 @@ reconstruction as requests; this replaces decision 2 of 2026-11-19, under which 
 (5) A reader for `.mis` files was asked for (L-007) while the reconstruction held one that was not in its export, and
 `--find .mis` did not show it: `--find` read only file names, the manifests' `what` and request rows. Since 2026-11-22 it also
 reads inside every dropped `.md`, `.txt` and `.csv` (one line per file: how many lines, the first one), so a tool or an answer
-that a document names is found. A tool the reconstruction holds and has not exported is asked for with a request (the table
-above: no second reader or writer for the same format). (6) Tools are held in two projects: 38 of the reconstruction's scripts
+that a document names is found, and the reconstruction's tool index (`from_reconstruction/both/docs/TOOL_INDEX.md`, one line
+per tool it holds) is in the export as a catalogue (owner agreed, 2026-11-22). A tool the reconstruction holds and has not
+exported is asked for with a request (the table above: no second reader or writer for the same format). (6) Tools are held in two projects: 38 of the reconstruction's scripts
 lie byte for byte in the scripting project too (from the first common project), the lab keeps the four exported vehicle tools.
 The reconstruction keeps its own copy current and its fixes reach the others only through the export; its `held_twice.py`
-shows which copies still equal. What follows from that for the other projects is the owner's to say (asked 2026-11-22).
+shows which copies still equal. Owner, 2026-11-22: the scripting project is told by note N-003 (`EXCHANGE_NOTES.md`): its
+copies are frozen and may stay; a fault in one is a request to the reconstruction.
 
 ## 2. The shared places
 | place (WSL path) | what | who writes |
@@ -73,6 +75,7 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 | `export_for_agents.py X/from_reconstruction` | the reconstruction's drop (list inside; refuses `recon/`, `tribes/`, source-like text, foreign folders) | reconstruction |
 | `exchange_import.py [--dry]` | takes agreed files into the reconstruction's `tables/` (each table from the project that makes it) and picks into `data/inbox_picks/` | reconstruction |
 | `retail_lookup.py TERM` | a command, function, class or address in every exported table | scripting (and anyone) |
+| `both/docs/TOOL_INDEX.md` (a list, not a tool) | every tool the reconstruction holds, one line each; `--find WORD` reads it | all, before writing a tool for the exe or a game file |
 | `safe_copy.py SRC DEST [--verify-only]` | copy that never overwrites or deletes and reads every copy back from disk | all |
 | `index_verify.py LIST.csv [--root DIR] [--fix]` | every file of a sha256 list read twice from disk | all |
 | `verify_extracted.py ARCHIVE DIR` | after unpacking a zip/7z/rar: each file against the archive's CRC | all |

@@ -72,7 +72,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 Goal: what the others need from the exe (a reading of the code, a table, a tool for a game file) is answered once, here, from
 retail 1.000, and the main line does not stop for it. Open ones: `session_start.py` prints them (no list is kept in a doc).
 Steps: (1) **Look before building:** `exchange_check.py X --find WORD` (names, requests, and since 2026-11-22 the text inside
-dropped files) and `grep -i WORD docs/TOOL_INDEX.md`: the thing asked for may be held already (L-007 asked for a `.mis` reader
+dropped files) and `grep -i WORD docs/TOOL_INDEX.md` (in the export as the catalogue since 2026-11-22): the thing asked for may be held already (L-007 asked for a `.mis` reader
 that was here and not in the export; L-002 for a writer dropped the same day). (2) **Cut the request by cost** and say the cut
 in the answer: a reading in **byte-exact code** (the function is in the relink) is answered now, as behaviour in
 `SCRIPT_FACTS_FROM_RECON.md`, never as code; a **format tool** is cut in three: the container (the framing of the file, a dump

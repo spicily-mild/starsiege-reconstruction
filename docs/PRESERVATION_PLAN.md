@@ -27,8 +27,8 @@ lab; a lost file lives on the archive's wanted list only; a fact has one home (c
 results: the lab's `engine_facts.csv`; teaching: the scripting reference) and the others cite it.
 **Second review, 2026-11-22 (twenty-fifth session), two more cases measured:** (5) the lab asked for a `.mis` reader (L-007) that
 this project holds (`scripts/parse_mission.py`) but had not exported, and `--find .mis` could not show it, because it read only
-file names and request rows: `--find` now reads inside the dropped text files too, and whether the one-line tool index goes into
-the export as a catalogue is asked of the owner (a new kind of file). (6) Tools are held twice as well as notes (next paragraph).
+file names and request rows: `--find` now reads inside the dropped text files too, and the one-line tool index
+(`docs/TOOL_INDEX.md`) is in the export as a catalogue (owner agreed, 2026-11-22). (6) Tools are held twice as well as notes (next paragraph).
 **Files held twice (measured 2026-11-22; `python3 -I scripts/held_twice.py` prints the state), and which copy counts.**
 Notes: eight notes of 2026-11-16 with 1.004 addresses (`AI_ORDERS.md`, `COMPONENTS.md`, `DEFINITION_USAGE.md`,
 `DESIGN_DOCS_CHECK.md`, `STARSIEGE_ONLY_NOTES.md`, `PRERELEASE_FINDINGS.md`, `definition_layouts.md`, `PATCH_SCRIPT_CHANGES.md`)
@@ -43,7 +43,8 @@ project): the format readers (`parse_mission.py`, `parse_recording.py`, `parse_s
 its `func_summary.py` is ours as it stood on 2026-11-16. Reading the exe and the game's file formats are this project's
 subject (table above), so our copy is the master: a fix is made here and, where the tool is on the export list, reaches the
 others through the exchange; the lab keeps the exported tools in its own `scripts/from_reconstruction/` (4 files, all equal).
-Nothing is asked of the scripting project by this paragraph (it may keep its copies; whether it is told is the owner's call).
+The scripting project was told by note N-003 (`EXCHANGE_NOTES.md`; owner agreed, 2026-11-22): its copies may stay, a fault in
+one is a request to us.
 
 **Read with care (note of 2026-11-20): §1-§3 and the figures of §5 describe 2026-11-19** ("three agents", "another machine", "ten
 sessions" are of that day). Current state and order: `STATUS.md`. The inbox review of §3 is done. The two open

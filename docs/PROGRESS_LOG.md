@@ -3590,4 +3590,22 @@ what had come in since and what that one missed. Everything below was measured o
 - **For the owner (numbered as in STATUS):** 1 the guard lines for the lab; 2 the tool index in the export as a catalogue;
   3 a note N-003 to the scripting project about its frozen copies; 4 whether L-007 moves the `.mis` classes up the class order.
   Suggested, not done: a share of each session for requests is not fixed; X1's stop rule bounds one request, not a session.
+- **The owner's answer to the four questions (2026-11-22, his words): "I agree with all of your suggestions."** Read as: yes
+  to 1, 2 and 3, and for 4 the recommendation given (leave the class order). Done the same session:
+  (1) **Guard:** `/mnt/c/starsiege_exchange/from_lab` and `/home/olli/claude/starsiege-lab` added to
+  `.claude/hooks/other_projects.txt`; six cases added to `scripts/hook_test_projects.py` (the four writes that had passed now
+  block, a read and a `git log` of the lab project pass): "all 41 as expected"; `sh scripts/hook_test.sh`: 34 ok lines,
+  "extended set: 24 of 24"; `Edit(//home/olli/claude/starsiege-lab/**)` and `Edit(//mnt/c/starsiege_exchange/from_lab/**)` in the
+  deny list of `.claude/settings.json`.
+  (2) **Catalogue:** `docs/TOOL_INDEX.md` is on the export list (`both/docs/TOOL_INDEX.md`, 71 files now); the exported skill
+  and `COLLABORATION.md` name it as the place to look before writing a tool for the exe or a game file.
+  (3) **Note N-003** (`docs/EXCHANGE_NOTES.md`, exported): the 38 tools and 8 notes equal in the scripting project, the two
+  stale copies, `COMMUNITY_DOCS_CHECK.md` the other way round; its copies may stay, a fault in one is a request to us.
+  (4) **Class order unchanged:** L-007's fields come with the class runs in the confirmed order.
+  The remark about a fixed share of a session for requests named no figure and none was set.
+  **A miss of my own test, found by the gate for (2):** after the export, `--find parse_mission` still showed only the request.
+  The inside search built the path as `from_reconstruction/docs/TOOL_INDEX.md`, while our drop sorts its files under `<for>/`
+  (`both/docs/...`); my three test words of the first round were all in other projects' drops. Fixed (the path is resolved as
+  the checker's main part does it, and the real path is printed); `--find parse_mission` now gives three lines: the index, note
+  N-003 and L-007. The copy of `exchange_check.py` exported between the two fixes had that fault until this fix, the same session.
 

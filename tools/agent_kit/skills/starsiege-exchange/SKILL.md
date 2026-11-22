@@ -33,6 +33,7 @@ holds is asked for, not written again. Then:
 | what a binary is (build, version, compiler), or whether the reconstruction already holds a file | its sha256 in `X/from_reconstruction/archive/tables/holdings.csv` and `evidence_builds.csv` |
 | what an official patch changed | `X/from_reconstruction/both/tables/patch_notes.csv` and the readmes beside it |
 | a file format (recording, savegame, vehicle file) | `X/from_reconstruction/scripting/docs/` |
+| whether a tool exists that reads or writes a game file, or reads the exe | `X/from_reconstruction/both/docs/TOOL_INDEX.md`: one line per tool the reconstruction holds; one that is not in the export is asked for (`to = reconstruction`), not written again |
 | a community script, map or document | the archive project's `catalog_scripts.csv` and manifest in `X/from_archive/` |
 | who a person or group was | the archive project's register; you do not keep your own |
 Found: use it, keep its confidence, name the exe version. Not found: §3. It is not your subject and nobody has it: a request,

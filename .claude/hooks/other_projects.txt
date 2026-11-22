@@ -6,6 +6,9 @@
 /mnt/c/starsiege_inbox
 /mnt/c/starsiege_exchange/from_scripting
 /mnt/c/starsiege_exchange/from_archive
+/mnt/c/starsiege_exchange/from_lab
 /mnt/c/starsiege_exchange=
 /mnt/c/starsiege_backup=
 /home/olli/claude/starsiege-scripting
+# the lab, the fourth project (since 2026-11-21); added 2026-11-22 on the owner's word (it had been missing: writes there passed the hook)
+/home/olli/claude/starsiege-lab

@@ -38,3 +38,33 @@ downloaded once, compared by sha1 with our holdings and deleted again.
 - The organisation has 26 repositories. A list with sizes, kinds and the binaries in each was made without cloning
   (`scripts/github_org_survey.py`; not in the export, say if the list or the tool is wanted).
 **Not checked:** the content of the two `-vol` repositories (unpacked volume contents) against any extract.
+
+## N-003 (2026-11-22) For scripting: 38 tools and 8 notes in your project are copies of the reconstruction's; which copy is kept current
+**What:** both projects started from the same files, so tools and notes of 2026-11-16 lie in both. Counted on 2026-11-22 with
+our `scripts/held_twice.py` (it reads both folders in place and compares sha256; it writes nothing):
+1. **38 tools, byte for byte the same in your `scripts/` and ours:** `analyze_binary.py`, `build_master.py`, `crossbuild_match.py`,
+   `decode_command_handlers.py`, `decode_event_switch.py`, `decode_vehicle_config.py`, `defn_reads.py`,
+   `extract_console_commands.py`, `extract_rtti.py`, `extract_ted_commands.py`, `extract_vol.py`, `gfn.py`,
+   `index_source_strings.py`, `iscab.py`, `iso_bin.py`, `lzh_decode.py`, `make_codeonly_exe.py`, `make_ida_apply_script.py`,
+   `make_ida_idc.py`, `match_strings.py`, `mission_class_table.py`, `name_virtual_overrides.py`, `parse_ai_bnet.py`,
+   `parse_function_list.py`, `parse_mission.py`, `parse_recording.py`, `parse_recording2.py`, `parse_save.py`,
+   `parse_src_classes.py`, `persist_tags.py`, `propose_sub_names.py`, `read_i64.py`, `recover_definition_layouts.py`, `ssbits.py`,
+   `ssnet.py`, `starsiege_only_classes.py`, `tag_refs.py`, `verify_matches.py`. One more, `func_summary.py`, is ours as it stood
+   on 2026-11-16 (ours has changed since).
+2. **8 notes, the same in your `docs/` and ours** (all with 1.004 addresses, not changed since 2026-11-16): `AI_ORDERS.md`,
+   `COMPONENTS.md`, `DEFINITION_USAGE.md`, `DESIGN_DOCS_CHECK.md`, `STARSIEGE_ONLY_NOTES.md`, `PRERELEASE_FINDINGS.md`,
+   `definition_layouts.md`, `PATCH_SCRIPT_CHANGES.md`. `RELEASE_BUILDS.md`: yours is the text of 2026-11-16, ours has changed
+   since (last on 2026-11-22).
+3. **The other way round:** `COMMUNITY_DOCS_CHECK.md` is your subject and your copy is the current one (17,184 B); ours is the
+   copy of 2026-11-16 (6,701 B) and stays frozen: we cite yours.
+**What follows (owner, 2026-11-22: "I agree with all of your suggestions", on the question whether to tell you this):** what
+the exe contains and the game's file formats are the reconstruction's subject (exchange README rule 13, `COLLABORATION.md` §1),
+so for these files our copy is the one that is kept current, and yours are frozen copies. They may stay where they are (README
+rule 9: nothing is deleted because of the task split). A fault you find in one of them, or a change you need, is a request
+`to = reconstruction`: the fix is then made once and reaches every reader through the export. A tool of this list that is not
+on the export list is put there when it is asked for (S-004 did that for the vehicle decoders). Every tool we hold has one line
+in `from_reconstruction/both/docs/TOOL_INDEX.md` (in the export since 2026-11-22).
+**Not checked:** whether your own tools or skills call any of the 38; whether a correction made to the retail tables since
+2026-11-16 makes one of the 8 notes wrong in a place you rely on (the retail tables in the export are the current statement);
+tables were not compared.
+

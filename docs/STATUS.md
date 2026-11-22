@@ -3,7 +3,7 @@
 **State (2026-11-22, twenty-fifth session: second review of plans, exchange, tools, skills and docs on the owner's word; no reconstruction work, figures unchanged).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
 `PREP: 0 of 487 swaps fail`, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
-This session (PROGRESS_LOG twenty-fifth): requests of the other projects are a package now (X1: cut by cost, gate, stop rule; Next item 0); `exchange_check.py --find` reads inside dropped files; `scripts/held_twice.py` (files two projects hold: 53 equal, 3 differ); stale lines of WORK_PACKAGES fixed (nine "open" back-ports were already swapped); four questions for the owner below, the first a gap in the guard hook.
+This session (PROGRESS_LOG twenty-fifth): requests of the other projects are a package now (X1: cut by cost, gate, stop rule; Next item 0); `exchange_check.py --find` reads inside dropped files; `scripts/held_twice.py` (files two projects hold); stale lines of WORK_PACKAGES fixed (nine "open" back-ports were already swapped); the owner's four decisions on it are carried out (below).
 Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C:\CB3` beside `C:\BC5` and retail is the stock 5.02 (`TOOLCHAIN.md`); `scripts/probes/source_check.py FILE` is the second oracle for stuck functions; **the two traces and L-007 are NOT done** (Next item 0); workflow `starsiege-classruns` is ready, not launched (`recon/notes/classruns_2026-11-22_args.json`); lead at the stop rule: Vehicle manager reloads.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
@@ -12,7 +12,7 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 486 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 16:57, 487 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-22 17:06, 487 swapped files): PASS, identical outside .reloc
 - from source: 487 files: 1262313 B = 45.50% of game code, 177769 B = 42.44% of game data from source
 - status table: functions: functional 65, lib 701, matching 7252, unstarted 6820
 - status table: BYTES matching: 1263016 of 2774280 reconstructable (45.526%); libraries (linked from the original .lib) 54008 B excluded
@@ -53,11 +53,7 @@ The other three projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/h
 **Exchange (2026-11-22):** four members; the lab (`from_lab/`, ids L-..) tests in the game (FINDINGS.md, LAB_REPORT_<date>.md read in place; tables
 `tables/from_lab_*`). Open requests both ways are printed by `session_start.py` (no list is kept here): ours by addressee, theirs, and those we
 answered that the asker has not closed. A table is imported from the project that makes it (run tables: the lab). Exes may be requested (owner).
-**Pending owner questions** (numbered as put to the owner on 2026-11-22, second review; evidence: PROGRESS_LOG twenty-fifth; an answered one becomes a decision and leaves):
-1. **Guard hook:** the lab's folders (`/home/olli/claude/starsiege-lab`, `/mnt/c/starsiege_exchange/from_lab`) are not in `.claude/hooks/other_projects.txt`; four test writes pass the hook. Add them (with test cases and two deny lines in `.claude/settings.json`)?
-2. **Export the tool index** (`docs/TOOL_INDEX.md`) as a catalogue, so `--find` shows the others a tool we hold before it is asked for or written again? (A new kind of file.)
-3. **A note to the scripting project** (N-003): its 38 tools and 8 notes that equal ours are frozen copies, a fault in one is a request to us?
-4. **Class order and L-007:** move the `.mis` classes the lab's first uses need (drop points, nav markers) up the order, or leave the order as confirmed?
-(Deferred by the owner on 2026-11-20, do not raise: a backup location off this disk, then `scripts/backup_data.py DEST`.)
+**Pending owner questions:** none open. (Deferred by the owner on 2026-11-20, do not raise: a backup location off this disk, then `scripts/backup_data.py DEST`.)
+**Owner's decisions of the second review (2026-11-22: "I agree with all of your suggestions", on the four questions put to him; done the same session):** (1) the guard hook protects the lab's folders too (`.claude/hooks/other_projects.txt`, two deny lines in `.claude/settings.json`; `hook_test_projects.py` all 41); (2) `docs/TOOL_INDEX.md` is in the export as the catalogue of our tools; (3) note N-003 told the scripting project that its 38 tools and 8 notes equal to ours are frozen copies and a fault in one is a request to us; (4) **the class order stays as confirmed: L-007 does not move a class up**, its fields come as the order runs. No share of a session was fixed for requests: X1's stop rule bounds each one.
 **Decisions in force since 2026-11-21 (full words: `CLAUDE.md`, exchange README rules 12-13, PROGRESS_LOG "STATUS decisions paragraph, moved 2026-11-22"):** improvements to the binary only after the reconstruction; any compiler may be run; toolPlugin is `functional`, out of the relink; a note to the others needs the owner's word; one writer per run table (the lab); exe questions are answered here from retail 1.000; **the parallel run waits, do not raise it**; guard hooks change only on his word (a read of a protected path: `.replace()` on the next line); class order confirmed; IDA Free shelved; exes may be requested through the exchange.
 **Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; a Dynamix `.map`/`.tds`/`.lib`/`.obj` or a DLL exporting C++ names would give real 1999 signatures (a Borland demangler for Ghidra: `github.com/earthsiege2/ghidra-borland-demangler`); a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`); any compiler may be asked of you.

@@ -29,6 +29,9 @@ lines the same) and none of the 2 same-named tables that differ (picks.csv); the
 --find reads inside the dropped text files since 2026-11-22 (twenty-fifth session; before, only names and the manifest's "what"
 were searched, so an answer or a tool named inside a document was not found): checked on three words that stand only inside a
 file (SWHID: the archive's answers.md; MIS_BUILD: no file, the request L-007 only; taskkill: the lab's FINDINGS.md and RUNS.md).
+Round 2, the same day: those three words were all in other projects' drops; a word inside a file of the reconstruction's own
+drop was not found, because its files lie under <for>/ (the manifest says docs/X.md, the file is both/docs/X.md). Fixed and
+checked on parse_mission (the exported TOOL_INDEX.md) and "frozen copies" (EXCHANGE_NOTES.md); the lines print the real path.
 """
 import sys, os, csv, hashlib, re, time
 PROJECTS = ('reconstruction', 'scripting', 'archive', 'lab')     # lab: from_lab/, ids L-001.. (owner, 2026-11-21; requests L-001, S-005)
@@ -182,11 +185,13 @@ def find(root, word):
         if os.path.exists(mp):
             for r in rows(mp):
                 f = r.get('file', ''); named = w in (f + ' ' + r.get('what', '')).lower()
-                if named: n += 1; print('file     from_%s/%s (for %s): %s' % (who, f, r.get('for', ''), r.get('what', '')[:120]))
-                fp = os.path.join(d, f)     # also inside the text files of a drop: one line per file (how many lines, the first one)
-                if named or not f.lower().endswith(TEXT_EXT) or not os.path.isfile(fp) or os.path.getsize(fp) > FIND_MAX: continue
+                fp = next((c for c in (os.path.join(d, f), os.path.join(d, r.get('for', ''), f)) if os.path.isfile(c)), '')   # the reconstruction's drop sorts files under <for>/
+                shown = os.path.relpath(fp, root).replace(os.sep, '/') if fp else 'from_%s/%s' % (who, f)
+                if named: n += 1; print('file     %s (for %s): %s' % (shown, r.get('for', ''), r.get('what', '')[:120]))
+                # also inside the text files of a drop: one line per file (how many lines, the first one)
+                if named or not fp or not f.lower().endswith(TEXT_EXT) or os.path.getsize(fp) > FIND_MAX: continue
                 hits = [(i + 1, l.strip()) for i, l in enumerate(open(fp, encoding='utf-8', errors='replace')) if w in l.lower()]
-                if hits: n += 1; print('inside   from_%s/%s: %d line%s, first at line %d: %s' % (who, f, len(hits), '' if len(hits) == 1 else 's', hits[0][0], hits[0][1][:110]))
+                if hits: n += 1; print('inside   %s: %d line%s, first at line %d: %s' % (shown, len(hits), '' if len(hits) == 1 else 's', hits[0][0], hits[0][1][:110]))
         rp = os.path.join(d, 'REQUESTS.md')
         if os.path.exists(rp):
             for l in open(rp, encoding='utf-8', errors='replace'):

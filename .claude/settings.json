@@ -27,7 +27,9 @@
       "Edit(//mnt/c/starsiege_inbox/**)",
       "Edit(//mnt/c/starsiege_exchange/from_scripting/**)",
       "Edit(//mnt/c/starsiege_exchange/from_archive/**)",
-      "Edit(//home/olli/claude/starsiege-scripting/**)"
+      "Edit(//home/olli/claude/starsiege-scripting/**)",
+      "Edit(//home/olli/claude/starsiege-lab/**)",
+      "Edit(//mnt/c/starsiege_exchange/from_lab/**)"
     ]
   },
   "hooks": {
