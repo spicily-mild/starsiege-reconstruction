@@ -20,11 +20,12 @@ project (source: its `docs/EXCHANGE_README.md`); ask the owner to have it change
    one file here, so no file of a drop may share a name with `MANIFEST.csv`, `REQUESTS.md`, `SEEN.csv`, `DROP.csv` or
    `README.md` ignoring case, and no two files may differ only in case. `exchange_manifest.py` refuses such a drop and
    `exchange_check.py` reports one as an ERROR. The capture manifest is called `capture_manifest.csv`.
-3. **Check with the same tool, all three:** `from_reconstruction/both/scripts/exchange_check.py`
+3. **Check with the same tool, every project:** `from_reconstruction/both/scripts/exchange_check.py`
    (`python3 -I exchange_check.py <this folder> --me <project>`; on Windows `python -I ...`). At the start of a session it
    lists what is new for you and the requests open for you; after writing your drop it must end `RESULT: OK`. `--mark`
    records what you have read in your `SEEN.csv`, so the others see that their drop arrived. `--schemas` prints the agreed
-   file names and columns.
+   file names and columns. `--find WORD` lists every dropped file and request that names WORD: run it before asking for
+   something or building it. A `TWICE` line names a table two projects publish under one name (not an error; the owner decides).
 4. **Requests** go into your own `REQUESTS.md` as table rows `| id | date | to | request | status | answer |`. Ids: `R-001`
    (reconstruction), `S-001` (scripting), `A-001` (archive), `L-001` (lab), never reused. The answer is a file in the answerer's folder,
    named in the `answer` column by the asker when it has arrived; `status` is `open`, `done` or `withdrawn`.

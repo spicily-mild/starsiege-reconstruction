@@ -6,11 +6,10 @@
 It holds no figures on purpose: they are in `docs/STATUS.md`, written by `python3 -I scripts/status_update.py`.
 
 **How to start:** open a WSL terminal, `cd ~/claude/transfer/linux_kit/starsiege && claude`, then paste the block below. (In an
-existing session type `/clear` first.) The other two projects are started in their own folders, never from here
+existing session type `/clear` first.) The other three projects (scripting, archive, lab) are started in their own folders, never from here
 (`docs/COLLABORATION.md` §1).
 
-**Waiting on the owner** (the list is `docs/STATUS.md`, "Pending owner questions"): the class order in Next item 1; the IDA Free
-account and installer; whether to pilot a small-function job line; a backup location off this disk (deferred by the owner).
+**Waiting on the owner:** the list is `docs/STATUS.md`, "Pending owner questions", and only there (`session_start.py` prints it).
 
 ```
 Continue the Starsiege reconstruction (retail 1.000 byte-matching build). Read CLAUDE.md, then docs/STATUS.md. Do not read
@@ -34,8 +33,9 @@ Rules of work: retail 1.000 is the only target; small chunks (one result, full c
 high-value targets first, matched bytes per token; a run of a file's functions can be swapped as a partial file
 (docs/HARNESS.md); a class layout is decided from retail evidence and written into a private header copy with the evidence in
 a comment; when two rounds of variants do not move the first difference, park the file with its reason and take the next one.
-Every claim needs the tool output that shows it; a guessed name is marked as a guess. Engine facts the other two projects ask
-for are answered through the exchange folder; never write into their folders.
+Every claim needs the tool output that shows it; a guessed name is marked as a guess. Engine facts the other three projects ask
+for are answered through the exchange folder; never write into their folders. A game run is asked of the lab; before asking
+for or building anything for the exchange: `exchange_check.py /mnt/c/starsiege_exchange --find WORD`.
 
 After each result whose check passed: PROGRESS_LOG entry, a row in tables/differences_1999.csv for each 1999 difference,
 `python3 -I scripts/status_update.py`, commit both repos locally. Repetitive work (twin jobs) goes to ONE cheap agent at a

@@ -8,8 +8,12 @@ It first runs scripts/exchange_check.py; a drop with errors is not imported. The
                                            guesses, then scripts/retail_tables.py is rerun; the whole file is kept as
                                            tables/from_scripting_trace_names.csv
                   cs_command_reference.csv scripts/cs_reference_join.py -> tables/cs_command_reference_retail.csv
-                  command_calls.csv, callbacks.csv, ingame_results.csv, docs_checked.csv -> tables/from_scripting_<name>
-  from_lab        ingame_results.csv, callback_order.csv -> tables/from_lab_<name> (FINDINGS.md, LAB_REPORT_*.md, RUNS.md: read in place)
+                  command_calls.csv, callbacks.csv, docs_checked.csv, mission_objects.csv, console_vars.csv -> tables/from_scripting_<name>
+  from_lab        ingame_results.csv, callback_order.csv, engine_facts.csv -> tables/from_lab_<name> (FINDINGS.md, LAB_REPORT_*.md, RUNS.md: read in place)
+  ONE SOURCE PER TABLE (2026-11-22): a table made by game runs (RUN_TABLES) is taken from the lab, which makes the runs, whenever the
+  lab publishes that name; the scripting project's copy of the same name is then not imported (it said "skipped"). Until the lab
+  publishes a name (command_sweep.csv, var_defaults*.csv, message_checks.csv, ted_bare_names.csv on 2026-11-22) the scripting copy
+  is taken. Reason: ingame_results.csv arrived from both with 403 of 404 rows equal, and the two copies had drifted (request R-023).
   from_archive    manifest.csv             tables/build_provenance.csv (our identified builds and holdings found in it by sha256)
                   picks.csv + picks/       files copied to data/inbox_picks/from_archive/ (from_lab: .../from_lab/) after a sha256 check (never run);
                                            identify them with pe_triage.py (skill `evidence-intake`)
@@ -75,13 +79,15 @@ def main():
     if p:
         did.append('cs_command_reference.csv: joined to retail')
         if not dry: subprocess.run([sys.executable, '-I', HERE + '/cs_reference_join.py', p], stdout=subprocess.DEVNULL)
-    for n in ('command_calls.csv', 'callbacks.csv', 'ingame_results.csv', 'docs_checked.csv', 'mission_objects.csv', 'console_vars.csv',
-              'command_sweep.csv', 'var_defaults.csv', 'var_defaults_client.csv', 'message_checks.csv',
-              'ted_bare_names.csv'):   # R-016..R-018 (2026-11-20; client run 2026-11-21), R-022 (2026-11-21)
+    RUN_TABLES = ('ingame_results.csv', 'command_sweep.csv', 'var_defaults.csv', 'var_defaults_client.csv', 'message_checks.csv',
+                  'ted_bare_names.csv', 'callback_order.csv', 'engine_facts.csv')   # made by game runs: the lab's (R-016..R-022; lab since 2026-11-21)
+    lab_has = {n for n in RUN_TABLES if os.path.isdir(L) and find(L, n)}
+    for n in ('command_calls.csv', 'callbacks.csv', 'docs_checked.csv', 'mission_objects.csv', 'console_vars.csv') + RUN_TABLES:
         p = find(S, n)
-        if p: take(p, 'tables/from_scripting_' + n, did, dry)
-    for n in ('ingame_results.csv', 'callback_order.csv', 'engine_facts.csv'):     # the lab's tables (2026-11-21); its .md reports are read in place
-        p = find(L, n) if os.path.isdir(L) else None
+        if p and n in lab_has: did.append('%s from the scripting project: skipped, the lab publishes it (one source per table)' % n)
+        elif p: take(p, 'tables/from_scripting_' + n, did, dry)
+    for n in RUN_TABLES:                                               # the lab's .md reports are read in place
+        p = find(L, n) if n in lab_has else None
         if p: take(p, 'tables/from_lab_' + n, did, dry)
     p = find(A, 'capture_manifest.csv') or find(A, 'manifest.csv')     # find() compares names exactly, so the root MANIFEST.csv is never taken
     if p:

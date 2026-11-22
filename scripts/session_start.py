@@ -14,7 +14,10 @@ print('== git:', run('git', 'log', '--oneline', '-1')[:100], '| dirty files:', l
 print('== parked swaps (tools/swaps.txt)')
 for l in rd('tools/swaps.txt').splitlines():
     if l.startswith('# parked'): m = re.search(r'recon/\S+', l); print('  %-34s %s' % (m.group(0).split('/')[-1] if m else '?', re.sub(r'^# parked \(', '', l)[:110]))
-print('== exchange'); print('\n'.join('  ' + l[:150] for l in run('python3', '-I', 'scripts/exchange_check.py', '/mnt/c/starsiege_exchange', '--me', 'reconstruction').splitlines()[-4:]))
+ex = run('python3', '-I', 'scripts/exchange_check.py', '/mnt/c/starsiege_exchange', '--me', 'reconstruction').splitlines()
+k = next((i for i, l in enumerate(ex) if l.startswith('---')), 0)        # from "new or changed" on, plus every ERROR and TWICE line above it
+print('== exchange (requests to us, answered ones, our own open ones by addressee; TWICE = one table from two projects)')
+print('\n'.join('  ' + l[:190] for l in ([l for l in ex[:k] if l.startswith(('ERROR', 'TWICE'))] + ex[k:])[:16]))
 print('== next targets (Tribes back-ports)'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/next_targets.py').splitlines()[:6]))
 print('== Starsiege-only queue'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/class_queue.py', '--top', '5').splitlines()))
 m = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*Owner reminders', st, re.S)

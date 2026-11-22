@@ -2,16 +2,28 @@
 """Check the shared exchange folder and show what is new for one project. Standard library only; runs on Windows and Linux.
 
 Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|lab [--mark] [--all] [--schemas]
+        python3 -I exchange_check.py ROOT --find WORD     (look before you ask or build: every drop file and request naming WORD)
   ROOT       the exchange folder (C:\\starsiege_exchange, from WSL /mnt/c/starsiege_exchange)
   --me       which project is asking; decides what counts as "for you" and where SEEN.csv is kept
   --mark     after reading the new files, record them in ROOT/from_<me>/SEEN.csv (the others see that you read their drop)
   --schemas  print the agreed file names and columns, then stop
+  --find W   list the files (MANIFEST.csv: file, what) and the requests (any project's REQUESTS.md) that name W, then stop;
+             run it before asking for something or building a tool: it may already be in the exchange (2026-11-21: the lab asked
+             for a .veh writer on the day it had been dropped for the scripting project)
 Run it at the start of a session (what is new, which requests are open for you) and after writing your own drop (is it valid).
 It checks, for each from_* folder: MANIFEST.csv has the columns file, for, bytes, sha256, what; every listed file exists with that
 size and sha256; no unlisted files; agreed file names have their agreed columns; REQUESTS.md is a table with an id per row; no
 line that looks like C/C++ source (Tribes source and the reconstruction's C++ never go here); how many lines look like a phone
 number (owner's rule: none are published; the publisher's own support numbers in the official readmes are known and fine).
 ERROR lines make the exit code 1. A drop is written files first, MANIFEST.csv last, so a reader never sees half a drop as valid.
+Against doubled work (2026-11-22; never an ERROR, the owner decides): a TWICE line names a .csv that two projects publish under one
+name with at least half of the smaller copy's lines the same (one table, two writers: a reader imports one of them and the copies
+drift apart). Requests to you that you answered in your own REQUESTS.md (a line starting "Answered:" or "Noted:" with the id in
+**bold**) are counted apart from the open ones until the asker closes them; a row whose status starts with answered or note is not
+open. "your open requests" lists what you still wait for, by addressee.
+Checked 2026-11-22 against the live folder: TWICE found the one known doubled table (ingame_results.csv, lab and scripting, 403
+lines the same) and none of the 2 same-named tables that differ (picks.csv); the 3 requests listed as open for the reconstruction
+(A-002, L-001, L-004) were all answered ones; --find veh named the builder that request L-002 had asked for again.
 """
 import sys, os, csv, hashlib, re, time
 PROJECTS = ('reconstruction', 'scripting', 'archive', 'lab')     # lab: from_lab/, ids L-001.. (owner, 2026-11-21; requests L-001, S-005)
@@ -50,10 +62,11 @@ def main():
     if '--schemas' in a:
         for (who, f), (cols, what) in sorted(SCHEMAS.items()): print('from_%s/**/%s\n    columns: %s\n    %s' % (who, f, ', '.join(cols), what))
         return 0
+    if '--find' in a and len(a) >= 3: return find([x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] not in ('--me', '--find'))][0], a[a.index('--find') + 1])
     if '--me' not in a or len(a) < 3: sys.exit(__doc__)
-    me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and a[i - 1] != '--me'][0]
+    me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--me')][0]
     if me not in PROJECTS: sys.exit('--me must be one of %s' % (PROJECTS,))
-    err = 0; new = []; reqs = []
+    err = 0; new = []; reqs = []; pub = {}
     seen_p = os.path.join(root, 'from_' + me, 'SEEN.csv'); seen = {}
     if os.path.exists(seen_p): seen = {(r['from'], r['file']): r['sha256'] for r in rows(seen_p)}
     for who in PROJECTS:
@@ -72,6 +85,7 @@ def main():
             s = sha(p)
             if s != r['sha256'].lower() or str(os.path.getsize(p)) != r['bytes'].strip():
                 print('ERROR from_%s: size or sha256 differs from the manifest: %s' % (who, f)); bad += 1; continue
+            if f.lower().endswith('.csv'): pub.setdefault(os.path.basename(f).lower(), []).append((who, p))
             sc = SCHEMAS.get((who, os.path.basename(f)))
             if sc:
                 miss = [c for c in sc[0] if c not in header(p)]
@@ -107,9 +121,27 @@ def main():
     cap = len(new) if '--all' in a else 12
     for who, f, s, k, what, rel in new[:cap]: print('  %-7s %s  (%s)' % (k, rel, what[:60]))
     if len(new) > cap: print('  ... %d more (--all shows them; they are listed in the MANIFEST.csv files)' % (len(new) - cap))
-    mine = [(w, c) for w, c in reqs if c[2].lower() in (me, 'both', 'all') and not c[4].lower().startswith(('done', 'closed', 'withdrawn'))]
+    for name, ws in sorted(pub.items()):          # one table, two writers (doubled work): same name, mostly the same lines
+        for i in range(len(ws)):
+            for j in range(i + 1, len(ws)):
+                if ws[i][0] == ws[j][0]: continue
+                la, lb = (set(open(q, encoding='utf-8', errors='replace').read().splitlines()[1:]) for q in (ws[i][1], ws[j][1]))
+                if min(len(la), len(lb)) >= 2 and 2 * len(la & lb) >= min(len(la), len(lb)):
+                    print('TWICE %s: from_%s (%d lines) and from_%s (%d lines), %d lines the same: one table, two writers' % (name, ws[i][0], len(la), ws[j][0], len(lb), len(la & lb)))
+    CLOSED = ('done', 'closed', 'withdrawn', 'answered', 'note')
+    ans = set(); own = os.path.join(root, 'from_' + me, 'REQUESTS.md')
+    if os.path.exists(own):
+        for l in open(own, encoding='utf-8', errors='replace'):
+            if re.match(r'\s*(Answered|Noted)\b', l): ans.update(re.findall(r'\*\*([A-Z]-\d+)\*\*', l))
+    forme = [(w, c) for w, c in reqs if w != me and c[2].lower() in (me, 'both', 'all') and not c[4].lower().startswith(CLOSED)]
+    mine = [(w, c) for w, c in forme if c[0] not in ans]; waits = [c[0] for w, c in forme if c[0] in ans]
     print('--- open requests to %s: %d' % (me, len(mine)))
     for w, c in mine: print('  %s (%s, from %s): %s' % (c[0], c[1], w, c[3][:110]))
+    if waits: print('--- answered by you, not yet closed by the asker: %d (%s)' % (len(waits), ', '.join(waits)))
+    out = {}
+    for w, c in reqs:
+        if w == me and not c[4].lower().startswith(CLOSED): out.setdefault(c[2].lower(), []).append(c[0] + (' (standing)' if 'standing' in c[4].lower() else ' (partly)' if c[4].lower().startswith('partly') else ''))
+    print('--- your open requests: %d%s' % (sum(map(len, out.values())), ''.join(' | to %s: %s' % (k, ', '.join(v)) for k, v in sorted(out.items()))))
     if mark and new:
         os.makedirs(os.path.dirname(seen_p), exist_ok=True)
         for who, f, s, k, what, rel in new: seen[(who, f)] = s
@@ -122,4 +154,18 @@ def main():
         print('marked %d files as read in %s' % (len(new), seen_p))
     print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
     return 1 if err else 0
+def find(root, word):
+    w = word.lower(); n = 0
+    for who in PROJECTS:
+        d = os.path.join(root, 'from_' + who); mp = os.path.join(d, 'MANIFEST.csv')
+        if os.path.exists(mp):
+            for r in rows(mp):
+                if w in (r.get('file', '') + ' ' + r.get('what', '')).lower(): n += 1; print('file     from_%s/%s (for %s): %s' % (who, r.get('file', ''), r.get('for', ''), r.get('what', '')[:120]))
+        rp = os.path.join(d, 'REQUESTS.md')
+        if os.path.exists(rp):
+            for l in open(rp, encoding='utf-8', errors='replace'):
+                c = [x.strip() for x in l.strip().strip('|').split('|')]
+                if len(c) >= 5 and re.match(r'^[A-Z]-\d+$', c[0]) and w in l.lower(): n += 1; print('request  %s (%s, %s -> %s, %s): %s' % (c[0], c[1], who, c[2], c[4][:20], c[3][:120]))
+    print('%d lines name "%s"%s' % (n, word, '' if n else ': not in the exchange; ask its owner (COLLABORATION.md section 1) before building it'))
+    return 0
 sys.exit(main())

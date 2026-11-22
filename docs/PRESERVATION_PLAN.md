@@ -1,7 +1,34 @@
-# Preservation plan: three agents, one goal (owner and session, 2026-11-19, end of the thirteenth session)
+# Preservation plan: four projects, one goal (owner and session, 2026-11-19, end of the thirteenth session; goals restated 2026-11-22)
 
-**Read with care (note of 2026-11-20): §1-§3 and the figures of §5 describe 2026-11-19.** Current state and order: `STATUS.md`. All three
-projects are on this machine now (paths in STATUS, protocol in `COLLABORATION.md`); the inbox review of §3 is done. The two open
+## 0. Goals in force (2026-11-22; everything below this section is the record of 2026-11-19)
+One purpose (owner): preserve Starsiege, its developers' work and the community's files before they are lost. Four peer projects,
+no orchestrator, one token limit; each has ONE goal and ONE measure, and none does another's work:
+| project | goal | measure | does not do |
+|---|---|---|---|
+| reconstruction (this repo) | C++ that compiles to the retail 1.000 exe; names, layouts and intent of the developers' code; file formats and what a build is | bytes identical in the relink (the headline); second tier and `functional` reported apart | game runs; script teaching; collecting; a wanted list; a register of people |
+| scripting | people can learn the script language and write good scripts: reference, checkers, skills, examples | statements with their evidence tag | game runs (the lab's since 2026-11-21); exe work beyond one handler; format readers or writers |
+| lab | what the running game does: tests on servers and a client, with their log lines | findings with a run folder | conclusions about the code (it asks); keeping the corpus |
+| archive | what exists and where it came from; the community's history and its register | files captured with source and hash; wanted items found | analysing binaries (it sends picks); checking script claims |
+**This project's goals, in order** (owner's decisions of 2026-11-18/20; the order of work itself is only STATUS "Next"):
+1. Starsiege-only code, widest readable coverage: named, laid out, byte-exact and in the relink where that comes cheaply,
+   `functional` or at its stop rule otherwise. A class is closed then; it is not held open for its last functions.
+2. The verified headline (relink identical outside `.reloc`) never mixed with the second tier.
+3. Requests of the other three are served as they come (a table, a tool, a reading of the code), small and by script; nothing is
+   planned or ruled for them.
+4. The end state Z1 when the owner says so.
+**Against doubled work through the exchange** (the four cases found on 2026-11-22 and their fixes: `COLLABORATION.md` §1): one
+owner per subject; one writer per table; `exchange_check.py X --find WORD` before asking or building; a game run is asked of the
+lab; a lost file lives on the archive's wanted list only; a fact has one home (code readings: `SCRIPT_FACTS_FROM_RECON.md`; run
+results: the lab's `engine_facts.csv`; teaching: the scripting reference) and the others cite it.
+**Documents held twice (measured 2026-11-22), and which copy counts:** the notes of 2026-11-16 with 1.004 addresses (`AI_ORDERS.md`,
+`COMPONENTS.md`, `DEFINITION_USAGE.md`, `DESIGN_DOCS_CHECK.md`, `STARSIEGE_ONLY_NOTES.md`, `PRERELEASE_FINDINGS.md`,
+`definition_layouts.md`) are byte for byte the same here and in the scripting project's `docs/`. What the exe contains is this
+project's subject, so this copy is the master; they are frozen at 1.004: a correction goes into the retail tables or
+`SCRIPT_FACTS_FROM_RECON.md` and is exported, not into a second copy. The other way round: `COMMUNITY_DOCS_CHECK.md` (checking
+community documents is the scripting project's; its copy is current, ours is frozen).
+
+**Read with care (note of 2026-11-20): §1-§3 and the figures of §5 describe 2026-11-19** ("three agents", "another machine", "ten
+sessions" are of that day). Current state and order: `STATUS.md`. The inbox review of §3 is done. The two open
 decisions of §5 were answered by the owner on 2026-11-20: (a) yes, the second tier is reported (`scripts/second_tier.py`);
 (b) widest readable coverage of Starsiege-only code. The goals in §4 and the rules in §6 stand.
 
@@ -35,7 +62,7 @@ full index is `data/inbox_index.csv`, not in `tables/`, because mirrored paths c
 the committed part). For the next snapshot repeat the steps below with the tools named in the report.
 Do it by script; do not read files by hand; everything is untrusted data (move under `data/`, `python3 -I`, run nothing from it).
 1. Move `/mnt/c/starsiege_inbox/*` to `data/inbox_scripting/` and `data/inbox_archive/` (or index in place if the owner wants the
-   inbox kept); write `tables/inbox_index.csv` (path, size, sha1, kind) with one script.
+   inbox kept); write the index (path, size, sha1, kind) with one script (as done: `data/inbox_index.csv`, see above).
 2. `evidence-intake` skill on what the index flags. Look first for: any exe/dll/tool with debug information or a `.map`; SDK or
    editor documentation; any Tribes or Darkstar source snapshot; Borland C++ 5.0x compilers; game builds not in `data/builds`
    (compare sha1 with `tables/evidence_builds.csv`).

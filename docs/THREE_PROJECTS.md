@@ -3,6 +3,10 @@
 Written by the reconstruction project from the two snapshots of 2026-11-19 (`docs/INBOX_REVIEW_2026-11-19.md`) and each
 project's own plan (`docs/NEXT_STEPS.md` of the scripting agent; `docs/PLAN.md`, `docs/HANDOFF.md` of the archive agent).
 One purpose is shared: preserve Starsiege and what its developers and community made. The three goals stay separate.
+**Since 2026-11-21 there are four projects:** the owner split the game runs off the scripting project into the **lab**
+(`/home/olli/claude/starsiege-lab`, `from_lab/`, ids `L-`). Where this page says "verification in the running game: scripting",
+read "lab". Who is asked what today, and the four ways work was doubled through the exchange with their fixes (2026-11-22):
+`COLLABORATION.md` §1. This page stays the record of the split of 2026-11-19.
 The owner decides; where this page proposes something it says so (§8).
 
 ## 1. The three plans side by side
@@ -41,7 +45,7 @@ they were on 2026-11-19 are also kept whole in this repo's `data/inbox_scripting
 | file formats read from code (recording, savegame, vehicle file, volumes) | reconstruction | read |
 | build identification, patch contents, tools that open installers and images | reconstruction | archive sends hashes, gets rows and tools |
 | the script language as a writer meets it: syntax, command behaviour, callbacks, orders, tutorials, example scripts, checkers, skills | scripting | reconstruction takes names and argument evidence; archive links to it |
-| verification in the running game (with the owner) | scripting | results come back as evidence for the function behind each statement |
+| verification in the running game (with the owner) | lab (since 2026-11-21; before: scripting) | results come back as evidence for the function behind each statement (`from_lab/engine_facts.csv`, `ingame_results.csv`) |
 | what exists and where it came from: files, sites, WARCs, manifest, catalogues of maps, skins, mods, documents | archive | both read the catalogue; reconstruction picks binaries by hash |
 | community history: the register of people, groups, squads, handles and public contact addresses | archive (curator) | cite it, credit authors by it, send it names found in game files and scripts |
 | Tribes source and the C++ reconstruction (`tribes/`, `recon/`) | reconstruction, private | never read, never exported |

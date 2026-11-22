@@ -2,7 +2,8 @@
 
 Read `CLAUDE.md`, then `docs/STATUS.md`. **The order of work is the "Next" list of STATUS and nowhere else**; this file holds, for
 each item of that list, its goal, steps, **gate** (the output that proves it done) and **stop rule**. Open it for the package
-you are about to work. Finished packages (F1 partial files, E1 pilot, G1 `functional` status, H1 agents, P1 patch notes) and the
+you are about to work. Finished packages (F1 partial files, E1 pilot, G1 `functional` status, H1 agents, P1 patch notes, S2 missing-code scan: done in
+the nineteenth session with no hit, `scripts/missing_code_scan.py`) and the
 older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the rewrite", tenth and eighteenth session).
 
 ## 1. How to work (every package)
@@ -29,7 +30,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 
 ## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)
 - **Headline by day:** 13.26% (11-17), 34.003% (11-18), 42.415% (11-19), 43.776% (11-20), 44.241% (11-21, +12,908 B in one
-  session of class runs). The Tribes back-port line is used up (one Tribes file left, MainPlayerManager).
+  session of class runs), 45.526% (11-22). Today's figures, queue size and second tier: the STATUS figures block and
+  `session_start.py`, not this section (the numbers below are of the day named). The Tribes back-port line is used up (one Tribes file left, MainPlayerManager).
 - **What is left:** 1,546,912 B not in the relink (6,951 unstarted function rows after 461 new starts from data references);
   `class_queue.py`: 690 untouched class runs, 725,284 B, 450,910 B of it in functions of at most 1 KB.
 - **What a class run yields (six sonnet runs on Herc and Tank, 2026-11-20/21):** 0.6-3.4 KB into the relink per run of about
@@ -56,13 +58,11 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 | id | package | gate (short) | stop rule (short) |
 |---|---|---|---|
 | S1 | Starsiege-only main line: one class run at a time, skill `starsiege-only` | per class: log entry with written / exact / functional / swapped; `--full` passes | per function: two rounds of variants |
-| S2 | missing-code scan over DIFF functions of unswapped recon files | one table from one script; every hit worked or logged | per hit: two rounds |
 | TW | twin integration, classes A, B, C (`starsiege-only/twin-integration.md`), one cheap agent | per run: `--full` passes or `skip` logged | 2 tries per run; pause above about 250 tokens/B |
 | E1b | whole `PlayerManager` file (0x41b64c-~0x424090) | `--full` passes with the whole file | needs a model of quirk C25 first |
 | PK | parked puzzles: simGuiFancyList, simVolumetric, toolPlugin, shellOpenPlugin | `--full` passes with the file | only with a new idea; one bounded attempt each |
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
-| E2 | quirk L3 (what kept unreferenced code in the 1999 link) | L3 closed in `BORLAND_QUIRKS.md` | two experiments without a lead |
-| T1 | status rows that lie partly in swapped code: split them | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
+| T1 | status rows that lie partly in swapped code: split them (worked with the cheap list, STATUS Next 5: the headline under-counts them) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
 | Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from `docs/START_HERE.md` alone | none |
 
 ### S1. Starsiege-only main line
@@ -87,13 +87,6 @@ choice, stack slot and instruction order inside one basic block, or else each re
 (3) the call targets and member offsets equal retail's, and (4) the reason it does not byte-match is in the recon comment and in
 `match_status.csv` column `last_fail_class`. Add a row to `tables/functional.csv` (`addr, file, reason, checked`);
 `check_state --full` sets the status. It is never counted as matching.
-
-### S2. Missing-code scan (from the simCoordDB lesson, seventeenth session: +9,148 B)
-For every DIFF function of an unswapped recon file compare instruction counts under `funcdiff.py -s`; where retail has more,
-the first `+` hunk is a 1999 test or call the draft lacks. Build it as ONE script over the functions `port_file.py NAME --all`
-reports as not exact (the files of `next_targets.py` with `from` = recon; `tables/tu_report.csv` is of 2026-11-18 and stale),
-printing one table: file, function, retail and our instruction counts, the first `+` hunk. Then work the hits in small chunks.
-Gate: the table in PROGRESS_LOG and each hit fixed (`--full` passes) or logged. Stop rule: two rounds per hit.
 
 ### TW. Twin integration (paused 2026-11-20 at about 210 tokens/B; since 2026-11-21 twins go in through class runs)
 119 runs, about 6.7 KB (`twin_classify.py`, 2026-11-21); 85 lie inside the top-40 class runs and are listed in each brief's "Twin code"
@@ -122,8 +115,8 @@ simGuiScrollCtrl.cpp (int thumb code); `SimLight` layout (unlocks simObjectPersT
 
 ### T1. Status rows that lie partly in swapped code
 `tables/match_status.csv` has rows that are several retail functions (split-map kinds `class-merged`, `class-run`, `?gap`); the
-relink sync credits a row only when it lies whole inside swapped code. Plan: (1) `scripts/status_overlaps.py` lists the partly
-covered rows; (2) split each at retail function starts (`tables/function_starts_extra.csv`, `scripts/function_starts.py`), the
+relink sync credits a row only when it lies whole inside swapped code. Plan: (1) a script lists the partly
+covered rows (not written yet); (2) split each at retail function starts (`tables/function_starts_extra.csv`, `scripts/function_starts.py`), the
 split map row the same way (toolchain owner); (3) `--full` and compare the headline: it may only rise by bytes inside swapped
 ranges. Gate: no partly covered row larger than one function.
 
@@ -158,6 +151,8 @@ them, not only when cheap work is asked for. Mark new items when found.
 | Split map for engine class runs | tie the unnamed engine class runs (Redbook, DebriefDelegate, ...) to files | with S1 (partial files need no file name) |
 | File bounds from references | `file_bounds.py` cannot give a file's bounds alone (2026-11-20); the INIT/EXIT records (`tables/startup_anchors.csv`: one static initializer per file) were not tried as boundary marks | when S1 loses time on bounds |
 | Runtime banner | which compiler release the 1998-banner builds used | any time |
+| Quirk L3 (was package E2) | what kept unreferenced code in the 1999 link. Costs nothing since 2026-11-21 (the delinked parts carry keep references, `BORLAND_QUIRKS.md` L3); only the historical question is open | with a new lead (a Dynamix makefile, a linker response file) |
+| Missing-code scan again (was S2) | `scripts/missing_code_scan.py` over the DIFF functions of unswapped recon files | when a class run leaves a file with many DIFF functions |
 
 ## 5. What to report at the end of a session
 The figures block (`python3 -I scripts/status_update.py`), headline and second tier apart; per package the gate line or the stop

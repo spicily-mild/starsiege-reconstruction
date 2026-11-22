@@ -8,6 +8,8 @@ START/END default (since 2026-11-20): the class run in tables/class_queue.py's s
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
 Section "Twin code" (2026-11-20): twin-job functions of the range (recon/twins/results.csv, SAME-SHAPE) to copy.
+Section "Game evidence" (2026-11-22): for the commands the range handles, the lab's findings (tables/from_lab_engine_facts.csv) and the
+1.000 sweep answers that are not usage/ran; measured that day: 24 handler commands have lab rows (120 rows), ESBasePlugin 16, HercPlugin 6.
 Section "Script evidence" (2026-11-20): rows of the scripting project's tables at retail addresses (tables/*_retail.csv from
 retail_tables.py) that fall in the range: console commands with usage text, script argument -> member offset, guessed names.
 Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
@@ -62,6 +64,17 @@ if cmds or flds or cans:   # scripting project's tables at retail addresses (ret
           (usage.get(r['command'], {}).get('usage_text_in_exe') or r['command'])[:150]) for r in cmds]
     o += ['field %s argv %s -> %s+%s %s %s' % (r['command'], r['argv_index'], r['base'], r['offset'], r['store_type'], r['column_name']) for r in flds]
     o += ['name %s %s (%s): %s' % (r['addr_retail'], r['name'], r['confidence'], r['evidence'][:120]) for r in cans] + ['```', '']
+names = {r['command'].lower() for r in cmds if r['command']}   # what the running game showed for these commands (2026-11-22): the lab's
+if names:                                                      # facts and the 1.000 sweep, so behaviour is not worked out a second time
+    lab = [r for r in _rows('from_lab_engine_facts') if r['command'].strip().lower() in names]
+    lab.sort(key=lambda r: ('1.000' not in r['exe_version'], r['command'].lower()))
+    odd = [r for r in _rows('from_scripting_command_sweep') if r['name'].lower() in names and '1.000' in r['exe_version'] and r['answer'] not in ('usage', 'ran', 'not called')]
+    seen = {}; pick = [r for r in lab if seen.setdefault(r['command'].lower(), []).append(1) or len(seen[r['command'].lower()]) <= 3][:36]
+    if pick or odd:
+        o += ['## Game evidence (the lab\'s runs: tables/from_lab_engine_facts.csv, at most 3 per command; 1.000 sweep answers unknown, crash or hung)',
+              'Evidence of behaviour, not of code: a finding on 1.003r may differ in 1.000 (the exe version is on each line).', '```']
+        o += ['lab %s [%s, %s]: %s' % (r['command'].strip(), r['result'], r['exe_version'], r['statement'][:170]) for r in pick]
+        o += ['sweep %s [%s, %s]: %s' % (r['name'], r['answer'], r['mode'], r['console_text'][:110]) for r in odd[:30]] + ['```', '']
 tw = {}                    # twin code (2026-11-20): the LAST row per address of recon/twins/results.csv; SAME-SHAPE = reusable code
 if os.path.exists(ROOT + '/recon/twins/results.csv'):
     for r in csv.DictReader(open(ROOT + '/recon/twins/results.csv')): tw[r['addr']] = r

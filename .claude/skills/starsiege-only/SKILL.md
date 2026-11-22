@@ -20,7 +20,9 @@ confidence until a string, a script or a patch note confirms it.
    the 119 twin runs lie inside queued classes). Its "Script evidence" section (since 2026-11-20) lists the console commands handled in the range (command id, case address,
    the exe's usage text with parameter names), script argument -> member offset rows and guessed names, from the scripting
    project's tables at retail addresses (`tables/*_retail.csv`, made by `scripts/retail_tables.py`). It names plugins and
-   classes the RTTI does not.
+   classes the RTTI does not. Its "Game evidence" section (since 2026-11-22) lists, for those commands, what the lab saw the
+   running game do (return values, server ends, messages; `tables/from_lab_engine_facts.csv`) and the 1.000 sweep answers
+   unknown / crash / hung: behaviour to explain from the code, not to work out again; a run that is missing is asked of the lab.
 3. **Decide the file's bounds before writing.** A class run is not the 1999 file. The brief's "File extent" section
    (`scripts/file_bounds.py`) gives the vtable users (a class's first constructor is usually the file start), a lower-bound
    range and how far the file may reach. It is a hint (measured: right or too narrow in 70% of 184 swapped files, too wide in

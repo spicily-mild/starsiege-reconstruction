@@ -3278,3 +3278,40 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   whose `-C` folder is a protected path (`git -C <other project> checkout|commit|add|...` passed before). Gate: `hook_test_projects.py`
   "all 26 as expected" (4 new cases), `hook_test.sh` 10 of 10 and "extended set: 24 of 24", the refused command run live on the clean
   recon tree ("Updated 0 paths from the index").
+
+## 2026-11-22, twenty-third session: review of plans, exchange, tools, skills (owner: tighten the goals so work is not doubled through the exchange; then improve tools, skills, docs)
+No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECKS PASSED after the changes.
+- **Where work was doubled through the exchange (measured), and what was changed here.**
+  (1) `ingame_results.csv` was published by the lab and by the scripting project: 403 of the scripting copy's 403 data lines are in
+  the lab's 404, and both were imported (`tables/from_scripting_ingame_results.csv`, `tables/from_lab_ingame_results.csv`); R-023
+  stayed half open only because the second copy kept a ragged line. Now: `exchange_import.py` takes a run table from the lab when
+  the lab publishes that name (`RUN_TABLES`); the old copy moved to `tables/superseded/`; `exchange_check.py` prints `TWICE`.
+  (2) Requests that need a game run were still addressed to the scripting project, which starts no game since 2026-11-21 (its own
+  handoff of 2026-11-22: "re-address them to the lab"): R-018 (b, c), R-020, R-021 now `to = lab` (the lab had R-020 and R-021 in
+  its queue as items 43 and 42). R-021 asked for the claims "marked [inferred]" of SCRIPT_FACTS: there is one such mark (the three
+  HUD timers); the request now names the sections a script can see and asks for rows in the lab's own `engine_facts.csv` instead
+  of a new file. Closed: R-004 (the lab's table is the standing answer: 404 rows, 124 on retail 1.000), R-011 (answered; the three
+  missing archives live on the archive's wanted list), R-023.
+  (3) A `.veh` writer was asked for by the lab (L-002) on the day it had been dropped for the scripting project (S-004), and the
+  scripting plan still held a writer of its own: `exchange_check.py X --find WORD` lists every dropped file and request naming WORD.
+  (4) Every session start listed A-002, L-001 and L-004 as open for us; all three were answered or notes. The checker now counts
+  requests we answered (`Answered: **ID**` lines) apart, treats `answered` / `note` as closed, and prints our own open requests by
+  addressee; STATUS no longer keeps a hand-written list (its old one named R-005..R-010, R-019 and R-022 as open: all were done).
+- **Plans.** `PRESERVATION_PLAN.md` §0: the four projects' goals, measures and what each does not do; this project's goals in
+  order; which copy counts of the seven documents held byte for byte in two projects. `COLLABORATION.md` §1: who is asked what, the
+  four cases above. `WORK_PACKAGES.md`: S2 (done in the nineteenth session, no hit) and E2 (L3 costs nothing since the keep
+  references of 2026-11-21) left the open table; T1 was in no order of work and is now named in STATUS Next 5. `NEXT_SESSION_PROMPT.md`:
+  the stale "waiting on the owner" list removed (class order, IDA, pilot were all decided). The superseded instruction pages for the
+  other projects still carried "Never read the other projects' working folders" (overturned by the owner on 2026-11-19): noted there.
+  The exported skill `starsiege-exchange` forbade putting forum pages and member lists into the exchange, against README rule 8: fixed.
+- **Tools.** `scripts/doc_refs.py` (new; gate in its docstring: 12 of 12 planted, 0 of 12 good flagged; live 6 lines after two
+  rounds, 3 stale: `tools/tool_compare.py` is in `scripts/`, `scripts/status_overlaps.py` was never written, `tables/inbox_index.csv`
+  is under `data/`). `make_brief.py` section "Game evidence": the lab's findings and the 1.000 sweep's unknown / crash / hung answers
+  for the commands a range handles (24 handler commands have lab rows, 120 rows; HercPlugin brief: 13 lab lines).
+  `session_start.py` prints the whole exchange summary. Skills `inbox-intake`, `handoff`, `starsiege-only` updated for these.
+- **From the lab (session message, 2026-11-22):** run `2026-11-22_exitcode1000`: the retail 1.000 server that ends at
+  `setPilotId(new Herc 33, 1)` leaves exit code 0xC0000005, the control stopped by taskkill leaves 1; as predicted from the
+  exception filter path (SCRIPT_FACTS section 6, note added). Which code inside Windows ends the process is still a reading.
+- **For the owner** (STATUS, pending question 3): one writer per run table between the lab and the scripting project; whether the
+  scripting project's seven open exe traces stay there or come here as requests.
+

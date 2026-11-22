@@ -157,6 +157,10 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     That would explain an exit that the silent-exit monitor does not see. Test: the server's exit code should be 0xC0000005
     (-1073741819), not 0 or 1. A record of the fault needs something that sees the exception before any filter (a debugger-style
     first-chance monitor); the crash-report settings act after the filter and will stay empty.
+    **Tested by the lab, 2026-11-22** (run `2026-11-22_exitcode1000`, retail 1.000, dedicated, nobody joined; the lab's FINDINGS):
+    the server that ends at `setPilotId(new Herc 33, 1)` left exit code 0xC0000005 (-1073741819); the control (id 16, stopped by
+    `taskkill /F`) left 1; Windows recorded nothing for the first, as before. The exit code is as predicted; which code inside
+    Windows ended the process is still our reading, not shown by a run.
   - *The two 1.003r client crashes (c0000005 at module offsets 0x0024f94f and 0x0024f968):* both are the texel read `mov al, [esi]`
     of the inner loop of `_GFXRenderSpanUVS`, the software renderer's non-perspective textured shaded span filler (Tribes Dgfx
     assembly `rn_nptex.asm`; retail 1.000 0x63ca27, the identical loop at 0x63cc8b; in the 1.003r client 0x12cbc higher, around

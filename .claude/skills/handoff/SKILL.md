@@ -8,7 +8,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
 0. **Tools and skills first** (practice since the eighth session, 2026-11-18, when the owner asked for it before the handoff). If the session met friction (a tool that gave no reason, a hand-written check
    that will be needed again, a skill line that is now wrong), fix the tool or the skill before handing off, test it on the case that
    exposed it, and list it in `docs/HARNESS.md` (a section for the session, at the end), then `python3 -I scripts/script_index.py`
-   (rewrites `docs/TOOL_INDEX.md`). A throwaway script used three times becomes a `scripts/` tool. Anything in `work/` that cost
+   (rewrites `docs/TOOL_INDEX.md`) and, after a change to a skill, an agent page or a current doc, `python3 -I scripts/doc_refs.py`
+   (names of files that do not exist: a hint list, read it). A throwaway script used three times becomes a `scripts/` tool. Anything in `work/` that cost
    tokens to make (job files, results, recipes) is copied to `recon/` or `docs/` first: `work/` is not backed up.
 1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
    and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
@@ -38,7 +39,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
    last 10 kept, each with a `.sha256`; it warns if the previous bundle changed).
 6a. **Exchange** (since 2026-11-19, `docs/COLLABORATION.md`): if a session changed an exported table or tool, rerun
    `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`; then
-   `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. Note new or open requests in STATUS.
+   `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. STATUS holds no list of requests (the checker and `session_start.py` print them, by addressee): note only
+   what needs the owner. Close our rows whose answer has arrived; an answered request of theirs gets its `Answered: **ID**` line.
    Script-visible behaviour a class run found (what a command does, a constant, a callback, a file format) is added to
    `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
    project anything that may help).

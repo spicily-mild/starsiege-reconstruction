@@ -38,6 +38,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `delink.py`: Delink one translation unit out of a linked PE into a relinkable OMF object (docs/DELINK.md, stage 2).
 - `delink_retail.py`: Stage 3 (docs/DELINK.md)
 - `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv
+- `doc_refs.py`: Stale references in the instruction files
 - `exchange_check.py`: Check the shared exchange folder and show what is new for one project.
 - `exchange_import.py`: Take the other projects' drops (scripting, archive, lab) from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
 - `exchange_manifest.py`: Write your project's MANIFEST.csv for the exchange folder the right way, then check the drop.

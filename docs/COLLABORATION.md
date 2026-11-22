@@ -1,9 +1,9 @@
-# Working with the two other Starsiege projects: the operating manual (2026-11-19)
+# Working with the other Starsiege projects: the operating manual (2026-11-19; four projects since 2026-11-21; revised 2026-11-22)
 
-One page for any agent of the three projects (and the owner) that needs to work with the others. The reasons, the review and the
-history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to all three (`from_reconstruction/both/docs/`).
+One page for any agent of the four projects (and the owner) that needs to work with the others. The reasons, the review and the
+history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to all (`from_reconstruction/both/docs/`).
 
-## 1. The three projects (all in WSL on the same Windows 11 PC, one owner, one token limit)
+## 1. The four projects (all in WSL on the same Windows 11 PC, one owner, one token limit)
 | project | folder | owns | exe version it speaks |
 |---|---|---|---|
 | reconstruction | `/home/olli/claude/transfer/linux_kit/starsiege` (+ private `recon/`) | what the exe contains: functions, names, classes, tables, formats, builds, patches; the byte-matching rebuild | retail 1.000 |
@@ -14,6 +14,21 @@ history are in `THREE_PROJECTS.md`; this page is what to do. It is exported to a
 media; the scripting project is a tool for making projects within the original game. The reconstruction is not the coordinator of
 the other two: it does not plan, direct or set rules for them; decisions about all three come from the owner.
 Rule: one owner per subject. Before working something out that belongs to another project, look it up there (§4) or ask (§3).
+
+**Who is asked what** (from the owner's split and each project's own handoff notes; 2026-11-22):
+| you need | ask | not |
+|---|---|---|
+| what the running game does: a return value, a crash, the order of callbacks, a limit, a recording | **lab** (`to = lab`; its `engine_facts.csv`, `FINDINGS.md` first) | scripting (it starts no game since 2026-11-21) |
+| what the stock and community scripts do: calls, callbacks, variables, the language, a checker rule | **scripting** | the lab (it runs tests, it does not keep the corpus) |
+| a file, a build, a lost item, a near-copy search, research outside the game | **archive** (its catalogue and wanted list) | a second wanted list elsewhere |
+| what the exe contains: a function, a name, a class, a file format, what a build is, a tool that reads or writes a game file | **reconstruction** | a reader or writer of your own for the same format |
+**How the same work was done twice so far, and what stops it** (measured 2026-11-22): (1) `ingame_results.csv` was published by
+the lab and by the scripting project (403 of 404 rows equal; the copies drifted, R-023): a table has one writer, its maker; the
+checker prints `TWICE`, and the reconstruction imports only the maker's copy. (2) A `.veh` writer was asked for (L-002) on the day
+it had been dropped (S-004), and a second writer was planned elsewhere: `exchange_check.py X --find WORD` before asking or
+building. (3) Requests for game runs stayed addressed to the scripting project after the lab took the runs over: `to = lab`.
+(4) Answered requests stayed "open" in every session start until the asker closed them: the answerer writes
+`Answered: **ID**` in its own `REQUESTS.md` and the checker counts them apart; askers close rows whose answer has arrived.
 
 ## 2. The shared places
 | place (WSL path) | what | who writes |
@@ -26,7 +41,8 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 
 ## 3. The protocol in five lines
 1. **Session start:** `exchange_check.py X --me ME` lists what is new for you and the requests open for you; read, then `--mark`.
-2. **Ask:** a row in your own `REQUESTS.md`: `| id | date | to | request | status | answer |`, ids `R-`/`S-`/`A-` + number, never reused.
+2. **Ask:** first `exchange_check.py X --find WORD` (is it there already?), then a row in your own `REQUESTS.md`:
+   `| id | date | to | request | status | answer |`, ids `R-`/`S-`/`A-`/`L-` + number, never reused; `to` as in §1, "Who is asked what".
 3. **Give:** file into your folder under its agreed name (`--schemas`), `exchange_manifest.py X --me ME --add FILE --for WHO --what TEXT`,
    then `exchange_manifest.py X --me ME` (writes `MANIFEST.csv` last, in one step, and checks): must end `RESULT: OK`.
 4. **Close:** the asker sets `done` and names the answer file once it has arrived; the answerer never edits the asker's table.
@@ -37,10 +53,11 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 | tool | use | who |
 |---|---|---|
 | `kit_check.py --me ME` | does this machine and this folder have what the project needs | all, once after a move |
-| `exchange_check.py X --me ME [--mark] [--schemas]` | read side of the exchange: new files, open requests, errors | all, every session |
+| `exchange_check.py X --me ME [--mark] [--schemas]` | read side of the exchange: new files, requests open for you, those you answered, your own open ones by addressee, `TWICE` (one table from two projects), errors | all, every session |
+| `exchange_check.py X --find WORD` | every dropped file and request that names WORD | all, before asking or building |
 | `exchange_manifest.py X --me ME [--add ...]` | write side: `DROP.csv` in, `MANIFEST.csv` out, refuses case clashes | scripting, archive |
 | `export_for_agents.py X/from_reconstruction` | the reconstruction's drop (list inside; refuses `recon/`, `tribes/`, source-like text, foreign folders) | reconstruction |
-| `exchange_import.py [--dry]` | takes agreed files into the reconstruction's `tables/` and picks into `data/inbox_picks/from_archive/` | reconstruction |
+| `exchange_import.py [--dry]` | takes agreed files into the reconstruction's `tables/` (each table from the project that makes it) and picks into `data/inbox_picks/` | reconstruction |
 | `retail_lookup.py TERM` | a command, function, class or address in every exported table | scripting (and anyone) |
 | `safe_copy.py SRC DEST [--verify-only]` | copy that never overwrites or deletes and reads every copy back from disk | all |
 | `index_verify.py LIST.csv [--root DIR] [--fix]` | every file of a sha256 list read twice from disk | all |
@@ -53,7 +70,7 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 ## 5. Skills
 | skill | installed in | when |
 |---|---|---|
-| `starsiege-exchange` | scripting, archive (`X/from_reconstruction/both/skills/`, copied into their `.claude/skills/`) | every session start; before asking or giving |
+| `starsiege-exchange` | scripting, archive, lab (`X/from_reconstruction/both/skills/`, copied into their `.claude/skills/`; revised 2026-11-22: take the new copy) | every session start; before asking or giving |
 | `verified-copy` | all three | any copy, move, unpack or backup that matters; a file reported as changed |
 | `inbox-intake` | reconstruction | new files in the inbox; a new drop from the others |
 | `starsiege-cs-scripting`, `starsiege-data-scripts` | scripting (also in the owner's claude.ai account) | writing and checking scripts |
@@ -95,8 +112,9 @@ it, re-exports, and notes the answer at the top of its `REQUESTS.md`. A new agre
 | a move or restore onto an existing project folder merges and overwrites | the destination is always a new, empty folder |
 | a backup prune pattern matched another project's files | each project prunes only its own exact names in its own subfolder |
 
-## 9. State on 2026-11-19 (end of the setup)
-All three projects run and have made a first drop; `exchange_check.py` is `RESULT: OK` for all three. Open requests:
+## 9. State
+**Now:** `exchange_check.py X --me ME` prints it (open requests both ways, by addressee); no list is kept here.
+**On 2026-11-19 (end of the setup, kept as the record):** all three projects ran and had made a first drop; `exchange_check.py` is `RESULT: OK` for all three. Open requests:
 R-003 (traces, ongoing), R-004 (test map, waits for the owner), R-012 (mission object fields), R-013 ($variables) to scripting;
 R-005 (Tribes zips), R-011 (complete copies of four cut-short archives), R-014 (build candidates), R-015 (engine documents when met)
 to archive; S-001 (scripting to archive); A-001 answered, to be closed by the archive project. Owner's wish: a focused `.cs` skill

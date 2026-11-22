@@ -1,25 +1,32 @@
 ---
 name: starsiege-exchange
-description: Work with the two sister Starsiege projects through the shared exchange folder (C:\starsiege_exchange). Use at the start of every session, when you have a result another project needs, when you need a fact, a file or an identification from another project, when you answer a request, and before you spend effort on something that may be another project's subject.
+description: Work with the sister Starsiege projects through the shared exchange folder (C:\starsiege_exchange). Use at the start of every session, when you have a result another project needs, when you need a fact, a file or an identification from another project, when you answer a request, and before you spend effort on something that may be another project's subject.
 ---
 
 # The exchange folder: check, look up, ask, give
 
-Three projects, one owner: **reconstruction** (what the game exe contains: names, tables, formats, builds, patches),
+Four projects, one owner: **reconstruction** (what the game exe contains: names, tables, formats, builds, patches),
 **scripting** (the script language, checkers, teaching), **archive** (what exists and where from, catalogues, the register of
-people and groups). Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md` §3. The folder's rules:
-`README.md` in its root. Below, `X` is the exchange folder `/mnt/c/starsiege_exchange` (all three projects run in WSL; in Windows Explorer it is
-`C:\starsiege_exchange`), `ME` is `scripting` or `archive`, and `T` is `X/from_reconstruction/both/scripts`.
+people and groups), **lab** (since 2026-11-21: what the running game does, on test servers and a test client). Who owns which subject: `from_reconstruction/both/docs/THREE_PROJECTS.md` §3. The folder's rules:
+`README.md` in its root. Below, `X` is the exchange folder `/mnt/c/starsiege_exchange` (all the projects run in WSL; in Windows Explorer it is
+`C:\starsiege_exchange`), `ME` is `scripting`, `archive` or `lab`, and `T` is `X/from_reconstruction/both/scripts`.
 
 ## 1. Start of every session
 `python3 -I T/exchange_check.py X --me ME`
 - "new or changed for ME": read those files (they are small), then run the same command with `--mark`.
-- "open requests to ME": answer what you can this session (§4), say in your handoff file what waits.
+- "open requests to ME": answer what you can this session (§4), say in your handoff file what waits. A request you
+  answered stays in that list until its asker closes it, unless your own `REQUESTS.md` has a line starting `Answered:` or
+  `Noted:` with the id in bold (`**R-021**`): then it is counted apart.
+- "your open requests": what you still wait for, by addressee. Close a row (`done`) when its answer has arrived.
+- A `TWICE` line: two projects publish one table under one name. Only its maker should; tell the owner if it is yours.
 - An `ERROR` line about another project's folder: do not use that drop; write a request to its owner.
 
-## 2. Before you work something out yourself: look it up
+## 2. Before you work something out yourself, or build a tool: look it up
+`python3 -I T/exchange_check.py X --find WORD` lists every dropped file and every request that names WORD (2026-11-21: a `.veh`
+writer was asked for a second time on the day it had been dropped). Then:
 | you want to know | look here first |
 |---|---|
+| what the running game does with a call (return value, crash, order of callbacks, limits) | the lab's `X/from_lab/engine_facts.csv` and `FINDINGS.md`; not there: a request `to = lab` |
 | a command, function, class or address in the exe; whether a command exists in retail 1.000; argument counts | `python3 -I T/retail_lookup.py isSafe` (searches every exported table) |
 | what a binary is (build, version, compiler), or whether the reconstruction already holds a file | its sha256 in `X/from_reconstruction/archive/tables/holdings.csv` and `evidence_builds.csv` |
 | what an official patch changed | `X/from_reconstruction/both/tables/patch_notes.csv` and the readmes beside it |
@@ -30,14 +37,15 @@ Found: use it, keep its confidence, name the exe version. Not found: §3. It is 
 not a long investigation of your own.
 
 ## 3. Ask: one row in your own `X/from_ME/REQUESTS.md`
-`| id | date | to | request | status | answer |` with ids `S-001…` (scripting) or `A-001…` (archive), never reused; `status`
+`| id | date | to | request | status | answer |` with ids `S-001…` (scripting), `A-001…` (archive) or `L-001…` (lab), never reused; `status`
 is `open`, `done` or `withdrawn`. Say exactly which file with which columns you want back. When the answer has arrived, put
-its file name in `answer` and set `done`.
+its file name in `answer` and set `done`. **Whom to ask:** a game run: `lab`; the script corpus and the language: `scripting`;
+a file, a lost item, research outside the game: `archive`; what the exe contains, a file format, a build: `reconstruction`.
 
 ## 4. Give: files first, manifest last
 1. Put the file into `X/from_ME/` under its agreed name (`python3 -I T/exchange_check.py X --schemas` lists names and columns).
    CSV with a header row, UTF-8; every address with its exe version (`1.000`, `1.003`, `1.004`).
-2. `python3 -I T/exchange_manifest.py X --me ME --add X/from_ME/<file> --for reconstruction|scripting|archive|both --what "<one line>"`
+2. `python3 -I T/exchange_manifest.py X --me ME --add X/from_ME/<file> --for reconstruction|scripting|archive|lab|both --what "<one line>"`
 3. `python3 -I T/exchange_manifest.py X --me ME` writes `MANIFEST.csv` in one step and runs the check. The last line must be
    `RESULT: OK`. If not, fix what it names and run it again; never edit `MANIFEST.csv` by hand.
 4. One line in your own handoff file: what you dropped, what you wait for.
@@ -56,8 +64,9 @@ scripts is one line per call (`command_calls.csv`), never a whole script.
 ## 6. Never
 Write outside your project folder and `X/from_ME/` (reading the other projects' folders in place, read-only, and copying from
 them is allowed: README rule 1, owner 2026-11-19, A-002). Run anything from the exchange
-folder except the tools in `T`. Put there: Tribes source or the reconstruction's C++, forum dumps, member lists, admin or ban
-files, phone numbers, physical addresses, anything shared with malicious intent. Delete a file because of the task split, or
+folder except the tools in `T`. Put there: Tribes source or the reconstruction's C++, phone numbers, physical addresses,
+anything shared with malicious intent (community material, forum pages and member lists included, is shared freely: README
+rule 8, owner 2026-11-19). Publish a table another project makes (one table, one writer: the checker prints `TWICE`). Delete a file because of the task split, or
 an original because a copy went into the exchange folder.
 
 ## 7. When the check complains
