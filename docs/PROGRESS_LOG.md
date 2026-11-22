@@ -3492,3 +3492,22 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   wish for "a Borland C++ 5.01" is closed: only a patched 5.02 could still differ (`TOOLCHAIN.md`). (3) No optimizer notes in the
   tree's documents. (4) Of use later: C++Builder 5 and 6 as compilers for an improved build (`AFTER_RECONSTRUCTION.md`). C++Builder
   3, the likely compiler of the 1998-banner builds, is not in the repository (Internet Archive only).
+- **Owner, 2026-11-22: "download C++Builder 3 from the Internet Archive", then "You can run whatever compilers you keed as needed,
+  ask for any compiler you dont have if you ever need another" (rule now in `CLAUDE.md`).** Done: the image (576 MB, sha1 and md5
+  equal to the item's metadata) is in `data/toolchain/cbuilder3/`, its ready tree was unpacked without running an installer, and the
+  compiler stands beside ours as `C:\CB3` (bcc32 5.3; `C:\BC5` untouched; `docs/TOOLCHAIN.md`). New: `scripts/vseg_funcs.py`
+  (functions of an object from either compiler), `scripts/probes/compiler_compare.py`, `scripts/probes/source_check.py`.
+  - **Which compiler made which build, now from the code:** where 5.2 and 5.3 compile a function differently (6 of 107 functions
+    of blkstrm, filrstrm, volstrm that the search can tell apart), retail 1.000 and the Oct 26 1998 build hold the 5.2 form, the
+    Sep 18 1998 and Jan 8 1999 builds the 5.3 form; `dBshow.exe` holds the 5.3 form. BORLAND_QUIRKS T1 is confirmed and closed.
+  - **Quirk C10 is settled as compiler state.** Frames of `tbarCallback` / `FlistToolButtons` (true sizes 0xc / 0x14): ours 5.2
+    0x104 / 0x14; ours 5.3 0xc / 0x80; retail 0xc / 0x54; Dynamix's 5.3 builds 0xc / 0x14. Our `tbarCallback` under 5.3 is found
+    whole in all five 5.3 pre-releases, and both functions under 5.3 with the tool flags in `dBshow.exe`. So the source is the
+    developers' and no spelling can give retail's frames: the phantom follows what the compiler parsed before, and our headers are
+    not the 1999 headers. toolPlugin (14,459 B) waits on these two functions only; how such a file enters the relink is the owner's call.
+  - **A second oracle for stuck functions (`source_check.py FILE`):** our 5.3 output is searched in the five 5.3 pre-releases, with
+    a baseline from the file's exact functions. toolPlugin: baseline 47 of 47 in the Jan 8 1999 build. simVolumetric: baseline 29
+    of 32, its five stuck functions in none: their source is not right yet (the 0x74 frames are a source matter, as the lead read
+    it). simGuiFancyList: baseline 36 of 40, its seven stuck functions in none: source, not compiler. SaveGame `loadSlotFile`:
+    not found, baseline 40 of 57 (weaker). Limit: 5.3 rejects files that instantiate `Persistent::TaggedClass<T>` (`persist.h`
+    line 227), so the Vehicle, StaticShape and Herc parts are not checked yet. Tables: `recon/notes/second_compiler_2026-11-22.txt`.

@@ -204,6 +204,16 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   `TLINK32.EXE`, `CW32*.LIB`, `C0W32.OBJ`, `C0X32.OBJ`, `IMPORT32.LIB` and `CW3230*.DLL` have the same git hashes as that repository's
   5.02 commit (e4e43fae, from WinWorld). Banner by release: BORLAND_QUIRKS T1. C++Builder 3 would be the compiler of the
   1998-banner pre-releases and tools (`dBshow.exe`, `VT.EXE`); running a downloaded compiler needs the owner's word.
+- **The second compiler is installed (2026-11-22, owner: "download C++Builder 3 from the Internet Archive"; "You can run whatever
+  compilers you keed as needed"):** C++Builder 3, bcc32 5.3, as `C:\CB3` in the same Wine prefix; `C:\BC5` is untouched. Image:
+  archive.org `Borland_C_Builder_Pro_V3`, 576,333,824 B, sha1 `8582275eb290b93ace40bf0205f5eb2a0b6c3c50` (equal to the item's
+  metadata), kept read-only in `data/toolchain/cbuilder3/`. Use it with `BC5_DIR='C:\CB3'` before any tool that calls
+  `tools/bcc32`. Its `BCC32.CFG` is ours and points at the 5.02 headers (its own `stdlib.h` rejects our sources). It writes every
+  function into its own virtual segment, which `scripts/vseg_funcs.py` reads. **What it showed:** retail and the 1996-banner
+  builds are bcc32 5.2 builds, the five 1998-banner pre-releases and `dBshow.exe` are bcc32 5.3 builds (BORLAND_QUIRKS T1);
+  quirk C10 is compiler state (C10); and `scripts/probes/source_check.py FILE` now tests a stuck function's source against the
+  five 5.3 pre-releases, a second oracle beside retail. Limit: 5.3 rejects files that instantiate `Persistent::TaggedClass<T>`
+  (`persist.h` line 227). Tables: `recon/notes/second_compiler_2026-11-22.txt`.
 - **No earlier 5.0x release can be retail's compiler (2026-11-22, the repository read again on the owner's link):** our whole
   `C:\BC5` tree has the same 10,118 paths and sizes as the repository's 5.02 commit. The 5.02 `README.TXT` says "New 32-bit
   compiler (BCC32.EXE) provided with this release" and lists the incremental linker as new; the 5.0 tree has `TLINK32.EXE` only

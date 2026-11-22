@@ -167,12 +167,14 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `variant_sim.py`: Try several spellings of one snippet and print each variant's similarity to retail at a GIVEN address (for functions that tu_report cannot place
 - `verify_extracted.py`: After unpacking a zip, 7z or rar
 - `verify_matches.py`: Score each named (Class__method) function in the IDA list against the Tribes source function of the same name, using evidence taken from the binary.
+- `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py).
 - `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
 - `c10_context.py`: Context test for quirk C10 (phantom stack space before a `char x[] = "..."` local; BORLAND_QUIRKS C10, WORK_PACKAGES 4a).
+- `compiler_compare.py`: Probe: which Borland compiler made which Dynamix build? Compiles recon files with each installed compiler and counts how many of their functions are found whole in each reference binary (tool_compare.py's search
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
@@ -186,6 +188,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
+- `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 

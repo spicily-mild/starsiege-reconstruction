@@ -76,6 +76,10 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   fix, a limit or a slow path met on the way gets a line in `docs/AFTER_RECONSTRUCTION.md` (the community `mem.dll` patch sites by
   retail function: `tables/memstar_sites_retail.csv`), and the work carries on. No fix goes into `recon/` now: it would make the exe
   differ from retail 1.000.
+- **Compilers may be run (owner, 2026-11-22):** "You can run whatever compilers you keed as needed, ask for any compiler you dont
+  have if you ever need another". A compiler or build tool (a Borland release, TASM, a linker) may be downloaded and run under Wine
+  without asking again; it is installed beside `C:\BC5`, never over it, and its source and hash go in `docs/TOOLCHAIN.md`. Every
+  other downloaded program stays untrusted data that is never run.
 - Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
 
 ## Layout
