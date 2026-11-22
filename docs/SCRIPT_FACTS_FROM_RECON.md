@@ -161,6 +161,14 @@ string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, name
     the server that ends at `setPilotId(new Herc 33, 1)` left exit code 0xC0000005 (-1073741819); the control (id 16, stopped by
     `taskkill /F`) left 1; Windows recorded nothing for the first, as before. The exit code is as predicted; which code inside
     Windows ended the process is still our reading, not shown by a run.
+    **The fault itself, 2026-11-22** (the lab's first-chance record, run `2026-11-22_faultdump1000`: read of address 0x34 at
+    0x47b107, EDI = 0, bytes `8B 47 34`; stack through 0x47b0ba and the Herc plugin's command function 0x4a5268). 0x47b107 lies
+    in `Vehicle::loadAIData` (0x47b0bc, retail name, byte-exact in the relink), called by the function that stores the pilot id
+    (0x47b0a8). What that code does: for a pilot id from 1 to 15 it takes the pilot record from a table of fixed slots and at once
+    reads the record's volume name (offset 0x34) without testing whether the slot gave a record; an empty slot gives a null
+    record, hence the read of 0x34. For id 0 and for ids of 16 and more it searches the list of pilot records instead and
+    tests the result, so an unknown id there does nothing. This is why ids 1-15 end a 1.000 server and 0 and 16-30 do not.
+    Which script call fills the fifteen slots is not read yet (the lab saw that a map `Pilot` block for ids 5 and 12 does not).
   - *The two 1.003r client crashes (c0000005 at module offsets 0x0024f94f and 0x0024f968):* both are the texel read `mov al, [esi]`
     of the inner loop of `_GFXRenderSpanUVS`, the software renderer's non-perspective textured shaded span filler (Tribes Dgfx
     assembly `rn_nptex.asm`; retail 1.000 0x63ca27, the identical loop at 0x63cc8b; in the 1.003r client 0x12cbc higher, around
@@ -193,6 +201,12 @@ manager's CRC function, the terrain block list, the packet stream loop near 0x66
   `<grid file base>#<id>.dtb`; (3) the material list the grid file names (`.dml`, usually in another volume). The volume's own
   header and directory are not covered. The grid file is also parsed (for its block list) before the comparison; the blocks
   are not.
+- **Seen in the game, 2026-11-22 (the lab, R-018 c; server retail 1.000 with one name-padding byte changed, client the 2021
+  exe 1.003r with the original file):** the server alone loads and runs as before and prints nothing about the terrain. At the
+  join the server logs the JOIN and, under a second later, the DROP (`player::onAdd`, `player::onRemove`, no `onMissionStart`);
+  the client is back in the multiplayer shell with a box titled ERROR, the text "Could not verify Terrain: DM_Impact.ted.dtf"
+  and an OK button; no console line on either side carries the text. So the delegate's connection-error function shows the
+  text in a dialog and leaves the game (as seen on 1.003r; a 1.000 client was not run).
 - **A byte that is checked and harmless:** a block's 16-byte name field. Stock `dm_avalanche.ted.vol` (630,725 B): member
   `DM_Avalanche.ted#0.dtb` starts at file offset 0x3bc with `GBLK`, its size and version 5; the name `block-0` is at 0x3c8, its
   terminating zero at 0x3cf, unused padding 0x3d0-0x3d7. The heights behind it are compressed (version 4 and later): not there.

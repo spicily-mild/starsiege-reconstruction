@@ -3351,4 +3351,14 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   to pass are refused (`open(os.path.join(<protected>, n), 'w')`, `Path(<protected>).open('w')`). Gate: `hook_test_projects.py`
   "all 35 as expected" (9 new cases), `hook_test.sh` 34 ok lines and "extended set: 24 of 24", the refused read run live (wanted
   26 rows, groups 68 rows). Left unchanged and reported: a read with a string `.replace()` on the same statement is still refused.
+- **The lab's two runs for us (2026-11-22), taken in.** (1) First-chance record of the 1.000 server's end at `setPilotId(v, 1)`:
+  a read of address 0x34 at 0x47b107 with EDI = 0. That is in `Vehicle::loadAIData` (0x47b0bc, byte-exact, partial file
+  `vehicle_p2ha.cpp`): for ids 1-15 the pilot record comes from a table of fixed slots and its volume name (offset 0x34) is read
+  with no test for an empty slot; ids 0 and 16 and more go through the list search, which tests. The byte-exact code and the
+  lab's sweep (ids 1-15 end the server, 0 and 16-30 do not) agree; SCRIPT_FACTS section 6. Not read: what fills the slots.
+  (2) R-018 (c): one changed name-padding byte on the server; the joining 1.003r client shows an ERROR box with "Could not
+  verify Terrain: DM_Impact.ted.dtf" and is dropped, the server says nothing; SCRIPT_FACTS section 7; R-018 (c) done, (b) open.
+  (3) One writer per run table carried out: the lab publishes all eight; `exchange_import.py` took its copies and moved our five
+  old `tables/from_scripting_<name>` import copies to `tables/superseded/` (first live run of that path); the scripting project's
+  five copies still stand in its folder (five `TWICE` lines until it drops them).
 

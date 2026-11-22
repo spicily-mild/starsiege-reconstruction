@@ -7,7 +7,7 @@ Usage: python3 -I scripts/cs_reference_join.py REF.csv [OUT.csv]
 Adds per command: plugin, dispatcher_retail and case_addr_retail (tables/command_handlers_retail.csv), register call_site_retail
 (tables/console_commands_retail.csv), name_in_1000 = y / part / n (y: the name is a whole NUL-terminated string in the retail exe, any case;
 part: only inside a longer string; n: nowhere) and sweep_1000 = known / unknown / mixed / not called (the scripting project's in-game
-command sweep on retail 1.000, tables/from_scripting_command_sweep.csv: the ground truth; the static column was wrong for 75 `Ted::`
+command sweep on retail 1.000, tables/from_lab_command_sweep.csv (the lab publishes it since 2026-11-22; before: from_scripting_): the ground truth; the static column was wrong for 75 `Ted::`
 names on 2026-11-20, which a whole-string search does not see).
 The reference was made against 1.004 and the stock scripts; its counts are evidence for names and argument counts (guesses with a
 confidence), not truth. Prints coverage per plugin. Future uses: re-run on each new inbox snapshot; `grep` a handler's retail
