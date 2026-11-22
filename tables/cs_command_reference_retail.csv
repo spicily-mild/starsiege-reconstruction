@@ -46,7 +46,7 @@ cloakInfo2,DatPlugin,,0,0,,,,,,yes,DatPlugin,0x41092c,,0x41069f,y,known
 cloneVehicle,HercPlugin,"cloneVehicle(%id), returns id of clone",1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a4f27,y,known
 closeMovie,MovPlayPlugin,closeMovie <movObjId>,0,0,,,,,,yes,MovPlayPlugin,0x59abc8,0x59ad52,0x59ab62,y,known
 cls,,,1,1,0:1,,,,,yes,,,,,y,known
-CollisionDetail,HercPlugin,,0,0,,,,,,no,HercPlugin,0x4a5268,,0x4a4f12,y,unknown
+CollisionDetail,HercPlugin,,0,0,,,,,,yes,HercPlugin,0x4a5268,,0x4a4f12,y,unknown
 combatCamera,HercPlugin,,0,0,,,,,client,yes,HercPlugin,0x4a5268,,0x4a50a1,y,known
 componentIsInPlanetInventory,HercPlugin,componentIsInPlanetInventory(%componentId),1,1,1:1,1,1,usage,,yes,HercPlugin,0x4a5268,,0x4a51dc,y,known
 confirmBox,ToolPlugin,,0,0,,,,,,yes,ToolPlugin,0x5a0a48,0x5a0eaa,0x5a0855,y,known
@@ -369,7 +369,7 @@ MissionBriefEcho,DynamicDataPlugin,MissionBriefEcho(),0,0,,0,0,usage,,yes,Dynami
 MissionBriefFlush,DynamicDataPlugin,MissionBriefFlush(),1,1,0:1,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x5504d5,0x54f459,y,known
 MissionBriefLoad,DynamicDataPlugin,MissionBriefLoad(),0,0,,0,0,usage,,yes,DynamicDataPlugin,0x5500c0,0x5504a8,0x54f444,y,known
 MissionCreateObject,MissionPlugin,MissionCreateObject: failed argument list,1,1,4:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
-missionEndConditionMet,ESBasePlugin,,0,0,,,,,,no,ESBasePlugin,0x4afd38,,0x4af0bb,y,unknown
+missionEndConditionMet,ESBasePlugin,,0,0,,,,,,yes,ESBasePlugin,0x4afd38,,0x4af0bb,y,unknown
 missionLoadObjectPersist,MissionPlugin,missionLoadObjectPersist: parentobj filename,1,1,2:1,,,,,yes,MissionPlugin,0x698c8c,,,y,known
 MissionLoadObjects,MissionPlugin,MissionLoadObjects fileName.mis,0,0,,,,,,yes,MissionPlugin,0x698c8c,,,y,known
 MissionObjectList::AddDisplayGroup,MEObjectList,,2,1,2:2,,,,,no,,,,,n,unknown

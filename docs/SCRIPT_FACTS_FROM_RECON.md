@@ -63,8 +63,9 @@ the address, which now compiles to the same bytes as retail (or is named "not ex
 - Attack, Guard, Formation, Retreat and Rotation **push an order object** on the vehicle's order stack (Attack 0x1c bytes,
   Guard 0x28, Formation 0x18, Retreat 0x28); Clear empties it; the others set a flag or a value at once (HoldFire, HoldPosition,
   Cloak, UseActiveRadar, ShutDown, ZigZag, Speed). Parameter: a position for Guard and Retreat, 0/1 for the flag orders.
-- **Script callbacks fired from here**: arriving at a navigation point calls the vehicle's script with (vehicle id, waypoint
-  number) (0x4abc30, `onLocalNavigationArrived` [carried name]); becoming leader (MakeLeader with a non-zero parameter) calls the
+- **Script callbacks fired from here**: arriving at a navigation point calls the vehicle's script with (vehicle id, the
+  number the arrival event carries; the lab's R-021 run on 1.003r got a drop point object there, so it is the id of the object
+  arrived at, not a waypoint count: our field name "waypoint" is a guess) (0x4abc30, `onLocalNavigationArrived` [carried name]); becoming leader (MakeLeader with a non-zero parameter) calls the
   vehicle's script with the vehicle id (0x4ac3bc). Through `vehicleEvent::executeScript` 0x47868c.
 - **Attack manoeuvres**: a global table of manoeuvre zones (0xc0 bytes each) is looked up by names `Att%i` (0x4ace84).
 - MakeLeader moves the vehicle to the front of its group and clears the flag on the others.
@@ -72,7 +73,9 @@ the address, which now compiles to the same bytes as retail (or is named "not ex
 ## 3. Key mapping commands (InputConfig plugin, retail callback 0x40ca3c)
 
 Your command reference already has the usage texts (`icDefaultButtonAction`, `icDefaultAxialAction`, `icEchoDefaultActionTable`,
-`icNewActionMapType`, `icActionAllowed`). From the code: an unknown action tag prints "invalid action tag"; the axial range
+`icNewActionMapType`, `icActionAllowed`). From the code: the text "invalid action tag" is in the exe beside `icActionAllowed`'s usage line, but no code path that prints it
+was found (corrected 2026-11-22 after the lab's R-021 run: `icActionAllowed(12345)` printed `must first call icNewActionMapType`
+before any map type, then nothing, and returned true); the axial range
 type is one of `linear`, `squared`, `cubed`; `icEchoDefaultActionTable` prints one line per action as
 "%s num: def button: %d: def axial: %d"; `icNewActionMapType` refuses a name that exists ("%s already exits", sic). The same code
 range holds a second plugin, **DatabasePlugin** (`dataStore`, `dataRetrieve`, `dataRelease`, callback 0x40f51c). Reconstruction of

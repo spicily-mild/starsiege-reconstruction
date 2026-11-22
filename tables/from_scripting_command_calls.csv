@@ -261,7 +261,7 @@ getObjectId,retail/campaign/Cybrid (Advanced)/ca0.cs,382,1,$nav2
 setNavMarker,retail/campaign/Cybrid (Advanced)/ca0.cs,382,3,"getObjectId($nav2), true, -1"
 getObjectId,retail/campaign/Cybrid (Advanced)/ca0.cs,441,1,$nav3
 setNavMarker,retail/campaign/Cybrid (Advanced)/ca0.cs,441,3,"getObjectId($nav3), true, -1"
-order,retail/campaign/Cybrid (Advanced)/ca0.cs,463,3,"\""MissionGroup/vehicles/human/nav2Stuff/flyer1\"", guard, \""MissionGroup/bonus/marker1\"");"", 3"
+order,retail/campaign/Cybrid (Advanced)/ca0.cs,463,3,"\""MissionGroup/vehicles/human/nav2Stuff/flyer1\"", guard, \""MissionGroup/bonus/marker1\"""
 getObjectId,retail/campaign/Cybrid (Advanced)/ca0.cs,466,1,$a
 setPosition,retail/campaign/Cybrid (Advanced)/ca0.cs,466,4,"getObjectId($a), 2023,5785,143"
 order,retail/campaign/Cybrid (Advanced)/ca0.cs,550,3,"$a, holdfire, false"
@@ -333,13 +333,13 @@ damageArea,retail/campaign/Cybrid (Advanced)/CA1.cs,282,6,"%who, randomInt(-10,1
 isGroupDestroyed,retail/campaign/Cybrid (Advanced)/CA1.cs,287,1,"""MissionGroup/ExteriorTurrets"""
 getObjectId,retail/campaign/Cybrid (Advanced)/CA1.cs,295,1,%this
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CA1.cs,309,0,
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,127,3,"0,1,\""GEN_RED06.wav\"");"", randomInt(30, 240)"
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,128,3,"0,1,\""GEN_RED08.wav\"");"", randomInt(30, 240)"
-order,retail/campaign/Cybrid (Advanced)/CA1.cs,160,3,"\""MissionGroup/Imps/Imp1\"", HoldPosition, false);"", 10"
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,187,3,"0,1,\""CYB_GN52.wav\"");"", 2"
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,188,3,"0,1,\""CYB_GN57.wav\"");"", 7"
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,218,3,"0,1,\""CYB_ve01.wav\"");"", 4"
-say,retail/campaign/Cybrid (Advanced)/CA1.cs,233,3,"0,1,\""CYB_gn01.wav\"");"",randomInt(1,4)"
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,127,3,"0,1,\""GEN_RED06.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,128,3,"0,1,\""GEN_RED08.wav\"""
+order,retail/campaign/Cybrid (Advanced)/CA1.cs,160,3,"\""MissionGroup/Imps/Imp1\"", HoldPosition, false"
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,187,3,"0,1,\""CYB_GN52.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,188,3,"0,1,\""CYB_GN57.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,218,3,"0,1,\""CYB_ve01.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CA1.cs,233,3,"0,1,\""CYB_gn01.wav\"""
 cdAudioCycle,retail/campaign/Cybrid (Advanced)/CA2.cs,119,3,"Watching, ss3, Gnash"
 newFormation,retail/campaign/Cybrid (Advanced)/CA2.cs,143,13,"wedge, 0, 0,0, // leader -20,-20,0, // 1st 20,-20,0, -30,-30,0"
 newFormation,retail/campaign/Cybrid (Advanced)/CA2.cs,148,10,"line, 0, 0,0, //leader 0, -40,0, //1st 0, -80,0"
@@ -408,11 +408,11 @@ isSafe,retail/campaign/Cybrid (Advanced)/CA2.cs,370,3,"*IDSTR_TEAM_YELLOW, $play
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CA2.cs,372,0,
 getObjectId,retail/campaign/Cybrid (Advanced)/CA2.cs,380,1,%this
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CA2.cs,395,0,
-setNavMarker,retail/campaign/Cybrid (Advanced)/CA2.cs,171,3,"myGetObjectId(\""MissionGroup/NAV/Nav001\""), True, -1);"", 2); order(""MissionGroup/HumanSquads/Squad1/Talon1"", MakeLeader, true); order(""MissionGroup/HumanSquads/Squad1"", Formation, wedge); order(""MissionGroup/HumanSquads/Squad1"", Speed, Medium); order(""MissionGroup/HumanSquads/Squad2/Paladin"", MakeLe ..."
-stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,246,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm1\""), 0);"", 3); schedule(""stopAnimSequence(myGetObjectId(\""MissionGroup/CommTowers/Comm2\""), 0);"", 3); schedule(""stopAnimSequence(myGetObjectId(\""MissionGroup/CommTowers/Comm3\""), 0);"", 3); } function CommTower::structure::onAttacked(%attacked, %attacker)  ..."
-stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,247,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm2\""), 0);"", 3); schedule(""stopAnimSequence(myGetObjectId(\""MissionGroup/CommTowers/Comm3\""), 0);"", 3); } function CommTower::structure::onAttacked(%attacked, %attacker) { if(getTeam(%attacker) != *IDSTR_TEAM_YELLOW){return;} if($spotted || $comAttacked ||  ..."
-stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,248,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm3\""), 0);"", 3); } function CommTower::structure::onAttacked(%attacked, %attacker) { if(getTeam(%attacker) != *IDSTR_TEAM_YELLOW){return;} if($spotted || $comAttacked || $attackCalled || $fullAttackCalled) {return;} $comAttacked = true; order(""MissionGroup/ ..."
-setNavMarker,retail/campaign/Cybrid (Advanced)/CA2.cs,266,3,"\""MissionGroup/NAV/Nav002\"", true, -1);"", 2"
+setNavMarker,retail/campaign/Cybrid (Advanced)/CA2.cs,171,3,"myGetObjectId(\""MissionGroup/NAV/Nav001\""), True, -1"
+stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,246,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm1\""), 0"
+stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,247,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm2\""), 0"
+stopAnimSequence,retail/campaign/Cybrid (Advanced)/CA2.cs,248,2,"myGetObjectId(\""MissionGroup/CommTowers/Comm3\""), 0"
+setNavMarker,retail/campaign/Cybrid (Advanced)/CA2.cs,266,3,"\""MissionGroup/NAV/Nav002\"", true, -1"
 schedule,retail/campaign/Cybrid (Advanced)/ca3.cs,74,2,"""forceToDebrief();"", 5.0"
 cdAudioCycle,retail/campaign/Cybrid (Advanced)/ca3.cs,91,3,"Newtech, ss4, Gnash"
 newFormation,retail/campaign/Cybrid (Advanced)/ca3.cs,96,10,"genform, 0,0,0, 35,0,0, -35,0,0"
@@ -525,10 +525,10 @@ forceToDebrief,retail/campaign/Cybrid (Advanced)/ca3.cs,167,0,
 order,retail/campaign/Cybrid (Advanced)/ca3.cs,241,3,"$imperial.hs2.leader, guard, $cybrid.nexus"
 order,retail/campaign/Cybrid (Advanced)/ca3.cs,284,3,"$cybrid.guard, Attack, %who"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ca3.cs,293,0,
-playSound,retail/campaign/Cybrid (Advanced)/ca3.cs,435,3,"0, \""CYB_NEX09.wav\"", IDPRF_2D);"",3.0"
+playSound,retail/campaign/Cybrid (Advanced)/ca3.cs,435,3,"0, \""CYB_NEX09.wav\"", IDPRF_2D"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ca3.cs,446,0,
 order,retail/campaign/Cybrid (Advanced)/ca3.cs,453,3,"$imperial.hs3,Attack, $cybrid.nexus"
-playSound,retail/campaign/Cybrid (Advanced)/ca3.cs,481,3,"0, \""CYB_NEX10.wav\"", IDPRF_2D);"",4.0"
+playSound,retail/campaign/Cybrid (Advanced)/ca3.cs,481,3,"0, \""CYB_NEX10.wav\"", IDPRF_2D"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ca3.cs,489,0,
 schedule,retail/campaign/Cybrid (Advanced)/CA4.cs,10,2,"""forceToDebrief();"", 3.0"
 dbecho,retail/campaign/Cybrid (Advanced)/CA4.cs,79,2,"$LEVEL, ""onMissionStart("" @ %playerNum @ "")"""
@@ -825,18 +825,18 @@ order,retail/campaign/Cybrid (Advanced)/CB1.cs,446,3,"$missionObject.impPatrol2,
 Pick,retail/campaign/Cybrid (Advanced)/CB1.cs,457,1,PlayerSquad
 order,retail/campaign/Cybrid (Advanced)/CB1.cs,457,3,"$missionObject.impPatrol3, Attack, Pick( PlayerSquad )"
 schedule,retail/campaign/Cybrid (Advanced)/CB1.cs,468,2,"""forceToDebrief();"", 3.0"
-dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,172,1,"\""MissionGroup/dropPods/marker1\"" );"", 5"
-dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,173,1,"\""MissionGroup/dropPods/marker2\"" );"", 14"
-dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,174,1,"\""MissionGroup/dropPods/marker3\"" );"", 22"
-dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,175,1,"\""MissionGroup/dropPods/marker4\"" );"", 27"
-dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,176,1,"\""MissionGroup/dropPods/marker5\"" );"", 36"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,179,4,"0, 1234, *IDSTR_CB1_NEX02, \""CB1_NEX02.wav\"" );"", 165"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,180,4,"0, 1234, *IDSTR_CB1_NEX05, \""CB1_NEX05.wav\"" );"", 195"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,181,4,"0, 1234, *IDSTR_CB1_NEX04, \""CB1_NEX04.wav\"" );"", 225"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,182,4,"0, 1234, *IDSTR_CB1_NEX01, \""CB1_NEX01.wav\"" );"", 300"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,183,4,"0, 1234, *IDSTR_CB1_NEX06, \""CB1_NEX06.wav\"" );"", 327"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,184,4,"0, 1234, *IDSTR_CB1_NEX06, \""CB1_NEX03.wav\"" );"", 450"
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,193,4,"0, 1234, *IDSTR_CB1_NEX07, \""CB1_NEX07.wav\"" );"", 1"
+dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,172,1,"\""MissionGroup/dropPods/marker1\"""
+dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,173,1,"\""MissionGroup/dropPods/marker2\"""
+dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,174,1,"\""MissionGroup/dropPods/marker3\"""
+dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,175,1,"\""MissionGroup/dropPods/marker4\"""
+dropPod,retail/campaign/Cybrid (Advanced)/CB1.cs,176,1,"\""MissionGroup/dropPods/marker5\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,179,4,"0, 1234, *IDSTR_CB1_NEX02, \""CB1_NEX02.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,180,4,"0, 1234, *IDSTR_CB1_NEX05, \""CB1_NEX05.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,181,4,"0, 1234, *IDSTR_CB1_NEX04, \""CB1_NEX04.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,182,4,"0, 1234, *IDSTR_CB1_NEX01, \""CB1_NEX01.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,183,4,"0, 1234, *IDSTR_CB1_NEX06, \""CB1_NEX06.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,184,4,"0, 1234, *IDSTR_CB1_NEX06, \""CB1_NEX03.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,193,4,"0, 1234, *IDSTR_CB1_NEX07, \""CB1_NEX07.wav\"""
 pick,retail/campaign/Cybrid (Advanced)/CB1.cs,275,1,PlayerSquad
 order,retail/campaign/Cybrid (Advanced)/CB1.cs,275,3,"$missionObject.impPatrol1, attack, pick( PlayerSquad )"
 pick,retail/campaign/Cybrid (Advanced)/CB1.cs,276,1,PlayerSquad
@@ -844,11 +844,11 @@ order,retail/campaign/Cybrid (Advanced)/CB1.cs,276,3,"$missionObject.impPatrol2,
 pick,retail/campaign/Cybrid (Advanced)/CB1.cs,277,1,PlayerSquad
 order,retail/campaign/Cybrid (Advanced)/CB1.cs,277,3,"$missionObject.impPatrol3, attack, pick( PlayerSquad )"
 getObjectId,retail/campaign/Cybrid (Advanced)/CB1.cs,366,1,$missionObject.impBase
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,366,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_GN63, \""CYB_GN63.wav\"" );"", 8"
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,366,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_GN63, \""CYB_GN63.wav\"""
 getObjectId,retail/campaign/Cybrid (Advanced)/CB1.cs,367,1,$missionObject.impBase
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,367,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_LU03, \""CYB_LU03.wav\"" );"", 29"
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,367,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_LU03, \""CYB_LU03.wav\"""
 getObjectId,retail/campaign/Cybrid (Advanced)/CB1.cs,368,1,$missionObject.impBase
-Say,retail/campaign/Cybrid (Advanced)/CB1.cs,368,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_LU13, \""CYB_LU13.wav\"" );"", 85"
+Say,retail/campaign/Cybrid (Advanced)/CB1.cs,368,4,"0, getObjectId( $missionObject.impBase ), *IDSTR_CYB_LU13, \""CYB_LU13.wav\"""
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB1.cs,387,0,
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB1.cs,424,0,
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB1.cs,468,0,
@@ -1064,31 +1064,31 @@ schedule,retail/campaign/Cybrid (Advanced)/CB4.cs,382,2,"""forceToDebrief( *IDST
 schedule,retail/campaign/Cybrid (Advanced)/CB4.cs,389,2,"""isTheAreaSafe();"", 3.0"
 schedule,retail/campaign/Cybrid (Advanced)/CB4.cs,399,2,"""forceToDebrief();"", 3.0"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB4.cs,216,1,*IDSTR_MISSION_SUCCESSFUL
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,253,3,"0, 1234, \""CYB_LU01.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,254,3,"0, 1234, \""CYB_LU02.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,255,3,"0, 1234, \""CYB_LU03.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,256,3,"0, 1234, \""CYB_LU04.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,257,3,"0, 1234, \""CYB_LU05.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,258,3,"0, 1234, \""CYB_LU06.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,259,3,"0, 1234, \""CYB_LU07.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,260,3,"0, 1234, \""CYB_LU08.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,261,3,"0, 1234, \""CYB_LU09.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,262,3,"0, 1234, \""CYB_LU10.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,263,3,"0, 1234, \""CYB_LU11.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,264,3,"0, 1234, \""CYB_LU12.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,265,3,"0, 1234, \""CYB_LU13.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,266,3,"0, 1234, \""CYB_LU14.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,267,3,"0, 1234, \""CYB_LU15.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,268,3,"0, 1234, \""CYB_LU16.wav\"" );"", randomInt(5, 150)"
-Say,retail/campaign/Cybrid (Advanced)/CB4.cs,269,3,"0, 1234, \""CYB_LU17.wav\"" );"", randomInt(5, 150)"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,275,3,"\""MissionGroup/fliers/f1\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,276,3,"\""MissionGroup/fliers/f2\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,277,3,"\""MissionGroup/fliers/f3\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,278,3,"\""MissionGroup/fliers/f4\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,280,3,"\""MissionGroup/workers/t1\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,281,3,"\""MissionGroup/workers/t2\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,282,3,"\""MissionGroup/workers/t3\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
-order,retail/campaign/Cybrid (Advanced)/CB4.cs,283,3,"\""MissionGroup/workers/t4\"", guard, \""MissionGroup/endMarker\"" );"", randomInt( 15, 70 )"
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,253,3,"0, 1234, \""CYB_LU01.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,254,3,"0, 1234, \""CYB_LU02.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,255,3,"0, 1234, \""CYB_LU03.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,256,3,"0, 1234, \""CYB_LU04.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,257,3,"0, 1234, \""CYB_LU05.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,258,3,"0, 1234, \""CYB_LU06.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,259,3,"0, 1234, \""CYB_LU07.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,260,3,"0, 1234, \""CYB_LU08.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,261,3,"0, 1234, \""CYB_LU09.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,262,3,"0, 1234, \""CYB_LU10.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,263,3,"0, 1234, \""CYB_LU11.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,264,3,"0, 1234, \""CYB_LU12.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,265,3,"0, 1234, \""CYB_LU13.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,266,3,"0, 1234, \""CYB_LU14.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,267,3,"0, 1234, \""CYB_LU15.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,268,3,"0, 1234, \""CYB_LU16.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CB4.cs,269,3,"0, 1234, \""CYB_LU17.wav\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,275,3,"\""MissionGroup/fliers/f1\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,276,3,"\""MissionGroup/fliers/f2\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,277,3,"\""MissionGroup/fliers/f3\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,278,3,"\""MissionGroup/fliers/f4\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,280,3,"\""MissionGroup/workers/t1\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,281,3,"\""MissionGroup/workers/t2\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,282,3,"\""MissionGroup/workers/t3\"", guard, \""MissionGroup/endMarker\"""
+order,retail/campaign/Cybrid (Advanced)/CB4.cs,283,3,"\""MissionGroup/workers/t4\"", guard, \""MissionGroup/endMarker\"""
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB4.cs,310,1,*IDSTR_MISSION_FAILED
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB4.cs,382,1,*IDSTR_MISSION_SUCCESSFUL
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CB4.cs,399,0,
@@ -1531,23 +1531,23 @@ schedule,retail/campaign/Cybrid (Advanced)/CC3.cs,446,2,"""Say( 0, 1234, *IDSTR_
 order,retail/campaign/Cybrid (Advanced)/CC3.cs,454,3,"$missionObject.convoyLeader, Guard, ""MissionGroup/nexusPath/marker1"""
 schedule,retail/campaign/Cybrid (Advanced)/CC3.cs,469,2,"""forceToDebrief();"", 1.0"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CC3.cs,228,0,
-orbitCamera,retail/campaign/Cybrid (Advanced)/CC3.cs,273,3,"\""MissionGroup/transports/ds4\"", 120, 45 );"", 2"
+orbitCamera,retail/campaign/Cybrid (Advanced)/CC3.cs,273,3,"\""MissionGroup/transports/ds4\"", 120, 45"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CC3.cs,275,0,
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,290,4,"0, 1234, *IDSTR_CC3_NEX01, \""CC3_NEX01.wav\"" );"", 2"
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,290,4,"0, 1234, *IDSTR_CC3_NEX01, \""CC3_NEX01.wav\"""
 order,retail/campaign/Cybrid (Advanced)/CC3.cs,292,3,"$missionObject.convoyLeader, Guard, $missionObject.NavTwo"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,304,4,"0, 1234, *IDSTR_CC3_NEX03, \""CC3_NEX03.wav\"" );"", 2"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,325,4,"0, 1234, *IDSTR_CC3_NEX04, \""CC3_NEX04.wav\"" );"", 2"
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,304,4,"0, 1234, *IDSTR_CC3_NEX03, \""CC3_NEX03.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,325,4,"0, 1234, *IDSTR_CC3_NEX04, \""CC3_NEX04.wav\"""
 setOrbitCamera,retail/campaign/Cybrid (Advanced)/CC3.cs,337,3,"$ts, 100, 195"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CC3.cs,338,0,
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,346,4,"0, 1234, *IDSTR_CC3_NEX05, \""CC3_NEX05.wav\"" );"", 2"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,358,4,"0, 1234, *IDSTR_CYB_NEX01, \""CYB_NEX01.wav\"" );"", 2"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,369,4,"0, 1234, *IDSTR_CYB_NEX02, \""CYB_NEX02.wav\"" );"", 2"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,421,4,"0, 1234, *IDSTR_CC3_NEX03, \""CC3_NEX03.wav\"" );"", 2"
-damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,432,2,"\""PlayerSquad/SquadMate1\"", 50000 );"", 1"
-damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,433,2,"\""PlayerSquad/SquadMate2\"", 50000 );"", 2"
-damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,434,2,"\""PlayerSquad/SquadMate3\"", 50000 );"", 3"
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,346,4,"0, 1234, *IDSTR_CC3_NEX05, \""CC3_NEX05.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,358,4,"0, 1234, *IDSTR_CYB_NEX01, \""CYB_NEX01.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,369,4,"0, 1234, *IDSTR_CYB_NEX02, \""CYB_NEX02.wav\"""
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,421,4,"0, 1234, *IDSTR_CC3_NEX03, \""CC3_NEX03.wav\"""
+damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,432,2,"\""PlayerSquad/SquadMate1\"", 50000"
+damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,433,2,"\""PlayerSquad/SquadMate2\"", 50000"
+damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,434,2,"\""PlayerSquad/SquadMate3\"", 50000"
 damageObject,retail/campaign/Cybrid (Advanced)/CC3.cs,435,2,"$missionObject.playerId, 50000"
-Say,retail/campaign/Cybrid (Advanced)/CC3.cs,446,4,"0, 1234, *IDSTR_CC3_NEX02, \""CC3_NEX02.wav\"" );"", 2"
+Say,retail/campaign/Cybrid (Advanced)/CC3.cs,446,4,"0, 1234, *IDSTR_CC3_NEX02, \""CC3_NEX02.wav\"""
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CC3.cs,469,0,
 setDropPodParams,retail/campaign/Cybrid (Advanced)/cd1.cs,112,6,"0.25,0.25,-0.7, 5000, 300, 2000"
 schedule,retail/campaign/Cybrid (Advanced)/cd1.cs,123,2,"""initPatrols();"", 8"
@@ -1854,8 +1854,8 @@ forceToDebrief,retail/campaign/Cybrid (Advanced)/cd3.cs,276,0,
 forceToDebrief,retail/campaign/Cybrid (Advanced)/cd3.cs,338,0,
 order,retail/campaign/Cybrid (Advanced)/cd3.cs,398,3,"$flyer.id,Guard,$cybrid.nexus"
 order,retail/campaign/Cybrid (Advanced)/cd3.cs,399,3,"$flyer.id2,Guard,$cybrid.nexus"
-playSound,retail/campaign/Cybrid (Advanced)/cd3.cs,497,3,"0,\""cyb_gn61.wav\"",IDPRF_2D);"",randomFloat(1,2)"
-playSound,retail/campaign/Cybrid (Advanced)/cd3.cs,525,3,"0,\""gen_icca10.wav\"",IDPRF_2D);"",randomFloat(2.5,3.5)"
+playSound,retail/campaign/Cybrid (Advanced)/cd3.cs,497,3,"0,\""cyb_gn61.wav\"",IDPRF_2D"
+playSound,retail/campaign/Cybrid (Advanced)/cd3.cs,525,3,"0,\""gen_icca10.wav\"",IDPRF_2D"
 cdAudioCycle,retail/campaign/Cybrid (Advanced)/CD4.cs,98,3,"SS1, Mechsoul, SS4"
 newFormation,retail/campaign/Cybrid (Advanced)/CD4.cs,162,10,"wall, 0,0,0, 20,0,0, 40,0,0"
 newFormation,retail/campaign/Cybrid (Advanced)/CD4.cs,165,10,"line, 0,0,0, 0,-30,0, 0,-60,0"
@@ -1982,9 +1982,9 @@ schedule,retail/campaign/Cybrid (Advanced)/CD4.cs,573,2,"""forceToDebrief(*IDSTR
 getObjectId,retail/campaign/Cybrid (Advanced)/CD4.cs,191,1,$nav1
 setNavMarker,retail/campaign/Cybrid (Advanced)/CD4.cs,191,3,"getObjectId($nav1), true, -1"
 order,retail/campaign/Cybrid (Advanced)/CD4.cs,200,3,"$drop, guard, $dropRoute"
-say,retail/campaign/Cybrid (Advanced)/CD4.cs,299,4,"0, 3, *IDSTR_GEN_CAN10, \""GEN_CAA10.wav\"" );"", 15"
-say,retail/campaign/Cybrid (Advanced)/CD4.cs,305,4,"0, 3, *IDSTR_GEN_CAN12, \""GEN_CAA12.wav\"" );"", 15"
-say,retail/campaign/Cybrid (Advanced)/CD4.cs,311,4,"0, 3, *IDSTR_GEN_CAN8, \""GEN_CAA8.wav\"" );"", 15"
+say,retail/campaign/Cybrid (Advanced)/CD4.cs,299,4,"0, 3, *IDSTR_GEN_CAN10, \""GEN_CAA10.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CD4.cs,305,4,"0, 3, *IDSTR_GEN_CAN12, \""GEN_CAA12.wav\"""
+say,retail/campaign/Cybrid (Advanced)/CD4.cs,311,4,"0, 3, *IDSTR_GEN_CAN8, \""GEN_CAA8.wav\"""
 order,retail/campaign/Cybrid (Advanced)/CD4.cs,333,3,"$caanonGroup, useActiveRadar, true"
 forceCommandPopup,retail/campaign/Cybrid (Advanced)/CD4.cs,442,0,
 forceCommandPopup,retail/campaign/Cybrid (Advanced)/CD4.cs,460,0,
@@ -2211,12 +2211,12 @@ getTerrainHeight,retail/campaign/Cybrid (Advanced)/CE2.cs,835,2,"%x, %y"
 dropPod,retail/campaign/Cybrid (Advanced)/CE2.cs,835,3,"%x, %y, getTerrainHeight(%x, %y)"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CE2.cs,846,0,
 randomInt,retail/campaign/Cybrid (Advanced)/CE2.cs,327,2,"1,30"
-dropPod,retail/campaign/Cybrid (Advanced)/CE2.cs,327,2,"myGetObjectId(\""MissionGroup/Cybrids/Patrol1/Goad1\""),randomInt(1,3));"", randomInt(1,30)); // +patrol2 order(myGetObjectId(""MissionGroup/Cybrids/Patrol2/Bolo1""), MakeLeader, true ); order(myGetObjectId(""MissionGroup/Cybrids/Patrol2""), Speed, low); order(myGetObjectId(""MissionGroup/Cybrids/Patrol2""), ..."
+dropPod,retail/campaign/Cybrid (Advanced)/CE2.cs,327,2,"myGetObjectId(\""MissionGroup/Cybrids/Patrol1/Goad1\""),randomInt(1,3)"
 randomInt,retail/campaign/Cybrid (Advanced)/CE2.cs,333,2,"1,30"
-dropPod,retail/campaign/Cybrid (Advanced)/CE2.cs,333,2,"myGetObjectId(\""MissionGroup/Cybrids/Patrol2/Bolo1\""),randomInt(1,3));"", randomInt(1,30)); //===============Begin Stuff setNavMarker(""MissionGroup/NAV/NavHeretic"", true, -1); $navMetaOn = true; navTheMetagen(); $navConvoyOn = true; navTheConvoy(); desertSounds(); loadLines(); schedule(""boundCheck(); ..."
-say,retail/campaign/Cybrid (Advanced)/CE2.cs,492,3,"0,1,\""CYB_GN45.wav\"");"", 4"
-order,retail/campaign/Cybrid (Advanced)/CE2.cs,638,3,"\""MissionGroup/Convoy\"", Guard, \""MissionGroup/Paths/Road/ConvoyEnd\"");"", 40"
-order,retail/campaign/Cybrid (Advanced)/CE2.cs,755,3,"\""MissionGroup/Imps/Flyers/TerranBanshee\"", Guard, \""MissionGroup/BansheeLanding/Pad1\"");"", 200"
+dropPod,retail/campaign/Cybrid (Advanced)/CE2.cs,333,2,"myGetObjectId(\""MissionGroup/Cybrids/Patrol2/Bolo1\""),randomInt(1,3)"
+say,retail/campaign/Cybrid (Advanced)/CE2.cs,492,3,"0,1,\""CYB_GN45.wav\"""
+order,retail/campaign/Cybrid (Advanced)/CE2.cs,638,3,"\""MissionGroup/Convoy\"", Guard, \""MissionGroup/Paths/Road/ConvoyEnd\"""
+order,retail/campaign/Cybrid (Advanced)/CE2.cs,755,3,"\""MissionGroup/Imps/Flyers/TerranBanshee\"", Guard, \""MissionGroup/BansheeLanding/Pad1\"""
 setDropPodParams,retail/campaign/Cybrid (Advanced)/CE3.cs,61,6,"0.25,0.25,-0.7, 5000, 300, 2000"
 cdAudioCycle,retail/campaign/Cybrid (Advanced)/CE3.cs,73,3,"Purge, SS3, Cyberntx"
 getObjectId,retail/campaign/Cybrid (Advanced)/CE3.cs,123,1,"""MissionGroup/vehicles/human/artillery1/art1"""
@@ -2478,17 +2478,17 @@ order,retail/campaign/Cybrid (Advanced)/CE3.cs,336,3,"$cFlyer3, guard, $bomber2R
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,337,3,"$cFlyer3, flyThrough, true"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,575,3,"$con, shutdown, true"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,580,3,"$con, shutdown, false"
-order,retail/campaign/Cybrid (Advanced)/CE3.cs,581,3,"$con, guard, \""MissionGroup/routes/human/drop1Route/marker1\"");"", 5.1"
+order,retail/campaign/Cybrid (Advanced)/CE3.cs,581,3,"$con, guard, \""MissionGroup/routes/human/drop1Route/marker1\"""
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,591,3,"$drop, shutdown, true"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,595,3,"$hs3, guard, $point"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,596,3,"$drop, shutdown, false"
-order,retail/campaign/Cybrid (Advanced)/CE3.cs,597,3,"$drop, guard, \""MissionGroup/routes/human/drop1Route/marker1\"");"", 5.1"
+order,retail/campaign/Cybrid (Advanced)/CE3.cs,597,3,"$drop, guard, \""MissionGroup/routes/human/drop1Route/marker1\"""
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,602,3,"$flyer1, shutdown, true"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,606,3,"$flyer1, shutdown, false"
-order,retail/campaign/Cybrid (Advanced)/CE3.cs,607,3,"$flyer1, guard, \""MissionGroup/routes/human/drop3Route/marker1\"");"", 5.1"
+order,retail/campaign/Cybrid (Advanced)/CE3.cs,607,3,"$flyer1, guard, \""MissionGroup/routes/human/drop3Route/marker1\"""
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,612,3,"$flyer1, shutdown, true"
 order,retail/campaign/Cybrid (Advanced)/CE3.cs,616,3,"$flyer1, shutdown, false"
-order,retail/campaign/Cybrid (Advanced)/CE3.cs,617,3,"$flyer1, guard, \""MissionGroup/routes/human/drop4Route/marker1\"");"", 5.1"
+order,retail/campaign/Cybrid (Advanced)/CE3.cs,617,3,"$flyer1, guard, \""MissionGroup/routes/human/drop4Route/marker1\"""
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CE3.cs,716,1,*IDSTR_MISSION_FAILED
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CE3.cs,744,1,*IDSTR_MISSION_SUCCESSFUL
 forceToDebrief,retail/campaign/Cybrid (Advanced)/CE3.cs,757,1,*IDSTR_MISSION_SUCCESSFUL
@@ -2552,7 +2552,7 @@ getObjectName,retail/campaign/Cybrid (Advanced)/ce4.cs,311,1,%base
 getGroup,retail/campaign/Cybrid (Advanced)/ce4.cs,314,1,%this
 schedule,retail/campaign/Cybrid (Advanced)/ce4.cs,315,2,"%str,1.5"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ce4.cs,57,0,
-getObjectId,retail/campaign/Cybrid (Advanced)/ce4.cs,104,1,"\""MissionGroup/navMarkers/nav001\"");"",1.0"
+getObjectId,retail/campaign/Cybrid (Advanced)/ce4.cs,104,1,"\""MissionGroup/navMarkers/nav001\"""
 setNavMarker,retail/campaign/Cybrid (Advanced)/ce4.cs,105,3,"$nav001, true, -1"
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ce4.cs,122,0,
 forceToDebrief,retail/campaign/Cybrid (Advanced)/ce4.cs,232,0,
@@ -3502,7 +3502,7 @@ schedule,retail/campaign/Human/HA0.cs,408,2,"""checkRecoveryDist();"",10.0"
 order,retail/campaign/Human/HA0.cs,413,3,"$guard, HoldFire, true"
 order,retail/campaign/Human/HA0.cs,414,3,"$patrol, HoldFire, true"
 forceToDebrief,retail/campaign/Human/HA0.cs,103,0,
-setNavMarker,retail/campaign/Human/HA0.cs,109,3,"\""MissionGroup/navMarkers/navAlpha\"", true, -1);"", 2.0"
+setNavMarker,retail/campaign/Human/HA0.cs,109,3,"\""MissionGroup/navMarkers/navAlpha\"", true, -1"
 forceToDebrief,retail/campaign/Human/HA0.cs,150,0,
 forceToDebrief,retail/campaign/Human/HA0.cs,192,0,
 order,retail/campaign/Human/HA0.cs,260,3,"$guard, Attack, $playerNum.id"
@@ -3859,32 +3859,32 @@ echo,retail/campaign/Human/HA2.cs,587,1,"""DEBUG: Cargo ship was sliding--destro
 echo,retail/campaign/Human/HA2.cs,591,1,"""DEBUG: Cargo ship was not sliding..."""
 schedule,retail/campaign/Human/HA2.cs,594,2,"""checkForCargoShipSlide();"", 1"
 schedule,retail/campaign/Human/HA2.cs,604,2,"""forceToDebrief();"", 3.0"
-order,retail/campaign/Human/HA2.cs,228,3,"$cargoShip, Guard, \""MissionGroup/cargoShipPath\"" );"", 255"
-order,retail/campaign/Human/HA2.cs,233,3,"$harabec, Guard, \""MissionGroup/harPath1\"" );"", 1"
-Say,retail/campaign/Human/HA2.cs,234,4,"0, $harabecId, *IDSTR_HA2_HAR01, \""HA2_HAR01.wav\"" );"", 3"
+order,retail/campaign/Human/HA2.cs,228,3,"$cargoShip, Guard, \""MissionGroup/cargoShipPath\"""
+order,retail/campaign/Human/HA2.cs,233,3,"$harabec, Guard, \""MissionGroup/harPath1\"""
+Say,retail/campaign/Human/HA2.cs,234,4,"0, $harabecId, *IDSTR_HA2_HAR01, \""HA2_HAR01.wav\"""
 order,retail/campaign/Human/HA2.cs,271,3,"$harabec, cloak, True"
-Say,retail/campaign/Human/HA2.cs,340,6,"0, $harabecId, \""GEN_HAR01.wav\"", \""GEN_HAR02.wav\"", \""GEN_HAR03.wav\"", \""GEN_HAR04.wav\"" );"", 1"
-Say,retail/campaign/Human/HA2.cs,349,6,"0, $harabecId, \""GEN_HAR05.wav\"", \""GEN_HAR06.wav\"", \""GEN_HAR07.wav\"", \""GEN_HAR08.wav\"" );"", 0.8"
+Say,retail/campaign/Human/HA2.cs,340,6,"0, $harabecId, \""GEN_HAR01.wav\"", \""GEN_HAR02.wav\"", \""GEN_HAR03.wav\"", \""GEN_HAR04.wav\"""
+Say,retail/campaign/Human/HA2.cs,349,6,"0, $harabecId, \""GEN_HAR05.wav\"", \""GEN_HAR06.wav\"", \""GEN_HAR07.wav\"", \""GEN_HAR08.wav\"""
 forceToDebrief,retail/campaign/Human/HA2.cs,352,1,*IDSTR_MISSION_FAILED
 fadeEvent,retail/campaign/Human/HA2.cs,382,6,"0, in, 1.5, 0, 0, 0"
 setDominantCamera,retail/campaign/Human/HA2.cs,383,2,"$harabec, $harabec.killer"
 forceToDebrief,retail/campaign/Human/HA2.cs,385,1,*IDSTR_MISSION_FAILED
 forceToDebrief,retail/campaign/Human/HA2.cs,395,1,*IDSTR_MISSION_FAILED
-Say,retail/campaign/Human/HA2.cs,403,4,"0, $harabecId, *IDSTR_HA2_HAR06, \""HA2_HAR06.wav\"" );"", 2"
+Say,retail/campaign/Human/HA2.cs,403,4,"0, $harabecId, *IDSTR_HA2_HAR06, \""HA2_HAR06.wav\"""
 PlayerManager::playerNumToVehicleId,retail/campaign/Human/HA2.cs,407,1,2049
-Say,retail/campaign/Human/HA2.cs,410,3,"0, 1234, \""GEN_OC01.wav\"" );"", 1"
+Say,retail/campaign/Human/HA2.cs,410,3,"0, 1234, \""GEN_OC01.wav\"""
 forceCommandPopup,retail/campaign/Human/HA2.cs,464,0,
-Say,retail/campaign/Human/HA2.cs,465,4,"0, $harabecId, *IDSTR_HA2_HAR06, \""HA2_HAR06.wav\"" );"", 2"
-setFlybyCamera,retail/campaign/Human/HA2.cs,483,4,"\""MissionGroup/pickupTeam/reb4\"", -20, 80, 30 );"", 3"
-Say,retail/campaign/Human/HA2.cs,484,4,"0, 1234, *IDSTR_HA2_RECA02, \""HA2_REC02.wav\"" );"", 3.5"
+Say,retail/campaign/Human/HA2.cs,465,4,"0, $harabecId, *IDSTR_HA2_HAR06, \""HA2_HAR06.wav\"""
+setFlybyCamera,retail/campaign/Human/HA2.cs,483,4,"\""MissionGroup/pickupTeam/reb4\"", -20, 80, 30"
+Say,retail/campaign/Human/HA2.cs,484,4,"0, 1234, *IDSTR_HA2_RECA02, \""HA2_REC02.wav\"""
 forceToDebrief,retail/campaign/Human/HA2.cs,489,1,*IDSTR_MISSION_SUCCESSFUL
-Say,retail/campaign/Human/HA2.cs,526,4,"0, $harabecId, *IDSTR_HA2_HAR05, \""HA2_HAR05.wav\"" );"", 5"
+Say,retail/campaign/Human/HA2.cs,526,4,"0, $harabecId, *IDSTR_HA2_HAR05, \""HA2_HAR05.wav\"""
 order,retail/campaign/Human/HA2.cs,527,3,"$harabec, Attack, $impPatrol2"
 order,retail/campaign/Human/HA2.cs,529,3,"$impPatrol1, Attack, $playerId"
 order,retail/campaign/Human/HA2.cs,530,3,"$impPatrol2, Attack, $playerId"
 order,retail/campaign/Human/HA2.cs,531,3,"$impPatrol3, Attack, $playerId"
 fadeEvent,retail/campaign/Human/HA2.cs,542,6,"0, in, 1.5, 0, 0, 0"
-setFlybyCamera,retail/campaign/Human/HA2.cs,543,4,"\""MissionGroup/impBase/cargoShip\"", -100, 60, 190 );"", 1.5"
+setFlybyCamera,retail/campaign/Human/HA2.cs,543,4,"\""MissionGroup/impBase/cargoShip\"", -100, 60, 190"
 forceToDebrief,retail/campaign/Human/HA2.cs,546,1,*IDSTR_MISSION_FAILED
 forceToDebrief,retail/campaign/Human/HA2.cs,604,0,
 newFormation,retail/campaign/Human/HA3.cs,92,13,"Delta, 0,0,0, -60,-60,0, 60,-45,0, 0,-120,0"
@@ -4138,27 +4138,27 @@ schedule,retail/campaign/Human/HA3.cs,696,2,"""wakeupRandomImps();"", 60"
 order,retail/campaign/Human/HA3.cs,708,3,"$olympian, shutdown, True"
 order,retail/campaign/Human/HA3.cs,709,3,"$olympian, clear, True"
 schedule,retail/campaign/Human/HA3.cs,722,2,"""forceToDebrief();"", 3.0"
-order,retail/campaign/Human/HA3.cs,98,3,"\""PlayerSquad\"", Formation, Line );"", 1"
-order,retail/campaign/Human/HA3.cs,160,3,"$dropship, Guard, \""MissionGroup/dropShipPath1\"" );"", 1.5"
+order,retail/campaign/Human/HA3.cs,98,3,"\""PlayerSquad\"", Formation, Line"
+order,retail/campaign/Human/HA3.cs,160,3,"$dropship, Guard, \""MissionGroup/dropShipPath1\"""
 getObjectId,retail/campaign/Human/HA3.cs,305,1,$olympian
-Say,retail/campaign/Human/HA3.cs,305,4,"0, getObjectId( $olympian ), *IDSTR_HA3_OLY02, \""HA3_OLY02.wav\"" );"", 1"
+Say,retail/campaign/Human/HA3.cs,305,4,"0, getObjectId( $olympian ), *IDSTR_HA3_OLY02, \""HA3_OLY02.wav\"""
 getObjectId,retail/campaign/Human/HA3.cs,312,1,$olympian
-Say,retail/campaign/Human/HA3.cs,312,4,"0, getObjectId( $olympian ), *IDSTR_HA3_OLY03, \""HA3_OLY03.wav\"" );"", 0.8"
+Say,retail/campaign/Human/HA3.cs,312,4,"0, getObjectId( $olympian ), *IDSTR_HA3_OLY03, \""HA3_OLY03.wav\"""
 fadeEvent,retail/campaign/Human/HA3.cs,347,6,"0, in, 1.5, 0, 0, 0"
 setFlybyCamera,retail/campaign/Human/HA3.cs,348,4,"$dropship, -100, 60, 190"
 forceToDebrief,retail/campaign/Human/HA3.cs,351,1,*IDSTR_MISSION_FAILED
 forceToDebrief,retail/campaign/Human/HA3.cs,376,1,*IDSTR_MISSION_FAILED
-Say,retail/campaign/Human/HA3.cs,383,3,"0, 1234, \""GEN_OC01.wav\"" );"", 1"
-Say,retail/campaign/Human/HA3.cs,408,3,"0, 1234, \""GEN_OC01.wav\"" );"", 1"
-Say,retail/campaign/Human/HA3.cs,439,3,"0, 1234, \""GEN_OC01.wav\"" );"", 1"
+Say,retail/campaign/Human/HA3.cs,383,3,"0, 1234, \""GEN_OC01.wav\"""
+Say,retail/campaign/Human/HA3.cs,408,3,"0, 1234, \""GEN_OC01.wav\"""
+Say,retail/campaign/Human/HA3.cs,439,3,"0, 1234, \""GEN_OC01.wav\"""
 order,retail/campaign/Human/HA3.cs,461,3,"$impPatrol1, shutdown, False"
 Pick,retail/campaign/Human/HA3.cs,462,1,PlayerSquad
 order,retail/campaign/Human/HA3.cs,462,3,"$impPatrol1, attack, Pick( PlayerSquad )"
 setOrbitCamera,retail/campaign/Human/HA3.cs,514,4,"$dropship, 205, 140, 50"
 getObjectId,retail/campaign/Human/HA3.cs,516,1,$dropShip
-Say,retail/campaign/Human/HA3.cs,516,4,"0, getObjectId( $dropShip ), *IDSTR_HA3_1DS01, \""HA3_1DS01.wav\"" );"", 5"
+Say,retail/campaign/Human/HA3.cs,516,4,"0, getObjectId( $dropShip ), *IDSTR_HA3_1DS01, \""HA3_1DS01.wav\"""
 forceToDebrief,retail/campaign/Human/HA3.cs,517,1,*IDSTR_MISSION_SUCCESSFUL
-Say,retail/campaign/Human/HA3.cs,519,3,"0, 1234, \""GEN_OC01.wav\"" );"", 1"
+Say,retail/campaign/Human/HA3.cs,519,3,"0, 1234, \""GEN_OC01.wav\"""
 forceToDebrief,retail/campaign/Human/HA3.cs,722,0,
 setHostile,retail/campaign/Human/HA4.cs,110,1,*IDSTR_TEAM_PURPLE
 forceScope,retail/campaign/Human/HA4.cs,111,2,"""MissionGroup\\vehicles\\rebels\\artillery\\art1"", 9999"
@@ -4323,12 +4323,12 @@ say,retail/campaign/Human/HA4.cs,853,3,"0, 4, """""
 setPlayerCamera,retail/campaign/Human/HA4.cs,386,0,
 order,retail/campaign/Human/HA4.cs,455,3,"$imp1, attack, playerSquad"
 order,retail/campaign/Human/HA4.cs,463,3,"$imp1, attack, playerSquad"
-say,retail/campaign/Human/HA4.cs,555,3,"0,5, \""HA4_IMC01.WAV\"");"", 3"
-say,retail/campaign/Human/HA4.cs,556,3,"0,5, \""HA4_STT01.WAV\"");"", 8"
+say,retail/campaign/Human/HA4.cs,555,3,"0,5, \""HA4_IMC01.WAV\"""
+say,retail/campaign/Human/HA4.cs,556,3,"0,5, \""HA4_STT01.WAV\"""
 getObjectId,retail/campaign/Human/HA4.cs,638,1,$cage
 setDominantCamera,retail/campaign/Human/HA4.cs,638,5,"$thePlayer, getObjectId($cage), -200,-200, 30"
 forceToDebrief,retail/campaign/Human/HA4.cs,639,1,*IDSTR_MISSION_FAILED
-say,retail/campaign/Human/HA4.cs,692,3,"0, 6, \""GEN_OC01.wav\"" );"", 2"
+say,retail/campaign/Human/HA4.cs,692,3,"0, 6, \""GEN_OC01.wav\"""
 PlayerManager::playerNumToVehicleId,retail/campaign/Human/HA4.cs,733,1,2049
 getObjectId,retail/campaign/Human/HA4.cs,751,1,$tac
 getObjectId,retail/campaign/Human/HA4.cs,751,1,$cage
@@ -4458,12 +4458,12 @@ killChannel,retail/campaign/Human/HA5.cs,459,1,$cnlChannel
 say,retail/campaign/Human/HA5.cs,460,4,"0,$cnlChannel, *(%line), ""HA5_CNL0""@%wav@"".wav"""
 forceToDebrief,retail/campaign/Human/HA5.cs,471,0,
 order,retail/campaign/Human/HA5.cs,173,3,"$EvacLeader, Guard, $playerId"
-setNavMarker,retail/campaign/Human/HA5.cs,175,3,"myGetObjectId(\""MissionGroup/NAV/NavAlpha\""), True, -1);"", 2); //Imps order(myGetObjectId(""MissionGroup/Imps/Imp1/Pala1""), MakeLeader, true); order(myGetObjectId(""MissionGroup/Imps/Imp1""), Speed, High); order(myGetObjectId(""MissionGroup/Imps/Imp1""), Formation, line); setHercOwner(""MissionGroup/Imps/ ..."
-order,retail/campaign/Human/HA5.cs,196,3,"$EvacLeader, Guard, \""MissionGroup/ConWait1\"");"", 5"
+setNavMarker,retail/campaign/Human/HA5.cs,175,3,"myGetObjectId(\""MissionGroup/NAV/NavAlpha\""), True, -1"
+order,retail/campaign/Human/HA5.cs,196,3,"$EvacLeader, Guard, \""MissionGroup/ConWait1\"""
 damageObject,retail/campaign/Human/HA5.cs,351,2,"$SafeHouse, 20000"
-say,retail/campaign/Human/HA5.cs,363,3,"0,1,\""Mission_obj_new.wav\"");"", 7"
-setNavMarker,retail/campaign/Human/HA5.cs,369,3,"myGetObjectId(\""MissionGroup/NAV/NavBravo\""), True, -1);"", 2); order($EvacLeader, Guard, myGetObjectId(""MissionGroup/ConWait2"")); order(myGetObjectId(""MissionGroup/Imps/Imp3/Talon1""), Attack, pick(playerSquad)); order(myGetObjectId(""MissionGroup/Imps/Imp1/Pala1""), Attack, pick(playerSquad)); addGene ..."
-order,retail/campaign/Human/HA5.cs,374,3,"$EvacLeader, Guard, \""MissionGroup/ConWait2\"");"""
+say,retail/campaign/Human/HA5.cs,363,3,"0,1,\""Mission_obj_new.wav\"""
+setNavMarker,retail/campaign/Human/HA5.cs,369,3,"myGetObjectId(\""MissionGroup/NAV/NavBravo\""), True, -1"
+order,retail/campaign/Human/HA5.cs,374,3,"$EvacLeader, Guard, \""MissionGroup/ConWait2\"""
 schedule,retail/campaign/Human/ha6.cs,70,2,"""forceToDebrief();"", 5.0"
 cdAudioCycle,retail/campaign/Human/ha6.cs,75,3,"Cloudburst, Watching, Terror"
 newFormation,retail/campaign/Human/ha6.cs,81,16,"form, 0,0,0, 20,0,0, -20,0,0, 40,0,0, -40,0,0"
@@ -4613,9 +4613,9 @@ InventoryWeaponAdjust,retail/campaign/Human/ha6.cs,626,3,"-1, 128, 2"
 InventoryWeaponAdjust,retail/campaign/Human/ha6.cs,627,3,"-1, 129, 2"
 InventoryWeaponAdjust,retail/campaign/Human/ha6.cs,628,3,"-1, 136, 2"
 forceToDebrief,retail/campaign/Human/ha6.cs,70,0,
-getObjectId,retail/campaign/Human/ha6.cs,115,1,"\""MissionGroup/navMarkers/navAlpha\""), true, -1);"", 1.0"
-setNavMarker,retail/campaign/Human/ha6.cs,115,3,"getObjectId(\""MissionGroup/navMarkers/navAlpha\""), true, -1);"", 1.0); $playerNum.missionFailed = false; schedule(""actorTalks($playerNum.id,IDSTR_HA6_TCM01, \""HA6_TCM01.wav\"");"", 5.0); schedule(""distCheck(minefield);"",10.0); schedule(""$mineMarker = getObjectId(\""MissionGroup/mineMarker\"");"",5.0); sch ..."
-getObjectId,retail/campaign/Human/ha6.cs,119,1,"\""MissionGroup/mineMarker\"");"",5.0"
+getObjectId,retail/campaign/Human/ha6.cs,115,1,"\""MissionGroup/navMarkers/navAlpha\"""
+setNavMarker,retail/campaign/Human/ha6.cs,115,3,"getObjectId(\""MissionGroup/navMarkers/navAlpha\""), true, -1"
+getObjectId,retail/campaign/Human/ha6.cs,119,1,"\""MissionGroup/mineMarker\"""
 forceToDebrief,retail/campaign/Human/ha6.cs,162,0,
 forceToDebrief,retail/campaign/Human/ha6.cs,236,0,
 order,retail/campaign/Human/ha6.cs,325,3,"$artillery.a1, Attack, $artillery.curTarget"
@@ -4718,27 +4718,27 @@ setNavMarker,retail/campaign/Human/HB1.cs,356,2,"""MissionGroup/NavPoints/NavAlp
 getObjectId,retail/campaign/Human/HB1.cs,358,1,$reb
 Say,retail/campaign/Human/HB1.cs,358,4,"0, getObjectId( $reb ), *IDSTR_HB1_RHD01, ""HB1_RHD01.wav"""
 schedule,retail/campaign/Human/HB1.cs,371,2,"""forceToDebrief();"", 3.0"
-order,retail/campaign/Human/HB1.cs,123,3,"$dropship, Guard, \""MissionGroup/dropshipPath\"" );"", 0.8"
+order,retail/campaign/Human/HB1.cs,123,3,"$dropship, Guard, \""MissionGroup/dropshipPath\"""
 Pick,retail/campaign/Human/HB1.cs,134,1,$orphir
 order,retail/campaign/Human/HB1.cs,134,3,"$impPatrol2, Attack, Pick( $orphir )"
-getObjectId,retail/campaign/Human/HB1.cs,135,1,"\""MissionGroup/impPatrol2/imp1\"" ), True );"", 50"
-setVehicleRadarVisible,retail/campaign/Human/HB1.cs,135,2,"getObjectId( \""MissionGroup/impPatrol2/imp1\"" ), True );"", 50 ); schedule( ""setVehicleRadarVisible( getObjectId( \""MissionGroup/impPatrol2/imp2\"" ), True );"", 50 ); schedule( ""order( $impPatrol2, holdPosition, True );"", 51 ); // schedule( ""order( $impPatrol3, Attack, Pick( $orphir ) );"", 80 ); // sc ..."
-getObjectId,retail/campaign/Human/HB1.cs,136,1,"\""MissionGroup/impPatrol2/imp2\"" ), True );"", 50"
-setVehicleRadarVisible,retail/campaign/Human/HB1.cs,136,2,"getObjectId( \""MissionGroup/impPatrol2/imp2\"" ), True );"", 50 ); schedule( ""order( $impPatrol2, holdPosition, True );"", 51 ); // schedule( ""order( $impPatrol3, Attack, Pick( $orphir ) );"", 80 ); // schedule( ""setVehicleRadarVisible( getObjectId( \""MissionGroup/impPatrol3/imp1\"" ), True );"", 80 ); // ..."
+getObjectId,retail/campaign/Human/HB1.cs,135,1,"\""MissionGroup/impPatrol2/imp1\"""
+setVehicleRadarVisible,retail/campaign/Human/HB1.cs,135,2,"getObjectId( \""MissionGroup/impPatrol2/imp1\"" ), True"
+getObjectId,retail/campaign/Human/HB1.cs,136,1,"\""MissionGroup/impPatrol2/imp2\"""
+setVehicleRadarVisible,retail/campaign/Human/HB1.cs,136,2,"getObjectId( \""MissionGroup/impPatrol2/imp2\"" ), True"
 order,retail/campaign/Human/HB1.cs,137,3,"$impPatrol2, holdPosition, True"
 Pick,retail/campaign/Human/HB1.cs,144,1,$orphir
 order,retail/campaign/Human/HB1.cs,144,3,"$impPatrol4, Attack, Pick( $orphir )"
-getObjectId,retail/campaign/Human/HB1.cs,145,1,"\""MissionGroup/impPatrol4/imp1\"" ), True );"", 82"
-setVehicleRadarVisible,retail/campaign/Human/HB1.cs,145,2,"getObjectId( \""MissionGroup/impPatrol4/imp1\"" ), True );"", 82 ); schedule( ""order( $impPatrol4, holdPosition, True );"", 82 ); schedule( ""order( $impPatrol5, Attack, Pick( $orphir ) );"", 83 ); schedule( ""setVehicleRadarVisible( getObjectId( \""MissionGroup/impPatrol5/imp1\"" ), True );"", 83 ); schedule ..."
+getObjectId,retail/campaign/Human/HB1.cs,145,1,"\""MissionGroup/impPatrol4/imp1\"""
+setVehicleRadarVisible,retail/campaign/Human/HB1.cs,145,2,"getObjectId( \""MissionGroup/impPatrol4/imp1\"" ), True"
 order,retail/campaign/Human/HB1.cs,146,3,"$impPatrol4, holdPosition, True"
 Pick,retail/campaign/Human/HB1.cs,148,1,$orphir
 order,retail/campaign/Human/HB1.cs,148,3,"$impPatrol5, Attack, Pick( $orphir )"
-getObjectId,retail/campaign/Human/HB1.cs,149,1,"\""MissionGroup/impPatrol5/imp1\"" ), True );"", 83"
-setVehicleRadarVisible,retail/campaign/Human/HB1.cs,149,2,"getObjectId( \""MissionGroup/impPatrol5/imp1\"" ), True );"", 83 ); schedule( ""order( $impPatrol5, holdPosition, True );"", 83 ); // start our Olympian guarding the place order( $reb, Speed, High ); order( $reb, Attack, Pick( $impPatrol1 ) ); setNavMarker( ""MissionGroup/NavPoints/NavAlpha"", True, $playe ..."
+getObjectId,retail/campaign/Human/HB1.cs,149,1,"\""MissionGroup/impPatrol5/imp1\"""
+setVehicleRadarVisible,retail/campaign/Human/HB1.cs,149,2,"getObjectId( \""MissionGroup/impPatrol5/imp1\"" ), True"
 order,retail/campaign/Human/HB1.cs,150,3,"$impPatrol5, holdPosition, True"
-Say,retail/campaign/Human/HB1.cs,158,4,"0, $playerId, *IDSTR_HB1_DRP01, \""HB1_DRP01.wav\"" );"", 3"
-Say,retail/campaign/Human/HB1.cs,159,4,"0, $playerId, *IDSTR_HB1_TCM01, \""HB1_TCM1.wav\"" );"", 7"
-Say,retail/campaign/Human/HB1.cs,247,4,"0, $playerId, *IDSTR_HB1_TCM02, \""HB1_TCM2.wav\"" );"", 1"
+Say,retail/campaign/Human/HB1.cs,158,4,"0, $playerId, *IDSTR_HB1_DRP01, \""HB1_DRP01.wav\"""
+Say,retail/campaign/Human/HB1.cs,159,4,"0, $playerId, *IDSTR_HB1_TCM01, \""HB1_TCM1.wav\"""
+Say,retail/campaign/Human/HB1.cs,247,4,"0, $playerId, *IDSTR_HB1_TCM02, \""HB1_TCM2.wav\"""
 forceToDebrief,retail/campaign/Human/HB1.cs,268,1,*IDSTR_MISSION_SUCCESSFUL
 forceToDebrief,retail/campaign/Human/HB1.cs,371,0,
 schedule,retail/campaign/Human/HB3.cs,9,2,"""forceToDebrief();"", 3.0"
@@ -5178,13 +5178,13 @@ setDropPodParams,retail/campaign/Human/HB4.CS,659,4,"0, 0, -0.935, ( (getTerrain
 getTerrainHeight,retail/campaign/Human/HB4.CS,660,2,"%x, %y"
 dropPod,retail/campaign/Human/HB4.CS,660,3,"%x, %y, getTerrainHeight(%x, %y)"
 forceCommandPopup,retail/campaign/Human/HB4.CS,186,0,
-setNavMarker,retail/campaign/Human/HB4.CS,217,3,"myGetObjectId( \""MissionGroup/NAV/NavBravo\"" ), true, -1 );"", 4 ); //say(0,1,""Mission_obj_new.wav""); } function con::vehicle::onDestroyed( %destroyed, %destroyer ) { $conLost = $conLost + 1; if( isGroupDestroyed( ""MissionGroup/Convoy"" ) || $conLost >= 2 ) { killChannel($convoyChannel); missionObject ..."
-order,retail/campaign/Human/HB4.CS,264,3,"\""MissionGroup/Convoy\"", HoldPosition, false );"", 3"
-setNavMarker,retail/campaign/Human/HB4.CS,314,3,"\""MissionGroup/NAV/NavCharlie\"", true, -1 );"",33"
-order,retail/campaign/Human/HB4.CS,315,3,"\""MissionGroup/CybridF/Adjud2\"", Attack, \""MissionGroup/dShip/dShip2\"" );"", 60"
-say,retail/campaign/Human/HB4.CS,319,3,"0,50,\""Mission_obj_new.wav\"");"" ,15"
+setNavMarker,retail/campaign/Human/HB4.CS,217,3,"myGetObjectId( \""MissionGroup/NAV/NavBravo\"" ), true, -1"
+order,retail/campaign/Human/HB4.CS,264,3,"\""MissionGroup/Convoy\"", HoldPosition, false"
+setNavMarker,retail/campaign/Human/HB4.CS,314,3,"\""MissionGroup/NAV/NavCharlie\"", true, -1"
+order,retail/campaign/Human/HB4.CS,315,3,"\""MissionGroup/CybridF/Adjud2\"", Attack, \""MissionGroup/dShip/dShip2\"""
+say,retail/campaign/Human/HB4.CS,319,3,"0,50,\""Mission_obj_new.wav\"""
 setPlayerCamera,retail/campaign/Human/HB4.CS,434,0,
-order,retail/campaign/Human/HB4.CS,451,3,"\""MissionGroup/CybridD/Adjud1\"", Attack, \""MissionGroup/Convoy\"");"", %time"
+order,retail/campaign/Human/HB4.CS,451,3,"\""MissionGroup/CybridD/Adjud1\"", Attack, \""MissionGroup/Convoy\"""
 schedule,retail/campaign/Human/hc1.cs,75,2,"""forceToDebrief();"", 5.0"
 cdAudioCycle,retail/campaign/Human/hc1.cs,96,3,"ss4,Gnash,NewTech"
 newFormation,retail/campaign/Human/hc1.cs,119,10,"gen_form, 0,0,0, -20,0,0, 20,0,0"
@@ -5306,7 +5306,7 @@ randomInt,retail/campaign/Human/hc1.cs,602,2,"1,10"
 schedule,retail/campaign/Human/hc1.cs,615,2,"""forceToDebrief();"", 5.0"
 order,retail/campaign/Human/hc1.cs,624,3,"$cybrid.a, Attack, $transport.curTransport"
 forceToDebrief,retail/campaign/Human/hc1.cs,75,0,
-getObjectId,retail/campaign/Human/hc1.cs,135,1,"\""MissionGroup/navMarkers/navAlpha\"");"",2.0"
+getObjectId,retail/campaign/Human/hc1.cs,135,1,"\""MissionGroup/navMarkers/navAlpha\"""
 damageArea,retail/campaign/Human/hc1.cs,184,6,"$transport.dead, 50,50,0, 60, 10000"
 order,retail/campaign/Human/hc1.cs,185,3,"$transport.dead, Shutdown, true"
 order,retail/campaign/Human/hc1.cs,188,3,"$transport.a, Guard, $transport.a.entry"
@@ -5649,11 +5649,11 @@ order,retail/campaign/Human/hc3.cs,807,3,"$cybridE.leader, Guard, $cybridE.route
 schedule,retail/campaign/Human/hc3.cs,821,2,"""forceToDebrief();"", 5.0"
 schedule,retail/campaign/Human/hc3.cs,833,2,"""startCybridA();"", 5.0"
 forceToDebrief,retail/campaign/Human/hc3.cs,95,0,
-getObjectId,retail/campaign/Human/hc3.cs,163,1,"\""MissionGroup/mfac/turret1\""),1);"""
-getObjectId,retail/campaign/Human/hc3.cs,164,1,"\""MissionGroup/mfac/turret2\""),2);"""
-getObjectId,retail/campaign/Human/hc3.cs,165,1,"\""MissionGroup/mfac/turret3\""),3);"""
-getObjectId,retail/campaign/Human/hc3.cs,166,1,"\""MissionGroup/mfac/turret4\""),4);"""
-setNavMarker,retail/campaign/Human/hc3.cs,179,3,"\""MissionGroup/navMarkers/navAlpha\"", true, -1);"", 2.0"
+getObjectId,retail/campaign/Human/hc3.cs,163,1,"\""MissionGroup/mfac/turret1\"""
+getObjectId,retail/campaign/Human/hc3.cs,164,1,"\""MissionGroup/mfac/turret2\"""
+getObjectId,retail/campaign/Human/hc3.cs,165,1,"\""MissionGroup/mfac/turret3\"""
+getObjectId,retail/campaign/Human/hc3.cs,166,1,"\""MissionGroup/mfac/turret4\"""
+setNavMarker,retail/campaign/Human/hc3.cs,179,3,"\""MissionGroup/navMarkers/navAlpha\"", true, -1"
 forceToDebrief,retail/campaign/Human/hc3.cs,190,0,
 forceToDebrief,retail/campaign/Human/hc3.cs,266,0,
 forceToDebrief,retail/campaign/Human/hc3.cs,435,0,
@@ -6029,53 +6029,53 @@ say,retail/campaign/Human/HD1.cs,1367,4,"0, 9, %text, %wav"
 schedule,retail/campaign/Human/HD1.cs,1368,2,"""killChannel(9);"", 1"
 schedule,retail/campaign/Human/HD1.cs,1369,2,"""say( 0, 99, \""SM_Verity_DC1.WAV\"");"", 1"
 schedule,retail/campaign/Human/HD1.cs,1370,2,"""say( 0, 90, \""GEN_STATIC01.WAV\"");"", 1.5"
-getObjectId,retail/campaign/Human/HD1.cs,380,1,"\""MissionGroup/podSpots/spot1\""));"", 4"
-dropPod,retail/campaign/Human/HD1.cs,380,1,"getObjectId(\""MissionGroup/podSpots/spot1\""));"", 4 ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot2\""));"", 5.5 ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot1\""));"", randomInt(8,15) ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot3\""));"", 10 ); schedule(  ..."
-getObjectId,retail/campaign/Human/HD1.cs,381,1,"\""MissionGroup/podSpots/spot2\""));"", 5.5"
-dropPod,retail/campaign/Human/HD1.cs,381,1,"getObjectId(\""MissionGroup/podSpots/spot2\""));"", 5.5 ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot1\""));"", randomInt(8,15) ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot3\""));"", 10 ); schedule( ""alphaCheck();"", 100); $firstCheck = false; } // ------------------------ ..."
-getObjectId,retail/campaign/Human/HD1.cs,382,1,"\""MissionGroup/podSpots/spot1\""));"", randomInt(8,15)"
-dropPod,retail/campaign/Human/HD1.cs,382,1,"getObjectId(\""MissionGroup/podSpots/spot1\""));"", randomInt(8,15) ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot3\""));"", 10 ); schedule( ""alphaCheck();"", 100); $firstCheck = false; } // ------------------------------------------------------------------------------ function navInit() { ..."
-getObjectId,retail/campaign/Human/HD1.cs,383,1,"\""MissionGroup/podSpots/spot3\""));"", 10"
-dropPod,retail/campaign/Human/HD1.cs,383,1,"getObjectId(\""MissionGroup/podSpots/spot3\""));"", 10 ); schedule( ""alphaCheck();"", 100); $firstCheck = false; } // ------------------------------------------------------------------------------ function navInit() { setNavMarker( getObjectId($navAlpha), true, -1 ); setNavMarker( getObjectId($navBravo) ..."
-getObjectId,retail/campaign/Human/HD1.cs,480,1,"\""MissionGroup/podSpots/spot13\""));"", randomInt(1,50)"
-dropPod,retail/campaign/Human/HD1.cs,480,1,"getObjectId(\""MissionGroup/podSpots/spot13\""));"", randomInt(1,50) ); } else if( %num == 2 ) { schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot14\""));"", randomInt(1,50) ); } else if( %num == 4 ) { schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot15\""));"", randomInt(1,50) ); } els ..."
-getObjectId,retail/campaign/Human/HD1.cs,484,1,"\""MissionGroup/podSpots/spot14\""));"", randomInt(1,50)"
-dropPod,retail/campaign/Human/HD1.cs,484,1,"getObjectId(\""MissionGroup/podSpots/spot14\""));"", randomInt(1,50) ); } else if( %num == 4 ) { schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot15\""));"", randomInt(1,50) ); } else if( %num == 5 ) { schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot16\""));"", randomInt(1,50) ); } if( ..."
-getObjectId,retail/campaign/Human/HD1.cs,488,1,"\""MissionGroup/podSpots/spot15\""));"", randomInt(1,50)"
-dropPod,retail/campaign/Human/HD1.cs,488,1,"getObjectId(\""MissionGroup/podSpots/spot15\""));"", randomInt(1,50) ); } else if( %num == 5 ) { schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot16\""));"", randomInt(1,50) ); } if( $launchStart == false ) { schedule( ""cybridDroppings();"", randomInt(20,30)); } } // ---------------------------- ..."
-getObjectId,retail/campaign/Human/HD1.cs,492,1,"\""MissionGroup/podSpots/spot16\""));"", randomInt(1,50)"
-dropPod,retail/campaign/Human/HD1.cs,492,1,"getObjectId(\""MissionGroup/podSpots/spot16\""));"", randomInt(1,50) ); } if( $launchStart == false ) { schedule( ""cybridDroppings();"", randomInt(20,30)); } } // ------------------------------------------------------------------------------ function isUplinkSafe() { if( isSafe(*IDSTR_TEAM_YELLOW, ""Miss ..."
-getObjectId,retail/campaign/Human/HD1.cs,554,1,"\""MissionGroup/podSpots/spot10\""));"", 4"
-dropPod,retail/campaign/Human/HD1.cs,554,1,"getObjectId(\""MissionGroup/podSpots/spot10\""));"", 4 ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot11\""));"", 30 ); dropPod(getObjectId(""MissionGroup\\podSpots\\spot12"")); } // ------------------------------------------------------------------------------ function cZoneCheck() { %dista ..."
-getObjectId,retail/campaign/Human/HD1.cs,555,1,"\""MissionGroup/podSpots/spot11\""));"", 30"
-dropPod,retail/campaign/Human/HD1.cs,555,1,"getObjectId(\""MissionGroup/podSpots/spot11\""));"", 30 ); dropPod(getObjectId(""MissionGroup\\podSpots\\spot12"")); } // ------------------------------------------------------------------------------ function cZoneCheck() { %distance = getDistance( getObjectId($har), getObjectId($cZone) ); if( (%distanc ..."
-getObjectId,retail/campaign/Human/HD1.cs,593,1,"\""MissionGroup/podSpots/spot3\""));"", 5"
-dropPod,retail/campaign/Human/HD1.cs,593,1,"getObjectId(\""MissionGroup/podSpots/spot3\""));"", 5 ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot4\""));"", 10 ); } // ------------------------------------------------------------------------------ function aZoneCheck() { %distance = getDistance( getObjectId($caa), getObjectId($aZone)  ..."
-getObjectId,retail/campaign/Human/HD1.cs,594,1,"\""MissionGroup/podSpots/spot4\""));"", 10"
-dropPod,retail/campaign/Human/HD1.cs,594,1,"getObjectId(\""MissionGroup/podSpots/spot4\""));"", 10 ); } // ------------------------------------------------------------------------------ function aZoneCheck() { %distance = getDistance( getObjectId($caa), getObjectId($aZone) ); if( (%distance <= 100 ) && ($caaArrives != true) ) { order( $zebra, ho ..."
-getObjectId,retail/campaign/Human/HD1.cs,640,1,"\""MissionGroup/podSpots/spot6\""));"", randomInt(1.5,5)"
-dropPod,retail/campaign/Human/HD1.cs,640,1,"getObjectId(\""MissionGroup/podSpots/spot6\""));"", randomInt(1.5,5) ); schedule( ""bStart();"", 35 ); $nearAlpha = true; } if( $fly2Alive == true ) { order( $fly2, shutdown, false ); order( $fly2, guard, $flyRoute ); $flyersGone = true; } checkBoundary( leave, $thePlayer, getObjectId($navAlpha), 1500, w ..."
+getObjectId,retail/campaign/Human/HD1.cs,380,1,"\""MissionGroup/podSpots/spot1\"""
+dropPod,retail/campaign/Human/HD1.cs,380,1,"getObjectId(\""MissionGroup/podSpots/spot1\"")"
+getObjectId,retail/campaign/Human/HD1.cs,381,1,"\""MissionGroup/podSpots/spot2\"""
+dropPod,retail/campaign/Human/HD1.cs,381,1,"getObjectId(\""MissionGroup/podSpots/spot2\"")"
+getObjectId,retail/campaign/Human/HD1.cs,382,1,"\""MissionGroup/podSpots/spot1\"""
+dropPod,retail/campaign/Human/HD1.cs,382,1,"getObjectId(\""MissionGroup/podSpots/spot1\"")"
+getObjectId,retail/campaign/Human/HD1.cs,383,1,"\""MissionGroup/podSpots/spot3\"""
+dropPod,retail/campaign/Human/HD1.cs,383,1,"getObjectId(\""MissionGroup/podSpots/spot3\"")"
+getObjectId,retail/campaign/Human/HD1.cs,480,1,"\""MissionGroup/podSpots/spot13\"""
+dropPod,retail/campaign/Human/HD1.cs,480,1,"getObjectId(\""MissionGroup/podSpots/spot13\"")"
+getObjectId,retail/campaign/Human/HD1.cs,484,1,"\""MissionGroup/podSpots/spot14\"""
+dropPod,retail/campaign/Human/HD1.cs,484,1,"getObjectId(\""MissionGroup/podSpots/spot14\"")"
+getObjectId,retail/campaign/Human/HD1.cs,488,1,"\""MissionGroup/podSpots/spot15\"""
+dropPod,retail/campaign/Human/HD1.cs,488,1,"getObjectId(\""MissionGroup/podSpots/spot15\"")"
+getObjectId,retail/campaign/Human/HD1.cs,492,1,"\""MissionGroup/podSpots/spot16\"""
+dropPod,retail/campaign/Human/HD1.cs,492,1,"getObjectId(\""MissionGroup/podSpots/spot16\"")"
+getObjectId,retail/campaign/Human/HD1.cs,554,1,"\""MissionGroup/podSpots/spot10\"""
+dropPod,retail/campaign/Human/HD1.cs,554,1,"getObjectId(\""MissionGroup/podSpots/spot10\"")"
+getObjectId,retail/campaign/Human/HD1.cs,555,1,"\""MissionGroup/podSpots/spot11\"""
+dropPod,retail/campaign/Human/HD1.cs,555,1,"getObjectId(\""MissionGroup/podSpots/spot11\"")"
+getObjectId,retail/campaign/Human/HD1.cs,593,1,"\""MissionGroup/podSpots/spot3\"""
+dropPod,retail/campaign/Human/HD1.cs,593,1,"getObjectId(\""MissionGroup/podSpots/spot3\"")"
+getObjectId,retail/campaign/Human/HD1.cs,594,1,"\""MissionGroup/podSpots/spot4\"""
+dropPod,retail/campaign/Human/HD1.cs,594,1,"getObjectId(\""MissionGroup/podSpots/spot4\"")"
+getObjectId,retail/campaign/Human/HD1.cs,640,1,"\""MissionGroup/podSpots/spot6\"""
+dropPod,retail/campaign/Human/HD1.cs,640,1,"getObjectId(\""MissionGroup/podSpots/spot6\"")"
 order,retail/campaign/Human/HD1.cs,664,3,"$b, cloak, true"
 order,retail/campaign/Human/HD1.cs,679,3,"$light, shutdown, true"
 order,retail/campaign/Human/HD1.cs,696,3,"$zebra, shutdown, true"
-getObjectId,retail/campaign/Human/HD1.cs,762,1,"\""MissionGroup/podSpots/spot8\""));"", randomInt(8,20)"
-dropPod,retail/campaign/Human/HD1.cs,762,1,"getObjectId(\""MissionGroup/podSpots/spot8\""));"", randomInt(8,20) ); } } // ------------------------------------------------------------------------------ function nearWrongZone() { if( $nearAlpha == false ) { warning(); } } // ------------------------------------------------------------------------- ..."
-getObjectId,retail/campaign/Human/HD1.cs,922,1,"\""MissionGroup/podSpots/spot7\""));"", randomInt(10,25)"
-dropPod,retail/campaign/Human/HD1.cs,922,1,"getObjectId(\""MissionGroup/podSpots/spot7\""));"", randomInt(10,25) ); schedule( ""dropPod(getObjectId(\""MissionGroup/podSpots/spot9\""));"", 40 ); order( $c, speed, high ); order( $c1, attack, pick($base, $upLink, playerSquad)); } // ---------------------------------------------------------------------- ..."
-getObjectId,retail/campaign/Human/HD1.cs,923,1,"\""MissionGroup/podSpots/spot9\""));"", 40"
-dropPod,retail/campaign/Human/HD1.cs,923,1,"getObjectId(\""MissionGroup/podSpots/spot9\""));"", 40 ); order( $c, speed, high ); order( $c1, attack, pick($base, $upLink, playerSquad)); } // ------------------------------------------------------------------------------ function c::vehicle::onDestroyed(%destroyed, %destroyer) { $cCount--; positionS ..."
+getObjectId,retail/campaign/Human/HD1.cs,762,1,"\""MissionGroup/podSpots/spot8\"""
+dropPod,retail/campaign/Human/HD1.cs,762,1,"getObjectId(\""MissionGroup/podSpots/spot8\"")"
+getObjectId,retail/campaign/Human/HD1.cs,922,1,"\""MissionGroup/podSpots/spot7\"""
+dropPod,retail/campaign/Human/HD1.cs,922,1,"getObjectId(\""MissionGroup/podSpots/spot7\"")"
+getObjectId,retail/campaign/Human/HD1.cs,923,1,"\""MissionGroup/podSpots/spot9\"""
+dropPod,retail/campaign/Human/HD1.cs,923,1,"getObjectId(\""MissionGroup/podSpots/spot9\"")"
 getObjectId,retail/campaign/Human/HD1.cs,973,1,$pod2
 dropPod,retail/campaign/Human/HD1.cs,973,4,"-376,-1438,39, getObjectId($pod2)"
 getObjectId,retail/campaign/Human/HD1.cs,974,1,$pod3
 dropPod,retail/campaign/Human/HD1.cs,974,4,"-38,-1180,33, getObjectId($pod3)"
-getObjectId,retail/campaign/Human/HD1.cs,975,1,"\""MissionGroup/vehicles/cybrids/squadD/d2\""), -399,-1086,45 );"", 3"
-setPosition,retail/campaign/Human/HD1.cs,975,4,"getObjectId(\""MissionGroup/vehicles/cybrids/squadD/d2\""), -399,-1086,45 );"", 3); $dStarted = true; } else if( ($dStarted == false) && ($position == 1) ) { dropPod(-782,-1566,40, getObjectId($pod1)); schedule( ""dropPod(-956,-1525,46, getObjectId($pod2) );"", 1 ); schedule( ""dropPod(-694,-1725,45, getO ..."
+getObjectId,retail/campaign/Human/HD1.cs,975,1,"\""MissionGroup/vehicles/cybrids/squadD/d2\"""
+setPosition,retail/campaign/Human/HD1.cs,975,4,"getObjectId(\""MissionGroup/vehicles/cybrids/squadD/d2\""), -399,-1086,45"
 getObjectId,retail/campaign/Human/HD1.cs,981,1,$pod2
 dropPod,retail/campaign/Human/HD1.cs,981,4,"-956,-1525,46, getObjectId($pod2)"
 getObjectId,retail/campaign/Human/HD1.cs,982,1,$pod3
 dropPod,retail/campaign/Human/HD1.cs,982,4,"-694,-1725,45, getObjectId($pod3)"
-getObjectId,retail/campaign/Human/HD1.cs,983,1,"\""MissionGroup/vehicles/cybrids/squadD/d2\""), -782,-1380,45 );"", 3"
-setPosition,retail/campaign/Human/HD1.cs,983,4,"getObjectId(\""MissionGroup/vehicles/cybrids/squadD/d2\""), -782,-1380,45 );"", 3); $dStarted = true; } %target = pick($base, $utility, $shuttle, $fuel, $upLink, playerSquad ); order( $d, speed, High ); order( $d2, attack, %target); positionSet(); schedule( ""eStart();"", 10 ); } // --------------------- ..."
+getObjectId,retail/campaign/Human/HD1.cs,983,1,"\""MissionGroup/vehicles/cybrids/squadD/d2\"""
+setPosition,retail/campaign/Human/HD1.cs,983,4,"getObjectId(\""MissionGroup/vehicles/cybrids/squadD/d2\""), -782,-1380,45"
 forceToDebrief,retail/campaign/Human/HD1.cs,1125,1,*IDSTR_MISSION_SUCCESSFUL
 getObjectId,retail/campaign/Human/HD1.cs,1138,1,$upLink
 playAnimSequence,retail/campaign/Human/HD1.cs,1138,2,"getObjectId($upLink), true"
@@ -6084,27 +6084,27 @@ playAnimSequence,retail/campaign/Human/HD1.cs,1139,2,"getObjectId($beam), true"
 order,retail/campaign/Human/HD1.cs,1141,3,"$d, holdFire, false"
 setPlayerCamera,retail/campaign/Human/HD1.cs,1142,0,
 order,retail/campaign/Human/HD1.cs,1144,3,"$fly1, guard, $flyRoute"
-say,retail/campaign/Human/HD1.cs,1147,3,"0, 1, \""GEN_OC01.wav\"" );"", 4.5"
+say,retail/campaign/Human/HD1.cs,1147,3,"0, 1, \""GEN_OC01.wav\"""
 forceToDebrief,retail/campaign/Human/HD1.cs,1174,1,*IDSTR_MISSION_SUCCESSFUL
 forceToDebrief,retail/campaign/Human/HD1.cs,1187,1,*IDSTR_MISSION_SUCCESSFUL
 killChannel,retail/campaign/Human/HD1.cs,1278,1,4
-say,retail/campaign/Human/HD1.cs,1279,3,"0, 44, \""SM_HMan_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1280,3,"0, 45, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1279,3,"0, 44, \""SM_HMan_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1280,3,"0, 45, \""GEN_STATIC01.WAV\"""
 killChannel,retail/campaign/Human/HD1.cs,1296,1,5
-say,retail/campaign/Human/HD1.cs,1297,3,"0, 55, \""SM_HF2_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1298,3,"0, 56, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1297,3,"0, 55, \""SM_HF2_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1298,3,"0, 56, \""GEN_STATIC01.WAV\"""
 killChannel,retail/campaign/Human/HD1.cs,1314,1,6
-say,retail/campaign/Human/HD1.cs,1315,3,"0, 66, \""SM_Riana_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1316,3,"0, 67, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1315,3,"0, 66, \""SM_Riana_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1316,3,"0, 67, \""GEN_STATIC01.WAV\"""
 killChannel,retail/campaign/Human/HD1.cs,1332,1,7
-say,retail/campaign/Human/HD1.cs,1333,3,"0, 77, \""SM_Hunter_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1334,3,"0, 78, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1333,3,"0, 77, \""SM_Hunter_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1334,3,"0, 78, \""GEN_STATIC01.WAV\"""
 killChannel,retail/campaign/Human/HD1.cs,1350,1,8
-say,retail/campaign/Human/HD1.cs,1351,3,"0, 88, \""SM_Jaguar_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1352,3,"0, 89, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1351,3,"0, 88, \""SM_Jaguar_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1352,3,"0, 89, \""GEN_STATIC01.WAV\"""
 killChannel,retail/campaign/Human/HD1.cs,1368,1,9
-say,retail/campaign/Human/HD1.cs,1369,3,"0, 99, \""SM_Verity_DC1.WAV\"");"", 1"
-say,retail/campaign/Human/HD1.cs,1370,3,"0, 90, \""GEN_STATIC01.WAV\"");"", 1.5"
+say,retail/campaign/Human/HD1.cs,1369,3,"0, 99, \""SM_Verity_DC1.WAV\"""
+say,retail/campaign/Human/HD1.cs,1370,3,"0, 90, \""GEN_STATIC01.WAV\"""
 newFormation,retail/campaign/Human/hd2.cs,144,13,"Line, 0,0,0, 0,-40,0, 0,-80,0, 0,-120,0"
 newFormation,retail/campaign/Human/hd2.cs,145,13,"Wedge, 0,0,0, -20,-20,0, 20,-20,0, 0, -20,0"
 cdAudioCycle,retail/campaign/Human/hd2.cs,147,2,"Yougot, Cyberntx"
@@ -6200,17 +6200,17 @@ killChannel,retail/campaign/Human/hd2.cs,481,1,200
 say,retail/campaign/Human/hd2.cs,482,4,"0,200, *(%line), ""HD2_NTD0""@%wav@"".wav"""
 say,retail/campaign/Human/hd2.cs,486,4,"0, 100,*(%line), ""GEN_CYB0""@%wav@"".wav"""
 forceToDebrief,retail/campaign/Human/hd2.cs,496,0,
-order,retail/campaign/Human/hd2.cs,179,3,"\""MissionGroup/ImpDropShip\"", Guard, \""MissionGroup/ImpShipWaypoint\"" );"", 2"
-setNavMarker,retail/campaign/Human/hd2.cs,220,3,"\""MissionGroup/NAV/NavBravo\"", true, -1);"",2"
-order,retail/campaign/Human/hd2.cs,227,3,"\""MissionGroup/NTDF/SgtCassell\"", Guard, \""MissionGroup/NTDFMove\"");"", 24"
-setNavMarker,retail/campaign/Human/hd2.cs,357,3,"\""MissionGroup/NAV/NavCharlie\"", true, -1);"",2"
-dropPod,retail/campaign/Human/hd2.cs,409,2,"\""MissionGroup/DropPoints/M2Spot\"",\""MissionGroup/CybridE/Shep4\"");"", 1"
-dropPod,retail/campaign/Human/hd2.cs,410,2,"\""MissionGroup/DropPoints/M12Xspot\"",\""MissionGroup/CybridE/Shep5\"");"", 2"
-dropPod,retail/campaign/Human/hd2.cs,417,2,"\""MissionGroup/DropPoints/M4Spot\"",\""MissionGroup/CybridE/Shep7\"");"", 1"
-dropPod,retail/campaign/Human/hd2.cs,418,2,"\""MissionGroup/DropPoints/M34Xspot\"",\""MissionGroup/CybridE/Shep8\"");"", 2"
+order,retail/campaign/Human/hd2.cs,179,3,"\""MissionGroup/ImpDropShip\"", Guard, \""MissionGroup/ImpShipWaypoint\"""
+setNavMarker,retail/campaign/Human/hd2.cs,220,3,"\""MissionGroup/NAV/NavBravo\"", true, -1"
+order,retail/campaign/Human/hd2.cs,227,3,"\""MissionGroup/NTDF/SgtCassell\"", Guard, \""MissionGroup/NTDFMove\"""
+setNavMarker,retail/campaign/Human/hd2.cs,357,3,"\""MissionGroup/NAV/NavCharlie\"", true, -1"
+dropPod,retail/campaign/Human/hd2.cs,409,2,"\""MissionGroup/DropPoints/M2Spot\"",\""MissionGroup/CybridE/Shep4\"""
+dropPod,retail/campaign/Human/hd2.cs,410,2,"\""MissionGroup/DropPoints/M12Xspot\"",\""MissionGroup/CybridE/Shep5\"""
+dropPod,retail/campaign/Human/hd2.cs,417,2,"\""MissionGroup/DropPoints/M4Spot\"",\""MissionGroup/CybridE/Shep7\"""
+dropPod,retail/campaign/Human/hd2.cs,418,2,"\""MissionGroup/DropPoints/M34Xspot\"",\""MissionGroup/CybridE/Shep8\"""
 forceToDebrief,retail/campaign/Human/hd2.cs,435,0,
-dropPod,retail/campaign/Human/hd2.cs,443,2,"\""MissionGroup/DropPoints/Spot1\"",\""MissionGroup/CybridD/Adjud2\""); "",5"
-dropPod,retail/campaign/Human/hd2.cs,446,2,"\""MissionGroup/DropPoints/Spot2\"",\""MissionGroup/CybridD/Adjud3\""); "",7"
+dropPod,retail/campaign/Human/hd2.cs,443,2,"\""MissionGroup/DropPoints/Spot1\"",\""MissionGroup/CybridD/Adjud2\"""
+dropPod,retail/campaign/Human/hd2.cs,446,2,"\""MissionGroup/DropPoints/Spot2\"",\""MissionGroup/CybridD/Adjud3\"""
 forceToDebrief,retail/campaign/Human/hd2.cs,456,0,
 schedule,retail/campaign/Human/HE1.cs,15,2,"""forceToDebrief();"", 3.0"
 playerManager::playerNumToVehicleId,retail/campaign/Human/HE1.cs,133,1,$playerNum
@@ -6521,13 +6521,13 @@ order,retail/campaign/Human/HE2.cs,341,3,"""MissionGroup/Misc/Shep"", Attack, $p
 forceToDebrief,retail/campaign/Human/HE2.cs,350,0,
 say,retail/campaign/Human/HE2.cs,354,4,"0, $Caanon, *(%line), %wav @"".wav"""
 say,retail/campaign/Human/HE2.cs,358,4,"0, $Caanon, *(%line), %wav @"".wav"""
-order,retail/campaign/Human/HE2.cs,157,3,"$Caanon, Guard, \""MissionGroup/NexusPoint\"");"",5"
+order,retail/campaign/Human/HE2.cs,157,3,"$Caanon, Guard, \""MissionGroup/NexusPoint\"""
 forceToDebrief,retail/campaign/Human/HE2.cs,183,0,
 forceToDebrief,retail/campaign/Human/HE2.cs,256,0,
-order,retail/campaign/Human/HE2.cs,268,3,"\""MissionGroup/CybridA\"",Attack, $Caanon);"",8"
+order,retail/campaign/Human/HE2.cs,268,3,"\""MissionGroup/CybridA\"",Attack, $Caanon"
 pick,retail/campaign/Human/HE2.cs,283,1,playerSquad
-order,retail/campaign/Human/HE2.cs,283,3,"\""MissionGroup/CybridB\"",Attack, pick(playerSquad) );"",8"
-setDominantCamera,retail/campaign/Human/HE2.cs,319,2,"$Caanon, \""MissionGroup/Misc/Shep\"");"",2"
+order,retail/campaign/Human/HE2.cs,283,3,"\""MissionGroup/CybridB\"",Attack, pick(playerSquad)"
+setDominantCamera,retail/campaign/Human/HE2.cs,319,2,"$Caanon, \""MissionGroup/Misc/Shep\"""
 damageObject,retail/campaign/Human/HE2.cs,321,2,"$Caanon,20000"
 setPosition,retail/campaign/Human/HE2.cs,340,4,"$playerId, -3220, 680,300"
 cdAudioCycle,retail/campaign/Human/HE3.cs,71,2,"CloudBurst, Terror"
@@ -6733,72 +6733,72 @@ schedule,retail/campaign/Human/HE3.cs,528,2,"""forceToDebrief();"", 3.0"
 order,retail/campaign/Human/HE3.cs,533,3,"""PlayerSquad/squadMate1"", guard, $Caanon"
 order,retail/campaign/Human/HE3.cs,534,3,"""PlayerSquad/squadMate2"", guard, $Caanon"
 order,retail/campaign/Human/HE3.cs,535,3,"""PlayerSquad/squadMate3"", guard, $Caanon"
-dropPod,retail/campaign/Human/HE3.cs,164,2,"\""MissionGroup/markers/marker1\"", $cybrid1 );"", 4"
+dropPod,retail/campaign/Human/HE3.cs,164,2,"\""MissionGroup/markers/marker1\"", $cybrid1"
 Pick,retail/campaign/Human/HE3.cs,165,1,PlayerSquad
 order,retail/campaign/Human/HE3.cs,165,3,"$cybrid1, Attack, Pick( PlayerSquad )"
-dropPod,retail/campaign/Human/HE3.cs,166,2,"\""MissionGroup/markers/marker2\"", $cybrid2 );"", 6"
+dropPod,retail/campaign/Human/HE3.cs,166,2,"\""MissionGroup/markers/marker2\"", $cybrid2"
 Pick,retail/campaign/Human/HE3.cs,167,1,PlayerSquad
 order,retail/campaign/Human/HE3.cs,167,3,"$cybrid2, Attack, Pick( PlayerSquad )"
 order,retail/campaign/Human/HE3.cs,169,3,"$caanon, Attack, $cybrid1"
 getObjectId,retail/campaign/Human/HE3.cs,173,1,$caanon
-Say,retail/campaign/Human/HE3.cs,173,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA01, \""HE3_CAA01.wav\"" );"", 2"
+Say,retail/campaign/Human/HE3.cs,173,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA01, \""HE3_CAA01.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,209,1,$caanon
-Say,retail/campaign/Human/HE3.cs,209,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA06, \""HE3_CAA06.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,209,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA06, \""HE3_CAA06.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,213,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,213,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD02, \""HE3_BAD02.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,213,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD02, \""HE3_BAD02.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,217,1,$caanon
-Say,retail/campaign/Human/HE3.cs,217,3,"0, getObjectId( $caanon ), \""HE3_CAA07.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,217,3,"0, getObjectId( $caanon ), \""HE3_CAA07.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,221,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,221,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD05, \""HE3_BAD05.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,221,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD05, \""HE3_BAD05.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,225,1,$caanon
-Say,retail/campaign/Human/HE3.cs,225,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA07, \""HE3_CAA07.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,225,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA07, \""HE3_CAA07.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,229,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,229,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD06, \""HE3_BAD06.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,229,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD06, \""HE3_BAD06.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,233,1,$caanon
-Say,retail/campaign/Human/HE3.cs,233,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA08, \""HE3_CAA08.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,233,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA08, \""HE3_CAA08.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,237,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,237,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD04, \""HE3_BAD04.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,237,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD04, \""HE3_BAD04.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,241,1,$caanon
-Say,retail/campaign/Human/HE3.cs,241,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA09, \""HE3_CAA09.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,241,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA09, \""HE3_CAA09.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,245,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,245,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD08, \""HE3_BAD08.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,245,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD08, \""HE3_BAD08.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,264,1,$caanon
-Say,retail/campaign/Human/HE3.cs,264,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA02, \""HE3_CAA02.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,264,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA02, \""HE3_CAA02.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,268,1,$caanon
-Say,retail/campaign/Human/HE3.cs,268,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA03, \""HE3_CAA03.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,268,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA03, \""HE3_CAA03.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,272,1,$caanon
-Say,retail/campaign/Human/HE3.cs,272,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA04, \""HE3_CAA04.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,272,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA04, \""HE3_CAA04.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,276,1,$caanon
-Say,retail/campaign/Human/HE3.cs,276,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA05, \""HE3_CAA05.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,276,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA05, \""HE3_CAA05.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,280,1,$caanon
-Say,retail/campaign/Human/HE3.cs,280,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA06, \""HE3_CAA06.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,280,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA06, \""HE3_CAA06.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,284,1,$caanon
-Say,retail/campaign/Human/HE3.cs,284,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA07, \""HE3_CAA07.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,284,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA07, \""HE3_CAA07.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,288,1,$caanon
-Say,retail/campaign/Human/HE3.cs,288,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA08, \""HE3_CAA08.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,288,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA08, \""HE3_CAA08.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,292,1,$caanon
-Say,retail/campaign/Human/HE3.cs,292,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA09, \""HE3_CAA09.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,292,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA09, \""HE3_CAA09.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,296,1,$caanon
-Say,retail/campaign/Human/HE3.cs,296,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA10, \""HE3_CAA10.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,296,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA10, \""HE3_CAA10.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,300,1,$caanon
-Say,retail/campaign/Human/HE3.cs,300,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA10, \""HE3_CAA10.wav\"" );"", 1"
+Say,retail/campaign/Human/HE3.cs,300,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA10, \""HE3_CAA10.wav\"""
 fadeEvent,retail/campaign/Human/HE3.cs,393,6,"0, out, 2.5, 1, 1, 1"
 setDominantCamera,retail/campaign/Human/HE3.cs,394,2,"$playerId, $prometheus"
 fadeEvent,retail/campaign/Human/HE3.cs,395,6,"0, in, 1.0, 1, 1, 1"
 getObjectId,retail/campaign/Human/HE3.cs,399,1,$caanon
-Say,retail/campaign/Human/HE3.cs,399,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA12, \""HE3_CAA12.wav\"" );"", 2"
+Say,retail/campaign/Human/HE3.cs,399,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA12, \""HE3_CAA12.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,400,1,$caanon
-Say,retail/campaign/Human/HE3.cs,400,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA13, \""HE3_CAA13.wav\"" );"", 6"
+Say,retail/campaign/Human/HE3.cs,400,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA13, \""HE3_CAA13.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,401,1,$caanon
-Say,retail/campaign/Human/HE3.cs,401,4,"0, getObjectId( $caanon ), *IDSTR_HE3_LON01, \""HE3_LON01.wav\"" );"", 8"
+Say,retail/campaign/Human/HE3.cs,401,4,"0, getObjectId( $caanon ), *IDSTR_HE3_LON01, \""HE3_LON01.wav\"""
 getObjectId,retail/campaign/Human/HE3.cs,402,1,$caanon
-Say,retail/campaign/Human/HE3.cs,402,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA14, \""HE3_CAA14.wav\"" );"", 12"
+Say,retail/campaign/Human/HE3.cs,402,4,"0, getObjectId( $caanon ), *IDSTR_HE3_CAA14, \""HE3_CAA14.wav\"""
 forceToDebrief,retail/campaign/Human/HE3.cs,405,0,
-say,retail/campaign/Human/HE3.cs,480,3,"0, 1234, \""sfx_bigbeam_fire.wav\"" );"", 0.9"
-say,retail/campaign/Human/HE3.cs,481,3,"0, 1235, \""sfx_avalanche.wav\"" );"", 5.9"
+say,retail/campaign/Human/HE3.cs,480,3,"0, 1234, \""sfx_bigbeam_fire.wav\"""
+say,retail/campaign/Human/HE3.cs,481,3,"0, 1235, \""sfx_avalanche.wav\"""
 playAnimSequence,retail/campaign/Human/HE3.cs,482,3,"$hut, 0, 1.0"
 getObjectId,retail/campaign/Human/HE3.cs,483,1,$prometheus
-Say,retail/campaign/Human/HE3.cs,483,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD01, \""HE3_BAD01.wav\"" );"", 5"
+Say,retail/campaign/Human/HE3.cs,483,4,"0, getObjectId( $prometheus ), *IDSTR_HE3_BAD01, \""HE3_BAD01.wav\"""
 setPlayerCamera,retail/campaign/Human/HE3.cs,484,0,
 cameraLockFocus,retail/campaign/Human/HE3.cs,485,1,false
 order,retail/campaign/Human/HE3.cs,486,3,"$prometheus, shutdown, false"
@@ -10277,7 +10277,7 @@ getDistance,retail/training/training_fns.cs,156,2,"$playerId, %arg"
 getDistance,retail/training/training_fns.cs,163,2,"$playerId, %arg"
 getNavMarkerStatus,retail/training/training_fns.cs,165,1,%arg
 schedule,retail/training/training_fns.cs,216,2,"""playerDistanceCheck("" @%arg@"", ""@%nearing_distance@"", ""@%arrival_distance@"", ""@%stray_distance@"");"", 1 + %pause"
-say,retail/training/training_fns.cs,31,4,"0, 1234, *IDSTR_TRG_HNTRFL, \""TR_HNTRFL.WAV\"");"", %pause"
+say,retail/training/training_fns.cs,31,4,"0, 1234, *IDSTR_TRG_HNTRFL, \""TR_HNTRFL.WAV\"""
 echo,patched/3dhardwarecard.cs,21,1,"""setting up generic OpenGL"""
 flushTextureCache,patched/3dhardwarecard.cs,27,0,
 echo,patched/3dhardwarecard.cs,32,1,"""setting up Glide"""

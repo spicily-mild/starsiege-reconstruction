@@ -46,7 +46,7 @@ cloakInfo2() with no arguments,cloakInfo2,confirmed,1.000,2026-11-20,cloakInfo2,
 cloneVehicle() with no arguments,cloneVehicle,confirmed,1.000,2026-11-20,cloneVehicle,usage,"cloneVehicle(%id), returns id of clone",server
 closeMovie() with no arguments,closeMovie,confirmed,1.000,2026-11-20,closeMovie,usage,closeMovie <movObjId>,server
 "cls() with no arguments, alone on a fresh server",cls,confirmed,1.000,2026-11-20,cls,ran,(nothing printed; returned [True]),server
-CollisionDetail() with no arguments,CollisionDetail,confirmed,1.000,2026-11-20,CollisionDetail,unknown,SimShape::toggleBoundingBox: Unknown command.,server
+CollisionDetail() with no arguments,CollisionDetail,confirmed,1.000,2026-11-20,CollisionDetail,ran,SimShape::toggleBoundingBox: Unknown command.,server
 combatCamera() with no arguments,combatCamera,confirmed,1.000,2026-11-20,combatCamera,usage,FreeLookCamera: only on client,server
 componentIsInPlanetInventory() with no arguments,componentIsInPlanetInventory,confirmed,1.000,2026-11-20,componentIsInPlanetInventory,usage,"componentIsInPlanetInventory: only valid in single player, non-training",server
 confirmBox() with no arguments,confirmBox,confirmed,1.000,2026-11-20,confirmBox,usage,confirmBox: title question,server
@@ -369,7 +369,7 @@ MissionBriefEcho() with no arguments,MissionBriefEcho,confirmed,1.000,2026-11-20
 MissionBriefFlush() with no arguments,MissionBriefFlush,confirmed,1.000,2026-11-20,MissionBriefFlush,ran,(nothing printed; returned [True]),server
 MissionBriefLoad() with no arguments,MissionBriefLoad,confirmed,1.000,2026-11-20,MissionBriefLoad,ran,(nothing printed; returned [True]),server
 MissionCreateObject() with no arguments,MissionCreateObject,confirmed,1.000,2026-11-20,MissionCreateObject,usage,MissionCreateObject objtypename className arglist,server
-"missionEndConditionMet() with no arguments, alone on a fresh server",missionEndConditionMet,confirmed,1.000,2026-11-20,missionEndConditionMet,unknown,Executing missionStdLib.cs. | Executing squadActions.cs. | setAllowedItems: Unknown command. | Executing DM_Claude_R1000.cs. | Executing dm_impact.cs. | Executing multiplayerStdLib.cs. | Executing DMstdLib.cs.,server
+"missionEndConditionMet() with no arguments, alone on a fresh server",missionEndConditionMet,confirmed,1.000,2026-11-20,missionEndConditionMet,ran,Executing missionStdLib.cs. | Executing squadActions.cs. | setAllowedItems: Unknown command. | Executing DM_Claude_R1000.cs. | Executing dm_impact.cs. | Executing multiplayerStdLib.cs. | Executing DMstdLib.cs.,server
 missionLoadObjectPersist() with no arguments,missionLoadObjectPersist,confirmed,1.000,2026-11-20,missionLoadObjectPersist,usage,missionLoadObjectPersist: parentobj filename,server
 MissionLoadObjects() with no arguments,MissionLoadObjects,confirmed,1.000,2026-11-20,MissionLoadObjects,usage,MissionLoadObjects fileName.mis,server
 MissionObjectList::AddDisplayGroup() with no arguments,MissionObjectList::AddDisplayGroup,confirmed,1.000,2026-11-20,MissionObjectList::AddDisplayGroup,unknown,MissionObjectList::AddDisplayGroup: Unknown command.,server
@@ -856,8 +856,8 @@ closeMovie() with no arguments (client),closeMovie,confirmed,1.000,2026-11-21,cl
 closeMovie() with no arguments (hosted server),closeMovie,confirmed,1.000,2026-11-21,closeMovie,usage,closeMovie <movObjId>,hosted server
 cls() with no arguments (client),cls,unclear,1.000,2026-11-21,cls,not called,not called in the client: would end or change the run,client
 cls() with no arguments (hosted server),cls,unclear,1.000,2026-11-21,cls,not called,not called in the client: would end or change the run,hosted server
-CollisionDetail() with no arguments (client),CollisionDetail,confirmed,1.000,2026-11-21,CollisionDetail,unknown,SimShape::toggleBoundingBox: Unknown command.,client
-CollisionDetail() with no arguments (hosted server),CollisionDetail,confirmed,1.000,2026-11-21,CollisionDetail,unknown,SimShape::toggleBoundingBox: Unknown command.,hosted server
+CollisionDetail() with no arguments (client),CollisionDetail,confirmed,1.000,2026-11-21,CollisionDetail,ran,SimShape::toggleBoundingBox: Unknown command.,client
+CollisionDetail() with no arguments (hosted server),CollisionDetail,confirmed,1.000,2026-11-21,CollisionDetail,ran,SimShape::toggleBoundingBox: Unknown command.,hosted server
 combatCamera() with no arguments (client),combatCamera,confirmed,1.000,2026-11-21,combatCamera,hung,"the client process hung (no output for 15 s, stopped)",client
 combatCamera() with no arguments (hosted server),combatCamera,unclear,1.000,2026-11-21,combatCamera,not called,not called on this side (its server side crashed the dedicated server),hosted server
 componentIsInPlanetInventory() with no arguments (client),componentIsInPlanetInventory,confirmed,1.000,2026-11-21,componentIsInPlanetInventory,usage,"componentIsInPlanetInventory: only valid in single player, non-training",client
