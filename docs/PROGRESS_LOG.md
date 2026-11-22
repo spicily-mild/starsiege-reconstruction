@@ -3160,3 +3160,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   Its TH04 showcase (Turbo C++ 4.0J, a 2,139-byte section matched) adds nothing beyond ReC98, already noted here. One idea taken: a
   one-name-per-address lint (cheap list, multiplier), after the Ghidra prototype-conflict probe; it would have caught the four relinks
   that failed on name/signature disagreements on 2026-11-21.
+- **Multiplier 1 of 3: `scripts/name_conflicts.py`** (one name per retail address; idea from rea's Ghidra prototype-conflict probe).
+  Per swapped object, the retail address of each external (obj_externs.resolve) against the swapped definitions. Gate: the four
+  relink failures of 2026-11-21 all found (veh9 and veh10 work folders: TWO-NAMES 0x46cd58 and 0x468e78; veh4 + --new vehicle_p1d:
+  UNRESOLVED 0x47868c; tank_p2g rebuilt with the old declaration, header restored from a copy: UNRESOLVED 0x61ffec). Current tree:
+  0 unresolved, 20 TWO-NAMES (0x40e204 0x454a78 0x462f20 0x463164 0x468690 0x468950 0x469938 0x46a71c 0x46fca4 0x47b56c 0x4bbf94 0x4bc124 0x4e3504 0x4e7718 0x4e775c 0x514290 0x54cbf0 0x645938 0x671af8 0x7024d8), a cheap
+  value item. `accept_run.py` runs it and refuses --merge on UNRESOLVED; matcher.md tells agents to run it. About 1 s per run.

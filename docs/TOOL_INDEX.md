@@ -39,7 +39,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `delink_retail.py`: Stage 3 (docs/DELINK.md)
 - `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv
 - `exchange_check.py`: Check the shared exchange folder and show what is new for one project.
-- `exchange_import.py`: Take the other two projects' drops from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
+- `exchange_import.py`: Take the other projects' drops (scripting, archive, lab) from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
 - `exchange_manifest.py`: Write your project's MANIFEST.csv for the exchange folder the right way, then check the drop.
 - `export_for_agents.py`: Build the cleaned export set for the two other agents (archive, scripting)
 - `export_gaps.py`: Classify the rows of tables/function_names_retail.csv that the Ghidra retail export lacks (WORK_PACKAGES A3).
@@ -80,6 +80,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `missing_code_scan.py`: S2 missing-code scan (WORK_PACKAGES S2)
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv
+- `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts)
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
 - `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
 - `near_miss.py`: Disassembly diff of one calibration function

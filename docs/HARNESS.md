@@ -282,6 +282,10 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   its relinked address (swaps address + offset in work/m4/<stem>.obj); any address of the block counts; `pad` = the comment names the
   alignment before the function. Gate in its docstring (3 of 3 plants caught; 481 agree, 0 mismatches on 2026-11-21). Run it after a
   class run's accept, before the commit.
+- `scripts/name_conflicts.py` (2026-11-22, multiplier): one name per retail address. Per swapped object, the retail address each
+  external lands on (obj_externs.resolve) against the swapped definitions: UNRESOLVED-AFTER-SWAP (a caller uses another name than the
+  swapped definition: the relink fails) and TWO-NAMES (two names for a not-yet-swapped address: breaks when it is swapped). `--new OBJ
+  ADDR` checks a part before its swap; `accept_run.py NAME` runs it and refuses --merge on UNRESOLVED. Gate: 4 of 4 failures of 2026-11-21.
 - `scripts/delink_retail.py`: later-communal rule: a name pinned in `tools/communal_pins.txt` (address outside all swaps) is dropped
   from every swapped object that defines it without keeping it, so a pin works whichever comes first in link order. Pin the copy
   retail's callers of that object call (`xref.py`), never a name other swapped files use with another copy (`backport/traps.md`).

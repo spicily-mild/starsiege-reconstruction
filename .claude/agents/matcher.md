@@ -54,6 +54,10 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   a static ctor/dtor pair, the type descriptors and four inline virtuals; B = eye, camera, mount and shape nodes, starting with
   a copy of the Axis/Timer helper set; C = net state, pack/unpack, persist functions and the TaggedClass end block. A head or
   tail may own no data (cut anywhere) or all of the file's literals (then only the whole end part goes in).
+- **One name per address (2026-11-22):** before you report a part, run `.venv/bin/python -I scripts/name_conflicts.py --objs work/<name>
+  --list work/<name>/swaps.txt` (and `--new OBJ ADDR` for a part you have not swapped yet). An UNRESOLVED-AFTER-SWAP line means a
+  swapped caller reaches your function under another name: the relink will fail; report the caller and the name. The lead's accept
+  routine runs the same check and does not merge such a part.
 - **Real names across swapped files.** A call into a swapped file must use the real mangled name or ILINK32 reports an unresolved
   external (`Timer::getElapsed/reset`, `WeaponArray::getCount/aimAll`, `EulerF::makeMatrix`): `.venv/bin/python -I
   scripts/twin_calls.py 0xSTART SIZE` lists every call target of a range and whether it is swapped. Placeholder classes for such

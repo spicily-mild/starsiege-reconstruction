@@ -13,6 +13,8 @@ usage (repo root):
   .venv/bin/python -I scripts/accept_run.py --post          after `tools/check_state --full` passed: names_from_recon.py on the new
                                                             and changed recon .cpp files, missing_starts.py, function_starts.py
                                                             (with data_ref starts), second_tier.py, status_update.py; one line each
+Since 2026-11-22 the check also runs scripts/name_conflicts.py on the agent's objects: an UNRESOLVED-AFTER-SWAP line blocks --merge,
+TWO-NAMES lines that touch an added part are printed as warnings.
 Why the check matters: port_file.py/parallel_wrap.py print `x2`/`x3`/`x30364` and 0/1 for a part whose bytes occur several
 times in retail (Herc/Tank/Flyer twins, getClass stubs, a 1-byte ret), and a status row longer than the function (a second start
 inside it) makes a plain funcdiff show a false difference (Herc::addForce 88 B in a 104-B row), as do float constants after a function
@@ -63,6 +65,15 @@ def check(name):
         print('%s %-16s %s  %s' % (flag, stem, l.split(None, 1)[1], '; '.join(res)))
     print('accept check %s: %d added lines, %d functions, %d B compared at their swaps addresses: %s' % (
         name, len(added), nfun, nbytes, 'all 100%' if ok and added else 'NOT all 100%' if added else 'nothing to add'))
+    if added:      # one name per address (name_conflicts.py, 2026-11-22): a caller that reaches an added part's function by another name
+        stems = {os.path.basename(l.split()[0]).rsplit('.', 1)[0] for l in added}            # breaks the relink (unresolved external)
+        o = subprocess.run([PY, '-I', 'scripts/name_conflicts.py', '--objs', 'work/' + name, '--list', 'work/%s/swaps.txt' % name],
+                           capture_output=True, text=True).stdout.splitlines()
+        hit = [x for x in o if x.startswith('UNRESOLVED') or (x.startswith('TWO-NAMES') and any(st in x for st in stems))]
+        for x in hit: print('  names: ' + x[:200])
+        if any(x.startswith('UNRESOLVED') for x in hit):
+            ok = False; print('accept check %s: NOT merged: a caller uses another name for a function the parts define (fix the names first)' % name)
+        print('  ' + (o[-1] if o else 'name_conflicts: no output'))
     return added, ok
 
 def post():
