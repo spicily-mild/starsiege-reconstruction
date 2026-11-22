@@ -3339,4 +3339,8 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
   rows, manifest 11,629 entries, 290 of our files found in it); its `docs/SERVICES.md` names the wanted list as the one list.
   (4) A guard false positive met and left for the owner (STATUS pending question 2): a Python read of a protected path is
   refused when a later string in the `open()` call holds w, a, x or + (`'wanted.csv'`, `'utf-8'`).
+- **Owner, later the same day: "Question 2 answer is use retail 1.000".** Read as his confirmation of the second of the three
+  questions put to him (the other projects' exe questions: answered here, from retail 1.000; README rule 13). My reading, not his
+  words: the number refers to that list, not to STATUS pending question 2 (the guard false positive), which I had named in the
+  same message. Nothing else changed.
 
