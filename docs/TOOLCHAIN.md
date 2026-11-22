@@ -196,3 +196,15 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   So the open register/stack cases (quirks C10, C25, the BitSet16 gap) are source forms or compiler state, not flags.
 - What could still help: another BC++ 5.0x build (5.01, or a patched 5.02 bcc32) to test the same cases; Borland's own
   optimizer notes. No better public tool is known to us for this; the open cases are a small share of the remaining bytes.
+- **Other Borland releases, where they are (found 2026-11-22 through the owner's link `sites.google.com/site/es2reveng`; nothing
+  downloaded or run):** `github.com/earthsiege2/borland-cpp-ide` holds the installation directories of BC++ 4.0, 4.5, 4.52, 5.0
+  (commit 68856aab, the author's own CD), 5.02, C++Builder 5 and 6, one commit each; the Internet Archive has BC++ 5.0
+  (`bcd50r1`), C++Builder 1.0 (`borland-c-builder-professional-v-1.0-1997-cbp-10`) and C++Builder 3 (`Borland_C_Builder_Pro_V3`);
+  the site calls 5.01 "probably lost to history". **Our compiler is the stock 5.02 release:** `BCC32.EXE`, `CPP32.EXE`, `ILINK32.EXE`,
+  `TLINK32.EXE`, `CW32*.LIB`, `C0W32.OBJ`, `C0X32.OBJ`, `IMPORT32.LIB` and `CW3230*.DLL` have the same git hashes as that repository's
+  5.02 commit (e4e43fae, from WinWorld). Banner by release: BORLAND_QUIRKS T1. C++Builder 3 would be the compiler of the
+  1998-banner pre-releases and tools (`dBshow.exe`, `VT.EXE`); running a downloaded compiler needs the owner's word.
+- **How Dynamix called the compiler (Tribes `BORLAND.MAK` line 319) against how we do:** `-H=$(PCH) -Hu` on every compile and
+  every out-of-date `.cpp` of a library in ONE process; we start one process per file without `-H`. Tested on the two frame
+  blockers 2026-11-22 (`scripts/probes/multi_compile.py`): several files in one process change nothing; the `-H` options without
+  a header image change nothing; an image really in use changes one toolPlugin frame (quirk C10) and nothing in simVolumetric.

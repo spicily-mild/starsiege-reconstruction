@@ -3456,3 +3456,31 @@ No reconstruction work: 487 files, 45.526%, `tools/check_state --full` ALL CHECK
     them `matching`); 429 lie in 154 functions of 1.004 without a partner; 480 are data addresses. Gate: 332 of 338 names agree with
     the hand-made `tables/memstar_function_pairs.csv` (two rounds; the Ghidra export of 1.004 alone misses function starts, so the
     1.004 names table and the cross-build pairs are added).
+- **Owner, 2026-11-22: "Anything interesting here?" (`sites.google.com/site/es2reveng`, "EarthSiege 2 Reverse Engineered"), "Or
+  here" (`github.com/sp00nznet/earthsiege2-recomp`), "And here" (`github.com/Lost-Engines/earthsiege2-excavated`).** All three are
+  about EarthSiege 2 (Dynamix 1996), the game before Starsiege. Captured: the site's 71 pages in `data/web/es2reveng/` (text in
+  `_all_text.txt`), the READMEs and the 23 markdown files of the writeup in `data/github/es2_readmes/`; no repository cloned, no
+  binary downloaded, nothing run.
+  - *The site* lists the source file names in EarthSiege 2's asserts (about 80: `herc.cpp`, `damage.cpp`, `esquad.cpp`,
+    `volrstrm.cpp`, `ts_part.cpp`, `inc32\ts_base.h`, ...), notes on its classes (`FileRStream`, `FileRWStream`, `StreamIO`), its
+    `VOLN` volume format and its launch switches. Lineage only: names of the same studio's earlier code, no evidence about a
+    Starsiege file. The writeup counts 251 classes in its simulator (`MECH`, `ACTOR`, `HeightGrid`, `TSContext`), banner
+    `Copyright 1995`, `cw3220.DLL`, linker 2.25; it never names Starsiege, Darkstar or Tribes.
+  - **The site's Borland page is the find:** it links `github.com/earthsiege2/borland-cpp-ide` (installation directories of BC++
+    4.0, 4.5, 4.52, 5.0, 5.02, C++Builder 5 and 6, one commit each, 456 MB), the Internet Archive images of BC++ 5.0, C++Builder
+    1.0 and C++Builder 3, and `github.com/earthsiege2/ghidra-borland-demangler`; it calls 5.01 "probably lost to history". Read
+    through the GitHub API by hash and as text only: (1) our `BCC32.EXE`, `CPP32.EXE`, `ILINK32.EXE`, `TLINK32.EXE`, the runtime
+    libraries and startup objects equal that repository's 5.02 commit, so ours is the stock release; (2) the banner in each
+    release's `C0NT.ASM`: 4.52 `1994`, 5.0 `1995`, 5.02 `1996`, C++Builder 5 `1999 Inprise`: retail's `1996` is 5.02's and 5.0 is
+    ruled out; the `1998` banner of five pre-releases and of `dBshow.exe` is C++Builder 3 by inference (BORLAND_QUIRKS T1,
+    `TOOLCHAIN.md`). The linker field 2.25 is the same in a 1996 Dynamix game, so it does not tell releases apart.
+  - **A difference between Dynamix's compile and ours, found on the way (Tribes `BORLAND.MAK` line 319):** `-H=$(PCH) -Hu` on
+    every compile and all out-of-date files of a library in one compiler process; ours: one process per file, no `-H`. New
+    `scripts/probes/multi_compile.py`. On toolPlugin (C10): several files in one process (2, and the 28 before it in makefile
+    order) change nothing; the options without a header image change nothing; **a precompiled header really in use moves
+    `FlistToolButtons` from frame 0x14 to 0x1c (retail 0x54) and leaves `tbarCallback` at 0x104 (retail 0xc).** On simVolumetric
+    (the 0x74 frames) a precompiled header changes nothing. Two rounds, stopped; what the header image holds is the open variable
+    (cheap list 4a, the C10 row; `recon/notes/c10_pch_multifile_2026-11-22.txt`). The TexTable makefile has a commented
+    `PRECOMPILED_HEADER=esCore.cpp`: a developer's file name for the Starsiege side, not in retail's strings (a hint, not checked further).
+  - *The recompilation repository* lifts the EarthSiege 2 exes to native C with `pcrecomp`; recorded in
+    `docs/AFTER_RECONSTRUCTION.md` as a way to run unreconstructed code, with the Borland releases as later compilers.
