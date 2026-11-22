@@ -3198,3 +3198,9 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
   already named: 1,965 agree (272 of them only without the namespace), 41 destructors lack `~`, 399 carried 1.004 names disagree, some
   shifted by one function: a new cheap item. E.g. 0x56d534 SimTerrain::processEvent, 0x59c260 SimInputPlugin::init, 0x63ca27
   GFXRenderSpanUVS now named.
+- **github.com/morluto/rea top level looked at (owner's request, 2026-11-22):** the rest (src/, website/, plugins for AI clients,
+  native/windows/) is MCP and agent plumbing; supported-targets.md has nothing for 32-bit Borland PE. bridge/ghidra holds
+  ReaGhidraNoReturnFix.java (clears no-return flags Ghidra set wrongly, then re-disassembles and refits the callers it had truncated).
+  Checked our retail export for that fault: only 2 "Subroutine does not return" warnings in data/ghidra_export_retail, both calls to
+  ExitProcess (correct), so no caller is truncated by a false no-return flag. ReaGhidraAnalysisOptions only disables analyzers named
+  at run time. Nothing more taken from the repository.
