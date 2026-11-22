@@ -3260,3 +3260,10 @@ Tank file B with a `Vector<TMat3F>` member; new permuter passes. All in WORK_PAC
 - **Figures after the session's check:** 487 swapped files, 1,263,016 B matching (45.526%); second tier 232 functions, 65,538 B (recon
   files) and 94 twins, 4,973 B. Gate: `PREP: 0 of 487 swaps fail`, `487 recon files swapped in at once ... , 0 of them outside .reloc`,
   ALL CHECKS PASSED (work/check_full.log, 2026-11-22 11:45).
+- **Handoff, twenty-second session (2026-11-22).** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, `PREP: 0 of 487
+  swaps fail`, 487 recon files swapped in at once, 72,507 bytes differ, 0 of them outside .reloc. Figures block current
+  (`status_update.py --check`). Exchange at the handoff: the first check read `ERROR from_lab: listed but missing: Starsiegeclient.exe`
+  while the lab was writing its drop (a `.incoming` folder was there); a minute later RESULT: OK. Second import of the day: 8 changed
+  files (lab and scripting result tables; 23 archive picks for the scripting project's S-007, scripts only, nothing to triage), export
+  refreshed, `--mark`, RESULT: OK. A fix of the guard hook's false positive (`git -C recon checkout ... include/x.h` refused as another
+  project) was refused by the permission classifier as a change to a guard: left as owner question 3 in STATUS, described in HARNESS.

@@ -135,6 +135,7 @@ sha256,our_path,size,source_host,date_fetched_utc
 60f56bb31bc232cb9b7a1bc4ef16a126a8e5c0619b7f3db6379b6409fb8b9676,patches/mem.rar,132383,owner-contributed,2026-11-19
 6114cd17ed2145a1fac9da16ac3d813959ed2dfa6f39ab83ae7e5223a6ec7133,archive/DynamixStarsiege/Multiplayer/dm_cold_titan_night.ted.vol,604707,owner-contributed,2026-11-18
 614ea36496a9bfe471a74605b60ad3ae3b190dbe7c4a04c224b85eacf7bd9994,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datDrone_rb_fltb.cs,453,owner-contributed,2026-11-19
+616cc46954444d7c40e2e8e07185b941a3f910a8ae4f482aeb96e82a3f05470e,data/inbox_picks/from_archive/starsiegewin2k_us.exe,1957888,web.archive.org,2026-11-19
 61805034d7e06b67897f97202cb767257567c6bafe1c6188157df21353bca6d1,patches/5m Crash fix.zip,312,owner-contributed,2026-11-19
 6180f52f1edd0b7714286a9459947cd013d869cc6b6eb2f50635313dd9dec440,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datFlyer_tr_escape.cs,2496,owner-contributed,2026-11-19
 61ead4d264db23d15603f7e67f8aac3870488fdbb770090cc2b4893fc9a539f5,archive/DynamixStarsiege/Multiplayer/dm_avalanche.ted.vol,630725,owner-contributed,2026-11-18
@@ -147,6 +148,7 @@ sha256,our_path,size,source_host,date_fetched_utc
 69fcbaaed324743bdb97524e69c13d3f1cc3661ab784e4d7573665283920586c,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datHerc_cy_adju.cs,9152,owner-contributed,2026-11-18
 6a404289c962d014121d1b6da9e186236179ba2b6d3a39262a5b06529388b121,archive/DynamixStarsiege/Campaign/Human/hd1.cs,44380,owner-contributed,2026-11-18
 6ad8ee4697b0be7599b6db0b972aa5e3d7e8831cbcdc95de0bfd1810de636413,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datHerc_tr_apoc.cs,8856,owner-contributed,2026-11-18
+6b3f0940a6b58b844b99997be70937e14c160438e8a1b391f20be8ecde7a957e,data/inbox_picks/from_archive/StarsiegeweaponsmodNOCD.exe,2555234,owner-contributed,2026-11-19
 6c73a24f59697a9f204d96111eb9857265f37562feffd2eff386d69e058bef59,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datTank_superPred.cs,4197,owner-contributed,2026-11-18
 6cdcdd7ac3beb0459892b92d8ea42895e0ae434715f05c5eabd4ad5356fb0d1f,archive/DynamixStarsiege/Campaign/Human/he3.mis,4308,owner-contributed,2026-11-18
 6d6b45e94378770c38302a8f7540e59dde196f305796c8e07bf9ebac827cecae,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/MIB_FlyerExPack20.zip,45642,legacy.the-junkyard.net,2026-11-18
@@ -171,6 +173,7 @@ sha256,our_path,size,source_host,date_fetched_utc
 7832266d6247b6283c65eb6d7aabb4970629e8e5d8703d9c57713d0722c8d3de,archive/Starsiegewin2k_us.exe,3799164,web.archive.org,2026-11-18
 7832266d6247b6283c65eb6d7aabb4970629e8e5d8703d9c57713d0722c8d3de,data/archive/Starsiegewin2k_us.exe,3799164,legacy.the-junkyard.net,2026-11-18
 7832266d6247b6283c65eb6d7aabb4970629e8e5d8703d9c57713d0722c8d3de,data/archive/Starsiegewin2k_us.exe,3799164,web.archive.org,2026-11-18
+7915d341f60b011a6b60afc62edef1736a8c382174de384a8ab3f08284eca4de,data/inbox_picks/from_archive/Starsiege - Extras (SSP 7-1-2021).exe,142176669,owner-contributed,2026-11-18
 7bbe0c487178ffcc260fdfe8e243071287f3c2370fd5dbaa2ff173a86fc9fb18,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datTank_rb_bike.cs,6964,owner-contributed,2026-11-19
 7c4b2b64fe63e41b8cef88ebee3d6438acdae6253b27b0c08869263a438f2c28,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datDrone_tr_util.cs,1617,owner-contributed,2026-11-19
 7d80fa384f1e15b548b196a7634f9b0f96569afc9c4a0facd76f49eadd8125c9,archive/DynamixStarsiege/Scripts/master.cs,1128,download.starsiegeplayers.com,2026-11-18
@@ -234,6 +237,7 @@ b742f4f626fc34adab747fbfa6a423a4fe0b59ab8f6093b8e08151fcb2b3efac,archive/Dynamix
 b8c0b8105ed2c864c754a94a55d6605f5bdaafcb6ffd5850432be9f847b77b33,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/Prefs133.cs,644,owner-contributed,2026-11-19
 b9a7cba7dc758a7ef14864ec8746c6698e61b13c126ace40a3aa9af00dc03175,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/worlds.cs,16268,owner-contributed,2026-11-19
 bab4913e1ed348927d0cc1fab029905f20cad00bb15349b7e2c039091a3630d4,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datHerc_mg_exec.cs,7497,owner-contributed,2026-11-18
+bb8ddd71677575c9b9f7691db23fbb454bea77351cc271005b15e18ce279a638,data/inbox_picks/from_archive/starsiege_complete.exe,548891535,owner-contributed,2026-11-19
 bcb3f2f49f53db010b48a225821d0591c386b7e53b1c6128c5e38d85a66d2128,archive/DynamixStarsiege/Scripts/defaultvehicles.cs,4999,owner-contributed,2026-11-19
 bcb3f2f49f53db010b48a225821d0591c386b7e53b1c6128c5e38d85a66d2128,patches/out/added/s1000_1004_uk/files/multiplayer_defaultVehicles.cs,4999,owner-contributed,2026-11-19
 bcb3f2f49f53db010b48a225821d0591c386b7e53b1c6128c5e38d85a66d2128,patches/out/added/s1000_1004_usa/files/multiplayer_defaultVehicles.cs,4999,owner-contributed,2026-11-19
@@ -328,12 +332,14 @@ f65533f350c26b448d779a46738d09169eb5437f1209abc6b483828d519a0373,archive/STARSIE
 f907196320cc1d9ea6a0e9487823c1d9bd1d335937d28f01caff4d36a3400c30,archive/DynamixStarsiege/Campaign/Human/he2.cs,9825,owner-contributed,2026-11-18
 f934fb28ed43543eaf5903f63aec76d6de23f253cacb94294cde838b8c1c5df6,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datDrone_rb_ammo.cs,463,owner-contributed,2026-11-19
 f97bb13d6dece19809993968d3985c71f908a3d0b902b731cdfe963f9a9fbc20,archive/DynamixStarsiege/Campaign/Cybrid (Advanced)/ca1.cs,9202,owner-contributed,2026-11-18
+fb3b4e264a4bcb4194a12b1be339837008f9b6f2918356c84336f77419896e9c,data/inbox_picks/from_archive/starsiege_v1004b.exe,338293103,owner-contributed,2026-11-19
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,archive/s1003to1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,data/archive/s1003to1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,data/archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,patches/s1003_1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,patches/s1003_1004_usa.exe,665876,web.archive.org,2026-11-18
+fc849b2b883451c408f43c2c9c4274ce8daef9852eb1c55143bc9b05645c3a62,data/inbox_picks/from_archive/tribesdemo.exe,26160757,www.the-flet.com,2026-11-18
 fcb7014dc6e91dc1dc6c83afb67205c4eedd919ef62091f1c73efabd8828193a,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datFlyer_kn_drop.cs,2811,owner-contributed,2026-11-19
 fda763a6ea0d5c989dfee08258493aae6e60780b61dced397c621434ce9d3840,archive/DynamixStarsiege/Campaign/Cybrid (Advanced)/cc2.cs,24870,owner-contributed,2026-11-18
 fdeebda02efe4637250d92d99f29f8fdba1acde359126e44b82b8975e1dac6e3,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/addrBook.zip,516,legacy.the-junkyard.net,2026-11-18
