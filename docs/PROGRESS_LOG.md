@@ -3757,3 +3757,12 @@ what had come in since and what that one missed. Everything below was measured o
   getCapacity / setLevel / packRecord / write (TWO-NAMES with the shield parts) in six Vehicle files, and swapped p3, p8, p10:
   check_state --full ALL CHECKS PASSED, 548 files, 46.915%. Names are guesses (0.3-0.5; ShieldState from the scripting tables).
   Quirks C55-C58. Still to rename when their callers swap: sub_46565c, sub_4662f8, sub_466438, sub_466b74, C04/C10 (report).
+- **joinDelegate blocker re-checked (lead, 2026-11-23): row was stale, p4 parked at the stop rule.** joinDelegate_p1-p3 are swapped since
+  c4d1bd2 (wave 2 check B). Only p4 (onDialogPush 0x537844, 188 B, exact) is out: its inline `new GuiPlayerScrollList` defines the vtable
+  communal `@SimGui@GuiPlayerScrollList@3`. Retail's vtable from the RTTI table: slots 0x6d4d8c (`mov [ebx],0x6d4d8c` at 0x537888), our
+  object stores symbol+0xc (objdis), so the symbol is 0x6d4d80 (tpid 0x4c88b8 at 0x6d4d80, then two zero dwords). Pin 0x6d4d80 with and
+  without the descriptor pin `@$xt$26SimGui@GuiPlayerScrollList 4c88b8`: stage 3 relink identical outside .reloc, but the M4+ link (549
+  swaps) crashes ILINK32 (`Assertion failed: lsegs [seg] at "IMPORT.CPP", line 1565`, as in DELINK.md's rejected drop rules). Restored
+  pins and swaps; blockers.csv row now names p4 and the crash (a toolchain question). ESShapeInstance briefed for the next class run:
+  file 0x4bbed8 (first ctor) - 0x4bd620 (ESPalette's file starts; GuiBitmapCtrl twin swapped at 0x4be338); 0x4bbaf0-0x4bbed8 (Vector
+  triples) is the previous file's tail (SimDebrisCloud type-descriptor block 0x4bbaf0).
