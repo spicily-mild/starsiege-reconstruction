@@ -587,3 +587,8 @@ recon/program/code/guiServerInfo_p2.cpp 4fb21c 6da3c8
 recon/program/code/guiServerInfo_p3.cpp 4fada0
 recon/program/code/guiScoreList.cpp 4fe114 6dab80
 recon/program/code/guiIRCView.cpp 4c4034 6ce864
+recon/program/code/actionCoordinator_p1.cpp 45915c 6bac10
+recon/program/code/actionCoordinator_p4.cpp 45990c
+recon/program/code/actionCoordinator_p5.cpp 459b98
+recon/program/code/actionCoordinator_p6.cpp 45a5e8 6bb134
+recon/program/code/actionCoordinator_p7.cpp 45a894

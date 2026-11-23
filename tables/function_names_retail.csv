@@ -1398,7 +1398,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x459218,136,,,,0x45b9dc,gap [size 136/136],
 0x4592a0,8,ActionCoordinator::onAdd,carried:vtable-sibling,75,0x45ba64,vtable ActionCoordinator#13 [same-size],ActionCoordinator#13
 0x4592a8,56,setConsoleEnabled,carried:code-analysis,70,0x45ba6c,strings,
-0x4592e0,28,,,,,,ActionCoordinator#18
+0x4592e0,20,,,,,,ActionCoordinator#18
+0x4592f4,0,,start:extra,,,,
 0x4592fc,444,,,,,,
 0x4594b8,168,,start:status,,,,
 0x459560,496,,,,,,
@@ -5064,7 +5065,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x508d80,212,Hud::HudLayout::write,carried:vtable-override,80,0x50d510,vtable Hud::HudLayout#1 [same-size],Hud::HudLayout#1
 0x508e54,268,Hud::HudLayout::read,carried:vtable-override,80,0x50d5e4,vtable Hud::HudLayout#0 [same-size],Hud::HudLayout#0
 0x508f60,72,,,,,,
-0x508fa8,20,,,,,,
+0x508fa8,16,,,,,,
+0x508fb8,4,,start:status,,,,
 0x508fbc,88,,,,,,
 0x509014,40,,start:status,,,,
 0x50903c,112,,,,,,

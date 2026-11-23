@@ -1175,3 +1175,34 @@ addr,name,confidence,evidence
 0x4c4b6c,SimGui::GuiIRCListBox::onRender,20,"draft, not exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use"
 0x4c4fe0,SimGui::GuiIRCPeopleListBox::onRightMouseUp,20,"draft, not exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use"
 0x4c53c8,SimGui::GuiIRCChannelListBox::onRightMouseUp,30,exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use
+0x45915c,chatSendDelayed,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x459198,chatSendB,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4591d0,chatSendC,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45920c,ActionCoordinator::find,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x459218,ActionCoordinator::ActionCoordinator,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4592a0,ActionCoordinator::onAdd,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4592a8,setConsoleEnabled,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4592e0,ActionCoordinator::onDeleteNotify,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4592f4,ActionCoordinator::clearRespawn,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4592fc,ActionCoordinator::start,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x459940,ActionCoordinator::processEvent,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x459b98,ActionCoordinator::endPlaybackIfPlaying,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x459be8,ActionCoordinator::onSimActionEvent,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x45a5e8,ActionCoordinator::mapActions,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45a728,ActionCoordinator::unmapActions,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45a7d0,ActionCoordinator::pushActionMap,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45a894,ActionCoordinator::popActionMap,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45a8e8,ActionCoordinator::createCameras,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x45aa5c,ActionCoordinator::deleteCameras,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45aabc,ActionCoordinator::getFade,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x45abe8,ActionCoordinator::chatFlooded,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45ad30,FadeEvent::getClass,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45ad38,FadeEvent::pack,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45adb4,FadeEvent::unpack,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x45ae44,CameraLockFocusEvent::getClass,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45ae4c,CameraLockFocusEvent::pack,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45ae60,CameraLockFocusEvent::unpack,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x45aebc,ActionCoordinator::onRemove,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x4594b8,ActionCoordinator::stop,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x459560,ActionCoordinator::onGameStart,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x459750,ActionCoordinator::onGameResume,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use

@@ -4071,3 +4071,26 @@ answered that the asker has not closed. A table is imported from the project tha
 **Owner, the same day, on the two readings put to him** (a new kind of export file that carries findings or our own tools needs no OK;
 the sharing rule is not written into the exchange README, which holds the rules for all four): "Confirmed". The oversized brief
 (item 2 f above) is now a multiplier row of WORK_PACKAGES §4a.
+
+## 2026-11-23, thirty-first session: queue fix, lab drops read, nine test proposals, ActionCoordinator (579 -> 584 files, 48.200% -> 48.280%)
+- **class_queue.py** (cheap list, multiplier): the rows inside 0x4c598c-0x4cac64 (8-byte stubs, one per GUI class, and the Borland type
+  descriptors) are left out of every count and range; the run inside the Herc float file is shown under that name. GUI ranges now start
+  at their own code. Shown by: `python3 -I scripts/class_queue.py --top 14`.
+- **X1**: the lab's drops of 2026-11-23 read and marked. R-038 parts 1-3 recorded (`SCRIPT_FACTS_FROM_RECON.md` §14: a script can define
+  a vehicle mid-mission; a vehicle made before keeps its speed and reads the new name; a 1.003r client hangs on an id it never defined,
+  `AFTER_RECONSTRUCTION.md` §3b). R-032 (b) corrects our short-stream fact (shortened Tank records ARE created; open: why Hercs not).
+- **Nine test proposals to the lab on the owner's word** ("Propose any tests you think will help any of our projects to the lab"):
+  R-039 chat flood guard (new §16), R-040 the untested AI score terms, R-041 R-038 follow-ups, R-042 firing arc on three exes,
+  R-043 `<V name>`, R-044 `Control::getValue` with two arguments, R-045 mines on 1.000, R-046 archive missions on 1.000, R-047 what the
+  ActionCoordinator file says the client does (Ctrl-E/Ctrl-F cameras, `hudLayout.prf`, `$Gui::ResumeNoFade`).
+- **ActionCoordinator class run** (agent actcoord, sonnet; report `recon/notes/reports/actcoord_2026-11-23.md`). The 1999 file is
+  0x45915c-0x45bb1c (three chat helpers and `find` before the constructor; the HUD type descriptors and inline destructors to 0x45bb1c are
+  communals it needs for a `dynamic_cast`). 33 functions written, names guesses (0.2-0.4) but onAdd and setConsoleEnabled. In the relink:
+  p1 (head 0x45915c-0x459750, 12 functions, data 0x6bac10), p4, p5, p6, p7: 17 functions, 2,222 B.
+  What retail shows: `mapActions` tests the ADDRESS of an inline function (`if (isConsoleEnabled)` without parentheses), so Ctrl-E and Ctrl-F
+  are always mapped; the drop-pod parameter event carries a Point3F and three values; the chat flood guard reads three `$chat::` variables.
+  The lead's one look (three functions, one try each, quirk C70): `start`, `onGameResume`, `processEvent` exact; that freed the head part.
+  The agent's bounded second round moved onSimActionEvent 91.9% -> 95.2% only (`tables/blockers.csv`: 1,913 exact bytes wait for it).
+  Lead rename: `guiActionList.h` Object275/sceneOf/fn45a728 -> ActionCoordinator::find/unmapActions. Open stand-ins for later swaps: the report.
+- **A Python segfault in the prep step** of the first full check after the head part (`dmesg`: python segfault, "likely on CPU 13"); the
+  second run of the same state passed. Kept: `work/prep_segfault_2026-11-23.log` (not backed up; the dmesg line is quoted here).

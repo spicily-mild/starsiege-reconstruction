@@ -1,10 +1,10 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-23, end of the thirtieth session: third review (plans, tools, skills, the last session); relink unchanged, 579 files).**
+**State (2026-11-23, thirty-first session: queue fix, lab drops read, nine test proposals, ActionCoordinator; relink 584 files).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
-This session (PROGRESS_LOG "thirtieth session"): where sessions spend tokens, measured (`scripts/session_review.py`); the session start hid the second open request (fixed);
-findings go out unprompted (owner); L-011 answered (`SCRIPT_FACTS` §15); R-030, R-034..R-037 closed; the Dynamix-binaries index tool is now `toolbin_index.py`.
-Before it (twenty-ninth): R-032 closed, GuiIRCView whole, hudManager p1-p6, quirk O3b; 47.961% -> 48.200%.
+This session (PROGRESS_LOG "thirty-first session"): `class_queue.py` fixed (type-descriptor block, Herc float row); R-038 parts 1-3 and
+R-032 (b) recorded; R-039..R-047 proposed to the lab (owner's word); ActionCoordinator file: 17 functions swapped (p1 head, p4-p7), quirk C70; 48.200% -> 48.280%.
+Before it (thirtieth): third review; token measure; share-freely rule; L-011 answered.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit, and the context is the cost** (measured: reading the conversation again on every request was 61% to 81% of the last five long sessions).
@@ -13,39 +13,39 @@ goes to ONE agent (fresh context). A two-minute check runs in the foreground unl
 File-loss risks come before tokens. An agent's token use shows only on the owner's usage page.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 578 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 17:13, 579 swapped files): PASS, identical outside .reloc
-- from source: 579 files: 1336382 B = 48.17% of game code, 190389 B = 45.46% of game data from source
-- status table: functions: functional 67, lib 701, matching 7766, unstarted 6325
-- status table: BYTES matching: 1337204 of 2774280 reconstructable (48.200%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 583 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-23 18:31, 584 swapped files): PASS, identical outside .reloc
+- from source: 584 files: 1338604 B = 48.25% of game code, 190613 B = 45.51% of game data from source
+- status table: functions: functional 67, lib 701, matching 7782, unstarted 6309
+- status table: BYTES matching: 1339432 of 2774280 reconstructable (48.280%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 279 functions, 77820 B; twins (same shape) 79 functions, 4235 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 289 functions, 79712 B; twins (same shape) 78 functions, 4218 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
-**Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
+**Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then (2026-11-23: a Python segfault in prep, the re-run passed). Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`, never cut since 2026-11-23). FIRST: the drops of 2026-11-23 are imported but NOT read and not marked:
-   the lab's FINDINGS on R-038 (parts 1-3), R-029 (server half), R-031 (a) still open, `from_lab/l007/` (its `.mis` tests of our tool), the archive's changed SERVICES and answers.
-   Read them, correct `SCRIPT_FACTS` where a test disproves it, close our rows, then `exchange_check.py ... --mark`. L-007: container, vehicles and the classes already run are done
-   (`MIS_FORMAT.md`); the other classes (SimTrigger ...) and the traces setChannel, isSafe, whole-squad order come with their class runs. A-007: `pe_triage.py` on each Dynamix exe as the picks land.
+0. **X1 requests of the other three** (open ones: `session_start.py`, never cut since 2026-11-23). The drops of 2026-11-23 are read and marked. Open with the lab: R-018, R-020, R-029,
+   R-031 (a), R-033, R-038 (4), and the proposals R-039..R-047 (answers correct `SCRIPT_FACTS` §13, §14, §16). Ours to work out: why a shortened Tank record is created and a shortened
+   Herc record is not (§14, R-032 (b)). L-007: container, vehicles and the classes already run are done (`MIS_FORMAT.md`); the other classes (SimTrigger ...) and the traces setChannel,
+   isSafe, whole-squad order come with their class runs. A-007: `pe_triage.py` on each Dynamix exe as the picks land.
    Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011. A finding another project may need: a note, sent without asking (owner, 2026-11-23).
 1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
-   `class_queue.py` (skip its two mislabelled rows: WORK_PACKAGES §4a), `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
+   `class_queue.py`, `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). What is done, per file: `tables/class_runs.csv`; what waits: `tables/blockers.csv`.
    Next: the queue as `session_start.py` prints it, after a look at each run's bounds (a brief with far more functions than the queue's count runs into a shared block: cut it to
-   its core, as for GuiIRCView (§4a); a Tribes name on a neighbour means there may be a Tribes file to port). GuiIRCListBox waits on onRender. Later or blocked: the Herc float file
+   its core, as for GuiIRCView (§4a); a Tribes name on a neighbour means there may be a Tribes file to port). GuiIRCListBox waits on onRender, ActionCoordinator's middle on onSimActionEvent (needs a `VehicleCreateRequestEvent` constructor with the address in `PlayerManager.h`: headers). Later or blocked: the Herc float file
    0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
    `applyList`), simVolumetric and simGuiFancyList (source matters by `scripts/probes/source_check.py`: test every spelling against retail AND the 5.3 pre-releases). toolPlugin is closed (`functional`). A stuck function: skill "When a function is stuck".
 3. **TW twin integration:** paused as separate runs (28 B per class-A run); twins go in through class runs (brief "Twin code").
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
-5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them. Multipliers now: the class_queue mislabels;
-   (GUI tail literals: done 2026-11-23, quirk O3b); type-descriptor pins straight from the RTTI table (find_pins finds them by bytes only). T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
+5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them. Multipliers now: (class_queue mislabels and GUI tail literals: done 2026-11-23);
+   type-descriptor pins straight from the RTTI table (find_pins finds them by bytes only). T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
 6. **Z1 end state** when the owner says so. Filler: B3 back-ports (one Tribes file left: MainPlayerManager).
 
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.

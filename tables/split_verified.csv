@@ -69,6 +69,11 @@ recon/program/code/staticShape_p3c.cpp,staticShape_p3c.obj,0x4570f0,0x457518,,,1
 recon/program/code/staticInterior.cpp,staticInterior.obj,0x457854,0x4587a8,0x6ba62c,0x6ba870,2
 recon/program/code/oneShotScoper_p1.cpp,oneShotScoper_p1.obj,0x4588f0,0x458a40,,,1
 recon/program/code/oneShotScoper_p2.cpp,oneShotScoper_p2.obj,0x458a48,0x458a80,,,1
+recon/program/code/actionCoordinator_p1.cpp,actionCoordinator_p1.obj,0x45915c,0x459750,0x6bac10,0x6bacbc,2
+recon/program/code/actionCoordinator_p4.cpp,actionCoordinator_p4.obj,0x45990c,0x459940,,,1
+recon/program/code/actionCoordinator_p5.cpp,actionCoordinator_p5.obj,0x459b98,0x459be8,,,1
+recon/program/code/actionCoordinator_p6.cpp,actionCoordinator_p6.obj,0x45a5e8,0x45a7d0,0x6bb134,0x6bb168,1
+recon/program/code/actionCoordinator_p7.cpp,actionCoordinator_p7.obj,0x45a894,0x45a8e8,,,1
 recon/twins/int/code/DustManager_45c3a8.cpp,DustManager_45c3a8.obj,0x45c3a8,0x45c3d0,,,1
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
 recon/program/code/esCSDelegate_p3.cpp,esCSDelegate_p3.obj,0x460350,0x460454,,,1

@@ -78,7 +78,16 @@ addr,size,source,file,symbol
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x457074,113,recon,staticShape_p3,@StaticShape@processArguments$qqrippxc
 0x4570e8,6,recon,staticShape_p3,@StaticShape@version$qqrv
-0x4592e0,17,twin,job12,J12Ci::onDeleteNotify
+0x459750,441,recon,actionCoordinator,@ActionCoordinator@onGameResume$qqrv
+0x459940,600,recon,actionCoordinator,@ActionCoordinator@processEvent$qqrpx8SimEvent
+0x45a7d0,193,recon,actionCoordinator,@ActionCoordinator@pushActionMap$qqrv
+0x45aa5c,93,recon,actionCoordinator,@ActionCoordinator@deleteCameras$qqrv
+0x45abe8,325,recon,actionCoordinator,@ActionCoordinator@chatFlooded$qqrv
+0x45ad30,6,recon,actionCoordinator,@FadeEvent@getClass$qqrv
+0x45ad38,121,recon,actionCoordinator,@FadeEvent@pack$qqrp10SimManagerp16Net@PacketStreamp9BitStre
+0x45ae44,6,recon,actionCoordinator,@CameraLockFocusEvent@getClass$qqrv
+0x45ae4c,17,recon,actionCoordinator,@CameraLockFocusEvent@pack$qqrp10SimManagerp16Net@PacketStre
+0x45ae60,90,recon,actionCoordinator,@CameraLockFocusEvent@unpack$qqrp10SimManagerp16Net@PacketSt
 0x45bc90,19,twin,job08,DustManager_g::onRemove
 0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
 0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
