@@ -22,7 +22,7 @@ JSON node: {"header": "SIMG" | "#268", "class": name or "?", "version": n, "chil
 To add an object, copy a node of the same class (e.g. a HERC from another mission) into a group's "children".
 Part 2 (2026-11-22): StaticShape, Turret (Euler form) and SimMarker, SimDropPoint, ESNavMarker (matrix form) also get "place":
 {"kind", "position": [x, y, z], "rotation": [x, y, z] radians | "matrix": 9 floats, rows}; build writes "place" back over those
-bytes of "data", so editing the position there moves the object. Herc, Tank, Flyer get "vehicle": {vehicle_id, position, heading (radians), skin, pilot, veh_file}, read from the LZH-compressed
+bytes of "data", so editing the position there moves the object. Herc, Tank, Flyer get "vehicle": {vehicle_id, script_class, position, heading (radians), skin, pilot, veh_file}, read from the LZH-compressed
 Vehicle record (Vehicle::read 0x481388, version 6); "pilot" is the pilot id (Vehicle::loadAIData 0x47b0bc: 1-15 the stock
 DatPilot ids, others a Pilot the mission's .cs defines, -1 none); build re-encodes only an edited vehicle.
 SimVolume and SimTerrain get "file" (the volume file, e.g. Mars.Sim.vol; the terrain's .ted file); build writes it back.
@@ -33,6 +33,9 @@ Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
 byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.py.
+2026-11-23 (S-016): the vehicle field script_class (it was skipped as "empty in every retail file": wrong, the vehicle
+data is LZH-compressed): 778 unique .mis under data/, 3,044 vehicle records, 1,452 with a class (144 distinct); 186 vehicles of
+HA1/HB1/CC1/DM_Moonstrike: unchanged round trip identical 186, an edited class reads back with the other fields equal 186.
 """
 import sys, os, json, struct, csv
 
@@ -131,7 +134,7 @@ def vehicle_split(plain):
     if len(p) < 0x18 or p[0x14] != 6: return None
     try:
         cnt = p[0x16]; q = 0x17 + 2 * cnt + 3 + 4          # mount ids (u16), three flag bytes, an int
-        nl = p[q]; q += 1 + nl                             # a u8-length string (empty in every retail file)
+        nl = p[q]; cls = p[q + 1:q + 1 + nl].decode('latin-1'); q += 1 + nl   # the script class (+0x338, editor field "Script Class:")
         nw = p[q]; q += 1 + nw                             # weapon selection: u8 count, a byte each
         head_end = q
         pos = list(struct.unpack_from('<3f', p, q)); hdg = struct.unpack_from('<f', p, q + 12)[0]; q += 16
@@ -145,11 +148,14 @@ def vehicle_split(plain):
         if q > len(p): return None
     except (IndexError, struct.error):
         return None
-    f = {'vehicle_id': p[0x15], 'position': pos, 'heading': hdg, 'skin': skin, 'pilot': pilot, 'veh_file': s2}
+    f = {'vehicle_id': p[0x15], 'script_class': cls, 'position': pos, 'heading': hdg, 'skin': skin, 'pilot': pilot, 'veh_file': s2}
     return p[:head_end], p[head_end + 16:mid_end], f, p[q:]
 
 def vehicle_join(head, mid, f, tail):
     out = bytearray(head); out[0x15] = f['vehicle_id']
+    if 'script_class' in f:                                  # u8 length + bytes after the mount ids, three flag bytes and an int
+        q = 0x17 + 2 * out[0x16] + 3 + 4; nl = out[q]; c = f['script_class'].encode('latin-1'); assert len(c) < 256
+        out[q:q + 1 + nl] = bytes([len(c)]) + c
     out += struct.pack('<3ff', *f['position'], f['heading']) + mid
     if f['skin'] is None: out += b'\0'
     else: s = f['skin'].encode('latin-1'); out += b'\1' + struct.pack('<i', len(s)) + s

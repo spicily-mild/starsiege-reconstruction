@@ -3805,3 +3805,14 @@ what had come in since and what that one missed. Everything below was measured o
   rule (both ctors wait: they emit the vtables). Open (agent requests): recruitDelegate_p.h / hostDelegate.cpp call `GuiActiveArray_hd::setMode`
   = GuiActiveArray::setNumCols 0x4f639c (rename when hostDelegate's caller part swaps); vehCustController_p.h has empty GuiActiveArray /
   GuiFireChainController stubs. Names guesses 0.3-0.4. Quirks C64-C65.
+- **Exchange pass (lead, 2026-11-23).** New for us: S-016 (scripting), A-008 (archive); lab FINDINGS answer R-029 in part (server half:
+  a `mis_tool.py`-built `.mis` loads on 1.000/1.003r, the moved interior stands where the file says, a sensorable-0 interior reports
+  object type 2060 against 22060; in-play half needs a player); R-029 marked partly. **S-016 answered from byte-exact code:** the
+  vehicle's "Script Class:" (IDCOMEDIT_ITG_CLASSNAME 0xf6951, Vehicle::inspectRead 0x46d6c4 -> Vehicle +0x338) is persisted by
+  Vehicle::write 0x48194c (u8 length + text after the mount ids, three flags and an int); handler lookup Vehicle::findScriptFn 0x4782a4:
+  object name, then script class, then the bare `vehicle::onX`, no group walk. The scripting project missed the classes because
+  vehicle records are LZH-compressed; measured over 778 unique .mis: 3,044 vehicle records, 1,452 with a class, 144 distinct (HA1
+  convoy/patrolA/patrolB/rebel, HB1 impPatrol1-5, CC1 human/transport). `mis_tool.py` got the field `script_class` (its old comment
+  "empty in every retail file" was wrong); gate kept 75/75 SAME, class edit round trip 186/186. A-008 (Clickteam Install Creator
+  installer): noted, waits on the owner (only third-party readers exist; we run only downloaded compilers). Imported the changed
+  tables (table lint 0 bad); exported; check --mark RESULT: OK.
