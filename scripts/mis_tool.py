@@ -349,7 +349,8 @@ def main(a):
             count(sp['objects'])
             vt, vbad = vehicle_canonical(sp['objects'])   # every vehicle stream must be what the encoder writes for its record
             if n[0] == 0:                                  # not an object stream (a text file read whole as "trailer")
-                bad += 1; print('NOT A MISSION  %s  (no object read: a text mission (Tribes), or a truncated object stream)' % f); continue
+                why = 'a Tribes text mission, not Starsiege' if d[:2] == b'//' else 'no object read: a truncated or foreign object stream'
+                bad += 1; print('NOT A MISSION  %s  (%s)' % (f, why)); continue
             bad += (not same) or vbad > 0
             print('%s  %s  objects %d  trailer %d B  vehicles %d, non-canonical streams %d' % (
                   'DIFF' if not same else ('NONCANON' if vbad else 'SAME'), f,

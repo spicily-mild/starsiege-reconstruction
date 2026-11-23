@@ -1,4 +1,5 @@
-"""Walk a Starsiege .rec file (untimed / frame-stepped format), per the 1.004 code:
+"""Walk a Starsiege .rec file (frame-stepped format; Starsiege files only, Tribes is reference), first read in the 1.004 code, checked
+against retail 1.000 (the 1.004 exe's recording tools are known to be broken, owner 2026-11-23; files of different versions differ):
   header: u32 managerId, u32 ownId
   records: u8 type
      0xFF: u16 len (0xFFFF = end), len bytes of packet (BitStream)
@@ -14,8 +15,8 @@
               9 = chat message (0x55D070): u32,u32,u8,u32, u32 n + n bytes, u32 n + n bytes, u8 f; f: 4+12
 Reconstruction from the binary, not original code.
 2026-11-23 (owner: make the .rec tools solid): client-1 kind 8 = a camera kind with no state (retail processRecorderStream 0x41a0c8 has
-no case 8; the writer puts the kind byte only: 73,072 such records in the corpus); the timed layout (u32 ms before each record, u32
-FFFFFFFF at the end) is read too, though retail 1.000 cannot write it (mode flag 0x714338 = 1 in the file, no code writes it); a
+no case 8; the writer puts the kind byte only: 73,072 such records in the corpus); a timed layout (u32 ms before each record) is
+refused as not Starsiege: retail 1.000 cannot write it (mode flag 0x714338 = 1 in the file, no code writes it); Tribes recordings use it; a
 control block (kind 4.1) is sized per record (5 floats Herc/Tank, 8 Flyer) by what follows it (vehicle='auto', the default).
 GATE (2026-11-23): 71 distinct .rec held (data/, the archive's picks): 15 are Tribes recordings (trorbs.zip), not Starsiege; of the 56
 Starsiege ones 55 walk to their end byte for byte (V 001.000r 16, V 000.147r-0.305r 39), 1 stops: Daves_Example.rec of the Oct 1998
@@ -94,6 +95,9 @@ def walk(d, verbose=False, vehicle='auto', packets=None, timed=None):
     record, u32 FFFFFFFF ends it); TIMED None = decide from the first record. -> dict(stop, pos, size, stats, frames, ...)"""
     mgr, own = struct.unpack_from('<II', d, 0)
     if timed is None: timed = len(d) > 8 and d[8] not in (0xFF, 0xFE, 1)
+    if timed:                                  # Starsiege-only tool (owner, 2026-11-23): retail 1.000 never writes the timed layout
+        return dict(stop='not a Starsiege recording: timed layout (Tribes recordings use it; Starsiege 1.000 cannot write it)',
+                    stats=collections.Counter(), frames=0, timed=True, version=None)
     _MODE.clear(); _MODE['timed'] = timed
     p = 8; frames = 0; stats = collections.Counter(); last = None; tm = 0
     while p < len(d):
@@ -117,8 +121,10 @@ def walk(d, verbose=False, vehicle='auto', packets=None, timed=None):
         else:
             return dict(stop=f'unknown type 0x{t:02x} at 0x{p-1:x}', stats=stats, frames=frames, last=last, timed=timed)
         last = p
+    i = d.find(b'V 0', 8, 8 + 300)              # the protocol version of the kind-1 record: files of different versions differ
+    ver = d[i:i + 10].decode('latin-1') if i >= 0 else None
     return dict(stop='eof' if p >= len(d) else 'end marker', pos=p, size=len(d), stats=stats, frames=frames, header=(mgr, own),
-                timed=timed, time_ms=tm if timed else None)
+                timed=False, version=ver)
 
 if __name__ == '__main__':
     for fn in sys.argv[1:]:

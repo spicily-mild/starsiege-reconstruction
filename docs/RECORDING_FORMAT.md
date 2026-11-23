@@ -157,3 +157,12 @@ Ids 259–261, 263, 266, 268 and 273 belong to classes whose registration isn't 
   byte for byte (16 `V 001.000r`, 39 `V 000.147r`-`0.305r`); `Daves_Example.rec` (Oct 1998 pick) has a pre-release layout (its kind 1
   carries 3 floats and no version text). Events: 99 of 67,230 packets fail, for event types without an unpacker yet (0x41d, 0x429,
   0x436, 0x476, 0x47e, 0x41e; Darkstar numbering: 0x400 + the SimEvent type, so 0x421 is RemoteCreateEvent) and RemoteCreateEvent.
+
+## Versions (owner, 2026-11-23)
+- "Files recorded under different versions of starsiege are known to work differently, and the final dev release of the game (1.004)
+  is known to have broken .rec tools included in the game." The tools here follow retail 1.000: `ssnet.py` reads its text tables from
+  the 1.000 exe (frequency table 0x6e928c, char-type table 0x71c592; the 1.004 tables are the same bytes), and recordings for tests
+  are asked on 1.000 (lab R-033). Protocol versions in the held Starsiege corpus: `V 001.000r` 16, `V 000.304r` 12, `V 000.215r` 7,
+  `V 000.249r` 7, `V 000.305r` 4, `V 000.230r` 4, `V 000.147r` 3, `V 000.263r` 2 (walker results per file: the walk is the same for
+  all; which events differ by version is not measured yet). 1.000 plays only its own version unless `$playOldRecording` is set.
+- Tools are Starsiege-only; Tribes recordings (timed layout) are refused, Tribes source is reference.

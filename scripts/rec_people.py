@@ -3,7 +3,7 @@
 register (request A-005, 2026-11-22).
 
 usage (repo root): python3 -I scripts/rec_people.py EXE OUT.csv FILE.rec [...]
-  EXE   a 1.004 exe (the Huffman tables ssnet.py reads are at 1.004 addresses), e.g. data/archive/Starsiege_1004.exe
+  EXE   the retail 1.000 exe (data/builds/Starsiege_1000_retail.exe; ssnet.py also takes a 1.004 exe, same tables)
 One row per event that carries a name or a text: file, sha256, frame, offset (of the packet in the file), event (PlayerAddEvent,
 PlayerInfoEvent, ChatEvent, GameInfoEvent, ServerPriorityMessageEvent, SimCameraOrbitKilledByEvent), player (id), name, squad
 (the second string of the player events: a squad tag, often a URL), team, text, readable (n: a control character other than a line end or a final NUL;

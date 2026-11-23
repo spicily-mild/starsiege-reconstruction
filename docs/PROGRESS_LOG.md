@@ -3874,3 +3874,11 @@ what had come in since and what that one missed. Everything below was measured o
     1.000, an old-version playback with and without $playOldRecording; R-020 still wanted); the reader (parse_recording2, ssnet, ssbits)
     exported to the lab. Next for .rec: unpackers for event types 0x41d 0x429 0x436 0x476 0x47e 0x41e from retail code, then the ghost
     section (each ghosted class's unpackUpdate, with the class runs).
+- **Recording tools on retail 1.000, Starsiege only (lead, 2026-11-23; owner: "keep the tool focused on starsiege files, use any relevant
+  tools from Tribes for reference still"; "files recorded under different versions of starsiege are known to work differently, and the
+  final dev release of the game (1.004) is know to have broken .rec tools included in the game").** ssnet.py reads its Huffman tables
+  from the exe it is given, retail 1.000 first (frequency table 0x6e928c, loaded by HuffmanProcessor::buildTables 0x55bee4; char-type
+  table 0x71c592; both byte-identical to 1.004's 0x710748/0x744ACA, the tree identical); the walker refuses the timed layout as "not a
+  Starsiege recording" (the 15 Tribes files) and reports each file's protocol version; mis_tool names Tribes text missions. Re-measured
+  with the 1.000 tables: 55 of 56 Starsiege recordings walk to the end, 99 of 67,230 event packets fail (unchanged). R-033 now asks for
+  1.000/1.003r recordings with the exe named, not 1.004. RECORDING_FORMAT.md "Versions". Exchange: nothing new (S-016 closed).

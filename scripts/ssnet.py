@@ -1,6 +1,7 @@
 """Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour
-observed in the 1.004 exe). Packet = PacketStream header + per-client sections.
-Huffman tables are read from the exe itself (freq table 0x710748, char-type table 0x744ACA)."""
+first read in the 1.004 exe, now checked against retail 1.000). Packet = PacketStream header + per-client sections.
+Huffman tables are read from the exe itself: retail 1.000 (freq table 0x6e928c, char-type table 0x71c592; the default) or
+1.004 (0x710748, 0x744ACA; reference only). Both exes hold the same two tables byte for byte (2026-11-23)."""
 import struct, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from ssbits import Bits
@@ -15,10 +16,18 @@ def _exe_reader(path):
             if va0 <= va - 0x400000 < va0 + max(vs, rs): return ro + va - 0x400000 - va0
     return d, off
 
+# (frequency table, char-type table) by exe: retail 1.000 first (the target; HuffmanProcessor::buildTables 0x55bee4 loads the
+# frequency table with `mov edi, 0x6e928c`), 1.004 as reference only (its recorder is known to be broken, owner 2026-11-23)
+TABLES = (('retail 1.000', 0x6e928c, 0x71c592, b'\xbf\x8c\x92\x6e\x00'), ('1.004', 0x710748, 0x744ACA, b'\xbf\x48\x07\x71\x00'))
+
 class Huff:
     def __init__(self, exe):
         d, off = _exe_reader(exe)
-        freq = struct.unpack_from('<256I', d, off(0x710748)); ct = struct.unpack_from('<256H', d, off(0x744ACA))
+        for name, fa, ca, code in TABLES:
+            if code in d: break
+        else: raise ValueError('%s: neither retail 1.000 nor 1.004 (no reference to a known Huffman frequency table)' % exe)
+        self.exe = name
+        freq = struct.unpack_from('<256I', d, off(fa)); ct = struct.unpack_from('<256H', d, off(ca))
         leafw = [freq[i] + (1 if ct[i] & 0x104 else 0) + 1 for i in range(256)]
         nodes = [None]                     # node 0 reserved for the root
         lst = [('L', i) for i in range(256)]
