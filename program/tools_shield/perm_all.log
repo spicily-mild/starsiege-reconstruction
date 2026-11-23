@@ -1,0 +1,25 @@
+=== ShieldState::predictAction(
+start _ShieldState_predictAction__0x466178: exact False, same size False, -S 95.2%, raw 95.2%
+round 1: 5 candidates
+round 2: 11 candidates
+best: (none) -> exact False same size False -S 95.2 raw 95.2 (start -S 95.2 raw 95.2); body in -
+=== ShieldState::applyAction(
+start _ShieldState_applyAction__0x466238: exact False, same size True, -S 92.3%, raw 92.3%
+round 1: 11 candidates
+round 2: 32 candidates
+best: (none) -> exact False same size True -S 92.3 raw 92.3 (start -S 92.3 raw 92.3); body in -
+=== ShieldState::unpack(
+start _ShieldState_unpack__0x466438: exact False, same size True, -S 99.0%, raw 91.4%
+round 1: 31 candidates
+round 2: 88 candidates
+best: (none) -> exact False same size True -S 99.0 raw 91.4 (start -S 99.0 raw 91.4); body in -
+=== ShieldState::hit(
+start _ShieldState_hit__0x4658a4: exact False, same size True, -S 100.0%, raw 97.1%
+round 1: 25 candidates
+round 2: 71 candidates
+best: (none) -> exact False same size True -S 100.0 raw 97.1 (start -S 100.0 raw 97.1); body in -
+=== ShieldState::tick(
+start _ShieldState_tick__0x465e34: exact False, same size True, -S 100.0%, raw 97.5%
+round 1: 36 candidates
+round 2: 106 candidates
+best: (none) -> exact False same size True -S 100.0 raw 97.5 (start -S 100.0 raw 97.5); body in -

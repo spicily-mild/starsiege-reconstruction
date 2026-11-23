@@ -1,0 +1,606 @@
+465e34  push ebp
+465e35  mov ebp, esp
+465e37  add esp, 0xffffff7c
+465e3d  push ebx
+465e3e  mov ebx, eax
+465e40  push esi
+465e41  push edi
+465e42  mov eax, dword ptr [ebx]
+465e44  mov esi, edx
+465e46  test eax, eax
+465e48  je 0x465e58
+465e4a  mov eax, dword ptr [ebx + 0x54]
+465e4d  test eax, eax
+465e4f  je 0x465e71
+465e51  mov dl, byte ptr [eax + 0x20]
+465e54  test dl, dl
+465e56  je 0x465e71
+465e58  mov cl, byte ptr [ebx + 0x30]
+465e5b  test cl, cl
+465e5d  je 0x466148
+465e63  xor edx, edx
+465e65  mov eax, ebx
+465e67  call 0x465dd8
+465e6c  jmp 0x466148
+465e71  mov edx, dword ptr [ebx + 0x54]
+465e74  test edx, edx
+465e76  je 0x465e9e
+465e78  fld dword ptr [edx + 0x1c]
+465e7b  fcomp dword ptr [ebx + 0x5c]
+465e7e  fnstsw ax
+465e80  sahf 
+465e81  je 0x465e9e
+465e83  xor edx, edx
+465e85  mov eax, ebx
+465e87  call 0x465dd8
+465e8c  mov dl, 1
+465e8e  mov eax, ebx
+465e90  call 0x465dd8
+465e95  mov ecx, dword ptr [ebx + 0x54]
+465e98  mov eax, dword ptr [ecx + 0x1c]
+465e9b  mov dword ptr [ebx + 0x5c], eax
+465e9e  mov dl, byte ptr [ebx + 0x31]
+465ea1  test dl, dl
+465ea3  je 0x4660ca
+465ea9  mov ecx, dword ptr [ebx + 0x34]
+465eac  test ecx, ecx
+465eae  je 0x4660ca
+465eb4  mov eax, dword ptr [ebx + 0x34]
+465eb7  mov edx, dword ptr [eax]
+465eb9  test edx, edx
+465ebb  je 0x4660ca
+465ec1  mov ecx, dword ptr [ebx + 0x34]
+465ec4  lea edi, [ebp - 0x58]
+465ec7  mov eax, dword ptr [ecx]
+465ec9  add eax, 0xbc
+465ece  mov edx, dword ptr [eax]
+465ed0  mov dword ptr [ebp - 0x28], edx
+465ed3  mov ecx, dword ptr [eax + 4]
+465ed6  mov dword ptr [ebp - 0x24], ecx
+465ed9  mov ecx, 9
+465ede  mov eax, dword ptr [eax + 8]
+465ee1  mov dword ptr [ebp - 0x20], eax
+465ee4  lea eax, [esi + 0x28]
+465ee7  fld dword ptr [eax]
+465ee9  fsubr dword ptr [ebp - 0x28]
+465eec  fstp dword ptr [ebp - 0x28]
+465eef  fld dword ptr [eax + 4]
+465ef2  fsubr dword ptr [ebp - 0x24]
+465ef5  fstp dword ptr [ebp - 0x24]
+465ef8  fld dword ptr [eax + 8]
+465efb  fsubr dword ptr [ebp - 0x20]
+465efe  mov eax, esi
+465f00  fstp dword ptr [ebp - 0x20]
+465f03  mov edx, dword ptr [eax]
+465f05  lea esi, [eax + 4]
+465f08  mov dword ptr [ebp - 0x5c], edx
+465f0b  rep movsd dword ptr es:[edi], dword ptr [esi]
+465f0d  test byte ptr [ebp - 0x5c], 4
+465f11  je 0x46605e
+465f17  fld dword ptr [ebp - 0x48]
+465f1a  fmul dword ptr [ebp - 0x38]
+465f1d  fld dword ptr [ebp - 0x44]
+465f20  fmul dword ptr [ebp - 0x3c]
+465f23  fsubp st(1)
+465f25  fstp dword ptr [ebp - 0x80]
+465f28  fld dword ptr [ebp - 0x3c]
+465f2b  fmul dword ptr [ebp - 0x50]
+465f2e  fld dword ptr [ebp - 0x38]
+465f31  fmul dword ptr [ebp - 0x54]
+465f34  fsubp st(1)
+465f36  fstp dword ptr [ebp - 0x7c]
+465f39  fld dword ptr [ebp - 0x54]
+465f3c  fmul dword ptr [ebp - 0x44]
+465f3f  fld dword ptr [ebp - 0x50]
+465f42  fmul dword ptr [ebp - 0x48]
+465f45  fsubp st(1)
+465f47  fstp dword ptr [ebp - 0x78]
+465f4a  fld dword ptr [ebp - 0x44]
+465f4d  fmul dword ptr [ebp - 0x40]
+465f50  fld dword ptr [ebp - 0x4c]
+465f53  fmul dword ptr [ebp - 0x38]
+465f56  fsubp st(1)
+465f58  fstp dword ptr [ebp - 0x74]
+465f5b  fld dword ptr [ebp - 0x38]
+465f5e  fmul dword ptr [ebp - 0x58]
+465f61  fld dword ptr [ebp - 0x40]
+465f64  fmul dword ptr [ebp - 0x50]
+465f67  fsubp st(1)
+465f69  fstp dword ptr [ebp - 0x70]
+465f6c  fld dword ptr [ebp - 0x50]
+465f6f  fmul dword ptr [ebp - 0x4c]
+465f72  fld dword ptr [ebp - 0x58]
+465f75  fmul dword ptr [ebp - 0x44]
+465f78  fsubp st(1)
+465f7a  fstp dword ptr [ebp - 0x6c]
+465f7d  fld dword ptr [ebp - 0x4c]
+465f80  fmul dword ptr [ebp - 0x3c]
+465f83  fld dword ptr [ebp - 0x48]
+465f86  fmul dword ptr [ebp - 0x40]
+465f89  fsubp st(1)
+465f8b  fstp dword ptr [ebp - 0x68]
+465f8e  fld dword ptr [ebp - 0x40]
+465f91  fmul dword ptr [ebp - 0x54]
+465f94  fld dword ptr [ebp - 0x3c]
+465f97  fmul dword ptr [ebp - 0x58]
+465f9a  fsubp st(1)
+465f9c  fstp dword ptr [ebp - 0x64]
+465f9f  fld dword ptr [ebp - 0x58]
+465fa2  fmul dword ptr [ebp - 0x48]
+465fa5  fld dword ptr [ebp - 0x54]
+465fa8  fmul dword ptr [ebp - 0x4c]
+465fab  fsubp st(1)
+465fad  fstp dword ptr [ebp - 0x60]
+465fb0  fld dword ptr [ebp - 0x48]
+465fb3  fmul dword ptr [ebp - 0x38]
+465fb6  fld dword ptr [ebp - 0x44]
+465fb9  fmul dword ptr [ebp - 0x3c]
+465fbc  fsubp st(1)
+465fbe  fmul dword ptr [ebp - 0x58]
+465fc1  fld dword ptr [ebp - 0x50]
+465fc4  fmul dword ptr [ebp - 0x3c]
+465fc7  fld dword ptr [ebp - 0x54]
+465fca  fmul dword ptr [ebp - 0x38]
+465fcd  fsubp st(1)
+465fcf  fmul dword ptr [ebp - 0x4c]
+465fd2  faddp st(1)
+465fd4  fld dword ptr [ebp - 0x54]
+465fd7  fmul dword ptr [ebp - 0x44]
+465fda  fld dword ptr [ebp - 0x50]
+465fdd  fmul dword ptr [ebp - 0x48]
+465fe0  fsubp st(1)
+465fe2  fmul dword ptr [ebp - 0x40]
+465fe5  faddp st(1)
+465fe7  fstp dword ptr [ebp - 4]
+465fea  fld dword ptr [ebp - 4]
+465fed  fmul dword ptr [ebp - 4]
+465ff0  fcomp dword ptr [0x466154]
+465ff6  fnstsw ax
+465ff8  sahf 
+465ff9  jb 0x466094
+465fff  fld dword ptr [0x466158]
+466005  fdiv dword ptr [ebp - 4]
+466008  fstp dword ptr [ebp - 8]
+46600b  fld dword ptr [ebp - 0x80]
+46600e  fmul dword ptr [ebp - 8]
+466011  fstp dword ptr [ebp - 0x58]
+466014  fld dword ptr [ebp - 0x7c]
+466017  fmul dword ptr [ebp - 8]
+46601a  fstp dword ptr [ebp - 0x54]
+46601d  fld dword ptr [ebp - 0x78]
+466020  fmul dword ptr [ebp - 8]
+466023  fstp dword ptr [ebp - 0x50]
+466026  fld dword ptr [ebp - 0x74]
+466029  fmul dword ptr [ebp - 8]
+46602c  fstp dword ptr [ebp - 0x4c]
+46602f  fld dword ptr [ebp - 0x70]
+466032  fmul dword ptr [ebp - 8]
+466035  fstp dword ptr [ebp - 0x48]
+466038  fld dword ptr [ebp - 0x6c]
+46603b  fmul dword ptr [ebp - 8]
+46603e  fstp dword ptr [ebp - 0x44]
+466041  fld dword ptr [ebp - 0x68]
+466044  fmul dword ptr [ebp - 8]
+466047  fstp dword ptr [ebp - 0x40]
+46604a  fld dword ptr [ebp - 0x64]
+46604d  fmul dword ptr [ebp - 8]
+466050  fstp dword ptr [ebp - 0x3c]
+466053  fld dword ptr [ebp - 0x60]
+466056  fmul dword ptr [ebp - 8]
+466059  fstp dword ptr [ebp - 0x38]
+46605c  jmp 0x466094
+46605e  mov edx, dword ptr [ebp - 0x54]
+466061  mov dword ptr [ebp - 0xc], edx
+466064  mov ecx, dword ptr [ebp - 0x4c]
+466067  mov dword ptr [ebp - 0x54], ecx
+46606a  mov eax, dword ptr [ebp - 0xc]
+46606d  mov dword ptr [ebp - 0x4c], eax
+466070  mov edx, dword ptr [ebp - 0x50]
+466073  mov dword ptr [ebp - 0xc], edx
+466076  mov ecx, dword ptr [ebp - 0x40]
+466079  mov dword ptr [ebp - 0x50], ecx
+46607c  mov eax, dword ptr [ebp - 0xc]
+46607f  mov dword ptr [ebp - 0x40], eax
+466082  mov edx, dword ptr [ebp - 0x44]
+466085  mov dword ptr [ebp - 0xc], edx
+466088  mov ecx, dword ptr [ebp - 0x3c]
+46608b  mov dword ptr [ebp - 0x44], ecx
+46608e  mov eax, dword ptr [ebp - 0xc]
+466091  mov dword ptr [ebp - 0x3c], eax
+466094  lea edx, [ebp - 0x34]
+466097  push edx
+466098  lea ecx, [ebp - 0x5c]
+46609b  push ecx
+46609c  lea eax, [ebp - 0x28]
+46609f  push eax
+4660a0  call 0x64d7c0
+4660a5  add esp, 0xc
+4660a8  mov edx, dword ptr [ebp - 0x34]
+4660ab  mov dword ptr [ebp - 0x10], edx
+4660ae  mov ecx, dword ptr [ebp - 0x30]
+4660b1  mov dword ptr [ebp - 0x14], ecx
+4660b4  mov eax, dword ptr [ebp - 0x10]
+4660b7  mov dword ptr [ebp - 0x1c], eax
+4660ba  mov edx, dword ptr [ebp - 0x14]
+4660bd  mov dword ptr [ebp - 0x18], edx
+4660c0  lea edx, [ebp - 0x1c]
+4660c3  mov eax, ebx
+4660c5  call 0x465564
+4660ca  mov cl, byte ptr [ebx + 0x30]
+4660cd  test cl, cl
+4660cf  jne 0x466117
+4660d1  fld dword ptr [ebx + 0x20]
+4660d4  fcomp dword ptr [0x46615c]
+4660da  fnstsw ax
+4660dc  sahf 
+4660dd  jbe 0x466117
+4660df  fld dword ptr [ebp + 8]
+4660e2  fcomp dword ptr [0x466160]
+4660e8  fnstsw ax
+4660ea  sahf 
+4660eb  jbe 0x466117
+4660ed  mov eax, dword ptr [ebx]
+4660ef  fld dword ptr [eax + 0xb4]
+4660f5  fmul dword ptr [ebp + 8]
+4660f8  fdiv dword ptr [eax + 0xbc]
+4660fe  fsubr dword ptr [ebx + 0x20]
+466101  fstp dword ptr [ebx + 0x20]
+466104  fld dword ptr [ebx + 0x20]
+466107  fcomp dword ptr [0x46615c]
+46610d  fnstsw ax
+46610f  sahf 
+466110  jae 0x466117
+466112  xor edx, edx
+466114  mov dword ptr [ebx + 0x20], edx
+466117  fld dword ptr [0x466164]
+46611d  mov ecx, dword ptr [ebx]
+46611f  fmul dword ptr [ecx + 0xb4]
+466125  fcomp dword ptr [ebx + 0x20]
+466128  fnstsw ax
+46612a  sahf 
+46612b  jae 0x466131
+46612d  mov byte ptr [ebx + 0x32], 1
+466131  mov dl, byte ptr [ebx + 0x30]
+466134  test dl, dl
+466136  je 0x466148
+466138  mov cl, byte ptr [ebx + 0x33]
+46613b  test cl, cl
+46613d  jne 0x466148
+46613f  xor edx, edx
+466141  mov eax, ebx
+466143  call 0x465dd8
+466148  pop edi
+466149  pop esi
+46614a  pop ebx
+46614b  mov esp, ebp
+46614d  pop ebp
+46614e  ret 4
+466151  add byte ptr [eax], al
+466153  add ah, cl
+466155  mov esp, 0x2b8c
+46615a  cmp byte ptr [edi], 0
+46615d  add byte ptr [eax], al
+46615f  add byte ptr [ebp + eax*8 - 0x6665c8d9], ch
+466166  sbb dword ptr [esi], edi
+4662f9  mov ebp, esp
+4662fb  push ecx
+4662fc  push ebx
+4662fd  mov ebx, eax
+4662ff  push esi
+466300  push edi
+466301  mov edi, ecx
+466303  cmp byte ptr [ebx + 0x30], 0
+466307  mov esi, edx
+466309  je 0x466310
+46630b  cmp dword ptr [ebx], 0
+46630e  jne 0x466314
+466310  xor edx, edx
+466312  jmp 0x466319
+466314  mov edx, 1
+466319  mov eax, esi
+46631b  call 0x55b994
+466320  test al, al
+466322  je 0x4663bb
+466328  test edi, edi
+46632a  jne 0x466337
+46632c  mov ecx, dword ptr [ebp + 8]
+46632f  test ecx, ecx
+466331  je 0x4663bb
+466337  mov dl, byte ptr [ebx + 0x31]
+46633a  mov eax, esi
+46633c  call 0x55b994
+466341  test edi, edi
+466343  je 0x46636e
+466345  mov dl, byte ptr [ebx + 0x3d]
+466348  mov eax, esi
+46634a  call 0x55b994
+46634f  test al, al
+466351  je 0x46636e
+466353  mov ecx, edi
+466355  mov edx, 1
+46635a  shl edx, cl
+46635c  mov eax, ebx
+46635e  call 0x4657bc
+466363  mov edx, eax
+466365  mov ecx, edi
+466367  mov eax, esi
+466369  call 0x55badc
+46636e  mov eax, dword ptr [ebp + 8]
+466371  test eax, eax
+466373  je 0x4663bb
+466375  mov dl, byte ptr [ebx + 0x3e]
+466378  mov eax, esi
+46637a  call 0x55b994
+46637f  test al, al
+466381  je 0x4663bb
+466383  mov eax, ebx
+466385  call 0x465560
+46638a  fld xword ptr [0x466428]
+466390  fmulp st(1)
+466392  mov ecx, dword ptr [ebp + 8]
+466395  mov edx, 1
+46639a  shl edx, cl
+46639c  mov dword ptr [ebp - 4], edx
+46639f  fild dword ptr [ebp - 4]
+4663a2  fmulp st(1)
+4663a4  fadd dword ptr [0x466434]
+4663aa  call 0x6adc90
+4663af  mov edx, eax
+4663b1  mov ecx, dword ptr [ebp + 8]
+4663b4  mov eax, esi
+4663b6  call 0x55badc
+4663bb  mov edx, dword ptr [ebp + 0xc]
+4663be  test edx, edx
+4663c0  je 0x466412
+4663c2  mov cl, byte ptr [ebx + 0x3c]
+4663c5  test cl, cl
+4663c7  je 0x4663cf
+4663c9  mov eax, dword ptr [ebx]
+4663cb  test eax, eax
+4663cd  jne 0x4663d3
+4663cf  xor edx, edx
+4663d1  jmp 0x4663d8
+4663d3  mov edx, 1
+4663d8  mov eax, esi
+4663da  call 0x55b994
+4663df  test al, al
+4663e1  je 0x466412
+4663e3  mov edx, dword ptr [ebx]
+4663e5  mov ecx, dword ptr [ebp + 0xc]
+4663e8  fld dword ptr [ebx + 0x20]
+4663eb  fdiv dword ptr [edx + 0xb4]
+4663f1  mov eax, 1
+4663f6  shl eax, cl
+4663f8  dec eax
+4663f9  mov dword ptr [ebp - 4], eax
+4663fc  fild dword ptr [ebp - 4]
+4663ff  fmulp st(1)
+466401  call 0x6adc90
+466406  mov edx, eax
+466408  mov ecx, dword ptr [ebp + 0xc]
+46640b  mov eax, esi
+46640d  call 0x55badc
+466412  mov byte ptr [ebx + 0x3c], 0
+466416  mov byte ptr [ebx + 0x3d], 0
+46641a  mov byte ptr [ebx + 0x3e], 0
+46641e  pop edi
+46641f  pop esi
+466420  pop ebx
+466421  pop ecx
+466422  pop ebp
+466423  ret 8
+466426  add byte ptr [eax], al
+466428  hlt 
+466429  push ss
+46642a  inc esp
+46642b  dec esi
+46642c  outsb dx, byte ptr [esi]
+46642d  cmp ecx, -0x5e
+466430  cld 
+466431  aas 
+466432  add byte ptr [eax], al
+466434  or dl, bh
+466436  and edi, dword ptr [edx*2 - 0x3b7c1375]
+46643d  call 0x8b9dba95
+466442  cli 
+466443  mov dword ptr [ebp - 4], ecx
+466446  mov esi, eax
+466448  mov ecx, dword ptr [edi + 0x10]
+46644b  mov ebx, dword ptr [edi + 0x1c]
+46644e  cmp ecx, ebx
+466450  jle 0x46645a
+466452  mov byte ptr [edi + 0x18], 1
+466456  xor ebx, ebx
+466458  jmp 0x466481
+46645a  mov ecx, dword ptr [edi + 0x10]
+46645d  mov eax, 1
+466462  and ecx, 7
+466465  mov edx, dword ptr [edi + 0x10]
+466468  shl eax, cl
+46646a  sar edx, 3
+46646d  mov ecx, dword ptr [edi + 0xc]
+466470  movzx edx, byte ptr [ecx + edx]
+466474  test edx, eax
+466476  setne dl
+466479  and edx, 1
+46647c  inc dword ptr [edi + 0x10]
+46647f  mov ebx, edx
+466481  mov edx, ebx
+466483  mov eax, esi
+466485  call 0x465dd8
+46648a  test bl, bl
+46648c  je 0x4665e8
+466492  mov ecx, dword ptr [ebp - 4]
+466495  test ecx, ecx
+466497  jne 0x4664a4
+466499  mov eax, dword ptr [ebp + 8]
+46649c  test eax, eax
+46649e  je 0x4665e8
+4664a4  mov dl, byte ptr [esi + 0x31]
+4664a7  mov byte ptr [ebp - 5], dl
+4664aa  mov ecx, dword ptr [edi + 0x10]
+4664ad  mov ebx, dword ptr [edi + 0x1c]
+4664b0  cmp ecx, ebx
+4664b2  jle 0x4664bc
+4664b4  mov byte ptr [edi + 0x18], 1
+4664b8  xor ebx, ebx
+4664ba  jmp 0x4664e3
+4664bc  mov ecx, dword ptr [edi + 0x10]
+4664bf  mov eax, 1
+4664c4  and ecx, 7
+4664c7  mov edx, dword ptr [edi + 0x10]
+4664ca  shl eax, cl
+4664cc  sar edx, 3
+4664cf  mov ecx, dword ptr [edi + 0xc]
+4664d2  movzx edx, byte ptr [ecx + edx]
+4664d6  test edx, eax
+4664d8  setne dl
+4664db  and edx, 1
+4664de  inc dword ptr [edi + 0x10]
+4664e1  mov ebx, edx
+4664e3  mov eax, ebx
+4664e5  mov edx, dword ptr [esi + 0x34]
+4664e8  test edx, edx
+4664ea  je 0x4664f1
+4664ec  mov byte ptr [esi + 0x31], al
+4664ef  jmp 0x4664f5
+4664f1  mov byte ptr [esi + 0x31], 0
+4664f5  mov ecx, dword ptr [ebp - 4]
+4664f8  test ecx, ecx
+4664fa  je 0x46655c
+4664fc  mov edx, dword ptr [edi + 0x10]
+4664ff  mov ecx, dword ptr [edi + 0x1c]
+466502  cmp edx, ecx
+466504  jle 0x46650e
+466506  mov byte ptr [edi + 0x18], 1
+46650a  xor edx, edx
+46650c  jmp 0x466539
+46650e  mov ecx, dword ptr [edi + 0x10]
+466511  mov eax, 1
+466516  and ecx, 7
+466519  mov edx, dword ptr [edi + 0x10]
+46651c  shl eax, cl
+46651e  sar edx, 3
+466521  mov ecx, dword ptr [edi + 0xc]
+466524  movzx edx, byte ptr [ecx + edx]
+466528  test edx, eax
+46652a  setne al
+46652d  and eax, 1
+466530  mov byte ptr [ebp - 6], al
+466533  inc dword ptr [edi + 0x10]
+466536  mov dl, byte ptr [ebp - 6]
+466539  test dl, dl
+46653b  je 0x46655c
+46653d  mov edx, dword ptr [ebp - 4]
+466540  mov eax, edi
+466542  call 0x55baac  ; BitStream::readInt
+466547  mov edx, eax
+466549  mov ecx, dword ptr [ebp - 4]
+46654c  mov eax, 1
+466551  shl eax, cl
+466553  mov ecx, eax
+466555  mov eax, esi
+466557  call 0x465784
+46655c  mov edx, dword ptr [ebp + 8]
+46655f  test edx, edx
+466561  je 0x4665e8
+466567  mov edx, dword ptr [edi + 0x10]
+46656a  mov ecx, dword ptr [edi + 0x1c]
+46656d  cmp edx, ecx
+46656f  jle 0x466579
+466571  mov byte ptr [edi + 0x18], 1
+466575  xor edx, edx
+466577  jmp 0x4665a4
+466579  mov ecx, dword ptr [edi + 0x10]
+46657c  mov eax, 1
+466581  and ecx, 7
+466584  mov edx, dword ptr [edi + 0x10]
+466587  shl eax, cl
+466589  sar edx, 3
+46658c  mov ecx, dword ptr [edi + 0xc]
+46658f  movzx edx, byte ptr [ecx + edx]
+466593  test edx, eax
+466595  setne al
+466598  and eax, 1
+46659b  mov byte ptr [ebp - 7], al
+46659e  inc dword ptr [edi + 0x10]
+4665a1  mov dl, byte ptr [ebp - 7]
+4665a4  test dl, dl
+4665a6  je 0x4665e8
+4665a8  mov edx, dword ptr [ebp + 8]
+4665ab  mov eax, edi
+4665ad  call 0x55baac  ; BitStream::readInt
+4665b2  mov dword ptr [ebp - 0x14], eax
+4665b5  fild dword ptr [ebp - 0x14]
+4665b8  fmul qword ptr [0x466678]
+4665be  mov ecx, dword ptr [ebp + 8]
+4665c1  mov eax, 1
+4665c6  shl eax, cl
+4665c8  mov dword ptr [ebp - 0x18], eax
+4665cb  fild dword ptr [ebp - 0x18]
+4665ce  fdivp st(1)
+4665d0  fstp dword ptr [ebp - 0xc]
+4665d3  test bl, bl
+4665d5  je 0x4665de
+4665d7  mov dl, byte ptr [ebp - 5]
+4665da  test dl, dl
+4665dc  jne 0x4665e8
+4665de  push dword ptr [ebp - 0xc]
+4665e1  mov eax, esi
+4665e3  call 0x465500
+4665e8  mov edx, dword ptr [ebp + 0xc]
+4665eb  test edx, edx
+4665ed  je 0x46666e
+4665ef  mov ecx, dword ptr [edi + 0x10]
+4665f2  mov ebx, dword ptr [edi + 0x1c]
+4665f5  cmp ecx, ebx
+4665f7  jle 0x466601
+4665f9  mov byte ptr [edi + 0x18], 1
+4665fd  xor ecx, ecx
+4665ff  jmp 0x466628
+466601  mov ecx, dword ptr [edi + 0x10]
+466604  mov eax, 1
+466609  and ecx, 7
+46660c  mov edx, dword ptr [edi + 0x10]
+46660f  shl eax, cl
+466611  sar edx, 3
+466614  mov ecx, dword ptr [edi + 0xc]
+466617  movzx edx, byte ptr [ecx + edx]
+46661b  test edx, eax
+46661d  setne dl
+466620  and edx, 1
+466623  inc dword ptr [edi + 0x10]
+466626  mov ecx, edx
+466628  test cl, cl
+46662a  je 0x46666e
+46662c  mov edx, dword ptr [ebp + 0xc]
+46662f  mov eax, edi
+466631  call 0x55baac  ; BitStream::readInt
+466636  mov dword ptr [ebp - 0x14], eax
+466639  fild dword ptr [ebp - 0x14]
+46663c  mov ecx, dword ptr [ebp + 0xc]
+46663f  mov eax, 1
+466644  shl eax, cl
+466646  dec eax
+466647  mov dword ptr [ebp - 0x18], eax
+46664a  fild dword ptr [ebp - 0x18]
+46664d  fdivp st(1)
+46664f  fstp dword ptr [ebp - 0x10]
+466652  mov eax, dword ptr [esi]
+466654  test eax, eax
+466656  je 0x46666e
+466658  fld dword ptr [eax + 0xb4]
+46665e  fmul dword ptr [ebp - 0x10]
+466661  add esp, -4
+466664  fstp dword ptr [esp]
+466667  mov eax, esi
+466669  call 0x465704
+46666e  pop edi
+46666f  pop esi
+466670  pop ebx
+466671  mov esp, ebp
+466673  pop ebp
+466674  ret 8
+466677  add byte ptr [eax], bl
+466679  sub eax, 0x21fb5444
+46667e  sbb dword ptr [eax + 0x55], eax

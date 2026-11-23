@@ -7,6 +7,17 @@
 // users; they are NOT part of this file). The start 0x465474 is the constructor of ShieldState (nothing before it uses this
 // class; 0x46516c is a Damage vtable slot and the type-descriptor block before 0x465474 belongs to the ES shape file).
 // The names are GUESSES (see shieldState.h).
+// STATUS (matcher shield, 2026-11-23): 35 of 38 functions of this draft are EXACT (funcdiff, raw bytes at the swaps address); aimAt (0x465564),
+// hit (0x4658a4) and tick (0x465e34) are `functional` (funcdiff -S: identical after normalisation; two rounds done, the permuter found nothing):
+//   aimAt: the temp copy of the by-value float argument of m_invsqrtf sits at [esp+0xc] in retail and [esp+0x10] here, `inv` the other way round.
+//   hit:   retail copies local.y through eax, we use edx (register choice only).
+//   tick:  retail has the two floats of the Point2F argument copy (the Point2F(float,float) constructor's parameters) at [ebp-0x10]/[ebp-0x14]
+//          and the Point2F at [ebp-0x1c]; we have them the other way round.
+// Swapped parts (mkparts.py in recon/program/tools_shield/ cuts them from this draft): p1 465474, p2 465630, p4 465738, p5 465bf0, p6 466168,
+// p9 466800, p11 4669cc. Exact but blocked by the call names of swapped Vehicle files (the callers say Sub0a04::sub_4656d4 / sub_465704 /
+// sub_466680 and PackBuf::sub_466950): p3 4656d4 (getCapacity, setLevel), p8 466680 (packRecord), p10 466950 (ShieldUpdate::write).
+// New function starts the function list misses: 0x465774 (getFocusParams), 0x466bf8 / 0x466cf8 / 0x466e3c (find-or-create of the three
+// definition lists; their objects are new(0xc4) / new(0xb8) / new(0xb8) with only +0x24 = 0 and +0xb0 = 1 stored).
 #include "shieldState.h"
 #include <string.h>
 #include <stdlib.h>
@@ -72,7 +83,8 @@ void ShieldState::aimAt(Point2F *dir)
    else
    {
       Point2F n = *dir;
-      float inv = m_invsqrtf(lenSq);
+      float inv;
+      inv = m_invsqrtf(lenSq);
       n.x *= inv;
       n.y *= inv;
       Point2F p;
@@ -349,8 +361,10 @@ void ShieldState::onAction(const SimActionEvent *ev, bool server)
 // 0x466178 (client mirror of applyAction: remembers the requested change until packRecord sends it)
 void ShieldState::predictAction(const SimActionEvent *ev)
 {
+   if (def == 0)
+      return;
    int action = ev->action;
-   if (def && (action == IDACTION_SHIELD || mod.def))
+   if (action == IDACTION_SHIELD || mod.def)
    {
       switch (action)
       {
@@ -389,8 +403,10 @@ void ShieldState::predictAction(const SimActionEvent *ev)
 // 0x466238 (server side of the shield actions)
 void ShieldState::applyAction(const SimActionEvent *ev)
 {
+   if (def == 0)
+      return;
    int action = ev->action;
-   if (def && (action == IDACTION_SHIELD || mod.def))
+   if (action == IDACTION_SHIELD || mod.def)
    {
       switch (action)
       {
@@ -453,15 +469,15 @@ void ShieldState::unpack(BitStream *s, int focusBits, int levelBits, int rotatio
    {
       bool wasTracking = tracking;
       bool tr = s->readFlag();
+      bool t = tr;
       if (target)
-         tracking = tr;
+         tracking = t;
       else
          tracking = false;
       if (focusBits)
          if (s->readFlag())
          {
-            int v = s->readInt(focusBits);
-            setFocusStep(v, 1 << focusBits);
+            setFocusStep(s->readInt(focusBits), 1 << focusBits);
          }
       if (rotationBits)
          if (s->readFlag())

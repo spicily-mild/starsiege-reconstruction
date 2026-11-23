@@ -1,0 +1,342 @@
+
+// 0x466168
+void ShieldState::onAction(const SimActionEvent *ev, bool server)
+{
+   if (!server)
+      predictAction(ev);
+   else
+      applyAction(ev);
+}
+
+// 0x466178 (client mirror of applyAction: remembers the requested change until packRecord sends it)
+void ShieldState::predictAction(const SimActionEvent *ev)
+{
+   if (def && (ev->action == IDACTION_SHIELD || mod.def))
+   {
+      switch (ev->action)
+      {
+      case IDACTION_SHIELD:
+         wantActive = !wantActive;
+         return;
+      case IDACTION_SHIELD_TRACK:
+         wantTracking = !wantTracking;
+         pendingRotation = false;
+         predRotSet = -1.0f;
+         predRotAdj = 0.0f;
+         return;
+      case IDACTION_SHIELD_FOCUS_ADJ:
+         pendingFocus = true;
+         predFocusAdj = ev->fValue + predFocusAdj;
+         return;
+      case IDACTION_SHIELD_FOCUS_SET:
+         pendingFocus = true;
+         predFocusAdj = 0.0f;
+         predFocusSet = ev->fValue;
+         return;
+      case IDACTION_SHIELD_ROTATION_ADJ:
+         wantTracking = false;
+         pendingRotation = true;
+         predRotAdj = ev->fValue + predRotAdj;
+         return;
+      case IDACTION_SHIELD_ROTATION_SET:
+         wantTracking = false;
+         pendingRotation = true;
+         predRotAdj = 0.0f;
+         predRotSet = ev->fValue;
+      }
+   }
+}
+
+// 0x466238 (server side of the shield actions)
+void ShieldState::applyAction(const SimActionEvent *ev)
+{
+   if (def && (ev->action == IDACTION_SHIELD || mod.def))
+   {
+      switch (ev->action)
+      {
+      case IDACTION_SHIELD:
+         setActive(!active);
+         return;
+      case IDACTION_SHIELD_TRACK:
+         if (!target)
+         {
+            tracking = false;
+            return;
+         }
+         tracking = !tracking;
+         break;
+      case IDACTION_SHIELD_FOCUS_ADJ:
+         adjustFocus(ev->fValue);
+         return;
+      case IDACTION_SHIELD_FOCUS_SET:
+         setFocus(ev->fValue);
+         return;
+      case IDACTION_SHIELD_ROTATION_ADJ:
+         adjustRotation(ev->fValue);
+         return;
+      case IDACTION_SHIELD_ROTATION_SET:
+         setRotation(ev->fValue);
+      }
+   }
+}
+
+// 0x4662f8 (net state out: GUESS 0.4)
+void ShieldState::pack(BitStream *s, int focusBits, int levelBits, int rotationBits)
+{
+   bool on;
+   if (!active || !def)
+      on = false;
+   else
+      on = true;
+   if (s->writeFlag(on) && (focusBits || rotationBits))
+   {
+      s->writeFlag(tracking);
+      if (focusBits)
+         if (s->writeFlag(dirtyFocus))
+            s->writeInt(focusStep(1 << focusBits), focusBits);
+      if (rotationBits)
+         if (s->writeFlag(dirtyRotation))
+            s->writeInt((int)(getRotation() * 0.15915494309189533576888L * (1 << rotationBits) + 0.01f), rotationBits);
+   }
+   if (levelBits)
+   {
+      bool lv;
+      if (!dirtyLevel || !def)
+         lv = false;
+      else
+         lv = true;
+      if (s->writeFlag(lv))
+         s->writeInt((int)(level / def->f0b4 * ((1 << levelBits) - 1)), levelBits);
+   }
+   dirtyLevel = false;
+   dirtyFocus = false;
+   dirtyRotation = false;
+}
+
+// 0x466438 (net state in)
+void ShieldState::unpack(BitStream *s, int focusBits, int levelBits, int rotationBits)
+{
+   bool on = s->readFlag();
+   setActive(on);
+   if (on && (focusBits || rotationBits))
+   {
+      bool wasTracking = tracking;
+      bool tr = s->readFlag();
+      if (!target)
+         tracking = false;
+      else
+         tracking = tr;
+      if (focusBits)
+         if (s->readFlag())
+         {
+            int v = s->readInt(focusBits);
+            setFocusStep(v, 1 << focusBits);
+         }
+      if (rotationBits)
+         if (s->readFlag())
+         {
+            float r = s->readInt(rotationBits) * M_2PI / (1 << rotationBits);
+            if (!tr || !wasTracking)
+               setRotation(r);
+         }
+   }
+   if (levelBits)
+      if (s->readFlag())
+      {
+         float v = (float)s->readInt(levelBits) / (float)((1 << levelBits) - 1);
+         if (def)
+            setLevel(def->f0b4 * v);
+      }
+}
+
+// 0x466680 (GUESS 0.3: fills the 16-byte record of the requested changes; the client sends it)
+void ShieldState::packRecord(ShieldUpdate *out, int focusBits, int levelBits, int rotationBits)
+{
+   out->wantActive = wantActive;
+   out->wantTracking = wantTracking;
+   out->hasFocus = (pendingFocus && focusBits) ? 1 : 0;
+   out->hasRotation = (pendingRotation && rotationBits) ? 1 : 0;
+   if (focusBits && out->hasFocus)
+   {
+      out->focusSigned = predFocusSet < 0.01f;
+      if (out->focusSigned)
+      {
+         out->focus = (int)((1 << focusBits) * predFocusAdj);
+         out->focus += 1 << (focusBits - 1);
+      }
+      else
+         out->focus = (int)((predFocusSet + predFocusAdj) * (1 << focusBits));
+      if (out->focus < 0)
+         out->focus = 0;
+      else
+      {
+         int top = (1 << focusBits) - 1;
+         if (top < out->focus)
+            out->focus = top;
+      }
+      pendingFocus = false;
+      predFocusSet = -1.0f;
+      predFocusAdj = 0.0f;
+   }
+   if (rotationBits && out->hasRotation)
+   {
+      out->rotationSigned = predRotSet < 0.01f;
+      if (out->rotationSigned)
+         out->rotation = (int)((1 << rotationBits) * predRotAdj + 0.01f);
+      else
+         out->rotation = (int)((predRotSet + predRotAdj) * (1 << rotationBits) + 0.01f);
+      pendingRotation = false;
+      predRotSet = -1.0f;
+      predRotAdj = 0.0f;
+   }
+}
+
+// 0x466800 (the server applies a received record)
+void ShieldState::applyRecord(ShieldUpdate *rec, int focusBits, int levelBits, int rotationBits)
+{
+   setActive(rec->wantActive);
+   if (mod.def)
+   {
+      float f;
+      if (!mod.part)
+         f = 0.0f;
+      else
+         f = mod.part->current * mod.scale;
+      if (f >= 0.5f)
+      {
+         if (!active)
+         {
+            if (!target)
+               tracking = false;
+            else
+               tracking = false;
+         }
+         else if (!target)
+            tracking = false;
+         else
+            tracking = rec->wantTracking;
+         if (focusBits && rec->hasFocus && active)
+         {
+            if (!rec->focusSigned)
+               setFocusStep(rec->focus, 1 << focusBits);
+            else
+               adjustFocusStep(rec->focus - (1 << (focusBits - 1)), 1 << focusBits);
+         }
+         if (rotationBits && rec->hasRotation && active)
+         {
+            if (!rec->rotationSigned)
+               setRotation((rec->rotation * M_2PI) / (1 << rotationBits));
+            else
+               adjustRotation((rec->rotation * M_2PI) / (1 << rotationBits));
+         }
+      }
+   }
+}
+
+// 0x466950
+void ShieldUpdate::write(BitStream *stream, int focusBits, int levelBits, int rotationBits)
+{
+   stream->writeFlag(wantActive);
+   stream->writeFlag(wantTracking);
+   if (focusBits)
+      if (stream->writeFlag(hasFocus))
+      {
+         stream->writeFlag(focusSigned);
+         stream->writeInt(focus, focusBits);
+      }
+   if (rotationBits)
+      if (stream->writeFlag(hasRotation))
+      {
+         stream->writeFlag(rotationSigned);
+         stream->writeInt(rotation, rotationBits);
+      }
+}
+
+// 0x4669cc
+void ShieldUpdate::read(BitStream *stream, int focusBits, int levelBits, int rotationBits)
+{
+   wantActive = stream->readFlag();
+   wantTracking = stream->readFlag();
+   if (focusBits)
+   {
+      hasFocus = stream->readFlag();
+      if (hasFocus)
+      {
+         focusSigned = stream->readFlag();
+         focus = stream->readInt(focusBits);
+      }
+   }
+   if (rotationBits)
+   {
+      hasRotation = stream->readFlag();
+      if (hasRotation)
+      {
+         rotationSigned = stream->readFlag();
+         rotation = stream->readInt(rotationBits);
+      }
+   }
+}
+
+// 0x466b74 (looks the definition up by id in the list 0x71f434 and binds the generator part)
+void ShieldState::initialise(int id, ShieldPart *p)
+{
+   def = 0;
+   part = 0;
+   partScale = 0;
+   for (int i = 0; i < shieldDefinitions.size(); i++)
+      if (id == shieldDefinitions[i]->id)
+      {
+         def = (ShieldDefinition *)shieldDefinitions[i];
+         part = p;
+         if (part && part->maximum > 0.0f)
+            partScale = 1.0f / part->maximum;
+      }
+   active = false;
+   if (effect)
+      ((ShieldEffectList *)effect)->remove(&level);
+}
+
+// 0x466c84
+void ShieldModulatorState::initialise(int id, ShieldComponentPart *p)
+{
+   def = 0;
+   int i = 0;
+   while (i < shieldModulatorDefinitions.size() && id != shieldModulatorDefinitions[i]->id)
+      i++;
+   if (i != shieldModulatorDefinitions.size())
+   {
+      def = (ShieldModulatorDefinition *)shieldModulatorDefinitions[i];
+      part = p;
+      if (part && part->maximum > 0.0f)
+         scale = 1.0f / part->maximum;
+   }
+}
+
+// 0x466d84 (GUESS 0.3: the strength factor of the amplifier, 1 without one)
+float ShieldAmplifierState::factor()
+{
+   if (!def)
+      return 1.0f;
+   float v;
+   if (part)
+      v = part->current * scale;
+   else
+      v = 0.0f;
+   return v * (def->f0b4 - 1.0f) + 1.0f;
+}
+
+// 0x466dc8
+void ShieldAmplifierState::initialise(int id, ShieldComponentPart *p)
+{
+   def = 0;
+   int i = 0;
+   while (i < shieldAmplifierDefinitions.size() && id != shieldAmplifierDefinitions[i]->id)
+      i++;
+   if (i != shieldAmplifierDefinitions.size())
+   {
+      def = (ShieldAmplifierDefinition *)shieldAmplifierDefinitions[i];
+      part = p;
+      if (part && part->maximum > 0.0f)
+         scale = 1.0f / part->maximum;
+   }
+}

@@ -1,0 +1,4 @@
+start _ShieldState_tick__0x465e34: exact False, same size True, -S 100.0%, raw 97.5%
+round 1: 36 candidates
+round 2: 106 candidates
+best: (none) -> exact False same size True -S 100.0 raw 97.5 (start -S 100.0 raw 97.5); body in -

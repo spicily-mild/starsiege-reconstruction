@@ -483,8 +483,9 @@ struct SensorEntry { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x
 struct SensorList { int count; int max; void *block; SensorEntry *array; SensorEntry *begin() { return array; } SensorEntry *end() { return array + count; } int size() { return count; } };
 struct Part60 { char pad00[8]; float sensorRange; /* +8 (Vehicle +0xa6c; veh8 GUESS 0.3: clamped to 0.01..1 when read from $hudPref::sensorRange) */ char pad0c[0x24 - 0xc]; SensorList contacts; char pad34[0x44 - 0x34]; C44 o44; C4c o4c; int sub_54d5d0(); void sub_54d5bc(int on); /* 0x54d5bc (veh8 GUESS 0.2: the setter of sub_54d5d0's value) */ void sub_54de0c(int a, int b); void sub_54d938(Vehicle *v, char zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
 struct FloatTarget { char pad[0xb4]; float f0b4; float f0b8; };   // +0xb8 (veh4 GUESS 0.2: added to the weapon mass by weaponMass)
-struct PackBuf { char pad[16]; void sub_466950(BitStream *stream, int a, int c, int b); };   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
-struct Sub0a04                                          // the object at Vehicle +0xa04 (GUESS 0.2, size unknown beyond +0xd4)
+struct ShieldUpdate { char pad[16]; void write(BitStream *stream, int a, int c, int b); };   // 0x466950 (name and layout: shieldState.h, run shield 2026-11-23; was PackBuf::sub_466950)
+typedef ShieldUpdate PackBuf;   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
+struct ShieldState                                      // (was Sub0a04; the first 0x60 B are ShieldState, shieldState.h, run shield 2026-11-23) the object at Vehicle +0xa04 (GUESS 0.2, size unknown beyond +0xd4)
 {
    IntRef ref;                                         // +0
    C04    o04;                                         // +4 (vehicle +0xa08)
@@ -504,16 +505,17 @@ struct Sub0a04                                          // the object at Vehicle
    Part60 p60;                                         // +0x60 (vehicle +0xa64, veh3 GUESS 0.2)
    PartBC pbc;                                         // +0xbc (vehicle +0xac0)
    ToggleB tgl;                                        // +0xcc (vehicle +0xad0; tgl.v = +0xad4 is a bool: retail passes the byte to writeFlag unchanged)
-   void   sub_466680(PackBuf *out, int a, int c, int b);   // 0x466680 (veh5 GUESS 0.1)
-   float  sub_4656d4();                                // 0x4656d4 (veh9 GUESS 0.2)
+   void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h)
+   float  getCapacity();                               // 0x4656d4 (name: shieldState.h)
    float  sub_46565c();                                // 0x46565c (GUESS 0.2: returns a 0..1 float)
    void   sub_466b74(int a, int b);                    // 0x466b74 (veh4 GUESS 0.1)
    void   sub_4662f8(BitStream *stream, int a, int c, int b);   // 0x4662f8 (retail pushes the last two arguments in the order 7, 5)
    void   sub_466438(BitStream *stream, int a, int c, int b);   // 0x466438 (the reader twin)
-   void   sub_465704(float c);                         // 0x465704 (GUESS 0.1; veh4: the one stack argument of the call in 0x47a090 is the float 0)
+   void   setLevel(float c);                           // name: shieldState.h; was sub_465704                         // 0x465704 (GUESS 0.1; veh4: the one stack argument of the call in 0x47a090 is the float 0)
    float  getTargetF() { return ref.p ? ((FloatTarget *)ref.p)->f0b4 : 0.0f; }   // inline in retail (GUESS: reads +0xb4 of what the pointer at +0 refers to)
    void   markAll() { f3c = f3d = f3e = 1; }          // inline in retail (lea eax,[this]; mov dl,1; three byte stores)
 };
+typedef ShieldState Sub0a04;                            // the old name, kept for the other users
 
 namespace SimGui { class HudManager : public SimObject { public: char pad4c[0x288 - 0x4c]; void sub_509ca4(int a); }; }   // 0x509ca4 (GUESS 0.1; RTTI size 0x288, as tank_p.h)
 struct MountAI                           // one record per weapon mount (0x38 B; GUESS names 0.3): the state floats bound to the fire net

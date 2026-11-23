@@ -1,0 +1,4 @@
+start _ShieldState_hit__0x4658a4: exact False, same size True, -S 100.0%, raw 97.1%
+round 1: 25 candidates
+round 2: 71 candidates
+best: (none) -> exact False same size True -S 100.0 raw 97.1 (start -S 100.0 raw 97.1); body in -

@@ -1,0 +1,4 @@
+start _ShieldState_predictAction__0x466178: exact False, same size False, -S 95.2%, raw 95.2%
+round 1: 5 candidates
+round 2: 11 candidates
+best: (none) -> exact False same size False -S 95.2 raw 95.2 (start -S 95.2 raw 95.2); body in -

@@ -235,7 +235,7 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
 void Vehicle::sub_46d0c0()
 {
    int msg;
-   if (sub0a04.pbc.sub_40e204(&sub0a04.f20, this, sub0a04.sub_4656d4(), SimGame::get()->getManager(SimGame::SERVER) == manager))
+   if (sub0a04.pbc.sub_40e204(&sub0a04.f20, this, sub0a04.getCapacity(), SimGame::get()->getManager(SimGame::SERVER) == manager))
       msg = 0xb;
    else
       msg = 0xa;

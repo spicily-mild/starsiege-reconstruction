@@ -1,0 +1,128 @@
+
+// 0x465bf0 (GUESS 0.3: the shield takes a share of a hit; returns the per-item rest that goes through to the armor)
+float ShieldState::absorb(ShieldHit *h, float factor)
+{
+   if (!def || (part && part->disabled))
+      return h->amount;
+   float items = (float)h->target->itemCount;
+   float amount = h->amount;
+   if (items == 0.0f)
+      items = 1.0f;
+   amount = items * amount;
+   float rest = 0;
+   float avail = focusScale * level * factor;
+   float strength = amp.factor() * def->f0c0;
+   if (mod.def)
+   {
+      float k = (focusScale - 1.0f) * mod.def->f0b4;
+      float mix = (1.0f - k) * (1.0f - factor) + (1.0f + k) * factor;
+      strength = mix * strength;
+   }
+   if (strength < 0.01f)
+      strength = 0.01f;
+   avail = strength * avail;
+   if (h->count > 0)
+   {
+      ShieldHitSource *src = sub_4487dc(h->count);
+      float absorbed = amount * src->f154;
+      amount = amount - absorbed;
+      rest = absorbed + rest;
+      amount = src->f15c * amount;
+      if (amount > avail)
+      {
+         float over = amount - avail;
+         if (src->f15c > 0.01f)
+            over = over / src->f15c;
+         rest = over + rest;
+         amount = avail;
+      }
+   }
+   else
+   {
+      if (h->kind == 1)
+      {
+         rest = amount * 0.75f;
+         amount = amount * 0.25f;
+      }
+      if (amount > avail)
+      {
+         rest = (amount - avail) + rest;
+         amount = avail;
+      }
+   }
+   level = level - amount / (focusScale * strength);
+   if (level < 0.0f)
+      level = 0;
+   rest = rest / items;
+   return rest;
+}
+
+// 0x465dd0 (GUESS 0.2)
+void ShieldState::attach(void *effectList, IntRef *targetRef)
+{
+   effect = effectList;
+   target = targetRef;
+}
+
+// 0x465dd8 (GUESS 0.4: switches the shield on or off and (de)registers its charge in the effect list)
+void ShieldState::setActive(bool on)
+{
+   if (on != active)
+   {
+      justSwitched = true;
+      active = on;
+      ShieldEffectList *list = (ShieldEffectList *)effect;
+      if (list && def)
+      {
+         if (active)
+         {
+            list->add(&level, &justSwitched, getCapacity(), def->f0b8);
+            full = false;
+            return;
+         }
+         list->remove(&level);
+      }
+   }
+}
+
+// 0x465e34 (GUESS 0.3: the per-tick step: aims at the tracked object, drains an inactive shield and keeps the effect state)
+void ShieldState::tick(TMat3F *xf, float dt)
+{
+   if (!def || (part && part->disabled))
+   {
+      if (active)
+         setActive(false);
+      return;
+   }
+   if (part && part->current != lastPartValue)
+   {
+      setActive(false);
+      setActive(true);
+      lastPartValue = part->current;
+   }
+   if (tracking && target && target->p)
+   {
+      Point3F rel = *(Point3F *)((char *)target->p + 0xbc);
+      rel.x = rel.x - xf->p.x;
+      rel.y = rel.y - xf->p.y;
+      rel.z = rel.z - xf->p.z;
+      RMat3F inv = *xf;
+      inv.inverse();
+      Point3F out;
+      m_mul(rel, inv, &out);
+      Point2F d;
+      d.x = out.x;
+      d.y = out.y;
+      aimAt(&d);
+   }
+   if (!active && level > 0.0f && dt > 0.00001f)
+   {
+      level = level - (def->f0b4 * dt) / def->f0bc;
+      if (level < 0.0f)
+         level = 0;
+   }
+   if (0.9f * def->f0b4 < level)
+      full = true;
+   if (active && !justSwitched)
+      setActive(false);
+}

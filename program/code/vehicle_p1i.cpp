@@ -38,7 +38,7 @@ void Vehicle::clearAmmo(int a, int b)
       }
    }
    if (sub0a04.ref.p)
-      sub0a04.sub_465704(0.0f);
+      sub0a04.setLevel(0.0f);
    if (obj9c8.ref)
       obj9c8.sub_54cabc(0.0f);
    if (SimGame::get()->getManager(SimGame::SERVER) == manager)

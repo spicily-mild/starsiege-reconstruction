@@ -371,8 +371,8 @@ void Vehicle::writePacketControlled(BitStream *stream)
    stream->writeInt((int)((f2 > 1.0f ? f2 - (int)f2 : f2 < -1.0f ? f2 - ((int)f2 - 1) : f2) * 65534.0f + 0.5f), 16);
    stream->writeInt((int)((1.0f + unk4f4) * 0.5f * 62.0f + 0.5f), 6);
    PackBuf buf;
-   sub0a04.sub_466680(&buf, 4, 0, 5);
-   buf.sub_466950(stream, 4, 0, 5);
+   sub0a04.packRecord(&buf, 4, 0, 5);
+   buf.write(stream, 4, 0, 5);
 }
 
 // 0x47766c (GUESS name 0.3, called by PlayerPacketStreamClient::processRec): reads one recorded event of the player's stream and applies it; a SimActionEvent is
