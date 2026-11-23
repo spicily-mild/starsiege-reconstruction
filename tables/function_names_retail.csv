@@ -5029,7 +5029,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x507e0c,8,,,,,,
 0x507e14,8,,,,,,
 0x507e1c,8,,,,,,
-0x507e24,252,,,,,,
+0x507e24,8,,,,,,
+0x507e2c,244,,start:status,,,,
 0x507f20,64,,,,,,
 0x507f60,36,,,,,,SimGui::GuiEncyList#13
 0x507f84,96,,,,,,

@@ -1102,3 +1102,17 @@ addr,name,confidence,evidence
 0x54c79c,SimGui::RecordingController::~RecordingController,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
 0x54c7d0,SimGui::RecordingController::onWake,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
 0x54c878,SimGui::RecordingController::onMessage,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
+0x50702c,SimGui::GuiScanXList::GuiScanXList,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x50708c,SimGui::GuiScanXList::onAdd,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x5070b0,SimGui::GuiScanXList::loadResources,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507174,SimGui::GuiScanXList::iconFor,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507390,SimGui::GuiScanXList::descriptionTag,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x5074a4,SimGui::GuiScanXList::onWake,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x50759c,SimGui::GuiScanXList::onRender,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507844,SimGui::GuiScanXList::drawSelection,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507a5c,SimGui::GuiScanXList::onMouseDown,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507b0c,SimGui::GuiScanXList::onMouseUp,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507b40,SimGui::GuiScanXList::onKeyDown,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507bd0,SimGui::GuiScanXList::scrollToSelection,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507c64,SimGui::GuiScanXList::read,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x507d14,SimGui::GuiScanXList::write,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use

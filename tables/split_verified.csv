@@ -235,6 +235,7 @@ recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0
 recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
 recon/program/code/guiActionList_p3.cpp,guiActionList_p3.obj,0x505f30,0x506094,,,1
 recon/program/code/guiActionList_p4.cpp,guiActionList_p4.obj,0x5064fc,0x506534,,,1
+recon/program/code/guiScanXList.cpp,guiScanXList.obj,0x50702c,0x507e2c,0x6dbf84,0x6dc124,2
 recon/program/code/hudManager_p4.cpp,hudManager_p4.obj,0x5094d4,0x509690,0x6dc6f4,0x6dc718,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1

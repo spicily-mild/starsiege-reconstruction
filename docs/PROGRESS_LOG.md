@@ -3830,3 +3830,10 @@ what had come in since and what that one missed. Everything below was measured o
   community-modified 1.000 build (V 001.000r, Jun 7 1999, changed header) and Starsiege_1004.exe the Aug 13 1999 build with a 2023 header
   date, both held under data/archive; every DLL held (mem.dll, dinput.dll in holdings.csv). Lead check: a first answer called the
   exe "the retail 1.000 exe" by its evidence_builds row; the sha256 differs from data/builds, corrected before the commit.
+- **S1 GuiScanXList (one sonnet `matcher`, scanx), accepted: the whole file, 14 functions, 3,511 B.** guiScanXList.cpp 0x50702c data
+  0x6dbf84 (a 16-int tag table, then ".sae/.dtb/.dtf": C38). accept_run 100%, 0 UNRESOLVED; check_state --full ALL CHECKS PASSED, 567
+  files. Bounds 0x50702c (ctor) - 0x507f20 (GuiEncyList ctor); the thunks and the 252-byte block are compiler output. The class is the
+  scrolling list of campaign scan entries (bitmap, name and detail lines, a frame round the selected one) from the global list 0x72b7a8,
+  filled by Delegate code at 0x52c550. Slot 44 (0x5074a4) is Control::onWake (the relink caught an onPreRender guess). Requests: define
+  `Vector<ScanXEntry *> scanXEntries` (0x72b7a8) in the Delegate file when it is written and move ScanXEntry to a shared header then;
+  0x553650 is not "makeFileName" but builds a pilot file name. Names guesses 0.3. Quirk C67.
