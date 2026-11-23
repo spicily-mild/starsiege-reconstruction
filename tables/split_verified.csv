@@ -228,6 +228,9 @@ recon/program/code/guiActiveList_p3.cpp,guiActiveList_p3.obj,0x4f6b3c,0x4f6f20,,
 recon/program/code/guiActiveList_p4.cpp,guiActiveList_p4.obj,0x4f6f6c,0x4f7098,,,1
 recon/program/code/guiActiveList_p5.cpp,guiActiveList_p5.obj,0x4f73dc,0x4f77fc,,,1
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp,ArrayCtrlB_g_4f7ffc.obj,0x4f7ffc,0x4f801c,,,1
+recon/program/code/guiServerInfo_p1.cpp,guiServerInfo_p1.obj,0x4fa8c4,0x4fada0,0x6da280,0x6da3c8,2
+recon/program/code/guiServerInfo_p3.cpp,guiServerInfo_p3.obj,0x4fada0,0x4faf38,,,1
+recon/program/code/guiServerInfo_p2.cpp,guiServerInfo_p2.obj,0x4fb21c,0x4fc318,0x6da3c8,0x6da678,1
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
 recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1

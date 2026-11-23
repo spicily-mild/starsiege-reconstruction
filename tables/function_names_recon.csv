@@ -1116,3 +1116,21 @@ addr,name,confidence,evidence
 0x507bd0,SimGui::GuiScanXList::scrollToSelection,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
 0x507c64,SimGui::GuiScanXList::read,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
 0x507d14,SimGui::GuiScanXList::write,30,exact recon (recon/program/code/guiScanXList.cpp); guess from retail use
+0x4fa8c4,SimGui::GuiServerInfoController::GuiServerInfoController,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fa8f0,SimGui::GuiServerInfoController::onWake,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fada0,SimGui::GuiServerInfoController::onClientAdded,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fae34,SimGui::GuiServerInfoController::onClientRemoved,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4faec8,SimGui::GuiServerInfoController::onClientChanged,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4faedc,SimGui::GuiServerInfoController::onVehicleChanged,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4faef0,SimGui::GuiServerInfoController::showMissionName,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4faf38,compareServerRows,20,"draft, not exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use"
+0x4fb21c,SimGui::GuiServerInfoList::GuiServerInfoList,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fb28c,SimGui::GuiServerInfoList::onAdd,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fb724,SimGui::GuiServerInfoList::sort,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fb768,SimGui::GuiServerInfoList::onRemove,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fb7b4,SimGui::GuiServerInfoList::onRenderCell,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fbab4,SimGui::GuiServerInfoList::onWake,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fbbcc,SimGui::GuiServerInfoList::addClient,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fbdbc,SimGui::GuiServerInfoList::updateClient,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fbf0c,SimGui::GuiServerInfoList::removeClient,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
+0x4fbfdc,SimGui::GuiServerInfoList::updateVehicle,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use

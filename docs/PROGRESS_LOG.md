@@ -3837,3 +3837,13 @@ what had come in since and what that one missed. Everything below was measured o
   filled by Delegate code at 0x52c550. Slot 44 (0x5074a4) is Control::onWake (the relink caught an onPreRender guess). Requests: define
   `Vector<ScanXEntry *> scanXEntries` (0x72b7a8) in the Delegate file when it is written and move ScanXEntry to a shared header then;
   0x553650 is not "makeFileName" but builds a pilot file name. Names guesses 0.3. Quirk C67.
+- **S1 GuiServerInfoController + GuiServerInfoList (one sonnet `matcher`, srvinfo), accepted: 3 partial files, 17 functions.**
+  guiServerInfo_p1 0x4fa8c4 data 0x6da280 (ctor, onWake), p2 0x4fb21c data 0x6da3c8 (the list: ctor, onAdd "$client::GFLServerInfoN", sort,
+  cell text, onWake, add/remove/update client and vehicle, ...): accept_run 12 functions 5,278 B all 100%. p3 0x4fada0 (onClientAdded,
+  onClientRemoved, onClientChanged, onVehicleChanged, showMissionName) cut by the lead after renaming waitRoomDelegate_p.h's stand-in
+  `PageB_g` (m4fada0 ...) to `SimGui::GuiServerInfoController` (typedef kept) in waitRoomDelegate_p5/waitRoomDelegate.cpp; funcdiff
+  identical. check_state --full ALL CHECKS PASSED, 570 files, 47.744%; name_conflicts 0 UNRESOLVED. Bounds (agent): two 1999 files, the
+  controller 0x4fa8c4-0x4fb02c (data 0x6da280-0x6da3c7) and the list 0x4fb02c-0x4fc40c (data 0x6da3c8-0x6da677), each ending with the same
+  244-byte Axis/Timer helper block (0x4faf38, 0x4fc318). One DIFF (compareServerRows, stop rule). Open: `findVehicleDefinition(int)`
+  (guiServerInfo, hostDelegate) and `sub_4670c0(int)` (vehCustController_p4, vehicle_m5a, vehicle_p3b) name the same 0x4670c0: unify
+  when one of their callers needs it. Quirk C68.

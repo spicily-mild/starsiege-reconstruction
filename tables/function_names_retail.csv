@@ -4693,7 +4693,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4fae34,148,,,,,,
 0x4faec8,20,,,,0x4ff4b4,callee of 0x542b34 [same-size],
 0x4faedc,20,,,,,,
-0x4faef0,812,,,,,,
+0x4faef0,72,,,,,,
+0x4faf38,740,,start:status,,,,
 0x4fb21c,112,,,,0x4ff808,strings,
 0x4fb28c,1176,SimGui::GuiServerInfoList::onAdd,carried:vtable-override,80,0x4ff878,strings,SimGui::GuiServerInfoList#13
 0x4fb724,68,SimGui::GuiServerInfoList::SimGui::GuiFancyList_vfunc_68,carried:vtable-slot,70,0x4ffd10,gap [size 68/68],SimGui::GuiServerInfoList#66
@@ -4716,7 +4717,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4fc2f8,8,,,,,,
 0x4fc300,8,,,,,,
 0x4fc308,8,,,,,,
-0x4fc310,252,,,,,,
+0x4fc310,8,,,,,,
+0x4fc318,244,,start:status,,,,
 0x4fc40c,72,,,,,,
 0x4fc454,360,,,,,,SimGui::GuiFireChainController#13
 0x4fc5bc,40,,,,,,SimGui::GuiFireChainController#14

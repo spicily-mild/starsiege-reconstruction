@@ -167,7 +167,6 @@ addr,size,source,file,symbol
 0x4fa6b8,190,recon,simGuiFancyList,@SimGui@GuiFancyScrollList@read$qqrr8StreamIOii
 0x4fa778,6,recon,simGuiFancyList,@SimGui@GuiFancyScrollList@inspectWrite$qqrp7Inspect
 0x4fa780,6,recon,simGuiFancyList,@SimGui@GuiFancyScrollList@inspectRead$qqrp7Inspect
-0x4fa8c4,43,twin,job10,J10O4fa8c4::J10O4fa8c4
 0x4fc40c,72,twin,left2,SimCollisionTS3Image::SimCollisionTS3Image
 0x4fc5e4,22,twin,job11,J11F4fc5e4::onDeleteNotify
 0x4ff6f4,19,twin,job12,J12C2::paint
@@ -236,11 +235,6 @@ addr,size,source,file,symbol
 0x53e4fc,252,recon,waitRoomDelegate,@SimGui@WaitRoomDelegate@onDialogPush$qqrp14SimGui@Controlt1
 0x53e5fc,612,recon,waitRoomDelegate,@SimGui@WaitRoomDelegate@onDialogPop$qqrp14SimGui@Controll
 0x53e8ac,29,twin,job11,J11P53e8ac::step
-0x547b64,225,recon,inputConfigDelegate,@SimGui@InputConfigDelegate@$bctr$qqrv
-0x549d4c,201,recon,inputConfigDelegate,@SimGui@InputConfigDelegate@parseFloat$qqrpxcipf
-0x549f84,57,recon,inputConfigDelegate,@SimGui@InputConfigDelegate@onAdd$qqrv
-0x549ff4,266,recon,inputConfigDelegate,@SimGui@InputConfigDelegate@onDialogPush$qqrp14SimGui@Contro
-0x54a100,214,recon,inputConfigDelegate,@SimGui@InputConfigDelegate@onDialogPop$qqrp14SimGui@Control
 0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
