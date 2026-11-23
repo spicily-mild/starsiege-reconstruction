@@ -531,6 +531,8 @@ recon/program/code/waitRoomDelegate_p2.cpp 53c070
 recon/program/code/waitRoomDelegate_p3.cpp 53dbc8
 recon/program/code/waitRoomDelegate_p5.cpp 53e040
 recon/program/code/waitRoomDelegate_p6.cpp 53e3bc
+recon/program/code/hudManager_p1.cpp 508aa0 6dc274
+recon/program/code/hudManager_p2.cpp 508e54 6dc5c8
 recon/program/code/hudManager_p4.cpp 5094d4 6dc6f4
 recon/program/code/optionsDelegate_p5.cpp 53a35c 6e47f4
 recon/program/code/joinDelegate_p1.cpp 535400

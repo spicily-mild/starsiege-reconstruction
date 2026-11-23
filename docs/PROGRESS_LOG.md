@@ -3968,3 +3968,10 @@ what had come in since and what that one missed. Everything below was measured o
   identical), GuiIRCListBox::onRender 0x4c4b74 DIFF (-S 94%: Point2I stack temporaries, a stack temp before the Resource unlock) at the
   stop rule; no part can be cut (the ctor emits the vtable): blockers.csv row, about 1.9 KB waiting. Trap: the agent idled 40 min
   "waiting for the permuter" until messaged (matcher page: foreground with a timeout now).
+- **hudManager p1/p2 in the relink (lead, 2026-11-23; the blocker of 1,100 B).** The staged pins (recon/notes/hudmgr_p1p2_staged_2026-11-23.md)
+  plus the two swaps lines. Three full checks: (1) -84 B shift from gwMain: the `@$xt$8GWWindow` pin dropped that descriptor from
+  gwMain (left out); (2) all files in place, one dword in p1 at 0x508ab8: retail pushes 0x47a19c, the type descriptor of
+  SimGui::Canvas, where our draft cast to GWCanvas (0x47aecc): a source error the pins had hidden; hudCanvasLarge now casts to
+  SimGui::Canvas and the GWCanvas pin is left out; (3) ALL CHECKS PASSED, 574 files. Ten pins kept (HudLayout and
+  TaggedClass<HudLayout> descriptors and members). Lesson: a report's pin list is a hint; each pin that moves code is checked by
+  the relink (the report's two GW pins came from a wrong cast).

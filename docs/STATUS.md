@@ -11,11 +11,11 @@ Carried over: C++Builder 3 (`C:\CB3`) is the second oracle (`scripts/probes/sour
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 571 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 15:55, 572 swapped files): PASS, identical outside .reloc
-- from source: 572 files: 1332308 B = 48.02% of game code, 189137 B = 45.16% of game data from source
-- status table: functions: functional 67, lib 701, matching 7738, unstarted 6351
-- status table: BYTES matching: 1333120 of 2774280 reconstructable (48.053%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 573 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-23 16:04, 574 swapped files): PASS, identical outside .reloc
+- from source: 574 files: 1333606 B = 48.07% of game code, 190185 B = 45.41% of game data from source
+- status table: functions: functional 67, lib 701, matching 7747, unstarted 6344
+- status table: BYTES matching: 1334424 of 2774280 reconstructable (48.100%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 280 functions, 78008 B; twins (same shape) 80 functions, 4258 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -32,7 +32,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    `class_queue.py` (skip its two mislabelled rows: WORK_PACKAGES §4a), `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). State per file: `tables/class_runs.csv`;
    what waits: `tables/blockers.csv`. Done 2026-11-23: SimCameraOrbit in part (camorb, p1-p7), ShieldState (shield: 35 of 38 swapped, 3 functional), Navigation in part (nav: 11 of 30 swapped, 1,532 B; 5 more exact). ESShapeInstance (esshape: 14 of 25 swapped, 1,442 B, after the lead renamed AimObj to ESShapeInstance), GuiActionList (actlist: 21 of 26 swapped, 6,783 B, after the BindingList_g and twin onKeyRepeat renames), GuiActiveArray+GuiActiveList (actarr: 25 of 31 swapped, 3,226 B), RecordingController (recctl: whole file, 4 of 4), GuiScanXList (scanx: whole file, 14 of 14, 3,511 B), GuiServerInfoController + GuiServerInfoList (srvinfo: 17 of 18 swapped, two files), GuiScoreList+GuiScoreBoardController (score: whole file, 19 of 19). Done 2026-11-22: StaticInterior, the camera waypoint, nav-marker, PlayerPacketStreamClient files and the GUI screens
-   Join, Options, Recruit/Host, WaitRoom, InputConfig, HudManager (file B), VehCust, each in part. Done 2026-11-23 (after the restart): GuiIRCView whole file (ircview: back-port of Tribes FearGuiIRCView.cpp, 16 of 16, 2,390 B); GuiIRCListBox waits on onRender (blockers.csv). Next: apply the staged hudManager p1/p2 pins (`recon/notes/hudmgr_p1p2_staged_2026-11-23.md`), then the queue after a
+   Join, Options, Recruit/Host, WaitRoom, InputConfig, HudManager (file B), VehCust, each in part. Done 2026-11-23 (after the restart): GuiIRCView whole file (ircview: back-port of Tribes FearGuiIRCView.cpp, 16 of 16, 2,390 B); GuiIRCListBox waits on onRender (blockers.csv). hudManager p1/p2 swapped (10 pins, a cast fixed). Next: the queue after a
    look at their bounds; later or blocked: the Herc float file 0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves: hudManager p1/p2 pins (about 12), the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon

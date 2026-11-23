@@ -22,3 +22,18 @@
 @$xt$19SimGui@GuiPhoneList 4c8a28
 @$xt$16SimGui@GuiButton 4c834c
 @$xt$17SimGui@GuiTabCtrl 4c917c
+
+## Lines for tools/communal_pins.txt
+# hudManager p1/p2 (Hud::HudLayout file A, report hudmgr_2026-11-22; checked 2026-11-23)
+@$xt$13Hud@HudLayout 508fbc
+# @$xt$8GWCanvas 47aecc   (2026-11-23: not needed; p1 casts to SimGui::Canvas)
+# @$xt$8GWWindow 4470e8   (2026-11-23: moved gwMain by -84 B; left out)
+@$xt$41Persistent@%TaggedClass$t13Hud@HudLayout% 50903c
+@Hud@HudLayout@Entry@$bctr$qqrv 508fb8
+@Hud@HudLayout@$bdtr$qqrv 509014
+@Persistent@%TaggedClass$t13Hud@HudLayout%@create$xqqrv 5090ac
+@Persistent@%TaggedClass$t13Hud@HudLayout%@dump$xqqrv 5090cc
+@Persistent@%TaggedClass$t13Hud@HudLayout%@initFields$xqqrv 5090e8
+@Hud@HudLayout@processEvent$qqrpx8SimEvent 5090f0
+@Hud@HudLayout@processQuery$qqrp8SimQuery 5090f4
+@Persistent@%TaggedClass$t13Hud@HudLayout%@$bdtr$qqrv 5090f8
