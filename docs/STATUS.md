@@ -27,7 +27,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`). S-009, S-011, L-009 answered (wait for the askers to close them; L-009: `SCRIPT_FACTS` §12); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), terrain/volume file names too; the rest (StaticInterior, SimTrigger) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
+0. **X1 requests of the other three** (open ones: `session_start.py`). S-009, S-011, L-009 answered (wait for the askers to close them; L-009: `SCRIPT_FACTS` §12); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), terrain/volume file names too; StaticInterior done 2026-11-22 (`"interior"`); the rest (SimTrigger ...) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file

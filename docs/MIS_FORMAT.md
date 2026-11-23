@@ -45,3 +45,16 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
   name and two other strings, all empty except the skin in the stock files.
 - What can be done now: take objects out of a group (the name goes with the node), add a copy of an object from any retail
   mission, make N copies, and move or turn the five classes above. Herc, Tank and Flyer can be moved, turned and given another pilot id or skin.
+
+## StaticInterior (2026-11-22, from its class run; `mis_tool.py` key `"interior"`)
+Read from byte-exact `StaticInterior::read` (0x457e78) and the swapped `SimInteriorShape::read`; all 333 StaticInterior nodes of the
+75 retail files decode, and the 75 files still rebuild byte for byte through the writer. The data (after the object's version word):
+- u32 version (3; 2 in seven nodes), u8 **team** (the team bits 1, 2, 4, 8; 0 = none: 173 nodes), **class name** (u8 length + bytes;
+  empty in 331 nodes, `BlueTriggerDown` and `cin` once each), from version 3 a u8 the editor's inspector labels **sensorable**;
+- SimInteriorShape: u32 version 4, then the SimMovingShape/SimShape data as for StaticShape (versions 2, 2; **position** at +0x2c,
+  **rotation** in radians at +0x38 from the start of that block);
+- at +117 of that block the **interior file** (`.dis`) as a String: u32 length that counts a closing NUL, the bytes, the NUL;
+- u8 container flag, u32 initial / destroyed / light state (0, -1, 0 in the stock files), u32 light updates per second (15), u8
+  collisions disabled, u32 n and n x 16 bytes of light animation parameters (kept as they are).
+Editable through `"interior"`: team, class name, sensorable, position, rotation, file (any length), container, the three states, the
+light rate and the collision flag. Tested: one interior moved by 100, given a longer file name and team 4, rebuilt, read back as edited.

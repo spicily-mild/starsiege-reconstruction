@@ -26,6 +26,9 @@ bytes of "data", so editing the position there moves the object. Herc, Tank, Fly
 Vehicle record (Vehicle::read 0x481388, version 6); "pilot" is the pilot id (Vehicle::loadAIData 0x47b0bc: 1-15 the stock
 DatPilot ids, others a Pilot the mission's .cs defines, -1 none); build re-encodes only an edited vehicle.
 SimVolume and SimTerrain get "file" (the volume file, e.g. Mars.Sim.vol; the terrain's .ted file); build writes it back.
+StaticInterior gets "interior": {team, class_name, sensorable (version 3), position, rotation (radians), file (the .dis), container,
+states [initial, destroyed, light], lights_per_second, collisions_disabled, light_anims (count, read only)}; build writes it back
+(a longer or shorter file or class name too). 333 of 333 retail nodes decode.
 Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
@@ -71,6 +74,48 @@ def put_file(cls, d, name):
     at = FILE_AT[cls]; s = name.encode('latin-1')
     if len(s) > 255: raise SystemExit('file name longer than 255 bytes: %r' % name)
     return d[:at] + bytes([len(s)]) + s + d[at + 1 + d[at]:]
+
+# StaticInterior (2026-11-22, L-007, from its class run: StaticInterior::read 0x457e78 and SimInteriorShape::read, both byte-exact):
+# u32 version (3; 2 in 7 retail nodes), u8 team (bits 1, 2, 4, 8; 0 none), class name (u8 length, the bytes), from version 3 a u8 the
+# inspector calls "sensorable" (SI_IDITG_SENSORABLE); then SimInteriorShape: u32 version 4 and the SimMovingShape/SimShape data
+# (versions 2, 2, position at +0x2c, rotation at +0x38 as for StaticShape); at +117 the interior file as a String (u32 length
+# counting a closing NUL, the bytes, the NUL), then u8 container flag, u32 initial / destroyed / light state, u32 lights per second,
+# u8 collisions disabled, u32 n and n x 16 bytes of light animation parameters. Checked on all 333 nodes of the 75 retail files.
+def _si_base(d):
+    if len(d) < 6 or 6 + d[5] > len(d): return None
+    b = 6 + d[5] + (1 if struct.unpack_from('<I', d, 0)[0] >= 3 else 0)
+    if d[b:b + 12] != bytes.fromhex('040000000200000002000000') or len(d) < b + 121: return None
+    n = struct.unpack_from('<I', d, b + 117)[0]; f = b + 121
+    if n < 1 or f + n + 22 > len(d) or d[f + n - 1] != 0: return None
+    k = struct.unpack_from('<I', d, f + n + 18)[0]
+    if f + n + 22 + 16 * k != len(d): return None
+    return b, f, n
+
+def get_interior(d):
+    r = _si_base(d)
+    if r is None: return None
+    b, f, n = r; t = f + n
+    v = {'team': d[4], 'class_name': d[6:6 + d[5]].decode('latin-1'),
+         'position': list(struct.unpack_from('<3f', d, b + 0x2c)), 'rotation': list(struct.unpack_from('<3f', d, b + 0x38)),
+         'file': d[f:f + n - 1].decode('latin-1'), 'container': d[t],
+         'states': list(struct.unpack_from('<3i', d, t + 1)), 'lights_per_second': struct.unpack_from('<i', d, t + 13)[0],
+         'collisions_disabled': d[t + 17], 'light_anims': struct.unpack_from('<I', d, t + 18)[0]}
+    if struct.unpack_from('<I', d, 0)[0] >= 3: v['sensorable'] = d[6 + d[5]]
+    return v
+
+def put_interior(d, v):
+    r = _si_base(d)
+    if r is None: raise SystemExit('StaticInterior data not in the known layout; edit "data" instead')
+    b, f, n = r; ver = struct.unpack_from('<I', d, 0)[0]
+    cn = v['class_name'].encode('latin-1'); fn = v['file'].encode('latin-1') + b'\0'
+    if len(cn) > 255: raise SystemExit('class name longer than 255 bytes')
+    head = struct.pack('<I', ver) + bytes([v['team'] & 0xff, len(cn)]) + cn + (bytes([v.get('sensorable', 1) & 0xff]) if ver >= 3 else b'')
+    mid = bytearray(d[b:b + 117])
+    struct.pack_into('<3f', mid, 0x2c, *v['position']); struct.pack_into('<3f', mid, 0x38, *v['rotation'])
+    tail = bytearray(d[f + n:])
+    tail[0] = v['container'] & 0xff; struct.pack_into('<3i', tail, 1, *v['states']); struct.pack_into('<i', tail, 13, v['lights_per_second'])
+    tail[17] = v['collisions_disabled'] & 0xff
+    return head + bytes(mid) + struct.pack('<I', len(fn)) + fn + bytes(tail)
 
 VEHICLES = ('Herc', 'Tank', 'Flyer')
 
@@ -176,6 +221,9 @@ class Parser:
                 if pl: node['place'] = pl
                 fn = get_file(cls, body[4:])
                 if fn is not None: node['file'] = fn
+                if cls == 'StaticInterior':
+                    si = get_interior(body[4:])
+                    if si: node['interior'] = si
                 if cls in VEHICLES:
                     v = vehicle_view(body[4:])
                     if v: node['vehicle'] = v
@@ -235,6 +283,7 @@ def build_obj(n, parent_named=False):
             if 'place' in n: d = put_place(d, n['place'])
             if 'vehicle' in n: d = vehicle_put(d, n['vehicle'])
             if 'file' in n: d = put_file(n['class'], d, n['file'])
+            if 'interior' in n: d = put_interior(d, n['interior'])
             body += d
     else:
         body = bytes.fromhex(n.get('data', ''))
