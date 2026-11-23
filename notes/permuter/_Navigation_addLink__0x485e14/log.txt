@@ -1,0 +1,4 @@
+start _Navigation_addLink__0x485e14: exact False, same size True, -S 92.7%, raw 69.8%
+round 1: 23 candidates
+round 2: 65 candidates
+round 3: 65 candidates

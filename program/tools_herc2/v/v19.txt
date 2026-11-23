@@ -1,21 +1,21 @@
 @@ old
    coefficient.mass = def->unk58;
-   sub_407854(manager, 7, 0)->addObject(this);
+   findObject(manager, 7, 0)->addObject(this);
 @@ a
    coefficient.mass = def->unk58;
    SimContainer *z = 0;
-   sub_407854(manager, 7, z)->addObject(this);
+   findObject(manager, 7, z)->addObject(this);
 @@ b
    coefficient.mass = def->unk58;
    int zero = 0;
-   sub_407854(manager, 7, (SimContainer *)zero)->addObject(this);
+   findObject(manager, 7, (SimContainer *)zero)->addObject(this);
 @@ c
    float m = def->unk58;
    coefficient.mass = m;
    SimContainer *z = 0;
-   sub_407854(manager, 7, z)->addObject(this);
+   findObject(manager, 7, z)->addObject(this);
 @@ d
    coefficient.mass = def->unk58;
-   SimContainer *cont = sub_407854(manager, 7, 0);
+   SimContainer *cont = findObject(manager, 7, 0);
    cont->addObject(this);
    if (0) ;

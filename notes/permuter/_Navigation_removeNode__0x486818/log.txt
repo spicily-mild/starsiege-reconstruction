@@ -1,0 +1,5 @@
+start _Navigation_removeNode__0x486818: exact False, same size False, -S 98.3%, raw 93.1%
+round 1: 43 candidates
+round 2: 123 candidates
+round 3: 120 candidates
+best: (none) -> exact False same size False -S 98.3 raw 93.1 (start -S 98.3 raw 93.1); body in -

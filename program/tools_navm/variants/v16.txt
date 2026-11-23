@@ -7,7 +7,7 @@ void Footprints::updateContainer()
       return;
    }
    if (first != -1 && !getContainer())
-      sub_407854(manager, 7, this)->addObject(this);
+      findObject(manager, 7, this)->addObject(this);
 }
 =====
 // 0x489c3c (GUESS 0.3, called from Herc::processEvent 0x49b460): the trail is in the root container while it holds quads
@@ -16,7 +16,7 @@ void Footprints::updateContainer()
    if (first == -1 && getContainer() != 0)
       getContainer()->removeObject(this);
    else if (first != -1 && getContainer() == 0)
-      sub_407854(manager, 7, this)->addObject(this);
+      findObject(manager, 7, this)->addObject(this);
 }
 =====
 // 0x489c3c (GUESS 0.3, called from Herc::processEvent 0x49b460): the trail is in the root container while it holds quads
@@ -26,7 +26,7 @@ void Footprints::updateContainer()
       getContainer()->removeObject(this);
    else if (first != -1 && getContainer() == 0)
    {
-      SimContainer *root = sub_407854(manager, 7, this);
+      SimContainer *root = findObject(manager, 7, this);
       root->addObject(this);
    }
 }
