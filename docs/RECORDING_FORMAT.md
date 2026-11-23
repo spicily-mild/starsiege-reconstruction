@@ -152,7 +152,7 @@ Ids 259–261, 263, 266, 268 and 273 belong to classes whose registration isn't 
 - **The version check** (`processRecorderStream` kind 1): a version text other than `V 001.000r` prints `obsolete recording (%s,
   current is %s)` and ends playback unless `$playOldRecording` is true (strings at retail file offsets 0x2b619d / 0x2b61ae).
 - **Control blocks** are 5 floats for Herc/Tank and 8 for a Flyer; `parse_recording2.py` now sizes each by what follows it. All 49,508
-  in the corpus are 5 floats. Flyers are in the shipped game (datVehicle.cs ids 9, 18, 19, 91-93) but are AI vehicles: no shipped
+  in the corpus are 5 floats. Flyers are in the shipped game (datVehicle.cs ids 9, 18, 19, 91-93, 110, 111, 130-132) but are AI vehicles: no shipped
   script allows one to a player, and a recording stores only the recording player's own vehicle (lab R-033 asks whether a player can fly one).
 - **Gate:** of 71 distinct `.rec` files held, 15 are Tribes recordings (`trorbs.zip`); of the 56 Starsiege ones 55 walk to the end
   byte for byte (16 `V 001.000r`, 39 `V 000.147r`-`0.305r`); `Daves_Example.rec` (Oct 1998 pick) has a pre-release layout (its kind 1

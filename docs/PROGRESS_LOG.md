@@ -3903,3 +3903,12 @@ what had come in since and what that one missed. Everything below was measured o
   Wrapped as files, all 44 mission Flyer records dump + build byte-identical through build_vehicle_config.py (Herc 227, Tank 129):
   the tool handles FLYR. Asked the owner which volume he means.
 - **Request R-037 to the archive (owner, 2026-11-23: "There are mods that enable flyers, ask the archive").** Looked up first: no flyer mod in the exchange. Asked: the mods with readmes (what they enable, base version, author handle) and any FLYR loadout file or recording made with one; for the untested player-Flyer paths (recording control block, loadout files) and how players were put in Flyers.
+- **Shipped Flyers, the full picture (lead, 2026-11-23; owner: "They must exist somewhere in the retail install, they are rendered in
+  the campaign missions and perform their own actions").** In the retail 1.000 install a Flyer is: its definition, a data script in
+  Buddy_CD_Files/scripts.vol (datFlyer_tr_bans, tr_carg, tr_escape, cy_advo, cy_drop, cy_cons, kn_bans, kn_drop, tr_drop, tr_drac,
+  tr_conv), built by datVehicle.cs as ids 9, 18, 19, 91, 92, 93, 110, 111, 130, 131, 132 (eleven, not the six an earlier entry
+  named: a `head` cut the list); its shape, all eleven .dts (tr_carg.dts ...) in Buddy_CD_Files/gameObjects.vol, with exhaust shapes
+  (flyerExhaust); its AI manoeuvre net flyerManeuver.ai (gameObjects.vol); and in a mission its FLYR vehicle record (44 in the retail
+  missions, read byte for byte by mis_tool and build_vehicle_config). No loadout file (.veh/.fvh) exists for them: a loadout is what the
+  vehicle lab saves for a player vehicle, and no shipped allowVehicle names a Flyer id. Corrected the id list in R-033, R-037,
+  RECORDING_FORMAT.md and parse_recording2.py.
