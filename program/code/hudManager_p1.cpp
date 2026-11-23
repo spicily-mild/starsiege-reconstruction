@@ -32,7 +32,8 @@ HudMeterInfo hudMeterTable[18] =
 // 0x508aa0 (GUESS name 0.3): the full HUD needs a canvas of at least 600 x 380 pixels
 int hudCanvasLarge(SimManager *manager)
 {
-   GWCanvas *canvas = dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
+   // retail 0x508ab7 pushes the type descriptor of SimGui::Canvas (tpid 0x47a19c), not GWCanvas (0x47aecc): relink 2026-11-23
+   SimGui::Canvas *canvas = dynamic_cast<SimGui::Canvas *>(manager->findObject("simCanvas"));
    if (!canvas)
       return 0;
    Point2I size = canvas->getClientSize();
