@@ -515,3 +515,21 @@ recon/program/code/playerPacketStream_p4.cpp 41a6b0
 recon/program/code/playerPacketStream_p5.cpp 41ab00 6b7328
 recon/program/code/optionsDelegate_p3.cpp 53a164
 recon/program/code/optionsDelegate_p4.cpp 53a30c 6e47d8
+recon/program/code/vehCustController_p1.cpp 4eea24
+recon/program/code/vehCustController_p2.cpp 4eebb8
+recon/program/code/vehCustController_p4.cpp 4ef150
+recon/program/code/vehCustController_p5.cpp 4ef5f8
+recon/program/code/vehCustController_p6.cpp 4ef844
+recon/program/code/vehCustController_p7.cpp 4f0900
+recon/program/code/vehCustController_p8.cpp 4f0a6c
+recon/program/code/vehCustController_p9.cpp 4f10c0
+recon/program/code/vehCustController_p10.cpp 4f20fc
+recon/program/code/vehCustController_p3.cpp 4ef06c
+recon/program/code/inputConfigDelegate_p1.cpp 547c48 6e68e4
+recon/program/code/waitRoomDelegate_p1.cpp 53bb40
+recon/program/code/waitRoomDelegate_p2.cpp 53c070
+recon/program/code/waitRoomDelegate_p3.cpp 53dbc8
+recon/program/code/waitRoomDelegate_p5.cpp 53e040
+recon/program/code/waitRoomDelegate_p6.cpp 53e3bc
+recon/program/code/hudManager_p4.cpp 5094d4 6dc6f4
+recon/program/code/optionsDelegate_p5.cpp 53a35c 6e47f4
