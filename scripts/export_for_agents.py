@@ -54,6 +54,8 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tools/agent_kit/skills/starsiege-exchange/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
  ('both', '.claude/skills/verified-copy/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
  ('both', 'scripts/exchange_check.py', 'checks the exchange folder and shows what is new for you; run it at the start of every session'),
+ ('archive', 'tables/recordings_people.csv', 'A-005: handles, squad fields, chat and game text from 23 Starsiege recordings (file, sha256, frame, packet offset; readable=n marks a misdecoded text); made by scripts/rec_people.py'),
+ ('archive', 'scripts/rec_people.py', 'A-005: the tool that made recordings_people.csv (needs ssnet.py, ssbits.py, parse_recording2.py of ours and a 1.004 exe; ask for them if you want to run it)'),
  ('archive', 'tables/holdings.csv', 'every archive, image, build and patch file the reconstruction holds: name, size, sha256'),
  ('both', 'tables/patch_notes.csv', 'the official patch notes 1.002-1.004, one row per note, with the functions they touch'),
  ('both', 'data/patches/readmes/**/*', 'the three official patch readmes, extracted byte-exact from the patch installers'),

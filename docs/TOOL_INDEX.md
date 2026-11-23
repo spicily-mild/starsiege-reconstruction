@@ -114,6 +114,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6)
 - `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
 - `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
+- `rec_people.py`: People and words in Starsiege recordings (.rec)
 - `recon_build.py`: Compile a file of the private reconstruction tree (recon/) with the calibrated BC5.02 flags and the Tribes include paths.
 - `recon_build_all.py`: Compile every file listed in tools/swaps.txt for tools/check_state
 - `recover_definition_layouts.py`: Recover field layouts of the *Definition objects built by DatPlugin script commands.
