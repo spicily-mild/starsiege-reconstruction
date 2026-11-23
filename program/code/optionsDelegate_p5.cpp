@@ -1,16 +1,16 @@
 // Reconstruction (retail 1.000), Starsiege-only: SimGui::OptionsDelegate, part 5 of optionsDelegate.cpp: retail 0x53a35c-0x53a824 (execKeyMapActions, onDialogPop,
 // saveOptionTabs, loadOptionTabs, clearOptionTabs, apply3DCard), data = the literals 0x6e47f4-0x6e49f0 (dword-aligned at both ends). Light header (see optionsDelegate_t.h).
-// Reads the key-map list global at 0x71d3d0, which no swapped file defines (the relink needs a definition or pin for `_actionMaps`).
+// Reads the key-map list at 0x71d3d0: InputConfig::Plugin::actionMapTypes of the swapped inputConfig.cpp (view in optionsDelegate_t.h; lead 2026-11-22).
 // Not included: the Responder thunk 0x53a824 (emitted with the vtable by the constructor 0x538444). Cut out of the whole-file draft optionsDelegate.cpp.
 #include "optionsDelegate_t.h"
 
 // 0x53a35c: run "newActionMap( <name> );" for every registered key map (the entry's name minus its extension, GUESS)
 void execKeyMapActions()
 {
-   for (int i = 0; i < actionMaps.count; i++)
+   for (int i = 0; i < InputConfig::Plugin::actionMapTypes.count; i++)
    {
       char buf[256];
-      sprintf(buf, "newActionMap( %s", actionMaps.array[i]->name);
+      sprintf(buf, "newActionMap( %s", InputConfig::Plugin::actionMapTypes.array[i]->name);
       buf[strlen(buf) - 4] = 0;
       strcat(buf, " );");
       Console->evaluate(buf, false);

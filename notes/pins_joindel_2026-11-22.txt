@@ -1,0 +1,10 @@
+# Pins prepared 2026-11-22 (lead) for joinDelegate_p1-p3 (wave 1, run joindel); apply to tools/communal_pins.txt after wave 2 is accepted,
+# then add the three joindel swaps lines and run tools/check_state --full. Vector triple from the joindel agent (find_pins by bytes);
+# the four type descriptors from the retail RTTI table (work/triage/<retail sha>/classes.csv: tpid = descriptor address).
+@%Vector$t9AddrEntry%@$bdtr$qqrv 537db8
+@%Vector$t9AddrEntry%@$bctr$qqrs 537de8
+@%Vector$t9AddrEntry%@resize$qqri 537e04
+@$xt$17SimGui@SimpleText 4bdf88
+@$xt$19SimGui@GuiFancyList 4c0aa8
+@$xt$20SimGui@GuiServerList 4c891c
+@$xt$19SimGui@GuiPhoneList 4c8a28

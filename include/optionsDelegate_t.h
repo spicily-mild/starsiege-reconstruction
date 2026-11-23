@@ -103,7 +103,9 @@ struct ActionMapList_g                      // a Vector<ActionMapRec_g *> of ret
    int growBy;
    ActionMapRec_g **array;
 };
-extern ActionMapList_g actionMaps;          // 0x71d3d0 (GUESS): the registered key maps; owned by another 1999 file that is not swapped (read by p5 only)
+// 0x71d3d0 is InputConfig::Plugin::actionMapTypes (static member defined in the swapped inputConfig.cpp, private there; lead 2026-11-22).
+// This light header declares a view of it under the same mangled name (@InputConfig@Plugin@actionMapTypes) instead of including inputConfig.h.
+namespace InputConfig { class Plugin { public: static ActionMapList_g actionMapTypes; }; }
 
 void execKeyMapActions();                   // 0x53a35c
 void apply3DCard(const char *name);         // 0x53a738
