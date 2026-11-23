@@ -37,7 +37,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    `class_queue.py` (skip its two mislabelled rows: WORK_PACKAGES §4a), `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). What is done, per file: `tables/class_runs.csv`; what waits: `tables/blockers.csv`.
    Next: the queue as `session_start.py` prints it, after a look at each run's bounds (a brief with far more functions than the queue's count runs into a shared block: cut it to
-   its core, as for GuiIRCView; a Tribes name on a neighbour means there may be a Tribes file to port). GuiIRCListBox waits on onRender. Later or blocked: the Herc float file
+   its core, as for GuiIRCView (§4a); a Tribes name on a neighbour means there may be a Tribes file to port). GuiIRCListBox waits on onRender. Later or blocked: the Herc float file
    0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
