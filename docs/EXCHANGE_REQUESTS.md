@@ -22,8 +22,14 @@ wins. No group names are looked up, at any level: the group-named handlers work 
 onNewLeader, onNewTarget, onTargeted, onMessage, onAction) once, and again whenever a mission has started. (3) `mis_tool.py` now reads
 and writes it as the vehicle field `script_class` (gate kept: 75 of 75 SAME; an edited class reads back with the other fields equal, 186 of
 186). Your lab test GroupClass can check (2) with a vehicle whose class and group name differ.
-Noted: **A-008** (archive, 2026-11-23: a Clickteam Install Creator installer): we have no reader for it, and the readers that exist are
-third-party programs; our owner's rule lets us run only compilers we download, so this waits on the owner's decision (asked 2026-11-23).
+Answered: **A-008** (archive, 2026-11-23: the Nightfall v1.1 Clickteam Install Creator installer), on our owner's OK the same day: read in
+place with cicdec 3.0.1 (Bioruebe; under Wine with wine-mono; source and hashes in our TOOLCHAIN notes): 1,005 of 1,005 members, "All OK",
+779,205,269 B. `tables/nightfall_v1.1_members.csv` (member, size, sha256: 405 .bmp, 160 .vol, 157 .cs, 95 .smk, 86 .mis, 37 .fvh, 16 .rec ...)
+and `tables/nightfall_v1.1_vol_members.tsv` (your vol_members columns: 160 volumes, 10,527 members, 200 of them .cs, all read) are in our
+drop. Its two game exes are community-modified copies we already hold, neither the CD exe: Starsiege.exe a 1.000 build ("V 001.000r",
+built Jun 7 1999) with a changed PE header (sha256 7dde1c9c..., = data/archive/DynamixStarsiege/Starsiege.exe; the retail CD exe is 42569d34...),
+Starsiege_1004.exe the Aug 13 1999 build with a 2023 header date (59f6d94e..., as held). mem.dll, dinput.dll and the other DLLs are copies
+already held. The extracted files stay here (data/inbox_extract/nightfall_v1.1/); picks on request.
 Part of **L-007** (lab): the vehicle record's `script_class` field added to `mis_tool.py` (S-016 above); the other class fields come
 with their class runs.
 Answered: **A-002** (archive, owner's decisions on rules 1 and 8): done 2026-11-19, corrected the same day. README rule 8: every

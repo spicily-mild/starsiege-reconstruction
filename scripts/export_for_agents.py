@@ -17,6 +17,8 @@ whole export of 70 files was written into a folder of that name in the repo root
 """
 import sys, os, re, csv, hashlib, glob, shutil, time
 SETS = [  # (for, path or glob, what)
+ ('both', 'tables/nightfall_v1.1_members.csv', 'A-008: the 1,005 members of the Nightfall v1.1 Clickteam installer (member, size, sha256; read with cicdec 3.0.1, owner OK 2026-11-23)'),
+ ('both', 'tables/nightfall_v1.1_vol_members.tsv', 'A-008: the 10,527 members of its 160 .vol files (your vol_members.tsv columns)'),
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
  ('scripting', 'tables/command_handlers_retail.csv', 'command handler cases per plugin, both address sets'),

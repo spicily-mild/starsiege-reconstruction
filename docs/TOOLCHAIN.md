@@ -234,3 +234,13 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   every out-of-date `.cpp` of a library in ONE process; we start one process per file without `-H`. Tested on the two frame
   blockers 2026-11-22 (`scripts/probes/multi_compile.py`): several files in one process change nothing; the `-H` options without
   a header image change nothing; an image really in use changes one toolPlugin frame (quirk C10) and nothing in simVolumetric.
+
+## Third-party readers (not compilers; each one on the owner's word)
+- **cicdec 3.0.1** (Bioruebe, BSD 3-clause; Clickteam Install Creator unpacker, .NET), owner 2026-11-23 for A-008 ("A-008: you have my
+  permission"). Source https://github.com/Bioruebe/cicdec/releases/download/3.0.1/cicdec.zip, sha256 5516946909...abe52
+  (`551694690919e668625697be88fedac0b1cfefae321f2440ad48bc65920abe52`); cicdec.exe `2cb57d67a0a9...943a`, Bio.cs.dll `432f9b0e72ef...ca6544`,
+  ICSharpCode.SharpZipLib.dll `c287e9b07a82...dee3`. Installed in `data/thirdparty/cicdec_3.0.1/`, run under Wine in its own prefix
+  `data/thirdparty/wineprefix_cicdec` (never the C:\BC5 prefix) with **wine-mono 8.1.0** (https://dl.winehq.org/wine/wine-mono/8.1.0/
+  wine-mono-8.1.0-x86.msi, sha256 `0ed3ec533aef79b2f312155931cf7b1080009ac0c5b4c2bcfeb678ac948e0810`). Run:
+  `WINEPREFIX=$PWD/data/thirdparty/wineprefix_cicdec WINEDEBUG=-all wine data/thirdparty/cicdec_3.0.1/bin/cicdec.exe [-si] Z:\path\in.exe Z:\path\outdir`
+  (output into a new empty folder under data/inbox_extract/; it is untrusted data). Nightfall v1.1 (602,661,379 B): 1,005 of 1,005, "All OK".

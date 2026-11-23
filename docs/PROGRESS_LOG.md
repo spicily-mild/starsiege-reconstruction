@@ -3822,3 +3822,11 @@ what had come in since and what that one missed. Everything below was measured o
   (0x54c918-0x54dfc4) are no class of this file: out-of-line inline/template code called from Vehicle, Turret, ShieldState, Flyer, Herc,
   Tank, HudSim, HudMtrCtrl (vehicle_p.h already names parts: Part60, Obj9c8, the sensor sweep 0x54d938); 0x54c740/0x54c748 end the
   previous file. The data starts with a `.sae` literal: simAction.h before the class header (C38). Quirk C66. Names guesses 0.3.
+- **A-008 answered (lead, 2026-11-23, on the owner's word "A-008: you have my permission").** cicdec 3.0.1 (Bioruebe, .NET) under Wine
+  with wine-mono 8.1.0, both in a prefix of their own (`data/thirdparty/`, hashes in docs/TOOLCHAIN.md "Third-party readers"); the
+  installer read in place in the archive's folder, written to data/inbox_extract/nightfall_v1.1/: 1,005 of 1,005 members, "All OK",
+  779,205,269 B. Exported `tables/nightfall_v1.1_members.csv` (sha256 per member) and `tables/nightfall_v1.1_vol_members.tsv` (160
+  volumes, 10,527 members, 200 .cs; read with the extract_vol.py layout, index only). No new binary evidence: Starsiege.exe is a
+  community-modified 1.000 build (V 001.000r, Jun 7 1999, changed header) and Starsiege_1004.exe the Aug 13 1999 build with a 2023 header
+  date, both held under data/archive; every DLL held (mem.dll, dinput.dll in holdings.csv). Lead check: a first answer called the
+  exe "the retail 1.000 exe" by its evidence_builds row; the sha256 differs from data/builds, corrected before the commit.
