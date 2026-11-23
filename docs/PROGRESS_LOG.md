@@ -3686,3 +3686,10 @@ what had come in since and what that one missed. Everything below was measured o
   (0x41c03c, 0x41c248, 0x41c340, 0x41c5e4, 0x41cd88, 0x41d98c, all `functional`) and raw retail 0x4ff490 (the client control asks at
   most once a second), 0x4b0bc8/0x4b0bf2 (the two commands). Answer to (2): not possible, a row is a connected client; AI only as a
   column's text. Not read: row order and sorting in GuiScoreList (stop rule). Exported, `RESULT: OK`.
+- A-005 (archive's recordings, owner: "Do a-005"): `scripts/rec_people.py` (ssnet.py events over parse_recording2.py; gate: the Dynamix
+  files 0 undecoded packets, Tribes files reported as not decoded) over 38 files: `tables/recordings_people.csv`, 675 rows (60 handles,
+  46 squad fields, 365 chat and kill lines) from 23 Starsiege recordings; two ATR2 chat lines (protocol 0.305) misdecode bit-shifted and
+  are marked `readable = n`. `contact_scan.py`: nothing. Exported to the archive with the tool, `RESULT: OK`, copy read back.
+- Earthsiege 2 and the other 3Space-era exes (archive R-027; owner: "look at the earthsiege 2 builds if that would help"): pe_triage
+  over the picks. ES2 shares only the stream library with retail 1.000 (`RELEASE_BUILDS.md`, "Other useful contents"): a different engine
+  generation, no code to compare; naming and design hints only. 15 rows added to `tables/evidence_builds.csv`.
