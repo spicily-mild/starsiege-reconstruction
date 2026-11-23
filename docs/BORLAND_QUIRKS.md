@@ -66,6 +66,9 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 | C56 | **ShieldState (shield).** A `bool` member or argument from `x && y` is stored from the register without `setne`; `(x && y) ? 1 : 0` adds a `setne` (packRecord 0x466680, pack: `writeFlag(active && def)`). |
 | C57 | **ShieldState (shield).** `t = c ? !t : false` is not retail's shape; a named local first (`bool toggled = !t; if (c) t = toggled; else t = false;`) is. A `long double` constant `(1.0L / M_2PI)` gives retail's `fld tbyte` mantissa a2f9836e4e4416f4 (not the correctly rounded 1/2pi). |
 | C58 | **ShieldState (shield).** `RMat3F inv = *xf; inv.inverse(); m_mul(p, inv, &out)` with `xf` a `TMat3F *` reproduces retail's flags copy, `rep movsd` and the inline Tribes `RMat3F::inverse`; declare `out` before `inv`. `m_sincos(member, &x, &y)` keeps a one-slot frame, a named `AngleF` copy adds a slot. Other notes of the run (compound float forms, inline float returns staying in st(0), shared zero register of `a = b = c = 0`): `recon/notes/reports/shield_2026-11-23.md`. |
+| C59 | **Navigation (matcher nav, 2026-11-23; seen on exact functions, not re-tested by the lead).** Stack parameters of `__fastcall` (beyond eax/edx/ecx) are declared in reverse of the order Ghidra lists them: the first declared stack parameter has the highest address. A Ghidra float pair passed as `&param` is a by-value `Point2F`. |
+| C60 | **Navigation (nav).** The 1999 source used an abs macro `((x) > 0 ? (x) : -(x))` and small inline helpers with reference parameters: a `dist2(const Point2F &, const Point2F &)` helper made pointDistance 0x4846c0 exact where the open-coded form was not. |
+| C61 | **Navigation (nav).** `delete p;` alone gives retail's single null test; an explicit `if (p) delete p;` adds a second. |
 
 ## 2. What an object contains
 | # | Behaviour | Evidence |

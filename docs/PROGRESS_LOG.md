@@ -3766,3 +3766,11 @@ what had come in since and what that one missed. Everything below was measured o
   pins and swaps; blockers.csv row now names p4 and the crash (a toolchain question). ESShapeInstance briefed for the next class run:
   file 0x4bbed8 (first ctor) - 0x4bd620 (ESPalette's file starts; GuiBitmapCtrl twin swapped at 0x4be338); 0x4bbaf0-0x4bbed8 (Vector
   triples) is the previous file's tail (SimDebrisCloud type-descriptor block 0x4bbaf0).
+- **S1 Navigation (one sonnet `matcher`, nav), accepted: 6 partial files swapped, 11 functions, 1,532 B.** navigation_p1 0x484624 (pop,
+  cellDistance, pointDistance), p2 0x4852b8 (lineDistance), p3 0x485db4 (processEvent, processQuery), p4 0x485fe8 (addEdge, nearest),
+  p5 0x4866d4 (unlinkCell, unlinkEdge), p6 0x486bb0 (blockRect). accept_run all 100%, 0 TWO-NAMES from navigation; check_state --full
+  ALL CHECKS PASSED, 554 files, 46.970%. 30 written: 16 exact (5 waiting: ctor, dtor, ESDropPointGroup getClass/read/write), 10 DIFF,
+  4 unplaced (placeAtDropPoint 0x487df0: 808 B transcription, unverified). Bounds (agent): file 0x484464 to the end of
+  TaggedClass<ESDropPointGroup> (the agent wrote 0x4882f0; the function at 0x4882e8 is 292 B, so 0x48840c): ESDropPointGroup is in this
+  file (same data order). Class size 0x9c0d0. Names guesses 0.3-0.5 except Navigation, SpecialPoint, BitVector and the named virtuals.
+  Quirks C59-C61 (agent-observed). Blocker row: the run 0x485cec-0x486c18 (about 2.4 KB) waits on addLink, addNode, removeNode.

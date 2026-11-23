@@ -556,3 +556,9 @@ recon/program/code/shieldState_p11.cpp 4669cc
 recon/program/code/shieldState_p3.cpp 4656d4
 recon/program/code/shieldState_p8.cpp 466680
 recon/program/code/shieldState_p10.cpp 466950
+recon/program/code/navigation_p1.cpp 484624
+recon/program/code/navigation_p2.cpp 4852b8
+recon/program/code/navigation_p3.cpp 485db4
+recon/program/code/navigation_p4.cpp 485fe8
+recon/program/code/navigation_p5.cpp 4866d4
+recon/program/code/navigation_p6.cpp 486bb0

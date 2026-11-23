@@ -126,6 +126,12 @@ recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
 recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
 recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3
+recon/program/code/navigation_p1.cpp,navigation_p1.obj,0x484624,0x48473c,,,1
+recon/program/code/navigation_p2.cpp,navigation_p2.obj,0x4852b8,0x48536c,,,1
+recon/program/code/navigation_p3.cpp,navigation_p3.obj,0x485db4,0x485e14,,,1
+recon/program/code/navigation_p4.cpp,navigation_p4.obj,0x485fe8,0x486210,,,1
+recon/program/code/navigation_p5.cpp,navigation_p5.obj,0x4866d4,0x486818,,,1
+recon/program/code/navigation_p6.cpp,navigation_p6.obj,0x486bb0,0x486c18,,,1
 recon/program/code/esNavMarker_p1.cpp,esNavMarker_p1.obj,0x4884c4,0x4885a8,,,1
 recon/program/code/esNavMarker_p1b.cpp,esNavMarker_p1b.obj,0x48861c,0x48868c,,,1
 recon/program/code/esNavMarker_p2.cpp,esNavMarker_p2.obj,0x488a80,0x488b1c,,,1

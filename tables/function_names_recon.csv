@@ -991,3 +991,27 @@ addr,name,confidence,evidence
 0x466d84,ShieldAmplifierState::factor,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
 0x466dc8,ShieldAmplifierState::initialise,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
 0x466e3c,findShieldAmplifierDefinition,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4845a4,NavOpenList::sift,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x484624,NavOpenList::pop,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x484658,cellDistance,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x4846c0,pointDistance,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x48473c,Navigation::search,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x484edc,Navigation::expandNode,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x4852b8,Navigation::lineDistance,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x48536c,Navigation::expandCell,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x485cec,Navigation::Navigation,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x485db4,Navigation::processEvent,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x485dd8,Navigation::processQuery,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x485e14,Navigation::addLink,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x485fe8,Navigation::addEdge,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486114,Navigation::nearest,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486210,Navigation::addNode,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x4866d4,Navigation::unlinkCell,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486788,Navigation::unlinkEdge,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486818,Navigation::removeNode,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x486b04,Navigation::~Navigation,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486bb0,Navigation::blockRect,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x486c18,Navigation::build,20,"draft, not exact recon (recon/program/code/navigation.cpp); guess from retail use"
+0x488184,ESDropPointGroup::getClass,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x48818c,ESDropPointGroup::read,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x4881b0,ESDropPointGroup::write,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
