@@ -3847,3 +3847,13 @@ what had come in since and what that one missed. Everything below was measured o
   244-byte Axis/Timer helper block (0x4faf38, 0x4fc318). One DIFF (compareServerRows, stop rule). Open: `findVehicleDefinition(int)`
   (guiServerInfo, hostDelegate) and `sub_4670c0(int)` (vehCustController_p4, vehicle_m5a, vehicle_p3b) name the same 0x4670c0: unify
   when one of their callers needs it. Quirk C68.
+- **mis_tool.py: edited vehicles fixed (lead, 2026-11-23; lab findings EditorPilot 2026-11-22 and ScriptClass 2026-11-23: a Herc whose
+  record was re-encoded is not created on 1.000/1.003r/1.004).** Measured: our encoder reproduces every retail vehicle stream (400 of
+  400 distinct install vehicles; 149 exactly, 251 with one extra final zero). The 251 decode to the record plus one junk symbol 0x74
+  after its end byte 01 (the decoder reads the padding); the record cut after 01 encodes to retail's bytes 400 of 400. The fault:
+  vehicle_put dropped the final zero whenever our zero-padding decoder still read the result, which cut real code bits in the 149
+  "keep" records (the lab's WAR_Martian_Standoff Hercs among them, by the symptom). Fixed: cut after 01, encoder's own ending; forced
+  re-encode 400/400 = retail, edits 400/400 read back, check 75/75 SAME. Lesson for tool gates: a round trip that returns unchanged
+  input untouched never tests the writer; force the re-encode. Exported; the lab asked to re-run EditorPilot and ScriptClass 1-3.
+  Still open in L-007 ("every field"): SimTrigger 172, SimCameraWaypoint 172, SimPlanet/SimSky/ESPalette/SimTerrain-extras 51 each,
+  SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2 objects are hex; StaticShape/Turret have only "place".

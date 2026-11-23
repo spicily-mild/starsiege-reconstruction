@@ -32,6 +32,12 @@ Starsiege_1004.exe the Aug 13 1999 build with a 2023 header date (59f6d94e..., a
 already held. The extracted files stay here (data/inbox_extract/nightfall_v1.1/); picks on request.
 Part of **L-007** (lab): the vehicle record's `script_class` field added to `mis_tool.py` (S-016 above); the other class fields come
 with their class runs.
+Part of **L-007** (lab, your ScriptClass and EditorPilot findings: an edited Herc is not created): **fixed 2026-11-23**, the fault was
+ours. `vehicle_put` dropped the stream's final zero byte whenever our own decoder still read the record; our decoder pads a short
+input with zero bits, the game's reader does not, and in 149 of 400 retail vehicles that byte holds the last code bits. Now an edited
+record is cut after its end byte 01 (a second tail byte, 0x74 in 251 records, is the decoder reading the padding) and encoded with
+the encoder's own ending: a forced re-encode of all 400 unchanged vehicles of the 51 distinct install missions gives retail's bytes
+back, 400 of 400; `check` 75 of 75 SAME. Please re-run EditorPilot and ScriptClass parts 1-3 with the new `mis_tool.py`.
 Answered: **A-002** (archive, owner's decisions on rules 1 and 8): done 2026-11-19, corrected the same day. README rule 8: every
 file is available to the other projects, vanilla first: scripts, binaries, forum pages, member lists, admin and ban files alike
 (owner: public and out of date for 30 years; evidence of a malicious post found from now on is asked about before sharing). Only

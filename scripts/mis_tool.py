@@ -36,6 +36,9 @@ byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.
 2026-11-23 (S-016): the vehicle field script_class (it was skipped as "empty in every retail file": wrong, the vehicle
 data is LZH-compressed): 778 unique .mis under data/, 3,044 vehicle records, 1,452 with a class (144 distinct); 186 vehicles of
 HA1/HB1/CC1/DM_Moonstrike: unchanged round trip identical 186, an edited class reads back with the other fields equal 186.
+2026-11-23 (lab ScriptClass/EditorPilot: edited Hercs not created): vehicle_put fixed (it cut the stream's last zero byte when our
+padding decoder still read the record; real code bits in 149 of 400). Now: a forced re-encode of every unchanged vehicle of the 51
+distinct install missions gives retail's bytes, 400 of 400; pilot + class edits read back, 400 of 400; check still 75 of 75 SAME.
 """
 import sys, os, json, struct, csv
 
@@ -172,11 +175,14 @@ def vehicle_view(data):
 def vehicle_put(data, f):
     dec, enc = _lzh()
     plain = dec(data); head, mid, old, tail = vehicle_split(plain)
-    new = vehicle_join(head, mid, f, tail)
-    if new == plain: return data
-    e = enc(new)
-    if e and e[-1] == 0 and dec(e[:-1]) == new: e = e[:-1]   # the retail streams have no final zero byte (755 of 755 vehicles)
-    return e
+    # The record ends with its byte 01 (tail[:1]); a second tail byte (0x74 in 251 of 400 retail vehicles) is the decoder turning the
+    # stream's zero padding into one more symbol, not data. Encoding the record cut after 01, with the encoder's own ending (padding
+    # and one zero byte), gives the retail stream back in 400 of 400 vehicles (2026-11-23). The old rule here (drop the final zero when
+    # our decoder still reads the record) cut real code bits in 149 of 400: our decoder pads a short input with zeros, the game's reader
+    # does not, and the lab's edited Hercs were never created (EditorPilot 2026-11-22, ScriptClass 2026-11-23).
+    new = vehicle_join(head, mid, f, tail[:1])
+    if new == plain[:len(plain) - len(tail) + 1]: return data
+    return enc(new)
 
 def put_place(d, pl):
     d = bytearray(d)
