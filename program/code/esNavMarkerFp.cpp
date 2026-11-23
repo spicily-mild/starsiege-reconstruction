@@ -53,7 +53,7 @@ void Footprints::updateContainer()
    if (first == -1 && getContainer())
       getContainer()->removeObject(this);
    else if (first != -1 && !getContainer())
-      sub_407854(manager, 7, this)->addObject(this);
+      findObject(manager, 7, this)->addObject(this);
 }
 
 // 0x48aae8 (slot 9)

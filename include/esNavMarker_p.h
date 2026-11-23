@@ -44,7 +44,7 @@ enum NavInspectIds { IDNAV_TAG = 400048, IDNAV_KIND = 400035, IDNAV_TEAM = 40003
 enum NavSimIds { ESNavMarkerSetId = 0x277, PlayerPacketStreamClientId = 0x27c, HudManagerId = 0x28b };
 #define ESNavMarkerEventType 0x46b
 
-extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);   // 0x407854 (as herc_p2.cpp: a container of the manager, by id; GUESS 0.2)
+extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (as herc_p2.cpp: a container of the manager, by id; GUESS 0.2)
 
 // other files (retail 0x419xxx, delinked; names as in staticShape_p.h / vehicle_m5.h, GUESS)
 extern bool hudExtra;                                   // 0x74d85c

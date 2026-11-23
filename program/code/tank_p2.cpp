@@ -261,7 +261,7 @@ void Tank::vfunc58(const Point3F *v)
    setMaskBits(0x20000);
 }
 
-extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);   // 0x407854 (GUESS 0.2: a container of the manager, by id)
+extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (GUESS 0.2: a container of the manager, by id)
 
 // 0x432790 (GUESS 0.3): set up the physics of the vehicle from its definition: bounding box from the shape's sphere, movement flags, mass,
 // the collision mask (none on a ghost); the vehicle enters the container of the manager
@@ -288,7 +288,7 @@ void Tank::sub_432790()
       forceMask |= 1;
    }
    setMass(def->unk58);
-   sub_407854(manager, 7, 0)->addObject(this);
+   findObject(manager, 7, 0)->addObject(this);
    vCbc.set();
    unkCe0 = -1000.0f;
    vCc8.set(0, 0, 1.0f);

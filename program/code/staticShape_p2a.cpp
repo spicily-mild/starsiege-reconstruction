@@ -56,7 +56,7 @@ bool StaticShape::sub_453db8(SimQuery *q)
          image.lightDirection = SimPlanet::shadowDirection;
          image.itype = SimRenderImage::Translucent;
          if (!image.root)
-            image.root = sub_407854(manager, 7, image.root);
+            image.root = findObject(manager, 7, image.root);
          image.preRenderShadow(*((SimRenderQueryImage *)q)->renderContext, manager->getCurrentTime());
       }
       else

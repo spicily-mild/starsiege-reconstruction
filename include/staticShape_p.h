@@ -87,7 +87,7 @@ extern bool ssAimMode;                                                          
 extern float ssShadowScale;                                                            // 0x6ba200 (data of this file; GUESS 0.3: the shadow detail scale, 0 = no shadow)
 extern float ssAimTime;                                                                // 0x6ba204 (data of this file; GUESS 0.2)
 extern float ssPerspective;                                                            // 0x6ba208 (data of this file; the perspective scale of the render, GUESS 0.3)
-extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);                // 0x407854 (as herc_p2.cpp: a container of the manager by id)
+extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);                // 0x407854 (as herc_p2.cpp: a container of the manager by id)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (GUESS 0.2)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (GUESS 0.2; names guessed: Borland __fastcall pushes the stack parameters left to right, so the retail pushes (radius*1.5, 1000.0, event, -1, manager) give this order)
 

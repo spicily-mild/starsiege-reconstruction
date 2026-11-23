@@ -12,7 +12,7 @@
 // "focusCamera(\"orbitCamera\");", "orbitCamera", then the two "%8d %s\n" of the TaggedClass dump functions; data 0x6b4efc-0x6b4f98 are the two registration objects.
 //
 // Status (camorb, 2026-11-22). Written, exact (partial files, swapped): resetView 0x404968 (p1), onRemove 0x405090 + onDeleteNotify 0x4050c4 (p2), sub_4053d4 + initAxes
-// 0x4053d4/0x405418 (p3), onSimObjectTransformQuery 0x4055c8 + clampSymmetric 0x4055e0 (p4), clampAround 0x4064c0 (p5), terrainHeight 0x406a30 (p6), sub_407854 0x407854 (p7).
+// 0x4053d4/0x405418 (p3), onSimObjectTransformQuery 0x4055c8 + clampSymmetric 0x4055e0 (p4), clampAround 0x4064c0 (p5), terrainHeight 0x406a30 (p6), findObject 0x407854 (p7).
 // Exact but NOT swappable (here): the destructor 0x404988 (key virtual: its part emits the vtable, the slots reach functions not written), onAdd 0x404fd0 and onSimActionEvent
 // 0x405174 (their literals "SimCameraOrbit::maxDist" at 0x6b508d and "%s"/"" are not dword-aligned in retail's pooled data), the event functions 0x407264-0x4074fc
 // (SimCameraOrbitEvent getClass/ctor/pack and SimCameraOrbitKilledByEvent getClass/ctor/pack/unpack are exact; their classes' other slots, the vtables and the registration
@@ -97,7 +97,7 @@ void SimCameraOrbit::restoreTarget(SimObject *to, float d, float azim, float ele
    dist = d;
    azimuth = azim;
    elevation = elev;
-   Vehicle *v = dynamic_cast<Vehicle *>(to);
+   SimMovement *v = dynamic_cast<SimMovement *>(to);   // retail: the descriptor of SimMovement (0x4075e8), not Vehicle (lead 2026-11-23)
    if (v && Console->getBoolVariable("lockOrbit", true))
       azimuth = azimuth - tmatHeading((TMat3F *)&v->getTransform());
    if (azimuth > 3.141592653589793)
@@ -176,7 +176,7 @@ bool SimCameraOrbit::onAdd()
    if (!id)
       manager->assignId(this, 0);
    SimContainer *root = 0;
-   root = sub_407854(manager, 7, root);
+   root = findObject(manager, 7, root);
    root->addObject(this);
    lastTime = manager->getCurrentTime();
    maxDist = Console->getFloatVariable("SimCameraOrbit::maxDist", 200.0f);

@@ -140,7 +140,7 @@ bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
       cq.box.fMax.z += 10.0f;
       cq.mask = 6;
       SimContainer *root = 0;
-      root = sub_407854(manager, 7, root);
+      root = findObject(manager, 7, root);
       SimCollisionInfo info;
       Point3F up;
       if (root->findLOS(cq, &info, SimCollisionImageQuery::High))

@@ -52,7 +52,7 @@ void Herc::getMountPosition(int mount, Point3F *out)
 // 0x4a298c (GUESS 0.3; Tank twin 0x432790; the string "Herc::friction" names it): set up the physics of the vehicle from its definition:
 // bounding box from the shape's sphere, movement flags, the friction from the console variable "Herc::friction" (default 2.0), the mass,
 // the collision mask (none on a ghost); the vehicle enters the container of the manager
-extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);   // 0x407854 (GUESS 0.2: a container of the manager, by id)
+extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (GUESS 0.2: a container of the manager, by id)
 void Herc::sub_4a298c()
 {
    VehicleDef *d = def;
@@ -79,7 +79,7 @@ void Herc::sub_4a298c()
    coefficient.friction = Console->getFloatVariable("Herc::friction", 2.0f);
    coefficient.mass = def->unk58;
    SimContainer *z = 0;
-   sub_407854(manager, 7, z)->addObject(this);
+   findObject(manager, 7, z)->addObject(this);
    unkCf4 = 0;
    vCf8.set();
    unkD04.set(0, 0, 1.0f);

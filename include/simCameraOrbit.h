@@ -128,7 +128,7 @@ void sub_406f34();                                       // 0x406f34 (an empty f
 // the free functions the swapped Vehicle/Tank/Herc/ES files call by these names
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 extern void sub_4053d4(SimObject *o);                          // 0x4053d4 (GUESS 0.1)
-extern SimContainer *sub_407854(SimManager *m, int id, SimContainer *);   // 0x407854 (a container of the manager, by id)
+extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (a container of the manager, by id)
 extern void sub_40682c(SimObject *cam, StreamIO *s);           // 0x40682c (reads a recorded camera event)
 extern void sub_406504(SimObject *cam, StreamIO *s);           // 0x406504 (writes the recorded state)
 extern void sub_40741c(SimManager *m, int controlType, int tgt);   // 0x40741c
