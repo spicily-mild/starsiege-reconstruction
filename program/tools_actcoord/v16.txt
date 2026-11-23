@@ -1,0 +1,10 @@
+@@ old
+   bool isPlaybackV() { bool r; if (isServer || info->state != 3) r = false; else r = true; return r; }
+@@ W
+   bool isPlaybackV() { if (isServer || info->state != 3) return false; else return true; }
+@@ X
+   bool isPlaybackV() { if (isServer || info->state != 3) return false; return true; }
+@@ Y
+   bool isPlaybackV() { if (!isServer && info->state == 3) return true; return false; }
+@@ Z
+   bool isPlaybackV() { if (!isServer) { if (info->state == 3) return true; } return false; }

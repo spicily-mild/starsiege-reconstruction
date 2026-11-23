@@ -1,0 +1,16 @@
+@@ old
+      if (dynamic_cast<PlayerManager *>(manager->findObject(0x273)))
+      {
+         SimMessageEvent::post(dynamic_cast<PlayerManager *>(manager->findObject(0x273)), 7);
+@@ A
+      if (findPM(manager))
+      {
+         SimMessageEvent::post(dynamic_cast<PlayerManager *>(manager->findObject(0x273)), 7);
+@@ B
+      if (findPM(manager))
+      {
+         SimMessageEvent::post(findPM(manager), 7);
+@@ C
+      if (dynamic_cast<PlayerManager *>(manager->findObject(0x273)))
+      {
+         SimMessageEvent::post(findPM(manager), 7);

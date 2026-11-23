@@ -1,0 +1,7 @@
+@@ old
+   ((ChatDispatcher *) manager->findObject(ChatDispatcherId))->say(sender, target, 0, 0, 0, teamMask, 0, text);
+@@ B
+   ChatDispatcher *d = (ChatDispatcher *) manager->findObject(ChatDispatcherId);
+   d->say(sender, target, 0, 0, 0, teamMask, 0, text);
+@@ C
+   ((ChatDispatcher *) manager->findObject(ChatDispatcherId))->say(sender, target, 0, 0, 0.0f, teamMask, 0, text);

@@ -1,0 +1,23 @@
+@@ old
+      if (dynamic_cast<PlayerManager *>(manager->findObject(0x273)))
+      {
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+         SimMessageEvent *ev = new SimMessageEvent;
+         ev->message = 7;
+         pm->postCurrentEvent(ev);
+      }
+@@ A
+      if (findPM(manager))
+      {
+         PlayerManager *pm = findPM(manager);
+         SimMessageEvent *ev = new SimMessageEvent;
+         ev->message = 7;
+         pm->postCurrentEvent(ev);
+      }
+@@ B
+      if (findPM(manager))
+      {
+         SimMessageEvent *ev = new SimMessageEvent;
+         ev->message = 7;
+         findPM(manager)->postCurrentEvent(ev);
+      }

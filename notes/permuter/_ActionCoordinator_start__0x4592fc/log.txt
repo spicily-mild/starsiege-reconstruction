@@ -1,0 +1,5 @@
+start _ActionCoordinator_start__0x4592fc: exact False, same size False, -S 98.6%, raw 84.5%
+round 1: 21 candidates
+  better: inline_var  exact False same size False -S 98.6 raw 87.3
+round 2: 61 candidates
+best: inline_var -> exact False same size False -S 98.6 raw 87.3 (start -S 98.6 raw 84.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ActionCoordinator_start__0x4592fc/best.cpp.txt

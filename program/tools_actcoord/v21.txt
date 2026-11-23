@@ -1,0 +1,31 @@
+@@ old
+         for (int i = 0, m = 1; m != 8; i++, m *= 2)
+            if ((te->slot & m) && SimGui::hudSetTimer(manager, i, te->label, te->seconds, te->countUp))
+               return true;
+         break;
+@@ A2
+         unsigned int slots = te->slot;
+         for (int i = 0, m = 1; m != 8; i++, m *= 2)
+            if ((slots & m) && SimGui::hudSetTimer(manager, i, te->label, te->seconds, te->countUp))
+               return true;
+         break;
+@@ A3
+         int slots = te->slot;
+         for (int i = 0, m = 1; m != 8; i++, m *= 2)
+            if ((slots & m) && SimGui::hudSetTimer(manager, i, te->label, te->seconds, te->countUp))
+               break;
+         break;
+@@ A4
+         unsigned int slots = te->slot;
+         int m = 1;
+         for (int i = 0; m != 8; i++, m *= 2)
+            if ((slots & m) && SimGui::hudSetTimer(manager, i, te->label, te->seconds, te->countUp))
+               break;
+         break;
+@@ A5
+         unsigned int slots = te->slot;
+         int i = 0;
+         for (int m = 1; m != 8; m *= 2, i++)
+            if ((slots & m) && SimGui::hudSetTimer(manager, i, te->label, te->seconds, te->countUp))
+               break;
+         break;

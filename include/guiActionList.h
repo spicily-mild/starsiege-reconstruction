@@ -113,8 +113,15 @@ public:
 };
 
 // the object 0x275 of the manager (the PlayerManager id; named Object275 in the delegates, GUESS 0.1) and its function 0x45a728
-class Object275 : public SimObject { public: void fn45a728(); };
-extern Object275 *sceneOf(SimManager *m);    // 0x45920c (GUESS 0.2: manager->findObject(0x275); named sceneOf in herc_p1.cpp)
+// 2026-11-23 (lead, after the actcoord run): the object is ActionCoordinator (actionCoordinator.h, RTTI); the stand-in names
+// Object275/sceneOf/fn45a728 are replaced by the names its file defines so the swapped parts link.
+class ActionCoordinator : public SimObject
+{
+  public:
+   static ActionCoordinator *find(SimManager *manager);   // 0x45920c (manager->findObject(0x275))
+   void unmapActions();                                    // 0x45a728 (GUESS name 0.3)
+};
+typedef ActionCoordinator Object275;
 
 // free functions of this file (names GUESSES; the inputConfigDelegate files declare the same names)
 extern bool isAxialEvent(const SimInputEvent *ev);                      // 0x505d18

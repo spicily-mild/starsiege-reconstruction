@@ -1,0 +1,12 @@
+@@ old
+      if (findPM(manager))
+      {
+         PlayerManager *pm = findPM(manager);
+@@ A
+      if (findPM(manager))
+      {
+         PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+@@ B
+      if (findPM(manager))
+      {
+         PlayerManager *pm = (PlayerManager *) dynamic_cast<PlayerManager *>(manager->findObject(0x273));

@@ -1,0 +1,6 @@
+@@ old
+   bool isPlayback() { return !isServer && info->state == 3; }
+@@ ifelse
+   bool isPlayback() { bool r; if (!isServer && info->state == 3) r = true; else r = false; return r; }
+@@ ifret
+   bool isPlayback() { if (!isServer && info->state == 3) return true; return false; }

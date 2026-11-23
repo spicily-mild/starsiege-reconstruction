@@ -1,0 +1,14 @@
+@@ old
+   StreamClientView *client = (StreamClientView *) manager->findObject(0x27c);
+   bool playback = client->isPlaybackV();
+   SimGui::Canvas *canvas;
+@@ A
+   bool playback = ((StreamClientView *) manager->findObject(0x27c))->isPlayback();
+   SimGui::Canvas *canvas;
+@@ B
+   bool playback;
+   if (((StreamClientView *) manager->findObject(0x27c))->isPlayback())
+      playback = true;
+   else
+      playback = false;
+   SimGui::Canvas *canvas;

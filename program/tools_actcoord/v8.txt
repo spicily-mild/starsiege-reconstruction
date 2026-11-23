@@ -1,0 +1,14 @@
+@@ old
+      bool muted = now - lastMuteTime < (float) penalty;
+@@ A
+      bool muted = false;
+      if (now - lastMuteTime < (float) penalty)
+         muted = true;
+@@ B
+      bool muted = (now - lastMuteTime < (float) penalty) ? true : false;
+@@ C
+      bool muted;
+      if (now - lastMuteTime < (float) penalty)
+         muted = true;
+      else
+         muted = false;

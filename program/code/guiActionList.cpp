@@ -536,9 +536,9 @@ void GuiActionList::load(StringTableEntry mapName)
          current = maps[i];
          if (current == defaultMap)
          {
-            Object275 *obj = sceneOf(manager);
+            ActionCoordinator *obj = ActionCoordinator::find(manager);
             if (obj)
-               obj->fn45a728();
+               obj->unmapActions();
             pairNodes(current);
          }
          numRows = maps[i]->unpaired;

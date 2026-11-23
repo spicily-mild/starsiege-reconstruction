@@ -1,0 +1,23 @@
+@@ old
+      SimManager *m = manager;
+      easy = new SimCameraEasy;
+      m->addObject(easy);
+      m->assignName(easy, "easyCamera");
+@@ A
+      SimManager *m = manager;
+      SimCameraEasy *cam = new SimCameraEasy;
+      easy = cam;
+      m->addObject(easy);
+      m->assignName(easy, "easyCamera");
+@@ B
+      SimManager *m = manager;
+      easy = new SimCameraEasy;
+      m->addObject(easy);
+      m->assignName(easy, "easyCamera");
+      easy = easy;
+@@ C
+      SimManager *m = manager;
+      SimCameraEasy *cam = new SimCameraEasy;
+      m->addObject(cam);
+      m->assignName(cam, "easyCamera");
+      easy = cam;

@@ -1,0 +1,11 @@
+@@ old
+   bool playback = client->isPlaybackV();
+   if (!playback)
+@@ A
+   bool playback = clientPlayback(client);
+   if (!playback)
+@@ B
+   if (!clientPlayback(client))
+@@ C
+   bool playback = clientPlayback((StreamClientView *) manager->findObject(0x27c));
+   if (!playback)

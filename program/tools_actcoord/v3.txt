@@ -1,0 +1,20 @@
+@@ old
+void setConsoleEnabled(bool on)
+{
+   consoleEnabled = on;
+   if (on)
+@@ char
+void setConsoleEnabled(char on)
+{
+   consoleEnabled = on;
+   if (on)
+@@ int
+void setConsoleEnabled(int on)
+{
+   consoleEnabled = on;
+   if (on)
+@@ cond
+void setConsoleEnabled(bool on)
+{
+   consoleEnabled = on;
+   if (consoleEnabled)

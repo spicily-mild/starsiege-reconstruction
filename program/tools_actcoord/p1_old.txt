@@ -1,0 +1,28 @@
+// Reconstruction (partial file p1 of the ActionCoordinator file, Starsiege-only; retail 1.000 0x45915c-0x459218: the three chat dispatcher helpers and
+// find (manager->findObject(0x275))). No literals (the default-argument strings ".dtb .dtf .sae" are not included here: they belong to the head of
+// the whole file, which cannot be cut before setConsoleEnabled: its literals end mid-dword). Names are GUESSES (see actionCoordinator.h and
+// actionCoordinator.cpp for the file bounds and the evidence).
+#include "actionCoordinator.h"
+
+// ---- 0x45915c-0x4591d0 (GUESS names 0.2): the chat dispatcher (object 0x286) takes eight values; three callers fill different ones
+void chatSendDelayed(SimManager *manager, int sender, int target, const char *text, int x2, float delay)
+{
+   ((ChatDispatcher *) manager->findObject(ChatDispatcherId))->say(sender, target, text, x2, 0, delay, 0, 0);
+}
+
+void chatSendB(SimManager *manager, int sender, int target, const char *text, int x2)
+{
+   ((ChatDispatcher *) manager->findObject(ChatDispatcherId))->say(sender, target, text, 0, x2, 0.0f, 0, 0);
+}
+
+void chatSendC(SimManager *manager, int sender, int target, const char *text, int x2, int x3, int x4)
+{
+   ((ChatDispatcher *) manager->findObject(ChatDispatcherId))->say(sender, target, text, x2, 0, 0.0f, x3, x4);
+}
+
+// 0x45920c
+ActionCoordinator *ActionCoordinator::find(SimManager *manager)
+{
+   return (ActionCoordinator *) manager->findObject(ActionCoordinatorId);
+}
+

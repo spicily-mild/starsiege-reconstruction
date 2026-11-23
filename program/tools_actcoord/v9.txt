@@ -1,0 +1,12 @@
+@@ old
+      SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
+      canvas->resetUpdateRegions();
+      if (fade.start == 0.0f)
+@@ A
+      ((SimGui::Canvas *) manager->findObject("simCanvas"))->resetUpdateRegions();
+      if (fade.start == 0.0f)
+@@ B
+      SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
+      if (canvas)
+         canvas->resetUpdateRegions();
+      if (fade.start == 0.0f)

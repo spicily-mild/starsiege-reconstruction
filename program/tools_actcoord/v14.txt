@@ -1,0 +1,10 @@
+@@ old
+   bool playback = client->isPlaybackV();
+   if (!playback)
+@@ A
+   bool playback;
+   if (client->isServer || client->info->state != 3)
+      playback = false;
+   else
+      playback = true;
+   if (!playback)

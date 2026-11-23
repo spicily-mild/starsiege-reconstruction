@@ -1,0 +1,9 @@
+@@ old
+   ActionCoordinator *coordinator = ActionCoordinator::find(manager);
+   target = coordinator->fadeTarget;
+@@ A
+   target = ActionCoordinator::find(manager)->fadeTarget;
+@@ B
+   ActionCoordinator *coordinator = ActionCoordinator::find(manager);
+   int t = coordinator->fadeTarget;
+   target = t;

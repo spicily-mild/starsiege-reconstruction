@@ -1,0 +1,4 @@
+start _ActionCoordinator_onGameStart__0x459560: exact False, same size True, -S 98.1%, raw 95.6%
+round 1: 13 candidates
+round 2: 37 candidates
+best: (none) -> exact False same size True -S 98.1 raw 95.6 (start -S 98.1 raw 95.6); body in -

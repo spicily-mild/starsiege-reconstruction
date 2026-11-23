@@ -1,0 +1,10 @@
+@@ old
+   bool isAlive() { if (mode210 != 0) return false; if (flag430 != 0) return false; return true; }   // GUESS name
+@@ A
+   bool isAlive() { if (mode210) return false; if (!flag430) return true; return false; }   // GUESS name
+@@ B
+   bool isAlive() { if (mode210 != 0) return false; if (flag430 == 0) return true; else return false; }   // GUESS name
+@@ C
+   bool isAlive() { if (mode210 == 0) { if (flag430 == 0) return true; else return false; } else return false; }   // GUESS name
+@@ D
+   bool isAlive() { if (mode210 != 0) return false; else { if (flag430 == 0) return true; else return false; } }   // GUESS name

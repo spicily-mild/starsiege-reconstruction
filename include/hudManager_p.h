@@ -103,6 +103,7 @@ class HudHintWin : public HudBaseCtrl
 public:
    char padH[0x1f8 - 0x1e8];
    bool flag1f8;                     // 0x1f8
+   void setLagging(bool on) { flag1f8 = on; }   // GUESS 0.3 (lead, 2026-11-23): an inline setter; ActionCoordinator::processEvent 0x459a5c computes the bool in al (a direct member store gives cl)
    char padH2[0x1fc - 0x1f9];
    HudHintWin();                     // 0x50b31c
    void addEntry(Int32 tag, Int32 arg);   // 0x50b38c

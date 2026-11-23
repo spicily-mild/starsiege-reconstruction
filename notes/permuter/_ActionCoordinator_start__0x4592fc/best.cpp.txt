@@ -1,0 +1,34 @@
+{
+   active = true;
+   Hud::HudLayout *layout = (Hud::HudLayout *) manager->findObject(0x27b);
+   if (!layout)
+   {
+      FileRStream stream;
+      if (stream.open("hudLayout.prf"))
+      {
+         layout = new Hud::HudLayout;
+         layout->read(stream, 0, 0);
+         stream.close();
+         manager->addObject(layout);
+      }
+      else
+         layout = Hud::HudLayout::get(manager);
+      manager->assignId(layout, 0x27b);
+   }
+
+   bool playback = ((StreamClientView *) manager->findObject(0x27c))->isPlaybackV();
+   if (!playback)
+   {
+      Net::CSDelegate *d = (Net::CSDelegate *) manager->findObject(0x23);
+      if (strcmp(d->getConnectionString(0x800), "LOOPBACK"))
+      {
+         delegate = d;
+         deleteNotify(d);
+         float t = manager->getCurrentTime() + 0.375f;
+         SimMessageEvent *ev = new SimMessageEvent;
+         ev->time = t;
+         ev->message = 1;
+         postEvent(ev, false);
+      }
+   }
+}

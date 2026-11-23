@@ -1,0 +1,18 @@
+@@ old
+   SimCameraEasy *easy = (SimCameraEasy *) manager->findObject("easyCamera");
+   if (!easy)
+   {
+      SimManager *m = manager;
+      easy = new SimCameraEasy;
+@@ A
+   SimCameraEasy *easy = (SimCameraEasy *) manager->findObject("easyCamera");
+   if (!easy)
+   {
+      SimManager *m = manager;
+      easy = new SimCameraEasy();
+@@ B
+   SimCameraEasy *easy;
+   if (!(easy = (SimCameraEasy *) manager->findObject("easyCamera")))
+   {
+      SimManager *m = manager;
+      easy = new SimCameraEasy;
