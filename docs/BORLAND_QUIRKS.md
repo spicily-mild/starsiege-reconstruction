@@ -70,6 +70,7 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 | C60 | **Navigation (nav).** The 1999 source used an abs macro `((x) > 0 ? (x) : -(x))` and small inline helpers with reference parameters: a `dist2(const Point2F &, const Point2F &)` helper made pointDistance 0x4846c0 exact where the open-coded form was not. |
 | C61 | **Navigation (nav).** `delete p;` alone gives retail's single null test; an explicit `if (p) delete p;` adds a second. |
 | C62 | **ESShapeInstance (matcher esshape, 2026-11-23; seen on exact functions, not re-tested by the lead).** `if (*p != c) { A; return; }` followed by the loop reproduces retail's jump-to-loop-test layout; the if/else form does not (AddPluginObject 0x4bc858). Material copy: `MaterialList::setMaterial` plus an inline `setDetailLevel(0)` from the Tribes ts_material.h reproduce retail. |
+| C63 | **GuiActionList (matcher actlist, 2026-11-23; seen on exact functions, not re-tested by the lead).** `result = -1; ... result += 2;` gives retail's `or eax,-1 / add eax,2` (`= 1` gives `mov eax,1`). `int n = strlen(text); stream.write(n, text);` gives retail's argument order where `stream.write(strlen(text), text)` does not. Two `char text[80]` in two branches are two stack slots. A `switch` (case 2, 6..10), not a range test, gave isAxialEvent. A default-constructed local that is never used is kept in the frame (findBindings). |
 
 ## 2. What an object contains
 | # | Behaviour | Evidence |

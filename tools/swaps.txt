@@ -564,3 +564,7 @@ recon/program/code/navigation_p5.cpp 4866d4
 recon/program/code/navigation_p6.cpp 486bb0
 recon/program/code/esShapeInstance_p1.cpp 4bbed8 6ccb04
 recon/program/code/esShapeInstance_p2.cpp 4bc7c4
+recon/program/code/guiActionList_p1.cpp 5042a0 6db87c
+recon/program/code/guiActionList_p2.cpp 505b08
+recon/program/code/guiActionList_p3.cpp 505f30
+recon/program/code/guiActionList_p4.cpp 5064fc

@@ -1044,3 +1044,26 @@ addr,name,confidence,evidence
 0x4bca50,ESShapeInstance::selectDetailAll,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
 0x4bca9c,ESShapeInstance::selectDetailChildren,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
 0x4bcae8,ESShapeInstance::resetObjectAnim,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x5042a0,compareRows,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5046ec,SimGui::GuiActionList::GuiActionList,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x504784,SimGui::GuiActionList::onAdd,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5049b8,SimGui::GuiActionList::sort,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x504a10,SimGui::GuiActionList::onRemove,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x504a18,eventDeviceName,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x504b64,eventObjectName,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x50517c,SimGui::GuiActionList::valueText,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5053f8,SimGui::GuiActionList::onRenderCell,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505518,keyName,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5055b8,SimGui::GuiActionList::onWake,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5055bc,SimGui::GuiActionList::load,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505654,SimGui::GuiActionList::save,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505734,SimGui::GuiActionList::loadMaps,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x5058e0,SimGui::GuiActionList::assignText,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505960,SimGui::GuiActionList::deleteSelected,20,"draft, not exact recon (recon/program/code/guiActionList.cpp); guess from retail use"
+0x505b08,SimGui::GuiActionList::getSelected,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505b40,SimGui::GuiActionList::getMapName,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505b4c,SimGui::GuiActionList::setBinding,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505d18,isAxialEvent,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x505d30,SimGui::GuiActionList::pairNodes,20,"draft, not exact recon (recon/program/code/guiActionList.cpp); guess from retail use"
+0x505f30,SimGui::GuiActionList::collect,30,exact recon (recon/program/code/guiActionList.cpp); guess from retail use
+0x506094,SimGui::GuiActionList::findBindings,20,"draft, not exact recon (recon/program/code/guiActionList.cpp); guess from retail use"

@@ -226,6 +226,10 @@ recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp,ArrayCtrlB_g_4f7ffc.obj,0x4f7ffc,0x
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
 recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1
+recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0x6db87c,0x6dbc34,5
+recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
+recon/program/code/guiActionList_p3.cpp,guiActionList_p3.obj,0x505f30,0x506094,,,1
+recon/program/code/guiActionList_p4.cpp,guiActionList_p4.obj,0x5064fc,0x506534,,,1
 recon/program/code/hudManager_p4.cpp,hudManager_p4.obj,0x5094d4,0x509690,0x6dc6f4,0x6dc718,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1

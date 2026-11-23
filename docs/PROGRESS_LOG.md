@@ -3786,3 +3786,14 @@ what had come in since and what that one missed. Everything below was measured o
   `shapeInst->updateDetail()`. check_state --full ALL CHECKS PASSED, 556 files, 47.022%. Bounds (agent): file 0x4bbed8-0x4bcff4, not the
   brief's 0x4bd620 (from 0x4bcff4 on the code reads a vehicle-like object: another file); 0x4bcbac is two functions (node dump, dumpShape
   0x4bcc88). Names guesses 0.3 except the class (RTTI). Quirk C62.
+- **S1 GuiActionList (one sonnet `matcher`, actlist), accepted: 4 partial files, 21 functions, 6,783 B.** guiActionList_p1 0x5042a0 (data
+  0x6db87c: compareRows, ctor, onAdd, sort, the text and value columns, load/save "newActionMap(", ...), p2 0x505b08 (getSelected,
+  getMapName, setBinding, isAxialEvent), p3 0x505f30 (collect), p4 0x5064fc (GuiActionScrollList::onWake, a byte-identical twin: address
+  by hand, the relink proves it). The agent passed the gate with p3+p4 only; p1/p2 failed on names. Lead: inputConfigDelegate_p.h's
+  stand-in `struct BindingList_g` is now a declaration of `SimGui::GuiActionList` with the agent's method names (typedef kept); the twin
+  recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp now defines `SimGui::GuiFancyList::onKeyRepeat(const SimGui::Event &)` (retail vtable
+  slot 72 of GuiFancyList; p1's Responder thunk calls it by that name). The Vector<ActionBinding>/<ActionListMap*> communals the agent
+  expected to need pins did not: check_state --full ALL CHECKS PASSED with all four, 560 files, 47.267%; name_conflicts on the fresh
+  objects 0 UNRESOLVED (accept_run's 4 came from the agent's older objects). Bounds 0x5042a0-0x506668 (agent; 0x504298 GuiSquadController,
+  0x506668/0x506674 GuiShutDownNotifyController). Still open: findMatchingOption's declaration in inputConfigDelegate_p.h takes
+  `BitSet32 *`, the agent's `SimActionMap::Node *` (matters when 0x5063a4 is exact). Names guesses 0.3-0.4. Quirk C63.
