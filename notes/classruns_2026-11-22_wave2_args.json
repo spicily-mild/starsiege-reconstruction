@@ -9,7 +9,7 @@
    "brief": "work/briefs/SimGui_RecruitDelegate.md",
    "header": "recruitDelegate_p.h",
    "stem": "recruitDelegate",
-   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc). The JoinDelegate file starts at 0x535400 (AddressBook constructor; its parts are written, not yours); the HostDelegate file ends with its Responder thunk 0x5353f8 (found by the joindel run)."
+   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc). The JoinDelegate file starts at 0x535400 (AddressBook constructor; its parts are written, not yours); the HostDelegate file ends with its Responder thunk 0x5353f8 (found by the joindel run). Lessons of wave 1 (2026-11-22): a part that does not start a GUI file gets a \".sae\" literal in front of its data from simGuiCtrl.h (optdel avoided it with a light private header, recon/include/optionsDelegate_t.h: read it); a part must include only the headers it needs (heavy headers pull Vector communals into it, ppsc); a part whose Vector<T> or type-descriptor communals retail keeps elsewhere makes the relink grow (joindel): run scripts/find_pins.py for them and list the pins under requests (tools/communal_pins.txt is the lead's)."
   },
   {
    "name": "waitdel",
@@ -18,7 +18,8 @@
    "limits": "0x53bbac-0x53f2ec",
    "brief": "work/briefs/SimGui_WaitRoomDelegate.md",
    "header": "waitRoomDelegate_p.h",
-   "stem": "waitRoomDelegate"
+   "stem": "waitRoomDelegate",
+   "facts": "Lessons of wave 1 (2026-11-22): a part that does not start a GUI file gets a \".sae\" literal in front of its data from simGuiCtrl.h (optdel avoided it with a light private header, recon/include/optionsDelegate_t.h: read it); a part must include only the headers it needs (heavy headers pull Vector communals into it, ppsc); a part whose Vector<T> or type-descriptor communals retail keeps elsewhere makes the relink grow (joindel): run scripts/find_pins.py for them and list the pins under requests (tools/communal_pins.txt is the lead's)."
   },
   {
    "name": "icdel",
@@ -28,7 +29,7 @@
    "brief": "work/briefs/SimGui_InputConfigDelegate.md",
    "header": "inputConfigDelegate_p.h",
    "stem": "inputConfigDelegate",
-   "facts": "recon/include/inputConfig.h and recon/program/code/inputConfig.cpp (the InputConfig plugin, swapped) are the sibling: read, do not edit."
+   "facts": "recon/include/inputConfig.h and recon/program/code/inputConfig.cpp (the InputConfig plugin, swapped) are the sibling: read, do not edit. Lessons of wave 1 (2026-11-22): a part that does not start a GUI file gets a \".sae\" literal in front of its data from simGuiCtrl.h (optdel avoided it with a light private header, recon/include/optionsDelegate_t.h: read it); a part must include only the headers it needs (heavy headers pull Vector communals into it, ppsc); a part whose Vector<T> or type-descriptor communals retail keeps elsewhere makes the relink grow (joindel): run scripts/find_pins.py for them and list the pins under requests (tools/communal_pins.txt is the lead's)."
   },
   {
    "name": "hudmgr",
@@ -38,7 +39,7 @@
    "brief": "work/briefs/SimGui_HudManager.md",
    "header": "hudManager_p.h",
    "stem": "hudManager",
-   "facts": "recon/include/simGuiHud.h and simGuiHud2.h are swapped HUD headers: read, do not edit."
+   "facts": "recon/include/simGuiHud.h and simGuiHud2.h are swapped HUD headers: read, do not edit. Lessons of wave 1 (2026-11-22): a part that does not start a GUI file gets a \".sae\" literal in front of its data from simGuiCtrl.h (optdel avoided it with a light private header, recon/include/optionsDelegate_t.h: read it); a part must include only the headers it needs (heavy headers pull Vector communals into it, ppsc); a part whose Vector<T> or type-descriptor communals retail keeps elsewhere makes the relink grow (joindel): run scripts/find_pins.py for them and list the pins under requests (tools/communal_pins.txt is the lead's)."
   },
   {
    "name": "vehcust",
@@ -47,7 +48,8 @@
    "limits": "0x4ee64c-0x4f2838",
    "brief": "work/briefs/SimGui_GuiVehCustController.md",
    "header": "vehCustController_p.h",
-   "stem": "vehCustController"
+   "stem": "vehCustController",
+   "facts": "Lessons of wave 1 (2026-11-22): a part that does not start a GUI file gets a \".sae\" literal in front of its data from simGuiCtrl.h (optdel avoided it with a light private header, recon/include/optionsDelegate_t.h: read it); a part must include only the headers it needs (heavy headers pull Vector communals into it, ppsc); a part whose Vector<T> or type-descriptor communals retail keeps elsewhere makes the relink grow (joindel): run scripts/find_pins.py for them and list the pins under requests (tools/communal_pins.txt is the lead's)."
   }
  ]
 }
