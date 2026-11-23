@@ -4,7 +4,7 @@ Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default
 `tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
 This session (PROGRESS_LOG "thirtieth session"): where sessions spend tokens, measured (`scripts/session_review.py`); the session start hid the second open request (fixed);
 findings go out unprompted (owner); L-011 answered (`SCRIPT_FACTS` §15); R-030, R-034..R-037 closed; the Dynamix-binaries index tool is now `toolbin_index.py`.
-Before it (twenty-ninth): restart re-check clean, R-032 closed, GuiIRCView whole, hudManager p1-p6, quirk O3b; 47.961% -> 48.200%.
+Before it (twenty-ninth): R-032 closed, GuiIRCView whole, hudManager p1-p6, quirk O3b; 47.961% -> 48.200%.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit, and the context is the cost** (measured: reading the conversation again on every request was 61% to 81% of the last five long sessions).
