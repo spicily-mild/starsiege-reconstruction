@@ -426,11 +426,19 @@ Behaviour read from retail 1.000 code; [E] = read from the exe, not yet seen in 
   and its handlers, so a classed vehicle kept in the `.mis` as a template can be cloned (the WAR maps' respawn form,
   `cloneVehicle(%old)`). Many vehicles can share one name and all get that name's handlers.
 - **Vehicles in a `.mis` written by a tool.** The game reads a vehicle's compressed record with a read-ahead: a stream cut short by
-  even one byte is not created, with no message (the old `mis_tool.py`'s edited Hercs, 2026-11-22). A stream from another encoder
-  is fine when it has its full length (three community maps). `mis_tool.py check` reports SHORT for the first kind.
+  even one byte was not created, with no message (the old `mis_tool.py`'s edited Hercs, 2026-11-22). **Corrected by the lab (R-032 (b),
+  retail 1.000, 2026-11-23):** three community maps whose one Tank record is in the same shortened form (`h_FiRe_Origins`, `c_FiRe_Origins`
+  Drone2, `Pentagon` Drone1) had every vehicle created, the shortened Tank too. So a short stream fails only for some records; a reading
+  to check, not done: the read-ahead byte is needed only when the last field's bits run into it, which a Herc record's tail does and
+  these Tank records' does not. `mis_tool.py check` reports SHORT for both kinds; the new writer gives the full length.
 - **Vehicle definitions at runtime [E].** `newHerc(id, techBase)`, `newTank`, `newFlyer(id)` look the id up first: a new id makes a new
   definition, an existing id is taken as it is, and the field commands after it (as in the `dat*.cs` files) edit that definition.
-  No check that the game is still loading was seen. Each process builds definitions from its own scripts. The lab tests this (R-038).
+  No check that the game is still loading was seen. Each process builds definitions from its own scripts.
+  **Tested (lab, R-038 parts 1-3, retail 1.000 server, 2026-11-23):** `newHerc(46, "H"); exec(file)` mid-mission works (no error line) and a
+  vehicle of the new id can then be made (`newObject`), where an undefined id ends the server. Over a stock id (33): vehicles made AFTER the
+  exec take the new values (top speed 10: about 6 m/s against 16); a vehicle made BEFORE keeps its old speed but reads the new name, so
+  movement values are copied into the vehicle when it is made and the name is read from the definition each time. A 1.003r client that
+  sees a vehicle of an id it never defined hangs (CPU near full, no console line), the server goes on. Part 4 (offline client) open.
 - **Flyers** are defined by eleven datFlyer_*.cs scripts (ids 9, 18, 19, 91, 92, 93, 110, 111, 130, 131, 132); no shipped script
   allows one to a player.
 

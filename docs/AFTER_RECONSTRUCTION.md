@@ -70,6 +70,7 @@ the heading column is the nearest comment above the site, found by a rule of thu
 | phantom stack space and dead reloads in retail code (compiler, not source) | `ToolPlugin::FlistToolButtons` 0x5a17ac: frame 0x54 where the locals need 0x14; others in `docs/BORLAND_QUIRKS.md` | C10, C17 |
 | script limits that end the server instead of failing the script: recursion past depth 200 (300 overflows the stack, 0xC00000FD); an `eval` text or a variable name of 4,096 characters or more (0xC0000005; 4,080 works). Arguments (256) and string length (2^24) were fine | evaluator, not located yet | lab Q41, `tables/from_lab_engine_facts.csv` (2026-11-22) |
 | AI target choice: the velocity term reduces to the world-north part of the target's motion (rotated by the vehicle's matrix, then dotted with the same matrix's forward row); the bearing term uses sin, so dead astern scores like dead ahead; the pilot field `orderFreq` drives a timer nobody reads | 0x47dae4 (raw code), 0x47b0bc | SCRIPT_FACTS §13, L-010, 2026-11-22 |
+| a client hangs (CPU near full, no console line) when the server makes a vehicle of an id the client never defined (server-side `newHerc` + dat script mid-mission); the server goes on | lab R-038 part 3, 1.003r client on a 1.000 server (`from_lab/FINDINGS.md` 2026-11-23); `SCRIPT_FACTS_FROM_RECON.md` §14 | 2026-11-23 |
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).
