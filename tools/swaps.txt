@@ -568,3 +568,8 @@ recon/program/code/guiActionList_p1.cpp 5042a0 6db87c
 recon/program/code/guiActionList_p2.cpp 505b08
 recon/program/code/guiActionList_p3.cpp 505f30
 recon/program/code/guiActionList_p4.cpp 5064fc
+recon/program/code/guiActiveList_p1.cpp 4f639c
+recon/program/code/guiActiveList_p2.cpp 4f6684
+recon/program/code/guiActiveList_p3.cpp 4f6b3c
+recon/program/code/guiActiveList_p4.cpp 4f6f6c
+recon/program/code/guiActiveList_p5.cpp 4f73dc

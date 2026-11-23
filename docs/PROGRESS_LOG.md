@@ -3797,3 +3797,11 @@ what had come in since and what that one missed. Everything below was measured o
   objects 0 UNRESOLVED (accept_run's 4 came from the agent's older objects). Bounds 0x5042a0-0x506668 (agent; 0x504298 GuiSquadController,
   0x506668/0x506674 GuiShutDownNotifyController). Still open: findMatchingOption's declaration in inputConfigDelegate_p.h takes
   `BitSet32 *`, the agent's `SimActionMap::Node *` (matters when 0x5063a4 is exact). Names guesses 0.3-0.4. Quirk C63.
+- **S1 GuiActiveArray + GuiActiveList (one sonnet `matcher`, actarr), accepted: 5 partial files, 25 functions, 3,226 B.** guiActiveList_p1
+  0x4f639c (setNumCols, onAdd, onRemove, ...), p2 0x4f6684 (layoutCell, ...), p3 0x4f6b3c (array write/read/inspect), p4 0x4f6f6c (list
+  addObject, appendControl, relayout), p5 0x4f73dc (list scrollTo, write, read, inspect). accept_run all 100%, 0 UNRESOLVED; check_state
+  --full ALL CHECKS PASSED, 565 files, 47.383%. Bounds (agent): 0x4f631c (GuiActiveArray ctor, vtable 0x6d9d28; the 8-byte functions
+  before it are the ChatController file's) - 0x4f7804 (GuiFancyList ctor); GuiActiveList from 0x4f6f28 (vtable 0x6d9e50). 5 DIFF at the stop
+  rule (both ctors wait: they emit the vtables). Open (agent requests): recruitDelegate_p.h / hostDelegate.cpp call `GuiActiveArray_hd::setMode`
+  = GuiActiveArray::setNumCols 0x4f639c (rename when hostDelegate's caller part swaps); vehCustController_p.h has empty GuiActiveArray /
+  GuiFireChainController stubs. Names guesses 0.3-0.4. Quirks C64-C65.

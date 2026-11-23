@@ -222,6 +222,11 @@ recon/twins/int/code/AnimateBMA_4f49dc.cpp,AnimateBMA_4f49dc.obj,0x4f49dc,0x4f4a
 recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp,GuiBmaAnimate_4f4fa4.obj,0x4f4fa4,0x4f50a4,,,1
 recon/twins/int/code/ComboPopUp_4f52f4.cpp,ComboPopUp_4f52f4.obj,0x4f52f4,0x4f5318,,,1
 recon/twins/int/code/ChatController_4f59c0.cpp,ChatController_4f59c0.obj,0x4f59c0,0x4f59f0,,,1
+recon/program/code/guiActiveList_p1.cpp,guiActiveList_p1.obj,0x4f639c,0x4f6618,,,2
+recon/program/code/guiActiveList_p2.cpp,guiActiveList_p2.obj,0x4f6684,0x4f677c,,,1
+recon/program/code/guiActiveList_p3.cpp,guiActiveList_p3.obj,0x4f6b3c,0x4f6f20,,,1
+recon/program/code/guiActiveList_p4.cpp,guiActiveList_p4.obj,0x4f6f6c,0x4f7098,,,1
+recon/program/code/guiActiveList_p5.cpp,guiActiveList_p5.obj,0x4f73dc,0x4f77fc,,,1
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp,ArrayCtrlB_g_4f7ffc.obj,0x4f7ffc,0x4f801c,,,1
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
 recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
