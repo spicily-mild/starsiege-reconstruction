@@ -1,0 +1,53 @@
+{
+ "date": "2026-11-22",
+ "items": [
+  {
+   "name": "recdel",
+   "what": "the classes SimGui::RecruitDelegate and SimGui::HostDelegate",
+   "range": "0x530b24-0x535400",
+   "limits": "0x530a28-0x535400",
+   "brief": "work/briefs/SimGui_RecruitDelegate.md",
+   "header": "recruitDelegate_p.h",
+   "stem": "recruitDelegate",
+   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc). The JoinDelegate file starts at 0x535400 (AddressBook constructor; its parts are written, not yours); the HostDelegate file ends with its Responder thunk 0x5353f8 (found by the joindel run)."
+  },
+  {
+   "name": "waitdel",
+   "what": "the classes SimGui::WaitRoomDelegate and RecPlayerDelegate",
+   "range": "0x53bbac-0x53f1f0",
+   "limits": "0x53bbac-0x53f2ec",
+   "brief": "work/briefs/SimGui_WaitRoomDelegate.md",
+   "header": "waitRoomDelegate_p.h",
+   "stem": "waitRoomDelegate"
+  },
+  {
+   "name": "icdel",
+   "what": "the class SimGui::InputConfigDelegate",
+   "range": "0x547b64-0x54a95c",
+   "limits": "0x547b4c-0x54aaa4",
+   "brief": "work/briefs/SimGui_InputConfigDelegate.md",
+   "header": "inputConfigDelegate_p.h",
+   "stem": "inputConfigDelegate",
+   "facts": "recon/include/inputConfig.h and recon/program/code/inputConfig.cpp (the InputConfig plugin, swapped) are the sibling: read, do not edit."
+  },
+  {
+   "name": "hudmgr",
+   "what": "the class SimGui::HudManager and Hud::HudLayout",
+   "range": "0x508aa0-0x50a548",
+   "limits": "0x507f60-0x50a548",
+   "brief": "work/briefs/SimGui_HudManager.md",
+   "header": "hudManager_p.h",
+   "stem": "hudManager",
+   "facts": "recon/include/simGuiHud.h and simGuiHud2.h are swapped HUD headers: read, do not edit."
+  },
+  {
+   "name": "vehcust",
+   "what": "the class SimGui::GuiVehCustController (vehicle customisation screen) and GuiStatusDisp",
+   "range": "0x4ee97c-0x4f2838",
+   "limits": "0x4ee64c-0x4f2838",
+   "brief": "work/briefs/SimGui_GuiVehCustController.md",
+   "header": "vehCustController_p.h",
+   "stem": "vehCustController"
+  }
+ ]
+}
