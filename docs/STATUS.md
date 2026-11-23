@@ -1,4 +1,5 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
+**AFTER THE WSL RESTART OF 2026-11-23: read and work `docs/RESTART_2026-11-23.md` first (RAM bit flips broke git; steps and pending work there), then remove this line.**
 
 **State (2026-11-23, end of the twenty-eighth session: ten class runs, the file tools made solid, exchange; 571 files). The owner: "We will be collaborating with the other projects next."**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 571 files,

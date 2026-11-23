@@ -3933,3 +3933,11 @@ what had come in since and what that one missed. Everything below was measured o
   --full` clean on both repos; new bundles 20261123_1334 verified with `git bundle verify`. backup_repos.sh now prints the error and
   the repair hint instead of ending silently (the failure path is untested). **For the owner:** the memory test he deferred.
 - **Owner, 2026-11-23, on the memory test:** "We cannot run it now. Just keep that trap in mind until we fix it." Kept in force: backup after every commit (it now stops loudly on a corrupt object), `git fsck --full` on both repos at each handoff, copies count only after a read-back (skill verified-copy), and a corrupt git object is taken back from the last good bundle (the 2026-11-23 repair).
+- **Git binary flipped in the page cache (lead, 2026-11-23, after 13:41).** `git` segfaulted (even `git --version`): the cached
+  /usr/bin/git differed from the disk in two bytes (0x1f->0x5f, 0xd8->0x98, bit 0x40 both, same bit as the object flip); read with
+  `dd iflag=direct` it matched the package md5sums. Windows side, read only: no WHEA events since 2026-02-15 (non-ECC RAM cannot
+  report flips), Kernel-Power 41 x5 (last 2026-10-29), one bugcheck 2026-07-24, no Memory Diagnostic results; RAM 2 x 16 GB G.Skill
+  F4-3600C16-16GVKC run at its 3600 XMP/DOCP profile, Ryzen 7 5800X3D. Steps for the restart: `docs/RESTART_2026-11-23.md`.
+- **Owner, 2026-11-23: "restarted with default ram settings in bios"** (XMP/DOCP off, RAM at its default speed; the cheap test of
+  whether the 3600 profile caused the flips; flips coming back now point to the modules). After the restart: /usr/bin/git matches
+  the package md5sum; `git fsck --full` clean on both repos; the 20261123_1341 bundles match their sha256 and pass `git bundle verify`.
