@@ -3902,3 +3902,4 @@ what had come in since and what that one missed. Everything below was measured o
   scripts.vol, and FLYR vehicle records inside the missions (44 in the retail install; e.g. CB4.mis F2-F4, vehicle ids 18, 130, 132).
   Wrapped as files, all 44 mission Flyer records dump + build byte-identical through build_vehicle_config.py (Herc 227, Tank 129):
   the tool handles FLYR. Asked the owner which volume he means.
+- **Request R-037 to the archive (owner, 2026-11-23: "There are mods that enable flyers, ask the archive").** Looked up first: no flyer mod in the exchange. Asked: the mods with readmes (what they enable, base version, author handle) and any FLYR loadout file or recording made with one; for the untested player-Flyer paths (recording control block, loadout files) and how players were put in Flyers.
