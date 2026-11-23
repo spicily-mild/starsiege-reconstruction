@@ -1,0 +1,8 @@
+@@ old
+         static_cast<SimImageTransformQuery *>(query)->transform = transform;
+@@ getT
+         static_cast<SimImageTransformQuery *>(query)->transform = getTransform();
+@@ ref
+         { TMat3F &d = static_cast<SimImageTransformQuery *>(query)->transform; d = transform; }
+@@ ptr
+         { SimImageTransformQuery *q = static_cast<SimImageTransformQuery *>(query); q->transform = transform; }

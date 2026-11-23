@@ -1,0 +1,31 @@
+@@ old
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ saveregs
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ fastcall
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ cdecl
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ ptr
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ export
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@@ recon/include/simCameraOrbit.h
+@@ old
+extern void hudSetMode(bool a, bool b);           // 0x509350 (as hudManager_p.h)
+@@ saveregs
+extern void __saveregs hudSetMode(bool a, bool b);
+@@ fastcall
+extern void __fastcall hudSetMode(bool a, bool b);
+@@ cdecl
+extern void __cdecl hudSetMode(bool a, bool b);
+@@ ptr
+extern void (* const hudSetMode)(bool a, bool b);
+@@ export
+extern void _export hudSetMode(bool a, bool b);

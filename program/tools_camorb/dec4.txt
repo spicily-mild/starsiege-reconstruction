@@ -1,0 +1,285 @@
+// ==== SimCameraOrbitEvent__Persistent__Base_vfunc_5 @ 0x407264
+// [carried:vtable-slot] SimCameraOrbitEvent::Persistent::Base_vfunc_5
+/* [carried:vtable-slot] SimCameraOrbitEvent::Persistent::Base_vfunc_5 */
+undefined * SimCameraOrbitEvent__Persistent__Base_vfunc_5(void)
+{
+  return &DAT_006b4efc;
+}
+// ==== FUN_0040726c @ 0x40726C
+void FUN_0040726c(undefined4 *param_1)
+{
+  undefined4 uVar1;
+  
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b51bc;
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b51e0;
+  param_1[2] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0xffffffff;
+  param_1[6] = 0;
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b5188;
+  param_1[1] = 0x445;
+  param_1[8] = 0;
+  uVar1 = _DAT_004072b4;
+  param_1[0xb] = _DAT_004072b4;
+  param_1[10] = uVar1;
+  param_1[9] = uVar1;
+  return;
+}
+// ==== SimCameraOrbitEvent__pack @ 0x4072B8
+// [carried:vtable-override] SimCameraOrbitEvent::pack
+/* [carried:vtable-override] SimCameraOrbitEvent::pack */
+void SimCameraOrbitEvent__pack(int param_1,undefined4 param_2,int param_3,int *param_4)
+{
+  char cVar1;
+  int iVar2;
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  int local_8;
+  
+  local_8 = param_3;
+  iVar2 = FUN_00670ed8(*(undefined4 *)(param_3 + 0x9e0),*(undefined4 *)(param_1 + 0x20));
+  cVar1 = FUN_0055b994(param_4,iVar2 != -1);
+  if (cVar1 != '\0') {
+    FUN_0055badc(param_4,iVar2,10);
+  }
+  local_c = *(undefined4 *)(param_1 + 0x24);
+  (**(code **)(*param_4 + 0x18))(param_4,4,&local_c);
+  local_10 = *(undefined4 *)(param_1 + 0x28);
+  (**(code **)(*param_4 + 0x18))(param_4,4,&local_10);
+  local_14 = *(undefined4 *)(param_1 + 0x2c);
+  (**(code **)(*param_4 + 0x18))(param_4,4,&local_14);
+  return;
+}
+// ==== SimCameraOrbitEvent__unpack @ 0x407348
+// [carried:vtable-override] SimCameraOrbitEvent::unpack
+/* [carried:vtable-override] SimCameraOrbitEvent::unpack */
+void SimCameraOrbitEvent__unpack(int param_1,int *param_2,int param_3,int *param_4)
+{
+  undefined4 uVar1;
+  bool bVar2;
+  
+  if (param_4[7] < param_4[4]) {
+    *(undefined1 *)(param_4 + 6) = 1;
+    bVar2 = false;
+  }
+  else {
+    bVar2 = ((uint)*(byte *)(param_4[3] + (param_4[4] >> 3)) & 1 << ((byte)param_4[4] & 7)) != 0;
+    param_4[4] = param_4[4] + 1;
+  }
+  if (bVar2) {
+    uVar1 = BitStream__readInt(param_4,10);
+    uVar1 = FUN_00670ec0(*(undefined4 *)(param_3 + 0x9e0),uVar1);
+    *(undefined4 *)(param_1 + 0x20) = uVar1;
+  }
+  (**(code **)(*param_4 + 0x1c))(param_4,4,param_1 + 0x24);
+  (**(code **)(*param_4 + 0x1c))(param_4,4,param_1 + 0x28);
+  (**(code **)(*param_4 + 0x1c))(param_4,4,param_1 + 0x2c);
+  uVar1 = (**(code **)(*param_2 + 0x6c))(param_2,s_orbitCamera_006b50ea);
+  *(undefined4 *)(param_1 + 0x10) = uVar1;
+  *(undefined4 *)(param_1 + 0x14) = 0xffffffff;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  return;
+}
+// ==== SimCameraOrbitKilledByEvent__Persistent__Base_vfunc_5 @ 0x407414
+// [carried:vtable-slot] SimCameraOrbitKilledByEvent::Persistent::Base_vfunc_5
+/* [carried:vtable-slot] SimCameraOrbitKilledByEvent::Persistent::Base_vfunc_5 */
+undefined * SimCameraOrbitKilledByEvent__Persistent__Base_vfunc_5(void)
+{
+  return &DAT_006b4f94;
+}
+// ==== FUN_0040741c @ 0x40741C
+void FUN_0040741c(int *param_1,undefined4 param_2)
+{
+  int iVar1;
+  
+  iVar1 = FUN_006a6894();
+  if (iVar1 != 0) {
+    iVar1 = FUN_00448474();
+    if (iVar1 == 0) {
+      iVar1 = 0;
+    }
+    else {
+      iVar1 = FUN_00407488(iVar1);
+    }
+    *(undefined4 *)(iVar1 + 0x10) = 0;
+    *(undefined4 *)(iVar1 + 0x14) = 0x278;
+    *(undefined4 *)(iVar1 + 0x18) = param_2;
+    FUN_006a6a24();
+    *(undefined1 *)(iVar1 + 0x9f) = 0;
+    (**(code **)(*param_1 + 0x54))(param_1,iVar1);
+  }
+  return;
+}
+// ==== FUN_00407488 @ 0x407488
+void FUN_00407488(undefined4 *param_1)
+{
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b51bc;
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b51e0;
+  param_1[2] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0xffffffff;
+  param_1[6] = 0;
+  *param_1 = &PTR_Persistent__Base__vfunc_0_006b5154;
+  param_1[1] = 0x474;
+  *(undefined1 *)(param_1 + 8) = 0;
+  return;
+}
+// ==== SimCameraOrbitKilledByEvent__pack @ 0x4074C0
+// [carried:vtable-override] SimCameraOrbitKilledByEvent::pack
+/* [carried:vtable-override] SimCameraOrbitKilledByEvent::pack */
+void SimCameraOrbitKilledByEvent__pack
+               (int param_1,undefined4 param_2,undefined4 param_3,int *param_4)
+{
+  undefined4 uVar1;
+  
+  uVar1 = FUN_006a6894();
+  FUN_0055badc(param_4,uVar1,7);
+  uVar1 = FUN_006a6894();
+  (**(code **)(*param_4 + 0x18))(param_4,uVar1,param_1 + 0x20);
+  return;
+}
+// ==== SimCameraOrbitKilledByEvent__unpack @ 0x4074FC
+// [carried:vtable-override] SimCameraOrbitKilledByEvent::unpack
+/* [carried:vtable-override] SimCameraOrbitKilledByEvent::unpack */
+void SimCameraOrbitKilledByEvent__unpack
+               (int param_1,undefined4 param_2,undefined4 param_3,int *param_4)
+{
+  int iVar1;
+  
+  iVar1 = BitStream__readInt(param_4,7);
+  (**(code **)(*param_4 + 0x1c))(param_4,iVar1,param_1 + 0x20);
+  *(undefined1 *)(param_1 + 0x20 + iVar1) = 0;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x14) = 0x278;
+  *(undefined4 *)(param_1 + 0x18) = 0;
+  return;
+}
+// ==== FUN_00407540 @ 0x407540
+void FUN_00407540(void)
+{
+  undefined4 uVar1;
+  
+  FUN_00564cb8(&DAT_006b4efc);
+  _DAT_006b4efc = &PTR_FUN_006b513c;
+  _DAT_006b4f8c = 0x445;
+  _DAT_006b4f90 = 0;
+  FUN_00564aec(&DAT_006b4efc);
+  uVar1 = FUN_006a918f();
+  FUN_005649a4(uVar1,&DAT_006b4f00,&PTR_PTR_006b502c);
+  FUN_00564cb8(&DAT_006b4f94);
+  _DAT_006b4f94 = &PTR_FUN_006b5114;
+  _DAT_006b5024 = 0x474;
+  _DAT_006b5028 = 0;
+  FUN_00564aec(&DAT_006b4f94);
+  uVar1 = FUN_006a918f();
+  FUN_005649a4(uVar1,&DAT_006b4f98,&PTR_PTR_006b5034);
+  return;
+}
+// ==== FUN_004075cc @ 0x4075CC
+void FUN_004075cc(void)
+{
+  FUN_00564cd0(&DAT_006b4f94,0);
+  FUN_00564cd0(&DAT_006b4efc,0);
+  return;
+}
+// ==== FUN_0040776c @ 0x40776C
+void FUN_0040776c(int param_1,uint param_2)
+{
+  if (param_1 != 0) {
+    if ((*(int *)(param_1 + 0xc) != 0) && ((*(byte *)(param_1 + 10) & 1) != 0)) {
+      FUN_004485d4();
+    }
+    if ((param_2 & 1) != 0) {
+      FUN_00448508();
+    }
+  }
+  return;
+}
+// ==== FUN_0040779c @ 0x40779C
+void FUN_0040779c(undefined4 *param_1,undefined2 param_2)
+{
+  *(undefined2 *)((int)param_1 + 10) = 0;
+  param_1[3] = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
+  *(undefined2 *)(param_1 + 2) = param_2;
+  return;
+}
+// ==== FUN_004077b8 @ 0x4077B8
+undefined4 FUN_004077b8(int *param_1,int param_2)
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  if (param_2 < 1) {
+    if (param_1[3] != 0) {
+      FUN_004485d4();
+      param_1[3] = 0;
+    }
+    param_1[1] = 0;
+    *param_1 = 0;
+    uVar3 = 1;
+  }
+  else {
+    iVar1 = param_2 / (int)(short)param_1[2];
+    if (param_2 % (int)(short)param_1[2] != 0) {
+      iVar1 = iVar1 + 1;
+    }
+    if (param_1[3] == 0) {
+      iVar2 = FUN_00448590();
+    }
+    else {
+      iVar2 = FUN_00448618();
+    }
+    param_1[3] = iVar2;
+    if (param_1[3] == 0) {
+      *param_1 = 0;
+      uVar3 = 0;
+      param_1[1] = 0;
+    }
+    else {
+      *param_1 = param_2;
+      param_1[1] = (short)param_1[2] * iVar1;
+      *(undefined2 *)((int)param_1 + 10) = 1;
+      uVar3 = 1;
+    }
+  }
+  return uVar3;
+}
+// ==== FUN_00407854 @ 0x407854
+undefined4 FUN_00407854(int *param_1)
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = (**(code **)(*param_1 + 0x68))();
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = FUN_006a9464();
+  }
+  return uVar2;
+}
+// ==== FUN_004079a0 @ 0x4079A0
+// [vtable] SimCameraOrbitKilledByEvent slot 9
+/* [vtable] SimCameraOrbitKilledByEvent slot 9 */
+void FUN_004079a0(int param_1,uint param_2)
+{
+  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
+    FUN_00448508();
+  }
+  return;
+}
+// ==== FUN_00407a10 @ 0x407A10
+// [vtable] SimCameraOrbitEvent slot 9
+/* [vtable] SimCameraOrbitEvent slot 9 */
+void FUN_00407a10(int param_1,uint param_2)
+{
+  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
+    FUN_00448508();
+  }
+  return;
+}

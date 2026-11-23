@@ -1,0 +1,6 @@
+@@ old
+         return true;
+      case 0x415:   // SimCameraUnmountEventType
+@@ same
+         return true;
+      case 0x415:   // SimCameraUnmountEventType

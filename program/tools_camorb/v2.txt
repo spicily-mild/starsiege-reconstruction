@@ -1,0 +1,11 @@
+@@ old
+         static_cast<SimImageTransformQuery *>(query)->transform = transform;
+         return true;
+@@ inl
+         return onSimImageTransformQuery(static_cast<SimImageTransformQuery *>(query));
+@@@ recon/include/simCameraOrbit.h
+@@ old
+   bool onSimCameraQuery(SimCameraQuery *query);       // 0x405518
+@@ inl
+   bool onSimCameraQuery(SimCameraQuery *query);       // 0x405518
+   bool onSimImageTransformQuery(SimImageTransformQuery *q) { q->transform = transform; return true; }   // inline in retail
