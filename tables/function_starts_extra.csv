@@ -26,6 +26,7 @@ addr,kind,confidence,evidence
 0x404968,call_target,0.9,call at 0x46a4e9
 0x4054ac,data_ref,0.9,referenced from .data 0x6b5238
 0x4055c8,call_target,0.9,call at 0x4054cd
+0x4055e0,confirmed,1.0,@clampSymmetric$qqrpff
 0x4064c0,call_target,0.9,call at 0x4069fa
 0x40682c,call_target,0.9,call at 0x41a2ea
 0x4079a0,data_ref,0.9,referenced from .data 0x6b5178
@@ -1435,3 +1436,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x406f34,recon_reported,0.8,"camorb 2026-11-23: empty function (ret; nop padding), exact in simCameraOrbit.cpp"

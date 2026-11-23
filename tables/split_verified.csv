@@ -1,4 +1,10 @@
 file,object,text_start,text_end,data_start,data_end,split_map_rows
+recon/program/code/simCameraOrbit_p1.cpp,simCameraOrbit_p1.obj,0x404968,0x404988,,,1
+recon/program/code/simCameraOrbit_p2.cpp,simCameraOrbit_p2.obj,0x405090,0x405174,,,1
+recon/program/code/simCameraOrbit_p3.cpp,simCameraOrbit_p3.obj,0x4053d4,0x4054ac,,,1
+recon/program/code/simCameraOrbit_p4.cpp,simCameraOrbit_p4.obj,0x4055c8,0x405610,,,1
+recon/program/code/simCameraOrbit_p5.cpp,simCameraOrbit_p5.obj,0x4064c0,0x406504,,,1
+recon/program/code/simCameraOrbit_p6.cpp,simCameraOrbit_p6.obj,0x406a30,0x406a6c,,,1
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,SimCameraEasy_g_4095a8.obj,0x4095a8,0x4095c8,,,1
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1

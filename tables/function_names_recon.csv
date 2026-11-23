@@ -933,3 +933,23 @@ addr,name,confidence,evidence
 0x549fc0,SimGui::InputConfigDelegate::onNewContentControl,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
 0x549ff4,SimGui::InputConfigDelegate::onDialogPush,30,exact recon (inputConfigDelegate); guess from retail use
 0x54a100,SimGui::InputConfigDelegate::onDialogPop,30,exact recon (inputConfigDelegate); guess from retail use
+0x404968,SimCameraOrbit::resetView,30,exact recon (recon/program/code/simCameraOrbit_p1.cpp); guess from retail use
+0x404988,SimCameraOrbit::~SimCameraOrbit,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x4049e0,SimCameraOrbit::restoreTarget,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x404dec,SimCameraOrbit::processEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x404fd0,SimCameraOrbit::onAdd,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x405090,SimCameraOrbit::onSimActionEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x4050c4,SimCameraOrbit::onDeleteNotify,30,exact recon (recon/program/code/simCameraOrbit_p2.cpp); guess from retail use
+0x405418,SimCameraOrbit::initAxes,30,exact recon (recon/program/code/simCameraOrbit_p3.cpp); guess from retail use
+0x4055c8,SimCameraOrbit::onSimObjectTransformQuery,30,exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use
+0x4055e0,clampSymmetric,30,exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use
+0x406a30,SimCameraOrbit::terrainHeight,30,exact recon (recon/program/code/simCameraOrbit_p6.cpp); guess from retail use
+0x4070d4,SimCameraOrbit::onSimCameraOrbitEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x407264,SimCameraOrbitEvent::getClass,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x40726c,SimCameraOrbitEvent::SimCameraOrbitEvent,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x4072b8,SimCameraOrbitEvent::pack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x407348,SimCameraOrbitEvent::unpack,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x407414,SimCameraOrbitKilledByEvent::getClass,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x407488,SimCameraOrbitKilledByEvent::SimCameraOrbitKilledByEvent,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x4074c0,SimCameraOrbitKilledByEvent::pack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x4074fc,SimCameraOrbitKilledByEvent::unpack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use

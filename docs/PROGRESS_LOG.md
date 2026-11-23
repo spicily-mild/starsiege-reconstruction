@@ -3731,3 +3731,9 @@ what had come in since and what that one missed. Everything below was measured o
 - **A-007** (archive, engine triage): answered in `EXCHANGE_REQUESTS.md`: engines from each exe by `pe_triage.py`, what is known now,
   which left-out titles are not wanted, which picks (exes, DLLs, debug and map files; `.vol` only for Darkstar titles).
 - Export written, `exchange_check` RESULT: OK; `check_state --full` ALL CHECKS PASSED, 531 files, 46.707% (no code change).
+- **Class run camorb** (one sonnet matcher): the SimCameraOrbit file is 0x404460-0x408800 (opens with the input-code Axis helper copy,
+  as SimCameraEasy's file at 0x408800 does). 38 functions written, 22 exact; six parts simCameraOrbit_p1-p6 swapped (9 functions,
+  665 B, accept_run all 100%); check_state --full ALL CHECKS PASSED, 537 files, 46.731%. Waiting (blockers.csv): the exact run
+  0x404fd0-0x4053d4 (literals start mid-dword), p7 sub_407854 (dynamic_cast type-descriptor communals break the relink),
+  restoreTarget 0x404cc0 (identical once 2*pi is spelled 6.283185307179586: the agent's shorter literal, not BC5, gave ...2d1c).
+  0x407a2c is a 50 B deleting destructor followed by 16 type descriptors, not a 1,480 B function. Names are guesses (report).
