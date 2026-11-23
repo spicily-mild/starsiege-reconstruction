@@ -1,0 +1,33 @@
+@@ old
+         disp->setIntValue(0, pm->clients.size());
+   }
+}
+
+// 0x4fae34
+@@ a
+         disp->setIntValue(0, vecSize(&pm->clients));
+   }
+}
+
+// 0x4fae34
+@@ b
+      {
+         Vector<SIPlayerRep *> *v = &pm->clients;
+         disp->setIntValue(0, v->size());
+      }
+   }
+}
+
+// 0x4fae34
+@@ c
+         disp->setIntValue(0, (&pm->clients)->size());
+   }
+}
+
+// 0x4fae34
+@@@ recon/include/guiServerInfo.h
+@@ old
+inline PlayerManager *getPM
+@@ a
+inline int vecSize(Vector<SIPlayerRep *> *v) { return v->size(); }
+inline PlayerManager *getPM

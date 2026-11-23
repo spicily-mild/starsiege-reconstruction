@@ -1,0 +1,37 @@
+@@ old
+         if (a->ready == b->ready)
+            tie = true;
+         else
+            less = !a->ready;
+@@ cur
+         if (a->ready == b->ready)
+            tie = true;
+         else
+            less = !a->ready;
+@@ ne
+         if (a->ready != b->ready)
+            less = !a->ready;
+         else
+            tie = true;
+@@ ne2
+         if (a->ready != b->ready)
+            less = a->ready == 0;
+         else
+            tie = true;
+@@ cmp
+         if (a->ready == b->ready)
+            tie = true;
+         else
+            less = a->ready < b->ready;
+@@ cmp2
+         if (a->ready == b->ready)
+            tie = true;
+         else
+            less = b->ready > a->ready;
+@@ nt
+         if (a->ready == b->ready)
+            tie = true;
+         else if (a->ready == 0)
+            less = true;
+         else
+            less = false;

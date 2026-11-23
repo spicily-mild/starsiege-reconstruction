@@ -1,0 +1,87 @@
+{
+   const ServerInfo *a = (const ServerInfo *) pa;
+   const ServerInfo *b = (const ServerInfo *) pb;
+   bool tie = false;
+   bool less = true;
+   bool _pc6 = b->vehicleName == 0;
+   switch (sortKeyNow)
+   {
+      case 0:
+         if (a->ready == b->ready)
+            tie = true;
+         else
+            less = !a->ready;
+         break;
+      case 1:
+         {
+            int c = stricmp(a->name, b->name);
+            if (c == 0)
+               tie = true;
+            else
+               less = c < 0;
+         }
+         break;
+      case 2:
+         {
+            int c = stricmp(a->squad, b->squad);
+            if (c == 0)
+               tie = true;
+            else
+               less = c < 0;
+         }
+         break;
+      case 3:
+         if (a->vehicleName == b->vehicleName)
+            tie = true;
+         else if (a->vehicleName == 0)
+            less = true;
+         else if (_pc6)
+            less = false;
+         else
+         {
+            int c = stricmp(a->vehicleName, b->vehicleName);
+            if (c == 0)
+               tie = true;
+            else
+               less = c < 0;
+         }
+         break;
+      case 4:
+         if (a->level == b->level)
+            tie = true;
+         else
+            less = a->level < b->level;
+         break;
+      case 5:
+         if (b->f94 == a->f94)
+            tie = true;
+         else
+            less = a->f94 < b->f94;
+         break;
+      case 6:
+         if (a->f90 == b->f90)
+            tie = true;
+         else
+            less = a->f90 < b->f90;
+         break;
+      case 7:
+         if (a->team == b->team)
+            tie = true;
+         else
+            less = a->team < b->team;
+         break;
+   }
+   if (tie)
+      less = b->id > a->id;
+   if (less)
+   {
+      int r = -1;
+      if (!sortIncNow)
+         r += 2;
+      return r;
+   }
+   int r = 1;
+   if (!sortIncNow)
+      r += -2;
+   return r;
+}

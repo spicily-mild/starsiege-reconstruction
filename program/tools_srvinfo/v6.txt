@@ -1,0 +1,20 @@
+@@ old
+         if (b->team == a->team)
+            tie = true;
+         else
+            less = b->team > a->team;
+@@ cur
+         if (b->team == a->team)
+            tie = true;
+         else
+            less = b->team > a->team;
+@@ lt
+         if (a->team == b->team)
+            tie = true;
+         else
+            less = a->team < b->team;
+@@ gt
+         if (a->team == b->team)
+            tie = true;
+         else
+            less = a->team > b->team;

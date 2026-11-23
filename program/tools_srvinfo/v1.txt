@@ -1,0 +1,50 @@
+@@ old
+   if (list)
+      list->addClient(id);
+   GuiStatusDisp *disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298d));
+   if (disp)
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      if (pm)
+         disp->setIntValue(0, pm->clients.size());
+   }
+@@ mgr
+   if (list)
+      list->addClient(id);
+   GuiStatusDisp *disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298d));
+   if (disp)
+   {
+      SimManager *m = manager;
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(m->findObject(0x273));
+      if (pm)
+         disp->setIntValue(0, pm->clients.size());
+   }
+@@ vref
+   if (list)
+      list->addClient(id);
+   GuiStatusDisp *disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298d));
+   if (disp)
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      if (pm)
+      {
+         Vector<SIPlayerRep *> &v = pm->clients;
+         disp->setIntValue(0, v.size());
+      }
+   }
+@@ cnt
+   if (list)
+      list->addClient(id);
+   GuiStatusDisp *disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298d));
+   if (disp)
+   {
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      if (pm)
+         disp->setIntValue(0, pm->getCount());
+   }
+@@@ recon/include/guiServerInfo.h
+@@ old
+   SIPlayerRep *findClient(int id);      // 0x41d760
+@@ cnt
+   SIPlayerRep *findClient(int id);      // 0x41d760
+   int getCount() { return clients.size(); }

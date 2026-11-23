@@ -1,0 +1,5 @@
+start _compareServerRows__0x4fb02c: exact False, same size False, -S 97.7%, raw 97.7%
+round 1: 99 candidates
+  better: name_cond  exact False same size True -S 90.9 raw 74.0
+round 2: 294 candidates
+  better: name_cond+swap_cmp  exact False same size True -S 90.9 raw 75.2

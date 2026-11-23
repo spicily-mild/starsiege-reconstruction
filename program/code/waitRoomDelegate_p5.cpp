@@ -17,7 +17,7 @@ void WaitRoomDelegate::setTabA(int v)
       info->m4ee74c(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
-      b->m4faec8(v);
+      b->onClientChanged(v);
    ((VehicleLab_g *) content->findControlWithTag(0x2259c))->refresh();
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
@@ -35,7 +35,7 @@ void WaitRoomDelegate::setTabB(int v)
       info->m4ee74c(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
-      b->m4fada0(v);
+      b->onClientAdded(v);
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
       c->m506c94(v);
@@ -49,7 +49,7 @@ void WaitRoomDelegate::setTabC(int v)
       a->m4f5b34(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
-      b->m4fae34(v);
+      b->onClientRemoved(v);
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
       c->m506cb0(v);
@@ -60,7 +60,7 @@ void WaitRoomDelegate::setTabD(int v)
    Control *content = canvas->getContentControl();
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
-      b->m4faedc(v);
+      b->onVehicleChanged(v);
    VehicleLab_g *lab = (VehicleLab_g *) content->findControlWithTag(0x2259c);
    lab->refresh();
    lab->setPhase(v);
@@ -71,7 +71,7 @@ void WaitRoomDelegate::setTabE()
    Control *content = canvas->getContentControl();
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
-      b->m4faef0();
+      b->showMissionName();
 }
 
 };

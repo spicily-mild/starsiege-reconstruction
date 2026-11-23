@@ -1,0 +1,6 @@
+@@ old
+void GuiServerInfoList::addClient(int id)
+@@ cur
+void GuiServerInfoList::addClient(int id)
+@@ idcmp
+void GuiServerInfoList::addClient(int id)

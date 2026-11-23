@@ -154,12 +154,13 @@ public:
    virtual ~PageA_g();                                    // declared only (the destructor is out of line in retail)
    void m4f5b7c(int v); void m4f59f0(int v); void m4f5b34(int v);
 };
-class PageB_g : public Control
+class GuiServerInfoController : public Control      // was PageB_g (srvinfo 2026-11-23: retail class GuiServerInfoController, guiServerInfo.cpp)
 {
 public:
-   virtual ~PageB_g();                                    // declared only (the destructor is out of line in retail)
-   void m4faec8(int v); void m4fada0(int v); void m4fae34(int v); void m4faedc(int v); void m4faef0();
+   virtual ~GuiServerInfoController();                    // declared only (the destructor is out of line in retail)
+   void onClientChanged(int v); void onClientAdded(int v); void onClientRemoved(int v); void onVehicleChanged(int v); void showMissionName();   // 0x4faec8 0x4fada0 0x4fae34 0x4faedc 0x4faef0 (GUESSES 0.3)
 };
+typedef GuiServerInfoController PageB_g;
 class PageC_g : public Control
 {
 public:

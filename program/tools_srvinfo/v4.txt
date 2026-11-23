@@ -1,0 +1,30 @@
+@@ old
+         if (b->level == a->level)
+            tie = true;
+         else
+            less = b->level > a->level;
+@@ cur
+         if (b->level == a->level)
+            tie = true;
+         else
+            less = b->level > a->level;
+@@ lt
+         if (a->level == b->level)
+            tie = true;
+         else
+            less = a->level < b->level;
+@@ gt
+         if (a->level == b->level)
+            tie = true;
+         else
+            less = a->level > b->level;
+@@ gtb
+         if (b->level == a->level)
+            tie = true;
+         else
+            less = b->level < a->level;
+@@ ne
+         if (a->level != b->level)
+            less = b->level > a->level;
+         else
+            tie = true;
