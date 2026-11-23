@@ -6374,7 +6374,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x54c79c,52,,,,,,SimGui::RecordingController#7
 0x54c7d0,168,SimGui::RecordingController::onWake,carried:vtable-override,80,0x551554,strings,SimGui::RecordingController#44
 0x54c878,152,SimGui::RecordingController::vfunc_53,carried:vtable-slot,70,0x5515fc,strings,SimGui::RecordingController#51
-0x54c910,252,,,,,,
+0x54c910,8,,,,,,
+0x54c918,244,,start:status,,,,
 0x54ca0c,76,,,,,,
 0x54ca58,100,,,,,,
 0x54cabc,68,,start:status,,,,

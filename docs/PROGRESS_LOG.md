@@ -3816,3 +3816,9 @@ what had come in since and what that one missed. Everything below was measured o
   "empty in every retail file" was wrong); gate kept 75/75 SAME, class edit round trip 186/186. A-008 (Clickteam Install Creator
   installer): noted, waits on the owner (only third-party readers exist; we run only downloaded compilers). Imported the changed
   tables (table lint 0 bad); exported; check --mark RESULT: OK.
+- **S1 RecordingController (one sonnet `matcher`, recctl), accepted: the whole file, 4 functions, 413 B.** recordingController.cpp
+  0x54c770 data 0x6e70b4 (ctor, dtor, onWake `$Pref::RecordTimeOut`, onMessage `record("%s");`, and the 8-byte thunk 0x54c910). accept_run
+  100%, 0 UNRESOLVED; check_state --full ALL CHECKS PASSED, 566 files. Bounds (agent): 0x54c770-0x54c918; the brief's other 35 functions
+  (0x54c918-0x54dfc4) are no class of this file: out-of-line inline/template code called from Vehicle, Turret, ShieldState, Flyer, Herc,
+  Tank, HudSim, HudMtrCtrl (vehicle_p.h already names parts: Part60, Obj9c8, the sensor sweep 0x54d938); 0x54c740/0x54c748 end the
+  previous file. The data starts with a `.sae` literal: simAction.h before the class header (C38). Quirk C66. Names guesses 0.3.

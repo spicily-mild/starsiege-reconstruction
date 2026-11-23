@@ -1098,3 +1098,7 @@ addr,name,confidence,evidence
 0x4f771c,SimGui::GuiActiveList::inspectWrite,30,exact recon (recon/program/code/guiActiveList.cpp); guess from retail use
 0x4f7784,SimGui::GuiActiveList::inspectRead,30,exact recon (recon/program/code/guiActiveList.cpp); guess from retail use
 0x4f77f4,SimGui::GuiActiveList::scroll_Line_V,30,exact recon (recon/program/code/guiActiveList.cpp); guess from retail use
+0x54c770,SimGui::RecordingController::RecordingController,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
+0x54c79c,SimGui::RecordingController::~RecordingController,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
+0x54c7d0,SimGui::RecordingController::onWake,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use
+0x54c878,SimGui::RecordingController::onMessage,30,exact recon (recon/program/code/recordingController.cpp); guess from retail use

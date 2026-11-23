@@ -6370,11 +6370,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x54c704,,?gap,32,unstarted,,0,,,0
 0x54c724,Persistent::TaggedClass<Snowfall>::Persistent::AbstractClass_vfunc_1,class:Persistent::TaggedClass<Snowfall>::Persistent,28,unstarted,,0,,,0
 0x54c740,,class:Persistent::TaggedClass<Snowfall>,48,unstarted,,0,,,0
-0x54c770,,class:Persistent::TaggedClass<Snowfall>,44,unstarted,,0,,,0
-0x54c79c,,class:SimGui::RecordingController,52,unstarted,,0,,,0
-0x54c7d0,SimGui::RecordingController::onWake,class:SimGui::RecordingController,168,unstarted,,0,,,0
-0x54c878,SimGui::RecordingController::vfunc_53,class:SimGui::RecordingController,152,unstarted,,0,,,0
-0x54c910,,class:SimGui::RecordingController,252,unstarted,,0,,,0
+0x54c770,,class:Persistent::TaggedClass<Snowfall>,44,matching,100.0,0,,integration-relink,0
+0x54c79c,,class:SimGui::RecordingController,52,matching,100.0,0,,integration-relink,0
+0x54c7d0,SimGui::RecordingController::onWake,class:SimGui::RecordingController,168,matching,100.0,0,,integration-relink,0
+0x54c878,SimGui::RecordingController::vfunc_53,class:SimGui::RecordingController,152,matching,100.0,0,,integration-relink,0
+0x54c910,,class:SimGui::RecordingController,8,matching,100.0,0,,integration-relink,0
+0x54c918,,class:SimGui::RecordingController,244,unstarted,,0,,,0
 0x54ca0c,,class:SimGui::RecordingController,76,unstarted,,0,,,0
 0x54ca58,,class:SimGui::RecordingController,100,unstarted,,0,,,0
 0x54cabc,,class:SimGui::RecordingController,68,unstarted,,0,,,0
