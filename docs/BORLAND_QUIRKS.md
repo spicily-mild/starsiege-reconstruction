@@ -69,6 +69,7 @@ a construct is solved (plan §6a.8); give the evidence (file or address) so it c
 | C59 | **Navigation (matcher nav, 2026-11-23; seen on exact functions, not re-tested by the lead).** Stack parameters of `__fastcall` (beyond eax/edx/ecx) are declared in reverse of the order Ghidra lists them: the first declared stack parameter has the highest address. A Ghidra float pair passed as `&param` is a by-value `Point2F`. |
 | C60 | **Navigation (nav).** The 1999 source used an abs macro `((x) > 0 ? (x) : -(x))` and small inline helpers with reference parameters: a `dist2(const Point2F &, const Point2F &)` helper made pointDistance 0x4846c0 exact where the open-coded form was not. |
 | C61 | **Navigation (nav).** `delete p;` alone gives retail's single null test; an explicit `if (p) delete p;` adds a second. |
+| C62 | **ESShapeInstance (matcher esshape, 2026-11-23; seen on exact functions, not re-tested by the lead).** `if (*p != c) { A; return; }` followed by the loop reproduces retail's jump-to-loop-test layout; the if/else form does not (AddPluginObject 0x4bc858). Material copy: `MaterialList::setMaterial` plus an inline `setDetailLevel(0)` from the Tribes ts_material.h reproduce retail. |
 
 ## 2. What an object contains
 | # | Behaviour | Evidence |

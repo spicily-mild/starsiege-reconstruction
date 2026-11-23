@@ -184,6 +184,8 @@ recon/program/code/vehicleOrders_p7.cpp,vehicleOrders_p7.obj,0x4ac1d4,0x4ac1f4,,
 recon/program/code/vehicleOrders_p3.cpp,vehicleOrders_p3.obj,0x4ac4f4,0x4ac80c,,,1
 recon/program/code/vehicleOrders_p4.cpp,vehicleOrders_p4.obj,0x4ac884,0x4aca9c,,,1
 recon/program/code/vehicleOrders_p6.cpp,vehicleOrders_p6.obj,0x4ad648,0x4ad80c,,,1
+recon/program/code/esShapeInstance_p1.cpp,esShapeInstance_p1.obj,0x4bbed8,0x4bc158,0x6ccb04,0x6ccb10,2
+recon/program/code/esShapeInstance_p2.cpp,esShapeInstance_p2.obj,0x4bc7c4,0x4bcae8,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
 recon/twins/int/code/J11Dbg_4d63d4.cpp,J11Dbg_4d63d4.obj,0x4d63d4,0x4d63f4,,,1

@@ -3774,3 +3774,15 @@ what had come in since and what that one missed. Everything below was measured o
   TaggedClass<ESDropPointGroup> (the agent wrote 0x4882f0; the function at 0x4882e8 is 292 B, so 0x48840c): ESDropPointGroup is in this
   file (same data order). Class size 0x9c0d0. Names guesses 0.3-0.5 except Navigation, SpecialPoint, BitVector and the named virtuals.
   Quirks C59-C61 (agent-observed). Blocker row: the run 0x485cec-0x486c18 (about 2.4 KB) waits on addLink, addNode, removeNode.
+- **S1 ESShapeInstance (one sonnet `matcher`, esshape; two API 529 stops, resumed), accepted: 2 partial files, 14 functions, 1,442 B.**
+  esShapeInstance_p1 0x4bbed8 (data 0x6ccb04: both ctors with the vtable, findSequence, pushCollisionDetail, popCollisionDetail,
+  updateDetail, render), p2 0x4bc7c4 (useCurrentMats, setAlphaAll, AddPluginObject, RemovePluginObject, setDetailScaleAll,
+  selectDetailAll, ...). accept_run 14 of 14 at 100% but NOT merged: 10 UNRESOLVED-AFTER-SWAP. The callers used the stand-in class
+  `AimObj` (tank_p.h, herc_p.h, vehicle_p.h, staticShape_p.h) and the free `updateEsPlugin` (Weapon). Lead: class renamed to
+  ESShapeInstance in the four headers (`typedef ESShapeInstance AimObj;` kept), methods sub_4bc124/040/09c/0e0/7c4/a50/a18 ->
+  updateDetail/findSequence/pushCollisionDetail/popCollisionDetail/useCurrentMats/selectDetailAll/setDetailScaleAll in 13 files; ctor
+  with the retail signature `(const Resource<TS::Shape> &, ResourceManager &)` (tank/herc pass `*(const Resource<TS::Shape> *)&hdr590`:
+  hdr590 keeps its stand-in type); Weapon.h's ESShapeInstance got `updateDetail()`, Weapon_p22/Weapon_c call
+  `shapeInst->updateDetail()`. check_state --full ALL CHECKS PASSED, 556 files, 47.022%. Bounds (agent): file 0x4bbed8-0x4bcff4, not the
+  brief's 0x4bd620 (from 0x4bcff4 on the code reads a vehicle-like object: another file); 0x4bcbac is two functions (node dump, dumpShape
+  0x4bcc88). Names guesses 0.3 except the class (RTTI). Quirk C62.

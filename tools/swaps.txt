@@ -562,3 +562,5 @@ recon/program/code/navigation_p3.cpp 485db4
 recon/program/code/navigation_p4.cpp 485fe8
 recon/program/code/navigation_p5.cpp 4866d4
 recon/program/code/navigation_p6.cpp 486bb0
+recon/program/code/esShapeInstance_p1.cpp 4bbed8 6ccb04
+recon/program/code/esShapeInstance_p2.cpp 4bc7c4

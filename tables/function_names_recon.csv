@@ -1015,3 +1015,32 @@ addr,name,confidence,evidence
 0x488184,ESDropPointGroup::getClass,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
 0x48818c,ESDropPointGroup::read,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
 0x4881b0,ESDropPointGroup::write,30,exact recon (recon/program/code/navigation.cpp); guess from retail use
+0x42fa44,Tank::soundStart,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x42fadc,Tank::soundStop,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x42fb3c,Tank::soundUpdate,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
+0x430df4,Tank::getEyeTransform,30,exact recon (recon/program/code/tank_p2g.cpp); guess from retail use
+0x4369e8,Tank::getClass,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
+0x497958,Weapon::handleMessage,30,exact recon (recon/program/code/Weapon_p18.cpp); guess from retail use
+0x4bbed8,ESShapeInstance::ESShapeInstance,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bbf94,ESShapeInstance::ESShapeInstance,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc040,ESShapeInstance::findSequence,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc09c,ESShapeInstance::pushCollisionDetail,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc0e0,ESShapeInstance::popCollisionDetail,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc124,ESShapeInstance::updateDetail,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc134,ESShapeInstance::render,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc158,ESShapeInstance::setSkin,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc248,ESShapeInstance::wildMatch,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc2e8,ESShapeInstance::setSkinPattern,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc330,ESShapeInstance::loadSkin,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc574,ESShapeInstance::getSkinName,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc64c,ESShapeInstance::getSkinNameBase,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc6fc,ESShapeInstance::hasSkinTexture,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc784,ESShapeInstance::useAltMats,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
+0x4bc7c4,ESShapeInstance::useCurrentMats,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc808,ESShapeInstance::setAlphaAll,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc858,ESShapeInstance::AddPluginObject,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bc924,ESShapeInstance::RemovePluginObject,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bca18,ESShapeInstance::setDetailScaleAll,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bca50,ESShapeInstance::selectDetailAll,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bca9c,ESShapeInstance::selectDetailChildren,30,exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use
+0x4bcae8,ESShapeInstance::resetObjectAnim,20,"draft, not exact recon (recon/program/code/esShapeInstance.cpp); guess from retail use"
