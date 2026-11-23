@@ -2024,7 +2024,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x48868c,1012,ESNavMarker::onSimRenderQueryImage,carried:vtable-override,80,0x48f8a8,vtable ESNavMarker#48 [same-size],ESNavMarker#48
 0x488a80,24,ESNavMarker::processEvent,carried:vtable-override,80,0x48fc9c,vtable ESNavMarker#8 [same-size],ESNavMarker#8
 0x488a98,132,,,,0x48fcb4,callee of 0x48fecc [same-size],
-0x488b1c,180,,,,,,
+0x488b1c,68,,,,,,
+0x488b60,112,,start:status,,,,
 0x488bd0,224,,,,0x48fdec,callee of 0x48fecc [same-size],
 0x488cb0,204,,,,0x48fecc,callee of 0x46c080 [same-size],
 0x488d7c,204,,,,0x48ff98,callee of 0x46c0b4 [same-size],

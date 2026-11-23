@@ -3702,3 +3702,11 @@ what had come in since and what that one missed. Everything below was measured o
   joindel); queue look-ahead: "ESPluginInstance" is the Herc float file and the HudDlgChat row a 20 KB RTTI type-descriptor block
   (WORK_PACKAGES 4a, multiplier); second oracle (source_check.py) on simVolumetric (5 stuck, baseline 29/32), simGuiFancyList (7, 36/40)
   and SaveGame loadSlotFile (baseline 40/57): no stuck function found in a 5.3 build, so their source is not right yet (blockers.csv).
+- **Parallel class run, wave 1 (owner: "Do your recommended"; 5 sonnet matchers, workflow starsiege-classruns, 2,556,004 subagent tokens,
+  58 min):** accepted camwp (2 parts, 48 functions: simCameraWaypoint.cpp whole and _p2, which replaces the twin line 0x48f368: the
+  twin's name was wrong, it is SimCameraSpline::processQuery), navm (6 parts, 25 functions), ppsc (5 parts, 7 functions), optdel (2
+  parts); joindel not merged (its parts are exact but the relink grows: communal pins, blockers.csv). accept_run all 100%; one
+  check_state --full ALL CHECKS PASSED, 507 files, 46.258%. Requests of the agents (renames in vehicle_m5, esCSDelegate.h
+  GameInfo::address char[41], _actionMaps, pins, a delinker rule for '.sae' in tail parts of GUI files) are in blockers.csv rows and
+  the reports. Lab requests R-029 (StaticInterior "sensorable" and an edited mission), R-030 (TeamPlay and team columns), R-031
+  (scoreboard limits and order) sent on the owner's word.

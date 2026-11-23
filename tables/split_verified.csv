@@ -3,6 +3,11 @@ recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,SimCameraEasy_g_4095a8.obj,0x409
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
+recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,0x419cf8,,,1
+recon/program/code/playerPacketStream_p2.cpp,playerPacketStream_p2.obj,0x419e04,0x419e0c,,,1
+recon/program/code/playerPacketStream_p3.cpp,playerPacketStream_p3.obj,0x41a444,0x41a498,,,1
+recon/program/code/playerPacketStream_p4.cpp,playerPacketStream_p4.obj,0x41a6b0,0x41a860,,,1
+recon/program/code/playerPacketStream_p5.cpp,playerPacketStream_p5.obj,0x41ab00,0x41ab38,0x6b7328,0x6b732c,1
 recon/program/code/PlayerManager_p1.cpp,PlayerManager_p1.obj,0x420f90,0x4214d8,,,11
 recon/program/code/PlayerManager_p2.cpp,PlayerManager_p2.obj,0x421550,0x421608,,,2
 recon/program/code/PlayerManager_p3.cpp,PlayerManager_p3.obj,0x4216c0,0x421b88,,,5
@@ -104,7 +109,14 @@ recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
 recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
 recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3
-recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp,SimCameraWaypoint_g_48f368.obj,0x48f368,0x48f388,,,1
+recon/program/code/esNavMarker_p1.cpp,esNavMarker_p1.obj,0x4884c4,0x4885a8,,,1
+recon/program/code/esNavMarker_p1b.cpp,esNavMarker_p1b.obj,0x48861c,0x48868c,,,1
+recon/program/code/esNavMarker_p2.cpp,esNavMarker_p2.obj,0x488a80,0x488b1c,,,1
+recon/program/code/esNavMarker_p2b.cpp,esNavMarker_p2b.obj,0x488b60,0x488cb0,,,1
+recon/program/code/esNavMarker_p3.cpp,esNavMarker_p3.obj,0x488e48,0x4899b8,0x6c6b74,0x6c6d54,9
+recon/program/code/esNavMarkerFp_p2.cpp,esNavMarkerFp_p2.obj,0x48aae8,0x48ac3c,,,1
+recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3
+recon/program/code/simCameraWaypoint_p2.cpp,simCameraWaypoint_p2.obj,0x48ef14,0x48f388,0x6c74a4,0x6c7538,1
 recon/twins/int/code/ESBeam2_493170.cpp,ESBeam2_493170.obj,0x493170,0x493194,,,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1
 recon/program/code/Weapon_p4.cpp,Weapon_p4.obj,0x495520,0x49557c,,,1
@@ -200,6 +212,8 @@ recon/program/code/simGuiHudTimer_p2.cpp,simGuiHudTimer_p2.obj,0x526428,0x526710
 recon/program/code/simGuiHudTimerEvent.cpp,simGuiHudTimerEvent.obj,0x5269b0,0x526b28,,,1
 recon/program/code/simGuiHudCommand_p1.cpp,simGuiHudCommand_p1.obj,0x527748,0x527794,,,1
 recon/program/code/simGuiHudScoreBoard_p1.cpp,simGuiHudScoreBoard_p1.obj,0x5286a8,0x528748,,,1
+recon/program/code/optionsDelegate_p3.cpp,optionsDelegate_p3.obj,0x53a164,0x53a190,,,1
+recon/program/code/optionsDelegate_p4.cpp,optionsDelegate_p4.obj,0x53a30c,0x53a35c,0x6e47d8,0x6e47f4,1
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp,MainMenuDelegate_g_53b188.obj,0x53b188,0x53b1a8,,,1
 recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
 recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1

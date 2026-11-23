@@ -597,3 +597,165 @@ addr,name,confidence,evidence
 0x458a40,OneShotScoper::getClass,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
 0x458a48,OneShotScoper::packUpdate,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
 0x458a80,OneShotScoper::unpackUpdate,20,"draft, not exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use"
+0x419a88,PlayerPacketStreamClient::writePacket,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x419bc0,PlayerPacketStreamClient::readPacket,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x419cf8,PlayerPacketStreamClient::onDeleteNotify,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x419e04,PlayerPacketStreamClient::notifyPlaybackOver,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x419e0c,PlayerPacketStreamClient::onRemove,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x419f00,PlayerPacketStreamClient::onAdd,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x41a014,PlayerPacketStreamClient::onTimeEvent,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x41a064,PlayerPacketStreamClient::processEvent,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a0c8,PlayerPacketStreamClient::processRecorderStream,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x41a39c,PlayerPacketStreamClient::onSimTimerEvent,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a444,PlayerPacketStreamClient::recordChat,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a4dc,PlayerPacketStreamClient::beginRecording,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x41a6b0,PlayerPacketStreamClient::notifyRecordOver,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a730,PlayerPacketStreamClient::setCamera,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a860,PlayerPacketStreamClient::findCameras,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a974,PlayerPacketStreamClient::currentCameraObject,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41a9c8,PlayerPacketStreamClient::cameraKindOf,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41aa2c,PlayerPacketStreamClient::setViewFlag,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41aa70,PlayerPacketStreamClient::execRecordingScript,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x41ab00,PlayerPacketStreamClient::cacheTickSeconds,30,exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use
+0x41ab38,DummyScopeObject::buildScopeAndCameraInfo,20,"draft, not exact recon (recon/program/code/playerPacketStream.cpp); guess from retail use"
+0x48840c,ESNavMarker::ESNavMarker,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x48846c,ESNavMarker::~ESNavMarker,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x4884c4,ESNavMarker::onAdd,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x4885a0,ESNavMarker::onRemove,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x48861c,ESNavMarker::shapeOn,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x48868c,ESNavMarker::onSimRenderQueryImage,20,"draft, not exact recon (recon/program/code/esNavMarker.cpp); guess from retail use"
+0x488a80,ESNavMarker::processEvent,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488a98,ESNavMarker::indexOfId,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488b1c,ESNavMarker::findEnabled,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488b60,ESNavMarker::findByName,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488cb0,ESNavMarker::nextId,20,"draft, not exact recon (recon/program/code/esNavMarker.cpp); guess from retail use"
+0x488d7c,ESNavMarker::prevId,20,"draft, not exact recon (recon/program/code/esNavMarker.cpp); guess from retail use"
+0x488e48,ESNavMarker::setEnabled,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488e58,ESNavMarker::setLabel,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488ed0,ESNavMarker::setNavType,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488ee0,ESNavMarker::setTeamMask,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488ef0,ESNavMarker::onSimEditEvent,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x488f2c,ESNavMarker::inspectRead,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x48904c,ESNavMarker::inspectWrite,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489138,ESNavMarker::getClass,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489140,ESNavMarker::packUpdate,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x4891b4,ESNavMarker::unpackUpdate,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489250,ESNavMarker::read,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489388,ESNavMarker::write,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x48946c,ESNavMarkerEvent::getClass,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489474,ESNavMarkerEvent::pack,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x4894c4,ESNavMarkerEvent::unpack,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489610,ESNavMarkerEvent::post,30,exact recon (recon/program/code/esNavMarker.cpp); guess from retail use
+0x489a10,Footprints::Footprints,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x489b08,Footprints::~Footprints,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x489bc0,Footprints::onAdd,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x489c3c,Footprints::updateContainer,20,"draft, not exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use"
+0x48aae8,Footprints::processQuery,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x48abc0,Footprints::dropFirst,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x48ac3c,Footprints::rebuildBounds,20,"draft, not exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use"
+0x48add8,Footprints::render,20,"draft, not exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use"
+0x48b230,Footprints::Image::render,30,exact recon (recon/program/code/esNavMarkerFp.cpp); guess from retail use
+0x48d53c,SimCameraPathRep::getClass,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d544,SimCameraWaypoint::getClass,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d54c,SimCameraPathGroup::getClass,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d554,SimCameraWaypoint::SimCameraWaypoint,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d584,SimCameraWaypoint::updatePath,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d5b8,SimCameraWaypoint::processEvent,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d5e0,SimCameraWaypoint::onSimObjectTransformEvent,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d5f8,SimCameraWaypoint::onSimMessageEvent,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d804,SimCameraWaypoint::getDirection,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48d930,SimCameraWaypoint::getWaypoint,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48db18,SimCameraWaypoint::setWaypoint,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48dba0,SimCameraWaypoint::inspectRead,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48dcb4,SimCameraWaypoint::inspectWrite,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48dd7c,SimCameraWaypoint::read,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48ddd4,SimCameraWaypoint::write,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48de2c,SimCameraPathRep::SimCameraPathRep,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48de64,SimCameraPathRep::~SimCameraPathRep,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48deac,SimCameraPathRep::nextTo,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48dfec,SimCameraPathRep::prevTo,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e120,SimCameraPathRep::indexOf,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e254,SimCameraPathRep::onGroupAdd,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e27c,SimCameraPathRep::rebuild,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e358,SimCameraPathRep::onNameChange,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e3b4,SimCameraPathRep::processEvent,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e3cc,SimCameraPathRep::fireWaypoint,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e4d4,SimCameraPathRep::packUpdate,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e58c,SimCameraPathRep::unpackUpdate,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e6e4,SimCameraPathRep::inspectRead,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e6e8,SimCameraPathRep::inspectWrite,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e6ec,SimCameraPathRep::read,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e738,SimCameraPathRep::write,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e78c,SimCameraPathGroup::SimCameraPathGroup,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e7ac,SimCameraPathGroup::addObject,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e848,SimCameraPathGroup::removeObject,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48e874,SimCameraPathGroup::rebuildRep,30,exact recon (recon/program/code/simCameraWaypoint.cpp); guess from retail use
+0x48ef14,SimCameraSpline::SimCameraSpline,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48ef40,SimCameraSpline::setPath,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48efe8,SimCameraSpline::loadSae,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f0a4,SimCameraSpline::unloadSae,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f0f8,SimCameraSpline::onAdd,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f15c,SimCameraSpline::processEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f1a8,SimCameraSpline::onSimActionEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f1ac,SimCameraSpline::onSimCameraMountEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f204,SimCameraSpline::onSimCameraRemountEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f240,SimCameraSpline::onSimCameraUnmountEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f258,SimCameraSpline::onSimTimerEvent,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f354,SimCameraSpline::onDeleteNotify,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x48f368,SimCameraSpline::processQuery,30,exact recon (recon/program/code/simCameraWaypoint_p2.cpp); guess from retail use
+0x535400,AddressBook::AddressBook,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x53542c,AddressBook::~AddressBook,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535478,AddressBook::readQuoted,20,"draft, not exact recon (recon/program/code/joinDelegate.cpp); guess from retail use"
+0x5354fc,AddressBook::getKind,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535574,AddressBook::add,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x53576c,AddressBook::remove,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535970,AddressBook::clearAll,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535998,AddressBook::clearList,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535a44,AddressBook::find,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535b58,AddressBook::load,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535c84,AddressBook::saveDefault,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535c94,AddressBook::save,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x535f74,SimGui::JoinDelegate::JoinDelegate,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536080,SimGui::JoinDelegate::onAdd,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536104,SimGui::JoinDelegate::onRemove,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536134,SimGui::JoinDelegate::setupConnectionCombo,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536214,SimGui::JoinDelegate::showList,20,"draft, not exact recon (recon/program/code/joinDelegate.cpp); guess from retail use"
+0x536514,SimGui::JoinDelegate::updateButtons,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536758,SimGui::JoinDelegate::pollMaster,20,"draft, not exact recon (recon/program/code/joinDelegate.cpp); guess from retail use"
+0x536870,SimGui::JoinDelegate::preRender,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536a44,SimGui::JoinDelegate::pingAll,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x536ad0,SimGui::JoinDelegate::checkSelected,20,"draft, not exact recon (recon/program/code/joinDelegate.cpp); guess from retail use"
+0x536da0,SimGui::JoinDelegate::removeSelected,30,exact recon (recon/program/code/joinDelegate_p3.cpp); guess from retail use
+0x53780c,SimGui::JoinDelegate::saveConnectionType,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x537844,SimGui::JoinDelegate::onDialogPush,30,exact recon (recon/program/code/joinDelegate.cpp); guess from retail use
+0x537900,SimGui::JoinDelegate::setupAddDialog,20,"draft, not exact recon (recon/program/code/joinDelegate.cpp); guess from retail use"
+0x538444,SimGui::OptionsDelegate::OptionsDelegate,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x538474,SimGui::OptionsDelegate::getVisiblePageTab,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x5384d0,SimGui::OptionsDelegate::showPage,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x538520,SimGui::OptionsDelegate::refreshSliders,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53859c,SimGui::OptionsDelegate::focusEdit,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x538604,SimGui::OptionsDelegate::getKeyMapName,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x538628,SimGui::OptionsDelegate::resetSoundCombo,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x538690,SimGui::OptionsDelegate::selectDefaultSound,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x5386e4,SimGui::OptionsDelegate::onMessage,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x539040,SimGui::OptionsDelegate::onNewContentControl,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53909c,SimGui::OptionsDelegate::loadChecks,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x539370,SimGui::OptionsDelegate::loadKeyMaps,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53942c,SimGui::OptionsDelegate::loadTextFields,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x5396f0,SimGui::OptionsDelegate::saveTextFields,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x5399a4,SimGui::OptionsDelegate::loadVideoDevices,20,"draft, not exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use"
+0x539c88,SimGui::OptionsDelegate::loadSoundSystems,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x539ddc,SimGui::OptionsDelegate::saveSoundSystem,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x539ec8,SimGui::OptionsDelegate::loadResolutions,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a068,SimGui::OptionsDelegate::load3DCards,20,"draft, not exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use"
+0x53a164,SimGui::OptionsDelegate::on3DCardChanged,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a190,SimGui::OptionsDelegate::saveFullscreenDevice,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a208,SimGui::OptionsDelegate::saveResolution,20,"draft, not exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use"
+0x53a294,SimGui::OptionsDelegate::saveWindowedDevice,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a30c,SimGui::OptionsDelegate::onAdd,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a35c,execKeyMapActions,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a3cc,SimGui::OptionsDelegate::onDialogPop,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a4ac,SimGui::OptionsDelegate::saveOptionTabs,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a57c,SimGui::OptionsDelegate::loadOptionTabs,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a6e4,SimGui::OptionsDelegate::clearOptionTabs,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x53a738,apply3DCard,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use

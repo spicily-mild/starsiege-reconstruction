@@ -11,13 +11,13 @@ Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 492 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 19:46, 493 swapped files): PASS, identical outside .reloc
-- from source: 493 files: 1270361 B = 45.79% of game code, 181145 B = 43.25% of game data from source
-- status table: functions: functional 65, lib 701, matching 7327, unstarted 6748
-- status table: BYTES matching: 1271072 of 2774280 reconstructable (45.816%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 506 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-22 20:52, 507 swapped files): PASS, identical outside .reloc
+- from source: 507 files: 1282585 B = 46.23% of game code, 182941 B = 43.68% of game data from source
+- status table: functions: functional 65, lib 701, matching 7427, unstarted 6649
+- status table: BYTES matching: 1283316 of 2774280 reconstructable (46.258%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 245 functions, 69491 B; twins (same shape) 87 functions, 3751 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 278 functions, 78866 B; twins (same shape) 87 functions, 4427 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -31,10 +31,9 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
    evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
    target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
-   worked and what is left in it: `tables/class_runs.csv`. **Parallel run: waits (owner, 2026-11-22: "Wait for parallel run for now"; do not raise it).** When he calls it: `Workflow starsiege-classruns` with
+   worked and what is left in it: `tables/class_runs.csv`. **Parallel run: allowed by the owner 2026-11-22 ("I'll allow more agents for this run"); wave 1 ran and was accepted the same day.** When he calls it: `Workflow starsiege-classruns` with
    wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
-   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); ESCSDelegate worked 2026-11-22 (p3 swapped; p2 waits for a pin fix, blockers.csv); StaticInterior done 2026-11-22 (whole file; OneShotScoper p1/p2, unpackUpdate blocks its ctors); next: SimCameraWaypoint group, ESNavMarker, PlayerPacketStreamClient; then the GUI
-   screens (HudManager, GuiVehCustController, JoinDelegate, Recruit/Host, WaitRoom, Options, InputConfig delegates). Later or
+   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); ESCSDelegate worked 2026-11-22 (p3 swapped; p2 waits for a pin fix, blockers.csv); StaticInterior done 2026-11-22; **wave 1 of the parallel run done 2026-11-22** (camwp, navm, ppsc, optdel swapped in part; joindel waits for pins; blockers.csv); next: **wave 2** (owner allowed more agents; args file wave2_items: recdel, waitdel, icdel, hudmgr, vehcust; clip recdel after joindel's start 0x535400). Later or
    blocked: the Herc files 0x49c4c4-0x4a1bfc (float code; class_queue calls it "ESPluginInstance"), the HUD dialogs (TextEdit is swapped now; their queue row 0x4c5d2c-0x4cac64 is a type-descriptor block, WORK_PACKAGES §4a). GuiProfilePack: `recon/twins/small01.cpp`.
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon

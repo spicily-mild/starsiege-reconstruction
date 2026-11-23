@@ -356,7 +356,7 @@ recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
 recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
-recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368
+# recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
 recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
 recon/twins/int/code/ArrayCtrl_g_4e71fc.cpp 4e71fc
 recon/twins/int/code/GuiShapeView_g_4ed474.cpp 4ed474
@@ -500,3 +500,18 @@ recon/program/code/esCSDelegate_p3.cpp 460350
 recon/program/code/staticInterior.cpp 457854 6ba62c
 recon/program/code/oneShotScoper_p2.cpp 458a48
 recon/program/code/oneShotScoper_p1.cpp 4588f0
+recon/program/code/simCameraWaypoint.cpp 48d53c 6c7034
+recon/program/code/simCameraWaypoint_p2.cpp 48ef14 6c74a4
+recon/program/code/esNavMarker_p1.cpp 4884c4
+recon/program/code/esNavMarker_p1b.cpp 48861c
+recon/program/code/esNavMarker_p2.cpp 488a80
+recon/program/code/esNavMarker_p2b.cpp 488b60
+recon/program/code/esNavMarker_p3.cpp 488e48 6c6b74
+recon/program/code/esNavMarkerFp_p2.cpp 48aae8
+recon/program/code/playerPacketStream_p1.cpp 419a88
+recon/program/code/playerPacketStream_p2.cpp 419e04
+recon/program/code/playerPacketStream_p3.cpp 41a444
+recon/program/code/playerPacketStream_p4.cpp 41a6b0
+recon/program/code/playerPacketStream_p5.cpp 41ab00 6b7328
+recon/program/code/optionsDelegate_p3.cpp 53a164
+recon/program/code/optionsDelegate_p4.cpp 53a30c 6e47d8
