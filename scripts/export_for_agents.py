@@ -109,6 +109,8 @@ def main():
         if '/' not in k and k in ('manifest.csv', 'requests.md', 'seen.csv', 'drop.csv', 'readme.md'): sys.exit('REFUSED: %s has the name of a protocol file' % r[0])
         low[k] = r[0]
     if not dry and out:
+        for d, ds, fs in os.walk(out):              # 2026-11-23: bytecode left by a tool that was run in place is not part of the drop
+            if os.path.basename(d) == '__pycache__': shutil.rmtree(d)
         if os.path.exists('docs/EXCHANGE_REQUESTS.md'): shutil.copy2('docs/EXCHANGE_REQUESTS.md', os.path.join(out, 'REQUESTS.md'))
         if os.path.basename(out.rstrip('/')) == 'from_reconstruction' and os.path.exists('docs/EXCHANGE_README.md'):
             shutil.copy2('docs/EXCHANGE_README.md', os.path.join(os.path.dirname(out.rstrip('/')), 'README.md'))   # the folder's rules, kept in this repo

@@ -4000,3 +4000,70 @@ what had come in since and what that one missed. Everything below was measured o
   probe scripts/probes/o3b_test.py, mis_tool SHORT verdict; matcher page and backport traps updated (idle wait; parts' data order);
   HARNESS section; TOOL_INDEX regenerated; export 86 files, exchange RESULT: OK (142 files new for us from the others: next session's
   item 0). No agent running.
+
+
+## 2026-11-23, thirtieth session: third review of plans, tools, skills and of the twenty-ninth session
+Owner: "Review our plans, tools, and skills and fix any issues. We want to make sure we don't duplicate work with the other 3
+projects, but we do want to freely share information and tool requests, sending relevant discoveries unprompted to the exchange
+is also ok. Lets also review our recent session and improve anything that was wasteful or incorrect." No change to the relink.
+
+**1. Where a session's tokens go (new tool `scripts/session_review.py`, reads the session transcripts).** Twenty-ninth session:
+253 requests, 233 tool calls, output 149,709 tokens, cache written 319,061, cache read 54,470,463; the context grew from 50k to
+352k tokens and was never summarized. All tool results together were 276,164 characters. With assumed prices (cache read 0.1,
+cache write 2.0, output 5.0 of the input price) reading the context again was 80% of the cost, writing it 9%, output 11%. The
+four long sessions before it: 61%, 80%, 76%, 81% (82, 282, 304, 589 requests; largest context 260k, 348k, 401k, 541k). A replay
+with a restart whenever the context passed 150k (rough: a clear is only possible after a commit; a restart is taken as 65k
+written again) reads 26% to 54% less. Eleven background-job notifications each cost one more request at the full context, and
+several turns only said that a check was being waited for. So the waste was not big outputs (the existing rules held) but one
+long conversation: the rule "suggest /clear when the context gets long" existed (memory, 2026-11-19) and had no measure.
+Fixes: `status_update.py` (run after every result) ends with the context line and says OVER above 150k; `session_start.py`
+prints the last session's line; rule in `CLAUDE.md`, `WORK_PACKAGES.md` §1.7 (a to e), STATUS; a short handoff in the handoff skill;
+the starsiege-only skill no longer starts a background wait loop beside a background check (two notifications per check).
+**2. What the twenty-ninth session got wrong or paid twice** (from its transcript): (a) `tool_index.py` was run for
+`script_index.py` and rewrote `tables/tool_index.csv` (restored then): renamed `toolbin_index.py`. (b) The matcher agent sat idle
+40 minutes after its background permuter ended (fixed then on the agent page; the COLLABORATION trap row now says so too).
+(c) Twelve pins taken from an old report cost three full checks: two were the side effect of a wrong cast (recorded then).
+(d) Every O3b candidate was checked in a separate folder and then again in the standard one: two checks for one result
+(§1.7 e: the lead tests in the standard folder when no agent runs). (e) The restart note's reading of R-032 was wrong (corrected
+then). (f) The brief for GuiIRCView came out at 760 functions for a queue row of 41 (its range ran into the shared TaggedClass
+block): the hint is now in STATUS Next 1; `make_brief.py` itself is unchanged.
+**3. Exchange.** (a) `session_start.py` printed only 16 lines of the exchange part: 12 file lines and the first request, so the
+lab's new request L-011 was not shown. `exchange_check.py` now prints new files by folder (smallest first) and the session
+start no longer cuts the requests. (b) Two `.pyc` files lay unlisted in `from_reconstruction/lab/scripts/__pycache__` (a tool
+run in place, 2026-11-22): `mis_tool.py` and `ssnet.py` no longer write bytecode, the export removes such folders. (c) The
+owner's new rule: findings are shared unprompted (it replaces "a note needs the owner's word" of 2026-11-22); written into
+`CLAUDE.md`, COLLABORATION §1 and §3.6, EXCHANGE_NOTES, WORK_PACKAGES X1, the inbox-intake and handoff skills. A new kind of
+file that carries findings or a tool of ours needs no OK any more (my reading of "freely share information"); nothing from
+`recon/` or `tribes/`. The exchange README (the rules for all four) got no new rule: the owner spoke to this project.
+(d) **L-011 answered** (`SCRIPT_FACTS_FROM_RECON.md` §15): a bare word, tag or variable name is replaced by the scanner
+(`CMDlex` 0x5d7e78; word rules 0x5d84b3 and 0x5d84e0 pass 0 for the case flag in ecx) with its entry in the one string table
+(`StringTable::insert` 0x55d97c, byte-exact; lower-case hash, compare without case): the first spelling the process met wins;
+a quoted string is copied (Tribes `scan.l`; retail's string rule not read). 131 call sites in 80 functions enter names.
+(e) Rows closed: R-030 (lab: `$server::TeamPlay` is the team-column flag), R-034, R-035, R-036 (archive: not held, wanted rows
+V1, B1, B2), R-037 (archive: MIB Flyer Expansion Pack 2.0, `enableFlyers.cs`, Advanced Flyers). R-031: (b), (e) as predicted,
+(c) corrected by the lab (the client keeps a cell's earlier text past 800 bytes, it is not emptied; §12 corrected), (d) the
+functions also run once at the join; (a) open. The drops were imported; the lab's other findings (R-038, R-029) are not read yet.
+(f) Held twice: the scripting project continued `COMMUNITY_DOCS_CHECK.md` (17 KB against our 7 KB): our copy is marked superseded.
+No tool of the lab (40, run and test tools) or of the archive (`find_variants.py`) does what one of ours does.
+**4. Stale text fixed:** `doc_refs.py` 3 -> 0 missing names (`functions.csv`, the Z1 start page, the capture manifest's real
+name in the README); COLLABORATION said "three peers" and "all three"; STATUS was 12,028 bytes in 59 lines (the rule counted
+lines): now under 9,000 bytes, and `status_update.py` warns by bytes. The paragraphs that left it follow, word for word.
+
+### STATUS paragraphs moved 2026-11-23
+This session (PROGRESS_LOG 2026-11-23, after the restart): every repo and today's file re-checked clean (fsck, HEAD blobs, bundles, downloads, Nightfall 1,005/1,005); R-032 closed
+a cast fixed); quirk O3b (delinker strips a tail part's header literals: hudManager p3/p5/p6, vehCust p8c, joinDelegate p5). 47.961% -> 48.200%.
+Earlier the same day (twenty-eighth session): ten class runs, file tools (mis_tool, build_vehicle_config, recording reader); exchange S-016, A-008 answered, R-033..R-038 out.
+**Owner's decisions and rules (2026-11-20, full text in `CLAUDE.md`):** Starsiege-only code is the main line; widest readable coverage before the last points of the headline; one order of work (here); a class is closed at exact / functional / stop rule; nothing only in `work/`; tools get a gate and a stop rule; cheapest model that passed a pilot (`matcher` sonnet, `verifier` haiku); no session count.
+0. **X1 requests of the other three** (open ones: `session_start.py`). A-007 and L-010 answered 2026-11-22 (L-010: `SCRIPT_FACTS` §13, AI target choice; A-007: triage each Dynamix exe with `pe_triage.py` as the archive's picks land). S-009, S-011, L-009 answered (wait for the askers to close them; L-009: `SCRIPT_FACTS` §12); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), terrain/volume file names too; StaticInterior done 2026-11-22 (`"interior"`); the rest (SimTrigger ...) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
+1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
+   `class_queue.py` (skip its two mislabelled rows: WORK_PACKAGES §4a), `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
+   ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). State per file: `tables/class_runs.csv`;
+   what waits: `tables/blockers.csv`. Done 2026-11-23: SimCameraOrbit in part (camorb, p1-p7), ShieldState (shield: 35 of 38 swapped, 3 functional), Navigation in part (nav: 11 of 30 swapped, 1,532 B; 5 more exact). ESShapeInstance (esshape: 14 of 25 swapped, 1,442 B, after the lead renamed AimObj to ESShapeInstance), GuiActionList (actlist: 21 of 26 swapped, 6,783 B, after the BindingList_g and twin onKeyRepeat renames), GuiActiveArray+GuiActiveList (actarr: 25 of 31 swapped, 3,226 B), RecordingController (recctl: whole file, 4 of 4), GuiScanXList (scanx: whole file, 14 of 14, 3,511 B), GuiServerInfoController + GuiServerInfoList (srvinfo: 17 of 18 swapped, two files), GuiScoreList+GuiScoreBoardController (score: whole file, 19 of 19). Done 2026-11-22: StaticInterior, the camera waypoint, nav-marker, PlayerPacketStreamClient files and the GUI screens
+   Join, Options, Recruit/Host, WaitRoom, InputConfig, HudManager (file B), VehCust, each in part. Done 2026-11-23 (after the restart): GuiIRCView whole file (ircview: back-port of Tribes FearGuiIRCView.cpp, 16 of 16, 2,390 B); GuiIRCListBox waits on onRender (blockers.csv). hudManager p1/p2 swapped (10 pins, a cast fixed); p3/p5/p6 by the new quirk O3b (delinker strips a tail part's leading header literals). O3b also freed vehCust p8c and joinDelegate p5 (579 files, 48.200%); the literal blocker is done (survey in PROGRESS_LOG). Next: the queue after a
+   look at their bounds; later or blocked: the Herc float file 0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
+**Exchange (2026-11-22):** four members; the lab (`from_lab/`, ids L-..) tests in the game (FINDINGS.md, LAB_REPORT_<date>.md read in place; tables
+`tables/from_lab_*`). Open requests both ways are printed by `session_start.py` (no list is kept here): ours by addressee, theirs, and those we
+answered that the asker has not closed. A table is imported from the project that makes it (run tables: the lab). Exes may be requested (owner).
+**Pending owner questions:** none open. (Decision 2026-11-23: the memory test cannot be run now; "keep that trap in mind until we fix it": after every commit run the backup, which now fails loudly on a corrupt object, and `git fsck --full` both repos at a handoff; a corrupt object is taken back from the last good bundle, PROGRESS_LOG 2026-11-23) (A-008: the owner allowed the Clickteam reader cicdec, 2026-11-23; answered, TOOLCHAIN "Third-party readers"). Exchange pass 2026-11-23: S-016 answered, mis_tool `script_class`, R-029 partly answered by the lab. File tools 2026-11-23: mis_tool vehicle re-encode fixed and canonical check (994 .mis: 805 SAME, 3 NONCANON community), veh tool 88/88, rec walker 55/56 Starsiege recordings; lab R-032, R-033. (The `if (x)` question: R-028 answered by the lab 2026-11-22, all nine cases as §6 said; closed.)
+**Owner's decisions of the second review (2026-11-22: "I agree with all of your suggestions", on the four questions put to him; done the same session):** (1) the guard hook protects the lab's folders too (`.claude/hooks/other_projects.txt`, two deny lines in `.claude/settings.json`; `hook_test_projects.py` all 41); (2) `docs/TOOL_INDEX.md` is in the export as the catalogue of our tools; (3) note N-003 told the scripting project that its 38 tools and 8 notes equal to ours are frozen copies and a fault in one is a request to us; (4) **the class order stays as confirmed: L-007 does not move a class up**, its fields come as the order runs. No share of a session was fixed for requests: X1's stop rule bounds each one.
+**Decisions in force since 2026-11-21 (full words: `CLAUDE.md`, exchange README rules 12-13, PROGRESS_LOG "STATUS decisions paragraph, moved 2026-11-22"):** improvements to the binary only after the reconstruction; any compiler may be run; toolPlugin is `functional`, out of the relink; a note to the others needs the owner's word; one writer per run table (the lab); exe questions are answered here from retail 1.000; **the parallel run waits, do not raise it**; guard hooks change only on his word (a read of a protected path: `.replace()` on the next line); class order confirmed; IDA Free shelved; exes may be requested through the exchange.

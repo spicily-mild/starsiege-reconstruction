@@ -1,3 +1,6 @@
+> **Superseded copy (noted 2026-11-23):** the scripting project continued this document (its `docs/COMMUNITY_DOCS_CHECK.md`,
+> 17 KB against 7 KB here; `scripts/held_twice.py`). This is the state of 2026-11-16; read theirs, do not update this one.
+
 # Community scripting docs checked against the 1.004 exe
 
 Status 2026-11-16. The owner supplied two sets of community material. They are chat uploads and are not stored in the project; only the results of the checks are recorded here.

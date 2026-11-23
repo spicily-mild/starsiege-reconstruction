@@ -73,8 +73,8 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
 3. Lead accepts (since 2026-11-21 three commands; `scripts/accept_run.py`, gate in its docstring):
    `.venv/bin/python -I scripts/accept_run.py NAME` (what the agent's swaps copy adds; every function of every added part compared
    with retail at its swaps address, raw bytes: this replaces funcdiff by hand for twin-placed `x2`/`x3` parts), `... NAME --merge`
-   (appends the lines when all read 100%), `tools/check_state --full > work/check_full.log 2>&1` in the background (wait with a
-   background `until grep -qE "ALL CHECKS PASSED|FAIL" work/check_full.log; do sleep 5; done`; on a failure `relink_triage.py`,
+   (appends the lines when all read 100%), `tools/check_state --full > work/check_full.log 2>&1; tail -3 work/check_full.log` in the foreground (Bash timeout 300000;
+   in the background only when there is real work to do meanwhile, and then without a second wait loop: the job reports by itself; on a failure `relink_triage.py`,
    then revert or park: never leave it failing), then `.venv/bin/python -I scripts/accept_run.py --post` (names, function starts
    with data references, second tier, table lint, figures). By hand after it: a start an agent only reports (`retdis.py`, then a
    `recon_reported` row), quirk rows from the report's compiler notes, a `tables/blockers.csv` row for the largest exact run that

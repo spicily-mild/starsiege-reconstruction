@@ -138,9 +138,15 @@ def main():
                 c = [x.strip() for x in l.strip().strip('|').split('|')]
                 if len(c) >= 5 and re.match(r'^[A-Z]-\d+$', c[0]): reqs.append((who, c))
     print('--- new or changed for %s: %d' % (me, len(new)))
-    cap = len(new) if '--all' in a else 12
-    for who, f, s, k, what, rel in new[:cap]: print('  %-7s %s  (%s)' % (k, rel, what[:60]))
-    if len(new) > cap: print('  ... %d more (--all shows them; they are listed in the MANIFEST.csv files)' % (len(new) - cap))
+    if len(new) > 12 and '--all' not in a:        # 2026-11-23: by folder, smallest first: 140 run files hid six documents and pushed a request off the screen
+        g = {}
+        for who, f, s, k, what, rel in new: g.setdefault('/'.join(rel.split('/')[:-1][:3]), []).append((k, rel.split('/')[-1]))
+        for d, fs in sorted(g.items(), key=lambda x: (len(x[1]), x[0])):
+            nn = sum(1 for k, _ in fs if k == 'NEW')
+            print('  %-34s %3d new %3d changed: %s' % (d + '/', nn, len(fs) - nn, ', '.join(n for _, n in fs[:4]) + (', ...' if len(fs) > 4 else '')))
+        print('  (--all lists every file with its description)')
+    else:
+        for who, f, s, k, what, rel in new: print('  %-7s %s  (%s)' % (k, rel, what[:60]))
     for name, ws in sorted(pub.items()):          # one table, two writers (doubled work): same name, mostly the same lines
         for i in range(len(ws)):
             for j in range(i + 1, len(ws)):

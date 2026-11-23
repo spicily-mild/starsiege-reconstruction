@@ -119,7 +119,7 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     copy defined earlier and everything after moves. `delink_retail.py` now picks the one nearest in the object's own communal order.
 14. Tribes originals that need a 1999 header change stop compiling against `recon/include` (streamio, simGuiCtrl): compile coverage counts
     Tribes originals, the `recon/` copies are what build.
-15. UNPLACED does not mean "not in retail": `functions.csv` folds short functions into a neighbour or its constant pool. Deleting
+15. UNPLACED does not mean "not in retail": `work/out1000/functions.csv` folds short functions into a neighbour or its constant pool. Deleting
     them from ts_camera cost three rebuild rounds; all 6 were in retail. Read the `hint:` lines and the trailing bytes first.
 16. `tables/rtti_classes.csv` is 1.004 data (its vtable addresses point at filler in retail). Retail 1.000: `work/out1000/classes.csv`.
 17. **ILINK32 silently leaves out a listed object that nothing references** (2026-11-17). Swapping shellOpenPlugin cut the delinked

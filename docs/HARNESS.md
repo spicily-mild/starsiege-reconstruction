@@ -76,7 +76,7 @@ public, so static functions are counted with the function before them; the retai
 | `scripts/objdis.py OBJ [SYMBOL]` | Disassembly of a Borland object with fixup targets named; without a symbol, one line per function. |
 | `scripts/try_variants.py` (`@@@ FILE` sections) | One variant can change a header and its .cpp together. |
 | `scripts/status_update.py [--check]` | Rewrites the figures block of `docs/STATUS.md` from the tools' output. |
-| `scripts/tool_index.py [--match]` | Which engine files the Dynamix tool binaries contain (`tables/tool_index.csv`). |
+| `scripts/toolbin_index.py [--match]` | Which engine files the Dynamix tool binaries contain (`tables/tool_index.csv`). |
 | `scripts/obj_externs.py: fixups(obj)` | Every fixup of an object with its target name (used by vtable_check and objdis). |
 | `scripts/obj_data.py OBJ... [--literal-only]` | An object's `_DATA` and the offsets its code references; `--literal-only` lists the objects whose `_DATA` nothing references (quirk O3: retail has no `_DATA` for them). Added 2026-11-18, eighth session. |
 | `scripts/port_file.py` (data report) | Code whole, data not: O3 files get their vtable as the data address; otherwise the bases the code implies and the first difference at each. Eighth session. |
@@ -423,5 +423,17 @@ match the failure words too, or a failed run waits for ever.
 - `scripts/mis_tool.py check`: verdicts SAME / OTHER ENCODER / SHORT; `vehicle_reader_need` (the game's LZH read-ahead, from the code:
   LZHuffman::getBit, BlockRStream EOS, Tank/Herc::read ReadError). `scripts/lzh_decode.py lzh_decode(stats=)` gives the bits used.
 - Isolated full checks for the lead: `SS_WORK=work/<name> SS_SWAPS=work/<name>/swaps.txt tools/check_state --full` tests a swaps change
-  without touching tools/swaps.txt (used for every O3b part; promote with cp, then the standard check).
+  without touching tools/swaps.txt (used for every O3b part; promote with cp, then the standard check). Since the third review: only
+  while an agent runs or for two candidates at once; otherwise test in the standard folder (two checks for one result, WORK_PACKAGES §1.7 e).
 - Trap (matcher page): an agent that ends its turn "waiting for" a background permuter is not woken; foreground with a timeout.
+
+## 2026-11-23 thirtieth session (third review): tools made or changed
+- `scripts/session_review.py` (new): where a session spent its tokens, from its transcript: requests, context per request, cost
+  shares, results by kind of command, largest results, failed and repeated commands, agents, notifications; `--now` (one line: the
+  running session's context, OVER above 150k) and `--last` (one line for the last finished session). Checked on the twenty-ninth
+  session: 253 requests = 253 distinct request ids; cache read within 1% of the sum of the context sizes.
+- `status_update.py`: warns when STATUS is over 9,000 bytes; ends with `session_review.py --now`. `session_start.py`: the exchange
+  part is no longer cut at 16 lines; ends with `session_review.py --last`.
+- `exchange_check.py`: more than 12 new files are printed by folder, smallest first (`--all`: every file). Exported to all.
+- `export_for_agents.py` removes `__pycache__` folders from our drop; `mis_tool.py`, `ssnet.py` write no bytecode.
+- the Dynamix-binaries index tool is now `toolbin_index.py` (it was run by mistake for `script_index.py`); the table keeps its name.

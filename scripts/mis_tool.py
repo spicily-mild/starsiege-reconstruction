@@ -47,6 +47,7 @@ padding decoder still read the record; real code bits in 149 of 400). Now: a for
 distinct install missions gives retail's bytes, 400 of 400; pilot + class edits read back, 400 of 400; check still 75 of 75 SAME.
 """
 import sys, os, json, struct, csv
+sys.dont_write_bytecode = True      # run in place from the exchange: never leave __pycache__ in the reconstruction's drop (2026-11-23)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CLASSES = os.path.join(HERE, '..', 'tables', 'persist_classes_retail.csv')

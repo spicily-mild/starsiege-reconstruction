@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Index of the engine source files inside the Dynamix tool binaries (debug builds: reference only, never matched or run).
+Named tool_index.py until 2026-11-23: it was run by mistake for script_index.py (which writes docs/TOOL_INDEX.md) and rewrote
+tables/tool_index.csv with other inputs. The table keeps its name.
 
-usage (repo root): .venv/bin/python -I scripts/tool_index.py [--match] [--tools SUBSTR,...] [--files NAME,...]
+usage (repo root): .venv/bin/python -I scripts/toolbin_index.py [--match] [--tools SUBSTR,...] [--files NAME,...]
   Step 1 (always): every tool binary of tables/evidence_builds.csv with at least 5 source-path strings (exe/dll under 1 MB,
   not the C runtime) is scanned for `__FILE__` strings (`code\\filrstrm.cpp`, ...: a debug build keeps one per file that
   asserts). Each name is looked up in the Tribes tree (library, path). Writes tables/tool_index.csv: file, library, in_tribes,

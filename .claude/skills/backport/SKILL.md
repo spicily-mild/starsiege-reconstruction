@@ -84,7 +84,7 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    Retail behaviour beyond that: `python3 -I scripts/gfn.py data/ghidra_export_retail 0xADDR` (retail addresses;
    `data/ghidra_export` is the older 1.004 export), `python3 -I scripts/func_summary.py 0xADDR` (calls and strings).
    The Dynamix tools hold debug builds of core stream and graphics files only (`tables/tool_index.csv`,
-   `scripts/tool_index.py`): no terrain, GUI or editor code. For a file listed there:
+   `scripts/toolbin_index.py`): no terrain, GUI or editor code. For a file listed there:
    `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`.
 4. Edit the recon file until the table is empty. A class layout or declaration change goes into a **private header copy**:
    `cp tribes/darkstar/<Lib>/Inc/X.h recon/include/X.h` (searched before the Tribes headers), change it there, comment every

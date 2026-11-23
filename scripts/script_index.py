@@ -2,7 +2,7 @@
 """Rewrite docs/TOOL_INDEX.md: every script, probe and tool wrapper with the first sentence of its docstring (or first comment).
 usage (repo root): python3 -I scripts/script_index.py      Find a tool with `grep -i WORD docs/TOOL_INDEX.md` before writing a new one.
 Run at each handoff (skill handoff, step 0). Tools without a description are listed at the end: give them a docstring.
-Made 2026-11-20 (eighteenth session) so that CLAUDE.md need not carry a growing tool list (scripts/tool_index.py is something else:
+Made 2026-11-20 (eighteenth session) so that CLAUDE.md need not carry a growing tool list (scripts/toolbin_index.py is something else:
 the index of engine source files inside the Dynamix tool binaries)."""
 import ast, glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)

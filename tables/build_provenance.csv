@@ -85,6 +85,7 @@ sha256,our_path,size,source_host,date_fetched_utc
 32efdaf786016f744c5612b66085a915e3873c701c84a4757a063784838b93ff,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/CandD_Revision.zip,201207,web.archive.org,2026-11-23
 3377313fcd9a4c1efb9403ebfb1a030d179736aafb79d7bd9b7ec56601392a36,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/missionTypes.cs,2508,owner-contributed,2026-11-19
 339042b239b000b98b6c799354d37bcb54ea53e1326e17ab33f5a352ca6af506,patches/s1002_1004_oem.exe,1510432,legacy.the-junkyard.net,2026-11-18
+339042b239b000b98b6c799354d37bcb54ea53e1326e17ab33f5a352ca6af506,patches/s1002_1004_oem.exe,1510432,web.archive.org,2026-11-23
 34626ca6eb63939431d56f2269d4f3da7e4b0a24c952eda8520fd85fa23a040b,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datDrone_tr_fuel.cs,271,owner-contributed,2026-11-19
 35cb4ce79a056bebe598c31a5c3edf3b5931a4d762518861d6b4a50111043ff7,archive/DynamixStarsiege/Recordings/urban onslaught.rec,245717,owner-contributed,2026-11-19
 373889b9790a8ffb304d411f08a6252c03c5bf77738b3a5018087fc763d8929c,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datHerc_mg_goad.cs,7609,owner-contributed,2026-11-18
@@ -410,10 +411,13 @@ f97bb13d6dece19809993968d3985c71f908a3d0b902b731cdfe963f9a9fbc20,archive/Dynamix
 fb3b4e264a4bcb4194a12b1be339837008f9b6f2918356c84336f77419896e9c,data/inbox_picks/from_archive/starsiege_v1004b.exe,338293103,owner-contributed,2026-11-19
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,archive/s1003to1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-18
+fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-23
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,data/archive/s1003to1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,data/archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-18
+fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,data/archive/s1003to1004_usa.exe,665876,web.archive.org,2026-11-23
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,patches/s1003_1004_usa.exe,665876,legacy.the-junkyard.net,2026-11-18
 fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,patches/s1003_1004_usa.exe,665876,web.archive.org,2026-11-18
+fc3a6c734d11504a5553b202919487fe37680a765f5a88e5a65bb2652e970f02,patches/s1003_1004_usa.exe,665876,web.archive.org,2026-11-23
 fc81d6df32744041d651abbba40999dacbbe5d54384e6555011e327db96e8224,archive/ATR 2.1 Promotional.cue,75,archive.org,2026-11-23
 fc849b2b883451c408f43c2c9c4274ce8daef9852eb1c55143bc9b05645c3a62,data/inbox_picks/from_archive/tribesdemo.exe,26160757,www.the-flet.com,2026-11-18
 fcb7014dc6e91dc1dc6c83afb67205c4eedd919ef62091f1c73efabd8828193a,archive/STARSIEGE VAULT -2015 Sirus/Starsiege/SS scripts/datFlyer_kn_drop.cs,2811,owner-contributed,2026-11-19

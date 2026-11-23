@@ -14,6 +14,12 @@ it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a 
 failed relink), `starsiege-only` (a class or file with no Tribes source: queue, brief, file bounds, partial swaps, twins), `evidence-intake` (a new build or archive), `handoff` (end of a session), `inbox-intake` (new files in `C:\starsiege_inbox`, the exchange with the three other projects: `docs/COLLABORATION.md`), `verified-copy` (any copy, move or backup that matters; a file reported as changed), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`). The account skills `starsiege-cs-scripting`, `starsiege-data-scripts` and `starsiege-re-workflow` belong to the scripting project (older snapshots, 1.004 addresses): do not use `starsiege-re-workflow` for this repo.
 
 ## Keeping token use down
+- **The context is the cost (measured 2026-11-23, `scripts/session_review.py`):** every request reads the whole conversation again;
+  the five long sessions before this rule ran to 260k-540k tokens of context, reading it again was 61% to 81% of their cost, and a
+  `/clear` at each 150k would have saved 26% to 54% of that. `status_update.py` prints
+  the context after each result: over 150k, tell the owner that a `/clear` pays now (STATUS is the memory). A self-contained job of
+  more than about 30 requests goes to ONE agent with a fresh context. A two-minute check runs in the foreground unless there is
+  real work meanwhile; never end a turn only to wait (`docs/WORK_PACKAGES.md` §1.7).
 - Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
   with a short `python3 -I` filter, `scripts/func_summary.py` or `scripts/gfn.py <dir> 0xADDR`.
 - Long-running or noisy commands write to a log file; show only the summary (`| tail -20`).
@@ -50,6 +56,11 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   the owner. **Be mindful of memorials:** the community has remembered members who were ill or have died, and such pages hold
   personal details shared out of respect; that is not doxxing. Preserve them whole and with respect, in their own context
   (`docs/PRESERVATION_PLAN.md` §4, §6; `scripts/contact_scan.py` counts candidates to look at).
+- **Share freely, build nothing twice (owner, 2026-11-23):** "We want to make sure we don't duplicate work with the other 3 projects,
+  but we do want to freely share information and tool requests, sending relevant discoveries unprompted to the exchange is also ok." Before building
+  or working out something another project owns or may hold: `exchange_check.py X --find WORD`. A tool we need from them, or they
+  from us, is a request. A finding another project may need goes out as a note (`docs/EXCHANGE_NOTES.md`) or a table without asking
+  first. Unchanged: nothing from `recon/` or `tribes/` goes into the exchange, and this project sets no rules for the others.
 - Durable findings go in `docs/` and `tables/`; keep `docs/STATUS.md` current (status, next steps). `docs/HANDOFF.md` is reference
   only (§3 rebuild steps, §5 cheat sheet) and is no longer kept current (owner, 2026-11-20).
 - **One order of work (owner, 2026-11-20):** the order of work lives only in the "Next" list of `docs/STATUS.md`. Other documents

@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Where a past session spent its tokens: one screen from a Claude Code transcript (.jsonl).
+
+Made 2026-11-23 for the owner's review ("review our recent session and improve anything that was wasteful
+or incorrect"). Reads the transcript only (never the tool-result side files), prints:
+  - the owner's prompts (time, first words);
+  - the totals: requests, output tokens, fresh input, cache writes, cache reads, the largest context;
+  - the tool results by kind of command (count, characters returned), biggest first;
+  - the single largest results (what was read whole that should have been a filter);
+  - commands that failed, and commands repeated three times or more;
+  - agents started (type, model, size of the report that came back).
+A result's size is in characters as stored in the transcript (a persisted result counts as its preview).
+Characters / 3.5 is a rough token figure; every result is paid again as cache-read on each later request
+until the context is summarized, so an early large read costs more than a late one.
+
+The cost of a session is mostly its context read again on every request (measured 2026-11-23: sessions 25-29 ran to
+260k-540k tokens of context, 82 to 589 requests each; cache reads were 15M to 158M tokens against 95k to 367k of output).
+The "with a /clear" line replays the session's growth with a restart whenever the context passed LIMIT (150k): it is rough,
+because a clear is only possible after a commit, and it assumes a restart writes 65k tokens again (prices as shares of the
+input price: cache read 0.1, cache write 2.0 for the one-hour cache, output 5.0; the shares printed rest on them).
+
+usage (repo root):
+  python3 -I scripts/session_review.py                 # the newest finished session (not the running one)
+  python3 -I scripts/session_review.py -n 2            # the one before it
+  python3 -I scripts/session_review.py PATH.jsonl [--top 15] [--prompts]
+  python3 -I scripts/session_review.py --now           # ONE line: the running session's context, and whether a /clear pays
+  python3 -I scripts/session_review.py --last          # ONE line: the last finished session (session_start.py prints it)
+Gate (2026-11-23), on the twenty-ninth session's transcript: 253 requests counted = the transcript's 253 `api-request`
+records; the sum of the context sizes (54,790,076) = fresh input + cache written + cache read as the transcript gives them.
+"""
+import collections
+import glob
+import json
+import os
+import re
+import sys
+
+PROJ = os.path.expanduser('~/.claude/projects/-home-olli-claude-transfer-linux-kit-starsiege')
+
+
+def pick(n):
+    files = sorted(glob.glob(os.path.join(PROJ, '*.jsonl')), key=os.path.getmtime, reverse=True)
+    # files[0] is the running session
+    return files[n] if len(files) > n else None
+
+
+def kind_of(name, inp):
+    """A short label for a tool call: the tool, and for Bash the first real command."""
+    if name != 'Bash':
+        if name in ('Read', 'Edit', 'Write'):
+            return name
+        if name == 'Agent':
+            return 'Agent:' + str(inp.get('subagent_type', '?'))
+        return name
+    cmd = inp.get('command', '')
+    cmd = re.sub(r'^(cd [^&;]+(&&|;)\s*)+', '', cmd.strip())
+    m = re.search(r'scripts/(?:probes/)?([A-Za-z0-9_]+\.py)', cmd)
+    if m:
+        return 'py:' + m.group(1)
+    m = re.search(r'tools/([A-Za-z0-9_]+)', cmd)
+    if m:
+        return 'tools/' + m.group(1)
+    if re.match(r'(\S*python3?\S*)\s+-I\s+-\s', cmd) or 'python3 -I - ' in cmd or "<<'EOF'" in cmd and 'python' in cmd:
+        return 'py:(inline)'
+    w = cmd.split()
+    return 'sh:' + (os.path.basename(w[0]) if w else '?')
+
+
+def size_of(content):
+    if isinstance(content, str):
+        return len(content)
+    n = 0
+    for b in content or []:
+        if isinstance(b, dict):
+            if b.get('type') == 'text':
+                n += len(b.get('text', ''))
+            elif b.get('type') == 'image':
+                n += 5000
+    return n
+
+
+LIMIT, RESTART, READ, WRITE, OUT = 150000, 65000, 0.1, 2.0, 5.0     # prices as shares of the input price (assumed)
+
+
+def series_of(path):
+    """Context size (tokens sent) of every request of the main thread, in order."""
+    out, seen = [], set()
+    for line in open(path, encoding='utf-8', errors='replace'):
+        if '"usage"' not in line:
+            continue
+        try:
+            o = json.loads(line)
+        except ValueError:
+            continue
+        if o.get('type') != 'assistant' or o.get('isSidechain'):
+            continue
+        rid = o.get('requestId')
+        u = (o.get('message') or {}).get('usage') or {}
+        if rid and rid not in seen:
+            seen.add(rid)
+            out.append(u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) + u.get('cache_read_input_tokens', 0))
+    return out
+
+
+def replay(series):
+    """(tokens read with a restart whenever the context passed LIMIT, number of restarts)."""
+    tot = clears = 0
+    c = prev = series[0] if series else 0
+    for x in series:
+        c += max(0, x - prev); prev = x
+        if c > LIMIT:
+            c = RESTART; clears += 1
+        tot += c
+    return tot, clears
+
+
+def one_line(which):
+    files = sorted(glob.glob(os.path.join(PROJ, '*.jsonl')), key=os.path.getmtime, reverse=True)
+    if which == 'now':
+        s = series_of(files[0]) if files else []
+        if not s:
+            return 'context now: unknown (no request in the transcript yet)'
+        c = s[-1]
+        if c <= LIMIT:
+            return 'context now: %dk tokens after %d requests (under %dk: carry on)' % (c // 1000, len(s), LIMIT // 1000)
+        even = RESTART * WRITE / ((c - RESTART) * READ)
+        return ('context now: %dk tokens after %d requests: OVER %dk. Every further request reads it again; a /clear after this '
+                'commit pays back within about %d requests. Tell the owner now (STATUS is the memory).'
+                % (c // 1000, len(s), LIMIT // 1000, int(even) + 1))
+    for f in files[1:]:
+        s = series_of(f)
+        if len(s) >= 20:
+            sim, clears = replay(s)
+            real = sum(s)
+            return ('last session: %d requests, context %dk on average, %dk at most; with a /clear at each %dk: %d restarts, '
+                    'about %d%% less read' % (len(s), real // len(s) // 1000, max(s) // 1000, LIMIT // 1000, clears,
+                                              round(100.0 * (real * READ - sim * READ - clears * RESTART * WRITE) / (real * READ))))
+    return 'last session: none found'
+
+
+def main():
+    args = sys.argv[1:]
+    if '--now' in args or '--last' in args:
+        print(one_line('now' if '--now' in args else 'last'))
+        return 0
+    top = 12
+    nth = 1
+    prompts = False
+    path = None
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == '--top':
+            top = int(args[i + 1]); i += 1
+        elif a == '-n':
+            nth = int(args[i + 1]); i += 1
+        elif a == '--prompts':
+            prompts = True
+        else:
+            path = a
+        i += 1
+    if path is None:
+        path = pick(nth)
+    if not path or not os.path.exists(path):
+        print('no transcript'); return 1
+
+    calls = {}            # tool_use id -> (kind, head, order)
+    order = 0
+    res = {}              # id -> (size, is_error)
+    human = []
+    seen_req = set()
+    tot = collections.Counter()
+    max_ctx = 0
+    ctx_series = []
+    agents = []
+    summaries = 0
+    t0 = t1 = None
+    for line in open(path, encoding='utf-8', errors='replace'):
+        try:
+            o = json.loads(line)
+        except ValueError:
+            continue
+        t = o.get('type')
+        if o.get('isSidechain'):
+            continue
+        ts = o.get('timestamp')
+        if ts and t in ('user', 'assistant'):
+            t0 = t0 or ts
+            t1 = ts
+        if t == 'assistant':
+            msg = o.get('message') or {}
+            rid = o.get('requestId')
+            u = msg.get('usage') or {}
+            if rid and rid not in seen_req:
+                seen_req.add(rid)
+                tot['requests'] += 1
+                tot['out'] += u.get('output_tokens', 0)
+                tot['in'] += u.get('input_tokens', 0)
+                tot['cw'] += u.get('cache_creation_input_tokens', 0)
+                tot['cr'] += u.get('cache_read_input_tokens', 0)
+                ctx = u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) + u.get('cache_read_input_tokens', 0)
+                ctx_series.append(ctx)
+                max_ctx = max(max_ctx, ctx)
+            for b in msg.get('content') or []:
+                if isinstance(b, dict) and b.get('type') == 'tool_use':
+                    inp = b.get('input') or {}
+                    k = kind_of(b.get('name', '?'), inp)
+                    head = inp.get('command') or inp.get('file_path') or inp.get('description') or inp.get('skill') or ''
+                    head = ' '.join(str(head).split())
+                    order += 1
+                    calls[b.get('id')] = (k, head, order)
+                    if b.get('name') == 'Agent':
+                        agents.append((b.get('id'), inp.get('subagent_type', '?'), inp.get('model', '-'),
+                                       inp.get('description', ''), len(str(inp.get('prompt', '')))))
+        elif t == 'user':
+            msg = o.get('message') or {}
+            c = msg.get('content')
+            if (o.get('origin') or {}).get('kind') == 'human' or (isinstance(c, str) and o.get('promptSource')):
+                txt = c if isinstance(c, str) else ' '.join(b.get('text', '') for b in c if isinstance(b, dict))
+                human.append((ts, ' '.join(txt.split())))
+            if isinstance(c, list):
+                for b in c:
+                    if isinstance(b, dict) and b.get('type') == 'tool_result':
+                        res[b.get('tool_use_id')] = (size_of(b.get('content')), bool(b.get('is_error')))
+        elif t == 'system' and 'compact' in json.dumps(o)[:400].lower():
+            summaries += 1
+
+    print('== %s' % os.path.basename(path))
+    print('   %s .. %s | owner prompts %d | requests %d | tool calls %d | context summaries %d'
+          % ((t0 or '?')[:16], (t1 or '?')[11:16], len(human), tot['requests'], len(calls), summaries))
+    print('   tokens: output %d | fresh input %d | cache written %d | cache read %d | largest context %d'
+          % (tot['out'], tot['in'], tot['cw'], tot['cr'], max_ctx))
+    if ctx_series:
+        step = max(1, len(ctx_series) // 12)
+        print('   context over the session (k tokens): ' + ' '.join('%d' % (x // 1000) for x in ctx_series[::step]))
+        sim, clears = replay(ctx_series)
+        real = sum(ctx_series)
+        print('   read again on every request: %dk on average; with a /clear at each %dk (rough): %d restarts, %d%% less'
+              % (real // len(ctx_series) // 1000, LIMIT // 1000, clears,
+                 round(100.0 * (real * READ - sim * READ - clears * RESTART * WRITE) / (real * READ))))
+        cost = tot['cr'] * READ + tot['cw'] * WRITE + tot['out'] * OUT + tot['in']
+        print('   share of the cost (assumed prices: read %.1f, cache write %.1f, output %.1f of the input price): reading the context again %d%%, '
+              'writing it %d%%, output %d%%' % (READ, WRITE, OUT, round(100 * tot['cr'] * READ / cost), round(100 * tot['cw'] * WRITE / cost),
+                                              round(100 * tot['out'] * OUT / cost)))
+        idle = sum(1 for ts, txt in human if txt.startswith('<task-notification>'))
+        if idle:
+            print('   background-job notifications: %d (each is one more request at the full context)' % idle)
+    if prompts or len(human) <= 12:
+        print('== owner prompts')
+        for ts, txt in human:
+            print('   %s  %s' % ((ts or '')[11:16], txt[:150]))
+
+    by = collections.defaultdict(lambda: [0, 0, 0])
+    for cid, (k, head, _) in calls.items():
+        sz, err = res.get(cid, (0, False))
+        by[k][0] += 1; by[k][1] += sz; by[k][2] += err
+    allsz = sum(v[1] for v in by.values()) or 1
+    print('== tool results by kind (calls, characters returned, share, failed)')
+    for k, v in sorted(by.items(), key=lambda kv: -kv[1][1])[:top]:
+        print('   %-34s %4d %9d %5.1f%% %3d' % (k[:34], v[0], v[1], 100.0 * v[1] / allsz, v[2]))
+    print('   %-34s %4d %9d' % ('(all)', len(calls), allsz))
+
+    print('== largest single results')
+    big = sorted(((res.get(cid, (0, False))[0], k, head, n) for cid, (k, head, n) in calls.items()), reverse=True)[:top]
+    for sz, k, head, n in big:
+        print('   %7d  #%-4d %-22s %s' % (sz, n, k[:22], head[:110]))
+
+    fails = [(n, k, head) for cid, (k, head, n) in calls.items() if res.get(cid, (0, False))[1]]
+    print('== failed calls: %d' % len(fails))
+    for n, k, head in fails[:top]:
+        print('   #%-4d %-22s %s' % (n, k[:22], head[:120]))
+
+    rep = collections.Counter()
+    for cid, (k, head, n) in calls.items():
+        rep[(k, re.sub(r'\s+', ' ', head)[:160])] += 1
+    reps = [(c, k, h) for (k, h), c in rep.items() if c >= 3]
+    print('== the same command three times or more: %d' % len(reps))
+    for c, k, h in sorted(reps, reverse=True)[:top]:
+        print('   x%-3d %-22s %s' % (c, k[:22], h[:110]))
+
+    print('== agents started: %d' % len(agents))
+    for cid, typ, model, desc, plen in agents:
+        sz, err = res.get(cid, (0, False))
+        print('   %-14s model %-7s brief %6d chars  report %6d chars%s  %s'
+              % (typ[:14], model, plen, sz, ' FAILED' if err else '', desc[:50]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

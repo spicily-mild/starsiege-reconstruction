@@ -1,7 +1,8 @@
 # Notes from the reconstruction for the other projects
 
 Things found while doing other work that another project may need. One dated section per note; each says who it is for, what the
-evidence is and what was not checked. A note is information, not a request: nothing here asks for work. Sent on the owner's word.
+evidence is and what was not checked. A note is information, not a request: nothing here asks for work. Sent unprompted since 2026-11-23 (owner: "sending relevant
+discoveries unprompted to the exchange is also ok"); N-001 to N-003 were each sent on the owner's word.
 
 ## N-001 (2026-11-22) For scripting and lab: the community Go tool `vol` writes volumes the game would misread
 **What:** `github.com/StarsiegePlayers/vol` (a fork of `iambob314/vol`, Go, nine commits of 2022-07-31 to 2022-08-07, Apache-2.0),

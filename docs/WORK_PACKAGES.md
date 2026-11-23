@@ -22,6 +22,17 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    push; commit `tools/swaps.txt` unless `--full` passed with it; run an exe from `data/` or the code-only exe; store a password.
 6. **Cost habits:** long commands to a log in `work/`, summary only. Filter `tables/*.csv`, `data/ghidra_export*`, `work/*.log`.
    Find a tool in `docs/TOOL_INDEX.md` (grep it) before writing one. `work/` is not backed up: keep nothing there that cost tokens.
+7. **The context is the cost** (measured 2026-11-23, `scripts/session_review.py`): every request reads the whole conversation
+   again, and in the five long sessions before this rule that was 61% to 81% of what a session cost (prices assumed in the tool);
+   their tool output was small, and a `/clear` at each 150k would have saved 26% to 54% of the reading. So: (a) `status_update.py`
+   prints the context after each result; over 150k tokens tell the owner that a `/clear` pays now (STATUS is the memory; the
+   short handoff is steps 2, 3 and 6 of the skill). (b) A self-contained job of more than about 30 requests (a delinker rule, a
+   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) A check of two
+   minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000) unless there is real work to do
+   meanwhile: a background job costs one more request when it reports, two when a wait loop is started beside it. (d) Never end
+   a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
+   (a failure is undone with `git checkout tools/swaps.txt`); a separate `SS_WORK` folder is for agents and for two candidates
+   at once: a separate folder first and the standard check after it is two checks for one result.
 7. **Writes are checked before the commit that names them** (2026-11-21: a commit message once claimed two table changes a failed
    script had not written): chain the steps with `&&`, never `;`; a table is appended with `csv.writer`, never by `echo`/`cat >>` of
    a hand-made line (`scripts/table_lint.py`, a `check_state` step, fails on a shifted row). A count quoted in a log entry is read
@@ -66,7 +77,7 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 | PK | parked puzzles and blockers: simGuiFancyList, simVolumetric, the rows of `tables/blockers.csv` (toolPlugin closed as `functional` 2026-11-22; shellOpenPlugin is in the relink) | `--full` passes with the file | only with a new idea; one bounded attempt each |
 | B3 | back-port queue (`next_targets.py`), filler | per file: `--full` passes with it | needs a class layout: log the lead, next |
 | T1 | **closed 2026-11-22:** status rows that lie partly in swapped code (`scripts/probes/t1_partial_rows.py`: 0 of 14,137 partly covered, 0 covered but not matching; the sync's split at range edges already did it) | no partly covered row larger than one function | delinker needs the old rows: split in match_status only |
-| Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from `docs/START_HERE.md` alone | none |
+| Z1 | end state for a collaborator (when the owner says so) | a fresh session resumes from one start page alone (a `START_HERE` page in `docs/`, written in Z1) | none |
 
 ### X1. Requests of the other three projects (exchange README rule 13; goal 3 in `PRESERVATION_PLAN.md` §0)
 Goal: what the others need from the exe (a reading of the code, a table, a tool for a game file) is answered once, here, from
@@ -79,9 +90,9 @@ in the answer: a reading in **byte-exact code** (the function is in the relink) 
 and a build that give the retail files back byte for byte, payloads not yet understood carried as bytes) now; the fields of a
 class with that class's run (its persist read and write functions give them, and they are file tails, the cheapest part of a
 run); a part that needs **code not started** joins the class order of STATUS Next 1 under its class. (3) **Answer:** the file
-on the export list (a new KIND of file needs the owner's OK, skill `inbox-intake` step 6), a line `Answered: **ID**` above the
+on the export list (skill `inbox-intake` step 6), a line `Answered: **ID**` above the
 table of `docs/EXCHANGE_REQUESTS.md`, or `Part of **ID**: ...` when a part waits (the checker then keeps it open, which is
-right), `export_for_agents.py`, the check. A finding nobody asked for is a note (`EXCHANGE_NOTES.md`), sent on the owner's word.
+right), `export_for_agents.py`, the check. A finding nobody asked for that another project may need is a note (`EXCHANGE_NOTES.md`), sent unprompted (owner, 2026-11-23).
 Gate: per request the answer file in the export, `exchange_check.py X --me reconstruction` ends `RESULT: OK`, and the request
 is listed as answered, or as open with its waiting part named in the answer. Stop rule: a part that is not done within about
 one class run's worth of reading (one fresh context, about 10 KB of code) was not cheap: stop, say so in the answer, file it
@@ -145,11 +156,11 @@ split map row the same way (toolchain owner); (3) `--full` and compare the headl
 ranges. Gate: no partly covered row larger than one function.
 
 ### Z1. End state (started when the owner says so)
-Goal: someone else, or a later session with no memory of this work, can resume. Steps: `docs/START_HERE.md` (what the project
+Goal: someone else, or a later session with no memory of this work, can resume. Steps: the start page (`START_HERE` in `docs/`: what the project
 is, what is proven, how to rebuild and check, where every table comes from, what is open and why); regenerate the stale tables
 (`tu_report.csv`); `second_tier.py`; every parked file with its reason; the exchange export refreshed; both repos bundled and
 `data/` backed up off this disk (`scripts/backup_data.py DEST`, needs the owner's location); a final `check_state --full`.
-Gate: a fresh session given only `docs/START_HERE.md` reaches ALL CHECKS PASSED and names the next step. Start it when the
+Gate: a fresh session given only the start page reaches ALL CHECKS PASSED and names the next step. Start it when the
 owner says so, whatever else is open (the session counter was removed by the owner, 2026-11-20).
 
 ## 4a. Cheap work list (owner, 2026-11-18: for when the owner asks for cheap work)
@@ -180,7 +191,7 @@ them, not only when cheap work is asked for. Mark new items when found.
 | Runtime banner | done 2026-11-22: the 1998-banner builds are C++Builder 3 (bcc32 5.3) builds, confirmed with the compiler itself, now installed as `C:\CB3` (BORLAND_QUIRKS T1, `TOOLCHAIN.md`) | closed |
 | Source check with the second compiler (**multiplier** for PK and S1) | `scripts/probes/source_check.py FILE`: our bcc32 5.3 output searched in the five 5.3 pre-releases. A stuck function found there has the developers' source (stop: compiler state); one missing where the file's baseline is high has not (simVolumetric's five and simGuiFancyList's seven: test every new spelling against both oracles). Open: make 5.3 accept `persist.h` line 227 so the Vehicle, StaticShape and Herc parts can be checked | with every PK blocker and every DIFF function of a class run |
 | C10: settled as compiler state 2026-11-22 (row kept for its tests; toolPlugin, 14,459 B waiting on two functions that no spelling can fix; owner 2026-11-22: they are `functional` and the file stays out of the relink) | `dBshow.exe` (1998-09-11, `data/github/kingtomato_tribes.tools_extract/TribesModels_3DSMax/dbshow/`) holds toolPlugin.cpp with `tbarCallback` at frame 0xc after the same `consoleCallback` (PROGRESS_LOG 2026-11-22 "Check this"). One round, then stop: (1) compile with `-k-` and pair again (`probes/tool_frames.py`); (2) compare the file's literal pool and what stands before its first function in `dBshow.exe`, in retail and in ours; (3) `c10_context.py` with dBshow's flags: does the on/off set of the 27 cases change; (4) a precompiled header in use moves `FlistToolButtons` (0x14 to 0x1c, retail 0x54) but not `tbarCallback`: try what the image holds (`#pragma hdrstop`, one common header for the library; `recon/notes/c10_pch_multifile_2026-11-22.txt`) | with PK toolPlugin |
-| `dBshow.exe` in `tool_index.py` | the index takes binaries under 1 MB and one flag set; `dBshow.exe` needs release flags plus `-pc -DDEBUG -x -k -r-` (`probes/tool_flags_sweep.py`). With it `--match` shows where the Sept 1998 engine source differs from a recon file; the only unreconstructed files it names are grdRender, streamio, simGuiScrollCtrl, persist | when one of those four is worked |
+| `dBshow.exe` in `toolbin_index.py` | the index takes binaries under 1 MB and one flag set; `dBshow.exe` needs release flags plus `-pc -DDEBUG -x -k -r-` (`probes/tool_flags_sweep.py`). With it `--match` shows where the Sept 1998 engine source differs from a recon file; the only unreconstructed files it names are grdRender, streamio, simGuiScrollCtrl, persist | when one of those four is worked |
 | Quirk L3 (was package E2) | what kept unreferenced code in the 1999 link. Costs nothing since 2026-11-21 (the delinked parts carry keep references, `BORLAND_QUIRKS.md` L3); only the historical question is open | with a new lead (a Dynamix makefile, a linker response file) |
 | Missing-code scan again (was S2) | `scripts/missing_code_scan.py` over the DIFF functions of unswapped recon files | when a class run leaves a file with many DIFF functions |
 

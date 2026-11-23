@@ -25,6 +25,8 @@ if not m:                                              # first run: replace the 
 def warn(t):                                           # handoff checks (eighteenth session): length, answered questions
     n = len(t.splitlines())
     if n > 66: print('WARNING: docs/STATUS.md has %d lines (rule: about 60): move older paragraphs to PROGRESS_LOG.md' % n)
+    if len(t.encode()) > 9000: print('WARNING: docs/STATUS.md is %d bytes (rule since 2026-11-23: under 9000; every session reads it whole): '
+                                     'move done lists and old decisions to PROGRESS_LOG.md' % len(t.encode()))
     q = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*Owner reminders', t, re.S)
     if q and re.search(r'ANSWERED|DONE', q.group(1)): print('WARNING: answered questions are still in "Pending owner questions": remove them')
 if '--check' in sys.argv:
@@ -34,3 +36,5 @@ if '--check' in sys.argv:
     sys.exit(0 if same else 1)
 open(p, 'w').write(t[:m.start()] + block + t[m.end():]); warn(t[:m.start()] + block + t[m.end():])
 print(block)
+try: print(run('python3', '-I', 'scripts/session_review.py', '--now').strip())      # 2026-11-23: this runs after every result, the moment to judge a /clear
+except Exception: pass

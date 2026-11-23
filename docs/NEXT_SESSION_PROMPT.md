@@ -39,7 +39,9 @@ for are answered through the exchange folder; never write into their folders. A 
 for or building anything for the exchange: `exchange_check.py /mnt/c/starsiege_exchange --find WORD`.
 
 After each result whose check passed: PROGRESS_LOG entry, a row in tables/differences_1999.csv for each 1999 difference,
-`python3 -I scripts/status_update.py`, commit both repos locally. Repetitive work (twin jobs) goes to ONE cheap agent at a
+`python3 -I scripts/status_update.py`, commit both repos locally. status_update.py ends with the size of the context: when it
+says OVER, tell me that a /clear pays now and do the short handoff (the context read again on every request is the main cost).
+A finding another project may need goes out as a note (docs/EXCHANGE_NOTES.md) without asking me. Repetitive work (twin jobs) goes to ONE cheap agent at a
 time (owner): a Starsiege-only class to ONE fresh `matcher` (sonnet; skill starsiege-only, "Working a class with ONE agent"), claims
 re-checked by the lead or the `verifier` (haiku); `twin-matcher` with model haiku first, its default sonnet for the leftovers; verify each with `scripts/twin_verify.py JOB`. Multi-agent
 runs only when the owner opts in (skill parallel-run). At the end: the handoff skill. Never push. Never call anything "recovered source". recon/ and tribes/ are

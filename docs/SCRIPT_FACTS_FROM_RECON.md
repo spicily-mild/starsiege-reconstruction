@@ -344,7 +344,9 @@ raw retail code of the scoreboard control. Function names are guesses unless mar
   to the client that asked. **So the functions run while someone has the board open, once a second per asking client at most, and on
   the server only.** Also at mission end every client is sent the scores once.
 - **Limits of what goes to the client.** One row travels as one event of at most **800 bytes**: the cells one after another, each with its
-  terminating 0; a cell that would pass 800 is dropped with every cell after it. Header texts travel in events of 400 bytes, as many as it
+  terminating 0; a cell that would pass 800 is dropped with every cell after it. On the client such a cell keeps the text it
+  had before; it is not emptied (lab, R-031 (c), retail 1.000, 2026-11-23: our prediction "empty" was wrong). The column functions
+  also run once when a client joins, not only while a board is open (lab, R-031 (d)); a 50th player column is never asked (b). Header texts travel in events of 400 bytes, as many as it
   takes. The text is sent as it is (any characters but NUL); whether the list draws a GUI format code inside a cell was not read.
 - **Row order (read 2026-11-22, raw retail 0x4fe864):** the client's list (SimGui::GuiScoreList, one per column) is rebuilt from the
   client's own player list **in that list's order**, which is the order the players were added on that client (join order).
@@ -431,3 +433,27 @@ Behaviour read from retail 1.000 code; [E] = read from the exe, not yet seen in 
   No check that the game is still loading was seen. Each process builds definitions from its own scripts. The lab tests this (R-038).
 - **Flyers** are defined by eleven datFlyer_*.cs scripts (ids 9, 18, 19, 91, 92, 93, 110, 111, 130, 131, 132); no shipped script
   allows one to a player.
+
+## 15. Why a bare word can come back in another case (2026-11-23, for the lab's L-011)
+Code read: the string table (`StringTable::insert` 0x55d97c, a file that is byte-exact in the relink) and its callers in retail 1.000
+(`xref.py 0x55d97c`: 131 call sites in 80 functions); the scanner `CMDlex` 0x5d7e78 (not reconstructed yet: its two word rules read
+as raw code at 0x5d84b3 and 0x5d84e0, the variable rule in the function at 0x5d8650); for the string rule the Tribes scanner source.
+- **One table of names for the whole process, compared without case [E].** The engine keeps every name it meets in one string table.
+  A word is hashed in lower case and compared without case: when a word with the same letters is already there, the caller gets that
+  earlier entry back, in the spelling of the first time. Only a word that is not there yet is stored as written. The table has no
+  remove: an entry stays until the process ends.
+- **The scanner passes every bare word through it [E, raw code].** A bare word (identifier), a tag word and a variable name (with its
+  `%` or `$`) are replaced by the table's entry while the script text is read, with the flag for "compare with case" off. So
+  `%v.mark = a;` stores the table's spelling of `a`: `A` if anything entered `A` first.
+- **A quoted string is not looked up** (Tribes scanner source; it fits the lab's runs; retail's string rule was not read): it is
+  copied as written. `%v.mark = "a";` keeps `a`. To keep a spelling, quote it.
+- **Who enters words [E]:** the scanner (every identifier, variable name and tag of every script read so far: stock scripts, GUI
+  scripts, the map), the evaluator (the member name of `obj.member`, variable names, the name of each function called), `addCommand`
+  (every engine command name), `setVariable`/`getVariable`, `SimGui::findControl` (control names), file readers such as the interior
+  reader, and more. So the spelling is decided by the order in which this process met the words. Which earlier use entered `A`, `B`,
+  `C` and `f3` was not traced; key and action names are a guess.
+- **What it changes:** only the text that a bare word gives as a VALUE (assigned, passed, printed). Names are found without case, so a
+  changed case never breaks the lookup of a variable, function, member or object. It shows where the text is printed, saved, or
+  compared with case by a script.
+- **Not looked at:** why the two values of the `F3` call arrived empty in MixVars (that is not the case question). 1.004 was not
+  read; the lab saw the same there.

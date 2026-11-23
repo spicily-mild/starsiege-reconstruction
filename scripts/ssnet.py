@@ -3,6 +3,7 @@ first read in the 1.004 exe, now checked against retail 1.000). Packet = PacketS
 Huffman tables are read from the exe itself: retail 1.000 (freq table 0x6e928c, char-type table 0x71c592; the default) or
 1.004 (0x710748, 0x744ACA; reference only). Both exes hold the same two tables byte for byte (2026-11-23)."""
 import struct, sys, os
+sys.dont_write_bytecode = True      # run in place from the exchange: leave no __pycache__ there (2026-11-23)
 sys.path.insert(0, os.path.dirname(__file__))
 from ssbits import Bits
 

@@ -134,6 +134,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `scan_lib.py`: Find Borland library/startup modules inside an exe
 - `script_index.py`: Rewrite docs/TOOL_INDEX.md
 - `second_tier.py`: Second tier: functions that are function-exact but NOT in the integration relink (owner, 2026-11-20
+- `session_review.py`: Where a past session spent its tokens
 - `session_start.py`: One-screen session start (token saver)
 - `sibling_finder.py`: Sibling finder (token saver)
 - `sizeof_probe.py`: sizeof() of classes as compiled now (calibrated flags; recon/include before the Tribes headers) next to the retail RTTI size.
@@ -158,7 +159,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
-- `tool_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
+- `toolbin_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
 - `try_func.py`: One-command loop for cheap agents
 - `try_variants.py`: Try several spellings of one snippet in a recon file (or header) and rebuild the TU after each
 - `tu_report.py`: Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).

@@ -5,12 +5,18 @@ description: End-of-session routine for the Starsiege project - verify the commi
 
 # Handoff (end of a session or a milestone)
 
+**Short handoff (before a `/clear` in the middle of the work, when `status_update.py` says the context is over 150k):** steps 2, 3
+(top paragraph and "Next" only) and 6. The full routine is for the end of a day or a milestone.
+
 0. **Tools and skills first** (practice since the eighth session, 2026-11-18, when the owner asked for it before the handoff). If the session met friction (a tool that gave no reason, a hand-written check
    that will be needed again, a skill line that is now wrong), fix the tool or the skill before handing off, test it on the case that
    exposed it, and list it in `docs/HARNESS.md` (a section for the session, at the end), then `python3 -I scripts/script_index.py`
    (rewrites `docs/TOOL_INDEX.md`) and, after a change to a skill, an agent page or a current doc, `python3 -I scripts/doc_refs.py`
    (names of files that do not exist: a hint list, read it). A throwaway script used three times becomes a `scripts/` tool. Anything in `work/` that cost
    tokens to make (job files, results, recipes) is copied to `recon/` or `docs/` first: `work/` is not backed up.
+   `python3 -I scripts/session_review.py --prompts` (since 2026-11-23): where this session's tokens went (context per request,
+   the largest results, failed and repeated commands, notifications); one line of it goes into the PROGRESS_LOG entry, and a
+   habit it shows becomes a line in WORK_PACKAGES §1.7 or a tool fix.
 1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
    and restore the committed list (`git checkout tools/swaps.txt`). Then `tools/check_state --full > work/check_full.log 2>&1` in the
    background; it must end with `ALL CHECKS PASSED` and the line `, 0 of them outside .reloc` (with the comma). A passing `--full` also
@@ -19,7 +25,7 @@ description: End-of-session routine for the Starsiege project - verify the commi
    `figures:begin`/`figures:end` markers) from `scripts/status_figures.py` and `scripts/reloc_pages.py`; `--check` says whether the
    block is current. Never retype a number from memory or from an older doc. `python3 -I scripts/status_figures.py` alone also
    prints both git heads.
-3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines):
+3. **`docs/STATUS.md`** (the only file a new session reads first; keep it under about 60 lines and under 9,000 bytes: `status_update.py` warns):
    - top paragraph: date, machine, the figures block from step 2, what is committed and verified versus in progress;
    - **In progress**: the exact commands to resume, and what was tried and reverted;
    - **Next (in order)**: item 0 is X1 (the other projects' open requests, cut by cost), then at most six items, each an id of
@@ -47,7 +53,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
    `python3 -I scripts/held_twice.py` (which copies still equal ours; ours is the master for the exe and the file formats).
    Script-visible behaviour a class run found (what a command does, a constant, a callback, a file format) is added to
    `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
-   project anything that may help).
+   project anything that may help). A finding another project may need that nobody asked for: a note in `docs/EXCHANGE_NOTES.md`,
+   sent without asking (owner, 2026-11-23).
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
 Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;
