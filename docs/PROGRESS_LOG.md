@@ -3693,3 +3693,7 @@ what had come in since and what that one missed. Everything below was measured o
 - Earthsiege 2 and the other 3Space-era exes (archive R-027; owner: "look at the earthsiege 2 builds if that would help"): pe_triage
   over the picks. ES2 shares only the stream library with retail 1.000 (`RELEASE_BUILDS.md`, "Other useful contents"): a different engine
   generation, no code to compare; naming and design hints only. 15 rows added to `tables/evidence_builds.csv`.
+- Class run `sint` (one sonnet matcher): two 1999 files, StaticInterior 0x457854-0x458824 (opens with the Axis/Timer helper set
+  0x457760) and OneShotScoper 0x458824-0x459218 (ends with SimExplosionCloud communals). staticInterior.cpp swapped whole (20 of 20
+  exact), oneShotScoper_p1/_p2 (6 functions); unpackUpdate 0x458a80 at the stop rule (blockers.csv). accept_run 26 functions 2,842 B
+  all 100%; check_state --full ALL CHECKS PASSED, 493 files, 45.816%. Global `oneShotList` 0x71ee3c is read by 0x41ab38 and 0x46e174.

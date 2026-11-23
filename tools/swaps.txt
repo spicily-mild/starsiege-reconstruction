@@ -497,3 +497,6 @@ recon/program/code/tank_p1g.cpp 42f510
 recon/program/code/ssTimerSet.cpp 461748
 recon/program/code/esDamage_p1.cpp 462268 6c4f74
 recon/program/code/esCSDelegate_p3.cpp 460350
+recon/program/code/staticInterior.cpp 457854 6ba62c
+recon/program/code/oneShotScoper_p2.cpp 458a48
+recon/program/code/oneShotScoper_p1.cpp 4588f0

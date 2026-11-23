@@ -566,3 +566,34 @@ addr,name,confidence,evidence
 0x460454,ESCSDelegate::activateTransport,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
 0x4604cc,ESCSDelegate::serverPingTimeout,20,"draft, not exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use"
 0x4605e4,ESCSDelegate::~ESCSDelegate,30,exact recon (recon/program/code/esCSDelegate.cpp); guess from retail use
+0x457854,StaticInterior::getClass,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x45785c,StaticInterior::StaticInterior,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x4578c0,StaticInterior::~StaticInterior,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x45792c,StaticInterior::fnLookup,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457b30,StaticInterior::fnResolve,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457bf8,StaticInterior::callFn,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457c54,StaticInterior::shapeFlagsChanged,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457ca4,StaticInterior::processEvent,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457cc8,StaticInterior::onDamageEvent,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457d18,StaticInterior::processQuery,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457d30,StaticInterior::onQuery493,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457d68,StaticInterior::onAdd,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457e0c,StaticInterior::setDamageParent,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457e54,StaticInterior::clearDamageParent,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457e78,StaticInterior::read,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457efc,StaticInterior::write,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x457f80,StaticInterior::inspectRead,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x458040,StaticInterior::inspectWrite,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x4580e8,StaticInterior::packUpdate,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x458130,StaticInterior::unpackUpdate,30,exact recon (recon/program/code/staticInterior.cpp); guess from retail use
+0x458824,OneShotScoper::OneShotScoper,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458864,OneShotScoper::OneShotScoper,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x4588a4,OneShotScoper::~OneShotScoper,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x4588f0,OneShotScoper::processEvent,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458908,OneShotScoper::processQuery,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458910,OneShotScoper::onAdd,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x4589ec,OneShotScoper::onRemove,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458a30,OneShotScoper::onMessageEvent,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458a40,OneShotScoper::getClass,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458a48,OneShotScoper::packUpdate,30,exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use
+0x458a80,OneShotScoper::unpackUpdate,20,"draft, not exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use"

@@ -1363,7 +1363,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4583a4,124,,,,,,
 0x458420,404,,,,,,
 0x4585b4,144,,start:status,,,,
-0x458644,480,,start:status,,,,
+0x458644,356,,start:status,,,,
+0x4587a8,124,,start:status,,,,
 0x458824,128,,,,,,
 0x4588a4,76,OneShotScoper::~OneShotScoper,carried:vtable-override,80,0x45b068,vtable OneShotScoper#7 [same-size],OneShotScoper#7
 0x4588f0,24,OneShotScoper::processEvent,carried:vtable-override,80,0x45b0b4,vtable OneShotScoper#8 [same-size],OneShotScoper#8

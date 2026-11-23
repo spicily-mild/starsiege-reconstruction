@@ -82,9 +82,6 @@ addr,size,source,file,symbol
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x457074,113,recon,staticShape_p3,@StaticShape@processArguments$qqrippxc
 0x4570e8,6,recon,staticShape_p3,@StaticShape@version$qqrv
-0x45792c,513,twin,job01,StaticShapeC::fnLookup
-0x457d18,22,twin,job01,StaticInterior::processQuery
-0x4588f0,23,twin,job11,J11E4588f0::processEvent
 0x4592e0,17,twin,job12,J12Ci::onDeleteNotify
 0x45bc90,19,twin,job08,DustManager_g::onRemove
 0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
