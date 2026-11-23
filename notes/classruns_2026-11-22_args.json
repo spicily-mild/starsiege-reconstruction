@@ -1,5 +1,5 @@
 {
- "_note": "Arguments for the workflow starsiege-classruns (parallel S1 class runs). wave1.items go to Workflow args as they are; wave2_items after wave 1 was accepted (regenerate the briefs with make_brief.py first: work/ is not kept). Made 2026-11-22 from scripts/make_brief.py file-extent hints; limits are disjoint.",
+ "_note": "Arguments for the workflow starsiege-classruns (parallel S1 class runs). wave1.items go to Workflow args as they are; wave2_items after wave 1 was accepted (regenerate the briefs with make_brief.py first: work/ is not kept). Made 2026-11-22 from scripts/make_brief.py file-extent hints; limits are disjoint. Wave-2 briefs regenerated 2026-11-22 during wave 1 (work/briefs: regenerate again if work/ was cleared); no swapped file in any wave-2 limit (checked against tools/swaps.txt the same day); the InputConfig plugin file (0x40c8c0) is not the InputConfigDelegate range.",
  "wave1": {
   "date": "2026-11-22",
   "items": [
@@ -94,7 +94,8 @@
    "brief": "work/briefs/SimGui_RecruitDelegate.md",
    "header": "recruitDelegate_p.h",
    "stem": "recruitDelegate",
-   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc)."
+   "facts": "Set the upper limit from the joindel report (where the JoinDelegate file starts). 18.7 KB: two files likely (Recruit from 0x530b24, Host from 0x530fcc).",
+   "lead_todo": "Before the launch: clip \"limits\" to end where the joindel run decided its file starts (its report, \"bounds\"; joindel limits began at 0x53517c)."
   },
   {
    "name": "waitdel",
