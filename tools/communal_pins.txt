@@ -12,3 +12,13 @@
 @%Vector$tpxc%@$bdtr$qqrv 4233d0
 @%Vector$tpxc%@$bctr$qqrs 423400
 @%Vector$tpxc%@resize$qqri 42341c
+# 2026-11-22 wave 1/2 GUI parts (joindel, recdel, waitdel p4): Vector<AddrEntry> triple by bytes (joindel), type descriptors from the retail RTTI table
+@%Vector$t9AddrEntry%@$bdtr$qqrv 537db8
+@%Vector$t9AddrEntry%@$bctr$qqrs 537de8
+@%Vector$t9AddrEntry%@resize$qqri 537e04
+@$xt$17SimGui@SimpleText 4bdf88
+@$xt$19SimGui@GuiFancyList 4c0aa8
+@$xt$20SimGui@GuiServerList 4c891c
+@$xt$19SimGui@GuiPhoneList 4c8a28
+@$xt$16SimGui@GuiButton 4c834c
+@$xt$17SimGui@GuiTabCtrl 4c917c
