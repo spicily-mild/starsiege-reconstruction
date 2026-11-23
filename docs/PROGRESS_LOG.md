@@ -3751,3 +3751,9 @@ what had come in since and what that one missed. Everything below was measured o
   off). Lead: sub_407854 renamed findObject in 9 recon files; p7 swapped; check_state --full ALL CHECKS PASSED, 538 files.
 - restoreTarget 0x404cc0: retail casts to SimMovement (descriptor 0x4075e8), not Vehicle; funcdiff normalised it (cheap item §4a).
   p8 exact with a light header (simCameraOrbit_t.h) but its literal ends mid-dword: waits on processEvent.
+- **Class run shield** (one sonnet matcher): the ShieldState file is 0x465474-0x466f1c (ends with the static ctor/dtor of its three
+  definition lists; the Vehicle file starts at 0x466f1c). 38 written, 35 exact, 3 functional, 0 DIFF. Seven parts swapped (31 functions,
+  4,344 B), then the lead renamed vehicle_p.h's Sub0a04 to ShieldState (typedef kept), PackBuf to ShieldUpdate and the methods
+  getCapacity / setLevel / packRecord / write (TWO-NAMES with the shield parts) in six Vehicle files, and swapped p3, p8, p10:
+  check_state --full ALL CHECKS PASSED, 548 files, 46.915%. Names are guesses (0.3-0.5; ShieldState from the scripting tables).
+  Quirks C55-C58. Still to rename when their callers swap: sub_46565c, sub_4662f8, sub_466438, sub_466b74, C04/C10 (report).

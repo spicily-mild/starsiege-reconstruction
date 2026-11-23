@@ -75,6 +75,16 @@ recon/program/code/esCSDelegate_p3.cpp,esCSDelegate_p3.obj,0x460350,0x460454,,,1
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,SplineUpdateEvent_g_4616dc.obj,0x4616dc,0x461748,,,1
 recon/program/code/ssTimerSet.cpp,ssTimerSet.obj,0x461748,0x462268,,,8
 recon/program/code/esDamage_p1.cpp,esDamage_p1.obj,0x462268,0x4624e0,0x6c4f74,0x6c5a60,1
+recon/program/code/shieldState_p1.cpp,shieldState_p1.obj,0x465474,0x465564,,,1
+recon/program/code/shieldState_p2.cpp,shieldState_p2.obj,0x465630,0x4656d4,,,1
+recon/program/code/shieldState_p3.cpp,shieldState_p3.obj,0x4656d4,0x465738,,,1
+recon/program/code/shieldState_p4.cpp,shieldState_p4.obj,0x465738,0x4658a4,,,1
+recon/program/code/shieldState_p5.cpp,shieldState_p5.obj,0x465bf0,0x465e34,,,1
+recon/program/code/shieldState_p6.cpp,shieldState_p6.obj,0x466168,0x466680,,,1
+recon/program/code/shieldState_p8.cpp,shieldState_p8.obj,0x466680,0x466800,,,1
+recon/program/code/shieldState_p9.cpp,shieldState_p9.obj,0x466800,0x466950,,,1
+recon/program/code/shieldState_p10.cpp,shieldState_p10.obj,0x466950,0x4669cc,,,1
+recon/program/code/shieldState_p11.cpp,shieldState_p11.obj,0x4669cc,0x466f1c,,,1
 recon/program/code/vehicle_m5a.cpp,vehicle_m5a.obj,0x467d54,0x468078,0x6c5c10,0x6c5c3c,1
 recon/program/code/vehicle_m5b.cpp,vehicle_m5b.obj,0x468e78,0x4690b8,,,1
 recon/program/code/vehicle_m5d.cpp,vehicle_m5d.obj,0x4690b8,0x469174,,,1

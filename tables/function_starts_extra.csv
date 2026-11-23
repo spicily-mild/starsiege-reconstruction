@@ -29,6 +29,7 @@ addr,kind,confidence,evidence
 0x4055e0,confirmed,1.0,@clampSymmetric$qqrpff
 0x4064c0,call_target,0.9,call at 0x4069fa
 0x40682c,call_target,0.9,call at 0x41a2ea
+0x406f34,recon_reported,0.8,"camorb 2026-11-23: empty function (ret; nop padding), exact in simCameraOrbit.cpp"
 0x4079a0,data_ref,0.9,referenced from .data 0x6b5178
 0x407a10,data_ref,0.9,referenced from .data 0x6b51ac
 0x407ff4,data_ref,0.9,referenced from .data 0x6b5114
@@ -250,8 +251,10 @@ addr,kind,confidence,evidence
 0x46565c,call_target,0.9,call at 0x44bcdb
 0x4656d4,call_target,0.9,call at 0x465711
 0x465704,call_target,0.9,call at 0x4683f8
+0x465774,confirmed,1.0,@ShieldState@getFocusParams$qqrpft1
 0x4657f4,call_target,0.9,call at 0x4668ad
 0x465840,call_target,0.9,call at 0x465858
+0x465850,confirmed,1.0,@ShieldState@adjustFocus$qqrf
 0x4658a4,call_target,0.9,call at 0x4438a2
 0x465bf0,call_target,0.9,call at 0x4658c5
 0x465dd0,call_target,0.9,call at 0x443172
@@ -260,7 +263,10 @@ addr,kind,confidence,evidence
 0x466680,call_target,0.9,call at 0x476681
 0x466800,call_target,0.9,call at 0x47727e
 0x466950,call_target,0.9,call at 0x476695
+0x466bf8,confirmed,1.0,@findShieldDefinition$qqri
+0x466cf8,confirmed,1.0,@findShieldModulatorDefinition$qqri
 0x466dc8,call_target,0.9,call at 0x477f99
+0x466e3c,confirmed,1.0,@findShieldAmplifierDefinition$qqri
 0x466f90,call_target,0.9,call at 0x476356
 0x466fd4,call_target,0.9,call at 0x4672b4
 0x468690,call_target,0.9,call at 0x40f78f
@@ -664,6 +670,7 @@ addr,kind,confidence,evidence
 0x52f9ac,data_ref,0.9,referenced from .data 0x6e18b8
 0x52fa88,data_ref,0.9,referenced from .data 0x6e18d0
 0x52fb44,data_ref,0.9,referenced from .data 0x6e18e8
+0x530ffc,recon_exact,0.95,hostDelegate @SimGui@HostDelegate@getVisiblePageTab$qqrv
 0x536a44,call_target,0.9,call at 0x5373bd
 0x5383d8,data_ref,0.9,referenced from .data 0x6e1934
 0x538474,recon_exact,0.95,optionsDelegate @SimGui@OptionsDelegate@getVisiblePageTab$qqrv
@@ -1436,4 +1443,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x406f34,recon_reported,0.8,"camorb 2026-11-23: empty function (ret; nop padding), exact in simCameraOrbit.cpp"

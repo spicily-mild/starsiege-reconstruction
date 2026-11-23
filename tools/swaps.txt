@@ -546,3 +546,13 @@ recon/program/code/simCameraOrbit_p4.cpp 4055c8
 recon/program/code/simCameraOrbit_p5.cpp 4064c0
 recon/program/code/simCameraOrbit_p6.cpp 406a30
 recon/program/code/simCameraOrbit_p7.cpp 407854
+recon/program/code/shieldState_p1.cpp 465474
+recon/program/code/shieldState_p2.cpp 465630
+recon/program/code/shieldState_p4.cpp 465738
+recon/program/code/shieldState_p5.cpp 465bf0
+recon/program/code/shieldState_p6.cpp 466168
+recon/program/code/shieldState_p9.cpp 466800
+recon/program/code/shieldState_p11.cpp 4669cc
+recon/program/code/shieldState_p3.cpp 4656d4
+recon/program/code/shieldState_p8.cpp 466680
+recon/program/code/shieldState_p10.cpp 466950

@@ -953,3 +953,41 @@ addr,name,confidence,evidence
 0x407488,SimCameraOrbitKilledByEvent::SimCameraOrbitKilledByEvent,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
 0x4074c0,SimCameraOrbitKilledByEvent::pack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
 0x4074fc,SimCameraOrbitKilledByEvent::unpack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
+0x465474,ShieldState::ShieldState,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465500,ShieldState::setRotation,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465548,ShieldState::adjustRotation,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465560,ShieldState::getRotation,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465564,ShieldState::aimAt,20,"draft, not exact recon (recon/program/code/shieldState.cpp); guess from retail use"
+0x465630,ShieldState::getAimVector,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x46565c,ShieldState::getLevelFraction,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4656d4,ShieldState::getCapacity,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465704,ShieldState::setLevel,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465738,ShieldState::setFocusParams,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465774,ShieldState::getFocusParams,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465784,ShieldState::setFocusStep,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4657bc,ShieldState::focusStep,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4657f4,ShieldState::adjustFocusStep,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465818,ShieldState::setFocus,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465840,ShieldState::getFocus,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465850,ShieldState::adjustFocus,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4658a4,ShieldState::hit,20,"draft, not exact recon (recon/program/code/shieldState.cpp); guess from retail use"
+0x465bf0,ShieldState::absorb,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465dd0,ShieldState::attach,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465dd8,ShieldState::setActive,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x465e34,ShieldState::tick,20,"draft, not exact recon (recon/program/code/shieldState.cpp); guess from retail use"
+0x466168,ShieldState::onAction,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466178,ShieldState::predictAction,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466238,ShieldState::applyAction,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4662f8,ShieldState::pack,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466438,ShieldState::unpack,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466680,ShieldState::packRecord,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466800,ShieldState::applyRecord,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466950,ShieldUpdate::write,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x4669cc,ShieldUpdate::read,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466b74,ShieldState::initialise,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466bf8,findShieldDefinition,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466c84,ShieldModulatorState::initialise,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466cf8,findShieldModulatorDefinition,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466d84,ShieldAmplifierState::factor,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466dc8,ShieldAmplifierState::initialise,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
+0x466e3c,findShieldAmplifierDefinition,30,exact recon (recon/program/code/shieldState.cpp); guess from retail use
