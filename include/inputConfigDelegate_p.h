@@ -109,9 +109,13 @@ class Object275 : public SimObject { public: void fn459750(); };
 
 struct ConflictEntry_g { int field0; int tag; char rest[0x3c - 8]; };   // 0x3c B element of the conflict list (GUESS 0.3)
 
-// the binding list control of the screen (tag 0x234df; GUESS 0.3, retail code 0x505xxx in another file)
-struct BindingList_g
+// the binding list control of the screen (tag 0x234df)
+// the binding list control is SimGui::GuiActionList (actlist 2026-11-23, guiActionList.cpp; methods as named there, GUESSES 0.3-0.4);
+// declared here with only the methods the screen calls (the class layout is in the private guiActionList.h)
+namespace SimGui {
+class GuiActionList
 {
+public:
    SimActionMap::Node *getSelected();      // 0x505b08
    void load(StringTableEntry file);       // 0x5055bc
    void save(StreamIO &stream);            // 0x505654
@@ -120,6 +124,8 @@ struct BindingList_g
    const char *getMapName();               // 0x505b40 (GUESS 0.3)
    bool findBindings(const SimInputEvent *ev, Vector<ConflictEntry_g> &out);   // 0x506094 (GUESS 0.3)
 };
+}
+typedef SimGui::GuiActionList BindingList_g;   // the stand-in name the delegate files use
 
 namespace SimGui
 {

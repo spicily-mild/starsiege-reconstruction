@@ -1,0 +1,5 @@
+start _SimGui_GuiActionList_pairNodes_qqrp20Si_0x505d30: exact False, same size False, -S 97.9%, raw 57.9%
+round 1: 46 candidates
+  better: split_and  exact False same size False -S 98.2 raw 46.4
+round 2: 134 candidates
+round 3: 139 candidates

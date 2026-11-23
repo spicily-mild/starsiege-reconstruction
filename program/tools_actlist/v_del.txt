@@ -1,0 +1,18 @@
+@@ old
+   int row = selectedRow;
+   if (numRows <= row + 1)
+      selectedRow--;
+@@ next
+   int row = selectedRow;
+   int next = row + 1;
+   if (numRows <= next)
+      selectedRow--;
+@@ after
+   int row = selectedRow;
+   if (numRows <= ++row)
+      selectedRow--;
+   row = row - 1;
+@@ cmp
+   int row = selectedRow;
+   if (row + 1 >= numRows)
+      selectedRow--;

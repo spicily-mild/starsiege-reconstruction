@@ -1,0 +1,15 @@
+@@ old
+      if (map->map[i].extraDataA == 0)
+      {
+         if (!isAxialEvent(&map->map[i].event) && map->map[i].event.action == SI_MAKE)
+         {
+@@ and3
+      if (map->map[i].extraDataA == 0 && !isAxialEvent(&map->map[i].event) && map->map[i].event.action == SI_MAKE)
+      {
+         {
+@@ and2
+      if (map->map[i].extraDataA == 0)
+      {
+         if (!isAxialEvent(&map->map[i].event))
+         if (map->map[i].event.action == SI_MAKE)
+         {

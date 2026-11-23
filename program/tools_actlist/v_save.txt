@@ -1,0 +1,10 @@
+@@ old
+         stream.write(strlen(text), text);
+@@ lenvar
+         int n = strlen(text);
+         stream.write(n, text);
+@@ cast
+         stream.write((int) strlen(text), (const void *) text);
+@@ strmref
+         StreamIO *sp = &stream;
+         sp->write(strlen(text), text);

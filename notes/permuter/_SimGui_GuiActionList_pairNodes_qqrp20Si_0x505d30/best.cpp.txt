@@ -1,0 +1,42 @@
+{
+   SimActionMap *map = m->map;
+   int count = map->map.size();
+   m->unpaired = count;
+   for (int i = 0; i < count; i++)
+      map->map[i].extraDataA = 0;
+   for (int i = 0; i < count; i++)
+   {
+      if (map->map[i].extraDataA == 0)
+      {
+         if (!isAxialEvent(&map->map[i].event)) if (map->map[i].event.action == SI_MAKE)
+         {
+            for (int j = 0; j < count; j++)
+            {
+               if (i != j)
+               {
+                  if (map->map[j].extraDataA == 0)
+                  {
+                     if (!isAxialEvent(&map->map[i].event) && map->map[j].event.action == SI_BREAK)
+                     {
+                        if (SimActionMap::isMakeBreakPair(&map->map[i].event, &map->map[j].event))
+                        {
+                           if (SimActionMap::compareModifiers(&map->map[i].event, &map->map[j].event))
+                           {
+                              map->map[i].extraDataA = &map->map[j];
+                              map->map[j].extraDataA = &map->map[i];
+                              m->unpaired--;
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+   for (int i = 0; i < map->map.size(); i++)
+   {
+      if (map->map[i].extraDataB == 0)
+         assignText(&map->map[i]);
+   }
+}
