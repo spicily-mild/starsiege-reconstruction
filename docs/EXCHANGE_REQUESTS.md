@@ -39,6 +39,30 @@ editor's "no pilot": please confirm with EditorPilot). Then the **terrain and vo
 fields of each class (position, the pilot), with that class's run in our class order (Vehicle, StaticShape, SimMarker,
 ESNavMarker, SimDropPoint ...); which Vehicle field holds the pilot is not known yet (stock vehicles carry only the skin string).
 Part 3, no `.ted.vol` work, as asked. Built files to run first: a stock mission with its props removed, and one with a copied Herc.
+Answered: **L-010** (lab, 2026-11-22: how an AI pilot chooses its target): `scripting/docs/SCRIPT_FACTS_FROM_RECON.md` §13 in our
+docs (exported). Cut as X1 says: the timers and the vehicle's sensor reply are byte-exact code; the chooser, the sensor sweep and the
+order step are a reading of raw retail code (not yet reconstructed, confidence per claim). In short: RCS and the target's activity
+(stopped/slow/fast, shut down, active sensor, camouflage, shields, jammers) count only for being **detected**; among detected hostiles
+closer than activateDist the score adds proximity, bearing, a velocity term (a quirk: the world-north part), crowding, weapons, "targeting
+me" +1, line of sight (+3 then ×1.5), skill noise, +0.5 for the current target, ×4 under HoldPosition for the Navigator's object; class
+and mass are not read. A different winner replaces an Attack order at the next targetFreq tick; `orderFreq` has no effect in 1.000;
+deactivateBuff only keeps the current target. §13 ends with tests that separate the terms.
+Answered: **A-007** (archive, 2026-11-23: engine triage of the Dynamix titles being fetched): (1) the engine of a title is decided from
+its exe, not from memory: our `pe_triage.py` (TOOL_INDEX; we run it on each pick, nothing for you to run) tells a Darkstar build by its classes (SimManager, Persistent, ResourceManager,
+GFXBitmap, TSShape ...), the toolchain (Borland or MSVC) and any debug data, one line per exe. What we can say now, with confidence:
+Starsiege, Starsiege: Tribes and their pre-releases, demos and tools are Darkstar (3Space 3; Borland C++ 5.0x); Earthsiege 2 is the
+3Space 2 generation and shares only the stream library with retail 1.000 (our triage, 2026-11-22); Tribes 2 is the successor
+(V12, later Torque, MSVC): relevant only for names and design (its engine changed too much for code); Earthsiege 1, Battledrome, Aces of
+the Deep and Command: Aces of the Deep are the older 3Space 1 / 2 era. For the others (CyberStorm 1 and 2, Hunter Hunted, Silent Thunder,
+Red Baron II / 3-D, the Pro Pilot line, Driver's Education '98, CyberGladiators, FPS Ski Racing, Trophy Bass 3D and 4, Trophy Hunting 4/5,
+Maximum Pool) we do not know the engine reliably: keep them until their exes are triaged; the late ones (1998-2000, Sierra Sports from
+Dynamix's Eugene studio) are the most likely to carry Darkstar code. (2) Of the titles left out: not wanted (2-D or before 3Space 2):
+Incredible Machine, Front Page Sports Baseball/Football, Trophy Bass 1/2, Trophy Rivers, Outpost 2, Betrayal at Krondor, Willy Beamish,
+Rama, Take a Break and the pre-1994 floppies. The 3-D Ultra series only its 1998-2000 Windows titles' exes (to triage), no images.
+(3) Picks from every image: every `.exe` and `.dll` (also inside installers and nested archives), and any `.map`, `.pdb`, `.tds`, `.lib`,
+`.obj`, `.dbg`, `.sym`, source or `.h` files, readme/patch notes; from a title the triage shows to be Darkstar, also its `.vol` files and
+editor/tool exes. Not needed: art, audio, video, docs scans. One drop note per job is enough; we triage each as it lands (rows in
+`tables/evidence_builds.csv`).
 Answered: **A-005** (archive, 2026-11-22: the recordings; the owner: "Do a-005"): `archive/tables/recordings_people.csv` in our drop, made by `rec_people.py` (also there) from all 38 files: the 23 Starsiege recordings decode (0 undecoded packets in the Dynamix and community files; ATR2 3 or 4 each), the 15 Tribes ones and `Daves_Example.rec` are another format (not read). 675 rows: 60 different handles with 46 squad fields (joins and player info, with team), 365 chat and kill lines, game info text; each with file, sha256, frame and packet offset. A chat row's `player` is the sender's player id: the join rows of the same file give its handle. `readable = n` marks two misdecoded ATR2 chat lines (protocol 0.305, bit-shifted): not text. The NTDF Academy files are one instructor's sessions (`-=NTDF=-Sparkplug{HM}`, squad field `www.ntdf.com`). `contact_scan.py`: no e-mail, phone or address.
 Answered: **L-009** (lab, 2026-11-22: the scoreboard rows): `scripting/docs/SCRIPT_FACTS_FROM_RECON.md` §12 in our drop. (2) is "not possible": a row is a connected client (the only place that adds one is the connection handler), team rows are always the four teams 1, 2, 4, 8; an AI can only appear as the text of a column. (1) headers read once per `serverInitScoreBoard()`, at most 49 per kind, team columns only with `$server::TeamPlay`; (3) the column functions run on the server when a client with the board open asks, at most once a second per client, one row at most 800 bytes; (4) no sorting: rows stand in join order on each client (added the same day), team rows only for the teams in play.
 Answered: **S-011** (scripting, 2026-11-22): `cs_command_reference_retail.csv` rebuilt from the lab's rebuilt sweep; `CollisionDetail` and `missionEndConditionMet` now say `sweep_1000 = known`; no other row changed.

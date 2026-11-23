@@ -3719,3 +3719,15 @@ what had come in since and what that one missed. Everything below was measured o
   descriptor 0x4c917c at 0x53de3c); optdel's `_actionMaps` is InputConfig::Plugin::actionMapTypes (p5 WHOLE); camwp buildSegments
   `(d -= np).len()` (C54, functional); GameInfo::address char[41]. 174 guessed names harvested. Left: hudManager p1/p2 pins, light
   headers for GUI tail parts, the navm renames (recon/notes/lead_after_wave2_2026-11-22.md item 5).
+
+### Twenty-eighth session (2026-11-22): requests L-010 and A-007
+- **L-010** (lab, AI target choice) answered in `SCRIPT_FACTS_FROM_RECON.md` §13 from retail 1.000: byte-exact `loadAIData` (pilot
+  fields → aiTimer periods; `orderFreq`'s timer 4 is set and never read anywhere in the exe), the vehicle's sensor reply (byte-exact
+  0x46caf0), and raw code of the chooser 0x47dae4 (ten score terms, constants 0x47e174..0x47e1a8), `aiUpdateTarget` 0x47d93c (a new
+  winner becomes an Attack order; under HoldPosition `flags750` 0x10000000 only the target is set), the sensor sweep 0x54d938 and the
+  detection test 0x54d6d0 (RCS × (base + sensorMode weights) × 1000/(d + 0.001), random band 0..1). Quirks to AFTER_RECONSTRUCTION
+  §3b. About 5 KB of code read (inside X1's stop rule). Helpers: 0x6adbfc is fabs, 0x64d7c0 rotates a vector by a TMat3F (v·M),
+  0x4bcff4 the "targeted by" count, 0x4bd058 the weapon array, 0x47e648 canSee.
+- **A-007** (archive, engine triage): answered in `EXCHANGE_REQUESTS.md`: engines from each exe by `pe_triage.py`, what is known now,
+  which left-out titles are not wanted, which picks (exes, DLLs, debug and map files; `.vol` only for Darkstar titles).
+- Export written, `exchange_check` RESULT: OK; `check_state --full` ALL CHECKS PASSED, 531 files, 46.707% (no code change).

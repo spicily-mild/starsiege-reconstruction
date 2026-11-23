@@ -351,3 +351,54 @@ raw retail code of the scoreboard control. Function names are guesses unless mar
   **No sort**: none of GuiScoreList's functions (0x4fe7b8-0x4ff490) calls a sort or compares cells.
   Team rows: with team play only the teams in play (a mask the client keeps), without it all four; a team row's name cell is the
   team's name string. So a script cannot change the order, and sorting by a column does not exist in 1.000.
+
+## 13. How an AI pilot chooses its target (2026-11-22, for the lab's L-010)
+Read from retail 1.000. **Byte-exact code** (in the relink): the timer set-up `loadAIData` 0x47b0bc and the vehicle's reply to a sensor
+(0x46caf0, processQuery 0x493). **Raw retail code, not yet reconstructed** (so a reading, confidence given): the chooser 0x47dae4
+(`aiChooseTarget`, 1,736 B), `aiUpdateTarget` 0x47d93c, the sensor sweep 0x54d938 and its detection test 0x54d6d0 (class `Sensor`,
+contacts `Vector<Sensor::Blip>`, both names from the RTTI table); `aiTick` 0x47b56c is `functional`. All function names are guesses.
+- **How often.** Each pilot field is a period in seconds, set once when the pilot is loaded, times a random 0.9-1.1, with a random phase:
+  `targetFreq` → target choice; `trackFreq` → target part and aim; `fireFreq` → fire; `LOSFreq` → the line-of-sight flag; fixed 15 s →
+  maneuver; fixed 0.3 s → the "nearby" scan below. **`orderFreq` has no effect in 1.000:** its timer is set and never advanced or tested
+  anywhere in the exe (confidence 85). An order acts when it arrives.
+- **Step 1, the sensor (this is where RCS and "activity" count).** The vehicle's sensor sweeps a box of its mode's `range` around it
+  and keeps a list of contacts (position, distance, type, id, team). Each object answers with its RCS (vehicle: the armor's value plus
+  the vehicle's own; `type bit 0x4000000` objects ×10) and status flags: shut down, stopped / slow (< 5.5 m/s) / fast, active sensor on,
+  camouflage (thermal diffuser), shields up, and two jammer strengths. The detection value is
+  `RCS × (base + the sensorMode weights of the flags that are on: shutdown, squat, stop, slow, fast, activ, camo, shld; jam and tjam times
+  the jammer strength) × 1000 / (distance + 0.001)`: ≥ 1 seen, ≤ 0 never, between: seen with that probability on each sweep. In one of
+  the two modes a ray must also reach the object. **A low-RCS vehicle is never a contact, so it is never chosen** (the Predator runs).
+- **Step 2, the candidates** (each `targetFreq`): contacts that are vehicles or turret-like types, of a hostile team (the team table; a
+  vehicle with team 0 attacks nothing), not on the pilot's ignore list, **closer than `activateDist`**, or, for the current target only,
+  closer than `activateDist + deactivateBuff` (so **deactivateBuff is hysteresis: it only keeps a target, it never adds one**), and not
+  fleeing. A vehicle without a pilot record chooses nothing (the chooser returns none at once).
+- **Step 3, the score** of each candidate (terms added in this order; d = distance):
+  1. proximity `2 × (1 − d / activateDist)` (0 to 2);
+  2. bearing `1 − sin(angle off this vehicle's forward axis) / 0.35`: +1 dead ahead, 0 at about 20°, −1.86 abeam, and **+1 again dead
+     astern** (sin, not cos: a quirk, confidence 75);
+  3. motion: when the target moves, `c + |c|` with c the **world-Y (north) part of its velocity direction**: up to +2 for a target
+     moving north, 0 for one moving south or standing. The code rotates the velocity by this vehicle's matrix and dots it with the same
+     matrix's forward row, which cancels; probably meant "moving across / along my heading" (bug, confidence 70);
+  4. crowding: `1 − n/2` (integer) with n = vehicles already targeting it (not counting this one): 0-1 → +1, 2-3 → 0, 4-5 → −1;
+  5. weapons: a weapon array with none mounted → −2; otherwise + (count ÷ a capacity field), integer (0 or 1, confidence 50);
+  6. **+1 if it is targeting this vehicle** (it is in this vehicle's "targeted by" list, the one `onTargeted` reports);
+  7. line of sight from this vehicle's aim point: clear → `(score + 3) × 1.5`, blocked → −2 (artillery vehicles: always clear);
+  8. noise: + random 0-1 × (1 − `skill`) × 2;
+  9. +0.5 if it is the current target;
+  10. under **HoldPosition**: × 4 if it is the object the vehicle's Navigator points at (the order's subject, guess 0.5).
+  The highest score wins (start: the current target's previous score, or −1). A fleeing current target's score decays ×0.95 per choice
+  and is dropped below 0.01. **Not read at all: vehicle class, mass, the target's firing, damage dealt or "last attacker"**
+  (only "targeting me", term 6). `accuracy` and `aggressiveness` are not in the target choice (they go to aim and maneuver nets).
+- **Step 4, orders against the choice.** Without HoldPosition, a winner that differs from the current target becomes a **new Attack
+  order** (scripts get the new target; a radio line). **So an `order(v, Attack, X)` lasts only until the next `targetFreq` tick, unless X
+  also wins the score.** With HoldPosition the winner is only set as the target (no order is pushed): the vehicle keeps aiming and firing
+  at it (aim, fire and maneuver timers still run; whether the hull turns was not read). After the choice a non-artillery vehicle with a
+  target evaluates its retreat net: P > 0.6 pushes a Retreat order.
+- **The nearby scan** (every 0.3 s, only with no target and not on HoldPosition): the **first** hostile object within **40 m** that is not
+  ignored becomes an Attack order at once (no score; script callback, radio line 0x16).
+- **Reading of the HoldRelease runs** (prediction, to test): A and B, 60 m apart, each score the other higher than the client 200 m away
+  (proximity 1.86 against 1.53 at activateDist 850), and once one targets the other, term 6 (+1) and term 9 (+0.5) lock them together;
+  an Attack order on the client is replaced at the next choice (2 s ×0.9-1.1). Tests that would separate the terms: remove B (A should
+  take the client); put the client nearer than B; let the client lock on A (+1); move the client north against south (term 3, up to 2);
+  put the client dead astern of A against abeam (term 2); change `orderFreq` (no effect expected); HoldPosition with an Attack order on the
+  client (term 10, ×4). And: if a vehicle with no Pilot block fights, it got a pilot record from elsewhere (default table, ids 1-15).
