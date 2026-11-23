@@ -284,7 +284,7 @@ void StaticShape::loadedResources()
 {
    ResourceManager *rm = ssResMan(manager);
    if (bool(m_resShape) == true)
-      shapeInst = new AimObj(&m_resShape, rm);
+      shapeInst = new ESShapeInstance(m_resShape, *rm);
    if (bool(m_resHulk) != true && hasHulk)
       setupHulk(rm);
    setupImage();

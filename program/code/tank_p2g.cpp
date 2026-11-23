@@ -9,7 +9,7 @@
 void Tank::getEyeTransform(TMat3F *out)
 {
    obj594->sub_61ffec(0);
-   obj594->sub_4bc124();
+   obj594->updateDetail();
    TMat3F node;
    node = obj594->xformAt(nodeIndex);
    TMat3F rm(*(EulerF *)&aimBlock, eyePos);

@@ -32,21 +32,21 @@
 void Tank::sub_435478()
 {
    SeqThread *t;
-   int idx = obj594->sub_4bc040("Seq04_FLASHLIGHT");
+   int idx = obj594->findSequence("Seq04_FLASHLIGHT");
    if (idx != -1)
    {
       unkC78 = obj594->sub_620190();
       unkC78->sub_61d114(idx, 1, 0);
       unkC78->timeScale = 1.0f;
    }
-   treads.seqRight = obj594->sub_4bc040("Seq02_Right_Tread");
-   treads.seqLeft = obj594->sub_4bc040("Seq03_Left_Tread");
-   int rear = obj594->sub_4bc040("Seq04_Read_Tread");
-   treads.seqRightRev = obj594->sub_4bc040("Seq04_Right_Rev");
-   treads.seqLeftRev = obj594->sub_4bc040("Seq05_Left_Rev");
-   treads.seqStand = obj594->sub_4bc040("Seq06_stand");
+   treads.seqRight = obj594->findSequence("Seq02_Right_Tread");
+   treads.seqLeft = obj594->findSequence("Seq03_Left_Tread");
+   int rear = obj594->findSequence("Seq04_Read_Tread");
+   treads.seqRightRev = obj594->findSequence("Seq04_Right_Rev");
+   treads.seqLeftRev = obj594->findSequence("Seq05_Left_Rev");
+   treads.seqStand = obj594->findSequence("Seq06_stand");
    if (rear == -1)
-      rear = obj594->sub_4bc040("Seq01_Tread");
+      rear = obj594->findSequence("Seq01_Tread");
    if (treads.seqRight != -1 && treads.seqLeft != -1 && treads.seqRightRev != -1 && treads.seqLeftRev != -1 && treads.seqStand != -1)
    {
       SeqThread *u;
@@ -292,7 +292,7 @@ void Tank::setVehicleType(int id)
    def = findDef(id);
    ResourceManager *rm = getResourceManager(manager);
    hdr590 = rm->load(def->shapeName, true);
-   obj594 = new AimObj(&hdr590, rm);
+   obj594 = new ESShapeInstance(*(const Resource<TS::Shape> *)&hdr590, *rm);   // hdr590 keeps its stand-in type (GUESS layout); the retail ctor takes a Resource<TS::Shape> const &
    if (image)
       image->unk234 = obj594;
    flag20a = true;

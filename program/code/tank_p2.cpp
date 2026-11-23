@@ -40,7 +40,7 @@ Point3F Tank::getEyePosition()
 void Tank::getEyeTransform(TMat3F *out)
 {
    obj594->sub_61ffec(0);
-   obj594->sub_4bc124();
+   obj594->updateDetail();
    TMat3F node;
    node = obj594->xformAt(nodeIndex);
    TMat3F rm(*(EulerF *)&aimBlock, eyePos);
@@ -162,7 +162,7 @@ void Tank::initShapeNodes()
       for (int i = 0; i < hdr590->def->count; i++)
       {
          obj594->sub_61ffec(i);
-         obj594->sub_4bc124();
+         obj594->updateDetail();
       }
       int idx = obj594->shape->findNode("head0");
       ShapeNode *n = obj594->nodes[idx];

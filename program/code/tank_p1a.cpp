@@ -144,7 +144,7 @@ void Tank::aimStep()
    if (r)
    {
       obj594->flag44 = 1;
-      obj594->sub_4bc124();
+      obj594->updateDetail();
    }
    updateAimVector();
 }

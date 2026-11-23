@@ -4,7 +4,6 @@
 #include "Weapon.h"
 
 extern void reactorAttach(void *reactor, float *value, int zero, float a, float b);   // 0x54ce24 (GUESS 0.2)
-extern void updateEsPlugin(ESPluginInstance *s);   // 0x4bc124 (GUESS 0.2: refreshes the plugin's copy of the animation)
 extern void reactorDetach(void *reactor, float *value);                               // 0x54cea4 (GUESS 0.2)
 
 // 0x498494: runs the firing animation and the flash timer
@@ -25,7 +24,7 @@ void Weapon::update()
          else
             thread->AdvanceTime(dt);
          shapeInst->animateRoot();
-         updateEsPlugin(shapeInst);
+         shapeInst->updateDetail();
       }
       if (now >= flashEndTime)
       {

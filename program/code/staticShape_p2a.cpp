@@ -43,7 +43,7 @@ bool StaticShape::sub_453db8(SimQuery *q)
             }
          }
       }
-      shapeInst->sub_4bca18(ssAimTime);
+      shapeInst->setDetailScaleAll(ssAimTime);
       if (SimPlanet::shadows && flag670 && !IsEqual(ssShadowScale, 0.0f))
       {
          if (!image.shadowSettings.cacheProjection)

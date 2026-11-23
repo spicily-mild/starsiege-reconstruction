@@ -26,6 +26,7 @@ class ESShapeInstance : public TSShapeInstance
 {
 public:
    char padES[444 - 264];
+   void updateDetail();                  // 0x4bc124 (esShapeInstance.cpp; was the free updateEsPlugin)
 };
 class ESPluginInstance : public ESShapeInstance
 {

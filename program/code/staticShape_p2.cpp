@@ -237,7 +237,7 @@ bool StaticShape::sub_453db8(SimQuery *q)
             }
          }
       }
-      shapeInst->sub_4bca18(ssAimTime);
+      shapeInst->setDetailScaleAll(ssAimTime);
       if (SimPlanet::shadows && flag670 && !IsEqual(ssShadowScale, 0.0f))
       {
          if (!image.shadowSettings.cacheProjection)
@@ -348,14 +348,14 @@ void SSRenderImage::render(TS::RenderContext &rc)
    rc.getCamera()->pushTransform(transform);
    if (ssAimMode)
    {
-      owner->shapeInst->sub_4bc09c();
+      owner->shapeInst->pushCollisionDetail();
       owner->shapeInst->sub_4bc784(true);
    }
    else
    {
       int detail;
       if (owner->shapeInst == shape)
-         detail = owner->shapeInst->sub_4bca50(rc, -1, -1);
+         detail = owner->shapeInst->selectDetailAll(rc, -1, -1);
       else
          detail = shape->selectDetail(rc, -1, -1);
       if (detail == -1)
@@ -378,8 +378,8 @@ void SSRenderImage::render(TS::RenderContext &rc)
       drawShadow(rc);
    if (ssAimMode)
    {
-      owner->shapeInst->sub_4bc0e0();
-      owner->shapeInst->sub_4bc7c4();
+      owner->shapeInst->popCollisionDetail();
+      owner->shapeInst->useCurrentMats();
    }
    if (SimShape::getDrawShapeBBox() == true)
    {
