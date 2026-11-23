@@ -3737,3 +3737,9 @@ what had come in since and what that one missed. Everything below was measured o
   0x404fd0-0x4053d4 (literals start mid-dword), p7 sub_407854 (dynamic_cast type-descriptor communals break the relink),
   restoreTarget 0x404cc0 (identical once 2*pi is spelled 6.283185307179586: the agent's shorter literal, not BC5, gave ...2d1c).
   0x407a2c is a 50 B deleting destructor followed by 16 type descriptors, not a 1,480 B function. Names are guesses (report).
+- **Lead, the type-descriptor multiplier (WORK_PACKAGES §4a):** `scripts/xt_pins.py` prints a `communal_pins.txt` line for every `@$xt$`
+  descriptor an object defines, from the RTTI tpid (templates demangled: `%Vector$tpv%` -> `Vector<void *>`); gate 12 of 12 hand pins.
+  Test on SimCameraOrbit p7: without pins the relink fails with BSS -376 at 0x71d394 (BSS starts 376 B early, every swapped file in place,
+  p_scane/p_rastdc data zeroed); with p7's 9 pins the same, and .text 0x600 shorter: reverted. So the descriptors are not p7's cause;
+  the -376 is the joinDelegate row's symptom too. Cause open, for the toolchain owner (blockers.csv simCameraOrbit row).
+  restoreTarget: the agent's "BC5 rounds 2*pi" was the draft's short literal; bcc32 gives retail's bits for the full spelling.

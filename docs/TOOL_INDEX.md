@@ -174,6 +174,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py).
 - `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
+- `xt_pins.py`: Type-descriptor pins from the RTTI table
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
