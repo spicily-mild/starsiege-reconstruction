@@ -1,0 +1,55 @@
+{
+ "date": "2026-11-22",
+ "items": [
+  {
+   "name": "camwp",
+   "what": "the classes SimCameraWaypoint, SimCameraPathRep and SimCameraPathGroup",
+   "range": "0x48d53c-0x4909f8",
+   "limits": "0x48cea4-0x4909f8",
+   "brief": "work/briefs/SimCameraWaypoint.md",
+   "header": "simCameraWaypoint_p.h",
+   "stem": "simCameraWaypoint",
+   "facts": "The class run SimCameraFly (0x48b5a8-0x48d53c) precedes the range and is nobody's in this run: only its tail from 0x48cea4 is inside your limits, in case the file starts there. 82 functions, none above 524 B: several small classes with TaggedClass blocks, probably more than one 1999 file."
+  },
+  {
+   "name": "navm",
+   "what": "the classes ESNavMarker, ESNavMarkerEvent and Footprints (Footprints::Image)",
+   "range": "0x48840c-0x48b5a8",
+   "limits": "0x4882e8-0x48b5a8",
+   "brief": "work/briefs/ESNavMarker.md",
+   "header": "esNavMarker_p.h",
+   "stem": "esNavMarker",
+   "facts": "Probably three 1999 files: ESNavMarker from 0x48840c (TaggedClass block near 0x489994), ESNavMarkerEvent 0x489474-0x489974, Footprints 0x4899b8-0x48b4d0 (two functions above 1 KB, one of 3,684 B: leave that one for last). SimCameraFly starts at 0x48b5a8 (not yours)."
+  },
+  {
+   "name": "ppsc",
+   "what": "the class PlayerPacketStreamClient (with its Net descriptor and DummyScopeObject)",
+   "range": "0x419a80-0x41ab38",
+   "limits": "0x419a80-0x41b64c",
+   "brief": "work/briefs/PlayerPacketStreamClient.md",
+   "header": "playerPacketStream_p.h",
+   "stem": "playerPacketStream",
+   "facts": "The Tribes sibling is tribes/program/code/FearPlayerPSC.cpp (class PlayerPSC) with the base in tribes/darkstar/Sim/inc/netPacketStream.h. A vtable user of the class sits at 0x41b3ec, beyond the hint: the file probably reaches it. The Starsiege PlayerManager file starts at 0x41b64c (reconstructed in recon/program/code/PlayerManager_*.cpp; not yours). The OneShotScoper global list oneShotList (retail 0x71ee3c) is defined in the swapped recon/program/code/oneShotScoper.cpp (declaration in recon/include/oneShotScoper_p.h, declared as Vector<SimNetObject*>, name and type guesses); 0x41ab38 reads it: declare it extern with that exact name and type, do not define it."
+  },
+  {
+   "name": "joindel",
+   "what": "the class SimGui::JoinDelegate (the join-game screen) with GuiPhoneScrollList and GuiPlayerScrollList",
+   "range": "0x53542c-0x537ea8",
+   "limits": "0x53517c-0x538444",
+   "brief": "work/briefs/SimGui_JoinDelegate.md",
+   "header": "joinDelegate_p.h",
+   "stem": "joinDelegate",
+   "facts": "A GUI class file ends with nine 8-byte Responder thunks and a 252-byte block. The Recruit/Host delegate file lies before the range (a later run): 0x53517c-0x53542c is inside your limits only in case your file starts there. The 1999 GUI scripts in data/extract name the controls; the base class is in tribes/darkstar/SimGui/inc/simGuiDelegate.h, and the Tribes GUI classes tribes/program/code/FearGui*.cpp show the style of list and controller classes."
+  },
+  {
+   "name": "optdel",
+   "what": "the class SimGui::OptionsDelegate (the options screen)",
+   "range": "0x538444-0x53a82c",
+   "limits": "0x538444-0x53b188",
+   "brief": "work/briefs/SimGui_OptionsDelegate.md",
+   "header": "optionsDelegate_p.h",
+   "stem": "optionsDelegate",
+   "facts": "The constructor is at 0x538444 (first vtable user): the file probably starts there. A swapped file starts at 0x53b188. A GUI class file ends with nine 8-byte Responder thunks and a 252-byte block. Many preference names appear as strings: the 1999 scripts (grep $pref::) name the members."
+  }
+ ]
+}
