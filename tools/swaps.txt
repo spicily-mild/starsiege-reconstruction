@@ -542,6 +542,7 @@ recon/program/code/optionsDelegate_p5.cpp 53a35c 6e47f4
 recon/program/code/joinDelegate_p1.cpp 535400
 recon/program/code/joinDelegate_p2.cpp 535574
 recon/program/code/joinDelegate_p3.cpp 536da0
+recon/program/code/joinDelegate_p5.cpp 537aa4 6e3938
 recon/program/code/hostDelegate_p1.cpp 534df8 6e317c
 recon/program/code/hostDelegate_p2.cpp 532c30
 recon/program/code/waitRoomDelegate_p4.cpp 53de1c

@@ -3990,3 +3990,8 @@ what had come in since and what that one missed. Everything below was measured o
   dword-aligned. Survey of every report for the literal problem (owner: "Check if anything else about O3 held us back"): O3b can free
   joinDelegate addFromDialog + onDialogPop (782 B) and vehCust loadVehicleFile (286 B); sshape2 inspectRead/Write (5,581 B) is held by
   its literal run starting mid-dword (0x6ba3da), not by the header literals; the icdel tail by its DIFF functions.
+- **joinDelegate p5 (addFromDialog + onDialogPop, 782 B) by O3b; vehCust p4b refused by data order (lead, 2026-11-23).** p5 copies the
+  draft's include list (its ".sae .dtb .dtf", 15 B, are stripped: "IP:%s:%s" lands on retail 0x6e3938); isolated check 579 files ALL
+  CHECKS PASSED. vehCust p4b (loadVehicleFile, exact, literals at 0x6d9250 after O3b) fails the placement check together with p8c: in
+  retail a file's initialisers (p8c's 84-byte template, 0x6d9098) precede its literal pool, so a later part's data can lie before an
+  earlier part's; kept p8c, p4b in blockers.csv (trap for parts: data order must follow code order).

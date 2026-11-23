@@ -274,6 +274,7 @@ recon/program/code/hostDelegate_p1.cpp,hostDelegate_p1.obj,0x534df8,0x535314,0x6
 recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2
 recon/program/code/joinDelegate_p2.cpp,joinDelegate_p2.obj,0x535574,0x535b58,,,1
 recon/program/code/joinDelegate_p3.cpp,joinDelegate_p3.obj,0x536da0,0x536eac,,,1
+recon/program/code/joinDelegate_p5.cpp,joinDelegate_p5.obj,0x537aa4,0x537db8,0x6e3938,0x6e39a0,1
 recon/program/code/optionsDelegate_p3.cpp,optionsDelegate_p3.obj,0x53a164,0x53a190,,,1
 recon/program/code/optionsDelegate_p4.cpp,optionsDelegate_p4.obj,0x53a30c,0x53a35c,0x6e47d8,0x6e47f4,1
 recon/program/code/optionsDelegate_p5.cpp,optionsDelegate_p5.obj,0x53a35c,0x53a824,0x6e47f4,0x6e49f0,1
