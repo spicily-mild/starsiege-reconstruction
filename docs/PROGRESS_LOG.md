@@ -3975,3 +3975,12 @@ what had come in since and what that one missed. Everything below was measured o
   SimGui::Canvas and the GWCanvas pin is left out; (3) ALL CHECKS PASSED, 574 files. Ten pins kept (HudLayout and
   TaggedClass<HudLayout> descriptors and members). Lesson: a report's pin list is a hint; each pin that moves code is checked by
   the relink (the report's two GW pins came from a wrong cast).
+- **Quirk O3b: tail parts' leading header literals stripped by the delinker; hudManager p3/p5/p6 in the relink (lead, 2026-11-23).**
+  The GUI-tail blocker (tables/blockers.csv): a tail part compiled with the real GUI headers opens its _DATA with ".dtb .dtf .sae"
+  (unreferenced default-argument literals; retail holds them once, in the 1999 file's first part). p3 and p5 hold only those (old
+  rule O3 drops the segment); p6 holds ".sae" then its own referenced "simCanvas". New `omf_communal.strip_leading_literals`
+  (hooked in delink_retail.py after O3): strips such a run when retail's bytes at the part's _DATA address do not start with it and
+  nothing points into it; shifts data records, publics and code fixups into _DATA; keeps the dword padding as zeros (first run: one
+  byte 0x90 where retail has 0: ILINK32's gap fill). Gate: fired on none of the 574 swapped files; isolated run then the standard
+  `check_state --full`: ALL CHECKS PASSED, 577 files, 48.165% (from 48.100%). BORLAND_QUIRKS O3b. Replaces light private headers for
+  such tails (fewer stand-in declarations; the real headers stay).

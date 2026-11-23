@@ -243,7 +243,10 @@ recon/program/code/guiActionList_p4.cpp,guiActionList_p4.obj,0x5064fc,0x506534,,
 recon/program/code/guiScanXList.cpp,guiScanXList.obj,0x50702c,0x507e2c,0x6dbf84,0x6dc124,2
 recon/program/code/hudManager_p1.cpp,hudManager_p1.obj,0x508aa0,0x508e54,0x6dc274,0x6dc5c8,3
 recon/program/code/hudManager_p2.cpp,hudManager_p2.obj,0x508e54,0x508fb8,0x6dc5c8,0x6dc68c,1
+recon/program/code/hudManager_p3.cpp,hudManager_p3.obj,0x50926c,0x5093fc,,,1
 recon/program/code/hudManager_p4.cpp,hudManager_p4.obj,0x5094d4,0x509690,0x6dc6f4,0x6dc718,1
+recon/program/code/hudManager_p5.cpp,hudManager_p5.obj,0x509b18,0x509dfc,,,1
+recon/program/code/hudManager_p6.cpp,hudManager_p6.obj,0x509f6c,0x50a204,0x6dc758,0x6dc764,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1
 recon/twins/int/code/ActiveCtrl_50c780.cpp,ActiveCtrl_50c780.obj,0x50c780,0x50c7dc,,,1

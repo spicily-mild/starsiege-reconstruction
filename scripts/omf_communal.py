@@ -143,6 +143,101 @@ def strip_unreferenced_data(path, seg='_DATA'):
     assert si is not None
     return b''.join(out), bytes(gone)
 
+HEADER_LITERALS = (b'.dtb\0', b'.dtf\0', b'.sae\0', b'.bay\0')   # default-argument literals of grdBlock.h, grdFile.h, simAction.h, BayWatch
+
+def strip_leading_literals(path, retail_head, seg='_DATA'):
+    """Quirk O3b (docs/BORLAND_QUIRKS.md, 2026-11-23): a partial file (a TAIL part of a 1999 file) that includes the GUI headers gets
+    their unreferenced default-argument literals (".dtb" ".dtf" ".sae": HEADER_LITERALS) at the start of its _DATA, before its own
+    literals; in retail the 1999 file holds them once, at its first literal, owned by its first part. -> (new object bytes, stripped
+    bytes) when SEG starts with a run of HEADER_LITERALS that retail_head (retail's bytes at the part's _DATA address) does NOT start
+    with, and no public, fixup site or fixup target lies in that run; else None. Every later offset moves down by the run's length:
+    LEDATA offsets, the first record's fixup locations, public offsets, and the dword at every fixup site that targets SEG (Borland
+    keeps the target offset there; a fixup with an explicit displacement is refused).
+    Gate (2026-11-23): fired on none of the 574 swapped files; hudManager_p6 (5 B) then matched retail, ALL CHECKS PASSED 577 files."""
+    import obj_externs
+    lens, pubs = obj_externs.layout(path)
+    if not lens.get(seg): return None
+    data = open(path, 'rb').read()
+    # the segment's bytes, to measure the run
+    lnames = ['']; segnames = ['']; img = bytearray(lens[seg])
+    for t, b, _ in omf.records(data):
+        if t == 0x96:
+            k = 0
+            while k < len(b): n = b[k]; lnames.append(b[k + 1:k + 1 + n].decode('latin-1')); k += 1 + n
+        elif t in (0x98, 0x99):
+            k = 1 + (2 if t == 0x98 else 4); ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); segnames.append(lnames[ni])
+        elif t in (0xA0, 0xA1):
+            v, k = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; body = b[k + (4 if t == 0xA1 else 2):]
+                img[off:off + len(body)] = body
+    P = 0
+    while True:
+        h = next((x for x in HEADER_LITERALS if img[P:].startswith(x)), None)
+        if not h: break
+        P += len(h)
+    if not P or bytes(retail_head[:P]) == bytes(img[:P]): return None
+    if any(sn == seg and o < P for sn, o in pubs.values()): return None
+    fx = obj_externs.fixups(path)
+    if any(f[0] == seg and f[1] < P for f in fx): return None
+    if any(f[3] == 'seg' and f[4] == seg and f[5] < P for f in fx): return None
+    L = lens[seg]; pad = (-(L - P)) % 4 if L % 4 == 0 else 0   # keep the dword padding: the linker fills a gap with 0x90, retail has 0
+    out = []; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, seg name, seg index, offset, body(bytearray), trim, prefix bytes]
+    segnames2 = ['']; pend_fix = []                           # the FIXUPP records after the pending LEDATA, emitted after it
+    def flush():
+        nonlocal pend
+        if pend:
+            t, sn, sidx, off, body, trim, pre = pend
+            if sn == seg: off = off - P if off >= P else 0
+            out.append(omf.encode(t, pre + struct.pack('<I' if t == 0xA1 else '<H', off) + bytes(body)))
+            pend = None
+        out.extend(pend_fix); pend_fix.clear()
+    for t, b, _ in omf.records(data):
+        if t in (0x98, 0x99):
+            nseg += 1; w = 2 if t == 0x98 else 4; k = 1 + w
+            ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); segnames2.append(lnames[ni])
+            if lnames[ni] == seg:
+                si = nseg; ln = int.from_bytes(b[1:1 + w], 'little')
+                flush(); out.append(omf.encode(t, b[:1] + (ln - P + pad).to_bytes(w, 'little') + b[k:])); continue
+        if t in (0xA0, 0xA1):
+            flush()
+            v, k = _idx(b, 0); off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; body = bytearray(b[k + (4 if t == 0xA1 else 2):])
+            sn = segnames2[v] if v < len(segnames2) else None; trim = 0
+            if sn == seg and off < P:
+                trim = P - off; body = body[trim:]
+            pend = [t, sn, v, off, body, trim, b[:k]]
+            # remember the absolute offsets this record covers, for the fixups that follow
+            continue
+        if t in (0x9C, 0x9D):
+            items = omf.fixupp_items(b, t == 0x9D); new = []
+            for kind, v in items:
+                if kind == 'thread': new.append((kind, v)); continue
+                f = fx[k_fix]; k_fix += 1
+                m, lt, dofs, fd, frame_d, targ_d, disp = v
+                if pend and pend[5]: dofs -= pend[5]
+                if f[3] == 'seg' and f[4] == seg:
+                    if disp is not None: return None
+                    if pend is None: return None
+                    body = pend[4]; cur = struct.unpack_from('<I', body, dofs)[0]; struct.pack_into('<I', body, dofs, cur - P)
+                new.append((kind, (m, lt, dofs, fd, frame_d, targ_d, disp)))
+            (pend_fix if pend else out).append(omf.fixupp_encode(new, t == 0x9D)); continue
+        if t in (0x90, 0x91, 0xB6, 0xB7):
+            flush(); w = 4 if t & 1 else 2
+            g, k = _idx(b, 0); s, k = _idx(b, k)
+            if s == si:
+                nb = bytearray(b[:k])
+                while k < len(b):
+                    n = b[k]; nm = b[k:k + 1 + n]; k += 1 + n; o = int.from_bytes(b[k:k + w], 'little'); k += w
+                    ti, k2 = _idx(b, k); tb = b[k:k2]; k = k2
+                    nb += nm + (o - P).to_bytes(w, 'little') + tb
+                out.append(omf.encode(t, bytes(nb))); continue
+            out.append(omf.encode(t, b)); continue
+        if t in (0x8A, 0x8B) and pad: flush(); out.append(omf.ledata(si, L - P, bytes(pad)))   # before MODEND
+        flush(); out.append(omf.encode(t, b))
+    flush()
+    assert si is not None and k_fix == len(fx), (si, k_fix, len(fx))
+    return b''.join(out), bytes(img[:P])
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     import obj_externs
