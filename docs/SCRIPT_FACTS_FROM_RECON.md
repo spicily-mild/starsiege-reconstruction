@@ -346,5 +346,8 @@ raw retail code of the scoreboard control. Function names are guesses unless mar
 - **Limits of what goes to the client.** One row travels as one event of at most **800 bytes**: the cells one after another, each with its
   terminating 0; a cell that would pass 800 is dropped with every cell after it. Header texts travel in events of 400 bytes, as many as it
   takes. The text is sent as it is (any characters but NUL); whether the list draws a GUI format code inside a cell was not read.
-- **Not read (stop rule):** the row order and any sorting in the client's list (SimGui::GuiScoreList, 0x4fe7b8-0x4ff490); a test in the game
-  would answer it faster.
+- **Row order (read 2026-11-22, raw retail 0x4fe864):** the client's list (SimGui::GuiScoreList, one per column) is rebuilt from the
+  client's own player list **in that list's order**, which is the order the players were added on that client (join order).
+  **No sort**: none of GuiScoreList's functions (0x4fe7b8-0x4ff490) calls a sort or compares cells.
+  Team rows: with team play only the teams in play (a mask the client keeps), without it all four; a team row's name cell is the
+  team's name string. So a script cannot change the order, and sorting by a column does not exist in 1.000.
