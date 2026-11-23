@@ -14,7 +14,7 @@ File-loss risks come before tokens. An agent's token use shows only on the owner
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 578 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 16:38, 579 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-23 17:13, 579 swapped files): PASS, identical outside .reloc
 - from source: 579 files: 1336382 B = 48.17% of game code, 190389 B = 45.46% of game data from source
 - status table: functions: functional 67, lib 701, matching 7766, unstarted 6325
 - status table: BYTES matching: 1337204 of 2774280 reconstructable (48.200%); libraries (linked from the original .lib) 54008 B excluded
