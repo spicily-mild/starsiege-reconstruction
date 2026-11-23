@@ -105,7 +105,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `parse_function_list.py`: Parse the IDA function list exported as OpenOffice XHTML.
 - `parse_mission.py`: Parse a Starsiege .mis (Darkstar persistent object stream) into an object tree.
 - `parse_recording.py`: Split a Starsiege recording (.rec) into records.
-- `parse_recording2.py`: Walk a Starsiege .rec file (untimed / frame-stepped format), per the 1.004 code
+- `parse_recording2.py`: Walk a Starsiege .rec file (frame-stepped format; Starsiege files only, Tribes is reference), first read in the 1.004 code, checked against retail 1.000 (the 1.004 exe's recording tools are known to be broken, owner 2026-11-23; fi
 - `parse_save.py`: Parse a Starsiege campaign save (savedGames/<name>), per the 1.004 save writer 0x55B838.
 - `parse_src_classes.py`: Parse class declarations from a C++ tree
 - `pe_debugdir.py`: Print each PE file's debug directory entries
@@ -144,7 +144,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `split_verified.py`: File boundaries proven by the integration relink
 - `ssbits.py`: Minimal bit reader matching the game's BitStream
 - `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
-- `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour observed in the 1.004 exe).
+- `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour first read in the 1.004 exe, now checked against retail 1.000).
 - `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe
 - `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
 - `startup_anchors.py`: Startup-table anchors.

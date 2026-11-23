@@ -15,6 +15,9 @@ usage (repo root):
                                                             (with data_ref starts), second_tier.py, status_update.py; one line each
 Since 2026-11-22 the check also runs scripts/name_conflicts.py on the agent's objects: an UNRESOLVED-AFTER-SWAP line blocks --merge,
 TWO-NAMES lines that touch an added part are printed as warnings.
+After the lead has renamed the callers (a stand-in class -> the real one, 2026-11-23: five runs), the agent's objects in work/NAME are
+stale and --merge still refuses: add the lines to tools/swaps.txt by hand, run tools/check_state --full (it recompiles every file), and
+take `name_conflicts.py` with no arguments (the fresh work/m4 objects) as the answer: 0 UNRESOLVED-AFTER-SWAP.
 Why the check matters: port_file.py/parallel_wrap.py print `x2`/`x3`/`x30364` and 0/1 for a part whose bytes occur several
 times in retail (Herc/Tank/Flyer twins, getClass stubs, a 1-byte ret), and a status row longer than the function (a second start
 inside it) makes a plain funcdiff show a false difference (Herc::addForce 88 B in a 104-B row), as do float constants after a function

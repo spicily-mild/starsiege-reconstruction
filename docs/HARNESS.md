@@ -404,3 +404,12 @@ match the failure words too, or a failed run waits for ever.
 | StaticInterior fields | `scripts/mis_tool.py` (`"interior"`) | 333 of 333 retail nodes; 75 of 75 files still byte for byte through the writer |
 | parallel wrap-up | skill `parallel-run` §7 | `--post` before the recon commit; checks A/B/C; twin-copied cast targets can be wrong |
 | swap_bisect with SS_SWAPS | `recon/program/tools_ppsc/swap_bisect_ss.py` (agent ppsc) | not adopted yet: `scripts/swap_bisect.py` reads tools/swaps.txt only |
+
+## 2026-11-23 session (class runs, file tools)
+| what | where | note |
+|---|---|---|
+| stand-in rename after a class run | skill `starsiege-only` (When a function is stuck), `scripts/accept_run.py` docstring | five runs blocked by a caller's stand-in name; rename with a typedef, add the lines by hand, check_state --full + name_conflicts on work/m4 decide |
+| type-descriptor pins from RTTI | `scripts/xt_pins.py` | gate 12/12; pins are right by address, whether they help is the relink's word |
+| canonical vehicle streams | `scripts/mis_tool.py check` | a writer's gate must force the re-encode: the old round trip returned unchanged input and hid a cut stream (lab: Hercs not created); 994 .mis measured |
+| recordings, Starsiege only | `scripts/parse_recording2.py`, `scripts/ssnet.py` | kind 8, per-record control size, timed/Tribes refused, version reported; tables from the 1.000 exe; 55 of 56 Starsiege recordings |
+| Clickteam installers | cicdec 3.0.1 under Wine (docs/TOOLCHAIN.md "Third-party readers") | owner's OK per tool; own Wine prefix |

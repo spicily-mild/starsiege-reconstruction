@@ -402,3 +402,21 @@ contacts `Vector<Sensor::Blip>`, both names from the RTTI table); `aiTick` 0x47b
   take the client); put the client nearer than B; let the client lock on A (+1); move the client north against south (term 3, up to 2);
   put the client dead astern of A against abeam (term 2); change `orderFreq` (no effect expected); HoldPosition with an Attack order on the
   client (term 10, ×4). And: if a vehicle with no Pilot block fights, it got a pilot record from elsewhere (default table, ids 1-15).
+
+## 14. A vehicle's script class and its handlers; vehicle definitions at runtime (2026-11-23, S-016, R-038)
+Behaviour read from retail 1.000 code; [E] = read from the exe, not yet seen in the game.
+- **Script class.** The mission editor's "Script Class:" field (string tag IDCOMEDIT_ITG_CLASSNAME) is kept per vehicle and saved in
+  the vehicle's record in the `.mis` (inside the compressed vehicle data: a raw text search of the file does not find it). In the
+  retail missions 1,452 of 3,044 vehicle records carry one (HA1: `convoy`, `patrolA`, `patrolB`, `rebel`; HB1: `impPatrol1`-`5`;
+  CC1: `human`, `transport`). `mis_tool.py` shows and edits it as `script_class`.
+- **Handler lookup** for each of the 13 vehicle events (onAdd, onAttacked, onEnabled, onDisabled, onDestroyed, onArrived, onScan,
+  onSpot, onNewLeader, onNewTarget, onTargeted, onMessage, onAction): first `<object name>::vehicle::onX`, then
+  `<script class>::vehicle::onX`, then `vehicle::onX`; the first function that exists wins. Group names are never looked up: a
+  handler named after a group works because the vehicles in that group carry the group's name as their class. The names are
+  resolved when the vehicle is added and again whenever a mission has started (so renaming a vehicle later changes nothing until
+  then) [E].
+- **Vehicle definitions at runtime [E].** `newHerc(id, techBase)`, `newTank`, `newFlyer(id)` look the id up first: a new id makes a new
+  definition, an existing id is taken as it is, and the field commands after it (as in the `dat*.cs` files) edit that definition.
+  No check that the game is still loading was seen. Each process builds definitions from its own scripts. The lab tests this (R-038).
+- **Flyers** are defined by eleven datFlyer_*.cs scripts (ids 9, 18, 19, 91, 92, 93, 110, 111, 130, 131, 132); no shipped script
+  allows one to a player.
