@@ -1154,3 +1154,24 @@ addr,name,confidence,evidence
 0x4ff6f4,SimGui::GuiScoreBoardController::inspectRead,30,exact recon (recon/program/code/guiScoreList.cpp); guess from retail use
 0x4ff708,SimGui::GuiScoreBoardController::inspectWrite,30,exact recon (recon/program/code/guiScoreList.cpp); guess from retail use
 0x5286a8,SimGui::HudDlgScoreBoard::onAdd,30,exact recon (recon/program/code/simGuiHudScoreBoard_p1.cpp); guess from retail use
+0x4c4034,SimGui::GuiIRCView::GuiIRCView,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4078,SimGui::GuiIRCView::~GuiIRCView,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c40ac,SimGui::GuiIRCView::getMouseCursorTag,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c40b4,SimGui::GuiIRCView::onMouseMove,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c41b4,SimGui::GuiIRCView::onMouseDown,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4274,SimGui::GuiIRCView::onMouseLeave,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4294,SimGui::GuiIRCView::enable,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c429c,SimGui::GuiIRCView::parseEmbeddedCmds,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4624,SimGui::setFontSet,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4668,SimGui::GuiIRCView::addMessage,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c47d8,SimGui::GuiIRCView::clear,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c484c,SimGui::GuiIRCView::onWake,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4890,SimGui::GuiIRCView::onRemove,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c48a4,SimGui::GuiIRCView::onRender,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4948,SimGui::GuiIRCView::Message::Message,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4954,SimGui::GuiIRCView::Message::~Message,30,exact recon (recon/program/code/guiIRCView.cpp); guess from retail use
+0x4c4a30,SimGui::GuiIRCListBox::GuiIRCListBox,30,exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use
+0x4c4a80,SimGui::GuiIRCListBox::~GuiIRCListBox,30,exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use
+0x4c4b6c,SimGui::GuiIRCListBox::onRender,20,"draft, not exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use"
+0x4c4fe0,SimGui::GuiIRCPeopleListBox::onRightMouseUp,20,"draft, not exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use"
+0x4c53c8,SimGui::GuiIRCChannelListBox::onRightMouseUp,30,exact recon (recon/program/code/guiIRCListBox.cpp); guess from retail use

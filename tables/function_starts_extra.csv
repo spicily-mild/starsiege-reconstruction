@@ -453,6 +453,7 @@ addr,kind,confidence,evidence
 0x4c2bf4,data_ref,0.9,referenced from .data 0x6ce45c
 0x4c2ca8,data_ref,0.9,referenced from .data 0x6ce380
 0x4c4034,call_target,0.9,call at 0x4d0ae8
+0x4c4294,confirmed,1.0,@SimGui@GuiIRCView@enable$qqr4bool
 0x4c49e8,data_ref,0.9,referenced from .data 0x6cebcc
 0x4c49f0,data_ref,0.9,referenced from .data 0x6cebc8
 0x4c49f8,data_ref,0.9,referenced from .data 0x6cebc0
@@ -1443,3 +1444,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x4c4294,recon_reported,0.9,"GuiIRCView::enable(bool) 6 B (mov [eax+0x1c4],dl; ret): after onMouseLeave's ret at 0x4c4290 and padding; byte-exact in the swapped guiIRCView.cpp (ircview report 2026-11-23; retdis)"

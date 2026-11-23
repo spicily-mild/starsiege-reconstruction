@@ -2896,7 +2896,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4c40ac,8,,,,,,SimGui::GuiIRCView#40
 0x4c40b4,256,SimGui::GuiIRCView::onMouseDown,carried:vtable-override,80,0x4c8658,gap [size 192/256],SimGui::GuiIRCView#53
 0x4c41b4,192,,,,,,SimGui::GuiIRCView#54
-0x4c4274,40,,,,,,SimGui::GuiIRCView#57
+0x4c4274,32,,,,,,SimGui::GuiIRCView#57
+0x4c4294,0,,start:extra,,,,
 0x4c429c,904,FGIRCView::parseEmbeddedCmds,carried:string-anchor,80,0x4c8740,strings,
 0x4c4624,68,,,,,,
 0x4c4668,368,,,,,,

@@ -3957,3 +3957,14 @@ what had come in since and what that one missed. Everything below was measured o
   install 75 of 75 pass; all 1,080 .mis held: 891 SAME, 3 OTHER ENCODER, 0 SHORT, 186 not missions. (Read from the code afterwards, all in the relink: LZHuffman::getBit refills while <= 8 bits are
   buffered; BlockRStream::read sets STRM_EOS past the block; Tank::read/Herc::read return ReadError on a bad status and
   Persistent::Base::load deletes the object: a SHORT vehicle is dropped silently.) SCRIPT_FACTS §14: the lab's script-class confirmations.
+- **Class run ircview: GuiIRCView whole file swapped (lead + one sonnet matcher, 2026-11-23).** Found by the lead: retail
+  SimGui::GuiIRCView is Tribes FearGui::FGIRCView (`FearGuiIRCView.cpp`) under Starsiege's name, so file A was a back-port, not
+  Starsiege-only work. File A `guiIRCView.cpp` 0x4c4034-0x4c4a30 (data 0x6ce864): 16 of 16 functions exact, 2,390 B; accept_run all
+  100%; `check_state --full` ALL CHECKS PASSED, 572 files, 48.053% (from 47.961%). Retail 1.000 lacks Tribes' $ConnectedToServer
+  tests, onPreRender/ghosting/last-read pointer and addMessage's scroll-to-bottom; its scripts name simCanvas (Tribes MainWindow); five
+  differences_1999 rows. The agent found enable(bool) at 0x4c4294 (6 B; start row) and that 0x4c4624 is the free function the swapped
+  HUD chat files call SimGui::setFontSet (the first relink failed on the name until then). File B `guiIRCListBox.cpp` 0x4c4a30-0x4c5768
+  (GuiIRCListBox, People, Channel; names guesses 0.3): 4 exact, PeopleListBox::onRightMouseUp `functional` (lead re-check: -S
+  identical), GuiIRCListBox::onRender 0x4c4b74 DIFF (-S 94%: Point2I stack temporaries, a stack temp before the Resource unlock) at the
+  stop rule; no part can be cut (the ctor emits the vtable): blockers.csv row, about 1.9 KB waiting. Trap: the agent idled 40 min
+  "waiting for the permuter" until messaged (matcher page: foreground with a timeout now).

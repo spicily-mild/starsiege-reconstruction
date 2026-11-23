@@ -101,7 +101,6 @@ addr,size,source,file,symbol
 0x4bfc44,23,twin,job11,J11E4bfc44::processEvent
 0x4c0c7c,49,twin,job10,J10D4c0c7c::J10D4c0c7c
 0x4c285c,23,twin,job08,GuiIRCJoinControl_g::processEvent
-0x4c4890,19,twin,job09,SimGui::GuiIRCView::onRemove
 0x4c4fb0,36,twin,left2,HostilitiesChangedEvent::unpack (really a void helper: base init + 3 zero stores)
 0x4d6550,19,twin,job12,J12C4::paint
 0x4d6860,40,twin,small01,GuiProfilePack::onMouseMove
