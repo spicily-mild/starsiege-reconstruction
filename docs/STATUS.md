@@ -4,7 +4,7 @@ Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default
 `tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
 This session (PROGRESS_LOG "thirty-first session"): `class_queue.py` fixed (type-descriptor block, Herc float row); R-038 parts 1-3 and
 R-032 (b) recorded; R-039..R-047 proposed to the lab; ActionCoordinator: 17 functions swapped, quirk C70; 48.200% -> 48.280%.
-Before it (thirtieth): third review; token measure; share-freely rule; L-011 answered.
+Before it (thirtieth): third review, token measure, L-011.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit, and the context is the cost** (measured: reading the conversation again on every request was 61% to 81% of the last five long sessions).
@@ -31,7 +31,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 0. **X1 requests of the other three** (open ones: `session_start.py`). FIRST (skill `inbox-intake`; seen 2026-11-23, NOT imported or marked; the archive was still
    writing): **A-009** (our Nightfall vol table again with `sha256` and `vol_sha256`), **A-010** (`iso_bin.py` with 512-byte blocks; `iscab.py`
    fails on one cabinet; a reader for SZDD `.DL_`/`.EX_` and IS3 `.Z`?), the A-007 picks (`picks/a007/`, 2,615 files: `pe_triage.py` on each Dynamix exe), R-026 answered final
-   (`picks/r026/`, 17 files: read, close), the lab's new `LAB_NOTES.md` and FINDINGS. Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), the proposals R-039..R-047.
+   (`picks/r026/`, 17 files: read, close), the lab's new `LAB_NOTES.md` and FINDINGS. Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
    Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
