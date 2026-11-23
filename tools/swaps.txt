@@ -545,3 +545,4 @@ recon/program/code/simCameraOrbit_p3.cpp 4053d4
 recon/program/code/simCameraOrbit_p4.cpp 4055c8
 recon/program/code/simCameraOrbit_p5.cpp 4064c0
 recon/program/code/simCameraOrbit_p6.cpp 406a30
+recon/program/code/simCameraOrbit_p7.cpp 407854

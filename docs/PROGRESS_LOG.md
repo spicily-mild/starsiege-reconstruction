@@ -3743,3 +3743,11 @@ what had come in since and what that one missed. Everything below was measured o
   p_scane/p_rastdc data zeroed); with p7's 9 pins the same, and .text 0x600 shorter: reverted. So the descriptors are not p7's cause;
   the -376 is the joinDelegate row's symptom too. Cause open, for the toolchain owner (blockers.csv simCameraOrbit row).
   restoreTarget: the agent's "BC5 rounds 2*pi" was the draft's short literal; bcc32 gives retail's bits for the full spelling.
+- **bss376 (toolchain agent):** the "BSS -376 at 0x71d394" of failing relinks was a triage artefact: relink_triage.py / anchor_shift.py
+  used a hard-coded BSS base 0x71d21c, the map header says 0x71d394; both now read the section starts from the map and follow SS_WORK.
+  p7's real causes: an unused communal copy of ~SimNetObject laid out at 0x4078e0 (+52) although a later delinked part exports it, and
+  the name: 18 swapped objects reference 0x407854 as findObject(SimManager*, SimObjectId, SimContainer*) (Tribes simTemplates.cpp
+  instantiates findObject<SimContainer>). Delinker: exported-communal rule (DELINK.md; 2 drops on the 537 list, 3 with p7; SS_NO_LOOSE=1
+  off). Lead: sub_407854 renamed findObject in 9 recon files; p7 swapped; check_state --full ALL CHECKS PASSED, 538 files.
+- restoreTarget 0x404cc0: retail casts to SimMovement (descriptor 0x4075e8), not Vehicle; funcdiff normalised it (cheap item §4a).
+  p8 exact with a light header (simCameraOrbit_t.h) but its literal ends mid-dword: waits on processEvent.

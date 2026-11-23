@@ -14,7 +14,7 @@ Reads <dir>/failures, <dir>/prep.log, <dir>/all.log and the relink map. Prints, 
 import os, re, sys, subprocess, bisect
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)   # per-agent work folder (HARNESS: parallel agents)
-RRR = os.environ.get('SS_RELINK', 'work/retail_relink').rstrip('/')   # relink output folder (per agent when SS_WORK is set)
+RRR = os.environ.get('SS_RELINK', M4R + '/relink' if M4R != 'work/m4' else 'work/retail_relink').rstrip('/')   # as tools/check_state
 arg = sys.argv[1:]
 def opt(name, default):
     return arg[arg.index(name) + 1] if name in arg else default
@@ -45,7 +45,7 @@ for g in sorted(set(re.findall(r'Error processing module .*?(\w+\.OBJ)', '\n'.jo
     big = []
     try:
         sys.path.insert(0, ROOT + '/scripts'); import omf
-        f = ROOT + '/work/retail_relink/' + g.lower()
+        f = ROOT + '/' + RRR + '/' + g.lower()
         big = sorted({'%#x: %d B' % (t, len(b) + 1) for t, b, _ in omf.records(open(f, 'rb').read()) if len(b) + 1 >= 0x8000})
     except Exception as e: big = ['(could not read %s: %r)' % (g, e)]
     print('  %s: records of 32768 B or more: %s' % (g, ', '.join(big) or 'none'))
@@ -83,7 +83,7 @@ def _pe(path):
         return b''
     return rd
 import glob
-exes = [f for f in glob.glob(ROOT + '/work/retail_relink/*.exe') + glob.glob(ROOT + '/work/retail_relink/*.EXE')]
+exes = [f for f in glob.glob(ROOT + '/' + RRR + '/*.exe') + glob.glob(ROOT + '/' + RRR + '/*.EXE')]
 if vs and not ok and exes and swaps:
     ra, rb = _pe(ROOT + '/data/builds/Starsiege_1000_retail.exe'), _pe(exes[0]); shown = 0
     for t0, t1, nm, d0, d1 in sorted(swaps):
@@ -105,7 +105,10 @@ for l in ss[:6]: print('  ' + l[:200])
 last = re.match(r'last swap at its retail address: (\S+)', ss[0]) if ss else None
 
 print('== 4 anchors: steps in the shift (new shift, change, retail address, swapped files in the span before it)')
-base = {'0001': 0x401000, '0002': 0x6b4000, '0003': 0x71d21c}; sec = {'0001': 'text', '0002': 'data', '0003': 'bss'}
+# section starts from the map's own header (2026-11-23: a fixed .bss base 0x71d21c, 376 B below the real 0x71d394, made every
+# BSS anchor of every failing relink look shifted by -376 at 0x71d394)
+base = {m.group(1): int(m.group(2), 16) for m in re.finditer(r'^ (000[123]):([0-9A-F]{8}) [0-9A-F]+H ', mp, re.M)}
+base = {k: base.get(k, v) for k, v in {'0001': 0x401000, '0002': 0x6b4000, '0003': 0x71d394}.items()}; sec = {'0001': 'text', '0002': 'data', '0003': 'bss'}
 anc = {}
 for m in re.finditer(r'^\s*(000[123]):([0-9A-F]{8})\s+anc_([0-9a-f]+)\s*$', mp, re.M):
     off = int(m.group(2), 16); a = off if off >= 0x400000 else base[m.group(1)] + off

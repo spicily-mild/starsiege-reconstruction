@@ -175,6 +175,24 @@ page are objects and give file boundaries) was **disproved on 2026-11-17**: only
 **`.reloc` order solved in practice (2026-11-17, `scripts/reloc_pages.py`, `scripts/reloc_sim.py`):** every page that lies fully inside swapped-in recon files has retail's order exactly (17 of 17); fully delinked pages mostly do not (77 of 669). ILINK32 is deterministic and rebuilds retail's order from the real compiler objects, so the order difference is a property of the delinked stand-ins and shrinks as files swap in (the integration relink already differs in 4,870 fewer `.reloc` bytes than the plain relink: 115,143 vs 120,013). Partial model of the rule, from the delinked objects (holds exactly on 397 of 656 fully known pages): within a page, entries are grouped by fixup target (external symbols first, then segment targets in ascending SEGDEF index), input order inside a group; the order of the external groups and the extra splits of a group (e.g. page 0x403000: segment 1 in two blocks, no OMF field differs, split points not evenly spaced) are not explained. Consequences: no `.reloc` rewrite is needed for files from source; the delinked remainder can get a documented post-link `.reloc` rewrite (the entry set is identical); and a fully covered page whose order differs flags a recon file whose fixup targets differ from the 1999 object.
 Run test: the relinked exe reaches the main menu under Wine like retail (2026-11-17, `STATUS.md`). Not yet done: per-TU objects (stage 4), the original `.res` ordering/flags (the rebuilt `.rsrc` matches).
 
+## Exported-communal rule and the "BSS -376" artefact (2026-11-23, simCameraOrbit_p7)
+- **"BSS -376 at 0x71d394" was a triage artefact.** `scripts/relink_triage.py` and `scripts/anchor_shift.py` turned map offsets of section
+  0003 into addresses with a fixed base 0x71d21c, 376 B below the real `.bss` start 0x71d394 (the map header). Every failing relink showed
+  every BSS anchor "at -376"; passing relinks are not triaged, so it was never seen to be constant. Both now read the section starts from
+  the map header; triage also follows `SS_WORK` for the relink folder as `tools/check_state` does (it read `work/retail_relink/` before).
+  The joinDelegate blocker and the earlier InputConfig note quoting the same -376 should be re-triaged.
+- **p7's real failure: two communal/naming causes, +52 B each.** (1) p7 (`findObject<SimContainer>`, 50 B) defines `~SimNetObject`
+  without keeping or calling it; the delinked part after it exports that name (retail 0x407a2c), but ILINK32 lays out the swapped
+  object's copy anyway (the map shows both publics) and code after 0x4078e0 moved +52. (2) p7 named the function
+  `sub_407854(SimManager*, int, SimContainer*)`; 18 swapped objects reference retail 0x407854 as `@findObject$qqrp10SimManageruip12SimContainer`
+  (Tribes `simTemplates.cpp`: `template SimContainer* findObject(SimManager*, SimObjectId, SimContainer*);`). With 0x407854 inside a swap
+  nobody exports that name, so staticShape_p1e/p1g's own copy was laid out at 0x451adc (+52). Recon fix: the function is `findObject`.
+- **Exported-communal rule (`delink_retail.py`, after the pins block):** drop from a swap each communal it is the first swap to define,
+  neither keeps nor references, and whose name a delinked part LATER in link order exports outside every swapped range. 2 drops on the
+  537-swap list, 3 with p7. `SS_NO_LOOSE=1` turns it off. Tried and rejected: every unkept, unreferenced communal other swaps name (3,607
+  drops) and every exported name (3,982): ILINK32 crashes (`Assertion failed: lsegs [seg] at "IMPORT.CPP", line 1565`); without "later"
+  (79 drops) tank_p3e's kept descriptor of `TaggedClass<Tank>` came out empty (-104 B; cause not known).
+
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by
   unresolved externals)? If not, the libs must be given as explicit object lists.

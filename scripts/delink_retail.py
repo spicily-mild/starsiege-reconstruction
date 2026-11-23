@@ -271,8 +271,9 @@ def prep_swap(sobj, pl):
     own = lambda a: tlo <= a < thi or (dlo is not None and dlo <= a < dhi) or (blo is not None and blo <= a < bhi)
     if blo is not None: cb = blo
     found = {n: v for n, v in found.items() if n not in pl}
+    refd = set(found)                                                    # names its own fixups (code, data, kept communals) use
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
-    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, outside=dict(outside), blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
+    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, outside=dict(outside), refd=refd, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
         os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
     return swap
@@ -350,7 +351,6 @@ if os.environ.get('DROP_ONLY'):                                         # debugg
     drop_from = {o: ns for o, ns in drop_from.items() if os.path.basename(o)[:-4] == os.environ['DROP_ONLY']}
 for w in swaps:                                                         # outside-communal rule (prep_swap): the object's copy goes, retail's stays
     if w['outside']: drop_from[w['obj']] |= set(w['outside'])
-for o, ns in drop_from.items(): print('communals dropped from %s (a later swap keeps them or retail has them outside it): %s' % (os.path.basename(o), sorted(ns)))
 for w in swaps: publics.update(w['newpub'])
 # Communal pins (tools/communal_pins.txt: NAME ADDR): communals whose retail copy lies in a delinked part, exported there by name, so the
 # linker uses that copy and discards the swapped objects' communal copies. Needed when a swapped object's communal references them only
@@ -367,6 +367,28 @@ if os.path.exists(ROOT + '/tools/communal_pins.txt'):
             # not keep it in its own range: its references then resolve to the delinked copy, as in the 1999 link.
             for w in swaps:
                 if f_[0] in w['defines'] and f_[0] not in w['kept']: drop_from[w['obj']].add(f_[0])
+# Exported-communal rule (2026-11-23, simCameraOrbit_p7; generalises the later-communal rule to every name the delinked parts export):
+# a swapped object's communal copy is laid out even when a delinked part exports the same name as a public (both appear in the map; the
+# references take one of them). p7 (findObject<SimContainer>, 50 B) defines ~SimNetObject without keeping it; the delinked part after
+# it exports ~SimNetObject at 0x407a2c, yet p7's copy was laid out at 0x4078e0 and moved all code after it by +52. Rule: drop from every
+# swap each communal it is the first swap to define, neither keeps nor references itself, and whose name a delinked part LATER in link
+# order exports (outside every swapped range; an earlier public already wins). Without "later" (79 drops on the 537-swap list) tank_p3e
+# lost 104 B: its kept descriptor of TaggedClass<Tank> came out empty (cause not known; the drops of @$xt$ names are the suspects). A broad first try
+# (every communal not kept and not referenced by its object that other swaps name: 3,607 drops) crashed ILINK32 (IMPORT.CPP 1565).
+# SS_NO_LOOSE=1 turns the rule off.
+if swaps and not os.environ.get('SS_NO_LOOSE'):
+    loose_n = 0; inswap = lambda a: any(v['tlo'] <= a < v['thi'] or (v['dlo'] is not None and v['dlo'] <= a < v['dhi']) for v in swaps)
+    earlier = set()                                                    # only where this swap is the first definer (others: an earlier copy wins)
+    for w in swaps:
+        loose = {n for n in set(w['defines']) - set(w['kept']) - set(w['outside']) - w['refd'] - earlier - drop_from.get(w['obj'], set())
+                 if n in publics and publics[n] >= w['thi'] and not inswap(publics[n])}
+        earlier |= set(w['defines'])
+        if loose:
+            drop_from[w['obj']] |= loose; loose_n += len(loose)
+            print('exported-communal rule: %s defines %s; the delinked parts export them: dropped' % (os.path.basename(w['obj']), ', '.join('%s %#x' % (n, publics[n]) for n in sorted(loose)[:8]) + (' ... %d more' % (len(loose) - 8) if len(loose) > 8 else '')))
+    print('exported-communal rule: %d communal definitions dropped' % loose_n)
+for o, ns in drop_from.items():
+    print('communals dropped from %s (a later swap keeps them, retail has them outside it, or loose): %s' % (os.path.basename(o), sorted(ns)[:12] + (['... %d more' % (len(ns) - 12)] if len(ns) > 12 else [])))
 if swaps:
     # one boundary pair per swap and section: (lo, next) of its contribution, or a single point when it has none (the startup-record guess,
     # clamped between its neighbours so the chunks stay in order)
