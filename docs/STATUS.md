@@ -3,7 +3,7 @@
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
 This session (PROGRESS_LOG "thirty-first session"): `class_queue.py` fixed (type-descriptor block, Herc float row); R-038 parts 1-3 and
-R-032 (b) recorded; R-039..R-047 proposed to the lab (owner's word); ActionCoordinator file: 17 functions swapped (p1 head, p4-p7), quirk C70; 48.200% -> 48.280%.
+R-032 (b) recorded; R-039..R-047 proposed to the lab; ActionCoordinator: 17 functions swapped, quirk C70; 48.200% -> 48.280%.
 Before it (thirtieth): third review; token measure; share-freely rule; L-011 answered.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
@@ -28,11 +28,12 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then (2026-11-23: a Python segfault in prep, the re-run passed). Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`, never cut since 2026-11-23). The drops of 2026-11-23 are read and marked. Open with the lab: R-018, R-020, R-029,
-   R-031 (a), R-033, R-038 (4), and the proposals R-039..R-047 (answers correct `SCRIPT_FACTS` §13, §14, §16). Ours to work out: why a shortened Tank record is created and a shortened
-   Herc record is not (§14, R-032 (b)). L-007: container, vehicles and the classes already run are done (`MIS_FORMAT.md`); the other classes (SimTrigger ...) and the traces setChannel,
-   isSafe, whole-squad order come with their class runs. A-007: `pe_triage.py` on each Dynamix exe as the picks land.
-   Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011. A finding another project may need: a note, sent without asking (owner, 2026-11-23).
+0. **X1 requests of the other three** (open ones: `session_start.py`). FIRST (skill `inbox-intake`; seen 2026-11-23, NOT imported or marked; the archive was still
+   writing): **A-009** (our Nightfall vol table again with `sha256` and `vol_sha256`), **A-010** (`iso_bin.py` with 512-byte blocks; `iscab.py`
+   fails on one cabinet; a reader for SZDD `.DL_`/`.EX_` and IS3 `.Z`?), the A-007 picks (`picks/a007/`, 2,615 files: `pe_triage.py` on each Dynamix exe), R-026 answered final
+   (`picks/r026/`, 17 files: read, close), the lab's new `LAB_NOTES.md` and FINDINGS. Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), the proposals R-039..R-047.
+   Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
+   Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
    `class_queue.py`, `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). What is done, per file: `tables/class_runs.csv`; what waits: `tables/blockers.csv`.
