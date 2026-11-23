@@ -13,7 +13,12 @@ mkdir -p "$OUT"
 STAMP=$(date +%Y%m%d_%H%M)
 for repo in . recon; do
   name=$( [ "$repo" = . ] && echo starsiege || echo recon )
-  git -C "$repo" bundle create "$OUT/${name}_$STAMP.bundle" --all 2>/dev/null
+  # set -e ended the script silently here once (2026-11-23: a bit-flipped loose object); say why and how to repair
+  if ! git -C "$repo" bundle create "$OUT/${name}_$STAMP.bundle" --all 2>"$OUT/.${name}_bundle_err"; then
+    echo "BACKUP FAILED for $name:"; cat "$OUT/.${name}_bundle_err"; rm -f "$OUT/${name}_$STAMP.bundle"
+    echo "run git -C $repo fsck --full; a corrupt object can be taken back from the last good bundle (PROGRESS_LOG 2026-11-23)"; exit 1
+  fi
+  rm -f "$OUT/.${name}_bundle_err"
   git -C "$repo" bundle verify "$OUT/${name}_$STAMP.bundle" >/dev/null 2>&1 || { echo "verify failed: $name"; exit 1; }
   prev=$(ls -1t "$OUT"/${name}_[0-9]*_[0-9]*.bundle | sed -n 2p)      # the bundle before this one: is it still what was written?
   if [ -n "$prev" ] && [ -f "$prev.sha256" ] && [ "$(sha256sum "$prev" | cut -d' ' -f1)" != "$(cut -d' ' -f1 "$prev.sha256")" ]; then
