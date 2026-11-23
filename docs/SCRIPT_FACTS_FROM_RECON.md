@@ -316,3 +316,35 @@ Connection protocol (server answers a client's connect request; "es3a" is the 4-
   (xref: 0 hits): it is reached from a table or a script handler of another file.
 - gotMasterServer: the master's first packet carries its newest version string in the message of the day; a newer one shows the "newer version" priority message,
   and the rest of the message (after the 10-byte version) is shown with "Message of the day from <master>".
+
+## 12. The scoreboard: where its rows come from (2026-11-22, for the lab's L-009)
+Read from the reconstructed PlayerManager functions (retail 1.000; each byte-exact or `functional`, `tables/functional.csv`) and the
+raw retail code of the scoreboard control. Function names are guesses unless marked.
+- **`serverInitScoreBoard()`** (ESBasePlugin case at 0x4b0bc8): only with the server focused ("focus server first") and a player manager
+  ("could not locate player manager on server"); it runs the same routine as the player manager's own start (0x41c03c, called from its
+  onAdd). That routine clears the board, then reads `$ScoreBoard::PlayerColumnHeader1`, `2`, ... until one is empty or unset, **at most 49**
+  columns, and copies the header texts (so they are read **once, at that call**; a later change of a header needs another call). Team
+  columns `$ScoreBoard::TeamColumnHeaderN` the same way, **only when team play is on** (a flag the server takes from `$server::TeamPlay`; that link is a guess, 0.6). Then it sends the headers to every client.
+  The `...ColumnFunctionN` names are **not** read there: they are read again each time the scores are polled (below), so a script may
+  change which function fills a column without re-initialising.
+- **`serverResetScores()`** (0x4b0bf2, same two checks): sets every player row's kills and deaths to 0 (0x41d98c). It does not touch
+  the column texts.
+- **Rows.** A player row is one entry in the player manager's client list. On the server that list grows only in 0x41cd88, the routine
+  that also calls `player::onAdd` and runs `motd.cs`, and its only caller is the connection handler (ESCSDelegate::onConnectionRequested,
+  call at 0x45cd19); on a client it grows only from the server's player-add event. **So only a connected client is a row: no AI vehicle,
+  pilot or made-up player can get one, and no script command adds one.** A row's label is the client's name (and squad) as given when it
+  connected; no command found renames it (the console command list has none for a player's name). Team rows are always exactly **four**,
+  for the team ids 1, 2, 4, 8 (a table of four in the exe); a fifth team cannot have a row. What a script can do: put an AI's figures into a
+  **column** of a real row or a team row (the column function gets the player id or team id and returns any text).
+- **When the column functions run.** The client's scoreboard control, each time it is drawn, asks the server for scores **at most once a
+  second** (0x4ff490: 1.0 s since its last request); joining asks once more with the headers. On that request the server polls the board
+  (0x41c5e4), **at most once per sim time stamp**: for every player row and every player column it reads `$ScoreBoard::PlayerColumnFunctionN`
+  (N = column, from 1) and, when it is set, evaluates `fn(playerId);`; for every team row and team column `fn(teamId);` with the ids above.
+  An empty or unset function name gives an empty cell. A changed text (compared without case) marks the row; only marked rows are sent,
+  to the client that asked. **So the functions run while someone has the board open, once a second per asking client at most, and on
+  the server only.** Also at mission end every client is sent the scores once.
+- **Limits of what goes to the client.** One row travels as one event of at most **800 bytes**: the cells one after another, each with its
+  terminating 0; a cell that would pass 800 is dropped with every cell after it. Header texts travel in events of 400 bytes, as many as it
+  takes. The text is sent as it is (any characters but NUL); whether the list draws a GUI format code inside a cell was not read.
+- **Not read (stop rule):** the row order and any sorting in the client's list (SimGui::GuiScoreList, 0x4fe7b8-0x4ff490); a test in the game
+  would answer it faster.

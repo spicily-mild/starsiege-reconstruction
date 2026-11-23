@@ -3678,3 +3678,11 @@ what had come in since and what that one missed. Everything below was measured o
   `SCRIPT_FACTS` §11 (connect packet, rejections, accept reply, query and ping packets; the community ping layout agrees, the code adds
   the 0xfd header and the counts). Lead's slip the same hour: a stray `git reset --soft HEAD~1` undid the AFTER_RECONSTRUCTION commit;
   its change was still staged and was committed again (59b5991), nothing lost.
+
+## 2026-11-22, twenty-seventh session: requests S-011 and L-009 answered
+- S-011 (scripting): `tables/cs_command_reference_retail.csv` re-joined (`cs_reference_join.py`) from the scripting project's current
+  reference and the lab's rebuilt sweep; exactly the two rows asked (`CollisionDetail`, `missionEndConditionMet`) went `unknown` -> `known`.
+- L-009 (lab, the owner's scoreboard concept P1): `SCRIPT_FACTS` §12, read from the reconstructed PlayerManager score functions
+  (0x41c03c, 0x41c248, 0x41c340, 0x41c5e4, 0x41cd88, 0x41d98c, all `functional`) and raw retail 0x4ff490 (the client control asks at
+  most once a second), 0x4b0bc8/0x4b0bf2 (the two commands). Answer to (2): not possible, a row is a connected client; AI only as a
+  column's text. Not read: row order and sorting in GuiScoreList (stop rule). Exported, `RESULT: OK`.
