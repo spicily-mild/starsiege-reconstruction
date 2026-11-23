@@ -1,9 +1,11 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-23, end of the twenty-eighth session: ten class runs, the file tools made solid, exchange; 571 files). The owner: "We will be collaborating with the other projects next."**
-Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 571 files,
-identical to retail outside `.reloc` (last full check after the score run; nothing that compiles changed since). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
-This session (PROGRESS_LOG 2026-11-23): class runs SimCameraOrbit, ShieldState, Navigation, ESShapeInstance, GuiActionList, GuiActiveArray/List, RecordingController, GuiScanXList, GuiServerInfo, GuiScoreList (46.707% -> 47.961%; five needed a stand-in rename by the lead: skill starsiege-only); bss376 toolchain fix; joinDelegate p4 parked (pinned vtable crashes ILINK32 in M4).
-File tools (owner): mis_tool vehicle re-encode fixed + canonical check; build_vehicle_config 88/88 + 44 mission Flyers; recording reader Starsiege-only on 1.000 tables, 55 of 56 recordings (RECORDING_FORMAT.md). After the restart (XMP off): every check clean (PROGRESS_LOG). R-032 closed (`mis_tool.py check`: SAME / OTHER ENCODER / SHORT). Exchange: S-016, A-008 answered; requests R-033..R-038 out (lab: re-runs, recordings, runtime vehicles; archive: speedruns, recorder fixes, 4gb, flyer mods).
+**State (2026-11-23, end of the twenty-ninth session: restart re-check, R-032 closed, GuiIRCView, hudManager p1-p6, quirk O3b; 579 files).**
+Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
+`tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
+This session (PROGRESS_LOG 2026-11-23, after the restart): every repo and today's file re-checked clean (fsck, HEAD blobs, bundles, downloads, Nightfall 1,005/1,005); R-032 closed
+(`mis_tool.py check` SAME / OTHER ENCODER / SHORT, read-ahead from the code); class run ircview (GuiIRCView whole, Tribes FearGuiIRCView back-port); hudManager p1/p2 (pins,
+a cast fixed); quirk O3b (delinker strips a tail part's header literals: hudManager p3/p5/p6, vehCust p8c, joinDelegate p5). 47.961% -> 48.200%.
+Earlier the same day (twenty-eighth session): ten class runs, file tools (mis_tool, build_vehicle_config, recording reader); exchange S-016, A-008 answered, R-033..R-038 out.
 Carried over: C++Builder 3 (`C:\CB3`) is the second oracle (`scripts/probes/source_check.py`): simVolumetric, simGuiFancyList and SaveGame's stuck functions are source, not compiler state (blockers.csv).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
@@ -12,12 +14,12 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 578 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 16:26, 579 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-23 16:38, 579 swapped files): PASS, identical outside .reloc
 - from source: 579 files: 1336382 B = 48.17% of game code, 190389 B = 45.46% of game data from source
 - status table: functions: functional 67, lib 701, matching 7766, unstarted 6325
 - status table: BYTES matching: 1337204 of 2774280 reconstructable (48.200%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 280 functions, 78008 B; twins (same shape) 80 functions, 4258 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 279 functions, 77820 B; twins (same shape) 79 functions, 4235 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -34,14 +36,13 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    what waits: `tables/blockers.csv`. Done 2026-11-23: SimCameraOrbit in part (camorb, p1-p7), ShieldState (shield: 35 of 38 swapped, 3 functional), Navigation in part (nav: 11 of 30 swapped, 1,532 B; 5 more exact). ESShapeInstance (esshape: 14 of 25 swapped, 1,442 B, after the lead renamed AimObj to ESShapeInstance), GuiActionList (actlist: 21 of 26 swapped, 6,783 B, after the BindingList_g and twin onKeyRepeat renames), GuiActiveArray+GuiActiveList (actarr: 25 of 31 swapped, 3,226 B), RecordingController (recctl: whole file, 4 of 4), GuiScanXList (scanx: whole file, 14 of 14, 3,511 B), GuiServerInfoController + GuiServerInfoList (srvinfo: 17 of 18 swapped, two files), GuiScoreList+GuiScoreBoardController (score: whole file, 19 of 19). Done 2026-11-22: StaticInterior, the camera waypoint, nav-marker, PlayerPacketStreamClient files and the GUI screens
    Join, Options, Recruit/Host, WaitRoom, InputConfig, HudManager (file B), VehCust, each in part. Done 2026-11-23 (after the restart): GuiIRCView whole file (ircview: back-port of Tribes FearGuiIRCView.cpp, 16 of 16, 2,390 B); GuiIRCListBox waits on onRender (blockers.csv). hudManager p1/p2 swapped (10 pins, a cast fixed); p3/p5/p6 by the new quirk O3b (delinker strips a tail part's leading header literals). O3b also freed vehCust p8c and joinDelegate p5 (579 files, 48.200%); the literal blocker is done (survey in PROGRESS_LOG). Next: the queue after a
    look at their bounds; later or blocked: the Herc float file 0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
-2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves: hudManager p1/p2 pins (about 12), the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
+2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
    `applyList`), simVolumetric and simGuiFancyList (source matters by `scripts/probes/source_check.py`: test every spelling against retail AND the 5.3 pre-releases). toolPlugin is closed (`functional`). A stuck function: skill "When a function is stuck".
 3. **TW twin integration:** paused as separate runs (28 B per class-A run); twins go in through class runs (brief "Twin code").
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
 5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them. Multipliers now: the class_queue mislabels;
-   tail parts of GUI files get ".dtb .dtf .sae" from the shared GUI headers (a light header per file, optionsDelegate_t.h style, or a delinker rule:
-   about 1.8 KB exact waits on it); type-descriptor pins straight from the RTTI table (find_pins finds them by bytes only). T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
+   (GUI tail literals: done 2026-11-23, quirk O3b); type-descriptor pins straight from the RTTI table (find_pins finds them by bytes only). T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
 6. **Z1 end state** when the owner says so. Filler: B3 back-ports (one Tribes file left: MainPlayerManager).
 
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.

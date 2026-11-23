@@ -413,3 +413,15 @@ match the failure words too, or a failed run waits for ever.
 | canonical vehicle streams | `scripts/mis_tool.py check` | a writer's gate must force the re-encode: the old round trip returned unchanged input and hid a cut stream (lab: Hercs not created); 994 .mis measured |
 | recordings, Starsiege only | `scripts/parse_recording2.py`, `scripts/ssnet.py` | kind 8, per-record control size, timed/Tribes refused, version reported; tables from the 1.000 exe; 55 of 56 Starsiege recordings |
 | Clickteam installers | cicdec 3.0.1 under Wine (docs/TOOLCHAIN.md "Third-party readers") | owner's OK per tool; own Wine prefix |
+
+## 2026-11-23 session after the restart (lead): tools made or changed
+- `scripts/omf_communal.py strip_leading_literals` + `_blank_trailing_literals`, hooked in `delink_retail.py` after O3 (quirk O3b):
+  a tail part's unreferenced header literals (`.dtb .dtf .sae .bay`) are stripped (leading; the padding to an aligned initialiser goes
+  too) or blanked (trailing) where retail's bytes at the part's _DATA address lack them; `O3b:` lines in prep.log. Gate in the docstring
+  (fired on none of 574 swapped files; p6, p8c, joinDelegate p5 then passed). Light private headers are no longer needed for that.
+- `scripts/probes/o3b_test.py`: what O3b does to one object before a relink (3 of 3 predictions matched).
+- `scripts/mis_tool.py check`: verdicts SAME / OTHER ENCODER / SHORT; `vehicle_reader_need` (the game's LZH read-ahead, from the code:
+  LZHuffman::getBit, BlockRStream EOS, Tank/Herc::read ReadError). `scripts/lzh_decode.py lzh_decode(stats=)` gives the bits used.
+- Isolated full checks for the lead: `SS_WORK=work/<name> SS_SWAPS=work/<name>/swaps.txt tools/check_state --full` tests a swaps change
+  without touching tools/swaps.txt (used for every O3b part; promote with cp, then the standard check).
+- Trap (matcher page): an agent that ends its turn "waiting for" a background permuter is not woken; foreground with a timeout.

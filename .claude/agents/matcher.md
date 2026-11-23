@@ -64,6 +64,9 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   objects (a `StopWatch` for a Tribes `Timer`) block the swap later: use the Tribes class.
 - **Default-argument literals come from headers** (`.dtb` grdBlock.h, `.dtf` grdFile.h, `.sae` simAction.h, in that order): a part
   that must reproduce them includes those headers before the class header (C38).
+  A TAIL part (not the 1999 file's first part) needs NO light header for them any more: the delinker strips or blanks them where
+  retail has none (quirk O3b, 2026-11-23; `O3b:` lines in prep.log). But a part's data must follow code order: a later part whose data
+  lies before an earlier part's in retail (a file's initialisers precede its literal pool) cannot be a part (vehCust p4b/p8c).
 - **Before a function goes to the stop rule, run the permuter once** (no tokens, minutes of compile):
   `.venv/bin/python -I scripts/cpp_permuter.py FILE "Class::func(" '@Class@func$' 0xADDR`. It counts as one of the two rounds. It
   finds condition shapes, branch order, chains and declaration order; it does not move register-only differences (`-S` 100%):

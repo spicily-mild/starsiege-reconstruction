@@ -123,7 +123,6 @@ addr,size,source,file,symbol
 0x4ef544,180,recon,vehCustController,@SimGui@GuiVehCustController@setNameText$qqrpxc
 0x4f0824,217,recon,vehCustController,@SimGui@GuiVehCustController@selectVehicle$qqrpxc
 0x4f0f54,174,recon,vehCustController,@SimGui@GuiVehCustController@initVehicleSave$qqrv
-0x4f1004,188,recon,vehCustController,@SimGui@GuiVehCustController@saveEditFieldFocus$qqrv
 0x4f7804,330,recon,simGuiFancyList,@SimGui@GuiFancyList@$bctr$qqrv
 0x4f7950,238,recon,simGuiFancyList,@SimGui@GuiFancyList@onAdd$qqrv
 0x4f7a40,32,recon,simGuiFancyList,@SimGui@GuiFancyList@onRemove$qqrv
@@ -176,7 +175,6 @@ addr,size,source,file,symbol
 0x5014b4,19,twin,job04,Canvas::resize
 0x503780,51,twin,job10,J10A503780::J10A503780
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
-0x509d90,23,twin,job11,J11E509d90::processEvent
 0x50b36c,29,twin,job08,BitmapCtrl_g::onAdd
 0x50b8a0,52,twin,left2,FileRStream::FileRStream
 0x50d6a4,18,twin,job04,SimLight::processEvent

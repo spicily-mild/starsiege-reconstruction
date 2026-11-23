@@ -127,3 +127,6 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - `absolute references with no symbol: N` in `all.log` with `relocation entries: same set False`: references from delinked code into a
   swapped object's BSS (fixed 2026-11-19 in `prep_swap`: BSS publics added after placement). If it reappears, find the target with
   the `miss at` lines and check that the owning swapped object makes that address a public.
+- Parts of one file: their `_DATA` must lie in the same order as their code. Borland puts a file's initialised data (array templates such
+  as `char text[81] = ""`) before its literal pool, so a later function's template can precede an earlier one's literals; then the
+  placement check fails with `data at X overlaps or precedes Y` (vehCustController p8c 0x6d9098 vs p4b 0x6d9250, 2026-11-23): keep one.
