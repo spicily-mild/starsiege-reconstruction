@@ -1,0 +1,131 @@
+@@ old
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   RectI view(0, 0, parent->extent.x - 1, parent->extent.y);
+   RectI cell(Point2I(cellWidth * col + position.x, cellHeight * row + position.y), Point2I(cellWidth, cellHeight));
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+
+@@ pts
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   Point2I ul(0, 0);
+   Point2I lr(parent->extent.x - 1, parent->extent.y);
+   RectI view(ul, lr);
+   Point2I ul2(cellWidth * col + position.x, cellHeight * row + position.y);
+   Point2I sz(cellWidth, cellHeight);
+   RectI cell(ul2, sz);
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+
+@@ set
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   RectI view;
+   view.upperL.set(0, 0);
+   view.lowerR.set(parent->extent.x - 1, parent->extent.y);
+   RectI cell;
+   cell.upperL.set(cellWidth * col + position.x, cellHeight * row + position.y);
+   cell.lowerR.set(cellWidth, cellHeight);
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+
+@@ mixed
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   RectI view(Point2I(0, 0), Point2I(parent->extent.x - 1, parent->extent.y));
+   RectI cell(Point2I(cellWidth * col + position.x, cellHeight * row + position.y), Point2I(cellWidth, cellHeight));
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+
+@@ ptrs
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   Point2I vl(parent->extent.x - 1, parent->extent.y);
+   RectI view(Point2I(0, 0), vl);
+   Point2I cp(cellWidth * col + position.x, cellHeight * row + position.y);
+   Point2I cs(cellWidth, cellHeight);
+   RectI cell(cp, cs);
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+

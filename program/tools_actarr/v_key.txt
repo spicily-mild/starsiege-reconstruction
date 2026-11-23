@@ -1,0 +1,434 @@
+@@ old
+// 0x4f677c (slot 51; Responder vtable thunk 0x4f6f20)
+void GuiActiveArray::onKeyDown(const Event &event)
+{
+   bool flag = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_LEFT:
+      case DIK_UP:
+      case DIK_RIGHT:
+      case DIK_DOWN:
+         break;
+      case DIK_TAB:
+         flag = true;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (flag)
+   {
+      if (event.modifier & SI_SHIFT)
+      {
+         for (iterator i = begin(); i < end(); i++)
+         {
+            Control *c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabPrev();
+      }
+      else
+      {
+         for (iterator i = end() - 1; i >= begin(); i--)
+         {
+            Control *c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabNext();
+      }
+   }
+   else
+   {
+      Point2I cell = findCell(dynamic_cast<Control *>(root->getFirstResponder()));
+      flag = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         Control *c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+
+@@ A
+// 0x4f677c (slot 51; Responder vtable thunk 0x4f6f20)
+void GuiActiveArray::onKeyDown(const Event &event)
+{
+   iterator i;
+   Control *c;
+   bool flag = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_LEFT:
+      case DIK_UP:
+      case DIK_RIGHT:
+      case DIK_DOWN:
+         break;
+      case DIK_TAB:
+         flag = true;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (flag)
+   {
+      if (event.modifier & SI_SHIFT)
+      {
+         for (i = begin(); i < end(); i++)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabPrev();
+      }
+      else
+      {
+         for (i = end() - 1; i >= begin(); i--)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabNext();
+      }
+   }
+   else
+   {
+      Point2I cell = findCell(dynamic_cast<Control *>(root->getFirstResponder()));
+      flag = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+
+@@ B
+// 0x4f677c (slot 51; Responder vtable thunk 0x4f6f20)
+void GuiActiveArray::onKeyDown(const Event &event)
+{
+   bool flag = false;
+   Control *c;
+   iterator i;
+   switch (event.diKeyCode)
+   {
+      case DIK_LEFT:
+      case DIK_UP:
+      case DIK_RIGHT:
+      case DIK_DOWN:
+         break;
+      case DIK_TAB:
+         flag = true;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (flag)
+   {
+      if (event.modifier & SI_SHIFT)
+      {
+         for (i = begin(); i < end(); i++)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabPrev();
+      }
+      else
+      {
+         for (i = end() - 1; i >= begin(); i--)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabNext();
+      }
+   }
+   else
+   {
+      Point2I cell = findCell(dynamic_cast<Control *>(root->getFirstResponder()));
+      flag = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+
+@@ C
+// 0x4f677c (slot 51; Responder vtable thunk 0x4f6f20)
+void GuiActiveArray::onKeyDown(const Event &event)
+{
+   Control *c;
+   iterator i;
+   bool flag = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_LEFT:
+      case DIK_UP:
+      case DIK_RIGHT:
+      case DIK_DOWN:
+         break;
+      case DIK_TAB:
+         flag = true;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (flag)
+   {
+      if (event.modifier & SI_SHIFT)
+      {
+         for (i = begin(); i < end(); i++)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabPrev();
+      }
+      else
+      {
+         for (i = end() - 1; i >= begin(); i--)
+         {
+            c = static_cast<Control *>(*i);
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+               break;
+         }
+         root->tabNext();
+      }
+   }
+   else
+   {
+      Point2I cell = findCell(dynamic_cast<Control *>(root->getFirstResponder()));
+      flag = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+

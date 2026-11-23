@@ -1,0 +1,104 @@
+@@ old
+// 0x4f73dc
+void GuiActiveList::scrollTo(Control *ctrl)
+{
+   if (size() != 0)
+   {
+      int index = 0;
+      iterator i;
+      for (i = begin(); i < end(); i++, index++)
+         if (*i == ctrl)
+            break;
+      RectI view(0, 0, parent->extent.x - 1, parent->extent.y - 1);
+      if (orientation == 1)
+      {
+         Int32 bottom = ends[index] + position.y;
+         Int32 top = starts[index] + position.y;
+         if (top < view.upperL.y)
+            position.y += view.upperL.y - top;
+         if (bottom > view.lowerR.y)
+            position.y += view.lowerR.y - bottom;
+      }
+      else
+      {
+         Int32 right = ends[index] + position.x;
+         Int32 left = starts[index] + position.x;
+         if (left < view.upperL.x)
+            position.x += view.upperL.x - left;
+         if (right > view.lowerR.x)
+            position.x += view.lowerR.x - right;
+      }
+      resize(position, extent);
+   }
+}
+
+@@ v1
+// 0x4f73dc
+void GuiActiveList::scrollTo(Control *ctrl)
+{
+   if (size() != 0)
+   {
+      int index = 0;
+      iterator i;
+      for (i = begin(); i < end(); i++, index++)
+         if (*i == ctrl)
+            break;
+      RectI view(0, 0, parent->extent.x - 1, parent->extent.y - 1);
+      if (orientation == 1)
+      {
+         Int32 top = starts[index] + position.y;
+         Int32 bottom = ends[index] + position.y;
+         if (top < view.upperL.y)
+            position.y += view.upperL.y - top;
+         if (bottom > view.lowerR.y)
+            position.y += view.lowerR.y - bottom;
+      }
+      else
+      {
+         Int32 left = starts[index] + position.x;
+         Int32 right = ends[index] + position.x;
+         if (left < view.upperL.x)
+            position.x += view.upperL.x - left;
+         if (right > view.lowerR.x)
+            position.x += view.lowerR.x - right;
+      }
+      resize(position, extent);
+   }
+}
+
+@@ v2
+// 0x4f73dc
+void GuiActiveList::scrollTo(Control *ctrl)
+{
+   if (size() != 0)
+   {
+      int index = 0;
+      iterator i;
+      for (i = begin(); i < end(); i++, index++)
+         if (*i == ctrl)
+            break;
+      RectI view(0, 0, parent->extent.x - 1, parent->extent.y - 1);
+      if (orientation == 1)
+      {
+         Int32 top, bottom;
+         bottom = ends[index] + position.y;
+         top = starts[index] + position.y;
+         if (top < view.upperL.y)
+            position.y += view.upperL.y - top;
+         if (bottom > view.lowerR.y)
+            position.y += view.lowerR.y - bottom;
+      }
+      else
+      {
+         Int32 left, right;
+         right = ends[index] + position.x;
+         left = starts[index] + position.x;
+         if (left < view.upperL.x)
+            position.x += view.upperL.x - left;
+         if (right > view.lowerR.x)
+            position.x += view.lowerR.x - right;
+      }
+      resize(position, extent);
+   }
+}
+

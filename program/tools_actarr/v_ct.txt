@@ -1,0 +1,13 @@
+@@ old
+   gap.set(5, 10);
+   autoAction = false;
+@@ zero
+   gap.set(5, 10);
+   autoAction = 0;
+@@ true0
+   gap.set(5, 10);
+   autoAction = FALSE;
+@@ ret
+   gap.set(5, 10);
+   autoAction = false;
+   return;

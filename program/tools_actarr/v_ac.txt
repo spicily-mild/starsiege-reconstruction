@@ -1,0 +1,31 @@
+@@ old
+   Int32 pos;
+   if (ends.size() != 0)
+      pos = ends.last() + 1;
+   else
+      pos = 0;
+   Int32 end;
+@@ a
+   Int32 pos, end;
+   if (ends.size() != 0)
+      pos = ends.last() + 1;
+   else
+      pos = 0;
+@@ b
+   Int32 end;
+   Int32 pos;
+   if (ends.size() != 0)
+      pos = ends.last() + 1;
+   else
+      pos = 0;
+@@ c
+   Int32 pos = 0;
+   if (ends.size() != 0)
+      pos = ends.last() + 1;
+   Int32 end;
+@@ d
+   Int32 pos = ends.size() != 0 ? ends.last() + 1 : 0;
+   Int32 end;
+@@ e
+   Int32 pos = ends.size() ? ends.last() + 1 : 0;
+   Int32 end;

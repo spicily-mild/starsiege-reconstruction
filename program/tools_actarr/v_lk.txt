@@ -1,0 +1,438 @@
+@@ old
+// 0x4f7098 (slot 51; Responder vtable thunk 0x4f77fc)
+void GuiActiveList::onKeyDown(const Event &event)
+{
+   iterator i;
+   Control *c;
+   Control *current;
+   bool prev = false;
+   bool next = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_DOWN:
+         next = orientation == 0;
+         break;
+      case DIK_UP:
+         prev = orientation == 0;
+         break;
+      case DIK_LEFT:
+         prev = orientation == 1;
+         break;
+      case DIK_RIGHT:
+         next = orientation == 1;
+         break;
+      case DIK_TAB:
+         prev = (event.modifier & SI_SHIFT) != 0;
+         next = !prev;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (prev)
+   {
+      for (i = begin(); i < end(); i++)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabPrev();
+   }
+   else if (next)
+   {
+      for (i = end() - 1; i >= begin(); i--)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabNext();
+   }
+   else
+   {
+      for (i = begin(); i < end(); i++)
+         if (static_cast<Control *>(*i) == root->getFirstResponder())
+            break;
+      current = static_cast<Control *>(root->getFirstResponder());
+      prev = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            prev = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            prev = true;
+            i = end() - 1;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(root->getFirstResponder());
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+      }
+      while (!prev);
+      root->makeFirstResponder(current);
+      if (root->getFirstResponder() == current)
+      {
+         ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(root->getFirstResponder());
+         if (active)
+            active->onAction();
+         scrollTo(current);
+      }
+   }
+}
+
+@@ A
+// 0x4f7098 (slot 51; Responder vtable thunk 0x4f77fc)
+void GuiActiveList::onKeyDown(const Event &event)
+{
+   iterator i;
+   Control *c;
+   Control *current;
+   bool prev = false;
+   bool next = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_DOWN:
+         next = orientation == 0;
+         break;
+      case DIK_UP:
+         prev = orientation == 0;
+         break;
+      case DIK_LEFT:
+         prev = orientation == 1;
+         break;
+      case DIK_RIGHT:
+         next = orientation == 1;
+         break;
+      case DIK_TAB:
+         prev = (event.modifier & SI_SHIFT) != 0;
+         next = !prev;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (prev)
+   {
+      for (i = begin(); i < end(); i++)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabPrev();
+   }
+   else if (next)
+   {
+      for (i = end() - 1; i >= begin(); i--)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabNext();
+   }
+   else
+   {
+      for (i = begin(); i < end(); i++)
+         if (static_cast<Control *>(*i) == root->getFirstResponder())
+            break;
+      current = static_cast<Control *>(root->getFirstResponder());
+      bool edge = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            edge = true;
+            i = end() - 1;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+      }
+      while (!edge);
+      root->makeFirstResponder(current);
+      if (root->getFirstResponder() == current)
+      {
+         ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(current);
+         if (active)
+            active->onAction();
+         scrollTo(current);
+      }
+   }
+}
+
+@@ B
+// 0x4f7098 (slot 51; Responder vtable thunk 0x4f77fc)
+void GuiActiveList::onKeyDown(const Event &event)
+{
+   bool prev = false;
+   bool next = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_DOWN:
+         next = orientation == 0;
+         break;
+      case DIK_UP:
+         prev = orientation == 0;
+         break;
+      case DIK_LEFT:
+         prev = orientation == 1;
+         break;
+      case DIK_RIGHT:
+         next = orientation == 1;
+         break;
+      case DIK_TAB:
+         prev = (event.modifier & SI_SHIFT) != 0;
+         next = !prev;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (prev)
+   {
+      for (iterator i = begin(); i < end(); i++)
+      {
+         Control *c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabPrev();
+   }
+   else if (next)
+   {
+      for (iterator i = end() - 1; i >= begin(); i--)
+      {
+         Control *c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabNext();
+   }
+   else
+   {
+      iterator i;
+      for (i = begin(); i < end(); i++)
+         if (static_cast<Control *>(*i) == root->getFirstResponder())
+            break;
+      Control *current = static_cast<Control *>(root->getFirstResponder());
+      bool edge = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            edge = true;
+            i = end() - 1;
+         }
+         Control *c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+      }
+      while (!edge);
+      root->makeFirstResponder(current);
+      if (root->getFirstResponder() == current)
+      {
+         ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(current);
+         if (active)
+            active->onAction();
+         scrollTo(current);
+      }
+   }
+}
+
+@@ C
+// 0x4f7098 (slot 51; Responder vtable thunk 0x4f77fc)
+void GuiActiveList::onKeyDown(const Event &event)
+{
+   Control *c;
+   iterator i;
+   Control *current;
+   bool prev = false;
+   bool next = false;
+   switch (event.diKeyCode)
+   {
+      case DIK_DOWN:
+         next = orientation == 0;
+         break;
+      case DIK_UP:
+         prev = orientation == 0;
+         break;
+      case DIK_LEFT:
+         prev = orientation == 1;
+         break;
+      case DIK_RIGHT:
+         next = orientation == 1;
+         break;
+      case DIK_TAB:
+         prev = (event.modifier & SI_SHIFT) != 0;
+         next = !prev;
+         break;
+      default:
+         Responder::onKeyDown(event);
+   }
+   if (prev)
+   {
+      for (i = begin(); i < end(); i++)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabPrev();
+   }
+   else if (next)
+   {
+      for (i = end() - 1; i >= begin(); i--)
+      {
+         c = static_cast<Control *>(*i);
+         root->makeFirstResponder(c);
+         if (root->getFirstResponder() == c)
+            break;
+      }
+      root->tabNext();
+   }
+   else
+   {
+      for (i = begin(); i < end(); i++)
+         if (static_cast<Control *>(*i) == root->getFirstResponder())
+            break;
+      current = static_cast<Control *>(root->getFirstResponder());
+      bool edge = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            edge = true;
+            i = end() - 1;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+      }
+      while (!edge);
+      root->makeFirstResponder(current);
+      if (root->getFirstResponder() == current)
+      {
+         ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(current);
+         if (active)
+            active->onAction();
+         scrollTo(current);
+      }
+   }
+}
+

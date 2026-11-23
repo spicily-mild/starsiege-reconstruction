@@ -1,0 +1,35 @@
+@@ old
+   if (old)
+   {
+      cells[cell.y][cell.x].obj = obj;
+@@ objstmt
+   if (old)
+   {
+      cells[cell.y][cell.x].obj;
+      cells[cell.y][cell.x].obj = obj;
+@@ addr
+   if (old)
+   {
+      &cells[cell.y][cell.x];
+      cells[cell.y][cell.x].obj = obj;
+@@ fixedstmt
+   if (old)
+   {
+      cells[cell.y][cell.x].fixed;
+      cells[cell.y][cell.x].obj = obj;
+@@ cellcopy
+   if (old)
+   {
+      Cell tmp = cells[cell.y][cell.x];
+      cells[cell.y][cell.x].obj = obj;
+@@ rowptr
+   if (old)
+   {
+      Cell *rowp = cells[cell.y];
+      cells[cell.y][cell.x].obj = obj;
+@@ two
+   if (old)
+   {
+      cells[cell.y];
+      cell.x;
+      cells[cell.y][cell.x].obj = obj;

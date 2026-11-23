@@ -1,0 +1,77 @@
+@@ old
+   bool found = false;
+   int row = 0;
+   int col = 0;
+   do
+   {
+      for (col = 0; col < numCols; col++)
+         if (!cells[row][col].obj)
+         {
+            found = true;
+            break;
+         }
+      if (found)
+         break;
+      row++;
+   }
+   while (row < 256);
+@@ for
+   bool found = false;
+   int row, col = 0;
+   for (row = 0; row < 256; row++)
+   {
+      for (col = 0; col < numCols; col++)
+         if (!cells[row][col].obj)
+         {
+            found = true;
+            break;
+         }
+      if (found)
+         break;
+   }
+@@ for2
+   bool found = false;
+   int row, col;
+   for (row = 0; row < 256 && !found; row++)
+      for (col = 0; col < numCols; col++)
+         if (!cells[row][col].obj)
+         {
+            found = true;
+            break;
+         }
+@@ dowhile2
+   bool found = false;
+   int row = 0;
+   int col;
+   do
+   {
+      for (col = 0; col < numCols; col++)
+         if (!cells[row][col].obj)
+         {
+            found = true;
+            break;
+         }
+      if (found)
+         break;
+      row++;
+   }
+   while (row < 256);
+@@ ptr
+   bool found = false;
+   int row = 0;
+   int col = 0;
+   Cell *p = cells[0];
+   do
+   {
+      for (col = 0; col < numCols; col++)
+         if (!p[col].obj)
+         {
+            found = true;
+            break;
+         }
+      if (found)
+         break;
+      row++;
+      p += 4;
+   }
+   while (row < 256);

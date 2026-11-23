@@ -1,0 +1,236 @@
+@@ old
+      flag = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+
+@@ ifchain
+      flag = false;
+      do
+      {
+         if (event.diKeyCode == DIK_UP)
+            cell.y--;
+         else if (event.diKeyCode == DIK_LEFT)
+            cell.x--;
+         else if (event.diKeyCode == DIK_RIGHT)
+            cell.x++;
+         else if (event.diKeyCode == DIK_DOWN)
+            cell.y++;
+         else
+            return;
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+      }
+      while (!flag);
+   }
+}
+
+@@ whiletrue
+      flag = false;
+      for (;;)
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_UP:
+               cell.y--;
+               break;
+            case DIK_LEFT:
+               cell.x--;
+               break;
+            case DIK_RIGHT:
+               cell.x++;
+               break;
+            case DIK_DOWN:
+               cell.y++;
+               break;
+            default:
+               return;
+         }
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+         if (flag)
+            break;
+      }
+   }
+}
+
+@@ both
+      flag = false;
+      for (;;)
+      {
+         if (event.diKeyCode == DIK_UP)
+            cell.y--;
+         else if (event.diKeyCode == DIK_LEFT)
+            cell.x--;
+         else if (event.diKeyCode == DIK_RIGHT)
+            cell.x++;
+         else if (event.diKeyCode == DIK_DOWN)
+            cell.y++;
+         else
+            return;
+         if (cell.x < 0)
+         {
+            cell.x = 0;
+            flag = true;
+         }
+         if (cell.x >= numCols)
+         {
+            cell.x = numCols - 1;
+            flag = true;
+         }
+         if (cell.y < 0)
+         {
+            cell.y = 0;
+            flag = true;
+         }
+         if (cell.y >= 256)
+         {
+            cell.y = 255;
+            flag = true;
+         }
+         c = dynamic_cast<Control *>(cells[cell.y][cell.x].obj);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               if (autoAction)
+               {
+                  ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+                  if (active)
+                     active->onAction();
+               }
+               scrollTo(cell.x, cell.y);
+               return;
+            }
+         }
+         if (flag)
+            break;
+      }
+   }
+}
+

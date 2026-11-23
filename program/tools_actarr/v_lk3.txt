@@ -1,0 +1,109 @@
+@@ old
+      bool edge = false;
+      do
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            i = end() - 1;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+      }
+      while (!edge);
+      root->makeFirstResponder(current);
+      if (root->getFirstResponder() == current)
+      {
+         ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);        // retail casts the loop's last control, not current
+         if (active)
+            active->onAction();
+         scrollTo(current);
+      }
+   }
+}
+
+@@ forret
+      bool edge = false;
+      for (;;)
+      {
+         switch (event.diKeyCode)
+         {
+            case DIK_DOWN:
+            case DIK_RIGHT:
+               i++;
+               break;
+            case DIK_UP:
+            case DIK_LEFT:
+               i--;
+               break;
+            default:
+               return;
+         }
+         if (i < begin())
+         {
+            edge = true;
+            i = begin();
+         }
+         if (i >= end())
+         {
+            i = end() - 1;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+         if (c && c->isVisible())
+         {
+            root->makeFirstResponder(c);
+            if (root->getFirstResponder() == c)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);
+               if (active)
+                  active->onAction();
+               scrollTo(c);
+               return;
+            }
+         }
+         if (edge)
+         {
+            root->makeFirstResponder(current);
+            if (root->getFirstResponder() == current)
+            {
+               ActiveCtrl *active = dynamic_cast<ActiveCtrl *>(c);        // retail casts the loop's last control, not current
+               if (active)
+                  active->onAction();
+               scrollTo(current);
+            }
+            return;
+         }
+      }
+   }
+}
+

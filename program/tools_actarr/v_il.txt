@@ -1,0 +1,9 @@
+@@ old
+   orientation = vertical != 0;
+@@ tern
+   orientation = vertical ? 1 : 0;
+@@ if
+   if (vertical)
+      orientation = 1;
+   else
+      orientation = 0;

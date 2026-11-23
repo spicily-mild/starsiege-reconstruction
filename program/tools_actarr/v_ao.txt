@@ -1,0 +1,86 @@
+@@ old
+// 0x4f6564
+SimObject *GuiActiveArray::addObject(SimObject *obj, Point2I cell)
+{
+   SimObject *result = Parent::addObject(obj);
+   SimObject *old = cells[cell.y][cell.x].obj;
+   if (old)
+   {
+      cells[cell.y][cell.x].obj;
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+      placeInFirstFree(old);
+   }
+   else
+   {
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+   }
+   layoutCell(cell);
+   return result;
+}
+
+@@ base
+// 0x4f6564
+SimObject *GuiActiveArray::addObject(SimObject *obj, Point2I cell)
+{
+   SimObject *result = Parent::addObject(obj);
+   SimObject *old = cells[cell.y][cell.x].obj;
+   if (old)
+   {
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+      placeInFirstFree(old);
+   }
+   else
+   {
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+   }
+   layoutCell(cell);
+   return result;
+}
+
+@@ v1
+// 0x4f6564
+SimObject *GuiActiveArray::addObject(SimObject *obj, Point2I cell)
+{
+   SimObject *result = Parent::addObject(obj);
+   if (cells[cell.y][cell.x].obj)
+   {
+      SimObject *old = cells[cell.y][cell.x].obj;
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+      placeInFirstFree(old);
+   }
+   else
+   {
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+   }
+   layoutCell(cell);
+   return result;
+}
+
+@@ v3
+// 0x4f6564
+SimObject *GuiActiveArray::addObject(SimObject *obj, Point2I cell)
+{
+   SimObject *result = Parent::addObject(obj);
+   SimObject *old;
+   if (cells[cell.y][cell.x].obj)
+   {
+      old = cells[cell.y][cell.x].obj;
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+      placeInFirstFree(old);
+   }
+   else
+   {
+      cells[cell.y][cell.x].obj = obj;
+      cells[cell.y][cell.x].fixed = true;
+   }
+   layoutCell(cell);
+   return result;
+}
+

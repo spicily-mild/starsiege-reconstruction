@@ -1,0 +1,16 @@
+@@ old
+   Control *ctrl = static_cast<Control *>(cells[cell.y][cell.x].obj);
+   if (ctrl)
+      ctrl->position.set(cell.x * cellSize.x + gap.x, cell.y * cellSize.y + gap.y);
+@@ two
+   if (cells[cell.y][cell.x].obj)
+      static_cast<Control *>(cells[cell.y][cell.x].obj)->position.set(cell.x * cellSize.x + gap.x, cell.y * cellSize.y + gap.y);
+@@ two2
+   if (cells[cell.y][cell.x].obj)
+   {
+      Control *ctrl = static_cast<Control *>(cells[cell.y][cell.x].obj);
+      ctrl->position.set(cell.x * cellSize.x + gap.x, cell.y * cellSize.y + gap.y);
+   }
+@@ two3
+   if (cells[cell.y][cell.x].obj)
+      ((Control *) cells[cell.y][cell.x].obj)->position(cell.x * cellSize.x + gap.x, cell.y * cellSize.y + gap.y);

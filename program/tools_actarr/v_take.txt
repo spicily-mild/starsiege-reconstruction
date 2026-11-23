@@ -1,0 +1,50 @@
+@@ old
+   for (int row = 255; row >= 0; row--)
+      for (int col = numCols - 1; col >= 0; col--)
+      {
+         SimObject *obj = cells[row][col].obj;
+         if (obj && !cells[row][col].fixed)
+         {
+            cells[row][col].obj = 0;
+            return static_cast<Control *>(obj);
+         }
+      }
+   return 0;
+@@ ref
+   for (int row = 255; row >= 0; row--)
+      for (int col = numCols - 1; col >= 0; col--)
+      {
+         Cell &cell = cells[row][col];
+         if (cell.obj && !cell.fixed)
+         {
+            Control *ctrl = static_cast<Control *>(cell.obj);
+            cell.obj = 0;
+            return ctrl;
+         }
+      }
+   return 0;
+@@ direct
+   int row, col;
+   for (row = 255; row >= 0; row--)
+      for (col = numCols - 1; col >= 0; col--)
+      {
+         if (cells[row][col].obj && !cells[row][col].fixed)
+         {
+            Control *ctrl = static_cast<Control *>(cells[row][col].obj);
+            cells[row][col].obj = 0;
+            return ctrl;
+         }
+      }
+   return 0;
+@@ nested
+   for (int row = 255; row >= 0; row--)
+      for (int col = numCols - 1; col >= 0; col--)
+      {
+         Control *ctrl = static_cast<Control *>(cells[row][col].obj);
+         if (ctrl && !cells[row][col].fixed)
+         {
+            cells[row][col].obj = 0;
+            return ctrl;
+         }
+      }
+   return 0;

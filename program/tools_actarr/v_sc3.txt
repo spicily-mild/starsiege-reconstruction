@@ -1,0 +1,32 @@
+@@ old
+   if (!(view.upperL.y <= cell.upperL.y && cell.lowerR.y <= view.lowerR.y && cell.upperL.x >= view.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c0001
+   if (!(view.upperL.y <= cell.upperL.y && cell.lowerR.y <= view.lowerR.y && cell.upperL.x >= view.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c0010
+   if (!(view.upperL.y <= cell.upperL.y && cell.lowerR.y <= view.lowerR.y && view.upperL.x <= cell.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c0011
+   if (!(view.upperL.y <= cell.upperL.y && cell.lowerR.y <= view.lowerR.y && view.upperL.x <= cell.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c0100
+   if (!(view.upperL.y <= cell.upperL.y && view.lowerR.y >= cell.lowerR.y && cell.upperL.x >= view.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c0101
+   if (!(view.upperL.y <= cell.upperL.y && view.lowerR.y >= cell.lowerR.y && cell.upperL.x >= view.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c0110
+   if (!(view.upperL.y <= cell.upperL.y && view.lowerR.y >= cell.lowerR.y && view.upperL.x <= cell.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c0111
+   if (!(view.upperL.y <= cell.upperL.y && view.lowerR.y >= cell.lowerR.y && view.upperL.x <= cell.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c1000
+   if (!(cell.upperL.y >= view.upperL.y && cell.lowerR.y <= view.lowerR.y && cell.upperL.x >= view.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c1001
+   if (!(cell.upperL.y >= view.upperL.y && cell.lowerR.y <= view.lowerR.y && cell.upperL.x >= view.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c1010
+   if (!(cell.upperL.y >= view.upperL.y && cell.lowerR.y <= view.lowerR.y && view.upperL.x <= cell.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c1011
+   if (!(cell.upperL.y >= view.upperL.y && cell.lowerR.y <= view.lowerR.y && view.upperL.x <= cell.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c1100
+   if (!(cell.upperL.y >= view.upperL.y && view.lowerR.y >= cell.lowerR.y && cell.upperL.x >= view.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c1101
+   if (!(cell.upperL.y >= view.upperL.y && view.lowerR.y >= cell.lowerR.y && cell.upperL.x >= view.upperL.x && view.lowerR.x >= cell.lowerR.x))
+@@ c1110
+   if (!(cell.upperL.y >= view.upperL.y && view.lowerR.y >= cell.lowerR.y && view.upperL.x <= cell.upperL.x && cell.lowerR.x <= view.lowerR.x))
+@@ c1111
+   if (!(cell.upperL.y >= view.upperL.y && view.lowerR.y >= cell.lowerR.y && view.upperL.x <= cell.upperL.x && view.lowerR.x >= cell.lowerR.x))

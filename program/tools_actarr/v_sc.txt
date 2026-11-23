@@ -1,0 +1,51 @@
+@@ old
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   Int32 maxY = parent->extent.y;
+   Int32 maxX = parent->extent.x - 1;
+   Int32 left = cellWidth * col + position.x;
+   Int32 top = cellHeight * row + position.y;
+   Int32 right = cellWidth + left;
+   Int32 bottom = cellHeight + top;
+   if (top < 0 || maxY < bottom || left < 0 || maxX < right)
+   {
+      if (top < 0)
+         position.y -= top;
+      if (maxY < bottom)
+         position.y += maxY - bottom;
+      if (maxX < right)
+      {
+         position.x += maxX - right;
+         left = cellWidth * col + position.x;
+      }
+      if (left < 0)
+         position.x -= left;
+      resize(position, extent);
+   }
+}
+
+@@ rect1
+// 0x4f6a20
+void GuiActiveArray::scrollTo(int col, int row)
+{
+   RectI view(0, 0, parent->extent.x - 1, parent->extent.y);
+   RectI cell(Point2I(cellWidth * col + position.x, cellHeight * row + position.y), Point2I(cellWidth, cellHeight));
+   cell.lowerR += cell.upperL;
+   if (view.upperL.y > cell.upperL.y || view.lowerR.y < cell.lowerR.y || view.upperL.x > cell.upperL.x || view.lowerR.x < cell.lowerR.x)
+   {
+      if (view.upperL.y > cell.upperL.y)
+         position.y += view.upperL.y - cell.upperL.y;
+      if (view.lowerR.y < cell.lowerR.y)
+         position.y += view.lowerR.y - cell.lowerR.y;
+      if (view.lowerR.x < cell.lowerR.x)
+      {
+         position.x += view.lowerR.x - cell.lowerR.x;
+         cell.upperL.x = cellWidth * col + position.x;
+      }
+      if (cell.upperL.x < view.upperL.x)
+         position.x += view.upperL.x - cell.upperL.x;
+      resize(position, extent);
+   }
+}
+

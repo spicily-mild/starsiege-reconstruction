@@ -1,0 +1,45 @@
+@@ old
+         if (i >= end())
+         {
+            edge = true;
+            i = end() - 1;
+         }
+         c = dynamic_cast<Control *>(*i);
+@@ a
+         if (i >= end())
+         {
+            i = end();
+            edge = true;
+            i--;
+         }
+         c = dynamic_cast<Control *>(*i);
+@@ b
+         if (i >= end())
+         {
+            i = end() - 1;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+@@ c
+         if (i >= end())
+         {
+            i = end();
+            i--;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+@@ d
+         if (i >= end())
+         {
+            i = end() + -1;
+            edge = true;
+         }
+         c = dynamic_cast<Control *>(*i);
+@@ e
+         if (i >= end())
+         {
+            iterator last = end() - 1;
+            edge = true;
+            i = last;
+         }
+         c = dynamic_cast<Control *>(*i);
