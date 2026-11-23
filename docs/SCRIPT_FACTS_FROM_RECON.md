@@ -465,3 +465,17 @@ as raw code at 0x5d84b3 and 0x5d84e0, the variable rule in the function at 0x5d8
   compared with case by a script.
 - **Not looked at:** why the two values of the `F3` call arrived empty in MixVars (that is not the case question). 1.004 was not
   read; the lab saw the same there.
+
+## 16. The client's chat flood guard (2026-11-23, from the class run of ActionCoordinator; a reading [E], asked of the lab as R-039)
+
+Code read: retail 0x45abe8 (328 B, not byte-exact yet; name a guess, `ActionCoordinator::checkChatFlood`, 0.5), called from the in-game
+chat dialog (0x5284bc), the shell's chat control (0x4f5fec) and the action handler (0x459be8, the chat hot keys).
+- Three console variables are read on the CLIENT each time a chat is about to go out: `$chat::numConsecutiveAllowed` (default 5),
+  `$chat::consecutiveThreshold` (default 5, seconds) and `$chat::mutePenalty` (default 15, seconds). No stock script sets them.
+- The object keeps the times of its last chats. While fewer than `numConsecutiveAllowed` are on the list, the chat passes. With the
+  list full: if less than `mutePenalty` seconds have passed since the mute began, the chat is dropped; otherwise, if the oldest chat
+  on the list is younger than `consecutiveThreshold` seconds, a mute begins now and the chat is dropped; otherwise the oldest time is
+  removed and the chat passes. A dropped chat shows the sender the text of string tag `IDSTR_MUTE_CHAT_FLOODING` (0x1ff32) with a
+  number in it (the penalty, or the threshold when the mute has just begun) as a local message; nothing is sent.
+- So the guard is the sender's own client: a client that raises `$chat::numConsecutiveAllowed` is not limited, and a script's
+  `say()` does not pass through it. Not read: what the server does with chat that arrives fast.
