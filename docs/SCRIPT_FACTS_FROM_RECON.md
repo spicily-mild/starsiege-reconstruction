@@ -415,6 +415,17 @@ Behaviour read from retail 1.000 code; [E] = read from the exe, not yet seen in 
   handler named after a group works because the vehicles in that group carry the group's name as their class. The names are
   resolved when the vehicle is added and again whenever a mission has started (so renaming a vehicle later changes nothing until
   then) [E].
+- **Confirmed in the game by the lab (FINDINGS 2026-11-23: ClassName, NameHandler, ScriptClass parts 1-4, ClassCopy; 1.000, 1.003r,
+  1.004 alike):** the object name wins over the script class, and the class over the plain `vehicle::onX`. The handlers are fixed
+  when the vehicle is made: a handler defined later, or a `renameObject`, changes nothing. A name given later (`loadObject`'s name,
+  `renameObject` on a clone) does not pick the handler; such copies, and clones (a clone has no name), are decided by their class.
+  No script command sets a class: only the `.mis` does (ScriptClass part 4); the name given in `newObject()` does pick the handler.
+  Every copy a script makes of a classed vehicle (`cloneVehicle`, `storeObject` + `loadObject`, a clone of its wreck) keeps the class
+  and its handlers, so a classed vehicle kept in the `.mis` as a template can be cloned (the WAR maps' respawn form,
+  `cloneVehicle(%old)`). Many vehicles can share one name and all get that name's handlers.
+- **Vehicles in a `.mis` written by a tool.** The game reads a vehicle's compressed record with a read-ahead: a stream cut short by
+  even one byte is not created, with no message (the old `mis_tool.py`'s edited Hercs, 2026-11-22). A stream from another encoder
+  is fine when it has its full length (three community maps). `mis_tool.py check` reports SHORT for the first kind.
 - **Vehicle definitions at runtime [E].** `newHerc(id, techBase)`, `newTank`, `newFlyer(id)` look the id up first: a new id makes a new
   definition, an existing id is taken as it is, and the field commands after it (as in the `dat*.cs` files) edit that definition.
   No check that the game is still loading was seen. Each process builds definitions from its own scripts. The lab tests this (R-038).

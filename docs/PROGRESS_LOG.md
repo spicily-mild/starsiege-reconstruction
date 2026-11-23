@@ -3941,3 +3941,18 @@ what had come in since and what that one missed. Everything below was measured o
 - **Owner, 2026-11-23: "restarted with default ram settings in bios"** (XMP/DOCP off, RAM at its default speed; the cheap test of
   whether the 3600 profile caused the flips; flips coming back now point to the modules). After the restart: /usr/bin/git matches
   the package md5sum; `git fsck --full` clean on both repos; the 20261123_1341 bundles match their sha256 and pass `git bundle verify`.
+- **Re-check after the restart, on the owner's word (lead, 2026-11-23, 14:47): "Before any other work: git fsck --full on every repo,
+  and re-check today's files ... Report the results to me first."** /usr/bin/git = package md5; `git fsck --full` clean on both repos;
+  the 1433 bundles match their sha256 and pass `git bundle verify`; the 43 + 252 files of today's commits read with `dd iflag=direct`
+  hash to their HEAD blobs, no control bytes in any text file; `check_state --full` ALL CHECKS PASSED (571 files, 47.961%); today's
+  downloads (cicdec.zip, wine-mono 8.1.0 msi) match the sha256 in TOOLCHAIN.md; the Nightfall v1.1 extract 1,005 of 1,005 match
+  `tables/nightfall_v1.1_members.csv`. Not checked: the cicdec Wine prefix (846 files, regenerable). Reported to the owner, nothing failed.
+- **R-032 closed; `mis_tool.py check` tells a short vehicle stream from another encoder's (lead, 2026-11-23).** The lab: (a) every
+  edited Herc of the fixed tool is created, classes resolve; (b) the three community Tanks are created. Our "shortened form" for (b)
+  was wrong: those streams are full length (47 B, the retail writer's length) and code the record's last symbol differently (first
+  differing bit 361 of 367; another encoder), while the old tool's were one byte short. Model of the game's reader (LZHUF-style, more
+  than 8 bits buffered): a stream needs the record's last bit plus the read-ahead; all 755 distinct install vehicle streams are
+  exactly that long; the old cut simulated on each is SHORT 755 of 755; the community three are exactly that long. New
+  `vehicle_reader_need` and verdicts SAME / OTHER ENCODER (passes) / SHORT (fails); `lzh_decode(stats=)` gives the bits used. Gate:
+  install 75 of 75 pass; all 1,080 .mis held: 891 SAME, 3 OTHER ENCODER, 0 SHORT, 186 not missions. (The read-ahead is a model that
+  fits every case seen; the retail reader's own GetBit was not read.) SCRIPT_FACTS §14: the lab's script-class confirmations.

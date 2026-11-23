@@ -1,11 +1,9 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
-**AFTER THE WSL RESTART OF 2026-11-23: read and work `docs/RESTART_2026-11-23.md` first (RAM bit flips broke git; steps and pending work there), then remove this line.**
-
 **State (2026-11-23, end of the twenty-eighth session: ten class runs, the file tools made solid, exchange; 571 files). The owner: "We will be collaborating with the other projects next."**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 571 files,
 identical to retail outside `.reloc` (last full check after the score run; nothing that compiles changed since). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
 This session (PROGRESS_LOG 2026-11-23): class runs SimCameraOrbit, ShieldState, Navigation, ESShapeInstance, GuiActionList, GuiActiveArray/List, RecordingController, GuiScanXList, GuiServerInfo, GuiScoreList (46.707% -> 47.961%; five needed a stand-in rename by the lead: skill starsiege-only); bss376 toolchain fix; joinDelegate p4 parked (pinned vtable crashes ILINK32 in M4).
-File tools (owner): mis_tool vehicle re-encode fixed + canonical check; build_vehicle_config 88/88 + 44 mission Flyers; recording reader Starsiege-only on 1.000 tables, 55 of 56 recordings (RECORDING_FORMAT.md). Exchange: S-016, A-008 (cicdec, owner's OK) answered; requests R-032..R-038 out (lab: re-runs, recordings, runtime vehicles; archive: speedruns, recorder fixes, 4gb, flyer mods).
+File tools (owner): mis_tool vehicle re-encode fixed + canonical check; build_vehicle_config 88/88 + 44 mission Flyers; recording reader Starsiege-only on 1.000 tables, 55 of 56 recordings (RECORDING_FORMAT.md). After the restart (XMP off): every check clean (PROGRESS_LOG). R-032 closed (`mis_tool.py check`: SAME / OTHER ENCODER / SHORT). Exchange: S-016, A-008 answered; requests R-033..R-038 out (lab: re-runs, recordings, runtime vehicles; archive: speedruns, recorder fixes, 4gb, flyer mods).
 Carried over: C++Builder 3 (`C:\CB3`) is the second oracle (`scripts/probes/source_check.py`): simVolumetric, simGuiFancyList and SaveGame's stuck functions are source, not compiler state (blockers.csv).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).

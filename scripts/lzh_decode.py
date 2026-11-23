@@ -45,7 +45,8 @@ class _Bits:
         return v
 
 
-def lzh_decode(data, max_out=1 << 24):
+def lzh_decode(data, max_out=1 << 24, stats=None):
+    """stats: an optional dict; 'bits' is set to the number of input bits consumed"""
     freq = [0] * (T + 1); prnt = [0] * (T + N_CHAR); son = [0] * T
     for i in range(N_CHAR):
         freq[i] = 1; son[i] = i + T; prnt[i + T] = i
@@ -114,6 +115,7 @@ def lzh_decode(data, max_out=1 << 24):
                     out.append(ch); text[r] = ch; r = (r + 1) & (N - 1)
     except EOFError:
         pass
+    if stats is not None: stats['bits'] = bits.i * 8 - bits.n
     return bytes(out)
 
 

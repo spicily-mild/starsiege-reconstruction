@@ -37,8 +37,11 @@ byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.
 data is LZH-compressed): 778 unique .mis under data/, 3,044 vehicle records, 1,452 with a class (144 distinct); 186 vehicles of
 HA1/HB1/CC1/DM_Moonstrike: unchanged round trip identical 186, an edited class reads back with the other fields equal 186.
 `check` also requires every vehicle stream to be canonical (NONCANON otherwise) and refuses a file with no object (NOT A MISSION).
-Over all 994 .mis held (2026-11-23): 805 SAME; 186 NOT A MISSION (185 Tribes text missions, 1 truncated: ZZ_Blank.mis); 3 NONCANON
-(community maps h_/c_FiRe_Origins, Pentagon: one Tank stream each in the old stripped form; whether the game creates it: lab R-032).
+Over all 994 .mis held (2026-11-23): 805 SAME; 186 NOT A MISSION (185 Tribes text missions, 1 truncated: ZZ_Blank.mis); 3 with
+one Tank stream each not in the retail writer's form (community maps h_/c_FiRe_Origins, Pentagon). Correction 2026-11-23: these are
+not cut; they are full length and code the record's last symbol differently (another encoder; first differing bit 361 of 367). The lab
+(R-032) found those Tanks created on 1.000. `check` now says OTHER ENCODER for such a stream (passes) and SHORT for one shorter than
+the game's reader needs (vehicle_reader_need; fails): the old tool's cut, whose Hercs the lab found missing.
 2026-11-23 (lab ScriptClass/EditorPilot: edited Hercs not created): vehicle_put fixed (it cut the stream's last zero byte when our
 padding decoder still read the record; real code bits in 149 of 400). Now: a forced re-encode of every unchanged vehicle of the 51
 distinct install missions gives retail's bytes, 400 of 400; pilot + class edits read back, 400 of 400; check still 75 of 75 SAME.
@@ -157,18 +160,32 @@ def vehicle_split(plain):
     f = {'vehicle_id': p[0x15], 'script_class': cls, 'position': pos, 'heading': hdg, 'skin': skin, 'pilot': pilot, 'veh_file': s2}
     return p[:head_end], p[head_end + 16:mid_end], f, p[q:]
 
+def vehicle_reader_need(d, plain, tail):
+    """bytes the game's reader needs for this stream (a model): the last input bit used to decode the record through its end byte 01,
+    plus a read-ahead of more than 8 buffered bits (an LZHUF-style GetBit). Gate (2026-11-23): all 755 distinct vehicle streams of
+    the 1.000 install are exactly this long; the old tool's streams one byte shorter were not created (lab, EditorPilot/ScriptClass);
+    the three community streams of another encoder (h_/c_FiRe_Origins, Pentagon) are exactly this long and are created (lab R-032)."""
+    sys.path.insert(0, HERE)
+    from lzh_decode import lzh_decode
+    st = {}; lzh_decode(d, max_out=len(plain) - len(tail) + 1, stats=st)
+    return -(-(st['bits'] + 8) // 8)
+
 def vehicle_canonical(objs):
-    """(vehicles, non-canonical): a vehicle stream is canonical when it equals lzh_encode(record cut after its end byte 01), the
-    retail writer's form (400 of 400 install vehicles). A shorter stream may still decode here (lzh_decode stops at the end of its
-    input) while the game's reader, which refills its bit buffer ahead of need, runs past the object: such a vehicle is not created."""
-    dec, enc = _lzh(); n = bad = 0; st = list(objs)
+    """(vehicles, non-canonical, of those short): a vehicle stream is canonical when it equals lzh_encode(record cut after its end
+    byte 01), the retail writer's form (755 of 755 distinct install vehicles). A non-canonical stream that still decodes the whole
+    record and is as long as vehicle_reader_need is valid, written by another encoder (the community maps: it codes the last symbol
+    differently); one that does not, or is shorter (the old tool's cut final byte), is "short": the game's reader, which refills its
+    bit buffer ahead of need, runs past the object and the vehicle is not created."""
+    dec, enc = _lzh(); n = bad = short = 0; st = list(objs)
     while st:
         x = st.pop(); st += x.get('children') or []
         if x.get('class') in VEHICLES and x.get('data'):
             d = bytes.fromhex(x['data']); p = dec(d); r = vehicle_split(p)
             if r is None: continue
-            n += 1; bad += enc(p[:len(p) - len(r[3]) + 1]) != d
-    return n, bad
+            n += 1
+            if enc(p[:len(p) - len(r[3]) + 1]) != d:
+                bad += 1; short += r[3][:1] != b'\x01' or len(d) < vehicle_reader_need(d, p, r[3])
+    return n, bad, short
 
 def vehicle_join(head, mid, f, tail):
     out = bytearray(head); out[0x15] = f['vehicle_id']
@@ -347,15 +364,15 @@ def main(a):
                 for x in ns:
                     n[0] += 1; count(x.get('children', []))
             count(sp['objects'])
-            vt, vbad = vehicle_canonical(sp['objects'])   # every vehicle stream must be what the encoder writes for its record
+            vt, vbad, vshort = vehicle_canonical(sp['objects'])   # every vehicle stream must be what the encoder writes for its record
             if n[0] == 0:                                  # not an object stream (a text file read whole as "trailer")
                 why = 'a Tribes text mission, not Starsiege' if d[:2] == b'//' else 'no object read: a truncated or foreign object stream'
                 bad += 1; print('NOT A MISSION  %s  (%s)' % (f, why)); continue
-            bad += (not same) or vbad > 0
-            print('%s  %s  objects %d  trailer %d B  vehicles %d, non-canonical streams %d' % (
-                  'DIFF' if not same else ('NONCANON' if vbad else 'SAME'), f,
-                  n[0], len(sp['trailer']) // 2, vt, vbad))
-        print('RESULT: %d of %d files SAME (bytes, and every vehicle stream canonical)' % (len(a) - 1 - bad, len(a) - 1))
+            bad += (not same) or vshort > 0
+            verdict = 'DIFF' if not same else ('SAME' if not vbad else 'SHORT' if vshort else 'OTHER ENCODER')
+            print('%s  %s  objects %d  trailer %d B  vehicles %d, non-canonical streams %d (short %d)' % (
+                  verdict, f, n[0], len(sp['trailer']) // 2, vt, vbad, vshort))
+        print('RESULT: %d of %d files pass (SAME, or OTHER ENCODER: valid streams not in the retail writer\'s form)' % (len(a) - 1 - bad, len(a) - 1))
         return 1 if bad else 0
     return 0
 
