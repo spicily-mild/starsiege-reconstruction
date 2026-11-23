@@ -77,7 +77,7 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   address. Give each part's line exactly as it must go into `tools/swaps.txt`.
 
 
-- Never wait for a background job with `until ! pgrep -f "PATTERN"`: `pgrep -f` matches the waiting shell's own command line, so the loop never ends (a scanx loop ran 1 h 47 min after its permuter had finished, 2026-11-23). Start the job with run_in_background and wait for its notification, or wait on a pid file / an output line.
+- Never wait for a background job with `until ! pgrep -f "PATTERN"`: `pgrep -f` matches the waiting shell's own command line, so the loop never ends (a scanx loop ran 1 h 47 min after its permuter had finished, 2026-11-23). Run the job in the foreground with a timeout instead (next line).
 - Never end a turn "waiting for" a background job (permuter, build): an idle agent is not reliably woken when it ends (ircview,
   2026-11-23: idle 40 min after its permuter had finished, until the lead messaged it). Run `cpp_permuter.py` in the foreground with a
   timeout (`timeout 900 ...`), read its result, and go on.
