@@ -36,6 +36,9 @@ byte (75 of 75 SAME); the parse finds the same objects as scripts/parse_mission.
 2026-11-23 (S-016): the vehicle field script_class (it was skipped as "empty in every retail file": wrong, the vehicle
 data is LZH-compressed): 778 unique .mis under data/, 3,044 vehicle records, 1,452 with a class (144 distinct); 186 vehicles of
 HA1/HB1/CC1/DM_Moonstrike: unchanged round trip identical 186, an edited class reads back with the other fields equal 186.
+`check` also requires every vehicle stream to be canonical (NONCANON otherwise) and refuses a file with no object (NOT A MISSION).
+Over all 994 .mis held (2026-11-23): 805 SAME; 186 NOT A MISSION (185 Tribes text missions, 1 truncated: ZZ_Blank.mis); 3 NONCANON
+(community maps h_/c_FiRe_Origins, Pentagon: one Tank stream each in the old stripped form; whether the game creates it: lab R-032).
 2026-11-23 (lab ScriptClass/EditorPilot: edited Hercs not created): vehicle_put fixed (it cut the stream's last zero byte when our
 padding decoder still read the record; real code bits in 149 of 400). Now: a forced re-encode of every unchanged vehicle of the 51
 distinct install missions gives retail's bytes, 400 of 400; pilot + class edits read back, 400 of 400; check still 75 of 75 SAME.
@@ -153,6 +156,19 @@ def vehicle_split(plain):
         return None
     f = {'vehicle_id': p[0x15], 'script_class': cls, 'position': pos, 'heading': hdg, 'skin': skin, 'pilot': pilot, 'veh_file': s2}
     return p[:head_end], p[head_end + 16:mid_end], f, p[q:]
+
+def vehicle_canonical(objs):
+    """(vehicles, non-canonical): a vehicle stream is canonical when it equals lzh_encode(record cut after its end byte 01), the
+    retail writer's form (400 of 400 install vehicles). A shorter stream may still decode here (lzh_decode stops at the end of its
+    input) while the game's reader, which refills its bit buffer ahead of need, runs past the object: such a vehicle is not created."""
+    dec, enc = _lzh(); n = bad = 0; st = list(objs)
+    while st:
+        x = st.pop(); st += x.get('children') or []
+        if x.get('class') in VEHICLES and x.get('data'):
+            d = bytes.fromhex(x['data']); p = dec(d); r = vehicle_split(p)
+            if r is None: continue
+            n += 1; bad += enc(p[:len(p) - len(r[3]) + 1]) != d
+    return n, bad
 
 def vehicle_join(head, mid, f, tail):
     out = bytearray(head); out[0x15] = f['vehicle_id']
@@ -331,9 +347,14 @@ def main(a):
                 for x in ns:
                     n[0] += 1; count(x.get('children', []))
             count(sp['objects'])
-            bad += not same
-            print('%s  %s  objects %d  trailer %d B' % ('SAME' if same else 'DIFF', f, n[0], len(sp['trailer']) // 2))
-        print('RESULT: %d of %d files SAME' % (len(a) - 1 - bad, len(a) - 1))
+            vt, vbad = vehicle_canonical(sp['objects'])   # every vehicle stream must be what the encoder writes for its record
+            if n[0] == 0:                                  # not an object stream (a text file read whole as "trailer")
+                bad += 1; print('NOT A MISSION  %s  (no object read: a text mission (Tribes), or a truncated object stream)' % f); continue
+            bad += (not same) or vbad > 0
+            print('%s  %s  objects %d  trailer %d B  vehicles %d, non-canonical streams %d' % (
+                  'DIFF' if not same else ('NONCANON' if vbad else 'SAME'), f,
+                  n[0], len(sp['trailer']) // 2, vt, vbad))
+        print('RESULT: %d of %d files SAME (bytes, and every vehicle stream canonical)' % (len(a) - 1 - bad, len(a) - 1))
         return 1 if bad else 0
     return 0
 

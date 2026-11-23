@@ -142,3 +142,18 @@ Ids 259–261, 263, 266, 268 and 273 belong to classes whose registration isn't 
   - otherwise, for a new ghost: [g: int(32)], class id int(10), then the class's `unpackUpdate` (vtable slot 26: Herc 0x4A7608, Tank 0x4386A0, Flyer 0x443580, Vehicle 0x481C78, …);
   - an existing ghost goes straight to `unpackUpdate`.
   - Every ghosted class's `unpackUpdate` must be implemented before a packet's ghost section can be walked, because there are no length fields.
+
+## Corpus check and fixes (2026-11-23, retail 1.000)
+- **Kind 8** of recorder client 1 is a camera kind with no state: the timer writes only the kind byte (retail
+  `PlayerPacketStreamClient::onSimTimerEvent`, case 8 empty) and `processRecorderStream` (0x41a0c8) has no case for it. 73,072 such
+  records in the corpus; the campaign cinematics (`cin*.rec`) stopped there before.
+- **Timed mode is unreachable in retail 1.000:** the flag that chooses it (retail 0x714338; 1.004 0x73C8D8) is 1 in the exe's data and
+  no code writes it (six reads: handlePacket 0x66e270, endRecording, getRecorderStream, onAdd). Every 1.000 recording is frame-stepped.
+- **The version check** (`processRecorderStream` kind 1): a version text other than `V 001.000r` prints `obsolete recording (%s,
+  current is %s)` and ends playback unless `$playOldRecording` is true (strings at retail file offsets 0x2b619d / 0x2b61ae).
+- **Control blocks** are 5 floats for Herc/Tank and 8 for a Flyer; `parse_recording2.py` now sizes each by what follows it. All 49,508
+  in the corpus are 5 floats: no recording held has a Flyer (lab R-033).
+- **Gate:** of 71 distinct `.rec` files held, 15 are Tribes recordings (`trorbs.zip`); of the 56 Starsiege ones 55 walk to the end
+  byte for byte (16 `V 001.000r`, 39 `V 000.147r`-`0.305r`); `Daves_Example.rec` (Oct 1998 pick) has a pre-release layout (its kind 1
+  carries 3 floats and no version text). Events: 99 of 67,230 packets fail, for event types without an unpacker yet (0x41d, 0x429,
+  0x436, 0x476, 0x47e, 0x41e; Darkstar numbering: 0x400 + the SimEvent type, so 0x421 is RemoteCreateEvent) and RemoteCreateEvent.

@@ -3857,3 +3857,20 @@ what had come in since and what that one missed. Everything below was measured o
   input untouched never tests the writer; force the re-encode. Exported; the lab asked to re-run EditorPilot and ScriptClass 1-3.
   Still open in L-007 ("every field"): SimTrigger 172, SimCameraWaypoint 172, SimPlanet/SimSky/ESPalette/SimTerrain-extras 51 each,
   SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2 objects are hex; StaticShape/Turret have only "place".
+- **File tools made solid (lead, 2026-11-23; owner: "make sure the .mis tools and the .veh/.fvh tools are solid. Also the .rec tools
+  should be worked on ... send any related requests to the lab").**
+  - `.veh/.fvh` (build_vehicle_config.py): its gate rebuilds every record from its fields, so it is a forced re-encode already: 121
+    distinct vehicle files now (4 more from Nightfall), all 88 of record version 6 byte-identical, 33 older refused; no FLYR file exists
+    in anything held (the reader accepts the tag; the layout is untested).
+  - `.mis` (mis_tool.py): `check` now also requires every vehicle stream to be canonical (the retail writer's form) and refuses a file
+    with no object read. All 994 .mis held: 805 SAME, 186 NOT A MISSION (185 Tribes text missions, ZZ_Blank.mis truncated: it declares
+    11,965 B of object in an 11,967 B file), 3 NONCANON (community maps h_/c_FiRe_Origins, Pentagon: one Tank stream each in the old
+    shortened form, made by some other tool; lab R-032 (b) asks whether the game creates them).
+  - `.rec` (parse_recording2.py): kind 8 (camera with no state) read as no payload, control blocks sized per record, the timed layout
+    read, the old 3-float kind 1 (Daves_Example). Corpus: 71 distinct, 15 Tribes (trorbs), 56 Starsiege: 55 walk to the end (was 18),
+    1 pre-release stop; events 99 of 67,230 packets fail (six event types without an unpacker, RemoteCreateEvent). Retail 1.000 only
+    records frame-stepped (mode flag 0x714338 = 1 in the file, no writer). RECORDING_FORMAT.md section "Corpus check and fixes".
+  - Lab requests R-032 (re-run EditorPilot/ScriptClass with the fixed tool; the three NONCANON Tanks) and R-033 (a Flyer recording on
+    1.000, an old-version playback with and without $playOldRecording; R-020 still wanted); the reader (parse_recording2, ssnet, ssbits)
+    exported to the lab. Next for .rec: unpackers for event types 0x41d 0x429 0x436 0x476 0x47e 0x41e from retail code, then the ghost
+    section (each ghosted class's unpackUpdate, with the class runs).
