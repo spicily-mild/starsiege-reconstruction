@@ -14,6 +14,8 @@
 // - 0x47dae4 (1,736 B, aiChooseTarget, GUESS 0.3): returns the Obj604 to attack: keeps the current target (unk604, +0x824 priority, scaled by the 0.x factor for enemies
 //   with type bit 0x200 that isFleeing()), then scans the vector (count +0xa88, array +0xa94) of 0x20-byte records (: type bits at +0x10 (0x10000 and 0x800200), team mask, distance +0xc, id +0x14)
 //   scoring each candidate by distance against def +0xfc/+0x100 and the angle between the line of sight and the heading (m_dot, acos); returns the best.
+//   Read in full 2026-11-22 for the lab's L-010 (docs/SCRIPT_FACTS_FROM_RECON.md §13, the ten score terms and their constants 0x47e174..0x47e1a8):
+//   obj9c4 is the pilot record (+0xfc activateDist, +0x100 deactivateBuff, +0xf0 skill); the list is the Sensor's Vector<Sensor::Blip> (RTTI) filled by 0x54d938.
 // - 0x47e1ac (904 B, aiChooseTargetPart, GUESS 0.3): with the target-part net (+0x768) loaded and the target a Vehicle (dynamic_cast of unk604): sets Veteran/Rookie
 //   (skill obj9c4+0xf0), armed/unarmed (target weapons / mounts), the left/right angle (Left/Right/Straight) from two normalised ground-plane vectors and m_dot, evaluates the net and
 //   picks the part index at +0x828 (3 targetWeapon, 0 targetLeftBody, 1 targetRightBody, 4 targetRandom, 2 targetBody) by comparing the outputs +0x80c, +0x800, +0x804, +0x810 with +0x808.
