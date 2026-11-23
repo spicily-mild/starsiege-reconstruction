@@ -3882,3 +3882,8 @@ what had come in since and what that one missed. Everything below was measured o
   Starsiege recording" (the 15 Tribes files) and reports each file's protocol version; mis_tool names Tribes text missions. Re-measured
   with the 1.000 tables: 55 of 56 Starsiege recordings walk to the end, 99 of 67,230 event packets fail (unchanged). R-033 now asks for
   1.000/1.003r recordings with the exe named, not 1.004. RECORDING_FORMAT.md "Versions". Exchange: nothing new (S-016 closed).
+- **Correction (owner, 2026-11-23: "Flyer vehicle exist in the game as shipped").** The lines above that say no Flyer exists mean
+  narrower things: no `.veh`/`.fvh` loadout file held is a FLYR, and no recording held has a player-driven Flyer. Flyers are shipped
+  (datVehicle.cs builds ids 9, 18, 19, 91, 92, 93; 44 Flyer objects in the retail missions, read by mis_tool). No shipped script
+  allows a Flyer to a player (no allowVehicle of those ids), and a recording stores only the recording player's control block, so the
+  8-float Flyer form is reached only if a player can be put in a Flyer: R-033 (a) now asks that.

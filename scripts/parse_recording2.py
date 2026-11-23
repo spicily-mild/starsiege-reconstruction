@@ -22,7 +22,8 @@ GATE (2026-11-23): 71 distinct .rec held (data/, the archive's picks): 15 are Tr
 Starsiege ones 55 walk to their end byte for byte (V 001.000r 16, V 000.147r-0.305r 39), 1 stops: Daves_Example.rec of the Oct 1998
 pick (a pre-release layout). Events (ssnet.py) of 67,230 packets: 99 fail (0.15%; 89 in the campaign cinematics cin*.rec): event
 types without an unpacker yet (0x41d 19, 0x429 7, 0x47e 4, 0x436 4, 0x476 4, 0x41e 3), RemoteCreateEvent (7), and EOF after them.
-Untested: a Flyer control block (none in the corpus: lab R-033)."""
+Untested: a Flyer control block (Flyers are in the game but AI-flown; no shipped script gives one to a player, and a recording holds
+only the recording player's vehicle: lab R-033)."""
 import struct, sys, collections
 CONTROL = {'herc': 20, 'tank': 20, 'flyer': 32}
 def _client1(d, p, vehicle, stats):
