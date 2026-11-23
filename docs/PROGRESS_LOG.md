@@ -3887,3 +3887,11 @@ what had come in since and what that one missed. Everything below was measured o
   (datVehicle.cs builds ids 9, 18, 19, 91, 92, 93; 44 Flyer objects in the retail missions, read by mis_tool). No shipped script
   allows a Flyer to a player (no allowVehicle of those ids), and a recording stores only the recording player's control block, so the
   8-float Flyer form is reached only if a player can be put in a Flyer: R-033 (a) now asks that.
+- **Requests to the archive R-034, R-035, R-036 (lead, 2026-11-23; owner: "The community has a pipeline for recording and sharing
+  speedruns via the 1.003 executable ... various patched versions that attempt to fix the recorder, and patched versions such as the
+  starsiege_4gb build that attempts to allow some 64-bit upgrades to the engine. If any of this sounds valuable, ask the archive
+  project").** Looked up first (`exchange_check --find`): only the IL speedrun videos (IA `OfvipSS-X`) are listed; nothing on 4gb,
+  recorder fixes or large-address patches, none in our holdings. R-034 speedrun `.rec` files with their exe/patch and the pipeline's
+  texts and tools (test data of one known exe for the reader); R-035 recorder-fix patched builds/DLLs with readmes and base exes (where
+  the recorder breaks: AFTER_RECONSTRUCTION material); R-036 the starsiege_4gb build and similar engine patches (engine limits). All as
+  data, nothing run.
