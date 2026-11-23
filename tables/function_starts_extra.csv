@@ -665,6 +665,8 @@ addr,kind,confidence,evidence
 0x52fb44,data_ref,0.9,referenced from .data 0x6e18e8
 0x536a44,call_target,0.9,call at 0x5373bd
 0x5383d8,data_ref,0.9,referenced from .data 0x6e1934
+0x538474,recon_exact,0.95,optionsDelegate @SimGui@OptionsDelegate@getVisiblePageTab$qqrv
+0x538690,recon_exact,0.95,optionsDelegate @SimGui@OptionsDelegate@selectDefaultSound$qqrv
 0x53ad88,data_ref,0.9,referenced from .data 0x6e1a54
 0x53afb4,call_target,0.9,call at 0x53ab2e
 0x53f460,call_target,0.9,call at 0x53f421

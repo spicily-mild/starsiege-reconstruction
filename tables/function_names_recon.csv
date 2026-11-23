@@ -759,3 +759,177 @@ addr,name,confidence,evidence
 0x53a57c,SimGui::OptionsDelegate::loadOptionTabs,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
 0x53a6e4,SimGui::OptionsDelegate::clearOptionTabs,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
 0x53a738,apply3DCard,30,exact recon (recon/program/code/optionsDelegate.cpp); guess from retail use
+0x4ee97c,SimGui::GuiVehCustController::GuiVehCustController,30,exact recon (vehCustController); guess from retail use
+0x4eea24,SimGui::GuiVehCustController::onAdd,30,exact recon (vehCustController); guess from retail use
+0x4eea54,SimGui::GuiVehCustController::onRemove,30,exact recon (vehCustController); guess from retail use
+0x4eea8c,SimGui::GuiVehCustController::onWake,30,exact recon (vehCustController); guess from retail use
+0x4eeae8,SimGui::isCampaignGame,30,exact recon (vehCustController); guess from retail use
+0x4eeb04,SimGui::labAddInventory,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4eebb8,SimGui::GuiVehCustController::countVehicle,30,exact recon (vehCustController); guess from retail use
+0x4eebc4,vehicleLab_unload,30,exact recon (vehCustController); guess from retail use
+0x4eec60,vehicleLab_check,30,exact recon (vehCustController); guess from retail use
+0x4eed6c,SimGui::GuiVehCustController::checkVehicle,30,exact recon (vehCustController); guess from retail use
+0x4eedb4,SimGui::labUnsuitable,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4ef06c,SimGui::GuiVehCustController::swapComponent,30,exact recon (vehCustController); guess from retail use
+0x4ef088,SimGui::GuiVehCustController::swapWeapon,30,exact recon (vehCustController); guess from retail use
+0x4ef0a4,SimGui::GuiVehCustController::clearHudPrefs,30,exact recon (vehCustController); guess from retail use
+0x4ef150,vehicleLab_prepare,30,exact recon (vehCustController); guess from retail use
+0x4ef274,SimGui::GuiVehCustController::onDeleteNotify,30,exact recon (vehCustController); guess from retail use
+0x4ef28c,SimGui::GuiVehCustController::loadVehicleFile,30,exact recon (vehCustController); guess from retail use
+0x4ef3ac,SimGui::GuiVehCustController::setVehicle,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4ef544,SimGui::GuiVehCustController::setNameText,30,exact recon (vehCustController); guess from retail use
+0x4ef5f8,SimGui::GuiVehCustController::setVehicleFromMemory,30,exact recon (vehCustController); guess from retail use
+0x4ef76c,vehicleLab_isLoaded,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4ef844,SimGui::GuiVehCustController::setTeamMode,30,exact recon (vehCustController); guess from retail use
+0x4ef920,SimGui::GuiVehCustController::sumTeamStats,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f0824,SimGui::GuiVehCustController::selectVehicle,30,exact recon (vehCustController); guess from retail use
+0x4f0900,SimGui::GuiVehCustController::setPanelVisible,30,exact recon (vehCustController); guess from retail use
+0x4f09d8,SimGui::GuiVehCustController::hasChildren,30,exact recon (vehCustController); guess from retail use
+0x4f09ec,SimGui::GuiVehCustController::hasVehExtension,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f0a20,SimGui::GuiVehCustController::vehicleLab__determineVehicleFil,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f0a6c,vehicleLab_getVehicleFileNames,30,exact recon (vehCustController); guess from retail use
+0x4f0aac,SimGui::GuiVehCustController::buildVehicleList,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f0df8,SimGui::GuiVehCustController::deleteCustomVehicle,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f0f54,SimGui::GuiVehCustController::initVehicleSave,30,exact recon (vehCustController); guess from retail use
+0x4f1004,SimGui::GuiVehCustController::saveEditFieldFocus,30,exact recon (vehCustController); guess from retail use
+0x4f10c0,SimGui::GuiVehCustController::rebuildAndSelect,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f1e04,SimGui::GuiVehCustController::onPreRender,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f1fa0,SimGui::GuiVehCustController::selectWeaponMount,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f2084,SimGui::GuiVehCustController::onPlayerVehicle,20,"draft, not exact recon (vehCustController); guess from retail use"
+0x4f20fc,SimGui::GuiVehCustController::saveVehicle,30,exact recon (vehCustController); guess from retail use
+0x4f211c,SimGui::GuiVehCustController::inspectRead,30,exact recon (vehCustController); guess from retail use
+0x4f21f0,SimGui::GuiVehCustController::inspectWrite,30,exact recon (vehCustController); guess from retail use
+0x4f22fc,SimGui::GuiVehCustController::limitMessage,30,exact recon (vehCustController); guess from retail use
+0x4f240c,SimGui::GuiVehCustController::refreshPanel,30,exact recon (vehCustController); guess from retail use
+0x4f24d4,SimGui::GuiVehCustController::write,30,exact recon (vehCustController); guess from retail use
+0x4f25dc,SimGui::GuiVehCustController::read,30,exact recon (vehCustController); guess from retail use
+0x508aa0,hudCanvasLarge,30,exact recon (hudManager_p1); guess from retail use
+0x508b04,Hud::HudLayout::getClass,30,exact recon (hudManager_p1); guess from retail use
+0x508b0c,Hud::HudLayout::HudLayout,30,exact recon (hudManager_p1); guess from retail use
+0x508b70,Hud::HudLayout::get,30,exact recon (hudManager_p1); guess from retail use
+0x508d80,Hud::HudLayout::write,30,exact recon (hudManager_p1); guess from retail use
+0x508e54,Hud::HudLayout::read,30,exact recon (hudManager_p2); guess from retail use
+0x509214,SimGui::HudManager::HudManager,30,exact recon (hudManager); guess from retail use
+0x50926c,SimGui::HudManager::findHitControl,30,exact recon (hudManager); guess from retail use
+0x509350,SimGui::hudSetMode,30,exact recon (hudManager); guess from retail use
+0x5093b8,SimGui::hudSub5093b8,30,exact recon (hudManager); guess from retail use
+0x5093fc,SimGui::HudManager::onWake,20,"draft, not exact recon (hudManager); guess from retail use"
+0x5094d4,SimGui::HudManager::onAdd,30,exact recon (hudManager); guess from retail use
+0x5095ec,SimGui::HudManager::onRemove,30,exact recon (hudManager); guess from retail use
+0x509614,SimGui::HudManager::onDeleteNotify,30,exact recon (hudManager); guess from retail use
+0x509640,SimGui::HudManager::setVehicle,30,exact recon (hudManager); guess from retail use
+0x509690,SimGui::HudManager::setMode,20,"draft, not exact recon (hudManager); guess from retail use"
+0x5098ac,SimGui::HudManager::show,20,"draft, not exact recon (hudManager); guess from retail use"
+0x509a48,SimGui::HudManager::removeMeter,20,"draft, not exact recon (hudManager); guess from retail use"
+0x509b18,SimGui::HudManager::removeTemporary,30,exact recon (hudManager); guess from retail use
+0x509ba4,SimGui::HudManager::showMeter,30,exact recon (hudManager); guess from retail use
+0x509bf4,SimGui::HudManager::hideMeter,30,exact recon (hudManager); guess from retail use
+0x509d18,SimGui::HudManager::onRightMouseDown,30,exact recon (hudManager); guess from retail use
+0x509d90,SimGui::HudManager::processEvent,30,exact recon (hudManager); guess from retail use
+0x509da8,SimGui::HudManager::onActionEvent,30,exact recon (hudManager); guess from retail use
+0x509df0,SimGui::HudManager::onPreRender,30,exact recon (hudManager); guess from retail use
+0x509dfc,SimGui::HudManager::onRender,20,"draft, not exact recon (hudManager); guess from retail use"
+0x509f6c,SimGui::HudManager::resize,30,exact recon (hudManager); guess from retail use
+0x50a190,SimGui::HudManager::setStatusText,30,exact recon (hudManager); guess from retail use
+0x50a1e8,SimGui::HudManager::setStatusVisible,30,exact recon (hudManager); guess from retail use
+0x530b24,SimGui::RecruitDelegate::RecruitDelegate,30,exact recon (recruitDelegate); guess from retail use
+0x530b54,SimGui::RecruitDelegate::~RecruitDelegate,30,exact recon (recruitDelegate); guess from retail use
+0x530b88,SimGui::RecruitDelegate::fillCanRecruit,30,exact recon (recruitDelegate); guess from retail use
+0x530c4c,SimGui::RecruitDelegate::fillPilotList,20,"draft, not exact recon (recruitDelegate); guess from retail use"
+0x530cac,SimGui::RecruitDelegate::onAdd,30,exact recon (recruitDelegate); guess from retail use
+0x530cf8,SimGui::RecruitDelegate::onNewContentControl,30,exact recon (recruitDelegate); guess from retail use
+0x530dc0,SimGui::RecruitDelegate::onMessage,30,exact recon (recruitDelegate); guess from retail use
+0x530fcc,SimGui::HostDelegate::HostDelegate,30,exact recon (hostDelegate); guess from retail use
+0x530ffc,SimGui::HostDelegate::getVisiblePageTab,30,exact recon (hostDelegate); guess from retail use
+0x531058,SimGui::HostDelegate::showPage,30,exact recon (hostDelegate); guess from retail use
+0x5310a8,SimGui::HostDelegate::focusEdit,30,exact recon (hostDelegate); guess from retail use
+0x531110,SimGui::HostDelegate::saveServerSettings,30,exact recon (hostDelegate); guess from retail use
+0x531438,SimGui::HostDelegate::saveTeamAllowance,30,exact recon (hostDelegate); guess from retail use
+0x531590,SimGui::HostDelegate::saveTransport,30,exact recon (hostDelegate); guess from retail use
+0x531650,SimGui::HostDelegate::startServer,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x5318f4,SimGui::HostDelegate::loadMissionList,30,exact recon (hostDelegate); guess from retail use
+0x531998,SimGui::HostDelegate::resetMissionCycling,30,exact recon (hostDelegate); guess from retail use
+0x5319b0,SimGui::HostDelegate::buildVehicleButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x531be4,SimGui::HostDelegate::buildWeaponButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x531df0,SimGui::HostDelegate::buildItemButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x532964,SimGui::HostDelegate::buildTeamButtons,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x532ae4,SimGui::HostDelegate::fillTransportCombo,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x532c30,SimGui::HostDelegate::setVehicleFilter,30,exact recon (hostDelegate); guess from retail use
+0x532d54,SimGui::HostDelegate::setWeaponFilter,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x532f34,SimGui::HostDelegate::setItemFilter,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x533084,SimGui::HostDelegate::fillGameTypeCombo,30,exact recon (hostDelegate); guess from retail use
+0x533120,SimGui::HostDelegate::updatePreview,30,exact recon (hostDelegate); guess from retail use
+0x5331c0,SimGui::HostDelegate::updateControls,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x5334cc,SimGui::HostDelegate::onMessage,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x5339d4,SimGui::HostDelegate::onMissionChanged,30,exact recon (hostDelegate); guess from retail use
+0x533bd8,SimGui::HostDelegate::onNewContentControl,30,exact recon (hostDelegate); guess from retail use
+0x533c80,SimGui::HostDelegate::onAdd,30,exact recon (hostDelegate); guess from retail use
+0x533ccc,SimGui::HostDelegate::saveServerPrefs,30,exact recon (hostDelegate); guess from retail use
+0x533cf8,SimGui::HostDelegate::loadSettings,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x5344bc,SimGui::HostDelegate::validate,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x534d44,SimGui::HostDelegate::parseNumber,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x534dc8,SimGui::HostDelegate::isNumber,20,"draft, not exact recon (hostDelegate); guess from retail use"
+0x534df8,SimGui::HostDelegate::showError,30,exact recon (hostDelegate); guess from retail use
+0x535138,SimGui::HostDelegate::onDialogPop,30,exact recon (hostDelegate); guess from retail use
+0x53517c,SimGui::HostDelegate::loadVehicleChecks,30,exact recon (hostDelegate); guess from retail use
+0x535204,SimGui::HostDelegate::loadWeaponChecks,30,exact recon (hostDelegate); guess from retail use
+0x53528c,SimGui::HostDelegate::loadItemChecks,30,exact recon (hostDelegate); guess from retail use
+0x536ce8,SimGui::JoinDelegate::joinSelected,30,exact recon (joinDelegate); guess from retail use
+0x536eac,SimGui::JoinDelegate::pickServer,30,exact recon (joinDelegate); guess from retail use
+0x537104,SimGui::JoinDelegate::onGameInfo,20,"draft, not exact recon (joinDelegate); guess from retail use"
+0x53bb40,compareEntries,30,exact recon (waitRoomDelegate); guess from retail use
+0x53bbac,SimGui::WaitRoomDelegate::onMessage,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53c070,SimGui::WaitRoomDelegate::cancelReady,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c0c0,SimGui::WaitRoomDelegate::fireMissionEnd,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c204,SimGui::WaitRoomDelegate::updateButtons,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c500,SimGui::WaitRoomDelegate::getVisibleTabMessage,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c55c,SimGui::WaitRoomDelegate::showTab,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c6f8,SimGui::WaitRoomDelegate::preRender,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53c834,SimGui::WaitRoomDelegate::onAdd,30,exact recon (waitRoomDelegate); guess from retail use
+0x53c8c8,SimGui::WaitRoomDelegate::onNewContentControl,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53cd00,SimGui::WaitRoomDelegate::buildLists,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53dbc8,appendText,30,exact recon (waitRoomDelegate); guess from retail use
+0x53dc00,SimGui::appendHeader,30,exact recon (waitRoomDelegate); guess from retail use
+0x53dcf4,SimGui::appendRow,30,exact recon (waitRoomDelegate); guess from retail use
+0x53de1c,SimGui::WaitRoomDelegate::focusControl,30,exact recon (waitRoomDelegate); guess from retail use
+0x53de84,SimGui::WaitRoomDelegate::setButtonsEnabled,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53def4,SimGui::WaitRoomDelegate::checkVehicleAllowed,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53e040,SimGui::WaitRoomDelegate::setTabA,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e0c0,SimGui::WaitRoomDelegate::setTabB,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e130,SimGui::WaitRoomDelegate::setTabC,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e188,SimGui::WaitRoomDelegate::setTabD,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e1d0,SimGui::WaitRoomDelegate::setTabE,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e1ec,SimGui::WaitRoomDelegate::setHelpTagText,20,"draft, not exact recon (waitRoomDelegate); guess from retail use"
+0x53e3bc,SimGui::WaitRoomDelegate::layoutLists,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e4fc,SimGui::WaitRoomDelegate::onDialogPush,30,exact recon (waitRoomDelegate); guess from retail use
+0x53e5fc,SimGui::WaitRoomDelegate::onDialogPop,30,exact recon (waitRoomDelegate); guess from retail use
+0x53ea88,SimGui::RecPlayerDelegate::onNewContentControl,30,exact recon (recPlayerDelegate); guess from retail use
+0x53ebc0,SimGui::RecPlayerDelegate::onAdd,30,exact recon (recPlayerDelegate); guess from retail use
+0x53ec98,SimGui::RecPlayerDelegate::onMessage,30,exact recon (recPlayerDelegate); guess from retail use
+0x53edc4,SimGui::RecPlayerDelegate::preRender,30,exact recon (recPlayerDelegate); guess from retail use
+0x53efec,SimGui::RecPlayerDelegate::stripExtension,30,exact recon (recPlayerDelegate); guess from retail use
+0x53f01c,SimGui::RecPlayerDelegate::playSelected,30,exact recon (recPlayerDelegate); guess from retail use
+0x53f0a4,SimGui::RecPlayerDelegate::fillList,20,"draft, not exact recon (recPlayerDelegate); guess from retail use"
+0x53f198,SimGui::RecPlayerDelegate::onDialogPop,30,exact recon (recPlayerDelegate); guess from retail use
+0x547b64,SimGui::InputConfigDelegate::InputConfigDelegate,30,exact recon (inputConfigDelegate); guess from retail use
+0x547c48,SimGui::InputConfigDelegate::fillActionMaps,30,exact recon (inputConfigDelegate); guess from retail use
+0x547cc0,SimGui::InputConfigDelegate::updateButtons,30,exact recon (inputConfigDelegate); guess from retail use
+0x547d2c,SimGui::InputConfigDelegate::selectFileName,30,exact recon (inputConfigDelegate); guess from retail use
+0x547d90,SimGui::InputConfigDelegate::onMessage,30,exact recon (inputConfigDelegate); guess from retail use
+0x548364,SimGui::InputConfigDelegate::saveAndLeave,30,exact recon (inputConfigDelegate); guess from retail use
+0x548400,SimGui::InputConfigDelegate::saveKeyMap,30,exact recon (inputConfigDelegate); guess from retail use
+0x548594,SimGui::InputConfigDelegate::preRender,30,exact recon (inputConfigDelegate); guess from retail use
+0x5485f8,SimGui::InputConfigDelegate::processQuery,30,exact recon (inputConfigDelegate); guess from retail use
+0x548614,SimGui::InputConfigDelegate::processEvent,30,exact recon (inputConfigDelegate); guess from retail use
+0x54862c,SimGui::InputConfigDelegate::onInputEvent,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x54899c,SimGui::InputConfigDelegate::showPage,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549480,SimGui::InputConfigDelegate::loadDefaults,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x5495a4,SimGui::InputConfigDelegate::markMatchingOption,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549628,SimGui::InputConfigDelegate::layoutOptionButtons,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549850,SimGui::InputConfigDelegate::activatePage,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549d4c,SimGui::InputConfigDelegate::parseFloat,30,exact recon (inputConfigDelegate); guess from retail use
+0x549e18,SimGui::InputConfigDelegate::checkConflict,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549f84,SimGui::InputConfigDelegate::onAdd,30,exact recon (inputConfigDelegate); guess from retail use
+0x549fc0,SimGui::InputConfigDelegate::onNewContentControl,20,"draft, not exact recon (inputConfigDelegate); guess from retail use"
+0x549ff4,SimGui::InputConfigDelegate::onDialogPush,30,exact recon (inputConfigDelegate); guess from retail use
+0x54a100,SimGui::InputConfigDelegate::onDialogPop,30,exact recon (inputConfigDelegate); guess from retail use

@@ -3710,3 +3710,12 @@ what had come in since and what that one missed. Everything below was measured o
   GameInfo::address char[41], _actionMaps, pins, a delinker rule for '.sae' in tail parts of GUI files) are in blockers.csv rows and
   the reports. Lab requests R-029 (StaticInterior "sensorable" and an edited mission), R-030 (TeamPlay and team columns), R-031
   (scoreboard limits and order) sent on the owner's word.
+- **Parallel class run, wave 2 (owner: "Do the wave 2 and also the lead tasks left from wave 1"; 5 sonnet matchers, 2,248,940 subagent
+  tokens, 68 min):** accept_run all 32 lines 100%. Three checks, each ALL CHECKS PASSED: A (18 proven parts: vehcust 10, icdel 1,
+  waitdel 5, hudmgr p4, optdel p5) 525 files; B (8 pins: Vector<AddrEntry> triple by bytes, type descriptors SimpleText, GuiFancyList,
+  GuiServerList, GuiPhoneList, GuiButton, GuiTabCtrl from the RTTI table; joindel p1-p3, hostDelegate p1/p2, waitRoomDelegate_p4)
+  531 files, 46.707%; C (TWO-NAMES 0x40e204, 0x454a78, 0x46fca4, 0x471854 fixed in vehicle_p.h, vehicle_p1e, tank_p.h) same figure.
+  Lead finds: waitRoomDelegate_p4 casts to GuiTabCtrl in retail (the agent had GuiButton from a byte-identical twin; the relink showed
+  descriptor 0x4c917c at 0x53de3c); optdel's `_actionMaps` is InputConfig::Plugin::actionMapTypes (p5 WHOLE); camwp buildSegments
+  `(d -= np).len()` (C54, functional); GameInfo::address char[41]. 174 guessed names harvested. Left: hudManager p1/p2 pins, light
+  headers for GUI tail parts, the navm renames (recon/notes/lead_after_wave2_2026-11-22.md item 5).

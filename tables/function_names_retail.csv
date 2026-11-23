@@ -6078,12 +6078,14 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5380ac,32,SimGui::SplashDelegate::vfunc_33,carried:vtable-slot,70,0x53cadc,vtable SimGui::SplashDelegate#33 [same-size],SimGui::SplashDelegate#33
 0x5380cc,780,SimGui::SplashDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x53cafc,vtable SimGui::SplashDelegate#29 [changed?],SimGui::SplashDelegate#29
 0x5383d8,108,,start:status,,,,
-0x538444,140,,,,,,
+0x538444,48,,,,,,
+0x538474,0,,start:extra,,,,
 0x5384d0,80,,,,,,
 0x538520,124,,,,,,
 0x53859c,104,,,,0x53cff4,callee of 0x53da98 [same-size],
 0x538604,36,,,,0x53d05c,gap [size 36/36],
-0x538628,188,,,,0x53d080,strings,
+0x538628,104,,,,0x53d080,strings,
+0x538690,0,,start:extra,,,,
 0x5386e4,2396,SimGui::OptionsDelegate::vfunc_32,carried:vtable-slot,70,0x53d13c,vtable SimGui::OptionsDelegate#32 [same-strings],SimGui::OptionsDelegate#32
 0x539040,92,SimGui::OptionsDelegate::SimGui::Delegate_vfunc_29,carried:vtable-slot,70,0x53da98,vtable SimGui::OptionsDelegate#29 [same-size],SimGui::OptionsDelegate#29
 0x53909c,724,,,,0x53daf4,strings,
@@ -6133,7 +6135,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x53b96c,8,,,,0x5405ac,gap [size 8/8],
 0x53b974,84,SimGui::DedicatedDelegate::vfunc_32,carried:vtable-slot,70,0x5405b4,vtable SimGui::DedicatedDelegate#32 [same-strings],SimGui::DedicatedDelegate#32
 0x53b9c8,60,SimGui::DedicatedDelegate::onAdd,carried:vtable-sibling,75,0x540608,vtable SimGui::DedicatedDelegate#13 [same-strings],SimGui::DedicatedDelegate#13
-0x53ba04,424,SimGui::DedicatedDelegate::SimGui::Delegate_vfunc_28,carried:vtable-slot,70,0x540644,vtable SimGui::DedicatedDelegate#28 [same-strings],SimGui::DedicatedDelegate#28
+0x53ba04,316,SimGui::DedicatedDelegate::SimGui::Delegate_vfunc_28,carried:vtable-slot,70,0x540644,vtable SimGui::DedicatedDelegate#28 [same-strings],SimGui::DedicatedDelegate#28
+0x53bb40,108,,start:status,,,,
 0x53bbac,92,,,,,,
 0x53bc08,1128,SimGui::WaitRoomDelegate::vfunc_32,carried:vtable-slot,70,0x540848,vtable SimGui::WaitRoomDelegate#32 [same-strings],SimGui::WaitRoomDelegate#32
 0x53c070,80,,,,0x540cb0,callee of 0x540848 [same-size],

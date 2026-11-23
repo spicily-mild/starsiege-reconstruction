@@ -134,8 +134,6 @@ addr,size,source,file,symbol
 0x4e7718,65,twin,job03,BitmapBox_g::write
 0x4e795c,29,twin,job03,BitmapCtrl_g::onAdd
 0x4ee1cc,19,twin,job12,J12C3::paint
-0x4ef274,22,twin,job10,J10R4ef274::onDeleteNotify
-0x4f09d8,20,twin,job10,J10S4f09d8::hasChildren
 0x4f7804,330,recon,simGuiFancyList,@SimGui@GuiFancyList@$bctr$qqrv
 0x4f7950,238,recon,simGuiFancyList,@SimGui@GuiFancyList@onAdd$qqrv
 0x4f7a40,32,recon,simGuiFancyList,@SimGui@GuiFancyList@onRemove$qqrv
@@ -206,11 +204,6 @@ addr,size,source,file,symbol
 0x528e78,19,twin,job12,J12C1::paint
 0x52ac5c,21,twin,job10,J10M52ac5c
 0x52b18c,23,twin,job10,J10L52b18c::processEvent
-0x535574,500,recon,joinDelegate_p2,@AddressBook@add$qqrpxct14boolt3
-0x53576c,515,recon,joinDelegate_p2,@AddressBook@remove$qqrpxc
-0x535970,38,recon,joinDelegate_p2,@AddressBook@clearAll$qqrv
-0x535998,169,recon,joinDelegate_p2,@AddressBook@clearList$qqri
-0x535a44,274,recon,joinDelegate_p2,@AddressBook@find$qqrpxc
 0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv
 0x538474,90,recon,optionsDelegate,@SimGui@OptionsDelegate@getVisiblePageTab$qqrv
 0x5384d0,79,recon,optionsDelegate,@SimGui@OptionsDelegate@showPage$qqri
@@ -230,14 +223,7 @@ addr,size,source,file,symbol
 0x539ec8,413,recon,optionsDelegate,@SimGui@OptionsDelegate@loadResolutions$qqrv
 0x53a190,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveFullscreenDevice$qqrv
 0x53a294,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveWindowedDevice$qqrv
-0x53a35c,109,recon,optionsDelegate,@execKeyMapActions$qqrv
-0x53a3cc,223,recon,optionsDelegate,@SimGui@OptionsDelegate@onDialogPop$qqrp14SimGui@Controll
-0x53a4ac,207,recon,optionsDelegate,@SimGui@OptionsDelegate@saveOptionTabs$qqrv
-0x53a57c,357,recon,optionsDelegate,@SimGui@OptionsDelegate@loadOptionTabs$qqrv
-0x53a6e4,81,recon,optionsDelegate,@SimGui@OptionsDelegate@clearOptionTabs$qqrv
-0x53a738,234,recon,optionsDelegate,@apply3DCard$qqrpxc
 0x53e8ac,29,twin,job11,J11P53e8ac::step
-0x548614,23,twin,job11,J11E548614::processEvent
 0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
