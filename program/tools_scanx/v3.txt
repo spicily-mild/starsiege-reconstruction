@@ -1,0 +1,48 @@
+@@ old
+      int bottom = scanXEntries[0]->height;
+      int top = 0;
+      for (int i = 0; i < selected; i++)
+      {
+         top = bottom;
+         bottom += scanXEntries[i + 1]->height;
+      }
+@@ topfirst
+      int top = 0;
+      int bottom = scanXEntries[0]->height;
+      for (int i = 0; i < selected; i++)
+      {
+         top = bottom;
+         bottom += scanXEntries[i + 1]->height;
+      }
+@@ ptr
+      int top = 0;
+      int bottom = scanXEntries[0]->height;
+      ScanXEntry **p = &scanXEntries[0];
+      for (int i = 0; i < selected; i++)
+      {
+         p++;
+         top = bottom;
+         bottom += (*p)->height;
+      }
+@@ ptr2
+      int top = 0;
+      int bottom = scanXEntries[0]->height;
+      int i = 0;
+      ScanXEntry **p = &scanXEntries[0];
+      while (i < selected)
+      {
+         i++;
+         p++;
+         top = bottom;
+         bottom += (*p)->height;
+      }
+@@ idxwhile
+      int top = 0;
+      int bottom = scanXEntries[0]->height;
+      int i = 0;
+      while (i < selected)
+      {
+         i++;
+         top = bottom;
+         bottom += scanXEntries[i]->height;
+      }

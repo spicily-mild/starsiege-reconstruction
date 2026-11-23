@@ -1,0 +1,30 @@
+@@ old
+   if (scanXEntries.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;
+      int index = 0;
+      int rowBottom = scanXEntries[0]->height + rowTop;
+@@ A
+   if (scanXEntries.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;
+      int rowBottom = scanXEntries[0]->height + rowTop;
+      int index = 0;
+@@ B
+   const Box2I *r = &updateRect;
+   if (scanXEntries.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;
+      int rowBottom = scanXEntries[0]->height + rowTop;
+      int index = 0;
+@@ C
+   if (scanXEntries.empty() || !parent)
+      return;
+   {
+      const Box2I &r = updateRect;
+      int rowTop = position.y;
+      int rowBottom = scanXEntries[0]->height + rowTop;
+      int index = 0;

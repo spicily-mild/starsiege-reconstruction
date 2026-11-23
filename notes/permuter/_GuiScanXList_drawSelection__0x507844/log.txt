@@ -1,0 +1,6 @@
+start _GuiScanXList_drawSelection__0x507844: exact False, same size False, -S 82.5%, raw 74.3%
+round 1: 16 candidates
+  better: fields_ctor  exact False same size False -S 83.9 raw 74.7
+round 2: 39 candidates
+  better: fields_ctor+fields_ctor  exact False same size False -S 84.6 raw 74.8
+best: fields_ctor+fields_ctor -> exact False same size False -S 84.6 raw 74.8 (start -S 82.5 raw 74.3); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_GuiScanXList_drawSelection__0x507844/best.cpp.txt

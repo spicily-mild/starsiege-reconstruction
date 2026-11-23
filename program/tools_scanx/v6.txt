@@ -1,0 +1,24 @@
+@@ old
+            int top = offset.y + rowTop - position.y;
+            RectI sel(offset.x, top, extent.x + offset.x - 1, offset.y + rowBottom - position.y - 1);
+@@ V1
+            RectI sel(offset.x, offset.y + rowTop - position.y, extent.x + offset.x - 1, offset.y + rowBottom - position.y - 1);
+@@ V2
+            int top = offset.y + rowTop - position.y;
+            int right = extent.x + offset.x - 1;
+            RectI sel(offset.x, top, right, offset.y + rowBottom - position.y - 1);
+@@ V3
+            int top = offset.y + rowTop - position.y;
+            int bottom = offset.y + rowBottom - position.y - 1;
+            RectI sel(offset.x, top, extent.x + offset.x - 1, bottom);
+@@ V4
+            int top = (offset.y + rowTop) - position.y;
+            RectI sel(offset.x, top, (extent.x + offset.x) - 1, ((offset.y + rowBottom) - position.y) - 1);
+@@ V5
+            int top = offset.y + rowTop - position.y;
+            RectI sel(offset.x, top, position.y, 0);
+            sel.lowerR.x = extent.x + offset.x - 1;
+            sel.lowerR.y = offset.y + rowBottom - position.y - 1;
+@@ V6
+            int top = offset.y + rowTop - position.y;
+            RectI sel(Point2I(offset.x, top), Point2I(extent.x + offset.x - 1, offset.y + rowBottom - position.y - 1));

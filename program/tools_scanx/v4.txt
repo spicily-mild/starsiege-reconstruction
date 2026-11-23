@@ -1,0 +1,67 @@
+@@ old
+   position.y = 0;
+   extent.y = 0;
+   extent.x = 0xd5;
+   int i = 0;
+   while (i < scanXEntries.size())
+   {
+      ScanXEntry *entry = scanXEntries[i];
+      if (entry->id >= low)
+         break;
+      extent.y += entry->height;
+      position.y = -extent.y;
+      i++;
+   }
+@@ a
+   position.y = 0;
+   extent.y = 0;
+   int i = 0;
+   extent.x = 0xd5;
+   while (i < scanXEntries.size())
+   {
+      ScanXEntry *entry = scanXEntries[i];
+      if (entry->id >= low)
+         break;
+      extent.y += entry->height;
+      position.y = -extent.y;
+      i++;
+   }
+@@ b
+   position.y = 0;
+   extent.y = 0;
+   int i = 0;
+   extent.x = 0xd5;
+   while (i < scanXEntries.size())
+   {
+      if (scanXEntries[i]->id >= low)
+         break;
+      extent.y += scanXEntries[i]->height;
+      position.y = -extent.y;
+      i++;
+   }
+@@ c
+   position.y = 0;
+   extent.y = 0;
+   int i = 0;
+   extent.x = 0xd5;
+   while (i < scanXEntries.size())
+   {
+      ScanXEntry *entry = scanXEntries[i];
+      if (entry->id >= low)
+         break;
+      ScanXEntry **p = &scanXEntries[i];
+      extent.y += entry->height;
+      position.y = -extent.y;
+      i++;
+   }
+@@ d
+   position.y = 0;
+   extent.y = 0;
+   int i = 0;
+   extent.x = 0xd5;
+   while (i < scanXEntries.size() && scanXEntries[i]->id < low)
+   {
+      extent.y += scanXEntries[i]->height;
+      position.y = -extent.y;
+      i++;
+   }
