@@ -161,8 +161,11 @@ def vehicle_split(plain):
     return p[:head_end], p[head_end + 16:mid_end], f, p[q:]
 
 def vehicle_reader_need(d, plain, tail):
-    """bytes the game's reader needs for this stream (a model): the last input bit used to decode the record through its end byte 01,
-    plus a read-ahead of more than 8 buffered bits (an LZHUF-style GetBit). Gate (2026-11-23): all 755 distinct vehicle streams of
+    """bytes the game's reader needs for this stream: the last input bit used to decode the record through its end byte 01, plus
+    8 bits of read-ahead. From the code (2026-11-23, all in the relink): LZHuffman::getBit (lzhuff.cpp) refills while 8 bits or fewer
+    are buffered; a read past the object's block sets STRM_EOS (BlockRStream::read, blkstrm.cpp); Tank::read 0x4369f0 (tank_p3c) and
+    Herc::read 0x4a4800 then return ReadError (`sio.getStatus() == 0 ? Ok : ReadError`) and Persistent::Base::load deletes the object,
+    with no message. Gate (2026-11-23): all 755 distinct vehicle streams of
     the 1.000 install are exactly this long; the old tool's streams one byte shorter were not created (lab, EditorPilot/ScriptClass);
     the three community streams of another encoder (h_/c_FiRe_Origins, Pentagon) are exactly this long and are created (lab R-032)."""
     sys.path.insert(0, HERE)

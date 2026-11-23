@@ -3954,5 +3954,6 @@ what had come in since and what that one missed. Everything below was measured o
   than 8 bits buffered): a stream needs the record's last bit plus the read-ahead; all 755 distinct install vehicle streams are
   exactly that long; the old cut simulated on each is SHORT 755 of 755; the community three are exactly that long. New
   `vehicle_reader_need` and verdicts SAME / OTHER ENCODER (passes) / SHORT (fails); `lzh_decode(stats=)` gives the bits used. Gate:
-  install 75 of 75 pass; all 1,080 .mis held: 891 SAME, 3 OTHER ENCODER, 0 SHORT, 186 not missions. (The read-ahead is a model that
-  fits every case seen; the retail reader's own GetBit was not read.) SCRIPT_FACTS §14: the lab's script-class confirmations.
+  install 75 of 75 pass; all 1,080 .mis held: 891 SAME, 3 OTHER ENCODER, 0 SHORT, 186 not missions. (Read from the code afterwards, all in the relink: LZHuffman::getBit refills while <= 8 bits are
+  buffered; BlockRStream::read sets STRM_EOS past the block; Tank::read/Herc::read return ReadError on a bad status and
+  Persistent::Base::load deletes the object: a SHORT vehicle is dropped silently.) SCRIPT_FACTS §14: the lab's script-class confirmations.
