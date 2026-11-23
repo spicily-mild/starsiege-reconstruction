@@ -3895,3 +3895,10 @@ what had come in since and what that one missed. Everything below was measured o
   texts and tools (test data of one known exe for the reader); R-035 recorder-fix patched builds/DLLs with readmes and base exes (where
   the recorder breaks: AFTER_RECONSTRUCTION material); R-036 the starsiege_4gb build and similar engine patches (engine limits). All as
   data, nothing run.
+- **Flyer vehicle records (lead, 2026-11-23; owner: "The flyer.veh type files must be in a .vol because they do exist").** Scanned
+  every volume: our 557 distinct .vol (923 files) have no .veh/.fvh member and no member that starts with FLYR/HERC/TANK; the archive's
+  vol_members.tsv (1,098 volumes) has no .veh/.fvh member either (flyer-named members: flyer.DTS, flyerManeuver.ai (a BNET2 Bayes-net
+  file), lookout_flyer.dml, flytower.dml, terrain). Shipped flyer data is in two other places: the definitions datFlyer_*.cs in
+  scripts.vol, and FLYR vehicle records inside the missions (44 in the retail install; e.g. CB4.mis F2-F4, vehicle ids 18, 130, 132).
+  Wrapped as files, all 44 mission Flyer records dump + build byte-identical through build_vehicle_config.py (Herc 227, Tank 129):
+  the tool handles FLYR. Asked the owner which volume he means.

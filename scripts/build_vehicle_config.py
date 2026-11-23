@@ -33,6 +33,10 @@ Limit: a multiplayer loadout is sent with an 8-bit length, so a vehicle used onl
 GATE (2026-11-21): `check` over the 117 distinct vehicle files held by the reconstruction project (217 with duplicates): all 84 of
 record version 6 byte-identical after dump + build, 0 different; 33 of older versions (2: 4, 4: 29) refused. A built file (the stock
 Goad with other weapons, fire groups and a name) reads back with this tool and with decode_vehicle_config.py.
+Flyers (2026-11-23; owner: flyers are shipped): no FLYR loadout file exists in the 557 distinct volumes held here or the archive's
+1,098 (no .veh/.fvh member at all), but every Flyer object of a retail mission is the same record: wrapped as a file (tag FLYR, size,
+the object's version, its data) all 44 distinct mission Flyer records dump + build byte-identical, as do the 227 Herc and 129 Tank
+records of the missions. Flyer definitions themselves are data scripts (datFlyer_*.cs in scripts.vol), not vehicle files.
 """
 import sys, os, json, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
