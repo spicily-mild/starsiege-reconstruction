@@ -1,0 +1,5 @@
+start _SimGui_GuiIRCPeopleListBox_onRightMouse_0x4c4fe0: exact False, same size True, -S 100.0%, raw 91.3%
+round 1: 21 candidates
+round 2: 61 candidates
+round 3: 62 candidates
+best: (none) -> exact False same size True -S 100.0 raw 91.3 (start -S 100.0 raw 91.3); body in -

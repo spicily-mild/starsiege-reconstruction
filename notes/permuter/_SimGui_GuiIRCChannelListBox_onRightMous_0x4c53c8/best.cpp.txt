@@ -1,0 +1,24 @@
+{
+   bool fShowOpts;
+   Point2I pt = globalToLocalCoord(event.ptMouse);
+   if (! inHitArea(pt) || selectedRow == -1)
+      return;
+
+   IRCClient::Channel *channel = IRCClient::find(manager)->findChannel(NULL);
+   fShowOpts = (channel && channel->members.size() > 0) || (stricmp(textList[selectedRow].text, "status"));
+
+   GuiPopUpMenu *menu = new GuiPopUpMenu;
+   manager->addObject(menu);
+   menu->onWake();
+   menu->setPos(event.ptMouse);
+
+   menu->appendMenu(MENU_STRING | (fShowOpts ? 0 : MENU_DISABLED), 0x233b9, SimTagDictionary::getString(manager, 0x1fffc));
+   menu->appendMenu(MENU_SEPARATOR);
+
+   fShowOpts = (channel && channel->members.size() > 0);
+
+   menu->appendMenu(MENU_STRING | (fShowOpts ? 0 : MENU_DISABLED), 0x233bb, SimTagDictionary::getString(manager, 0x20023));
+   menu->appendMenu(MENU_STRING | (fShowOpts ? 0 : MENU_DISABLED), 0x233b0, SimTagDictionary::getString(manager, 0x1fffd));
+
+   root->pushDialogControl(menu);
+}

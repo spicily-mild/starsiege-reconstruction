@@ -1,0 +1,9 @@
+start _SimGui_GuiIRCListBox_onRender__0x4c4b74: exact False, same size False, -S 94.0%, raw 75.0%
+round 1: 62 candidates
+  better: swap_cmp  exact False same size False -S 94.3 raw 76.3
+  better: reverse_if  exact False same size False -S 94.9 raw 75.9
+round 2: 184 candidates
+  better: reverse_if+swap_cmp  exact False same size False -S 95.3 raw 77.2
+round 3: 187 candidates
+  better: reverse_if+swap_cmp+name_cond  exact False same size False -S 95.6 raw 67.0
+best: reverse_if+swap_cmp+name_cond -> exact False same size False -S 95.6 raw 67.0 (start -S 94.0 raw 75.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiIRCListBox_onRender__0x4c4b74/best.cpp.txt

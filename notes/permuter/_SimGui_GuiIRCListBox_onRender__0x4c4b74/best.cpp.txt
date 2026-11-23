@@ -1,0 +1,62 @@
+{
+   if (textList.size() != 0)
+   {
+      int topEdge = updateRect.fMin.y - offset.y;
+      int bottomEdge = updateRect.fMax.y - offset.y;
+      int firstRow = topEdge / cellHeight;
+      int lastRow = bottomEdge / cellHeight;
+      if (textList.size() <= firstRow)
+         firstRow = textList.size() - 1;
+      if (textList.size() <= lastRow)
+         lastRow = textList.size() - 1;
+
+      Resource<GFXBitmap> hBmp;
+      Point2I base = offset;
+      Point2I cur = base;
+      cur.y += firstRow * cellHeight;
+
+      for (int row = firstRow; row <= lastRow; row ++)
+      {
+         if (row == selectedRow)
+         {
+            DWORD color;
+            if (root->getFirstResponder() == this)
+               color = 0xed;
+            else if (active)
+               color = 0xee;
+            else
+               color = 0xf1;
+            sfc->drawRect2d(&RectI(Point2I(cur.x + 2, cur.y + 1), Point2I(updateRect.fMax.x - 2, cur.y + cellHeight - 1)), color);
+         }
+
+         bool _pc2 = iconTags1[row] != 0;
+         if (_pc2)
+         {
+            Point2I pt(cur.x + 5, cur.y + textVPosDelta + 9);
+            sfc->drawBitmap2d(hBmp = SimResource::loadByTag(manager, iconTags1[row], true), &pt);
+         }
+         if (iconTags2[row] != 0)
+         {
+            Point2I pt(cur.x + 17, cur.y + textVPosDelta + 9);
+            sfc->drawBitmap2d(hBmp = SimResource::loadByTag(manager, iconTags2[row], true), &pt);
+         }
+
+         Point2I textPt(iconColumns * 12 + cur.x + 5, cur.y + textVPosDelta + 4);
+         GFXFont *font;
+         if (row == selectedRow && this == root->getFirstResponder())
+            font = hFontHL;
+         else if (active)
+font = hFont;
+else
+font = hFontDisabled;
+         if (bool(hFontHL) && textList[row].text)
+            sfc->drawText_p(font, &textPt, textList[row].text);
+
+         cur.y += cellHeight;
+         Point2I lineA(cur.x, cur.y - 1);
+         Point2I lineB(updateRect.fMax.x - 1, cur.y - 1);
+         if (row != selectedRow && lineA.y < updateRect.fMax.y)
+            sfc->drawLine2d(&lineA, &lineB, 0xf0);
+      }
+   }
+}

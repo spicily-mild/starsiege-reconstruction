@@ -1,0 +1,5 @@
+start _SimGui_GuiIRCChannelListBox_onRightMous_0x4c53c8: exact False, same size True, -S 100.0%, raw 86.8%
+round 1: 14 candidates
+  better: hoist_decl  exact True same size True -S 100.0 raw 100.0
+EXACT after hoist_decl
+best: hoist_decl -> exact True same size True -S 100.0 raw 100.0 (start -S 100.0 raw 86.8); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiIRCChannelListBox_onRightMous_0x4c53c8/best.cpp.txt
