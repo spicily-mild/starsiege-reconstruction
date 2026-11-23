@@ -101,6 +101,9 @@ rules from `.claude/agents/matcher.md`, no verifier agents (the lead's `accept_r
 - **Wrap-up (the lead):** for each name `.venv/bin/python -I scripts/accept_run.py NAME --merge > work/accept_NAME.log 2>&1; tail -4`
   (merges only parts that read 100% and have no UNRESOLVED-AFTER-SWAP); requests from the reports that need a pin or a header
   change are done one at a time; ONE `tools/check_state --full`; on a failure `relink_triage.py`, then `swap_bisect.py` over the
-  new lines and park or drop the offender; `accept_run.py --post`; then per run the hand steps of the skill `starsiege-only`
+  new lines and park or drop the offender; `accept_run.py --post` (BEFORE committing recon/: it harvests names only from uncommitted
+  files; after a commit run `names_from_recon.py` on the run's file stems by hand, 2026-11-22); several smaller checks (A: proven parts,
+  B: parts that need pins, C: header fixes) find an offender faster than one big one; a dynamic_cast target copied from a
+  byte-identical twin may be wrong (waitRoomDelegate_p4: GuiTabCtrl, not GuiButton): the relink shows the descriptor address; then per run the hand steps of the skill `starsiege-only`
   (reported starts, quirk rows, `tables/class_runs.csv` and `tables/blockers.csv` rows, log entry), commit both repos, backup.
 - **Cost:** the lead cannot see agent tokens; note the owner's usage page before and after and write the difference in the log.

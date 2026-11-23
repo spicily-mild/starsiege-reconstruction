@@ -396,3 +396,11 @@ match the failure words too, or a failed run waits for ever.
 | replace carried names | `scripts/names_from_relink.py --replace` | 713 names replaced, old ones in `tables/names_replaced_relink.csv`; check names not in `tribes/` by hand (they are guesses) |
 | T1 measurement | `scripts/probes/t1_partial_rows.py` | 0 of 14,137 status rows partly in swapped code |
 | note | `xref.py` | "0 hits in 0 functions searched" means no function holds the address as a dword (the count is after the filter), not a broken tool |
+
+## Twenty-seventh session (2026-11-22)
+| what | where | note |
+|---|---|---|
+| people and words in recordings | `scripts/rec_people.py` | A-005; gate: the Dynamix recordings 0 undecoded packets, Tribes files reported as not decoded; `readable = n` marks misdecoded text (ATR2, protocol 0.305) |
+| StaticInterior fields | `scripts/mis_tool.py` (`"interior"`) | 333 of 333 retail nodes; 75 of 75 files still byte for byte through the writer |
+| parallel wrap-up | skill `parallel-run` §7 | `--post` before the recon commit; checks A/B/C; twin-copied cast targets can be wrong |
+| swap_bisect with SS_SWAPS | `recon/program/tools_ppsc/swap_bisect_ss.py` (agent ppsc) | not adopted yet: `scripts/swap_bisect.py` reads tools/swaps.txt only |

@@ -1,10 +1,10 @@
 # Status (the file a new session reads first; under 60 lines; figures only through `python3 -I scripts/status_update.py`)
 
-**State (2026-11-22, end of the twenty-sixth session: requests S-009 and L-007 answered (L-007 in part), cheap items, two class runs: SSTimerSet whole, Damage part 1 and ESCSDelegate part 3 swapped).**
-Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED,
-`PREP: 0 of 490 swaps fail`, identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
-This session (PROGRESS_LOG twenty-sixth): S-009 answered (`SCRIPT_FACTS` §8-9); `scripts/mis_tool.py` for the lab (75 of 75 `.mis` byte for byte, places of 4,226 objects, vehicles with pilot id); R-021 closed, two claims corrected, R-028 to the lab (the `if (x)` test, owner's word); 713 carried names replaced from the relink; Silent Thunder classes; T1 closed; class run `sstimer`: ssTimerSet.cpp and esDamage_p1.cpp swapped (vehicle headers now name the damage object Damage/ESDamage); class run `escs`: esCSDelegate_p3 swapped, p2 waits for a pin fix (toolchain question, blockers.csv); TWO-NAMES fixes prepared in `recon/notes/two_names_plan_2026-11-22.md` (three ready to apply).
-Carried over from the twenty-fourth: C++Builder 3 (bcc32 5.3) is installed as `C:\CB3` beside `C:\BC5` and retail is the stock 5.02 (`TOOLCHAIN.md`); `scripts/probes/source_check.py FILE` is the second oracle for stuck functions; **the two traces and L-007 are NOT done** (Next item 0); workflow `starsiege-classruns` is ready, not launched (`recon/notes/classruns_2026-11-22_args.json`); lead at the stop rule: Vehicle manager reloads.
+**State (2026-11-22, end of the twenty-seventh session: requests S-011, L-009, A-005 answered, R-028 closed, L-007 StaticInterior; class run sint and two parallel waves of five; 531 files).**
+Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`). Committed and verified: `tools/check_state --full`: ALL CHECKS PASSED, 531 files,
+identical to retail outside `.reloc` (handoff check). Both repos committed and bundled, nothing pushed, no agent running, nothing in progress.
+This session (PROGRESS_LOG twenty-seventh): S-011, L-009 (`SCRIPT_FACTS` §12, scoreboard), A-005 (`tables/recordings_people.csv`, `scripts/rec_people.py`), R-028 answered by the lab; L-007 StaticInterior fields; Earthsiege 2 triaged (only the stream library shared); lab requests R-029-R-031 sent (owner's word); class run sint (staticInterior.cpp whole); parallel waves 1 and 2 (owner allowed more agents; 4.8 M subagent tokens): camwp, navm, ppsc, optdel, joindel, recdel, waitdel, icdel, hudmgr, vehcust in part; pins for GUI type descriptors from the RTTI table; four TWO-NAMES fixed; quirk C54.
+Carried over: C++Builder 3 (`C:\CB3`) is the second oracle (`scripts/probes/source_check.py`): simVolumetric, simGuiFancyList and SaveGame's stuck functions are source, not compiler state (blockers.csv).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions).
 **Tokens, not time, are the limit:** stop a puzzle at its stop rule, ONE cheap agent at a time, read tool output as summaries.
@@ -12,9 +12,9 @@ File-loss risks come before tokens. The lead cannot see an agent's token use: th
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 530 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-22 22:47, 531 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-22 23:31, 531 swapped files): PASS, identical outside .reloc
 - from source: 531 files: 1295002 B = 46.68% of game code, 184217 B = 43.98% of game data from source
-- status table: functions: functional 66, lib 701, matching 7495, unstarted 6581
+- status table: functions: functional 66, lib 701, matching 7495, unstarted 6583
 - status table: BYTES matching: 1295772 of 2774280 reconstructable (46.707%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-22): recon files 267 functions, 76159 B; twins (same shape) 84 functions, 4362 B
@@ -27,20 +27,21 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`). S-009, S-011, L-009 answered (wait for the askers to close them; L-009: `SCRIPT_FACTS` §12); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), terrain/volume file names too; StaticInterior done 2026-11-22 (`"interior"`); the rest (SimTrigger ...) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
-1. **S1 Starsiege-only main line** (skill `starsiege-only`): `class_queue.py`, `make_brief.py CLASS` (its "Twin code" and "Script
-   evidence" sections), a first look at the bounds, ONE fresh sonnet `matcher` per run of about 10 KB (the prompt gives only the
-   target and what is known of the bounds), then `accept_run.py NAME`, `--merge`, the full check, `--post`. State of every file
-   worked and what is left in it: `tables/class_runs.csv`. **Parallel run: allowed by the owner 2026-11-22 ("I'll allow more agents for this run"); wave 1 ran and was accepted the same day.** When he calls it: `Workflow starsiege-classruns` with
-   wave 1 of the args file (regenerate the briefs first), wrap-up as in skill `parallel-run` section 7. **Class order (confirmed by the owner, 2026-11-21):** StaticShape and Vehicle each had one pass over every range (2026-11-21/22;
-   what is left per file: `tables/class_runs.csv`, `tables/blockers.csv`); SSTimerSet / Damage / ESDamage done 2026-11-22 (ssTimerSet whole, esDamage_p1; p2 draft: blockers.csv); ESCSDelegate worked 2026-11-22 (p3 swapped; p2 waits for a pin fix, blockers.csv); StaticInterior done 2026-11-22; **wave 1 of the parallel run done 2026-11-22** (camwp, navm, ppsc, optdel swapped in part; joindel waits for pins; blockers.csv); **wave 2 done 2026-11-22** (all five GUI screens in part, joindel too, 531 files); next: the GUI screens left in blockers.csv need light headers or a delinker rule for ".sae" in tail parts (one multiplier for every GUI file), hudManager p1/p2 pins, the navm renames; then the next queue items (class_queue: skip the two mislabelled rows, WORK_PACKAGES 4a). Later or
-   blocked: the Herc files 0x49c4c4-0x4a1bfc (float code; class_queue calls it "ESPluginInstance"), the HUD dialogs (TextEdit is swapped now; their queue row 0x4c5d2c-0x4cac64 is a type-descriptor block, WORK_PACKAGES §4a). GuiProfilePack: `recon/twins/small01.cpp`.
-2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
+0. **X1 requests of the other three** (open ones: `session_start.py`). **New, not read yet: A-007 (archive: engine triage of Dynamix titles it fetches for us) and L-010 (lab: how an AI pilot chooses its target).** S-009, S-011, L-009 answered (wait for the askers to close them; L-009: `SCRIPT_FACTS` §12); L-007 parts 1 and 2 done for the classes already run (`MIS_FORMAT.md`), terrain/volume file names too; StaticInterior done 2026-11-22 (`"interior"`); the rest (SimTrigger ...) with their class runs; R-028 (the `if (x)` test) waits for the lab. The other three traces (setChannel, isSafe, whole-squad order) come with their class runs.
+1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
+   `class_queue.py` (skip its two mislabelled rows: WORK_PACKAGES §4a), `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
+   ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). State per file: `tables/class_runs.csv`;
+   what waits: `tables/blockers.csv`. Done 2026-11-22: StaticInterior, the camera waypoint, nav-marker, PlayerPacketStreamClient files and the GUI screens
+   Join, Options, Recruit/Host, WaitRoom, InputConfig, HudManager (file B), VehCust, each in part. Next: the next queue items after a
+   look at their bounds; later or blocked: the Herc float file 0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
+2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves: hudManager p1/p2 pins (about 12), the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
    `applyList`), simVolumetric and simGuiFancyList (source matters by `scripts/probes/source_check.py`: test every spelling against retail AND the 5.3 pre-releases). toolPlugin is closed (`functional`). A stuck function: skill "When a function is stuck".
 3. **TW twin integration:** paused as separate runs (28 B per class-A run); twins go in through class runs (brief "Twin code").
 4. **E1b PlayerManager whole file** (about 36 KB): processEvent needs a model of quirk C25 first; missionStart open.
-5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them. T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
+5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them. Multipliers now: the class_queue mislabels;
+   tail parts of GUI files get ".dtb .dtf .sae" from the shared GUI headers (a light header per file, optionsDelegate_t.h style, or a delinker rule:
+   about 1.8 KB exact waits on it); type-descriptor pins straight from the RTTI table (find_pins finds them by bytes only). T1 closed 2026-11-22 (no partly covered rows; the headline does not under-count).
 6. **Z1 end state** when the owner says so. Filler: B3 back-ports (one Tribes file left: MainPlayerManager).
 
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked, untouched Tribes copy: `recon/dnet/code/NullNet.cpp`.
