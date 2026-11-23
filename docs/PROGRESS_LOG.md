@@ -3913,3 +3913,12 @@ what had come in since and what that one missed. Everything below was measured o
   vehicle lab saves for a player vehicle, and no shipped allowVehicle names a Flyer id. Corrected the id list in R-033, R-037,
   RECORDING_FORMAT.md and parse_recording2.py.
 - **Request R-038 to the lab (owner, 2026-11-23: "Ask the lab if it can build vehicles during an active game session the same way the datVehicle.cs does via script").** Looked up first: the lab sweep left newHerc/newTank/newFlyer uncalled. Retail reading given with it: DatPlugin::consoleCallback 0x41092c cases 1 (newHerc) and 0x1e (newFlyer) look the id up (0x4670c0), make and append a new definition for a new id, take the existing one otherwise; no load-time guard seen. Asked: a new id mid-mission, an edited stock id, what a joined client sees, and the vehicle lab / allowVehicle offline (Flyers too), on 1.000.
+- **S1 GuiScoreList + GuiScoreBoardController (one sonnet `matcher`, score), accepted: the whole file, 19 functions, 5,626 B.**
+  guiScoreList.cpp 0x4fe114 data 0x6dab80; accept_run 19 of 19 at 100%. The agent's gate passed only without simGuiHudScoreBoard_p1
+  (2 UNRESOLVED: the scoreboard created and drove the controller as the stand-in `SimGui::HudScoreList` with setMode/refresh). Lead:
+  simGuiHud2.h's HudScoreList is now `GuiScoreBoardController` (typedef kept; methods setHudSize 0x4ff200, rebuild 0x4ff270) and
+  simGuiHudScoreBoard(_p1).cpp call those; check_state --full ALL CHECKS PASSED, 571 files, 47.961%; name_conflicts 0 UNRESOLVED.
+  Bounds (agent, against the lead's brief): 0x4fe114 is not the 244-byte helper block but the list's qsort callback compareScoreRows
+  (244 B, exact at its address) and the file's first function; one 1999 file (the controller's vtable precedes the list's in the data).
+  Open request (headers): make GuiFancyScrollList::headerColor/lineColor/pbaTag public in simGuiFancyList.h (the file uses a
+  ScrollStyle subclass with casts meanwhile; identical code): do it when simGuiFancyList is worked. Quirk C69.

@@ -578,3 +578,4 @@ recon/program/code/guiScanXList.cpp 50702c 6dbf84
 recon/program/code/guiServerInfo_p1.cpp 4fa8c4 6da280
 recon/program/code/guiServerInfo_p2.cpp 4fb21c 6da3c8
 recon/program/code/guiServerInfo_p3.cpp 4fada0
+recon/program/code/guiScoreList.cpp 4fe114 6dab80

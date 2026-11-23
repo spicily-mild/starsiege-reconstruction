@@ -169,7 +169,6 @@ addr,size,source,file,symbol
 0x4fa780,6,recon,simGuiFancyList,@SimGui@GuiFancyScrollList@inspectRead$qqrp7Inspect
 0x4fc40c,72,twin,left2,SimCollisionTS3Image::SimCollisionTS3Image
 0x4fc5e4,22,twin,job11,J11F4fc5e4::onDeleteNotify
-0x4ff6f4,19,twin,job12,J12C2::paint
 0x500820,19,twin,job05,Canvas::editResized
 0x500834,63,twin,left1,TextWrap::setFont
 0x500874,19,twin,job05,Canvas::resize
