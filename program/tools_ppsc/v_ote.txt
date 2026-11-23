@@ -1,0 +1,66 @@
+@@ old
+   switch (event->mode)
+   {
+      case 0:
+      {
+         float stamp = event->stamp;
+         if (stamp > playbackEnd)
+            ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+         else
+            SimGame::get()->setTime(stamp);
+         break;
+      }
+      case 1:
+         break;
+   }
+   return true;
+@@ v1
+   switch (event->mode)
+   {
+      case 1:
+         break;
+      case 0:
+      {
+         float stamp = event->stamp;
+         if (stamp > playbackEnd)
+            ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+         else
+            SimGame::get()->setTime(stamp);
+      }
+   }
+   return true;
+@@ v2
+   switch (event->mode)
+   {
+      case 0:
+      {
+         float stamp = event->stamp;
+         if (stamp > playbackEnd)
+            ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+         else
+            SimGame::get()->setTime(stamp);
+      }
+      case 1:
+         break;
+   }
+   return true;
+@@ v3
+   if (event->mode == 0)
+   {
+      float stamp = event->stamp;
+      if (stamp > playbackEnd)
+         ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+      else
+         SimGame::get()->setTime(stamp);
+   }
+   return true;
+@@ v4
+   if (!event->mode)
+   {
+      float stamp = event->stamp;
+      if (stamp > playbackEnd)
+         ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+      else
+         SimGame::get()->setTime(stamp);
+   }
+   return true;

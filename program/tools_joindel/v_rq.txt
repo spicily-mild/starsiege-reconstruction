@@ -1,0 +1,96 @@
+@@ old
+   char c;
+   for (;;)
+   {
+      if (!stream->read(1, &c))
+         return false;
+      if (c == '"')
+         break;
+   }
+   int lim = size - 1;
+   int i = 0;
+   char *p = buf;
+   if (0 < lim)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < lim);
+   }
+   buf[i] = 0;
+   return true;
+@@ a
+   char c;
+   do
+   {
+      if (!stream->read(1, &c))
+         return false;
+   } while (c != '"');
+   int i = 0;
+   char *p = buf;
+   if (0 < size - 1)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < size - 1);
+   }
+   buf[i] = 0;
+   return true;
+@@ b
+   char c;
+   while (true)
+   {
+      if (!stream->read(1, &c))
+         return false;
+      if (c == '"')
+         break;
+   }
+   int i = 0;
+   char *p = buf;
+   if (0 < size - 1)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < size - 1);
+   }
+   buf[i] = 0;
+   return true;
+@@ c
+   char c;
+   bool ok;
+   do
+   {
+      ok = stream->read(1, &c);
+      if (!ok)
+         return false;
+   } while (c != '"');
+   int i = 0;
+   char *p = buf;
+   if (0 < size - 1)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < size - 1);
+   }
+   buf[i] = 0;
+   return true;
+@@

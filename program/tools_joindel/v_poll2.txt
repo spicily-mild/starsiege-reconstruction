@@ -1,0 +1,72 @@
+@@ old
+      for (i = 1; ; i++)
+      {
+         sprintf(var2, "$inet::IPBroadcast%d", i);
+         address = Console->getVariable(var2);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+      }
+   }
+   else if (kind == 3)
+   {
+      for (int i = 1; ; i++)
+      {
+         sprintf(var3, "$inet::IPXBroadcast%d", i);
+         address = Console->getVariable(var3);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+      }
+   }
+@@ w
+      i = 1;
+      while (true)
+      {
+         sprintf(var2, "$inet::IPBroadcast%d", i);
+         address = Console->getVariable(var2);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+         i++;
+      }
+   }
+   else if (kind == 3)
+   {
+      int j = 1;
+      while (true)
+      {
+         sprintf(var3, "$inet::IPXBroadcast%d", j);
+         address = Console->getVariable(var3);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+         j++;
+      }
+   }
+@@ d
+      i = 1;
+      do
+      {
+         sprintf(var2, "$inet::IPBroadcast%d", i);
+         address = Console->getVariable(var2);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+         i++;
+      } while (true);
+   }
+   else if (kind == 3)
+   {
+      int j = 1;
+      do
+      {
+         sprintf(var3, "$inet::IPXBroadcast%d", j);
+         address = Console->getVariable(var3);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+         j++;
+      } while (true);
+   }
+@@

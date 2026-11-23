@@ -1,0 +1,44 @@
+@@ old
+      for (int i = 1; i < 10; i++)
+      {
+         sprintf(buf, "$IRC::Server%d", i);
+         const char *server = Console->getVariable(buf);
+         sprintf(buf, "$IRC::Port%d", i);
+         const char *port = Console->getVariable(buf);
+         if (server && *server)
+            list->addServer(server, port);
+      }
+@@ hoist
+      const char *server;
+      const char *port;
+      for (int i = 1; i < 10; i++)
+      {
+         sprintf(buf, "$IRC::Server%d", i);
+         server = Console->getVariable(buf);
+         sprintf(buf, "$IRC::Port%d", i);
+         port = Console->getVariable(buf);
+         if (server && *server)
+            list->addServer(server, port);
+      }
+@@ hoist2
+      const char *server;
+      for (int i = 1; i < 10; i++)
+      {
+         sprintf(buf, "$IRC::Server%d", i);
+         server = Console->getVariable(buf);
+         sprintf(buf, "$IRC::Port%d", i);
+         const char *port = Console->getVariable(buf);
+         if (server && *server)
+            list->addServer(server, port);
+      }
+@@ index
+      int i;
+      for (i = 1; i < 10; i++)
+      {
+         sprintf(buf, "$IRC::Server%d", i);
+         const char *server = Console->getVariable(buf);
+         sprintf(buf, "$IRC::Port%d", i);
+         const char *port = Console->getVariable(buf);
+         if (server && *server)
+            list->addServer(server, port);
+      }

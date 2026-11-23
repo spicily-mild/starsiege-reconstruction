@@ -1,0 +1,6 @@
+start _JoinDelegate_showList__0x536214: exact False, same size False, -S 63.6%, raw 49.4%
+round 1: 87 candidates
+  better: hoist_decl  exact False same size False -S 66.4 raw 53.5
+round 2: 266 candidates
+  better: hoist_decl+reverse_if  exact False same size False -S 67.2 raw 54.7
+best: hoist_decl+reverse_if -> exact False same size False -S 67.2 raw 54.7 (start -S 63.6 raw 49.4); body in recon/program/tools_joindel/perm_showlist/best.cpp.txt

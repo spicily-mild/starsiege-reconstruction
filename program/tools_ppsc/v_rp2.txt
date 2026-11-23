@@ -1,0 +1,15 @@
+@@ old
+         pos = p;
+@@ v1
+         Point3F *dst = &pos;
+         *dst = p;
+@@ v2
+         setPos(p);
+@@@ recon/include/playerPacketStream_p.h
+@@ old
+   Vehicle *vehicle() { return (Vehicle *)controlObject; }
+@@ v2
+   Vehicle *vehicle() { return (Vehicle *)controlObject; }
+   void setPos(const Point3F &p) { pos = p; }
+@@ v3
+         pos.set(p.x, p.y, p.z);

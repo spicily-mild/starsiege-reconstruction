@@ -1,0 +1,40 @@
+@@ viaparam_write
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+   sio.write(4, &version);
+=====
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   a = 1;
+   sio.write(4, &a);
+@@ viab
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+   sio.write(4, &version);
+=====
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   b = 1;
+   sio.write(4, &b);
+@@ charver
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+   sio.write(4, &version);
+=====
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = b = 1;
+   sio.write(4, &version);

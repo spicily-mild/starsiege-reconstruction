@@ -1,0 +1,5 @@
+start _PlayerPacketStreamClient_onTimeEvent__0x41a014: exact False, same size False, -S 94.9%, raw 84.7%
+round 1: 6 candidates
+  better: hoist_decl  exact False same size False -S 96.6 raw 86.2
+round 2: 16 candidates
+best: hoist_decl -> exact False same size False -S 96.6 raw 86.2 (start -S 94.9 raw 84.7); body in recon/program/tools_ppsc/perm_ote/best.cpp.txt

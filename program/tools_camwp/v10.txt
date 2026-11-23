@@ -1,0 +1,28 @@
+@@ comma
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   sio.write(4, &(version = 1));
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+@@ ptr
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   int *pv = &version;
+   *pv = 1;
+   sio.write(4, pv);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+@@ short_then
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   version = (int)Persistent::Base::WriteError - 3;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+@@ fn
+   version = 1;
+=====
+   version = (a > a) + 1;

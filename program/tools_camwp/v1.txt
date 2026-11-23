@@ -1,0 +1,19 @@
+@@ old
+   TMat3F m;
+   m.p = w->pos;
+   w->rot.makeMatrix(&m);
+@@ qref
+   const QuatF &q = w->rot;
+   TMat3F m;
+   m.p = w->pos;
+   q.makeMatrix(&m);
+@@ qptr
+   const QuatF *q = &w->rot;
+   TMat3F m;
+   m.p = w->pos;
+   q->makeMatrix(&m);
+@@ qfirst
+   TMat3F m;
+   RMat3F *r = &m;
+   m.p = w->pos;
+   w->rot.makeMatrix(r);

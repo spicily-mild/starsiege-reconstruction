@@ -1,0 +1,41 @@
+@@ old
+   int n = strlen(path) - 1;
+   for (char *p = &path[n]; n > 0 && *p != '.'; p--)
+      n--;
+   strcpy(path + n, ".cs");
+@@ v1
+   int n = strlen(path) - 1;
+   for (char *p = &path[0] + n; n > 0 && *p != '.'; p--)
+      n--;
+   strcpy(path + n, ".cs");
+@@ v2
+   int len = strlen(path);
+   int n = len - 1;
+   char *p = path + n;
+   while (n > 0 && *p != '.')
+   {
+      n--;
+      p--;
+   }
+   strcpy(&path[n], ".cs");
+@@ v3
+   int n = strlen(path);
+   char *p = &path[--n];
+   while (n > 0 && *p != '.')
+   {
+      n--;
+      p--;
+   }
+   strcpy(&path[n], ".cs");
+@@ v4
+   int n = strlen(path) - 1;
+   char *p = &path[n];
+   for (; n > 0 && *p != '.'; p--, n--)
+      ;
+   strcpy(&path[n], ".cs");
+@@ v5
+   int n = strlen(path) - 1;
+   register char *p = &path[n];
+   for (; n > 0 && *p != '.'; p--)
+      n--;
+   strcpy(&path[n], ".cs");

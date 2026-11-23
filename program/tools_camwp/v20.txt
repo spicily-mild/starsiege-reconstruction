@@ -1,0 +1,48 @@
+@@ comma
+   float p0x = prev->pos.x;
+   float p0y = prev->pos.y;
+   float p0z = prev->pos.z;
+   float p1x = wpA->pos.x;
+   float p1y = wpA->pos.y;
+   float p1z = wpA->pos.z;
+   float p2x = wpB->pos.x;
+   float p2y = wpB->pos.y;
+   float p2z = wpB->pos.z;
+   float p3x = next->pos.x;
+   float p3y = next->pos.y;
+   float p3z = next->pos.z;
+=====
+   float p0x = prev->pos.x, p0y = prev->pos.y, p0z = prev->pos.z;
+   float p1x = wpA->pos.x, p1y = wpA->pos.y, p1z = wpA->pos.z;
+   float p2x = wpB->pos.x, p2y = wpB->pos.y, p2z = wpB->pos.z;
+   float p3x = next->pos.x, p3y = next->pos.y, p3z = next->pos.z;
+@@ ref
+   float p0x = prev->pos.x;
+   float p0y = prev->pos.y;
+   float p0z = prev->pos.z;
+   float p1x = wpA->pos.x;
+   float p1y = wpA->pos.y;
+   float p1z = wpA->pos.z;
+   float p2x = wpB->pos.x;
+   float p2y = wpB->pos.y;
+   float p2z = wpB->pos.z;
+   float p3x = next->pos.x;
+   float p3y = next->pos.y;
+   float p3z = next->pos.z;
+=====
+   const Point3F &a0 = prev->pos;
+   float p0x = a0.x;
+   float p0y = a0.y;
+   float p0z = a0.z;
+   const Point3F &a1 = wpA->pos;
+   float p1x = a1.x;
+   float p1y = a1.y;
+   float p1z = a1.z;
+   const Point3F &a2 = wpB->pos;
+   float p2x = a2.x;
+   float p2y = a2.y;
+   float p2z = a2.z;
+   const Point3F &a3 = next->pos;
+   float p3x = a3.x;
+   float p3y = a3.y;
+   float p3z = a3.z;

@@ -1,0 +1,19 @@
+@@ old
+   ChatScheduler *chat = (ChatScheduler *)manager->findObject(0x287);
+   if (chat)
+      sub_5589e0(chat);
+@@ v4
+   register SimManager *m = manager;
+   ChatScheduler *chat = (ChatScheduler *)m->findObject(0x287);
+   if (chat)
+      sub_5589e0(chat);
+@@ v5
+   SimManager *m = getManager();
+   ChatScheduler *chat = (ChatScheduler *)m->findObject(0x287);
+   if (chat)
+      sub_5589e0(chat);
+@@ v6
+   SimGui::Canvas *canvas;
+   ChatScheduler *chat = (ChatScheduler *)manager->findObject(0x287);
+   if (chat)
+      sub_5589e0(chat);

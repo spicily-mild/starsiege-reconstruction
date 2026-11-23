@@ -1,0 +1,33 @@
+@@ old
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   bool v;
+   if (kind == 0 || kind == 3)
+      v = true;
+   else
+      v = false;
+   ctrl2->setVisible(v);
+@@ a
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   int v = (kind == 0 || kind == 3) ? 1 : 0;
+   ctrl2->setVisible(v);
+@@ b
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   bool v = (kind == 0 || kind == 3) ? true : false;
+   ctrl2->setVisible(v);
+@@ c
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   unsigned char v;
+   if (kind == 0 || kind == 3)
+      v = 1;
+   else
+      v = 0;
+   ctrl2->setVisible(v);
+@@ d
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   bool v;
+   if (kind != 0 && kind != 3)
+      v = false;
+   else
+      v = true;
+   ctrl2->setVisible(v);
+@@

@@ -1,0 +1,39 @@
+@@ decl_in_branch_copyinit
+      Point3F v;
+      Point3F c;
+      if (!getDirection(&dir))
+         return true;
+      TMat3F m = getTransform();
+      if (event->message == CAMWP_ID_BTN_A)
+      {
+         v = Point3F(dir.y, -dir.x, dir.z);
+=====
+      if (!getDirection(&dir))
+         return true;
+      TMat3F m = getTransform();
+      Point3F c;
+      if (event->message == CAMWP_ID_BTN_A)
+      {
+         Point3F v = Point3F(dir.y, -dir.x, dir.z);
+-----
+         v = Point3F(-dir.y, dir.x, dir.z);
+=====
+         Point3F v = Point3F(-dir.y, dir.x, dir.z);
+@@ top_set
+         v = Point3F(dir.y, -dir.x, dir.z);
+=====
+         v.set(dir.y, -dir.x, dir.z);
+-----
+         v = Point3F(-dir.y, dir.x, dir.z);
+=====
+         v.set(-dir.y, dir.x, dir.z);
+@@ top_temp_named
+         v = Point3F(dir.y, -dir.x, dir.z);
+=====
+         Point3F t(dir.y, -dir.x, dir.z);
+         v = t;
+-----
+         v = Point3F(-dir.y, dir.x, dir.z);
+=====
+         Point3F t(-dir.y, dir.x, dir.z);
+         v = t;

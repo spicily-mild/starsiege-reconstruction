@@ -1,0 +1,14 @@
+@@ swapped
+static inline void orientationMatrix(const QuatF &q, const Point3F &p, TMat3F &m)
+=====
+static inline void orientationMatrix(const Point3F &p, const QuatF &q, TMat3F &m)
+-----
+orientationMatrix(rot, pos, 
+=====
+orientationMatrix(pos, rot, 
+@@ qfirst
+   m.p = p;
+   q.makeMatrix(&m);
+=====
+   q.makeMatrix(&m);
+   m.p = p;

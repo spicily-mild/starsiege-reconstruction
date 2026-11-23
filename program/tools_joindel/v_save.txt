@@ -1,0 +1,18 @@
+@@ old
+   Control *content = canvas->getContentControl();
+   ComboBox_g *combo = (ComboBox_g *) content->findControlWithTag(0x230f1);
+   TextList_g *list = combo->getArrayCtrl();
+   Console->setVariable("$client::ConnectionType", list->getSelectedText());
+@@ a
+   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1))->getArrayCtrl();
+   Console->setVariable("$client::ConnectionType", list->getSelectedText());
+@@ b
+   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+   TextList_g *list = combo->getArrayCtrl();
+   const char *text = list->getSelectedText();
+   Console->setVariable("$client::ConnectionType", text);
+@@ c
+   Control *content = canvas->getContentControl();
+   TextList_g *list = ((ComboBox_g *) content->findControlWithTag(0x230f1))->getArrayCtrl();
+   Console->setVariable("$client::ConnectionType", list->getSelectedText());
+@@

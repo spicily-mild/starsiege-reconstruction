@@ -1,0 +1,4 @@
+start _SimGui_OptionsDelegate_saveFullscreenDe_0x53a190: exact False, same size True, -S 95.1%, raw 70.7%
+round 1: 3 candidates
+round 2: 7 candidates
+best: (none) -> exact False same size True -S 95.1 raw 70.7 (start -S 95.1 raw 70.7); body in -

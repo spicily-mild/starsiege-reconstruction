@@ -1,0 +1,36 @@
+@@ ptrs
+static inline bool nearEq3(const Point3F &a, const Point3F &b)
+=====
+static inline bool nearEq3(const Point3F *a, const Point3F *b)
+-----
+   return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z);
+=====
+   return nearEq(a->x, b->x) && nearEq(a->y, b->y) && nearEq(a->z, b->z);
+-----
+nearEq3(cur->pos, p->pos)
+=====
+nearEq3(&cur->pos, &p->pos)
+@@ wpptrs
+static inline bool nearEq3(const Point3F &a, const Point3F &b)
+=====
+static inline bool nearEq3(const CamWaypoint *a, const CamWaypoint *b)
+-----
+   return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z);
+=====
+   return nearEq(a->pos.x, b->pos.x) && nearEq(a->pos.y, b->pos.y) && nearEq(a->pos.z, b->pos.z);
+-----
+nearEq3(cur->pos, p->pos)
+=====
+nearEq3(cur, p)
+@@ wprefs
+static inline bool nearEq3(const Point3F &a, const Point3F &b)
+=====
+static inline bool nearEq3(const CamWaypoint &a, const CamWaypoint &b)
+-----
+   return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z);
+=====
+   return nearEq(a.pos.x, b.pos.x) && nearEq(a.pos.y, b.pos.y) && nearEq(a.pos.z, b.pos.z);
+-----
+nearEq3(cur->pos, p->pos)
+=====
+nearEq3(*cur, *p)

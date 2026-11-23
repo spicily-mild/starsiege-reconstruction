@@ -1,0 +1,17 @@
+@@ comma
+         d -= np;
+=====
+         d.x -= np.x, d.y -= np.y, d.z -= np.z;
+@@ commavoid
+         d -= np;
+=====
+         (void)(d.x -= np.x), (void)(d.y -= np.y), (void)(d.z -= np.z);
+@@ ret
+         d -= np;
+=====
+         d = d - np;
+@@ cleartwo
+   seg.clear();
+   pathLen = 0;
+=====
+   pathLen = 0, seg.clear();

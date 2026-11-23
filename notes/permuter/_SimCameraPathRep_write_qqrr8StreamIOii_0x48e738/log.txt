@@ -1,0 +1,5 @@
+start _SimCameraPathRep_write_qqrr8StreamIOii_0x48e738: exact False, same size False, -S 90.9%, raw 90.9%
+round 1: 9 candidates
+round 2: 18 candidates
+round 3: 14 candidates
+best: (none) -> exact False same size False -S 90.9 raw 90.9 (start -S 90.9 raw 90.9); body in -

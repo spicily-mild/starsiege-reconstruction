@@ -1,0 +1,36 @@
+// 0x488bd0 (GUESS 0.2): true when the marker is NOT the one named after the local vehicle ("<prefix>:<name>" label; the prefix is the tag 0x2003e)
+bool ESNavMarker::sub_488bd0(unsigned char team, SimManager *m)
+{
+   if (hudExtra || team != teamMask || !navAllied(team, team))
+      return false;
+   PlayerPacketStreamClient *pm = static_cast<PlayerPacketStreamClient *>(m->findObject(PlayerPacketStreamClientId));
+   if (!pm)
+      return false;
+   Vehicle *v = pm->vehicle;
+   if (!v)
+      return false;
+   const char *prefix = SimTagDictionary::getString(m, 0x2003e);
+   unsigned prefixLen = strlen(prefix) + 1;
+   const char *n = name;
+   if (prefixLen > strlen(n))
+      return false;
+   return strcmp(v->getName(team), n + prefixLen) != 0;
+}
+=====
+// 0x488bd0 (GUESS 0.2): true when the marker is NOT the one named after the local vehicle ("<prefix>:<name>" label; the prefix is the tag 0x2003e)
+bool ESNavMarker::sub_488bd0(unsigned char team, SimManager *m)
+{
+   if (hudExtra || team != teamMask || !navAllied(team, team))
+      return false;
+   PlayerPacketStreamClient *pm = static_cast<PlayerPacketStreamClient *>(m->findObject(PlayerPacketStreamClientId));
+   if (!pm)
+      return false;
+   Vehicle *v = pm->vehicle;
+   if (!v)
+      return false;
+   unsigned prefixLen = strlen(SimTagDictionary::getString(m, 0x2003e)) + 1;
+   const char *n = name;
+   if (prefixLen > strlen(n))
+      return false;
+   return strcmp(v->getName(team), n + prefixLen) != 0;
+}

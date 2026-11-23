@@ -1,0 +1,33 @@
+@@ setset
+   pos.x = 0;
+   pos.y = 0;
+   pos.z = 0;
+   rot.x = 0;
+   rot.y = 0;
+   rot.z = 0;
+   rot.w = 1.0f;
+=====
+   pos.set(0, 0, 0);
+   rot.set(0, 0, 0, 1.0f);
+@@ setident
+   pos.x = 0;
+   pos.y = 0;
+   pos.z = 0;
+   rot.x = 0;
+   rot.y = 0;
+   rot.z = 0;
+   rot.w = 1.0f;
+=====
+   pos.set(0, 0, 0);
+   rot.identity();
+@@ setpt
+   pos.x = 0;
+   pos.y = 0;
+   pos.z = 0;
+   rot.x = 0;
+   rot.y = 0;
+   rot.z = 0;
+   rot.w = 1.0f;
+=====
+   pos.set();
+   rot.identity();

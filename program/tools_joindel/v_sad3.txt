@@ -1,0 +1,32 @@
+@@ old
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   ctrl->setVisible(kind == 0 || kind == 3);
+   canvas->rebuildTabList();
+@@ a
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   bool v;
+   if (kind == 0 || kind == 3)
+      v = true;
+   else
+      v = false;
+   ctrl2->setVisible(v);
+   canvas->rebuildTabList();
+@@ b
+   Control *ctrl2 = dialog->findControlWithTag(0x22eb3);
+   ctrl2->setVisible(kind == 0 || kind == 3);
+   canvas->rebuildTabList();
+@@ c
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   int v;
+   if (kind == 0 || kind == 3)
+      v = 1;
+   else
+      v = 0;
+   ctrl->setVisible(v);
+   canvas->rebuildTabList();
+@@ d
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   bool v = kind == 0 || kind == 3;
+   ctrl->setVisible(v);
+   canvas->rebuildTabList();
+@@

@@ -1,0 +1,30 @@
+// 0x488b60 (new function start, found by navm; GUESS 0.4): the marker of the list with this object name (case-sensitive), or 0
+SimObject *ESNavMarker::findByName(const char *objName, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   if (!set || !objName)
+      return 0;
+   for (SimSet::iterator it = set->begin(); it != set->end(); it++)
+   {
+      SimObject *o = *it;
+      if (!strcmp(o->getName(), objName))
+         return o;
+   }
+   return 0;
+}
+=====
+// 0x488b60 (new function start, found by navm; GUESS 0.4): the marker of the list with this object name (case-sensitive), or 0
+SimObject *ESNavMarker::findByName(const char *objName, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   if (set && objName)
+   {
+      for (SimSet::iterator it = set->begin(); it != set->end(); it++)
+      {
+         SimObject *o = *it;
+         if (!strcmp(o->getName(), objName))
+            return o;
+      }
+   }
+   return 0;
+}

@@ -1,0 +1,23 @@
+@@ old
+         bool playback = !isServer && owner->getStreamMode() == Net::PacketStream::PlaybackMode ? true : false;
+@@ v1
+         bool playback;
+         if (isServer || owner->getStreamMode() != Net::PacketStream::PlaybackMode)
+            playback = false;
+         else
+            playback = true;
+@@ v2
+         bool playback;
+         if (!isServer && owner->getStreamMode() == Net::PacketStream::PlaybackMode)
+            playback = true;
+         else
+            playback = false;
+@@ v3
+         bool playback = false;
+         if (!isServer)
+            if (owner->getStreamMode() == Net::PacketStream::PlaybackMode)
+               playback = true;
+@@ v4
+         bool playback = true;
+         if (isServer || owner->getStreamMode() != Net::PacketStream::PlaybackMode)
+            playback = false;

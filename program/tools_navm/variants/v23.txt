@@ -1,0 +1,173 @@
+// 0x48add8 (GUESS 0.3): draws the live quads (a flat textured, alpha-faded polygon each) of the trail: the number drawn and the distance beyond which
+// a quad is skipped shrink with the static `fade` (0x6c6e34, a detail setting, probably 0..1), the newest fifth fades in
+void Footprints::render(TSRenderContext &rc)
+{
+   TS::Camera *cam = rc.getCamera();
+   TS::PointArray *pa = rc.getPointArray();
+   GFXSurface *srf = rc.getSurface();
+   pa->useTextures(true);
+   pa->useTextures(texCoords);
+   pa->useIntensities(false);
+   pa->useBackFaceTest(true);
+   srf->setFillMode((GFXFillMode)1);
+   srf->setHazeSource((GFXHazeSource)8);
+   srf->setShadeSource((GFXShadeSource)1);
+   srf->setTexturePerspective(false);
+   srf->setTransparency(false);
+   srf->setAlphaSource((GFXAlphaSource)3);
+   srf->setTextureMap(hTexture);
+   int vis = -1;
+   Point3F camPos = cam->getTCW().p;
+   float pix = cam->projectRadius(radius, 1.0f);
+   float denom = (1.0f - fade) * 6.0f + 2.0f * fade;
+   float lim = pix / denom;
+   lim = lim * lim;
+   int size = corner0.size();
+   int n;
+   if (first <= last)
+      n = last - first + 1;
+   else
+      n = last - first + size + 1;
+   int maxN = (int)(fade * 100.0f);
+   int start = first;
+   if (maxN < n)
+   {
+      int skip = n - maxN;
+      n = maxN;
+      start += skip;
+      if (start > size)
+         start -= size;
+   }
+   int fadeN = (int)((float)maxN * 0.2f);
+   int solid = maxN - fadeN;
+   int fadeFrom = n - solid;
+   float slope = 1.0f / (float)fadeN;
+   float alpha0 = 1.0f - (float)fadeFrom * slope;
+   if (alpha0 < 0.0f)
+      alpha0 = 0;
+   srf->setZTest(2);
+   for (int i = 0; i < n; i++, start++)
+   {
+      if (start == size)
+         start = 0;
+      if (i == 0 || (start & 7) == 0)
+      {
+         vis = cam->testVisibility(boxes[start >> 3], -1.0f);
+         if (vis == 0x80)
+         {
+            int next = (start & ~7) + 7;
+            if (next >= size)
+               next = size - 1;
+            i += next - start;
+            start = next;
+            continue;
+         }
+      }
+      Point3F d = corner0[start] - camPos;
+      if (m_dot(d, d) > lim)
+         continue;
+      cam->pushVisibility(vis);
+      pa->setVisibility(vis);
+      pa->reset();
+      pa->addPoints(1, &corner0[start]);
+      pa->addPoints(1, &corner1[start]);
+      pa->addPoints(1, &corner2[start]);
+      pa->addPoints(1, &corner3[start]);
+      if (i <= fadeFrom)
+         srf->setConstantAlpha((float)i * slope + alpha0);
+      pa->drawPoly(4, (const TS::VertexIndexPair *)quad, 0);
+      cam->popVisibility();
+   }
+   srf->setZTest(1);
+   srf->setAlphaSource((GFXAlphaSource)0);
+   srf->setConstantAlpha(1.0f);
+}
+
+
+=====
+// 0x48add8 (GUESS 0.3): draws the live quads (a flat textured, alpha-faded polygon each) of the trail: the number drawn and the distance beyond which
+// a quad is skipped shrink with the static `fade` (0x6c6e34, a detail setting, probably 0..1), the newest fifth fades in
+void Footprints::render(TSRenderContext &rc)
+{
+   TS::Camera *cam = rc.getCamera();
+   TS::PointArray *pa = rc.getPointArray();
+   GFXSurface *srf = rc.getSurface();
+   pa->useTextures(true);
+   pa->useTextures(texCoords);
+   pa->useIntensities(false);
+   pa->useBackFaceTest(true);
+   srf->setFillMode((GFXFillMode)1);
+   srf->setHazeSource((GFXHazeSource)8);
+   srf->setShadeSource((GFXShadeSource)1);
+   srf->setTexturePerspective(false);
+   srf->setTransparency(false);
+   srf->setAlphaSource((GFXAlphaSource)3);
+   srf->setTextureMap(hTexture);
+   int vis = -1;
+   Point3F camPos = cam->getTCW().p;
+   float pix = cam->projectRadius(radius, 1.0f);
+   float denom = (1.0f - fade) * 6.0f + 2.0f * fade;
+   float lim = pix / denom;
+   lim = lim * lim;
+   int size = corner0.size();
+   int n;
+   if (first <= last)
+      n = last - first + 1;
+   else
+      n = last - first + size + 1;
+   int maxN = (int)(fade * 100.0f);
+   int start = first;
+   if (maxN < n)
+   {
+      int skip = n;
+      n = maxN;
+      skip -= maxN;
+      start += skip;
+      if (start > size)
+         start -= size;
+   }
+   int fadeN = (int)((float)maxN * 0.2f);
+   int solid = maxN - fadeN;
+   int fadeFrom = n - solid;
+   float slope = 1.0f / (float)fadeN;
+   float alpha0 = 1.0f - (float)fadeFrom * slope;
+   if (alpha0 < 0.0f)
+      alpha0 = 0;
+   srf->setZTest(2);
+   for (int i = 0; i < n; i++, start++)
+   {
+      if (start == size)
+         start = 0;
+      if (i == 0 || (start & 7) == 0)
+      {
+         vis = cam->testVisibility(boxes[start >> 3], -1.0f);
+         if (vis == 0x80)
+         {
+            int next = (start & ~7) + 7;
+            if (next >= size)
+               next = size - 1;
+            i += next - start;
+            start = next;
+            continue;
+         }
+      }
+      Point3F d = corner0[start] - camPos;
+      if (m_dot(d, d) > lim)
+         continue;
+      cam->pushVisibility(vis);
+      pa->setVisibility(vis);
+      pa->reset();
+      pa->addPoints(1, &corner0[start]);
+      pa->addPoints(1, &corner1[start]);
+      pa->addPoints(1, &corner2[start]);
+      pa->addPoints(1, &corner3[start]);
+      if (i <= fadeFrom)
+         srf->setConstantAlpha((float)i * slope + alpha0);
+      pa->drawPoly(4, (const TS::VertexIndexPair *)quad, 0);
+      cam->popVisibility();
+   }
+   srf->setZTest(1);
+   srf->setAlphaSource((GFXAlphaSource)0);
+   srf->setConstantAlpha(1.0f);
+}
+

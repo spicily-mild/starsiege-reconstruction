@@ -1,0 +1,24 @@
+@@ localvar
+   sio.write(1);
+=====
+   int version = 1;
+   sio.write(version);
+@@ localvar2
+   sio.write(1);
+=====
+   int version;
+   version = 1;
+   sio.write(version);
+@@ constvar
+   sio.write(1);
+=====
+   const int version = 1;
+   sio.write(version);
+@@ uint
+   sio.write(1);
+=====
+   sio.write((UInt32)1);
+@@ ternary
+   sio.write(1);
+=====
+   sio.write(sizeof(int) - 3);

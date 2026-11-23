@@ -1,0 +1,74 @@
+@@ old
+   if (isServer)
+   {
+      Net::GhostManager *gm = owner->getGhostManager();
+      if (bstream->readFlag() && controlObject)
+      {
+         vehicle()->readPacketControlled(bstream);
+         gm->setScopeObject(vehicle());
+      }
+      if (bstream->readFlag())
+      {
+         int x = bstream->readSignedInt(16);
+         int y = bstream->readSignedInt(16);
+         int z = bstream->readSignedInt(16);
+@@ v1
+   if (isServer)
+   {
+      Net::GhostManager *gm = owner->getGhostManager();
+      if (bstream->readFlag() && controlObject)
+      {
+         vehicle()->readPacketControlled(bstream);
+         gm->setScopeObject(vehicle());
+      }
+      if (bstream->readFlag())
+      {
+         int x, y, z;
+         x = bstream->readSignedInt(16);
+         y = bstream->readSignedInt(16);
+         z = bstream->readSignedInt(16);
+@@ v2
+   if (isServer)
+   {
+      if (bstream->readFlag() && controlObject)
+      {
+         vehicle()->readPacketControlled(bstream);
+         owner->getGhostManager()->setScopeObject(vehicle());
+      }
+      if (bstream->readFlag())
+      {
+         int x = bstream->readSignedInt(16);
+         int y = bstream->readSignedInt(16);
+         int z = bstream->readSignedInt(16);
+@@ v3
+   if (isServer)
+   {
+      Net::GhostManager *gm = owner->getGhostManager();
+      if (bstream->readFlag())
+      {
+         if (controlObject)
+         {
+            vehicle()->readPacketControlled(bstream);
+            gm->setScopeObject(vehicle());
+         }
+      }
+      if (bstream->readFlag())
+      {
+         int x = bstream->readSignedInt(16);
+         int y = bstream->readSignedInt(16);
+         int z = bstream->readSignedInt(16);
+@@ v4
+   Net::GhostManager *gm;
+   if (isServer)
+   {
+      gm = owner->getGhostManager();
+      if (bstream->readFlag() && controlObject)
+      {
+         vehicle()->readPacketControlled(bstream);
+         gm->setScopeObject(vehicle());
+      }
+      if (bstream->readFlag())
+      {
+         int x = bstream->readSignedInt(16);
+         int y = bstream->readSignedInt(16);
+         int z = bstream->readSignedInt(16);

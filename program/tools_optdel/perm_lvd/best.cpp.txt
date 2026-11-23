@@ -1,0 +1,73 @@
+{
+   TextList_g * windowedList;
+   Control *windowedCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7d);
+   windowedList = ((ComboBox_g *) windowedCtrl)->getArrayCtrl();
+   Control *fullscreenCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7e);
+   TextList_g *fullscreenList = ((ComboBox_g *) fullscreenCtrl)->getArrayCtrl();
+   GWCanvasView_g *simCanvas = (GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
+   GFXDevice *windowedDevice = simCanvas->windowedDevice;
+   GFXDevice *fullscreenDevice = simCanvas->fullscreenDevice;
+   int windowedId = windowedDevice ? windowedDevice->getDeviceId() : 0;
+   int fullscreenId = fullscreenDevice ? fullscreenDevice->getDeviceId() : 0;
+   GFXDeviceDescriptor *devices;
+   int count;
+   deviceManager.enumerateDevices(count, devices);
+   for (int i = 0; i < count; i++)
+   {
+      switch (devices[i].deviceId)
+      {
+      case GFX_OPENGL_DEVICE:
+         if (devices[i].pRendererName && !stricmp(devices[i].pRendererName, "GDI Generic"))
+            continue;
+         if (devices[i].pRendererName && !stricmp(devices[i].pRendererName, "3dfx"))
+            continue;
+         break;
+      case GFX_SOFTWARE_DEVICE:
+      case GFX_GLIDE_DEVICE:
+         break;
+      default:
+         continue;
+      }
+      if (devices[i].flags & GFXDeviceDescriptor::runsFullscreen)
+      {
+         fullscreenList->addEntry(devices[i].name);
+         if (devices[i].deviceId == fullscreenId)
+         {
+            fullscreenList->setSelected(fullscreenList->getNumEntries() - 1);
+            ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+         }
+      }
+      if (devices[i].flags & GFXDeviceDescriptor::runsWindowed)
+      {
+         windowedList->addEntry(devices[i].name);
+         if (devices[i].deviceId == windowedId)
+         {
+            windowedList->setSelected(windowedList->getNumEntries() - 1);
+            ((ComboBox_g *) windowedCtrl)->updateFromArrayCtrl();
+         }
+      }
+   }
+   const char *name;
+   if (((GWCanvas *) simCanvas)->isFullScreen())
+      name = ((GWCanvas *) simCanvas)->getDeviceName(fullscreenId);
+   else
+      name = Console->getVariable("$pref::GWC::SIM_FS_DEVICE");
+   int index = 0;
+   if (name && *name)
+      index = fullscreenList->findEntry(name);
+   if (index < -1)
+      index = 0;
+   fullscreenList->setSelected(index);
+   ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+   Console->setVariable("$pref::GWC::SIM_FS_DEVICE", fullscreenList->getSelectedText());
+   saveFullscreenDevice();
+   name = Console->getVariable("$pref::GWC::SIM_WINDOWED_DEVICE");
+   index = 0;
+   if (name && *name)
+      index = windowedList->findEntry(name);
+   if (index < -1)
+      index = 0;
+   windowedList->setSelected(index);
+   ((ComboBox_g *) windowedCtrl)->updateFromArrayCtrl();
+   saveWindowedDevice();
+}

@@ -1,0 +1,34 @@
+@@ s1only
+         CamSegment *s0 = cur;
+         CamSegment *s1 = cur + 1;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s1->pos, t, pos);
+         rot.interpolate(s0->rot, s1->rot, t);
+=====
+         CamSegment *s1 = cur + 1;
+         float t = segPos / cur->length;
+         lerpPoint(cur->pos, s1->pos, t, pos);
+         rot.interpolate(cur->rot, s1->rot, t);
+@@ s0only
+         CamSegment *s0 = cur;
+         CamSegment *s1 = cur + 1;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s1->pos, t, pos);
+         rot.interpolate(s0->rot, s1->rot, t);
+=====
+         CamSegment *s0 = cur;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s0[1].pos, t, pos);
+         rot.interpolate(s0->rot, s0[1].rot, t);
+@@ ptrs
+         CamSegment *s0 = cur;
+         CamSegment *s1 = cur + 1;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s1->pos, t, pos);
+         rot.interpolate(s0->rot, s1->rot, t);
+=====
+         CamSegment *s0 = cur;
+         CamSegment *s1 = s0 + 1;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s1->pos, t, pos);
+         rot.interpolate(s0->rot, s1->rot, t);

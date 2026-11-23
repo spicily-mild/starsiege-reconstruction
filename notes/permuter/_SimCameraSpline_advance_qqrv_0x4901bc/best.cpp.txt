@@ -1,0 +1,31 @@
+{
+   if (rep)
+   {
+      float now = manager->getCurrentTime();
+      float dt = now - lastTime;
+      if (IsZero(dt) == false)
+      {
+         float step = dt * speed;
+         segPos += step;
+         pathPos += step;
+         while (segPos >= cur->length)
+         {
+            segPos -= cur->length;
+            cur++;
+            if (&seg.last() == cur)
+            {
+               pathPos -= pathLen;
+               buildSegments(rep->nextTo(&wpA->pos));
+            }
+         }
+         CamSegment *s1 = cur + 1;
+         CamSegment *s0 = cur;
+         float t = segPos / s0->length;
+         lerpPoint(s0->pos, s1->pos, t, pos);
+         rot.interpolate(s0->rot, s1->rot, t);
+         t = pathPos / pathLen;
+         fov = (1.0f - t) * wpA->fov + wpB->fov * t;
+         lastTime = now;
+      }
+   }
+}

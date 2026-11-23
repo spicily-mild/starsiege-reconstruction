@@ -1,0 +1,34 @@
+@@ eqfalse
+   if (!isGhost())
+   {
+      wp.clear();
+=====
+   if (isGhost() == false)
+   {
+      wp.clear();
+@@ local
+   if (!isGhost())
+   {
+      wp.clear();
+=====
+   bool gh = isGhost();
+   if (!gh)
+   {
+      wp.clear();
+@@ neg2
+   if (!isGhost())
+   {
+      wp.clear();
+=====
+   if (!(isGhost() != 0))
+   {
+      wp.clear();
+@@ ifghost_else
+   if (!isGhost())
+   {
+      wp.clear();
+=====
+   if (isGhost())
+      return;
+   {
+      wp.clear();

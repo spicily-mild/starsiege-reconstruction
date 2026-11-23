@@ -1,0 +1,15 @@
+@@ old
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+@@ v1
+   register SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+@@ v2
+   int kind = client->cameraKindOf((SimObject *)v);
+@@ v3
+   SimObject *obj = (SimObject *)v;
+   int kind = client->cameraKindOf(obj);
+@@ v4
+   int kind = client->cameraKindOf(v);
+   if (!kind && v)
+      return 0;

@@ -1,0 +1,25 @@
+@@ old
+         Point3F p;
+         p.x = (float)(x << 2);
+         p.y = (float)(y << 2);
+         p.z = (float)(z << 2);
+         Point3F *dst = &pos;
+         *dst = p;
+@@ v1
+         Point3F *dst = &pos;
+         Point3F p;
+         p.x = (float)(x << 2);
+         p.y = (float)(y << 2);
+         p.z = (float)(z << 2);
+         *dst = p;
+@@ v2
+         Point3F *dst = &pos;
+         Point3F p((float)(x << 2), (float)(y << 2), (float)(z << 2));
+         *dst = p;
+@@ v3
+         Point3F &dst = pos;
+         Point3F p;
+         p.x = (float)(x << 2);
+         p.y = (float)(y << 2);
+         p.z = (float)(z << 2);
+         dst = p;

@@ -1,0 +1,4 @@
+start _SimGui_OptionsDelegate_saveResolution__0x53a208: exact False, same size False, -S 96.4%, raw 77.1%
+round 1: 9 candidates
+round 2: 24 candidates
+best: (none) -> exact False same size False -S 96.4 raw 77.1 (start -S 96.4 raw 77.1); body in -

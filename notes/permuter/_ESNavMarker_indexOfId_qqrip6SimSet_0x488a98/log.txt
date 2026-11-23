@@ -1,0 +1,5 @@
+start _ESNavMarker_indexOfId_qqrip6SimSet_0x488a98: exact False, same size False, -S 96.5%, raw 96.5%
+round 1: 25 candidates
+round 2: 71 candidates
+round 3: 77 candidates
+best: (none) -> exact False same size False -S 96.5 raw 96.5 (start -S 96.5 raw 96.5); body in -

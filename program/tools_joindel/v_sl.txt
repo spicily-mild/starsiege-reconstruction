@@ -1,0 +1,61 @@
+@@ old
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   else
+      kind = newKind;
+@@ a
+   int oldKind = kind;
+   if (useKind)
+      kind = newKind;
+   else
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+@@ b
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      newKind = list->getSelectedTag();
+      if ((unsigned) newKind < 4)
+         kind = newKind;
+   }
+   else
+      kind = newKind;
+@@ c
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      useKind = list->getSelectedTag() - 4;
+      if (useKind)
+         kind = 0;
+   }
+   else
+      kind = newKind;
+@@

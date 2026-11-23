@@ -1,0 +1,44 @@
+{
+   int i;
+   const char *master;
+   const char *address;
+   char var[256];
+   char var2[256];
+   char var3[256];
+   Net::CSDelegate *cDel = (Net::CSDelegate *) manager->findObject("cDel");
+   if (kind == 0)
+   {
+      i = 1;
+      do
+      {
+         sprintf(var, "$Inet::Master%d", i);
+         master = Console->getVariable(var);
+         if (master && *master)
+         {
+            Console->printf("Polling master server %d [%s]", i, master);
+            cDel->pushPingInfoRequest(master, 0);
+            break;
+         }
+         i++;
+      } while (i < 4);
+      for (i = 1; ; i++)
+      {
+         sprintf(var2, "$inet::IPBroadcast%d", i);
+         address = Console->getVariable(var2);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+      }
+   }
+   else if (kind == 3)
+   {
+      for (int i = 1; ; i++)
+      {
+         sprintf(var3, "$inet::IPXBroadcast%d", i);
+         address = Console->getVariable(var3);
+         if (!address || !*address)
+            break;
+         cDel->pushPingInfoRequest(address, 0);
+      }
+   }
+}

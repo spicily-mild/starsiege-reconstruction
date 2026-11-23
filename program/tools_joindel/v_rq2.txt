@@ -1,0 +1,57 @@
+@@ old
+   int i = 0;
+   char *p = buf;
+   if (0 < size - 1)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < size - 1);
+   }
+   buf[i] = 0;
+   return true;
+@@ a
+   int i = 0;
+   char *p = buf;
+   while (i < size - 1)
+   {
+      if (!stream->read(1, &c) || c == '"')
+         break;
+      *p = c;
+      i++;
+      p++;
+   }
+   buf[i] = 0;
+   return true;
+@@ b
+   int i = 0;
+   char *p = buf;
+   for (; i < size - 1; i++, p++)
+   {
+      if (!stream->read(1, &c) || c == '"')
+         break;
+      *p = c;
+   }
+   buf[i] = 0;
+   return true;
+@@ c
+   int i = 0;
+   char *p = buf;
+   if (i < size - 1)
+   {
+      do
+      {
+         if (!stream->read(1, &c) || c == '"')
+            break;
+         *p = c;
+         i++;
+         p++;
+      } while (i < size - 1);
+   }
+   buf[i] = 0;
+   return true;
+@@

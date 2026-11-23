@@ -1,0 +1,57 @@
+// 0x488e58 (GUESS 0.4)
+void ESNavMarker::setLabel(const char *text)
+{
+   if (strlen(text) < 0x50)
+      strcpy(label, text);
+   else
+   {
+      int i = 0;
+      const char *s = text;
+      char *d = label;
+      do
+      {
+         *d = *s;
+         i++;
+         d++;
+         s++;
+      } while (i < 0x4f);
+      label[i] = 0;
+   }
+   name = label;
+   setMaskBits(0xffffffff);
+}
+=====
+// 0x488e58 (GUESS 0.4)
+void ESNavMarker::setLabel(const char *text)
+{
+   if (strlen(text) < 0x50)
+      strcpy(label, text);
+   else
+   {
+      int i;
+      for (i = 0; i < 0x4f; i++)
+         label[i] = text[i];
+      label[i] = 0;
+   }
+   name = label;
+   setMaskBits(0xffffffff);
+}
+=====
+// 0x488e58 (GUESS 0.4)
+void ESNavMarker::setLabel(const char *text)
+{
+   if (strlen(text) < 0x50)
+      strcpy(label, text);
+   else
+   {
+      int i = 0;
+      do
+      {
+         label[i] = text[i];
+         i++;
+      } while (i < 0x4f);
+      label[i] = 0;
+   }
+   name = label;
+   setMaskBits(0xffffffff);
+}

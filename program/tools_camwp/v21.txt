@@ -1,0 +1,26 @@
+@@ manual
+         Point3F d = seg.last().pos;
+         d -= np;
+=====
+         Point3F d = seg.last().pos;
+         d.x -= np.x;
+         d.y -= np.y;
+         d.z -= np.z;
+@@ assign
+         Point3F d = seg.last().pos;
+         d -= np;
+=====
+         Point3F d;
+         d = seg.last().pos;
+         d -= np;
+@@ minus
+         Point3F d = seg.last().pos;
+         d -= np;
+=====
+         Point3F d = seg.last().pos - np;
+@@ zero
+   seg.clear();
+   pathLen = 0;
+=====
+   seg.clear();
+   pathLen = 0.0f;

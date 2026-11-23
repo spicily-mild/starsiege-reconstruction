@@ -1,0 +1,82 @@
+// 0x488cb0 (GUESS 0.3): the id of the next enabled marker of the team after id (wrapping round; -1 starts at the first), skipping the one named
+// after the local vehicle; 0 without a list, -1 for an empty one, id itself when none qualifies
+int ESNavMarker::nextId(int id, unsigned char team, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   if (!set)
+      return 0;
+   int count = set->size();
+   if (count == 0)
+      return -1;
+   int start;
+   if (id < 0)
+      start = 0;
+   else
+      start = (indexOfId(id, set) + 1) % count;
+   int i = start;
+   do
+   {
+      if ((static_cast<ESNavMarker *>((*set)[i])->teamMask & team) && static_cast<ESNavMarker *>((*set)[i])->enabled &&
+          !static_cast<ESNavMarker *>((*set)[i])->sub_488bd0(team, m))
+         return static_cast<ESNavMarker *>((*set)[i])->markerId;
+      i = (i + 1) % count;
+   } while (i != start);
+   return id;
+}
+=====
+// 0x488cb0 (GUESS 0.3): the id of the next enabled marker of the team after id (wrapping round; -1 starts at the first), skipping the one named
+// after the local vehicle; 0 without a list, -1 for an empty one, id itself when none qualifies
+int ESNavMarker::nextId(int id, unsigned char team, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   if (!set)
+      return 0;
+   int count = set->size();
+   if (count == 0)
+      return -1;
+   int start;
+   if (id < 0)
+      start = 0;
+   else
+      start = (indexOfId(id, set) + 1) % count;
+   int i = start;
+   for (;;)
+   {
+      if ((static_cast<ESNavMarker *>((*set)[i])->teamMask & team) && static_cast<ESNavMarker *>((*set)[i])->enabled &&
+          !static_cast<ESNavMarker *>((*set)[i])->sub_488bd0(team, m))
+         return static_cast<ESNavMarker *>((*set)[i])->markerId;
+      i = (i + 1) % count;
+      if (i == start)
+         break;
+   }
+   return id;
+}
+=====
+// 0x488cb0 (GUESS 0.3): the id of the next enabled marker of the team after id (wrapping round; -1 starts at the first), skipping the one named
+// after the local vehicle; 0 without a list, -1 for an empty one, id itself when none qualifies
+int ESNavMarker::nextId(int id, unsigned char team, SimManager *m)
+{
+   SimSet *set = static_cast<SimSet *>(m->findObject(ESNavMarkerSetId));
+   if (!set)
+      return 0;
+   int count = set->size();
+   if (count == 0)
+      return -1;
+   int start;
+   if (id < 0)
+      start = 0;
+   else
+      start = (indexOfId(id, set) + 1) % count;
+   int i = start;
+   do
+   {
+      if (!((static_cast<ESNavMarker *>((*set)[i])->teamMask & team) && static_cast<ESNavMarker *>((*set)[i])->enabled &&
+          !static_cast<ESNavMarker *>((*set)[i])->sub_488bd0(team, m)))
+      {
+         i = (i + 1) % count;
+         continue;
+      }
+      return static_cast<ESNavMarker *>((*set)[i])->markerId;
+   } while (i != start);
+   return id;
+}

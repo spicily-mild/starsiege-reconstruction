@@ -1,0 +1,12 @@
+@@ old
+   GuiServerList *servers = dynamic_cast<GuiServerList *>(content->findControlWithTag(0x230f3));
+   GuiPhoneList *phones = dynamic_cast<GuiPhoneList *>(content->findControlWithTag(0x230f5));
+   bool enable;
+   bool canEdit = false;
+@@ a
+   GuiPhoneList *phones;
+   GuiServerList *servers = dynamic_cast<GuiServerList *>(content->findControlWithTag(0x230f3));
+   phones = dynamic_cast<GuiPhoneList *>(content->findControlWithTag(0x230f5));
+   bool enable;
+   bool canEdit = false;
+@@

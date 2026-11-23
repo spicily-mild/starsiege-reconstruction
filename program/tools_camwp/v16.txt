@@ -1,0 +1,18 @@
+@@ before_ev
+      SimObjectTransformEvent ev;
+      const Point3F &pp = pos;
+      ev.tmat.p = pp;
+=====
+      const Point3F &pp = pos;
+      SimObjectTransformEvent ev;
+      ev.tmat.p = pp;
+@@ before_new
+      SimMarker *trail = new SimMarker;
+=====
+      const Point3F &pp = pos;
+      SimMarker *trail = new SimMarker;
+-----
+      const Point3F &pp = pos;
+      ev.tmat.p = pp;
+=====
+      ev.tmat.p = pp;

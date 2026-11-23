@@ -1,0 +1,14 @@
+@@ assign
+   QuatF q0 = prev->rot;
+   QuatF q1 = wpA->rot;
+   QuatF q2 = wpB->rot;
+   QuatF q3 = next->rot;
+=====
+   QuatF q0;
+   QuatF q1;
+   QuatF q2;
+   QuatF q3;
+   q0 = prev->rot;
+   q1 = wpA->rot;
+   q2 = wpB->rot;
+   q3 = next->rot;

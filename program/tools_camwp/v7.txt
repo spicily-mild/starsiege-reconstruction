@@ -1,0 +1,35 @@
+@@ initdecl
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+=====
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   int version = 1;
+@@ initdecl_top
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+=====
+   int version = 1;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+@@ va
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+=====
+   int version;
+   int one = 1;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = one;

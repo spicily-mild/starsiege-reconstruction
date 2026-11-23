@@ -1,0 +1,35 @@
+@@ idx
+      wp.last() = w;
+=====
+      wp[wp.size() - 1] = w;
+@@ declbefore
+   while (stream->readFlag())
+   {
+      CamWaypoint w;
+      stream->read
+=====
+   CamWaypoint w;
+   while (stream->readFlag())
+   {
+      stream->read
+@@ idx_declbefore
+   while (stream->readFlag())
+   {
+      CamWaypoint w;
+      stream->read
+-----
+      wp.last() = w;
+=====
+   CamWaypoint w;
+   while (stream->readFlag())
+   {
+      stream->read
+-----
+      wp[wp.size() - 1] = w;
+@@ ptr
+      wp.increment();
+      wp.last() = w;
+=====
+      wp.increment();
+      CamWaypoint *dst = &wp.last();
+      *dst = w;

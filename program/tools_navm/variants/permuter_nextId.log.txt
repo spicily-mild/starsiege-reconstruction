@@ -1,0 +1,5 @@
+start _ESNavMarker_nextId_qqriucp10SimManager_0x488cb0: exact False, same size True, -S 82.1%, raw 51.7%
+round 1: 25 candidates
+round 2: 67 candidates
+round 3: 21 candidates
+best: (none) -> exact False same size True -S 82.1 raw 51.7 (start -S 82.1 raw 51.7); body in -

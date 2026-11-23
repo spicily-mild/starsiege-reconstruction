@@ -1,0 +1,39 @@
+@@ old
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+@@ v1
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+@@ v2
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   if (v)
+      v = 0;
+   return s;
+@@ v3
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (kind == 0)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;

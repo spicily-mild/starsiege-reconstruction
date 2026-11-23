@@ -1,0 +1,76 @@
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   if (query->type == SimRenderQueryImageType)
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         const Box3F &bb = getBoundingBox();
+         Point3F center = bb.fMin + bb.fMax;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   else
+      return Parent::processQuery(query);
+   return false;
+}
+=====
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   switch (query->type)
+   {
+   case SimRenderQueryImageType:
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         const Box3F &bb = getBoundingBox();
+         Point3F center = bb.fMin + bb.fMax;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   }
+   return Parent::processQuery(query);
+}
+=====
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   if (query->type == SimRenderQueryImageType)
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         const Box3F &bb = getBoundingBox();
+         Point3F center = bb.fMin + bb.fMax;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   else
+   {
+      return Parent::processQuery(query);
+   }
+}

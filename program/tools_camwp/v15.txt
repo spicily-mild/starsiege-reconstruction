@@ -1,0 +1,8 @@
+@@ old
+      ev.tmat.p = pos;
+@@ localref
+      const Point3F &pp = pos;
+      ev.tmat.p = pp;
+@@ localptr
+      const Point3F *pp = &pos;
+      ev.tmat.p = *pp;

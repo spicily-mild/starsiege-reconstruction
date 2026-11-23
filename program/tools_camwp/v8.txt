@@ -1,0 +1,25 @@
+@@ constint
+   version = 1;
+   sio.write(4, &version);
+=====
+   const int one = 1;
+   version = one;
+   sio.write(4, &version);
+@@ chain
+   version = 1;
+   sio.write(4, &version);
+=====
+   int v2 = version = 1;
+   sio.write(4, &version);
+@@ unsignedver
+   int version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;
+=====
+   unsigned version;
+   Persistent::Base::Error error = SimNetObject::write(sio, a, b);
+   if (error != Persistent::Base::Ok)
+      return error;
+   version = 1;

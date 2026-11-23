@@ -1,0 +1,10 @@
+@@ old
+         *dst = p;
+@@ v1
+         dst->x = p.x;
+         dst->y = p.y;
+         dst->z = p.z;
+@@ v2
+         dst->set(p);
+@@ v3
+         *dst = Point3F(p);

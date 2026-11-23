@@ -1,0 +1,10 @@
+@@ old
+   int captionTag = 0x1fc84;
+   if (editMode)
+      captionTag = 0x1fc85;
+   caption->setText(SimTagDictionary::getString(manager, captionTag));
+@@ a
+   caption->setText(SimTagDictionary::getString(manager, editMode == 0 ? 0x1fc84 : 0x1fc85));
+@@ b
+   caption->setText(SimTagDictionary::getString(manager, editMode != 0 ? 0x1fc85 : 0x1fc84));
+@@

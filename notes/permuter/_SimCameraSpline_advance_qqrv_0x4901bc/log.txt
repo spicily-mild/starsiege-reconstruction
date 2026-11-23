@@ -1,0 +1,6 @@
+start _SimCameraSpline_advance_qqrv_0x4901bc: exact False, same size False, -S 95.9%, raw 84.6%
+round 1: 23 candidates
+  better: swap_decls  exact False same size False -S 96.7 raw 85.4
+round 2: 66 candidates
+round 3: 61 candidates
+best: swap_decls -> exact False same size False -S 96.7 raw 85.4 (start -S 95.9 raw 84.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimCameraSpline_advance_qqrv_0x4901bc/best.cpp.txt

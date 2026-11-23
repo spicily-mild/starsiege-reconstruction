@@ -1,0 +1,67 @@
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   if (query->type == SimRenderQueryImageType)
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         Point3F center = getBoundingBox().fMin + getBoundingBox().fMax;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   return Parent::processQuery(query);
+}
+=====
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   if (query->type == SimRenderQueryImageType)
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         Point3F sum = getBoundingBox().fMin + getBoundingBox().fMax;
+         Point3F center = sum;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   return Parent::processQuery(query);
+}
+=====
+// 0x48aae8 (slot 9)
+bool Footprints::processQuery(SimQuery *query)
+{
+   if (query->type == SimRenderQueryImageType)
+   {
+      SimRenderQueryImage *q = static_cast<SimRenderQueryImage *>(query);
+      q->count = 1;
+      q->image[0] = image;
+      SimContainer *c = getContainer();
+      if (c)
+      {
+         Point3F center;
+         center = getBoundingBox().fMin + getBoundingBox().fMax;
+         center *= 0.5f;
+         image->hazeValue = c->getHazeValue(*q->renderContext, center);
+      }
+      image->sortValue = 0;
+      image->itype = SimRenderImage::Translucent;
+      return true;
+   }
+   return Parent::processQuery(query);
+}

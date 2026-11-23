@@ -1,0 +1,35 @@
+FUNC="void OptionsDelegate::saveFullscreenDevice()"
+SYM='@SimGui@OptionsDelegate@saveFullscreenDevice$qqrv'
+ADDR='0x53a190'
+H='''void OptionsDelegate::saveFullscreenDevice()
+{
+   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   if (!name)
+      return;
+'''
+VARIANTS={
+'w1_ret': H+'''   if (!((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice)
+      return;
+   Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+'w2_ne0': H+'''   if (((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice != 0)
+      Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+'w3_eq0': H+'''   if (((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice == 0)
+      return;
+   Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+'w4_cast_then_member': H+'''   GWCanvasView_g *gw = (GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
+   if (gw->fullscreenDevice)
+      Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+'w5_dev_local': H+'''   GFXDevice *dev = ((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice;
+   if (dev)
+      Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+}

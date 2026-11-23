@@ -1,0 +1,24 @@
+@@ self_first
+static inline bool nearEq3(const Point3F &a, const Point3F &b)
+=====
+static inline bool nearEq3(const CamWaypoint *self, const Point3F &a)
+-----
+   return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z);
+=====
+   return nearEq(a.x, self->pos.x) && nearEq(a.y, self->pos.y) && nearEq(a.z, self->pos.z);
+-----
+nearEq3(cur->pos, p->pos)
+=====
+nearEq3(p, cur->pos)
+@@ self_ptr_cur
+static inline bool nearEq3(const Point3F &a, const Point3F &b)
+=====
+static inline bool nearEq3(const Point3F *a, const Point3F &b)
+-----
+   return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z);
+=====
+   return nearEq(a->x, b.x) && nearEq(a->y, b.y) && nearEq(a->z, b.z);
+-----
+nearEq3(cur->pos, p->pos)
+=====
+nearEq3(&cur->pos, p->pos)

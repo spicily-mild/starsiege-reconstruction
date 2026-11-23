@@ -1,0 +1,43 @@
+@@ old
+   bool enable;
+   bool canEdit = false;
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+   {
+      switch (kind)
+      {
+         case 1:
+            enable = phones->selectedRow >= 0;
+            canEdit = phones->numRows > 0;
+            break;
+         case 0:
+         case 3:
+            enable = servers->selectedRow >= 0;
+            canEdit = servers->numRows > 0;
+            break;
+         case 2:
+            enable = true;
+            break;
+      }
+   }
+@@ a
+   bool canEdit = false;
+   bool enable;
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+   {
+      switch (kind)
+      {
+         case 1:
+            enable = phones->selectedRow >= 0;
+            canEdit = phones->numRows > 0;
+            break;
+         case 0:
+         case 3:
+            enable = servers->selectedRow >= 0;
+            canEdit = servers->numRows > 0;
+            break;
+         case 2:
+            enable = true;
+            break;
+      }
+   }
+@@

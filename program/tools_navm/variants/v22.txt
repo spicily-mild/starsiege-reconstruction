@@ -1,0 +1,126 @@
+// 0x48ac3c (GUESS 0.3)
+void Footprints::rebuildBounds()
+{
+   int g = first >> 3;
+   int lg = last >> 3;
+   Box3F box = boxes[g];
+   int i = g + 1;
+   if (g > lg)
+   {
+      for (; i < boxes.size(); i++)
+      {
+         box.fMin.setMin(boxes[i].fMin);
+         box.fMax.setMax(boxes[i].fMax);
+      }
+      i = 0;
+   }
+   for (; i <= lg; i++)
+   {
+      box.fMin.setMin(boxes[i].fMin);
+      box.fMax.setMax(boxes[i].fMax);
+   }
+   setBoundingBox(box);
+}
+
+=====
+// 0x48ac3c (GUESS 0.3)
+void Footprints::rebuildBounds()
+{
+   int g = first >> 3;
+   int lg = last >> 3;
+   Box3F box = boxes[g];
+   int i = g++;
+   i = g;
+   if (lg < g - 1)
+   {
+      for (; i < boxes.size(); i++)
+      {
+         box.fMin.setMin(boxes[i].fMin);
+         box.fMax.setMax(boxes[i].fMax);
+      }
+      i = 0;
+   }
+   for (; i <= lg; i++)
+   {
+      box.fMin.setMin(boxes[i].fMin);
+      box.fMax.setMax(boxes[i].fMax);
+   }
+   setBoundingBox(box);
+}
+
+=====
+// 0x48ac3c (GUESS 0.3)
+void Footprints::rebuildBounds()
+{
+   int g = first >> 3;
+   int lg = last >> 3;
+   Box3F box = boxes[g];
+   int i = g + 1;
+   if (lg < g)
+   {
+      for (; i < boxes.size(); i++)
+      {
+         box.fMin.setMin(boxes[i].fMin);
+         box.fMax.setMax(boxes[i].fMax);
+      }
+      i = 0;
+   }
+   for (; i <= lg; i++)
+   {
+      box.fMin.setMin(boxes[i].fMin);
+      box.fMax.setMax(boxes[i].fMax);
+   }
+   setBoundingBox(box);
+}
+
+=====
+// 0x48ac3c (GUESS 0.3)
+void Footprints::rebuildBounds()
+{
+   int g = first >> 3;
+   int lg = last >> 3;
+   int i;
+   Box3F box = boxes[g];
+   i = g + 1;
+   if (lg < g)
+   {
+      for (; i < boxes.size(); i++)
+      {
+         box.fMin.setMin(boxes[i].fMin);
+         box.fMax.setMax(boxes[i].fMax);
+      }
+      i = 0;
+   }
+   for (; i <= lg; i++)
+   {
+      box.fMin.setMin(boxes[i].fMin);
+      box.fMax.setMax(boxes[i].fMax);
+   }
+   setBoundingBox(box);
+}
+
+=====
+// 0x48ac3c (GUESS 0.3)
+void Footprints::rebuildBounds()
+{
+   int g = first >> 3;
+   int lg = last >> 3;
+   Box3F box;
+   box = boxes[g];
+   int i = g + 1;
+   if (lg < g)
+   {
+      for (; i < boxes.size(); i++)
+      {
+         box.fMin.setMin(boxes[i].fMin);
+         box.fMax.setMax(boxes[i].fMax);
+      }
+      i = 0;
+   }
+   for (; i <= lg; i++)
+   {
+      box.fMin.setMin(boxes[i].fMin);
+      box.fMax.setMax(boxes[i].fMax);
+   }
+   setBoundingBox(box);
+}

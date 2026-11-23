@@ -1,0 +1,50 @@
+// 0x4894c4
+void ESNavMarkerEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   Net::GhostManager *gm = ps->getGhostManager();
+   marker = 0;
+   if (bs->readFlag())
+   {
+      int idx = bs->readInt(10);
+      marker = dynamic_cast<ESNavMarker *>(gm->resolveGhost(idx));
+   }
+   enabled = bs->readFlag();
+   PlayerPacketStreamClient *pm = dynamic_cast<PlayerPacketStreamClient *>(manager->findObject(PlayerPacketStreamClientId));
+   if (pm->vehicle)
+      address.set(pm->vehicle->getId(), 0);
+   else
+      lastMarkerId = marker ? marker->markerId : -1;
+}
+=====
+// 0x4894c4
+void ESNavMarkerEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   Net::GhostManager *gm = ps->ghostManager;
+   marker = 0;
+   if (bs->readFlag())
+   {
+      int idx = bs->readInt(10);
+      marker = dynamic_cast<ESNavMarker *>(gm->resolveGhost(idx));
+   }
+   enabled = bs->readFlag();
+   PlayerPacketStreamClient *pm = dynamic_cast<PlayerPacketStreamClient *>(manager->findObject(PlayerPacketStreamClientId));
+   if (pm->vehicle)
+      address.set(pm->vehicle->getId(), 0);
+   else
+      lastMarkerId = marker ? marker->markerId : -1;
+}
+=====
+// 0x4894c4
+void ESNavMarkerEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   Net::GhostManager *gm = ps->getGhostManager();
+   marker = 0;
+   if (bs->readFlag())
+      marker = dynamic_cast<ESNavMarker *>(gm->resolveGhost(bs->readInt(10)));
+   enabled = bs->readFlag();
+   PlayerPacketStreamClient *pm = dynamic_cast<PlayerPacketStreamClient *>(manager->findObject(PlayerPacketStreamClientId));
+   if (pm->vehicle)
+      address.set(pm->vehicle->getId(), 0);
+   else
+      lastMarkerId = marker ? marker->markerId : -1;
+}

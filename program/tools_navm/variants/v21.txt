@@ -1,0 +1,15 @@
+// 0x48abc0 (GUESS 0.3)
+void Footprints::dropFirst(int n)
+{
+   if (n == count())
+   {
+      last = first = -1;
+      return;
+   }
+   int old = first;
+   first += n;
+   if (first >= corner0.size())
+      first -= corner0.size();
+   if ((first & ~7) != (old & ~7))
+      rebuildBounds();
+}

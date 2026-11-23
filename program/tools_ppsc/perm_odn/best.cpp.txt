@@ -1,0 +1,31 @@
+{
+   if (obj)
+   {
+      if (obj == controlObject)
+      {
+
+         if ((!isServer && owner->getStreamMode() == Net::PacketStream::PlaybackMode ? true : false) && easyCam && !playbackOver)
+         {
+            SimObjectTransformEvent event;
+            event.tmat = vehicle()->getTransform();
+            easyCam->processEvent(&event);
+            Console->evaluate("focusCamera(easyCamera);");
+         }
+         controlObject = 0;
+      }
+      else if (obj == scopeObj)
+         scopeObj = 0;
+      else
+      {
+         if (obj == orbitCam)
+            orbitCam = 0;
+         else if (obj == flyCam)
+            flyCam = 0;
+         else if (obj == easyCam)
+            easyCam = 0;
+         else if (obj == splineCam)
+            splineCam = 0;
+         camerasFound = false;
+      }
+   }
+}

@@ -1,0 +1,84 @@
+@@ old
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   else
+      kind = newKind;
+   if (oldKind == kind)
+      return;
+   Control *content = canvas->getContentControl();
+@@ a
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   else
+      kind = newKind;
+   if (oldKind == kind)
+      return;
+   Control *content;
+   content = canvas->getContentControl();
+@@ b
+   int oldKind = kind;
+   if (useKind)
+      kind = newKind;
+   else
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   if (oldKind == kind)
+      return;
+   Control *content = canvas->getContentControl();
+@@ c
+   int oldKind = kind;
+   if (!useKind)
+   {
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   else
+      kind = newKind;
+   if (oldKind == kind)
+      return;
+   Control *content = canvas->getContentControl();
+   Control *c1 = content->findControlWithTag(0x230f3);
+   Control *c2 = content->findControlWithTag(0x230f2);
+   Control *c3 = content->findControlWithTag(0x230f5);
+   Control *c4 = content->findControlWithTag(0x230f4);
+   GuiServerList *servers = dynamic_cast<GuiServerList *>(c1);
+   GuiServerScrollList *serversScroll = dynamic_cast<GuiServerScrollList *>(c2);
+   GuiPhoneList *phones = dynamic_cast<GuiPhoneList *>(c3);
+   GuiPhoneScrollList *phonesScroll = dynamic_cast<GuiPhoneScrollList *>(c4);
+   if (!servers)
+      return;
+@@

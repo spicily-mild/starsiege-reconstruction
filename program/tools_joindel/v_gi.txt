@@ -1,0 +1,24 @@
+@@ old
+   Control *content = canvas->getContentControl();
+   if (content->getTag() == 0x1fc83)
+   {
+      if (book.add(gi->serverName, gi->address, false, false) && AddressBook::getKind(gi->address) == kind)
+@@ a
+   const char *address = gi->address;
+   Control *content = canvas->getContentControl();
+   if (content->getTag() == 0x1fc83)
+   {
+      if (book.add(gi->serverName, address, false, false) && AddressBook::getKind(address) == kind)
+@@ b
+   Control *content = canvas->getContentControl();
+   const char *address = gi->address;
+   if (content->getTag() == 0x1fc83)
+   {
+      if (book.add(gi->serverName, address, false, false) && AddressBook::getKind(address) == kind)
+@@ c
+   Control *content = canvas->getContentControl();
+   if (content->getTag() == 0x1fc83)
+   {
+      char *address = gi->address;
+      if (book.add(gi->serverName, address, false, false) && AddressBook::getKind(address) == kind)
+@@

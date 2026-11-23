@@ -1,0 +1,51 @@
+FUNC="void OptionsDelegate::saveFullscreenDevice()"
+SYM='@SimGui@OptionsDelegate@saveFullscreenDevice$qqrv'
+ADDR='0x53a190'
+H='''void OptionsDelegate::saveFullscreenDevice()
+{
+'''
+VARIANTS={
+'v1_assign_in_cond': H+'''   const char *name;
+   if ((name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText()) != 0)
+   {
+      if (((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice)
+         Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+   }
+}
+''',
+'v2_gwlocal': H+'''   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   if (name)
+   {
+      GWCanvasView_g *gw = (GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
+      if (gw->fullscreenDevice)
+         Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+   }
+}
+''',
+'v3_gwlocal_first': H+'''   GWCanvas *gw;
+   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   if (name)
+   {
+      gw = dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
+      if (((GWCanvasView_g *) gw)->fullscreenDevice)
+         Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+   }
+}
+''',
+'v4_early_return': H+'''   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   if (!name)
+      return;
+   if (((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice)
+      Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+}
+''',
+'v5_canvaslocal': H+'''   Canvas *c = canvas;
+   const char *name = ((ComboBox_g *) c->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   if (name)
+   {
+      if (((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice)
+         Console->setVariable("$pref::GWC::SIM_FS_DEVICE", name);
+   }
+}
+''',
+}

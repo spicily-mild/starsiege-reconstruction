@@ -1,0 +1,18 @@
+{
+   float stamp;
+   switch (event->mode)
+   {
+      case 0:
+      {
+         stamp = event->stamp;
+         if (stamp > playbackEnd)
+            ((Net::PacketStream *)manager->findObject(0x800))->endPlayback();
+         else
+            SimGame::get()->setTime(stamp);
+         break;
+      }
+      case 1:
+         break;
+   }
+   return true;
+}

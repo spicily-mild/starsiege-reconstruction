@@ -1,0 +1,67 @@
+{
+   Control * content;
+   int oldKind = kind;
+   if (useKind)
+kind = newKind;
+else
+{
+      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      TextList_g *list = combo->getArrayCtrl();
+      kind = 4;
+      if (list->getSelected() < 0)
+         return;
+      unsigned tag = list->getSelectedTag();
+      if (tag < 4)
+         kind = tag;
+   }
+   if (oldKind == kind)
+      return;
+   content = canvas->getContentControl();
+   GuiServerList *servers = dynamic_cast<GuiServerList *>(content->findControlWithTag(0x230f3));
+   GuiServerScrollList *serversScroll = dynamic_cast<GuiServerScrollList *>(content->findControlWithTag(0x230f2));
+   GuiPhoneList *phones = dynamic_cast<GuiPhoneList *>(content->findControlWithTag(0x230f5));
+   GuiPhoneScrollList *phonesScroll = dynamic_cast<GuiPhoneScrollList *>(content->findControlWithTag(0x230f4));
+   if (!servers)
+      return;
+   int i;
+   if (oldKind == 1)
+   {
+      for (i = 0; i < phones->phones.count; i++)
+         book.add(phones->phones.items[i].name, phones->phones.items[i].number, false, true);
+      phonesScroll->setVisible(false);
+   }
+   else if (oldKind == 0 || oldKind == 3)
+   {
+      for (i = 0; i < servers->servers.count; i++)
+      {
+         ESCSDelegate::GameInfo *g = servers->servers.items[i];
+         book.add(g->serverName, g->address, g->b5e, true);
+      }
+      serversScroll->setVisible(false);
+   }
+   if (kind == 0)
+   {
+      servers->clear();
+      for (i = 0; i < book.ip.size(); i++)
+         servers->addAddress(book.ip[i].name, book.ip[i].address, book.ip[i].favorite);
+      serversScroll->setVisible(true);
+      if (servers->servers.count == 0)
+         pollMaster();
+   }
+   else if (kind == 1)
+   {
+      phones->clear();
+      for (i = 0; i < book.modem.size(); i++)
+         phones->addPhone(book.modem[i].name, book.modem[i].address);
+      phonesScroll->setVisible(true);
+   }
+   else if (kind == 3)
+   {
+      servers->clear();
+      for (i = 0; i < book.ipx.size(); i++)
+         servers->addAddress(book.ipx[i].name, book.ipx[i].address, book.ipx[i].favorite);
+      serversScroll->setVisible(true);
+      if (servers->servers.count == 0)
+         pollMaster();
+   }
+}

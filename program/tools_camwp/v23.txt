@@ -1,0 +1,40 @@
+@@ rotfirst_param
+static inline void orientationMatrix(const QuatF &q, const Point3F &p, TMat3F &m)
+=====
+static inline void orientationMatrix(const QuatF &q, const Point3F &p, TMat3F *m)
+-----
+   m.p = p;
+   q.makeMatrix(&m);
+   m.flags |= RMat3F::Matrix_HasTranslation;
+=====
+   m->p = p;
+   q.makeMatrix(m);
+   m->flags |= RMat3F::Matrix_HasTranslation;
+-----
+orientationMatrix(rot, pos, query->cameraInfo.tmat);
+=====
+orientationMatrix(rot, pos, &query->cameraInfo.tmat);
+-----
+orientationMatrix(rot, pos, query->tmat);
+=====
+orientationMatrix(rot, pos, &query->tmat);
+@@ qrefptr
+static inline void orientationMatrix(const QuatF &q, const Point3F &p, TMat3F &m)
+=====
+static inline void orientationMatrix(const QuatF *q, const Point3F *p, TMat3F *m)
+-----
+   m.p = p;
+   q.makeMatrix(&m);
+   m.flags |= RMat3F::Matrix_HasTranslation;
+=====
+   m->p = *p;
+   q->makeMatrix(m);
+   m->flags |= RMat3F::Matrix_HasTranslation;
+-----
+orientationMatrix(rot, pos, query->cameraInfo.tmat);
+=====
+orientationMatrix(&rot, &pos, &query->cameraInfo.tmat);
+-----
+orientationMatrix(rot, pos, query->tmat);
+=====
+orientationMatrix(&rot, &pos, &query->tmat);

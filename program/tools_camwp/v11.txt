@@ -1,0 +1,27 @@
+@@ a
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   int *pv = &version;
+   *pv = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+@@ b
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   void *pv = &version;
+   version = 1;
+   sio.write(4, pv);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+@@ c
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   const void *pv = &version;
+   version = 1;
+   sio.write(4, pv);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;

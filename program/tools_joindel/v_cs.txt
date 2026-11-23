@@ -1,0 +1,28 @@
+@@ old
+            bool passworded;
+            if (g->match)
+               passworded = (g->flags & 1) != 0;
+            else
+               passworded = false;
+            if (passworded)
+               needsPassword = true;
+@@ a
+            if (g->match ? (g->flags & 1) != 0 : false)
+               needsPassword = true;
+@@ b
+            bool passworded;
+            if (g->match)
+               passworded = (g->flags & 1) != 0;
+            else
+               passworded = false;
+            if (passworded != false)
+               needsPassword = true;
+@@ c
+            int passworded;
+            if (g->match)
+               passworded = (g->flags & 1) != 0;
+            else
+               passworded = 0;
+            if (passworded)
+               needsPassword = true;
+@@

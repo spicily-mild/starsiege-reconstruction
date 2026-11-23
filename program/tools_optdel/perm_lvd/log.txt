@@ -1,0 +1,5 @@
+start _SimGui_OptionsDelegate_loadVideoDevices_0x5399a4: exact False, same size False, -S 95.0%, raw 80.3%
+round 1: 88 candidates
+  better: hoist_decl  exact False same size False -S 95.0 raw 82.0
+round 2: 252 candidates
+best: hoist_decl -> exact False same size False -S 95.0 raw 82.0 (start -S 95.0 raw 80.3); body in recon/program/tools_optdel/perm_lvd/best.cpp.txt

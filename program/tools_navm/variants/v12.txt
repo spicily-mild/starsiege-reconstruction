@@ -1,0 +1,307 @@
+// 0x48868c (slot 48): the marker spins (angle = the manager's time) about the surface normal under it (found by a line of sight once, after
+// every change of the marker), its shape thread runs; the sort value shrinks for markers beyond the camera's near distance (retail reads +0x1a4, Camera::fNearDist in our header). Disabled markers
+// and a thread at position ~0 are not rendered; without the HUD manager's member (+0x270) nothing is.
+inline bool navNear(float a, float b)
+{
+   float d = a - b;
+   return d * d < 0.0001f;
+}
+
+bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
+{
+   if (editing)
+   {
+      inst->getThread(0)->setTimeScale(1.0f);
+      inst->getThread(0)->AdvancePosition(1.0f);
+      lastTime = manager->getCurrentTime();
+   }
+   else
+   {
+      if (!enabled || navNear(inst->getThread(0)->getPosition(), 0.0f))
+         return false;
+      SimGui::HudManager *hm = dynamic_cast<SimGui::HudManager *>(manager->findObject(HudManagerId));
+      if (!hm || !hm->f270)
+         return false;
+   }
+   if (dirty)
+   {
+      SimContainerQuery cq;
+      cq.box.fMin = cq.box.fMax = getTransform().p;
+      cq.box.fMin.z -= 1.0f;
+      cq.box.fMax.z += 10.0f;
+      cq.mask = 6;
+      SimContainer *root = 0;
+      root = sub_407854(manager, 7, root);
+      SimCollisionInfo info;
+      Point3F up;
+      if (root->findLOS(cq, &info, SimCollisionImageQuery::High))
+         m_mul(info.surfaces[0].normal, info.surfaces.tWorld, &up);
+      else
+         up.set(0, 0, 1);
+      Point3F fwd(0, 1, 0);
+      Point3F right;
+      m_cross(fwd, up, &right);
+      float len = right.len();
+      float scale = 1.0f / len;
+      right.x *= scale;
+      right.y *= scale;
+      right.z *= scale;
+      Point3F third;
+      m_cross(up, right, &third);
+      rot.setRow(0, right);
+      rot.setRow(1, third);
+      rot.setRow(2, up);
+      dirty = false;
+   }
+   TMat3F &tm = transform;
+   float angle = manager->getCurrentTime() * 1.0f;
+   EulerF spin;
+   spin.x = 0;
+   spin.y = 0;
+   spin.z = angle;
+   RMat3F spinMat;
+   spin.makeMatrix(&spinMat);
+   m_mul(spinMat, rot, &tm);
+   inst->getThread(0)->AdvanceTime(manager->getCurrentTime() - lastTime);
+   lastTime = manager->getCurrentTime();
+   inst->animate();
+   float nearD = query->renderContext->getCamera()->getNearDist();
+   Point3F camPos;
+   m_mul(tm.p, query->renderContext->getCamera()->getTWC(), &camPos);
+   image.sortValue = (camPos.y <= nearD) ? 1.0 : nearD / camPos.y;
+   return SimMarker::onSimRenderQueryImage(query);
+}
+
+
+=====
+// 0x48868c (slot 48): the marker spins (angle = the manager's time) about the surface normal under it (found by a line of sight once, after
+// every change of the marker), its shape thread runs; the sort value shrinks for markers beyond the camera's near distance (retail reads +0x1a4, Camera::fNearDist in our header). Disabled markers
+// and a thread at position ~0 are not rendered; without the HUD manager's member (+0x270) nothing is.
+inline bool navNear(float a, float b)
+{
+   float d = a - b;
+   return d * d < 0.0001f;
+}
+
+bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
+{
+   if (editing)
+   {
+      inst->getThread(0)->setTimeScale(1.0f);
+      inst->getThread(0)->AdvancePosition(1.0f);
+      lastTime = manager->getCurrentTime();
+   }
+   else
+   {
+      if (!enabled || navNear(inst->getThread(0)->getPosition(), 0.0f))
+         return false;
+      SimGui::HudManager *hm = dynamic_cast<SimGui::HudManager *>(manager->findObject(HudManagerId));
+      if (!hm || !hm->f270)
+         return false;
+   }
+   if (dirty)
+   {
+      SimContainerQuery cq;
+      cq.box.fMin = cq.box.fMax = getTransform().p;
+      cq.box.fMin.z -= 1.0f;
+      cq.box.fMax.z += 10.0f;
+      cq.mask = 6;
+      SimContainer *root = 0;
+      root = sub_407854(manager, 7, root);
+      SimCollisionInfo info;
+      Point3F up;
+      if (root->findLOS(cq, &info, SimCollisionImageQuery::High))
+         m_mul(info.surfaces[0].normal, info.surfaces.tWorld, &up);
+      else
+         up.set(0, 0, 1);
+      Point3F fwd(0, 1, 0);
+      Point3F right;
+      m_cross(fwd, up, &right);
+      float len = right.len();
+      float scale = 1.0f / len;
+      right.x *= scale;
+      right.y *= scale;
+      right.z *= scale;
+      Point3F third;
+      m_cross(up, right, &third);
+      rot.setRow(0, right);
+      rot.setRow(1, third);
+      rot.setRow(2, up);
+      dirty = false;
+   }
+   TMat3F &tm = transform;
+   float angle = manager->getCurrentTime() * 1.0f;
+   EulerF spin;
+   spin.x = 0;
+   spin.y = 0;
+   spin.z = angle;
+   RMat3F spinMat;
+   spin.makeMatrix(&spinMat);
+   m_mul(spinMat, rot, &tm);
+   inst->getThread(0)->AdvanceTime(manager->getCurrentTime() - lastTime);
+   lastTime = manager->getCurrentTime();
+   inst->animate();
+   float nearD = query->renderContext->getCamera()->getNearDist();
+   Point3F camPos;
+   m_mul(tm.p, query->renderContext->getCamera()->getTWC(), &camPos);
+   image.sortValue = (nearD >= camPos.y) ? 1.0 : nearD / camPos.y;
+   return SimMarker::onSimRenderQueryImage(query);
+}
+
+
+=====
+// 0x48868c (slot 48): the marker spins (angle = the manager's time) about the surface normal under it (found by a line of sight once, after
+// every change of the marker), its shape thread runs; the sort value shrinks for markers beyond the camera's near distance (retail reads +0x1a4, Camera::fNearDist in our header). Disabled markers
+// and a thread at position ~0 are not rendered; without the HUD manager's member (+0x270) nothing is.
+inline bool navNear(float a, float b)
+{
+   float d = a - b;
+   return d * d < 0.0001f;
+}
+
+bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
+{
+   if (editing)
+   {
+      inst->getThread(0)->setTimeScale(1.0f);
+      inst->getThread(0)->AdvancePosition(1.0f);
+      lastTime = manager->getCurrentTime();
+   }
+   else
+   {
+      if (!enabled || navNear(inst->getThread(0)->getPosition(), 0.0f))
+         return false;
+      SimGui::HudManager *hm = dynamic_cast<SimGui::HudManager *>(manager->findObject(HudManagerId));
+      if (!hm || !hm->f270)
+         return false;
+   }
+   if (dirty)
+   {
+      SimContainerQuery cq;
+      cq.box.fMin = cq.box.fMax = getTransform().p;
+      cq.box.fMin.z -= 1.0f;
+      cq.box.fMax.z += 10.0f;
+      cq.mask = 6;
+      SimContainer *root = 0;
+      root = sub_407854(manager, 7, root);
+      SimCollisionInfo info;
+      Point3F up;
+      if (root->findLOS(cq, &info, SimCollisionImageQuery::High))
+         m_mul(info.surfaces[0].normal, info.surfaces.tWorld, &up);
+      else
+         up.set(0, 0, 1);
+      Point3F fwd(0, 1, 0);
+      Point3F right;
+      m_cross(fwd, up, &right);
+      float len = right.len();
+      float scale = 1.0f / len;
+      right.x *= scale;
+      right.y *= scale;
+      right.z *= scale;
+      Point3F third;
+      m_cross(up, right, &third);
+      rot.setRow(0, right);
+      rot.setRow(1, third);
+      rot.setRow(2, up);
+      dirty = false;
+   }
+   TMat3F &tm = transform;
+   float angle = manager->getCurrentTime() * 1.0f;
+   EulerF spin;
+   spin.x = 0;
+   spin.y = 0;
+   spin.z = angle;
+   RMat3F spinMat;
+   spin.makeMatrix(&spinMat);
+   m_mul(spinMat, rot, &tm);
+   inst->getThread(0)->AdvanceTime(manager->getCurrentTime() - lastTime);
+   lastTime = manager->getCurrentTime();
+   inst->animate();
+   float nearD = query->renderContext->getCamera()->getNearDist();
+   Point3F camPos;
+   m_mul(tm.p, query->renderContext->getCamera()->getTWC(), &camPos);
+   image.sortValue = (camPos.y <= nearD) ? 1 : nearD / camPos.y;
+   return SimMarker::onSimRenderQueryImage(query);
+}
+
+
+=====
+// 0x48868c (slot 48): the marker spins (angle = the manager's time) about the surface normal under it (found by a line of sight once, after
+// every change of the marker), its shape thread runs; the sort value shrinks for markers beyond the camera's near distance (retail reads +0x1a4, Camera::fNearDist in our header). Disabled markers
+// and a thread at position ~0 are not rendered; without the HUD manager's member (+0x270) nothing is.
+inline bool navNear(float a, float b)
+{
+   float d = a - b;
+   return d * d < 0.0001f;
+}
+
+bool ESNavMarker::onSimRenderQueryImage(SimRenderQueryImage *query)
+{
+   if (editing)
+   {
+      inst->getThread(0)->setTimeScale(1.0f);
+      inst->getThread(0)->AdvancePosition(1.0f);
+      lastTime = manager->getCurrentTime();
+   }
+   else
+   {
+      if (!enabled || navNear(inst->getThread(0)->getPosition(), 0.0f))
+         return false;
+      SimGui::HudManager *hm = dynamic_cast<SimGui::HudManager *>(manager->findObject(HudManagerId));
+      if (!hm || !hm->f270)
+         return false;
+   }
+   if (dirty)
+   {
+      SimContainerQuery cq;
+      cq.box.fMin = cq.box.fMax = getTransform().p;
+      cq.box.fMin.z -= 1.0f;
+      cq.box.fMax.z += 10.0f;
+      cq.mask = 6;
+      SimContainer *root = 0;
+      root = sub_407854(manager, 7, root);
+      SimCollisionInfo info;
+      Point3F up;
+      if (root->findLOS(cq, &info, SimCollisionImageQuery::High))
+         m_mul(info.surfaces[0].normal, info.surfaces.tWorld, &up);
+      else
+         up.set(0, 0, 1);
+      Point3F fwd(0, 1, 0);
+      Point3F right;
+      m_cross(fwd, up, &right);
+      float len = right.len();
+      float scale = 1.0f / len;
+      right.x *= scale;
+      right.y *= scale;
+      right.z *= scale;
+      Point3F third;
+      m_cross(up, right, &third);
+      rot.setRow(0, right);
+      rot.setRow(1, third);
+      rot.setRow(2, up);
+      dirty = false;
+   }
+   TMat3F &tm = transform;
+   float angle = manager->getCurrentTime() * 1.0f;
+   EulerF spin;
+   spin.x = 0;
+   spin.y = 0;
+   spin.z = angle;
+   RMat3F spinMat;
+   spin.makeMatrix(&spinMat);
+   m_mul(spinMat, rot, &tm);
+   inst->getThread(0)->AdvanceTime(manager->getCurrentTime() - lastTime);
+   lastTime = manager->getCurrentTime();
+   inst->animate();
+   float nearD = query->renderContext->getCamera()->getNearDist();
+   Point3F camPos;
+   m_mul(tm.p, query->renderContext->getCamera()->getTWC(), &camPos);
+   float v;
+   if (camPos.y <= nearD)
+      v = 1.0;
+   else
+      v = nearD / camPos.y;
+   image.sortValue = v;
+   return SimMarker::onSimRenderQueryImage(query);
+}
+

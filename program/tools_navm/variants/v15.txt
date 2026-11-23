@@ -1,0 +1,100 @@
+// 0x489388 (slot 1): the first byte is 'c' (the old format wrote the kind there), then the version
+Persistent::Base::Error ESNavMarker::write(StreamIO &sio, int a, int b)
+{
+   Persistent::Base::Error err = Parent::write(sio, a, b);
+   if (err != Ok)
+      return err;
+   unsigned saved = navType;
+   navType = 'c';
+   sio.write(navType);
+   navType = saved;
+   Int32 ver = version;
+   sio.write(ver);
+   sio.write(navType);
+   sio.write(teamMask);
+   sio.write(nameTag);
+   sio.write(1, &enabled);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+}
+
+
+=====
+// 0x489388 (slot 1): the first byte is 'c' (the old format wrote the kind there), then the version
+Persistent::Base::Error ESNavMarker::write(StreamIO &sio, int a, int b)
+{
+   Persistent::Base::Error err = Parent::write(sio, a, b);
+   if (err != Ok)
+      return err;
+   unsigned saved = navType;
+   Int32 ver = version;
+   navType = 'c';
+   sio.write(navType);
+   navType = saved;
+   sio.write(ver);
+   sio.write(navType);
+   sio.write(teamMask);
+   sio.write(nameTag);
+   sio.write(1, &enabled);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+}
+
+
+=====
+// 0x489388 (slot 1): the first byte is 'c' (the old format wrote the kind there), then the version
+Persistent::Base::Error ESNavMarker::write(StreamIO &sio, int a, int b)
+{
+   Persistent::Base::Error err = Parent::write(sio, a, b);
+   if (err != Ok)
+      return err;
+   unsigned saved = navType;
+   navType = 'c';
+   sio.write(navType);
+   navType = saved;
+   sio.write((int)version);
+   sio.write(navType);
+   sio.write(teamMask);
+   sio.write(nameTag);
+   sio.write(1, &enabled);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+}
+
+
+=====
+// 0x489388 (slot 1): the first byte is 'c' (the old format wrote the kind there), then the version
+Persistent::Base::Error ESNavMarker::write(StreamIO &sio, int a, int b)
+{
+   Persistent::Base::Error err = Parent::write(sio, a, b);
+   if (err != Ok)
+      return err;
+   unsigned saved = navType;
+   navType = 'c';
+   sio.write(navType);
+   navType = saved;
+   sio.write(Int32(version));
+   sio.write(navType);
+   sio.write(teamMask);
+   sio.write(nameTag);
+   sio.write(1, &enabled);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+}
+
+
+=====
+// 0x489388 (slot 1): the first byte is 'c' (the old format wrote the kind there), then the version
+Persistent::Base::Error ESNavMarker::write(StreamIO &sio, int a, int b)
+{
+   Persistent::Base::Error err = Parent::write(sio, a, b);
+   if (err != Ok)
+      return err;
+   unsigned saved = navType;
+   navType = 'c';
+   sio.write(navType);
+   navType = saved;
+   sio.write(UInt32(version));
+   sio.write(navType);
+   sio.write(teamMask);
+   sio.write(nameTag);
+   sio.write(1, &enabled);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+}
+

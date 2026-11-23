@@ -1,0 +1,9 @@
+@@ old
+            IRCClient *irc = (IRCClient *) manager->findObject(0x2e);
+@@ a
+            SimManager *mgr = manager;
+            IRCClient *irc = (IRCClient *) mgr->findObject(0x2e);
+@@ b
+            SimObject *ircObj = manager->findObject(0x2e);
+            IRCClient *irc = (IRCClient *) ircObj;
+@@

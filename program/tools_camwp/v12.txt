@@ -1,0 +1,42 @@
+@@ inlinefn
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   version = pathVersion();
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+-----
+// 0x48e738 (slot 1)
+=====
+static inline int pathVersion() { return 1; }
+
+// 0x48e738 (slot 1)
+@@ staticconst
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   version = kPathVersion;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+-----
+// 0x48e738 (slot 1)
+=====
+static const int kPathVersion = 1;
+
+// 0x48e738 (slot 1)
+@@ enumv
+   version = 1;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+=====
+   version = PathVersion;
+   sio.write(4, &version);
+   return (sio.getStatus() == STRM_OK) ? Ok : WriteError;
+-----
+// 0x48e738 (slot 1)
+=====
+enum { PathVersion = 1 };
+
+// 0x48e738 (slot 1)

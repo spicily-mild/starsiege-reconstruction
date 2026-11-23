@@ -1,0 +1,58 @@
+FUNC="void OptionsDelegate::saveResolution()"
+SYM='@SimGui@OptionsDelegate@saveResolution$qqrv'
+ADDR='0x53a208'
+C='''   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl()->getSelectedText();
+'''
+VARIANTS={
+'a_name_after': '''void OptionsDelegate::saveResolution()
+{
+   int width = -1;
+   int height = -1;
+'''+C+'''   if (name && sscanf(name, "%dx%d", &width, &height) == 2 && width > 0 && height > 0)
+   {
+      Console->setIntVariable("$pref::GWC::SIM_FS_WIDTH", width);
+      Console->setIntVariable("$pref::GWC::SIM_FS_HEIGHT", height);
+   }
+}
+''',
+'b_ctrl_local': '''void OptionsDelegate::saveResolution()
+{
+   Control *ctrl = canvas->getContentControl()->findControlWithTag(0x1fc80);
+   const char *name = ((ComboBox_g *) ctrl)->getArrayCtrl()->getSelectedText();
+   int width = -1;
+   int height = -1;
+   if (name && sscanf(name, "%dx%d", &width, &height) == 2 && width > 0 && height > 0)
+   {
+      Console->setIntVariable("$pref::GWC::SIM_FS_WIDTH", width);
+      Console->setIntVariable("$pref::GWC::SIM_FS_HEIGHT", height);
+   }
+}
+''',
+'c_list_local': '''void OptionsDelegate::saveResolution()
+{
+   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl();
+   const char *name = list->getSelectedText();
+   int width = -1;
+   int height = -1;
+   if (name && sscanf(name, "%dx%d", &width, &height) == 2 && width > 0 && height > 0)
+   {
+      Console->setIntVariable("$pref::GWC::SIM_FS_WIDTH", width);
+      Console->setIntVariable("$pref::GWC::SIM_FS_HEIGHT", height);
+   }
+}
+''',
+'d_two_if': '''void OptionsDelegate::saveResolution()
+{
+'''+C+'''   int width = -1;
+   int height = -1;
+   int n = 0;
+   if (name)
+      n = sscanf(name, "%dx%d", &width, &height);
+   if (n == 2 && width > 0 && height > 0)
+   {
+      Console->setIntVariable("$pref::GWC::SIM_FS_WIDTH", width);
+      Console->setIntVariable("$pref::GWC::SIM_FS_HEIGHT", height);
+   }
+}
+''',
+}

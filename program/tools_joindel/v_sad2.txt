@@ -1,0 +1,21 @@
+@@ old
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   ctrl->setVisible(kind == 0 || kind == 3);
+@@ a
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   bool showAddr;
+   if (kind == 0 || kind == 3)
+      showAddr = true;
+   else
+      showAddr = false;
+   ctrl->setVisible(showAddr);
+@@ b
+   Control *portField = dialog->findControlWithTag(0x22eb3);
+   portField->setVisible(kind == 0 || kind == 3);
+@@ c
+   ctrl = dialog->findControlWithTag(0x22eb3);
+   if (kind == 0 || kind == 3)
+      ctrl->setVisible(true);
+   else
+      ctrl->setVisible(false);
+@@

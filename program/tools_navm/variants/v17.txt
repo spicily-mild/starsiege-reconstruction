@@ -1,0 +1,29 @@
+// 0x489c3c (GUESS 0.3, called from Herc::processEvent 0x49b460): the trail is in the root container while it holds quads
+void Footprints::updateContainer()
+{
+   if (isEmpty() && getContainer())
+   {
+      getContainer()->removeObject(this);
+      return;
+   }
+   if (!isEmpty() && !getContainer())
+      sub_407854(manager, 7, this)->addObject(this);
+}
+=====
+// 0x489c3c (GUESS 0.3, called from Herc::processEvent 0x49b460): the trail is in the root container while it holds quads
+void Footprints::updateContainer()
+{
+   if (first == -1 && getContainer())
+      getContainer()->removeObject(this);
+   if (first != -1 && !getContainer())
+      sub_407854(manager, 7, this)->addObject(this);
+}
+=====
+// 0x489c3c (GUESS 0.3, called from Herc::processEvent 0x49b460): the trail is in the root container while it holds quads
+void Footprints::updateContainer()
+{
+   if (isEmpty() && getContainer() != 0)
+      getContainer()->removeObject(this);
+   else if (!isEmpty() && getContainer() == 0)
+      sub_407854(manager, 7, this)->addObject(this);
+}
