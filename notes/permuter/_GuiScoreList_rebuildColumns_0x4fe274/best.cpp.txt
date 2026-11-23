@@ -1,0 +1,115 @@
+{
+   bool _pc10 = numColumns <= sortKey;
+   int col = 0;
+   for (int i = 0; i < numColumns; i++)
+   {
+      columns[i].width = 0x3c;
+      columns[i].minWidth = 0x1e;
+      columns[i].maxWidth = 0x78;
+      columns[i].unknown = 0;
+      columns[i].name[0] = 0;
+      columns[i].id = i;
+   }
+   strncpy(columns[col].name, SimTagDictionary::getString(manager, isTeam == 0 ? 0x1fcf6 : 0x1fcf8), 80);
+   columns[col].name[80] = 0;
+   int minW;
+   switch (hudSize)
+   {
+      case 2:
+         minW = 0x18;
+         setColumnLimits(col, minW, 300);
+         if (isTeam == 0)
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLPlayerScoreHudL0", 0x69));
+            varPrefix = "$client::GFLPlayerScoreHudL";
+         }
+         else
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLTeamScoreHudL0", 0x32));
+            varPrefix = "$client::GFLTeamScoreHudL";
+         }
+         break;
+      case 1:
+         minW = 0x1c;
+         setColumnLimits(col, minW, 300);
+         if (isTeam == 0)
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLPlayerScoreHudH0", 0x91));
+            varPrefix = "$client::GFLPlayerScoreHudH";
+         }
+         else
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLTeamScoreHudH0", 0x41));
+            varPrefix = "$client::GFLTeamScoreHudH";
+         }
+         break;
+      default:
+         minW = 0x1e;
+         setColumnLimits(col, minW, 300);
+         if (isTeam == 0)
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLPlayerScoreShell0", 0xa0));
+            varPrefix = "$client::GFLPlayerScoreShell";
+         }
+         else
+         {
+            setColumnWidth(col, Console->getIntVariable("$client::GFLTeamScoreShell0", 0x50));
+            varPrefix = "$client::GFLTeamScoreShell";
+         }
+         break;
+   }
+   col++;
+   PlayerManager *pm = getPM(manager);
+   if (pm)
+   {
+      Vector<char *> *headers = isTeam == 0 ? &pm->playerColumnHeaders : &pm->teamColumnHeaders;
+      int n = headers->size() < 0x31 ? headers->size() : 0x31;
+      numColumns = n + 1;
+      for (int i = 0; i < n; i++)
+      {
+         strncpy(columns[col].name, (*headers)[i], 80);
+         columns[col].name[80] = 0;
+         int w = hFont->getStrWidth(columns[col].name) + hSortBmp->getWidth() + 10;
+         setColumnLimits(col, minW, w + 200);
+         char buf[256];
+         if (hudSize == 1)
+         {
+            if (isTeam == 0)
+               sprintf(buf, "$client::GFLPlayerScoreHudH%d", columns[col].id);
+            else
+               sprintf(buf, "$client::GFLTeamScoreHudH%d", columns[col].id);
+         }
+         else if (hudSize == 2)
+         {
+            if (isTeam == 0)
+               sprintf(buf, "$client::GFLPlayerScoreHudL%d", columns[col].id);
+            else
+               sprintf(buf, "$client::GFLTeamScoreHudL%d", columns[col].id);
+         }
+         else if (isTeam == 0)
+            sprintf(buf, "$client::GFLPlayerScoreShell%d", columns[col].id);
+         else
+            sprintf(buf, "$client::GFLTeamScoreShell%d", columns[col].id);
+         setColumnWidth(col, Console->getIntVariable(buf, w + 0x14));
+         col++;
+      }
+   }
+   if (col == 1)
+   {
+      columns[1].name[0] = 0;
+      setColumnLimits(1, minW, 200);
+      setColumnWidth(1, 0x14);
+      col = 2;
+   }
+   numColumns = col;
+   char buf[256];
+   sprintf(buf, "%sSort", varPrefix);
+   sortKey = Console->getIntVariable(buf, 0);
+   if (_pc10)
+      sortKey = 0;
+   strcat(buf, "Inc");
+   sortIncreasing = Console->getBoolVariable(buf, true);
+   sort();
+   loadColumns();
+   fitColumns();
+}

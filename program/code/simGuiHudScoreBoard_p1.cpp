@@ -14,8 +14,8 @@ bool HudDlgScoreBoard::onAdd()
    hudInt1e4 = 0xb;
    if (!HudTitleWin::onAdd())
       return false;
-   scoreList = new HudScoreList;
-   scoreList->setMode(1);
+   scoreList = new GuiScoreBoardController;
+   scoreList->setHudSize(1);
    manager->addObject(scoreList);
    addObject(scoreList);
    hudSlot65(hudMode);

@@ -1,0 +1,10 @@
+@@ old
+   bool team = teamPlay;
+   if (teamScroll != 0)
+   {
+      teamScroll->setVisible(team);
+@@ a
+   if (teamScroll != 0)
+   {
+      bool team = teamPlay;
+      teamScroll->setVisible(team);

@@ -1,0 +1,6 @@
+start _GuiScoreBoardController_setHudSize_0x4ff200: exact False, same size False, -S 91.3%, raw 87.0%
+round 1: 6 candidates
+  better: name_cond  exact False same size False -S 92.3 raw 76.9
+round 2: 15 candidates
+round 3: 21 candidates
+best: name_cond -> exact False same size False -S 92.3 raw 76.9 (start -S 91.3 raw 87.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_GuiScoreBoardController_setHudSize_0x4ff200/best.cpp.txt

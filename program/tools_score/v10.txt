@@ -1,0 +1,9 @@
+@@ old
+         int w = hFont->getStrWidth(columns[col].name) + hSortBmp->getWidth() + 10;
+@@ a
+         int w = hFont->getStrWidth(columns[col].name) + (hSortBmp->getWidth() + 10);
+@@ b
+         int w = 10 + hSortBmp->getWidth() + hFont->getStrWidth(columns[col].name);
+@@ c
+         int w = hFont->getStrWidth(columns[col].name);
+         w += hSortBmp->getWidth() + 10;

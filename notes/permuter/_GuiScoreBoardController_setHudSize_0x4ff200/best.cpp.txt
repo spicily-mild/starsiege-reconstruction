@@ -1,0 +1,14 @@
+{
+   hudSize = size;
+   bool _pc1 = teamList != 0;
+   if (_pc1)
+   {
+      teamList->setHudSize(size);
+      playerList->setHudSize(hudSize);
+      if (hudSize != 0)
+      {
+         ((ScrollStyle *) teamScroll)->setStyle(0xf7, 0xf1);
+         ((ScrollStyle *) playerScroll)->setStyle(0xf7, 0xf1);
+      }
+   }
+}

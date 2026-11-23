@@ -1,0 +1,61 @@
+@@ old
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      if (rows[0].text == 0 || sscanf(rows[0].text, "%f", &f) != 1)
+         sortNumeric = false;
+      else
+         sortNumeric = true;
+      if (!sortNumeric && rows.size() > 1)
+      {
+         if (rows[1].text == 0 || sscanf(rows[1].text, "%f", &f) != 1)
+            sortNumeric = false;
+         else
+            sortNumeric = true;
+      }
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ inlint
+static inline int isNum(const char *t, float &f)
+{
+   if (t == 0 || sscanf(t, "%f", &f) != 1)
+      return 0;
+   return 1;
+}
+
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      sortNumeric = isNum(rows[0].text, f);
+      if (!sortNumeric && rows.size() > 1)
+         sortNumeric = isNum(rows[1].text, f);
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ inlbool
+static inline bool isNum(const char *t, float &f)
+{
+   if (t == 0 || sscanf(t, "%f", &f) != 1)
+      return false;
+   return true;
+}
+
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      sortNumeric = isNum(rows[0].text, f);
+      if (!sortNumeric && rows.size() > 1)
+         sortNumeric = isNum(rows[1].text, f);
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}

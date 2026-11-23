@@ -1,0 +1,21 @@
+@@ old
+static inline BYTE teamBit(int team) { return (team < 0 || team >= 4) ? 0 : (1 << team); }
+@@ a
+static inline BYTE teamBit(int team)
+{
+   BYTE b;
+   if (team >= 0 && team < 4)
+      b = 1 << team;
+   else
+      b = 0;
+   return b;
+}
+@@ b
+static inline BYTE teamBit(int team)
+{
+   if (team >= 0 && team < 4)
+      return 1 << team;
+   return 0;
+}
+@@ c
+static inline BYTE teamBit(int team) { return (team >= 0 && team < 4) ? (1 << team) : 0; }

@@ -162,14 +162,16 @@ public:
    int titleHeight(int mode);        // 0x50b230 (bitmap height of set `mode` plus twice spacing[mode]; 0 without one)
 };
 // the score list the scoreboard creates (0x2f8 B, constructor 0x4feff0; Control based: position/extent at 0x19c/0x1a4); names GUESSES
-class HudScoreList : public ActiveCtrl
+// it is SimGui::GuiScoreBoardController (score 2026-11-23, guiScoreList.cpp; the real base is SimpleText, this view keeps the stand-in base)
+class GuiScoreBoardController : public ActiveCtrl
 {
 public:
    char padL[0x2f8 - 0x1bc];
-   HudScoreList();
-   void setMode(int mode);           // 0x4ff200
-   void refresh();                   // 0x4ff270
+   GuiScoreBoardController();
+   void setHudSize(int size);        // 0x4ff200 (was setMode; GUESS 0.3)
+   void rebuild();                   // 0x4ff270 (was refresh; GUESS 0.3)
 };
+typedef GuiScoreBoardController HudScoreList;   // the stand-in name
 class HudDlgScoreBoard : public HudTitleWin
 {
 public:

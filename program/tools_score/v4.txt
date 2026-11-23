@@ -1,0 +1,35 @@
+@@ old
+   hudSize = size;
+   if (teamList != 0)
+   {
+      teamList->setHudSize(size);
+      playerList->setHudSize(hudSize);
+      if (hudSize != 0)
+@@ a
+   hudSize = size;
+   if (teamList != 0)
+   {
+      teamList->setHudSize(size);
+      playerList->setHudSize(size);
+      if (hudSize != 0)
+@@ b
+   hudSize = size;
+   if (teamList != 0)
+   {
+      teamList->setHudSize(size);
+      playerList->setHudSize(hudSize);
+      if (size != 0)
+@@ c
+   hudSize = size;
+   if (teamList)
+   {
+      teamList->setHudSize(hudSize);
+      playerList->setHudSize(hudSize);
+      if (hudSize != 0)
+@@ d
+   if ((hudSize = size) != 0 || teamList != 0)
+   if (teamList != 0)
+   {
+      teamList->setHudSize(size);
+      playerList->setHudSize(hudSize);
+      if (hudSize != 0)

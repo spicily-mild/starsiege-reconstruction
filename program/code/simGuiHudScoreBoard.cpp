@@ -25,11 +25,11 @@ void HudDlgScoreBoard::hudSlot65(int p)
       extent.y -= 0x96;
    if (scoreList)
    {
-      scoreList->setMode(p == 0 ? 2 : 1);
+      scoreList->setHudSize(p == 0 ? 2 : 1);
       scoreList->position.set(5, titleHeight(p) + 5);
       scoreList->extent.x = extent.x - 10;
       scoreList->extent.y = extent.y - titleHeight(p) - 10;
-      scoreList->refresh();
+      scoreList->rebuild();
    }
 }
 

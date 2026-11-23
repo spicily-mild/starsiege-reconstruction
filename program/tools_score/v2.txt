@@ -1,0 +1,95 @@
+@@ old
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      if (rows[0].text == 0 || sscanf(rows[0].text, "%f", &f) != 1)
+         sortNumeric = false;
+      else
+         sortNumeric = true;
+      if (!sortNumeric && rows.size() > 1)
+      {
+         if (rows[1].text == 0 || sscanf(rows[1].text, "%f", &f) != 1)
+            sortNumeric = false;
+         else
+            sortNumeric = true;
+      }
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ tern
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      sortNumeric = (rows[0].text == 0 || sscanf(rows[0].text, "%f", &f) != 1) ? false : true;
+      if (!sortNumeric && rows.size() > 1)
+         sortNumeric = (rows[1].text == 0 || sscanf(rows[1].text, "%f", &f) != 1) ? false : true;
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ andand
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      sortNumeric = rows[0].text != 0 && sscanf(rows[0].text, "%f", &f) == 1;
+      if (!sortNumeric && rows.size() > 1)
+         sortNumeric = rows[1].text != 0 && sscanf(rows[1].text, "%f", &f) == 1;
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ localbool
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      bool n;
+      if (rows[0].text == 0 || sscanf(rows[0].text, "%f", &f) != 1)
+         n = false;
+      else
+         n = true;
+      sortNumeric = n;
+      if (!sortNumeric && rows.size() > 1)
+      {
+         if (rows[1].text == 0 || sscanf(rows[1].text, "%f", &f) != 1)
+            n = false;
+         else
+            n = true;
+         sortNumeric = n;
+      }
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}
+@@ localint
+void GuiScoreList::sort()
+{
+   float f;
+   if (rows.size() > 1)
+   {
+      sortIncNow = sortIncreasing;
+      int n;
+      if (rows[0].text == 0 || sscanf(rows[0].text, "%f", &f) != 1)
+         n = 0;
+      else
+         n = 1;
+      sortNumeric = n;
+      if (!sortNumeric && rows.size() > 1)
+      {
+         if (rows[1].text == 0 || sscanf(rows[1].text, "%f", &f) != 1)
+            n = 0;
+         else
+            n = 1;
+         sortNumeric = n;
+      }
+      m_qsort(rows.address(), rows.size(), sizeof(ScoreRow), compareScoreRows);
+   }
+}

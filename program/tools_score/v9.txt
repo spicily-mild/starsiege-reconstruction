@@ -1,0 +1,38 @@
+@@ old
+      if (isTeam == 0)
+      {
+         PlayerManager *pm = getPM(manager);
+         if (pm)
+            text = pm->findClient(rows[row].id)->name;
+      }
+@@ a
+      if (isTeam == 0)
+      {
+         PlayerManager *pm;
+         if ((pm = getPM(manager)) != 0)
+            text = pm->findClient(rows[row].id)->name;
+      }
+@@ b
+      if (isTeam == 0)
+      {
+         if (PlayerManager *pm = getPM(manager))
+            text = pm->findClient(rows[row].id)->name;
+      }
+@@ c
+      if (isTeam == 0)
+      {
+         PlayerManager *pm = getPM(manager);
+         if (pm)
+         {
+            PlayerManager::PlayerRep *pr = pm->findClient(rows[row].id);
+            text = pr->name;
+         }
+      }
+@@ d
+      if (isTeam == 0)
+      {
+         SimManager *m = manager;
+         PlayerManager *pm = getPM(m);
+         if (pm)
+            text = pm->findClient(rows[row].id)->name;
+      }

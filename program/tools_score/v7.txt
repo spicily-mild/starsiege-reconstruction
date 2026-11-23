@@ -1,0 +1,58 @@
+@@ old
+Persistent::Base::Error GuiScoreBoardController::write( StreamIO &sio, int version, int user )
+{
+   int d0 = 0;
+   sio.write(4, &d0);
+   int d1 = 0;
+   sio.write(4, &d1);
+   int d2 = 0;
+   sio.write(4, &d2);
+   int d3 = 0;
+   sio.write(4, &d3);
+   int d4 = 0;
+   sio.write(4, &d4);
+   int d5 = 0;
+   sio.write(4, &d5);
+   int d6 = 0;
+   sio.write(4, &d6);
+   int d7 = 0;
+   sio.write(4, &d7);
+   int d8 = 0;
+   sio.write(4, &d8);
+   int d9 = 0;
+   sio.write(4, &d9);
+   return Parent::write(sio, version, user);
+}
+@@ top
+Persistent::Base::Error GuiScoreBoardController::write( StreamIO &sio, int version, int user )
+{
+   int d0 = 0, d1 = 0, d2 = 0, d3 = 0, d4 = 0, d5 = 0, d6 = 0, d7 = 0, d8 = 0, d9 = 0;
+   sio.write(4, &d0);
+   sio.write(4, &d1);
+   sio.write(4, &d2);
+   sio.write(4, &d3);
+   sio.write(4, &d4);
+   sio.write(4, &d5);
+   sio.write(4, &d6);
+   sio.write(4, &d7);
+   sio.write(4, &d8);
+   sio.write(4, &d9);
+   return Parent::write(sio, version, user);
+}
+@@ top2
+Persistent::Base::Error GuiScoreBoardController::write( StreamIO &sio, int version, int user )
+{
+   int d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;
+   d0 = d1 = d2 = d3 = d4 = d5 = d6 = d7 = d8 = d9 = 0;
+   sio.write(4, &d0);
+   sio.write(4, &d1);
+   sio.write(4, &d2);
+   sio.write(4, &d3);
+   sio.write(4, &d4);
+   sio.write(4, &d5);
+   sio.write(4, &d6);
+   sio.write(4, &d7);
+   sio.write(4, &d8);
+   sio.write(4, &d9);
+   return Parent::write(sio, version, user);
+}

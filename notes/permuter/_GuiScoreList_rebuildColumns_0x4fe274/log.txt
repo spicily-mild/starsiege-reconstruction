@@ -1,0 +1,7 @@
+start _GuiScoreList_rebuildColumns_0x4fe274: exact False, same size False, -S 86.9%, raw 75.7%
+round 1: 78 candidates
+  better: name_cond  exact False same size False -S 94.7 raw 78.8
+  better: name_cond  exact False same size True -S 85.0 raw 69.4
+round 2: 254 candidates
+round 3: 258 candidates
+best: name_cond -> exact False same size True -S 85.0 raw 69.4 (start -S 86.9 raw 75.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_GuiScoreList_rebuildColumns_0x4fe274/best.cpp.txt

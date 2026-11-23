@@ -1,0 +1,24 @@
+@@ old
+void GuiScoreList::setHudSize(int size)
+{
+   switch (hudSize = size)
+   {
+@@ local
+void GuiScoreList::setHudSize(int size)
+{
+   int s = size;
+   hudSize = s;
+   switch (s)
+   {
+@@ local2
+void GuiScoreList::setHudSize(int size)
+{
+   int s = hudSize = size;
+   switch (s)
+   {
+@@ sw
+void GuiScoreList::setHudSize(int size)
+{
+   hudSize = size;
+   switch (hudSize)
+   {
