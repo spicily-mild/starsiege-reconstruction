@@ -100,7 +100,7 @@ Per name: `name_in_1000_answers.csv` if you want it as a table (ask; it is not o
 From the retail 1.000 code (the console files are part of the byte-identical relink: eval 0x5d6424.., dictionary 0x5d4d5c..,
 string table 0x55d7c0..; the AI functions were reconstructed on 2026-11-21, names are guesses unless marked).
 - **Scripts are parsed once into a tree and the tree is walked at every run** (no re-parse per call, no compilation).
-- **Every value is a string.** `if (x)` evaluates `x` to text, compares it case-insensitively with "True", then runs `atof`. A
+- **Every value is a string.** `if (x)` evaluates `x` to text, compares it case-insensitively with "True", then runs `atof`. Confirmed in the game by the lab (R-028, `engine_facts.csv`, 2026-11-22): "abc", "False", "0" and "" are false; "True", "true", "1abc" and "0.5" are true. Note the difference to `==`: `"1abc" == true` is false (the lab's EqTrueStr rows). A
   comparison of two expressions the parser could not type as numbers evaluates both to text and tests each for "True"/"False" and
   digits before `atof` or `strcmp`; numeric literals on both sides skip that.
 - **`@` (and the comma form, which inserts `_`)** writes into the evaluator's buffer and runs `strlen` over the left side: the cost
