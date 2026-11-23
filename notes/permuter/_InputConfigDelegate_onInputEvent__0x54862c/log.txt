@@ -1,0 +1,5 @@
+start _InputConfigDelegate_onInputEvent__0x54862c: exact False, same size True, -S 99.7%, raw 99.0%
+round 1: 65 candidates
+round 2: 196 candidates
+round 3: 199 candidates
+best: (none) -> exact False same size True -S 99.7 raw 99.0 (start -S 99.7 raw 99.0); body in -

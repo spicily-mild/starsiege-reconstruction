@@ -1,0 +1,37 @@
+@@ old
+            if (!Console->getBoolVariable("$IRC::OnInSim", false))
+            {
+               IRCClient *irc = (IRCClient *) manager->findObject(0x2e);
+               irc->disconnect();
+            }
+            saveServerSettings();
+            saveServerPrefs();
+            if (!Console->getBoolVariable("$Pref::PromptToRecord", false))
+               startServer();
+            else
+               Console->evaluate("GuiPushDialog(simCanvas, \"MPRecord.dlg\");", false, 0, 0);
+@@ swap
+            if (!Console->getBoolVariable("$IRC::OnInSim", false))
+            {
+               IRCClient *irc = (IRCClient *) manager->findObject(0x2e);
+               irc->disconnect();
+            }
+            saveServerSettings();
+            saveServerPrefs();
+            if (Console->getBoolVariable("$Pref::PromptToRecord", false))
+               Console->evaluate("GuiPushDialog(simCanvas, \"MPRecord.dlg\");", false, 0, 0);
+            else
+               startServer();
+@@ swapmgr
+            if (!Console->getBoolVariable("$IRC::OnInSim", false))
+            {
+               SimManager *mgr = manager;
+               IRCClient *irc = (IRCClient *) mgr->findObject(0x2e);
+               irc->disconnect();
+            }
+            saveServerSettings();
+            saveServerPrefs();
+            if (Console->getBoolVariable("$Pref::PromptToRecord", false))
+               Console->evaluate("GuiPushDialog(simCanvas, \"MPRecord.dlg\");", false, 0, 0);
+            else
+               startServer();

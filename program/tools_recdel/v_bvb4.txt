@@ -1,0 +1,25 @@
+@@ old
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+@@ a
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+@@ b
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      Vector<NamedEntry> entries(5);
+@@ c
+      array->setMode(1);
+      Point2I gap(5, 5);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      array->gap = gap;
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);

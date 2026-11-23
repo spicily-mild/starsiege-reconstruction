@@ -1,0 +1,205 @@
+
+// 0x531df0: the component buttons, in seven groups (by the component's class bits) each under a heading
+void HostDelegate::buildItemButtons()
+{
+   if (!Console->getBoolVariable("Gui::NoAutoCreate", false))
+   {
+      int i;
+      GuiActiveArray_hd *array = (GuiActiveArray_hd *) canvas->getContentControl()->findControlWithTag(0x22bdb);
+      VectorPtr<ItemDef_rd *> &defs = componentDefs;
+      array->extent.x = 0x146;
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> listA(5);
+      Vector<NamedEntry> listB(5);
+      Vector<NamedEntry> listC(5);
+      Vector<NamedEntry> listD(5);
+      Vector<NamedEntry> listE(5);
+      Vector<NamedEntry> listF(5);
+      Vector<NamedEntry> listG(5);
+      for (i = 0; i < defs.size(); i++)
+      {
+         NamedEntry e;
+         e.id = defs[i]->id;
+         e.name = SimTagDictionary::getString(defs[i]->nameTag);
+         defs[i]->allowed = true;
+         unsigned flags = defs[i]->flags4;
+         if (flags & 0x10)
+            listA.push_back(e);
+         else if (flags & 4)
+            listB.push_back(e);
+         else if (flags & 0x20)
+            listC.push_back(e);
+         else if (flags & 1)
+            listD.push_back(e);
+         else if (flags & 8)
+            listE.push_back(e);
+         else if (flags & 0x200)
+            listG.push_back(e);
+         else
+            listF.push_back(e);
+      }
+      sortRecords(listA.address(), listA.size(), sizeof(NamedEntry), compareNames);
+      sortRecords(listB.address(), listB.size(), sizeof(NamedEntry), compareNames);
+      sortRecords(listC.address(), listC.size(), sizeof(NamedEntry), compareNames);
+      sortRecords(listD.address(), listD.size(), sizeof(NamedEntry), compareNames);
+      sortRecords(listE.address(), listE.size(), sizeof(NamedEntry), compareNames);
+      sortRecords(listF.address(), listG.size(), sizeof(NamedEntry), compareNames);   // retail sorts F's array with G's count (and never sorts G)
+      sortRecords(listF.address(), listF.size(), sizeof(NamedEntry), compareNames);
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fca8));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listA.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listA[i].name);
+         b->value = listA[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fca7));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listB.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listB[i].name);
+         b->value = listB[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fd12));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listC.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listC[i].name);
+         b->value = listC[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fd10));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listD.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listD[i].name);
+         b->value = listD[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fca9));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listE.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listE[i].name);
+         b->value = listE[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1fcaa));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listG.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listG[i].name);
+         b->value = listG[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+      {
+         SimpleText *head = new SimpleText;
+         manager->addObject(head);
+         head->setTextVDelta(-5);
+         head->extent.x = 0x13b;
+         head->setText(SimTagDictionary::getString(0x1ff26));
+         head->setFont(0x24e17);
+         array->addObject(head);
+      }
+      for (i = 0; i < listF.size(); i++)
+      {
+         GuiButton *b = new GuiButton;
+         manager->addObject(b);
+         array->addObject(b);
+         b->setStyle(8);
+         b->setText(listF[i].name);
+         b->value = listF[i].id;
+         b->message = 0x22bdb;
+         b->extent.x = 0x13b;
+         b->checked = true;
+         b->setUpdate();
+      }
+   }
+}

@@ -1,0 +1,16 @@
+{
+   int i = 0;
+   for (; i < 2; i++)
+   {
+      HudStatusWin *w = new HudStatusWin;
+      status[i] = w;
+      w->fontTagA = 0x24a46;
+      w->fontTagB = 0x24a47;
+      manager->addObject(w);
+      root->getContentControl()->addObject(status[i]);
+      status[i]->setVisible(false);
+      status[i]->hudFlag1bc = false;
+      status[i]->hudSlot63(status[i]->hudScale);
+   }
+   resize(position, extent);
+}

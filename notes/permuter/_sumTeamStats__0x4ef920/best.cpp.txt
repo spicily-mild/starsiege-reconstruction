@@ -1,0 +1,27 @@
+{
+   m_fpuSetControlState(0xf7f);
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   if (pm)
+   {
+      f1c4 = 0;
+      f1c8 = 0;
+      LabPlayerRep *me = pm->findClient(manager->getId());
+      if (me)
+      {
+         for (int i = 0; i < pm->clients.size(); i++)
+         {
+            LabPlayerRep *other = pm->clients[i];
+            if (me->id != other->id) if (me->team == other->team) if (other->vehicleDataSize != 0 && other->vehicleData != 0)
+            {
+               Vehicle *v = loadVehicleFromMemory(other->vehicleDataSize, other->vehicleData);
+               if (v)
+               {
+                  f1c4 = v->combat418 + f1c4;
+                  f1c8 = v->mass414 + f1c8;
+                  delete v;
+               }
+            }
+         }
+      }
+   }
+}

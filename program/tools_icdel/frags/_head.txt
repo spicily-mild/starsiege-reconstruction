@@ -1,0 +1,18 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::InputConfigDelegate, the delegate of the input-configuration screen. Written as
+// ONE file in retail address order; the lead's swaps lines cut it into parts at function starts. Layout and names: inputConfigDelegate_p.h.
+// Bounds (evidence, decided from the code): the file starts with the constructor 0x547b64 (first vtable user; the three 8-byte thunks
+// 0x547b4c/54/5c before it are the Responder thunks that end the previous file) and its data starts at 0x6e68e4 (two zero ints, the seven
+// tag array 0x6e68ec, then the header literals ".sae" ".dtb" ".dtf" at 0x6e6908 and the file's own literals up to 0x6e6b74, the type
+// descriptor pointer; vtable 0x6e6b80, Responder vtable 0x6e6c0c). The file ends with the Vector<SimInputEvent> triple (0x54a1d8 destructor,
+// 0x54a208 constructor, 0x54a224 setSize) and the 252-byte block 0x54a2c0-0x54a3bc (the Responder thunk and the file's type descriptors);
+// 0x54a3bc (76 B, a struct initialiser called only from 0x551d27) and 0x54a408 (SimGui::TrainingDelegate's constructor, first vtable user
+// of the next file, with its own Vector triple at 0x54a98c) are other files. The brief's "file, at least" range 0x547b64-0x54a95c was
+// therefore two files. File name inputConfigDelegate.cpp is a GUESS (0.4).
+#include "simAction.h"          // for their literals only: retail _DATA has ".sae", ".dtb", ".dtf" before the first literal (C38)
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "inputConfigDelegate_p.h"
+
+namespace SimGui
+{
+

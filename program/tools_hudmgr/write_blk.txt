@@ -1,0 +1,16 @@
+// 0x508d80 (slot 1): version 2, the entry count, then per entry the visible flag, the two floats and the 0x14 B block
+Persistent::Base::Error HudLayout::write(StreamIO &sio, int a, int b)
+{
+   sio.write(2);
+   sio.write(18);
+   int i;
+   for (int i = 0; i < 18; i++)
+   {
+      sio.write((Int8) entry[i].visible);
+      sio.write(entry[i].pos.x);
+      sio.write(entry[i].pos.y);
+      sio.write(0x14, &entry[i].kind);
+   }
+   sio.write(layoutFlags);
+   return Ok;
+}

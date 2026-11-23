@@ -1,0 +1,22 @@
+@@ old
+   TextList_rd *list = (TextList_rd *) canvas->getContentControl()->findControlWithTag(0x23349);
+   for (Pilot **p = gSaveGame.pilotsA.begin(); p < gSaveGame.pilotsA.end(); p++)
+      if (!gFlag_74d85c || canRecruit[(*p)->id])
+         list->addEntry((*p)->name);
+@@ cast
+   Control *c = canvas->getContentControl()->findControlWithTag(0x23349);
+   TextList_rd *list = (TextList_rd *) c;
+   for (Pilot **p = gSaveGame.pilotsA.begin(); p < gSaveGame.pilotsA.end(); p++)
+      if (!gFlag_74d85c || canRecruit[(*p)->id])
+         list->addEntry((*p)->name);
+@@ pfirst
+   Pilot **p;
+   TextList_rd *list = (TextList_rd *) canvas->getContentControl()->findControlWithTag(0x23349);
+   for (p = gSaveGame.pilotsA.begin(); p < gSaveGame.pilotsA.end(); p++)
+      if (!gFlag_74d85c || canRecruit[(*p)->id])
+         list->addEntry((*p)->name);
+@@ thisuse
+   TextList_rd *list = (TextList_rd *) canvas->getContentControl()->findControlWithTag(0x23349);
+   for (Pilot **p = gSaveGame.pilotsA.begin(); p < gSaveGame.pilotsA.end(); p++)
+      if (!(gFlag_74d85c && !canRecruit[(*p)->id]))
+         list->addEntry((*p)->name);

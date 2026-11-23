@@ -1,0 +1,9 @@
+waitdel run 2026-11-22 (SimGui::WaitRoomDelegate / RecPlayerDelegate), notes for PROGRESS_LOG (the lead writes it)
+Gate: tools/check_state --full with the five parts p1,p2,p3,p5,p6 (512 swaps): ALL CHECKS PASSED. p4 (focusControl) is proven by funcdiff (100%)
+but not relinked: its dynamic_cast<GuiButton*> lays out @$xt$16SimGui@GuiButton and @$xt$17SimGui@SimpleText (92 B each) which retail keeps at the RTTI
+records 0x4c834c / 0x4bdf88; find_pins finds no bytes match (our base lists differ), so the lead pins them by name.
+Tried and left (stop rule): fillList (6 spellings + permuter), preRender xor ecx (5 types, 4 argument forms, permuter), onMessage ebp (permuter),
+onNewContentControl (permuter best 94.5%), setHelpTagText (push_back(*p++) increment order, 3 forms), buildLists (not worked after the VectorPtr fix).
+Helper scripts: rb.sh (rebuild + similarity lines), fd.sh / fdall.sh (funcdiff with the work folder), addfn.py (insert a function before the final `};`),
+perm3.sh (permuter runs). waitRoomDelegate_prereorder.txt = the draft before it was put in address order; recPlayer_base.txt = fillList baseline.
+Mistake to avoid: SS_WORK is not kept between shell calls (a port_file run without it writes to work/m4).

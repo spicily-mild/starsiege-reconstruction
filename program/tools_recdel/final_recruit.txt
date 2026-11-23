@@ -1,0 +1,6 @@
+RecruitDelegate@$bctr    530b24 cmp 48 ret 48 sim 100.0% IDENT
+fillCanRecruit           530b88 cmp 193 ret 193 sim 100.0% IDENT
+fillPilotList            530c4c cmp 94 ret 94 sim 85.3% 
+onAdd                    530cac cmp 73 ret 73 sim 100.0% IDENT
+onNewContentControl      530cf8 cmp 197 ret 197 sim 100.0% IDENT
+onMessage                530dc0 cmp 171 ret 171 sim 100.0% IDENT

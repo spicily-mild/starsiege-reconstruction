@@ -1,0 +1,405 @@
+@@UPDATECONTROLS
+// 0x5331c0: enables/disables the controls that depend on the game type and the transports
+void HostDelegate::updateControls()
+{
+   char text[256];
+   Control *content = canvas->getContentControl();
+   if (content->getTag() != 0x1fc0e)
+      return;
+   TextList_hd *missions = ((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x1fc0b))->getArrayCtrl();
+   ActiveCtrl *start = (ActiveCtrl *) content->findControlWithTag(0x1fbee);
+   ((TextEdit *) content->findControlWithTag(0x1fbe8))->getText(text);
+   TextList_hd *types = ((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x1fc33))->getArrayCtrl();
+   const char *type = types->getSelectedText();
+   bool teamPlay = type && !strcmp(type, SimTagDictionary::getString(manager, 0x1fc35));
+   ActiveCtrl *teamCV = (ActiveCtrl *) content->findControlWithTag(0x223b4);
+   teamCV->active = teamPlay;
+   teamCV->setUpdate();
+   ActiveCtrl *teamMass = (ActiveCtrl *) content->findControlWithTag(0x223b5);
+   teamMass->active = teamPlay;
+   teamMass->setUpdate();
+   start->active = types->getSelectedText() != 0;
+   start->setUpdate();
+   TextList_hd *transports = ((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8))->getArrayCtrl();
+   const char *transport = transports->getSelectedText();
+   bool udp = false;
+   bool ipx = false;
+   if (!stricmp(transport, SimTagDictionary::getString(0x1fc64)))
+      udp = true;
+   else if (!stricmp(transport, SimTagDictionary::getString(0x1fc68)))
+      ipx = true;
+   else
+   {
+      udp = true;
+      ipx = true;
+   }
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+   {
+      Control *teams = canvas->getContentControl()->findControlWithTag(0x22ea9);
+      for (Control::iterator i = teams->begin(); i < teams->end(); i++)
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(*i);
+         if (b)
+         {
+            b->active = teamPlay;
+            if (teamPlay)
+            {
+               switch (b->value)
+               {
+                  case 4: b->active = !Console->getBoolVariable("$server::DisableTeamRed", false); break;
+                  case 1: b->active = !Console->getBoolVariable("$server::DisableTeamYellow", false); break;
+                  case 2: b->active = !Console->getBoolVariable("$server::DisableTeamBlue", false); break;
+                  case 8: b->active = !Console->getBoolVariable("$server::DisableTeamPurple", false); break;
+               }
+            }
+         }
+         b->setUpdate();
+      }
+      ActiveCtrl *udpEdit = (ActiveCtrl *) content->findControlWithTag(0x1fc37);
+      if (udpEdit)
+      {
+         udpEdit->active = udp;
+         udpEdit->setUpdate();
+      }
+      ActiveCtrl *ipxEdit = (ActiveCtrl *) content->findControlWithTag(0x1fd59);
+      if (ipxEdit)
+      {
+         ipxEdit->active = ipx;
+         ipxEdit->setUpdate();
+      }
+   }
+}
+
+// 0x5334cc (slot 32): the buttons of the host screen
+DWORD HostDelegate::onMessage(SimObject *sender, DWORD msg)
+{
+   switch (msg)
+   {
+      case 0x22bd9:
+         setItemFilter(4);
+         break;
+      case 0x1fd4e:
+         setVehicleFilter(2);
+         break;
+      case 0x1fc33:
+      {
+         Control *teams = canvas->getContentControl()->findControlWithTag(0x22ea9);
+         for (Control::iterator i = teams->begin(); i < teams->end(); i++)
+         {
+            GuiButton *b = dynamic_cast<GuiButton *>(*i);
+            if (b)
+            {
+               b->checked = true;
+               b->setUpdate();
+               b->setUpdate();
+            }
+         }
+         updateControls();
+         break;
+      }
+      case 0x186ad:
+         Console->setIntVariable("$Gui::MainMenuTab", 0x22ab2);
+         saveServerSettings();
+         saveServerPrefs();
+         break;
+      case 0x1fbee:
+         if (validate())
+         {
+            if (!Console->getBoolVariable("$IRC::OnInSim", false))
+            {
+               IRCClient *irc = (IRCClient *) manager->findObject(0x2e);
+               irc->disconnect();
+            }
+            saveServerSettings();
+            saveServerPrefs();
+            if (!Console->getBoolVariable("$Pref::PromptToRecord", false))
+               startServer();
+            else
+               Console->evaluate("GuiPushDialog(simCanvas, \"MPRecord.dlg\");", false, 0, 0);
+         }
+         break;
+      case 0x1fc0b:
+         saveServerSettings();
+         saveServerPrefs();
+         onMissionChanged();
+         updatePreview();
+         updateControls();
+         break;
+      case 0x1fd33:
+         setWeaponFilter(5);
+         break;
+      case 0x1fd34:
+         setWeaponFilter(6);
+         break;
+      case 0x1fd35:
+         setWeaponFilter(7);
+         break;
+      case 0x22bd5:
+         setWeaponFilter(4);
+         break;
+      case 0x1fd4f:
+         setVehicleFilter(1);
+         break;
+      case 0x22bd3:
+         setWeaponFilter(0);
+         break;
+      case 0x22bd4:
+         setWeaponFilter(1);
+         break;
+      case 0x22bd6:
+         setItemFilter(3);
+         break;
+      case 0x22bd7:
+         setItemFilter(2);
+         break;
+      case 0x22bd8:
+         setItemFilter(1);
+         break;
+      case 0x22e9f:
+         setVehicleFilter(4);
+         break;
+      case 0x22ea0:
+         setVehicleFilter(0);
+         break;
+      case 0x22ea1:
+         setWeaponFilter(3);
+         break;
+      case 0x22ea2:
+         setWeaponFilter(2);
+         break;
+      case 0x22ea6:
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(sender);
+         findVehicleDefinition(b->value)->allowed = b->checked;
+         break;
+      }
+      case 0x22ea7:
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(sender);
+         findWeaponData(b->value)->allowed = b->checked;
+         break;
+      }
+      case 0x22ea8:
+         updateControls();
+         break;
+      case 0x22e9e:
+         setVehicleFilter(3);
+         break;
+      case 0x22e9a:
+         showPage(0x22ea4);
+         break;
+      case 0x22bda:
+         setItemFilter(0);
+         break;
+      case 0x22bdb:
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(sender);
+         findItemInfo(b->value)->allowed = b->checked;
+         break;
+      }
+      case 0x22e99:
+         showPage(0x22ea3);
+         break;
+      case 0x22e9b:
+         showPage(0x22ea5);
+         break;
+      case 0x22e9c:
+         showPage(0x22eaa);
+         break;
+      case 0x22e9d:
+         showPage(0x22eab);
+         break;
+      default:
+         updateControls();
+         break;
+   }
+   return Parent::onMessage(sender, msg);
+}
+
+// 0x5339d4: another mission was picked: takes the mission script's default options and items
+void HostDelegate::onMissionChanged()
+{
+   TextList_hd *list = ((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x1fc0b))->getArrayCtrl();
+   const char *mission = list->getSelectedText();
+   if (mission && *mission)
+   {
+      Console->setBoolVariable("$server::AllowDeathmatch", true);
+      Console->setBoolVariable("$server::AllowTeamPlay", true);
+      Console->evaluate("function setDefaultMissionOptions() { }", true, 0, 0);
+      Console->evaluate("function setDefaultMissionItems() { }", true, 0, 0);
+      Console->setVariable("$temp", mission);
+      Console->evaluate("exec(strcat($temp, \".cs\"));", true, 0, 0);
+      Console->evaluate("setDefaultMissionOptions();", true, 0, 0);
+      Console->evaluate("setDefaultMissionItems();", true, 0, 0);
+      loadVehicleChecks();
+      loadWeaponChecks();
+      loadItemChecks();
+      loadSettings(false);
+      if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+      {
+         Control *teams = canvas->getContentControl()->findControlWithTag(0x22ea9);
+         for (Control::iterator i = teams->begin(); i < teams->end(); i++)
+         {
+            GuiButton *b = dynamic_cast<GuiButton *>(*i);
+            if (b)
+            {
+               switch (b->value)
+               {
+                  case 4: b->checked = Console->getBoolVariable("$server::AllowTeamRed", true); b->setUpdate(); break;
+                  case 1: b->checked = Console->getBoolVariable("$server::AllowTeamYellow", true); b->setUpdate(); break;
+                  case 2: b->checked = Console->getBoolVariable("$server::AllowTeamBlue", true); b->setUpdate(); break;
+                  case 8: b->checked = Console->getBoolVariable("$server::AllowTeamPurple", true); b->setUpdate(); break;
+               }
+            }
+         }
+      }
+   }
+}
+@@LOADSETTINGS
+// 0x533cf8: the controls of the host screen take their values from the $server:: variables (the first time also from the server prefs file)
+void HostDelegate::loadSettings(bool first)
+{
+   int bad;
+   char flag;
+   Control *content = canvas->getContentControl();
+   if (content->getTag() == 0x1fc0e)
+   {
+      if (first)
+      {
+         Console->evaluate("purgeResources();", false, 0, 0);
+         Console->evaluate("purgeResources();", false, 0, 0);
+         Console->evaluate("loadServerPref();", false, 0, 0);
+         Console->evaluate("loadPlayerPref();", false, 0, 0);
+         ComboBox_hd *missionCombo = (ComboBox_hd *) content->findControlWithTag(0x1fc0b);
+         TextList_hd *missions = missionCombo->getArrayCtrl();
+         const char *saved = Console->getVariable("$server::Mission");
+         if (saved)
+         {
+            int index = missions->findEntry(saved);
+            if (index > -1)
+            {
+               missions->setSelected(index);
+               missionCombo->updateFromArrayCtrl();
+               updatePreview();
+            }
+         }
+         if (missions->getSelectedText())
+         {
+            Console->evaluate("function setDefaultMissionItems() { }", true, 0, 0);
+            Console->evaluate("function setDefaultMissionOptions() { }", true, 0, 0);
+            Console->setVariable("$temp", missions->getSelectedText());
+            Console->evaluate("exec(strcat($temp, \".cs\"));", true, 0, 0);
+            Console->evaluate("setDefaultMissionOptions();", true, 0, 0);
+            Console->evaluate("setDefaultMissionItems();", true, 0, 0);
+            bool deathmatch = Console->getBoolVariable("$server::AllowDeathmatch", true);
+            bool teamPlay = Console->getBoolVariable("$server::AllowTeamPlay", true);
+            bool noRed = Console->getBoolVariable("$server::disableTeamRed", false);
+            bool noYellow = Console->getBoolVariable("$server::disableTeamYellow", false);
+            bool noPurple = Console->getBoolVariable("$server::disableTeamPurple", false);
+            bool noBlue = Console->getBoolVariable("$server::disableTeamBlue", false);
+            Console->evaluate("purgeResources();", false, 0, 0);
+            Console->evaluate("purgeResources();", false, 0, 0);
+            Console->evaluate("loadServerPref();", false, 0, 0);
+            Console->evaluate("loadPlayerPref();", false, 0, 0);
+            Console->setBoolVariable("$server::AllowDeathmatch", deathmatch);
+            Console->setBoolVariable("$server::AllowTeamPlay", teamPlay);
+            Console->getBoolVariable("$server::disableTeamRed", noRed);
+            Console->getBoolVariable("$server::disableTeamYellow", noYellow);
+            Console->getBoolVariable("$server::disableTeamPurple", noPurple);
+            Console->getBoolVariable("$server::disableTeamBlue", noBlue);
+         }
+         TextEdit *edit = (TextEdit *) content->findControlWithTag(0x1fbe7);
+         const char *value = Console->getVariable("$server::HostName");
+         if (value)
+            edit->setText(value);
+         edit = (TextEdit *) content->findControlWithTag(0x1fbf3);
+         value = Console->getVariable("$server::Password");
+         if (value)
+            edit->setText(value);
+         edit = (TextEdit *) content->findControlWithTag(0x1fc37);
+         value = Console->getVariable("$server::UDPPortNumber");
+         if (*value)
+            edit->setText(value);
+         edit = (TextEdit *) content->findControlWithTag(0x1fd59);
+         value = Console->getVariable("$server::IPXPortNumber");
+         if (*value)
+            edit->setText(value);
+      }
+      fillGameTypeCombo();
+      ComboBox_hd *typeCombo = (ComboBox_hd *) content->findControlWithTag(0x1fc33);
+      TextList_hd *types = typeCombo->getArrayCtrl();
+      bool teamPlay = Console->getBoolVariable("$server::TeamPlay", false);
+      int typeTag = 0x1fc35;
+      if (!teamPlay)
+         typeTag = 0x1fc34;
+      int index = types->findEntry(SimTagDictionary::getString(manager, typeTag));
+      if (index > -1)
+      {
+         types->setSelected(index);
+         typeCombo->updateFromArrayCtrl();
+      }
+      TextEdit *edit = (TextEdit *) content->findControlWithTag(0x1fbe8);
+      const char *value = Console->getVariable("$server::MaxPlayers");
+      if (*value)
+         edit->setText(value);
+      edit = (TextEdit *) content->findControlWithTag(0x1fc31);
+      value = Console->getVariable("$server::FragLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x1fd4d);
+      value = Console->getVariable("$server::SpawnLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x1fc32);
+      value = Console->getVariable("$server::TimeLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      ((CheckCtrl_hd *) content->findControlWithTag(0x1fcce))->value = Console->getBoolVariable("$server::DropInProgress", true);
+      ((CheckCtrl_hd *) content->findControlWithTag(0x1fee6))->value = Console->getBoolVariable("$server::AllowMixedTech", true);
+      ((CheckCtrl_hd *) content->findControlWithTag(0x1ff21))->value = Console->getBoolVariable("$server::FactoryVehOnly", false);
+      edit = (TextEdit *) content->findControlWithTag(0x1fcd1);
+      value = Console->getVariable("$server::TechLevelLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x1fcd0);
+      value = Console->getVariable("$server::CombatValueLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x1fcd2);
+      value = Console->getVariable("$server::MassLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x223b4);
+      value = Console->getVariable("$server::TeamCombatValueLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+      edit = (TextEdit *) content->findControlWithTag(0x223b5);
+      value = Console->getVariable("$server::TeamMassLimit");
+      flag = isNumber(value);
+      if (!flag && (!parseNumber(value, &bad) || bad != 0))
+         edit->setText(value);
+      else
+         edit->setText("");
+   }
+}

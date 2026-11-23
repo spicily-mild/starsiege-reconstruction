@@ -1,0 +1,5 @@
+start _SimGui_RecruitDelegate_fillPilotList_qq_0x530c4c: exact False, same size True, -S 100.0%, raw 85.3%
+round 1: 7 candidates
+round 2: 15 candidates
+round 3: 13 candidates
+best: (none) -> exact False same size True -S 100.0 raw 85.3 (start -S 100.0 raw 85.3); body in -

@@ -1,0 +1,31 @@
+@@ old
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      for (int i = 0; i < defs.size(); i++)
+@@ idecl
+      int i;
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      for (i = 0; i < defs.size(); i++)
+@@ defsfirst
+      int i;
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      array->setMode(1);
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+      for (i = 0; i < defs.size(); i++)
+@@ defsmid
+      int i;
+      array->setMode(1);
+      VectorPtr<VehDef_rd *> &defs = vehicleDefs;
+      array->gap = Point2I(5, 5);
+      array->cellSize = Point2I(0x13c, 0x14);
+      Vector<NamedEntry> entries(5);
+      for (i = 0; i < defs.size(); i++)

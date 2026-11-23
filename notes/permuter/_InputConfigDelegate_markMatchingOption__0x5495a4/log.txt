@@ -1,0 +1,6 @@
+start _InputConfigDelegate_markMatchingOption__0x5495a4: exact False, same size False, -S 92.8%, raw 57.7%
+round 1: 15 candidates
+  better: split_and  exact False same size False -S 92.8 raw 78.4
+round 2: 40 candidates
+round 3: 45 candidates
+best: split_and -> exact False same size False -S 92.8 raw 78.4 (start -S 92.8 raw 57.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_InputConfigDelegate_markMatchingOption__0x5495a4/best.cpp.txt

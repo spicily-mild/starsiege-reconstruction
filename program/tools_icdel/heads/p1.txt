@@ -1,0 +1,8 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::InputConfigDelegate, part 1 of inputConfigDelegate.cpp: retail 0x547c48-0x54862c
+// (fillActionMaps .. processEvent: 9 functions, 1.5 KB) and the data 0x6e68e4-0x6e6a84 (the two mouse counters, the page button tags,
+// the header literals ".sae" ".dtb" ".dtf" and the strings of these functions). The constructor 0x547b64 stays in
+// inputConfigDelegate.cpp (it emits the vtable, C30). Bounds, layout and names: inputConfigDelegate.cpp, inputConfigDelegate_p.h.
+#include "simAction.h"          // for their literals only: retail _DATA has ".sae", ".dtb", ".dtf" before the first literal (C38)
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "inputConfigDelegate_p.h"

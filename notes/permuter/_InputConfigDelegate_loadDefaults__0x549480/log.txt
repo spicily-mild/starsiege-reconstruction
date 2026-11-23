@@ -1,0 +1,5 @@
+start _InputConfigDelegate_loadDefaults__0x549480: exact False, same size False, -S 94.1%, raw 92.9%
+round 1: 23 candidates
+round 2: 73 candidates
+round 3: 78 candidates
+best: (none) -> exact False same size False -S 94.1 raw 92.9 (start -S 94.1 raw 92.9); body in -

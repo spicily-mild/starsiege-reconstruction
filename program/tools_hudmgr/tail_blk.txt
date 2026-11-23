@@ -1,0 +1,5 @@
+// 0x6dc5c8: the registration object (static initialiser 0x508f60, destructor 0x508fa8)
+Persistent::TaggedClass<HudLayout> HudLayout::t(FOURCC('E','S','h','l'));
+HudLayout *HudLayout::instance = 0;
+
+};

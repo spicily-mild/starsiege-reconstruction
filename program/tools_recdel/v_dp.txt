@@ -1,0 +1,33 @@
+@@ old
+   if (dialogGui->getTag() == 0x1adc6)
+   {
+      if (!Console->getBoolVariable("$Gui::PromptedForRecord", false))
+      {
+         Console->setBoolVariable("$Gui::PromptedForRecord", true);
+         startServer();
+      }
+   }
+   return 0;
+@@ sw
+   switch (dialogGui->getTag())
+   {
+      case 0x1adc6:
+         if (!Console->getBoolVariable("$Gui::PromptedForRecord", false))
+         {
+            Console->setBoolVariable("$Gui::PromptedForRecord", true);
+            startServer();
+         }
+         break;
+   }
+   return 0;
+@@ local
+   int tag = dialogGui->getTag();
+   if (tag == 0x1adc6)
+   {
+      if (!Console->getBoolVariable("$Gui::PromptedForRecord", false))
+      {
+         Console->setBoolVariable("$Gui::PromptedForRecord", true);
+         startServer();
+      }
+   }
+   return 0;

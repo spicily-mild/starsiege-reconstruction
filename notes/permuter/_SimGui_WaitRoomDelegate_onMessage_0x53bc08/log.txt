@@ -1,0 +1,4 @@
+start _SimGui_WaitRoomDelegate_onMessage_0x53bc08: exact False, same size False, -S 99.8%, raw 99.5%
+round 1: 36 candidates
+round 2: 111 candidates
+best: (none) -> exact False same size False -S 99.8 raw 99.5 (start -S 99.8 raw 99.5); body in -

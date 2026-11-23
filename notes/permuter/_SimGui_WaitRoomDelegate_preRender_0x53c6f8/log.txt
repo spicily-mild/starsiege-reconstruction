@@ -1,0 +1,4 @@
+start _SimGui_WaitRoomDelegate_preRender_0x53c6f8: exact False, same size False, -S 99.5%, raw 99.5%
+round 1: 19 candidates
+round 2: 55 candidates
+best: (none) -> exact False same size False -S 99.5 raw 99.5 (start -S 99.5 raw 99.5); body in -

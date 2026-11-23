@@ -1,0 +1,29 @@
+{
+   int i;
+   for (i = 0; i < 0x400; i++)
+   {
+      int n = inv->b[i];
+      if (n > 0)
+      {
+         CompRec *rec = findComponent(i);
+         if (rec) if (rec->i10 <= level)
+            labInventory.b[i] += n;
+      }
+   }
+   for (i = 0; i < 0x100; i++)
+   {
+      int n = inv->a[i];
+      if (n > 0)
+      {
+         LabWeaponView *w = (LabWeaponView *) sub_49839c(i);
+         if (w && w->level <= level)
+            labInventory.a[i] += n;
+      }
+   }
+   for (i = 0; i < 0x40; i++)
+   {
+      int n = inv->c[i];
+      if (n > 0)
+         labInventory.c[i] += n;
+   }
+}

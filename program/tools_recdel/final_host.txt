@@ -1,0 +1,35 @@
+HostDelegate@$bctr       530fcc cmp 48 ret 138 sim 41.9% 
+getVisiblePageTab        530ffc cmp 90 ret 90 sim 100.0% IDENT
+showPage                 531058 cmp 79 ret 79 sim 100.0% IDENT
+focusEdit                5310a8 cmp 102 ret 102 sim 100.0% IDENT
+saveServerSettings       531110 cmp 805 ret 805 sim 100.0% IDENT
+saveTeamAllowance        531438 cmp 344 ret 344 sim 100.0% IDENT
+saveTransport            531590 cmp 189 ret 189 sim 100.0% IDENT
+startServer              531650 cmp 675 ret 675 sim 97.9% 
+loadMissionList          5318f4 cmp 161 ret 161 sim 100.0% IDENT
+resetMissionCycling      531998 cmp 22 ret 22 sim 100.0% IDENT
+buildVehicleButtons      5319b0 cmp 561 ret 561 sim 97.5% 
+buildWeaponButtons       531be4 cmp 512 ret 523 sim 88.8% 
+buildItemButtons         531df0 cmp 2931 ret 2931 sim 99.6% 
+buildTeamButtons         532964 cmp 368 ret 384 sim 91.9% 
+fillTransportCombo       532ae4 cmp 324 ret 332 sim 67.9% 
+setVehicleFilter         532c30 cmp 289 ret 289 sim 100.0% IDENT
+setWeaponFilter          532d54 cmp 476 ret 479 sim 93.1% 
+setItemFilter            532f34 cmp 329 ret 335 sim 91.3% 
+fillGameTypeCombo        533084 cmp 155 ret 155 sim 100.0% IDENT
+updatePreview            533120 cmp 160 ret 160 sim 100.0% IDENT
+updateControls           5331c0 cmp 775 ret 780 sim 90.4% 
+onMessage                5334cc cmp 1286 ret 1288 sim 99.5% 
+onMissionChanged         5339d4 cmp 516 ret 516 sim 100.0% IDENT
+onNewContentControl      533bd8 cmp 165 ret 165 sim 100.0% IDENT
+onAdd                    533c80 cmp 74 ret 74 sim 100.0% IDENT
+saveServerPrefs          533ccc cmp 42 ret 42 sim 100.0% IDENT
+loadSettings             533cf8 cmp 1893 ret 1985 sim 78.6% 
+validate                 5344bc cmp 2174 ret 2181 sim 77.7% 
+parseNumber              534d44 cmp 124 ret 130 sim 60.9% 
+isNumber                 534dc8 cmp 43 ret 47 sim 72.7% 
+showError                534df8 cmp 829 ret 829 sim 100.0% IDENT
+onDialogPop              535138 cmp 66 ret 66 sim 100.0% IDENT
+loadVehicleChecks        53517c cmp 133 ret 133 sim 100.0% IDENT
+loadWeaponChecks         535204 cmp 133 ret 133 sim 100.0% IDENT
+loadItemChecks           53528c cmp 133 ret 133 sim 100.0% IDENT

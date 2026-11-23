@@ -1,0 +1,11 @@
+@@ old
+   if (canvas->getContentControl()->getTag() == 0x1fc0e)
+      Console->evaluate("export(\"$server::*\",\"serverPrefs.cs\");", false, 0, 0);
+@@ local
+   Control *content = canvas->getContentControl();
+   if (content->getTag() == 0x1fc0e)
+      Console->evaluate("export(\"$server::*\",\"serverPrefs.cs\");", false, 0, 0);
+@@ int
+   int tag = canvas->getContentControl()->getTag();
+   if (tag == 0x1fc0e)
+      Console->evaluate("export(\"$server::*\",\"serverPrefs.cs\");", false, 0, 0);

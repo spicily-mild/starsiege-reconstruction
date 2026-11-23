@@ -1,0 +1,597 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiVehCustController, the vehicle customisation screen ("vehicle lab"), WHOLE-FILE draft in
+// retail address order; the lead's swaps lines cut it into parts at function starts (vehCustController_pN.cpp are the parts that matched).
+// BOUNDS (evidence, a GUESS decided from the code): the file starts at the constructor 0x4ee97c. The 0x4ee880-0x4ee97c block before it (252 B plus
+// eight thunk starts 0x4ee89c..0x4ee960: getElapsed/reset helpers and Responder thunks) is the standard GUI-file END block of the previous file
+// (SimGui::GuiPlayerInfoController, 0x4ee64c..); the data between 0x6d9098 and 0x6d9154 is that file's. This file's _DATA begins at 0x6d9154 with the
+// default-argument literals ".dtb .dtf .sae" (grdBlock.h, grdFile.h, simAction.h in that order, BORLAND_QUIRKS C38), then its own literals in
+// function order (0x6d9163 "Dlg::Status" .. 0x6d931f), then the type-descriptor words and the vtable 0x6d9330 (52 slots) and the Responder vtable
+// 0x6d9408. The file ends with the static constructor/destructor pair of the file-level Inventory (0x4f26b4, 0x4f26c0), the 252-byte end block 0x4f26d0
+// and its thunk starts 0x4f26ec..0x4f27b0; GuiStatusDisp's constructor 0x4f27cc (vtable user; SimpleText base) is the HEAD of the next file, which holds
+// the GuiStatusDisp functions 0x4f2838.. (a swapped twin lies at 0x4f2838). Function names: the vtable overrides are the base classes' names; the
+// vehicleLab__* names are the retail scripting-table names; everything else is a GUESS (0.3), see vehCustController_p.h for the layout evidence.
+#include "grdBlock.h"          // for their literals only: retail _DATA has ".dtb", ".dtf", ".sae" before the first literal of the code (C38)
+#include "grdFile.h"
+#include "simAction.h"
+#include "vehCustController_p.h"
+
+static Inventory labInventory;           // retail 0x720d64 (static constructor 0x4f26b4, destructor 0x4f26c0); counts the vehicle lab has used
+
+
+namespace SimGui
+{
+
+// 0x4ee97c
+GuiVehCustController::GuiVehCustController()
+{
+   vehicle = 0;
+   f1b0 = 0;
+   f1b4 = 0;
+   f1b8 = 0;
+   i1cc = 0;
+   i1d0 = 0;
+   changed = false;
+   panelTag = 0x22556;
+   teamMode = false;
+   f1bc = 0;
+   f1c0 = 0;
+   f1c4 = 0;
+   f1c8 = 0;
+   rowHeight = 0;
+   b1e8 = false;
+   b1e9 = false;
+   b1ea = true;
+   nameChanged = false;
+}
+
+
+// 0x4eea24
+bool GuiVehCustController::onAdd()
+{
+   if (!Parent::onAdd())
+      return false;
+   labInventory.clear();
+   if (isCampaignGame())
+      vehicleLab_prepare();
+   return true;
+}
+
+// 0x4eea54
+void GuiVehCustController::onRemove()
+{
+   if (vehicle)
+   {
+      clearNotify(vehicle);
+      manager->deleteObject(vehicle);
+   }
+   vehicle = 0;
+   Parent::onRemove();
+}
+
+// 0x4eea8c
+void GuiVehCustController::onWake()
+{
+   setPanelVisible(0x22556);
+   updatePanel();
+   TextWrap *title = dynamic_cast<TextWrap *>(findControlWithTag(0x225a3));
+   if (title)
+      title->setText(0);
+   clearHudPrefs();
+}
+
+
+// 0x4eeae8 (GUESS name): a campaign game is loaded (the lab then limits the components to the campaign's inventory)
+bool isCampaignGame()
+{
+   if (gSaveGame.flag16f0 && gSaveGame.campaign->flag14)
+      return true;
+   return false;
+}
+
+// 0x4eeb04 (GUESS name): adds the counts of an inventory to the lab's, for the components and weapons whose level the campaign has reached
+void labAddInventory(Inventory *inv, int level)
+{
+   int i;
+   for (i = 0; i < 0x400; i++)
+   {
+      int n = inv->b[i];
+      if (n > 0)
+      {
+         CompRec *rec = findComponent(i);
+         if (rec)
+            if (rec->i10 <= level)
+               labInventory.b[i] += n;
+      }
+   }
+   for (i = 0; i < 0x100; i++)
+   {
+      int n = inv->a[i];
+      if (n > 0)
+      {
+         LabWeaponView *w = (LabWeaponView *) sub_49839c(i);
+         if (w)
+            if (w->level <= level)
+               labInventory.a[i] += n;
+      }
+   }
+   for (i = 0; i < 0x40; i++)
+   {
+      int n = inv->c[i];
+      if (n > 0)
+         labInventory.c[i] += n;
+   }
+}
+
+// 0x4eebb8 (GUESS name)
+void GuiVehCustController::countVehicle()
+{
+   vehicleLab_unload(vehicle);
+}
+
+};
+
+// 0x4eebc4 (name from SaveGame.h): counts the components, weapons and the vehicle type of a vehicle into the lab inventory
+void vehicleLab_unload(SimObject *vehObj)
+{
+   int n = ((Vehicle *) vehObj)->def->slotList.count;
+   for (int i = 0; i < n; i++)
+   {
+      PairB *m = ((LabMounts *) vehObj)->at(i);
+      if (m->b)
+         labInventory.b[m->b]++;
+   }
+   WeaponArray *w = ((Vehicle *) vehObj)->weapons;
+   int count = w->mounts.size();
+   for (int j = 0; j < count; j++)
+   {
+      Weapon *wp = ((LabWeapons *) w)->at(j);
+      if (wp)
+         labInventory.a[wp->typeId]++;
+   }
+   labInventory.c[((Vehicle *) vehObj)->vehicleId]++;
+}
+
+// 0x4eec60 (name from SaveGame.h): takes components and weapons off the vehicle that the lab inventory does not have (true when it changed it)
+bool vehicleLab_check(SimObject *vehObj, SimManager *manager)
+{
+   Vehicle *v = (Vehicle *) vehObj;
+   bool changed = false;
+   int n = v->def->slotList.count;
+   for (int i = 0; i < n; i++)
+   {
+      PairB *m = ((LabMounts *) v)->at(i);
+      if (m->b)
+      {
+         if (labInventory.b[m->b] > 0)
+            labInventory.b[m->b]--;
+         else
+         {
+            v->mountComponent(i, 0);
+            changed = true;
+         }
+      }
+   }
+   WeaponArray *w = v->weapons;
+   int count = w->mounts.size();
+   for (int j = 0; j < count; j++)
+   {
+      Weapon *wp = ((LabWeapons *) w)->at(j);
+      if (wp)
+      {
+         if (labInventory.a[wp->typeId] > 0)
+            labInventory.a[wp->typeId]--;
+         else
+         {
+            Weapon *old = 0;
+            w->setWeaponAt(j, 0, &old);
+            if (old)
+               manager->deleteObject(old);
+            changed = true;
+         }
+      }
+   }
+   labInventory.c[v->vehicleId]--;
+   return changed;
+}
+
+namespace SimGui
+{
+
+// 0x4eed6c (GUESS name)
+void GuiVehCustController::checkVehicle()
+{
+   if (vehicleLab_check(vehicle, manager))
+   {
+      Console->setVariable("Dlg::Status", SimTagDictionary::getString(0x1fdf1));
+      root->onMessage(0, 0x1adb3);
+   }
+}
+
+
+// 0x4eedb4 (GUESS name): takes every component and weapon off the vehicle that the server's rules do not allow (wrong type, not available,
+// above the tech level limit) and, unless silent, tells the player why through the status dialog
+void labUnsuitable(SimManager *manager, Vehicle *v, bool silent)
+{
+   bool wrongType = false;
+   bool unavailable = false;
+   bool tooHigh = false;
+   unsigned mask = v->getNetFlags();
+   int n = v->def->slotList.count;
+   int i;
+   for (i = 0; i < n; i++)
+   {
+      PairB *m = ((LabMounts *) v)->at(i);
+      if (m->b)
+      {
+         LabCompView *c = (LabCompView *) findComponent(m->b);
+         if ((c->mask14 & mask) == 0 || c->avail == 0 || (techLevelLimit != 0 && techLevelLimit < c->level))
+         {
+            v->mountComponent(i, 0);
+            if (c->avail == 0)
+               unavailable = true;
+            else if ((c->mask14 & mask) == 0)
+               wrongType = true;
+            else
+               tooHigh = true;
+         }
+      }
+   }
+   WeaponArray *w = v->weapons;
+   int count = w->mounts.size();
+   for (i = 0; i < count; i++)
+   {
+      Weapon *wp = ((LabWeapons *) w)->at(i);
+      if (wp)
+      {
+         LabWeaponView *d = (LabWeaponView *) wp->data;
+         if ((d->mask94 & mask) == 0 || d->avail178 == 0 || (techLevelLimit != 0 && techLevelLimit < d->level))
+         {
+            Weapon *old = 0;
+            w->setWeaponAt(i, 0, &old);
+            if (old)
+               manager->deleteObject(old);
+            if (d->avail178 == 0)
+               unavailable = true;
+            else if ((d->mask94 & mask) == 0)
+               wrongType = true;
+            else
+               tooHigh = true;
+         }
+      }
+   }
+   if (wrongType && !silent)
+   {
+      Canvas *canvas = (Canvas *) manager->findObject("simCanvas");
+      if (canvas)
+      {
+         Console->setVariable("Dlg::Status", SimTagDictionary::getString(0x1feec));
+         canvas->onMessage(0, 0x1adb3);
+      }
+   }
+   if (unavailable && !silent)
+   {
+      Canvas *canvas = (Canvas *) manager->findObject("simCanvas");
+      if (canvas)
+      {
+         Console->setVariable("Dlg::Status", SimTagDictionary::getString(0x1ff24));
+         canvas->onMessage(0, 0x1adb3);
+      }
+   }
+   if (tooHigh && !silent)
+   {
+      Canvas *canvas = (Canvas *) manager->findObject("simCanvas");
+      if (canvas)
+      {
+         Console->setVariable("Dlg::Status", SimTagDictionary::getString(0x1ff33));
+         canvas->onMessage(0, 0x1adb3);
+      }
+   }
+}
+
+// 0x4ef06c (GUESS name): a component of the vehicle was exchanged: moves the lab's count from the old id to the new one
+void GuiVehCustController::swapComponent(int oldId, int newId)
+{
+   if (oldId != newId)
+   {
+      if (oldId != 0)
+         labInventory.b[oldId]--;
+      if (newId != 0)
+         labInventory.b[newId]++;
+   }
+}
+
+// 0x4ef088 (GUESS name): the same for a weapon
+void GuiVehCustController::swapWeapon(int oldId, int newId)
+{
+   if (oldId != newId)
+   {
+      if (oldId != 0)
+         labInventory.a[oldId]--;
+      if (newId != 0)
+         labInventory.a[newId]++;
+   }
+}
+
+// 0x4ef0a4 (GUESS name): forgets the $hudPref:: console variables of the weapon groups and the sensor that the vehicle's own HUD settings use
+void GuiVehCustController::clearHudPrefs()
+{
+   char name[80];
+   Console->removeVariable("$hudPref::sensorActive");
+   Console->removeVariable("$hudPref::sensorRange");
+   for (int g = 0; g <= 3; g++)
+   {
+      sprintf(name, "$hudPref::weaponGroup%dSelected", g);
+      Console->removeVariable(name);
+      sprintf(name, "$hudPref::weaponGroup%dMode", g);
+      Console->removeVariable(name);
+      if (g != 3)
+      {
+         for (int i = 0; i < 12; i++)
+         {
+            sprintf(name, "$hudPref::weaponGroup%dWeapon%d", g, i);
+            Console->removeVariable(name);
+         }
+      }
+   }
+   Console->removeVariable("$hudPref::weaponGroup");
+}
+
+};
+
+// 0x4ef150 (name from SaveGame.h): fills the lab inventory from the campaign's inventory, the pilot's own and the vehicles already in the
+// four save slots (which have their parts counted as used)
+void vehicleLab_prepare()
+{
+   labInventory.clear();
+   Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->campaignName);
+   SimGui::labAddInventory(inv, gSaveGame.campaign->intfe7c);
+   SimGui::labAddInventory(&gSaveGame.inventory, 0x80);
+   for (int i = 0; i < 4; i++)
+   {
+      if (gSaveGame.blobs[i].size > 0 && gSaveGame.blobs[i].data)
+      {
+         Vehicle *v = loadVehicleFromMemory(gSaveGame.blobs[i].size, gSaveGame.blobs[i].data);
+         int n = sub_4670c0(v->vehicleId)->slotList.count;
+         for (int j = 0; j < n; j++)
+         {
+            CompRec *c = findComponent((short) v->slotCopy[j]);
+            if (c)
+               labInventory.b[c->id]--;
+         }
+         WeaponList list = v->weapons->list;
+         for (int k = 0; k < list.count; k++)
+            if (list.ids[k])
+               labInventory.a[list.ids[k]]--;
+         labInventory.c[v->vehicleId]--;
+         delete v;
+      }
+   }
+}
+
+namespace SimGui
+{
+
+// 0x4ef274
+void GuiVehCustController::onDeleteNotify(SimObject *obj)
+{
+   if (obj == vehicle)
+      vehicle = 0;
+   Parent::onDeleteNotify(obj);
+}
+
+
+// 0x4ef28c (GUESS name): saves the vehicle under the name the player typed (true when it was saved; otherwise the old name is put back and
+// the error dialog is shown)
+bool GuiVehCustController::loadVehicleFile(const char *name)
+{
+   if (!vehicle)
+      return false;
+   char oldName[256];
+   char path[256];
+   strcpy(oldName, vehicle->getDisplayName());
+   vehicle->setDisplayName(name);
+   sprintf(path, "vehicles\\%s", vehicle->getDisplayName());
+   if (persistSaveFile(vehicle, path, 0) != 0)
+   {
+      if (hasVehExtension(oldName))
+      {
+         vehicleLab__determineVehicleFileExtension(oldName);
+         vehicle->setDisplayName(oldName);
+      }
+      else
+         vehicle->setDisplayName(0);
+      Console->setVariable("Dlg::Error", SimTagDictionary::getString(manager, 0x1fcbe));
+      root->onMessage(0, 0x1adb4);
+      return false;
+   }
+   setNameText(0);
+   nameChanged = true;
+   changed = true;
+   return true;
+}
+
+// 0x4ef3ac (GUESS name): makes the vehicle of that file the one being edited (0: none)
+void GuiVehCustController::setVehicle(const char *name)
+{
+   if (vehicle)
+   {
+      if (isCampaignGame())
+         countVehicle();
+      clearNotify(vehicle);
+      manager->deleteObject(vehicle);
+   }
+   vehicle = 0;
+   if (name)
+   {
+      if (vehicleLab_isLoaded((int) vehicle, name, manager, b1e8))
+      {
+         updatePanel();
+         changed = true;
+         return;
+      }
+      vehicle = (Vehicle *) findFvhObject(name, manager);
+      if (vehicle)
+      {
+         vehicle->disabled = true;
+         vehicle->unk9b8 = 1;
+         manager->addObject(vehicle);
+         deleteNotify(vehicle);
+         vehicle->sub_46fe98();
+         if (isCampaignGame())
+            checkVehicle();
+         if (root->getContentControl()->getTag() == 0x186b3)
+            labUnsuitable(manager, vehicle, false);
+      }
+   }
+   GuiVehicleView *view = dynamic_cast<GuiVehicleView *>(findControlWithTag(0x22557));
+   if (view)
+      view->setVehicle(vehicle);
+   GuiCompList *list = dynamic_cast<GuiCompList *>(findControlWithTag(0x22564));
+   if (list && vehicle)
+      list->setVehicle(vehicle);
+   updatePanel();
+   changed = true;
+   setNameText(0);
+   nameChanged = true;
+}
+
+// 0x4ef544 (GUESS name): shows the vehicle's name (or the text given) in the name field
+void GuiVehCustController::setNameText(const char *name)
+{
+   TextWrap *text = dynamic_cast<TextWrap *>(findControlWithTag(0x225a3));
+   if (text)
+   {
+      if (name != 0)
+         text->setText(name);
+      else if (vehicle == 0)
+         text->setText("");
+      else
+      {
+         char buf[256];
+         strcpy(buf, vehicle->getDisplayName());
+         vehicleLab__determineVehicleFileExtension(buf);
+         text->setText(buf);
+      }
+   }
+}
+
+// 0x4ef5f8 (GUESS name): makes the vehicle stored in a memory block (a save slot, a client's choice) the one being edited
+void GuiVehCustController::setVehicleFromMemory(int size, const void *data, bool interactive)
+{
+   if (vehicle)
+   {
+      clearNotify(vehicle);
+      manager->deleteObject(vehicle);
+   }
+   vehicle = 0;
+   vehicle = loadVehicleFromMemory(size, data);
+   if (vehicle)
+   {
+      vehicle->disabled = true;
+      vehicle->unk9b8 = 1;
+      manager->addObject(vehicle);
+      deleteNotify(vehicle);
+      vehicle->sub_46fe98();
+      if (root->getContentControl()->getTag() == 0x186b3)
+         labUnsuitable(manager, vehicle, !interactive);
+   }
+   if (interactive || !hasChildren())
+   {
+      GuiVehicleView *view = dynamic_cast<GuiVehicleView *>(findControlWithTag(0x22557));
+      if (view)
+         view->setVehicle(vehicle);
+   }
+   GuiCompList *list = dynamic_cast<GuiCompList *>(findControlWithTag(0x22564));
+   if (list && vehicle)
+      list->setVehicle(vehicle);
+   updatePanel();
+   if (interactive)
+      changed = true;
+   setNameText(0);
+   nameChanged = true;
+}
+
+};
+
+// 0x4ef76c (name from SaveGame.h): true when the vehicle file of that name cannot be used: the pilot's inventory does not have its vehicle type
+// (another vehicle of that type is already in a save slot), or, with b set, the type is not available or above the tech level limit
+bool vehicleLab_isLoaded(int a, const char *name, SimManager *manager, char b)
+{
+   if (!SimGui::isCampaignGame() && !b)
+      return false;
+   Vehicle *v = (Vehicle *) findFvhObject(name, manager);
+   if (!v)
+      return true;
+   if (!SimGui::isCampaignGame() || labInventory.c[v->vehicleId] != 0 || (a != 0 && ((Vehicle *) a)->vehicleId == v->vehicleId))
+   {
+      if (b)
+      {
+         LabVehDefView *def = (LabVehDefView *) sub_4670c0(v->vehicleId);
+         if (def->avail17c == 0 || (techLevelLimit != 0 && techLevelLimit < def->level))
+         {
+            delete v;
+            return true;
+         }
+      }
+      delete v;
+      return false;
+   }
+   delete v;
+   return true;
+}
+
+namespace SimGui
+{
+
+// 0x4ef844 (GUESS name): switches the team mode of the lab (the team's totals are shown in the status displays)
+void GuiVehCustController::setTeamMode(bool on)
+{
+   setUpdate();
+   teamMode = on;
+   GuiStatusDisp *d = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x1fd40));
+   if (d)
+   {
+      d->setVisible(on);
+      d->setValue(1, f1c0);
+   }
+   d = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x1fd3f));
+   if (d)
+   {
+      d->setVisible(on);
+      d->setValue(1, f1bc);
+   }
+   if (teamMode)
+      sumTeamStats();
+   calculateVehicleStats();
+}
+
+// 0x4ef920 (GUESS name): adds up the combat value (+0x1c4) and the mass (+0x1c8) of the other vehicles of the player's team
+void GuiVehCustController::sumTeamStats()
+{
+   m_fpuSetControlState(0xf7f);
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+   if (pm)
+   {
+      f1c4 = 0;
+      f1c8 = 0;
+      LabPlayerRep *me = pm->findClient(manager->getId());
+      if (me)
+      {
+         for (int i = 0; i < pm->clients.size(); i++)
+         {
+            LabPlayerRep *other = pm->clients[i];
+            if (me->id != other->id && me->team == other->team && other->vehicleDataSize != 0 && other->vehicleData != 0)
+            {
+               Vehicle *v = loadVehicleFromMemory(other->vehicleDataSize, other->vehicleData);
+               if (v)
+               {
+                  f1c4 = v->combat418 + f1c4;
+                  f1c8 = v->mass414 + f1c8;
+                  delete v;
+               }
+            }
+         }
+      }
+   }
+}
+
+};

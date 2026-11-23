@@ -1,0 +1,262 @@
+
+// 0x5344bc: checks the host screen's fields; shows the first error and returns false, or returns true (name GUESS 0.4)
+bool HostDelegate::validate()
+{
+   char text[0x40];
+   int value;
+   int minCombat;
+   int minMass;
+   bool blank;
+   bool isNum;
+   Control *content = canvas->getContentControl();
+   if (content->getTag() != 0x1fc0e)
+      return false;
+   const char *mission = ((ComboBox_hd *) content->findControlWithTag(0x1fc0b))->getArrayCtrl()->getSelectedText();
+   if (!mission || !*mission)
+   {
+      showError(0xe);
+      return false;
+   }
+   const char *type = ((ComboBox_hd *) content->findControlWithTag(0x1fc33))->getArrayCtrl()->getSelectedText();
+   bool teamPlay = type && !strcmp(type, SimTagDictionary::getString(manager, 0x1fc35));
+   char unused = 0;
+   TextEdit *edit = (TextEdit *) content->findControlWithTag(0x1fc37);
+   if (edit->active)
+   {
+      edit->getText(text);
+      if (!parseNumber(text, &value))
+      {
+         showError(2);
+         return false;
+      }
+   }
+   edit = (TextEdit *) content->findControlWithTag(0x1fd59);
+   if (edit->active)
+   {
+      edit->getText(text);
+      if (!parseNumber(text, &value))
+      {
+         showError(3);
+         return false;
+      }
+   }
+   edit = (TextEdit *) content->findControlWithTag(0x1fc31);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum)
+      {
+         showError(5);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   edit = (TextEdit *) content->findControlWithTag(0x1fc32);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum || (isNum && value > 0x5a0))
+      {
+         showError(6);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   edit = (TextEdit *) content->findControlWithTag(0x1fcd1);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum || (isNum && value > 10))
+      {
+         showError(7);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   edit = (TextEdit *) content->findControlWithTag(0x1fcd0);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   minCombat = value;
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum)
+      {
+         showError(8);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   edit = (TextEdit *) content->findControlWithTag(0x1fcd2);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   minMass = value;
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum)
+      {
+         showError(9);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   edit = (TextEdit *) content->findControlWithTag(0x223b4);
+   if (teamPlay)
+   {
+      edit->getText(text);
+      blank = isNumber(text);
+      isNum = parseNumber(text, &value);
+      if (!blank && (!isNum || value != 0))
+      {
+         if (!isNum)
+         {
+            showError(10);
+            return false;
+         }
+         if (value != 0 && value < minCombat)
+         {
+            showError(0x14);
+            return false;
+         }
+      }
+      else
+         edit->setText("");
+   }
+   edit = (TextEdit *) content->findControlWithTag(0x223b5);
+   if (teamPlay)
+   {
+      edit->getText(text);
+      blank = isNumber(text);
+      isNum = parseNumber(text, &value);
+      if (!blank && (!isNum || value != 0))
+      {
+         if (!isNum)
+         {
+            showError(0xb);
+            return false;
+         }
+         if (value != 0 && value < minMass)
+         {
+            showError(0x15);
+            return false;
+         }
+      }
+      else
+         edit->setText("");
+   }
+   ((TextEdit *) content->findControlWithTag(0x1fbe8))->getText(text);
+   if (!parseNumber(text, &value) || value < 1 || Console->getIntVariable("$server::NoneDedicatedPlayerLimit", 0x10) < value)
+   {
+      showError(4);
+      return false;
+   }
+   if (((ComboBox_hd *) canvas->getContentControl()->findControlWithTag(0x22ea8))->getArrayCtrl()->getSelected() < 0)
+   {
+      showError(1);
+      return false;
+   }
+   if (teamPlay)
+   {
+      if (Console->getBoolVariable("$Gui::NoAutoCreate", false))
+         return false;
+      Control *teams = canvas->getContentControl()->findControlWithTag(0x22ea9);
+      int count = 0;
+      for (Control::iterator i = teams->begin(); i < teams->end(); i++)
+      {
+         GuiButton *b = dynamic_cast<GuiButton *>(*i);
+         if (b && b->checked)
+            count++;
+      }
+      if (count < 2)
+      {
+         showError(0xc);
+         return false;
+      }
+   }
+   Control *vehicles = canvas->getContentControl()->findControlWithTag(0x22ea6);
+   int count = 0;
+   for (Control::iterator i = vehicles->begin(); i < vehicles->end(); i++)
+   {
+      GuiButton *b = dynamic_cast<GuiButton *>(*i);
+      if (b && b->checked)
+         count++;
+   }
+   if (count < 1)
+   {
+      showError(0xd);
+      return false;
+   }
+   Control *weapons = canvas->getContentControl()->findControlWithTag(0x22ea7);
+   count = 0;
+   for (Control::iterator i = weapons->begin(); i < weapons->end(); i++)
+   {
+      GuiButton *b = dynamic_cast<GuiButton *>(*i);
+      if (b && b->checked)
+         count++;
+   }
+   if (count < 1)
+   {
+      showError(0xf);
+      return false;
+   }
+   Control *items = canvas->getContentControl()->findControlWithTag(0x22bdb);
+   int groupA = 0;
+   int groupB = 0;
+   int groupC = 0;
+   for (Control::iterator i = items->begin(); i < items->end(); i++)
+   {
+      GuiButton *b = dynamic_cast<GuiButton *>(*i);
+      if (b && b->checked)
+      {
+         unsigned flags = findItemInfo(b->value)->flags4;
+         if (flags & 0x10)
+            groupA++;
+         else if (flags & 4)
+            groupB++;
+         else if (flags & 0x20)
+            groupC++;
+      }
+   }
+   edit = (TextEdit *) content->findControlWithTag(0x1fd4d);
+   edit->getText(text);
+   blank = isNumber(text);
+   isNum = parseNumber(text, &value);
+   if (!blank && (!isNum || value != 0))
+   {
+      if (!isNum)
+      {
+         showError(0x13);
+         return false;
+      }
+   }
+   else
+      edit->setText("");
+   if (groupA < 1)
+   {
+      showError(0x10);
+      return false;
+   }
+   if (groupB < 1)
+   {
+      showError(0x11);
+      return false;
+   }
+   if (groupC < 1)
+   {
+      showError(0x12);
+      return false;
+   }
+   return true;
+}

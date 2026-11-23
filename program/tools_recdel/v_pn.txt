@@ -1,0 +1,89 @@
+@@ old
+   while (i < len && isspace(*p))
+   {
+      i++;
+      p++;
+   }
+   p = text + i;
+   while (i < len && isdigit(*p))
+   {
+      ok = true;
+      i++;
+      p++;
+   }
+   p = text + i;
+   for (;;)
+   {
+      if (i >= len)
+         break;
+      if (!isspace(*p))
+      {
+         ok = false;
+         break;
+      }
+      i++;
+      p++;
+   }
+@@ guarded
+   if (0 < len)
+   {
+      do
+      {
+         if (!isspace(*p))
+            break;
+         i++;
+         p++;
+      } while (i < len);
+   }
+   p = text + i;
+   while (i < len && isdigit(*p))
+   {
+      ok = true;
+      i++;
+      p++;
+   }
+   p = text + i;
+   for (;;)
+   {
+      if (i >= len)
+         break;
+      if (!isspace(*p))
+      {
+         ok = false;
+         break;
+      }
+      i++;
+      p++;
+   }
+@@ guarded2
+   if (0 < len)
+   {
+      do
+      {
+         if (!isspace(*p))
+            break;
+         i++;
+         p++;
+      } while (i < len);
+   }
+   p = text + i;
+   while (i < len && isdigit(*p))
+   {
+      ok = true;
+      i++;
+      p++;
+   }
+   p = text + i;
+   do
+   {
+      if (len <= i)
+         goto done;
+      if (!isspace(*p))
+      {
+         ok = false;
+         goto done;
+      }
+      i++;
+      p++;
+   } while (true);
+done:

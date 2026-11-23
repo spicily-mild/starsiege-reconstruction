@@ -1,0 +1,5 @@
+start _HudManager_addMeter__0x5098ac: exact False, same size True, -S 100.0%, raw 95.7%
+round 1: 25 candidates
+round 2: 78 candidates
+round 3: 79 candidates
+best: (none) -> exact False same size True -S 100.0 raw 95.7 (start -S 100.0 raw 95.7); body in -

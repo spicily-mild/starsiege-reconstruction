@@ -1,0 +1,9 @@
+@@ old
+            int index = missions->findEntry(saved);
+            if (index > -1)
+@@ ge
+            int index = missions->findEntry(saved);
+            if (index >= 0)
+@@ ge2
+            int index = missions->findEntry(saved);
+            if (!(index < 0))

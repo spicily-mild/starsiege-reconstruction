@@ -1,0 +1,23 @@
+@@ old
+   bool udpOn = Console->getBoolVariable("$server::UDPActivate", false);
+   bool ipxOn = Console->getBoolVariable("$server::IPXActivate", false);
+   bool hasIPX = cDel->findTransport("IPX");
+   bool hasIP = cDel->findTransport("IP");
+@@ chars
+   char udpOn = Console->getBoolVariable("$server::UDPActivate", false);
+   char ipxOn = Console->getBoolVariable("$server::IPXActivate", false);
+   char hasIPX = cDel->findTransport("IPX");
+   char hasIP = cDel->findTransport("IP");
+@@ struct
+   struct { bool udp, ipx, hasIPX, hasIP; } f;
+   f.udp = Console->getBoolVariable("$server::UDPActivate", false);
+   f.ipx = Console->getBoolVariable("$server::IPXActivate", false);
+   f.hasIPX = cDel->findTransport("IPX");
+   f.hasIP = cDel->findTransport("IP");
+   bool udpOn = f.udp, ipxOn = f.ipx, hasIPX = f.hasIPX, hasIP = f.hasIP;
+@@ order2
+   bool hasIP, hasIPX, udpOn, ipxOn;
+   udpOn = Console->getBoolVariable("$server::UDPActivate", false);
+   ipxOn = Console->getBoolVariable("$server::IPXActivate", false);
+   hasIPX = cDel->findTransport("IPX");
+   hasIP = cDel->findTransport("IP");

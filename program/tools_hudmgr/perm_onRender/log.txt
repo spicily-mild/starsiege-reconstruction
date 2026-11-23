@@ -1,0 +1,5 @@
+start _HudManager_onRender__0x509dfc: exact False, same size True, -S 99.1%, raw 97.4%
+round 1: 21 candidates
+round 2: 58 candidates
+round 3: 58 candidates
+best: (none) -> exact False same size True -S 99.1 raw 97.4 (start -S 99.1 raw 97.4); body in -

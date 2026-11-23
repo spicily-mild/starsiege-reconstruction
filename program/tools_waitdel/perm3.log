@@ -1,0 +1,13 @@
+start _SimGui_WaitRoomDelegate_preRender_0x53c6f8: exact False, same size False, -S 99.5%, raw 99.5%
+round 1: 19 candidates
+round 2: 55 candidates
+best: (none) -> exact False same size False -S 99.5 raw 99.5 (start -S 99.5 raw 99.5); body in -
+start _SimGui_WaitRoomDelegate_onMessage_0x53bc08: exact False, same size False, -S 99.8%, raw 99.5%
+round 1: 36 candidates
+round 2: 111 candidates
+best: (none) -> exact False same size False -S 99.8 raw 99.5 (start -S 99.8 raw 99.5); body in -
+start _SimGui_WaitRoomDelegate_onNewContentCon_0x53c8c8: exact False, same size False, -S 99.0%, raw 93.6%
+round 1: 63 candidates
+  better: hoist_decl  exact False same size False -S 99.0 raw 94.5
+round 2: 186 candidates
+best: hoist_decl -> exact False same size False -S 99.0 raw 94.5 (start -S 99.0 raw 93.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_WaitRoomDelegate_onNewContentCon_0x53c8c8/best.cpp.txt

@@ -1,0 +1,7 @@
+start _sumTeamStats__0x4ef920: exact False, same size False, -S 80.0%, raw 48.6%
+round 1: 26 candidates
+  better: split_and  exact False same size False -S 81.1 raw 58.4
+  better: split_and  exact False same size False -S 82.2 raw 60.5
+round 2: 78 candidates
+  better: split_and+split_and  exact False same size False -S 84.2 raw 61.2
+best: split_and+split_and -> exact False same size False -S 84.2 raw 61.2 (start -S 80.0 raw 48.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_sumTeamStats__0x4ef920/best.cpp.txt

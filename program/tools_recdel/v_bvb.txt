@@ -1,0 +1,41 @@
+@@ old
+      Vector<NamedEntry> entries(5);
+      for (int i = 0; i < gVehDefs_rd.size(); i++)
+      {
+         if (gVehDefs_rd[i]->kind != 2 && gVehDefs_rd[i]->selectable && !gVehDefs_rd[i]->noSelect)
+         {
+            NamedEntry e;
+            e.id = gVehDefs_rd[i]->id;
+            e.name = SimTagDictionary::getString(manager, gVehDefs_rd[i]->nameTag);
+            entries.push_back(e);
+            gVehDefs_rd[i]->allowed = true;
+         }
+      }
+@@ ref
+      Vector<NamedEntry> entries(5);
+      Vector<VehDef_rd *> &defs = gVehDefs_rd;
+      for (int i = 0; i < defs.size(); i++)
+      {
+         if (defs[i]->kind != 2 && defs[i]->selectable && !defs[i]->noSelect)
+         {
+            NamedEntry e;
+            e.id = defs[i]->id;
+            e.name = SimTagDictionary::getString(manager, defs[i]->nameTag);
+            entries.push_back(e);
+            defs[i]->allowed = true;
+         }
+      }
+@@ ptr
+      Vector<NamedEntry> entries(5);
+      Vector<VehDef_rd *> *defs = &gVehDefs_rd;
+      for (int i = 0; i < defs->size(); i++)
+      {
+         if ((*defs)[i]->kind != 2 && (*defs)[i]->selectable && !(*defs)[i]->noSelect)
+         {
+            NamedEntry e;
+            e.id = (*defs)[i]->id;
+            e.name = SimTagDictionary::getString(manager, (*defs)[i]->nameTag);
+            entries.push_back(e);
+            (*defs)[i]->allowed = true;
+         }
+      }

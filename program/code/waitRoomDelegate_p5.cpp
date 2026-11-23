@@ -1,0 +1,77 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::WaitRoomDelegate, part 5 of waitRoomDelegate.cpp: retail 0x53e040-0x53e1ec (setTabA .. setTabE, 428 B; no data).
+// Cut out of the whole-file draft waitRoomDelegate.cpp (bounds and evidence there); light header, no literals.
+#include "waitRoomDelegate_p.h"
+
+namespace SimGui
+{
+
+// 0x53e040 .. 0x53e1d0: five small dispatchers that hand one value to the pages (names GUESSES: the callers are in other files)
+void WaitRoomDelegate::setTabA(int v)
+{
+   Control *content = canvas->getContentControl();
+   PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
+   if (a)
+      a->m4f5b7c(v);
+   PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
+   if (info)
+      info->m4ee74c(v);
+   PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
+   if (b)
+      b->m4faec8(v);
+   ((VehicleLab_g *) content->findControlWithTag(0x2259c))->refresh();
+   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   if (c)
+      c->m506ccc(v);
+}
+
+void WaitRoomDelegate::setTabB(int v)
+{
+   Control *content = canvas->getContentControl();
+   PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
+   if (a)
+      a->m4f59f0(v);
+   PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
+   if (info)
+      info->m4ee74c(v);
+   PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
+   if (b)
+      b->m4fada0(v);
+   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   if (c)
+      c->m506c94(v);
+}
+
+void WaitRoomDelegate::setTabC(int v)
+{
+   Control *content = canvas->getContentControl();
+   PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
+   if (a)
+      a->m4f5b34(v);
+   PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
+   if (b)
+      b->m4fae34(v);
+   PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
+   if (c)
+      c->m506cb0(v);
+}
+
+void WaitRoomDelegate::setTabD(int v)
+{
+   Control *content = canvas->getContentControl();
+   PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
+   if (b)
+      b->m4faedc(v);
+   VehicleLab_g *lab = (VehicleLab_g *) content->findControlWithTag(0x2259c);
+   lab->refresh();
+   lab->setPhase(v);
+}
+
+void WaitRoomDelegate::setTabE()
+{
+   Control *content = canvas->getContentControl();
+   PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
+   if (b)
+      b->m4faef0();
+}
+
+};

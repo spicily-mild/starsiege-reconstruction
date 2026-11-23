@@ -1,0 +1,14 @@
+@@ old
+         b->checked = findVehicleDefinition(b->value)->allowed;
+         b->setUpdate();
+         b->setUpdate();
+@@ local
+         VehDef_rd *def = findVehicleDefinition(b->value);
+         b->checked = def->allowed;
+         b->setUpdate();
+         b->setUpdate();
+@@ viaptr
+         bool a = findVehicleDefinition(b->value)->allowed;
+         b->checked = a;
+         b->setUpdate();
+         b->setUpdate();

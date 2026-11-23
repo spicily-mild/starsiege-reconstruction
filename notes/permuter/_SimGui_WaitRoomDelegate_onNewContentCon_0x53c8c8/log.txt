@@ -1,0 +1,5 @@
+start _SimGui_WaitRoomDelegate_onNewContentCon_0x53c8c8: exact False, same size False, -S 99.0%, raw 93.6%
+round 1: 63 candidates
+  better: hoist_decl  exact False same size False -S 99.0 raw 94.5
+round 2: 186 candidates
+best: hoist_decl -> exact False same size False -S 99.0 raw 94.5 (start -S 99.0 raw 93.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_WaitRoomDelegate_onNewContentCon_0x53c8c8/best.cpp.txt

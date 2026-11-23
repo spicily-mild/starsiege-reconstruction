@@ -1,0 +1,12 @@
+@@ old
+         sprintf(name, "$Gui::TransportActivateErr%d", errors++);
+         Console->setVariable(name, SimTagDictionary::getString(0x1fd55));
+@@ tmp2
+         int e = errors++;
+         sprintf(name, "$Gui::TransportActivateErr%d", e);
+         Console->setVariable(name, SimTagDictionary::getString(0x1fd55));
+@@ tmp2b
+         int e;
+         e = errors++;
+         sprintf(name, "$Gui::TransportActivateErr%d", e);
+         Console->setVariable(name, SimTagDictionary::getString(0x1fd55));

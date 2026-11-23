@@ -1,0 +1,5 @@
+start _SimGui_RecPlayerDelegate_fillList_0x53f0a4: exact False, same size False, -S 98.3%, raw 96.1%
+round 1: 23 candidates
+round 2: 63 candidates
+round 3: 60 candidates
+best: (none) -> exact False same size False -S 98.3 raw 96.1 (start -S 98.3 raw 96.1); body in -

@@ -1,0 +1,23 @@
+// 0x508e54 (slot 0)
+Persistent::Base::Error HudLayout::read(StreamIO &sio, int a, int b)
+{
+   int count;
+   int version;
+   sio.read(&version);
+   if (version > 2)
+      return Ok;
+   sio.read(&count);
+   for (int i = 0; i < count; i++)
+   {
+      if (i < 18)
+      {
+         sio.read(&entry[i].visible);
+         sio.read(&entry[i].pos.x);
+         sio.read(&entry[i].pos.y);
+         sio.read(0x14, &entry[i].kind);
+      }
+   }
+   sio.read(&layoutFlags);
+   return Ok;
+}
+

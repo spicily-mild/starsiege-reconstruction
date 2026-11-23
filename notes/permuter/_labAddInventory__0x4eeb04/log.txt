@@ -1,0 +1,5 @@
+start _labAddInventory__0x4eeb04: exact False, same size False, -S 80.3%, raw 36.5%
+round 1: 38 candidates
+  better: split_and  exact False same size False -S 95.7 raw 60.9
+round 2: 110 candidates
+best: split_and -> exact False same size False -S 95.7 raw 60.9 (start -S 80.3 raw 36.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_labAddInventory__0x4eeb04/best.cpp.txt
