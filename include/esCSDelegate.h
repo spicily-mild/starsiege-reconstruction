@@ -42,7 +42,7 @@ public:
       };
       char version[0x17];                // +0 (the game version the server sent: "V 001.000r"; `match` compares it with ours)
       char serverName[0x17];             // +0x17
-      char address[42];                  // +0x2e (strcpy of the transport address; the constructor clears the first 22 bytes)
+      char address[41];                  // +0x2e (strcpy of the transport address; the constructor clears the first 22 bytes); 41, not 42: retail copies 41 bytes (rep movsd x10 + movsb at 0x536f32, 0x5375ce; joindel 2026-11-22); ping stays at +0x58 by alignment
       int ping;                          // +0x58
       bool valid;                        // +0x5c (the constructor sets it)
       bool pingOnly;                     // +0x5d (gotPingInfo sets it: the entry comes from a ping reply, no game info yet)

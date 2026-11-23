@@ -660,16 +660,17 @@ void appendRow(WaitRoomDelegate *self, Vector<char> *text, ListEntry entry)
    appendText(*text, "<L0>\n");
 }
 
-// 0x53de1c: give the control the focus (activating it first when it is a button)
+// 0x53de1c: give a tab control the focus (activating it first when it is active); retail casts to SimGui::GuiTabCtrl (descriptor 0x4c917c
+// referenced at 0x53de3c; lead 2026-11-22: the relink showed it, the agent's GuiButton came from a byte-identical twin)
 void WaitRoomDelegate::focusControl(int tag)
 {
    Control *content = canvas->getContentControl();
-   GuiButton *button = dynamic_cast<GuiButton *>(content->findControlWithTag(tag));
-   if (button)
+   GuiTabCtrl *tab = dynamic_cast<GuiTabCtrl *>(content->findControlWithTag(tag));
+   if (tab)
    {
-      if (button->active)
-         button->onAction();
-      canvas->makeFirstResponder(button);
+      if (tab->active)
+         tab->onAction();
+      canvas->makeFirstResponder(tab);
    }
 }
 
