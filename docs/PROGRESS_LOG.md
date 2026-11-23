@@ -3697,3 +3697,8 @@ what had come in since and what that one missed. Everything below was measured o
   0x457760) and OneShotScoper 0x458824-0x459218 (ends with SimExplosionCloud communals). staticInterior.cpp swapped whole (20 of 20
   exact), oneShotScoper_p1/_p2 (6 functions); unpackUpdate 0x458a80 at the stop rule (blockers.csv). accept_run 26 functions 2,842 B
   all 100%; check_state --full ALL CHECKS PASSED, 493 files, 45.816%. Global `oneShotList` 0x71ee3c is read by 0x41ab38 and 0x46e174.
+- While wave 1 ran (owner: "All" on the four side tasks): L-007 StaticInterior fields in `mis_tool.py` (`"interior"`, 333 of 333 nodes,
+  75 of 75 files still byte for byte, an edit read back; exported); wave-2 briefs regenerated and limits checked (recdel to clip after
+  joindel); queue look-ahead: "ESPluginInstance" is the Herc float file and the HudDlgChat row a 20 KB RTTI type-descriptor block
+  (WORK_PACKAGES 4a, multiplier); second oracle (source_check.py) on simVolumetric (5 stuck, baseline 29/32), simGuiFancyList (7, 36/40)
+  and SaveGame loadSlotFile (baseline 40/57): no stuck function found in a 5.3 build, so their source is not right yet (blockers.csv).
