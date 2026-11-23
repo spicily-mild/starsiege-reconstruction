@@ -145,6 +145,40 @@ def strip_unreferenced_data(path, seg='_DATA'):
 
 HEADER_LITERALS = (b'.dtb\0', b'.dtf\0', b'.sae\0', b'.bay\0')   # default-argument literals of grdBlock.h, grdFile.h, simAction.h, BayWatch
 
+def _blank_trailing_literals(path, data, img, lens, pubs, retail_head, seg):
+    """O3b, trailing form (vehCustController_p8c, 2026-11-23): the header literals come AFTER the part's own data (an array initialiser
+    first). Retail has zeros there, the segment keeps its length (nothing after it moves). -> (new object bytes, blanked bytes) when a run
+    of HEADER_LITERALS lies after every referenced offset and public, nothing points into it, and retail_head (which must cover the whole
+    segment) is zero over it; the run's bytes become zeros in the LEDATA. Else None."""
+    import obj_externs
+    L = lens[seg]; fx = obj_externs.fixups(path)
+    for S in range(L):
+        k = S; run = 0
+        while True:
+            h = next((x for x in HEADER_LITERALS if img[k:].startswith(x)), None)
+            if not h: break
+            k += len(h)
+        if k > S and not any(img[k:L]): break
+    else: return None
+    refs = [f[5] for f in fx if f[3] == 'seg' and f[4] == seg] + [o for sn, o in pubs.values() if sn == seg]
+    if any(r >= S for r in refs) or any(f[0] == seg and f[1] >= S for f in fx): return None
+    if len(retail_head) < L or any(retail_head[S:k]): return None
+    lnames = ['']; segnames = ['']; out = []
+    for t, b, _ in omf.records(data):
+        if t == 0x96:
+            j = 0
+            while j < len(b): n = b[j]; lnames.append(b[j + 1:j + 1 + n].decode('latin-1')); j += 1 + n
+        elif t in (0x98, 0x99):
+            j = 1 + (2 if t == 0x98 else 4); ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+        elif t in (0xA0, 0xA1):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = bytearray(b[j + w:])
+                for a in range(max(S, off), min(k, off + len(body))): body[a - off] = 0
+                out.append(omf.encode(t, b[:j + w] + bytes(body))); continue
+        out.append(omf.encode(t, b))
+    return b''.join(out), bytes(img[S:k])
+
 def strip_leading_literals(path, retail_head, seg='_DATA'):
     """Quirk O3b (docs/BORLAND_QUIRKS.md, 2026-11-23): a partial file (a TAIL part of a 1999 file) that includes the GUI headers gets
     their unreferenced default-argument literals (".dtb" ".dtf" ".sae": HEADER_LITERALS) at the start of its _DATA, before its own
@@ -176,11 +210,19 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
         h = next((x for x in HEADER_LITERALS if img[P:].startswith(x)), None)
         if not h: break
         P += len(h)
-    if not P or bytes(retail_head[:P]) == bytes(img[:P]): return None
+    if not P:
+        return _blank_trailing_literals(path, data, img, lens, pubs, retail_head, seg)
+    if bytes(retail_head[:P]) == bytes(img[:P]): return None
     if any(sn == seg and o < P for sn, o in pubs.values()): return None
     fx = obj_externs.fixups(path)
     if any(f[0] == seg and f[1] < P for f in fx): return None
     if any(f[3] == 'seg' and f[4] == seg and f[5] < P for f in fx): return None
+    # an aligned item after the run (an array initialiser: vehCustController saveEditFieldFocus' 84-byte template) starts at the next
+    # dword: take the zero padding up to it too, so that it stays aligned (only when the first referenced offset is exactly there)
+    A = (P + 3) & ~3; refs = [f[5] for f in fx if f[3] == 'seg' and f[4] == seg]
+    if A > P and refs and min(refs) == A and not any(img[P:A]) and not any(sn == seg and P <= o < A for sn, o in pubs.values()) \
+       and bytes(retail_head[:P]) != bytes(img[:P]):
+        P = A
     L = lens[seg]; pad = (-(L - P)) % 4 if L % 4 == 0 else 0   # keep the dword padding: the linker fills a gap with 0x90, retail has 0
     out = []; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, seg name, seg index, offset, body(bytearray), trim, prefix bytes]
     segnames2 = ['']; pend_fix = []                           # the FIXUPP records after the pending LEDATA, emitted after it

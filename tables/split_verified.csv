@@ -216,6 +216,7 @@ recon/program/code/vehCustController_p5.cpp,vehCustController_p5.obj,0x4ef5f8,0x
 recon/program/code/vehCustController_p6.cpp,vehCustController_p6.obj,0x4ef844,0x4ef920,,,1
 recon/program/code/vehCustController_p7.cpp,vehCustController_p7.obj,0x4f0900,0x4f09ec,,,1
 recon/program/code/vehCustController_p8.cpp,vehCustController_p8.obj,0x4f0a6c,0x4f0aac,,,1
+recon/program/code/vehCustController_p8c.cpp,vehCustController_p8c.obj,0x4f1004,0x4f10c0,0x6d9098,0x6d90f0,1
 recon/program/code/vehCustController_p9.cpp,vehCustController_p9.obj,0x4f10c0,0x4f10e0,,,1
 recon/program/code/vehCustController_p10.cpp,vehCustController_p10.obj,0x4f20fc,0x4f26b4,,,1
 recon/twins/int/code/J11B4f2838_4f2838.cpp,J11B4f2838_4f2838.obj,0x4f2838,0x4f285c,,,1

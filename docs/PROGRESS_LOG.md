@@ -3984,3 +3984,9 @@ what had come in since and what that one missed. Everything below was measured o
   byte 0x90 where retail has 0: ILINK32's gap fill). Gate: fired on none of the 574 swapped files; isolated run then the standard
   `check_state --full`: ALL CHECKS PASSED, 577 files, 48.165% (from 48.100%). BORLAND_QUIRKS O3b. Replaces light private headers for
   such tails (fewer stand-in declarations; the real headers stay).
+- **vehCustController p8c (saveEditFieldFocus 0x4f1004, 188 B) in the relink by O3b's trailing form (lead, 2026-11-23).** Its _DATA is
+  the 84-byte initialiser of `char text[81] = ""` (retail 0x6d9098), then ".sae", where retail has zeros: blanked, length kept.
+  578 files, 48.172%, ALL CHECKS PASSED. initVehicleSave 0x4f0f54 stays out: its "" is at 0x6d9302, inside the literal pool, not
+  dword-aligned. Survey of every report for the literal problem (owner: "Check if anything else about O3 held us back"): O3b can free
+  joinDelegate addFromDialog + onDialogPop (782 B) and vehCust loadVehicleFile (286 B); sshape2 inspectRead/Write (5,581 B) is held by
+  its literal run starting mid-dword (0x6ba3da), not by the header literals; the icdel tail by its DIFF functions.

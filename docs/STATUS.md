@@ -11,11 +11,11 @@ Carried over: C++Builder 3 (`C:\CB3`) is the second oracle (`scripts/probes/sour
 File-loss risks come before tokens. The lead cannot see an agent's token use: the owner's usage page is the only measure.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 576 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 16:16, 577 swapped files): PASS, identical outside .reloc
-- from source: 577 files: 1335408 B = 48.13% of game code, 190197 B = 45.41% of game data from source
-- status table: functions: functional 67, lib 701, matching 7763, unstarted 6328
-- status table: BYTES matching: 1336228 of 2774280 reconstructable (48.165%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 577 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-23 16:22, 578 swapped files): PASS, identical outside .reloc
+- from source: 578 files: 1335596 B = 48.14% of game code, 190285 B = 45.43% of game data from source
+- status table: functions: functional 67, lib 701, matching 7764, unstarted 6327
+- status table: BYTES matching: 1336416 of 2774280 reconstructable (48.172%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 280 functions, 78008 B; twins (same shape) 80 functions, 4258 B
 - compile coverage: 307 of 372 Tribes files compile

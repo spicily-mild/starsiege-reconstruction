@@ -306,11 +306,11 @@ for k_, (o, pl) in enumerate(swap_args):
     # its own literals, while retail's bytes at its _DATA address do not: those literals are the 1999 file's single copy, owned by its
     # first part. Linked from a copy without the run (work/m4/o3/NAME.obj); every later _DATA offset moves down by its length.
     if pl.get('_DATA'):
-        r_ = _oc.strip_leading_literals(o, d[off(pl['_DATA'] - pe.base):off(pl['_DATA'] - pe.base) + 32])
+        r_ = _oc.strip_leading_literals(o, d[off(pl['_DATA'] - pe.base):off(pl['_DATA'] - pe.base) + 0x1000])
         if r_:
             d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
             open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl)
-            print('O3b: %s: leading header literals (%d B, %r) left out, as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
+            print('O3b: %s: header literals (%d B, %r) stripped (leading) or blanked (trailing), as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
 # What the swaps' own fixups say about where symbols are in retail (authoritative: a fixup site was read), collected over ALL swaps
 # before any is prepared. prep_swap uses it to refuse a communal located only by its bytes (the weak method) at another address.
 KNOWN = {}

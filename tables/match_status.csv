@@ -4450,7 +4450,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f0aac,vehicleLab__buildVehicleList,class:SimGui::GuiVehCustController,844,unstarted,,0,,,0
 0x4f0df8,vehicleLab__deleteCustomVehicle,class:SimGui::GuiVehCustController,348,unstarted,,0,,,0
 0x4f0f54,vehicleLab__initVehicleSave,class:SimGui::GuiVehCustController,176,unstarted,,0,,,0
-0x4f1004,vehicleLab__saveEditFieldFocus,class:SimGui::GuiVehCustController,188,unstarted,,0,,,0
+0x4f1004,vehicleLab__saveEditFieldFocus,class:SimGui::GuiVehCustController,188,matching,100.0,0,,integration-relink,0
 0x4f10c0,,class:SimGui::GuiVehCustController,32,matching,100.0,0,,integration-relink,0
 0x4f10e0,vehicleLab__vehiclePanelInteractions,class:SimGui::GuiVehCustController,3364,unstarted,,0,,,0
 0x4f1e04,SimGui::GuiVehCustController::onPreRender,class:SimGui::GuiVehCustController,412,unstarted,,0,,,0

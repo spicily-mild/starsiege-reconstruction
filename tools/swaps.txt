@@ -522,6 +522,7 @@ recon/program/code/vehCustController_p5.cpp 4ef5f8
 recon/program/code/vehCustController_p6.cpp 4ef844
 recon/program/code/vehCustController_p7.cpp 4f0900
 recon/program/code/vehCustController_p8.cpp 4f0a6c
+recon/program/code/vehCustController_p8c.cpp 4f1004 6d9098
 recon/program/code/vehCustController_p9.cpp 4f10c0
 recon/program/code/vehCustController_p10.cpp 4f20fc
 recon/program/code/vehCustController_p3.cpp 4ef06c
