@@ -219,6 +219,7 @@ struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
 {
 public:
+   bool   sub_471854(const SimEvent *ev);           // 0x471854 (moved from Tank 2026-11-22: a Vehicle member in retail, TWO-NAMES fix)
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
    char   pad1fc[4];
@@ -526,7 +527,6 @@ public:
    void   sub_431414(ShapeHdr2 *o);      // 0x431414 (GUESS 0.2: sets the image flag at +0x224 when a point is near the eye)
    void   sub_4336e8();
    bool   sub_434434(const SimEvent *ev);
-   bool   sub_471854(const SimEvent *ev);   // a Vehicle member in retail
    bool   sub_475b18(const SimEvent *ev);   // a Vehicle member in retail
    bool   sub_432a80(SimQuery *q);
    float  sub_471734();   // a Vehicle member in retail

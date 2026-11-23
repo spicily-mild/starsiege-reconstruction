@@ -476,12 +476,12 @@ struct Obj1Sink : public SimObject { void sub_58b2f8(class Vehicle *v, int val);
 struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh4 GUESS 0.1)
 struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
 struct C44 { char pad[8]; void sub_40d954(int id); float sub_466f1c(); /* 0x466f1c (veh9 GUESS 0.2: a float of the record the object refers to, 0 when none) */ };   // 0x40d954 (veh4 GUESS 0.1)
-struct C4c { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); bool sub_40e204(float *f, Vehicle *v, float val, bool server); /* the same class as PartBC (veh9) */ };   // 0x40e37c (veh4 GUESS 0.1)
+struct PartBC { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); bool sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
+typedef PartBC C4c;   // C4c and PartBC are one class (veh9; TWO-NAMES fix 2026-11-22: retail has one name for 0x40e204)
 // the sensor contact list at Part60 +0x24 (Vehicle +0xa88; veh8 GUESS 0.3): a plain Vector layout (count, max, block, array at +0xc) of 0x20-byte contacts; no constructor, so Part60 stays trivial
 struct SensorEntry { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x20 - 0x19]; };
 struct SensorList { int count; int max; void *block; SensorEntry *array; SensorEntry *begin() { return array; } SensorEntry *end() { return array + count; } int size() { return count; } };
 struct Part60 { char pad00[8]; float sensorRange; /* +8 (Vehicle +0xa6c; veh8 GUESS 0.3: clamped to 0.01..1 when read from $hudPref::sensorRange) */ char pad0c[0x24 - 0xc]; SensorList contacts; char pad34[0x44 - 0x34]; C44 o44; C4c o4c; int sub_54d5d0(); void sub_54d5bc(int on); /* 0x54d5bc (veh8 GUESS 0.2: the setter of sub_54d5d0's value) */ void sub_54de0c(int a, int b); void sub_54d938(Vehicle *v, char zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
-struct PartBC { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); bool sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
 struct FloatTarget { char pad[0xb4]; float f0b4; float f0b8; };   // +0xb8 (veh4 GUESS 0.2: added to the weapon mass by weaponMass)
 struct PackBuf { char pad[16]; void sub_466950(BitStream *stream, int a, int c, int b); };   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
 struct Sub0a04                                          // the object at Vehicle +0xa04 (GUESS 0.2, size unknown beyond +0xd4)
@@ -530,6 +530,9 @@ struct MountAI                           // one record per weapon mount (0x38 B;
    char   pad31[0x34 - 0x31];
    BayesNetInstance *net;                // +0x34
 };
+// A view of StaticShape for vehicle_p1e (TWO-NAMES fix 2026-11-22; no TU includes staticShape_p.h together with this header):
+// flag363 at +0x363 and the member 0x454a78 (StaticShape::sub_454a78 in staticShape_p1e).
+struct StaticShape { char pad000[0x363]; char flag363; int sub_454a78(int team); };
 struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh2 GUESS 0.2: the controlling/target object: a SimMovement, its position is read, +0x48 type bits)
 {
    char   pad1fc[0x20c - 0x1fc];
