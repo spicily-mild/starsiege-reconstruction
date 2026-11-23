@@ -3932,3 +3932,4 @@ what had come in since and what that one missed. Everything below was measured o
   (kept in the session scratchpad as corrupt_19455724.moved, not deleted), the good blob written with `git hash-object -w`; `git fsck
   --full` clean on both repos; new bundles 20261123_1334 verified with `git bundle verify`. backup_repos.sh now prints the error and
   the repair hint instead of ending silently (the failure path is untested). **For the owner:** the memory test he deferred.
+- **Owner, 2026-11-23, on the memory test:** "We cannot run it now. Just keep that trap in mind until we fix it." Kept in force: backup after every commit (it now stops loudly on a corrupt object), `git fsck --full` on both repos at each handoff, copies count only after a read-back (skill verified-copy), and a corrupt git object is taken back from the last good bundle (the 2026-11-23 repair).
