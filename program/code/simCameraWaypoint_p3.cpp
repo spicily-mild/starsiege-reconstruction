@@ -6,8 +6,9 @@
 //    the tail keeps `manager` in ebx in retail (as Herc::onSimCameraQuery, which is at 98.8% for the same reason). Parameter order, pointer/reference forms
 //    and the order of the two stores in the helper tried (two rounds).
 //  * onSimObjectTransformQuery 0x48f5bc: 95.2%, same size: the third coordinate store of m.p is scheduled after the argument set-up in retail.
-//  * buildSegments 0x48f5f0: 99.1% (3012 of 3020 B): retail leaves `fst; fstp st(0)` after each of the three `d -= np` subtractions (ours fstp), and loads
-//    the two zeros (seg.clear(); pathLen = 0) into edx/ecx before both stores. Forms tried: d.x -= .. by hand, comma expression, d = d - np, pathLen = 0.0f.
+//  * buildSegments 0x48f5f0: functional, 99.8% (3020 of 3020 B; lead 2026-11-22): `float len = (d -= np).len();` gives retail's `fst; fstp st(0)`
+//    (the value of the compound assignment is used); left: retail loads the two zeros of seg.clear(); pathLen = 0 into edx/ecx before both stores
+//    (tried: setSize(0), the other order, a comma expression; the agent tried pathLen = 0.0f). Stop rule.
 //  * advance 0x4901bc: 85.6% (440 of 444 B, one fewer instruction group): retail keeps the segment pointer in ecx and cur+1 in esi/eax with other copies in the
 //    inline lerpPoint(); permuter (swap_decls) moves it 84.6 -> 85.4 only, kept the s1-only form (85.6).
 //  * processQuery 0x48f368 is in simCameraWaypoint_p2.cpp (it replaces the twin job11 line of tools/swaps.txt).
@@ -104,8 +105,7 @@ void SimCameraSpline::buildSegments(CamWaypoint *start)
       if (seg.size() > 0)
       {
          Point3F d = seg.last().pos;
-         d -= np;
-         float len = d.len();
+         float len = (d -= np).len();
          seg.last().length = len;
          pathLen += len;
       }
