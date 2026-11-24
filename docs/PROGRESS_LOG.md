@@ -4595,3 +4595,14 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   4 DIFF; 57 unwritten. Header requests: WeaponArray::fire parameter order (TWO-NAMES 0x495354), ESShapeInstance twice (staticShape_p.h, Weapon.h).
 - Gate: accept_run --merge both, twin line retired, ONE check_state --full: ALL CHECKS PASSED, 643 files, 52.250% bytes matching. Quirk row C74.
 - Lane D D1 spot-check by the lead: 6 name pairs confirmed in retail code (report appended); names not applied yet.
+- **Back-ports of Stage 2 (owner's words "run the three back-ports"):** workflow `starsiege-timebox`, 3 agents, 16 min, 532,043 subagent tokens.
+  gOGLTx WHOLE 42/42 (0x62bc50, _DATA 0x7024b8) and soundFX WHOLE 57/57 (0x5add34, _DATA 0x6f52bc; new recon/include/soundFX.h with
+  Sfx::Manager::getVolume 0x5af7c8) are in; FearDynamicDataPlugin 13 of 14 (readObjectData 0x550f8c register choice, stop rule; file starts at the
+  ctor 0x54f25c; the 13 + _DATA 0x6e74f0 can go in as partial files; header leads for SaveGame.h DatRegistry in the agent report).
+  Lead's gate fixes: twins IRCClient_5aed14 and nextPow2_62bc50 retired (inside the new files); gOGLFn Draw3dBegin writes g_oglEntriesTouched
+  (0x7024d8), not g_lmDownloadBytes (absent in 1.000); optionsDelegate SoundManager_g/soundOpenCount -> Sfx::Manager / Sfx::Base::pDirectSound
+  (0x6f52d4); **the 1999 GLuint was `unsigned int`** (Tribes glLoader.cpp:33; Borland's gl.h has unsigned long = UInt32): gOGLTx.h TextureNameVector
+  and DynamicCacheEntry::texName retyped, pins Vector<unsigned int> 0x447130.. and Vector<unsigned long> 0x4c5548.. (two byte-identical template
+  copies in retail). Twin Turret_443a4c renamed (Turret_g -> Turret), turret_p5c in. check_state --full ALL CHECKS PASSED: 644 files, 53.10% of game
+  code, 53.138% bytes matching. Open header leads of gOGLTx (macro workarounds in gOGLTx.cpp: chooseDynamicName without arena, Paletted dump/refresh
+  members, the two extension strings and the 0x1000 count) in recon/notes (parallel_wrap record).

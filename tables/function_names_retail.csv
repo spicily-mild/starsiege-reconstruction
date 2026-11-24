@@ -1041,13 +1041,13 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x442c10,364,,,,0x445460,gap [size 364/364],
 0x442d7c,164,Turret::~Turret,carried:vtable-override,80,0x4455cc,gap [size 164/164],Turret#7
 0x442e20,200,Turret::StaticShape_vfunc_65,carried:vtable-slot,70,0x445670,vtable Turret#65 [same-strings],Turret#65
-0x442ee8,156,Turret::shapeFlagsChanged,recon:exact recon (recon/program/code/turret_p3a.cpp); guess from retail use; carried name was Turret::SimShape_vfunc_56,30,0x445738,vtable Turret#56 [same-size],Turret#56
+0x442ee8,156,Turret::shapeFlagsChanged,recon:exact recon (recon/program/code/turret_p3a.cpp); guess from retail use,30,0x445738,vtable Turret#56 [same-size],Turret#56
 0x442f84,156,,,,0x4457d4,callee of 0x4458a4 [same-size],
 0x443020,52,,,,0x445870,callee of 0x4457d4 [same-size],
 0x443054,64,Turret::processArguments,carried:vtable-override,80,0x4458a4,vtable Turret#10 [same-strings],Turret#10
 0x443094,284,,,,0x4458e4,callee of 0x4457d4 [same-size],
 0x4431b0,680,,,,0x445a00,strings,
-0x443458,36,Turret::setQueryIdVirt,recon:exact recon (recon/program/code/turret_p5a.cpp); guess from retail use; carried name was Turret::StaticShape_vfunc_66,30,0x445ca8,vtable Turret#66 [same-size],Turret#66
+0x443458,36,Turret::setQueryIdVirt,recon:exact recon (recon/program/code/turret_p5a.cpp); guess from retail use,30,0x445ca8,vtable Turret#66 [same-size],Turret#66
 0x44347c,148,Turret::onAdd,carried:vtable-override,80,0x445ccc,gap [size 148/148],Turret#13
 0x443510,204,Turret::onRemove,carried:vtable-sibling,75,0x445d60,vtable Turret#14 [same-size],Turret#14
 0x4435dc,56,Turret::onDeleteNotify,recon:exact recon (recon/program/code/turret_p6.cpp); guess from retail use,30,0x445e2c,vtable Turret#18 [same-size],Turret#18
@@ -1172,7 +1172,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x448d60,252,Projectile::setVelocity,recon:exact recon (recon/program/code/projectile_p2.cpp); guess from retail use,30,,,
 0x448e5c,1244,Projectile::vfunc_55,carried:vtable-slot,70,0x44b5c8,vtable Projectile#55 [same-size],Projectile#55
 0x449338,304,Projectile::addTime,recon:exact recon (recon/program/code/projectile_p3.cpp); guess from retail use,30,0x44baa4,gap [size 304/304],
-0x449468,16,Projectile::markTimeStamp,recon:exact recon (recon/program/code/projectile_p3.cpp); guess from retail use; carried name was Projectile::vfunc_56,30,0x44bbd4,vtable Projectile#56 [same-size],Projectile#56
+0x449468,16,Projectile::markTimeStamp,recon:exact recon (recon/program/code/projectile_p3.cpp); guess from retail use,30,0x44bbd4,vtable Projectile#56 [same-size],Projectile#56
 0x449478,360,Projectile::update,recon:exact recon (recon/program/code/projectile_p3.cpp); guess from retail use,30,,,
 0x4495e0,304,Projectile::advance,recon:exact recon (recon/program/code/projectile_p3.cpp); guess from retail use,30,,,
 0x449710,220,,start:status,,,,
@@ -1204,7 +1204,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x44c5e4,316,,,,,,
 0x44c720,284,,,,,,
 0x44c83c,916,Projectile::vfunc_60,carried:vtable-slot,70,0x44ef8c,vtable Projectile#60 [same-size],Projectile#60
-0x44cbd0,96,Projectile::expire,recon:exact recon (recon/program/code/projectile_p7.cpp); guess from retail use; carried name was Projectile::vfunc_61,30,0x44f320,vtable Projectile#61 [same-size],Projectile#61
+0x44cbd0,96,Projectile::expire,recon:exact recon (recon/program/code/projectile_p7.cpp); guess from retail use,30,0x44f320,vtable Projectile#61 [same-size],Projectile#61
 0x44cc30,48,Projectile::processEvent,recon:exact recon (recon/program/code/projectile_p7.cpp); guess from retail use,30,0x44f380,vtable Projectile#8 [same-size],Projectile#8
 0x44cc60,768,,,,,,Projectile#13
 0x44cf60,72,Projectile::onRemove,recon:exact recon (recon/program/code/projectile_p8.cpp); guess from retail use,30,,,

@@ -1,7 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 41st session: 643 files, 52.22% of game code, ALL CHECKS PASSED).** Stage 2 class runs in: Projectile (25 exact, 11 parts) and Turret (22, 11 parts);
-the three Stage 2 back-ports did NOT start (classifier: the owner starts them in his own words). Log: PROGRESS_LOG 41st session.
-To rename: optionsDelegate_p2 `SoundManager_g` = Sfx::Manager; twin Turret_443a4c `Turret_g` -> Turret (then swap turret_p5c, blockers.csv).
+**State (2026-11-24, 41st session: 644 files, 53.10% of game code, ALL CHECKS PASSED).** Stage 2 done: Projectile, Turret class runs; gOGLTx and soundFX WHOLE;
+FearDynamicDataPlugin 13/14 (partial files next). The 1999 GLuint was `unsigned int` (pins, PROGRESS_LOG 41st session). gOGLTx.h header leads open (macros in gOGLTx.cpp).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -9,23 +8,24 @@ File-loss risks come before tokens.
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 642 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 14:41, 643 swapped files): PASS, identical outside .reloc
-- from source: 643 files: 1448666 B = 52.22% of game code, 206149 B = 49.22% of game data from source
-- status table: functions: functional 68, lib 701, matching 8306, unstarted 5813
-- status table: BYTES matching: 1449548 of 2774280 reconstructable (52.250%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 643 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 15:30, 644 swapped files): PASS, identical outside .reloc
+- from source: 644 files: 1473298 B = 53.10% of game code, 207065 B = 49.44% of game data from source
+- status table: functions: functional 68, lib 701, matching 8415, unstarted 5704
+- status table: BYTES matching: 1474184 of 2774280 reconstructable (53.138%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 296 functions, 74218 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 160, same order as retail: 156
+- reloc pages fully inside recon files 166, same order as retail: 162
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE: rest of Stage 2 (plan `recon/notes/lanes_proposal_2026-11-24.md`; Projectile, Turret done 2026-11-24): ASK the owner to start the run in his own words first, skill `parallel-run`:**
-FearDynamicDataPlugin (laneD: ends near 0x551b74, much less than 17.4 KB: bounds first), gOGLTx (0x62bc50-0x62fae8, ~16 KB), soundFX (from 0x5add34, with Sfx::Manager). Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
+**START HERE (Stage 2 done 2026-11-24):** FearDynamicDataPlugin as partial files (13 exact + _DATA 0x6e74f0; report in recon/notes), gOGLTx.h header leads
+(remove the gOGLTx.cpp macros), header requests in blockers.csv (WeaponArray::fire order, ESShapeInstance twice). A next multi-agent run only on the owner's words in that session.
+Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b and glidesfc 0x626600 need the cut with P = L (whole _DATA out of code order, ~20 lines); simCameraOrbit merged part moved +456 at 0x404dec (cause open). Lane D: 39 June-1999 name pairs to check and apply. Lead: gate, commit by path, re-check claims.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

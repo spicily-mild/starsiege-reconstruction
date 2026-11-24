@@ -55,6 +55,7 @@ recon/program/code/turret_p5a.cpp,turret_p5a.obj,0x443458,0x44347c,,,1
 recon/program/code/turret_p6.cpp,turret_p6.obj,0x4435dc,0x443694,,,1
 recon/program/code/turret_p4.cpp,turret_p4.obj,0x4436a8,0x443778,,,1
 recon/program/code/turret_p5b.cpp,turret_p5b.obj,0x443a24,0x443a2c,,,1
+recon/program/code/turret_p5c.cpp,turret_p5c.obj,0x443a2c,0x443a4c,,,1
 recon/twins/int/code/Turret_443a4c.cpp,Turret_443a4c.obj,0x443a4c,0x443a88,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
@@ -411,7 +412,7 @@ recon/simobjects/code/SimPathManager.cpp,SimPathManager.obj,0x5a6750,0x5a7f50,0x
 recon/simobjects/code/simPath.cpp,simPath.obj,0x5a7f50,0x5a8a08,0x6f4f0c,0x6f4fa0,2
 recon/simobjects/code/simLight.cpp,simLight.obj,0x5a8a08,0x5aa1c4,0x6f4fa0,0x6f5170,4
 recon/simobjects/code/MissionSelect.cpp,MissionSelect.obj,0x5aa1c4,0x5add34,0x6f5170,0x6f52bc,3
-recon/twins/int/code/IRCClient_5aed14.cpp,IRCClient_5aed14.obj,0x5aed14,0x5aed58,,,1
+recon/simobjects/code/soundFX.cpp,soundFX.obj,0x5add34,0x5aff20,0x6f52bc,0x6f5540,7
 recon/simobjects/code/soundFXBuffer.cpp,soundFXBuffer.obj,0x5aff20,0x5b14b4,0x6f5540,0x6f5670,2
 recon/simobjects/code/simSoundSequence.cpp,simSoundSequence.obj,0x5b14b4,0x5b2010,0x6f5670,0x6f57cc,4
 recon/simobjects/code/simObjectPersTags.cpp,simObjectPersTags.obj,0x5b2010,0x5b227c,0x6f57cc,0x6f5950,4
@@ -530,7 +531,7 @@ recon/gfx/code/glidetx_p2.cpp,glidetx_p2.obj,0x629d84,0x62a008,,,1
 recon/gfx/code/glidetx_p3.cpp,glidetx_p3.obj,0x62a404,0x62a5c0,,,1
 recon/gfx/code/glidetx_p4.cpp,glidetx_p4.obj,0x62a948,0x62ad0c,,,1
 recon/gfx/code/glidein.cpp,glidein.obj,0x62ad0c,0x62bc50,0x701a84,0x7024b8,2
-recon/twins/int/code/nextPow2_62bc50.cpp,nextPow2_62bc50.obj,0x62bc50,0x62bc74,,,1
+recon/gfx/code/gOGLTx.cpp,gOGLTx.obj,0x62bc50,0x62fae8,0x7024b8,0x7025c8,3
 recon/gfx/code/gOGLFn.cpp,gOGLFn.obj,0x62fae8,0x633158,0x7025c8,0x7026b4,1
 recon/gfx/code/glLoader.cpp,glLoader.obj,0x633158,0x635594,0x7026b4,0x703f14,2
 recon/gfx/code/gsdevice.cpp,gsdevice.obj,0x635594,0x635dfc,0x703f14,0x703f6c,4
