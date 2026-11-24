@@ -1058,7 +1058,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x443778,Turret::onSimMessageEvent,class:Turret+HercPlugin,156,unstarted,,0,,,0
 0x443814,Turret::onSimDamageEvent,class:Turret+HercPlugin,528,unstarted,,0,,,0
 0x443a24,Turret::onSimTriggerEvent,class:Turret+HercPlugin,8,matching,100.0,0,,integration-relink,0
-0x443a2c,,class:Turret+HercPlugin,32,unstarted,,0,,,0
+0x443a2c,,class:Turret+HercPlugin,32,matching,100.0,0,,integration-relink,0
 0x443a4c,Turret::processQuery,class:Turret+HercPlugin,60,matching,100.0,0,,integration-relink,0
 0x443a88,,class:Turret+HercPlugin,56,unstarted,,0,,,0
 0x443ac0,,class:Turret+HercPlugin,120,unstarted,,0,,,0

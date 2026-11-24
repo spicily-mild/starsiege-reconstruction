@@ -658,3 +658,4 @@ recon/program/code/turret_p3a.cpp 442ee8
 recon/program/code/turret_p2a.cpp 444da4
 recon/program/code/turret_p1a.cpp 446414
 recon/program/code/turret_p0.cpp 446edc
+recon/program/code/turret_p5c.cpp 443a2c
