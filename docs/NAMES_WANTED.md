@@ -82,3 +82,33 @@ The TribesRebirth repository and its forks (whole, with history), the June 1999 
 - The V12 tree: 1,022 classes; first name source for `SimGui::GuiCanvas`, `HudBitmapCtrl`, `GuiBitmapCtrl` (5.4 KB); real code beside the
   fork headers for `Projectile`, `Turret`, `StaticShape`. Read it with `scripts/fork_names.py --dir data/tribes2_engine/engine CLASS --body`.
   Census (`scripts/probes/names_census.py`): no source of names now 311 classes, 715 KB.
+
+## 8. Reconsidered after the archive's R050_FINDINGS (2026-11-24): the build ladder, and what to look for now
+The archive found no debug artifact of the game, HUD or plugin layers anywhere public, and showed that our own 15 builds are a
+lineage source the census had not used (our oversight). `scripts/ladder_names.py` now mines all 16 builds we hold (tables
+`ladder_lineage.tsv`; strings: the archive's `from_archive/docs/R050_strings_by_build.tsv`, 5,227 rows by kind). What they show:
+- **Strings give few names.** 4,540 text strings occur in some build and not in retail; only 35 are `Class::member` tokens of a
+  retail class, and 9 of those touch a class without a source of names (`Herc::gf`, `SimCameraOrbit::maxAcc`/`maxVel`,
+  `ChatScheduler::updateChannel`, `Order::Recipient`, `SimGui::GuiTickerControl::Line`, `Turret::TurretTargetInfo`, ...). No source
+  paths of the game layer. **About 50 debug and usage texts of the pre-releases name game-layer functions** (the archive's kinds
+  `assert_like` and `text`, not in retail): `Attack::process %s:%i, form %i, slot %i, angle %f` (0249), `Attack:`/`Guard: unable to
+  locate target object` (0183-0230), `parseOrder: ...` (0147), `SetHercOwner:`, `SetTurretOwner:` (0147-0215), `orderFormation:`,
+  `orderSpeed:`, `inventoryComponentSet:` and five more `inventory*` (0183), `playAnimSequence:`, `cycleCamera:` (0040-0064). Each is
+  a name to carry over: find the function that uses the text in that build, then its retail form (WORK_PACKAGES §4a).
+- **Lineage is the gain.** 21 no-source classes (28,956 B) have a renamed ancestor in an older build (`HudChat` -> `HudDlgChat`
+  23,996 B, `PlayerChatEvent` -> `ChatEvent`, `MeterCheckBox` -> `HudMeterCheckBox`, `HiddenButton` -> `GuiHiddenButton`, ...), and
+  `HudMtrCtrl` (65,500 B) was put under the meters between builds 0064 and 0147. By first build: 38 no-source classes exist in
+  0040 (Jan 1998), 104 first appear in 0147 (Jul 1998), 50 in 0183, 15 in 0198, 16 in 0215.
+- **The oldest builds are comparable code:** 0040, 0064, 0147, ATR2 and 0215 carry the 1996 Borland runtime banner like retail
+  (0183, 0198, 0230-0263 the 1998 one), so an ancestor class there can be matched with our own compiler.
+**Wanted now (for the archive; only what we do not hold):** builds that split the big steps of the ladder, by date:
+1. **February 7 - July 20 1998** (0064 -> 0147: 191 classes appear, 103 vanish, the HUD is rebuilt): any Starsiege or
+   "Earthsiege 3" build of spring 1998 (an E3 1998 build, a preview or magazine disc, a tech release after ATR 1).
+2. **August 4 - September 17 1998** (0147 -> 0183: 81 classes appear) and **before January 21 1998** (the game as `ES3.exe`).
+3. **January 9 - March 1999** (0263 -> demo: the switch back to the 1996 runtime): gold candidates, press or OEM builds; and any
+   1.000-era exe that is not ours by sha256 (a localized first print, an OEM bundle, a 1.001 patch).
+A cross-build table of strings is NOT needed for the builds we hold (we make it now); for a build only the archive holds, yes.
+**Looked at and closed:** Driver's Education '99 (`DMDGFX.DLL` debug, `EDSIM.DLL`): graphics and core classes only, which the
+Tribes source covers; none of our no-source classes. The ATR 1 tag files (`*.strings.ttag`, Dynamix's tag definition text with
+comments): 1,226 tags, 422 not in retail's `*.strings.cs`, nearly all data names (shapes, vehicles, missions), a few inspector
+labels and trigger keys.

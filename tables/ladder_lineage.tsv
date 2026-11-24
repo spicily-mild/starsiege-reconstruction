@@ -1,0 +1,28 @@
+step	old	new	old_size_slots_base	new_size_slots_base	new_in_retail	new_is_no_source
+0064_19980206 -> 0147_19980721	PlayerChatEvent	ChatEvent	52/10/SimEvent	56/10/SimEvent	yes	yes
+0064_19980206 -> 0147_19980721	SimCamera	SimCameraSpline	100/23/SimNetObject	160/20/SimObject	yes	yes
+0064_19980206 -> 0147_19980721	SimDefaultContainer	SimDefaultOpenContainer	148/39/SimContainer	152/40/SimContainer	yes	
+0064_19980206 -> 0147_19980721	SimGui::HiddenButton	SimGui::GuiHiddenButton	256/52/SimGui::ActiveCtrl	360/55/SimGui::ActiveCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudAimReticle	SimGui::HudMtrAimReticle	556/70/SimGui::HudBaseCtrl	692/75/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudAimReticle::DisplayItems	SimGui::HudMtrAimReticle::DisplayItems	52/0/	52/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudBaseCtrl::ResourceSet	SimGui::HudSimpleText::ResourceSet	32/0/	28/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudChat	SimGui::HudDlgChat	468/53/SimGui::SimpleText	604/60/SimGui::HudTitleWin	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudChat::ResourceSet	SimGui::HudSimpleText::ResourceSet	40/0/	28/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudChatRecieve::DispConsts	SimGui::HudMtrWeapDisplay::DispConsts	52/0/	36/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudDamage	SimGui::HudMtrDamage	568/71/SimGui::HudBaseCtrl	672/76/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudPrefPopUp	SimGui::HudDlgPrefPopUp	572/70/SimGui::HudBaseCtrl	620/60/SimGui::HudTitleWin	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudRadar	SimGui::HudMtrRadar	556/70/SimGui::HudBaseCtrl	660/75/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudScoreBoard	SimGui::HudDlgScoreBoard	456/52/SimGui::SimpleText	552/60/SimGui::HudTitleWin	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudScoreBoard::ResourceSet	SimGui::HudSimpleText::ResourceSet	32/0/	28/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudSelectPopUp	SimGui::HudMtrSelectPopUp	496/70/SimGui::HudBaseCtrl	596/75/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudShields	SimGui::HudMtrShields	820/70/SimGui::HudBaseCtrl	924/75/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudTarget	SimGui::HudMtrTarget	580/71/SimGui::HudDamage	684/76/SimGui::HudMtrDamage	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudWeapDisplay	SimGui::HudMtrWeapDisplay	524/70/SimGui::HudBaseCtrl	628/75/SimGui::HudMtrCtrl	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::HudWeapDisplay::DispConsts	SimGui::HudMtrWeapDisplay::DispConsts	32/0/	36/0/	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::MeterCheckBox	SimGui::HudMeterCheckBox	420/52/SimGui::HudSelectCtrl	552/60/SimGui::HudSimpleText	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::PlayerDelegate	SimGui::RecPlayerDelegate	72/25/SimGui::Delegate	84/28/SimGui::Delegate	yes	yes
+0064_19980206 -> 0147_19980721	SimGui::SBLabelButton::ResourceSet	SimGui::HudSimpleText::ResourceSet	12/0/	28/0/	yes	yes
+0147_19980803_server -> 0183_19980918	LocalNavigationEvent	LocalNavigationTimedOutEvent	52/10/SimEvent	36/10/SimEvent	yes	yes
+0147_19980803_server -> 0183_19980918	TS::ShapeInstance::ObjectInstance	TS::ObjectInstance	4/16/	4/16/	yes	
+0263_19990108 -> demo_19990326	bad_cast	Bad_cast	4/0/	1/0/	yes	yes
+0263_19990108 -> demo_19990326	bad_typeid	Bad_typeid	4/0/	1/0/	yes	yes

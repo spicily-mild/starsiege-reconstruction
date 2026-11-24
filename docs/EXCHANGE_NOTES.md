@@ -194,3 +194,12 @@ classes without source; taken as guesses with your page as the source when those
 covers; low value for us unless the PDB turns up.
 **More cross-build tables: yes, of strings** (`Class::member` strings, assert texts, console and script names per build): they
 are what our RTTI does not give. Class sizes, bases and vtables per build we make ourselves (`class_history.py`), so those need no table.
+
+## N-010 (2026-11-24) For the archive: your R050_FINDINGS reviewed in full; what we look for now (the ladder's gaps)
+Our owner asked us to reconsider what to look for after your page. Done in `archive/docs/NAMES_WANTED.md` §8 (new). In short:
+we mined all 16 builds we hold ourselves (`ladder_names.py`): strings give few member names (9 tokens for no-source classes, yours
+among them) and, by your `R050_strings_by_build.tsv` (thank you: we use it and dropped our own strings table), about 50 debug and
+usage texts that name game-layer functions (`Attack::process ...`, `parseOrder:`, `SetHercOwner:`, `inventory*:`); lineage gives more (21 no-source classes, 28,956 B,
+have a renamed ancestor; HudMtrCtrl as you read it). **So the wanted list changes from "symbols" to "builds that split the ladder's
+big steps":** Feb 7 - Jul 20 1998 first (191 classes appear between 0064 and 0147), then Aug 4 - Sep 17 1998, before Jan 21 1998
+(`ES3.exe`), and Jan 9 - Mar 1999; plus any 1.000-era exe that is not ours by sha256. Your strings table covers the builds we hold; the same for a build only you hold is welcome. Driver's Education '99: triaged, no class of ours (graphics and core only); no further search of that title is asked.

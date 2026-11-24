@@ -74,6 +74,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `iscab.py`: Minimal InstallShield cabinet reader (data1.hdr + data1.cab, or a single-file .cab given twice), standard library only.
 - `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system (logical block 512, 1024 or 2048 B, from the PVD; A-010 2026-11-23).
 - `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
+- `ladder_names.py`: Mine the build ladder (every Starsiege exe we hold) for names retail 1.000 lacks
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
 - `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
 - `lzh_encode.py`: Encoder for Darkstar LZH streams (LZHWStream), the counterpart of lzh_decode.py

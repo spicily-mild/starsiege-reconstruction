@@ -1,8 +1,8 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 37th session: A-011 readers fixed; R-050 picks reviewed, no names; 613 files).**
+**State (2026-11-24, 37th session: A-011, R-050 review, ladder; 613 files).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off. Verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 613 files (2026-11-24 15:15), identical to retail outside `.reloc`. Both repos committed, bundled.
-This session (PROGRESS_LOG): A-011 answered; R-050 picks reviewed (no names); DirectX is no names lead.
+This session: A-011; R-050: no symbols in public; **our build ladder is the names lead** (`ladder_names.py`, NAMES_WANTED §8, two §4a items).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -26,9 +26,9 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
-   R-049 done. R-050 progress 1-4 and picks read (no names); 1-2: V12 tree `data/tribes2_engine/engine` (empty pdb stub; names: `fork_names.py --dir TREE CLASS --body`).
+   R-050 read to R050_FINDINGS (N-009, N-010; wanted now: builds in the ladder's gaps). V12 tree `data/tribes2_engine/engine`: `fork_names.py --dir TREE CLASS --body`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
-   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009, A-010, A-011.
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. Reader error to fix: iscab, TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.

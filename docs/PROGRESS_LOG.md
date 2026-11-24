@@ -4447,3 +4447,22 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   was never published (only in leaked Windows trees: not to be used).
 - Session review (37th): 74 requests, context 102k average, 151k at most; largest reads: the archive's answers.md section whole
   (11.8 kB: read progress sections by `grep -n` + a short `sed` range) and an unfiltered member listing (7 kB).
+- **Archive's R050_FINDINGS reviewed; the build ladder mined (owner: our oversight, find what else was missed).** The names census
+  never used our own 15 builds. New `scripts/ladder_names.py` (gate 4 of 4 known HUD renames) and `tables/ladder_lineage.tsv`:
+  21 no-source classes (28,956 B) have a renamed ancestor in an older build (`HudChat` -> `HudDlgChat` 23,996 B, `PlayerChatEvent`
+  -> `ChatEvent`, `MeterCheckBox` -> `HudMeterCheckBox`, `HiddenButton` -> `GuiHiddenButton`, `PlayerDelegate` -> `RecPlayerDelegate`);
+  HudMtrCtrl 556 B was put between HudBaseCtrl 452 B and the meters at 0064 -> 0147 (N-009). No-source classes by first build:
+  0040 38, 0147 104, 0183 50, 0198 15, 0215 16. Runtime banner per build: 1996 (as retail) in 0040, 0064, 0147, ATR2, 0215, demo;
+  1998 in 0183, 0198, 0230, 0249, 0263 (0263 -> demo also turns `bad_cast` into `Bad_cast`): ancestors in the 1996 builds can be
+  matched with our compiler. Strings: 35 `Class::member` tokens absent from retail (9 on no-source classes); the archive's
+  `R050_strings_by_build.tsv` (used instead of an own table) adds about 50 debug and usage texts naming game-layer functions
+  (`Attack::process %s:%i, form %i, slot %i, angle %f`, `parseOrder:`, `SetHercOwner:`, `inventory*:`): new §4a item. A first
+  wording of mine ("no assert texts with function names") was wrong and is corrected (my kind filter put them under plain text).
+  Also checked: Driver's Education '99 DLLs (MSVC RTTI: graphics and core classes only, none of ours); ATR 1 `*.strings.ttag`
+  (Dynamix's tag definition text: 1,226 tags, 422 not in retail's `*.strings.cs`, nearly all data names); every beta game exe
+  exports nothing mangled. Wanted list rewritten: `docs/NAMES_WANTED.md` §8 (builds that split the ladder's big steps), N-010.
+- **`debug_scan.py` over our own holdings (never done as a whole before):** `data/archive`, `pick`, `iso`, `extract`, `inbox_*`,
+  `patches`, `install1000`, `builds`: 26,158 files seen, 503 reported (`tables/debug_scan_own_holdings.csv`). No PDB, TDS, map,
+  object or library of the game, HUD or plugin layers. Dynamix rows are tools only: `Zed.exe` (a Debug build, names
+  `D:\darkstar\Tools\zed\Debug\Zed.pdb`, PDB absent), `matilda2.exe`, `bmpconv.exe`, `TexTable.exe` (`D:\Phoenix\Inc\` assert
+  paths), the autoruns, `rbdgfx.dll`/`dBdgfx.dll` (`d:\darkstar\inc\tvector.h`); the rest is third-party (memstar, MFC, Tribes 1.40).

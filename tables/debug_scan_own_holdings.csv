@@ -1,0 +1,504 @@
+file,bytes,why
+data/archive/Starsiegewin2k_us.exe,3799164,pe-debug: signature NB10
+data/archive/STARSIEGE VAULT -2015 Sirus/Starsiege/Starsiege Tools/ZEDs/bin/MSVCRTD.DLL,373760,pe-debug: debug directory (84 B); signature NB10; names E:\msdev\crt\src\build\intel\msvcrtd.pdb
+data/archive/STARSIEGE VAULT -2015 Sirus/Starsiege/Starsiege Tools/ZEDs/bin/bmpconv.exe,106550,pe-debug: debug directory (28 B); signature NB10; names D:\darkstar\Tools\bmpconv\bmpconv.PDB ;; path-string: D:\darkstar\Tools\bmpconv\bmpconv.PDB | d:\darkstar\inc\persist.h | d:\darkstar\inc\tvector.h
+data/archive/STARSIEGE VAULT -2015 Sirus/Starsiege/Starsiege Tools/ZEDs/bin/dBdgfx.dll,221696,path-string: d:\darkstar\inc\tVector.h | d:\darkstar\inc\tvector.h
+data/archive/STARSIEGE VAULT -2015 Sirus/Starsiege/Starsiege Tools/DTSs/Plugins/ViconCombiningExporter.DLO,384000,pe-debug: debug directory (56 B); signature NB10; names ork\ds\3DMax\DTSExporter\DTSExpo0\ViconCombiningExporter.pdb ;; path-string: C:\work\ds\3DMax\DTSExporter\Code\SceneEnum.cpp | C:\work\ds\3DMax\DTSExporter\DTSExpo0\ViconCombiningExporter.pdb
+data/archive/DynamixStarsiege/TexTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/archive/DynamixStarsiege/dinput.dll,384512,pe-debug: debug directory (112 B); signature RSDS; names iedlinger\source\repos\GitHub\dxwrapper\bin\Release\stub.pdb
+data/archive/DynamixStarsiege/dxwrapper.dll,8013312,pe-debug: debug directory (112 B); signature NB09; signature NB10; signature RSDS; names d3dx9_43.pdb
+data/archive/DynamixStarsiege/mem.dll,877056,pe-debug: debug directory (112 B); signature RSDS; names :\Users\Zweym\source\repos\memstar_3r.4r\Release\memstar.pdb
+data/extract/actionpack/data1_exes/OPENGL32.DLL,733296,pe-debug: debug directory (56 B)
+data/extract/actionpack/data1_exes/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/extract/pick_beta1/data1_files/RemapArt.exe,193536,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\tVector.h | D:\Phoenix\Inc\tvector.h
+data/extract/atr1_19980206/data1_files/rbdgfx.dll,241664,path-string: d:\darkstar\inc\tvector.h
+data/extract/atr1_19980206/_sys1_files/Ctl3d32.dll,27136,pe-debug: debug directory (28 B)
+data/extract/atr1_19980121/_sys1_files/Ctl3d32.dll,27136,pe-debug: debug directory (28 B)
+data/extract/atr2_19980731/_sys1_files/Ctl3d32.dll,27136,pe-debug: debug directory (28 B)
+data/inbox_extract/archive/starsiege-preservation/archive/web.archive.org/rockshq.com/downloads/StarsiegeWin2k_US.exe,3799164,pe-debug: signature NB10
+data/inbox_extract/archive/starsiege-preservation/archive/legacy.the-junkyard.net/files/starsiege/StarsiegeWin2k_US.exe,3799164,pe-debug: signature NB10
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/Demo_Dot3Bump.exe,29696,pe-debug: debug directory (28 B); signature RSDS; names l Studio 2005\Projects\OgreSDK\bin\release\Demo_Dot3Bump.pdb
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/OgreGUIRenderer.dll,61440,pe-debug: debug directory (28 B); signature RSDS; names Samples\Common\CEGUIRenderer\bin\Release\OgreGUIRenderer.pdb
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/OgreMain.dll,2509312,pe-debug: debug directory (28 B); signature RSDS; names es\Dagon_VC8_Clean\ogrenew\OgreMain\lib\Release\OgreMain.pdb
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/Plugin_CgProgramManager.dll,31232,pe-debug: debug directory (28 B); signature RSDS; names Ins\CgProgramManager\bin\release\Plugin_CgProgramManager.pdb
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/Plugin_OctreeSceneManager.dll,221184,pe-debug: debug directory (28 B); signature RSDS; names OctreeSceneManager\bin\release\Plugin_OctreeSceneManager.pdb
+data/inbox_extract/archive/starsiege-preservation/archive/www.the-flet.com/dynamix/ss2845/Starsiege_2845/Starsiege 2845 Materials/Shader Test/shadertest/bin/release/RenderSystem_Direct3D9.dll,1155072,pe-debug: debug directory (28 B); signature RSDS; names nderSystems\Direct3D9\bin\release\RenderSystem_Direct3D9.pdb
+data/inbox_extract/archive/starsiege-preservation/mirror/www.starsiegemeninblack.com/files/starsiegeWin2k_us.exe,3799164,pe-debug: signature NB10
+data/inbox_extract/nested/006/mem.dll,855040,pe-debug: debug directory (112 B); signature RSDS; names :\Users\Zweym\source\repos\memstar_3r.4r\Release\memstar.pdb
+data/inbox_extract/nested/005/Starsiege Tools v3/pbaedit.exe,237672,pe-debug: debug directory (28 B); signature NB10; names dministrator\Desktop\source\source\pbaedit\Debug\pbaedit.pdb
+data/inbox_extract/nested/005/Starsiege Tools v3/ppledit.exe,184424,pe-debug: debug directory (28 B); signature NB10; names dministrator\Desktop\source\source\ppledit\Debug\ppledit.pdb
+data/inbox_extract/nested/005/Starsiege Tools v3/Matilda/Mfc42d.dll,929844,pe-debug: debug directory (28 B); signature NB10; names E:\8268\vc98\mfc\mfc\src\MFC42D.pdb
+data/inbox_extract/nested/005/Starsiege Tools v3/Matilda/matilda2.exe,634939,pe-debug: debug directory (28 B); signature NB10; names D:\darkstar\Tools\Matilda\Exe\matilda2.pdb ;; path-string: D:\darkstar\Tools\Matilda\Code\Mledit.cpp | D:\darkstar\Tools\Matilda\Code\TEXEditDlg.cpp | D:\darkstar\Tools\Matilda\Code\colorPreviewFrame.cpp (+19)
+data/inbox_extract/nested/005/Starsiege Tools v3/Matilda/ms2dtsExporter.dll,413788,pe-debug: debug directory (28 B); signature NB10; names HEAD\tools\out.VC6.RELEASE\ms2dtsExporter\ms2dtsExporter.pdb
+data/inbox_extract/nested/005/Starsiege Tools v3/ZEDTools/Zed.exe,1933364,pe-debug: debug directory (28 B); signature NB10; names D:\darkstar\Tools\zed\Debug\Zed.pdb ;; path-string: D:\darkstar\Tools\zed\3DMWorld.cpp | D:\darkstar\Tools\zed\AsPalMat.cpp | D:\darkstar\Tools\zed\AsgnText.cpp (+68)
+data/inbox_extract/nested/008/mem.dll,361984,pe-debug: debug directory (112 B); signature RSDS; names C:\Users\neo\Documents\projects\memstar\Release\memstar.pdb
+data/inbox_extract/nested/018/Newest C&D Menu 2-20-2013/mem.dll,299008,pe-debug: debug directory (28 B); signature RSDS; names d:\starsiege\Mobile Starsiege\mem.pdb
+data/inbox_extract/nested/016/dbsim.exe,760481,dynamix-name
+data/inbox_extract/nested/000/MSVBVM60.DLL,1409024,pe-debug: debug directory (28 B)
+data/inbox_extract/nested/009/ConvTED.exe,94208,pe-debug: debug directory (28 B); signature RSDS; names c:\Dev\ConvTED\Release\ConvTED.pdb
+data/inbox_extract/tribes_140/Tribes 1.40.655/Editor.exe,3014656,pe-debug: debug directory (28 B); signature RSDS; names buildFiles\Link\VC2k5.Release.Win32\TribesEditor-release.pdb
+data/inbox_extract/tribes_140/Tribes 1.40.655/MissionLighting.exe,2560000,pe-debug: debug directory (28 B); signature RSDS; names ldFiles\Link\VC2k5.Release.Win32\MissionLighting-release.pdb
+data/inbox_extract/tribes_140/Tribes 1.40.655/Tribes.exe,3031040,pe-debug: debug directory (28 B); signature RSDS; names ribes\buildFiles\Link\VC2k5.Release.Win32\Tribes-release.pdb
+data/inbox_extract/nightfall_v1.1/TexTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/inbox_extract/nightfall_v1.1/mem.dll,361984,pe-debug: debug directory (112 B); signature RSDS; names C:\Users\neo\Documents\projects\memstar\Release\memstar.pdb
+data/inbox_extract/a010_es2/out/WIN32S/DISK2/CRTDLL.DL_,209152,pe-debug: debug directory (56 B)
+data/inbox_extract/a010_es2/out/WIN32S/DISK2/RICHED32.DL_,161552,pe-debug: debug directory (28 B)
+data/inbox_extract/a010_es2/out/WIN32S/DISK2/WINMM.DL_,69724,pe-debug: COFF symbol table (966 entries); debug directory (112 B); signature NB09
+data/inbox_extract/a010_es2/out/WIN32S/DISK1/CARDS.DL_,158180,pe-debug: debug directory (84 B)
+data/inbox_extract/a010_es2/out/WIN32S/DISK1/FREECELL.EX_,49188,pe-debug: debug directory (84 B)
+data/inbox_extract/a010_es2/out/WING/WING32.LI_,10534,lib
+data/inbox_extract/a010_es2/out/DRIVERS/DIAMOND/GT/MFC30.DLl,322832,pe-debug: debug directory (28 B)
+data/inbox_extract/img_starsiegedisk1_iso/DIRECTX/DDHELP.EXE,38672,pe-debug: debug directory (28 B)
+data/inbox_extract/img_starsiegedisk1_iso/DIRECTX/DPLAYSVR.EXE,29968,pe-debug: debug directory (28 B)
+data/inbox_extract/img_starsiegedisk1_iso/DIRECTX/DXDIAG.EXE,1253648,pe-debug: debug directory (28 B)
+data/inbox_extract/img_starsiegedisk1_iso/AT&T/IE/IE3240E/IE4SETUP.EXE,436448,pe-debug: debug directory (56 B)
+data/inbox_extract/img_starsiegedisk1_iso/AT&T/IE/IE3240E/ISK3RO.EXE,27600,pe-debug: debug directory (56 B)
+data/inbox_extract/img_starsiegedisk1_iso/AT&T/IE/IE3240E/ISKRUN.EXE,26560,pe-debug: debug directory (56 B)
+data/inbox_extract/img_starsiegedisk1_iso/AT&T/IE/IE3240E/README.EXE,26560,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/AMovie.ocx,167696,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/AODCD.1a08cc85.EXE,55345,pe-debug: debug directory (1 B); signature FB09
+data/inbox_picks/from_archive/AUTORUN.3cb6dc88.EXE,88576,pe-debug: debug directory (84 B); signature NB10; names D:\StarSiege\German AUTORUN2\exe\Autorun.pdb
+data/inbox_picks/from_archive/AUTORUN.58b8f117.EXE,99351,pe-debug: debug directory (1 B); signature FB0A
+data/inbox_picks/from_archive/BATCH.2a66ae10.EXE,25488,pe-debug: debug directory (1 B); signature FB0A
+data/inbox_picks/from_archive/CLOSEIE.EXE,24448,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/CSDXINST.EXE,38184,pe-debug: debug directory (28 B); signature NB09
+data/inbox_picks/from_archive/D3DIM.91a7c34c.DLL,540432,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DIM.DLL,610064,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DPMESH.DLL,87312,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DPMESH.de655267.DLL,87312,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DRAMP.DLL,590096,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DRM.3a8d3ffd.DLL,436496,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DRM.DLL,437008,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DXOF.7a58126e.DLL,107792,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/D3DXOF.DLL,107792,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DBSIM.EXE,727584,dynamix-name
+data/inbox_picks/from_archive/DCOM95.EXE,1229056,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/DDHELP.62bc20b8.EXE,38672,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DDHELP.EXE,38672,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DDRAW.4912db4c.DLL,308496,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DDRAW.DLL,310544,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DDRAWEX.0d3b4e5f.DLL,24848,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DDRAWEX.DLL,24848,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMBAND.DLL,27920,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMCOMPOS.DLL,48912,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMIME.DLL,79120,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMLOADER.DLL,22800,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMSTYLE.DLL,82192,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMSYNTH.DLL,51472,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMUSIC.DLL,46352,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DMUSIC32.DLL,16144,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPLAY50A.EXE,231552,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/DPLAY61A.EXE,490944,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/DPLAYSVR.5b1a5758.EXE,29968,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPLAYSVR.EXE,29968,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPLAYX.230a7613.DLL,214288,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPLAYX.DLL,215824,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPMODEMX.92993eab.DLL,71952,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPMODEMX.DLL,77072,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPWSOCKX.DLL,65808,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DPWSOCKX.bb0c9be7.DLL,63760,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DSETUP.58224dec.DLL,40208,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DSETUP.f368df79.DLL,44544,pe-debug: debug directory (28 B); signature NB10; names DSETUP.pdb
+data/inbox_picks/from_archive/DSETUP32.26cca572.DLL,1772544,pe-debug: debug directory (28 B); signature NB10; names dsetup32.pdb
+data/inbox_picks/from_archive/DSETUP32.e1ab548c.DLL,196368,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DSOUND.594a84a2.DLL,133904,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DSOUND.8786cf78.DLL,143388,pe-debug: debug directory (1 B); signature FB0A
+data/inbox_picks/from_archive/DSOUND.DLL,134928,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DX7AENG.EXE,6340040,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/DXAPI.5a6eaee2.SYS,2384,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DXAPI.SYS,2384,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DXDIAG.49726ec1.EXE,286480,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DXDIAG.EXE,1253648,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/DXINSTAL.EXE,77665,pe-debug: debug directory (1 B); signature FB0A
+data/inbox_picks/from_archive/DXINSTAL.f436757a.EXE,77665,pe-debug: debug directory (1 B); signature FB0A
+data/inbox_picks/from_archive/DXSETUP.382d2d6d.EXE,147456,pe-debug: debug directory (28 B); signature NB10; names DXSETUP.pdb
+data/inbox_picks/from_archive/EGUIDE95.EXE,2876414,pe-debug: signature NB10; names D:\SRC\xobglu\xobglu32.pdb
+data/inbox_picks/from_archive/FLIGHT.7a64ded5.EXE,1528832,pe-debug: debug directory (84 B); signature NB10; names D:\pp_build\Flight\Release\Flight.pdb
+data/inbox_picks/from_archive/FLIGHT.EXE,1720320,pe-debug: debug directory (84 B); signature NB10; names D:\pilot99\Flight\Release\Flight.pdb
+data/inbox_picks/from_archive/FLIGHT.ccb3b648.EXE,1663488,pe-debug: debug directory (84 B); signature NB10; names D:\projects\flight\Release\Flight.pdb
+data/inbox_picks/from_archive/Flight.exe,1668608,pe-debug: debug directory (84 B); signature NB10; names D:\patch2\flight\Release\Flight.pdb
+data/inbox_picks/from_archive/GLU2D3D.DLL,154128,pe-debug: debug directory (28 B); signature NB11
+data/inbox_picks/from_archive/Ha312w32.dll,361472,pe-debug: debug directory (84 B); signature NB09; signature NB10
+data/inbox_picks/from_archive/ICFG95.DLL,19552,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ICWCONN1.exe,110480,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ICWCONN2.exe,52816,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ICWDIAL.dll,63136,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ICWDL.dll,20704,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ICWPHBK.dll,54336,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IE.EXE,31248,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IE3INST.EXE,484528,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IE4SETUP.8b7d4f87.EXE,443616,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IE4SETUP.EXE,436448,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IEAKDIAL.EXE,32256,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IECD.EXE,453920,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/IEDKCS32.DLL,49248,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/INETCFG.dll,137328,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/INETWIZ.exe,12752,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ISIGN32.dll,73488,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ISIGNUP.exe,9568,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ISK3RO.EXE,27600,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ISKRUN.EXE,26560,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ISPAWN.2642a3d1.EXE,132704,pe-debug: debug directory (28 B); signature NB11
+data/inbox_picks/from_archive/ISPAWN.EXE,132704,pe-debug: debug directory (28 B); signature NB11
+data/inbox_picks/from_archive/KIDPILOT.EXE,1068544,pe-debug: debug directory (84 B); signature NB10; names D:\JB_Build\Flight\Release\KidPilot.pdb
+data/inbox_picks/from_archive/LORDS2.EXE,717824,pe-debug: debug directory (84 B); signature NB10; names C:\l2\Win95\Debug\Lords2.pdb
+data/inbox_picks/from_archive/MFC40.DLL,924432,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MFC42.590ee92b.DLL,940304,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MFC42.62be9be4.DLL,995383,pe-debug: debug directory (84 B); signature NB10; names E:\8447\vc98\mfc\mfc.bbt\src\mfc42.pdb
+data/inbox_picks/from_archive/MFC42.DLL,954640,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MFC42.d987b744.DLL,940304,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSADCE.DLL,172816,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSADCO.DLL,91408,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSADOR15.DLL,147216,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSDADC.DLL,45328,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSDAPS.DLL,8160,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/MSDvbNP.44f1e6ef.ax,51200,pe-debug: debug directory (28 B); signature NB10; names MSDvbNP.pdb
+data/inbox_picks/from_archive/MSDvbNP.ax,50688,pe-debug: debug directory (28 B); signature NB10; names MSDvbNP.pdb
+data/inbox_picks/from_archive/MSVCRT.DLL,271632,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSVCRT.e390b052.DLL,277776,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/MSVidCtl.805648c0.dll,464384,pe-debug: debug directory (28 B); signature NB10; names MSVidCtl.pdb
+data/inbox_picks/from_archive/MSVidCtl.dll,465920,pe-debug: debug directory (28 B); signature NB10; names MSVidCtl.pdb
+data/inbox_picks/from_archive/Mask.10cd59b3.exe,2486784,pe-debug: debug directory (84 B); signature NB10; names D:\jeffo\prog\Kq\Moe\Release\Mask.pdb
+data/inbox_picks/from_archive/Mask.881eb5ac.exe,2487808,pe-debug: debug directory (84 B); signature NB10; names D:\jeffo\prog\Kq\MoeCopyProtected\Release\Mask.pdb
+data/inbox_picks/from_archive/Mask.exe,2484224,pe-debug: debug directory (84 B); signature NB10; names D:\jeffo\prog\Kq\Moe\Release\Mask.pdb
+data/inbox_picks/from_archive/NPPDF32.DLL,51712,pe-debug: debug directory (84 B); signature NB10; names y:\dev\plugins\Ewh\Netscape\win\32\Release\nppdf32.pdb
+data/inbox_picks/from_archive/OLEAUT32.4d73505a.DLL,490256,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEAUT32.DLL,491792,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEAUT32.b889857d.DLL,492304,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEPRO32.178f0e38.DLL,76048,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEPRO32.5169851d.DLL,32528,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEPRO32.DLL,74000,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/OLEPRO32.b108fb69.DLL,164112,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/Quartz.dll,731920,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/RB2SERVE.EXE,311808,pe-debug: debug directory (84 B); signature NB10; names C:\Baron_Gold\Server\Release\Rb2Serve.pdb
+data/inbox_picks/from_archive/README.EXE,26560,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/RFMDD.DLL,30236,pe-debug: COFF symbol table (271 entries); debug directory (112 B); signature NB09
+data/inbox_picks/from_archive/RUNISP32.EXE,24992,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/SETUPAPI.DLL,341264,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/SIGRES.EXE,24928,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/SIT101.DLL,60928,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT101.pdb
+data/inbox_picks/from_archive/SIT102.DLL,50688,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT102.pdb
+data/inbox_picks/from_archive/SIT103.DLL,47616,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT103.pdb
+data/inbox_picks/from_archive/SIT104.DLL,50176,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT104.pdb
+data/inbox_picks/from_archive/SIT105.DLL,46592,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT105.pdb
+data/inbox_picks/from_archive/SIT106.DLL,46080,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT106.pdb
+data/inbox_picks/from_archive/SIT107.DLL,53248,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT107.pdb
+data/inbox_picks/from_archive/SIT108.DLL,54272,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT108.pdb
+data/inbox_picks/from_archive/SIT109.DLL,47616,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT109.pdb
+data/inbox_picks/from_archive/SIT110.DLL,48128,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT110.pdb
+data/inbox_picks/from_archive/SIT111.DLL,47616,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT111.pdb
+data/inbox_picks/from_archive/SIT112.DLL,46080,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT112.pdb
+data/inbox_picks/from_archive/SIT201.DLL,51200,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT201.pdb
+data/inbox_picks/from_archive/SIT202.DLL,49152,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT202.pdb
+data/inbox_picks/from_archive/SIT203.DLL,48128,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT203.pdb
+data/inbox_picks/from_archive/SIT204.DLL,47104,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT204.pdb
+data/inbox_picks/from_archive/SIT205.DLL,49152,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT205.pdb
+data/inbox_picks/from_archive/SIT206.DLL,44544,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT206.pdb
+data/inbox_picks/from_archive/SIT207.DLL,45056,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT207.pdb
+data/inbox_picks/from_archive/SIT208.DLL,47616,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT208.pdb
+data/inbox_picks/from_archive/SIT209.DLL,46592,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT209.pdb
+data/inbox_picks/from_archive/SIT210.DLL,43008,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT210.pdb
+data/inbox_picks/from_archive/SIT211.DLL,45056,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT211.pdb
+data/inbox_picks/from_archive/SIT212.DLL,46592,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT212.pdb
+data/inbox_picks/from_archive/SIT213.DLL,44032,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT213.pdb
+data/inbox_picks/from_archive/SIT214.DLL,42496,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT214.pdb
+data/inbox_picks/from_archive/SIT215.DLL,43008,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT215.pdb
+data/inbox_picks/from_archive/SIT216.DLL,43520,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT216.pdb
+data/inbox_picks/from_archive/SIT301.DLL,48640,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT301.pdb
+data/inbox_picks/from_archive/SIT302.DLL,41984,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT302.pdb
+data/inbox_picks/from_archive/SIT303.DLL,51712,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT303.pdb
+data/inbox_picks/from_archive/SIT304.DLL,52224,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT304.pdb
+data/inbox_picks/from_archive/SIT305.DLL,43520,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT305.pdb
+data/inbox_picks/from_archive/SIT306.DLL,45056,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT306.pdb
+data/inbox_picks/from_archive/SIT307.DLL,49152,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT307.pdb
+data/inbox_picks/from_archive/SIT401.DLL,40448,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT401.pdb
+data/inbox_picks/from_archive/SIT402.DLL,40960,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT402.pdb
+data/inbox_picks/from_archive/SIT403.DLL,39936,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT403.pdb
+data/inbox_picks/from_archive/SIT404.DLL,42496,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\SCRIPT\SIT404.pdb
+data/inbox_picks/from_archive/SMACKW32.LIB,42534,lib
+data/inbox_picks/from_archive/STORM.EXE,1129984,pe-debug: debug directory (84 B); signature NB10; names D:\STORM\DEV\EXE\STORM.PDB
+data/inbox_picks/from_archive/SUTIL32.18dd36f5.EXE,523776,pe-debug: debug directory (84 B); signature NB10; names D:\SierraUtilsSrc\Release\Sutil32.pdb
+data/inbox_picks/from_archive/SUTIL32.EXE,1281536,pe-debug: debug directory (84 B); signature NB10; names D:\SierraUtilsSrc\Debug\Sutil32.pdb
+data/inbox_picks/from_archive/SUTIL32.b76fa8e9.EXE,1281536,pe-debug: debug directory (84 B); signature NB10; names D:\SierraUtilsSrc\Debug\Sutil32.pdb
+data/inbox_picks/from_archive/Sh34w32.dll,108480,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/TH4.EXE,6270576,pe-debug: debug directory (28 B); signature NB11
+data/inbox_picks/from_archive/Tribes.exe,3031040,pe-debug: debug directory (28 B); signature RSDS; names ribes\buildFiles\Link\VC2k5.Release.Win32\Tribes-release.pdb
+data/inbox_picks/from_archive/UTDEL32.EXE,982528,pe-debug: debug directory (84 B); signature NB10; names D:\UtilDel\Debug\UtDel32.pdb
+data/inbox_picks/from_archive/Url.dll,94288,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/WININET.7ef55388.DLL,291600,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/WSOCK32.f4288739.DLL,20240,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/Wab.exe,26144,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/Wab32.dll,399120,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/_isetup.exe,48624,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/acommand.zed,1426522,path-string: D:\fear\8bit_human1\human1.dml | D:\fear\8bit_human1\human1.ppl
+data/inbox_picks/from_archive/actmovie.exe,42256,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/advpack.24a4d612.dll,92656,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/advpack.dll,80864,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/amstream.5b6e4966.dll,63488,pe-debug: debug directory (28 B); signature NB10; names amstream.pdb
+data/inbox_picks/from_archive/amstream.94345a9b.dll,62976,pe-debug: debug directory (28 B); signature NB10; names amstream.pdb
+data/inbox_picks/from_archive/amstream.dll,65808,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/banshee.dll,93120,pe-debug: COFF symbol table (324 entries); debug directory (84 B)
+data/inbox_picks/from_archive/banshee.sys,39104,pe-debug: COFF symbol table (154 entries); debug directory (84 B)
+data/inbox_picks/from_archive/bdaplgin.8afcf6d7.ax,14336,pe-debug: debug directory (28 B); signature NB10; names bdaplgin.pdb
+data/inbox_picks/from_archive/bdaplgin.ax,13824,pe-debug: debug directory (28 B); signature NB10; names bdaplgin.pdb
+data/inbox_picks/from_archive/bdasup.357a73e4.sys,4992,pe-debug: debug directory (28 B); signature NB10; names BdaSup.pdb
+data/inbox_picks/from_archive/bdasup.sys,4992,pe-debug: debug directory (28 B); signature NB10; names BdaSup.pdb
+data/inbox_picks/from_archive/ccdecode.d42d1c5c.sys,15264,pe-debug: debug directory (28 B); signature NB10; names ccdecode.pdb
+data/inbox_picks/from_archive/ccdecode.sys,15264,pe-debug: debug directory (28 B); signature NB10; names ccdecode.pdb
+data/inbox_picks/from_archive/d3d8.d3b8619c.dll,1057280,pe-debug: debug directory (28 B); signature NB10; names d3d8.pdb
+data/inbox_picks/from_archive/d3d8.dll,1082368,pe-debug: debug directory (28 B); signature NB10; names d3d8.pdb
+data/inbox_picks/from_archive/d3d8thk.dll,7680,pe-debug: debug directory (28 B); signature NB10; names d3d8thk.pdb
+data/inbox_picks/from_archive/d3dim.03ad13e2.dll,446224,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dim.13362604.dll,625936,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dim700.8e0b80c0.dll,872960,pe-debug: debug directory (28 B); signature NB10; names d3dim700.pdb
+data/inbox_picks/from_archive/d3dim700.dll,673552,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dim700.e755f3c3.dll,785408,pe-debug: debug directory (28 B); signature NB10; names d3dim700.pdb
+data/inbox_picks/from_archive/d3dpmesh.0fa81e6b.dll,37648,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dpmesh.605945a2.dll,87312,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dpmesh.dll,87312,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dramp.9760c576.dll,591120,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dramp.dll,590096,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dref.44f9db49.dll,90112,pe-debug: debug directory (28 B); signature NB10; names d3dref.pdb
+data/inbox_picks/from_archive/d3dref.d183da04.dll,140800,pe-debug: debug directory (28 B); signature NB10; names d3dref.pdb
+data/inbox_picks/from_archive/d3dref.dll,141584,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dref8.6ec314aa.dll,181760,pe-debug: debug directory (28 B); signature NB10; names d3dref8.pdb
+data/inbox_picks/from_archive/d3dref8.dll,236544,pe-debug: debug directory (28 B); signature NB10; names d3dref8.pdb
+data/inbox_picks/from_archive/d3drm.4a5d1b7e.dll,437008,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3drm.e2f13f6d.dll,364816,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3drm.fd80f383.dll,437008,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dxof.1f2d0683.dll,107792,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dxof.7511c0c5.dll,107792,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/d3dxof.9bf244d8.dll,49424,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/danim.dll,1473808,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dbsim.exe,760481,dynamix-name
+data/inbox_picks/from_archive/ddexinst.exe,41424,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ddhelp.2bd3fe6a.exe,39184,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/ddhelp.bf818134.exe,41984,pe-debug: debug directory (28 B); signature NB10; names ddhelp.pdb
+data/inbox_picks/from_archive/ddraw.0a37a508.dll,352528,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/ddraw.9fc69087.dll,282624,pe-debug: debug directory (28 B); signature NB10; names ddraw.pdb
+data/inbox_picks/from_archive/ddraw.ad5de32c.dll,369664,pe-debug: debug directory (28 B); signature NB10; names ddraw.pdb
+data/inbox_picks/from_archive/ddrawex.9790f712.dll,24336,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/ddrawex.dll,40192,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/devenum.1ef9b06d.dll,130048,pe-debug: debug directory (28 B); signature NB10; names devenum.pdb
+data/inbox_picks/from_archive/devenum.8d7f3f3a.dll,131584,pe-debug: debug directory (28 B); signature NB10; names devenum.pdb
+data/inbox_picks/from_archive/devenum.dll,48400,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/diactfrm.3e55451d.dll,422400,pe-debug: debug directory (28 B); signature NB10; names diactfrm.pdb
+data/inbox_picks/from_archive/diactfrm.dll,425984,pe-debug: debug directory (28 B); signature NB10; names diactfrm.pdb
+data/inbox_picks/from_archive/dimap.d4d15fd3.dll,45056,pe-debug: debug directory (28 B); signature NB10; names dimap.pdb
+data/inbox_picks/from_archive/dimap.dll,102400,pe-debug: debug directory (28 B); signature NB10; names dimap.pdb
+data/inbox_picks/from_archive/dinput.93a95fca.dll,640512,pe-debug: debug directory (28 B); signature NB10; names dinput.pdb
+data/inbox_picks/from_archive/dinput.c4b92b37.dll,671744,pe-debug: debug directory (28 B); signature NB10; names dinput.pdb
+data/inbox_picks/from_archive/dinput.dll,633616,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dinput8.d93cf93e.dll,660480,pe-debug: debug directory (28 B); signature NB10; names dinput8.pdb
+data/inbox_picks/from_archive/dinput8.dll,704512,pe-debug: debug directory (28 B); signature NB10; names dinput8.pdb
+data/inbox_picks/from_archive/dmband.0ea38b5a.dll,26112,pe-debug: debug directory (28 B); signature NB10; names dmband.pdb
+data/inbox_picks/from_archive/dmband.dll,26896,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmband.fff9692d.dll,25600,pe-debug: debug directory (28 B); signature NB10; names dmband.pdb
+data/inbox_picks/from_archive/dmcompos.304d1c7b.dll,59392,pe-debug: debug directory (28 B); signature NB10; names dmcompos.pdb
+data/inbox_picks/from_archive/dmcompos.58bf945d.dll,59904,pe-debug: debug directory (28 B); signature NB10; names dmcompos.pdb
+data/inbox_picks/from_archive/dmcompos.dll,49936,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmime.4febafbf.dll,169472,pe-debug: debug directory (28 B); signature NB10; names dmime.pdb
+data/inbox_picks/from_archive/dmime.63b30310.dll,168960,pe-debug: debug directory (28 B); signature NB10; names dmime.pdb
+data/inbox_picks/from_archive/dmime.dll,82192,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmloader.5dbc6370.dll,31232,pe-debug: debug directory (28 B); signature NB10; names dmloader.pdb
+data/inbox_picks/from_archive/dmloader.9faf6622.dll,30720,pe-debug: debug directory (28 B); signature NB10; names dmloader.pdb
+data/inbox_picks/from_archive/dmloader.dll,21264,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmscript.2a0636f8.dll,78848,pe-debug: debug directory (28 B); signature NB10; names dmscript.pdb
+data/inbox_picks/from_archive/dmscript.dll,78336,pe-debug: debug directory (28 B); signature NB10; names dmscript.pdb
+data/inbox_picks/from_archive/dmstyle.2da1cb0e.dll,110080,pe-debug: debug directory (28 B); signature NB10; names dmstyle.pdb
+data/inbox_picks/from_archive/dmstyle.c5f474f7.dll,110592,pe-debug: debug directory (28 B); signature NB10; names dmstyle.pdb
+data/inbox_picks/from_archive/dmstyle.dll,78096,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmsynth.522ee308.dll,130560,pe-debug: debug directory (28 B); signature NB10; names dmsynth.pdb
+data/inbox_picks/from_archive/dmsynth.95d24c2f.dll,130048,pe-debug: debug directory (28 B); signature NB10; names dmsynth.pdb
+data/inbox_picks/from_archive/dmsynth.dll,52496,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmusic.acd41fad.dll,113152,pe-debug: debug directory (28 B); signature NB10; names dmusic.pdb
+data/inbox_picks/from_archive/dmusic.dll,69392,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dmusic.eb1e5113.dll,110592,pe-debug: debug directory (28 B); signature NB10; names dmusic.pdb
+data/inbox_picks/from_archive/dmusic32.7ae53f26.dll,28672,pe-debug: debug directory (28 B); signature NB10; names dmusic32.pdb
+data/inbox_picks/from_archive/dmusic32.dll,13584,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dplay.18445a16.dll,49424,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dplaysvr.215c09f4.exe,45056,pe-debug: debug directory (28 B); signature NB10; names dplaysvr.pdb
+data/inbox_picks/from_archive/dplaysvr.d409de2c.exe,36864,pe-debug: debug directory (28 B); signature NB10; names dplaysvr.pdb
+data/inbox_picks/from_archive/dplaysvr.exe,29968,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dplayx.15c56367.dll,245760,pe-debug: debug directory (28 B); signature NB10; names dplayx.pdb
+data/inbox_picks/from_archive/dplayx.dll,218384,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dplayx.f015efbc.dll,231936,pe-debug: debug directory (28 B); signature NB10; names dplayx.pdb
+data/inbox_picks/from_archive/dpmodemx.36be29ae.dll,76800,pe-debug: debug directory (28 B); signature NB10; names dpmodemx.pdb
+data/inbox_picks/from_archive/dpmodemx.3ca18aaa.dll,90112,pe-debug: debug directory (28 B); signature NB10; names dpmodemx.pdb
+data/inbox_picks/from_archive/dpmodemx.dll,76560,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dpnaddr.57ee613a.dll,77824,pe-debug: debug directory (28 B); signature NB10; names dpnaddr.pdb
+data/inbox_picks/from_archive/dpnaddr.dll,90112,pe-debug: debug directory (28 B); signature NB10; names dpnaddr.pdb
+data/inbox_picks/from_archive/dpnet.d2de14b5.dll,225792,pe-debug: debug directory (28 B); signature NB10; names dpnet.pdb
+data/inbox_picks/from_archive/dpnet.dll,237568,pe-debug: debug directory (28 B); signature NB10; names dpnet.pdb
+data/inbox_picks/from_archive/dpnlobby.6dc372fd.dll,89600,pe-debug: debug directory (28 B); signature NB10; names dpnlobby.pdb
+data/inbox_picks/from_archive/dpnlobby.dll,98304,pe-debug: debug directory (28 B); signature NB10; names dpnlobby.pdb
+data/inbox_picks/from_archive/dpnmodem.2ac5b520.dll,147456,pe-debug: debug directory (28 B); signature NB10; names DPNModem.pdb
+data/inbox_picks/from_archive/dpnmodem.dll,159744,pe-debug: debug directory (28 B); signature NB10; names DPNModem.pdb
+data/inbox_picks/from_archive/dpnsvr.exe,86016,pe-debug: debug directory (28 B); signature NB10; names dpnsvr.pdb
+data/inbox_picks/from_archive/dpnsvr.f0c8bd00.exe,80384,pe-debug: debug directory (28 B); signature NB10; names dpnsvr.pdb
+data/inbox_picks/from_archive/dpnwsock.52ac636d.dll,135680,pe-debug: debug directory (28 B); signature NB10; names dpnwsock.pdb
+data/inbox_picks/from_archive/dpnwsock.dll,143360,pe-debug: debug directory (28 B); signature NB10; names dpnwsock.pdb
+data/inbox_picks/from_archive/dpserial.a96ecf6a.dll,91408,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dpvacm.6d6bea83.dll,77824,pe-debug: debug directory (28 B); signature NB10; names DPVACM.pdb
+data/inbox_picks/from_archive/dpvacm.dll,90112,pe-debug: debug directory (28 B); signature NB10; names DPVACM.pdb
+data/inbox_picks/from_archive/dpvhelp.exe,81920,pe-debug: debug directory (28 B); signature NB10; names DPVHELP.pdb
+data/inbox_picks/from_archive/dpvoice.2adf6c30.dll,434176,pe-debug: debug directory (28 B); signature NB10; names DPVOICE.pdb
+data/inbox_picks/from_archive/dpvoice.dll,442368,pe-debug: debug directory (28 B); signature NB10; names DPVOICE.pdb
+data/inbox_picks/from_archive/dpvsetup.5ae2310f.exe,116224,pe-debug: debug directory (28 B); signature NB10; names DPVSETUP.pdb
+data/inbox_picks/from_archive/dpvsetup.exe,122880,pe-debug: debug directory (28 B); signature NB10; names DPVSETUP.pdb
+data/inbox_picks/from_archive/dpvvox.c71cfdf7.dll,175616,pe-debug: debug directory (28 B); signature NB10; names DPVVOX.pdb
+data/inbox_picks/from_archive/dpvvox.dll,184320,pe-debug: debug directory (28 B); signature NB10; names DPVVOX.pdb
+data/inbox_picks/from_archive/dpwsock.e489eaca.dll,42768,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dpwsockx.6cd47bcc.dll,88576,pe-debug: debug directory (28 B); signature NB10; names dpwsockx.pdb
+data/inbox_picks/from_archive/dpwsockx.bac61cee.dll,98304,pe-debug: debug directory (28 B); signature NB10; names dpwsockx.pdb
+data/inbox_picks/from_archive/dpwsockx.dll,65808,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dsdmo.af0b0e64.dll,176128,pe-debug: debug directory (28 B); signature NB10; names dsdmo.pdb
+data/inbox_picks/from_archive/dsdmo.dll,176128,pe-debug: debug directory (28 B); signature NB10; names dsdmo.pdb
+data/inbox_picks/from_archive/dsdmoprp.3abe1dec.dll,480768,pe-debug: debug directory (28 B); signature NB10; names dsdmoprp.pdb
+data/inbox_picks/from_archive/dsdmoprp.dll,478720,pe-debug: debug directory (28 B); signature NB10; names dsdmoprp.pdb
+data/inbox_picks/from_archive/dsound.b927c16b.dll,350208,pe-debug: debug directory (28 B); signature NB10; names dsound.pdb
+data/inbox_picks/from_archive/dsound.eaf6b0b4.dll,399120,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dsound.f81c5b89.dll,474112,pe-debug: debug directory (28 B); signature NB10; names dsound.pdb
+data/inbox_picks/from_archive/dsound3d.2bd18504.dll,1294336,pe-debug: debug directory (28 B); signature NB10; names dsound3d.pdb
+data/inbox_picks/from_archive/dsound3d.77bd3ee6.dll,1339392,pe-debug: debug directory (28 B); signature NB10; names dsound3d.pdb
+data/inbox_picks/from_archive/dsound3d.dll,1320208,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dswave.03d3c901.dll,15872,pe-debug: debug directory (28 B); signature NB10; names dswave.pdb
+data/inbox_picks/from_archive/dswave.dll,15360,pe-debug: debug directory (28 B); signature NB10; names dswave.pdb
+data/inbox_picks/from_archive/dx7vb.78dc91a3.dll,600576,pe-debug: debug directory (28 B); signature NB10; names dx7vb.pdb
+data/inbox_picks/from_archive/dx7vb.dll,605456,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dx7vb.ebb2355a.dll,601088,pe-debug: debug directory (28 B); signature NB10; names dx7vb.pdb
+data/inbox_picks/from_archive/dx8vb.d6f6204c.dll,1069056,pe-debug: debug directory (28 B); signature NB10; names dx8vb.pdb
+data/inbox_picks/from_archive/dx8vb.dll,1069056,pe-debug: debug directory (28 B); signature NB10; names dx8vb.pdb
+data/inbox_picks/from_archive/dxapi.943e5368.sys,10064,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dxapi.sys,2416,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dxdiag.0b4d90d4.exe,1748992,pe-debug: debug directory (28 B); signature NB10; names dxdiag.pdb
+data/inbox_picks/from_archive/dxdiag.16df0a5e.exe,1769472,pe-debug: debug directory (28 B); signature NB10; names dxdiag.pdb
+data/inbox_picks/from_archive/dxdiag.exe,1558288,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dxsetup.exe,322320,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/dxtmsft.dll,359424,pe-debug: debug directory (28 B); signature NB10; names DXTMsft.pdb
+data/inbox_picks/from_archive/dxtrans.dll,199168,pe-debug: debug directory (28 B); signature NB10; names DXTrans.pdb
+data/inbox_picks/from_archive/explorer.exe,169232,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/gameenum.sys,10512,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/gcdef.5ffa275f.dll,528384,pe-debug: debug directory (28 B); signature NB10; names GCDEF.pdb
+data/inbox_picks/from_archive/gcdef.9dbf7379.dll,205312,pe-debug: debug directory (28 B); signature NB10; names GCDEF.pdb
+data/inbox_picks/from_archive/gcdef.dll,525072,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/gchand.dll,6144,pe-debug: debug directory (28 B); signature NB10; names gchand.pdb
+data/inbox_picks/from_archive/hidgame.sys,8880,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/ie4.dll,106368,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ie4batch.exe,10864,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ie4tour.dll,999024,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/ieshwiz.exe,73152,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/inetcomm.dll,351504,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/ipsink.ax,14336,pe-debug: debug directory (28 B); signature NB10; names ipsink.pdb
+data/inbox_picks/from_archive/ipsink.e52069df.ax,14336,pe-debug: debug directory (28 B); signature NB10; names ipsink.pdb
+data/inbox_picks/from_archive/ks.0aef551f.sys,121344,pe-debug: debug directory (28 B); signature NB10; names re\drivers\ksfilter\ks\nt\obj\i386\ks.pdb
+data/inbox_picks/from_archive/ks.sys,117600,pe-debug: debug directory (28 B); signature NB10; names re\drivers\ksfilter\ks\millen\obj\i386\ks.pdb
+data/inbox_picks/from_archive/ks98.sys,117056,pe-debug: debug directory (28 B); signature NB10; names re\drivers\ksfilter\ks\memphis\obj\i386\ks.pdb
+data/inbox_picks/from_archive/ksolay.2b1155c1.ax,11776,pe-debug: debug directory (28 B); signature NB10; names ksolay.pdb
+data/inbox_picks/from_archive/ksolay.ax,11776,pe-debug: debug directory (28 B); signature NB10; names ksolay.pdb
+data/inbox_picks/from_archive/ksproxy.ax,116224,pe-debug: debug directory (28 B); signature NB10; names ksproxy.pdb
+data/inbox_picks/from_archive/ksproxy.d0f2ef30.ax,116736,pe-debug: debug directory (28 B); signature NB10; names ksproxy.pdb
+data/inbox_picks/from_archive/ksse.sys,117056,pe-debug: debug directory (28 B); signature NB10; names re\drivers\ksfilter\ks\win98se\obj\i386\ks.pdb
+data/inbox_picks/from_archive/kstvtune.5bdd36be.ax,52736,pe-debug: debug directory (28 B); signature NB10; names kstvtune.pdb
+data/inbox_picks/from_archive/kstvtune.ax,52736,pe-debug: debug directory (28 B); signature NB10; names kstvtune.pdb
+data/inbox_picks/from_archive/ksuser.40f54774.dll,4096,pe-debug: debug directory (28 B); signature NB10; names ksuser.pdb
+data/inbox_picks/from_archive/ksuser.dll,4096,pe-debug: debug directory (28 B); signature NB10; names ksuser.pdb
+data/inbox_picks/from_archive/kswdmcap.a0d7a1ec.ax,82944,pe-debug: debug directory (28 B); signature NB10; names kswdmcap.pdb
+data/inbox_picks/from_archive/kswdmcap.ax,82432,pe-debug: debug directory (28 B); signature NB10; names kswdmcap.pdb
+data/inbox_picks/from_archive/ksxbar.3115179a.ax,37888,pe-debug: debug directory (28 B); signature NB10; names ksxbar.pdb
+data/inbox_picks/from_archive/ksxbar.ax,38400,pe-debug: debug directory (28 B); signature NB10; names ksxbar.pdb
+data/inbox_picks/from_archive/langchk.exe,10192,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/lmrt.dll,147728,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/mciqtz32.59b6e027.dll,33792,pe-debug: debug directory (28 B); signature NB10; names mciqtz32.pdb
+data/inbox_picks/from_archive/mciqtz32.dll,42256,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/mciqtz32.fbfd2ad3.dll,33792,pe-debug: debug directory (28 B); signature NB10; names mciqtz32.pdb
+data/inbox_picks/from_archive/migrate.dll,61440,pe-debug: debug directory (28 B); signature NB10; names migrate.pdb
+data/inbox_picks/from_archive/mpe.4d866694.sys,13984,pe-debug: debug directory (28 B); signature NB10; names mpe.pdb
+data/inbox_picks/from_archive/mpe.sys,13984,pe-debug: debug directory (28 B); signature NB10; names mpe.pdb
+data/inbox_picks/from_archive/mpg2splt.20187fee.ax,140288,pe-debug: debug directory (28 B); signature NB10; names mpg2splt.pdb
+data/inbox_picks/from_archive/mpg2splt.ax,141312,pe-debug: debug directory (28 B); signature NB10; names mpg2splt.pdb
+data/inbox_picks/from_archive/msdmo.67c22afd.dll,11264,pe-debug: debug directory (28 B); signature NB10; names msdmo.pdb
+data/inbox_picks/from_archive/msdmo.dll,11264,pe-debug: debug directory (28 B); signature NB10; names msdmo.pdb
+data/inbox_picks/from_archive/msdv.536d9b95.sys,55968,pe-debug: debug directory (28 B); signature NB10; names msdv.pdb
+data/inbox_picks/from_archive/msdv.sys,55936,pe-debug: debug directory (28 B); signature NB10; names msdv.pdb
+data/inbox_picks/from_archive/msimn.ce29a049.exe,36176,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/msimnimp.dll,97424,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/msimnui.e2437a5b.dll,1689872,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/mskssrv.c0eb4adb.sys,6400,pe-debug: debug directory (28 B); signature NB10; names mskssrv.pdb
+data/inbox_picks/from_archive/mskssrv.sys,6368,pe-debug: debug directory (28 B); signature NB10; names mskssrv.pdb
+data/inbox_picks/from_archive/msoeacct.dll,221616,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/msoemapi.dll,105232,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/msoert.dll,61072,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/mspclock.7e84a990.sys,4800,pe-debug: debug directory (28 B); signature NB10; names mspclock.pdb
+data/inbox_picks/from_archive/mspclock.sys,4800,pe-debug: debug directory (28 B); signature NB10; names mspclock.pdb
+data/inbox_picks/from_archive/mstee.f5ba9366.sys,4896,pe-debug: debug directory (28 B); signature NB10; names mstee.pdb
+data/inbox_picks/from_archive/mstee.sys,4896,pe-debug: debug directory (28 B); signature NB10; names mstee.pdb
+data/inbox_picks/from_archive/msvcrt.dll,266293,pe-debug: debug directory (84 B); signature NB10; names E:\8397\vc98\self\bin\x86\msvcrt.pdb
+data/inbox_picks/from_archive/mswebdvd.875054a7.dll,374272,pe-debug: debug directory (28 B); signature NB10; names mswebdvd.pdb
+data/inbox_picks/from_archive/mswebdvd.dll,375296,pe-debug: debug directory (28 B); signature NB10; names mswebdvd.pdb
+data/inbox_picks/from_archive/msyuv.dll,14336,pe-debug: debug directory (28 B); signature NB10; names msyuv.pdb
+data/inbox_picks/from_archive/msyuv.ef88a612.dll,14336,pe-debug: debug directory (28 B); signature NB10; names msyuv.pdb
+data/inbox_picks/from_archive/nabtsfec.63d79e82.sys,86016,pe-debug: debug directory (28 B); signature NB10; names nabtsfec.pdb
+data/inbox_picks/from_archive/nabtsfec.sys,86016,pe-debug: debug directory (28 B); signature NB10; names nabtsfec.pdb
+data/inbox_picks/from_archive/ndisip.2f6a799f.sys,7360,pe-debug: debug directory (28 B); signature NB10; names ndisip.pdb
+data/inbox_picks/from_archive/ndisip.sys,7424,pe-debug: debug directory (28 B); signature NB10; names ndisip.pdb
+data/inbox_picks/from_archive/pid.2d730aa0.dll,40960,pe-debug: debug directory (28 B); signature NB10; names pid.pdb
+data/inbox_picks/from_archive/pid.a2320b84.dll,29184,pe-debug: debug directory (28 B); signature NB10; names pid.pdb
+data/inbox_picks/from_archive/pid.dll,26384,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/psisdecd.dll,366080,pe-debug: debug directory (28 B); signature NB10; names psisdecd.pdb
+data/inbox_picks/from_archive/psisdecd.e347b143.dll,365568,pe-debug: debug directory (28 B); signature NB10; names psisdecd.pdb
+data/inbox_picks/from_archive/psisrndr.5d12f5d7.ax,35840,pe-debug: debug directory (28 B); signature NB10; names psisrndr.pdb
+data/inbox_picks/from_archive/psisrndr.ax,35840,pe-debug: debug directory (28 B); signature NB10; names psisrndr.pdb
+data/inbox_picks/from_archive/qasf.dll,165888,pe-debug: debug directory (28 B); signature NB10; names qasf.pdb
+data/inbox_picks/from_archive/qasf.f45d2abc.dll,165888,pe-debug: debug directory (28 B); signature NB10; names qasf.pdb
+data/inbox_picks/from_archive/qcap.dll,248320,pe-debug: debug directory (28 B); signature NB10; names qcap.pdb
+data/inbox_picks/from_archive/qcap.f6138812.dll,247808,pe-debug: debug directory (28 B); signature NB10; names qcap.pdb
+data/inbox_picks/from_archive/qdv.d0776841.dll,272896,pe-debug: debug directory (28 B); signature NB10; names qdv.pdb
+data/inbox_picks/from_archive/qdv.dll,272896,pe-debug: debug directory (28 B); signature NB10; names qdv.pdb
+data/inbox_picks/from_archive/qdvd.4892165e.dll,457728,pe-debug: debug directory (28 B); signature NB10; names qdvd.pdb
+data/inbox_picks/from_archive/qdvd.dll,455168,pe-debug: debug directory (28 B); signature NB10; names qdvd.pdb
+data/inbox_picks/from_archive/qedit.dll,1770496,pe-debug: debug directory (28 B); signature NB10; names qedit.pdb
+data/inbox_picks/from_archive/qedit.e2bbe592.dll,1768448,pe-debug: debug directory (28 B); signature NB10; names qedit.pdb
+data/inbox_picks/from_archive/qedwipes.8868c979.dll,734208,pe-debug: debug directory (28 B); signature NB10; names qedwipes.pdb
+data/inbox_picks/from_archive/qedwipes.dll,734208,pe-debug: debug directory (28 B); signature NB10; names qedwipes.pdb
+data/inbox_picks/from_archive/quartz.dll,1658368,pe-debug: debug directory (28 B); signature NB10; names quartz.pdb
+data/inbox_picks/from_archive/quartz.e56ed8e9.dll,1662976,pe-debug: debug directory (28 B); signature NB10; names quartz.pdb
+data/inbox_picks/from_archive/setupwbv.dll,47824,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/shell32.dll,1385744,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/slip.f3d97574.sys,10016,pe-debug: debug directory (28 B); signature NB10; names slip.pdb
+data/inbox_picks/from_archive/slip.sys,10016,pe-debug: debug directory (28 B); signature NB10; names slip.pdb
+data/inbox_picks/from_archive/stream.1e22d74b.sys,41792,pe-debug: debug directory (28 B); signature NB10; names stream.pdb
+data/inbox_picks/from_archive/stream.sys,41920,pe-debug: debug directory (28 B); signature NB10; names stream.pdb
+data/inbox_picks/from_archive/stream98.sys,42016,pe-debug: debug directory (28 B); signature NB10; names stream.pdb
+data/inbox_picks/from_archive/streamip.0973b9ae.sys,13920,pe-debug: debug directory (28 B); signature NB10; names streamip.pdb
+data/inbox_picks/from_archive/streamip.sys,13664,pe-debug: debug directory (28 B); signature NB10; names streamip.pdb
+data/inbox_picks/from_archive/swenum.7be1e1d2.sys,3456,pe-debug: debug directory (28 B); signature NB10; names swenum.pdb
+data/inbox_picks/from_archive/swenum.sys,3456,pe-debug: debug directory (28 B); signature NB10; names swenum.pdb
+data/inbox_picks/from_archive/swenum98.sys,3584,pe-debug: debug directory (28 B); signature NB10; names swenum.pdb
+data/inbox_picks/from_archive/vbisurf.ax,29696,pe-debug: debug directory (28 B); signature NB10; names vbisurf.pdb
+data/inbox_picks/from_archive/vbisurf.c6320722.ax,30208,pe-debug: debug directory (28 B); signature NB10; names vbisurf.pdb
+data/inbox_picks/from_archive/wabfind.dll,12464,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/wabimp.dll,106752,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/wabmig.exe,40224,pe-debug: debug directory (56 B)
+data/inbox_picks/from_archive/webvw.dll,128784,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/wldap32.dll,90384,pe-debug: debug directory (28 B)
+data/inbox_picks/from_archive/wstcodec.ccf1ca15.sys,18208,pe-debug: debug directory (28 B); signature NB10; names wstcodec.pdb
+data/inbox_picks/from_archive/wstcodec.sys,18208,pe-debug: debug directory (28 B); signature NB10; names wstcodec.pdb
+data/inbox_picks/from_archive/wstdecod.79dd8a34.dll,45568,pe-debug: debug directory (28 B); signature NB10; names wstdecod.pdb
+data/inbox_picks/from_archive/wstdecod.dll,45568,pe-debug: debug directory (28 B); signature NB10; names wstdecod.pdb
+data/inbox_picks/from_archive/r049/ja2source/SMACKW32.LIB,42534,lib
+data/inbox_picks/from_lab/TexTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/inbox_picks/from_lab/mem.dll,361984,pe-debug: debug directory (112 B); signature RSDS; names C:\Users\neo\Documents\projects\memstar\Release\memstar.pdb
+data/inbox_picks/starsiege_tools_v3/pbaedit.exe,237672,pe-debug: debug directory (28 B); signature NB10; names dministrator\Desktop\source\source\pbaedit\Debug\pbaedit.pdb
+data/inbox_picks/starsiege_tools_v3/ppledit.exe,184424,pe-debug: debug directory (28 B); signature NB10; names dministrator\Desktop\source\source\ppledit\Debug\ppledit.pdb
+data/inbox_picks/starsiege_tools_v3/Matilda/Mfc42d.dll,929844,pe-debug: debug directory (28 B); signature NB10; names E:\8268\vc98\mfc\mfc\src\MFC42D.pdb
+data/inbox_picks/starsiege_tools_v3/Matilda/matilda2.exe,634939,pe-debug: debug directory (28 B); signature NB10; names D:\darkstar\Tools\Matilda\Exe\matilda2.pdb ;; path-string: D:\darkstar\Tools\Matilda\Code\Mledit.cpp | D:\darkstar\Tools\Matilda\Code\TEXEditDlg.cpp | D:\darkstar\Tools\Matilda\Code\colorPreviewFrame.cpp (+19)
+data/inbox_picks/starsiege_tools_v3/Matilda/ms2dtsExporter.dll,413788,pe-debug: debug directory (28 B); signature NB10; names HEAD\tools\out.VC6.RELEASE\ms2dtsExporter\ms2dtsExporter.pdb
+data/inbox_picks/starsiege_tools_v3/ZEDTools/Zed.exe,1933364,pe-debug: debug directory (28 B); signature NB10; names D:\darkstar\Tools\zed\Debug\Zed.pdb ;; path-string: D:\darkstar\Tools\zed\3DMWorld.cpp | D:\darkstar\Tools\zed\AsPalMat.cpp | D:\darkstar\Tools\zed\AsgnText.cpp (+68)
+data/patches/out/full_1004_usa/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/added/s1002_1004_oem/files/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/added/s1000_1003_usa/files/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/added/s1002to1003usa/files/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/added/s1000_1004_usa/files/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/added/s1000_1004_uk/files/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
+data/patches/out/full_1003_usa/texTable.exe,125952,path-string: D:\Phoenix\Inc\persist.h | D:\Phoenix\Inc\ts_Material.h | D:\Phoenix\Inc\tvector.h
