@@ -1,0 +1,49 @@
+5e4070   840 GridRender::GridRender             |  | calls: GridEdgeTable
+5e43b8   144 GridRender::~GridRender            |  | calls: ~GridEdgeTable
+5e4448    52 GridRender::setScreenSize          |  | calls:  | MORE STARTS? 5e4460
+5e447c     8 GridRender::setVisibleDistance     |  | calls: 
+5e4484    16                                    |  | calls: 
+5e4494   160                                    |  | calls: 
+5e4534  2432                                    |  | calls: GFXShadeHazeChanged, buildTables, reset, setFarDist, setRasterData
+5e4eb4   760                                    |  | calls: externCheckCache, getBlock
+5e51ac   160                                    |  | calls: getHeight
+5e524c    60                                    |  | calls: getHeight
+5e5288  2976                                    |  | calls: 
+5e5e28   216                                    |  | calls: 
+5e5f00   916                                    |  | calls: 
+5e6294   372                                    |  | calls: prepare
+5e6408  1196                                    |  | calls: 
+5e68b4   124                                    |  | calls: 
+5e6930   128                                    |  | calls:  | MORE STARTS? 5e6948 5e6964
+5e69b0    84                                    |  | calls: 
+5e6a04   840                                    |  | calls: getHeight
+5e6d4c   140                                    |  | calls: 
+5e6dd8   472                                    |  | calls: 
+5e6fb0   256                                    |  | calls: isHeightPinned
+5e70b0   316                                    |  | calls: 
+5e71ec   420                                    |  | calls: 
+5e7390   160                                    |  | calls: 
+5e7430    96                                    |  | calls: 
+5e7490   576                                    |  | calls: getMaterial, isSquarePinned
+5e76d0   320                                    |  | calls: 
+5e7810  1744                                    |  | calls: HandleSetLightMapTer, RegisterTextureCBTer, RegisterTextureTer
+5e7ee0  1432                                    |  | calls: 
+5e8478   364                                    |  | calls: 
+5e85e4    96                                    |  | calls: drawTriangle
+5e8644   332                                    |  | calls: m_asm_cross3, m_asm_dot3 | MORE STARTS? 5e878c
+5e8790   632                                    |  | calls: fillLightMap
+5e8a08   384                                    |  | calls: fillLightMap, findHighResNode
+5e8b88   176                                    |  | calls: 
+5e8c38   172                                    |  | calls: 
+5e8ce4   460                                    |  | calls: 
+5e8eb0   280                                    |  | calls: 
+5e8fc8   256                                    |  | calls: 
+5e90c8    48                                    |  | calls: 
+5e90f8    28                                    |  | calls: 
+5e9114   156                                    |  | calls: 
+5e91b0    48                                    |  | calls: 
+5e91e0    28                                    |  | calls: 
+5e91fc   156                                    |  | calls: 
+5e9298    48                                    |  | calls: 
+5e92c8    28                                    |  | calls: 
+5e92e4   156                                    |  | calls: 
