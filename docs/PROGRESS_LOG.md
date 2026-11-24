@@ -4400,3 +4400,6 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   (Surface_g_626e3c, GFXGlideDevice_628544, lines removed from swaps.txt). The 16 DIFF functions all touch the texture cache: 1.000's is OLDER than both
   Tribes and the June 1999 MSVC build (HandleCacheEntry 0x58 bytes, no tmu[], curPaletteIndex global 0x701910): a retail-shaped glidetx.h/GlideCacheInfo and
   glidetx.cpp are the way in (blockers.csv). fxSetAlphaVertHaze absent in 1.000. p12 (3 exact fns) blocked by data order; part tools in recon/program/tools_glidesfc.
+- **Glide texture cache, step 1 (same session):** `recon/include/glidetx.h` installed from the agent's retail-shaped header (recon/program/tools_glidetx):
+  TextureCache 0x468 (push 0x468 at 0x626da1), no TMU class (a 24-byte data struct tmu[3] at +0x14; methods take the TMU index), TextureCacheEntry 0x24 hash node
+  (name a guess), HandleCacheEntry 0x58 (push 0x58 at 0x62abc5), curPaletteIndex a global at 0x701910; check_state --full passes with it. Step 2 (matching) running.
