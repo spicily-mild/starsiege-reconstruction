@@ -198,6 +198,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `multi_compile.py`: Probe: compile several recon files in ONE bcc32 process, as Dynamix's makefile did, and show the last file's functions.
 - `multi_variants.py`: multi-replacement variants
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
+- `names_census.py`: Census of names (2026-11-24; owner
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.

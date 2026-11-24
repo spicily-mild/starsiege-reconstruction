@@ -4359,3 +4359,10 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `differences_1999.csv`. Only `OpenGL::Surface` (352, retail 348) has no retail-size version. So the exporter and Terrain2 were built
   against header copies of the Starsiege 1.000 era: where a class changed after retail, look in those two PDBs first
   (`type DTSExpo0/vc50.pdb CLASS`). This overturns my earlier sentence that the build "does not give retail's form" for changed classes.
+- **Names found against names missing (owner asked; `scripts/probes/names_census.py`, 2026-11-24).** Functions: 14,861 retail functions,
+  7,852 named (52.8%; confidence >= 90: 368, 50-89: 6,229, under 50: 1,255), 7,009 unnamed = 694 runtime-library functions + 1,538
+  already byte-matched but without a name + 18 functional + 4,759 not started (884 KB). The June 1999 build has 3,331 distinct engine
+  function names: 1,597 are on a retail function already, 1,734 on none yet. Classes (1,285 with RTTI): 141 with a Dynamix debug
+  layout, 276 more defined in the Tribes tree, 10 with the same name and 21 with a similar name in the fork headers, 523 template
+  instances, **314 with no source of member names: 720,024 B of the 1,393,996 B still unstarted** (SimGui::HudMtrCtrl 65.5 KB,
+  ESBasePlugin 49 KB, Flyer 46.7 KB, DatPlugin 39.9 KB, SimGui::HudBaseCtrl 30 KB, SimGui::HudDlgChat 24 KB ...).
