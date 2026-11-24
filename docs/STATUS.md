@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 36th session: R-050 read, V12 tree; snowfall, ScrollCtrl parts; 613 files).**
-Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off. Committed and verified:
+Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off. Verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed, bundled.
 This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
