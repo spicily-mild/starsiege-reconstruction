@@ -4492,3 +4492,11 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   our `rtpatch.py`; Tribes 1.3 exe and `scripts.vol` picked). Intake is the next session's first step.
 - To do from this: names for the 73 node functions from the object's communal symbols (cheap list); `funcdiff.py` marks
   `mov dword ptr [X], 0xffffffff` as differing when it is not (the -1 is taken for an address on one side only).
+- **Handoff of the thirty-eighth session.** `second_tier.py` rerun: recon files 328 functions, 89,393 B; twins 66 functions,
+  3,482 B. The last `--full` pass (614 files) is the committed swaps list; the table rows added after it passed `table_lint.py`
+  (105 tables, 0 bad); the check was not run a third time. Tokens: 58 requests, context 167k at the end (over the 150k mark by the
+  handoff). Two results were large for nothing: a dump of every status row of a range (print counts, not rows) and
+  `grep -i gram tools/swaps.txt` (it matches every `program/` line: anchor the pattern). Not fixed, on the cheap list: the
+  upper-case `.CPP` swaps line, `port_file.py` on an UNPLACED function, funcdiff's false mark on a `-1` store.
+  Exchange: export written (92 files); the check ends `RESULT: 1 ERRORS`, the archive's `picks.csv` newer than its manifest
+  (told to the archive session); L-007 stays open with the class runs.
