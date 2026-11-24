@@ -14,6 +14,8 @@ IMPLEMENT_PERSISTENT(Net::CSDelegate);
 namespace Net
 {
 
+extern bool gInJoinScreen;   // 0x713dd4 (defined with JoinDelegate; GUESS 0.2)
+
 struct Addr
 {
    char address[256];
@@ -68,9 +70,9 @@ void CSDelegate::onReceive(DNet::VC *conn, const char *transportAddress, BYTE *d
    lastReceivedTick = GetTickCount();
    if(conn)
    {
+      // retail 1.000: no null check of the stream
       PacketStream *pStream = (PacketStream *) conn->userData;
-      if(pStream)
-         pStream->handlePacket(data, datalen);
+      pStream->handlePacket(data, datalen);
    }
    else
       onGameInfoPacket(transportAddress, data, datalen);
@@ -80,9 +82,9 @@ void CSDelegate::onReceive(DNet::VC *conn, const char *transportAddress, BYTE *d
 
 void CSDelegate::onNotify(DNet::VC *conn, DWORD notifyKey, bool recvd)
 {
+   // retail 1.000: no null check of the stream
    PacketStream *pStream = (PacketStream *) conn->userData;
-   if(pStream)
-      pStream->handleNotify(notifyKey, recvd);
+   pStream->handleNotify(notifyKey, recvd);
 }
 
 //------------------------------------------------------------------------------
@@ -211,7 +213,9 @@ DNet::Transport *CSDelegate::activate(const char *transportName, int port)
    DNet::Transport * transport = (this->*fp)(transportName, port);
 #else*/
    DNet::Transport *transport = DNet::Session::activate(transportName, port);
-//#endif
+   // retail 1.000: activate itself starts the heartbeat of a server on "IP" (read from retail 0x66c3c0; Tribes has none here)
+   if (isServer && strcmp(transportName, "IP") == 0 && transport && !sendingHeartbeat)
+      sendHeartbeat();
    return transport;
 }
 
@@ -407,118 +411,103 @@ void CSDelegate::processLists()
    unsigned int time = GetTickCount();
 
    // process the ping list
+   // retail 1.000: no seenPings/seenQueries counters and no early break (Tribes has them)
    int i = 0;
-   int seenPings = 0;
    while (i < pingList.size()) {
-      PingEntry &entry = pingList[i];
+      PingEntry *entry = &pingList[i];
       bool sendPacket = false;
-      if (entry.tries == 0) {
+      if (entry->tries == 0) {
          if (open.pings < prefs.maxConcurrentPings) {
             open.pings++;                                   // ping for 1st time
             sendPacket = true;
-            seenPings++;
          }
       }
       else { // we've tried to send this packet before, has it timed out?
-         if (entry.time + prefs.pingTimeoutTime < time) {   // this ping timed out
-            if (entry.tries > prefs.pingRetryCount) {       // no more retrys
+         if (entry->time + prefs.pingTimeoutTime < time) {   // this ping timed out
+            if (entry->tries > prefs.pingRetryCount) {       // no more retrys
                // The user may push another ping request in their serverPingTimeout
                // handler, and pushPingInfoRequest calls processList, resulting in
                // a possible nasty ordering problem.  So delete this entry before 
                // calling serverPingTimeout, to avoid multiple timeout reports for 
                // the same packet
                char szAddress[256];
-               strcpy(szAddress, entry.address);
+               char *src = entry->address;
+               strcpy(szAddress, src);
                Addr a;
-               strcpy(a.address, entry.address); // add it to the timeout list
+               strcpy(a.address, src); // add it to the timeout list
                timedoutList.push_back(a);
-               pingList.erase(&entry);  
+               pingList.erase(entry);  
                open.pings--;
                Console->dbprintf(2, "SimNET: Ping to server %s timed out, no %s retries", szAddress, prefs.pingRetryCount > 0 ? "more" : "");
                serverPingTimeout(szAddress);
                continue;
             }
             else {                                          // retry ping
-               Console->dbprintf(2, "SimNET: Ping to server %s timed out, retrying", entry.address);
+               Console->dbprintf(2, "SimNET: Ping to server %s timed out, retrying", entry->address);
                sendPacket = true;
-               seenPings++;
             }
          } else {
             // Has not timed out...
-            seenPings++;
          }
       }
 
       if (sendPacket) {
          // send the ping it out the door
-         entry.key = queryKey++;
-         send(entry.address, (UInt8 *)&Packet(PingInfoQuery, entry.key, entry.no), Packet::BaseSize);
-         entry.time = GetTickCount();
-         entry.tries++;
-         if (isBroadcastAddress(entry.address)) {
+         entry->key = queryKey++;
+         send(entry->address, (UInt8 *)&Packet(PingInfoQuery, entry->key, entry->no), Packet::BaseSize);
+         entry->time = GetTickCount();
+         entry->tries++;
+         if (isBroadcastAddress(entry->address)) {
             // don't expect broadcasts to come back, they're a one time show
-            Console->dbprintf(2, "SimNET: Broadcasting %s", entry.address);
-            pingList.erase(&entry);
+            Console->dbprintf(2, "SimNET: Broadcasting %s", entry->address);
+            pingList.erase(entry);
             open.pings--;
-            seenPings--;
             continue;
          }
-         Console->dbprintf(2, "SimNET: Pinging server %s (try %d).", entry.address, entry.tries);
+         Console->dbprintf(2, "SimNET: Pinging server %s (try %d).", entry->address, entry->tries);
       }
       i++;
-      if (seenPings == prefs.maxConcurrentPings) {
-         // We won't be sending any more pings, no further need to process...
-         break;
-      }
    }
 
    // if we're done doing pings, we can start requesting info from servers
    if (open.pings == 0) {
       // process the server list
       int i = 0;
-      int seenQueries = 0;
       while (i < gameList.size()) {
-         GameEntry &entry = gameList[i];
+         GameEntry *entry = &gameList[i];
          bool sendPacket = false;
-         if (entry.tries == 0) {
+         if (entry->tries == 0) {
             if (open.requests < prefs.maxConcurrentRequests) {
                open.requests++;           // request info for the 1st time
                sendPacket = true;
-               seenQueries++;
             }
          }
          else { // we've tried to send this packet before, has it timed out?
-            if (entry.time + prefs.requestTimeoutTime < time) {    // info timed out
-               if (entry.tries > prefs.requestRetryCount) {        // no more retrys
-                  Console->dbprintf(2, "SimNET: Info request to server %s timed out, no %s retries", entry.address, prefs.requestRetryCount > 0 ? "more" : "");
-                  serverPingTimeout(entry.address);
-                  gameList.erase(&entry);
+            if (entry->time + prefs.requestTimeoutTime < time) {    // info timed out
+               if (entry->tries > prefs.requestRetryCount) {        // no more retrys
+                  Console->dbprintf(2, "SimNET: Info request to server %s timed out, no %s retries", entry->address, prefs.requestRetryCount > 0 ? "more" : "");
+                  serverPingTimeout(entry->address);
+                  gameList.erase(entry);
                   open.requests--;
                   continue;
                }
                else {                                              // retry request
-                  Console->dbprintf(2, "SimNET: Info request to server %s timed out, retrying", entry.address);
+                  Console->dbprintf(2, "SimNET: Info request to server %s timed out, retrying", entry->address);
                   sendPacket = true;
-                  seenQueries++;
                }
             } else {
                // Has not timed out...
-               seenQueries++;
             }
          }
          
          if (sendPacket) {            
             // send the query it out the door
-            send(entry.address, (UInt8 *)&Packet(GameInfoQuery, queryKey++), Packet::BaseSize);
-            entry.time = GetTickCount();
-            entry.tries++;
-            Console->dbprintf(2, "SimNET: Querying server %s (try %d).", entry.address, entry.tries);
+            send(entry->address, (UInt8 *)&Packet(GameInfoQuery, queryKey++), Packet::BaseSize);
+            entry->time = GetTickCount();
+            entry->tries++;
+            Console->dbprintf(2, "SimNET: Querying server %s (try %d).", entry->address, entry->tries);
          }
          i++;
-         if (seenQueries == prefs.maxConcurrentRequests) {
-            // We won't be sending any more queries, no further need to process...
-            break;
-         }
       }
    }
    
@@ -539,10 +528,11 @@ void CSDelegate::sendHeartbeat()
    sendingHeartbeat = true;
    
    //...unless of course we're not hosting a public game...
-   if (!Console->getBoolVariable("Server::HostPublicGame"))
+   // retail 1.000: a string compare against "FALSE" (Tribes: getBoolVariable)
+   if (!stricmp(Console->getVariable("Server::HostPublicGame"), "FALSE"))
       return;
    
-   Console->executef(1, "checkMasterTranslation");
+   // retail 1.000: no executef("checkMasterTranslation") here (added after 1.000)
    int i = 1;
    for(;;)
    {
@@ -592,7 +582,8 @@ void CSDelegate::onGameInfoPacket(const char *transportAddress, BYTE *data, int 
          if (isServer)
             return;
          // got a ping back from a game server
-         if(!pingList.size())
+         // retail 1.000: also skipped while the join screen is up (byte 0x713dd4, set by JoinDelegate::onAdd/onRemove; name GUESS 0.2, as in joinDelegate.cpp)
+         if(!gInJoinScreen && !pingList.size())
             break; // if the broadcast has timed out, or anything's been cancelled... progress no farther
          PingEntry *pingEntry = findPingEntry(transportAddress, 0);
          if (pingEntry == NULL) {
@@ -601,7 +592,7 @@ void CSDelegate::onGameInfoPacket(const char *transportAddress, BYTE *data, int 
             // if it was already timed out, ignore it.
             for (int i = 0; i < timedoutList.size(); i++)
                if (strcmp(timedoutList[i].address, transportAddress) == 0)
-                  return;
+                  break;   // retail 1.000: break (Tribes: return), so the request is pushed anyway
 
             pushPingInfoRequest(transportAddress);
             
@@ -625,9 +616,7 @@ void CSDelegate::onGameInfoPacket(const char *transportAddress, BYTE *data, int 
          pingList.erase(pingEntry);
          // push this server onto the timedout list, so
          // we don't end up re querying it.
-         Addr a;
-         strcpy(a.address, transportAddress);
-         timedoutList.push_back(a);
+         // retail 1.000: no timedoutList push here (Tribes adds the answering server to the timed-out list)
 
          // dispatch game info
          gotPingInfo(pingInfo);
@@ -695,12 +684,9 @@ void CSDelegate::onGameInfoPacket(const char *transportAddress, BYTE *data, int 
                if (i != packet->packet_num) {
                   // we are already expecting these from the master server, so
                   // they are already open
+                  // retail 1.000: pushPingInfoRequest(transportAddress, i) does the PingEntry work (Tribes builds the entry here)
                   open.pings++;
-                  PingEntry p(transportAddress, i);
-                  p.key = packet->key;
-                  p.time = GetTickCount();
-                  p.tries = 1;
-                  pingList.push_back(p);
+                  pushPingInfoRequest(transportAddress, i);
                }
          }
          else {
@@ -748,18 +734,10 @@ void CSDelegate::onGameInfoPacket(const char *transportAddress, BYTE *data, int 
          while(numServers--)
          {
             translateTransportAddress((char*)data, taBuf);
-            data += *data + 1;
-            bool noPing = FALSE;
-            for (int i = 0; i < timedoutList.size(); i++)
-            {
-               if (strcmp(timedoutList[i].address, taBuf) == 0)
-               {
-                  noPing = TRUE;
-                  break;
-               }
-            }
-            if (! noPing) pushPingInfoRequest(taBuf);
+            // retail 1.000: no timedoutList check here (Tribes skips servers already timed out)
             Console->dbprintf(3, "SimNET: Got server %s from master.", taBuf);
+            pushPingInfoRequest(taBuf);
+            data += *data + 1;
          }
          
          gotMasterServer(transportAddress, name, motd, (packet->packet_num == 1));
@@ -777,6 +755,8 @@ void CSDelegate::pushPingInfoRequest(const char *address, int no)
 {
    char newAddress[256];
 
+   // retail 1.000: every request first forgets the timed-out servers (not in Tribes; effect: timedoutList.size() = 0)
+   timedoutList.clear();
    if(!translateAddress(address, newAddress))
       return;
 
