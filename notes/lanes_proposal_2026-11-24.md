@@ -1,5 +1,6 @@
 # Proposal: lanes that can run at the same time (lead, 2026-11-24; owner asked "ideas to concurrently run work that is cheap or high value")
-NOT an order of work (that is STATUS "Next"); it waits for the owner's answer to question 2. Multi-agent runs need his opt-in.
+ACCEPTED by the owner 2026-11-24 ("We will make sure your recommendations are followed for the next session"): the Recommendation at the end is the
+instruction, written as START HERE in STATUS "Next" (the order lives there; this file explains).
 Figures: next_targets.py / gap_owner.py / class_queue.py / work_coverage.py / blockers.csv as of commit c274a6b.
 
 ## What collides
