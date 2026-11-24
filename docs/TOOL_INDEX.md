@@ -70,7 +70,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `index_source_strings.py`: Index string literals in a C/C++ source tree by enclosing function.
 - `index_verify.py`: Re-read every file of a hash index twice from the disk and compare with the recorded sha256
 - `iscab.py`: Minimal InstallShield cabinet reader (data1.hdr + data1.cab, or a single-file .cab given twice), standard library only.
-- `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system.
+- `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system (logical block 512, 1024 or 2048 B, from the PVD; A-010 2026-11-23).
 - `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
 - `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
@@ -156,6 +156,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `swap_coverage.py`: Bytes of game code/data that come from source in the last integration relink (work/m4/all.log, written by tools/check_state --full).
 - `swap_shift.py`: After a failed integration relink
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
+- `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
@@ -172,6 +173,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `variant_sim.py`: Try several spellings of one snippet and print each variant's similarity to retail at a GIVEN address (for functions that tu_report cannot place
 - `verify_extracted.py`: After unpacking a zip, 7z or rar
 - `verify_matches.py`: Score each named (Class__method) function in the IDA list against the Tribes source function of the same name, using evidence taken from the binary.
+- `vol_hash.py`: Index every Darkstar volume (PVOL / ' VOL') under a folder, with sha256 per member and per volume; read-only.
 - `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py).
 - `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.

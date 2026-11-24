@@ -1398,7 +1398,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x459218,,class:SimExplosionCloud,136,matching,100.0,0,,integration-relink,0
 0x4592a0,ActionCoordinator::onAdd,class:ActionCoordinator,8,matching,100.0,0,,integration-relink,0
 0x4592a8,setConsoleEnabled,class:ActionCoordinator,56,matching,100.0,0,,integration-relink,0
-0x4592e0,,class:ActionCoordinator,28,matching,100.0,0,,integration-relink,0
+0x4592e0,,class:ActionCoordinator,20,matching,100.0,0,,integration-relink,0
+0x4592f4,,class:ActionCoordinator,8,matching,100.0,0,,integration-relink,0
 0x4592fc,,class:ActionCoordinator,444,matching,100.0,0,,integration-relink,0
 0x4594b8,,class:ActionCoordinator,168,matching,100.0,0,,integration-relink,0
 0x459560,,class:ActionCoordinator,496,matching,100.0,0,,integration-relink,0

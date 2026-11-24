@@ -1,6 +1,10 @@
 """Minimal InstallShield cabinet reader (data1.hdr + data1.cab, or a single-file .cab given twice), standard library only.
 Independent implementation of the publicly documented format (as handled by the unshield project).
+Versions 5 and 6+ (v6+: second descriptor table of 0x57-byte entries, 64-bit sizes, MD5 checked on extract; A-010 2026-11-23,
+gate: Field & Stream Trophy Hunting 5, v6). Obfuscated files are deobfuscated; split files (spanning volumes) and entries with offset 0
+(v6 lists the disc's loose files too) are skipped.
 usage: iscab.py <data1.hdr> <data1.cab> list | extract <pattern> <outdir>"""
+import hashlib
 import sys, os, struct, zlib, fnmatch
 
 def u16(b, o): return struct.unpack_from('<H', b, o)[0]
@@ -11,14 +15,20 @@ class Cab:
     def __init__(s, hdr, cab):
         s.h = open(hdr, 'rb').read(); s.cab = open(cab, 'rb')
         assert s.h[:4] == b'ISc(', 'not an InstallShield cabinet header'
-        s.version = u32(s.h, 4)
+        s.version = v = u32(s.h, 4)
+        if v >> 24 == 1: s.major = (v >> 12) & 0xF
+        elif v >> 24 in (2, 4): s.major = (v & 0xFFFF) // 100 if v & 0xFFFF else 0
+        else: s.major = 5
         cdo = u32(s.h, 12); s.cd = cdo
         s.ft_off = cdo + u32(s.h, cdo + 0x0C)
         s.ndirs = u32(s.h, cdo + 0x1C)
         s.nfiles = u32(s.h, cdo + 0x28)
+        s.ft2 = u32(s.h, cdo + 0x2C)
         s.ft = [u32(s.h, s.ft_off + 4 * i) for i in range(s.ndirs + s.nfiles)]
         s.dirs = [cstr(s.h, s.ft_off + s.ft[i]) for i in range(s.ndirs)]
     def files(s):
+        if s.major >= 6:
+            yield from s.files6(); return
         for i in range(s.nfiles):
             p = s.ft_off + s.ft[s.ndirs + i]
             name_off, dir_idx = u32(s.h, p), u32(s.h, p + 4)
@@ -30,21 +40,49 @@ class Cab:
             if p + 18 + 0x18 > len(s.h): continue
             d = s.dirs[dir_idx] if dir_idx < len(s.dirs) else ''
             yield dict(index=i, name=name, dir=d, flags=flags, size=exp, csize=comp, offset=data_off)
+    def files6(s):
+        for i in range(s.nfiles):
+            p = s.ft_off + s.ft2 + i * 0x57
+            if p + 0x57 > len(s.h): break
+            flags = u16(s.h, p)
+            exp, comp, off = struct.unpack_from('<QQQ', s.h, p + 2)
+            md5 = s.h[p + 26:p + 42]
+            name_off, dir_idx = u32(s.h, p + 58), u16(s.h, p + 62)
+            vol = u16(s.h, p + 85)
+            if flags & 8: continue                   # invalid entry
+            try: name = cstr(s.h, s.ft_off + name_off) if name_off else ''
+            except ValueError: continue
+            d = s.dirs[dir_idx] if dir_idx < len(s.dirs) else ''
+            yield dict(index=i, name=name, dir=d, flags=flags, size=exp, csize=comp, offset=off, md5=md5, volume=vol)
+    def raw(s, n, seed):
+        b = s.cab.read(n)
+        if not s.cur['flags'] & 2: return b, seed
+        out = bytearray(len(b))
+        for k, x in enumerate(b):                     # deobfuscation as in unshield
+            y = x ^ 0xD5; y = ((y >> 2) | (y << 6)) & 0xFF
+            out[k] = (y - ((seed + k) % 0x47)) & 0xFF
+        return bytes(out), seed + len(b)
     def read(s, f):
-        s.cab.seek(f['offset'])
+        if f['flags'] & 1: raise ValueError('split file (spans volumes): not handled')
+        if f['offset'] == 0 and f['size']: raise ValueError('no data in the cabinet (offset 0: a loose file on the disc)')
+        s.cab.seek(f['offset']); s.cur = f; seed = 0
         if not f['flags'] & 4:                       # stored
-            return s.cab.read(f['size'])
-        out = bytearray(); left = f['csize']
-        while len(out) < f['size'] and left > 0:
-            n = struct.unpack('<H', s.cab.read(2))[0]; left -= 2 + n
-            chunk = s.cab.read(n)
-            out += zlib.decompressobj(-15).decompress(chunk)
-        return bytes(out[:f['size']])
+            data = s.raw(f['size'], seed)[0]
+        else:
+            out = bytearray(); left = f['csize']
+            while len(out) < f['size'] and left > 0:
+                hb, seed = s.raw(2, seed); n = struct.unpack('<H', hb)[0]; left -= 2 + n
+                chunk, seed = s.raw(n, seed)
+                out += zlib.decompressobj(-15).decompress(chunk)
+            data = bytes(out[:f['size']])
+        if f.get('md5') and any(f['md5']) and hashlib.md5(data).digest() != f['md5']:
+            raise ValueError('MD5 differs from the header')
+        return data
 
 if __name__ == '__main__':
     c = Cab(sys.argv[1], sys.argv[2])
     if sys.argv[3] == 'list':
-        print('version', hex(c.version), 'dirs', c.ndirs, 'files', c.nfiles)
+        print('version', hex(c.version), 'major', c.major, 'dirs', c.ndirs, 'files', c.nfiles)
         for f in c.files():
             if f['name']: print(f"{f['size']:>10} {f['csize']:>10} {f['flags']:#06x} {f['dir']}\\{f['name']}")
     else:
@@ -52,6 +90,10 @@ if __name__ == '__main__':
         for f in c.files():
             full = (f['dir'] + '\\' + f['name']).strip('\\')
             if f['name'] and fnmatch.fnmatch(full.lower(), pat):
-                data = c.read(f); out = os.path.join(od, full.replace('\\', '/'))
+                try: data = c.read(f)
+                except ValueError as e: print('skipped', full, e); continue
+                out = os.path.join(od, full.replace('\\', '/'))
+                if os.path.commonpath([os.path.abspath(out), os.path.abspath(od)]) != os.path.abspath(od):
+                    print('skipped, outside outdir:', full); continue
                 os.makedirs(os.path.dirname(out) or '.', exist_ok=True); open(out, 'wb').write(data)
                 print(len(data), full)

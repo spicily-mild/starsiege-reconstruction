@@ -18,7 +18,7 @@ whole export of 70 files was written into a folder of that name in the repo root
 import sys, os, re, csv, hashlib, glob, shutil, time
 SETS = [  # (for, path or glob, what)
  ('both', 'tables/nightfall_v1.1_members.csv', 'A-008: the 1,005 members of the Nightfall v1.1 Clickteam installer (member, size, sha256; read with cicdec 3.0.1, owner OK 2026-11-23)'),
- ('both', 'tables/nightfall_v1.1_vol_members.tsv', 'A-008: the 10,527 members of its 160 .vol files (your vol_members.tsv columns)'),
+ ('both', 'tables/nightfall_v1.1_vol_members.tsv', 'A-008, A-009: the 10,527 members of its 160 .vol files, with sha256 and vol_sha256 (your vol_members.tsv columns)'),
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
  ('scripting', 'tables/command_handlers_retail.csv', 'command handler cases per plugin, both address sets'),
@@ -70,8 +70,9 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'tables/evidence_builds.csv', 'identification of every exe/dll held: sha256, protocol string, compiler banner, build date strings, classes'),
  ('archive', 'tables/evidence_inbox.csv', 'the same for the files picked from your collection'),
  ('archive', 'tables/build_provenance.csv', 'which of your manifest entries are builds identified here'),
- ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 cabinets'),
- ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
+ ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 and 6 cabinets (A-010: v6, MD5 checked, loose-file entries skipped)'),
+ ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images (A-010: 512-byte logical blocks)'),
+ ('archive', 'scripts/szdd.py', 'A-010: expands Microsoft SZDD .DL_/.EX_ files'), ('archive', 'scripts/vol_hash.py', 'A-009: member and volume sha256 of every Darkstar volume under a folder'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
  ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
 ]
