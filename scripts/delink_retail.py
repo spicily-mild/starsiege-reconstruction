@@ -312,6 +312,55 @@ for k_, (o, pl) in enumerate(swap_args):
             d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
             open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl)
             print('O3b: %s: header literals (%d B, %r) stripped (leading) or blanked (trailing), as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
+    # Two-piece _DATA (docs/DELINK.md "Two-piece _DATA", 2026-11-24): the object's own code fixups into _DATA imply TWO bases, the swaps
+    # line gives one of them (A), and the offsets read with the other (B) all lie below the first offset read with A: the object's
+    # _DATA opens with a piece that retail keeps at B, apart from the rest (netCSDelegate_p2: 8 B at 0x713dd8, before part 1's
+    # literals; its literals from 0x71407f + 8). The piece's bytes must equal retail's at B (outside its fixups) and retail must
+    # relocate exactly its fixup dwords; it is then linked from retail (delinked) and the object refers to it through a new external
+    # (omf_communal.split_data_head); _DATA becomes A + piece length (then the mid-dword device below may widen it).
+    if pl.get('_DATA'):
+        o_ = swap_args[k_][0]; a_ = pl['_DATA']; by_ = collections.defaultdict(set)
+        fx_ = obj_externs.fixups(o_)
+        for f_ in fx_:
+            if f_[0] == '_TEXT' and not f_[2] and f_[3] == 'seg' and f_[4] == '_DATA':
+                by_[struct.unpack_from('<I', pe.read(pl['_TEXT'] + f_[1], 4))[0] - f_[5]].add(f_[5])
+        if len(by_) == 2 and a_ in by_:
+            b_ = next(x for x in by_ if x != a_); P_ = min(by_[a_]); L_ = obj_externs.layout(o_)[0]['_DATA']
+            if max(by_[b_]) < P_:      # the cut: the first offset after the piece's last reference from which the object's bytes up to
+                im_ = _oc.segment_image(o_)          # its first reference to the rest equal retail's there (unreferenced header
+                lo_ = max([max(by_[b_]) + 1] + [f_[1] + 4 for f_ in fx_ if f_[0] == '_DATA' and f_[1] < P_])   # literals go with the rest;
+                ok_ = [p for p in range(lo_, P_ + 1) if im_[p:P_] == pe.read(a_ + p, P_ - p)]   # not inside a pointer of the piece;
+                hd_ = {}                                                        # or the rest opens with header literals (O3b) that retail
+                for p in range(lo_, P_ + 1):                                    # has not there: the 1999 file's one copy is elsewhere
+                    h = 0
+                    while True:
+                        x = next((x for x in _oc.HEADER_LITERALS if im_[p + h:].startswith(x)), None)
+                        if not x: break
+                        h += len(x)
+                    if h and p + h <= P_ and im_[p + h:P_] == pe.read(a_ + p + h, P_ - p - h): hd_[p] = h
+                c_ = sorted(set(ok_) | set(hd_))
+                P_ = min([p for p in c_ if not p & 3] or c_)                    # on a dword when one fits: the piece's last item is no shorter)
+                H_ = 0 if P_ in ok_ else hd_[P_]
+            if max(by_[b_]) < P_ and (b_ + P_ <= a_ or b_ >= a_ + L_):
+                ext_ = '$dh$' + os.path.basename(o)[:-4]
+                r_ = _oc.split_data_head(o_, P_, ext_)
+                if not r_: sys.exit('SWAP FAILED %s: two-piece _DATA (%#x + %d B, rest at %#x) not cut: a public or an explicit displacement in it' % (o, b_, P_, a_))
+                sites_ = {f_[1] for f_ in fx_ if f_[0] == '_DATA' and f_[1] < P_}
+                mk_ = {s + i for s in sites_ for i in range(4)}; rb_ = pe.read(b_, P_)
+                bad_ = [i for i in range(P_) if i not in mk_ and rb_[i] != r_[1][i]]
+                rel_ = {x - b_ for x in pe.relocs_in(b_, b_ + P_)}
+                if bad_ or rel_ != sites_:
+                    sys.exit('SWAP FAILED %s: two-piece _DATA: its %d B piece differs from retail at %#x (bytes at %s; relocations %s, fixups %s)'
+                             % (o, P_, b_, bad_[:8], sorted(rel_), sorted(sites_)))
+                d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
+                open(o2_, 'wb').write(r_[0])
+                if H_:                                                          # header literals that open the rest: as quirk O3b
+                    r2_ = _oc.strip_leading_literals(o2_, pe.read(a_ + P_, 0x1000))
+                    if not r2_ or r2_[1] != im_[P_:P_ + H_]: sys.exit('SWAP FAILED %s: two-piece _DATA: header literals %r after the piece not stripped' % (o, im_[P_:P_ + H_]))
+                    open(o2_, 'wb').write(r2_[0])
+                pl = dict(pl, _DATA=a_ + P_ + H_); swap_args[k_] = (o2_, pl)
+                print('DATAHEAD: %s: _DATA piece [0, %d) linked from retail at %#x (external %s); %sthe rest at %#x' % (os.path.basename(o), P_, b_, ext_,
+                      'header literals %r left out (O3b), ' % im_[P_:P_ + H_] if H_ else '', a_ + P_ + H_))
     # Mid-dword _DATA (docs/HARNESS.md, 2026-11-24): a partial file whose retail literal run starts mid-dword (swaps line _DATA=ADDR with
     # ADDR & 3) or ends mid-dword (the object's trailing zero padding lies on retail's next, delinked, literal). ILINK32 lays every
     # contribution out dword-aligned (a byte-aligned SEGDEF too, measured), so the part is linked from a copy whose _DATA is widened to

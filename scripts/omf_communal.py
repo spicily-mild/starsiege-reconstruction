@@ -380,6 +380,123 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     assert si is not None and k_fix == len(fx) and not hb, (si, k_fix, len(fx))
     return b''.join(out), hb_done, tb
 
+def segment_image(path, seg='_DATA'):
+    """-> bytes of segment SEG of an OMF object as its LEDATA records give them (zero where none does; fixup sites hold the addend)."""
+    import obj_externs
+    L = obj_externs.layout(path)[0].get(seg, 0); img = bytearray(L); lnames = ['']; segnames = ['']
+    for t, b, _ in omf.records(open(path, 'rb').read()):
+        if t == 0x96:
+            j = 0
+            while j < len(b): n = b[j]; lnames.append(b[j + 1:j + 1 + n].decode('latin-1')); j += 1 + n
+        elif t in (0x98, 0x99):
+            j = 1 + (2 if t == 0x98 else 4); ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+        elif t in (0xA0, 0xA1):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = b[j + w:]; img[off:off + len(body)] = body
+    return bytes(img)
+
+def split_data_head(path, P, extname, seg='_DATA'):
+    """Two-piece _DATA (docs/DELINK.md "Two-piece _DATA", 2026-11-24): a partial file whose _DATA opens with a piece of P bytes that
+    retail keeps ELSEWHERE (in the 1999 file it came first, before the literals of an earlier part: netCSDelegate_p2's 8 B static
+    data at 0x713dd8 precedes part 1's literals at 0x713de0, its own literals follow from 0x714087). ILINK32 lays one object's _DATA
+    out as one contribution, so the piece is cut out: its bytes are linked from retail (the delinked neighbour) and the object refers
+    to them through a new external EXTNAME (defined by the delinked part at the piece's retail address). The caller checks the piece's
+    bytes and relocations against retail first. -> (new object bytes, piece bytes) or None. Changes: [0, P) leaves the LEDATA records
+    (with the fixups whose site lies there); fixups targeting SEG below P target EXTNAME instead (the site dword, Borland's target
+    offset, stays: EXTNAME is the piece's start); those at or above P have P taken off the site dword; publics and the SEGDEF length
+    move down by P (the dword padding is kept). Refused when a public lies in the piece or a fixup carries an explicit displacement."""
+    import obj_externs
+    lens, pubs = obj_externs.layout(path)
+    L = lens.get(seg)
+    if not L or P <= 0 or P >= L: return None
+    if any(sn == seg and o < P for sn, o in pubs.values()): return None
+    data = open(path, 'rb').read(); recs = omf.records(data)
+    fx = obj_externs.fixups(path)
+    lnames = ['']; nseg = 0; si = None; ext = 0; img = bytearray(L); segnames = ['']
+    for t, b, _ in recs:
+        if t == 0x96:
+            j = 0
+            while j < len(b): n = b[j]; lnames.append(b[j + 1:j + 1 + n].decode('latin-1')); j += 1 + n
+        elif t in (0x98, 0x99):
+            j = 1 + (2 if t == 0x98 else 4); ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+        elif t == 0x8C:
+            j = 0
+            while j < len(b): n = b[j]; j += 1 + n; _, j = _idx(b, j); ext += 1
+        elif t == 0xB0: ext += len(_comdef_entries(b))
+        elif t in (0xA2, 0xA3):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg: return None            # iterated data in the segment: not handled
+        elif t in (0xA0, 0xA1):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = b[j + w:]; img[off:off + len(body)] = body
+    newext = ext + 1
+    last_ext = max(k for k, (t, b, _) in enumerate(recs) if t in (0x8C, 0xB0))
+    pad = (-(L - P)) % 4 if L % 4 == 0 else 0
+    out = []; k_fix = 0; pend = None; pend_fix = []; segnames2 = ['']; nseg = 0; tthreads = {}
+    def flush():
+        nonlocal pend
+        if pend and pend[0] != 'drop':
+            t, pre, v, off, body = pend[:5]
+            out.append(omf.encode(t, pre + struct.pack('<I' if t == 0xA1 else '<H', off) + bytes(body)))
+        pend = None
+        out.extend(pend_fix); pend_fix.clear()
+    big_ = True
+    for k_rec, (t, b, _) in enumerate(recs):
+        if t in (0x98, 0x99):
+            nseg += 1; w = 2 if t == 0x98 else 4; j = 1 + w
+            ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames2.append(lnames[ni])
+            if lnames[ni] == seg:
+                si = nseg; big_ = t == 0x99; flush(); out.append(omf.encode(t, b[:1] + (L - P + pad).to_bytes(w, 'little') + b[j:])); continue
+        if t in (0xA0, 0xA1):
+            flush()
+            v, j = _idx(b, 0); w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = bytearray(b[j + w:])
+            trim = 0
+            if v == si:
+                if off + len(body) <= P: pend = ['drop', 0, v, off, None, P - off]; continue
+                trim = max(0, P - off); body = body[trim:]; off = max(off, P) - P
+            pend = [t, b[:j], v, off, body, trim]
+            continue
+        if t in (0x9C, 0x9D):
+            new = []
+            for kind, v in omf.fixupp_items(b, t == 0x9D):
+                if kind == 'thread':
+                    b0 = v[0]
+                    if not (b0 >> 6) & 1: tthreads[b0 & 3] = v
+                    new.append((kind, v)); continue
+                f = fx[k_fix]; k_fix += 1
+                m, lt, dofs, fd, frame_d, targ_d, disp = v
+                if pend is None: return None
+                if pend[2] == si:                                           # a site inside the segment itself
+                    if pend[0] == 'drop' or dofs < pend[5]: continue          # in the piece: goes with it
+                    dofs -= pend[5]
+                if f[3] == 'seg' and f[4] == seg:
+                    if disp is not None: return None
+                    body = pend[4]; cur = struct.unpack_from('<I', body, dofs)[0]
+                    if cur < P:                                             # into the piece: the new external, explicit target
+                        fd = (fd & ~0x0b) | 2; targ_d = newext
+                    else: struct.pack_into('<I', body, dofs, cur - P)
+                new.append((kind, (m, lt, dofs, fd, frame_d, targ_d, disp)))
+            (pend_fix if pend else out).append(omf.fixupp_encode(new, t == 0x9D)); continue
+        if t in (0x90, 0x91, 0xB6, 0xB7):
+            flush(); w = 4 if t & 1 else 2
+            g, k = _idx(b, 0); s_, k = _idx(b, k)
+            if s_ == si:
+                nb = bytearray(b[:k])
+                while k < len(b):
+                    n = b[k]; nm = b[k:k + 1 + n]; k += 1 + n; o = int.from_bytes(b[k:k + w], 'little'); k += w
+                    ti, k2 = _idx(b, k); tbb = b[k:k2]; k = k2
+                    nb += nm + (o - P).to_bytes(w, 'little') + tbb
+                out.append(omf.encode(t, bytes(nb))); continue
+            out.append(omf.encode(t, b)); continue
+        if t in (0x8A, 0x8B) and pad: flush(); out.append(omf.ledata(si, L - P, bytes(pad), big=big_))
+        flush(); out.append(omf.encode(t, b))
+        if k_rec == last_ext: out.append(omf.encode(0x8C, omf.name(extname) + omf.index(0)))   # after the last external-defining record
+    flush()
+    assert si is not None and k_fix == len(fx), (si, k_fix, len(fx))
+    return b''.join(out), bytes(img[:P])
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     import obj_externs

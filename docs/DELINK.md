@@ -193,6 +193,31 @@ Run test: the relinked exe reaches the main menu under Wine like retail (2026-11
   drops) and every exported name (3,982): ILINK32 crashes (`Assertion failed: lsegs [seg] at "IMPORT.CPP", line 1565`); without "later"
   (79 drops) tank_p3e's kept descriptor of `TaggedClass<Tank>` came out empty (-104 B; cause not known).
 
+## Two-piece _DATA (2026-11-24, lane A: netCSDelegate_p2, optionsDelegate_p1/p2, staticShape_p3e)
+A partial file's `_DATA` can open with a piece that retail keeps apart from the rest: Borland lays a file's initialised data (file
+and function-local statics, `t` objects) first and its literal pool after, so a part cut out of the middle of a 1999 file owns a few
+statics near the file's data start and literals deep in the pool, with other parts' statics or literals in between. ILINK32 lays one
+object's `_DATA` out as one contribution, so such a part could not swap ("_DATA not a multiple of 4" or "externals resolve to no or
+several").
+Device (`delink_retail.py`, before the mid-dword device; `omf_communal.split_data_head`): when the object's own code fixups into
+`_DATA` imply exactly TWO bases, the swaps line gives one (A, the implied base of the rest, as for any part), and every offset read
+with the other base (B) lies below the first offset read with A, the piece [0, P) is cut out: its bytes are linked from retail (the
+delinked neighbour) and the object refers to them through a new external `$dh$<part>` that the delinked part defines at B. P is the
+first offset after the piece's last reference and fixup site from which the object's bytes equal retail's at A + P (on a dword when
+one fits); when the rest opens with header literals (`.sae` ...) that retail lacks there, they are left out as in O3b. Refused
+(SWAP FAILED, seconds in `--prep-only`) unless the piece equals retail at B outside its fixup sites and retail relocates exactly its
+fixup dwords. `_DATA` becomes A + P (+ the header literals), and the mid-dword device then widens it when it starts or ends mid-dword.
+The log line is `DATAHEAD:`.
+Gate (2026-11-24): fired on none of the 618 swapped lines (the 619-line relink printed one `DATAHEAD`, netCSDelegate_p2's); with
+netCSDelegate_p2 (piece 8 B at 0x713dd8, rest 0x714087), optionsDelegate_p1 (0x538474-0x5399a4; 44 B of tag arrays at 0x6e3d10,
+rest 0x6e3d7c), optionsDelegate_p2 (0x539c88-0x53a068; 64 B at 0x6e3d3c, `.sae` left out, rest 0x6e464a) and staticShape_p3e
+(0x457074-0x4570f0; ssVersion at 0x6ba1fc, `.sae` left out, rest 0x6ba486): 622 files, ALL CHECKS PASSED, +9,644 B. The pointer
+array of optionsDelegate_p2's piece points into the part's own literals: the delinked piece's relocations resolve to them.
+Not covered: a part whose WHOLE `_DATA` lies out of code order (vehCustController_p4b after p8c's, glidesfc 0x626600's after p11's):
+one base only; the same cut with P = L would serve. Two parts whose literals share one dword cannot be two objects (simCameraOrbit
+onAdd + onSimActionEvent around the swapped p2); merged with p2 into one part 0x404fd0-0x4053d4 the relink moved by +456 at 0x404dec
+(cause not found, one try).
+
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by
   unresolved externals)? If not, the libs must be given as explicit object lists.

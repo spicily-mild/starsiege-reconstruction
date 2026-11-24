@@ -68,6 +68,7 @@ recon/program/code/staticShape_p2a.cpp,staticShape_p2a.obj,0x453da4,0x454200,,,1
 recon/program/code/staticShape_p2b.cpp,staticShape_p2b.obj,0x454240,0x454a78,,,1
 recon/program/code/staticShape_p3a.cpp,staticShape_p3a.obj,0x454b74,0x4553b0,,,1
 recon/program/code/staticShape_p3d.cpp,staticShape_p3d.obj,0x456aa8,0x457074,,,1
+recon/program/code/staticShape_p3e.cpp,staticShape_p3e.obj,0x457074,0x4570f0,0x6ba484,0x6ba494,1
 recon/program/code/staticShape_p3c.cpp,staticShape_p3c.obj,0x4570f0,0x457518,,,1
 recon/program/code/staticInterior.cpp,staticInterior.obj,0x457854,0x4587a8,0x6ba62c,0x6ba870,2
 recon/program/code/oneShotScoper_p1.cpp,oneShotScoper_p1.obj,0x4588f0,0x458a40,,,1
@@ -285,6 +286,8 @@ recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2
 recon/program/code/joinDelegate_p2.cpp,joinDelegate_p2.obj,0x535574,0x535b58,,,1
 recon/program/code/joinDelegate_p3.cpp,joinDelegate_p3.obj,0x536da0,0x536eac,,,1
 recon/program/code/joinDelegate_p5.cpp,joinDelegate_p5.obj,0x537aa4,0x537db8,0x6e3938,0x6e39a0,1
+recon/program/code/optionsDelegate_p1.cpp,optionsDelegate_p1.obj,0x538474,0x5399a4,0x6e3d7c,0x6e45dc,2
+recon/program/code/optionsDelegate_p2.cpp,optionsDelegate_p2.obj,0x539c88,0x53a068,0x6e4648,0x6e4714,1
 recon/program/code/optionsDelegate_p3.cpp,optionsDelegate_p3.obj,0x53a164,0x53a190,,,1
 recon/program/code/optionsDelegate_p4.cpp,optionsDelegate_p4.obj,0x53a30c,0x53a35c,0x6e47d8,0x6e47f4,1
 recon/program/code/optionsDelegate_p5.cpp,optionsDelegate_p5.obj,0x53a35c,0x53a824,0x6e47f4,0x6e49f0,1
@@ -438,7 +441,7 @@ recon/terrain/code/grdEdgeTable.cpp,grdEdgeTable.obj,0x5df4b0,0x5e0754,,,1
 recon/terrain/code/grdFile.cpp,grdFile.obj,0x5e0754,0x5e1e44,0x6fd800,0x6fd940,6
 recon/terrain/code/grdHeight.cpp,grdHeight.obj,0x5e1e44,0x5e2498,,,1
 recon/terrain/code/grdHRLM.cpp,grdHRLM.obj,0x5e2498,0x5e3df0,0x6fd940,0x6fd96c,1
-recon/twins/int/code/GridMorph_5e6d4c.cpp,GridMorph_5e6d4c.obj,0x5e6d4c,0x5e6dd8,,,1
+recon/terrain/code/grdRender.cpp,grdRender.obj,0x5e4034,0x5e9380,0x6fd96c,0x6fe0e8,3
 recon/terrain/code/mipBlit.asm,mipBlit.obj,0x5e9380,0x5e93f8,,,2
 recon/terrain/code/viewcone.cpp,viewcone.obj,0x5e93f8,0x5ea0bc,,,1
 recon/landscape/code/LS_terrain.cpp,LS_terrain.obj,0x5ea0bc,0x5ea858,,,1
@@ -572,6 +575,7 @@ recon/dnet/code/loopnet.cpp,loopnet.obj,0x66ab60,0x66b360,0x713a98,0x713bb0,5
 recon/dnet/code/ipxnet.cpp,ipxnet.obj,0x66b360,0x66be68,0x713bb0,0x713dd4,3
 recon/dnet/code/logfile.cpp,logfile.obj,0x66be68,0x66be94,,,1
 recon/sim/code/netCSDelegate_p1.cpp,netCSDelegate_p1.obj,0x66be94,0x66c950,0x713de0,0x713f48,3
+recon/sim/code/netCSDelegate_p2.cpp,netCSDelegate_p2.obj,0x66cf14,0x66db34,0x714084,0x714264,2
 recon/sim/code/netPacketStream.cpp,netPacketStream.obj,0x66deec,0x66f2dc,0x714338,0x71440c,4
 recon/sim/code/netEventManager.cpp,netEventManager.obj,0x66f2dc,0x66fc5c,0x71440c,0x7144e4,4
 recon/sim/code/netGhostManager.cpp,netGhostManager.obj,0x66fc5c,0x67130c,0x7144e4,0x714abc,6

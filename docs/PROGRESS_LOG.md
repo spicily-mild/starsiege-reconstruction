@@ -4570,3 +4570,14 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   `winmm.dll`, `dxwplay.dll`, `glide2x.dll` (135,168 B). Checked by size and name under `data/`: none is held (answered so). Material for
   `docs/AFTER_RECONSTRUCTION.md` (compiled memstar builds against the source we hold), not for the match: to file as R-051 at low
   priority (STATUS item 0); taken in as untrusted data, never run.
+- **2026-11-24, 40th session: Stage 1 of the owner's opted-in multi-agent run (three agents at once).** Lane A (toolchain): two-piece `_DATA`
+  device in `delink_retail.py`/`omf_communal.split_data_head` (DELINK.md "Two-piece _DATA"; fires only when the object's code fixups imply
+  exactly two _DATA bases, the lower piece is linked from retail through `$dh$<part>`); in: netCSDelegate_p2, optionsDelegate_p1, _p2 (the
+  head), staticShape_p3e (processArguments + version, replaces the unswapped p3b); fired on none of the 618 old lines. Not swapped: vehCust
+  p4b, glidesfc 0x626600 (one base: whole _DATA out of code order), simCameraOrbit (merged part moved +456 at 0x404dec). Lane B1 (matcher):
+  grdRender.cpp whole, 41/41 exact (port_file re-run by the lead), 0x5e4034; the twin partial GridMorph_5e6d4c (one function, guessed names)
+  is superseded and commented out in swaps.txt; four differences rows (no cover bitmap, no g_downloadCount, no drawPass return, older
+  gridCreateMipMap at 0x5e3df0; names _defTex/_bitmap guesses). Lane D (sonnet, read-only): bounds for the 14 CUT SHORT? files (five are
+  wrong anchors: gRSfc = gOGLSfc, esfTrail = simMarker, zedSParse = itrinstance static init, session.OLD = DNet, base.cpp anchor = f_base),
+  owners for the 19 BLIND ranges (8,432 B one = simVolumetric front half, 0x65f218 vtable checked), FearPlugin ~53 KB, 39 June-1999 name pairs
+  proposed (not applied). check_state --full: ALL CHECKS PASSED, 622 files, 1,444,080 B matching (52.052%).

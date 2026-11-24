@@ -272,6 +272,7 @@ recon/gfx/code/rn_nontx.asm 63c2e4
 recon/gfx/code/rn_nptex.asm 63c52c 7099c0
 recon/ml/code/m_trig.asm 64f40c 70e950
 recon/ts3/code/ts_fast.asm 602e18
+recon/terrain/code/grdRender.cpp 5e4034 6fd96c
 recon/terrain/code/mipBlit.asm 5e9380
 recon/ml/code/m_sqrt.asm 64f3b8
 recon/ml/code/m_mdiv.asm 64dbe8
@@ -303,7 +304,7 @@ recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
 recon/twins/int/code/GuiButton_4d73ac.cpp 4d73ac
 recon/twins/int/code/GuiCellList_4e7d08.cpp 4e7d08
-recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
+# superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
 recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
 recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
@@ -452,6 +453,7 @@ recon/program/code/staticShape_p2c.cpp 4527d4 6ba3da
 recon/program/code/staticShape_p2a.cpp 453da4
 recon/program/code/staticShape_p2b.cpp 454240
 recon/program/code/staticShape_p3a.cpp 454b74
+recon/program/code/staticShape_p3e.cpp 457074 6ba47d
 recon/program/code/staticShape_p3c.cpp 4570f0
 recon/program/code/staticShape_p3d.cpp 456aa8
 recon/program/code/vehicle_p3a.cpp 47f204
@@ -515,6 +517,8 @@ recon/program/code/playerPacketStream_p2.cpp 419e04
 recon/program/code/playerPacketStream_p3.cpp 41a444
 recon/program/code/playerPacketStream_p4.cpp 41a6b0
 recon/program/code/playerPacketStream_p5.cpp 41ab00 6b7328
+recon/program/code/optionsDelegate_p1.cpp 538474 6e3d50
+recon/program/code/optionsDelegate_p2.cpp 539c88 6e4605
 recon/program/code/optionsDelegate_p3.cpp 53a164
 recon/program/code/optionsDelegate_p4.cpp 53a30c 6e47d8
 recon/program/code/vehCustController_p1.cpp 4eea24
@@ -602,6 +606,7 @@ recon/gfx/code/gglidedev.cpp 625ecc 701860
 recon/core/code/streamio.cpp 56220c
 recon/core/code/persist.cpp 5649a4 6ea14c
 recon/sim/code/netCSDelegate_p1.cpp 66be94 713de0
+recon/sim/code/netCSDelegate_p2.cpp 66cf14 71407f
 recon/gfx/code/glidesfc_p1.cpp 626e3c
 recon/gfx/code/glidesfc_p2.cpp 627ae4
 recon/gfx/code/glidesfc_p3.cpp 627df0

@@ -1,6 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 39th session: 618 files, 50.91% of game code).** `check_state --full`: ALL CHECKS PASSED, 618 files. Committed, bundled.
-This session: mid-dword `_DATA` device (+7,566 B); work-list audit (`work_coverage.py`, WORK_PACKAGES §1.7b; class queue fixed).
+**State (2026-11-24, 40th session: 622 files, 52.02% of game code, ALL CHECKS PASSED).** Stage 1 of the multi-agent run done: lane A two-piece `_DATA` device
+(DELINK.md "Two-piece _DATA"; netCSDelegate_p2, optionsDelegate_p1/_p2, staticShape_p3e in), B1 grdRender whole (41/41; twin GridMorph_5e6d4c retired), D bounds/owners
+(`recon/notes/reports/laneD_2026-11-24.md`, lead spot-checked 3 claims). To rename: optionsDelegate_p2 `SoundManager_g` = Sfx::Manager (name_conflicts).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -8,22 +9,25 @@ File-loss risks come before tokens.
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 617 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 12:44, 618 swapped files): PASS, identical outside .reloc
-- from source: 618 files: 1412401 B = 50.91% of game code, 201389 B = 48.08% of game data from source
-- status table: functions: functional 68, lib 701, matching 8157, unstarted 5938
-- status table: BYTES matching: 1413252 of 2774280 reconstructable (50.941%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 621 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 13:42, 622 swapped files): PASS, identical outside .reloc
+- from source: 622 files: 1443219 B = 52.02% of game code, 206149 B = 49.22% of game data from source
+- status table: functions: functional 68, lib 701, matching 8238, unstarted 5857
+- status table: BYTES matching: 1444080 of 2774280 reconstructable (52.052%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 326 functions, 83812 B; twins (same shape) 64 functions, 2735 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 156, same order as retail: 152
+- reloc pages fully inside recon files 160, same order as retail: 156
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner, 2026-11-24: "We will make sure your recommendations are followed for the next session": his opt-in for this multi-agent run; plan and gates: `recon/notes/lanes_proposal_2026-11-24.md`).** Stage 1, three agents at once: **(A, PK)** `toolchain`: a device for `_DATA` in two pieces or out of order (gate: netCSDelegate_p2 swaps, ALL CHECKS PASSED, fires on none of the 618 lines; two rounds), then retest the literal rows of blockers.csv; **(D, §4a)** one cheapest-model agent, read-only: bounds for the 14 `CUT SHORT?` files and owners for the 19 BLIND ranges (`work_coverage.py`), then the 980 June 1999 names; **(B1, 1a)** `matcher`: grdRender per function (`port_file.py`), NO relink while A edits the delinker. Stage 2 when A is done, five at once (skill `parallel-run`): FearDynamicDataPlugin, gOGLTx, soundFX, Projectile, Turret. The lead briefs, gates, commits BY PATH and re-checks every agent claim.
+**START HERE: Stage 2 of the owner's opted-in run (2026-11-24; plan `recon/notes/lanes_proposal_2026-11-24.md`), five at once, skill `parallel-run`:**
+FearDynamicDataPlugin (laneD: ends near 0x551b74, much less than 17.4 KB: bounds first), gOGLTx (0x62bc50-0x62fae8, ~16 KB), soundFX (from 0x5add34, with Sfx::Manager),
+Projectile, Turret. Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
+Lane A leftovers: vehCust p4b and glidesfc 0x626600 need the cut with P = L (whole _DATA out of code order, ~20 lines); simCameraOrbit merged part moved +456 at 0x404dec (cause open). Lane D: 39 June-1999 name pairs to check and apply. Lead: brief, gate, commit by path, re-check claims.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
