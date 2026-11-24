@@ -50,6 +50,9 @@ Retail function in brackets where the site is mapped; an address without a name 
   import "to add support for custom opengl32.dlls".
 - **Limits and speed:** packet rate caps, vehicle net update caps, `remoteEval` buffers, `server::maxFileSize`, shadow map
   resolution, frame caps of the HUD damage displays, terrain mip detail.
+- **Texture filtering (Nova/memstar `OpenGL.cpp`, snapshot 2026-08-09; owner 2026-11-24 named the Nova 0.5 mipmap changes):** a `glTexParameteri`
+  import hook turns every mipmap min/mag filter into `GL_LINEAR_MIPMAP_LINEAR` (forced trilinear) and the sky overlays' `GL_NEAREST` into `GL_LINEAR`;
+  the engine's own cache (gOGLTx, and Glide's TextureCache with `mipCap` 0x701a7c, `allowSubSampling` 0x701a80) is untouched. Glide side: resolutions only.
 - **What the community rolled back (as useful as the fixes):** uncapped net sync ("Breaks Hercs when they shoot"); the Herc and
   Tank net update caps; a SimVolumetric fix ("causing massive fps loss"; re-enabled in 2025-11); dropping fade-event
   packets ("breaks recording and several other packet related events"); surface texture and bitmap caching; a chunked-bitmap fix.
