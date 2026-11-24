@@ -189,6 +189,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
+- `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `multi_compile.py`: Probe: compile several recon files in ONE bcc32 process, as Dynamix's makefile did, and show the last file's functions.
 - `multi_variants.py`: multi-replacement variants
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")

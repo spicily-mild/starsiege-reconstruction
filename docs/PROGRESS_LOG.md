@@ -4231,3 +4231,19 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   25 changed drop files marked seen; the lab's FINDINGS/RUNS/engine_facts changes were NOT read.
 - My error this session: the first `check_state --full` was started from `work/` and never ran (the wait loop matched itself); run it
   from the project root as STATUS says.
+- **The Tribes game layer compiled with the fork's re-created headers (one sonnet agent, 18 rounds; reproduced by the lead from the
+  pristine export: same score, same summary).** 116 of 205 files of `program/code` compile under Borland 5.02 (5 without the headers,
+  35 on the first pass). The other 89 stop on the fork itself: 89 of its headers are empty (the guard only), the classes and members
+  they would declare are the fork author's unfinished work, and `recon/include/PlayerManager.h` (Starsiege's own class) shadows the
+  fork's. Sweep of retail 1.000 by bytes (`recon/notes/tribes_program_sweep_fork_2026-11-23.log`): 1,242 functions, 445,855 B searched;
+  exact in already matching code 33 (5,706 B: shared inline and engine code), **exact in unstarted code 20 functions, 1,408 B; near 4,
+  354 B**; no hit 1,179 functions, 436,914 B. Leads: `FearMissionPlugin.cpp`, one function of 628 B byte-exact at 0x4aedd0 (the range
+  the split map calls FearPlugin.cpp: Starsiege's mission plugin is its relative); `fearGuiPopUpMenu.cpp` 2 exact in
+  `SimGui::GuiPopUpMenu` (0x4d5ab4, 0x4d5bd8: a relative of the SmackerCtrl kind); `FearGuiMenu`/`FearGuiDialog` near
+  `SimGui::ScrollCtrl`/`MatrixCtrl` 0x5cb0c0-0x5cb1c4 (simGuiScrollCtrl's range); the rest are small shared inlines (0x40193c, 0x44fb90).
+  **What this does and does not show:** no large body of Tribes game code lies byte-identical in retail under other names. It does not
+  show that relatives are rare: the search needs equal member offsets, and the fork's layouts are guesses (and Starsiege's classes
+  differ anyway), so a relative with one moved member scores "no hit". The stronger test is a search that ignores member displacements
+  (a new tool: gate it first on swapped back-ports whose 1999 header differs from Tribes'); not built.
+  Tool: `scripts/probes/fork_headers_bc5.py SRC OUT --patches recon/notes/fork_headers_bc5_patches.txt` (48 patch lines; gate in its
+  docstring). The agent wrote only the script, the patch file and the log; `tribes/` is unchanged.
