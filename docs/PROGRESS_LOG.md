@@ -4392,3 +4392,7 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `typeid(*this).name()` at each lookup and writes the PERS name from the returned `tagName` (guess); `Base::getClassName` has no out-of-line body in 1.000
   and is removed from the recon copy. persist.h changed by the lead (owner's choice: the headers agent is not used lately); four rows in differences_1999.csv.
   The archive's N-006/N-007 first answer: the files it names we already hold (dBdgfx.dll examined before); nothing to answer.
+- **netCSDelegate (same session): part 1 swapped (0x66be94, 27/27 exact; ALL CHECKS PASSED, 589 files, 49.159%).** Part 2 (sendHeartbeat to the end,
+  12/12 exact) does not swap: its _DATA is two pieces (pointers at 0x713dd8, strings from unaligned 0x71407f); a harness question (blockers.csv). processLists
+  at its stop rule (96%, Vector::erase spill). Eight 1999 differences in differences_1999.csv (activate starts the heartbeat; PingInfo/MasterServerList paths;
+  pushPingInfoRequest clears timedoutList; guess `gInJoinScreen` 0.2). Whole-file copy: recon/program/tools_netcsd/.

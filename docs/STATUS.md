@@ -11,11 +11,11 @@ goes to ONE agent (fresh context). A two-minute check runs in the foreground unl
 File-loss risks come before tokens. An agent's token use shows only on the owner's usage page.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 587 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 00:21, 588 swapped files): PASS, identical outside .reloc
-- from source: 588 files: 1360215 B = 49.03% of game code, 194745 B = 46.50% of game data from source
-- status table: functions: functional 68, lib 701, matching 7930, unstarted 6162
-- status table: BYTES matching: 1361048 of 2774280 reconstructable (49.060%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 588 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 00:43, 589 swapped files): PASS, identical outside .reloc
+- from source: 589 files: 1362960 B = 49.13% of game code, 195105 B = 46.58% of game data from source
+- status table: functions: functional 68, lib 701, matching 7957, unstarted 6135
+- status table: BYTES matching: 1363796 of 2774280 reconstructable (49.159%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 295 functions, 82276 B; twins (same shape) 72 functions, 3636 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -34,7 +34,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
-   persist DONE 2026-11-24 (35/35, swapped; lookupClass takes 3 args in retail, getClassName has no body); netCSDelegate 31/39 exact (no June 1999 debug info for it), glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
+   persist DONE 2026-11-24 (35/35, swapped; lookupClass takes 3 args in retail, getClassName has no body); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
    not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
