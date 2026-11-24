@@ -103,7 +103,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `objdis.py`: Disassemble public functions of an OMF object (objdump cannot read Borland objects).
 - `offset_pairs.py`: Where a file's member offsets part from retail
 - `omf.py`: Minimal OMF (Intel/Borland) reader and writer for the delinker (docs/DELINK.md, stage 1).
-- `omf_communal.py`: Remove communal definitions (Borland virtual segments, COMDEF 0xB0) from an OMF object, keeping its references to them.
+- `omf_communal.py`: Remove communal definitions (Borland virtual segments, COMDEF 0xB0) from an OMF object, keeping its references to them. Also the O3/O3b object rewrites and `borrow_data_edges` (mid-dword _DATA of a partial file, HARNESS "Mid-dword _DATA").
 - `omf_smoketest.py`: Stage 1 of docs/DELINK.md
 - `parallel_wrap.py`: Wrap-up of a parallel (multi-agent) run, .claude/skills/parallel-run.
 - `parse_ai_bnet.py`: Parse Starsiege .ai files (extras/AI/*.ai)

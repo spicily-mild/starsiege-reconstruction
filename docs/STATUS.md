@@ -1,8 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 38th session: `gram.cpp` in; 614 files, 50.64% of game code).**
-Machine: WSL2 (`docs/WSL2_SETUP.md`).
-`tools/check_state --full`: ALL CHECKS PASSED, 614 files (2026-11-24), identical to retail outside `.reloc`. Both repos committed, bundled.
-This session: `console/code/gram.cpp` swapped (the yacc parser and 73 AST node functions, 19.8 KB). R-050: **our build ladder is the names lead** (NAMES_WANTED §8).
+**State (2026-11-24, 39th session: no swap change; 614 files, 50.64% of game code).**
+WSL2. Last `check_state --full` PASS at 0f27239; commits since change no build file (not rerun: the agent's edits are in the tree).
+This session: `gap_owner.py`: split_map cut short files that never compiled (grdRender 1,044 -> 21,124 B probable); 12 queue runs (14 KB) are Tribes tails. **In progress:** toolchain agent `midDword` on the mid-dword `_DATA` limit (gate staticShape_p2 5,581 B); its edits (`delink_retail.py`, `omf_communal.py`, recon `staticShape_p1h/p2c`, `vehicle_m3d`) are UNCOMMITTED: keep only after its report and the gate.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -26,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
-   N-010 answer read (R050_FINDINGS §8-9): no new rung; ATR 2.1 = our atr2_19980803. Tribes 1.1/1.3, patches picked, unused. V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
+   N-010 read: no new rung. V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
@@ -55,4 +54,4 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 The other three projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation`, `/home/olli/claude/starsiege-lab` (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
 **Exchange:** four members; `session_start.py` prints the open requests both ways (no list is kept here). Exes may be requested (owner). **Pending owner questions:** none open.
 **Decisions in force that `CLAUDE.md` does not hold (full words: exchange README rules 12-13, PROGRESS_LOG "STATUS paragraphs moved 2026-11-23"):** toolPlugin is `functional`, out of the relink; one writer per run table (the lab); exe questions are answered here from retail 1.000; **the parallel run waits, do not raise it**; guard hooks (they protect the three other projects' folders) change only on his word (a read of a protected path: `.replace()` on the next line); Tribes files before the class order (1a); the class order otherwise stays; IDA Free shelved; third-party readers per tool (cicdec allowed).
-**Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; **confirm R-050 to the archive yourself (you said you would)**; for a Borland `.tds`/`.map` find: `github.com/earthsiege2/ghidra-borland-demangler`; a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`);
+**Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; **confirm R-050 to the archive yourself (you said you would)**; Borland `.tds`/`.map`: `github.com/earthsiege2/ghidra-borland-demangler`; a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`);
