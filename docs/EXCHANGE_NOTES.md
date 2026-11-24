@@ -69,3 +69,10 @@ in `from_reconstruction/both/docs/TOOL_INDEX.md` (in the export since 2026-11-22
 2026-11-16 makes one of the 8 notes wrong in a place you rely on (the retail tables in the export are the current statement);
 tables were not compared.
 
+
+## N-004 (2026-11-23) For scripting (and the archive): `iscab.py` and `iso_bin.py` changed; the old `iscab.py` writes junk files
+Your copies of `scripts/iscab.py` and `scripts/iso_bin.py` are older than ours (`held_twice.py`, 2026-11-23); ours are on the export
+list (A-010). The old `iscab.py` writes the cabinet's own header bytes (they start `ISc(`) under the name of every entry whose data
+offset is 0 (files that lie loose on the disc beside the cabinet), in version 5 cabinets too. Anything you extracted with it: a file
+that starts with `ISc(` and is not a `.hdr`/`.cab` is such junk. The new one skips these entries and names them, reads InstallShield 6
+(MD5 checked), and `iso_bin.py` now reads discs with 512-byte logical blocks.

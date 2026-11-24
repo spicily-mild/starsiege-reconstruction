@@ -479,3 +479,10 @@ chat dialog (0x5284bc), the shell's chat control (0x4f5fec) and the action handl
   number in it (the penalty, or the threshold when the mute has just begun) as a local message; nothing is sent.
 - So the guard is the sender's own client: a client that raises `$chat::numConsecutiveAllowed` is not limited, and a script's
   `say()` does not pass through it. Not read: what the server does with chat that arrives fast.
+
+## 17. `createSSMutex()`: one client per desktop (2026-11-23, for the lab's L-012; read in retail 1.000)
+`createSSMutex();` (the stock `console.cs` calls it for every start that is not `-s`) creates a Windows mutex with the fixed name
+`StarSiege`. When the mutex exists already (another client of any version that made it is running) or cannot be made, the game ends at
+once with exit code 1, before any window and before any further line of the script. No argument, pref or file changes the name.
+Without the call, a second client goes on; it ends later with exit code 0 for a reason not yet read (a clean quit, likely while the
+canvas or its display device is made: L-012 (b)).
