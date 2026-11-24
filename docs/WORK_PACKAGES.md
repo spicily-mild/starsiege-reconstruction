@@ -37,6 +37,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    script had not written): chain the steps with `&&`, never `;`; a table is appended with `csv.writer`, never by `echo`/`cat >>` of
    a hand-made line (`scripts/table_lint.py`, a `check_state` step, fails on a shifted row). A count quoted in a log entry is read
    back from the file.
+   **While an agent works in the same tree, commit by path (`git commit FILES`), never `commit -a`** (2026-11-24: two STATUS trims
+   swept a running agent's untested delinker edits into HEAD; undone the same hour).
 8. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
 
 ## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)

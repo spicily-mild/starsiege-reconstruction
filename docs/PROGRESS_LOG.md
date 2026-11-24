@@ -4516,3 +4516,7 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   7,868, simVolumetric 6,768, dlgIRCChat 5,860 B). `class_queue.py` lists class runs in a Tribes file's chain apart: 12 runs, 14,060 B
   that the Starsiege-only queue held (Sfx::Manager+SoundEvent 6,032 B = Tribes soundFX.cpp; SimGui::Delegate 2,812 B by dlgIRCChat;
   Surface+Glide::Surface 1,848 B by glidesfc). Limit: a file with any part swapped is left out of the credit.
+- **Slip, undone:** two `git commit -am` STATUS trims (cbf6248, 6553679) took the running toolchain agent's untested edits of
+  `scripts/delink_retail.py` and `omf_communal.py` into HEAD; a commit restored the 0f27239 versions in the index (working copies kept
+  for the agent). Rule added to WORK_PACKAGES §1 item 7: commit by path while an agent works. Not rerun this session: `check_state --full`
+  (the agent's edits are in the tree); HEAD's build files equal the last pass 0f27239.
