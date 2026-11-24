@@ -1,0 +1,4 @@
+start setupServerManager__0x402004: exact False, same size True, -S 99.6%, raw 97.1%
+round 1: 12 candidates
+round 2: 25 candidates
+best: (none) -> exact False same size True -S 99.6 raw 97.1 (start -S 99.6 raw 97.1); body in -
