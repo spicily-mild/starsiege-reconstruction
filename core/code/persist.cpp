@@ -81,15 +81,17 @@ void AbstractTaggedClass::linkTag()
 	head = this;
 }
 
+// retail 1.000 (0x564b58): the name is converted first and the converted name is compared. The local and its name are Dynamix's:
+// the June 1999 MSVC debug build still declares `char mangledName[128]` here (unused by then; the 2015 tree comments it out).
 void * AbstractTaggedClass::create( const char *className )
 {
    // search for registered class with this name and, if found
    // use it to create the object:
 
-	// Altimor: unused
-   //char mangledName[AbstractClass::MaxNameSize];
+   char mangledName[AbstractClass::MaxNameSize];
+   convertClassName( className, mangledName );
    for( const AbstractTaggedClass *cur = head; cur; cur = cur->next )
-      if( !stricmp( className, cur->name ) )
+      if( !stricmp( mangledName, cur->name ) )
          return cur->create();
    return 0;
 }
