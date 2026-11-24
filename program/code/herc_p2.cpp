@@ -57,8 +57,8 @@ void Herc::sub_4a298c()
 {
    VehicleDef *d = def;
    sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
-   float r = obj594->shape->radius;
-   Point3F c = obj594->shape->center;
+   float r = obj594->getShape().fRadius;
+   Point3F c = obj594->getShape().fCenter;
    boundingBox.fMin.set(-r, -r, -r);
    boundingBox.fMin += c;
    boundingBox.fMax.set(r, r, r);
