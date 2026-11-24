@@ -597,3 +597,4 @@ recon/simobjects/code/simInterior.cpp 694aac 716fc8
 recon/gfx/code/glidein.cpp 62ad0c 701a84
 recon/gfx/code/gglidedev.cpp 625ecc 701860
 recon/core/code/streamio.cpp 56220c
+recon/core/code/persist.cpp 5649a4 6ea14c

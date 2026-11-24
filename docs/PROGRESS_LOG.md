@@ -4386,3 +4386,9 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   given and the work went on in the same context on the owner's follow-up questions. Open for the next session, in STATUS order: the
   remaining `persist.cpp` functions with the leads above, netCSDelegate, glidesfc partial files, the retail-form TS::Camera and
   TS::Material layouts against our headers, the 980 June names, and R-050's answers as they come.
+- **Thirty-sixth session (2026-11-24): `persist.cpp` swapped (35/35 exact; ALL CHECKS PASSED, 588 files, 49.060%).** One matcher agent with the June 1999
+  leads. Retail: `AbstractTaggedClass::lookupClass` takes (className, int *tag, const char **name), the untagged one (className, const char **name, int user);
+  both convert into `char mangledName[128]` and compare with strcmp. `Base::store` is at 0x56520c (port_file had placed getClassName there), evaluates
+  `typeid(*this).name()` at each lookup and writes the PERS name from the returned `tagName` (guess); `Base::getClassName` has no out-of-line body in 1.000
+  and is removed from the recon copy. persist.h changed by the lead (owner's choice: the headers agent is not used lately); four rows in differences_1999.csv.
+  The archive's N-006/N-007 first answer: the files it names we already hold (dBdgfx.dll examined before); nothing to answer.
