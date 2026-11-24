@@ -82,11 +82,11 @@ void ESShapeInstance::setDetailScaleAll(float scale)
 }
 
 // 0x4bca50
-void ESShapeInstance::selectDetailAll(RenderContext &rc, int minD, int maxD)
+int ESShapeInstance::selectDetailAll(RenderContext &rc, int minD, int maxD)
 {
    for (int i = 0; i < children.size(); i++)
       children[i]->selectDetailAll(rc, minD, maxD);
-   selectDetail(rc, minD, maxD);
+   return selectDetail(rc, minD, maxD);
 }
 
 // 0x4bca9c

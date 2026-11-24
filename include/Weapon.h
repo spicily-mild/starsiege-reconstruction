@@ -15,24 +15,20 @@
 #include "simTagDictionary.h"
 #include "simEv.h"
 #include "inspect.h"
+#include "esShapeInstance.h"
 
 class Weapon;
 class WeaponData;
 
-// retail RTTI: ESShapeInstance 444 B (base TS::ShapeInstance 264 B, vtable 0x6ccb80), ESPluginInstance 496 B (vtable 0x6c79ac,
+// retail RTTI: ESShapeInstance 444 B (esShapeInstance.h, the one definition), ESPluginInstance 496 B (vtable 0x6c79ac,
 // created by Weapon::vfunc_23). Only the TMat3F that ESPluginInstance adds at +0x1bc is known (0x494408 writes it, the
 // constructor 0x4bbf94 / the code in 0x497d98 initialise it to the identity). Names from RTTI, members GUESSES.
-class ESShapeInstance : public TSShapeInstance
-{
-public:
-   char padES[444 - 264];
-   void updateDetail();                  // 0x4bc124 (esShapeInstance.cpp; was the free updateEsPlugin)
-};
 class ESPluginInstance : public ESShapeInstance
 {
 public:
    TMat3F offset;                        // +0x1bc
 };
+typedef char ESPluginInstance_size_check[sizeof(ESPluginInstance) == 496 ? 1 : -1];   // RTTI 496 B
 class WeaponMount;
 
 class Vehicle;
