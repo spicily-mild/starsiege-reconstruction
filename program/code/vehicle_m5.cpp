@@ -205,7 +205,7 @@ TS::ShapeInstance::NodeInstance *Vehicle::sub_4688fc(int part, int idx)
    int n = (*l)[idx];
    if (n < 0)
       return 0;
-   return (TS::ShapeInstance::NodeInstance *)obj594->nodes[n];
+   return obj594->getNode(n);
 }
 
 // 0x468e24 (slot 58, retail name Vehicle::vfunc_58): rotates the given vector by the vehicle's rotation (a copy of it), keeps the result normalised at +0x648 and flags the update

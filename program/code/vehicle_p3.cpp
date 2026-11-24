@@ -18,7 +18,7 @@
 // second flag read tests `flags5d8 & 1` and calls virtual slot 57 with the second flag, setPowered(f2), in the branch that Ghidra prints as the else part); it needs a hand reading of the asm.
 // What the decompilation does show: initial branch (manager == 0): flags5d8 bit 1, byte 0x20d, controlType, vehicleId, ten-bit slot values, count + three flags per weapon (setMember), a string into
 // +0x9c0, an optional list (5-bit count, 7-bit base, 5-bit deltas) into a new int[] at +0x66c; update branch: flags5d4 bits 0x10 and 0x2 and setCloaked(bool) for the third flag (0x20);
-// common: the shape name block (4 bits into +0x428, flag, readString, AimObj::sub_4bc2e8/sub_4bc330/useCurrentMats, `name59c = strnew(name)`), flags5d4 0x800 and 0x40, readIds, ToggledSystem::setActive,
+// common: the shape name block (4 bits into +0x428, flag, readString, ESShapeInstance::setSkinPattern/loadSkin/useCurrentMats, `name59c = strnew(name)`), flags5d4 0x800 and 0x40, readIds, ToggledSystem::setActive,
 // the mode/damage-list part (Vector<int> and Vector<char> with 5-element blocks), readFloat(3) into +0x3a8, the team bits through sub_478d0c, the 5-bit part index and the six scaled signed ints.
 #include "vehicle_p.h"
 #include "bitstream.h"
@@ -139,14 +139,14 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
    if (stream->writeFlag((mask & 2) != 0))
    {
       stream->writeInt(unk428, 4);
-      if (stream->writeFlag(name59c || (obj594 && obj594->sub_4bc6fc())))
+      if (stream->writeFlag(name59c || (obj594 && obj594->hasSkinTexture())))
       {
          if (name59c)
             stream->writeString(name59c);
          else
          {
             char buf[256];
-            obj594->sub_4bc574(buf);
+            obj594->getSkinName(buf);
             stream->writeString(buf);
          }
       }
@@ -373,14 +373,14 @@ Persistent::Base::Error Vehicle::write(StreamIO &sio, int version, int user)
          sio.write((Int8)weapons->getGroup(1)->isMember(i));
          sio.write((Int8)weapons->getGroup(2)->isMember(i));
       }
-      bool hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+      bool hasName = name59c || (obj594 && obj594->hasSkinTexture());
       sio.write(hasName);
       int len;
       if (hasName)
       {
          char buf[256];
-         if (obj594 && obj594->sub_4bc6fc())
-            obj594->sub_4bc574(buf);
+         if (obj594 && obj594->hasSkinTexture())
+            obj594->getSkinName(buf);
          else
             strcpy(buf, name59c);
          len = strlen(buf);

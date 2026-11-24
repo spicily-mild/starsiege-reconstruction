@@ -29,7 +29,7 @@ bool Vehicle::sub_46c930(SimQuery *q)
    {
       r->tm = getTransform();
       if (obj594)
-         r->off = obj594->shape->center;
+         r->off = obj594->getShape().fCenter;
       else
          r->off.set(0, 0, 0);
    }
@@ -39,7 +39,7 @@ bool Vehicle::sub_46c930(SimQuery *q)
       float dt = manager->getCurrentTime() - part69c->t308;
       r->tm.p += part69c->vel194 * dt;
       if (obj594)
-         r->tm.p -= obj594->shape->center;
+         r->tm.p -= obj594->getShape().fCenter;
    }
    else
    {
@@ -47,7 +47,7 @@ bool Vehicle::sub_46c930(SimQuery *q)
       {
          r->tm = xform2;
          if (obj594)
-            r->tm.p -= obj594->shape->center;
+            r->tm.p -= obj594->getShape().fCenter;
       }
       else
          r->tm = getTransform();

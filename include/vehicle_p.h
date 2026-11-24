@@ -201,41 +201,11 @@ public:
 };    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
 
 
-// What Vehicle +0x594 points to (owned; deleted through its virtual destructor). A stub: the flag at +0x44 and one member (0x4bc124). GUESS (0.2).
 struct SeqThread;
 struct ShapeHdr;
-namespace TS { class Shape; }
-class ESShapeInstance   // was AimObj (esshape 2026-11-23: the retail class ESShapeInstance, RTTI)
-{
-public:
-   virtual ~ESShapeInstance();
-   char   pad04[0x24 - 4];
-   Vector<TMat3F> xforms;                // +0x24 (a Vector: its array is at +0x30; the 0x34-byte node transforms indexed by Vehicle +0x5c4; quirk C40, as herc_p.h: Vector::operator[] gives retail's indexing where a raw TMat3F * does not)
-   char   pad34[0x44 - 0x34];
-   char   flag44;                        // +0x44
-   char   pad45[0x54 - 0x45];
-   struct ShapeNode **nodes;             // +0x54 (an array of node pointers, indexed by Vehicle +0x5c4; probably inside a Vector at +0x48)
-   char   pad58[0x70 - 0x58];
-   struct Shape *shape;                  // +0x70 (findNode is a member of it, 0x615ddc)
-   char   pad74[0xa0 - 0x74];
-   TMat3F headXform;                     // +0xa0 (set to identity by the node set-up)
-   char   padd4[0x1b0 - 0xd4];
-   int    numDetails;                    // +0x1b0 (veh6 GUESS 0.3: the number of detail levels the explosion animates)
-   char   pad1b4[0x1bc - 0x1b4];           // tank3: the allocation size 0x1bc is in setVehicleType (operator new 0x1bc)
-   ESShapeInstance(const Resource<TS::Shape> &res, ResourceManager &rm);   // 0x4bbf94 (signature from esShapeInstance.cpp, esshape 2026-11-23; was AimObj(Resource<X> *, ResourceManager *))
-   TMat3F &xformAt(int i) { return xforms[i]; }   // GUESS name (an inline accessor in retail)
-   void   updateDetail();
-   bool   sub_4bc6fc();                  // 0x4bc6fc (vehicle-p3 GUESS 0.2: the object has a name)
-   void   sub_4bc574(char *buf);         // 0x4bc574 (vehicle-p3 GUESS 0.2: copies its name into buf)
-   void   sub_4bc2e8(char *p);           // 0x4bc2e8 (vehicle-p3 GUESS 0.1)
-   void   sub_4bc330(const char *name, ResourceManager *rm);   // 0x4bc330 (GUESS 0.1)
-   void   useCurrentMats();                  // 0x4bc7c4 (GUESS 0.1)
-   int    findSequence(const char *name);   // 0x4bc040 (tank3 GUESS 0.4: the index of a named animation sequence, -1 if none)
-   void   sub_6201d0(struct SeqThread *t);   // 0x6201d0 (veh4 GUESS 0.2: destroys a thread)
-   struct SeqThread *sub_620190();       // 0x620190 (tank3 GUESS 0.3: makes a thread for a sequence)
-   void   sub_61ffec(int n) { ((TS::ShapeInstance *)this)->setDetailLevel(n); }   // 0x61ffec is TS::ShapeInstance::setDetailLevel (swapped ts_shapeInst; GUESS 0.4: AimObj is a shape instance); called with 0 and with the node counter
-};
-typedef ESShapeInstance AimObj;   // the stand-in name the vehicle/staticShape files use
+// The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
+// are mapped to it there).
+#include "esShapeInstance.h"
 // a node transform of the shape instance: the same 13 dwords as a TMat3F, but retail copies it with one `rep movsd`, so it is a plain struct
 struct NodeXform { int flags; float m[9]; float p[3]; };
 struct Shape

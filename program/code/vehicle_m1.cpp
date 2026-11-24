@@ -81,7 +81,7 @@ void Vehicle::sub_4738f4()
          o->sub_45990c(this);
       }
       image->sub_4831bc();
-      for (int i = 0; i < obj594->numDetails; i++)
+      for (int i = 0; i < obj594->collDetail; i++)
          ((TS::ShapeInstance *)obj594)->animateDetail(i);
       int dl = 0;
       TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
@@ -138,7 +138,7 @@ void Vehicle::sub_473b44(int part, SimDamageEvent *ev)
                if (obj9c8.ref)
                {
                   dev.damageValue = ((Obj9c8Target *)obj9c8.ref)->f0c0;
-                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->shape->radius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
+                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->getShape().fRadius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
                }
             }
          }

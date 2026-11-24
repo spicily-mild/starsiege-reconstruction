@@ -66,7 +66,7 @@ void Vehicle::sub_475220(Vehicle *other, const Point3F &hit)
    ev.dir24 -= other->getTransform().p;
    float len2 = ev.dir24.lenf();
    ev.dir24 *= 1.0f / len2;
-   ev.zoff40 = obj594->shape->center.z - other->obj594->shape->center.z;
+   ev.zoff40 = obj594->getShape().fCenter.z - other->obj594->getShape().fCenter.z;
    if (m_dot(ev.dir30, ev.dir24) < 0.0f)
    {
       ev.mass48 = coefficient.mass;
@@ -154,7 +154,7 @@ void Vehicle::sub_4757d4(Obj604 *other, const Point3F *p, char applyDamage)
    delete ev.collisionInfo;
    if (flags714 & 0x800000)
       dmg = 0.5f * dmg;
-   sub_475dc0(p, id, obj594->shape->radius, dmg);
+   sub_475dc0(p, id, obj594->getShape().fRadius, dmg);
    if (plain == 0 || hz == 0 || hz->notBit2())
       setMode(2);
 }
@@ -220,7 +220,7 @@ bool Vehicle::sub_475b18(const SimEvent *e)
       {
          Point3F r, q;
          Point3F tmp;
-         Point3F c = m_mul(obj594->shape->center, getTransform(), &tmp);
+         Point3F c = m_mul(obj594->getShape().fCenter, getTransform(), &tmp);
          q = c;
          q.z += ev->zoff40;
          r = ev->dir24;

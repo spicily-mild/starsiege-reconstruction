@@ -42,14 +42,14 @@ Persistent::Base::Error Vehicle::write(StreamIO &sio, int version, int user)
          sio.write((Int8)weapons->getGroup(1)->isMember(i));
          sio.write((Int8)weapons->getGroup(2)->isMember(i));
       }
-      bool hasName = name59c || (obj594 && obj594->sub_4bc6fc());
+      bool hasName = name59c || (obj594 && obj594->hasSkinTexture());
       sio.write(hasName);
       int len;
       if (hasName)
       {
          char buf[256];
-         if (obj594 && obj594->sub_4bc6fc())
-            obj594->sub_4bc574(buf);
+         if (obj594 && obj594->hasSkinTexture())
+            obj594->getSkinName(buf);
          else
             strcpy(buf, name59c);
          len = strlen(buf);

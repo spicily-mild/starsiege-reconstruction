@@ -55,7 +55,7 @@ void Vehicle::sub_473b44(int part, SimDamageEvent *ev)
                if (obj9c8.ref)
                {
                   dev.damageValue = ((Obj9c8Target *)obj9c8.ref)->f0c0;
-                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->shape->radius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
+                  ssRadiusDamage(&getTransform().p, Point3F(0, 0, 0), ssDamageTable, obj594->getShape().fRadius * 2.0f, coefficient.mass * 0.125f, &dev, id, manager);
                }
             }
          }

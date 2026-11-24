@@ -30,7 +30,7 @@ void Vehicle::sub_4721e4(int part, Box3F *out)
          si = sub518.img48->shape48;
       else
          si = image->unk234;
-      ((TS::ShapeInstance *)si)->animateDetail(si->numDetails);
+      ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
       TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, -1);
       if (node == 0 || node->fObjectList.empty())
       {

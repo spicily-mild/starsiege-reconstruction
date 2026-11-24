@@ -57,7 +57,7 @@ void Vehicle::sub_4757d4(Obj604 *other, const Point3F *p, char applyDamage)
    delete ev.collisionInfo;
    if (flags714 & 0x800000)
       dmg = 0.5f * dmg;
-   sub_475dc0(p, id, obj594->shape->radius, dmg);
+   sub_475dc0(p, id, obj594->getShape().fRadius, dmg);
    if (plain == 0 || hz == 0 || hz->notBit2())
       setMode(2);
 }

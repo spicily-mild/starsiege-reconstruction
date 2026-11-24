@@ -165,7 +165,7 @@ void Vehicle::sub_472688(int part)
    if (def->f180 != 0 && mode == 0)
    {
       int i;
-      int n = obj594->shape->count0c0 - 2;
+      int n = obj594->getShape().fDetails.size() - 2;
       for (i = 0; i < n; i++)
       {
          TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, i);
@@ -173,7 +173,7 @@ void Vehicle::sub_472688(int part)
             TS::PartInstance::putOn(node, false);
       }
       sub_472368(part);
-      obj594->flag44 = 1;
+      obj594->clearThreadOptimizations();   // +0x44 fThreadList.forceListDirty = 1 (esShapeInstance.h)
       if (isFlag5d4_20())
          image->sub_482b60();
    }
@@ -311,7 +311,7 @@ void Vehicle::sub_471f70(int part, Point3F *out, char shapeFrame)
          si = sub518.img48->shape48;
       else
          si = image->unk234;
-      ((TS::ShapeInstance *)si)->animateDetail(si->numDetails);
+      ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
       TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, -1);
       Point3F w;
       if (node == 0 || node->fObjectList.empty())
@@ -372,7 +372,7 @@ void Vehicle::sub_4721e4(int part, Box3F *out)
          si = sub518.img48->shape48;
       else
          si = image->unk234;
-      ((TS::ShapeInstance *)si)->animateDetail(si->numDetails);
+      ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
       TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, -1);
       if (node == 0 || node->fObjectList.empty())
       {
@@ -412,7 +412,7 @@ void Vehicle::sub_472394(int part, const Point3F &at, const Point3F &vel, char w
       ResourceManager *rm;
       if (whole)
          rm = getResourceManager(manager);
-      int n = obj594->shape->count0c0 - 2;
+      int n = obj594->getShape().fDetails.size() - 2;
       if (whole)
       {
          image->sub_4831bc();
@@ -489,7 +489,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
             if (rec)
             {
                if (rec->nodeIdx >= 0)
-                  obj = (TS::ShapeInstance::NodeInstance *)si->nodes[rec->nodeIdx];
+                  obj = si->getNode(rec->nodeIdx);
                if (obj)
                {
                   if (obj->fObjectList.size() - 1 > 0)
@@ -501,7 +501,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
          TS::ShapeInstance::PluginObjectInstance *po = 0;
          if (obj)
          {
-            ((TS::ShapeInstance *)si)->animateDetail(si->numDetails);
+            ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
             TS::ObjectInstance **last = &obj->fObjectList.back();
             po = dynamic_cast<TS::ShapeInstance::PluginObjectInstance *>(*last);
          }
@@ -513,7 +513,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
             Point3F c(box.fMin.x + box.fMax.x, box.fMin.y + box.fMax.y, box.fMin.z + box.fMax.z);
             c *= 0.5f;
             Point3F t1, t2;
-            m_mul(c, ((AimObj *)item)->headXform, &t1);
+            m_mul(c, item->fRootDeltaTransform, &t1);
             m_mul(t1, po->fObjectOffset, &t2);
             m_mul(t2, *obj->fpTransform, out);
          }
