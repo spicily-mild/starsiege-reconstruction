@@ -1,0 +1,6 @@
+start _TextureCache_setCurrentTexture_0x62977c: exact False, same size False, -S 99.6%, raw 93.6%
+round 1: 23 candidates
+  better: split_and  exact False same size True -S 100.0 raw 94.0
+round 2: 65 candidates
+round 3: 66 candidates
+best: split_and -> exact False same size True -S 100.0 raw 94.0 (start -S 99.6 raw 93.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_TextureCache_setCurrentTexture_0x62977c/best.cpp.txt

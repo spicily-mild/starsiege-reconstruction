@@ -143,6 +143,7 @@ namespace Glide
 //----------------------------------------------------------------------------
 
 int CacheUsageCount;
+DWORD curPaletteIndex = 0xFFFFFFFF;
 TextureCache *tCache = NULL;
 HandleCache *hCache = NULL;
 
@@ -168,8 +169,7 @@ Bool Surface::_setPalette(GFXPalette *lpPalette, Int32, Int32, bool)
       return(true);
 
    pPalette = lpPalette;
-   tCache->tmu[0].curPaletteIndex = 0xFFFFFFFF;
-   tCache->tmu[1].curPaletteIndex = 0xFFFFFFFF;
+   curPaletteIndex = 0xFFFFFFFF;
 
    setHazeColor(lpPalette->hazeColor);
 
@@ -183,7 +183,7 @@ Bool Surface::_setPalette(GFXPalette *lpPalette, Int32, Int32, bool)
                           (UInt32(color.peBlue) );
    }
    grTexDownloadTable(0, GR_TEXTABLE_PALETTE, (void *) &t);
-   grTexDownloadTable(1, GR_TEXTABLE_PALETTE, (void *) &t);
+   // retail 1.000: only TMU 0 gets the palette (the Tribes second download to TMU 1 is absent)
    GFXMetrics.numPaletteDLs++;
    return TRUE;
 }
@@ -398,9 +398,8 @@ Surface::create(HWND  hwnd,
    grCullMode(GR_CULL_NEGATIVE);
    grTexFilterMode(0, sg_bilinearFilterMode, sg_bilinearFilterMode);
    grTexMipMapMode(0, GR_MIPMAP_NEAREST, FALSE);
-   grTexClampMode(0, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
+   // retail 1.000: no grTexClampMode(0, WRAP, WRAP) calls here (the Tribes file has two)
    grDepthBufferMode(GR_DEPTHBUFFER_WBUFFER);   // this is a NOP on 3Dfx.
-   grTexClampMode(0, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
 
    CacheUsageCount++;
    if(!tCache) {
@@ -852,13 +851,14 @@ void EmitPolyTwoPass(GFXSurface* surf)
    grTexClampMode(0, GR_TEXTURECLAMP_CLAMP, GR_TEXTURECLAMP_CLAMP);
    grFogColorValue(0xFFFFFFFF);
 
+   Bool ok = tCache->setCurrentTexture(0, (DWORD) ent->lMap, 0);
    int valid = ent->flags & LightMapValid;
-
-   if(!valid || !tCache->tmu[0].setCurrentTexture(ent->lMapInfo, 0xFFFFFFFF, NULL))
+   if(!ok || !valid)
    {
-      tCache->tmu[0].downloadLightMap(ent->lMapInfo, ent->lMap, ent->lmapSize.x, ent->lmapSize.y);
+      tCache->downloadLightMap(ent->lMap, ent->lmapSize.x, ent->lmapSize.y);
       ent->flags |= LightMapValid;
    }
+   tCache->activate(surf, true);
 
    for(i = 0; i < vertexCount; i++)
    {
@@ -878,37 +878,29 @@ void EmitPolyTwoPass(GFXSurface* surf)
    {
       grTexClampMode(0, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
    }
-   GFXPalette *pal = surf->getPalette();
-
-   if (ent->bmp != NULL)
+   if (ent->bmp)
    {
-      GFXBitmap *ebmp = ent->bmp;
-
-      // HACK for true color remapped bmps.
-      if (ebmp->pPalette == NULL) {
-         if (!tCache->tmu[0].setCurrentTexture(ebmp->getGlideCacheInfo(), ebmp->paletteIndex, pal))
-            tCache->tmu[0].downloadBitmap(ebmp, pal, ebmp->getGlideCacheInfo());
-      } else {
-         if (!tCache->tmu[0].setCurrentTexture(ebmp->getGlideCacheInfo(), ebmp->paletteIndex, ebmp->pPalette))
-            tCache->tmu[0].downloadBitmap(ebmp,  ebmp->pPalette, ebmp->getGlideCacheInfo());
-      }
+      DWORD seq = ent->bmp->getSequenceNumber();
+      if (!tCache->setCurrentTexture(0, ent->key, seq))
+         tCache->downloadBitmap(ent->bmp);
    }
    else
    {
       // Callback textures treated slightly differently...
-      if (!tCache->tmu[0].setCurrentTexture(ent->tMapInfo, ent->tMapPaletteIndex, pal))
+      if (!tCache->setCurrentTexture(0, ent->key, 0))
       {
          GFXBitmap bmp;
+         bmp.clearSequenceNumber();
          bmp.height = bmp.stride = bmp.width = ent->size;
          bmp.pBits = tCache->downloadBuffer;
          bmp.pMipBits[0] = bmp.pBits;
          bmp.detailLevels = 1;
          bmp.bitDepth = 8;
          ent->cb(ent->handle, &bmp, 0);
-         ent->tMapPaletteIndex = bmp.paletteIndex;
-         tCache->tmu[0].downloadBitmap(&bmp, pal, ent->tMapInfo);
+         tCache->downloadBitmap(&bmp);
       }
    }
+   tCache->activate(surf, false);
 
    // here's where we should scale this stuff.
    // oh well.
@@ -1008,25 +1000,25 @@ bool hackTextureValid(GFXBitmap::CacheInfo *info, DWORD paletteIndex, GFXPalette
    textureOffset.set(0, 0);
    textureScale.set(256, 256);
 
-   return tCache->tmu[1].setCurrentTexture(*((GFXBitmap::GlideCacheInfo *)info), paletteIndex, pal);
+   return tCache->setCurrentTexture(1, (DWORD) info, info->bitmapSequenceNum);
 }
 
 void hackSetLightmap(GFXBitmap *lm)
 {
-   if(!tCache->tmu[0].setCurrentTexture(lm->getGlideCacheInfo(), 0xFFFFFFFF, NULL))
-      tCache->tmu[0].downloadBitmap(lm, NULL, lm->getGlideCacheInfo());
+   if(!tCache->setCurrentTexture(0, (DWORD) lm, lm->getSequenceNumber()))
+      tCache->downloadBitmap(lm);
 }
 
 void hackDownloadLightmap(GFXBitmap *lm)
 {
-   tCache->tmu[0].flushTexture(lm, NULL, true);
-   if(!tCache->tmu[0].setCurrentTexture(lm->getGlideCacheInfo(), 0xFFFFFFFF, NULL))
-      tCache->tmu[0].downloadBitmap(lm, NULL, lm->getGlideCacheInfo());
+   tCache->flushTexture(lm, NULL, true);
+   if(!tCache->setCurrentTexture(0, (DWORD) lm, lm->getSequenceNumber()))
+      tCache->downloadBitmap(lm);
 }
 
 void hackReloadBitmap(GFXBitmap *lm, GFXPalette *pal)
 {
-   tCache->tmu[1].flushTexture(lm, pal, true);
+   tCache->flushTexture(lm, pal, true);
 }
 
 static UInt16 remapTable[256];
@@ -1081,7 +1073,7 @@ void hackDownloadBitmap(GFXBitmap *bmp, GFXPalette *pal, GFXBitmap::CacheInfo *i
 //      if(trans)
 //         tCache->tmu[1].downloadTranslucentBitmap(bmp, pal, *((GFXBitmap::GlideCacheInfo *)info));
 //      else
-      tCache->tmu[1].downloadBitmap(dl, pal, *((GFXBitmap::GlideCacheInfo *)info));
+      tCache->downloadBitmap(dl);
    }
 }
 
@@ -1159,14 +1151,14 @@ void hackMode(GFXBitmap *lightMap, bool additive, GFXPalette *pal)
    if (lightMap->pPalette != NULL)
       pUsePal = lightMap->pPalette;
 
-   if(!tCache->tmu[0].setCurrentTexture(lightMap->getGlideCacheInfo(), lightMap->paletteIndex, pUsePal ))
+   if(!tCache->setCurrentTexture(0, (DWORD) lightMap, lightMap->getSequenceNumber()))
    {
       // tmu 0 - if it's 8-bit, it's translucent (water map)
       GFXBitmap *dl = lightMap;
       if(lightMap->bitDepth == 8)
-         tCache->tmu[0].downloadTranslucentBitmap(dl, pal, lightMap->getGlideCacheInfo());
+         tCache->downloadTranslucentBitmap(dl, pal);
       else
-         tCache->tmu[0].downloadBitmap(dl, NULL, lightMap->getGlideCacheInfo());
+         tCache->downloadBitmap(dl);
    }
    curFillMode = -1;
 
@@ -1205,19 +1197,16 @@ void hackMode(GFXBitmap *lightMap, bool additive, GFXPalette *pal)
 void EmitPoly(GFXSurface* surf)
 {
    GFXBitmap *tx = (GFXBitmap *) newTexture;
-   GFXPalette *pal = surf->getPalette();
-   if(newTexture)
+   if(tx)
    {
-      if (tx->pPalette != NULL)
-         pal = tx->pPalette;
-
-      if(!tCache->tmu[0].setCurrentTexture(tx->getGlideCacheInfo(), tx->paletteIndex, pal))
+      if(!tCache->setCurrentTexture(0, (DWORD) newTexture, tx->getSequenceNumber()))
       {
          if(curAlphaSource == GFX_ALPHA_TEXTURE /* || curAlphaSource == GFX_ALPHA_TEXVERTEX*/)
-            tCache->tmu[0].downloadTranslucentBitmap(tx, pal, tx->getGlideCacheInfo());
+            tCache->downloadTranslucentBitmap((GFXBitmap *) newTexture, surf->getPalette());
          else
-            tCache->tmu[0].downloadBitmap(tx, pal, tx->getGlideCacheInfo());
+            tCache->downloadBitmap((GFXBitmap *) newTexture);
       }
+      tCache->activate(surf, false);
       newTexture = NULL;
    }
 
@@ -1282,41 +1271,38 @@ void EmitPoly2pDualTMU(GFXSurface *surf)
    if(!ent->clamp)
       grTexClampMode(0, GR_TEXTURECLAMP_WRAP, GR_TEXTURECLAMP_WRAP);
 
+   Bool ok = tCache->setCurrentTexture(1, (DWORD) ent->lMap, 0);
    int valid = ent->flags & LightMapValid;
-   if(!valid || !tCache->tmu[1].setCurrentTexture(ent->lMapInfo, 0xFFFFFFFF, NULL))
+   if(!ok || !valid)
    {
-      tCache->tmu[1].downloadLightMap(ent->lMapInfo, ent->lMap, ent->lmapSize.x, ent->lmapSize.y);
+      tCache->downloadLightMap(ent->lMap, ent->lmapSize.x, ent->lmapSize.y);
       ent->flags |= LightMapValid;
    }
-   GFXPalette *pal = surf->getPalette();
+   tCache->activate(surf, true);
 
-   if (ent->bmp != NULL)
+   if (ent->bmp)
    {
-      GFXBitmap *ebmp = ent->bmp;
-      if (ebmp->pPalette != NULL) {
-         if (!tCache->tmu[0].setCurrentTexture(ebmp->getGlideCacheInfo(), ebmp->paletteIndex, ebmp->pPalette))
-            tCache->tmu[0].downloadBitmap(ebmp, ebmp->pPalette, ebmp->getGlideCacheInfo());
-      } else {
-         if (!tCache->tmu[0].setCurrentTexture(ebmp->getGlideCacheInfo(), ebmp->paletteIndex, pal))
-            tCache->tmu[0].downloadBitmap(ebmp, pal, ebmp->getGlideCacheInfo());
-      }
+      DWORD seq = ent->bmp->getSequenceNumber();
+      if (!tCache->setCurrentTexture(0, ent->key, seq))
+         tCache->downloadBitmap(ent->bmp);
    }
    else
    {
       // Callback textures treated slightly differently...
-      if (!tCache->tmu[0].setCurrentTexture(ent->tMapInfo, ent->tMapPaletteIndex, pal))
+      if (!tCache->setCurrentTexture(0, ent->key, 0))
       {
          GFXBitmap bmp;
+         bmp.clearSequenceNumber();
          bmp.height = bmp.stride = bmp.width = ent->size;
          bmp.pBits = tCache->downloadBuffer;
          bmp.pMipBits[0] = bmp.pBits;
          bmp.detailLevels = 1;
          bmp.bitDepth = 8;
          ent->cb(ent->handle, &bmp, 0);
-         ent->tMapPaletteIndex = bmp.paletteIndex;
-         tCache->tmu[0].downloadBitmap(&bmp, pal, ent->tMapInfo);
+         tCache->downloadBitmap(&bmp);
       }
    }
+   tCache->activate(surf, false);
    grDrawPolygonVertexList(vertexCount, verts);
    
    if(!ent->clamp)
@@ -1676,7 +1662,6 @@ RegisterTexture(GFXSurface*      /*io_pSfc*/,
    ent->size   = 0;
    ent->bmp    = (GFXBitmap *) tex;
    ent->lMap   = map;
-   ent->lMapInfo.driverSeqCount = 0xFFFFFFFF;
    
    ent->flags  = 0;
 
@@ -1736,8 +1721,6 @@ RegisterTextureCB(GFXSurface*      /*io_pSfc*/,
    ent->size   = csizeX;
    ent->lMap   = map;
    ent->flags  = 0;
-   ent->lMapInfo.driverSeqCount = 0xFFFFFFFF;
-   ent->tMapInfo.driverSeqCount = 0xFFFFFFFF;
 
    ent->coordScale.set(256.0, 256.0);
    ent->coordTrans.set(0, 0);
@@ -1864,8 +1847,7 @@ DrawLine2d(GFXSurface*    io_pSurface,
    grColorCombine(GR_COMBINE_FUNCTION_BLEND_OTHER, GR_COMBINE_FACTOR_ONE,
                   GR_COMBINE_LOCAL_NONE, GR_COMBINE_OTHER_CONSTANT, FALSE);
 
-   cur = verts;
-
+   // retail 1.000: no `cur = verts;` here (cur is not reset)
    cur->x = start.x + .5f;
    cur->y = start.y + .5f;
    cur->oow = 1.0f;
@@ -1954,19 +1936,14 @@ void bitmapDraw(GFXSurface*      io_pSfc,
    textureOffset.set(offset, offset);
    textureScale.set(scale,scale);
 
-   GFXBitmap *pbmp = (GFXBitmap *) in_pBM;
-   GFXPalette *palette = io_pSfc->getPalette();
-   if (pbmp->pPalette != NULL)
-      palette = pbmp->pPalette;
-
-   if(!tCache->tmu[0].setCurrentTexture(pbmp->getGlideCacheInfo(), pbmp->paletteIndex, palette))
+   if(!tCache->setCurrentTexture(0, (DWORD) in_pBM, in_pBM->getSequenceNumber()))
    {
       allowSubSampling = false;
       if(wpow == in_pBM->getWidth() && hpow == in_pBM->getHeight()) {
          if ((in_pBM->attribute & BMA_TRANSLUCENT) == 0)
-            tCache->tmu[0].downloadBitmap(pbmp, palette, pbmp->getGlideCacheInfo());
+            tCache->downloadBitmap((GFXBitmap *) in_pBM);
          else
-            tCache->tmu[0].downloadTranslucentBitmap(pbmp, palette, pbmp->getGlideCacheInfo());
+            tCache->downloadTranslucentBitmap((GFXBitmap *) in_pBM, io_pSfc->getPalette());
       } else {
          GFXBitmap bmp;
          bmp.height = hpow;
@@ -1988,12 +1965,13 @@ void bitmapDraw(GFXSurface*      io_pSfc,
          }
 
          if ((in_pBM->attribute & BMA_TRANSLUCENT) == 0)
-            tCache->tmu[0].downloadBitmap(&bmp, palette, pbmp->getGlideCacheInfo());
+            tCache->downloadBitmap(&bmp);
          else
-            tCache->tmu[0].downloadTranslucentBitmap(&bmp, io_pSfc->getPalette(), pbmp->getGlideCacheInfo());
+            tCache->downloadTranslucentBitmap(&bmp, io_pSfc->getPalette());
       }
       allowSubSampling = true;
    }
+   tCache->activate(io_pSfc, false);
    curFillMode = GFX_FILL_TEXTURE;
    grColorCombine(GR_COMBINE_FUNCTION_SCALE_OTHER, GR_COMBINE_FACTOR_ONE,
       GR_COMBINE_LOCAL_NONE, GR_COMBINE_OTHER_TEXTURE, FXFALSE);
@@ -2118,9 +2096,6 @@ DrawBitmap2d_f(GFXSurface*      io_pSurface,
                const Point2I*   in_at,
                GFXFlipFlag      in_flip)
 {
-   cur = verts;
-   curTex = texCoords;
-   vertexCount = 0;
 
    if(!setupBitmapPoints(io_pSurface,
                          in_at->x, in_at->y,
@@ -2161,9 +2136,6 @@ DrawBitmap2d_rf(GFXSurface*      io_pSurface,
                 const Point2I*   in_at,
                 GFXFlipFlag      in_flip)
 {
-   cur = verts;
-   curTex = texCoords;
-   vertexCount = 0;
 
    if(!setupBitmapPoints(io_pSurface,
                          in_at->x, in_at->y,
@@ -2205,9 +2177,6 @@ DrawBitmap2d_sf(GFXSurface*      io_pSurface,
                 const Point2I*   in_stretch,
                 GFXFlipFlag      in_flip)
 {
-   cur = verts;
-   curTex = texCoords;
-   vertexCount = 0;
 
    if(!setupBitmapPoints(io_pSurface,
                          in_at->x, in_at->y,
@@ -2247,7 +2216,7 @@ FlushTexture(GFXSurface*      io_pSurface,
              const GFXBitmap* in_pTexture,
              const bool       in_reload)
 {
-   tCache->tmu[0].flushTexture((GFXBitmap *) in_pTexture, io_pSurface->getPalette(), in_reload);
+   tCache->flushTexture((GFXBitmap *) in_pTexture, io_pSurface->getPalette(), in_reload);
 }
 
 void
@@ -2304,13 +2273,14 @@ hackDrawPoints(GFXSurface*      io_pSurface,
    if (pBitmap->pPalette != NULL)
       pal = pBitmap->pPalette;
 
-   if(!tCache->tmu[0].setCurrentTexture(pBitmap->getGlideCacheInfo(), pBitmap->paletteIndex, pal))
+   if(!tCache->setCurrentTexture(0, (DWORD) pBitmap, pBitmap->getSequenceNumber()))
    {
       if(pBitmap->attribute & BMA_TRANSLUCENT)
-         tCache->tmu[0].downloadTranslucentBitmap(pBitmap, pal, pBitmap->getGlideCacheInfo());
+         tCache->downloadTranslucentBitmap(pBitmap, pal);
       else
-         tCache->tmu[0].downloadBitmap(pBitmap, pal, pBitmap->getGlideCacheInfo());
+         tCache->downloadBitmap(pBitmap);
    }
+   tCache->activate(io_pSurface, false);
 
    if ((pBitmap->attribute & BMA_ADDITIVE) != 0) {
       grAlphaCombine(GR_COMBINE_FUNCTION_LOCAL,

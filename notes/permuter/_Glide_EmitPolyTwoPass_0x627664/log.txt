@@ -1,0 +1,4 @@
+start _Glide_EmitPolyTwoPass_0x627664: exact False, same size True, -S 99.3%, raw 98.3%
+round 1: 57 candidates
+round 2: 165 candidates
+round 3: 162 candidates

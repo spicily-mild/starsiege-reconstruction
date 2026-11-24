@@ -1,0 +1,37 @@
+#include <stdlib.h>
+#include "fn_all.h"
+#include "g_pal.h"
+#include "g_bitmap.h"
+#include "p_txcach.h"
+
+#define __MSC__
+#define DYNAHEADER
+#include "glide.h"
+#include "glidetx.h"
+#include "gfxmetrics.h"
+#include "g_surfac.h"
+
+int NearestPow(int);
+namespace Glide 
+{
+
+// global mip level cap... if this is set lower than 9, 
+// the highest details of textures don't get downloaded and/or
+// textures are subsampled on download.
+
+extern TextureCache *tCache;
+int mipCap = 9;
+bool allowSubSampling = true;
+static DWORD curTexSeqCount = 1;
+//----------------------------------------------------------------------------
+
+int CountBits(int in_val)
+{
+	int ret = 0;
+	while(in_val)
+	{
+		ret++;
+		in_val >>= 1;		
+	}
+	return ret;
+}

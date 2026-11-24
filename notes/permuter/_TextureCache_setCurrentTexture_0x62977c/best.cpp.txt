@@ -1,0 +1,32 @@
+{
+   TextureCacheEntry *last = tmu[curTMU = tmuId].lastEntry;
+   curEntry = last;
+   if (last) if (curEntry->key == key && curEntry->seq == seq)
+   {
+      changed = false;
+      return true;
+   }
+   changed = true;
+   int index = (key >> 2) % tableSize;
+   curEntry = tmu[curTMU].entryTable[index];
+   while(curEntry)
+   {
+      if(curEntry->key == key && curEntry->seq == seq)
+         break;
+      curEntry = curEntry->next;
+   }
+   if(!curEntry)
+   {
+      curEntry = new TextureCacheEntry;
+      curEntry->key = key;
+      curEntry->seq = seq;
+      curEntry->next = tmu[curTMU].entryTable[index];
+      tmu[curTMU].entryTable[index] = curEntry;
+      tmu[curTMU].lastEntry = curEntry;
+      return false;
+   }
+   tmu[curTMU].lastEntry = curEntry;
+   return curEntry->wrapCount == tmu[curTMU].wrapCount ||
+      (curEntry->wrapCount == tmu[curTMU].wrapCount - 1 &&
+       curEntry->texAddress > tmu[curTMU].curTexAddress);
+}

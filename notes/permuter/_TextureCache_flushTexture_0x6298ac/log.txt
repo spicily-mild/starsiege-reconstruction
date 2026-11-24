@@ -1,0 +1,11 @@
+start _TextureCache_flushTexture_0x6298ac: exact False, same size False, -S 98.0%, raw 62.7%
+round 1: 131 candidates
+  better: hoist_decl  exact False same size False -S 98.0 raw 66.2
+  better: hoist_decl  exact False same size False -S 98.0 raw 67.9
+  better: inline_var  exact False same size False -S 98.2 raw 79.0
+  better: for_init  exact False same size False -S 98.5 raw 63.2
+  better: name_cond  exact False same size True -S 97.6 raw 69.3
+round 2: 393 candidates
+  better: name_cond+for_init  exact False same size True -S 98.1 raw 69.8
+round 3: 404 candidates
+best: name_cond+for_init -> exact False same size True -S 98.1 raw 69.8 (start -S 98.0 raw 62.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_TextureCache_flushTexture_0x6298ac/best.cpp.txt
