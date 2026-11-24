@@ -1,7 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 39th session: no swap change; 614 files, 50.64% of game code).**
-WSL2. Last `check_state --full` PASS at 0f27239; commits since change no build file (not rerun: the agent's edits are in the tree).
-This session: `gap_owner.py`: split_map cut short files that never compiled (grdRender 1,044 -> 21,124 B probable); 12 queue runs (14 KB) are Tribes tails. **In progress:** toolchain agent `midDword` on the mid-dword `_DATA` limit (gate staticShape_p2 5,581 B); its edits (`delink_retail.py`, `omf_communal.py`, recon `staticShape_p1h/p2c`, `vehicle_m3d`) are UNCOMMITTED: keep only after its report and the gate.
+**State (2026-11-24, 39th session: 618 files, 50.91% of game code).** `check_state --full`: ALL CHECKS PASSED, 618 files (2026-11-24). Both repos committed, bundled.
+This session: mid-dword `_DATA` device (toolchain agent; HARNESS "Mid-dword _DATA"): staticShape_p1h, p2c, vehicle_m3d, simCameraOrbit_p8 in (+7,566 B). `gap_owner.py`: split_map cut short files that never compiled (grdRender 1,044 -> 21,124 B probable); 12 queue runs (14 KB) are Tribes tails.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -9,15 +8,15 @@ File-loss risks come before tokens.
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 613 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 11:12, 614 swapped files): PASS, identical outside .reloc
-- from source: 614 files: 1404835 B = 50.64% of game code, 200769 B = 47.93% of game data from source
-- status table: functions: functional 68, lib 701, matching 8148, unstarted 5947
-- status table: BYTES matching: 1405684 of 2774280 reconstructable (50.668%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 617 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 12:09, 618 swapped files): PASS, identical outside .reloc
+- from source: 618 files: 1412401 B = 50.91% of game code, 201389 B = 48.08% of game data from source
+- status table: functions: functional 68, lib 701, matching 8157, unstarted 5938
+- status table: BYTES matching: 1413252 of 2774280 reconstructable (50.941%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 328 functions, 89393 B; twins (same shape) 66 functions, 3482 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 155, same order as retail: 152
+- reloc pages fully inside recon files 156, same order as retail: 152
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.

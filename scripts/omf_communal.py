@@ -280,6 +280,106 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
     assert si is not None and k_fix == len(fx), (si, k_fix, len(fx))
     return b''.join(out), bytes(img[:P])
 
+def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
+    """Mid-dword _DATA (docs/HARNESS.md "Mid-dword _DATA", 2026-11-24): a partial file whose retail literal run starts and/or ends
+    mid-dword. In the 1999 link the run sat inside the file's one _DATA; a compiled object's _DATA is dword-aligned and ILINK32 lays
+    every contribution out dword-aligned (measured: a SEGDEF with byte alignment A=1 is still placed on a dword, the gap filled with
+    0x90). The part's _DATA is therefore widened to the enclosing dwords with retail's own bytes of the neighbouring (delinked) data:
+    `head` bytes before (retail[0:head], retail = its bytes from the dword below the run), and after the part's own bytes up to the
+    next dword; trailing zero bytes of the object that follow another zero (padding after the last literal's terminator) and lie
+    where retail is NOT zero are replaced by retail's bytes the same way (at most 7: the compiler's dword padding plus the padding O3b keeps). Refused (None) when a public, a fixup site or a
+    fixup target lies in replaced padding, a fixup that targets the segment carries an explicit displacement, or reloc_free(lo, hi)
+    (segment offsets) says retail relocates a borrowed byte. -> (new object bytes, head bytes, tail bytes) or None when nothing changes.
+    Every _DATA offset moves up by `head`: LEDATA offsets, public offsets, the dword at every fixup site that targets SEG.
+    Gate (2026-11-24): fired on none of the 613 swapped files (relink unchanged, ALL CHECKS PASSED); with staticShape_p2c
+    (inspectRead/inspectWrite, 5,581 B, run 0x6ba3da-0x6ba46d), staticShape_p1h, vehicle_m3d and simCameraOrbit_p8 (end only) added,
+    4 of 4 matched retail: ALL CHECKS PASSED, 618 lines. First round (SEGDEF byte alignment) failed: ILINK32 still dword-aligns."""
+    import obj_externs
+    lens, pubs = obj_externs.layout(path)
+    L = lens.get(seg)
+    if not L: return None
+    data = open(path, 'rb').read()
+    lnames = ['']; segnames = ['']; img = bytearray(L)
+    for t, b, _ in omf.records(data):
+        if t == 0x96:
+            j = 0
+            while j < len(b): n = b[j]; lnames.append(b[j + 1:j + 1 + n].decode('latin-1')); j += 1 + n
+        elif t in (0x98, 0x99):
+            j = 1 + (2 if t == 0x98 else 4); ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+        elif t in (0xA0, 0xA1):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = b[j + w:]; img[off:off + len(body)] = body
+    if len(retail) < head + L + 4: return None
+    fx = obj_externs.fixups(path)
+    refs = [f[5] for f in fx if f[3] == 'seg' and f[4] == seg] + [o for sn, o in pubs.values() if sn == seg] + [f[1] + 3 for f in fx if f[0] == seg]
+    N = L
+    while L - N < 7 and N >= 2 and img[N - 1] == 0 and img[N - 2] == 0 and retail[head + N - 1] != 0 and not any(r >= N - 1 for r in refs):
+        N -= 1
+    if head == 0 and N == L: return None                                 # aligned and no padding on retail bytes: nothing to do
+    T = (head + N + 3) & ~3                                              # the segment ends on the next dword after the part's own bytes
+    if not reloc_free(0, head) or not reloc_free(head + N, T): return None
+    hb = bytes(retail[:head]); tb = bytes(retail[head + N:T])
+    out = []; segnames = ['']; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, prefix, seg index, offset, body]
+    big_ = True; hb_done = b''
+    pend_fix = []
+    def flush():
+        nonlocal pend
+        if pend and pend[0] == 'drop': pend = None
+        if pend:
+            t, pre, v, off, body = pend
+            if v == si: off += head
+            out.append(omf.encode(t, pre + struct.pack('<I' if t == 0xA1 else '<H', off) + bytes(body)))
+            pend = None
+        out.extend(pend_fix); pend_fix.clear()
+    for t, b, _ in omf.records(data):
+        if t in (0x98, 0x99):
+            nseg += 1; w = 2 if t == 0x98 else 4; j = 1 + w
+            ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+            if lnames[ni] == seg:
+                si = nseg; big_ = t == 0x99; flush(); out.append(omf.encode(t, b[:1] + T.to_bytes(w, 'little') + b[j:])); continue
+        if t in (0xA0, 0xA1):
+            flush()
+            v, j = _idx(b, 0); w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = bytearray(b[j + w:])
+            if v == si and hb:                                            # ILINK32 wants a segment's LEDATA in offset order (measured: a
+                out.append(omf.ledata(si, 0, hb, big=big_)); hb_done = hb; hb = b''   # record at 0 after the others landed at their end)
+            if v == si:
+                if off >= N: body = None                                  # padding only (O3b appends such a record)
+                else: body = body[:N - off]
+            pend = [t, b[:j], v, off, body] if body is not None else ['drop']
+            continue
+        if t in (0x9C, 0x9D):
+            items = omf.fixupp_items(b, t == 0x9D); new = []
+            for kind, v in items:
+                if kind == 'thread': new.append((kind, v)); continue
+                f = fx[k_fix]; k_fix += 1
+                m, lt, dofs, fd, frame_d, targ_d, disp = v
+                if pend is None or pend[0] == 'drop': return None
+                if f[0] == seg and dofs + 4 > N - pend[3] + 0 and pend[2] == si: return None
+                if f[3] == 'seg' and f[4] == seg:
+                    if disp is not None: return None
+                    body = pend[4]; cur = struct.unpack_from('<I', body, dofs)[0]; struct.pack_into('<I', body, dofs, cur + head)
+                new.append((kind, v))
+            pend_fix.append(omf.fixupp_encode(new, t == 0x9D)); continue
+        if t in (0x90, 0x91, 0xB6, 0xB7):
+            flush(); w = 4 if t & 1 else 2
+            g, k = _idx(b, 0); s_, k = _idx(b, k)
+            if s_ == si:
+                nb = bytearray(b[:k])
+                while k < len(b):
+                    n = b[k]; nm = b[k:k + 1 + n]; k += 1 + n; o = int.from_bytes(b[k:k + w], 'little'); k += w
+                    ti, k2 = _idx(b, k); tbb = b[k:k2]; k = k2
+                    nb += nm + (o + head).to_bytes(w, 'little') + tbb
+                out.append(omf.encode(t, bytes(nb))); continue
+            out.append(omf.encode(t, b)); continue
+        flush()
+        if t in (0x8A, 0x8B):
+            if tb: out.append(omf.ledata(si, head + N, tb, big=big_))    # the record type of the segment's own LEDATA (0xA0 in a SEGDEF 0x98 object)
+        out.append(omf.encode(t, b))
+    flush()
+    assert si is not None and k_fix == len(fx) and not hb, (si, k_fix, len(fx))
+    return b''.join(out), hb_done, tb
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     import obj_externs

@@ -441,12 +441,14 @@ recon/program/code/herc_p2d.cpp 4a2e60
 recon/program/code/herc_p2d2.cpp 4a3354
 recon/program/code/tank_p2g.cpp 430df4
 recon/program/code/staticShape_p1a.cpp 450408
+recon/program/code/staticShape_p1h.cpp 4504cc 6ba28f
 recon/program/code/staticShape_p1b.cpp 4507bc
 recon/program/code/staticShape_p1c.cpp 450fbc
 recon/program/code/staticShape_p1d.cpp 4513a8
 recon/program/code/staticShape_p1e.cpp 45152c
 recon/program/code/staticShape_p1f.cpp 4522a4
 recon/program/code/staticShape_p1g.cpp 451768
+recon/program/code/staticShape_p2c.cpp 4527d4 6ba3da
 recon/program/code/staticShape_p2a.cpp 453da4
 recon/program/code/staticShape_p2b.cpp 454240
 recon/program/code/staticShape_p3a.cpp 454b74
@@ -485,6 +487,7 @@ recon/program/code/vehicle_m2d.cpp 471390
 recon/program/code/vehicle_m3a.cpp 46f0ac
 recon/program/code/vehicle_m3b.cpp 46f10c
 recon/program/code/vehicle_m3c.cpp 46fb34
+recon/program/code/vehicle_m3d.cpp 46fe20 6c5e9b
 recon/program/code/vehicle_m4a.cpp 46b474
 recon/program/code/vehicle_m4b.cpp 46c930
 recon/program/code/vehicle_m4c.cpp 46d0c0
@@ -546,6 +549,7 @@ recon/program/code/hostDelegate_p1.cpp 534df8 6e317c
 recon/program/code/hostDelegate_p2.cpp 532c30
 recon/program/code/waitRoomDelegate_p4.cpp 53de1c
 recon/program/code/simCameraOrbit_p1.cpp 404968
+recon/program/code/simCameraOrbit_p8.cpp 404cc0 6b507c
 recon/program/code/simCameraOrbit_p2.cpp 405090
 recon/program/code/simCameraOrbit_p3.cpp 4053d4
 recon/program/code/simCameraOrbit_p4.cpp 4055c8

@@ -295,6 +295,7 @@ for k, x in enumerate(sys.argv):
 # copy without that segment (work/m4/o3/NAME.obj; the compiled object is not changed). Its swaps line gives no _DATA, or the address of
 # its first vtable (a zero-length _DATA: the communals it keeps follow).
 import omf_communal as _oc
+import obj_externs
 for k_, (o, pl) in enumerate(swap_args):
     r_ = _oc.strip_unreferenced_data(o)
     if r_:
@@ -311,6 +312,21 @@ for k_, (o, pl) in enumerate(swap_args):
             d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
             open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl)
             print('O3b: %s: header literals (%d B, %r) stripped (leading) or blanked (trailing), as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
+    # Mid-dword _DATA (docs/HARNESS.md, 2026-11-24): a partial file whose retail literal run starts mid-dword (swaps line _DATA=ADDR with
+    # ADDR & 3) or ends mid-dword (the object's trailing zero padding lies on retail's next, delinked, literal). ILINK32 lays every
+    # contribution out dword-aligned (a byte-aligned SEGDEF too, measured), so the part is linked from a copy whose _DATA is widened to
+    # the enclosing dwords with retail's bytes of the neighbouring data (no relocation may lie in them); its _DATA address becomes
+    # ADDR & ~3. Only when the object's own code fixups imply ADDR (else prep_swap reports quirk O3, a shared string, as before).
+    if pl.get('_DATA'):
+        o_ = swap_args[k_][0]; a_ = pl['_DATA']; B_ = a_ & ~3
+        own_ = obj_externs.resolve(o_, {'_TEXT': pl['_TEXT']}, pe)[0].get('_DATA', set()) if a_ & 3 else {a_}
+        if a_ in own_:
+            r_ = _oc.borrow_data_edges(o_, d[off(B_ - pe.base):off(B_ - pe.base) + 0x10000], a_ - B_,
+                                       lambda lo, hi: not pe.relocs_in(B_ + lo, B_ + hi))
+            if r_:
+                d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
+                open(o2_, 'wb').write(r_[0]); pl = dict(pl, _DATA=B_); swap_args[k_] = (o2_, pl)
+                print('MIDDW: %s: _DATA run at %#x widened to %#x with retail bytes %r before and %r after' % (os.path.basename(o), a_, B_, r_[1], r_[2]))
 # What the swaps' own fixups say about where symbols are in retail (authoritative: a fixup site was read), collected over ALL swaps
 # before any is prepared. prep_swap uses it to refuse a communal located only by its bytes (the weak method) at another address.
 KNOWN = {}
@@ -392,8 +408,8 @@ if swaps and not os.environ.get('SS_NO_LOOSE'):
     for w in swaps:
         loose = {n for n in set(w['defines']) - set(w['kept']) - set(w['outside']) - w['refd'] - earlier - drop_from.get(w['obj'], set())
                  if n in publics and publics[n] >= w['thi'] and not inswap(publics[n])}
-        earlier |= set(w['defines'])
-        if loose:
+        earlier |= set(w['defines']) - loose                             # a copy this rule dropped is no earlier copy (2026-11-24: p8
+        if loose:                                                        # dropped ~SimNetObject, so p7 must too; else p7's is laid out, +52)
             drop_from[w['obj']] |= loose; loose_n += len(loose)
             print('exported-communal rule: %s defines %s; the delinked parts export them: dropped' % (os.path.basename(w['obj']), ', '.join('%s %#x' % (n, publics[n]) for n in sorted(loose)[:8]) + (' ... %d more' % (len(loose) - 8) if len(loose) > 8 else '')))
     print('exported-communal rule: %d communal definitions dropped' % loose_n)

@@ -131,7 +131,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x404968,,class:ShellOpenPlugin,32,matching,100.0,0,,integration-relink,0
 0x404988,SimCameraOrbit::~SimCameraOrbit,class:SimCameraOrbit,88,unstarted,,0,,,0
 0x4049e0,,class:SimCameraOrbit,736,unstarted,,0,,,0
-0x404cc0,,class:SimCameraOrbit,300,unstarted,,0,,,0
+0x404cc0,,class:SimCameraOrbit,300,matching,100.0,0,,integration-relink,0
 0x404dec,SimCameraOrbit::processEvent,class:SimCameraOrbit,484,unstarted,,0,,,0
 0x404fd0,SimCameraOrbit::onAdd,class:SimCameraOrbit,192,unstarted,,0,,,0
 0x405090,SimCameraOrbit::onRemove,class:SimCameraOrbit,52,matching,100.0,0,,integration-relink,0
@@ -1265,8 +1265,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x450344,,class:StaticShape::Persistent,196,unstarted,,0,,,0
 0x450408,StaticShape::onDeleteNotify,class:StaticShape,64,matching,100.0,0,,integration-relink,0
 0x450448,,class:StaticShape,132,matching,100.0,0,,integration-relink,0
-0x4504cc,,class:StaticShape,516,unstarted,,0,,,0
-0x4506d0,StaticShape::vfunc_65,class:StaticShape,236,unstarted,,0,,,0
+0x4504cc,,class:StaticShape,516,matching,100.0,0,,integration-relink,0
+0x4506d0,StaticShape::vfunc_65,class:StaticShape,236,matching,100.0,0,,integration-relink,0
 0x4507bc,,class:StaticShape,112,matching,100.0,0,,integration-relink,0
 0x45082c,,class:StaticShape,120,unstarted,,0,,,0
 0x4508a4,,class:StaticShape,112,unstarted,,0,,,0
@@ -1301,9 +1301,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x452428,,class:StaticShape,452,matching,100.0,0,,integration-relink,0
 0x4525ec,,class:StaticShape,248,matching,100.0,0,,integration-relink,0
 0x4526e4,,class:StaticShape,240,matching,100.0,0,,integration-relink,0
-0x4527d4,StaticShape::inspectRead,class:StaticShape,2552,unstarted,,0,,,0
-0x4531cc,,class:StaticShape,114,unstarted,,0,,,0
-0x45323e,,class:StaticShape,2918,unstarted,,0,,,0
+0x4527d4,StaticShape::inspectRead,class:StaticShape,2552,matching,100.0,0,,integration-relink,0
+0x4531cc,,class:StaticShape,114,matching,100.0,0,,integration-relink,0
+0x45323e,,class:StaticShape,2918,matching,100.0,0,,integration-relink,0
 0x453da4,StaticShape::onSimEditEvent,class:StaticShape,20,matching,100.0,0,,integration-relink,0
 0x453db8,,class:StaticShape,684,matching,100.0,0,,integration-relink,0
 0x454064,,class:StaticShape,412,matching,100.0,0,,integration-relink,0
@@ -1747,9 +1747,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x46fc80,,class:Vehicle+VehicleCollisionImage,36,matching,100.0,0,,integration-relink,0
 0x46fca4,,class:Vehicle+VehicleCollisionImage,224,unstarted,,0,,,0
 0x46fd84,,class:Vehicle+VehicleCollisionImage,156,unstarted,,0,,,0
-0x46fe20,,class:Vehicle+VehicleCollisionImage,120,unstarted,,0,,,0
-0x46fe98,,class:Vehicle+VehicleCollisionImage,236,unstarted,,0,,,0
-0x46ff84,,class:Vehicle+VehicleCollisionImage,576,unstarted,,0,,,0
+0x46fe20,,class:Vehicle+VehicleCollisionImage,120,matching,100.0,0,,integration-relink,0
+0x46fe98,,class:Vehicle+VehicleCollisionImage,236,matching,100.0,0,,integration-relink,0
+0x46ff84,,class:Vehicle+VehicleCollisionImage,576,matching,100.0,0,,integration-relink,0
 0x4701c4,,class:Vehicle+VehicleCollisionImage,84,unstarted,,0,,,0
 0x470218,Vehicle::vfunc_71,class:Vehicle+VehicleCollisionImage,652,unstarted,,0,,,0
 0x4704a4,,class:Vehicle+VehicleCollisionImage,1008,unstarted,,0,,,0

@@ -106,6 +106,25 @@ string literals only if its data ends on a dword boundary in retail. Borland put
 strings of template communals (emitted at the end of the file) after them, so the last literals before those can end mid-dword.
 Leave out the functions that own such literals (the pilot keeps two constructors under `#if 0` in `PlayerManager_p3.cpp`) or cut
 where the data is aligned. Declarations shared by several partial files of one 1999 file go in a header in `recon/include`.
+Since 2026-11-24 the mid-dword device (below) lifts this rule for a run that starts or ends mid-dword.
+
+### Mid-dword _DATA (2026-11-24)
+A partial file may own a literal run that starts and/or ends mid-dword in retail. Give the run's real start in the swaps line
+(`... 4527d4 6ba3da`: after O3b has taken the header literals off, the address the object's own code fixups imply; `port_file.py` prints
+the base with the header literals, add their length). `delink_retail.py` (after O3/O3b) then links the part from a copy
+(`$SS_WORK/o3/NAME.obj`, `omf_communal.borrow_data_edges`) whose _DATA is widened to the enclosing dwords with retail's bytes of the
+neighbouring delinked data, and whose trailing zero padding that lies on retail's next literal is replaced by those bytes; its _DATA
+address becomes `ADDR & ~3`; `MIDDW:` lines in prep.log name what was borrowed. Why borrowing: ILINK32 lays every contribution out
+dword-aligned, a SEGDEF with byte alignment (A=1) too (measured: the part landed 2 B late, the gap filled with 0x90; `docs/TOOLCHAIN.md`).
+Fires only when the given address is unaligned or the padding differs from retail; refused when its own fixups do not imply the address
+(then quirk O3 reports it as before), when retail relocates a borrowed byte, or when a public/fixup lies in replaced padding.
+Gate: fired on none of the 613 swapped files (relink unchanged); staticShape_p2c (inspectRead/inspectWrite, 5,581 B), staticShape_p1h
+(fnLookup/fnResolve, 752 B), vehicle_m3d (0x46fe20..0x46ff84, 932 B) and simCameraOrbit_p8 (restoreTarget, 300 B, end only) then
+passed together: ALL CHECKS PASSED, 618 lines. Limits: two swapped parts cannot share one dword (vehicle_p1's resolveScripts and
+findGhostPlayer runs meet at 0x6c6156: only one of the two); the data-order rule still applies (vehicle_p1's literal owners come before
+vehicle_m1a's vtables at 0x6c6264 in data but after it in code: blocked, as vehCust p4b/p8c).
+Same day, exported-communal rule: a copy this rule drops no longer counts as an earlier definer (p8 dropped ~SimNetObject, so p7, later,
+must drop it too; it had been laid out, +52 B). On the 613 lines: 11 drops instead of 7, relink unchanged.
 
 ## Parallel agents (2026-11-18, tenth session)
 Each agent sets `SS_WORK=work/<name>` (exactly one level below `work/`) in its shell. Then `tools/check_state`, `port_file.py`,
@@ -461,3 +480,9 @@ match the failure words too, or a failed run waits for ever.
   module (`table_lint.py` caught six broken rows); (4) evidence handed to an agent is still read first-hand before a verdict on its
   worth is written (owner, twice); (5) the context passed 400k tokens: after a `/clear` advice that the owner does not take, keep every
   step to one command and put long jobs into agents.
+
+## 2026-11-24 thirty-ninth session: tools made or changed
+- `scripts/gap_owner.py` (new): probable size of a Tribes file whose split_map range stops at its last NAMED function (the CHAIN rule:
+  following `?gap` rows and `class:` rows the Tribes file names, up to the next file). `--gate`: 76% on the 103 cut-short swapped files,
+  median overshoot 52 B. `next_targets.py` prints its list (files that do not compile included); `class_queue.py` lists class runs in a
+  Tribes file's chain apart ("probably a Tribes file's tail"). A hint for ranking, never a file bound.

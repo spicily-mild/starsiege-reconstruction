@@ -4520,3 +4520,11 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   `scripts/delink_retail.py` and `omf_communal.py` into HEAD; a commit restored the 0f27239 versions in the index (working copies kept
   for the agent). Rule added to WORK_PACKAGES §1 item 7: commit by path while an agent works. Not rerun this session: `check_state --full`
   (the agent's edits are in the tree); HEAD's build files equal the last pass 0f27239.
+- **Mid-dword `_DATA` device (toolchain agent `midDword`, lead re-ran the gate): 618 files, check_state --full ALL CHECKS PASSED, 1,412,401 B
+  = 50.91% of game code (+7,566 B).** Round 1 (byte-aligned SEGDEF) failed: ILINK32 starts every `_DATA` contribution on a dword. Round 2:
+  `omf_communal.borrow_data_edges`, hooked in `delink_retail.py` after O3b, widens a part's `_DATA` to the enclosing dwords with retail's
+  neighbouring bytes (`MIDDW:` lines in prep.log; refusals listed in HARNESS "Mid-dword _DATA"). New swaps: staticShape_p1h 4504cc 6ba28f
+  (fnLookup/fnResolve), staticShape_p2c 4527d4 6ba3da (inspectRead/inspectWrite), vehicle_m3d 46fe20 6c5e9b, simCameraOrbit_p8 404cc0
+  6b507c (restoreTarget). Also: the exported-communal rule no longer counts a dropped copy as an earlier definer (11 drops instead of 7 on
+  the old lines, relink unchanged). ILINK32 facts in TOOLCHAIN.md. Still blocked: vehicle_p1 (data order vs vehicle_m1a's vtables, a
+  shared dword). The agent's "2,000 B" figure was wrong; the relink says +7,566 B. blockers.csv: three rows removed.

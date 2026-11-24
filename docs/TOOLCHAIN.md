@@ -136,6 +136,10 @@ Linking a test program both ways and comparing the PE with retail 1.000 (`TOOLCH
 | linker version / subsystem version | 2.25 / 4.0 (from `-V4.0`) | 2.25 / 4.0 | 2.25 / 4.0 |
 Also equal everywhere: image base 0x400000, section alignment 0x1000, file alignment 0x200, header size 0x400, stack
 0x100000/0x2000, heap 0x100000/0x1000, characteristics 0x818e. So the retail exe was linked by **ILINK32** (`tools/ilink32`).
+**Contribution alignment (2026-11-24, mid-dword device, docs/HARNESS.md):** ILINK32 starts every object's `_DATA` contribution on a dword
+even when its SEGDEF asks for byte alignment (ACBP A=1); the gap is filled with 0x90. LEDATA records of one segment must come in offset
+order (a record for offset 0 placed after the others was written at the segment's end), and a segment declared by a 16-bit SEGDEF (0x98,
+as bcc32 writes `_DATA`) takes 0xA0 LEDATA records (an 0xA1 one there was misread).
 **Timestamp** (and more: see "Uninitialised bytes" below): the PE timestamp is a time-dependent garbage value (retail 0x75892657 = 2032; two ILINK32 runs of the same
 input differ in exactly 2 bytes, the timestamp). Every other byte of the output is deterministic, so a relink can only be
 "identical except the timestamp"; patch the field to 0x75892657 as a last step.
