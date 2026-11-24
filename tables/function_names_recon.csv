@@ -1206,3 +1206,23 @@ addr,name,confidence,evidence
 0x4594b8,ActionCoordinator::stop,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x459560,ActionCoordinator::onGameStart,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x459750,ActionCoordinator::onGameResume,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
+0x4f2f58,SimGui::GuiTabCtrl::GuiTabCtrl,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f2ff0,SimGui::GuiTabCtrl::setTabState,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3014,SimGui::GuiTabCtrl::setSubText,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f308c,SimGui::GuiTabCtrl::pointInControl,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f320c,SimGui::GuiTabCtrl::setStyle,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f32ac,SimGui::GuiTabCtrl::onMessage,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f32c0,SimGui::GuiTabCtrl::onPreRender,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3334,SimGui::GuiTabCtrl::onAction,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3368,SimGui::GuiTabCtrl::onRender,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3a20,SimGui::GuiTabCtrl::loadTabBitmaps,20,"draft, not exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use"
+0x4f3b48,SimGui::GuiTabCtrl::loadIconBitmaps,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3c30,SimGui::GuiTabCtrl::onAdd,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3c6c,SimGui::GuiTabCtrl::write,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3d8c,SimGui::GuiTabCtrl::read,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3e7c,SimGui::GuiTabCtrl::inspectRead,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f3f78,SimGui::GuiTabCtrl::inspectWrite,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f4038,SimGui::GuiTabList::findHitControl,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f4218,SimGui::GuiTabList::onRender,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f437c,SimGui::GuiTabList::renderTab,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x4f44fc,SimGui::GuiTabList::onMessage,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use

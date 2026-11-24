@@ -4114,3 +4114,16 @@ the sharing rule is not written into the exchange README, which holds the rules 
 - **R-026 done**; **R-048** to the archive (the 19 junk picks; its manifest mismatch fixed by the archive at 18:55 before sending).
 - **L-012 part:** `createSSMutex` = CreateMutexA(NULL, TRUE, "StarSiege"), exists -> exit(1) (0x4bb4bb); (b) lead only (clean quit
   through PostQuitMessage, e.g. GWWindow::onDestroy) and an echo test for the lab.
+
+## 2026-11-23, thirty-third session: GuiTabCtrl class run (584 files, unchanged; 5,248 B exact in the second tier)
+- **Exchange:** nothing new for us; lab LAB_NOTES LN-001/LN-002 are for scripting (LN-001 leaves `vehicle::onAction` unchecked: an exe
+  question we can answer if asked).
+- **GuiTabCtrl file 0x4f2f58-0x4f456c** (matcher guitab, sonnet; report `recon/notes/reports/guitab_2026-11-23.md`): bounds from the
+  nine Responder thunks that end the previous GUI file (0x4f2f10-0x4f2f50) to GuiTabCtrl's own ten thunks (0x4f451c-0x4f4564);
+  0x4f456c is GuiLoadDisplay's ctor (next file). GuiTabList's ctor and vtable are elsewhere (0x4d2284, 0x6d5104); four of its
+  functions sit here. 20 functions written, 19 EXACT (re-checked by the lead with port_file), loadTabBitmaps `functional` (register
+  choice in the last statement). Not swapped: the ctor emits the vtable and the thunks (C30), no cut possible; blockers.csv row.
+  Second oracle: loadTabBitmaps' 5.3 form is in no pre-release while 13 of the 19 exact ones are (0230/0249/0263): the 1999 source
+  of that function likely still differs. All names but the vtable slots are guesses (0.3-0.4; header `recon/include/guiTabCtrl_p.h`).
+  Quirk C72. Next: NetStats in the queue is mostly Starsiege's main-program file (ESMain/EarthSiegeGame 0x401218-0x403180): brief
+  it against Tribes `program/code/main.cpp` (FearMain).
