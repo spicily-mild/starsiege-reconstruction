@@ -1,0 +1,110 @@
+@@ old
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+@@ A_block
+   SimWorld *world = new SimWorld;
+   {
+      SimManager *mgr = world->getManager();
+      SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+      if (tmp)
+      {
+         mgr->unregisterObject(tmp);
+         delete tmp;
+      }
+      SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+      timers->setFullMasks(0x40480300, 0x22000000);
+      timers->setDoubleMasks(0, 0);
+      mgr->addObject(timers);
+      mgr->addObject(new ActionCoordinator);
+      SimObject *set = new SimSet(false);
+      mgr->addObject(((IdSetter *)set)->setId(0x271));
+      set = new SimSet(false);
+      mgr->addObject(set);
+      mgr->assignName(set, "squad");
+      mgr->addObject(new Database);
+      mgr->addObject(new SimConsoleScheduler);
+      mgr->addObject(new NetStats);
+      set = new SimObject;
+      mgr->addObject(((IdSetter *)set)->setId(0x28c));
+      Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+      mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+      mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   }
+@@ C_split
+   SimWorld *world;
+   world = new SimWorld;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+@@ D_nomgr
+   SimWorld *world = new SimWorld;
+   SimSet *tmp = dynamic_cast<SimSet *>(world->getManager()->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      world->getManager()->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   world->getManager()->addObject(timers);
+   world->getManager()->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   world->getManager()->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   world->getManager()->addObject(set);
+   world->getManager()->assignName(set, "squad");
+   world->getManager()->addObject(new Database);
+   world->getManager()->addObject(new SimConsoleScheduler);
+   world->getManager()->addObject(new NetStats);
+   set = new SimObject;
+   world->getManager()->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   world->getManager()->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   world->getManager()->addObject(new SimPlaceContainer(box, 0x40400100, false));
