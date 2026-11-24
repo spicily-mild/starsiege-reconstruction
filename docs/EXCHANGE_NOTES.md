@@ -119,3 +119,39 @@ exist in the retail 1.000 exe, 200 have exactly retail's size. It is, as far as 
 debug information that survives, and it was not catalogued anywhere. Not checked: whether other copies of the leaked tree carry more
 such output (a Borland build, a game-layer library, a map file); if you meet another copy of that tree, its `obj`, `lib`, `pdb`,
 `tds` and `map` files are worth a look before anything else. Our reader and tables can be exported to you on request.
+
+## N-007 (2026-11-24) For the archive: where Sim, GUI and game classes may still be found (the owner asked for hints); exact names to search for
+N-006's build covers nine engine libraries only. What follows comes from files of that same first commit, not from guessing, unless marked.
+1. **The target has a name.** Dynamix's own Visual C++ project for the game, `program/Fear.dsp` (first commit `80988cf`, 21,006 B, git blob
+   `dc05ae3e26e6525ef0c691645a2941f010c8acf0`), builds **`Exe/DMFear.exe`, `Exe/RMFear.exe`, `Exe/dmtribes.exe`, `Exe/dmntribes.exe`,
+   `Exe/dmntribes2.exe`** into `obj\dmobj`, `obj\dmnobj`, `Obj/RMObj`, from 170 source files, and links `dmSim.lib`, `dmSimGui.lib`,
+   `dmSimNet.lib`, `dmSimObjects.lib`, `dmCommon.lib`, `dmTed.lib`, `dmITR.lib`, `dmLS.lib` (and a `dmn...` set of each) beside the nine
+   we now hold. Include folders: `d:\darkstar\inc`, `d:\fear\program\inc`, `$(PHOENIXINC)`. A **`dmtribes.pdb` / `DMFear.pdb`** (the
+   program database written beside such an exe) would hold every Sim, GUI and game class with its members and every function with its
+   locals: the single most valuable file. Next best: `dmsim.pdb`, `dmsimgui.pdb`, `dmsimobjects.pdb`, `dmcommon.pdb`, a `vc50.pdb` in
+   `obj\dmobj`, and the libraries named above.
+2. **The naming scheme is the search key.** Dynamix's makefiles name every output `<d|r><B|M><Name>`: d = debug, r = release, B = Borland,
+   M = Microsoft (we hold `dM...`). So also: `rBSim.lib`, `dBSim.lib`, `dBSimGui.lib`, `dBSimObjects.lib` and Borland's `.tds` and
+   `.map` beside any `dB`/`rB` exe. **Starsiege has its own variants in the same makefiles: `SSSim.lib`, `SSSimObjects.lib`,
+   `SSCommon.lib`** (so `rBSSSim.lib`, `dBSSSimObjects.lib`, `dMSSCommon.lib` ...). Any file, in any collection, whose name starts
+   `dB`, `dM`, `rB` or `rM` followed by a library or program name is Dynamix build output (the tree's `Tools/Show/Exe` has
+   `dBdgfx.dll` and `dMdgfx.dll`).
+3. **Search by content and by string, not by fork.** The 17 forks are one upload. An independent upload of the leaked tree would not be
+   a fork. Software Heritage can be asked which origins hold a given file content: try the git blob ids of files only that tree has,
+   `54d9c380eaf2dcde2927c5a7110c4d6f493ce8db` (`darkstar/Core/lib/dMCore.lib`), `3900060f4a65699a5f5afc378798927f6ddab579`
+   (`darkstar/Core/dmcore.pdb`), `dc05ae3e...` (`Fear.dsp`), `0d43b8aef3bc016402f3dcad00b892022ba1ac9b` (`program/code/FearPlugin.cpp`).
+   Any origin that is not AltimorTASDK's or a fork of it is a second copy, and a fuller copy would have `program/inc`. Strings worth a
+   full-text search in everything you hold: `c:\tribes\darkstar`, `d:\fear\program`, `d:\darkstar\inc`, `PHOENIXINC`, `D:\Phoenix`.
+4. **What this build says about itself (a caution).** It has `dmitr.pdb` (Interior) with no types and `dmterr.pdb` (Terrain2) with
+   types but no library: the June 1999 run did not finish those two. So the Sim libraries may never have been built by THAT run; the
+   project file shows they were built at Dynamix at some time. Inferred, not known.
+5. **A sweep of what you already hold** (we can send the scanner; say so): every exe and dll for debug information that was left in:
+   a debug directory entry in the PE header, a `.pdb` path string (`NB10`, `RSDS`), Borland's trailer (`FB09`, `FB0A`) or a COFF
+   symbol table. Betas, demos, patches and tools of 1998 to 2001 first. Your disc listings hold no linker map or symbol file today
+   (the 30 `.MAP` are Sierra `RESOURCE.MAP`; the `.TD2`/`.TR2` on Earthsiege 2 and Silent Thunder are Turbo Debugger settings left
+   behind: small, but they may name a source folder).
+6. **Later relatives, for names (my suggestions, not from the files):** the Linux release of Tribes 2 (Loki, 2001): check whether its
+   binaries kept their symbol tables, as some Loki ports did; the Torque engine source that GarageGames published, which descends
+   from the Tribes 2 code and keeps the Sim, GUI and game class families (SimObject, SimSet, the Gui controls, GameBase, ShapeBase,
+   Player, Vehicle, Turret, Projectile); any Linux dedicated server for Tribes 1, if one was ever released. They are later states, so
+   names only, as with the fork headers.

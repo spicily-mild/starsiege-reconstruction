@@ -4333,3 +4333,10 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   before any private header of an engine class; (3) the 980 names onto retail's unnamed engine functions; (4) to build: retail-vs-June
   comparison of callees and constants per function, line tables for `__LINE__`, the types into the Ghidra project (every game function
   that touches an engine object decompiles with member names), the enumerator table.
+- **Owner: "do you have any hints as to where the archive can look for Sim, GUI or game classes next?"** Answered from the first commit's
+  own files (note N-007). `program/Fear.dsp`, Dynamix's Visual C++ project for the game: outputs `Exe/DMFear.exe`, `RMFear.exe`,
+  `dmtribes.exe`, `dmntribes.exe`, `dmntribes2.exe`; 170 source files; links `dmSim`, `dmSimGui`, `dmSimNet`, `dmSimObjects`, `dmCommon`,
+  `dmTed`, `dmITR`, `dmLS` (and `dmn...`); include folders `d:\darkstar\inc`, `d:\fear\program\inc`. So the file to find is a
+  `dmtribes.pdb`/`DMFear.pdb`. Naming scheme `<d|r><B|M><Name>`; Starsiege variants `SSSim`, `SSSimObjects`, `SSCommon` in the same
+  makefiles. Checked and empty: the tool workspaces in the tree (`THRED.ncb` has Interior names only, the others none), the exporter
+  PDBs, the archive's disc listings (no linker map, no symbol file; `RESOURCE.MAP` and Turbo Debugger settings only).
