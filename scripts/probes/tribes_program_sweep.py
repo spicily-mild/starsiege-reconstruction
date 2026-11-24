@@ -4,6 +4,8 @@ so 204 of its 205 files were never compiled) with the calibrated flags and searc
 (find_in_retail.search: fixups and call distances are wildcards). Question: how much Tribes game code is in retail under other names
 (SimGui::SmackerCtrl = FearGui::SmackerCtrl was found by chance)?
 usage (repo root): .venv/bin/python -I scripts/probes/tribes_program_sweep.py [-j 4] [--min 24] > LOG
+  --fork DIR  compile with a third party's reconstructed game headers (scripts/probes/fork_headers_bc5.py: NOT Dynamix files, layouts are
+              guesses) in place of tribes/program/inc; the first error of every failed file goes to work/cov/program_errs.txt
 Counts only functions of at least --min compiled bytes with at least 16 fixed (non-wildcard) bytes; "exact" = 100% of the fixed bytes at
 one retail address. A hit in a `matching` retail function is code already in the relink (shared inline or engine code); a hit in an
 `unstarted` function is new evidence. Near = 90% to under 100%, functions of 64 B and more (a sibling with small differences).
@@ -18,19 +20,27 @@ def arg(k, d):
     return int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 J, MIN = arg('-j', 4), arg('--min', 24)
 c.WORK = ROOT + '/work/cov'
+FORK = sys.argv[sys.argv.index('--fork') + 1] if '--fork' in sys.argv else None
+if FORK:      # a third party's reconstructed game headers (fork_headers_bc5.py): in place of tribes/program/inc (Player.h stub), after every
+    _gi = c.glob_inc      # Dynamix and recon header folder, so no engine header changes; plus the glide SDK folder of the Tribes tree
+    def _fork_inc():
+        base = [q for q in _gi() if os.path.abspath(q) != os.path.abspath(c.TRIBES + '/program/inc')]
+        return base + [os.path.abspath(FORK), c.TRIBES + '/darkstar/Dgfx/glide']
+    c.glob_inc = _fork_inc
 srcs = sorted(glob.glob(c.TRIBES + '/program/code/*.cpp') + glob.glob(c.TRIBES + '/program/code/*.CPP'))
 tus = ['program/code/' + os.path.basename(s) for s in srcs]
 with ThreadPoolExecutor(J) as ex: objs = list(ex.map(lambda tu: c.compile_tu('program', c.SETS['base'], tu), tus))
-errs = collections.Counter(); ok = []
+errs = collections.Counter(); ok = []; errfile = []
 for tu, obj in zip(tus, objs):
     if obj: ok.append((tu, obj)); continue
     lp = '%s/program/%s.log' % (c.WORK, os.path.basename(tu)[:-4])
     log = open(lp, errors='replace').read() if os.path.exists(lp) else ''
     e = [l for l in log.splitlines() if l.startswith(('Error', 'Fatal'))]
-    first = re.sub(r'^(Error|Fatal) [^:]*?\d+: ', '', e[0]) if e else 'no object, no error line'
-    errs[first[:70]] += 1
+    first = re.sub(r'^(Error|Fatal) (?:\S*[\\/])?(\S+ \d+: )', r'\2', e[0]) if e else 'no object, no error line'    # header line, then the message
+    errs[first[:100]] += 1; errfile.append('%s\t%s' % (os.path.basename(tu), first[:160]))
+open(c.WORK + '/program_errs.txt', 'w').write('\n'.join(errfile) + '\n')
 print('tribes/program/code: %d files, compiled %d, failed %d' % (len(tus), len(ok), len(tus) - len(ok)))
-for k, n in errs.most_common(12): print('   %3d  %s' % (n, k))
+for k, n in errs.most_common(40 if FORK else 12): print('   %3d  %s' % (n, k))
 ms = sorted((int(r['addr'], 16), int(r['size']), r['status'], r['tu']) for r in csv.DictReader(open('tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
 starts = [m[0] for m in ms]
 def where(a):

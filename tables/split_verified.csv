@@ -317,6 +317,7 @@ recon/core/code/resDictionary.cpp,resDictionary.obj,0x560390,0x560620,,,1
 recon/core/code/resManager.cpp,resManager.obj,0x560620,0x561a54,0x6e9ea0,0x6e9f44,3
 recon/core/code/rlerstrm.cpp,rlerstrm.obj,0x561a54,0x561d90,,,1
 recon/core/code/rlewstrm.cpp,rlewstrm.obj,0x561d90,0x56220c,,,1
+recon/core/code/streamio.cpp,streamio.obj,0x56220c,0x562568,,,3
 recon/core/code/volstrm.cpp,volstrm.obj,0x562568,0x5649a4,0x6e9ff8,0x6ea14c,3
 recon/window/code/gwBase.cpp,gwBase.obj,0x565660,0x5689d4,0x6ea1b0,0x6ea4b4,2
 recon/window/code/gwCanvas.cpp,gwCanvas.obj,0x5689d4,0x569b50,0x6ea4b4,0x6ea744,2
@@ -469,12 +470,12 @@ recon/ts3/code/ts_vertex.cpp,ts_vertex.obj,0x623924,0x6257e4,0x700ac0,0x7016c0,1
 recon/gfx/code/g_surfac.cpp,g_surfac.obj,0x6257e4,0x625a70,0x7016c0,0x701764,2
 recon/gfx/code/gdmanag.cpp,gdmanag.obj,0x625a70,0x625bec,0x701764,0x701794,2
 recon/gfx/code/gdevice.cpp,gdevice.obj,0x625bec,0x625ecc,,,1
-recon/twins/int/code/GFXGlideDevice_6261bc.cpp,GFXGlideDevice_6261bc.obj,0x6261bc,0x6261e4,,,1
-recon/twins/int/code/GFXGlideDevice_g_626220.cpp,GFXGlideDevice_g_626220.obj,0x626220,0x626240,,,1
+recon/gfx/code/gglidedev.cpp,gglidedev.obj,0x625ecc,0x626600,0x701860,0x701900,1
 recon/twins/int/code/Surface_g_626e3c.cpp,Surface_g_626e3c.obj,0x626e3c,0x626e64,,,1
 recon/twins/int/code/GFXGlideDevice_628544.cpp,GFXGlideDevice_628544.obj,0x628544,0x628584,,,1
 recon/twins/int/code/GlideTMU_629fc8.cpp,GlideTMU_629fc8.obj,0x629fc8,0x62a008,,,1
 recon/twins/int/code/TextureCache_62aa08.cpp,TextureCache_62aa08.obj,0x62aa08,0x62aa38,,,1
+recon/gfx/code/glidein.cpp,glidein.obj,0x62ad0c,0x62bc50,0x701a84,0x7024b8,2
 recon/twins/int/code/nextPow2_62bc50.cpp,nextPow2_62bc50.obj,0x62bc50,0x62bc74,,,1
 recon/gfx/code/gOGLFn.cpp,gOGLFn.obj,0x62fae8,0x633158,0x7025c8,0x7026b4,1
 recon/gfx/code/glLoader.cpp,glLoader.obj,0x633158,0x635594,0x7026b4,0x703f14,2
@@ -570,6 +571,7 @@ recon/simobjects/code/simSmoke.cpp,simSmoke.obj,0x68cf04,0x68d714,0x716a54,0x716
 recon/simobjects/code/simFire.cpp,simFire.obj,0x68d714,0x68f2f4,0x716b10,0x716d74,9
 recon/simobjects/code/simStarField.cpp,simStarField.obj,0x68f2f4,0x691418,0x716d74,0x716e2c,4
 recon/simobjects/code/simPlanet.cpp,simPlanet.obj,0x691418,0x694aac,0x716e2c,0x716fc8,4
+recon/simobjects/code/simInterior.cpp,simInterior.obj,0x694aac,0x6969ec,0x716fc8,0x71721c,4
 recon/simobjects/code/simMovingInterior.cpp,simMovingInterior.obj,0x6969ec,0x697914,0x71721c,0x7172d8,3
 recon/simobjects/code/skyPlugin.cpp,skyPlugin.obj,0x697914,0x697c48,0x7172d8,0x717330,2
 recon/simobjects/code/interiorPlugin.cpp,interiorPlugin.obj,0x697c48,0x69813c,0x717330,0x71769c,2

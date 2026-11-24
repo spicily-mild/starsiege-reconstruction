@@ -253,6 +253,7 @@ def glob_inc():
             dn[:] = []; continue
         if os.path.basename(dp).lower() == 'inc': out.append(dp)
     out.append(TRIBES + '/program/inc')
+    out.append(TRIBES + '/darkstar/Dgfx/glide')      # the 3dfx Glide SDK headers of the Tribes tree (no `inc` folder name; found 2026-11-23: glidein, glidesfc, gOGLTx need glide.h; none of its 8 names exists elsewhere on the path)
     rec = [ROOT + '/recon/include'] if os.path.isdir(ROOT + '/recon/include') else []   # 1999-version headers (private) before the Tribes ones
     return [ROOT + '/tools/shim_inc'] + rec + [ROOT + '/work/gen_inc'] + sorted(out)        # gen_inc: scripts/gen_strings_h.py
 

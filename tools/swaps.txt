@@ -336,7 +336,7 @@ recon/twins/int/code/J10J45c808_45c808.cpp 45c808
 recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
 recon/twins/int/code/ChatController_4f59c0.cpp 4f59c0
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
-recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc
+# recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/J11A419a58_419a58.cpp 419a58
 recon/twins/int/code/DustManager_45c3a8.cpp 45c3a8
 recon/twins/int/code/Slider_g_4ddc88.cpp 4ddc88
@@ -354,7 +354,7 @@ recon/twins/int/code/ComboPopUp_4f52f4.cpp 4f52f4
 recon/twins/int/code/SimVolumetric_g_660584.cpp 660584
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
 recon/twins/int/code/SelectionSet_43760c.cpp 43760c
-recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220
+# recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
 # recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
 recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
@@ -593,3 +593,7 @@ recon/program/code/actionCoordinator_p5.cpp 459b98
 recon/program/code/actionCoordinator_p6.cpp 45a5e8 6bb134
 recon/program/code/actionCoordinator_p7.cpp 45a894
 recon/program/code/fearGuiSmacker.cpp 4e1624 6d75a8
+recon/simobjects/code/simInterior.cpp 694aac 716fc8
+recon/gfx/code/glidein.cpp 62ad0c 701a84
+recon/gfx/code/gglidedev.cpp 625ecc 701860
+recon/core/code/streamio.cpp 56220c

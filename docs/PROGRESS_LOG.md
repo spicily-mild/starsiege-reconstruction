@@ -4185,3 +4185,49 @@ the sharing rule is not written into the exchange README, which holds the rules 
   Verdict: the owner's premise holds for the shared engine (88% of the rebuilt bytes are Tribes-named files); the Tribes files left are worth
   about 25 KB solid, up to about 60 KB with the uncertain ones (0.9 to 2.2 points of the headline); the other 1.26 MB is Starsiege's own game
   layer by every measure available, with relatives of the SmackerCtrl kind in an amount nobody can measure until the game headers are found.
+
+## 2026-11-23/24, thirty-fifth session: Tribes files first (Next 1a): four files in, the Glide headers were in the tree, the fork headers (585 -> 587 files, 48.418% -> 48.942%)
+Owner: "Continue with recommendation" (= Next 1a), then the link `https://github.com/AltimorTASDK/TribesRebirth`, "And other exhange files
+related to R-049", "Check exchange". Read as: the link and the exchange are where R-049's items are to be looked for.
+- **The Glide SDK headers were in our Tribes tree all along** (`darkstar/Dgfx/glide`: glide.h, 3DFX.H, SST1VID.H, glidesys.h, glideutl.h,
+  FXDLL.H, FXGLOB.H, FXOS.H, dynafy.pl). `calibrate.glob_inc()` takes only folders named `inc`, so every file that includes glide.h
+  failed and never reached the port list; the evaluation of the thirty-fourth session ("glide*/gOGLTx need SDK headers") was wrong.
+  Fixed: the folder is on the include path (none of its 8 names exists elsewhere on it). That part of R-049 is withdrawn.
+  Lesson: a Tribes file that fails on a missing header: `find tribes -iname HEADER` before asking anyone.
+- **In the relink (check_state --full ALL CHECKS PASSED, 587 files, 1,357,788 B = 48.942%, +14,540 B):**
+  `simobjects/code/simInterior.cpp` (35/35 exact unchanged, 0x694aac, data 0x716fc8), `gfx/code/glidein.cpp` (2/2 unchanged, 0x62ad0c,
+  data 0x701a84, 2,612 B of Glide function pointers), `gfx/code/gglidedev.cpp` (15/15, 0x625ecc-0x626600, data 0x701860: retail 1.000
+  has no Glide version query in `enumerateModes` 0x626150, no `pRendererName` write and no `g_glideVersion[80]`: differences row),
+  `core/code/streamio.cpp` (19/19, 0x56220c, no _DATA: `writeString` without maxLen, the difference found on 2026-11-17).
+  The twin lines `GFXGlideDevice_6261bc` and `GFXGlideDevice_g_626220` are retired (inside gglidedev.cpp).
+- **A swap proved two twin name guesses wrong.** With glidein.cpp in, the twins' invented externals no longer resolved (`_glideClear_g`,
+  `_g_grTexSource`: the delinker had made retail data public under those names). By address: 0x701ab4 = glidein _DATA+0x30 =
+  `grBufferClear`; 0x701bc8 = _DATA+0x144 = `grTexDownloadMipMap` (the relink refused `grTexSource`, +0x178, by one byte). So 0x628544 is
+  Tribes' `Glide::ClearScreen` (glidesfc.cpp compiles to its exact 61 bytes; the twin said GFXGlideDevice::clearToIndex) and 0x629fc8 is
+  the relative of `Glide::TMU::downloadData` (glidetx.cpp; the twin said GlideTMU::source). `function_names_recon.csv` rows; the twin
+  files now name the real pointers. A twin's names are guesses until a neighbour file places its externals.
+- **State of the other Tribes files of Next 1a** (port_file, recon copies made): netCSDelegate 31 of 39 exact after removing `timeDemo`
+  (not in the 1999 class; to fix: onReceive, onNotify, activate, processLists (frame 4 B larger in retail), sendHeartbeat,
+  onGameInfoPacket 2.5 KB, pushPingInfoRequest); persist 31 of 37 after dropping `__cdecl` from convertClassName (to fix: the two
+  lookupClass, AbstractTaggedClass::create (retail has a 0x80 frame: a name buffer), Base::getClassName, Base::store); glidesfc 67 of 96;
+  glidetx 5 of 24 (new: never compiled before; the 1999 Glide texture cache differs like the OpenGL one); grdRender (GridBlock has no
+  getCoverBitmap/buildCoverBitmap in 1999), simGuiScrollCtrl (26 errors: the 1999 ScrollCtrl members), gOGLTx (26 errors: the 1999
+  texture cache; GL_RGBA8) do not compile yet. `port_file.py` does not find `PERSIST.CPP` (upper-case extension): copied by hand to
+  `recon/core/code/persist.cpp`. Untracked untouched copies in recon: glidesfc, glidetx, grdRender, simGuiScrollCtrl.
+- **The game headers: a third party's re-creation exists.** Our `tribes/` is that repository at its only head (1105fd0, 2015-07-20).
+  Of its 15 public forks two add `program/inc`: AlexHuck/TribesRebirth (cf52c2e, 2021: 213 files, 293 KB) and dwayneyuen (9425f7d,
+  2022: 51 stubs, 6.7 KB). AlexHuck's commit 156bd74 says they are his own: "Attempted to reconstruct the missing ~/program/inc/ header
+  files. There will very likely be many issues here, lots of guessed constant values and uncertainty in how the inheritance hierarchy
+  is laid out" (Visual Studio 2019, against Tribes 1.11). NOT Dynamix files: member names follow from the .cpp files, order, sizes and
+  constants are his guesses. Kept: both forks as refs in `tribes/.git` (`alexhuck/master`, `dwayneyuen/master`; the checkout stays
+  1105fd0), exported to `data/tribes_forks/alexhuck_cf52c2e/`; `scripts/probes/fork_headers_bc5.py` makes the Borland 5.02 readable
+  copy (include guards for `pragma once`, no `override`/`nullptr`, per-file patches in `recon/notes/fork_headers_bc5_patches.txt`);
+  `tribes_program_sweep.py --fork DIR` compiles the Tribes game layer with it (first pass 35 of 205 files, 5 without).
+- **Exchange.** The archive's progress entry on R-049 (Smacker 3.2f `SMACK.H` + `RAD.H` + `SMACKW32.LIB` from the Jagged Alliance 2
+  source release, Glide 2.1.1/2.40/2.43, Mesa 3.0 `gl.h`; picks to follow; the same two forks found through Software Heritage, a
+  per-header check announced). Answered with note N-005 and R-049 narrowed: forks held and all re-created (no check, no pick needed),
+  Glide withdrawn, SMACK.H/RAD.H and gl.h picks still wanted. Dynamix's Glide SDK by the archive's hashes (ours with CRLF): SST1VID.H =
+  2.43, glideutl.h = 2.40 (not 2.43), glidesys.h = both, 3DFX.H = none: a release between 2.40 and 2.43, or a mix.
+  25 changed drop files marked seen; the lab's FINDINGS/RUNS/engine_facts changes were NOT read.
+- My error this session: the first `check_state --full` was started from `work/` and never ran (the wait loop matched itself); run it
+  from the project root as STATUS says.

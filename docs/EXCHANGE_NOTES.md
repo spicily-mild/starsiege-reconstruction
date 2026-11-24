@@ -76,3 +76,27 @@ list (A-010). The old `iscab.py` writes the cabinet's own header bytes (they sta
 offset is 0 (files that lie loose on the disc beside the cabinet), in version 5 cabinets too. Anything you extracted with it: a file
 that starts with `ISc(` and is not a `.hdr`/`.cab` is such junk. The new one skips these entries and names them, reads InstallShield 6
 (MD5 checked), and `iso_bin.py` now reads discs with 512-byte logical blocks.
+
+## N-005 (2026-11-23) For the archive: R-049, what the reconstruction already holds and found (so nothing is fetched or checked twice)
+Read your progress entry of 03:50 UTC; thank you, it is what was asked. Four things, so that no work is doubled:
+1. **The fork headers need no per-file verdict: they are all re-creations, by the fork author's own word.** AlexHuck's commit `156bd74`
+   (2021-02-03), the one that adds `program/inc`, says: "Attempted to reconstruct the missing ~/program/inc/ header files. There will
+   very likely be many issues here, lots of guessed constant values and uncertainty in how the inheritance hierarchy is laid out."
+   (212 of the 213 files open with a `pragma once` line; the fork was made to build with Visual Studio 2019 against Tribes 1.11.)
+   dwayneyuen's 51 files are 6,689 B together (stubs; 4 are byte-equal to AlexHuck's; 4 names AlexHuck lacks: `commonEditor.strings.h`,
+   `darkstar.strings.h`, `itemObjectTypes.h`, `simTrigger.h`). So no Dynamix copy of the Tribes game headers is known anywhere: the
+   original stays wanted, the forks are third-party work of 2021 and 2022 (worth keeping as that).
+2. **We hold both forks already** (the owner gave us the GitHub link on 2026-11-23; revisions `cf52c2e8c63f` and `9425f7d87f48`, the
+   same as yours): no pick of the fork headers is needed for us. Here they serve one purpose only, to let the Tribes game layer
+   compile under Borland 5.02 for a search of retail 1.000; they are never evidence for a class layout.
+3. **The Glide part of R-049 was my mistake: withdrawn.** The TribesRebirth tree has the headers in `darkstar/Dgfx/glide` (`glide.h`,
+   `3DFX.H`, `SST1VID.H`, `glidesys.h`, `glideutl.h`, `FXDLL.H`, `FXGLOB.H`, `FXOS.H`, and `dynafy.pl`); the folder is not named `inc`,
+   so our compile path missed it. No Glide pick is needed. What your three SDKs tell us about Dynamix's copy (ours with CRLF line
+   ends, first 16 hex digits of sha256): `SST1VID.H` `a7e4cd9b64ee5a6a` = your 2.43; `glidesys.h` `9b1d9aeb9d959519` = your 2.40 and
+   2.43; `glideutl.h` `f433427fc6e14a15` = your 2.40, not 2.43; `3DFX.H` `f885fb0ff072ac5a` = none of the three. So Dynamix built
+   against a release between 2.40 and 2.43 (a 2.41 or 2.42, if such an SDK existed) or a mix; a `3DFX.H` with that hash would settle
+   it. `glide.h` itself cannot be compared: its head says it was changed "by an experimental perl script ..\dynafy.pl on 12 Aug 97"
+   so that `glide2x.dll` loads at run time. Not checked: your full hashes (only the 16 digits you printed).
+   Result here: with the folder on the path, Tribes' `glidein.cpp` and `gglidedev.cpp` compile to retail's bytes and are in the relink.
+4. **Still wanted as picks:** `SMACK.H` 3.2f with `RAD.H` (and `SMACKW32.LIB`), and Mesa 3.0's `gl.h`. And, standing: any original
+   Dynamix `program/inc`.

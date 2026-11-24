@@ -1261,3 +1261,5 @@ addr,name,confidence,evidence
 0x4e2154,SimGui::SmackerCtrl::inspectWrite,30,exact recon (recon/program/code/fearGuiSmacker.cpp); guess from retail use
 0x4e22bc,SimGui::SmackerCtrl::write,30,exact recon (recon/program/code/fearGuiSmacker.cpp); guess from retail use
 0x4e2390,SimGui::SmackerCtrl::read,30,exact recon (recon/program/code/fearGuiSmacker.cpp); guess from retail use
+0x628544,Glide::ClearScreen,95,"Tribes Dgfx/code/glidesfc.cpp ClearScreen(GFXSurface*, DWORD) compiles to these exact 61 bytes (port_file glidesfc, 2026-11-23); it calls grBufferClear = glidein.cpp _DATA+0x30 = retail 0x701ab4; the twin name GFXGlideDevice::clearToIndex was a wrong guess"
+0x629fc8,Glide::TMU::downloadData,70,"calls grTexDownloadMipMap (glidein.cpp _DATA+0x144 = retail 0x701bc8, proved by the relink 2026-11-23); Tribes Dgfx/code/glidetx.cpp TMU::downloadData is the relative (68 B there, 62 B in retail: the 1999 form differs); the twin name GlideTMU::source was a wrong guess"
