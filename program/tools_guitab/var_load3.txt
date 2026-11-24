@@ -1,0 +1,15 @@
+@@ old
+            extent.y = (*tabBma)[13]->getHeight();
+@@ A
+            GFXBitmapArray *ba = tabBma;
+            extent.y = ba->getBitmap(13)->getHeight();
+@@ B
+            Int32 h;
+            h = tabBma->getBitmap(13)->getHeight();
+            extent.y = h;
+@@ C
+            extent.y = tabBma->getBitmap(13)->getHeight(), 0;
+@@ D
+            GFXBitmap *bm;
+            bm = tabBma->getBitmap(13);
+            extent.y = bm->getHeight();

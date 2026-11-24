@@ -1,0 +1,6 @@
+start _SimGui_GuiTabCtrl_loadTabBitmaps_qqrl_0x4f3a20: exact False, same size True, -S 100.0%, raw 94.6%
+round 1: 14 candidates
+  better: inline_var  exact False same size True -S 100.0 raw 96.4
+round 2: 36 candidates
+round 3: 32 candidates
+best: inline_var -> exact False same size True -S 100.0 raw 96.4 (start -S 100.0 raw 94.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiTabCtrl_loadTabBitmaps_qqrl_0x4f3a20/best.cpp.txt

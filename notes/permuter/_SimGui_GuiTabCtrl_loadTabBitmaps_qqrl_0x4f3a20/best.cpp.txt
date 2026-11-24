@@ -1,0 +1,18 @@
+{
+   if (manager)
+   {
+      ResourceManager *res = SimResource::get(manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         tabBma = res->load(name, true);
+         if (bool(tabBma))
+         {
+            for (int i = 0; i < tabBma->getCount(); i++)
+               tabBma->getBitmap(i)->attribute |= 1;
+
+            extent.y = (tabBma->getBitmap(13))->getHeight();
+         }
+      }
+   }
+}
