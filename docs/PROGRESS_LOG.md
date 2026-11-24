@@ -4635,3 +4635,6 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   conflicts; selectDetailAll returns int; vehicle numDetails (+0x1b0) = collDetail. Lead re-check: one definition, check_state --full ALL
   CHECKS PASSED, 53.458% unchanged. New record tables/workarounds.csv (owner): W-001..W-003 resolved, 11 open (W-004 Turret rebase, W-008
   hdr590 type, W-013/W-014 casts). Drafts tank_p2.cpp:348 and vehicle_m4.cpp:212/226 do not compile (older causes; not in the relink).
+- W-013: 16 redundant ((TS::ShapeInstance *)x)-> member-call upcasts removed in herc_p2/p2b/p2d, vehicle_m1/m2/m2c, vehicle_p1/p1f (ESShapeInstance
+  hides none of those methods); check_state --full ALL CHECKS PASSED, 53.458% unchanged. Owner rules of this session: workarounds and old
+  placeholder names are kept as records (WORK_PACKAGES §1 7c, 7d). Context 147k at 64 requests; short handoff before a /clear.
