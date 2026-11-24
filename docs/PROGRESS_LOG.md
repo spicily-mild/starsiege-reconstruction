@@ -4396,3 +4396,7 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   12/12 exact) does not swap: its _DATA is two pieces (pointers at 0x713dd8, strings from unaligned 0x71407f); a harness question (blockers.csv). processLists
   at its stop rule (96%, Vector::erase spill). Eight 1999 differences in differences_1999.csv (activate starts the heartbeat; PingInfo/MasterServerList paths;
   pushPingInfoRequest clears timedoutList; guess `gInJoinScreen` 0.2). Whole-file copy: recon/program/tools_netcsd/.
+- **glidesfc (same session): 11 partial files swapped (63 functions; ALL CHECKS PASSED, 598 files, 49.397%).** Two twins replaced by the parts
+  (Surface_g_626e3c, GFXGlideDevice_628544, lines removed from swaps.txt). The 16 DIFF functions all touch the texture cache: 1.000's is OLDER than both
+  Tribes and the June 1999 MSVC build (HandleCacheEntry 0x58 bytes, no tmu[], curPaletteIndex global 0x701910): a retail-shaped glidetx.h/GlideCacheInfo and
+  glidetx.cpp are the way in (blockers.csv). fxSetAlphaVertHaze absent in 1.000. p12 (3 exact fns) blocked by data order; part tools in recon/program/tools_glidesfc.

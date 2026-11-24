@@ -321,7 +321,6 @@ recon/twins/int/code/IRCClient_5aed14.cpp 5aed14
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
 recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
 recon/twins/int/code/TextList_4e3280.cpp 4e3280
-recon/twins/int/code/GFXGlideDevice_628544.cpp 628544
 recon/twins/int/code/Turret_443a4c.cpp 443a4c
 recon/twins/int/code/ComboPopUp_4dc8c0.cpp 4dc8c0
 recon/twins/int/code/BitmapBox_4c3e08.cpp 4c3e08
@@ -340,7 +339,7 @@ recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
 recon/twins/int/code/J11A419a58_419a58.cpp 419a58
 recon/twins/int/code/DustManager_45c3a8.cpp 45c3a8
 recon/twins/int/code/Slider_g_4ddc88.cpp 4ddc88
-recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
+# superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0
 recon/twins/int/code/Slider_g_4dde90.cpp 4dde90
@@ -599,3 +598,14 @@ recon/gfx/code/gglidedev.cpp 625ecc 701860
 recon/core/code/streamio.cpp 56220c
 recon/core/code/persist.cpp 5649a4 6ea14c
 recon/sim/code/netCSDelegate_p1.cpp 66be94 713de0
+recon/gfx/code/glidesfc_p1.cpp 626e3c
+recon/gfx/code/glidesfc_p2.cpp 627ae4
+recon/gfx/code/glidesfc_p3.cpp 627df0
+recon/gfx/code/glidesfc_p4.cpp 6283b8
+recon/gfx/code/glidesfc_p5.cpp 628920
+recon/gfx/code/glidesfc_p6.cpp 62899c
+recon/gfx/code/glidesfc_p7.cpp 629120
+recon/gfx/code/glidesfc_p8.cpp 629698
+recon/gfx/code/glidesfc_p9.cpp 6289d4
+recon/gfx/code/glidesfc_p10.cpp 628b50
+recon/gfx/code/glidesfc_p11.cpp 626734 701924
