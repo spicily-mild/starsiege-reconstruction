@@ -4415,3 +4415,7 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `fork_names.py --dir TREE` reads any header tree recursively; `names_census.py` counts the tree as source e (3 classes, 5,456 B:
   GuiCanvas, HudBitmapCtrl, GuiBitmapCtrl); no source now 311 classes, 714,568 B. Pick `acommand.zed` (Zed interior doc): no names.
   Reply to the archive: EXCHANGE_NOTES N-008; R-050 row updated (still open for W1-W4).
+- **snowfall (Next 1a), one matcher agent:** `recon/program/code/snowfall.cpp` 21 of 22 functions exact; `snowfall_p1.cpp` (0x54ad2c-0x54b3b4, six static
+  helpers, data 0x6e6e68) swapped: ALL CHECKS PASSED, 609 files, 49.669% (re-checked by the lead). renderSnow 944 vs 940 B at the stop rule (8 spellings,
+  `recon/program/tools_snowfall/NOTES.txt`); it keeps the rest out (the ctor emits the vtable; processArguments' string is in the end part's data).
+  1.000 class in the new private `recon/include/snowfall.h`: 0xe8, base SimNetObject, no sound, no rain member. Ten differences rows, one blockers row.

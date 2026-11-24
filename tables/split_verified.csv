@@ -292,6 +292,7 @@ recon/program/code/waitRoomDelegate_p4.cpp,waitRoomDelegate_p4.obj,0x53de1c,0x53
 recon/program/code/waitRoomDelegate_p5.cpp,waitRoomDelegate_p5.obj,0x53e040,0x53e1ec,,,1
 recon/program/code/waitRoomDelegate_p6.cpp,waitRoomDelegate_p6.obj,0x53e3bc,0x53e4fc,,,1
 recon/program/code/inputConfigDelegate_p1.cpp,inputConfigDelegate_p1.obj,0x547c48,0x54862c,0x6e68e4,0x6e6a84,2
+recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/recordingController.cpp,recordingController.obj,0x54c770,0x54c918,0x6e70b4,0x6e720c,2
 recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
 recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1

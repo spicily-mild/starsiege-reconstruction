@@ -621,3 +621,4 @@ recon/gfx/code/glidesfc_p16.cpp 62895c
 recon/gfx/code/glidesfc_p17.cpp 628a54
 recon/gfx/code/glidesfc_p18.cpp 628d08
 recon/gfx/code/glidesfc_p19.cpp 6293fc
+recon/program/code/snowfall_p1.cpp 54ad2c
