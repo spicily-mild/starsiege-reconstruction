@@ -31,9 +31,11 @@ def relatives(cls, lo, hi, top=5):
     o = []
     if cls and cls != '-':
         short = cls.split('::')[-1]
-        p = subprocess.run(['grep', '-rlw', short, 'tribes'] + EXT, cwd=ROOT, capture_output=True, text=True, errors='replace')
+        # round 2 (2026-11-23): a DEFINITION `Short::` in a .cpp, not any use of the word (SimEvent, Persistent::Base were noise)
+        p = subprocess.run(['grep', '-rlE', r'(^|[^A-Za-z0-9_])%s::~?[A-Za-z_]+\s*\(' % re.escape(short), 'tribes', '--include=*.cpp', '--include=*.CPP'],
+                           cwd=ROOT, capture_output=True, text=True, errors='replace')
         files = sorted(set(p.stdout.split()))
-        o.append('class name `%s` as a word: %s' % (short, ', '.join(files[:8]) + (' (+%d)' % (len(files) - 8) if len(files) > 8 else '') if files else 'not in tribes/'))
+        o.append('class `%s` defined (`%s::f(`) in: %s' % (short, short, ', '.join(files[:8]) + (' (+%d)' % (len(files) - 8) if len(files) > 8 else '') if files else 'not in tribes/'))
     strs = range_strings(lo, hi)
     if not strs:
         o.append('strings of the range: none usable'); return o, []

@@ -4153,3 +4153,11 @@ the sharing rule is not written into the exchange README, which holds the rules 
   99 back-ports with strings, true file first 89 (90%), top 3 94 (95%), found 99; 29 without strings. Section in make_brief.py; skill
   starsiege-only step 2a. Next queue items checked: GuiHeadAnimate, GuiVehIcon, GuiProfilePack have no relative; NetStats: a
   `netStats` command in Tribes netPlugin.cpp (look before its run).
+- Owner asked whether tribes_relatives changes the queue order. Measured (`scripts/probes/queue_tribes_relatives.py`, round 2 of the tool:
+  a class counts only where Tribes DEFINES `Name::f(` in a .cpp; log `recon/notes/queue_tribes_relatives_2026-11-23.log`): of 610 queue
+  entries (367,580 B), 121 have a Tribes relative (70,788 B), 23 name exactly one defining Tribes file (14,008 B). Many of the 121 are
+  engine classes whose Tribes file is swapped already (eval.cpp ExprNodes, GWTreeView, ircPlugin): leftovers outside the file, not ports.
+  Hidden back-ports: 51 Tribes files that do not compile against today's headers are not swapped and were never in next_targets.py
+  (it lists compiling recon files only); 11 have a retail range, 25,344 B (netCSDelegate 7,204, snowfall 4,568, glidein 3,872, gOGLTx
+  3,540, glidesfc 1,948, simInterior 1,932, grdRender 1,044, streamio 796, ...). STATUS "B3: one Tribes file left" was wrong.
+  Order question put to the owner.
