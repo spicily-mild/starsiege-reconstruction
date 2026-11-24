@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 36th session: R-050 read, V12 tree; snowfall p1; 609 files).**
-Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed (XMP off, 2026-11-23). Committed and verified:
+**State (2026-11-24, 36th session: R-050 read, V12 tree; snowfall, ScrollCtrl parts; 613 files).**
+Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off. Committed and verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed, bundled.
 This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
@@ -10,11 +10,11 @@ This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's 
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 608 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 09:10, 609 swapped files): PASS, identical outside .reloc
-- from source: 609 files: 1377120 B = 49.64% of game code, 195121 B = 46.59% of game data from source
-- status table: functions: functional 68, lib 701, matching 8040, unstarted 6055
-- status table: BYTES matching: 1377964 of 2774280 reconstructable (49.669%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 612 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 09:43, 613 swapped files): PASS, identical outside .reloc
+- from source: 613 files: 1385003 B = 49.92% of game code, 195141 B = 46.59% of game data from source
+- status table: functions: functional 68, lib 701, matching 8074, unstarted 6021
+- status table: BYTES matching: 1385852 of 2774280 reconstructable (49.954%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 295 functions, 82276 B; twins (same shape) 72 functions, 3636 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -34,7 +34,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
    persist DONE 2026-11-24 (35/35, swapped; lookupClass takes 3 args in retail, getClassName has no body); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 19 parts + glidetx 4 parts swapped (1.000 texture cache in recon/include/glidetx.h); left: 5 glidetx + 2 glidesfc at stop rule (blockers.csv), 
-   not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick). snowfall p1 swapped (renderSnow 4 B off blocks the rest). Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
+   simGuiScrollCtrl p1-p4 swapped (3 header requests, shadow headers: blockers.csv). Not compiling yet: grdRender (GridBlock cover bitmap), gOGLTx (1999 texture cache; gl.h pick). snowfall p1 swapped (renderSnow 4 B off blocks the rest). Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
