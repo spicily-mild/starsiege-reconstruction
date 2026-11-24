@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 38th session: `gram.cpp` in; 614 files, 50.64% of game code).**
-Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off.
+Machine: WSL2 (`docs/WSL2_SETUP.md`).
 `tools/check_state --full`: ALL CHECKS PASSED, 614 files (2026-11-24), identical to retail outside `.reloc`. Both repos committed, bundled.
 This session: `console/code/gram.cpp` swapped (the yacc parser and 73 AST node functions, 19.8 KB). R-050: **our build ladder is the names lead** (NAMES_WANTED §8).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:

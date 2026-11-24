@@ -280,6 +280,55 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
     assert si is not None and k_fix == len(fx), (si, k_fix, len(fx))
     return b''.join(out), bytes(img[:P])
 
+def byte_place_data(path, retail, start_unaligned, seg='_DATA'):
+    """Mid-dword _DATA (docs/HARNESS.md "Mid-dword _DATA", 2026-11-24): a partial file whose retail literal run starts and/or ends
+    mid-dword (in the 1999 link the run sat inside the file's one _DATA). A compiled object's _DATA is dword-aligned (SEGDEF A=5) and,
+    after O3b, may end in zero padding; both put its bytes at the wrong place. -> (new object bytes, trimmed bytes, aligned_byte) or None:
+    when start_unaligned, the SEGDEF alignment becomes byte (A=1); trailing zero bytes that follow another zero (padding after the last
+    literal's terminator) are cut where retail (`retail`: its bytes from the _DATA address, covering the whole segment) is NOT zero, at
+    most 3, and only when no public, fixup site or fixup target lies in them. None when neither applies (nothing to change).
+    Gate (2026-11-24): see delink_retail.py (fired on none of the 613 swapped files; staticShape_p2c then matched)."""
+    import obj_externs
+    lens, pubs = obj_externs.layout(path)
+    L = lens.get(seg)
+    if not L: return None
+    data = open(path, 'rb').read()
+    lnames = ['']; segnames = ['']; img = bytearray(L)
+    for t, b, _ in omf.records(data):
+        if t == 0x96:
+            j = 0
+            while j < len(b): n = b[j]; lnames.append(b[j + 1:j + 1 + n].decode('latin-1')); j += 1 + n
+        elif t in (0x98, 0x99):
+            j = 1 + (2 if t == 0x98 else 4); ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+        elif t in (0xA0, 0xA1):
+            v, j = _idx(b, 0)
+            if v < len(segnames) and segnames[v] == seg:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = b[j + w:]; img[off:off + len(body)] = body
+    if len(retail) < L: return None
+    fx = obj_externs.fixups(path)
+    refs = [f[5] for f in fx if f[3] == 'seg' and f[4] == seg] + [o for sn, o in pubs.values() if sn == seg] + [f[1] + 3 for f in fx if f[0] == seg]
+    N = L
+    while L - N < 3 and N >= 2 and img[N - 1] == 0 and img[N - 2] == 0 and retail[N - 1] != 0 and not any(r >= N - 1 for r in refs):
+        N -= 1
+    if N == L and not start_unaligned: return None
+    out = []; segnames = ['']; nseg = 0; si = None
+    for t, b, _ in omf.records(data):
+        if t in (0x98, 0x99):
+            nseg += 1; w = 2 if t == 0x98 else 4; j = 1 + w
+            ni = b[j] if b[j] < 128 else ((b[j] & 0x7f) << 8 | b[j + 1]); segnames.append(lnames[ni])
+            if lnames[ni] == seg:
+                si = nseg; acbp = b[0]
+                if start_unaligned: acbp = (acbp & 0x1F) | (1 << 5)          # A=1: byte aligned
+                out.append(omf.encode(t, bytes([acbp]) + N.to_bytes(w, 'little') + b[j:])); continue
+        if t in (0xA0, 0xA1) and N < L:
+            v, j = _idx(b, 0)
+            if v == si:
+                w = 4 if t == 0xA1 else 2; off = int.from_bytes(b[j:j + w], 'little'); body = b[j + w:]
+                if off >= N: continue                                    # a padding-only record (O3b appends one): no fixups follow it
+                if off + len(body) > N: out.append(omf.encode(t, b[:j + w] + body[:N - off])); continue
+        out.append(omf.encode(t, b))
+    return b''.join(out), bytes(img[N:L]), start_unaligned
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     import obj_externs
