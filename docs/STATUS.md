@@ -14,7 +14,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - status table: functions: functional 68, lib 701, matching 8415, unstarted 5704
 - status table: BYTES matching: 1474184 of 2774280 reconstructable (53.138%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 296 functions, 74218 B; twins (same shape) 60 functions, 2659 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 309 functions, 83088 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 166, same order as retail: 162
 <!-- figures:end -->

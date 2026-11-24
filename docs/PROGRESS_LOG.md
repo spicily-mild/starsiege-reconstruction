@@ -4606,3 +4606,6 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   copies in retail). Twin Turret_443a4c renamed (Turret_g -> Turret), turret_p5c in. check_state --full ALL CHECKS PASSED: 644 files, 53.10% of game
   code, 53.138% bytes matching. Open header leads of gOGLTx (macro workarounds in gOGLTx.cpp: chooseDynamicName without arena, Paletted dump/refresh
   members, the two extension strings and the 0x1000 count) in recon/notes (parallel_wrap record).
+- Session review: 98 requests, context 131k on average (188k at most), re-reading the context 69% of the cost; a /clear at 150k would have saved
+  about 15%. Lesson: the auto-mode classifier refuses a Workflow launch whose opt-in is only in STATUS; ask the owner for it in the session
+  (STATUS START HERE now says so). The gate fixes (twins, pins, Sfx names) cost about 30 requests at 150k+ context.

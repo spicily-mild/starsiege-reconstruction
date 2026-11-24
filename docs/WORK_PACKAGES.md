@@ -33,6 +33,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
    (a failure is undone with `git checkout tools/swaps.txt`); a separate `SS_WORK` folder is for agents and for two candidates
    at once: a separate folder first and the standard check after it is two checks for one result.
+   (e) A multi-agent run (Workflow) starts only on the owner's words in the same session: an opt-in written in STATUS is refused by the
+   auto-mode classifier (2026-11-24); ask him first, with the items ready.
 7. **Writes are checked before the commit that names them** (2026-11-21: a commit message once claimed two table changes a failed
    script had not written): chain the steps with `&&`, never `;`; a table is appended with `csv.writer`, never by `echo`/`cat >>` of
    a hand-made line (`scripts/table_lint.py`, a `check_state` step, fails on a shifted row). A count quoted in a log entry is read
