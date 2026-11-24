@@ -175,7 +175,7 @@ report 24/24 `match` once all 31 missions are parsed.
 ## 5. Cheat sheet
 
 **Calling convention and RTTI**
-- Borland `__fastcall`: arguments in eax, edx, ecx, then the stack.
+- Borland `__fastcall`: arguments in eax, edx, ecx, then the stack, pushed LEFT TO RIGHT (the 4th argument is pushed first, so the last one sits at [ebp+8]; confirmed 2026-11-24 by WeaponArray::fire 0x495354).
 - vtable layout in `.data`: `[tpid*][0][0][vfunc0]…`. The type descriptor (tpid) is in
   `.text`: +0 size, +4 mask, +6 name offset, +16 base list.
 - Common virtual slots: 0 read, 1 write, 2 version, 7 dtor, 8 processEvent, 9 processQuery,
