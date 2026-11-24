@@ -28,10 +28,10 @@ struct TurretOrderEv
 // the client-side object 0x15 (as in actionCoordinator.cpp / PlayerManager.cpp): its member at retail 0x5af408 takes an id/sound constant
 struct ClientObject15 : public SimObject { void fn5af408(int arg); };   // 0x5af408
 
-// stand-in for Part60 of vehicle_p.h (a sensor object; only the setter 0x54d5bc is used; vehicle_p.h cannot be included next to Weapon.h)
+// stand-in for Part60 of vehicle_p.h (a sensor object; only the setter 0x54d5bc is used; vehicle_p.h could not be included next to Weapon.h before 2026-11-24)
 struct Part60 { char pad[0x94]; void sub_54d5bc(int on); };
 
-// stand-in for the real StaticShape (staticShape_p.h cannot be included next to Weapon.h): only gives the base-class calls their real mangled names
+// stand-in for the real StaticShape (was: staticShape_p.h could not be included next to Weapon.h; it can since 2026-11-24, rebase pending): only gives the base-class calls their real mangled names
 struct StaticShape
 {
    bool processEvent(const SimEvent *);       // 0x4513ec
@@ -71,7 +71,8 @@ struct TurretDef
    int  mountCount;
 };
 
-// NOTE: staticShape_p.h and Weapon.h both define ESShapeInstance, so this header cannot include both; Turret derives from the base of
+// NOTE: (2026-11-24, headers) ESShapeInstance has one definition now (esShapeInstance.h) and staticShape_p.h + Weapon.h compile in one TU;
+// the rebase of Turret on the real StaticShape (and Part60 from vehicle_p.h) is still to be done and checked. Until then Turret derives from the base of
 // StaticShape (SimTSShape, 0x334 B) and pads StaticShape's members (0x334-0x768, layout in staticShape_p.h) as bytes.
 class Turret : public SimTSShape
 {

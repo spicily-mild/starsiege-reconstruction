@@ -8,9 +8,12 @@
 //   +0x48  nodes (ShapeNode **, +0x54)            = TS::ShapeInstance::fNodeInstanceList (VectorPtr<NodeInstance*>; array at +0x54)
 //   +0x70  shape (struct Shape *: radius +4, center +8, findNode)  = TS::ShapeInstance::fpShape (TS::Shape: fRadius +4, fCenter +8,
 //          findNode 0x615ddc); read through the public inline getShape()
+//          vehicle_p.h's Shape stand-in also had count0c0 at +0xc0 (veh7 GUESS: the number of detail levels): TS::Shape::fDetails.size()
+//          (Tribes layout: fDetails is the Vector at +0xc0, its count first)
 //   +0xa0  headXform (TMat3F)                     = TS::ShapeInstance::fRootDeltaTransform (Tribes name, same type)
 //   +0x168 matList (staticShape_p.h: 0x450448/0x45082c use +0x170/+0x184/+0x194 of it)  = altMats below
-//   +0x1b0 numDetails (vehicle_p.h, veh6 GUESS 0.3)  = collDetail below (the constructors store findDetail("coll0") there: better evidence)
+//   +0x1b0 numDetails (vehicle_p.h, veh6 GUESS 0.3)  = collDetail below (the constructors store findDetail("coll0") there: better evidence;
+//          the vehicle uses agree: animateDetail(collDetail) in vehicle_m2/m2c, and vehicle_m1 animates the details 0..collDetail-1)
 //   size 0x1bc: operator new 0x1bc in 0x45104c (StaticShape) and in setVehicleType (tank3); RTTI 444 B.
 // Methods the stand-ins called by address: sub_4bc784 = useAltMats, sub_4bc6fc = hasSkinTexture, sub_4bc574 = getSkinName,
 // sub_4bc2e8 = setSkinPattern, sub_4bc330 = loadSkin, sub_61ffec = TS::ShapeInstance::setDetailLevel, sub_620190/sub_6201d0 =
