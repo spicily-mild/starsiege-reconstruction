@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** grdRender (1a) with ONE matcher, then W-004 Turret rebase (matcher). A next multi-agent run only on the owner's words in that session.
+**START HERE:** W-004 Turret rebase (matcher) (grdRender: already whole in the relink since recon 3fda5a9, checked 44th session). A next multi-agent run only on the owner's words in that session.
 Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -35,7 +35,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA 
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. By probable size (`gap_owner.py`): grdRender 21.1 KB (0x5e4070-0x5e9380, brief `recon/notes/grdRender_brief_2026-11-24.md`), FearDynamicDataPlugin 17.4, gOGLTx 15.2, soundFX 7.9 (with queue row Sfx::Manager), dlgIRCChat 5.9; then MDFmem. At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. By probable size (`gap_owner.py`): FearDynamicDataPlugin 17.4, gOGLTx 15.2, soundFX 7.9 (with queue row Sfx::Manager), dlgIRCChat 5.9; then MDFmem. At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
