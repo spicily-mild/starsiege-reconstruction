@@ -4528,3 +4528,20 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   6b507c (restoreTarget). Also: the exported-communal rule no longer counts a dropped copy as an earlier definer (11 drops instead of 7 on
   the old lines, relink unchanged). ILINK32 facts in TOOLCHAIN.md. Still blocked: vehicle_p1 (data order vs vehicle_m1a's vtables, a
   shared dword). The agent's "2,000 B" figure was wrong; the relink says +7,566 B. blockers.csv: three rows removed.
+- **Review of the process (owner: "Review and help refine this process and make sure we arent missing such obvious thing again").**
+  The grdRender miss was one case of a kind: a work list sized or filtered by a derived table, with nothing printing what was dropped.
+  New audit `scripts/work_coverage.py` puts each of the 5,938 unstarted functions (1,338,532 B) in exactly one bucket by the list that
+  shows it. It found a second, larger case at once: **`class_queue.py` left a run out of its default view as soon as one function
+  matched** (a twin, a communal): 139 runs, 831,740 B = 62% of all unstarted code, 55 of them under 10% done (525,636 B: Projectile 1 of
+  66 functions matched, Flyer 2 of 107, HudMtrCtrl 29 of 211, Redbook, ESBeam, SimCameraEasy, GuiShapeView). The session start said
+  "598 class runs untouched; 358,468 B" and the class order ran through small leftovers. Fixed: a run leaves the ranking only when a
+  recorded class run worked it (class_runs.csv ranges): 645 runs, 866,392 B ranked; 81 worked runs with 320,532 B left listed under it.
+  Buckets now: queue 868,472 B, worked with code left 320,480 B, Tribes tails 11,704 B, not code 21,208 B, Tribes files not swapped
+  46,724 B, gaps credited 41,984 B, **BLIND 27,960 B in 19 ranges** (largest: 8,432 B gap before simVolumetric.cpp 0x65cfa4-0x65f690,
+  which gap_owner's forward-only chain does not reach; leftovers in the named ranges of snowfall 4,568 B and netCSDelegate 4,468 B, both
+  in blockers.csv; glidesfc 3,468 B). Second source for sizes (Part 2): 14 not-swapped Tribes files have under half the functions named
+  that their source or June 1999 object holds (grdRender 4 of 49/233, gOGLTx 16 of 50/76, soundFX 8 of 58, FearDynamicDataPlugin 13 of
+  63); gate on the swapped files: 34 of 45 truly cut-short files flagged (76%), 2 false flags of 93. Also: `session_start.py` cut
+  next_targets after six lines, so the new gap_owner section was not shown; fixed, and it prints the audit line. Rule: WORK_PACKAGES
+  §1 item 7b (lists say what they leave out; a second source for a size that decides the order; remainders over 5 KB broken down;
+  the owner's knowledge against a figure = audit the figure). Owner question 1 (STATUS): class runs follow the corrected queue.

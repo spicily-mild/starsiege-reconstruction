@@ -6,8 +6,8 @@ Known blocks that are not a class's code (WORK_PACKAGES §4a "class_queue mislab
 every count and range (0x4c598c-0x4c5d2c: 8-byte stubs, one per GUI class, that made every GUI range start at 0x4c5xxx;
 0x4c5d2c-0x4cac64: Borland RTTI type descriptors, data in _TEXT); runs mostly inside RELABEL are shown under that name.
 Checked: the top rows before/after against blockmap and the RTTI sizes (2026-11-22/23).
-usage: python3 -I scripts/class_queue.py [--small N] [--top N] [--all]   (--all: include runs that are partly started)"""
-import csv, os, sys, collections
+usage: python3 -I scripts/class_queue.py [--small N] [--top N] [--all]   (--all: also rank the runs a recorded class run worked)"""
+import csv, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 SMALL, TOP = arg('--small', 1024), arg('--top', 30)
@@ -31,21 +31,40 @@ def tribes_tail(rr):
     hit = collections.Counter(tu for r in rr for lo, hi, tu in TRIBES_TAIL if lo <= int(r['addr'], 16) < hi)
     tu, n = hit.most_common(1)[0] if hit else ('', 0)
     return tu if n * 2 > len(rr) else ''
-out = []; tails = []
+# Which runs the default view leaves out (changed 2026-11-24, scripts/work_coverage.py): until then a run vanished from the queue as soon
+# as ONE of its functions matched (a twin, a communal swapped with another file): 139 runs, 831,740 B, 62% of all unstarted code, 55 of
+# them under 10% done (Projectile 1 of 66 functions, Flyer 2 of 107, HudMtrCtrl 29 of 211). Now a run is left out only when a recorded
+# class run worked it (most of its functions inside a retail_range of tables/class_runs.csv with a run named); those are listed below
+# the queue with what is left (their open functions: tables/blockers.csv).
+WORKED = []
+for r in csv.DictReader(open(ROOT + '/tables/class_runs.csv', newline='', encoding='utf-8', errors='replace')):
+    if r['runs'].strip().lower() in ('', 'none', '-'): continue
+    WORKED += [(int(m.group(1), 16), int(m.group(2), 16)) for m in re.finditer(r'0x([0-9a-f]+)-0x([0-9a-f]+)', r['retail_range'].lower())]
+def was_worked(rr):
+    return 2 * sum(1 for r in rr if any(lo <= int(r['addr'], 16) < hi for lo, hi in WORKED)) > len(rr)
+out = []; tails = []; wk = []
 for cls, rr in runs.items():
     un = [r for r in rr if r['status'] == 'unstarted']
-    if not un or (len(un) < len(rr) and '--all' not in sys.argv): continue
+    if not un: continue
     sz = [int(r['size']) for r in un]
+    if was_worked(rr) and '--all' not in sys.argv:
+        wk.append((sum(sz), cls, len(un), len(rr) - len(un), len(rr))); continue
     small = sum(s for s in sz if s <= SMALL); nlarge = sum(1 for s in sz if s > SMALL)
     a = [int(r['addr'], 16) for r in rr]
     tt = tribes_tail(rr)
     if tt: tails.append((cls, len(un), sum(sz), tt, min(a), max(a))); continue
-    out.append((small / (len(un) + 3 * nlarge), cls, len(un), sum(sz), small, nlarge, max(sz), sum(1 for r in un if r['name']), min(a), max(a)))
+    out.append((small / (len(un) + 3 * nlarge), cls, len(un), sum(sz), small, nlarge, max(sz), sum(1 for r in un if r['name']), min(a), max(a), len(rr) - len(un)))
 out.sort(key=lambda x: -x[4])
 print('%-52s %5s %8s %8s %5s %7s %5s %s' % ('class run', 'funcs', 'bytes', 'small B', 'large', 'largest', 'named', 'range'))
-for sc, cls, n, b, sm, nl, mx, nm, lo, hi in out[:TOP]:
-    print('%-52s %5d %8d %8d %5d %7d %5d %#x-%#x' % (cls[:52], n, b, sm, nl, mx, nm, lo, hi))
-print('%d class runs untouched; %d B, of it %d B in functions <= %d B' % (len(out), sum(x[3] for x in out), sum(x[4] for x in out), SMALL))
+for sc, cls, n, b, sm, nl, mx, nm, lo, hi, done in out[:TOP]:
+    print('%-52s %5d %8d %8d %5d %7d %5d %#x-%#x%s' % (cls[:52], n, b, sm, nl, mx, nm, lo, hi, '  (+%d matched elsewhere)' % done if done else ''))
+print('%d class runs not worked yet (%d of them with stray matches); %d B, of it %d B in functions <= %d B'
+      % (len(out), sum(1 for x in out if x[10]), sum(x[3] for x in out), sum(x[4] for x in out), SMALL))
+if wk:
+    wk.sort(reverse=True)
+    print('-- worked by a recorded class run, code left (tables/class_runs.csv; open functions in tables/blockers.csv): %d runs, %d B'
+          % (len(wk), sum(w[0] for w in wk)))
+    for b, cls, n, done, allf in wk[:min(TOP, 6)]: print('   %-48s %4d left %7d B  (%d of %d functions matched)' % (cls[:48], n, b, done, allf))
 if tails:
     print('-- probably a Tribes file\'s tail (gap_owner.py chain; back-port with that file, not a Starsiege-only run): %d runs, %d B'
           % (len(tails), sum(t[2] for t in tails)))

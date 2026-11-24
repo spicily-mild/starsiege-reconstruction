@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 39th session: 618 files, 50.91% of game code).** `check_state --full`: ALL CHECKS PASSED, 618 files (2026-11-24). Both repos committed, bundled.
-This session: mid-dword `_DATA` device (toolchain agent; HARNESS "Mid-dword _DATA"): staticShape_p1h, p2c, vehicle_m3d, simCameraOrbit_p8 in (+7,566 B). `gap_owner.py`: split_map cut short files that never compiled (grdRender 1,044 -> 21,124 B probable); 12 queue runs (14 KB) are Tribes tails.
+This session: mid-dword `_DATA` device (HARNESS; four parts, +7,566 B). **Audit of the work lists** (`work_coverage.py`, rule WORK_PACKAGES §1.7b): grdRender is 21 KB, not 1 KB (`gap_owner.py`); the class queue hid 832 KB (fixed).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -37,7 +37,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
-   NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from SmackerCtrl; no Tribes relative), then the queue. GuiIRCListBox waits on onRender, ActionCoordinator's
+   Queue corrected 2026-11-24: top HudMtrCtrl 65 KB, Flyer 47, HudBaseCtrl 29, Projectile 27 (fork names); the old view's next was GuiHeadAnimate 0x501e34. GuiIRCListBox waits on onRender, ActionCoordinator's
    middle on a `VehicleCreateRequestEvent` ctor in `PlayerManager.h` (headers). Later or blocked: Herc float file 0x49c4c4-0x4a1bfc; TD block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv`. From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon
@@ -51,6 +51,6 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked Tribes copies in recon: dnet NullNet, gfx glidesfc and glidetx, terrain grdRender, simgui simGuiScrollCtrl.
 **Where things are** (all git-ignored): `data/builds`, `data/cd_images` and `data/extract` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`, `data/inbox_*`, `data/inbox_picks/`, `work/bitflip_evidence/`; `ghidra/proj_retail` (retail, use this). `work/` is NOT backed up.
 The other three projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation`, `/home/olli/claude/starsiege-lab` (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
-**Exchange:** four members; `session_start.py` prints the open requests both ways (no list is kept here). Exes may be requested (owner). **Pending owner questions:** none open.
+**Exchange:** four members; `session_start.py` prints the open requests both ways (no list is kept here). Exes may be requested (owner). **Pending owner questions:** 1. Class runs follow the corrected queue (large never-worked runs first) unless you say otherwise.
 **Decisions in force that `CLAUDE.md` does not hold (full words: exchange README rules 12-13, PROGRESS_LOG "STATUS paragraphs moved 2026-11-23"):** toolPlugin is `functional`, out of the relink; one writer per run table (the lab); exe questions are answered here from retail 1.000; **the parallel run waits, do not raise it**; guard hooks (they protect the three other projects' folders) change only on his word (a read of a protected path: `.replace()` on the next line); Tribes files before the class order (1a); the class order otherwise stays; IDA Free shelved; third-party readers per tool (cicdec allowed).
 **Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; **confirm R-050 to the archive yourself (you said you would)**; Borland `.tds`/`.map`: `github.com/earthsiege2/ghidra-borland-demangler`; a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`);

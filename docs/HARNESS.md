@@ -486,3 +486,9 @@ match the failure words too, or a failed run waits for ever.
   following `?gap` rows and `class:` rows the Tribes file names, up to the next file). `--gate`: 76% on the 103 cut-short swapped files,
   median overshoot 52 B. `next_targets.py` prints its list (files that do not compile included); `class_queue.py` lists class runs in a
   Tribes file's chain apart ("probably a Tribes file's tail"). A hint for ranking, never a file bound.
+- `scripts/work_coverage.py` (new; rule WORK_PACKAGES §1.7b): every unstarted function in exactly one bucket by the work list that shows it
+  (asserted to add up), the BLIND ranges with their neighbours, and `CUT SHORT?` for not-swapped Tribes files whose named functions are
+  under half of a second estimate (source definitions, June 1999 object). `--line` is printed by `session_start.py`; gate in the docstring.
+- `scripts/class_queue.py` (changed): a run leaves the ranking only when a recorded class run worked it (`tables/class_runs.csv` ranges),
+  no longer when any one function matches; worked runs with code left and Tribes tails are listed under the ranking.
+- `scripts/session_start.py` (changed): prints next_targets' gap_owner section (it cut the output after six lines) and the audit line.

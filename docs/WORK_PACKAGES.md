@@ -39,6 +39,16 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    back from the file.
    **While an agent works in the same tree, commit by path (`git commit FILES`), never `commit -a`** (2026-11-24: two STATUS trims
    swept a running agent's untested delinker edits into HEAD; undone the same hour).
+7b. **Every list says what it leaves out** (owner, 2026-11-24: "make sure we aren't missing such obvious thing again"). Two blind spots
+   of one kind were found that day: a work list sized or filtered by a derived table, and nothing printed what was dropped
+   (grdRender 1,044 B in the tables, 21 KB in retail: split_map ends a file at its last NAMED function; the class queue hid a run as soon
+   as one function matched: 831,740 B, 62% of all unstarted code). So: (a) `scripts/work_coverage.py` puts every unstarted byte in exactly
+   one bucket (asserted) and `session_start.py` prints its line: a BLIND figure or a `CUT SHORT?` list that grows is a §4a **blocker**.
+   (b) A tool that ranks or filters prints the count and bytes of what it does not show. (c) A size that decides the order of work
+   needs a second, independent source (function count of the Tribes source, the June 1999 object, `blockmap.py` on retail): one derived
+   table is not enough. (d) A remainder ("gaps", "other", "left") over 5 KB is broken down by its largest parts before a decision rests
+   on it. (e) When the owner's knowledge of the game contradicts a figure, audit the figure first (2026-11-23: "the source code is well
+   known to have little difference" against our "25 KB of Tribes files left": the figure was wrong, not the owner).
 8. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
 
 ## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)
