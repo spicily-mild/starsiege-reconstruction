@@ -83,10 +83,6 @@ addr,size,source,file,symbol
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
 0x444da4,19,twin,job03,Canvas_g::paint
 0x44f98c,22,twin,job11,J11Q44f98c::processQuery
-0x4504cc,513,twin,job01,StaticShape::fnLookup
-0x4506d0,234,twin,job01,StaticShape::fnResolve
-0x4527d4,2549,recon,staticShape_p2,@StaticShape@inspectRead$qqrp7Inspect
-0x4531cc,3032,recon,staticShape_p2,@StaticShape@inspectWrite$qqrp7Inspect
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x457074,113,recon,staticShape_p3,@StaticShape@processArguments$qqrippxc
 0x4570e8,6,recon,staticShape_p3,@StaticShape@version$qqrv

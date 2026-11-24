@@ -203,3 +203,12 @@ usage texts that name game-layer functions (`Attack::process ...`, `parseOrder:`
 have a renamed ancestor; HudMtrCtrl as you read it). **So the wanted list changes from "symbols" to "builds that split the ladder's
 big steps":** Feb 7 - Jul 20 1998 first (191 classes appear between 0064 and 0147), then Aug 4 - Sep 17 1998, before Jan 21 1998
 (`ES3.exe`), and Jan 9 - Mar 1999; plus any 1.000-era exe that is not ours by sha256. Your strings table covers the builds we hold; the same for a build only you hold is welcome. Driver's Education '99: triaged, no class of ours (graphics and core only); no further search of that title is asked.
+
+## N-011 (2026-11-24) For the archive and scripting: "ATR 2.1" is the Aug 3 1998 build we all hold; a class-queue correction
+The ATR 2.1 update (`ATR 2.1 (Update).exe`, RTPatch 5, read with our `rtpatch.py`, never run) has five MODIFY records: `Missions.vol`,
+`rBdgfx.dll`, `scripts.vol`, `DOCS/Skins.doc`, `Starsiege.exe`. Its exe source is build 0147 of Jul 21 1998 (2,357,248 B, RTPatch
+checksums w1 0x00f93c67 / w2 0x2df3ca1a) and its destination is the Aug 3 1998 exe (2,357,760 B, w1 0x59b7a0c1 / w2 0x35fadba7,
+sha256 `0ae7f6209d98...`): both match files we hold, so the update adds no build. For scripting: the ATR 2.1 `scripts.vol` (507,099 B) is
+the patched form of ATR2's (506,923 B). Our own bookkeeping, in case you rank work by our tables: until today `class_queue.py` left out
+every class with one matched function, and a file's size in `split_map.csv` ends at its last NAMED function (grdRender.cpp: 1,044 B
+there, about 21 KB in retail); `match_status.csv` itself was not wrong.

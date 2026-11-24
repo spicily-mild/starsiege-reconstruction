@@ -4545,3 +4545,10 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   next_targets after six lines, so the new gap_owner section was not shown; fixed, and it prints the audit line. Rule: WORK_PACKAGES
   §1 item 7b (lists say what they leave out; a second source for a size that decides the order; remainders over 5 KB broken down;
   the owner's knowledge against a figure = audit the figure). Owner question 1 (STATUS): class runs follow the corrected queue.
+- **Handoff of the thirty-ninth session.** `tools/check_state --full`: ALL CHECKS PASSED, 618 files, 1,412,401 B = 50.91% of game code
+  (status table 1,413,252 of 2,774,280 B, 50.941%). `second_tier.py` rerun: recon files 326 functions, 83,812 B; twins 64 functions,
+  2,735 B. Session review (this session's transcript): 124 requests, largest context 220,974 tokens, reading the context again 58% of
+  the cost, 1 agent; the context passed 150k at about request 88 and the owner's next three requests came in the same conversation
+  (told each time). Tool friction fixed: `session_review.py` without a path reviews the session before the current one (handoff skill
+  line corrected). Exchange: note N-011 (ATR 2.1 = the Aug 3 1998 build; the two bookkeeping corrections). Open owner question 1: class
+  runs follow the corrected queue unless he says otherwise.

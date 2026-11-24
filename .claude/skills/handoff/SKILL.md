@@ -14,7 +14,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
    (rewrites `docs/TOOL_INDEX.md`) and, after a change to a skill, an agent page or a current doc, `python3 -I scripts/doc_refs.py`
    (names of files that do not exist: a hint list, read it). A throwaway script used three times becomes a `scripts/` tool. Anything in `work/` that cost
    tokens to make (job files, results, recipes) is copied to `recon/` or `docs/` first: `work/` is not backed up.
-   `python3 -I scripts/session_review.py --prompts` (since 2026-11-23): where this session's tokens went (context per request,
+   `python3 -I scripts/session_review.py "$(ls -t ~/.claude/projects/-home-olli-claude-transfer-linux-kit-starsiege/*.jsonl | head -1)" --prompts`
+   (since 2026-11-23; with no path it reviews the session BEFORE this one, found 2026-11-24): where this session's tokens went (context per request,
    the largest results, failed and repeated commands, notifications); one line of it goes into the PROGRESS_LOG entry, and a
    habit it shows becomes a line in WORK_PACKAGES §1.7 or a tool fix.
 1. **Committed state must pass.** If `tools/swaps.txt` holds an unfinished batch, save it (`cp tools/swaps.txt tools/swaps_batch_wip.txt`)
