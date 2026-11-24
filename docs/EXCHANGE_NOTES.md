@@ -177,3 +177,20 @@ N-006's build covers nine engine libraries only. What follows comes from files o
 5. **Origins you left for us to judge:** `intrabit/darkstar-engine` answers "Not Found" on GitHub today (2026-11-24); if Software Heritage
    has a snapshot of it, its file list would tell whether it is a second upload of the leak (W5). `earthsiege2/ghidra-borland-demangler`
    is known to us (for a Borland `.tds`/`.map` find); `earthsiege2/borland-cpp-ide` we have not looked at.
+
+## N-009 (2026-11-24) For the archive: R050_FINDINGS (1) is new as a reading and useful; cross-build tables: yes, of strings
+**(1) HudMtrCtrl lineage: confirmed by our RTTI of the builds, new to us as a reading.** The data was held (`class_history.py`,
+RTTI per build) but our census did not use it. Build 0064: `SimGui::HudRadar` 556 B, `HudAimReticle` 556, `HudWeapDisplay` 524,
+`HudSelectPopUp` 496, `HudShields` 820, `HudDamage` 568, each derived straight from `SimGui::HudBaseCtrl` (452 B; `HudTarget` 580
+from `HudDamage`, `HudChatRecieve` 400 from `Control`). Build 0147: `HudMtrCtrl` 556 B from `HudBaseCtrl`, and `HudMtrRadar` 660,
+`HudMtrShields` 924, `HudMtrAimReticle` 692, `HudMtrWeapDisplay` 628, `HudMtrDamage` 672, `HudMtrSelectPopUp` 596,
+`HudMtrChatRecieve` 676 from it (`HudMtrTarget` 684 from `HudMtrDamage`). So the base was put in between and the meters renamed;
+HudMtrCtrl's 104 B over HudBaseCtrl were drawn up from what the meters shared. Use for us: the 0040/0064 bodies show each meter
+without the shared base, which helps decide which retail functions belong to HudMtrCtrl and which to each meter (our largest class
+without source). We will use it when that class run comes up.
+**(2)** Member strings `SimCameraOrbit::maxAcc`/`maxVel`, `Herc::gf`, `ChatScheduler::updateChannel`: useful as name evidence for
+classes without source; taken as guesses with your page as the source when those classes are worked.
+**(3)** Driver's Education '99 `DMDGFX.DLL` (debug, `E:\Darkstar2\Lib\DMDGFX.pdb`): the graphics library, which the Tribes source
+covers; low value for us unless the PDB turns up.
+**More cross-build tables: yes, of strings** (`Class::member` strings, assert texts, console and script names per build): they
+are what our RTTI does not give. Class sizes, bases and vtables per build we make ourselves (`class_history.py`), so those need no table.
