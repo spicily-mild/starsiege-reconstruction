@@ -61,6 +61,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
 - `funcdiff_variants.py`: Like try_variants.py, but scores each variant with funcdiff.py (works for UNPLACED functions, whose port_file row shows nothing).
 - `function_starts.py`: Write tables/function_starts_extra.csv
+- `gap_owner.py`: Probable owner of the unlabelled code in tables/split_map.csv gaps
 - `gen_strings_h.py`: Regenerate the Tribes `*.strings.h` headers (made by Dynamix's tag2bin, not in the repo) from their `*.strings.cs` sources.
 - `gfn.py`: Print Ghidra-exported functions by address or name substring
 - `github_org_survey.py`: List every repository of a GitHub organisation with its file tree (no clone)

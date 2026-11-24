@@ -68,3 +68,15 @@ print('%d files not in the relink (%d swapped in, %d parked)%s' % (len(rows), le
 print('%-22s %-6s %5s %8s %4s %7s %4s %7s  %s' % ('file', 'from', 'exact', 'bytes', 'fix', 'bytes', 'unpl', 'score', 'parked'))
 for k, v in rows[:top]:
     print('%-22s %-6s %5d %8d %4d %7d %4d %7d  %s' % (k[:22], v['src'], v['ex'], v['exb'], v['d'], v['db'], v['u'], v['score'], parked.get(k.lower(), '')[:70]))
+
+# Files the table above cannot list (no object: they do not compile) or lists too small (their split_map range was cut short at the
+# last named function): scripts/gap_owner.py credits the gaps and class rows after them (gate in its docstring: 76%, a hint).
+try:
+    sys.path.insert(0, ROOT + '/scripts'); import gap_owner
+    g = sorted(((k, v) for k, v in gap_owner.credit().items() if v['gap'] + v['anch'] >= 1500), key=lambda kv: -(kv[1]['anch'] + kv[1]['gap']))
+    print('-- by split_map + gap_owner.py (probable bytes, incl. code past the named range; not swapped):')
+    for k, v in g[:12]:
+        print('   %-24s anchored %6d + after it %6d = %6d B%s' % (k[:24], v['anch'], v['gap'], v['anch'] + v['gap'], '   <- cut short' if v['gap'] > v['anch'] else ''))
+except Exception as e:
+    print('-- gap_owner.py failed: %s' % e)
+

@@ -4500,3 +4500,19 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   upper-case `.CPP` swaps line, `port_file.py` on an UNPLACED function, funcdiff's false mark on a `-1` store.
   Exchange: export written (92 files); the check ends `RESULT: 1 ERRORS`, the archive's `picks.csv` newer than its manifest
   (told to the archive session); L-007 stays open with the class runs.
+
+## 2026-11-24 thirty-ninth session
+- **N-010 intake:** the ATR 2.1 update (RTPatch, read with `rtpatch.py`, not run) turns build 0147 into `Starsiege_atr2_19980803.exe`
+  (w1/w2 checksums of both ends match our files): no new rung (RELEASE_BUILDS, NAMES_WANTED).
+- **File sizes cut short by the split map (owner: "this is a huge issue ... Why was this not noticed before"; then "Fix it").** Cause:
+  `split_text.py` draws a file's range from its first to its last NAMED function; a file that never compiled gets names only from
+  strings or an ordered fit, so its range can stop early and the rest lies in the next `?gap` row, or in a `class:` row made from RTTI.
+  grdRender.cpp was counted 1,044 B (4 functions) and is 0x5e4070-0x5e9380, 49 functions, 21,264 B. `next_targets.py` lists only
+  compiled files and the hidden back-ports count of 2026-11-23 took sizes from those ranges; the "gaps 64,740 B" lump was never split by
+  neighbour. The headline was never wrong (gaps were in the reconstructable total); the ranking was.
+  Fix: `scripts/gap_owner.py` (the CHAIN rule: gaps and class rows the Tribes file names, up to the next file; gate on the swapped files,
+  truth split_verified: 103 cut-short ranges, true end inside the chain 78 = 76%, median overshoot 52 B; round 1 with A:: definitions 68%).
+  `next_targets.py` prints the probable sizes (grdRender 21,124, FearDynamicDataPlugin 17,400, toolPlugin 15,776, gOGLTx 15,244, soundFX
+  7,868, simVolumetric 6,768, dlgIRCChat 5,860 B). `class_queue.py` lists class runs in a Tribes file's chain apart: 12 runs, 14,060 B
+  that the Starsiege-only queue held (Sfx::Manager+SoundEvent 6,032 B = Tribes soundFX.cpp; SimGui::Delegate 2,812 B by dlgIRCChat;
+  Surface+Glide::Surface 1,848 B by glidesfc). Limit: a file with any part swapped is left out of the credit.

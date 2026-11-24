@@ -26,7 +26,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
-   N-010 answer read (R050_FINDINGS §8-9): no new rung; ATR 2.1 = our atr2_19980803. Tribes 1.1/1.3 and patches picked, unused. V12 tree: `fork_names.py --dir data/tribes2_engine/engine CLASS --body`.
+   N-010 answer read (R050_FINDINGS §8-9): no new rung; ATR 2.1 = our atr2_19980803. Tribes 1.1/1.3 and patches picked, unused. V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
@@ -34,7 +34,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
    persist and gram.cpp DONE 2026-11-24 (UNPLACED: `funcdiff.py` at the status table's address first); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 19 + glidetx 4 parts swapped; left: 5 glidetx + 2 glidesfc at stop rule (blockers.csv),
-   simGuiScrollCtrl p1-p4 swapped (3 header requests: blockers.csv). Not compiling, bodies hidden in split_map gaps: **grdRender 0x5e4070-0x5e9380, 21,264 B** (brief `recon/notes/grdRender_brief_2026-11-24.md`), gOGLTx ~12 KB (0x62cd30-0x62fae8). snowfall p1 swapped (renderSnow 4 B off blocks the rest). Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
+   simGuiScrollCtrl p1-p4 swapped (3 header requests: blockers.csv). Not compiling: **grdRender 0x5e4070-0x5e9380** (brief `recon/notes/grdRender_brief_2026-11-24.md`), gOGLTx. snowfall p1 swapped (renderSnow 4 B off blocks the rest). By probable size (`gap_owner.py`): grdRender 21.1 KB, FearDynamicDataPlugin 17.4, gOGLTx 15.2, soundFX 7.9 (its tail is queue row Sfx::Manager), dlgIRCChat 5.9; then MDFmem.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
