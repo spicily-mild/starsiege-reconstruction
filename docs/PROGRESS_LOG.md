@@ -4127,3 +4127,11 @@ the sharing rule is not written into the exchange README, which holds the rules 
   of that function likely still differs. All names but the vtable slots are guesses (0.3-0.4; header `recon/include/guiTabCtrl_p.h`).
   Quirk C72. Next: NetStats in the queue is mostly Starsiege's main-program file (ESMain/EarthSiegeGame 0x401218-0x403180): brief
   it against Tribes `program/code/main.cpp` (FearMain).
+- **Starsiege main-program file 0x401218-0x40246c** (matcher esmain, sonnet; report `recon/notes/reports/esmain_2026-11-23.md`): Tribes
+  `main.cpp` as Starsiege made it: ESMain (the `Main` object), EarthSiegeGame (init registers the plugins), CDInfo (CD-ROM finder),
+  setupPrefs, NetStats::~NetStats; data 0x6b47e4-0x6b49f8 byte-equal. 0x401000-0x401218 is c0w32; 0x40246c-0x404460 are type
+  descriptors and the program's communal Vector/plugin-destructor instances, not this file's source (the brief's "NetStats run" was
+  mostly those). 13 of 16 public functions EXACT (lead re-check), start (ESMain::start 0x4019c4: SimWorld spilled to [esp] in retail)
+  and setupServerManager 0x402004 (register only) DIFF at the stop rule; the lead's three spellings of start (block, split, no mgr)
+  moved nothing. Not swapped: literals end mid-dword, no cut. SSTimerSet ctor changed to (id, interval) on the agent's evidence
+  (retail callers leave ecx unset; ALL CHECKS PASSED, recon 5907016). Quirk C73. Names are guesses except the Tribes-shared ones.

@@ -1226,3 +1226,19 @@ addr,name,confidence,evidence
 0x4f4218,SimGui::GuiTabList::onRender,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
 0x4f437c,SimGui::GuiTabList::renderTab,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
 0x4f44fc,SimGui::GuiTabList::onMessage,30,exact recon (recon/program/code/guiTabCtrl.cpp); guess from retail use
+0x401218,CDInfo::findCD,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x401378,CDInfo::isDrive,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4013a0,EarthSiegeGame::init,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x401808,EarthSiegeGame::endFrame,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x40191c,ESMain::ESMain,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x40193c,ESMain::~ESMain,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4019ac,ESMain::initApplication,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4019bc,ESMain::initInstance,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4019c4,ESMain::start,20,"draft, not exact recon (recon/program/code/esMain.cpp); guess from retail use"
+0x401e4c,ESMain::onIdle,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x401ef4,ESMain::onExit,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x401f48,ESMain::messageLoop,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x402004,setupServerManager,20,"draft, not exact recon (recon/program/code/esMain.cpp); guess from retail use"
+0x4022d4,clearObject3,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4022fc,setupPrefs,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
+0x4023c0,NetStats::~NetStats,30,exact recon (recon/program/code/esMain.cpp); guess from retail use
