@@ -437,3 +437,27 @@ match the failure words too, or a failed run waits for ever.
 - `exchange_check.py`: more than 12 new files are printed by folder, smallest first (`--all`: every file). Exported to all.
 - `export_for_agents.py` removes `__pycache__` folders from our drop; `mis_tool.py`, `ssnet.py` write no bytecode.
 - the Dynamix-binaries index tool is now `toolbin_index.py` (it was run by mistake for `script_index.py`); the table keeps its name.
+
+## 2026-11-23/24 thirty-fifth session (Tribes first, the fork headers, the June 1999 MSVC build): tools made or changed
+- `scripts/calibrate.py` `glob_inc()`: the Glide SDK folder of the Tribes tree (`darkstar/Dgfx/glide`) is on the include path (it is not
+  named `inc`, so glide.h was never found: glidein, gglidedev, glidesfc, glidetx compile now). A header a Tribes file misses: `find tribes -iname NAME` first.
+- `scripts/port_file.py`: finds sources with an upper-case `.CPP` (PERSIST.CPP, GRAM.CPP).
+- `scripts/probes/fork_headers_bc5.py SRC OUT --patches recon/notes/fork_headers_bc5_patches.txt`: Borland 5.02 readable copy of a third
+  party's re-created Tribes game headers (gate: 116 of 205 game files compile); `scripts/probes/tribes_program_sweep.py --fork DIR`.
+- `scripts/fork_names.py` (`--survey`, `CLASS [--body]`, `--grep WORD`): names from those headers; printed by `tribes_relatives.py`
+  in every brief (its gate re-run: 90% / 95%).
+- **Dynamix's June 1999 MSVC debug build** (`data/tribes_initial_80988cf/`): `scripts/probes/msvc1999_check.py` (the lead's reader:
+  `names ROOT WORD`, `pdb PDB`, `classes PDB [WORD]`, `type PDB CLASS [--methods]`, `locals OBJ WORD`, `sizes ROOT [--csv]`; gate: every
+  type stream parses to its exact length, no unknown leaf, offsets ascending) and `scripts/msvc1999.py` with `probes/msvc1999_vs_tree.py`,
+  `probes/msvc1999_gate.py` (the agent's independent reader; tables `msvc1999_symbols/types/locals/vs_tree/class_sizes_seen.csv`;
+  the two readers agree on all 2,350 class groups). Use: `locals` before any engine function, `type` before any engine header;
+  a class changed after retail: look in `Terrain2/dmterr.pdb` and the exporter's `vc50.pdb` first (older header copies).
+- `scripts/probes/names_census.py [--csv tables/names_missing_classes.csv]`: names found against names missing.
+- `scripts/debug_scan.py PATH... [--csv OUT]`: files that carry names (PDB, TDS, objects, libraries, exes with debug information,
+  unstripped ELF, linker maps, leftovers, Dynamix build names, developer paths); gate in its docstring; exported to the archive (R-050).
+- Habits this session showed: (1) `tools/check_state` is started from the project root (started from `work/` it never ran; the log
+  said so and I did not read it); (2) a wait loop must not `pgrep -f` a pattern that its own command line holds: run the long command
+  with run_in_background and act on its notification; (3) a text replaced inside a CSV by hand: no commas, or go through the csv
+  module (`table_lint.py` caught six broken rows); (4) evidence handed to an agent is still read first-hand before a verdict on its
+  worth is written (owner, twice); (5) the context passed 400k tokens: after a `/clear` advice that the owner does not take, keep every
+  step to one command and put long jobs into agents.

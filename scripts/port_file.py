@@ -26,7 +26,7 @@ name = os.path.basename(args[0]).rsplit('.', 1)[0] if args[0].endswith('.cpp') e
 def find(tree):
     """<lib>/code/NAME.cpp under tree, case-insensitive (Tribes uses Code/ and code/); skips Tools/ and Unused/ copies."""
     out = []
-    for p in glob.glob(ROOT + '/' + tree + '/**/*.cpp', recursive=True):
+    for p in glob.glob(ROOT + '/' + tree + '/**/*.cpp', recursive=True) + glob.glob(ROOT + '/' + tree + '/**/*.CPP', recursive=True):   # PERSIST.CPP, GRAM.CPP (2026-11-24)
         parts = [x.lower() for x in os.path.relpath(p, ROOT + '/' + tree).split(os.sep)]
         if parts[-1][:-4] == name.lower() and len(parts) >= 3 and parts[-2] == 'code' and 'tools' not in parts and 'unused' not in parts \
            and parts[0] not in ('notes', 'twins'):     # recon/notes (saved variants, reports) and recon/twins are never the file (2026-11-21)

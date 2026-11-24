@@ -215,21 +215,6 @@ addr,size,source,file,symbol
 0x528e78,19,twin,job12,J12C1::paint
 0x52ac5c,21,twin,job10,J10M52ac5c
 0x52b18c,23,twin,job10,J10L52b18c::processEvent
-0x530fcc,48,recon,hostDelegate,@SimGui@HostDelegate@$bctr$qqrv
-0x530ffc,90,recon,hostDelegate,@SimGui@HostDelegate@getVisiblePageTab$qqrv
-0x531058,79,recon,hostDelegate,@SimGui@HostDelegate@showPage$qqri
-0x5310a8,102,recon,hostDelegate,@SimGui@HostDelegate@focusEdit$qqrul
-0x531110,805,recon,hostDelegate,@SimGui@HostDelegate@saveServerSettings$qqrv
-0x531438,344,recon,hostDelegate,@SimGui@HostDelegate@saveTeamAllowance$qqrv
-0x531590,189,recon,hostDelegate,@SimGui@HostDelegate@saveTransport$qqrv
-0x5318f4,161,recon,hostDelegate,@SimGui@HostDelegate@loadMissionList$qqrv
-0x531998,22,recon,hostDelegate,@SimGui@HostDelegate@resetMissionCycling$qqrv
-0x533084,155,recon,hostDelegate,@SimGui@HostDelegate@fillGameTypeCombo$qqrv
-0x533120,160,recon,hostDelegate,@SimGui@HostDelegate@updatePreview$qqrv
-0x5339d4,516,recon,hostDelegate,@SimGui@HostDelegate@onMissionChanged$qqrv
-0x533bd8,165,recon,hostDelegate,@SimGui@HostDelegate@onNewContentControl$qqrp14SimGui@Contro
-0x533c80,74,recon,hostDelegate,@SimGui@HostDelegate@onAdd$qqrv
-0x533ccc,42,recon,hostDelegate,@SimGui@HostDelegate@saveServerPrefs$qqrv
 0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv
 0x538474,90,recon,optionsDelegate,@SimGui@OptionsDelegate@getVisiblePageTab$qqrv
 0x5384d0,79,recon,optionsDelegate,@SimGui@OptionsDelegate@showPage$qqri
@@ -345,7 +330,6 @@ addr,size,source,file,symbol
 0x5e404c,18,twin,job02,lowBit
 0x5e4448,23,twin,job11,J11G5e4448::setBreakProbability
 0x5e4484,16,twin,job02,Obj22c::setValue
-0x6260ec,60,twin,left1,GFXDevice::~GFXDevice
 0x62976c,16,twin,job02,bitCount
 0x65d5a0,3168,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@drawSquare$qqr7Point3Ft1t1t
 0x65e204,397,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@set_text_coords$qqrrx7Point
@@ -382,5 +366,3 @@ addr,size,source,file,symbol
 0x660e50,469,recon,simVolumetric,@SimVolumetric@read$qqrr8StreamIOii
 0x66c1b0,19,twin,job08,CSDelegate_g::onConnectionError
 0x66c734,33,twin,left2,CSDelegate::onConnectionRejected
-0x695468,87,twin,job02,SimInterior::missionLitName
-0x6954c0,326,twin,job02,SimInterior::getBaseFilename

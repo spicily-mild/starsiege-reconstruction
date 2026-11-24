@@ -4376,3 +4376,13 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   1999 build, the retail exe not reported) and `scripts/probes/msvc1999_check.py`. The scanner's first run on our own tree found a
   second developer path: `darkstar/Tools/Show/Exe/dMdgfx.dll` has a debug directory naming `C:\work\ds\Dgfx\dmdgfx.PDB`.
   Worded so that the owner's confirmation is his: this project does not set the archive's priorities.
+- **Handoff, 2026-11-24 00:00.** `tools/check_state --full` on the committed state: ALL CHECKS PASSED, 587 files, 1,357,788 B = 48.942%,
+  0 bytes outside `.reloc`. Second tier (`second_tier.py`): recon files 295 functions, 82,276 B; twins 72 functions, 3,636 B (down from
+  310 / 85,228 and 75 / 4,109: functions that went into the relink with the four files and the two retired twins). Tool fix tested:
+  `port_file.py GRAM --init` now finds `GRAM.CPP` (1 function, the generated parser, 0 exact; the test copy was removed again).
+  `doc_refs.py`: 0 missing names. `held_twice.py`: 58 of 63 copies equal ours, the 5 older ones are the scripting project's and were
+  not changed this session. `session_review.py --prompts` printed the part of the session before the `/clear` (141 requests, the
+  SmackerCtrl run); this part ran far past the 150k mark (see the context line of `status_update.py`): three `/clear` advices were
+  given and the work went on in the same context on the owner's follow-up questions. Open for the next session, in STATUS order: the
+  remaining `persist.cpp` functions with the leads above, netCSDelegate, glidesfc partial files, the retail-form TS::Camera and
+  TS::Material layouts against our headers, the 980 June names, and R-050's answers as they come.
