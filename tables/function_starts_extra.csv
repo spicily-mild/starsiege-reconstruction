@@ -682,6 +682,8 @@ addr,kind,confidence,evidence
 0x53afb4,call_target,0.9,call at 0x53ab2e
 0x53f460,call_target,0.9,call at 0x53f421
 0x549d4c,call_target,0.9,call at 0x549a00
+0x54b544,recon_exact,0.95,snowfall @Snowfall@setImageType$qqr24SimRenderImage@ImageType
+0x54b54c,recon_exact,0.95,snowfall @Snowfall@resetColor$qqrv
 0x54b7c8,data_ref,0.9,referenced from .data 0x6e706c
 0x54b8d0,call_target,0.9,call at 0x54b40f
 0x54bf24,call_target,0.9,call at 0x54bb0c
@@ -749,6 +751,10 @@ addr,kind,confidence,evidence
 0x563eb0,confirmed,1.0,@VolumeRStream@setSearchPath$qqrpxct1
 0x5642cc,confirmed,1.0,@FindMatch@$bctr$qqrl
 0x56460c,confirmed,1.0,@VolumeStream@getSize$xqqrv
+0x564c98,confirmed,1.0,@Persistent@AbstractTaggedClass@dumpClasses$qqrv
+0x564d5c,confirmed,1.0,@Persistent@AbstractUntaggedClass@linkTag$qqrv
+0x564e2c,confirmed,1.0,@Persistent@AbstractUntaggedClass@dumpClasses$qqrv
+0x564e4c,confirmed,1.0,@Persistent@AbstractUntaggedClass@$bdtr$qqrv
 0x568b34,confirmed,1.0,@GWCanvas@create$qqrp8GWWindow
 0x568ce0,confirmed,1.0,@GWCanvas@getDeviceId$qqrpxc
 0x5690e8,confirmed,1.0,@GWCanvas@fitParent$qqrv
@@ -942,6 +948,7 @@ addr,kind,confidence,evidence
 0x5c6108,confirmed,1.0,@SimGui@TSControl@$bdtr$qqrv
 0x5c7028,confirmed,1.0,@SimGui@TSControl@onPreRender$qqrv
 0x5c7470,confirmed,1.0,@SimGui@TSControl@pickObject$qqrv
+0x5c8be8,confirmed,1.0,@SimGui@ScrollContentCtrl@setParentDisabled$qqr4bool
 0x5cb6fc,confirmed,1.0,@SimGui@TextList@sort$qqrv
 0x5cbb34,confirmed,1.0,@SimGui@TextList@addEntryFront$qqrl
 0x5cbbdc,confirmed,1.0,@SimGui@TextList@addEntryFront$qqrpxc
@@ -1022,8 +1029,12 @@ addr,kind,confidence,evidence
 0x5e2900,confirmed,1.0,@HiresLightMap@axeSquareData$qqrs
 0x5e2cb0,confirmed,1.0,@HiresLightMap@$bctr$qqrrx7Point2Ipus
 0x5e39ac,confirmed,1.0,@GridHrlmList@removeInvalidSquares$qqrv
+0x5e4460,confirmed,1.0,@GridRender@setDetailTable$qqrxpx17GridRender@Detail
+0x5e44d8,confirmed,1.0,@GridRender@setHazeVertical$qqrff
 0x5e4534,call_target,0.9,call at 0x571c32
 0x5e5e28,call_target,0.9,call at 0x5e8896
+0x5e6948,confirmed,1.0,@GridRender@dlightsEnable$qqrv
+0x5e6964,confirmed,1.0,@GridRender@dlightsDisable$qqrv
 0x5e6dd8,call_target,0.9,call at 0x5e7099
 0x5e6fb0,call_target,0.9,call at 0x5e70f6
 0x5e7490,call_target,0.9,call at 0x5e6d03
@@ -1191,7 +1202,18 @@ addr,kind,confidence,evidence
 0x625944,confirmed,1.0,@GFXSurface@disposeRasterList$qqrv
 0x625bec,confirmed,1.0,@GFXDevice@setWindow$qqrp7Point2I
 0x626600,call_target,0.9,call at 0x62860a
+0x626f70,confirmed,1.0,@Glide@fxSetShadeNone$qqrpx13GFXColorInfoF
+0x626f8c,confirmed,1.0,@Glide@fxSetShadeConstant$qqrpx13GFXColorInfoF
+0x626fb0,confirmed,1.0,@Glide@fxSetShadeVertex$qqrpx13GFXColorInfoF
+0x626fec,confirmed,1.0,@Glide@fxSetHazeConstant$qqrpx13GFXColorInfoF
+0x626ffc,confirmed,1.0,@Glide@fxSetHazeVertex$qqrpx13GFXColorInfoF
+0x627018,confirmed,1.0,@Glide@fxSetAlphaConstant$qqrpx13GFXColorInfoF
+0x62701c,confirmed,1.0,@Glide@fxSetAlphaVertex$qqrpx13GFXColorInfoF
+0x6275d4,confirmed,1.0,@Glide@QueuePoly$qqrv
 0x627f98,data_ref,0.9,referenced from .data 0x701994
+0x627ff8,confirmed,1.0,@Glide@AddVertexVTC_Textured$qqrp10GFXSurfacepx7Point3Fpx7Po
+0x628084,confirmed,1.0,@Glide@AddVertexVTC_TwoPass$qqrp10GFXSurfacepx7Point3Fpx7Poi
+0x6281b4,confirmed,1.0,@Glide@SetFillModeDualTMU$qqrp10GFXSurface11GFXFillMode
 0x628920,data_ref,0.9,referenced from .data 0x7019ec
 0x628d08,call_target,0.9,call at 0x6294b1
 0x629120,call_target,0.9,call at 0x629424
@@ -1368,6 +1390,8 @@ addr,kind,confidence,evidence
 0x66b360,confirmed,1.0,@DNet@IPXTransport@$bctr$qqrp12DNet@Session
 0x66be68,confirmed,1.0,@LogFile@$bctr$qqr4boolt1ipc
 0x66cf14,call_target,0.9,call at 0x66c1ef
+0x66da1c,confirmed,1.0,@Net@CSDelegate@clearPingRequestList$qqrv
+0x66da30,confirmed,1.0,@Net@CSDelegate@clearGameRequestList$qqrv
 0x66dd80,data_ref,0.9,referenced from .data 0x714258
 0x66e9d0,confirmed,1.0,@Net@PacketStream@processRecorder$qqrul
 0x66ed80,confirmed,1.0,@Net@PacketStream@getAverageRTT$qqrv

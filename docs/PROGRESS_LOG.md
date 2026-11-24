@@ -4584,3 +4584,14 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   Session review: 34 requests, context 79k on average, 98k at most; 44% of tool output was session_start.py run twice (the second time only
   to find the one ERROR line: the archive's picks.csv was rewritten at 13:10 after its manifest of 12:54, an export in progress, not ours).
   Habit: keep the first run's output in a log (`session_start.py > work/session_start.log`) and grep it.
+
+## 2026-11-24 forty-first session: Stage 2, class runs Projectile and Turret (622 -> 643 files, 52.02% -> 52.22% of game code)
+- Workflow `starsiege-classruns`, 2 sonnet matchers at once, 34 min, 533,509 subagent tokens, 312 tool uses. The three back-ports of Stage 2
+  (gOGLTx, FearDynamicDataPlugin, soundFX; briefs were ready, lane D bounds) did NOT start: the auto-mode classifier refused the `starsiege-timebox`
+  workflow (the opt-in was in STATUS, not in the owner's words of this conversation). They wait for the owner to start them in his own words.
+- proj: Projectile file 0x4487dc-~0x44f2fc, 30 written, 25 exact in 11 parts (3,470 B); twin J10I44cc30 retired (now Projectile::processEvent, p7/p9).
+  5 DIFF at the stop rule (findDef C28, startFade, detonate, accelerate, perpRatio); 38 of 68 unwritten. Fork header had no usable names (different class).
+- turret: Turret file 0x442abc-0x4474e8 (one file), 27 written, 22 in 11 parts (2,024 B), turret_p5c (31 B) waits on the twin rename (blockers.csv);
+  4 DIFF; 57 unwritten. Header requests: WeaponArray::fire parameter order (TWO-NAMES 0x495354), ESShapeInstance twice (staticShape_p.h, Weapon.h).
+- Gate: accept_run --merge both, twin line retired, ONE check_state --full: ALL CHECKS PASSED, 643 files, 52.250% bytes matching. Quirk row C74.
+- Lane D D1 spot-check by the lead: 6 name pairs confirmed in retail code (report appended); names not applied yet.

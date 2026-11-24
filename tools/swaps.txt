@@ -330,7 +330,7 @@ recon/twins/int/code/Turret_446fc4.cpp 446fc4
 recon/twins/int/code/EditControl_479fbc.cpp 479fbc
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp 50dc4c
 recon/twins/int/code/J10F4e0308_4e0308.cpp 4e0308
-recon/twins/int/code/J10I44cc30_44cc30.cpp 44cc30
+# retired 2026-11-24 (class run proj): twin J10I44cc30_44cc30.cpp 44cc30 is now Projectile::processEvent in projectile_p7.cpp, its handlers in projectile_p9.cpp
 recon/twins/int/code/ChatScheduler_559674.cpp 559674
 recon/twins/int/code/J10J45c808_45c808.cpp 45c808
 # superseded by glidetx_p4: recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
@@ -636,3 +636,25 @@ recon/simgui/code/simGuiScrollCtrl_p2.cpp 5c8d18
 recon/simgui/code/simGuiScrollCtrl_p3.cpp 5c9960
 recon/simgui/code/simGuiScrollCtrl_p4.cpp 5c9e5c 6f9624
 recon/console/code/gram.cpp 5ceb04 6f9f4c
+recon/program/code/projectile_p1.cpp 448b18
+recon/program/code/projectile_p2.cpp 448ce8
+recon/program/code/projectile_p3.cpp 449338
+recon/program/code/projectile_p4.cpp 44a4e8
+recon/program/code/projectile_p5.cpp 44a630
+recon/program/code/projectile_p6.cpp 44ba74
+recon/program/code/projectile_p7.cpp 44cbd0
+recon/program/code/projectile_p8.cpp 44cf60
+recon/program/code/projectile_p9.cpp 44d030
+recon/program/code/projectile_p11.cpp 4497ec
+recon/program/code/projectile_p12.cpp 44ed00
+recon/program/code/turret_p9.cpp 446c90
+recon/program/code/turret_p8.cpp 446690
+recon/program/code/turret_p7.cpp 446974
+recon/program/code/turret_p5a.cpp 443458
+recon/program/code/turret_p6.cpp 4435dc
+recon/program/code/turret_p5b.cpp 443a24
+recon/program/code/turret_p4.cpp 4436a8
+recon/program/code/turret_p3a.cpp 442ee8
+recon/program/code/turret_p2a.cpp 444da4
+recon/program/code/turret_p1a.cpp 446414
+recon/program/code/turret_p0.cpp 446edc
