@@ -58,7 +58,7 @@ inline ResourceManager *getResourceManager(SimManager *m)
 }
 
 inline bool noObjects(TS::ShapeInstance::NodeInstance *n) { return n->fObjectList.size() == 0; }   // inline in retail (the sete/test pair)
-inline Shape *hdrShape(Resource<ShapeHdr> &r) { return (Shape *)r.operator->(); }   // retail: the resource of hdr590 is the shape that owns findNode (0x615ddc)
+// W-008: the helper hdrShape (a cast of hdr590 to the Shape stand-in) is gone: hdr590 is a Resource<TS::Shape> (0x615ddc TS::Shape::findNode)
 
 // 0x4701c4 (GUESS 0.2)
 void Vehicle::sub_4701c4()
@@ -226,7 +226,7 @@ void Vehicle::initShapeNodes()
    name[7] = 0;
    int node;
    int first = -1;
-   while ((node = ((Shape *)hdr590.operator->())->findNode(name)) != -1)
+   while ((node = hdr590->findNode(name)) != -1)
    {
       if (first == -1)
          first = node;
@@ -245,7 +245,7 @@ void Vehicle::initShapeNodes()
    }
    else
    {
-      nodeIndex = ((Shape *)hdr590.operator->())->findNode("head0");
+      nodeIndex = hdr590->findNode("head0");
       if (image)
          image->unk2e0 = -1;
    }
@@ -253,7 +253,7 @@ void Vehicle::initShapeNodes()
    {
       char *hn = "head ";
       hn[4] = '0';
-      while ((node = ((Shape *)hdr590.operator->())->findNode(hn)) != -1)
+      while ((node = hdr590->findNode(hn)) != -1)
       {
          image->headNodes.push_back(node);
          hn[4]++;

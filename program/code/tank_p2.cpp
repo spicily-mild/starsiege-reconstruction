@@ -159,7 +159,7 @@ void Tank::initShapeNodes()
    {
       Vehicle::initShapeNodes();
       obj594->fRootDeltaTransform.identity();
-      for (int i = 0; i < hdr590->def->count; i++)
+      for (int i = 0; i < hdr590->fDetails.size(); i++)
       {
          obj594->setDetailLevel(i);
          obj594->updateDetail();
@@ -345,7 +345,7 @@ bool Tank::sub_432a58(SimImageTransformQuery *q)
 // 0x432a80 (processQuery case 0x495)
 bool Tank::sub_432a80(SimQuery *q)
 {
-   sub_46cd58();
+   sub_46cd58(q);
    return true;
 }
 

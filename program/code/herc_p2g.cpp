@@ -64,7 +64,7 @@ void Herc::setVehicleType(int id)
    def = findDef(id);
    ResourceManager *rm = getResourceManager(manager);
    hdr590 = rm->load(def->shapeName, true);
-   obj594 = new ESShapeInstance(*(const Resource<TS::Shape> *)&hdr590, *rm);   // hdr590 keeps its stand-in type (GUESS layout); the retail ctor takes a Resource<TS::Shape> const &
+   obj594 = new ESShapeInstance(hdr590, *rm);   // W-008: the cast to Resource<TS::Shape> const & is gone (hdr590 retyped)
    if (image)
       image->unk234 = obj594;
    flag20a = true;

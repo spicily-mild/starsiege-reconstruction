@@ -53,20 +53,14 @@ public:
 
 
 struct SeqThread;
-struct ShapeHdr;
 // The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
 // are mapped to it there).
 #include "esShapeInstance.h"
 // a node transform of the shape instance: the same 13 dwords as a TMat3F, but retail copies it with one `rep movsd`, so it is a plain struct
 struct NodeXform { int flags; float m[9]; float p[3]; };
-struct Shape
-{
-   char pad00[4];
-   float radius;                         // +4 (GUESS 0.2)
-   Point3F center;                       // +8 (GUESS 0.2)
-   int findNode(const char *name);
-   int findDetail(const char *name);     // 0x615da4 (retail name Shape::findDetail)
-};   // 0x615ddc (retail name Shape::findNode)
+// was struct Shape (stand-in: radius +4, center +8, findNode/findDetail; vehicle_p.h also count0c0 +0xc0) = TS::Shape (fRadius, fCenter,
+// fDetails.size(); W-008, 2026-11-24, layout from Dynamix's June 1999 dmts3.pdb). was struct ShapeHdr { pad[0x14]; ShapeDef *def; } = the
+// ResourceObject (+0x14 resource) and struct ShapeDef { pad[0xc0]; int count; } = TS::Shape (+0xc0 fDetails.element_count).
 struct ShapeNode
 {
    RMat3F *mat;                          // +0
@@ -190,12 +184,10 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
    char    pad1a0[0x308 - 0x1a0];
    float   t308;                         // +0x308
 };
-struct ShapeDef { char pad[0xc0]; int count; };
 class ESShapeInstance;
 struct Damage { char pad[0xc0]; void sub_462f20(int a, AimObj *o);  };   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
 struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 typedef ESDamage Obj234;
-struct ShapeHdr { char pad[0x14]; ShapeDef *def; };     // +0x14
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
 struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
@@ -249,7 +241,7 @@ public:
    float  unk504;                        // +0x504 (tank4: a float, the turn input; was int)
    char   pad508[0x518 - 0x508];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
-   Resource<Shape> hdr590;            // +0x590 (tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
+   Resource<TS::Shape> hdr590;            // +0x590 (W-008: was Resource<ShapeHdr>/Resource<Shape>; tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
    AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
    HercImage *image;                     // +0x598
    char   pad59c[0x5b0 - 0x59c];
