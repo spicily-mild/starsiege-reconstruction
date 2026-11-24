@@ -1,0 +1,525 @@
+// Reconstruction (Starsiege-only, draft: first functions of the 1999 Projectile file, retail 1.000 0x4486cc-0x44f340).
+// File bounds (evidence): see recon/notes/reports/proj_2026-11-24.md. All names are GUESSES (confidence 0.2-0.4), see projectile_p.h.
+#include "projectile_p.h"
+
+// the compare in arm() is an inline function in the 1999 source (retail keeps the bool in edx; a plain local gives eax)
+static inline bool isPositive(float f)
+{
+   return f > 0.0f;
+}
+
+// 0x4487dc: the definition with this id (the global list, ids compared at +0); 0 when absent
+ProjDef *Projectile::findDef(int id)
+{
+   for (int i = 0; i < projDefs.size(); ++i)
+      if (id == projDefs[i]->id)
+         return projDefs[i];
+   return 0;
+}
+
+// 0x448b18: sets every member to its start value (called by the constructors)
+void Projectile::reset()
+{
+   datId = 0;
+   data = 0;
+   shooterId = -1;
+   shooter = 0;
+   b47d = false;
+   b480 = false;
+   type = 0x100;
+   i29c = 0;
+   b47e = false;
+   b47f = false;
+   f3dc = -1.0f;
+   b47c = false;
+   collisionMask = 0;
+   forceMask = 0;
+   f3d8 = 1.0f;
+   f3b8 = 0;
+   f3bc = 0;
+   f3c0 = 0;
+   f3d0 = 0;
+   f3c8 = 0;
+   b408 = false;
+   b3c4 = false;
+   b3cc = false;
+   b3d4 = false;
+   b3d5 = false;
+   b40b = false;
+   b409 = false;
+   b40a = false;
+   b40c = false;
+   b414 = false;
+   b1fc = false;
+   i200 = -1;
+   b483 = false;
+   b484 = false;
+   b3a8 = false;
+   i204 = 0;
+   b440 = false;
+   b428 = false;
+   b42a = false;
+   f430 = 0;
+   b485 = false;
+   netFlags |= 0x100;
+}
+
+// 0x448ce8: stores the aim vector; b47c = the vector is longer than a constant (guess: not a null aim)
+void Projectile::setAim(Point3F *p)
+{
+   aim = *p;
+   b47c = m_dot(aim, aim) > 1.0f;
+}
+
+// 0x448d3c
+void Projectile::setImpact(int t)
+{
+   b428 = true;
+   b429 = true;
+   f42c = t;
+   f430 = 0;
+   b42a = false;
+}
+
+// 0x448d60 (guess: sets the linear velocity; for a gliding projectile (data->b79, not b7a) the speed is kept in the horizontal plane's
+// proportion: the vector is scaled by |v| / |v.xy|)
+void Projectile::setVelocity(Point3F *v)
+{
+   b47f = true;
+   if (!b428 && data->b79 && !data->b7a)
+   {
+      Point2F h(v->x, v->y);
+      float l2 = h.len();
+      float l3 = v->len();
+      Point3F s = *v;
+      float k = l3 / l2;
+      s.x = k * s.x;
+      s.y = k * s.y;
+      s.z = k * s.z;
+      setLinearVelocity(s);
+   }
+   else
+      setLinearVelocity(*v);
+}
+
+// 0x449338 (guess: the fuse timers get t seconds more; on the server the first one is set from the definition and checked at once)
+void Projectile::addTime(int a, int b, float t)
+{
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      f3c0 = t + data->f12c;
+      update(&t);
+   }
+   else
+   {
+      if (!b3c4)
+         f3c0 = t + f3c0;
+      if (isArmed())
+      {
+         if (data->b108 && !b3d4)
+            f3d0 = t + f3d0;
+         if (!b3cc)
+            f3c8 = t + f3c8;
+         b408 = true;
+         arm();
+      }
+      else if (data->b136 && data->b137 && b40b)
+      {
+         startFade();
+         forceMask &= ~1;
+      }
+   }
+}
+
+// 0x449468: remembers the manager's current time (guess: the birth time)
+void Projectile::markTimeStamp()
+{
+   timeStamp = manager->getCurrentTime();
+}
+
+// 0x449478 (guess: advances the fuse timers to time *t; false = the projectile is gone)
+bool Projectile::update(float *t)
+{
+   if (!b3c4 && *t >= f3c0)
+   {
+      b3c4 = true;
+      if (isArmed() && !arm())
+         return false;
+   }
+   if (data->b108 && !b3d4 && *t >= f3d0)
+      b3d4 = true;
+   if (!b3cc && *t >= f3c8)
+   {
+      if (isArmed())
+      {
+         b3cc = true;
+         if (data->b129)
+         {
+            if (!(b3c4 && !b3cc && (!data->b137 || b40b)))
+               armFuse();
+         }
+      }
+   }
+   return true;
+}
+
+// 0x4495e0 (guess: per-step update; tracks the shooter's transform and velocity, then moves via virtual slot 59)
+bool Projectile::advance(float dt)
+{
+   if (b47d)
+   {
+      if (data->i11c != 0)
+      {
+         Point3F d = p464;
+         const Point3F &pos = getTransform().p;
+         d.x -= pos.x;
+         d.y -= pos.y;
+         d.z -= pos.z;
+         if (m_dot(getLinearVelocity(), d) < -1.0f)
+         {
+            if (b480 && !vfunc61())
+               return false;
+         }
+         else
+            b480 = true;
+      }
+      if (b3f4)
+      {
+         SimMovement *s = (SimMovement *)shooter;
+         m_mul(p3f8, s->getTransform(), &p464);
+         p470 = s->getLinearVelocity();
+      }
+   }
+   if (b47d || data->b136)
+   {
+      move(dt);
+      return true;
+   }
+   return false;
+}
+
+// 0x449710 (vtable slot 58, guess): thrust along the forward axis while the speed along it is within data->f64
+bool Projectile::accelerate(int a, int b, float dt)
+{
+   const TMat3F &t = getTransform();
+   const Point3F &v = getLinearVelocity();
+   Point3F d;
+   d.x = t.m[1][0];
+   d.y = t.m[1][1];
+   d.z = t.m[1][2];
+   if (m_dot(d, v) > data->f64)
+   {
+      b3d5 = true;
+      return false;
+   }
+   float acc = data->f5c * dt;
+   float k = 0.5f * acc;
+   d.x = k * d.x;
+   d.y = k * d.y;
+   d.z = k * d.z;
+   Point3F *th = &p3ac;
+   th->x = d.x + th->x;
+   th->y = d.y + th->y;
+   th->z = d.z + th->z;
+   d.x = v.x + d.x;
+   d.y = v.y + d.y;
+   d.z = v.z + d.z;
+   setLinearVelocity(d);
+   return true;
+}
+
+// 0x4497ec (guess: ground contact; p[2] is a height that is raised to the terrain when the projectile reaches it)
+bool Projectile::stepGround(float *p)
+{
+   f418 = probeTerrain(&p41c);
+   if (p[2] < f418 + 0.5f && !b40b && data->b137 && !canExplode(2))
+   {
+      b40b = true;
+      startFade();
+      forceMask &= ~1;
+      if (isArmed() && !arm())
+         return false;
+      Point3F zero;
+      zero.x = 0;
+      zero.y = 0;
+      zero.z = 0;
+      setLinearVelocity(zero);
+      p[2] = f418 + f410;
+   }
+   if (b40c && !b414 && isArmed())
+      checkNear((Point3F *)p);
+   return true;
+}
+
+// 0x449968: the shooter was deleted
+void Projectile::onDeleteNotify(SimObject *obj)
+{
+   if (obj == shooter)
+   {
+      shooter = 0;
+      b47d = false;
+      setMaskBits(1);
+   }
+}
+
+// 0x44a4e8 (guess: the fuse is armed; false = nothing more to do now)
+bool Projectile::arm()
+{
+   if (data->b134)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         detonate(0);
+      return false;
+   }
+   if (!b408)
+   {
+      float now = manager->getCurrentTime();
+      f3d0 = now + data->f118;
+      f3c8 = now + data->f130;
+      b408 = true;
+   }
+   if (isPositive(data->f5c))
+      forceMask &= ~1;
+   if (data->b136 && !b40c)
+      startFade();
+   return true;
+}
+
+// 0x44a5b4
+void Projectile::armFuse()
+{
+   if (data->b79)
+      forceMask |= 1;
+   b40c = false;
+}
+
+// 0x44a5d0
+void Projectile::startFade()
+{
+   const TMat3F *t = &getTransform();
+   if (data->b138)
+   {
+      float a = 0.5f;
+      float b = t->p.z - f418;
+      float *pf = &a;
+      if (a <= b)
+         pf = &b;
+      f410 = *pf;
+   }
+   else
+      f410 = t->p.z;
+   b40c = true;
+}
+
+// 0x44a630 (guess: sets b414 when within data->f13c of the target, or when the velocity is mostly vertical)
+void Projectile::checkNear(Point3F *target)
+{
+   if (data->f13c > 0.0f)
+   {
+      Point3F d = p464;
+      const Point3F &t = *target;
+      d.x -= t.x;
+      d.y -= t.y;
+      d.z -= t.z;
+      if (d.lenf() <= data->f13c)
+      {
+         b414 = true;
+         return;
+      }
+   }
+   if (!data->b138)
+   {
+      const Point3F &v = getLinearVelocity();
+      if ((v.x * v.x + v.y * v.y) * 0.0625f < v.z * v.z)
+         b414 = true;
+   }
+}
+
+// 0x44a6f0
+bool Projectile::isShort(Point3F *v)
+{
+   return m_dot(*v, *v) < 16.0f;
+}
+
+// 0x44ba74: reflects the linear velocity about the normal and damps it to a quarter
+void Projectile::bounce(Point3F *n)
+{
+   Point3F v = getLinearVelocity();
+   Point3F nn = *n;
+   float k = m_dot(*n, v) * 2.0f;
+   nn.x = k * nn.x;
+   nn.y = k * nn.y;
+   nn.z = k * nn.z;
+   v.x -= nn.x;
+   v.y -= nn.y;
+   v.z -= nn.z;
+   v.x = 0.25f * v.x;
+   v.y = 0.25f * v.y;
+   v.z = 0.25f * v.z;
+   setLinearVelocity(v);
+   b409 = true;
+}
+
+// 0x44bb58: leaves the set with id 12 (guess) and flags the object (b483)
+void Projectile::leaveSet()
+{
+   removeFromSet(0xc);
+   b483 = true;
+}
+
+// 0x44bb70 (guess: the projectile ends here; spawns the explosion through virtual slot 60, then on the server damages the area and
+// schedules the removal, on a client just leaves the set)
+void Projectile::explode(Point3F *dir, Point3F *pos, void *def, int a4, char arg)
+{
+   if (!b484)
+   {
+      b484 = true;
+      spawnExplosion(dir, pos, a4, def, arg);
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+      {
+         if (data->f140 > 0.0f)
+            applyDamage(pos);
+         scheduleRemoval();
+      }
+      else
+         leaveSet();
+      if (b1fc)
+         stopSound();
+   }
+}
+
+// 0x44bc0c: detonates at the current position (the y axis row of the transform and the position) unless already done
+void Projectile::detonate(int arg)
+{
+   if (!b484)
+   {
+      const TMat3F &t = getTransform();
+      Point3F dir;
+      dir.x = t.m[1][0];
+      dir.y = t.m[1][1];
+      dir.z = t.m[1][2];
+      void *p = (char *)data + 0x44;
+      explode(&dir, (Point3F *)&getTransform().p, p, 0, arg);
+   }
+}
+
+// 0x44cbd0 (vtable slot 61, guess "expire"): without i11c == 2 the projectile just ends (true); else it detonates on the server
+// and leaves the set on a client
+bool Projectile::expire()
+{
+   if (data->i11c == 2)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         detonate(0);
+      else
+         leaveSet();
+      return false;
+   }
+   b47d = false;
+   b3cc = true;
+   setMaskBits(1);
+   return true;
+}
+
+// 0x44cc30: processEvent, cases 0x401 / 0x40a / 0x433, default the base (SimObject::processEvent, 0x57f878). Same code as the twin
+// J10I44cc30::processEvent (recon/twins/int/code/J10I44cc30_44cc30.cpp), whose callee names evA/evB/evC are the three handlers below.
+bool Projectile::processEvent(const SimEvent *e)
+{
+   switch (e->type)
+   {
+   case 0x40a:
+      return onTickEvent((ProjEvent *)e);
+   case 0x401:
+      return onKillEvent();
+   case 0x433:
+      return onDetonateEvent();
+   default:
+      return SimObject::processEvent(e);
+   }
+}
+
+// 0x44cf60 (virtual slot 14)
+void Projectile::onRemove()
+{
+   if (shooter)
+      clearNotify(shooter);
+   if (b1fc)
+      stopSound();
+   if (b3a8)
+      removeFromSet(0xe);
+   SimContainer::onRemove();
+}
+
+// 0x44d030 (guess: this and the next two are event handlers 0x44d030-0x44d044, each returns true = handled; names are guesses)
+bool Projectile::onKillEvent()
+{
+   deleteObject();
+   return true;
+}
+
+// 0x44d038
+bool Projectile::onDetonateEvent()
+{
+   detonate(0);
+   return true;
+}
+
+// 0x44d044
+bool Projectile::onTickEvent(ProjEvent *ev)
+{
+   tick(ev->arg);
+   return true;
+}
+
+// 0x44ed00 (virtual slot 25; fork: packUpdate): the initial packet when mask has 0x8000, else one flag (the projectile is live)
+DWORD Projectile::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
+{
+   if (mask & 0x8000)
+   {
+      writeInitialPacket(gm, stream);
+      return 0;
+   }
+   stream->writeFlag(b47d);
+   return 0;
+}
+
+// 0x44ed2c (virtual slot 26; fork: unpackUpdate)
+void Projectile::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
+{
+   if (!manager)
+      readInitialPacket(gm, stream);
+   else
+   {
+      if (!stream->readFlag() && b47d)
+      {
+         kill(0, 2);
+         if (b428)
+         {
+            b428 = false;
+            Point3F v(getLinearVelocity().x * 0.8f, getLinearVelocity().y * 0.8f, getLinearVelocity().z);
+            setLinearVelocity(v);
+         }
+      }
+   }
+}
+
+// 0x44ee04 (guess; a member that does not use this): the part of a that is not along b, squared, over |a|^2; *forward = a.b > 0
+float Projectile::perpRatio(Point3F &a, Point3F &b, bool *forward)
+{
+   float d = m_dot(a, b);
+   *forward = d > 0.0f;
+   float k = d;
+   Point3F e;
+   e.x = b.x * k;
+   e.y = b.y * k;
+   e.z = b.z * k;
+   Point3F f = e;
+   Point3F r;
+   r.x = a.x - f.x;
+   r.y = a.y - f.y;
+   r.z = a.z - f.z;
+   Point3F g1 = r;
+   Point3F g = g1;
+   float rr = m_dot(g, g);
+   return rr / m_dot(a, a);
+}

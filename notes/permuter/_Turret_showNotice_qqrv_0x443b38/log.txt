@@ -1,0 +1,5 @@
+start _Turret_showNotice_qqrv_0x443b38: exact False, same size False, -S 90.0%, raw 80.0%
+round 1: 4 candidates
+round 2: 10 candidates
+round 3: 14 candidates
+best: (none) -> exact False same size False -S 90.0 raw 80.0 (start -S 90.0 raw 80.0); body in -

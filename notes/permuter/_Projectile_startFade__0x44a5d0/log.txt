@@ -1,0 +1,5 @@
+start _Projectile_startFade__0x44a5d0: exact False, same size False, -S 90.9%, raw 69.1%
+round 1: 15 candidates
+round 2: 43 candidates
+round 3: 47 candidates
+best: (none) -> exact False same size False -S 90.9 raw 69.1 (start -S 90.9 raw 69.1); body in -
