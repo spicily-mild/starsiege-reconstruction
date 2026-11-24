@@ -1,0 +1,123 @@
+queue 610 entries, 367580 B; with a relative 121 (70788 B): {'name': 118, 'name+str': 2, 'str': 1}
+name hit in ONE file (most likely a file to port): 23 14008 B
+   8 SimGui::SaveLoadDelegate::SimGui+SimGu   3020 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  11 SimGui::HostDelegate::Persistent+SimGu   4660 B name     files=8 str=1 darkstar/3DMax/DTSExporter/Code/DTSExporter.c | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+  18 SimGui::GuiServerList::SimGui+SimGui::   4304 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  19 Snowfall                                 2440 B name     files=1 str=0  | class `Snowfall` defined (`Snowfall::f(`) in: tribes/program/code/snowfall.cpp
+  20 BitStream+HuffmanProcessor               2388 B name     files=1 str=0  | class `BitStream` defined (`BitStream::f(`) in: tribes/darkstar/Core/code/bitstream.cpp
+  23 SimGui::GuiPhoneList::SimGui+SimGui::G   2068 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  25 SimGui::SPMainDelegate::SimGui           3304 B name     files=8 str=1 program/code/fearGuiIRCJoinControl.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  28 SimEvent                                 1736 B name     files=8 str=0  | class `SimEvent` defined (`SimEvent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darkstar/Si
+  30 SimInterior                              1680 B name+str files=1 str=8 darkstar/SimObjects/Code/simInterior.cpp | class `SimInterior` defined (`SimInterior::f(`) in: tribes/darkstar/SimObjects/Code/simInterior.cpp
+  40 SimTerrain::RenderImage+TS::RenderItem   1488 B name     files=8 str=0  | class `RenderImage` defined (`RenderImage::f(`) in: tribes/darkstar/Sim/code/simTerrain.cpp, tribes/darkstar/S
+  42 SimGui::IRCDelegate::SimGui+SimGui::IR   2752 B name     files=8 str=2 program/exe/base/scripts/fear.strings.cs | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  46 ExprNode                                 1440 B name     files=1 str=0  | class `ExprNode` defined (`ExprNode::f(`) in: tribes/darkstar/console/code/eval.cpp
+  47 SimGui::RecPlayerDelegate::SimGui        1396 B name     files=8 str=1 program/code/fearGuiIRCBanControl.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  48 Persistent::Base                         1396 B name     files=8 str=0  | class `Base` defined (`Base::f(`) in: tribes/darkstar/Core/code/PERSIST.CPP, tribes/darkstar/Dgfx/code/g_font.
+  49 SimGui::DebriefDelegate::SimGui         16088 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  55 StaticShape::Persistent                  1172 B name     files=8 str=1 darkstar/SimObjects/Code/SimPartDebris.cpp | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+  59 SimGui::BulletSimpleText                 1028 B name     files=1 str=0  | class `BulletSimpleText` defined (`BulletSimpleText::f(`) in: tribes/darkstar/SimGui/code/simGuiBulletSimpleTe
+  61 SimGui::SplashDelegate::SimGui           1028 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  63 GWTreeView                                960 B name     files=1 str=0  | class `GWTreeView` defined (`GWTreeView::f(`) in: tribes/darkstar/Window/Code/GWTreeView.cpp
+  72 IntUnaryExprNode                          824 B name     files=1 str=0  | class `IntUnaryExprNode` defined (`IntUnaryExprNode::f(`) in: tribes/darkstar/console/code/eval.cpp
+  75 ToolPlugin::ListBox                       776 B name     files=1 str=0  | class `ListBox` defined (`ListBox::f(`) in: tribes/darkstar/SimObjects/Code/toolPlugin.cpp
+  77 SimGui::VehDepotDelegate::SimGui          760 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  81 SimGui::PlayDelegate::SimGui              720 B name     files=8 str=2 darkstar/SimObjects/Code/MissionEditor.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  82 Turret::Persistent                        704 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+  85 SimGui::VehLabDelegate::SimGui            672 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+  87 SimObject                                 648 B name     files=8 str=0  | class `SimObject` defined (`SimObject::f(`) in: tribes/darkstar/Sim/code/simBase.cpp, tribes/darkstar/Ted/Code
+ 101 SimGui::ProfileDelegate::SimGui           548 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 104 SimGui::LoadingDelegate::SimGui           536 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 110 FloatUnaryExprNode+FloatBinaryExprNode    472 B name     files=1 str=0  | class `FloatUnaryExprNode` defined (`FloatUnaryExprNode::f(`) in: tribes/darkstar/console/code/eval.cpp
+ 115 GWWindow                                  436 B name     files=8 str=0  | class `GWWindow` defined (`GWWindow::f(`) in: tribes/darkstar/Landscape/code/LS_Test.cpp, tribes/darkstar/Sim/
+ 116 Net::PacketStreamClient                   428 B name     files=1 str=0  | class `PacketStreamClient` defined (`PacketStreamClient::f(`) in: tribes/darkstar/Sim/code/netPacketStream.cpp
+ 118 Persistent::TaggedClass<OneShotScoper>    424 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 119 MissionEditor::SelectionSet               424 B name     files=2 str=0  | class `SelectionSet` defined (`SelectionSet::f(`) in: tribes/darkstar/SimObjects/Code/MissionSelect.cpp, tribe
+ 122 DustManager::Persistent+Persistent::Ta    408 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 123 SimGui::GuiSPHelpCtrl::SimGui             408 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 126 SimGui::SmkCinDelegate::SimGui            396 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 138 FloatNode                                 336 B name     files=1 str=0  | class `FloatNode` defined (`FloatNode::f(`) in: tribes/darkstar/console/code/eval.cpp
+ 154 SimGui::TheTeamDelegate::SimGui           256 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 155 IRCPlugin                                 252 B name     files=1 str=0  | class `IRCPlugin` defined (`IRCPlugin::f(`) in: tribes/darkstar/common/Sim/Code/ircPlugin.cpp
+ 157 SimGui::HudDlgPrefPopUp::SimGui          1648 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 163 SimInterior::Persistent                   236 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 168 SimGui::Control                           228 B name     files=6 str=0  | class `Control` defined (`Control::f(`) in: tribes/darkstar/SimGui/code/simGuiCanvas.cpp, tribes/darkstar/SimG
+ 169 SimGui::MapViewDelegate::SimGui           228 B name     files=8 str=1 darkstar/Landscape/code/LSPlugin.cpp | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 188 SimGui::RecruitDelegate::SimGui           200 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 207 SSIRCClient::Persistent                   184 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 215 SimCameraOrbitKilledByEvent::Persisten    172 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 235 Persistent::TaggedClass<SimActionMap>:    168 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 342 ToolPlugin::Edit2Box                      152 B name     files=1 str=0  | class `Edit2Box` defined (`Edit2Box::f(`) in: tribes/darkstar/SimObjects/Code/toolPlugin.cpp
+ 343 ToolPlugin::BrowseBox                     152 B name     files=1 str=0  | class `BrowseBox` defined (`BrowseBox::f(`) in: tribes/darkstar/SimObjects/Code/toolPlugin.cpp
+ 350 ToolPlugin::BaseBox                       148 B name     files=1 str=0  | class `BaseBox` defined (`BaseBox::f(`) in: tribes/darkstar/SimObjects/Code/toolPlugin.cpp
+ 351 IntNode                                   144 B name     files=1 str=0  | class `IntNode` defined (`IntNode::f(`) in: tribes/darkstar/console/code/eval.cpp
+ 353 ChatEvent::Persistent+ChannelEvent::Pe    140 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 361 ESFPlugin                                 124 B name     files=1 str=0  | class `ESFPlugin` defined (`ESFPlugin::f(`) in: tribes/darkstar/common/Sim/Code/esfPlugin.cpp
+ 362 SimCameraEasyEvent::Persistent            124 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 367 Persistent::VersionedBase::Persistent      92 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 368 SimCameraOrbitEvent::Persistent            84 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 372 SimGui::ScrollCtrl                         72 B name     files=1 str=0  | class `ScrollCtrl` defined (`ScrollCtrl::f(`) in: tribes/darkstar/SimGui/code/simGuiScrollCtrl.cpp
+ 375 Sfx::Manager                               64 B name+str files=8 str=8 darkstar/SimObjects/Code/soundFX.cpp | class `Manager` defined (`Manager::f(`) in: tribes/darkstar/SimObjects/Code/SimPartDebris.cpp, tribes/darkstar
+ 381 StreamIO                                   44 B name     files=1 str=0  | class `StreamIO` defined (`StreamIO::f(`) in: tribes/darkstar/Core/code/streamio.cpp
+ 382 SimCollisionTerrImage                      40 B name     files=1 str=1 darkstar/Ted/Code/tedPlugin.cpp | class `SimCollisionTerrImage` defined (`SimCollisionTerrImage::f(`) in: tribes/darkstar/Sim/code/simCollisionI
+ 383 SimGui::WaitRoomDelegate                   40 B str      files=0 str=3 darkstar/Sim/code/simGame.cpp | class `WaitRoomDelegate` defined (`WaitRoomDelegate::f(`) in: not in tribes/
+ 384 GWEditBox                                  40 B name     files=1 str=0  | class `GWEditBox` defined (`GWEditBox::f(`) in: tribes/darkstar/Window/Code/gwEditBox.cpp
+ 387 SimGui::OptionsDelegate                    40 B name     files=1 str=1 darkstar/Dgfx/code/gOGLDev.cpp | class `OptionsDelegate` defined (`OptionsDelegate::f(`) in: tribes/program/code/dlgOptions.cpp
+ 388 ShellMusic::Persistent                     40 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 390 Persistent::TaggedClass<Projectile>::P     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 391 Persistent::TaggedClass<StaticShape>::     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 392 Persistent::TaggedClass<ESCSDelegate>:     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 394 Persistent::TaggedClass<Hud::HudLayout     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 395 Persistent::TaggedClass<HudTimerEvent>     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 396 Persistent::TaggedClass<Sfx::SoundEven     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 397 Persistent::TaggedClass<Net::CSDelegat     36 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 398 SimGui::IntroDelegate::SimGui              32 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 403 Persistent::TaggedClass<PreLoadEvent>:     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 405 Persistent::TaggedClass<GameInfoEvent>     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 413 Persistent::TaggedClass<PlayerAddEvent     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 414 Persistent::TaggedClass<PlayerInfoEven     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 418 Persistent::TaggedClass<VehicleCreateR     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 422 Persistent::TaggedClass<GameStatusEven     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 423 Persistent::TaggedClass<Flyer>::Persis     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 424 Persistent::TaggedClass<Turret>::Persi     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 425 Persistent::TaggedClass<ShapeGroupRep>     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 427 Persistent::TaggedClass<FadeEvent>::Pe     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 429 Persistent::TaggedClass<ESRegenEvent>:     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 430 Persistent::TaggedClass<ESDestroyEvent     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 434 Persistent::TaggedClass<ESBeam>::Persi     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 436 MissionEditor::RenderImage                 28 B name     files=8 str=0  | class `RenderImage` defined (`RenderImage::f(`) in: tribes/darkstar/Sim/code/simTerrain.cpp, tribes/darkstar/S
+ 438 Persistent::TaggedClass<DropPod>::Pers     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 439 Snowfall::Image                            28 B name     files=1 str=0  | class `Image` defined (`Image::f(`) in: tribes/program/code/snowfall.cpp
+ 440 Persistent::TaggedClass<ESPalette>::Pe     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 448 Persistent::TaggedClass<SimGui::HudMtr     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 449 Persistent::TaggedClass<SimGui::HudMtr     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 452 Persistent::TaggedClass<SimGui::HudMtr     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 484 Persistent::TaggedClass<SimGui::GuiAct     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 485 Persistent::TaggedClass<SimGui::GuiIRC     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 486 Persistent::TaggedClass<SimGui::GuiIRC     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 529 Persistent::TaggedClass<SimGui::GuiSer     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 531 Persistent::TaggedClass<SimGui::GuiCha     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 578 Persistent::TaggedClass<SimGui::RecPla     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 580 Persistent::TaggedClass<SimGui::Dedica     28 B name     files=8 str=0  | class `` defined (`::f(`) in: tribes/darkstar/Dgfx/obs/code/gD3DDev.cpp, tribes/darkstar/Dgfx/obs/code/gRDevic
+ 587 SimGui::TutorialDelegate::SimGui           28 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 588 Persistent::TaggedClass<Snowfall>::Per     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 589 Persistent::TaggedClass<SimSoundCockpi     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 590 Persistent::TaggedClass<ChatScheduler>     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 591 Persistent::TaggedClass<ChatDispatcher     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 592 Persistent::TaggedClass<ChannelEvent>:     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 593 Persistent::TaggedClass<ChatEvent>::Pe     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 594 Persistent::TaggedClass<ShellMusic>::P     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 595 Persistent::TaggedClass<SimActionEvent     28 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 596 SimGui::OmniwebDelegate::SimGui            24 B name     files=8 str=0  | class `SimGui` defined (`SimGui::f(`) in: tribes/program/code/FearCSDelegate.cpp, tribes/program/code/FearGuiA
+ 598 Projectile::Persistent                      8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 599 ShapeGroupRep::Persistent                   8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 600 OneShotScoper::Persistent                   8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 601 FadeEvent::Persistent                       8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 602 CameraLockFocusEvent::Persistent            8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 603 ESBeam::Persistent                          8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 604 DropPod::Persistent                         8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 605 DropPodParamEvent::Persistent               8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 606 ESPalette::Persistent                       8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 607 SimSoundCockpit::Persistent                 8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 608 Net::CSDelegate::Persistent                 8 B name     files=8 str=0  | class `Persistent` defined (`Persistent::f(`) in: tribes/darkstar/Sim/code/netEventManager.cpp, tribes/darksta
+ 609 Glide::Surface                              4 B name     files=8 str=0  | class `Surface` defined (`Surface::f(`) in: tribes/darkstar/Dgfx/code/gOGLDev.cpp, tribes/darkstar/Dgfx/code/g
