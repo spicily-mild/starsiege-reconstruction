@@ -31,10 +31,11 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; lab's new `LAB_NOTES.md`/FINDINGS not read yet.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
    Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011, A-009, A-010.
-1a. **Tribes files first (owner, 2026-11-23: "Tribes was developed concurrently with Starsiege by the same dev team, the source code is well known to have little difference"; read as option 1).**
-   Skill `backport`. (i) The 11 non-compiling, unswapped Tribes files with a retail range, biggest first: netCSDelegate, snowfall, glidein, gOGLTx, glidesfc, simInterior, grdRender, streamio, ...
-   (fix the headers to the 1999 form; list: PROGRESS_LOG thirty-fourth). (ii) Queue classes naming ONE defining Tribes file (`recon/notes/queue_tribes_relatives_2026-11-23.log`, files=1).
-   Multiplier: class_queue.py marks Tribes relatives. Then item 1 (next there: GuiHeadAnimate).
+1a. **Tribes files first** (owner, 2026-11-23: Tribes and Starsiege, same team, "little difference").
+   Evaluated (PROGRESS_LOG thirty-fourth, "evaluation"): solid 25 KB in 10 unported Tribes files (netCSDelegate, snowfall, glidein, gOGLTx, glidesfc, simInterior, grdRender,
+   streamio, simGuiScrollCtrl, persist): skill `backport` (our headers are 1999 form already; the Tribes .cpp is what changes;
+   glide*/gOGLTx need SDK headers, asked in R-049). Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem. NOT a big pool: 1.26 MB of the 1.41 MB left has no Tribes file by name.
+   **The Tribes game headers (program/inc) are not in our Tribes tree** (only Player.h; R-049): with them `scripts/probes/tribes_program_sweep.py` is the decisive test (204 game files).
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`. SmackerCtrl done 2026-11-23 (Tribes back-port, 19/19; header `recon/include/smackerCtrl.h`).
    NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from SmackerCtrl; no Tribes relative), then the queue. GuiIRCListBox waits on onRender, ActionCoordinator's

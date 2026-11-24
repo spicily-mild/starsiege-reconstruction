@@ -196,6 +196,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
+- `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
@@ -206,7 +207,9 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
 - `tool_frames.py`: Probe: frame size of every function of a compiled recon object beside the same file's functions in a Dynamix tool binary.
 - `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
+- `tribes_program_sweep.py`: Probe (2026-11-23): compile every file of tribes/program/code (the Tribes GAME layer; compile_coverage.py --all walks darkstar/ only, so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 f
 - `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)
+- `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run).
 
 ## tools/ (toolchain wrappers and checks)
 - `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.

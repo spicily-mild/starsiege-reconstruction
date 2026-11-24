@@ -4163,3 +4163,25 @@ the sharing rule is not written into the exchange README, which holds the rules 
   Order question put to the owner.
 - Owner's answer: "Tribes was developed concurrently with Starsiege by the same dev team, the source code is well known to have little
   difference", read as option 1: STATUS Next 1a (Tribes files first: the 11 non-compiling files, then the single-file queue relatives).
+- **Evaluation of "Tribes first" (owner asked for it, 2026-11-23 late; higher-effort model).** Re-checked the two turns before; corrections first.
+  (1) 10 files, not 11 (session.OLD is matching): 25,252 B, every function unstarted (match_status). (2) They were not unknown: netCSDelegate
+  sat on two early queues (PROGRESS_LOG lines 809, 1060), streamio was 72 B from exact on 2026-11-17 and then parked, grdRender/streamio/
+  simGuiScrollCtrl/persist are a §4a cheap item; they fell off `next_targets.py`, which lists only files with an object. (3) The reason given was
+  reversed: `recon/include` already holds the 1999 headers, the UNCHANGED Tribes .cpp no longer compiles against them (HANDOFF_MATCHING trap 14);
+  the port changes the .cpp. glidein/glidesfc/gOGLTx/snowfall lack SDK or game headers. (4) Of the 23 queue classes naming one Tribes file, 15
+  are leftovers of files already swapped (eval.cpp, GWTreeView, ircPlugin, ...); 8 are unswapped (7.7 KB) and 4 of those are the same files as (1).
+  Measurements: relink by origin (split_verified.csv): 276 files whose name exists in Tribes = 1,183,668 B (88% of what is rebuilt), 309 other
+  files = 159,516 B. Unstarted 1,408,536 B: class runs 1,262,212 B, Tribes-named files not in the relink 81,584 B in 20 files (GRAM.CPP 14.2 KB,
+  toolPlugin 13.9 functional, FearDynamicDataPlugin 9.2, netCSDelegate 7.2, simVolumetric 6.4 blocker, snowfall 4.6, glidein 3.9, FearPlugin
+  3.6, gOGLTx 3.5, dlgIRCChat 3.3, ...), gaps 64,740 B. The early source matches (verified_matches.csv) are used up: 1,641 of the mapped
+  1,762 are in the relink, 114 (27 KB) unstarted, all in those known files. New probe `scripts/probes/tribes_sibling_sweep.py` (rare string
+  literals of every unswapped Tribes file against all retail functions; control on swapped pairs: 45% seen at >= 3 strings, 44% of files have
+  under 3 rare strings, so a lower bound): 14 candidates, 11 of them the files the split map names already; new leads only MDFmem.cpp/
+  memplugin.cpp (memory-library loader 0x447e04-0x448398, mislabelled class:StaticShape::SSRenderImage), FearCSDelegate ~ ESCSDelegate, the IRC
+  GUI family (fearGuiIRCJoinControl ~ GuiIRCConnectControl 10 KB), dlgOptions ~ OptionsDelegate. **The decisive test could not run:**
+  `scripts/probes/tribes_program_sweep.py` (compile tribes/program/code, find each function in retail by bytes) compiled 5 of 205 files: the
+  TribesRebirth tree never had the game headers (program/inc = Player.h only, in all 15 commits; `compile_coverage.py --all` walks darkstar/
+  only, which is why the game layer was never compared). R-049 widened: any Tribes source copy with program/inc, and glide.h.
+  Verdict: the owner's premise holds for the shared engine (88% of the rebuilt bytes are Tribes-named files); the Tribes files left are worth
+  about 25 KB solid, up to about 60 KB with the uncertain ones (0.9 to 2.2 points of the headline); the other 1.26 MB is Starsiege's own game
+  layer by every measure available, with relatives of the SmackerCtrl kind in an amount nobody can measure until the game headers are found.

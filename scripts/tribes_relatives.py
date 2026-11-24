@@ -4,13 +4,17 @@ Why: SimGui::SmackerCtrl was queued as Starsiege-only although Tribes has FearGu
 same smackW32.dll / _SmackOpen@12 strings); the brief only looked for the BASES in Tribes. Owner, 2026-11-23: "Make sure you're
 using Tribes source files to inform your decisions before starting work on recovery". make_brief.py prints this as a section.
 usage (repo root): python3 -I scripts/tribes_relatives.py CLASS|- 0xLO 0xHI [--top N]
-  CLASS  the class name (namespace stripped, searched as a word in tribes/ .cpp/.h/.cs); `-` for none
+  CLASS  the class name (namespace stripped; a Tribes .cpp that DEFINES `Name::f(`); `-` for none
   The range's strings come from blockmap.py (string column); each is searched as fixed text in tribes/ .cpp/.h/.cs/.strings.
 Prints: class-name hits (files), then files ranked by the number of the range's distinct strings they hold, with examples.
 A hit is a lead to read, not a file match: a shared string (a pref name, a GUI tag) can sit in several files.
 Gate: scripts/probes/tribes_relatives_gate.py (retail ranges of swapped Tribes back-ports, the true file known): score in the
 docstring of that probe and here. SCORE (2026-11-23, round 1, strings only, no class name): of 128 swapped back-ports, 99 with usable strings: the true Tribes file
-first 89 (90%), top 3 94 (95%), found 99 (100%); 29 ranges have no usable string (the class-name search is all there is then). Passed."""
+first 89 (90%), top 3 94 (95%), found 99 (100%); 29 ranges have no usable string (the class-name search is all there is then). Passed.
+Round 2 (same day): the class-name line now needs a DEFINITION (`Name::f(` in a Tribes .cpp), not any use of the word. That line has
+no gate of its own (no independent truth): a lead only. Limits measured by scripts/probes/tribes_sibling_sweep.py: string evidence sees
+45% of known pairs at >= 3 rare strings (release builds drop assert texts) and 44% of files have under 3 rare strings: a clean result
+here does NOT prove a class has no Tribes relative. The Tribes game headers (program/inc) are missing from the tree, see STATUS 1a."""
 import os, re, subprocess, sys, tempfile, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = ['--include=*.cpp', '--include=*.h', '--include=*.cs', '--include=*.CPP', '--include=*.H', '--include=*.strings']

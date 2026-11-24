@@ -26,7 +26,8 @@ confidence until a string, a script or a patch note confirms it.
 2a. **Tribes first (owner, 2026-11-23: "Make sure you're using Tribes source files to inform your decisions before starting work").**
    Read the brief's "Tribes relatives" section (`scripts/tribes_relatives.py`: the class name under any namespace and the range's
    strings in `tribes/`; gate 90% first, 95% top 3). A class-name hit or several distinct strings = a Tribes file: back-port it
-   (skill `backport`) and tell the agent so. SmackerCtrl was queued Starsiege-only and is Tribes `FearGui::SmackerCtrl` (19/19 exact).
+   (skill `backport`) and tell the agent so. A clean section is not proof (strings see under half of known pairs): also read the
+   Tribes game folder for the same job under another name (`ls tribes/program/code | grep -i WORD`; its headers are NOT in the tree). SmackerCtrl was queued Starsiege-only and is Tribes `FearGui::SmackerCtrl` (19/19 exact).
 3. **Decide the file's bounds before writing.** A class run is not the 1999 file. The brief's "File extent" section
    (`scripts/file_bounds.py`) gives the vtable users (a class's first constructor is usually the file start), a lower-bound
    range and how far the file may reach. It is a hint (measured: right or too narrow in 70% of 184 swapped files, too wide in
