@@ -4581,3 +4581,6 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   wrong anchors: gRSfc = gOGLSfc, esfTrail = simMarker, zedSParse = itrinstance static init, session.OLD = DNet, base.cpp anchor = f_base),
   owners for the 19 BLIND ranges (8,432 B one = simVolumetric front half, 0x65f218 vtable checked), FearPlugin ~53 KB, 39 June-1999 name pairs
   proposed (not applied). check_state --full: ALL CHECKS PASSED, 622 files, 1,444,080 B matching (52.052%).
+  Session review: 34 requests, context 79k on average, 98k at most; 44% of tool output was session_start.py run twice (the second time only
+  to find the one ERROR line: the archive's picks.csv was rewritten at 13:10 after its manifest of 12:54, an export in progress, not ours).
+  Habit: keep the first run's output in a log (`session_start.py > work/session_start.log`) and grep it.
