@@ -4260,3 +4260,18 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   sweep's two GuiPopUpMenu hits are the same pair the names give. Rule kept: a name from there is cited "fork header (AlexHuck)" as a
   guess with a confidence; member order, sizes and constant values are decided from retail. Skill `starsiege-only` step 2a, the
   docstrings, STATUS and note N-005 (correction paragraph) say so now. Not measured: how many method and member names of each pair agree.
+- **R-049 picks arrived the same night and are in use.** `picks/r049/ja2source/SMACK.H` (18,340 B, RAD Smacker 3.2f), `RAD.H`,
+  `SMACKW32.LIB` and `picks/r049/mesa-3.0/gl.h` (71,602 B): all four sha256 equal the hashes the archive published in its answer; copied
+  with a read-back check to `data/inbox_picks/from_archive/r049/` (taken while the archive's manifest was still being written: checked by
+  hash, not by its manifest). **The Smack struct in `recon/include/smackerCtrl.h` matched RAD's header field for field** (Version ..
+  FrameNum, 18 fields, same order and names): the names are RAD's, no longer a 0.5 guess (6 rows of `differences_1999.csv` say so now).
+  Added from the header: the 14 fields after FrameNum (FrameSize .. addr32; the game does not read them) and RAD's wording for
+  SmackerType ("bit 0 set=ring frame"; our comment had read the bit the other way round). Not done: the entry-point typedefs still
+  return void where RAD's prototypes return u32 (SmackDoFrame); `gl.h` waits for the gOGLTx back-port; RAD.H and the .lib are unused.
+- **R-049 closed.** The archive's final answer: the four picks (as taken above), no 2.41/2.42 Glide SDK exists in what it holds or found
+  (so Dynamix's `3DFX.H` stays unidentified), no 1998 SGI `glext.h`, the original Dynamix `program/inc` found nowhere (its wanted row C2).
+  It stopped fetching the fork headers at 17 of 213 after our N-005 (we hold both forks whole as git objects). Marked done in
+  `EXCHANGE_REQUESTS.md`. The header agent's own report arrived later and agrees with the reproduced figures; it adds that 89 of the
+  fork's 213 headers are empty (the guard only), the reason the other 89 game files cannot compile without guessing whole classes.
+- My error: the wording change in `differences_1999.csv` put commas into an unquoted field (6 rows); `table_lint.py` inside
+  `check_state --full` caught it; fixed, and the full check was run again.

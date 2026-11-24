@@ -12,7 +12,7 @@ File-loss risks come before tokens. An agent's token use shows only on the owner
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 586 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 22:47, 587 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-23 23:06, 587 swapped files): PASS, identical outside .reloc
 - from source: 587 files: 1356955 B = 48.91% of game code, 194645 B = 46.47% of game data from source
 - status table: functions: functional 68, lib 701, matching 7896, unstarted 6196
 - status table: BYTES matching: 1357788 of 2774280 reconstructable (48.942%); libraries (linked from the original .lib) 54008 B excluded
@@ -26,8 +26,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`). R-049 narrowed 2026-11-23 (note N-005): the archive owes the picks of
-   `SMACK.H` 3.2f + `RAD.H` (Smack struct names for `recon/include/smackerCtrl.h`) and Mesa 3.0 `gl.h` (GL_RGBA8, SGIS names for gOGLTx); import them when they come.
+0. **X1 requests of the other three** (open ones: `session_start.py`). R-049 (note N-005): picks taken 2026-11-23 into `data/inbox_picks/from_archive/r049/`
+   (`SMACK.H` 3.2f, `RAD.H`, `SMACKW32.LIB`; Mesa 3.0 `gl.h` for gOGLTx: GL_RGBA8, SGIS names); the Smack struct is checked against it. R-049 done.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; the lab's changed FINDINGS/RUNS/engine_facts are marked seen but NOT read.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007 comes with the class runs. Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
 1a. **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
