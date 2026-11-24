@@ -26,6 +26,9 @@
 //
 // The Smack structure below is the public smack.h one (SmackerCtrl only reads Width +4, Height +8, Frames +0xc, SmackerType +0x14, NewPalette
 // +0x68, Palette +0x6c, FrameNum +0x374).
+// Checked 2026-11-23 field for field against RAD's own SMACK.H version 3.2f (the game loads smackW32.dll 3.2g): pick of the archive for R-049,
+// from the Jagged Alliance 2 source release, sha256 8a66d7ed...1c73f4 (data/inbox_picks/from_archive/r049/ja2source/SMACK.H). Names and order
+// are RAD's; the fields after FrameNum are added from it (the game does not read them; the struct is only reached through a pointer).
 #ifndef _SMACKERCTRL_H_
 #define _SMACKERCTRL_H_
 
@@ -42,7 +45,7 @@ struct Smack
    DWORD Height;            // +0x08
    DWORD Frames;            // +0x0c
    DWORD MSPerFrame;        // +0x10
-   DWORD SmackerType;       // +0x14 (bit 0 = the video loops back to frame 0: there is no ring frame)
+   DWORD SmackerType;       // +0x14 (SMACK.H: "bit 0 set=ring frame")
    DWORD LargestInTrack[7]; // +0x18
    DWORD tablesize;         // +0x34
    DWORD codesize;          // +0x38
@@ -55,6 +58,20 @@ struct Smack
    BYTE  Palette[772];      // +0x6c
    DWORD PalType;           // +0x370
    DWORD FrameNum;          // +0x374
+   DWORD FrameSize;         // +0x378  from here on: SMACK.H 3.2f, not read by the game
+   DWORD SndSize;           // +0x37c
+   long  LastRectx;         // +0x380
+   long  LastRecty;         // +0x384
+   long  LastRectw;         // +0x388
+   long  LastRecth;         // +0x38c
+   DWORD OpenFlags;         // +0x390
+   DWORD LeftOfs;           // +0x394
+   DWORD TopOfs;            // +0x398
+   DWORD LargestFrameSize;  // +0x39c
+   DWORD Highest1SecRate;   // +0x3a0
+   DWORD Highest1SecFrame;  // +0x3a4
+   DWORD ReadError;         // +0x3a8
+   DWORD addr32;            // +0x3ac
 };
 
 namespace SimGui
