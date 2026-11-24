@@ -492,3 +492,11 @@ match the failure words too, or a failed run waits for ever.
 - `scripts/class_queue.py` (changed): a run leaves the ranking only when a recorded class run worked it (`tables/class_runs.csv` ranges),
   no longer when any one function matches; worked runs with code left and Tribes tails are listed under the ranking.
 - `scripts/session_start.py` (changed): prints next_targets' gap_owner section (it cut the output after six lines) and the audit line.
+
+## Forty-second session (2026-11-24)
+- `omf_communal.strip_leading_literals` (quirk O3b) has a trailing cut: after the header literals are stripped, dwords at the end that hold
+  only the object's own old padding are cut when retail's bytes there are not zero (FearDynamicDataPlugin_p2, 712 -> 708 B; DELINK.md
+  "O3b trailing cut and a vtable pin"). Gate: the 644 other lines relinked unchanged.
+- Data references per function of a cut, without a new tool: `for r in "ADDR NBYTES" ...; do .venv/bin/python -I scripts/retdis.py $r |
+  grep -o '0x6e[0-9a-f]\{4\}' | sort -u; done` (retdis takes ADDR and a BYTE COUNT, not an end address). A part's literals must start on
+  a dword or use the mid-dword device; a vtable after another part's literals needs a communal pin of its block (`@Class@3 ADDR`).

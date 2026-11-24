@@ -4618,3 +4618,5 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
 - Two harness fixes (DELINK.md "O3b trailing cut and a vtable pin"): O3b cut p2's old trailing padding (712 -> 708 B; it overlapped the vtable
   block at 0x6e82e0), and pin `@DynamicDataPlugin@3 6e82e0` (the vtable lies after p2's literals, outside p1). check_state --full ALL CHECKS
   PASSED: 646 files, 1,483,076 B matching (53.458%).
+- Session review: 55 requests, context 97k on average (135k at most), reading it again 59% of the cost; session_start.py again ran twice (17% of
+  tool output: the first run was cut with `| tail -40`). Habit: write it to `work/session_start.log` once and grep it (as noted 40th session).
