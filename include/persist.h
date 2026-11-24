@@ -79,7 +79,8 @@ class DLLAPI AbstractTaggedClass : public AbstractClass
    // find a registered class by tag, and return its stuff:
    
 	static AbstractTaggedClass* lookupClass(int tag);
-   static Bool lookupClass( char const *className, int *tag );
+   // retail 1.000: a third argument returns the registered name (0x564c30: className eax, tag edx, name ecx); name is a guess
+   static Bool lookupClass( char const *className, int *tag, char const **name );
    static const char *lookupClassName(int tag);
 
    struct Field
@@ -149,7 +150,8 @@ class AbstractUntaggedClass : public AbstractClass
    //---------------------------------------------------------------
    // find a registered class, and return its stuff:
    
-   static Bool    lookupClass( char const *className, int user );
+   // retail 1.000: (className, name, user) (0x564dc4: name out in edx, user in ecx); name is a guess
+   static Bool    lookupClass( char const *className, char const **name, int user );
 
   protected:
    ~AbstractUntaggedClass();

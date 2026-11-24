@@ -132,14 +132,18 @@ const char *AbstractTaggedClass::lookupClassName(int tag)
    return NULL;
 }
 
-Bool AbstractTaggedClass::lookupClass( char const *className, int *tag )
+// retail 1.000 (0x564c30): converts the name into a 128-byte local first; returns the registered name through a third argument.
+Bool AbstractTaggedClass::lookupClass( char const *className, int *tag, char const **name )
 {
    // search for registered class with this name and, if found
    // return its tag and name:
 
+   char mangledName[AbstractClass::MaxNameSize];
+   convertClassName( className, mangledName );
    for( const AbstractTaggedClass *cur = head; cur; cur = cur->next )
-      if( !strcmp( className, cur->name ) )
+      if( !strcmp( mangledName, cur->name ) )
          {
+         *name = cur->name;
          *tag = cur->tag;
          return TRUE;
          }
@@ -206,15 +210,19 @@ void * AbstractUntaggedClass::create( StreamIO &stream, int *user )
    return 0;
 }
 
-Bool AbstractUntaggedClass::lookupClass( char const *className,
+// retail 1.000 (0x564dc4): as the tagged one.
+Bool AbstractUntaggedClass::lookupClass( char const *className, char const **name,
                                              int user )
 {
    // search for registered class with this name and, if found
    // return its tag and name:
 
+   char mangledName[AbstractClass::MaxNameSize];
+   convertClassName( className, mangledName );
    for( const AbstractUntaggedClass *cur = head; cur; cur = cur->next )
-      if( user == cur->user && !strcmp( className, cur->name ) )
+      if( user == cur->user && !strcmp( mangledName, cur->name ) )
          {
+         *name = cur->name;
          return TRUE;
          }
    return FALSE;
@@ -423,23 +431,7 @@ AbstractTaggedClass *Base::getClass()
    return NULL;
 }
 
-//--------------------------------------------------------------------
-// get the class name for this object
-const char * Base::getClassName() const
-{
-   const char * name = typeid(*this).name();
-   
-   #ifdef _MSC_VER
-   const char * pos = strstr(name, "class ");
-   if(pos)
-      name += 6;
-   #endif
-   
-   AssertFatal(strlen(name) < AbstractClass::MaxNameSize,
-      "class name too long for persistent class");
-      
-   return(name);
-}
+// retail 1.000: Base::getClassName() has no out-of-line body (store inlines typeid(*this).name() at both lookups); removed.
 
 //--------------------------------------------------------------------
 // NOTE:  This const-callable function calls two non-const functions,
@@ -452,9 +444,10 @@ Base::Error Base::store( StreamIO& stream, int user ) const
    {
    // make sure the class was registered and
    // get the class tag and name:
+   // retail 1.000: getClassName() is not called; typeid(*this).name() is evaluated at both lookups
 
    int tag;
-   char const *name;
+   char const *tagName;
 
    // if using dictionary, check to see if object has already been written
    if ( dictionary )
@@ -473,8 +466,7 @@ Base::Error Base::store( StreamIO& stream, int user ) const
       dictionary->push_back( (void*)this );
    }
 
-   name = getClassName();
-   if( !user && AbstractTaggedClass::lookupClass( name, &tag ) )
+   if( !user && AbstractTaggedClass::lookupClass( typeid(*this).name(), &tag, &tagName ) )
       {
       // a standard block object:
       // open the block stream:
@@ -487,9 +479,9 @@ Base::Error Base::store( StreamIO& stream, int user ) const
 
       if( tag == FOURCC('P','E','R','S') )
          {
-         if( !bs.write( (short)strlen( name ) ) )
+         if( !bs.write( (short)strlen( tagName ) ) )
             return WriteError;
-         else if( !bs.write( (strlen( name ) + 1) & (~1), name ) )
+         else if( !bs.write( (strlen( tagName ) + 1) & (~1), tagName ) )
             return WriteError;
          }
 
@@ -506,7 +498,7 @@ Base::Error Base::store( StreamIO& stream, int user ) const
 
       return err;
       }
-   else if( AbstractUntaggedClass::lookupClass( name, user ) )
+   else if( AbstractUntaggedClass::lookupClass( typeid(*this).name(), &tagName, user ) )
       {
       // This is an untagged object, so don't write block header 
       // or version numbers!
