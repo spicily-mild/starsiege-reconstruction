@@ -4340,3 +4340,22 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `dmtribes.pdb`/`DMFear.pdb`. Naming scheme `<d|r><B|M><Name>`; Starsiege variants `SSSim`, `SSSimObjects`, `SSCommon` in the same
   makefiles. Checked and empty: the tool workspaces in the tree (`THRED.ncb` has Interior names only, the others none), the exporter
   PDBs, the archive's disc listings (no linker map, no symbol file; `RESOURCE.MAP` and Turbo Debugger settings only).
+- **The agent's June 1999 tables, checked by the lead against his own reader before commit.** `scripts/msvc1999.py` (COFF names, an MSVC
+  undecorator, its own PDB reader written before the correction reached it), `scripts/probes/msvc1999_vs_tree.py`, `msvc1999_gate.py`;
+  `tables/msvc1999_symbols.csv` (8,458 rows, 5,978 distinct decorated names, all undecorated), `msvc1999_types.csv` (30,973 rows),
+  `msvc1999_locals.csv` (25,709 parameter and local names), `msvc1999_vs_tree.csv`, `msvc1999_class_sizes_seen.csv`; report
+  `recon/notes/msvc1999_intake_2026-11-24.md`. Cross-check: every one of my 5,896 defined C++ names is in its symbols table (it has 82
+  more, static functions my reader skips); **all 2,350 (PDB, class, size) groups of data members agree name for name and offset for
+  offset between the two independent readers**; `mangledName` is in its locals table as in mine; `table_lint` clean. Its gates: 98.0%
+  of 7,231 member names occur in the Tribes header of the same class; June against the tree by qualified name and parameters: 1,775
+  the same, 5 with different parameters, 820 only in June (mostly inline members Borland does not emit), 72 only in the tree.
+- **The build holds OLDER versions of classes too, and they are retail's (found by the agent, confirmed and counted first-hand).** The
+  PDBs were compiled against different copies of the headers. Over all 12 readable PDBs (`msvc1999_check.py sizes`, table
+  `msvc1999_class_sizes.csv` rewritten): **for 205 of 206 classes with retail RTTI some PDB has exactly retail 1.000's size (99.5%)**.
+  The five that occur in two or three sizes: `GridBlock` 268 in `Terrain2/dmterr.pdb` (retail: no cover bitmap) and 272 in `dmgrd.pdb`;
+  `TS::Camera`, `TS::OrthographicCamera`, `TS::PerspectiveCamera` 444 in the 3DS Max exporter's `DTSExpo0/vc50.pdb` (retail) and 400 in
+  the engine PDBs, the retail form with `fTOSValid` at +0x132; `TS::Material` 76 in the exporter's `DMObj/vc50.pdb` (retail), 72 and
+  68 elsewhere: **retail's second renderer pointer is named `fnRenderRepeat`** (+0x8), until now "two renderer pointers" in
+  `differences_1999.csv`. Only `OpenGL::Surface` (352, retail 348) has no retail-size version. So the exporter and Terrain2 were built
+  against header copies of the Starsiege 1.000 era: where a class changed after retail, look in those two PDBs first
+  (`type DTSExpo0/vc50.pdb CLASS`). This overturns my earlier sentence that the build "does not give retail's form" for changed classes.

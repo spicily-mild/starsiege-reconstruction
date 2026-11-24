@@ -1,207 +1,207 @@
-class,pdb,size_june1999_msvc,size_retail_1000,delta
-ASTNode,dmconsole.pdb,8,8,0
-AssertException,dmcore.pdb,404,404,0
-AssignExprNode,dmconsole.pdb,20,20,0
-AssignOpExprNode,dmconsole.pdb,28,28,0
-BinaryExprNode,dmconsole.pdb,20,20,0
-BitStream,dmcore.pdb,36,36,0
-BitVector,dmgfx.pdb,16,16,0
-BlockRStream,dmcore.pdb,32,32,0
-BlockRWStream,dmcore.pdb,32,32,0
-BlockStream,dmcore.pdb,32,32,0
-BreakStmtNode,dmconsole.pdb,8,8,0
-CMDCallback,dmdnet.pdb,4,4,0
-CMDConsole,dmdnet.pdb,40,40,0
-CMDConsumer,dmdnet.pdb,4,4,0
-CMDDataManager,dmdnet.pdb,4,4,0
-CollisionSurfaceList,dmml.pdb,136,136,0
-CommaCatExprNode,dmconsole.pdb,20,20,0
-ConstantNode,dmconsole.pdb,12,12,0
-ContinueStmtNode,dmconsole.pdb,8,8,0
-DNet::IPXTransport,dmdnet.pdb,48,48,0
-DNet::IPXVC,dmdnet.pdb,1700,1700,0
-DNet::LOOPTransport,dmdnet.pdb,36,36,0
-DNet::LOOPVC,dmdnet.pdb,1708,1708,0
-DNet::Session,dmdnet.pdb,32,32,0
-DNet::Transport,dmdnet.pdb,36,36,0
-DNet::UDPTransport,dmdnet.pdb,44,44,0
-DNet::UDPVC,dmdnet.pdb,1700,1700,0
-DNet::VC,dmdnet.pdb,156,156,0
-DataChunker,dmcore.pdb,8,8,0
-ExprNode,dmconsole.pdb,8,8,0
-FileRStream,dmcore.pdb,2080,2080,0
-FileRWStream,dmcore.pdb,20,20,0
-FileWStream,dmcore.pdb,20,20,0
-FloatBinaryExprNode,dmconsole.pdb,20,20,0
-FloatNode,dmconsole.pdb,16,16,0
-FloatUnaryExprNode,dmconsole.pdb,16,16,0
-FuncCallExprNode,dmconsole.pdb,16,16,0
-FunctionDeclStmtNode,dmconsole.pdb,12,12,0
-GFXBitmapArray,dmgfx.pdb,20,20,0
-GFXCDSSurface,dmgfx.pdb,180,180,0
-GFXDDSurface,dmgfx.pdb,176,176,0
-GFXDevice,dmgfx.pdb,60,60,0
-GFXDeviceManager,dmgfx.pdb,4,4,0
-GFXFont,dmgfx.pdb,88,88,0
-GFXGlideDevice,dmgfx.pdb,64,64,0
-GFXMemSurface,dmgfx.pdb,116,116,0
-GFXObsoleteFont,dmgfxio.pdb,4,4,0
-GFXSoftwareDevice,dmgfx.pdb,68,68,0
-GFXSurface,dmgfx.pdb,108,108,0
-GWCanvas,dmgw.pdb,336,336,0
-GWDialog,dmgw.pdb,300,300,0
-GWEditBox,dmgw.pdb,300,300,0
-GWMain,dmgw.pdb,12,12,0
-GWMenu,dmgw.pdb,4,4,0
-GWToolWin,dmgw.pdb,312,312,0
-GWTreeList,dmgw.pdb,304,304,0
-GWTreeView,dmgw.pdb,628,628,0
-GWWindow,dmgw.pdb,300,300,0
-Glide::Surface,dmgfx.pdb,144,144,0
-GridBlock,dmgrd.pdb,272,268,4
-GridBlockList,dmgrd.pdb,56,56,0
-GridEdgeTable,dmgrd.pdb,460,460,0
-GridEdgeTable::DetailData,dmgrd.pdb,44,44,0
-GridEdgeTable::Table,dmgrd.pdb,20,20,0
-GridFile,dmgrd.pdb,152,152,0
-GridHrlmList,dmgrd.pdb,104,104,0
-GridRender,dmgrd.pdb,1232,1232,0
-IfStmtNode,dmconsole.pdb,20,20,0
-IntBinaryExprNode,dmconsole.pdb,20,20,0
-IntNode,dmconsole.pdb,12,12,0
-IntUnaryExprNode,dmconsole.pdb,16,16,0
-LZHRStream,dmcore.pdb,44,44,0
-LZHWStream,dmcore.pdb,76,76,0
-Lock,dmgrd.pdb,24,24,0
-LoopStmtNode,dmconsole.pdb,24,24,0
-MemRWStream,dmcore.pdb,28,28,0
-OGLDevice,dmgfx.pdb,64,64,0
-ObjectDeclNode,dmconsole.pdb,24,24,0
-OpenGL::Surface,dmgfx.pdb,352,348,4
-Persistent::AbstractClass,dmcore.pdb,132,132,0
-Persistent::AbstractTaggedClass,dmcore.pdb,152,152,0
-Persistent::AbstractUntaggedClass,dmcore.pdb,144,144,0
-Persistent::Base,dmcore.pdb,4,4,0
-Persistent::TaggedClass<GFXFont>,dmgfx.pdb,152,152,0
-Persistent::TaggedClass<GFXObsoleteFont>,dmgfxio.pdb,152,152,0
-Persistent::TaggedClass<GridBlock>,dmgrd.pdb,152,152,0
-Persistent::TaggedClass<GridFile>,dmgrd.pdb,152,152,0
-Persistent::TaggedClass<TS::CelAnimMesh>,dmgrd.pdb,152,152,0
-Persistent::TaggedClass<TS::MaterialList>,dmgrd.pdb,152,152,0
-Persistent::TaggedClass<TS::Shape>,dmgrd.pdb,152,152,0
-Persistent::VersionedBase,dmcore.pdb,4,4,0
-RLERStream,dmcore.pdb,150,150,0
-RLEWStream,dmcore.pdb,150,150,0
-RVector<CollisionSurface>,dmml.pdb,16,16,0
-Resource<GFXBitmap>,dmgrd.pdb,4,4,0
-Resource<TS::MaterialList>,dmgrd.pdb,4,4,0
-Resource<TS::Shape>,dmgrd.pdb,4,4,0
-ResourceType,dmcore.pdb,16,16,0
-ResourceTypeConsoleScript,dmconsole.pdb,16,16,0
-ResourceTypeGFXBitmap,dmgfxio.pdb,16,16,0
-ResourceTypeGFXBitmapArray,dmgfxio.pdb,16,16,0
-ResourceTypeGFXFont,dmgfxio.pdb,16,16,0
-ResourceTypeGFXPalette,dmgfxio.pdb,16,16,0
-ResourceTypeGridBlock,dmgrd.pdb,16,16,0
-ResourceTypeGridFile,dmgrd.pdb,16,16,0
-ResourceTypeRawData,dmcore.pdb,16,16,0
-ResourceTypeStaticRawData,dmcore.pdb,16,16,0
-ReturnStmtNode,dmconsole.pdb,12,12,0
-SlotAccessNode,dmconsole.pdb,24,24,0
-SlotAssignListNode,dmconsole.pdb,24,24,0
-SlotAssignNode,dmconsole.pdb,28,28,0
-SlotAssignOpNode,dmconsole.pdb,36,36,0
-SortableVectorPtr<TS::ObjectInfo *>,dmgrd.pdb,16,16,0
-SortableVectorPtr<TS::Poly *>,dmgrd.pdb,16,16,0
-SortableVectorPtr<TS::ShapeInstance::Thread *>,dmgrd.pdb,16,16,0
-StmtNode,dmconsole.pdb,8,8,0
-StrConstNode,dmconsole.pdb,12,12,0
-StrcatExprNode,dmconsole.pdb,20,20,0
-StreamIO,dmcore.pdb,12,12,0
-String,dmcore.pdb,4,4,0
-StructDeclNode,dmconsole.pdb,20,20,0
-TS::BoundingBox,dmts3.pdb,44,44,0
-TS::Camera,dmgrd.pdb,400,444,-44
-TS::CelAnimMesh,dmgrd.pdb,96,96,0
-TS::Material,dmgrd.pdb,72,76,-4
-TS::MaterialList,dmgrd.pdb,48,48,0
-TS::ObjectInstance,dmgrd.pdb,4,4,0
-TS::OrthographicCamera,dmgrd.pdb,400,444,-44
-TS::PartInstance,dmts3.pdb,348,348,0
-TS::PartInstance::BoundsObject,dmts3.pdb,32,32,0
-TS::PerspectiveCamera,dmgrd.pdb,400,444,-44
-TS::PolyList,dmgrd.pdb,16,16,0
-TS::RenderContext,dmgrd.pdb,20,20,0
-TS::RenderItem,dmgrd.pdb,4,4,0
-TS::ResourceTypeTSMaterialList,dmts3.pdb,16,16,0
-TS::ResourceTypeTSShape,dmts3.pdb,16,16,0
-TS::SceneLighting,dmgrd.pdb,32,32,0
-TS::Shadow,dmgrd.pdb,368,368,0
-TS::Shadow::Cache,dmgrd.pdb,48,48,0
-TS::Shape,dmgrd.pdb,232,232,0
-TS::Shape::Mesh,dmgrd.pdb,4,4,0
-TS::ShapeInstance,dmgrd.pdb,264,264,0
-TS::ShapeInstance::PluginObjectInstance,dmgrd.pdb,60,60,0
-TS::ShapeInstance::ShapeObjectInstance,dmgrd.pdb,28,28,0
-TS::ShapeInstance::ThreadList,dmgrd.pdb,20,20,0
-TS::TransformStack,dmgrd.pdb,20,20,0
-TTagDerefNode,dmconsole.pdb,12,12,0
-TTagExprNode,dmconsole.pdb,16,16,0
-TTagSetStmtNode,dmconsole.pdb,20,20,0
-ThreadBase,dmcore.pdb,20,20,0
-UnaryExprNode,dmconsole.pdb,16,16,0
-VarNode,dmconsole.pdb,16,16,0
-Vector<CMDConsumer *>,dmdnet.pdb,16,16,0
-Vector<DNet::Transport *>,dmdnet.pdb,16,16,0
-Vector<DNet::VC *>,dmdnet.pdb,16,16,0
-Vector<GridBlockListElem *>,dmgrd.pdb,16,16,0
-Vector<GridRange<int>>,dmgrd.pdb,16,16,0
-Vector<GridRender::DLightInfo>,dmgrd.pdb,16,16,0
-Vector<GridRender::Point>,dmgrd.pdb,16,16,0
-Vector<GridRender::Square>,dmgrd.pdb,16,16,0
-Vector<HiresLightMap>,dmgrd.pdb,16,16,0
-Vector<Persistent::AbstractTaggedClass::Field>,dmcore.pdb,16,16,0
-Vector<Point2F>,dmgfx.pdb,16,16,0
-Vector<Point3F>,dmgrd.pdb,16,16,0
-Vector<ResSpecifier>,dmgfx.pdb,16,16,0
-Vector<Resource<GFXBitmap>>,dmgw.pdb,16,16,0
-Vector<TMat3F *>,dmts3.pdb,16,16,0
-Vector<TMat3F>,dmgrd.pdb,16,16,0
-Vector<TS::CelAnimMesh::Face>,dmgrd.pdb,16,16,0
-Vector<TS::CelAnimMesh::Frame>,dmgrd.pdb,16,16,0
-Vector<TS::Material>,dmgrd.pdb,16,16,0
-Vector<TS::Name>,dmgrd.pdb,16,16,0
-Vector<TS::ObjectInfo>,dmgrd.pdb,16,16,0
-Vector<TS::PackedVertex>,dmgrd.pdb,16,16,0
-Vector<TS::PlaneEntry>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Detail>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::FrameTrigger>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Keyframe>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Node>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Object>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Sequence>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::SubSequence>,dmgrd.pdb,16,16,0
-Vector<TS::Shape::Transition>,dmgrd.pdb,16,16,0
-Vector<TS::Transform>,dmgrd.pdb,16,16,0
-Vector<VolumeItem>,dmcore.pdb,16,16,0
-Vector<char *>,dmcore.pdb,16,16,0
-Vector<char>,dmgrd.pdb,16,16,0
-Vector<float>,dmgfx.pdb,16,16,0
-Vector<int>,dmcore.pdb,16,16,0
-Vector<unsigned char>,dmgrd.pdb,16,16,0
-Vector<unsigned int>,dmgfx.pdb,16,16,0
-Vector<unsigned long>,dmgrd.pdb,16,16,0
-Vector<unsigned short>,dmgrd.pdb,16,16,0
-Vector<void *>,dmcore.pdb,16,16,0
-VectorPtr<TS::IndexList *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::Light *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::ObjectInfo *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::Poly *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::Shape::Mesh *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::ShapeInstance::NodeInstance *>,dmgrd.pdb,16,16,0
-VectorPtr<TS::ShapeInstance::Thread *>,dmgrd.pdb,16,16,0
-VectorPtr<VolumeRStream::SearchPathA *>,dmcore.pdb,16,16,0
-VectorPtr<char *>,dmcore.pdb,16,16,0
-VolumeRStream,dmcore.pdb,2448,2448,0
-VolumeRWStream,dmcore.pdb,608,608,0
-VolumeStream,dmcore.pdb,352,352,0
+class,size_retail_1000,retail_size_in_pdb,all_sizes_seen
+ASTNode,8,darkstar/console/dmconsole.pdb,8 darkstar/console/dmconsole.pdb
+AssertException,404,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,404 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+AssignExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+AssignOpExprNode,28,darkstar/console/dmconsole.pdb,28 darkstar/console/dmconsole.pdb
+BinaryExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+BitStream,36,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,36 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+BitVector,16,darkstar/Dgfx/dmgfx.pdb,16 darkstar/Dgfx/dmgfx.pdb
+BlockRStream,32,darkstar/Core/dmcore.pdb,32 darkstar/Core/dmcore.pdb
+BlockRWStream,32,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,32 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+BlockStream,32,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,32 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+BreakStmtNode,8,darkstar/console/dmconsole.pdb,8 darkstar/console/dmconsole.pdb
+CMDCallback,4,darkstar/DNet/dmdnet.pdb,4 darkstar/DNet/dmdnet.pdb
+CMDConsole,40,darkstar/DNet/dmdnet.pdb,40 darkstar/DNet/dmdnet.pdb
+CMDConsumer,4,darkstar/DNet/dmdnet.pdb,4 darkstar/DNet/dmdnet.pdb
+CMDDataManager,4,darkstar/DNet/dmdnet.pdb,4 darkstar/DNet/dmdnet.pdb
+CollisionSurfaceList,136,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,136 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+CommaCatExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+ConstantNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+ContinueStmtNode,8,darkstar/console/dmconsole.pdb,8 darkstar/console/dmconsole.pdb
+DNet::IPXTransport,48,darkstar/DNet/dmdnet.pdb,48 darkstar/DNet/dmdnet.pdb
+DNet::IPXVC,1700,darkstar/DNet/dmdnet.pdb,1700 darkstar/DNet/dmdnet.pdb
+DNet::LOOPTransport,36,darkstar/DNet/dmdnet.pdb,36 darkstar/DNet/dmdnet.pdb
+DNet::LOOPVC,1708,darkstar/DNet/dmdnet.pdb,1708 darkstar/DNet/dmdnet.pdb
+DNet::Session,32,darkstar/DNet/dmdnet.pdb,32 darkstar/DNet/dmdnet.pdb
+DNet::Transport,36,darkstar/DNet/dmdnet.pdb,36 darkstar/DNet/dmdnet.pdb
+DNet::UDPTransport,44,darkstar/DNet/dmdnet.pdb,44 darkstar/DNet/dmdnet.pdb
+DNet::UDPVC,1700,darkstar/DNet/dmdnet.pdb,1700 darkstar/DNet/dmdnet.pdb
+DNet::VC,156,darkstar/DNet/dmdnet.pdb,156 darkstar/DNet/dmdnet.pdb
+DataChunker,8,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,8 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+ExprNode,8,darkstar/console/dmconsole.pdb,8 darkstar/console/dmconsole.pdb
+FileRStream,2080,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,2080 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+FileRWStream,20,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+FileWStream,20,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+FloatBinaryExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+FloatNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+FloatUnaryExprNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+FuncCallExprNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+FunctionDeclStmtNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+GFXBitmapArray,20,darkstar/Dgfx/dmgfx.pdb,20 darkstar/Dgfx/dmgfx.pdb
+GFXCDSSurface,180,darkstar/Dgfx/dmgfx.pdb,180 darkstar/Dgfx/dmgfx.pdb
+GFXDDSurface,176,darkstar/Dgfx/dmgfx.pdb,176 darkstar/Dgfx/dmgfx.pdb
+GFXDevice,60,darkstar/Dgfx/dmgfx.pdb,60 darkstar/Dgfx/dmgfx.pdb
+GFXDeviceManager,4,darkstar/Dgfx/dmgfx.pdb,4 darkstar/Dgfx/dmgfx.pdb
+GFXFont,88,darkstar/Dgfx/dmgfx.pdb,88 darkstar/Dgfx/dmgfx.pdb
+GFXGlideDevice,64,darkstar/Dgfx/dmgfx.pdb,64 darkstar/Dgfx/dmgfx.pdb
+GFXMemSurface,116,darkstar/Dgfx/dmgfx.pdb,116 darkstar/Dgfx/dmgfx.pdb
+GFXObsoleteFont,4,darkstar/Dgfx/dmgfxio.pdb,4 darkstar/Dgfx/dmgfxio.pdb
+GFXSoftwareDevice,68,darkstar/Dgfx/dmgfx.pdb,68 darkstar/Dgfx/dmgfx.pdb
+GFXSurface,108,darkstar/Dgfx/dmgfx.pdb,108 darkstar/Dgfx/dmgfx.pdb
+GWCanvas,336,darkstar/Window/dmgw.pdb,336 darkstar/Window/dmgw.pdb
+GWDialog,300,darkstar/Window/dmgw.pdb,300 darkstar/Window/dmgw.pdb
+GWEditBox,300,darkstar/Window/dmgw.pdb,300 darkstar/Window/dmgw.pdb
+GWMain,12,darkstar/Window/dmgw.pdb,12 darkstar/Window/dmgw.pdb
+GWMenu,4,darkstar/Window/dmgw.pdb,4 darkstar/Window/dmgw.pdb
+GWToolWin,312,darkstar/Window/dmgw.pdb,312 darkstar/Window/dmgw.pdb
+GWTreeList,304,darkstar/Window/dmgw.pdb,304 darkstar/Window/dmgw.pdb
+GWTreeView,628,darkstar/Window/dmgw.pdb,628 darkstar/Window/dmgw.pdb
+GWWindow,300,darkstar/Window/dmgw.pdb,300 darkstar/Window/dmgw.pdb
+Glide::Surface,144,darkstar/Dgfx/dmgfx.pdb,144 darkstar/Dgfx/dmgfx.pdb
+GridBlock,268,darkstar/Terrain2/dmterr.pdb,268 darkstar/Terrain2/dmterr.pdb; 272 darkstar/Terrain/dmgrd.pdb
+GridBlockList,56,darkstar/Terrain/dmgrd.pdb,56 darkstar/Terrain/dmgrd.pdb
+GridEdgeTable,460,darkstar/Terrain/dmgrd.pdb,460 darkstar/Terrain/dmgrd.pdb
+GridEdgeTable::DetailData,44,darkstar/Terrain/dmgrd.pdb,44 darkstar/Terrain/dmgrd.pdb
+GridEdgeTable::Table,20,darkstar/Terrain/dmgrd.pdb,20 darkstar/Terrain/dmgrd.pdb
+GridFile,152,darkstar/Terrain/dmgrd.pdb,152 darkstar/Terrain/dmgrd.pdb
+GridHrlmList,104,darkstar/Terrain/dmgrd.pdb,104 darkstar/Terrain/dmgrd.pdb
+GridRender,1232,darkstar/Terrain/dmgrd.pdb,1232 darkstar/Terrain/dmgrd.pdb
+IfStmtNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+IntBinaryExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+IntNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+IntUnaryExprNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+LZHRStream,44,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,44 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+LZHWStream,76,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,76 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Lock,24,darkstar/Terrain/dmgrd.pdb,24 darkstar/Terrain/dmgrd.pdb
+LoopStmtNode,24,darkstar/console/dmconsole.pdb,24 darkstar/console/dmconsole.pdb
+MemRWStream,28,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,28 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+OGLDevice,64,darkstar/Dgfx/dmgfx.pdb,64 darkstar/Dgfx/dmgfx.pdb
+ObjectDeclNode,24,darkstar/console/dmconsole.pdb,24 darkstar/console/dmconsole.pdb
+OpenGL::Surface,348,,352 darkstar/Dgfx/dmgfx.pdb
+Persistent::AbstractClass,132,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,132 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::AbstractTaggedClass,152,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,152 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::AbstractUntaggedClass,144,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,144 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::Base,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::TaggedClass<GFXFont>,152,darkstar/Dgfx/dmgfx.pdb,152 darkstar/Dgfx/dmgfx.pdb
+Persistent::TaggedClass<GFXObsoleteFont>,152,darkstar/Dgfx/dmgfxio.pdb,152 darkstar/Dgfx/dmgfxio.pdb
+Persistent::TaggedClass<GridBlock>,152,darkstar/Terrain/dmgrd.pdb,152 darkstar/Terrain/dmgrd.pdb
+Persistent::TaggedClass<GridFile>,152,darkstar/Terrain/dmgrd.pdb,152 darkstar/Terrain/dmgrd.pdb
+Persistent::TaggedClass<TS::CelAnimMesh>,152,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,152 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::TaggedClass<TS::MaterialList>,152,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,152 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::TaggedClass<TS::Shape>,152,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,152 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Persistent::VersionedBase,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+RLERStream,150,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,150 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+RLEWStream,150,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,150 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+RVector<CollisionSurface>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Resource<GFXBitmap>,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Resource<TS::MaterialList>,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Resource<TS::Shape>,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+ResourceType,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+ResourceTypeConsoleScript,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+ResourceTypeGFXBitmap,16,darkstar/Dgfx/dmgfxio.pdb,16 darkstar/Dgfx/dmgfxio.pdb
+ResourceTypeGFXBitmapArray,16,darkstar/Dgfx/dmgfxio.pdb,16 darkstar/Dgfx/dmgfxio.pdb
+ResourceTypeGFXFont,16,darkstar/Dgfx/dmgfxio.pdb,16 darkstar/Dgfx/dmgfxio.pdb
+ResourceTypeGFXPalette,16,darkstar/Dgfx/dmgfxio.pdb,16 darkstar/Dgfx/dmgfxio.pdb
+ResourceTypeGridBlock,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+ResourceTypeGridFile,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+ResourceTypeRawData,16,darkstar/Core/dmcore.pdb,16 darkstar/Core/dmcore.pdb
+ResourceTypeStaticRawData,16,darkstar/Core/dmcore.pdb,16 darkstar/Core/dmcore.pdb
+ReturnStmtNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+SlotAccessNode,24,darkstar/console/dmconsole.pdb,24 darkstar/console/dmconsole.pdb
+SlotAssignListNode,24,darkstar/console/dmconsole.pdb,24 darkstar/console/dmconsole.pdb
+SlotAssignNode,28,darkstar/console/dmconsole.pdb,28 darkstar/console/dmconsole.pdb
+SlotAssignOpNode,36,darkstar/console/dmconsole.pdb,36 darkstar/console/dmconsole.pdb
+SortableVectorPtr<TS::ObjectInfo *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+SortableVectorPtr<TS::Poly *>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+SortableVectorPtr<TS::ShapeInstance::Thread *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+StmtNode,8,darkstar/console/dmconsole.pdb,8 darkstar/console/dmconsole.pdb
+StrConstNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+StrcatExprNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+StreamIO,12,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,12 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+String,4,darkstar/Core/dmcore.pdb,4 darkstar/Core/dmcore.pdb
+StructDeclNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+TS::BoundingBox,44,darkstar/Ts3/dmts3.pdb,44 darkstar/Ts3/dmts3.pdb
+TS::Camera,444,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,400 darkstar/Terrain/dmgrd.pdb; 444 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::CelAnimMesh,96,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,96 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::Material,76,darkstar/3DMax/DTSExporter/Obj/DMObj/vc50.pdb,68 darkstar/Ts3/dmts3.pdb; 72 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb; 76 darkstar/3DMax/DTSExporter/Obj/DMObj/vc50.pdb
+TS::MaterialList,48,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,48 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ObjectInstance,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::OrthographicCamera,444,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,400 darkstar/Terrain/dmgrd.pdb; 444 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::PartInstance,348,darkstar/Ts3/dmts3.pdb,348 darkstar/Ts3/dmts3.pdb
+TS::PartInstance::BoundsObject,32,darkstar/Ts3/dmts3.pdb,32 darkstar/Ts3/dmts3.pdb
+TS::PerspectiveCamera,444,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,400 darkstar/Terrain/dmgrd.pdb; 444 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::PolyList,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+TS::RenderContext,20,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::RenderItem,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ResourceTypeTSMaterialList,16,darkstar/Ts3/dmts3.pdb,16 darkstar/Ts3/dmts3.pdb
+TS::ResourceTypeTSShape,16,darkstar/Ts3/dmts3.pdb,16 darkstar/Ts3/dmts3.pdb
+TS::SceneLighting,32,darkstar/Terrain/dmgrd.pdb,32 darkstar/Terrain/dmgrd.pdb
+TS::Shadow,368,darkstar/Terrain/dmgrd.pdb,368 darkstar/Terrain/dmgrd.pdb
+TS::Shadow::Cache,48,darkstar/Terrain/dmgrd.pdb,48 darkstar/Terrain/dmgrd.pdb
+TS::Shape,232,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,232 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::Shape::Mesh,4,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,4 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ShapeInstance,264,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,264 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ShapeInstance::PluginObjectInstance,60,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,60 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ShapeInstance::ShapeObjectInstance,28,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,28 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::ShapeInstance::ThreadList,20,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TS::TransformStack,20,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,20 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+TTagDerefNode,12,darkstar/console/dmconsole.pdb,12 darkstar/console/dmconsole.pdb
+TTagExprNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+TTagSetStmtNode,20,darkstar/console/dmconsole.pdb,20 darkstar/console/dmconsole.pdb
+ThreadBase,20,darkstar/Core/dmcore.pdb,20 darkstar/Core/dmcore.pdb
+UnaryExprNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+VarNode,16,darkstar/console/dmconsole.pdb,16 darkstar/console/dmconsole.pdb
+Vector<CMDConsumer *>,16,darkstar/DNet/dmdnet.pdb,16 darkstar/DNet/dmdnet.pdb
+Vector<DNet::Transport *>,16,darkstar/DNet/dmdnet.pdb,16 darkstar/DNet/dmdnet.pdb
+Vector<DNet::VC *>,16,darkstar/DNet/dmdnet.pdb,16 darkstar/DNet/dmdnet.pdb
+Vector<GridBlockListElem *>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<GridRange<int>>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<GridRender::DLightInfo>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<GridRender::Point>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<GridRender::Square>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<HiresLightMap>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<Persistent::AbstractTaggedClass::Field>,16,darkstar/Core/dmcore.pdb,16 darkstar/Core/dmcore.pdb
+Vector<Point2F>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<Point3F>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<ResSpecifier>,16,darkstar/Dgfx/dmgfx.pdb,16 darkstar/Dgfx/dmgfx.pdb
+Vector<Resource<GFXBitmap>>,16,darkstar/Window/dmgw.pdb,16 darkstar/Window/dmgw.pdb
+Vector<TMat3F *>,16,darkstar/Ts3/dmts3.pdb,16 darkstar/Ts3/dmts3.pdb
+Vector<TMat3F>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::CelAnimMesh::Face>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::CelAnimMesh::Frame>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Material>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Name>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::ObjectInfo>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::PackedVertex>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::PlaneEntry>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<TS::Shape::Detail>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::FrameTrigger>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::Keyframe>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::Node>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::Object>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::Sequence>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::SubSequence>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Shape::Transition>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<TS::Transform>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<VolumeItem>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<char *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<char>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<float>,16,darkstar/Dgfx/dmgfx.pdb,16 darkstar/Dgfx/dmgfx.pdb
+Vector<int>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+Vector<unsigned char>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<unsigned int>,16,darkstar/Dgfx/dmgfx.pdb,16 darkstar/Dgfx/dmgfx.pdb
+Vector<unsigned long>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<unsigned short>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+Vector<void *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<TS::IndexList *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<TS::Light *>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+VectorPtr<TS::ObjectInfo *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<TS::Poly *>,16,darkstar/Terrain/dmgrd.pdb,16 darkstar/Terrain/dmgrd.pdb
+VectorPtr<TS::Shape::Mesh *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<TS::ShapeInstance::NodeInstance *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<TS::ShapeInstance::Thread *>,16,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,16 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb
+VectorPtr<VolumeRStream::SearchPathA *>,16,darkstar/Core/dmcore.pdb,16 darkstar/Core/dmcore.pdb
+VectorPtr<char *>,16,darkstar/Core/dmcore.pdb,16 darkstar/Core/dmcore.pdb
+VolumeRStream,2448,darkstar/Core/dmcore.pdb,2448 darkstar/Core/dmcore.pdb
+VolumeRWStream,608,darkstar/Core/dmcore.pdb,608 darkstar/Core/dmcore.pdb
+VolumeStream,352,darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb,352 darkstar/3DMax/DTSExporter/DTSExpo0/vc50.pdb

@@ -9,7 +9,7 @@ usage (repo root, python3 -I):
   scripts/probes/msvc1999_check.py type PDB CLASS [--methods] class layout from the PDB: size, bases, data members (offset, type, name)
   scripts/probes/msvc1999_check.py classes PDB [WORD]         defined classes/structs/unions/enums (name, size, member count)
   scripts/probes/msvc1999_check.py locals OBJ WORD [PDB]      parameter and local variable names, types and frame offsets of the functions named like WORD
-  scripts/probes/msvc1999_check.py sizes ROOT [--csv OUT]     every PDB class against the retail 1.000 RTTI size of the same class name
+  scripts/probes/msvc1999_check.py sizes ROOT [--csv OUT]     every class of every PDB, in every size it occurs with, against the retail 1.000 RTTI size
 Formats, as verified on these files (see the `pdb` output): PDB 2.00 "JG" container (header: page size at 0x2c, root stream size at
 0x34, 16-bit page numbers from 0x3c; root: stream count, then size pairs, then page lists); stream 2 = types, version 19961031, a
 header that carries its own length; CodeView type records of the generation with 32-BIT type indices and length-byte names (LF_CLASS
@@ -349,23 +349,26 @@ if __name__ == '__main__':
             print('%s   code %d B   %s' % (nm, ln, ty))
             for k, where, t2, n2 in items: print('   %-8s %-12s %s  %s' % (k, where, t2, n2))
     elif a[0] == 'sizes':
-        # every class/struct defined in the PDBs under ROOT against the retail 1.000 RTTI size of the class of the same name
+        # every class/struct of EVERY PDB under ROOT (the exporter's vc50.pdb too), every size it occurs with, against the retail 1.000 RTTI size.
+        # The PDBs were compiled against different copies of the headers: one class can occur in several versions, and an older one can be retail's.
         import csv, glob
         rt = {r['name']: int(r['size']) for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tables', 'rtti_classes_retail.csv'), newline=''))}
-        seen = {}
-        for pdb in sorted(glob.glob(a[1] + '/darkstar/*/dm*.pdb')):
+        ver = collections.defaultdict(dict)
+        for pdb in sorted(glob.glob(a[1] + '/darkstar/**/*.pdb', recursive=True)):
             try: hdr, st, T = load(pdb)
             except Exception as e:
-                h2, s2 = streams(open(pdb, 'rb').read()); print('  not read: %s (%s; stream sizes %s)' % (os.path.basename(pdb), type(e).__name__, h2['sizes'][:8])); continue
+                print('  not read: %s (no type stream)' % os.path.relpath(pdb, a[1])); continue
             for kind, nm, size, fl, cnt in T.udts():
-                if kind in ('class', 'struct') and size and nm in rt and nm not in seen: seen[nm] = (size, os.path.basename(pdb))
-        eq = [n for n in seen if seen[n][0] == rt[n]]; ne = [n for n in seen if seen[n][0] != rt[n]]
-        print('classes defined in the June 1999 PDBs that have retail 1.000 RTTI: %d; same size %d (%.0f%%); different %d' % (len(seen), len(eq), 100.0 * len(eq) / max(len(seen), 1), len(ne)))
+                if kind in ('class', 'struct') and size and nm in rt: ver[nm].setdefault(size, os.path.relpath(pdb, a[1]))
+        hit = [n for n in ver if rt[n] in ver[n]]; multi = [n for n in ver if len(ver[n]) > 1]
+        print('classes of the June 1999 PDBs that have retail 1.000 RTTI: %d; some PDB has exactly retail\'s size: %d (%.1f%%); occur in more than one size: %d' % (
+            len(ver), len(hit), 100.0 * len(hit) / max(len(ver), 1), len(multi)))
         if '--csv' in a:
-            w = csv.writer(open(a[a.index('--csv') + 1], 'w', newline=''), lineterminator='\n'); w.writerow(['class', 'pdb', 'size_june1999_msvc', 'size_retail_1000', 'delta'])
-            for n in sorted(seen): w.writerow([n, seen[n][1], seen[n][0], rt[n], seen[n][0] - rt[n]])
-        for n in sorted(ne, key=lambda n: (-(abs(seen[n][0] - rt[n])), n)):
-            print('  %+6d  june %6d  retail %6d  %-44s %s' % (seen[n][0] - rt[n], seen[n][0], rt[n], n[:44], seen[n][1]))
+            w = csv.writer(open(a[a.index('--csv') + 1], 'w', newline=''), lineterminator='\n'); w.writerow(['class', 'size_retail_1000', 'retail_size_in_pdb', 'all_sizes_seen'])
+            for n in sorted(ver): w.writerow([n, rt[n], ver[n].get(rt[n], ''), '; '.join('%d %s' % (sz, pp) for sz, pp in sorted(ver[n].items()))])
+        for n in sorted(ver):
+            if len(ver[n]) > 1 or rt[n] not in ver[n]:
+                print('  %-34s retail %5d | %s' % (n[:34], rt[n], '; '.join('%d in %s%s' % (sz, os.path.basename(os.path.dirname(pp)) + '/' + os.path.basename(pp), ' = RETAIL' if sz == rt[n] else '') for sz, pp in sorted(ver[n].items()))))
     elif a[0] == 'type' and len(a) >= 3:
         hdr, st, T = load(a[1]); want = a[2]; hit = 0
         for kind, nm, size, fl, cnt in T.udts():
