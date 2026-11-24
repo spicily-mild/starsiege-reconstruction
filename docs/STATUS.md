@@ -27,7 +27,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE:** W-008 (cheap, header only: retype hdr590 Resource<ShapeHdr> -> Resource<TS::Shape>, drop the four casts and struct Shape; workarounds + placeholder rows), then grdRender (1a) with ONE matcher, then W-004 Turret rebase (matcher). A next multi-agent run only on the owner's words in that session.
 Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
-Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply. Lead: gate, commit by path, re-check claims.
+Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
