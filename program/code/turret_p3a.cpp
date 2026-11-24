@@ -4,7 +4,7 @@
 // 0x442ee8 (vtable slot 56): on the server, when the shape is flagged, every mounted weapon is detached and removed
 void Turret::shapeFlagsChanged()
 {
-   ((StaticShape *)this)->shapeFlagsChanged();
+   StaticShape::shapeFlagsChanged();   // was ((StaticShape *)this)->... on the stand-in
    SimManager *m = manager;
    if (m != 0)
    {

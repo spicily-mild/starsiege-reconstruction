@@ -12,6 +12,7 @@
 #include <bitset.h>
 #include <timer.h>
 #include "Weapon.h"
+#include "staticShape_p.h"
 
 // the event of Turret::onIssueOrderEvent (0x446c90; processEvent case 0x464): order id at +0x24, two arguments (GUESS names 0.3)
 // the timer event: the time at +0x24
@@ -28,18 +29,10 @@ struct TurretOrderEv
 // the client-side object 0x15 (as in actionCoordinator.cpp / PlayerManager.cpp): its member at retail 0x5af408 takes an id/sound constant
 struct ClientObject15 : public SimObject { void fn5af408(int arg); };   // 0x5af408
 
-// stand-in for Part60 of vehicle_p.h (a sensor object; only the setter 0x54d5bc is used; vehicle_p.h could not be included next to Weapon.h before 2026-11-24)
+// stand-in for Part60 of vehicle_p.h (a sensor object; only the setter 0x54d5bc is used). 2026-11-24: vehicle_p.h still cannot be included next to Weapon.h (WeaponList/WeaponGroup declared in both): header change request
 struct Part60 { char pad[0x94]; void sub_54d5bc(int on); };
 
-// stand-in for the real StaticShape (was: staticShape_p.h could not be included next to Weapon.h; it can since 2026-11-24, rebase pending): only gives the base-class calls their real mangled names
-struct StaticShape
-{
-   bool processEvent(const SimEvent *);       // 0x4513ec
-   void onDeleteNotify(SimObject *);          // 0x450408
-   void setQueryId(char);                     // 0x4570f0
-   void shapeFlagsChanged();                  // 0x450d9c (slot 56)
-   bool sub_453db8(SimQuery *);               // 0x453db8 (GUESS name of the swapped StaticShape part)
-};
+// was: struct StaticShape stand-in (five base-class call declarations); Turret now derives from the real StaticShape of staticShape_p.h (W-004, 2026-11-24)
 
 // the position of a SimMovement-style object at +0xbc (Turret and its target share it; GUESS 0.3)
 struct PosPeek : public SimObject { char padPos[0xbc - sizeof(SimObject)]; Point3F pos; };
@@ -71,15 +64,13 @@ struct TurretDef
    int  mountCount;
 };
 
-// NOTE: (2026-11-24, headers) ESShapeInstance has one definition now (esShapeInstance.h) and staticShape_p.h + Weapon.h compile in one TU;
-// the rebase of Turret on the real StaticShape (and Part60 from vehicle_p.h) is still to be done and checked. Until then Turret derives from the base of
-// StaticShape (SimTSShape, 0x334 B) and pads StaticShape's members (0x334-0x768, layout in staticShape_p.h) as bytes.
-class Turret : public SimTSShape
+// Base (W-004, 2026-11-24): Turret derives from the real StaticShape (staticShape_p.h; was: SimTSShape with padSS1[0x360-sizeof(SimTSShape)], queryId, padSS2).
+// Evidence: RTTI StaticShape 0x768 B, Turret 0x1040 B; the Turret constructor 0x442ac4 starts its 0x28-byte array at 0x768 = sizeof(StaticShape);
+// the retail Turret vtable 0x6b9ad8 (67 slots) keeps StaticShape's (0x6ba520, 67 slots): 49 entries identical, 18 overridden (0, 1, 2, 5, 7-14, 18, 25, 26,
+// 56, 65, 66; lead's slot-by-slot read of the retail exe, 2026-11-24). No recon file emits the Turret vtable yet, so vtable_check.py cannot test it.
+class Turret : public StaticShape
 {
 public:
-   char          padSS1[0x360 - sizeof(SimTSShape)];  // StaticShape's members
-   char          queryId;                    // +0x360 (StaticShape::queryId)
-   char          padSS2[0x768 - 0x361];
    TurretSlot    slots[12];                  // +0x768 (12 = the most mounts a WeaponList holds; the real count is unknown)
    char          padSlotsEnd[0xe6c - 0x768 - 12 * sizeof(TurretSlot)];
    bool          noticeShown;                // +0xe6c (set by 0x443b38; GUESS name 0.2)

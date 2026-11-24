@@ -4,7 +4,7 @@
 // 0x443458 (vtable slot 66, retail name Turret::StaticShape_vfunc_66; called setQueryId in the swapped StaticShape part)
 void Turret::setQueryIdVirt(char id)
 {
-   ((StaticShape *)this)->setQueryId(id);
+   StaticShape::setQueryId(id);   // was ((StaticShape *)this)->... on the stand-in
    char q = queryId;
    queryIdCopy = q;
    setTarget(0);

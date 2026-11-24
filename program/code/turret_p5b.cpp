@@ -4,6 +4,6 @@
 // 0x443a24 (processEvent case 0x420): leaves the event to StaticShape
 bool Turret::onSimTriggerEvent(const SimEvent *ev)
 {
-   return ((StaticShape *)this)->processEvent(ev);
+   return StaticShape::processEvent(ev);   // was ((StaticShape *)this)->... on the stand-in
 }
 

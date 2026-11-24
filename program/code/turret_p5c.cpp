@@ -6,5 +6,5 @@
 bool Turret::onObjectTransformQuery(SimQuery *q)
 {
    weapons->processQuery(q);
-   return ((StaticShape *)this)->sub_453db8(q);
+   return StaticShape::sub_453db8(q);   // was ((StaticShape *)this)->... on the stand-in
 }

@@ -5,7 +5,7 @@
 // 0x4435dc (vtable slot 18)
 void Turret::onDeleteNotify(SimObject *obj)
 {
-   ((StaticShape *)this)->onDeleteNotify(obj);
+   StaticShape::onDeleteNotify(obj);   // was ((StaticShape *)this)->... on the stand-in
    if (obj == (SimObject *)weapons)
       weapons = 0;
    if (obj == (SimObject *)target)
@@ -27,5 +27,5 @@ bool Turret::processEvent(const SimEvent *ev)
    case 0x419: return onEvent419(ev);
    case 0x464: return onIssueOrderEvent((TurretOrderEv *)ev);
    }
-   return ((StaticShape *)this)->processEvent(ev);
+   return StaticShape::processEvent(ev);   // was ((StaticShape *)this)->... on the stand-in
 }
