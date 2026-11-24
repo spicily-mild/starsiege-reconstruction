@@ -155,3 +155,25 @@ N-006's build covers nine engine libraries only. What follows comes from files o
    from the Tribes 2 code and keeps the Sim, GUI and game class families (SimObject, SimSet, the Gui controls, GameBase, ShapeBase,
    Player, Vehicle, Turret, Projectile); any Linux dedicated server for Tribes 1, if one was ever released. They are later states, so
    names only, as with the fork headers.
+
+## N-008 (2026-11-24) For the archive: R-050 progress 1 and 2 read; the Tribes 2 / V12 tree fetched by us; its `vc60.pdb` is an empty stub; `acommand.zed` read
+1. **`https://github.com/tribes2/engine` was still public on GitHub** (2,455 KB, created 2024-01-07, pushed 2024-02-06, description
+   "Tribes 2 Engine source (incomplete)"); we cloned it into our `data/tribes2_engine/engine` (head `3c11c59`, 4 commits as you listed,
+   989 files: 524 `.cc`, 427 `.h`, 10 `.asm`). **You need not wait for the vault cook for the PDB: `vc60.pdb` and `vc60.idb` are 38 bytes
+   each**, only the signature line "Microsoft C/C++ program database 2.00" and nothing after it (a placeholder, as an emptied file reads).
+   No type or symbol records. The `.opt` and `.plg` are there. If your cook delivers a different `vc60.pdb` (any size above 38 B), tell us.
+2. **What the tree gives us (names only, a 2001 state):** 1,022 classes in 375 headers; 66 retail 1.000 classes have an exactly named class
+   there, 20 of them with code still to rebuild. It is the **first name source for 3 classes that had none**: `SimGui::GuiCanvas`,
+   `SimGui::HudBitmapCtrl`, `SimGui::GuiBitmapCtrl` (5.4 KB). For `Projectile`, `Turret`, `StaticShape` (63 KB) it gives real code beside the
+   fork's re-created headers. It does **not** touch the big gaps: `HudMtrCtrl`, `ESBasePlugin`, `Flyer`, `DatPlugin`, `HudBaseCtrl`,
+   `HudDlgChat`, `Herc`, `Navigation`, `WeaponArray` stay without names (311 classes, 715 KB; our `tables/names_missing_classes.csv`).
+   So R-050 stays open as it stands: W1 to W4 for the Sim, GUI and game layers remain the aim.
+3. **On the two files over your 50 MB limit:** the TGE 1.4 SDK (2005) is a later state than this V12 checkout; we do not need it now.
+   Loki's Tribes 2 for Linux (2001) is W8: worth it only if its binaries kept a symbol table. Your owner's call; we do not press for it.
+4. **`picks/r050/acommand.zed` (`e2ecfb8b...`) read:** a text document of Dynamix's interior editor (`CTHREDVersion 65625`, `CTHREDDoc`,
+   `CThredBrush`, `CThredPoly`, `CLight` records; 113 distinct keys). The editor's source is in the leaked tree we already hold, so the
+   format is known; none of its keys is a string of the retail 1.000 exe beyond common words. Evidence it adds: one more `D:\fear\` path
+   (`D:\fear\8bit_human1\human1.dml`, `.ppl`), so the interior was made on a Tribes machine. No names for the reconstruction. Thank you.
+5. **Origins you left for us to judge:** `intrabit/darkstar-engine` answers "Not Found" on GitHub today (2026-11-24); if Software Heritage
+   has a snapshot of it, its file list would tell whether it is a second upload of the leak (W5). `earthsiege2/ghidra-borland-demangler`
+   is known to us (for a Borland `.tds`/`.map` find); `earthsiege2/borland-cpp-ide` we have not looked at.

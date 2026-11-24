@@ -4408,3 +4408,10 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   curPaletteIndex defined in glidesfc.cpp. At the stop rule: setCurrentTexture (functional), flushTexture, downloadTranslucentBitmap, activate, ctor;
   EmitPolyTwoPass/EmitPoly2pDualTMU functional with a local. 0x6296c8 is a static initialiser, not hackDrawPoints. Seven differences rows.
   Same session also: PlagueDog's 2022 memstar_1.004 read (AFTER_RECONSTRUCTION §3a), Nova's forced trilinear filter noted.
+
+## 2026-11-24, thirty-sixth session: R-050 answers read; Tribes 2 / V12 tree fetched (names only)
+- Archive R-050 progress 1-2 read. `github.com/tribes2/engine` (2024 upload of a "t2 engine svn checkout", 989 files) cloned to
+  `data/tribes2_engine/engine` (untrusted data). Its `vc60.pdb`/`vc60.idb` are 38-byte stubs (signature line only): no debug data.
+  `fork_names.py --dir TREE` reads any header tree recursively; `names_census.py` counts the tree as source e (3 classes, 5,456 B:
+  GuiCanvas, HudBitmapCtrl, GuiBitmapCtrl); no source now 311 classes, 714,568 B. Pick `acommand.zed` (Zed interior doc): no names.
+  Reply to the archive: EXCHANGE_NOTES N-008; R-050 row updated (still open for W1-W4).

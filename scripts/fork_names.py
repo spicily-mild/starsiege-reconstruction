@@ -16,6 +16,10 @@ usage (repo root):
   python3 -I scripts/fork_names.py CLASS [--body]     the fork's declaration(s) of CLASS (bare name, any namespace; loose match
                                                  when there is no exact one): file, namespace, bases, counts; --body prints it
   python3 -I scripts/fork_names.py --grep WORD        lines of the fork headers that hold WORD (an id, an enum value, a member)
+  python3 -I scripts/fork_names.py --dir TREE ...    the same over another header tree, read recursively (2026-11-24: the
+                                                 Tribes 2 / V12 checkout data/tribes2_engine/engine, R-050; shown as "AlexHuck"
+                                                 in the fork column). Check of --dir: 1022 classes in 375 headers, survey = the
+                                                 earlier symlink-flattened run (66 exact, 33 loose).
 Folders read: data/tribes_forks/alexhuck_cf52c2e/program/inc and data/tribes_forks/dwayneyuen_9425f7d/program/inc (made with
 `git -C tribes archive REV program/inc | tar -x -C DIR`; the forks are refs in tribes/.git). Private like tribes/: nothing printed
 here goes into the exchange.
@@ -23,6 +27,7 @@ Gate (two rounds at most): the one known game-layer pair must be found, retail S
 (fearGuiSmacker.h): found by exact bare name (2026-11-23, round 1). A lead tool: a same name is a class to READ, not a proof."""
 import csv, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OTHER_TREE = None   # set by --dir
 FORKS = [('AlexHuck', ROOT + '/data/tribes_forks/alexhuck_cf52c2e/program/inc'),
          ('dwayneyuen', ROOT + '/data/tribes_forks/dwayneyuen_9425f7d/program/inc')]
 TOK = re.compile(r'\bnamespace\s+(\w+)\s*\{|\b(class|struct)\s+(?:DLLAPI\s+)?(\w+)\s*(?:final\s*)?(:[^{;]*)?\{|\{|\}')
@@ -52,8 +57,11 @@ def index():
     idx = []
     for label, d in FORKS:
         if not os.path.isdir(d): continue
-        for fn in sorted(os.listdir(d)):
+        for top, dirs, files in os.walk(d):
+          dirs[:] = sorted(x for x in dirs if x != '.git')
+          for fn in sorted(files):
             if not fn.lower().endswith('.h'): continue
+            fn = os.path.relpath(os.path.join(top, fn), d)
             for q, bare, bases, body in classes(os.path.join(d, fn)):
                 idx.append(dict(fork=label, file=fn, q=q, bare=bare, bases=bases, body=body))
     return idx
@@ -113,8 +121,8 @@ def lines_for(cls):
     out = []
     for e in hit[:4]:
         fn, dm = counts(e['body'])
-        out.append('fork header (%s, re-created: names informed, layout and values guessed), %s: %s  class %s%s  [%d function, %d data declarations]; '
-                   'read it: python3 -I scripts/fork_names.py %s --body' % (e['fork'], kind, e['file'], e['q'], ' : ' + e['bases'] if e['bases'] else '', fn, dm, e['bare']))
+        out.append(((OTHER_TREE or 'fork header (%s, re-created: names informed, layout and values guessed)')+', %s: %s  class %s%s  [%d function, %d data declarations]; '
+                   'read it: python3 -I scripts/fork_names.py %s --body') % (e['fork'], kind, e['file'], e['q'], ' : ' + e['bases'] if e['bases'] else '', fn, dm, e['bare']))
     return out or ['fork headers (re-created Tribes game headers): no class named like `%s`' % bare]
 
 def lookup(cls, body):
@@ -123,7 +131,7 @@ def lookup(cls, body):
     if not hit: print('fork headers: no class named like %s' % bare); return 1
     for e in hit:
         fn, dm = counts(e['body'])
-        print('fork header (%s, re-created: names informed, layout and values guessed): %s  class %s%s  [%d function, %d data declarations]' % (
+        print(((OTHER_TREE or 'fork header (%s, re-created: names informed, layout and values guessed)')+': %s  class %s%s  [%d function, %d data declarations]') % (
             e['fork'], e['file'], e['q'], ' : ' + e['bases'] if e['bases'] else '', fn, dm))
         if body:
             for ln in e['body'].split('\n'):
@@ -143,6 +151,9 @@ def grep(word):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if len(a) > 1 and a[0] == '--dir':        # another header tree (recursive), e.g. data/tribes2_engine/engine
+        OTHER_TREE = 'header tree ' + a[1].replace('%', '%%') + ' (%s label; a later state: names only)'
+        FORKS[:] = [('AlexHuck', os.path.abspath(a[1]))]; a = a[2:]
     if not a: sys.exit(__doc__)
     if a[0] == '--survey': survey('--all' in a)
     elif a[0] == '--grep' and len(a) > 1: sys.exit(grep(a[1]))

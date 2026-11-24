@@ -72,4 +72,13 @@ within a session with the list of classes and names it adds.
 
 ## 6. Held already; do not fetch again
 The TribesRebirth repository and its forks (whole, with history), the June 1999 engine build (N-006), the fork headers, `SMACK.H` /
-`RAD.H` / Mesa `gl.h` (R-049), the Dynamix tools of the tree's `Toolbin`.
+`RAD.H` / Mesa `gl.h` (R-049), the Dynamix tools of the tree's `Toolbin`, **the Tribes 2 / V12 checkout `github.com/tribes2/engine`**
+(fetched 2026-11-24 into `data/tribes2_engine/engine`, head `3c11c59`; its `vc60.pdb`/`.idb` are 38-byte empty stubs; N-008).
+
+## 7. Progress (2026-11-24)
+- Archive progress 1 and 2 (their `docs/answers.md`): L4 sweep of everything held: no Sim, GUI or game debug material, no W1/W2 name;
+  L1 (a) blobs visible on Software Heritage, provenance endpoint needs an account; 17 origins, all one upload; L2: no source for the
+  51 headers. Pick `acommand.zed`: an interior-editor document, no names.
+- The V12 tree: 1,022 classes; first name source for `SimGui::GuiCanvas`, `HudBitmapCtrl`, `GuiBitmapCtrl` (5.4 KB); real code beside the
+  fork headers for `Projectile`, `Turret`, `StaticShape`. Read it with `scripts/fork_names.py --dir data/tribes2_engine/engine CLASS --body`.
+  Census (`scripts/probes/names_census.py`): no source of names now 311 classes, 715 KB.

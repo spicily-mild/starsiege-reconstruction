@@ -82,7 +82,7 @@ SimGui::GuiIRCView,no source of member names yet,2948,27
 SimGui::HudManager,no source of member names yet,2944,26
 SimGui::MainMenuDelegate,defined in the Tribes tree,2892,12
 SimGui::GuiSquadController,no source of member names yet,2844,20
-SimGui::GuiCanvas,no source of member names yet,2836,23
+SimGui::GuiCanvas,"same name in the V12 tree (2001, later state)",2836,23
 DropPod,no source of member names yet,2832,12
 SimGui::Delegate,defined in the Tribes tree,2812,18
 Persistent::TaggedClass<ESDestroyEvent>,template instance (names follow its template),2776,14
@@ -119,7 +119,7 @@ Persistent::TaggedClass<GameStatusEvent>,template instance (names follow its tem
 SmokePuff,no source of member names yet,1584,12
 SimGui::ProfileDelegate,no source of member names yet,1580,5
 SimGui::TrainingDelegate,no source of member names yet,1572,11
-SimGui::HudBitmapCtrl,no source of member names yet,1568,22
+SimGui::HudBitmapCtrl,"same name in the V12 tree (2001, later state)",1568,22
 ESMain,no source of member names yet,1532,10
 SimNetObject,defined in the Tribes tree,1512,2
 SimGui::HudComboBox,similar name in the fork headers,1500,21
@@ -130,7 +130,6 @@ SimGui::GuiSquadSummaryCtrl,no source of member names yet,1476,7
 SimDamageEvent,defined in the Tribes tree,1452,13
 SimGui::HudTitleWin,no source of member names yet,1448,23
 ExprNode,Dynamix debug layout (June 1999 PDB),1440,17
-Persistent::Base,Dynamix debug layout (June 1999 PDB),1396,10
 ChatEvent,no source of member names yet,1292,6
 SimCameraOrbitKilledByEvent,no source of member names yet,1248,12
 SimGui::GuiVehicleSummaryCtrl,no source of member names yet,1224,5
@@ -141,7 +140,7 @@ SimGui::GuiVehicleView,no source of member names yet,1148,18
 SimGui::GuiIRCChannelPropsControl,no source of member names yet,1104,2
 SimDropPoint,defined in the Tribes tree,1100,10
 SimGui::GuiServerInfoController,no source of member names yet,1072,5
-SimGui::GuiBitmapCtrl,no source of member names yet,1052,17
+SimGui::GuiBitmapCtrl,"same name in the V12 tree (2001, later state)",1052,17
 SimGui::BulletSimpleText,defined in the Tribes tree,1036,16
 SimGui::OmniwebDelegate,no source of member names yet,1028,10
 SimGui::HudMapView,no source of member names yet,976,2
@@ -618,6 +617,7 @@ PA,no source of member names yet,0,0
 Persistent::AbstractClass,Dynamix debug layout (June 1999 PDB),0,0
 Persistent::AbstractTaggedClass,Dynamix debug layout (June 1999 PDB),0,0
 Persistent::AbstractUntaggedClass,Dynamix debug layout (June 1999 PDB),0,0
+Persistent::Base,Dynamix debug layout (June 1999 PDB),0,0
 Persistent::TaggedClass<BayesNet>,template instance (names follow its template),0,0
 Persistent::TaggedClass<ChanceNode>,template instance (names follow its template),0,0
 Persistent::TaggedClass<ESCSDelegate>,template instance (names follow its template),0,0

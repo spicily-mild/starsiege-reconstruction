@@ -5,7 +5,7 @@ usage (repo root): python3 -I scripts/probes/names_census.py [--csv tables/names
 Reads tables/function_names_retail.csv (best_name, confidence), match_status.csv (status, tu, size), msvc1999_symbols.csv (the June 1999
 MSVC debug build, scripts/msvc1999.py), msvc1999_class_sizes.csv, rtti_classes_retail.csv, the class definitions of tribes/ and the fork
 headers (scripts/fork_names.py). Class order of preference: a June 1999 PDB layout, a definition in the Tribes tree, the same name in
-the fork headers, a similar name there, none. Bytes: every unstarted function is counted once, under the first class of its run label.
+the fork headers, a similar name there, the same name in the Tribes 2 / V12 checkout (data/tribes2_engine/engine), none. Bytes: every unstarted function is counted once, under the first class of its run label.
 What a line means: "named" includes guesses (see the confidence line); "declared in the Tribes tree" means names exist for the Tribes
 form of the class, the Starsiege form can differ; a June name "not on any retail function" can be an inline that retail does not have
 as a function, or code added after 1.000. No gate: it only counts what the tables say."""
@@ -46,6 +46,8 @@ txt = subprocess.run(['grep', '-rhoE', r'^\s*(class|struct)\s+(DLLAPI\s+)?[A-Za-
                       '--include=*.h', '--include=*.H', '--include=*.cpp', '--include=*.CPP'], capture_output=True, text=True, errors='replace').stdout
 tree = {m.group(3) for m in (re.match(r'\s*(class|struct)\s+(DLLAPI\s+)?(\w+)', l) for l in txt.splitlines()) if m}
 idx = fk.index(); fex = {e['bare'] for e in idx}; flo = {fk.loose(e['bare']) for e in idx}
+_f = fk.FORKS[:]; fk.FORKS[:] = [('V12', ROOT + '/data/tribes2_engine/engine')]   # Tribes 2 / V12 checkout (R-050, 2026-11-24)
+v12 = {e['bare'] for e in fk.index()}; fk.FORKS[:] = _f
 by = collections.Counter(); other = tot = 0
 for r in ms:
     if r['status'] != 'unstarted': continue
@@ -54,19 +56,20 @@ for r in ms:
     else: other += sz
 def kind(n):
     bare = n.split('::')[-1]
-    if '<' in n: return 'f: template instance (names follow its template)'
+    if '<' in n: return 'g: template instance (names follow its template)'
     if n in pdb: return 'a: Dynamix debug layout (June 1999 PDB)'
     if bare in tree: return 'b: defined in the Tribes tree'
     if bare in fex: return 'c: same name in the fork headers'
     if len(fk.loose(bare)) >= 5 and fk.loose(bare) in flo: return 'd: similar name in the fork headers'
-    return 'e: no source of member names yet'
+    if bare in v12: return 'e: same name in the V12 tree (2001, later state)'
+    return 'f: no source of member names yet'
 cat = collections.Counter(); catb = collections.Counter()
 for n in rt: cat[kind(n)] += 1; catb[kind(n)] += by.get(n, 0)
 print('3. RETAIL CLASSES (RTTI): %d' % len(rt))
 for k in sorted(cat): print('   %-52s %5d classes   %8d B of their code unstarted' % (k, cat[k], catb[k]))
 norun = sum(v for n, v in by.items() if n not in set(rt))
 print('   unstarted code in all: %d B = runs of the classes above %d B + runs whose label is not an RTTI class %d B + outside class runs %d B' % (tot, sum(catb.values()), norun, other))
-e = sorted(((by.get(n, 0), n) for n in rt if kind(n).startswith('e:')), reverse=True)
+e = sorted(((by.get(n, 0), n) for n in rt if kind(n).startswith('f:')), reverse=True)
 print('   largest classes without a name source: ' + ', '.join('%s %d' % (n, v) for v, n in e[:16]))
 if '--csv' in sys.argv:      # one row per retail class: where its member names can come from, and how much of its code is still unstarted
     cnt = collections.Counter()
