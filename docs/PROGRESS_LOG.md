@@ -4626,3 +4626,7 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   (0x62ed68, 0x62f030), sm_pPalettedTextureExtString/sm_pSharedPaletteExtString and csm_numDynamicEntries as static members (0x7024e8,
   0x7024ec, 0x7024f8), supportsPalettedTextures() inline; Dyn, getArena, getEntryArena, edge clamp and six-arena tables dropped. Names are
   guesses (confidence 40-50). gOGLTx.cpp macros and namespace-scope workarounds removed. check_state --full ALL CHECKS PASSED.
+- Header request (1) of blockers.csv row "Weapon.h / staticShape_p.h": WeaponArray::fire 0x495354 in Weapon.h reordered to (i, a, Point3F* aim,
+  c, mode), the vehicle_p.h order. Evidence: Borland's register convention pushes the stack arguments LEFT TO RIGHT (the exact vehicle_p2a call
+  fire(i, this, &target, unk604, 2) and Turret::fireStep 0x4464ce push target, object, 2; inside, [ebp+0x10] is the aim point passed in ecx to
+  Weapon::fire 0x498914). turret_p1a's casts removed. Weapon_p1 fire still DIFF at +0x3e (unchanged). check_state --full ALL CHECKS PASSED.
