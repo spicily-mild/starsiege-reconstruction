@@ -30,8 +30,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    (`SMACK.H` 3.2f, `RAD.H`, `SMACKW32.LIB`; Mesa 3.0 `gl.h` for gOGLTx: GL_RGBA8, SGIS names); the Smack struct is checked against it. R-049 done.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
-1a. **FIRST, multiplier: Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`: 207 objs, 9 libs, 13 PDBs from the Tribes repository's
-   first commit; PROGRESS_LOG thirty-fifth, last bullet). An agent builds `scripts/msvc1999.py` (symbols, June-1999-vs-tree, PDB types): check its gate, then use it for 1a.
+1a. **Multiplier: Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`). Lead's reader `scripts/probes/msvc1999_check.py type PDB CLASS`
+   prints a class with member names and offsets: 200 of 206 classes have retail's size (`tables/msvc1999_class_sizes.csv`). Agent tables `msvc1999_*`: check against it first.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
    netCSDelegate 31/39 exact (7.2 KB), persist 31/37, glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
    not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).

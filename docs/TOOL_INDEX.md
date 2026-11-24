@@ -87,6 +87,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `missing_code_scan.py`: S2 missing-code scan (WORK_PACKAGES S2)
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv
+- `msvc1999.py`: msvc1999.py - reader for Dynamix's June 1999 MSVC 5.0 debug build of the Darkstar libraries (data/tribes_initial_80988cf).
 - `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts)
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
 - `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
@@ -191,6 +192,8 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
+- `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner
+- `msvc1999_vs_tree.py`: msvc1999_vs_tree.py - the June 1999 MSVC build (tables/msvc1999_symbols.csv) against the Borland objects the project compiles from the Tribes tree (work/cov/all/*.obj, Borland OMF, mangled public names @Class@method$qqr...).
 - `multi_compile.py`: Probe: compile several recon files in ONE bcc32 process, as Dynamix's makefile did, and show the last file's functions.
 - `multi_variants.py`: multi-replacement variants
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")

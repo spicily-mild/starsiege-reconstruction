@@ -1,0 +1,207 @@
+class,pdb,size_june1999_msvc,size_retail_1000,delta
+ASTNode,dmconsole.pdb,8,8,0
+AssertException,dmcore.pdb,404,404,0
+AssignExprNode,dmconsole.pdb,20,20,0
+AssignOpExprNode,dmconsole.pdb,28,28,0
+BinaryExprNode,dmconsole.pdb,20,20,0
+BitStream,dmcore.pdb,36,36,0
+BitVector,dmgfx.pdb,16,16,0
+BlockRStream,dmcore.pdb,32,32,0
+BlockRWStream,dmcore.pdb,32,32,0
+BlockStream,dmcore.pdb,32,32,0
+BreakStmtNode,dmconsole.pdb,8,8,0
+CMDCallback,dmdnet.pdb,4,4,0
+CMDConsole,dmdnet.pdb,40,40,0
+CMDConsumer,dmdnet.pdb,4,4,0
+CMDDataManager,dmdnet.pdb,4,4,0
+CollisionSurfaceList,dmml.pdb,136,136,0
+CommaCatExprNode,dmconsole.pdb,20,20,0
+ConstantNode,dmconsole.pdb,12,12,0
+ContinueStmtNode,dmconsole.pdb,8,8,0
+DNet::IPXTransport,dmdnet.pdb,48,48,0
+DNet::IPXVC,dmdnet.pdb,1700,1700,0
+DNet::LOOPTransport,dmdnet.pdb,36,36,0
+DNet::LOOPVC,dmdnet.pdb,1708,1708,0
+DNet::Session,dmdnet.pdb,32,32,0
+DNet::Transport,dmdnet.pdb,36,36,0
+DNet::UDPTransport,dmdnet.pdb,44,44,0
+DNet::UDPVC,dmdnet.pdb,1700,1700,0
+DNet::VC,dmdnet.pdb,156,156,0
+DataChunker,dmcore.pdb,8,8,0
+ExprNode,dmconsole.pdb,8,8,0
+FileRStream,dmcore.pdb,2080,2080,0
+FileRWStream,dmcore.pdb,20,20,0
+FileWStream,dmcore.pdb,20,20,0
+FloatBinaryExprNode,dmconsole.pdb,20,20,0
+FloatNode,dmconsole.pdb,16,16,0
+FloatUnaryExprNode,dmconsole.pdb,16,16,0
+FuncCallExprNode,dmconsole.pdb,16,16,0
+FunctionDeclStmtNode,dmconsole.pdb,12,12,0
+GFXBitmapArray,dmgfx.pdb,20,20,0
+GFXCDSSurface,dmgfx.pdb,180,180,0
+GFXDDSurface,dmgfx.pdb,176,176,0
+GFXDevice,dmgfx.pdb,60,60,0
+GFXDeviceManager,dmgfx.pdb,4,4,0
+GFXFont,dmgfx.pdb,88,88,0
+GFXGlideDevice,dmgfx.pdb,64,64,0
+GFXMemSurface,dmgfx.pdb,116,116,0
+GFXObsoleteFont,dmgfxio.pdb,4,4,0
+GFXSoftwareDevice,dmgfx.pdb,68,68,0
+GFXSurface,dmgfx.pdb,108,108,0
+GWCanvas,dmgw.pdb,336,336,0
+GWDialog,dmgw.pdb,300,300,0
+GWEditBox,dmgw.pdb,300,300,0
+GWMain,dmgw.pdb,12,12,0
+GWMenu,dmgw.pdb,4,4,0
+GWToolWin,dmgw.pdb,312,312,0
+GWTreeList,dmgw.pdb,304,304,0
+GWTreeView,dmgw.pdb,628,628,0
+GWWindow,dmgw.pdb,300,300,0
+Glide::Surface,dmgfx.pdb,144,144,0
+GridBlock,dmgrd.pdb,272,268,4
+GridBlockList,dmgrd.pdb,56,56,0
+GridEdgeTable,dmgrd.pdb,460,460,0
+GridEdgeTable::DetailData,dmgrd.pdb,44,44,0
+GridEdgeTable::Table,dmgrd.pdb,20,20,0
+GridFile,dmgrd.pdb,152,152,0
+GridHrlmList,dmgrd.pdb,104,104,0
+GridRender,dmgrd.pdb,1232,1232,0
+IfStmtNode,dmconsole.pdb,20,20,0
+IntBinaryExprNode,dmconsole.pdb,20,20,0
+IntNode,dmconsole.pdb,12,12,0
+IntUnaryExprNode,dmconsole.pdb,16,16,0
+LZHRStream,dmcore.pdb,44,44,0
+LZHWStream,dmcore.pdb,76,76,0
+Lock,dmgrd.pdb,24,24,0
+LoopStmtNode,dmconsole.pdb,24,24,0
+MemRWStream,dmcore.pdb,28,28,0
+OGLDevice,dmgfx.pdb,64,64,0
+ObjectDeclNode,dmconsole.pdb,24,24,0
+OpenGL::Surface,dmgfx.pdb,352,348,4
+Persistent::AbstractClass,dmcore.pdb,132,132,0
+Persistent::AbstractTaggedClass,dmcore.pdb,152,152,0
+Persistent::AbstractUntaggedClass,dmcore.pdb,144,144,0
+Persistent::Base,dmcore.pdb,4,4,0
+Persistent::TaggedClass<GFXFont>,dmgfx.pdb,152,152,0
+Persistent::TaggedClass<GFXObsoleteFont>,dmgfxio.pdb,152,152,0
+Persistent::TaggedClass<GridBlock>,dmgrd.pdb,152,152,0
+Persistent::TaggedClass<GridFile>,dmgrd.pdb,152,152,0
+Persistent::TaggedClass<TS::CelAnimMesh>,dmgrd.pdb,152,152,0
+Persistent::TaggedClass<TS::MaterialList>,dmgrd.pdb,152,152,0
+Persistent::TaggedClass<TS::Shape>,dmgrd.pdb,152,152,0
+Persistent::VersionedBase,dmcore.pdb,4,4,0
+RLERStream,dmcore.pdb,150,150,0
+RLEWStream,dmcore.pdb,150,150,0
+RVector<CollisionSurface>,dmml.pdb,16,16,0
+Resource<GFXBitmap>,dmgrd.pdb,4,4,0
+Resource<TS::MaterialList>,dmgrd.pdb,4,4,0
+Resource<TS::Shape>,dmgrd.pdb,4,4,0
+ResourceType,dmcore.pdb,16,16,0
+ResourceTypeConsoleScript,dmconsole.pdb,16,16,0
+ResourceTypeGFXBitmap,dmgfxio.pdb,16,16,0
+ResourceTypeGFXBitmapArray,dmgfxio.pdb,16,16,0
+ResourceTypeGFXFont,dmgfxio.pdb,16,16,0
+ResourceTypeGFXPalette,dmgfxio.pdb,16,16,0
+ResourceTypeGridBlock,dmgrd.pdb,16,16,0
+ResourceTypeGridFile,dmgrd.pdb,16,16,0
+ResourceTypeRawData,dmcore.pdb,16,16,0
+ResourceTypeStaticRawData,dmcore.pdb,16,16,0
+ReturnStmtNode,dmconsole.pdb,12,12,0
+SlotAccessNode,dmconsole.pdb,24,24,0
+SlotAssignListNode,dmconsole.pdb,24,24,0
+SlotAssignNode,dmconsole.pdb,28,28,0
+SlotAssignOpNode,dmconsole.pdb,36,36,0
+SortableVectorPtr<TS::ObjectInfo *>,dmgrd.pdb,16,16,0
+SortableVectorPtr<TS::Poly *>,dmgrd.pdb,16,16,0
+SortableVectorPtr<TS::ShapeInstance::Thread *>,dmgrd.pdb,16,16,0
+StmtNode,dmconsole.pdb,8,8,0
+StrConstNode,dmconsole.pdb,12,12,0
+StrcatExprNode,dmconsole.pdb,20,20,0
+StreamIO,dmcore.pdb,12,12,0
+String,dmcore.pdb,4,4,0
+StructDeclNode,dmconsole.pdb,20,20,0
+TS::BoundingBox,dmts3.pdb,44,44,0
+TS::Camera,dmgrd.pdb,400,444,-44
+TS::CelAnimMesh,dmgrd.pdb,96,96,0
+TS::Material,dmgrd.pdb,72,76,-4
+TS::MaterialList,dmgrd.pdb,48,48,0
+TS::ObjectInstance,dmgrd.pdb,4,4,0
+TS::OrthographicCamera,dmgrd.pdb,400,444,-44
+TS::PartInstance,dmts3.pdb,348,348,0
+TS::PartInstance::BoundsObject,dmts3.pdb,32,32,0
+TS::PerspectiveCamera,dmgrd.pdb,400,444,-44
+TS::PolyList,dmgrd.pdb,16,16,0
+TS::RenderContext,dmgrd.pdb,20,20,0
+TS::RenderItem,dmgrd.pdb,4,4,0
+TS::ResourceTypeTSMaterialList,dmts3.pdb,16,16,0
+TS::ResourceTypeTSShape,dmts3.pdb,16,16,0
+TS::SceneLighting,dmgrd.pdb,32,32,0
+TS::Shadow,dmgrd.pdb,368,368,0
+TS::Shadow::Cache,dmgrd.pdb,48,48,0
+TS::Shape,dmgrd.pdb,232,232,0
+TS::Shape::Mesh,dmgrd.pdb,4,4,0
+TS::ShapeInstance,dmgrd.pdb,264,264,0
+TS::ShapeInstance::PluginObjectInstance,dmgrd.pdb,60,60,0
+TS::ShapeInstance::ShapeObjectInstance,dmgrd.pdb,28,28,0
+TS::ShapeInstance::ThreadList,dmgrd.pdb,20,20,0
+TS::TransformStack,dmgrd.pdb,20,20,0
+TTagDerefNode,dmconsole.pdb,12,12,0
+TTagExprNode,dmconsole.pdb,16,16,0
+TTagSetStmtNode,dmconsole.pdb,20,20,0
+ThreadBase,dmcore.pdb,20,20,0
+UnaryExprNode,dmconsole.pdb,16,16,0
+VarNode,dmconsole.pdb,16,16,0
+Vector<CMDConsumer *>,dmdnet.pdb,16,16,0
+Vector<DNet::Transport *>,dmdnet.pdb,16,16,0
+Vector<DNet::VC *>,dmdnet.pdb,16,16,0
+Vector<GridBlockListElem *>,dmgrd.pdb,16,16,0
+Vector<GridRange<int>>,dmgrd.pdb,16,16,0
+Vector<GridRender::DLightInfo>,dmgrd.pdb,16,16,0
+Vector<GridRender::Point>,dmgrd.pdb,16,16,0
+Vector<GridRender::Square>,dmgrd.pdb,16,16,0
+Vector<HiresLightMap>,dmgrd.pdb,16,16,0
+Vector<Persistent::AbstractTaggedClass::Field>,dmcore.pdb,16,16,0
+Vector<Point2F>,dmgfx.pdb,16,16,0
+Vector<Point3F>,dmgrd.pdb,16,16,0
+Vector<ResSpecifier>,dmgfx.pdb,16,16,0
+Vector<Resource<GFXBitmap>>,dmgw.pdb,16,16,0
+Vector<TMat3F *>,dmts3.pdb,16,16,0
+Vector<TMat3F>,dmgrd.pdb,16,16,0
+Vector<TS::CelAnimMesh::Face>,dmgrd.pdb,16,16,0
+Vector<TS::CelAnimMesh::Frame>,dmgrd.pdb,16,16,0
+Vector<TS::Material>,dmgrd.pdb,16,16,0
+Vector<TS::Name>,dmgrd.pdb,16,16,0
+Vector<TS::ObjectInfo>,dmgrd.pdb,16,16,0
+Vector<TS::PackedVertex>,dmgrd.pdb,16,16,0
+Vector<TS::PlaneEntry>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Detail>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::FrameTrigger>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Keyframe>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Node>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Object>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Sequence>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::SubSequence>,dmgrd.pdb,16,16,0
+Vector<TS::Shape::Transition>,dmgrd.pdb,16,16,0
+Vector<TS::Transform>,dmgrd.pdb,16,16,0
+Vector<VolumeItem>,dmcore.pdb,16,16,0
+Vector<char *>,dmcore.pdb,16,16,0
+Vector<char>,dmgrd.pdb,16,16,0
+Vector<float>,dmgfx.pdb,16,16,0
+Vector<int>,dmcore.pdb,16,16,0
+Vector<unsigned char>,dmgrd.pdb,16,16,0
+Vector<unsigned int>,dmgfx.pdb,16,16,0
+Vector<unsigned long>,dmgrd.pdb,16,16,0
+Vector<unsigned short>,dmgrd.pdb,16,16,0
+Vector<void *>,dmcore.pdb,16,16,0
+VectorPtr<TS::IndexList *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::Light *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::ObjectInfo *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::Poly *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::Shape::Mesh *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::ShapeInstance::NodeInstance *>,dmgrd.pdb,16,16,0
+VectorPtr<TS::ShapeInstance::Thread *>,dmgrd.pdb,16,16,0
+VectorPtr<VolumeRStream::SearchPathA *>,dmcore.pdb,16,16,0
+VectorPtr<char *>,dmcore.pdb,16,16,0
+VolumeRStream,dmcore.pdb,2448,2448,0
+VolumeRWStream,dmcore.pdb,608,608,0
+VolumeStream,dmcore.pdb,352,352,0

@@ -4292,3 +4292,20 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   changed signature) it is a third witness, and for the 1a files that do not match yet (OpenGL and Glide texture caches, GridBlock,
   persist) it is likely nearer to retail than the tree. Not yet read: no tool here reads COFF symbols, MSVC names or PDB 2.0 (no
   winedump, no llvm); one agent builds `scripts/msvc1999.py` (gate: the Tribes headers and the known 1.000 differences).
+- **The June 1999 build read first-hand (owner: "You better look at that mvsc thing yourself after your agent").** Lead's own reader
+  `scripts/probes/msvc1999_check.py` (`names`, `pdb`, `classes`, `type PDB CLASS [--methods]`, `sizes`), no code shared with the agent's.
+  Format as found: PDB 2.00 "JG" container (page size at 0x2c, root size at 0x34, 16-bit page numbers), type stream = stream 2, version
+  19961031, records with 32-BIT type indices and length-byte names (LF_CLASS 0x1004, LF_FIELDLIST 0x1203, LF_MEMBER 0x1405; my brief to
+  the agent had wrongly said 16-bit: corrected by message, and the agent now takes the PDB part from this reader). Gate of the reader:
+  every type stream parses to its exact length, no unknown leaf, member offsets ascending in every class (dmcore 161 classes/structs,
+  dmgrd 328, dmgfx 362); `dmitr.pdb` holds no type stream. It prints the developers' declarations as compiled: StreamIO (vfptr,
+  `lastBytes` +4, `strm_status` +8, 22 methods with vtable offsets: `writeString` at +0x2c = retail's slot 11), GridBlock (27 members).
+  **Class sizes (`tables/msvc1999_class_sizes.csv`): of 206 classes defined in the PDBs that have retail 1.000 RTTI, 200 (97%) have
+  exactly retail's size** although one build is MSVC debug and the other Borland release. The six that differ: GridBlock 272 vs retail
+  268 and TS::Material 72 vs 76 (both already rows of `differences_1999.csv`: the reader reproduces known truth), OpenGL::Surface 352
+  vs 348, and TS::Camera / OrthographicCamera / PerspectiveCamera 400 vs retail 444 (retail 44 bytes LARGER: to look up). So for 200
+  engine classes the PDB gives member names, types and offsets that can be laid beside retail as they stand (an equal size is strong,
+  not proof of equal order). **Known differences against the decorated names:** June 1999 has `writeString(const char*, int)`,
+  `g_glideVersion`, `GridBlock::buildCoverBitmap`/`getCoverBitmap` (+ member `m_pCoverBitmap` +0xe8), `g_pRendererName`, and the texture
+  cache with `m_currFrameKey`, `m_supportsEdgeClamp`, `m_freeListSentrys`: the TREE form in every case. These were added between
+  February and June 1999; for them the build is not nearer to retail. `convertClassName` shows `__cdecl`, MSVC's default: tells nothing.
