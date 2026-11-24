@@ -319,6 +319,7 @@ recon/core/code/rlerstrm.cpp,rlerstrm.obj,0x561a54,0x561d90,,,1
 recon/core/code/rlewstrm.cpp,rlewstrm.obj,0x561d90,0x56220c,,,1
 recon/core/code/streamio.cpp,streamio.obj,0x56220c,0x562568,,,3
 recon/core/code/volstrm.cpp,volstrm.obj,0x562568,0x5649a4,0x6e9ff8,0x6ea14c,3
+recon/core/code/persist.cpp,persist.obj,0x5649a4,0x565660,0x6ea14c,0x6ea1b0,6
 recon/window/code/gwBase.cpp,gwBase.obj,0x565660,0x5689d4,0x6ea1b0,0x6ea4b4,2
 recon/window/code/gwCanvas.cpp,gwCanvas.obj,0x5689d4,0x569b50,0x6ea4b4,0x6ea744,2
 recon/window/code/gwDeviceManager.cpp,gwDeviceManager.obj,0x569b50,0x569dbc,,,4
@@ -541,6 +542,7 @@ recon/dnet/code/VCProtocol.cpp,VCProtocol.obj,0x669ea4,0x66ab60,0x7139b0,0x713a9
 recon/dnet/code/loopnet.cpp,loopnet.obj,0x66ab60,0x66b360,0x713a98,0x713bb0,5
 recon/dnet/code/ipxnet.cpp,ipxnet.obj,0x66b360,0x66be68,0x713bb0,0x713dd4,3
 recon/dnet/code/logfile.cpp,logfile.obj,0x66be68,0x66be94,,,1
+recon/sim/code/netCSDelegate_p1.cpp,netCSDelegate_p1.obj,0x66be94,0x66c950,0x713de0,0x713f48,3
 recon/sim/code/netPacketStream.cpp,netPacketStream.obj,0x66deec,0x66f2dc,0x714338,0x71440c,4
 recon/sim/code/netEventManager.cpp,netEventManager.obj,0x66f2dc,0x66fc5c,0x71440c,0x7144e4,4
 recon/sim/code/netGhostManager.cpp,netGhostManager.obj,0x66fc5c,0x67130c,0x7144e4,0x714abc,6
