@@ -15,16 +15,7 @@
 #include "gfxMetrics.h"
 #include "p_txcach.h"
 
-// reconstruction workaround (this run may not edit the shared recon/include/gOGLTx.h; see the leads):
-//  retail 1.000 chooseDynamicName (0x62c164) takes no arena (callers load only edx), and the 1999 class has
-//  two paletted-texture members (0x62ed68, 0x62f030; names are guesses, confidence 50).
-#define chooseDynamicName(a, b) chooseDynamicName(a)
-#define dumpOGLLightmapPacked(a) dumpOGLLightmapPacked(a); \
-   void dumpOGLTexturePaletted(const GFXBitmap*, bool transparent, const bool clamp); \
-   void refreshOGLTexturePaletted(const GFXBitmap*, const bool clamp)
 #include "gOGLTx.h"
-#undef chooseDynamicName
-#undef dumpOGLLightmapPacked
 #include "gOGLSfc.h"
 #include <gl/glu.h>
 
@@ -134,23 +125,17 @@ max(UInt32 one, UInt32 two)
 namespace OpenGL {
 
 // reconstruction (retail 1.000, 0x7024dc-0x7024f8): the string pointers ARB, SGI, paletted, shared palette,
-//  packed; no edge clamp string. The paletted/shared-palette pointers and the 0x1000 entry count (0x7024f8)
-//  are not in the shared header: namespace-scope here (names are guesses, confidence 40; see the leads).
+//  packed; no edge clamp string; then the 0x1000 entry count (0x7024f8) (names of the paletted pointers
+//  and the count are guesses, confidence 40).
 UInt32            Surface::TextureCache::sm_currFlushNum        = 1;
 char const* const Surface::TextureCache::sm_pMultiTextureExtStringARB = "GL_ARB_multitextureBOOGY";
 char const* const Surface::TextureCache::sm_pMultiTextureExtStringSGI = "GL_SGIS_multitexture";
-extern char const* const sm_pPalettedTextureExtString = "GL_EXT_paletted_texture";
-extern char const* const sm_pSharedPaletteExtString   = "GL_EXT_shared_texture_palette";
+char const* const Surface::TextureCache::sm_pPalettedTextureExtString = "GL_EXT_paletted_texture";
+char const* const Surface::TextureCache::sm_pSharedPaletteExtString   = "GL_EXT_shared_texture_palette";
 char const* const Surface::TextureCache::sm_pPackedPixelsExtString    = "GL_EXT_packed_pixels";
 
 UInt32       Surface::TextureCache::sm_cacheMagic        = 0xDEAD;
-extern const UInt32 csm_numDynamicEntries = 0x1000;
-
-inline bool
-supportsPalettedTextures(const Surface::TextureCache* p)
-{
-   return p->m_glColorTableEXT != NULL;
-}
+const UInt32 Surface::TextureCache::csm_numDynamicEntries = 0x1000;
 
 // reconstruction (retail 1.000, 0x62bc74): cacheDefined0 of a dynamic entry holds the entry's address
 inline Surface::TextureCache::DynamicCacheEntry*
@@ -447,7 +432,7 @@ Surface::TextureCache::cacheBitmap(const GFXBitmap*      in_pBitmap,
          }
 
          // reconstruction (retail 1.000, 0x62c34b): paletted textures first
-         if (supportsPalettedTextures(this) == false || g_prefOGLNoPalettedTex == true) {
+         if (supportsPalettedTextures() == false || g_prefOGLNoPalettedTex == true) {
             if (supportsPackedPixels() == false || (g_prefOGLUse32BitTex || g_prefOGLNoPackedTex)) {
                if (in_pBitmap->attribute      & BMA_TRANSLUCENT) dumpOGLTextureAlpha(in_pBitmap, in_clampMode);
                else if (in_pBitmap->attribute & BMA_TRANSPARENT) dumpOGLTextureTransparent(in_pBitmap, in_clampMode);
@@ -475,7 +460,7 @@ Surface::TextureCache::cacheBitmap(const GFXBitmap*      in_pBitmap,
          magFilter = GL_LINEAR;
          minFilter = GL_LINEAR;
 
-         if (supportsPalettedTextures(this) == false || g_prefOGLNoPalettedTex == true) {
+         if (supportsPalettedTextures() == false || g_prefOGLNoPalettedTex == true) {
             if (supportsPackedPixels() == false || (g_prefOGLUse32BitTex || g_prefOGLNoPackedTex)) {
                dumpOGLTextureNormal(in_pBitmap, in_clampMode);
             } else {
@@ -506,7 +491,7 @@ Surface::TextureCache::refreshBitmap(const GFXBitmap*      in_pBitmap,
       glBindTexture(GL_TEXTURE_2D, getTexName(in_rCacheInfo));
       m_currentTexName[0] = getTexName(in_rCacheInfo);
 
-      if (supportsPalettedTextures(this) == false || g_prefOGLNoPalettedTex == true) {
+      if (supportsPalettedTextures() == false || g_prefOGLNoPalettedTex == true) {
          if (supportsPackedPixels() == false || (g_prefOGLUse32BitTex || g_prefOGLNoPackedTex)) {
             if (in_pBitmap->attribute      & BMA_TRANSLUCENT) refreshOGLTextureAlpha(in_pBitmap, true);
             else if (in_pBitmap->attribute & BMA_TRANSPARENT) refreshOGLTextureTransparent(in_pBitmap, true);

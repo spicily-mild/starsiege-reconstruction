@@ -39,8 +39,11 @@ class Surface::TextureCache
 {
    static char const* const sm_pMultiTextureExtStringARB;
    static char const* const sm_pMultiTextureExtStringSGI;
+   // retail 1.000 (0x7024dc-0x7024f4): ARB, SGI, paletted, shared palette, packed; no edge clamp string
+   //  (the two paletted names are guesses, confidence 40)
+   static char const* const sm_pPalettedTextureExtString;
+   static char const* const sm_pSharedPaletteExtString;
    static char const* const sm_pPackedPixelsExtString;
-   static char const* const sm_pEdgeClampString;
 
    static UInt32 sm_cacheMagic;
 
@@ -74,8 +77,8 @@ class Surface::TextureCache
    };
   
   private:
+   // retail 1.000: no Dyn forms (dumpOGLTextureNormalDyn, dumpOGLTexturePackedDyn)
    void dumpOGLTextureNormal(const GFXBitmap*, const bool clamp);
-   void dumpOGLTextureNormalDyn(const GFXBitmap*, const bool clamp);
    void dumpOGLTextureAlpha(const GFXBitmap*, const bool clamp);
    void dumpOGLTextureTransparent(const GFXBitmap*, const bool clamp);
    void dumpOGLLightmap(GFXLightMap*);
@@ -85,17 +88,20 @@ class Surface::TextureCache
    void refreshOGLTextureTransparent(const GFXBitmap*, const bool clamp);
 
    void dumpOGLTexturePacked(const GFXBitmap*, bool transparent, const bool clamp);
-   void dumpOGLTexturePackedDyn(const GFXBitmap*, bool transparent, const bool clamp);
    void refreshOGLTexturePacked(const GFXBitmap*, bool transparent, const bool clamp);
    void dumpOGLLightmapPacked(GFXLightMap*);
+
+   // retail 1.000: paletted textures (0x62ed68, 0x62f030; names are guesses, confidence 50)
+   void dumpOGLTexturePaletted(const GFXBitmap*, bool transparent, const bool clamp);
+   void refreshOGLTexturePaletted(const GFXBitmap*, const bool clamp);
 
    bool isFromCurrentRound(const GFXBitmap::CacheInfo&) const;
    bool isFromCurrentRoundLM(const GFXBitmap::CacheInfo&) const;
    bool isCurrentDynamic(const GFXBitmap::CacheInfo& in_rCI) const;
    GLuint getTexName(const GFXBitmap::CacheInfo& in_rCI) const;
 
-   GLuint chooseDynamicName(GFXBitmap::CacheInfo& in_rCacheInfo,
-                            const UInt32          in_arenaIndex);
+   // retail 1.000 (0x62c164): no arena (the callers 0x62c3f7 and 0x62c71b load only edx)
+   GLuint chooseDynamicName(GFXBitmap::CacheInfo& in_rCacheInfo);
 
   public:
    void touchEntryIfNecessary(GFXBitmap::CacheInfo& in_rCacheInfo);
@@ -138,8 +144,9 @@ class Surface::TextureCache
 
    typedef Vector<DynamicCacheEntry> DCEntryVector;
    
-   static const UInt32 csm_sizeIndices[6];
-   static const UInt32 csm_cacheDSize[6];
+   // retail 1.000 (0x7024f8): one entry count, not csm_sizeIndices[6]/csm_cacheDSize[6]
+   //  (name a guess, confidence 40)
+   static const UInt32 csm_numDynamicEntries;
    
    // retail 1.000: one cache, not six arenas: the ctor (0x62bcd4) builds a single vector at 0x70
    //  (setSize 0x1000) and links it to three single sentries at 0x80, 0x90, 0xa0; m_gamma at 0xb0,
@@ -154,8 +161,7 @@ class Surface::TextureCache
    void refreshOGLTexture(const GFXBitmap*);
 
    DynamicCacheEntry* getCacheEntry(const GFXBitmap::CacheInfo& in_rCI);
-   UInt32             getEntryArena(const GFXBitmap::CacheInfo& in_rCI);
-   UInt32             getArena(const UInt32 in_dim) const;
+   // retail 1.000: no getEntryArena/getArena (one cache)
 
    //-------------------------------------- Palette elements
   public:
@@ -191,7 +197,9 @@ class Surface::TextureCache
    bool supportsSGIMultiTexture() const { return m_multiTexExtSGI.glMTexCoord2fv != NULL; }
    bool supportsARBMultiTexture() const { return m_multiTexExtARB.glMTexCoord2fv != NULL; }
    bool supportsPackedPixels()    const { return m_supportsPackedPixels;                  }
-   // retail 1.000: no supportsEdgeClamp()
+   // retail 1.000: no supportsEdgeClamp(); the setne/and/test at 0x62c34b is this inline bool
+   //  (name a guess, confidence 50)
+   bool supportsPalettedTextures() const { return m_glColorTableEXT != NULL; }
 
    void cacheBitmap(const GFXBitmap*      in_pBitmap,
                     GFXBitmap::CacheInfo& in_rCacheInfo,
