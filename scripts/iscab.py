@@ -2,7 +2,8 @@
 Independent implementation of the publicly documented format (as handled by the unshield project).
 Versions 5 and 6+ (v6+: second descriptor table of 0x57-byte entries, 64-bit sizes, MD5 checked on extract; A-010 2026-11-23,
 gate: Field & Stream Trophy Hunting 5, v6). Obfuscated files are deobfuscated; split files (spanning volumes) and entries with offset 0
-(v6 lists the disc's loose files too) are skipped.
+(v6 lists the disc's loose files too) are skipped, so are entries whose data lies past the cabinet's end (A-011 2026-11-24:
+header-only DATA1.CAB of the 1998 Players Council betas, every offset = the cab's size; the files are loose on the disc).
 usage: iscab.py <data1.hdr> <data1.cab> list | extract <pattern> <outdir>"""
 import hashlib
 import sys, os, struct, zlib, fnmatch
@@ -13,7 +14,7 @@ def cstr(b, o): e = b.index(b'\0', o); return b[o:e].decode('latin-1')
 
 class Cab:
     def __init__(s, hdr, cab):
-        s.h = open(hdr, 'rb').read(); s.cab = open(cab, 'rb')
+        s.h = open(hdr, 'rb').read(); s.cab = open(cab, 'rb'); s.cabsize = os.path.getsize(cab)
         assert s.h[:4] == b'ISc(', 'not an InstallShield cabinet header'
         s.version = v = u32(s.h, 4)
         if v >> 24 == 1: s.major = (v >> 12) & 0xF
@@ -65,13 +66,18 @@ class Cab:
     def read(s, f):
         if f['flags'] & 1: raise ValueError('split file (spans volumes): not handled')
         if f['offset'] == 0 and f['size']: raise ValueError('no data in the cabinet (offset 0: a loose file on the disc)')
+        if f['offset'] + f['csize'] > s.cabsize:        # A-011: header-only DATA1.CAB, every offset = the cab's own size
+            raise ValueError('data not in this cabinet (offset %d + %d > %d B: a loose file on the disc or another volume)'
+                             % (f['offset'], f['csize'], s.cabsize))
         s.cab.seek(f['offset']); s.cur = f; seed = 0
         if not f['flags'] & 4:                       # stored
             data = s.raw(f['size'], seed)[0]
         else:
             out = bytearray(); left = f['csize']
             while len(out) < f['size'] and left > 0:
-                hb, seed = s.raw(2, seed); n = struct.unpack('<H', hb)[0]; left -= 2 + n
+                hb, seed = s.raw(2, seed)
+                if len(hb) < 2: raise ValueError('compressed data ends early')
+                n = struct.unpack('<H', hb)[0]; left -= 2 + n
                 chunk, seed = s.raw(n, seed)
                 out += zlib.decompressobj(-15).decompress(chunk)
             data = bytes(out[:f['size']])
@@ -86,14 +92,18 @@ if __name__ == '__main__':
         for f in c.files():
             if f['name']: print(f"{f['size']:>10} {f['csize']:>10} {f['flags']:#06x} {f['dir']}\\{f['name']}")
     else:
-        pat, od = sys.argv[4].lower(), sys.argv[5]
+        pat, od = sys.argv[4].lower(), sys.argv[5]; nout = nskip = nloose = 0
         for f in c.files():
             full = (f['dir'] + '\\' + f['name']).strip('\\')
             if f['name'] and fnmatch.fnmatch(full.lower(), pat):
                 try: data = c.read(f)
-                except ValueError as e: print('skipped', full, e); continue
+                except ValueError as e:
+                    if 'not in this cabinet' in str(e): nloose += 1
+                    else: nskip += 1; print('skipped', full, e)
+                    continue
                 out = os.path.join(od, full.replace('\\', '/'))
                 if os.path.commonpath([os.path.abspath(out), os.path.abspath(od)]) != os.path.abspath(od):
                     print('skipped, outside outdir:', full); continue
                 os.makedirs(os.path.dirname(out) or '.', exist_ok=True); open(out, 'wb').write(data)
-                print(len(data), full)
+                print(len(data), full); nout += 1
+        print(f'written {nout}, skipped {nskip}, not in this cabinet {nloose} (loose on the disc or in another volume)')

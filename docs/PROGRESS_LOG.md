@@ -4424,3 +4424,10 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   Stop rule: scrollTo (registers), read (dead store); contentChild helper 0x5c8b34 (name a guess) unmatched; ctor group waits on the whole class.
   Three shared-header change requests (blockers.csv: thumbAnchorPos Int32, scrollTo(Int32,Int32), scroll_Line_H/V without RectI); until applied the
   parts include shadow headers `simGuiCtrl_sh.h`, `simGuiScrollCtrl_sh.h`. Eleven differences rows.
+- **A-011 answered (X1, archive: reader failures in R-050 L4/L7):** `iso_bin.py` decodes UCS-2 (Joliet-form) names found inside the
+  primary tree (Players Council Sep 18: 626 files, was 144 by the archive's fallback; Dec 11: 414, was 111); other unprintable
+  characters become `_`. `iscab.py` counts entries whose data lies past the cabinet's end ("not in this cabinet") instead of running
+  off it: the four `DATA1.CAB` named (version 0x01000004) are header-only, the files are loose on the disc. TRIBES.zip: the archive's
+  `image-picks.py` matches the cue's `TRIBES.BIN` to the member `TRIBES.bin` case-sensitively; `iso_bin.py` reads that track (711
+  files, 286.6 MB). Gate: old and new list a normal image byte-identically; two cabinets with data give the same 376 and 757 files.
+  Both on the export list again (exchange check OK).

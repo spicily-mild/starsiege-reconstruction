@@ -1,7 +1,18 @@
 """Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso)
 that holds an ISO 9660 file system (logical block 512, 1024 or 2048 B, from the PVD; A-010 2026-11-23). Standard library only.
+Names: UCS-2 names in the primary tree are decoded, other unprintable characters become '_' (A-011 2026-11-24).
 usage: iso_bin.py <image> list | extract <path-in-image> <out> | extractall <pattern> <outdir>"""
 import sys, os, struct, fnmatch
+
+def decode_name(raw):
+    """A directory record's name. Some discs put UCS-2 big-endian (Joliet-form) names inside the primary tree (A-011
+    2026-11-24: /STARSIEG/SKINS on the Players Council Sep 18 and Dec 11 1998 betas); a name with a NUL in it cannot be opened."""
+    if len(raw) >= 2 and len(raw) % 2 == 0 and not any(raw[0::2]):    # every high byte 0: UCS-2 BE
+        name = raw.decode('utf-16-be', 'replace')
+    else:
+        name = raw.decode('latin-1')
+    name = name.split(';')[0]
+    return ''.join(c if c.isprintable() and c not in '/\\' else '_' for c in name)
 
 class Image:
     def __init__(s, path):
@@ -44,7 +55,7 @@ class Image:
                 elba, esz, flags = struct.unpack_from('<I', rec, 2)[0], struct.unpack_from('<I', rec, 10)[0], rec[25]
                 nl = rec[32]; name = rec[33:33 + nl]
                 if name in (b'\x00', b'\x01'): continue
-                name = name.decode('latin-1').split(';')[0]
+                name = decode_name(name)
                 full = path + '/' + name
                 if flags & 2: stack.append((full, elba, esz))
                 else: yield full, elba, esz

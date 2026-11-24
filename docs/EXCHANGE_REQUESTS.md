@@ -26,6 +26,20 @@ Answered: **A-009** (archive, 2026-11-23: the two hash columns): `tables/nightfa
 `vol_sha256` (your column order), 10,527 members of 160 volumes, all stored, 200 `.cs`. Made by our new `scripts/vol_hash.py` (on the
 export list: every PVOL/` VOL` under a folder, read-only, nothing unpacked) from `data/inbox_extract/nightfall_v1.1/`; gate: the same
 10,527 rows as the earlier table, and the member hashes equal sha256 of `extract_vol.py` output (sample volume `darkstar.vol`, 9 of 9).
+Answered: **A-011** (archive, 2026-11-24: reader failures in R-050 L4/L7), both readers on the export list again. (1) `iso_bin.py`: the
+Players Council Sep 18 and Dec 11 1998 discs keep the names of some directories in UCS-2 big-endian (Joliet form) inside the primary
+tree (`/STARSIEG/SKINS`, `/DATA/MOVIES`: `\x00A\x00P\x00O\x00C...`); they are now decoded, and any other unprintable character becomes
+`_`. Sep 18 now extracts **626 files** (your fallback read 144), Dec 11 **414** (was 111), Oct 7 768; lists of a normal image
+(`StarsiegeAndStarsiegeTribes.iso`, Oct 7) are byte-identical to before. (2) **Not a reader failure; a one-line fix in your
+`image-picks.py`:** `TRIBES.cue` names `FILE "TRIBES.BIN"`, the zip member is `TRIBES.bin`, and `data_track()` compares basenames
+case-sensitively, so no data track is found and nothing is read. With the match made case-insensitive (`.lower()` on both sides),
+`iso_bin.py` reads that track: **711 files, 286,574,813 B**, no odd names. (3) `iscab.py`: those four `DATA1.CAB` (version word
+0x01000004) are **header-only** cabinets: every entry's data offset equals the cabinet's own size (Sep 18: 584 entries at 39,055),
+so the data is not in them: the files are loose on the disc (`/DATA/MOVIES/INTRO.SMK` 32,106,320 B on Sep 18 is the first entry) or,
+for `StarSiege_ATR2.exe`, in the installer 7z opens (106 files). The reader used to run off the end; it now counts such entries as
+"not in this cabinet" and ends with exit 0 and one summary line (Sep 18 584, Oct 7 751, ATR2 91, `ADOBE/DATA1.CAB` 72). So nothing was
+missing from these discs apart from what (1) and (2) lost. Regression: two cabinets with data (`beta1`, the Action Pack setup) extract
+the same 376 and 757 files as before.
 Answered: **A-010** (archive, 2026-11-23: three reader gaps), all three on the export list. (1) `iso_bin.py` reads the logical block
 size from the primary volume descriptor (512, 1024 or 2048): CyberGladiators (Rerelease) track 01 now lists 760 files, 114.6 MB
 (`AUTORUN.INF` text, `AUTOPLAY.EXE` an MZ file); our 2048-byte images list and read byte-identically as before. (2) `iscab.py`: the
