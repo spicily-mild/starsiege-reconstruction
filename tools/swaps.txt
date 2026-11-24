@@ -319,7 +319,7 @@ recon/twins/int/code/SimVolumetric_66091c.cpp 66091c
 recon/twins/int/code/AnimateBMA_4f49dc.cpp 4f49dc
 recon/twins/int/code/IRCClient_5aed14.cpp 5aed14
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
-recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
+# superseded by glidetx_p2: recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
 recon/twins/int/code/TextList_4e3280.cpp 4e3280
 recon/twins/int/code/Turret_443a4c.cpp 443a4c
 recon/twins/int/code/ComboPopUp_4dc8c0.cpp 4dc8c0
@@ -332,7 +332,7 @@ recon/twins/int/code/J10F4e0308_4e0308.cpp 4e0308
 recon/twins/int/code/J10I44cc30_44cc30.cpp 44cc30
 recon/twins/int/code/ChatScheduler_559674.cpp 559674
 recon/twins/int/code/J10J45c808_45c808.cpp 45c808
-recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
+# superseded by glidetx_p4: recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
 recon/twins/int/code/ChatController_4f59c0.cpp 4f59c0
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
 # recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
@@ -609,3 +609,15 @@ recon/gfx/code/glidesfc_p8.cpp 629698
 recon/gfx/code/glidesfc_p9.cpp 6289d4
 recon/gfx/code/glidesfc_p10.cpp 628b50
 recon/gfx/code/glidesfc_p11.cpp 626734 701924
+recon/gfx/code/glidetx_p1.cpp 62976c
+recon/gfx/code/glidetx_p2.cpp 629d84
+recon/gfx/code/glidetx_p3.cpp 62a404
+recon/gfx/code/glidetx_p4.cpp 62a948
+recon/gfx/code/glidesfc_p12.cpp 6266a0
+recon/gfx/code/glidesfc_p13.cpp 626b80
+recon/gfx/code/glidesfc_p14.cpp 627a3c
+recon/gfx/code/glidesfc_p15.cpp 6285bc
+recon/gfx/code/glidesfc_p16.cpp 62895c
+recon/gfx/code/glidesfc_p17.cpp 628a54
+recon/gfx/code/glidesfc_p18.cpp 628d08
+recon/gfx/code/glidesfc_p19.cpp 6293fc

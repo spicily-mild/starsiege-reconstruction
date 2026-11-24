@@ -4403,3 +4403,8 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
 - **Glide texture cache, step 1 (same session):** `recon/include/glidetx.h` installed from the agent's retail-shaped header (recon/program/tools_glidetx):
   TextureCache 0x468 (push 0x468 at 0x626da1), no TMU class (a 24-byte data struct tmu[3] at +0x14; methods take the TMU index), TextureCacheEntry 0x24 hash node
   (name a guess), HandleCacheEntry 0x58 (push 0x58 at 0x62abc5), curPaletteIndex a global at 0x701910; check_state --full passes with it. Step 2 (matching) running.
+- **Glide texture cache, step 2 (same session): glidetx p1-p4 and glidesfc p12-p19 swapped (ALL CHECKS PASSED, 608 files, 49.609%).** Twins GlideTMU_629fc8 and
+  TextureCache_62aa08 replaced. glidetx.cpp rewritten for the 1.000 cache (Tribes original in recon/program/tools_glidetx/glidetx_tribes_orig.txt);
+  curPaletteIndex defined in glidesfc.cpp. At the stop rule: setCurrentTexture (functional), flushTexture, downloadTranslucentBitmap, activate, ctor;
+  EmitPolyTwoPass/EmitPoly2pDualTMU functional with a local. 0x6296c8 is a static initialiser, not hackDrawPoints. Seven differences rows.
+  Same session also: PlagueDog's 2022 memstar_1.004 read (AFTER_RECONSTRUCTION §3a), Nova's forced trilinear filter noted.
