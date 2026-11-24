@@ -272,7 +272,7 @@ void Tank::aimStep()
    e.makeMatrix(turretMat);
    if (r)
    {
-      obj594->flag44 = 1;
+      obj594->clearThreadOptimizations();   // +0x44 fThreadList.forceListDirty = 1 (esShapeInstance.h)
       obj594->updateDetail();
    }
    updateAimVector();

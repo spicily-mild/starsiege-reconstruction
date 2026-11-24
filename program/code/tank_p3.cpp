@@ -35,7 +35,7 @@ void Tank::sub_435478()
    int idx = obj594->findSequence("Seq04_FLASHLIGHT");
    if (idx != -1)
    {
-      unkC78 = obj594->sub_620190();
+      unkC78 = (SeqThread *)obj594->CreateThread();
       unkC78->sub_61d114(idx, 1, 0);
       unkC78->timeScale = 1.0f;
    }
@@ -52,10 +52,10 @@ void Tank::sub_435478()
       SeqThread *u;
       treads.haveBoth = 1;
       treads.haveAny = 1;
-      u = obj594->sub_620190();
+      u = (SeqThread *)obj594->CreateThread();
       treads.left = u;
       u->sub_61d114(treads.seqLeft, 1, 0);
-      u = obj594->sub_620190();
+      u = (SeqThread *)obj594->CreateThread();
       treads.right = u;
       u->sub_61d114(treads.seqRight, 1, 0);
    }
@@ -66,7 +66,7 @@ void Tank::sub_435478()
          treads.haveAny = 1;
          if (treads.seqRight != -1)
          {
-            t = obj594->sub_620190();
+            t = (SeqThread *)obj594->CreateThread();
             treads.right = t;
             t->timeScale = 1.0f;
             t->sub_61d114(treads.seqRight, 1, 0);
@@ -74,7 +74,7 @@ void Tank::sub_435478()
          if (treads.seqLeft != -1)
          {
             treads.haveAny = 1;
-            t = obj594->sub_620190();
+            t = (SeqThread *)obj594->CreateThread();
             treads.left = t;
             t->timeScale = 1.0f;
             t->sub_61d114(treads.seqLeft, 1, 0);
@@ -82,7 +82,7 @@ void Tank::sub_435478()
          if (rear != -1)
          {
             treads.haveAny = 1;
-            t = obj594->sub_620190();
+            t = (SeqThread *)obj594->CreateThread();
             treads.rear = t;
             t->timeScale = 1.0f;
             t->sub_61d114(rear, 1, 0);

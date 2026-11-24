@@ -39,7 +39,7 @@ Point3F Tank::getEyePosition()
 // node transform, times the vehicle transform
 void Tank::getEyeTransform(TMat3F *out)
 {
-   obj594->sub_61ffec(0);
+   obj594->setDetailLevel(0);
    obj594->updateDetail();
    TMat3F node;
    node = obj594->xformAt(nodeIndex);
@@ -130,7 +130,7 @@ void Tank::sub_431064()
    else
    {
       int i = nodeIndex;
-      ShapeNode *n = obj594->nodes[i];
+      ShapeNode *n = (ShapeNode *)obj594->getNode(i);   // stand-in ShapeNode for TS::ShapeInstance::NodeInstance
       sub_61ac10(n);
       base = *(TMat3F *)n->mat;
    }
@@ -158,24 +158,24 @@ void Tank::initShapeNodes()
    if (!def->noSim)
    {
       Vehicle::initShapeNodes();
-      obj594->headXform.identity();
+      obj594->fRootDeltaTransform.identity();
       for (int i = 0; i < hdr590->def->count; i++)
       {
-         obj594->sub_61ffec(i);
+         obj594->setDetailLevel(i);
          obj594->updateDetail();
       }
-      int idx = obj594->shape->findNode("head0");
-      ShapeNode *n = obj594->nodes[idx];
+      int idx = obj594->getShape().findNode("head0");
+      ShapeNode *n = (ShapeNode *)obj594->getNode(idx);
       turretMat = n->mat;
       n->flag9 = 0;
       char *name = "head ";
       name[4] = 0;
       for (;;)
       {
-         idx = obj594->shape->findNode(name);
+         idx = obj594->getShape().findNode(name);
          if (idx == -1)
             break;
-         n = obj594->nodes[idx];
+         n = (ShapeNode *)obj594->getNode(idx);
          n->mat = turretMat;
          n->flag9 = 0;
          for (ShapeNode *c = n->child; c; c = c->next)
@@ -269,8 +269,8 @@ void Tank::sub_432790()
 {
    VehicleDef *d = def;
    sub518.sub_46d460(obj594, SimGame::get()->getManager(SimGame::SERVER) == manager, d->pos48, d->unk54);
-   float r = obj594->shape->radius;
-   Point3F c = obj594->shape->center;
+   float r = obj594->getShape().fRadius;
+   Point3F c = obj594->getShape().fCenter;
    boundingBox.fMin.set(-r, -r, -r);
    boundingBox.fMin += c;
    boundingBox.fMax.set(r, r, r);

@@ -8,7 +8,7 @@
 // node transform, times the vehicle transform
 void Tank::getEyeTransform(TMat3F *out)
 {
-   obj594->sub_61ffec(0);
+   obj594->setDetailLevel(0);
    obj594->updateDetail();
    TMat3F node;
    node = obj594->xformAt(nodeIndex);
