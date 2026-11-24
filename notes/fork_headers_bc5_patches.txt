@@ -1,0 +1,48 @@
+# Per-file patches for fork_headers_bc5.py --patches (private: quotes header text). Format: see load_patches() docstring.
+@@ tribesShadowRenderImage.h
+prepend: #include <ts_shapeInst.h>
+prepend: #include <simGame.h>
+@@ dataBlockManager.h
+s/return stream->writeInt/stream->writeInt/
+@@ gamebase.h
+s/return Vector3F\(1,0,0\);/static Vector3F fork_v(1,0,0); return fork_v;/
+@@ FearDcl.h
+s/^enum EventId/#undef PlayerAddEventType\n#undef PlayerRemoveEventType\nenum EventId/
+@@ FearCSDelegate.h
+s/return Session::send/return DNet::Session::send/
+@@ player.h
+s/Material::SurfaceType::PackedEarthType/Material::PackedEarthType/
+@@ MoveableBase.h
+s/(SimTag \w+) = 0;/\1;/
+@@ FearPlayerPSC.h
+s/return ::free\(mem\);/::free(mem);/
+s/return ::free\(/::free(/
+@@ MoveableBase.h
+s/^(\s+(?:float|int|bool) \w+) = [-0-9.fa-z]+;/\1;/
+@@ FearGuiInvList.h
+s/^(\s*)enum \{ MaxInvNameLength = 256 \};/\1public: enum { MaxInvNameLength = 256 }; protected:/
+@@ decalManager.h
+s/^(\s*)enum \{ MAX_DECALS = 200 \};/\1public: enum { MAX_DECALS = 200 }; private:/
+@@ sensorManager.h
+s/PlayerManager::MaxTeams/9/
+@@ aiObj.h
+s/decltype\(stage\)/Stage/
+s/^(\s+(?:SimTime|float|int|bool|Int32|UInt32) \w+) = [^;(]+;/\1;/
+@@ car.h
+prepend: #include "FearDcl.h"
+@@ tank.h
+prepend: #include "FearDcl.h"
+@@ turret.h
+prepend: #include "FearDcl.h"
+@@ vehicle.h
+prepend: #include "FearDcl.h"
+@@ player.h
+prepend: #include "FearDcl.h"
+@@ projTargetLaser.h
+prepend: #include "FearDcl.h"
+@@ fearGuiTextFormat.h
+s/(class FGTextFormat : public SimGui::TextFormat\s*\{)/\1\n\ttypedef SimGui::TextFormat Parent; public: bool onAdd();/
+@@ car.h
+s/^protected:/protected:\n\tvoid addAcceleration(Point3F r, Point3F &F, Point3F *sigmaF, Point3F *sigmaT);/
+@@ fearGuiServerList.h
+s/^(\s*)ServerListCtrl\(\);/\1public: ServerListCtrl(); protected:/
