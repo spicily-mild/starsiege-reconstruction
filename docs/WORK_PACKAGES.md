@@ -58,6 +58,12 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    When it is removed, the row stays with status `resolved`, the fix and the commit, so the record of what was wrong is kept. Agents
    report their workarounds; the lead writes the rows. The first rows (2026-11-24) are from a keyword sweep of recon comments
    (`workaround|stand-in|until .*header`) only: older workarounds named only in PROGRESS_LOG or blockers.csv are not in it yet (§4a).
+7d. **Old placeholder names are kept** (owner, 2026-11-24: "It's likely that somebody put that comment there, or that placeholder name, as a
+   way to describe the behavior of the function"). When a stand-in name (a class, member, method or type, also `sub_XXXX` and offset
+   names) is replaced, (a) the code keeps it in a comment beside the new name (`// was headXform`), and (b) `tables/placeholder_names.csv`
+   gets a row: old and new name, scope, offset or address, where it was used, and `what_the_old_name_says` (the behaviour it describes;
+   "offset only" or "address only" when it says nothing). A typedef kept for an old name is also a workaround row (§1 7c). The first rows
+   (2026-11-24) come from rename commit messages and `(was X)` comments; renames made without a record are not in it yet (§4a).
 8. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
 
 ## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)
@@ -209,6 +215,8 @@ them, not only when cheap work is asked for. Mark new items when found.
 | names for the AST node functions of `gram.cpp` (2026-11-24) | 73 functions at 0x5d2274-0x5d387c came into the relink with `gram.cpp` unnamed in `function_names_retail.csv`; the object's communal symbols name each one (`objdis.py work/m4/gram.obj`, the relink map gives the address). Check: every row of the range named; `apply_recon_names.py`. |  |
 | an UNPLACED file is diffed before it is judged (**multiplier**, 2026-11-24) | `port_file.py` printed "0 exact, UNPLACED" for `GRAM.CPP` and it was put back; `funcdiff.py OBJ SYM ADDR SIZE` with the address `match_status.csv` holds for the Tribes file showed 99.8%. `port_file.py` should try that address itself for an UNPLACED function (column `tu` = the Tribes path) and print the similarity. Also: `funcdiff.py` marks `mov dword ptr [X], 0xffffffff` as differing (the -1 is normalised as an address on one side only); a swaps line with an upper-case `.CPP` breaks the placement check. Gate: the 614 swapped files score as before. |  |
 
+- **Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
+  method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
 - **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
   "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
 

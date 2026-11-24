@@ -1,0 +1,31 @@
+old_name,new_name,kind,scope,offset_or_addr,used_in,what_the_old_name_says,replaced,commit
+AimObj,ESShapeInstance,class,vehicle/tank/herc/staticShape headers,object at Vehicle +0x594,"vehicle_p.h, tank_p.h, herc_p.h, staticShape_p.h and callers; still a typedef (workarounds W-012)",the shape instance was first met as the object the vehicle aims with (weapon/head aim through its node transforms),2026-11-23,recon 3cceb4d
+xforms,fTransformList,member,ESShapeInstance (TS::ShapeInstance),+0x24,vehicle/tank stand-ins,per-node transforms (Vector<TMat3F>),2026-11-24,recon ece8ab3..d406bd1
+flag44,fThreadList.forceListDirty (clearThreadOptimizations()),member,ESShapeInstance (TS::ShapeInstance),+0x44,tank_p1a (0x42f278 sets it to 1),offset only: a flag set to 1,2026-11-24,recon fb6fcaa
+nodes,fNodeInstanceList (getNode()),member,ESShapeInstance (TS::ShapeInstance),"+0x48, array +0x54","vehicle_m2, tank_p2","the node list, read per node index",2026-11-24,recon d406bd1
+shape,fpShape (getShape()),member,ESShapeInstance (TS::ShapeInstance),+0x70,"vehicle, herc_p2 (radius +4, center +8, findNode)","the shape: its radius, center and named nodes are what the vehicle code needs",2026-11-24,"recon 574c13c, d406bd1"
+count0c0,fDetails.size(),member,TS::Shape (vehicle_p.h Shape stand-in),+0xc0,"vehicle_p.h (veh7, GUESS)",the number of detail levels (the veh7 run guessed it right),2026-11-24,recon d406bd1
+headXform,fRootDeltaTransform,member,ESShapeInstance (TS::ShapeInstance),+0xa0,vehicle_m5 (((AimObj*)item)->headXform),used as the transform of the head/top of the vehicle shape: what the root delta transform gives the vehicle code,2026-11-24,recon d406bd1
+matList,altMats,member,ESShapeInstance,+0x168 (+0x170/+0x184/+0x194 of it in 0x450448/0x45082c),staticShape_p.h,a material list (the skin replacement materials),2026-11-24,recon c35ec95
+numDetails,collDetail,member,ESShapeInstance,+0x1b0,"vehicle_p.h (veh6, GUESS 0.3); vehicle_m1 loops the details 0..n-1","the vehicle code treats it as a count of details it animates (the ctors store findDetail(""coll0"") there: the collision detail index, used as the bound)",2026-11-24,recon d406bd1
+ShapeNode,TS::ShapeInstance::NodeInstance (pending),type,"tank_p.h, herc_p.h, vehicle_p.h",,tank_p2 (draft) casts getNode(i) to it (workarounds W-014),a node of the shape instance,,
+SeqThread,TS::ShapeInstance::Thread (pending),type,"tank_p.h, herc_p.h, vehicle_p.h",,tank_p3 (draft) casts CreateThread() to it (workarounds W-014),an animation sequence thread,,
+Shape,TS::Shape (pending),type,"herc_p.h, tank_p.h, vehicle_p.h",hdr590 (Resource<ShapeHdr>),vehicle_m2 (workarounds W-008),the shape resource behind the vehicle (header ShapeHdr),,
+sub_4bc784,ESShapeInstance::useAltMats,method,ESShapeInstance,0x4bc784,staticShape_p.h,address only,2026-11-24,recon c35ec95
+sub_4bc6fc,ESShapeInstance::hasSkinTexture,method,ESShapeInstance,0x4bc6fc,vehicle_p.h,address only,2026-11-24,recon d406bd1
+sub_4bc574,ESShapeInstance::getSkinName,method,ESShapeInstance,0x4bc574,vehicle_p.h,address only,2026-11-24,recon d406bd1
+sub_4bc2e8,ESShapeInstance::setSkinPattern,method,ESShapeInstance,0x4bc2e8,stand-ins,address only,2026-11-24,recon ece8ab3
+sub_4bc330,ESShapeInstance::loadSkin,method,ESShapeInstance,0x4bc330,stand-ins,address only,2026-11-24,recon ece8ab3
+sub_61ffec,TS::ShapeInstance::setDetailLevel,method,TS::ShapeInstance,0x61ffec,tank_p.h,address only,2026-11-24,recon fb6fcaa
+sub_620190 / sub_6201d0,TS::ShapeInstance::CreateThread / DestroyThread,method,TS::ShapeInstance,"0x620190, 0x6201d0",stand-ins,address only,2026-11-24,recon ece8ab3
+Turret_g,Turret,class,twin Turret_443a4c.cpp,0x443a4c,twins,a stand-in for the turret class,2026-11-24,recon 44feae4
+Object275,ActionCoordinator,class,guiActionList.h,object 0x275 (id),guiActionList.h,offset/id only,2026-11-23,recon 9fb76f3
+HudScoreList,SimGui::GuiScoreBoardController,class,simGuiHud2.h,,"simGuiHud2.h (typedef kept, W-012)",a HUD list of scores,2026-11-23,recon 24dd337
+setMode,setHudSize (GUESS 0.3),method,SimGui::GuiScoreBoardController,,simGuiHud2.h:171,sets a display mode of the score list,2026-11-23,recon 24dd337
+refresh,rebuild (GUESS 0.3),method,SimGui::GuiScoreBoardController,,simGuiHud2.h:172,refreshes the score list,2026-11-23,recon 24dd337
+PageB_g,SimGui::GuiServerInfoController,class,waitRoomDelegate_p.h,,waitRoomDelegate_p.h:157,the second page of the wait room,2026-11-23,recon 3c5e2af
+BindingList_g,SimGui::GuiActionList,class,inputConfigDelegate_p.h,,"inputConfigDelegate_p.h (typedef kept, W-012)",the list of key bindings in the input config dialog,2026-11-23,recon 726e257
+Sub0a04,ShieldState,class,vehicle_p.h,Vehicle +0xa04,vehicle_p.h:460,offset only,2026-11-23,recon 4554014
+PackBuf,ShieldUpdate,class,vehicle_p.h,,vehicle_p.h,a packed (network) buffer of the shield,2026-11-23,recon 4554014
+Obj234,Damage / ESDamage (esDamage.h),class,vehicle_p.h,+0x234,vehicle_p.h:377,offset only: the embedded damage object at Vehicle +0x234 (its entries DmgNote: veh6 GUESS),2026-11-22,
+"setCurrentTexture(ci, paletteIndex, pal)","TMU::setCurrentTexture(int tmuId, DWORD key, DWORD seq) (guess)",method,"glidetx.h, glidetx_1000.h",0x62977c,glidetx.h:93,"the Tribes parameter names: a cache info, a palette index and the palette",,

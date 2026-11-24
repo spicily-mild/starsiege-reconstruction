@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 42nd session: 646 files, 53.46% bytes matching, ALL CHECKS PASSED).** FearDynamicDataPlugin in as partial files p1/p2
-(readObject 0x550f50 left delinked); harness: O3b trailing cut, vtable pin `@DynamicDataPlugin@3` (DELINK.md). 43rd: gOGLTx.h header leads applied, the gOGLTx.cpp macros are gone (no byte change). Workarounds are recorded in `tables/workarounds.csv` (owner; WORK_PACKAGES §1 7c): 3 resolved, 11 open. ESShapeInstance has one definition (no byte change).
+(readObject 0x550f50 left delinked); harness: O3b trailing cut, vtable pin `@DynamicDataPlugin@3` (DELINK.md). 43rd: gOGLTx.h header leads applied, the gOGLTx.cpp macros are gone (no byte change). Workarounds are recorded in `tables/workarounds.csv` (owner; WORK_PACKAGES §1 7c): 3 resolved, 11 open. ESShapeInstance has one definition (no byte change). Replaced placeholder names: `tables/placeholder_names.csv` (30 rows; 7d).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
