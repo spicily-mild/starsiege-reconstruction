@@ -4135,3 +4135,10 @@ the sharing rule is not written into the exchange README, which holds the rules 
   and setupServerManager 0x402004 (register only) DIFF at the stop rule; the lead's three spellings of start (block, split, no mgr)
   moved nothing. Not swapped: literals end mid-dword, no cut. SSTimerSet ctor changed to (id, interval) on the agent's evidence
   (retail callers leave ecx unset; ALL CHECKS PASSED, recon 5907016). Quirk C73. Names are guesses except the Tribes-shared ones.
+
+## 2026-11-23 (thirty-fourth session, short): exchange pass, L-012 (b) answered
+- Import of the evening drops (scripting manifest error was a mid-write snapshot: the sha256 matched on the re-check). Full check ALL CHECKS PASSED, 584 files.
+- L-012 (b): the lab placed the second client's exit 0 inside `newObject(simCanvas, ...)`. Read on the swapped path (SimCanvas::processArguments 0x5895a8,
+  GWCanvas::create 0x568b80, GWWindowClass::registerClass 0x565728, GWWindow::create 0x565be8): the only exit with code 0 there is registerClass's
+  `exit(FALSE)` (process-local class, unlikely to fail); a failed CreateWindow prints and goes on; a fault gives 0xC0000005. Reading: a DLL in the
+  folder (mem.dll, display wrapper). Test proposed to the lab. EXCHANGE_REQUESTS "Answered: L-012 (b)", SCRIPT_FACTS §17.

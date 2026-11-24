@@ -29,7 +29,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). Done 2026-11-23 (thirty-second): A-009, A-010, A-007 picks (7 kept:
-   Tribes 1.0 exe Dec 1998, `tables/evidence_inbox.csv`), R-026 closed, R-048 asked, L-012 (a)(c) answered, (b) waits for the lab's echo test.
+   Tribes 1.0 exe Dec 1998, `tables/evidence_inbox.csv`), R-026 closed, R-048 asked, L-012 answered whole ((b) 2026-11-23 late: the only exit 0 on the canvas line is registerClass; most likely a DLL in the folder; SCRIPT_FACTS §17).
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; lab's new `LAB_NOTES.md`/FINDINGS not read yet.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
    Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011, A-009, A-010.

@@ -486,3 +486,4 @@ chat dialog (0x5284bc), the shell's chat control (0x4f5fec) and the action handl
 once with exit code 1, before any window and before any further line of the script. No argument, pref or file changes the name.
 Without the call, a second client goes on; it ends later with exit code 0 for a reason not yet read (a clean quit, likely while the
 canvas or its display device is made: L-012 (b)).
+L-012 (b), read 2026-11-23 after the lab placed the end inside `newObject(simCanvas, ...)`: on that line the exe ends a process with code 0 only through `exit(FALSE)` in `GWWindowClass::registerClass` 0x565728 (a failed `RegisterClassEx`, unlikely in a second process: the class is process-local). A failed `CreateWindow` prints `SimCanvas: error creating GWCanvas` and the script goes on; a fault leaves 0xC0000005; no message loop runs yet, so a posted quit cannot end it. Most likely a DLL in the folder (`mem.dll`, a display wrapper) ends it; test with them moved out.
