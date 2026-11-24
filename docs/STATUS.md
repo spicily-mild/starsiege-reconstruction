@@ -1,7 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-23, thirty-third session: GuiTabCtrl and main-file class runs; relink 584 files, unchanged).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
-`tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
+`tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed.
 This session (PROGRESS_LOG "thirty-third session"): GuiTabCtrl file 0x4f2f58-0x4f456c: 19 of 20 exact (5,248 B, second tier), not swapped:
 loadTabBitmaps 0x4f3a20 register only and the ctor emits vtable+thunks (C30; blockers.csv); main file esMain.cpp 0x401218-0x40246c: 13 of 16
 exact (2,618 B), blocked by ESMain::start (SimWorld spill) and setupServerManager (register), no cut; quirks C72, C73.
@@ -29,7 +29,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). Done 2026-11-23 (thirty-second): A-009, A-010, A-007 picks (7 kept:
-   Tribes 1.0 exe Dec 1998, `tables/evidence_inbox.csv`), R-026 closed, R-048 asked, L-012 answered whole ((b) 2026-11-23 late: the only exit 0 on the canvas line is registerClass; most likely a DLL in the folder; SCRIPT_FACTS §17).
+   Tribes 1.0 exe Dec 1998, `tables/evidence_inbox.csv`), R-026 closed, R-048 asked, L-012 answered whole ((b): likely a DLL in the folder; SCRIPT_FACTS §17).
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; lab's new `LAB_NOTES.md`/FINDINGS not read yet.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
    Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011, A-009, A-010.
