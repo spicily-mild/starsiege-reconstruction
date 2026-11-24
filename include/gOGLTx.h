@@ -121,7 +121,10 @@ class Surface::TextureCache
 
    UInt8*       m_pTranslationBuffer;
 
-   typedef Vector<GLuint> TextureNameVector;
+   // reconstruction (retail 1.000, 2026-11-24): the 1999 GLuint was `unsigned int` (Dynamix's own GL typedef, Tribes glLoader.cpp:33), so
+   // this is Vector<unsigned int>: retail's gOGLTx calls the copy at 0x447130.., the UInt32 (= unsigned long) files the copy at 0x4c5548..
+   // (two template instances). Borland's gl.h has `unsigned long`, so the element type is spelled out here.
+   typedef Vector<unsigned int> TextureNameVector;
    TextureNameVector m_currNormalNames;
 
    // retail 1.000: 16-byte entry, no frameKey (ctor 0x62bcd4 steps entries by 0x10 and sets +8 = 1)
@@ -130,7 +133,7 @@ class Surface::TextureCache
       DynamicCacheEntry* pNext;
 
       UInt32             wrapNumber;
-      GLuint             texName;
+      unsigned int       texName;   // the 1999 GLuint (see TextureNameVector)
    };
 
    typedef Vector<DynamicCacheEntry> DCEntryVector;

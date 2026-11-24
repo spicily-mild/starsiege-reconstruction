@@ -1,0 +1,140 @@
+[
+ {
+  "tag": "b2",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/gfx/code/gOGLTx.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/b2.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x62bc50-0x62fa04",
+    "name": "summary",
+    "verdict": "42 of 42 exact",
+    "note": "port_file prints 'WHOLE gOGLTx _TEXT 62bc50 _DATA 7024b8'. All 42 functions are EXACT, including getNextPow2, the TextureCache and HandleCache functions, and the 12 dump/refresh functions. _DATA is 0x110 bytes (0x7024b8-0x7025c8), and gOGLFn's data starts right after it. The Vector<DynamicCacheEntry> template functions at 0x62fa04-0x62fae8 are communals, which port_file does not list; only a relink checks them. Nothing was relinked: check_state is not allowed in this run."
+   }
+  ],
+  "leads": "BLOCKER for the swap, in gOGLFn.cpp (already swapped). gOGLFn.cpp line 1287 has `g_lmDownloadBytes = 0;` in Draw3dBegin. Retail 1.000 has no g_lmDownloadBytes: 0x631e37 writes 0x7024d8, which is g_oglEntriesTouched (incremented in HandleCache::touch 0x62cdc8, and gfxPlugin's \"$OpenGL::ET\" points to it). The fix: change line 1287 to `g_oglEntriesTouched = 0;`, drop the wrong comment on line 1288 (\"no g_oglEntriesTouched = 0\"), and drop the unused externs g_lmDownloadBytes, g_oglFrameKeyAccum, g_oglFrameKeyNum and g_oglAverageFrameKey. The bytes stay the same. Without this change, the gOGLTx swap leaves g_lmDownloadBytes unresolved at link time, so swap both files together.\n\nHEADER CHANGE for recon/include/gOGLTx.h. It is shared with swapped gOGLSfc, gOGLFn and itrrender, so I did not edit it. None of these changes affects the class layout or any inline function those files use. The changes:\n(1) `GLuint chooseDynamicName(GFXBitmap::CacheInfo& in_rCacheInfo);` with no arena parameter. Retail 0x62c164 reads only edx, and its callers 0x62c3f7 and 0x62c71b load only edx.\n(2) Add two private members: `void dumpOGLTexturePaletted(const GFXBitmap*, bool transparent, const bool clamp);` (retail 0x62ed68) and `void refreshOGLTexturePaletted(const GFXBitmap*, const bool clamp);` (retail 0x62f030).\n(3) Replace sm_pEdgeClampString with `static char const* const sm_pPalettedTextureExtString;` and `sm_pSharedPaletteExtString;` (data 0x7024e8 and 0x7024ec, declared between SGI and PackedPixels). Replace csm_sizeIndices[6] and csm_cacheDSize[6] with one `static const UInt32` for the 0x1000 entry count (data 0x7024f8, used as an immediate in the ctor at 0x62bdc3 and in flushCache at 0x62c85a).\n(4) Optionally add `bool supportsPalettedTextures() const { return m_glColorTableEXT != NULL; }`; the setne/and/test at 0x62c34b comes from an inline bool. Drop the dumpOGLTextureNormalDyn, dumpOGLTexturePackedDyn, getArena and getEntryArena declarations; retail 1.000 has none of them.\nUntil the header changes, the .cpp works around it: two #define macros around the #include of gOGLTx.h (chooseDynamicName and dumpOGLLightmapPacked), plus namespace-scope `extern` definitions of the two strings and the count. After the header change, remove the macros and make those three members of TextureCache. The data order and bytes stay the same.\n\nOTHER:\n- After the swap, gfxPlugin's extern names still resolve: g_prefOGLAlwaysRGBA, Use32BitTex, NoPalettedTex, NoPackedTex, NoMipmapping, g_texDownloadThisFrame, g_lmDownloadThisFrame, g_oglEntriesTouched and g_handleSearchLen are all defined in this file.\n- Dynamix's June 1999 MSVC build of gOGLTx is LATER than retail 1.000: it has the six-arena cache of the Tribes file. It helped only with local names (rVector, rCEntry, tempNameVector).\n- Run check_state --m4/--full with the swaps line and the gOGLFn fix together.",
+  "swaps_lines": [
+   "recon/gfx/code/gOGLTx.cpp 62bc50 7024b8"
+  ],
+  "new_headers": [],
+  "differences": [
+   "Surface::TextureCache (class) | 0x62bcd4 | one dynamic cache of 0x1000 16-byte entries (vector at 0x70, sentries at 0x80/0x90/0xa0), no frame key in the entry; cacheDefined0 of a dynamic CacheInfo holds the entry's address | six arenas (csm_sizeIndices/csm_cacheDSize) with free/in-use sentries per arena, a frameKey per entry, cacheDefined0 = arena<<16 | index",
+   "Surface::TextureCache::TextureCache | 0x62bcd4 | no glGenTextures or dummy glTexImage2D per entry (entries get pPrev=pNext=0, wrapNumber=1, texName=0, then they are linked); memsets m_glColorTableEXT; no m_supportsEdgeClamp | makes one texture name per entry and downloads dummy data in the formats chosen by g_prefOGLUse32BitTex/NoPackedTex",
+   "Surface::TextureCache::~TextureCache | 0x62bea8 | no collecting and glDeleteTextures of the dynamic names | collects every dynamic texName into a vector and deletes them",
+   "Surface::TextureCache::determineExtensions | 0x62bf5c | GL_EXT_paletted_texture present: gets glColorTableEXT with wglGetProcAddress into [this+0x18]; no edge clamp test | tests GL_EXT_texture_edge_clamp into m_supportsEdgeClamp",
+   "Surface::TextureCache::chooseDynamicName | 0x62c164 | no arena parameter; a reused LRU entry has glDeleteTextures and texName=0, then glGenTextures for every chosen entry; no frame-key statistics | arena parameter, names made in the ctor, g_oglFrameKeyAccum/Num statistics",
+   "Surface::TextureCache::cacheBitmap | 0x62c34b | paletted path first: if glColorTableEXT exists and g_prefOGLNoPalettedTex is false, dumpOGLTexturePaletted; callback textures use dumpOGLTextureNormal/Packed/Paletted (no Dyn forms), no arena | no paletted path; callback textures use getArena and the Dyn dump forms",
+   "Surface::TextureCache::refreshBitmap | 0x62c4b4 | paletted path (refreshOGLTexturePaletted) as in cacheBitmap | no paletted path",
+   "Surface::TextureCache::isCurrent / isCurrentLM | 0x62c5b0 | defined after refreshBitmap | defined after isFromCurrentRoundLM",
+   "Surface::TextureCache::setTexture / setLightmap | 0x62c5d0 | touchEntryIfNecessary after the compare with m_currentTexName (on both returns) | touchEntryIfNecessary before the compare",
+   "Surface::TextureCache::cacheLightmap | 0x62c6f8 | chooseDynamicName(info) without arena or size computation | computes realX/realY and getArena(max(getNextPow2...))",
+   "Surface::TextureCache::flushCache | 0x62c838 | names of the in-use dynamic entries collected into a Vector<GLuint>(0x1000), texName=0, then glDeleteTextures; one list | six lists, names kept",
+   "dumpOGLTextureNormal/Alpha/Transparent | 0x62d25c | levels downloaded only when detailLevels > 1 or flag 0x7024bc is set, otherwise only level 0 is translated and nothing is downloaded; 16-bit defaults GL_RGB5 (normal) and GL_RGBA4 (alpha, transparent); no edge clamp | every level downloaded; GL_RGB / GL_RGBA defaults; GL_CLAMP_TO_EDGE when supported",
+   "refreshOGLTextureNormal/Alpha/Transparent | 0x62e0d4 | the same code as the dump functions (glTexImage2D of the whole texture) | glTexSubImage2D refresh",
+   "dumpOGLTextureNormalDyn / dumpOGLTexturePackedDyn | - | absent in retail 1.000 | present",
+   "dumpOGLLightmap | 0x62def0 | padded to powers of two, glTexImage2D (only when 0x7024bc is set) with RGBA8/RGBA4/RGB8/RGB5 | glTexSubImage2D of realSizeX x realSizeY, Int32 vs UInt32 y",
+   "dumpOGLLightmapPacked | 0x62f8b4 | padded to powers of two, glTexImage2D GL_RGBA4 / GL_UNSIGNED_SHORT_4_4_4_4, color rotated ((c&0xfff)<<4 | c>>12) | 5551 rebuild and glTexSubImage2D (the 4444 form is commented out in Tribes)",
+   "dumpOGLTexturePaletted / refreshOGLTexturePaletted | 0x62ed68 | present: COLOR_INDEX8_EXT download (memcpy into the translation buffer when not pow2) and glColorTableEXT of data/dataTransparent | absent",
+   "gOGLTx _DATA | 0x7024b8 | six bools AlwaysRGBA, Use32BitTex, NoPalettedTex(=1), NoPackedTex, 0x7024bc(=1), NoMipmapping; no g_oglFrameKeyAccum/Num/AverageFrameKey, g_totalNumBytes or g_lmDownloadBytes; strings for paletted and shared palette, no edge clamp; a 0x1000 constant at 0x7024f8 | frame-key statistics, g_totalNumBytes, g_lmDownloadBytes, edge clamp string, csm_sizeIndices/csm_cacheDSize arrays"
+  ],
+  "guesses": [
+   "g_prefOGLBuildMipmaps (0x7024bc, default true, gates glTexImage2D in the dump functions; gfxPlugin's $pref::OpenGL::DontBuildMipMaps points to g_dummy in 1.000), confidence 30",
+   "dumpOGLTexturePaletted (0x62ed68) and refreshOGLTexturePaletted (0x62f030), confidence 50",
+   "sm_pPalettedTextureExtString / sm_pSharedPaletteExtString (0x7024e8/0x7024ec), confidence 40",
+   "csm_numDynamicEntries (0x7024f8 = 0x1000), confidence 30",
+   "supportsPalettedTextures (file-level inline helper; the 1999 one was probably a member inline), confidence 40",
+   "g_prefOGLNoPalettedTex (0x7024ba): the name gfxPlugin.cpp already uses, confidence 60"
+  ]
+ },
+ {
+  "tag": "b3",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/FearDynamicDataPlugin.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/b3.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x550f50",
+    "name": "DynamicDataPlugin::readObject (its object span also holds the file static readObjectData 0x550f8c)",
+    "verdict": "DIFF",
+    "note": "Same size as retail (548 B, 96.7%). The only difference is register choice in readObjectData's string case: retail keeps str in ebx and buf in edi, this copy the other way round, first at +0xe5. The void* temporary dptr is what brought the size right. Tried without success: declaration order, case scope versus function scope for str, buf and dptr, char** versus const char**, separate buf locals per branch, chained assignment, statement order, an inline helper. Stop rule reached."
+   },
+   {
+    "addr": "-",
+    "name": "summary",
+    "verdict": "13 of 14 exact",
+    "note": "EXACT: ctor 0x54f25c, dtor 0x54f2a0, init 0x54f320, consoleCallback 0x5500c0, registerClassBegin 0x550760, registerClassEnd 0x55085c, registerData 0x550930, declareDataBlock 0x5509a0, getDataField 0x5509e0, setDataField 0x550b88, writeObject 0x550d94, writeClassType 0x551174, readClassType 0x551200. The readClassType span also covers the static readClassObjects 0x551338 and the 13 get/set data-type statics 0x551468-0x55173b, all exact. _DATA is whole at 0x6e74f0. _TEXT is NO only because of readObjectData."
+   }
+  ],
+  "leads": "The 1999 file is a Starsiege rewrite on the Tribes skeleton: class DynamicDataPlugin (RTTI, vtable 0x6e82ec, 40 B), file 0x54f25c-0x55173b plus template/COMDAT tail. Its start is the constructor 0x54f25c, not 0x54f2a0 as the brief said. It is not WHOLE: the only blocker is readObjectData (register choice, stop rule). Since the bytes are not whole, port_file proposes no swaps line. The other 13 functions plus _DATA 0x6e74f0 can go in as partial pieces.\n\n1) Header lead, recon/include/SaveGame.h, struct DatRegistry (retail 0x74c064). Add the members this file calls by address. They are free functions in this copy now (datRegistry_find, datRegistry_createBlock, datRegistry_newObject); the register convention gives the same bytes.\n   - DynDataObject *find(const char *name) at 0x551e00.\n   - void createBlock(const char *name, int type, void *pluginClass) at 0x551d5c.\n   - DynDataObject *newObject(int type) at 0x551b74.\n   - DatEntry.id is really the object's name (StringTableEntry). writeClassType 0x551174 passes list[i].first to writeString and to writeObject(name), so it should be renamed and retyped.\n   - The block object needs a declaration (DynDataObject in this .cpp, names guessed 0.4): +0 bool (cleared by setDataField, set by the stream reader), +4 int type (dbmClass), +8 DataBlockClass *pluginClass.\n\n2) Retail 0x55173c-0x551b74 is not in this object's _TEXT. It holds:\n   - Vector<DynamicDataPlugin::Field> ~Vector 0x55173c, Vector(short) 0x55176c, resize 0x551788. The object emits these as COMDATs; funcdiff cannot see them.\n   - RTTI data 0x551824.\n   - CMDDataManager thunks 0x551894/0x55189c/0x5518a4.\n   - Header inline functions 0x551950-0x551a3f (fld [edx+0x154], Timer).\n   - DatRegistry ctor 0x551a44, dtor 0x551a70, deleteList 0x551aac, forgetList 0x551b0c, 0x551b5c.\n\n   This suggests that in 1999 the DatRegistry class (ctor, dtor, deleteList, forgetList) was inline in a header this file includes. The relink placement of these COMDATs needs the lead's check.\n\n3) _DATA starts with \".dtb\", \".dtf\", \".sae\": unreferenced default-argument literals from grdBlock.h, grdFile.h and simAction.h. So the file includes grdFile.h and simAction.h. With them the _DATA matched whole at 0x6e74f0.\n\n4) Guesses are marked in the file: names of the file statics readObjectData and readClassObjects (0x551338, no callers found); readClassType's name buffer char[260] (the frame is 4 B larger than char[256], or one unused local); curRanking; dynDataVersion.\n\n5) In Weapon/SimManager terms nothing else is needed: manager->findObject(name) compiles to retail's virtual call [ecx+0x6c] with the Tribes simBase.h.",
+  "differences": [
+   "DynamicDataPlugin (class) | 0x54f25c | class DynamicDataPlugin (RTTI, init prints \"DynamicDataPlugin\"), 40 B: SimConsolePlugin, CMDDataManager, Vector<Field> tempFields +0x10, curClass +0x20, curRanking +0x24; the class list is a file static 0x6e74f4 | FearDynamicDataPlugin with members classes, curClass, objectExportText",
+   "DynamicDataPlugin::~DynamicDataPlugin | 0x54f2a0 | frees the static class list and curClass only | also deletes the objectExportText lines",
+   "DynamicDataPlugin::init | 0x54f320 | 22 commands with ids 0-14 and 16-22 (dynDataWriteObject ... FlushPilots); the 7 core data types only (String, CaseString, Int, Float, Bool, Point3F, ColorF); then initPersistFields; then the Starsiege classes ScanXEntry, EncyclopediaEntry, MissionBriefObjective, MissionBriefInfo, DropPoint, Pilot, Campaign, TrainingMission, IRCChannel | setMaterialProperty, exportObjectToScript, setInstantGroup, flushExportText, addExportText; Tribes data types and datablock classes",
+   "DynamicDataPlugin::consoleCallback | 0x5500c0 | dynData/scanX/Encyclopedia/MissionBrief/Campaign/Game/FlushPilots commands; GameSave (19) comes before GameLoad (18) in source order | export-object and instant-group commands",
+   "DynamicDataPlugin::registerClassBegin | 0x550760 | no AssertFatal; resets curRanking to -1 and raises it to the superclass fields' highest ranking | AssertFatal checks, no ranking",
+   "DynamicDataPlugin::registerClassEnd | 0x55085c | also sets each empty slot's ranking to -1 | sets only fieldName = NULL",
+   "DynamicDataPlugin::registerData | 0x550930 | Field gets a 5th member, ranking = ++curRanking (20 B entries) | Field of 4 members",
+   "DynamicDataPlugin::declareDataBlock | 0x5509a0 | finds the class, then datRegistry createBlock(objectName, dbmClass, cls) (0x551d5c) | DataBlockManager lookup with 'already declared' warning, dbm->createBlock",
+   "DynamicDataPlugin::getDataField | 0x5509e0 | builds the field name first (char[512] buffer); looks up the SimObject only when objectName is non-NULL; datRegistry find; prints 'Could not locate object: %s' and 'object: \"%s\" does not have a field: \"%s\"' | static char buf[256]; DataBlockManager; 'No such field: %s in block type %s'",
+   "DynamicDataPlugin::setDataField | 0x550b88 | char[512] field buffer; datRegistry find with message; prints a missing-field message; clears byte +0 of the block before setting | char[256]; DataBlockManager; curObject field list branch",
+   "DynamicDataPlugin::writeObject/readObject/writeClassType/readClassType | 0x550d94-0x551337 | stream write/read of a block's fields in ranking order; class-type files with version 2 (0x6e74f0) | not in Tribes (beginObject/endObject/isIdent/exportObject instead, absent in retail 1.000)",
+   "readClassObjects (static) | 0x551338 | reads a class-type stream into new owned objects appended to a Vector; nothing calls it | not in Tribes",
+   "returnBuffer | 0x74bc64 | static char[1024] | static char returnBuffer[4096]",
+   "setDataTypeString | 0x55146c | stringTable.insert(argv[0], true) (case-sensitive, like CaseString) | stringTable.insert(argv[0])",
+   "ResourceTypeMissionScript, setMaterialProperty, matTypeNames | - | absent in retail 1.000 (no .mis/.dsc/.mac resource types and no material property command in this file) | present"
+  ],
+  "guesses": [
+   "DynamicDataPlugin::curRanking (+0x24), 0.5",
+   "Field::ranking (5th Field member), 0.5",
+   "dynDataVersion (static int 0x6e74f0 = 2), 0.4",
+   "DynDataObject {owned +0, type +4, pluginClass +8}, 0.4",
+   "datRegistry_find 0x551e00 / datRegistry_createBlock 0x551d5c / datRegistry_newObject 0x551b74, 0.4",
+   "readObjectData (static 0x550f8c), 0.4",
+   "readClassObjects (static 0x551338), 0.3",
+   "writeObject/readObject/writeClassType/readClassType names (from the dynData* commands), 0.6",
+   "scanXLoad/scanXWrite/scanXFlush/scanXEcho 0x52c550/0x52c86c/0x52cb48/0x52cb8c, encyclopediaLoad/Write/Flush/Echo 0x55204c/0x55234c/0x552608/0x55264c, missionBriefLoad/Flush/Echo 0x5529fc/0x552b34/0x552c48, 0.5",
+   "readClassType's name buffer char[260] (frame +4 B; could be one more unused local), 0.3"
+  ],
+  "new_headers": [],
+  "swaps_lines": []
+ },
+ {
+  "tag": "b4",
+  "files": [
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/simobjects/code/soundFX.cpp",
+   "/home/olli/claude/transfer/linux_kit/starsiege/recon/include/soundFX.h",
+   "/home/olli/claude/transfer/linux_kit/starsiege/work/uc/b4.txt"
+  ],
+  "compiles": true,
+  "functions": [
+   {
+    "addr": "0x5add34",
+    "name": "soundFX.cpp (summary)",
+    "verdict": "57 of 57 exact",
+    "note": "All 57 functions EXACT/CALLS; port_file prints WHOLE soundFX _TEXT 5add34 _DATA 6f52bc. CALLS (5): close 0x5ae630, play x4 0x5af350/0x5af408/0x5af4d8/0x5af5d0 (in-TU rel32 call distances only). The 0x5afd08-0x5aff20 tail is communals (TaggedClass etc.), not in the object's _TEXT. soundFXBuffer and soundFXPlugin rebuilt with the new header copy: still WHOLE at their swapped addresses."
+   }
+  ],
+  "swaps_lines": [
+   "recon/simobjects/code/soundFX.cpp 5add34 6f52bc"
+  ],
+  "new_headers": [
+   "recon/include/soundFX.h: a copy of tribes/darkstar/SimObjects/Inc/soundFX.h with one change: Sfx::Manager gets the non-virtual member `float getVolume();` (retail 1.000, 0x5af7c8, called by ShellMusic 0x55ae76). Layout unchanged. This is a new member, not a layout change, so it stretches the brief's rule for new header copies. There was no other way to define the function. soundFXBuffer.cpp and soundFXPlugin.cpp still compile WHOLE with it."
+  ],
+  "differences": [
+   "Sfx::convertFromLinear | 0x5afa68 | defined after Manager::setMasterVolume (0x5afa2c), just before the SoundEvent functions | defined first in the file, before Manager::threadProcess",
+   "Sfx::Manager::getVolume | 0x5af7c8 | an extra member between setVolume and setPan: lock, v = selectedBuffer ? selectedBuffer->volume (+0xb0) : 0, unlock, return v; called by ShellMusic 0x55ae76 | absent",
+   "Sfx::SoundEvent::pack | 0x5afad4 | writeSignedFloat(pt.x/y/z * [0x6f53a4], 24), where 0x6f53a4 = 1/65536 is set by the file's static initialiser (0x5afcf1) | writeSignedFloat(pt.x/y/z, 24), no scale",
+   "Sfx::SoundEvent::unpack | 0x5afbb4 | pt.x/y/z = readSignedFloat(24) * [0x6f53a0] (65536.0f, an initialised file static) | pt.x/y/z = readSignedFloat(24), no scale",
+   "soundFX.cpp file statics | 0x6f53a0/0x6f53a4 | two non-const float statics after the SoundEvent persistent tag object: 65536.0f and 1.0f/that (runtime init) | absent"
+  ],
+  "guesses": [
+   "Sfx::Manager::getVolume (0x5af7c8): name guessed, confidence 0.6. It mirrors setVolume and SoundBuffer::getVolume.",
+   "sfxEventRange / sfxEventInvRange (0x6f53a0 / 0x6f53a4): names guessed, confidence 0.4."
+  ],
+  "leads": "[\"soundFX is WHOLE and ready to swap: add `recon/simobjects/code/soundFX.cpp 5add34 6f52bc` to tools/swaps.txt, then run check_state --full. The new private header recon/include/soundFX.h must be committed with it (recon repo; it is untracked now, like soundFX.cpp). Every swapped file that includes soundFX.h now picks up the recon copy. Only a non-virtual member was added, so their code should not change, but check_state --full is the gate. I rebuilt only soundFXBuffer and soundFXPlugin (both still WHOLE). Not rebuilt with the new header: simExplosion, simExplosionCloud, simFire, simSmoke, SimPartDebris, simdebris, simSoundSequence, fearGuiSmacker. The June 1999 MSVC debug build has no soundFX/Sfx objects (msvc1999_check names found 0), so that build gives no evidence for this file. ShellMusic (Starsiege-only, the caller at 0x55ae76) can now call Sfx::Manager::getVolume() by name.\"]"
+ }
+]

@@ -14,11 +14,11 @@ void OptionsDelegate::loadSoundSystems()
    Control *combo = canvas->getContentControl()->findControlWithTag(0x1fd8c);
    TextList_g *list = ((ComboBox_g *) combo)->getArrayCtrl();
    list->addEntry(SimTagDictionary::getString(manager, 0x1fc21));
-   SoundManager_g *sound = (SoundManager_g *) lookupObject(manager, 0x15);
+   Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    bool wasOpen = false;
    if (sound)
    {
-      wasOpen = soundOpenCount != 0;
+      wasOpen = Sfx::Base::pDirectSound != 0;
       if (!wasOpen)
          sound->open();
       for (int i = 0; i < 4; i++)
@@ -47,7 +47,7 @@ void OptionsDelegate::saveSoundSystem()
    static const char *prefs[4] = { "$pref::useDSound", "$pref::useDSound3D", "$pref::useAureal3D", "$pref::useLive3D" };
    int i;
    TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
-   SoundManager_g *sound = (SoundManager_g *) lookupObject(manager, 0x15);
+   Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    if (sound)
    {
       sound->close();

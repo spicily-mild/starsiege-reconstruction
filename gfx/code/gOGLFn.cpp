@@ -30,13 +30,9 @@
 
 extern UInt32 g_texDownloadThisFrame;
 extern UInt32 g_lmDownloadThisFrame;
-extern UInt32 g_lmDownloadBytes;
 extern UInt32 g_oglFrameKey;
 extern UInt32 g_oglEntriesTouched;
 
-extern UInt32 g_oglFrameKeyAccum;
-extern UInt32 g_oglFrameKeyNum;
-extern float  g_oglAverageFrameKey;
 
 // retail 1.000: no g_prefOGLNoAddFade (no "NoAddFade" string; the _DATA at 0x7025c8 starts with the haze initialiser)
 
@@ -1284,8 +1280,7 @@ Draw3dBegin(GFXSurface* io_pSurface)
 
    g_texDownloadThisFrame = 0;
    g_lmDownloadThisFrame  = 0;
-   g_lmDownloadBytes      = 0;
-   // retail 1.000 (0x631d7c): no g_oglEntriesTouched = 0
+   g_oglEntriesTouched    = 0;   // retail 1.000 (0x631e37 writes 0x7024d8 = g_oglEntriesTouched, gOGLTx.cpp; no g_lmDownloadBytes in 1.000)
    g_oglFrameKey++;
 
    glEnable(GL_CULL_FACE);

@@ -146,13 +146,21 @@ extern void measureCpuSpeed(float *mhz, UInt32 *ticks, int a, bool *ok);   // 0x
 extern void stopShellMusic();           // 0x55ac80
 extern void startShellMusic();          // 0x55ac00
 extern void applyMusicSetting();        // 0x55acd4
-struct SoundManager_g                   // the sound manager (simulation object 0x15; RTTI name unknown; GUESS)
-{
-   bool query(int what);                // 0x5ae134
-   void open();                         // 0x5ae470
-   void close();                        // 0x5ae630
-};
-extern int soundOpenCount;              // 0x6f52d4 (non-zero while the sound manager is open; GUESS)
+namespace Sfx                           // the sound manager (simulation object 0x15) = Sfx::Manager of soundFX.cpp (swapped 2026-11-24):
+{                                       // declared here only by name (Borland mangles no return type), soundFX.h is not included
+   class Manager
+   {
+   public:
+      bool query(int what);             // 0x5ae134
+      bool open();                      // 0x5ae470
+      bool close();                     // 0x5ae630
+   };
+   class Base
+   {
+   public:
+      static void *pDirectSound;        // 0x6f52d4 (soundFX.cpp data +0x18; non-null while the manager is open)
+   };
+}
 inline SimObject *lookupObject(SimManager *mgr, int id)   // a helper like Tribes' findObject template (no dynamic_cast in retail)
 {
    return mgr->findObject(id);
