@@ -1,8 +1,8 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 36th session: R-050 read, V12 tree; snowfall, ScrollCtrl parts; 613 files).**
+**State (2026-11-24, 37th session: A-011 readers fixed; R-050 picks reviewed, no names; 613 files).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off. Verified:
-`tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed, bundled.
-This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
+`tools/check_state --full`: ALL CHECKS PASSED, 613 files (2026-11-24 15:15), identical to retail outside `.reloc`. Both repos committed, bundled.
+This session (PROGRESS_LOG): A-011 answered (iso_bin UCS-2 names, iscab header-only cabs; exported); 355 R-050 picks + beta discs reviewed: nothing for names (DirectX: SDK headers in the Tribes tree name COM slots only; not a names lead).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -11,7 +11,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 612 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 09:43, 613 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-24 10:09, 613 swapped files): PASS, identical outside .reloc
 - from source: 613 files: 1385003 B = 49.92% of game code, 195141 B = 46.59% of game data from source
 - status table: functions: functional 68, lib 701, matching 8074, unstarted 6021
 - status table: BYTES matching: 1385852 of 2774280 reconstructable (49.954%); libraries (linked from the original .lib) 54008 B excluded

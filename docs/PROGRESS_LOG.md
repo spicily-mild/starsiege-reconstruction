@@ -4440,3 +4440,10 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `SM_PDOG.VOL`); 21 script names absent from the 1.000 install's volumes come from the French 1.003 `scripts.vol` (editor scripts)
   and Beta Disk 1. Beta `RBDGFX.DLL`s carry the 1998 Borland runtime banner like the pre-release exes (TOOLCHAIN.md, known). Small
   history: Oct 7 beta `IRCConnect.dlg` ("CHAT OPTIONS") became retail `IRCOptions.dlg`.
+- **Owner question, DirectX as a names lead (answered, no work):** retail imports `DirectSoundCreate`; DirectDraw and DirectInput are
+  loaded by name (`DDRAW.DLL`, `DirectDrawCreate`, `dInput.dll`, `DirectInputCreateA`); calls go through COM slots. The SDK headers of
+  the build are in `tribes/darkstar/DirectX/inc/` (ddraw.h, d3d.h, dsound.h, dinput.h, dplay.h): they name the slots (Lock, Blt,
+  Flip) and type the interface members, a help for sound/input/video wrappers, not a source of Starsiege names. The runtime source
+  was never published (only in leaked Windows trees: not to be used).
+- Session review (37th): 74 requests, context 102k average, 151k at most; largest reads: the archive's answers.md section whole
+  (11.8 kB: read progress sections by `grep -n` + a short `sed` range) and an unfiltered member listing (7 kB).
