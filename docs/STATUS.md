@@ -27,7 +27,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **START HERE: Stage 2 of the owner's opted-in run (2026-11-24; plan `recon/notes/lanes_proposal_2026-11-24.md`), five at once, skill `parallel-run`:**
 FearDynamicDataPlugin (laneD: ends near 0x551b74, much less than 17.4 KB: bounds first), gOGLTx (0x62bc50-0x62fae8, ~16 KB), soundFX (from 0x5add34, with Sfx::Manager),
 Projectile, Turret. Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
-Lane A leftovers: vehCust p4b and glidesfc 0x626600 need the cut with P = L (whole _DATA out of code order, ~20 lines); simCameraOrbit merged part moved +456 at 0x404dec (cause open). Lane D: 39 June-1999 name pairs to check and apply. Lead: brief, gate, commit by path, re-check claims.
+Lane A leftovers: vehCust p4b and glidesfc 0x626600 need the cut with P = L (whole _DATA out of code order, ~20 lines); simCameraOrbit merged part moved +456 at 0x404dec (cause open). Lane D: 39 June-1999 name pairs to check and apply. Lead: gate, commit by path, re-check claims.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
