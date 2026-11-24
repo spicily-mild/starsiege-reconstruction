@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 42nd session: 646 files, 53.46% bytes matching, ALL CHECKS PASSED).** FearDynamicDataPlugin in as partial files p1/p2
-(readObject 0x550f50 left delinked); harness: O3b trailing cut, vtable pin `@DynamicDataPlugin@3` (DELINK.md). gOGLTx.h header leads open (macros in gOGLTx.cpp).
+(readObject 0x550f50 left delinked); harness: O3b trailing cut, vtable pin `@DynamicDataPlugin@3` (DELINK.md). 43rd: gOGLTx.h header leads applied, the gOGLTx.cpp macros are gone (no byte change).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -23,8 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** gOGLTx.h header leads
-(remove the gOGLTx.cpp macros), header requests in blockers.csv (WeaponArray::fire order, ESShapeInstance twice). A next multi-agent run only on the owner's words in that session.
+**START HERE:** header requests in blockers.csv (WeaponArray::fire order, ESShapeInstance twice). A next multi-agent run only on the owner's words in that session.
 Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b and glidesfc 0x626600 need the cut with P = L (whole _DATA out of code order, ~20 lines); simCameraOrbit merged part moved +456 at 0x404dec (cause open). Lane D: 39 June-1999 name pairs to check and apply. Lead: gate, commit by path, re-check claims.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

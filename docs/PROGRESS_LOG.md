@@ -4620,3 +4620,9 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   PASSED: 646 files, 1,483,076 B matching (53.458%).
 - Session review: 55 requests, context 97k on average (135k at most), reading it again 59% of the cost; session_start.py again ran twice (17% of
   tool output: the first run was cut with `| tail -40`). Habit: write it to `work/session_start.log` once and grep it (as noted 40th session).
+
+## 2026-11-24 forty-third session: gOGLTx.h header leads (646 files, 53.458%, no byte change)
+- recon/include/gOGLTx.h: chooseDynamicName without arena (0x62c164), dumpOGLTexturePaletted/refreshOGLTexturePaletted members
+  (0x62ed68, 0x62f030), sm_pPalettedTextureExtString/sm_pSharedPaletteExtString and csm_numDynamicEntries as static members (0x7024e8,
+  0x7024ec, 0x7024f8), supportsPalettedTextures() inline; Dyn, getArena, getEntryArena, edge clamp and six-arena tables dropped. Names are
+  guesses (confidence 40-50). gOGLTx.cpp macros and namespace-scope workarounds removed. check_state --full ALL CHECKS PASSED.
