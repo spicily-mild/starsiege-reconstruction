@@ -4431,3 +4431,12 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `image-picks.py` matches the cue's `TRIBES.BIN` to the member `TRIBES.bin` case-sensitively; `iso_bin.py` reads that track (711
   files, 286.6 MB). Gate: old and new list a normal image byte-identically; two cabinets with data give the same 376 and 757 files.
   Both on the export list again (exchange check OK).
+- **R-050 picks (355, `from_archive/picks/r050/`) and the discs A-011 opened, reviewed for reconstruction value: nothing for the names
+  or the byte match.** New probe `scripts/probes/image_new_files.py` (every file of an image against holdings, builds and picks; gate:
+  Sep 18 `RBSTARSI.EXE` = `builds/Starsiege_0183_19980918.exe`); table `tables/r050_beta_image_files.tsv` (8 archive.org beta images).
+  Every beta game exe is held (Aug 26 installer: ATR2 and the Aug 3 server, already in `data/extract/pc_19980826`); the French and
+  German discs' `Starsiege.exe` is 1.003 (`6063265a...`, held). Not held are only setup programs, DirectX, Smacker, RemapSkins,
+  data. Picks: 306 volumes, 33,113 members, all game data or scripts (25 more are Earthsiege 2 `VOLN` volumes and one empty 24 B
+  `SM_PDOG.VOL`); 21 script names absent from the 1.000 install's volumes come from the French 1.003 `scripts.vol` (editor scripts)
+  and Beta Disk 1. Beta `RBDGFX.DLL`s carry the 1998 Borland runtime banner like the pre-release exes (TOOLCHAIN.md, known). Small
+  history: Oct 7 beta `IRCConnect.dlg` ("CHAT OPTIONS") became retail `IRCOptions.dlg`.

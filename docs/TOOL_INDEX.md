@@ -193,6 +193,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
+- `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
 - `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner
 - `msvc1999_gate.py`: msvc1999_gate.py - gates of scripts/msvc1999.py against the Tribes headers (tribes/ is read, never written).
 - `msvc1999_vs_tree.py`: msvc1999_vs_tree.py - the June 1999 MSVC build (tables/msvc1999_symbols.csv) against the Borland objects the project compiles from the Tribes tree (work/cov/all/*.obj, Borland OMF, mangled public names @Class@method$qqr...).
