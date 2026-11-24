@@ -1,5 +1,6 @@
 file,object,text_start,text_end,data_start,data_end,split_map_rows
 recon/program/code/simCameraOrbit_p1.cpp,simCameraOrbit_p1.obj,0x404968,0x404988,,,1
+recon/program/code/simCameraOrbit_p8.cpp,simCameraOrbit_p8.obj,0x404cc0,0x404dec,0x6b507c,0x6b5088,1
 recon/program/code/simCameraOrbit_p2.cpp,simCameraOrbit_p2.obj,0x405090,0x405174,,,1
 recon/program/code/simCameraOrbit_p3.cpp,simCameraOrbit_p3.obj,0x4053d4,0x4054ac,,,1
 recon/program/code/simCameraOrbit_p4.cpp,simCameraOrbit_p4.obj,0x4055c8,0x405610,,,1
@@ -55,12 +56,14 @@ recon/twins/int/code/Turret_446fc4.cpp,Turret_446fc4.obj,0x446fc4,0x446ff8,,,1
 recon/twins/int/code/J10I44cc30_44cc30.cpp,J10I44cc30_44cc30.obj,0x44cc30,0x44cc60,,,1
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp,ShapeGroupRep_44fb18.obj,0x44fb18,0x44fb40,,,1
 recon/program/code/staticShape_p1a.cpp,staticShape_p1a.obj,0x450408,0x4504cc,,,1
+recon/program/code/staticShape_p1h.cpp,staticShape_p1h.obj,0x4504cc,0x4507bc,0x6ba28c,0x6ba310,1
 recon/program/code/staticShape_p1b.cpp,staticShape_p1b.obj,0x4507bc,0x45082c,,,1
 recon/program/code/staticShape_p1c.cpp,staticShape_p1c.obj,0x450fbc,0x451100,,,1
 recon/program/code/staticShape_p1d.cpp,staticShape_p1d.obj,0x4513a8,0x451448,,,1
 recon/program/code/staticShape_p1e.cpp,staticShape_p1e.obj,0x45152c,0x451768,,,1
 recon/program/code/staticShape_p1g.cpp,staticShape_p1g.obj,0x451768,0x451aa8,,,1
 recon/program/code/staticShape_p1f.cpp,staticShape_p1f.obj,0x4522a4,0x4527d4,,,1
+recon/program/code/staticShape_p2c.cpp,staticShape_p2c.obj,0x4527d4,0x453da4,0x6ba3d8,0x6ba470,1
 recon/program/code/staticShape_p2a.cpp,staticShape_p2a.obj,0x453da4,0x454200,,,1
 recon/program/code/staticShape_p2b.cpp,staticShape_p2b.obj,0x454240,0x454a78,,,1
 recon/program/code/staticShape_p3a.cpp,staticShape_p3a.obj,0x454b74,0x4553b0,,,1
@@ -100,6 +103,7 @@ recon/program/code/vehicle_m4c.cpp,vehicle_m4c.obj,0x46d0c0,0x46d2b8,,,1
 recon/program/code/vehicle_m3a.cpp,vehicle_m3a.obj,0x46f0ac,0x46f0c8,,,1
 recon/program/code/vehicle_m3b.cpp,vehicle_m3b.obj,0x46f10c,0x46f244,,,1
 recon/program/code/vehicle_m3c.cpp,vehicle_m3c.obj,0x46fb34,0x46fca4,,,1
+recon/program/code/vehicle_m3d.cpp,vehicle_m3d.obj,0x46fe20,0x4701c4,0x6c5e98,0x6c5fdc,1
 recon/program/code/vehicle_m2d.cpp,vehicle_m2d.obj,0x471390,0x471520,,,1
 recon/program/code/vehicle_m2a.cpp,vehicle_m2a.obj,0x47170c,0x471854,,,1
 recon/program/code/vehicle_m2b.cpp,vehicle_m2b.obj,0x471ee4,0x471ef0,,,1
