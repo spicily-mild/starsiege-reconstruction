@@ -51,6 +51,13 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    table is not enough. (d) A remainder ("gaps", "other", "left") over 5 KB is broken down by its largest parts before a decision rests
    on it. (e) When the owner's knowledge of the game contradicts a figure, audit the figure first (2026-11-23: "the source code is well
    known to have little difference" against our "25 KB of Tribes files left": the figure was wrong, not the owner).
+7c. **Every workaround gets a row in `tables/workarounds.csv`** (owner, 2026-11-24: "When you say that workarounds are used, it implies
+   that maybe we got something wrong in our previous work ... later on we have a record of that"). A workaround is anything that makes a
+   file compile or match without the right fix: a macro around an #include, a cast to fit a prototype, a shadow header, a stand-in class
+   or view, a raw-offset read of a member, a kept alias. The row says what earlier work it may show to be wrong (`what_it_may_mean`).
+   When it is removed, the row stays with status `resolved`, the fix and the commit, so the record of what was wrong is kept. Agents
+   report their workarounds; the lead writes the rows. The first rows (2026-11-24) are from a keyword sweep of recon comments
+   (`workaround|stand-in|until .*header`) only: older workarounds named only in PROGRESS_LOG or blockers.csv are not in it yet (§4a).
 8. **End of a package:** `handoff` skill steps 2-6 (figures, STATUS, PROGRESS_LOG, commit both repos, `sh tools/backup_repos.sh`).
 
 ## 2. Facts that steer the open work (measured 2026-11-21, twentieth session; the second-tier and decision items from the eighteenth)
@@ -201,6 +208,9 @@ them, not only when cheap work is asked for. Mark new items when found.
 | IDA Free second opinion (owner's OK 2026-11-20; **shelved by the owner 2026-11-21**: do not run) | **needs the owner first:** IDA Free and its cloud decompiler need a My Hex-Rays account (Hex-Rays FAQ, 2026-11-20); the owner downloads the Linux `.run` installer into `data/tools/` and signs in. Then: install IDA Free, load retail 1.000, export the decompiler output for the functions that stopped at the stop rule (blockers.csv, DIFF lists of the class runs) and compare with Ghidra's; send only the retail 1.000 exe (no recon/, tribes/) | output stored under data/, a count of functions where it reads differently |
 | names for the AST node functions of `gram.cpp` (2026-11-24) | 73 functions at 0x5d2274-0x5d387c came into the relink with `gram.cpp` unnamed in `function_names_retail.csv`; the object's communal symbols name each one (`objdis.py work/m4/gram.obj`, the relink map gives the address). Check: every row of the range named; `apply_recon_names.py`. |  |
 | an UNPLACED file is diffed before it is judged (**multiplier**, 2026-11-24) | `port_file.py` printed "0 exact, UNPLACED" for `GRAM.CPP` and it was put back; `funcdiff.py OBJ SYM ADDR SIZE` with the address `match_status.csv` holds for the Tribes file showed 99.8%. `port_file.py` should try that address itself for an UNPLACED function (column `tu` = the Tribes path) and print the similarity. Also: `funcdiff.py` marks `mov dword ptr [X], 0xffffffff` as differing (the -1 is normalised as an address on one side only); a swaps line with an upper-case `.CPP` breaks the placement check. Gate: the 614 swapped files score as before. |  |
+
+- **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
+  "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
 
 ## 4. Noted, not packaged
 | item | what | when |
