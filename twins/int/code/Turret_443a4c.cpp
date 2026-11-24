@@ -5,27 +5,29 @@
 // 2026-11-21), declared here as a member of a stand-in so the call has the real mangled name.
 typedef int Int32;
 
-struct SimQuery_g { Int32 type; };
-struct Turret_g
+// 2026-11-24 (lead, after class run turret): the stand-in Turret_g became Turret, and the handlers take the query and return bool
+// (retail: each case is `call; ret`, the handler's bool passes through eax), so the calls carry the mangled names of turret_p.h
+// (0x443a2c onObjectTransformQuery, turret_p5c.cpp). The other three are unswapped; their names are GUESSES (0.3).
+class SimQuery { public: Int32 type; };
+struct Turret
 {
-   void onObjectTransformQuery_g();
-   void onCollisionImageQuery_g();
-   void onRenderQueryImage_g();
-   void onImageTransformQuery_g();
-   void processQuery(SimQuery_g *query);
+   bool onObjectTransformQuery(SimQuery *q);   // 0x443a2c, type 0x402
+   bool onCollisionImageQuery(SimQuery *q);    // 0x443b78, type 0x407
+   bool onRenderQueryImage(SimQuery *q);       // 0x443ac0, type 0x493
+   bool onImageTransformQuery(SimQuery *q);    // 0x443a88, type 0x494
+   bool processQuery(SimQuery *query);
 };
-class SimQuery;
 struct StaticShape { bool processQuery(SimQuery *query); };   // the real class is in staticShape_p.h (processQuery is virtual slot 9 there; the call here is direct, as in retail)
 
 // 0x443a4c
-void Turret_g::processQuery(SimQuery_g *query)
+bool Turret::processQuery(SimQuery *query)
 {
    switch (query->type)
    {
-   case 0x402: onObjectTransformQuery_g(); return;
-   case 0x407: onCollisionImageQuery_g(); return;
-   case 0x494: onImageTransformQuery_g(); return;
-   case 0x493: onRenderQueryImage_g(); return;
+   case 0x402: return onObjectTransformQuery(query);
+   case 0x407: return onCollisionImageQuery(query);
+   case 0x494: return onImageTransformQuery(query);
+   case 0x493: return onRenderQueryImage(query);
    }
-   ((StaticShape *)this)->processQuery((SimQuery *)query);
+   return ((StaticShape *)this)->processQuery(query);
 }
