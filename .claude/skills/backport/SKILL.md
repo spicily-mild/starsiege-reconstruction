@@ -53,6 +53,10 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    bases is compared; the count is checked for the first table only.
 3. For one differing function: `.venv/bin/python -I scripts/funcdiff.py work/m4/NAME.obj SYMBOL-SUBSTRING [-C N]`
    (aligned compiled | retail, only the differing hunks; a switch table is one `jumptable` line). Read the first difference:
+   - **an engine file (Core, DNet, Dgfx, Ml, Terrain, Ts3, Window, console): ask Dynamix's own June 1999 debug build first**
+     (`python3 -I scripts/probes/msvc1999_check.py locals data/tribes_initial_80988cf/darkstar/<Lib>/obj/.../FILE.obj FUNCTION`: the function's parameters and
+     locals with types; `type <Lib>/dm*.pdb CLASS`: the class with member names and offsets; `names ROOT WORD`: the signature). A local the tree lacks or has
+     commented out ("Altimor: unused") is the frame difference (persist `create`: `char mangledName[128]`); then read retail with those names.
    - `add esp, -N` differs, or only `[ebp - N]` operands: add `-s` (ignores stack slots, shows the real changes) and
      `--slots` (table of stack slots compiled vs retail: where the shift starts is where the 1999 function has one more,
      one fewer or a reordered local). `-S` also ignores which register is used.

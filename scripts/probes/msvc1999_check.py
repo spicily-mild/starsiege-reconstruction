@@ -8,6 +8,7 @@ usage (repo root, python3 -I):
   scripts/probes/msvc1999_check.py pdb PDB                    container and type stream summary (streams, version, records by leaf)
   scripts/probes/msvc1999_check.py type PDB CLASS [--methods] class layout from the PDB: size, bases, data members (offset, type, name)
   scripts/probes/msvc1999_check.py classes PDB [WORD]         defined classes/structs/unions/enums (name, size, member count)
+  scripts/probes/msvc1999_check.py locals OBJ WORD [PDB]      parameter and local variable names, types and frame offsets of the functions named like WORD
   scripts/probes/msvc1999_check.py sizes ROOT [--csv OUT]     every PDB class against the retail 1.000 RTTI size of the same class name
 Formats, as verified on these files (see the `pdb` output): PDB 2.00 "JG" container (header: page size at 0x2c, root stream size at
 0x34, 16-bit page numbers from 0x3c; root: stream count, then size pairs, then page lists); stream 2 = types, version 19961031, a
@@ -258,6 +259,44 @@ class Types:
                 if not prop & 0x80: out.append(('enum', nm, 0, fl, cnt))
         return out
 
+def debug_syms(obj_bytes):
+    """CodeView symbol records of every .debug$S section of a COFF object (the 1997 form: a 4-byte signature, then records of
+    WORD length, WORD kind). -> list of (kind, data) in file order; also the type server's PDB path from .debug$T."""
+    b = obj_bytes; m, ns, t, symp, nsym, opt, ch = struct.unpack_from('<HHIIIHH', b, 0); out = []; pdb = None
+    for i in range(ns):
+        sh = b[20 + opt + i * 40: 20 + opt + i * 40 + 40]; name = sh[:8].rstrip(b'\0'); size, ptr = struct.unpack_from('<II', sh, 16)
+        if name == b'.debug$T' and size > 12:
+            d = b[ptr:ptr + size]; ln, leaf = struct.unpack_from('<HH', d, 4)
+            if leaf == 0x0016: pdb = pname(d, 16)[0]
+        if name != b'.debug$S' or size < 8: continue
+        d = b[ptr:ptr + size]; o = 4
+        while o + 4 <= len(d):
+            ln, kind = struct.unpack_from('<HH', d, o)
+            if ln < 2: break
+            out.append((kind, d[o + 4:o + 2 + ln])); o += 2 + ln
+    return out, pdb
+
+def locals_of(obj, word, T):
+    """Parameters and locals of the functions whose name holds WORD: (function, [(kind, where, type, name)])."""
+    syms, pdb = debug_syms(open(obj, 'rb').read()); res = []; cur = None; kinds = collections.Counter(k for k, _ in syms)
+    for kind, d in syms:
+        if kind in (0x100a, 0x100b):          # S_LPROC32 / S_GPROC32: parent, end, next, length, dbg start, dbg end, type, offset, segment, flags, name
+            ln, ds, de, ti = struct.unpack_from('<IIII', d, 12); nm = pname(d, 35)[0]
+            cur = [nm, ln, T.name(ti) if T else '%#x' % ti, []] if word in nm else None
+            if cur: res.append(cur)
+        elif kind in (0x0204, 0x0205):        # the same with 16-bit type indices
+            ln, ds, de = struct.unpack_from('<III', d, 12); nm = pname(d, 33)[0]
+            cur = [nm, ln, '', []] if word in nm else None
+            if cur: res.append(cur)
+        elif cur is not None:
+            if kind == 0x1006:
+                off, ti = struct.unpack_from('<iI', d, 0); cur[3].append(('param' if off > 0 else 'local', '[ebp%+d]' % off, T.name(ti) if T else '', pname(d, 8)[0]))
+            elif kind == 0x1001:
+                ti, reg = struct.unpack_from('<IH', d, 0); cur[3].append(('register', 'reg %d' % reg, T.name(ti) if T else '', pname(d, 6)[0]))
+            elif kind == 0x1007:
+                ti, off, seg = struct.unpack_from('<IIH', d, 0); cur[3].append(('static', '', T.name(ti) if T else '', pname(d, 10)[0]))
+    return res, pdb, kinds
+
 ACC = {1: 'private', 2: 'protected', 3: 'public'}
 
 def load(pdb):
@@ -293,6 +332,22 @@ if __name__ == '__main__':
         hdr, st, T = load(a[1]); w = a[2] if len(a) > 2 else ''
         for kind, nm, size, fl, cnt in sorted(T.udts(), key=lambda r: r[1]):
             if w in nm: print('%-6s %6d B %4d fields  %s' % (kind, size, cnt, nm))
+    elif a[0] == 'locals' and len(a) >= 3:
+        # locals OBJ WORD [PDB]: parameters and local variables of the functions named like WORD, types from the object's type server PDB
+        obj = a[1]; _, pdbpath, _k = locals_of(obj, '\0', None); T = None
+        cand = a[3] if len(a) > 3 else None
+        if not cand and pdbpath:
+            base = pdbpath.replace('\\', '/').split('/')[-1].lower(); root = obj
+            while root and not os.path.isdir(os.path.join(root, 'darkstar')): root = os.path.dirname(root)
+            for dp, dn, fn in os.walk(root or '.'):
+                for f in fn:
+                    if f.lower() == base and not cand: cand = os.path.join(dp, f)
+        if cand: T = load(cand)[2]
+        res, pdbpath, kinds = locals_of(obj, a[2], T)
+        print('type server %s -> %s; symbol kinds: %s' % (pdbpath, cand, ', '.join('%#06x x%d' % kv for kv in sorted(kinds.items()))))
+        for nm, ln, ty, items in res:
+            print('%s   code %d B   %s' % (nm, ln, ty))
+            for k, where, t2, n2 in items: print('   %-8s %-12s %s  %s' % (k, where, t2, n2))
     elif a[0] == 'sizes':
         # every class/struct defined in the PDBs under ROOT against the retail 1.000 RTTI size of the class of the same name
         import csv, glob

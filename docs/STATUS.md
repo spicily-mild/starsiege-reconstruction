@@ -30,14 +30,14 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    (`SMACK.H` 3.2f, `RAD.H`, `SMACKW32.LIB`; Mesa 3.0 `gl.h` for gOGLTx: GL_RGBA8, SGIS names); the Smack struct is checked against it. R-049 done.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
-1a. **Multiplier: Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`). Lead's reader `scripts/probes/msvc1999_check.py type PDB CLASS`
-   prints a class with member names and offsets: 200 of 206 classes have retail's size (`tables/msvc1999_class_sizes.csv`). Agent tables `msvc1999_*`: check against it first.
+1a. **TOP MULTIPLIER (owner: do not underestimate it): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
+   `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `names`, `sizes` (200 of 206 classes =
+   retail's size). To do: check the agent's `msvc1999_*` tables; apply 980 names; types into Ghidra; line tables.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
-   netCSDelegate 31/39 exact (7.2 KB), persist 31/37, glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
+   netCSDelegate 31/39 exact (7.2 KB), persist 32/37 (leads in the log), glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
    not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
-   (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class; layouts stay retail's.
-   By bytes (`tribes_program_sweep.py --fork`, 116 of 205 files compile) only 1.4 KB matches; an offset-blind search is not built.
+   (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
    NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from SmackerCtrl; no Tribes relative), then the queue. GuiIRCListBox waits on onRender, ActionCoordinator's

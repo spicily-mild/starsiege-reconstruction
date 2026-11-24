@@ -4309,3 +4309,27 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   `g_glideVersion`, `GridBlock::buildCoverBitmap`/`getCoverBitmap` (+ member `m_pCoverBitmap` +0xe8), `g_pRendererName`, and the texture
   cache with `m_currFrameKey`, `m_supportsEdgeClamp`, `m_freeListSentrys`: the TREE form in every case. These were added between
   February and June 1999; for them the build is not nearer to retail. `convertClassName` shows `__cdecl`, MSVC's default: tells nothing.
+- **Owner: "It feels like you're underestimating the importance." He was right; measured instead of judged.** My summary had rested on
+  four differences that happened to predate June 1999. What the build holds (lead's reader, all 12 readable PDBs): **1,277 classes,
+  structs and unions with 5,382 data members, 13,550 method declarations, 204 enums with 671 enumerators** (about 370 of the classes are
+  the 3DS Max SDK's, from the exporter's `vc50.pdb`); every object's `.debug$S` gives, per function, the **parameter and local variable
+  names with types and frame offsets** (`msvc1999_check.py locals OBJ WORD`), plus line numbers (not read yet). No object lacks a
+  source file in the tree (nothing lost is found here) and no Sim/SimGui/game class is in the PDBs. Names: of 2,421 plainly named
+  member functions, 1,441 have a retail function of the same name (1,526 retail functions, all but 11 already matching); **980 have no
+  same-named retail function** (Glide 83, GFXSurface 59, OpenGL texture cache 46, GridRender 38, TS::ShapeInstance 21, TS::Camera 20,
+  BitStream 20, GridBlock 17, Persistent::Base 15): the unnamed functions of exactly the engine files still open.
+  **First use, the same hour: `persist.cpp` 31 -> 32 of 37.** The debug info of `Persistent::AbstractTaggedClass::create(const char*)`
+  lists `char mangledName[128]`, `cur`, `className`: retail's unexplained 0x80 frame. Retail 0x564b58 then reads at once:
+  `convertClassName(className, mangledName)` and `stricmp(mangledName, cur->name)`; written so, the function is byte-exact (the 2015
+  tree has the local commented out, "Altimor: unused"; by June 1999 it was declared and no longer used). Leads for the rest, from
+  retail read with these names: `AbstractTaggedClass::lookupClass` 0x564c30 takes THREE register arguments (className, tag, and a
+  third through which it stores `cur->name`: the source comment still says "return its tag and name"), converts into a 128-byte
+  local and compares with an inline strcmp; the untagged one 0x564dc4 has the same buffer; `Base::store` is their caller;
+  port_file's placement of `getClassName` at 0x56520c is wrong (that code has a 0x58 frame and loops).
+  **What it is, stated properly:** the only original Dynamix build output with full debug information this project has, for nine
+  engine libraries, four months after retail. It is the developers' own record of every type, signature, parameter and local of that
+  code, and it answers in one lookup questions that until now cost a search of retail each (which local, which member, which
+  parameter existed). Uses, in order: (1) `locals` before any work on a function with a frame or register difference; (2) `type`
+  before any private header of an engine class; (3) the 980 names onto retail's unnamed engine functions; (4) to build: retail-vs-June
+  comparison of callees and constants per function, line tables for `__LINE__`, the types into the Ghidra project (every game function
+  that touches an engine object decompiles with member names), the enumerator table.

@@ -105,3 +105,17 @@ in r-049 files, the class names etc are likely HIGHLY informed". The forks' head
 bases, methods, members, ids): 19 retail 1.000 classes have a class of the same name in them and 48 more a similar one. Only layouts
 and constant values stay decided from retail. For you this changes nothing asked: still no pick needed for us; as third-party work of
 2021/2022 that carries informed names they are worth keeping in the archive in their own right.
+
+## N-006 (2026-11-24) For the archive: original Dynamix build output with debug information, June 1999, in a public repository's first commit
+A find you may want to preserve in its own right; nothing is asked. The public repository `github.com/AltimorTASDK/TribesRebirth` held,
+in its first commit `80988cf` (2015-07-17), 233 files of compiler output that its second commit `2365238` removed ("Removed existing
+compiler output from the repo"); the fork `AlexHuck/TribesRebirth` (head `cf52c2e`) has them again in its tree. They are a Microsoft
+Visual C++ 5.0 DEBUG build of the shared Darkstar engine made on 1999-06-22/23 (build paths `c:\tribes\darkstar\...`): 207 COFF objects
+(137 with CodeView debug sections), 9 libraries (`dMCore`, `dMdnet`, `dMgfx`, `dMgfxio`, `dMml`, `dMgrd`, `dMts3`, `dMGW`, `dMconsole`;
+"dM" is the Dynamix makefiles' name for debug + Microsoft), 13 program databases in the old "2.00" format (`dmcore.pdb` .. `dmterr.pdb`,
+and `vc50.pdb` of the 3DS Max shape exporter), 2 precompiled headers. Read here with our own reader: 1,277 classes with 5,382 members,
+13,550 method declarations, 204 enums, and for every function its parameter and local variable names. Of 206 engine classes that also
+exist in the retail 1.000 exe, 200 have exactly retail's size. It is, as far as we know, the only original Dynamix build with full
+debug information that survives, and it was not catalogued anywhere. Not checked: whether other copies of the leaked tree carry more
+such output (a Borland build, a game-layer library, a map file); if you meet another copy of that tree, its `obj`, `lib`, `pdb`,
+`tds` and `map` files are worth a look before anything else. Our reader and tables can be exported to you on request.
