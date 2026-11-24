@@ -4,7 +4,7 @@ Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default
 `tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
 This session (PROGRESS_LOG "thirty-third session"): GuiTabCtrl file 0x4f2f58-0x4f456c: 19 of 20 exact (5,248 B, second tier), not swapped:
 loadTabBitmaps 0x4f3a20 register only and the ctor emits vtable+thunks (C30; blockers.csv); main file esMain.cpp 0x401218-0x40246c: 13 of 16
-exact (2,618 B), blocked by ESMain::start (SimWorld spill) and setupServerManager (register), literals mid-dword; quirks C72, C73. Before: X1 pass.
+exact (2,618 B), blocked by ESMain::start (SimWorld spill) and setupServerManager (register), no cut; quirks C72, C73.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit, and the context is the cost** (measured: reading the conversation again on every request was 61% to 81% of the last five long sessions).
