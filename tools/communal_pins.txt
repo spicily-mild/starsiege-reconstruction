@@ -46,3 +46,5 @@
 @%Vector$tui%@$bdtr$qqrv 447130
 @%Vector$tui%@$bctr$qqrs 447160
 @%Vector$tui%@resize$qqri 44717c
+# FearDynamicDataPlugin_p1 (2026-11-24): the class's vtable block (RTTI header + vtable 0x6e82ec) lies after _p2's literals, in the delinked data
+@DynamicDataPlugin@3 6e82e0

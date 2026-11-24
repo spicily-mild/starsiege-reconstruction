@@ -218,6 +218,19 @@ one base only; the same cut with P = L would serve. Two parts whose literals sha
 onAdd + onSimActionEvent around the swapped p2); merged with p2 into one part 0x404fd0-0x4053d4 the relink moved by +456 at 0x404dec
 (cause not found, one try).
 
+## O3b trailing cut and a vtable pin (2026-11-24, FearDynamicDataPlugin_p1/p2)
+- **O3b trailing cut** (`omf_communal.strip_leading_literals`): an object's dword padding counts from its own start, so after the header
+  literals are stripped the run can end past retail's. FearDynamicDataPlugin_p2: 724 B, 15 stripped, 709 left of which the last byte is the
+  object's old padding; padded to 712 it ran onto 0x6e82e0 (the class's vtable block, a relocated dword) and the relink lost that pointer
+  (relocation entries 73433 vs 73434). Rule: cut whole dwords off the end while they hold only the object's own padding (at most its last 3
+  bytes, all zero, no public, no fixup) and retail's bytes there are not zero. Gate: relink of the other 644 lines unchanged; p2 708 B, ALL
+  CHECKS PASSED (646 files).
+- **A vtable that lies past a part's range:** retail keeps a file's vtable block (RTTI pointer, two zero dwords, the vtable) after ALL its
+  literals, so when the part with the constructor (p1) ends before another part's literals, the delinker drops its `@Class@3` ("retail has
+  it outside") and nobody exports it: `Unresolved external 'DynamicDataPlugin::'`. A communal pin of the block's start
+  (`@DynamicDataPlugin@3 6e82e0` in `tools/communal_pins.txt`) makes the delinked data export it. This lifts the GuiFancyList-type blocker
+  ("the vtables follow all literals") whenever the literals themselves can be cut.
+
 ## Open questions
 - Do the library modules link in the same order when only their symbols are referenced (the linker pulls modules by
   unresolved externals)? If not, the libs must be given as explicit object lists.

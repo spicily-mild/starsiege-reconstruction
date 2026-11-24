@@ -224,13 +224,27 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
        and bytes(retail_head[:P]) != bytes(img[:P]):
         P = A
     L = lens[seg]; pad = (-(L - P)) % 4 if L % 4 == 0 else 0   # keep the dword padding: the linker fills a gap with 0x90, retail has 0
+    # Trailing cut (FearDynamicDataPlugin_p2, 2026-11-24): the object's own padding (up to 3 zero bytes) counts from its old start, so
+    # after the strip the run can end past retail's: 15 B stripped, 709 B left of which the last is old padding, padded to 712, while
+    # retail's run ends at 708 (0x6e82e0, the class's vtable block, a relocated dword). Cut whole dwords off the end while they hold
+    # only the object's padding (zero, no public, no fixup) and retail's bytes there are not zero (another item, not padding).
+    NL = L - P + pad; fx = obj_externs.fixups(path)
+    while NL - 4 >= L - P - 3 and NL <= len(retail_head):
+        lo = NL - 4
+        if any(img[P + k] for k in range(lo, min(NL, L - P))) or not any(retail_head[lo:NL]): break
+        if any(sn == seg and o - P >= lo for sn, o in pubs.values()): break
+        if any(f[0] == seg and f[1] - P >= lo for f in fx) or any(f[3] == 'seg' and f[4] == seg and f[5] - P >= lo for f in fx): break
+        NL -= 4
+    pad = max(0, NL - (L - P))
     out = []; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, seg name, seg index, offset, body(bytearray), trim, prefix bytes]
     segnames2 = ['']; pend_fix = []                           # the FIXUPP records after the pending LEDATA, emitted after it
     def flush():
         nonlocal pend
         if pend:
             t, sn, sidx, off, body, trim, pre = pend
-            if sn == seg: off = off - P if off >= P else 0
+            if sn == seg:
+                off = off - P if off >= P else 0
+                del body[max(0, NL - off):]                             # the trailing cut above
             out.append(omf.encode(t, pre + struct.pack('<I' if t == 0xA1 else '<H', off) + bytes(body)))
             pend = None
         out.extend(pend_fix); pend_fix.clear()
@@ -240,7 +254,7 @@ def strip_leading_literals(path, retail_head, seg='_DATA'):
             ni = b[k] if b[k] < 128 else ((b[k] & 0x7f) << 8 | b[k + 1]); segnames2.append(lnames[ni])
             if lnames[ni] == seg:
                 si = nseg; ln = int.from_bytes(b[1:1 + w], 'little')
-                flush(); out.append(omf.encode(t, b[:1] + (ln - P + pad).to_bytes(w, 'little') + b[k:])); continue
+                flush(); out.append(omf.encode(t, b[:1] + NL.to_bytes(w, 'little') + b[k:])); continue
         if t in (0xA0, 0xA1):
             flush()
             v, k = _idx(b, 0); off = struct.unpack_from('<I' if t == 0xA1 else '<H', b, k)[0]; body = bytearray(b[k + (4 if t == 0xA1 else 2):])

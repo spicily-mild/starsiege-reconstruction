@@ -4609,3 +4609,12 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
 - Session review: 98 requests, context 131k on average (188k at most), re-reading the context 69% of the cost; a /clear at 150k would have saved
   about 15%. Lesson: the auto-mode classifier refuses a Workflow launch whose opt-in is only in STATUS; ask the owner for it in the session
   (STATUS START HERE now says so). The gate fixes (twins, pins, Sfx names) cost about 30 requests at 150k+ context.
+
+## 2026-11-24 forty-second session: FearDynamicDataPlugin as partial files (644 -> 646 files, 53.138% -> 53.458% bytes matching)
+- FearDynamicDataPlugin_p1.cpp (0x54f25c-0x550f50, ctor..writeObject, _DATA 0x6e74f0, ends mid-dword at 0x6e7fff: MIDDW device) and
+  _p2.cpp (0x551174-0x55173c, writeClassType, readClassType, readClassObjects, the 13 data-type statics; _DATA 0x6e801c after O3b), shared
+  declarations in recon/include/FearDynamicDataPlugin_p.h (the file statics external there; static in the 1999 file). readObject/readObjectData
+  0x550f50 stays delinked (register choice). The whole FearDynamicDataPlugin.cpp stays the reconstruction with the evidence.
+- Two harness fixes (DELINK.md "O3b trailing cut and a vtable pin"): O3b cut p2's old trailing padding (712 -> 708 B; it overlapped the vtable
+  block at 0x6e82e0), and pin `@DynamicDataPlugin@3 6e82e0` (the vtable lies after p2's literals, outside p1). check_state --full ALL CHECKS
+  PASSED: 646 files, 1,483,076 B matching (53.458%).
