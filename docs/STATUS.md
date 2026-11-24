@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, thirty-sixth session: R-050 answers read, V12 tree fetched; snowfall p1; relink 609 files).**
+**State (2026-11-24, 36th session: R-050 read, V12 tree; snowfall p1; 609 files).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed (XMP off, 2026-11-23). Committed and verified:
 `tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed, bundled.
 This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
