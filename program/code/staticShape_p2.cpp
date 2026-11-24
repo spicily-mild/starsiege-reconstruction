@@ -349,7 +349,7 @@ void SSRenderImage::render(TS::RenderContext &rc)
    if (ssAimMode)
    {
       owner->shapeInst->pushCollisionDetail();
-      owner->shapeInst->sub_4bc784(true);
+      owner->shapeInst->useAltMats(true);
    }
    else
    {

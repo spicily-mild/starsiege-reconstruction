@@ -38,6 +38,7 @@
 #include "simFire.h"
 #include "simShapeGroupRep.h"
 #include "simTSShape.h"
+#include "esShapeInstance.h"
 #include "simCollisionImages.h"
 #include "shadowRenderImage.h"
 #include "ts_shapeInst.h"
@@ -124,25 +125,8 @@ struct AnimSlot
    char                       autoStart;   // +8 (as SimTSShape::AnimationParams.autoStart)
 };
 
-// the shape instance StaticShape creates (0x4bbf94 constructs it: a Starsiege-only class derived from TS::ShapeInstance; its size 0x1bc is the allocation
-// size in 0x45104c, and the material list sits at +0x168: 0x450448/0x45082c use +0x170 (fOffset), +0x184 (the array) and +0x194 (fRGBMapped) of it).
-// GUESS name and members (0.3).
-namespace TS { class Shape; }
-class ESShapeInstance : public TS::ShapeInstance   // was AimObj (esshape 2026-11-23: the retail class ESShapeInstance, RTTI)
-{
-public:
-   char pad108[0x168 - sizeof(TS::ShapeInstance)];
-   TS::MaterialList matList;               // +0x168
-   char pad198[0x1bc - 0x198];
-   ESShapeInstance(const Resource<TS::Shape> &res, ResourceManager &rm);   // 0x4bbf94 (signature from esShapeInstance.cpp, esshape 2026-11-23; was AimObj(Resource<X> *, ResourceManager *))
-   void pushCollisionDetail();                      // 0x4bc09c, 0x4bc784, 0x4bc0e0, 0x4bc7c4, 0x4bca50, 0x4bca18: AimObj methods of another file, render-time (GUESS names 0.1)
-   void sub_4bc784(bool on);
-   void popCollisionDetail();
-   void useCurrentMats();
-   int  selectDetailAll(TS::RenderContext &rc, int minDetail, int maxDetail);
-   void setDetailScaleAll(float t);
-};
-typedef ESShapeInstance AimObj;   // the stand-in name the vehicle/staticShape files use
+// the shape instance StaticShape creates: ESShapeInstance (esShapeInstance.h, the one definition; allocation size 0x1bc in 0x45104c, the
+// material list at +0x168 (altMats) as 0x450448/0x45082c use it: +0x170 fOffset, +0x184 the array, +0x194 fRGBMapped).
 
 class StaticShape : public SimTSShape
 {

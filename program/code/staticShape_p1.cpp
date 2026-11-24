@@ -153,7 +153,7 @@ void StaticShape::initNode(int slot)
       int idx = nodeIndex;
       if (!ssMatsReady)
          ssMatsInit();
-      TS::MaterialList &ml = shapeInst->matList;
+      TS::MaterialList &ml = shapeInst->altMats;
       const TS::Material &src = ssMats[slot];
       ml.setMaterial(idx, src);
    }
