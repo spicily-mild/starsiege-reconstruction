@@ -4552,3 +4552,21 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   (told each time). Tool friction fixed: `session_review.py` without a path reviews the session before the current one (handoff skill
   line corrected). Exchange: note N-011 (ATR 2.1 = the Aug 3 1998 build; the two bookkeeping corrections). Open owner question 1: class
   runs follow the corrected queue unless he says otherwise.
+- **Owner, after the lanes proposal: "We will make sure your recommendations are followed for the next session. Add this recommendation
+  as instruction and prepare for handoff".** Read as: question 1 yes (class runs follow the corrected queue) and question 2 the
+  recommended option (stage 1: toolchain agent on the two-piece `_DATA` device, one cheap read-only agent, one matcher on grdRender;
+  stage 2 after the harness work: five at once: FearDynamicDataPlugin, gOGLTx, soundFX, Projectile, Turret). This is his opt-in for
+  that multi-agent run. Written as "START HERE" at the head of STATUS "Next"; plan `recon/notes/lanes_proposal_2026-11-24.md`.
+  Both questions left the pending list. STATUS lines moved here to make room (verbatim):
+  > **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
+  >    persist and gram.cpp DONE 2026-11-24 (UNPLACED: `funcdiff.py` at the status table's address first); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 19 + glidetx 4 parts swapped; left: 5 glidetx + 2 glidesfc at stop rule (blockers.csv),
+  >    simGuiScrollCtrl p1-p4 swapped (3 header requests: blockers.csv). Not compiling: **grdRender 0x5e4070-0x5e9380** (brief `recon/notes/grdRender_brief_2026-11-24.md`), gOGLTx. snowfall p1 swapped (renderSnow 4 B off blocks the rest). By probable size (`gap_owner.py`): grdRender 21.1 KB, FearDynamicDataPlugin 17.4, gOGLTx 15.2, soundFX 7.9 (its tail is queue row Sfx::Manager), dlgIRCChat 5.9; then MDFmem.
+  > This session: mid-dword `_DATA` device (HARNESS; four parts, +7,566 B). **Audit of the work lists** (`work_coverage.py`, rule WORK_PACKAGES §1.7b): grdRender is 21 KB, not 1 KB (`gap_owner.py`); the class queue hid 832 KB (fixed).
+  > N-010 read: no new rung.
+  > Literal alignment (Herc camera, StaticShape/Vehicle literal owners),
+  > By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
+- **Archive note, unasked (answers.md, last section, 2026-11-24 18:10 UTC):** six 2025 community binaries in the owner's SSPDEV dev
+  builds (`C:\\starsiege_inbox\\my scripts\\SSPDEV25-27.zip`, `SSPDEV26-28.zip`): `Starsiege_4GB.exe`, two `mem.dll` (780,800 B and 815,616 B),
+  `winmm.dll`, `dxwplay.dll`, `glide2x.dll` (135,168 B). Checked by size and name under `data/`: none is held (answered so). Material for
+  `docs/AFTER_RECONSTRUCTION.md` (compiled memstar builds against the source we hold), not for the match: to file as R-051 at low
+  priority (STATUS item 0); taken in as untrusted data, never run.
