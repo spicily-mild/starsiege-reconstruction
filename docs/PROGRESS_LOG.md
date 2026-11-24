@@ -4161,3 +4161,5 @@ the sharing rule is not written into the exchange README, which holds the rules 
   (it lists compiling recon files only); 11 have a retail range, 25,344 B (netCSDelegate 7,204, snowfall 4,568, glidein 3,872, gOGLTx
   3,540, glidesfc 1,948, simInterior 1,932, grdRender 1,044, streamio 796, ...). STATUS "B3: one Tribes file left" was wrong.
   Order question put to the owner.
+- Owner's answer: "Tribes was developed concurrently with Starsiege by the same dev team, the source code is well known to have little
+  difference", read as option 1: STATUS Next 1a (Tribes files first: the 11 non-compiling files, then the single-file queue relatives).
