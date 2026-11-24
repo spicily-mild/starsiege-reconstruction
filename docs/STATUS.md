@@ -11,7 +11,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 645 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 18:19, 646 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-24 18:31, 646 swapped files): PASS, identical outside .reloc
 - from source: 646 files: 1482187 B = 53.42% of game code, 210605 B = 50.28% of game data from source
 - status table: functions: functional 68, lib 701, matching 8428, unstarted 5691
 - status table: BYTES matching: 1483076 of 2774280 reconstructable (53.458%); libraries (linked from the original .lib) 54008 B excluded
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** W-004 Turret rebase (matcher) (grdRender: already whole in the relink since recon 3fda5a9, checked 44th session). A next multi-agent run only on the owner's words in that session.
+**START HERE:** finish W-004 (headers): ONE definition of WeaponList and WeaponGroup (vehicle_p.h:29/34 and Weapon.h:364/123 both declare them), then turret_p.h uses the real Part60 from vehicle_p.h. Turret already derives from the real StaticShape (44th session, no byte change). grdRender: whole in the relink since recon 3fda5a9. A next multi-agent run only on the owner's words in that session.
 Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
