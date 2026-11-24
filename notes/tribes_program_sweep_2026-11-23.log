@@ -1,0 +1,19 @@
+tribes/program/code: 205 files, compiled 5, failed 200
+    43  Unable to open include file 'fear.strings.h'
+     9  Unable to open include file 'fearGuiHudCtrl.h'
+     8  Unable to open include file 'FearCSDelegate.h'
+     7  Declaration terminated incorrectly
+     4  Unable to open include file 'feardcl.h'
+     4  Unable to open include file 'FearDcl.h'
+     4  Unable to open include file 'fearGlobals.h'
+     3  Unable to open include file 'version.h'
+     3  Unable to open include file 'FearGuiHudCtrl.h'
+     3  Unable to open include file 'FearGuiArrayCtrl.h'
+     3  Unable to open include file 'FearGuiTestEdit.h'
+     3  Unable to open include file 'fearDcl.h'
+functions searched (>= 24 B, >= 16 fixed bytes): 9, 1151 B
+   exact in unstarted         1 functions       35 B
+   no hit                     8 functions     1116 B
+per Tribes file with hits in UNSTARTED retail code (exact fns/B, near fns/B, retail span, labels; `swapped` = a file of that name is in the relink):
+      35 B   1 exact       0 B   0 near  program/code/f_base.cpp                  0x422fe0-0x422fe0  c:PreLoadEvent x1
+files with unstarted hits: 1; exact 35 B in 1 functions, near 0 B in 0 functions

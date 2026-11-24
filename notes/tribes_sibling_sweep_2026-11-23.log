@@ -1,0 +1,20 @@
+control (swapped Tribes files with >= 3 rare literals in the source): 143 files; with >= 3 found in retail: 65 (45%); with 0 found: 51; median share of rare literals found 25%
+control, swapped Tribes files with fewer than 3 rare literals (the sweep cannot see such a file): 112 of 255
+Tribes files not in the relink: 322; candidates (>= 3 rare literals in unstarted retail functions): 14
+  unstarted functions hit: 72, 43520 B (lower bound); unstarted bytes of all labels hit: 224660 B (upper bound; a label can be scattered)
+  of the labels hit: class runs 7 (108904 B), Tribes-named 11 (51172 B)
+lits  Tribes file                                   fns  bytes  retail span          labels hit (unstarted B of label) | examples
+ 107  darkstar/Dgfx/code/glidein.cpp                  1   3872  0x62ad0c-0x62ad0c  darkstar/Dgfx/code/glidein.cpp (3872) | _grTexDownloadMipMapLevelParti ; _grDrawPlanarPolygonVertexList ; _grAlphaControlsITRGBLighting@
+  89  darkstar/SimObjects/Code/toolPlugin.cpp        32  10580  0x5a0614-0x5a3e18  darkstar/SimObjects/Code/toolPlugi (13904); ?gap (64584) | WindowName ParentWindow bitmap ; Cannot add a status bar to too ; Button name not found in that 
+  36  darkstar/Sim/code/netCSDelegate.cpp            15   8424  0x447e04-0x66da98  darkstar/Sim/code/netCSDelegate.cp (7204); c:StaticShape::SSRenderImage (4620); c:ESCSDelegate+ESCSDelegate::Net (16620) | SimNET: Info request to server ; SimNET: Info request to server ; SimNET: Ping to server %s time
+  19  program/code/dlgIRCChat.cpp                     7   4568  0x4bf828-0x52bebc  program/code/dlgIRCChat.cpp (3328); program/code/fearGuiIRCBanControl. (1296); c:SimGui::GuiIRCAwayControl+SimGui (756) | $IRCMsg::InvitePerson ; $IRCMsg::KickReason ; $IRCMsg::KickPerson
+  13  program/code/FearDynamicDataPlugin.cpp          7  10612  0x4049e0-0x551200  program/code/FearDynamicDataPlugin (9244); c:SimCameraOrbit (9816); c:ESCSDelegate+ESCSDelegate::Net (16620) | Point3F must be set as { x, y, ; Cannot set multiple args to a  ; setDataField: array set access
+   8  darkstar/SimObjects/Code/simInterior.cpp        2    436  0x695228-0x695884  darkstar/SimObjects/Code/simInteri (1932) | SimInterior: filename.dis [pos ; SimInterior: unable to load in ; xformTranslate
+   8  darkstar/SimObjects/Code/soundFX.cpp            2    816  0x5adfc4-0x5ae470  darkstar/SimObjects/Code/soundFX.c (1644) | Sound System: error creating d ; Sound System: Priority co-op l ; Sound System: Normal co-op lev
+   7  program/code/MDFmem.cpp                         3    724  0x447e04-0x66c200  c:StaticShape::SSRenderImage (4620); darkstar/Sim/code/netCSDelegate.cp (7204) | Failed to load memory library. ; MS_Realloc ; MS_Malloc
+   6  program/code/FearPlugin.cpp                     4   6536  0x4049e0-0x551200  program/code/FearPlugin.cpp (3552); program/code/FearDynamicDataPlugin (9244); c:SimCameraOrbit (9816) | resetPlayerManager ; setHudTimer ; playVoice
+   6  program/code/memplugin.cpp                      1    220  0x448398-0x448398  c:StaticShape::SSRenderImage (4620) | Failed to load memory library. ; MS_Realloc ; MS_Malloc
+   5  program/code/fearGuiIRCBanControl.cpp           4   2960  0x4bf9a8-0x52b71c  program/code/fearGuiIRCBanControl. (1296); program/code/dlgIRCChat.cpp (3328) | $IRCMsg::BanUser ; /MODE %s -b %s ; /MODE %s +b %s
+   5  program/code/fearGuiIRCChannelPropsCtrl.cpp     1   1656  0x4c1100-0x4c1100  program/code/fearGuiIRCChannelProp (1656) | /MODE %s -k %s ; /TOPIC %s :%s ; /MODE %s 
+   3  darkstar/Dgfx/code/gOGLTx.cpp                   1    160  0x62bf5c-0x62bf5c  darkstar/Dgfx/code/gOGLTx.cpp (3540) | glMultiTexCoord4fvSGIS ; glMultiTexCoord2fvSGIS ; glSelectTextureSGIS
+   3  program/code/FearCSDelegate.cpp                 5   5040  0x45cd58-0x66c604  c:ESCSDelegate+ESCSDelegate::Net (16620); c:Vehicle+VehicleCollisionImage (63972); darkstar/Sim/code/netCSDelegate.cp (7204) | recorderFileName ; GhostManager ; PlayerPSC
