@@ -402,7 +402,10 @@ public:
    Weapon *getWeapon(int i) { if (i < mounts.size()) return mounts[i].weapon; return 0; }   // inline (0x496c94 and others)
    bool  canFire(int i);                                 // 0x4952d4
    bool  groupReady();                                   // 0x495328
-   bool  fire(int i, int a, int b, int c, Point3F *p);   // 0x495354
+   // 0x495354; argument order from retail (2026-11-24): stack arguments go left to right (the exact vehicle_p2a call
+   //  fire(i, this, &target, unk604, 2) and Turret::fireStep 0x4464ce push target, object, 2); a vehicle, p the aim point,
+   //  c the object (cleared on cooldown), b the mode. Same order as vehicle_p.h (types are guesses).
+   bool  fire(int i, int a, Point3F *p, int c, int b);
    bool  trigger(int i, char force);                     // 0x49545c
    bool  forceTrigger(int i);                            // 0x495520
    void  fireGroup(char force);                          // 0x49557c

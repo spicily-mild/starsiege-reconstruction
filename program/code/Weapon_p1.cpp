@@ -249,7 +249,7 @@ bool WeaponArray::groupReady()
 }
 
 // 0x495354: fires the weapon on a mount (a weapon with a cooldown only after it has run down, unless flagE5)
-bool WeaponArray::fire(int i, int a, int b, int c, Point3F *p)
+bool WeaponArray::fire(int i, int a, Point3F *p, int c, int b)
 {
    if (i >= mounts.size())
       return false;

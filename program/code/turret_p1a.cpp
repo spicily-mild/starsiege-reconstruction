@@ -19,7 +19,7 @@ void Turret::fireStep()
                slots[i].net->evaluateNetwork();
                if (slots[i].fireProb > 0.5f)
                {
-                  weapons->fire(i, (int)this, (int)&slots[i].aim, (int)target, (Point3F *)2);   // Weapon.h declares the parameters in another order: the real one is (i, owner, aim point, target, mode)
+                  weapons->fire(i, (int)this, &slots[i].aim, (int)target, 2);   // (i, owner, aim point, target, mode)
                   w->stampCooldown();
                   firedMask |= 1 << i;
                   balanceShots(i);
