@@ -4466,3 +4466,29 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   object or library of the game, HUD or plugin layers. Dynamix rows are tools only: `Zed.exe` (a Debug build, names
   `D:\darkstar\Tools\zed\Debug\Zed.pdb`, PDB absent), `matilda2.exe`, `bmpconv.exe`, `TexTable.exe` (`D:\Phoenix\Inc\` assert
   paths), the autoruns, `rbdgfx.dll`/`dBdgfx.dll` (`d:\darkstar\inc\tvector.h`); the rest is third-party (memstar, MFC, Tribes 1.40).
+
+## 2026-11-24, thirty-eighth session: the console parser `gram.cpp` in the relink (613 -> 614 files, 49.92% -> 50.64% of game code)
+Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes files first), the largest Tribes file still out.
+- **`console/code/gram.cpp` swapped: `tools/check_state --full` ALL CHECKS PASSED, `PREP: 0 of 614 swaps fail`, 614 recon files, 0 bytes
+  outside .reloc.** From source now 1,404,835 B = 50.64% of game code (+19,832 B) and 200,769 B = 47.93% of game data (+5,628 B);
+  status table 8,148 matching functions (+74). The file is retail 0x5ceb04-0x5d387c: `CMDparse` (14,189 B, the parser MKS yacc
+  generated from `gram.y`; name row, confidence 100) and 73 functions of the AST node classes (5,640 B: the in-class virtuals and
+  constructors of `ast.h`, emitted with this file because the grammar actions create the nodes; the queue had them as class runs
+  `ExprNode`, `IntNode`, `FloatNode`, `IntUnaryExprNode`, `IntBinaryExprNode`, ...: those runs are gone). Data 0x6f9f4c-0x6fb548.
+- **Why it had waited:** `port_file.py GRAM` said "0 exact, UNPLACED" on 2026-11-24 and the file was put back; the survey of the
+  thirty-fourth session listed it as 14.2 KB (it is 19.8 KB with the node functions). Nobody had run `funcdiff.py` with the
+  address from the status table: it showed 99.8% and three hunks. Lesson: an UNPLACED single-function file is diffed at the
+  status table's address before it is judged.
+- **Retail 1.000 against Tribes: two differences, both in the generated file's fixed part, none in the grammar** (the 4,640 B of
+  parse tables equal the Tribes file's byte for byte). (1) No `YYSSIZE 350`: retail's state stack is the skeleton default, 150
+  (frame 0x4a4, stack end `esp+0x4a0` at 0x5ceb3f). The Tribes 1.3 exe of 1999-03-02 (archive pick r050) already has 350. (2) The
+  error-token search at 0x5d2205 compares with 0x5145 where the skeleton has `YYERRCODE` 256; by build: 256 in 0147 and ATR2
+  (Jul/Aug 1998), 0x5145 from 0215 (1998-10-26) through 1.004 and the demo. Why is not known (a guess: the developers' own
+  `c:/etc/yyparse.c`); the grammar has no `error` rule, so the search fails either way. Rows in `tables/differences_1999.csv`.
+- **Harness:** a swaps line with an upper-case `.CPP` fails the placement check (`work/m4/GRAM.CPP.obj` not found). The recon copy is
+  named `gram.cpp`, as the yacc command line at the top of the file names it (`-o code\gram.cpp`).
+- **Exchange (not read yet):** the archive answered N-010 in `R050_FINDINGS.md` section 8 (its message: no indexed disc splits our
+  ladder; `rbdgfx.dll` of 1998-05-20; the ATR 2.1 update we hold applied to ATR2 should give a rung in the Aug-Sep 1998 window,
+  our `rtpatch.py`; Tribes 1.3 exe and `scripts.vol` picked). Intake is the next session's first step.
+- To do from this: names for the 73 node functions from the object's communal symbols (cheap list); `funcdiff.py` marks
+  `mov dword ptr [X], 0xffffffff` as differing when it is not (the -1 is taken for an address on one side only).

@@ -487,3 +487,12 @@ once with exit code 1, before any window and before any further line of the scri
 Without the call, a second client goes on; it ends later with exit code 0 for a reason not yet read (a clean quit, likely while the
 canvas or its display device is made: L-012 (b)).
 L-012 (b), read 2026-11-23 after the lab placed the end inside `newObject(simCanvas, ...)`: on that line the exe ends a process with code 0 only through `exit(FALSE)` in `GWWindowClass::registerClass` 0x565728 (a failed `RegisterClassEx`, unlikely in a second process: the class is process-local). A failed `CreateWindow` prints `SimCanvas: error creating GWCanvas` and the script goes on; a fault leaves 0xC0000005; no message loop runs yet, so a posted quit cannot end it. Most likely a DLL in the folder (`mem.dll`, a display wrapper) ends it; test with them moved out.
+
+## 18. The script parser of 1.000 is Tribes' parser with a smaller stack (2026-11-24; exact code [E], `console/code/gram.cpp` in the relink)
+The console language's grammar in retail 1.000 is the grammar of the Tribes source: the parser's tables in the exe (4,640 bytes at
+0x6f9f4c) equal, byte for byte, those of the parser generated from Tribes' `gram.y`. So what parses in Tribes 1.x parses in
+Starsiege 1.000 and the other way round, as far as the grammar goes (the scanner and the functions behind the statements are
+separate files). Two differences in the parser itself: (1) its state stack holds 150 entries where Tribes' holds 350 (Tribes 1.3 of
+March 1999 already has 350): a script nested or chained deeply enough to need more ends with the parser's message
+`Parser stack overflow` and is not run; (2) the grammar has no error rule, in either game, so the first syntax error ends the
+parse of that file or `eval` text: nothing after it is parsed.

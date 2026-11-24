@@ -423,6 +423,7 @@ recon/simgui/code/simGuiComboBox.cpp,simGuiComboBox.obj,0x5cd388,0x5cda3c,0x6f9d
 recon/simgui/code/simguitestcheck.cpp,simguitestcheck.obj,0x5cda3c,0x5cde38,0x6f9e50,0x6f9e70,1
 recon/simgui/code/chunkedBitmap.cpp,chunkedBitmap.obj,0x5cde38,0x5ce40c,,,3
 recon/console/code/tagDictionary.cpp,tagDictionary.obj,0x5ce40c,0x5ceb04,0x6f9e70,0x6f9f4c,3
+recon/console/code/gram.cpp,gram.obj,0x5ceb04,0x5d387c,0x6f9f4c,0x6fb548,8
 recon/console/code/console.cpp,console.obj,0x5d387c,0x5d4d5c,0x6fb548,0x6fb8b8,5
 recon/console/code/consoleInternal.cpp,consoleInternal.obj,0x5d4d5c,0x5d6424,0x6fb8b8,0x6fba50,3
 recon/console/code/eval.cpp,eval.obj,0x5d6424,0x5d7e78,0x6fba50,0x6fbae4,3

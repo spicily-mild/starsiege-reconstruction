@@ -1,24 +1,24 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 37th session: A-011, R-050 review, ladder; 613 files).**
+**State (2026-11-24, 38th session: `gram.cpp` in; 614 files, 50.64% of game code).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off.
-`tools/check_state --full`: ALL CHECKS PASSED, 613 files (2026-11-24 15:15), identical to retail outside `.reloc`. Both repos committed, bundled.
-This session: A-011; R-050: no symbols in public; **our build ladder is the names lead** (NAMES_WANTED §8, §4a).
+`tools/check_state --full`: ALL CHECKS PASSED, 614 files (2026-11-24), identical to retail outside `.reloc`. Both repos committed, bundled.
+This session: `console/code/gram.cpp` swapped (the yacc parser and 73 AST node functions, 19.8 KB). R-050: **our build ladder is the names lead** (NAMES_WANTED §8).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
-`python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
+`python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 612 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 10:09, 613 swapped files): PASS, identical outside .reloc
-- from source: 613 files: 1385003 B = 49.92% of game code, 195141 B = 46.59% of game data from source
-- status table: functions: functional 68, lib 701, matching 8074, unstarted 6021
-- status table: BYTES matching: 1385852 of 2774280 reconstructable (49.954%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 613 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 11:12, 614 swapped files): PASS, identical outside .reloc
+- from source: 614 files: 1404835 B = 50.64% of game code, 200769 B = 47.93% of game data from source
+- status table: functions: functional 68, lib 701, matching 8148, unstarted 5947
+- status table: BYTES matching: 1405684 of 2774280 reconstructable (50.668%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 295 functions, 82276 B; twins (same shape) 72 functions, 3636 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 152, same order as retail: 149
+- reloc pages fully inside recon files 155, same order as retail: 152
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
@@ -26,14 +26,14 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
-   R-050 read to R050_FINDINGS (N-009, N-010; wanted now: builds in the ladder's gaps). V12 tree `data/tribes2_engine/engine`: `fork_names.py --dir TREE CLASS --body`.
+   **FIRST: intake of the archive's N-010 answer** (R050_FINDINGS §8, unread: no disc splits the ladder; the ATR 2.1 update on ATR2 gives a rung, `rtpatch.py`; Tribes 1.3 exe picked). V12 tree `data/tribes2_engine/engine`: `fork_names.py --dir TREE CLASS --body`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
-   persist DONE 2026-11-24 (35/35, swapped; lookupClass takes 3 args in retail, getClassName has no body); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 19 parts + glidetx 4 parts swapped (1.000 texture cache in recon/include/glidetx.h); left: 5 glidetx + 2 glidesfc at stop rule (blockers.csv), 
+   persist and gram.cpp DONE 2026-11-24 (UNPLACED: `funcdiff.py` at the status table's address first); netCSDelegate p1 swapped (27/27), p2 12/12 exact but not swappable (two-piece _DATA: harness, blockers.csv), processLists at stop rule, glidesfc 19 + glidetx 4 parts swapped; left: 5 glidetx + 2 glidesfc at stop rule (blockers.csv),
    simGuiScrollCtrl p1-p4 swapped (3 header requests: blockers.csv). Not compiling yet: grdRender (GridBlock cover bitmap), gOGLTx (1999 texture cache; gl.h pick). snowfall p1 swapped (renderSnow 4 B off blocks the rest). Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class. By bytes (`tribes_program_sweep.py --fork`) only 1.4 KB matches.
