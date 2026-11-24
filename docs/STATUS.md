@@ -26,8 +26,8 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`). R-049 (note N-005): picks taken 2026-11-23 into `data/inbox_picks/from_archive/r049/`
-   (`SMACK.H` 3.2f, `RAD.H`, `SMACKW32.LIB`; Mesa 3.0 `gl.h` for gOGLTx: GL_RGBA8, SGIS names); the Smack struct is checked against it. R-049 done.
+0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
+   R-049 done (picks: `data/inbox_picks/from_archive/r049/`; `gl.h` for gOGLTx).
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).

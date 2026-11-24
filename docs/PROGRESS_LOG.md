@@ -4366,3 +4366,13 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   layout, 276 more defined in the Tribes tree, 10 with the same name and 21 with a similar name in the fork headers, 523 template
   instances, **314 with no source of member names: 720,024 B of the 1,393,996 B still unstarted** (SimGui::HudMtrCtrl 65.5 KB,
   ESBasePlugin 49 KB, Flyer 46.7 KB, DatPlugin 39.9 KB, SimGui::HudBaseCtrl 30 KB, SimGui::HudDlgChat 24 KB ...).
+- **Request R-050 to the archive: the missing names (owner, 2026-11-24: "Let archive know this is its primary goal, I will confirm it
+  myself, and make sure you provide clear leads with strong demands for the missing names, as it may likely lead to more source code or
+  reconstructed source code").** Sent as a request, not a note: `docs/NAMES_WANTED.md` (what is wanted W1-W9 with exact file names, leads
+  L1-L8 with what to do and what to report, how to check a candidate, what to send back), `tables/names_missing_classes.csv` (every
+  retail class with its source of member names and unstarted bytes; `names_census.py --csv`), and two tools on the export list:
+  `scripts/debug_scan.py` (new: finds PDB, TDS, objects, libraries, exes with debug information, unstripped ELF, linker maps, developer
+  leftovers, Dynamix build names and developer path strings; gate: 13 of 13 PDBs, 207 of 207 objects, 9 of 9 libraries of the June
+  1999 build, the retail exe not reported) and `scripts/probes/msvc1999_check.py`. The scanner's first run on our own tree found a
+  second developer path: `darkstar/Tools/Show/Exe/dMdgfx.dll` has a debug directory naming `C:\work\ds\Dgfx\dmdgfx.PDB`.
+  Worded so that the owner's confirmation is his: this project does not set the archive's priorities.

@@ -75,6 +75,10 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'scripts/szdd.py', 'A-010: expands Microsoft SZDD .DL_/.EX_ files'), ('archive', 'scripts/vol_hash.py', 'A-009: member and volume sha256 of every Darkstar volume under a folder'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
  ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
+ ('archive', 'docs/NAMES_WANTED.md', 'R-050, the missing names (the owner: your primary goal; he confirms it himself): what is wanted with exact file names, ranked leads, how to check a find'),
+ ('archive', 'tables/names_missing_classes.csv', 'R-050: every retail 1.000 class, where its member names can come from today, how much of its code is unstarted; 314 classes have no source'),
+ ('archive', 'scripts/debug_scan.py', 'R-050: finds files that carry names: PDB, TDS, objects, libraries, exes with debug information, unstripped ELF, linker maps, developer leftovers, Dynamix build names, developer path strings'),
+ ('archive', 'scripts/probes/msvc1999_check.py', 'R-050: reads COFF objects and PDB 2.00 type streams (class layouts, names); run it on a candidate find'),
 ]
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 def check(p):

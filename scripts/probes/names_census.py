@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Census of names (2026-11-24; owner: "How many names found vs how many missing"): retail 1.000 functions with and without a name, the
 June 1999 engine names not yet on any retail function, and retail classes by where their member names can come from.
-usage (repo root): python3 -I scripts/probes/names_census.py
+usage (repo root): python3 -I scripts/probes/names_census.py [--csv tables/names_missing_classes.csv]
 Reads tables/function_names_retail.csv (best_name, confidence), match_status.csv (status, tu, size), msvc1999_symbols.csv (the June 1999
 MSVC debug build, scripts/msvc1999.py), msvc1999_class_sizes.csv, rtti_classes_retail.csv, the class definitions of tribes/ and the fork
 headers (scripts/fork_names.py). Class order of preference: a June 1999 PDB layout, a definition in the Tribes tree, the same name in
@@ -68,3 +68,10 @@ norun = sum(v for n, v in by.items() if n not in set(rt))
 print('   unstarted code in all: %d B = runs of the classes above %d B + runs whose label is not an RTTI class %d B + outside class runs %d B' % (tot, sum(catb.values()), norun, other))
 e = sorted(((by.get(n, 0), n) for n in rt if kind(n).startswith('e:')), reverse=True)
 print('   largest classes without a name source: ' + ', '.join('%s %d' % (n, v) for v, n in e[:16]))
+if '--csv' in sys.argv:      # one row per retail class: where its member names can come from, and how much of its code is still unstarted
+    cnt = collections.Counter()
+    for r in ms:
+        if r['status'] == 'unstarted' and r['tu'].startswith('class:'): cnt[r['tu'][6:].split('+')[0]] += 1
+    w = csv.writer(open(sys.argv[sys.argv.index('--csv') + 1], 'w', newline=''), lineterminator='\n')
+    w.writerow(['class', 'name_source', 'unstarted_bytes', 'unstarted_functions'])
+    for n in sorted(rt, key=lambda n: (-by.get(n, 0), n)): w.writerow([n, kind(n)[3:], by.get(n, 0), cnt.get(n, 0)])

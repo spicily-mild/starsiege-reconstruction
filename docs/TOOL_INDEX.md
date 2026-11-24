@@ -32,6 +32,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `cpp_permuter.py`: C++ permuter for BCC32 5.02 (2026-11-20)
 - `crossbuild_match.py`: Match functions between two builds of the same game (here 1.004 <-> 1.003) without symbols.
 - `cs_reference_join.py`: Join the scripting agent's command reference (argument counts, usage texts, stock-script call counts) to retail 1.000 addresses.
+- `debug_scan.py`: Find files that carry NAMES
 - `decode_command_handlers.py`: Map console command ids to handler code via IDA's resolved switch tables.
 - `decode_event_switch.py`: Decode which handler a processEvent override runs for each SimEvent type.
 - `decode_vehicle_config.py`: Decode Starsiege vehicle configurations (.fvh/.veh files, and HERC/TANK/FLYR objects in .mis).

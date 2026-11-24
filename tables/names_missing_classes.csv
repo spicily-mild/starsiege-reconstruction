@@ -1,0 +1,1286 @@
+class,name_source,unstarted_bytes,unstarted_functions
+Vehicle,same name in the fork headers,89164,160
+SimGui::HudMtrCtrl,no source of member names yet,65500,196
+ESBasePlugin,no source of member names yet,48960,8
+Flyer,no source of member names yet,46720,105
+DatPlugin,no source of member names yet,39900,46
+Redbook,defined in the Tribes tree,32488,65
+SimGui::HudBaseCtrl,no source of member names yet,30044,119
+Tank,same name in the fork headers,29148,70
+Projectile,same name in the fork headers,27332,65
+HercPlugin,similar name in the fork headers,26132,9
+SimGui::HudDlgChat,no source of member names yet,23996,78
+ESPluginInstance,no source of member names yet,23668,46
+Turret,same name in the fork headers,18092,80
+StaticShape,same name in the fork headers,17784,30
+SimGui::RecruitDelegate,no source of member names yet,16804,39
+ESCSDelegate,similar name in the fork headers,16620,40
+Navigation,no source of member names yet,14120,22
+WeaponArray,no source of member names yet,14032,49
+Herc,no source of member names yet,13252,26
+ESBeamRenderImage,similar name in the fork headers,12412,24
+SimGui::GuiVehCustController,no source of member names yet,12332,27
+SimCameraEasy,no source of member names yet,12076,32
+SimGui::GuiShapeView,similar name in the fork headers,11840,36
+SimGui::GuiButton,no source of member names yet,11468,35
+SimGui::WaitRoomDelegate,no source of member names yet,11024,26
+SimGui::GuiFancyList,no source of member names yet,10332,53
+SimGui::GuiIRCConnectControl,no source of member names yet,10228,102
+SSTimerSet::FullSet,no source of member names yet,10084,38
+SimCameraOrbit,no source of member names yet,9816,19
+Persistent::TaggedClass<ITRLighting>,template instance (names follow its template),9508,22
+SimGui::JoinDelegate,no source of member names yet,8736,31
+ESNavMarker,no source of member names yet,8504,25
+SimGui::InputConfigDelegate,no source of member names yet,8120,21
+SimCameraFly,no source of member names yet,8084,24
+SimGui::OptionsDelegate,defined in the Tribes tree,7744,22
+SimGui::ScrollContentCtrl,defined in the Tribes tree,7512,33
+PlayerManager,same name in the fork headers,6660,1
+ESShapeInstance,no source of member names yet,6612,21
+SimGui::GuiTickerControl,no source of member names yet,6396,46
+Sfx::Manager,defined in the Tribes tree,6096,47
+SimGui::GuiComboTextList,no source of member names yet,6020,56
+Persistent::TaggedClass<ESBeam>,template instance (names follow its template),5920,23
+SimGui::RecordingController,no source of member names yet,5812,36
+SimGui::HudMtrIntDamage,no source of member names yet,5520,50
+SimGui::GuiTextEdit,no source of member names yet,5492,67
+SimGui::HudDlgObjectives,no source of member names yet,5444,24
+SimGui::GuiTabCtrl,no source of member names yet,5276,30
+VehicleRenderImage,no source of member names yet,5200,17
+PreLoadEvent,no source of member names yet,5068,27
+ActionCoordinator,no source of member names yet,5060,9
+SimGui::GuiSlider,no source of member names yet,4812,39
+Persistent::TaggedClass<SimGui::GuiButton>,template instance (names follow its template),4808,1
+SimGui::GuiMisBriefController,no source of member names yet,4748,17
+ShellOpenPlugin,defined in the Tribes tree,4696,36
+SimActionEvent,defined in the Tribes tree,4684,34
+StaticShape::SSRenderImage,no source of member names yet,4620,33
+SimGui::GuiChatRecieve,no source of member names yet,4616,37
+ChatScheduler,no source of member names yet,4496,15
+InputConfig::Plugin,defined in the Tribes tree,4076,39
+SimGui::GuiCellList,no source of member names yet,3864,43
+SimGui::GuiScanxEntry,no source of member names yet,3840,33
+TS::ResourceTypeTSMaterialList,Dynamix debug layout (June 1999 PDB),3696,1
+ChatPlugin,no source of member names yet,3692,6
+SimGui::GuiHeadAnimate,no source of member names yet,3604,29
+NetStats,no source of member names yet,3572,48
+SimGui::GuiVehIcon,no source of member names yet,3360,67
+SimGui::GuiProfilePack,no source of member names yet,3352,32
+SimGui::GuiYNButton,no source of member names yet,3332,24
+Database,defined in the Tribes tree,3228,27
+SimCameraWaypoint,no source of member names yet,3228,16
+SimGui::GuiEncyEntry,no source of member names yet,3128,28
+SimGui::GuiPopUpMenu,similar name in the fork headers,3120,23
+Net::CSDelegate,defined in the Tribes tree,3108,27
+ChatDispatcher,no source of member names yet,3092,7
+PlayerPacketStreamClient,no source of member names yet,3076,16
+SimGui::DebriefDelegate,no source of member names yet,3052,6
+SimGui::GuiTextWrap,no source of member names yet,3000,26
+SimGui::GuiEncyList,no source of member names yet,2992,24
+SimGui::HudMtrCommand,no source of member names yet,2952,28
+SimGui::GuiIRCView,no source of member names yet,2948,27
+SimGui::HudManager,no source of member names yet,2944,26
+SimGui::MainMenuDelegate,defined in the Tribes tree,2892,12
+SimGui::GuiSquadController,no source of member names yet,2844,20
+SimGui::GuiCanvas,no source of member names yet,2836,23
+DropPod,no source of member names yet,2832,12
+SimGui::Delegate,defined in the Tribes tree,2812,18
+Persistent::TaggedClass<ESDestroyEvent>,template instance (names follow its template),2776,14
+SimGui::GuiPreviewWin,no source of member names yet,2768,5
+SimGui::HudMtrTimer,no source of member names yet,2736,15
+SimGui::GuiServerList,no source of member names yet,2696,4
+SimGui::GuiPlayerList,no source of member names yet,2688,21
+SimGui::GuiFireChainController,no source of member names yet,2668,13
+SimGui::GuiAddrList,no source of member names yet,2636,19
+SimGui::GuiPilotSummaryCtrl,no source of member names yet,2576,4
+SimGui::GuiIRCChannelFancyList,no source of member names yet,2568,18
+DustManager,no source of member names yet,2476,14
+SimGui::GuiFancyScrollList,no source of member names yet,2456,27
+Snowfall,same name in the fork headers,2440,17
+BitStream,Dynamix debug layout (June 1999 PDB),2388,20
+SimGui::MapViewDelegate,no source of member names yet,2364,9
+SimGui::GuiActiveArray,no source of member names yet,2336,10
+SimGui::ScrollCtrl,defined in the Tribes tree,2268,27
+IntBinaryExprNode,Dynamix debug layout (June 1999 PDB),2236,28
+SimGui::GuiPlayerInfoController,no source of member names yet,2208,20
+SimGui::GuiStatusDisp,no source of member names yet,2120,23
+SimGui::SPMainDelegate,no source of member names yet,2120,6
+SimGui::GuiBmaAnimate,no source of member names yet,1944,22
+ESBeam,no source of member names yet,1932,9
+WeaponArrayMountEvent,no source of member names yet,1932,12
+Persistent::TaggedClass<SimGui::HostDelegate>,template instance (names follow its template),1928,15
+SimCameraEasyEvent,no source of member names yet,1808,11
+SimGui::HudButton,no source of member names yet,1796,28
+SimEvent,defined in the Tribes tree,1736,6
+SSIRCClient,no source of member names yet,1712,16
+SimGui::GuiAdminPlayerList,no source of member names yet,1664,28
+CDAudio,no source of member names yet,1596,15
+Persistent::TaggedClass<GameStatusEvent>,template instance (names follow its template),1588,4
+SmokePuff,no source of member names yet,1584,12
+SimGui::ProfileDelegate,no source of member names yet,1580,5
+SimGui::TrainingDelegate,no source of member names yet,1572,11
+SimGui::HudBitmapCtrl,no source of member names yet,1568,22
+ESMain,no source of member names yet,1532,10
+SimNetObject,defined in the Tribes tree,1512,2
+SimGui::HudComboBox,similar name in the fork headers,1500,21
+SimTerrain::RenderImage,defined in the Tribes tree,1488,5
+DummyScopeObject,no source of member names yet,1484,2
+ShellMusic,no source of member names yet,1484,13
+SimGui::GuiSquadSummaryCtrl,no source of member names yet,1476,7
+SimDamageEvent,defined in the Tribes tree,1452,13
+SimGui::HudTitleWin,no source of member names yet,1448,23
+ExprNode,Dynamix debug layout (June 1999 PDB),1440,17
+Persistent::Base,Dynamix debug layout (June 1999 PDB),1396,10
+ChatEvent,no source of member names yet,1292,6
+SimCameraOrbitKilledByEvent,no source of member names yet,1248,12
+SimGui::GuiVehicleSummaryCtrl,no source of member names yet,1224,5
+SimGui::GuiLoadDisplay,no source of member names yet,1212,16
+SimGui::GuiScanXList,no source of member names yet,1180,4
+SimGui::GuiScrollCtrl,similar name in the fork headers,1168,15
+SimGui::GuiVehicleView,no source of member names yet,1148,18
+SimGui::GuiIRCChannelPropsControl,no source of member names yet,1104,2
+SimDropPoint,defined in the Tribes tree,1100,10
+SimGui::GuiServerInfoController,no source of member names yet,1072,5
+SimGui::GuiBitmapCtrl,no source of member names yet,1052,17
+SimGui::BulletSimpleText,defined in the Tribes tree,1036,16
+SimGui::OmniwebDelegate,no source of member names yet,1028,10
+SimGui::HudMapView,no source of member names yet,976,2
+GWTreeView,Dynamix debug layout (June 1999 PDB),960,4
+SimGui::HudMeterCheckBox,no source of member names yet,960,17
+SimGui::GuiCompList,no source of member names yet,940,8
+TS::PartInstance,Dynamix debug layout (June 1999 PDB),932,7
+SimCameraSpline,no source of member names yet,924,11
+SimGui::HudPalModCtrl,no source of member names yet,912,19
+SimGui::GuiPaletteCtrl,similar name in the fork headers,888,9
+CameraLockFocusEvent,no source of member names yet,852,11
+ESDestroyEvent,no source of member names yet,840,6
+SimGui::GuiHiddenButton,no source of member names yet,828,37
+IntUnaryExprNode,Dynamix debug layout (June 1999 PDB),824,11
+SimGui::PlayDelegate,similar name in the fork headers,820,5
+ShapeGroupRep,no source of member names yet,816,12
+DropPodParamEvent,no source of member names yet,812,9
+ToolPlugin::ListBox,no source of member names yet,776,3
+SimGui::GuiIRCAwayControl,no source of member names yet,756,7
+SimSoundCockpit,no source of member names yet,740,12
+ESPalette,no source of member names yet,692,10
+SimGui::IntroDelegate,no source of member names yet,688,6
+Hud::HudLayout,no source of member names yet,656,8
+TS::TransformStack,Dynamix debug layout (June 1999 PDB),652,6
+SimObject,defined in the Tribes tree,648,12
+SimGui::GuiPlayerSummaryCtrl,no source of member names yet,636,4
+SimGui::GuiShutDownNotifyController,no source of member names yet,628,7
+OneShotScoper,no source of member names yet,620,6
+SimGui::GuiActionScrollList,no source of member names yet,600,2
+SimGui::SplashDelegate,no source of member names yet,588,6
+SimGui::Gui2ndCDButton,no source of member names yet,584,17
+ESRegenEvent,no source of member names yet,576,8
+DamageChangedEvent,no source of member names yet,568,3
+GFXDeviceManager,Dynamix debug layout (June 1999 PDB),568,5
+SimGui::GuiScoreBoardController,no source of member names yet,564,3
+SimGui::HudMtrChatRecieve,no source of member names yet,560,4
+SimGui::RecPlayerDelegate,no source of member names yet,556,3
+SimGui::GuiPauseCtrl,no source of member names yet,552,5
+SimGui::GuiEnterTextEdit,no source of member names yet,548,17
+ForceScopeHandler,no source of member names yet,544,5
+SimExplosionCloud,defined in the Tribes tree,544,2
+Persistent::TaggedClass<ESPalette>,template instance (names follow its template),540,3
+SimGui::HudCloseBox,no source of member names yet,536,18
+SimGui::GuiPhoneScrollList,no source of member names yet,488,3
+FloatUnaryExprNode,Dynamix debug layout (June 1999 PDB),472,7
+SimGui::ArrayCtrl,defined in the Tribes tree,472,1
+SimGui::GuiPhoneList,no source of member names yet,464,3
+SimGui::GuiActiveTextEdit,no source of member names yet,448,8
+GWWindow,Dynamix debug layout (June 1999 PDB),436,3
+Persistent::TaggedClass<SimCameraEasyEvent>,template instance (names follow its template),436,3
+Net::PacketStreamClient,defined in the Tribes tree,428,5
+Persistent::TaggedClass<ShapeGroupRep>,template instance (names follow its template),428,1
+MissionEditor::SelectionSet,defined in the Tribes tree,424,1
+LocalNavigationTimedOutEvent,no source of member names yet,400,3
+SimGui::GuiServerInfoList,no source of member names yet,400,2
+Persistent::TaggedClass<ESDropPointGroup>,template instance (names follow its template),388,2
+Persistent::TaggedClass<Vehicle>,template instance (names follow its template),384,2
+SimGui::VehLabDelegate,no source of member names yet,384,4
+SimGui::GuiTabList,no source of member names yet,380,2
+SimGui::SmkCinDelegate,no source of member names yet,380,5
+SimGui::Event,defined in the Tribes tree,376,3
+Persistent::TaggedClass<SimSoundCockpit>,template instance (names follow its template),360,2
+ChannelEvent,no source of member names yet,352,5
+DatabasePlugin,no source of member names yet,348,7
+SimCameraOrbitEvent,no source of member names yet,348,2
+SimGui::GuiListLabel,no source of member names yet,348,6
+SimGui::TutorialDelegate,no source of member names yet,340,4
+FloatNode,Dynamix debug layout (June 1999 PDB),336,5
+SimGui::SmackerCtrl,same name in the fork headers,336,4
+HudTimerEvent,no source of member names yet,332,4
+Persistent::TaggedClass<DropPod>,template instance (names follow its template),332,1
+SplineUpdateEvent,no source of member names yet,328,4
+ESDropPointGroup,similar name in the fork headers,320,6
+EarthSiegeGame,no source of member names yet,308,2
+Persistent::TaggedClass<WeaponArrayMountEvent>,template instance (names follow its template),308,3
+SimGui::VehDepotDelegate,no source of member names yet,308,3
+Persistent::TaggedClass<FadeEvent>,template instance (names follow its template),300,5
+FadeEvent,no source of member names yet,296,3
+Persistent::TaggedClass<DustManager>,template instance (names follow its template),292,1
+Persistent::TaggedClass<Flyer>,template instance (names follow its template),292,1
+SimGui::GuiIRCServerScrollList,no source of member names yet,288,4
+SimGui::PaletteCtrl,defined in the Tribes tree,288,2
+fxRenderImage,defined in the Tribes tree,288,2
+SimGui::GuiPlayerScrollList,no source of member names yet,284,2
+SimMarker,defined in the Tribes tree,264,1
+IRCPlugin,defined in the Tribes tree,252,4
+SimGui::GuiComboBox,similar name in the fork headers,252,2
+StaticInterior,no source of member names yet,252,2
+Persistent::TaggedClass<ChatEvent>,template instance (names follow its template),248,1
+Persistent::TaggedClass<HostilitiesChangedEvent>,template instance (names follow its template),248,3
+Persistent::TaggedClass<Herc>,template instance (names follow its template),244,1
+Persistent::TaggedClass<SimGui::GuiProfilePack>,template instance (names follow its template),244,3
+Persistent::TaggedClass<Tank>,template instance (names follow its template),244,1
+Persistent::TaggedClass<MissionInfoEvent>,template instance (names follow its template),236,3
+Persistent::TaggedClass<ScoreRowInfoEvent>,template instance (names follow its template),236,3
+Persistent::TaggedClass<GameInfoEvent>,template instance (names follow its template),232,3
+Persistent::TaggedClass<PlayerAddEvent>,template instance (names follow its template),228,3
+Persistent::TaggedClass<ScoreInfoRequestEvent>,template instance (names follow its template),228,3
+Persistent::TaggedClass<SimCameraOrbitKilledByEvent>,template instance (names follow its template),228,3
+SimGui::Control,defined in the Tribes tree,228,14
+Persistent::TaggedClass<MissionEndNotifyEvent>,template instance (names follow its template),224,3
+Persistent::TaggedClass<PreLoadEvent>,template instance (names follow its template),224,3
+Persistent::TaggedClass<HudMapViewOffsetEvent>,template instance (names follow its template),220,3
+Persistent::TaggedClass<Turret>,template instance (names follow its template),216,4
+Persistent::TaggedClass<CDAudioCommandEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<PlayerInfoEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<PlayerResumeEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<PlayerSelectVehicleEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<PlayerSuicideEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<ScoreColumnInfoEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<ServerPriorityMessageEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<SimGui::GuiPaletteCtrl>,template instance (names follow its template),212,3
+Persistent::TaggedClass<VehicleCreateRequestEvent>,template instance (names follow its template),212,3
+Persistent::TaggedClass<SimGui::TutorialDelegate>,template instance (names follow its template),208,3
+SimGui::TheTeamDelegate,no source of member names yet,208,3
+SimRenderDefaultImage,defined in the Tribes tree,208,3
+Persistent::TaggedClass<CameraLockFocusEvent>,template instance (names follow its template),204,3
+Persistent::TaggedClass<ESRegenEvent>,template instance (names follow its template),200,3
+SimGui::GuiTitleWin,no source of member names yet,200,2
+Persistent::TaggedClass<SimGui::LoadingDelegate>,template instance (names follow its template),196,3
+Persistent::TaggedClass<SimGui::MapViewDelegate>,template instance (names follow its template),196,3
+Persistent::TaggedClass<SimGui::PlayDelegate>,template instance (names follow its template),196,3
+Persistent::TaggedClass<SimGui::VehLabDelegate>,template instance (names follow its template),196,3
+Persistent::TaggedClass<SimGui::WaitRoomDelegate>,template instance (names follow its template),196,3
+Persistent::TaggedClass<SimGui::GuiComboBox>,template instance (names follow its template),192,3
+Persistent::TaggedClass<SimGui::GuiIRCView>,template instance (names follow its template),192,3
+Persistent::TaggedClass<SimGui::GuiPhoneList>,template instance (names follow its template),192,3
+Persistent::TaggedClass<SimGui::GuiServerList>,template instance (names follow its template),192,3
+Persistent::TaggedClass<SimGui::OptionsDelegate>,template instance (names follow its template),192,3
+Persistent::TaggedClass<SimGui::GuiCellList>,template instance (names follow its template),188,3
+Persistent::TaggedClass<SimGui::GuiIRCJoinControl>,template instance (names follow its template),188,3
+SimDebrisCloud::Database,defined in the Tribes tree,188,1
+Persistent::TaggedClass<SimGui::GuiCanvas>,template instance (names follow its template),184,3
+Persistent::TaggedClass<SimGui::GuiIRCBanControl>,template instance (names follow its template),184,3
+Persistent::TaggedClass<SimGui::GuiIRCPeopleListBox>,template instance (names follow its template),184,3
+Persistent::TaggedClass<SimGui::GuiSquadMissionHistoryCtrl>,template instance (names follow its template),184,3
+SimGui::DedicatedDelegate,no source of member names yet,184,3
+SimGui::SimpleText,defined in the Tribes tree,184,2
+Persistent::TaggedClass<SimGui::GuiEncyEntry>,template instance (names follow its template),180,3
+Persistent::TaggedClass<SimGui::TheTeamDelegate>,template instance (names follow its template),180,3
+SimGui::LoadingDelegate,no source of member names yet,180,3
+Persistent::TaggedClass<SimGui::GuiEnterTextEdit>,template instance (names follow its template),176,3
+Persistent::TaggedClass<SimGui::GuiListLabel>,template instance (names follow its template),176,3
+Persistent::TaggedClass<SimGui::GuiPriorityDlgCtrl>,template instance (names follow its template),176,3
+Persistent::TaggedClass<SimGui::GuiScanXList>,template instance (names follow its template),176,3
+Persistent::TaggedClass<SimGui::GuiBitmapCtrl>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiIRCServerFancyList>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiLoadDisplay>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiMisBriefController>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiServerInfoList>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiVehCustController>,template instance (names follow its template),172,3
+Persistent::TaggedClass<SimGui::GuiAdminController>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiIRCChannelScrollList>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiIRCHelpCtrl>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiIRCServerScrollList>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiIRCTextEdit>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiPlayerSummaryCtrl>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiSPHelpCtrl>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiScoreList>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiSquadController>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiSquadSummaryCtrl>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiStatusDisp>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::GuiVehicleSummaryCtrl>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::TrainingDelegate>,template instance (names follow its template),168,3
+Persistent::TaggedClass<SimGui::Gui2ndCDButton>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiActiveTextEdit>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiAdminPlayerList>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiChatController>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiFireChainController>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiIRCActiveTextFormat>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiIRCAwayControl>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiIRCChannelFancyList>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiIRCChannelPropsControl>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiScanxEntry>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiServerInfoController>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::GuiTextWrap>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudDlgObjectives>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudDlgPrefPopUp>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudMtrDamage>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudMtrIntDamage>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudMtrSelectPopUp>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudMtrTimer>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudMtrWeapDisplay>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudPalModCtrl>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::HudTitleWin>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::RecPlayerDelegate>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::RecordingController>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::RecruitDelegate>,template instance (names follow its template),164,3
+Persistent::TaggedClass<SimGui::SmkCinDelegate>,template instance (names follow its template),164,3
+SimGui::GuiBmpList,no source of member names yet,164,2
+Persistent::TaggedClass<SimGui::BulletSimpleText>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::DebriefDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiActionList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiActionScrollList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiActiveArray>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiActiveList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiAddrList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiBmaAnimate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiBmpList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiChatRecieve>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiEncyList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiFancyList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiFancyScrollList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiHeadAnimate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiHiddenButton>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiIRCChannelListBox>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPhoneScrollList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPilotSummaryCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPlayerInfoController>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPlayerList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPlayerScrollList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPopUpMenu>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiPreviewWin>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiScoreBoardController>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiServerScrollList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiShapeView>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiShutDownNotifyController>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiSlider>,template instance (names follow its template),160,2
+Persistent::TaggedClass<SimGui::GuiTabCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiTextEdit>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiTextFormat>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiTextList>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiTickerControl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiTitleWin>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiVehIcon>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::GuiVehicleView>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudBaseCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudBitmapCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudButton>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudCloseBox>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudDlgChat>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudManager>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMapView>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrAimReticle>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrChatRecieve>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrCommand>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrShields>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudMtrTarget>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::HudSimpleText>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::IRCDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::InputConfigDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::MainMenuDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::OmniwebDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::ProfileDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::SPMainDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::SaveLoadDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::ScrambleDelegate>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::SmackerCtrl>,template instance (names follow its template),160,3
+Persistent::TaggedClass<SimGui::SplashDelegate>,template instance (names follow its template),160,3
+GFXGlideDevice,Dynamix debug layout (June 1999 PDB),156,2
+Persistent::TaggedClass<SimCameraPathGroup>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimCameraWaypoint>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::DedicatedDelegate>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiCompList>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiIRCConnectControl>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiPauseCtrl>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiScrollCtrl>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiTabList>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::GuiYNButton>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::HudComboBox>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::HudDlgScoreBoard>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::HudForceExitButton>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::HudMeterCheckBox>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::HudMtrRadar>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::IntroDelegate>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::JoinDelegate>,template instance (names follow its template),156,3
+Persistent::TaggedClass<SimGui::VehDepotDelegate>,template instance (names follow its template),156,3
+RecordingMarkerEvent,no source of member names yet,156,3
+Persistent::TaggedClass<PlayerReadyEvent>,template instance (names follow its template),152,3
+Persistent::TaggedClass<PlayerRemoveEvent>,template instance (names follow its template),152,3
+SimExplosionCloud::Database,defined in the Tribes tree,152,2
+ToolPlugin::BrowseBox,no source of member names yet,152,2
+ToolPlugin::Edit2Box,no source of member names yet,152,2
+Persistent::TaggedClass<ChannelEvent>,template instance (names follow its template),148,3
+Persistent::TaggedClass<ChatDispatcher>,template instance (names follow its template),148,3
+Persistent::TaggedClass<ChatScheduler>,template instance (names follow its template),148,3
+Persistent::TaggedClass<DropPodParamEvent>,template instance (names follow its template),148,3
+Persistent::TaggedClass<SimActionMap>,template instance (names follow its template),148,3
+SimGui::GuiPriorityDlgCtrl,no source of member names yet,148,3
+SimGui::IRCDelegate,no source of member names yet,148,2
+ToolPlugin::BaseBox,no source of member names yet,148,2
+IntNode,Dynamix debug layout (June 1999 PDB),144,3
+SimGui::HudForceExitButton,no source of member names yet,144,2
+SimGui::HudSimpleText,similar name in the fork headers,136,3
+SimGui::GuiScoreList,no source of member names yet,132,3
+DynamicDataPlugin,similar name in the fork headers,128,1
+Persistent::TaggedClass<SimGui::GuiIRCListBox>,template instance (names follow its template),128,2
+ESFPlugin,defined in the Tribes tree,124,2
+PlayerReadyEvent,no source of member names yet,112,4
+SimGui::GuiActiveList,no source of member names yet,112,2
+Persistent::TaggedClass<SimActionEvent>,template instance (names follow its template),96,3
+Persistent::TaggedClass<OneShotScoper>,template instance (names follow its template),92,2
+ScoreInfoRequestEvent,no source of member names yet,84,3
+SimGui::BitmapBox,defined in the Tribes tree,84,1
+PlayerSelectVehicleEvent,no source of member names yet,72,2
+SimGui::ScrambleDelegate,no source of member names yet,68,1
+SimGui::GuiSPHelpCtrl,no source of member names yet,60,2
+Persistent::TaggedClass<ShellMusic>,template instance (names follow its template),48,1
+Persistent::TaggedClass<Snowfall>,template instance (names follow its template),48,1
+Persistent::TaggedClass<SplineUpdateEvent>,template instance (names follow its template),48,1
+SimGui::GuiChatController,no source of member names yet,48,2
+SimGui::GuiIRCChannelListBox,no source of member names yet,48,6
+MissionEndNotifyEvent,no source of member names yet,44,1
+GWEditBox,Dynamix debug layout (June 1999 PDB),40,1
+SimCollisionTerrImage,defined in the Tribes tree,40,1
+CDAudioCommandEvent,no source of member names yet,28,1
+GameInfoEvent,no source of member names yet,28,1
+GameStatusEvent,no source of member names yet,28,1
+HostilitiesChangedEvent,no source of member names yet,28,1
+HudMapViewOffsetEvent,no source of member names yet,28,1
+MissionEditor::RenderImage,defined in the Tribes tree,28,1
+MissionInfoEvent,no source of member names yet,28,1
+PlayerResumeEvent,no source of member names yet,28,1
+ServerPriorityMessageEvent,no source of member names yet,28,1
+Snowfall::Image,no source of member names yet,28,1
+VehicleCreateRequestEvent,no source of member names yet,28,1
+ResourceTypeSimActionMap,defined in the Tribes tree,16,1
+SimGui::GuiActionList,no source of member names yet,16,2
+SimGui::GuiAdminController,no source of member names yet,16,2
+SimGui::GuiIRCActiveTextFormat,no source of member names yet,16,2
+SimGui::GuiIRCTextEdit,similar name in the fork headers,16,2
+SimGui::GuiSquadMissionHistoryCtrl,no source of member names yet,8,1
+Glide::Surface,Dynamix debug layout (June 1999 PDB),4,1
+ASTNode,Dynamix debug layout (June 1999 PDB),0,0
+AboutDlg,defined in the Tribes tree,0,0
+ActionBtn_MemberWin,defined in the Tribes tree,0,0
+AssertException,Dynamix debug layout (June 1999 PDB),0,0
+AssignExprNode,Dynamix debug layout (June 1999 PDB),0,0
+AssignOpExprNode,Dynamix debug layout (June 1999 PDB),0,0
+B,no source of member names yet,0,0
+BWCanvas,defined in the Tribes tree,0,0
+Bad_cast,no source of member names yet,0,0
+Bad_typeid,no source of member names yet,0,0
+BaseShadowRenderImage,defined in the Tribes tree,0,0
+BayWatch,defined in the Tribes tree,0,0
+BayesNet,defined in the Tribes tree,0,0
+BayesNode,defined in the Tribes tree,0,0
+BinaryExprNode,Dynamix debug layout (June 1999 PDB),0,0
+BitVector,Dynamix debug layout (June 1999 PDB),0,0
+BlockRStream,Dynamix debug layout (June 1999 PDB),0,0
+BlockRWStream,Dynamix debug layout (June 1999 PDB),0,0
+BlockStream,Dynamix debug layout (June 1999 PDB),0,0
+Bool_MemberWin,defined in the Tribes tree,0,0
+BoxRenderImage,defined in the Tribes tree,0,0
+BreakStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+CMDCallback,Dynamix debug layout (June 1999 PDB),0,0
+CMDConsole,Dynamix debug layout (June 1999 PDB),0,0
+CMDConsumer,Dynamix debug layout (June 1999 PDB),0,0
+CMDDataManager,Dynamix debug layout (June 1999 PDB),0,0
+ChanceNode,defined in the Tribes tree,0,0
+ChunkedBitmap,defined in the Tribes tree,0,0
+CollisionSurfaceList,Dynamix debug layout (June 1999 PDB),0,0
+CommaCatExprNode,Dynamix debug layout (June 1999 PDB),0,0
+ConstantNode,Dynamix debug layout (June 1999 PDB),0,0
+ContinueStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+DNet::IPXTransport,Dynamix debug layout (June 1999 PDB),0,0
+DNet::IPXVC,Dynamix debug layout (June 1999 PDB),0,0
+DNet::LOOPTransport,Dynamix debug layout (June 1999 PDB),0,0
+DNet::LOOPVC,Dynamix debug layout (June 1999 PDB),0,0
+DNet::Session,Dynamix debug layout (June 1999 PDB),0,0
+DNet::Transport,Dynamix debug layout (June 1999 PDB),0,0
+DNet::UDPTransport,Dynamix debug layout (June 1999 PDB),0,0
+DNet::UDPVC,Dynamix debug layout (June 1999 PDB),0,0
+DNet::VC,Dynamix debug layout (June 1999 PDB),0,0
+Damage,same name in the fork headers,0,0
+Damage::Component,no source of member names yet,0,0
+DataBlockManager::DataBlockBase,no source of member names yet,0,0
+DataChunker,Dynamix debug layout (June 1999 PDB),0,0
+Description_MemberWin,defined in the Tribes tree,0,0
+DisplayOptionsDlg,defined in the Tribes tree,0,0
+Divider_MemberWin,defined in the Tribes tree,0,0
+E,no source of member names yet,0,0
+ESCSDelegate::GameInfo,defined in the Tribes tree,0,0
+ESDamage,similar name in the fork headers,0,0
+ESNavMarkerEvent,no source of member names yet,0,0
+EditRuleDlg,defined in the Tribes tree,0,0
+Elem *>,no source of member names yet,0,0
+F,no source of member names yet,0,0
+F,no source of member names yet,0,0
+F,no source of member names yet,0,0
+FileInfo,defined in the Tribes tree,0,0
+FileRStream,Dynamix debug layout (June 1999 PDB),0,0
+FileRWStream,Dynamix debug layout (June 1999 PDB),0,0
+FileWStream,Dynamix debug layout (June 1999 PDB),0,0
+FloatBinaryExprNode,Dynamix debug layout (June 1999 PDB),0,0
+FlyerDefinition,no source of member names yet,0,0
+Footprints,no source of member names yet,0,0
+Footprints::Image,no source of member names yet,0,0
+FuncCallExprNode,Dynamix debug layout (June 1999 PDB),0,0
+FunctionDeclStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+GFXBitmapArray,Dynamix debug layout (June 1999 PDB),0,0
+GFXCDSSurface,Dynamix debug layout (June 1999 PDB),0,0
+GFXDDSurface,Dynamix debug layout (June 1999 PDB),0,0
+GFXDevice,Dynamix debug layout (June 1999 PDB),0,0
+GFXFont,Dynamix debug layout (June 1999 PDB),0,0
+GFXMemSurface,Dynamix debug layout (June 1999 PDB),0,0
+GFXObsoleteFont,Dynamix debug layout (June 1999 PDB),0,0
+GFXPlugin,defined in the Tribes tree,0,0
+GFXSoftwareDevice,Dynamix debug layout (June 1999 PDB),0,0
+GFXSurface,Dynamix debug layout (June 1999 PDB),0,0
+GWCanvas,Dynamix debug layout (June 1999 PDB),0,0
+GWDialog,Dynamix debug layout (June 1999 PDB),0,0
+GWMain,Dynamix debug layout (June 1999 PDB),0,0
+GWMenu,Dynamix debug layout (June 1999 PDB),0,0
+GWToolWin,Dynamix debug layout (June 1999 PDB),0,0
+GWTreeList,Dynamix debug layout (June 1999 PDB),0,0
+GridBlock,Dynamix debug layout (June 1999 PDB),0,0
+GridBlockList,Dynamix debug layout (June 1999 PDB),0,0
+GridEdgeTable,Dynamix debug layout (June 1999 PDB),0,0
+GridEdgeTable::DetailData,Dynamix debug layout (June 1999 PDB),0,0
+GridEdgeTable::DetailData[10],no source of member names yet,0,0
+GridEdgeTable::Table,Dynamix debug layout (June 1999 PDB),0,0
+GridFile,Dynamix debug layout (June 1999 PDB),0,0
+GridHrlmList,Dynamix debug layout (June 1999 PDB),0,0
+GridRender,Dynamix debug layout (June 1999 PDB),0,0
+H,no source of member names yet,0,0
+HercDefinition,no source of member names yet,0,0
+IRCClient,defined in the Tribes tree,0,0
+IStringValPair_MemberWin,defined in the Tribes tree,0,0
+IString_MemberWin,defined in the Tribes tree,0,0
+ITRCollision,defined in the Tribes tree,0,0
+ITRCollision::ITRPolyBSPClip,defined in the Tribes tree,0,0
+ITRGeometry,defined in the Tribes tree,0,0
+ITRLighting,defined in the Tribes tree,0,0
+ITRMissionLighting,defined in the Tribes tree,0,0
+ITRRender,defined in the Tribes tree,0,0
+ITRShape,defined in the Tribes tree,0,0
+ITRVector<Point2F>,template instance (names follow its template),0,0
+ITRVector<Point3F>,template instance (names follow its template),0,0
+ITRVector<TPlaneF>,template instance (names follow its template),0,0
+IfStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+Inspect,defined in the Tribes tree,0,0
+InspectMemberWin,defined in the Tribes tree,0,0
+InspectWindow,defined in the Tribes tree,0,0
+Int32_MemberWin,defined in the Tribes tree,0,0
+InteriorPlugin,defined in the Tribes tree,0,0
+IssueOrderEvent,no source of member names yet,0,0
+J,no source of member names yet,0,0
+"L",no source of member names yet,0,0
+LSEditor,defined in the Tribes tree,0,0
+LSMapper,defined in the Tribes tree,0,0
+LSPlugin,defined in the Tribes tree,0,0
+LZHRStream,Dynamix debug layout (June 1999 PDB),0,0
+LZHWStream,Dynamix debug layout (June 1999 PDB),0,0
+LensFlare,defined in the Tribes tree,0,0
+LocalNavigationArrivedEvent,no source of member names yet,0,0
+Lock,Dynamix debug layout (June 1999 PDB),0,0
+LoopStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+"M",no source of member names yet,0,0
+"M",no source of member names yet,0,0
+"Map<String,SimToolWindow::TWButton>",template instance (names follow its template),0,0
+"Map<String,SimToolWindow::TWButton>::Element",template instance (names follow its template),0,0
+"Map<int,SimToolWindow::PartInfo>",template instance (names follow its template),0,0
+"Map<int,SimToolWindow::PartInfo>::Element",template instance (names follow its template),0,0
+MemRWStream,Dynamix debug layout (June 1999 PDB),0,0
+MissionEditor,defined in the Tribes tree,0,0
+MissionEditor::SelectionSet::Undo,defined in the Tribes tree,0,0
+MissionPlugin,defined in the Tribes tree,0,0
+MovPlay,defined in the Tribes tree,0,0
+MovPlayPlugin,defined in the Tribes tree,0,0
+"N",no source of member names yet,0,0
+Net::EventManager,defined in the Tribes tree,0,0
+Net::GhostManager,defined in the Tribes tree,0,0
+Net::PacketStream,defined in the Tribes tree,0,0
+Net::RemoteCreateEvent,defined in the Tribes tree,0,0
+NetPlugin,defined in the Tribes tree,0,0
+NodeEditor,defined in the Tribes tree,0,0
+"O",no source of member names yet,0,0
+OGLDevice,Dynamix debug layout (June 1999 PDB),0,0
+ObjectDeclNode,Dynamix debug layout (June 1999 PDB),0,0
+OpenGL::Surface,Dynamix debug layout (June 1999 PDB),0,0
+PA,no source of member names yet,0,0
+Persistent::AbstractClass,Dynamix debug layout (June 1999 PDB),0,0
+Persistent::AbstractTaggedClass,Dynamix debug layout (June 1999 PDB),0,0
+Persistent::AbstractUntaggedClass,Dynamix debug layout (June 1999 PDB),0,0
+Persistent::TaggedClass<BayesNet>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ChanceNode>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ESCSDelegate>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ESNavMarker>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ESNavMarkerEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<GFXFont>,template instance (names follow its template),0,0
+Persistent::TaggedClass<GFXObsoleteFont>,template instance (names follow its template),0,0
+Persistent::TaggedClass<GridBlock>,template instance (names follow its template),0,0
+Persistent::TaggedClass<GridFile>,template instance (names follow its template),0,0
+Persistent::TaggedClass<Hud::HudLayout>,template instance (names follow its template),0,0
+Persistent::TaggedClass<HudTimerEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<IRCClient>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ITRGeometry>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ITRMissionLighting>,template instance (names follow its template),0,0
+Persistent::TaggedClass<ITRShape>,template instance (names follow its template),0,0
+Persistent::TaggedClass<Net::CSDelegate>,template instance (names follow its template),0,0
+Persistent::TaggedClass<Net::RemoteCreateEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<Projectile>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SSIRCClient>,template instance (names follow its template),0,0
+Persistent::TaggedClass<Sfx::SoundEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimCameraOrbitEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimCameraPathRep>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimConsoleEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimConsoleScheduler>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimDamageEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimDebris>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimDebrisCloud>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimDebrisTable>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimDropPoint>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimExplosion>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimExplosionCloud>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimExplosionTable>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimFire>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimFireTable>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGroup>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ActiveCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::AnimateBMA>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ArrayCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::BitmapBox>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::BitmapCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::Canvas>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ComboBox>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::Control>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::EditControl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::HelpCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::MatrixCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::PaletteCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ProgressCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ScrollContentCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::ScrollCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::SimpleText>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::Slider>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TSControl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TestButton>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TestCheck>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TestControl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TestRadial>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TextEdit>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TextFormat>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TextList>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TextWrap>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimGui::TimerCtrl>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimInputEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimInterior>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimInteriorGrouping>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimInteriorShape>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimLight>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimMagnet>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimMarker>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimMessageEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimMovingInterior>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimPalette>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimPath>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimPathEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimPlanet>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimSet>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimShapeGroup>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimShapeGroupRep>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimSky>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimSoundSequenceEvent>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimSoundSource>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimStarField>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimTerrain>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimTrigger>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimVolume>,template instance (names follow its template),0,0
+Persistent::TaggedClass<SimVolumetric>,template instance (names follow its template),0,0
+Persistent::TaggedClass<StaticInterior>,template instance (names follow its template),0,0
+Persistent::TaggedClass<StaticShape>,template instance (names follow its template),0,0
+Persistent::TaggedClass<TS::CelAnimMesh>,template instance (names follow its template),0,0
+Persistent::TaggedClass<TS::MaterialList>,template instance (names follow its template),0,0
+Persistent::TaggedClass<TS::Shape>,template instance (names follow its template),0,0
+Persistent::VersionedBase,Dynamix debug layout (June 1999 PDB),0,0
+PlanetRenderImage,defined in the Tribes tree,0,0
+PlayerAddEvent,defined in the Tribes tree,0,0
+PlayerInfoEvent,no source of member names yet,0,0
+PlayerRemoveEvent,defined in the Tribes tree,0,0
+PlayerSuicideEvent,no source of member names yet,0,0
+Point2F_MemberWin,defined in the Tribes tree,0,0
+Point2I_MemberWin,defined in the Tribes tree,0,0
+Point3F_MemberWin,defined in the Tribes tree,0,0
+Point3I_MemberWin,defined in the Tribes tree,0,0
+PolyBSPClip,defined in the Tribes tree,0,0
+R,no source of member names yet,0,0
+"R",no source of member names yet,0,0
+RLERStream,Dynamix debug layout (June 1999 PDB),0,0
+RLEWStream,Dynamix debug layout (June 1999 PDB),0,0
+RVector<CollisionSurface>,template instance (names follow its template),0,0
+RVector<SimContainer *>,template instance (names follow its template),0,0
+Reactor,no source of member names yet,0,0
+RealF_MemberWin,defined in the Tribes tree,0,0
+RecordingTimeoutEvent,no source of member names yet,0,0
+RedbookPlugin,defined in the Tribes tree,0,0
+Resource<GFXBitmap>,template instance (names follow its template),0,0
+Resource<GFXBitmap>[17],template instance (names follow its template),0,0
+Resource<GFXBitmap>[2],template instance (names follow its template),0,0
+Resource<GFXBitmapArray>,template instance (names follow its template),0,0
+Resource<GFXBitmapArray>[2],template instance (names follow its template),0,0
+Resource<GFXFont>,template instance (names follow its template),0,0
+Resource<GFXPalette>,template instance (names follow its template),0,0
+Resource<GridFile>,template instance (names follow its template),0,0
+Resource<SimActionMap>,template instance (names follow its template),0,0
+Resource<TS::MaterialList>,template instance (names follow its template),0,0
+Resource<TS::Shape>,template instance (names follow its template),0,0
+Resource<TS::Shape>[11],template instance (names follow its template),0,0
+ResourceType,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeBayesNet,defined in the Tribes tree,0,0
+ResourceTypeConsoleScript,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGFXBitmap,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGFXBitmapArray,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGFXFont,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGFXPalette,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGridBlock,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeGridFile,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeITRGeometry,defined in the Tribes tree,0,0
+ResourceTypeITRLighting,defined in the Tribes tree,0,0
+ResourceTypeITRShape,defined in the Tribes tree,0,0
+ResourceTypeInteriorGroupingScript,defined in the Tribes tree,0,0
+ResourceTypeRawData,Dynamix debug layout (June 1999 PDB),0,0
+ResourceTypeStaticRawData,Dynamix debug layout (June 1999 PDB),0,0
+ReturnStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+"S",no source of member names yet,0,0
+SSTimerSet,no source of member names yet,0,0
+SSTimerSet::DoubleSet,no source of member names yet,0,0
+SSTimerSet::FixedSet,no source of member names yet,0,0
+SaveGame::Inventory,no source of member names yet,0,0
+ScanEvent,no source of member names yet,0,0
+ScoreColumnInfoEvent,no source of member names yet,0,0
+ScoreRowInfo,no source of member names yet,0,0
+ScoreRowInfoEvent,no source of member names yet,0,0
+ScoreRowInfo[4],no source of member names yet,0,0
+Sensor,same name in the fork headers,0,0
+Sfx::Base,defined in the Tribes tree,0,0
+Sfx::SoundEvent,defined in the Tribes tree,0,0
+ShadowRenderImage,defined in the Tribes tree,0,0
+Show_TagRange_Define_MemberWin,defined in the Tribes tree,0,0
+Show_TagRange_IString_MemberWin,defined in the Tribes tree,0,0
+Show_Tag_Define_MemberWin,defined in the Tribes tree,0,0
+Show_Tag_IString_MemberWin,defined in the Tribes tree,0,0
+Sim3DMouseEvent,defined in the Tribes tree,0,0
+SimActionHandler,defined in the Tribes tree,0,0
+SimActionMap,defined in the Tribes tree,0,0
+SimActionMap::Node,defined in the Tribes tree,0,0
+SimCameraMountEvent,defined in the Tribes tree,0,0
+SimCameraMountSet,defined in the Tribes tree,0,0
+SimCameraPathGroup,no source of member names yet,0,0
+SimCameraPathRep,no source of member names yet,0,0
+SimCameraRemountEvent,defined in the Tribes tree,0,0
+SimCameraSet,defined in the Tribes tree,0,0
+SimCameraUnmountEvent,defined in the Tribes tree,0,0
+SimCanvas,defined in the Tribes tree,0,0
+SimCanvasSet,defined in the Tribes tree,0,0
+SimCollideable,defined in the Tribes tree,0,0
+SimCollisionBoxImage,defined in the Tribes tree,0,0
+SimCollisionImage,defined in the Tribes tree,0,0
+SimCollisionInfo,defined in the Tribes tree,0,0
+SimCollisionItrImage,defined in the Tribes tree,0,0
+SimCollisionLineImage,defined in the Tribes tree,0,0
+SimCollisionSphereImage,defined in the Tribes tree,0,0
+SimCollisionTS3Image,defined in the Tribes tree,0,0
+SimCollisionTubeImage,defined in the Tribes tree,0,0
+SimConsoleEvent,defined in the Tribes tree,0,0
+SimConsolePlugin,defined in the Tribes tree,0,0
+SimConsoleScheduler,defined in the Tribes tree,0,0
+SimContainer,defined in the Tribes tree,0,0
+SimContainerDatabase,defined in the Tribes tree,0,0
+SimCoordinateDB,defined in the Tribes tree,0,0
+SimCoordinateDB::DimensionList,defined in the Tribes tree,0,0
+SimDebris,defined in the Tribes tree,0,0
+SimDebrisCloud,defined in the Tribes tree,0,0
+SimDebrisTable,defined in the Tribes tree,0,0
+SimDefaultContainerDatabase,defined in the Tribes tree,0,0
+SimDefaultOpenContainer,defined in the Tribes tree,0,0
+SimEditEvent,defined in the Tribes tree,0,0
+SimEventQueue,defined in the Tribes tree,0,0
+SimExplosion,defined in the Tribes tree,0,0
+SimExplosionTable,defined in the Tribes tree,0,0
+SimFire,defined in the Tribes tree,0,0
+SimFireTable,defined in the Tribes tree,0,0
+SimFrameEndNotifyEvent,defined in the Tribes tree,0,0
+SimGainFocusEvent,defined in the Tribes tree,0,0
+SimGame,defined in the Tribes tree,0,0
+SimGroup,defined in the Tribes tree,0,0
+SimGroupObjectIdEvent,defined in the Tribes tree,0,0
+SimGui::ActiveCtrl,defined in the Tribes tree,0,0
+SimGui::AddressBook,no source of member names yet,0,0
+SimGui::AnimateBMA,defined in the Tribes tree,0,0
+SimGui::BitmapCtrl,defined in the Tribes tree,0,0
+SimGui::Canvas,defined in the Tribes tree,0,0
+SimGui::ComboBox,defined in the Tribes tree,0,0
+SimGui::ComboPopUp,defined in the Tribes tree,0,0
+SimGui::Cursor,defined in the Tribes tree,0,0
+SimGui::EditControl,defined in the Tribes tree,0,0
+SimGui::GuiComboPopUp,similar name in the fork headers,0,0
+SimGui::GuiIRCBanControl,no source of member names yet,0,0
+SimGui::GuiIRCChannelScrollList,no source of member names yet,0,0
+SimGui::GuiIRCHelpCtrl,no source of member names yet,0,0
+SimGui::GuiIRCJoinControl,similar name in the fork headers,0,0
+SimGui::GuiIRCListBox,no source of member names yet,0,0
+SimGui::GuiIRCPeopleListBox,no source of member names yet,0,0
+SimGui::GuiIRCServerFancyList,no source of member names yet,0,0
+SimGui::GuiServerScrollList,no source of member names yet,0,0
+SimGui::GuiTextFormat,similar name in the fork headers,0,0
+SimGui::GuiTextList,similar name in the fork headers,0,0
+SimGui::HelpCtrl,defined in the Tribes tree,0,0
+SimGui::HostDelegate,no source of member names yet,0,0
+SimGui::HudComboPopUp,similar name in the fork headers,0,0
+SimGui::HudDlgPrefPopUp,no source of member names yet,0,0
+SimGui::HudDlgScoreBoard,no source of member names yet,0,0
+SimGui::HudMtrAimReticle,no source of member names yet,0,0
+SimGui::HudMtrAimReticle::DisplayItems,no source of member names yet,0,0
+SimGui::HudMtrAimReticle::DisplayItems[2],no source of member names yet,0,0
+SimGui::HudMtrCtrl::ResourceSet,no source of member names yet,0,0
+SimGui::HudMtrCtrl::ResourceSet[2],no source of member names yet,0,0
+SimGui::HudMtrDamage,no source of member names yet,0,0
+SimGui::HudMtrRadar,no source of member names yet,0,0
+SimGui::HudMtrSelectPopUp,no source of member names yet,0,0
+SimGui::HudMtrShields,no source of member names yet,0,0
+SimGui::HudMtrTarget,no source of member names yet,0,0
+SimGui::HudMtrWeapDisplay,no source of member names yet,0,0
+SimGui::HudMtrWeapDisplay::DispConsts,no source of member names yet,0,0
+SimGui::HudMtrWeapDisplay::DispConsts[2],no source of member names yet,0,0
+SimGui::HudSimpleText::ResourceSet,no source of member names yet,0,0
+SimGui::HudSimpleText::ResourceSet[2],no source of member names yet,0,0
+SimGui::MatrixCtrl,defined in the Tribes tree,0,0
+SimGui::Plugin,defined in the Tribes tree,0,0
+SimGui::ProgressCtrl,defined in the Tribes tree,0,0
+SimGui::Responder,defined in the Tribes tree,0,0
+SimGui::SaveLoadDelegate,no source of member names yet,0,0
+SimGui::Slider,defined in the Tribes tree,0,0
+SimGui::TSControl,defined in the Tribes tree,0,0
+SimGui::TestButton,defined in the Tribes tree,0,0
+SimGui::TestCheck,defined in the Tribes tree,0,0
+SimGui::TestControl,defined in the Tribes tree,0,0
+SimGui::TestRadial,defined in the Tribes tree,0,0
+SimGui::TextEdit,defined in the Tribes tree,0,0
+SimGui::TextFormat,defined in the Tribes tree,0,0
+SimGui::TextFormat::FontItem,defined in the Tribes tree,0,0
+SimGui::TextFormat::FontItem[10],no source of member names yet,0,0
+SimGui::TextFormat::bmpFormat,defined in the Tribes tree,0,0
+SimGui::TextFormat::bmpFormat[8],no source of member names yet,0,0
+SimGui::TextList,defined in the Tribes tree,0,0
+SimGui::TextWrap,defined in the Tribes tree,0,0
+SimGui::TimerCtrl,defined in the Tribes tree,0,0
+SimGuiConsolePlugin,defined in the Tribes tree,0,0
+SimIdBlockManager,defined in the Tribes tree,0,0
+SimIdDictionary,defined in the Tribes tree,0,0
+SimIdGenerator,defined in the Tribes tree,0,0
+SimInputConsumerSet,defined in the Tribes tree,0,0
+SimInputDevice,defined in the Tribes tree,0,0
+SimInputEvent,defined in the Tribes tree,0,0
+SimInputManager,defined in the Tribes tree,0,0
+SimInputPlugin,defined in the Tribes tree,0,0
+SimInterior,defined in the Tribes tree,0,0
+SimInterior::RenderImage,defined in the Tribes tree,0,0
+SimInteriorGrouping,defined in the Tribes tree,0,0
+SimInteriorShape,defined in the Tribes tree,0,0
+SimInteriorShape::RenderImage,defined in the Tribes tree,0,0
+SimInteriorShapeDatabasePVS,defined in the Tribes tree,0,0
+SimInteriorShapeDatabaseSimple,defined in the Tribes tree,0,0
+SimLight,defined in the Tribes tree,0,0
+SimLightSet,defined in the Tribes tree,0,0
+SimLoseFocusEvent,defined in the Tribes tree,0,0
+SimMCINotifyEvent,defined in the Tribes tree,0,0
+SimMIXNotifyEvent,defined in the Tribes tree,0,0
+SimMagnet,defined in the Tribes tree,0,0
+SimManager,defined in the Tribes tree,0,0
+SimMessageEvent,defined in the Tribes tree,0,0
+SimMovement,defined in the Tribes tree,0,0
+SimMovement::ContactList,defined in the Tribes tree,0,0
+SimMovement::ForceList,defined in the Tribes tree,0,0
+SimMovementCollisionEvent,defined in the Tribes tree,0,0
+SimMovingInterior,defined in the Tribes tree,0,0
+SimMovingShape,defined in the Tribes tree,0,0
+SimNameDictionary,defined in the Tribes tree,0,0
+SimObjectList,defined in the Tribes tree,0,0
+SimObjectTransformEvent,defined in the Tribes tree,0,0
+SimPalette,defined in the Tribes tree,0,0
+SimPartDebris,defined in the Tribes tree,0,0
+SimPartDebrisCloud,defined in the Tribes tree,0,0
+SimPath,defined in the Tribes tree,0,0
+SimPathEvent,defined in the Tribes tree,0,0
+SimPathManager,defined in the Tribes tree,0,0
+SimPlaceContainer,defined in the Tribes tree,0,0
+SimPlanet,defined in the Tribes tree,0,0
+SimPolledUpdateEvent,defined in the Tribes tree,0,0
+SimPreLoadManager,defined in the Tribes tree,0,0
+SimRenderDefaultImage[4],no source of member names yet,0,0
+SimRenderImage,defined in the Tribes tree,0,0
+SimRenderSet,defined in the Tribes tree,0,0
+SimResource,defined in the Tribes tree,0,0
+SimSet,defined in the Tribes tree,0,0
+SimShape,defined in the Tribes tree,0,0
+SimShapeGroup,defined in the Tribes tree,0,0
+SimShapeGroupRep,defined in the Tribes tree,0,0
+SimShapeImageDet,defined in the Tribes tree,0,0
+SimShapePlugin,defined in the Tribes tree,0,0
+SimSky,defined in the Tribes tree,0,0
+SimSmoke,defined in the Tribes tree,0,0
+SimSoundSequence,defined in the Tribes tree,0,0
+SimSoundSequence::channelInfo,defined in the Tribes tree,0,0
+SimSoundSequence::channelInfo[32],no source of member names yet,0,0
+SimSoundSequenceEvent,defined in the Tribes tree,0,0
+SimSoundSource,defined in the Tribes tree,0,0
+SimStarField,defined in the Tribes tree,0,0
+SimStarField::Region,defined in the Tribes tree,0,0
+SimStarField::Region[37],no source of member names yet,0,0
+SimTSShape,defined in the Tribes tree,0,0
+SimTagDictionary,defined in the Tribes tree,0,0
+SimTagValPair_MemberWin,defined in the Tribes tree,0,0
+SimTed,defined in the Tribes tree,0,0
+SimTed::Selection,defined in the Tribes tree,0,0
+SimTed::Selection::InfoArray,defined in the Tribes tree,0,0
+SimTed::SelectionStack,defined in the Tribes tree,0,0
+SimTedMouseCallback,defined in the Tribes tree,0,0
+SimTelnetPlugin,defined in the Tribes tree,0,0
+SimTerrain,defined in the Tribes tree,0,0
+SimTimeEvent,defined in the Tribes tree,0,0
+SimTimerEvent,defined in the Tribes tree,0,0
+SimTimerSet,defined in the Tribes tree,0,0
+SimToolSet,defined in the Tribes tree,0,0
+SimToolWindow,defined in the Tribes tree,0,0
+SimToolWindow::PartInfo,defined in the Tribes tree,0,0
+SimToolWindow::TWButton,defined in the Tribes tree,0,0
+SimTreePlugin,defined in the Tribes tree,0,0
+SimTreeView,defined in the Tribes tree,0,0
+SimTrigger,defined in the Tribes tree,0,0
+SimTriggerEvent,defined in the Tribes tree,0,0
+SimVolume,defined in the Tribes tree,0,0
+SimVolumetric,defined in the Tribes tree,0,0
+SimVolumetric::BoxRenderDmlImage,defined in the Tribes tree,0,0
+SimWinConsolePlugin,defined in the Tribes tree,0,0
+SimWorld,defined in the Tribes tree,0,0
+SimXYDB,defined in the Tribes tree,0,0
+SkyPlugin,defined in the Tribes tree,0,0
+SlotAccessNode,Dynamix debug layout (June 1999 PDB),0,0
+SlotAssignListNode,Dynamix debug layout (June 1999 PDB),0,0
+SlotAssignNode,Dynamix debug layout (June 1999 PDB),0,0
+SlotAssignOpNode,Dynamix debug layout (June 1999 PDB),0,0
+"SortableVector<Map<String,SimToolWindow::TWButton>::Element>",template instance (names follow its template),0,0
+"SortableVector<Map<int,SimToolWindow::PartInfo>::Element>",template instance (names follow its template),0,0
+SortableVector<Net::GhostManager::AddListEntry>,template instance (names follow its template),0,0
+SortableVector<Net::GhostManager::UpdateQueueEntry>,template instance (names follow its template),0,0
+SortableVector<SimDebrisTable::Entry>,template instance (names follow its template),0,0
+SortableVector<SimExplosionTable::Entry>,template instance (names follow its template),0,0
+SortableVectorPtr<SimRenderImage *>,template instance (names follow its template),0,0
+SortableVectorPtr<TS::ObjectInfo *>,template instance (names follow its template),0,0
+SortableVectorPtr<TS::Poly *>,template instance (names follow its template),0,0
+SortableVectorPtr<TS::ShapeInstance::Thread *>,template instance (names follow its template),0,0
+SoundFXPlugin,defined in the Tribes tree,0,0
+StmtNode,Dynamix debug layout (June 1999 PDB),0,0
+StrConstNode,Dynamix debug layout (June 1999 PDB),0,0
+StrcatExprNode,Dynamix debug layout (June 1999 PDB),0,0
+StreamIO,Dynamix debug layout (June 1999 PDB),0,0
+String,Dynamix debug layout (June 1999 PDB),0,0
+StringDescription_MemberWin,defined in the Tribes tree,0,0
+StringIndexDescription_MemberWin,defined in the Tribes tree,0,0
+StructDeclNode,Dynamix debug layout (June 1999 PDB),0,0
+T,no source of member names yet,0,0
+"T",no source of member names yet,0,0
+TBarCallback,defined in the Tribes tree,0,0
+TS::BoundingBox,Dynamix debug layout (June 1999 PDB),0,0
+TS::Camera,Dynamix debug layout (June 1999 PDB),0,0
+TS::CelAnimMesh,Dynamix debug layout (June 1999 PDB),0,0
+TS::Material,Dynamix debug layout (June 1999 PDB),0,0
+TS::MaterialList,Dynamix debug layout (June 1999 PDB),0,0
+TS::ObjectInstance,Dynamix debug layout (June 1999 PDB),0,0
+TS::OrthographicCamera,Dynamix debug layout (June 1999 PDB),0,0
+TS::PartInstance::BoundsObject,Dynamix debug layout (June 1999 PDB),0,0
+TS::PerspectiveCamera,Dynamix debug layout (June 1999 PDB),0,0
+TS::PolyList,Dynamix debug layout (June 1999 PDB),0,0
+TS::RenderContext,Dynamix debug layout (June 1999 PDB),0,0
+TS::RenderItem,Dynamix debug layout (June 1999 PDB),0,0
+TS::ResourceTypeTSShape,Dynamix debug layout (June 1999 PDB),0,0
+TS::SceneLighting,Dynamix debug layout (June 1999 PDB),0,0
+TS::Shadow,Dynamix debug layout (June 1999 PDB),0,0
+TS::Shadow::Cache,Dynamix debug layout (June 1999 PDB),0,0
+TS::Shape,Dynamix debug layout (June 1999 PDB),0,0
+TS::Shape::Mesh,Dynamix debug layout (June 1999 PDB),0,0
+TS::ShapeInstance,Dynamix debug layout (June 1999 PDB),0,0
+TS::ShapeInstance::PluginObjectInstance,Dynamix debug layout (June 1999 PDB),0,0
+TS::ShapeInstance::ShapeObjectInstance,Dynamix debug layout (June 1999 PDB),0,0
+TS::ShapeInstance::ThreadList,Dynamix debug layout (June 1999 PDB),0,0
+TTagDerefNode,Dynamix debug layout (June 1999 PDB),0,0
+TTagExprNode,Dynamix debug layout (June 1999 PDB),0,0
+TTagSetStmtNode,Dynamix debug layout (June 1999 PDB),0,0
+TankDefinition,no source of member names yet,0,0
+TargeteurChangedEvent,no source of member names yet,0,0
+TedPlugin,defined in the Tribes tree,0,0
+TedWindow,defined in the Tribes tree,0,0
+TerrainPlugin,defined in the Tribes tree,0,0
+ThreadBase,Dynamix debug layout (June 1999 PDB),0,0
+ToolPlugin,defined in the Tribes tree,0,0
+ToolPlugin::EditBox,no source of member names yet,0,0
+"U",no source of member names yet,0,0
+UnaryExprNode,Dynamix debug layout (June 1999 PDB),0,0
+V,no source of member names yet,0,0
+V,no source of member names yet,0,0
+V,no source of member names yet,0,0
+"V",no source of member names yet,0,0
+VarNode,Dynamix debug layout (June 1999 PDB),0,0
+Vector<Box2F>,template instance (names follow its template),0,0
+Vector<Box2F> *,template instance (names follow its template),0,0
+Vector<Box3F>,template instance (names follow its template),0,0
+Vector<CMDConsumer *>,template instance (names follow its template),0,0
+Vector<ComponentDefinition>,template instance (names follow its template),0,0
+Vector<ConfigurationDefinition>,template instance (names follow its template),0,0
+Vector<DNet::Transport *>,template instance (names follow its template),0,0
+Vector<DNet::VC *>,template instance (names follow its template),0,0
+Vector<Damage::CollisionImageProfile>,template instance (names follow its template),0,0
+Vector<ESCSDelegate::GameInfo *>,template instance (names follow its template),0,0
+Vector<ESCSDelegate::GameInfo::PlayerInfo>,template instance (names follow its template),0,0
+Vector<ESPluginInstance *>,template instance (names follow its template),0,0
+Vector<FormationDefinition>,template instance (names follow its template),0,0
+Vector<FormationDefinition> *,template instance (names follow its template),0,0
+Vector<GFXBitmap *>,template instance (names follow its template),0,0
+Vector<GridBlockListElem *>,template instance (names follow its template),0,0
+Vector<GridRange<int>>,template instance (names follow its template),0,0
+Vector<GridRender::DLightInfo>,template instance (names follow its template),0,0
+Vector<GridRender::Point>,template instance (names follow its template),0,0
+Vector<GridRender::Square>,template instance (names follow its template),0,0
+Vector<HWND__ *>,template instance (names follow its template),0,0
+Vector<HardPoint>,template instance (names follow its template),0,0
+Vector<HardPointDefinition>,template instance (names follow its template),0,0
+Vector<HiresLightMap>,template instance (names follow its template),0,0
+Vector<Hud::MeterType>,template instance (names follow its template),0,0
+Vector<ITRCollision::PlaneEntry>,template instance (names follow its template),0,0
+Vector<ITRGeometry::BSPLeafEmpty>,template instance (names follow its template),0,0
+Vector<ITRGeometry::BSPLeafSolid>,template instance (names follow its template),0,0
+Vector<ITRGeometry::BSPNode>,template instance (names follow its template),0,0
+Vector<ITRGeometry::Surface>,template instance (names follow its template),0,0
+Vector<ITRGeometry::Vertex>,template instance (names follow its template),0,0
+Vector<ITRInstance::LightThread *>,template instance (names follow its template),0,0
+Vector<ITRLighting::Huff16OptTableEntry>,template instance (names follow its template),0,0
+Vector<ITRLighting::Huffman16Leaf>,template instance (names follow its template),0,0
+Vector<ITRLighting::Huffman16Node>,template instance (names follow its template),0,0
+Vector<ITRLighting::Light>,template instance (names follow its template),0,0
+Vector<ITRLighting::State>,template instance (names follow its template),0,0
+Vector<ITRLighting::StateData>,template instance (names follow its template),0,0
+Vector<ITRLighting::Surface>,template instance (names follow its template),0,0
+Vector<ITRMissionLighting::IndexEntry>,template instance (names follow its template),0,0
+Vector<ITRRender::PointM>,template instance (names follow its template),0,0
+Vector<ITRShape::LOD>,template instance (names follow its template),0,0
+Vector<ITRShape::LODLightState>,template instance (names follow its template),0,0
+Vector<ITRShape::State>,template instance (names follow its template),0,0
+Vector<InspectMemberWin *>,template instance (names follow its template),0,0
+Vector<LensFlare::FlareInfo>,template instance (names follow its template),0,0
+"Vector<Map<String,SimToolWindow::TWButton>::Element>",template instance (names follow its template),0,0
+"Vector<Map<int,SimToolWindow::PartInfo>::Element>",template instance (names follow its template),0,0
+Vector<MissionEditor::SelectionSet::Undo::Entry>,template instance (names follow its template),0,0
+Vector<MissionEditor::ToolbarButton>,template instance (names follow its template),0,0
+Vector<MountPoint>,template instance (names follow its template),0,0
+Vector<MountPointDefinition>,template instance (names follow its template),0,0
+Vector<Navigation::SpecialPoint>,template instance (names follow its template),0,0
+Vector<Net::CSDelegate::GameEntry>,template instance (names follow its template),0,0
+Vector<Net::CSDelegate::PingEntry>,template instance (names follow its template),0,0
+Vector<Net::GhostManager::AddListEntry>,template instance (names follow its template),0,0
+Vector<Net::GhostManager::UpdateQueueEntry>,template instance (names follow its template),0,0
+Vector<Net::GhostRef>,template instance (names follow its template),0,0
+Vector<Persistent::AbstractTaggedClass::Field>,template instance (names follow its template),0,0
+Vector<PlayerRep *>,template instance (names follow its template),0,0
+Vector<Point2F>,template instance (names follow its template),0,0
+Vector<Point3F>,template instance (names follow its template),0,0
+Vector<PolyBSPClip::Edge>,template instance (names follow its template),0,0
+Vector<PolyBSPClip::Edge>[3],template instance (names follow its template),0,0
+Vector<PolyBSPClip::Face>,template instance (names follow its template),0,0
+Vector<PolyBSPClip::Node>,template instance (names follow its template),0,0
+Vector<PolyBSPClip::Vertex>,template instance (names follow its template),0,0
+Vector<Reactor::Consumer>,template instance (names follow its template),0,0
+Vector<ResSpecifier>,template instance (names follow its template),0,0
+Vector<Resource<GFXBitmap>>,template instance (names follow its template),0,0
+Vector<RuleInfo>,template instance (names follow its template),0,0
+Vector<Sensor::Blip>,template instance (names follow its template),0,0
+Vector<Sfx::Pair *>,template instance (names follow its template),0,0
+Vector<SimActionHandler::MapObjectPair>,template instance (names follow its template),0,0
+Vector<SimActionMap::Node>,template instance (names follow its template),0,0
+Vector<SimCameraSpline::SegmentPt>,template instance (names follow its template),0,0
+Vector<SimCameraWaypoint::Data>,template instance (names follow its template),0,0
+Vector<SimConsolePlugin *>,template instance (names follow its template),0,0
+Vector<SimCoordinateDB::DimensionEntry *>,template instance (names follow its template),0,0
+Vector<SimCoordinateDB::ObjectListEntry *>,template instance (names follow its template),0,0
+Vector<SimDebrisTable::Entry>,template instance (names follow its template),0,0
+Vector<SimDebrisTable::ShortListEntry>,template instance (names follow its template),0,0
+Vector<SimDebrisTable::ShortListEntry> *,template instance (names follow its template),0,0
+Vector<SimExplosion *>,template instance (names follow its template),0,0
+Vector<SimExplosionTable::Entry>,template instance (names follow its template),0,0
+Vector<SimExplosionTable::ShortListEntry>,template instance (names follow its template),0,0
+Vector<SimExplosionTable::ShortListEntry> *,template instance (names follow its template),0,0
+Vector<SimFireRecord>,template instance (names follow its template),0,0
+Vector<SimGui::AddressBook::Entry>,template instance (names follow its template),0,0
+Vector<SimGui::Control *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiActionList::Category *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiCompList::Component *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiIRCChannelFancyList::Channel *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiIRCServerFancyList::IRCServer *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiPhoneList::Entry>,template instance (names follow its template),0,0
+Vector<SimGui::GuiPopUpMenu::MenuEntry *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiProfilePack::CellItem *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiScoreList::Row>,template instance (names follow its template),0,0
+Vector<SimGui::GuiServerInfoList::Row>,template instance (names follow its template),0,0
+Vector<SimGui::GuiTextList::Entry>,template instance (names follow its template),0,0
+Vector<SimGui::GuiTextWrap *>,template instance (names follow its template),0,0
+Vector<SimGui::GuiTickerControl::TickerEntry *>,template instance (names follow its template),0,0
+Vector<SimGui::HudMapView::Icon *>,template instance (names follow its template),0,0
+Vector<SimGui::HudMapView::Icon>,template instance (names follow its template),0,0
+Vector<SimGui::OptionType>,template instance (names follow its template),0,0
+Vector<SimGui::SimpleText *>,template instance (names follow its template),0,0
+Vector<SimGui::TextFormat::msgFormat>,template instance (names follow its template),0,0
+Vector<SimGui::TextList::Entry>,template instance (names follow its template),0,0
+Vector<SimIdBlockManager::Entry>,template instance (names follow its template),0,0
+Vector<SimInputEvent>,template instance (names follow its template),0,0
+Vector<SimInteriorShape::InteriorLink>,template instance (names follow its template),0,0
+Vector<SimInteriorShape::LightAnimParam>,template instance (names follow its template),0,0
+Vector<SimInteriorShapeDatabasePVS::BSPNodeEntry>,template instance (names follow its template),0,0
+Vector<SimInteriorShapeDatabasePVS::BSPObjectEntry>,template instance (names follow its template),0,0
+Vector<SimInteriorShapeDatabasePVS::ObjectEntry>,template instance (names follow its template),0,0
+Vector<SimMovement::Contact>,template instance (names follow its template),0,0
+Vector<SimMovement::Force>,template instance (names follow its template),0,0
+Vector<SimMovement::MovementState>,template instance (names follow its template),0,0
+Vector<SimMovement::MovementState> *,template instance (names follow its template),0,0
+Vector<SimPath::Waypoint>,template instance (names follow its template),0,0
+Vector<SimPathManager::Path *>,template instance (names follow its template),0,0
+Vector<SimRenderImage *>,template instance (names follow its template),0,0
+Vector<SimStarField::Star>,template instance (names follow its template),0,0
+Vector<SimTed::Selection *>,template instance (names follow its template),0,0
+Vector<SimTed::Selection::pinInfo>,template instance (names follow its template),0,0
+Vector<SimTed::TedAction *>,template instance (names follow its template),0,0
+Vector<SimTelnetPlugin::TelnetClient>,template instance (names follow its template),0,0
+Vector<SimTerrain::Light>,template instance (names follow its template),0,0
+Vector<SimTrigger::Pair>,template instance (names follow its template),0,0
+Vector<String *>,template instance (names follow its template),0,0
+Vector<TMat3F *>,template instance (names follow its template),0,0
+Vector<TMat3F>,template instance (names follow its template),0,0
+Vector<TPlaneF>,template instance (names follow its template),0,0
+Vector<TS::CelAnimMesh::Face>,template instance (names follow its template),0,0
+Vector<TS::CelAnimMesh::Frame>,template instance (names follow its template),0,0
+Vector<TS::Material>,template instance (names follow its template),0,0
+Vector<TS::Name>,template instance (names follow its template),0,0
+Vector<TS::ObjectInfo>,template instance (names follow its template),0,0
+Vector<TS::PackedVertex>,template instance (names follow its template),0,0
+Vector<TS::PlaneEntry>,template instance (names follow its template),0,0
+Vector<TS::Shape::Detail>,template instance (names follow its template),0,0
+Vector<TS::Shape::FrameTrigger>,template instance (names follow its template),0,0
+Vector<TS::Shape::Keyframe>,template instance (names follow its template),0,0
+Vector<TS::Shape::Node>,template instance (names follow its template),0,0
+Vector<TS::Shape::Object>,template instance (names follow its template),0,0
+Vector<TS::Shape::Sequence>,template instance (names follow its template),0,0
+Vector<TS::Shape::SubSequence>,template instance (names follow its template),0,0
+Vector<TS::Shape::Transition>,template instance (names follow its template),0,0
+Vector<TS::Transform>,template instance (names follow its template),0,0
+Vector<Targeteur>,template instance (names follow its template),0,0
+Vector<TedPlugin::ConsoleCommand *>,template instance (names follow its template),0,0
+Vector<TrainingMission *>,template instance (names follow its template),0,0
+Vector<Vehicle::AnimationThread>,template instance (names follow its template),0,0
+Vector<VolumeItem>,template instance (names follow its template),0,0
+Vector<bool>,template instance (names follow its template),0,0
+Vector<char *>,template instance (names follow its template),0,0
+Vector<char>,template instance (names follow its template),0,0
+Vector<const char *>,template instance (names follow its template),0,0
+Vector<const char *> *,template instance (names follow its template),0,0
+Vector<float>,template instance (names follow its template),0,0
+Vector<int>,template instance (names follow its template),0,0
+Vector<long>,template instance (names follow its template),0,0
+Vector<unsigned char>,template instance (names follow its template),0,0
+Vector<unsigned int>,template instance (names follow its template),0,0
+Vector<unsigned long>,template instance (names follow its template),0,0
+Vector<unsigned short>,template instance (names follow its template),0,0
+Vector<void *>,template instance (names follow its template),0,0
+VectorPtr<ActionName *>,template instance (names follow its template),0,0
+VectorPtr<BayesNode *>,template instance (names follow its template),0,0
+VectorPtr<BayesNode::State *>,template instance (names follow its template),0,0
+VectorPtr<ChatEvent *>,template instance (names follow its template),0,0
+VectorPtr<ChatScheduler::ChatChannel *>,template instance (names follow its template),0,0
+VectorPtr<Damage::Component *>,template instance (names follow its template),0,0
+VectorPtr<Damage::Configuration *>,template instance (names follow its template),0,0
+VectorPtr<IRCClient::Channel *>,template instance (names follow its template),0,0
+VectorPtr<IRCClient::OnHandler *>,template instance (names follow its template),0,0
+VectorPtr<IRCClient::OutHandler *>,template instance (names follow its template),0,0
+VectorPtr<IRCClient::Person *>,template instance (names follow its template),0,0
+VectorPtr<MissionEditor::MissionMenu *>,template instance (names follow its template),0,0
+VectorPtr<MissionEditor::MissionMenuItem *>,template instance (names follow its template),0,0
+VectorPtr<Sfx::Profile *>,template instance (names follow its template),0,0
+VectorPtr<Sfx::SoundBuffer *>,template instance (names follow its template),0,0
+VectorPtr<SimDebris *>,template instance (names follow its template),0,0
+VectorPtr<SimEvent *>,template instance (names follow its template),0,0
+VectorPtr<SimNetObject *>,template instance (names follow its template),0,0
+VectorPtr<SimObject *>,template instance (names follow its template),0,0
+VectorPtr<SimRenderImage *>,template instance (names follow its template),0,0
+VectorPtr<SimShape *>,template instance (names follow its template),0,0
+VectorPtr<SimTreeView::ClassReg *>,template instance (names follow its template),0,0
+VectorPtr<TS::IndexList *>,template instance (names follow its template),0,0
+VectorPtr<TS::Light *>,template instance (names follow its template),0,0
+VectorPtr<TS::ObjectInfo *>,template instance (names follow its template),0,0
+VectorPtr<TS::Poly *>,template instance (names follow its template),0,0
+VectorPtr<TS::Shape::Mesh *>,template instance (names follow its template),0,0
+VectorPtr<TS::ShapeInstance::NodeInstance *>,template instance (names follow its template),0,0
+VectorPtr<TS::ShapeInstance::Thread *>,template instance (names follow its template),0,0
+VectorPtr<Vehicle::Order *>,template instance (names follow its template),0,0
+VectorPtr<VolumeRStream::SearchPathA *>,template instance (names follow its template),0,0
+VectorPtr<char *>,template instance (names follow its template),0,0
+VectorPtr<const char *>,template instance (names follow its template),0,0
+Vehicle::Order,no source of member names yet,0,0
+Vehicle::OrderAttack,no source of member names yet,0,0
+Vehicle::OrderFormation,no source of member names yet,0,0
+Vehicle::OrderGuard,no source of member names yet,0,0
+Vehicle::OrderRetreat,no source of member names yet,0,0
+Vehicle::mountData,no source of member names yet,0,0
+VehicleCollisionEvent,no source of member names yet,0,0
+VehicleCollisionImage,no source of member names yet,0,0
+VehicleDefinition,no source of member names yet,0,0
+VolumeRStream,Dynamix debug layout (June 1999 PDB),0,0
+VolumeRWStream,Dynamix debug layout (June 1999 PDB),0,0
+VolumeStream,Dynamix debug layout (June 1999 PDB),0,0
+W,no source of member names yet,0,0
+Weapon,no source of member names yet,0,0
+WeaponCollisionImage,no source of member names yet,0,0
+X,no source of member names yet,0,0
+Z,no source of member names yet,0,0
+"Z",no source of member names yet,0,0
+adBase,no source of member names yet,0,0
+b,no source of member names yet,0,0
+const Persistent::Base,defined in the Tribes tree,0,0
+debrisRenderImage,defined in the Tribes tree,0,0
+"e",no source of member names yet,0,0
+et::IPXVC,defined in the Tribes tree,0,0
+"g",no source of member names yet,0,0
+"i",no source of member names yet,0,0
+istent::TaggedClass<SimGui::TextList>,template instance (names follow its template),0,0
+j,no source of member names yet,0,0
+j,no source of member names yet,0,0
+k,no source of member names yet,0,0
+nderImage,no source of member names yet,0,0
+o,no source of member names yet,0,0
+o,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+p,no source of member names yet,0,0
+pu,no source of member names yet,0,0
+q,no source of member names yet,0,0
+tv,no source of member names yet,0,0
+typeinfo,similar name in the fork headers,0,0
+typeinfo *,no source of member names yet,0,0
