@@ -29,3 +29,6 @@ Sub0a04,ShieldState,class,vehicle_p.h,Vehicle +0xa04,vehicle_p.h:460,offset only
 PackBuf,ShieldUpdate,class,vehicle_p.h,,vehicle_p.h,a packed (network) buffer of the shield,2026-11-23,recon 4554014
 Obj234,Damage / ESDamage (esDamage.h),class,vehicle_p.h,+0x234,vehicle_p.h:377,offset only: the embedded damage object at Vehicle +0x234 (its entries DmgNote: veh6 GUESS),2026-11-22,
 "setCurrentTexture(ci, paletteIndex, pal)","TMU::setCurrentTexture(int tmuId, DWORD key, DWORD seq) (guess)",method,"glidetx.h, glidetx_1000.h",0x62977c,glidetx.h:93,"the Tribes parameter names: a cache info, a palette index and the palette",,
+Shape,TS::Shape,struct,"herc_p.h, tank_p.h, vehicle_p.h",object at [Vehicle +0x590]+0x14,"vehicle_m2.cpp, herc_p2.cpp","a shape with radius +4, center +8, findNode/findDetail (and count0c0 +0xc0 in vehicle_p.h = fDetails.size()): the TS::Shape the vehicle was loaded from",2026-11-24,
+ShapeHdr,ResourceObject (Resource<TS::Shape>),struct,"herc_p.h, tank_p.h, vehicle_p.h",Vehicle +0x590,tank_p2.cpp,"a header with the definition at +0x14: the ResourceObject, whose +0x14 is the loaded resource",2026-11-24,
+ShapeDef (count),TS::Shape (fDetails.size()),struct,"herc_p.h, tank_p.h, vehicle_p.h",+0xc0 of the shape,tank_p2.cpp,a definition with a count at +0xc0: the detail-level count of the shape,2026-11-24,

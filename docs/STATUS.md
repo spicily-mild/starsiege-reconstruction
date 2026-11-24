@@ -2,7 +2,7 @@
 **State (2026-11-24, 43rd session: 646 files, 53.458% bytes matching, check_state --full ALL CHECKS PASSED; header work, no byte change).**
 gOGLTx.h leads applied (macros gone); WeaponArray::fire order fixed (Borland pushes stack args left to right); ESShapeInstance has ONE
 definition (esShapeInstance.h); W-013 upcasts removed. New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
-and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). Nothing in progress.
+and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). W-008 done (44th session: hdr590 is Resource<TS::Shape>; stand-ins Shape/ShapeHdr/ShapeDef gone; no byte change). Nothing in progress.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -11,7 +11,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 645 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 18:09, 646 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-24 18:19, 646 swapped files): PASS, identical outside .reloc
 - from source: 646 files: 1482187 B = 53.42% of game code, 210605 B = 50.28% of game data from source
 - status table: functions: functional 68, lib 701, matching 8428, unstarted 5691
 - status table: BYTES matching: 1483076 of 2774280 reconstructable (53.458%); libraries (linked from the original .lib) 54008 B excluded
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** W-008 (cheap, header only: retype hdr590 Resource<ShapeHdr> -> Resource<TS::Shape>, drop the four casts and struct Shape; workarounds + placeholder rows), then grdRender (1a) with ONE matcher, then W-004 Turret rebase (matcher). A next multi-agent run only on the owner's words in that session.
+**START HERE:** grdRender (1a) with ONE matcher, then W-004 Turret rebase (matcher). A next multi-agent run only on the owner's words in that session.
 Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
