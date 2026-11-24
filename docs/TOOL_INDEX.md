@@ -55,6 +55,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `find_ready.py`: Find Tribes files that are ready to swap in unchanged
 - `find_whole.py`: Find compiled objects whose _TEXT and _DATA appear whole in retail (fixup bytes as wildcards)
 - `fix_dtor_names.py`: Find destructors that tables/verified_matches.csv names as constructors, and optionally rename them.
+- `fork_names.py`: Names from a third party's re-created Tribes game headers
 - `func_summary.py`: Summarise one retail 1.000 function
 - `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
 - `funcdiff_variants.py`: Like try_variants.py, but scores each variant with funcdiff.py (works for UNPLACED functions, whose port_file row shows nothing).

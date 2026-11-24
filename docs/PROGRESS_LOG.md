@@ -4247,3 +4247,16 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   (a new tool: gate it first on swapped back-ports whose 1999 header differs from Tribes'); not built.
   Tool: `scripts/probes/fork_headers_bc5.py SRC OUT --patches recon/notes/fork_headers_bc5_patches.txt` (48 patch lines; gate in its
   docstring). The agent wrote only the script, the patch file and the log; `tribes/` is unchanged.
+- **Owner's correction (2026-11-23, late): "Even if there are differences in r-049 files, the class names etc are likely HIGHLY informed
+  you need that information."** I had filed the fork headers as a compile aid only. Now their NAMES are an input of every class run:
+  `scripts/fork_names.py` (`--survey`, `CLASS [--body]`, `--grep WORD`; reads both forks, dwayneyuen's 51 files exported too) and the
+  "Tribes relatives" section of the brief prints the fork's class of the same or a similar name (`tribes_relatives.py`; its gate re-run:
+  90% first, 95% top 3, unchanged). Survey: the forks define 263 classes in 126 files; of 1,285 retail RTTI classes **19 have a class of
+  the same bare name** (13 with unstarted code, 209,012 B: Vehicle 89 KB, Tank 29 KB, Projectile 27 KB, Turret 18 KB, StaticShape
+  17.8 KB, PlayerManager 6.7 KB, Sfx::SoundEvent 6 KB, Snowfall 2.4 KB, SimGui::SmackerCtrl = FearGui::SmackerCtrl) and **48 a similar
+  name** once the prefixes Fear/FearGui/FG/Gui/ES/Sim/Hud are dropped (27 with unstarted code, 191,212 B: HercPlugin~FearPlugin 42 KB,
+  HudSimpleText~FGSimpleText, ESCSDelegate~FearCSDelegate 16.6 KB, GuiShapeView~ShapeView 11.8 KB, GuiIRCJoinControl, GuiIRCTextEdit,
+  ScrollCtrl, GuiComboBox, GuiTextList, GuiPopUpMenu; some loose pairs are noise: InputConfig::Plugin, ESBeamRenderImage). The byte
+  sweep's two GuiPopUpMenu hits are the same pair the names give. Rule kept: a name from there is cited "fork header (AlexHuck)" as a
+  guess with a confidence; member order, sizes and constant values are decided from retail. Skill `starsiege-only` step 2a, the
+  docstrings, STATUS and note N-005 (correction paragraph) say so now. Not measured: how many method and member names of each pair agree.

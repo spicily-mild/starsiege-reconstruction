@@ -14,7 +14,9 @@ first 89 (90%), top 3 94 (95%), found 99 (100%); 29 ranges have no usable string
 Round 2 (same day): the class-name line now needs a DEFINITION (`Name::f(` in a Tribes .cpp), not any use of the word. That line has
 no gate of its own (no independent truth): a lead only. Limits measured by scripts/probes/tribes_sibling_sweep.py: string evidence sees
 45% of known pairs at >= 3 rare strings (release builds drop assert texts) and 44% of files have under 3 rare strings: a clean result
-here does NOT prove a class has no Tribes relative. The Tribes game headers (program/inc) are missing from the tree, see STATUS 1a."""
+here does NOT prove a class has no Tribes relative. The Tribes game headers (program/inc) are missing from the tree; since 2026-11-23 the
+class-name part also prints the class of that name in a third party's RE-CREATED game headers (scripts/fork_names.py: names informed,
+layout guessed; same gate status as the class-name line: a lead only)."""
 import os, re, subprocess, sys, tempfile, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = ['--include=*.cpp', '--include=*.h', '--include=*.cs', '--include=*.CPP', '--include=*.H', '--include=*.strings']
@@ -40,6 +42,12 @@ def relatives(cls, lo, hi, top=5):
                            cwd=ROOT, capture_output=True, text=True, errors='replace')
         files = sorted(set(p.stdout.split()))
         o.append('class `%s` defined (`%s::f(`) in: %s' % (short, short, ', '.join(files[:8]) + (' (+%d)' % (len(files) - 8) if len(files) > 8 else '') if files else 'not in tribes/'))
+        try:      # 2026-11-23 (owner: the fork headers' class names are highly informed): the re-created Tribes game headers, by class name
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import fork_names
+            o.extend(fork_names.lines_for(cls))
+        except Exception as e:
+            o.append('fork headers: not read (%s)' % e)
     strs = range_strings(lo, hi)
     if not strs:
         o.append('strings of the range: none usable'); return o, []

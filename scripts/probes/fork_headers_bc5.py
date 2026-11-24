@@ -6,9 +6,10 @@ The TribesRebirth repository (github.com/AltimorTASDK/TribesRebirth, our tribes/
 FILES: the fork's commit 156bd74 says "Attempted to reconstruct the missing ~/program/inc/ header files. There will very likely be
 many issues here, lots of guessed constant values and uncertainty in how the inheritance hierarchy is laid out" (written for Visual
 Studio 2019 against Tribes 1.11). So: member NAMES are fixed by the Tribes .cpp files that use them, member ORDER, class sizes and
-constants are that author's guesses. Use: only to let tribes/program/code compile for scripts/probes/tribes_program_sweep.py
-(which Tribes game functions exist in retail 1.000 under other names). Never evidence for a layout; a file that is back-ported gets
-its own header in recon/include, decided from retail.
+constants are that author's guesses. Two uses: (1) this copy lets tribes/program/code compile for scripts/probes/tribes_program_sweep.py
+(which Tribes game functions exist in retail 1.000 under other names); (2) the NAMES in the headers are read before a class run
+(scripts/fork_names.py; owner, 2026-11-23: "the class names etc are likely HIGHLY informed you need that information"). Not evidence
+for a layout: a file that is back-ported gets its own header in recon/include, decided from retail.
 
 usage (repo root):  python3 -I scripts/probes/fork_headers_bc5.py SRC_INC OUT_INC [--patches FILE]
   SRC_INC  the exported fork folder (git -C tribes archive cf52c2e program/inc | tar -x -C data/tribes_forks/alexhuck_cf52c2e)

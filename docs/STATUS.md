@@ -32,11 +32,11 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007 comes with the class runs. Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
 1a. **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
    netCSDelegate 31/39 exact (7.2 KB), persist 31/37, glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
-   not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall (game headers).
-   Details: PROGRESS_LOG thirty-fifth. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem. Glide headers: `tribes/darkstar/Dgfx/glide`, on the path now.
-   **Game headers:** only a third party's re-creation exists (AlexHuck fork, 213 files, guesses; refs in `tribes/.git`, export `data/tribes_forks/`). With them
-   `tribes_program_sweep.py --fork` compiles 116 of 205 game files: by bytes only 1.4 KB of unstarted retail code is Tribes game code (leads: FearMissionPlugin
-   628 B at 0x4aedd0, fearGuiPopUpMenu ~ GuiPopUpMenu); a search ignoring member offsets is the stronger test, not built (PROGRESS_LOG thirty-fifth).
+   not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
+   **Game headers:** a third party's re-creation (AlexHuck fork, 213 files; export `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):**
+   `scripts/fork_names.py --survey`: 19 retail classes with the same class name there (209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape,
+   PlayerManager) and 48 similar (HercPlugin~FearPlugin, ESCSDelegate~FearCSDelegate, Gui*~FG*); the brief prints the class; layouts stay retail's.
+   By bytes (`tribes_program_sweep.py --fork`, 116 of 205 files compile) only 1.4 KB matches: relatives differ in layout; an offset-blind search is not built.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
    NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from SmackerCtrl; no Tribes relative), then the queue. GuiIRCListBox waits on onRender, ActionCoordinator's

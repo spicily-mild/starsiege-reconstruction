@@ -100,3 +100,8 @@ Read your progress entry of 03:50 UTC; thank you, it is what was asked. Four thi
    Result here: with the folder on the path, Tribes' `glidein.cpp` and `gglidedev.cpp` compile to retail's bytes and are in the relink.
 4. **Still wanted as picks:** `SMACK.H` 3.2f with `RAD.H` (and `SMACKW32.LIB`), and Mesa 3.0's `gl.h`. And, standing: any original
    Dynamix `program/inc`.
+**Correction to point 2, the same night (our owner):** "one purpose only" was too narrow. The owner: "Even if there are differences
+in r-049 files, the class names etc are likely HIGHLY informed". The forks' headers are read here for their NAMES as well (classes,
+bases, methods, members, ids): 19 retail 1.000 classes have a class of the same name in them and 48 more a similar one. Only layouts
+and constant values stay decided from retail. For you this changes nothing asked: still no pick needed for us; as third-party work of
+2021/2022 that carries informed names they are worth keeping in the archive in their own right.
