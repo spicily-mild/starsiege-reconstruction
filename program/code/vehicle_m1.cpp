@@ -82,9 +82,9 @@ void Vehicle::sub_4738f4()
       }
       image->sub_4831bc();
       for (int i = 0; i < obj594->collDetail; i++)
-         ((TS::ShapeInstance *)obj594)->animateDetail(i);
+         obj594->animateDetail(i);
       int dl = 0;
-      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, ((TS::ShapeInstance *)obj594)->getDetail(dl), 0, parts, true, *rm);
+      TS::PartInstance::breakShape((TS::ShapeInstance *)obj594, obj594->getDetail(dl), 0, parts, true, *rm);
       int explId = 0x55c6d;
       float explImpulse = 600.0f;
       SimDebrisPartInfo *pi = &vehPartInfoA[0];

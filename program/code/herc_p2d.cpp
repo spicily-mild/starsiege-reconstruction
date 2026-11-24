@@ -14,7 +14,7 @@
 void Herc::getEyeTransform(TMat3F *out)
 {
    if (nodeB != -1)
-      ((TS::ShapeInstance *)obj594)->animateDetail(nodeB);
+      obj594->animateDetail(nodeB);
    TMat3F node;
    if (nodeA != -1)
       node = obj594->xformAt(nodeA);

@@ -125,7 +125,7 @@ bool Herc::sub_4a2c70(SimQuery *qq)
    sub_46cd58(qq);
    if (unkC54 == 3 && nodeA != -1 && nodeB != -1)
    {
-      ((TS::ShapeInstance *)obj594)->animateDetail(nodeB);
+      obj594->animateDetail(nodeB);
       ((Query495 *)qq)->pos = obj594->xformAt(nodeA).p;
    }
    else
@@ -151,7 +151,7 @@ bool Herc::addForce(int ftype, const Point3F &vector, bool ignoreMass)
 void Herc::getEyeTransform(TMat3F *out)
 {
    if (nodeB != -1)
-      ((TS::ShapeInstance *)obj594)->animateDetail(nodeB);
+      obj594->animateDetail(nodeB);
    TMat3F node;
    if (nodeA != -1)
       node = obj594->xformAt(nodeA);
@@ -201,7 +201,7 @@ void Herc::sub_4a2f4c()
    }
    else if (nodeA != -1 && nodeB != -1)
    {
-      ((TS::ShapeInstance *)obj594)->animateDetail(nodeB);
+      obj594->animateDetail(nodeB);
       base = obj594->xformAt(nodeA);
       base.p.y = 0;
    }

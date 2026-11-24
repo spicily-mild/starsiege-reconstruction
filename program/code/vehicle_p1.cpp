@@ -588,7 +588,7 @@ void Vehicle::sub_479640(int id, char forward)
          return;
    PairA e;
    e.id = id;
-   e.p = (SeqThread *)((TS::ShapeInstance *)obj594)->CreateThread();
+   e.p = (SeqThread *)obj594->CreateThread();
    ((TS::ShapeInstance::Thread *)e.p)->SetSequence(id, 0.0f, true);
    float dir = forward ? 1.0f : -1.0f;
    e.p->f18 = dir;      // Thread::fTimeScale (private in the Tribes header, set inline in retail)
@@ -603,7 +603,7 @@ void Vehicle::sub_479718(int id)
    for (int i = 0; i < list5a0.size(); i++)
       if (id == list5a0[i].id)
       {
-         ((TS::ShapeInstance *)obj594)->DestroyThread((TS::ShapeInstance::Thread *)list5a0[i].p);
+         obj594->DestroyThread((TS::ShapeInstance::Thread *)list5a0[i].p);
          list5a0.erase(&list5a0[i]);
          return;
       }

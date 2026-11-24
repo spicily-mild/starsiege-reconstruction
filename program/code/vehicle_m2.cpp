@@ -311,7 +311,7 @@ void Vehicle::sub_471f70(int part, Point3F *out, char shapeFrame)
          si = sub518.img48->shape48;
       else
          si = image->unk234;
-      ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
+      si->animateDetail(si->collDetail);
       TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, -1);
       Point3F w;
       if (node == 0 || node->fObjectList.empty())
@@ -372,7 +372,7 @@ void Vehicle::sub_4721e4(int part, Box3F *out)
          si = sub518.img48->shape48;
       else
          si = image->unk234;
-      ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
+      si->animateDetail(si->collDetail);
       TS::ShapeInstance::NodeInstance *node = sub_4688fc(part, -1);
       if (node == 0 || node->fObjectList.empty())
       {
@@ -420,7 +420,7 @@ void Vehicle::sub_472394(int part, const Point3F &at, const Point3F &vel, char w
          float light;
          char lit = sub_482b68(&light, &xform, obj594, root);
          for (int i = 0; i < n; i++)
-            ((TS::ShapeInstance *)obj594)->animateDetail(i);
+            obj594->animateDetail(i);
          TS::ShapeInstance::NodeInstance *node0 = sub_4688fc(part, 0);
          TS::PartInstance::pullOff((TS::ShapeInstance *)obj594, node0, parts, true, *rm);
          SimPartDebris **list = 0;
@@ -501,7 +501,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
          TS::ShapeInstance::PluginObjectInstance *po = 0;
          if (obj)
          {
-            ((TS::ShapeInstance *)si)->animateDetail(si->collDetail);
+            si->animateDetail(si->collDetail);
             TS::ObjectInstance **last = &obj->fObjectList.back();
             po = dynamic_cast<TS::ShapeInstance::PluginObjectInstance *>(*last);
          }
