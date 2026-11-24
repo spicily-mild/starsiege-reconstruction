@@ -203,6 +203,7 @@ recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_4dd49c.obj,0x4dd49c,0x4dd4ec,,
 recon/twins/int/code/Slider_g_4ddc88.cpp,Slider_g_4ddc88.obj,0x4ddc88,0x4ddcb0,,,1
 recon/twins/int/code/Slider_g_4dde90.cpp,Slider_g_4dde90.obj,0x4dde90,0x4ddeb4,,,1
 recon/twins/int/code/J10F4e0308_4e0308.cpp,J10F4e0308_4e0308.obj,0x4e0308,0x4e0338,,,1
+recon/program/code/fearGuiSmacker.cpp,fearGuiSmacker.obj,0x4e1624,0x4e250c,0x6d75a8,0x6d7840,4
 recon/twins/int/code/GuiTextList_4e2c90.cpp,GuiTextList_4e2c90.obj,0x4e2c90,0x4e2d84,,,1
 recon/twins/int/code/TextList_g_4e2f90.cpp,TextList_g_4e2f90.obj,0x4e2f90,0x4e2fb0,,,1
 recon/twins/int/code/TextList_4e3280.cpp,TextList_4e3280.obj,0x4e3280,0x4e32c0,,,1

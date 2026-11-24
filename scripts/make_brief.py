@@ -7,6 +7,7 @@ usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
+Section "Tribes relatives" (2026-11-23): scripts/tribes_relatives.py (class name and strings in tribes/; gate 90% first, 95% top 3).
 Section "Twin code" (2026-11-20): twin-job functions of the range (recon/twins/results.csv, SAME-SHAPE) to copy.
 Section "Game evidence" (2026-11-22): for the commands the range handles, the lab's findings (tables/from_lab_engine_facts.csv) and the
 1.000 sweep answers that are not usage/ran; measured that day: 24 handler commands have lab rows (120 rows), ESBasePlugin 16, HercPlugin 6.
@@ -15,6 +16,7 @@ retail_tables.py) that fall in the range: console commands with usage text, scri
 Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
 import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT + '/scripts')
 PY = ROOT + '/.venv/bin/python'
 cls = sys.argv[1]
 def run(*a):
@@ -92,6 +94,10 @@ for b in bases:
     hits = subprocess.run(['grep', '-rlE', r'(class|struct)\s+(DLLAPI\s+)?%s\b[^;]*$' % re.escape(short), 'tribes/darkstar', 'tribes/program',
                            '--include=*.h'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     o.append('- %s: %s' % (b, ', '.join(hits[:4]) or 'not in Tribes'))
+import tribes_relatives as _tr   # 2026-11-23: the class itself in Tribes, under any namespace (SmackerCtrl was FearGui::SmackerCtrl)
+o += ['', '## Tribes relatives (scripts/tribes_relatives.py: the class name and the range\'s strings in tribes/; READ the top files before writing:',
+      'a hit on the class name or on several distinct strings means a Tribes file to back-port from, skill `backport`)', '```']
+o += _tr.relatives(cls, lo, hi)[0] + ['```']
 o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
 for r in funcs:
     o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']

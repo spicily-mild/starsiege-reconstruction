@@ -592,3 +592,4 @@ recon/program/code/actionCoordinator_p4.cpp 45990c
 recon/program/code/actionCoordinator_p5.cpp 459b98
 recon/program/code/actionCoordinator_p6.cpp 45a5e8 6bb134
 recon/program/code/actionCoordinator_p7.cpp 45a894
+recon/program/code/fearGuiSmacker.cpp 4e1624 6d75a8

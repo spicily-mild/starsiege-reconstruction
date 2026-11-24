@@ -130,7 +130,6 @@ addr,size,source,file,symbol
 0x4d74fc,52,twin,left1,SimpleText::setFont
 0x4dc3f0,29,twin,job03,ComboPopUp_g::setPos
 0x4dc884,18,twin,job03,ComboPopUp_g::vfunc_54_guess
-0x4e1fe4,23,twin,job08,SmackerCtrl_g::processEvent
 0x4e250c,51,twin,left2,BlockStream::BlockStream
 0x4e3488,19,twin,job02,SimGui::TextList::onRemove
 0x4e4500,117,twin,job06,GFXCDSSurface::GFXCDSSurface

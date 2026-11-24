@@ -1,10 +1,8 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-23, thirty-third session: GuiTabCtrl and main-file class runs; relink 584 files, unchanged).**
+**State (2026-11-23, thirty-fourth session: L-012 answered, SmackerCtrl swapped in; relink 585 files).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
-`tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed.
-This session (PROGRESS_LOG "thirty-third session"): GuiTabCtrl file 0x4f2f58-0x4f456c: 19 of 20 exact (5,248 B, second tier), not swapped:
-loadTabBitmaps 0x4f3a20 register only and the ctor emits vtable+thunks (C30; blockers.csv); main file esMain.cpp 0x401218-0x40246c: 13 of 16
-exact (2,618 B), blocked by ESMain::start (SimWorld spill) and setupServerManager (register), no cut; quirks C72, C73.
+`tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled.
+This session (PROGRESS_LOG "thirty-fourth"): L-012 (b) answered; R-049 to the archive; SmackerCtrl back-ported (19/19); tool tribes_relatives.py.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit, and the context is the cost** (measured: reading the conversation again on every request was 61% to 81% of the last five long sessions).
@@ -13,13 +11,13 @@ goes to ONE agent (fresh context). A two-minute check runs in the foreground unl
 File-loss risks come before tokens. An agent's token use shows only on the owner's usage page.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 583 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 20:25, 584 swapped files): PASS, identical outside .reloc
-- from source: 584 files: 1338604 B = 48.25% of game code, 190613 B = 45.51% of game data from source
-- status table: functions: functional 68, lib 701, matching 7783, unstarted 6308
-- status table: BYTES matching: 1339432 of 2774280 reconstructable (48.280%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 584 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-23 21:21, 585 swapped files): PASS, identical outside .reloc
+- from source: 585 files: 1342420 B = 48.39% of game code, 191277 B = 45.67% of game data from source
+- status table: functions: functional 68, lib 701, matching 7812, unstarted 6279
+- status table: BYTES matching: 1343248 of 2774280 reconstructable (48.418%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 310 functions, 85228 B; twins (same shape) 76 functions, 4132 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 310 functions, 85228 B; twins (same shape) 75 functions, 4109 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 151, same order as retail: 148
 <!-- figures:end -->
@@ -37,7 +35,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
    `class_queue.py`, `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). What is done, per file: `tables/class_runs.csv`; what waits: `tables/blockers.csv`.
    Next: the queue as `session_start.py` prints it, after a look at each run's bounds (a brief with far more functions than the queue's count runs into a shared block: cut it to
-   its core, as for GuiIRCView (§4a); a Tribes name on a neighbour means there may be a Tribes file to port). GuiTabCtrl done 2026-11-23 (blocked, see above); main file done 2026-11-23 (blocked; 0x40246c-0x404460 is TDs and communals, not source). GuiIRCListBox waits on onRender, ActionCoordinator's middle on onSimActionEvent (needs a `VehicleCreateRequestEvent` constructor with the address in `PlayerManager.h`: headers). Later or blocked: the Herc float file
+   its core, as for GuiIRCView (§4a); a Tribes name on a neighbour means there may be a Tribes file to port). SmackerCtrl done 2026-11-23 (a Tribes back-port: fearGuiSmacker.cpp, 19/19 swapped; header `recon/include/smackerCtrl.h`); NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from it; no Tribes relative). Brief section "Tribes relatives" now: read it before every run (skill step 2a). GuiTabCtrl done 2026-11-23 (blocked); main file done 2026-11-23 (blocked; 0x40246c-0x404460 is TDs and communals, not source). GuiIRCListBox waits on onRender, ActionCoordinator's middle on onSimActionEvent (needs a `VehicleCreateRequestEvent` constructor with the address in `PlayerManager.h`: headers). Later or blocked: the Herc float file
    0x49c4c4-0x4a1bfc, the type-descriptor block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv` (delinker rules done 2026-11-21). From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Tank `processEvent` done 2026-11-22. Vehicle manager reloads: find what puts
    an inline helper's argument in eax (blockers.csv row). Literal alignment (Herc camera, StaticShape/Vehicle literal owners), register-only cases (SaveGame `loadSlotFile`, Weapon

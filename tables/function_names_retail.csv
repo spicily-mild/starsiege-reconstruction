@@ -3,7 +3,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x401059,103,,,,,,
 0x4010c0,57,,,,,,
 0x4010f9,287,,,,,,
-0x401218,392,,,,,,
+0x401218,352,,,,,,
+0x401378,0,,start:extra,,,,
 0x4013a0,1128,,,,,,
 0x401808,276,EarthSiegeGame::endFrame,carried:vtable-override,80,0x401968,vtable EarthSiegeGame#3 [same-size],EarthSiegeGame#3
 0x40191c,32,,start:status,,,,

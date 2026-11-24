@@ -161,6 +161,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
 - `toolbin_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
+- `tribes_relatives.py`: Tribes relatives of a retail range
 - `try_func.py`: One-command loop for cheap agents
 - `try_variants.py`: Try several spellings of one snippet in a recon file (or header) and rebuild the TU after each
 - `tu_report.py`: Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).
@@ -205,6 +206,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
 - `tool_frames.py`: Probe: frame size of every function of a compiled recon object beside the same file's functions in a Dynamix tool binary.
 - `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
+- `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)
 
 ## tools/ (toolchain wrappers and checks)
 - `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.

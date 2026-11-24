@@ -23,6 +23,10 @@ confidence until a string, a script or a patch note confirms it.
    classes the RTTI does not. Its "Game evidence" section (since 2026-11-22) lists, for those commands, what the lab saw the
    running game do (return values, server ends, messages; `tables/from_lab_engine_facts.csv`) and the 1.000 sweep answers
    unknown / crash / hung: behaviour to explain from the code, not to work out again; a run that is missing is asked of the lab.
+2a. **Tribes first (owner, 2026-11-23: "Make sure you're using Tribes source files to inform your decisions before starting work").**
+   Read the brief's "Tribes relatives" section (`scripts/tribes_relatives.py`: the class name under any namespace and the range's
+   strings in `tribes/`; gate 90% first, 95% top 3). A class-name hit or several distinct strings = a Tribes file: back-port it
+   (skill `backport`) and tell the agent so. SmackerCtrl was queued Starsiege-only and is Tribes `FearGui::SmackerCtrl` (19/19 exact).
 3. **Decide the file's bounds before writing.** A class run is not the 1999 file. The brief's "File extent" section
    (`scripts/file_bounds.py`) gives the vtable users (a class's first constructor is usually the file start), a lower-bound
    range and how far the file may reach. It is a hint (measured: right or too narrow in 70% of 184 swapped files, too wide in

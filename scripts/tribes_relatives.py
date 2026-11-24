@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Tribes relatives of a retail range: which Tribes source files hold the run's class name or its strings (2026-11-23).
+Why: SimGui::SmackerCtrl was queued as Starsiege-only although Tribes has FearGui::SmackerCtrl (program/code/fearGuiSmacker.cpp,
+same smackW32.dll / _SmackOpen@12 strings); the brief only looked for the BASES in Tribes. Owner, 2026-11-23: "Make sure you're
+using Tribes source files to inform your decisions before starting work on recovery". make_brief.py prints this as a section.
+usage (repo root): python3 -I scripts/tribes_relatives.py CLASS|- 0xLO 0xHI [--top N]
+  CLASS  the class name (namespace stripped, searched as a word in tribes/ .cpp/.h/.cs); `-` for none
+  The range's strings come from blockmap.py (string column); each is searched as fixed text in tribes/ .cpp/.h/.cs/.strings.
+Prints: class-name hits (files), then files ranked by the number of the range's distinct strings they hold, with examples.
+A hit is a lead to read, not a file match: a shared string (a pref name, a GUI tag) can sit in several files.
+Gate: scripts/probes/tribes_relatives_gate.py (retail ranges of swapped Tribes back-ports, the true file known): score in the
+docstring of that probe and here. SCORE (2026-11-23, round 1, strings only, no class name): of 128 swapped back-ports, 99 with usable strings: the true Tribes file
+first 89 (90%), top 3 94 (95%), found 99 (100%); 29 ranges have no usable string (the class-name search is all there is then). Passed."""
+import os, re, subprocess, sys, tempfile, collections
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXT = ['--include=*.cpp', '--include=*.h', '--include=*.cs', '--include=*.CPP', '--include=*.H', '--include=*.strings']
+
+def range_strings(lo, hi):
+    p = subprocess.run([ROOT + '/.venv/bin/python', '-I', 'scripts/blockmap.py', hex(lo), hex(hi)], cwd=ROOT,
+                       capture_output=True, text=True, errors='replace')
+    out = set()
+    for line in p.stdout.splitlines():
+        parts = line.split('|')
+        if len(parts) < 3: continue
+        for s in parts[1].split(' ; '):
+            s = s.strip().rstrip('*').strip()
+            if len(s) >= 5 and '\\' not in s and re.search(r'[A-Za-z]{3}', s): out.add(s)
+    return sorted(out)
+
+def relatives(cls, lo, hi, top=5):
+    o = []
+    if cls and cls != '-':
+        short = cls.split('::')[-1]
+        p = subprocess.run(['grep', '-rlw', short, 'tribes'] + EXT, cwd=ROOT, capture_output=True, text=True, errors='replace')
+        files = sorted(set(p.stdout.split()))
+        o.append('class name `%s` as a word: %s' % (short, ', '.join(files[:8]) + (' (+%d)' % (len(files) - 8) if len(files) > 8 else '') if files else 'not in tribes/'))
+    strs = range_strings(lo, hi)
+    if not strs:
+        o.append('strings of the range: none usable'); return o, []
+    with tempfile.NamedTemporaryFile('w', delete=False, suffix='.pat') as f:
+        f.write('\n'.join(strs) + '\n'); pat = f.name
+    p = subprocess.run(['grep', '-rFo', '-f', pat, 'tribes'] + EXT, cwd=ROOT, capture_output=True, text=True, errors='replace')
+    os.unlink(pat)
+    hits = collections.defaultdict(set)
+    sset = set(strs)
+    for line in p.stdout.splitlines():
+        fn, _, m = line.partition(':')
+        if m in sset: hits[fn].add(m)
+    rank = sorted(hits.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    o.append('strings of the range: %d; Tribes files holding them (distinct strings, examples):' % len(strs))
+    for fn, ss in rank[:top]:
+        o.append('  %3d  %s  %s' % (len(ss), fn, ' ; '.join(sorted(ss, key=len, reverse=True)[:4])[:150]))
+    if not rank: o.append('  none')
+    return o, rank
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    top = 5
+    if '--top' in a: i = a.index('--top'); top = int(a[i + 1]); del a[i:i + 2]
+    if len(a) != 3: sys.exit(__doc__)
+    lines, _ = relatives(a[0], int(a[1], 16), int(a[2], 16), top)
+    print('\n'.join(lines))

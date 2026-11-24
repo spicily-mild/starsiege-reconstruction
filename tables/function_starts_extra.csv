@@ -1,4 +1,5 @@
 addr,kind,confidence,evidence
+0x401378,recon_exact,0.95,esMain @CDInfo@isDrive$qqrui
 0x40191c,call_target,0.9,call at 0x402455
 0x402528,call_target,0.9,call at 0x4043b6
 0x403180,data_ref,0.9,referenced from .data 0x6b4a20

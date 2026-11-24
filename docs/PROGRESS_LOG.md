@@ -4142,3 +4142,14 @@ the sharing rule is not written into the exchange README, which holds the rules 
   GWCanvas::create 0x568b80, GWWindowClass::registerClass 0x565728, GWWindow::create 0x565be8): the only exit with code 0 there is registerClass's
   `exit(FALSE)` (process-local class, unlikely to fail); a failed CreateWindow prints and goes on; a fault gives 0xC0000005. Reading: a DLL in the
   folder (mem.dll, display wrapper). Test proposed to the lab. EXCHANGE_REQUESTS "Answered: L-012 (b)", SCRIPT_FACTS §17.
+- SmackerCtrl (S1 queue, "Starsiege-only") is a Tribes back-port: `tribes/program/code/fearGuiSmacker.cpp` (FearGui::SmackerCtrl; found
+  after the owner's note that Smacker is RAD's video format). One sonnet matcher: `recon/program/code/fearGuiSmacker.cpp` 0x4e1624-0x4e250c,
+  19/19 exact, 3,734 B; private header `recon/include/smackerCtrl.h` (Smack struct fields and FN_Smack* typedefs are guesses from the
+  smack.h layout and the @N suffixes; R-049 asks the archive for smack.h 3.x and fearGuiSmacker.h). check_state --full ALL CHECKS PASSED,
+  585 files, 48.418%. Six retail differences from Tribes in differences_1999.csv (no onKeyDown/onMouseDown, foreground volume scaling,
+  movie-end message -1, inspectRead does not store smkTag, onPreRender isVisible, volume 0). GuiSPHelpCtrl 0x4e250c starts the next file.
+- Owner, 2026-11-23: "Make sure you're using Tribes source files to inform your decisions before starting work on recovery". New tool
+  `scripts/tribes_relatives.py` (class name and range strings in tribes/); gate `scripts/probes/tribes_relatives_gate.py` round 1:
+  99 back-ports with strings, true file first 89 (90%), top 3 94 (95%), found 99; 29 without strings. Section in make_brief.py; skill
+  starsiege-only step 2a. Next queue items checked: GuiHeadAnimate, GuiVehIcon, GuiProfilePack have no relative; NetStats: a
+  `netStats` command in Tribes netPlugin.cpp (look before its run).
