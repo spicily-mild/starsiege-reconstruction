@@ -1,0 +1,27 @@
+@@ old
+   Point2I cext = contentCtrl->extent;
+   if(contentCtrl->size())
+   {
+      Control *ctrl = contentChild(contentCtrl);
+      Point2I ext = ctrl->extent;
+@@ ctrlfirst
+   Control *ctrl;
+   Point2I cext = contentCtrl->extent;
+   if(contentCtrl->size())
+   {
+      ctrl = contentChild(contentCtrl);
+      Point2I ext = ctrl->extent;
+@@ extfirst
+   Point2I ext;
+   Point2I cext = contentCtrl->extent;
+   if(contentCtrl->size())
+   {
+      Control *ctrl = contentChild(contentCtrl);
+      ext = ctrl->extent;
+@@ extfirst2
+   Point2I cext = contentCtrl->extent;
+   Point2I ext;
+   if(contentCtrl->size())
+   {
+      Control *ctrl = contentChild(contentCtrl);
+      ext = ctrl->extent;

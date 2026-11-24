@@ -1,0 +1,42 @@
+@@ old
+      setUpdate();
+      if(x < cext.x - ext.x)
+         x = cext.x - ext.x;
+      if(x > 0)
+         x = 0;
+      if(y < cext.y - ext.y)
+         y = cext.y - ext.y;
+      if(y > 0)
+         y = 0;
+      ctrl->position.set(x, y);
+@@ assign
+      setUpdate();
+      if(x < cext.x - ext.x)
+         x = cext.x - ext.x;
+      if(x > 0)
+         x = 0;
+      if(y < cext.y - ext.y)
+         y = cext.y - ext.y;
+      if(y > 0)
+         y = 0;
+      ctrl->position.x = x;
+      ctrl->position.y = y;
+@@ minmax
+      setUpdate();
+      x = max(x, cext.x - ext.x);
+      x = min(x, 0L);
+      y = max(y, cext.y - ext.y);
+      y = min(y, 0L);
+      ctrl->position.set(x, y);
+@@ elseif
+      setUpdate();
+      if(x < cext.x - ext.x)
+         x = cext.x - ext.x;
+      if(x > 0)
+         x = 0;
+      if(y < cext.y - ext.y)
+         y = cext.y - ext.y;
+      if(y > 0)
+         y = 0;
+      Point2I np(x, y);
+      ctrl->position = np;

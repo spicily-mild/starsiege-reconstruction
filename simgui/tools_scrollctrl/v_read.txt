@@ -1,0 +1,28 @@
+@@ old
+   sio.read(&pbaTag);
+   sio.read(&willFirstRespond);
+   sio.read(&forceHScrollBar);
+   sio.read(&forceVScrollBar);
+   bool unusedFlag;
+   sio.read(&unusedFlag);
+@@ top
+   bool unusedFlag;
+   sio.read(&pbaTag);
+   sio.read(&willFirstRespond);
+   sio.read(&forceHScrollBar);
+   sio.read(&forceVScrollBar);
+   sio.read(&unusedFlag);
+@@ initglobal
+   bool unusedFlag = false;
+   sio.read(&pbaTag);
+   sio.read(&willFirstRespond);
+   sio.read(&forceHScrollBar);
+   sio.read(&forceVScrollBar);
+   sio.read(&unusedFlag);
+@@ usedafter
+   sio.read(&pbaTag);
+   sio.read(&willFirstRespond);
+   sio.read(&forceHScrollBar);
+   sio.read(&forceVScrollBar);
+   bool unusedFlag;
+   Bool b = sio.read(&unusedFlag);

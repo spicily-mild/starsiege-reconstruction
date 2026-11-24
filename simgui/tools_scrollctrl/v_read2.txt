@@ -1,0 +1,17 @@
+@@ old
+   bool unusedFlag;
+   sio.read(&unusedFlag);
+@@ Bool
+   Bool unusedFlag;
+   sio.read(&unusedFlag);
+@@ ptr
+   bool unusedFlag;
+   bool *pFlag = &unusedFlag;
+   sio.read(pFlag);
+@@ cond
+   bool unusedFlag;
+   if (sio.read(&unusedFlag)) {}
+@@ ref
+   bool unusedFlag;
+   bool &r = unusedFlag;
+   sio.read(&r);

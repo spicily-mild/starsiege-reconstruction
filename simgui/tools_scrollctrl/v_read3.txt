@@ -1,0 +1,19 @@
+@@ old
+   bool unusedFlag;
+   sio.read(&unusedFlag);
+@@ block
+   {
+      bool unusedFlag;
+      sio.read(&unusedFlag);
+   }
+@@ array
+   bool unusedFlag[1];
+   sio.read(&unusedFlag[0]);
+@@ twoflags
+   bool unusedFlag, other;
+   sio.read(&unusedFlag);
+   other = unusedFlag;
+@@ useit
+   bool unusedFlag;
+   sio.read(&unusedFlag);
+   willFirstRespond = willFirstRespond;
