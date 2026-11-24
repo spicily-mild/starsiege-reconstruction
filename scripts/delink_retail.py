@@ -168,7 +168,9 @@ def prep_swap(sobj, pl):
     # the case costs seconds in --prep-only and not a relink: an address that is not dword-aligned, or at most 16 bytes that occur more
     # than once in retail's data while none of the object's own code fixups points into the given place.
     if lens.get('_DATA') and pl.get('_DATA'):
-        if pl['_DATA'] & 3:
+        if pl['_DATA'] & 3 and BYTEDATA.get(sobj) and pl['_DATA'] in obj_externs.resolve(sobj, {'_TEXT': pl['_TEXT']}, pe)[0].get('_DATA', set()):
+            pass                                                         # mid-dword _DATA: byte-aligned copy, its own code fixups put it there
+        elif pl['_DATA'] & 3:
             sys.exit('SWAP FAILED %s: shared-string _DATA (BORLAND_QUIRKS O3): _DATA at %#x is not a multiple of 4' % (sobj, pl['_DATA']))
         if lens['_DATA'] <= 16:
             own = obj_externs.resolve(sobj, {'_TEXT': pl['_TEXT']}, pe)[0].get('_DATA', set())   # _DATA bases its code fixups imply
@@ -273,7 +275,7 @@ def prep_swap(sobj, pl):
     found = {n: v for n, v in found.items() if n not in pl}
     refd = set(found)                                                    # names its own fixups (code, data, kept communals) use
     newpub = {n: min(v) for n, v in found.items() if game(min(v)) and not own(min(v)) and n not in publics}
-    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, outside=dict(outside), refd=refd, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
+    swap = dict(kept=list(kept), defines=set(comm), obj=sobj, tlo=tlo, thi=thi, tnext=(thi + 3) & ~3, dlo=dlo, dhi=dhi, dnext=None if dhi is None else dhi if sobj in BYTEDATA else (dhi + 3) & ~3, cd=cd, cb=cb, pubs=spubs, newpub=newpub, outside=dict(outside), refd=refd, blo=blo, bnext=None if bhi is None else (bhi + 3) & ~3)
     print('SWAP %s: text [%#x, %#x) data %s; %d publics; externals %d, of them game symbols now public in the delinked parts: %s; data cut %#x, bss cut %#x' % (
         os.path.basename(sobj), tlo, thi, ('[%#x, %#x)' % (dlo, dhi) if dlo else 'none') + (' bss [%#x, %#x)' % (blo, bhi) if blo else ''), len(spubs), len(found), sorted(newpub), cd, cb))
     return swap
@@ -295,6 +297,7 @@ for k, x in enumerate(sys.argv):
 # copy without that segment (work/m4/o3/NAME.obj; the compiled object is not changed). Its swaps line gives no _DATA, or the address of
 # its first vtable (a zero-length _DATA: the communals it keeps follow).
 import omf_communal as _oc
+BYTEDATA = {}                                                           # mid-dword _DATA objects -> start byte-aligned
 for k_, (o, pl) in enumerate(swap_args):
     r_ = _oc.strip_unreferenced_data(o)
     if r_:
@@ -311,6 +314,17 @@ for k_, (o, pl) in enumerate(swap_args):
             d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
             open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl)
             print('O3b: %s: header literals (%d B, %r) stripped (leading) or blanked (trailing), as in retail' % (os.path.basename(o), len(r_[1]), r_[1]))
+    # Mid-dword _DATA (docs/HARNESS.md, 2026-11-24): a partial file whose retail literal run starts mid-dword (swaps line _DATA=ADDR with
+    # ADDR & 3) or ends mid-dword (the object's trailing zero padding lies on retail's next, delinked, literal). Linked from a copy whose
+    # _DATA is byte-aligned (start) and/or without that padding (end); the delinked _DATA after it then starts unaligned (byte-aligned too).
+    # prep_swap still refuses an unaligned _DATA that the object's own code fixups do not imply (quirk O3, shared string).
+    if pl.get('_DATA'):
+        o_ = swap_args[k_][0]
+        r_ = _oc.byte_place_data(o_, d[off(pl['_DATA'] - pe.base):off(pl['_DATA'] - pe.base) + 0x1000], bool(pl['_DATA'] & 3))
+        if r_:
+            d_ = os.path.join(os.path.dirname(o), 'o3'); os.makedirs(d_, exist_ok=True); o2_ = os.path.join(d_, os.path.basename(o))
+            open(o2_, 'wb').write(r_[0]); swap_args[k_] = (o2_, pl); BYTEDATA[o2_] = r_[2]
+            print('MIDDW: %s: _DATA at %#x%s; trailing padding cut: %d B' % (os.path.basename(o), pl['_DATA'], ' byte-aligned' if r_[2] else '', len(r_[1])))
 # What the swaps' own fixups say about where symbols are in retail (authoritative: a fixup site was read), collected over ALL swaps
 # before any is prepared. prep_swap uses it to refuse a communal located only by its bytes (the weak method) at another address.
 KNOWN = {}
@@ -478,7 +492,7 @@ else:
         pubs = {n: a for n, a in publics.items() if inr(a)}; pubs.update({n: a for n, a in anchors.items() if inr(a)})
         ir = [r for r in init_recs if t0 <= r[2] < t1]; er = [r for r in exit_recs if t0 <= r[2] < t1]
         segs = [S('_TEXT', 'CODE', 0xA9, t0, t1 - t0, sweep=clip(t0, t1))] if t1 > t0 or not swaps else []
-        if d1_ > d0_: segs.append(S('_DATA', 'DATA', 0xA9, d0_, d1_ - d0_))
+        if d1_ > d0_: segs.append(S('_DATA', 'DATA', 0xA9 if d0_ % 4 == 0 else 0x29, d0_, d1_ - d0_))   # 0x29: byte-aligned after a mid-dword swap
         if b1 > b0: segs.append(S('_BSS', 'BSS', 0xA9, b0, b1 - b0, bss=True))
         if ir: segs.append(S('_INIT_', 'INITDATA', 0x49, 0, 0, records=ir))
         if er: segs.append(S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=er))
