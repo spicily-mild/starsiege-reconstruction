@@ -2,7 +2,7 @@
 **State (2026-11-24, 37th session: A-011, R-050 review, ladder; 613 files).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); XMP off.
 `tools/check_state --full`: ALL CHECKS PASSED, 613 files (2026-11-24 15:15), identical to retail outside `.reloc`. Both repos committed, bundled.
-This session: A-011; R-050: no symbols in public; **our build ladder is the names lead** (`ladder_names.py`, NAMES_WANTED §8, two §4a items).
+This session: A-011; R-050: no symbols in public; **our build ladder is the names lead** (NAMES_WANTED §8; two §4a items).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
