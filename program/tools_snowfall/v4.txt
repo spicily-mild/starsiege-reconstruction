@@ -1,0 +1,21 @@
+@@ old
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          offset = base;
+@@ C
+          register int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+@@ D
+          const int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+@@ E
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],offset);
+@@ F
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset);
+          offset = offset;

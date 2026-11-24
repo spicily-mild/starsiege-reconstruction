@@ -1,0 +1,49 @@
+@@ old
+  f32 mult,a,b,c,x,y,z;
+
+  GFXSurface* gfxSurface = rc.getSurface();
+  TSPointArray* pa=rc.getPointArray();
+  int offset = 0;
+
+   for (int i=0;i<MAXFLAKES;i++)
+   {
+     if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
+     {
+        if (FillColor==-1)
+@@ A
+  int offset = 0;
+  f32 mult,a,b,c,x,y,z;
+
+  GFXSurface* gfxSurface = rc.getSurface();
+  TSPointArray* pa=rc.getPointArray();
+
+   for (int i=0;i<MAXFLAKES;i++)
+   {
+     if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
+     {
+        if (FillColor==-1)
+@@ B
+  f32 mult,a,b,c,x,y,z;
+  int offset = 0;
+  int i;
+
+  GFXSurface* gfxSurface = rc.getSurface();
+  TSPointArray* pa=rc.getPointArray();
+
+   for (i=0;i<MAXFLAKES;i++)
+   {
+     if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
+     {
+        if (FillColor==-1)
+@@ C
+  f32 mult,a,b,c,x,y,z;
+  int offset = 0;
+
+  GFXSurface* gfxSurface = rc.getSurface();
+  TSPointArray* pa=rc.getPointArray();
+
+   for (int i=0;i<MAXFLAKES;i++)
+   {
+     if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
+     {
+        if (FillColor==-1)

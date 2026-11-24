@@ -1,0 +1,57 @@
+@@ old
+      if (farAway)
+       {
+        pa->addPoints(3,point);
+        pa->drawPoly(3,&vip1[0],offset);
+        offset+=3;
+       }
+      else
+       {
+        pa->addPoints(6,point);
+        if ((i&3)==0)
+         {
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset);
+         }
+        else
+          pa->drawPoly(6,&vip2[0],offset);
+        offset+=6;
+       }
+@@ A
+      if (farAway)
+       {
+        pa->addPoints(3,point);
+        pa->drawPoly(3,&vip1[0],offset);
+       }
+      else
+       {
+        pa->addPoints(6,point);
+        if ((i&3)==0)
+         {
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset);
+         }
+        else
+          pa->drawPoly(6,&vip2[0],offset);
+       }
+      offset += farAway ? 3 : 6;
+@@ B
+      if (farAway)
+       {
+        pa->addPoints(3,point);
+        pa->drawPoly(3,&vip1[0],offset);
+        offset+=3;
+       }
+      else
+       {
+        pa->addPoints(6,point);
+        if ((i&3)==0)
+         {
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset);
+         }
+        else
+          pa->drawPoly(6,&vip2[0],offset);
+        offset+=6;
+       }
+      (void)&offset;

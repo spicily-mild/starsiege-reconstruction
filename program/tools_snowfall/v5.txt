@@ -1,0 +1,57 @@
+@@ old
+      if (Snow.Flake[i].distance>Snow.SphereRadius*.5)
+        len=.2f;
+      else if (Snow.Flake[i].distance>=Snow.SphereRadius/3)
+        len=.15f;
+      else
+        len=.05f;
+
+      if (len*2>=Snow.CameraUp.z)
+        w=len*2;
+      else
+        w=Snow.CameraUp.z;
+@@ A
+      if (Snow.SphereRadius*.5<Snow.Flake[i].distance)
+        len=.2f;
+      else if (Snow.SphereRadius/3<=Snow.Flake[i].distance)
+        len=.15f;
+      else
+        len=.05f;
+
+      if (len*2<Snow.CameraUp.z)
+        w=Snow.CameraUp.z;
+      else
+        w=len*2;
+@@ B
+      len = (Snow.SphereRadius*.5<Snow.Flake[i].distance) ? .2f : ((Snow.SphereRadius/3>Snow.Flake[i].distance) ? .05f : .15f);
+
+      if (len*2<Snow.CameraUp.z)
+        w=Snow.CameraUp.z;
+      else
+        w=len*2;
+@@ C
+      bool farD = Snow.SphereRadius*.5<Snow.Flake[i].distance;
+      bool nearD = Snow.SphereRadius/3>Snow.Flake[i].distance;
+      if (farD)
+        len=.2f;
+      else if (nearD)
+        len=.05f;
+      else
+        len=.15f;
+
+      if (len*2<Snow.CameraUp.z)
+        w=Snow.CameraUp.z;
+      else
+        w=len*2;
+@@ D
+      if (Snow.SphereRadius*.5<Snow.Flake[i].distance)
+        len=.2f;
+      else if (Snow.SphereRadius*.33333333333333f>Snow.Flake[i].distance)
+        len=.05f;
+      else
+        len=.15f;
+
+      if (len*2<Snow.CameraUp.z)
+        w=Snow.CameraUp.z;
+      else
+        w=len*2;

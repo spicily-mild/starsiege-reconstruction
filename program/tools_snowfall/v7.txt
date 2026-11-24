@@ -1,0 +1,18 @@
+@@ old
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          offset = base;
+@@ A
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          base = 0;
+@@ B
+          int base = offset;
+          pa->drawPoly(3,&vip1[0],base);
+          pa->drawPoly(3,&vip1[3],base);
+          base += 6;
+@@ C
+          pa->drawPoly(3,&vip1[0],offset);
+          pa->drawPoly(3,&vip1[3],offset+0);

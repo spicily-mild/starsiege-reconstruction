@@ -1,0 +1,33 @@
+@@ old
+      if (farD)
+        len=.2f;
+      else if (nearD)
+        len=.05f;
+      else
+        len=.15f;
+@@ A
+      if (!farD)
+       {
+        if (nearD)
+          len=.05f;
+        else
+          len=.15f;
+       }
+      else
+        len=.2f;
+@@ B
+      len = farD ? .2f : nearD ? .05f : .15f;
+@@ C
+      if (!farD && nearD)
+        len=.05f;
+      else if (farD)
+        len=.2f;
+      else
+        len=.15f;
+@@ D
+      if (!farD && !nearD)
+        len=.15f;
+      else if (nearD)
+        len=.05f;
+      else
+        len=.2f;
