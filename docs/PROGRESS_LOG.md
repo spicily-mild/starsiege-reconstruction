@@ -4094,3 +4094,23 @@ the sharing rule is not written into the exchange README, which holds the rules 
   Lead rename: `guiActionList.h` Object275/sceneOf/fn45a728 -> ActionCoordinator::find/unmapActions. Open stand-ins for later swaps: the report.
 - **A Python segfault in the prep step** of the first full check after the head part (`dmesg`: python segfault, "likely on CPU 13"); the
   second run of the same state passed. Kept: `work/prep_segfault_2026-11-23.log` (not backed up; the dmesg line is quoted here).
+
+## 2026-11-23, thirty-second session: X1 exchange (A-009, A-010, A-007 picks, R-026, L-012 part) (584 files, 48.280%, unchanged)
+- **A-009 answered:** `tables/nightfall_v1.1_vol_members.tsv` with `sha256` and `vol_sha256`; new `scripts/vol_hash.py` (read-only, all
+  PVOL/` VOL` under a folder). Gate: the same 10,527 rows as the earlier extract_vol.py table; darkstar.vol 9 of 9 hashes equal.
+- **A-010 answered:** `iso_bin.py` takes the logical block size from the PVD (CyberGladiators Rerelease: 760 files, 114.6 MB; two of
+  our 2048-byte images list and read byte-identically, 200 files compared); `extractall` refuses paths outside outdir. `iscab.py`
+  reads InstallShield v6 (second descriptor table, 0x57 B, MD5 checked): Trophy Hunting 5, 17 of 17 cabinet files MD5-equal, 56
+  offset-0 entries = loose disc files. **Fault found:** the old iscab wrote the cabinet header bytes for offset-0 entries (also v5):
+  10 junk files in `data/extract/actionpack/data1_exes/` (SIGSPat.exe, ereg*.dll, OLE*/WININET/Gif89.dll, pcv/PCVKIT.EXE,
+  RogerWilco/rw_mk1a.exe; start `ISc(`; no table row uses them; read-only area, left), 19 in the archive's A-007 picks (R-048). New
+  `scripts/szdd.py` (EarthSiege 2: 164 expand to header size, 16 executables valid, 20 GIFs; all third-party). IS3 `.Z` declined
+  (Netscape NAV40.Z, Indeo DATA.Z).
+- **A-007 picks:** pe_triage on 2,156 distinct executables (3 held); 7 kept, verified copies in `data/inbox_picks/a007/`, rows in
+  `tables/evidence_inbox.csv` (75 -> 82, none lost): **Tribes 1.0 TRIBES.EXE 1998-12-17** (Borland 1998, 1059 RTTI classes, 569
+  shared with Starsiege 1.000), Tribes rerelease TRIBES.EXE 1999-08-02 (575 shared) and MISSIO~1.EXE 1999-04-30, two INFINITE exes,
+  Front Page Sports Ski Racing SR.EXE + RBDGFX.DLL (Borland 1996, 213 shared). Not yet used: a Tribes binary of Dec 1998 is a second
+  compiled form of the shared engine close to retail (evidence-intake when a back-port needs it). Import done (2,860 + 13 picks).
+- **R-026 done**; **R-048** to the archive (the 19 junk picks; its manifest mismatch fixed by the archive at 18:55 before sending).
+- **L-012 part:** `createSSMutex` = CreateMutexA(NULL, TRUE, "StarSiege"), exists -> exit(1) (0x4bb4bb); (b) lead only (clean quit
+  through PostQuitMessage, e.g. GWWindow::onDestroy) and an echo test for the lab.

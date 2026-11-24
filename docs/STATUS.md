@@ -1,7 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-23, thirty-first session: queue fix, lab drops read, nine test proposals, ActionCoordinator; relink 584 files).**
+**State (2026-11-23, thirty-second session: X1 exchange pass; relink 584 files).**
 Machine: Windows 11 PC, WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed since the restart (XMP off, owner 2026-11-23). Committed and verified:
-`tools/check_state --full`: ALL CHECKS PASSED, 579 files, identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
+`tools/check_state --full`: ALL CHECKS PASSED, 584 files (2026-11-23 evening), identical to retail outside `.reloc`. Both repos committed and bundled, nothing pushed, no agent running.
 This session (PROGRESS_LOG "thirty-first session"): `class_queue.py` fixed (type-descriptor block, Herc float row); R-038 parts 1-3 and
 R-032 (b) recorded; R-039..R-047 proposed to the lab; ActionCoordinator: 17 functions swapped, quirk C70; 48.200% -> 48.280%.
 Before it (thirtieth): third review, token measure, L-011.
@@ -14,9 +14,9 @@ File-loss risks come before tokens. An agent's token use shows only on the owner
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 583 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-23 18:31, 584 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-23 18:52, 584 swapped files): PASS, identical outside .reloc
 - from source: 584 files: 1338604 B = 48.25% of game code, 190613 B = 45.51% of game data from source
-- status table: functions: functional 67, lib 701, matching 7782, unstarted 6309
+- status table: functions: functional 67, lib 701, matching 7783, unstarted 6309
 - status table: BYTES matching: 1339432 of 2774280 reconstructable (48.280%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-23): recon files 289 functions, 79712 B; twins (same shape) 78 functions, 4218 B
@@ -28,12 +28,11 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then (2026-11-23: a Python segfault in prep, the re-run passed). Copies count only after a read-back from disk (skill `verified-copy`); if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object); `git fsck --full` on both repos at a handoff.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-0. **X1 requests of the other three** (open ones: `session_start.py`). FIRST (skill `inbox-intake`; seen 2026-11-23, NOT imported or marked; the archive was still
-   writing): **A-009** (our Nightfall vol table again with `sha256` and `vol_sha256`), **A-010** (`iso_bin.py` with 512-byte blocks; `iscab.py`
-   fails on one cabinet; a reader for SZDD `.DL_`/`.EX_` and IS3 `.Z`?), the A-007 picks (`picks/a007/`, 2,615 files: `pe_triage.py` on each Dynamix exe), R-026 answered final
-   (`picks/r026/`, 17 files: read, close), the lab's new `LAB_NOTES.md` and FINDINGS. Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047.
+0. **X1 requests of the other three** (open ones: `session_start.py`). Done 2026-11-23 (thirty-second): A-009, A-010, A-007 picks (7 kept:
+   Tribes 1.0 exe Dec 1998, `tables/evidence_inbox.csv`), R-026 closed, R-048 asked, L-012 (a)(c) answered, (b) waits for the lab's echo test.
+   Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; lab's new `LAB_NOTES.md`/FINDINGS not read yet.
    Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007: the other classes and the three traces come with their class runs.
-   Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011.
+   Waiting for the askers to close: S-009, S-011, L-009, L-010, L-011, A-009, A-010.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`; parallel: skill `parallel-run` §7, workflow `starsiege-classruns`, the owner allows waves of five):
    `class_queue.py`, `make_brief.py CLASS`, bounds, one sonnet `matcher` per class, `accept_run.py`,
    ONE full check, `--post` BEFORE the recon commit (it harvests names only from uncommitted files). What is done, per file: `tables/class_runs.csv`; what waits: `tables/blockers.csv`.

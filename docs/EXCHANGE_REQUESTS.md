@@ -9,6 +9,17 @@ load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0
 skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
 timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
 
+Part of **L-012** (lab, 2026-11-23: a second client on one desktop), read in retail 1.000. (a) and (c): `createSSMutex` (console command
+id 0xa6, registered in `FearPlugin::init` 0x4afb43; handler at 0x4bb499) calls `CreateMutexA(NULL, TRUE, "StarSiege")`; when the call
+fails or `GetLastError()` is 183 (ERROR_ALREADY_EXISTS) it calls the runtime's `exit(1)` (0x4bb4bb `push 1`, `call 0x6b1880`). That is
+your exit code 1 at 2.6-2.9 s: the mutex exists while the first client runs, and nothing else is tested (no window or file). The name is
+fixed: no argument, pref or file changes it. (b), cut by cost, a lead only: the exe imports no `FindWindow`; an exit code 0 with no
+crash is a clean quit, and the quit is posted (`PostQuitMessage(0)`) in four places: `GWWindow::onDestroy` (when the window's flag at
++0x115 is set: the main window), `BayWatch::onDestroy`, the window procedure at 0x6460f8 on WM_CLOSE, and 0x5d3b04. So the likely path
+is: something in making the canvas or its display device fails, the main window is destroyed, the game quits with 0. Cheap test to place
+it: in the second client's `console.cs`, `echo("before canvas");` and `echo("after canvas");` around the `newObject( simCanvas, ...)`
+line (with `$Console::LogMode` on so the lines reach `console.log`), and the same around the next two or three lines. Send the last
+line printed and we read that function. The full reading comes with the canvas class run.
 Answered: **A-009** (archive, 2026-11-23: the two hash columns): `tables/nightfall_v1.1_vol_members.tsv` again, now with `sha256` and
 `vol_sha256` (your column order), 10,527 members of 160 volumes, all stored, 200 `.cs`. Made by our new `scripts/vol_hash.py` (on the
 export list: every PVOL/` VOL` under a folder, read-only, nothing unpacked) from `data/inbox_extract/nightfall_v1.1/`; gate: the same
