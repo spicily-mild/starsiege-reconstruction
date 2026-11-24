@@ -1,8 +1,8 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, thirty-sixth session: R-050 answers read, V12 tree fetched; snowfall p1; relink 609 files).**
 Machine: WSL2 Ubuntu 24.04 (`docs/WSL2_SETUP.md`); RAM at default speed (XMP off, 2026-11-23). Committed and verified:
-`tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed and bundled.
-This session (PROGRESS_LOG "thirty-fifth"): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
+`tools/check_state --full`: ALL CHECKS PASSED, 587 files (2026-11-24 00:00), identical to retail outside `.reloc`. Both repos committed, bundled.
+This session (PROGRESS_LOG): four Tribes files in; fork header names; Dynamix's June 1999 debug build found and read; R-049 done, R-050 sent.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py` (figures, last check, parked files, exchange, queues, owner questions, the last session's token line).
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
