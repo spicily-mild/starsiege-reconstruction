@@ -28,15 +28,16 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). R-049 (note N-005): picks taken 2026-11-23 into `data/inbox_picks/from_archive/r049/`
    (`SMACK.H` 3.2f, `RAD.H`, `SMACKW32.LIB`; Mesa 3.0 `gl.h` for gOGLTx: GL_RGBA8, SGIS names); the Smack struct is checked against it. R-049 done.
-   Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; the lab's changed FINDINGS/RUNS/engine_facts are marked seen but NOT read.
-   Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). L-007 comes with the class runs. Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
-1a. **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
+   Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009, A-010.
+1a. **FIRST, multiplier: Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`: 207 objs, 9 libs, 13 PDBs from the Tribes repository's
+   first commit; PROGRESS_LOG thirty-fifth, last bullet). An agent builds `scripts/msvc1999.py` (symbols, June-1999-vs-tree, PDB types): check its gate, then use it for 1a.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; ONE `matcher` agent per file (fresh context). Recon copies exist, state by `port_file.py NAME`:
    netCSDelegate 31/39 exact (7.2 KB), persist 31/37, glidesfc 67/96 (swap the exact runs as partial files), glidetx 5/24 (new: the 1999 Glide texture cache);
    not compiling yet: grdRender (GridBlock cover bitmap), simGuiScrollCtrl (1999 members), gOGLTx (1999 texture cache; gl.h pick), snowfall. Then dlgIRCChat/fearGuiIRC*, soundFX, MDFmem (PROGRESS_LOG thirty-fifth).
-   **Game headers:** a third party's re-creation (AlexHuck fork, 213 files; export `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):**
-   `scripts/fork_names.py --survey`: 19 retail classes with the same class name there (209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape,
-   PlayerManager) and 48 similar (HercPlugin~FearPlugin, ESCSDelegate~FearCSDelegate, Gui*~FG*); the brief prints the class; layouts stay retail's.
-   By bytes (`tribes_program_sweep.py --fork`, 116 of 205 files compile) only 1.4 KB matches: relatives differ in layout; an offset-blind search is not built.
+   **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
+   (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class; layouts stay retail's.
+   By bytes (`tribes_program_sweep.py --fork`, 116 of 205 files compile) only 1.4 KB matches; an offset-blind search is not built.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
    NEXT GuiHeadAnimate 0x501e34-0x502db0 (derives from SmackerCtrl; no Tribes relative), then the queue. GuiIRCListBox waits on onRender, ActionCoordinator's
@@ -56,4 +57,4 @@ The other three projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/h
 **Exchange:** four members; `session_start.py` prints the open requests both ways (no list is kept here). Exes may be requested (owner).
 **Pending owner questions:** none open.
 **Decisions in force that `CLAUDE.md` does not hold (full words: exchange README rules 12-13, PROGRESS_LOG "STATUS paragraphs moved 2026-11-23"):** toolPlugin is `functional`, out of the relink; one writer per run table (the lab); exe questions are answered here from retail 1.000; **the parallel run waits, do not raise it**; guard hooks (they protect the three other projects' folders) change only on his word (a read of a protected path: `.replace()` on the next line); Tribes files before the class order (1a); the class order otherwise stays; IDA Free shelved; third-party readers per tool (cicdec allowed).
-**Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; a Dynamix `.map`/`.tds`/`.lib`/`.obj` or a DLL exporting C++ names would give real 1999 signatures (a Borland demangler for Ghidra: `github.com/earthsiege2/ghidra-borland-demangler`); a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`); any compiler may be asked of you.
+**Owner reminders:** remove the old `starsiege-re-workflow` skill from the claude.ai account; a Dynamix `.map`/`.tds`/`.lib`/`.obj` or a DLL exporting C++ names would give real 1999 signatures (a Borland demangler for Ghidra: `github.com/earthsiege2/ghidra-borland-demangler`); a patched Borland C++ 5.02 is the only other compiler that could still matter for retail (`TOOLCHAIN.md`);

@@ -4275,3 +4275,20 @@ related to R-049", "Check exchange". Read as: the link and the exchange are wher
   fork's 213 headers are empty (the guard only), the reason the other 89 game files cannot compile without guessing whole classes.
 - My error: the wording change in `differences_1999.csv` put commas into an unquoted field (6 rows); `table_lint.py` inside
   `check_state --full` caught it; fixed, and the full check was run again.
+- **Owner's link `github.com/AlexHuck/TribesRebirth`: Dynamix's own MSVC debug build of the engine, June 1999, was in the repository's
+  first commit all along.** The fork's commit 384fdd2 ("Reverted to initial commit") restores what the base repository's second commit
+  2365238 ("Removed existing compiler output from the repo", 2015-07-18) deleted; the files are in OUR `tribes/.git` history (initial
+  commit 80988cf) and no document here knew them. Extracted (233 files, 30 MB) to `data/tribes_initial_80988cf/`
+  (`git -C tribes archive 80988cf <the paths deleted by 2365238>`): **207 COFF i386 objects** (timestamps 1999-06-22/23, one 1999-07-12;
+  137 with CodeView `.debug$S`/`.debug$T`), **9 libraries** `dMCore`, `dMdnet`, `dMgfx`, `dMgfxio`, `dMml`, `dMgrd`, `dMts3`, `dMGW`,
+  `dMconsole` (members dated 1999-06-23 01:00-01:03; "dM" = debug, Microsoft, the Dynamix makefile's naming) and **13 PDB 2.0 type
+  databases** (`dmcore.pdb` .. plus `dmitr.pdb` Interior, `dmterr.pdb` Terrain2, `vc50.pdb` of the 3DS Max DTS exporter: Visual C++ 5.0);
+  the objects name their type server as `c:\tribes\darkstar\<lib>\dm*.pdb`. First count: 5,904 decorated C++ names (5,896 defined), 379
+  classes or namespaces (TS 189, GWWindow 162, Glide 134, TS::ShapeInstance 87, GFXSurface 76, OpenGL::Surface::TextureCache 54,
+  GridBlock 54, GridRender 43 ...). No Sim, SimObjects, SimGui or game library is among them.
+  **What it is worth:** a dated state of the engine, four months after retail 1.000 and well before the source tree's (1.11 era, plus
+  2015 edits): full signatures in the decorated names, and in the PDBs the developers' class layouts with member names and offsets
+  (MSVC's layout, not Borland's). For every difference we infer between retail 1.000 and the tree (a function or member added later, a
+  changed signature) it is a third witness, and for the 1a files that do not match yet (OpenGL and Glide texture caches, GridBlock,
+  persist) it is likely nearer to retail than the tree. Not yet read: no tool here reads COFF symbols, MSVC names or PDB 2.0 (no
+  winedump, no llvm); one agent builds `scripts/msvc1999.py` (gate: the Tribes headers and the known 1.000 differences).
