@@ -108,7 +108,7 @@ lineage source the census had not used (our oversight). `scripts/ladder_names.py
 3. **January 9 - March 1999** (0263 -> demo: the switch back to the 1996 runtime): gold candidates, press or OEM builds; and any
    1.000-era exe that is not ours by sha256 (a localized first print, an OEM bundle, a 1.001 patch).
 A cross-build table of strings is NOT needed for the builds we hold (we make it now); for a build only the archive holds, yes.
-**Looked at and closed:** Driver's Education '99 (`DMDGFX.DLL` debug, `EDSIM.DLL`): graphics and core classes only, which the
+**Looked at and closed:** the ATR 2.1 update (archive N-010 answer, R050_FINDINGS §8): it patches 0147 into our atr2_19980803, no new rung (`RELEASE_BUILDS.md`); the archive found no other Starsiege build in any window (§8), and Loki's Tribes 2 for Linux is stripped (§9). Driver's Education '99 (`DMDGFX.DLL` debug, `EDSIM.DLL`): graphics and core classes only, which the
 Tribes source covers; none of our no-source classes. The ATR 1 tag files (`*.strings.ttag`, Dynamix's tag definition text with
 comments): 1,226 tags, 422 not in retail's `*.strings.cs`, nearly all data names (shapes, vehicles, missions), a few inspector
 labels and trigger keys.

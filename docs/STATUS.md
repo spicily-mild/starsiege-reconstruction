@@ -26,7 +26,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
-   **FIRST: intake of the archive's N-010 answer** (R050_FINDINGS §8, unread: no disc splits the ladder; the ATR 2.1 update on ATR2 gives a rung, `rtpatch.py`; Tribes 1.3 exe picked). V12 tree `data/tribes2_engine/engine`: `fork_names.py --dir TREE CLASS --body`.
+   N-010 answer read (R050_FINDINGS §8-9, 2026-11-24): no disc splits the ladder; ATR 2.1 = our atr2_19980803 (no rung). New Tribes rungs picked (1.1, 1.3; patches 1.0->1.2/1.5/1.7), not yet used. V12 tree `data/tribes2_engine/engine`: `fork_names.py --dir TREE CLASS --body`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
