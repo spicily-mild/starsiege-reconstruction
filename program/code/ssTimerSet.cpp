@@ -10,8 +10,8 @@
 #include <simev.h>
 #include "ssTimerSet.h"
 
-// 0x461748 constructor (id in edx, the third argument is not used by the body, the interval is the stack argument)
-SSTimerSet::SSTimerSet(SimObjectId _id, int unused, SimTime interval)
+// 0x461748 constructor (id in edx, the interval is the stack argument; both retail callers, 0x401aea and 0x4020a6, leave ecx unset: two parameters, esmain 2026-11-23)
+SSTimerSet::SSTimerSet(SimObjectId _id, SimTime interval)
 {
    id = _id;
    timerInterval = interval;

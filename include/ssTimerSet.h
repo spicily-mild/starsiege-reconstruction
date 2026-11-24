@@ -58,7 +58,7 @@ class SSTimerSet : public SimSet
    SimSet *getSet(UInt32 mask);  // 0x4617bc
 
 public:
-   SSTimerSet(SimObjectId id, int unused, SimTime interval);
+   SSTimerSet(SimObjectId id, SimTime interval);
    void setFullMasks(UInt32 include, UInt32 exclude);
    void setDoubleMasks(UInt32 include, UInt32 exclude);
    void onDeleteNotify(SimObject *object);
