@@ -106,3 +106,5 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
 - Never end a turn "waiting for" a background job (permuter, build): an idle agent is not reliably woken when it ends (ircview,
   2026-11-23: idle 40 min after its permuter had finished, until the lead messaged it). Run `cpp_permuter.py` in the foreground with a
   timeout (`timeout 900 ...`), read its result, and go on.
+- **C30 bars constructors only (2026-11-25, weapdisp):** an exact non-constructor function of a class whose ctor waits still goes in as its own
+  partial file (the lead swapped weapdisp's onAdd that way). "Nothing swappable without the whole class" is wrong unless every exact function is a ctor.

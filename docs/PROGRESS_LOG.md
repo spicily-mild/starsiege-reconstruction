@@ -4969,3 +4969,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   inbox, exchange, backup; prints each root and its count; gate 4 of 4); WORK_PACKAGES §1 7b and memory widened; N-016 corrected.
 
 - **2026-11-25, 58th session: L-007 answered** (the lab's `.mis` reader/builder): parts (1)-(4) delivered, uses (a)-(c) shown working by the lab's own runs (R-032, misedit); over the 51 distinct install missions 4,982 of 5,557 objects have fields, 575 in 9 classes stay hex (SimTrigger 172, SimCameraWaypoint 172, ESPalette/SimSky/SimPlanet 51, SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2); asked the lab to close it and to ask per class. New probe `scripts/probes/mis_field_coverage.py`. check_full ALL CHECKS PASSED at session start.
+- 58th: weapdisp run (sonnet matcher): HudMtrWeapDisplay ctor and onAdd exact; onAdd swapped by the lead as simGuiHudWeapDisp_p1.cpp (C30 is for ctors
+  only; 673 files, 54.475%, ALL CHECKS PASSED); onPreRender at the stop rule (-S 87.5%); render 0x51fea8 not worked, needs a header request (onRender
+  slot 30, HudVehicle fields); compiler note: `if (0 == x->f())` instead of `if (!x->f())` gave retail's fourth register variable in onAdd.

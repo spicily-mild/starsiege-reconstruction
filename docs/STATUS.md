@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 57th session: 672 files, 54.464% bytes matching, check_state --full ALL CHECKS PASSED; 56th: L-015, N-013..15, N-014 possible bit flip; 57th: the lab's FxStatic crash explained (StaticShape animation duration 0.0, fdiv 0x4512ef), N-016, `shape_anim_scan.py`.)**
+**State (2026-11-25, 58th session: 673 files, 54.475% bytes matching, check_state --full ALL CHECKS PASSED; 57th: the lab's FxStatic crash explained (StaticShape animation duration 0.0, fdiv 0x4512ef), N-016, `shape_anim_scan.py`.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c), `tables/placeholder_names.csv` (7d: `// was X` at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s since the hash cache; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 671 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 16:26, 672 swapped files): PASS, identical outside .reloc
-- from source: 672 files: 1510061 B = 54.43% of game code, 212593 B = 50.76% of game data from source
-- status table: functions: functional 68, lib 701, matching 8600, unstarted 5547
-- status table: BYTES matching: 1510980 of 2774280 reconstructable (54.464%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 672 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-25 17:47, 673 swapped files): PASS, identical outside .reloc
+- from source: 673 files: 1510378 B = 54.44% of game code, 212593 B = 50.76% of game data from source
+- status table: functions: functional 68, lib 701, matching 8601, unstarted 5546
+- status table: BYTES matching: 1511300 of 2774280 reconstructable (54.475%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-25): recon files 285 functions, 73925 B; twins (same shape) 56 functions, 2536 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **START HERE:** item 0 (L-015), then item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB (`tables/file_runs.csv`); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 (cut with P = L); simCameraOrbit part +456 at 0x404dec. Lane D D1: scored 32 of 33 by the relink (51st); 7 Glide guesses unproven.
-0. **X1 requests of the other three** (open ones: `session_start.py`). L-014, L-015 answered; FxStatic (R-046) answered N-016 (57th); L-007 answered 58th (lab to close). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
+0. **X1 requests of the other three** (open ones: `session_start.py`). L-014, L-015 answered; FxStatic (R-046) answered N-016 (57th); L-007 answered 58th. **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047, R-054..R-059; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
@@ -38,7 +38,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 (cut with P = L); simCameraOrbi
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle two passes in (4 parts, 1.9 KB of 19.4; its large functions wait on headers W-022/W-023, no third pass).
-   Next `make_brief.py SimGui::HudMtrWeapDisplay` (0x51fab4-0x520e40), HudMtrDamage (to 0x523438, 9.7 KB: two agents, skill 3a), HudMtrTarget (to 0x523a30).
+   WeapDisplay (58th): onAdd in (p1); render 0x51fea8 waits on onRender slot 30 in simGuiHud.h. Next `make_brief.py SimGui::HudMtrDamage` (to 0x523438, 9.7 KB: two agents, skill 3a), HudMtrTarget (to 0x523a30).
    Order (owner, 2026-11-24): the corrected queue (`class_queue.py`); check the "Redbook" label first. GuiIRCListBox waits on onRender, ActionCoordinator's
    middle on a `VehicleCreateRequestEvent` ctor in `PlayerManager.h` (headers). Later or blocked: Herc float file 0x49c4c4-0x4a1bfc; TD block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv`. From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Vehicle manager reloads: find what puts
