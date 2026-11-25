@@ -4967,3 +4967,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   project (`archive/_contributed/sspw/multiplayer/`) and the inbox, same sha256. Scanned: 1 of 169 (the lab's 162, offset 155),
   38 more 0.0 with no animation in use: the lab's figures exactly. New `scripts/find_file.py` (a name search over all four projects,
   inbox, exchange, backup; prints each root and its count; gate 4 of 4); WORK_PACKAGES §1 7b and memory widened; N-016 corrected.
+
+- **2026-11-25, 58th session: L-007 answered** (the lab's `.mis` reader/builder): parts (1)-(4) delivered, uses (a)-(c) shown working by the lab's own runs (R-032, misedit); over the 51 distinct install missions 4,982 of 5,557 objects have fields, 575 in 9 classes stay hex (SimTrigger 172, SimCameraWaypoint 172, ESPalette/SimSky/SimPlanet 51, SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2); asked the lab to close it and to ask per class. New probe `scripts/probes/mis_field_coverage.py`. check_full ALL CHECKS PASSED at session start.

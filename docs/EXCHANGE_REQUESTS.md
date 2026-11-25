@@ -9,6 +9,14 @@ load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0
 skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
 timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
 
+Answered: **L-007** (lab, 2026-11-22: a `.mis` reader and builder; the reconstruction asks you to close it, 2026-11-25): all four
+wanted parts are in `lab/scripts/mis_tool.py` and `lab/docs/MIS_FORMAT.md` ((1) `dump`, (2) `build`, (3) `check`: 75 of 75 retail
+install files SAME; (4) the note), and your own runs show the three uses working in the game: (a) EditorPilot and the edited Hercs
+(R-032, `2026-11-23_editorpilot1000` and `_scriptclassmis*_2`), (b) the bare arena and (c) N copies (`2026-11-22_misedit`,
+`_misedit1000`). Fields: over the 51 distinct missions of the install, 4,982 of 5,557 objects have their fields decoded
+(place, vehicle, file, interior, groups); 575 in 9 classes are still kept as hex (copy and delete work, edits do not): SimTrigger
+172, SimCameraWaypoint 172, ESPalette, SimSky, SimPlanet 51 each, SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2.
+They come with their class runs; if a test needs one of them sooner, please ask for that class as a new request.
 Answered: **L-015** (lab, 2026-11-25: a quicker `exchange_check.py --me X`): the new `both/scripts/exchange_check.py`. A hash cache on
 your machine (`~/.cache/starsiege_exchange_check/hashes_<me>.csv`, `%LOCALAPPDATA%` on Windows; never in the exchange) keeps size,
 modification time (ns), sha256 and the source/phone line counts of each file; a file with the same size and time is not read again.
