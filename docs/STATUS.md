@@ -1,7 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-25, 48th session: 650 files, 53.636% bytes matching, check_state --full ALL CHECKS PASSED; dlgIRCChat p3+p4 swapped).**
 New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
-and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). Nothing in progress.
+and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). Nothing in progress. 49th: W-017 HelpCtrl done; A-012 answered (`wise_scan.py`, no new build).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -10,7 +10,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 649 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 23:28, 650 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-24 23:48, 650 swapped files): PASS, identical outside .reloc
 - from source: 650 files: 1487116 B = 53.60% of game code, 211269 B = 50.44% of game data from source
 - status table: functions: functional 68, lib 701, matching 8441, unstarted 5678
 - status table: BYTES matching: 1488012 of 2774280 reconstructable (53.636%); libraries (linked from the original .lib) 54008 B excluded
@@ -21,7 +21,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swapped files; never add the second tier to it.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
-**Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
+**Hardware (test deferred; raise only on new corruption):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE:** next: the open workarounds (workarounds.csv: W-009..W-011, W-014..W-017; W-005..W-007 done) or item 1a. A next multi-agent run only on the owner's words in that session.
