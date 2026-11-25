@@ -1,0 +1,5 @@
+start _HudMtrShields_tickHighlight__0x519fc0: exact False, same size True, -S 95.8%, raw 77.9%
+round 1: 52 candidates
+round 2: 141 candidates
+round 3: 136 candidates
+best: (none) -> exact False same size True -S 95.8 raw 77.9 (start -S 95.8 raw 77.9); body in -
