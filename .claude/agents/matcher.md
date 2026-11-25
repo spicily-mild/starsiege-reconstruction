@@ -56,6 +56,10 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   guessed name and confidence, verdict, first difference; compiler notes; new function starts found; files written) and return
   at most 25 lines: the swaps lines, the gate line, counts (written / exact / functional / DIFF / not written), the blocker of the
   largest exact run that could not be swapped, and the path of the full report. Longer replies are cut off.
+  **The full report has a section `Lab proposals`** (at most three, or `none`; 2026-11-25): behaviour of the running game that the
+  code could not settle for you (what a value or state means, which branch the player meets). For each: the retail address and the
+  string or branch, what you predict a game run shows, and what the answer would decide. The lead checks them and writes the
+  requests (skill `starsiege-only` step 8a); you never write to the exchange.
   **End the report with a fenced `records` block** (the lead's `scripts/record_run.py NAME` writes the table rows from it; docstring has the
   full format): a key alone at column 0, its fields indented one per line (`  field: value`, whole value on the line, no empty values). Keys:
   `start` (addr, evidence), `blocker` (the blockers.csv headers), `class_run` (the class_runs.csv headers), `workaround` (kind, files, what,

@@ -63,6 +63,13 @@ confidence until a string, a script or a patch note confirms it.
 8. **Record** after each passing check: PROGRESS_LOG entry (what retail shows, what was inferred, the command that shows it),
    names in `tables/function_names_recon.csv`, a row in `tables/differences_1999.csv` per 1999 difference, new compiler
    behaviour in `docs/BORLAND_QUIRKS.md`, `python3 -I scripts/status_update.py`, commit both repos.
+8a. **Lab proposals (owner, 2026-11-25: "Go ahead"; at most three per run, none is fine).** Ask while the run is in context: a
+   proposal costs one request row now and a re-read later. Sources: the report's `Lab proposals` section, and
+   `.venv/bin/python -I scripts/retail_console_vars.py --range LO:HI` (the run's `$` variables; UNKNOWN = in no script, no lab table,
+   no request). Only behaviour the code cannot settle (what a value means, which state picks a branch, what the player sees), never
+   what a matched function already shows. Each names the retail address and string or branch, a prediction, and what the answer
+   decides (a name, a member, the meaning of a value). Before the row: `exchange_check.py X --find WORD` and `sources.py WORD`
+   (Tribes may explain it). Then a row `R-nnn` to the lab in `docs/EXCHANGE_REQUESTS.md` that names the class run.
 
 ## Compiler forms that decided pilot functions (details: BORLAND_QUIRKS §1, C25-C27)
 - The operand order of a relational compare is kept: `a > b ? ...` and `b < a ? ...` load in opposite order.

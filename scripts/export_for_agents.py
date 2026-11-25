@@ -21,6 +21,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tables/nightfall_v1.1_vol_members.tsv', 'A-008, A-009: the 10,527 members of its 160 .vol files, with sha256 and vol_sha256 (your vol_members.tsv columns)'),
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
+ ('both', 'tables/console_vars_retail.csv', 'R-059: the 341 $variable names retail 1.000 holds as strings: the functions that touch each, the access (getBool, set, add = bound to a C++ variable, ...), role (switch, output, internal, family; a reading of the accesses), whether scripts, the lab or Tribes name it'),
  ('scripting', 'tables/command_handlers_retail.csv', 'command handler cases per plugin, both address sets'),
  ('scripting', 'tables/definition_fields_retail.csv', 'data-script definition fields with the storing code'),
  ('scripting', 'tables/definition_reads_retail.csv', 'where definition fields are read'),

@@ -131,6 +131,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `reloc_pages.py`: Per-page .reloc order check
 - `reloc_runs.py`: Boundaries of objects from retail .reloc order.
 - `reloc_sim.py`: Learn ILINK32's .reloc order rule
+- `retail_console_vars.py`: Console variables the retail 1.000 exe names itself
 - `retail_lookup.py`: Look a command, function, class or address up in the reconstruction project's exported tables.
 - `retail_recon.py`: Reconnaissance for the retail delink (docs/DELINK.md stage 3)
 - `retail_tables.py`: Retail-address copies of the tables that hold 1.004 addresses.

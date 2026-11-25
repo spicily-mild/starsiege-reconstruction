@@ -4878,3 +4878,27 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `session_review.py` section "agents" and `--agents [NAME]` (4 agent files; requests = distinct request ids 144, 139, 86). **First figures: the
   matcher agents cost 5,318k (shields), 4,417k (aimret), 2,062k (aimret2) units against the lead's 2,381k; contexts to 405k.** Skill 3a and §4a P9:
   about 60 requests per agent. Sent to the others: N-012 (session_review.py on the export list for all), R-054..R-058 (five HUD tests for the lab).
+
+## 2026-11-25 (54th session): lab proposals become a standing step; R-059 from a new table of the exe's console variables
+- **Owner's question:** were R-054..R-058 chosen only because the HUD files were in context (yes: R-054's text says so), can proposals
+  be made cheaply as work goes, and can past work be gone over for them. **Owner:** "Go ahead with your recommendations, lets put your
+  suggestion to go over previous work for the purpose of lab proposals in the queue for a later session".
+- **New tool `scripts/retail_console_vars.py` -> `tables/console_vars_retail.csv`:** the 341 `$` names retail 1.000 holds as whole
+  strings (left out and printed: 20 short byte runs that read like names, 15 names seen only as the tail of a longer string), the
+  functions that reference each (from the `.reloc` table), the access (the next call: getBool, set, add = bound C++ variable, ...),
+  a `role` read from the accesses, `code_state`, `tribes_files`, and the crosses with the script corpus, the lab's tables (ours and the
+  live drop) and our requests. **Gate:** (name, access) pairs of the swapped recon files: round 1 188 of 200, round 2 **190 of 193**
+  (a part after `::` may start with a digit; a `jmp` to a shared call is followed; `#ifdef DEBUG` calls are not truth). The 3 misses:
+  the set calls of `$IRCMsg::Editing/EditPort/EditServer` in OptionsDelegate::onMessage read `call:none`. Two rounds used.
+- **Figures:** 197 names in no script, no lab table and no request: internal 74, family 51 (list columns), switch 26, output 20,
+  unresolved 19, switch? 5, output? 2. 16 of the 31 switch rows are named in the Tribes tree; 8 Starsiege-only switches are read by
+  code not yet reconstructed. Console commands have no such gap: all 651 retail commands are in the lab's sweep.
+- **R-059 to the lab:** `$client::autoDrop` (the lab's test client needs `drop()` today), `$server::dynamix`/`$server::wonnet` (bits
+  0x10/0x20 of the game info and ping flags), `$pref::RecPlayTimeOut`/`$pref::NextRecordingTimeOut`; the table exported for both.
+- **Standing step:** skill `starsiege-only` 8a (at most three proposals per class run, checked with `exchange_check.py --find` and
+  `sources.py`), `.claude/agents/matcher.md`: a `Lab proposals` section in every report. `--range LO:HI` prints a run's variables.
+- **Queued (owner):** WORK_PACKAGES §4a "Lab proposals from past class runs" (one cheap agent over the 57 reports, pilot on the HUD
+  reports against R-054..R-058, at most ten rows; after the lab's open list from us is shorter).
+- Session start: `check_full` ALL CHECKS PASSED. `session_start.py`'s exchange line said `RESULT: 13 ERRORS`; a full re-run minutes
+  later said `RESULT: OK` (403 unlisted files in from_lab: probably a drop in progress). New from the lab: L-015 (a quicker
+  `exchange_check.py --me`), not started.
