@@ -18,10 +18,10 @@ PLACEHOLDER = re.compile(r'(^|::)(sub_|FUN_|fun_|unk_?|thunk_)[0-9a-fA-F]{5,}|^[
 # provenance groups (the method column of function_names_retail.csv)
 GROUPS = [
     ('tribes', 'Tribes', 'compiled from the Tribes (Darkstar engine) source to the same bytes as retail: the name of the shared engine code'),
-    ('carried', '1.004 analysis', 'named in the earlier 1.004 analysis (verified there), carried to 1.000 by matching the function; confidence = how sure the pairing is'),
+    ('carried', '1.004 analysis', 'named in the earlier 1.004 analysis (verified there), carried to 1.000 by matching the function'),
     ('vtable', 'vtable', 'the class is certain (its vtable in the exe); the method name comes from the same slot in a related class'),
-    ('recon', 'reconstruction', 'the name in the reconstruction\'s own C++ (the function may or may not be rebuilt yet, see its state); member names of Starsiege-only classes are often guesses, confidence 0-100'),
-    ('guess', 'guess', 'inferred from strings, call order or what the code does; confidence 0-100'),
+    ('recon', 'reconstruction', 'the name in the reconstruction\'s own C++ (the function may or may not be rebuilt yet, see its state); member names of Starsiege-only classes are often guesses'),
+    ('guess', 'guess', 'inferred from strings, call order or what the code does'),
     ('none', 'none', 'no name yet (the address only)'),
 ]
 def group(method, name):
@@ -86,7 +86,7 @@ def main():
         '<p>Every function and class of the retail Starsiege 1.000 executable (Dynamix, 1999), with the name the reconstruction project has for it, '
         'where that name comes from, and whether the function has been rebuilt.</p>\n'
         '<p>This is a reconstruction, not recovered source. Class names come from the exe itself and are certain. Tribes names come from the Tribes '
-        '(Darkstar engine) source compiled to the same bytes. Every other name is inferred, many are guesses, and each carries a confidence number (0-100).</p>\n'
+        '(Darkstar engine) source compiled to the same bytes. Every other name is inferred, and many are guesses.</p>\n'
         '<h2>Counts</h2>\n<ul>\n<li>Functions: %s</li>\n<li>Functions with a name: %s of %s (%.1f%%)</li>\n'
         '<li>Function bytes rebuilt byte for byte (outside the Borland libraries): %s of %s (%.1f%%)</li>\n'
         '<li>Classes: %s (%s with named functions)</li>\n</ul>\n'
@@ -96,10 +96,10 @@ def main():
         'reconstruction reproduces the function exactly, inside an executable identical to retail outside its relocation table.</p>') % (
         f(n), f(named), f(n), 100.0 * named / n, f(mbytes), f(gbytes), 100.0 * mbytes / gbytes, f(len(crow)), f(cl_with), sl, gl,
         ''.join('<li>%s: %s</li>\n' % (s, E(d)) for s, d in STATES), ''.join('<li>%s: %s</li>\n' % (g[1], E(g[2])) for g in GROUPS))
-    fr = ''.join('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>\n' % (
-        r['addr'], r['size'], E(r['name']) or '-', G[r['source']][1], r['confidence'], r['state']) for r in rows)
+    fr = ''.join('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>\n' % (
+        r['addr'], r['size'], E(r['name']) or '-', G[r['source']][1], r['state']) for r in rows)
     fun = (nav + '\n<h1>Functions</h1>\n<p>%s functions in address order, %s of them named. Search with Ctrl+F. Key on the <a href="index.html">index</a>.</p>\n'
-        '<table>\n<tr><th>address</th><th>size</th><th>name</th><th>name from</th><th>conf.</th><th>state</th></tr>\n%s</table>') % (f(n), f(named), fr)
+        '<table>\n<tr><th>address</th><th>size</th><th>name</th><th>name from</th><th>state</th></tr>\n%s</table>') % (f(n), f(named), fr)
     cr = ''.join('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>\n' % (
         E(c['name']), c['size'], E(c['bases']), f(c['funcs']) if c['funcs'] else '', ('%s of %s' % (f(c['matching']), f(c['funcs']))) if c['funcs'] else '')
         for c in sorted(crow, key=lambda c: c['name'].lower()))
