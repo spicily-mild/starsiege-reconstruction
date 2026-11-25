@@ -4962,3 +4962,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Downtown.mis exactly Drive_IN1 at 151, 75 install missions / 2,085 shapes none). MIS_FORMAT.md slots bullet; AFTER_RECONSTRUCTION
   crash line; note N-016 (lab, archive; scripting's stale copies); R-046 row; export (archive now gets mis_tool.py, lzh_encode/decode,
   persist_classes_retail.csv for the scan; both exported copies run). Not checked: whether 1.004 or the 2021 exe mask the trap.
+- Correction (owner: "All 4 projects are on the same machine and you should have unhindered access to all files held by each
+  project. Again."): I had told him IHI_HELL.mis was not on this machine after searching only our folders; it is in the archive
+  project (`archive/_contributed/sspw/multiplayer/`) and the inbox, same sha256. Scanned: 1 of 169 (the lab's 162, offset 155),
+  38 more 0.0 with no animation in use: the lab's figures exactly. New `scripts/find_file.py` (a name search over all four projects,
+  inbox, exchange, backup; prints each root and its count; gate 4 of 4); WORK_PACKAGES §1 7b and memory widened; N-016 corrected.

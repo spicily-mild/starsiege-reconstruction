@@ -98,6 +98,7 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'tables/persist_classes_retail.csv', 'N-016: persistent classes of retail 1.000 by tag or id (mis_tool.py reads it)'),
  ('archive', 'scripts/lzh_encode.py', 'N-016: the LZH encoder mis_tool.py imports'),
  ('archive', 'scripts/lzh_decode.py', 'N-016: the LZH decoder mis_tool.py imports (the same file as both/scripts/)'),
+ ('both', 'scripts/find_file.py', 'N-016: find a file by name in all four projects, the inbox, the exchange and the backup (read only; prints every root it searched)'),
 ]
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 def check(p):

@@ -13,8 +13,9 @@ The shape name is found as the first u32 length followed by that many bytes endi
 the tool prints a record it cannot place that way, so nothing is dropped silently.
 Gate (2026-11-25, met): the lab's crash node in `from_lab/l007/dm_claude_fxstatic.mis` (IHI_HELL 162: slot 0, data offset 155,
 the lab's byte) and the archive's Downtown.mis (exactly one record, Drive_IN1 = the lab's object 28, offset 151, the lab's byte)
-show an active slot at 0.0; the 75 retail 1.000 install missions (2,085 StaticShapes, all load) show none; 0 records unplaced.
-Not scored: IHI_HELL.mis itself (not held here).
+and IHI_HELL.mis (the archive project's `archive/_contributed/sspw/multiplayer/`: exactly one of 169, fx_shock_lgT at 155 = the
+lab's 162; 39 with 0.0 in slot 0, the other 38 with no animation in use = the lab's 38 that loaded) show an active slot at 0.0;
+the 75 retail 1.000 install missions (2,085 StaticShapes, all load) show none; 0 records unplaced.
 """
 import json, os, struct, subprocess, sys
 

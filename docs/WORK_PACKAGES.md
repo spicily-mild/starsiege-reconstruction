@@ -58,6 +58,9 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    known to have little difference" against our "25 KB of Tribes files left": the figure was wrong, not the owner).
    **Absence claims (2026-11-25):** "new", "not held", "no exe", "nothing for us" are figures too: they come from a complete list
    (`scripts/held_check.py`: every program, every hash table, what it cut), never from a listing with `head` or `[:N]` on it.
+   **By name, the same day:** a file "not on this machine" only after `scripts/find_file.py PATTERN` (all four projects, the inbox,
+   the exchange, the backup; it prints each root it searched). The owner: "All 4 projects are on the same machine and you should
+   have unhindered access to all files held by each project. Again." (IHI_HELL.mis was in the archive project's folder.)
 7c. **Every workaround gets a row in `tables/workarounds.csv`** (owner, 2026-11-24: "When you say that workarounds are used, it implies
    that maybe we got something wrong in our previous work ... later on we have a record of that"). A workaround is anything that makes a
    file compile or match without the right fix: a macro around an #include, a cast to fit a prototype, a shadow header, a stand-in class
