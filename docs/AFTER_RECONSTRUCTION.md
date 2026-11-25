@@ -86,4 +86,9 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - The data addresses of memstar (480): no 1.004-to-1.000 data map exists.
 - What `mem.dll` replaces at load time besides its patches (the allocator: SCRIPT_FACTS, "MemStar").
 - The two `mem.dll` builds in `ss-rerelease` we do not hold, and the `dinput.dll` there.
+- **SSPDEV builds (R-051, held 2026-11-24, `data/inbox_picks/r-051/`, rows in `tables/evidence_inbox.csv`; not run):** `Starsiege_4GB.exe`
+  is the Aug 1999 Action Pack 1.004 exe with 4 bytes changed: PE characteristics 0x818e -> 0x81ae (LARGE_ADDRESS_AWARE, 0x20) and the
+  PE checksum set (0x380506); nothing else. The two `mem.dll` (MSVC 14.29, CodeView debug directory) are dated the day of memstar
+  commits `1c40eaf` (2025-09-28, 780,800 B) and `ed633e7` (2026-01-28, 815,616 B) in `data/github/PlagueDog_memstar`: their source is
+  held. `winmm.dll` (2024), `dxwplay.dll` (2021), `glide2x.dll` (2003) are MSVC wrappers, not examined.
 - Upstream Open-Siege after 2024-06.

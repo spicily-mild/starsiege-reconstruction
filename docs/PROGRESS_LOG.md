@@ -4640,3 +4640,9 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   placeholder names are kept as records (WORK_PACKAGES §1 7c, 7d). Context 147k at 64 requests; short handoff before a /clear.
 - 2026-11-24 (45th session): W-004 done: Sensor (RTTI name, 0x44 B) in recon/include/sensor.h; Vehicle sub0a04 unbundled (sensor +0xa64, obj0aa8, part0ab0, part0ac0, toggle0ad0); Turret queryIdCopy = Sensor::queryCopy; no byte change (53.458%). Member names are guesses.
 - 2026-11-24 (45th session): W-012 done: AimObj/BindingList_g/HudScoreList typedefs gone, users say ESShapeInstance/SimGui::GuiActionList/GuiScoreBoardController; no byte change.
+- **2026-11-24, 46th session: R-051 intake (skill inbox-intake).** Six picks from `from_archive/picks/r-051/` copied to
+  `data/inbox_picks/r-051/`, read back: all six sha256 equal the archive's note (answers.md "Picks for R-051"). `Starsiege_4GB.exe` is
+  `Starsiege_1004_19990813_actionpack.exe` with 4 bytes changed (0x216 characteristics +0x20 LARGE_ADDRESS_AWARE; 0x258 checksum); the two
+  `mem.dll` (MSVC 14.29) carry the dates of memstar commits 1c40eaf and ed633e7 (`data/github/PlagueDog_memstar`): source held. Rows in
+  `tables/evidence_inbox.csv`; `pe_triage.py --csv` overwrites its file (it had cut the table to 6 rows; restored, skill step 4 says so now).
+  R-051 row added to EXCHANGE_REQUESTS (done). Nothing run. check_state --full ALL CHECKS PASSED, 53.458%, no byte change.
