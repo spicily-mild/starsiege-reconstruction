@@ -40,6 +40,7 @@
 #include "ircClient.h"
 #include "guiIRCListBox.h"
 #include "guiIRCView.h"
+#include "simGuiHelpCtrl.h"
 
 struct TextList_g                                                // the text list's real (twin) name: findEntry 0x4e3280 is swapped elsewhere
 {
@@ -50,7 +51,8 @@ namespace SimGui
 {
 
 // placeholders for classes whose retail code lies in other files (names GUESSES)
-class HelpCtrl : public Control { public: char pad[436 - sizeof(Control)]; };                            // 436 B (RTTI SimGui::HelpCtrl), no members of its own
+// HelpCtrl is the real SimGui::HelpCtrl (simGuiHelpCtrl.h, Tribes header; class_layout.py: 436 B = retail RTTI; its file
+// SimGuiHelpCtrl.cpp is swapped); was a pad stand-in until 2026-11-25 (W-017)
 class GuiIRCHelpCtrl : public HelpCtrl                           // RTTI 1208 B = 0x4b8; constructor 0x4c1d3c (file fearGuiIRCHelpCtrl, not written)
 {
 public:
