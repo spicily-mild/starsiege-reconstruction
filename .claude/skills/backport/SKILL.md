@@ -90,7 +90,9 @@ waits on data or the linker, not on code (its parked reason says which; traps.md
    The Dynamix tools hold debug builds of core stream and graphics files only (`tables/tool_index.csv`,
    `scripts/toolbin_index.py`): no terrain, GUI or editor code. For a file listed there:
    `.venv/bin/python -I scripts/tool_compare.py --compile SRC --out work/dbg`, then `scripts/tool_compare.py OBJ EXE...`.
-4. Edit the recon file until the table is empty. A class layout or declaration change goes into a **private header copy**:
+4. Edit the recon file until the table is empty. **First** `python3 -I scripts/sources.py WORD` for the member, class or signature
+   (owner, 2026-11-25: our sources are read before a decision): recon/include may already hold the retail form, other matched
+   recon files may already use it. A class layout or declaration change goes into a **private header copy**:
    `cp tribes/darkstar/<Lib>/Inc/X.h recon/include/X.h` (searched before the Tribes headers), change it there, comment every
    retail 1.000 difference with its retail address, and check the size: `scripts/sizeof_probe.py X.h CLASS` against
    `grep ',CLASS,' tables/rtti_classes_retail.csv` (`--members CLASS` for offsets; a private nested class cannot be probed).

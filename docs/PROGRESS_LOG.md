@@ -4706,3 +4706,11 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   65.4% to 70.5% with the argument-less call. simGuiFancyList.cpp and guiIRCListBox.cpp (not in the relink) still compile.
 - **2026-11-25, 48th session: W-017 in part (no byte change; ALL CHECKS PASSED, 650 files).** With W-005 done, dlgIRCChat_p.h uses
   the real SimGui::ScrollCtrl for IRCDelegate +0x84 instead of the stand-in ScrollCtrl_dc (placeholder_names.csv row). Six stand-ins left.
+- **2026-11-25, 48th session: our sources read before a decision (owner: "it needs to be part of your decision making process, not
+  only checked when you have a guess").** New `scripts/sources.py WORD [WORD2]`: recon/include and matched recon code, Tribes, the
+  fork and Tribes 2 headers, the June 1999 debug build's names and the retail tables, side by side, declarations first, with counts
+  of what is left out (about 1 s). Gate (`--gate`, six cases settled by one file: W-005..W-007, W-017, a recon header member): 4 of 6
+  in round 1, 6 of 6 in round 2. Wired in: CLAUDE.md rule, skills starsiege-only (step 2a0) and backport (step 4), agents matcher and
+  headers, make_brief section "Our sources" (the class and each base; the older base section read tribes/ only and never showed
+  the retail-corrected copies in recon/include). First use: the Redbook brief shows tribes/darkstar/SimObjects/Inc/redbook.h at once
+  (STATUS's "check the Redbook label first").

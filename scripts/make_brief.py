@@ -8,6 +8,7 @@ START/END default (since 2026-11-20): the class run in tables/class_queue.py's s
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
 Section "Tribes relatives" (2026-11-23): scripts/tribes_relatives.py (class name and strings in tribes/; gate 90% first, 95% top 3).
+Section "Our sources" (2026-11-25): scripts/sources.py for the class and each base (recon/include first; gate in its docstring).
 Section "Twin code" (2026-11-20): twin-job functions of the range (recon/twins/results.csv, SAME-SHAPE) to copy.
 Section "Game evidence" (2026-11-22): for the commands the range handles, the lab's findings (tables/from_lab_engine_facts.csv) and the
 1.000 sweep answers that are not usage/ran; measured that day: 24 handler commands have lab rows (120 rows), ESBasePlugin 16, HercPlugin 6.
@@ -98,6 +99,13 @@ import tribes_relatives as _tr   # 2026-11-23: the class itself in Tribes, under
 o += ['', '## Tribes relatives (scripts/tribes_relatives.py: the class name and the range\'s strings in tribes/; READ the top files before writing:',
       'a hit on the class name or on several distinct strings means a Tribes file to back-port from, skill `backport`)', '```']
 o += _tr.relatives(cls, lo, hi)[0] + ['```']
+# 2026-11-25 (owner: our sources are read before a decision): the class and its bases in ALL our sources, recon/include first (the
+# Tribes header copies with retail changes; the section above reads tribes/ only)
+o += ['', '## Our sources (scripts/sources.py: recon/include and matched recon code, Tribes, forks, Tribes 2, June 1999 debug build; use a',
+      'class that is already in recon/include as it is, never a stand-in; run it for every member, callee and signature you decide)', '```']
+for w in [cls.split('::')[-1]] + [b_.split('::')[-1] for b_ in dict.fromkeys(bases)]:
+    o += [run('scripts/sources.py', w, '-n', '4', '--no-tables'), '']
+o += ['```']
 o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
 for r in funcs:
     o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']

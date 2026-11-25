@@ -9,3 +9,8 @@ and the offsets in `docs/COMPONENTS.md`, `docs/definition_layouts.md`, `docs/DEF
 and `docs/SAVEGAME_FORMAT.md`. Add a compile-time size check for every class of known size
 (negative-array trick; bcc32 5.0x has no static_assert). Apply other teammates' requests in order
 and tell them when a change lands.
+
+
+**Sources first (owner, 2026-11-25):** before you declare, cast, stand in, read a raw offset, request a header change or guess a name,
+run `python3 -I scripts/sources.py WORD [WORD2]` (recon/include and matched recon code, Tribes, forks, Tribes 2, the June 1999 debug
+build, the tables, side by side) and use what is there; say in the comment what it showed. A class in recon/include is used as it is.

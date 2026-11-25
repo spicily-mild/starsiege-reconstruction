@@ -23,6 +23,10 @@ confidence until a string, a script or a patch note confirms it.
    classes the RTTI does not. Its "Game evidence" section (since 2026-11-22) lists, for those commands, what the lab saw the
    running game do (return values, server ends, messages; `tables/from_lab_engine_facts.csv`) and the 1.000 sweep answers
    unknown / crash / hung: behaviour to explain from the code, not to work out again; a run that is missing is asked of the lab.
+2a0. **Every decision starts from our sources (owner, 2026-11-25; CLAUDE.md):** `python3 -I scripts/sources.py WORD [WORD2]` for each
+   class, member, callee and signature the file needs, BEFORE writing a declaration, a stand-in, a cast or a raw offset: recon/include
+   and the matched recon code, Tribes, forks, Tribes 2, the June 1999 debug build, the tables, side by side. A class already in
+   recon/include is used, never re-declared as a `_dc`/`View`/pad stand-in.
 2a. **Tribes first (owner, 2026-11-23: "Make sure you're using Tribes source files to inform your decisions before starting work").**
    Read the brief's "Tribes relatives" section (`scripts/tribes_relatives.py`: the class name under any namespace and the range's
    strings in `tribes/`; gate 90% first, 95% top 3). A class-name hit or several distinct strings = a Tribes file: back-port it

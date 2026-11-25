@@ -22,6 +22,11 @@ In a time-boxed parallel run the brief overrides the done-rule above: no `check_
 shared headers (report the needed change instead), notes in `work/uc/<tag>.txt`; the lead rebuilds and runs the gate
 (`.claude/skills/parallel-run`).
 
+
+**Sources first (owner, 2026-11-25):** before you declare, cast, stand in, read a raw offset, request a header change or guess a name,
+run `python3 -I scripts/sources.py WORD [WORD2]` (recon/include and matched recon code, Tribes, forks, Tribes 2, the June 1999 debug
+build, the tables, side by side) and use what is there; say in the comment what it showed. A class in recon/include is used as it is.
+
 ## Standing rules for a Starsiege-only class run (S1; since 2026-11-20, from the first session of such runs)
 Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run); the lead re-checks every claim.
 - **Your own work folder and swaps list in every shell:** `SS_WORK=work/<name>`, `SS_SWAPS=work/<name>/swaps.txt` (a fresh copy of

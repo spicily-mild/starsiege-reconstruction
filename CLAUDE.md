@@ -29,7 +29,7 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
   `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data), `blockmap.py` (strings and callees per function of a range),
   `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`, `find_in_retail.py` (where a function really is),
-  `absent_check.py` (strings not in the 1.000 exe), `class_layout.py`, `offset_pairs.py`; experiment harnesses in `scripts/probes/`.
+  `absent_check.py` (strings not in the 1.000 exe), `sources.py` (all our sources side by side for a name: the first step of a decision), `class_layout.py`, `offset_pairs.py`; experiment harnesses in `scripts/probes/`.
 - At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
 
 ## Rules (set by the owner; keep them)
@@ -43,6 +43,12 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   makefile option). Tribes source is copyrighted: the source tree lives in `tribes/` (git-ignored), and nothing from `tribes/`
   or `recon/` leaves this machine (never push `recon/` or `tribes/`, never publish docs that quote them) without asking the owner.
 - **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game).
+- **Our sources are primary research, read FIRST (owner, 2026-11-25):** "it needs to be part of your decision making process, not only
+  checked when you have a guess." `recon/` (our headers, the Tribes header copies with retail changes, the code that already matched),
+  the Tribes tree, the fork and Tribes 2 headers and the June 1999 debug build are read like retail and the debug info: before a
+  decision, not to confirm one. Every name, layout, signature, stand-in, cast, raw offset, header change request or guessed name starts
+  with `python3 -I scripts/sources.py WORD [WORD2]` (all of them side by side, a second or two); what it showed goes in the comment.
+  Two workarounds of 2026-11-24 (W-007 ThreadView, W-017 ScrollCtrl_dc) re-made what recon/include and the Tribes headers already had.
 - **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
   that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
   paths as arguments.
