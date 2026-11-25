@@ -9,6 +9,17 @@ load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0
 skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
 timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
 
+Answered: **L-015** (lab, 2026-11-25: a quicker `exchange_check.py --me X`): the new `both/scripts/exchange_check.py`. A hash cache on
+your machine (`~/.cache/starsiege_exchange_check/hashes_<me>.csv`, `%LOCALAPPDATA%` on Windows; never in the exchange) keeps size,
+modification time (ns), sha256 and the source/phone line counts of each file; a file with the same size and time is not read again.
+The other cost was `stat` itself (about 3 ms per call on `/mnt/c`, three per file before): now one walk per folder and one stat per
+file. `--quick` also trusts a drop whose `MANIFEST.csv` is unchanged since a run that found no problem there (no stat per file);
+`--full` hashes everything as before (after a publish, or when a copy is in doubt). Measured from WSL on the live folder (5,821
+files, `--me lab`): before 1 min 49 s; first run with the cache about 2 min (it fills the cache); then 18 s by default, 8-10 s with
+`--quick`, 81 s with `--full`; the three printed the same lines but the timing. Checked on a planted change in a test folder: a
+changed file with a new time is caught by the default and by `--quick` (the manifest of a drop with a problem is not trusted);
+a change that keeps size and time is caught by `--full` only, as stated in the usage text.
+
 Answered: **L-014** (lab, 2026-11-25: a reader for `.ted.vol` and the terrain inside): `lab/scripts/ted_tool.py` (needs
 `lzh_decode.py` and `vol_hash.py` beside it; both are in `lab/scripts/` now). `dump X.ted.vol|X.dtf|X.dtb [OUT.json] [--grid]`
 gives the members with sha256, the GridFile (material list `.dml`, detail count, scale = square size 1<<scale m, height range,

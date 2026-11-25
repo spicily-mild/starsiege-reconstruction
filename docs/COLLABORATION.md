@@ -77,7 +77,7 @@ The exchange folder is on the Windows drive: **upper and lower case do not count
 | tool | use | who |
 |---|---|---|
 | `kit_check.py --me ME` | does this machine and this folder have what the project needs | all, once after a move |
-| `exchange_check.py X --me ME [--mark] [--schemas]` | read side of the exchange: new files, requests open for you, those you answered, your own open ones by addressee, `TWICE` (one table from two projects), errors | all, every session |
+| `exchange_check.py X --me ME [--mark] [--quick|--full] [--schemas]` | read side of the exchange (hash cache since L-015: 18 s; `--quick` 8-10 s; `--full` after a publish): new files, requests open for you, those you answered, your own open ones by addressee, `TWICE` (one table from two projects), errors | all, every session |
 | `exchange_check.py X --find WORD` | every dropped file and request that names WORD, and every dropped `.md`/`.txt`/`.csv` that holds it inside | all, before asking or building |
 | `exchange_manifest.py X --me ME [--add ...]` | write side: `DROP.csv` in, `MANIFEST.csv` out, refuses case clashes | scripting, archive |
 | `export_for_agents.py X/from_reconstruction` | the reconstruction's drop (list inside; refuses `recon/`, `tribes/`, source-like text, foreign folders) | reconstruction |

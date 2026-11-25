@@ -4928,3 +4928,13 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   1.000 -> 1.002, the readmes and memstar's address columns skip it, the archive found none.
 - session_review: 96 requests, context 138k on average, 209k at most; reading it again 66% of the cost; a /clear at 150k: 19% less.
   Largest result a 21.6 KB hex peek over 33 files (WORK_PACKAGES §1 7f).
+
+## 2026-11-25, 56th session: L-015, a quicker exchange check
+- `scripts/exchange_check.py`: a hash cache on the caller's machine (`~/.cache/starsiege_exchange_check/hashes_<me>.csv`, never in
+  the exchange; size, mtime ns, sha256, source/phone counts), one walk and one stat per file instead of three (a stat on `/mnt/c`
+  costs about 3 ms: 47 of 52 s of a cached run before this), `--quick` (trust a drop whose MANIFEST.csv is unchanged since a clean
+  run) and `--full` (every byte, as before). Live folder, 5,821 files: 109 s before; 18 s default, 8-10 s `--quick`, 81 s `--full`;
+  the three print the same lines. Planted-change test in a scratch folder: as the usage text states (size and time kept: `--full` only).
+  Answered in `docs/EXCHANGE_REQUESTS.md`, exported (102 files, `--full` check OK). `session_start.py` gets the cache by default.
+- check_full at the start: ALL CHECKS PASSED (672 files, 54.464%). Seen during the check: the archive's drop was rewritten mid-run
+  (4 sha errors for a minute, gone on the next run): not ours.

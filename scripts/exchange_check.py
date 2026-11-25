@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Check the shared exchange folder and show what is new for one project. Standard library only; runs on Windows and Linux.
 
-Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|lab [--mark] [--all] [--schemas]
+Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|lab [--mark] [--all] [--quick|--full] [--schemas]
         python3 -I exchange_check.py ROOT --find WORD     (look before you ask or build: every drop file and request naming WORD)
   ROOT       the exchange folder (C:\\starsiege_exchange, from WSL /mnt/c/starsiege_exchange)
   --me       which project is asking; decides what counts as "for you" and where SEEN.csv is kept
   --mark     after reading the new files, record them in ROOT/from_<me>/SEEN.csv (the others see that you read their drop)
+  --full     hash every file again (run it after a publish, or when a copy is in doubt). Without it (L-015, 2026-11-25), a file
+             whose size and modification time (ns) are those of the last run is taken from a hash cache on this machine
+             (%LOCALAPPDATA% or ~/.cache: starsiege_exchange_check/hashes_<me>.csv, never in the exchange) with its sha256 and its
+             counts of source-like and phone-like lines; a changed or new file is hashed and scanned as before.
+  --quick    (L-015) also trust each drop whose MANIFEST.csv has the size and time of the last run that found no problem there:
+             its files are not even looked at one by one (a stat on /mnt/c costs about 3 ms), only listed against one walk of the
+             folder. A drop is written files first, MANIFEST.csv last, so a publish always changes the manifest; what --quick
+             cannot see is a file changed or damaged afterwards without a new manifest: that is what --full is for.
   --schemas  print the agreed file names and columns, then stop
   --find W   list the files (MANIFEST.csv: file, what), the text files of every drop that hold W inside (.md, .txt, .csv: one
              line per file with the count and the first line) and the requests (any project's REQUESTS.md) that name W, then stop;
@@ -32,6 +40,10 @@ file (SWHID: the archive's answers.md; MIS_BUILD: no file, the request L-007 onl
 Round 2, the same day: those three words were all in other projects' drops; a word inside a file of the reconstruction's own
 drop was not found, because its files lie under <for>/ (the manifest says docs/X.md, the file is both/docs/X.md). Fixed and
 checked on parse_mission (the exported TOOL_INDEX.md) and "frozen copies" (EXCHANGE_NOTES.md); the lines print the real path.
+L-015 (2026-11-25, the hash cache, one stat per file, --quick): scored on the live folder (5,821 files, --me lab, from WSL): the
+default, --quick and --full print the same lines; 109 s before, 18 s default, 8-10 s --quick, 81 s --full (first cached run about
+120 s: it fills the cache). A planted change in a test folder: a new time is caught by the default and by --quick; size and time
+kept: --full only (the stated limit).
 """
 import sys, os, csv, hashlib, re, time
 PROJECTS = ('reconstruction', 'scripting', 'archive', 'lab')     # lab: from_lab/, ids L-001.. (owner, 2026-11-21; requests L-001, S-005)
@@ -73,6 +85,23 @@ def sha(p):
     with open(p, 'rb') as f:
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
+def cache_path(me):                 # L-015: kept on this machine, never in the exchange (it is no drop file)
+    base = os.environ.get('LOCALAPPDATA') if os.name == 'nt' else (os.environ.get('XDG_CACHE_HOME') or os.path.join(os.path.expanduser('~'), '.cache'))
+    return os.path.join(base or os.path.expanduser('~'), 'starsiege_exchange_check', 'hashes_%s.csv' % me)
+def load_cache(p):
+    c = {}
+    try:
+        for r in rows(p): c[r['path']] = (int(r['bytes']), int(r['mtime_ns']), r['sha256'], int(r['src']), int(r['phones']))
+    except (OSError, KeyError, ValueError): return {}
+    return c
+def save_cache(p, c):
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p + '.tmp', 'w', newline='', encoding='utf-8') as fh:
+            w = csv.writer(fh, lineterminator='\n'); w.writerow(['path', 'bytes', 'mtime_ns', 'sha256', 'src', 'phones'])
+            for k, v in sorted(c.items()): w.writerow([k] + list(v))
+        os.replace(p + '.tmp', p)
+    except OSError as e: print('NOTE  hash cache not written (%s): the next run hashes everything again' % e)
 def rows(p):
     with open(p, newline='', encoding='utf-8', errors='replace') as f: return list(csv.DictReader(f))
 def header(p):
@@ -87,6 +116,7 @@ def main():
     me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--me')][0]
     if me not in PROJECTS: sys.exit('--me must be one of %s' % (PROJECTS,))
     err = 0; new = []; reqs = []; pub = {}
+    full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = 0; used = set()
     seen_p = os.path.join(root, 'from_' + me, 'SEEN.csv'); seen = {}
     if os.path.exists(seen_p): seen = {(r['from'], r['file']): r['sha256'] for r in rows(seen_p)}
     for who in PROJECTS:
@@ -97,24 +127,36 @@ def main():
         need = ['file', 'for', 'bytes', 'sha256', 'what']; h = header(mp)
         if [c for c in need if c not in h]: print('ERROR from_%s/MANIFEST.csv: columns missing: %s' % (who, [c for c in need if c not in h])); err += 1; continue
         m = rows(mp); listed = set(); bad = 0; phones = 0; src = 0
+        have = set()                                # one walk, no stat per name: a stat on /mnt/c costs about 3 ms (L-015)
+        for dd, _, fs in os.walk(d):
+            for f in fs: have.add(os.path.relpath(os.path.join(dd, f), d).replace('\\', '/'))
+        mst = os.stat(mp); mk = 'MANIFEST/from_' + who; used.add(mk); mc = cache.get(mk)
+        trust = quick and mc is not None and mc[0] == mst.st_size and mc[1] == mst.st_mtime_ns and mc[3] == 0
         for r in m:
             f = r['file'].replace('\\', '/'); listed.add(f); p = None
-            for cand in (os.path.join(d, f), os.path.join(d, r['for'], f)):      # the reconstruction's drop sorts files under <for>/
-                if os.path.isfile(cand): p = cand; break
+            for rel in (f, r['for'].strip() + '/' + f):      # the reconstruction's drop sorts files under <for>/
+                if rel in have: p = os.path.join(d, rel); break
             if not p: print('ERROR from_%s: listed but missing: %s' % (who, f)); bad += 1; continue
-            s = sha(p)
-            if s != r['sha256'].lower() or str(os.path.getsize(p)) != r['bytes'].strip():
+            ck = os.path.relpath(p, root).replace('\\', '/'); c = cache.get(ck); used.add(ck)
+            if trust and c: s, fsrc, fph = c[2], c[3], c[4]; cached += 1; size = c[0]
+            elif c and not full and (lambda st: (st.st_size, st.st_mtime_ns))(os.stat(p)) == c[:2]: s, fsrc, fph = c[2], c[3], c[4]; cached += 1; size = c[0]
+            else:
+                st = os.stat(p); size = st.st_size
+                s = sha(p); fsrc = fph = 0; hashed += 1
+                if p.lower().endswith(TEXT):
+                    with open(p, encoding='utf-8', errors='replace') as fh:
+                        for l in fh:
+                            if SRC.search(l): fsrc += 1
+                            if PHONE.search(l): fph += 1
+                cache[ck] = (st.st_size, st.st_mtime_ns, s, fsrc, fph)
+            src += fsrc; phones += fph
+            if s != r['sha256'].lower() or str(size) != r['bytes'].strip():
                 print('ERROR from_%s: size or sha256 differs from the manifest: %s' % (who, f)); bad += 1; continue
             if f.lower().endswith('.csv'): pub.setdefault(os.path.basename(f).lower(), []).append((who, p))
             sc = SCHEMAS.get((who, os.path.basename(f)))
             if sc:
                 miss = [c for c in sc[0] if c not in header(p)]
                 if miss: print('ERROR from_%s/%s: agreed columns missing: %s' % (who, f, miss)); bad += 1
-            if p.lower().endswith(TEXT):
-                with open(p, encoding='utf-8', errors='replace') as fh:
-                    for l in fh:
-                        if SRC.search(l): src += 1
-                        if PHONE.search(l): phones += 1
             if who != me and r['for'].strip().lower() in (me, 'both', 'all') and seen.get((who, f)) != s:
                 new.append((who, f, s, 'CHANGED' if (who, f) in seen else 'NEW', r['what'], os.path.relpath(p, root).replace('\\', '/')))
         low = {}                                    # the exchange folder is on the Windows drive: names that differ only in case are ONE file
@@ -123,15 +165,10 @@ def main():
             if k in low and low[k] != f: print('ERROR from_%s: %s and %s differ only in case: on the Windows drive they are one file' % (who, low[k], f)); bad += 1
             low[k] = f
             if '/' not in f and f.lower() in {o.lower() for o in OWN}: print('ERROR from_%s: %s has the name of a protocol file (ignoring case): it would be overwritten' % (who, f)); bad += 1
-        unl = []
-        for dd, _, fs in os.walk(d):
-            for f in fs:
-                rel = os.path.relpath(os.path.join(dd, f), d).replace('\\', '/')
-                if f in OWN and dd == d: continue
-                if rel not in listed and rel.split('/', 1)[-1] not in listed: unl.append(rel)
+        unl = sorted(rel for rel in have if not ('/' not in rel and rel in OWN) and rel not in listed and rel.split('/', 1)[-1] not in listed)
         if src: print('ERROR from_%s: %d lines look like C/C++ source or a private path' % (who, src)); bad += 1
         print('from_%-15s %4d files listed, %d problems, %d unlisted%s, %d phone-like lines' % (who, len(m), bad, len(unl), (' (' + ', '.join(unl[:3]) + ')') if unl else '', phones))
-        err += bad
+        err += bad; cache[mk] = (mst.st_size, mst.st_mtime_ns, '', bad + len(unl), 0)
         rp = os.path.join(d, 'REQUESTS.md')
         if os.path.exists(rp):
             for l in open(rp, encoding='utf-8', errors='replace'):
@@ -181,6 +218,8 @@ def main():
             for (who, f), s in sorted(seen.items()): w.writerow([who, f, s, today if (who, f) in changed else old.get((who, f), today)])
         os.replace(seen_p + '.tmp', seen_p)
         print('marked %d files as read in %s' % (len(new), seen_p))
+    save_cache(cache_p, {k: v for k, v in cache.items() if k in used})
+    print('hashed %d files, %d taken from the cache (%s)%s' % (hashed, cached, cache_p, '' if full else '; --full hashes every byte again' + ('; --quick trusted the unchanged manifests' if quick else '')))
     print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
     return 1 if err else 0
 TEXT_EXT = ('.md', '.txt', '.csv'); FIND_MAX = 8 << 20
