@@ -4714,3 +4714,14 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   headers, make_brief section "Our sources" (the class and each base; the older base section read tribes/ only and never showed
   the retail-corrected copies in recon/include). First use: the Redbook brief shows tribes/darkstar/SimObjects/Inc/redbook.h at once
   (STATUS's "check the Redbook label first").
+
+## 2026-11-25: owner's phone drop (archive `_contributed/user-phone/Download/`, read in place, nothing unpacked)
+- `starsiege_kit.zip` (our folder as of 2026-11-18, 615 files): **no file loss.** Compared by git blob hash with every version ever committed in
+  both repos: the 31 docs never committed in that form are older forms of tables now in `tables/`; `gx/` (48 Ghidra C exports) is regenerable;
+  `bin/`, `out/`, `*.asm` are pipeline output; the 12 scripts never committed here (cs_lint, build_cs_args, mis_tree, ss, ...) are all held by
+  the scripting project (`starsiege-scripting/starsiege/scripts/`).
+- `mem-dll_2021-08-05_Release.zip`: one `mem.dll` (361,984 B, sha256 7dd96e507aafa651...), a hash in none of our tables: material for
+  `docs/AFTER_RECONSTRUCTION.md` (the community patch), not for the match.
+- `ss-openglide.zip`: an OpenGlide (Glide 2 wrapper) source tree with git history and VC build output: after-reconstruction material.
+- `SSPDEV26-29.zip` (1.69 GB unpacked, 6,211 members): a community pack (mods, campaign, skins, movies; its own `mem.dll` 862,720 B,
+  dxwrapper, glide2x, dinput); no game exe in it. Not read further (no evidence for retail 1.000 expected).

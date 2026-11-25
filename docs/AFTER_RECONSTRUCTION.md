@@ -92,3 +92,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
   commits `1c40eaf` (2025-09-28, 780,800 B) and `ed633e7` (2026-01-28, 815,616 B) in `data/github/PlagueDog_memstar`: their source is
   held. `winmm.dll` (2024), `dxwplay.dll` (2021), `glide2x.dll` (2003) are MSVC wrappers, not examined.
 - Upstream Open-Siege after 2024-06.
+- 2026-11-25 (owner's phone drop, archive `_contributed/user-phone/Download/`): `mem-dll_2021-08-05_Release.zip` (mem.dll 361,984 B, a release
+  we had not seen: compare its patch sites with `tables/memstar_sites_retail.csv`), `ss-openglide.zip` (OpenGlide source, a Glide 2 wrapper),
+  and `SSPDEV26-29.zip` (a community pack carrying its own mem.dll 862,720 B, dxwrapper, glide2x, dinput).
