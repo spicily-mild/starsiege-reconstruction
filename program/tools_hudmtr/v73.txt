@@ -1,0 +1,15 @@
+@@ old
+   return !hudSlot68();
+@@ tern
+   return hudSlot68() ? 0 : 1;
+@@ ifret
+   if (hudSlot68())
+      return 0;
+   return 1;
+@@ ifelse
+   if (!hudSlot68())
+      return 1;
+   else
+      return 0;
+@@ cmp
+   return hudSlot68() == false;

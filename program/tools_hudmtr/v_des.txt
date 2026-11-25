@@ -1,0 +1,18 @@
+@@ old
+      int des = 400019 + (i != 0);
+      insp->read(des);
+@@ inc
+      int des = 400019;
+      if (i)
+         des++;
+      insp->read(des);
+@@ ternary_inc
+      int des = i ? 400019 + 1 : 400019;
+      insp->read(des);
+@@ ne
+      int des = 400019;
+      if (i != 0)
+         des += 1;
+      insp->read(des);
+@@ inline
+      insp->read(i ? 400020 : 400019);

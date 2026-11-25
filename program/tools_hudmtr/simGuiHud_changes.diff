@@ -1,0 +1,96 @@
+--- recon/include/simGuiHud.h	2026-11-20 20:34:10.269929291 -0500
++++ recon/program/code/simGuiHudM.h	2026-11-25 04:00:57.816260567 -0500
+@@ -20,6 +20,9 @@
+ #define _SIMGUIHUD_H_
+ 
+ #include "simBase.h"
++#include "persist.h"
++#include "soundFX.h"
++#include "inspect.h"
+ #include "simGuiActiveCtrl.h"
+ #include "simResource.h"
+ #include "simGuiTextWrap.h"
+@@ -77,7 +80,9 @@
+    HudStatusList statusList;                                                  // +0x234 (IntDamage::updateLines reads it)
+    char pad244[0x318 - 0x244];
+    HudSystemInfo *systems;                                                    // +0x318
+-   char pad31c[0x5d8 - 0x31c];
++   char pad31c[0x514 - 0x31c];
++   bool computerOn;                                                           // +0x514 (HudManager's computer-on state; HudMtrCtrl::hudSlot64/meterShow read it)
++   char pad515[0x5d8 - 0x515];
+    unsigned int statusFlags;                                                  // +0x5d8 (bit 10: the "system damaged" message was announced)
+    bool wasAnnounced() { bool r = (statusFlags & 0x400) != 0; return r; }       // inline (GUESS 0.2; retail materialises the bool)
+    char pad5dc[0x604 - 0x5dc];
+@@ -107,6 +112,10 @@
+    HudBaseCtrl();
+    virtual bool onAdd();
+    virtual void onRemove();
++   virtual void inspectRead(Inspect *insp);      // retail 0x50c850 (draft M: declared so a call names HudBaseCtrl::)
++   virtual void inspectWrite(Inspect *insp);     // retail 0x50c8bc
++   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // 0x50c7dc
++   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // 0x50c780
+    virtual bool hudSlot62(Point2I);
+    virtual void hudSlot63(Point2F);
+    virtual void hudSlot64();
+@@ -135,19 +144,22 @@
+    bool mtrFlag1e9;            // 0x1e9
+    bool mtrFlag1ea;            // 0x1ea (1)
+    HudVehicle *target;         // 0x1ec
+-   char padMtr1f0[0x1fc - 0x1f0];
+-   Int32 mtrInt1fc;            // 0x1fc
++   Int32 mtrMode;              // 0x1f0 (slot 74's first argument; 0 = always, 1 = never, 3 = every 0.25 s / 2 frames)
++   float mtrInterval;          // 0x1f4 (slot 74: minimum seconds between two slot-75 hits)
++   Int32 mtrCount;             // 0x1f8 (slot 74: minimum number of calls between two hits)
++   float mtrLastTime;          // 0x1fc (time of the last slot-75 hit)
+    Int32 mtrInt200;            // 0x200 (100)
+    Int32 mtrInt204;            // 0x204
+    Int32 mtrInt208;            // 0x208 (animation phase of the damage symbol, Damage 0x522eac / 0x523010)
+-   char padMtr20c[0x214 - 0x20c];
++   float mtrTime20c;           // 0x20c (time the flash step 0x208 last advanced, slot 77)
++   Int32 mtrInt210;            // 0x210 (call counter of slot 77)
+    Int32 mtrInt214;            // 0x214
+    Int32 mtrInt218;            // 0x218
+    Int32 mtrInt21c;            // 0x21c
+    Int32 mtrInt220;            // 0x220
+    Int32 mtrState;             // 0x224 (bit set; memset together with the next four words by slot 70)
+    Int32 mtrInt228;            // 0x228 (ChatRecieve slots 69/70 copy its size state to/from it; second half, matcher4)
+-   char padMtr22c[0x230 - 0x22c];
++   Int32 mtrInt22c;            // 0x22c
+    Int32 mtrInt230;            // 0x230
+    char padMtr234[0x238 - 0x234];
+    Vector<int> setIds;         // 0x238
+@@ -158,7 +170,11 @@
+    virtual void onRemove();
+    void inspectRead(Inspect *insp);
+    void inspectWrite(Inspect *insp);
++   void playSound(int id);                                       // 0x513db0 (GUESS 0.2: plays sound `id` through the Sfx manager, object 0x15)
++   Persistent::Base::Error read(StreamIO &sio, int a, int b);     // 0x514610 (slot 0)
++   Persistent::Base::Error write(StreamIO &sio, int a, int b);    // 0x5145a4 (slot 1)
+    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
++   virtual void hudSlot64();
+    virtual void hudSlot65(int);
+    virtual void hudSlot66();
+    virtual void hudSlot67();
+@@ -166,16 +182,16 @@
+    virtual void hudSlot69();        // state -> flag bytes (Damage 0x523178)
+    virtual void hudSlot70();        // flag bytes -> state words (Damage 0x5231c4)
+    virtual void hudSlot71(int);
+-   virtual void hudSlot72();
++   virtual Vector<int> *hudSlot72();   // returns &setIds (0x513c44)
+    virtual int hudSlot73();
+-   virtual void hudSlot74();
++   virtual void hudSlot74(int mode, int count, float interval);
+    virtual bool hudSlot75();
+    virtual void hudSlot76();
+    virtual bool hudSlot77();
+-   virtual void hudSlot78();
+-   virtual void hudSlot79();
+-   virtual void hudSlot80();
+-   virtual void hudSlot81();
++   virtual void hudSlot78(int set, int fontTag);     // loads resourceSets[set].res0 (font)
++   virtual void hudSlot79(int set);                  // unloads it
++   virtual void hudSlot80(int set);                  // loads res1..res3 (bitmaps named by the tags)
++   virtual void hudSlot81(int set);                  // unloads them
+ };
+ 
+ class HudMtrWeapDisplay : public HudMtrCtrl

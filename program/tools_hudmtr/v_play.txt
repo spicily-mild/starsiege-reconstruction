@@ -1,0 +1,21 @@
+@@ old
+   Sfx::Manager *sfx = (Sfx::Manager *) manager->findObject(0x15);
+   if (sfx)
+      sfx->play(id);
+@@ mgrlocal
+   SimManager *m = manager;
+   Sfx::Manager *sfx = (Sfx::Manager *) m->findObject(0x15);
+   if (sfx)
+      sfx->play(id);
+@@ simobj
+   SimObject *o = manager->findObject(0x15);
+   if (o)
+      ((Sfx::Manager *) o)->play(id);
+@@ getmgr
+   Sfx::Manager *sfx = (Sfx::Manager *) getManager()->findObject(0x15);
+   if (sfx)
+      sfx->play(id);
+@@ nulltest
+   Sfx::Manager *sfx = (Sfx::Manager *) manager->findObject(0x15);
+   if (sfx != 0)
+      sfx->play(id);

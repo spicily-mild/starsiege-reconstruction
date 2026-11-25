@@ -1,0 +1,15 @@
+@@ old
+   if (layout && hudInt1e4)
+      *reinterpret_cast<MtrBlock *>(&mtrState) = *reinterpret_cast<MtrBlock *>(&layout->entry[hudMeterTable[hudInt1e4].type].kind);
+@@ inif
+   if (layout && hudInt1e4)
+   {
+      MtrBlock *dst = reinterpret_cast<MtrBlock *>(&mtrState);
+      *dst = *reinterpret_cast<MtrBlock *>(&layout->entry[hudMeterTable[hudInt1e4].type].kind);
+   }
+@@ inif2
+   if (layout && hudInt1e4)
+   {
+      MtrBlock &dst = *reinterpret_cast<MtrBlock *>(&mtrState);
+      dst = *reinterpret_cast<MtrBlock *>(&layout->entry[hudMeterTable[hudInt1e4].type].kind);
+   }

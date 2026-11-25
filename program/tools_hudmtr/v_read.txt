@@ -1,0 +1,18 @@
+@@ old
+      sio.read(4, &resourceSets[i].tag0);
+      sio.read(4, &resourceSets[i].tag1);
+@@ ptr
+      Int32 *p0 = &resourceSets[i].tag0;
+      sio.read(4, p0);
+      Int32 *p1 = &resourceSets[i].tag1;
+      sio.read(4, p1);
+@@ ref
+      Int32 &t0 = resourceSets[i].tag0;
+      sio.read(4, &t0);
+      Int32 &t1 = resourceSets[i].tag1;
+      sio.read(4, &t1);
+@@ ptr0
+      Int32 *p = &resourceSets[i].tag0;
+      sio.read(4, p);
+      p = &resourceSets[i].tag1;
+      sio.read(4, p);

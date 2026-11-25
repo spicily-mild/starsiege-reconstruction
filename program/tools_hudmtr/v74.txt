@@ -1,0 +1,52 @@
+@@ old
+   mtrMode = mode;
+   if (mode == 3)
+   {
+      mtrInterval = 0.25f;
+      mtrCount = 2;
+   }
+   else
+   {
+      mtrInterval = interval;
+      mtrCount = count;
+   }
+@@ sw
+   mtrMode = mode;
+   switch (mode)
+   {
+      case 3:
+         mtrInterval = 0.25f;
+         mtrCount = 2;
+         break;
+      default:
+         mtrInterval = interval;
+         mtrCount = count;
+   }
+@@ member
+   mtrMode = mode;
+   if (mtrMode == 3)
+   {
+      mtrInterval = 0.25f;
+      mtrCount = 2;
+   }
+   else
+   {
+      mtrInterval = interval;
+      mtrCount = count;
+   }
+@@ swcases
+   mtrMode = mode;
+   switch (mode)
+   {
+      case 3:
+         mtrInterval = 0.25f;
+         mtrCount = 2;
+         break;
+      case 0:
+      case 1:
+      case 2:
+      default:
+         mtrInterval = interval;
+         mtrCount = count;
+         break;
+   }
