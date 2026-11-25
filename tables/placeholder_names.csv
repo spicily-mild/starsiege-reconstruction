@@ -62,3 +62,6 @@ sub_4bc7c4,ESShapeInstance::useCurrentMats,function,AimObj stand-in -> esShapeIn
 sub_4bca50,ESShapeInstance::selectDetailAll,function,AimObj stand-in -> esShapeInstance.h,0x4bca50,staticShape and vehicle files,address only (an AimObj method; takes a RenderContext and a detail range),2026-11-23,recon 3cceb4d
 sub_4bca18,ESShapeInstance::setDetailScaleAll,function,AimObj stand-in -> esShapeInstance.h,0x4bca18,staticShape and vehicle files,address only (an AimObj method taking a float),2026-11-23,recon 3cceb4d
 unk_9c,fTranslucentZTest,member,TS::ShapeInstance (ts_shapeInst.h),+0x9c,ts_matRender.cpp,offset only; no reader found until matrenderNTU (0x60d1ee) toggles the z-test with it (new name a GUESS 0.3),2026-11-19,recon ea56425
+HudRegion,TS::RenderContext,class,simGuiHud.h,member HudMtrDamage +0x2bc,"simGuiHud.h (struct kept, unused)",a 20-byte zeroed region object met only as the ctor call 0x60f414; that ctor is TS::RenderContext's (swapped Tribes file),2026-11-25,
+damageInt2a0,damageCam,member,HudMtrDamage,+0x2a0,simGuiHud.h; simGuiHud.cpp ctor draft,an int zeroed in the ctor; it is the PerspectiveCamera onAdd news and onRemove deletes,2026-11-25,
+damageInt29c,damageSfcMem,member,HudMtrDamage,+0x29c,simGuiHud.h; simGuiHud.cpp ctor draft,an int zeroed in the ctor; it is the memory surface the device manager creates for damageSfc,2026-11-25,

@@ -4977,3 +4977,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Lab's `r059_var_defaults.csv` (197 names, retail 1.000 dedicated server) imported (`tables/from_lab_var_defaults_r059.csv`, hash = manifest);
   `retail_console_vars.py` reads it; `console_vars_retail.csv` regenerated: 330 names with a lab reading, 0 unknown to scripts and lab.
   The 8 names set by no file are all bound by GFXPlugin::init 0x599738 (exe start values). N-017; export OK.
+- 59th: dmg1 run (sonnet matcher, 84 requests): HudMtrDamage ctor, onRemove 0x521678, shutdownE 0x521764 (the global ESMain::onExit calls), onRender 0x522b68 exact;
+  swapped simGuiHudDamage_p1 (onRemove, shutdownE, globals 0x6de864 hudLights / 0x6de868 hudLight, names GUESS 0.3) and _p2 (onRender);
+  675 files, 54.516%, ALL CHECKS PASSED. Ctor waits (vtable + file-end block, C30). Lead's simGuiHud.h changes from retail evidence: onRemove slot 14;
+  +0x29c GFXSurface *damageSfcMem (was damageInt29c), +0x2a0 TS::PerspectiveCamera *damageCam (was damageInt2a0), +0x2bc TS::RenderContext (was HudRegion;
+  ctor call 0x60f414). Compiler notes: retail builds points with `Point2I::set()` returning Point2I& (`&stretch.set(0x20,0x20)`). Next: run 2 (onAdd 0x520ffc, renderShape 0x521794).
