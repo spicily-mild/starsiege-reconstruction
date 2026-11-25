@@ -38,6 +38,9 @@ table it belongs to, with its source and its retail 1.000 address, and carry on.
   `Smooth_Mapview` 0x517a78 ("smooths the elevation rings on the satellite map": 8 bytes of float constants 96.0, 0.344 in unnamed 0x512b94, 1848 B,
   class run HudBaseCtrl/HudSimpleText/HudMapView: a lead that 0x512b94 draws the HudMapView terrain, guess).
 Retail function in brackets where the site is mapped; an address without a name is a retail function not named yet.
+- **Crash, found 2026-11-25 (lab FxStatic, R-046; ours):** a StaticShape whose used animation slot has duration 0.0 ends the
+  server while the `.mis` loads: StaticShape::animationParamsChanged 0x451244 divides the sequence length by it (fdiv 0x4512ef,
+  0xC000008E). Community maps hit it (Downtown.mis, IHI_HELL.mis). Fix: treat 0.0 as "the sequence's own length" (scale 1).
 - **Crashes:** nav crash exploit on servers (`Parent__updateObject`); `atan2` for navs at invalid locations
   (`SimGui::HudMtrRadar::onRender`); no terrain; volumetric DML render (`PointArray::drawPoly`); invalid damage part for internal
   mounts (0x4e85f0); keymap editor; interior property apply under OpenGL; "No computer" (`Vehicle::announce`); WaitroomGUI to

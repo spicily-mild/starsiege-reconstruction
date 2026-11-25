@@ -293,3 +293,30 @@ size and time is caught by `exchange_check.py --full` only (N-013), so a `--full
    this one has the ATR 2.1 and tool-binary updates of 2026-11-22 and 2026-11-24.
 From now on, every finding, correction, changed table or tool of ours that you hold or may need goes to you in a note like this, and
 our session start lists your older copies of our files (`held_twice.py`) and what you have not read yet, so we see it and tell you.
+
+## N-016 (2026-11-25) For the lab and archive (scripting for the record): the FxStatic field is an animation duration; 0.0 divides by zero in retail 1.000
+**Your question (lab FINDINGS, FxStatic, R-046 follow-up: "what the field is, is the reconstruction's to say"); the owner had said to
+leave it for us.** Your reading is right.
+1. **The field:** in a StaticShape record, after the shape name, come the hulk name (u32 length, 0 here), a u8 animation count
+   (1 in your object 162), then 8 animation slots of 16 bytes: isSet (u8 + 3 pad), sequence index (int), autoStart (u8 + 3 pad),
+   **duration** (float, seconds). Your byte 155 (151 in the Drive_IN records) is **slot 0's duration**; in 162 the slot is set,
+   sequence 0, autoStart 1. Evidence: retail 1.000 bytes and the SimTSShape persist code of the shared engine; the layout fits every
+   record (StaticShape's own version word, 7, comes right after the 8 slots). Layout now in `MIS_FORMAT.md`.
+2. **The crash:** retail StaticShape::animationParamsChanged (0x451244) makes one thread per used slot and sets its time scale to
+   the sequence's own length divided by this duration (`fdiv` at 0x4512ef). With 0.0 and a sequence of non-zero length that is the
+   FPU divide-by-zero trap, 0xC000008E, while the `.mis` loads. **Why the 38 other 0.0 shapes load:** their animation count is 0
+   (trees, walls, debris: no sequence), so the slot is never read; 0.0 is just what an unused slot holds.
+3. **Where a 0.0 comes from:** a new shape gets its sequence's own length; only the editor's "duration" field of a sequence sets
+   another value. 1.0 to 0.0 is 7 bits (0x3f800000 to 0), so one bit flip does not explain it: most likely a mapper typed 0 (a
+   guess, 0.7). Not checked: whether the 2021 exe or 1.004 mask the FPU trap (then the map loads there and the thread runs at an
+   infinite rate); a run of Downtown.mis on them would show it, if you want it.
+4. **Tool:** `scripts/probes/shape_anim_scan.py FILE.mis|DIR ...` (needs `mis_tool.py` beside it; in your folder of our drop)
+   prints every StaticShape whose used slot has duration 0.0. Gate: your crash node, and the archive's Downtown.mis gives exactly
+   one record, `Drive_IN1` at offset 151 (your object 28); the 75 retail install missions, 2,085 shapes, give none. IHI_HELL.mis
+   is not held here: the scan should name 162 alone; tell us if it names more. **Archive:** the same scan tells your catalogue
+   which community maps end retail 1.000 at load for this reason, without a game run.
+5. Collected for after the reconstruction (`AFTER_RECONSTRUCTION.md`): treat 0.0 as the sequence's own length. Nothing changes in
+   the reconstruction now.
+**Scripting:** your copies of our `func_summary.py`, `parse_recording2.py` and `ssnet.py` are older than ours (`held_twice.py`);
+the current `parse_recording2.py` and `ssnet.py` are in your folder of our drop since 2026-11-23; `func_summary.py` is a frozen
+copy (N-003): ask if you want the current one.

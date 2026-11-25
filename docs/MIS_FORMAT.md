@@ -18,6 +18,15 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
   - **StaticShape, Turret** (read by SimShape::read, byte-exact): the version words of SimTSShape, SimMovingShape, SimShape (2, 2, 2),
     shape flags, damage distribution and destruction event, sustainable and current damage, explosion tag, damage attenuation,
     destruction damage, then **position** (3 floats) at 0x2c and **rotation** (Euler, radians) at 0x38.
+  - **Animation slots of a StaticShape (2026-11-25, the lab's FxStatic, R-046):** later in the same data, SimTSShape::read's part
+    (Tribes `simTSShape.cpp`; the retail layout fits every record: StaticShape's own version word follows the slots): u32 length
+    and the shape name (NUL counted), u32 length and the hulk name, a u8 animation count, then 8 slots of 16 bytes: isSet (u8,
+    3 pad), sequence index (int), autoStart (u8, 3 pad), **duration** (float, seconds). Retail StaticShape::animationParamsChanged
+    (0x451244, fdiv at 0x4512ef) sets each used slot's thread time scale to the sequence's own length / duration: **a slot in use
+    with duration 0.0 ends retail 1.000 while the `.mis` loads (0xC000008E, FPU divide by zero)**. A new shape gets its
+    sequence's length; 0.0 is the value of an unused slot, so a 0.0 in a used slot came from the editor's "duration" field (or
+    damage). Scan: `scripts/probes/shape_anim_scan.py` (retail install 0 of 2,085 shapes; the archive's Downtown.mis 1, the
+    lab's crash node).
   - **SimMarker, SimDropPoint, ESNavMarker** (SimMarker::read, byte-exact): a TMat3F at 0x14: flags (not used; often junk),
     the 3x3 **matrix** (rows) at 0x18, **position** at 0x3c. To turn a marker, write a rotation matrix (rows orthonormal).
   - Checked on every object of the 75 files: matrices orthonormal, angles and positions in range; a moved file differs only in

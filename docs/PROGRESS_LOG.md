@@ -4952,3 +4952,13 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Cheap (§4a): session_start.py timed: 41 s (was 137 s): exchange_check 25 s, next_targets 14 s, rest < 1 s; item closed, --quick not taken.
 - Cheap (§4a): placeholder name sweep finished: 11 rows in tables/placeholder_names.csv (sub_407854 findObject; ESDamage pack/unpackUpdate, write/readStates; ESShapeInstance push/popCollisionDetail, useCurrentMats, selectDetailAll, setDetailScaleAll; unk_9c fTranslucentZTest); new probe scripts/probes/placeholder_scan.py (precision 11 of 11; recall not scorable, docstring).
 - Session review (56th): 79 requests, context to 159k, reading it again 63% of the cost; largest result a 13 KB read of exchange_check.py (read only the part needed); no failed or repeated commands, no agents.
+
+## 2026-11-25 (57th session)
+- X1, the lab's FxStatic question (R-046 follow-up; the owner: "leave it for the reconstruction request"): the 0.0 float at data
+  offset 155/151 of a StaticShape record is `m_animParams[0].animDuration` (SimTSShape::read layout: shape name, hulk name, u8
+  count, 8 slots of 16 B; fits every record). Retail StaticShape::animationParamsChanged 0x451244 divides the sequence's fDuration
+  by it (fdiv 0x4512ef, bytes read in retail; the function is unstarted in match_status): 0xC000008E at load. Unused slots hold 0.0,
+  so the 38 other 0.0 shapes (animation count 0) load. New probe `scripts/probes/shape_anim_scan.py` (gate met: lab crash node,
+  Downtown.mis exactly Drive_IN1 at 151, 75 install missions / 2,085 shapes none). MIS_FORMAT.md slots bullet; AFTER_RECONSTRUCTION
+  crash line; note N-016 (lab, archive; scripting's stale copies); R-046 row; export (archive now gets mis_tool.py, lzh_encode/decode,
+  persist_classes_retail.csv for the scan; both exported copies run). Not checked: whether 1.004 or the 2021 exe mask the trap.

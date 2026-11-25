@@ -92,6 +92,12 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'tables/names_missing_classes.csv', 'R-050: every retail 1.000 class, where its member names can come from today, how much of its code is unstarted; 314 classes have no source'),
  ('archive', 'scripts/debug_scan.py', 'R-050: finds files that carry names: PDB, TDS, objects, libraries, exes with debug information, unstripped ELF, linker maps, developer leftovers, Dynamix build names, developer path strings'),
  ('archive', 'scripts/probes/msvc1999_check.py', 'R-050: reads COFF objects and PDB 2.00 type streams (class layouts, names); run it on a candidate find'),
+ ('lab', 'scripts/probes/shape_anim_scan.py', 'R-046 FxStatic (N-016): lists StaticShapes whose animation slot in use has duration 0.0, the retail 1.000 load crash 0xC000008E; needs mis_tool.py beside it'),
+ ('archive', 'scripts/probes/shape_anim_scan.py', 'N-016: lists the StaticShapes of a community .mis that end retail 1.000 at load (an animation duration of 0.0); needs mis_tool.py beside it'),
+ ('archive', 'scripts/mis_tool.py', 'N-016: the .mis reader and builder (dump, build, check; 75 of 75 retail files byte for byte); shape_anim_scan.py reads with it'),
+ ('archive', 'tables/persist_classes_retail.csv', 'N-016: persistent classes of retail 1.000 by tag or id (mis_tool.py reads it)'),
+ ('archive', 'scripts/lzh_encode.py', 'N-016: the LZH encoder mis_tool.py imports'),
+ ('archive', 'scripts/lzh_decode.py', 'N-016: the LZH decoder mis_tool.py imports (the same file as both/scripts/)'),
 ]
 SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 def check(p):
