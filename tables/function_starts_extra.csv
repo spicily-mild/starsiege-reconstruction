@@ -187,6 +187,7 @@ addr,kind,confidence,evidence
 0x447548,data_ref,0.9,referenced from .data 0x6b9a64
 0x4477d0,data_ref,0.9,referenced from .data 0x6eb13c
 0x44798c,data_ref,0.9,referenced from .data 0x6ba500
+0x4484fc,confirmed,1.0,@$bnew$qqruir6Memory
 0x448d3c,call_target,0.9,call at 0x44e6e2
 0x449710,data_ref,0.9,referenced from .data 0x6b9ec0
 0x44a4e8,call_target,0.9,call at 0x44925f
@@ -700,6 +701,19 @@ addr,kind,confidence,evidence
 0x54de90,call_target,0.9,call at 0x54d5c8
 0x54f064,data_ref,0.9,referenced from .data 0x6e74b0
 0x54f100,data_ref,0.9,referenced from .data 0x6e747c
+0x551468,confirmed,1.0,@getDataTypeString$qqrpv
+0x55146c,confirmed,1.0,@setDataTypeString$qqrpvippxc
+0x5514a0,confirmed,1.0,@setDataTypeCaseString$qqrpvippxc
+0x5514d4,confirmed,1.0,@getDataTypeInt$qqrpv
+0x5514f0,confirmed,1.0,@setDataTypeInt$qqrpvippxc
+0x551520,confirmed,1.0,@getDataTypeFloat$qqrpv
+0x551540,confirmed,1.0,@setDataTypeFloat$qqrpvippxc
+0x551570,confirmed,1.0,@getDataTypeBool$qqrpv
+0x551588,confirmed,1.0,@setDataTypeBool$qqrpvippxc
+0x5515b4,confirmed,1.0,@getDataTypePoint3F$qqrpv
+0x5515e8,confirmed,1.0,@setDataTypePoint3F$qqrpvippxc
+0x551688,confirmed,1.0,@getDataTypeColorF$qqrpv
+0x5516bc,confirmed,1.0,@setDataTypeColorF$qqrpvippxc
 0x551894,data_ref,0.9,referenced from .data 0x6e8320
 0x55189c,data_ref,0.9,referenced from .data 0x6e831c
 0x5518a4,data_ref,0.9,referenced from .data 0x6e8318
@@ -726,6 +740,8 @@ addr,kind,confidence,evidence
 0x55b194,data_ref,0.9,referenced from .data 0x6e90f0
 0x55b2a4,confirmed,1.0,@Phoenix_Assert@setFlags$qqrul
 0x55b2a8,confirmed,1.0,@Phoenix_Assert@installCallback$qqrpqqrpxct1$v
+0x55b834,confirmed,1.0,@BitStream@clear$qqrv
+0x55b970,confirmed,1.0,@BitStream@testBit$qqri
 0x55bbe0,call_target,0.9,call at 0x419b95
 0x55bcc0,call_target,0.9,call at 0x493f7c
 0x55bd98,call_target,0.9,call at 0x44dcfa
@@ -900,13 +916,18 @@ addr,kind,confidence,evidence
 0x5ad6ac,confirmed,1.0,@MissionEditor@SelectionSet@calculateCentroid$qqrv
 0x5aded0,data_ref,0.9,referenced from .data 0x6f54e4
 0x5ae840,data_ref,0.9,referenced from .data 0x6f54fc
+0x5ae8c8,confirmed,1.0,@Sfx@Manager@getMetrics$qqrr11Sfx@Metrics
 0x5af258,call_target,0.9,call at 0x5ae70f
 0x5af350,call_target,0.9,call at 0x543059
 0x5af408,call_target,0.9,call at 0x41d8bf
 0x5af4d8,call_target,0.9,call at 0x4fdbf3
 0x5af5d0,call_target,0.9,call at 0x4986a6
 0x5af654,call_target,0.9,call at 0x42fb25
+0x5af6bc,confirmed,1.0,@Sfx@Manager@isLooping$qqrv
 0x5af7c8,call_target,0.9,call at 0x55ae76
+0x5af844,confirmed,1.0,@Sfx@Manager@setFlag$qqrul
+0x5af878,confirmed,1.0,@Sfx@Manager@clearFlag$qqrul
+0x5af8ac,confirmed,1.0,@Sfx@Manager@getFlags$qqrv
 0x5afacc,data_ref,0.9,referenced from .data 0x6cca64
 0x5afd08,data_ref,0.9,referenced from .data 0x6b4638
 0x5afe70,data_ref,0.9,referenced from .data 0x6f54b0
@@ -1471,3 +1492,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x513db0,recon_reported,0.9,"after ret+nop at 0x513dae; HudMtrCtrl::playSound (guess 0.2), 29 B (matcher hudmtr 2026-11-25; retdis)"

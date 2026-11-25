@@ -287,6 +287,12 @@ recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4
 recon/twins/int/code/ActiveCtrl_50c780.cpp,ActiveCtrl_50c780.obj,0x50c780,0x50c7dc,,,1
 recon/twins/int/code/TextEdit_50c8bc.cpp,TextEdit_50c8bc.obj,0x50c8bc,0x50c920,,,1
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
+recon/program/code/simGuiHudMtr_p1.cpp,simGuiHudMtr_p1.obj,0x5139a0,0x513b74,,,1
+recon/program/code/simGuiHudMtr_p2.cpp,simGuiHudMtr_p2.obj,0x513c14,0x513db0,,,1
+recon/program/code/simGuiHudMtr_p3.cpp,simGuiHudMtr_p3.obj,0x513e00,0x513e70,,,1
+recon/program/code/simGuiHudMtr_p4.cpp,simGuiHudMtr_p4.obj,0x513f30,0x514290,,,1
+recon/program/code/simGuiHudMtr_p5.cpp,simGuiHudMtr_p5.obj,0x51433c,0x514480,,,1
+recon/program/code/simGuiHudMtr_p6.cpp,simGuiHudMtr_p6.obj,0x514610,0x514680,,,1
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp,HudMtrAimReticle_51f820.obj,0x51f820,0x51f84c,,,1
 recon/program/code/simGuiHud_p2.cpp,simGuiHud_p2.obj,0x51fd50,0x51fd94,,,1
 recon/program/code/simGuiHud_p3.cpp,simGuiHud_p3.obj,0x522b1c,0x522b68,,,1

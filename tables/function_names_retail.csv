@@ -1151,7 +1151,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x448250,328,,,,0x44aa18,callee of 0x44ada0 [same-size],
 0x448398,220,,,,0x44ab20,strings,
 0x448474,68,,,,0x44abfc,callee of 0x5916fc [same-size],
-0x4484b8,80,,,,0x44ac40,callee of 0x5eb2d4 [same-size],
+0x4484b8,68,,,,0x44ac40,callee of 0x5eb2d4 [same-size],
+0x4484fc,0,,start:extra,,,,
 0x448508,68,,,,0x44ac90,callee of 0x5916fc [same-size],
 0x44854c,68,,,,0x44acd4,callee of 0x592770 [same-size],
 0x448590,68,,,,0x44ad18,callee of 0x6d45dc [same-size],
@@ -1159,7 +1160,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x448618,76,,,,0x44ada0,callee of 0x6d4800 [same-size],
 0x448664,104,,,,0x44adec,callee of 0x6d4960 [same-size],
 0x4486cc,12,,,,,,
-0x4486d8,260,,,,,,
+0x4486d8,16,,,,,,
+0x4486e8,244,,start:status,,,,
 0x4487dc,52,,,,0x44af48,callee of 0x47bb1c [same-size],
 0x448810,264,,,,,,
 0x448918,256,,,,,,
@@ -5391,7 +5393,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x513c64,60,,,,,,SimGui::HudMtrCtrl#74
 0x513ca0,4,,,,,,SimGui::HudMtrCtrl#76
 0x513ca4,112,,,,,,SimGui::HudMtrCtrl#75
-0x513d14,188,,,,,,SimGui::HudMtrCtrl#77
+0x513d14,156,,,,,,SimGui::HudMtrCtrl#77
+0x513db0,32,,start:status,,,,
 0x513dd0,48,,,,,,SimGui::HudMtrCtrl#65
 0x513e00,112,SimGui::HudMtrCtrl::onRender,carried:vtable-override,80,0x5185b4,callee of 0x52baf4 [same-size],SimGui::HudMtrCtrl#30
 0x513e70,192,,,,,,SimGui::HudMtrCtrl#78
@@ -5403,7 +5406,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x51436c,276,,,,,,SimGui::HudMtrCtrl#11
 0x514480,292,,,,,,SimGui::HudMtrCtrl#12
 0x5145a4,108,,,,,,SimGui::HudMtrCtrl#1
-0x514610,148,,,,,,SimGui::HudMtrCtrl#0
+0x514610,112,,,,,,SimGui::HudMtrCtrl#0
+0x514680,36,,start:status,,,,
 0x5146a4,48,,,,,,
 0x5146d4,28,,,,,,
 0x5146f0,152,,,,,,
@@ -6455,7 +6459,20 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x550f50,60,,,,,,
 0x550f8c,488,,,,,,
 0x551174,140,,,,,,
-0x551200,1340,,,,,,
+0x551200,616,,,,,,
+0x551468,0,,start:extra,,,,
+0x55146c,0,,start:extra,,,,
+0x5514a0,0,,start:extra,,,,
+0x5514d4,0,,start:extra,,,,
+0x5514f0,0,,start:extra,,,,
+0x551520,0,,start:extra,,,,
+0x551540,0,,start:extra,,,,
+0x551570,0,,start:extra,,,,
+0x551588,0,,start:extra,,,,
+0x5515b4,0,,start:extra,,,,
+0x5515e8,0,,start:extra,,,,
+0x551688,0,,start:extra,,,,
+0x5516bc,0,,start:extra,,,,
 0x55173c,48,,,,,,
 0x55176c,28,,,,,,
 0x551788,156,,,,,,
@@ -6696,9 +6713,11 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x55b6b0,264,BitSetN::decompress,tribes:relinked,85,,,
 0x55b7b8,56,HuffmanProcessor::~HuffmanProcessor,tribes:relinked,85,,,
 0x55b7f0,48,BitStream::setBuffer,tribes:relinked,85,0x56d1e4,callee of 0x68c314 [same-size],
-0x55b820,40,BitStream::getBytePtr,tribes:relinked,85,0x56d214,gap [size 40/40],
+0x55b820,20,BitStream::getBytePtr,tribes:relinked,85,0x56d214,gap [size 40/40],
+0x55b834,0,,start:extra,,,,
 0x55b848,244,BitStream::writeBits,tribes:relinked,85,0x56d23c,callee of 0x56d494 [same-size],
-0x55b93c,88,BitStream::setBit,tribes:relinked,85,0x56d330,gap [size 88/88],
+0x55b93c,52,BitStream::setBit,tribes:relinked,85,0x56d330,gap [size 88/88],
+0x55b970,0,,start:extra,,,,
 0x55b994,80,BitStream::writeFlag,tribes:relinked,85,0x56d388,callee of 0x423c94 [same-size],
 0x55b9e4,176,BitStream::readBits,tribes:relinked,85,0x56d3d8,callee of 0x56d488 [same-size],
 0x55ba94,12,BitStream::read,carried:vtable-override,80,0x56d488,vtable BitStream#7 [same-size],BitStream#7
@@ -8790,7 +8809,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5ae65c,148,Sfx::Manager::threadClose,tribes:relinked,85,0x5c0c08,callee of 0x5c0bdc [same-size],
 0x5ae6f0,336,Sfx::Manager::processEvent,carried:vtable-override,80,0x5c0c9c,vtable Sfx::Manager#8 [same-size],Sfx::Manager#8
 0x5ae840,108,Sfx::Manager::onAdd,tribes:relinked,85,,,
-0x5ae8ac,284,Sfx::Manager::onRemove,tribes:relinked,85,,,Sfx::Manager#14
+0x5ae8ac,28,Sfx::Manager::onRemove,tribes:relinked,85,,,Sfx::Manager#14
+0x5ae8c8,0,,start:extra,,,,
 0x5ae9c8,168,Sfx::Manager::cleanup,tribes:relinked,85,0x5c0f74,callee of 0x5c02e0 [same-size],
 0x5aea70,80,Sfx::Manager::updateStreaming,tribes:relinked,85,0x5c101c,callee of 0x5c02e0 [same-size],
 0x5aeac0,140,Sfx::Manager::update3D,tribes:relinked,85,0x5c106c,gap [size 140/140],
@@ -8814,12 +8834,16 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5af4d8,248,Sfx::Manager::play,tribes:relinked,85,,,
 0x5af5d0,132,Sfx::Manager::play,tribes:relinked,85,,,
 0x5af654,40,Sfx::Manager::stop,tribes:relinked,85,,,
-0x5af67c,128,Sfx::Manager::isDone,tribes:relinked,85,,,
+0x5af67c,64,Sfx::Manager::isDone,tribes:relinked,85,,,
+0x5af6bc,0,,start:extra,,,,
 0x5af6fc,48,Sfx::Manager::release,tribes:relinked,85,,,
 0x5af72c,52,Sfx::Manager::setTransform,tribes:relinked,85,,,
 0x5af760,104,Sfx::Manager::setVolume,tribes:relinked,85,,,
 0x5af7c8,56,Sfx::Manager::getVolume,tribes:relinked,85,,,
-0x5af800,216,Sfx::Manager::setPan,tribes:relinked,85,,,
+0x5af800,68,Sfx::Manager::setPan,tribes:relinked,85,,,
+0x5af844,0,,start:extra,,,,
+0x5af878,0,,start:extra,,,,
+0x5af8ac,0,,start:extra,,,,
 0x5af8d8,20,Sfx::Manager::mute,tribes:relinked,85,,,
 0x5af8ec,80,Sfx::Manager::stopAll,tribes:relinked,85,0x5c1e98,callee of 0x5c0bdc [same-size],
 0x5af93c,240,Sfx::Manager::setListenerTransform,tribes:relinked,85,0x5c1ee8,callee of 0x4932f8 [same-size],

@@ -670,3 +670,9 @@ recon/program/code/dlgIRCChat_p4.cpp 52bdb4 6e0049
 recon/core/code/bitstream.cpp 55b7b8 6e928c
 recon/simgui/code/SimGuiMatrixCtrl.cpp 5cacec 6f97a0
 recon/program/code/MDFmem.cpp 447e04 6b9be4
+recon/program/code/simGuiHudMtr_p1.cpp 5139a0
+recon/program/code/simGuiHudMtr_p2.cpp 513c14
+recon/program/code/simGuiHudMtr_p3.cpp 513e00
+recon/program/code/simGuiHudMtr_p4.cpp 513f30
+recon/program/code/simGuiHudMtr_p5.cpp 51433c
+recon/program/code/simGuiHudMtr_p6.cpp 514610

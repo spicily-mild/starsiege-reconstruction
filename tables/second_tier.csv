@@ -206,8 +206,6 @@ addr,size,source,file,symbol
 0x5134c0,67,twin,left1,ProgressCtrl::ProgressCtrl
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528e78,19,twin,job12,J12C1::paint
-0x52ac5c,21,twin,job10,J10M52ac5c
-0x52b18c,23,twin,job10,J10L52b18c::processEvent
 0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv
 0x53a190,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveFullscreenDevice$qqrv
 0x53a294,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveWindowedDevice$qqrv
@@ -241,19 +239,6 @@ addr,size,source,file,symbol
 0x54c434,137,recon,snowfall,@Snowfall@packUpdate$qqrp16Net@GhostManagerulp9BitStream
 0x54c4c0,465,recon,snowfall,@Snowfall@unpackUpdate$qqrp16Net@GhostManagerp9BitStream
 0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
-0x54f25c,68,recon,FearDynamicDataPlugin,@DynamicDataPlugin@$bctr$qqrv
-0x54f2a0,126,recon,FearDynamicDataPlugin,@DynamicDataPlugin@$bdtr$qqrv
-0x54f320,3485,recon,FearDynamicDataPlugin,@DynamicDataPlugin@init$qqrv
-0x5500c0,1693,recon,FearDynamicDataPlugin,@DynamicDataPlugin@consoleCallback$qqrp10CMDConsoleiippxc
-0x550760,251,recon,FearDynamicDataPlugin,@DynamicDataPlugin@registerClassBegin$qqrpxct1i
-0x55085c,210,recon,FearDynamicDataPlugin,@DynamicDataPlugin@registerClassEnd$qqrv
-0x550930,109,recon,FearDynamicDataPlugin,@DynamicDataPlugin@registerData$qqrpxciii
-0x5509a0,64,recon,FearDynamicDataPlugin,@DynamicDataPlugin@declareDataBlock$qqrpxct1
-0x5509e0,421,recon,FearDynamicDataPlugin,@DynamicDataPlugin@getDataField$qqrpxct1t1
-0x550b88,522,recon,FearDynamicDataPlugin,@DynamicDataPlugin@setDataField$qqrpxct1t1ippxc
-0x550d94,444,recon,FearDynamicDataPlugin,@DynamicDataPlugin@writeObject$qqrr8StreamIOpxc
-0x551174,140,recon,FearDynamicDataPlugin,@DynamicDataPlugin@writeClassType$qqrr8StreamIOi
-0x551200,1337,recon,FearDynamicDataPlugin,@DynamicDataPlugin@readClassType$qqrr8StreamIO
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
 0x555634,723,recon,SaveGame,@SaveGame@loadCampaign$qqrpxct1t1t1t14bool
@@ -280,7 +265,6 @@ addr,size,source,file,symbol
 0x557178,181,recon,SaveGame,@SaveGame@compactSlots$qqrv
 0x557230,393,recon,SaveGame,@SaveGame@promotePilots$qqrv
 0x5589cc,19,twin,job09,ChatScheduler::onRemove
-0x55c570,29,twin,job02,Vector::reserve
 0x58a358,57,twin,job02,SimActionEvent::SimActionEvent
 0x5a0614,38,recon,toolPlugin,@ToolPlugin@getMainWindow$qqrv
 0x5a063c,586,recon,toolPlugin,@ToolPlugin@init$qqrv
@@ -334,7 +318,6 @@ addr,size,source,file,symbol
 0x5a3e18,98,recon,toolPlugin,@ToolPlugin@ListBox@$bctr$qqr4bool
 0x5a3e7c,603,recon,toolPlugin,@ToolPlugin@ListBox@windowProc$qqruiuil
 0x5c8c68,175,recon,simGuiScrollCtrl,@SimGui@ScrollCtrl@$bctr$qqrv
-0x5cacec,50,twin,job10,J10B5cacec::J10B5cacec
 0x65d5a0,3168,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@drawSquare$qqr7Point3Ft1t1t
 0x65e204,397,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@set_text_coords$qqrrx7Point
 0x65e394,640,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@buildTopView$qqr7Point3Ft1

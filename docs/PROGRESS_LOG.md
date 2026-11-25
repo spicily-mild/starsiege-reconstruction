@@ -4826,3 +4826,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ESBasePlugin (RTTI 1,164 B, ctor 0x4aed78): of its 171 console commands (tables/command_handlers.csv) only 4 are in Tribes' FearPlugin
   (playSound, playVoice, resetPlayerManager, setHudTimer). A Starsiege-only class run with FearPlugin as its Tribes relative (structure
   only). With MDFmem done, item 1a has no Tribes file left open.
+- 52nd: **S1 class run, HUD meters part 1 (matcher hudmtr): the HudMtrCtrl base file 0x5137a4-0x5148cc** (the brief's 68 KB range is
+  several files; Radar starts at 0x5148cc). 27 functions written in recon/program/code/simGuiHudMtrCtrl.cpp, 18 swapped in 6 parts
+  (simGuiHudMtr_p1..p6, 2,284 B; accept_run 100%, lead's check_state --full ALL CHECKS PASSED, 658 files, 53.993% bytes matching);
+  4 exact waiting (ctor: vtable; onAdd, inspectWrite, write: twin stand-in names, W-019), 2 functional, 3 at the stop rule (blockers.csv).
+  New start 0x513db0 (HudMtrCtrl::playSound, guess 0.2). Slot names hudSlotNN and the members mtrMode/mtrInterval/mtrCount/mtrLastTime are
+  guesses (0.2-0.3). Header request: recon/program/tools_hudmtr/simGuiHud_changes.diff (the parts use the draft simGuiHudM.h until then).
+  Quirk row C75.

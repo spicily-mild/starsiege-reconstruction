@@ -1391,3 +1391,13 @@ addr,name,confidence,evidence
 0x62ed68,OpenGL::Surface::TextureCache::dumpOGLTexturePaletted,30,guess: 1999 addition not in Tribes; named in recon gOGLTx.h by analogy with dumpOGLTextureNormal / refreshOGLTexture*
 0x62f030,OpenGL::Surface::TextureCache::refreshOGLTexturePaletted,30,guess: 1999 addition not in Tribes; named in recon gOGLTx.h by analogy with dumpOGLTextureNormal / refreshOGLTexture*
 0x5c9940,SimGui::ScrollCtrl::onKeyRepeat,85,"exact recon (simGuiScrollCtrl_p2, Tribes body, between p2 and p3); SimGuiMatrixCtrl thunk 0x5cb250 jumps to it by this name"
+0x5137a4,SimGui::HudMtrCtrl::HudMtrCtrl,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x513afc,SimGui::hudMeterShow,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x513db0,SimGui::HudMtrCtrl::playSound,20,"draft, not exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use"
+0x513e00,SimGui::HudMtrCtrl::onRender,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x514290,SimGui::HudMtrCtrl::onAdd,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x51433c,SimGui::HudMtrCtrl::onRemove,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x51436c,SimGui::HudMtrCtrl::inspectRead,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x514480,SimGui::HudMtrCtrl::inspectWrite,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x5145a4,SimGui::HudMtrCtrl::write,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x514610,SimGui::HudMtrCtrl::read,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
