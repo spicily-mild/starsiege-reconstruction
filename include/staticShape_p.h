@@ -113,9 +113,8 @@ public:
    void render(TS::RenderContext &rc);             // 0x454274
 };
 
-// retail writes the time scale of a TS::ShapeInstance::Thread directly (+0x18); the Tribes class keeps it private behind setTimeScale (a call): this view
-// stands in until the shared header lets us (REQUEST to headers: make Thread::fTimeScale reachable, or setTimeScale inline). GUESS (0.4).
-struct ThreadView { char pad[0x18]; float timeScale; void setTimeScale(float scale) { timeScale = scale; } };
+// (W-007, 2026-11-25: the stand-in ThreadView is gone; TS::ShapeInstance::Thread::setTimeScale is inline in ts_shapeInst.h and
+// compiles to the same direct store at +0x18, measured with try_func on 0x451244.)
 
 // one of the eight animation slots (0x60c + 12 * i; GUESS 0.4: a thread of the shape instance, its start time, the autoStart flag)
 struct AnimSlot

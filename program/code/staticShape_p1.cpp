@@ -353,7 +353,7 @@ void StaticShape::animationParamsChanged()
          s->thread = shapeInst->CreateThread();
          s->startTime = manager->getCurrentTime();
          s->thread->SetSequence(p->seqIndex);
-         ((ThreadView *)s->thread)->setTimeScale(shapeInst->getShape().fSequences[p->seqIndex].fDuration / p->animDuration);
+         s->thread->setTimeScale(shapeInst->getShape().fSequences[p->seqIndex].fDuration / p->animDuration);
          s->thread->SetTime(0.0f);
       }
    }
