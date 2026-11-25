@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 49th session: 650 files, 53.636% bytes matching, check_state --full ALL CHECKS PASSED; dlgIRCChat p3+p4 swapped).**
-Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress. 50th: W-014, W-015 resolved (PROGRESS_LOG); names export for others (`scripts/names_export.py`, local HTML + CSV, Tribes-derived names included by the owner's word, copy to the archive; re-run before each export). 49th: W-017 HelpCtrl; A-012 answered; review: `held_check.py` before any "new/not held", `tools/check_full`.
+**State (2026-11-25, 50th session: 650 files, 53.636% bytes matching, check_state --full ALL CHECKS PASSED after the last recon change (W-015); figures unchanged).**
+Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress. 50th: W-014, W-015 resolved (PROGRESS_LOG); names export (`scripts/names_export.py`, PROGRESS_LOG: functions/classes pages, IDA-list form; re-run before each export). 49th: W-017 HelpCtrl; A-012 answered; review: `held_check.py` before any "new/not held", `tools/check_full`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command:
 `python3 -I scripts/session_start.py`.
 File-loss risks come before tokens.

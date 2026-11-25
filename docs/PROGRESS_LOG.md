@@ -4785,3 +4785,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Confidence column removed from the pages (owner: "Get rid of conf. column"), with its mentions in the text; the CSV keeps it.
 - Reduced to one page (owner: "Just list the functions, like the IDA html we had. Just that. But dark mode."): `docs/names_export/functions.html`, Function name / Start / Length in hex as in the IDA list, sub_XXXXXX when unnamed, color-scheme meta. index and classes pages gone (git history; exchange copies verified identical, then removed). The CSVs keep sources, states, classes.
 - Classes page added in the same form (owner): `docs/names_export/classes.html`, Class name / Size in hex, 1,285 RTTI classes by name.
+- Owner's answers at the end: no extra columns (engine/Starsiege-only, first build) on the classes page; a handoff. Session review: 125 requests,
+  context 123k on average, 187k at most, 70% of the cost was reading it again; the export iterations (six rounds of page changes) ran past 150k:
+  a /clear before the export work would have paid. Largest results: `sed` of STATUS and a 45 KB prep.log grep (use `relink_triage.py`, not a grep of prep.log).
