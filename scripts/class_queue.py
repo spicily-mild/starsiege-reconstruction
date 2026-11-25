@@ -13,11 +13,15 @@ arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 SMALL, TOP = arg('--small', 1024), arg('--top', 30)
 SKIP = [(0x4c598c, 0x4cac64)]
 RELABEL = [(0x49c4c4, 0x4a1bfc, 'Herc float file (not ESPluginInstance; blocked)')]
+# Starsiege-only files with no RTTI class (tables/file_runs.csv, 2026-11-24): their rows are '?gap', which no class run reaches
+# (0x551a44-0x553650, 7.2 KB, was the second-largest BLIND range of work_coverage.py). Each range is one run under its name.
+FILE_RUNS = [(int(r['lo'], 16), int(r['hi'], 16), r['name']) for r in csv.DictReader(open(ROOT + '/tables/file_runs.csv', newline='', encoding='utf-8'))]
 runs = collections.defaultdict(list)
 for r in csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')):
     a = int(r['addr'], 16)
     if any(lo <= a < hi for lo, hi in SKIP): continue
     if r['tu'].startswith('class:'): runs[r['tu'][6:]].append(r)
+    elif r['tu'].startswith('?') and any(lo <= a < hi for lo, hi, _ in FILE_RUNS): runs[next(n for lo, hi, n in FILE_RUNS if lo <= a < hi)].append(r)
 for lo, hi, name in RELABEL:
     for cls in list(runs):
         inside = [r for r in runs[cls] if lo <= int(r['addr'], 16) < hi]

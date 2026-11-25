@@ -1,0 +1,2 @@
+lo,hi,name,evidence
+0x551a44,0x553650,"DatRegistry file (Starsiege-only, no RTTI class; file name unknown)","46th session: after FearDynamicDataPlugin.cpp's communals (0x55173c-0x551a44) and before SaveGame.cpp (0x553650, its bounds comment); FearDynamicDataPlugin.cpp calls datRegistry 0x551b74/0x551d5c/0x551e00 (DatRegistry in SaveGame.h) and the Encyclopedia/MissionBrief commands 0x55204c-0x552c48; strings 'ScanX is already loaded', 'MissionBrief::Info is already loaded', 'Encyclopedia date'; data probably the zone 0x6e82df-0x6e8648 (split_map_data)"

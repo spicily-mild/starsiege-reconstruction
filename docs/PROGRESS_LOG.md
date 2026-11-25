@@ -4647,3 +4647,13 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   `tables/evidence_inbox.csv`; `pe_triage.py --csv` overwrites its file (it had cut the table to 6 rows; restored, skill step 4 says so now).
   R-051 row added to EXCHANGE_REQUESTS (done). Import of the exchange tables; `exchange_import.py` now names each pick it does not
   copy: one, the 785 MB A-007 KQ8 SETUP.EXE, reads the same twice here but not as in picks.csv: R-052 to the archive. Nothing run. check_state --full ALL CHECKS PASSED, 53.458%, no byte change.
+- **46th session, the BLIND range after FearDynamicDataPlugin (0x55173c-0x554240, 8,156 B, 52 unnamed functions; STATUS 1a's "17.4 KB"
+  for the file was stale: it is swapped as p1+p2 since the 42nd session).** Read by blockmap/retdis/vtables: (a) 0x55173c-0x551a44 (776 B)
+  are p1's communals: Vector<Field> dtor/ctor(short)/resize, the type descriptors $xt$ of DynamicDataPlugin (0x551824, slot -3 of the vtable
+  block 0x6e82e0), CMDDataManager (0x5518ac), SimConsolePlugin, CMDCallback, and three `$vsn` thunks (add eax,-0xc; jmp
+  setDataField/getDataField/declareDataBlock: the CMDDataManager base at +0xc, its vtable 0x6e8318). The delinker drops them from p1 (not
+  in its chain); the whole file would keep them (3 B after readClassType). blockers.csv row (readObject 0x550f50 had none). Across the
+  relink only 61 communals are dropped this way (2,640 B + 14 blocks, prep.log): no harness feature now. (b) 0x551a44-0x553650 (7.2 KB)
+  is a Starsiege-only file with no RTTI class (DatRegistry, Encyclopedia, MissionBrief::Info, ScanX loaders; SaveGame.cpp starts at
+  0x553650). New `tables/file_runs.csv` (classless files): class_queue.py makes a run of their '?gap' rows, work_coverage.py counts them in
+  the queue. BLIND 25,516 -> 18,336 B.

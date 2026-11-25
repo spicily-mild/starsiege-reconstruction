@@ -87,6 +87,7 @@ def audit():
         'class run, not worked yet (queue)', 'class run, worked before, code left', 'class run, Tribes tail', 'class row in a SKIP block (not code)',
         'Tribes file not swapped, recon copy', 'Tribes file not swapped, NO recon copy', 'gap credited to a not-swapped file',
         'BLIND: leftover in a swapped file\'s named range', 'BLIND: gap without an owner'))
+    FR = [(int(x['lo'], 16), int(x['hi'], 16)) for x in csv.DictReader(open(ROOT + '/tables/file_runs.csv', newline='', encoding='utf-8'))]
     blind = []; tot = [0, 0]
     for r in ms:
         if r['status'] != 'unstarted': continue
@@ -96,6 +97,7 @@ def audit():
             elif any(lo <= a < hi for lo, hi, _ in tails): k = 'class run, Tribes tail'
             elif t in started: k = 'class run, worked before, code left'
             else: k = 'class run, not worked yet (queue)'
+        elif t.startswith('?') and any(lo <= a < hi for lo, hi in FR): k = 'class run, not worked yet (queue)'   # tables/file_runs.csv
         elif t.startswith('?'):
             own = next((tu for lo, hi, tu in credited if lo <= a < hi), None)
             k = 'gap credited to a not-swapped file' if own else 'BLIND: gap without an owner'
