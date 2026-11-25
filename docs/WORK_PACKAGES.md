@@ -223,6 +223,7 @@ them, not only when cheap work is asked for. Mark new items when found.
 
 - **Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
   method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
+  Done 2026-11-25: recon 4554014 (4 method rows; the 2 class rows were there). Left: the other commits before the table.
 - **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
   "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
 - ~~**Three recon names with no table row**~~ done 2026-11-25 (retail bytes by `retdis.py`): getEyeTransform and onSimCameraOrbitEvent start
