@@ -4729,7 +4729,7 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   glidesfc/glidetx function is read (open: glidesfc 0x626600, the Glide::Surface tail), and for the lab.
 - `SSPDEV26-29.zip` (1.69 GB unpacked, 6,211 members), a community pack. **Corrected the same day (the owner asked):** the first note said
   "no game exe", read from a listing cut at 12 programs. It holds `Starsiege.exe` (= the lab's Starsiege_1004.exe, held), `Starsiege_4GB.exe`
-  (= R-051 sspdev25-27, held; 50 bytes differ), `TexTable.exe` (held) and **`RemapArt.exe` (125,952 B, not in our evidence tables): a
-  Borland-built Dynamix tool, "Starsiege Artwork Remapper", with Darkstar core code (filstrm, filwstrm, volstrm, Persistent, GFXBitmap,
-  GFXPalette): evidence-intake and `toolbin_index.py` material (WORK_PACKAGES 4a).** Also a new `mem.dll` (862,720 B, built 2026-05-24,
+  (= R-051 sspdev25-27, held; 50 bytes differ), `TexTable.exe` (held) and `RemapArt.exe` (held: byte-identical to the retail install's
+  `data/install1000/Buddy_CD_Files/RemapArt.exe`, already in `evidence_builds.csv` and `tool_index.csv`; a second note of the day called it
+  new after a look in only two of the evidence tables). So the pack holds no program that is evidence we lack. Also a new `mem.dll` (862,720 B, built 2026-05-24,
   memstar_3r.4r, 289 `X::name` strings, mostly its own console variables). Vols, scripts and gui files: the scripting and archive projects.
