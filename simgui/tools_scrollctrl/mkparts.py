@@ -1,6 +1,7 @@
 """Builds recon/simgui/code/simGuiScrollCtrl_pN.cpp from the whole reconstruction recon/simgui/code/simGuiScrollCtrl.cpp.
 Needs the shadow headers code/simGuiCtrl_sh.h and code/simGuiScrollCtrl_sh.h (header change requests, see the report).
-Parts (retail 1.000 ranges): p1 contentChild + ScrollContentCtrl members (0x5c8b34-0x5c8c67), p2 setContentBoarder..onKeyDown (0x5c8d18-0x5c993f), p3 onMouseDown..scrollByRegion (0x5c9960-0x5c9d97), no constructor: the ctor emits the class vtable and thunks, C30), p4 onRender..write (0x5c9e5c-0x5cabeb); onKeyRepeat 0x5c9940 is in the swapped twin ArrayCtrlC_g_5c9940.
+Parts (retail 1.000 ranges): p1 contentChild + ScrollContentCtrl members (0x5c8b34-0x5c8c67), p2 setContentBoarder..onKeyRepeat (0x5c8d18-0x5c995f), p3 onMouseDown..scrollByRegion (0x5c9960-0x5c9d97), no constructor: the ctor emits the class vtable and thunks, C30), p4 onRender..write (0x5c9e5c-0x5cabeb); onKeyRepeat 0x5c9940 was the swapped twin ArrayCtrlC_g_5c9940 until 2026-11-25 (52nd: SimGuiMatrixCtrl's thunk
+needs it by its real name; placeholder_names.csv).
 Left delinked: the constructor 0x5c8c68, scrollTo 0x5c9d98 and read 0x5cabec (register / dead-store differences) and the thunks."""
 import re, os
 D = os.path.dirname(os.path.abspath(__file__)) + '/../code/'
@@ -31,7 +32,7 @@ Control *contentChild(ScrollContentCtrl *c)
 '''
 helper_decl = '// defined in simGuiScrollCtrl_p1.cpp (retail 0x5c8b34)\nControl *contentChild(ScrollContentCtrl *c);\n'
 parts = [('p1', '0x5c8b88-0x5c8c67', '', 'childResized', 'setParentOpaque'),
-         ('p2', '0x5c8d18-0x5c993f', helper_decl, 'setContentBoarder', 'onKeyDown'),
+         ('p2', '0x5c8d18-0x5c995f', helper_decl, 'setContentBoarder', 'onKeyRepeat'),
          ('p3', '0x5c9960-0x5c9d97', helper_decl, 'onMouseDown', 'scrollByRegion'),
          ('p4', '0x5c9e5c-0x5cabeb', helper_decl, 'onRender', 'write')]
 for tag, rng, hlp, f, l in parts:

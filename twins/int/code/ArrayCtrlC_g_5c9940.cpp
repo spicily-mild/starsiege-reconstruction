@@ -1,3 +1,6 @@
+// RETIRED 2026-11-25 (52nd session): not in tools/swaps.txt. This function is SimGui::ScrollCtrl::onKeyRepeat (Tribes simGuiScrollCtrl.cpp
+// body, between the ScrollCtrl parts p2 and p3); it is now the last function of recon/simgui/code/simGuiScrollCtrl_p2.cpp.
+// was ArrayCtrlC_g::onKeyRepeat (stand-in class; tables/placeholder_names.csv). Kept as the twin-integration record.
 // Reconstruction (partial file, twin integration). Retail 1.000 0x5c9940-0x5c995d (1 function, 30 B, no _DATA).
 // Code from recon/twins/left2.cpp (twin left2: ArrayCtrl::onKeyRepeat, verified SAME-SHAPE by scripts/twin_verify.py).
 // Class, member and file names are GUESSES (confidence 0.3): an array control's key-repeat (class SimGui::GuiFancyList family).
