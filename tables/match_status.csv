@@ -1368,7 +1368,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4585b4,,class:StaticInterior,144,matching,100.0,0,,integration-relink,0
 0x458644,,class:StaticInterior,356,matching,100.0,0,,integration-relink,0
 0x4587a8,,class:StaticInterior,124,unstarted,,0,,,0
-0x458824,,class:StaticInterior,128,unstarted,,0,,,0
+0x458824,,class:StaticInterior,64,unstarted,,0,,,0
+0x458864,,class:StaticInterior,64,unstarted,,0,,,0
 0x4588a4,OneShotScoper::~OneShotScoper,class:OneShotScoper,76,unstarted,,0,,,0
 0x4588f0,OneShotScoper::processEvent,class:OneShotScoper,24,matching,100.0,0,,integration-relink,0
 0x458908,OneShotScoper::processQuery,class:OneShotScoper,8,matching,100.0,0,,integration-relink,0
