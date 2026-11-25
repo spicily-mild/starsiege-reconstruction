@@ -87,7 +87,7 @@ SimObject *SSTimerSet::addObject(SimObject *obj)
 // 0x46190c: removes the object from whichever child set has it on its delete-notify list
 void SSTimerSet::removeObject(SimObject *obj)
 {
-   SimObjectList &list = (*(SimObjectList*)((char*)obj+0x14)); // reconstruction stand-in for obj->deleteNotifyList (private in SimObject, retail reads it here): needs `friend class SSTimerSet;` in SimObject (request to the headers owner); then write obj->deleteNotifyList
+   SimObjectList &list = obj->deleteNotifyList;   // reconstruction: was a raw read at +0x14; SimObject now has `friend class SSTimerSet;` (recon/include/simBase.h, W-006)
    for (int i = 0; i < list.size(); i++)
    {
       SimObject *o = list[i];
