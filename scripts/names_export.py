@@ -1,11 +1,12 @@
-"""Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as plain
-HTML pages (index with the counts and key, functions, classes; no CSS or script; dark mode by the color-scheme meta only, owner 2026-11-25: "motherfuckingwebsite.com as a template") plus CSV. For people outside the project (owner, 2026-11-25: "export what
+"""Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as one
+plain HTML page in the form of the IDA function list we started from (Function name, Start, Length in hex; sub_XXXXXX when unnamed; owner
+2026-11-25: "Just list the functions, like the IDA html we had. Just that. But dark mode": the color-scheme meta, no CSS, no script) plus CSV. For people outside the project (owner, 2026-11-25: "export what
 you have already for others to see ... the function names, class names, kind of like the ida html file export ... with a count").
 Owner's answers the same day: a local file (not a hosted page), the Tribes-derived names included and marked, a copy to the archive
 through the exchange. No code, no recon comments, no file names of recon/: names, addresses, sizes, states only.
 
 usage: python3 -I scripts/names_export.py [OUTDIR=docs/names_export]
-  -> OUTDIR/index.html, functions.html, classes.html, tables/names_export_retail.csv, tables/names_export_classes_retail.csv
+  -> OUTDIR/functions.html, tables/names_export_retail.csv, tables/names_export_classes_retail.csv
 Reads tables/function_names_retail.csv (names, method, confidence), tables/match_status.csv (state), tables/rtti_classes_retail.csv.
 Gate (tools rule): the counts it prints are checked against status_update.py's figures (functions matching/functional/lib/unstarted)
 and the named count against a direct count of function_names_retail.csv; 2026-11-25: equal (8441/68/701/5679; 14889 functions)."""
@@ -74,42 +75,14 @@ def main():
     with open(T('names_export_classes_retail.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, ['name', 'size', 'bases', 'funcs', 'matching', 'bytes', 'mbytes'], lineterminator='\n'); w.writeheader(); w.writerows(crow)
     os.makedirs(out, exist_ok=True)
-    E = html.escape; f = lambda v: '{:,}'.format(v)
-    def page(title, body):
-        return ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="color-scheme" content="light dark">\n'
-                '<title>%s</title>\n</head>\n<body>\n%s\n</body>\n</html>\n' % (E(title), body))
-    nav = '<p><a href="index.html">Index</a> | <a href="functions.html">Functions</a> | <a href="classes.html">Classes</a></p>'
-    G = {g[0]: g for g in GROUPS}
-    sl = ''.join('<li>%s: %s</li>\n' % (s, f(sc.get(s, 0))) for s, _ in STATES)
-    gl = ''.join('<li>%s: %s</li>\n' % (g[1], f(gc.get(g[0], 0))) for g in GROUPS)
-    idx = (nav + '\n<h1>Starsiege 1.000: function and class names</h1>\n'
-        '<p>Every function and class of the retail Starsiege 1.000 executable (Dynamix, 1999), with the name the reconstruction project has for it, '
-        'where that name comes from, and whether the function has been rebuilt.</p>\n'
-        '<p>This is a reconstruction, not recovered source. Class names come from the exe itself and are certain. Tribes names come from the Tribes '
-        '(Darkstar engine) source compiled to the same bytes. Every other name is inferred, and many are guesses.</p>\n'
-        '<h2>Counts</h2>\n<ul>\n<li>Functions: %s</li>\n<li>Functions with a name: %s of %s (%.1f%%)</li>\n'
-        '<li>Function bytes rebuilt byte for byte (outside the Borland libraries): %s of %s (%.1f%%)</li>\n'
-        '<li>Classes: %s (%s with named functions)</li>\n</ul>\n'
-        '<h2>Functions by state</h2>\n<ul>\n%s</ul>\n<h2>Functions by where the name comes from</h2>\n<ul>\n%s</ul>\n'
-        '<h2>Key</h2>\n<h3>State</h3>\n<ul>\n%s</ul>\n<h3>Name from</h3>\n<ul>\n%s</ul>\n'
-        '<p>Addresses are those of the unmodified retail 1.000 CD executable; sizes are in bytes. "Rebuilt" means a Borland C++ 5.02 build of the '
-        'reconstruction reproduces the function exactly, inside an executable identical to retail outside its relocation table.</p>') % (
-        f(n), f(named), f(n), 100.0 * named / n, f(mbytes), f(gbytes), 100.0 * mbytes / gbytes, f(len(crow)), f(cl_with), sl, gl,
-        ''.join('<li>%s: %s</li>\n' % (s, E(d)) for s, d in STATES), ''.join('<li>%s: %s</li>\n' % (g[1], E(g[2])) for g in GROUPS))
-    fr = ''.join('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>\n' % (
-        r['addr'], r['size'], E(r['name']) or '-', G[r['source']][1], r['state']) for r in rows)
-    fun = (nav + '\n<h1>Functions</h1>\n<p>%s functions in address order, %s of them named. Search with Ctrl+F. Key on the <a href="index.html">index</a>.</p>\n'
-        '<table>\n<tr><th>address</th><th>size</th><th>name</th><th>name from</th><th>state</th></tr>\n%s</table>') % (f(n), f(named), fr)
-    cr = ''.join('<tr><td>%s</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>\n' % (
-        E(c['name']), c['size'], E(c['bases']), f(c['funcs']) if c['funcs'] else '', ('%s of %s' % (f(c['matching']), f(c['funcs']))) if c['funcs'] else '')
-        for c in sorted(crow, key=lambda c: c['name'].lower()))
-    cls = (nav + '\n<h1>Classes</h1>\n<p>%s classes from the exe\'s own run-time type information, by name; %s have named functions. Size in bytes. '
-        'Function counts cover only functions whose name carries the class.</p>\n'
-        '<table>\n<tr><th>class</th><th>size</th><th>bases</th><th>named functions</th><th>rebuilt</th></tr>\n%s</table>') % (f(len(crow)), f(cl_with), cr)
-    for name, title, body in (('index.html', 'Starsiege 1.000 names', idx), ('functions.html', 'Starsiege 1.000 functions', fun),
-                              ('classes.html', 'Starsiege 1.000 classes', cls)):
-        t = page(title, body); open(os.path.join(out, name), 'w', encoding='utf-8').write(t)
-        print('wrote %s (%d B)' % (os.path.relpath(os.path.join(out, name), ROOT), len(t)))
+    E = html.escape
+    tr = ''.join('<tr><td>%s</td><td>%X</td><td>%X</td></tr>\n' % (E(r['name']) or 'sub_%X' % int(r['addr'], 16), int(r['addr'], 16), r['size'])
+                 for r in rows)
+    t = ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light dark">\n'
+         '<title>Starsiege 1.000 functions</title>\n</head>\n<body>\n<table>\n'
+         '<tr><th>Function name</th><th>Start</th><th>Length</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
+    p = os.path.join(out, 'functions.html'); open(p, 'w', encoding='utf-8').write(t)
+    print('wrote %s (%d B)' % (os.path.relpath(p, ROOT), len(t)))
 
 if __name__ == '__main__':
     main()
