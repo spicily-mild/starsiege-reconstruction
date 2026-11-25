@@ -4814,3 +4814,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   sitting in ?gap rows) is exhausted by byte search.
 - 52nd (cheap): `scripts/probes/twin_callers.py` -> `tables/twin_units.csv`: the 56 swapped twin files with the split unit each lies in and
   its callers' units; about 15 carry a stand-in class other than their unit (W-018): fold them into that class's file at its class run.
+- 52nd: **MDFmem.cpp swapped in WHOLE** (0x447e04-0x4486e8, _DATA 0x6b9be4; 20/20 EXACT/CALLS, Memory::realloc same under -S only;
+  one matcher agent, the lead re-ran check_state --full: ALL CHECKS PASSED, 652 files, 53.911% bytes matching). Found by the string
+  xref of "mem.dll" (0x448398 = MemPlugin::init): the range was mislabelled as part of class:StaticShape::SSRenderImage
+  (0x4477f8-0x4487dc; only 0x4477f8-0x447e04 is that class). Retail has an older Memory class (two fixed reserves, chunk grown in place,
+  lock at +0x88, a constructor that skips the global Malloc), a starsiegeplayers.com error text, no std:: wrappers; source-line padding
+  before MemPlugin::init (AssertISV on line 576) is a guess. Guessed member names (guesses, conf. low): firstHeader, lastHeader,
+  chunkBase, chunkCursor, chunkLines. 4 differences_1999 rows. The memstar sites 0x448474/0x44854c are operator new / operator delete[].

@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 52nd session: 652 files, 53.829% bytes matching, check_state --full ALL CHECKS PASSED after SimGuiMatrixCtrl.cpp whole.)**
+**State (2026-11-25, 52nd session: 652 files, 53.911% bytes matching, check_state --full ALL CHECKS PASSED after MDFmem.cpp whole.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command:
 `python3 -I scripts/session_start.py`.
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 `status_update.py` prints the context: OVER (150k) means tell the owner a `/clear` pays, short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 650 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 02:40, 651 swapped files): PASS, identical outside .reloc
-- from source: 651 files: 1492462 B = 53.79% of game code, 212293 B = 50.69% of game data from source
-- status table: functions: functional 68, lib 701, matching 8493, unstarted 5627
-- status table: BYTES matching: 1493360 of 2774280 reconstructable (53.829%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 651 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-25 03:28, 652 swapped files): PASS, identical outside .reloc
+- from source: 652 files: 1494738 B = 53.88% of game code, 212493 B = 50.73% of game data from source
+- status table: functions: functional 68, lib 701, matching 8517, unstarted 5604
+- status table: BYTES matching: 1495636 of 2774280 reconstructable (53.911%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 309 functions, 83088 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; raise only on new corruption):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** the unported-Tribes-files-in-?gap vein is exhausted by byte search (52nd, `scripts/probes/unported_tribes_gap.py`: only SimGuiMatrixCtrl). Next: item 1a (FearPlugin, MDFmem) or the open workarounds (W-010, W-011, W-017 wait on unwritten files; W-016; W-018 new: two twin stand-ins that are Vehicle/Turret members). A next multi-agent run only on the owner's words in that session.
+**START HERE:** the unported-Tribes-files-in-?gap vein is exhausted by byte search (52nd, `scripts/probes/unported_tribes_gap.py`: only SimGuiMatrixCtrl). MDFmem done (52nd; hid in a class run). Next: item 1a FearPlugin or the open workarounds (W-010, W-011, W-017 wait on unwritten files; W-016; W-018 new: two twin stand-ins that are Vehicle/Turret members). A next multi-agent run only on the owner's words in that session.
 New queue run (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB, no RTTI class (`tables/file_runs.csv`); FearDynamicDataPlugin's last 776 B wait on readObject (blockers.csv). Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D D1: scored 32 of 33 by the relink (51st); 7 Glide guesses unproven.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -32,7 +32,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA 
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. dlgIRCChat p1-p4 swapped (48th: PROGRESS_LOG; onDialogPop at its stop rule). Open: MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. dlgIRCChat p1-p4 swapped (48th: PROGRESS_LOG; onDialogPop at its stop rule). Open: FearPlugin (no recon copy; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
