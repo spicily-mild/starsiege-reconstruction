@@ -1,0 +1,57 @@
+addr,file,twin_source_name,split_unit,callers_units
+0x4e404c,recon/twins/int/code/GuiAddrList_4e404c.cpp,J11TextBase2,class:SimGui::GuiAddrList,
+0x50050c,recon/twins/int/code/GuiHiddenButton_50050c.cpp,:inspectRead,class:SimGui::GuiHiddenButton,
+0x50abec,recon/twins/int/code/HudButton_50abec.cpp,that,class:SimGui::HudButton+SimGui::HudForceExitButton,
+0x4f4fa4,recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp,:read,class:SimGui::GuiBmaAnimate,
+0x4e2c90,recon/twins/int/code/GuiTextList_4e2c90.cpp,compareEntries_guess,class:SimGui::GuiTextEdit+SimGui::GuiTextList,
+0x4e3984,recon/twins/int/code/GuiTextList_4e3984.cpp,TextList_g::becomeFirstResponder,class:SimGui::GuiTextEdit+SimGui::GuiTextList,class:SimGui::GuiVehIcon:2; class:SimGui::GuiIRCView+SimGui::GuiIRCL:1; class:SimGui::GuiComboTextList+SimGui::G:1
+0x4453a4,recon/twins/int/code/EditControlSel_4453a4.cpp,EditControl_g::selectionContains,class:Turret+HercPlugin,class:Turret+HercPlugin:1
+0x4be338,recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,SoundSource_j04::inspectWrite,class:SimGui::GuiBitmapCtrl,
+0x4d73ac,recon/twins/int/code/GuiButton_4d73ac.cpp,SETFONT_J04,class:SimGui::GuiButton,class:SimGui::GuiButton:1
+0x4e7d08,recon/twins/int/code/GuiCellList_4e7d08.cpp,PaletteCtrl_g::write,class:SimGui::GuiCellList+SimGui::GuiBmpList,
+0x40f84c,recon/twins/int/code/ScopeOwner_40f84c.cpp,scope,class:Database+DatabasePlugin,class:Database+DatabasePlugin:1
+0x4e99d8,recon/twins/int/code/GuiCompList_4e99d8.cpp,:read,class:SimGui::GuiCompList::SimGui+SimGui::GuiCompList,
+0x4616dc,recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp,a,class:SplineUpdateEvent,
+0x4e77a0,recon/twins/int/code/SimSoundSource_g_4e77a0.cpp,the,class:SimGui::GuiCellList+SimGui::GuiBmpList,class:SimGui::GuiCellList+SimGui::GuiBmp:1; class:SimGui::GuiCompList::SimGui+SimGui:1
+0x50c8bc,recon/twins/int/code/TextEdit_50c8bc.cpp,TextEdit_j04::inspectWrite,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,class:SimGui::HudBitmapCtrl:1; class:SimGui::HudBaseCtrl+SimGui::HudSim:1; class:SimGui::HudMtrCtrl+SimGui::HudMtrR:1
+0x58b0a8,recon/twins/int/code/SimActionHandler_g_58b0a8.cpp,SimActionHandler_g::onAdd,class:SimActionEvent+SimActionEvent::Persistent+SimActionMap::Persistent+SimActionMap+SimActionHandler,
+0x50c780,recon/twins/int/code/ActiveCtrl_50c780.cpp,ActiveCtrl_j04::write,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,class:SimGui::HudBitmapCtrl:1; class:SimGui::HudBaseCtrl+SimGui::HudSim:1; class:SimGui::HudMtrCtrl+SimGui::HudMtrR:1
+0x4dbf80,recon/twins/int/code/PaletteCtrl_4dbf80.cpp,PaletteCtrl::read,class:SimGui::GuiYNButton,
+0x501068,recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrlTag_g::read,class:SimGui::GuiEncyEntry,
+0x501ca0,recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_j04::read,class:SimGui::GuiScanxEntry,
+0x4dd49c,recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_g::onRemove,class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox,
+0x66091c,recon/twins/int/code/SimVolumetric_66091c.cpp,SimVolumetric::leaveContainer,darkstar/common/Sim/Code/simVolumetric.cpp,
+0x4f49dc,recon/twins/int/code/AnimateBMA_4f49dc.cpp,:onAdd,class:SimGui::GuiBmaAnimate,
+0x49a170,recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp,WeaponArrayMountEvent::pack,class:WeaponArrayMountEvent,
+0x4e3280,recon/twins/int/code/TextList_4e3280.cpp,:findEntry,class:SimGui::GuiTextEdit+SimGui::GuiTextList,class:SimGui::GuiTextEdit+SimGui::GuiTex:4; 53a57c SimGui::OptionsDelegate::loadOptionT class:SimGui::OptionsDelegate+SimGui::Op:4; program/code/fearGuiIRCBanControl.cpp:2
+0x443a4c,recon/twins/int/code/Turret_443a4c.cpp,:processQuery,class:Turret+HercPlugin,
+0x4dc8c0,recon/twins/int/code/ComboPopUp_4dc8c0.cpp,:onDeleteNotify,class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox,
+0x4c3e08,recon/twins/int/code/BitmapBox_4c3e08.cpp,:write,class:SimGui::GuiIRCConnectControl+SimGui::GuiIRCHelpCtrl+SimGui::GuiIRCJoinControl+SimGui::GuiIRCActiveTextFormat+SimGui::GuiIRCServerFancyList+SimGui::GuiIRCServerFancyList::SimGui+SimGui::GuiIRCServerScrollList+SimGui::GuiIRCTextEdit+SimGui::GuiIRCView,
+0x43b1c4,recon/twins/int/code/clampedScale_43b1c4.cpp,the,class:Flyer,class:Flyer:3
+0x446fc4,recon/twins/int/code/Turret_446fc4.cpp,:selectionContains,class:Turret,class:Turret+HercPlugin:2
+0x479fbc,recon/twins/int/code/EditControl_479fbc.cpp,:selectionContains,class:Vehicle+VehicleCollisionImage,class:Vehicle:2; class:Vehicle+VehicleCollisionImage:1
+0x50dc4c,recon/twins/int/code/SimExplosionTable_50dc4c.cpp,:lookup,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,class:SimGui::HudBaseCtrl+SimGui::HudSim:3
+0x4e0308,recon/twins/int/code/J10F4e0308_4e0308.cpp,:onAdd,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,
+0x559674,recon/twins/int/code/ChatScheduler_559674.cpp,:processEvent,class:ChatScheduler,
+0x45c808,recon/twins/int/code/J10J45c808_45c808.cpp,a,class:ESCSDelegate::Persistent,
+0x4f59c0,recon/twins/int/code/ChatController_4f59c0.cpp,ChatController::onDeleteNotify,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,
+0x51f820,recon/twins/int/code/HudMtrAimReticle_51f820.cpp,:onAdd,class:SimGui::HudMtrCtrl+SimGui::HudMtrRadar+SimGui::HudMtrShields+SimGui::HudMtrAimReticle+SimGui::HudMtrWeapDisplay+SimGui::HudMtrDamage+SimGui::HudMtrTarget+SimGui::HudMtrIntDamage,
+0x419a58,recon/twins/int/code/J11A419a58_419a58.cpp,SimObject::clearNotify,class:DatPlugin,class:Vehicle+VehicleCollisionImage:1
+0x45c3a8,recon/twins/int/code/DustManager_45c3a8.cpp,processQuery,class:DustManager,
+0x4ddc88,recon/twins/int/code/Slider_g_4ddc88.cpp,Slider::onKeyRepeat,class:SimGui::GuiSlider,class:SimGui::GuiSlider:1
+0x44fb18,recon/twins/int/code/ShapeGroupRep_44fb18.cpp,ShapeGroupRep::_addObject,class:ShapeGroupRep,
+0x49a5f0,recon/twins/int/code/CMDConsole_g_49a5f0.cpp,CMDConsole::addConsumer,class:WeaponArrayMountEvent,class:WeaponArrayMountEvent:1
+0x4dde90,recon/twins/int/code/Slider_g_4dde90.cpp,Slider::onMouseRepeat,class:SimGui::GuiSlider,class:SimGui::GuiSlider:1
+0x4f2838,recon/twins/int/code/J11B4f2838_4f2838.cpp,BitmapBox::onAdd,class:SimGui::GuiStatusDisp,
+0x493170,recon/twins/int/code/ESBeam2_493170.cpp,ESBeam,class:ESBeamRenderImage+ESBeam,
+0x4dd3b8,recon/twins/int/code/ComboBox_g_4dd3b8.cpp,ComboBox::updateFromArrayCtrl,class:SimGui::GuiComboTextList+SimGui::GuiComboPopUp+SimGui::GuiComboBox,5399a4 SimGui::OptionsDelegate::loadVideoDe class:SimGui::OptionsDelegate+SimGui::Op:4; 53a57c SimGui::OptionsDelegate::loadOptionT class:SimGui::OptionsDelegate+SimGui::Op:4; class:SimGui::GuiPlayerInfoController:3
+0x4f52f4,recon/twins/int/code/ComboPopUp_4f52f4.cpp,ComboPopUp::onRender,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,
+0x660584,recon/twins/int/code/SimVolumetric_g_660584.cpp,SimVolumetric::processEvent,darkstar/common/Sim/Code/simVolumetric.cpp,
+0x53b188,recon/twins/int/code/MainMenuDelegate_g_53b188.cpp,two,class:SimGui::MainMenuDelegate,
+0x43760c,recon/twins/int/code/SelectionSet_43760c.cpp,SelectionSet::onDeleteNotify,class:Flyer,
+0x4095a8,recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,SimCameraEasy::processQuery,class:SimCameraEasy,
+0x4e2f90,recon/twins/int/code/TextList_g_4e2f90.cpp,TextList::onKeyRepeat,class:SimGui::GuiTextEdit+SimGui::GuiTextList,class:SimGui::GuiVehIcon:2; class:SimGui::GuiIRCView+SimGui::GuiIRCL:1; class:SimGui::GuiComboTextList+SimGui::G:1
+0x4e71fc,recon/twins/int/code/ArrayCtrl_g_4e71fc.cpp,ArrayCtrl::onKeyRepeat,class:SimGui::GuiCellList+SimGui::GuiBmpList,class:SimGui::GuiCellList+SimGui::GuiBmp:2; class:SimGui::GuiCompList::SimGui+SimGui:1
+0x4ed474,recon/twins/int/code/GuiShapeView_g_4ed474.cpp,ArrayCtrl::onKeyRepeat,class:SimGui::GuiShapeView,class:SimGui::GuiVehIcon:1; class:SimGui::GuiShapeView:1; class:SimGui::GuiVehicleView:1
+0x4f7ffc,recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp,ArrayCtrl::onKeyRepeat,class:SimGui::GuiFancyList+SimGui::GuiFancyList::SimGui,class:SimGui::GuiFancyList:1; class:SimGui::GuiIRCConnectControl+SimGu:1; class:SimGui::GuiPlayerList+SimGui::GuiP:1
+0x4d63d4,recon/twins/int/code/J11Dbg_4d63d4.cpp,J11Dbg4d63d4,class:SimGui::GuiPopUpMenu,

@@ -4812,3 +4812,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ScrollCtrl::onKeyRepeat by name, and retail 0x5c9940 was swapped as the twin stand-in ArrayCtrlC_g::onKeyRepeat; that function is
   now the last of simGuiScrollCtrl_p2.cpp (mkparts.py, 19/19), the twin line retired (placeholder_names.csv). Otherwise only shared helpers inside FearPlugin.cpp: this vein (unported Tribes files
   sitting in ?gap rows) is exhausted by byte search.
+- 52nd (cheap): `scripts/probes/twin_callers.py` -> `tables/twin_units.csv`: the 56 swapped twin files with the split unit each lies in and
+  its callers' units; about 15 carry a stand-in class other than their unit (W-018): fold them into that class's file at its class run.
