@@ -1,10 +1,10 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-25, 48th session: 650 files, 53.636% bytes matching, check_state --full ALL CHECKS PASSED; dlgIRCChat p3+p4 swapped).**
 New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
-and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). Nothing in progress. 49th: W-017 HelpCtrl done; A-012 answered (`wise_scan.py`, no new build).
+and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). Nothing in progress. 49th: W-017 HelpCtrl done; A-012 answered (wise_scan.py).
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
-**Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
+**Tokens, not time, are the limit; context is the cost** (CLAUDE.md).
 File-loss risks come before tokens.
 `status_update.py` prints the context: OVER (150k) means tell the owner a `/clear` pays, short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
