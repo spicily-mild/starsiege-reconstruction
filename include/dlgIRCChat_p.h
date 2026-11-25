@@ -35,6 +35,7 @@
 #include "simGuiActiveCtrl.h"
 #include "simGuiTextEdit.h"
 #include "simGuiTextWrap.h"
+#include "simGuiScrollCtrl.h"
 #include "simTagDictionary.h"
 #include "ircClient.h"
 #include "guiIRCListBox.h"
@@ -86,11 +87,7 @@ public:
    bool set;                                                     // +0x3d8
 };
 
-class ScrollCtrl_dc : public Control                             // the scroll control around the chat view
-{
-public:
-   void scrollTo(int x, int y);                                  // 0x5c9d98 (196 B; clamps, then moves the client)
-};
+// the scroll control around the chat view is the real SimGui::ScrollCtrl (simGuiScrollCtrl.h; scrollTo 0x5c9d98); was the stand-in ScrollCtrl_dc until 2026-11-25 (W-017)
 
 class IRCDelegate : public Delegate
 {
@@ -103,7 +100,7 @@ public:
    IRCClient *ircClient;                // +0x78
    char dialogDepth;                    // +0x7c
    DWORD pendingMsg;                    // +0x80
-   ScrollCtrl_dc *scroll;               // +0x84
+   ScrollCtrl *scroll;                  // +0x84 (was ScrollCtrl_dc)
    GuiIRCView *view;                    // +0x88
    StatusText_dc *status;                  // +0x8c
    IRCList_dc *channelList;             // +0x90

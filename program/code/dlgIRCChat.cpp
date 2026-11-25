@@ -63,7 +63,7 @@ void IRCDelegate::findControls(Control *content)
    commandLine = (IRCTextEdit_dc *) content->findControlWithTag(0x233b6);
    status = (StatusText_dc *) content->findControlWithTag(0x233c1);
    view = (GuiIRCView *) content->findControlWithTag(0x233b5);
-   scroll = (ScrollCtrl_dc *) content->findControlWithTag(0x233c2);
+   scroll = (ScrollCtrl *) content->findControlWithTag(0x233c2);
 }
 
 // 0x52ad44: enables / disables the command line, both lists and two buttons
