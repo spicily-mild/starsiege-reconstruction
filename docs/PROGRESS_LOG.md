@@ -4771,3 +4771,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - W-015 resolved the same session: `Sensor::contacts` (+0x24) is the real `Vector<Sensor::Blip>` (retail RTTI tpid 0x407c68) instead of the constructor-less
   copy of its layout; `typedef Vector<Sensor::Blip> SensorList` keeps the old name for vehicle_m3/m3c. The feared non-triviality does not bite while the
   Vehicle and Turret ctors/dtors are not in recon (when they are, the Vector ctor 0x47a4ec growth 5 is what retail calls). check_state --full PASSED.
+- Names export (owner asked, 2026-11-25: "export what you have already for others to see ... function names, class names ... with a count"; his
+  answers: 1 a local file, 2 include the Tribes-derived names, 3 a copy to the archive). `scripts/names_export.py` writes
+  `docs/names_export/starsiege_1000_names.html` (951 KB, one self-contained page: search, state and name-source filters, a class tab, a key) and
+  `tables/names_export_retail.csv`, `tables/names_export_classes_retail.csv`. Counts equal the status table (8,441 matching, 68 functional, 701 lib,
+  5,679 unstarted of 14,889; 1,488,012 of 2,774,280 B); named 8,254 (placeholders like sub_XXXXXX count as unnamed); 1,285 RTTI classes, 560 with
+  named functions. Rendered in headless Chrome (Windows) and looked at. Exported to the archive (export_for_agents.py, read-back hash equal).
+  No code, no recon comments or file names: names, addresses, sizes, sources, states. Re-run the script before each later export.
