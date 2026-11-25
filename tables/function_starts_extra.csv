@@ -639,6 +639,7 @@ addr,kind,confidence,evidence
 0x51b644,call_target,0.9,call at 0x51b220
 0x51c474,call_target,0.9,call at 0x51b40f
 0x51f0e0,call_target,0.9,call at 0x51b3f8
+0x51f95c,recon_reported,0.8,"after ret 0x10 of 0x51f84c and zero padding; AimMode element ctor (20 B, passed to __vector_new_ by the ctor 0x51aed8; guess 0.2) (matcher aimret report 2026-11-25; retdis)"
 0x521678,data_ref,0.9,referenced from .data 0x6dea64
 0x5232f8,recon_reported,0.8,1-byte ret: element ctor pushed at 0x520e69 by the HudMtrDamage ctor 0x520e40 (matcher report 2026-11-20; retdis)
 0x5244c4,recon_reported,0.8,1-byte ret: element ctor pushed at 0x523a54 by the HudMtrIntDamage ctor 0x523a30 (matcher report 2026-11-20; retdis)
@@ -1495,4 +1496,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x51f95c,recon_reported,0.8,"after ret 0x10 of 0x51f84c and zero padding; AimMode element ctor (20 B, passed to __vector_new_ by the ctor 0x51aed8; guess 0.2) (matcher aimret report 2026-11-25; retdis)"

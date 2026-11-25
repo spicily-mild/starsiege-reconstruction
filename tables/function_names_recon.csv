@@ -1456,3 +1456,4 @@ addr,name,confidence,evidence
 0x51f0e0,SimGui::HudMtrAimReticle::drawBox,30,exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use
 0x51f69c,SimGui::HudMtrAimReticle::loadMode,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
 0x51f820,SimGui::HudMtrAimReticle::onAdd,30,exact recon (recon/program/code/simGuiHudAimRet_p4.cpp); guess from retail use
+0x51f84c,SimGui::drawPulse,30,exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use

@@ -5510,7 +5510,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x51f0e0,1468,,start:status,,,,
 0x51f69c,388,,,,,,
 0x51f820,44,,,,,,SimGui::HudMtrAimReticle#13
-0x51f84c,292,,,,0x524004,callee of 0x521208 [same-size],
+0x51f84c,272,,,,0x524004,callee of 0x521208 [same-size],
+0x51f95c,20,,start:status,,,,
 0x51f970,8,,,,,,SimGui::HudMtrAimReticle#64
 0x51f978,8,,,,,,
 0x51f980,8,,,,,,

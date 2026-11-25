@@ -4867,3 +4867,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   swaps copy (shields 1 warning, aimret 0, radar not checkable); matcher.md: final swaps.txt = gate-passed lines, an address already in swaps.txt
   is done (the AimReticle onAdd "overlap" was a twin file), NOT WORKED is reported apart from DIFF. (4) a 19 KB file gave 1.7 KB on one agent:
   skill starsiege-only 3a (two agents over about 10 KB). (5) retdis.py ends quietly on a closed pipe. Cheap list: session_start timing, a recording tool for the hand rows.
+- 53rd: **AimReticle second pass (matcher aimret2):** drawPulse 0x51f84c exact (three parameters with their address taken: C79), swapped as
+  simGuiHudAimRet_p5 (272 B; accept_run 100%, check_state --full ALL CHECKS PASSED, 672 files). centre, loadMode, onRender, drawMarkers at the stop
+  rule; drawNavPoint fully written (41%); drawLead, drawContacts, targetBox NOT WORKED (class_runs.csv). Two agent passes on a 19.4 KB file gave 1.9 KB:
+  the four large drawing functions need the Vehicle/Weapon/nav-marker headers first (W-022, W-023), not a third pass.
