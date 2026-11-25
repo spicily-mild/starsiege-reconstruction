@@ -35,7 +35,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA 
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. By probable size (`gap_owner.py`): gOGLTx 15.2 (FearDynamicDataPlugin done as p1+p2), soundFX 7.9 (with queue row Sfx::Manager), dlgIRCChat 5.9; then MDFmem. At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. Open: dlgIRCChat 5.9 KB (46th: one matcher on it), then MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
