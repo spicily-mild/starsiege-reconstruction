@@ -4821,3 +4821,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   lock at +0x88, a constructor that skips the global Malloc), a starsiegeplayers.com error text, no std:: wrappers; source-line padding
   before MemPlugin::init (AssertISV on line 576) is a guess. Guessed member names (guesses, conf. low): firstHeader, lastHeader,
   chunkBase, chunkCursor, chunkLines. 4 differences_1999 rows. The memstar sites 0x448474/0x44854c are operator new / operator delete[].
+- 52nd: **FearPlugin.cpp is not in retail as a Tribes file.** The split map's "FearPlugin.cpp" row (0x4aedd0, init 3,552 B) and the
+  class:ESBasePlugin run after it (0x4afbb0-0x4bbaf0, 8 functions, 48,960 B; consoleCallback 0x4afd38 alone 47,668 B) are Starsiege's
+  ESBasePlugin (RTTI 1,164 B, ctor 0x4aed78): of its 171 console commands (tables/command_handlers.csv) only 4 are in Tribes' FearPlugin
+  (playSound, playVoice, resetPlayerManager, setHudTimer). A Starsiege-only class run with FearPlugin as its Tribes relative (structure
+  only). With MDFmem done, item 1a has no Tribes file left open.
