@@ -56,6 +56,8 @@ description: End-of-session routine for the Starsiege project - verify the commi
    `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
    project anything that may help). A finding another project may need that nobody asked for: a note in `docs/EXCHANGE_NOTES.md`,
    sent without asking (owner, 2026-11-23).
+6b. **Nothing left running**: no background waiter, timer or monitor of this session (`TaskStop`), and `ListAgents` shows no idle teammate
+   of a finished run (parallel-run §4 step 6). The long check is `tools/check_full` with run_in_background, never a `pgrep -f` loop.
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).
 
 Rules that always apply: never call anything "recovered source"; Tribes text may be quoted in local docs, but nothing from `tribes/` or `recon/` leaves this machine without the owner;

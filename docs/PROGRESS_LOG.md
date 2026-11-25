@@ -4733,3 +4733,26 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   `data/install1000/Buddy_CD_Files/RemapArt.exe`, already in `evidence_builds.csv` and `tool_index.csv`; a second note of the day called it
   new after a look in only two of the evidence tables). So the pack holds no program that is evidence we lack. Also a new `mem.dll` (862,720 B, built 2026-05-24,
   memstar_3r.4r, 289 `X::name` strings, mostly its own console variables). Vols, scripts and gui files: the scripting and archive projects.
+
+## 2026-11-25: review of the 49th session (the owner: "review this session and try to fix any issues, improve any tools, skills, docs")
+What went wrong, the cause, and what now prevents it:
+1. **Two wrong absence claims about one zip** ("no game exe" from a program list cut at 12; "RemapArt.exe is new" from two of eleven hash
+   tables; the owner had to ask). New `scripts/held_check.py`: every program of a zip/folder/file, HELD or NEW against every table with a
+   sha256 column plus `data/holdings_index.csv` (and `--disk DIR`), prints what it cuts and what it did not open. Gate: SSPDEV26-29.zip,
+   17 of 17 programs, 4 of 4 known held ones, mem.dll new; it also showed dinput.dll, dxwrapper.dll and sshashtextures.exe as held
+   (build_provenance.csv), which the earlier look had called new. So of the pack's 17 programs only `mem.dll` (862,720 B) is new.
+   Rule: WORK_PACKAGES §1 7b "Absence claims"; skills evidence-intake (step 0, a trap) and inbox-intake (3a); the memory note.
+2. **Three waiting loops that could not end** (`until ! pgrep -f tools/check_state`: the loop's own command line holds that text) and a
+   Monitor used for a single end: the owner saw "4 running tasks". New `tools/check_full` (runs the check, prints the verdict; started
+   with run_in_background, the harness reports the end). WORK_PACKAGES §1.7 (c), STATUS "Session start", skill handoff 6b.
+3. **Ten idle agents of the two multi-agent runs of 2026-11-24 were still listed**: stopped (transcripts stay). Skill parallel-run §4
+   step 6 "Leave nothing running".
+4. **Three commits to bring STATUS under 9,000 B**: `status_update.py` now always prints the size and what is left; STATUS trimmed
+   (moved here: "S-021 taken in (47th): nothing new for the code"; "Archive notes 2026-11-25: Dynamix 1998 docs catalogue; no builds
+   on IA for N-010 (answers.md)").
+5. **Recon names that find no row were sorted out by hand** (the cheap item): `apply_recon_names.py` now prints each unapplied row with
+   the row that covers it and what that means (an address a few bytes late, or a missed start) and the command that settles it; two
+   rows for one address are reported and the higher confidence wins whatever the order (it was the later row: right only by luck).
+6. `wise_scan.py`: round-1 bug is in its docstring; kinds PVOL, VOL and PDF added. Skill evidence-intake names it for Wise installers.
+Not changed: the guard hook (it rightly refused a header edit while the check ran). Cost: the session ran to about 200k of context
+(the review alone about 45k): the /clear at 150k was announced twice and the owner's questions came after it.

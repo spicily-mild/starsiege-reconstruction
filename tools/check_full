@@ -1,0 +1,20 @@
+#!/bin/bash
+# The long check without a waiting loop: runs tools/check_state (default --full, about 15 minutes), keeps its log in
+# work/check_full.log and prints the verdict lines when it ends.
+#
+# Start it with the Bash tool's run_in_background: the harness tells the session when it exits and shows these lines.
+#   tools/check_full            (or: tools/check_full --m4, any check_state arguments)
+#
+# Why (2026-11-25): the check was started detached (`( ... &)`) and waited for with `until ! pgrep -f tools/check_state`.
+# The waiting shell's own command line holds that text, so pgrep always found a match and the loop never ended: three
+# waiters and one Monitor were left running, and the owner saw "4 running tasks". Rules that follow:
+#   - never wait with `pgrep -f` on text that is in the waiting command itself;
+#   - a single "tell me when it ends" is run_in_background on the job itself, not a Monitor and not a poll;
+#   - while check_state runs, the guard hook refuses writes to recon/ (the relink compiles it): do table and doc work first.
+cd "$(dirname "$0")/.." || exit 2
+[ $# -eq 0 ] && set -- --full
+tools/check_state "$@" > work/check_full.log 2>&1
+rc=$?
+grep -E "ALL CHECKS PASSED|FAIL|BYTES matching" work/check_full.log | cut -c1-220 | tail -6
+[ $rc -ne 0 ] && echo "check_state exit code $rc: python3 -I scripts/relink_triage.py"
+exit $rc

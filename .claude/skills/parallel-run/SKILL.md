@@ -65,6 +65,9 @@ syntax error, fix the file and relaunch; nothing has started at that point.
 5. If the timer stopped the run: `git -C recon status --short` shows what was touched; `work/uc/<tag>.txt` says what each agent
    reached; a file that does not compile goes to `work/uc_partial/` (not committed) with a note in PROGRESS_LOG. A later
    `Workflow({scriptPath, resumeFromRunId})` replays finished agents from cache.
+6. **Leave nothing running.** `ListAgents`: every teammate of the run that is idle is stopped (`TaskStop` with its name; the transcript
+   stays and a message resumes it), and the timer too. (2026-11-25: ten idle agents of two runs were still listed a day later, beside
+   three waiters that could not end; the owner asked what was running.) This holds for class runs in parallel as well.
 
 ## 5. After the run (next session, not in the time box)
 - **Header leads.** Agents that needed a change in an existing shared header used a workaround and reported the real change

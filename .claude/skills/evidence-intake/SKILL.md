@@ -10,6 +10,10 @@ with the path passed as an argument. Unpack each archive into its **own new, emp
 or `tables/` except names, sizes, hashes and short findings.
 
 ## Steps
+0. **Held or new, before anything else** (2026-11-25): `python3 -I scripts/held_check.py PATH... [--disk data/inbox_picks]` on the zip,
+   folder or file, read in place. It lists EVERY program (exe, dll, any file starting with MZ) with HELD/NEW against every table that holds
+   a sha256, and prints what it cuts and what it did not open. Write "new", "not held", "no exe in it" or "nothing for us" only from
+   that output: never from a listing with a `head` or `[:N]` on it, never from a look in one or two tables.
 1. **Where it goes.** Original archives: `data/archive/`. Disc images: `data/iso/` or `data/cd_images/`. Game exes worth keeping:
    `data/builds/Starsiege_<protocol>_<yyyymmdd>.exe`. Unpacked trees: `data/extract/<archive-name>/`. Make copies read-only (`chmod -R a-w`).
    Those folders are read-only themselves: do not change their mode. A new intake gets a new folder beside them (used 2026-11-22:
@@ -20,6 +24,8 @@ or `tables/` except names, sizes, hashes and short findings.
    - zip / 7z / rar / WinZip self-extractor: `7z l FILE`, then `7z x -o<new dir> FILE`.
    - raw CD image (`.bin` MODE1/2352, `.iso`): `python3 -I scripts/iso_bin.py IMAGE list | extractall PATTERN OUTDIR`.
    - InstallShield 5 (`data1.hdr` + `data1.cab`): `python3 -I scripts/iscab.py HDR CAB list | extract PATTERN OUTDIR`.
+   - Wise installer (`WiseMain`, "Initializing Wise Installation Wizard"; 7z and unar fail): `python3 -I scripts/wise_scan.py FILE [--csv T] [--out DIR]`
+     (raw deflate members, each checked by its own CRC32 and named from the installer's script; `tables/wise_tribes_fullgame.csv`).
    - an installer exe: `pe_triage.py` prints what follows its last section (`overlay`: zip, mscab, ishield, 7z); unpack that with `7z`.
    - Official patch programs (`s1000to1004_usa.exe`, ...) must run to do their work: ask the owner first, and only in a scratch Wine prefix
      against a scratch copy of the install.
@@ -46,3 +52,6 @@ or `tables/` except names, sizes, hashes and short findings.
 - Pre-release names and field names are evidence for naming; they stay guesses with a confidence number until the retail bytes agree.
 - `extract_rtti.py` needs relocations and a Borland layout: `cls` is empty for stripped or non-Borland files, not zero.
 - Large installers (over 96 MB) are read by header only; unpack them to see the files inside.
+- **A claim of absence is a measurement** (2026-11-25, twice in an hour on one zip): "no game exe" came from a program list cut at 12,
+  "RemapArt.exe is new" from two of eleven hash tables; the owner had to ask. Step 0 first; a file that is not a program can still be
+  evidence (a source tree with local edits, a `.pdb`, a readme): say what was not read.

@@ -27,7 +27,10 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    their tool output was small, and a `/clear` at each 150k would have saved 26% to 54% of the reading. So: (a) `status_update.py`
    prints the context after each result; over 150k tokens tell the owner that a `/clear` pays now (STATUS is the memory; the
    short handoff is steps 2, 3 and 6 of the skill). (b) A self-contained job of more than about 30 requests (a delinker rule, a
-   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) A check of two
+   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) The long check (`check_state --full`, about 15 minutes) is started as `tools/check_full` with the Bash tool's
+   run_in_background: the harness reports its end with the verdict lines. Never a `pgrep -f tools/check_state` loop (it finds its own
+   command line and never ends: three stuck waiters on 2026-11-25) and no Monitor for a single end; while it runs the guard hook
+   refuses writes to `recon/`, so table and doc work comes first. A check of two
    minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000) unless there is real work to do
    meanwhile: a background job costs one more request when it reports, two when a wait loop is started beside it. (d) Never end
    a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
@@ -51,6 +54,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    table is not enough. (d) A remainder ("gaps", "other", "left") over 5 KB is broken down by its largest parts before a decision rests
    on it. (e) When the owner's knowledge of the game contradicts a figure, audit the figure first (2026-11-23: "the source code is well
    known to have little difference" against our "25 KB of Tribes files left": the figure was wrong, not the owner).
+   **Absence claims (2026-11-25):** "new", "not held", "no exe", "nothing for us" are figures too: they come from a complete list
+   (`scripts/held_check.py`: every program, every hash table, what it cut), never from a listing with `head` or `[:N]` on it.
 7c. **Every workaround gets a row in `tables/workarounds.csv`** (owner, 2026-11-24: "When you say that workarounds are used, it implies
    that maybe we got something wrong in our previous work ... later on we have a record of that"). A workaround is anything that makes a
    file compile or match without the right fix: a macro around an #include, a cast to fit a prototype, a shadow header, a stand-in class

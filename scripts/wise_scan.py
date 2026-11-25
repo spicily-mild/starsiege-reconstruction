@@ -65,7 +65,8 @@ def kind(data):
     if m[:2] == b'MZ':
         return 'exe/dll', '.exe'
     for magic, k, e in ((b'PK\x03\x04', 'zip', '.zip'), (b'RIFF', 'riff', '.wav'), (b'MSCF', 'cab', '.cab'),
-                        (b'BM', 'bmp', '.bmp'), (b'\x89PNG', 'png', '.png')):
+                        (b'BM', 'bmp', '.bmp'), (b'\x89PNG', 'png', '.png'), (b'PVOL', 'pvol', '.vol'), (b' VOL', 'vol', '.vol'),
+                        (b'%PDF', 'pdf', '.pdf')):
         if m.startswith(magic):
             return k, e
     return data[:8].hex(), '.bin'

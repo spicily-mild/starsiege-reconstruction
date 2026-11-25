@@ -65,6 +65,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `gen_strings_h.py`: Regenerate the Tribes `*.strings.h` headers (made by Dynamix's tag2bin, not in the repo) from their `*.strings.cs` sources.
 - `gfn.py`: Print Ghidra-exported functions by address or name substring
 - `github_org_survey.py`: List every repository of a GitHub organisation with its file tree (no clone)
+- `held_check.py`: Held or new? Every file of a zip, a folder or one file against every sha256 this project has recorded.
 - `held_twice.py`: Files of this project that another Starsiege project also holds under the same name
 - `hook_test_projects.py`: Test of .claude/hooks/guard_other_projects.sh
 - `inbox_index.py`: Index an unpacked inbox tree (untrusted data)
@@ -231,6 +232,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `bcwine`: Run a Borland C++ 5.0x tool under Wine.
 - `bsim_build`: Build the local BSim database of retail 1.000 (about 40 s)
 - `bsim_similar`: Similar functions inside retail 1.000 with Ghidra BSim (local H2 database work/bsim/retail, built by `tools/bsim_build`).
+- `check_full`: The long check without a waiting loop
 - `check_state`: Verify the matching-build state in one command (docs/HANDOFF_MATCHING.md).
 - `check_target`: Verify the matching-build setup.
 - `ghidra_export`: Headless Ghidra: import + analyse the RETAIL 1.000 exe (first run), apply the retail names, export decompiled C with retail addresses.
