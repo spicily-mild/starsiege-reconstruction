@@ -226,6 +226,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tribes_program_sweep.py`: Probe (2026-11-23): compile every file of tribes/program/code (the Tribes GAME layer; compile_coverage.py --all walks darkstar/ only, so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 f
 - `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)
 - `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run).
+- `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 
 ## tools/ (toolchain wrappers and checks)
 - `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.

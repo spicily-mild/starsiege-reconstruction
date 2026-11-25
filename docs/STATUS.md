@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 51st session: 651 files, 53.778% bytes matching, check_state --full ALL CHECKS PASSED after bitstream.cpp whole.)**
-Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress. 50th: W-014, W-015 resolved (PROGRESS_LOG); names export (`scripts/names_export.py`, PROGRESS_LOG: functions/classes pages, IDA-list form; re-run before each export).
+**State (2026-11-25, 52nd session: 652 files, 53.829% bytes matching, check_state --full ALL CHECKS PASSED after SimGuiMatrixCtrl.cpp whole.)**
+Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command:
 `python3 -I scripts/session_start.py`.
 File-loss risks come before tokens.
@@ -8,10 +8,10 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 650 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 02:19, 651 swapped files): PASS, identical outside .reloc
-- from source: 651 files: 1491042 B = 53.74% of game code, 212293 B = 50.69% of game data from source
-- status table: functions: functional 68, lib 701, matching 8478, unstarted 5642
-- status table: BYTES matching: 1491940 of 2774280 reconstructable (53.778%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-11-25 02:40, 651 swapped files): PASS, identical outside .reloc
+- from source: 651 files: 1492462 B = 53.79% of game code, 212293 B = 50.69% of game data from source
+- status table: functions: functional 68, lib 701, matching 8493, unstarted 5627
+- status table: BYTES matching: 1493360 of 2774280 reconstructable (53.829%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 309 functions, 83088 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; raise only on new corruption):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** look for more Tribes files like bitstream.cpp (in tribes/, no recon copy, sitting in ?gap rows: 30/30 at the first try, one header change), then the open workarounds (workarounds.csv: W-010, W-011 (wait on unwritten files), W-016, W-017; W-009 done 51st) or item 1a. A next multi-agent run only on the owner's words in that session.
+**START HERE:** the unported-Tribes-files-in-?gap vein is exhausted by byte search (52nd, `scripts/probes/unported_tribes_gap.py`: only SimGuiMatrixCtrl). Next: item 1a (FearPlugin, MDFmem) or the open workarounds (W-010, W-011, W-017 wait on unwritten files; W-016; W-018 new: two twin stand-ins that are Vehicle/Turret members). A next multi-agent run only on the owner's words in that session.
 New queue run (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB, no RTTI class (`tables/file_runs.csv`); FearDynamicDataPlugin's last 776 B wait on readObject (blockers.csv). Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D D1: scored 32 of 33 by the relink (51st); 7 Glide guesses unproven.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

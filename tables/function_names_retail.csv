@@ -9579,7 +9579,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5c9864,8,SimGui::ScrollCtrl::loseFirstResponder,tribes:relinked,85,,,SimGui::ScrollCtrl#54
 0x5c986c,68,SimGui::ScrollCtrl::becomeFirstResponder,tribes:relinked,85,,,SimGui::ScrollCtrl#53
 0x5c98b0,144,SimGui::ScrollCtrl::onKeyDown,tribes:relinked,85,,,SimGui::ScrollCtrl#55
-0x5c9940,32,,,,,,SimGui::ScrollCtrl#56
+0x5c9940,32,SimGui::ScrollCtrl::onKeyRepeat,recon:exact recon (simGuiScrollCtrl_p2; Tribes body; between p2 and p3); SimGuiMatrixCtrl thunk 0x5cb250 jumps to it by this name,85,,,SimGui::ScrollCtrl#56
 0x5c9960,208,SimGui::ScrollCtrl::onMouseDown,tribes:relinked,85,,,SimGui::ScrollCtrl#57
 0x5c9a30,52,SimGui::ScrollCtrl::onMouseUp,tribes:relinked,85,,,SimGui::ScrollCtrl#59
 0x5c9a64,408,SimGui::ScrollCtrl::onMouseDragged,tribes:relinked,85,,,SimGui::ScrollCtrl#60

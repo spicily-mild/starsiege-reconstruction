@@ -4805,3 +4805,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   clamps to 255; writeNormalVector/readNormalVector(…, int, int) older form: |z| < 0.999 test and a 0 written / no test at all; no heapcheck in
   ~HuffmanProcessor; differences_1999.csv). check_state --full ALL CHECKS PASSED, 651 files, 53.778% bytes matching. names_from_relink: 21
   names filled; Lane D D1 score 32 of 33 member names (recon/notes/reports/laneD_2026-11-24.md).
+- 52nd: table lint fixed: the four bitstream rows of differences_1999.csv had 9 fields (CRLF file; committed in the 51st).
+  Sweep `scripts/probes/unported_tribes_gap.py` (174 compiled Tribes objects with no recon copy, darkstar + program): one real file,
+  SimGuiMatrixCtrl.cpp, back-ported WHOLE unchanged, 7/7 EXACT (0x5cacec-0x5cb21c, after the ScrollCtrl partial files; _DATA only the
+  unreferenced ".sae"; data address = its vtable 0x6f97a0). The first relink failed: its this-adjusting thunk 0x5cb250 needs
+  ScrollCtrl::onKeyRepeat by name, and retail 0x5c9940 was swapped as the twin stand-in ArrayCtrlC_g::onKeyRepeat; that function is
+  now the last of simGuiScrollCtrl_p2.cpp (mkparts.py, 19/19), the twin line retired (placeholder_names.csv). Otherwise only shared helpers inside FearPlugin.cpp: this vein (unported Tribes files
+  sitting in ?gap rows) is exhausted by byte search.

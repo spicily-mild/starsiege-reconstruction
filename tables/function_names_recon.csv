@@ -1390,3 +1390,4 @@ addr,name,confidence,evidence
 0x5d3848,BreakStmtNode::~BreakStmtNode,85,relink map communal of gram.cpp (swapped; Tribes name)
 0x62ed68,OpenGL::Surface::TextureCache::dumpOGLTexturePaletted,30,guess: 1999 addition not in Tribes; named in recon gOGLTx.h by analogy with dumpOGLTextureNormal / refreshOGLTexture*
 0x62f030,OpenGL::Surface::TextureCache::refreshOGLTexturePaletted,30,guess: 1999 addition not in Tribes; named in recon gOGLTx.h by analogy with dumpOGLTextureNormal / refreshOGLTexture*
+0x5c9940,SimGui::ScrollCtrl::onKeyRepeat,85,"exact recon (simGuiScrollCtrl_p2, Tribes body, between p2 and p3); SimGuiMatrixCtrl thunk 0x5cb250 jumps to it by this name"

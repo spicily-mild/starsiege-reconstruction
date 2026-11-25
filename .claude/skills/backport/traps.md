@@ -134,3 +134,7 @@ a `bss [...)` range in `work/m4/all.log` and compare its `_BSS` length with reta
 - Parts of one file: their `_DATA` must lie in the same order as their code. Borland puts a file's initialised data (array templates such
   as `char text[81] = ""`) before its literal pool, so a later function's template can precede an earlier one's literals; then the
   placement check fails with `data at X overlaps or precedes Y` (vehCustController p8c 0x6d9098 vs p4b 0x6d9250, 2026-11-23): keep one.
+- **A twin stand-in under a guessed class** (52nd, SimGuiMatrixCtrl): `Unresolved external 'Base::f'` from a new file whose thunk or
+  vtable names a base-class virtual: look up the retail address (`retdis.py` on the thunk's jump) in `tools/swaps.txt`. If a twin file
+  (`recon/twins/int/`) holds it under a stand-in name, move the function into the real class's file and retire the twin line; a
+  communal pin does not help (the name is not exported from a swapped range).
