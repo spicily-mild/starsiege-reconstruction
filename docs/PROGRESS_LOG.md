@@ -4704,3 +4704,5 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   .h/.cpp/_p3/_p5, simGuiFancyList.h/.cpp, guiIRCListBox.h). The shadow headers simGuiScrollCtrl_sh.h and simGuiCtrl_sh.h are deleted;
   the five ScrollCtrl files include the shared header. Side evidence: parked GuiFancyScrollList::resizeChildren (0x4fa0c4) goes from
   65.4% to 70.5% with the argument-less call. simGuiFancyList.cpp and guiIRCListBox.cpp (not in the relink) still compile.
+- **2026-11-25, 48th session: W-017 in part (no byte change; ALL CHECKS PASSED, 650 files).** With W-005 done, dlgIRCChat_p.h uses
+  the real SimGui::ScrollCtrl for IRCDelegate +0x84 instead of the stand-in ScrollCtrl_dc (placeholder_names.csv row). Six stand-ins left.
