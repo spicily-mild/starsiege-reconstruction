@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 54th session: 672 files, 54.464% bytes matching, check_state --full ALL CHECKS PASSED; 54th: skill step 8a (lab proposals), R-059.)**
+**State (2026-11-25, 55th session: 672 files, 54.464% bytes matching, check_state --full ALL CHECKS PASSED; 55th: L-014 terrain reader `ted_tool.py`.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c), `tables/placeholder_names.csv` (7d: `// was X` at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (137 s: timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
@@ -22,10 +22,10 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; raise only on new corruption):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** item 0 (L-014), then item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
+**START HERE:** item 0 (L-015), then item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB (`tables/file_runs.csv`); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 (cut with P = L); simCameraOrbit part +456 at 0x404dec. Lane D D1: scored 32 of 33 by the relink (51st); 7 Glide guesses unproven.
-0. **X1 requests of the other three** (open ones: `session_start.py`). **L-014 (lab, 2026-11-25): `dump` for `.ted.vol`/`.ted`: FIRST, not started**; L-015 (quicker `--me`) new (L-013 answered; L-007: does `mis_tool.py` close it?). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
+0. **X1 requests of the other three** (open ones: `session_start.py`). L-014 answered (55th: `scripts/ted_tool.py`, 157 of 157 terrain volumes); **L-015 (quicker `--me`) next** (L-013 answered; L-007: does `mis_tool.py` close it?). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047, R-054..R-059 (past runs: §4a, queued); its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).

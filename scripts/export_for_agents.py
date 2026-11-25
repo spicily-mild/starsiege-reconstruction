@@ -39,6 +39,8 @@ SETS = [  # (for, path or glob, what)
  ('lab', 'docs/MIS_FORMAT.md', 'L-007: the .mis container layout and what is not decoded yet'),
  ('lab', 'scripts/lzh_decode.py', 'L-007: decoder for the LZH stream inside Herc, Tank and Flyer data'),
  ('lab', 'scripts/lzh_encode.py', 'L-007: the LZH encoder; mis_tool.py re-encodes an edited vehicle with it'),
+ ('lab', 'scripts/ted_tool.py', 'L-014: dump and check terrain: .ted.vol members, GridFile .dtf, GridBlock .dtb (heights, materials, light map); heights CSV of the whole terrain (157 of 157 held volumes parse to the last byte; needs lzh_decode.py, vol_hash.py)'),
+ ('lab', 'scripts/vol_hash.py', 'L-014: Darkstar volume members (ted_tool.py reads volumes with it); also the member sha256 index'),
  ('lab', 'scripts/parse_recording2.py', 'R-033: walks a .rec to its end (55 of 56 distinct Starsiege recordings; kinds, frames, packets)'),
  ('lab', 'scripts/ssnet.py', 'R-033: decodes the events of each recorded packet (needs ssbits.py and a 1.004 exe for the text Huffman table)'),
  ('lab', 'scripts/ssbits.py', 'R-033: the bit reader ssnet.py uses'),

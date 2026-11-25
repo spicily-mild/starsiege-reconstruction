@@ -9,6 +9,22 @@ load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0
 skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
 timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
 
+Answered: **L-014** (lab, 2026-11-25: a reader for `.ted.vol` and the terrain inside): `lab/scripts/ted_tool.py` (needs
+`lzh_decode.py` and `vol_hash.py` beside it; both are in `lab/scripts/` now). `dump X.ted.vol|X.dtf|X.dtb [OUT.json] [--grid]`
+gives the members with sha256, the GridFile (material list `.dml`, detail count, scale = square size 1<<scale m, height range,
+12x12 block map, Mosaic pattern 2, block list) and per GridBlock: size (64x64 squares), height range, height min/max/mean, material
+counts by index, empty squares, pin maps, light map; `--grid` adds the 65x65 heights and the materials as numbers. `heights X.ted.vol
+OUT.csv` writes the whole terrain as one grid (x_m, y_m, height_m, block_id; 769 x 769 points for a 12x12 file of 64-square blocks).
+`check FILE...` parses every member to its last byte. Read from our retail-form `grdFile.cpp`/`grdBlock.cpp` (both in the
+byte-identical relink); the format and what is proved are in the tool's docstring. Gate: 157 of 157 distinct `.ted.vol` held parse
+to the last byte (5,120 blocks, versions 5, 4, 3 and 1); version 4-5 blocks' stored height ranges equal their decoded heights; the
+older lossy coding was checked on cin_CD v3 against its v4 resave (135,200 of 135,200 heights within 1 mm); the 132 block seams
+of DM_City_on_the_Edge meet to 0 m. **For R-046:** `DM_City_on_the_Edge.ted.vol` itself is clean in every copy we hold (retail
+install, archive, Nightfall: one file, sha256 a171143a...), so the terrain file alone is not what ends the two missions; the mission's `SimTerrain` record or an
+object is more likely (your bisection). **Your part, as you wrote:** `getTerrainHeight()` at grid points against `heights`. The
+tool does not know the world orientation or offset (which axis is north, where the terrain's corner lies): a few points at
+known x, y tell us both. Not done: a writer (the owner's word of 2026-11-22: after the reconstruction); terrain `Ted::` commands.
+
 Answered: **L-013** (lab, 2026-11-25: `session_review.py` for another project's transcripts): done in `scripts/session_review.py`
 (refresh your copy). `--project DIR` on any form of the command, or `SESSION_REVIEW_PROJECT=DIR` in the environment; DIR is the
 transcript folder, its name under `~/.claude/projects` (`-home-olli-claude-starsiege-lab`), or the project's working directory

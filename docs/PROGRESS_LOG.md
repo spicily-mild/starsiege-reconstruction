@@ -4902,3 +4902,19 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Session start: `check_full` ALL CHECKS PASSED. `session_start.py`'s exchange line said `RESULT: 13 ERRORS`; a full re-run minutes
   later said `RESULT: OK` (403 unlisted files in from_lab: probably a drop in progress). New from the lab: L-015 (a quicker
   `exchange_check.py --me`), not started.
+
+## 2026-11-25, 55th session: L-014, a reader for terrain volumes
+- Session start: `check_full` ALL CHECKS PASSED. `session_start.py`: `RESULT: 1 ERRORS` (`from_archive/tables/manifest.csv` size or
+  sha256 differed from the archive's MANIFEST); the file then matched (written 13:27, during the check: a drop in progress, no
+  corruption); a re-run said `RESULT: OK`. Second session in a row with a drop caught mid-write: L-015 (quicker `--me`) is next.
+- **L-014 answered: `scripts/ted_tool.py`** (`dump`, `check`, `heights`), from our retail-form `grdFile.cpp`/`grdBlock.cpp` (both in
+  the relink), with `simTerrain.cpp` for the Mosaic layout and `GridBlockList::loadBlock` for member names (`<file>#<id>.dtb`).
+  `vol_hash.py` gained `members_raw()` (both tools read volumes the same way). Format facts found on the way:
+  the next field after an LZH stream starts at ceil(bits/8)+1 (measured over 5,120 blocks, not read from the writer); an odd-size
+  object's pad byte is filler (non-zero in 436 blocks); hrlm versions 0-2 carry 12 or 16 zero bytes the retail reader never reads
+  (GridBlock::write always writes count and pool sizes; the reader takes them only for version 3); version 1-3 heights are deltas
+  from the LEFT neighbour (first reading was "row above": wrong heights that still parsed to the last byte, caught by the stored
+  ranges). Gate in the docstring: 157 of 157 distinct `.ted.vol` held parse to the last byte; v3 decode against its v4 resave
+  135,200 of 135,200 heights within 1 mm; 132 seams of DM_City meet to 0 m. Exported to `lab/scripts/` (with vol_hash.py) and
+  verified from disk. For R-046: the crashing missions' terrain is the stock DM_City_on_the_Edge.ted.vol, one clean file in all three
+  copies. World orientation and offset are left to the lab's `getTerrainHeight()` test.

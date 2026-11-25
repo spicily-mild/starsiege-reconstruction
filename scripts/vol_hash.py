@@ -15,7 +15,8 @@ import sys, os, struct, hashlib, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-def members(d):
+def members_raw(d):
+    """(name, size, compression, status, data or None) per member; also used by ted_tool.py"""
     s = d.rfind(b'vols'); i = d.rfind(b'voli')
     names = d[s + 8:s + 8 + struct.unpack_from('<I', d, s + 4)[0]]
     n = struct.unpack_from('<I', d, i + 4)[0] // 17
@@ -23,16 +24,21 @@ def members(d):
         _, no, off, size, comp = struct.unpack_from('<IIIIB', d, i + 8 + 17 * k)
         name = names[no:names.index(b'\0', no)].decode('latin-1')
         if d[off:off + 4] != b'VBLK':
-            yield name, size, comp, 'bad VBLK', ''; continue
+            yield name, size, comp, 'bad VBLK', None; continue
         if comp == 3:
             from lzh_decode import lzh_decode
             blen = struct.unpack_from('<I', d, off + 4)[0] & 0xFFFFFF
             data = lzh_decode(d[off + 8:off + 8 + blen])[:size]
         elif comp != 0:
-            yield name, size, comp, 'skipped: compressed', ''; continue
+            yield name, size, comp, 'skipped: compressed', None; continue
         else:
             data = d[off + 8:off + 8 + size]
-        yield name, size, comp, 'ok', hashlib.sha256(data).hexdigest()
+        yield name, size, comp, 'ok', data
+
+
+def members(d):
+    for name, size, comp, status, data in members_raw(d):
+        yield name, size, comp, status, '' if data is None else hashlib.sha256(data).hexdigest()
 
 
 def main():

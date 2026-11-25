@@ -169,6 +169,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
+- `ted_tool.py`: Dump and check Starsiege terrain volumes (.ted.vol), their GridFile (.dtf) and GridBlocks (.dtb), retail 1.000.
 - `tool_compare.py`: Compare a compiled object with other 1999 builds of the same file
 - `toolbin_index.py`: Index of the engine source files inside the Dynamix tool binaries (debug builds
 - `tribes_relatives.py`: Tribes relatives of a retail range
