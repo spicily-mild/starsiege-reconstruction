@@ -4698,3 +4698,9 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   staticShape_p.h was never needed: TS::ShapeInstance::Thread::setTimeScale is inline in ts_shapeInst.h, and
   `s->thread->setTimeScale(...)` compiles to the same direct store at +0x18 (try_func on 0x451244 gives the same output both ways;
   the function stays DIFF 90.5% for other reasons). The 2026-11-21 request rested on a wrong premise (that the setter is a call).
+- **2026-11-25, 48th session: W-005 resolved (no byte change; ALL CHECKS PASSED, 650 files, 53.636%).** The scrollctrl matcher's
+  header change request (blockers.csv) applied to the shared recon copies: ScrollCtrl `Int32 thumbAnchorPos` (0x248) and
+  `scrollTo(Int32, Int32)`; Control::scroll_Line_H/V (slots 47/48) without the RectI argument, with every override (guiActiveList
+  .h/.cpp/_p3/_p5, simGuiFancyList.h/.cpp, guiIRCListBox.h). The shadow headers simGuiScrollCtrl_sh.h and simGuiCtrl_sh.h are deleted;
+  the five ScrollCtrl files include the shared header. Side evidence: parked GuiFancyScrollList::resizeChildren (0x4fa0c4) goes from
+  65.4% to 70.5% with the argument-less call. simGuiFancyList.cpp and guiIRCListBox.cpp (not in the relink) still compile.
