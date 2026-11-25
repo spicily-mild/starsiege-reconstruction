@@ -674,5 +674,4 @@ recon/program/code/simGuiHudMtr_p1.cpp 5139a0
 recon/program/code/simGuiHudMtr_p2.cpp 513c14
 recon/program/code/simGuiHudMtr_p3.cpp 513e00
 recon/program/code/simGuiHudMtr_p4.cpp 513f30
-recon/program/code/simGuiHudMtr_p5.cpp 51433c
-recon/program/code/simGuiHudMtr_p6.cpp 514610
+recon/program/code/simGuiHudMtr_p6.cpp 514480

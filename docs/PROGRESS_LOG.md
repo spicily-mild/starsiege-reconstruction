@@ -4833,3 +4833,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   New start 0x513db0 (HudMtrCtrl::playSound, guess 0.2). Slot names hudSlotNN and the members mtrMode/mtrInterval/mtrCount/mtrLastTime are
   guesses (0.2-0.3). Header request: recon/program/tools_hudmtr/simGuiHud_changes.diff (the parts use the draft simGuiHudM.h until then).
   Quirk row C75.
+- 52nd: **W-019 resolved: the HudMtrCtrl draft header merged into recon/include/simGuiHud.h** (simGuiHudM.h removed; the request diff
+  applied as it stood) and three twin stand-ins renamed to the classes the callers name: 0x50c780 ActiveCtrl_g::write -> HudBaseCtrl::write,
+  0x50c8bc TextEdit_g::inspectWrite -> HudBaseCtrl::inspectWrite, the AimReticle twin's base call SimObject_g::onAdd -> HudMtrCtrl::onAdd
+  (tables/placeholder_names.csv). HudMtrCtrl::onAdd, inspectWrite and write swapped: parts re-cut p4 0x513f30-0x514480 (p5 folded in),
+  p6 0x514480-0x5146a4; 21 functions in 5 parts, 2,856 B. check_state --full ALL CHECKS PASSED, 657 files, 54.014% bytes matching;
+  name_conflicts 0 UNRESOLVED, no HUD TWO-NAMES left.
