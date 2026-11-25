@@ -52,6 +52,7 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'scripts/ssbits.py', 'the bit reader ssnet.py uses'),
  ('scripting', 'docs/AI_ORDERS.md', 'how order() reaches a vehicle (1.004 addresses)'),
  ('scripting', 'docs/SCRIPT_FACTS_FROM_RECON.md', 'script-visible behaviour read while rebuilding files byte for byte (retail 1.000): saves, $mission:: variables, pilot experience, order masks, key mapping, HUD timers'),
+ ('both', 'docs/RELEASE_BUILDS.md', 'N-015: every Starsiege, Tribes and Dynamix build we know of, with what each shows (release ladder, pre-releases, tools, ES2-era exes); scripting held a copy older than 2026-11-22'),
  ('both', 'docs/COLLABORATION.md', 'the operating manual for working together: places, protocol, tools, skills, rules, traps'),
  ('both', 'docs/THREE_PROJECTS.md', 'the three plans compared, who owns what, how to exchange'),
  ('both', 'docs/EXCHANGE_NOTES.md', 'notes for the other projects, one dated section each: N-013 tool changes of 2026-11-25 (exchange_check.py 6x quicker, ted_tool.py for all); N-012 tool work of 2026-11-25 (session and agent token cost, session_review.py); N-001 the community Go tool vol packs volumes the game would misread (scripting, lab); N-002 the history of the community exes 1.003r and 1.004r (archive); N-003 38 tools and 8 notes the scripting project holds are copies of ours, and which copy is kept current (scripting)'),

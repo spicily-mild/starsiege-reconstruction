@@ -66,7 +66,7 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   but we do want to freely share information and tool requests, sending relevant discoveries unprompted to the exchange is also ok." Before building
   or working out something another project owns or may hold: `exchange_check.py X --find WORD`. A tool we need from them, or they
   from us, is a request. A finding another project may need goes out as a note (`docs/EXCHANGE_NOTES.md`) or a table without asking
-  first (a new kind of export file with findings or our own tools too: confirmed the same day). Every improvement to a tool another project holds or could use is announced in a note (owner, 2026-11-25; handoff step 6a). Unchanged: nothing from `recon/` or `tribes/` goes into the exchange, and this project sets no rules for the others.
+  first (a new kind of export file with findings or our own tools too: confirmed the same day). Every finding, correction, changed table and new or improved tool another project holds or could use is passed on in a note so the others do not fall behind (owner, 2026-11-25; handoff step 6a; `session_start.py` lists their unread files and older copies). Unchanged: nothing from `recon/` or `tribes/` goes into the exchange, and this project sets no rules for the others.
 - Durable findings go in `docs/` and `tables/`; keep `docs/STATUS.md` current (status, next steps). `docs/HANDOFF.md` is reference
   only (§3 rebuild steps, §5 cheat sheet) and is no longer kept current (owner, 2026-11-20).
 - **One order of work (owner, 2026-11-20):** the order of work lives only in the "Next" list of `docs/STATUS.md`. Other documents

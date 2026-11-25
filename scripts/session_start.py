@@ -18,6 +18,9 @@ ex = run('python3', '-I', 'scripts/exchange_check.py', '/mnt/c/starsiege_exchang
 k = next((i for i, l in enumerate(ex) if l.startswith('---')), 0)        # from "new or changed" on, plus every ERROR and TWICE line above it
 print('== exchange (requests to us, answered ones, our own open ones by addressee; TWICE = one table from two projects)')
 print('\n'.join('  ' + l[:190] for l in ([l for l in ex[:k] if l.startswith(('ERROR', 'TWICE'))] + ex[k:])[:40]))
+ht = [l for l in run('python3', '-I', 'scripts/held_twice.py').splitlines() if l.startswith('DIFFERS') and 'ours newer' in l and 'handoff/SKILL.md' not in l]   # each project's own handoff skill shares the name only   # owner 2026-11-25: the others must not fall behind
+print('== the others hold an older copy of ours (held_twice.py; tell them in a note, N-013 form): %d' % len(ht))
+print('\n'.join('  ' + re.sub(r'\s+', ' ', l)[:150] for l in ht[:8]))
 print('== next targets (Tribes back-ports)'); nt = run('python3', '-I', 'scripts/next_targets.py').splitlines(); cut = next((i for i, l in enumerate(nt) if l.startswith('-- by split_map')), len(nt)); print('\n'.join('  ' + l[:120] for l in nt[:6] + nt[cut:cut + 7]))
 print('== work lists audit (scripts/work_coverage.py):'); print('  ' + run('python3', '-I', 'scripts/work_coverage.py', '--line'))
 print('== Starsiege-only queue'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/class_queue.py', '--top', '5').splitlines()))

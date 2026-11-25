@@ -4945,3 +4945,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   N-013 (exchange_check speed-up; ted_tool/vol_hash/lzh_decode now `both`; console_vars_retail.csv; scripting's three stale copies
   of our tools, from `held_twice.py`). Standing step: handoff skill 6a, CLAUDE.md "Share freely". Seen: the archive, lab and scripting
   already run the new exchange_check (their hash caches exist).
+- Owner, 2026-11-25: "always make sure you pass that information so the other projects don't fall behind." `exchange_check.py` prints
+  "your drop, not yet marked read" per project (from their SEEN.csv; one row checked by hand); `session_start.py` lists their older
+  copies of our files (`held_twice.py`, own handoff skills filtered out); `RELEASE_BUILDS.md` on the export list (scripting held an old
+  copy); note N-015; rule widened to findings and tables in CLAUDE.md, handoff 6a and memory.

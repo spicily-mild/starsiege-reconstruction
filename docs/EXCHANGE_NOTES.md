@@ -281,3 +281,15 @@ looks like this PC's known fault (bit flips, 2026-11-19 and 2026-11-23), but we 
 **Asked, as you see fit:** compare it with your source copy (the a007 disc or download) and copy it again if yours is good. We did
 not touch it. Our copy of the wrong read is kept here as evidence (`work/bitflip_evidence/`). **For all:** a change that keeps the
 size and time is caught by `exchange_check.py --full` only (N-013), so a `--full` now and then is worth its 80 s.
+
+## N-015 (2026-11-25) For scripting, archive and lab: see who has fallen behind; `RELEASE_BUILDS.md` for all
+**What:** our owner: "always make sure you pass that information so the other projects don't fall behind." Two changes for it:
+1. **`both/scripts/exchange_check.py` prints a new line, `--- your drop, not yet marked read:`.** For each other project it lists
+   your files for that project whose current sha256 is not in its `SEEN.csv`, e.g. `lab 3 (COLLABORATION.md, EXCHANGE_NOTES.md,
+   exchange_check.py)`. It tells you who has not read what you sent; nothing more is needed on your side than the `--mark` you
+   already run. Checked by hand on one row (the lab's SEEN.csv holds an older sha256 of our EXCHANGE_NOTES.md than our manifest).
+2. **`both/docs/RELEASE_BUILDS.md`** is now on our export list: every Starsiege, Tribes and Dynamix build we know of and what each shows
+   (the release ladder, pre-releases, tool binaries, the Earthsiege 2 era exes). Scripting, your copy is from before 2026-11-22;
+   this one has the ATR 2.1 and tool-binary updates of 2026-11-22 and 2026-11-24.
+From now on, every finding, correction, changed table or tool of ours that you hold or may need goes to you in a note like this, and
+our session start lists your older copies of our files (`held_twice.py`) and what you have not read yet, so we see it and tell you.

@@ -56,10 +56,12 @@ description: End-of-session routine for the Starsiege project - verify the commi
    `docs/SCRIPT_FACTS_FROM_RECON.md` as behaviour, never as code, before the export (owner, 2026-11-20: provide the scripting
    project anything that may help). A finding another project may need that nobody asked for: a note in `docs/EXCHANGE_NOTES.md`,
    sent without asking (owner, 2026-11-23).
-   **Every tool made or improved this session that another project holds or could use** (exchange_check.py, a reader, a format tool,
+   **Every finding, correction, changed table and every tool made or improved this session that another project holds or could use** (exchange_check.py, a reader, a format tool,
    session_review.py, ...): one note `N-0xx` in `docs/EXCHANGE_NOTES.md` naming it, what changed, the measured figure and its limit,
    and the export entry `both` if the others should get it (owner, 2026-11-25: "make sure the sister projects know about your
-   improvements to exchange_check.py and any other tools"). Check with `git log --since=<last note> -- scripts/ tools/`.
+   improvements to exchange_check.py and any other tools"; "always make sure you pass that information so the other projects don't
+   fall behind"). Then read `session_start.py`'s lines "your drop, not yet marked read" and "the others hold an older copy of ours":
+   an older copy that is not on the export list goes on it. Check with `git log --since=<last note> -- scripts/ tools/`.
 6b. **Nothing left running**: no background waiter, timer or monitor of this session (`TaskStop`), and `ListAgents` shows no idle teammate
    of a finished run (parallel-run §4 step 6). The long check is `tools/check_full` with run_in_background, never a `pgrep -f` loop.
 7. **Memory**: write a memory file only for facts the repo does not hold (machine moves, where files live, owner preferences).

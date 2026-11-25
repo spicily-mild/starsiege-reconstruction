@@ -14,6 +14,8 @@ Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|
              its files are not even looked at one by one (a stat on /mnt/c costs about 3 ms), only listed against one walk of the
              folder. A drop is written files first, MANIFEST.csv last, so a publish always changes the manifest; what --quick
              cannot see is a file changed or damaged afterwards without a new manifest: that is what --full is for.
+             The line "your drop, not yet marked read" names, per project, your files for it whose current sha256 is not in its
+             SEEN.csv (2026-11-25): who has fallen behind on what you sent; a note to them, or a line in your next note, helps.
   --schemas  print the agreed file names and columns, then stop
   --find W   list the files (MANIFEST.csv: file, what), the text files of every drop that hold W inside (.md, .txt, .csv: one
              line per file with the count and the first line) and the requests (any project's REQUESTS.md) that name W, then stop;
@@ -116,7 +118,7 @@ def main():
     me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--me')][0]
     if me not in PROJECTS: sys.exit('--me must be one of %s' % (PROJECTS,))
     err = 0; new = []; reqs = []; pub = {}
-    full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = 0; used = set()
+    full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = 0; used = set(); mine_files = []
     seen_p = os.path.join(root, 'from_' + me, 'SEEN.csv'); seen = {}
     if os.path.exists(seen_p): seen = {(r['from'], r['file']): r['sha256'] for r in rows(seen_p)}
     for who in PROJECTS:
@@ -159,6 +161,7 @@ def main():
                 if miss: print('ERROR from_%s/%s: agreed columns missing: %s' % (who, f, miss)); bad += 1
             if who != me and r['for'].strip().lower() in (me, 'both', 'all') and seen.get((who, f)) != s:
                 new.append((who, f, s, 'CHANGED' if (who, f) in seen else 'NEW', r['what'], os.path.relpath(p, root).replace('\\', '/')))
+            if who == me: mine_files.append((r['for'].strip().lower(), f, s))
         low = {}                                    # the exchange folder is on the Windows drive: names that differ only in case are ONE file
         for r in m:
             f = r['file'].replace('\\', '/'); k = f.lower()
@@ -208,6 +211,14 @@ def main():
     for w, c in reqs:
         if w == me and not c[4].lower().startswith(CLOSED): out.setdefault(c[2].lower(), []).append(c[0] + (' (standing)' if 'standing' in c[4].lower() else ' (partly)' if c[4].lower().startswith('partly') else ''))
     print('--- your open requests: %d%s' % (sum(map(len, out.values())), ''.join(' | to %s: %s' % (k, ', '.join(v)) for k, v in sorted(out.items()))))
+    behind = []                                   # owner, 2026-11-25: "pass that information so the other projects don't fall behind"
+    for o in PROJECTS:
+        if o == me: continue
+        sp = os.path.join(root, 'from_' + o, 'SEEN.csv')
+        theirs = {(r['from'], r['file']): r['sha256'] for r in rows(sp)} if os.path.exists(sp) else {}
+        un = [f for fr, f, s in mine_files if fr in (o, 'both', 'all') and theirs.get((me, f)) != s]
+        if un: behind.append('%s %d (%s%s)' % (o, len(un), ', '.join(os.path.basename(f) for f in un[:3]), ', ...' if len(un) > 3 else ''))
+    print('--- your drop, not yet marked read: %s' % ('; '.join(behind) if behind else 'none (every project has read all you sent it)'))
     if mark and new:
         os.makedirs(os.path.dirname(seen_p), exist_ok=True)
         for who, f, s, k, what, rel in new: seen[(who, f)] = s
