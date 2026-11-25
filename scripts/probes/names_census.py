@@ -40,7 +40,7 @@ if os.path.exists('tables/msvc1999_symbols.csv'):
     hit = sum(1 for q in fq if norm(q) in rnn)
     print('2. JUNE 1999 ENGINE FUNCTION NAMES (exporter left out): %d distinct; a retail function already carries the name: %d; on no retail function yet: %d' % (len(fq), hit, len(fq) - hit))
 
-rt = [r['name'] for r in rows('rtti_classes_retail.csv')]
+rt = [r['name'] for r in rows('rtti_classes_retail.csv') if r.get('kind', 'class') == 'class']   # kind: class/type/false (C-rtti-junk, 2026-11-25)
 pdb = {r['class'] for r in rows('msvc1999_class_sizes.csv')} if os.path.exists('tables/msvc1999_class_sizes.csv') else set()
 txt = subprocess.run(['grep', '-rhoE', r'^\s*(class|struct)\s+(DLLAPI\s+)?[A-Za-z_]\w*\s*($|[:{/])', 'tribes/darkstar', 'tribes/program',
                       '--include=*.h', '--include=*.H', '--include=*.cpp', '--include=*.CPP'], capture_output=True, text=True, errors='replace').stdout

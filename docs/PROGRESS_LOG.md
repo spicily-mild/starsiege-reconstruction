@@ -4793,3 +4793,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   finds and 24 non-class type entries; the page had shown 1,285 "classes", the real count is 1,210 (286 Starsiege-only). names_export.py filters
   them; the table itself is a new cheap item (WORK_PACKAGES §4a C-rtti-junk). Exported to the archive again (copies compared).
 - STATUS trimmed at the 50th handoff: the 49th-session line (W-017 HelpCtrl; A-012 answered; review: `held_check.py` before any "new/not held", `tools/check_full`) moved here.
+- 51st session (2026-11-25): owner: the html exports are not needed again, do not ask (pending question on functions.html dropped).
+  C-rtti-junk done: `rtti_classes_retail.csv` column `kind` (class 1,210 / type 23 / false 52; other columns unchanged, checked row by
+  row); names_export, names_census, fork_names --survey read class only, end_markers drops false tpids (end hints after it: >= 2
+  descriptors last in 31 of 50 blocks); names_missing_classes.csv re-made (1,210 rows; 61 junk names gone, 21 rows moved by work since)
+  and the exchange set re-exported (98 files, 0 refused).

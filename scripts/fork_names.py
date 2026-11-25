@@ -90,7 +90,7 @@ def survey(show_all):
         if e['fork'] == 'AlexHuck' or e['bare'] not in exact: exact[e['bare']].append(e)
         lo[loose(e['bare'])].append(e)
     uns = unstarted()
-    rt = [r['name'] for r in csv.DictReader(open(ROOT + '/tables/rtti_classes_retail.csv', newline=''))]
+    rt = [r['name'] for r in csv.DictReader(open(ROOT + '/tables/rtti_classes_retail.csv', newline='')) if r.get('kind', 'class') == 'class']
     rows = []
     for name in rt:
         bare = name.split('::')[-1]

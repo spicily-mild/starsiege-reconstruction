@@ -52,7 +52,7 @@ def main():
     # inherited them), 1 of size 0, and type entries that are not classes (arrays: mask 1024, pointers: mask 16). Classes: mask 3 or 1 and
     # 0 < size < 1 MB (checked 2026-11-25 by listing every dropped row: all junk or non-class; Navigation, 639,184 B, is real and kept).
     classes = [c for c in csv.DictReader(open(T('rtti_classes_retail.csv'), newline=''))
-               if c['mask'] in ('1', '3') and 0 < int(c['size'] or 0) < 0x100000]
+               if c['kind'] == 'class']   # the rule above, written into the table's column kind (class/type/false) 2026-11-25
     fb = {r['class']: r for r in csv.DictReader(open(T('class_first_build.csv'), newline=''))}
     per = collections.defaultdict(lambda: collections.Counter())
     for r in rows:

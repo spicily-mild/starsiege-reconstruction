@@ -9,7 +9,7 @@ ver = sorted((int(r['text_start'], 16), int(r['text_end'], 16), os.path.basename
 starts = sorted(set(int(r['addr'], 16) for r in R('tables/match_status.csv')) | set(int(r['addr'], 16) for r in R('tables/function_starts_extra.csv')))
 marks = collections.defaultdict(list)
 for r in R('tables/rtti_classes_retail.csv'):
-    if r['tpid']: marks['typedesc'].append(int(r['tpid'], 16))
+    if r['tpid'] and r.get('kind') != 'false': marks['typedesc'].append(int(r['tpid'], 16))
 for r in R('tables/startup_anchors.csv'): marks[r['kind']].append(int(r['func'], 16))
 def owner(a):
     i = bisect.bisect_right([v[0] for v in ver], a) - 1
