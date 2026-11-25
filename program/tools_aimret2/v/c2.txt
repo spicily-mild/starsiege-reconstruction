@@ -1,0 +1,8 @@
+@@ old
+   const Point3F &ra = v->aimBlock.a;
+@@ dummy1
+   Point2I dummy;
+   const Point3F &ra = v->aimBlock.a;
+@@ dummy2
+   double dummy;
+   const Point3F &ra = v->aimBlock.a;

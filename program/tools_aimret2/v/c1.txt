@@ -1,0 +1,20 @@
+@@ old
+   Point3F a = v->aimBlock.a;
+   Point3F b = v->aimVec;
+@@ ctor
+   Point3F a(v->aimBlock.a);
+   Point3F b(v->aimVec);
+@@ assign
+   Point3F a, b;
+   a = v->aimBlock.a;
+   b = v->aimVec;
+@@ ref
+   const Point3F &ra = v->aimBlock.a;
+   const Point3F &rb = v->aimVec;
+   Point3F a = ra;
+   Point3F b = rb;
+@@ ptr
+   const Point3F *pa = &v->aimBlock.a;
+   const Point3F *pb = &v->aimVec;
+   Point3F a = *pa;
+   Point3F b = *pb;

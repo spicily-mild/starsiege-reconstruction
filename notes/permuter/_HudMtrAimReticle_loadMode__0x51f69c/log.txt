@@ -1,0 +1,5 @@
+start _HudMtrAimReticle_loadMode__0x51f69c: exact False, same size False, -S 98.9%, raw 63.3%
+round 1: 14 candidates
+round 2: 41 candidates
+round 3: 43 candidates
+best: (none) -> exact False same size False -S 98.9 raw 63.3 (start -S 98.9 raw 63.3); body in -

@@ -1,0 +1,11 @@
+@@ old
+   int col = ((unsigned)b->type >> 0x1b & 3) + 0xf0;
+@@ selfassign
+   int col = ((unsigned)b->type >> 0x1b & 3) + 0xf0;
+   unused = unused;
+@@ addr
+   int *pu = &unused;
+   int col = ((unsigned)b->type >> 0x1b & 3) + 0xf0;
+@@ useinit
+   int u2 = unused;
+   int col = ((unsigned)b->type >> 0x1b & 3) + 0xf0;

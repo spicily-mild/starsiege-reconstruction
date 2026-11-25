@@ -1,0 +1,11 @@
+@@ old
+   Point3F p0, p1, p2;
+   p0.set((float)x - size, (float)y - size, 1.0f);
+@@ addrxy
+   Point3F p0, p1, p2;
+   int *px = &x, *py = &y;
+   p0.set((float)x - size, (float)y - size, 1.0f);
+@@ fxfy
+   Point3F p0, p1, p2;
+   float fx = (float)x, fy = (float)y;
+   p0.set(fx - size, fy - size, 1.0f);

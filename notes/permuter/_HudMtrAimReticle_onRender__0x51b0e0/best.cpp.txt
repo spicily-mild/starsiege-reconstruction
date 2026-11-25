@@ -1,0 +1,91 @@
+{
+   Obj604 * t;
+   if (hudSlot77())
+   {
+      if (mtrInt204 == 2)
+         setVisible(false);
+      mtrInt204 = 0;
+      return;
+   }
+   if (!mtrFlag1e8 || !target || !extent.x || !extent.y)
+      return;
+   HudManager *hm = dynamic_cast<HudManager *>(manager->findObject(0x28b));
+   if (!hm)
+      return;
+   AimTSView *ts = reinterpret_cast<AimTSView *>(hm);
+   TS::Camera *cam = ts->camera;
+   TMat3F ident(true);
+   cam->lock();
+   cam->pushTransform(ident);
+   Point2I c;
+   centre(&c);
+   sfc->setZTest(0);
+   sfc->setFillMode(GFX_FILL_CONSTANT);
+   sfc->setHazeSource(GFX_HAZE_NONE);
+   sfc->setShadeSource(GFX_SHADE_NONE);
+   sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+   sfc->setTransparency(0);
+   sfc->setConstantAlpha(0.7f);
+   AimQuery495 q;
+   Point2I lead;
+   bool locked = false;
+   c.x += offset.x;
+   c.y += offset.y;
+   lead.x += offset.x;
+   lead.y += offset.y;
+   t = vehicle()->unk604;
+   if (t)
+   {
+      bool have = false;
+      bool _pc2 = t != lastTarget;
+      if (_pc2)
+      {
+         aimReset = true;
+         lastTarget = t;
+      }
+      Point3F pos, world;
+      BitSet32 type = t->getType();
+      if (type & 0x200)
+      {
+         have = true;
+         Point3F p;
+         reinterpret_cast<Vehicle *>(t)->getMountPosition(2, &p);
+         pos = t->getTransform().p;
+         m_mul(p, t->getTransform(), &world);
+      }
+      else if (t->processQuery(&q))
+      {
+         have = true;
+         pos = q.tmat.p;
+         m_mul(q.pointAt50, q.tmat, &world);
+      }
+      if (have)
+      {
+         locked = drawLead(sfc, cam, ts->pointArray, &world, &pos, &lead);
+         float box[4];
+         TS::TransformedVertex tvx;
+         if (targetBox(cam, &tvx, box))
+            drawBox(sfc, cam, &tvx, box);
+         drawMarkers(sfc, cam, &world, &c);
+      }
+   }
+   Point2I bp;
+   bp.x = c.x - (mode[hudMode].arrB->getBitmap(0)->width >> 1);
+   bp.y = c.y - (mode[hudMode].arrB->getBitmap(0)->height >> 1);
+   Vehicle *v = vehicle();
+   Weapon *w = v->weapons ? v->weapons->getCurrentWeapon() : 0;
+   if (w == 0 || w->data->hasCooldown == 0)
+   {
+      int i = (locked && abs(lead.x - c.x) <= 11 && abs(lead.y - c.y) <= 11) ? 1 : 0;
+      sfc->drawBitmap2d(mode[hudMode].arrB->getBitmap(i), &bp, GFX_FLIP_NONE);
+   }
+   else
+   {
+      int i = v->sub_46f1bc() ? 2 : 0;
+      sfc->drawBitmap2d(mode[hudMode].arrB->getBitmap(i), &bp, GFX_FLIP_NONE);
+   }
+   drawContacts(sfc, cam);
+   drawNavPoint(sfc, cam, &offset);
+   cam->popTransform();
+   cam->unlock();
+}

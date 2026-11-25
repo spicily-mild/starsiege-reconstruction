@@ -1,0 +1,13 @@
+onRender 51b0e0
+centre 51b644
+onScreen 51b818
+drawLead 51b85c
+drawMarkers 51c474
+drawContacts 51ca50
+drawNavPoint 51d428
+targetBox 51e8b0
+drawBox 51f0e0
+loadMode 51f69c
+onAdd 51f820
+drawPulse 51f84c
+hudSlot65 51b068

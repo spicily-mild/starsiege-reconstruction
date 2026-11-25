@@ -14,8 +14,12 @@
 #include "simResource.h"
 #include "console.h"
 #include <math.h>
+#include "m_trig.h"
 #include <string.h>
 #include <stdio.h>
+
+// stand-in declaration of retail 0x4885a8 (esNavMarker.cpp, swapped): only the name matters for the link (GUESS 0.2)
+class ESNavMarker { public: void sub_4885a8(bool on); };
 
 namespace SimGui
 {
@@ -26,6 +30,8 @@ bool aimReset = false;                // retail 0x72b404 (BSS)
 
 // retail 0x51f0e0 compares through references (lea of two stack slots): a const T& minimum (GUESS 0.2: the 1999 headers' min template)
 template <class T> inline const T &aimMin(const T &a, const T &b) { return b < a ? b : a; }
+// retail 0x51d428: the larger of two values through references (a < b ? b : a)
+template <class T> inline const T &aimMax(const T &a, const T &b) { return a < b ? b : a; }
 
 // STAND-INS (GUESS 0.2) for members of retail classes that the recon headers keep as padding or unnamed. Requests in the report.
 struct AimC0af8 : public C0af8
@@ -33,6 +39,9 @@ struct AimC0af8 : public C0af8
    bool sub_40df28();                 // 0x40df28 (68 B: a flag of the object at Vehicle +0xaf8 and a compare with the vehicle's +0xbc)
    bool sub_40df6c();                 // 0x40df6c (68 B: the twin)
 };
+// retail 0x4690b8 returns the vehicle'"'"'s ESNavMarker (esNavMarker_p.h, a private header that clashes with vehicle_p.h): a stand-in with what the reticle reads
+// (GUESS 0.2). ESNavMarker::sub_4885a8 is the real retail name (0x4885a8, esNavMarker.cpp); the class here only declares the call.
+struct AimNavMarker { char pad0[0xbc]; Point3F pos; char padc8[0x1f0 - 0xc8]; const char *name; };
 struct AimPing { char pad0[0x10]; int val10; };                   // the object +0x6c of the server manager (id 0x800), +0x10 a time in ms
 struct AimServer { char pad0[0x6c]; AimPing *ping; char pad70[0x9bc - 0x70]; int base9bc; };   // id 0x800 object: +0x6c, +0x9bc
 struct AimWeaponAim : public Weapon
@@ -185,8 +194,11 @@ void HudMtrAimReticle::onRender(GFXSurface *sfc, Point2I offset, const Box2I &up
 void HudMtrAimReticle::centre(Point2I *out)
 {
    Vehicle *v = vehicle();
-   Point3F a = v->aimBlock.a;
-   Point3F b = v->aimVec;
+   Point2I dummy;
+   const Point3F &ra = v->aimBlock.a;
+   const Point3F &rb = v->aimVec;
+   Point3F a = ra;
+   Point3F b = rb;
    float t = tan(v->sub_471734());
    if (t == 0.0f)
    {
@@ -202,7 +214,7 @@ void HudMtrAimReticle::centre(Point2I *out)
       out->set(extent.x >> 1, extent.y >> 1);
       return;
    }
-   float ang = atan2(h, (float)extent.x);
+   float ang = m_atan((float)extent.x, h);
    float t2 = tan(ang);
    if (t2 == 0.0f)
    {
@@ -514,31 +526,30 @@ void HudMtrAimReticle::drawContacts(GFXSurface *sfc, TS::Camera *cam)
    }
 }
 
-// 0x51d428 (GUESS 0.2: the arrow to the vehicle's navigation point: "nav point" with the distance "%s (%i m)", at the screen edge when the
-// point is outside the view)
+// 0x51d428 (GUESS 0.2: the arrow to the vehicle's navigation point: the marker's name (or "nav point") with the distance, "%s (%i m)", at the
+// screen edge when the point is outside the view). Written from the retail 1.000 decompile and asm (second pass, aimret2); the camera math
+// (the view edge direction, the rotation about the vehicle's up vector) is a literal transcription: the intent is a point on the view's edge
+// in the direction of the marker.
 void HudMtrAimReticle::drawNavPoint(GFXSurface *sfc, TS::Camera *cam, Point2I *offset)
 {
-   NavMarker *nm = vehicle()->sub_4690b8();
+   AimNavMarker *nm = reinterpret_cast<AimNavMarker *>(vehicle()->sub_4690b8());
    if (!nm)
       return;
-   int c2c = mode[hudMode].c2c;
-   int boxMin = mode[hudMode].boxMin;
    int c34 = mode[hudMode].c34;
    int c38 = mode[hudMode].c38;
    int c3c = mode[hudMode].c3c;
    float c40 = mode[hudMode].c40;
    int c44 = mode[hudMode].c44;
-   (void)c2c; (void)boxMin; (void)c34; (void)c38; (void)c3c; (void)c40; (void)c44;
-   sfc->setConstantAlpha(0.7f);
+   sfc->setAlphaSource(GFX_ALPHA_NONE);
    sfc->setFillMode(GFX_FILL_CONSTANT);
    sfc->setFillColor(0xf5);
-   Point3F world = vehicle()->getTransform().p;
-   world.z = c40 + world.z;
+   bool arrow = true;                       // retail local_31: false when the marker has to be pinned to a side
+   Point3F pt(nm->pos.x, nm->pos.y, c40 + nm->pos.z);
    Point3F eye = cam->getTCW().p;
    Point3F d;
-   d.x = world.x - eye.x;
-   d.y = world.y - eye.y;
-   d.z = world.z - eye.z;
+   d.x = pt.x - eye.x;
+   d.y = pt.y - eye.y;
+   d.z = pt.z - eye.z;
    int dist = (int)d.lenf();
    float lim = 0.75f * cam->getFarDist();
    if (lim < (float)dist)
@@ -547,14 +558,223 @@ void HudMtrAimReticle::drawNavPoint(GFXSurface *sfc, TS::Camera *cam, Point2I *o
       d.x = k * d.x;
       d.y = k * d.y;
       d.z = k * d.z;
-      world.x = d.x + eye.x;
-      world.y = d.y + eye.y;
-      world.z = d.z + eye.z;
+      pt.x = d.x + eye.x;
+      pt.y = d.y + eye.y;
+      pt.z = d.z + eye.z;
    }
-   char text[256];
-   sprintf(text, "%s (%i m)", "nav point", dist);
-   (void)text;
+   TS::TransformedVertex tv;
+   cam->transformProject(pt, &tv);
+   if (!(tv.fStatus & TS::TransformedVertex::Projected))
+   {
+      arrow = false;
+      const TMat3F &tcw = cam->getTCW();
+      Point3F right = *reinterpret_cast<const Point3F *>(&tcw.m[0][0]);
+      Point3F up = *reinterpret_cast<const Point3F *>(&tcw.m[2][0]);
+      Point3F fwd = *reinterpret_cast<const Point3F *>(&tcw.m[1][0]);
+      const RectF vp = cam->getWorldViewport();
+      const TMat3F &vt = vehicle()->getTransform();
+      Point3F vup = *reinterpret_cast<const Point3F *>(&vt.m[2][0]);     // the vehicle's up vector (+0xb0)
+      float side = m_dot(right, d);
+      float nearD = cam->getNearDist();
+      float half = (vp.upperL.x - vp.lowerR.x) * 0.495f;
+      Point3F edge;
+      edge.x = nearD * fwd.x;
+      edge.y = nearD * fwd.y;
+      edge.z = nearD * fwd.z;
+      Point3F lateral;
+      lateral.x = half * right.x;
+      lateral.y = half * right.y;
+      lateral.z = half * right.z;
+      if (side <= 0.0f)
+      {
+         edge.x = edge.x + lateral.x;
+         edge.y = edge.y + lateral.y;
+         edge.z = edge.z + lateral.z;
+      }
+      else
+      {
+         edge.x = edge.x - lateral.x;
+         edge.y = edge.y - lateral.y;
+         edge.z = edge.z - lateral.z;
+      }
+      float inv = 1.0f / edge.len();
+      edge.x = inv * edge.x;
+      edge.y = inv * edge.y;
+      edge.z = inv * edge.z;
+      Point3F e2 = edge;
+      float k2 = -m_dot(e2, vup);
+      e2.x = e2.x + k2 * vup.x;
+      e2.y = e2.y + k2 * vup.y;
+      e2.z = e2.z + k2 * vup.z;
+      inv = 1.0f / e2.len();
+      e2.x = inv * e2.x;
+      e2.y = inv * e2.y;
+      e2.z = inv * e2.z;
+      Point3F d2 = d;
+      float k3 = -m_dot(d2, vup);
+      d2.x = d2.x + k3 * vup.x;
+      d2.y = d2.y + k3 * vup.y;
+      d2.z = d2.z + k3 * vup.z;
+      inv = 1.0f / d2.len();
+      d2.x = inv * d2.x;
+      d2.y = inv * d2.y;
+      d2.z = inv * d2.z;
+      float cosA = m_dot(e2, d2);
+      if (cosA > 1.0f)
+         cosA = 1.0f;
+      else if (cosA < -1.0f)
+         cosA = -1.0f;
+      float ang = acos(cosA);
+      if (side < 0.0f)
+         ang = -ang;
+      AngAxisF aa(vup, ang);
+      RMat3F rm;
+      aa.makeMatrix(&rm);
+      Point3F r1, r2;
+      m_mul(edge, rm, &r1);
+      float a = m_dot(r1, d);
+      m_mul(up, rm, &r2);
+      float b = m_dot(r2, d);
+      Point3F q;
+      q.x = a * edge.x + b * up.x + eye.x;
+      q.y = a * edge.y + b * up.y + eye.y;
+      q.z = a * edge.z + b * up.z + eye.z;
+      cam->transformProject(q, &tv);
+      if (!(tv.fStatus & TS::TransformedVertex::Projected))
+      {
+         sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+         sfc->setConstantAlpha(0.7f);
+         return;
+      }
+   }
+   int px = (int)tv.fPoint.x;
+   int py = (int)tv.fPoint.y;
+   int sx = px;                             // retail local_28 (the x the marker is drawn at)
+   int sy = py;                             // local_2c
+   int top = py - c38;                      // local_24
+   char text[1024];
+   const char *label = nm->name;
+   if (!label || !*label)
+      label = "nav point";
+   sprintf(text, "%s (%i m)", label, dist);
+   Resource<GFXFont> &font = resourceSets[hudMode].res0;
+   int prod = font->getHeight() * mode[hudMode].c18;      // retail: two fields of the font record multiplied (as drawContacts)
+   int size = prod >> 16;
+   int hw = text ? (font->getStrWidth(text) >> 1) : 0;
+   int w = hw + c34;
+   int margin = aimMax(w, c44) + 4;
+   int half = prod >> 17;
+   int bottom = c38 + size + half;          // retail local_12c (unused)
+   (void)bottom;
+   Point2I tl = *offset;
+   Point2I br;
+   br.x = tl.x + extent.x;
+   br.y = tl.y + extent.y;
+   if (sy < half + tl.y)
+   {
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      return;
+   }
+   if (sx < tl.x + margin)
+   {
+      sx = margin + tl.x;
+      arrow = false;
+   }
+   else if (br.x - margin < sx)
+   {
+      sx = br.x - margin;
+      arrow = false;
+   }
+   bool showText = !(top < tl.y);
+   if (top < tl.y)
+      top = tl.y;
+   if (br.y - 1 < sy)
+      sy = br.y - 1;
+   Point3F v0, v1, v2, v3;
+   if (!arrow)
+   {
+      float ax, ay, by;
+      if (sx < br.x >> 1)
+      {
+         ax = (float)(sx - hw - 3);
+         ay = (float)(top - size);
+         by = (float)(top - half);
+         v2.x = ax - (float)c34;
+         v2.y = (ay + by) * 0.5f;
+         v1.y = by;
+      }
+      else
+      {
+         ax = (float)(sx + hw + 3);
+         ay = (float)(top - half);
+         by = (float)(top - size);
+         v2.x = (float)c34 + ax;
+         v2.y = (ay + by) * 0.5f;
+         v1.y = by;
+      }
+      v0.x = ax;
+      v0.y = ay;
+      v0.z = 1.0f;
+      v1.x = ax;
+      v1.z = 1.0f;
+      v2.z = 1.0f;
+      sfc->addVertex(&v0);
+      sfc->addVertex(&v1);
+      sfc->addVertex(&v2);
+      sfc->emitPoly();
+   }
+   else
+   {
+      int hb = c3c >> 1;
+      v0.x = (float)(sx - hb);
+      v0.y = (float)top;
+      v0.z = 1.0f;
+      v1.x = (float)c3c + v0.x;
+      v1.y = v0.y;
+      v1.z = 1.0f;
+      v2.x = (float)(hb + px);
+      v2.y = (float)sy;
+      v2.z = 1.0f;
+      v3.x = v2.x - (float)c3c;
+      v3.y = v2.y;
+      v3.z = 1.0f;
+      v0.y = v0.y;
+      sfc->addVertex(&v0);
+      sfc->addVertex(&v1);
+      sfc->addVertex(&v2);
+      sfc->emitPoly();
+      sfc->addVertex(&v2);
+      sfc->addVertex(&v3);
+      sfc->addVertex(&v0);
+      sfc->emitPoly();
+      v0.y = v2.y;
+      v1.y = v3.y;
+      v0.x = v0.x - 1.0f;
+      v1.x = 1.0f + v1.x;
+      v2.x = 1.0f + v2.x;
+      v2.y = 2.0f + v2.y;
+      v3.x = v3.x - 1.0f;
+      v3.y = 2.0f + v3.y;
+      sfc->addVertex(&v0);
+      sfc->addVertex(&v1);
+      sfc->addVertex(&v2);
+      sfc->emitPoly();
+      sfc->addVertex(&v2);
+      sfc->addVertex(&v3);
+      sfc->addVertex(&v0);
+      sfc->emitPoly();
+   }
    sfc->setAlphaSource(GFX_ALPHA_NONE);
+   if (showText)
+   {
+      Point2I tp;
+      tp.x = sx - hw;
+      tp.y = top - (size + half);
+      sfc->drawText_p(font, &tp, text);
+   }
+   reinterpret_cast<ESNavMarker *>(nm)->sub_4885a8(dist < 125);
+   sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
    sfc->setConstantAlpha(0.7f);
 }
 
@@ -738,6 +958,7 @@ void drawPulse(GFXSurface *sfc, Sensor::Blip *b, int unused, int y, int x, float
       k = 6 - k;
    size = (float)k + size;
    Point3F p0, p1, p2;
+   int *pu = &unused, *px = &x, *py = &y;
    p0.set((float)x - size, (float)y - size, 1.0f);
    p1.set((float)x + size, (float)y - size, 1.0f);
    p2.set((float)x, (float)y + size, 1.0f);

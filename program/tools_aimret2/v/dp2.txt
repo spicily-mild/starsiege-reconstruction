@@ -1,0 +1,15 @@
+@@ old
+   Point3F p0, p1, p2;
+   p0.set((float)x - size, (float)y - size, 1.0f);
+   p1.set((float)x + size, (float)y - size, 1.0f);
+   p2.set((float)x, (float)y + size, 1.0f);
+@@ implicit
+   Point3F p0, p1, p2;
+   p0.set(x - size, y - size, 1.0f);
+   p1.set(x + size, y - size, 1.0f);
+   p2.set(x, y + size, 1.0f);
+@@ fields
+   Point3F p0, p1, p2;
+   p0.x = x - size; p0.y = y - size; p0.z = 1.0f;
+   p1.x = x + size; p1.y = y - size; p1.z = 1.0f;
+   p2.x = x; p2.y = y + size; p2.z = 1.0f;

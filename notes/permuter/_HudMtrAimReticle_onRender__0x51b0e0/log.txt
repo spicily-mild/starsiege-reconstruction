@@ -1,0 +1,12 @@
+start _HudMtrAimReticle_onRender__0x51b0e0: exact False, same size False, -S 87.9%, raw 59.9%
+round 1: 61 candidates
+  better: swap_decls  exact False same size False -S 87.9 raw 60.6
+  better: hoist_decl  exact False same size False -S 88.0 raw 57.7
+  better: reverse_if  exact False same size False -S 92.8 raw 70.0
+  better: name_cond  exact False same size True -S 86.9 raw 53.4
+  better: name_cond  exact False same size True -S 87.1 raw 56.7
+round 2: 190 candidates
+  better: name_cond+swap_decls  exact False same size True -S 87.1 raw 57.4
+round 3: 185 candidates
+  better: name_cond+swap_decls+hoist_decl  exact False same size True -S 87.4 raw 58.6
+best: name_cond+swap_decls+hoist_decl -> exact False same size True -S 87.4 raw 58.6 (start -S 87.9 raw 59.9); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_HudMtrAimReticle_onRender__0x51b0e0/best.cpp.txt

@@ -1,0 +1,23 @@
+@@ old
+   Point2I dummy;
+   const Point3F &ra = v->aimBlock.a;
+   const Point3F &rb = v->aimVec;
+   Point3F a = ra;
+   Point3F b = rb;
+@@ orig
+   Point2I dummy;
+   Point3F a = v->aimBlock.a;
+   Point3F b = v->aimVec;
+@@ assign
+   Point2I dummy;
+   Point3F a, b;
+   a = v->aimBlock.a;
+   b = v->aimVec;
+@@ vptr
+   Point2I dummy;
+   Point3F a = *(Point3F *)&v->aimBlock;
+   Point3F b = *(Point3F *)&v->aimVec;
+@@ aftervec
+   Point2I dummy;
+   Point3F b = v->aimVec;
+   Point3F a = v->aimBlock.a;

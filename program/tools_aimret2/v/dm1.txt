@@ -1,0 +1,20 @@
+@@ old
+   TS::TransformedVertex tv;
+   cam->transformProject(*world, &tv);
+   if (tv.fStatus & TS::TransformedVertex::Projected)
+      return;
+   const TMat3F &toc = cam->getTOC();
+@@ stmt
+   TS::TransformedVertex tv;
+   cam->getTOC();
+   cam->transformProject(*world, &tv);
+   if (tv.fStatus & TS::TransformedVertex::Projected)
+      return;
+   const TMat3F &toc = cam->getTOC();
+@@ ref0
+   TS::TransformedVertex tv;
+   const TMat3F &toc0 = cam->getTOC();
+   cam->transformProject(*world, &tv);
+   if (tv.fStatus & TS::TransformedVertex::Projected)
+      return;
+   const TMat3F &toc = cam->getTOC();

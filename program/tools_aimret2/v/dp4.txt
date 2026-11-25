@@ -1,0 +1,7 @@
+@@ old
+   int *px = &x, *py = &y;
+@@ all3
+   int *pu = &unused, *px = &x, *py = &y;
+@@ uonly_after
+   int *px = &x, *py = &y;
+   int *pu = &unused;
