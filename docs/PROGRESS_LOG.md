@@ -4844,3 +4844,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   written (recon/program/code/simGuiHudRadar*.cpp, private header recon/include/simGuiHudRadar.h), 21 swapped in 7 parts (6,001 B;
   accept_run 100%, lead's check_state --full ALL CHECKS PASSED, 664 files, 54.231% bytes matching), 15 DIFF at the stop rule, ctor 88%
   (blockers.csv). New start 0x516e9c (drawTri). All method names are guesses (0.2). Stand-ins for Vehicle/Sensor members: W-020. Quirks C76.
+- 52nd: **S1 class run, HUD meters part 3 (matcher shields): the HudMtrShields file 0x519350-0x51aed8** (ctor with vtable 0x6de344 to the
+  9 Responder thunks + 252 B block 0x51addc-0x51aed8; data 0x6de304 statics, ".dtb .dtf .sae", "%0.0f%%", "70", "%0.0f" x2, RTTI 0x6de338).
+  20 functions written (recon/program/code/simGuiHudShields*.cpp, private header recon/include/simGuiHudShields.h), 18 exact, 16 swapped in 4 parts
+  (4,540 B; accept_run 100%; lead's check_state --full ALL CHECKS PASSED, 668 files, 54.394% bytes matching). makeLabels exact but its part p3 shifts
+  data 4 B (blockers.csv); tickHighlight and drawLabels at the stop rule. New start 0x519fc0 (tickHighlight). Names guesses (0.2). W-021, quirks C77.

@@ -632,7 +632,7 @@ addr,kind,confidence,evidence
 0x515b84,call_target,0.9,call at 0x51513e
 0x5169a8,call_target,0.9,call at 0x51821a
 0x516b84,call_target,0.9,call at 0x517d61
-0x516e9c,confirmed,1.0,@SimGui@HudMtrRadar@drawTri$qqrp10GFXSurfacepx7Point2F7Point
+0x516e9c,recon_reported,0.8,"push ebp prologue after float constants inside the 0x516d10 row; drawTri (guess 0.2), exact in simGuiHudRadar_p4 (matcher radar report 2026-11-25; retdis)"
 0x5196b8,data_ref,0.9,referenced from .data 0x6de460
 0x51a208,call_target,0.9,call at 0x51a27d
 0x51b644,call_target,0.9,call at 0x51b220
@@ -1494,4 +1494,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x516e9c,recon_reported,0.8,"push ebp prologue after float constants inside the 0x516d10 row; drawTri (guess 0.2), exact in simGuiHudRadar_p4 (matcher radar report 2026-11-25; retdis)"
+0x519fc0,recon_reported,0.8,"push ebx/esi/edi prologue after the 20 B constant pool 0x519fac-0x519fbf inside the 0x519cf0 row; tickHighlight (guess 0.2), DIFF draft in simGuiHudShields.cpp (matcher shields report 2026-11-25; retdis)"

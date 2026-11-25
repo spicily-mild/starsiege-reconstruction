@@ -682,3 +682,7 @@ recon/program/code/simGuiHudRadar_p4.cpp 516b84
 recon/program/code/simGuiHudRadar_p5.cpp 5176e4
 recon/program/code/simGuiHudRadar_p6.cpp 51826c
 recon/program/code/simGuiHudRadar_p7.cpp 518598
+recon/program/code/simGuiHudShields_p1.cpp 5195d8 6de304
+recon/program/code/simGuiHudShields_p2.cpp 51a0d0
+recon/program/code/simGuiHudShields_p4.cpp 51a98c
+recon/program/code/simGuiHudShields_p5.cpp 51ac84

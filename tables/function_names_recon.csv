@@ -1427,3 +1427,20 @@ addr,name,confidence,evidence
 0x5182c0,SimGui::HudMtrRadar::inspectWrite,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
 0x518310,SimGui::HudMtrRadar::onAdd,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
 0x518650,SimGui::drawTicks,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x519350,SimGui::HudMtrShields::HudMtrShields,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x5195d8,SimGui::HudMtrShields::toScreen,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519704,SimGui::HudMtrShields::makeTri,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519900,SimGui::HudMtrShields::makeTables,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519a24,SimGui::HudMtrShields::drawCentre,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519b88,SimGui::HudMtrShields::drawEdge,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519cf0,SimGui::HudMtrShields::drawGauge,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x519fc0,SimGui::HudMtrShields::tickHighlight,20,"draft, not exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use"
+0x51a0d0,SimGui::HudMtrShields::drawNeedle,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51a208,SimGui::roundNearest,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51a258,SimGui::HudMtrShields::makeShade,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51a4e8,SimGui::HudMtrShields::makeLabels,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51a884,SimGui::HudMtrShields::drawLabels,20,"draft, not exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use"
+0x51a99c,SimGui::HudMtrShields::onRender,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51ac84,SimGui::HudMtrShields::inspectRead,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51aca8,SimGui::HudMtrShields::inspectWrite,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51acb0,SimGui::HudMtrShields::onAdd,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
