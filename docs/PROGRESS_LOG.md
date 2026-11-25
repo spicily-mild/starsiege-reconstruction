@@ -4691,3 +4691,6 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   it was. onDialogPush is now p4 (0x52bdb4, literals 0x6e0049-0x6e0076, start and end mid-dword): borrow_data_edges widened it to
   0x6e0048 (b'\x00' before, b'\x00$I' after) and it matched. No toolchain change was needed; blockers row removed. Left in the file:
   onDialogPop 0x52bebc (register choice, at its stop rule).
+- **2026-11-25, 48th session: W-006 resolved (no byte change; check_state --full ALL CHECKS PASSED, 650 files, 53.636%).** New private
+  copy `recon/include/simBase.h` (Tribes `darkstar/Sim/inc/simBase.h` plus one line): `friend class SSTimerSet;` in SimObject, so
+  SSTimerSet::removeObject (0x46190c) reads `obj->deleteNotifyList` instead of a raw +0x14 cast. The friend form is a guess (0.5).
