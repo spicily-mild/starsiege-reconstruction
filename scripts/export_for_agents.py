@@ -73,6 +73,7 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 and 6 cabinets (A-010: v6, MD5 checked, loose-file entries skipped; A-011: header-only cabinets counted, not run off the end)'),
  ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images (A-010: 512-byte logical blocks; A-011: UCS-2 names in the primary tree)'),
  ('archive', 'scripts/szdd.py', 'A-010: expands Microsoft SZDD .DL_/.EX_ files'), ('archive', 'scripts/vol_hash.py', 'A-009: member and volume sha256 of every Darkstar volume under a folder'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
+ ('archive', 'scripts/wise_scan.py', 'A-012: read-only Wise installer scanner (members CRC-checked, named from the script)'), ('archive', 'tables/wise_tribes_fullgame.csv', 'A-012: the 1786 members of tribes_fullgame.exe with sha256 and install path'),
  ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
  ('archive', 'docs/NAMES_WANTED.md', 'R-050, the missing names (the owner: your primary goal; he confirms it himself): what is wanted with exact file names, ranked leads, how to check a find'),

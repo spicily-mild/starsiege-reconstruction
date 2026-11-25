@@ -183,6 +183,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `vol_hash.py`: Index every Darkstar volume (PVOL / ' VOL') under a folder, with sha256 per member and per volume; read-only.
 - `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py).
 - `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
+- `wise_scan.py`: Read-only scanner for Wise installers (archive request A-012, 2026-11-25).
 - `work_coverage.py`: Audit of the work lists
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
 - `xt_pins.py`: Type-descriptor pins from the RTTI table
