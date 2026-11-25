@@ -217,6 +217,7 @@ addr,kind,confidence,evidence
 0x458338,data_ref,0.9,referenced from .data 0x6ba764
 0x4585b4,data_ref,0.9,referenced from .data 0x6eb16c
 0x458644,data_ref,0.9,referenced from .data 0x7154b4
+0x458864,recon_reported,0.8,"retail bytes: ret + nop padding at 0x458861, prologue at 0x458864; second OneShotScoper ctor (SimDebrisCloud overload, oneShotScoper.cpp); 2026-11-25"
 0x4589ec,data_ref,0.9,referenced from .data 0x6baa98
 0x458e00,data_ref,0.9,referenced from .data 0x6ba924
 0x4592f4,confirmed,1.0,@ActionCoordinator@clearRespawn$qqrv

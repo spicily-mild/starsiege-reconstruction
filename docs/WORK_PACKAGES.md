@@ -219,9 +219,10 @@ them, not only when cheap work is asked for. Mark new items when found.
   method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
 - **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
   "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
-- **Three recon names with no table row** (2026-11-25): `apply_recon_names.py` applies 1389 of 1392; 0x430df8 Tank::getEyeTransform,
-  0x458864 OneShotScoper::OneShotScoper, 0x4070d4 SimCameraOrbit::onSimCameraOrbitEvent have no row in function_names_retail.csv (a
-  function start the split missed, or a wrong address): check each with `find_in_retail.py`, fix the address or add the row.
+- ~~**Three recon names with no table row**~~ done 2026-11-25 (retail bytes by `retdis.py`): getEyeTransform and onSimCameraOrbitEvent start
+  4 B earlier (0x430df4, 0x4070d0: the recon addresses were wrong, fixed in function_names_recon.csv and tank_p2g.cpp; a stale draft row
+  of 0x430df4 dropped); 0x458864 is a real start the split missed (row 0x458824 covered both 64 B constructors): `function_starts_extra.csv`
+  row (recon_reported). Now 1391 of 1391 applied.
 
 ## 4. Noted, not packaged
 | item | what | when |

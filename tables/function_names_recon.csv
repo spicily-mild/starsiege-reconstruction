@@ -348,7 +348,6 @@ addr,name,confidence,evidence
 0x430918,Tank::updateAimVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x430940,Tank::setAimFromVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x4309c0,Tank::getEyePosition,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use"
-0x430df8,Tank::getEyeTransform,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use"
 0x4324f0,Tank::vfunc58,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x43296c,Tank::vfunc59,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x432a30,Tank::getMountPosition,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
@@ -944,7 +943,7 @@ addr,name,confidence,evidence
 0x4055c8,SimCameraOrbit::onSimObjectTransformQuery,30,exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use
 0x4055e0,clampSymmetric,30,exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use
 0x406a30,SimCameraOrbit::terrainHeight,30,exact recon (recon/program/code/simCameraOrbit_p6.cpp); guess from retail use
-0x4070d4,SimCameraOrbit::onSimCameraOrbitEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x4070d0,SimCameraOrbit::onSimCameraOrbitEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
 0x407264,SimCameraOrbitEvent::getClass,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
 0x40726c,SimCameraOrbitEvent::SimCameraOrbitEvent,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
 0x4072b8,SimCameraOrbitEvent::pack,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use

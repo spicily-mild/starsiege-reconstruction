@@ -155,7 +155,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x406cc0,628,,,,0x407178,callee of 0x4052a4 [same-size],
 0x406f34,4,,,,0x4073ec,gap [size 4/4],
 0x406f38,408,,,,0x4073f0,strings,
-0x4070d0,404,,,,0x407588,strings,
+0x4070d0,404,SimCameraOrbit::onSimCameraOrbitEvent,recon:draft; not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,20,0x407588,strings,
 0x407264,8,SimCameraOrbitEvent::getClass,recon:exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,30,0x40771c,vtable SimCameraOrbitEvent#5 [same-size],SimCameraOrbitEvent#5
 0x40726c,76,SimCameraOrbitEvent::SimCameraOrbitEvent,recon:exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,30,0x407724,gap [size 76/76],
 0x4072b8,144,SimCameraOrbitEvent::pack,recon:exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use,30,0x407770,vtable SimCameraOrbitEvent#6 [same-size],SimCameraOrbitEvent#6
@@ -1368,7 +1368,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4585b4,144,,start:status,,,,
 0x458644,356,,start:status,,,,
 0x4587a8,124,,start:status,,,,
-0x458824,128,OneShotScoper::OneShotScoper,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,,,
+0x458824,64,OneShotScoper::OneShotScoper,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,,,
+0x458864,64,OneShotScoper::OneShotScoper,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,,,
 0x4588a4,76,OneShotScoper::~OneShotScoper,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,0x45b068,vtable OneShotScoper#7 [same-size],OneShotScoper#7
 0x4588f0,24,OneShotScoper::processEvent,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,0x45b0b4,vtable OneShotScoper#8 [same-size],OneShotScoper#8
 0x458908,8,OneShotScoper::processQuery,recon:exact recon (recon/program/code/oneShotScoper.cpp); guess from retail use,30,0x45b0cc,vtable OneShotScoper#9 [same-size],OneShotScoper#9
