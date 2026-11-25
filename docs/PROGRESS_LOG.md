@@ -4798,3 +4798,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   row); names_export, names_census, fork_names --survey read class only, end_markers drops false tpids (end hints after it: >= 2
   descriptors last in 31 of 50 blocks); names_missing_classes.csv re-made (1,210 rows; 61 junk names gone, 21 rows moved by work since)
   and the exchange set re-exported (98 files, 0 refused).
+- 51st: W-009 resolved: the TerrainView stand-in in the StaticShape lighting probe was SimTerrain::getGridFile() (recon/include/simTerrain.h
+  already had gridFile at +0x580); ALL CHECKS PASSED, 53.636% unchanged. W-010, W-011, W-017 (five left) wait on files not written yet;
+  W-016 (second "" in preRender) has no Tribes form to compare (Tribes' IRC delegate has no preRender).

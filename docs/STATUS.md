@@ -8,7 +8,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 649 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 00:49, 650 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-25 02:14, 650 swapped files): PASS, identical outside .reloc
 - from source: 650 files: 1487116 B = 53.60% of game code, 211269 B = 50.44% of game data from source
 - status table: functions: functional 68, lib 701, matching 8441, unstarted 5679
 - status table: BYTES matching: 1488012 of 2774280 reconstructable (53.636%); libraries (linked from the original .lib) 54008 B excluded
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; raise only on new corruption):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** the open workarounds (workarounds.csv: W-009..W-011, W-016, W-017; W-014 and W-015 done 50th) or item 1a. A next multi-agent run only on the owner's words in that session.
+**START HERE:** the open workarounds (workarounds.csv: W-010, W-011 (wait on unwritten files), W-016, W-017; W-009 done 51st) or item 1a. A next multi-agent run only on the owner's words in that session.
 New queue run (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB, no RTTI class (`tables/file_runs.csv`); FearDynamicDataPlugin's last 776 B wait on readObject (blockers.csv). Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
