@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 52nd session: 657 files, 54.014% bytes matching, check_state --full ALL CHECKS PASSED after W-019: HudMtrCtrl onAdd/inspectWrite/write in, simGuiHud.h merged.)**
+**State (2026-11-25, 52nd session: 664 files, 54.231% bytes matching, check_state --full ALL CHECKS PASSED after the HudMtrRadar run.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c) and `tables/placeholder_names.csv` (7d: a `// was X` comment at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command:
 `python3 -I scripts/session_start.py`.
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 `status_update.py` prints the context: OVER (150k) means tell the owner a `/clear` pays, short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 656 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 08:54, 657 swapped files): PASS, identical outside .reloc
-- from source: 657 files: 1497596 B = 53.98% of game code, 212525 B = 50.74% of game data from source
-- status table: functions: functional 68, lib 701, matching 8559, unstarted 5585
-- status table: BYTES matching: 1498500 of 2774280 reconstructable (54.014%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 663 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-25 09:52, 664 swapped files): PASS, identical outside .reloc
+- from source: 664 files: 1503597 B = 54.20% of game code, 212557 B = 50.75% of game data from source
+- status table: functions: functional 68, lib 701, matching 8579, unstarted 5565
+- status table: BYTES matching: 1504512 of 2774280 reconstructable (54.231%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-25): recon files 296 functions, 74218 B; twins (same shape) 56 functions, 2536 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -37,7 +37,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 (cut with P = L); simCameraOrbi
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
-   HUD meters: base done, W-019 resolved (52nd); next Radar 0x5148cc.
+   HUD meters: base, Radar done (52nd); next Shields 0x519350, AimReticle 0x51aed8.
    Order (owner, 2026-11-24): the corrected queue (`class_queue.py`); check the "Redbook" label first. GuiIRCListBox waits on onRender, ActionCoordinator's
    middle on a `VehicleCreateRequestEvent` ctor in `PlayerManager.h` (headers). Later or blocked: Herc float file 0x49c4c4-0x4a1bfc; TD block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv`. From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Vehicle manager reloads: find what puts

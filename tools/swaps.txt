@@ -675,3 +675,10 @@ recon/program/code/simGuiHudMtr_p2.cpp 513c14
 recon/program/code/simGuiHudMtr_p3.cpp 513e00
 recon/program/code/simGuiHudMtr_p4.cpp 513f30
 recon/program/code/simGuiHudMtr_p6.cpp 514480
+recon/program/code/simGuiHudRadar_p1.cpp 514d70 6de128
+recon/program/code/simGuiHudRadar_p2.cpp 5157ac
+recon/program/code/simGuiHudRadar_p3.cpp 515fec
+recon/program/code/simGuiHudRadar_p4.cpp 516b84
+recon/program/code/simGuiHudRadar_p5.cpp 5176e4
+recon/program/code/simGuiHudRadar_p6.cpp 51826c
+recon/program/code/simGuiHudRadar_p7.cpp 518598

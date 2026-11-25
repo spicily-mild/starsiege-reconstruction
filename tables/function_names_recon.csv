@@ -1401,3 +1401,29 @@ addr,name,confidence,evidence
 0x514480,SimGui::HudMtrCtrl::inspectWrite,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
 0x5145a4,SimGui::HudMtrCtrl::write,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
 0x514610,SimGui::HudMtrCtrl::read,30,exact recon (recon/program/code/simGuiHudMtrCtrl.cpp); guess from retail use
+0x5148cc,SimGui::HudMtrRadar::HudMtrRadar,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x514d70,SimGui::HudMtrRadar::toScreen,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x514ebc,SimGui::HudMtrRadar::drawCentre,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x514fe4,SimGui::HudMtrRadar::drawEdge,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x515114,SimGui::HudMtrRadar::makeTables,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x51514c,SimGui::HudMtrRadar::makeTri,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x51534c,SimGui::HudMtrRadar::makeSegTri,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x515578,SimGui::HudMtrRadar::makeSegLine,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x515694,SimGui::HudMtrRadar::makeRing,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x5157ac,SimGui::HudMtrRadar::makeSweep,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x515a6c,SimGui::HudMtrRadar::makeArc,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x515b84,SimGui::HudMtrRadar::makeBars,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x515c80,SimGui::HudMtrRadar::makeGauge,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x515d70,SimGui::HudMtrRadar::makeWedge,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x51607c,SimGui::HudMtrRadar::drawWedge,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x516150,SimGui::HudMtrRadar::drawNeedle,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x5162ac,SimGui::HudMtrRadar::drawSweep,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x516b84,SimGui::HudMtrRadar::drawBars,30,exact recon (recon/program/code/simGuiHudRadar_p4.cpp); guess from retail use
+0x516d10,SimGui::HudMtrRadar::drawGauge,30,exact recon (recon/program/code/simGuiHudRadar_p4.cpp); guess from retail use
+0x516e9c,SimGui::HudMtrRadar::drawTri,30,exact recon (recon/program/code/simGuiHudRadar_p4.cpp); guess from retail use
+0x5176e4,SimGui::HudMtrRadar::recolour,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x517874,SimGui::HudMtrRadar::onRender,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x51826c,SimGui::HudMtrRadar::inspectRead,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x5182c0,SimGui::HudMtrRadar::inspectWrite,30,exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use
+0x518310,SimGui::HudMtrRadar::onAdd,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"
+0x518650,SimGui::drawTicks,20,"draft, not exact recon (recon/program/code/simGuiHudRadar.cpp); guess from retail use"

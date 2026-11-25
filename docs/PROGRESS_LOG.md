@@ -4839,3 +4839,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (tables/placeholder_names.csv). HudMtrCtrl::onAdd, inspectWrite and write swapped: parts re-cut p4 0x513f30-0x514480 (p5 folded in),
   p6 0x514480-0x5146a4; 21 functions in 5 parts, 2,856 B. check_state --full ALL CHECKS PASSED, 657 files, 54.014% bytes matching;
   name_conflicts 0 UNRESOLVED, no HUD TWO-NAMES left.
+- 52nd: **S1 class run, HUD meters part 2 (matcher radar): the HudMtrRadar file 0x5148cc-0x519350** (ctor with vtable 0x6de170 to the
+  9 Responder thunks + 252 B block 0x519214-0x519350; data 0x6de128 statics, ".dtb .dtf .sae", format strings, RTTI, vtable). 36 functions
+  written (recon/program/code/simGuiHudRadar*.cpp, private header recon/include/simGuiHudRadar.h), 21 swapped in 7 parts (6,001 B;
+  accept_run 100%, lead's check_state --full ALL CHECKS PASSED, 664 files, 54.231% bytes matching), 15 DIFF at the stop rule, ctor 88%
+  (blockers.csv). New start 0x516e9c (drawTri). All method names are guesses (0.2). Stand-ins for Vehicle/Sensor members: W-020. Quirks C76.

@@ -292,6 +292,13 @@ recon/program/code/simGuiHudMtr_p2.cpp,simGuiHudMtr_p2.obj,0x513c14,0x513db0,,,1
 recon/program/code/simGuiHudMtr_p3.cpp,simGuiHudMtr_p3.obj,0x513e00,0x513e70,,,1
 recon/program/code/simGuiHudMtr_p4.cpp,simGuiHudMtr_p4.obj,0x513f30,0x514480,,,1
 recon/program/code/simGuiHudMtr_p6.cpp,simGuiHudMtr_p6.obj,0x514480,0x514680,0x6ddf68,0x6ddf88,1
+recon/program/code/simGuiHudRadar_p1.cpp,simGuiHudRadar_p1.obj,0x514d70,0x515694,0x6de128,0x6de148,1
+recon/program/code/simGuiHudRadar_p2.cpp,simGuiHudRadar_p2.obj,0x5157ac,0x515a6c,,,1
+recon/program/code/simGuiHudRadar_p3.cpp,simGuiHudRadar_p3.obj,0x515fec,0x5162ac,,,1
+recon/program/code/simGuiHudRadar_p4.cpp,simGuiHudRadar_p4.obj,0x516b84,0x517170,,,1
+recon/program/code/simGuiHudRadar_p5.cpp,simGuiHudRadar_p5.obj,0x5176e4,0x517874,,,1
+recon/program/code/simGuiHudRadar_p6.cpp,simGuiHudRadar_p6.obj,0x51826c,0x518310,,,1
+recon/program/code/simGuiHudRadar_p7.cpp,simGuiHudRadar_p7.obj,0x518598,0x518650,,,1
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp,HudMtrAimReticle_51f820.obj,0x51f820,0x51f84c,,,1
 recon/program/code/simGuiHud_p2.cpp,simGuiHud_p2.obj,0x51fd50,0x51fd94,,,1
 recon/program/code/simGuiHud_p3.cpp,simGuiHud_p3.obj,0x522b1c,0x522b68,,,1
