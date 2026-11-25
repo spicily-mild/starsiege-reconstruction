@@ -1,4 +1,4 @@
-// Reconstruction (retail 1.000), Starsiege-only, PART 3 of dlgIRCChat.cpp (retail 0x52b71c-0x52bebc: onMessage and onDialogPush; literals 0x6dff04-0x6e0076, ends MID-DWORD (blocked: see PROGRESS)). The whole file's notes: dlgIRCChat.cpp; layout: recon/include/dlgIRCChat_p.h.
+// Reconstruction (retail 1.000), Starsiege-only, PART 3 of dlgIRCChat.cpp (retail 0x52b71c-0x52bdb4: onMessage; literals 0x6dff04-0x6e0049). onDialogPush is part 4 (its literals start and end mid-dword). The whole file's notes: dlgIRCChat.cpp; layout: recon/include/dlgIRCChat_p.h.
 #include <windows.h>
 #include "simAction.h"
 #include "dlgIRCChat_p.h"
