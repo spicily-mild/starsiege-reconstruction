@@ -22,6 +22,10 @@ Why the check matters: port_file.py/parallel_wrap.py print `x2`/`x3`/`x30364` an
 times in retail (Herc/Tank/Flyer twins, getClass stubs, a 1-byte ret), and a status row longer than the function (a second start
 inside it) makes a plain funcdiff show a false difference (Herc::addForce 88 B in a 104-B row), as do float constants after a function
 (disassembled as code: stepIfDue read 96.4%). Raw bytes at the address the swaps line gives, fixups masked, settle all three. The relink (`tools/check_state --full`) remains the proof.
+Cross-check (2026-11-25): an added line that is not among the fenced swaps lines of the agent's report (recon/notes/reports/NAME_*.md),
+or that another copy work/NAME/swaps_*.txt lacks, prints WARNING: the shields run's swaps.txt held a part that had failed the agent's
+gate by a data shift (every function 100% here). Scored on the three runs of that day with --since: shields 1 warning (the failing p3),
+aimret 0, radar "cannot be cross-checked" (its report gives the lines inline). A warning does not stop --merge: read it first.
 Lines of the agent's copy that differ from tools/swaps.txt without being additions (a stale copy: parked/unparked lines) are
 listed and never merged.
 GATE (2026-11-21, two rounds): the 34 parts added on 2026-11-20/21 (six agent runs; all swapped, relink passing), re-checked with
@@ -45,6 +49,21 @@ def check(name):
     added = [l for l in mine if active(l) and l not in curset and l.split()[0] not in curfiles]
     other = [l for l in mine if l not in curset and l not in added]
     for l in other: print('NOT MERGED (differs from tools/swaps.txt, not an addition; a stale copy?): %s' % l[:110])
+    # 2026-11-25 (shields run): the agent's swaps.txt still held a line that had failed its gate (the passing copy was swaps_a.txt);
+    # every function of it read 100% here, because the fault was a data shift only the relink sees. Cross-check with the report.
+    reps = sorted(glob.glob('recon/notes/reports/%s_*.md' % name), key=os.path.getmtime)
+    if reps and added:
+        fenced = set(); inside = False
+        for l in lines(reps[-1]):
+            if l.lstrip().startswith('```'): inside = not inside
+            elif inside and l.strip().startswith('recon/'): fenced.add(' '.join(l.split()))
+        if not fenced: print('note: %s gives no swaps lines in a fenced block: the added lines cannot be cross-checked with it' % reps[-1])
+        for l in added:
+            if fenced and ' '.join(l.split()) not in fenced:
+                print('WARNING not among the swaps lines of %s (a line that failed the agent\'s gate? check before --merge): %s' % (reps[-1], l[:100]))
+    for alt in sorted(glob.glob('work/%s/swaps_*.txt' % name)):
+        miss = [l for l in added if l not in set(lines(alt))]
+        if miss: print('WARNING %s (another swaps copy of the agent) lacks %d of the added lines: %s' % (alt, len(miss), '; '.join(os.path.basename(m.split()[0]) for m in miss)))
     ok = True; nfun = nbytes = 0
     for l in added:
         src, addr = l.split()[0], int(l.split()[1], 16); stem = os.path.basename(src).rsplit('.', 1)[0]

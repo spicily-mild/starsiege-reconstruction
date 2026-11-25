@@ -23,6 +23,9 @@ confidence until a string, a script or a patch note confirms it.
    classes the RTTI does not. Its "Game evidence" section (since 2026-11-22) lists, for those commands, what the lab saw the
    running game do (return values, server ends, messages; `tables/from_lab_engine_facts.csv`) and the 1.000 sweep answers
    unknown / crash / hung: behaviour to explain from the code, not to work out again; a run that is missing is asked of the lab.
+   A class inside a merged run (`class:A+B+C`, the HUD meters; since 2026-11-25): `make_brief.py CLASS` takes the range from
+   `file_bounds.py CLASS` (line `class range`: first vtable user to the GUI file-end marker, 4 of 4 right; without a marker only a lower
+   bound, then give START END). The brief's range IS the file there; say so in the agent prompt.
 2a0. **Every decision starts from our sources (owner, 2026-11-25; CLAUDE.md):** `python3 -I scripts/sources.py WORD [WORD2]` for each
    class, member, callee and signature the file needs, BEFORE writing a declaration, a stand-in, a cast or a raw offset: recon/include
    and the matched recon code, Tribes, forks, Tribes 2, the June 1999 debug build, the tables, side by side. A class already in
@@ -93,17 +96,24 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
    `recon_reported` row), quirk rows from the report's compiler notes, a `tables/blockers.csv` row for the largest exact run that
    could not go in, the log entry, STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
    its sibling's address too: for twins only the relink proves the place.
+3a. **Size the run (2026-11-25).** One agent finishes a file of about 7 KB (Shields: 20 functions written, 16 in, 4.5 KB). A 19 KB file
+   (AimReticle) came back with 3 functions in (1.7 KB) and 9 first drafts: for a file over about 10 KB, or with functions over 2 KB, plan
+   two agents from the start (run 1: the ctor, the layout and every function under 1.5 KB; run 2, fresh: the large ones, with run 1's
+   report as its brief) and name the order of the functions in the prompt. Functions reported NOT WORKED are not at the stop rule:
+   they go to a fresh agent; rule 4 below is for DIFF at the stop rule only.
+   Before `--merge`: read accept_run's WARNING lines (a line the report does not list), and treat an "overlaps <Class>_<addr>.obj"
+   blocker as "already in the relink by a twin file" (`grep -i ADDR tools/swaps.txt`).
 4. **No second pass by the agent on functions at the stop rule** (Weapon: +644 B for a whole pass). The lead takes ONE look at
    the function that blocks the most exact bytes (`tables/blockers.csv`), `funcdiff -s` then `--slots` first: compactSlots fell to
    the frame layout in three variant runs.
 Vehicle classes (Tank, Herc; expect the same of Flyer and Drone) are THREE files each: A sim/events ending with a static
 ctor/dtor pair, type descriptors and four inline virtuals; B eye/camera/mount starting with an Axis/Timer helper-set copy; C net and
 persist ending with the TaggedClass block. A block of type descriptors ends a file in 62% of cases only (`file_bounds.py` end hints).
-File-end markers seen (use them for bounds): a GUI class ends with nine 8-byte Responder thunks and a 252-byte block; a file's
+File-end markers seen (use them for bounds): a GUI class ends with eight or nine 8-byte Responder thunks and a 252-byte block (`file_bounds.py CLASS` finds it); a file's
 template instances (Vector<T> dtor/ctor/resize triples of 48/28/152 B), its static constructor/destructor pair and its type
 descriptors come last; a plugin's commands (`Script evidence`) mark its file; a function called from only one place outside the
 range belongs to the caller's file. Yields on 2026-11-20/21 (vehicle classes, per agent run): Herc head 0.9 KB, Tank head 2.4, Tank B 1.8, Tank C tail 2.5, Tank C
-head 0.6, Herc tail 3.4 KB (the tails and the runs with a matched sibling yield most). Yields the day before: SaveGame 7.7 KB, Weapon 3.2 KB in two
+head 0.6, Herc tail 3.4 KB (the tails and the runs with a matched sibling yield most). HUD meter files (2026-11-25): Radar 6.0 KB of 19 KB, Shields 4.5 of 7.0, AimReticle 1.7 of 19.4 on the first pass. Yields the day before: SaveGame 7.7 KB, Weapon 3.2 KB in two
 runs, HUD 2.8 + 0.5 + 4.1 KB, Vehicle orders 2.5 KB, InputConfig 3.2 KB (after a delinker rule); about a third of the bytes
 written went in on the first pass, the rest waits in `tables/blockers.csv` and the second tier.
 

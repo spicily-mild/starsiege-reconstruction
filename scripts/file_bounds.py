@@ -4,6 +4,7 @@ Made 2026-11-20 (eighteenth session) because a class run of tables/match_status.
 0x4f7950-0x4f9f54, the file was 0x4f7804-0x4fa8c4 (ctor before the run, a second class and template functions after it).
 
 usage (repo root): python3 -I scripts/file_bounds.py CLASS | START END              evidence for one class run or address range
+                   python3 -I scripts/file_bounds.py --eval-class [-v]                  score the `class range` rule (see below)
                    python3 -I scripts/file_bounds.py --eval [--skip N] [--tol N] [-v]   score the range rule on the swapped files
 Evidence (retail 1.000 only, no disassembly: the exe's .reloc table gives every absolute reference of the code):
   window        the nearest swapped files below and above (tables/split_verified.csv), at most 256 KB each side;
@@ -21,7 +22,13 @@ method of PROGRESS_LOG sixteenth session (4)) and are proven only by a swap. A v
 --tol N lets N references disagree per boundary (fewer too-wide results, more too-narrow ones).
 END HINTS (2026-11-20, scripts/probes/end_markers.py on 284 whole swapped files): a block of >= 2 RTTI type descriptors with no
 function between them is the last item of its file in 30 of 48 (62%); a single descriptor in 140 of 388; INIT/EXIT records in
-6 of 71 and 8 of 53. Missed the gate for a hard cut (two rounds), so they are only printed as `end hint` lines."""
+6 of 71 and 8 of 53. Missed the gate for a hard cut (two rounds), so they are only printed as `end hint` lines.
+CLASS INSIDE A MERGED RUN (2026-11-25; `class range` line, class_range()): a class that starts no class run (`class:A+B+C`, the HUD
+meters) gets lo = the first function that references its vtable and hi = the end of the next GUI file-end marker (>= 6 contiguous
+8-byte Responder thunks, then a 252-byte block) when no other class's first constructor lies before that marker; otherwise only the
+lower bound first-to-last vtable user. Gate (`--eval-class`, 155 classes whose first vtable user starts a known file): round 1 (any
+marker within 64 KB) 4 of 10 marker ends right; round 2 (the other-constructor test) 4 of 4 right, 0 wrong (HudMtrCtrl, Radar, Shields,
+AimReticle: the files decided by hand that week); the other 151 get the lower bound, which is not an end. make_brief.py uses it."""
 import bisect, csv, os, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = ROOT + '/data/builds/Starsiege_1000_retail.exe'
@@ -74,6 +81,31 @@ def secof(t):
 tcount = {}                                                # target -> (lowest, highest) referencing site: a wide spread = a shared global
 for s_, t_ in refs:
     x = tcount.get(t_); tcount[t_] = (s_, s_) if x is None else (min(x[0], s_), max(x[1], s_))
+msr = sorted((int(r['addr'], 16), int(r['size'] or 0)) for r in ms); msa = [a for a, _ in msr]
+def first_use(_c={}):
+    """{class: start of the first function that references one of its vtables} (its first constructor), made once."""
+    if not _c:
+        for s_, t_ in refs:
+            n = vt_of(t_)
+            if n: _c[n] = min(_c.get(n, s_), fstart(s_))
+    return _c
+def class_range(c, far=0x10000):
+    """(lo, hi, how) for a class that starts no class run (it sits inside a merged run `class:A+B+C`): lo = the first function that
+    references its vtable (the first constructor), hi = the end of the next GUI file-end marker (six or more contiguous 8-byte
+    Responder thunks, then a 252-byte block) when one ends within `far` of lo, else the end of the last function that references the vtable."""
+    mine = [(a, b) for a, b, n in vts if n == c]
+    us = sorted(set(fstart(s_) for s_, t_ in refs if any(a <= t_ < b for a, b in mine)))
+    if not us: return None, None, 'no function references a vtable of %s' % c
+    i = bisect.bisect_left(msa, us[0])
+    while i < len(msr) and msr[i][0] < us[0] + far:        # a 252 B row straight after >= 6 contiguous 8 B rows (8 or 9 thunks seen)
+        k = 0
+        while msr[i][1] == 252 and i - k - 1 >= 0 and msr[i - k - 1] == (msr[i][0] - 8 * (k + 1), 8): k += 1
+        if k >= 6:
+            other = sorted(n for n, a in first_use().items() if n != c and us[0] < a < msr[i][0] + 252)
+            if other: return us[0], fnext(us[-1]), 'first to last vtable user (a lower bound: the next GUI file-end marker %#x is past the first constructor of %s)' % (msr[i][0], other[0])
+            return us[0], msr[i][0] + 252, 'first vtable user to the GUI file-end marker (%d thunks %#x, 252 B block %#x)' % (k, msr[i - k][0], msr[i][0])
+        i += 1
+    return us[0], fnext(us[-1]), 'first to last vtable user (no GUI file-end marker within %d KB: a lower bound)' % (far >> 10)
 SPAN = 0x40000                                             # the window is cut to this much code each side of the core
 def estimate(lo, hi, known, tol=0):
     """known: verified files usable as the window. A cut (file boundary) at a function start c is possible only if the references
@@ -132,16 +164,37 @@ if '--eval' in sys.argv:
         if '-v' in sys.argv:
             for v, e, ok, ex in l[:8]: print('      %s truth %#x-%#x sure %#x-%#x may %#x-%#x' % (os.path.basename(v[4]), v[0], v[1], e['lo'], e['hi'], e['mlo'], e['mhi']))
     sys.exit()
+if '--eval-class' in sys.argv:                             # score class_range on every class whose first vtable user starts a known file
+    truth = {}
+    for r in rows('tables/class_runs.csv'):                # whole 1999 files decided by a class run (the retail_range column)
+        m_ = r['retail_range'].split('-')
+        if len(m_) == 2 and ' file' in r['file']: truth[int(m_[0], 16)] = (int(m_[1], 16), r['file'])
+    for v in ver:
+        if not __import__('re').search(r'_p\d+\w*\.cpp$|_[0-9a-f]{6}\.cpp$', v[4]): truth.setdefault(v[0], (v[1], os.path.basename(v[4])))
+    n = ok = mk = mkok = 0; bad = []
+    for c in sorted(set(v[2] for v in vts)):
+        lo, hi, how = class_range(c)
+        if lo not in truth: continue
+        n += 1; m_ = how.startswith('first vtable user to the GUI'); mk += m_
+        if hi == truth[lo][0]: ok += 1; mkok += m_
+        else: bad.append('  %-44s %#x-%#x truth end %#x (%s)%s' % (c, lo, hi, truth[lo][0], truth[lo][1], ' [marker]' if m_ else ''))
+    print('file_bounds --eval-class: %d classes whose first vtable user starts a known file; end right %d; with the GUI marker %d, right %d' % (n, ok, mk, mkok))
+    if '-v' in sys.argv: print('\n'.join([b for b in bad if b.endswith('[marker]')] + [b for b in bad if not b.endswith('[marker]')][:10]))
+    sys.exit()
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 if len(args) >= 2: lo, hi, cls = int(args[0], 16), int(args[1], 16), None
 else:
     cls = args[0]; rr = sorted([r for r in ms if r['tu'].startswith('class:') and r['tu'][6:].split('+')[0] == cls], key=lambda r: int(r['addr'], 16))
-    if not rr: sys.exit('no class run starts with %s; give START END' % cls)
-    cl = [[rr[0]]]
-    for r in rr[1:]:
-        if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
-        else: cl.append([r])
-    rr = max(cl, key=lambda c: sum(int(r['size']) for r in c)); lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
+    if not rr:                                             # inside a merged run (`class:A+B+C`): the vtable and the file-end marker
+        lo, hi, how = class_range(cls)
+        if lo is None: sys.exit('no class run starts with %s (%s); give START END' % (cls, how))
+        print('class range     %#x-%#x  (%s: no class run starts with it; %s)' % (lo, hi, cls, how))
+    else:
+        cl = [[rr[0]]]
+        for r in rr[1:]:
+            if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
+            else: cl.append([r])
+        rr = max(cl, key=lambda c: sum(int(r['size']) for r in c)); lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
 e = estimate(lo, hi, ver)
 print('core            %#x-%#x%s' % (lo, hi, '  (class run of %s)' % cls if cls else ''))
 print('window          %#x-%#x  (nearest swapped files)' % (e['wlo'], e['whi']))

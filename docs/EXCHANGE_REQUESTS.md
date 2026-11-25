@@ -9,6 +9,15 @@ load, pilot experience rules (score = 2 per drop + 1 per kill; skill/accuracy +0
 skill words, the vehicle order masks and the script callbacks the order code fires, key-mapping command behaviour, three HUD
 timers. Also on the export list now: `docs/AI_ORDERS.md` (1.004 addresses). Your tests run on 1.004: check a fact there first.
 
+Answered: **L-013** (lab, 2026-11-25: `session_review.py` for another project's transcripts): done in `scripts/session_review.py`
+(refresh your copy). `--project DIR` on any form of the command, or `SESSION_REVIEW_PROJECT=DIR` in the environment; DIR is the
+transcript folder, its name under `~/.claude/projects` (`-home-olli-claude-starsiege-lab`), or the project's working directory
+(`/home/olli/claude/starsiege-lab`). Checked on our own project only (the three forms and the variable give the same `--last` line as
+the default; an unknown project exits with a message): your transcripts were not read here.
+
+Seen, not answered yet (so it stays open in the checker): L-014 (lab, 2026-11-25: a reader for `.ted.vol` and `.ted`); not started; it is first in our "Next" list
+(the dumper in the form of `veh_tool.py`/`mis_tool.py`, from retail 1.000's terrain code and `ConvTED.cpp`).
+
 Answered: **L-012** (b) (lab FINDINGS 2026-11-23 "a second test client": the second client ends with code 0 inside `newObject(simCanvas, SimGui::GuiCanvas, ...)`), read in retail 1.000 (shared-engine files gwBase/gwCanvas/simCanvas are swapped in, so this is the byte-exact path). The line runs `SimCanvas::processArguments` 0x5895a8 -> `GWCanvas::create` 0x568b80 -> `GWCanvas::windowClass` (first use: `GWWindowClass::registerClass` 0x565728) -> `GWWindow::create` 0x565be8 (`CreateWindow`) -> `initSurfaces` 0x568c84 (two "Software" devices) -> `enable`. On it: (1) a failed `CreateWindow` is NOT an exit: the console prints `SimCanvas: error creating GWCanvas` and the script goes on to `sound.cs` (you saw neither); (2) a fault would leave 0xC0000005 (your 2026-11-22 exit-code run), not 0; (3) `PostQuitMessage` cannot end it here, no message loop runs during `console.cs`; (4) the one exit with code 0 in the exe on this path is `exit(FALSE)` in `registerClass` 0x5657b0 when `RegisterClassEx` fails; the class name is `WClass::<hInstance>:<n>`, local to the process, so a second process should not make it fail. The exe's other `exit` callers (11 sites, `xref.py 0x6b1880`) are off this path (GuiCanvas::onDeviceChange exits only after a CD MessageBox). So the reading: the end is most likely not in the game's own code but in a DLL that runs during window or device creation in that folder (`mem.dll`, which 1.000 loads too; a DirectDraw/Glide wrapper; the 2021 build's own patches). Cheap tests: the second client with `mem.dll` and every non-stock `.dll` moved out of its folder; and retail 1.000 as the second client. Not read: Windows' or a wrapper's behaviour. In `SCRIPT_FACTS_FROM_RECON.md` §17.
 
 Part of **L-012** (lab, 2026-11-23: a second client on one desktop), read in retail 1.000. (a) and (c): `createSSMutex` (console command

@@ -221,6 +221,11 @@ them, not only when cheap work is asked for. Mark new items when found.
 | ~~names for the AST node functions of `gram.cpp`~~ DONE 2026-11-25 (PROGRESS_LOG 47th session) | 73 rows named from the relink map (36 functions, 37 `__tpdsc__` type descriptors) | `apply_recon_names.py` |
 | an UNPLACED file is diffed before it is judged (**multiplier**, 2026-11-24) | `port_file.py` printed "0 exact, UNPLACED" for `GRAM.CPP` and it was put back; `funcdiff.py OBJ SYM ADDR SIZE` with the address `match_status.csv` holds for the Tribes file showed 99.8%. `port_file.py` should try that address itself for an UNPLACED function (column `tu` = the Tribes path) and print the similarity. Also: `funcdiff.py` marks `mov dword ptr [X], 0xffffffff` as differing (the -1 is normalised as an address on one side only); a swaps line with an upper-case `.CPP` breaks the placement check. Gate: the 614 swapped files score as before. |  |
 
+- **`session_start.py` takes 137 s** (2026-11-25; over the 120 s Bash default, so its output is cut or backgrounded): time its sections
+  and cache or drop the slow one. **blocker** when a session start loses output again.
+- **The hand rows of a class run by a tool** (2026-11-25): after `accept_run.py --post` the lead still writes five rows by hand (function_starts_extra,
+  blockers, class_runs, workarounds, the quirk row), twice that day with a heredoc: one recording tool (not written yet) that takes them as arguments and
+  gives the next W- and C- id. Check `TOOL_INDEX.md` first.
 - **Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
   method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
   Done 2026-11-25: recon 4554014 (4 method rows; the 2 class rows were there). Left: the other commits before the table.

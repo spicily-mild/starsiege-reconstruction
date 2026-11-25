@@ -4,6 +4,8 @@ Sections: RTTI rows (size, bases, subclasses), the vtable beside its base (class
 callees (blockmap.py), Tribes headers that declare the base classes (for structure and names), and the Ghidra decompilation of every
 function of the run. The retail bytes are not copied in: compare with scripts/funcdiff.py / port_file.py after each compile.
 usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
+A class that starts no class run (it sits inside a merged run `class:A+B+C`, e.g. the HUD meters) gets its range from
+`file_bounds.py CLASS` (2026-11-25: first vtable user to the GUI file-end marker; gate there), so START END are needed only to overrule.
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
@@ -19,24 +21,31 @@ import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 PY = ROOT + '/.venv/bin/python'
-cls = sys.argv[1]
+if len(sys.argv) < 2 or sys.argv[1].startswith('-'): sys.exit(__doc__)
+cls = sys.argv[1]; given = len(sys.argv) > 3
 def run(*a):
     p = subprocess.run([PY, '-I'] + list(a), cwd=ROOT, capture_output=True, text=True, errors='replace'); return (p.stdout + p.stderr).rstrip()
 ms = list(csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
 if len(sys.argv) > 3: lo, hi = int(sys.argv[2], 16), int(sys.argv[3], 16)
 else:
     rr = [r for r in ms if r['tu'].startswith('class:') and r['tu'][6:].split('+')[0] == cls]
-    if not rr: sys.exit('no class run starts with %s; give START END' % cls)
-    rr.sort(key=lambda r: int(r['addr'], 16)); cl = [[rr[0]]]          # rows of a run can be scattered (a stray ctor elsewhere):
-    for r in rr[1:]:                                                    # keep the cluster with the most bytes (gaps under 4 KB)
-        if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
-        else: cl.append([r])
-    rr = max(cl, key=lambda c: sum(int(r['size']) for r in c))
-    lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
-fb = subprocess.run(['python3', '-I', 'scripts/file_bounds.py'] + ([hex(lo), hex(hi)] if len(sys.argv) > 3 else [cls]), cwd=ROOT, capture_output=True, text=True).stdout
+    if not rr:                                                          # a class inside a merged run (`class:A+B+C`, the HUD meters):
+        fb0 = subprocess.run(['python3', '-I', 'scripts/file_bounds.py', cls], cwd=ROOT, capture_output=True, text=True)   # first vtable user to the
+        m0 = re.search(r'class range\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)\s+\((.*)\)', fb0.stdout)                                 # GUI file-end marker
+        if not m0: sys.exit((fb0.stdout + fb0.stderr).strip() or 'no class run starts with %s; give START END' % cls)
+        lo, hi = int(m0.group(1), 16), int(m0.group(2), 16); given = True
+        print('range %#x-%#x taken from file_bounds.py: %s' % (lo, hi, m0.group(3)))
+    else:
+        rr.sort(key=lambda r: int(r['addr'], 16)); cl = [[rr[0]]]          # rows of a run can be scattered (a stray ctor elsewhere):
+        for r in rr[1:]:                                                    # keep the cluster with the most bytes (gaps under 4 KB)
+            if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
+            else: cl.append([r])
+        rr = max(cl, key=lambda c: sum(int(r['size']) for r in c))
+        lo = int(rr[0]['addr'], 16); hi = int(rr[-1]['addr'], 16) + int(rr[-1]['size'])
+fb = subprocess.run(['python3', '-I', 'scripts/file_bounds.py'] + ([hex(lo), hex(hi)] if given else [cls]), cwd=ROOT, capture_output=True, text=True).stdout
 ml, mh = lo, hi
 m = re.search(r'file, at least\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb); m2 = re.search(r'file, may reach\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb)
-if m and len(sys.argv) <= 3: lo, hi = min(lo, int(m.group(1), 16)), max(hi, int(m.group(2), 16))
+if m and not given: lo, hi = min(lo, int(m.group(1), 16)), max(hi, int(m.group(2), 16))
 if m2: ml, mh = min(lo, int(m2.group(1), 16)), max(hi, int(m2.group(2), 16))
 funcs = [r for r in ms if lo <= int(r['addr'], 16) < hi]
 margin = [r for r in ms if ml <= int(r['addr'], 16) < lo or hi <= int(r['addr'], 16) < mh]

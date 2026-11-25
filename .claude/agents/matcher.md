@@ -44,6 +44,14 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   comment and go on. Read `funcdiff --slots` before rewriting a loop whose frame differs (C28). Do not make a second pass over
   functions already at the stop rule.
 - **Gate:** `tools/check_state --full` with your SS_WORK/SS_SWAPS prints `ALL CHECKS PASSED`; give the swaps lines to the lead.
+  **At the end `work/<name>/swaps.txt` holds exactly the lines that passed that gate** (2026-11-25: a run left a failing line in it and
+  kept the passing list as `swaps_a.txt`; the lead's accept reads only `swaps.txt`). Give the lines in a fenced block of the report.
+- **An address already in `tools/swaps.txt` is done** (2026-11-25: `grep -i ADDR tools/swaps.txt` before cutting a part; twin files
+  `recon/twins/int/code/<Class>_<addr>.cpp` hold single functions of many classes). "text at X overlaps <Class>_<addr>.obj" means
+  that, not a delinker fault: leave the function to the twin and say so.
+- **Every function gets its rounds before the report** (2026-11-25: a 19 KB file came back with 9 of 14 functions as first drafts
+  "not iterated"). If the file is too large for one run, work the functions in the order the lead gave (else smallest first), and
+  list the ones you did not reach as NOT WORKED, apart from DIFF at the stop rule: the lead sends those to a fresh agent.
 - **Report:** write the full report to `recon/notes/reports/<name>_<date>.md` (bounds and evidence, every function with address,
   guessed name and confidence, verdict, first difference; compiler notes; new function starts found; files written) and return
   at most 25 lines: the swaps lines, the gate line, counts (written / exact / functional / DIFF / not written), the blocker of the

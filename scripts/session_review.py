@@ -25,6 +25,10 @@ usage (repo root):
   python3 -I scripts/session_review.py PATH.jsonl [--top 15] [--prompts]
   python3 -I scripts/session_review.py --now           # ONE line: the running session's context, and whether a /clear pays
   python3 -I scripts/session_review.py --last          # ONE line: the last finished session (session_start.py prints it)
+  ... --project DIR (any of the forms above), or SESSION_REVIEW_PROJECT=DIR in the environment: another project's transcripts
+  (lab request L-013, 2026-11-25). DIR is the transcript folder itself, its name under ~/.claude/projects, or the project's
+  working directory (/home/olli/claude/starsiege-lab). Default: this project's folder. Checked: the three forms and the
+  environment variable give the same --last line as the default for this project; an unknown project exits with a message.
 Gate (2026-11-23), on the twenty-ninth session's transcript: 253 requests counted = the transcript's 253 `api-request`
 records; the sum of the context sizes (54,790,076) = fresh input + cache written + cache read as the transcript gives them.
 """
@@ -36,6 +40,22 @@ import re
 import sys
 
 PROJ = os.path.expanduser('~/.claude/projects/-home-olli-claude-transfer-linux-kit-starsiege')
+
+
+def project_dir(word):
+    """The transcript folder for --project / SESSION_REVIEW_PROJECT (lab request L-013, 2026-11-25): a folder that holds
+    .jsonl files as it is, a name under ~/.claude/projects, or a working directory (/home/x/proj -> -home-x-proj there)."""
+    base = os.path.expanduser('~/.claude/projects')
+    for c in (os.path.expanduser(word), os.path.join(base, word),
+              os.path.join(base, re.sub(r'[^A-Za-z0-9]', '-', os.path.abspath(os.path.expanduser(word))))):
+        if os.path.isdir(c) and glob.glob(os.path.join(c, '*.jsonl')):
+            return c
+    sys.exit('session_review: no transcripts (*.jsonl) for project %r (tried it as a folder, under %s, and as a working directory)'
+             % (word, base))
+
+
+if os.environ.get('SESSION_REVIEW_PROJECT'):
+    PROJ = project_dir(os.environ['SESSION_REVIEW_PROJECT'])
 
 
 def pick(n):
@@ -139,7 +159,10 @@ def one_line(which):
 
 
 def main():
+    global PROJ
     args = sys.argv[1:]
+    if '--project' in args:
+        k = args.index('--project'); PROJ = project_dir(args[k + 1]); del args[k:k + 2]
     if '--now' in args or '--last' in args:
         print(one_line('now' if '--now' in args else 'last'))
         return 0

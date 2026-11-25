@@ -7,6 +7,7 @@ import calibrate as c, capstone
 a = int(sys.argv[1], 16); n = int(sys.argv[2], 0) if len(sys.argv) > 2 else 0x80
 names = {int(r['addr'], 16): r['best_name'] for r in csv.DictReader(open(ROOT + '/tables/function_names_retail.csv')) if r['best_name']}
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); b = c.retail_bytes(c.load_exe(), a, n); o = 0
+import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # `| head` closes the pipe: end quietly (2026-11-25)
 while o < len(b):
     got = list(md.disasm(b[o:], a + o))
     if not got: print('%x  db %#x' % (a + o, b[o])); o += 1; continue
