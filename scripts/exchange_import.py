@@ -117,11 +117,11 @@ def main():
     for SRC, who in ((A, 'from_archive'), (L, 'from_lab')):     # picks from the archive, and from the lab (R-024, 2026-11-21)
      p = find(SRC, 'picks.csv') if os.path.isdir(SRC) else None
      if p:
-         dst = 'data/inbox_picks/' + who; n = bad = 0
+         dst = 'data/inbox_picks/' + who; n = bad = 0; badl = []
          for x in rd(p):
              f = os.path.join(os.path.dirname(p), x['file'].replace('\\', '/'))
              if not os.path.isfile(f): f = os.path.join(SRC, 'picks', os.path.basename(x['file']))
-             if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; continue
+             if not os.path.isfile(f) or sha(f) != x['sha256'].lower(): bad += 1; badl.append(x['file'] + (' (wrong sha256)' if os.path.isfile(f) else ' (missing)')); continue
              n += 1; t = os.path.join(dst, os.path.basename(f))
              if os.path.exists(t):                      # never overwrite a pick: same content = already here, other content = keep both
                  if sha(t) == x['sha256'].lower(): continue
@@ -130,6 +130,7 @@ def main():
                  os.makedirs(dst, exist_ok=True)
                  if not copy_checked(f, t, x['sha256'].lower()): n -= 1; bad += 1; print('COPY WRONG THREE TIMES, not kept: %s' % f)
          did.append(who + ' picks.csv: %d files -> %s, %d missing or with a wrong sha256 (not copied)' % (n, dst, bad))
+         did.extend('    not copied: ' + b for b in badl)
     print('--- import%s: %s' % (' (dry run)' if dry else '', 'nothing to import' if not did else ''))
     for d in did: print('  ' + d)
 main()

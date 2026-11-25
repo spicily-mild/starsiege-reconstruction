@@ -4645,4 +4645,5 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   `Starsiege_1004_19990813_actionpack.exe` with 4 bytes changed (0x216 characteristics +0x20 LARGE_ADDRESS_AWARE; 0x258 checksum); the two
   `mem.dll` (MSVC 14.29) carry the dates of memstar commits 1c40eaf and ed633e7 (`data/github/PlagueDog_memstar`): source held. Rows in
   `tables/evidence_inbox.csv`; `pe_triage.py --csv` overwrites its file (it had cut the table to 6 rows; restored, skill step 4 says so now).
-  R-051 row added to EXCHANGE_REQUESTS (done). Nothing run. check_state --full ALL CHECKS PASSED, 53.458%, no byte change.
+  R-051 row added to EXCHANGE_REQUESTS (done). Import of the exchange tables; `exchange_import.py` now names each pick it does not
+  copy: one, the 785 MB A-007 KQ8 SETUP.EXE, reads the same twice here but not as in picks.csv: R-052 to the archive. Nothing run. check_state --full ALL CHECKS PASSED, 53.458%, no byte change.
