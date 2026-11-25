@@ -4639,3 +4639,4 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   hides none of those methods); check_state --full ALL CHECKS PASSED, 53.458% unchanged. Owner rules of this session: workarounds and old
   placeholder names are kept as records (WORK_PACKAGES §1 7c, 7d). Context 147k at 64 requests; short handoff before a /clear.
 - 2026-11-24 (45th session): W-004 done: Sensor (RTTI name, 0x44 B) in recon/include/sensor.h; Vehicle sub0a04 unbundled (sensor +0xa64, obj0aa8, part0ab0, part0ac0, toggle0ad0); Turret queryIdCopy = Sensor::queryCopy; no byte change (53.458%). Member names are guesses.
+- 2026-11-24 (45th session): W-012 done: AimObj/BindingList_g/HudScoreList typedefs gone, users say ESShapeInstance/SimGui::GuiActionList/GuiScoreBoardController; no byte change.
