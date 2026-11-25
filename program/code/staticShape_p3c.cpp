@@ -3,6 +3,7 @@
 #include <string.h>
 #include <tString.h>
 #include <grdFile.h>
+#include <simTerrain.h>
 
 // 0x4570f0 (vtable slot 66, GUESS name 0.3)
 void StaticShape::setQueryId(char id)
@@ -11,15 +12,8 @@ void StaticShape::setQueryId(char id)
    setMaskBits(0x80000);
 }
 
-// retail reads the terrain object's grid file through a pointer at +0x580 (null-checked, the file at +0x14 of it); GUESS stand-in view (0.3), the recon SimTerrain keeps its render image inline
-struct TerrainGridHolder { char pad[0x14]; GridFile *gridFile; };
-struct TerrainGridRef { TerrainGridHolder *holder; GridFile *get() { return holder ? holder->gridFile : 0; } };
-struct TerrainView : SimObject
-{
-   char pad[0x580 - sizeof(SimObject)];
-   TerrainGridRef ref;
-   GridFile *getGridFile() { return ref.get(); }
-};
+// retail reads the terrain object's grid file at +0x580 (null-checked, the file at +0x14 of it): SimTerrain::getGridFile(), the Resource<GridFile> renderImage.gridFile
+// of recon/include/simTerrain.h (ResourceObject::resource at +0x14). Was a stand-in view TerrainView (W-009, resolved 2026-11-25).
 
 // 0x457104 (GUESS name 0.3, called once: the object-lighting probe): sets the render image's light scale from the lighting under the shape. A line from above the shape's centre
 // (the bounding radius up) to 100 units below it looks for terrain or interior; on terrain with a material the 4-4-4 lighting of the grid square is read, on an interior the scale
@@ -45,7 +39,7 @@ void StaticShape::sub_457104()
       UInt16 lighting;
       if (info.object->getType() & SimTerrainObjectType)
       {
-         TerrainView *ted = (TerrainView *)info.object;
+         SimTerrain *ted = (SimTerrain *)info.object;   // was TerrainView (stand-in, W-009)
          if (ted->getGridFile()->getMaterial((const Point2F &)info.surfaces[0].position))
          {
             ted->getGridFile()->getLighting((const Point2F &)info.surfaces[0].position, lighting);
