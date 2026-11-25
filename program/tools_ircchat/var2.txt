@@ -1,0 +1,26 @@
+@@ old
+         const char *str;
+         if (message == 0x1adb1 && (str = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *str)
+         {
+            sprintf(buf, "/join %s", str);
+            ircClient->send(buf);
+         }
+         str = Console->getVariable("$IRCMsg::InvitePerson");
+@@ D
+         const char *room;
+         const char *str;
+         if (message == 0x1adb1 && (room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *room)
+         {
+            sprintf(buf, "/join %s", room);
+            ircClient->send(buf);
+         }
+         str = Console->getVariable("$IRCMsg::InvitePerson");
+@@ E
+         const char *str;
+         const char *room;
+         if (message == 0x1adb1 && (room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *room)
+         {
+            sprintf(buf, "/join %s", room);
+            ircClient->send(buf);
+         }
+         str = Console->getVariable("$IRCMsg::InvitePerson");

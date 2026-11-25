@@ -1,0 +1,13 @@
+@@ old
+         IRCClient::Channel *channel = ircClient->findChannel(NULL, false);
+         const char *nick = Console->getVariable("$IRCMsg::KickPerson");
+@@ a
+         const char *nick;
+         IRCClient::Channel *channel;
+         channel = ircClient->findChannel(NULL, false);
+         nick = Console->getVariable("$IRCMsg::KickPerson");
+@@ b
+         IRCClient::Channel *channel;
+         const char *nick;
+         channel = ircClient->findChannel(NULL, false);
+         nick = Console->getVariable("$IRCMsg::KickPerson");

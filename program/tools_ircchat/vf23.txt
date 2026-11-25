@@ -1,0 +1,128 @@
+52b1a4  push ebx
+52b1a5  push esi
+52b1a6  push edi
+52b1a7  push ebp
+52b1a8  add esp, 0xfffffbd4
+52b1ae  mov ebx, eax
+52b1b0  xor eax, eax
+52b1b2  xor ecx, ecx
+52b1b4  mov dword ptr [esp + 0x10], eax
+52b1b8  xor edx, edx
+52b1ba  mov eax, dword ptr [ebx + 0x78]
+52b1bd  call 0x66578c  ; IRCClient::findChannel
+52b1c2  mov esi, eax
+52b1c4  lea eax, [ebx + 0x58]
+52b1c7  call 0x55dd14  ; Timer::getElapsed
+52b1cc  fcomp dword ptr [0x52b69c]
+52b1d2  fnstsw ax
+52b1d4  sahf 
+52b1d5  jb 0x52b40a
+52b1db  mov eax, dword ptr [ebx + 0x90]
+52b1e1  mov ebp, dword ptr [ebx + 0x78]
+52b1e4  add ebp, 0x8b0
+52b1ea  mov edx, dword ptr [eax + 0x19c]
+52b1f0  mov dword ptr [esp], edx
+52b1f3  mov edx, dword ptr [eax + 0x1a0]
+52b1f9  mov dword ptr [esp + 4], edx
+52b1fd  mov eax, dword ptr [ebx + 0x90]
+52b203  call 0x4c4fb0
+52b208  xor edi, edi
+52b20a  jmp 0x52b2a6
+52b20f  mov dword ptr [esp + 0x24], edi
+52b213  mov edx, dword ptr [ebp + 0xc]
+52b216  mov ecx, dword ptr [esp + 0x24]
+52b21a  shl ecx, 2
+52b21d  add edx, ecx
+52b21f  mov edx, dword ptr [edx]
+52b221  mov dword ptr [esp + 0x20], edx
+52b225  mov ecx, dword ptr [esp + 0x20]
+52b229  test byte ptr [ecx + 0xc], 1
+52b22d  setne dl
+52b230  and edx, 1
+52b233  test dl, dl
+52b235  je 0x52b23e
+52b237  mov ecx, 0x271ca
+52b23c  jmp 0x52b240
+52b23e  xor ecx, ecx
+52b240  push ecx
+52b241  push 0
+52b243  mov dword ptr [esp + 0x20], edi
+52b247  mov edx, dword ptr [ebp + 0xc]
+52b24a  mov ecx, dword ptr [esp + 0x20]
+52b24e  shl ecx, 2
+52b251  add edx, ecx
+52b253  mov edx, dword ptr [edx]
+52b255  mov dword ptr [esp + 0x1c], edx
+52b259  mov edx, dword ptr [esp + 0x1c]
+52b25d  test byte ptr [edx + 0xc], 0x10
+52b261  setne cl
+52b264  and ecx, 1
+52b267  test cl, cl
+52b269  je 0x52b288
+52b26b  mov dword ptr [esp + 0x24], edi
+52b26f  mov edx, dword ptr [ebp + 0xc]
+52b272  mov ecx, dword ptr [esp + 0x24]
+52b276  shl ecx, 2
+52b279  add edx, ecx
+52b27b  mov edx, dword ptr [edx]
+52b27d  cmp esi, edx
+52b27f  je 0x52b288
+52b281  mov ecx, 0x271cb
+52b286  jmp 0x52b28a
+52b288  xor ecx, ecx
+52b28a  mov eax, edi
+52b28c  push ecx
+52b28d  shl eax, 2
+52b290  mov edx, dword ptr [ebp + 0xc]
+52b293  add edx, eax
+52b295  pop ecx
+52b296  mov eax, dword ptr [edx]
+52b298  mov edx, dword ptr [eax]
+52b29a  mov eax, dword ptr [ebx + 0x90]
+52b2a0  call 0x4c4f28
+52b2a5  inc edi
+52b2a6  mov eax, dword ptr [ebp]
+52b2a9  cmp edi, eax
+52b2ab  jl 0x52b20f
+52b2b1  mov eax, dword ptr [ebx + 0x90]
+52b2b7  mov edx, esp
+52b2b9  mov ecx, eax
+52b2bb  add ecx, 0x1a4
+52b2c1  mov edi, dword ptr [eax]
+52b2c3  call dword ptr [edi + 0x80]
+52b2c9  test esi, esi
+52b2cb  je 0x52b2de
+52b2cd  mov edx, dword ptr [esi]
+52b2cf  mov eax, dword ptr [ebx + 0x90]
+52b2d5  call 0x4e3280
+52b2da  mov edx, eax
+52b2dc  jmp 0x52b2e1
+52b2de  or edx, 0xffffffff
+52b2e1  mov eax, dword ptr [ebx + 0x90]
+52b2e7  call 0x4e3838
+52b2ec  test esi, esi
+52b2ee  je 0x52b40a
+52b2f4  mov eax, dword ptr [ebx + 0x94]
+52b2fa  call 0x4e388c
+52b2ff  mov edi, eax
+52b301  test edi, edi
+52b303  jne 0x52b30a
+52b305  mov edi, 0x6dfef0
+52b30a  push esi
+52b30b  xor eax, eax
+52b30d  push edi
+52b30e  or ecx, 0xffffffff
+52b311  repne scasb al, byte ptr es:[edi]
+52b313  not ecx
+52b315  sub edi, ecx
+52b317  lea esi, [esp + 0x30]
+52b31b  xchg edi, esi
+52b31d  mov edx, ecx
+52b31f  mov eax, edi
+52b321  shr ecx, 2
+52b324  rep movsd dword ptr es:[edi], dword ptr [esi]
+52b326  mov ecx, edx
+52b328  and ecx, 3
+52b32b  rep movsb byte ptr es:[edi], byte ptr [esi]
+52b32d  mov eax, dword ptr [ebx + 0x94]
+52b333  pop edi

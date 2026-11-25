@@ -1,0 +1,15 @@
+@@ old
+      bool loaded = font.operator bool();
+      if (loaded)
+@@ a
+      if (font.operator bool())
+@@ b
+      bool loaded = font.operator bool() ? true : false;
+      if (loaded)
+@@ c
+      const Resource<GFXFont> &cf = font;
+      bool loaded = cf;
+      if (loaded)
+@@ d
+      int loaded = font.operator bool();
+      if (loaded)

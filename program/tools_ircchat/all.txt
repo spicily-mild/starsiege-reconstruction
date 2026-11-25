@@ -1,0 +1,1961 @@
+52ab74  push ebx
+52ab75  mov ebx, eax
+52ab77  mov eax, ebx
+52ab79  call 0x57f560  ; SimObject::SimObject
+52ab7e  lea eax, [ebx + 0x4c]
+52ab81  call 0x5b91cc  ; SimGui::Responder::Responder
+52ab86  mov dword ptr [ebx], 0x6e0330
+52ab8c  mov dword ptr [ebx + 0x4c], 0x6e03b8
+52ab93  mov dword ptr [ebx], 0x6e0250
+52ab99  mov dword ptr [ebx + 0x4c], 0x6e02e0
+52aba0  lea eax, [ebx + 0x58]
+52aba3  call 0x55dcb8  ; Timer::Timer
+52aba8  mov dword ptr [ebx + 0x74], 0xffffffff
+52abaf  mov byte ptr [ebx + 0x7c], 0
+52abb3  xor edx, edx
+52abb5  xor ecx, ecx
+52abb7  mov dword ptr [ebx + 0x80], edx
+52abbd  mov dword ptr [ebx + 0xb0], ecx
+52abc3  mov eax, ebx
+52abc5  pop ebx
+52abc6  ret 
+52abc7  nop 
+52abc8  push ebx
+52abc9  push esi
+52abca  mov esi, edx
+52abcc  mov ebx, eax
+52abce  test ebx, ebx
+52abd0  je 0x52abf7
+52abd2  mov dword ptr [ebx], 0x6e0250
+52abd8  xor edx, edx
+52abda  mov dword ptr [ebx + 0x4c], 0x6e02e0
+52abe1  mov eax, ebx
+52abe3  call 0x57f6e0  ; SimObject::~SimObject
+52abe8  test esi, 1
+52abee  je 0x52abf7
+52abf0  push ebx
+52abf1  call 0x448508
+52abf6  pop ecx
+52abf7  pop esi
+52abf8  pop ebx
+52abf9  ret 
+52abfa  nop 
+52abfb  nop 
+52abfc  push ebx
+52abfd  push esi
+52abfe  push edi
+52abff  mov ebx, eax
+52ac01  mov eax, ebx
+52ac03  call 0x57f7a4  ; SimObject::onAdd
+52ac08  test al, al
+52ac0a  je 0x52ac55
+52ac0c  mov esi, dword ptr [ebx + 0x44]
+52ac0f  mov edx, 0x2e
+52ac14  mov eax, esi
+52ac16  mov ecx, dword ptr [eax]
+52ac18  call dword ptr [ecx + 0x68]
+52ac1b  mov edi, eax
+52ac1d  mov dword ptr [ebx + 0x78], edi
+52ac20  mov edx, ebx
+52ac22  mov eax, edi
+52ac24  call 0x667aa4  ; IRCClient::setNotifyObject
+52ac29  mov edx, 0x6dfde5
+52ac2e  mov eax, dword ptr [ebx + 0x44]
+52ac31  mov ecx, dword ptr [eax]
+52ac33  call dword ptr [ecx + 0x6c]
+52ac36  mov esi, eax
+52ac38  test esi, esi
+52ac3a  je 0x52ac44
+52ac3c  lea eax, [esi - 0x150]
+52ac42  jmp 0x52ac46
+52ac44  mov eax, esi
+52ac46  mov dword ptr [ebx + 0x70], eax
+52ac49  lea eax, [ebx + 0x58]
+52ac4c  call 0x55dcf4  ; Timer::reset
+52ac51  mov al, 1
+52ac53  jmp 0x52ac57
+52ac55  xor eax, eax
+52ac57  pop edi
+52ac58  pop esi
+52ac59  pop ebx
+52ac5a  ret 
+52ac5b  nop 
+52ac5c  push edx
+52ac5d  push 0x6dfdef
+52ac62  mov eax, dword ptr [0x6fb57c]
+52ac67  push eax
+52ac68  call 0x5d4734  ; CMDConsole::evaluatef
+52ac6d  add esp, 0xc
+52ac70  ret 
+52ac71  nop 
+52ac72  nop 
+52ac73  nop 
+52ac74  push ebx
+52ac75  push esi
+52ac76  mov esi, edx
+52ac78  mov ebx, eax
+52ac7a  mov edx, 0x233b3
+52ac7f  mov eax, esi
+52ac81  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ac86  mov dword ptr [ebx + 0x90], eax
+52ac8c  mov edx, 0x233b4
+52ac91  mov eax, esi
+52ac93  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ac98  mov dword ptr [ebx + 0x94], eax
+52ac9e  mov edx, 0x233c0
+52aca3  mov eax, esi
+52aca5  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52acaa  mov dword ptr [ebx + 0x98], eax
+52acb0  mov edx, 0x233bc
+52acb5  mov eax, esi
+52acb7  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52acbc  mov dword ptr [ebx + 0x9c], eax
+52acc2  mov edx, 0x233bd
+52acc7  mov eax, esi
+52acc9  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52acce  mov dword ptr [ebx + 0xa0], eax
+52acd4  mov edx, 0x233b8
+52acd9  mov eax, esi
+52acdb  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ace0  mov dword ptr [ebx + 0xa4], eax
+52ace6  mov edx, 0x233b7
+52aceb  mov eax, esi
+52aced  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52acf2  mov dword ptr [ebx + 0xa8], eax
+52acf8  mov edx, 0x233b6
+52acfd  mov eax, esi
+52acff  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ad04  mov dword ptr [ebx + 0xac], eax
+52ad0a  mov edx, 0x233c1
+52ad0f  mov eax, esi
+52ad11  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ad16  mov dword ptr [ebx + 0x8c], eax
+52ad1c  mov edx, 0x233b5
+52ad21  mov eax, esi
+52ad23  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ad28  mov dword ptr [ebx + 0x88], eax
+52ad2e  mov edx, 0x233c2
+52ad33  mov eax, esi
+52ad35  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52ad3a  mov dword ptr [ebx + 0x84], eax
+52ad40  pop esi
+52ad41  pop ebx
+52ad42  ret 
+52ad43  nop 
+52ad44  push ebx
+52ad45  mov ebx, eax
+52ad47  push ecx
+52ad48  mov byte ptr [esp], dl
+52ad4b  mov eax, dword ptr [ebx + 0xac]
+52ad51  mov dl, byte ptr [esp]
+52ad54  mov byte ptr [eax + 0x1b4], dl
+52ad5a  call 0x5baf8c  ; SimGui::Control::setUpdate
+52ad5f  mov eax, dword ptr [ebx + 0x94]
+52ad65  mov dl, byte ptr [esp]
+52ad68  mov byte ptr [eax + 0x1b4], dl
+52ad6e  call 0x5baf8c  ; SimGui::Control::setUpdate
+52ad73  mov eax, dword ptr [ebx + 0x90]
+52ad79  mov dl, byte ptr [esp]
+52ad7c  mov byte ptr [eax + 0x1b4], dl
+52ad82  call 0x5baf8c  ; SimGui::Control::setUpdate
+52ad87  mov eax, dword ptr [ebx + 0x9c]
+52ad8d  mov dl, byte ptr [esp]
+52ad90  mov byte ptr [eax + 0x1b4], dl
+52ad96  call 0x5baf8c  ; SimGui::Control::setUpdate
+52ad9b  mov eax, dword ptr [ebx + 0xa0]
+52ada1  mov dl, byte ptr [esp]
+52ada4  mov byte ptr [eax + 0x1b4], dl
+52adaa  call 0x5baf8c  ; SimGui::Control::setUpdate
+52adaf  pop edx
+52adb0  pop ebx
+52adb1  ret 
+52adb2  nop 
+52adb3  nop 
+52adb4  push ebx
+52adb5  push esi
+52adb6  add esp, -0x24
+52adb9  mov ebx, eax
+52adbb  xor eax, eax
+52adbd  xor edx, edx
+52adbf  mov dword ptr [esp], 0x6b51bc
+52adc6  mov dword ptr [esp], 0x6b51e0
+52adcd  mov dword ptr [esp + 8], eax
+52add1  mov dword ptr [esp + 0x10], edx
+52add5  mov dword ptr [esp + 0x14], 0xffffffff
+52addd  xor eax, eax
+52addf  mov edx, ecx
+52ade1  mov dword ptr [esp + 0x18], eax
+52ade5  mov dword ptr [esp], 0x6b5544
+52adec  mov dword ptr [esp + 4], 0x401
+52adf4  mov eax, ebx
+52adf6  call 0x52ac74
+52adfb  mov edx, dword ptr [ebx + 0x98]
+52ae01  mov byte ptr [edx + 0x1b4], 1
+52ae08  mov ecx, dword ptr [ebx + 0xa8]
+52ae0e  mov byte ptr [ecx + 0x1b4], 1
+52ae15  push 0x4b8
+52ae1a  call 0x448474
+52ae1f  pop ecx
+52ae20  mov esi, eax
+52ae22  test eax, eax
+52ae24  je 0x52ae31
+52ae26  mov eax, esi
+52ae28  call 0x4c1d3c
+52ae2d  mov edx, eax
+52ae2f  jmp 0x52ae33
+52ae31  mov edx, esi
+52ae33  mov eax, dword ptr [ebx + 0x70]
+52ae36  call 0x5b4820  ; SimGui::Canvas::setHelpCtrl
+52ae3b  mov edx, 1
+52ae40  mov eax, dword ptr [ebx + 0x94]
+52ae46  call 0x4c4b6c  ; SimGui::GuiIRCListBox::onRender
+52ae4b  mov edx, 2
+52ae50  mov eax, dword ptr [ebx + 0x90]
+52ae56  call 0x4c4b6c  ; SimGui::GuiIRCListBox::onRender
+52ae5b  mov eax, dword ptr [ebx + 0x78]
+52ae5e  mov edx, dword ptr [eax + 0x89c]
+52ae64  cmp edx, 0x102d6c
+52ae6a  jne 0x52ae93
+52ae6c  mov ecx, dword ptr [eax + 0x8b0]
+52ae72  dec ecx
+52ae73  jg 0x52ae88
+52ae75  mov eax, ebx
+52ae77  mov edx, ebx
+52ae79  mov ecx, 0x233b8
+52ae7e  mov ebx, dword ptr [eax]
+52ae80  call dword ptr [ebx + 0x84]
+52ae86  jmp 0x52aedc
+52ae88  mov dl, 1
+52ae8a  mov eax, ebx
+52ae8c  call 0x52ad44
+52ae91  jmp 0x52aedc
+52ae93  xor edx, edx
+52ae95  mov eax, ebx
+52ae97  call 0x52ad44
+52ae9c  mov ecx, dword ptr [ebx + 0x78]
+52ae9f  mov eax, dword ptr [ecx + 0x89c]
+52aea5  cmp eax, 0x102d6e
+52aeaa  jne 0x52aedc
+52aeac  mov edx, 0x6dfe0f
+52aeb1  xor ecx, ecx
+52aeb3  mov eax, dword ptr [0x6fb57c]
+52aeb8  call 0x5d4528  ; CMDConsole::getIntVariable
+52aebd  mov dword ptr [esp + 0x20], eax
+52aec1  test eax, eax
+52aec3  je 0x52aed0
+52aec5  mov edx, esp
+52aec7  mov eax, ebx
+52aec9  call 0x52aee4
+52aece  jmp 0x52aedc
+52aed0  mov edx, 0x6dfe23
+52aed5  mov eax, ebx
+52aed7  call 0x52ac5c
+52aedc  add esp, 0x24
+52aedf  pop esi
+52aee0  pop ebx
+52aee1  ret 
+52aee2  nop 
+52aee3  nop 
+52aee4  push ebx
+52aee5  push esi
+52aee6  push edi
+52aee7  add esp, 0xfffffbfc
+52aeed  mov ebx, eax
+52aeef  mov eax, dword ptr [edx + 0x20]
+52aef2  cmp eax, 0x102d77
+52aef7  jg 0x52af3d
+52aef9  je 0x52b059
+52aeff  cmp eax, 0x102d6c
+52af04  jg 0x52af21
+52af06  je 0x52af86
+52af08  sub eax, 0x102ca8
+52af0d  je 0x52b06a
+52af13  sub eax, 0xc
+52af16  je 0x52b059
+52af1c  jmp 0x52b17e
+52af21  add eax, 0xffefd291
+52af26  sub eax, 3
+52af29  jb 0x52b059
+52af2f  sub eax, 2
+52af32  je 0x52b059
+52af38  jmp 0x52b17e
+52af3d  add eax, 0xffefd288
+52af42  cmp eax, 0xc
+52af45  ja 0x52b17e
+52af4b  jmp dword ptr [eax*4 + 0x52af52]
+52af52  or al, 0xb1
+52af54  push edx
+52af55  add byte ptr [esi - 0x4f], bh
+52af58  push edx
+52af59  add al, bl
+52af5b  mov al, 0x52
+52af5d  add byte ptr [ecx + 0x7e0052b0], ah
+52af63  mov cl, 0x52
+52af65  add byte ptr [eax - 0x50], cl
+52af68  push edx
+52af69  add byte ptr [esi - 0x4f], bh
+52af6c  push edx
+52af6d  add byte ptr [esi - 0x4f], bh
+52af70  push edx
+52af71  add byte ptr [esi - 0x4f], bh
+52af74  push edx
+52af75  add byte ptr [esi - 0x4f], bh
+52af78  push edx
+52af79  add byte ptr [esi - 0x4f], bh
+52af7c  push edx
+52af7d  add byte ptr [esi - 0x4f], bh
+52af80  push edx
+52af81  add byte ptr [eax - 0x4f], al
+52af84  push edx
+52af85  add byte ptr [ebx], dh
+52af87  leave 
+52af88  xor edx, edx
+52af8a  mov eax, dword ptr [ebx + 0x78]
+52af8d  call 0x66578c  ; IRCClient::findChannel
+52af92  mov esi, eax
+52af94  mov eax, dword ptr [ebx + 0x78]
+52af97  mov edx, dword ptr [eax + 0x8b0]
+52af9d  dec edx
+52af9e  jle 0x52afc8
+52afa0  mov dl, 1
+52afa2  mov eax, ebx
+52afa4  call 0x52ad44
+52afa9  mov ecx, dword ptr [ebx + 0x98]
+52afaf  mov byte ptr [ecx + 0x1b4], 1
+52afb6  mov eax, dword ptr [ebx + 0xa8]
+52afbc  mov byte ptr [eax + 0x1b4], 1
+52afc3  jmp 0x52b17e
+52afc8  test esi, esi
+52afca  je 0x52b01e
+52afcc  mov edx, dword ptr [esi + 4]
+52afcf  push edx
+52afd0  call 0x6a6894
+52afd5  pop ecx
+52afd6  test eax, eax
+52afd8  je 0x52aff5
+52afda  mov ecx, dword ptr [esi + 4]
+52afdd  push ecx
+52afde  mov eax, dword ptr [esi]
+52afe0  push eax
+52afe1  push 0x6dfe32
+52afe6  lea edx, [esp + 0xc]
+52afea  push edx
+52afeb  call 0x6aad50
+52aff0  add esp, 0x10
+52aff3  jmp 0x52b022
+52aff5  mov ecx, dword ptr [esi]
+52aff7  xor eax, eax
+52aff9  mov edi, ecx
+52affb  push esi
+52affc  or ecx, 0xffffffff
+52afff  lea esi, [esp + 4]
+52b003  repne scasb al, byte ptr es:[edi]
+52b005  not ecx
+52b007  sub edi, ecx
+52b009  mov edx, ecx
+52b00b  xchg edi, esi
+52b00d  shr ecx, 2
+52b010  mov eax, edi
+52b012  rep movsd dword ptr es:[edi], dword ptr [esi]
+52b014  mov ecx, edx
+52b016  and ecx, 3
+52b019  rep movsb byte ptr es:[edi], byte ptr [esi]
+52b01b  pop esi
+52b01c  jmp 0x52b022
+52b01e  mov byte ptr [esp], 0
+52b022  mov edx, esp
+52b024  mov eax, dword ptr [ebx + 0x8c]
+52b02a  mov ecx, dword ptr [eax]
+52b02c  call dword ptr [ecx + 0x104]
+52b032  mov eax, ebx
+52b034  mov edx, ebx
+52b036  mov ecx, 0x233b8
+52b03b  mov ebx, dword ptr [eax]
+52b03d  call dword ptr [ebx + 0x84]
+52b043  jmp 0x52b17e
+52b048  mov edx, 0x6dfe3a
+52b04d  mov eax, ebx
+52b04f  call 0x52ac5c
+52b054  jmp 0x52b17e
+52b059  mov edx, 0x6dfe49
+52b05e  mov eax, ebx
+52b060  call 0x52ac5c
+52b065  jmp 0x52b17e
+52b06a  mov edx, 0x6dfe64
+52b06f  mov esi, dword ptr [0x6fb57c]
+52b075  mov eax, esi
+52b077  call 0x5d44d8  ; CMDConsole::getVariable
+52b07c  mov ecx, eax
+52b07e  mov edx, 0x6dfe58
+52b083  mov eax, esi
+52b085  call 0x5d43f0  ; CMDConsole::setVariable
+52b08a  mov eax, dword ptr [ebx + 0x70]
+52b08d  mov edx, ebx
+52b08f  mov ecx, 0x1adb4
+52b094  mov ebx, dword ptr [eax]
+52b096  call dword ptr [ebx + 0x25c]
+52b09c  jmp 0x52b17e
+52b0a1  mov edx, 0x6dfe80
+52b0a6  mov esi, dword ptr [0x6fb57c]
+52b0ac  mov eax, esi
+52b0ae  call 0x5d44d8  ; CMDConsole::getVariable
+52b0b3  mov ecx, eax
+52b0b5  mov edx, 0x6dfe74
+52b0ba  mov eax, esi
+52b0bc  call 0x5d43f0  ; CMDConsole::setVariable
+52b0c1  mov eax, dword ptr [ebx + 0x70]
+52b0c4  mov edx, ebx
+52b0c6  mov ecx, 0x1adb4
+52b0cb  mov ebx, dword ptr [eax]
+52b0cd  call dword ptr [ebx + 0x25c]
+52b0d3  jmp 0x52b17e
+52b0d8  mov edx, 0x6dfe9c
+52b0dd  mov esi, dword ptr [0x6fb57c]
+52b0e3  mov eax, esi
+52b0e5  call 0x5d44d8  ; CMDConsole::getVariable
+52b0ea  mov ecx, eax
+52b0ec  mov edx, 0x6dfe90
+52b0f1  mov eax, esi
+52b0f3  call 0x5d43f0  ; CMDConsole::setVariable
+52b0f8  mov eax, dword ptr [ebx + 0x70]
+52b0fb  mov edx, ebx
+52b0fd  mov ecx, 0x1adb4
+52b102  mov ebx, dword ptr [eax]
+52b104  call dword ptr [ebx + 0x25c]
+52b10a  jmp 0x52b17e
+52b10c  mov edx, 0x6dfeb8
+52b111  mov esi, dword ptr [0x6fb57c]
+52b117  mov eax, esi
+52b119  call 0x5d44d8  ; CMDConsole::getVariable
+52b11e  mov ecx, eax
+52b120  mov edx, 0x6dfeac
+52b125  mov eax, esi
+52b127  call 0x5d43f0  ; CMDConsole::setVariable
+52b12c  mov eax, dword ptr [ebx + 0x70]
+52b12f  mov edx, ebx
+52b131  mov ecx, 0x1adb4
+52b136  mov ebx, dword ptr [eax]
+52b138  call dword ptr [ebx + 0x25c]
+52b13e  jmp 0x52b17e
+52b140  mov edx, 0x6dfec8
+52b145  mov eax, ebx
+52b147  call 0x52ac5c
+52b14c  mov edx, 0x6dfee0
+52b151  mov esi, dword ptr [0x6fb57c]
+52b157  mov eax, esi
+52b159  call 0x5d44d8  ; CMDConsole::getVariable
+52b15e  mov ecx, eax
+52b160  mov edx, 0x6dfed4
+52b165  mov eax, esi
+52b167  call 0x5d43f0  ; CMDConsole::setVariable
+52b16c  mov eax, dword ptr [ebx + 0x70]
+52b16f  mov edx, ebx
+52b171  mov ecx, 0x1adb4
+52b176  mov ebx, dword ptr [eax]
+52b178  call dword ptr [ebx + 0x25c]
+52b17e  mov al, 1
+52b180  add esp, 0x404
+52b186  pop edi
+52b187  pop esi
+52b188  pop ebx
+52b189  ret 
+52b18a  nop 
+52b18b  nop 
+52b18c  mov ecx, dword ptr [edx + 4]
+52b18f  sub ecx, 0x401
+52b195  jne 0x52b19d
+52b197  call 0x52aee4
+52b19c  ret 
+52b19d  call 0x57f878  ; SimObject::processEvent
+52b1a2  ret 
+52b1a3  nop 
+52b1a4  push ebx
+52b1a5  push esi
+52b1a6  push edi
+52b1a7  push ebp
+52b1a8  add esp, 0xfffffbd4
+52b1ae  mov ebx, eax
+52b1b0  xor eax, eax
+52b1b2  xor ecx, ecx
+52b1b4  mov dword ptr [esp + 0x10], eax
+52b1b8  xor edx, edx
+52b1ba  mov eax, dword ptr [ebx + 0x78]
+52b1bd  call 0x66578c  ; IRCClient::findChannel
+52b1c2  mov esi, eax
+52b1c4  lea eax, [ebx + 0x58]
+52b1c7  call 0x55dd14  ; Timer::getElapsed
+52b1cc  fcomp dword ptr [0x52b69c]
+52b1d2  fnstsw ax
+52b1d4  sahf 
+52b1d5  jb 0x52b40a
+52b1db  mov eax, dword ptr [ebx + 0x90]
+52b1e1  mov ebp, dword ptr [ebx + 0x78]
+52b1e4  add ebp, 0x8b0
+52b1ea  mov edx, dword ptr [eax + 0x19c]
+52b1f0  mov dword ptr [esp], edx
+52b1f3  mov edx, dword ptr [eax + 0x1a0]
+52b1f9  mov dword ptr [esp + 4], edx
+52b1fd  mov eax, dword ptr [ebx + 0x90]
+52b203  call 0x4c4fb0
+52b208  xor edi, edi
+52b20a  jmp 0x52b2a6
+52b20f  mov dword ptr [esp + 0x24], edi
+52b213  mov edx, dword ptr [ebp + 0xc]
+52b216  mov ecx, dword ptr [esp + 0x24]
+52b21a  shl ecx, 2
+52b21d  add edx, ecx
+52b21f  mov edx, dword ptr [edx]
+52b221  mov dword ptr [esp + 0x20], edx
+52b225  mov ecx, dword ptr [esp + 0x20]
+52b229  test byte ptr [ecx + 0xc], 1
+52b22d  setne dl
+52b230  and edx, 1
+52b233  test dl, dl
+52b235  je 0x52b23e
+52b237  mov ecx, 0x271ca
+52b23c  jmp 0x52b240
+52b23e  xor ecx, ecx
+52b240  push ecx
+52b241  push 0
+52b243  mov dword ptr [esp + 0x20], edi
+52b247  mov edx, dword ptr [ebp + 0xc]
+52b24a  mov ecx, dword ptr [esp + 0x20]
+52b24e  shl ecx, 2
+52b251  add edx, ecx
+52b253  mov edx, dword ptr [edx]
+52b255  mov dword ptr [esp + 0x1c], edx
+52b259  mov edx, dword ptr [esp + 0x1c]
+52b25d  test byte ptr [edx + 0xc], 0x10
+52b261  setne cl
+52b264  and ecx, 1
+52b267  test cl, cl
+52b269  je 0x52b288
+52b26b  mov dword ptr [esp + 0x24], edi
+52b26f  mov edx, dword ptr [ebp + 0xc]
+52b272  mov ecx, dword ptr [esp + 0x24]
+52b276  shl ecx, 2
+52b279  add edx, ecx
+52b27b  mov edx, dword ptr [edx]
+52b27d  cmp esi, edx
+52b27f  je 0x52b288
+52b281  mov ecx, 0x271cb
+52b286  jmp 0x52b28a
+52b288  xor ecx, ecx
+52b28a  mov eax, edi
+52b28c  push ecx
+52b28d  shl eax, 2
+52b290  mov edx, dword ptr [ebp + 0xc]
+52b293  add edx, eax
+52b295  pop ecx
+52b296  mov eax, dword ptr [edx]
+52b298  mov edx, dword ptr [eax]
+52b29a  mov eax, dword ptr [ebx + 0x90]
+52b2a0  call 0x4c4f28
+52b2a5  inc edi
+52b2a6  mov eax, dword ptr [ebp]
+52b2a9  cmp edi, eax
+52b2ab  jl 0x52b20f
+52b2b1  mov eax, dword ptr [ebx + 0x90]
+52b2b7  mov edx, esp
+52b2b9  mov ecx, eax
+52b2bb  add ecx, 0x1a4
+52b2c1  mov edi, dword ptr [eax]
+52b2c3  call dword ptr [edi + 0x80]
+52b2c9  test esi, esi
+52b2cb  je 0x52b2de
+52b2cd  mov edx, dword ptr [esi]
+52b2cf  mov eax, dword ptr [ebx + 0x90]
+52b2d5  call 0x4e3280
+52b2da  mov edx, eax
+52b2dc  jmp 0x52b2e1
+52b2de  or edx, 0xffffffff
+52b2e1  mov eax, dword ptr [ebx + 0x90]
+52b2e7  call 0x4e3838
+52b2ec  test esi, esi
+52b2ee  je 0x52b40a
+52b2f4  mov eax, dword ptr [ebx + 0x94]
+52b2fa  call 0x4e388c
+52b2ff  mov edi, eax
+52b301  test edi, edi
+52b303  jne 0x52b30a
+52b305  mov edi, 0x6dfef0
+52b30a  push esi
+52b30b  xor eax, eax
+52b30d  push edi
+52b30e  or ecx, 0xffffffff
+52b311  repne scasb al, byte ptr es:[edi]
+52b313  not ecx
+52b315  sub edi, ecx
+52b317  lea esi, [esp + 0x30]
+52b31b  xchg edi, esi
+52b31d  mov edx, ecx
+52b31f  mov eax, edi
+52b321  shr ecx, 2
+52b324  rep movsd dword ptr es:[edi], dword ptr [esi]
+52b326  mov ecx, edx
+52b328  and ecx, 3
+52b32b  rep movsb byte ptr es:[edi], byte ptr [esi]
+52b32d  mov eax, dword ptr [ebx + 0x94]
+52b333  pop edi
+52b334  pop esi
+52b335  mov edx, dword ptr [eax + 0x19c]
+52b33b  mov dword ptr [esp], edx
+52b33e  mov edx, dword ptr [eax + 0x1a0]
+52b344  mov dword ptr [esp + 4], edx
+52b348  mov eax, dword ptr [ebx + 0x94]
+52b34e  call 0x4c4fb0
+52b353  xor edi, edi
+52b355  jmp 0x52b3c2
+52b357  mov eax, edi
+52b359  shl eax, 3
+52b35c  mov edx, dword ptr [esi + 0x30]
+52b35f  add eax, edx
+52b361  mov ecx, dword ptr [eax]
+52b363  mov edx, dword ptr [ecx + 0x10]
+52b366  test dl, 4
+52b369  je 0x52b372
+52b36b  mov edx, 0x271c9
+52b370  jmp 0x52b3a3
+52b372  test dl, 8
+52b375  je 0x52b37e
+52b377  mov edx, 0x271c8
+52b37c  jmp 0x52b3a3
+52b37e  test byte ptr [eax + 4], 2
+52b382  je 0x52b38b
+52b384  mov edx, 0x271cc
+52b389  jmp 0x52b3a3
+52b38b  test byte ptr [eax + 4], 1
+52b38f  jne 0x52b397
+52b391  test byte ptr [esi + 0xc], 2
+52b395  jne 0x52b39e
+52b397  mov edx, 0x271d0
+52b39c  jmp 0x52b3a3
+52b39e  mov edx, 0x271ce
+52b3a3  push 0
+52b3a5  mov ecx, dword ptr [eax + 4]
+52b3a8  mov ebp, dword ptr [eax]
+52b3aa  mov ebp, dword ptr [ebp + 0x10]
+52b3ad  or ecx, ebp
+52b3af  push ecx
+52b3b0  mov eax, dword ptr [eax]
+52b3b2  mov ecx, dword ptr [eax]
+52b3b4  mov eax, dword ptr [ebx + 0x94]
+52b3ba  xchg edx, ecx
+52b3bc  call 0x4c4f28
+52b3c1  inc edi
+52b3c2  mov edx, dword ptr [esi + 0x24]
+52b3c5  cmp edi, edx
+52b3c7  jl 0x52b357
+52b3c9  mov eax, dword ptr [ebx + 0x94]
+52b3cf  mov edx, esp
+52b3d1  mov ecx, eax
+52b3d3  add ecx, 0x1a4
+52b3d9  mov edi, dword ptr [eax]
+52b3db  call dword ptr [edi + 0x80]
+52b3e1  mov al, byte ptr [esp + 0x28]
+52b3e5  test al, al
+52b3e7  je 0x52b3fc
+52b3e9  lea edx, [esp + 0x28]
+52b3ed  mov eax, dword ptr [ebx + 0x94]
+52b3f3  call 0x4e3280
+52b3f8  mov edx, eax
+52b3fa  jmp 0x52b3ff
+52b3fc  or edx, 0xffffffff
+52b3ff  mov eax, dword ptr [ebx + 0x94]
+52b405  call 0x4e3838
+52b40a  test esi, esi
+52b40c  je 0x52b52f
+52b412  mov ecx, dword ptr [esi + 4]
+52b415  push ecx
+52b416  call 0x6a6894
+52b41b  pop ecx
+52b41c  test eax, eax
+52b41e  je 0x52b43b
+52b420  mov eax, dword ptr [esi + 4]
+52b423  push eax
+52b424  mov edx, dword ptr [esi]
+52b426  push edx
+52b427  push 0x6dfef2
+52b42c  lea ecx, [esp + 0x34]
+52b430  push ecx
+52b431  call 0x6aad50
+52b436  add esp, 0x10
+52b439  jmp 0x52b462
+52b43b  mov eax, dword ptr [esi]
+52b43d  push esi
+52b43e  mov edi, eax
+52b440  xor eax, eax
+52b442  or ecx, 0xffffffff
+52b445  lea esi, [esp + 0x2c]
+52b449  repne scasb al, byte ptr es:[edi]
+52b44b  not ecx
+52b44d  sub edi, ecx
+52b44f  mov edx, ecx
+52b451  xchg edi, esi
+52b453  shr ecx, 2
+52b456  mov eax, edi
+52b458  rep movsd dword ptr es:[edi], dword ptr [esi]
+52b45a  mov ecx, edx
+52b45c  and ecx, 3
+52b45f  rep movsb byte ptr es:[edi], byte ptr [esi]
+52b461  pop esi
+52b462  mov edi, dword ptr [ebx + 0x8c]
+52b468  add edi, 0x1cc
+52b46e  mov eax, dword ptr [esp + 0x10]
+52b472  test eax, eax
+52b474  je 0x52b481
+52b476  mov edx, dword ptr [eax + 0x40]
+52b479  xor ecx, ecx
+52b47b  xchg edx, eax
+52b47c  call 0x561130  ; ResourceManager::unlock
+52b481  mov eax, dword ptr [edi]
+52b483  mov dword ptr [esp + 0x10], eax
+52b487  test eax, eax
+52b489  je 0x52b48e
+52b48b  inc dword ptr [eax + 0x44]
+52b48e  mov edi, dword ptr [esp + 0x10]
+52b492  test edi, edi
+52b494  je 0x52b49d
+52b496  mov eax, dword ptr [edi + 0x14]
+52b499  test eax, eax
+52b49b  jne 0x52b4a1
+52b49d  xor edx, edx
+52b49f  jmp 0x52b4a6
+52b4a1  mov edx, 1
+52b4a6  test dl, dl
+52b4a8  je 0x52b534
+52b4ae  mov ecx, dword ptr [ebx + 0x8c]
+52b4b4  mov eax, dword ptr [ecx + 0x1a4]
+52b4ba  mov dword ptr [esp + 8], eax
+52b4be  mov eax, dword ptr [ecx + 0x1a8]
+52b4c4  mov dword ptr [esp + 0xc], eax
+52b4c8  lea edx, [esp + 0x28]
+52b4cc  mov eax, dword ptr [edi + 0x14]
+52b4cf  mov ecx, dword ptr [eax]
+52b4d1  call dword ptr [ecx + 0x1c]
+52b4d4  mov edx, dword ptr [esp + 8]
+52b4d8  cmp eax, edx
+52b4da  jle 0x52b534
+52b4dc  mov edx, 0x6dfefa
+52b4e1  mov eax, dword ptr [esp + 0x10]
+52b4e5  mov eax, dword ptr [eax + 0x14]
+52b4e8  mov ecx, dword ptr [eax]
+52b4ea  call dword ptr [ecx + 0x1c]
+52b4ed  sub dword ptr [esp + 8], eax
+52b4f1  jmp 0x52b503
+52b4f3  lea edx, [esp + 0x28]
+52b4f7  push edx
+52b4f8  call 0x6a6894
+52b4fd  pop ecx
+52b4fe  mov byte ptr [esp + eax + 0x27], 0
+52b503  lea edx, [esp + 0x28]
+52b507  mov eax, dword ptr [esp + 0x10]
+52b50b  mov eax, dword ptr [eax + 0x14]
+52b50e  mov ecx, dword ptr [eax]
+52b510  call dword ptr [ecx + 0x1c]
+52b513  mov edx, dword ptr [esp + 8]
+52b517  cmp eax, edx
+52b519  jg 0x52b4f3
+52b51b  push 0x6dfeff
+52b520  lea eax, [esp + 0x2c]
+52b524  push eax
+52b525  call 0x6a67b8
+52b52a  add esp, 8
+52b52d  jmp 0x52b534
+52b52f  mov byte ptr [esp + 0x28], 0
+52b534  lea edx, [esp + 0x28]
+52b538  mov eax, dword ptr [ebx + 0x8c]
+52b53e  mov ecx, dword ptr [eax]
+52b540  call dword ptr [ecx + 0x104]
+52b546  mov eax, dword ptr [ebx + 0x8c]
+52b54c  call 0x5baf8c  ; SimGui::Control::setUpdate
+52b551  mov edx, dword ptr [ebx + 0x78]
+52b554  mov ecx, dword ptr [edx + 0x89c]
+52b55a  cmp ecx, 0x102d6c
+52b560  jne 0x52b569
+52b562  mov dl, byte ptr [ebx + 0x7c]
+52b565  test dl, dl
+52b567  je 0x52b56d
+52b569  xor ecx, ecx
+52b56b  jmp 0x52b572
+52b56d  mov ecx, 1
+52b572  mov eax, dword ptr [ebx + 0xa4]
+52b578  mov byte ptr [eax + 0x1b4], cl
+52b57e  call 0x5baf8c  ; SimGui::Control::setUpdate
+52b583  test esi, esi
+52b585  je 0x52b677
+52b58b  mov edx, dword ptr [esi + 0x10]
+52b58e  mov ecx, dword ptr [ebx + 0x74]
+52b591  cmp edx, ecx
+52b593  jne 0x52b59f
+52b595  mov eax, dword ptr [ebx + 0xb0]
+52b59b  test eax, eax
+52b59d  jne 0x52b60b
+52b59f  mov eax, dword ptr [ebx + 0x88]
+52b5a5  call 0x4c47d8  ; SimGui::GuiIRCView::clear
+52b5aa  mov edx, dword ptr [esi + 0x10]
+52b5ad  mov dword ptr [ebx + 0x74], edx
+52b5b0  mov ecx, dword ptr [esi + 0x18]
+52b5b3  mov dword ptr [ebx + 0xb0], ecx
+52b5b9  jmp 0x52b5d7
+52b5bb  mov edx, dword ptr [eax + 4]
+52b5be  mov eax, dword ptr [ebx + 0x88]
+52b5c4  call 0x4c4668  ; SimGui::GuiIRCView::addMessage
+52b5c9  mov ecx, dword ptr [ebx + 0xb0]
+52b5cf  mov eax, dword ptr [ecx]
+52b5d1  mov dword ptr [ebx + 0xb0], eax
+52b5d7  mov eax, dword ptr [ebx + 0xb0]
+52b5dd  test eax, eax
+52b5df  jne 0x52b5bb
+52b5e1  mov edx, dword ptr [esi + 0x1c]
+52b5e4  mov dword ptr [ebx + 0xb0], edx
+52b5ea  and dword ptr [esi + 0xc], 0xffffffef
+52b5ee  mov ecx, dword ptr [ebx + 0x88]
+52b5f4  mov eax, dword ptr [ebx + 0x84]
+52b5fa  mov ecx, dword ptr [ecx + 0x1a8]
+52b600  neg ecx
+52b602  xor edx, edx
+52b604  call 0x5c9d98
+52b609  jmp 0x52b677
+52b60b  test byte ptr [esi + 0xc], 0x10
+52b60f  setne al
+52b612  and eax, 1
+52b615  test al, al
+52b617  je 0x52b677
+52b619  mov edx, dword ptr [ebx + 0xb0]
+52b61f  mov ecx, dword ptr [edx]
+52b621  mov dword ptr [ebx + 0xb0], ecx
+52b627  jmp 0x52b645
+52b629  mov edx, dword ptr [eax + 4]
+52b62c  mov eax, dword ptr [ebx + 0x88]
+52b632  call 0x4c4668  ; SimGui::GuiIRCView::addMessage
+52b637  mov ecx, dword ptr [ebx + 0xb0]
+52b63d  mov eax, dword ptr [ecx]
+52b63f  mov dword ptr [ebx + 0xb0], eax
+52b645  mov eax, dword ptr [ebx + 0xb0]
+52b64b  test eax, eax
+52b64d  jne 0x52b629
+52b64f  mov edx, dword ptr [esi + 0x1c]
+52b652  mov dword ptr [ebx + 0xb0], edx
+52b658  and dword ptr [esi + 0xc], 0xffffffef
+52b65c  mov ecx, dword ptr [ebx + 0x88]
+52b662  mov eax, dword ptr [ebx + 0x84]
+52b668  mov ecx, dword ptr [ecx + 0x1a8]
+52b66e  neg ecx
+52b670  xor edx, edx
+52b672  call 0x5c9d98
+52b677  mov ebx, dword ptr [esp + 0x10]
+52b67b  test ebx, ebx
+52b67d  je 0x52b691
+52b67f  mov eax, dword ptr [ebx + 0x40]
+52b682  xor ecx, ecx
+52b684  mov edx, ebx
+52b686  call 0x561130  ; ResourceManager::unlock
+52b68b  xor eax, eax
+52b68d  mov dword ptr [esp + 0x10], eax
+52b691  add esp, 0x42c
+52b697  pop ebp
+52b698  pop edi
+52b699  pop esi
+52b69a  pop ebx
+52b69b  ret 
+52b69c  int 0xcc
+52b69e  int3 
+52b69f  cmp eax, 0x56d88b53
+52b6a4  mov esi, edx
+52b6a6  mov eax, dword ptr [ebx + 0xac]
+52b6ac  cmp byte ptr [eax + 0x1b4], 0
+52b6b3  je 0x52b70f
+52b6b5  cmp byte ptr [ebx + 0x7c], 0
+52b6b9  jne 0x52b70f
+52b6bb  xor edx, edx
+52b6bd  mov dl, byte ptr [esi + 0x2d]
+52b6c0  test word ptr [edx*2 + 0x71c592], 0x1d4
+52b6ca  je 0x52b70f
+52b6cc  mov ecx, dword ptr [ebx + 0x70]
+52b6cf  test eax, eax
+52b6d1  mov edx, dword ptr [ecx + 0x268]
+52b6d7  je 0x52b6e4
+52b6d9  mov eax, dword ptr [ebx + 0xac]
+52b6df  add eax, 0x6c
+52b6e2  jmp 0x52b6ea
+52b6e4  mov eax, dword ptr [ebx + 0xac]
+52b6ea  cmp edx, eax
+52b6ec  je 0x52b70f
+52b6ee  mov edx, dword ptr [ebx + 0xac]
+52b6f4  mov eax, dword ptr [ebx + 0x70]
+52b6f7  call 0x5b443c  ; SimGui::Canvas::makeFirstResponder
+52b6fc  mov edx, esi
+52b6fe  mov eax, dword ptr [ebx + 0xac]
+52b704  mov ecx, dword ptr [eax]
+52b706  call dword ptr [ecx + 0xec]
+52b70c  pop esi
+52b70d  pop ebx
+52b70e  ret 
+52b70f  lea eax, [ebx + 0x4c]
+52b712  mov edx, esi
+52b714  call 0x5b92b0  ; SimGui::Responder::onKeyDown
+52b719  pop esi
+52b71a  pop ebx
+52b71b  ret 
+52b71c  push ebx
+52b71d  push esi
+52b71e  push edi
+52b71f  add esp, 0xffffff00
+52b725  mov esi, ecx
+52b727  mov edi, edx
+52b729  mov ebx, eax
+52b72b  mov eax, esi
+52b72d  add eax, 0xfffdcc53
+52b732  cmp eax, 0x17
+52b735  ja 0x52bd9b
+52b73b  jmp dword ptr [eax*4 + 0x52b742]
+52b742  sar byte ptr [ecx - 0x4672ffae], 1
+52b748  push edx
+52b749  add byte ptr [ebx], dh
+52b74b  mov ecx, 0xbd560052
+52b750  push edx
+52b751  add byte ptr [esi + 0x50052ba], al
+52b757  mov edx, 0xb8230052
+52b75c  push edx
+52b75d  add byte ptr [ebx - 0x64ffad43], bl
+52b763  mov ebp, 0xb7a20052
+52b768  push edx
+52b769  add dl, cl
+52b76b  mov ebx, 0xb8790052
+52b770  push edx
+52b771  add byte ptr [eax + edi*4 - 0x4350ffae], dh
+52b778  push edx
+52b779  add byte ptr [eax - 0x47], ch
+52b77c  push edx
+52b77d  add ch, bl
+52b77f  mov ebx, 0xbb090052
+52b784  push edx
+52b785  add ah, ch
+52b787  mov eax, 0xbcfc0052
+52b78c  push edx
+52b78d  add byte ptr [edi - 0x64ffad43], al
+52b793  mov ebp, 0xbd9b0052
+52b798  push edx
+52b799  add byte ptr [edi*4 - 0x42c6ffae], bl
+52b7a0  push edx
+52b7a1  add byte ptr [ebx - 0x6f7487bd], cl
+52b7a7  mov al, byte ptr [0x85000008]
+52b7ac  sal byte ptr [edx + ecx - 0x75], cl
+52b7b0  mov byte ptr [eax + ecx + 0x18b0000], ch
+52b7b7  jmp 0x52b7bb
+52b7b9  xor eax, eax
+52b7bb  test eax, eax
+52b7bd  je 0x52b81c
+52b7bf  mov edx, dword ptr [ebx + 0x80]
+52b7c5  test edx, edx
+52b7c7  jne 0x52b7e3
+52b7c9  test byte ptr [eax + 0x10], 8
+52b7cd  je 0x52b7e3
+52b7cf  mov dword ptr [ebx + 0x80], esi
+52b7d5  mov edx, 0x6dff04
+52b7da  mov eax, ebx
+52b7dc  call 0x52ac5c
+52b7e1  jmp 0x52b81c
+52b7e3  mov edx, esp
+52b7e5  mov eax, dword ptr [ebx + 0xac]
+52b7eb  call 0x5be88c  ; SimGui::TextEdit::getText
+52b7f0  mov edx, esp
+52b7f2  mov eax, dword ptr [ebx + 0xac]
+52b7f8  call 0x4c3c2c
+52b7fd  mov edx, esp
+52b7ff  xor ecx, ecx
+52b801  mov eax, dword ptr [ebx + 0x78]
+52b804  call 0x667354  ; IRCClient::send
+52b809  mov edx, 0x6dff10
+52b80e  mov eax, dword ptr [ebx + 0xac]
+52b814  mov ecx, dword ptr [eax]
+52b816  call dword ptr [ecx + 0x104]
+52b81c  xor eax, eax
+52b81e  jmp 0x52bda7
+52b823  mov eax, dword ptr [ebx + 0x90]
+52b829  call 0x4e388c
+52b82e  mov esi, eax
+52b830  xor ecx, ecx
+52b832  xor edx, edx
+52b834  mov eax, dword ptr [ebx + 0x78]
+52b837  call 0x66578c  ; IRCClient::findChannel
+52b83c  mov edi, eax
+52b83e  test esi, esi
+52b840  je 0x52b872
+52b842  test edi, edi
+52b844  je 0x52b872
+52b846  mov eax, esi
+52b848  mov edx, dword ptr [edi]
+52b84a  mov cl, byte ptr [eax]
+52b84c  cmp cl, byte ptr [edx]
+52b84e  jne 0x52b866
+52b850  test cl, cl
+52b852  je 0x52b872
+52b854  mov cl, byte ptr [eax + 1]
+52b857  cmp cl, byte ptr [edx + 1]
+52b85a  jne 0x52b866
+52b85c  add eax, 2
+52b85f  add edx, 2
+52b862  test cl, cl
+52b864  jne 0x52b84a
+52b866  je 0x52b872
+52b868  mov edx, esi
+52b86a  mov eax, dword ptr [ebx + 0x78]
+52b86d  call 0x667a5c  ; IRCClient::setCurrentChannel
+52b872  xor eax, eax
+52b874  jmp 0x52bda7
+52b879  mov ecx, 0x6dff22
+52b87e  mov edx, 0x6dff11
+52b883  mov eax, dword ptr [0x6fb57c]
+52b888  call 0x5d43f0  ; CMDConsole::setVariable
+52b88d  mov ecx, 0x6dff30
+52b892  mov edx, 0x6dff23
+52b897  mov eax, dword ptr [0x6fb57c]
+52b89c  call 0x5d43f0  ; CMDConsole::setVariable
+52b8a1  mov edx, 0x6dff31
+52b8a6  mov eax, ebx
+52b8a8  call 0x52ac5c
+52b8ad  xor eax, eax
+52b8af  jmp 0x52bda7
+52b8b4  xor ecx, ecx
+52b8b6  xor edx, edx
+52b8b8  mov eax, dword ptr [ebx + 0x78]
+52b8bb  call 0x66578c  ; IRCClient::findChannel
+52b8c0  test eax, eax
+52b8c2  je 0x52b8e5
+52b8c4  mov edx, dword ptr [eax]
+52b8c6  push edx
+52b8c7  push 0x6dff3d
+52b8cc  lea ecx, [esp + 8]
+52b8d0  push ecx
+52b8d1  call 0x6aad50
+52b8d6  add esp, 0xc
+52b8d9  mov edx, esp
+52b8db  xor ecx, ecx
+52b8dd  mov eax, dword ptr [ebx + 0x78]
+52b8e0  call 0x667354  ; IRCClient::send
+52b8e5  xor eax, eax
+52b8e7  jmp 0x52bda7
+52b8ec  mov eax, dword ptr [ebx + 0x78]
+52b8ef  mov edx, dword ptr [eax + 0x8a0]
+52b8f5  test edx, edx
+52b8f7  je 0x52b903
+52b8f9  mov ecx, dword ptr [eax + 0x8ac]
+52b8ff  mov eax, dword ptr [ecx]
+52b901  jmp 0x52b905
+52b903  xor eax, eax
+52b905  test eax, eax
+52b907  je 0x52b92c
+52b909  test byte ptr [eax + 0x10], 8
+52b90d  je 0x52b920
+52b90f  mov edx, 0x6dff46
+52b914  xor ecx, ecx
+52b916  mov eax, dword ptr [ebx + 0x78]
+52b919  call 0x667354  ; IRCClient::send
+52b91e  jmp 0x52b92c
+52b920  mov edx, 0x6dff4c
+52b925  mov eax, ebx
+52b927  call 0x52ac5c
+52b92c  xor eax, eax
+52b92e  jmp 0x52bda7
+52b933  mov eax, dword ptr [ebx + 0x94]
+52b939  call 0x4e388c
+52b93e  test eax, eax
+52b940  je 0x52b961
+52b942  push eax
+52b943  push 0x6dff58
+52b948  lea edx, [esp + 8]
+52b94c  push edx
+52b94d  call 0x6aad50
+52b952  add esp, 0xc
+52b955  mov edx, esp
+52b957  xor ecx, ecx
+52b959  mov eax, dword ptr [ebx + 0x78]
+52b95c  call 0x667354  ; IRCClient::send
+52b961  xor eax, eax
+52b963  jmp 0x52bda7
+52b968  mov ecx, 0x6dff77
+52b96d  mov edx, 0x6dff61
+52b972  mov eax, dword ptr [0x6fb57c]
+52b977  call 0x5d43f0  ; CMDConsole::setVariable
+52b97c  mov edx, 0x6dff78
+52b981  mov eax, ebx
+52b983  call 0x52ac5c
+52b988  jmp 0x52bd9b
+52b98d  mov eax, dword ptr [ebx + 0x94]
+52b993  call 0x4e388c
+52b998  mov esi, eax
+52b99a  test esi, esi
+52b99c  je 0x52b9c9
+52b99e  mov cl, 1
+52b9a0  mov edx, esi
+52b9a2  mov eax, dword ptr [ebx + 0x78]
+52b9a5  call 0x66578c  ; IRCClient::findChannel
+52b9aa  push esi
+52b9ab  push 0x6dff86
+52b9b0  lea eax, [esp + 8]
+52b9b4  push eax
+52b9b5  call 0x6aad50
+52b9ba  add esp, 0xc
+52b9bd  mov edx, esp
+52b9bf  xor ecx, ecx
+52b9c1  mov eax, dword ptr [ebx + 0x78]
+52b9c4  call 0x667354  ; IRCClient::send
+52b9c9  xor eax, eax
+52b9cb  jmp 0x52bda7
+52b9d0  mov eax, dword ptr [ebx + 0x94]
+52b9d6  call 0x4e388c
+52b9db  test eax, eax
+52b9dd  je 0x52b9fe
+52b9df  push eax
+52b9e0  push 0x6dff8f
+52b9e5  lea edx, [esp + 8]
+52b9e9  push edx
+52b9ea  call 0x6aad50
+52b9ef  add esp, 0xc
+52b9f2  mov edx, esp
+52b9f4  xor ecx, ecx
+52b9f6  mov eax, dword ptr [ebx + 0x78]
+52b9f9  call 0x667354  ; IRCClient::send
+52b9fe  xor eax, eax
+52ba00  jmp 0x52bda7
+52ba05  xor ecx, ecx
+52ba07  xor edx, edx
+52ba09  mov eax, dword ptr [ebx + 0x78]
+52ba0c  call 0x66578c  ; IRCClient::findChannel
+52ba11  mov edi, eax
+52ba13  mov eax, dword ptr [ebx + 0x94]
+52ba19  call 0x4e388c
+52ba1e  mov esi, eax
+52ba20  test esi, esi
+52ba22  je 0x52ba7f
+52ba24  test edi, edi
+52ba26  je 0x52ba7f
+52ba28  mov edx, esi
+52ba2a  mov eax, edi
+52ba2c  call 0x668188  ; IRCClient::Channel::findPerson
+52ba31  test eax, eax
+52ba33  je 0x52ba7f
+52ba35  push esi
+52ba36  mov edx, 0x1fffe
+52ba3b  mov eax, dword ptr [ebx + 0x44]
+52ba3e  call 0x591348  ; SimTagDictionary::getString
+52ba43  push eax
+52ba44  lea ecx, [esp + 8]
+52ba48  push ecx
+52ba49  call 0x6aad50
+52ba4e  add esp, 0xc
+52ba51  mov edx, 0x6dff99
+52ba56  mov ecx, esi
+52ba58  mov eax, dword ptr [0x6fb57c]
+52ba5d  call 0x5d43f0  ; CMDConsole::setVariable
+52ba62  mov ecx, esp
+52ba64  mov edx, 0x6dffad
+52ba69  mov eax, dword ptr [0x6fb57c]
+52ba6e  call 0x5d43f0  ; CMDConsole::setVariable
+52ba73  mov edx, 0x6dffc0
+52ba78  mov eax, ebx
+52ba7a  call 0x52ac5c
+52ba7f  xor eax, eax
+52ba81  jmp 0x52bda7
+52ba86  xor ecx, ecx
+52ba88  xor edx, edx
+52ba8a  mov eax, dword ptr [ebx + 0x78]
+52ba8d  call 0x66578c  ; IRCClient::findChannel
+52ba92  mov edi, eax
+52ba94  mov eax, dword ptr [ebx + 0x94]
+52ba9a  call 0x4e388c
+52ba9f  mov esi, eax
+52baa1  test esi, esi
+52baa3  je 0x52bb02
+52baa5  test edi, edi
+52baa7  je 0x52bb02
+52baa9  mov edx, esi
+52baab  mov eax, edi
+52baad  call 0x668188  ; IRCClient::Channel::findPerson
+52bab2  test eax, eax
+52bab4  je 0x52bb02
+52bab6  mov ecx, dword ptr [edi]
+52bab8  push ecx
+52bab9  mov edx, 0x1ffff
+52babe  mov eax, dword ptr [ebx + 0x44]
+52bac1  call 0x591348  ; SimTagDictionary::getString
+52bac6  push eax
+52bac7  lea ecx, [esp + 8]
+52bacb  push ecx
+52bacc  call 0x6aad50
+52bad1  add esp, 0xc
+52bad4  mov ecx, esp
+52bad6  mov edx, 0x6dffcc
+52badb  mov eax, dword ptr [0x6fb57c]
+52bae0  call 0x5d43f0  ; CMDConsole::setVariable
+52bae5  mov edx, 0x6dffdf
+52baea  mov ecx, esi
+52baec  mov eax, dword ptr [0x6fb57c]
+52baf1  call 0x5d43f0  ; CMDConsole::setVariable
+52baf6  mov edx, 0x6dfff0
+52bafb  mov eax, ebx
+52bafd  call 0x52ac5c
+52bb02  xor eax, eax
+52bb04  jmp 0x52bda7
+52bb09  mov eax, dword ptr [ebx + 0x78]
+52bb0c  mov edx, dword ptr [eax + 0x8a0]
+52bb12  test edx, edx
+52bb14  je 0x52bb20
+52bb16  mov ecx, dword ptr [eax + 0x8ac]
+52bb1c  mov edi, dword ptr [ecx]
+52bb1e  jmp 0x52bb22
+52bb20  xor edi, edi
+52bb22  test edi, edi
+52bb24  je 0x52bb93
+52bb26  mov edx, esp
+52bb28  mov eax, dword ptr [ebx + 0xac]
+52bb2e  call 0x5be88c  ; SimGui::TextEdit::getText
+52bb33  push esp
+52bb34  call 0x6a6894
+52bb39  pop ecx
+52bb3a  test eax, eax
+52bb3c  je 0x52bb93
+52bb3e  mov ecx, dword ptr [ebx + 0x80]
+52bb44  test ecx, ecx
+52bb46  jne 0x52bb62
+52bb48  test byte ptr [edi + 0x10], 8
+52bb4c  je 0x52bb62
+52bb4e  mov dword ptr [ebx + 0x80], esi
+52bb54  mov edx, 0x6dfffb
+52bb59  mov eax, ebx
+52bb5b  call 0x52ac5c
+52bb60  jmp 0x52bb8c
+52bb62  mov edx, esp
+52bb64  mov eax, dword ptr [ebx + 0xac]
+52bb6a  call 0x4c3c2c
+52bb6f  mov edx, esp
+52bb71  mov eax, dword ptr [ebx + 0x78]
+52bb74  call 0x667504  ; IRCClient::sendAction
+52bb79  mov edx, 0x6e0007
+52bb7e  mov eax, dword ptr [ebx + 0xac]
+52bb84  mov ecx, dword ptr [eax]
+52bb86  call dword ptr [ecx + 0x104]
+52bb8c  xor eax, eax
+52bb8e  jmp 0x52bda7
+52bb93  mov edx, 0x1ffed
+52bb98  mov eax, dword ptr [ebx + 0x44]
+52bb9b  call 0x591348  ; SimTagDictionary::getString
+52bba0  mov ecx, eax
+52bba2  mov edx, 0x6e0008
+52bba7  mov eax, dword ptr [0x6fb57c]
+52bbac  call 0x5d43f0  ; CMDConsole::setVariable
+52bbb1  mov eax, dword ptr [ebx + 0x70]
+52bbb4  mov ecx, 0x1adb4
+52bbb9  xor edx, edx
+52bbbb  mov ebx, dword ptr [eax]
+52bbbd  call dword ptr [ebx + 0x25c]
+52bbc3  xor eax, eax
+52bbc5  jmp 0x52bda7
+52bbca  mov edx, 0x6e0013
+52bbcf  mov eax, ebx
+52bbd1  call 0x52ac5c
+52bbd6  xor eax, eax
+52bbd8  jmp 0x52bda7
+52bbdd  mov eax, dword ptr [ebx + 0x94]
+52bbe3  call 0x4e388c
+52bbe8  mov esi, eax
+52bbea  test esi, esi
+52bbec  je 0x52bc78
+52bbf2  mov eax, esi
+52bbf4  mov edi, dword ptr [ebx + 0x78]
+52bbf7  mov edx, dword ptr [edi + 0x8a0]
+52bbfd  test edx, edx
+52bbff  je 0x52bc0b
+52bc01  mov ecx, dword ptr [edi + 0x8ac]
+52bc07  mov edx, dword ptr [ecx]
+52bc09  jmp 0x52bc0d
+52bc0b  xor edx, edx
+52bc0d  mov edx, dword ptr [edx]
+52bc0f  mov cl, byte ptr [eax]
+52bc11  cmp cl, byte ptr [edx]
+52bc13  jne 0x52bc2b
+52bc15  test cl, cl
+52bc17  je 0x52bc78
+52bc19  mov cl, byte ptr [eax + 1]
+52bc1c  cmp cl, byte ptr [edx + 1]
+52bc1f  jne 0x52bc2b
+52bc21  add eax, 2
+52bc24  add edx, 2
+52bc27  test cl, cl
+52bc29  jne 0x52bc0f
+52bc2b  je 0x52bc78
+52bc2d  mov edx, esp
+52bc2f  mov eax, dword ptr [ebx + 0xac]
+52bc35  call 0x5be88c  ; SimGui::TextEdit::getText
+52bc3a  push esp
+52bc3b  call 0x6a6894
+52bc40  pop ecx
+52bc41  test eax, eax
+52bc43  je 0x52bc78
+52bc45  mov edx, esp
+52bc47  mov eax, dword ptr [ebx + 0xac]
+52bc4d  call 0x4c3c2c
+52bc52  mov edx, esp
+52bc54  mov ecx, esi
+52bc56  mov eax, dword ptr [ebx + 0x78]
+52bc59  call 0x667354  ; IRCClient::send
+52bc5e  mov edx, 0x6e0022
+52bc63  mov eax, dword ptr [ebx + 0xac]
+52bc69  mov ecx, dword ptr [eax]
+52bc6b  call dword ptr [ecx + 0x104]
+52bc71  xor eax, eax
+52bc73  jmp 0x52bda7
+52bc78  mov edx, 0x1ffec
+52bc7d  mov eax, dword ptr [ebx + 0x44]
+52bc80  call 0x591348  ; SimTagDictionary::getString
+52bc85  mov ecx, eax
+52bc87  mov edx, 0x6e0023
+52bc8c  mov eax, dword ptr [0x6fb57c]
+52bc91  call 0x5d43f0  ; CMDConsole::setVariable
+52bc96  mov eax, dword ptr [ebx + 0x70]
+52bc99  mov ecx, 0x1adb4
+52bc9e  xor edx, edx
+52bca0  mov ebx, dword ptr [eax]
+52bca2  call dword ptr [ebx + 0x25c]
+52bca8  xor eax, eax
+52bcaa  jmp 0x52bda7
+52bcaf  xor ecx, ecx
+52bcb1  xor edx, edx
+52bcb3  mov eax, dword ptr [ebx + 0x78]
+52bcb6  call 0x66578c  ; IRCClient::findChannel
+52bcbb  mov edi, eax
+52bcbd  mov eax, dword ptr [ebx + 0x94]
+52bcc3  call 0x4e388c
+52bcc8  mov esi, eax
+52bcca  test esi, esi
+52bccc  je 0x52bcf5
+52bcce  test edi, edi
+52bcd0  je 0x52bcf5
+52bcd2  mov edx, esi
+52bcd4  mov eax, edi
+52bcd6  call 0x668188  ; IRCClient::Channel::findPerson
+52bcdb  test eax, eax
+52bcdd  je 0x52bcf5
+52bcdf  mov ecx, dword ptr [eax]
+52bce1  mov eax, dword ptr [ebx + 0x78]
+52bce4  mov edx, esi
+52bce6  test byte ptr [ecx + 0x10], 4
+52bcea  sete cl
+52bced  and ecx, 1
+52bcf0  call 0x667958  ; IRCClient::ignore
+52bcf5  xor eax, eax
+52bcf7  jmp 0x52bda7
+52bcfc  mov eax, dword ptr [ebx + 0x94]
+52bd02  call 0x4e388c
+52bd07  test eax, eax
+52bd09  je 0x52bd15
+52bd0b  mov edx, eax
+52bd0d  mov eax, dword ptr [ebx + 0x78]
+52bd10  call 0x667874  ; IRCClient::setOperator
+52bd15  xor eax, eax
+52bd17  jmp 0x52bda7
+52bd1c  mov eax, dword ptr [ebx + 0x94]
+52bd22  call 0x4e388c
+52bd27  test eax, eax
+52bd29  je 0x52bd35
+52bd2b  mov edx, eax
+52bd2d  mov eax, dword ptr [ebx + 0x78]
+52bd30  call 0x6678f8  ; IRCClient::setSpectator
+52bd35  xor eax, eax
+52bd37  jmp 0x52bda7
+52bd39  mov eax, dword ptr [ebx + 0x94]
+52bd3f  call 0x4e388c
+52bd44  test eax, eax
+52bd46  je 0x52bd52
+52bd48  mov edx, eax
+52bd4a  mov eax, dword ptr [ebx + 0x78]
+52bd4d  call 0x6678a4  ; IRCClient::setSpeaker
+52bd52  xor eax, eax
+52bd54  jmp 0x52bda7
+52bd56  mov eax, dword ptr [ebx + 0x90]
+52bd5c  call 0x4e388c
+52bd61  test eax, eax
+52bd63  je 0x52bd83
+52bd65  push 0x6e002e
+52bd6a  push eax
+52bd6b  call 0x671af8
+52bd70  add esp, 8
+52bd73  test eax, eax
+52bd75  je 0x52bd83
+52bd77  mov edx, 0x6e0035
+52bd7c  mov eax, ebx
+52bd7e  call 0x52ac5c
+52bd83  xor eax, eax
+52bd85  jmp 0x52bda7
+52bd87  mov eax, dword ptr [ebx + 0x70]
+52bd8a  mov edx, ebx
+52bd8c  mov ecx, 0x186ad
+52bd91  mov ebx, dword ptr [eax]
+52bd93  call dword ptr [ebx + 0x25c]
+52bd99  jmp 0x52bda7
+52bd9b  lea eax, [ebx + 0x4c]
+52bd9e  mov ecx, esi
+52bda0  mov edx, edi
+52bda2  call 0x5b92c0  ; SimGui::Responder::onMessage
+52bda7  add esp, 0x100
+52bdad  pop edi
+52bdae  pop esi
+52bdaf  pop ebx
+52bdb0  ret 
+52bdb1  nop 
+52bdb2  nop 
+52bdb3  nop 
+52bdb4  push ebp
+52bdb5  mov ebp, esp
+52bdb7  add esp, -8
+52bdba  push ebx
+52bdbb  mov ebx, eax
+52bdbd  push esi
+52bdbe  push edi
+52bdbf  mov dword ptr [ebp - 4], ecx
+52bdc2  mov al, byte ptr [ebx + 0x7c]
+52bdc5  test al, al
+52bdc7  jne 0x52bdec
+52bdc9  xor edx, edx
+52bdcb  mov eax, ebx
+52bdcd  call 0x52ad44
+52bdd2  mov edx, dword ptr [ebx + 0x98]
+52bdd8  mov byte ptr [edx + 0x1b4], 0
+52bddf  mov ecx, dword ptr [ebx + 0xa8]
+52bde5  mov byte ptr [ecx + 0x1b4], 0
+52bdec  inc byte ptr [ebx + 0x7c]
+52bdef  mov eax, dword ptr [ebp - 4]
+52bdf2  call 0x5ba980  ; SimGui::Control::getTag
+52bdf7  sub eax, 0x1add1
+52bdfc  jne 0x52beb0
+52be02  mov edx, 0x1fff1
+52be07  mov eax, dword ptr [ebx + 0x44]
+52be0a  call 0x591348  ; SimTagDictionary::getString
+52be0f  mov ebx, eax
+52be11  mov edx, 0x6e0049
+52be16  mov eax, dword ptr [0x6fb57c]
+52be1b  call 0x5d44d8  ; CMDConsole::getVariable
+52be20  mov esi, eax
+52be22  mov edx, 0x6e005f
+52be27  mov eax, dword ptr [0x6fb57c]
+52be2c  call 0x5d44d8  ; CMDConsole::getVariable
+52be31  mov edi, eax
+52be33  test ebx, ebx
+52be35  je 0x52beb0
+52be37  mov al, byte ptr [ebx]
+52be39  test al, al
+52be3b  je 0x52beb0
+52be3d  test esi, esi
+52be3f  je 0x52beb0
+52be41  mov dl, byte ptr [esi]
+52be43  test dl, dl
+52be45  je 0x52beb0
+52be47  test edi, edi
+52be49  je 0x52beb0
+52be4b  mov cl, byte ptr [edi]
+52be4d  test cl, cl
+52be4f  je 0x52beb0
+52be51  push ebx
+52be52  call 0x6a6894
+52be57  pop ecx
+52be58  push eax
+52be59  push esi
+52be5a  call 0x6a6894
+52be5f  pop ecx
+52be60  pop edx
+52be61  add edx, eax
+52be63  push edx
+52be64  push edi
+52be65  call 0x6a6894
+52be6a  pop ecx
+52be6b  pop ecx
+52be6c  add ecx, eax
+52be6e  sub ecx, 3
+52be71  push ecx
+52be72  call 0x4484b8
+52be77  pop ecx
+52be78  mov dword ptr [ebp - 8], eax
+52be7b  mov eax, dword ptr [ebp - 8]
+52be7e  test eax, eax
+52be80  je 0x52beb0
+52be82  push edi
+52be83  push esi
+52be84  push ebx
+52be85  mov eax, dword ptr [ebp - 8]
+52be88  push eax
+52be89  call 0x6aad50
+52be8e  add esp, 0x10
+52be91  mov edx, 0x233e9
+52be96  mov eax, dword ptr [ebp - 4]
+52be99  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52be9e  mov edx, dword ptr [ebp - 8]
+52bea1  call 0x5cc5b8  ; SimGui::TextWrap::setText
+52bea6  mov ecx, dword ptr [ebp - 8]
+52bea9  push ecx
+52beaa  call 0x44854c
+52beaf  pop ecx
+52beb0  pop edi
+52beb1  pop esi
+52beb2  pop ebx
+52beb3  pop ecx
+52beb4  pop ecx
+52beb5  pop ebp
+52beb6  ret 4
+52beb9  nop 
+52beba  nop 
+52bebb  nop 
+52bebc  push ebx
+52bebd  mov ebx, eax
+52bebf  push esi
+52bec0  push edi
+52bec1  push ebp
+52bec2  add esp, 0xfffffcfc
+52bec8  dec byte ptr [ebx + 0x7c]
+52becb  mov edi, ecx
+52becd  mov al, byte ptr [ebx + 0x7c]
+52bed0  mov esi, edx
+52bed2  test al, al
+52bed4  jne 0x52bef0
+52bed6  mov edx, dword ptr [ebx + 0x98]
+52bedc  mov byte ptr [edx + 0x1b4], 1
+52bee3  mov ecx, dword ptr [ebx + 0xa8]
+52bee9  mov byte ptr [ecx + 0x1b4], 1
+52bef0  mov eax, esi
+52bef2  call 0x5ba980  ; SimGui::Control::getTag
+52bef7  cmp eax, 0x1adcd
+52befc  jg 0x52bf27
+52befe  je 0x52c31b
+52bf04  sub eax, 0x1adc8
+52bf09  je 0x52bf4b
+52bf0b  sub eax, 2
+52bf0e  je 0x52c118
+52bf14  dec eax
+52bf15  je 0x52c17e
+52bf1b  dec eax
+52bf1c  je 0x52c3a7
+52bf22  jmp 0x52c3fe
+52bf27  sub eax, 0x1adce
+52bf2c  je 0x52c39b
+52bf32  sub eax, 3
+52bf35  je 0x52c283
+52bf3b  sub eax, 0x4e22
+52bf40  je 0x52c236
+52bf46  jmp 0x52c3fe
+52bf4b  cmp edi, 0x1adb1
+52bf51  jne 0x52c0fc
+52bf57  mov edx, 0x6e0076
+52bf5c  mov eax, dword ptr [0x6fb57c]
+52bf61  call 0x5d44d8  ; CMDConsole::getVariable
+52bf66  mov esi, eax
+52bf68  mov edx, 0x6e0089
+52bf6d  xor ecx, ecx
+52bf6f  mov eax, dword ptr [0x6fb57c]
+52bf74  call 0x5d4528  ; CMDConsole::getIntVariable
+52bf79  mov ebp, eax
+52bf7b  mov edx, 0x6e009a
+52bf80  mov eax, dword ptr [0x6fb57c]
+52bf85  call 0x5d44d8  ; CMDConsole::getVariable
+52bf8a  mov edi, eax
+52bf8c  mov edx, 0x6e00a9
+52bf91  mov eax, dword ptr [0x6fb57c]
+52bf96  call 0x5d44d8  ; CMDConsole::getVariable
+52bf9b  mov dword ptr [esp], eax
+52bf9e  mov ecx, dword ptr [ebx + 0x78]
+52bfa1  mov eax, dword ptr [ecx + 0x89c]
+52bfa7  cmp eax, 0x102d6c
+52bfac  je 0x52c003
+52bfae  push edi
+52bfaf  call 0x6a6894
+52bfb4  pop ecx
+52bfb5  test eax, eax
+52bfb7  je 0x52bffc
+52bfb9  mov edx, dword ptr [esp]
+52bfbc  push edx
+52bfbd  call 0x6a6894
+52bfc2  pop ecx
+52bfc3  test eax, eax
+52bfc5  je 0x52bffc
+52bfc7  push esi
+52bfc8  call 0x6a6894
+52bfcd  pop ecx
+52bfce  test eax, eax
+52bfd0  je 0x52bffc
+52bfd2  mov edx, 0x6e00b8
+52bfd7  mov ecx, esi
+52bfd9  mov eax, dword ptr [0x6fb57c]
+52bfde  call 0x5d43f0  ; CMDConsole::setVariable
+52bfe3  mov edx, 0x6e00c5
+52bfe8  mov ecx, ebp
+52bfea  mov eax, dword ptr [0x6fb57c]
+52bfef  call 0x5d443c  ; CMDConsole::setIntVariable
+52bff4  mov eax, dword ptr [ebx + 0x78]
+52bff7  call 0x664e70  ; IRCClient::connect
+52bffc  xor eax, eax
+52bffe  jmp 0x52c410
+52c003  mov edx, 0x6e00d6
+52c008  mov eax, dword ptr [0x6fb57c]
+52c00d  call 0x5d44d8  ; CMDConsole::getVariable
+52c012  push eax
+52c013  push esi
+52c014  call 0x671af8
+52c019  add esp, 8
+52c01c  test eax, eax
+52c01e  jne 0x52c035
+52c020  mov edx, 0x6e00e3
+52c025  xor ecx, ecx
+52c027  mov eax, dword ptr [0x6fb57c]
+52c02c  call 0x5d4528  ; CMDConsole::getIntVariable
+52c031  cmp ebp, eax
+52c033  je 0x52c067
+52c035  mov eax, dword ptr [ebx + 0x78]
+52c038  call 0x66510c  ; IRCClient::disconnect
+52c03d  mov edx, 0x6e00f4
+52c042  mov ecx, esi
+52c044  mov eax, dword ptr [0x6fb57c]
+52c049  call 0x5d43f0  ; CMDConsole::setVariable
+52c04e  mov edx, 0x6e0101
+52c053  mov ecx, ebp
+52c055  mov eax, dword ptr [0x6fb57c]
+52c05a  call 0x5d443c  ; CMDConsole::setIntVariable
+52c05f  mov eax, dword ptr [ebx + 0x78]
+52c062  call 0x664e70  ; IRCClient::connect
+52c067  mov eax, dword ptr [ebx + 0x78]
+52c06a  mov edx, dword ptr [eax + 0x8a0]
+52c070  test edx, edx
+52c072  je 0x52c07e
+52c074  mov ecx, dword ptr [eax + 0x8ac]
+52c07a  mov esi, dword ptr [ecx]
+52c07c  jmp 0x52c080
+52c07e  xor esi, esi
+52c080  test esi, esi
+52c082  je 0x52c3fe
+52c088  mov eax, dword ptr [esi]
+52c08a  mov edx, edi
+52c08c  mov cl, byte ptr [eax]
+52c08e  cmp cl, byte ptr [edx]
+52c090  jne 0x52c0d6
+52c092  test cl, cl
+52c094  je 0x52c0a8
+52c096  mov cl, byte ptr [eax + 1]
+52c099  cmp cl, byte ptr [edx + 1]
+52c09c  jne 0x52c0d6
+52c09e  add eax, 2
+52c0a1  add edx, 2
+52c0a4  test cl, cl
+52c0a6  jne 0x52c08c
+52c0a8  jne 0x52c0d6
+52c0aa  mov eax, dword ptr [esi + 4]
+52c0ad  mov edx, dword ptr [esp]
+52c0b0  mov cl, byte ptr [eax]
+52c0b2  cmp cl, byte ptr [edx]
+52c0b4  jne 0x52c0d0
+52c0b6  test cl, cl
+52c0b8  je 0x52c3fe
+52c0be  mov cl, byte ptr [eax + 1]
+52c0c1  cmp cl, byte ptr [edx + 1]
+52c0c4  jne 0x52c0d0
+52c0c6  add eax, 2
+52c0c9  add edx, 2
+52c0cc  test cl, cl
+52c0ce  jne 0x52c0b0
+52c0d0  je 0x52c3fe
+52c0d6  push edi
+52c0d7  push 0x6e0112
+52c0dc  lea eax, [esp + 0xc]
+52c0e0  push eax
+52c0e1  call 0x6aad50
+52c0e6  add esp, 0xc
+52c0e9  lea edx, [esp + 4]
+52c0ed  xor ecx, ecx
+52c0ef  mov eax, dword ptr [ebx + 0x78]
+52c0f2  call 0x667354  ; IRCClient::send
+52c0f7  jmp 0x52c3fe
+52c0fc  mov edx, dword ptr [ebx + 0x78]
+52c0ff  mov ecx, dword ptr [edx + 0x89c]
+52c105  cmp ecx, 0x102d6c
+52c10b  je 0x52c3fe
+52c111  xor eax, eax
+52c113  jmp 0x52c410
+52c118  cmp edi, 0x1adb1
+52c11e  jne 0x52c16f
+52c120  mov edx, 0x6e011b
+52c125  mov eax, dword ptr [0x6fb57c]
+52c12a  call 0x5d44d8  ; CMDConsole::getVariable
+52c12f  mov esi, eax
+52c131  mov edx, 0x6e012c
+52c136  mov eax, dword ptr [0x6fb57c]
+52c13b  call 0x5d44d8  ; CMDConsole::getVariable
+52c140  mov edi, eax
+52c142  push esi
+52c143  call 0x6a6894
+52c148  pop ecx
+52c149  test eax, eax
+52c14b  je 0x52c16f
+52c14d  push edi
+52c14e  push esi
+52c14f  push 0x6e0139
+52c154  lea eax, [esp + 0x10]
+52c158  push eax
+52c159  call 0x6aad50
+52c15e  add esp, 0x10
+52c161  lea edx, [esp + 4]
+52c165  xor ecx, ecx
+52c167  mov eax, dword ptr [ebx + 0x78]
+52c16a  call 0x667354  ; IRCClient::send
+52c16f  mov edx, ebx
+52c171  mov eax, dword ptr [ebx + 0x78]
+52c174  call 0x667aa4  ; IRCClient::setNotifyObject
+52c179  jmp 0x52c3fe
+52c17e  mov eax, dword ptr [ebx + 0x78]
+52c181  mov edx, dword ptr [eax + 0x8a0]
+52c187  test edx, edx
+52c189  je 0x52c195
+52c18b  mov ecx, dword ptr [eax + 0x8ac]
+52c191  mov eax, dword ptr [ecx]
+52c193  jmp 0x52c197
+52c195  xor eax, eax
+52c197  test eax, eax
+52c199  je 0x52c1e1
+52c19b  test byte ptr [eax + 0x10], 8
+52c19f  je 0x52c1e1
+52c1a1  cmp edi, 0x1adb1
+52c1a7  jne 0x52c1b8
+52c1a9  mov edx, 0x6e0145
+52c1ae  xor ecx, ecx
+52c1b0  mov eax, dword ptr [ebx + 0x78]
+52c1b3  call 0x667354  ; IRCClient::send
+52c1b8  mov eax, dword ptr [ebx + 0x80]
+52c1be  test eax, eax
+52c1c0  je 0x52c3fe
+52c1c6  mov ecx, eax
+52c1c8  mov eax, ebx
+52c1ca  mov edx, ebx
+52c1cc  mov esi, dword ptr [eax]
+52c1ce  call dword ptr [esi + 0x84]
+52c1d4  xor eax, eax
+52c1d6  mov dword ptr [ebx + 0x80], eax
+52c1dc  jmp 0x52c3fe
+52c1e1  cmp edi, 0x1adb1
+52c1e7  jne 0x52c3fe
+52c1ed  mov edx, 0x6e014b
+52c1f2  mov eax, dword ptr [0x6fb57c]
+52c1f7  call 0x5d44d8  ; CMDConsole::getVariable
+52c1fc  push eax
+52c1fd  push 0x6e015c
+52c202  lea edx, [esp + 0xc]
+52c206  push edx
+52c207  call 0x6aad50
+52c20c  add esp, 0xc
+52c20f  mov ecx, 0x6e0176
+52c214  mov edx, 0x6e0165
+52c219  mov eax, dword ptr [0x6fb57c]
+52c21e  call 0x5d43f0  ; CMDConsole::setVariable
+52c223  lea edx, [esp + 4]
+52c227  xor ecx, ecx
+52c229  mov eax, dword ptr [ebx + 0x78]
+52c22c  call 0x667354  ; IRCClient::send
+52c231  jmp 0x52c3fe
+52c236  cmp edi, 0x1adb1
+52c23c  jne 0x52c3fe
+52c242  mov edx, 0x222e5
+52c247  mov eax, esi
+52c249  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52c24e  test eax, eax
+52c250  je 0x52c3fe
+52c256  lea edx, [esp + 0x204]
+52c25d  call 0x5be88c  ; SimGui::TextEdit::getText
+52c262  lea eax, [esp + 0x204]
+52c269  mov ecx, dword ptr [0x6fb57c]
+52c26f  push eax
+52c270  push 0x6e0177
+52c275  push ecx
+52c276  call 0x5d4734  ; CMDConsole::evaluatef
+52c27b  add esp, 0xc
+52c27e  jmp 0x52c3fe
+52c283  cmp edi, 0x1adb1
+52c289  jne 0x52c2c5
+52c28b  mov edx, 0x6e01a8
+52c290  mov eax, dword ptr [0x6fb57c]
+52c295  call 0x5d44d8  ; CMDConsole::getVariable
+52c29a  test eax, eax
+52c29c  je 0x52c2c5
+52c29e  mov cl, byte ptr [eax]
+52c2a0  test cl, cl
+52c2a2  je 0x52c2c5
+52c2a4  push eax
+52c2a5  push 0x6e01bf
+52c2aa  lea eax, [esp + 0xc]
+52c2ae  push eax
+52c2af  call 0x6aad50
+52c2b4  add esp, 0xc
+52c2b7  lea edx, [esp + 4]
+52c2bb  xor ecx, ecx
+52c2bd  mov eax, dword ptr [ebx + 0x78]
+52c2c0  call 0x667354  ; IRCClient::send
+52c2c5  mov edx, 0x6e01c8
+52c2ca  mov eax, dword ptr [0x6fb57c]
+52c2cf  call 0x5d44d8  ; CMDConsole::getVariable
+52c2d4  mov edi, eax
+52c2d6  mov edx, 0x233ea
+52c2db  mov eax, esi
+52c2dd  call 0x5ba768  ; SimGui::Control::findControlWithTag
+52c2e2  test edi, edi
+52c2e4  je 0x52c3fe
+52c2ea  mov cl, byte ptr [edi]
+52c2ec  test cl, cl
+52c2ee  je 0x52c3fe
+52c2f4  test eax, eax
+52c2f6  je 0x52c3fe
+52c2fc  mov al, byte ptr [eax + 0x3d8]
+52c302  test al, al
+52c304  je 0x52c3fe
+52c30a  mov cl, 1
+52c30c  mov edx, edi
+52c30e  mov eax, dword ptr [ebx + 0x78]
+52c311  call 0x667958  ; IRCClient::ignore
+52c316  jmp 0x52c3fe
+52c31b  cmp edi, 0x1adb1
+52c321  jne 0x52c3fe
+52c327  xor ecx, ecx
+52c329  xor edx, edx
+52c32b  mov eax, dword ptr [ebx + 0x78]
+52c32e  call 0x66578c  ; IRCClient::findChannel
+52c333  mov edi, eax
+52c335  mov edx, 0x6e01de
+52c33a  mov eax, dword ptr [0x6fb57c]
+52c33f  call 0x5d44d8  ; CMDConsole::getVariable
+52c344  mov esi, eax
+52c346  test esi, esi
+52c348  je 0x52c3fe
+52c34e  test edi, edi
+52c350  je 0x52c3fe
+52c356  mov edx, 0x6e01f2
+52c35b  mov eax, dword ptr [0x6fb57c]
+52c360  call 0x5d44d8  ; CMDConsole::getVariable
+52c365  test eax, eax
+52c367  je 0x52c36f
+52c369  mov cl, byte ptr [eax]
+52c36b  test cl, cl
+52c36d  jne 0x52c374
+52c36f  mov eax, 0x6e0216
+52c374  push eax
+52c375  push esi
+52c376  mov edx, dword ptr [edi]
+52c378  push edx
+52c379  push 0x6e0206
+52c37e  lea ecx, [esp + 0x14]
+52c382  push ecx
+52c383  call 0x6aad50
+52c388  add esp, 0x14
+52c38b  lea edx, [esp + 4]
+52c38f  xor ecx, ecx
+52c391  mov eax, dword ptr [ebx + 0x78]
+52c394  call 0x667354  ; IRCClient::send
+52c399  jmp 0x52c3fe
+52c39b  mov edx, ebx
+52c39d  mov eax, dword ptr [ebx + 0x78]
+52c3a0  call 0x667aa4  ; IRCClient::setNotifyObject
+52c3a5  jmp 0x52c3fe
+52c3a7  cmp edi, 0x1adb1
+52c3ad  jne 0x52c3fe
+52c3af  mov edx, 0x6e021e
+52c3b4  mov eax, dword ptr [0x6fb57c]
+52c3b9  call 0x5d44d8  ; CMDConsole::getVariable
+52c3be  mov esi, eax
+52c3c0  xor ecx, ecx
+52c3c2  xor edx, edx
+52c3c4  mov eax, dword ptr [ebx + 0x78]
+52c3c7  call 0x66578c  ; IRCClient::findChannel
+52c3cc  test eax, eax
+52c3ce  je 0x52c3fe
+52c3d0  test esi, esi
+52c3d2  je 0x52c3fe
+52c3d4  mov dl, byte ptr [esi]
+52c3d6  test dl, dl
+52c3d8  je 0x52c3fe
+52c3da  mov eax, dword ptr [eax]
+52c3dc  push eax
+52c3dd  push esi
+52c3de  push 0x6e0234
+52c3e3  lea ecx, [esp + 0x10]
+52c3e7  push ecx
+52c3e8  call 0x6aad50
+52c3ed  add esp, 0x10
+52c3f0  lea edx, [esp + 4]
+52c3f4  xor ecx, ecx
+52c3f6  mov eax, dword ptr [ebx + 0x78]
+52c3f9  call 0x667354  ; IRCClient::send
+52c3fe  mov al, byte ptr [ebx + 0x7c]
+52c401  test al, al
+52c403  jne 0x52c40e
+52c405  mov dl, 1
+52c407  mov eax, ebx
+52c409  call 0x52ad44
+52c40e  xor eax, eax
+52c410  add esp, 0x304
+52c416  pop ebp
+52c417  pop edi
+52c418  pop esi
+52c419  pop ebx
+52c41a  ret 
+52c41b  nop 
+52c41c  mov ah, 0
+52c41e  add byte ptr [eax], al
+52c420  add eax, dword ptr [eax]
+52c422  xor byte ptr [eax], al
+52c424  add byte ptr [eax], al
+52c426  add byte ptr [eax], al
+52c428  ja 0x52c42a
+52c42a  add byte ptr [eax], al
+52c42c  inc esp
+52c42d  add byte ptr [eax + eax], dl
+52c431  add byte ptr [eax], al
+52c433  add byte ptr [eax], al
+52c435  add byte ptr [eax], al
+52c437  add byte ptr [eax], al
+52c439  add byte ptr [eax], al
+52c43b  add byte ptr [ecx], cl
+52c43d  add byte ptr [eax], al
+52c43f  add byte ptr [ecx], cl
+52c441  add byte ptr [eax], al
+52c443  add al, cl
+52c445  stosd dword ptr es:[edi], eax
+52c446  push edx
+52c447  add byte ptr [ebx], al
+52c449  add byte ptr [eax], bl
+52c44c  push ebx
+52c44d  imul ebp, dword ptr [ebp + 0x47], 0x3a3a6975
+52c454  dec ecx
+52c455  push edx
+52c456  inc ebx
+52c457  inc esp
+52c458  insb byte ptr es:[edi], dx
+52c45a  popal 
+52c45d  je 0x52c4c4
+52c45f  add byte ptr [eax + esi + 0x42], bl
+52c463  add byte ptr [eax], al
+52c465  add byte ptr [eax], al
+52c467  add byte ptr [ebx], al
+52c469  add byte ptr [eax], al
+52c46b  add byte ptr [eax], al
+52c46d  add byte ptr [eax], al
+52c46f  add byte ptr [eax], al
+52c471  add byte ptr [eax], al
+52c473  add byte ptr [eax], al
+52c475  add byte ptr [eax], al
+52c477  add byte ptr [ebp - 0x75], dl
+52c47a  in al, dx
+52c47b  pop ebp
+52c47c  ret 4
+52c47f  nop 
+52c480  push ebp
+52c481  mov ebp, esp
+52c483  pop ebp
+52c484  ret 4
+52c487  nop 
+52c488  add eax, -0x4c
+52c48b  jmp 0x52b71c  ; IRCChatDelegate::onMessage
+52c490  add eax, -0x4c
+52c493  jmp 0x52b6a0

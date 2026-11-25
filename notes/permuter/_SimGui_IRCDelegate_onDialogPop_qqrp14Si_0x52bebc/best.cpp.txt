@@ -1,0 +1,144 @@
+{
+   char buf[512];
+   dialogDepth--;
+   if (dialogDepth == 0)
+   {
+      btn98->active = true;
+      btnOptions->active = true;
+   }
+   switch (dialogGui->getTag())
+   {
+   case 0x1adc8:
+      if (message == 0x1adb1)
+      {
+         const char *server;
+         const char *nick;
+         int port;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+         if (ircClient->getState() != 0x102d6c)
+         {
+            if (strlen(nick) && strlen(real) && strlen(server))
+            {
+               Console->setVariable("$IRC::Server", server);
+               Console->setIntVariable("$IRC::ServerPort", port);
+               ircClient->connect();
+            }
+            return 0;
+         }
+         if (stricmp(server, Console->getVariable("$IRC::Server")) || port != Console->getIntVariable("$IRC::ServerPort", 0))
+         {
+            ircClient->disconnect();
+            Console->setVariable("$IRC::Server", server);
+            Console->setIntVariable("$IRC::ServerPort", port);
+            ircClient->connect();
+         }
+         IRCClient::Person *me = ircClient->getMe();
+         if (me)
+         {
+            if (strcmp(me->nick, nick) || strcmp(me->real, real))
+            {
+               sprintf(buf, "/nick %s", nick);
+               ircClient->send(buf);
+            }
+         }
+      }
+      else if (ircClient->getState() != 0x102d6c)
+         return 0;
+      break;
+   case 0x1adca:
+      if (message == 0x1adb1)
+      {
+         const char *channel = Console->getVariable("$IRCMsg::Channel");
+         const char *key = Console->getVariable("$IRCMsg::Key");
+         if (strlen(channel))
+         {
+            sprintf(buf, "/JOIN %s %s", channel, key);
+            ircClient->send(buf);
+         }
+      }
+      ircClient->setNotifyObject(this);
+      break;
+   case 0x1adcb:
+      {
+         IRCClient::Person *me = ircClient->getMe();
+         if (me && (me->flags & IRCClient::PERSON_AWAY))
+         {
+            if (message == 0x1adb1)
+               ircClient->send("/away");
+            if (pendingMsg)
+            {
+               onMessage(this, pendingMsg);
+               pendingMsg = 0;
+            }
+         }
+         else if (message == 0x1adb1)
+         {
+            sprintf(buf, "/away %s", Console->getVariable("$IRCMsg::AwayMsg"));
+            Console->setVariable("$IRCMsg::AwayMsg", "");
+            ircClient->send(buf);
+         }
+      }
+      break;
+   case 0x1fbf3:
+      if (message == 0x1adb1)
+      {
+         Control *edit = dialogGui->findControlWithTag(0x222e5);
+         if (edit)
+         {
+            char text[256];
+            ((TextEdit *) edit)->getText(text);
+            Console->evaluatef("joinServer($Client::ConnectTo, \"%s\", \"irc.gui\");", text);
+         }
+      }
+      break;
+   case 0x1add1:
+      {
+         const char *str;
+         if (message == 0x1adb1 && (str = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *str)
+         {
+            sprintf(buf, "/join %s", str);
+            ircClient->send(buf);
+         }
+         str = Console->getVariable("$IRCMsg::InvitePerson");
+         UnivButton_dc *ignore = (UnivButton_dc *) dialogGui->findControlWithTag(0x233ea);
+         if (str && *str && ignore && ignore->set)
+            ircClient->ignore(str, true);
+      }
+      break;
+   case 0x1adcd:
+      if (message == 0x1adb1)
+      {
+         IRCClient::Channel *channel = ircClient->findChannel(NULL, false);
+         const char *nick = Console->getVariable("$IRCMsg::KickPerson");
+         if (nick) if (channel)
+         {
+            const char *reason = Console->getVariable("$IRCMsg::KickReason");
+            sprintf(buf, "/kick %s %s :%s", channel->name, nick, (reason && *reason) ? reason : "Goodbye");
+            ircClient->send(buf);
+         }
+      }
+      break;
+   case 0x1adce:
+      ircClient->setNotifyObject(this);
+      break;
+   case 0x1adcc:
+      if (message == 0x1adb1)
+      {
+         const char *person = Console->getVariable("$IRCMsg::InvitePerson");
+         IRCClient::Channel *channel = ircClient->findChannel(NULL, false);
+         if (channel && person && *person)
+         {
+            sprintf(buf, "/invite %s %s", person, channel->name);
+            ircClient->send(buf);
+         }
+      }
+      break;
+   }
+   if (dialogDepth == 0)
+      setActive(true);
+   return 0;
+}

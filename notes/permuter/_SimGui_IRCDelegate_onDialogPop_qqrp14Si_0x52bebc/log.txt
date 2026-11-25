@@ -1,0 +1,5 @@
+start _SimGui_IRCDelegate_onDialogPop_qqrp14Si_0x52bebc: exact False, same size False, -S 99.9%, raw 95.1%
+round 1: 93 candidates
+  better: split_and  exact False same size False -S 99.9 raw 96.6
+round 2: 285 candidates
+round 3: 273 candidates

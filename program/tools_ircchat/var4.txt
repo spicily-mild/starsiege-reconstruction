@@ -1,0 +1,225 @@
+@@ old
+         const char *server;
+         const char *nick;
+         int port;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ snpr
+         const char *server;
+         const char *nick;
+         int port;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ snrp
+         const char *server;
+         const char *nick;
+         const char *real;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ spnr
+         const char *server;
+         int port;
+         const char *nick;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ sprn
+         const char *server;
+         int port;
+         const char *real;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ srnp
+         const char *server;
+         const char *real;
+         const char *nick;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ srpn
+         const char *server;
+         const char *real;
+         int port;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ nspr
+         const char *nick;
+         const char *server;
+         int port;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ nsrp
+         const char *nick;
+         const char *server;
+         const char *real;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ npsr
+         const char *nick;
+         int port;
+         const char *server;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ nprs
+         const char *nick;
+         int port;
+         const char *real;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ nrsp
+         const char *nick;
+         const char *real;
+         const char *server;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ nrps
+         const char *nick;
+         const char *real;
+         int port;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ psnr
+         int port;
+         const char *server;
+         const char *nick;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ psrn
+         int port;
+         const char *server;
+         const char *real;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ pnsr
+         int port;
+         const char *nick;
+         const char *server;
+         const char *real;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ pnrs
+         int port;
+         const char *nick;
+         const char *real;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ prsn
+         int port;
+         const char *real;
+         const char *server;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ prns
+         int port;
+         const char *real;
+         const char *nick;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rsnp
+         const char *real;
+         const char *server;
+         const char *nick;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rspn
+         const char *real;
+         const char *server;
+         int port;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rnsp
+         const char *real;
+         const char *nick;
+         const char *server;
+         int port;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rnps
+         const char *real;
+         const char *nick;
+         int port;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rpsn
+         const char *real;
+         int port;
+         const char *server;
+         const char *nick;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");
+@@ rpns
+         const char *real;
+         int port;
+         const char *nick;
+         const char *server;
+         server = Console->getVariable("$IRCMsg::NewServer");
+         port = Console->getIntVariable("$IRCMsg::NewPort", 0);
+         nick = Console->getVariable("$IRC::NickName");
+         real = Console->getVariable("$IRC::RealName");

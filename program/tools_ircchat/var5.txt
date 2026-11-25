@@ -1,0 +1,8 @@
+@@ old
+         if (message == 0x1adb1 && (room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL && *room)
+@@ a
+         if (message == 0x1adb1 && (room = Console->getVariable("$IRCMsg::InviteChannel")) && *room)
+@@ b
+         if (message == 0x1adb1 && ((room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL) && (*room != 0))
+@@ c
+         if ((message == 0x1adb1) && ((room = Console->getVariable("$IRCMsg::InviteChannel")) != NULL) && (*room != '\0'))

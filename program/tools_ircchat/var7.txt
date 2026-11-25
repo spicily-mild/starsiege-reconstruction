@@ -1,0 +1,16 @@
+@@ old
+         if (!sel)
+            sel = "";
+@@ a
+         if (!sel)
+            sel = "";
+         const char *unusedEmpty = "";
+@@ b
+         const char *unusedEmpty = "";
+         if (!sel)
+            sel = "";
+@@ c
+         if (!sel)
+            sel = "";
+         else if (sel == "")
+            sel = "";
