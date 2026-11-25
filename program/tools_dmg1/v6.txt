@@ -1,0 +1,39 @@
+@@ old
+            if (m == 1)
+               sfc->drawBitmap2d(damageSfc, &p);
+            else
+            {
+               Point2I stretch(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+            }
+@@ a
+            if (m == 1)
+               sfc->drawBitmap2d(damageSfc, &p);
+            else
+            {
+               GFXBitmap *src = damageSfc;
+               Point2I stretch(0x20, 0x20);
+               sfc->drawBitmap2d(src, &p, &stretch);
+            }
+@@ b
+            Point2I stretch(0x20, 0x20);
+            if (m == 1)
+               sfc->drawBitmap2d(damageSfc, &p);
+            else
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+@@ c
+            if (m == 1)
+               sfc->drawBitmap2d(damageSfc, &p);
+            else
+            {
+               Point2I stretch;
+               stretch.set(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+            }
+@@ d
+            Point2I stretch(0x20, 0x20);
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+            if (m == 1)
+               sfc->drawBitmap2d(damageSfc, &p);
+            else
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);

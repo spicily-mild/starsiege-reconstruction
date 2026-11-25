@@ -1,0 +1,7 @@
+@@ old
+            Point2I ce = content->extent;
+            int w = ce.x;
+            RectI clip(0, 0, ce.x - 1, ce.y - 1);
+@@ now
+            Point2I ce = content->extent;
+            RectI clip(0, 0, ce.x - 1, ce.y - 1);

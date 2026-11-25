@@ -1,0 +1,25 @@
+@@ old
+      if (mtrInt204 == 1)
+         drawFlashIn(sfc, p);
+      else
+         drawFlashOut(sfc, p);
+@@ notEq
+      if (mtrInt204 != 1)
+         drawFlashOut(sfc, p);
+      else
+         drawFlashIn(sfc, p);
+@@ ref
+      if (mtrInt204 == 1)
+         drawFlashIn(sfc, Point2I(p.x, p.y));
+      else
+         drawFlashOut(sfc, Point2I(p.x, p.y));
+@@ in_only
+      if (mtrInt204 == 1)
+         drawFlashIn(sfc, p);
+      else
+         drawFlashOut(sfc, Point2I(p.x, p.y));
+@@ out_only
+      if (mtrInt204 == 1)
+         drawFlashIn(sfc, Point2I(p.x, p.y));
+      else
+         drawFlashOut(sfc, p);

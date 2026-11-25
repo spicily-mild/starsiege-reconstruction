@@ -1,0 +1,23 @@
+@@ old
+            int m = hudMode;
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+            if (m == 1)
+@@ nom
+            p.set(dc[hudMode].a.x + offset.x, dc[hudMode].a.y + offset.y);
+            if (hudMode == 1)
+@@ m2
+            int m = hudMode;
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+            if (hudMode == 1)
+@@ m3
+            const int m = hudMode;
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+            if (m == 1)
+@@ m4
+            int m = hudMode;
+            p.set(offset.x + dc[m].a.x, offset.y + dc[m].a.y);
+            if (m == 1)
+@@ m5
+            Int32 m = hudMode;
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+            if (m == 1)

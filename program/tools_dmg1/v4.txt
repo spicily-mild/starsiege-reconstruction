@@ -1,0 +1,17 @@
+@@ old
+            int w = content->extent.x;
+            int h = content->extent.y;
+            RectI clip(0, 0, w - 1, h - 1);
+@@ ptcopy
+            Point2I ce = content->extent;
+            int w = ce.x;
+            RectI clip(0, 0, ce.x - 1, ce.y - 1);
+@@ ptcopy2
+            Point2I ce = content->extent;
+            int w = ce.x;
+            int h = ce.y;
+            RectI clip(0, 0, w - 1, h - 1);
+@@ ptcopy3
+            Point2I ce = content->extent;
+            RectI clip(0, 0, ce.x - 1, ce.y - 1);
+            int w = ce.x;

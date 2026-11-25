@@ -117,8 +117,8 @@ HudMtrDamage::HudMtrDamage()
 {
    damageSfc = 0;
    dmgFlag2da = false;
-   damageInt29c = 0;
-   damageInt2a0 = 0;
+   damageSfcMem = 0;   // was damageInt29c
+   damageCam = 0;   // was damageInt2a0
    dmgFlag2d0 = true;
    dmgFlag2d8 = true;
    dmgDirty = true;

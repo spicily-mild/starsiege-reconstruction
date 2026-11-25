@@ -1,0 +1,9 @@
+@@ old
+               Point2I stretch(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+@@ s1
+               Point2I stretch;
+               sfc->drawBitmap2d(damageSfc, &p, &stretch.set(0x20, 0x20));
+@@ s2
+               Point2I stretch;
+               sfc->drawBitmap2d(damageSfc, &p, &stretch.set(0x20));

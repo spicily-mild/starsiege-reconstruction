@@ -28,6 +28,8 @@
 #include "simGuiTextWrap.h"
 #include "tVector.h"
 #include <g_bitmap.h>
+#include "ts_RenderContext.h"   // HudMtrDamage::region (dmg1 run 2026-11-25)
+#include "ts_camera.h"
 #include <g_barray.h>
 #include <g_font.h>
 
@@ -242,10 +244,10 @@ private:
    typedef HudMtrCtrl Parent;
 public:
    GFXBitmap *damageSfc;            // 0x298 (0; a bitmap used as render target and texture)
-   int damageInt29c;                // 0x29c
-   int damageInt2a0;                // 0x2a0
+   GFXSurface *damageSfcMem;        // 0x29c (was damageInt29c; GFXDeviceManager vfunc +0x14 result in 0x520ffc, freed by vfunc +0x18 in onRemove, drawBitmap2d source in onRender; dmg1 run)
+   TS::PerspectiveCamera *damageCam; // 0x2a0 (was damageInt2a0; 0x1b8 B object, vtable 0x6d8ac8, new'd in 0x520ffc, deleted in onRemove 0x521678; dmg1 run)
    char padDmg2a4[0x2bc - 0x2a4];
-   HudRegion region;                // 0x2bc
+   TS::RenderContext region;        // 0x2bc (was HudRegion; the ctor calls 0x60f414 = TS::RenderContext::RenderContext, swapped; 20 B; dmg1 run)
    bool dmgFlag2d0;                 // 0x2d0 (1)
    int dmgInt2d4;                   // 0x2d4
    bool dmgFlag2d8;                 // 0x2d8 (1)
@@ -258,6 +260,7 @@ public:
 
    HudMtrDamage();
    virtual bool onAdd();
+   virtual void onRemove();         // slot 14, 0x521678 (dmg1 run)
    virtual void inspectRead(Inspect *insp);
    virtual void inspectWrite(Inspect *insp);
    virtual void onPreRender();

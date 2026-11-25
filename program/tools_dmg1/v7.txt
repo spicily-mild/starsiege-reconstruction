@@ -1,0 +1,17 @@
+@@ old
+               Point2I stretch(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+@@ e
+               Point2I stretch = Point2I(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+@@ f
+               Point2I stretch(0x20, 0x20);
+               Point2I *sp = &stretch;
+               sfc->drawBitmap2d(damageSfc, &p, sp);
+@@ g
+               int sz = 0x20;
+               Point2I stretch(sz, sz);
+               sfc->drawBitmap2d(damageSfc, &p, &stretch);
+@@ h
+               Point2I stretch(0x20, 0x20);
+               sfc->drawBitmap2d(damageSfc, &p, (const Point2I *) &stretch);

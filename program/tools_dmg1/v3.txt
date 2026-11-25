@@ -1,0 +1,7 @@
+@@ old
+            p.x = dc[m].a.x + offset.x;
+            p.y = dc[m].a.y + offset.y;
+@@ set_m
+            p.set(dc[m].a.x + offset.x, dc[m].a.y + offset.y);
+@@ set_m_ctor
+            p = Point2I(dc[m].a.x + offset.x, dc[m].a.y + offset.y);

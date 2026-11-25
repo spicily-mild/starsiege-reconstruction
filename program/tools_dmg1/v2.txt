@@ -1,0 +1,7 @@
+@@ old
+            p.x = (extent.x >> 1) + offset.x;
+            p.y = (offset.y + extent.y - resourceSets[hudMode].res0->getHeight()) - 2;
+@@ set_text
+            p.set((extent.x >> 1) + offset.x, (offset.y + extent.y - resourceSets[hudMode].res0->getHeight()) - 2);
+@@ set_text_ctor
+            p = Point2I((extent.x >> 1) + offset.x, (offset.y + extent.y - resourceSets[hudMode].res0->getHeight()) - 2);

@@ -1,0 +1,4 @@
+start _HudMtrDamage_onRender__0x522b68: exact False, same size True, -S 99.3%, raw 95.9%
+round 1: 36 candidates
+round 2: 102 candidates
+best: (none) -> exact False same size True -S 99.3 raw 95.9 (start -S 99.3 raw 95.9); body in -
