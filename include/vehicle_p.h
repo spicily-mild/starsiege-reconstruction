@@ -22,6 +22,7 @@
 #include "simCollision.h"
 #include <m_mat3.h>
 #include <timer.h>
+#include "sensor.h"
 class BayesNetInstance;   // (BayesNet.h is included by vehicle_p2.cpp only: it emits the ".bay" literal, which file C does not have)
 
 // A count and up to 12 weapon ids (13 bytes), as in Weapon.h
@@ -441,10 +442,8 @@ struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (ve
 struct C44 { char pad[8]; void sub_40d954(int id); float sub_466f1c(); /* 0x466f1c (veh9 GUESS 0.2: a float of the record the object refers to, 0 when none) */ };   // 0x40d954 (veh4 GUESS 0.1)
 struct PartBC { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); bool sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
 typedef PartBC C4c;   // C4c and PartBC are one class (veh9; TWO-NAMES fix 2026-11-22: retail has one name for 0x40e204)
-// the sensor contact list at Part60 +0x24 (Vehicle +0xa88; veh8 GUESS 0.3): a plain Vector layout (count, max, block, array at +0xc) of 0x20-byte contacts; no constructor, so Part60 stays trivial
-struct SensorEntry { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x20 - 0x19]; };
-struct SensorList { int count; int max; void *block; SensorEntry *array; SensorEntry *begin() { return array; } SensorEntry *end() { return array + count; } int size() { return count; } };
-struct Part60 { char pad00[8]; float sensorRange; /* +8 (Vehicle +0xa6c; veh8 GUESS 0.3: clamped to 0.01..1 when read from $hudPref::sensorRange) */ char pad0c[0x24 - 0xc]; SensorList contacts; char pad34[0x44 - 0x34]; C44 o44; C4c o4c; int sub_54d5d0(); void sub_54d5bc(int on); /* 0x54d5bc (veh8 GUESS 0.2: the setter of sub_54d5d0's value) */ void sub_54de0c(int a, int b); void sub_54d938(Vehicle *v, char zero, Point3F pos, float dt); };   // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
+// was struct Part60 (0x5c B, with C44 o44 at +0x44 and C4c o4c at +0x4c) = class Sensor (0x44 B, retail RTTI; sensor.h) followed by
+// the Vehicle members obj0aa8 and part0ab0 (W-004, 2026-11-24: Vehicle ctor 0x4670f8 builds them apart); SensorEntry/SensorList: sensor.h
 struct FloatTarget { char pad[0xb4]; float f0b4; float f0b8; };   // +0xb8 (veh4 GUESS 0.2: added to the weapon mass by weaponMass)
 struct ShieldUpdate { char pad[16]; void write(BitStream *stream, int a, int c, int b); };   // 0x466950 (name and layout: shieldState.h, run shield 2026-11-23; was PackBuf::sub_466950)
 typedef ShieldUpdate PackBuf;   // veh5 GUESS 0.1: the 16-byte record 0x466680 fills and 0x466950 writes (retail pushes the last two arguments 0, 5)
@@ -465,9 +464,7 @@ struct ShieldState                                      // (was Sub0a04; the fir
    float  scale58;                                     // +0x58
    char   pad5c[0x60 - 0x5c];
    float  level() { return rec54 ? rec54->f1c * scale58 : 0.0f; }   // veh6 inline (GUESS name 0.2)
-   Part60 p60;                                         // +0x60 (vehicle +0xa64, veh3 GUESS 0.2)
-   PartBC pbc;                                         // +0xbc (vehicle +0xac0)
-   ToggleB tgl;                                        // +0xcc (vehicle +0xad0; tgl.v = +0xad4 is a bool: retail passes the byte to writeFlag unchanged)
+   // was: Part60 p60 (+0x60), PartBC pbc (+0xbc), ToggleB tgl (+0xcc): Vehicle members sensor, part0ac0, toggle0ad0 (W-004, 2026-11-24)
    void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h)
    float  getCapacity();                               // 0x4656d4 (name: shieldState.h)
    float  sub_46565c();                                // 0x46565c (GUESS 0.2: returns a 0..1 float)
@@ -774,7 +771,12 @@ public:
    char   flagA00;                       // +0xa00 (its flag)
    char   padA01[3];
    Sub0a04 sub0a04;                      // +0xa04 (vehicle-p3: the object tank_p.h calls refA04; ref at its +0)
-   char   padA04b[0xae4 - 0xa04 - sizeof(Sub0a04)];
+   Sensor  sensor;                       // +0xa64 (ctor 0x54d550 in the Vehicle ctor 0x4670f8; was sub0a04.p60)
+   C44     obj0aa8;                      // +0xaa8 (ctor 0x40d560; was sub0a04.p60.o44)
+   PartBC  part0ab0;                     // +0xab0 (ctor 0x40e1bc; was sub0a04.p60.o4c)
+   PartBC  part0ac0;                     // +0xac0 (ctor 0x40e1bc; was sub0a04.pbc)
+   ToggleB toggle0ad0;                   // +0xad0 (ctor 0x40da9c; was sub0a04.tgl; toggle0ad0.v = +0xad4 is a bool: retail passes the byte to writeFlag unchanged)
+   char   padAD8[0xae4 - 0xad8];
    C0ae4  obj0ae4;                       // +0xae4 (veh4 GUESS 0.1)
    C0af8  obj0af8;                       // +0xaf8 (veh4 GUESS 0.1)
    Sub04 *ptrB04;                        // +0xb04

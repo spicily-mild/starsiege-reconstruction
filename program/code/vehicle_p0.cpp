@@ -330,7 +330,7 @@ void Vehicle::writePacketControlled(BitStream *stream)
    stream->writeFlag(flags5d0.test(0x200));
    stream->writeFlag(flags5d0.test(0x400));
    stream->writeFlag(flags5d0.test(0x20000));
-   stream->writeFlag(sub0a04.p60.sub_54d5d0() == 0);
+   stream->writeFlag(sensor.sub_54d5d0() == 0);
    stream->writeFlag(probe3e4.sub_466f4c());
    stream->writeFlag(probe3fc.sub_466f90());
    stream->writeFlag(flags5d0.test(0x8000));

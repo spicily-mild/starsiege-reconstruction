@@ -114,14 +114,14 @@ void Vehicle::aiTick(float dt)
          {
             if (sub0a04.getTargetF() != 0.0f && sub0a04.f20 / sub0a04.getTargetF() < 0.1)
             {
-               sub0a04.pbc.sub_40e204(&sub0a04.f20, this, sub0a04.getTargetF(), SimGame::get()->getManager(SimGame::SERVER) == manager);
+               part0ac0.sub_40e204(&sub0a04.f20, this, sub0a04.getTargetF(), SimGame::get()->getManager(SimGame::SERVER) == manager);
                sub0a04.f3c = 1;
             }
          }
       }
       else
          nav->sub_42d834(ai_zigzag > 0.5f);
-      sub0a04.p60.sub_54d938(this, 0, getTransform().p, dt);
+      sensor.sub_54d938(this, 0, getTransform().p, dt);
       if (flags5d8.test(0x20))
       {
          if (aiTimer[0])

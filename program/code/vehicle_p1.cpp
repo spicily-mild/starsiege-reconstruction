@@ -67,20 +67,20 @@ void Vehicle::initComponentState(int type, int comp, int extra)
    {
       case 0x10:     obj9c8.sub_54d06c(comp, extra); break;
       case 0x4000:   obj9c8.sub_54cb74(comp); break;
-      case 0x200:    sub0a04.p60.sub_54de0c(comp, extra); break;
+      case 0x200:    sensor.sub_54de0c(comp, extra); break;
       case 0x8:      sub0a04.sub_466b74(comp, extra); break;
       case 0x4:      obj374.sub_40fc08(comp, extra); break;
       case 0x40:     obj3ac.sub_40f924(comp, extra); break;
       case 0x80:     probe3e4.sub_40e898(comp, extra); break;
       case 0x100:    probe3fc.sub_40eda8(comp, extra); break;
-      case 0x1:      sub0a04.p60.o44.sub_40d954(comp); break;
+      case 0x1:      obj0aa8.sub_40d954(comp); break;
       case 0x10000:
-      case 0x40000:  sub0a04.tgl.sub_40dba0(comp, extra, &obj9c8); break;
+      case 0x40000:  toggle0ad0.sub_40dba0(comp, extra, &obj9c8); break;
       case 0x1000:   obj0ae4.sub_40f000(comp, extra, &obj9c8); break;
       case 0x2000:   sub0a04.o04.sub_466c84(comp, extra); break;
       case 0x80000:  sub0a04.o10.sub_466dc8(comp, extra); break;
-      case 0x100000: sub0a04.pbc.sub_40e37c(comp, extra, &obj9c8); break;
-      case 0x8000:   sub0a04.p60.o4c.sub_40e37c(comp, extra, &obj9c8); break;
+      case 0x100000: part0ac0.sub_40e37c(comp, extra, &obj9c8); break;
+      case 0x8000:   part0ab0.sub_40e37c(comp, extra, &obj9c8); break;
       case 0x20:     obj0af8.sub_40e084(comp, extra); break;
       case 0x800000: unkB08 = extra; break;
       case 0x800:    unkB0c = extra; break;

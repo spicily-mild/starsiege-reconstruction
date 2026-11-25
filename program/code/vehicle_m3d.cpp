@@ -27,8 +27,8 @@ void Vehicle::sub_46fe20()
    {
       if (manager->getId() == controlType && !unk9b8)
       {
-         Console->setIntVariable("$hudPref::sensorActive", sub0a04.p60.sub_54d5d0());
-         Console->setFloatVariable("$hudPref::sensorRange", sub0a04.p60.sensorRange);
+         Console->setIntVariable("$hudPref::sensorActive", sensor.sub_54d5d0());
+         Console->setFloatVariable("$hudPref::sensorRange", sensor.sensorRange);
          sub_46fe98();
       }
    }
@@ -71,9 +71,9 @@ void Vehicle::sub_46ff84()
    {
       if (manager->getId() == controlType && !unk9b8)
       {
-         sub0a04.p60.sub_54d5bc(Console->getIntVariable("$hudPref::sensorActive", 0));
+         sensor.sub_54d5bc(Console->getIntVariable("$hudPref::sensorActive", 0));
          float range = Console->getFloatVariable("$hudPref::sensorRange", 1.0f);
-         sub0a04.p60.sensorRange = max(0.01f, min(range, 1.0f));
+         sensor.sensorRange = max(0.01f, min(range, 1.0f));
          if (weapons)
          {
             int g;

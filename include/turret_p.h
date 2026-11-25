@@ -13,6 +13,7 @@
 #include <timer.h>
 #include "Weapon.h"
 #include "staticShape_p.h"
+#include "sensor.h"
 
 // the event of Turret::onIssueOrderEvent (0x446c90; processEvent case 0x464): order id at +0x24, two arguments (GUESS names 0.3)
 // the timer event: the time at +0x24
@@ -29,8 +30,7 @@ struct TurretOrderEv
 // the client-side object 0x15 (as in actionCoordinator.cpp / PlayerManager.cpp): its member at retail 0x5af408 takes an id/sound constant
 struct ClientObject15 : public SimObject { void fn5af408(int arg); };   // 0x5af408
 
-// stand-in for Part60 of vehicle_p.h (a sensor object; only the setter 0x54d5bc is used). 2026-11-24: vehicle_p.h still cannot be included next to Weapon.h (WeaponList/WeaponGroup declared in both): header change request
-struct Part60 { char pad[0x94]; void sub_54d5bc(int on); };
+// was: struct Part60 stand-in (0x94 B of padding, setter 0x54d5bc) = class Sensor of sensor.h (W-004, 2026-11-24)
 
 // was: struct StaticShape stand-in (five base-class call declarations); Turret now derives from the real StaticShape of staticShape_p.h (W-004, 2026-11-24)
 
@@ -75,10 +75,8 @@ public:
    char          padSlotsEnd[0xe6c - 0x768 - 12 * sizeof(TurretSlot)];
    bool          noticeShown;                // +0xe6c (set by 0x443b38; GUESS name 0.2)
    char          padE6D[0xea0 - 0xe6d];
-   Part60        sensorEA0;                  // +0xea0 (GUESS 0.2: the Vehicle's Part60 sensor object, 0x94 B here; set by 0x54d5bc)
-   char          padEA4[0xed4 - 0xea4 - (sizeof(Part60) - 4)];
-   char          queryIdCopy;                // +0xed4 (copy of queryId made by slot 66; GUESS name 0.2)
-   char          padED5[0xf34 - 0xed5];
+   Sensor        sensor;                     // +0xea0 (the Vehicle's sensor, 0x44 B; ctor 0x54d550 in the Turret ctor 0x442b45; was sensorEA0)
+   char          padEE4[0xf34 - 0xee4];      // (was queryIdCopy +0xed4 = sensor.queryCopy, Sensor +0x34)
    DeltaTimer    timers[5];                  // +0xf34 (five reaction timers, 16 B each; GUESS; timers[4] at +0xf74 is reset by 0x446690)
    char          padF84[0xf98 - 0xf84];
    SimObject    *target;                     // +0xf98 (GUESS name 0.3: cleared by onDeleteNotify through setTarget)

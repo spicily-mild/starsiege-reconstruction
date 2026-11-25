@@ -63,7 +63,7 @@ bool Vehicle::sub_46caf0(SimQuery *q)
    BitSet32 t = type;
    ((Query493 *)q)->bits = t;
    ((Query493 *)q)->team = unk428;
-   ((Query493 *)q)->f0c = sub0a04.p60.o44.sub_466f1c() + def->f68;
+   ((Query493 *)q)->f0c = obj0aa8.sub_466f1c() + def->f68;
    ((Query493 *)q)->flags = 0;
    ((Query493 *)q)->flags.set(1, !flags5d4.test(0x40));
    ((Query493 *)q)->flags.set(0x40, isFlag5d4_20());

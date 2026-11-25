@@ -6,6 +6,6 @@ void Turret::setQueryIdVirt(char id)
 {
    StaticShape::setQueryId(id);   // was ((StaticShape *)this)->... on the stand-in
    char q = queryId;
-   queryIdCopy = q;
+   sensor.queryCopy = q;
    setTarget(0);
 }

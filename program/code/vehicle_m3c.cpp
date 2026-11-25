@@ -20,11 +20,11 @@
 #include <m_mul.h>
 #include <m_mat3.h>
 
-// 0x46fb34 (GUESS 0.3): updates the sensor (Part60 0x54d938) and targets the first contact of the type bits 0x800200 (vehicle or static shape) that is hostile to this side (`friendly` set: not hostile); no contact: no target
+// 0x46fb34 (GUESS 0.3): updates the sensor (Sensor 0x54d938) and targets the first contact of the type bits 0x800200 (vehicle or static shape) that is hostile to this side (`friendly` set: not hostile); no contact: no target
 void Vehicle::sub_46fb34(char friendly)
 {
-   sub0a04.p60.sub_54d938(this, 1, getTransform().p, 0.0f);
-   SensorList &l = sub0a04.p60.contacts;
+   sensor.sub_54d938(this, 1, getTransform().p, 0.0f);
+   SensorList &l = sensor.contacts;
    for (SensorEntry *e = l.begin(); e != l.end(); e++)
    {
       if (e->type.test(0x800200))

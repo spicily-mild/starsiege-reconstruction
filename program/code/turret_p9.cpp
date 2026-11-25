@@ -41,7 +41,7 @@ bool Turret::orderFlagA(TurretOrderEv *ev)
 bool Turret::orderActive(TurretOrderEv *ev)
 {
    orderFlags.set(0x100, ev->arg2 != 0);
-   sensorEA0.sub_54d5bc(orderFlags.test(0x100) ? 0 : 1);
+   sensor.sub_54d5bc(orderFlags.test(0x100) ? 0 : 1);
    return true;
 }
 

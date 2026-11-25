@@ -167,7 +167,7 @@ bool Vehicle::sub_46caf0(SimQuery *q)
    BitSet32 t = type;
    ((Query493 *)q)->bits = t;
    ((Query493 *)q)->team = unk428;
-   ((Query493 *)q)->f0c = sub0a04.p60.o44.sub_466f1c() + def->f68;
+   ((Query493 *)q)->f0c = obj0aa8.sub_466f1c() + def->f68;
    ((Query493 *)q)->flags = 0;
    ((Query493 *)q)->flags.set(1, !flags5d4.test(0x40));
    ((Query493 *)q)->flags.set(0x40, isFlag5d4_20());
@@ -235,7 +235,7 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
 void Vehicle::sub_46d0c0()
 {
    int msg;
-   if (sub0a04.pbc.sub_40e204(&sub0a04.f20, this, sub0a04.getCapacity(), SimGame::get()->getManager(SimGame::SERVER) == manager))
+   if (part0ac0.sub_40e204(&sub0a04.f20, this, sub0a04.getCapacity(), SimGame::get()->getManager(SimGame::SERVER) == manager))
       msg = 0xb;
    else
       msg = 0xa;
@@ -255,7 +255,7 @@ void Vehicle::sub_46d13c()
    float b = obj9c8.sub_54ca58() * a;
    if (a > 0.01)
    {
-      if (sub0a04.p60.o4c.sub_40e204(&b, this, a, SimGame::get()->getManager(SimGame::SERVER) == manager))
+      if (part0ab0.sub_40e204(&b, this, a, SimGame::get()->getManager(SimGame::SERVER) == manager))
          msg = 0xe;
       else
          msg = 0xd;

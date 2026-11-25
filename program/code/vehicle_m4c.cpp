@@ -24,7 +24,7 @@
 void Vehicle::sub_46d0c0()
 {
    int msg;
-   if (sub0a04.pbc.sub_40e204(&sub0a04.f20, this, sub0a04.getCapacity(), SimGame::get()->getManager(SimGame::SERVER) == manager))
+   if (part0ac0.sub_40e204(&sub0a04.f20, this, sub0a04.getCapacity(), SimGame::get()->getManager(SimGame::SERVER) == manager))
       msg = 0xb;
    else
       msg = 0xa;
@@ -44,7 +44,7 @@ void Vehicle::sub_46d13c()
    float b = obj9c8.sub_54ca58() * a;
    if (a > 0.01)
    {
-      if (sub0a04.p60.o4c.sub_40e204(&b, this, a, SimGame::get()->getManager(SimGame::SERVER) == manager))
+      if (part0ab0.sub_40e204(&b, this, a, SimGame::get()->getManager(SimGame::SERVER) == manager))
          msg = 0xe;
       else
          msg = 0xd;
