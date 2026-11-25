@@ -86,21 +86,23 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
 2. Agent prompt = target range, what is known about the bounds, the brief path, the private header name, nothing else: the
    standing rules (work folder, no edits outside its files, verdicts, parts, stop rule, gate, report to a file) are in
    `.claude/agents/matcher.md`. One agent per class, a fresh one per class (a second task in the same agent stopped early).
-3. Lead accepts (since 2026-11-21 three commands; `scripts/accept_run.py`, gate in its docstring):
-   `.venv/bin/python -I scripts/accept_run.py NAME` (what the agent's swaps copy adds; every function of every added part compared
-   with retail at its swaps address, raw bytes: this replaces funcdiff by hand for twin-placed `x2`/`x3` parts), `... NAME --merge`
-   (appends the lines when all read 100%), `tools/check_state --full > work/check_full.log 2>&1; tail -3 work/check_full.log` in the foreground (Bash timeout 300000;
-   in the background only when there is real work to do meanwhile, and then without a second wait loop: the job reports by itself; on a failure `relink_triage.py`,
-   then revert or park: never leave it failing), then `.venv/bin/python -I scripts/accept_run.py --post` (names, function starts
-   with data references, second tier, table lint, figures). By hand after it: a start an agent only reports (`retdis.py`, then a
-   `recon_reported` row), quirk rows from the report's compiler notes, a `tables/blockers.csv` row for the largest exact run that
-   could not go in, the log entry, STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
+3. Lead accepts (2026-11-25, two commands; `scripts/accept_run.py`, `scripts/record_run.py`, gates in their docstrings):
+   `.venv/bin/python -I scripts/accept_run.py NAME --all` (the check: every function of every added part compared with retail at its swaps
+   address, raw bytes; it stops before merging on a part not 100%, NO OBJECT, NOT MERGED or WARNING; else merges, runs `tools/check_state --full`
+   (several minutes, log work/check_full.log) and on ALL CHECKS PASSED the `--post` step; on a failed relink it prints the `relink_triage.py`
+   hint and leaves the merged lines: revert or park them, never leave it failing; `--dry` shows the steps; `--since REV` re-checks merged
+   parts). Then `python3 -I scripts/record_run.py NAME` (`--dry` first): from the report's `records` block the `recon_reported` start rows (with
+   retdis lines to look at), blockers.csv, class_runs.csv (with the agent's tokens), workarounds.csv, the quirk row, the PROGRESS_LOG entry,
+   and a suggested STATUS line. By hand after it: STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
    its sibling's address too: for twins only the relink proves the place.
 3a. **Size the run (2026-11-25).** One agent finishes a file of about 7 KB (Shields: 20 functions written, 16 in, 4.5 KB). A 19 KB file
    (AimReticle) came back with 3 functions in (1.7 KB) and 9 first drafts: for a file over about 10 KB, or with functions over 2 KB, plan
    two agents from the start (run 1: the ctor, the layout and every function under 1.5 KB; run 2, fresh: the large ones, with run 1's
    report as its brief) and name the order of the functions in the prompt. Functions reported NOT WORKED are not at the stop rule:
    they go to a fresh agent; rule 4 below is for DIFF at the stop rule only.
+   **The agents are the spend (measured 2026-11-25, `session_review.py --agents`):** Shields 5,318k units in 144 requests (context to 405k),
+   AimReticle 4,417k and 2,062k, against 2,381k for the lead's whole session. An agent cannot `/clear`, so its cost grows with the square
+   of its length: give one agent about 60 requests of work (a group of functions), not a whole large file, and a fresh agent the next group.
    Before `--merge`: read accept_run's WARNING lines (a line the report does not list), and treat an "overlaps <Class>_<addr>.obj"
    blocker as "already in the relink by a twin file" (`grep -i ADDR tools/swaps.txt`).
 4. **No second pass by the agent on functions at the stop rule** (Weapon: +644 B for a whole pass). The lead takes ONE look at

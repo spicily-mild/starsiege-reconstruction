@@ -224,17 +224,20 @@ them, not only when cheap work is asked for. Mark new items when found.
 - **Tool proposals from the 53rd session's review (2026-11-25; owner asked for them; measured with `session_review.py`: 101 requests, reading the
   context again 58% of the cost, writing it 26%, output 16%; tool results only 148k characters: the count of requests and the heredocs
   cost, not the output read).** In order of what they save per class run; none built yet:
-  P1 `accept_run.py NAME --all`: check, stop on a WARNING, merge, `check_state --full`, `--post` in one command (4 requests -> 1, three runs a day).
-  P2 the agent's report ends with a fenced `records` block (new starts, blocker, class_runs fields, stand-ins, quirk text) and a recording tool
+  P1 DONE 2026-11-25 (accept_run.py --all). `accept_run.py NAME --all`: check, stop on a WARNING, merge, `check_state --full`, `--post` in one command (4 requests -> 1, three runs a day).
+  P2 DONE 2026-11-25 (record_run.py). the agent's report ends with a fenced `records` block (new starts, blocker, class_runs fields, stand-ins, quirk text) and a recording tool
      writes the rows, the log entry and the STATUS line with the next W-/C- id (4 requests and the largest outputs of the session -> 1).
   P3 `class_prep.py CLASS`: brief, range, Tribes/fork/debug-build lines, sibling reports, size rule (skill 3a) and the agent prompt, on one screen
      (9 requests before the Shields agent started -> 1 or 2).
   P4 one commit command: status_update, table_lint, both commits with the attribution lines, backup (5 long commands that day).
-  P5 agent tokens in `session_review.py` and a column "tokens" in `class_runs.csv`: the agents are the largest spend and are not measured.
+  P5 DONE 2026-11-25 (session_review.py --agents; the column "tokens" is in the runs cell). agent tokens in `session_review.py` and a column "tokens" in `class_runs.csv`: the agents are the largest spend and are not measured.
   P6 a yield forecast per queued class, scored on the 90 runs of `class_runs.csv` (functions by size, foreign members that are padding in
      recon/include, unnamed callees): AimReticle cost two agents for 1.9 KB because its large functions wait on Vehicle/Weapon headers.
   P7 `tables/header_requests.csv` filled from the reports, so the `headers` agent works them in one batch before the classes that need them.
   P8 session_start: the "must act" lines (open requests, a failed check, dirty repos) first, under 30 lines; the rest to the log.
+  P9 (from P5's first figures: the three matcher agents 11,797k units against the lead's 2,381k; contexts to 405k): cap an agent job at about
+     60 requests (matcher.md: report and stop at N requests; the lead starts a fresh one with the report), and make the per-function loop
+     quiet (one command that compiles, diffs and prints 5 lines). **multiplier**: the largest saving on the list.
   Skills: a short lead checklist split off `starsiege-only` (it is 9.5k characters at every load); the review of a session as a skill.
 - **`session_start.py` takes 137 s** (2026-11-25; over the 120 s Bash default, so its output is cut or backgrounded): time its sections
   and cache or drop the slow one. **blocker** when a session start loses output again.

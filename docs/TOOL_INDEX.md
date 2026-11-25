@@ -124,6 +124,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `rec_people.py`: People and words in Starsiege recordings (.rec)
 - `recon_build.py`: Compile a file of the private reconstruction tree (recon/) with the calibrated BC5.02 flags and the Tribes include paths.
 - `recon_build_all.py`: Compile every file listed in tools/swaps.txt for tools/check_state
+- `record_run.py`: Writes the table rows and log entry a class run leaves for the lead, from the ```records block at the end of the agent's report (P2, 2026-11-25).
 - `recover_definition_layouts.py`: Recover field layouts of the *Definition objects built by DatPlugin script commands.
 - `relink_triage.py`: One report after an integration relink (tools/check_state --m4 | --full)
 - `reloc_diff.py`: Relocation entries that only retail or only the relink has (the verdict's `relocation entries
@@ -215,6 +216,8 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
+- `record_run_fixture_shields.md`: Fixture: the records block of the shields run, transcribed from the hand-written rows of 2026-11-25 (gate of scripts/record_run.py).
+- `record_run_gate.py`: Gate of scripts/record_run.py
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).

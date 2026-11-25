@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Writes the table rows and log entry a class run leaves for the lead, from the ```records block at the end of the agent's report (P2, 2026-11-25).
+
+usage (repo root):
+  python3 -I scripts/record_run.py NAME [--dry] [--report PATH]
+NAME = the agent's name; the report is the newest recon/notes/reports/NAME_*.md (or PATH). --dry prints every row and the log text and
+changes nothing. Real run: tables/function_starts_extra.csv (kind recon_reported, confidence 0.8, one row per `start`; three retail
+instructions before and after each address are printed with scripts/retdis.py so the lead can see it is a real start), tables/blockers.csv,
+tables/class_runs.csv (the `runs` cell gets "(N requests, X M read, Y k out)" from `session_review.py --agents NAME` when that agent is found),
+tables/workarounds.csv (next free W-NNN, status open, found = today), docs/BORLAND_QUIRKS.md (next free CNN, after the last `| CNN |` row),
+docs/PROGRESS_LOG.md (after the last entry of the newest session block). It ends with one suggested STATUS line (never edited) and
+`table_lint.py`. A row whose key exists already (start address; blockers file+blocker_addr; class_runs `runs` without the token suffix;
+workaround `what`; first 50 characters of a quirk; first 60 of a log text) makes the whole call refuse with exit 1 and nothing written:
+a second call is harmless.
+
+THE BLOCK (what the agent writes at the end of its report; strict, one line per field, value = rest of the line, nothing is guessed):
+```records
+start:                      <- a record: a key alone at column 0, then its fields indented, each `  field: value`
+  addr: 0x519fc0
+  evidence: push ebx/esi/edi prologue after the 20 B pool inside the 0x519cf0 row; tickHighlight (guess 0.2) (matcher shields report; retdis)
+blocker:                    fields = the blockers.csv headers
+  file / exact_bytes_waiting / blocker_addr / blocker / what_differs / rounds_spent / source
+class_run:                  fields = the class_runs.csv headers
+  file / retail_range / runs / written / exact_swapped / exact_waiting / functional / diff / left / report
+workaround:                 fields: kind / files / what / what_it_may_mean / evidence / resolution
+quirk:                      fields: text (the whole cell, starting with **Title.**) / files
+log:                        fields: session (e.g. 53rd) / text (one line; wrapped here)
+```
+A key may repeat (several starts). Unknown key, unknown or missing or repeated field, empty value, text outside a record, a field line before
+any key: an error naming the line number, nothing written. Blank lines are ignored.
+
+GATE (2026-11-25, one round): scripts/probes/record_run_fixture_shields.md holds the block transcribed from the shields run's hand-written rows.
+`python3 -I scripts/probes/record_run_gate.py`: 32 of 32 fields equal (start, blocker, class_run, workaround, quirk C77, PROGRESS_LOG entry; ids,
+found date and token suffix aside), and 6 of 6 refusals on the existing rows; `record_run.py --dry --report FIXTURE shields` and the non-dry call
+both exit 1 (REFUSED), git status of tables/docs unchanged. The write path was tested on a scratch copy of the tables and docs with a changed
+copy of the fixture (new address/names): one row per table appended (CRLF kept in function_starts_extra, LF elsewhere), C80 inserted after C79,
+the log entry after the last entry of the newest session, table_lint 0 bad, a second call refused. Not proven: the write on the real files
+(first new run) and `show_start` on a start after a `ret` (the shields start follows a constant pool, so only its after-lines show)."""
+import csv, glob, os, re, subprocess, sys, textwrap, datetime
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
+TODAY = datetime.date.today().isoformat()
+T = {'starts': 'tables/function_starts_extra.csv', 'blockers': 'tables/blockers.csv', 'runs': 'tables/class_runs.csv',
+     'work': 'tables/workarounds.csv'}
+QUIRKS, LOG = 'docs/BORLAND_QUIRKS.md', 'docs/PROGRESS_LOG.md'
+FIELDS = {
+    'start': ['addr', 'evidence'],
+    'blocker': ['file', 'exact_bytes_waiting', 'blocker_addr', 'blocker', 'what_differs', 'rounds_spent', 'source'],
+    'class_run': ['file', 'retail_range', 'runs', 'written', 'exact_swapped', 'exact_waiting', 'functional', 'diff', 'left', 'report'],
+    'workaround': ['kind', 'files', 'what', 'what_it_may_mean', 'evidence', 'resolution'],
+    'quirk': ['text', 'files'],
+    'log': ['session', 'text'],
+}
+
+
+def parse(path):
+    """-> list of (key, {field: value}, line number of the key). SystemExit with the line number on any fault."""
+    recs, inside, blocks = [], False, 0
+    for n, line in enumerate(open(path, encoding='utf-8'), 1):
+        l = line.rstrip('\n')
+        if l.strip().startswith('```'):
+            if inside: inside = False
+            elif l.strip() == '```records': inside = True; blocks += 1
+            continue
+        if not inside or not l.strip(): continue
+        if not l[0].isspace():
+            m = re.fullmatch(r'([a-z_]+):\s*', l)
+            if not m: sys.exit('%s:%d: a record key must stand alone (`key:`), got: %s' % (path, n, l[:60]))
+            if m.group(1) not in FIELDS: sys.exit('%s:%d: unknown key %r (known: %s)' % (path, n, m.group(1), ', '.join(FIELDS)))
+            recs.append((m.group(1), {}, n)); continue
+        m = re.fullmatch(r'\s+([a-z_]+):\s(.*\S)\s*', l)
+        if not recs: sys.exit('%s:%d: a field before any record key' % (path, n))
+        key, d, _ = recs[-1]
+        if not m: sys.exit('%s:%d: expected `  field: value` (non-empty), got: %s' % (path, n, l[:60]))
+        if m.group(1) not in FIELDS[key]: sys.exit('%s:%d: %r has no field %r (fields: %s)' % (path, n, key, m.group(1), ', '.join(FIELDS[key])))
+        if m.group(1) in d: sys.exit('%s:%d: field %r given twice' % (path, n, m.group(1)))
+        d[m.group(1)] = m.group(2)
+    if not blocks: sys.exit('%s: no ```records block' % path)
+    for key, d, n in recs:
+        miss = [f for f in FIELDS[key] if f not in d]
+        if miss: sys.exit('%s:%d: record %r lacks field(s): %s' % (path, n, key, ', '.join(miss)))
+    return recs
+
+
+def rows_of(path):
+    return list(csv.reader(open(path, newline='', encoding='utf-8')))
+
+
+def eol(path):
+    r = open(path, newline='', encoding='utf-8').read(); return '\r\n' if r.count('\r\n') * 2 > r.count('\n') else '\n'
+
+
+def token_suffix(name):
+    """' (N requests, X M read, Y k out)' of the agent NAME in the running session, '' if not found."""
+    try:
+        import session_review as sr
+        files = sorted(glob.glob(os.path.join(sr.PROJ, '*.jsonl')), key=os.path.getmtime, reverse=True)
+        for a in sr.agent_stats(files[0]) if files else []:
+            if a['name'] == name:
+                return ' (%d requests, %.1fM read, %dk out)' % (a['requests'], a['cr'] / 1e6, round(a['out'] / 1000))
+    except Exception:
+        pass
+    return ''
+
+
+BASE = re.compile(r' \(\d+ requests,[^)]*\)$')
+
+
+def build(recs, name):
+    """-> (rows per table, quirk row text, log text, refusals). Rows are lists of cells; ids are the next free ones."""
+    new = {'starts': [], 'blockers': [], 'runs': [], 'work': []}; quirk = log = None; bad = []
+    old = {k: rows_of(p) for k, p in T.items()}
+    nextw = max([int(r[0][2:]) for r in old['work'][1:] if re.fullmatch(r'W-\d+', r[0])] + [0]) + 1
+    qtxt = open(QUIRKS, encoding='utf-8').read(); qids = [int(x) for x in re.findall(r'^\| C(\d+) \|', qtxt, re.M)]
+    nextc = max(qids + [0]) + 1
+    for key, d, n in recs:
+        if key == 'start':
+            if any(r[0] == d['addr'] for r in old['starts'][1:] + new['starts']): bad.append('start %s exists' % d['addr'])
+            new['starts'].append([d['addr'], 'recon_reported', '0.8', d['evidence']])
+        elif key == 'blocker':
+            row = [d[f] for f in FIELDS['blocker']]
+            if any(r[0] == row[0] and r[2] == row[2] for r in old['blockers'][1:] + new['blockers']): bad.append('blocker %s %s exists' % (row[0], row[2]))
+            new['blockers'].append(row)
+        elif key == 'class_run':
+            row = [d[f] for f in FIELDS['class_run']]
+            if any(BASE.sub('', r[2]) == row[2] for r in old['runs'][1:] + new['runs']): bad.append('class_runs runs=%r exists' % row[2])
+            row[2] += token_suffix(name); new['runs'].append(row)
+        elif key == 'workaround':
+            if any(r[4] == d['what'] for r in old['work'][1:] + new['work']): bad.append('workaround %r exists' % d['what'][:40])
+            new['work'].append(['W-%03d' % (nextw + len(new['work'])), 'open', d['kind'], d['files'], d['what'], d['what_it_may_mean'],
+                                d['evidence'], d['resolution'], TODAY, ''])
+        elif key == 'quirk':
+            if d['text'][:50] in qtxt: bad.append('quirk %r exists' % d['text'][:40])
+            quirk = '| C%d | %s | %s |' % (nextc, d['text'], d['files'])
+        elif key == 'log':
+            if d['text'][:60].replace('  ', ' ') in re.sub(r'\n\s+', ' ', open(LOG, encoding='utf-8').read()): bad.append('log entry exists')
+            log = '- %s: %s' % (d['session'], d['text'])
+    return new, quirk, log, bad
+
+
+def show_start(addr):
+    a = int(addr, 16); py = ROOT + '/.venv/bin/python'
+    def dis(start, n):
+        try: o = subprocess.run([py, '-I', 'scripts/retdis.py', hex(start), hex(n)], capture_output=True, text=True).stdout.splitlines()
+        except OSError: return []
+        return [l for l in o if l.strip()]
+    for back in range(0x20, 0x17, -1):        # a back start that lands on an instruction boundary at the address
+        o = dis(a - back, back + 0x10); ad = [int(l.split()[0], 16) for l in o]
+        if a in ad: break
+    else:
+        o = dis(a, 0x10); ad = [int(l.split()[0], 16) for l in o]
+        if a not in ad: print('  (retdis gave nothing usable for %#x)' % a); return
+        print('  (no instruction boundary found before %#x, probably data: after-lines only)' % a)
+    i = ad.index(a)
+    for l in o[max(0, i - 3):i]: print('    ' + l[:100])
+    print('  > ' + o[i][:100])
+    for l in o[i + 1:i + 3]: print('    ' + l[:100])
+
+
+def main():
+    args = sys.argv[1:]
+    dry = '--dry' in args
+    rep = args.pop(args.index('--report') + 1) if '--report' in args else None
+    a = [x for x in args if not x.startswith('--')]
+    if len(a) != 1: sys.exit(__doc__)
+    name = a[0]
+    if not rep:
+        reps = sorted(glob.glob('recon/notes/reports/%s_*.md' % name), key=os.path.getmtime)
+        if not reps: sys.exit('no report recon/notes/reports/%s_*.md' % name)
+        rep = reps[-1]
+    recs = parse(rep)
+    new, quirk, log, bad = build(recs, name)
+    print('report %s: %s' % (rep, ', '.join('%d %s' % (sum(1 for r in recs if r[0] == k), k) for k in FIELDS if any(r[0] == k for r in recs))))
+    for r in new['starts']:
+        print('start %s (retdis, 3 before / 3 after):' % r[0]); show_start(r[0])
+    out = {k: [[c for c in r] for r in v] for k, v in new.items()}
+    for k in T:
+        for r in out[k]: print('%s +' % os.path.basename(T[k]), ' | '.join(r)[:260])
+    if quirk: print('%s +' % QUIRKS, quirk[:260])
+    if log: print('%s +' % LOG, textwrap.fill(log, 150, subsequent_indent='  ')[:400])
+    if bad:
+        print('REFUSED%s: %s' % (' (dry)' if dry else '', '; '.join(bad))); sys.exit(1)
+    if not dry:       # compute every new content first, then write: no partial writes
+        texts = {}
+        for k, p in T.items():
+            if out[k]:
+                import io
+                b = io.StringIO(); csv.writer(b, lineterminator=eol(p)).writerows(out[k]); texts[p] = (open(p, newline='', encoding='utf-8').read(), b.getvalue())
+        if quirk:
+            q = open(QUIRKS, encoding='utf-8').read().split('\n')
+            last = max(i for i, l in enumerate(q) if re.match(r'\| C\d+ \|', l)); q.insert(last + 1, quirk); texts[QUIRKS] = (None, '\n'.join(q))
+        if log:
+            q = open(LOG, encoding='utf-8').read().split('\n')
+            last = max(i for i, l in enumerate(q) if l.startswith('- '))
+            while last + 1 < len(q) and q[last + 1].startswith('  '): last += 1
+            q[last + 1:last + 1] = textwrap.fill(log, 150, subsequent_indent='  ').split('\n'); texts[LOG] = (None, '\n'.join(q))
+        for p, (old, new_) in texts.items():
+            with open(p, 'w' if old is None else 'a', newline='', encoding='utf-8') as f: f.write(new_)
+        print('written: ' + ', '.join(texts))
+    nb = len(out['blockers']); nr = out['runs'][0] if out['runs'] else None
+    print('suggested STATUS line: - %s run recorded (record_run.py): %s%d new starts%s%s%s' % (
+        name, '%s written %s, exact swapped %s; ' % (nr[0], nr[3], nr[4]) if nr else '', len(out['starts']),
+        ', %d blocker rows' % nb if nb else '', ', %s' % ', '.join(r[0] for r in out['work']) if out['work'] else '',
+        ', quirk %s' % quirk.split()[1] if quirk else ''))
+    print('table_lint%s: %s' % (' (dry: tables unchanged)' if dry else '', (subprocess.run(['python3', '-I', 'scripts/table_lint.py'], capture_output=True, text=True).stdout.strip().splitlines() or ['(no output)'])[-1]))
+
+
+if __name__ == '__main__':
+    main()

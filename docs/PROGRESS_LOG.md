@@ -4871,3 +4871,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   simGuiHudAimRet_p5 (272 B; accept_run 100%, check_state --full ALL CHECKS PASSED, 672 files). centre, loadMode, onRender, drawMarkers at the stop
   rule; drawNavPoint fully written (41%); drawLead, drawContacts, targetBox NOT WORKED (class_runs.csv). Two agent passes on a 19.4 KB file gave 1.9 KB:
   the four large drawing functions need the Vehicle/Weapon/nav-marker headers first (W-022, W-023), not a third pass.
+- 53rd: **tools P1, P2, P5 built by one sonnet agent (toolsmith), re-checked by the lead** (owner: "Follow your recommendation"): `accept_run.py NAME
+  --all [--dry] [--force-warnings]` (stops at the shields WARNING with exit 1, 0 lines on aimret2, dry run clean on aimret; the merge + check_state
+  path is first proven on the next run); `record_run.py NAME` writes the hand rows from a fenced `records` block of the report (gate
+  `probes/record_run_gate.py`: 32 of 32 fields equal to the shields rows, 6 of 6 refusals; real writes tested on a scratch copy only);
+  `session_review.py` section "agents" and `--agents [NAME]` (4 agent files; requests = distinct request ids 144, 139, 86). **First figures: the
+  matcher agents cost 5,318k (shields), 4,417k (aimret), 2,062k (aimret2) units against the lead's 2,381k; contexts to 405k.** Skill 3a and §4a P9:
+  about 60 requests per agent. Sent to the others: N-012 (session_review.py on the export list for all), R-054..R-058 (five HUD tests for the lab).

@@ -56,6 +56,11 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   guessed name and confidence, verdict, first difference; compiler notes; new function starts found; files written) and return
   at most 25 lines: the swaps lines, the gate line, counts (written / exact / functional / DIFF / not written), the blocker of the
   largest exact run that could not be swapped, and the path of the full report. Longer replies are cut off.
+  **End the report with a fenced `records` block** (the lead's `scripts/record_run.py NAME` writes the table rows from it; docstring has the
+  full format): a key alone at column 0, its fields indented one per line (`  field: value`, whole value on the line, no empty values). Keys:
+  `start` (addr, evidence), `blocker` (the blockers.csv headers), `class_run` (the class_runs.csv headers), `workaround` (kind, files, what,
+  what_it_may_mean, evidence, resolution), `quirk` (text, files), `log` (session, text); a key may repeat; unknown key or missing field = error.
+  Example: "```records" / "start:" / "  addr: 0x519fc0" / "  evidence: push ebx prologue after a 20 B pool; tickHighlight (guess 0.2)" / "```"
 
 ## Added after the 2026-11-20/21 session (seven class runs: Herc, Tank; what each agent had to find out again)
 - **Copy before you write.** The brief's "Twin code" section lists functions a twin job already wrote. Sibling classes share code:

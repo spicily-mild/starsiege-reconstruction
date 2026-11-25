@@ -10,6 +10,13 @@ usage (repo root):
   .venv/bin/python -I scripts/accept_run.py NAME --merge    the check, then (only if every function is 100%) append the lines
   .venv/bin/python -I scripts/accept_run.py NAME --since REV   re-check: compare against the swaps list of git revision REV instead
                                                             (parts already merged; used for the gate and after a header change)
+  .venv/bin/python -I scripts/accept_run.py NAME --all      the whole routine (P1, 2026-11-25): check; stop with exit 1 BEFORE merging on a part not 100%, a
+                                                            NO OBJECT, NOT MERGED or WARNING line (--force-warnings continues past WARNING
+                                                            lines only); 0 added lines: say so, exit 0; else merge, tools/check_state --full
+                                                            (log work/check_full.log, last 3 lines shown); if it does not end with ALL CHECKS
+                                                            PASSED: print the relink_triage hint, no --post, exit 1 (the merged lines stay:
+                                                            revert or park them by hand); else --post. --all --dry stops after the check and
+                                                            prints the steps it would run.
   .venv/bin/python -I scripts/accept_run.py --post          after `tools/check_state --full` passed: names_from_recon.py on the new
                                                             and changed recon .cpp files, missing_starts.py, function_starts.py
                                                             (with data_ref starts), second_tier.py, status_update.py; one line each
@@ -32,7 +39,10 @@ GATE (2026-11-21, two rounds): the 34 parts added on 2026-11-20/21 (six agent ru
 `herc2 --since ed1e069`: 63 functions, 11,611 B, all 100% (round 1 used funcdiff and read 4 functions 96-98%: float constants after a
 function disassembled as code; round 2 compares raw bytes). Negative test: a part at an address 16 B off reads 2%. LIMIT: a byte-identical
 twin reads 100% at its twin's address too (Herc getClass/read/write/setVehicleType at Tank's 0x4369e8): only fixup targets differ, so
-for twins the address is the agent's claim until the relink passes."""
+for twins the address is the agent's claim until the relink passes.
+--all gate (2026-11-25), what was tested: `shields --since cdaf4b3 --all` stops at the WARNING about simGuiHudShields_p3 (exit 1, git diff
+--stat tools/swaps.txt empty); `aimret2 --all` reports 0 added lines (exit 0, no check_state); `aimret --since 99658ea --all --dry` shows a clean
+check (3 lines) and the three "would" steps. NOT tested: the merge + check_state + --post path; it is first proven on the next real run."""
 import os, re, subprocess, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
 PY = ROOT + '/.venv/bin/python'; EXE = [None]
@@ -117,12 +127,38 @@ def post():
     subprocess.run(['python3', '-I', 'scripts/status_update.py'], capture_output=True)
     for l in open('docs/STATUS.md'):
         if l.startswith('- status table: BYTES') or l.startswith('- last relink'): print('%-16s %s' % ('figures', l[2:].strip()[:170]))
-    print('left by hand: quirk rows (BORLAND_QUIRKS), blockers.csv row, starts an agent only reports (retdis, then recon_reported),'
-          ' the row of the file in tables/class_runs.csv, PROGRESS_LOG entry, commit both repos, tools/backup_repos.sh')
+    print('left: python3 -I scripts/record_run.py NAME (rows from the report\'s records block), STATUS item 1, commit both repos, tools/backup_repos.sh')
+
+def run_all(name, dry, force_warn):
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): added, ok = check(name)
+    out = buf.getvalue().splitlines()
+    for l in out: print(l)
+    why = []
+    if any(l.startswith('BAD') for l in out) or not ok: why.append('a part is not 100% (or names unresolved)')
+    if any('NO OBJECT' in l for l in out): why.append('NO OBJECT')
+    if any(l.startswith('NOT MERGED') for l in out): why.append('NOT MERGED line (stale copy)')
+    if any(l.startswith('WARNING') for l in out) and not force_warn: why.append('WARNING line (read it; --force-warnings to continue)')
+    if why: print('STOP before merge: ' + '; '.join(why)); sys.exit(1)
+    if not added: print('nothing to add: 0 lines added, done'); sys.exit(0)
+    if dry:
+        print('DRY: would merge %d lines into tools/swaps.txt / would run tools/check_state --full > work/check_full.log / would run --post' % len(added)); sys.exit(0)
+    with open('tools/swaps.txt', 'a') as f:
+        for l in added: f.write(l + '\n')
+    print('merged %d lines into tools/swaps.txt; running tools/check_state --full (several minutes)' % len(added), flush=True)
+    with open('work/check_full.log', 'w') as lg: subprocess.run(['tools/check_state', '--full'], stdout=lg, stderr=subprocess.STDOUT)
+    tail = [l for l in open('work/check_full.log').read().splitlines() if l.strip()][-3:]
+    for l in tail: print('  ' + l)
+    if not tail or 'ALL CHECKS PASSED' not in tail[-1]:
+        print('RELINK FAILED: run python3 -I scripts/relink_triage.py ; the %d merged lines are still in tools/swaps.txt: the lead must revert or park them; --post not run' % len(added))
+        sys.exit(1)
+    post()
 
 SINCE = sys.argv.pop(sys.argv.index('--since') + 1) if '--since' in sys.argv else None
 a = [x for x in sys.argv[1:] if not x.startswith('--')]
 if '--post' in sys.argv: post()
+elif len(a) == 1 and '--all' in sys.argv: run_all(a[0], '--dry' in sys.argv, '--force-warnings' in sys.argv)
 elif len(a) == 1:
     added, ok = check(a[0])
     if '--merge' in sys.argv:
