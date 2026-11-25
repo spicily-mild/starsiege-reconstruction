@@ -6,7 +6,7 @@ Owner's answers the same day: a local file (not a hosted page), the Tribes-deriv
 through the exchange. No code, no recon comments, no file names of recon/: names, addresses, sizes, states only.
 
 usage: python3 -I scripts/names_export.py [OUTDIR=docs/names_export]
-  -> OUTDIR/functions.html, tables/names_export_retail.csv, tables/names_export_classes_retail.csv
+  -> OUTDIR/functions.html, classes.html (the same form: Class name, Size in hex, from the exe's RTTI), tables/names_export_retail.csv, tables/names_export_classes_retail.csv
 Reads tables/function_names_retail.csv (names, method, confidence), tables/match_status.csv (state), tables/rtti_classes_retail.csv.
 Gate (tools rule): the counts it prints are checked against status_update.py's figures (functions matching/functional/lib/unstarted)
 and the named count against a direct count of function_names_retail.csv; 2026-11-25: equal (8441/68/701/5679; 14889 functions)."""
@@ -82,6 +82,12 @@ def main():
          '<title>Starsiege 1.000 functions</title>\n</head>\n<body>\n<table>\n'
          '<tr><th>Function name</th><th>Start</th><th>Length</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
     p = os.path.join(out, 'functions.html'); open(p, 'w', encoding='utf-8').write(t)
+    print('wrote %s (%d B)' % (os.path.relpath(p, ROOT), len(t)))
+    tr = ''.join('<tr><td>%s</td><td>%X</td></tr>\n' % (E(c['name']), c['size']) for c in sorted(crow, key=lambda c: c['name'].lower()))
+    t = ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light dark">\n'
+         '<title>Starsiege 1.000 classes</title>\n</head>\n<body>\n<table>\n'
+         '<tr><th>Class name</th><th>Size</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
+    p = os.path.join(out, 'classes.html'); open(p, 'w', encoding='utf-8').write(t)
     print('wrote %s (%d B)' % (os.path.relpath(p, ROOT), len(t)))
 
 if __name__ == '__main__':

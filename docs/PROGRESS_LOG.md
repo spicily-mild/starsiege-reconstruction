@@ -4784,3 +4784,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Dark mode added (owner: "Yes dark mode"): `<meta name="color-scheme" content="light dark">` only, the browser follows the system setting; still no CSS.
 - Confidence column removed from the pages (owner: "Get rid of conf. column"), with its mentions in the text; the CSV keeps it.
 - Reduced to one page (owner: "Just list the functions, like the IDA html we had. Just that. But dark mode."): `docs/names_export/functions.html`, Function name / Start / Length in hex as in the IDA list, sub_XXXXXX when unnamed, color-scheme meta. index and classes pages gone (git history; exchange copies verified identical, then removed). The CSVs keep sources, states, classes.
+- Classes page added in the same form (owner): `docs/names_export/classes.html`, Class name / Size in hex, 1,285 RTTI classes by name.

@@ -77,6 +77,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
  ('archive', 'docs/NAMES_WANTED.md', 'R-050, the missing names (the owner: your primary goal; he confirms it himself): what is wanted with exact file names, ranked leads, how to check a find'),
+ ('archive', 'docs/names_export/classes.html', 'owner 2026-11-25: every class of retail 1.000 from its own RTTI, the same plain form (Class name, Size in hex)'),
  ('archive', 'docs/names_export/functions.html', 'owner 2026-11-25 (to keep and show): every retail 1.000 function with its name, in the form of the IDA function list (Function name, Start, Length in hex; sub_XXXXXX when unnamed); Tribes-derived names included (owner OK); made by scripts/names_export.py; where each name comes from: tables/names_export_retail.csv'),
  ('archive', 'tables/names_export_retail.csv', 'the same function rows as CSV: addr, size, name, source, confidence, state'),
  ('archive', 'tables/names_export_classes_retail.csv', 'the class rows: RTTI name, size, bases, named functions, rebuilt, bytes'),
