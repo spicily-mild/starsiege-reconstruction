@@ -1,5 +1,5 @@
 """Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as plain
-HTML pages (index with the counts and key, functions, classes; no CSS or script, owner 2026-11-25: "motherfuckingwebsite.com as a template") plus CSV. For people outside the project (owner, 2026-11-25: "export what
+HTML pages (index with the counts and key, functions, classes; no CSS or script; dark mode by the color-scheme meta only, owner 2026-11-25: "motherfuckingwebsite.com as a template") plus CSV. For people outside the project (owner, 2026-11-25: "export what
 you have already for others to see ... the function names, class names, kind of like the ida html file export ... with a count").
 Owner's answers the same day: a local file (not a hosted page), the Tribes-derived names included and marked, a copy to the archive
 through the exchange. No code, no recon comments, no file names of recon/: names, addresses, sizes, states only.
@@ -76,7 +76,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     E = html.escape; f = lambda v: '{:,}'.format(v)
     def page(title, body):
-        return ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        return ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="color-scheme" content="light dark">\n'
                 '<title>%s</title>\n</head>\n<body>\n%s\n</body>\n</html>\n' % (E(title), body))
     nav = '<p><a href="index.html">Index</a> | <a href="functions.html">Functions</a> | <a href="classes.html">Classes</a></p>'
     G = {g[0]: g for g in GROUPS}

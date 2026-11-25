@@ -4781,3 +4781,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Names export redone the same day (owner: "Use https://motherfuckingwebsite.com as a template, get rid of the header bullshit, dark mode, list only
   functions on one page, on classes on another"): plain pages `docs/names_export/index.html` (counts as a list, key), `functions.html`,
   `classes.html`; no CSS, no script (Ctrl+F to search). The single page is gone (git history), also from the exchange (verified identical first).
+- Dark mode added (owner: "Yes dark mode"): `<meta name="color-scheme" content="light dark">` only, the browser follows the system setting; still no CSS.
