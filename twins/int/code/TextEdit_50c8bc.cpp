@@ -38,7 +38,10 @@ public:
 };
 }
 
-struct TextEdit_g
+namespace SimGui {
+// was TextEdit_g (twin stand-in): retail 0x50c8bc is HudBaseCtrl's inspectWrite, slot 12 of vtable 0x6dd4bc; HudMtrCtrl::inspectWrite
+// (0x514480) calls it as HudBaseCtrl::inspectWrite (W-019, 2026-11-25). Member names as the twin had them (guesses 0.2).
+struct HudBaseCtrl
 {
    char _pad0[0x1c8];
    unsigned char mbNumbersOnly;
@@ -46,9 +49,10 @@ struct TextEdit_g
    int maxStrLen;
    void inspectWrite(Inspect *insp);
 };
+}
 
 // 0x50c8bc
-void TextEdit_g::inspectWrite(Inspect *insp)
+void SimGui::HudBaseCtrl::inspectWrite(Inspect *insp)
 {
    reinterpret_cast<SimGui::ActiveCtrl *>(this)->inspectWrite(insp);
    insp->writeRange(0x61aae, 0, maxStrLen);

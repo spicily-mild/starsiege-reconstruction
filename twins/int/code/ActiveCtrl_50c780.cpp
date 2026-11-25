@@ -25,7 +25,10 @@ public:
 };
 }
 
-struct ActiveCtrl_g
+namespace SimGui {
+// was ActiveCtrl_g (twin stand-in): retail 0x50c780 is HudBaseCtrl's write, slot 1 of vtable 0x6dd4bc; HudMtrCtrl::write
+// (0x5145a4) calls it as HudBaseCtrl::write (W-019, 2026-11-25). Members as the twin had them (+0x1c8 bool, +0x1e4 int).
+struct HudBaseCtrl
 {
    char _pad0[0x1c8];
    unsigned char active;
@@ -33,9 +36,10 @@ struct ActiveCtrl_g
    int message;
    int write(StreamIO &sio, int version, int user);
 };
+}
 
 // 0x50c780
-int ActiveCtrl_g::write(StreamIO &sio, int version, int user)
+int SimGui::HudBaseCtrl::write(StreamIO &sio, int version, int user)
 {
    int v = message;
    sio.write(4, &v);

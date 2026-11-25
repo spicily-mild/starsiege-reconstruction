@@ -4,7 +4,7 @@
 #include "grdFile.h"
 #include <g_surfac.h>
 #include <g_font.h>
-#include "code/simGuiHudM.h"
+#include "simGuiHud.h"
 #include "hudManager_p.h"
 #include "simTagDictionary.h"
 #include "inspect.h"

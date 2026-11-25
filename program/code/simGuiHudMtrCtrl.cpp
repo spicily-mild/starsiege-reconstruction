@@ -1,4 +1,4 @@
-// Reconstruction (retail 1.000, Starsiege-only; the HudMtrCtrl base-class file, 0x5137a4-0x5148cc). Names are GUESSES (confidence 0.2-0.3), see simGuiHudM.h.
+// Reconstruction (retail 1.000, Starsiege-only; the HudMtrCtrl base-class file, 0x5137a4-0x5148cc). Names are GUESSES (confidence 0.2-0.3), see include/simGuiHud.h.
 // Bounds (evidence): the file starts with the HudMtrCtrl constructor 0x5137a4 (vtable 0x6ddf94) and ends with the Vector<int> instances (dtor 0x5146a4,
 // ctor 0x5146d4, resize 0x5146f0), the inline virtual slot 68 (0x514788), the nine 8-byte Responder thunks and the 252-byte block (0x5147d0); the Radar
 // class (ctor 0x5148cc, vtable 0x6de170) is the next file.
@@ -7,7 +7,7 @@
 #include "grdFile.h"
 #include <g_surfac.h>
 #include <g_font.h>
-#include "code/simGuiHudM.h"
+#include "simGuiHud.h"
 #include "hudManager_p.h"
 #include "simTagDictionary.h"
 #include "inspect.h"
