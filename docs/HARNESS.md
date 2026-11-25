@@ -500,3 +500,8 @@ match the failure words too, or a failed run waits for ever.
 - Data references per function of a cut, without a new tool: `for r in "ADDR NBYTES" ...; do .venv/bin/python -I scripts/retdis.py $r |
   grep -o '0x6e[0-9a-f]\{4\}' | sort -u; done` (retdis takes ADDR and a BYTE COUNT, not an end address). A part's literals must start on
   a dword or use the mid-dword device; a vtable after another part's literals needs a communal pin of its block (`@Class@3 ADDR`).
+
+## 55th session (2026-11-25): terrain reader
+- `scripts/ted_tool.py` (`dump`, `check`, `heights`; L-014): `.ted.vol`, GridFile `.dtf`, GridBlock `.dtb` (versions 1, 3, 4, 5).
+  Gate in its docstring (157 of 157 held volumes to the last byte). `vol_hash.members_raw()` gives each member's bytes (shared reader).
+- `script_index.py` takes a tool's description up to the first colon: start a docstring's first line without one.

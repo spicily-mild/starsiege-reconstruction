@@ -8,7 +8,7 @@ Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agen
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 671 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 13:06, 672 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-25 15:14, 672 swapped files): PASS, identical outside .reloc
 - from source: 672 files: 1510061 B = 54.43% of game code, 212593 B = 50.76% of game data from source
 - status table: functions: functional 68, lib 701, matching 8600, unstarted 5547
 - status table: BYTES matching: 1510980 of 2774280 reconstructable (54.464%); libraries (linked from the original .lib) 54008 B excluded

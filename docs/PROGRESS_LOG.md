@@ -4921,3 +4921,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Missed and made up afterwards (owner's question): `sources.py GridBlock GridFile` and the June 1999 debug build were NOT read
   before the tool was written (the owner's rule of 2026-11-25: sources first). Read afterwards: `dmgrd.pdb` confirms every size the
   tool relies on (nameId 16, Height 4, Material 2, 11 pin maps, HiresLightMap 12); now in the docstring. No change to the output.
+- Owner's questions after L-014: (1) the project's valuable sources listed (debug: the June 1999 MSVC build, the Dynamix tool debug
+  builds; others: Tribes, recon/, retail RTTI/vtables, 1.002/1.003/1.004, pre-releases, Aug 1998 design docs, fork headers, Tribes 2
+  tree, the three projects). (2) 1.002 is held (`data/builds/Starsiege_1002_patch.exe`, rebuilt with `s1to1002.exe`): 506 changed
+  functions, no debug info, so no new names; left off the first list by mistake. (3) No 1.001 is known: the first patch goes
+  1.000 -> 1.002, the readmes and memstar's address columns skip it, the archive found none.
+- session_review: 96 requests, context 138k on average, 209k at most; reading it again 66% of the cost; a /clear at 150k: 19% less.
+  Largest result a 21.6 KB hex peek over 33 files (WORK_PACKAGES §1 7f).

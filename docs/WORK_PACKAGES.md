@@ -38,6 +38,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    at once: a separate folder first and the standard check after it is two checks for one result.
    (e) A multi-agent run (Workflow) starts only on the owner's words in the same session: an opt-in written in STATUS is refused by the
    auto-mode classifier (2026-11-24); ask him first, with the items ready.
+   (f) A peek into many files prints one file, never a loop over all (55th session, 2026-11-25: a hex peek over 33 terrain
+   members returned 21.6 KB, the largest result of the session); the 55th ran to 209k without a /clear (session_review: 19% less with one).
 7. **Writes are checked before the commit that names them** (2026-11-21: a commit message once claimed two table changes a failed
    script had not written): chain the steps with `&&`, never `;`; a table is appended with `csv.writer`, never by `echo`/`cat >>` of
    a hand-made line (`scripts/table_lint.py`, a `check_state` step, fails on a shifted row). A count quoted in a log entry is read
