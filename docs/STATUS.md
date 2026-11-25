@@ -10,11 +10,11 @@ File-loss risks come before tokens.
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 645 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 19:36, 646 swapped files): PASS, identical outside .reloc
-- from source: 646 files: 1482187 B = 53.42% of game code, 210605 B = 50.28% of game data from source
-- status table: functions: functional 68, lib 701, matching 8428, unstarted 5691
-- status table: BYTES matching: 1483076 of 2774280 reconstructable (53.458%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 647 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 21:32, 648 swapped files): PASS, identical outside .reloc
+- from source: 648 files: 1485170 B = 53.53% of game code, 210897 B = 50.35% of game data from source
+- status table: functions: functional 68, lib 701, matching 8439, unstarted 5680
+- status table: BYTES matching: 1486060 of 2774280 reconstructable (53.566%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 309 functions, 83088 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -35,7 +35,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA 
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. Open: dlgIRCChat 5.9 KB (46th: one matcher on it), then MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. dlgIRCChat p1+p2 swapped (46th, +2,984 B; p3 1,952 B waits on a MIDDW tail fix in omf_communal.borrow_data_edges: blockers.csv; next cheap win). Open: MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).

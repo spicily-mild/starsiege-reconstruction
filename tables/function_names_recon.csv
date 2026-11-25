@@ -1312,3 +1312,7 @@ addr,name,confidence,evidence
 0x44d044,Projectile::onTickEvent,30,exact recon (recon/program/code/projectile_p9.cpp); guess from retail use
 0x44ed00,Projectile::packUpdate,30,exact recon (recon/program/code/projectile_p12.cpp); guess from retail use
 0x44ed2c,Projectile::unpackUpdate,30,exact recon (recon/program/code/projectile_p12.cpp); guess from retail use
+0x52ac5c,SimGui::IRCDelegate::pushDialog,40,"guess; ircview dlgIRCChat 2026-11-24: evaluatef(""GuiPushDialog(simCanvas, \""%s\"");"")"
+0x52ac74,SimGui::IRCDelegate::findControls,40,guess; looks up 11 controls by tag (0x233b3..0x233c2) into members
+0x52ad44,SimGui::IRCDelegate::setActive,40,"guess; sets ActiveCtrl::active on the command line, both lists and two buttons"
+0x52aee4,SimGui::IRCDelegate::onSimMessageEvent,50,name from Tribes (processEvent dispatches SimMessageEvent 0x401 to it); exact in recon/program/code/dlgIRCChat_p1.cpp

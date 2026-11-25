@@ -663,3 +663,5 @@ recon/gfx/code/gOGLTx.cpp 62bc50 7024b8
 recon/simobjects/code/soundFX.cpp 5add34 6f52bc
 recon/program/code/FearDynamicDataPlugin_p1.cpp 54f25c 6e74f0
 recon/program/code/FearDynamicDataPlugin_p2.cpp 551174 6e801c
+recon/program/code/dlgIRCChat_p1.cpp 52ab74 6dfde0
+recon/program/code/dlgIRCChat_p2.cpp 52b1a4 6dfef0

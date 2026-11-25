@@ -4657,3 +4657,11 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   is a Starsiege-only file with no RTTI class (DatRegistry, Encyclopedia, MissionBrief::Info, ScanX loaders; SaveGame.cpp starts at
   0x553650). New `tables/file_runs.csv` (classless files): class_queue.py makes a run of their '?gap' rows, work_coverage.py counts them in
   the queue. BLIND 25,516 -> 18,336 B.
+- **46th session: dlgIRCChat.cpp (one matcher, sonnet; lead re-checked: check_state --full ALL CHECKS PASSED on tools/swaps.txt, 648 files,
+  1,486,060 B = 53.566%, +2,984 B).** Retail is not the Tribes IRCChatDelegate but a Starsiege form `SimGui::IRCDelegate` (RTTI 180 B, vtable
+  0x6e0250, 34 slots; 11 controls cached by tag, 0.1 s refresh timer in preRender, IRC*.dlg screens); file 0x52ab74-0x52c498 (6.4 KB), written
+  from retail. Swapped: p1 0x52ab74 (9 functions, 1,584 B, _DATA 0x6dfde0), p2 0x52b1a4 (preRender, onKeyDown, 1,400 B). Out: p3 (onMessage
+  1,688 B + onDialogPush 264 B, exact) ends mid-dword at 0x6e0076: borrow_data_edges fires but the relink differs in 2 bytes (retail "$I",
+  ours 00 00): harness gap, blockers.csv; onDialogPop 0x52bebc register choice (stop rule, blockers.csv). New private header
+  recon/include/dlgIRCChat_p.h (placeholder classes: workarounds W-017); preRender's unused "" local: W-016. Rows: differences_1999 (2),
+  function_names_recon (4 guesses). Agent: 175 tool calls, 393k tokens.
