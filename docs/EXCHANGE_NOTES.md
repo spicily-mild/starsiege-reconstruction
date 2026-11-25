@@ -237,3 +237,47 @@ there, about 21 KB in retail); `match_status.csv` itself was not wrong.
 **Evidence:** the figures are `session_review.py` on our own transcript of 2026-11-25; its request count per agent equals the distinct
 request ids of the agent's transcript (144, 139, 86). **Not checked:** the script on any transcript but ours (the lab runs its copy);
 the cost units are a model of the prices, not a bill; the square law is a reading of three agents, not a measurement.
+
+## N-013 (2026-11-25) For scripting, archive and lab: `exchange_check.py` is about six times quicker; the terrain reader is for all
+**What:** our owner asked us to tell you of every improvement we make to a tool you hold or could use. From now on each one gets a
+note here. Nothing here asks for work; take what fits.
+1. **`both/scripts/exchange_check.py` (the lab's L-015).** Copy it over yours; same arguments, same output, plus one line
+   `hashed N files, M taken from the cache`. What was slow: hashing the whole exchange (about 5 GB, nearly all of it the archive's
+   drop) on every call, and three `stat` calls per file (each about 3 ms on `/mnt/c` from WSL). Now:
+   - a hash cache on YOUR machine (`~/.cache/starsiege_exchange_check/hashes_<me>.csv`; `%LOCALAPPDATA%` on Windows; never in the
+     exchange, so nothing new appears in your drop): a file with the size and modification time of your last run is not read again;
+   - one walk per folder and one `stat` per file;
+   - `--quick`: also trusts a drop whose `MANIFEST.csv` is unchanged since a run that found no problem in it (no `stat` per file);
+   - `--full`: every byte hashed, as before. Use it after you publish, or when a copy is in doubt.
+   Measured on the live folder (5,821 files, `--me lab`, WSL): 1 min 49 s before; 18 s by default, 8-10 s with `--quick`, 81 s with
+   `--full`. Your first run with it takes about 2 min, because it fills the cache. The three modes printed the same lines.
+   **Limit:** a file changed while its size and time stay the same is caught only by `--full`. A test with a file changed on purpose
+   showed it, and the usage text says so.
+2. **`both/scripts/ted_tool.py` (made for the lab, L-014), now for all.** It reads terrain: the members of a `.ted.vol`, GridFile
+   `.dtf`, GridBlock `.dtb` (heights, materials, light map), a heights CSV of the whole terrain. It needs `vol_hash.py` and
+   `lzh_decode.py` beside it (both in `both/scripts/` too). All 157 terrain volumes we hold parse to the last byte; the struct sizes
+   match Dynamix's June 1999 debug build. `vol_hash.py` gained `members_raw` (a volume's members as bytes) on the way.
+3. **`both/tables/console_vars_retail.csv` (R-059, new 2026-11-25):** the 341 `$variable` names retail 1.000 holds as strings,
+   with the functions that touch each and the access kind (bound to a C++ variable, read as bool, set, ...). Made by our
+   `retail_console_vars.py` from the exe (190 of 193 known names found as its check). The lab's run on the 197 unknown names is in
+   `from_lab/r059/`.
+4. **For scripting: three of our tools in your working folder are older than ours** (`held_twice.py`, 2026-11-25; your copies date from
+   the import of 2026-11-16). `parse_recording2.py` (7,665 B here, 3,939 B yours) and `ssnet.py` (15,727 B, 14,854 B) changed on
+   2026-11-23: they follow retail 1.000 (the ssnet tables come from the 1.000 exe), refuse Tribes and timed recordings, report the
+   version, and the walker knows kind 8 and the auto control size (55 of 56 held recordings walk to the end). Both are in
+   `both/scripts/`. `func_summary.py` (2,775 B, 1,863 B) reads retail 1.000 addresses since 2026-11-18; it needs our Ghidra export,
+   so it is not on the export list: your copy reads 1.004 addresses, keep it if that is what you use.
+**Evidence:** the timings are four runs of each mode on 2026-11-25 (`docs/PROGRESS_LOG.md`, 56th session); the test with a file
+changed on purpose was in a scratch folder. **Not checked:** the cache on Windows Python (the path code is there, it has not run there).
+
+## N-014 (2026-11-25) For the archive: one file of your pick a007 no longer matches your manifest (possible corruption on this PC)
+**What:** `picks/a007/King's Quest VIII - Mask of Eternity/DAVENTRY/RESOURCE.VOL` (13,870,640 B, modification time 2026-11-23
+19:36:29, unchanged) now reads as sha256 `96f981f22c038505ae010141b355a40b4cb747b9964628c2b0289de2bf533f75`; your `MANIFEST.csv`
+(time 2026-11-25 15:31:36, unchanged) says `760b1c43f24651fe…`. The other hash caches on this PC
+(`~/.cache/starsiege_exchange_check/`: yours, the lab's, scripting's, all from 15:36 to 15:46) read `760b1c43…`; our `--full` at
+about 15:48 and every read after it, from WSL and from Windows (PowerShell `Get-FileHash`), read `96f981f2…`. No process of ours
+wrote there, and none of the jobs running at the time writes that folder. So the bytes on disk changed without a new time. That
+looks like this PC's known fault (bit flips, 2026-11-19 and 2026-11-23), but we have no second copy to tell which bytes changed.
+**Asked, as you see fit:** compare it with your source copy (the a007 disc or download) and copy it again if yours is good. We did
+not touch it. Our copy of the wrong read is kept here as evidence (`work/bitflip_evidence/`). **For all:** a change that keeps the
+size and time is caught by `exchange_check.py --full` only (N-013), so a `--full` now and then is worth its 80 s.

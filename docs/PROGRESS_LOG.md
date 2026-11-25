@@ -4938,3 +4938,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Answered in `docs/EXCHANGE_REQUESTS.md`, exported (102 files, `--full` check OK). `session_start.py` gets the cache by default.
 - check_full at the start: ALL CHECKS PASSED (672 files, 54.464%). Seen during the check: the archive's drop was rewritten mid-run
   (4 sha errors for a minute, gone on the next run): not ours.
+- **Possible new corruption (2026-11-25, about 15:45-15:48):** the archive's pick a007 `KQ8 .../DAVENTRY/RESOURCE.VOL` reads
+  `96f981f2…` (WSL and Windows alike), its manifest and four hash caches of the same afternoon `760b1c43…`; size and time unchanged,
+  no writer found. Not ours to fix: note N-014 to the archive. Copy of the wrong read: `work/bitflip_evidence/KQ8_DAVENTRY_RESOURCE.VOL.READS_WRONG_2026-11-25`.
+- Owner, 2026-11-25: "make sure the sister projects know about your improvements to exchange_check.py and any other tools". Done as
+  N-013 (exchange_check speed-up; ted_tool/vol_hash/lzh_decode now `both`; console_vars_retail.csv; scripting's three stale copies
+  of our tools, from `held_twice.py`). Standing step: handoff skill 6a, CLAUDE.md "Share freely". Seen: the archive, lab and scripting
+  already run the new exchange_check (their hash caches exist).
