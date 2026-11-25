@@ -4950,3 +4950,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   copies of our files (`held_twice.py`, own handoff skills filtered out); `RELEASE_BUILDS.md` on the export list (scripting held an old
   copy); note N-015; rule widened to findings and tables in CLAUDE.md, handoff 6a and memory.
 - Cheap (§4a): session_start.py timed: 41 s (was 137 s): exchange_check 25 s, next_targets 14 s, rest < 1 s; item closed, --quick not taken.
+- Cheap (§4a): placeholder name sweep finished: 11 rows in tables/placeholder_names.csv (sub_407854 findObject; ESDamage pack/unpackUpdate, write/readStates; ESShapeInstance push/popCollisionDetail, useCurrentMats, selectDetailAll, setDetailScaleAll; unk_9c fTranslucentZTest); new probe scripts/probes/placeholder_scan.py (precision 11 of 11; recall not scorable, docstring).

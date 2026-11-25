@@ -214,6 +214,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
+- `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
 - `ra_tests`: compile $1.cpp and disassemble function f

@@ -250,7 +250,9 @@ them, not only when cheap work is asked for. Mark new items when found.
   gives the next W- and C- id. Check `TOOL_INDEX.md` first.
 - **Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
   method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
-  Done 2026-11-25: recon 4554014 (4 method rows; the 2 class rows were there). Left: the other commits before the table.
+  Done 2026-11-25: recon 4554014 (4 method rows; the 2 class rows were there). **Done 2026-11-25 (56th): the rest** by
+  `scripts/probes/placeholder_scan.py` (11 rows: findObject, 4 ESDamage methods, 5 ESShapeInstance methods, fTranslucentZTest; 0 left
+  but padding). Plain stand-in names without a pattern are found by commit messages only; none left in the messages read.
 - **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
   "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
 - ~~**Three recon names with no table row**~~ done 2026-11-25 (retail bytes by `retdis.py`): getEyeTransform and onSimCameraOrbitEvent start

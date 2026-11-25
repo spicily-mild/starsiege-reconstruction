@@ -51,3 +51,14 @@ PackBuf::sub_466950,ShieldUpdate::write,function,vehicle_p.h,0x466950,"vehicle_p
 Sub0a04::sub_466680,ShieldState::packRecord,function,vehicle_p.h,0x466680,"vehicle_p.h and the Vehicle write callers (recon 4554014)",address only (veh5 GUESS 0.1),2026-11-23,recon 4554014
 Sub0a04::sub_4656d4,ShieldState::getCapacity,function,vehicle_p.h,0x4656d4,"vehicle_p.h and the two sub_40e204 callers (recon 4554014)",address only (veh9 GUESS 0.2; a float the shield bundle returns),2026-11-23,recon 4554014
 Sub0a04::sub_465704,ShieldState::setLevel,function,vehicle_p.h,0x465704,"vehicle_p.h and the setLevel(0.0f) callers (recon 4554014)",address only (veh4 GUESS 0.1: one float stack argument),2026-11-23,recon 4554014
+sub_407854,findObject,function,"esNavMarker_p.h, staticShape_p.h, herc_p2, tank_p2, simCameraOrbit",0x407854,9 files,"address only: a container of the manager, by id (GUESS 0.2)",2026-11-23,recon f6a82aa
+sub_46409c,ESDamage::packUpdate,function,vehicle_p.h (Obj234 view) -> esDamage.h,0x46409c,vehicle files,address only (a method of the damage object at Vehicle +0x234),2026-11-22,recon 2dfe104
+sub_4642ac,ESDamage::unpackUpdate,function,vehicle_p.h (Obj234 view) -> esDamage.h,0x4642ac,vehicle files,address only (a method of the damage object at Vehicle +0x234),2026-11-22,recon 2dfe104
+sub_4646d0,ESDamage::writeStates,function,vehicle_p.h (Obj234 view) -> esDamage.h,0x4646d0,vehicle files,address only (a method of the damage object at Vehicle +0x234),2026-11-22,recon 2dfe104
+sub_4646f0,ESDamage::readStates,function,vehicle_p.h (Obj234 view) -> esDamage.h,0x4646f0,vehicle files,address only (a method of the damage object at Vehicle +0x234),2026-11-22,recon 2dfe104
+sub_4bc09c,ESShapeInstance::pushCollisionDetail,function,AimObj stand-in -> esShapeInstance.h,0x4bc09c,staticShape and vehicle files,address only (an AimObj method),2026-11-23,recon 3cceb4d
+sub_4bc0e0,ESShapeInstance::popCollisionDetail,function,AimObj stand-in -> esShapeInstance.h,0x4bc0e0,staticShape and vehicle files,address only (an AimObj method),2026-11-23,recon 3cceb4d
+sub_4bc7c4,ESShapeInstance::useCurrentMats,function,AimObj stand-in -> esShapeInstance.h,0x4bc7c4,staticShape and vehicle files,address only (an AimObj method),2026-11-23,recon 3cceb4d
+sub_4bca50,ESShapeInstance::selectDetailAll,function,AimObj stand-in -> esShapeInstance.h,0x4bca50,staticShape and vehicle files,address only (an AimObj method; takes a RenderContext and a detail range),2026-11-23,recon 3cceb4d
+sub_4bca18,ESShapeInstance::setDetailScaleAll,function,AimObj stand-in -> esShapeInstance.h,0x4bca18,staticShape and vehicle files,address only (an AimObj method taking a float),2026-11-23,recon 3cceb4d
+unk_9c,fTranslucentZTest,member,TS::ShapeInstance (ts_shapeInst.h),+0x9c,ts_matRender.cpp,offset only; no reader found until matrenderNTU (0x60d1ee) toggles the z-test with it (new name a GUESS 0.3),2026-11-19,recon ea56425
