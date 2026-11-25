@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-24, 43rd session: 646 files, 53.458% bytes matching, check_state --full ALL CHECKS PASSED; header work, no byte change).**
+**State (2026-11-25, 48th session: 650 files, 53.636% bytes matching, check_state --full ALL CHECKS PASSED; dlgIRCChat p3+p4 swapped).**
 Header work of the 43rd-45th sessions: PROGRESS_LOG. New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
 and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). W-004, W-008, W-012 done (PROGRESS_LOG). Nothing in progress.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
@@ -9,11 +9,11 @@ File-loss risks come before tokens.
 `status_update.py` ends with the context size: when it says OVER (150k), tell the owner that a `/clear` pays and do the short handoff. One agent for a 30+ request job; never end a turn only to wait (`WORK_PACKAGES.md` §1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 647 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 22:11, 648 swapped files): PASS, identical outside .reloc
-- from source: 648 files: 1485170 B = 53.53% of game code, 210897 B = 50.35% of game data from source
-- status table: functions: functional 68, lib 701, matching 8439, unstarted 5680
-- status table: BYTES matching: 1486060 of 2774280 reconstructable (53.566%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 649 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-24 23:08, 650 swapped files): PASS, identical outside .reloc
+- from source: 650 files: 1487116 B = 53.60% of game code, 211269 B = 50.44% of game data from source
+- status table: functions: functional 68, lib 701, matching 8441, unstarted 5678
+- status table: BYTES matching: 1488012 of 2774280 reconstructable (53.636%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-24): recon files 309 functions, 83088 B; twins (same shape) 60 functions, 2659 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -34,7 +34,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA 
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. dlgIRCChat p1+p2 swapped (46th, +2,984 B; p3 1,952 B waits on a MIDDW tail fix in omf_communal.borrow_data_edges: blockers.csv; next cheap win). Open: MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Done (checked 46th session): FearDynamicDataPlugin (p1+p2), gOGLTx and soundFX whole. dlgIRCChat p1-p4 swapped (p3 onMessage + p4 onDialogPush, 48th, +1,952 B: the blocker row was stale, no toolchain fix; onDialogPop at its stop rule). Open: MDFmem, FearPlugin (no recon copies; `port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).

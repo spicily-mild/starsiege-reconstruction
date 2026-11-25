@@ -4685,3 +4685,9 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   address): 36 AST node destructors and getNodeFlags, 37 `__tpdsc__[X]` Borland type descriptors (data in _TEXT that the table lists
   as functions; kept under the linker's symbol). Range now fully named; table_lint 0 bad. Found: three recon names with no table row
   (cheap list).
+- **2026-11-25, 48th session: dlgIRCChat p3 + p4 in the relink (+1,952 B; check_state --full ALL CHECKS PASSED, 650 files,
+  1,488,012 B = 53.636%).** The blocker row ("p3 ends mid-dword at 0x6e0076, MIDDW writes no tail") described an older p3 that held
+  onMessage AND onDialogPush; the p3 on disk holds onMessage only (text 0x52b71c-0x52bdb1, literals 0x6dff04-0x6e0049) and swapped as
+  it was. onDialogPush is now p4 (0x52bdb4, literals 0x6e0049-0x6e0076, start and end mid-dword): borrow_data_edges widened it to
+  0x6e0048 (b'\x00' before, b'\x00$I' after) and it matched. No toolchain change was needed; blockers row removed. Left in the file:
+  onDialogPop 0x52bebc (register choice, at its stop rule).
