@@ -40,6 +40,9 @@ picks, the 1998 test builds, a Tribes copy): 157 of 157 parse to the last byte o
 min/max of its decoded heights. Version 1-3 blocks store a looser range (lossy deltas), so the decode was proved apart:
 cin_CD v3 (picks) against its v4 resave (archive): 135,200 of 135,200 heights within 1 mm. `heights` on DM_City_on_the_Edge:
 769 x 769 points; at all 132 east seams the edge column of one block equals the first column of the next (0 m).
+Sizes checked afterwards in Dynamix's June 1999 debug build (darkstar/Terrain/dmgrd.pdb, scripts/probes/msvc1999_check.py type):
+GridBlock::nameId char[16], Height 4 B (float), Material 2 B (flags, index), pinMap 11 pointers, HiresLightMap 12 B; GridFile
+fields in the order the reader takes them. (GridBlock is 272 B there and in 1.004, 268 B in retail 1.000; no stored field depends on it.)
 Not proved here: the world orientation and offset (the SimTerrain record of the .mis places the terrain; the lab's in-game test).
 Slow: pure-Python LZH, about 1 s per volume.
 """

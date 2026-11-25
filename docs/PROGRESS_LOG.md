@@ -4918,3 +4918,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   135,200 of 135,200 heights within 1 mm; 132 seams of DM_City meet to 0 m. Exported to `lab/scripts/` (with vol_hash.py) and
   verified from disk. For R-046: the crashing missions' terrain is the stock DM_City_on_the_Edge.ted.vol, one clean file in all three
   copies. World orientation and offset are left to the lab's `getTerrainHeight()` test.
+- Missed and made up afterwards (owner's question): `sources.py GridBlock GridFile` and the June 1999 debug build were NOT read
+  before the tool was written (the owner's rule of 2026-11-25: sources first). Read afterwards: `dmgrd.pdb` confirms every size the
+  tool relies on (nameId 16, Height 4, Material 2, 11 pin maps, HiresLightMap 12); now in the docstring. No change to the output.
