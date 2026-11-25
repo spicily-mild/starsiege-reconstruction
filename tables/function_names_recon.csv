@@ -1444,3 +1444,15 @@ addr,name,confidence,evidence
 0x51ac84,SimGui::HudMtrShields::inspectRead,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
 0x51aca8,SimGui::HudMtrShields::inspectWrite,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
 0x51acb0,SimGui::HudMtrShields::onAdd,30,exact recon (recon/program/code/simGuiHudShields.cpp); guess from retail use
+0x51aed8,SimGui::HudMtrAimReticle::HudMtrAimReticle,30,exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use
+0x51b0e0,SimGui::HudMtrAimReticle::onRender,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51b644,SimGui::HudMtrAimReticle::centre,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51b818,SimGui::HudMtrAimReticle::onScreen,30,exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use
+0x51b85c,SimGui::HudMtrAimReticle::drawLead,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51c474,SimGui::HudMtrAimReticle::drawMarkers,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51ca50,SimGui::HudMtrAimReticle::drawContacts,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51d428,SimGui::HudMtrAimReticle::drawNavPoint,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51e8b0,SimGui::HudMtrAimReticle::targetBox,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51f0e0,SimGui::HudMtrAimReticle::drawBox,30,exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use
+0x51f69c,SimGui::HudMtrAimReticle::loadMode,20,"draft, not exact recon (recon/program/code/simGuiHudAimRet.cpp); guess from retail use"
+0x51f820,SimGui::HudMtrAimReticle::onAdd,30,exact recon (recon/program/code/simGuiHudAimRet_p4.cpp); guess from retail use

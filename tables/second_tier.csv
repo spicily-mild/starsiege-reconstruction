@@ -83,16 +83,6 @@ addr,size,source,file,symbol
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
 0x44f98c,22,twin,job11,J11Q44f98c::processQuery
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
-0x459750,441,recon,actionCoordinator,@ActionCoordinator@onGameResume$qqrv
-0x459940,600,recon,actionCoordinator,@ActionCoordinator@processEvent$qqrpx8SimEvent
-0x45a7d0,193,recon,actionCoordinator,@ActionCoordinator@pushActionMap$qqrv
-0x45aa5c,93,recon,actionCoordinator,@ActionCoordinator@deleteCameras$qqrv
-0x45abe8,325,recon,actionCoordinator,@ActionCoordinator@chatFlooded$qqrv
-0x45ad30,6,recon,actionCoordinator,@FadeEvent@getClass$qqrv
-0x45ad38,121,recon,actionCoordinator,@FadeEvent@pack$qqrp10SimManagerp16Net@PacketStreamp9BitStre
-0x45ae44,6,recon,actionCoordinator,@CameraLockFocusEvent@getClass$qqrv
-0x45ae4c,17,recon,actionCoordinator,@CameraLockFocusEvent@pack$qqrp10SimManagerp16Net@PacketStre
-0x45ae60,90,recon,actionCoordinator,@CameraLockFocusEvent@unpack$qqrp10SimManagerp16Net@PacketSt
 0x45bc90,19,twin,job08,DustManager_g::onRemove
 0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
 0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
@@ -202,6 +192,7 @@ addr,size,source,file,symbol
 0x5134c0,67,twin,left1,ProgressCtrl::ProgressCtrl
 0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
 0x51a4e8,924,recon,simGuiHudShields,@SimGui@HudMtrShields@makeLabels$qqrff
+0x51aed8,397,recon,simGuiHudAimRet,@SimGui@HudMtrAimReticle@$bctr$qqrv
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528e78,19,twin,job12,J12C1::paint
 0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv

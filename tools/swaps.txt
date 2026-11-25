@@ -686,3 +686,6 @@ recon/program/code/simGuiHudShields_p1.cpp 5195d8 6de304
 recon/program/code/simGuiHudShields_p2.cpp 51a0d0
 recon/program/code/simGuiHudShields_p4.cpp 51a98c
 recon/program/code/simGuiHudShields_p5.cpp 51ac84
+recon/program/code/simGuiHudAimRet_p1.cpp 51b068
+recon/program/code/simGuiHudAimRet_p2.cpp 51b818
+recon/program/code/simGuiHudAimRet_p3.cpp 51f0e0

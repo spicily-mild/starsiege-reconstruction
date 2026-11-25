@@ -4849,3 +4849,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   20 functions written (recon/program/code/simGuiHudShields*.cpp, private header recon/include/simGuiHudShields.h), 18 exact, 16 swapped in 4 parts
   (4,540 B; accept_run 100%; lead's check_state --full ALL CHECKS PASSED, 668 files, 54.394% bytes matching). makeLabels exact but its part p3 shifts
   data 4 B (blockers.csv); tickHighlight and drawLabels at the stop rule. New start 0x519fc0 (tickHighlight). Names guesses (0.2). W-021, quirks C77.
+- 52nd: **S1 class run, HUD meters part 4 (matcher aimret): the HudMtrAimReticle file 0x51aed8-0x51fab4** (19.4 KB; ctor vtable 0x6de51c; ends with
+  9 thunks + 252 B block 0x51f970-0x51fab4). 14 functions written (simGuiHudAimRet*.cpp, private header simGuiHudAimRet.h), 5 exact, 3 swapped in 3 parts
+  (1,654 B; accept_run 100%; lead's check_state --full ALL CHECKS PASSED, 671 files, 54.454%). onAdd 0x51f820 was already in (twin file); its p4 overlap is
+  that, not a delinker fault. 9 DIFF are first drafts (drawNavPoint 5256 B a quarter written): not at the stop rule. New start 0x51f95c. W-022, C78.
