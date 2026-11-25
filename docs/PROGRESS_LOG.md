@@ -4677,3 +4677,11 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   adds no build. Players Council Docs (Release.doc, Known_Issues.doc = RTF by Trevor Lanz, Dynamix, 23 Jul 1998, "Alpha Technology
   Release II Known Issues"; five game-type readmes): player text (keys, known issues), no class or file names for R-050.
   R-053 done (archive's comma-separated source list, passed to the owner).
+- **2026-11-25, 47th session: names from the relink (cheap work; tables only, no byte change).** `names_from_relink.py` (first run since
+  2026-11-22) filled 288 empty names from the files swapped since; gate: all but three occur in tribes/ (`netCSDelegateLinkDeclare` is
+  Tribes' DeclareLink macro); the two 1999 additions `TextureCache::dumpOGLTexturePaletted` (0x62ed68) / `refreshOGLTexturePaletted`
+  (0x62f030) set to guesses (confidence 30) in function_names_recon.csv. Cheap item gram.cpp done: the tool reads publics only, so the
+  73 rows 0x5d2274-0x5d387c were named from `work/retail_relink/x.map` (map offset + 0x401000; every row has a symbol at its exact
+  address): 36 AST node destructors and getNodeFlags, 37 `__tpdsc__[X]` Borland type descriptors (data in _TEXT that the table lists
+  as functions; kept under the linker's symbol). Range now fully named; table_lint 0 bad. Found: three recon names with no table row
+  (cheap list).
