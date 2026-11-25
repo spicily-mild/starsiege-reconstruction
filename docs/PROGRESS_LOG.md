@@ -4722,6 +4722,14 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   the scripting project (`starsiege-scripting/starsiege/scripts/`).
 - `mem-dll_2021-08-05_Release.zip`: one `mem.dll` (361,984 B, sha256 7dd96e507aafa651...), a hash in none of our tables: material for
   `docs/AFTER_RECONSTRUCTION.md` (the community patch), not for the match.
-- `ss-openglide.zip`: an OpenGlide (Glide 2 wrapper) source tree with git history and VC build output: after-reconstruction material.
-- `SSPDEV26-29.zip` (1.69 GB unpacked, 6,211 members): a community pack (mods, campaign, skins, movies; its own `mem.dll` 862,720 B,
-  dxwrapper, glide2x, dinput); no game exe in it. Not read further (no evidence for retail 1.000 expected).
+- `ss-openglide.zip`: OpenGlide (the Glide 2 API on OpenGL) cloned from gitlab.com/starsiege.io/openglide ("Re-implementation of the Glide
+  API for the Darkstar Engine"), 346 commits; none after the CVS import names the engine in its subject, but the working tree has local,
+  uncommitted edits (gbanner, gsplash, OpenGLid.ini, platform/windows/*: not read). The 3dfx headers the developers compiled against are
+  already in `tribes/darkstar/Dgfx/glide/`, so it adds no names or layouts; its use is as a reference for what a Glide call does when a
+  glidesfc/glidetx function is read (open: glidesfc 0x626600, the Glide::Surface tail), and for the lab.
+- `SSPDEV26-29.zip` (1.69 GB unpacked, 6,211 members), a community pack. **Corrected the same day (the owner asked):** the first note said
+  "no game exe", read from a listing cut at 12 programs. It holds `Starsiege.exe` (= the lab's Starsiege_1004.exe, held), `Starsiege_4GB.exe`
+  (= R-051 sspdev25-27, held; 50 bytes differ), `TexTable.exe` (held) and **`RemapArt.exe` (125,952 B, not in our evidence tables): a
+  Borland-built Dynamix tool, "Starsiege Artwork Remapper", with Darkstar core code (filstrm, filwstrm, volstrm, Persistent, GFXBitmap,
+  GFXPalette): evidence-intake and `toolbin_index.py` material (WORK_PACKAGES 4a).** Also a new `mem.dll` (862,720 B, built 2026-05-24,
+  memstar_3r.4r, 289 `X::name` strings, mostly its own console variables). Vols, scripts and gui files: the scripting and archive projects.

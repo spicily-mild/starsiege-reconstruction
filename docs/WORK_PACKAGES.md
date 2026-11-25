@@ -223,6 +223,9 @@ them, not only when cheap work is asked for. Mark new items when found.
   4 B earlier (0x430df4, 0x4070d0: the recon addresses were wrong, fixed in function_names_recon.csv and tank_p2g.cpp; a stale draft row
   of 0x430df4 dropped); 0x458864 is a real start the split missed (row 0x458824 covered both 64 B constructors): `function_starts_extra.csv`
   row (recon_reported). Now 1391 of 1391 applied.
+- **`RemapArt.exe` intake** (value, cheap, 2026-11-25): a Dynamix tool ("Starsiege Artwork Remapper", Borland, 125,952 B, Darkstar core code) in
+  the archive's `_contributed/user-phone/Download/SSPDEV26-29.zip`, not in our evidence tables: verified copy to `data/inbox_picks/`, skill
+  `evidence-intake`, then `toolbin_index.py` (which engine functions it carries, and with which flags). Check first whether a CD image holds it.
 
 ## 4. Noted, not packaged
 | item | what | when |
