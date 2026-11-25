@@ -1,8 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-24, 43rd session: 646 files, 53.458% bytes matching, check_state --full ALL CHECKS PASSED; header work, no byte change).**
-gOGLTx.h leads applied (macros gone); WeaponArray::fire order fixed (Borland pushes stack args left to right); ESShapeInstance has ONE
-definition (esShapeInstance.h); W-013 upcasts removed. New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
-and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). W-008 done (44th session: hdr590 is Resource<TS::Shape>; stand-ins Shape/ShapeHdr/ShapeDef gone; no byte change). W-004 done (45th session: Sensor class, sub0a04 unbundled; no byte change), W-012 done (stand-in typedefs gone). Nothing in progress.
+Header work of the 43rd-45th sessions: PROGRESS_LOG. New records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c: 4 resolved, 10 open)
+and `tables/placeholder_names.csv` (7d: old stand-in names and what they say; keep a `// was X` comment at every rename). W-004, W-008, W-012 done (PROGRESS_LOG). Nothing in progress.
 **Session start:** `tools/check_state --full > work/check_full.log 2>&1` in the background, then ONE command:
 `python3 -I scripts/session_start.py`.
 **Tokens, not time, are the limit; the context is the cost** (CLAUDE.md).
@@ -11,7 +10,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 647 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-24 21:32, 648 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-24 22:11, 648 swapped files): PASS, identical outside .reloc
 - from source: 648 files: 1485170 B = 53.53% of game code, 210897 B = 50.35% of game data from source
 - status table: functions: functional 68, lib 701, matching 8439, unstarted 5680
 - status table: BYTES matching: 1486060 of 2774280 reconstructable (53.566%); libraries (linked from the original .lib) 54008 B excluded
@@ -25,13 +24,13 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (owner deferred the test; raise it only on new corruption):** this PC flips bits now and then. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. After every commit the backup (it fails loudly on a corrupt object).
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** W-004 is DONE (45th session, no byte change): class `Sensor` (retail RTTI, 0x44 B; `recon/include/sensor.h`) used by vehicle_p.h and turret_p.h; sub0a04 unbundled into Vehicle members sensor/obj0aa8/part0ab0/part0ac0/toggle0ad0 (renames: placeholder_names.csv; Vector stand-in: workarounds W-015). Next: the open workarounds (`tables/workarounds.csv`: W-005..W-011, W-014, W-015) or item 1a (FearDynamicDataPlugin). A next multi-agent run only on the owner's words in that session.
+**START HERE:** next: the open workarounds (`tables/workarounds.csv`: W-005..W-011, W-014, W-015) or item 1a (FearDynamicDataPlugin). A next multi-agent run only on the owner's words in that session.
 New queue run (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB, no RTTI class (`tables/file_runs.csv`); FearDynamicDataPlugin's last 776 B wait on readObject (blockers.csv). Beside them: simVolumetric (~15 KB, its front half 0x65d5a0-0x65f690 was BLIND), FearPlugin (~53 KB).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600 need the cut with P = L (_DATA out of code order); simCameraOrbit part moved +456 at 0x404dec. Lane D: 39 June-1999 name pairs to check and apply.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
-   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. R-051 DONE (46th session): six SSPDEV binaries in `data/inbox_picks/r-051/` (sha256 = their note); 4GB exe = Action Pack 1.004 + LARGE_ADDRESS_AWARE; both mem.dll = memstar commits we hold (AFTER_RECONSTRUCTION §4); R-052 (archive: one A-007 pick hash differs). **S-021 drop (archive msg 2026-11-25 02:10 UTC), take in next (skill inbox-intake): 470 new A-007 picks; for us: ATR 2.1 Promotional's installer volumes (picks/a007/ATR 2.1 Promotional/STARSI_1.EXE_files/Starsiege/: scripts.vol = the ATR 2.1 form of N-011, gameObjects, shell, Editor, Missions), Players Council Aug 26 1998 Release.doc + Known_Issues.doc (dated developer text, R-050), 3Space exes (Earthsiege DBSIM/GO/ESCD, ES2DEMO ES.EXE, CSTORM.EXE), Tribes-disc glide builds; image_members.tsv 334,925 rows. R-052 done (bit flip on their copy).** Still: also answers.md 2026-11-25: catalogue of Dynamix 1998 docs (PressKit, Writers' Guide). To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. R-051 done (PROGRESS_LOG). **S-021 taken in (47th session): nothing new for the code** (Earthsiege 2 pressings = R-027 engine; ATR 2.1 promo vols = our Players Council Aug 26 1998 install; Players Council docs = player text, no names; PROGRESS_LOG). R-052, R-053 done. Archive note 2026-11-25: Dynamix 1998 docs catalogue (PressKit, Writers' Guide). To fix: iscab on TRIBES.zip DEMO/DATA1.CAB (zlib).
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.

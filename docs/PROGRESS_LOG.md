@@ -4665,3 +4665,15 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
   ours 00 00): harness gap, blockers.csv; onDialogPop 0x52bebc register choice (stop rule, blockers.csv). New private header
   recon/include/dlgIRCChat_p.h (placeholder classes: workarounds W-017); preRender's unused "" local: W-016. Rows: differences_1999 (2),
   function_names_recon (4 guesses). Agent: 175 tool calls, 393k tokens.
+- **2026-11-25, 47th session: S-021 intake (skill inbox-intake; no byte change).** The archive's S-021 drop: 470 new A-007 picks from
+  inside disc images and installers. Import first refused twice (answers.md, manifest.csv, catalog_scripts.csv differed from their
+  MANIFEST while the archive was writing its R-053/S-022 drop, ~03:15-03:30 UTC); third run clean. pe_triage on the 205 new exe/dll
+  (all read in place, none run; full table in the scratchpad only): **nothing new for the code.** The only Borland programs are
+  Earthsiege 2 (Best of Sierra 15 pressing, VER31/VER95 DBSIM/VSHELL/ES.EXE, and ESCD_SO/ES2DEMO/ES.EXE): new hashes but the same
+  1995-96 engine generation as R-027 (428/217 RTTI classes, 10-11 shared with retail = the stream library; RELEASE_BUILDS.md
+  "Earlier Dynamix engines"). CyberStorm CSTORM.EXE is Watcom. The rest is DirectX, 3dfx Glide drivers, Acrobat, DCOM, installer
+  runtime. ATR 2.1 Promotional's scripts.vol (507,099 B, sha256 fa488b12...) and Missions.vol (15050ff0...) are byte-identical to the
+  Players Council 26 Aug 1998 install we hold (`data/extract/pc_19980826`, exe 0ae7f620... = the Aug 3 1998 build): confirms N-011,
+  adds no build. Players Council Docs (Release.doc, Known_Issues.doc = RTF by Trevor Lanz, Dynamix, 23 Jul 1998, "Alpha Technology
+  Release II Known Issues"; five game-type readmes): player text (keys, known issues), no class or file names for R-050.
+  R-053 done (archive's comma-separated source list, passed to the owner).
