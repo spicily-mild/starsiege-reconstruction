@@ -11,6 +11,7 @@
 #define _SENSOR_H_
 #include <bitset.h>
 #include <m_point.h>
+#include <tvector.h>
 
 class Vehicle;
 
@@ -19,14 +20,13 @@ class Sensor
 public:
    // one contact (0x20 B; was struct SensorEntry, veh8 GUESS 0.3 for the members)
    struct Blip { char pad00[0x10]; BitSet32 type; /* +0x10 */ int id; /* +0x14 the object id */ unsigned char team; /* +0x18 */ char pad19[0x20 - 0x19]; };
-   // Vector<Sensor::Blip> (retail RTTI) with the plain Vector layout (count, max, block, array at +0xc); kept a constructor-less stand-in
-   // (was struct SensorList) so that the classes that embed Sensor stay as trivial as the matched code needs (workarounds.csv W-015)
-   struct BlipList { int count; int max; void *block; Blip *array; Blip *begin() { return array; } Blip *end() { return array + count; } int size() { return count; } };
+   // was struct BlipList { count, max, block, array; begin, end, size } (was struct SensorList): a constructor-less copy of the Vector
+   // layout, now the real Vector<Sensor::Blip> of the retail RTTI (workarounds.csv W-015, 2026-11-25)
 
    char     pad00[8];
    float    sensorRange;          // +8 (Vehicle +0xa6c; veh8 GUESS 0.3: clamped to 0.01..1 when read from $hudPref::sensorRange)
    char     pad0c[0x24 - 0xc];
-   BlipList contacts;             // +0x24 (Vehicle +0xa88; Turret +0xec4)
+   Vector<Blip> contacts;         // +0x24 (Vector<Sensor::Blip>, built by 0x47a4ec with growth 5 in the ctor 0x54d550) (Vehicle +0xa88; Turret +0xec4)
    char     queryCopy;            // +0x34 (Turret +0xed4: Turret slot 66 0x443441 copies its +0x360 here after calling 0x54d5bc; GUESS name 0.2)
    char     pad35[0x44 - 0x35];
 
@@ -36,6 +36,6 @@ public:
    void sub_54d938(Vehicle *v, char zero, Point3F pos, float dt); // 0x54d938 (veh3 GUESS 0.2; the position is passed by value, then the step time)
 };
 typedef Sensor::Blip     SensorEntry;   // the old names, kept for the vehicle files' loops
-typedef Sensor::BlipList SensorList;
+typedef Vector<Sensor::Blip> SensorList;   // the old name, kept for the vehicle files' loops (was Sensor::BlipList)
 
 #endif
