@@ -4949,3 +4949,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   "your drop, not yet marked read" per project (from their SEEN.csv; one row checked by hand); `session_start.py` lists their older
   copies of our files (`held_twice.py`, own handoff skills filtered out); `RELEASE_BUILDS.md` on the export list (scripting held an old
   copy); note N-015; rule widened to findings and tables in CLAUDE.md, handoff 6a and memory.
+- Cheap (§4a): session_start.py timed: 41 s (was 137 s): exchange_check 25 s, next_targets 14 s, rest < 1 s; item closed, --quick not taken.

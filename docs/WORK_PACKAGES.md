@@ -242,8 +242,9 @@ them, not only when cheap work is asked for. Mark new items when found.
      60 requests (matcher.md: report and stop at N requests; the lead starts a fresh one with the report), and make the per-function loop
      quiet (one command that compiles, diffs and prints 5 lines). **multiplier**: the largest saving on the list.
   Skills: a short lead checklist split off `starsiege-only` (it is 9.5k characters at every load); the review of a session as a skill.
-- **`session_start.py` takes 137 s** (2026-11-25; over the 120 s Bash default, so its output is cut or backgrounded): time its sections
-  and cache or drop the slow one. **blocker** when a session start loses output again.
+- ~~**`session_start.py` takes 137 s**~~ DONE 2026-11-25 (56th): 41 s after the exchange_check hash cache (L-015). Sections timed:
+  exchange_check 25 s, next_targets 14 s, the rest under 1 s together. `--quick` would save about 15 s more but can miss a file changed
+  without a new manifest; not taken for a check run once per session.
 - **The hand rows of a class run by a tool** (2026-11-25): after `accept_run.py --post` the lead still writes five rows by hand (function_starts_extra,
   blockers, class_runs, workarounds, the quirk row), twice that day with a heredoc: one recording tool (not written yet) that takes them as arguments and
   gives the next W- and C- id. Check `TOOL_INDEX.md` first.

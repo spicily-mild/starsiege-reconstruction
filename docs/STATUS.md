@@ -2,7 +2,7 @@
 **State (2026-11-25, 55th session: 672 files, 54.464% bytes matching, check_state --full ALL CHECKS PASSED; 55th: L-014 terrain reader `ted_tool.py`; 56th: L-015 `exchange_check.py` hash cache, 109 s -> 18 s, `--quick` 8-10 s.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c), `tables/placeholder_names.csv` (7d: `// was X` at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
-(137 s: timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
+(41 s since the hash cache; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
 File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
