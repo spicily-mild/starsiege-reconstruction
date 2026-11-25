@@ -77,7 +77,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/contact_scan.py', 'counts phone-like and address-like lines before a publication; prints no text'),
  ('archive', 'scripts/inbox_index.py', 'hash index of a tree'), ('archive', 'scripts/inbox_nested.py', 'members of nested archives without unpacking'),
  ('archive', 'docs/NAMES_WANTED.md', 'R-050, the missing names (the owner: your primary goal; he confirms it himself): what is wanted with exact file names, ranked leads, how to check a find'),
- ('archive', 'docs/names_export/starsiege_1000_names.html', 'owner 2026-11-25 (to keep and show): every retail 1.000 function and class with its name, where the name comes from (Tribes-derived names included, owner OK), confidence and rebuild state; one self-contained page, made by scripts/names_export.py'),
+ ('archive', 'docs/names_export/*.html', 'owner 2026-11-25 (to keep and show): every retail 1.000 function and class with its name, where the name comes from (Tribes-derived names included, owner OK), confidence and rebuild state; plain pages index.html (counts, key), functions.html, classes.html; made by scripts/names_export.py (replaces starsiege_1000_names.html)'),
  ('archive', 'tables/names_export_retail.csv', 'the same function rows as CSV: addr, size, name, source, confidence, state'),
  ('archive', 'tables/names_export_classes_retail.csv', 'the class rows: RTTI name, size, bases, named functions, rebuilt, bytes'),
  ('archive', 'tables/names_missing_classes.csv', 'R-050: every retail 1.000 class, where its member names can come from today, how much of its code is unstarted; 314 classes have no source'),

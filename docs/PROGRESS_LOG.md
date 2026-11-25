@@ -4778,3 +4778,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   5,679 unstarted of 14,889; 1,488,012 of 2,774,280 B); named 8,254 (placeholders like sub_XXXXXX count as unnamed); 1,285 RTTI classes, 560 with
   named functions. Rendered in headless Chrome (Windows) and looked at. Exported to the archive (export_for_agents.py, read-back hash equal).
   No code, no recon comments or file names: names, addresses, sizes, sources, states. Re-run the script before each later export.
+- Names export redone the same day (owner: "Use https://motherfuckingwebsite.com as a template, get rid of the header bullshit, dark mode, list only
+  functions on one page, on classes on another"): plain pages `docs/names_export/index.html` (counts as a list, key), `functions.html`,
+  `classes.html`; no CSS, no script (Ctrl+F to search). The single page is gone (git history), also from the exchange (verified identical first).

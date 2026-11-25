@@ -94,7 +94,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `msvc1999.py`: msvc1999.py - reader for Dynamix's June 1999 MSVC 5.0 debug build of the Darkstar libraries (data/tribes_initial_80988cf).
 - `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts)
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
-- `names_export.py`: Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as one self-contained HTML page (search, filters) plus the same rows as CSV.
+- `names_export.py`: Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as plain HTML pages (index with the counts and key, functions, classes; no CSS or script, owner 2026-11-25
 - `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
 - `names_from_relink.py`: Fill empty names in tables/function_names_retail.csv from the swapped Tribes files (cheap item, 2026-11-22)
 - `names_sizes_sync.py`: Bring tables/function_names_retail.csv in line with the function starts the project knows (cheap-list multiplier, 2026-11-22)
