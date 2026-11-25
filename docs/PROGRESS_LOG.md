@@ -4853,3 +4853,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   9 thunks + 252 B block 0x51f970-0x51fab4). 14 functions written (simGuiHudAimRet*.cpp, private header simGuiHudAimRet.h), 5 exact, 3 swapped in 3 parts
   (1,654 B; accept_run 100%; lead's check_state --full ALL CHECKS PASSED, 671 files, 54.454%). onAdd 0x51f820 was already in (twin file); its p4 overlap is
   that, not a delinker fault. 9 DIFF are first drafts (drawNavPoint 5256 B a quarter written): not at the stop rule. New start 0x51f95c. W-022, C78.
+- 52nd (cheap, §4a multiplier): `scripts/xt_pins.py OBJ` prints the communal_pins.txt line for each `@$xt$` type descriptor an object defines,
+  from the RTTI tpid (tables/rtti_classes_retail.csv), length prefix computed, and says which are pinned. Gate: 16 of 16 existing pins agree (round 2,
+  templates with class arguments mapped). Coverage 83% of 5245 relink @$xt$; pointer/builtin template arguments left at the stop rule (docstring).

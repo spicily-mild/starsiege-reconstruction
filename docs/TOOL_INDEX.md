@@ -188,7 +188,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `wise_scan.py`: Read-only scanner for Wise installers (archive request A-012, 2026-11-25).
 - `work_coverage.py`: Audit of the work lists
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
-- `xt_pins.py`: Type-descriptor pins from the RTTI table
+- `xt_pins.py`: Type-descriptor pins straight from the RTTI table (WORK_PACKAGES §4a, multiplier, 2026-11-22 item; written 2026-11-25).
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
 - `bitset_hole`: Probe (2026-11-20): does a 1999 spelling of the inline flagsGet() leave a dead 0x74 block in its callers' frames (simVolumetric, retail)? Compiles one file per variant, prints each caller's prologue.
