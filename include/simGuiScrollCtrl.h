@@ -157,7 +157,7 @@ protected:
 
    //--------------------------------------
    // for mouse dragging the thumb
-   float thumbAnchorPos;
+   Int32 thumbAnchorPos;     // reconstruction (retail 1.000): 0x248 is an int copy of the thumb pos (0x5c9960), not a float (W-005)
    int thumbDelta;
    //--------------------------------------
 
@@ -167,7 +167,7 @@ public:
 	void setContentBoarder(bool on_off, BYTE color, BYTE selColor, BYTE disColor);
 	void setContentOpaque(bool on_off, BYTE color, BYTE selColor, BYTE disColor);
 
-   void scrollTo(float x, float y);
+   void scrollTo(Int32 x, Int32 y);   // reconstruction (retail 1.000): Int32 arguments (0x5c9d98; callers 0x4da581, 0x52b604, 0x52b672; W-005)
    void computeSizes();
 
    enum {

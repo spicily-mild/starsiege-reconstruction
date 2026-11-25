@@ -180,8 +180,8 @@ public:
    // reconstruction (retail 1.000): two scroll virtuals, not four. Retail 1.000 Control vtable has 51 slots (Tribes/1.004: 53); slot 47
    // (0x5baf30) returns hLineScroll, slot 48 (0x5baf38) vLineScroll. Tribes added the page variants and derives all four from extent.
    // The parameter is kept (the retail bodies ignore it, so its presence is not visible); confidence 0.5.
-   virtual Int32 scroll_Line_H(RectI &clientRect);
-   virtual Int32 scroll_Line_V(RectI &clientRect);
+   virtual Int32 scroll_Line_H();   // reconstruction (retail 1.000): no RectI argument (ScrollCtrl 0x5c9960.. calls slots 47/48 with this only; W-005)
+   virtual Int32 scroll_Line_V();
 
    // Called for bottommost content control, allows TSCtrl to lock in double
    //  mode, if necessary.  Most other controls should _not_ override these.

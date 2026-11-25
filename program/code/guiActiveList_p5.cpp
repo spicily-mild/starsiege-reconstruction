@@ -104,7 +104,7 @@ void GuiActiveList::inspectRead(Inspect *insp)
 }
 
 // 0x4f77f4 (slot 48)
-Int32 GuiActiveList::scroll_Line_V(RectI &)
+Int32 GuiActiveList::scroll_Line_V()
 {
    return spacing;
 }

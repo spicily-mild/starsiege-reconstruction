@@ -81,7 +81,7 @@ public:
    virtual bool onAdd();                          // slot 13, 0x4e2d94
    virtual void onRemove();                       // slot 14, 0x4e3488
    virtual void onWake();                         // slot 44, 0x4e321c
-   virtual Int32 scroll_Line_V(RectI &clientRect);   // slot 48, 0x4e32ec
+   virtual Int32 scroll_Line_V();   // slot 48, 0x4e32ec
    virtual void onMouseDown(const Event &event);  // slot 54, 0x4e2de8
    virtual void onKeyDown(const Event &event);    // slot 59, 0x4e2fb0
    virtual bool becomeFirstResponder();           // slot 61, 0x4e3984

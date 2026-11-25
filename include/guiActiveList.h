@@ -55,7 +55,7 @@ public:
    void removeObject(SimObject *obj);
    SimObject *addObject(SimObject *obj);
    SimObject *addObject(SimObject *obj, Point2I cell);
-   Int32 scroll_Line_V(RectI &clientRect);
+   Int32 scroll_Line_V();
    void onKeyDown(const Event &event);
 
    DECLARE_PERSISTENT(GuiActiveArray);
@@ -86,7 +86,7 @@ public:
    GuiActiveList();                                    // 0x4f6f28
 
    SimObject *addObject(SimObject *obj);
-   Int32 scroll_Line_V(RectI &clientRect);
+   Int32 scroll_Line_V();
    void onKeyDown(const Event &event);
 
    DECLARE_PERSISTENT(GuiActiveList);

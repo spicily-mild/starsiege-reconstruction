@@ -131,8 +131,8 @@ public:
    void onRemove();
    void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
    Int32 getMouseCursorTag();
-   Int32 scroll_Line_H(RectI &) { return 20; }
-   Int32 scroll_Line_V(RectI &) { return cellHeight; }
+   Int32 scroll_Line_H() { return 20; }
+   Int32 scroll_Line_V() { return cellHeight; }
    void onKeyDown(const Event &event);
    void onMouseDown(const Event &event);
    void onMouseUp(const Event &event);

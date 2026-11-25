@@ -1058,8 +1058,8 @@ void GuiFancyScrollList::resizeChildren()
    contentCtrl->extent += 2;
    scrollCtrl->resize(scrollCtrl->position, scrollCtrl->extent);
    list->fitColumns();
-   contentCtrl->vLineScroll = list->scroll_Line_V(rect);
-   contentCtrl->hLineScroll = list->scroll_Line_H(rect);
+   contentCtrl->vLineScroll = list->scroll_Line_V();
+   contentCtrl->hLineScroll = list->scroll_Line_H();
 }
 
 void GuiFancyScrollList::setActive(bool active)

@@ -8,11 +8,10 @@
 //
 //------------------------------------------------------------------------------
 
-#include "code\simGuiCtrl_sh.h"   // SHADOW (scroll_Line_H/V without the RectI argument: header change request)
 #include <g_surfac.h>
 #include <inspect.h>
 #include "simGuiArrayCtrl.h"
-#include "code\simGuiScrollCtrl_sh.h"   // SHADOW HEADER (scrollTo(Int32,Int32), int thumbAnchorPos): until the shared header takes the change request
+#include "simGuiScrollCtrl.h"   // was the shadow header code\simGuiScrollCtrl_sh.h until 2026-11-25 (W-005)
 #include "editor.strings.h"
 #include "g_bitmap.h"
 #include "r_clip.h"

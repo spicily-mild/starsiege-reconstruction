@@ -849,12 +849,12 @@ bool Control::wantsTabListMembership()
 }
 
 // reconstruction (retail 1.000): the line scroll amounts are the members (retail 0x5baf30, 0x5baf38); no page variants yet.
-Int32 Control::scroll_Line_H(RectI &)
+Int32 Control::scroll_Line_H()
 {
    return hLineScroll;
 }          
 
-Int32 Control::scroll_Line_V(RectI &)
+Int32 Control::scroll_Line_V()
 {
    return vLineScroll;
 }  

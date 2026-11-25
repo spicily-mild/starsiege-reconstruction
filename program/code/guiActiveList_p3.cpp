@@ -74,7 +74,7 @@ void GuiActiveArray::inspectRead(Inspect *insp)
 }
 
 // 0x4f6f18 (slot 48)
-Int32 GuiActiveArray::scroll_Line_V(RectI &)
+Int32 GuiActiveArray::scroll_Line_V()
 {
    return cellSize.y;
 }
