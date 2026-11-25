@@ -6,7 +6,7 @@ Owner's answers the same day: a local file (not a hosted page), the Tribes-deriv
 through the exchange. No code, no recon comments, no file names of recon/: names, addresses, sizes, states only.
 
 usage: python3 -I scripts/names_export.py [OUTDIR=docs/names_export]
-  -> OUTDIR/functions.html, classes.html (the same form: Class name, Size in hex, from the exe's RTTI), tables/names_export_retail.csv, tables/names_export_classes_retail.csv
+  -> OUTDIR/functions.html, classes.html (the same form: Class name, Size in hex, Starsiege-only, First seen (the earliest build we hold that has it); owner 2026-11-25), tables/names_export_retail.csv, tables/names_export_classes_retail.csv
 Reads tables/function_names_retail.csv (names, method, confidence), tables/match_status.csv (state), tables/rtti_classes_retail.csv.
 Gate (tools rule): the counts it prints are checked against status_update.py's figures (functions matching/functional/lib/unstarted)
 and the named count against a direct count of function_names_retail.csv; 2026-11-25: equal (8441/68/701/5679; 14889 functions)."""
@@ -48,7 +48,12 @@ def main():
         rows.append({'addr': a, 'size': int(st['size'] or 0), 'name': nm if g != 'none' else '', 'source': g,
                      'confidence': n.get('confidence', '') if g not in ('none',) else '', 'state': st['status']})
     rows.sort(key=lambda r: int(r['addr'], 16))
-    classes = list(csv.DictReader(open(T('rtti_classes_retail.csv'), newline='')))
+    # rtti_classes_retail.csv also holds 30+21 false finds (sizes in the millions or more, names like 'k', 'Z\n'; class_first_build.csv
+    # inherited them), 1 of size 0, and type entries that are not classes (arrays: mask 1024, pointers: mask 16). Classes: mask 3 or 1 and
+    # 0 < size < 1 MB (checked 2026-11-25 by listing every dropped row: all junk or non-class; Navigation, 639,184 B, is real and kept).
+    classes = [c for c in csv.DictReader(open(T('rtti_classes_retail.csv'), newline=''))
+               if c['mask'] in ('1', '3') and 0 < int(c['size'] or 0) < 0x100000]
+    fb = {r['class']: r for r in csv.DictReader(open(T('class_first_build.csv'), newline=''))}
     per = collections.defaultdict(lambda: collections.Counter())
     for r in rows:
         if '::' in r['name']:
@@ -58,7 +63,9 @@ def main():
     crow = []
     for c in classes:
         p = per.get(c['name'], {})
-        crow.append({'name': c['name'], 'size': int(c['size'] or 0), 'bases': c['bases'].replace('@0', ''), 'funcs': p.get('funcs', 0),
+        b = fb.get(c['name'], {})
+        crow.append({'name': c['name'], 'size': int(c['size'] or 0), 'bases': c['bases'].replace('@0', ''), 'starsiege_only': 'yes' if b.get('starsiege_only') == 'yes' else 'no',
+                     'first_seen': b.get('first_build', ''), 'funcs': p.get('funcs', 0),
                      'matching': p.get('matching', 0), 'bytes': p.get('bytes', 0), 'mbytes': p.get('mbytes', 0)})
     # counts
     n = len(rows); sc = collections.Counter(r['state'] for r in rows); gc = collections.Counter(r['source'] for r in rows)
@@ -73,7 +80,7 @@ def main():
     with open(T('names_export_retail.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, ['addr', 'size', 'name', 'source', 'confidence', 'state'], lineterminator='\n'); w.writeheader(); w.writerows(rows)
     with open(T('names_export_classes_retail.csv'), 'w', newline='') as f:
-        w = csv.DictWriter(f, ['name', 'size', 'bases', 'funcs', 'matching', 'bytes', 'mbytes'], lineterminator='\n'); w.writeheader(); w.writerows(crow)
+        w = csv.DictWriter(f, ['name', 'size', 'bases', 'starsiege_only', 'first_seen', 'funcs', 'matching', 'bytes', 'mbytes'], lineterminator='\n'); w.writeheader(); w.writerows(crow)
     os.makedirs(out, exist_ok=True)
     E = html.escape
     tr = ''.join('<tr><td>%s</td><td>%X</td><td>%X</td></tr>\n' % (E(r['name']) or 'sub_%X' % int(r['addr'], 16), int(r['addr'], 16), r['size'])
@@ -83,10 +90,11 @@ def main():
          '<tr><th>Function name</th><th>Start</th><th>Length</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
     p = os.path.join(out, 'functions.html'); open(p, 'w', encoding='utf-8').write(t)
     print('wrote %s (%d B)' % (os.path.relpath(p, ROOT), len(t)))
-    tr = ''.join('<tr><td>%s</td><td>%X</td></tr>\n' % (E(c['name']), c['size']) for c in sorted(crow, key=lambda c: c['name'].lower()))
+    tr = ''.join('<tr><td>%s</td><td>%X</td><td>%s</td><td>%s</td></tr>\n' % (E(c['name']), c['size'], c['starsiege_only'], E(c['first_seen']))
+                 for c in sorted(crow, key=lambda c: c['name'].lower()))
     t = ('<!DOCTYPE html>\n<html>\n<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="light dark">\n'
          '<title>Starsiege 1.000 classes</title>\n</head>\n<body>\n<table>\n'
-         '<tr><th>Class name</th><th>Size</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
+         '<tr><th>Class name</th><th>Size</th><th>Starsiege-only</th><th>First seen</th></tr>\n%s</table>\n</body>\n</html>\n') % tr
     p = os.path.join(out, 'classes.html'); open(p, 'w', encoding='utf-8').write(t)
     print('wrote %s (%d B)' % (os.path.relpath(p, ROOT), len(t)))
 

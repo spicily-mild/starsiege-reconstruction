@@ -4788,3 +4788,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Owner's answers at the end: no extra columns (engine/Starsiege-only, first build) on the classes page; a handoff. Session review: 125 requests,
   context 123k on average, 187k at most, 70% of the cost was reading it again; the export iterations (six rounds of page changes) ran past 150k:
   a /clear before the export work would have paid. Largest results: `sed` of STATUS and a 45 KB prep.log grep (use `relink_triage.py`, not a grep of prep.log).
+- Classes page with the owner's go-ahead (my recommendation, first declined, then "do your recommendation"): columns Starsiege-only (yes/no, from
+  class_first_build.csv) and First seen (the earliest build we hold that has the class). Found on the way: `rtti_classes_retail.csv` has 51 false
+  finds and 24 non-class type entries; the page had shown 1,285 "classes", the real count is 1,210 (286 Starsiege-only). names_export.py filters
+  them; the table itself is a new cheap item (WORK_PACKAGES §4a C-rtti-junk). Exported to the archive again (copies compared).
