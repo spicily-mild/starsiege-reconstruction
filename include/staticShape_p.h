@@ -144,7 +144,7 @@ public:
    char        pad363;
    SSRenderImage image;                    // +0x364
    SimCollisionTS3Image collImage;         // +0x594
-   AimObj     *shapeInst;                  // +0x5fc
+   ESShapeInstance     *shapeInst;                  // +0x5fc
    TS::PartInstance  *hulkInst;            // +0x600
    unsigned char facesAlive;               // +0x604
    unsigned char facesDestroyed;            // +0x605

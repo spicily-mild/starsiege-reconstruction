@@ -25,7 +25,7 @@ void Vehicle::sub_4721e4(int part, Box3F *out)
 {
    if (def->f180 != 0)
    {
-      AimObj *si;
+      ESShapeInstance *si;
       if (SimGame::get()->getManager(SimGame::SERVER) == manager)
          si = sub518.img48->shape48;
       else

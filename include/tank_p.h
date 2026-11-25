@@ -165,7 +165,7 @@ struct HercImage
    char   pad8c[0x224 - 0x8c];
    char   flag224;                       // +0x224 (GUESS 0.2)
    char   pad225[0x234 - 0x225];
-   AimObj *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
+   ESShapeInstance *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
    char   pad238[0x2e4 - 0x238];
 };
 
@@ -173,7 +173,7 @@ struct RecordHost;
 StreamIO *sub_41a498(RecordHost *host, class Vehicle *v);   // 0x41a498 (tank3 GUESS 0.2: the recorder's stream for an object, or 0)
 float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
 
-struct Sub518 { char pad[0x78]; void sub_46d460(AimObj *o, bool b, Point3F v, float f); };   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
+struct Sub518 { char pad[0x78]; void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); };   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
 struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity)
 {
    char    pad00[0x94];
@@ -184,7 +184,7 @@ struct Part69c                           // what +0x69c points to (GUESS 0.2: a 
    float   t308;                         // +0x308
 };
 class ESShapeInstance;
-struct Damage { char pad[0xc0]; void sub_462f20(int a, AimObj *o);  };   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
+struct Damage { char pad[0xc0]; void sub_462f20(int a, ESShapeInstance *o);  };   // the vehicle files' view of Damage (the base of ESDamage; full classes: esDamage.h)
 struct ESDamage : Damage {void sub_463b08(bool a, bool b, void *l1, void *l2);  };   // 0x462f20, 0x463b08 (GUESS 0.2)         // +0xc0
 typedef ESDamage Obj234;
 struct ShapeHdr2 { char pad[4]; struct Part4 *p4; };
@@ -240,7 +240,7 @@ public:
    char   pad508[0x518 - 0x508];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
    Resource<TS::Shape> hdr590;            // +0x590 (W-008: was Resource<ShapeHdr>/Resource<Shape>; tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
-   AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
+   ESShapeInstance *obj594;                       // +0x594 (owned, deleted by the destructor)
    HercImage *image;                     // +0x598
    char   pad59c[0x5b0 - 0x59c];
    Axis  *axisA;                         // +0x5b0 (control axis objects: 0x5b0, 0x5b4, 0x5b8, 0x5bc)

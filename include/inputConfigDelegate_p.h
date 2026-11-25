@@ -125,7 +125,7 @@ public:
    bool findBindings(const SimInputEvent *ev, Vector<ConflictEntry_g> &out);   // 0x506094 (GUESS 0.3)
 };
 }
-typedef SimGui::GuiActionList BindingList_g;   // the stand-in name the delegate files use
+// was: typedef SimGui::GuiActionList BindingList_g; the users now say SimGui::GuiActionList (W-012, 2026-11-24)
 
 namespace SimGui
 {

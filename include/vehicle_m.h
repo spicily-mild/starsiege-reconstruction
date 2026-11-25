@@ -75,5 +75,5 @@ public:
    char data[0x7c - 0x68];
    DebrisTracker(SimObject *debris, const Point3F *pos);   // 0x458824
 };
-char sub_482b68(float *out, TMat3F *xf, AimObj *shape, SimObject *root);   // 0x482b68 (veh6 GUESS 0.2: the lighting coefficient of a piece of debris from the vehicle's shape)
+char sub_482b68(float *out, TMat3F *xf, ESShapeInstance *shape, SimObject *root);   // 0x482b68 (veh6 GUESS 0.2: the lighting coefficient of a piece of debris from the vehicle's shape)
 #endif

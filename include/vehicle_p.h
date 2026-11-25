@@ -336,7 +336,7 @@ struct HercImage
    char   pad8c[0x224 - 0x8c];
    char   flag224;                       // +0x224 (GUESS 0.2)
    char   pad225[0x234 - 0x225];
-   AimObj *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
+   ESShapeInstance *unk234;                       // +0x234 (tank3: was int; setVehicleType stores the shape instance here)
    char   flag238;                       // +0x238 (veh10 GUESS 0.2: set by Vehicle::setCloaked to the on/off choice)
    char   pad239[0x2c0 - 0x239];
    Vector<int> cockpitNodes;             // +0x2c0 (veh7 GUESS 0.2: the indices of the shape nodes "cockpit", "cockpit1", ... found by Vehicle::initShapeNodes)
@@ -354,8 +354,8 @@ struct NavMarker;   // vehicle_m5.h (veh10)
 struct NavInfo { Point3F pos; float dist; float f10; int f14; char kind; char pad19[7]; };   // one entry of the vehicle's marker list at +0x624 (veh10 GUESS 0.2; 0x20 B)
 VehicleDef *sub_4670c0(int id);           // 0x4670c0 (vehicle-p3 GUESS 0.3: the definition of a vehicle id)
 
-struct CollImg { char pad00[0x10]; TMat3F xf10; int flag44; AimObj *shape48; };   // veh5 GUESS 0.2: the vehicle's own collision image (+0x10 transform, +0x44 a flag the damage code clears while it tests)
-struct Sub518 { char pad[0x44]; int f44; CollImg *img48; char pad4c[0x78 - 0x4c]; void sub_46d460(AimObj *o, bool b, Point3F v, float f); };   // veh5: +0x44 (Vehicle +0x55c) an int the radius damage saves and restores, +0x48 (Vehicle +0x560) the own collision image   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
+struct CollImg { char pad00[0x10]; TMat3F xf10; int flag44; ESShapeInstance *shape48; };   // veh5 GUESS 0.2: the vehicle's own collision image (+0x10 transform, +0x44 a flag the damage code clears while it tests)
+struct Sub518 { char pad[0x44]; int f44; CollImg *img48; char pad4c[0x78 - 0x4c]; void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); };   // veh5: +0x44 (Vehicle +0x55c) an int the radius damage saves and restores, +0x48 (Vehicle +0x560) the own collision image   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
 struct Part69c                           // what +0x69c points to (GUESS 0.2: a child vehicle part with its own transform and velocity)
 {
    char    pad00[0x94];
@@ -372,7 +372,7 @@ struct DmgNote { char pad00[4]; int part; };   // veh6 GUESS 0.2: an entry of th
 // defines them, so a swapped vehicle file reaches the same mangled name as the swapped esDamage part; sub_ names wait for their function.
 struct Damage { char pad00[0x38]; VectorPtr<DmgNote *> destroyed;   /* +0x38 (Vehicle +0x26c; veh6 GUESS 0.3) */ VectorPtr<DmgNote *> regen;   /* +0x48 (Vehicle +0x27c) */ char pad58[0xc0 - 0x58];
    char hasPart(int a); char sub_462e44(int a, float v); /* 0x462e44 adjustAll (veh9 GUESS 0.2) */ float getHealthFraction(int a); void removePart(int a);
-   int sub_463538(int a, int b, int c); /* 0x463538 addPart */ unsigned char *getPart(int a); void sub_462f20(int a, AimObj *o); /* 0x462f20 addProfile */
+   int sub_463538(int a, int b, int c); /* 0x463538 addPart */ unsigned char *getPart(int a); void sub_462f20(int a, ESShapeInstance *o); /* 0x462f20 addProfile */
    void collectIds(int lo, int hi, Vector<int> *out); };
 struct ESDamage : Damage { int computeStates();   /* return type as the callers were matched with */ void sub_463b08(bool a, bool b, void *l1, void *l2); /* 0x463b08 build */ void packUpdate(BitStream *s);
    void writeStates(BitStream *s); void unpackUpdate(BitStream *s); void readStates(BitStream *s); };   // +0xc0
@@ -666,7 +666,7 @@ public:
    char   pad515[3];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
    Resource<TS::Shape> hdr590;            // +0x590 (W-008: was Resource<ShapeHdr>/Resource<Shape>; tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)
-   AimObj *obj594;                       // +0x594 (owned, deleted by the destructor)
+   ESShapeInstance *obj594;                       // +0x594 (owned, deleted by the destructor)
    HercImage *image;                     // +0x598
    const char *name59c;                  // +0x59c (vehicle-p3: a name string; when 0 the name comes from obj594 (0x4bc574))
    Vector<PairA> list5a0;                // +0x5a0 (vehicle-p3: count at +0x5a0, array at +0x5ac, elements of 8 bytes)

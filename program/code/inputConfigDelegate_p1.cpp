@@ -36,7 +36,7 @@ void InputConfigDelegate::fillActionMaps()
 void InputConfigDelegate::updateButtons()
 {
    Control *content = canvas->getContentControl();
-   BindingList_g *list = (BindingList_g *) content->findControlWithTag(0x234df);
+   SimGui::GuiActionList *list = (SimGui::GuiActionList *) content->findControlWithTag(0x234df);
    if (list)
    {
       SimActionMap::Node *selected = list->getSelected();
@@ -56,7 +56,7 @@ void InputConfigDelegate::updateButtons()
 void InputConfigDelegate::selectFileName()
 {
    TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x234d9))->getArrayCtrl();
-   BindingList_g *bindings = (BindingList_g *) canvas->getContentControl()->findControlWithTag(0x234df);
+   SimGui::GuiActionList *bindings = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
    if (bindings)
    {
       if (list->getSelectedText())
@@ -117,7 +117,7 @@ DWORD InputConfigDelegate::onMessage(SimObject *sender, DWORD msg)
    }
    case 0x234dd:
    {
-      BindingList_g *list = (BindingList_g *) canvas->getContentControl()->findControlWithTag(0x234df);
+      SimGui::GuiActionList *list = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
       if (list)
       {
          list->deleteSelected();
@@ -127,7 +127,7 @@ DWORD InputConfigDelegate::onMessage(SimObject *sender, DWORD msg)
    }
    case 0x234de:
    {
-      BindingList_g *list = (BindingList_g *) canvas->getContentControl()->findControlWithTag(0x234df);
+      SimGui::GuiActionList *list = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
       if (!list)
          break;
       SimActionMap::Node *binding = list->getSelected();
@@ -215,7 +215,7 @@ DWORD InputConfigDelegate::onMessage(SimObject *sender, DWORD msg)
    case 0x234f5:
       if (activatePage(page))
       {
-         BindingList_g *list = (BindingList_g *) canvas->getContentControl()->findControlWithTag(0x234df);
+         SimGui::GuiActionList *list = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
          if (!list)
             return 0;
          if (editing)
@@ -267,7 +267,7 @@ void InputConfigDelegate::saveKeyMap()
       canvas->onMessage(0, 0x1adb4);
       return;
    }
-   BindingList_g *list = (BindingList_g *) canvas->getContentControl()->findControlWithTag(0x234df);
+   SimGui::GuiActionList *list = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
    if (!list)
       return;
    list->save(stream);

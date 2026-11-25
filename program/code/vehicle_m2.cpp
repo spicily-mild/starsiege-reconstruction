@@ -306,7 +306,7 @@ void Vehicle::sub_471f70(int part, Point3F *out, char shapeFrame)
 {
    if (def->f180 != 0)
    {
-      AimObj *si;
+      ESShapeInstance *si;
       if (SimGame::get()->getManager(SimGame::SERVER) == manager)
          si = sub518.img48->shape48;
       else
@@ -367,7 +367,7 @@ void Vehicle::sub_4721e4(int part, Box3F *out)
 {
    if (def->f180 != 0)
    {
-      AimObj *si;
+      ESShapeInstance *si;
       if (SimGame::get()->getManager(SimGame::SERVER) == manager)
          si = sub518.img48->shape48;
       else
@@ -476,7 +476,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
          sub_471f70(-1 - mount, out, 1);
       else
       {
-         AimObj *si = obj594;
+         ESShapeInstance *si = obj594;
          TS::ShapeInstance::NodeInstance *obj = 0;
          int cnt = def->numMounts;
          for (int i = 0; i < cnt; i++)

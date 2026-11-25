@@ -171,11 +171,11 @@ public:
    void setHudSize(int size);        // 0x4ff200 (was setMode; GUESS 0.3)
    void rebuild();                   // 0x4ff270 (was refresh; GUESS 0.3)
 };
-typedef GuiScoreBoardController HudScoreList;   // the stand-in name
+// was: typedef GuiScoreBoardController HudScoreList; the users now say GuiScoreBoardController (W-012, 2026-11-24)
 class HudDlgScoreBoard : public HudTitleWin
 {
 public:
-   HudScoreList *scoreList;          // 0x280
+   GuiScoreBoardController *scoreList;          // 0x280
    virtual bool onAdd();
    virtual void hudSlot65(int);
 };

@@ -76,7 +76,7 @@ public:
    TMat3F &xformAt(int i) { return fTransformList[i]; }    // GUESS name (vehicle stand-in): an inline accessor in retail (quirk C40: the
                                                            // Vector::operator[] indexing is what retail shows)
 };
-typedef ESShapeInstance AimObj;   // the earlier stand-in name (vehicle/staticShape files)
+// was: typedef ESShapeInstance AimObj; the users now say ESShapeInstance (W-012, 2026-11-24)
 
 // compile-time size check (RTTI 444 B)
 typedef char ESShapeInstance_size_check[sizeof(ESShapeInstance) == 0x1bc ? 1 : -1];

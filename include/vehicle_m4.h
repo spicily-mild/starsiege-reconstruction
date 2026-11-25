@@ -8,7 +8,7 @@ struct ObjEvent : public SimEvent { Obj604 *obj; };       // +0x20
 // an event carrying one flag byte at +0x20 (0x46b4c0; GUESS 0.2)
 struct FlagEvent : public SimEvent { bool flag; };        // +0x20
 // the reply of processQuery case 0x494 (0x46cd0c; veh9 GUESS 0.2): what the vehicle is made of
-struct Query494 { int type; unsigned bits; char team; char pad9[3]; int ctlType; int nameTag; int pad14; AimObj *shape; int mode; };
+struct Query494 { int type; unsigned bits; char team; char pad9[3]; int ctlType; int nameTag; int pad14; ESShapeInstance *shape; int mode; };
 // the reply of processQuery case 0x495 (0x46cd58; veh9 GUESS 0.2): the transform and three vectors of the movement state
 struct Query495 { int type; TMat3F tm; Point3F v38; Point3F v44; Point3F v50; };
 // the reply of processQuery case 0x401 (0x46c930; veh9 GUESS 0.2): a transform and the offset of the shape's centre
