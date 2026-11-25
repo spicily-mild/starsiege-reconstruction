@@ -1,0 +1,11 @@
+@@ old
+         chunkLines += size - hdr->size;
+         hdr->size = size;
+@@ delta
+         int delta = size - hdr->size;
+         chunkLines += delta;
+         hdr->size = size;
+@@ delta2
+         int delta = size - hdr->size;
+         hdr->size = size;
+         chunkLines += delta;

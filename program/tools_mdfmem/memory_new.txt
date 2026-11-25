@@ -1,0 +1,333 @@
+// retail 1.000 (0x447e90..0x448398): an older Memory than Tribes' (reconstruction, layout from the
+// retail code; member names are guesses). Offsets: 0 headerBase, 4..0x67 buckets[25], 0x68 firstHeader,
+// 0x6c lastHeader, 0x70 headerFreeList, 0x74 chunkBase (0 = not initialised), 0x78 chunkCursor,
+// 0x7c chunkLines, 0x80 numCommittedHeaders, 0x84 numUsedHeaders, 0x88 CRITICAL_SECTION.
+// No allocChunk and no 'initialized' flag: one fixed 200 MB reserve, grown in place.
+class Memory
+{
+   enum {
+      Allocated = 1,
+      Array = 2,
+      BucketCount = 25,
+   };
+   MemoryHeader *headerBase;
+   MemoryHeader *buckets[BucketCount];
+   MemoryHeader *firstHeader;
+   MemoryHeader *lastHeader;
+   MemoryHeader *headerFreeList;
+   char          *chunkBase;
+   char          *chunkCursor;
+   int            chunkLines;
+   int            numCommittedHeaders;
+   int            numUsedHeaders;
+   CRITICAL_SECTION lock;
+public:
+   Memory();
+   ~Memory();
+   void           bucketize(MemoryHeader *);
+   void           removeFromBucket(MemoryHeader *);
+   MemoryHeader*  newHeader();
+   void           freeHeader(MemoryHeader *);
+   void           init();
+   void*          alloc(int size, bool array);
+   void*          realloc(void* mem,int size);
+   void           free(void *mem, bool array);
+};
+
+extern Memory Malloc;
+
+Memory::Memory()
+{
+   chunkBase = 0;
+}
+
+Memory::~Memory()
+{
+}
+
+static int countNextBits(int num)
+{
+   int temp = num;
+   int count = 0;
+   while((temp >>= 1) != 0)
+      count++;
+
+   if(num != (1 << count))
+      return count + 1;
+   return count;
+}
+
+static int countBits(int num)
+{
+   int temp = num;
+   int count = 0;
+   while((temp >>= 1) != 0)
+      count++;
+
+   return count;
+}
+
+void Memory::init()
+{
+   chunkBase = (char *) VirtualAlloc(NULL, 0xc800000, MEM_RESERVE, PAGE_READWRITE);
+   headerBase = (MemoryHeader *) VirtualAlloc(NULL, 12800000, MEM_RESERVE, PAGE_READWRITE);
+
+   if(!chunkBase || !headerBase)
+      MemoryError();
+
+   if(!VirtualAlloc(headerBase, sizeof(MemoryHeader), MEM_COMMIT, PAGE_READWRITE))
+      MemoryError();
+
+   numUsedHeaders = 1;
+   numCommittedHeaders = 1;
+   chunkLines = 0x40000;
+
+   if(!VirtualAlloc(chunkBase, (chunkLines + 1) << 5, MEM_COMMIT, PAGE_READWRITE))
+      MemoryError();
+
+   chunkCursor = chunkBase + 28;
+
+   for(int i = 0; i < BucketCount; i++)
+      buckets[i] = NULL;
+
+   MemoryHeader *hdr = headerBase;
+   firstHeader = lastHeader = hdr;
+   hdr->flags = 0;
+   hdr->ptr = (CacheLine *) chunkCursor;
+   hdr->size = chunkLines;
+   hdr->next = NULL;
+   hdr->prev = NULL;
+   bucketize(hdr);
+   headerFreeList = NULL;
+   InitializeCriticalSection(&lock);
+}
+
+MemoryHeader *Memory::newHeader()
+{
+   if(headerFreeList)
+   {
+      MemoryHeader *temp = headerFreeList;
+      headerFreeList = headerFreeList->next;
+      return temp;
+   }
+   else
+   {
+      MemoryHeader *ret = headerBase + numUsedHeaders;
+      numUsedHeaders++;
+      if(numUsedHeaders <= numCommittedHeaders)
+         return ret;
+
+      numCommittedHeaders += HeaderResizeAmt;
+      if(!VirtualAlloc(headerBase, sizeof(MemoryHeader) * numCommittedHeaders, MEM_COMMIT, PAGE_READWRITE))
+         MemoryError();
+      return ret;
+   }
+}
+
+void Memory::freeHeader(MemoryHeader *header)
+{
+   header->next = headerFreeList;
+   headerFreeList = header;
+}
+
+void* Memory::alloc(int size, bool array)
+{
+   if (!chunkBase)
+      init();
+   if (!size)
+      return 0;
+   EnterCriticalSection(&lock);
+
+   size = (size + 4 + 31) >> 5;
+
+   int bucket = countNextBits(size);
+   int i;
+
+   for(i = bucket; i < BucketCount; i++)
+      if(buckets[i])
+         break;
+
+   MemoryHeader *header;
+   if(i == BucketCount)
+   {
+      // grow the heap by one chunk at the end
+      header = newHeader();
+      header->ptr = (CacheLine *) (chunkCursor + chunkLines * 32);
+      chunkLines += 0x40000;
+      header->size = 0x40000;
+      if(!VirtualAlloc(chunkBase, (chunkLines + 1) << 5, MEM_COMMIT, PAGE_READWRITE))
+         MemoryError();
+      header->prev = lastHeader;
+      lastHeader->next = header;
+      header->next = NULL;
+   }
+   else
+   {
+      header = buckets[i];
+      buckets[i] = header->nextInBucket;
+      if(buckets[i])
+         buckets[i]->prevInBucket = NULL;
+   }
+
+   header->ptr->header = header;
+   header->flags = array ? Allocated | Array : Allocated;
+
+   void *ret = &(header->ptr->fill[0]);
+
+   if(header->size != size)
+   {
+      MemoryHeader *nHeader = newHeader();
+
+      nHeader->size = header->size - size;
+      header->size = size;
+
+      nHeader->flags = 0;
+
+      nHeader->prev = header;
+      nHeader->next = header->next;
+      header->next = nHeader;
+      nHeader->ptr = header->ptr + header->size;
+
+      if(nHeader->next)
+         nHeader->next->prev = nHeader;
+      else
+         lastHeader = nHeader;
+
+      bucketize(nHeader);
+   }
+   LeaveCriticalSection(&lock);
+   return ret;
+}
+
+void Memory::free(void *mem, bool array)
+{
+   if (!mem)
+      return;
+
+   EnterCriticalSection(&lock);
+   CacheLine *ptr = (CacheLine *) (DWORD(mem) - 4);
+   MemoryHeader *hdr = ptr->header;
+
+   hdr->flags = 0;
+
+   MemoryHeader *next = hdr->next;
+   if(next && next->flags == 0)
+   {
+      removeFromBucket(next);
+      hdr->size += next->size;
+      hdr->next = next->next;
+      if(next->next)
+         next->next->prev = hdr;
+      else
+         lastHeader = hdr;
+      freeHeader(next);
+   }
+
+   MemoryHeader *prev = hdr->prev;
+
+   if(prev && prev->flags == 0)
+   {
+      removeFromBucket(prev);
+      prev->size += hdr->size;
+      prev->next = hdr->next;
+      if(hdr->next)
+         hdr->next->prev = prev;
+      else
+         lastHeader = prev;
+      freeHeader(hdr);
+
+      hdr = prev;
+   }
+
+   bucketize(hdr);
+   LeaveCriticalSection(&lock);
+}
+
+void Memory::removeFromBucket(MemoryHeader *hdr)
+{
+   MemoryHeader *prev = hdr->prevInBucket;
+   MemoryHeader *next = hdr->nextInBucket;
+
+   if(prev)
+      prev->nextInBucket = next;
+   else
+   {
+      int bucket = countBits(hdr->size);
+      buckets[bucket] = next;
+   }
+   if(next)
+      next->prevInBucket = prev;
+}
+
+void Memory::bucketize(MemoryHeader *hdr)
+{
+   int bucket = countBits(hdr->size);
+   hdr->nextInBucket = buckets[bucket];
+   hdr->prevInBucket = NULL;
+
+   if(buckets[bucket])
+      buckets[bucket]->prevInBucket = hdr;
+   buckets[bucket] = hdr;
+   hdr->ptr->header = hdr;
+}
+
+void* Memory::realloc(void* mem,int size)
+{
+   if (!size) {
+      free(mem, false);
+      return 0;
+   }
+   if(!mem)
+      return alloc(size, false);
+   EnterCriticalSection(&lock);
+
+   CacheLine *ptr = (CacheLine *) (DWORD(mem) - 4);
+   MemoryHeader *hdr = ptr->header;
+
+   size = (size + 4 + 31) >> 5;
+
+   void *ret = mem;
+
+   if(size > hdr->size)
+   {
+      if(!hdr->next)
+      {
+         chunkLines += size - hdr->size;
+         hdr->size = size;
+         if(!VirtualAlloc(chunkBase, (chunkLines + 1) << 5, MEM_COMMIT, PAGE_READWRITE))
+            MemoryError();
+      }
+      else
+      {
+         MemoryHeader *next = hdr->next;
+         if(next->flags == 0 && next->size + hdr->size >= size)
+         {
+            removeFromBucket(next);
+            int delta = size - hdr->size;
+            next->size -= delta;
+            next->ptr += delta;
+            hdr->size = size;
+            if(next->size == 0)
+            {
+               hdr->next = next->next;
+               if(next->next)
+                  next->next->prev = hdr;
+               else
+                  lastHeader = hdr;
+               freeHeader(next);
+            }
+            else
+               bucketize(next);
+         }
+         else
+         {
+            ret = alloc(size << 5, false);
+            memcpy(ret, mem, hdr->size << 5);
+            free(mem, false);
+         }
+      }
+   }
+   LeaveCriticalSection(&lock);
+   return ret;
+}
+
