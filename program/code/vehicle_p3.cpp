@@ -214,7 +214,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
       for (int i = 0; i < list5a0.size(); i++)
       {
          stream->writeInt(list5a0[i].id, 4);
-         stream->writeFlag(list5a0[i].p->f18 > 0.0f);
+         stream->writeFlag(list5a0[i].p->getTimeScale() > 0.0f);
       }
    }
    return ret;

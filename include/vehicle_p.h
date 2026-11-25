@@ -202,7 +202,6 @@ public:
 };    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
 
 
-struct SeqThread;
 // The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
 // are mapped to it there).
 #include "esShapeInstance.h"
@@ -211,16 +210,8 @@ struct NodeXform { int flags; float m[9]; float p[3]; };
 // was struct Shape (stand-in: radius +4, center +8, findNode/findDetail; vehicle_p.h also count0c0 +0xc0) = TS::Shape (fRadius, fCenter,
 // fDetails.size(); W-008, 2026-11-24, layout from Dynamix's June 1999 dmts3.pdb). was struct ShapeHdr { pad[0x14]; ShapeDef *def; } = the
 // ResourceObject (+0x14 resource) and struct ShapeDef { pad[0xc0]; int count; } = TS::Shape (+0xc0 fDetails.element_count).
-struct ShapeNode
-{
-   RMat3F *mat;                          // +0
-   RMat3F *parentMat;                    // +4 (of a child node: the matrix of its parent)
-   char    pad08[9 - 8];
-   char    flag9;                        // +9
-   char    pad0a[0x10 - 0xa];
-   ShapeNode *next;                      // +0x10 (a sibling chain)
-   ShapeNode *child;                     // +0x14
-};
+// was struct ShapeNode (stand-in: mat +0, parentMat +4, flag9 +9, next +0x10, child +0x14) = TS::ShapeInstance::NodeInstance
+// (fpTransform, fpParentTransform, fActive, fpNext, fpChild; ts_shapeInst.h, same offsets; W-014, 2026-11-25).
 
 // A control axis (the objects at Vehicle +0x5b0..+0x5bc); functions 0x483d68, 0x483fa4, 0x4843b0, 0x4843e0, 0x484428. GUESS (0.2).
 struct Axis
@@ -391,9 +382,9 @@ struct FxData                                          // veh4 GUESS 0.3: a weap
    char sound2[0x20];                    // +0xc5
 };
 FxData *sub_4487dc(int id);               // 0x4487dc (veh4 GUESS 0.3)
-struct SeqThread { char pad[0x18]; float f18; void sub_61d114(int a, char b, int c); };   // veh4: what a list5a0 entry points to (an animation thread of the shape instance; f18 = playback direction +1/-1, GUESS 0.3); 0x61d114 (GUESS 0.1)
-typedef SeqThread Elem18;
-struct PairA { int id; Elem18 *p; };                   // list5a0 element (8 B)
+// was struct SeqThread { pad[0x18]; float f18; sub_61d114(int, char, int); } (typedef Elem18) = TS::ShapeInstance::Thread (+0x18 fTimeScale;
+// 0x61d114 = Thread::SetSequence(int, RealF, bool): it sets fpSequence +0x20, fPosition +0x1c, fPriority +0, fState +4, fIsDirty +0x41; W-014)
+struct PairA { int id; TS::ShapeInstance::Thread *p; };   // list5a0 element (8 B): a sequence index and the thread that plays it
 struct SlotDef { int id; int maxSize; float f8; int mask; float getF8() { return f8; } };   // veh4 GUESS 0.3: a 0x10-byte mount slot of the vehicle definition (+4 the largest size, +0xc the type mask)
 struct PairB { union { int a; SlotDef *slot; }; int b; };   // list718 element (8 B; veh4: the slot definition and the component id mounted in it)
 struct CompRec { int id; int typeMask; int size; float f0c; int i10; char pad14[0x18 - 0x14]; float f18; float f1c; char pad20[0x24 - 0x20]; char b24; char pad25[0xac - 0x25]; float f0ac; float getF0ac() { return f0ac; } };   // veh4 GUESS 0.2: a component record (found by id, 0x4192a8; +4 = the initComponentState type)

@@ -7,7 +7,7 @@
 
 extern void vehicleAttachCamera(SimObject *cam, Vehicle *v);   // 0x406cc0 (GUESS 0.2)
 extern void sub_4053d4(SimObject *o);                          // 0x4053d4 (GUESS 0.1)
-extern void sub_61ac10(ShapeNode *n);                          // 0x61ac10 (GUESS 0.1)
+extern void sub_61ac10(TS::ShapeInstance::NodeInstance *n);                          // 0x61ac10 (GUESS 0.1)
 
 // 0x430918 (vtable slot 69)
 void Tank::updateAimVector()
@@ -130,9 +130,9 @@ void Tank::sub_431064()
    else
    {
       int i = nodeIndex;
-      ShapeNode *n = (ShapeNode *)obj594->getNode(i);   // stand-in ShapeNode for TS::ShapeInstance::NodeInstance
+      TS::ShapeInstance::NodeInstance *n = obj594->getNode(i);   // was (ShapeNode *) obj594->getNode(i), a stand-in for NodeInstance (W-014)
       sub_61ac10(n);
-      base = *(TMat3F *)n->mat;
+      base = *n->fpTransform;
    }
    rm.set(*(EulerF *)&aimVec, eyePos);
    m_mul(rm, base, &t1);
@@ -165,9 +165,9 @@ void Tank::initShapeNodes()
          obj594->updateDetail();
       }
       int idx = obj594->getShape().findNode("head0");
-      ShapeNode *n = (ShapeNode *)obj594->getNode(idx);
-      turretMat = n->mat;
-      n->flag9 = 0;
+      TS::ShapeInstance::NodeInstance *n = obj594->getNode(idx);
+      turretMat = n->fpTransform;
+      n->fActive = 0;
       char *name = "head ";
       name[4] = 0;
       for (;;)
@@ -175,11 +175,11 @@ void Tank::initShapeNodes()
          idx = obj594->getShape().findNode(name);
          if (idx == -1)
             break;
-         n = (ShapeNode *)obj594->getNode(idx);
-         n->mat = turretMat;
-         n->flag9 = 0;
-         for (ShapeNode *c = n->child; c; c = c->next)
-            c->parentMat = turretMat;
+         n = obj594->getNode(idx);
+         n->fpTransform = turretMat;
+         n->fActive = 0;
+         for (TS::ShapeInstance::NodeInstance *c = n->fpChild; c; c = c->fpNext)
+            c->fpParentTransform = turretMat;
          if (name[4] == 0)
             name[4] = '0';
          else

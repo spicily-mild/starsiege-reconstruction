@@ -52,7 +52,6 @@ public:
 };    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
 
 
-struct SeqThread;
 // The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
 // are mapped to it there).
 #include "esShapeInstance.h"
@@ -61,16 +60,8 @@ struct NodeXform { int flags; float m[9]; float p[3]; };
 // was struct Shape (stand-in: radius +4, center +8, findNode/findDetail; vehicle_p.h also count0c0 +0xc0) = TS::Shape (fRadius, fCenter,
 // fDetails.size(); W-008, 2026-11-24, layout from Dynamix's June 1999 dmts3.pdb). was struct ShapeHdr { pad[0x14]; ShapeDef *def; } = the
 // ResourceObject (+0x14 resource) and struct ShapeDef { pad[0xc0]; int count; } = TS::Shape (+0xc0 fDetails.element_count).
-struct ShapeNode
-{
-   RMat3F *mat;                          // +0
-   RMat3F *parentMat;                    // +4 (of a child node: the matrix of its parent)
-   char    pad08[9 - 8];
-   char    flag9;                        // +9
-   char    pad0a[0x10 - 0xa];
-   ShapeNode *next;                      // +0x10 (a sibling chain)
-   ShapeNode *child;                     // +0x14
-};
+// was struct ShapeNode (stand-in: mat +0, parentMat +4, flag9 +9, next +0x10, child +0x14) = TS::ShapeInstance::NodeInstance
+// (fpTransform, fpParentTransform, fActive, fpNext, fpChild; ts_shapeInst.h, same offsets; W-014, 2026-11-25).
 
 // A control axis (the objects at Vehicle +0x5b0..+0x5bc); functions 0x483d68, 0x483fa4, 0x4843b0, 0x4843e0, 0x484428. GUESS (0.2).
 struct Axis
@@ -338,13 +329,8 @@ struct EmptyMember
    EmptyMember() {}
 };
 
-// A thread of the shape instance (what AimObj makes for an animation sequence; GUESS 0.2: +0x18 is the time scale)
-struct SeqThread
-{
-   char   pad00[0x18];
-   float  timeScale;                     // +0x18
-   void   sub_61d114(int seq, bool a, int b);   // 0x61d114 (GUESS 0.3: start the sequence on the thread)
-};
+// was struct SeqThread { pad00[0x18]; float timeScale; sub_61d114(int, bool, int); } = TS::ShapeInstance::Thread (+0x18 fTimeScale;
+// 0x61d114 = Thread::SetSequence(int, RealF, bool); W-014, 2026-11-25)
 // The recorded values of Tank::readRecordedControls (tank3, GUESS names 0.2): five floats at +0xb38, +0xb3c, +0xb5c, +0xb60, +0xb64
 struct TankRecorded
 {
@@ -360,7 +346,7 @@ struct TankTreads
    char   haveBoth;                      // +0xc54 (left and right tread sequences exist)
    char   haveAny;                       // +0xc55
    char   padc56[2];
-   SeqThread *left, *right, *rear;       // +0xc58, +0xc5c, +0xc60 (threads)
+   TS::ShapeInstance::Thread *left, *right, *rear;   // +0xc58, +0xc5c, +0xc60 (threads)
    int    seqLeft, seqLeftRev, seqRight, seqRightRev, seqStand;   // +0xc64, +0xc68, +0xc6c, +0xc70, +0xc74
 };
 
@@ -445,11 +431,11 @@ public:
    int    unkC4c;                        // +0xc4c
    float  unkC50;                        // +0xc50
    union { char zoneC54[0x24]; TankTreads treads; };   // +0xc54 .. 0xc78
-   SeqThread *unkC78;                  // +0xc78 (the "Seq04_FLASHLIGHT" thread; tank3: was int)
+   TS::ShapeInstance::Thread *unkC78;  // +0xc78 (the "Seq04_FLASHLIGHT" thread; tank3: was int)
    bool   sndPlaying;                    // +0xc7c (GUESS 0.3: the looping sound is playing)
    bool   sndStopped;                    // +0xc7d
    int    sndHandle;                     // +0xc80
-   RMat3F *turretMat;                    // +0xc84 (GUESS 0.3: the matrix the aim angle is written into; its setter is 0x64d678)
+   TMat3F *turretMat;                    // +0xc84 (GUESS 0.3: the matrix the aim angle is written into; its setter is 0x64d678; a node's fpTransform, so TMat3F: was RMat3F *, W-014)
    float  unkC88;                        // +0xc88 (a turn angle, eased by aimStep towards unkCb4)
    float  unkC8c, unkC90, unkC94, unkC98, unkC9c, unkCa0, unkCa4;   // +0xc8c..
    char   padca8[4];

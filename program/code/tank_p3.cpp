@@ -31,13 +31,13 @@
 // both treads get a thread; otherwise, if any of left, right or rear exists, each existing one gets its own.
 void Tank::sub_435478()
 {
-   SeqThread *t;
+   TS::ShapeInstance::Thread *t;
    int idx = obj594->findSequence("Seq04_FLASHLIGHT");
    if (idx != -1)
    {
-      unkC78 = (SeqThread *)obj594->CreateThread();
-      unkC78->sub_61d114(idx, 1, 0);
-      unkC78->timeScale = 1.0f;
+      unkC78 = obj594->CreateThread();
+      unkC78->SetSequence(idx, 0.0f, true);
+      unkC78->setTimeScale(1.0f);
    }
    treads.seqRight = obj594->findSequence("Seq02_Right_Tread");
    treads.seqLeft = obj594->findSequence("Seq03_Left_Tread");
@@ -49,15 +49,15 @@ void Tank::sub_435478()
       rear = obj594->findSequence("Seq01_Tread");
    if (treads.seqRight != -1 && treads.seqLeft != -1 && treads.seqRightRev != -1 && treads.seqLeftRev != -1 && treads.seqStand != -1)
    {
-      SeqThread *u;
+      TS::ShapeInstance::Thread *u;
       treads.haveBoth = 1;
       treads.haveAny = 1;
-      u = (SeqThread *)obj594->CreateThread();
+      u = obj594->CreateThread();
       treads.left = u;
-      u->sub_61d114(treads.seqLeft, 1, 0);
-      u = (SeqThread *)obj594->CreateThread();
+      u->SetSequence(treads.seqLeft, 0.0f, true);
+      u = obj594->CreateThread();
       treads.right = u;
-      u->sub_61d114(treads.seqRight, 1, 0);
+      u->SetSequence(treads.seqRight, 0.0f, true);
    }
    else
    {
@@ -66,26 +66,26 @@ void Tank::sub_435478()
          treads.haveAny = 1;
          if (treads.seqRight != -1)
          {
-            t = (SeqThread *)obj594->CreateThread();
+            t = obj594->CreateThread();
             treads.right = t;
-            t->timeScale = 1.0f;
-            t->sub_61d114(treads.seqRight, 1, 0);
+            t->setTimeScale(1.0f);
+            t->SetSequence(treads.seqRight, 0.0f, true);
          }
          if (treads.seqLeft != -1)
          {
             treads.haveAny = 1;
-            t = (SeqThread *)obj594->CreateThread();
+            t = obj594->CreateThread();
             treads.left = t;
-            t->timeScale = 1.0f;
-            t->sub_61d114(treads.seqLeft, 1, 0);
+            t->setTimeScale(1.0f);
+            t->SetSequence(treads.seqLeft, 0.0f, true);
          }
          if (rear != -1)
          {
             treads.haveAny = 1;
-            t = (SeqThread *)obj594->CreateThread();
+            t = obj594->CreateThread();
             treads.rear = t;
-            t->timeScale = 1.0f;
-            t->sub_61d114(rear, 1, 0);
+            t->setTimeScale(1.0f);
+            t->SetSequence(rear, 0.0f, true);
          }
       }
    }

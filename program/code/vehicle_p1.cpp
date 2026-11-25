@@ -588,10 +588,9 @@ void Vehicle::sub_479640(int id, char forward)
          return;
    PairA e;
    e.id = id;
-   e.p = (SeqThread *)obj594->CreateThread();
-   ((TS::ShapeInstance::Thread *)e.p)->SetSequence(id, 0.0f, true);
-   float dir = forward ? 1.0f : -1.0f;
-   e.p->f18 = dir;      // Thread::fTimeScale (private in the Tribes header, set inline in retail)
+   e.p = obj594->CreateThread();
+   e.p->SetSequence(id, 0.0f, true);
+   e.p->setTimeScale(forward ? 1.0f : -1.0f);   // the Tribes inline; was float dir = ...; e.p->f18 = dir (W-014; a local adds a stack copy)
    list5a0.push_back(e);
 }
 
