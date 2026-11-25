@@ -4768,3 +4768,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - `Tank::turretMat` RMat3F* -> TMat3F* (it is assigned a node's fpTransform; `makeMatrix(RMat3F*)` takes it without an adjustment, TMat3F : RMat3F).
 - Drafts updated and compiling: tank_p2, tank_p3, vehicle_p1, vehicle_p3. check_state --full: ALL CHECKS PASSED, figures unchanged (53.636%).
 - Rows: workarounds W-014 resolved; placeholder_names ShapeNode, SeqThread replaced.
+- W-015 resolved the same session: `Sensor::contacts` (+0x24) is the real `Vector<Sensor::Blip>` (retail RTTI tpid 0x407c68) instead of the constructor-less
+  copy of its layout; `typedef Vector<Sensor::Blip> SensorList` keeps the old name for vehicle_m3/m3c. The feared non-triviality does not bite while the
+  Vehicle and Turret ctors/dtors are not in recon (when they are, the Vector ctor 0x47a4ec growth 5 is what retail calls). check_state --full PASSED.
