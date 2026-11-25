@@ -4972,3 +4972,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 58th: weapdisp run (sonnet matcher): HudMtrWeapDisplay ctor and onAdd exact; onAdd swapped by the lead as simGuiHudWeapDisp_p1.cpp (C30 is for ctors
   only; 673 files, 54.475%, ALL CHECKS PASSED); onPreRender at the stop rule (-S 87.5%); render 0x51fea8 not worked, needs a header request (onRender
   slot 30, HudVehicle fields); compiler note: `if (0 == x->f())` instead of `if (!x->f())` gave retail's fourth register variable in onAdd.
+
+## 2026-11-25 (59th session): R-059 optional part taken in
+- Lab's `r059_var_defaults.csv` (197 names, retail 1.000 dedicated server) imported (`tables/from_lab_var_defaults_r059.csv`, hash = manifest);
+  `retail_console_vars.py` reads it; `console_vars_retail.csv` regenerated: 330 names with a lab reading, 0 unknown to scripts and lab.
+  The 8 names set by no file are all bound by GFXPlugin::init 0x599738 (exe start values). N-017; export OK.

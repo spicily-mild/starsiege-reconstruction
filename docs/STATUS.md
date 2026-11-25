@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 58th session: 673 files, 54.475% bytes matching, check_state --full ALL CHECKS PASSED; 57th: the lab's FxStatic crash explained (StaticShape animation duration 0.0, fdiv 0x4512ef), N-016, `shape_anim_scan.py`.)**
+**State (2026-11-25, 59th session: 673 files, 54.475%, ALL CHECKS PASSED; R-059 optional part imported, N-017; 58th: WeapDisplay onAdd in.)**
 Records (owner): `tables/workarounds.csv` (WORK_PACKAGES §1 7c), `tables/placeholder_names.csv` (7d: `// was X` at every rename). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s since the hash cache; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).

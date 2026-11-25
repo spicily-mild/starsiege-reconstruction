@@ -152,7 +152,7 @@ def crosses():
     for r in csv.DictReader(open(ROOT + '/tables/from_scripting_console_vars.csv', encoding='utf-8', errors='replace')):
         scr[r['name'].strip().lower()][r['set_or_read'].strip() or '?'] += 1
     lab = {}
-    for f in ('from_lab_var_defaults.csv', 'from_lab_var_defaults_client.csv'):
+    for f in ('from_lab_var_defaults.csv', 'from_lab_var_defaults_client.csv', 'from_lab_var_defaults_r059.csv'):
         for r in csv.DictReader(open(ROOT + '/tables/' + f, encoding='utf-8', errors='replace')):
             lab.setdefault(r['name'].strip().lower(), r['value'].strip())
     blobs = {}

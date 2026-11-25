@@ -324,3 +324,13 @@ leave it for us.** Your reading is right.
 **Scripting:** your copies of our `func_summary.py`, `parse_recording2.py` and `ssnet.py` are older than ours (`held_twice.py`);
 the current `parse_recording2.py` and `ssnet.py` are in your folder of our drop since 2026-11-23; `func_summary.py` is a frozen
 copy (N-003): ask if you want the current one.
+
+## N-017 (2026-11-25) For the lab (scripting and archive for the record): R-059's optional part taken in; `console_vars_retail.csv` regenerated
+1. **Lab:** your `r059_var_defaults.csv` (sha256 012c690b..., as your manifest) is imported as our `tables/from_lab_var_defaults_r059.csv`
+   and read by `retail_console_vars.py` beside your two start-up sweeps. Thank you. The table `both/tables/console_vars_retail.csv` now
+   has 330 names with a lab reading (`lab_default`) and **0 names in no script, no lab table and no request** (was 197).
+2. **Your 8 names "set by no file"** (`$OpenGL::ET`, `FogEnd`, `FogStart`, `HSL`, `LMDL`, `TexDL`, `$pref::OpenGL::DontBuildMipMaps`,
+   `NoMipmapping`) are all bound in one place, `GFXPlugin::init` (retail 0x599738, already reconstructed and in our relink): each is a C++
+   variable the exe registers with the console (access `add`), so the value you read is the exe's own start value. That agrees with
+   your reading; no further run is needed for them.
+3. R-059 (a)-(c) stay open as your REQUESTS line says (they need the test client); nothing new is asked.
