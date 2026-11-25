@@ -4694,3 +4694,7 @@ Owner: "High value work now". Read as: the Next list from the top; 1a (Tribes fi
 - **2026-11-25, 48th session: W-006 resolved (no byte change; check_state --full ALL CHECKS PASSED, 650 files, 53.636%).** New private
   copy `recon/include/simBase.h` (Tribes `darkstar/Sim/inc/simBase.h` plus one line): `friend class SSTimerSet;` in SimObject, so
   SSTimerSet::removeObject (0x46190c) reads `obj->deleteNotifyList` instead of a raw +0x14 cast. The friend form is a guess (0.5).
+- **2026-11-25, 48th session: W-007 resolved (no byte change; ALL CHECKS PASSED, 650 files).** The ThreadView stand-in in
+  staticShape_p.h was never needed: TS::ShapeInstance::Thread::setTimeScale is inline in ts_shapeInst.h, and
+  `s->thread->setTimeScale(...)` compiles to the same direct store at +0x18 (try_func on 0x451244 gives the same output both ways;
+  the function stays DIFF 90.5% for other reasons). The 2026-11-21 request rested on a wrong premise (that the setter is a call).
