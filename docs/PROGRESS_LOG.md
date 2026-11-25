@@ -4756,3 +4756,15 @@ What went wrong, the cause, and what now prevents it:
 6. `wise_scan.py`: round-1 bug is in its docstring; kinds PVOL, VOL and PDF added. Skill evidence-intake names it for Wise installers.
 Not changed: the guard hook (it rightly refused a header edit while the check ran). Cost: the session ran to about 200k of context
 (the review alone about 45k): the /clear at 150k was announced twice and the owner's questions came after it.
+
+## 2026-11-25 (50th session): W-014 resolved, the ShapeNode and SeqThread stand-ins are gone
+- The stand-ins in `tank_p.h`, `herc_p.h`, `vehicle_p.h` were the Tribes types with the same offsets: ShapeNode = `TS::ShapeInstance::NodeInstance`
+  (mat +0 fpTransform, parentMat +4 fpParentTransform, flag9 +9 fActive (Bool is a 1-byte bool under Borland), next +0x10 fpNext, child +0x14 fpChild);
+  SeqThread (vehicle_p.h also `typedef Elem18`) = `TS::ShapeInstance::Thread` (+0x18 fTimeScale). Retail 0x61d114 (the stand-in's sub_61d114) is
+  `Thread::SetSequence(int, RealF, bool)` by its stores (+0x20 fpSequence, +0x1c fPosition = start / duration, +0 fPriority, +4 fState = 1, +0x41 fIsDirty,
+  +0x40 fSubscriberListValid = 0, then UpdateSubscriberList when the bool is set); the draft calls `(idx, 1, 0)` become `SetSequence(idx, 0.0f, true)`.
+- Spelling found on the way (vehicle_p1f, swapped): `e.p->setTimeScale(forward ? 1.0f : -1.0f)` with the Tribes inline is 100% like retail; with a local
+  `float dir` passed to the inline Borland adds a stack copy (frame 0x14 instead of 0x10). Private fTimeScale needs no cast or friend.
+- `Tank::turretMat` RMat3F* -> TMat3F* (it is assigned a node's fpTransform; `makeMatrix(RMat3F*)` takes it without an adjustment, TMat3F : RMat3F).
+- Drafts updated and compiling: tank_p2, tank_p3, vehicle_p1, vehicle_p3. check_state --full: ALL CHECKS PASSED, figures unchanged (53.636%).
+- Rows: workarounds W-014 resolved; placeholder_names ShapeNode, SeqThread replaced.
