@@ -1,0 +1,18 @@
+@@ old
+      int w = s->weaponCount;
+      extent.set(c + a * 4 + e + f + c * 3, (g + b) * (w + 1) + b);
+@@ xy
+      int x = c + a * 4 + e + f + c * 3;
+      int y = (g + b) * (s->weaponCount + 1) + b;
+      extent.set(x, y);
+@@ xy2
+      int w = s->weaponCount;
+      int x = c + a * 4 + e + f + c * 3;
+      int y = (g + b) * (w + 1) + b;
+      extent.set(x, y);
+@@ xy3
+      int x = c + a * 4 + e + f + c * 3;
+      extent.set(x, (g + b) * (s->weaponCount + 1) + b);
+@@ direct
+      extent.x = c + a * 4 + e + f + c * 3;
+      extent.y = (g + b) * (s->weaponCount + 1) + b;

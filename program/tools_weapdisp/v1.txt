@@ -1,0 +1,32 @@
+@@ old
+   int n = target->weapons->mountCount;
+   bool found = false;
+   for (int i = 0; i < n; i++)
+   {
+      HudMountSlot *m = target->getMount(i);
+      if (!m->isUsed())
+@@ outer
+   int n = target->weapons->mountCount;
+   bool found = false;
+   HudMountSlot *m;
+   for (int i = 0; i < n; i++)
+   {
+      m = target->getMount(i);
+      if (!m->isUsed())
+@@ outer2
+   int n = target->weapons->mountCount;
+   bool found = false;
+   int i;
+   HudMountSlot *m;
+   for (i = 0; i < n; i++)
+   {
+      m = target->getMount(i);
+      if (!m->isUsed())
+@@ used
+   int n = target->weapons->mountCount;
+   bool found = false;
+   for (int i = 0; i < n; i++)
+   {
+      HudMountSlot *m = target->getMount(i);
+      int used = m->isUsed();
+      if (!used)

@@ -1,0 +1,18 @@
+{
+   HudSystemInfo *s;
+   if (mtrInt204 == 0 && mtrFlag1e8 && target && (s = target->systems) != 0)
+   {
+      int a = disp[hudMode].v[0];
+      int b = disp[hudMode].v[1];
+      int c = disp[hudMode].v[3];
+      int e = disp[hudMode].v[4];
+      int f = disp[hudMode].v[5];
+      int g = disp[hudMode].v[6];
+      int w = s->weaponCount;
+      extent.set(c + a * 4 + e + f + c * 3, (g + b) * (w + 1) + b);
+      hudInt2f0 = extent.y;
+      if (freeCount > 0)
+         extent.y = extent.y + b + (g + b) * freeCount;
+      hudSlot63(hudScale);
+   }
+}

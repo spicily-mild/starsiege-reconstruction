@@ -1,0 +1,12 @@
+@@ old
+      HudMountSlot *m = target->getMount(i);
+      if (!m->isUsed())
+@@ direct
+      if (!target->getMount(i)->isUsed())
+@@ ternary
+      HudMountSlot *m = (i < 0 || i >= target->mounts.size()) ? 0 : &target->mounts[i];
+      if (!m->isUsed())
+@@ local
+      HudVehicle *t = target;
+      HudMountSlot *m = t->getMount(i);
+      if (!m->isUsed())

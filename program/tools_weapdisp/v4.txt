@@ -1,0 +1,17 @@
+@@ old
+      HudMountSlot *m = target->getMount(i);
+      if (!m->isUsed())
+@@ reg
+      register HudMountSlot *m = target->getMount(i);
+      if (!m->isUsed())
+@@ cond
+      HudMountSlot *m = target->getMount(i);
+      if (m->isUsed() == 0)
+@@ ifelse
+      HudMountSlot *m = target->getMount(i);
+      if (m->isUsed())
+      {
+         if (found)
+            break;
+      }
+      else

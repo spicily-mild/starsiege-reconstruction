@@ -1,0 +1,7 @@
+start _SimGui_HudMtrWeapDisplay_onPreRender_qq_0x51fd94: exact False, same size False, -S 80.8%, raw 69.9%
+round 1: 35 candidates
+  better: split_and  exact False same size False -S 82.2 raw 69.9
+  better: inline_var  exact False same size False -S 87.5 raw 52.8
+  better: compound  exact False same size True -S 79.7 raw 67.6
+round 2: 93 candidates
+round 3: 100 candidates

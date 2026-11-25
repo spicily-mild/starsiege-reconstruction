@@ -1,0 +1,26 @@
+{
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   disp[0].bmpA = SimResource::loadByTag(manager, 0x24a4a, true);
+   disp[1].bmpA = SimResource::loadByTag(manager, 0x24a4b, true);
+   disp[0].bmpB = SimResource::loadByTag(manager, 0x24a48, true);
+   disp[1].bmpB = SimResource::loadByTag(manager, 0x24a49, true);
+   int n = target->weapons->mountCount;
+   bool found = false;
+   for (int i = 0; i < n; i++)
+   {
+      HudMountSlot *m = target->getMount(i);
+      if (0 == m->isUsed())
+      {
+         if (!found)
+         {
+            firstFree = i;
+            found++;
+         }
+         freeCount++;
+      }
+      else if (found)
+         break;
+   }
+   return true;
+}

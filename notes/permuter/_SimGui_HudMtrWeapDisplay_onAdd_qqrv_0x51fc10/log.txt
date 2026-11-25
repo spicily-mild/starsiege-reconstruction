@@ -1,0 +1,7 @@
+start _SimGui_HudMtrWeapDisplay_onAdd_qqrv_0x51fc10: exact False, same size False, -S 99.1%, raw 91.8%
+round 1: 17 candidates
+  better: inline_var  exact False same size False -S 99.1 raw 93.6
+round 2: 48 candidates
+  better: not_form+swap_cmp  exact True same size True -S 100.0 raw 100.0
+EXACT after not_form+swap_cmp
+best: not_form+swap_cmp -> exact True same size True -S 100.0 raw 100.0 (start -S 99.1 raw 91.8); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_HudMtrWeapDisplay_onAdd_qqrv_0x51fc10/best.cpp.txt
