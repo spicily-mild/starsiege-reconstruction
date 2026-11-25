@@ -4792,3 +4792,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   class_first_build.csv) and First seen (the earliest build we hold that has the class). Found on the way: `rtti_classes_retail.csv` has 51 false
   finds and 24 non-class type entries; the page had shown 1,285 "classes", the real count is 1,210 (286 Starsiege-only). names_export.py filters
   them; the table itself is a new cheap item (WORK_PACKAGES §4a C-rtti-junk). Exported to the archive again (copies compared).
+- STATUS trimmed at the 50th handoff: the 49th-session line (W-017 HelpCtrl; A-012 answered; review: `held_check.py` before any "new/not held", `tools/check_full`) moved here.
