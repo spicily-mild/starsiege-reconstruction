@@ -456,8 +456,8 @@ struct ShieldState                                      // (was Sub0a04; the fir
    char   pad5c[0x60 - 0x5c];
    float  level() { return rec54 ? rec54->f1c * scale58 : 0.0f; }   // veh6 inline (GUESS name 0.2)
    // was: Part60 p60 (+0x60), PartBC pbc (+0xbc), ToggleB tgl (+0xcc): Vehicle members sensor, part0ac0, toggle0ad0 (W-004, 2026-11-24)
-   void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h)
-   float  getCapacity();                               // 0x4656d4 (name: shieldState.h)
+   void   packRecord(ShieldUpdate *out, int a, int c, int b);   // 0x466680 (name: shieldState.h; was sub_466680)
+   float  getCapacity();                               // 0x4656d4 (name: shieldState.h; was sub_4656d4)
    float  sub_46565c();                                // 0x46565c (GUESS 0.2: returns a 0..1 float)
    void   sub_466b74(int a, int b);                    // 0x466b74 (veh4 GUESS 0.1)
    void   sub_4662f8(BitStream *stream, int a, int c, int b);   // 0x4662f8 (retail pushes the last two arguments in the order 7, 5)
