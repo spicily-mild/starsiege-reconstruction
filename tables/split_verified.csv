@@ -334,6 +334,7 @@ recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1
 recon/twins/int/code/ChatScheduler_559674.cpp,ChatScheduler_559674.obj,0x559674,0x5596a4,,,1
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
+recon/core/code/bitstream.cpp,bitstream.obj,0x55b7b8,0x55c710,0x6e928c,0x6e968c,3
 recon/core/code/crc16.cpp,crc16.obj,0x55c710,0x55c744,0x6e968c,0x6e988c,1
 recon/core/code/fileName.cpp,fileName.obj,0x55c744,0x55ced4,0x6e988c,0x6e98c4,1
 recon/core/code/registry.cpp,registry.obj,0x55cf28,0x55d6dc,0x6e98c8,0x6e9928,3

@@ -667,3 +667,4 @@ recon/program/code/dlgIRCChat_p1.cpp 52ab74 6dfde0
 recon/program/code/dlgIRCChat_p2.cpp 52b1a4 6dfef0
 recon/program/code/dlgIRCChat_p3.cpp 52b71c 6dff04
 recon/program/code/dlgIRCChat_p4.cpp 52bdb4 6e0049
+recon/core/code/bitstream.cpp 55b7b8 6e928c

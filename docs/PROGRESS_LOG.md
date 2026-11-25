@@ -4801,3 +4801,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 51st: W-009 resolved: the TerrainView stand-in in the StaticShape lighting probe was SimTerrain::getGridFile() (recon/include/simTerrain.h
   already had gridFile at +0x580); ALL CHECKS PASSED, 53.636% unchanged. W-010, W-011, W-017 (five left) wait on files not written yet;
   W-016 (second "" in preRender) has no Tribes form to compare (Tribes' IRC delegate has no preRender).
+- 51st: bitstream.cpp (Tribes core) back-ported WHOLE, 30/30 (0x55b7b8, _DATA 0x6e928c): four retail differences (writeHuffBuffer no maxLen,
+  clamps to 255; writeNormalVector/readNormalVector(…, int, int) older form: |z| < 0.999 test and a 0 written / no test at all; no heapcheck in
+  ~HuffmanProcessor; differences_1999.csv). check_state --full ALL CHECKS PASSED, 651 files, 53.778% bytes matching. names_from_relink: 21
+  names filled; Lane D D1 score 32 of 33 member names (recon/notes/reports/laneD_2026-11-24.md).
