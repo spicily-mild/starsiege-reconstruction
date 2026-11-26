@@ -770,3 +770,8 @@ recon/program/code/simGuiHudBase_m4.cpp 50fb7c
 recon/program/code/simGuiHudBase_m5.cpp 512190
 recon/program/code/simGuiHudBase_m6.cpp 512714
 recon/program/code/simGuiHudBase_m7.cpp 5129b8
+recon/program/code/netStats_p1.cpp 401218 6b47f4   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p2.cpp 401968   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p3.cpp 401e4c   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p4.cpp 4022d4 6b4945   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p6.cpp 4023c0 6b4ad4   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)

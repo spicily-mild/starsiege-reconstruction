@@ -1,4 +1,9 @@
 file,object,text_start,text_end,data_start,data_end,split_map_rows
+recon/program/code/netStats_p1.cpp,netStats_p1.obj,0x401218,0x40191c,0x6b47f4,0x6b4870,2
+recon/program/code/netStats_p2.cpp,netStats_p2.obj,0x401968,0x4019c4,,,1
+recon/program/code/netStats_p3.cpp,netStats_p3.obj,0x401e4c,0x401f48,,,1
+recon/program/code/netStats_p4.cpp,netStats_p4.obj,0x4022d4,0x4023c0,0x6b4944,0x6b49f8,1
+recon/program/code/netStats_p6.cpp,netStats_p6.obj,0x4023c0,0x4023ec,0x6b4ad4,0x6b4ad4,1
 recon/program/code/simCameraOrbit_p1.cpp,simCameraOrbit_p1.obj,0x404968,0x404988,,,1
 recon/program/code/simCameraOrbit_p8.cpp,simCameraOrbit_p8.obj,0x404cc0,0x404dec,0x6b507c,0x6b5088,1
 recon/program/code/simCameraOrbit_p2.cpp,simCameraOrbit_p2.obj,0x405090,0x405174,,,1

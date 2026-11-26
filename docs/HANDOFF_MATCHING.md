@@ -128,6 +128,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     Not a name/count/order limit, not stale `.il?` state; an `EXTDEF` or a fixup in a debug segment does not pull it in. How the 1999
     link kept that code is open. `delink_retail.py` now checks that every listed object has a public in the map and prints
     `VERDICT: ILINK32 DROPPED ...` naming it. Fix: park the swap that isolates the dead block (shellOpenPlugin is parked in swaps.txt).
+    **Segment form (2026-11-26, netStats_p1):** an object kept for its data can still lose an unreferenced _TEXT; the check above does
+    not see it (the data anchor is in the map). g00 (retail 0x401108-0x401218, unreferenced inline helpers) was dropped this way, code
+    -272; `delink_retail.py` now makes the next delinked part reference g00's code anchor. Other gNN get the chain reference already.
 18. **The linker lays out a communal with the FIRST object in link order that defines it** (2026-11-18). If retail has communal X in a
     later swap's range (that swap "keeps" it) but an earlier swap also defines X, the earlier one gets it: the earlier object grows, everything
     after shifts (simGuiConsolePlugin +52 B with simLightGrp's `Vector<SimSetIterator::Entry>`). While X's range stays delinked, the delinked

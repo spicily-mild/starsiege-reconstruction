@@ -5100,3 +5100,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   fails for another reason: the GuiComboBox vtable block 0x6d68e8 follows p5's literals while its ctor part p8 comes earlier in link order,
   so p8's communal vtable is laid out (two copies, data +664) and pulls ~dtor/onRemove/onDeleteNotify/onRender as unresolved. A pin of
   @SimGui@GuiComboBox@3 6d68e8 crashed ILINK32 (IMPORT.CPP 1565) twice; a descriptor pin made it worse. tables/blockers.csv row.
+- 2026-11-26 (68th): netstats p1-p4, p6 in (12 functions, 2,420 B): the relink dropped g00's _TEXT (0x401108-0x401218, 272 B of
+  unreferenced inline helpers before p1; g00 was kept for its data, so the trap 17 check missed it). delink_retail.py: the next delinked
+  part references g00's code anchor (keep chain). 757 files, 55.968%, ALL CHECKS PASSED. Trap 17 note; class_runs row updated.

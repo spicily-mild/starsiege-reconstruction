@@ -530,6 +530,14 @@ else:
             nhost = p_[0] if (p_[1][1] > p_[1][0] or p_[2][1] > p_[2][0]) else host
         if tgt and host and not os.environ.get('SS_NO_KEEPREFS'): keep_for[host].append((tgt[1], tgt[0]))
         host = nhost
+    # The chain has no link INTO g00 (2026-11-26, netStats_p1 at 0x401218): when g00's code is only unreferenced functions (retail
+    # 0x401108-0x401218, 272 B of inline helpers before the first swap), ILINK32 keeps g00 for its data but drops its _TEXT segment, and
+    # all code after it moves -272 (the trap 17 check did not see it: g00's data anchor is in the map). The next delinked part with
+    # bytes references g00's code anchor.
+    g0 = parts[0] if parts and parts[0][0] != 'SWAP' else None
+    if g0 and g0[1][1] > g0[1][0] and not os.environ.get('SS_NO_KEEPREFS'):
+        nxt = next((p_[0] for p_ in parts[1:] if p_[0] != 'SWAP' and (p_[1][1] > p_[1][0] or p_[2][1] > p_[2][0])), None)
+        if nxt: keep_for[nxt].append(('anc_%x' % g0[1][0], g0[1][0]))
     objs = []
     for p_ in parts:
         # short file names: ILINK32 misorders objects once the object FILE NAMES add up past some limit (2026-11-17: with 28 swaps named
