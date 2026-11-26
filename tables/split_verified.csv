@@ -410,7 +410,12 @@ recon/program/code/simGuiHudIntDamage_p2.cpp,simGuiHudIntDamage_p2.obj,0x525a68,
 recon/program/code/simGuiHudTimer_p1.cpp,simGuiHudTimer_p1.obj,0x525ec8,0x526310,,,1
 recon/program/code/simGuiHudTimer_p2.cpp,simGuiHudTimer_p2.obj,0x526428,0x526710,,,1
 recon/program/code/simGuiHudTimerEvent.cpp,simGuiHudTimerEvent.obj,0x5269b0,0x526b28,,,1
+recon/program/code/simGuiHudCommand_p4.cpp,simGuiHudCommand_p4.obj,0x526f94,0x526fc8,,,1
 recon/program/code/simGuiHudCommand_p1.cpp,simGuiHudCommand_p1.obj,0x527748,0x527794,,,1
+recon/program/code/simGuiHudCommand_p2.cpp,simGuiHudCommand_p2.obj,0x527794,0x527894,,,1
+recon/program/code/simGuiHudCommand_p3.cpp,simGuiHudCommand_p3.obj,0x5279e8,0x527b28,,,2
+recon/program/code/simGuiHudCommand_p5.cpp,simGuiHudCommand_p5.obj,0x527c48,0x527c7c,,,1
+recon/program/code/simGuiHudCommand_p6.cpp,simGuiHudCommand_p6.obj,0x527f58,0x5280e4,,,1
 recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x528890,0x6df850,0x6df9d0,1
 recon/program/code/dlgIRCChat_p1.cpp,dlgIRCChat_p1.obj,0x52ab74,0x52b1a4,0x6dfde0,0x6dfef0,3
 recon/program/code/dlgIRCChat_p2.cpp,dlgIRCChat_p2.obj,0x52b1a4,0x52b71c,0x6dfef0,0x6dff04,1

@@ -5157,3 +5157,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   18 spellings: Borland gives sete/setb where retail has `cmp ecx,1; sbb; neg`; best 88.9%/91.7%; blockers.csv row). vehicle_p.h's
   own copy of the field (line 107) still says bool. Other items of the request (muzzle array +0x148, pendingSpeed, fireDelayed,
   renderQuery, Sfx names) not done: p12 fireDelayed waits on register allocation anyway.
+- 2026-11-26 (70th): HudMtrCommand class run (one sonnet matcher `cmd`, 148 requests; lead re-checked with accept_run.py, 9 functions 100%,
+  and its own gate): file 0x526e00-0x528128 (0x526cdc-0x526dfa is HudMtrTimer's, 0x528130 on HudDlgChat). Parts simGuiHudCommand_p2..p6 in
+  (onPreRender, mapKeys, unmapKeys, processEvent, onAdd, onRemove, pageCount, addCommand, removeCommand; p6 holds the static ctor/dtor).
+  21 written, 14 exact in the whole draft; issueOrder functional (eax/esi); hudSlot65, onActionEvent, onRender (1272 B) at stop rule; ctor
+  exact but owns the vtable (C30), hudSlot76 exact but its literals end mid-dword at 0x6df43b. New header simGuiHudCommand.h (W-039).
+  774 files, 56.166%, ALL CHECKS PASSED. Report recon/notes/reports/cmd_2026-11-26.md.

@@ -1779,3 +1779,16 @@ addr,name,confidence,evidence
 0x55959c,ChatScheduler::onDeleteNotify,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x559674,ChatScheduler::processEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x5596a4,censorString,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x526e00,SimGui::HudMtrCommand::HudMtrCommand,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x526f94,SimGui::HudMtrCommand::onAdd,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x526fac,SimGui::HudMtrCommand::onRemove,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x527250,SimGui::HudMtrCommand::onRender,20,"draft, not exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use"
+0x527794,SimGui::HudMtrCommand::onPreRender,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x5279e8,SimGui::HudMtrCommand::mapKeys,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x527aec,SimGui::HudMtrCommand::unmapKeys,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x527b10,SimGui::HudMtrCommand::processEvent,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x527b28,SimGui::HudMtrCommand::onActionEvent,20,"draft, not exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use"
+0x527c48,SimGui::HudMtrCommand::pageCount,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x527c7c,SimGui::HudMtrCommand::issueOrder,20,"draft, not exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use"
+0x527f58,SimGui::HudMtrCommand::addCommand,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x52802c,SimGui::HudMtrCommand::removeCommand,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use

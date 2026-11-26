@@ -598,6 +598,8 @@ addr,kind,confidence,evidence
 0x4de27c,call_target,0.9,call at 0x4ddde8
 0x4e1b58,call_target,0.9,call at 0x4e1e29
 0x4e269c,recon_reported,0.8,"GuiTextEdit constructor: calls TextEdit::TextEdit 0x5be7f0, stores vtable 0x6d797c, first function of the GuiTextEdit/GuiTextList file (previous is GuiSPHelpCtrl tail 0x4e2664)"
+0x4e350c,confirmed,1.0,@SimGui@GuiTextList@insertEntry$qqri
+0x4e39c8,confirmed,1.0,@SimGui@GuiTextList@removeEntry$qqri
 0x4e3b9c,recon_reported,0.8,"36 B function (two delete calls on [ebx+4], [ebx+8]) after the last GuiTextList vtable thunk 0x4e3b94, start of the next file"
 0x4eb4ac,call_target,0.9,call at 0x4ede1c
 0x4ebc54,call_target,0.9,call at 0x4f1ee2

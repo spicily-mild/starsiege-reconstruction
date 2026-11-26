@@ -787,3 +787,8 @@ recon/program/code/simGuiTextEdit_p4.cpp 4e3504
 recon/program/code/simGuiTextEdit_p5.cpp 4e39a8
 recon/program/code/simGuiTextEdit_p6.cpp 4e321c
 recon/program/code/simGuiTextEdit_p7.cpp 4e2e20
+recon/program/code/simGuiHudCommand_p2.cpp 527794
+recon/program/code/simGuiHudCommand_p3.cpp 5279e8
+recon/program/code/simGuiHudCommand_p4.cpp 526f94
+recon/program/code/simGuiHudCommand_p5.cpp 527c48
+recon/program/code/simGuiHudCommand_p6.cpp 527f58

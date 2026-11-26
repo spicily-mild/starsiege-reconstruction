@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 70th session: 769 files, 56.127%, ALL CHECKS PASSED; flyer_p6b in (twin 0x43760c = Flyer::onDeleteNotify, flyer_p.h pad fixed; Weapon.h char useAmmo, weaponArray_p1 at stop rule); 69th: chatrec p4, textedit 9 parts, fearGuiIRCActiveFormat in (C84, trap 21).)**
+**State (2026-11-26, 70th session: 774 files, 56.166%, ALL CHECKS PASSED; HudMtrCommand p2-p6 in (W-039); flyer_p6b in; Weapon.h char useAmmo (p1 at stop rule); 69th: chatrec p4, textedit, ActiveFormat.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,13 +7,13 @@ File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 768 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 16:32, 769 swapped files): PASS, identical outside .reloc
-- from source: 769 files: 1556070 B = 56.09% of game code, 219177 B = 52.33% of game data from source
-- status table: functions: functional 68, lib 701, matching 8949, unstarted 5203
-- status table: BYTES matching: 1557132 of 2774280 reconstructable (56.127%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 773 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-26 17:17, 774 swapped files): PASS, identical outside .reloc
+- from source: 774 files: 1557141 B = 56.13% of game code, 219177 B = 52.33% of game data from source
+- status table: functions: functional 68, lib 701, matching 8960, unstarted 5193
+- status table: BYTES matching: 1558208 of 2774280 reconstructable (56.166%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 245 functions, 64368 B; twins (same shape) 47 functions, 2292 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 268 functions, 69074 B; twins (same shape) 45 functions, 2250 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 166, same order as retail: 162
 <!-- figures:end -->
@@ -38,7 +38,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404de
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv` (no row = still queued: `work_coverage.py --reports`); waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle two passes in (4 parts, 1.9 KB of 19.4; its large functions wait on headers W-022/W-023, no third pass).
-   WeapDisplay (58th): onAdd in (p1); render 0x51fea8 waits on onRender slot 30 in simGuiHud.h. HudMtrDamage 4 of 6 in; Target, ScoreBoard whole. Chat+PopUp, Timer whole drafts: 6 register blockers. IntDamage p1/p2 in. **Next: Command ctors whole.** W-032 (cheap).
+   WeapDisplay (58th): onAdd in (p1); render 0x51fea8 waits on onRender slot 30 in simGuiHud.h. HudMtrDamage 4 of 6 in; Target, ScoreBoard whole. Chat+PopUp, Timer whole drafts: 6 register blockers. IntDamage p1/p2 in. Command: 5 parts in, whole file waits on onRender/hudSlot65/onActionEvent (blockers.csv). W-032 (cheap).
    Order (owner, 2026-11-24): the corrected queue (`class_queue.py`); "Redbook" = an AI file. GuiIRCListBox waits on onRender, ActionCoordinator's
    middle on a `VehicleCreateRequestEvent` ctor in `PlayerManager.h` (headers). Later or blocked: Herc float file 0x49c4c4-0x4a1bfc; TD block 0x4c5d2c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv`. From the waves: the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5). Vehicle manager reloads: find what puts

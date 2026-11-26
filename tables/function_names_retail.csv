@@ -4151,7 +4151,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e3440,72,,,,,,SimGui::GuiTextList#11
 0x4e3488,20,,,,,,SimGui::GuiTextList#14
 0x4e349c,104,,,,,,
-0x4e3504,152,,,,,,
+0x4e3504,8,,,,,,
+0x4e350c,0,,start:extra,,,,
 0x4e359c,148,,,,0x4e7ab8,callee of 0x50b0b0 [same-size],
 0x4e3630,128,,,,0x4e7b4c,callee of 0x54d70c [same-size],
 0x4e36b0,128,,,,0x4e7bcc,callee of 0x54ed64 [same-size],
@@ -4163,7 +4164,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e38c4,28,,,,0x4e7de0,gap [size 28/28],
 0x4e38e0,164,,,,0x4e7dfc,callee of 0x543b30 [same-size],
 0x4e3984,36,,,,,,SimGui::GuiTextList#61
-0x4e39a8,188,,start:status,,,,
+0x4e39a8,32,,start:status,,,,
+0x4e39c8,0,,start:extra,,,,
 0x4e3a64,48,,,,,,
 0x4e3a94,28,,,,,,
 0x4e3ab0,156,,,,0x4e7fcc,callee of 0x4e7bcc [same-size],
@@ -5713,7 +5715,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x527f58,212,,,,,,
 0x52802c,120,,,,,,
 0x5280a4,32,,,,,,
-0x5280c4,36,,,,,,
+0x5280c4,32,,,,,,
+0x5280e4,4,,start:status,,,,
 0x5280e8,8,,,,,,
 0x5280f0,8,,,,,,
 0x5280f8,8,,,,,,
