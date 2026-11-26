@@ -149,7 +149,7 @@ bool SimCameraOrbit::processEvent(const SimEvent *event)
          if (active)
          {
             if (bool(sae))
-               soundAnimUnregister(manager->findObject(1), this, (SimActionMap *)sae);
+               ((SimActionHandler *)manager->findObject(1))->pop(this, (SimActionMap *)sae)   /* was soundAnimUnregister */;
             active = false;
             HudManager *hud = hudSub5093b8();
             hud->setStatusVisible(0, false);
@@ -439,7 +439,7 @@ void SimCameraOrbit::loadSae()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
    sceneOf(manager)->unk88 = 1;
 }

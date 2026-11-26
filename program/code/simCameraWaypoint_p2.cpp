@@ -71,7 +71,7 @@ void SimCameraSpline::loadSae()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
 }
 
@@ -81,7 +81,7 @@ void SimCameraSpline::unloadSae()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimUnregister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->pop(this, (SimActionMap *)sae)   /* was soundAnimUnregister */;
    }
 }
 

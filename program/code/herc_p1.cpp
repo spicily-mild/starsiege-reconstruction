@@ -337,7 +337,7 @@ bool Herc::onSimCameraQuery(SimCameraQuery *q)
    return true;
 }
 
-extern void soundAnimRegister(SimObject *snd, Herc *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)
+// was: extern void soundAnimRegister(SimObject *snd, Herc *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
 // 0x49c2e0 (vtable slot 66, retail name Vehicle::loadSoundAnimEvents): load the Herc.sae events and register them
 void Herc::loadSoundAnimEvents()
@@ -349,7 +349,7 @@ void Herc::loadSoundAnimEvents()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
       sceneOf(manager)->unk88 = 0;

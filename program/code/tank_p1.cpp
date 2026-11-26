@@ -27,6 +27,7 @@
 // WeaponArrayMountEvent reference descriptors the delinker finds twice in retail (@$xt$9SimObject, @$bdele$qpv): needs communal pins.
 #include "tank_p.h"
 #include <string.h>
+#include "simAction.h"   // SimActionHandler::push/pop 0x58b24c/0x58b2f8
 
 // 0x42ea54: the vehicle definition with this id (the global list, entries compared at +4); 0 when absent
 VehicleDef *Tank::findDef(int id)
@@ -726,7 +727,7 @@ bool Tank::onSimCameraQuery(SimCameraQuery *q)
    return true;
 }
 
-extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)
+// was: extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 
 // 0x43080c (vtable slot 66, retail name Vehicle::loadSoundAnimEvents; a start the function list misses): the same code as Herc's
 void Tank::loadSoundAnimEvents()
@@ -738,7 +739,7 @@ void Tank::loadSoundAnimEvents()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
       sceneOf(manager)->unk88 = 0;

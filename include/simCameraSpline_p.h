@@ -49,8 +49,8 @@ public:
    void dump();   // declared only: keeps the vtable out of this file
 };
 
-extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as in herc_p1.cpp)
-extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)
+// was: extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as in herc_p1.cpp)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
+// was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 struct SceneState { char pad[0x88]; int unk88; };
 extern SceneState *sceneOf(SimManager *m);                          // 0x45920c (GUESS 0.2)
 extern void cameraFill(SceneState *scene, float *unk04);            // 0x45aabc (GUESS 0.2)

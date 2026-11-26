@@ -19,6 +19,7 @@
 #include "simCameraEasy_p.h"
 #include "simGuiTSCtrl.h"
 #include <string.h>
+#include "simAction.h"   // SimActionHandler::push/pop 0x58b24c/0x58b2f8
 
 // 0x4090f8 (GUESS name 0.3): loads camera.sae and registers it with the manager's object 1 (as the orbit's loadSae 0x406bf4)
 void SimCameraEasy::loadSae()
@@ -35,7 +36,7 @@ void SimCameraEasy::loadSae()
       if (bool(sae))
       {
          SimManager *m = manager;
-         soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+         ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
       }
    }
 }
@@ -46,7 +47,7 @@ void SimCameraEasy::unloadSae()
    if (bool(sae))
    {
       SimManager *m = manager;
-      soundAnimUnregister(m->findObject(1), this, (SimActionMap *)sae);
+      ((SimActionHandler *)m->findObject(1))->pop(this, (SimActionMap *)sae)   /* was soundAnimUnregister */;
    }
 }
 

@@ -87,8 +87,8 @@ class HudManager { public: void setStatusVisible(int index, bool visible); };   
 extern bool hudExtra;                             // 0x74d85c
 extern bool recordOnly;                           // 0x6b7324 (GUESS name 0.2: the recorded-playback mode of the camera stream)
 extern bool observerView;                         // 0x6b76b8 (GUESS name 0.2: a console/option flag; nextTarget tests it)
-extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as simCameraSpline_p.h)
-extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)
+// was: extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as simCameraSpline_p.h)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
+// was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 float tmatHeading(TMat3F *tm);                    // 0x4793e0 (as tank_p.h)
 class Vehicle;
 // the player manager (object 0x27c: retail RTTI PlayerPacketStreamClient, base SimObject, as esNavMarker_p.h) and the object 0x273 (PlayerManager); only what the camera reads
