@@ -77,7 +77,7 @@ public:
    char  loadName[0x20];                 // +0xac
    float pad_cc;                         // +0xcc
    float reloadTime;                     // +0xd0 (GUESS)
-   bool  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0)
+   char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
    bool  hasCooldown;                    // +0xd5
    bool  flagD6;                         // +0xd6
    bool  flagD7;                         // +0xd7
