@@ -753,11 +753,15 @@ recon/program/code/simGuiCombo_p8.cpp 4dca3c
 recon/program/code/simGuiCombo_p4.cpp 4dcae4
 recon/program/code/simGuiHudBase_p1.cpp 50c174
 recon/program/code/simGuiHudBase_p2.cpp 50c484
+recon/program/code/simGuiHudBase_p3.cpp 50c4e8
 recon/program/code/simGuiHudBase_p4.cpp 50c528
 recon/program/code/simGuiHudBase_p5.cpp 50c7dc
+recon/program/code/simGuiHudBase_p6b.cpp 50ca4c
 recon/program/code/simGuiHudBase_p6a.cpp 50c9f8
 recon/program/code/simGuiHudBase_p6c.cpp 50ca78
+recon/program/code/simGuiHudBase_p6d.cpp 50cb48
 recon/program/code/simGuiHudBase_p6e.cpp 50cb70
+recon/program/code/simGuiHudBase_p6f.cpp 50cbe4
 recon/program/code/simGuiHudBase_p6g.cpp 50ccac
 recon/program/code/simGuiHudBase_m1.cpp 50dc80
 recon/program/code/simGuiHudBase_m2.cpp 50e29c

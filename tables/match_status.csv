@@ -5250,7 +5250,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x50c378,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,268,unstarted,,0,,,0
 0x50c484,SimGui::HudBaseCtrl::onRemove,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,36,matching,100.0,0,,integration-relink,0
 0x50c4a8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,64,matching,100.0,0,,integration-relink,0
-0x50c4e8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,64,unstarted,,0,,,0
+0x50c4e8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,64,matching,100.0,0,,integration-relink,0
 0x50c528,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,128,matching,100.0,0,,integration-relink,0
 0x50c5a8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,52,matching,100.0,0,,integration-relink,0
 0x50c5dc,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,292,matching,100.0,0,,integration-relink,0
@@ -5271,12 +5271,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x50c960,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,8,unstarted,,0,,,0
 0x50c968,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,144,unstarted,,0,,,0
 0x50c9f8,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,84,matching,100.0,0,,integration-relink,0
-0x50ca4c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,44,unstarted,,0,,,0
+0x50ca4c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,44,matching,100.0,0,,integration-relink,0
 0x50ca78,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,208,matching,100.0,0,,integration-relink,0
-0x50cb48,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,40,unstarted,,0,,,0
+0x50cb48,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,40,matching,100.0,0,,integration-relink,0
 0x50cb70,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,60,matching,100.0,0,,integration-relink,0
 0x50cbac,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,56,matching,100.0,0,,integration-relink,0
-0x50cbe4,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,200,unstarted,,0,,,0
+0x50cbe4,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,200,matching,100.0,0,,integration-relink,0
 0x50ccac,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,196,matching,100.0,0,,integration-relink,0
 0x50cd70,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,204,matching,100.0,0,,integration-relink,0
 0x50ce3c,,class:SimGui::HudBaseCtrl+SimGui::HudSimpleText+SimGui::HudMapView,332,matching,100.0,0,,integration-relink,0

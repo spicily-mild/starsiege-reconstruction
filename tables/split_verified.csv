@@ -334,13 +334,17 @@ recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abb
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1
 recon/program/code/simGuiHudBase_p1.cpp,simGuiHudBase_p1.obj,0x50c174,0x50c378,,,1
 recon/program/code/simGuiHudBase_p2.cpp,simGuiHudBase_p2.obj,0x50c484,0x50c4e8,,,1
+recon/program/code/simGuiHudBase_p3.cpp,simGuiHudBase_p3.obj,0x50c4e8,0x50c528,,,1
 recon/program/code/simGuiHudBase_p4.cpp,simGuiHudBase_p4.obj,0x50c528,0x50c780,,,1
 recon/twins/int/code/ActiveCtrl_50c780.cpp,ActiveCtrl_50c780.obj,0x50c780,0x50c7dc,,,1
 recon/program/code/simGuiHudBase_p5.cpp,simGuiHudBase_p5.obj,0x50c7dc,0x50c8bc,,,1
 recon/twins/int/code/TextEdit_50c8bc.cpp,TextEdit_50c8bc.obj,0x50c8bc,0x50c920,,,1
 recon/program/code/simGuiHudBase_p6a.cpp,simGuiHudBase_p6a.obj,0x50c9f8,0x50ca4c,,,1
+recon/program/code/simGuiHudBase_p6b.cpp,simGuiHudBase_p6b.obj,0x50ca4c,0x50ca78,,,1
 recon/program/code/simGuiHudBase_p6c.cpp,simGuiHudBase_p6c.obj,0x50ca78,0x50cb48,,,1
+recon/program/code/simGuiHudBase_p6d.cpp,simGuiHudBase_p6d.obj,0x50cb48,0x50cb70,,,1
 recon/program/code/simGuiHudBase_p6e.cpp,simGuiHudBase_p6e.obj,0x50cb70,0x50cbe4,,,1
+recon/program/code/simGuiHudBase_p6f.cpp,simGuiHudBase_p6f.obj,0x50cbe4,0x50ccac,,,1
 recon/program/code/simGuiHudBase_p6g.cpp,simGuiHudBase_p6g.obj,0x50ccac,0x50d160,,,1
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
 recon/program/code/simGuiHudBase_m1.cpp,simGuiHudBase_m1.obj,0x50dc80,0x50dce8,,,1

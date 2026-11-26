@@ -5090,3 +5090,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   past read (0x5129b8-0x512a86) because the delinker byte-matched the unreferenced communal VectorPtr<void*>::front (`call begin; ret`)
   onto retail's HudMapView::inspectRead/Write thunks 0x512a78/0x512a80. Fix: the two thunks written into m7 (3 functions, all EXACT).
   748 files, 55.868%, ALL CHECKS PASSED. Trap 20 in HANDOFF_MATCHING §8 (no tool guard built).
+- 2026-11-26 (66th): hudbase p3, p6b, p6d, p6f in (752 files, 55.881%, ALL CHECKS PASSED, first try). simGuiHud.h: hudSlot64(bool) in
+  HudBaseCtrl/HudMtrCtrl/HudMtrSelectPopUp (HudManager::setMode passes newMode == 1), dragStart/dragScale for padBase1d4, and the whole
+  HudSimpleText moved in (from simGuiHud2.h and hudBase_p.h) with its RTTI-named HudSimpleText::ResourceSet (28 B). hudManager_p.h's
+  HudStatusWin was HudSimpleText (ctor 0x50c968): removed; setStatusText takes const char *. W-036 resolved; 8 placeholder rows; blocker
+  row hudSlot64 removed. Drafts hudManager/simGuiHudBase/simGuiHud2/Chat/IntDamage/MtrCtrl compile.
