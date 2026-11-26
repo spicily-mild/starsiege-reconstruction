@@ -1,0 +1,42 @@
+@@ old
+   if (list->size() <= 10)
+      cmdPage = 0;
+   if (key != 10)
+   {
+      int idx = cmdPage * 9 + key;
+      if (list->size() <= idx)
+         return false;
+@@ A
+   int n = list->size();
+   if (n <= 10)
+      cmdPage = 0;
+   if (key != 10)
+   {
+      int idx = cmdPage * 9 + key;
+      if (n <= idx)
+         return false;
+@@ B
+   if (list->size() <= 10)
+      cmdPage = 0;
+   if (key != 10)
+   {
+      int idx = cmdPage * 9 + key;
+      if (idx >= list->size())
+         return false;
+@@ C
+   if (list->size() < 11)
+      cmdPage = 0;
+   if (key != 10)
+   {
+      int idx = key + cmdPage * 9;
+      if (list->size() <= idx)
+         return false;
+@@ D
+   int n = list->size();
+   if (n <= 10)
+      cmdPage = 0;
+   if (key != 10)
+   {
+      int idx = cmdPage * 9 + key;
+      if (idx >= n)
+         return false;

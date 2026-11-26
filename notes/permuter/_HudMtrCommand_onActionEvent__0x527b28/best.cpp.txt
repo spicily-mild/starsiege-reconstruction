@@ -1,0 +1,36 @@
+{
+   if (ev->action != 0x7a193)
+      return false;
+   if (hudFlag1c8)
+      return false;
+   Vector<HudCmdEntry> *list = cmdAll ? &cmdListAll : &cmdListSel;
+   int key = (int) ev->fValue;
+   if (list->size() > 10 && key == 9)
+   {
+      cmdPage++;
+      if (pageCount(cmdAll) <= cmdPage)
+         cmdPage = 0;
+      return true;
+   }
+   else
+   {
+      if (list->size() <= 10)
+         cmdPage = 0;
+      if (key != 10)
+      {
+         int idx = cmdPage * 9 + key;
+         if (idx >= list->size())
+            return false;
+         issueOrder(&(*list)[idx]);
+      }
+      Console->setBoolVariable("$Client::InCommandMenu", false);
+      cmdSel[0] = false;
+      cmdSel[1] = false;
+      cmdSel[2] = false;
+      cmdOpen = false;
+      unmapKeys();
+      hudSlot65(hudMode);
+      hudSlot63(hudScale);
+      return true;
+   }
+}

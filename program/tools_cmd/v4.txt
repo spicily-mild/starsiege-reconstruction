@@ -1,0 +1,14 @@
+@@ old
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      RectI r(offset.x + 1,
+@@ A
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      GFXFont *font;
+      RectI r(offset.x + 1,
+@@ B
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      GFXFont *font = resourceSets[hudMode].res0;
+      RectI r(offset.x + 1,

@@ -1,0 +1,23 @@
+@@ old
+   SimObject *t604 = reinterpret_cast<SimObject *>(vehicle()->unk604);
+   SimNetObject *tobj = dynamic_cast<SimNetObject *>(t604);
+   Console->setIntVariable("$Order::Target", tobj ? tobj->getNetIndex() : -1);
+   SimContainer *root = dynamic_cast<SimContainer *>(manager->findObject(7));
+@@ A
+   SimContainer *root;
+   SimObject *t604 = reinterpret_cast<SimObject *>(vehicle()->unk604);
+   SimNetObject *tobj = dynamic_cast<SimNetObject *>(t604);
+   Console->setIntVariable("$Order::Target", tobj ? tobj->getNetIndex() : -1);
+   root = dynamic_cast<SimContainer *>(manager->findObject(7));
+@@ B
+   SimObject *t604 = reinterpret_cast<SimObject *>(vehicle()->unk604);
+   SimNetObject *tobj = dynamic_cast<SimNetObject *>(t604);
+   Console->setIntVariable("$Order::Target", tobj ? tobj->getNetIndex() : -1);
+   SimObject *r7 = manager->findObject(7);
+   SimContainer *root = dynamic_cast<SimContainer *>(r7);
+@@ C
+   SimNetObject *tobj;
+   SimObject *t604 = reinterpret_cast<SimObject *>(vehicle()->unk604);
+   tobj = dynamic_cast<SimNetObject *>(t604);
+   Console->setIntVariable("$Order::Target", tobj ? tobj->getNetIndex() : -1);
+   SimContainer *root = dynamic_cast<SimContainer *>(manager->findObject(7));

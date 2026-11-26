@@ -1,0 +1,60 @@
+@@ old
+   HudMtrCtrl::onRender(sfc, offset, updateRect);
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      RectI r(offset.x + 1, offset.y + 1, offset.x + extent.x - 2, offset.y + extent.y - 2);
+      sfc->setHazeSource(GFX_HAZE_NONE);
+      sfc->setShadeSource(GFX_SHADE_NONE);
+      sfc->setFillMode(GFX_FILL_CONSTANT);
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      if (mtrState & 2)
+         sfc->drawRect2d_f(&r, 0xf7);
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+      GFXFont *font = resourceSets[hudMode].res0;
+@@ A
+   GFXFont *font;
+   HudMtrCtrl::onRender(sfc, offset, updateRect);
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      RectI r(offset.x + 1, offset.y + 1, offset.x + extent.x - 2, offset.y + extent.y - 2);
+      sfc->setHazeSource(GFX_HAZE_NONE);
+      sfc->setShadeSource(GFX_SHADE_NONE);
+      sfc->setFillMode(GFX_FILL_CONSTANT);
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      if (mtrState & 2)
+         sfc->drawRect2d_f(&r, 0xf7);
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+      font = resourceSets[hudMode].res0;
+@@ B
+   HudMtrCtrl::onRender(sfc, offset, updateRect);
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      GFXFont *font;
+      RectI r(offset.x + 1, offset.y + 1, offset.x + extent.x - 2, offset.y + extent.y - 2);
+      sfc->setHazeSource(GFX_HAZE_NONE);
+      sfc->setShadeSource(GFX_SHADE_NONE);
+      sfc->setFillMode(GFX_FILL_CONSTANT);
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      if (mtrState & 2)
+         sfc->drawRect2d_f(&r, 0xf7);
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+      font = resourceSets[hudMode].res0;
+@@ C
+   int i;
+   GFXFont *font;
+   HudMtrCtrl::onRender(sfc, offset, updateRect);
+   if (mtrFlag1e8 && (cmdOpen || hudFlag1c8))
+   {
+      RectI r(offset.x + 1, offset.y + 1, offset.x + extent.x - 2, offset.y + extent.y - 2);
+      sfc->setHazeSource(GFX_HAZE_NONE);
+      sfc->setShadeSource(GFX_SHADE_NONE);
+      sfc->setFillMode(GFX_FILL_CONSTANT);
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      if (mtrState & 2)
+         sfc->drawRect2d_f(&r, 0xf7);
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+      font = resourceSets[hudMode].res0;

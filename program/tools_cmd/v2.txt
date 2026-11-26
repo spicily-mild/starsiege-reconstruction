@@ -1,0 +1,13 @@
+@@ old
+         extent.y += (resourceSets[hudMode].res0->getHeight() + cc[hudMode].pad.y) * sel + cc[hudMode].pad.y;
+@@ V1
+         extent.y += cc[hudMode].pad.y + (resourceSets[hudMode].res0->getHeight() + cc[hudMode].pad.y) * sel;
+@@ V2
+         extent.y += sel * (resourceSets[hudMode].res0->getHeight() + cc[hudMode].pad.y) + cc[hudMode].pad.y;
+@@ V3
+         extent.y += (cc[hudMode].pad.y + resourceSets[hudMode].res0->getHeight()) * sel + cc[hudMode].pad.y;
+@@ V4
+         extent.y = (resourceSets[hudMode].res0->getHeight() + cc[hudMode].pad.y) * sel + cc[hudMode].pad.y + extent.y;
+@@ V5
+         extent.y += (resourceSets[hudMode].res0->getHeight() + cc[hudMode].pad.y) * sel;
+         extent.y += cc[hudMode].pad.y;

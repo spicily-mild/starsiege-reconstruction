@@ -1,0 +1,6 @@
+start _HudMtrCommand_onActionEvent__0x527b28: exact False, same size False, -S 98.3%, raw 86.7%
+round 1: 25 candidates
+  better: swap_cmp  exact False same size False -S 99.4 raw 87.9
+round 2: 69 candidates
+round 3: 66 candidates
+best: swap_cmp -> exact False same size False -S 99.4 raw 87.9 (start -S 98.3 raw 86.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_HudMtrCommand_onActionEvent__0x527b28/best.cpp.txt

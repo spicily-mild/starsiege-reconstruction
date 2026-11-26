@@ -1,0 +1,9 @@
+@@ old
+      GFXFont *font = resourceSets[hudMode].res0;
+@@ A
+      register GFXFont *font = resourceSets[hudMode].res0;
+@@ B
+      GFXFont *font = (GFXFont *) resourceSets[hudMode].res0;
+@@ C
+      GFXFont &fr = *resourceSets[hudMode].res0;
+      GFXFont *font = &fr;
