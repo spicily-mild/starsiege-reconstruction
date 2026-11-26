@@ -1,9 +1,9 @@
 // Reconstruction (partial file p1 of the HUD command menu, HudMtrCommand). Retail 1.000 0x527748-0x527794 (slots 71 and 73).
 // The rest of the class (constructor 0x526e00, onRender 0x527250 1272 B, ...) is not written yet: it uses _DATA statics and strings of the shared zone.
-// Names are GUESSES, see simGuiHud2.h.
+// Names are GUESSES, see simGuiHudCommand.h.
 #include <g_surfac.h>
 #include <g_font.h>
-#include "simGuiHud2.h"
+#include "simGuiHudCommand.h"   // was simGuiHud2.h (its two-virtual stub; W-039 resolved 2026-11-26)
 #include "simTagDictionary.h"
 
 namespace SimGui

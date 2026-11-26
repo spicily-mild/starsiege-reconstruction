@@ -134,18 +134,9 @@ public:
    SimObject *nextChild(Control::iterator *it); // 0x526708 (GUESS 0.3)
 };
 
-// ---- HudMtrCommand (retail 748 B = 0x2ec, base HudMtrCtrl, vtable 0x6df530, 82 slots, ctor 0x526e00) ----
-// The command-menu HUD ("$Client::InCommandMenu", "$Order::..." variables, orders sent per key). Only the virtuals written so far are declared;
-// the members are not decoded yet (the file keeps its flags in _DATA statics 0x6df3a8-0x6df3b1 and reads three globals at 0x74c2d0-0x74c2d8).
-class HudMtrCommand : public HudMtrCtrl
-{
-private:
-   typedef HudMtrCtrl Parent;
-public:
-   DECLARE_PERSISTENT(HudMtrCommand);   // getClass 0x4c5d24 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
-   virtual void hudSlot71(int);
-   virtual int hudSlot73();
-};
+// ---- HudMtrCommand: moved to its own header simGuiHudCommand.h (2026-11-26, 70th; W-039). Was a two-virtual stub here (hudSlot71/73 only);
+// the full class (members 0x298..0x2e8, 21 functions) came from the cmd class run, which could not edit this header. Like simGuiHudRadar.h,
+// the meter keeps a private header: it needs vehicle_p.h and simAction.h, which the other users of this header must not pull in (C38).
 
 // ---- HUD dialogs (HudDlgChat 696 B, HudDlgScoreBoard 644 B, HudDlgPrefPopUp 744 B; base HudTitleWin 640 B < HudSimpleText 632 B < HudBaseCtrl) ----
 // The two bases live in other files (HudSimpleText ctor 0x50ad94..., HudTitleWin::onAdd 0x50ca4c, slot 65 0x50ae00); only what the dialogs use is

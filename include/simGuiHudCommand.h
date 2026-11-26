@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
-// Reconstruction (retail 1.000), Starsiege-only. Private header of simGuiHudCommand.cpp (nothing else includes it): SimGui::HudMtrCommand, the
-// command menu of the HUD. It replaces the two-virtual stub of recon/include/simGuiHud2.h (that header could not be edited in the class run `cmd`,
-// 2026-11-26; the lead merges this class into it: see the "Header requests" of recon/notes/reports/cmd_2026-11-26.md). Names are GUESSES (0.2-0.3).
+// Reconstruction (retail 1.000), Starsiege-only. Private header of simGuiHudCommand.cpp and its parts: SimGui::HudMtrCommand, the
+// command menu of the HUD. It replaced the two-virtual stub of recon/include/simGuiHud2.h (the class run `cmd`, 2026-11-26, could not edit that header;
+// the lead removed the stub there and moved p1 here the same day instead of merging: W-039). Names are GUESSES (0.2-0.3).
 //
 // Layout evidence (retail RTTI SimGui::HudMtrCommand 748 B = 0x2ec, base HudMtrCtrl 664 B = 0x298; ctor 0x526e00, vtable 0x6df530, 82 slots):
 //   0x298  HudCmdConsts cc[2]  two blocks of six ints (0x18 B; the constructor 0x526e00 fills 0x298..0x2c0 for the two HUD size modes; slot 65
