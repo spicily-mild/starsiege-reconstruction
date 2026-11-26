@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 70th session: 769 files, 56.127%, ALL CHECKS PASSED; flyer_p6b in (twin 0x43760c = Flyer::onDeleteNotify, flyer_p.h pad fixed); 69th: chatrec p4, textedit 9 parts, fearGuiIRCActiveFormat in (C84, trap 21).)**
+**State (2026-11-26, 70th session: 769 files, 56.127%, ALL CHECKS PASSED; flyer_p6b in (twin 0x43760c = Flyer::onDeleteNotify, flyer_p.h pad fixed; Weapon.h char useAmmo, weaponArray_p1 at stop rule); 69th: chatrec p4, textedit 9 parts, fearGuiIRCActiveFormat in (C84, trap 21).)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** wave b leftovers (LOG 65th): combo p5 blocked (blockers.csv); chatrec p4 IN (69th). 64th run: textedit and ircconn ActiveFormat IN (69th; TextList_g stand-ins left in joinDelegate_p.h, vehCustController_p.h), weaparr Weapon.h requests; then item 0, item 1. FearPlugin: 5 parts in; consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021..W-023 (headers). A multi-agent run only on the owner's words in that session.
+**START HERE:** wave b leftovers (LOG 65th): combo p5 blocked (blockers.csv); chatrec p4 IN (69th). 64th run: textedit and ircconn ActiveFormat IN (69th; TextList_g stand-ins left in joinDelegate_p.h, vehCustController_p.h), weaparr: rest of the Weapon.h request (report); then item 0, item 1. FearPlugin: 5 parts in; consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021..W-023 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

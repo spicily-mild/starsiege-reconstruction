@@ -5152,3 +5152,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (vtable Flyer#18): rewritten on flyer_p.h as `notifyCE4.onDeleteNotify(obj); Vehicle::onDeleteNotify(obj);` (stand-ins SelectionSet,
   ObjectList::removeStable, VehicleBase::onDeleteNotify: placeholder_names.csv 3 rows; two_names_plan item 8 resolved). flyer_p.h: padCE8
   sized from sizeof(FlyerTrack) (flagD68 and later were 0x30 B too far; nothing swapped used them). 769 files, 56.127%, ALL CHECKS PASSED, first try.
+- 2026-11-26 (70th): weaparr Weapon.h request, first item: WeaponData::useAmmo is `char` (retail movsx at 0x498420/0x498464/0x498768; was
+  bool); gate PASS, figures unchanged. weaponArray_p1 now uses the header's inline Weapon::usesReactor(); at its stop rule (3 rounds,
+  18 spellings: Borland gives sete/setb where retail has `cmp ecx,1; sbb; neg`; best 88.9%/91.7%; blockers.csv row). vehicle_p.h's
+  own copy of the field (line 107) still says bool. Other items of the request (muzzle array +0x148, pendingSpeed, fireDelayed,
+  renderQuery, Sfx names) not done: p12 fireDelayed waits on register allocation anyway.
