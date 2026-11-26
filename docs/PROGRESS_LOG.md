@@ -5140,3 +5140,11 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (69th): chatrec p4 (GuiChatController::onClientRemoved 0x4f5b34, 72 B) in: waitRoomDelegate_p.h's placeholder PageA_g renamed
   SimGui::GuiChatController (light declaration, typedef kept; m4f5b7c/m4f59f0/m4f5b34 -> onClientChanged/onClientAdded/onClientRemoved, names
   GUESSES 0.3 from guiChatRecieve_p.h); placeholder_names.csv row. 758 files, 55.970%, ALL CHECKS PASSED, first try.
+- 2026-11-26 (69th): textedit 9 parts in (one sonnet matcher, 23 tool uses, 102k tokens; re-checked by the lead's gate): TextList_g,
+  TextListBFR_g, TextList2_g, J11TextBase2, IRCList_dc methods renamed to SimGui::GuiTextList in 6 headers + 5 twins + fearGuiIRCConnect
+  (getSelected -> getSelectedIndex, addEntryTag -> addEntry(int)); guiIRCListBox.h vfunc_68(Entry &); placeholder_names.csv 6 rows.
+  Left: TextList_g stand-ins in joinDelegate_p.h (mixes GuiComboTextList 0x4dc048/0x4dc074) and vehCustController_p.h (unswapped mains).
+- 2026-11-26 (69th): fearGuiIRCActiveFormat.cpp 0x4c28e0 in. The "+104 B" was the type descriptor 0x4c2b8c: getHeight 0x4c2bf4 is
+  GuiTextFormat's, inline in its class body (quirk C84); GuiTextFormat's destructor undeclared (implicit: no vptr stores, 37 B); the local
+  GuiTextFormat declares its overrides read/write/inspectRead/inspectWrite/onRender (else the delinker names the overrides with the base's
+  names: HANDOFF_MATCHING §8 trap 21). No pin needed. 768 files, 56.124%, ALL CHECKS PASSED.

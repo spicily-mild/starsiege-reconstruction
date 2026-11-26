@@ -719,6 +719,7 @@ recon/program/code/simCameraEasy_p1.cpp 40898c
 recon/program/code/simGuiHudIntDamage_p1.cpp 524c48 6ded90
 recon/program/code/simGuiHudIntDamage_p2.cpp 525a68
 recon/program/code/fearGuiIRCConnect.cpp 4c17ec 6cdce8
+recon/program/code/fearGuiIRCActiveFormat.cpp 4c28e0 6ce204
 recon/program/code/fearGuiIRCHelp.cpp 4c1d3c 6cdf68
 recon/program/code/simGuiTicker_p8.cpp 4e01d8
 recon/program/code/fearPlugin_p1.cpp 4aedb4 6c9a74
@@ -776,3 +777,12 @@ recon/program/code/netStats_p2.cpp 401968   # netstats class run 2026-11-26 (wav
 recon/program/code/netStats_p3.cpp 401e4c   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
 recon/program/code/netStats_p4.cpp 4022d4 6b4945   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
 recon/program/code/netStats_p6.cpp 4023c0 6b4ad4   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/simGuiTextEdit_p0a.cpp 4e270c
+recon/program/code/simGuiTextEdit_p0b.cpp 4e2ae0
+recon/program/code/simGuiTextEdit_p1.cpp 4e2d84
+recon/program/code/simGuiTextEdit_p2.cpp 4e2fb0
+recon/program/code/simGuiTextEdit_p3.cpp 4e32c0
+recon/program/code/simGuiTextEdit_p4.cpp 4e3504
+recon/program/code/simGuiTextEdit_p5.cpp 4e39a8
+recon/program/code/simGuiTextEdit_p6.cpp 4e321c
+recon/program/code/simGuiTextEdit_p7.cpp 4e2e20

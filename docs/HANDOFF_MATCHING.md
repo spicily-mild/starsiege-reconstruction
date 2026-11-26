@@ -156,6 +156,13 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     first" names one that the file has no use for. Fix used: write the neighbour functions into the part (they were real code anyway);
     a tool guard (reject a match whose fixup lands on a named non-communal function) is not built.
 
+21. **A missing override in a local class declaration renames a retail function** (2026-11-26, fearGuiIRCActiveFormat). A TU that
+    re-declares a base class locally (here GuiTextFormat, whose code is in another file) emits that class's vtable communal; every slot
+    it does not override points at the base's function, and the delinker then exports the BASE's name at retail's override address, so
+    an unswapped caller of the base (`call TextFormat::onRender`) is linked to the override: a 4-byte call fixup differs in code that is
+    not ours. Sign: a few bytes outside .reloc in an unswapped block, at `call` operands. Fix: compare the class's retail vtable with its
+    base's slot by slot (rtti_classes_retail.csv gives both) and declare every overridden slot (here read, write, inspectRead,
+    inspectWrite, onRender, getHeight).
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
 `recon/` exists as its own local git repo (no remote).
