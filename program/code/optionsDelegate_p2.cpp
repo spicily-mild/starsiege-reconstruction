@@ -12,7 +12,7 @@ void OptionsDelegate::loadSoundSystems()
    static int queryIds[4] = { 1, 2, 3, 4 };
    static int nameTags[4] = { 0x1fd8d, 0x1fd8e, 0x1fd8f, 0x1fd90 };
    Control *combo = canvas->getContentControl()->findControlWithTag(0x1fd8c);
-   TextList_g *list = ((ComboBox_g *) combo)->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) combo)->getArrayCtrl();
    list->addEntry(SimTagDictionary::getString(manager, 0x1fc21));
    Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    bool wasOpen = false;
@@ -36,7 +36,7 @@ void OptionsDelegate::loadSoundSystems()
    if (index <= -1)
       index = 0;
    list->setSelected(index);
-   ((ComboBox_g *) combo)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) combo)->updateFromArrayCtrl();
    Console->setVariable("$pref::soundSystem", list->getSelectedText());
 }
 
@@ -46,7 +46,7 @@ void OptionsDelegate::saveSoundSystem()
    static int nameTags[4] = { 0x1fd8d, 0x1fd8e, 0x1fd8f, 0x1fd90 };
    static const char *prefs[4] = { "$pref::useDSound", "$pref::useDSound3D", "$pref::useAureal3D", "$pref::useLive3D" };
    int i;
-   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
    Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    if (sound)
    {
@@ -75,9 +75,9 @@ void OptionsDelegate::saveSoundSystem()
 void OptionsDelegate::loadResolutions()
 {
    char buf[256];
-   TextList_g *deviceList = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
+   TextList_g *deviceList = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
    Control *resCtrl = canvas->getContentControl()->findControlWithTag(0x1fc80);
-   TextList_g *resList = ((ComboBox_g *) resCtrl)->getArrayCtrl();
+   TextList_g *resList = ((SimGui::GuiComboBox *) resCtrl)->getArrayCtrl();
    resList->clear();
    if (deviceList->getSelectedText())
    {
@@ -104,7 +104,7 @@ void OptionsDelegate::loadResolutions()
    if (index == -1)
       index = resList->findEntry("640x480");
    resList->setSelected(index);
-   ((ComboBox_g *) resCtrl)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) resCtrl)->updateFromArrayCtrl();
 }
 
 };

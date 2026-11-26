@@ -9,7 +9,7 @@ namespace SimGui
 // 0x53a164
 void OptionsDelegate::on3DCardChanged()
 {
-   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1ff52))->getArrayCtrl()->getSelectedText();
+   const char *name = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1ff52))->getArrayCtrl()->getSelectedText();
    if (name)
       apply3DCard(name);
 }

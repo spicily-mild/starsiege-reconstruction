@@ -360,7 +360,7 @@ void JoinDelegate::setupConnectionCombo()
 {
    char unused[256];
    Control *content = canvas->getContentControl();
-   ComboBox_g *combo = (ComboBox_g *) content->findControlWithTag(0x230f1);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) content->findControlWithTag(0x230f1);
    TextList_g *list = combo->getArrayCtrl();
    ESCSDelegate *cDel = (ESCSDelegate *) manager->findObject("cDel");
    if (cDel->findTransport("IP"))
@@ -388,7 +388,7 @@ void JoinDelegate::showList(bool useKind, int newKind)
    int oldKind = kind;
    if (!useKind)
    {
-      ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1);
+      SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x230f1);
       TextList_g *list = combo->getArrayCtrl();
       kind = 4;
       if (list->getSelected() < 0)
@@ -633,7 +633,7 @@ bool JoinDelegate::checkSelected()
       case 1:
       case 2:
       {
-         ComboBox_g *combo = (ComboBox_g *) content->findControlWithTag(0x230f1);
+         SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) content->findControlWithTag(0x230f1);
          TextList_g *list = combo->getArrayCtrl();
          port = 1;
          if (kind == 1)
@@ -784,7 +784,7 @@ void JoinDelegate::onGameInfo(ESCSDelegate::GameInfo *gi)
 // 0x53780c
 void JoinDelegate::saveConnectionType()
 {
-   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x230f1))->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x230f1))->getArrayCtrl();
    Console->setVariable("$client::ConnectionType", list->getSelectedText());
 }
 

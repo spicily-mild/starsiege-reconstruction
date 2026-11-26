@@ -44,11 +44,16 @@ struct TextList_g
    void setSelected(int index);            // 0x4e3838
    const char *getSelectedText();          // 0x4e388c
 };
-struct ComboBox_g
+namespace SimGui
 {
+class GuiComboBox
+{
+   // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (RTTI; guiCombo_p.h)
+public:
    TextList_g *getArrayCtrl();             // 0x4dd3a8 (returns the popup's array control)
    void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
+}
 
 namespace SimGui
 {

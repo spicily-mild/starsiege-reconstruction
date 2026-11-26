@@ -88,13 +88,13 @@ void OptionsDelegate::focusEdit(DWORD tag)
 // 0x538604
 const char *OptionsDelegate::getKeyMapName()
 {
-   return ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x2315d))->getArrayCtrl()->getSelectedText();
+   return ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x2315d))->getArrayCtrl()->getSelectedText();
 }
 
 // 0x538628
 void OptionsDelegate::resetSoundCombo()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
    TextList_g *list = combo->getArrayCtrl();
    const char *system = Console->getVariable("$pref::soundSystem");
    int index = 0;
@@ -110,7 +110,7 @@ void OptionsDelegate::resetSoundCombo()
 // 0x538690 (a function inside the extent of 0x538628 in the Ghidra export; GUESS name 0.3): select the default sound system entry
 void OptionsDelegate::selectDefaultSound()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
    TextList_g *list = combo->getArrayCtrl();
    int index = list->findEntry(SimTagDictionary::getString(manager, 0x1fd8d));
    if (index <= -1)
@@ -405,7 +405,7 @@ void OptionsDelegate::loadChecks()
 // 0x539370: the key map combo lists the files of KeyMaps\ (not those starting with '_') and selects the current one
 void OptionsDelegate::loadKeyMaps()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x2315d);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x2315d);
    TextList_g *list = combo->getArrayCtrl();
    WIN32_FIND_DATA fd;
    HANDLE find = FindFirstFile("KeyMaps\\*.cs", &fd);
@@ -556,9 +556,9 @@ bool OptionsDelegate::saveTextFields()
 void OptionsDelegate::loadVideoDevices()
 {
    Control *windowedCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7d);
-   TextList_g *windowedList = ((ComboBox_g *) windowedCtrl)->getArrayCtrl();
+   TextList_g *windowedList = ((SimGui::GuiComboBox *) windowedCtrl)->getArrayCtrl();
    Control *fullscreenCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7e);
-   TextList_g *fullscreenList = ((ComboBox_g *) fullscreenCtrl)->getArrayCtrl();
+   TextList_g *fullscreenList = ((SimGui::GuiComboBox *) fullscreenCtrl)->getArrayCtrl();
    GWCanvasView_g *simCanvas = (GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas"));
    GFXDevice *windowedDevice = simCanvas->windowedDevice;
    GFXDevice *fullscreenDevice = simCanvas->fullscreenDevice;
@@ -589,7 +589,7 @@ void OptionsDelegate::loadVideoDevices()
          if (devices[i].deviceId == fullscreenId)
          {
             fullscreenList->setSelected(fullscreenList->getNumEntries() - 1);
-            ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+            ((SimGui::GuiComboBox *) fullscreenCtrl)->updateFromArrayCtrl();
          }
       }
       if (devices[i].flags & GFXDeviceDescriptor::runsWindowed)
@@ -598,7 +598,7 @@ void OptionsDelegate::loadVideoDevices()
          if (devices[i].deviceId == windowedId)
          {
             windowedList->setSelected(windowedList->getNumEntries() - 1);
-            ((ComboBox_g *) windowedCtrl)->updateFromArrayCtrl();
+            ((SimGui::GuiComboBox *) windowedCtrl)->updateFromArrayCtrl();
          }
       }
    }
@@ -613,7 +613,7 @@ void OptionsDelegate::loadVideoDevices()
    if (index < -1)
       index = 0;
    fullscreenList->setSelected(index);
-   ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) fullscreenCtrl)->updateFromArrayCtrl();
    Console->setVariable("$pref::GWC::SIM_FS_DEVICE", fullscreenList->getSelectedText());
    saveFullscreenDevice();
    name = Console->getVariable("$pref::GWC::SIM_WINDOWED_DEVICE");
@@ -623,7 +623,7 @@ void OptionsDelegate::loadVideoDevices()
    if (index < -1)
       index = 0;
    windowedList->setSelected(index);
-   ((ComboBox_g *) windowedCtrl)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) windowedCtrl)->updateFromArrayCtrl();
    saveWindowedDevice();
 }
 
@@ -633,7 +633,7 @@ void OptionsDelegate::loadSoundSystems()
    static int queryIds[4] = { 1, 2, 3, 4 };
    static int nameTags[4] = { 0x1fd8d, 0x1fd8e, 0x1fd8f, 0x1fd90 };
    Control *combo = canvas->getContentControl()->findControlWithTag(0x1fd8c);
-   TextList_g *list = ((ComboBox_g *) combo)->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) combo)->getArrayCtrl();
    list->addEntry(SimTagDictionary::getString(manager, 0x1fc21));
    Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    bool wasOpen = false;
@@ -657,7 +657,7 @@ void OptionsDelegate::loadSoundSystems()
    if (index <= -1)
       index = 0;
    list->setSelected(index);
-   ((ComboBox_g *) combo)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) combo)->updateFromArrayCtrl();
    Console->setVariable("$pref::soundSystem", list->getSelectedText());
 }
 
@@ -667,7 +667,7 @@ void OptionsDelegate::saveSoundSystem()
    static int nameTags[4] = { 0x1fd8d, 0x1fd8e, 0x1fd8f, 0x1fd90 };
    static const char *prefs[4] = { "$pref::useDSound", "$pref::useDSound3D", "$pref::useAureal3D", "$pref::useLive3D" };
    int i;
-   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
    Sfx::Manager *sound = (Sfx::Manager *) lookupObject(manager, 0x15);
    if (sound)
    {
@@ -696,9 +696,9 @@ void OptionsDelegate::saveSoundSystem()
 void OptionsDelegate::loadResolutions()
 {
    char buf[256];
-   TextList_g *deviceList = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
+   TextList_g *deviceList = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
    Control *resCtrl = canvas->getContentControl()->findControlWithTag(0x1fc80);
-   TextList_g *resList = ((ComboBox_g *) resCtrl)->getArrayCtrl();
+   TextList_g *resList = ((SimGui::GuiComboBox *) resCtrl)->getArrayCtrl();
    resList->clear();
    if (deviceList->getSelectedText())
    {
@@ -725,7 +725,7 @@ void OptionsDelegate::loadResolutions()
    if (index == -1)
       index = resList->findEntry("640x480");
    resList->setSelected(index);
-   ((ComboBox_g *) resCtrl)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) resCtrl)->updateFromArrayCtrl();
 }
 
 // 0x53a068: the 3D card combo lists $Hardware::3D::Type1..n and the "none" entry, and selects $pref::3DCardType
@@ -734,7 +734,7 @@ void OptionsDelegate::load3DCards()
    char buf[256];
    int i;
    Control *combo = canvas->getContentControl()->findControlWithTag(0x1ff52);
-   TextList_g *list = ((ComboBox_g *) combo)->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) combo)->getArrayCtrl();
    list->clear();
    i = 1;
    sprintf(buf, "$Hardware::3D::Type%d", i);
@@ -754,13 +754,13 @@ void OptionsDelegate::load3DCards()
    if (selected < 0)
       selected = list->getNumEntries() - 1;
    list->setSelected(selected);
-   ((ComboBox_g *) combo)->updateFromArrayCtrl();
+   ((SimGui::GuiComboBox *) combo)->updateFromArrayCtrl();
 }
 
 // 0x53a164
 void OptionsDelegate::on3DCardChanged()
 {
-   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1ff52))->getArrayCtrl()->getSelectedText();
+   const char *name = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1ff52))->getArrayCtrl()->getSelectedText();
    if (name)
       apply3DCard(name);
 }
@@ -768,7 +768,7 @@ void OptionsDelegate::on3DCardChanged()
 // 0x53a190
 void OptionsDelegate::saveFullscreenDevice()
 {
-   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
+   const char *name = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl()->getSelectedText();
    if (!name)
       return;
    GFXDevice *dev = ((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->fullscreenDevice;
@@ -779,7 +779,7 @@ void OptionsDelegate::saveFullscreenDevice()
 // 0x53a208
 void OptionsDelegate::saveResolution()
 {
-   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl()->getSelectedText();
+   const char *name = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl()->getSelectedText();
    Point2I res(-1, -1);
    if (name)
    {
@@ -797,7 +797,7 @@ void OptionsDelegate::saveResolution()
 // 0x53a294
 void OptionsDelegate::saveWindowedDevice()
 {
-   const char *name = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl()->getSelectedText();
+   const char *name = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl()->getSelectedText();
    if (!name)
       return;
    GFXDevice *dev = ((GWCanvasView_g *) dynamic_cast<GWCanvas *>(manager->findObject("simCanvas")))->windowedDevice;
@@ -859,10 +859,10 @@ Int32 OptionsDelegate::onDialogPop(Control *dialogGui, Int32 message)
 // 0x53a4ac: remember the four option combos' selections (restored when the screen is shown again)
 void OptionsDelegate::saveOptionTabs()
 {
-   TextList_g *windowMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl();
-   TextList_g *fullscreenMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
-   TextList_g *fullscreenRes = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl();
-   TextList_g *soundMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
+   TextList_g *windowMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl();
+   TextList_g *fullscreenMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
+   TextList_g *fullscreenRes = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl();
+   TextList_g *soundMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
    Console->setVariable("$Gui::Opt::WindowMode", windowMode->getSelectedText());
    Console->setVariable("$Gui::Opt::FullscreenMode", fullscreenMode->getSelectedText());
    Console->setVariable("$Gui::Opt::FullscreenRes", fullscreenRes->getSelectedText());
@@ -873,24 +873,24 @@ void OptionsDelegate::saveOptionTabs()
 void OptionsDelegate::loadOptionTabs()
 {
    Control *windowCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7d);
-   TextList_g *windowList = ((ComboBox_g *) windowCtrl)->getArrayCtrl();
+   TextList_g *windowList = ((SimGui::GuiComboBox *) windowCtrl)->getArrayCtrl();
    Control *fullscreenCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7e);
-   TextList_g *fullscreenList = ((ComboBox_g *) fullscreenCtrl)->getArrayCtrl();
+   TextList_g *fullscreenList = ((SimGui::GuiComboBox *) fullscreenCtrl)->getArrayCtrl();
    Control *resCtrl = canvas->getContentControl()->findControlWithTag(0x1fc80);
-   TextList_g *resList = ((ComboBox_g *) resCtrl)->getArrayCtrl();
+   TextList_g *resList = ((SimGui::GuiComboBox *) resCtrl)->getArrayCtrl();
    Control *soundCtrl = canvas->getContentControl()->findControlWithTag(0x1fd8c);
-   TextList_g *soundList = ((ComboBox_g *) soundCtrl)->getArrayCtrl();
+   TextList_g *soundList = ((SimGui::GuiComboBox *) soundCtrl)->getArrayCtrl();
    int index = windowList->findEntry(Console->getVariable("$Gui::Opt::WindowMode"));
    if (index >= 0)
    {
       windowList->setSelected(index);
-      ((ComboBox_g *) windowCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) windowCtrl)->updateFromArrayCtrl();
    }
    index = fullscreenList->findEntry(Console->getVariable("$Gui::Opt::FullscreenMode"));
    if (index >= 0)
    {
       fullscreenList->setSelected(index);
-      ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) fullscreenCtrl)->updateFromArrayCtrl();
    }
    loadResolutions();
    saveFullscreenDevice();
@@ -898,14 +898,14 @@ void OptionsDelegate::loadOptionTabs()
    if (index >= 0)
    {
       resList->setSelected(index);
-      ((ComboBox_g *) resCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) resCtrl)->updateFromArrayCtrl();
    }
    saveResolution();
    index = soundList->findEntry(Console->getVariable("$Gui::Opt::SoundMode"));
    if (index >= 0)
    {
       soundList->setSelected(index);
-      ((ComboBox_g *) soundCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) soundCtrl)->updateFromArrayCtrl();
    }
 }
 

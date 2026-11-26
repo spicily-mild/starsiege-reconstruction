@@ -43,10 +43,15 @@ public:
 };
 };
 
-struct ComboBox_g : public SimGui::TextEdit
+namespace SimGui
 {
+class GuiComboBox : public TextEdit
+{
+   // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (RTTI; guiCombo_p.h)
+public:
    TextList_g *getArrayCtrl();             // 0x4dd3a8
 };
+}
 
 struct CheckBox_g { char pad[0x3d8]; bool set; };   // +0x3d8 the check state (read and written by retail 0x4c183c / 0x4c1ad4)
 

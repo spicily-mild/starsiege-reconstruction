@@ -37,7 +37,7 @@ InputConfigDelegate::InputConfigDelegate()
 // 0x547c48: fill the action-map combo with the action map types the InputConfig plugin knows and select the one named by tag 0x7a440
 void InputConfigDelegate::fillActionMaps()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x234d9);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x234d9);
    TextList_g *list = combo->getArrayCtrl();
    for (int i = 0; i < InputConfig::Plugin::actionMapTypes.size(); i++)
       list->addEntry(InputConfig::Plugin::actionMapTypes[i]->name);
@@ -72,7 +72,7 @@ void InputConfigDelegate::updateButtons()
 // 0x547d2c: load the binding list of the key map file selected in the file combo
 void InputConfigDelegate::selectFileName()
 {
-   TextList_g *list = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x234d9))->getArrayCtrl();
+   TextList_g *list = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x234d9))->getArrayCtrl();
    SimGui::GuiActionList *bindings = (SimGui::GuiActionList *) canvas->getContentControl()->findControlWithTag(0x234df);
    if (bindings)
    {

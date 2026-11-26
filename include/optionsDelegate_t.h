@@ -27,11 +27,16 @@ struct TextList_g
    void setSelected(int index);            // 0x4e3838
    const char *getSelectedText();          // 0x4e388c
 };
-struct ComboBox_g
+namespace SimGui
 {
+class GuiComboBox
+{
+   // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (RTTI; guiCombo_p.h)
+public:
    TextList_g *getArrayCtrl();             // 0x4dd3a8
    void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
+}
 
 #define OD_V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();

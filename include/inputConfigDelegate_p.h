@@ -69,11 +69,16 @@ struct TextList_g
    const char *getSelectedText();          // 0x4e388c
    int getSelectedTag();                   // 0x4e38c4 (GUESS 0.3)
 };
-struct ComboBox_g
+namespace SimGui
 {
+class GuiComboBox
+{
+   // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (RTTI; guiCombo_p.h)
+public:
    TextList_g *getArrayCtrl();             // 0x4dd3a8
    void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
+}
 
 // cast targets of the dialogs' controls (RTTI names of retail; the classes' own code lives in other files)
 namespace SimGui

@@ -8,8 +8,11 @@
    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 struct TextList_g { const char *getSelectedText(); };
 struct ComboPopUp_g { char _pad0[0x1c4]; void *ac; };   // ac at +0x1c4
-struct ComboBox_g
+namespace SimGui
 {
+class GuiComboBox                            // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (guiCombo_p.h)
+{
+public:
    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f)
    virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4();
    virtual void setText(const char *text);   // slot 65 (0x104)
@@ -20,8 +23,11 @@ struct ComboBox_g
    void updateFromArrayCtrl();                // 0x4dd3b8
 };
 
+
 // 0x4dd3b8
-void ComboBox_g::updateFromArrayCtrl()
+void GuiComboBox::updateFromArrayCtrl()
 {
    setText(((TextList_g *)((ComboPopUp_g *)popUpCtrl)->ac)->getSelectedText());
 }
+
+} // namespace SimGui

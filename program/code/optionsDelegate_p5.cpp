@@ -46,10 +46,10 @@ Int32 OptionsDelegate::onDialogPop(Control *dialogGui, Int32 message)
 // 0x53a4ac: remember the four option combos' selections (restored when the screen is shown again)
 void OptionsDelegate::saveOptionTabs()
 {
-   TextList_g *windowMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl();
-   TextList_g *fullscreenMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
-   TextList_g *fullscreenRes = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl();
-   TextList_g *soundMode = ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
+   TextList_g *windowMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7d))->getArrayCtrl();
+   TextList_g *fullscreenMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc7e))->getArrayCtrl();
+   TextList_g *fullscreenRes = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fc80))->getArrayCtrl();
+   TextList_g *soundMode = ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c))->getArrayCtrl();
    Console->setVariable("$Gui::Opt::WindowMode", windowMode->getSelectedText());
    Console->setVariable("$Gui::Opt::FullscreenMode", fullscreenMode->getSelectedText());
    Console->setVariable("$Gui::Opt::FullscreenRes", fullscreenRes->getSelectedText());
@@ -60,24 +60,24 @@ void OptionsDelegate::saveOptionTabs()
 void OptionsDelegate::loadOptionTabs()
 {
    Control *windowCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7d);
-   TextList_g *windowList = ((ComboBox_g *) windowCtrl)->getArrayCtrl();
+   TextList_g *windowList = ((SimGui::GuiComboBox *) windowCtrl)->getArrayCtrl();
    Control *fullscreenCtrl = canvas->getContentControl()->findControlWithTag(0x1fc7e);
-   TextList_g *fullscreenList = ((ComboBox_g *) fullscreenCtrl)->getArrayCtrl();
+   TextList_g *fullscreenList = ((SimGui::GuiComboBox *) fullscreenCtrl)->getArrayCtrl();
    Control *resCtrl = canvas->getContentControl()->findControlWithTag(0x1fc80);
-   TextList_g *resList = ((ComboBox_g *) resCtrl)->getArrayCtrl();
+   TextList_g *resList = ((SimGui::GuiComboBox *) resCtrl)->getArrayCtrl();
    Control *soundCtrl = canvas->getContentControl()->findControlWithTag(0x1fd8c);
-   TextList_g *soundList = ((ComboBox_g *) soundCtrl)->getArrayCtrl();
+   TextList_g *soundList = ((SimGui::GuiComboBox *) soundCtrl)->getArrayCtrl();
    int index = windowList->findEntry(Console->getVariable("$Gui::Opt::WindowMode"));
    if (index >= 0)
    {
       windowList->setSelected(index);
-      ((ComboBox_g *) windowCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) windowCtrl)->updateFromArrayCtrl();
    }
    index = fullscreenList->findEntry(Console->getVariable("$Gui::Opt::FullscreenMode"));
    if (index >= 0)
    {
       fullscreenList->setSelected(index);
-      ((ComboBox_g *) fullscreenCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) fullscreenCtrl)->updateFromArrayCtrl();
    }
    loadResolutions();
    saveFullscreenDevice();
@@ -85,14 +85,14 @@ void OptionsDelegate::loadOptionTabs()
    if (index >= 0)
    {
       resList->setSelected(index);
-      ((ComboBox_g *) resCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) resCtrl)->updateFromArrayCtrl();
    }
    saveResolution();
    index = soundList->findEntry(Console->getVariable("$Gui::Opt::SoundMode"));
    if (index >= 0)
    {
       soundList->setSelected(index);
-      ((ComboBox_g *) soundCtrl)->updateFromArrayCtrl();
+      ((SimGui::GuiComboBox *) soundCtrl)->updateFromArrayCtrl();
    }
 }
 

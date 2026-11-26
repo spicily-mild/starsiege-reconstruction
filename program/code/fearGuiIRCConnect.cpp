@@ -34,7 +34,7 @@ void GuiIRCConnectControl::onWake()
    chk->set = Console->getBoolVariable("$IRC::ShowJoinLeave", false);
    ((Control *)chk)->setUpdate();
 
-   ComboBox_g *combo = (ComboBox_g *)findControlWithTag(0x233d5);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *)findControlWithTag(0x233d5);
    sprintf(buf, "%s:%s", SimTagDictionary::getString(manager, 0x20017), SimTagDictionary::getString(manager, 0x20018));
    combo->getArrayCtrl()->addEntry(buf);
    for (int i = 1; i < 10; i++)

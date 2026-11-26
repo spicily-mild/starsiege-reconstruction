@@ -73,13 +73,13 @@ void OptionsDelegate::focusEdit(DWORD tag)
 // 0x538604
 const char *OptionsDelegate::getKeyMapName()
 {
-   return ((ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x2315d))->getArrayCtrl()->getSelectedText();
+   return ((SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x2315d))->getArrayCtrl()->getSelectedText();
 }
 
 // 0x538628
 void OptionsDelegate::resetSoundCombo()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
    TextList_g *list = combo->getArrayCtrl();
    const char *system = Console->getVariable("$pref::soundSystem");
    int index = 0;
@@ -95,7 +95,7 @@ void OptionsDelegate::resetSoundCombo()
 // 0x538690 (a function inside the extent of 0x538628 in the Ghidra export; GUESS name 0.3): select the default sound system entry
 void OptionsDelegate::selectDefaultSound()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x1fd8c);
    TextList_g *list = combo->getArrayCtrl();
    int index = list->findEntry(SimTagDictionary::getString(manager, 0x1fd8d));
    if (index <= -1)
@@ -390,7 +390,7 @@ void OptionsDelegate::loadChecks()
 // 0x539370: the key map combo lists the files of KeyMaps\ (not those starting with '_') and selects the current one
 void OptionsDelegate::loadKeyMaps()
 {
-   ComboBox_g *combo = (ComboBox_g *) canvas->getContentControl()->findControlWithTag(0x2315d);
+   SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x2315d);
    TextList_g *list = combo->getArrayCtrl();
    WIN32_FIND_DATA fd;
    HANDLE find = FindFirstFile("KeyMaps\\*.cs", &fd);
