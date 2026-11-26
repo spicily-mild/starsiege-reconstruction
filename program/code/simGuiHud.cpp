@@ -380,7 +380,7 @@ void HudMtrDamage::inspectWrite(Inspect *insp)
    HudMtrCtrl::inspectWrite(insp);
 }
 
-// ---- SimGui::HudMtrTarget ----
+// ---- SimGui::HudMtrTarget ----   (60th session: every function of this class is now in simGuiHudTarget.cpp, the whole-file draft; swapped as simGuiHudTarget_p1/_p2 and simGuiHud_p6; this copy is superseded)
 
 // 0x523438
 HudMtrTarget::HudMtrTarget()
