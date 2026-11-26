@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 66th session: 748 files, 55.868%, ALL CHECKS PASSED; hudbase m1-m7 in: m7 broke the gate by a communal byte false match, HANDOFF_MATCHING trap 20.)**
+**State (2026-11-26, 66th session: 748 files, 55.868%, ALL CHECKS PASSED; hudbase m1-m7 in; m7's fix: trap 20.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **START HERE:** wave b leftovers (LOG 65th): hudbase caller renames p3/p6b/p6d/p6f; combo p5; netstats gap 0x401108; chatsch headers. 64th run: textedit (9 parts, 35 exact: rename TextList_g etc. to SimGui::GuiTextList in callers), ircconn ActiveFormat +104 B with the pin, flyer pad fix in flyer_p.h + p6b, weaparr Weapon.h requests; then item 0, item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB (`tables/file_runs.csv`); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404dec.
-0. **X1 requests of the other three** (open ones: `session_start.py`). L-014, L-015 answered; FxStatic (R-046) answered N-016 (57th); L-007 answered 58th. **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
+0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047, R-054..R-059; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011. iscab fixed for 0x01000004 cabinets (N-018).
