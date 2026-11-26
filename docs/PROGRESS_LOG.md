@@ -5095,3 +5095,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   HudSimpleText moved in (from simGuiHud2.h and hudBase_p.h) with its RTTI-named HudSimpleText::ResourceSet (28 B). hudManager_p.h's
   HudStatusWin was HudSimpleText (ctor 0x50c968): removed; setStatusText takes const char *. W-036 resolved; 8 placeholder rows; blocker
   row hudSlot64 removed. Drafts hudManager/simGuiHudBase/simGuiHud2/Chat/IntDamage/MtrCtrl compile.
+- 2026-11-26 (67th): combo p5 NOT in (stop rule, 2 rounds). The stand-in ComboBox_g is renamed to SimGui::GuiComboBox in 5 headers, 9
+  callers and the twin ComboBox_g_4dd3b8 (`// was ComboBox_g`, placeholder row): 752 files, 55.881%, ALL CHECKS PASSED. With p5 the link
+  fails for another reason: the GuiComboBox vtable block 0x6d68e8 follows p5's literals while its ctor part p8 comes earlier in link order,
+  so p8's communal vtable is laid out (two copies, data +664) and pulls ~dtor/onRemove/onDeleteNotify/onRender as unresolved. A pin of
+  @SimGui@GuiComboBox@3 6d68e8 crashed ILINK32 (IMPORT.CPP 1565) twice; a descriptor pin made it worse. tables/blockers.csv row.
