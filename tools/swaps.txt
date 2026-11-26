@@ -723,3 +723,4 @@ recon/program/code/simCameraEasy_p1.cpp 40898c
 recon/program/code/simGuiHudIntDamage_p1.cpp 524c48 6ded90
 recon/program/code/simGuiHudIntDamage_p2.cpp 525a68
 recon/program/code/fearGuiIRCConnect.cpp 4c17ec 6cdce8
+recon/program/code/fearGuiIRCHelp.cpp 4c1d3c 6cdf68

@@ -243,6 +243,7 @@ recon/program/code/esShapeInstance_p1.cpp,esShapeInstance_p1.obj,0x4bbed8,0x4bc1
 recon/program/code/esShapeInstance_p2.cpp,esShapeInstance_p2.obj,0x4bc7c4,0x4bcae8,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
 recon/program/code/fearGuiIRCConnect.cpp,fearGuiIRCConnect.obj,0x4c17ec,0x4c1d3c,0x6cdce8,0x6cdf68,2
+recon/program/code/fearGuiIRCHelp.cpp,fearGuiIRCHelp.obj,0x4c1d3c,0x4c24d4,0x6cdf68,0x6ce098,1
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
 recon/program/code/guiIRCView.cpp,guiIRCView.obj,0x4c4034,0x4c4a30,0x6ce864,0x6cebd0,4
 recon/twins/int/code/J11Dbg_4d63d4.cpp,J11Dbg_4d63d4.obj,0x4d63d4,0x4d63f4,,,1

@@ -5053,3 +5053,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (65th, cheap): fearGuiIRCConnect.cpp 0x4c17ec swapped (705 files, 55.172%, ALL CHECKS PASSED). fearGuiIRCHelp: its vtable's
   getClass slot links to SimGui::HelpCtrl::getClass 0x5c27e8, retail has an own 8-byte getClass at 0x4c5bfc (outside the part): declare it.
   fearGuiIRCActiveFormat: +104 B code growth before 0x4c2b98 remains with the pin @$xt$20SimGui@GuiTextFormat 4c2c48 (pin not kept).
+- 2026-11-26 (65th, cheap): fearGuiIRCHelp.cpp 0x4c1d3c in after DECLARE_PERSISTENT(GuiIRCHelpCtrl) in ircHelp_p.h (own getClass 0x4c5bfc):
+  706 files, 55.242%, ALL CHECKS PASSED. Lesson: a class with its getClass in another file still needs DECLARE_PERSISTENT, or the vtable takes the base's.

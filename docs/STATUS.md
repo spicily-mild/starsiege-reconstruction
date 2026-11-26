@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 65th session: 705 files, 55.172%, ALL CHECKS PASSED; parallel class runs, 8 sonnet matchers: +34 files, simAction.cpp whole.)**
+**State (2026-11-26, 65th session: 706 files, 55.242%, ALL CHECKS PASSED; parallel class runs, 8 sonnet matchers: +34 files, simAction.cpp whole.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 704 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 11:19, 705 swapped files): PASS, identical outside .reloc
-- from source: 705 files: 1529652 B = 55.13% of game code, 214977 B = 51.33% of game data from source
-- status table: functions: functional 68, lib 701, matching 8751, unstarted 5399
-- status table: BYTES matching: 1530624 of 2774280 reconstructable (55.172%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 705 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-26 11:24, 706 swapped files): PASS, identical outside .reloc
+- from source: 706 files: 1531593 B = 55.20% of game code, 215281 B = 51.40% of game data from source
+- status table: functions: functional 68, lib 701, matching 8756, unstarted 5394
+- status table: BYTES matching: 1532568 of 2774280 reconstructable (55.242%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 309 functions, 76224 B; twins (same shape) 53 functions, 2428 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** unproven results of the 64th run (`recon/notes/reports/*_2026-11-26.md`): textedit (9 parts, 35 exact: rename TextList_g etc. to SimGui::GuiTextList in callers), ircconn: Connect in (65th); Help vtable getClass must be its own 0x4c5bfc (not HelpCtrl 0x5c27e8: declare the override), ActiveFormat +104 B even with the pin, flyer pad fix in flyer_p.h + p6b, weaparr Weapon.h requests; then item 0, item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
+**START HERE:** unproven results of the 64th run (`recon/notes/reports/*_2026-11-26.md`): textedit (9 parts, 35 exact: rename TextList_g etc. to SimGui::GuiTextList in callers), ircconn: Connect, Help in (65th); ActiveFormat +104 B even with the pin, flyer pad fix in flyer_p.h + p6b, weaparr Weapon.h requests; then item 0, item 1. FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0, a class run. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021/W-022 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): "DatRegistry file" 0x551a44-0x553650, 7.2 KB (`tables/file_runs.csv`); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). L-014, L-015 answered; FxStatic (R-046) answered N-016 (57th); L-007 answered 58th. **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
