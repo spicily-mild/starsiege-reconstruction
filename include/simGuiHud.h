@@ -298,6 +298,8 @@ public:
    virtual int hudSlot73();
    virtual void hudSlot76();
    virtual void hudSlot82();
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x523758 (retail vtable 0x6dea2c slot 30; tgt1 request, lead checked)
+   float heading(const TMat3F &m);   // 0x523884 (GUESS 0.2), non-virtual: this in eax, &m in edx; atan2 of the first matrix row
 };
 
 // retail: HudMtrIntDamage 728 B (0x2d8), base HudMtrCtrl.
