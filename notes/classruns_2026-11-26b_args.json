@@ -1,0 +1,85 @@
+{
+ "date": "2026-11-26",
+ "items": [
+  {
+   "name": "hudbase",
+   "what": "the HUD classes HudBaseCtrl, HudSimpleText and their neighbours in this range (several small HUD files likely)",
+   "range": "0x50c174-0x5134c0",
+   "limits": "0x50c174-0x5134c0",
+   "brief": "work/briefs/SimGui_HudBaseCtrl.md",
+   "header": "hudBase_p.h",
+   "stem": "simGuiHudBase",
+   "facts": "Large (29 KB): aim for proven partial files of contiguous exact runs. HUD precedent: the whole file recon/program/code/simGuiHudTarget.cpp and simGuiHudDamage_p*.cpp; recon/include/simGuiHud.h holds the meter base (headers-owned: request changes, never edit). Diff base vtables first (scripts/vtable_check.py). Known wait: onRender slot 30 in simGuiHud.h. GUI lessons: '.sae' literal for a part that does not start a GUI file (recon/include/optionsDelegate_t.h). Swapped twin files inside your limits (recon/twins/int/code/*_ADDR.cpp, in tools/swaps.txt): copy their code into your part and report the twin line to drop; never edit them."
+  },
+  {
+   "name": "fearplug",
+   "what": "the class ESBasePlugin (FearPlugin, the game's console plugin: console commands of the 1999 game)",
+   "range": "0x4aed78-0x4bbaf0",
+   "limits": "0x4adc94-0x4bbed8",
+   "brief": "work/briefs/ESBasePlugin.md",
+   "header": "fearPlugin_p.h",
+   "stem": "fearPlugin",
+   "facts": "Very large (about 52 KB, few huge functions): aim for proven partial files. STATUS calls it FearPlugin = ESBasePlugin 0x4aed78-0x4bbaf0; the gap_owner chain names FearPlugin.cpp; Tribes has no FearPlugin, but the fork header FearPlugin.h (scripts/fork_names.py FearPlugin) gives names, and recon/include/FearDynamicDataPlugin_p.h is the neighbouring plugin (include it, never edit it). Console command names come from the strings; read Tribes simConsolePlugin/ consoleplugin form for the init/consoleCallback pattern (scripts/sources.py SimConsolePlugin). Below 0x4adc94 is Vehicle orders: not yours."
+  },
+  {
+   "name": "chatsch",
+   "what": "the class ChatScheduler and its neighbours in this range",
+   "range": "0x557634-0x559e3c",
+   "limits": "0x5575f8-0x559fe4",
+   "brief": "work/briefs/ChatScheduler.md",
+   "header": "chatScheduler_p.h",
+   "stem": "chatScheduler",
+   "facts": "Twin code: recon/twins/int/code/ChatScheduler_559674.cpp (processEvent, onRemove SAME-SHAPE): copy it. Below 0x5575f8 is SaveGame (recon file, not yours). Swapped twin files inside your limits (recon/twins/int/code/*_ADDR.cpp, in tools/swaps.txt): copy their code into your part and report the twin line to drop; never edit them."
+  },
+  {
+   "name": "chatrec",
+   "what": "the GUI classes GuiChatRecieve and GuiChatController and their neighbours in this range",
+   "range": "0x4f519c-0x4f63a4",
+   "limits": "0x4f50a4-0x4f639c",
+   "brief": "work/briefs/SimGui_GuiChatRecieve.md",
+   "header": "guiChatRecieve_p.h",
+   "stem": "simGuiChatRecieve",
+   "facts": "Twins in recon/twins (results.csv: 0x4f59d8, 0x4f59c0, 0x4f52f4): copy them. GUI lessons: '.sae' literal for a part that does not start a GUI file (recon/include/optionsDelegate_t.h); include only needed headers; communal pins via scripts/find_pins.py, listed under requests. 0x4f639c on is the swapped guiActiveList_p1.cpp: not yours. Swapped twin files inside your limits (recon/twins/int/code/*_ADDR.cpp, in tools/swaps.txt): copy their code into your part and report the twin line to drop; never edit them."
+  },
+  {
+   "name": "camfly",
+   "what": "the class SimCameraFly",
+   "range": "0x48b5a8-0x48d544",
+   "limits": "0x48b288-0x48d53c",
+   "brief": "work/briefs/SimCameraFly.md",
+   "header": "simCameraFly_p.h",
+   "stem": "simCameraFly",
+   "facts": "Relatives: SimCameraEasy (64th run, parts swapped: recon/program/code/simCameraEasy.cpp, recon/include/simCameraEasy_p.h; include, never edit) and simCameraOrbit. Read scripts/sources.py SimCamera first. 0x48d53c on is the swapped simCameraWaypoint.cpp: not yours."
+  },
+  {
+   "name": "combo",
+   "what": "the GUI classes GuiComboTextList, GuiComboPopUp, GuiComboBox and neighbours in this range",
+   "range": "0x4dc020-0x4dda4c",
+   "limits": "0x4dbfd0-0x4ddc88",
+   "brief": "work/briefs/SimGui_GuiComboTextList.md",
+   "header": "guiCombo_p.h",
+   "stem": "simGuiCombo",
+   "facts": "Twins of job03 (ComboPopUp_g / ComboBox_g: 0x4dc8c0, 0x4dd4bc, 0x4dd3b8, 0x4dd49c, 0x4dc3f0, 0x4dc884) are SAME-SHAPE: copy them, rename the _g placeholders to the real class names (keep `// was X`). 0x4ddc88 on is GuiSlider: not yours. GUI lessons: '.sae' literal (recon/include/optionsDelegate_t.h); communal pins via scripts/find_pins.py. Swapped twin files inside your limits (recon/twins/int/code/*_ADDR.cpp, in tools/swaps.txt): copy their code into your part and report the twin line to drop; never edit them."
+  },
+  {
+   "name": "netstats",
+   "what": "the class NetStats and its neighbours in this range",
+   "range": "0x401218-0x4031b4",
+   "limits": "0x401218-0x403710",
+   "brief": "work/briefs/NetStats.md",
+   "header": "netStats_p.h",
+   "stem": "netStats",
+   "facts": "The first code of the exe (0x401218): the file may start the program's link order; check what precedes in recon (the startup objects). Twins 0x4023c0, 0x40193c (job10) SAME-SHAPE: copy. 0x403710 on is a game plugin wrongly labelled ShellOpenPlugin by the queue (the Tribes shellOpenPlugin.cpp is swapped at 0x5995c0): not yours."
+  },
+  {
+   "name": "datreg",
+   "what": "the DatRegistry file (Starsiege-only, no RTTI class, file name unknown: the registry the game's dat*.cs scripts fill)",
+   "range": "0x551a44-0x553650",
+   "limits": "0x551a44-0x553650",
+   "brief": "work/briefs/DatRegistry.md",
+   "header": "datRegistry_p.h",
+   "stem": "datRegistry",
+   "facts": "tables/file_runs.csv row (46th session): after FearDynamicDataPlugin.cpp's communals (0x55173c-0x551a44) and before SaveGame.cpp (0x553650). FearDynamicDataPlugin.cpp calls datRegistry 0x551b74/0x551d5c/0x551e00: read recon/include/FearDynamicDataPlugin_p.h and its .cpp for the names the callers use (include, never edit). The file name is a guess: mark it so. The exchange holds nothing under the name DatRegistry (checked 2026-11-26); the dat*.cs script commands the functions register name them."
+  }
+ ]
+}
