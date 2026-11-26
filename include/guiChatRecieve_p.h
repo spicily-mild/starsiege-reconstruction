@@ -116,9 +116,9 @@ public:
    virtual void onRemove();                // slot 14, 0x4f59b8
    virtual void onDeleteNotify(SimObject *obj);   // slot 18, 0x4f59d8
    virtual void removeObject(SimObject *obj);     // slot 24, 0x4f59c0
-   void onClientAdded(int id);             // 0x4f59f0 (GUESS 0.3; waitRoomDelegate_p.h calls it PageA_g::m4f59f0)
-   void onClientRemoved(int id);           // 0x4f5b34 (GUESS 0.3; PageA_g::m4f5b34)
-   void onClientChanged(int id);           // 0x4f5b7c (GUESS 0.3; PageA_g::m4f5b7c)
+   void onClientAdded(int id);             // 0x4f59f0 (GUESS 0.3; was PageA_g::m4f59f0 in waitRoomDelegate_p.h)
+   void onClientRemoved(int id);           // 0x4f5b34 (GUESS 0.3; was PageA_g::m4f5b34)
+   void onClientChanged(int id);           // 0x4f5b7c (GUESS 0.3; was PageA_g::m4f5b7c)
    virtual void onWake();                  // slot 44, 0x4f5c28
    bool sendChat(const char *text);        // 0x4f5fec (GUESS name 0.4)
    virtual void onKeyDown(const Event &event);          // slot 52, 0x4f5f2c

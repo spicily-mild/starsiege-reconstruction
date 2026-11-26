@@ -1,5 +1,5 @@
 // Reconstruction (retail 1.000), Starsiege-only: part 4 of simGuiChatRecieve.cpp, retail 0x4f5b34-0x4f5b7b: SimGui::GuiChatController::onClientRemoved (1 function,
-// no _DATA). waitRoomDelegate_p.h calls it PageA_g::m4f5b34 (placeholder): see the report. Bounds, layout and names: simGuiChatRecieve.cpp, guiChatRecieve_p.h.
+// no _DATA). waitRoomDelegate_p5 calls it through the light GuiChatController in waitRoomDelegate_p.h (was PageA_g::m4f5b34). Bounds, layout and names: simGuiChatRecieve.cpp, guiChatRecieve_p.h.
 #include "guiChatRecieve_p.h"
 
 namespace SimGui

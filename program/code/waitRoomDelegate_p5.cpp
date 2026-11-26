@@ -11,7 +11,7 @@ void WaitRoomDelegate::setTabA(int v)
    Control *content = canvas->getContentControl();
    PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
    if (a)
-      a->m4f5b7c(v);
+      a->onClientChanged(v);
    PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
    if (info)
       info->m4ee74c(v);
@@ -29,7 +29,7 @@ void WaitRoomDelegate::setTabB(int v)
    Control *content = canvas->getContentControl();
    PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
    if (a)
-      a->m4f59f0(v);
+      a->onClientAdded(v);
    PlayerInfo_g *info = (PlayerInfo_g *) content->findControlWithTag(0x226c9);
    if (info)
       info->m4ee74c(v);
@@ -46,7 +46,7 @@ void WaitRoomDelegate::setTabC(int v)
    Control *content = canvas->getContentControl();
    PageA_g *a = (PageA_g *) content->findControlWithTag(0x22921);
    if (a)
-      a->m4f5b34(v);
+      a->onClientRemoved(v);
    PageB_g *b = (PageB_g *) content->findControlWithTag(0x22985);
    if (b)
       b->onClientRemoved(v);

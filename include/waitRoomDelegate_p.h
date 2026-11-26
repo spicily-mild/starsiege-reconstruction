@@ -148,12 +148,13 @@ public:
 };
 
 // the three other pages of the wait room (tags 0x22921, 0x22985, 0x229e9; classes and method names GUESSES, only the retail addresses are known)
-class PageA_g : public Control
+class GuiChatController : public Control            // was PageA_g (chatrec 2026-11-26: retail class GuiChatController, simGuiChatRecieve.cpp; full class in guiChatRecieve_p.h)
 {
 public:
-   virtual ~PageA_g();                                    // declared only (the destructor is out of line in retail)
-   void m4f5b7c(int v); void m4f59f0(int v); void m4f5b34(int v);
+   virtual ~GuiChatController();                          // declared only (the destructor is out of line in retail)
+   void onClientChanged(int v); void onClientAdded(int v); void onClientRemoved(int v);   // 0x4f5b7c 0x4f59f0 0x4f5b34 (was m4f5b7c m4f59f0 m4f5b34; GUESSES 0.3)
 };
+typedef GuiChatController PageA_g;
 class GuiServerInfoController : public Control      // was PageB_g (srvinfo 2026-11-23: retail class GuiServerInfoController, guiServerInfo.cpp)
 {
 public:
