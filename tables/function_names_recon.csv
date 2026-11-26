@@ -168,9 +168,9 @@ addr,name,confidence,evidence
 0x495b28,WeaponArray::getCount,30,exact recon (Weapon_p1); guess from retail use
 0x495b2c,WeaponArray::writeAmmo,30,exact recon (Weapon_p1); guess from retail use
 0x495bac,WeaponArray::readAmmo,30,exact recon (Weapon_p1); guess from retail use
-0x495c58,WeaponArray::getTotalCost,20,"draft, not exact recon (Weapon_p1); guess from retail use"
-0x495cf0,WeaponArray::getTotalMass,20,"draft, not exact recon (Weapon_p1); guess from retail use"
-0x495d88,WeaponArray::getMaxSize,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x495c58,WeaponArray::getTotalMass,30,"exact recon (weaponArray_p6); was getTotalCost: it sums WeaponData +0xc, the datWeapon.cs Mass column, into the vehicle mass (2026-11-26)"
+0x495cf0,WeaponArray::getTotalCombatValue,30,"exact recon (weaponArray_p6); was getTotalMass: it sums WeaponData +0x8, the CombatValue column (2026-11-26)"
+0x495d88,WeaponArray::getMaxTechLevel,20,"draft (Weapon_p1); was getMaxSize: the maximum of WeaponData +0x4, the Techlevel column (2026-11-26)"
 0x495e48,WeaponArray::readSelection,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x495e94,WeaponArray::writeSelection,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x495f30,WeaponArray::writeIds,30,exact recon (Weapon_p1); guess from retail use
@@ -1792,3 +1792,7 @@ addr,name,confidence,evidence
 0x527c7c,SimGui::HudMtrCommand::issueOrder,20,"draft, not exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use"
 0x527f58,SimGui::HudMtrCommand::addCommand,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
 0x52802c,SimGui::HudMtrCommand::removeCommand,30,exact recon (recon/program/code/simGuiHudCommand.cpp); guess from retail use
+0x49720c,WeaponArray::removeAt,30,exact recon (Weapon_p1); guess from retail use
+0x497230,WeaponArray::updateEffects,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x497310,WeaponArray::getMaxRange,20,"draft, not exact recon (Weapon_p1); guess from retail use"
+0x498a70,Weapon::fireDelayed,30,exact recon (weaponArray_p12); guess from retail use

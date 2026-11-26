@@ -2346,7 +2346,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x498618,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,336,matching,100.0,0,,integration-relink,0
 0x498768,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,428,matching,100.0,0,,integration-relink,0
 0x498914,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,348,matching,100.0,0,,integration-relink,0
-0x498a70,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,228,unstarted,,0,,,0
+0x498a70,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,228,matching,100.0,0,,integration-relink,0
 0x498b54,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,236,matching,100.0,0,,integration-relink,0
 0x498c40,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,824,unstarted,,0,,,0
 0x498f78,,class:WeaponArray+WeaponCollisionImage+Weapon+WeaponMount,652,unstarted,,0,,,0

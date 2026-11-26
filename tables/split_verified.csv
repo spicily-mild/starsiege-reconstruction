@@ -225,6 +225,7 @@ recon/program/code/Weapon_p21.cpp,Weapon_p21.obj,0x4983d0,0x498420,,,1
 recon/program/code/Weapon_p22.cpp,Weapon_p22.obj,0x498494,0x498618,,,1
 recon/program/code/weaponArray_p9.cpp,weaponArray_p9.obj,0x498618,0x498914,,,1
 recon/program/code/weaponArray_p10.cpp,weaponArray_p10.obj,0x498914,0x498a70,,,1
+recon/program/code/weaponArray_p12.cpp,weaponArray_p12.obj,0x498a70,0x498b54,,,1
 recon/program/code/weaponArray_p11.cpp,weaponArray_p11.obj,0x498b54,0x498c40,,,1
 recon/program/code/Weapon_p23.cpp,Weapon_p23.obj,0x499ff4,0x49a00c,,,2
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp,WeaponArrayMountEvent_49a170.obj,0x49a170,0x49a1b4,,,1

@@ -5169,3 +5169,15 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (70th, cheap): W-039 resolved: HudMtrCommand's two-virtual stub removed from simGuiHud2.h; simGuiHudCommand_p1 includes the
   class run's simGuiHudCommand.h (kept as the meter's own header like simGuiHudRadar.h, not merged: it needs vehicle_p.h and simAction.h,
   which simGuiHud2.h's 14 other users must not pull in, C38). p1 slots 71/73 SAME-SHAPE; ALL CHECKS PASSED, figures unchanged.
+
+## 2026-11-26 (71st session)
+- weaparr Weapon.h request, the rest: WeaponData laid out from retail `DatPlugin::consoleCallback` (0x41092c) and the datWeapon.cs column
+  comments (data labels; names GUESSES 0.4-0.5): +0x4 techLevel, +0x8 combatValue, +0xc mass (mass/cost were swapped, so 0x495c58/0x495cf0
+  were named the wrong way round: now getTotalMass/getTotalCombatValue, 0x495d88 getMaxTechLevel; Vehicle::recalcMass 0x467ef8 proves it),
+  weaponMuzzle fields +0xd9..+0x128, +0x130 startAmmo, +0x134 maxAmmo, +0x138 roundsPerVolley (were ammoPerShot/ammoStart/ammoCost),
+  `WeaponShot shots[3]` at +0x148 (fireOffset, fireTime; DatPlugin case 0x3c allows 3). Weapon: +0x1a4 maxAmmo, `int pendingSpeed`,
+  members fireDelayed 0x498a70 and renderQuery 0x497b2c declared. vehicle_p.h useAmmo char; notes on its +0xa8/+0x140 names that disagree.
+  EffectManager kept (unswapped drafts) with a pointer to Sfx::Manager. placeholder_names.csv 8 rows; note N-022 to scripting (their
+  definition_layouts.md was right).
+- weaponArray_p12 (Weapon::fireDelayed 0x498a70, 223 B) in: the "register allocation" block was only the free-function stand-in; as a
+  member it is exact at once. p10 calls the member. 775 files, 56.174%, ALL CHECKS PASSED (the first gate failed: p10 still named the free function).

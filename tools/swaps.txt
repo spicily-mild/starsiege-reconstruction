@@ -792,3 +792,4 @@ recon/program/code/simGuiHudCommand_p3.cpp 5279e8
 recon/program/code/simGuiHudCommand_p4.cpp 526f94
 recon/program/code/simGuiHudCommand_p5.cpp 527c48
 recon/program/code/simGuiHudCommand_p6.cpp 527f58
+recon/program/code/weaponArray_p12.cpp 498a70

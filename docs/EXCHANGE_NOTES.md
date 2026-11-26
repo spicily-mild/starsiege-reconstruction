@@ -374,3 +374,22 @@ neighbouring pairs' address difference; scored on the known pairs: 99.7% right w
 1.004 0x42f8b0, is retail 0x42d078. For 16 of them the retail function already carries ANOTHER name (e.g. 1.004 `Vehicle::radioMessage`
 lands on retail `Vehicle::aiArtilleryFire`): one of the two names, or the proposal, is wrong. Nothing is written into the tables yet; the
 addresses go in after a look at each. If your notes use one of these names with a retail address, ask and we send the list.
+
+## N-022 (2026-11-26) For scripting (lab and archive for the record): your `definition_layouts.md` weapon table is right where ours was wrong; a few more weapon offsets
+Read against retail 1.000 `DatPlugin::consoleCallback` (0x41092c, our Ghidra export), the weapon definition (plugin pointer `+0xc`):
+1. **Your column labels fixed three of our guesses.** `weaponInfo2(Techlevel, CombatValue, Mass)` writes +0x4/+0x8/+0xc: our header had
+   +0x8 as mass and +0xc as cost, so our names of 0x495c58 and 0x495cf0 were swapped. Retail `Vehicle::recalcMass` (0x467ef8) adds
+   0x495c58's sum of +0xc to the vehicle mass (+0x414) and 0x495cf0's sum of +0x8 to +0x418; 0x495d88 is the maximum of +0x4 into +0x41c.
+   Our names now (GUESSES): `WeaponArray::getTotalMass` 0x495c58, `getTotalCombatValue` 0x495cf0, `getMaxTechLevel` 0x495d88.
+   `weaponAmmo(projectileId, maxAmmo, startAmmo, roundsPerVolley)` writes +0xa8, +0x134, +0x130, +0x138 (your table: the same).
+2. **Offsets your table lacks or labels otherwise** (case numbers are the command ids of `DatPlugin::init` 0x40ff00):
+   - `weaponMuzzle` (0x3a): +0xd8 = 1; MuzzleShape is copied as a string to +0xd9 and Trans MuzzleShape to +0xf9 (0x20 B each, cleared when
+     empty); FaceCamera (T/t) to the byte +0x119; FlashColor R G B to the Point3F +0x11c (each times the constant at 0x4188a4); FlashRange +0x128.
+     Your rows "0x000 int32 (stricmp) Trans_MuzzleShape" and "0x119 int8 (stricmp) Trans_MuzzleShape" look like the string copy and the
+     T/F test read as compares.
+   - `weaponGeneral` (0x3b): Reload/anim_time +0xd0, Lock_time +0x12c, byte +0xd5 = (Lock_time != 0), Converge (T/t) +0xd6, an optional
+     fourth argument: +0xd7 is false only for F/f.
+   - `weaponShot` (0x3c): +0x144 counts the lines (at most 3; a fourth prints an error); line n writes FireOffset X Y Z to +0x148 + 16n
+     and, for n > 0 and five arguments, FireTime to +0x154 + 16n (16-byte entries). The weapon fires entry n after FireTime seconds
+     (retail 0x498a70 posts a message event per entry whose FireTime is not 0).
+   - `weaponAmmo` (0x3d) sets the byte +0xd4 = 1, `weaponEnergy` (0x3e) sets it to 0 (ammunition or energy weapon).
