@@ -1,0 +1,13 @@
+@@ old
+         SimObject *o;
+         iterator a = begin();
+         if (a[i] != titleCtrl && a[i] != listCtrl && (o = a[i]) != 0)
+@@ bi
+         SimObject *o;
+         if (begin()[i] != titleCtrl && begin()[i] != listCtrl && (o = begin()[i]) != 0)
+@@ bi2
+         SimObject *o;
+         if ((*this)[i] != titleCtrl && (*this)[i] != listCtrl && (o = (*this)[i]) != 0)
+@@ bi3
+         SimObject *o;
+         if (*(begin() + i) != titleCtrl && *(begin() + i) != listCtrl && (o = *(begin() + i)) != 0)

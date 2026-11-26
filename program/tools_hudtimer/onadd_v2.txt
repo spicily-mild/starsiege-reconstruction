@@ -1,0 +1,81 @@
+@@ old
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   int slot = hudInt1e4 - 0xd;
+   int id = slot + 0x283;
+   manager->assignId(this, id);
+   sprintf(label, "%s%d", SimTagDictionary::getString(0x20056), slot + 1);
+   listCtrl = new Control;
+   manager->addObject(listCtrl);
+   addObject(listCtrl);
+   listCtrl->setStable(true);
+   int y = 0;
+   y = addLine(y);
+   y += 4;
+   int y2 = addLine(y);
+   listCtrl->extent.y = y2;
+   y2 += 6;
+   extent.y = y2;
+@@ A
+   int y = 0, y2, slot;
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   slot = hudInt1e4 - 0xd;
+   int id = slot + 0x283;
+   manager->assignId(this, id);
+   sprintf(label, "%s%d", SimTagDictionary::getString(0x20056), slot + 1);
+   listCtrl = new Control;
+   manager->addObject(listCtrl);
+   addObject(listCtrl);
+   listCtrl->setStable(true);
+   y = addLine(y);
+   y += 4;
+   y2 = addLine(y);
+   listCtrl->extent.y = y2;
+   y2 += 6;
+   extent.y = y2;
+@@ B
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   int slot = hudInt1e4 - 0xd;
+   int id = slot + 0x283;
+   manager->assignId(this, id);
+   sprintf(label, "%s%d", SimTagDictionary::getString(0x20056), slot + 1);
+   listCtrl = new Control;
+   manager->addObject(listCtrl);
+   addObject(listCtrl);
+   listCtrl->setStable(true);
+   int y = 0;
+   y = addLine(y);
+   y += 4;
+   int y2 = addLine(y);
+   listCtrl->extent.y = y2;
+   y2 += 6;
+   extent.y = y2;
+   y2 = y;
+@@ C
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   int slot = hudInt1e4 - 0xd;
+   int id = slot + 0x283;
+   manager->assignId(this, id);
+   sprintf(label, "%s%d", SimTagDictionary::getString(0x20056), slot + 1);
+   listCtrl = new Control;
+   manager->addObject(listCtrl);
+   addObject(listCtrl);
+   listCtrl->setStable(true);
+   int y = 0;
+   y = addLine(y);
+   y += 4;
+   int y2 = addLine(y);
+   listCtrl->extent.y = y2;
+   y2 += 6;
+   extent.y = y2;
+   clearDisplay();
+   hudSlot65(hudMode);
+   hudSlot63(hudScale);
+   hudSlot67();
+   if (timers[slot].expired == false)
+      startFromSlot();
+   return true;
+}

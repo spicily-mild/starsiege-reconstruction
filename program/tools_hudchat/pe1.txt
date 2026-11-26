@@ -1,0 +1,86 @@
+@@ old
+         if (!mtrFlag1e8)
+         {
+            chatSize = 0;
+            hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               chatSize = 0;
+               hudSlot71(1);
+            }
+         }
+@@ comma
+         if (!mtrFlag1e8)
+         {
+            (chatSize = 0, hudSlot71(0));
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               (chatSize = 0, hudSlot71(1));
+            }
+         }
+@@ ptr
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this; chatSize = 0; p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this; chatSize = 0; p->hudSlot71(1);
+            }
+         }
+@@ cast
+         if (!mtrFlag1e8)
+         {
+            chatSize = 0;
+            static_cast<HudMtrCtrl*>(this)->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               chatSize = 0;
+               static_cast<HudMtrCtrl*>(this)->hudSlot71(1);
+            }
+         }
+@@ deref
+         if (!mtrFlag1e8)
+         {
+            chatSize = 0;
+            (*this).hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               chatSize = 0;
+               (*this).hudSlot71(1);
+            }
+         }
+@@ thisptr
+         if (!mtrFlag1e8)
+         {
+            this->chatSize = 0;
+            this->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               this->chatSize = 0;
+               this->hudSlot71(1);
+            }
+         }

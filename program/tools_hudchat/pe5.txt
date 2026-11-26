@@ -1,0 +1,158 @@
+@@ old
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   switch (ev->type)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      break;
+   }
+@@ default
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   switch (ev->type)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      break;
+   default:
+      break;
+   }
+@@ defret
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   switch (ev->type)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      break;
+   default:
+      return HudMtrCtrl::processEvent(ev);
+   }
+@@ sw2
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   switch (ev->type)
+   {
+   case 0x401:
+      switch (static_cast<const SimMessageEvent *>(ev)->message)
+      {
+      case 0x7a174:
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      }
+      break;
+   }
+@@ loc
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   int t = ev->type;
+   switch (t)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      break;
+   }

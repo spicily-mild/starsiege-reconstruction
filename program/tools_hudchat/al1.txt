@@ -1,0 +1,30 @@
+@@ old
+      SimManager *m = manager;
+      SimObject *po = m->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+@@ a
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(0x273));
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+@@ b
+      SimManager *m = manager;
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(m->findObject(0x273));
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+@@ c
+      SimManager *m;
+      m = manager;
+      SimObject *po = m->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+@@ d
+      SimManager *m = manager;
+      SimObject *po = m->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+      m = 0;
+@@ e
+      SimManager *m = manager;
+      SimObject *po = m->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);
+      PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
+      if (m == 0) return;

@@ -1,4 +1,4 @@
-// Reconstruction (partial file p1 of the second half of the HUD meter file). Retail 1.000 0x52554c-0x525718 (HudMtrSelectPopUp setItems, slot 67). Contiguous exact functions cut from
+// Reconstruction (partial file p1 of the second half of the HUD meter file). Retail 1.000 0x52554c-0x525940 (HudMtrSelectPopUp setItems, slot 67, slot 62, onRender; slot 62 and onRender added 2026-11-26 by hudchat: match after the Point2I local lr / a.y spellings). Contiguous exact functions cut from
 // recon/program/code/simGuiHud2.cpp (work draft with evidence and the not-yet-exact functions). Names are GUESSES, see simGuiHud.h.
 #include <g_surfac.h>
 #include <g_font.h>
@@ -51,6 +51,54 @@ void HudMtrSelectPopUp::hudSlot67()
    setVisible(false);
    if (root && this == root->getMouseLockedControl())
       root->mouseUnlock();
+}
+
+// 0x525718 (slot 62)
+bool HudMtrSelectPopUp::hudSlot62(Point2I p)
+{
+   bool r;
+   if (titleCtrl)
+   {
+      Point2I lr(extent.x - 1, titleCtrl->extent.y + padY[hudMode] * 2 - 1);
+      if (p.x < 0 || p.y < 0 || p.x > lr.x || p.y > lr.y)
+         r = false;
+      else
+         r = true;
+   }
+   else
+      r = false;
+   return r;
+}
+
+// 0x525780 (slot 30)
+void HudMtrSelectPopUp::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (mtrFlag1e8 && size() != 0)
+   {
+      sfc->setHazeSource(GFX_HAZE_NONE);
+      sfc->setShadeSource(GFX_SHADE_NONE);
+      sfc->setFillMode(GFX_FILL_CONSTANT);
+      sfc->setAlphaSource(GFX_ALPHA_CONSTANT);
+      sfc->setConstantAlpha(0.7f);
+      RectI r(offset.x, offset.y, offset.x + extent.x - 1, offset.y + extent.y - 1);
+      sfc->drawRect2d_f(&r, 0xf7);
+      sfc->setAlphaSource(GFX_ALPHA_NONE);
+      HudMtrCtrl::onRender(sfc, offset, updateRect);
+      if (titleCtrl)
+      {
+         int y = titleCtrl->extent.y + padY[hudMode] * 2 - 1;
+         Point2I a(0, y);
+         Point2I b(extent.x - 1, a.y);
+         a += offset;
+         b += offset;
+         sfc->drawLine2d(&a, &b, hudFlag1d0 ? 0xf0 : 0xf1);
+      }
+      int m = hudMode;
+      Point2I at(padX[m], padY[m]);
+      at += offset;
+      sfc->drawText_p(resourceSets[m].res0, &at, SimTagDictionary::getString(manager, 0x1fc15));
+      renderChildControls(sfc, offset, updateRect);
+   }
 }
 
 };

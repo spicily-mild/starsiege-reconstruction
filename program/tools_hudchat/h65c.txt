@@ -1,0 +1,12 @@
+@@ old
+         if (begin()[i] != titleCtrl && begin()[i] != listCtrl && (o = begin()[i]) != 0)
+@@ ol
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && (o = objectList[i]) != 0)
+@@ ol2
+         if (objectList.begin()[i] != titleCtrl && objectList.begin()[i] != listCtrl && (o = objectList.begin()[i]) != 0)
+@@ local
+         SimObject **a = begin();
+         if (*(a + i) != titleCtrl && *(a + i) != listCtrl && (o = *(a + i)) != 0)
+@@ localidx
+         SimObject **a = begin();
+         if (a[i] != titleCtrl && a[i] != listCtrl && (o = a[i]) != 0)

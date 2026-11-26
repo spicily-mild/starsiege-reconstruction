@@ -1,17 +1,117 @@
-// Reconstruction (retail 1.000, Starsiege-only; work draft). SimGui::HudMtrTimer, a countdown/count-up clock label of the HUD, retail
-// 0x525bac-0x526708 (+ the three-slot timer array in BSS). File bounds guess: the same 1999 file as HudMtrChatRecieve and
-// HudMtrSelectPopUp (one _DATA zone 0x6ded90-0x6df218, split_map_data.csv). NOT written: the constructor, the destructor (0x525ccc), onAdd
-// (0x525d5c), 0x525e8c, 0x526310 and 0x526710 (literals "%s%d", "00:00", ":0%i", ... in the shared _DATA; they cannot be a partial file).
-// Names are GUESSES (0.2-0.3), see simGuiHud2.h. The slot array (0x10c B each) is the file's static; written as a static array here.
+// Reconstruction (retail 1.000, Starsiege-only; hudtimer run 2026-11-26). The whole 1999 file of SimGui::HudMtrTimer, a countdown/count-up clock label of
+// the HUD, retail text 0x525ab8-0x526c9c: the copy of the Axis/Timer helper set 0x525ab8-0x525bac (StopWatch-like inlines, Timer::reset/getElapsed callers,
+// getters; NOT written, the delinker keeps it from retail, as in hudManager.cpp / esNavMarker.cpp), the HudMtrTimer functions 0x525bac-0x526710, then
+// HudTimerEvent pack/unpack (0x5269b0/0x526a34) and the compiler end block 0x526b28-0x526c9c (static initialiser: the three-slot timer array
+// at BSS 0x72b464 (element constructor 0x526ba4 = HudTimerSlot() { expired = true; }), HudTimerEvent::t (0x6df10c, tag 0x46a), the static destructor
+// 0x526b90, create/dump/initFields 0x526c18-0x526c98). Data 0x6df10c-0x6df218: ".sae .dtb .dtf", "%s%d", "00:00" x2 (not merged), ":0%i" ":%i" "0%i:%i%i" "%i:%i%i", "%8d %s\n".
+// Names are GUESSES (0.2-0.3), see simGuiHud2.h. HudTimerEvent is declared here (it was simGuiHudTimerEvent.h of the partial file simGuiHudTimerEvent.cpp, which
+// this file replaces) with the inline constructor the retail create (0x526c18) shows: type 0x46a, slot 7, label[0] = 0.
 #include <g_surfac.h>
 #include <g_font.h>
 #include "simGuiHud2.h"
+#include <string.h>
+#include <stdio.h>
+#include "simBase.h"
+#include "bitstream.h"
 #include "simTagDictionary.h"
+#include "simAction.h"   // ".sae": retail 0x6df1ac, first literal of the file's _DATA (default argument)
+#include "grdBlock.h"    // ".dtb"
+#include "grdFile.h"     // ".dtf"
+
+// HudTimerEvent (was simGuiHudTimerEvent.h). Retail RTTI: 300 B (0x12c), base SimEvent (0x20 B), vtable 0x6cca1c (10 slots), persistent tag 0x46a
+// (TaggedClass<HudTimerEvent> 0x6df10c). Members from pack/unpack; names GUESSES (0.3). Constructor from the retail create 0x526c18.
+class HudTimerEvent : public SimEvent
+{
+public:
+   int slot;                  // +0x20 (0..2: which timer, 3 bits; the constructor stores 7)
+   char label[0x100];         // +0x24 (the text shown next to the clock)
+   float seconds;             // +0x124 (< 0: switch the timer off; sent in quarter seconds, 14 bits, only when > 0)
+   int countUp;               // +0x128 (1: count up)
+
+   HudTimerEvent() { type = 0x46a; slot = 7; label[0] = 0; }
+   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+
+   DECLARE_PERSISTENT(HudTimerEvent);
+};
 
 namespace SimGui
 {
 
-static HudTimerSlot timers[3];                 // BSS 0x72b464
+// BSS 0x72b464. Retail has an element constructor 0x526ba4 (mov byte [eax], 1; ret) called through the vector initialiser 0x6b01ec by the static
+// initialiser 0x526b28. It belongs in HudTimerSlot (simGuiHud2.h), but that header is edited by two agents at once (a first edit was lost), so the
+// constructor sits in a local derived struct of the same size (hudtimer 2026-11-26; the lead may move it into the header: `HudTimerSlot() { expired = true; }`).
+struct HudTimerSlotInit : HudTimerSlot
+{
+   HudTimerSlotInit() { expired = true; }
+};
+static HudTimerSlotInit timers[3];
+
+// 0x525bac
+HudMtrTimer::HudMtrTimer()
+{
+   mtrFlag1ea = true;
+   setIds.clear();
+   setIds.push_back(8);
+   setIds.push_back(7);
+   listCtrl = 0;
+   tc[0].fontTag = 0x24a48;
+   tc[0].extra = 0;
+   tc[0].size.set(0xa0, 0);
+   tc[1].fontTag = 0x24a49;
+   tc[1].extra = 0;
+   tc[1].size.set(0xd2, 0);
+   timerState = 3;
+   curTime = -1.0f;
+   text = 0;
+   textWidth = 0;
+   dirty = false;
+}
+
+// 0x525ccc (slot 0)
+HudMtrTimer::~HudMtrTimer()
+{
+   if (text)
+      delete[] text;
+}
+
+// 0x525d5c (slot 13)
+bool HudMtrTimer::onAdd()
+{
+   if (!HudMtrCtrl::onAdd())
+      return false;
+   int slot = hudInt1e4 - 0xd;
+   int id = slot + 0x283;
+   manager->assignId(this, id);
+   sprintf(label, "%s%d", SimTagDictionary::getString(0x20056), slot + 1);
+   listCtrl = new Control;
+   manager->addObject(listCtrl);
+   addObject(listCtrl);
+   listCtrl->setStable(true);
+   int y = 0;
+   y = addLine(y);
+   y += 4;
+   int y2 = addLine(y);
+   listCtrl->extent.y = y2;
+   y2 += 6;
+   extent.y = y2;
+   clearDisplay();
+   hudSlot65(hudMode);
+   hudSlot63(hudScale);
+   hudSlot67();
+   if (timers[slot].expired == false)
+      startFromSlot();
+   return true;
+}
+
+// 0x525e8c (GUESS 0.3)
+void HudMtrTimer::clearDisplay()
+{
+   showText(label);
+   lineAt(1)->setText("00:00");
+   timerState = 3;
+   curTime = -1.0f;
+}
 
 // 0x525ec8 (slot 14)
 void HudMtrTimer::onRemove()
@@ -137,6 +237,29 @@ void HudMtrTimer::startFromSlot()
    setVisible(true);
 }
 
+// 0x526310 (GUESS 0.3): copies the label, sizes the two lines to the wider of it and "00:00"
+void HudMtrTimer::showText(const char *s)
+{
+   char *old = text;
+   char *p = new char[strlen(s) + 1];
+   text = p;
+   strcpy(p, s);
+   Control::iterator it = listCtrl->begin();
+   TextWrap *l0 = static_cast<TextWrap *>(nextChild(&it));
+   textWidth = font->getStrWidth(text);
+   int w = font->getStrWidth("00:00");
+   textWidth = max(textWidth, w);
+   textWidth += 4;
+   l0->extent.x = textWidth;
+   l0->setText(text);
+   TextWrap *l1 = static_cast<TextWrap *>(nextChild(&it));
+   l1->extent.x = textWidth;
+   listCtrl->extent.x = textWidth;
+   extent.x = textWidth + 6;
+   if (old)
+      delete[] old;
+}
+
 // 0x526428 (slot 43)
 void HudMtrTimer::onPreRender()
 {
@@ -213,4 +336,91 @@ SimObject *HudMtrTimer::nextChild(Control::iterator *it)
    return *(*it)++;
 }
 
+// 0x526710 (GUESS 0.3): advances the clock and rewrites the second line when the shown second changes
+void HudMtrTimer::updateClock()
+{
+   float prev = curTime;
+   float dt = manager->getCurrentTime() - lastTime;
+   lastTime = manager->getCurrentTime();
+   switch (timerState)
+   {
+      case 2:
+         curTime += dt;
+         if (hudFlag1c8)
+            return;
+         if (curTime > 3.0f)
+         {
+            clearDisplay();
+            hudSlot67();
+            return;
+         }
+         setVisible(((int) (curTime * 2.0f) % 2) == 1);
+         return;
+      case 1:
+         curTime += dt;
+         if (curTime > duration)
+         {
+            curTime = duration;
+            timerState = 2;
+         }
+         break;
+      case 0:
+         curTime -= dt;
+         if (curTime < 1.0f)
+         {
+            curTime = 0;
+            timerState = 2;
+         }
+         break;
+      case 3:
+         return;
+   }
+   int now = (int) curTime;
+   curTime = (timerState == 2) ? 0.0f : curTime;
+   if (now != (int) prev || dirty)
+   {
+      dirty = false;
+      TextWrap *line = lineAt(1);
+      char buf[64];
+      if (duration < 60.0f)
+      {
+         if ((float) now < 10.0f)
+            sprintf(buf, ":0%i", now);
+         else
+            sprintf(buf, ":%i", now);
+      }
+      else if (now < 600)
+         sprintf(buf, "0%i:%i%i", now / 60, (now % 60) / 10, now % 10);
+      else
+         sprintf(buf, "%i:%i%i", now / 60, (now % 60) / 10, now % 10);
+      line->setText(buf);
+   }
+}
+
+
 };
+
+Persistent::TaggedClass<HudTimerEvent> HudTimerEvent::t(0x46a);   // 0x6df10c
+
+// 0x5269b0 (slot 6)
+void HudTimerEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   bs->writeInt(slot, 3);
+   bs->writeString(label);
+   if (bs->writeFlag(seconds > 0.0f))
+      bs->writeInt((int) (seconds * 4.0f), 14);
+   bs->writeFlag(countUp == 1);
+}
+
+// 0x526a34 (slot 7)
+void HudTimerEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   slot = bs->readInt(3);
+   bs->readString(label);
+   if (bs->readFlag())
+      seconds = (float) bs->readInt(14) * 0.25f;
+   else
+      seconds = -1.0f;
+   countUp = bs->readFlag() ? 1 : 0;
+   address.set(0x275, 0);
+}

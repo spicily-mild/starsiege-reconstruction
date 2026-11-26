@@ -1,0 +1,17 @@
+@@ old
+      titleCtrl->position.set((extent.x - padY[hudMode]) - dims[hudMode].y, padY[hudMode]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+@@ x1
+      int x = (extent.x - padY[hudMode]) - dims[hudMode].y;
+      titleCtrl->position.set(x, padY[hudMode]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+@@ x2
+      titleCtrl->position.set(extent.x - dims[hudMode].y - padY[hudMode], padY[hudMode]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+@@ x3
+      titleCtrl->position.set(extent.x - (padY[hudMode] + dims[hudMode].y), padY[hudMode]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+@@ x4
+      int m = hudMode;
+      titleCtrl->position.set((extent.x - padY[m]) - dims[m].y, padY[m]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];

@@ -1,0 +1,23 @@
+@@ old
+   char *old = text;
+   char *p = new char[strlen(s) + 1];
+   text = p;
+   strcpy(p, s);
+@@ A
+   char *old = text;
+   strcpy(text = new char[strlen(s) + 1], s);
+@@ B
+   char *old = text;
+   text = new char[strlen(s) + 1];
+   strcpy(text, s);
+   char *old2 = old;
+@@ C
+   char *old = text;
+   text = 0;
+   text = new char[strlen(s) + 1];
+   strcpy(text, s);
+@@ D
+   char *old = text;
+   int n = strlen(s);
+   text = new char[n + 1];
+   strcpy(text, s);

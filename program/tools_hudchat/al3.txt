@@ -1,0 +1,32 @@
+@@ old
+   GuiTextFormat *t;
+   if (listCtrl->size() >= 25)
+   {
+      SimObject *first = *listCtrl->begin();
+@@ n
+   GuiTextFormat *t;
+   int n = listCtrl->size();
+   if (n >= 25)
+   {
+      SimObject *first = *listCtrl->begin();
+@@ eb
+   GuiTextFormat *t;
+   if (listCtrl->end() - listCtrl->begin() >= 25)
+   {
+      SimObject *first = *listCtrl->begin();
+@@ sz
+   GuiTextFormat *t;
+   if (listCtrl->size() >= 25)
+   {
+      Control::iterator it = listCtrl->begin();
+      SimObject *first = *it;
+@@ ft
+   GuiTextFormat *t;
+   if (listCtrl->size() >= 25)
+   {
+      SimObject *first = listCtrl->front();
+@@ sw
+   GuiTextFormat *t;
+   if (25 <= listCtrl->size())
+   {
+      SimObject *first = *listCtrl->begin();

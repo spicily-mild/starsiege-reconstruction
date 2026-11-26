@@ -1,0 +1,30 @@
+@@ old
+         if (!mtrFlag1e8)
+         {
+            chatSize = 0;
+            hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               chatSize = 0;
+               hudSlot71(1);
+            }
+         }
+@@ inl
+         if (!mtrFlag1e8)
+            resetSize(0);
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+               resetSize(1);
+         }
+@@@ recon/include/simGuiHud2.h
+@@ old
+   bool setChatSize(int n);                       // 0x5251dc (GUESS 0.3)
+@@ inl
+   bool setChatSize(int n);                       // 0x5251dc (GUESS 0.3)
+   void resetSize(int st) { chatSize = 0; hudSlot71(st); }

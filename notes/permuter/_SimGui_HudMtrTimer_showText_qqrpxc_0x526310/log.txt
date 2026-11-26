@@ -1,0 +1,5 @@
+start _SimGui_HudMtrTimer_showText_qqrpxc_0x526310: exact False, same size True, -S 92.4%, raw 71.7%
+round 1: 21 candidates
+round 2: 64 candidates
+round 3: 72 candidates
+best: (none) -> exact False same size True -S 92.4 raw 71.7 (start -S 92.4 raw 71.7); body in -

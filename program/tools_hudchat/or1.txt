@@ -1,0 +1,24 @@
+@@ old
+         Point2I a(0, y);
+         Point2I b(extent.x - 1, y);
+@@ set
+         Point2I a;
+         a.set(0, y);
+         Point2I b;
+         b.set(extent.x - 1, y);
+@@ seta
+         Point2I a(0, y), b(extent.x - 1, y);
+@@ ord
+         Point2I b(extent.x - 1, y);
+         Point2I a(0, y);
+@@ ay
+         Point2I a(0, y);
+         Point2I b(extent.x - 1, a.y);
+@@ zero
+         Point2I a(0, 0);
+         a.y = y;
+         Point2I b(extent.x - 1, y);
+@@ xs
+         int xe = extent.x - 1;
+         Point2I a(0, y);
+         Point2I b(xe, y);

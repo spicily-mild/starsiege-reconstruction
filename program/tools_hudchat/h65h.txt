@@ -1,0 +1,27 @@
+@@ old
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);
+@@ bare
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i])
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);
+@@ bare2
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i])
+         {
+            ((Control *) objectList[i])->position.set(padX[hudMode], y);
+@@ ref
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            SimObject *&r = objectList[i];
+            static_cast<Control *>(r)->position.set(padX[hudMode], y);
+@@ refc
+         SimObject *&r = objectList[i];
+         if (r != titleCtrl && r != listCtrl && r != 0)
+         {
+            static_cast<Control *>(r)->position.set(padX[hudMode], y);
+@@ brk
+         if (objectList[i] == titleCtrl || objectList[i] == listCtrl || objectList[i] == 0)
+            continue;
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);

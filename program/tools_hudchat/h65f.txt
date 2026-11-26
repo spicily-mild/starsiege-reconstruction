@@ -1,0 +1,45 @@
+@@ old
+      titleCtrl->position.set((extent.x - padY[hudMode]) - dims[hudMode].y, padY[hudMode]);
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+      listCtrl->position.set(padX[hudMode], y);
+      y += dims[hudMode].y + padY[hudMode];
+      for (int i = size() - 1; i >= 0; i--)
+      {
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);
+@@ p1
+      Point2I pt = Point2I((extent.x - padY[hudMode]) - dims[hudMode].y, padY[hudMode]);
+      titleCtrl->position = pt;
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+      listCtrl->position.set(padX[hudMode], y);
+      y += dims[hudMode].y + padY[hudMode];
+      for (int i = size() - 1; i >= 0; i--)
+      {
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);
+@@ p2
+      Point2I pt((extent.x - padY[hudMode]) - dims[hudMode].y, padY[hudMode]);
+      titleCtrl->position = pt;
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+      Point2I pl(padX[hudMode], y);
+      listCtrl->position = pl;
+      y += dims[hudMode].y + padY[hudMode];
+      for (int i = size() - 1; i >= 0; i--)
+      {
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);
+@@ p3
+      Point2I pt;
+      pt.set((extent.x - padY[hudMode]) - dims[hudMode].y, padY[hudMode]);
+      titleCtrl->position = pt;
+      int y = dims[hudMode].y + padY[hudMode] * 2 + padY[hudMode];
+      listCtrl->position.set(padX[hudMode], y);
+      y += dims[hudMode].y + padY[hudMode];
+      for (int i = size() - 1; i >= 0; i--)
+      {
+         if (objectList[i] != titleCtrl && objectList[i] != listCtrl && objectList[i] != 0)
+         {
+            static_cast<Control *>(objectList[i])->position.set(padX[hudMode], y);

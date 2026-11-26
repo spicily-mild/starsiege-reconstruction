@@ -77,6 +77,9 @@ public:
    virtual int hudSlot73();
    virtual void onPreRender();
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+   // slot 36 override, retail 0x525308 = a bare `ret` (an inline virtual emitted after the Responder array constructor 0x5252e0; hudchat 2026-11-26).
+   // A non-void function with no code returns whatever eax holds (this): written as `return this` (GUESS: the 1999 body may be empty).
+   virtual Control *findHitControl(const Point2I &pt) { return this; }
    void addLine(HudChatMsg *msg, bool sound);     // 0x524ef8 (GUESS 0.3)
    void layoutLines();                            // 0x524ad0 (GUESS 0.3)
    bool setChatSize(int n);                       // 0x5251dc (GUESS 0.3)

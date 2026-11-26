@@ -1,0 +1,15 @@
+@@ old
+      int xm = extent.x - 1;
+      int ym = titleCtrl->extent.y + padY[hudMode] * 2 - 1;
+      if (p.x < 0 || p.y < 0 || p.x > xm || p.y > ym)
+@@ pt
+      Point2I lr(extent.x - 1, titleCtrl->extent.y + padY[hudMode] * 2 - 1);
+      if (p.x < 0 || p.y < 0 || p.x > lr.x || p.y > lr.y)
+@@ pt2
+      Point2I lr;
+      lr.x = extent.x - 1;
+      lr.y = titleCtrl->extent.y + padY[hudMode] * 2 - 1;
+      if (p.x < 0 || p.y < 0 || p.x > lr.x || p.y > lr.y)
+@@ rect
+      RectI rc(0, 0, extent.x - 1, titleCtrl->extent.y + padY[hudMode] * 2 - 1);
+      if (p.x < rc.upperL.x || p.y < rc.upperL.y || p.x > rc.lowerR.x || p.y > rc.lowerR.y)

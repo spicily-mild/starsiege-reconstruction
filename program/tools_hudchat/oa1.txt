@@ -1,0 +1,27 @@
+@@ old
+   int v = dims[0].y;
+   titleCtrl->sizeA.set(v, v);
+   int w = dims[1].y;
+   titleCtrl->sizeB.set(w, w);
+@@ direct
+   titleCtrl->sizeA.set(dims[0].y, dims[0].y);
+   titleCtrl->sizeB.set(dims[1].y, dims[1].y);
+@@ tmp
+   Point2I t0(dims[0].y, dims[0].y);
+   titleCtrl->sizeA = t0;
+   Point2I t1(dims[1].y, dims[1].y);
+   titleCtrl->sizeB = t1;
+@@ assign
+   titleCtrl->sizeA = Point2I(dims[0].y, dims[0].y);
+   titleCtrl->sizeB = Point2I(dims[1].y, dims[1].y);
+@@ vv
+   int v = dims[0].y;
+   int w = dims[1].y;
+   titleCtrl->sizeA.set(v, v);
+   titleCtrl->sizeB.set(w, w);
+@@ ptrs
+   HudPopTitle *t = titleCtrl;
+   int v = dims[0].y;
+   t->sizeA.set(v, v);
+   int w = dims[1].y;
+   t->sizeB.set(w, w);

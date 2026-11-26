@@ -1,0 +1,32 @@
+@@ old
+   titleCtrl = new HudPopTitle;
+   int v = dims[0].y;
+   titleCtrl->sizeA.set(v, v);
+   int w = dims[1].y;
+   titleCtrl->sizeB.set(w, w);
+@@ g1
+   HudPopTitle *t = new HudPopTitle;
+   titleCtrl = t;
+   int v = dims[0].y;
+   t->sizeA.set(v, v);
+   int w = dims[1].y;
+   t->sizeB.set(w, w);
+@@ g2
+   HudPopTitle *t = new HudPopTitle;
+   titleCtrl = t;
+   int v = dims[0].y;
+   t->sizeA.set(v, v);
+   int w = dims[1].y;
+   titleCtrl->sizeB.set(w, w);
+@@ g3
+   HudPopTitle *t = new HudPopTitle;
+   titleCtrl = t;
+   t->sizeA.set(dims[0].y, dims[0].y);
+   titleCtrl->sizeB.set(dims[1].y, dims[1].y);
+@@ g4
+   HudPopTitle *t = new HudPopTitle;
+   titleCtrl = t;
+   int v = dims[0].y;
+   int w = dims[1].y;
+   t->sizeA.set(v, v);
+   titleCtrl->sizeB.set(w, w);

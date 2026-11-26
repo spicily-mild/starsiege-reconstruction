@@ -1,0 +1,113 @@
+@@ old
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   switch (ev->type)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+      break;
+   }
+@@ ifsub
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   if (ev->type - 0x401 == 0)
+   {
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+   }
+@@ ifcmp
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   if (ev->type == 0x401)
+   {
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+   }
+@@ ifand
+bool HudMtrChatRecieve::processEvent(const SimEvent *ev)
+{
+   if (ev->type == 0x401 && static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+   {
+      {
+         if (!mtrFlag1e8)
+         {
+            HudMtrChatRecieve *p = this;
+            chatSize = 0;
+            p->hudSlot71(0);
+         }
+         else
+         {
+            chatSize++;
+            if (chatSize >= 3)
+            {
+               HudMtrChatRecieve *p = this;
+               chatSize = 0;
+               p->hudSlot71(1);
+            }
+         }
+         hudSlot65(hudMode);
+         hudSlot63(hudScale);
+         hudSlot70();
+      }
+   }
