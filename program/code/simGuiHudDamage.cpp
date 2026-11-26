@@ -3,7 +3,7 @@
 // Bounds (lead): starts with the constructor 0x520e40 (vtable 0x6de888, RTTI 780 B); ends with the static ctor/dtor of the global PointArray
 // 0x72b408 (0x5232dc/0x5232e8), the empty HudDamageConsts element ctor 0x5232f8, nine Responder thunks 0x5232fc-0x523334 / 0x52333c and the
 // inline-function block 0x523344-0x523438 (compiler output, comes with the constructor, C30). HudMtrTarget (0x523438) is the next file.
-// Not in this draft (run 2): onAdd 0x520ffc (1660 B) and renderShape 0x521794 (5000 B). Already swapped elsewhere: simGuiHud_p3 (0x522b1c-0x522b68),
+// Swapped: onAdd, onRemove, shutdownE as simGuiHudDamage_p1 (0x520ffc-0x521794), onRender as _p2; the ctor waits (C30), renderShape 0x521794 at its stop rule (99%). Already swapped elsewhere: simGuiHud_p3 (0x522b1c-0x522b68),
 // simGuiHud_p4 (0x522eac-0x5232dc).
 #include <g_surfac.h>
 #include <g_font.h>
