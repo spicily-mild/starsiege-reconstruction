@@ -150,6 +150,7 @@ class HudMtrRadar : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrRadar);   // getClass 0x4c5cd4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    float range;                         // 0x298
    struct Speed                         // 0x29c, 0x54 B (its inline constructor clears it: the constructor memsets before it builds bmps)
    {

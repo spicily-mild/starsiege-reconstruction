@@ -34,7 +34,7 @@ void HudMtrCtrl::hudSlot71(int a)
 }
 
 // 0x513c44 (slot 72)
-Vector<int> *HudMtrCtrl::hudSlot72()
+Vector<HudSetId> *HudMtrCtrl::hudSlot72()
 {
    return &setIds;
 }

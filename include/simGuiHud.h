@@ -40,6 +40,12 @@ namespace Hud { enum MeterType { MeterTypeUnknown = 0 }; };
 namespace SimGui
 {
 
+// Element type of HudMtrCtrl::setIds (placeholder name, GUESS 0.1, 61st session): a 4-byte type that is none of int, long,
+// unsigned int, unsigned long (their Vector::resize instances lie earlier: 0x423338, 0x40d28c, 0x44617c, 0x4c5594) and not
+// Hud::MeterType (the HUD dtors destroy setIds with 0x5146a4, not Vector<Hud::MeterType>'s 0x50a204). Its Vector dtor 0x5146a4
+// and resize 0x5146f0 are first laid out in the HudMtr file (pinned in tools/communal_pins.txt). Every HUD ctor push_backs ids 2..9.
+enum HudSetId { HudSetIdUnknown = 0 };
+
 // What HudMtrCtrl::target points to (the player's vehicle; offsets from the retail code of the meters, names GUESSES 0.2).
 // retail 0x419354 is called on a 8-byte element of the vector at +0x718 (a mount slot; the test it makes is not decoded).
 struct HudMountSlot
@@ -103,6 +109,7 @@ class HudBaseCtrl : public ActiveCtrl
 private:
    typedef ActiveCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudBaseCtrl);   // getClass 0x4c5cac (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    bool hudFlag1bc;            // 0x1bc (1)
    Point2F hudScale;           // 0x1c0 (0.5, 0.5; passed by value to slot 63 by WeapDisplay::onPreRender)
    bool hudFlag1c8;            // 0x1c8
@@ -118,6 +125,13 @@ public:
    virtual void inspectWrite(Inspect *insp);     // retail 0x50c8bc
    virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // 0x50c7dc
    virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // 0x50c780
+   // Five overrides retail's HUD meter vtables hold (tgt1 blocker, 61st session; slots from vtable_check.py on HudMtrTarget 0x6dea2c,
+   // names = the Control/ActiveCtrl virtuals of those slots in our headers; bodies not written yet, the parts call retail's):
+   virtual void resize(const Point2I &newPosition, const Point2I &newExtent);  // slot 32, 0x50c4a8 (Control::resize, then hudCanvasLarge 0x508aa0)
+   virtual Int32 getMouseCursorTag();            // slot 40, 0x50c708
+   virtual void onMouseDown(const Event &event); // slot 54, 0x50c528 (globalToLocalCoord)
+   virtual void onMouseUp(const Event &event);   // slot 55, 0x50c5a8 (ActiveCtrl::onMouseUp, Canvas::mouseUnlock)
+   virtual void onMouseDragged(const Event &event);  // slot 56, 0x50c5dc
    virtual bool hudSlot62(Point2I);
    virtual void hudSlot63(Point2F);
    virtual void hudSlot64();
@@ -129,6 +143,7 @@ class HudMtrCtrl : public HudBaseCtrl
 private:
    typedef HudBaseCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrCtrl);   // getClass 0x4c5ccc (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    struct ResourceSet
    {
       Int32 tag0;
@@ -164,7 +179,7 @@ public:
    Int32 mtrInt22c;            // 0x22c
    float mtrAngle230;          // 0x230 (was mtrInt230; only copied to/from HudMtrDamage +0x2d4, a float angle there: dmg2 run, GUESS 0.3)
    char padMtr234[0x238 - 0x234];
-   Vector<int> setIds;         // 0x238
+   Vector<HudSetId> setIds;    // 0x238 (element type: see HudSetId; was Vector<int>)
    ResourceSet resourceSets[2];// 0x248
 
    HudMtrCtrl();
@@ -184,7 +199,7 @@ public:
    virtual void hudSlot69();        // state -> flag bytes (Damage 0x523178)
    virtual void hudSlot70();        // flag bytes -> state words (Damage 0x5231c4)
    virtual void hudSlot71(int);
-   virtual Vector<int> *hudSlot72();   // returns &setIds (0x513c44)
+   virtual Vector<HudSetId> *hudSlot72();   // returns &setIds (0x513c44)
    virtual int hudSlot73();
    virtual void hudSlot74(int mode, int count, float interval);
    virtual bool hudSlot75();
@@ -201,6 +216,7 @@ class HudMtrWeapDisplay : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrWeapDisplay);   // getClass 0x4c5cec (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    struct DispConsts
    {
       Resource<GFXBitmap> bmpA;     // +0x00
@@ -243,6 +259,7 @@ class HudMtrDamage : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrDamage);   // getClass 0x4c5cf4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    GFXBitmap *damageSfc;            // 0x298 (0; a bitmap used as render target and texture)
    GFXSurface *damageSfcMem;        // 0x29c (was damageInt29c; GFXDeviceManager vfunc +0x14 result in 0x520ffc, freed by vfunc +0x18 in onRemove, drawBitmap2d source in onRender; dmg1 run)
    TS::PerspectiveCamera *damageCam; // 0x2a0 (was damageInt2a0; 0x1b8 B object, vtable 0x6d8ac8, new'd in 0x520ffc, deleted in onRemove 0x521678; dmg1 run)
@@ -285,6 +302,7 @@ class HudMtrTarget : public HudMtrDamage
 private:
    typedef HudMtrDamage Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrTarget);   // getClass 0x4c5cfc (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    const char *tgtName30c;          // 0x30c (default name)
    bool tgtFlag310;                 // 0x310
    HudVehicle *tgtObject;           // 0x314 (the vehicle's current target object, 0x604 of the vehicle)
@@ -308,6 +326,7 @@ class HudMtrIntDamage : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrIntDamage);   // getClass 0x4c5d14 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    struct IntConsts { Int32 fontTag; Point2I size; Int32 extra; Int32 unk; IntConsts() {} };
    IntConsts ic[2];                 // 0x298 (0x14 B each)
    Control *listCtrl;               // 0x2c0 (created in onAdd; its children are TextWrap lines)
@@ -370,6 +389,7 @@ class HudMtrSelectPopUp : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrSelectPopUp);   // getClass 0x4c5d0c (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    Int32 padX[2];                   // 0x298 (2, 4)
    Int32 padY[2];                   // 0x2a0 (1, 2)
    Point2I dims[2];                 // 0x2a8 (0x78,0xb) (0xa5,0xe)

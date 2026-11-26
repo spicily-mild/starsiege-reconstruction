@@ -90,6 +90,7 @@ class HudMtrAimReticle : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrAimReticle);   // getClass 0x4c5ce4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    AimMode mode[2];                     // 0x298
    Point3F lead;                        // 0x328
    char pad334[0x33c - 0x334];          // 0x334

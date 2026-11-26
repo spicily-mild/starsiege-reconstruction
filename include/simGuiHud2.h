@@ -59,6 +59,7 @@ class HudMtrChatRecieve : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrChatRecieve);   // getClass 0x4c5d04 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    HudChatConsts cc[2];           // 0x298
    Int32 chatSize;                // 0x300 (0..2, the three window heights; the size state: mtrState 1 = small, 2 = big)
    Control *frameCtrl;            // 0x304
@@ -98,6 +99,7 @@ class HudMtrTimer : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrTimer);   // getClass 0x4c5d1c (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    HudTimerConsts tc[2];          // 0x298
    Control *listCtrl;             // 0x2c0 (two TextWrap lines: a title and the clock)
    Resource<GFXFont> font;        // 0x2c4
@@ -137,6 +139,7 @@ class HudMtrCommand : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrCommand);   // getClass 0x4c5d24 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    virtual void hudSlot71(int);
    virtual int hudSlot73();
 };
@@ -149,6 +152,7 @@ struct HudTitleSet { Int32 width; Int32 height; Int32 fontTag; char pad[0x1c - 1
 class HudSimpleText : public HudBaseCtrl
 {
 public:
+   DECLARE_PERSISTENT(HudSimpleText);   // getClass 0x4c5cb4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    HudTitleSet sets[2];              // 0x1e8
    Int32 titleTag;                   // 0x220
    char padS[0x278 - 0x224];
@@ -156,6 +160,7 @@ public:
 class HudTitleWin : public HudSimpleText
 {
 public:
+   DECLARE_PERSISTENT(HudTitleWin);   // getClass 0x4c5c7c (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    Int32 spacing[2];                 // 0x278
    virtual bool onAdd();             // retail 0x50ca4c (slot 13)
    virtual void hudSlot65(int);      // retail 0x50ae00
@@ -175,6 +180,7 @@ public:
 class HudDlgScoreBoard : public HudTitleWin
 {
 public:
+   DECLARE_PERSISTENT(HudDlgScoreBoard);   // getClass 0x4c5d34 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    GuiScoreBoardController *scoreList;          // 0x280
    virtual bool onAdd();
    virtual void hudSlot65(int);

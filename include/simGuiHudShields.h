@@ -74,6 +74,7 @@ class HudMtrShields : public HudMtrCtrl
 private:
    typedef HudMtrCtrl Parent;
 public:
+   DECLARE_PERSISTENT(HudMtrShields);   // getClass 0x4c5cdc (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    const char *label;                   // 0x298
    unsigned char shade[256];            // 0x29c
    bool dirty;                          // 0x39c
