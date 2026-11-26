@@ -10,6 +10,12 @@ class SimpleText
 public:
    bool onAdd();        // real member, swapped simGuiSimpleText.cpp
 };
+class GuiTitleWin       // real names (tickerCtrl_p.h, ticker run 2026-11-26); minimal declaration for the two callees
+{
+public:
+   void loadBitmaps(long tag);   // 0x4e0248 (was setFont)
+   void setStyle(long s);        // 0x4e01d8 (was setFontHL)
+};
 }
 
 struct J10F4e0308
@@ -19,15 +25,13 @@ struct J10F4e0308
    char _p1[4];
    int fontNameTagHL;   // +0x2f8
    bool onAdd();
-   void setFont(int);
-   void setFontHL(int);
 };
 
 // 0x4e0308
 bool J10F4e0308::onAdd()
 {
    if (!reinterpret_cast<SimGui::SimpleText *>(this)->onAdd()) return false;
-   setFont(fontNameTag);
-   setFontHL(fontNameTagHL);
+   reinterpret_cast<SimGui::GuiTitleWin *>(this)->loadBitmaps(fontNameTag);    // was setFont
+   reinterpret_cast<SimGui::GuiTitleWin *>(this)->setStyle(fontNameTagHL);     // was setFontHL
    return true;
 }
