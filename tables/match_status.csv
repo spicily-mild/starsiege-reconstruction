@@ -1014,7 +1014,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43ff78,,class:Flyer,48,matching,100.0,0,,integration-relink,0
 0x43ffa8,,class:Flyer,48,matching,100.0,0,,integration-relink,0
 0x43ffd8,,class:Flyer,48,matching,100.0,0,,integration-relink,0
-0x440008,,class:Flyer,100,unstarted,,0,,,0
+0x440008,,class:Flyer,100,matching,100.0,0,,integration-relink,0
 0x44006c,,class:Flyer,52,matching,100.0,0,,integration-relink,0
 0x4400a0,,class:Flyer,404,unstarted,,0,,,0
 0x440234,,class:Flyer,632,unstarted,,0,,,0

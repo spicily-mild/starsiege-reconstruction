@@ -692,6 +692,7 @@ recon/program/code/simGuiHudScoreBoard.cpp 528640 6df850
 recon/program/code/flyer_p5a.cpp 43b194
 recon/program/code/flyer_p6a.cpp 43ff3c
 recon/program/code/flyer_p6c.cpp 44006c
+recon/program/code/flyer_p6b.cpp 440008
 recon/program/code/flyer_p3d.cpp 439330
 recon/program/code/flyer_p2c.cpp 4386cc
 recon/program/code/flyer_p2b.cpp 4381b4

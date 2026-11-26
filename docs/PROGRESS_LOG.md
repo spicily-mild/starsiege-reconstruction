@@ -5148,3 +5148,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   GuiTextFormat's, inline in its class body (quirk C84); GuiTextFormat's destructor undeclared (implicit: no vptr stores, 37 B); the local
   GuiTextFormat declares its overrides read/write/inspectRead/inspectWrite/onRender (else the delinker names the overrides with the base's
   names: HANDOFF_MATCHING §8 trap 21). No pin needed. 768 files, 56.124%, ALL CHECKS PASSED.
+- 2026-11-26 (70th): flyer_p6b (FlyerTrack::onDeleteNotify 0x440008, 100 B) in. The swapped twin SelectionSet_43760c is Flyer::onDeleteNotify
+  (vtable Flyer#18): rewritten on flyer_p.h as `notifyCE4.onDeleteNotify(obj); Vehicle::onDeleteNotify(obj);` (stand-ins SelectionSet,
+  ObjectList::removeStable, VehicleBase::onDeleteNotify: placeholder_names.csv 3 rows; two_names_plan item 8 resolved). flyer_p.h: padCE8
+  sized from sizeof(FlyerTrack) (flagD68 and later were 0x30 B too far; nothing swapped used them). 769 files, 56.127%, ALL CHECKS PASSED, first try.

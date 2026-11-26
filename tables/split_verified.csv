@@ -69,6 +69,7 @@ recon/program/code/flyer_p4c.cpp,flyer_p4c.obj,0x43ab60,0x43ab68,,,1
 recon/program/code/flyer_p5a.cpp,flyer_p5a.obj,0x43b194,0x43b1c4,,,1
 recon/twins/int/code/clampedScale_43b1c4.cpp,clampedScale_43b1c4.obj,0x43b1c4,0x43b204,,,1
 recon/program/code/flyer_p6a.cpp,flyer_p6a.obj,0x43ff3c,0x440008,,,1
+recon/program/code/flyer_p6b.cpp,flyer_p6b.obj,0x440008,0x44006c,,,1
 recon/program/code/flyer_p6c.cpp,flyer_p6c.obj,0x44006c,0x4400a0,,,1
 recon/program/code/flyer_p4a.cpp,flyer_p4a.obj,0x4420ac,0x4421d4,,,1
 recon/program/code/turret_p3a.cpp,turret_p3a.obj,0x442ee8,0x442f84,,,1
