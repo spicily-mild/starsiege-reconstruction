@@ -1,7 +1,8 @@
 #!/bin/sh
 # Test of .claude/hooks/guard_check_state.sh (WORK_PACKAGES D2). usage: sh scripts/hook_test.sh [HOOK]   (repo root)
 # Holds work/.check_state.lock with this shell's PID, feeds the hook JSON tool calls, and prints "N of 10" for the gate set
-# (5 that must be blocked, 5 that must pass) and a second line for the extended set. Refuses to run while check_state runs.
+# (5 that must be blocked, 5 that must pass), a second line for the extended set and a third for the recon tree set
+# (git stash/checkout/reset in recon, 2026-11-26). Refuses to run while check_state runs.
 cd "$(dirname "$0")/.." || exit 1
 HOOK=${1:-.claude/hooks/guard_check_state.sh}
 lock=work/.check_state.lock
@@ -11,6 +12,7 @@ CLAUDE_PROJECT_DIR=$(pwd) HOOK="$HOOK" python3 -I - <<'EOF_CASES'
 import json, os, subprocess
 hook = os.environ['HOOK']
 def bash(c): return {'tool_name': 'Bash', 'tool_input': {'command': c}}
+def bash_in(c, cwd): return {'tool_name': 'Bash', 'cwd': cwd, 'tool_input': {'command': c}}   # cwd = the session's shell folder (PreToolUse JSON)
 def edit(p): return {'tool_name': 'Edit', 'tool_input': {'file_path': p, 'old_string': 'a', 'new_string': 'b'}}
 root = os.getcwd()
 GATE = [
@@ -51,6 +53,27 @@ EXT = [
  ('pass',  'sed -i on another file',              bash("sed -i 's/169/179/' docs/WORK_PACKAGES.md  # recon/include/ untouched")),
  ('pass',  'cp of the delinker to a backup',      bash("cp scripts/delink_retail.py work/delink_retail.py.bak")),
 ]
+# 2026-11-26 (owner: "block git stash, checkout and reset in recon/ while the lock file exists"): the first case is the call that got through that day
+TREE = [
+ ('block', 'git -C recon stash',                  bash("cd work/chatsch_hdr && git -C ../../recon stash -q && ls")),
+ ('block', 'git -C recon stash pop',              bash("git -C recon stash pop -q")),
+ ('block', 'cd recon; git checkout of a source',  bash("cd recon && git checkout program/code/vehicle_m1.cpp")),
+ ('block', 'git -C recon reset --hard',           bash("git -C recon reset --hard HEAD")),
+ ('block', 'git -C recon/program checkout .',     bash("git -C recon/program checkout .")),
+ ('block', 'git stash, shell folder is recon',    bash_in("git stash", root + '/recon')),
+ ('block', 'git checkout, shell in recon/program', bash_in("git checkout code/x.cpp", root + '/recon/program')),
+ ('block', 'sh -c with git -C recon stash',       bash("sh -c 'git -C recon stash'")),
+ ('block', 'sed -i include/, shell folder recon', bash_in("sed -i 's/a/b/' include/persist.h", root + '/recon')),
+ ('pass',  'git -C recon stash list',             bash("git -C recon stash list")),
+ ('pass',  'git stash in the main repo',          bash("git stash")),
+ ('pass',  'main-repo checkout from recon',       bash_in("git -C .. checkout docs/STATUS.md", root + '/recon')),
+ ('pass',  'recon status, log, diff',             bash("git -C recon status --short; git -C recon log -1 --oneline; git -C recon diff --stat")),
+ ('pass',  'git show HEAD:file into work/',       bash("git -C recon show HEAD:program/code/vehicle_m1.cpp > work/old_vehicle_m1.cpp")),
+ ('pass',  'recon add and commit',                bash("git -C recon add -A include program/code && git -C recon commit -q -m 'x'")),
+ ('pass',  'commit message naming the commands',  bash("git -C recon commit -q -m 'never git stash, git checkout or git reset in recon while the gate runs'")),
+ ('pass',  'echo of the command into a doc',      bash("echo 'git -C recon stash is blocked' >> docs/notes.md")),
+ ('pass',  'git status, shell folder is recon',   bash_in("git status --short && git log -1 --oneline", root + '/recon')),
+]
 def run(cases, label):
     ok = 0
     for want, name, js in cases:
@@ -61,4 +84,5 @@ def run(cases, label):
     print('%s: %d of %d' % (label, ok, len(cases)))
 run(GATE, 'gate set')
 run(EXT, 'extended set')
+run(TREE, 'recon tree set (2026-11-26)')
 EOF_CASES

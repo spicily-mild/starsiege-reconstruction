@@ -6,9 +6,11 @@ Blocked (the protected path is the TARGET): a redirection (>, >>, tee) into it; 
 as destination; mv, rm, rmdir, unlink, truncate, touch, chmod, patch with it as an argument (rm and mv also on a parent folder);
 git checkout/restore/reset/stash/clean/apply/mv/rm naming it; Python code (heredoc or -c) that opens it for writing, or removes,
 renames or copies onto it, also through a variable that was assigned its name; Edit/Write tools on it.
+Also blocked (2026-11-26, the owner's word): `git stash`, `git checkout` and `git reset` anywhere in the recon repo (`git -C recon ...`,
+after `cd recon`, or when the session's shell folder is inside recon/), with or without a path; `git stash list/show` pass.
 Not blocked: reading it (grep, cat, cp FROM it, running the delinker), and text that merely names it (a heredoc into docs/, a
 Python string written to another file). When a command cannot be parsed, the old broad rule applies (names the path + looks like a write)."""
-import io, json, re, shlex, sys, tokenize
+import io, json, os, re, shlex, sys, tokenize
 
 PROT = re.compile(r'recon/include(/|\b)|scripts/delink_retail\.py|(^|/)delink_retail\.py$')
 PARENTS = {'recon', 'scripts', 'recon/include'}
@@ -18,11 +20,21 @@ GIT_WRITE = {'checkout', 'restore', 'reset', 'stash', 'clean', 'apply', 'am', 'm
 PY_WRITERS = {'write_text', 'write_bytes', 'unlink', 'rename', 'replace', 'remove', 'rmtree', 'move', 'copy', 'copy2', 'copyfile', 'copytree', 'truncate', 'touch'}
 
 
+RECON_TREE = True                                # git stash/checkout/reset anywhere in the recon repo is blocked (guard_other_projects.py sets False)
+TREE_GIT = {'stash', 'checkout', 'reset'}
 RECON_REL = True                                 # `include/...` after `cd recon` / `git -C recon` is recon/include (guard_other_projects.py sets False: not its paths)
 def prot(tok, in_recon=False):
     t = tok.strip('\'"')
     if PROT.search(t): return True
     return RECON_REL and in_recon and re.match(r'(\./)?include(/|$)', t) is not None
+
+
+def in_recon_dir(p, cur):
+    """Is the folder `p` (a `cd` or `git -C` argument) inside the recon repo? `cur` = the shell is inside it now (for a relative path)."""
+    p = p.rstrip('/') or '/'
+    if re.search(r'(^|/)recon(/|$)', p): return True
+    if p.startswith(('/', '~', '$')): return False
+    return bool(cur) and not p.startswith('..')
 
 
 def split_heredocs(cmd):
@@ -147,7 +159,7 @@ def flatten(text):
     return ''.join(out)
 
 
-def shell_writes(cmd, depth=0):
+def shell_writes(cmd, depth=0, in0=False, tree0=False):
     text, docs = split_heredocs(cmd)
     for word, body in docs:
         w = word.rsplit('/', 1)[-1]
@@ -155,9 +167,9 @@ def shell_writes(cmd, depth=0):
             r = python_writes(body)
             if r: return r
         elif w in ('sh', 'bash', 'dash') and depth < 3:
-            r = shell_writes(body, depth + 1)
+            r = shell_writes(body, depth + 1, in0, tree0)
             if r: return r
-    if not PROT.search(text) and not re.search(r'\b(include|recon|scripts)\b', text): return None
+    if not PROT.search(text) and not re.search(r'\b(include|recon|scripts)\b', text) and not ((in0 or tree0) and re.search(r'\bgit\b', text)): return None
     try:
         lex = shlex.shlex(flatten(text), posix=True, punctuation_chars=True); lex.whitespace_split = True
         lex.commenters = ''
@@ -170,7 +182,7 @@ def shell_writes(cmd, depth=0):
             if cur: cmds.append(cur); cur = []
         else: cur.append(t)
     if cur: cmds.append(cur)
-    in_recon = False
+    in_recon = in0; tree = tree0                     # tree: inside the recon repo (any depth); in_recon: in recon/ itself (include/ is relative to it)
     for c in cmds:
         # redirections
         args = []
@@ -188,7 +200,7 @@ def shell_writes(cmd, depth=0):
         nonopt = [a for a in rest if not a.startswith('-')]
         anyp = any(prot(a, in_recon) for a in rest)
         parent = any(a.rstrip('/').removeprefix('./') in PARENTS for a in nonopt)
-        if w == 'cd' and nonopt: in_recon = nonopt[0].rstrip('/').endswith('recon'); continue
+        if w == 'cd' and nonopt: tree = in_recon_dir(nonopt[0], tree); in_recon = nonopt[0].rstrip('/').endswith('recon'); continue
         if w == 'tee' and anyp: return 'tee into a protected path'
         if w == 'sed' and anyp and any(re.match(r'^-[a-zA-Z]*i', a) or a.startswith('--in-place') for a in rest): return 'sed -i on a protected path'
         if w == 'perl' and anyp and any(re.match(r'^-[a-zA-Z0-9]*i', a) for a in rest): return 'perl -i on a protected path'
@@ -203,18 +215,23 @@ def shell_writes(cmd, depth=0):
         if w in ('mv', 'rm', 'rmdir', 'unlink', 'truncate', 'touch', 'chmod', 'chown', 'patch', 'shred') and (anyp or (w in ('mv', 'rm') and parent)):
             return '%s on a protected path' % w
         if w == 'git':
-            j = 0; gdir = in_recon; cdir = ''
+            j = 0; gdir = in_recon; cdir = ''; tdir = tree
             while j < len(rest) and rest[j].startswith('-'):
-                if rest[j] == '-C' and j + 1 < len(rest): cdir = rest[j + 1]; gdir = gdir or rest[j + 1].rstrip('/').endswith('recon'); j += 2
+                if rest[j] == '-C' and j + 1 < len(rest): cdir = rest[j + 1]; gdir = gdir or rest[j + 1].rstrip('/').endswith('recon'); tdir = in_recon_dir(rest[j + 1], tdir); j += 2
                 elif rest[j] == '-c': j += 2
                 else: j += 1
             if j < len(rest) and rest[j] in GIT_WRITE and any(prot(a, gdir) for a in rest[j + 1:]): return 'git %s on a protected path' % rest[j]
+            # 2026-11-26 (owner: "block git stash, checkout and reset in recon/ while the lock file exists"): they change the files the
+            # running check compiles whatever path they name (a `git -C recon stash` for a before/after comparison cost two more gate runs).
+            # `stash list` / `stash show` only read. For the committed form of a file: git -C recon show HEAD:PATH > work/...
+            if RECON_TREE and tdir and j < len(rest) and rest[j] in TREE_GIT and not (rest[j] == 'stash' and j + 1 < len(rest) and rest[j + 1] in ('list', 'show')):
+                return 'git %s in recon/ changes the files the running check compiles' % rest[j]
             if j < len(rest) and rest[j] in GIT_WRITE | {'commit', 'add', 'push'} and cdir and prot(cdir): return 'git -C a protected path: %s' % rest[j]   # 2026-11-22: the -C folder itself
         if w.startswith('python') and '-c' in rest and rest.index('-c') + 1 < len(rest):
             r = python_writes(rest[rest.index('-c') + 1])
             if r: return r
         if w in ('sh', 'bash', 'dash') and '-c' in rest and rest.index('-c') + 1 < len(rest) and depth < 3:
-            r = shell_writes(rest[rest.index('-c') + 1], depth + 1)
+            r = shell_writes(rest[rest.index('-c') + 1], depth + 1, in_recon, tree)
             if r: return r
     return None
 
@@ -229,7 +246,8 @@ def main():
 def decide(raw):
     d = json.loads(raw); t = d.get('tool_input', {}) or {}
     if d.get('tool_name') == 'Bash':
-        r = shell_writes(t.get('command', ''))
+        cwd = os.path.abspath(d.get('cwd') or '.'); rec = os.path.join(os.getcwd(), 'recon')       # the hook runs from the project folder; cwd = the session's shell folder
+        r = shell_writes(t.get('command', ''), 0, cwd == rec, cwd == rec or cwd.startswith(rec + os.sep))
         if r: print(r)
     else:
         p = t.get('file_path') or t.get('notebook_path') or ''

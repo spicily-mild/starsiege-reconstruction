@@ -5119,3 +5119,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   tools/check_full), parallel-run wrap-up (one relink before a run is queued as a toolchain job). (5) STATUS: seven stale claims corrected
   (FearPlugin, DatRegistry, IntDamage, hudSlot64, workaround sweep, TD block start, textedit count); WORK_PACKAGES 4a: three done items
   marked. Checked by one read-only sonnet agent (77k tokens), every claim re-checked before use. N-020.
+- 2026-11-26 (68th; owner: "block git stash, checkout and reset in recon/ while the lock file exists"): guard_check_state.py blocks the
+  three anywhere in the recon repo while the gate's lock is held (any path or none; `git -C recon`, after `cd recon`, shell folder inside
+  recon/ read from the hook's `cwd`); `stash list/show` and all reads pass; the rule is off in guard_other_projects.py (RECON_TREE).
+  scripts/hook_test.sh: 10 of 10, 24 of 24, new recon tree set 18 of 18; hook_test_projects.py all 41; live call with a held lock: blocked.

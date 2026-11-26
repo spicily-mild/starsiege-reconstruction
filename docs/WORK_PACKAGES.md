@@ -30,9 +30,9 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) The long check (`check_state --full`: about 15 minutes when it was written, 2 min 55 s measured 2026-11-26 with 757 swaps in a new work folder) is started as `tools/check_full` with the Bash tool's
    run_in_background: the harness reports its end with the verdict lines. Never a `pgrep -f tools/check_state` loop (it finds its own
    command line and never ends: three stuck waiters on 2026-11-25) and no Monitor for a single end; while it runs the guard hook
-   refuses writes to `recon/`, so table and doc work comes first. The hook sees Edit and Write only: a `git stash`, `checkout` or
-   `reset` in `recon/` through Bash changes what the running check compiles just the same (2026-11-26: a stash for a before/after
-   comparison during a gate cost two more runs). For the committed form of one file use `git -C recon show HEAD:PATH > work/...`;
+   refuses writes to `recon/`, so table and doc work comes first. A `git stash`, `checkout` or `reset` in `recon/` through Bash changes what the running check compiles just the same (2026-11-26: a
+   stash for a before/after comparison during a gate cost two more runs); the hook blocks the three since that day (the owner's word;
+   any path or none, `git -C recon`, after `cd recon`, or from a shell inside recon/; `stash list/show` pass). For the committed form of one file use `git -C recon show HEAD:PATH > work/...`;
    for a header change compare each touched draft's functions with the verdicts recorded in its head comment (`funcdiff.py`, `-S`). A check of two
    minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000) unless there is real work to do
    meanwhile: a background job costs one more request when it reports, two when a wait loop is started beside it. (d) Never end

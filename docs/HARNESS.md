@@ -222,6 +222,12 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   twice on different days once the owner has named DEST.
 - `tools/backup_repos.sh`: now writes to `/mnt/c/starsiege_backup/reconstruction/`, prunes only its own exact file names, stores a
   `.sha256` beside each bundle and re-checks the previous bundle at every run.
+- `.claude/hooks/guard_check_state.py` (2026-11-26, the owner: "block git stash, checkout and reset in recon/ while the lock file exists"):
+  the three are blocked anywhere in the recon repo while `work/.check_state.lock` is held, with or without a path (`git -C recon ...`, after
+  `cd recon`, or when the session's shell folder is inside recon/: the hook now reads `cwd` from the PreToolUse JSON, which also closes
+  `sed -i include/x.h` from a shell in recon/). `stash list/show`, status, log, diff, show, add and commit pass. `RECON_TREE` turns the rule
+  off for `guard_other_projects.py`. Test: `sh scripts/hook_test.sh` (10 of 10, 24 of 24, recon tree set 18 of 18) and a live call with a
+  held lock (blocked). For the committed form of a file during a gate: `git -C recon show HEAD:PATH > work/...`.
 - `.claude/hooks/guard_other_projects.sh` (+ `.py`, `other_projects.txt`): blocks writes into the other projects' folders, the owner's
   inbox and the others' exchange folders. Test: `python3 -I scripts/hook_test_projects.py` ("all 22 as expected"); the older
   `sh scripts/hook_test.sh` must still pass, since the new guard reuses `guard_check_state.py`'s analysis.
