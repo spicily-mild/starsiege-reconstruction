@@ -24,4 +24,17 @@ Persistent::Base::Error HudMapView::read(StreamIO &sio, int a, int b)
    return Parent::read(sio, a, b);
 }
 
+// 0x512a78 (slot 11) and 0x512a80 (slot 12): plain forwards to Control (retail: `call; ret`, 8 B each). Added 2026-11-26 (66th): without
+// them the delinker's byte search matched the object's unreferenced communal VectorPtr<void*>::front (`call begin; ret`) onto these two
+// thunks and the relink shifted by 8 B (bisect: m7 alone broke the gate).
+void HudMapView::inspectRead(Inspect *insp)
+{
+   Parent::inspectRead(insp);
+}
+
+void HudMapView::inspectWrite(Inspect *insp)
+{
+   Parent::inspectWrite(insp);
+}
+
 }
