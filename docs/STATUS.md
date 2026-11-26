@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 70th session: 769 files, 56.127%, ALL CHECKS PASSED; flyer_p6b in (twin 0x43760c = Flyer::onDeleteNotify, flyer_p.h pad fixed); 69th: chatrec p4, textedit 9 parts, fearGuiIRCActiveFormat in (C84, trap 21); netstats 5 parts in (g00 keep-ref fix in the delinker); chatsch header requests done; 15 class_runs rows added (queue fixed).)**
+**State (2026-11-26, 70th session: 769 files, 56.127%, ALL CHECKS PASSED; flyer_p6b in (twin 0x43760c = Flyer::onDeleteNotify, flyer_p.h pad fixed); 69th: chatrec p4, textedit 9 parts, fearGuiIRCActiveFormat in (C84, trap 21).)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
