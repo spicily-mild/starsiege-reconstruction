@@ -310,7 +310,7 @@ recon/twins/int/code/HudMtrAimReticle_51f820.cpp,HudMtrAimReticle_51f820.obj,0x5
 recon/program/code/simGuiHudAimRet_p5.cpp,simGuiHudAimRet_p5.obj,0x51f84c,0x51f95c,,,1
 recon/program/code/simGuiHudWeapDisp_p1.cpp,simGuiHudWeapDisp_p1.obj,0x51fc10,0x51fd50,,,1
 recon/program/code/simGuiHud_p2.cpp,simGuiHud_p2.obj,0x51fd50,0x51fd94,,,1
-recon/program/code/simGuiHudDamage_p1.cpp,simGuiHudDamage_p1.obj,0x521678,0x521794,0x6de864,0x6de87c,1
+recon/program/code/simGuiHudDamage_p1.cpp,simGuiHudDamage_p1.obj,0x520ffc,0x521794,0x6de864,0x6de87c,1
 recon/program/code/simGuiHud_p3.cpp,simGuiHud_p3.obj,0x522b1c,0x522b68,,,1
 recon/program/code/simGuiHudDamage_p2.cpp,simGuiHudDamage_p2.obj,0x522b68,0x522eac,,,1
 recon/program/code/simGuiHud_p4.cpp,simGuiHud_p4.obj,0x522eac,0x5232dc,,,1

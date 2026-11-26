@@ -4987,3 +4987,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 59th, tokens (session_review.py): 74 requests, context 105k on average, 149k at most; session_start.py ran twice (once with `| tail`,
   once into the log as STATUS says: 20k characters, 19% of all results): run it once, into the log.
 - dmg2 2026-11-25: onAdd exact; renderShape 99% (ShapeView::onRender pattern); float angle members verified by the gate
+
+## 2026-11-25 (60th session)
+- HudMtrDamage onAdd 0x520ffc (exact since dmg2) joined part simGuiHudDamage_p1 without the ctor (as WeapDisplay's onAdd; C30 keeps the ctor
+  out): p1 now 0x520ffc-0x521794. 675 files, 54.576%, ALL CHECKS PASSED. Ctor 0x520e40 waits for renderShape (99%, stop rule) and the end block.
