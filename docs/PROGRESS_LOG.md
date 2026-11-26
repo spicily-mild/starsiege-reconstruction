@@ -5103,3 +5103,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (68th): netstats p1-p4, p6 in (12 functions, 2,420 B): the relink dropped g00's _TEXT (0x401108-0x401218, 272 B of
   unreferenced inline helpers before p1; g00 was kept for its data, so the trap 17 check missed it). delink_retail.py: the next delinked
   part references g00's code anchor (keep chain). 757 files, 55.968%, ALL CHECKS PASSED. Trap 17 note; class_runs row updated.
+- 2026-11-26 (68th): chatsch header requests done: vehicle_m.h's stand-in ChatEvent/ChannelEvent/ChatScheduler replaced by chatScheduler_p.h
+  (vehicle_m1.cpp fields renamed; announce and sub_4740c8 unchanged at their recorded scores); readRecord 0x557958 returns Bool (100%);
+  ChatDispatcher::say parameter names from the chatsch report (types wave/pos still int: the callers' mangled name). 12 placeholder rows.
+  757 files, 55.968%, ALL CHECKS PASSED.
