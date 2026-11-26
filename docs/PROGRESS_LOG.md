@@ -5086,3 +5086,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Header requests (in the reports, not applied): simGuiHud.h hudSlot64(bool) + dragStart/dragScale; simGuiHud2.h HudSimpleText; chatsch:
   playerPacketStream_p.h readRecord returns Bool, vehicle_m.h stand-ins ChatEvent/ChatScheduler -> real classes.
 - 2026-11-26 (65th): S-026/S-027 answered (SCRIPT_FACTS_FROM_RECON.md §19; first-start CPU preset, prefs0 above 450 MHz, $IRC::OnInSim); N-019.
+- 2026-11-26 (66th): hudbase m1-m7 (HudMapView parts) in: swap_bisect --auto found m7 alone broke the gate; its SWAP range ran 14 B
+  past read (0x5129b8-0x512a86) because the delinker byte-matched the unreferenced communal VectorPtr<void*>::front (`call begin; ret`)
+  onto retail's HudMapView::inspectRead/Write thunks 0x512a78/0x512a80. Fix: the two thunks written into m7 (3 functions, all EXACT).
+  748 files, 55.868%, ALL CHECKS PASSED. Trap 20 in HANDOFF_MATCHING §8 (no tool guard built).

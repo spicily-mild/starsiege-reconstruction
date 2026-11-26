@@ -343,6 +343,13 @@ recon/program/code/simGuiHudBase_p6c.cpp,simGuiHudBase_p6c.obj,0x50ca78,0x50cb48
 recon/program/code/simGuiHudBase_p6e.cpp,simGuiHudBase_p6e.obj,0x50cb70,0x50cbe4,,,1
 recon/program/code/simGuiHudBase_p6g.cpp,simGuiHudBase_p6g.obj,0x50ccac,0x50d160,,,1
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp,SimExplosionTable_50dc4c.obj,0x50dc4c,0x50dc80,,,1
+recon/program/code/simGuiHudBase_m1.cpp,simGuiHudBase_m1.obj,0x50dc80,0x50dce8,,,1
+recon/program/code/simGuiHudBase_m2.cpp,simGuiHudBase_m2.obj,0x50e29c,0x50e2a4,,,1
+recon/program/code/simGuiHudBase_m3.cpp,simGuiHudBase_m3.obj,0x50e410,0x50e41c,,,1
+recon/program/code/simGuiHudBase_m4.cpp,simGuiHudBase_m4.obj,0x50fb7c,0x50fbbc,,,1
+recon/program/code/simGuiHudBase_m5.cpp,simGuiHudBase_m5.obj,0x512190,0x5121bc,,,1
+recon/program/code/simGuiHudBase_m6.cpp,simGuiHudBase_m6.obj,0x512714,0x51279c,,,1
+recon/program/code/simGuiHudBase_m7.cpp,simGuiHudBase_m7.obj,0x5129b8,0x512a88,,,1
 recon/program/code/simGuiHudMtr_p1.cpp,simGuiHudMtr_p1.obj,0x5139a0,0x513b74,,,1
 recon/program/code/simGuiHudMtr_p2.cpp,simGuiHudMtr_p2.obj,0x513c14,0x513db0,,,1
 recon/program/code/simGuiHudMtr_p3.cpp,simGuiHudMtr_p3.obj,0x513e00,0x513e70,,,1

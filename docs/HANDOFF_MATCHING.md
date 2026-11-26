@@ -143,6 +143,12 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     swapped file still at its retail code address. `delink_retail.py` now requires retail relocations at exactly the communal's fixup
     dwords (`reloc_ok`) and agreement with what all swaps' fixups establish (`KNOWN`, `consistent`). Diagnose such shifts with
     `python3 -I scripts/relink_triage.py`: it lists every step in the anchor shift with the swapped files in the span before it.
+20. **A code communal can be matched by its bytes onto a neighbour's thunk** (2026-11-26, simGuiHudBase_m7). The object's unreferenced
+    communal `VectorPtr<void*>::front` is `call begin; ret` (8 B, the call a fixup wildcard); the byte search matched it onto retail's
+    8 B thunks right after the swapped code (HudMapView::inspectRead/Write = `call Control::inspect*; ret`) and the relink shifted +8 far
+    away (first step at 0x404cc0). Sign: the SWAP line's text range is longer than the object's code, and "communals this object defines
+    first" names one that the file has no use for. Fix used: write the neighbour functions into the part (they were real code anyway);
+    a tool guard (reject a match whose fixup lands on a named non-communal function) is not built.
 
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
