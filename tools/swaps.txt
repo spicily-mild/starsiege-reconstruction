@@ -693,3 +693,5 @@ recon/program/code/simGuiHudAimRet_p5.cpp 51f84c
 recon/program/code/simGuiHudWeapDisp_p1.cpp 51fc10
 recon/program/code/simGuiHudDamage_p1.cpp 520ffc 6de864
 recon/program/code/simGuiHudDamage_p2.cpp 522b68
+recon/program/code/simGuiHudTarget_p1.cpp 5234fc
+recon/program/code/simGuiHudTarget_p2.cpp 523758

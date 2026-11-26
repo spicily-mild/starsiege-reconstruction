@@ -4991,3 +4991,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 ## 2026-11-25 (60th session)
 - HudMtrDamage onAdd 0x520ffc (exact since dmg2) joined part simGuiHudDamage_p1 without the ctor (as WeapDisplay's onAdd; C30 keeps the ctor
   out): p1 now 0x520ffc-0x521794. 675 files, 54.576%, ALL CHECKS PASSED. Ctor 0x520e40 waits for renderShape (99%, stop rule) and the end block.
+- tgt1 2026-11-25: HudMtrTarget all 11 functions exact; p1 (onAdd) and p2 (onRender+heading) swapped, whole file waits on vtable slots 5,32,40,54-56
+  (HudBaseCtrl virtuals, getClass) and a shared Vector<int> grow call

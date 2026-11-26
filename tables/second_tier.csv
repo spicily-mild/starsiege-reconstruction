@@ -193,6 +193,7 @@ addr,size,source,file,symbol
 0x519350,645,recon,simGuiHudShields,@SimGui@HudMtrShields@$bctr$qqrv
 0x51a4e8,924,recon,simGuiHudShields,@SimGui@HudMtrShields@makeLabels$qqrff
 0x51aed8,397,recon,simGuiHudAimRet,@SimGui@HudMtrAimReticle@$bctr$qqrv
+0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
 0x527b10,23,twin,job11,J11E527b10::processEvent
 0x528e78,19,twin,job12,J12C1::paint
 0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv
