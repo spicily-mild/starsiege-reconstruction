@@ -258,6 +258,7 @@ recon/program/code/simGuiTicker_p2.cpp,simGuiTicker_p2.obj,0x4def94,0x4df01c,,,1
 recon/program/code/simGuiTicker_p6.cpp,simGuiTicker_p6.obj,0x4df370,0x4df568,,,1
 recon/program/code/simGuiTicker_p3.cpp,simGuiTicker_p3.obj,0x4df7f4,0x4df968,0x6d7068,0x6d70b8,1
 recon/program/code/simGuiTicker_p7.cpp,simGuiTicker_p7.obj,0x4dfbc8,0x4dfc38,,,1
+recon/program/code/simGuiTicker_p8.cpp,simGuiTicker_p8.obj,0x4e01d8,0x4e0248,,,1
 recon/twins/int/code/J10F4e0308_4e0308.cpp,J10F4e0308_4e0308.obj,0x4e0308,0x4e0338,,,1
 recon/program/code/simGuiTicker_p4.cpp,simGuiTicker_p4.obj,0x4e0338,0x4e07d4,,,1
 recon/program/code/fearGuiSmacker.cpp,fearGuiSmacker.obj,0x4e1624,0x4e250c,0x6d75a8,0x6d7840,4

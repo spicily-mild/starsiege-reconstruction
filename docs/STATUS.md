@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 65th session: 706 files, 55.242%, ALL CHECKS PASSED; parallel class runs, 8 sonnet matchers: +34 files, simAction.cpp whole.)**
+**State (2026-11-26, 65th session: 707 files, 55.246%, ALL CHECKS PASSED; parallel class runs, 8 sonnet matchers: +34 files, simAction.cpp whole.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 705 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 11:24, 706 swapped files): PASS, identical outside .reloc
-- from source: 706 files: 1531593 B = 55.20% of game code, 215281 B = 51.40% of game data from source
-- status table: functions: functional 68, lib 701, matching 8756, unstarted 5394
-- status table: BYTES matching: 1532568 of 2774280 reconstructable (55.242%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 706 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-26 11:29, 707 swapped files): PASS, identical outside .reloc
+- from source: 707 files: 1531705 B = 55.21% of game code, 215281 B = 51.40% of game data from source
+- status table: functions: functional 68, lib 701, matching 8757, unstarted 5393
+- status table: BYTES matching: 1532680 of 2774280 reconstructable (55.246%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 309 functions, 76224 B; twins (same shape) 53 functions, 2428 B
 - compile coverage: 307 of 372 Tribes files compile

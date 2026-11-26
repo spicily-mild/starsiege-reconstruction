@@ -4034,7 +4034,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4dfbc8,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,112,matching,100.0,0,,integration-relink,0
 0x4dfc38,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,324,unstarted,,0,,,0
 0x4dfd7c,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,1116,unstarted,,0,,,0
-0x4e01d8,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,112,unstarted,,0,,,0
+0x4e01d8,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,112,matching,100.0,0,,integration-relink,0
 0x4e0248,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,192,unstarted,,0,,,0
 0x4e0308,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,48,matching,100.0,0,,integration-relink,0
 0x4e0338,,class:SimGui::GuiTickerControl+SimGui::GuiTitleWin,8,matching,100.0,0,,integration-relink,0

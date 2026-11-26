@@ -5055,3 +5055,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   fearGuiIRCActiveFormat: +104 B code growth before 0x4c2b98 remains with the pin @$xt$20SimGui@GuiTextFormat 4c2c48 (pin not kept).
 - 2026-11-26 (65th, cheap): fearGuiIRCHelp.cpp 0x4c1d3c in after DECLARE_PERSISTENT(GuiIRCHelpCtrl) in ircHelp_p.h (own getClass 0x4c5bfc):
   706 files, 55.242%, ALL CHECKS PASSED. Lesson: a class with its getClass in another file still needs DECLARE_PERSISTENT, or the vtable takes the base's.
+- 2026-11-26 (65th, cheap): simGuiTicker_p8 (setStyle 0x4e01d8) in after the twin J10F4e0308 calls GuiTitleWin::loadBitmaps/setStyle by their real names (was setFont/setFontHL): 707 files, 55.246%, ALL CHECKS PASSED.
