@@ -5123,3 +5123,11 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   three anywhere in the recon repo while the gate's lock is held (any path or none; `git -C recon`, after `cd recon`, shell folder inside
   recon/ read from the hook's `cwd`); `stash list/show` and all reads pass; the rule is off in guard_other_projects.py (RECON_TREE).
   scripts/hook_test.sh: 10 of 10, 24 of 24, new recon tree set 18 of 18; hook_test_projects.py all 41; live call with a held lock: blocked.
+- 2026-11-26 (68th; owner: "Fix these"): class_queue.py: the two wrong labels at the top of the queue. (1) "Redbook" (65 functions, 32,488 B,
+  0x425a84-0x42d904) is the AI pilot's maneuver file (GUESS name): the run took its label from its one classified function, Redbook's
+  inline destructor 0x425a84 (vtable 0x6f4bec slot 7, descriptor field 0x423fd0) at the head of the file; the rest is maneuverName 0x42d078
+  (StraightIn..Circle; 1.004 0x42f8b0, code_analysis_names.csv has no retail address for it yet), throttle names 0x42d698, float code;
+  the real Redbook class 0x5a4904-0x5a5084 matches in full. Shown as "AI pilot maneuver file (was labelled Redbook)"; brief by range.
+  (2) "NetStats" (47 functions): 45 of them (3,400 B, 0x40246c-0x4031b4) are the communal instances and type descriptors the main-program
+  object lays out, 2 its static ctor/dtor: relabelled, and the range added to the main-program row of class_runs.csv, so the default
+  queue no longer lists it. RELABEL entries can now split (rows outside the range keep the class). Queue 520,312 B, worked 603,632 B.

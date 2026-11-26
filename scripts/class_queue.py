@@ -4,7 +4,8 @@ function, named functions, and a cost score = small bytes / (functions + 3 * lar
 47 KB ESBasePlugin::consoleCallback are counted apart: one difference fails the whole function, so they are not pilot material.
 Known blocks that are not a class's code (WORK_PACKAGES §4a "class_queue mislabels", fixed 2026-11-23): rows inside SKIP are left out of
 every count and range (0x4c598c-0x4c5d2c: 8-byte stubs, one per GUI class, that made every GUI range start at 0x4c5xxx;
-0x4c5d2c-0x4cac64: Borland RTTI type descriptors, data in _TEXT); runs mostly inside RELABEL are shown under that name.
+0x4c5d2c-0x4cac64: Borland RTTI type descriptors, data in _TEXT); runs mostly inside RELABEL are shown under that name (the Herc float file; since 2026-11-26 the AI pilot maneuver file
+that was listed as "Redbook", and the main-program file's communal tail that was listed as "NetStats").
 Checked: the top rows before/after against blockmap and the RTTI sizes (2026-11-22/23).
 usage: python3 -I scripts/class_queue.py [--small N] [--top N] [--all]   (--all: also rank the runs a recorded class run worked)"""
 import csv, os, re, sys, collections
@@ -12,7 +13,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 SMALL, TOP = arg('--small', 1024), arg('--top', 30)
 SKIP = [(0x4c598c, 0x4cac64)]
-RELABEL = [(0x49c4c4, 0x4a1bfc, 'Herc float file (not ESPluginInstance; blocked)')]
+RELABEL = [(0x49c4c4, 0x4a1bfc, 'Herc float file (not ESPluginInstance; blocked)'),
+           # 2026-11-26: the run was labelled by its ONE classified function, 0x425a84 = Redbook's inline destructor (slot 7 of vtable 0x6f4bec
+           # and the destructor field of its type descriptor at 0x423fd0), emitted at the head of this file. The other 64 functions (32 KB) are
+           # the AI pilot's maneuver code: maneuverName 0x42d078 (StraightIn, Snipe, Ram, Strafe, Flank, Circle; 1.004 0x42f8b0 in
+           # code_analysis_names.csv), throttle names 0x42d698 (Low, Medium, High, Custom, Absolute), getPrimaryRange/tmatHeading callers; no
+           # RTTI class of its own; the LocalNavigation*Event descriptors 0x42d904/0x42d988 close it. The real Redbook class (Tribes
+           # redbook.cpp) is 0x5a4904-0x5a5084 and all 17 of its functions match. Brief: make_brief.py Redbook 0x425a84 0x42d96c
+           # (the rows keep tu class:Redbook in match_status.csv; file bounds are the brief's job, the name is a guess).
+           (0x425a84, 0x42d96c, 'AI pilot maneuver file (was labelled Redbook)', True),
+           # 2026-11-26: not a class run. 0x4023ec/0x40245c are the main-program file's static ctor/dtor; from 0x40246c on, the Vector and
+           # plugin-destructor instances and type descriptors that the FIRST object in link order (that file) lays out (trap 18). They come
+           # in with the whole file; tables/class_runs.csv lists the range with the main-program row, so the default view leaves it out.
+           (0x40246c, 0x4031b4, 'Main-program communal tail (was labelled NetStats)', True)]
+# A fourth element True = split: only the rows inside the range take the new name; the rows outside keep the class's own (Redbook's 17
+# matched functions at 0x5a4904; NetStats' destructor and the file's static ctor/dtor), so the range column shows the block itself.
 # Starsiege-only files with no RTTI class (tables/file_runs.csv, 2026-11-24): their rows are '?gap', which no class run reaches
 # (0x551a44-0x553650, 7.2 KB, was the second-largest BLIND range of work_coverage.py). Each range is one run under its name.
 FILE_RUNS = [(int(r['lo'], 16), int(r['hi'], 16), r['name']) for r in csv.DictReader(open(ROOT + '/tables/file_runs.csv', newline='', encoding='utf-8'))]
@@ -22,10 +37,15 @@ for r in csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', enco
     if any(lo <= a < hi for lo, hi in SKIP): continue
     if r['tu'].startswith('class:'): runs[r['tu'][6:]].append(r)
     elif r['tu'].startswith('?') and any(lo <= a < hi for lo, hi, _ in FILE_RUNS): runs[next(n for lo, hi, n in FILE_RUNS if lo <= a < hi)].append(r)
-for lo, hi, name in RELABEL:
+for lo, hi, name, *split in RELABEL:
     for cls in list(runs):
         inside = [r for r in runs[cls] if lo <= int(r['addr'], 16) < hi]
-        if len(inside) * 2 > len(runs[cls]): runs[name + ' [' + cls + ']'] = runs.pop(cls)
+        if len(inside) * 2 > len(runs[cls]):
+            if split:
+                rest = [r for r in runs.pop(cls) if not (lo <= int(r['addr'], 16) < hi)]
+                runs[name] = inside
+                if rest: runs[cls] = rest
+            else: runs[name + ' [' + cls + ']'] = runs.pop(cls)
 # Class runs that are probably the tail of a Tribes file (scripts/gap_owner.py chain, gate 76% on the swapped files, 2026-11-24): the
 # split map ends a file at its last NAMED function and class rows took the rest (Sfx::Manager = Tribes soundFX.cpp, 6 KB). Listed apart:
 # they are back-ports (skill backport), not Starsiege-only runs. Check the Tribes file before taking one.
