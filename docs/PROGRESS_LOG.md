@@ -5050,3 +5050,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   swapped after the lead renamed the placeholder soundAnimRegister/Unregister to SimActionHandler::push/pop in 5 callers + 2 headers
   (placeholder_names.csv) and replaced twin SimActionHandler_g_58b0a8: 55.123% ALL CHECKS PASSED. Unproven: textedit (placeholder class names
   in callers), ircconn (communal pin), ticker p8 (twin name). Args: recon/notes/classruns_2026-11-26_args.json.
+- 2026-11-26 (65th, cheap): fearGuiIRCConnect.cpp 0x4c17ec swapped (705 files, 55.172%, ALL CHECKS PASSED). fearGuiIRCHelp: its vtable's
+  getClass slot links to SimGui::HelpCtrl::getClass 0x5c27e8, retail has an own 8-byte getClass at 0x4c5bfc (outside the part): declare it.
+  fearGuiIRCActiveFormat: +104 B code growth before 0x4c2b98 remains with the pin @$xt$20SimGui@GuiTextFormat 4c2c48 (pin not kept).
