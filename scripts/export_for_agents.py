@@ -78,7 +78,7 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'tables/evidence_builds.csv', 'identification of every exe/dll held: sha256, protocol string, compiler banner, build date strings, classes'),
  ('archive', 'tables/evidence_inbox.csv', 'the same for the files picked from your collection'),
  ('archive', 'tables/build_provenance.csv', 'which of your manifest entries are builds identified here'),
- ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 and 6 cabinets (A-010: v6, MD5 checked, loose-file entries skipped; A-011: header-only cabinets counted, not run off the end)'),
+ ('archive', 'scripts/rtpatch.py', 'reads RTPatch installers without running them'), ('archive', 'scripts/iscab.py', 'reads InstallShield 5 and 6 cabinets (A-010: v6, MD5 checked, loose-file entries skipped; A-011: header-only cabinets counted, not run off the end; 2026-11-26: version 0x01000004 cabinets with data read as one deflate stream per file)'),
  ('archive', 'scripts/iso_bin.py', 'lists and extracts raw CD images (A-010: 512-byte logical blocks; A-011: UCS-2 names in the primary tree)'),
  ('archive', 'scripts/szdd.py', 'A-010: expands Microsoft SZDD .DL_/.EX_ files'), ('archive', 'scripts/vol_hash.py', 'A-009: member and volume sha256 of every Darkstar volume under a folder'), ('archive', 'scripts/pe_debugdir.py', 'debug directory of a PE file'),
  ('archive', 'scripts/wise_scan.py', 'A-012: read-only Wise installer scanner (members CRC-checked, named from the script)'), ('archive', 'tables/wise_tribes_fullgame.csv', 'A-012: the 1786 members of tribes_fullgame.exe with sha256 and install path'),

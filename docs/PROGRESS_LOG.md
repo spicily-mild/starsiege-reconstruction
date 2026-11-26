@@ -5015,4 +5015,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0,1,11,12,30,40,65 and onMouseEnter 0x50cbac appended as slot 66) and of HudTitleWin 0x6dcbe4 (0,1,11,12,30,40,44,62 + ctor 0x50ad94). Without (3)
   the relink gave HudBaseCtrl's names to HudTitleWin's bodies (0x50b1c4..0x50b2c4) and moved the twin files ActiveCtrl_50c780/TextEdit_50c8bc:
   -92/-192 B. Lesson: before a whole file, diff the retail vtables of every base (slot by slot) against the header, not only the class's own count.
-
+- **`iscab.py` fixed for 1998 cabinets with data (STATUS item 0 "to fix"):** the Tribes CD's `DEMO/DATA1.CAB` (TRIBES.zip in the archive;
+  version 0x01000004, 32.4 MB) stopped on the first file with zlib error -3: such cabinets hold each file as ONE raw deflate stream, not IS5's
+  chunks with a 16-bit length. Now read so (`major < 5`). Gate: 91 of 91 files at the header's sizes, 224 byte-identical with copies held from
+  other sources; Action Pack IS5 cabinet byte-identical before and after (757); header-only ATR2/Aug 26 cabinets unchanged. Contents: a
+  Starsiege demo, its `Starsiege.exe` = the held Jul 21 1998 build (`Starsiege_0147_19980721.exe`): no new build. Note N-018.

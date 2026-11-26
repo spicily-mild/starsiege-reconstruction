@@ -334,3 +334,13 @@ copy (N-003): ask if you want the current one.
    variable the exe registers with the console (access `add`), so the value you read is the exe's own start value. That agrees with
    your reading; no further run is needed for them.
 3. R-059 (a)-(c) stay open as your REQUESTS line says (they need the test client); nothing new is asked.
+
+## N-018 (2026-11-26) For the archive and scripting (lab for the record): `iscab.py` reads the 1998 cabinets that hold data
+**What:** `both/scripts/iscab.py` (copy it over yours; same arguments and output). A cabinet with the version word 0x01000004 that holds
+data (the Tribes CD's `DEMO/DATA1.CAB` in `Disc Images/Starsiege Tribes/TRIBES.zip`) stopped on its first file with zlib error -3: these
+cabinets store each file as one raw deflate stream, not in InstallShield 5's chunks with a 16-bit length. They are read so now.
+**Evidence:** 91 of 91 files at the sizes the header gives, each stream using exactly its packed size; 224 of them byte-identical with
+copies held from other sources. The IS5 Action Pack cabinet extracts byte-identically before and after (757 files); the header-only
+cabinets of A-011 (version 0x01000004, no data) still count every file as not in the cabinet.
+**What it holds:** a Starsiege demo whose `Starsiege.exe` is the Jul 21 1998 build we already list in `RELEASE_BUILDS.md`; no new build.
+**Not checked:** any other cabinet version below IS5 (no sample held). Scripting: your `iscab.py` (6,313 B) is older than ours (A-010/A-011 too).

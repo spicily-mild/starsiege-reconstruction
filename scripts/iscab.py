@@ -4,6 +4,11 @@ Versions 5 and 6+ (v6+: second descriptor table of 0x57-byte entries, 64-bit siz
 gate: Field & Stream Trophy Hunting 5, v6). Obfuscated files are deobfuscated; split files (spanning volumes) and entries with offset 0
 (v6 lists the disc's loose files too) are skipped, so are entries whose data lies past the cabinet's end (A-011 2026-11-24:
 header-only DATA1.CAB of the 1998 Players Council betas, every offset = the cab's size; the files are loose on the disc).
+Version 0x01000004 cabinets with data (2026-11-26: the Tribes CD's DEMO/DATA1.CAB, ATR2 Jul 31 1998, PC Aug 26 1998) hold each file as ONE
+raw deflate stream, not IS5's chunks with a 16-bit length (the old reader failed with zlib error -3 on them).
+Gate (2026-11-26): that cabinet gives all 91 files at the header's sizes (each stream uses its packed size exactly; none ends with a final
+deflate block), 224 of them byte-identical with copies held from other sources; the IS5 Action Pack cabinet extracts byte-identically
+before and after (757 files); the header-only ATR2 and Aug 26 1998 cabinets still report every file as not in the cabinet.
 usage: iscab.py <data1.hdr> <data1.cab> list | extract <pattern> <outdir>"""
 import hashlib
 import sys, os, struct, zlib, fnmatch
@@ -72,6 +77,10 @@ class Cab:
         s.cab.seek(f['offset']); s.cur = f; seed = 0
         if not f['flags'] & 4:                       # stored
             data = s.raw(f['size'], seed)[0]
+        elif s.major < 5:                            # version 0x01000004 (1998, pre-IS5): one raw deflate stream per file
+            d = zlib.decompressobj(-15)
+            data = d.decompress(s.raw(f['csize'], seed)[0])[:f['size']]
+            if len(data) != f['size']: raise ValueError('deflate stream gives %d B, header says %d' % (len(data), f['size']))
         else:
             out = bytearray(); left = f['csize']
             while len(out) < f['size'] and left > 0:
