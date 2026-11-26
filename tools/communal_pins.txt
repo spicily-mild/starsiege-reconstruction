@@ -48,3 +48,7 @@
 @%Vector$tui%@resize$qqri 44717c
 # FearDynamicDataPlugin_p1 (2026-11-24): the class's vtable block (RTTI header + vtable 0x6e82ec) lies after _p2's literals, in the delinked data
 @DynamicDataPlugin@3 6e82e0
+# HudMtrCtrl::setIds element type (placeholder SimGui::HudSetId, simGuiHud.h; 61st session): its Vector dtor/resize are first laid out in
+# the HudMtr file (retail 0x5146a4, 0x5146f0), called by every HUD ctor/dtor (HudMtrTarget whole file)
+@%Vector$t15SimGui@HudSetId%@$bdtr$qqrv 5146a4
+@%Vector$t15SimGui@HudSetId%@resize$qqri 5146f0

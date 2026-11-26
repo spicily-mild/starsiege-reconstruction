@@ -4993,3 +4993,16 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   out): p1 now 0x520ffc-0x521794. 675 files, 54.576%, ALL CHECKS PASSED. Ctor 0x520e40 waits for renderShape (99%, stop rule) and the end block.
 - tgt1 2026-11-25: HudMtrTarget all 11 functions exact; p1 (onAdd) and p2 (onRender+heading) swapped, whole file waits on vtable slots 5,32,40,54-56
   (HudBaseCtrl virtuals, getClass) and a shared Vector<int> grow call
+
+## 2026-11-25 (61st session)
+- HUD ctor vtable multiplier done: simGuiHud.h HudBaseCtrl declares the five overrides of retail's meter vtables (slot 32 resize 0x50c4a8,
+  40 getMouseCursorTag 0x50c708, 54/55/56 onMouseDown/Up/Dragged 0x50c528/0x50c5a8/0x50c5dc; slots from vtable_check.py on HudMtrTarget
+  0x6dea2c), and every HUD class with its own getClass stub (block 0x4c5c04-0x4c5d44, retail vtable slot 5) has DECLARE_PERSISTENT
+  (17 classes in simGuiHud.h, simGuiHud2.h, simGuiHudRadar.h, simGuiHudShields.h, simGuiHudAimRet.h).
+- setIds element type: retail's HUD ctors call resize 0x5146f0 and the dtors 0x5146a4, both first laid out in the HudMtr file, so the type
+  is none of int/long/unsigned int/unsigned long (instances earlier: 0x423338, 0x40d28c, 0x44617c, 0x4c5594) and not Hud::MeterType (its
+  dtor is 0x50a204). Placeholder `enum SimGui::HudSetId` (name GUESS 0.1; tables/placeholder_names.csv), the two communals pinned in
+  tools/communal_pins.txt. Tried and measured first: Vector<Int32> lands on 0x40d28c, Vector<UInt32> on 0x4c5594.
+- HudMtrTarget whole file simGuiHudTarget.cpp 0x523438 swapped (11/11 exact), replacing simGuiHudTarget_p1/p2 and simGuiHud_p6:
+  675 files, 54.601%, ALL CHECKS PASSED. The other HUD ctors (Damage, Radar, Shields, AimRet, WeapDisp, IntDamage, ...) no longer wait on
+  the vtable; each waits only on its own DIFF functions (blockers.csv).

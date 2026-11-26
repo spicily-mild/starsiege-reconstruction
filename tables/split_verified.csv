@@ -314,9 +314,7 @@ recon/program/code/simGuiHudDamage_p1.cpp,simGuiHudDamage_p1.obj,0x520ffc,0x5217
 recon/program/code/simGuiHud_p3.cpp,simGuiHud_p3.obj,0x522b1c,0x522b68,,,1
 recon/program/code/simGuiHudDamage_p2.cpp,simGuiHudDamage_p2.obj,0x522b68,0x522eac,,,1
 recon/program/code/simGuiHud_p4.cpp,simGuiHud_p4.obj,0x522eac,0x5232dc,,,1
-recon/program/code/simGuiHudTarget_p1.cpp,simGuiHudTarget_p1.obj,0x5234fc,0x523520,,,1
-recon/program/code/simGuiHud_p6.cpp,simGuiHud_p6.obj,0x523520,0x523758,,,1
-recon/program/code/simGuiHudTarget_p2.cpp,simGuiHudTarget_p2.obj,0x523758,0x5238f4,,,1
+recon/program/code/simGuiHudTarget.cpp,simGuiHudTarget.obj,0x523438,0x52393c,0x6dea20,0x6debc4,1
 recon/program/code/simGuiHud_p8.cpp,simGuiHud_p8.obj,0x523cec,0x524008,,,1
 recon/program/code/simGuiHud_p9.cpp,simGuiHud_p9.obj,0x5241a8,0x524284,,,1
 recon/program/code/simGuiHudChat_p1.cpp,simGuiHudChat_p1.obj,0x524834,0x524c48,,,1

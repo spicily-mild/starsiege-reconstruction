@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-25, 60th session: 677 files, 54.592%, ALL CHECKS PASSED; HudMtrDamage onAdd, HudMtrTarget tgt1 11/11 exact, 2 parts in.)**
+**State (2026-11-25, 61st session: 675 files, 54.601%, ALL CHECKS PASSED; HUD ctor vtable multiplier done, HudMtrTarget whole file in.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log (a `tail` hid two requests).
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 676 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-25 20:13, 677 swapped files): PASS, identical outside .reloc
-- from source: 677 files: 1513604 B = 54.56% of game code, 212617 B = 50.76% of game data from source
-- status table: functions: functional 68, lib 701, matching 8608, unstarted 5539
-- status table: BYTES matching: 1514528 of 2774280 reconstructable (54.592%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 674 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-25 23:35, 675 swapped files): PASS, identical outside .reloc
+- from source: 675 files: 1513877 B = 54.57% of game code, 213037 B = 50.86% of game data from source
+- status table: functions: functional 68, lib 701, matching 8618, unstarted 5530
+- status table: BYTES matching: 1514796 of 2774280 reconstructable (54.601%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-25): recon files 286 functions, 74366 B; twins (same shape) 56 functions, 2536 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -38,7 +38,7 @@ Lane A leftovers: vehCust p4b, glidesfc 0x626600 (cut with P = L); simCameraOrbi
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed).
    Done per file: `tables/class_runs.csv`; waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle two passes in (4 parts, 1.9 KB of 19.4; its large functions wait on headers W-022/W-023, no third pass).
-   WeapDisplay (58th): onAdd in (p1); render 0x51fea8 waits on onRender slot 30 in simGuiHud.h. HudMtrDamage 4 of 6 in (ctor waits, C30; renderShape 99.2%, stop rule); HudMtrTarget all exact, ctor waits. **Multiplier (blockers.csv): HUD ctors' vtables need 5 HudBaseCtrl overrides (slots 32/40/54/55/56) + getClass in simGuiHud.h: next.** W-032 (cheap).
+   WeapDisplay (58th): onAdd in (p1); render 0x51fea8 waits on onRender slot 30 in simGuiHud.h. HudMtrDamage 4 of 6 in (ctor waits, C30; renderShape 99.2%, stop rule); HudMtrTarget whole file in (61st; PROGRESS_LOG). **Next: other HUD ctors with all functions exact can go whole now** (IntDamage, Timer, Command?). W-032 (cheap).
    Order (owner, 2026-11-24): the corrected queue (`class_queue.py`); check the "Redbook" label first. GuiIRCListBox waits on onRender, ActionCoordinator's
    middle on a `VehicleCreateRequestEvent` ctor in `PlayerManager.h` (headers). Later or blocked: Herc float file 0x49c4c4-0x4a1bfc; TD block 0x4c5d4c-0x4cac64 (not code).
 2. **PK blockers** by `tables/blockers.csv`. From the waves (hudManager p1-p6 done 2026-11-23): the navm renames in vehicle_m5 (`recon/notes/lead_after_wave2_2026-11-22.md` item 5), simGuiHud.h hudSlot64(bool). Vehicle manager reloads: find what puts
