@@ -148,13 +148,27 @@ public:
 // The two bases live in other files (HudSimpleText ctor 0x50ad94..., HudTitleWin::onAdd 0x50ca4c, slot 65 0x50ae00); only what the dialogs use is
 // declared. Layout evidence: the dialog constructors write 0x1e8.. in two sets of 0x1c bytes (width, height, font tag; set 1 at 0x204), the
 // title tag at 0x220; HudTitleWin helper 0x50b230 reads 0x1fc + mode*0x1c (a resource pointer) and 0x278 + mode*4. Names GUESSES (0.2).
-struct HudTitleSet { Int32 width; Int32 height; Int32 fontTag; char pad[0x1c - 12]; };
+// size was `Int32 width, height` until 2026-11-26: the scoreboard ctor 0x528640 sets the pair through a pointer (lea eax,[ebx+0x1e8]; [eax], [eax+4]), Point2I::set
+struct HudTitleSet { Point2I size; Int32 fontTag; char pad[0x1c - 12]; };
 class HudSimpleText : public HudBaseCtrl
 {
 public:
    DECLARE_PERSISTENT(HudSimpleText);   // getClass 0x4c5cb4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    HudTitleSet sets[2];              // 0x1e8
    Int32 titleTag;                   // 0x220
+   // Overrides in retail's HudSimpleText vtable 0x6dd61c (found by its getClass 0x4c5cb4 in slot 5; slots that differ from HudBaseCtrl's,
+   // 2026-11-26, scoreboard whole file). Bodies not written (the parts call retail's); names = the HudBaseCtrl/Control virtuals of the slots.
+   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50cd70
+   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x50ccac
+   virtual void inspectRead(Inspect *insp);      // slot 11, 0x50ce3c
+   virtual void inspectWrite(Inspect *insp);     // slot 12, 0x50cf88
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50d0dc
+   virtual Int32 getMouseCursorTag();            // slot 40, 0x50b9c8
+   virtual void hudSlot65(int);                  // slot 65, 0x50c9f8 (HudTitleWin's 0x50ae00 calls it first)
+   // Responder override: retail 0x50cbac = the last slot (66) of the dialogs' main tables (ScoreBoard 0x6df878 has 67 slots, ours had 66):
+   // plays sound 0x708c8 when byte 0x1b4 is set, then Responder::onMouseEnter on the +0x6c base. Borland appends an override of a second
+   // base's virtual to the main table. Name from the call it ends with (Tribes simGuiBase.h).
+   void onMouseEnter(const Event &event);
    char padS[0x278 - 0x224];
 };
 class HudTitleWin : public HudSimpleText
@@ -162,6 +176,17 @@ class HudTitleWin : public HudSimpleText
 public:
    DECLARE_PERSISTENT(HudTitleWin);   // getClass 0x4c5c7c (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    Int32 spacing[2];                 // 0x278
+   HudTitleWin();                    // retail 0x50ad94 (vtable 0x6dcbe4; spacing 2, 3; byte 0x1bc = 0); defined in the HudButton file, not written
+   // overrides in vtable 0x6dcbe4 that differ from HudSimpleText's 0x6dd61c (2026-11-26; without them the relink gave the base names
+   // to these addresses): bodies not written
+   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50b298
+   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x50b274
+   virtual void inspectRead(Inspect *insp);      // slot 11, 0x50b2bc
+   virtual void inspectWrite(Inspect *insp);     // slot 12, 0x50b2c4
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50af64
+   virtual Int32 getMouseCursorTag();            // slot 40, 0x50b1c4
+   virtual void onWake();                        // slot 44, 0x50adcc (Control::onWake, then clears byte 0x1bc)
+   virtual bool hudSlot62(Point2I);              // slot 62, 0x50aee4
    virtual bool onAdd();             // retail 0x50ca4c (slot 13)
    virtual void hudSlot65(int);      // retail 0x50ae00
    int titleHeight(int mode);        // 0x50b230 (bitmap height of set `mode` plus twice spacing[mode]; 0 without one)
@@ -182,6 +207,7 @@ class HudDlgScoreBoard : public HudTitleWin
 public:
    DECLARE_PERSISTENT(HudDlgScoreBoard);   // getClass 0x4c5d34 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
    GuiScoreBoardController *scoreList;          // 0x280
+   HudDlgScoreBoard();                          // 0x528640
    virtual bool onAdd();
    virtual void hudSlot65(int);
 };

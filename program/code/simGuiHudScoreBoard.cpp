@@ -7,9 +7,37 @@
 #include "simGuiCanvas.h"
 #include "simGuiHud2.h"
 #include "simTagDictionary.h"
+#include "grdBlock.h"   // ".dtb": retail 0x6df855, the second literal of this file's _DATA (default argument, as FearDynamicDataPlugin_p.h)
+#include "grdFile.h"    // ".dtf": 0x6df85a
 
 namespace SimGui
 {
+
+// 0x528640
+HudDlgScoreBoard::HudDlgScoreBoard()
+{
+   titleTag = 0x1fc72;
+   sets[0].size.set(0x118, 0xb4);
+   sets[0].fontTag = 0x24a46;
+   sets[1].size.set(300, 0x26c);
+   sets[1].fontTag = 0x24a47;
+   scoreList = 0;
+}
+
+// 0x5286a8 (slot 13)
+bool HudDlgScoreBoard::onAdd()
+{
+   hudInt1e4 = 0xb;
+   if (!HudTitleWin::onAdd())
+      return false;
+   scoreList = new GuiScoreBoardController;
+   scoreList->setHudSize(1);
+   manager->addObject(scoreList);
+   addObject(scoreList);
+   hudSlot65(hudMode);
+   hudSlot63(hudScale);
+   return true;
+}
 
 // 0x528748 (slot 65)
 void HudDlgScoreBoard::hudSlot65(int p)
