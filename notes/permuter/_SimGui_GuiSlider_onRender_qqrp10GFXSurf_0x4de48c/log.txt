@@ -1,0 +1,8 @@
+start _SimGui_GuiSlider_onRender_qqrp10GFXSurf_0x4de48c: exact False, same size False, -S 34.3%, raw 38.6%
+round 1: 19 candidates
+  better: hoist_decl  exact False same size False -S 34.3 raw 41.1
+  better: ctor_fields  exact False same size False -S 34.5 raw 38.7
+round 2: 54 candidates
+  better: ctor_fields+hoist_decl  exact False same size False -S 34.5 raw 41.2
+round 3: 56 candidates
+best: ctor_fields+hoist_decl -> exact False same size False -S 34.5 raw 41.2 (start -S 34.3 raw 38.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiSlider_onRender_qqrp10GFXSurf_0x4de48c/best.cpp.txt

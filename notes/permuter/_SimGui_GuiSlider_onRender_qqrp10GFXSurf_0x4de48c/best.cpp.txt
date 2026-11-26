@@ -1,0 +1,37 @@
+{
+   GFXBitmap * left;
+   bool focus = (static_cast<Responder *>(this) == root->getFirstResponder());
+   GFXBitmapArray *ba = &*bma;
+   left = ba->getBitmap(active ? (focus ? (stateDepressed ? 3 : 2) : 1) : 0);
+   ba = &*bma;
+   GFXBitmap *right = ba->getBitmap(active ? (focus ? (stateDepressed ? 7 : 6) : 5) : 4);
+   Point2I at(offset.x + left->width - 1, offset.y);
+   Point2I stretch(extent.x - (left->width + right->width) + 2, left->height);
+   ba = &*bma;
+   sfc->drawBitmap2d(ba->getBitmap(active ? (focus ? 10 : 9) : 8), &at, &stretch, GFX_FLIP_NONE);
+   at = offset;
+   sfc->drawBitmap2d(left, &at, GFX_FLIP_NONE);
+   at.x += extent.x - left->width;
+   sfc->drawBitmap2d(right, &at, GFX_FLIP_NONE);
+
+   int h2 = left->height - 2;
+   Point2I b(extent.x >> 1, 0);
+   Point2I a;
+   a.x = b.x + offset.x;
+   a.y = (h2 >> 1) + 1 + offset.y;
+   b.x += offset.x;
+   b.y = left->height - 1 + offset.y;
+   sfc->drawLine2d(&a, &b, tickColor);
+   b.x = a.x - (extent.x >> 2);
+   a.y += (h2 >> 2) + 2;
+   a.x = b.x;
+   sfc->drawLine2d(&a, &b, tickColor);
+   b.x = a.x + (extent.x >> 1);
+   a.x = b.x;
+   sfc->drawLine2d(&a, &b, tickColor);
+
+   at.x = getThumbPos() + offset.x;
+   at.y = offset.y + 1;
+   ba = &*bma;
+   sfc->drawBitmap2d(ba->getBitmap(dragging ? 12 : 11), &at, GFX_FLIP_NONE);
+}
