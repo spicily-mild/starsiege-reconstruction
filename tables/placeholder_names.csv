@@ -65,3 +65,5 @@ unk_9c,fTranslucentZTest,member,TS::ShapeInstance (ts_shapeInst.h),+0x9c,ts_matR
 HudRegion,TS::RenderContext,class,simGuiHud.h,member HudMtrDamage +0x2bc,"simGuiHud.h (struct kept, unused)",a 20-byte zeroed region object met only as the ctor call 0x60f414; that ctor is TS::RenderContext's (swapped Tribes file),2026-11-25,
 damageInt2a0,damageCam,member,HudMtrDamage,+0x2a0,simGuiHud.h; simGuiHud.cpp ctor draft,an int zeroed in the ctor; it is the PerspectiveCamera onAdd news and onRemove deletes,2026-11-25,
 damageInt29c,damageSfcMem,member,HudMtrDamage,+0x29c,simGuiHud.h; simGuiHud.cpp ctor draft,an int zeroed in the ctor; it is the memory surface the device manager creates for damageSfc,2026-11-25,
+mtrInt230,mtrAngle230,member,HudMtrCtrl,+0x230,"simGuiHud.h; simGuiHud.cpp, simGuiHud_p4.cpp, simGuiHud_p6.cpp",an Int32 only ever copied to and from HudMtrDamage +0x2d4; that member is a float angle in renderShape,2026-11-25,
+dmgInt2d4,dmgAngle,member,HudMtrDamage,+0x2d4,"simGuiHud.h; simGuiHud.cpp, simGuiHud_p4.cpp, simGuiHud_p6.cpp",an int copied by the state-word functions; renderShape adds to it as a float and compares it with 2*pi,2026-11-25,

@@ -4982,3 +4982,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   675 files, 54.516%, ALL CHECKS PASSED. Ctor waits (vtable + file-end block, C30). Lead's simGuiHud.h changes from retail evidence: onRemove slot 14;
   +0x29c GFXSurface *damageSfcMem (was damageInt29c), +0x2a0 TS::PerspectiveCamera *damageCam (was damageInt2a0), +0x2bc TS::RenderContext (was HudRegion;
   ctor call 0x60f414). Compiler notes: retail builds points with `Point2I::set()` returning Point2I& (`&stretch.set(0x20,0x20)`). Next: run 2 (onAdd 0x520ffc, renderShape 0x521794).
+- 59th, cheap: workaround sweep of the log done (W-027..W-032; W-032 open: Object275/Obj275 in esCSDelegate.cpp, PlayerManager.cpp,
+  PlayerManager_wpmp.cpp, vehicle_m.h is ActionCoordinator, id 0x275; fix named, needs a relink).
+- 59th, tokens (session_review.py): 74 requests, context 105k on average, 149k at most; session_start.py ran twice (once with `| tail`,
+  once into the log as STATUS says: 20k characters, 19% of all results): run it once, into the log.
+- dmg2 2026-11-25: onAdd exact; renderShape 99% (ShapeView::onRender pattern); float angle members verified by the gate
