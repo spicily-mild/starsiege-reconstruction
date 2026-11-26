@@ -83,18 +83,7 @@ struct Vehicle : public SimObject      // a stub under the real name (callers' m
 };
 namespace SimGui
 {
-class HudStatusWin : public HudBaseCtrl
-{
-public:
-   char padS[0x1f0 - 0x1e8];
-   Int32 fontTagA;                   // 0x1f0
-   char padS2[0x20c - 0x1f4];
-   Int32 fontTagB;                   // 0x20c
-   char padS3[0x278 - 0x210];
-   HudStatusWin();                   // 0x50c968
-   void setText(Int32 tag);          // 0x50cb48
-   void update();                    // 0x50cbe4
-};
+// HudStatusWin (0x278 B, ctor 0x50c968) was SimGui::HudSimpleText (simGuiHud.h); removed 66th, 2026-11-26.
 void hudMeterShow(HudMtrCtrl *m, bool state);      // 0x513afc (GUESS 0.2)
 void hudPlaySound(SimObject *snd, int id);         // 0x5af408 (GUESS 0.2)
 // 0x50b31c: a HUD text window (0x1fc B; the one the manager gives id 0x276; byte +0x1f8 cleared by onAdd; addEntry 0x50b38c). GUESS 0.2
@@ -116,7 +105,7 @@ private:
 public:
    Vector<Hud::MeterType> meters;     // 0x260 (the meters on screen)
    Vehicle *player;           // 0x270
-   HudStatusWin *status[2];           // 0x274
+   HudSimpleText *status[2];          // 0x274 (was HudStatusWin *)
    Int32 mode;                        // 0x27c (0 = playing, 1 = cursor on)
    bool computerOn;                   // 0x280
    float computerTime;                // 0x284
@@ -143,7 +132,7 @@ public:
    void sub_509c44(Hud::MeterType type);                    // 0x509c44 (GUESS 0.2)
    void sub_509ca4(int type);                               // 0x509ca4 (name as vehicle_p.h)
    bool onActionEvent(const SimActionEvent *event);         // 0x509da8 (GUESS 0.3)
-   void setStatusText(int index, Int32 tag);                // 0x50a190 (GUESS 0.3)
+   void setStatusText(int index, const char *text);         // 0x50a190 (GUESS 0.3; text was Int32 tag: retail passes the pointer on in ecx)
    void sub_50a1b8(int index, Point2F scale);                              // 0x50a1b8 (GUESS 0.2)
    void setStatusVisible(int index, bool visible);          // 0x50a1e8 (GUESS 0.3)
 };

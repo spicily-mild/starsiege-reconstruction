@@ -115,7 +115,8 @@ public:
    bool hudFlag1c8;            // 0x1c8
    Int32 hudMode;              // 0x1cc (1)
    bool hudFlag1d0;            // 0x1d0
-   char padBase1d4[0x1e4 - 0x1d4];
+   Point2I dragStart;          // 0x1d4 (GUESS 0.3: mouse point where a drag began, onMouseDown 0x50c528; was padBase1d4, 66th)
+   Point2F dragScale;          // 0x1dc (GUESS 0.3: hudScale when the drag began)
    Int32 hudInt1e4;            // 0x1e4
 
    HudBaseCtrl();
@@ -134,8 +135,46 @@ public:
    virtual void onMouseDragged(const Event &event);  // slot 56, 0x50c5dc
    virtual bool hudSlot62(Point2I);
    virtual void hudSlot63(Point2F);
-   virtual void hudSlot64();
+   virtual void hudSlot64(bool);     // retail passes a bool in dl (0x50c4e8 stores it in hudFlag1c8; 66th, was ())
    virtual void hudSlot65(int);
+};
+
+// SimGui::HudSimpleText (RTTI 632 B, vtable 0x6dd61c, 67 slots; ctor 0x50c968; its file 0x50c118-0x50d31c with HudBaseCtrl). Moved here from
+// simGuiHud2.h and hudBase_p.h on 2026-11-26 (66th) so the HUD manager and the dialogs name one class: hudManager_p.h's HudStatusWin (same ctor
+// 0x50c968, font tags at 0x1f0/0x20c = sets[0..1].fontTag) was this class. ResourceSet: the RTTI name (SimGui::HudSimpleText::ResourceSet, 28 B);
+// its member names are GUESSES (was HudTitleSet in simGuiHud2.h, HudTextSet in hudBase_p.h).
+class HudSimpleText : public HudBaseCtrl
+{
+public:
+   DECLARE_PERSISTENT(HudSimpleText);   // getClass 0x4c5cb4 (retail vtable slot 5: a TaggedClass stub in the block 0x4c5c04-0x4c5d44; 61st session)
+   struct ResourceSet
+   {
+      Point2I size;                 // +0 (0x1e8; the dialog ctors set it with Point2I::set, scoreboard 0x528640)
+      Int32 fontTag;                // +8 (0x1f0)
+      Int32 bitmapTag;              // +0xc (0x1f4)
+      Int32 setInt;                 // +0x10 (0x1f8)
+      Resource<GFXFont> font;       // +0x14 (0x1fc)
+      Resource<GFXBitmap> bitmap;   // +0x18 (0x200; HudTitleWin::titleHeight 0x50b230 reads it)
+   };
+   ResourceSet sets[2];              // 0x1e8
+   Int32 titleTag;                   // 0x220
+   char text[0x54];                  // 0x224 (setText 0x50cb48 strncpy's into it)
+   HudSimpleText();                  // 0x50c968
+   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50cd70
+   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x50ccac
+   virtual void inspectRead(Inspect *insp);      // slot 11, 0x50ce3c
+   virtual void inspectWrite(Inspect *insp);     // slot 12, 0x50cf88
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50d0dc
+   virtual Int32 getMouseCursorTag();            // slot 40, 0x50b9c8
+   virtual void hudSlot65(int);                  // slot 65, 0x50c9f8 (HudTitleWin's 0x50ae00 calls it first)
+   virtual bool onAdd();                         // slot 13, 0x50ca4c (was declared as HudTitleWin::onAdd in simGuiHud2.h)
+   // Responder override: retail 0x50cbac = the last slot (66) of the dialogs' main tables: plays sound 0x708c8 when byte 0x1b4 is set, then
+   // Responder::onMouseEnter on the +0x6c base. Borland appends an override of a second base's virtual to the main table (Tribes simGuiBase.h).
+   void onMouseEnter(const Event &event);        // 0x50cbac
+   void loadSets();                              // 0x50ca78 (GUESS 0.3)
+   void setTitle(Int32 tag);                     // 0x50cb70 (GUESS 0.3)
+   void setText(const char *s);                  // 0x50cb48 (GUESS 0.3; was HudStatusWin::setText(Int32))
+   void update();                                // 0x50cbe4 (GUESS 0.3; was HudStatusWin::update)
 };
 
 class HudMtrCtrl : public HudBaseCtrl
@@ -191,7 +230,7 @@ public:
    Persistent::Base::Error read(StreamIO &sio, int a, int b);     // 0x514610 (slot 0)
    Persistent::Base::Error write(StreamIO &sio, int a, int b);    // 0x5145a4 (slot 1)
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
-   virtual void hudSlot64();
+   virtual void hudSlot64(bool);     // retail passes a bool in dl (0x50c4e8 stores it in hudFlag1c8; 66th, was ())
    virtual void hudSlot65(int);
    virtual void hudSlot66();
    virtual void hudSlot67();
@@ -400,7 +439,7 @@ public:
    virtual bool onAdd();
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
    virtual bool hudSlot62(Point2I p);
-   virtual void hudSlot64();
+   virtual void hudSlot64(bool);     // retail passes a bool in dl (0x50c4e8 stores it in hudFlag1c8; 66th, was ())
    virtual void hudSlot65(int);
    virtual void hudSlot66();
    virtual void hudSlot67();

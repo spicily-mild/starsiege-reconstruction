@@ -90,10 +90,10 @@ void HudManager::onWake()
 {
    for (int i = 0; i < 2; i++)
    {
-      HudStatusWin *w = new HudStatusWin;
+      HudSimpleText *w = new HudSimpleText;   // was HudStatusWin
       status[i] = w;
-      w->fontTagA = 0x24a46;
-      w->fontTagB = 0x24a47;
+      w->sets[0].fontTag = 0x24a46;
+      w->sets[1].fontTag = 0x24a47;
       manager->addObject(w);
       root->getContentControl()->addObject(status[i]);
       status[i]->setVisible(false);
@@ -191,7 +191,7 @@ void HudManager::setMode(int newMode)
       {
          HudMtrCtrl *m = dynamic_cast<HudMtrCtrl *>(findControlWithTag(hudMeterTable[meters[i]].tag));
          if (m)
-            m->hudSlot64();
+            m->hudSlot64(newMode == 1);   // retail: cmp ebp,1; sete dl (66th: hudSlot64 takes the bool now)
       }
    }
 }
@@ -430,11 +430,11 @@ void HudManager::resize(const Point2I &newPosition, const Point2I &newExtent)
 }
 
 // 0x50a190 (GUESS name 0.3)
-void HudManager::setStatusText(int index, Int32 tag)
+void HudManager::setStatusText(int index, const char *text)
 {
    if (status[index])
    {
-      status[index]->setText(tag);
+      status[index]->setText(text);
       status[index]->update();
    }
 }

@@ -1,9 +1,8 @@
 //------------------------------------------------------------------------------
-// Reconstruction (retail 1.000), Starsiege-only. Private header of simGuiHudBase*.cpp (nothing else includes it): SimGui::HudBaseCtrl (488 B,
-// vtable 0x6dd4bc, 66 slots) and SimGui::HudSimpleText (632 B, vtable 0x6dd61c, 67 slots) with their members NAMED, and SimGui::HudMapView.
-// Names are GUESSES (0.2-0.3); class names are retail RTTI. It re-declares HudBaseCtrl / HudSimpleText because the shared simGuiHud.h hides
-// 0x1d4-0x1e0 in a pad and simGuiHud2.h hides the title sets in pads (sources.py HudBaseCtrl / HudSimpleText, 2026-11-26): this header copies those
-// declarations (same virtual order, so every slot keeps its number) and fills the pads. A request to move the names into the shared headers is in the report.
+// Reconstruction (retail 1.000), Starsiege-only. Private header of simGuiHudBase*.cpp (nothing else includes it): SimGui::HudMapView and the
+// HudManager pieces the parts need without hudManager_p.h (console.h). HudBaseCtrl (488 B, vtable 0x6dd4bc, 66 slots) and HudSimpleText (632 B,
+// vtable 0x6dd61c, 67 slots) are declared in simGuiHud.h since 2026-11-26 (66th): the copies this header held (W-036) moved there with their names.
+// Names are GUESSES (0.2-0.3); class names are retail RTTI. The layout notes below still describe both classes.
 //
 // Layout evidence (retail 1.000):
 //  HudBaseCtrl (ctor 0x50c118): 0x1bc bool (1: the control is sized against the HUD manager 0x28b, 0: against the canvas content control),
@@ -28,6 +27,7 @@
 #include <g_bitmap.h>
 #include <g_font.h>
 #include <g_surfac.h>
+#include "simGuiHud.h"
 
 // Copies of the few declarations of hudManager_p.h this file needs (that header includes console.h, which makes every part emit the 35 Vector<const char*>
 // communals and broke the relink of 2026-11-26: +8 B at simCameraOrbit_p1). Same layouts, no functions (hudManager_p.h has the evidence).
@@ -66,72 +66,8 @@ int hudCanvasLarge(SimManager *manager);             // 0x508aa0 (GUESS 0.3: the
 namespace SimGui
 {
 
-class HudBaseCtrl : public ActiveCtrl
-{
-private:
-   typedef ActiveCtrl Parent;
-public:
-   DECLARE_PERSISTENT(HudBaseCtrl);   // getClass 0x4c5cac
-   bool hudFlag1bc;            // 0x1bc (1)
-   Point2F hudScale;           // 0x1c0 (0.5, 0.5)
-   bool hudFlag1c8;            // 0x1c8
-   Int32 hudMode;              // 0x1cc (1)
-   bool hudFlag1d0;            // 0x1d0
-   Point2I dragStart;          // 0x1d4 (GUESS 0.3)
-   Point2F dragScale;          // 0x1dc (GUESS 0.3)
-   Int32 hudInt1e4;            // 0x1e4
-
-   HudBaseCtrl();
-   virtual bool onAdd();
-   virtual void onRemove();
-   virtual void inspectRead(Inspect *insp);
-   virtual void inspectWrite(Inspect *insp);
-   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // 0x50c7dc
-   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // 0x50c780
-   virtual void resize(const Point2I &newPosition, const Point2I &newExtent);  // slot 32, 0x50c4a8
-   virtual Int32 getMouseCursorTag();            // slot 40, 0x50c708
-   virtual void onMouseDown(const Event &event); // slot 54, 0x50c528
-   virtual void onMouseUp(const Event &event);   // slot 55, 0x50c5a8
-   virtual void onMouseDragged(const Event &event);  // slot 56, 0x50c5dc
-   virtual bool hudSlot62(Point2I);
-   virtual void hudSlot63(Point2F);
-   virtual void hudSlot64(bool);
-   virtual void hudSlot65(int);
-};
-
-// One of the two sets of a HudSimpleText (and HudTitleWin): the font and bitmap tags and the loaded resources.
-struct HudTextSet
-{
-   Point2I size;                 // +0 (0x1e8)
-   Int32 fontTag;                // +8 (0x1f0)
-   Int32 bitmapTag;              // +0xc (0x1f4)
-   Int32 setInt;                 // +0x10 (0x1f8)
-   Resource<GFXFont> font;       // +0x14 (0x1fc)
-   Resource<GFXBitmap> bitmap;   // +0x18 (0x200)
-};
-
-class HudSimpleText : public HudBaseCtrl
-{
-public:
-   DECLARE_PERSISTENT(HudSimpleText);   // getClass 0x4c5cb4
-   HudTextSet sets[2];               // 0x1e8
-   Int32 titleTag;                   // 0x220
-   char text[0x54];                  // 0x224
-   HudSimpleText();                  // 0x50c968
-   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50cd70
-   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x50ccac
-   virtual void inspectRead(Inspect *insp);      // slot 11, 0x50ce3c
-   virtual void inspectWrite(Inspect *insp);     // slot 12, 0x50cf88
-   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x50d0dc
-   virtual Int32 getMouseCursorTag();            // slot 40, 0x50b9c8
-   virtual void hudSlot65(int);                  // slot 65, 0x50c9f8
-   virtual bool onAdd();                         // slot 13, 0x50ca4c
-   void onMouseEnter(const Event &event);        // 0x50cbac (Responder override, slot 66)
-   void loadSets();                              // 0x50ca78 (GUESS 0.3)
-   void setTitle(Int32 tag);                     // 0x50cb70 (GUESS 0.3)
-   void setText(const char *s);                  // 0x50cb48 (GUESS 0.3)
-   void update();                                // 0x50cbe4 (GUESS 0.3)
-};
+// HudBaseCtrl and HudSimpleText: simGuiHud.h (the copies that stood here, workaround W-036, were removed 2026-11-26, 66th, after
+// simGuiHud.h took dragStart/dragScale, hudSlot64(bool) and the whole HudSimpleText).
 
 // ---- SimGui::HudMapView (RTTI 592 B = 0x250, base SimGui::Control, vtable 0x6ddba4, 56 slots; ctor 0x50d31c; second vtable (+0x6c) 0x6ddc8c) ----
 // Layout evidence (retail ctor 0x50d31c and the functions of 0x50d31c-0x5134c0; every name is a GUESS 0.2): Vector<Icon> at 0x1ac (element 0x60 B, block size 5: the ctor

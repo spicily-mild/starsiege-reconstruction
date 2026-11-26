@@ -510,7 +510,7 @@ void HudMtrSelectPopUp::hudSlot65(int p)
 }
 
 // 0x525a68 (slot 64)
-void HudMtrSelectPopUp::hudSlot64()
+void HudMtrSelectPopUp::hudSlot64(bool)
 {
 }
 

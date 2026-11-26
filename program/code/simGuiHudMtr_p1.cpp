@@ -19,9 +19,9 @@ namespace SimGui
 struct MtrBlock { Int32 w[5]; };      // the 20 bytes kind..boxB of a layout entry / mtrState..0x238 (copied by rep movsd)
 
 // 0x5139a0 (slot 64)
-void HudMtrCtrl::hudSlot64()
+void HudMtrCtrl::hudSlot64(bool b)
 {
-   HudBaseCtrl::hudSlot64();
+   HudBaseCtrl::hudSlot64(b);
    if (mtrFlag1e8)
    {
       mtrFlag1e9 = target ? target->computerOn : true;

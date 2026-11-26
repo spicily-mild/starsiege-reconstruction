@@ -56,11 +56,11 @@ void HudManager::resize(const Point2I &newPosition, const Point2I &newExtent)
 }
 
 // 0x50a190 (GUESS name 0.3)
-void HudManager::setStatusText(int index, Int32 tag)
+void HudManager::setStatusText(int index, const char *text)
 {
    if (status[index])
    {
-      status[index]->setText(tag);
+      status[index]->setText(text);
       status[index]->update();
    }
 }
