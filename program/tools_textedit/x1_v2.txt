@@ -1,0 +1,61 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiTextList::moveSelection, retail 0x4e2e20 (draft x1 of simGuiTextEdit.cpp, NOT in a part: DIFF).
+// What differs: only how the Box2I `view` (the parent's visible box, min 0,0 and max parent extent - 1) is built: retail loads parent->extent.y
+// then .x, decrements both and stores min.x, min.y, max.x, max.y; the member-wise, set(), and Box2I(Point2I,Point2I) spellings tried
+// all differ (the constructor form adds temporaries, 452 B). Everything after the box matches (91.6% similar, same size).
+#include <string.h>
+#include "guiTextEdit_p.h"
+
+namespace SimGui
+{
+
+// 0x4e2e20
+void GuiTextList::moveSelection(int dir)
+{
+   setUpdate();
+   if (dir == 1)
+   {
+      selectedRow++;
+      if (getNumEntries() - 1 <= selectedRow)
+         selectedRow = getNumEntries() - 1;
+   }
+   else
+   {
+      selectedRow--;
+      if (selectedRow < -1)
+         selectedRow = -1;
+      if (selectedRow == -1 && getNumEntries() != 0)
+         selectedRow = 0;
+   }
+   if (enumerate)
+      onAction();
+
+   Box2I view;   // the parent's visible box
+   view.fMin.set(0, 0);
+   view.fMax.set(parent->extent.x - 1, parent->extent.y - 1);
+   int rowTop = selectedRow * cellHeight + position.y;
+   int rowBottom = cellHeight + rowTop;
+   if (rowTop < view.fMin.y || view.fMax.y < rowBottom)
+   {
+      Point2I newPos = position;
+      if (dir == 1)
+      {
+         newPos.y -= cellHeight;
+         int limit = view.fMax.y - view.fMin.y - (extent.y - 1);
+         if (newPos.y < limit)
+            newPos.y = limit;
+         if (getNumEntries() - 1 == selectedRow)
+            newPos.y = limit;
+      }
+      else
+      {
+         newPos.y += cellHeight;
+         if (0 < newPos.y)
+            newPos.y = 0;
+         if (selectedRow == 0)
+            newPos.y = 0;
+      }
+      resize(newPos, extent);
+   }
+}
+
+};

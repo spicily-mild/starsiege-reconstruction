@@ -1,0 +1,17 @@
+@@ old
+   switch (ev->type)
+   {
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+@@ a_default
+   switch (ev->type)
+   {
+   default:
+      break;
+   case 0x401:
+      if (static_cast<const SimMessageEvent *>(ev)->message == 0x7a174)
+@@ b_msgfirst
+   switch (ev->type)
+   {
+   case 0x401:
+      if (0x7a174 == static_cast<const SimMessageEvent *>(ev)->message)

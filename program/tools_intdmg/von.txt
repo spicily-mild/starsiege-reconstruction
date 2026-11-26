@@ -1,0 +1,20 @@
+@@ old
+   int v = dims[0].y;
+   titleCtrl->sizeA.set(v, v);
+   int w = dims[1].y;
+   titleCtrl->sizeB.set(w, w);
+@@ a_xy
+   int v = dims[0].y;
+   titleCtrl->sizeA.x = v;
+   titleCtrl->sizeA.y = v;
+   int w = dims[1].y;
+   titleCtrl->sizeB.x = w;
+   titleCtrl->sizeB.y = w;
+@@ b_nolocal
+   titleCtrl->sizeA.set(dims[0].y, dims[0].y);
+   titleCtrl->sizeB.set(dims[1].y, dims[1].y);
+@@ c_rev
+   int w = dims[1].y;
+   int v = dims[0].y;
+   titleCtrl->sizeA.set(v, v);
+   titleCtrl->sizeB.set(w, w);

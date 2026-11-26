@@ -1,0 +1,79 @@
+// Reconstruction (Starsiege-only; partial file p7 of the SimCameraEasy source, retail 1.000 0x40a1f8-0x40a51c: the look-at step of modes 4 and 5; no literals; the floats 0 and 1 sit
+// behind the function in the code segment).
+// The class is declared in simCameraEasy_p.h (names are GUESSES, see there); bounds and evidence of the whole file: simCameraEasy.cpp.
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraEasy_p.h"
+#include <m_mul.h>
+#include <m_point.h>
+
+// 0x40a1f8 (GUESS name 0.3): the camera sits at aim.pb and looks at aim.pa of the object aim.obj1 (aim.pa in that object's frame); the rows of the matrix are right, forward, up
+void SimCameraEasy::tickMode4()
+{
+   SimObjectTransformQuery q;
+   aim.obj1->processQuery(&q);
+   Point3F world;
+   m_mul(aim.pa, q.tmat, &world);
+   Point3F fwd;
+   fwd.x = world.x - aim.pb.x;
+   fwd.y = world.y - aim.pb.y;
+   fwd.z = world.z - aim.pb.z;
+   if (fwd.x == 0 && fwd.y == 0 && fwd.z == 0)
+   {
+      fwd.x = 0;
+      fwd.y = 1.0f;
+      fwd.z = 0;
+   }
+   else
+   {
+      float f = 1.0f / fwd.len();
+      fwd.x = f * fwd.x;
+      fwd.y = f * fwd.y;
+      fwd.z = f * fwd.z;
+   }
+   Point3F right;
+   if (fwd.x == 0 && fwd.y == 0)
+   {
+      right.x = 1.0f;
+      right.y = 0;
+      right.z = 0;
+   }
+   else
+   {
+      right.y = -fwd.x;
+      right.x = fwd.y;
+      right.z = 0;
+      float f = 1.0f / right.len();
+      right.x = f * right.x;
+      right.y = f * right.y;
+      right.z = f * right.z;
+   }
+   Point3F up;
+   m_cross(right, fwd, &up);
+   if (up.x == 0 && up.y == 0 && up.z == 0)
+   {
+      up.x = 0;
+      up.y = 0;
+      up.z = 1.0f;
+   }
+   else
+   {
+      float f = 1.0f / up.len();
+      up.x = f * up.x;
+      up.y = f * up.y;
+      up.z = f * up.z;
+   }
+   tmat.setRow(0, right);
+   tmat.setRow(1, fwd);
+   tmat.setRow(2, up);
+   tmat.p.x = aim.pb.x;
+   tmat.p.y = aim.pb.y;
+   tmat.p.z = aim.pb.z;
+   keepAboveGround();
+}
+
+// 0x40a514 (GUESS name 0.3): the mode 5 step is the mode 4 step
+void SimCameraEasy::tickMode5()
+{
+   tickMode4();
+}

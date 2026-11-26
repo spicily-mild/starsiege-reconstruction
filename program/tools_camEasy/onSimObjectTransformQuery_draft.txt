@@ -1,0 +1,8 @@
+// 0x409860 (processQuery case 0x401): hands out the camera transform
+bool SimCameraEasy::onSimObjectTransformQuery(SimObjectTransformQuery *q)
+{
+   q->tmat = tmat;
+   q->tmat.flags |= 3;
+   return true;
+}
+

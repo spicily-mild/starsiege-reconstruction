@@ -1,0 +1,5 @@
+start _SimGui_GuiTextList_onRender_qqrp10GFXSu_0x4e3044: exact False, same size False, -S 94.5%, raw 84.7%
+round 1: 39 candidates
+round 2: 111 candidates
+round 3: 108 candidates
+best: (none) -> exact False same size False -S 94.5 raw 84.7 (start -S 94.5 raw 84.7); body in -

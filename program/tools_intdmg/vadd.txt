@@ -1,0 +1,25 @@
+@@ old
+   GuiTextFormat *t;
+   if (listCtrl->size() >= 25)
+   {
+      SimObject *first = *listCtrl->begin();
+      t = dynamic_cast<GuiTextFormat *>(first);
+      listCtrl->removeObject(t);
+   }
+@@ a_local
+   GuiTextFormat *t;
+   Control *lc = listCtrl;
+   if (lc->size() >= 25)
+   {
+      SimObject *first = *lc->begin();
+      t = dynamic_cast<GuiTextFormat *>(first);
+      lc->removeObject(t);
+   }
+@@ b_local_nofirst
+   GuiTextFormat *t;
+   Control *lc = listCtrl;
+   if (lc->size() >= 25)
+   {
+      t = dynamic_cast<GuiTextFormat *>(*lc->begin());
+      lc->removeObject(t);
+   }

@@ -1,0 +1,19 @@
+// write (0x4df968) cut from p3: the function-start table has no start at 0x4dfa38, so the delinker sizes write as 213 B (to 0x4dfa3d) and the range swallows the 8-byte Resource<GFXBitmap>::Resource() at 0x4dfa38
+// 0x4df968 (slot 1)
+Persistent::Base::Error GuiTickerControl::write( StreamIO &sio, int version, int user )
+{
+   Int32 zero = 0;
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   return Parent::write(sio, version, user);
+}
+
+
+};

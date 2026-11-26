@@ -1,0 +1,12 @@
+@@ old
+   GuiTextFormat *t;
+   if (listCtrl->size() >= 25)
+@@ a_m_top
+   GuiTextFormat *t;
+   SimManager *m = manager;
+   if (listCtrl->size() >= 25)
+@@ b_m_pm_top
+   GuiTextFormat *t;
+   SimManager *m = manager;
+   PlayerManager *pm;
+   if (listCtrl->size() >= 25)

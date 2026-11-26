@@ -1,0 +1,5 @@
+start _WeaponArray_removeMultiplier__0x4973b0: exact False, same size False, -S 97.9%, raw 93.6%
+round 1: 7 candidates
+round 2: 15 candidates
+round 3: 12 candidates
+best: (none) -> exact False same size False -S 97.9 raw 93.6 (start -S 97.9 raw 93.6); body in -

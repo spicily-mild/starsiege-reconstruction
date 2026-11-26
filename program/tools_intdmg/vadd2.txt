@@ -1,0 +1,4 @@
+@@ old
+   t->formatControlString(buf, t->extent.x, true, false);
+@@ swap
+   t->formatControlString(buf, t->extent.x, false, true);

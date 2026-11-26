@@ -1,0 +1,13 @@
+{
+   WeaponList list;
+   list.count = mounts.size();
+   unsigned char *p = list.ids;
+   for (int i = 0; i < mounts.size(); i++, p++)
+      *p = s->readInt(8);
+   applyList(&list);
+   if (!flagE7)
+   {
+      selectInitial();
+      flagE7 = true;
+   }
+}

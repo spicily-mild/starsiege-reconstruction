@@ -1,0 +1,7 @@
+start _SimGui_GuiTickerControl_renderFrame_qqr_0x4df568: exact False, same size False, -S 94.4%, raw 67.1%
+round 1: 17 candidates
+  better: inline_var  exact False same size True -S 92.8 raw 66.2
+round 2: 43 candidates
+round 3: 38 candidates
+  better: inline_var+hoist_decl+hoist_decl  exact False same size True -S 92.8 raw 67.6
+best: inline_var+hoist_decl+hoist_decl -> exact False same size True -S 92.8 raw 67.6 (start -S 94.4 raw 67.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiTickerControl_renderFrame_qqr_0x4df568/best.cpp.txt

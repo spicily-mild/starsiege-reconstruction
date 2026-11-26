@@ -1,0 +1,33 @@
+// 0x409dac (GUESS name 0.3; playerPacketStream calls it by this name as a free function; the orbit's sub_406504 is the sibling): writes the recorded state of the camera
+void sub_409dac(SimObject *cam, StreamIO *sio)
+{
+   SimCameraEasy *c = (SimCameraEasy *)cam;
+   if (c->mode == 0)
+   {
+      unsigned char a = 1;
+      sio->write(1, &a);
+   }
+   else
+   {
+      unsigned char z = 0;
+      sio->write(1, &z);
+      return;
+   }
+   unsigned char b = 1;
+   sio->write(1, &b);
+   c->updateSpeeds();
+   if (c->unkb8++ % 0x1e == 0)
+   {
+      unsigned char t = 1;
+      sio->write(1, &t);
+      sio->write(0x34, &c->tmat);
+   }
+   else
+   {
+      unsigned char z = 0;
+      sio->write(1, &z);
+   }
+   sio->write(0xc, &c->spd0);
+   sio->write(0xc, &c->spd3);
+}
+

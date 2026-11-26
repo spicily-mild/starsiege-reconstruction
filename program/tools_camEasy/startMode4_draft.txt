@@ -1,0 +1,20 @@
+// the transform of a SimCollideable (+0x94, Tribes simCollideable.h) as the aim object's frame; the member is protected in the class
+struct XformView { char pad[0x94]; TMat3F tm; };
+
+// 0x40b41c (GUESS name 0.3): mode 4: a point in the target's frame (q transformed by the target's transform) clamped above the ground
+void SimCameraEasy::startMode4(SimObject *a, Point3F *p, Point3F *q)
+{
+   float h;
+   if (a != 0)
+   {
+      unloadSae();
+      mode = 4;
+      setAims(a, 0);
+      aim.pa = *p;
+      m_mul(*q, ((XformView *)a)->tm, &aim.pb);
+      if (groundZ(&aim.pb, &h) && aim.pb.z <= h)
+         aim.pb.z = h + q->z;
+      recordStart();
+   }
+}
+

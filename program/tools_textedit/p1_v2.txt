@@ -1,0 +1,113 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiTextList, part p1 of simGuiTextEdit.cpp: retail 0x4e2cac-0x4e2f8f (createEntry,
+// vfunc_68, onAdd, onMouseDown, moveSelection). Bounds of the whole 1999 file: see simGuiTextEdit.cpp (decided in the report
+// recon/notes/reports/textedit_2026-11-26.md): the TextEdit family (GuiTextEdit, GuiActiveTextEdit, ...) 0x4e270c-0x4e2c8f, then the
+// GuiTextList code, ending with the GuiTextList constructor / Vector<Entry> members / thunks. Names are GUESSES (0.3) unless the header says.
+#include <string.h>
+#include "guiTextEdit_p.h"
+
+namespace SimGui
+{
+
+// 0x4e2cac (twin job02 recon/twins/int/code/GuiTextList_4e2c90.cpp, same shape)
+GuiTextList::Entry GuiTextList::createEntry(int stdTag, const char *text)
+{
+   Entry entry;
+
+   entry.stdTag = stdTag;
+   if (stdTag)
+   {
+      const char* temp = SimTagDictionary::getString(manager, stdTag);
+      entry.text = new char[strlen(temp) + 1];
+      strcpy(entry.text, temp);
+      return entry;
+   }
+
+   if (text)
+   {
+      entry.text = new char[strlen(text) + 1];
+      strcpy(entry.text, text);
+   }
+   else
+      entry.text = NULL;
+
+   entry.data = NULL;
+   return entry;
+}
+
+// 0x4e2d84 (slot 66)
+void GuiTextList::vfunc_68(Entry &entry)
+{
+   if (entry.text)
+      delete [] entry.text;
+}
+
+// 0x4e2d94 (slot 13)
+bool GuiTextList::onAdd()
+{
+   if (!Parent::onAdd())
+      return false;
+   hBmpSelected = SimResource::loadByTag(manager, 0x27110, true);
+   hBmpSelected->attribute |= BMA_TRANSPARENT;
+   return true;
+}
+
+// 0x4e2de8 (slot 54)
+void GuiTextList::onMouseDown(const Event &event)
+{
+   Point2I pt = globalToLocalCoord(event.ptMouse);
+   setSelected(pt.y / cellHeight);
+   Parent::onMouseDown(event);
+}
+
+// 0x4e2e20
+void GuiTextList::moveSelection(int dir)
+{
+   setUpdate();
+   if (dir == 1)
+   {
+      selectedRow++;
+      if (getNumEntries() - 1 <= selectedRow)
+         selectedRow = getNumEntries() - 1;
+   }
+   else
+   {
+      selectedRow--;
+      if (selectedRow < -1)
+         selectedRow = -1;
+      if (selectedRow == -1 && getNumEntries() != 0)
+         selectedRow = 0;
+   }
+   if (enumerate)
+      onAction();
+
+   Box2I view;   // the parent's visible box
+   view.fMin.x = 0;
+   view.fMin.y = 0;
+   view.fMax.x = parent->extent.x - 1;
+   view.fMax.y = parent->extent.y - 1;
+   int rowTop = selectedRow * cellHeight + position.y;
+   if (rowTop < view.fMin.y || view.fMax.y < cellHeight + rowTop)
+   {
+      Point2I newPos = position;
+      if (dir == 1)
+      {
+         newPos.y -= cellHeight;
+         int limit = view.fMax.y - view.fMin.y - (extent.y - 1);
+         if (newPos.y < limit)
+            newPos.y = limit;
+         if (getNumEntries() - 1 == selectedRow)
+            newPos.y = limit;
+      }
+      else
+      {
+         newPos.y += cellHeight;
+         if (0 < newPos.y)
+            newPos.y = 0;
+         if (selectedRow == 0)
+            newPos.y = 0;
+      }
+      resize(newPos, extent);
+   }
+}
+
+};

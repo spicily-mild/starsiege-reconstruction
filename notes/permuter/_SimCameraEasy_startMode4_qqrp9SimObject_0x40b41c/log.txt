@@ -1,0 +1,6 @@
+start _SimCameraEasy_startMode4_qqrp9SimObject_0x40b41c: exact False, same size False, -S 87.7%, raw 73.7%
+round 1: 5 candidates
+  better: name_cond  exact False same size False -S 90.6 raw 88.9
+round 2: 15 candidates
+round 3: 17 candidates
+best: name_cond -> exact False same size False -S 90.6 raw 88.9 (start -S 87.7 raw 73.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimCameraEasy_startMode4_qqrp9SimObject_0x40b41c/best.cpp.txt

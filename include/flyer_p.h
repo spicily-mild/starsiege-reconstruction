@@ -1,0 +1,91 @@
+// Reconstruction (private header of flyer_p*.cpp; nothing else includes it). Not a 1999 header: where the 1999 source declared Flyer is
+// unknown. Names are GUESSES (confidence 0.2-0.4) unless a string names them. Layout evidence: retail RTTI Flyer 3,920 B (0xf50; type
+// descriptor 0x439138, base Vehicle 0xb30, vtable 0x6b9474, 77 slots, tag 'FLYR' 0x112 at 0x6b966c). Flyer members start at 0xb30.
+// Vehicle is the vehicle_p.h one (another run's: included, not edited). The twin is Tank (tank_p.h: same slot order).
+#ifndef _FLYER_P_H_
+#define _FLYER_P_H_
+#include "vehicle_p.h"
+
+// the recorded controls (readRecordedControls 0x4427e8 reads six floats to +0xb40..+0xb54; writeRecordedControls 0x4426d4 writes them)
+struct FlyerRecorded { float f40, f44, f48, f4c, f50, f54; };   // +0xb40..+0xb57; then two more floats at +0xb70, +0xb74
+
+// the Flyer vehicle definition (retail 0x4421d4 setVehicleType reads +0x1c8 the pod count and +0x1cc.. a Point3F per pod, 12 B each; GUESS 0.3 names)
+class FlyerDef : public VehicleDef
+{
+public:
+   char   padFD[0x1c8 - sizeof(VehicleDef)];
+   int    numPods;                       // +0x1c8
+   Point3F podOffset[4];                 // +0x1cc
+   char   padFD2[0x220 - 0x1fc];
+   float  f220, f224, f228;              // +0x220.. (GUESS 0.1: read by 0x43b194, 0x43b1a4, 0x43b1b4)
+};
+
+// the object embedded at Flyer +0xce4 (GUESS 0.2 name; evidence: retail 0x43ff3c-0x440008 take it as `this`, keep three object references at +8, +0xc,
+// +0x10 that they register with the owner (+0) for delete notices (SimObject::deleteNotify/clearNotify), a state word at +0x2c and a mode at +0x30)
+class FlyerTrack
+{
+public:
+   SimObject *owner;                     // +0
+   int    pad04;
+   SimObject *refA;                      // +8 (0x43ffd8)
+   SimObject *refB;                      // +0xc (0x43ff78)
+   SimObject *refC;                      // +0x10 (0x43ffa8)
+   char   pad14[0x2c - 0x14];
+   int    state2c;                       // +0x2c
+   int    mode30;                        // +0x30
+   void   sub_43ff3c();                  // 0x43ff3c (GUESS 0.2: mode 1)
+   void   sub_43ff4c();                  // 0x43ff4c (GUESS 0.2: drops every reference, mode 2)
+   void   setRefB(SimObject *o);         // 0x43ff78 (GUESS 0.2)
+   void   setRefC(SimObject *o);         // 0x43ffa8
+   void   setRefA(SimObject *o);         // 0x43ffd8
+   void   onDeleteNotify(SimObject *o); // 0x440008 (GUESS 0.2: clears the reference to a deleted object)
+   void   sub_43fc88(SimObject *o, const Point3F *p);   // 0x43fc88 (GUESS 0.1: 376 B, not written)
+};
+
+class Flyer : public Vehicle
+{
+public:
+   char   padB30[0xb40 - 0xb30];         // +0xb30 .. (the Tank twin has a Resource<SimActionMap> at +0xb30 and its recorded block at +0xb34; not yet decided here)
+   FlyerRecorded rec;                    // +0xb40 (GUESS 0.3; evidence: 0x4427e8 reads six floats here)
+   char   padB58[0xb70 - 0xb58];
+   float  recB70, recB74;                // +0xb70, +0xb74 (readRecordedControls reads them last; GUESS 0.3)
+   char   padB78[0xc41 - 0xb78];
+   char   flagC41;                       // +0xc41 (set to 1 by readRecordedControls; GUESS 0.2)
+   char   padC42[0xce4 - 0xc42];
+   FlyerTrack notifyCE4;                // +0xce4
+   char   padCE8[0xd68 - 0xce8];
+   char   flagD68;                       // +0xd68 (cleared by setVehicleType; GUESS 0.2)
+   char   padD69[0xd74 - 0xd69];
+   int podPart[4];            // +0xd74 (Damage parts found by id table 0x6b9704; 0 when the shape has none; GUESS 0.3)
+   int partD84;               // +0xd84 (the part 0x32; GUESS 0.2)
+   int partD88[4];            // +0xd88 (the parts of id table 0x6b9714; GUESS 0.3)
+   char   padD98[0xee8 - 0xd98];
+   int    podZero[12];                   // +0xee8 (the first numPods are cleared; GUESS 0.2)
+   Point3F podPos[4];                    // +0xf18 (pod node positions; GUESS 0.3)
+   int    unkF48;                        // +0xf48
+   TS::ShapeInstance::Thread *thread;   // +0xf4c (GUESS 0.3: a thread created on the shape instance)
+
+   virtual void setVehicleType(int id);                     // slot 64, 0x4421d4
+   virtual void onDeleteNotify(SimObject *);                // slot 18, 0x43760c
+   virtual void onRemove();                                 // slot 14, 0x4381b4
+   virtual int vfunc61();                                   // slot 61, 0x4391a8
+   virtual bool vfunc65();                                  // slot 65, 0x4391c8
+   bool   onSimMessageEvent(const SimMessageEvent *ev);     // 0x4386cc (processEvent case 0x401)
+   void   sub_4379bc(int a);                                // 0x4379bc (GUESS 0.1: stops and releases the vehicle's sounds; called by onRemove with 0)
+   void   sub_43c3cc();                                     // 0x43c3cc (GUESS 0.1: the 0x401 message handler)
+   bool   sub_46ab2c(const SimMessageEvent *ev);            // 0x46ab2c (a Vehicle member in retail)
+   virtual Point3F getEyePosition();                        // slot 72, 0x439330
+   virtual void setMode(int newMode);                       // slot 55, 0x43ab60
+   float  sub_43b194();                                     // 0x43b194 (GUESS 0.1: a float of the vehicle definition, +0x220)
+   float  sub_43b1a4();                                     // 0x43b1a4 (+0x224)
+   float  sub_43b1b4();                                     // 0x43b1b4 (+0x228)
+   bool   sub_44006c(const SimEvent *ev);                   // 0x44006c (GUESS 0.2: hands event types 1..4 to the tracker)
+   static VehicleDef *findDef(int id);   // 0x43705c
+   virtual bool processArguments(int argc, const char **argv);   // 0x442618
+   virtual void writeRecordedControls();                    // slot 75, 0x4426d4
+   virtual void readRecordedControls(StreamIO *stream);     // slot 76, 0x4427e8
+   Persistent::Base::Error read(StreamIO &sio, int version, int user);    // slot 0, 0x4420b4
+   Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, 0x442148
+   DECLARE_PERSISTENT(Flyer);            // slot 5 getClass 0x4420ac, retail static 0x6b966c (TaggedClass<Flyer>, 'FLYR')
+};
+#endif

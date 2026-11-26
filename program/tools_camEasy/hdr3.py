@@ -1,0 +1,10 @@
+import os
+p=os.path.join(os.path.dirname(__file__),'..','..','include','simCameraEasy_p.h')
+s=open(p).read()
+s=s.replace("   void clearMode();","""   void tickMode0();                       // 0x4098cc (GUESS name 0.3: free flight from the axes; strings EasyCameraSpeed)
+   void tickMode1();                       // 0x40a9c0 (GUESS name 0.3)
+   void tickMode23();                      // 0x40a51c (GUESS name 0.3)
+   void tickMode4();                       // 0x40a1f8 (GUESS name 0.3)
+   void tickMode5();                       // 0x40a514 (GUESS name 0.3: calls 0x40a1f8)
+   void clearMode();""",1)
+open(p,'w').write(s)

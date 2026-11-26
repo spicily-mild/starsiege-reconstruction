@@ -1,0 +1,7 @@
+@@ old
+   int y;
+   HudMtrCtrl::hudSlot65(p);
+@@ a_ctop
+   int y;
+   Control *c;
+   HudMtrCtrl::hudSlot65(p);

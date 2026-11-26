@@ -1,0 +1,390 @@
+// Reconstruction (Starsiege-only; draft of the SimCameraEasy source, retail 1.000 0x408800-0x40c06c; every name is a GUESS, see simCameraEasy_p.h).
+// Exact parts that can be swapped are in simCameraEasy_pN.cpp; this file holds the rest (not swapped).
+//
+// File bounds (camEasy, 2026-11-26). Start 0x408800: the same helper set as the orbit file (CamAxis::get 0x408800 = refresh + load of +0x44, then the small inline probes
+// 0x408810/0x408824/0x40898c and the Timer callers 0x4088d0), not written (the delinker keeps it from retail); the orbit file's block of inline destructors ends at
+// 0x408800 (simCameraOrbit.cpp). The first user of the vtable 0x6b54c8 is the constructor 0x4089ac (SimObject::SimObject + Timer + six CamAxis ctors).
+// The file holds, in order: constructor, destructor 0x4090ac, the sae loader/unloader, processEvent 0x409220, updateSpeeds, onAdd, setTarget, the per-frame
+// functions 0x4095c8-0x40b5d0 (strings "EasyCameraFOV", "EasyCameraSpeed"), the event SimCameraEasyEvent (0x40b74c-0x40b9f8: pack 0x40b7c8, unpack 0x40b8b0 with the
+// literal "easyCamera"), the TaggedClass block 0x40b9f8-0x40bed8 (strings "LETED", "%8d %s\n") and the type descriptors 0x40befc..0x40c06c (SimCameraEasy at 0x40befc is
+// the first one, so the file's type-descriptor block runs to 0x40c06c; the group 0x40c06c-0x40c0a8 (SimCameraEasy, VectorPtr<SimRenderImage*>, SimGroup) is still this file's:
+// a file end follows only in 62% of such blocks, the next file starts no earlier than 0x40c0a8 where SimCollisionTerrImage's deleting destructor 0x40c0a8 sits).
+// Literals (data from 0x6b5387): "camera.sae", "Camera" twice (retail pools nothing here), then "EasyCameraFOV", "EasyCameraSpeed" ... and the focusCamera strings
+// 0x6b53d9-0x6b5445, "easyCamera", "%8d %s\n".
+// Why processEvent is not swapped: case 0x403 uses dynamic_cast<SimGui::TSControl*> whose type descriptor sits at 0x40ba50 inside this file (between the TaggedClass block and
+// the event code): a part holding it would need the rest of the end block. loadSae/unloadSae own the literal "camera.sae" (0x6b5387) which ends off a dword boundary
+// (0x6b5392) and cannot be a part without processEvent's literals.
+#include <grdBlock.h>
+#include <grdFile.h>
+#include "simCameraEasy_p.h"
+#include "simGuiTSCtrl.h"
+#include <string.h>
+
+// 0x4090f8 (GUESS name 0.3): loads camera.sae and registers it with the manager's object 1 (as the orbit's loadSae 0x406bf4)
+void SimCameraEasy::loadSae()
+{
+   if (hudExtra || playback)
+   {
+      if (!bool(sae))
+      {
+         SimManager *m = manager;
+         SimObject *o = m->findObject(2);
+         ResourceManager *rm = o ? ((ResHolder *)o)->rm : 0;
+         sae = rm->load("camera.sae", true);
+      }
+      if (bool(sae))
+      {
+         SimManager *m = manager;
+         soundAnimRegister(m->findObject(1), this, (SimActionMap *)sae);
+      }
+   }
+}
+
+// 0x4091cc (GUESS name 0.3)
+void SimCameraEasy::unloadSae()
+{
+   if (bool(sae))
+   {
+      SimManager *m = manager;
+      soundAnimUnregister(m->findObject(1), this, (SimActionMap *)sae);
+   }
+}
+
+// the event 0x405 (GUESS): carries the camera transform at +0x20
+struct XformEvent : public SimEvent { TMat3F tm; };
+
+// 0x409220 (slot 8)
+bool SimCameraEasy::processEvent(const SimEvent *event)
+{
+   switch (event->type)
+   {
+      case 0x447:
+         return onEasyEvent(event);
+      case 0x40b:   // SimActionEventType
+      {
+         const SimActionEvent *e = static_cast<const SimActionEvent *>(event);
+         switch (e->action)
+         {
+            case 0x7a12e:
+            case 0x7a134:
+               axisSet(&ax[1], e->device, e->fValue);
+               break;
+            case 0x7a12d:
+               axisSet(&ax[0], e->device, e->fValue);
+               break;
+            case 0x7a12f:
+               axisSet(&ax[2], e->device, e->fValue);
+               break;
+            case 0x7a130:
+               axisSet(&ax[3], e->device, e->fValue);
+               break;
+            case 0x7a131:
+               axisSet(&ax[5], e->device, e->fValue);
+               break;
+            case 0x7a132:
+               axisSet(&ax[4], e->device, e->fValue);
+               break;
+            case 0x7a135:
+               toggle = !toggle;
+               break;
+            default:
+               return false;
+            case 0x7a133:
+               break;
+         }
+         return true;
+      }
+      case 0x405:   // SimObjectTransformEventType (GUESS): the camera position comes with the event
+         {
+            const XformEvent *x = static_cast<const XformEvent *>(event);
+            tmat = x->tm;
+         }
+         return true;
+      case 0x403:
+      {
+         unkb8 = 0;
+         active = true;
+         SimGui::TSControl *ts = dynamic_cast<SimGui::TSControl *>(manager->findObject(0x28b));
+         if (ts)
+         {
+            ts->setObject(this, 0);
+            CMDConsole::getLocked()->setVariable("Camera", getName());
+         }
+         break;
+      }
+      case 0x414:   // SimCameraMountEventType
+         unkb8 = 0;
+         active = true;
+         if (!mode)
+            loadSae();
+         setTarget(*(SimObject **)((char *)event + 0x20));
+         CMDConsole::getLocked()->setVariable("Camera", getName());
+         break;
+      case 0x402:
+      case 0x415:   // SimCameraUnmountEventType
+         mode = 0;
+         memset(&aim, 0, 0x28);
+         active = false;
+         unloadSae();
+         break;
+   }
+   return false;
+}
+
+// ---- the event (retail RTTI SimCameraEasyEvent, 76 B, type 0x447; ctor 0x40b754, pack 0x40b7c8, unpack 0x40b8b0) -----------------------------------------
+// GUESS 0.3: posted by the console/mission code to start one of the camera modes; the fields mirror the camera's EasyAim block (mode, two objects, int, float, two points).
+class SimCameraEasyEvent : public SimEvent
+{
+public:
+   int     mode;       // +0x20 (0..6: which starter 0x40b5d0 calls)
+   SimNetObject *obj1; // +0x24 (sent as a ghost index)
+   SimNetObject *obj2; // +0x28
+   int     e4;         // +0x2c (4 bits)
+   float   e8;         // +0x30
+   Point3F pa;         // +0x34
+   Point3F pb;         // +0x40
+   SimCameraEasyEvent();   // 0x40b754
+   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);     // 0x40b7c8
+   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);   // 0x40b8b0
+   DECLARE_PERSISTENT(SimCameraEasyEvent);
+};
+
+// 0x40b754
+SimCameraEasyEvent::SimCameraEasyEvent()
+{
+   type = 0x447;
+   mode = 0;
+   e4 = 0;
+   obj1 = 0;
+   obj2 = 0;
+   e8 = 0;
+   pa.x = pa.y = pa.z = 0.0f;
+   pb.x = pb.y = pb.z = 0.0f;
+}
+
+// 0x40b7c8
+void SimCameraEasyEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   Net::GhostManager *gm = ps->getGhostManager();
+   bs->writeInt(mode, 4);
+   int gi = -1;
+   if (obj1)
+      gi = gm->getGhostIndex(obj1);
+   if (bs->writeFlag(gi != -1))
+      bs->writeInt(gi, 10);
+   gi = -1;
+   if (obj2)
+      gi = gm->getGhostIndex(obj2);
+   if (bs->writeFlag(gi != -1))
+      bs->writeInt(gi, 10);
+   bs->writeInt(e4, 4);
+   float f = e8;
+   bs->write(4, &f);
+   bs->write(0xc, &pa);
+   bs->write(0xc, &pb);
+}
+
+// 0x40b8b0
+void SimCameraEasyEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
+{
+   Net::GhostManager *gm = ps->getGhostManager();
+   mode = bs->readInt(4);
+   if (bs->readFlag())
+      obj1 = gm->resolveGhost(bs->readInt(10));
+   if (bs->readFlag())
+      obj2 = gm->resolveGhost(bs->readInt(10));
+   e4 = bs->readInt(4);
+   bs->read(4, &e8);
+   bs->read(0xc, &pa);
+   bs->read(0xc, &pb);
+   address.set(manager->findObject("easyCamera"));
+}
+
+// 0x40b5d0 (GUESS name 0.2): the event 0x447 starts a camera mode (not while a recording plays back); each starter is followed by focusCamera("easyCamera"), mode 6 gives the focus back
+bool SimCameraEasy::onEasyEvent(const SimEvent *event)
+{
+   PlayerPacketStreamClient *p = (PlayerPacketStreamClient *)manager->findObject(0x27c);
+   if (p->isPlayback())
+      return true;
+   const SimCameraEasyEvent *e = static_cast<const SimCameraEasyEvent *>(event);
+   Vehicle *v1 = dynamic_cast<Vehicle *>(e->obj1);
+   Vehicle *v2 = dynamic_cast<Vehicle *>(e->obj2);
+   switch (e->mode)
+   {
+      case 1:
+         startMode1(v1, v2, e->e8, e->e4);
+         Console->evaluate("focusCamera(\"easyCamera\");", true, 0, 0);
+         break;
+      case 2:
+         startMode2(v1, v2, (Point3F *)&e->pa);
+         Console->evaluate("focusCamera(\"easyCamera\");", true, 0, 0);
+         break;
+      case 4:
+         startMode4(v1, (Point3F *)&e->pa, (Point3F *)&e->pb);
+         Console->evaluate("focusCamera(\"easyCamera\");", true, 0, 0);
+         break;
+      case 5:
+         startMode5(v1, (Point3F *)&e->pa, (Point3F *)&e->pb);
+         Console->evaluate("focusCamera(\"easyCamera\");", true, 0, 0);
+         break;
+      case 6:
+         Console->evaluate("focusCamera(\"player\");", true, 0, 0);
+   }
+   return true;
+}
+
+// 0x40a1cc (slot 18)
+void SimCameraEasy::onDeleteNotify(SimObject *object)
+{
+   if (object == aim.obj2 || object == aim.obj1)
+   {
+      clearMode();
+      Console->evaluate("focusCamera(\"player\");", true, 0, 0);
+   }
+}
+
+// ---- functions that are exact or near but cannot be parts (see the notes in the report) ---------------------------------------------------------------
+// 0x409860 (processQuery case 0x401): hands out the camera transform
+bool SimCameraEasy::onSimObjectTransformQuery(SimObjectTransformQuery *q)
+{
+   q->tmat = tmat;
+   q->tmat.flags |= 3;
+   return true;
+}
+
+// 0x409dac (GUESS name 0.3; playerPacketStream calls it by this name as a free function; the orbit's sub_406504 is the sibling): writes the recorded state of the camera
+void sub_409dac(SimObject *cam, StreamIO *sio)
+{
+   SimCameraEasy *c = (SimCameraEasy *)cam;
+   if (c->mode == 0)
+   {
+      unsigned char a = 1;
+      sio->write(1, &a);
+   }
+   else
+   {
+      unsigned char z = 0;
+      sio->write(1, &z);
+      return;
+   }
+   unsigned char b = 1;
+   sio->write(1, &b);
+   c->updateSpeeds();
+   if (c->unkb8++ % 0x1e == 0)
+   {
+      unsigned char t = 1;
+      sio->write(1, &t);
+      sio->write(0x34, &c->tmat);
+   }
+   else
+   {
+      unsigned char z = 0;
+      sio->write(1, &z);
+   }
+   sio->write(0xc, &c->spd0);
+   sio->write(0xc, &c->spd3);
+}
+
+// the transform of a SimCollideable (+0x94, Tribes simCollideable.h) as the aim object's frame; the member is protected in the class
+struct XformView { char pad[0x94]; TMat3F tm; };
+
+// 0x40b41c (GUESS name 0.3): mode 4: a point in the target's frame (q transformed by the target's transform) clamped above the ground
+void SimCameraEasy::startMode4(SimObject *a, Point3F *p, Point3F *q)
+{
+   float h;
+   if (a != 0)
+   {
+      unloadSae();
+      mode = 4;
+      setAims(a, 0);
+      aim.pa = *p;
+      m_mul(*q, ((XformView *)a)->tm, &aim.pb);
+      if (groundZ(&aim.pb, &h) && aim.pb.z <= h)
+         aim.pb.z = h + q->z;
+      recordStart();
+   }
+}
+
+// 0x40b570 (GUESS name 0.3): the terrain height under a point (the terrain is the manager's object 8; as the orbit's terrainHeight)
+bool SimCameraEasy::groundZ(Point3F *pos, float *z)
+{
+   SimTerrain *terr = (SimTerrain *)manager->findObject(8);
+   CollisionSurface surf;
+   if (terr)
+   {
+      Point2F p2;
+      p2.x = pos->x;
+      p2.y = pos->y;
+      if (terr->getSurfaceInfo(p2, &surf))
+      {
+         *z = surf.position.z;
+         return true;
+      }
+   }
+   return false;
+}
+
+// Draft, NOT exact (65% by funcdiff, one round: retail copies world into the vector component by component and compares through eax, 796 B against 644 B):
+// 0x40a1f8 (GUESS name 0.3): the camera sits at aim.pb and looks at aim.pa of the object aim.obj1 (aim.pa in that object's frame); the rows of the matrix are right, forward, up
+void SimCameraEasy::tickMode4()
+{
+   SimObjectTransformQuery q;
+   aim.obj1->processQuery(&q);
+   Point3F world;
+   m_mul(aim.pa, q.tmat, &world);
+   Point3F fwd = world;
+   fwd -= aim.pb;
+   if (fwd.x == 0 && fwd.y == 0 && fwd.z == 0)
+   {
+      fwd.x = 0;
+      fwd.y = 1.0f;
+      fwd.z = 0;
+   }
+   else
+   {
+      float f = 1.0f / fwd.len();
+      fwd.x = f * fwd.x;
+      fwd.y = f * fwd.y;
+      fwd.z = f * fwd.z;
+   }
+   Point3F right;
+   if (fwd.x == 0 && fwd.y == 0)
+   {
+      right.x = 1.0f;
+      right.y = 0;
+      right.z = 0;
+   }
+   else
+   {
+      right.y = -fwd.x;
+      right.x = fwd.y;
+      right.z = 0;
+      float f = 1.0f / right.len();
+      right.x = f * right.x;
+      right.y = f * right.y;
+      right.z = f * right.z;
+   }
+   Point3F up;
+   m_cross(right, fwd, &up);
+   if (up.x == 0 && up.y == 0 && up.z == 0)
+   {
+      up.x = 0;
+      up.y = 0;
+      up.z = 1.0f;
+   }
+   else
+   {
+      float f = 1.0f / up.len();
+      up.x = f * up.x;
+      up.y = f * up.y;
+      up.z = f * up.z;
+   }
+   tmat.setRow(0, right);
+   tmat.setRow(1, fwd);
+   tmat.setRow(2, up);
+   tmat.p.x = aim.pb.x;
+   tmat.p.y = aim.pb.y;
+   tmat.p.z = aim.pb.z;
+   keepAboveGround();
+}
+

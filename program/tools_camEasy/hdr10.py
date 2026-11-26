@@ -1,0 +1,12 @@
+import os,re
+p=os.path.join(os.path.dirname(__file__),'..','..','include','simCameraEasy_p.h')
+s=open(p).read()
+s=s.replace("   void setAims(SimObject *a, SimObject *b);","""   bool groundZ(Point3F *pos, float *z);   // 0x40b570 (GUESS name 0.3: as the orbit's terrainHeight 0x406a30)
+   void keepAboveGround(int unused, float z);   // 0x40b26c (GUESS name 0.2)
+   void startMode1(SimObject *a, SimObject *b, int e4, float e8);   // 0x40b30c (GUESS name 0.3)
+   void startMode2(SimObject *a, SimObject *b, Point3F *p);         // 0x40b36c (GUESS name 0.3)
+   void startMode3(SimObject *a, SimObject *b, Point3F *p);         // 0x40b3c4 (GUESS name 0.3)
+   void startMode4(SimObject *a, Point3F *p, Point3F *q);           // 0x40b41c (GUESS name 0.3)
+   void startMode5(SimObject *a, Point3F *p, Point3F *q);           // 0x40b4c4 (GUESS name 0.3)
+   void setAims(SimObject *a, SimObject *b);""",1)
+open(p,'w').write(s)

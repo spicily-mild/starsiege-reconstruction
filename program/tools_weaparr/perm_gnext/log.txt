@@ -1,0 +1,5 @@
+start _WeaponGroup_next__0x496e58: exact False, same size False, -S 98.6%, raw 93.0%
+round 1: 6 candidates
+round 2: 15 candidates
+round 3: 12 candidates
+best: (none) -> exact False same size False -S 98.6 raw 93.0 (start -S 98.6 raw 93.0); body in -

@@ -1,0 +1,5 @@
+start _SimGui_GuiTitleWin_renderSmall_qqrp10GF_0x4dfc38: exact False, same size False, -S 92.0%, raw 81.0%
+round 1: 14 candidates
+round 2: 36 candidates
+round 3: 34 candidates
+best: (none) -> exact False same size False -S 92.0 raw 81.0 (start -S 92.0 raw 81.0); body in -

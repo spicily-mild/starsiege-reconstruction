@@ -1,0 +1,4 @@
+start _SimGui_HudMtrSelectPopUp_hudSlot65_qqri_0x525940: exact False, same size False, -S 97.6%, raw 95.3%
+round 1: 15 candidates
+round 2: 42 candidates
+round 3: 45 candidates

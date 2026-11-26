@@ -1,0 +1,5 @@
+start _WeaponArray_getList__0x495af0: exact False, same size True, -S 88.5%, raw 88.5%
+round 1: 7 candidates
+round 2: 12 candidates
+round 3: 10 candidates
+best: (none) -> exact False same size True -S 88.5 raw 88.5 (start -S 88.5 raw 88.5); body in -
