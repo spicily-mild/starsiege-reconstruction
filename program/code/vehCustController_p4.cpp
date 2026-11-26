@@ -17,7 +17,7 @@ void vehicleLab_prepare()
       if (blob->size > 0 && blob->data)
       {
          Vehicle *v = loadVehicleFromMemory(blob->size, blob->data);
-         int n = sub_4670c0(v->vehicleId)->slotList.count;
+         int n = findVehicleDefinition(v->vehicleId)->slotList.count;
          for (int j = 0; j < n; j++)
          {
             CompRec *c = findComponent((unsigned short) v->slotCopy[j]);

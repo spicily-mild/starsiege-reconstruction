@@ -563,7 +563,7 @@ void Vehicle::sub_477ac8()
 // 0x477b68 (GUESS name 0.3, called by recalcMass): the mass of the mounted components: the weight of each (scaled by the definition's factor when the component says so)
 float Vehicle::sumComponentMass()
 {
-   VehicleDef *d = sub_4670c0(vehicleId);
+   VehicleDef *d = findVehicleDefinition(vehicleId);
    if (d == 0)
       return 0.0f;
    float total = 0;
@@ -584,7 +584,7 @@ float Vehicle::sumComponentMass()
 // 0x477be0 (GUESS name 0.3, called by recalcMass): the sum of the +0x18 values (a float) of the mounted components
 float Vehicle::sumComponentF18()
 {
-   VehicleDef *d = sub_4670c0(vehicleId);
+   VehicleDef *d = findVehicleDefinition(vehicleId);
    if (d == 0)
       return 0.0f;
    float total = 0;
@@ -604,7 +604,7 @@ float Vehicle::sumComponentF18()
 // 0x477c54 (GUESS name 0.3, called by recalcMass): the largest +0x10 value (an int) among the mounted components
 int Vehicle::maxComponentSize()
 {
-   VehicleDef *d = sub_4670c0(vehicleId);
+   VehicleDef *d = findVehicleDefinition(vehicleId);
    if (d == 0)
       return 0;
    int best = 0;

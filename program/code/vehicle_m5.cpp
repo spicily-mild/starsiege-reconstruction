@@ -111,9 +111,9 @@ void Vehicle::recalcMass()
    tech41c = 0;
    if (vehicleId > 0)
    {
-      mass414 += sub_4670c0(vehicleId)->unk58;
-      combat418 += sub_4670c0(vehicleId)->combat60;
-      tech41c = tech41c < sub_4670c0(vehicleId)->tech64 ? sub_4670c0(vehicleId)->tech64 : tech41c;
+      mass414 += findVehicleDefinition(vehicleId)->unk58;
+      combat418 += findVehicleDefinition(vehicleId)->combat60;
+      tech41c = tech41c < findVehicleDefinition(vehicleId)->tech64 ? findVehicleDefinition(vehicleId)->tech64 : tech41c;
       mass414 += sumComponentMass();
       combat418 += sumComponentF18();
       tech41c = maxComponentSize() > tech41c ? maxComponentSize() : tech41c;
@@ -123,8 +123,8 @@ void Vehicle::recalcMass()
          combat418 += weapons->getTotalCombatValue();
          tech41c = weapons->getMaxTechLevel() > tech41c ? weapons->getMaxTechLevel() : tech41c;
       }
-      obj374.sub_40fae8(sub_4670c0(vehicleId), mass414);
-      obj3ac.sub_40f910(sub_4670c0(vehicleId), mass414);
+      obj374.sub_40fae8(findVehicleDefinition(vehicleId), mass414);
+      obj3ac.sub_40f910(findVehicleDefinition(vehicleId), mass414);
    }
 }
 

@@ -352,7 +352,7 @@ Persistent::Base::Error Vehicle::write(StreamIO &sio, int version, int user)
    {
       sio.write((Int8)6);
       sio.write((Int8)vehicleId);
-      int n = sub_4670c0(vehicleId)->slotList.getCount();
+      int n = findVehicleDefinition(vehicleId)->slotList.getCount();
       sio.write((Int8)n);
       int i;
       for (i = 0; i < n; i++)

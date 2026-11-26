@@ -360,7 +360,7 @@ void vehicleLab_prepare()
       if (blob->size > 0 && blob->data)
       {
          Vehicle *v = loadVehicleFromMemory(blob->size, blob->data);
-         int n = sub_4670c0(v->vehicleId)->slotList.count;
+         int n = findVehicleDefinition(v->vehicleId)->slotList.count;
          for (int j = 0; j < n; j++)
          {
             CompRec *c = findComponent((unsigned short) v->slotCopy[j]);
@@ -541,7 +541,7 @@ bool vehicleLab_isLoaded(int a, const char *name, SimManager *manager, char b)
    }
    if (b)
    {
-      LabVehDefView *def = (LabVehDefView *) sub_4670c0(v->vehicleId);
+      LabVehDefView *def = (LabVehDefView *) findVehicleDefinition(v->vehicleId);
       if (def->avail17c == 0 || (techLevelLimit != 0 && techLevelLimit < def->level))
       {
          delete v;

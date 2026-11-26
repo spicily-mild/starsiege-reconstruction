@@ -269,7 +269,7 @@ bool Vehicle::withinLimits(float techLimit, float massLimit, float combatLimit)
          return false;
    }
    {
-      float v = tenth(sub_4670c0(vehicleId)->massLimit5c);
+      float v = tenth(findVehicleDefinition(vehicleId)->massLimit5c);
       if (tenth(mass414) > v)
          return false;
    }
@@ -319,7 +319,7 @@ const char *Vehicle::limitError(float techLimit, float massLimit, float combatLi
          return SimTagDictionary::getString(0x1fcc5);          // IDSTR_ERR_EXCEED_TECH
    }
    {
-      float v = tenth(sub_4670c0(vehicleId)->massLimit5c);
+      float v = tenth(findVehicleDefinition(vehicleId)->massLimit5c);
       if (tenth(mass414) > v)
          return SimTagDictionary::getString(0x1fcc4);          // IDSTR_ERR_EXCEED_MASS
    }

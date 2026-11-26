@@ -345,7 +345,7 @@ StreamIO *sub_41a498(RecordHost *host, class Vehicle *v);   // 0x41a498 (tank3 G
 float tmatHeading(TMat3F *tm);            // 0x4793e0 (GUESS 0.2: the heading of a transform)
 struct NavMarker;   // vehicle_m5.h (veh10)
 struct NavInfo { Point3F pos; float dist; float f10; int f14; char kind; char pad19[7]; };   // one entry of the vehicle's marker list at +0x624 (veh10 GUESS 0.2; 0x20 B)
-VehicleDef *sub_4670c0(int id);           // 0x4670c0 (vehicle-p3 GUESS 0.3: the definition of a vehicle id)
+VehicleDef *findVehicleDefinition(int id);   // 0x4670c0 (was sub_4670c0, 2026-11-26: the name PlayerManager.cpp, esCSDelegate, hostDelegate use; GUESS 0.4)
 
 struct CollImg { char pad00[0x10]; TMat3F xf10; int flag44; ESShapeInstance *shape48; };   // veh5 GUESS 0.2: the vehicle's own collision image (+0x10 transform, +0x44 a flag the damage code clears while it tests)
 struct Sub518 { char pad[0x44]; int f44; CollImg *img48; char pad4c[0x78 - 0x4c]; void sub_46d460(ESShapeInstance *o, bool b, Point3F v, float f); };   // veh5: +0x44 (Vehicle +0x55c) an int the radius damage saves and restores, +0x48 (Vehicle +0x560) the own collision image   // 0x46d460 (GUESS 0.2: an embedded helper object; size unknown)
