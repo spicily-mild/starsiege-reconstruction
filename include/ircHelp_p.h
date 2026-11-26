@@ -29,6 +29,7 @@ public:
    TextFormat format;                 // +0x1b8
    const char *lpszIRCHelpText;       // +0x4b4
 
+   DECLARE_PERSISTENT(GuiIRCHelpCtrl);     // getClass 0x4c5bfc (own slot; without it the vtable took HelpCtrl::getClass 0x5c27e8), defined in another file's tail
    GuiIRCHelpCtrl();                                                       // 0x4c1d3c
    ~GuiIRCHelpCtrl();                                                      // 0x4c1d88 (slot 7)
    virtual void setHelpText(const char *text, float timeElapsed, bool mouseClicked = FALSE);   // 0x4c1dec (slot 51)
