@@ -5163,3 +5163,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   21 written, 14 exact in the whole draft; issueOrder functional (eax/esi); hudSlot65, onActionEvent, onRender (1272 B) at stop rule; ctor
   exact but owns the vtable (C30), hudSlot76 exact but its literals end mid-dword at 0x6df43b. New header simGuiHudCommand.h (W-039).
   774 files, 56.166%, ALL CHECKS PASSED. Report recon/notes/reports/cmd_2026-11-26.md.
+- 2026-11-26 (70th, cheap): WORK_PACKAGES 4a P4 done: scripts/commit_both.py runs status_update, table_lint, the STATUS size rule, both
+  commits (attribution lines with -t) and backup_repos.sh in one command; it stops when the last check_full did not pass or tools/swaps.txt
+  is newer than its log. Gate: dry run on the clean state, a STATUS over 9,000 B and a touched swaps.txt (both stopped); then its own commit.

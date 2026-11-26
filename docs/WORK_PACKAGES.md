@@ -238,7 +238,7 @@ them, not only when cheap work is asked for. Mark new items when found.
      writes the rows, the log entry and the STATUS line with the next W-/C- id (4 requests and the largest outputs of the session -> 1).
   P3 `class_prep.py CLASS`: brief, range, Tribes/fork/debug-build lines, sibling reports, size rule (skill 3a) and the agent prompt, on one screen
      (9 requests before the Shields agent started -> 1 or 2).
-  P4 one commit command: status_update, table_lint, both commits with the attribution lines, backup (5 long commands that day).
+  P4 DONE 2026-11-26 (70th: scripts/commit_both.py; stops on a failed or stale gate, a bad table, STATUS over 9,000 B). one commit command: status_update, table_lint, both commits with the attribution lines, backup (5 long commands that day).
   P5 DONE 2026-11-25 (session_review.py --agents; the column "tokens" is in the runs cell). agent tokens in `session_review.py` and a column "tokens" in `class_runs.csv`: the agents are the largest spend and are not measured.
   P6 a yield forecast per queued class, scored on the 90 runs of `class_runs.csv` (functions by size, foreign members that are padding in
      recon/include, unnamed callees): AimReticle cost two agents for 1.9 KB because its large functions wait on Vehicle/Weapon headers.
