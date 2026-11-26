@@ -131,6 +131,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     **Segment form (2026-11-26, netStats_p1):** an object kept for its data can still lose an unreferenced _TEXT; the check above does
     not see it (the data anchor is in the map). g00 (retail 0x401108-0x401218, unreferenced inline helpers) was dropped this way, code
     -272; `delink_retail.py` now makes the next delinked part reference g00's code anchor. Other gNN get the chain reference already.
+    Guard (same day): after the link every delinked part's anchors are looked up in the map per segment; a missing one ends the run
+    with `VERDICT: ILINK32 DROPPED ... gNN.obj _TEXT (anc_ADDR)`. `SS_NO_G0REF=1` reproduces the g00 case. Sign without the guard:
+    every swap from the first on is low by exactly the size of the delinked piece before it, and its `anc_` name is not in `x.map`.
 18. **The linker lays out a communal with the FIRST object in link order that defines it** (2026-11-18). If retail has communal X in a
     later swap's range (that swap "keeps" it) but an earlier swap also defines X, the earlier one gets it: the earlier object grows, everything
     after shifts (simGuiConsolePlugin +52 B with simLightGrp's `Vector<SimSetIterator::Entry>`). While X's range stays delinked, the delinked

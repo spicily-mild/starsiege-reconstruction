@@ -18,6 +18,10 @@ The swap isolated a delinked block that nothing references (dead code or data), 
 everything after it moves. **Solved 2026-11-21 (delink1):** `delink.py` gives every delinked part one self-relative keep reference
 to each object after it (on 4 free bytes, bytes unchanged, no .reloc entry; `SS_NO_KEEPREFS=1` turns it off), so the chain from g00
 keeps every object. If the verdict still appears, report it to the toolchain owner instead of parking.
+**Segment form (2026-11-26):** the verdict can name one segment, `gNN.obj _TEXT (anc_ADDR)`: the object was kept for its data and lost
+its unreferenced code (g00 before netStats_p1, 272 B of inline helpers nothing calls; fixed by a reference into g00). Before the guard
+the sign was: every swap from the first on linked low by exactly the size of the delinked piece before it, `anc_ADDR` not in `x.map`.
+A run report that says "gNN holds no text" means this, not a delinker cut: check `objdis.py work/<run>/relink/gNN.obj` and the map first.
 
 ## Nothing moved, but N bytes differ outside `.reloc` (triage section 2 lists them per file)
 The file is at its address and a few bytes inside it differ: a constant or a fixup target, not layout.

@@ -104,7 +104,9 @@ rules from `.claude/agents/matcher.md`, no verifier agents (the lead's `accept_r
 - **Wrap-up (the lead):** for each name `.venv/bin/python -I scripts/accept_run.py NAME --merge > work/accept_NAME.log 2>&1; tail -4`
   (merges only parts that read 100% and have no UNRESOLVED-AFTER-SWAP); requests from the reports that need a pin or a header
   change are done one at a time; ONE `tools/check_state --full`; on a failure `relink_triage.py`, then `swap_bisect.py` over the
-  new lines and park or drop the offender; `accept_run.py --post` (BEFORE committing recon/: it harvests names only from uncommitted
+  new lines and park or drop the offender (a run reported as unproven "for the lead: delinker" gets ONE relink of its lines in its own
+  `SS_WORK` and a look at the VERDICT line and `x.map` before it is queued as a toolchain job: netstats, 2026-11-26, was trap 17's segment
+  form and went in after a ten-request fix); `accept_run.py --post` (BEFORE committing recon/: it harvests names only from uncommitted
   files; after a commit run `names_from_recon.py` on the run's file stems by hand, 2026-11-22); several smaller checks (A: proven parts,
   B: parts that need pins, C: header fixes) find an offender faster than one big one; a dynamic_cast target copied from a
   byte-identical twin may be wrong (waitRoomDelegate_p4: GuiTabCtrl, not GuiButton): the relink shows the descriptor address; then per run the hand steps of the skill `starsiege-only`

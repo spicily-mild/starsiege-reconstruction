@@ -169,6 +169,9 @@ def main():
         if not reps: sys.exit('no report recon/notes/reports/%s_*.md' % name)
         rep = reps[-1]
     recs = parse(rep)
+    if not any(r[0] == 'class_run' for r in recs):       # 2026-11-26: 15 of 16 reports of that day had none; the queue kept listing Flyer, HudBase, ... as not worked
+        print('NO class_run RECORD in %s: tables/class_runs.csv gets NO row from this call, and class_queue.py keeps listing the class as not worked. '
+              'Write the row by hand (%s), the report path in its last cell; work_coverage.py --line counts reports without a row.' % (rep, ' / '.join(FIELDS['class_run'])))
     new, quirk, log, bad = build(recs, name)
     print('report %s: %s' % (rep, ', '.join('%d %s' % (sum(1 for r in recs if r[0] == k), k) for k in FIELDS if any(r[0] == k for r in recs))))
     for r in new['starts']:

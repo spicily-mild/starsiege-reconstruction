@@ -27,10 +27,13 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    their tool output was small, and a `/clear` at each 150k would have saved 26% to 54% of the reading. So: (a) `status_update.py`
    prints the context after each result; over 150k tokens tell the owner that a `/clear` pays now (STATUS is the memory; the
    short handoff is steps 2, 3 and 6 of the skill). (b) A self-contained job of more than about 30 requests (a delinker rule, a
-   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) The long check (`check_state --full`, about 15 minutes) is started as `tools/check_full` with the Bash tool's
+   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) The long check (`check_state --full`: about 15 minutes when it was written, 2 min 55 s measured 2026-11-26 with 757 swaps in a new work folder) is started as `tools/check_full` with the Bash tool's
    run_in_background: the harness reports its end with the verdict lines. Never a `pgrep -f tools/check_state` loop (it finds its own
    command line and never ends: three stuck waiters on 2026-11-25) and no Monitor for a single end; while it runs the guard hook
-   refuses writes to `recon/`, so table and doc work comes first. A check of two
+   refuses writes to `recon/`, so table and doc work comes first. The hook sees Edit and Write only: a `git stash`, `checkout` or
+   `reset` in `recon/` through Bash changes what the running check compiles just the same (2026-11-26: a stash for a before/after
+   comparison during a gate cost two more runs). For the committed form of one file use `git -C recon show HEAD:PATH > work/...`;
+   for a header change compare each touched draft's functions with the verdicts recorded in its head comment (`funcdiff.py`, `-S`). A check of two
    minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000) unless there is real work to do
    meanwhile: a background job costs one more request when it reports, two when a wait loop is started beside it. (d) Never end
    a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
@@ -248,15 +251,15 @@ them, not only when cheap work is asked for. Mark new items when found.
 - ~~**`session_start.py` takes 137 s**~~ DONE 2026-11-25 (56th): 41 s after the exchange_check hash cache (L-015). Sections timed:
   exchange_check 25 s, next_targets 14 s, the rest under 1 s together. `--quick` would save about 15 s more but can miss a file changed
   without a new manifest; not taken for a check run once per session.
-- **The hand rows of a class run by a tool** (2026-11-25): after `accept_run.py --post` the lead still writes five rows by hand (function_starts_extra,
+- **DONE 2026-11-25 (`scripts/record_run.py`; since 2026-11-26 it says when a report has no `class_run` record, and `work_coverage.py --reports` lists reports without a row). The hand rows of a class run by a tool** (2026-11-25): after `accept_run.py --post` the lead still writes five rows by hand (function_starts_extra,
   blockers, class_runs, workarounds, the quirk row), twice that day with a heredoc: one recording tool (not written yet) that takes them as arguments and
   gives the next W- and C- id. Check `TOOL_INDEX.md` first.
-- **Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
+- **DONE 2026-11-25. Placeholder name sweep** (2026-11-24): renames made before `tables/placeholder_names.csv` with no old name in the code (e.g. the shield
   method names from shieldState.h in six Vehicle files, recon 4554014; twin renames): read them from `git log -p` in recon and add the rows.
   Done 2026-11-25: recon 4554014 (4 method rows; the 2 class rows were there). **Done 2026-11-25 (56th): the rest** by
   `scripts/probes/placeholder_scan.py` (11 rows: findObject, 4 ESDamage methods, 5 ESShapeInstance methods, fTranslucentZTest; 0 left
   but padding). Plain stand-in names without a pattern are found by commit messages only; none left in the messages read.
-- **Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
+- **DONE 2026-11-25 (58th, 59th). Workaround sweep of the logs** (2026-11-24): read PROGRESS_LOG and blockers.csv for workarounds (macro, cast, shadow header, stand-in,
   "until the header") that are not yet rows of `tables/workarounds.csv`, and add them; resolved ones too, with the fix.
   **Half done 2026-11-25 (58th):** the live code swept instead (recon .cpp/.h with "stand-in", "until the header", "shadow": 48 files,
   all but three families already rows); W-024 esDamage, W-025 actionCoordinator_p1, W-026 AimRet_p1 (a swapped part, corrects W-022)

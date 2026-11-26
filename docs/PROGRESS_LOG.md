@@ -5107,3 +5107,15 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (vehicle_m1.cpp fields renamed; announce and sub_4740c8 unchanged at their recorded scores); readRecord 0x557958 returns Bool (100%);
   ChatDispatcher::say parameter names from the chatsch report (types wave/pos still int: the callers' mangled name). 12 placeholder rows.
   757 files, 55.968%, ALL CHECKS PASSED.
+- 2026-11-26 (68th, review of plans and session; owner: "improve any tools, skills, or docs"): (1) tables/class_runs.csv had no row for 14
+  of the 16 runs of 2026-11-26 (their reports carry no `class_run:` record, so record_run.py wrote none) nor for the GuiFancyList pilot;
+  class_queue.py decides "worked" from that table alone, so Flyer, HudBase and others headed the queue as not worked. 15 rows written from
+  the log lines and reports: queue 720,952 -> 533,540 B, worked with code left 403,892 -> 590,404 B. Against a repeat: matcher.md makes the
+  record required, record_run.py says when it is missing, work_coverage.py --reports (and --line, so session_start) names reports without
+  a row (gate 14 of 14 on the table before, 0 after). (2) delink_retail.py: the dropped-object check now looks up every delinked part's
+  anchors per segment (names `g00.obj _TEXT (anc_401108)` with SS_NO_G0REF=1, silent on the 757-swap gate). (3) script_index.py marks
+  the 30 tools that need the venv with `[venv]` (blockmap.py failed under python3 -I). (4) Docs: trap 17 segment form (HANDOFF_MATCHING,
+  backport traps.md, HARNESS), the stash-during-a-gate lesson and the measured 2 min 55 s of check_state --full (WORK_PACKAGES 1.7,
+  tools/check_full), parallel-run wrap-up (one relink before a run is queued as a toolchain job). (5) STATUS: seven stale claims corrected
+  (FearPlugin, DatRegistry, IntDamage, hudSlot64, workaround sweep, TD block start, textedit count); WORK_PACKAGES 4a: three done items
+  marked. Checked by one read-only sonnet agent (77k tokens), every claim re-checked before use. N-020.

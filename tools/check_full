@@ -1,5 +1,6 @@
 #!/bin/bash
-# The long check without a waiting loop: runs tools/check_state (default --full, about 15 minutes), keeps its log in
+# The long check without a waiting loop: runs tools/check_state (default --full; about 15 minutes in 2026-11-25's note, 2 min 55 s
+# measured on 2026-11-26 with 757 swaps), keeps its log in
 # work/check_full.log and prints the verdict lines when it ends.
 #
 # Start it with the Bash tool's run_in_background: the harness tells the session when it exits and shows these lines.

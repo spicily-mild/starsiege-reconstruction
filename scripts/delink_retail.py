@@ -535,7 +535,7 @@ else:
     # all code after it moves -272 (the trap 17 check did not see it: g00's data anchor is in the map). The next delinked part with
     # bytes references g00's code anchor.
     g0 = parts[0] if parts and parts[0][0] != 'SWAP' else None
-    if g0 and g0[1][1] > g0[1][0] and not os.environ.get('SS_NO_KEEPREFS'):
+    if g0 and g0[1][1] > g0[1][0] and not os.environ.get('SS_NO_KEEPREFS') and not os.environ.get('SS_NO_G0REF'):   # SS_NO_G0REF=1 reproduces the drop (tests the guard below)
         nxt = next((p_[0] for p_ in parts[1:] if p_[0] != 'SWAP' and (p_[1][1] > p_[1][0] or p_[2][1] > p_[2][0])), None)
         if nxt: keep_for[nxt].append(('anc_%x' % g0[1][0], g0[1][0]))
     objs = []
@@ -603,8 +603,23 @@ dropped = []
 for f, o in objs:
     pub = _publics(W + '/' + f)
     if pub and not any(x in _map for x in pub[:50]): dropped.append('%s (%s)' % (f, pub[0]))
+# Segment form of trap 17 (2026-11-26): an object kept for one segment can lose another one that nothing references (g00 kept for its
+# data, its 272 B _TEXT dropped, all code after it -272; the object check above passed because the data anchor was in the map). Every
+# delinked part has an anchor public at the start of each of its ranges, so each segment's anchors are looked up on their own.
+# Scored 2026-11-26: SS_NO_G0REF=1 on the 757-swap list names g00.obj _TEXT (anc_401108); the same list without it: no report (759 delinked parts).
+import calibrate as _cal
+_seen = set(re.findall(r'\banc_[0-9a-f]+\b', _map))
+for f, o in objs:
+    if not f.startswith('g'): continue
+    by_seg = collections.defaultdict(list)
+    for n, v in _cal.parse_omf(W + '/' + f)[0].items():
+        if n.startswith('anc_'): by_seg[v[0]].append(n)
+    for sg, names in sorted(by_seg.items()):
+        if not any(n in _seen for n in names):
+            a = int(names[0][4:], 16)
+            dropped.append('%s %s (%s)' % (f, '_TEXT' if TEXT0 <= a < TEXT1 else '_DATA' if DATA0 <= a < DATA1 else '_BSS', names[0]))
 if dropped:
-    print('VERDICT: ILINK32 DROPPED %d listed object(s), nothing references them: %s. See HANDOFF_MATCHING.md §8 trap 17.' % (len(dropped), ', '.join(dropped)))
+    print('VERDICT: ILINK32 DROPPED %d listed object(s) or segment(s), nothing references them: %s. See HANDOFF_MATCHING.md §8 trap 17.' % (len(dropped), ', '.join(dropped)))
     sys.exit(1)
 new = delink.PE(exe); ref = pe
 print('relinked: %d bytes (retail %d); sections: %s' % (len(new.d), len(ref.d), [(s[0], hex(s[2])) for s in new.secs]))

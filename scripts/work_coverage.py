@@ -20,7 +20,8 @@ Part 2, second source for sizes (--sizes): for every Tribes file that is not swa
   against the function definitions in the Tribes source (regex count) and in Dynamix's June 1999 MSVC object of the same name
   (tables/msvc1999_symbols.csv). 'CUT SHORT?' when the named functions are under half of the smaller estimate: the file's range in
   split_map.csv probably ends early (grdRender: 4 named, 43 in the source, 233 symbols in the June object).
-usage (repo root): python3 -I scripts/work_coverage.py [--sizes] [--blind N] [--gate] [--line]
+usage (repo root): python3 -I scripts/work_coverage.py [--sizes] [--blind N] [--gate] [--line] [--reports [TABLE]]
+  --reports: Part 3, run reports with a records block and no tables/class_runs.csv row (see reports_without_row; also in --line).
   --line: the one summary line for session_start.py; --gate: score Part 2's flag on the swapped files (see GATE).
 GATE (2026-11-24): Part 1 is bookkeeping: the bucket sum equals the unstarted total (asserted on every run). Part 2 (--gate, on the
 swapped files that have an estimate; truth = functions in the file's split_verified range): 45 truly cut short (named under half of
@@ -167,16 +168,34 @@ def gate():
           'false flags %d of %d not cut short' % (tp + fn, tp, 100.0 * tp / max(tp + fn, 1), fn, fp, fp + tn))
     for m in miss[:6]: print('  missed:', m)
 
+def reports_without_row(table=None):
+    """Part 3 (2026-11-26): class-run reports (recon/notes/reports/*.md with a ```records block, the form since 2026-11-25) whose file name
+    is in no cell of tables/class_runs.csv. class_queue.py decides "worked" from that table's ranges alone, so a run without a row stays in the
+    queue as not worked (found 2026-11-26: Flyer, HudBase, FearPlugin and 11 more headed the queue after their runs; record_run.py writes
+    the row only from a `class_run:` record, and 15 of 16 reports had none). `table` = another copy of the table (the gate).
+    GATE (2026-11-26, one round): on the committed table before the rows were written (git show 213ebcb:tables/class_runs.csv) it names the
+    same 14 reports a shell loop found (datreg actev camEasy hudbase intdmg ircconn camfly chatsch fearplug flyer weaparr combo ticker
+    textedit); on the table with the rows: none. 14 of 14, no false name."""
+    import glob
+    t = open(table or ROOT + '/tables/class_runs.csv', errors='replace').read()
+    out = []
+    for p in sorted(glob.glob(ROOT + '/recon/notes/reports/*.md')):
+        if os.path.basename(p) not in t and re.search(r'^```records', open(p, errors='replace').read(), re.M): out.append(os.path.basename(p))
+    return out
+
 if __name__ == '__main__':
+    if '--reports' in sys.argv:                                   # --reports [TABLE]: the list alone (seconds; no audit)
+        i = sys.argv.index('--reports'); nr = reports_without_row(sys.argv[i + 1] if len(sys.argv) > i + 1 else None)
+        print('run reports without a tables/class_runs.csv row: %d%s' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else '')); sys.exit()
     if '--gate' in sys.argv: gate(); sys.exit()
     B, blind, tot, rows, sw = audit()
     bb = sum(v[1] for k, v in B.items() if k.startswith('BLIND')); br = blind_ranges(blind, rows, sw)
     fl = sizes(only_flag=True)
     if '--line' in sys.argv:
         print('unstarted %d B: BLIND (in no work list) %d B in %d ranges, largest %d B%s; class runs: queue %d B, worked with code left %d B; '
-              'Tribes files flagged CUT SHORT? %d (%s)' % (tot[1], bb, len(br), br[0][0] if br else 0,
+              'Tribes files flagged CUT SHORT? %d (%s); run reports without a class_runs.csv row: %s' % (tot[1], bb, len(br), br[0][0] if br else 0,
               (' (%s)' % br[0][3][3][:60]) if br else '', B['class run, not worked yet (queue)'][1], B['class run, worked before, code left'][1], len(fl),
-              ', '.join(os.path.basename(f[0]) for f in fl[:6])))
+              ', '.join(os.path.basename(f[0]) for f in fl[:6]), (lambda nr: '%d%s' % (len(nr), (' (%s)' % ', '.join(nr)) if nr else ''))(reports_without_row())))
         sys.exit()
     print('== unstarted code by the work list that shows it (%d functions, %d B; the buckets add up to it)' % tuple(tot))
     for k, v in B.items(): print('  %-52s %5d %9d B  %5.1f%%' % (k, v[0], v[1], 100.0 * v[1] / max(tot[1], 1)))

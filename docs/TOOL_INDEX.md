@@ -3,9 +3,11 @@
 One line per tool: the first sentence of its docstring. Usage is in each docstring (`sed -n 1,15p scripts/NAME.py`); how the tools
 fit together is in `docs/HARNESS.md` (by section) and the skills. Search this file, do not read it whole.
 **Almost no tool takes `--help`:** the first argument is usually a path, and 13 tools would write a file or folder named `--help`.
+**`[venv]`** at the end of a line: the tool imports capstone (itself or through one of our modules): run it with `.venv/bin/python -I`,
+not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'`).
 
 ## scripts/ (run from the repo root unless the docstring says `work/`)
-- `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs).
+- `absent_check.py`: Which functions of a compiled object use strings that the retail 1.000 exe does not contain (a function, command or message that was added after 1.000, or a 1999 text that differs). [venv]
 - `accept_run.py`: Accept routine for one agent's class run, as commands instead of hand steps (skill `starsiege-only`, "Working a class with ONE agent").
 - `addr_comment_lint.py`: Address-comment lint (cheap list item, idea from reccmp's "decomplint", 2026-11-21)
 - `analyze_binary.py`: Recover functions, call graph and string/constant references from a Borland-linked Win32 PE, using only the stdlib plus an objdump listing.
@@ -15,7 +17,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `archive_test.py`: Test every archive named in a hash index with the archive's own checksums (7z t)
 - `backup_data.py`: Copy the irreplaceable git-ignored inputs to a backup folder and verify every copy by sha256.
 - `batch_swap.py`: Bring a batch of new swaps.txt lines to a passing integration relink, parking the files that break it (one round = one tools/check_state --m4, about 70-100 s).
-- `blockmap.py`: Per retail function in [START,END)
+- `blockmap.py`: Per retail function in [START,END) [venv]
 - `build_master.py`: Merge all naming evidence into one row per function we can say something about.
 - `build_vehicle_config.py`: Build Starsiege vehicle files (.veh / .fvh
 - `calibrate.py`: Toolchain calibration (M0)
@@ -37,9 +39,9 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `decode_event_switch.py`: Decode which handler a processEvent override runs for each SimEvent type.
 - `decode_vehicle_config.py`: Decode Starsiege vehicle configurations (.fvh/.veh files, and HERC/TANK/FLYR objects in .mis).
 - `defn_reads.py`: Find reads of vehicle-definition fields (vehicle+0x204 -> definition) in the Ghidra export and label them with definition_fields.csv.
-- `delink.py`: Delink one translation unit out of a linked PE into a relinkable OMF object (docs/DELINK.md, stage 2).
-- `delink_retail.py`: Stage 3 (docs/DELINK.md)
-- `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv
+- `delink.py`: Delink one translation unit out of a linked PE into a relinkable OMF object (docs/DELINK.md, stage 2). [venv]
+- `delink_retail.py`: Stage 3 (docs/DELINK.md) [venv]
+- `diff_1004.py`: Fill the 1.004 columns of tables/differences_1999.csv [venv]
 - `doc_refs.py`: Stale references in the instruction files
 - `exchange_check.py`: Check the shared exchange folder and show what is new for one project.
 - `exchange_import.py`: Take the other projects' drops (scripting, archive, lab) from the exchange folder into this repo's tables (skill `inbox-intake`, step 6).
@@ -53,15 +55,15 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `file_bounds.py`: Evidence for the extent of the 1999 source file that holds a Starsiege-only class run
 - `find_file.py`: Find a file by name in every place on this machine the four projects hold files (read only), and say where it looked.
 - `find_in_retail.py`: Find where a compiled function (or every function of an object) sits in retail 1.000 code, by its bytes.
-- `find_pins.py`: After a relink where a swapped file GREW (swap_shift.py
+- `find_pins.py`: After a relink where a swapped file GREW (swap_shift.py [venv]
 - `find_ready.py`: Find Tribes files that are ready to swap in unchanged
 - `find_whole.py`: Find compiled objects whose _TEXT and _DATA appear whole in retail (fixup bytes as wildcards)
 - `fix_dtor_names.py`: Find destructors that tables/verified_matches.csv names as constructors, and optionally rename them.
 - `fork_names.py`: Names from a third party's re-created Tribes game headers
 - `func_summary.py`: Summarise one retail 1.000 function
-- `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context).
+- `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context). [venv]
 - `funcdiff_variants.py`: Like try_variants.py, but scores each variant with funcdiff.py (works for UNPLACED functions, whose port_file row shows nothing).
-- `function_starts.py`: Write tables/function_starts_extra.csv
+- `function_starts.py`: Write tables/function_starts_extra.csv [venv]
 - `gap_owner.py`: Probable owner of the unlabelled code in tables/split_map.csv gaps
 - `gen_strings_h.py`: Regenerate the Tribes `*.strings.h` headers (made by Dynamix's tag2bin, not in the repo) from their `*.strings.cs` sources.
 - `gfn.py`: Print Ghidra-exported functions by address or name substring
@@ -93,7 +95,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `missing_starts.py`: Missing function starts, measured against ground truth (WORK_PACKAGES §4a blocker)
 - `mission_class_table.py`: Build mission_classes.csv
 - `msvc1999.py`: msvc1999.py - reader for Dynamix's June 1999 MSVC 5.0 debug build of the Darkstar libraries (data/tribes_initial_80988cf).
-- `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts)
+- `name_conflicts.py`: One name per retail address (cheap-list multiplier, 2026-11-22; idea from rea's verify-ghidra-prototype-conflicts) [venv]
 - `name_virtual_overrides.py`: Name virtual-method overrides from RTTI vtables and base-class slot names.
 - `names_export.py`: Names export: every retail 1.000 function and RTTI class with its name, where the name comes from, and its match state, as one plain HTML page in the form of the IDA function list we started from (Function name, Start, Length in h
 - `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
@@ -101,9 +103,9 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `names_sizes_sync.py`: Bring tables/function_names_retail.csv in line with the function starts the project knows (cheap-list multiplier, 2026-11-22)
 - `near_miss.py`: Disassembly diff of one calibration function
 - `next_targets.py`: Rank the files that are not in the relink yet
-- `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference.
-- `obj_externs.py`: Resolve a compiled OMF object's external symbols to retail addresses (for swapping the object into a relink, M4+).
-- `objdis.py`: Disassemble public functions of an OMF object (objdump cannot read Borland objects).
+- `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference. [venv]
+- `obj_externs.py`: Resolve a compiled OMF object's external symbols to retail addresses (for swapping the object into a relink, M4+). [venv]
+- `objdis.py`: Disassemble public functions of an OMF object (objdump cannot read Borland objects). [venv]
 - `offset_pairs.py`: Where a file's member offsets part from retail
 - `omf.py`: Minimal OMF (Intel/Borland) reader and writer for the delinker (docs/DELINK.md, stage 1).
 - `omf_communal.py`: Remove communal definitions (Borland virtual segments, COMDEF 0xB0) from an OMF object, keeping its references to them.
@@ -129,16 +131,16 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `recover_definition_layouts.py`: Recover field layouts of the *Definition objects built by DatPlugin script commands.
 - `relink_triage.py`: One report after an integration relink (tools/check_state --m4 | --full)
 - `reloc_diff.py`: Relocation entries that only retail or only the relink has (the verdict's `relocation entries
-- `reloc_pages.py`: Per-page .reloc order check
-- `reloc_runs.py`: Boundaries of objects from retail .reloc order.
-- `reloc_sim.py`: Learn ILINK32's .reloc order rule
-- `retail_console_vars.py`: Console variables the retail 1.000 exe names itself
+- `reloc_pages.py`: Per-page .reloc order check [venv]
+- `reloc_runs.py`: Boundaries of objects from retail .reloc order. [venv]
+- `reloc_sim.py`: Learn ILINK32's .reloc order rule [venv]
+- `retail_console_vars.py`: Console variables the retail 1.000 exe names itself [venv]
 - `retail_lookup.py`: Look a command, function, class or address up in the reconstruction project's exported tables.
-- `retail_recon.py`: Reconnaissance for the retail delink (docs/DELINK.md stage 3)
+- `retail_recon.py`: Reconnaissance for the retail delink (docs/DELINK.md stage 3) [venv]
 - `retail_tables.py`: Retail-address copies of the tables that hold 1.004 addresses.
 - `retdata.py`: Show retail bytes at an address as hex, dwords, floats and the strings in the range (game data, constants, string pools).
-- `retdis.py`: Disassemble retail code at an address, with known function names as comments.
-- `rsrc_to_res.py`: Rebuild a .res file from the resource section of a linked exe (docs/DELINK.md stage 3
+- `retdis.py`: Disassemble retail code at an address, with known function names as comments. [venv]
+- `rsrc_to_res.py`: Rebuild a .res file from the resource section of a linked exe (docs/DELINK.md stage 3 [venv]
 - `rtpatch.py`: RTPatch (.rtp) parser / applier, stdlib only.
 - `safe_copy.py`: Copy a file or a folder so that nothing can be lost
 - `scan_lib.py`: Find Borland library/startup modules inside an exe
@@ -157,10 +159,10 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `ssbits.py`: Minimal bit reader matching the game's BitStream
 - `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
 - `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour first read in the 1.004 exe, now checked against retail 1.000).
-- `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe
+- `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe [venv]
 - `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
-- `startup_anchors.py`: Startup-table anchors.
-- `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret).
+- `startup_anchors.py`: Startup-table anchors. [venv]
+- `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret). [venv]
 - `status_figures.py`: The headline figures for docs/STATUS.md and a handoff, computed (never copied by hand).
 - `status_update.py`: Rewrite the figures block of docs/STATUS.md from the tools' own output, so no number is retyped.
 - `swap_bisect.py`: Which new swap breaks the relink? Relinks the COMMITTED swap list plus chosen new files, about about 15 s per try (no compile, no stage 1-3).
@@ -177,8 +179,8 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `try_func.py`: One-command loop for cheap agents
 - `try_variants.py`: Try several spellings of one snippet in a recon file (or header) and rebuild the TU after each
 - `tu_report.py`: Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).
-- `twin_calls.py`: List the direct call targets of a retail range
-- `twin_classify.py`: Classify the twin runs (scripts/twin_runs.py) for integration as partial files
+- `twin_calls.py`: List the direct call targets of a retail range [venv]
+- `twin_classify.py`: Classify the twin runs (scripts/twin_runs.py) for integration as partial files [venv]
 - `twin_jobs.py`: Job files for cheap agents (twin matching)
 - `twin_leftovers.py`: Build a leftovers job (sonnet pass) from the DIFF/ERROR rows of earlier twin jobs.
 - `twin_runs.py`: Where the confirmed twin matches sit in retail order, for integration (STATUS Next 2).
@@ -187,11 +189,11 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `verify_extracted.py`: After unpacking a zip, 7z or rar
 - `verify_matches.py`: Score each named (Class__method) function in the IDA list against the Tribes source function of the same name, using evidence taken from the binary.
 - `vol_hash.py`: Index every Darkstar volume (PVOL / ' VOL') under a folder, with sha256 per member and per volume; read-only.
-- `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py).
-- `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables
+- `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py). [venv]
+- `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables [venv]
 - `wise_scan.py`: Read-only scanner for Wise installers (archive request A-012, 2026-11-25).
 - `work_coverage.py`: Audit of the work lists
-- `xref.py`: Who reads or writes an address or a member offset in retail 1.000.
+- `xref.py`: Who reads or writes an address or a member offset in retail 1.000. [venv]
 - `xt_pins.py`: Type-descriptor pins straight from the RTTI table (WORK_PACKAGES §4a, multiplier, 2026-11-22 item; written 2026-11-25).
 
 ## scripts/probes/ (experiment harnesses; see scripts/probes/README.md)
@@ -214,7 +216,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
 - `names_census.py`: Census of names (2026-11-24; owner
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
-- `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3)
+- `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
@@ -226,7 +228,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
-- `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file).
+- `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]
 - `t1_partial_rows.py`: T1 check: status rows that lie partly in swapped code (WORK_PACKAGES T1 gate
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
@@ -234,7 +236,7 @@ fit together is in `docs/HARNESS.md` (by section) and the skills. Search this fi
 - `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
 - `tribes_program_sweep.py`: Probe (2026-11-23): compile every file of tribes/program/code (the Tribes GAME layer; compile_coverage.py --all walks darkstar/ only, so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 f
 - `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)
-- `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run).
+- `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run). [venv]
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 

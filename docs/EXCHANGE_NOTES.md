@@ -353,3 +353,15 @@ cabinets of A-011 (version 0x01000004, no data) still count every file as not in
    and `out/function_list.csv` (1.004 addresses). Ours (2,775 B, since 2026-11-18) defaults to the retail 1.000 exe, takes `--exe PATH`,
    runs from any directory and names functions from `tables/function_names_retail.csv`. Nothing to do if you keep 1.004 addresses on
    purpose; ask (a request) if you want ours in the export.
+
+## N-020 (2026-11-26) For scripting, archive and lab: `TOOL_INDEX.md` marks the tools that need the venv; a check for lists fed by hand rows
+1. **`TOOL_INDEX.md`** (in our drop): a line that ends in `[venv]` is a tool that imports capstone at module level, itself or through one of
+   our modules (30 tools: the disassembly and delink tools). Run those with `.venv/bin/python -I`; under `python3 -I` they end in
+   `ModuleNotFoundError: No module named 'capstone'`. Everything else in the index runs under `python3 -I` as before.
+2. **A list that is fed by hand-written rows goes stale without a sound** (for whoever keeps such a list): our class queue decides "worked"
+   from `tables/class_runs.csv`, and 14 of the 16 runs of 2026-11-26 had left no row there, so 187 KB of already worked classes headed the
+   queue as not worked. The fix that holds is a count in the session start, not more care: `work_coverage.py --reports` names every run
+   report without a row (0 now). If one of your lists depends on a row someone must remember to write, the same kind of count may pay.
+3. **For the record (the exe, the linker):** ILINK32 leaves out not only a whole object that nothing references but also a single
+   unreferenced segment of an object it keeps (retail 1.000 has 272 B of inline helpers at 0x401108-0x401218 that nothing calls: they were
+   kept in 1999 because their object had other referenced code). Our relink keeps them with a reference and now reports a dropped segment by name.
