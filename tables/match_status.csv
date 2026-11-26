@@ -4151,7 +4151,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4e3440,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,72,matching,100.0,0,,integration-relink,0
 0x4e3488,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,20,matching,100.0,0,,integration-relink,0
 0x4e349c,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,104,unstarted,,0,,,0
-0x4e3504,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,152,matching,100.0,0,,integration-relink,0
+0x4e3504,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,8,matching,100.0,0,,integration-relink,0
+0x4e350c,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,144,matching,100.0,0,,integration-relink,0
 0x4e359c,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,148,matching,100.0,0,,integration-relink,0
 0x4e3630,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,128,matching,100.0,0,,integration-relink,0
 0x4e36b0,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,128,matching,100.0,0,,integration-relink,0
@@ -4163,7 +4164,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4e38c4,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,28,matching,100.0,0,,integration-relink,0
 0x4e38e0,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,164,matching,100.0,0,,integration-relink,0
 0x4e3984,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,36,matching,100.0,0,,integration-relink,0
-0x4e39a8,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,188,matching,100.0,0,,integration-relink,0
+0x4e39a8,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,32,matching,100.0,0,,integration-relink,0
+0x4e39c8,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,156,matching,100.0,0,,integration-relink,0
 0x4e3a64,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,48,unstarted,,0,,,0
 0x4e3a94,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,28,unstarted,,0,,,0
 0x4e3ab0,,class:SimGui::GuiTextEdit+SimGui::GuiTextList,156,unstarted,,0,,,0

@@ -5166,3 +5166,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (70th, cheap): WORK_PACKAGES 4a P4 done: scripts/commit_both.py runs status_update, table_lint, the STATUS size rule, both
   commits (attribution lines with -t) and backup_repos.sh in one command; it stops when the last check_full did not pass or tools/swaps.txt
   is newer than its log. Gate: dry run on the clean state, a STATUS over 9,000 B and a touched swaps.txt (both stopped); then its own commit.
+- 2026-11-26 (70th, cheap): W-039 resolved: HudMtrCommand's two-virtual stub removed from simGuiHud2.h; simGuiHudCommand_p1 includes the
+  class run's simGuiHudCommand.h (kept as the meter's own header like simGuiHudRadar.h, not merged: it needs vehicle_p.h and simAction.h,
+  which simGuiHud2.h's 14 other users must not pull in, C38). p1 slots 71/73 SAME-SHAPE; ALL CHECKS PASSED, figures unchanged.

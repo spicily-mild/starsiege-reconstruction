@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 70th session: 774 files, 56.166%, ALL CHECKS PASSED; HudMtrCommand p2-p6 in (W-039); flyer_p6b in; Weapon.h char useAmmo (p1 at stop rule); 69th: chatrec p4, textedit, ActiveFormat.)**
+**State (2026-11-26, 70th session: 774 files, 56.166%, ALL CHECKS PASSED; HudMtrCommand p2-p6 in; flyer_p6b in; Weapon.h char useAmmo (p1 at stop rule); 69th: chatrec p4, textedit, ActiveFormat.)**
 Records (owner): `tables/workarounds.csv` (§1 7c), `tables/placeholder_names.csv` (7d: `// was X` at renames). Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -8,9 +8,9 @@ Context OVER 150k (`status_update.py`): tell the owner a `/clear` pays. One agen
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 773 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 17:17, 774 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-26 17:36, 774 swapped files): PASS, identical outside .reloc
 - from source: 774 files: 1557141 B = 56.13% of game code, 219177 B = 52.33% of game data from source
-- status table: functions: functional 68, lib 701, matching 8960, unstarted 5193
+- status table: functions: functional 68, lib 701, matching 8962, unstarted 5193
 - status table: BYTES matching: 1558208 of 2774280 reconstructable (56.166%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 268 functions, 69074 B; twins (same shape) 45 functions, 2250 B
