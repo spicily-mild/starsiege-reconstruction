@@ -5056,3 +5056,33 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-26 (65th, cheap): fearGuiIRCHelp.cpp 0x4c1d3c in after DECLARE_PERSISTENT(GuiIRCHelpCtrl) in ircHelp_p.h (own getClass 0x4c5bfc):
   706 files, 55.242%, ALL CHECKS PASSED. Lesson: a class with its getClass in another file still needs DECLARE_PERSISTENT, or the vtable takes the base's.
 - 2026-11-26 (65th, cheap): simGuiTicker_p8 (setStyle 0x4e01d8) in after the twin J10F4e0308 calls GuiTitleWin::loadBitmaps/setStyle by their real names (was setFont/setFontHL): 707 files, 55.246%, ALL CHECKS PASSED.
+- hudbase 2026-11-26: HudBaseCtrl/HudSimpleText/HudMapView class run: 41 functions written, 33 exact; bounds = two files 0x50c118-0x50d31c and
+  0x50d31c-0x5134c0
+- fearplug 2026-11-26: ESBasePlugin init/startFrame/endFrame/compareNames exact (p1), stripBlanks (p2), DropPod net/query/event functions (p3-p5);
+  consoleCallback not worked; collectObjects DIFF at stop rule
+- chatsch class run 2026-11-26: ChatScheduler class run: 34 functions written, 24 exact/calls; 8 parts swapped (4,032 B: ChatEvent pack/record/unpack,
+  ChannelEvent pack/unpack, ChatDispatcher onChatEvent/processEvent/split, ChatScheduler
+  onRemove/onGroupAdd/onChannelEvent/onTimer/onDeleteNotify/processEvent); twin ChatScheduler_559674 replaced; ALL CHECKS PASSED with 714 files
+- 69th: chatrec class run (GuiChatRecieve/GuiChatController, 0x4f50ec-0x4f6317): two 1999 files found (each starts with the three chat helpers
+  0x4f50ec/0x4f58cc, data 0x6d9a28-0x6d9d27); 27 functions written, 23 exact, 1 functional (addMessage), 3 DIFF (onClientAdded, onClientChanged,
+  onMessage); parts 3-7 are exact no-data runs, parts 1-2 wait for the DIFF functions; report recon/notes/reports/chatrec_2026-11-26.md
+- camfly 2026-11-26: SimCameraFly 0x48b5a8-0x48d53c: 23 functions written, 15 exact/CALLS, 5 partial files swapped (652 B), gate ALL CHECKS PASSED;
+  vtable part blocked by camera.sae literal owned by loadSae
+- combo 2026-11-26: GuiComboTextList/PopUp/ComboBox file 0x4dc020-0x4dd7c3: 29 functions exact in 7 parts (1155 B), 4 DIFF (the three onRenders,
+  loadBitmaps), p5 unproven (stand-in names ComboBox_g)
+- datreg 2026-11-26: datRegistry_p2 (encyclopedia file, 0x551f98-0x5528b8, 2336 B) exact and swapped; datRegistry.cpp 6 of 8 functions exact,
+  createBlock and find at the stop rule; 0x5528b8-0x553650 (26 functions, at least two more 1999 files) NOT WORKED
+- 2026-11-26 (65th session) parallel class runs, wave b (workflow starsiege-classruns, 8 sonnet matchers, 54 min, 2.46 M subagent tokens,
+  1,065 tool uses; args recon/notes/classruns_2026-11-26b_args.json): 7 runs proven, 38 lines accepted (accept_run.py --merge, all 100%):
+  fearplug 5, camfly 5, datreg 1 (the encyclopedia file 0x551f98-0x5528b8), chatsch 8, chatrec 4, combo 7, hudbase 8. Twin lines dropped
+  (their code now in parts): ChatScheduler_559674, ChatController_4f59c0, ComboPopUp_4f52f4, ComboPopUp_4dc8c0. One gate: 741 files,
+  55.847%, ALL CHECKS PASSED. Unproven: netstats (5 exact parts, 2,420 B: file is 0x401108-0x40246c, g00 holds no text for
+  0x401108-0x401218, so the relink places p1 272 B low: a delinker/toolchain lead or a part p0); hudbase m1-m7 (HudMapView, a second
+  file 0x50d31c-0x5134c0; together +8 at 0x404cc0, not bisected) and p3/p6b/p6d/p6f (caller renames: hudSlot64(bool), HudSimpleText::onAdd/
+  setText(const char*)/update in simGuiHudScoreBoard and hudManager_p6); combo p5 (ComboBox_g stand-in names in six callers); chatrec p4.
+  Bounds found: HudBase+SimpleText 0x50c118-0x50d31c; FearPlugin 0x4aed78-0x4bbed8 (DropPod file 0x4ad8a8-0x4aed78 before it);
+  ChatScheduler file 0x5575f8-0x559fe4; chat files A 0x4f50ec-0x4f58cb, B 0x4f58cc-0x4f6317; combo 0x4dc020-0x4dd7c3; datRegistry
+  0x551a44-0x551f98, 0x5528b8-0x553650 two or more files unworked. Blockers: FearPlugin consoleCallback 0x4afd38 (47.7 KB, not worked).
+  Header requests (in the reports, not applied): simGuiHud.h hudSlot64(bool) + dragStart/dragScale; simGuiHud2.h HudSimpleText; chatsch:
+  playerPacketStream_p.h readRecord returns Bool, vehicle_m.h stand-ins ChatEvent/ChatScheduler -> real classes.
+- 2026-11-26 (65th): S-026/S-027 answered (SCRIPT_FACTS_FROM_RECON.md §19; first-start CPU preset, prefs0 above 450 MHz, $IRC::OnInSim); N-019.

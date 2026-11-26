@@ -5281,7 +5281,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x50cd70,204,,,,,,SimGui::HudSimpleText#0
 0x50ce3c,332,,,,,,SimGui::HudSimpleText#11
 0x50cf88,340,,,,,,SimGui::HudSimpleText#12
-0x50d0dc,152,,,,,,SimGui::HudSimpleText#30
+0x50d0dc,132,,,,,,SimGui::HudSimpleText#30
+0x50d160,20,,start:status,,,,
 0x50d174,8,,,,,,
 0x50d17c,8,,,,,,
 0x50d184,8,,,,,,
@@ -6508,7 +6509,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5526d0,16,,,,,,
 0x5526e0,48,,,,,,
 0x552710,28,,,,,,
-0x55272c,396,,,,,,
+0x55272c,152,,,,,,
+0x5527c4,244,,start:status,,,,
 0x5528b8,324,,,,0x557f30,callee of 0x402128 [same-size],
 0x5529fc,312,,,,0x558074,strings,
 0x552b34,148,,,,0x5581ac,callee of 0x402128 [same-size],

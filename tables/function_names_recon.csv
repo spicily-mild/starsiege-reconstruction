@@ -1617,3 +1617,165 @@ addr,name,confidence,evidence
 0x58b24c,SimActionHandler::push,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
 0x58b2f8,SimActionHandler::pop,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
 0x58b3a8,SimActionHandler::_pop,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
+0x48b688,SimCameraFly::SimCameraFly,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48be4c,SimCameraFly::~SimCameraFly,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48bea4,SimCameraFly::processEvent,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48c000,SimCameraFly::onAdd,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48c070,SimCameraFly::processQuery,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48c0dc,SimCameraFly::onSimCameraQuery,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48c300,SimCameraFly::onSimObjectTransformQuery,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48c330,SimCameraFly::updateAxes,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48c3bc,SimCameraFly::update,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48c948,clampNear,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cb94,SimCameraFly::attach,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cbf8,SimCameraFly::onSimActionEvent,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48cda8,SimCameraFly::loadSae,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48cea4,FlyLinear::FlyLinear,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cee0,FlyLinear::set,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cf08,FlyLinear::step,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cf30,FlyLinear::step,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48cf60,FlyLinear::step,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48d1c0,FlyAngular::FlyAngular,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48d210,FlyAngular::set,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
+0x48d238,FlyAngular::step,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x4adfbc,DropPod::onDeleteNotify,30,exact recon (recon/program/code/fearPlugin_p5.cpp); guess from retail use
+0x4ae184,DropPod::processQuery,30,exact recon (recon/program/code/fearPlugin_p4.cpp); guess from retail use
+0x4ae19c,DropPod::processEvent,30,exact recon (recon/program/code/fearPlugin_p4.cpp); guess from retail use
+0x4ae774,DropPod::getClass,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4ae77c,DropPod::packUpdate,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4ae7c4,DropPod::unpackUpdate,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4ae82c,DropPodParamEvent::getClass,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4ae834,DropPodParamEvent::pack,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4ae89c,DropPodParamEvent::unpack,30,exact recon (recon/program/code/fearPlugin_p3.cpp); guess from retail use
+0x4aed78,ESBasePlugin::ESBasePlugin,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4aedb4,compareNames,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4aedd0,ESBasePlugin::init,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4afbb0,ESBasePlugin::startFrame,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4afc14,ESBasePlugin::endFrame,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4afd38,collectObjects,20,"draft, not exact recon (recon/program/code/fearPlugin.cpp); guess from retail use"
+0x4bb840,stripBlanks,30,exact recon (recon/program/code/fearPlugin.cpp); guess from retail use
+0x4dc020,SimGui::GuiComboTextList::onAdd,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc040,SimGui::GuiComboTextList::vfunc_68,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc048,SimGui::GuiComboTextList::setLastEntryData,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc074,SimGui::GuiComboTextList::getSelectedData,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc090,SimGui::GuiComboTextList::onRender,20,"draft, not exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use"
+0x4dc22c,SimGui::GuiComboPopUp::GuiComboPopUp,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc2a0,SimGui::GuiComboPopUp::setDim,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc3dc,SimGui::GuiComboPopUp::getDim,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc3f0,SimGui::GuiComboPopUp::setPos,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc410,SimGui::GuiComboPopUp::onPreRender,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc488,SimGui::GuiComboPopUp::onRender,20,"draft, not exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use"
+0x4dc884,SimGui::GuiComboPopUp::onMouseDown,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc898,SimGui::GuiComboPopUp::onMessage,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc8b0,SimGui::GuiComboPopUp::onRemove,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc8c0,SimGui::GuiComboPopUp::onDeleteNotify,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dc8fc,SimGui::GuiComboPopUp::onAdd,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dca3c,SimGui::GuiComboBox::GuiComboBox,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dcae4,SimGui::GuiComboBox::onMouseEnter,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dcb1c,SimGui::GuiComboBox::onRender,20,"draft, not exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use"
+0x4dd05c,SimGui::GuiComboBox::onAdd,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd180,SimGui::GuiComboBox::setFont,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd1ac,SimGui::GuiComboBox::setFontHL,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd1d8,SimGui::GuiComboBox::openPopUpCtrl,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd34c,SimGui::GuiComboBox::closePopUpCtrl,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd3a8,SimGui::GuiComboBox::getArrayCtrl,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd3b8,SimGui::GuiComboBox::updateFromArrayCtrl,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd3dc,SimGui::GuiComboBox::loadBitmaps,20,"draft, not exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use"
+0x4dd49c,SimGui::GuiComboBox::onRemove,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd4bc,SimGui::GuiComboBox::onDeleteNotify,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd4ec,SimGui::GuiComboBox::onAction,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd4f4,SimGui::GuiComboPopUp::onKeyDown,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4dd540,SimGui::GuiComboBox::createPopUp,30,exact recon (recon/program/code/simGuiCombo.cpp); guess from retail use
+0x4f50ec,chatRecvSendDelayed,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f5128,chatRecvSendB,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f5160,chatRecvSendC,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f519c,SimGui::GuiChatRecieve::GuiChatRecieve,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f51d0,SimGui::GuiChatRecieve::onAdd,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f52b4,SimGui::GuiChatRecieve::onWake,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f52f4,SimGui::GuiChatRecieve::onRender,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f5318,SimGui::GuiChatRecieve::onRemove,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f5320,SimGui::GuiChatRecieve::resize,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f539c,SimGui::GuiChatRecieve::onPreRender,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f53ec,SimGui::GuiChatRecieve::layout,30,exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use
+0x4f5584,SimGui::GuiChatRecieve::addMessage,20,"draft, not exact recon (recon/program/code/simGuiChatRecieve_p1.cpp); guess from retail use"
+0x4f5b34,SimGui::GuiChatController::onClientRemoved,30,exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use
+0x4f5b7c,SimGui::GuiChatController::onClientChanged,20,"draft, not exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use"
+0x4f5c28,SimGui::GuiChatController::onWake,30,exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use
+0x4f5f2c,SimGui::GuiChatController::onKeyDown,30,exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use
+0x4f5fec,SimGui::GuiChatController::sendChat,30,exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use
+0x4f623c,SimGui::GuiChatController::onMessage,20,"draft, not exact recon (recon/program/code/simGuiChatRecieve_p2.cpp); guess from retail use"
+0x50c378,SimGui::HudBaseCtrl::onAdd,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50c484,SimGui::HudBaseCtrl::onRemove,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c4a8,SimGui::HudBaseCtrl::resize,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c528,SimGui::HudBaseCtrl::onMouseDown,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c5a8,SimGui::HudBaseCtrl::onMouseUp,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c5dc,SimGui::HudBaseCtrl::onMouseDragged,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c708,SimGui::HudBaseCtrl::getMouseCursorTag,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50c7dc,SimGui::HudBaseCtrl::read,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50c850,SimGui::HudBaseCtrl::inspectRead,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50ca4c,SimGui::HudSimpleText::onAdd,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50ca78,SimGui::HudSimpleText::loadSets,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cb48,SimGui::HudSimpleText::setText,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cb70,SimGui::HudSimpleText::setTitle,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cbac,SimGui::HudSimpleText::onMouseEnter,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cbe4,SimGui::HudSimpleText::update,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50ccac,SimGui::HudSimpleText::write,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cd70,SimGui::HudSimpleText::read,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50ce3c,SimGui::HudSimpleText::inspectRead,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50cf88,SimGui::HudSimpleText::inspectWrite,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50d0dc,SimGui::HudSimpleText::onRender,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50dc80,SimGui::HudMapView::removeIcon,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50dce8,SimGui::HudMapView::maskAt,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50e29c,SimGui::HudMapView::parentResized,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50e410,SimGui::HudMapView::clearSelection,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x50fb7c,SimGui::HudMapView::fits,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x50fbbc,SimGui::HudMapView::resetView,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x51201c,SimGui::HudMapView::onRemove,30,exact recon (recon/program/code/simGuiHudBase_m8.cpp); guess from retail use
+0x512190,SimGui::HudMapView::isBigger,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x5121bc,SimGui::HudMapView::selectById,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x512714,SimGui::HudMapView::onRightMouseDown,30,exact recon (recon/program/code/simGuiHudBase_m6.cpp); guess from retail use
+0x51276c,SimGui::HudMapView::onRightMouseUp,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x5128d4,SimGui::HudMapView::write,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x5129b8,SimGui::HudMapView::read,30,exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use
+0x512a78,SimGui::HudMapView::getMouseCursorTag,20,"draft, not exact recon (recon/program/code/simGuiHudBase.cpp); guess from retail use"
+0x551a44,DatRegistry::DatRegistry,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551a70,DatRegistry::~DatRegistry,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551aac,DatRegistry::deleteList,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551b0c,DatRegistry::forgetList,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551b5c,DatRegistry::deleteAll,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551b74,datRegistry_newObject,30,exact recon (recon/program/code/datRegistry.cpp); guess from retail use
+0x551d5c,datRegistry_createBlock,20,"draft, not exact recon (recon/program/code/datRegistry.cpp); guess from retail use"
+0x551f98,encyclopediaCompare,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x551fc8,EncyclopediaEntry::EncyclopediaEntry,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x552000,EncyclopediaEntry::~EncyclopediaEntry,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x55204c,encyclopediaLoad,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x55234c,encyclopediaWrite,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x552608,encyclopediaFlush,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x55264c,encyclopediaEcho,30,exact recon (recon/program/code/datRegistry_p2.cpp); guess from retail use
+0x557634,ChatEvent::getClass,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x55763c,ChannelEvent::getClass,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557644,ChatDispatcher::getClass,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x55764c,ChatScheduler::getClass,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557654,ChatEvent::ChatEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x5576c0,ChatEvent::pack,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557a68,ChatEvent::unpack,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557c34,ChannelEvent::ChannelEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557c78,ChannelEvent::pack,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557ce4,ChannelEvent::unpack,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557d4c,ChatDispatcher::ChatDispatcher,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x557d78,ChatDispatcher::onChatEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x5580bc,ChatDispatcher::onChannelEvent,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x55822c,ChatDispatcher::printChat,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x55846c,ChatDispatcher::processEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x558490,ChatDispatcher::say,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x558760,ChatDispatcher::split,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x55894c,ChatScheduler::ChatScheduler,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x55898c,ChatScheduler::~ChatScheduler,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x5589cc,ChatScheduler::onRemove,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x558b08,ChatScheduler::onGroupAdd,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x558b9c,ChatScheduler::playQueued,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x559328,ChatScheduler::onChannelEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x5594bc,ChatScheduler::onTimer,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x55959c,ChatScheduler::onDeleteNotify,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x559674,ChatScheduler::processEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
+0x5596a4,censorString,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"

@@ -323,7 +323,6 @@ recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
 # superseded by glidetx_p2: recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
 recon/twins/int/code/TextList_4e3280.cpp 4e3280
 recon/twins/int/code/Turret_443a4c.cpp 443a4c
-recon/twins/int/code/ComboPopUp_4dc8c0.cpp 4dc8c0
 recon/twins/int/code/BitmapBox_4c3e08.cpp 4c3e08
 recon/twins/int/code/clampedScale_43b1c4.cpp 43b1c4
 recon/twins/int/code/Turret_446fc4.cpp 446fc4
@@ -331,10 +330,8 @@ recon/twins/int/code/EditControl_479fbc.cpp 479fbc
 recon/twins/int/code/SimExplosionTable_50dc4c.cpp 50dc4c
 recon/twins/int/code/J10F4e0308_4e0308.cpp 4e0308
 # retired 2026-11-24 (class run proj): twin J10I44cc30_44cc30.cpp 44cc30 is now Projectile::processEvent in projectile_p7.cpp, its handlers in projectile_p9.cpp
-recon/twins/int/code/ChatScheduler_559674.cpp 559674
 recon/twins/int/code/J10J45c808_45c808.cpp 45c808
 # superseded by glidetx_p4: recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
-recon/twins/int/code/ChatController_4f59c0.cpp 4f59c0
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
 # recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/J11A419a58_419a58.cpp 419a58
@@ -350,7 +347,6 @@ recon/program/code/SaveGame_p2.cpp 554bc4
 # retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
 recon/twins/int/code/ESBeam2_493170.cpp 493170
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp 4dd3b8
-recon/twins/int/code/ComboPopUp_4f52f4.cpp 4f52f4
 recon/twins/int/code/SimVolumetric_g_660584.cpp 660584
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
 recon/twins/int/code/SelectionSet_43760c.cpp 43760c
@@ -725,3 +721,41 @@ recon/program/code/simGuiHudIntDamage_p2.cpp 525a68
 recon/program/code/fearGuiIRCConnect.cpp 4c17ec 6cdce8
 recon/program/code/fearGuiIRCHelp.cpp 4c1d3c 6cdf68
 recon/program/code/simGuiTicker_p8.cpp 4e01d8
+recon/program/code/fearPlugin_p1.cpp 4aedb4 6c9a74
+recon/program/code/fearPlugin_p2.cpp 4bb840
+recon/program/code/fearPlugin_p3.cpp 4ae774
+recon/program/code/fearPlugin_p4.cpp 4ae184
+recon/program/code/fearPlugin_p5.cpp 4adfbc
+recon/program/code/simCameraFly_p1.cpp 48c300
+recon/program/code/simCameraFly_p2.cpp 48c948
+recon/program/code/simCameraFly_p3.cpp 48cb94
+recon/program/code/simCameraFly_p4.cpp 48cea4
+recon/program/code/simCameraFly_p5.cpp 48d1c0
+recon/program/code/datRegistry_p2.cpp 551f98 6e8394
+recon/program/code/chatScheduler_p1.cpp 5576c0
+recon/program/code/chatScheduler_p2.cpp 557c78
+recon/program/code/chatScheduler_p3.cpp 557d78 6e8e54
+recon/program/code/chatScheduler_p4.cpp 55846c
+recon/program/code/chatScheduler_p5.cpp 558760
+recon/program/code/chatScheduler_p6.cpp 5589cc
+recon/program/code/chatScheduler_p7.cpp 558b08
+recon/program/code/chatScheduler_p8.cpp 559328
+recon/program/code/simGuiChatRecieve_p6.cpp 4f50ec
+recon/program/code/simGuiChatRecieve_p5.cpp 4f51d0
+recon/program/code/simGuiChatRecieve_p7.cpp 4f58cc
+recon/program/code/simGuiChatRecieve_p3.cpp 4f59a0
+recon/program/code/simGuiCombo_p1.cpp 4dc020
+recon/program/code/simGuiCombo_p2.cpp 4dc2a0
+recon/program/code/simGuiCombo_p3.cpp 4dc884
+recon/program/code/simGuiCombo_p6.cpp 4dd4ec
+recon/program/code/simGuiCombo_p7.cpp 4dc22c
+recon/program/code/simGuiCombo_p8.cpp 4dca3c
+recon/program/code/simGuiCombo_p4.cpp 4dcae4
+recon/program/code/simGuiHudBase_p1.cpp 50c174
+recon/program/code/simGuiHudBase_p2.cpp 50c484
+recon/program/code/simGuiHudBase_p4.cpp 50c528
+recon/program/code/simGuiHudBase_p5.cpp 50c7dc
+recon/program/code/simGuiHudBase_p6a.cpp 50c9f8
+recon/program/code/simGuiHudBase_p6c.cpp 50ca78
+recon/program/code/simGuiHudBase_p6e.cpp 50cb70
+recon/program/code/simGuiHudBase_p6g.cpp 50ccac
