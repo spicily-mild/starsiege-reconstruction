@@ -5183,3 +5183,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   member it is exact at once. p10 calls the member. 775 files, 56.174%, ALL CHECKS PASSED (the first gate failed: p10 still named the free function).
 - (cheap) TWO-NAMES 0x4670c0: vehicle_p.h's `sub_4670c0` renamed `findVehicleDefinition` (the name PlayerManager, esCSDelegate, hostDelegate
   and guiServerInfo use) in 9 files; name_conflicts.py 16 TWO-NAMES (was 17; the Weapon.h renames added none). ALL CHECKS PASSED.
+- gslider 2026-11-26: GuiSlider class run: 26 of 27 functions exact (21 in p1 incl. the former twins onKeyRepeat/onMouseRepeat, 4 in p2), onRender at
+  the stop rule (-S 98.3%), ctor and thunks wait for it (C30); ALL CHECKS PASSED. Lead: tools/swaps.txt lost the twin lines
+  Slider_g_4ddc88/Slider_g_4dde90 (p1 covers them); 775 files, 56.311%. File 0x4dd7c4-0x4deaf8 (0x4deb00 is the next file's GuiScrollCtrl
+  ctor). Method names (applyValue, loadBitmaps, setCurVal, onKeyLine, onMousePage, getThumbPos, setRange, ...) and the called-by-address
+  0x55aa48 getRedbookObj / 0x55ad1c updateShellMusicVolume are GUESSES (0.4-0.6; report recon/notes/reports/gslider_2026-11-26.md).
+  applyValue casts to SimCanvas and OpenGL::Surface (RTTI descriptors; GWCanvas/GFXCDSSurface passed funcdiff but failed the relink by 5 B).

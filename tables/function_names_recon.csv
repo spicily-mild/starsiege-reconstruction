@@ -1796,3 +1796,30 @@ addr,name,confidence,evidence
 0x497230,WeaponArray::updateEffects,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x497310,WeaponArray::getMaxRange,20,"draft, not exact recon (Weapon_p1); guess from retail use"
 0x498a70,Weapon::fireDelayed,30,exact recon (weaponArray_p12); guess from retail use
+0x4dd7c4,SimGui::GuiSlider::GuiSlider,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dd854,SimGui::GuiSlider::onAdd,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dd878,SimGui::GuiSlider::applyValue,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dda4c,SimGui::GuiSlider::onWake,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dda6c,SimGui::GuiSlider::loadBitmaps,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddaf4,SimGui::GuiSlider::setCurVal,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddbd8,SimGui::GuiSlider::setVariable,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddbe8,SimGui::GuiSlider::getValue,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddc60,SimGui::GuiSlider::onKeyDown,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddc88,SimGui::GuiSlider::onKeyRepeat,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddcb0,SimGui::GuiSlider::onKeyLine,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dddb4,SimGui::GuiSlider::onMouseDown,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dde30,SimGui::GuiSlider::onMouseEnter,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dde68,SimGui::GuiSlider::onMouseUp,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dde90,SimGui::GuiSlider::onMouseRepeat,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4ddeb4,SimGui::GuiSlider::onMousePage,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de00c,SimGui::GuiSlider::onMouseDragged,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de0c4,SimGui::GuiSlider::getThumbPos,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de16c,SimGui::GuiSlider::setThumbPos,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de27c,SimGui::GuiSlider::inThumb,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de310,SimGui::GuiSlider::setRange,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de440,SimGui::GuiSlider::updateFromVariable,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de48c,SimGui::GuiSlider::onRender,20,"draft, not exact recon (recon/program/code/guiSlider.cpp); guess from retail use"
+0x4de7b4,SimGui::GuiSlider::write,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de8d4,SimGui::GuiSlider::read,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4de9c0,SimGui::GuiSlider::inspectRead,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4dea20,SimGui::GuiSlider::inspectWrite,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use

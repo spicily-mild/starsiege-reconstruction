@@ -276,8 +276,8 @@ recon/program/code/simGuiCombo_p4.cpp,simGuiCombo_p4.obj,0x4dcae4,0x4dcb1c,,,1
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp,ComboBox_g_4dd3b8.obj,0x4dd3b8,0x4dd3dc,,,1
 recon/twins/int/code/ComboBox_4dd49c.cpp,ComboBox_4dd49c.obj,0x4dd49c,0x4dd4ec,,,1
 recon/program/code/simGuiCombo_p6.cpp,simGuiCombo_p6.obj,0x4dd4ec,0x4dd568,,,1
-recon/twins/int/code/Slider_g_4ddc88.cpp,Slider_g_4ddc88.obj,0x4ddc88,0x4ddcb0,,,1
-recon/twins/int/code/Slider_g_4dde90.cpp,Slider_g_4dde90.obj,0x4dde90,0x4ddeb4,,,1
+recon/program/code/guiSlider_p1.cpp,guiSlider_p1.obj,0x4dd854,0x4de48c,0x6d6ce8,0x6d6dac,1
+recon/program/code/guiSlider_p2.cpp,guiSlider_p2.obj,0x4de7b4,0x4deaa0,,,1
 recon/program/code/simGuiTicker_p2.cpp,simGuiTicker_p2.obj,0x4def94,0x4df01c,,,1
 recon/program/code/simGuiTicker_p6.cpp,simGuiTicker_p6.obj,0x4df370,0x4df568,,,1
 recon/program/code/simGuiTicker_p3.cpp,simGuiTicker_p3.obj,0x4df7f4,0x4df968,0x6d7068,0x6d70b8,1

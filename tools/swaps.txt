@@ -336,11 +336,9 @@ recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
 # recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/J11A419a58_419a58.cpp 419a58
 recon/twins/int/code/DustManager_45c3a8.cpp 45c3a8
-recon/twins/int/code/Slider_g_4ddc88.cpp 4ddc88
 # superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0
-recon/twins/int/code/Slider_g_4dde90.cpp 4dde90
 recon/twins/int/code/J11B4f2838_4f2838.cpp 4f2838
 recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
@@ -793,3 +791,5 @@ recon/program/code/simGuiHudCommand_p4.cpp 526f94
 recon/program/code/simGuiHudCommand_p5.cpp 527c48
 recon/program/code/simGuiHudCommand_p6.cpp 527f58
 recon/program/code/weaponArray_p12.cpp 498a70
+recon/program/code/guiSlider_p1.cpp 4dd854 6d6ce8
+recon/program/code/guiSlider_p2.cpp 4de7b4
