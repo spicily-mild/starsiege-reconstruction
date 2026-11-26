@@ -4585,7 +4585,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f59c0,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,24,matching,100.0,0,,integration-relink,0
 0x4f59d8,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,24,matching,100.0,0,,integration-relink,0
 0x4f59f0,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,324,unstarted,,0,,,0
-0x4f5b34,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,72,unstarted,,0,,,0
+0x4f5b34,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,72,matching,100.0,0,,integration-relink,0
 0x4f5b7c,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,172,unstarted,,0,,,0
 0x4f5c28,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,772,unstarted,,0,,,0
 0x4f5f2c,,class:SimGui::GuiChatRecieve+SimGui::GuiChatController,192,unstarted,,0,,,0

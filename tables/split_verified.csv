@@ -311,6 +311,7 @@ recon/program/code/simGuiChatRecieve_p6.cpp,simGuiChatRecieve_p6.obj,0x4f50ec,0x
 recon/program/code/simGuiChatRecieve_p5.cpp,simGuiChatRecieve_p5.obj,0x4f51d0,0x4f5584,,,1
 recon/program/code/simGuiChatRecieve_p7.cpp,simGuiChatRecieve_p7.obj,0x4f58cc,0x4f597c,,,1
 recon/program/code/simGuiChatRecieve_p3.cpp,simGuiChatRecieve_p3.obj,0x4f59a0,0x4f59f0,,,1
+recon/program/code/simGuiChatRecieve_p4.cpp,simGuiChatRecieve_p4.obj,0x4f5b34,0x4f5b7c,,,1
 recon/program/code/guiActiveList_p1.cpp,guiActiveList_p1.obj,0x4f639c,0x4f6618,,,2
 recon/program/code/guiActiveList_p2.cpp,guiActiveList_p2.obj,0x4f6684,0x4f677c,,,1
 recon/program/code/guiActiveList_p3.cpp,guiActiveList_p3.obj,0x4f6b3c,0x4f6f20,,,1

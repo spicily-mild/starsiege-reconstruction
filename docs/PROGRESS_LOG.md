@@ -5137,3 +5137,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   two neighbouring pairs' delta; a proposal whose retail function has ANOTHER name is marked. Gate (leave-one-out on the 7,117 pairs):
   agree 6,459 of 6,481 right (99.7%), one-neighbour 430 of 438; on 169 code_analysis rows with a retail address: 149 of 151, 11 of 11.
   It writes no table. session_start.py prints its count line; one sentence in the handoff skill; HARNESS bullet. maneuverName -> 0x42d078 (agree).
+- 2026-11-26 (69th): chatrec p4 (GuiChatController::onClientRemoved 0x4f5b34, 72 B) in: waitRoomDelegate_p.h's placeholder PageA_g renamed
+  SimGui::GuiChatController (light declaration, typedef kept; m4f5b7c/m4f59f0/m4f5b34 -> onClientChanged/onClientAdded/onClientRemoved, names
+  GUESSES 0.3 from guiChatRecieve_p.h); placeholder_names.csv row. 758 files, 55.970%, ALL CHECKS PASSED, first try.
