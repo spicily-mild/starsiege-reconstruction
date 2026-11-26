@@ -50,7 +50,7 @@ bool Weapon::canTrigger()
    {
       if (ammo <= 0)
          return false;
-      ammo -= data->ammoCost;
+      ammo -= data->roundsPerVolley;
       ammo = (ammo > 0) ? ammo : 0;
    }
    else

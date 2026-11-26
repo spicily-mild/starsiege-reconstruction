@@ -59,15 +59,24 @@ public:
    bool  isShapeless() { return type == 4; }
 };
 
+// One weaponShot line of a definition (16 B; datWeapon.cs columns "FireOffset (X) (Y) (Z) FireTime"; names GUESSES 0.4)
+struct WeaponShot
+{
+   Point3F fireOffset;                   // +0x0 (the muzzle offset, rotated by the mount transform)
+   float   fireTime;                     // +0xc (seconds after the trigger; 0: at once, 0x498a70)
+};
+
 // The weapon type definition a Weapon points to (+0x54 of the weapon); 0x49839c finds it by id in a global list, 0x498360 by tag.
 // Only the offsets that the code in these files reads are named (GUESSES 0.3); the rest is padding at its real offsets.
 class WeaponData
 {
 public:
    int   id;                             // +0x00 (the list lookup compares it with the id)
-   int   size;                           // +0x04 (0x495d88 takes the maximum over the mounted weapons)
-   float mass;                           // +0x08 (0x495cf0 sums it)
-   float cost;                           // +0x0c (0x495c58 sums it)
+   // +0x04..+0x0c: weaponInfo2(Techlevel, CombatValue, Mass), DatPlugin::consoleCallback case 0x39 (0x41092c); names from the datWeapon.cs
+   // column comments (data labels, GUESSES 0.5 as member names). Were size/mass/cost: mass and cost were swapped (2026-11-26).
+   int   techLevel;                      // +0x04 (0x495d88 takes the maximum over the mounted weapons; was size)
+   float combatValue;                    // +0x08 (0x495cf0 sums it into Vehicle +0x418; was mass)
+   float mass;                           // +0x0c (0x495c58 sums it into the vehicle mass +0x414 in Vehicle::recalcMass 0x467ef8; was cost)
    char  pad10[0x98 - 0x10];
    int   effectId;                       // +0x98 (-1: none)
    int   tag;                            // +0x9c
@@ -79,17 +88,26 @@ public:
    float reloadTime;                     // +0xd0 (GUESS)
    char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
    bool  hasCooldown;                    // +0xd5
-   bool  flagD6;                         // +0xd6
-   bool  flagD7;                         // +0xd7
-   bool  hasFlash;                       // +0xd8
-   char  padD9[0x12c - 0xd9];
-   float cooldownTime;                   // +0x12c
-   int   ammoPerShot;                    // +0x130 (GUESS)
-   int   ammoStart;                      // +0x134 (GUESS 0.3: the ammunition a new weapon has, times the multiplier)
-   int   ammoCost;                       // +0x138 (GUESS 0.3: ammunition used per shot)
+   bool  flagD6;                         // +0xd6 (weaponGeneral third column "Converge", T/F)
+   bool  flagD7;                         // +0xd7 (weaponGeneral optional fourth argument: false only for 'F')
+   bool  hasFlash;                       // +0xd8 (set by weaponMuzzle, case 0x3a)
+   // weaponMuzzle(MuzzleShape, Trans MuzzleShape, FaceCamera, FlashColor R, G, B, FlashRange) (case 0x3a; column names, GUESSES 0.4)
+   char  muzzleShape[0x20];              // +0xd9
+   char  transMuzzleShape[0x20];         // +0xf9
+   bool  faceCamera;                     // +0x119
+   char  pad11a[2];
+   Point3F flashColor;                   // +0x11c (each column scaled by the constant at 0x4188a4)
+   float flashRange;                     // +0x128
+   float cooldownTime;                   // +0x12c (weaponGeneral second column "Lock_time"; hasCooldown = it is not 0)
+   // weaponAmmo(projectileId, maxAmmo, startAmmo, roundsPerVolley) (case 0x3d) stores the columns at +0xa8, +0x134, +0x130, +0x138
+   int   startAmmo;                      // +0x130 (was ammoPerShot, unused)
+   int   maxAmmo;                        // +0x134 (was ammoStart: the weapon's +0x1a4 is it times the multiplier)
+   int   roundsPerVolley;                // +0x138 (was ammoCost: the ammunition one shot takes)
    float chargeTime;                     // +0x13c (GUESS 0.3)
    float chargeRate;                     // +0x140 (GUESS 0.3)
-   int   shotCount;                      // +0x144
+   int   shotCount;                      // +0x144 (the number of weaponShot lines, at most 3)
+   WeaponShot shots[3];                  // +0x148 (weaponShot(FireOffset X, Y, Z [, FireTime]), case 0x3c: only while shotCount < 3, FireTime
+                                         //  only for the second and third shot)
    bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }
 };
 
@@ -158,6 +176,8 @@ public:
 };
 
 // The effect manager object (found in the sim manager by id 0x15) that plays a weapon's effect; a stub, member names GUESSES (0.2).
+// It is the sound manager Sfx::Manager of soundFX.h (weaparr N3, 2026-11-26: these externs do not link; new code uses the soundFX.h
+// inlines selectHandle/stop/setTransform/play/PlayAt). Kept for the unswapped drafts that still use it (Weapon_c, tank_p1/p2, vehicle_m5).
 class EffectManager : public SimObject
 {
 public:
@@ -207,13 +227,13 @@ public:
    bool  flag19c;                        // +0x19c
    char  pad19d[3];
    int   ammo;                           // +0x1a0
-   int   ammoPerShot;                    // +0x1a4 (GUESS)
+   int   maxAmmo;                        // +0x1a4 (WeaponData::maxAmmo times the multiplier; was ammoPerShot)
    float charge;                         // +0x1a8
    float chargeFraction;                 // +0x1ac
    int   pending1b0;                     // +0x1b0
    Point3F pendingTarget;                // +0x1b4
    Point3F *pendingTargetPtr;            // +0x1c0
-   float pendingSpeed;                   // +0x1c4
+   int   pendingSpeed;                   // +0x1c4 (int: retail copies the int argument of fire() bitwise; was float; name a GUESS)
    int   pending1c8;                     // +0x1c8
    void *effects;                        // +0x1cc (WeaponEffectList, owned by the array)
    fxRenderImage image;                  // +0x1d0 (the muzzle flash)
@@ -257,7 +277,9 @@ public:
    void  setOwner(int id);               // 0x49841c
    void  attachToReactor(void *reactor); // 0x498420
    void  detachFromReactor(void *reactor);   // 0x498464
+   void  fireDelayed();                  // 0x498a70 (weaponArray_p12; was the free function weaponFireDelayed(Weapon *); GUESS name 0.3)
    void  fireProjectile(int index);      // 0x498b54
+   bool  renderQuery(SimQuery *q);       // 0x497b2c (GUESS name 0.3)
    float getReloadTime();                // 0x499ff4
    TMat3F *getMountTransform();          // 0x49a000
 };
@@ -411,9 +433,9 @@ public:
    int   getCount();                                     // 0x495b28
    void  writeAmmo(BitStream *s);                        // 0x495b2c
    void  readAmmo(BitStream *s);                         // 0x495bac
-   float getTotalCost();                                 // 0x495c58
-   float getTotalMass();                                 // 0x495cf0
-   int   getMaxSize();                                   // 0x495d88
+   float getTotalMass();                                 // 0x495c58
+   float getTotalCombatValue();                                 // 0x495cf0
+   int   getMaxTechLevel();                                   // 0x495d88
    void  readSelection(StreamIO *s);                     // 0x495e48
    void  writeSelection(StreamIO *s);                    // 0x495e94
    void  writeIds(BitStream *s);                         // 0x495f30

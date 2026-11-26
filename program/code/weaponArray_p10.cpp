@@ -6,7 +6,6 @@
 
 extern void weaponFireDirect(Weapon *w, TMat3F *tm, Point3F *pos, int arg5, float charge);                       // 0x498c40 (GUESS 0.2)
 extern void weaponFireHoming(Weapon *w, TMat3F *tm, int target, Point3F *pos, int arg5, float charge, int arg4);   // 0x498f78 (GUESS 0.2)
-extern void weaponFireDelayed(Weapon *w);                                                                          // 0x498a70 (GUESS 0.2)
 
 // 0x498914
 bool Weapon::fire(int target, Point3F *pos, int arg5, int arg4)
@@ -25,14 +24,14 @@ bool Weapon::fire(int target, Point3F *pos, int arg5, int arg4)
       }
       else
          pendingTargetPtr = 0;
-      *(int *)&pendingSpeed = arg5;   // Weapon.h declares +0x1c4 float; retail copies the int argument bitwise (header change requested: int)
+      pendingSpeed = arg5;
       pending1c8 = arg4;
-      weaponFireDelayed(this);
+      fireDelayed();
    }
    else
    {
       TMat3F tm = *mount->getTransform();
-      tm.preTranslate(((WeaponDataMuzzle *)data)->muzzle);
+      tm.preTranslate(data->shots[0].fireOffset);
       if (projData->flag90)
          weaponFireDirect(this, &tm, pos, arg5, chargeFraction);
       else

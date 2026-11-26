@@ -17,7 +17,7 @@
 // Status (retail 1.000, this file, 78 functions incl. WeaponGroup, setCurrentMode and the collide function): 47 exact or exact but call targets (second pass: updateGroupTime and setCurrentMode now exact; canFire is 82 B like retail with `getWeapon(i)` but differs),
 // the rest DIFF. Not exact: canFire (inline Weapon::isReady materialises a bool and keeps the Vector size in memory), fire and trigger
 // (the inline cooldownReady keeps its redundant test in retail; ours drops it), fireGroup, applyList (functional since 2026-11-20, tables/functional.csv:
-// only the scratch registers of its last condition rotate), getList, getTotalCost/Mass (this stays in eax), getMaxSize, readSelection,
+// only the scratch registers of its last condition rotate), getList, getTotalMass/Mass (this stays in eax), getMaxTechLevel, readSelection,
 // writeSelection, readIds, onRemove, processEvent, processQuery, selectInitial, selectBest, inspectRead, inspectWrite
 // (all close, register or branch order), WeaponGroup::next/prev, command (jump table order), updateEffects, getMaxRange, removeMultiplier,
 // setMultiplier and collide. Not written: the template instances and descriptors come from the compiler.
@@ -515,40 +515,6 @@ void WeaponArray::readAmmo(BitStream *s)
 }
 
 // 0x495c58: the cost of the weapons of the selection (the client part of the loop does nothing in retail)
-float WeaponArray::getTotalCost()
-{
-   float total = 0;
-   if (isClient)
-   {
-      for (int i = 0; i < mounts.size(); i++)
-      {
-         Weapon *w = getWeapon(i);
-         if (w)
-            total += w->data->cost;
-      }
-   }
-   else
-   {
-      if (hasSel)
-      {
-         WeaponList *l = &sel;
-         unsigned char *p = l->ids;
-         for (int i = 0; i < l->count; i++)
-         {
-            if (*p)
-            {
-               WeaponData *d = findWeaponData(*p);
-               if (d)
-                  total += d->cost;
-            }
-            p++;
-         }
-      }
-   }
-   return total;
-}
-
-// 0x495cf0
 float WeaponArray::getTotalMass()
 {
    float total = 0;
@@ -582,8 +548,42 @@ float WeaponArray::getTotalMass()
    return total;
 }
 
+// 0x495cf0
+float WeaponArray::getTotalCombatValue()
+{
+   float total = 0;
+   if (isClient)
+   {
+      for (int i = 0; i < mounts.size(); i++)
+      {
+         Weapon *w = getWeapon(i);
+         if (w)
+            total += w->data->combatValue;
+      }
+   }
+   else
+   {
+      if (hasSel)
+      {
+         WeaponList *l = &sel;
+         unsigned char *p = l->ids;
+         for (int i = 0; i < l->count; i++)
+         {
+            if (*p)
+            {
+               WeaponData *d = findWeaponData(*p);
+               if (d)
+                  total += d->combatValue;
+            }
+            p++;
+         }
+      }
+   }
+   return total;
+}
+
 // 0x495d88
-int WeaponArray::getMaxSize()
+int WeaponArray::getMaxTechLevel()
 {
    int best = 0;
    if (isClient)
@@ -592,7 +592,7 @@ int WeaponArray::getMaxSize()
       {
          Weapon *w = getWeapon(i);
          if (w)
-            best = max(w->data->size, best);
+            best = max(w->data->techLevel, best);
       }
    }
    else
@@ -604,7 +604,7 @@ int WeaponArray::getMaxSize()
          for (int i = 0; i < l->count; i++)
          {
             if (*p && findWeaponData(*p))
-               best = max(findWeaponData(*p)->size, best);
+               best = max(findWeaponData(*p)->techLevel, best);
             p++;
          }
       }
@@ -1421,9 +1421,9 @@ void WeaponArray::applyMultiplier(int m, Weapon *w)
 {
    if (w != 0 && w->data->useAmmo)
    {
-      w->ammoPerShot = w->data->ammoStart * m;
+      w->maxAmmo = w->data->maxAmmo * m;
       int a = w->ammo;
-      w->ammo = a + w->data->ammoStart * (m - 1);
+      w->ammo = a + w->data->maxAmmo * (m - 1);
    }
 }
 
@@ -1432,9 +1432,9 @@ void WeaponArray::removeMultiplier(Weapon *w)
 {
    if (w != 0 && w->data->useAmmo)
    {
-      w->ammoPerShot = w->data->ammoStart;
+      w->maxAmmo = w->data->maxAmmo;
       int a = w->ammo;
-      a = a - w->data->ammoStart * (multiplier - 1);
+      a = a - w->data->maxAmmo * (multiplier - 1);
       w->ammo = (a > 0) ? a : 0;
    }
 }

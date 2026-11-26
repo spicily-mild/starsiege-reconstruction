@@ -4,8 +4,7 @@
 #define _WEAPONARRAY_P_H_
 #include "Weapon.h"
 #include <m_mul.h>
-// WeaponData continues past shotCount (+0x144): +0x148 is a Point3F offset rotated by the mount's transform to place the light (GUESS 0.2).
-struct WeaponDataMuzzle : public WeaponData { Point3F muzzle; };   // +0x148
+// (WeaponDataMuzzle, the +0x148 view, is WeaponData::shots in Weapon.h since 2026-11-26)
 // the light object at Weapon +0xa0: +0x04 a byte flag, +0xa4 its world position (Weapon +0x144; set by processQuery 0x403) (GUESS 0.2)
 struct WeaponLightView { int pad0; bool flag4; char pad5[0xa4 - 5]; Point3F wpos; };
 // the reply of the light query 0x403 (SimLightQuery, Tribes simLightGrp.h: count, ambient ColorF, up to five lights)

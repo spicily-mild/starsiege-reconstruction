@@ -101,10 +101,11 @@ class WeaponData
 {
 public:
    char  pad00[0xa8];
-   int   effectId;                       // +0xa8 (veh4 GUESS 0.3: the id of the weapon's effect record)
+   int   effectId;                       // +0xa8 (veh4 GUESS 0.3: the id of the weapon's effect record; Weapon.h and the weaponAmmo/weaponEnergy
+                                         //  script column say projectileId, DatPlugin cases 0x3d/0x3e, 2026-11-26)
    char  loadName[0x20];                // +0xac (veh6: Weapon.h; the shape name of the weapon, used for its debris)
    char  pad_cc[0xd4 - 0xcc];
-   bool  useAmmo;                        // +0xd4 (Weapon.h)
+   char  useAmmo;                        // +0xd4 (Weapon.h; char, was bool: retail reads it with movsx, weaparr 2026-11-26)
    bool  hasCooldown;                    // +0xd5
    char  padD6[0xd9 - 0xd6];
    char  shapeName1[0x20];               // +0xd9 (veh4 GUESS 0.3: shape names that Vehicle::onPreLoad preloads)
@@ -112,7 +113,8 @@ public:
    char  pad119[0x12c - 0x119];
    float cooldownTime;                   // +0x12c
    char  pad130[0x140 - 0x130];
-   float mass140;                        // +0x140 (veh4 GUESS 0.3: the weapon's mass, summed by Vehicle::weaponMass)
+   float mass140;                        // +0x140 (veh4 GUESS 0.3: the weapon's mass, summed by Vehicle::weaponMass; NOTE weaponEnergy writes
+                                         //  its Charge_rate column here (Weapon.h chargeRate), DatPlugin case 0x3e, 2026-11-26: the name is doubtful)
    bool  cooldownDone(float elapsed) { if (!hasCooldown) return false; return cooldownTime <= elapsed; }   // Weapon.h
 };
 class ProjectileData { public: char pad00[0x6c]; float range; };   // +0x6c (Weapon.h)
@@ -162,9 +164,9 @@ public:
    void   setSelection(WeaponList *src); // 0x496284
    int    getCount();                    // 0x495b28 (Weapon.h)
    void   applyList(WeaponList *list);   // 0x495794 (Weapon.h; veh10)
-   float  getTotalCost();                // 0x495c58 (Weapon.h; veh10)
-   float  getTotalMass();                // 0x495cf0 (Weapon.h; veh10)
-   int    getMaxSize();                  // 0x495d88 (Weapon.h; veh10)
+   float  getTotalMass();                // 0x495c58 (Weapon.h; veh10)
+   float  getTotalCombatValue();                // 0x495cf0 (Weapon.h; veh10)
+   int    getMaxTechLevel();                  // 0x495d88 (Weapon.h; veh10)
    void   aimAll(float *angles, TMat3F *base, char force);   // 0x496128 (Weapon.h)
    void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
    WeaponGroup *getGroup(int i);         // 0x4965e8 (Weapon.h)

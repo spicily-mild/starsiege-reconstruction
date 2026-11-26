@@ -50,7 +50,7 @@ bool Weapon::forceTrigger()
    float now = manager->getCurrentTime();
    if (data->useAmmo)
    {
-      ammo -= data->ammoCost;
+      ammo -= data->roundsPerVolley;
       ammo = (ammo > 0) ? ammo : 0;
    }
    else

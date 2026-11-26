@@ -119,9 +119,9 @@ void Vehicle::recalcMass()
       tech41c = maxComponentSize() > tech41c ? maxComponentSize() : tech41c;
       if (weapons)
       {
-         mass414 += weapons->getTotalCost();
-         combat418 += weapons->getTotalMass();
-         tech41c = weapons->getMaxSize() > tech41c ? weapons->getMaxSize() : tech41c;
+         mass414 += weapons->getTotalMass();
+         combat418 += weapons->getTotalCombatValue();
+         tech41c = weapons->getMaxTechLevel() > tech41c ? weapons->getMaxTechLevel() : tech41c;
       }
       obj374.sub_40fae8(sub_4670c0(vehicleId), mass414);
       obj3ac.sub_40f910(sub_4670c0(vehicleId), mass414);

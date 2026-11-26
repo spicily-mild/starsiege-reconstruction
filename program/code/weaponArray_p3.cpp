@@ -15,7 +15,7 @@ bool Weapon::processQuery(SimQuery *query)
       case 0x403:
       {
          TMat3F tm = *mount->getTransform();
-         tm.preTranslate(((WeaponDataMuzzle *)data)->muzzle);
+         tm.preTranslate(data->shots[0].fireOffset);
          WeaponLightView *l = (WeaponLightView *)light;
          l->wpos = tm.p;
          l->flag4 = false;

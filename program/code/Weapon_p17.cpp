@@ -21,8 +21,8 @@ void WeaponArray::applyMultiplier(int m, Weapon *w)
 {
    if (w != 0 && w->data->useAmmo)
    {
-      w->ammoPerShot = w->data->ammoStart * m;
+      w->maxAmmo = w->data->maxAmmo * m;
       int a = w->ammo;
-      w->ammo = a + w->data->ammoStart * (m - 1);
+      w->ammo = a + w->data->maxAmmo * (m - 1);
    }
 }
