@@ -1,0 +1,9 @@
+void GuiChatController::onClientChanged(int id)
+{
+   if (id != manager->getId() && array)
+   {
+      PlayerManager *pm = findPM(manager);
+      if (pm)
+      {
+         PlayerManager::PlayerRep *rep;
+         rep = pm->findClient(id);

@@ -1,0 +1,5 @@
+start _GuiChatRecieve_addMessage__0x4f5584: exact False, same size True, -S 100.0%, raw 94.7%
+round 1: 37 candidates
+round 2: 115 candidates
+round 3: 110 candidates
+best: (none) -> exact False same size True -S 100.0 raw 94.7 (start -S 100.0 raw 94.7); body in -

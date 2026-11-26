@@ -1,0 +1,16 @@
+@@ old
+         Hud::HudLayout::Entry &e = layout->entry[hudMeterTable[hudInt1e4].type];
+         Point2F p = hudScale;
+         e.pos = p;
+@@ tmpexpr
+         layout->entry[hudMeterTable[hudInt1e4].type].pos = Point2F(hudScale);
+@@ inlineset
+         layout->entry[hudMeterTable[hudInt1e4].type].pos.set(hudScale.x, hudScale.y);
+@@ ptrlocal
+         Point2F *e = &layout->entry[hudMeterTable[hudInt1e4].type].pos;
+         Point2F p = hudScale;
+         *e = p;
+@@ idx
+         int t = hudMeterTable[hudInt1e4].type;
+         Point2F p = hudScale;
+         layout->entry[t].pos = p;

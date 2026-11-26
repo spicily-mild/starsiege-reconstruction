@@ -1,0 +1,9 @@
+@@ old
+      const char *word = Console->getVariable(name);
+@@ v_amp
+      const char *word = Console->getVariable(&name[0]);
+@@ v_tmp
+      char *nm = name;
+      const char *word = Console->getVariable(nm);
+@@ v_cast
+      const char *word = (*&Console)->getVariable(name);

@@ -1,0 +1,23 @@
+DynDataObject *datRegistry_find(DatRegistry *reg, const char *name)
+{
+   if(!strcmp(name, ""))
+      return 0;
+   StringTableEntry id = stringTable.insert(name);
+   DynDataObject *obj = reg->cached;
+   if(!obj || reg->cachedId != (int) id)
+   {
+      Vector<DatEntry> *list = reg->lists;
+      for(int i = 0; i < 9; i++, list++)
+      {
+         for(int j = 0; j < list->size(); j++)
+            if((int) id == (*list)[j].id)
+            {
+               reg->cached = (DynDataObject *) (*list)[j].object;
+               reg->cachedId = (int) id;
+               return reg->cached;
+            }
+      }
+      return 0;
+   }
+   return obj;
+}

@@ -1,0 +1,2 @@
+            case 3: mask |= 8; break;
+            case 4: mask |= 0; break;

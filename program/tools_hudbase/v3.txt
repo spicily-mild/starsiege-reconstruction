@@ -1,0 +1,29 @@
+@@ old
+   if (active)
+   {
+      Sfx::Manager *sfx = (Sfx::Manager *)manager->findObject(0x15);
+      if (sfx)
+         sfx->play(0x708c8);
+   }
+@@ viaobj
+   if (active)
+   {
+      SimObject *o = manager->findObject(0x15);
+      if (o)
+         ((Sfx::Manager *)o)->play(0x708c8);
+   }
+@@ dyn
+   if (active)
+   {
+      Sfx::Manager *sfx = dynamic_cast<Sfx::Manager *>(manager->findObject(0x15));
+      if (sfx)
+         sfx->play(0x708c8);
+   }
+@@ mgr
+   if (active)
+   {
+      SimManager *m = manager;
+      Sfx::Manager *sfx = (Sfx::Manager *)m->findObject(0x15);
+      if (sfx)
+         sfx->play(0x708c8);
+   }

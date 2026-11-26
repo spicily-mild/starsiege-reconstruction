@@ -1,0 +1,47 @@
+@@ old
+   hudSlot65(hudCanvasLarge(manager));
+   if (layout && hudInt1e4)
+   {
+      int t = hudMeterTable[hudInt1e4].type;
+      hudSlot63(layout->entry[t].pos);
+   }
+   else
+      hudSlot63(hudScale);
+   return true;
+@@ topt
+   hudSlot65(hudCanvasLarge(manager));
+   int t;
+   if (layout && hudInt1e4)
+   {
+      t = hudMeterTable[hudInt1e4].type;
+      hudSlot63(layout->entry[t].pos);
+   }
+   else
+      hudSlot63(hudScale);
+   return true;
+@@ nested
+   hudSlot65(hudCanvasLarge(manager));
+   if (layout)
+   {
+      if (hudInt1e4)
+      {
+         int t = hudMeterTable[hudInt1e4].type;
+         hudSlot63(layout->entry[t].pos);
+      }
+      else
+         hudSlot63(hudScale);
+   }
+   else
+      hudSlot63(hudScale);
+   return true;
+@@ bool
+   hudSlot65(hudCanvasLarge(manager));
+   bool has = layout && hudInt1e4;
+   if (has)
+   {
+      int t = hudMeterTable[hudInt1e4].type;
+      hudSlot63(layout->entry[t].pos);
+   }
+   else
+      hudSlot63(hudScale);
+   return true;

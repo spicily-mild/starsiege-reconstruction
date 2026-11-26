@@ -1,0 +1,11 @@
+   if (id != hudLocalId(manager) && array)
+   {
+      PlayerManager *pm = findPM(manager);
+      if (pm)
+      {
+         PlayerManager::PlayerRep *rep = pm->findClient(id);
+         if (rep)
+         {
+            for (Control::iterator it = array->begin(); it < array->end(); it++)
+            {
+               GuiButton *b = static_cast<GuiButton *>(*it);

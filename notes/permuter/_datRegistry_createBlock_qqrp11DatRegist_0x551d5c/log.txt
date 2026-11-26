@@ -1,0 +1,5 @@
+start _datRegistry_createBlock_qqrp11DatRegist_0x551d5c: exact False, same size False, -S 93.8%, raw 66.2%
+round 1: 17 candidates
+round 2: 48 candidates
+round 3: 45 candidates
+best: (none) -> exact False same size False -S 93.8 raw 66.2 (start -S 93.8 raw 66.2); body in -

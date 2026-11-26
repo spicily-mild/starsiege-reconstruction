@@ -1,0 +1,64 @@
+
+// 0x5120e0 (slot 40): the cursor over the map
+Int32 HudMapView::getMouseCursorTag()
+{
+   if (dragging)
+      return 0x224da;
+   switch (hitKind())
+   {
+   case 0:
+      return 0x224d6;
+   default:
+      return 0x224d6;
+   case 2:
+      break;
+   case 3:
+      return 0x224e3;
+   case 4:
+      return 0x224e2;
+   case 5:
+      return 0x224e1;
+   case 6:
+      return 0x224e0;
+   }
+   int k = selIcon->kind;
+   if (k == 1)
+      return 0x224e5;
+   if (k == 2)
+      return 0x224e4;
+   if (k == 4)
+      return 0x224e6;
+   if (k == 8)
+      return 0x224e7;
+   return 0x224e7;
+}
+
+// 0x512390 (GUESS 0.2): what the mouse is over, as a code 0..7 (0 nothing, 1 a type-5 icon, 2 own selection, 3..6 the selection against the icon, 7 no icon)
+Int32 HudMapView::hitKind()
+{
+   if (selIcon == 0 && hoverIcon != 0)
+   {
+      if (hoverIcon->int4c == 5)
+         return 1;
+      return 0;
+   }
+   if (selIcon == 0)
+      return 7;
+   if (selIcon->int4c == 0)
+      return 2;
+   HudMapIcon *h = hoverIcon;
+   if (h == 0 || (h->flags & 0x80000) != 0)
+      return 3;
+   unsigned char hk = h->kind;
+   unsigned char sk = selIcon->kind;
+   bool hit;
+   if (sk == 0 || hk == 0)
+      hit = false;
+   else
+      hit = (mapKindMask[mapKindIndex(sk)] & hk) != 0;
+   if (hit)
+      return 6;
+   if (hoverIcon->int4c == 0)
+      return 4;
+   return 5;
+}

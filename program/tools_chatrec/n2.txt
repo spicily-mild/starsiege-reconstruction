@@ -1,0 +1,6 @@
+               SimObject *o = *it;
+               if (id == static_cast<GuiButton *>(o)->value)
+               {
+                  static_cast<GuiButton *>(o)->setText(rep->name);
+                  return;
+               }

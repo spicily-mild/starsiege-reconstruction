@@ -1,0 +1,165 @@
+// ---- HudMapView (retail 0x50d31c constructor; the functions below are small ones; the constructor, vtable and thunks are not written here) ----
+
+// 0x50dc80 (GUESS 0.3): remove the icon with this id
+void HudMapView::removeIcon(Int32 id)
+{
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].id == id)
+      {
+         icons.erase(i);
+         return;
+      }
+   }
+}
+
+// 0x50e0c8 (GUESS 0.2): is the bit set at (x, y) of a mask rotated by rot (0..3)?
+bool HudMapView::maskAt(HudMapMask *m, int rot, int x, int y)
+{
+   if (x < 0 || y < 0 || x >= m->width || y >= m->height)
+      return false;
+   if (rot == 1)
+      x = (m->width - x) + y * m->stride - 1;
+   else if (rot == 2)
+      x = (m->height - y - 1) * m->stride + x;
+   else if (rot == 3)
+      x = (m->width - x) + (m->height - y - 1) * m->stride - 1;
+   else
+      x = y * m->stride + x;
+   return m->bits[x] != 0;
+}
+
+// 0x50e29c (slot 34)
+void HudMapView::parentResized(const Point2I &oldParentExtent, const Point2I &newParentExtent)
+{
+   dirty = true;
+}
+
+// 0x50e410 (GUESS 0.2)
+void HudMapView::clearSelection()
+{
+   selIcon = 0;
+}
+
+// 0x50fb7c (GUESS 0.2): does a rectangle at pos of this size lie inside the control?
+bool HudMapView::fits(Point2I pos, Point2I size)
+{
+   if (size.x < 0 || size.y < 0)
+      return false;
+   if (pos.x + size.x > extent.x || pos.y + size.y > extent.y)
+      return false;
+   return true;
+}
+
+// 0x512078 (GUESS 0.2): reset the view: centre on the first icon without a type 0x4c
+void HudMapView::resetView()
+{
+   mapCenter.x = 512.0f;
+   mapCenter.y = 512.0f;
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].int4c == 0)
+      {
+         mapCenter.x = icons[i].x;
+         mapCenter.y = icons[i].y;
+         break;
+      }
+   }
+   centerMap();
+   dirty = true;
+}
+
+// 0x512190 (GUESS 0.2)
+bool HudMapView::isBigger()
+{
+   if (parent->extent.x < extent.x)
+      return true;
+   if (parent->extent.y < extent.y)
+      return true;
+   return false;
+}
+
+// 0x512348 (GUESS 0.3)
+void HudMapView::selectById(Int32 id)
+{
+   selIcon = 0;
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].id == id)
+      {
+         selIcon = &icons[i];
+         return;
+      }
+   }
+}
+
+// 0x51201c (slot 14): the view is kept in console variables
+void HudMapView::onRemove()
+{
+   Console->setBoolVariable("$Gui::MapViewPrefSet", true);
+   Console->setIntVariable("$Gui::MapViewZoom", zoom);
+   Console->setIntVariable("$Gui::MapViewPosX", position.x);
+   Console->setIntVariable("$Gui::MapViewPosY", position.y);
+   Parent::onRemove();
+}
+
+// 0x512714 (slot 52)
+void HudMapView::onRightMouseDown(const Event &event)
+{
+   dragging = false;
+   if (!flag204 && isBigger())
+   {
+      root->mouseLock(this);
+      dragging = true;
+      dragStart = event.ptMouse;
+      return;
+   }
+   Responder::onRightMouseDown(event);
+}
+
+// 0x51276c (slot 53)
+void HudMapView::onRightMouseUp(const Event &event)
+{
+   dragging = false;
+   if (flag204)
+   {
+      Responder::onRightMouseUp(event);
+      return;
+   }
+   if (this == root->getMouseLockedControl())
+      root->mouseUnlock();
+}
+
+// 0x5128d4 (slot 1): ten zero dwords (members removed from the persistent form), then Control::write
+Persistent::Base::Error HudMapView::write(StreamIO &sio, int a, int b)
+{
+   Int32 v;
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   v = 0; sio.write(4, &v);
+   return Parent::write(sio, a, b);
+}
+
+// 0x5129b8 (slot 0): ten dwords read and dropped, then Control::read
+Persistent::Base::Error HudMapView::read(StreamIO &sio, int a, int b)
+{
+   Int32 v;
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   sio.read(4, &v);
+   return Parent::read(sio, a, b);
+}

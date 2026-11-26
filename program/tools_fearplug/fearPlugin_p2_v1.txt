@@ -1,0 +1,58 @@
+// Reconstruction (partial file 2 of fearPlugin.cpp; retail 1.000 0x4bb76c-0x4bb864: the two helper functions after consoleCallback).
+// Names GUESSES (0.3). The bounds and the evidence are in fearPlugin.cpp. 0x4bb864 and later are inline/RTTI emissions of the file
+// (type descriptors, ~Image, ~Database) and are left to the delinked code.
+#include "simBase.h"
+#include "tVector.h"
+
+// The collected objects are tested by their type mask (SimObject::type, +0x48: bit 9 = 0x200, bit 12 = 0x1000; names of the bits are not
+// in recon/include: the Tribes simObjectTypes header is missing) and, for the second kind, a flag byte at +0x1fc of the derived class
+// (bit 1; GUESS 0.2: a "hidden" or "not selectable" flag of the shape classes). Mode 0 collects both kinds, 1 the first, 2 the second.
+class TypedObject : public SimObject
+{
+  public:
+   char pad[0x1fc - 0x4c];
+   unsigned char shapeFlags;      // +0x1fc
+   const BitSet32 &getType() const { return type; }
+   bool notHidden() const { return (shapeFlags & 2) == 0; }
+};
+
+// 0x4bb76c (GUESS name 0.3): recursive collector over groups/sets
+void collectObjects(SimObject *obj, VectorPtr<SimObject *> &list, int mode)
+{
+   SimSet *set = dynamic_cast<SimSet *>(obj);
+   if (set)
+   {
+      for (int i = 0; i < set->size(); i++)
+         collectObjects((*set)[i], list, mode);
+   }
+   else
+   {
+      TypedObject *t = (TypedObject *)obj;
+      unsigned int a = t->getType().mask();
+      if ((a & 0x200) && (mode == 0 || mode == 1))
+         list.push_back(obj);
+      else
+      {
+         unsigned int b = t->getType().mask();
+         if ((b & 0x1000) && t->notHidden() && (mode == 0 || mode == 2))
+            list.push_back(obj);
+      }
+   }
+}
+
+// 0x4bb840 (GUESS name 0.3): copies src to dst without the blanks
+void stripBlanks(char *dst, const char *src)
+{
+   int n = 0;
+   char *p = dst;
+   for (; *src; src++)
+   {
+      if (*src != ' ')
+      {
+         *p = *src;
+         n++;
+         p++;
+      }
+   }
+   dst[n] = 0;
+}

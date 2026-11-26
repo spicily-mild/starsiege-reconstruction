@@ -1,0 +1,19 @@
+@@ old
+      textList.address()[getNumEntries() - 1].data = data;
+@@ D
+   {
+      int last = getNumEntries() - 1;
+      textList[last].data = data;
+   }
+@@ E
+   {
+      int last = getNumEntries();
+      last--;
+      textList.address()[last].data = data;
+   }
+@@ F
+   {
+      Entry *e = textList.address();
+      int last = getNumEntries() - 1;
+      e[last].data = data;
+   }

@@ -1,0 +1,5 @@
+start _GuiChatController_onMessage__0x4f623c: exact False, same size False, -S 93.9%, raw 63.6%
+round 1: 21 candidates
+round 2: 57 candidates
+round 3: 53 candidates
+best: (none) -> exact False same size False -S 93.9 raw 63.6 (start -S 93.9 raw 63.6); body in -

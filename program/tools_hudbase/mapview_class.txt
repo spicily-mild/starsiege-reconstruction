@@ -1,0 +1,97 @@
+
+// ---- SimGui::HudMapView (RTTI 592 B = 0x250, base SimGui::Control, vtable 0x6ddba4, 56 slots; ctor 0x50d31c; second vtable (+0x6c) 0x6ddc8c) ----
+// Layout evidence (retail ctor 0x50d31c and the functions of 0x50d31c-0x5134c0; every name is a GUESS 0.2): Vector<Icon> at 0x1ac (element 0x60 B, block size 5: the ctor
+// calls the Vector ctor 0x5132fc), Vector<Icon *> at 0x1bc (ctor 0x5133e4), 0x1cc bool, 0x1d0-0x200 Resource handles (onAdd 0x51157c loads mapIconNav.pba ... by name),
+// 0x204 bool, 0x210 int zoom (0..7, table 0x6dd7c0), 0x214/0x218 float (1.0; 0x218 = table[zoom], the pixels per map unit), 0x220/0x224 float map centre (512.0),
+// 0x228 bool a right-button drag is running, 0x22c/0x230 the mouse point where it began, 0x234 bool dirty, 0x238/0x23c font Resources (chosen by hudCanvasLarge),
+// 0x248 Icon * (under the mouse), 0x24c Icon * (selected).
+// Icon (0x60 B): +0 id, +4 flags, +8/+0xc float position, +0x18/+0x1c screen position, +0x20 visible, +0x24/+0x28 ints, +0x2c/+0x30 label position, +0x34/+0x38 label size,
+// +0x44 kind byte, +0x48 bool, +0x4c int, +0x50 int, +0x54/+0x58 two bitmap pointers.
+int mapKindIndex(unsigned char kind);               // 0x4194c4 (GUESS 0.2)
+extern unsigned char mapKindMask[];                // 0x71e074 (GUESS 0.2)
+
+struct HudMapIcon
+{
+   Int32 id;                // +0
+   unsigned flags;          // +4
+   float x, y;              // +8, +0xc
+   Int32 pad10, pad14;      // +0x10, +0x14
+   Int32 screenX, screenY;  // +0x18, +0x1c
+   Int32 visible;           // +0x20
+   Int32 int24, int28;      // +0x24, +0x28
+   Int32 labelX, labelY;    // +0x2c, +0x30
+   Int32 labelW, labelH;    // +0x34, +0x38
+   Int32 pad3c, pad40;      // +0x3c, +0x40
+   Int32 kind;              // +0x44
+   bool flag48;             // +0x48
+   Int32 int4c;             // +0x4c
+   Int32 int50;             // +0x50
+   void *bmp54, *bmp58;     // +0x54, +0x58
+   Int32 pad5c;             // +0x5c
+};
+
+// A bit mask of the map (0x50e0c8 reads width/height/stride at +0x10/+0x14/+0x18 and the bytes through the pointer at +0x28); GUESS 0.2
+struct HudMapMask
+{
+   char pad0[0x10];
+   Int32 width, height, stride;   // +0x10, +0x14, +0x18
+   char pad1c[0x28 - 0x1c];
+   unsigned char *bits;           // +0x28
+};
+
+class HudMapView : public Control
+{
+private:
+   typedef Control Parent;
+public:
+   DECLARE_PERSISTENT(HudMapView);   // getClass 0x4c5cbc
+   Vector<HudMapIcon> icons;         // 0x1ac
+   Vector<HudMapIcon *> iconPtrs;    // 0x1bc
+   bool flag1cc;                     // 0x1cc
+   Resource<GFXBitmap> res1d0;       // 0x1d0
+   char pad1d4[0x204 - 0x1d4];
+   bool flag204;                     // 0x204
+   char pad205[0x210 - 0x205];
+   Int32 zoom;                       // 0x210
+   float float214;                   // 0x214
+   float pixelsPerUnit;              // 0x218
+   char pad21c[0x220 - 0x21c];
+   Point2F mapCenter;                // 0x220
+   bool dragging;                    // 0x228
+   Point2I dragStart;                // 0x22c
+   bool dirty;                       // 0x234
+   Resource<GFXFont> fontLarge;      // 0x238
+   Resource<GFXFont> fontSmall;      // 0x23c
+   char pad240[0x248 - 0x240];
+   HudMapIcon *hoverIcon;            // 0x248
+   HudMapIcon *selIcon;              // 0x24c
+
+   HudMapView();                     // 0x50d31c
+   virtual Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x5129b8
+   virtual Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x5128d4
+   virtual void inspectRead(Inspect *insp);       // slot 11, 0x512a78
+   virtual void inspectWrite(Inspect *insp);      // slot 12, 0x512a80
+   virtual bool onAdd();                          // slot 13, 0x51157c
+   virtual void onRemove();                       // slot 14, 0x51201c
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x5101bc
+   virtual void parentResized(const Point2I &oldParentExtent, const Point2I &newParentExtent);   // slot 34, 0x50e29c
+   virtual Int32 getMouseCursorTag();             // slot 40, 0x5120e0
+   virtual Int32 getHelpTag(float);               // slot 41, 0x5125d8 (GUESS 0.3)
+   virtual void onPreRender();                    // slot 43, 0x50ff94
+   virtual void onWake();                         // slot 44, 0x511f34
+   virtual void onMouseDown(const Event &event);          // slot 51, 0x5121bc
+   virtual void onRightMouseDown(const Event &event);     // slot 52, 0x512714
+   virtual void onRightMouseUp(const Event &event);       // slot 53, 0x51276c
+   virtual void onRightMouseDragged(const Event &event);  // slot 54, 0x51279c
+   virtual void onMouseMove(const Event &event);          // slot 55, 0x5128a8
+
+   void removeIcon(Int32 id);                     // 0x50dc80 (GUESS 0.3)
+   bool maskAt(HudMapMask *mask, int rot, int x, int y);   // 0x50e0c8 (GUESS 0.2)
+   void centerMap();                              // 0x50e2a4 (GUESS 0.2)
+   void clearSelection();                         // 0x50e410 (GUESS 0.2)
+   bool fits(Point2I pos, Point2I size);          // 0x50fb7c (GUESS 0.2)
+   bool isBigger();                               // 0x512190 (GUESS 0.2: larger than the parent)
+   void selectById(Int32 id);                     // 0x512348 (GUESS 0.3)
+   Int32 hitKind();                               // 0x512390 (GUESS 0.2)
+   void resetView();                              // 0x512078 (GUESS 0.2)
+};

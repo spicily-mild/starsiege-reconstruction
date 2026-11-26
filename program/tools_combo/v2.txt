@@ -1,0 +1,56 @@
+@@ old
+   if (manager)
+   {
+      ResourceManager *res = SimResource::get(manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         frameBma = res->load(name, true);
+         for (int i = 0; i < 8; i++)
+            frameBma->getBitmap(i)->attribute |= 1;
+      }
+   }
+@@ A
+   if (manager)
+   {
+      ResourceManager *res = SimResource::get(manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         frameBma = res->load(name, true);
+         for (int i = 0; i < 8; i++)
+            frameBma->getBitmap(i)->attribute |= 1;
+         extent.y = extent.y;
+      }
+   }
+@@ B
+   if (manager)
+   {
+      ResourceManager *res = SimResource::get(manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         frameBma = res->load(name, true);
+         int i = 0;
+         do
+         {
+            frameBma->getBitmap(i)->attribute |= 1;
+            i++;
+         } while (i < 8);
+      }
+   }
+@@ C
+   if (manager)
+   {
+      ResourceManager *res = SimResource::get(manager);
+      if (res)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         frameBma = res->load(name, true);
+         for (int i = 0; i < 8; i++)
+         {
+            GFXBitmap *bm = frameBma->getBitmap(i);
+            bm->attribute |= 1;
+         }
+      }
+   }

@@ -1,0 +1,91 @@
+@@ old
+Persistent::Base::Error HudMapView::write(StreamIO &sio, int a, int b)
+{
+   Int32 v0 = 0;
+   sio.write(4, &v0);
+   Int32 v1 = 0;
+   sio.write(4, &v1);
+   Int32 v2 = 0;
+   sio.write(4, &v2);
+   Int32 v3 = 0;
+   sio.write(4, &v3);
+   Int32 v4 = 0;
+   sio.write(4, &v4);
+   Int32 v5 = 0;
+   sio.write(4, &v5);
+   Int32 v6 = 0;
+   sio.write(4, &v6);
+   Int32 v7 = 0;
+   sio.write(4, &v7);
+   Int32 v8 = 0;
+   sio.write(4, &v8);
+   Int32 v9 = 0;
+   sio.write(4, &v9);
+   return Parent::write(sio, a, b);
+}
+@@ top
+Persistent::Base::Error HudMapView::write(StreamIO &sio, int a, int b)
+{
+   Int32 v0 = 0; Int32 v1 = 0; Int32 v2 = 0; Int32 v3 = 0; Int32 v4 = 0; Int32 v5 = 0; Int32 v6 = 0; Int32 v7 = 0; Int32 v8 = 0; Int32 v9 = 0;
+   sio.write(4, &v0);
+   sio.write(4, &v1);
+   sio.write(4, &v2);
+   sio.write(4, &v3);
+   sio.write(4, &v4);
+   sio.write(4, &v5);
+   sio.write(4, &v6);
+   sio.write(4, &v7);
+   sio.write(4, &v8);
+   sio.write(4, &v9);
+   return Parent::write(sio, a, b);
+}
+@@ ctor
+Persistent::Base::Error HudMapView::write(StreamIO &sio, int a, int b)
+{
+   Int32 v0(0);
+   sio.write(4, &v0);
+   Int32 v1(0);
+   sio.write(4, &v1);
+   Int32 v2(0);
+   sio.write(4, &v2);
+   Int32 v3(0);
+   sio.write(4, &v3);
+   Int32 v4(0);
+   sio.write(4, &v4);
+   Int32 v5(0);
+   sio.write(4, &v5);
+   Int32 v6(0);
+   sio.write(4, &v6);
+   Int32 v7(0);
+   sio.write(4, &v7);
+   Int32 v8(0);
+   sio.write(4, &v8);
+   Int32 v9(0);
+   sio.write(4, &v9);
+   return Parent::write(sio, a, b);
+}
+@@ cast
+Persistent::Base::Error HudMapView::write(StreamIO &sio, int a, int b)
+{
+   Int32 v0 = 0;
+   sio.write(4, &v0);
+   Int32 v1 = 0;
+   sio.write(4, &v1);
+   Int32 v2 = 0;
+   sio.write(4, &v2);
+   Int32 v3 = 0;
+   sio.write(4, &v3);
+   Int32 v4 = 0;
+   sio.write(4, &v4);
+   Int32 v5 = 0;
+   sio.write(4, &v5);
+   Int32 v6 = 0;
+   sio.write(4, &v6);
+   Int32 v7 = 0;
+   sio.write(4, &v7);
+   Int32 v8 = 0;
+   sio.write(4, &v8);
+   Int32 v9 = 0;
+   sio.write(4, &v9);
+   return HudMapView::Parent::write(sio, a, b);
+}

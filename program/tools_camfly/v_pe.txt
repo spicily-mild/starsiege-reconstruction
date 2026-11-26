@@ -1,0 +1,14 @@
+@@ old
+         ang.q.set(e->tmat);
+         const Point3F &p = e->tmat.p;
+@@ a
+         const TMat3F &tm = e->tmat;
+         ang.q.set(tm);
+         const Point3F &p = tm.p;
+@@ b
+         const Point3F &p = e->tmat.p;
+         ang.q.set(e->tmat);
+@@ c
+         QuatF &qq = ang.q;
+         qq.set(e->tmat);
+         const Point3F &p = e->tmat.p;

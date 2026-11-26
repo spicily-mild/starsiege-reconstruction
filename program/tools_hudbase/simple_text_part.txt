@@ -1,0 +1,166 @@
+// ---- HudSimpleText (retail 0x50c968 constructor, vtable 0x6dd61c; the constructor and the thunks 0x50c920-0x50c960 are not written here) ----
+
+// 0x50c9f8 (slot 65): the control takes the size of its set `m`
+void HudSimpleText::hudSlot65(int m)
+{
+   HudBaseCtrl::hudSlot65(m);
+   extent = sets[hudMode].size;
+   hudSlot63(hudScale);
+}
+
+// 0x50ca4c (slot 13)
+bool HudSimpleText::onAdd()
+{
+   if (!HudBaseCtrl::onAdd())
+      return false;
+   loadSets();
+   setTitle(titleTag);
+   return true;
+}
+
+// 0x50ca78 (GUESS 0.3): load the two fonts and the two bitmaps of the sets by tag
+void HudSimpleText::loadSets()
+{
+   if (sets[0].fontTag)
+      sets[0].font = SimResource::loadByTag(manager, sets[0].fontTag, true);
+   if (sets[0].bitmapTag)
+      sets[0].bitmap = SimResource::loadByTag(manager, sets[0].bitmapTag, true);
+   if (sets[1].fontTag)
+      sets[1].font = SimResource::loadByTag(manager, sets[1].fontTag, true);
+   if (sets[1].bitmapTag)
+      sets[1].bitmap = SimResource::loadByTag(manager, sets[1].bitmapTag, true);
+}
+
+// 0x50cb48 (GUESS 0.3): a literal text
+void HudSimpleText::setText(const char *s)
+{
+   titleTag = 0;
+   text[0] = 0;
+   if (s)
+      strncpy(text, s, 0x4f);
+}
+
+// 0x50cb70 (GUESS 0.3): the text from a string tag
+void HudSimpleText::setTitle(Int32 tag)
+{
+   titleTag = tag;
+   text[0] = 0;
+   if (titleTag)
+   {
+      const char *s = SimTagDictionary::getString(manager, titleTag);
+      if (s)
+         strncpy(text, s, 0x4f);
+   }
+}
+
+// 0x50cbac (Responder override, slot 66): a click sound when the control is active
+void HudSimpleText::onMouseEnter(const Event &event)
+{
+   if (active)
+   {
+      Sfx::Manager *sfx = (Sfx::Manager *)manager->findObject(0x15);
+      if (sfx)
+         sfx->play(0x708c8);
+   }
+   Responder::onMouseEnter(event);
+}
+
+// 0x50cbe4 (GUESS 0.3): measure the text in both sets
+void HudSimpleText::update()
+{
+   if (sets[0].font)
+   {
+      if (sets[1].font)
+      {
+         sets[0].size.x = sets[0].font->getStrWidth(text);
+         sets[0].size.y = sets[0].font->getHeight() + 2;
+         sets[1].size.x = sets[1].font->getStrWidth(text);
+         sets[1].size.y = sets[1].font->getHeight() + 2;
+         hudSlot65(hudMode);
+      }
+   }
+}
+
+// 0x50ccac (slot 1)
+Persistent::Base::Error HudSimpleText::write(StreamIO &sio, int a, int b)
+{
+   for (int i = 0; i < 2; i++)
+   {
+      Int32 v0 = sets[i].fontTag;
+      sio.write(4, &v0);
+      Int32 v1 = sets[i].bitmapTag;
+      sio.write(4, &v1);
+      Int32 v2 = sets[i].setInt;
+      sio.write(4, &v2);
+      sio.write(8, &sets[i].size);
+   }
+   Int32 t = titleTag;
+   sio.write(4, &t);
+   return HudBaseCtrl::write(sio, a, b);
+}
+
+// 0x50cd70 (slot 0)
+Persistent::Base::Error HudSimpleText::read(StreamIO &sio, int a, int b)
+{
+   for (int i = 0; i < 2; i++)
+   {
+      sio.read(4, &sets[i].fontTag);
+      sio.read(4, &sets[i].bitmapTag);
+      sio.read(4, &sets[i].setInt);
+      sio.read(8, &sets[i].size);
+   }
+   sio.read(4, &titleTag);
+   return HudBaseCtrl::read(sio, a, b);
+}
+
+// 0x50ce3c (slot 11)
+void HudSimpleText::inspectRead(Inspect *insp)
+{
+   HudBaseCtrl::inspectRead(insp);
+   insp->read(IDITG_TEXT_TAG, NULL, NULL, NULL, titleTag);
+   for (int i = 0; i < 2; i++)
+   {
+      insp->readDivider();
+      int des = 400019;
+      if (i)
+         des++;
+      insp->read(des);
+      insp->read(IDITG_FONTNAME_TAG, NULL, NULL, NULL, sets[i].fontTag);
+      insp->read(IDITG_HL_FONTNAME_TAT, NULL, NULL, NULL, sets[i].bitmapTag);
+      insp->read(IDITG_TEXT_V_POS_DELTA, sets[i].setInt);
+      insp->read(IDITG_EXTENT_DIM, sets[i].size);
+   }
+   loadSets();
+   setTitle(titleTag);
+}
+
+// 0x50cf88 (slot 12)
+void HudSimpleText::inspectWrite(Inspect *insp)
+{
+   HudBaseCtrl::inspectWrite(insp);
+   insp->write(IDITG_TEXT_TAG, false, 130000, 139999, titleTag);
+   for (int i = 0; i < 2; i++)
+   {
+      insp->writeDivider();
+      int des = 400019;
+      if (i)
+         des++;
+      insp->write(des);
+      insp->write(IDITG_FONTNAME_TAG, true, 150000, 159999, sets[i].fontTag);
+      insp->write(IDITG_HL_FONTNAME_TAT, true, 150000, 159999, sets[i].bitmapTag);
+      insp->write(IDITG_TEXT_V_POS_DELTA, sets[i].setInt);
+      insp->write(IDITG_EXTENT_DIM, sets[i].size);
+   }
+}
+
+// 0x50d0dc (slot 30)
+void HudSimpleText::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (sets[0].font)
+   {
+      if (sets[1].font)
+         sfc->drawText_p(sets[hudMode].font, &offset, text);
+   }
+}
+
+}

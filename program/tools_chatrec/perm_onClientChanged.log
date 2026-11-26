@@ -1,0 +1,6 @@
+start _GuiChatController_onClientChanged__0x4f5b7c: exact False, same size True, -S 98.5%, raw 76.9%
+round 1: 16 candidates
+  better: split_and  exact False same size True -S 98.5 raw 93.8
+round 2: 43 candidates
+best: split_and -> exact False same size True -S 98.5 raw 93.8 (start -S 98.5 raw 76.9); body in recon/program/tools_chatrec/perm_onClientChanged/best.cpp.txt
+finished

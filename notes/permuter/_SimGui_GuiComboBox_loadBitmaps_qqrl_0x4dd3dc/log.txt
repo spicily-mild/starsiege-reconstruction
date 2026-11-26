@@ -1,0 +1,6 @@
+start _SimGui_GuiComboBox_loadBitmaps_qqrl_0x4dd3dc: exact False, same size False, -S 89.3%, raw 54.7%
+round 1: 11 candidates
+  better: inline_var  exact False same size False -S 89.3 raw 56.0
+round 2: 30 candidates
+round 3: 23 candidates
+best: inline_var -> exact False same size False -S 89.3 raw 56.0 (start -S 89.3 raw 54.7); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiComboBox_loadBitmaps_qqrl_0x4dd3dc/best.cpp.txt

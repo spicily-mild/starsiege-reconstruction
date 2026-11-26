@@ -1,0 +1,51 @@
+@@ old
+   mapCenter.x = 512.0f;
+   mapCenter.y = 512.0f;
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].int4c == 0)
+      {
+         mapCenter.x = icons[i].x;
+         mapCenter.y = icons[i].y;
+         break;
+      }
+   }
+@@ v1
+   Point2F *c = &mapCenter;
+   c->x = 512.0f;
+   c->y = 512.0f;
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].int4c == 0)
+      {
+         HudMapIcon *ic = &icons[i];
+         mapCenter.x = ic->x;
+         mapCenter.y = ic->y;
+         break;
+      }
+   }
+@@ v2
+   mapCenter.set(512.0f, 512.0f);
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].int4c == 0)
+      {
+         HudMapIcon *ic = &icons[i];
+         mapCenter.x = ic->x;
+         mapCenter.y = ic->y;
+         break;
+      }
+   }
+@@ v3
+   mapCenter.x = 512.0f;
+   mapCenter.y = 512.0f;
+   for (int i = 0; i < icons.size(); i++)
+   {
+      if (icons[i].int4c == 0)
+      {
+         HudMapIcon *ic = &icons[i];
+         mapCenter.x = ic->x;
+         mapCenter.y = ic->y;
+         break;
+      }
+   }
