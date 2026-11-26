@@ -496,3 +496,25 @@ separate files). Two differences in the parser itself: (1) its state stack holds
 March 1999 already has 350): a script nested or chained deeply enough to need more ends with the parser's message
 `Parser stack overflow` and is not run; (2) the grammar has no error rule, in either game, so the first syntax error ends the
 parse of that file or `eval` text: nothing after it is parsed.
+
+## 19. First-run detail presets and `IRCDefaults.cs` (2026-11-26, for scripting's S-026 and S-027; read in retail 1.000)
+**When (S-026, S-027 a):** `SimGui::SplashDelegate` (its function 0x537ea8, called once from 0x5380cc) tries to open `defaultPrefs.cs`.
+If the file **exists**, nothing below happens. If it is **missing** (the first start, or after the file was deleted), the exe:
+1. measures the CPU clock (0x460cc4): `rdtsc` before and after a 500 ms `GetTickCount` busy wait, MHz = ticks / ms * 0.001. A CPU
+   without `rdtsc` (the exception handler) counts as **166 MHz**;
+2. picks a preset from a table of 13 rows {low MHz, upper MHz, preset} (retail 0x6c4468): the first row whose upper MHz is **>=** the
+   measured value (the compare is `upper < MHz` = go on). Upper bounds and presets: 66, 94, 110, 125, 140 -> 133; 172 -> 166; 210 -> 200;
+   240 -> 233; 280 -> 266; 310 -> 300; 340, 355, 450 -> 333. The "low" column is not read by this code;
+3. runs `exec("IRCDefaults.cs");`, then `exec(prefs%i);` with the preset (no quotes and no `.cs` in the format: the console takes the bare
+   word `prefs133` as the file name), then `saveDefaultPrefs();`, then resets the console search path (0x460e10 with no argument).
+**A 1.000 quirk:** above 450 MHz the loop runs into the table's zero end row, and the preset is **0**: `exec(prefs0);`, a file the game does
+not ship, so a CPU over 450 MHz gets no detail preset on its first start (the sliders keep the exe's defaults). Not tested in the game.
+**The Options screen** (OptionsDelegate, our rebuilt `optionsDelegate.cpp`, byte-identical in the relink): the **DEFAULT** button
+(`IDSTR_DEFAULT_UC` 130443 = message 0x1fd8b) measures the CPU the same way and runs `exec("Prefs%i.cs");` (quoted, with `.cs`) and
+`exec("IRCDefaults.cs");`, then reloads sliders, checks and text fields. So IRCDefaults.cs runs on the first start and on DEFAULT only.
+**S-027 b, `$IRC::OnInSim`:** the Chat page check box `IDOPT_CHT_BTN_YES_DISCONNECT` (tag 0x2316e) shows `!$IRC::OnInSim` and writes
+`$IRC::OnInSim = !checked` (OptionsDelegate::loadChecks 0x53909c). So **OnInSim true = stay connected = DISCONNECT ... : No**; false =
+Yes. Host and Join (HostDelegate::onMessage, JoinDelegate) call the IRC client's `disconnect()` when a game starts only if
+`$IRC::OnInSim` is false (default false when unset there; loadChecks' default is true on one path, false on the other).
+**S-027 c, `$IRC::Server%d` / `$IRC::Port%d`:** read by `GuiIRCConnectControl::onWake` (0x4c183c, the Connect dialog's server list) and
+`OptionsDelegate::loadTextFields` (0x53942c); written by `OptionsDelegate::saveTextFields` (0x5396f0, when the Options screen is left).

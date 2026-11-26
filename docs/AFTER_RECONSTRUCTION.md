@@ -98,3 +98,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-25 (owner's phone drop, archive `_contributed/user-phone/Download/`): `mem-dll_2021-08-05_Release.zip` (mem.dll 361,984 B, a release
   we had not seen: compare its patch sites with `tables/memstar_sites_retail.csv`), `ss-openglide.zip` (OpenGlide source, a Glide 2 wrapper),
   and `SSPDEV26-29.zip` (a community pack carrying its own mem.dll 862,720 B, dxwrapper, glide2x, dinput).
+- 2026-11-26 (S-026 answer, `SCRIPT_FACTS_FROM_RECON.md` §19): the first-start detail preset (SplashDelegate 0x537ea8, CPU table 0x6c4468)
+  has no row above 450 MHz: a faster CPU runs `exec(prefs0);` and gets no preset. Every modern CPU hits it; a fix would cap at prefs333.
+  The measurement assumes a fixed clock (a power-saving CPU may measure low). Not tested in the game.
