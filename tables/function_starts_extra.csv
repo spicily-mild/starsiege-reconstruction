@@ -642,6 +642,7 @@ addr,kind,confidence,evidence
 0x51f95c,recon_reported,0.8,"after ret 0x10 of 0x51f84c and zero padding; AimMode element ctor (20 B, passed to __vector_new_ by the ctor 0x51aed8; guess 0.2) (matcher aimret report 2026-11-25; retdis)"
 0x521678,data_ref,0.9,referenced from .data 0x6dea64
 0x5232f8,recon_reported,0.8,1-byte ret: element ctor pushed at 0x520e69 by the HudMtrDamage ctor 0x520e40 (matcher report 2026-11-20; retdis)
+0x523884,recon_reported,0.8,"called with eax=this, edx=&query.tmat from HudMtrTarget::onRender; atan2 of the first matrix row (heading, GUESS 0.2)"
 0x5244c4,recon_reported,0.8,1-byte ret: element ctor pushed at 0x523a54 by the HudMtrIntDamage ctor 0x523a30 (matcher report 2026-11-20; retdis)
 0x526310,call_target,0.9,call at 0x525e97
 0x5269a8,data_ref,0.9,referenced from .data 0x6cca30
@@ -856,6 +857,7 @@ addr,kind,confidence,evidence
 0x587d34,confirmed,1.0,@SimMovement@removeContact$qqrp11SimMovement
 0x588ae4,confirmed,1.0,@SimMovement@processSurface$qqr7Point3Frx16CollisionSurface8
 0x588c9c,confirmed,1.0,@SimMovement@notifyTrigger$qqrp9SimObject
+0x58a394,recon_exact,0.95,simAction @SimActionEvent@$bctr$qqrrx14SimActionEvent
 0x58a864,call_target,0.9,call at 0x58b8aa
 0x58ad2c,call_target,0.9,call at 0x58af69
 0x58b768,data_ref,0.9,referenced from .data 0x6ed1e4
@@ -1496,4 +1498,5 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x523884,recon_reported,0.8,"called with eax=this, edx=&query.tmat from HudMtrTarget::onRender; atan2 of the first matrix row (heading, GUESS 0.2)"
+0x4e269c,recon_reported,0.8,"GuiTextEdit constructor: calls TextEdit::TextEdit 0x5be7f0, stores vtable 0x6d797c, first function of the GuiTextEdit/GuiTextList file (previous is GuiSPHelpCtrl tail 0x4e2664)"
+0x4e3b9c,recon_reported,0.8,"36 B function (two delete calls on [ebx+4], [ebx+8]) after the last GuiTextList vtable thunk 0x4e3b94, start of the next file"

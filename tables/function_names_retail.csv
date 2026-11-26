@@ -5585,7 +5585,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x52391c,8,,,,,,
 0x523924,8,,,,,,
 0x52392c,8,,,,,,
-0x523934,252,,,,,,
+0x523934,8,,,,,,
+0x52393c,244,,start:status,,,,
 0x523a30,244,SimGui::HudMtrIntDamage::HudMtrIntDamage,recon:exact recon (simGuiHud); guess from retail use,30,,,
 0x523b24,456,SimGui::HudMtrIntDamage::onAdd,"recon:draft; not exact recon (simGuiHud); guess from retail use; lead review of its strings 2026-11-20: draws ""Internals Status:""",50,,,SimGui::HudMtrIntDamage#13
 0x523cec,8,SimGui::HudMtrIntDamage::onRemove,recon:exact recon (simGuiHud); guess from retail use,30,,,SimGui::HudMtrIntDamage#14
@@ -5751,7 +5752,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x528870,8,,,,,,
 0x528878,8,,,,,,
 0x528880,8,,,,,,
-0x528888,252,,,,,,
+0x528888,8,,,,,,
+0x528890,244,,start:status,,,,
 0x528984,328,,,,,,
 0x528acc,940,,,,,,SimGui::HudDlgPrefPopUp#13
 0x528e78,20,,,,,,SimGui::HudDlgPrefPopUp#44
@@ -8126,7 +8128,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x58a208,108,,carried:file-boundary,25,0x59c3dc,callee of 0x59c448 [same-size],
 0x58a274,124,,carried:file-boundary,25,0x59c448,callee of 0x59ca6c [same-size],
 0x58a2f0,104,,carried:file-boundary,25,0x59c4c4,callee of 0x50a4c0 [same-size],
-0x58a358,120,,,,,,
+0x58a358,60,,,,,,
+0x58a394,0,,start:extra,,,,
 0x58a3d0,124,,carried:file-boundary,25,0x59c5a4,callee of 0x54cb00 [same-size],
 0x58a44c,204,,,,,,SimActionEvent#9
 0x58a518,8,SimActionEvent::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x59c6ec,vtable SimActionEvent#5 [same-size],SimActionEvent#5

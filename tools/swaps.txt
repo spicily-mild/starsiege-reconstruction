@@ -310,7 +310,7 @@ recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
 recon/twins/int/code/SimSoundSource_g_4e77a0.cpp 4e77a0
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
-recon/twins/int/code/SimActionHandler_g_58b0a8.cpp 58b0a8
+recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
 recon/twins/int/code/PaletteCtrl_4dbf80.cpp 4dbf80
 recon/twins/int/code/PaletteCtrl_501068.cpp 501068
@@ -693,3 +693,32 @@ recon/program/code/simGuiHudDamage_p1.cpp 520ffc 6de864
 recon/program/code/simGuiHudDamage_p2.cpp 522b68
 recon/program/code/simGuiHudTarget.cpp 523438 6dea20
 recon/program/code/simGuiHudScoreBoard.cpp 528640 6df850
+recon/program/code/flyer_p5a.cpp 43b194
+recon/program/code/flyer_p6a.cpp 43ff3c
+recon/program/code/flyer_p6c.cpp 44006c
+recon/program/code/flyer_p3d.cpp 439330
+recon/program/code/flyer_p2c.cpp 4386cc
+recon/program/code/flyer_p2b.cpp 4381b4
+recon/program/code/flyer_p3a.cpp 4391a8
+recon/program/code/flyer_p3c.cpp 4391c8
+recon/program/code/flyer_p4c.cpp 43ab60
+recon/program/code/flyer_p4a.cpp 4420ac
+recon/program/code/weaponArray_p3.cpp 49797c
+recon/program/code/weaponArray_p4.cpp 498360
+recon/program/code/weaponArray_p6.cpp 495c58
+recon/program/code/weaponArray_p9.cpp 498618
+recon/program/code/weaponArray_p10.cpp 498914
+recon/program/code/weaponArray_p11.cpp 498b54
+recon/program/code/simGuiTicker_p2.cpp 4def94
+recon/program/code/simGuiTicker_p3.cpp 4df7f4 6d7068
+recon/program/code/simGuiTicker_p4.cpp 4e0338
+recon/program/code/simGuiTicker_p6.cpp 4df370
+recon/program/code/simGuiTicker_p7.cpp 4dfbc8
+recon/program/code/simCameraEasy_p2.cpp 409430
+recon/program/code/simCameraEasy_p3.cpp 409878
+recon/program/code/simCameraEasy_p5.cpp 40b26c
+recon/program/code/simCameraEasy_p6.cpp 40b4c4
+recon/program/code/simCameraEasy_p4.cpp 409e84
+recon/program/code/simCameraEasy_p1.cpp 40898c
+recon/program/code/simGuiHudIntDamage_p1.cpp 524c48 6ded90
+recon/program/code/simGuiHudIntDamage_p2.cpp 525a68

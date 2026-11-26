@@ -5027,3 +5027,26 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   statics 0x6df110/0x6df1a0, a second `.sae .dtb .dtf` at 0x6df1ab; HudTimerEvent pack/unpack belong to it), 17/20 exact. Both whole files wait on
   register allocation (blockers.csv: addLine, processEvent, PopUp onAdd, hudSlot65; Timer onAdd, showText). Header: Chat slot 36 findHitControl
   0x525308 (bare ret; body `return this` a GUESS). W-033 HudTimerSlotInit. C12 (hoisted local) fixed argument order in hudSlot65's first statement.
+- flyer 2026-11-26: Flyer class run (parallel): tail persistence parts and the FlyerTrack helper object at +0xce4 matched in small parts;
+  setVehicleType (0x4421d4, 1092 B) at 70% blocks the 2.3 KB tail part because its id tables own the data.
+- weaparr 2026-11-26: Weapon parts p3 (processQuery), p4 (tag and id lookups via Vector weaponDefs), p6 (getTotalCost/Mass: int i before p,
+  for(;;i++,p++)), p9 (trigger/forceTrigger: int eid local, Sfx::Manager inlines), p10 (fire), p11 (fireProjectile) exact; findings N1-N7 in the
+  report
+- ticker 2026-11-26: GuiTickerControl (0x4dee88-0x4dfb6c) and GuiTitleWin (0x4dfb6c-0x4e081c) are two 1999 files; parts p2 p3 p4 p6 p7 exact;
+  ctor/dtor exact but class-bound; onWake 98.9%, renderFrame/renderSmall/renderLarge/loadBitmaps at stop rule
+- camEasy 2026-11-26: SimCameraEasy class run: parts p1-p6 (14 functions exact) in work/camEasy/swaps.txt; draft rest in
+  recon/program/code/simCameraEasy.cpp; see recon/notes/reports/camEasy_2026-11-26.md
+- intdmg 2026-11-26: Chat+PopUp file bounds 0x524514-0x525ab0 (helper-set copy at head, PopUp empties + thunks at tail); new parts
+  simGuiHudIntDamage_p1 (onPreRender, data 0x6ded90) and _p2 (empty slots 64/66, 0x525a68); ALL CHECKS PASSED, 677 swaps.
+  addLine/processEvent/hudSlot65 at stop rule, PopUp onAdd functional.
+- actev 2026-11-26: simAction.cpp back-ported from Tribes, 35 functions exact, whole file 0x58a128 (_DATA 0x6ecfa4); retail lacks add/removeMakeEvent
+  and the modifier retry loop in onSimInputEvent
+- textedit 2026-11-26: GuiTextEdit/GuiTextList file 0x4e269c-0x4e3b9b: 35 functions exact in 8 parts, 3 DIFF drafts; blocked by placeholder class
+  names in swapped callers
+- ircconn 2026-11-26: ircconn class run: three GUI files written (Connect 4 fns, Help 4 fns, ActiveTextFormat 8 fns, all exact/functional), ServerList
+  draft 8 fns; gate blocked on communal pin @$xt$20SimGui@GuiTextFormat 4c2c48
+- 2026-11-26 (64th session) parallel class runs (workflow starsiege-classruns, 8 sonnet matchers, 47.6 min, 1.95 M subagent tokens, 975 tool uses):
+  5 runs proven (flyer 10, weaparr 6, ticker 5, camEasy 6, intdmg 2 lines; 29 lines, one gate PASS 704 files 54.896%); actev's whole simAction.cpp
+  swapped after the lead renamed the placeholder soundAnimRegister/Unregister to SimActionHandler::push/pop in 5 callers + 2 headers
+  (placeholder_names.csv) and replaced twin SimActionHandler_g_58b0a8: 55.123% ALL CHECKS PASSED. Unproven: textedit (placeholder class names
+  in callers), ircconn (communal pin), ticker p8 (twin name). Args: recon/notes/classruns_2026-11-26_args.json.
