@@ -5020,3 +5020,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   chunks with a 16-bit length. Now read so (`major < 5`). Gate: 91 of 91 files at the header's sizes, 224 byte-identical with copies held from
   other sources; Action Pack IS5 cabinet byte-identical before and after (757); header-only ATR2/Aug 26 cabinets unchanged. Contents: a
   Starsiege demo, its `Starsiege.exe` = the held Jul 21 1998 build (`Starsiege_0147_19980721.exe`): no new build. Note N-018.
+- **hudchat (one matcher agent; lead re-checked: check_state --full ALL CHECKS PASSED, 675 files, 54.637%):** SelectPopUp slot 62 0x525718 and
+  onRender 0x525780 exact (lr/b Point2I locals), added to the swapped `simGuiHud2_p1.cpp` (4/4). File bounds from _DATA: Chat+SelectPopUp text
+  0x5246b8-0x525ab8, data 0x6ded90-0x6df10c (one `.sae .dtb .dtf`, then the two vtables; merged into `simGuiHudChat.cpp`, port_file places
+  _DATA 6ded90; two separate thunk emission points may mean two TUs, untested); Timer text 0x525ab8-0x526c9c, data 0x6df10c (TaggedClass
+  statics 0x6df110/0x6df1a0, a second `.sae .dtb .dtf` at 0x6df1ab; HudTimerEvent pack/unpack belong to it), 17/20 exact. Both whole files wait on
+  register allocation (blockers.csv: addLine, processEvent, PopUp onAdd, hudSlot65; Timer onAdd, showText). Header: Chat slot 36 findHitControl
+  0x525308 (bare ret; body `return this` a GUESS). W-033 HudTimerSlotInit. C12 (hoisted local) fixed argument order in hudSlot65's first statement.
