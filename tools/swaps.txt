@@ -394,7 +394,6 @@ recon/program/code/simGuiHudChat_p1.cpp 524834
 recon/program/code/simGuiHudChat_p2.cpp 5251dc
 recon/program/code/simGuiHudChat_p3.cpp 524d04
 recon/program/code/simGuiHudCommand_p1.cpp 527748
-recon/program/code/simGuiHudScoreBoard_p1.cpp 5286a8
 recon/program/code/simGuiHudTimerEvent.cpp 5269b0
 recon/program/code/simGuiHudTimer_p1.cpp 525ec8
 recon/program/code/simGuiHudTimer_p2.cpp 526428
@@ -693,3 +692,4 @@ recon/program/code/simGuiHudWeapDisp_p1.cpp 51fc10
 recon/program/code/simGuiHudDamage_p1.cpp 520ffc 6de864
 recon/program/code/simGuiHudDamage_p2.cpp 522b68
 recon/program/code/simGuiHudTarget.cpp 523438 6dea20
+recon/program/code/simGuiHudScoreBoard.cpp 528640 6df850

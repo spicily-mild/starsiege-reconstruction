@@ -5006,3 +5006,13 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - HudMtrTarget whole file simGuiHudTarget.cpp 0x523438 swapped (11/11 exact), replacing simGuiHudTarget_p1/p2 and simGuiHud_p6:
   675 files, 54.601%, ALL CHECKS PASSED. The other HUD ctors (Damage, Radar, Shields, AimRet, WeapDisp, IntDamage, ...) no longer wait on
   the vtable; each waits only on its own DIFF functions (blockers.csv).
+
+## 2026-11-26 (62nd session)
+- HudDlgScoreBoard whole file simGuiHudScoreBoard.cpp 0x528640 / _DATA 0x6df850 swapped (ctor 0x528640 newly written, onAdd, slot 65; replaces
+  simGuiHudScoreBoard_p1): 675 files, 54.617%, ALL CHECKS PASSED. Three things it needed: (1) HudTitleSet's width/height is a Point2I (ctor sets
+  the pair by pointer; placeholder_names.csv row); (2) the file includes grdBlock.h and grdFile.h: retail's _DATA opens `.sae .dtb .dtf simCanvas`
+  (default-argument literals, as FearDynamicDataPlugin); (3) simGuiHud2.h declares the overrides of retail's HudSimpleText vtable 0x6dd61c (slots
+  0,1,11,12,30,40,65 and onMouseEnter 0x50cbac appended as slot 66) and of HudTitleWin 0x6dcbe4 (0,1,11,12,30,40,44,62 + ctor 0x50ad94). Without (3)
+  the relink gave HudBaseCtrl's names to HudTitleWin's bodies (0x50b1c4..0x50b2c4) and moved the twin files ActiveCtrl_50c780/TextEdit_50c8bc:
+  -92/-192 B. Lesson: before a whole file, diff the retail vtables of every base (slot by slot) against the header, not only the class's own count.
+
