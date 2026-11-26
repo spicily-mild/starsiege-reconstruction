@@ -468,7 +468,7 @@ void InputConfigDelegate::showPage(short p)
          {
             InputConfig::ActionMapType *type = InputConfig::Plugin::findMapType(list->getMapName());
             for (int i = 0; i < type->allowed.size(); i++)
-               combo->addEntryTag(type->allowed[i]);
+               combo->addEntry(type->allowed[i]);
             combo->sort();
             combo->setSelected(0);
          }

@@ -42,10 +42,8 @@
 #include "guiIRCView.h"
 #include "simGuiHelpCtrl.h"
 
-struct TextList_g                                                // the text list's real (twin) name: findEntry 0x4e3280 is swapped elsewhere
-{
-   int findEntry(const char *text);                              // 0x4e3280
-};
+// was TextList_g (stand-in, 2026-11-26): findEntry 0x4e3280 is SimGui::GuiTextList::findEntry (declared in guiIRCListBox.h)
+typedef SimGui::GuiTextList TextList_g;
 
 namespace SimGui
 {
@@ -65,8 +63,7 @@ class IRCList_dc : public GuiIRCListBox                          // the two list
 public:
    void clearRows();                                             // 0x4c4fb0 (clears the text list and the three icon vectors)
    void addRow(const char *text, Int32 icon1, Int32 icon2, UInt32 flags);   // 0x4c4f28
-   void setSelected(int row);                                    // 0x4e3838
-   const char *getSelectedText();                                // 0x4e388c
+   // was: setSelected 0x4e3838 / getSelectedText 0x4e388c declared here (stand-in IRCList_dc); now inherited from SimGui::GuiTextList
    void setIconColumns(int n);                                   // 0x4c4b6c (8 B: iconColumns = n)
 };
 

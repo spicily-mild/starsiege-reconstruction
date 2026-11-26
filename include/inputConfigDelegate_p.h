@@ -56,19 +56,9 @@ public:
 };
 
 // ---- placeholders for controls whose retail code is in other files (names GUESSES; twin-swapped members keep their real names)
-struct TextList_g
-{
-   int findEntry(const char *text);        // 0x4e3280 (swapped twin)
-   void clear();                           // 0x4e3260
-   int getNumEntries();                    // 0x4e3504
-   void addEntry(const char *text);        // 0x4e36b0
-   void addEntryTag(int tag);              // 0x4e3630 (GUESS 0.3)
-   void sort();                            // 0x4e32c0 (GUESS 0.3)
-   void setSelected(int index);            // 0x4e3838
-   int getSelected();                      // 0x4e3884 (GUESS 0.3)
-   const char *getSelectedText();          // 0x4e388c
-   int getSelectedTag();                   // 0x4e38c4 (GUESS 0.3)
-};
+// was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList (declared below with these members)
+namespace SimGui { class GuiTextList; };
+typedef SimGui::GuiTextList TextList_g;
 namespace SimGui
 {
 class GuiComboBox
@@ -96,7 +86,20 @@ public:
    void setLook(int look);                             // 0x4d8878 (GUESS 0.2)
    int getTextWidth();                                 // 0x4d87d0 (GUESS 0.3)
 };
-class GuiTextList : public SimpleText { };             // RTTI 0x4c56fc, 768 B
+class GuiTextList : public SimpleText              // RTTI 0x4c56fc, 768 B (members of the stand-in TextList_g moved here)
+{
+public:
+   int findEntry(const char *text);        // 0x4e3280 (swapped twin)
+   void clear();                           // 0x4e3260
+   int getNumEntries();                    // 0x4e3504
+   void addEntry(const char *text);        // 0x4e36b0
+   void addEntry(int tag);                 // 0x4e3630 (GUESS 0.3; was addEntryTag)
+   void sort();                            // 0x4e32c0 (GUESS 0.3)
+   void setSelected(int index);            // 0x4e3838
+   int getSelectedIndex();                 // 0x4e3884 (GUESS 0.3; was getSelected)
+   const char *getSelectedText();          // 0x4e388c
+   int getSelectedTag();                   // 0x4e38c4 (GUESS 0.3)
+};
 class GuiTextEdit : public TextEdit { };               // RTTI 0x4bdd44, 1116 B
 class GuiTextWrap : public TextWrap { };               // RTTI 0x4c94a8, 540 B
 };

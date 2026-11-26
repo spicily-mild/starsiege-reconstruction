@@ -6,7 +6,8 @@
 int __cdecl stricmp(const char *, const char *);   // C runtime
 
 struct TLEntry_g { int stdTag; char *text; void *data; };
-struct TextList_g
+namespace SimGui {
+struct GuiTextList   // was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList
 {
    char _pad3[0x2ec];
    TLEntry_g *textList;   // +0x2ec
@@ -15,7 +16,7 @@ struct TextList_g
 };
 
 // 0x4e3280
-int TextList_g::findEntry(const char *text)
+int GuiTextList::findEntry(const char *text)
 {
    for (int i = 0; i < getNumEntries(); i++)
    {
@@ -24,3 +25,5 @@ int TextList_g::findEntry(const char *text)
    }
    return -1;
 }
+
+} // namespace SimGui

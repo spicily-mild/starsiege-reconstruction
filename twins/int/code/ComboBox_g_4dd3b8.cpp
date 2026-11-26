@@ -6,7 +6,7 @@
 // getSelectedText is delinked (any name).
 #define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-struct TextList_g { const char *getSelectedText(); };
+namespace SimGui { struct GuiTextList { const char *getSelectedText(); }; }   // was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList
 struct ComboPopUp_g { char _pad0[0x1c4]; void *ac; };   // ac at +0x1c4
 namespace SimGui
 {
@@ -27,7 +27,7 @@ public:
 // 0x4dd3b8
 void GuiComboBox::updateFromArrayCtrl()
 {
-   setText(((TextList_g *)((ComboPopUp_g *)popUpCtrl)->ac)->getSelectedText());
+   setText(((GuiTextList *)((ComboPopUp_g *)popUpCtrl)->ac)->getSelectedText());
 }
 
 } // namespace SimGui

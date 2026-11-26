@@ -17,13 +17,14 @@ int _USERENTRY compareEntries_guess(const void *a, const void *b)
 }
 
 // 0x4e2cac
-struct TextList2_g
+namespace SimGui {
+struct GuiTextList   // was TextList2_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList
 {
    char _pad[0x44];
    SimManager *manager;
    TLEntry_g createEntry(int stdTag, const char *text);
 };
-TLEntry_g TextList2_g::createEntry(int stdTag, const char *text)
+TLEntry_g GuiTextList::createEntry(int stdTag, const char *text)
 {
    TLEntry_g entry;
 
@@ -47,3 +48,5 @@ TLEntry_g TextList2_g::createEntry(int stdTag, const char *text)
    entry.data = NULL;
    return entry;
 }
+
+} // namespace SimGui

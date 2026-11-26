@@ -56,7 +56,7 @@ void GuiIRCConnectControl::onWake()
       Console->setIntVariable("$IRC::ServerPort", atoi(SimTagDictionary::getString(manager, 0x20018)));
    sprintf(buf, "%s:%d", Console->getVariable("$IRC::Server"), Console->getIntVariable("$IRC::ServerPort", 0));
    combo->getArrayCtrl()->setSelected(combo->getArrayCtrl()->findEntry(buf));
-   if (combo->getArrayCtrl()->getSelected() != -1)
+   if (combo->getArrayCtrl()->getSelectedIndex() != -1)
       combo->setText(buf);
 }
 

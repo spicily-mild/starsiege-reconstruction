@@ -22,7 +22,16 @@ namespace SimGui
 class GuiTextFormat : public TextFormat
 {
 public:
-   virtual ~GuiTextFormat() {}                                // 0x4c2ca8 (slot 7), inline: emitted as a communal after the thunks
+   // ~GuiTextFormat: not declared (implicit virtual destructor 0x4c2ca8, slot 7, a communal after the thunks: retail stores no vptr, as
+   // Borland's compiler-generated destructors; an explicit `virtual ~GuiTextFormat() {}` stores two)
+   Persistent::Base::Error read(StreamIO &sio, int a, int b);    // slot 0, 0x50023c (another file; signature as Tribes SimGuiTextFormat.h)
+   Persistent::Base::Error write(StreamIO &sio, int a, int b);   // slot 1, 0x5000e4 (another file)
+   virtual int getHeight(void) { return mHeight + 2; }        // slot 62, 0x4c2bf4: GuiTextFormat's (retail vtables 0x6ce364 and 0x6ce210 both hold it), inline: a
+                                                              // communal after the type descriptor 0x4c2b8c (retail order); the Tribes FGIRCActiveTextFormat .cpp has no getHeight
+   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4fff3c (another file; without it the delinker names 0x4fff3c TextFormat::onRender)
+   void inspectRead(Inspect *insp);                           // slot 11, 0x50001c (another file; signature as Tribes ActiveCtrl). GuiTextFormat's own slots
+                                                              // (retail vtable 0x6ce364 vs TextFormat's 0x6f6160): 0 1, 5 (DECLARE_PERSISTENT), 7, 11, 12, 30, 62
+   void inspectWrite(Inspect *insp);                          // slot 12, 0x500084 (another file)
    DECLARE_PERSISTENT(GuiTextFormat);                         // getClass / TaggedClass: another file's tail
 };
 
@@ -39,7 +48,6 @@ public:
    void setStateOver(bool fStateOver);                        // 0x4c2994
    virtual void onMouseDown(const Event &event);              // 0x4c299c (slot 54)
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // 0x4c29c8 (slot 30)
-   virtual int getHeight(void);                               // 0x4c2bf4 (slot 62)
    DECLARE_PERSISTENT(GuiIRCActiveTextFormat);                // getClass / TaggedClass: another file's tail
 };
 
@@ -127,12 +135,6 @@ void GuiIRCActiveTextFormat::onRender(GFXSurface *sfc, Point2I offset, const Box
          sfc->drawBitmap2d(mBitmaps[j].bmp, &bmpOffset);
       }
    }
-}
-
-// 0x4c2bf4 (slot 62)
-int GuiIRCActiveTextFormat::getHeight(void)
-{
-   return mHeight + 2;
 }
 
 };

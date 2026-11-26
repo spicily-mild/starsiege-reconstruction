@@ -17,15 +17,21 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-struct TextList_g
+// was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList (RTTI 0x4c56fc; simGuiTextEdit_p0a..p7 define these members)
+namespace SimGui
 {
+class GuiTextList
+{
+public:
    int findEntry(const char *text);        // 0x4e3280 (swapped twin)
    void clear();                           // 0x4e3260
    int getNumEntries();                    // 0x4e3504
    void addEntry(const char *text);        // 0x4e36b0
    void setSelected(int index);            // 0x4e3838
-   int getSelected();                      // 0x4e3884 (GUESS name 0.3: returns the selected row, -1 = none)
+   int getSelectedIndex();                 // 0x4e3884 (GUESS name 0.3: returns the selected row, -1 = none; was getSelected)
 };
+};
+typedef SimGui::GuiTextList TextList_g;    // was the stand-in struct TextList_g
 
 #define IC_V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();

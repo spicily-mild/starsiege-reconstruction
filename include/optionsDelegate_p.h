@@ -35,8 +35,12 @@
 
 // ---- placeholders for classes whose retail code is in other files (names GUESSES). Only the twin-swapped members must keep the twin's
 // real names (TextList_g::findEntry 0x4e3280, ComboBox_g::updateFromArrayCtrl 0x4dd3b8, recon/twins/int/code).
-struct TextList_g
+// was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList (RTTI 0x4c56fc; simGuiTextEdit_p0a..p7 define these members)
+namespace SimGui
 {
+class GuiTextList
+{
+public:
    int findEntry(const char *text);        // 0x4e3280 (swapped twin)
    void clear();                           // 0x4e3260
    int getNumEntries();                    // 0x4e3504
@@ -44,6 +48,8 @@ struct TextList_g
    void setSelected(int index);            // 0x4e3838
    const char *getSelectedText();          // 0x4e388c
 };
+};
+typedef SimGui::GuiTextList TextList_g;    // was the stand-in struct TextList_g
 namespace SimGui
 {
 class GuiComboBox

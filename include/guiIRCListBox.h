@@ -85,13 +85,22 @@ public:
    virtual void onMouseDown(const Event &event);  // slot 54, 0x4e2de8
    virtual void onKeyDown(const Event &event);    // slot 59, 0x4e2fb0
    virtual bool becomeFirstResponder();           // slot 61, 0x4e3984
-   virtual void vfunc_68();                       // slot 66, 0x4e2d84 (GUESS name: the 1.004 slot number)
+   virtual void vfunc_68(Entry &entry);           // slot 66, 0x4e2d84 (GUESS name: the 1.004 slot number; was vfunc_68() without the argument, retail frees entry.text: textedit run 2026-11-26)
    virtual void vfunc_69();                       // slot 67, 0x4e2f90 (GUESS name)
    void inspectRead(Inspect *insp);               // slot 11, 0x4e3440
    void inspectWrite(Inspect *insp);              // slot 12, 0x4e33e8
    DECLARE_PERSISTENT(GuiTextList);
    Persistent::Base::Error write( StreamIO &sio, int, int );   // slot 1, 0x4e32f4
    Persistent::Base::Error read( StreamIO &sio, int, int );    // slot 0, 0x4e3350
+
+   // non-virtual members, defined by simGuiTextEdit_p0a..p7 (same names as guiTextEdit_p.h; added 2026-11-26 for the callers that used stand-in classes)
+   int findEntry(const char *text);                   // 0x4e3280 (swapped twin)
+   void clear();                                      // 0x4e3260
+   int getNumEntries();                               // 0x4e3504
+   void addEntry(const char *text);                   // 0x4e36b0
+   void setSelected(int index);                       // 0x4e3838
+   int getSelectedIndex();                            // 0x4e3884
+   const char *getSelectedText();                     // 0x4e388c
 };
 
 class GuiIRCListBox : public GuiTextList
