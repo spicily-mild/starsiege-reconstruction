@@ -9,4 +9,19 @@ namespace TS { class SceneLighting; class Light; }
 extern TS::SceneLighting *hudLights;    // 0x6de864
 extern TS::Light *hudLight;             // 0x6de868
 
+// The query of type 0x494 as renderShape 0x521794 sends it (retail stack frame: +0 type, +8 byte, +0x10 and +0x14 zeroed, +0x18 and +0x1c are
+// the answer: the target's shape instance and the thread playing on it). The same type 0x494 is AimQuery494 in simGuiHudAimRet.h, which
+// reads the +0x18 member as a box record and +0x1c as a matrix: a union in truth. Names GUESSES (0.2).
+#include "esShapeInstance.h"
+struct DamageShapeQuery : public SimQuery
+{
+   int d04;                           // +4 (not written by the sender)
+   unsigned char flag08;              // +8
+   int pad0c;
+   int d10, d14;                      // +0x10, +0x14
+   ESShapeInstance *shape;            // +0x18 (answer)
+   TSShapeInstance::Thread *thread;   // +0x1c (answer)
+   DamageShapeQuery() { type = 0x494; flag08 = 0; d10 = 0; d14 = 0; }
+};
+
 #endif

@@ -1,0 +1,9 @@
+@@ old
+   resourceSets[0].size.set(resourceSets[0].res1->getWidth() + 2,
+      ((resourceSets[0].res0->fi.fontHeight * resourceSets[0].res0->fi.scale.y) >> 16) + (resourceSets[0].res1->getHeight() + dc[0].b.y) + 2);
+@@ A
+   resourceSets[0].size.set(resourceSets[0].res1->getWidth() + 2,
+      resourceSets[0].res0->getHeight() + resourceSets[0].res1->getHeight() + dc[0].b.y + 2);
+@@ B
+   resourceSets[0].size.set(resourceSets[0].res1->getWidth() + 2,
+      resourceSets[0].res0->getHeight() + (resourceSets[0].res1->getHeight() + dc[0].b.y) + 2);

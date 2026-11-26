@@ -87,7 +87,7 @@ void HudMtrDamage::hudSlot69()
       dmgFlag2d0 = true;
    else
       dmgFlag2d0 = false;
-   dmgInt2d4 = mtrInt230;
+   dmgAngle = mtrAngle230;
    if (mtrState & 2)
       dmgFlag2d8 = true;
    else
@@ -100,7 +100,7 @@ void HudMtrDamage::hudSlot70()
    memset(&mtrState, 0, 0x14);
    if (dmgFlag2d0)
       mtrState |= 1;
-   mtrInt230 = dmgInt2d4;
+   mtrAngle230 = dmgAngle;
    if (dmgFlag2d8)
       mtrState |= 2;
    HudMtrCtrl::hudSlot70();

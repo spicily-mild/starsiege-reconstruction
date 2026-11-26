@@ -122,7 +122,7 @@ HudMtrDamage::HudMtrDamage()
    dmgFlag2d0 = true;
    dmgFlag2d8 = true;
    dmgDirty = true;
-   dmgInt2d4 = 0;
+   dmgAngle = 0;
    dmgTag = 0x1fc06;
    dmgName = 0;
    dmgPending = false;
@@ -308,7 +308,7 @@ void HudMtrDamage::hudSlot69()
       dmgFlag2d0 = true;
    else
       dmgFlag2d0 = false;
-   dmgInt2d4 = mtrInt230;
+   dmgAngle = mtrAngle230;
    if (mtrState & 2)
       dmgFlag2d8 = true;
    else
@@ -321,7 +321,7 @@ void HudMtrDamage::hudSlot70()
    memset(&mtrState, 0, 0x14);
    if (dmgFlag2d0)
       mtrState |= 1;
-   mtrInt230 = dmgInt2d4;
+   mtrAngle230 = dmgAngle;
    if (dmgFlag2d8)
       mtrState |= 2;
    HudMtrCtrl::hudSlot70();
@@ -444,7 +444,7 @@ void HudMtrTarget::hudSlot69()
 {
    HudMtrDamage::hudSlot69();
    dmgFlag2d0 = (mtrState & 1) != 0;
-   dmgInt2d4 = mtrInt230;
+   dmgAngle = mtrAngle230;
    dmgFlag2d8 = (mtrState & 2) != 0;
    tgtFlag310 = (mtrState & 4) != 0;
    if (tgtFlag310)
@@ -457,7 +457,7 @@ void HudMtrTarget::hudSlot70()
    memset(&mtrState, 0, 0x14);
    if (dmgFlag2d0)
       mtrState |= 1;
-   mtrInt230 = dmgInt2d4;
+   mtrAngle230 = dmgAngle;
    if (dmgFlag2d8)
       mtrState |= 2;
    if (tgtFlag310)

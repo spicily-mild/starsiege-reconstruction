@@ -1,0 +1,14 @@
+@@ old
+         int state, seq, trans, fwd, bwd;
+         RealF scale, pos;
+@@ A
+         int bwd;
+         RealF scale, pos;
+         int seq, trans, fwd, state;
+@@ B
+         RealF scale, pos;
+         int state, seq, trans, fwd, bwd;
+@@ C
+         int bwd, fwd, trans, seq;
+         RealF pos, scale;
+         int state;
