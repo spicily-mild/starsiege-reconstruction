@@ -46,6 +46,7 @@ description: End-of-session routine for the Starsiege project - verify the commi
    separately. Never commit `tools/swaps.txt` unless step 1 passed with it. Commit messages state the verified figure.
    Then `sh tools/backup_repos.sh` (git bundles of both repos in `/mnt/c/starsiege_backup/reconstruction/`, outside the WSL disk image;
    last 10 kept, each with a `.sha256`; it warns if the previous bundle changed).
+Names learned at another build's (1.004) address, with no retail address yet, are listed by `python3 -I scripts/names_without_retail.py`; `session_start.py` prints the count.
 6a. **Exchange** (since 2026-11-19, `docs/COLLABORATION.md`): if a session changed an exported table or tool, rerun
    `python3 -I scripts/export_for_agents.py /mnt/c/starsiege_exchange/from_reconstruction`; then
    `python3 -I scripts/exchange_check.py /mnt/c/starsiege_exchange --me reconstruction` must end `RESULT: OK`. STATUS holds no list of requests (the checker and `session_start.py` print them, by addressee): note only

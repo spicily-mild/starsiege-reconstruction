@@ -23,6 +23,7 @@ print('== the others hold an older copy of ours (held_twice.py; tell them in a n
 print('\n'.join('  ' + re.sub(r'\s+', ' ', l)[:150] for l in ht[:8]))
 print('== next targets (Tribes back-ports)'); nt = run('python3', '-I', 'scripts/next_targets.py').splitlines(); cut = next((i for i, l in enumerate(nt) if l.startswith('-- by split_map')), len(nt)); print('\n'.join('  ' + l[:120] for l in nt[:6] + nt[cut:cut + 7]))
 print('== work lists audit (scripts/work_coverage.py):'); print('  ' + run('python3', '-I', 'scripts/work_coverage.py', '--line'))
+print('== names known only at another build\'s address (scripts/names_without_retail.py):'); print('  ' + run('python3', '-I', 'scripts/names_without_retail.py', '--line'))
 print('== Starsiege-only queue'); print('\n'.join('  ' + l[:120] for l in run('python3', '-I', 'scripts/class_queue.py', '--top', '5').splitlines()))
 m = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*(?:Decisions in force|Owner reminders)', st, re.S)
 print('== pending owner questions')      # one line per question (the list in STATUS holds open ones only), 230 characters each

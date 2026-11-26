@@ -5131,3 +5131,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (2) "NetStats" (47 functions): 45 of them (3,400 B, 0x40246c-0x4031b4) are the communal instances and type descriptors the main-program
   object lays out, 2 its static ctor/dtor: relabelled, and the range added to the main-program row of class_runs.csv, so the default
   queue no longer lists it. RELABEL entries can now split (rows outside the range keep the class). Queue 520,312 B, worked 603,632 B.
+- 2026-11-26 (68th; owner: "Add a check for names discovered from other builds ... for after handoff"): scripts/names_without_retail.py
+  (written by one sonnet agent, 63k tokens; re-run and extended by the lead): names held only at a 1.004 address (code_analysis_names_retail,
+  definition_ctors_retail, script_callbacks_retail, ctor_dtor_renames), each with a retail address from the pair table or proposed from the
+  two neighbouring pairs' delta; a proposal whose retail function has ANOTHER name is marked. Gate (leave-one-out on the 7,117 pairs):
+  agree 6,459 of 6,481 right (99.7%), one-neighbour 430 of 438; on 169 code_analysis rows with a retail address: 149 of 151, 11 of 11.
+  It writes no table. session_start.py prints its count line; one sentence in the handoff skill; HARNESS bullet. maneuverName -> 0x42d078 (agree).

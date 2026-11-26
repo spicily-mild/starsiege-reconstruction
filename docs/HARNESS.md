@@ -307,6 +307,12 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   segment too (g00 kept for its data, its 272 B `_TEXT` gone, code -272). The next delinked part with bytes now references g00's code
   anchor (`SS_NO_G0REF=1` turns that off), and the dropped-object check looks up each delinked part's anchors per segment in `x.map`
   (scored: names `g00.obj _TEXT (anc_401108)` with the switch, silent without it on 757 swaps).
+- `scripts/names_without_retail.py` (2026-11-26): names held only at a 1.004 address (code_analysis, definition_ctors, script_callbacks,
+  ctor_dtor_renames) with a retail address proposed from the neighbour pairs of function_names_retail.csv; never writes; `--line` in session_start.
+  Gate (leave-one-out, round 1): 7117 pairs, agree 6481 proposals 99.7% right, one-neighbour 438 98.2%; 169 code_analysis rows: agree 151 98.7%, one-neighbour 11 of 11.
+  Added by the lead the same day: verdict `paired` (the pair table knows the retail function, the name is not on it), the note
+  "retail function HAS the name X" when the target is named otherwise (16 of 79 targets: the proposal or a name is wrong), and rows whose
+  target carries the same name under its namespace are dropped as filled (6). `session_start.py` prints the `--line` count.
 - `scripts/script_index.py` (2026-11-26): `[venv]` at the end of a TOOL_INDEX line = the tool imports capstone at module level (itself or
   through our modules): `.venv/bin/python -I`. 30 tools; scored 12 of 12 against what the session ran.
 - `scripts/addr_comment_lint.py` (2026-11-21, cheap item): the `// 0xADDR` comment above each function of a swapped recon file against

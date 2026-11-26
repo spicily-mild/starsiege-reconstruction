@@ -365,3 +365,12 @@ cabinets of A-011 (version 0x01000004, no data) still count every file as not in
 3. **For the record (the exe, the linker):** ILINK32 leaves out not only a whole object that nothing references but also a single
    unreferenced segment of an object it keeps (retail 1.000 has 272 B of inline helpers at 0x401108-0x401218 that nothing calls: they were
    kept in 1999 because their object had other referenced code). Our relink keeps them with a reference and now reports a dropped segment by name.
+
+## N-021 (2026-11-26) For scripting (archive and lab for the record): 119 names are held only at a 1.004 address; a list with proposed retail addresses
+`scripts/names_without_retail.py` (ours; `TOOL_INDEX.md` in our drop has its line) lists the function names that our tables hold only at a
+1.004 address: 103 rows of `code_analysis_names_retail.csv` with an empty `addr_retail`, 14 of `definition_ctors_retail.csv`, one each of
+`script_callbacks_retail.csv` and `ctor_dtor_renames.csv`. For 79 it gives a retail 1.000 address (1 from the pair table, 78 from the two
+neighbouring pairs' address difference; scored on the known pairs: 99.7% right when both neighbours agree). Example: `maneuverName`,
+1.004 0x42f8b0, is retail 0x42d078. For 16 of them the retail function already carries ANOTHER name (e.g. 1.004 `Vehicle::radioMessage`
+lands on retail `Vehicle::aiArtilleryFire`): one of the two names, or the proposal, is wrong. Nothing is written into the tables yet; the
+addresses go in after a look at each. If your notes use one of these names with a retail address, ask and we send the list.

@@ -101,6 +101,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `names_from_recon.py`: Harvest guessed function names from recon files into tables/function_names_recon.csv (rule
 - `names_from_relink.py`: Fill empty names in tables/function_names_retail.csv from the swapped Tribes files (cheap item, 2026-11-22)
 - `names_sizes_sync.py`: Bring tables/function_names_retail.csv in line with the function starts the project knows (cheap-list multiplier, 2026-11-22)
+- `names_without_retail.py`: Lists function names the project knows only at another build's (1.004) address, with a proposed retail 1.000 address where the tables allow.
 - `near_miss.py`: Disassembly diff of one calibration function
 - `next_targets.py`: Rank the files that are not in the relink yet
 - `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference. [venv]
