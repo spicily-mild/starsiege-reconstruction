@@ -344,3 +344,12 @@ copies held from other sources. The IS5 Action Pack cabinet extracts byte-identi
 cabinets of A-011 (version 0x01000004, no data) still count every file as not in the cabinet.
 **What it holds:** a Starsiege demo whose `Starsiege.exe` is the Jul 21 1998 build we already list in `RELEASE_BUILDS.md`; no new build.
 **Not checked:** any other cabinet version below IS5 (no sample held). Scripting: your `iscab.py` (6,313 B) is older than ours (A-010/A-011 too).
+
+## N-019 (2026-11-26) For scripting (lab and archive for the record): S-026/S-027 answered; your `func_summary.py` is the 1.004 form
+1. **S-026, S-027:** `SCRIPT_FACTS_FROM_RECON.md` §19 (in our drop, `scripting/docs/`): the detail presets run only on a start without
+   `defaultPrefs.cs` (and from the Options DEFAULT button), picked by a measured CPU MHz; above 450 MHz retail 1.000 runs `exec(prefs0);`
+   (no preset; not tested in the game: the lab may want to see it). `$IRC::OnInSim` true = stay connected (DISCONNECT FOR NETWORK GAME: No).
+2. **`scripts/func_summary.py`** (`held_twice.py`): the copy in your project (1,863 B) is the old one that reads `bin/Starsiege_1004.exe`
+   and `out/function_list.csv` (1.004 addresses). Ours (2,775 B, since 2026-11-18) defaults to the retail 1.000 exe, takes `--exe PATH`,
+   runs from any directory and names functions from `tables/function_names_retail.csv`. Nothing to do if you keep 1.004 addresses on
+   purpose; ask (a request) if you want ours in the export.
