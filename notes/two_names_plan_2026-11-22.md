@@ -21,7 +21,7 @@ Need a look first (not cheap):
    should call Damage::addProfile / removePart on the object they hold; needs the Weapon header's view of it.
 7. 0x645938: Random::getInt (Tribes files) vs RandomGen::getInt (esDamage.h, vehicle_m5.h): the class is Tribes `Random`; renaming the
    view collides if a TU also includes the Tribes header: check includes first.
-8. 0x46a71c: Vehicle::onDeleteNotify (retail name) vs VehicleBase::onDeleteNotify in the twin recon/twins/int/code/SelectionSet_43760c.cpp
+8. 0x46a71c: Vehicle::onDeleteNotify (retail name) vs VehicleBase::onDeleteNotify in the twin recon/twins/int/code/SelectionSet_43760c.cpp -- RESOLVED 2026-11-26 (69th): twin rewritten as Flyer::onDeleteNotify on flyer_p.h, calls Vehicle::onDeleteNotify.
    (SelectionSet : VehicleBase calls it): the twin's base view is a placeholder; check what SelectionSet's base really is.
 Not ours to fix in recon: names made by the delinker or by data (0x4e3504, 0x4e7718, 0x4e775c, 0x514290 `_g` names; 0x671af8
 stricmp/J11Trace; 0x7024d8 data), 0x46fca4-like Obj604 views in other files when they come up.

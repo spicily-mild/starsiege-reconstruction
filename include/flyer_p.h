@@ -53,7 +53,7 @@ public:
    char   flagC41;                       // +0xc41 (set to 1 by readRecordedControls; GUESS 0.2)
    char   padC42[0xce4 - 0xc42];
    FlyerTrack notifyCE4;                // +0xce4
-   char   padCE8[0xd68 - 0xce8];
+   char   padCE8[0xd68 - 0xce4 - sizeof(FlyerTrack)];   // was [0xd68 - 0xce8]: put flagD68 0x30 B too far (flyer run report 2026-11-26)
    char   flagD68;                       // +0xd68 (cleared by setVehicleType; GUESS 0.2)
    char   padD69[0xd74 - 0xd69];
    int podPart[4];            // +0xd74 (Damage parts found by id table 0x6b9704; 0 when the shape has none; GUESS 0.3)

@@ -1,4 +1,4 @@
-// Reconstruction (partial file; retail 1.000 0x440008-0x44006c: FlyerTrack::onDeleteNotify; the swapped twin SelectionSet_43760c calls this address as ObjectList::removeStable (name conflict, the lead renames)). Names are GUESSES (see flyer_p.h).
+// Reconstruction (partial file; retail 1.000 0x440008-0x44006c: FlyerTrack::onDeleteNotify; the swapped twin SelectionSet_43760c calls this address as ObjectList::removeStable (renamed there to Flyer::onDeleteNotify -> notifyCE4.onDeleteNotify, 2026-11-26)). Names are GUESSES (see flyer_p.h).
 #include "flyer_p.h"
 
 // 0x440008
