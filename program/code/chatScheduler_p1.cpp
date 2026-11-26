@@ -89,7 +89,7 @@ void sub_557824(ChatEvent *e, StreamIO *s)
 
 // 0x557958 (ChatEvent::readRecord, GUESS 0.3; script evidence: "recording sub 9"). Retail returns the stream status (Bool); the
 // declaration in playerPacketStream_p.h says void (its caller ignores the value; the mangled name has no return type).
-void sub_557958(ChatEvent *e, StreamIO *s)
+Bool sub_557958(ChatEvent *e, StreamIO *s)   // retail returns the status of the last read (eax); was void (2026-11-26)
 {
    s->read(&e->dest);
    s->read(&e->fromId);
@@ -110,7 +110,7 @@ void sub_557958(ChatEvent *e, StreamIO *s)
       s->read(&e->voiceId);
       ok = s->read(12, &e->pos);
    }
-   (void) ok;
+   return ok;
 }
 
 // 0x557a68

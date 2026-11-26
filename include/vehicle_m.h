@@ -5,23 +5,9 @@
 #include "vehicle_p.h"
 #include <simdebris.h>
 #include "simDamageEv.h"
-// retail RTTI ChatEvent (648 B, base SimEvent, vtable 0x6e8e60; the constructor 0x557654 is a real function): the fields are read off it and off 0x474d98 (veh6 GUESS 0.2)
-struct ChatEvent : public SimEvent
-{
-   int  senderId;            // +0x20
-   int  senderId2;           // +0x24
-   char team;                // +0x28
-   char pad29[3];
-   int  tag;                 // +0x2c (0x6f158 for the vehicle announcements)
-   int  msg;                 // +0x30
-   char name[0x41];          // +0x34
-   char text[0x201];         // +0x75
-   char pad276[6];           // +0x276
-   int  extra[3];            // +0x27c
-   ChatEvent();              // 0x557654
-};
-// the object with id 0x287 that queues chat events (retail RTTI ChatScheduler; 0x558f2c; GUESS 0.2)
-struct ChatScheduler : public SimObject { void sub_558f2c(ChatEvent *ev); };
+// ChatEvent / ChatScheduler / ChannelEvent: the real classes (layouts from their constructors) are in chatScheduler_p.h (2026-11-26).
+// was: stand-in views here (ChatEvent senderId/senderId2/team/msg/name/extra, ChannelEvent senderId/kind/flag28/flag29; tables/placeholder_names.csv)
+#include "chatScheduler_p.h"
 void sub_46704c(SimManager *m, int client, int tag, const char *text, int msg);   // 0x46704c (veh6 GUESS 0.2: sends a message id with a text to a client)
 // retail RTTI ESRegenEvent (36 B, base SimEvent, vtable 0x6c623c; pack/unpack 0x4836f0/0x4836c0 are in file C): tells a client that a part of the vehicle was regenerated (veh6 GUESS 0.3)
 class ESRegenEvent : public SimEvent
@@ -48,16 +34,6 @@ public:
 struct Obj9c8Target { char pad[0xc0]; float f0c0; };   // what Obj9c8::ref points to (veh6 GUESS 0.2: a float at +0xc0, the damage of the destruction blast)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (as staticShape_p.h)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (as staticShape_p.h)
-// retail RTTI ChannelEvent (44 B, base SimEvent, vtable 0x6e8e2c, type 0x46c; the constructor 0x557c34 is a real function; GUESS 0.2)
-struct ChannelEvent : public SimEvent
-{
-   int  senderId;            // +0x20
-   int  kind;                // +0x24
-   char flag28;              // +0x28 (set to 1 by the constructor)
-   char flag29;              // +0x29 (3)
-   char pad2a[2];
-   ChannelEvent();           // 0x557c34
-};
 struct ShakeObj { char pad00[0x50]; int mode50; Point3F v54; float f60; float f64; };   // what 0x45920c returns (veh6 GUESS 0.1: a camera/effect state object: +0x50 mode, +0x54 a vector, +0x60/+0x64 floats)
 ShakeObj *sub_45920c(SimManager *m);              // 0x45920c (veh6 GUESS 0.1)
 void sub_40741c(SimManager *m, int controlType, int tgt);   // 0x40741c (veh6 GUESS 0.1)

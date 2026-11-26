@@ -1,4 +1,4 @@
-// Reconstruction (private header of chatScheduler*.cpp; nothing else includes it). Not a 1999 header: where the 1999 source declared
+// Reconstruction (header of chatScheduler*.cpp; vehicle_m.h includes it for the Vehicle announcements, 2026-11-26). Not a 1999 header: where the 1999 source declared
 // these classes is unknown. Retail 1.000, Starsiege-only; every class name is verified by retail RTTI (ChatEvent 0x288 B, ChannelEvent 0x2c B,
 // ChatDispatcher 0x5c B, ChatScheduler 0x70 B); every member and method name below is a GUESS (confidence 0.2-0.4) read off the code.
 //
@@ -76,7 +76,7 @@ public:
    bool processEvent(const SimEvent *e);                       // slot 8, 0x55846c
    // 0x558490: the arguments are named by what actionCoordinator.h's callers pass (that header's declaration is the one the swapped
    // callers link against); in retail the sixth stack argument is a Point3F * and the fourth a wave name. p4/p5/p7/p8 see the cpp.
-   void say(int sender, int target, const char *text, int p4, int p5, float delay, int p7, int p8);
+   void say(int dest, int tag, const char *text, int wave, int soundTag, float delay, int voiceId, int pos);   // was (sender, target, text, p4, p5, delay, p7, p8); retail types: wave is a const char *, pos a Point3F * (chatsch 2026-11-26), kept int so the callers' mangled name stays
    void split(int dest, int fromId, BYTE kind, int tag, const char *text, const char *wave, int soundTag, int voiceId, Point3F *pos);   // 0x558760 (argument order read off the retail code)
    DECLARE_PERSISTENT(ChatDispatcher);
 };
@@ -115,7 +115,7 @@ public:
 
 // free functions of other files link under these names (swapped callers): see the cpp
 void sub_5589e0(ChatScheduler *s);                 // 0x5589e0
-void sub_557958(ChatEvent *e, StreamIO *s);        // 0x557958 (ChatEvent::readRecord)
+Bool sub_557958(ChatEvent *e, StreamIO *s);        // 0x557958 (ChatEvent::readRecord; returns the stream status)
 void sub_557824(ChatEvent *e, StreamIO *s);        // 0x557824 (ChatEvent::writeRecord)
 void censorString(char *text);                     // 0x5596a4
 

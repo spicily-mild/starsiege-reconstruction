@@ -85,7 +85,7 @@ class ChatDispatcher : public SimObject
 {
 public:
    // Borland __fastcall pushes the stack arguments left to right (Pascal order), so the first stack argument is the text. Parameter names GUESSES.
-   void say(int sender, int target, const char *text, int p4, int p5, float delay, int p7, int p8);   // 0x558490
+   void say(int dest, int tag, const char *text, int wave, int soundTag, float delay, int voiceId, int pos);   // was (sender, target, text, p4, p5, delay, p7, p8); retail types: wave is a const char *, pos a Point3F * (chatsch 2026-11-26), kept int so the callers' mangled name stays   // 0x558490
 };
 
 // The PlayerPacketStreamClient (object 0x27c; stand-in, only the fields this file reads: playerPacketStream_p.h has the whole class).

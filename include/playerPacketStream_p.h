@@ -43,7 +43,7 @@ struct RecordHost;
 
 // free helper functions of other (unswapped) files; the first argument is the object (this)
 extern void sub_5589e0(ChatScheduler *s);                                  // 0x5589e0 (called by onRemove when the chat scheduler 0x287 exists; GUESS 0.1)
-extern void sub_557958(ChatEvent *e, StreamIO *s);                         // 0x557958 (reads a recorded chat event; GUESS 0.3)
+extern Bool sub_557958(ChatEvent *e, StreamIO *s);                         // 0x557958 (reads a recorded chat event; GUESS 0.3)
 extern void sub_557824(ChatEvent *e, StreamIO *s);                         // 0x557824 (writes a chat event into the recording; GUESS 0.3)
 extern void sub_40682c(SimObject *cam, StreamIO *s);                       // 0x40682c (SimCameraOrbit: reads a recorded event; GUESS 0.3)
 extern void sub_409fdc(SimObject *cam, StreamIO *s);                       // 0x409fdc (SimCameraEasy: reads a recorded event; GUESS 0.3)

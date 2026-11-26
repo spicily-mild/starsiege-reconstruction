@@ -374,8 +374,8 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
             promoteLeader();
             executeVehicleScript(this, 3, &scr34c, idString, buf);
             ChannelEvent *ce = new ChannelEvent;
-            ce->senderId = id;
-            ce->kind = 1;
+            ce->channelId = id;
+            ce->command = 1;
             ce->flags |= 1;
             ce->flags |= 8;
             ce->address.set(0x286, 0x800);
@@ -431,14 +431,14 @@ void Vehicle::announce(int msg, const char *text)
       else
       {
          ChatEvent ev;
-         ev.senderId2 = ev.senderId = id;
-         ev.team = *(char *)&unk428;
+         ev.dest = ev.fromId = id;
+         ev.kind = *(char *)&unk428;
          ev.tag = 0x6f158;
          if (text)
             strcpy(ev.text, text);
          else
             ev.text[0] = 0;
-         ev.msg = msg;
+         ev.soundTag = msg;
          SimManager *m = manager;
          ChatScheduler *cs = (ChatScheduler *)m->findObject(0x287);
          if (cs)
