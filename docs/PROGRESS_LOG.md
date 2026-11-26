@@ -5181,3 +5181,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   definition_layouts.md was right).
 - weaponArray_p12 (Weapon::fireDelayed 0x498a70, 223 B) in: the "register allocation" block was only the free-function stand-in; as a
   member it is exact at once. p10 calls the member. 775 files, 56.174%, ALL CHECKS PASSED (the first gate failed: p10 still named the free function).
+- (cheap) TWO-NAMES 0x4670c0: vehicle_p.h's `sub_4670c0` renamed `findVehicleDefinition` (the name PlayerManager, esCSDelegate, hostDelegate
+  and guiServerInfo use) in 9 files; name_conflicts.py 16 TWO-NAMES (was 17; the Weapon.h renames added none). ALL CHECKS PASSED.
