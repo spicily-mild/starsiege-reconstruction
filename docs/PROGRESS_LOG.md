@@ -5201,3 +5201,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   verdict rule says so. Not yet in port_file.py / accept_run.py (a follow-up if a run is bitten again). Seen on the way: funcdiff shows
   `mov dword ptr [0], 0x3f800000` vs `[0x6f52d0]` as a difference in applyValue (a disp+imm fixup on one instruction, 98.5% for a
   function accept_run reads 100%): a normalisation gap, not code.
+- gcell 2026-11-26: GuiCellList (0x4e7134-0x4e791f) + GuiBmpList (0x4e7920-0x4e7fc7) class run: 22 written, 21 exact, onRender 0x4e75b4
+  DIFF at stop rule (-S 90.8%, register/frame); report recon/notes/reports/gcell_2026-11-26.md.
+  Lead (gcell accept): tools/swaps.txt lost the twin lines ArrayCtrl_g_4e71fc, SimSoundSource_g_4e77a0, GuiCellList_4e7d08 (the parts
+  cover them); 776 files, 56.416%, ALL CHECKS PASSED. Name guesses: 0x4bf000 drawFrame (0.3), GuiCellList method names (report).

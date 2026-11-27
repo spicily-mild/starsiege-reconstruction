@@ -300,9 +300,10 @@ recon/program/code/simGuiTextEdit_p4.cpp,simGuiTextEdit_p4.obj,0x4e3504,0x4e3984
 recon/twins/int/code/GuiTextList_4e3984.cpp,GuiTextList_4e3984.obj,0x4e3984,0x4e39a8,,,1
 recon/program/code/simGuiTextEdit_p5.cpp,simGuiTextEdit_p5.obj,0x4e39a8,0x4e3a64,,,1
 recon/twins/int/code/GuiAddrList_4e404c.cpp,GuiAddrList_4e404c.obj,0x4e404c,0x4e4070,,,1
-recon/twins/int/code/ArrayCtrl_g_4e71fc.cpp,ArrayCtrl_g_4e71fc.obj,0x4e71fc,0x4e721c,,,1
-recon/twins/int/code/SimSoundSource_g_4e77a0.cpp,SimSoundSource_g_4e77a0.obj,0x4e77a0,0x4e7808,,,1
-recon/twins/int/code/GuiCellList_4e7d08.cpp,GuiCellList_4e7d08.obj,0x4e7d08,0x4e7da0,,,1
+recon/program/code/guiCellList_p1.cpp,guiCellList_p1.obj,0x4e7198,0x4e75b4,,,1
+recon/program/code/guiCellList_p2.cpp,guiCellList_p2.obj,0x4e76a0,0x4e7718,,,1
+recon/program/code/guiCellList_p3.cpp,guiCellList_p3.obj,0x4e77a0,0x4e78d0,,,1
+recon/program/code/guiBmpList.cpp,guiBmpList.obj,0x4e7920,0x4e7fc8,0x6d8648,0x6d87b4,1
 recon/twins/int/code/GuiCompList_4e99d8.cpp,GuiCompList_4e99d8.obj,0x4e99d8,0x4e9a48,,,1
 recon/twins/int/code/GuiShapeView_g_4ed474.cpp,GuiShapeView_g_4ed474.obj,0x4ed474,0x4ed494,,,1
 recon/program/code/vehCustController_p1.cpp,vehCustController_p1.obj,0x4eea24,0x4eeb04,,,1

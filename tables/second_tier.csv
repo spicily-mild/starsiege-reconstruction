@@ -95,7 +95,6 @@ addr,size,source,file,symbol
 0x4e250c,51,twin,left2,BlockStream::BlockStream
 0x4e4500,117,twin,job06,GFXCDSSurface::GFXCDSSurface
 0x4e7718,65,twin,job03,BitmapBox_g::write
-0x4e795c,29,twin,job03,BitmapCtrl_g::onAdd
 0x4ee1cc,19,twin,job12,J12C3::paint
 0x4f2f58,152,recon,guiTabCtrl,@SimGui@GuiTabCtrl@$bctr$qqrv
 0x4f2ff0,34,recon,guiTabCtrl,@SimGui@GuiTabCtrl@setTabState$qqr4bool

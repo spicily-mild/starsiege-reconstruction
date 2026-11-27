@@ -4309,7 +4309,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e7fa8,8,,,,,,
 0x4e7fb0,8,,,,,,
 0x4e7fb8,8,,,,,,
-0x4e7fc0,252,,,,,,
+0x4e7fc0,8,,,,,,
+0x4e7fc8,244,,start:status,,,,
 0x4e80bc,132,,,,,,
 0x4e8140,44,,,,,,SimGui::GuiCompList#13
 0x4e816c,52,,,,0x4ec750,callee of 0x4f3bd4 [same-size],

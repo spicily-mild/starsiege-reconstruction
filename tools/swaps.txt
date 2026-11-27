@@ -303,12 +303,10 @@ recon/twins/int/code/GuiTextList_4e3984.cpp 4e3984
 recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
 recon/twins/int/code/GuiButton_4d73ac.cpp 4d73ac
-recon/twins/int/code/GuiCellList_4e7d08.cpp 4e7d08
 # superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
 recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
 recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
 recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
-recon/twins/int/code/SimSoundSource_g_4e77a0.cpp 4e77a0
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
 recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
@@ -352,7 +350,6 @@ recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
 # recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
 recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
-recon/twins/int/code/ArrayCtrl_g_4e71fc.cpp 4e71fc
 recon/twins/int/code/GuiShapeView_g_4ed474.cpp 4ed474
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp 4f7ffc
 # retired 2026-11-25 (52nd: ScrollCtrl::onKeyRepeat, now in simGuiScrollCtrl_p2.cpp; placeholder_names.csv): recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp 5c9940
@@ -793,3 +790,7 @@ recon/program/code/simGuiHudCommand_p6.cpp 527f58
 recon/program/code/weaponArray_p12.cpp 498a70
 recon/program/code/guiSlider_p1.cpp 4dd854 6d6ce8
 recon/program/code/guiSlider_p2.cpp 4de7b4
+recon/program/code/guiCellList_p1.cpp 4e7198
+recon/program/code/guiCellList_p2.cpp 4e76a0
+recon/program/code/guiCellList_p3.cpp 4e77a0
+recon/program/code/guiBmpList.cpp 4e7920 6d8648

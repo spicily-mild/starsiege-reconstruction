@@ -1823,3 +1823,25 @@ addr,name,confidence,evidence
 0x4de8d4,SimGui::GuiSlider::read,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
 0x4de9c0,SimGui::GuiSlider::inspectRead,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
 0x4dea20,SimGui::GuiSlider::inspectWrite,30,exact recon (recon/program/code/guiSlider.cpp); guess from retail use
+0x4e7134,SimGui::GuiCellList::GuiCellList,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7198,SimGui::GuiCellList::setSelected,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e71bc,SimGui::GuiCellList::onMouseDown,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e71fc,SimGui::GuiCellList::onKeyRepeat,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e721c,SimGui::GuiCellList::onKeyDown,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7284,SimGui::GuiCellList::moveSelection,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7434,SimGui::GuiCellList::scrollToSelected,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e757c,SimGui::GuiCellList::cellAt,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e75b4,SimGui::GuiCellList::onRender,20,"draft, not exact recon (recon/program/code/guiCellList.cpp); guess from retail use"
+0x4e76a0,SimGui::GuiCellList::onRenderCell,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7718,SimGui::GuiCellList::write,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e775c,SimGui::GuiCellList::read,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e77a0,SimGui::GuiCellList::inspectWrite,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7808,SimGui::GuiCellList::inspectRead,30,exact recon (recon/program/code/guiCellList.cpp); guess from retail use
+0x4e7920,SimGui::GuiBmpList::GuiBmpList,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e795c,SimGui::GuiBmpList::onAdd,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e797c,SimGui::GuiBmpList::loadBitmaps,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e7c48,SimGui::GuiBmpList::onRenderCell,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e7d08,SimGui::GuiBmpList::write,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e7d54,SimGui::GuiBmpList::read,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e7da0,SimGui::GuiBmpList::inspectWrite,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4e7e30,SimGui::GuiBmpList::inspectRead,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
