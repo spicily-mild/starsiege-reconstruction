@@ -20,9 +20,9 @@ recon/program/code/simCameraEasy_p4.cpp,simCameraEasy_p4.obj,0x409e84,0x40a1cc,,
 recon/program/code/simCameraEasy_p5.cpp,simCameraEasy_p5.obj,0x40b26c,0x40b41c,,,1
 recon/program/code/simCameraEasy_p6.cpp,simCameraEasy_p6.obj,0x40b4c4,0x40b570,,,1
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
-recon/program/code/inputConfigPlugin_p2.cpp,inputConfigPlugin_p2.obj,0x40e5ac,0x40e630,,,1
-recon/program/code/inputConfigPlugin_p3.cpp,inputConfigPlugin_p3.obj,0x40eabc,0x40eb40,,,2
-recon/program/code/inputConfigPlugin_p1.cpp,inputConfigPlugin_p1.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
+recon/program/code/ecm_p1.cpp,ecm_p1.obj,0x40e5ac,0x40e630,,,1
+recon/program/code/thermalDiffuser_p1.cpp,thermalDiffuser_p1.obj,0x40eabc,0x40eb40,,,2
+recon/program/code/database.cpp,database.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
 recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,0x419cf8,,,1
@@ -285,6 +285,7 @@ recon/program/code/fearGuiIRCConnect.cpp,fearGuiIRCConnect.obj,0x4c17ec,0x4c1d3c
 recon/program/code/fearGuiIRCHelp.cpp,fearGuiIRCHelp.obj,0x4c1d3c,0x4c24d4,0x6cdf68,0x6ce098,1
 recon/program/code/fearGuiIRCJoinControl.cpp,fearGuiIRCJoinControl.obj,0x4c24d4,0x4c28e0,0x6ce098,0x6ce204,1
 recon/program/code/fearGuiIRCActiveFormat.cpp,fearGuiIRCActiveFormat.obj,0x4c28e0,0x4c2d18,0x6ce204,0x6ce4ac,1
+recon/program/code/fearGuiIRCHelpControl_p1.cpp,fearGuiIRCHelpControl_p1.obj,0x4c33e8,0x4c37e4,0x6ce55c,0x6ce574,1
 recon/program/code/FearGuiIRCTextEdit_p1a.cpp,FearGuiIRCTextEdit_p1a.obj,0x4c3c2c,0x4c3d24,,,1
 recon/program/code/FearGuiIRCTextEdit_p2.cpp,FearGuiIRCTextEdit_p2.obj,0x4c3d24,0x4c3e08,,,1
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
@@ -492,9 +493,8 @@ recon/program/code/missionBrief_p1.cpp,missionBrief_p1.obj,0x5528b8,0x552f78,0x6
 recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
 recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1
 recon/program/code/SaveGameRest_p1.cpp,SaveGameRest_p1.obj,0x555634,0x556b4c,0x6e8690,0x6e8968,1
-recon/program/code/SaveGameRest_p2a.cpp,SaveGameRest_p2a.obj,0x556c94,0x556cdc,,,1
-recon/program/code/SaveGameRest_p2b.cpp,SaveGameRest_p2b.obj,0x556d10,0x557178,0x6e8980,0x6e89ac,1
-recon/program/code/SaveGameRest_p3.cpp,SaveGameRest_p3.obj,0x557230,0x5572ec,,,1
+recon/program/code/SaveGameRest_p2.cpp,SaveGameRest_p2.obj,0x556c94,0x557178,0x6e8980,0x6e89ac,1
+recon/program/code/SaveGameRest_p3.cpp,SaveGameRest_p3.obj,0x557230,0x5573bc,,,1
 recon/program/code/chatScheduler_p1.cpp,chatScheduler_p1.obj,0x5576c0,0x557c34,,,3
 recon/program/code/chatScheduler_p2.cpp,chatScheduler_p2.obj,0x557c78,0x557d4c,,,1
 recon/program/code/chatScheduler_p3.cpp,chatScheduler_p3.obj,0x557d78,0x5580bc,0x6e8e54,0x6e8e88,1

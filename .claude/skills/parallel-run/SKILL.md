@@ -107,6 +107,9 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
   bytes per unit where they were; as written the 1.2 gate was missed once. The second trial wave decides. Opus pilot, same wave:
   inputconfigp on Opus 1,233k units, 1,532 B, 54 requests, no DIFF; its Sonnet pair scanxentry 1,694k units, 1,580 B, 62 requests,
   2 DIFF. Opus pays only where its token price is under 1.37 times Sonnet's. One pair: repeat it.
+  Second trial wave (2026-11-27c, all capped): all five 1.21 B per 1,000 units (gate met by a hair, carried by the back-port volumetric
+  at 6.07; the class runs alone 0.82); each run 0.9-2.7M units. Second Opus pair: ynbutton (Opus) 0.43 against headanimate (Sonnet)
+  1.54. Reading: keep the cap (it halves a run's cost); class runs on Sonnet; back-ports are the best bytes per unit, put them first.
 - **Start a wave right after a `/clear`.** A side task during a wave of more than about 30 requests goes to ONE agent with a fresh
   context; a single small file the lead may take itself.
 - **Items: `wave_items.py` first** (2026-11-27; choosing five items by hand cost the lead about 25 requests):

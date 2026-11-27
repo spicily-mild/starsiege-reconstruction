@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 78th session: wave of five (cap trial, Opus pilot) + SaveGameRest_p1 (mkdir -> _mkdir, trap 22): 816 files, 58.093%, ALL CHECKS PASSED.)**
+**State (2026-11-27, 79th session: wave 2026-11-27c (4 of 5 runs in) + one headers agent (savegame, inputConfig, missionBrief, ServerList_g renames): 828 files, 58.501%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,10 +7,10 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 827 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 10:39, 828 swapped files): PASS, identical outside .reloc
-- from source: 828 files: 1620558 B = 58.41% of game code, 223261 B = 53.30% of game data from source
-- status table: functions: functional 68, lib 701, matching 9296, unstarted 4866
-- status table: BYTES matching: 1621696 of 2774280 reconstructable (58.455%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-11-27 11:11, 828 swapped files): PASS, identical outside .reloc
+- from source: 828 files: 1621836 B = 58.46% of game code, 223285 B = 53.31% of game data from source
+- status table: functions: functional 68, lib 701, matching 9309, unstarted 4853
+- status table: BYTES matching: 1622976 of 2774280 reconstructable (58.501%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 175 functions, 48298 B; twins (same shape) 36 functions, 1942 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (79th; owner 2026-11-27: start with the lead's recommendations: say them, then work).** 1. Next wave: `wave_items.py 5` (cap trial wave 2; one Opus item, a like Sonnet pair): IRC HelpControl BACK-PORT 0x4c2d18, beamrenderim pass 2 (render 0x4909f8, ctors; 23 left), GuiScanxEntry head 0x5011fc with GuiHeadAnimate 0x501e34, GuiSquadController 0x50368c-0x5042a0, aiman pass 2 (31 KB) or ynbutton, VehicleRenderImage. 2. Lead, small, one check: savegame renames (reports/savegame_2026-11-27.md); rename inputConfigPlugin_p1/p2/p3.cpp (they hold Database, ProbeA, ToggledSystem) and that report's header requests. Leftovers: recon/notes/missionBrief_p1_pending_2026-11-27.md; button delinker lead; GuiIRCAwayControl 0x4bf698.
+**START HERE (80th; owner: start with the lead's recommendations: say them, then work).** 1. Next wave: `wave_items.py 5`, back-ports first (cap kept; Opus pilot closed: class runs stay on Sonnet, PROGRESS_LOG 79th): beamrenderim pass 2 (render 0x4909f8), GuiScanxEntry head 0x5011fc, GuiSquadController 0x50368c, aiman pass 2, missionBrief rest 0x552f78-0x553650, HudDlgChat (CHECK THE RANGE first). 2. Lead, small: queue row 0x4c2d18 is the IRC server list GuiIRCServerFancyList, not the Tribes HelpControl files (fix label); vehicleRenderImage_p3 waits on a small event header split from vehicle_m.h (simDamageEv .sae literal); IRCServer nested struct name (class_first_build) vs our ServerEntry; check code_analysis 0x40eae0 ECM vs run's +0x3fc thermal diffuser; vehicle_m4.cpp draft does not compile (sub_46963c). Leftovers: button delinker lead; GuiIRCAwayControl 0x4bf698; volumetric static init 0x660fd0 with drawSquare's file.
 Queue (46th): FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

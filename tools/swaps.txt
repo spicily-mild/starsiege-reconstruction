@@ -816,13 +816,12 @@ recon/program/code/fearGuiIRCBanControl.cpp 4bf958 6cd764
 recon/program/code/fearGuiIRCChannelPropsCtrl.cpp 4c0c7c 6cdb40
 recon/program/code/missionBrief_p1.cpp 5528b8 6e8448
 recon/program/code/SaveGameRest_p1.cpp 555634 6e8691
-recon/program/code/SaveGameRest_p2a.cpp 556c94
-recon/program/code/SaveGameRest_p2b.cpp 556d10 6e8980
+recon/program/code/SaveGameRest_p2.cpp 556c94 6e8980
 recon/program/code/SaveGameRest_p3.cpp 557230
 recon/interior/code/itrcollision.cpp 5fe430
-recon/program/code/inputConfigPlugin_p1.cpp 40f14c 6b5840
-recon/program/code/inputConfigPlugin_p2.cpp 40e5ac
-recon/program/code/inputConfigPlugin_p3.cpp 40eabc
+recon/program/code/database.cpp 40f14c 6b5840
+recon/program/code/ecm_p1.cpp 40e5ac
+recon/program/code/thermalDiffuser_p1.cpp 40eabc
 recon/program/code/simGuiScanxEntry_p1.cpp 5012e4
 recon/program/code/simGuiScanxEntry_p2.cpp 5016f0
 recon/program/code/simGuiScanxEntry_p3.cpp 501aec
@@ -846,3 +845,4 @@ recon/program/code/simGuiYNButton_p2.cpp 4dbcd4 6d675c
 recon/program/code/vehicleRenderImage_p1b.cpp 482078
 recon/program/code/vehicleRenderImage_p2.cpp 4828c8
 recon/program/code/vehicleRenderImage_p4.cpp 483148
+recon/program/code/fearGuiIRCHelpControl_p1.cpp 4c33e8 6ce55e

@@ -81,7 +81,7 @@ def place_data(text_addr):
     hits = [0x6b4000 + x.start() for x in re.finditer(b'(?=' + pat + b')', blob, re.S)]
     lo, hi = 0, 1 << 32                                                 # neighbours in tools/swaps.txt, by _TEXT address
     for l in open(SWAPS):
-        f = l.split()
+        f = l.split("#")[0].split()                                    # a trailing "# comment" is not a data address
         if l.startswith('#') or len(f) < 3 or '=' in f[2] or f[0] == rel: continue
         t, da = int(f[1], 16), int(f[2], 16)
         if t < text_addr: lo = max(lo, da)

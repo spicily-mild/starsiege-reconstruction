@@ -5360,3 +5360,21 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   gate; both renders at the stop rule (stack slots)
 - volumetric 2026-11-27c: simVolumetric2 p1..p7 (+11 funcs in p4, 11 in p5) exact; extern textCoord in parts; 0x660fd0 static init needs drawSquare
   statics
+
+## 2026-11-27, 79th session: wave 2026-11-27c (cap trial wave 2, Opus pilot pair 2)
+- Five capped agents (60 calls), 43 min, 891,515 subagent tokens, 316 requests, 8,422k cost units: 816 -> 828 files, 58.093% -> 58.455%
+  (+10,216 B in by swarm_cost.py), ALL CHECKS PASSED in one full check; lib_extern_check 0 flagged. Twin lines dropped (covered):
+  SimVolumetric_66091c, SimVolumetric_g_660584, PaletteCtrl_4dbf80.
+- B per 1,000 units: volumetric (back-port) 6.07, headanimate 1.54, vehiclerende 0.60, ynbutton (Opus) 0.43, irchelpcontr 0 (failed gate:
+  ServerList_g stand-in in optionsDelegate_p1/p5). All five 1.21: the cap trial's 1.2 gate met by a hair, carried by the back-port; class
+  runs alone 0.82. Opus pilot pair 2: ynbutton 0.43 against headanimate 1.54 (and Opus is the dearer model): Opus does not pay on class runs.
+- Wave choice: wave_items.py 6, dlgchat dropped (CHECK THE RANGE), VehicleRenderImage in its place (args recon/notes/classruns_2026-11-27c_args.json).
+  Three reports' records blocks used `class:`; the lead rewrote them to record_run.py's fields.
+- irchelpcontr: 0x4c2d18-0x4c3a18 is NOT the Tribes IRC HelpControl files: it is the IRC server list SimGui::GuiIRCServerFancyList (RTTI, vtable
+  0x6ce580); queue row label to fix. Lead renames (savegame, inputConfigPlugin, missionBrief step 4, ServerList_g) given to one headers agent.
+- Headers agent (one, 79 tool calls, 154k tokens, 28 min), four jobs, a full check after each, all passed: A ServerList_g -> SimGui::GuiIRCServerFancyList
+  (fearGuiIRCHelpControl_p1 swapped, port_file.py place_data '# comment' fix); B gSaveGame names (PilotTable::find, currentRaceName, hudExtra =
+  gSaveGame.flag16f0 at +0x16f0), SaveGameRest_p2 whole and p3 with the globals; C shieldEffectList_p.h (Obj9c8 = ShieldEffectList), ProbeA/ToggledSystem
+  layout, database_p.h, inputConfigPlugin_p1/p2/p3 -> database.cpp, ecm_p1.cpp, thermalDiffuser_p1.cpp (names GUESS 0.3); D missionBriefInfo_p.h and
+  dynDataObject_p.h split out, campaignName -> planet. 17 placeholder_names rows. Result 828 files, 58.501%. Recon 9461abd, ec2c699, 8291df7, 36d9e0a.
+  Lead verified: commits, swaps lines, the last check log after job D.
