@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 77th session: wave of five + missionBrief_p1: 804 files, 57.304%, ALL CHECKS PASSED; next wave prepared.)**
+**State (2026-11-27, 78th session: wave of five (cap trial, Opus pilot) + SaveGameRest_p1 (mkdir -> _mkdir, trap 22): 816 files, 58.093%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 814 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 03:07, 815 swapped files): PASS, identical outside .reloc
-- from source: 815 files: 1605146 B = 57.86% of game code, 222461 B = 53.11% of game data from source
-- status table: functions: functional 68, lib 701, matching 9223, unstarted 4936
-- status table: BYTES matching: 1606268 of 2774280 reconstructable (57.899%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 815 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 03:14, 816 swapped files): PASS, identical outside .reloc
+- from source: 816 files: 1610544 B = 58.05% of game code, 223189 B = 53.29% of game data from source
+- status table: functions: functional 68, lib 701, matching 9237, unstarted 4925
+- status table: BYTES matching: 1611668 of 2774280 reconstructable (58.093%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 213 functions, 58676 B; twins (same shape) 36 functions, 1942 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (78th; owner 2026-11-27: start with the lead's recommendations: say them, then work).** 1. Launch the prepared wave `recon/notes/classruns_2026-11-27_args_draft.json` (set `date`; itrcollision.cpp BACK-PORT, beamrenderim, scanxentry, vehicon, inputconfigp on Opus = model pilot, pair scanxentry; 60-call cap trial); skill `parallel-run` §7, then `swarm_cost.py`. 2. After its commit: SaveGameRest_p1 (4.6 KB exact; mid-dword _DATA 0x6e8691 breaks M4+), renames in reports/savegame_2026-11-27.md. 3. Next waves: aiman pass 2 (31 KB open), IRC HelpControl BACK-PORT 0x4c2d18, ynbutton, Database, VehicleRenderImage. Leftovers: recon/notes/missionBrief_p1_pending_2026-11-27.md; button delinker lead; GuiIRCAwayControl 0x4bf698.
+**START HERE (79th; owner 2026-11-27: start with the lead's recommendations: say them, then work).** 1. Next wave: `wave_items.py 5` (cap trial wave 2; one Opus item, a like Sonnet pair): IRC HelpControl BACK-PORT 0x4c2d18, beamrenderim pass 2 (render 0x4909f8, ctors; 23 left), GuiScanxEntry head 0x5011fc with GuiHeadAnimate 0x501e34, GuiSquadController 0x50368c-0x5042a0, aiman pass 2 (31 KB) or ynbutton, VehicleRenderImage. 2. Lead, small, one check: savegame renames (reports/savegame_2026-11-27.md); rename inputConfigPlugin_p1/p2/p3.cpp (they hold Database, ProbeA, ToggledSystem) and that report's header requests. Leftovers: recon/notes/missionBrief_p1_pending_2026-11-27.md; button delinker lead; GuiIRCAwayControl 0x4bf698.
 Queue (46th): FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -31,7 +31,7 @@ Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. 980 names: 17 placed (june_names_retail.py, N-025), rest not in 1.000; to do: types into Ghidra.
-   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Tribes files open: `next_targets.py` hides none now (itrcollision.cpp 9.5 KB, simVolumetric, main.cpp; `port_file.py --init` finds only darkstar files: copy program/ files by hand); unplaced: `probes/makefile_holes.py`. At a stop rule: `blockers.csv`.
+   **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Tribes files open: `next_targets.py` hides none now (simVolumetric, main.cpp; `port_file.py --init` finds only darkstar files: copy program/ files by hand); unplaced: `probes/makefile_holes.py`. At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).

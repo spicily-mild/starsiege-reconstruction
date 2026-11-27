@@ -818,6 +818,7 @@ recon/program/code/simGuiShapeView_p4.cpp 4edbb8
 recon/program/code/fearGuiIRCBanControl.cpp 4bf958 6cd764
 recon/program/code/fearGuiIRCChannelPropsCtrl.cpp 4c0c7c 6cdb40
 recon/program/code/missionBrief_p1.cpp 5528b8 6e8448
+recon/program/code/SaveGameRest_p1.cpp 555634 6e8691
 recon/program/code/SaveGameRest_p2a.cpp 556c94
 recon/program/code/SaveGameRest_p2b.cpp 556d10 6e8980
 recon/program/code/SaveGameRest_p3.cpp 557230

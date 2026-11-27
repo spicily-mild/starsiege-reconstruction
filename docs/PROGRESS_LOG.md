@@ -5310,6 +5310,49 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   class_runs row, differences_1999 row (names: guesses 0.3), placeholder rows' commit. Header request, not done: the info block's
   +0x10 is `planet` (retail 0x4ef161 passes it to Campaign::getInventory), vehCustController_p.h:80 calls it campaignName.
 - Lead's check of the above (same day): gates re-run (range_state --all = STATUS figures; record_run_gate 3 of 3; table lint 118, 0 bad; wave_items self-check PASSED; full check ALL CHECKS PASSED, 804 files). CORRECTION by the lead: the "lead cost ten times an agent per byte" figure was wrong (it compared the harness's last-context total with the lead's re-reads). In cost units: agents 14,754k for 17,816 B (0.37-5.46 B per 1,000 units, average 1.21), the lead's missionBrief_p1 815k for 1,728 B (2.12; Opus units). Skill and WORK_PACKAGES corrected. Added: a 60-tool-call cap per class run as a trial (workflow field `cap`), `wave_items.py --help` no longer runs the tool. Next wave prepared: recon/notes/classruns_2026-11-27_args_draft.json (inputconfigp on Opus, pair scanxentry). ITRLighting row = unported Tribes itrcollision.cpp (the lead's "inside itrlighting.cpp" to the owner was wrong in the file, right in the kind: a back-port).
+
+## 2026-11-27 (78th session): wave of five (cap trial, Opus pilot); SaveGameRest_p1 was mkdir for _mkdir
+- Start: the owner typed `START_HERE.md` after the /clear. No such file exists on this machine (find_file.py: 0 hits; it is the Z1 page,
+  not written). Read as the START HERE line of STATUS (his words of the 77th session: the next session starts with the lead's
+  recommendations). Full check first: ALL CHECKS PASSED, 804 files.
+- Wave 2026-11-27b (`recon/notes/classruns_2026-11-27b_args.json`; workflow run wf_9d856c47-a7f; 25.5 minutes, 845,592 subagent tokens,
+  305 tool uses): all five gates passed, 12 lines merged by `accept_run.py --merge`, twin line ESBeam2_493170 covered by
+  esBeamRenderImage_p3; ONE full check: 815 files, 57.899% (+16,488 B), ALL CHECKS PASSED.
+  - itrcollision.cpp (back-port, 21 requests): the WHOLE file, 0x5fe430-0x600954, 22 functions, 9,508 B. The run reported 16 functions and
+    the tail as unwritten; the compiler emits the static ctor/dtor of polyBSP and the Vector instances from the file, and the relink
+    holds them (split_verified.csv; class_runs row and the file's head comment corrected by the lead). Retail has no hitSolidNode
+    (differences_1999 row).
+  - scanxentry: simGuiScanxEntry_p1-p3, 15 functions, 1,580 B. drawFrame 0x501814 (725 B) and drawTitle 0x501638 (181 B) at the stop
+    rule. The head (ctor 0x5011fc, thunks 0x501cf0, inline block to 0x501e34) lay outside its limits: next pass. GuiHeadAnimate (ctor
+    0x501e34, vtable 0x6db4e8) is its own file. Status row 0x5011fc relabelled GuiEncyEntry -> GuiScanxEntry: the vtable it stores,
+    0x6db348, is GuiScanxEntry's by RTTI (rtti_classes_retail.csv); the 26 rows before it keep the GuiEncyEntry label, unchecked.
+  - beamrenderim: esBeamRenderImage_p1-p4, 12 functions, 1,652 B (file and names are guesses 0.3). ESBeam::onMessageEvent 0x49328c at the
+    stop rule (retail reloads manager, ours keeps it in esi). Left for pass 2: render 0x4909f8, the ctors and dtor, pack/unpackUpdate,
+    the tail 0x493fe8-0x494248 (23 functions). 0x49045c-0x4908ac are helpers of other files.
+  - vehicon: simGuiVehIcon_p1, 14 functions, 2,252 B: the GuiVehIcon file 0x502db0-0x50368b but its static initialiser 0x50367c (16 B).
+    0x50368c-0x5042a0 is the GuiSquadController file (ctor 0x503780), not worked.
 - 78: inputconfigp (Opus pilot): the brief's InputConfig::Plugin was already swapped; 0x40d548-0x40f84c is five files. Database/DatabasePlugin
   0x40f14c-0x40f644 whole (10 functions, data 0x6b5840) and the ProbeA/ToggledSystem ctor+setActive pairs 0x40e5ac/0x40eabc as parts, all exact, gate
   passed; names Database::find/store/release/retrieve, getDatabase, field names are GUESSES.
+- Cost of the wave (`swarm_cost.py`, tables/swarm_runs.csv): 7,078k cost units for 16,524 B: 2.33 B per 1,000 units (the wave before:
+  14,754k, 1.21). Cap trial, first wave: the three capped Sonnet class runs 0.92, 0.93, 1.12 (together 1.00; the four uncapped class
+  runs of the wave before 0.96 together): a capped run costs half and brings the same per unit; the 1.2 gate, an average that held a
+  back-port, was missed. The back-port: 27.7. Opus pilot: inputconfigp 1,233k Opus units, 1,532 B, 54 requests, 15.5 minutes, no DIFF;
+  its pair scanxentry on Sonnet 1,694k units, 1,580 B, 62 requests, 25.5 minutes, 2 DIFF. Opus used 27% fewer units, so it is the
+  cheaper one only if an Opus token costs under 1.37 Sonnet tokens. One pair: no decision; repeat in the next wave.
+- SaveGameRest_p1 (4,600 B, blocked since the 77th session as "mid-dword data breaks M4+"): the cause was found while the wave ran, from
+  the failed run's kept folder and with no relink. `relink_triage.py` (SS_WORK=work/savegame) showed the differing bytes of the eight
+  "other files" to be rel32 call operands (0x401228: f81e2b00 -> 001f2b00; site+4+value = 0x6b3124 -> 0x6b312c), all into the library
+  tail. The publics of `work/savegame/relink/x.map` against the passing `work/retail_relink/x.map`: first shifted name `__unlink`
+  0x6ac838 (+8), and only the failing map holds `_mkdir`/`___org_mkdir` there. The part called `mkdir("savedGames")`; retail's one call
+  (0x555cf2) goes to 0x6ac3d0 = CW32MT.LIB MKDIR.C, public `__mkdir`, the C name `_mkdir` (BC5 DIR.H line 133; `mkdir` is line 140).
+  Changed in SaveGameRest_p1.cpp, SaveGameRest.cpp and SaveGame.cpp. Line `555634 6e8691` in: 816 files, ALL CHECKS PASSED. The
+  mid-dword data was innocent (MIDDW widened it by one byte, as designed). What the 1999 source wrote: `_mkdir`.
+- New probe `scripts/probes/lib_extern_check.py`: an external of a swapped object that reaches RTL code under a name the passing relink
+  does not hold there. Gate met in round 2 of 2: 0 of 804 passing objects flagged (919 externals into library code), the failing object
+  flagged. Leaves out imports and library data; a C++ name is compared without its arguments. In the wave wrap-up (skill parallel-run
+  step 2a) and in the class-run prompt. HANDOFF_MATCHING trap 22.
+- Not done, from the wave's reports: the savegame renames; the header requests of inputconfigp (vehicle_p.h Obj9c8 = shieldState.h's
+  ShieldEffectList; ProbeA/ToggledSystem layout 0x18 B and ctors; Weapon reactorAttach/reactorDetach = ShieldEffectList::add/remove;
+  esMain_p.h Database layout); its three files are named inputConfigPlugin_pN.cpp but hold Database, ProbeA and ToggledSystem
+  (rename with the next check). AFTER_RECONSTRUCTION: Database::~Database frees one bucket chain of 256.

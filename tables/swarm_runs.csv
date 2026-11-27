@@ -4,3 +4,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-11-27,wf_0ab91644-a61,shapeview,claude-sonnet-5-5,346198,148,134018,30661018,320899,4378,150,27.4,18,5612,4 of 4,5612,passed,
 2026-11-27,wf_0ab91644-a61,savegame,claude-sonnet-5-5,149422,58,43653,6038681,124123,1070,59,23.2,24,5280,3 of 4,1388,failed,not in the list: SaveGameRest_p1.cpp
 2026-11-27,wf_0ab91644-a61,ircban,claude-sonnet-5-5,158948,34,30902,3863310,133649,808,37,7.7,10,4412,2 of 2,4412,passed,
+2026-11-27,wf_9d856c47-a7f,beamrenderim,claude-sonnet-5-5,176382,74,62366,8884130,298255,1797,79,21.1,12,1652,4 of 4,1652,passed,
+2026-11-27,wf_9d856c47-a7f,scanxentry,claude-sonnet-5-5,191815,62,55555,7897577,313283,1694,63,25.5,16,1580,3 of 3,1580,passed,
+2026-11-27,wf_9d856c47-a7f,inputconfigp,claude-opus-5-5,171270,54,59559,5924378,171268,1233,60,15.5,14,1796,3 of 3,1532,passed,
+2026-11-27,wf_9d856c47-a7f,itrcollision,claude-sonnet-5-5,80979,21,8678,1375664,80977,343,22,5.4,16,5430,1 of 1,9508,passed,
+2026-11-27,wf_9d856c47-a7f,vehicon,claude-sonnet-5-5,225025,81,70299,12595518,199726,2011,81,17.6,14,2764,1 of 1,2252,passed,

@@ -484,6 +484,7 @@ recon/program/code/datRegistry_p2.cpp,datRegistry_p2.obj,0x551f98,0x5527c4,0x6e8
 recon/program/code/missionBrief_p1.cpp,missionBrief_p1.obj,0x5528b8,0x552f78,0x6e8448,0x6e8648,1
 recon/program/code/SaveGame_p1.cpp,SaveGame_p1.obj,0x553718,0x554bc4,,,2
 recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1
+recon/program/code/SaveGameRest_p1.cpp,SaveGameRest_p1.obj,0x555634,0x556b4c,0x6e8690,0x6e8968,1
 recon/program/code/SaveGameRest_p2a.cpp,SaveGameRest_p2a.obj,0x556c94,0x556cdc,,,1
 recon/program/code/SaveGameRest_p2b.cpp,SaveGameRest_p2b.obj,0x556d10,0x557178,0x6e8980,0x6e89ac,1
 recon/program/code/SaveGameRest_p3.cpp,SaveGameRest_p3.obj,0x557230,0x5572ec,,,1

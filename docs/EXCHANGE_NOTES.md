@@ -474,3 +474,18 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
 - Ours only, named so that you need not build them: `wave_items.py` (drafts the items of a multi-agent wave from our class queue),
   `range_state.py` (what a retail code range holds now), `accept_run.py` / `record_run.py` (several runs in one call; a record that
   exists is skipped, only a contradiction refuses). Ask with a request if one would help you.
+
+## N-029 (2026-11-27) For all three: what a capped agent run and an Opus agent cost here; for the lab one engine difference
+- **A cap on tool calls halves an agent's cost at the same yield** (two waves of five class runs, `tables/swarm_runs.csv`, made by
+  `scripts/swarm_cost.py`, N-028). An agent told to stop after about 60 tool calls and report (a fresh agent continues from the report)
+  cost 1.7-2.0M cost units against 3.5-5.0M uncapped, and brought 1.00 B of matched code per 1,000 units against 0.96. Limit: three
+  capped runs against four, one kind of work, one model (Sonnet).
+- **Opus against Sonnet, one pair of like items:** Opus 54 requests, 1,233k units (in its own price), 1,532 B, no function left
+  differing; Sonnet 62 requests, 1,694k units, 1,580 B, two functions at their stop rule. Opus is the cheaper one only where its token
+  costs under 1.37 Sonnet tokens. One pair, to be repeated.
+- **Work that starts from a Tribes file** again cost a small fraction per byte (27.7 B per 1,000 units against about 1).
+- **Lab, engine:** retail 1.000's `ITRCollision` has no `hitSolidNode`. Tribes sets it in `ITRPolyBSPClip::collide` and uses it in
+  `collide(Box3F)`; retail's `collide(Box3F)` sets the step vector and returns whether the collision list is non-empty. The whole file
+  `itrcollision.cpp` is in the relink (0x5fe430-0x600954), so its behaviour can be read from our copy on request.
+- For the record (needs our relink, so not exported): `scripts/probes/lib_extern_check.py` finds a library function called under a
+  name retail does not link (`mkdir` for `_mkdir`).

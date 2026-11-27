@@ -101,6 +101,12 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
   files compiling, prove what is ready, report every unfinished function and return). 60 calls were about 150k of context in this
   wave. An unfinished class comes back as a pass-2 item for a fresh agent. Gate of the trial: capped runs beat 1.2 B per 1,000 units
   (this wave's average); if two waves do not, drop the cap.
+  First trial wave (2026-11-27b): the three capped Sonnet class runs made 0.92, 0.93 and 1.12, together 1.00 B per 1,000 units, in
+  62-81 requests with last contexts of 176-225k; the four uncapped class runs of the wave before made 0.96 together (the 1.21
+  average held a back-port at 5.46). The lead's reading: the cap halves what a run costs (1.7-2.0M units against 3.5-5.0M) and leaves
+  bytes per unit where they were; as written the 1.2 gate was missed once. The second trial wave decides. Opus pilot, same wave:
+  inputconfigp on Opus 1,233k units, 1,532 B, 54 requests, no DIFF; its Sonnet pair scanxentry 1,694k units, 1,580 B, 62 requests,
+  2 DIFF. Opus pays only where its token price is under 1.37 times Sonnet's. One pair: repeat it.
 - **Start a wave right after a `/clear`.** A side task during a wave of more than about 30 requests goes to ONE agent with a fresh
   context; a single small file the lead may take itself.
 - **Items: `wave_items.py` first** (2026-11-27; choosing five items by hand cost the lead about 25 requests):
