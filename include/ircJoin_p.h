@@ -20,19 +20,15 @@
 #include "tVector.h"
 #include "ircClient.h"
 #include "ircConnect_p.h"
+#include "ircChannelList_p.h"
 #include <string.h>
 #include <stdio.h>
 
 namespace SimGui
 {
-class GuiIRCChannelList : public Control    // GUESS: stand-in for GuiIRCChannelFancyList (previous file)
-{
-public:
-   void clear();                                                       // 0x4c03b4 (frees the rows, count at +0x364 = 0)
-   void showMatches(const char *text);                                 // 0x4c03f4 (GUESS name 0.4; Tribes showMatches)
-   void addChannel(const char *name, const char *topic, bool selectIt = true);   // 0x4c059c (Tribes addChannel)
-   const char *getSelectedChannel();                                   // 0x4c0630 (Tribes getSelectedChannel)
-};
+// W-040 resolved for the list: the real class is in ircChannelList_p.h (recon/program/code/fearGuiIRCChannelList.cpp, 0x4bff24-0x4c0c7c);
+// the stand-in name stays as a typedef (tables/placeholder_names.csv).
+typedef GuiIRCChannelFancyList GuiIRCChannelList;
 
 class GuiIRCActiveTextEdit : public TextEdit   // GUESS: stand-in (Tribes FGIRCActiveTextEdit); +0x45c = list
 {
