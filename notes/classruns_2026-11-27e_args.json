@@ -1,0 +1,61 @@
+{
+ "date": "2026-11-27e",
+ "items": [
+  {
+   "name": "beam3",
+   "cap": 60,
+   "what": "PASS 3 of the classes ESBeamRenderImage, ESBeam and their file (pass 1 beamrenderim, pass 2 beam2, both 2026-11-27; parts p1-p6, p8 swapped)",
+   "range": "0x4909f8-0x494248",
+   "limits": "0x4908ac-0x4943d0",
+   "brief": "work/briefs/ESBeamRenderImage.md",
+   "header": "esBeamRenderImage_p.h",
+   "stem": "esBeamRenderImage",
+   "facts": "Pass 3: read recon/notes/reports/beam2_2026-11-27d.md FIRST (then beamrenderim_2026-11-27.md only where it helps). Swapped already (never edit; new parts take p10 and up): esBeamRenderImage_p1..p6, p8 (0x491504, 0x4929c4, 0x493170, 0x493360, 0x49234c, 0x493a98, 0x493aa0); p7 and p9 are drafts at their stop rule (getUpdatePriority, unpackUpdate): do not retry; onMessageEvent 0x49328c at its stop rule too. Header recon/include/esBeamRenderImage_p.h (include it, request changes; a new private header beside your source is allowed). Pass 3 targets, smaller first: 0x491394 (20 B one-liner), ctors 0x4913a8/0x491470 and dtor 0x4914ac (vtable 0x6c7678), tail 0x494040-0x494248 (static ctor/dtor, ~Material wrapper, TaggedClass), 0x492f58 (536), 0x492cf8 (608, SimDamageEvent 0x433 on the stack), then 0x491d64, 0x492364, 0x4916c0, 0x4933c8, render 0x4909f8 (2460 B) last. 0x49045c-0x4908ac is the PosCode class (not this file, not yours). Tribes relative (not this file): tribes/program/code/projLaser.cpp LaserProjectile::BeamRenderImage::render (line 586), tribes/program/code/projTargetLaser.cpp. After your limits: recon/program/code/Weapon_p3.cpp 0x495328 region (not yours)."
+  },
+  {
+   "name": "aiman3",
+   "cap": 60,
+   "what": "PASS 3 of the AI pilot maneuver file (Navigator; pass 1 aiman, pass 2 aiman2, 2026-11-27; parts p1-p10, p13, p14 swapped)",
+   "range": "0x425c98-0x42d904",
+   "limits": "0x425a84-0x42d904",
+   "brief": "work/briefs/AI pilot maneuver file (was labelled Redbook).md",
+   "header": "aiManeuver_p.h",
+   "stem": "aiManeuver",
+   "facts": "Pass 3: read recon/notes/reports/aiman2_2026-11-27d.md FIRST. Swapped already (never edit; new parts take p16 and up): aiManeuver_p1..p10, p13, p14. p11 (0x42d880/0x42d8b8) and p12 (0x42d8f0) wait on the lead (a communal pin for Vector<int>::setSize 0x4025e8; findInt size): do not touch them. p15 (0x42a1e0, 67.5%) is a draft you may continue for one round. Header recon/include/aiManeuver_p.h exists (include it; request changes; a new private header beside your source is allowed). Targets: the float steering helpers 0x4267e8..0x42923c (smaller first), the event creators 0x42923c/0x429e54, setManeuver 0x425f7c, 0x426310, 0x42a018, 0x42a0f4 (not a Navigator method: dynamic_cast<HercDefinition*>, descriptor 0x418cf4), then the state machines 0x42a890-0x42d16c; 0x42d078 maneuverName and 0x42d698 must share one part (their strings end at 0x6b8fe9, not a dword). Aim for proven partial files of contiguous exact runs. 0x422974-0x425450 is the PlayerManager.cpp tail (not yours). sources.py on every guessed name (Tribes AI, the June 1999 debug build: scripts/probes/msvc1999_check.py)."
+  },
+  {
+   "name": "saveload",
+   "what": "the class SimGui::SaveLoadDelegate and its file (core 0x541988-0x542554; the brief's 'file, at least' 0x541950-0x546e24 is 21 KB and also holds the users of SimGui::DebriefDelegate 0x5424e4 and SimGui::GuiTextFormat 0x5432f4: decide where the SaveLoadDelegate file ends, write that file only, and report the classes after it)",
+   "range": "0x541950-0x546e24",
+   "limits": "0x5415ec-0x546fd0",
+   "brief": "work/briefs/SimGui_SaveLoadDelegate_SimGui.md",
+   "header": "saveLoadDelegate_p.h",
+   "stem": "saveLoadDelegate",
+   "facts": "Headers in recon/include with a like name (scripts/sources.py first; include, never edit): simGuiCanvas.h, simGuiCtrl.h, simGuiFancyList.h, simGuiHud.h. Nearest swapped file before your limits: recon/program/code/waitRoomDelegate_p6.cpp 0x53e3bc-0x53e4fc (not yours). Nearest swapped file after them: recon/program/code/inputConfigDelegate_p1.cpp 0x547c48-0x54862c (not yours). Tribes check: no Tribes or fork file named SaveLoad, Debrief or Omniweb. The functions 0x5415ec-0x541854 are SimGui::OmniwebDelegate (another file, before yours: report, do not write unless the bounds evidence puts them in your file).",
+   "cap": 60
+  },
+  {
+   "name": "profilepack",
+   "what": "the class SimGui::GuiProfilePack and its file",
+   "range": "0x4d63f4-0x4d7154",
+   "limits": "0x4d63f4-0x4d6fb8",
+   "brief": "work/briefs/SimGui_GuiProfilePack.md",
+   "header": "guiProfilePack_p.h",
+   "stem": "simGuiProfilePack",
+   "facts": "Nearest swapped file before your limits: recon/program/code/guiIRCView.cpp 0x4c4034-0x4c4a30 (not yours). Nearest swapped file after them: recon/program/code/simGuiButton_p1.cpp 0x4d7154-0x4d7270 (not yours). Tribes check: no Tribes or fork file or class of this name. Opus pilot item (one per wave, compared in tables/swarm_runs.csv).",
+   "cap": 60,
+   "model": "opus"
+  },
+  {
+   "name": "mainmenudele",
+   "what": "the class SimGui::MainMenuDelegate and its file",
+   "range": "0x53a82c-0x53b8fc",
+   "limits": "0x53a82c-0x53b974",
+   "brief": "work/briefs/SimGui_MainMenuDelegate.md",
+   "header": "mainMenuDelegate_p.h",
+   "stem": "mainMenuDelegate",
+   "facts": "Swapped twin inside your limits: recon/twins/int/code/MainMenuDelegate_g_53b188.cpp (0x53b188-0x53b1a8): copy its code into your part and report the twin line to drop; never edit it. Nearest swapped file before your limits: recon/program/code/optionsDelegate_p5.cpp 0x53a35c-0x53a824 (not yours). Nearest swapped file after them: recon/program/code/waitRoomDelegate_p1.cpp 0x53bb40-0x53bbac (not yours). Tribes relative: tribes/program/code/dlgMainMenu.cpp (60 lines, class MainMenuDelegate : public Delegate, onNewContentControl, IMPLEMENT_PERSISTENT) and the fork header data/tribes_forks/alexhuck_cf52c2e/program/inc/dlgMainMenu.h: names and the onNewContentControl shape; retail's file is 4 KB, so Starsiege's version differs: not a back-port.",
+   "cap": 60
+  }
+ ]
+}
