@@ -31,7 +31,7 @@ any key: an error naming the line number, nothing written. Blank lines are ignor
 
 GATE (2026-11-25, one round): scripts/probes/record_run_fixture_shields.md holds the block transcribed from the shields run's hand-written rows.
 `python3 -I scripts/probes/record_run_gate.py`: 32 of 32 fields equal (start, blocker, class_run, workaround, quirk C77, PROGRESS_LOG entry; ids,
-found date and token suffix aside), and 6 of 6 refusals on the existing rows; `record_run.py --dry --report FIXTURE shields` and the non-dry call
+found date and token suffix aside), and 6 of 6 refusals on the existing rows (again 2026-11-26 with the run+file key, on ircjoin's real rows: 2 class_runs, 2 workarounds, quirk, log); `record_run.py --dry --report FIXTURE shields` and the non-dry call
 both exit 1 (REFUSED), git status of tables/docs unchanged. The write path was tested on a scratch copy of the tables and docs with a changed
 copy of the fixture (new address/names): one row per table appended (CRLF kept in function_starts_extra, LF elsewhere), C80 inserted after C79,
 the log entry after the last entry of the newest session, table_lint 0 bad, a second call refused. Not proven: the write on the real files

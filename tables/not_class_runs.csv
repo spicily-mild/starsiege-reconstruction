@@ -1,0 +1,4 @@
+lo,hi,name,why
+0x54c918,0x54dfc4,after recordingController.cpp (was the RecordingController run),"out-of-line inline/template code called from Vehicle, Turret, ShieldState, Flyer, Herc, Tank, HUD (tables/class_runs.csv row of the file)"
+0x403180,0x404460,"main-program file, second part (was the ShellOpenPlugin run)",inline virtual destructors of the plugins and type descriptors the main-program file emits (recon/program/code/netStats.cpp header)
+0x422974,0x425450,PlayerManager.cpp tail (was the PreLoadEvent run),"static initializer, event SimEvent_vfunc_9s, TaggedClass<...Event> instances (recon/program/code/PlayerManager_pl.cpp header); STATUS E1b"

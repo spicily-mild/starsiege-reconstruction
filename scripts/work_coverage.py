@@ -12,6 +12,7 @@ Part 1, buckets (every unstarted function is in exactly one):
   class run, worked, code left  class_queue.py's section under the ranking (a recorded run of tables/class_runs.csv; blockers.csv)
   class run, Tribes tail        class_queue.py's "probably a Tribes file's tail" section (gap_owner chain)
   class row in a SKIP block     not code (stubs, RTTI descriptors: class_queue SKIP)
+  class row in a NOT_RUNS block a known file's inline/communal tail (tables/not_class_runs.csv, class_queue NOT_RUNS)
   Tribes file, not swapped      its named range; next_targets.py (top table with an object, else its gap_owner section)
   gap credited                  a '?gap' in the chain of a not-swapped Tribes file (gap_owner.py; next_targets.py prints it)
   BLIND: leftover in a swapped file's named range   no list ranks it (a blockers.csv address is marked)
@@ -31,6 +32,7 @@ import csv, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts'); import gap_owner as G
 SKIP = [(0x4c598c, 0x4cac64)]          # as class_queue.py
+NOT_RUNS = [(int(r['lo'], 16), int(r['hi'], 16)) for r in csv.DictReader(open(ROOT + '/tables/not_class_runs.csv', newline='', encoding='utf-8'))]   # class_queue NOT_RUNS (2026-11-26)
 
 def recon_names():
     s = set()
@@ -85,7 +87,7 @@ def audit():
         W += [(int(m.group(1), 16), int(m.group(2), 16)) for m in re.finditer(r'0x([0-9a-f]+)-0x([0-9a-f]+)', r['retail_range'].lower())]
     started = {t for t, rr in runs.items() if 2 * sum(1 for x in rr if any(lo <= int(x['addr'], 16) < hi for lo, hi in W)) > len(rr)}
     B = collections.OrderedDict((k, [0, 0]) for k in (
-        'class run, not worked yet (queue)', 'class run, worked before, code left', 'class run, Tribes tail', 'class row in a SKIP block (not code)',
+        'class run, not worked yet (queue)', 'class run, worked before, code left', 'class run, Tribes tail', 'class row in a SKIP block (not code)', 'class row in a NOT_RUNS block (a file\'s tail)',
         'Tribes file not swapped, recon copy', 'Tribes file not swapped, NO recon copy', 'gap credited to a not-swapped file',
         'BLIND: leftover in a swapped file\'s named range', 'BLIND: gap without an owner'))
     FR = [(int(x['lo'], 16), int(x['hi'], 16)) for x in csv.DictReader(open(ROOT + '/tables/file_runs.csv', newline='', encoding='utf-8'))]
@@ -95,6 +97,7 @@ def audit():
         a = int(r['addr'], 16); s = int(r['size'] or 0); t = r['tu']; tot[0] += 1; tot[1] += s
         if t.startswith('class:'):
             if any(lo <= a < hi for lo, hi in SKIP): k = 'class row in a SKIP block (not code)'
+            elif any(lo <= a < hi for lo, hi in NOT_RUNS): k = 'class row in a NOT_RUNS block (a file\'s tail)'
             elif any(lo <= a < hi for lo, hi, _ in tails): k = 'class run, Tribes tail'
             elif t in started: k = 'class run, worked before, code left'
             else: k = 'class run, not worked yet (queue)'
