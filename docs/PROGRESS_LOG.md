@@ -5252,3 +5252,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 76th session: W-017 stand-in IRCTextEdit_dc replaced by SimGui::GuiIRCTextEdit (dlgIRCChat_p.h now includes ircTextEdit_p.h; casts in
   dlgIRCChat.cpp/_p1); FearGuiIRCTextEdit_p1a (addHistory 0x4c3c2c, name a GUESS 0.3) swapped: 780 files, 56.483% (+248 B), ALL CHECKS PASSED.
   Row in tables/placeholder_names.csv. W-041 (duplicate GuiTextEdit declaration) still open.
+- 76th session: fearGuiIRCChannelList.cpp (SimGui::GuiIRCChannelFancyList, GuiIRCChannelScrollList::onWake) swapped whole by one matcher
+  (12 of 12 exact, 0x4bff24-0x4c0c7c; retail is not the Tribes form: GuiFancyList base, two columns, Channel {name, topic} nested in the class);
+  W-040 partly resolved (GuiIRCChannelList -> typedef; GuiIRCActiveTextEdit, GuiFancyScrollList_g, DefaultChannel remain). Lead check_full:
+  781 files, 56.607%, ALL CHECKS PASSED.

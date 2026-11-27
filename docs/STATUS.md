@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 76th session: 780 files, 56.483%, ALL CHECKS PASSED; W-017: IRCTextEdit_dc -> SimGui::GuiIRCTextEdit, addHistory 0x4c3c2c swapped (+248 B).)**
+**State (2026-11-26, 76th session: 781 files, 56.607%, ALL CHECKS PASSED; W-017 IRCTextEdit_dc replaced + addHistory in; fearGuiIRCChannelList.cpp whole in (12/12, W-040 partly).)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 Context OVER 150k: tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 779 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 23:15, 780 swapped files): PASS, identical outside .reloc
-- from source: 780 files: 1565939 B = 56.44% of game code, 220101 B = 52.55% of game data from source
-- status table: functions: functional 68, lib 701, matching 9029, unstarted 5127
-- status table: BYTES matching: 1567008 of 2774280 reconstructable (56.483%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 780 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-26 23:33, 781 swapped files): PASS, identical outside .reloc
+- from source: 781 files: 1569354 B = 56.57% of game code, 220681 B = 52.69% of game data from source
+- status table: functions: functional 68, lib 701, matching 9059, unstarted 5098
+- status table: BYTES matching: 1570424 of 2774280 reconstructable (56.607%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 228 functions, 60873 B; twins (same shape) 43 functions, 2198 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** IRC block (Tribes files; reports ircconn/ircjoin 2026-11-26): (76th: IRCTextEdit_dc replaced, addHistory in, +248 B) back-port fearGuiIRCChannelList 0x4c03b4.. (ends W-040), ChannelProps, BanControl, ServerList draft. combo p5 blocked. FearPlugin consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-016, W-018, W-021..W-023, W-040, W-041. Multi-agent only on his words.
+**START HERE:** IRC block (Tribes files; reports ircconn/ircjoin 2026-11-26): (76th: addHistory in; fearGuiIRCChannelList whole in) W-040 rest: GuiIRCActiveTextEdit (file before 0x4bff24, associateList 0x4bdbe8); ChannelProps, BanControl, ServerList draft. combo p5 blocked. FearPlugin consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-016, W-018, W-021..W-023, W-040, W-041. Multi-agent only on his words.
 Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
