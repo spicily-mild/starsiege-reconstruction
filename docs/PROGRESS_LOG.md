@@ -5230,3 +5230,11 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (97.6%), Vehicle::setPowered 0x46881c (93.4%) stay at the known manager-reload blocker (blockers.csv row 16).
 - ircjoin 2026-11-26: ircjoin: GuiIRCJoinControl whole (7 fns exact, swapped); GuiIRCTextEdit 7 of 8 exact, part p2 swapped, onKeyDown 93.8% at stop
   rule, addHistory waits for IRCTextEdit_dc replacement; gate ALL CHECKS PASSED
+- 75th session (2026-11-26), lead: (1) `class_queue.py` NOT_RUNS: the RecordingController, ShellOpenPlugin and PreLoadEvent runs of the
+  top 15 were not classes (0x54c918-0x54dfc4 inline code after recordingController.cpp; 0x403180-0x404460 the main-program file's plugin
+  destructors; 0x422974-0x425450 the PlayerManager.cpp tail): 576 -> 516 runs; starsiege-only skill step 1 now checks class_runs.csv and
+  earlier reports' `Not worked` lists first. (2) June 1999 names: agent junenames built `scripts/june_names_retail.py` (object order vs
+  retail address order, same-named anchors, `ret N` check; gate 99.7-99.8% precision, 84-87% coverage on hidden anchors); 17 of the 980
+  names placed, lead spot-checked 0x6283c8 Glide::Surface::flip and 0x5654c8 Persistent::Base::writeVersion against Tribes; added to
+  function_names_recon.csv as guesses (60-85); the rest are mostly not in 1.000. N-025, exported. (3) `record_run.py`: class_runs key is
+  run + file (a run with two files was refused).

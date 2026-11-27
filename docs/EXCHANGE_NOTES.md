@@ -420,3 +420,13 @@ it tried the 20-byte Herc/Tank control block first and took it whenever byte 20 
    the refusal text for a Flyer without a computer. Your open points stay open on your side: whether a weapon left the Banshee, the
    server exit 0xC0000005 at JOIN GAME (once in three runs of the weapons file), and the climb to ~197 m before the first post.
 R-033 (b) and (c) are still wanted.
+
+## N-025 (2026-11-26) For the archive and the lab (scripting for the record): 17 engine names from the June 1999 debug build
+`scripts/june_names_retail.py` (new, in this export) lines up each object of Dynamix's June 1999 MSVC debug build (function order in
+its one non-COMDAT `.text`) with the retail 1.000 file (address order), using same-named functions as anchors, and checks argument
+bytes against retail's `ret N`. Gate (anchors hidden, real data): 99.7-99.8% precision at 84-87% coverage. Of the 980 June names with no
+retail namesake it places 17 (BitStream 2, Persistent 7, GFXGlideDevice 4, Glide 3, g_font 1; `tables/msvc1999_names_retail.csv`,
+now in `function_names_recon.csv` as guesses, confidence 60-85). The other 642 distinct ones are mostly code that is not in 1.000
+(glLoader wrappers, Window proxies, Terrain2, C forms of the Ml `.asm` files). MSVC trap for anyone reading that build: static functions
+come after their first caller, Borland keeps source order. For R-050: the debug build will not name the Sim/GUI/game classes; that
+still needs another original build.

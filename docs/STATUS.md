@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** wave b leftovers (LOG 65th): combo p5 blocked (blockers.csv); then item 0, item 1. FearPlugin: 5 parts in; consoleCallback 0x4afd38 (47.7 KB) not worked. IRC: TextEdit addHistory 0x4c3c2c exact in FearGuiIRCTextEdit_p1a.cpp, waits on IRCTextEdit_dc -> SimGui::GuiIRCTextEdit in dlgIRCChat_p.h/p3 (headers; W-017), onKeyDown 93.8% stop rule; ChannelList file 0x4c03b4.. unwritten (W-040 stand-ins). Workarounds: W-010, W-011, W-017 wait on files; W-040, W-041; W-016; W-018; W-021..W-023 (headers). A multi-agent run only on the owner's words in that session.
+**START HERE:** IRC block (Tribes files; reports ircconn/ircjoin 2026-11-26): headers: IRCTextEdit_dc -> SimGui::GuiIRCTextEdit in dlgIRCChat_p.h/p3 (W-017), then addHistory 0x4c3c2c (FearGuiIRCTextEdit_p1a) in; back-port fearGuiIRCChannelList 0x4c03b4.. (ends W-040), ChannelProps, BanControl, ServerList draft. combo p5 blocked. FearPlugin consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-016, W-018, W-021..W-023, W-040, W-041. Multi-agent only on the owner's words.
 Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -31,7 +31,7 @@ Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
-   retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. To do: apply 980 names; types into Ghidra.
+   retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. 980 names: 17 placed (june_names_retail.py, N-025), rest not in 1.000; to do: types into Ghidra.
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Tribes files: none open (`port_file.py --init` finds only darkstar files: copy program/ files by hand). At a stop rule: `blockers.csv`.
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.

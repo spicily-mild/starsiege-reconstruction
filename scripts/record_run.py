@@ -9,7 +9,7 @@ instructions before and after each address are printed with scripts/retdis.py so
 tables/class_runs.csv (the `runs` cell gets "(N requests, X M read, Y k out)" from `session_review.py --agents NAME` when that agent is found),
 tables/workarounds.csv (next free W-NNN, status open, found = today), docs/BORLAND_QUIRKS.md (next free CNN, after the last `| CNN |` row),
 docs/PROGRESS_LOG.md (after the last entry of the newest session block). It ends with one suggested STATUS line (never edited) and
-`table_lint.py`. A row whose key exists already (start address; blockers file+blocker_addr; class_runs `runs` without the token suffix;
+`table_lint.py`. A row whose key exists already (start address; blockers file+blocker_addr; class_runs `runs` without the token suffix plus `file`;
 workaround `what`; first 50 characters of a quirk; first 60 of a log text) makes the whole call refuse with exit 1 and nothing written:
 a second call is harmless.
 
@@ -123,7 +123,8 @@ def build(recs, name):
             new['blockers'].append(row)
         elif key == 'class_run':
             row = [d[f] for f in FIELDS['class_run']]
-            if any(BASE.sub('', r[2]) == row[2] for r in old['runs'][1:] + new['runs']): bad.append('class_runs runs=%r exists' % row[2])
+            # key = run + file (2026-11-26: one run writing two files gives two records with the same `runs`; ircjoin was refused)
+            if any(BASE.sub('', r[2]) == row[2] and r[0] == row[0] for r in old['runs'][1:] + new['runs']): bad.append('class_runs runs=%r file=%r exists' % (row[2], row[0][:40]))
             row[2] += token_suffix(name); new['runs'].append(row)
         elif key == 'workaround':
             if any(r[4] == d['what'] for r in old['work'][1:] + new['work']): bad.append('workaround %r exists' % d['what'][:40])

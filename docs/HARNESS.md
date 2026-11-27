@@ -523,3 +523,18 @@ match the failure words too, or a failed run waits for ever.
 - `scripts/ted_tool.py` (`dump`, `check`, `heights`; L-014): `.ted.vol`, GridFile `.dtf`, GridBlock `.dtb` (versions 1, 3, 4, 5).
   Gate in its docstring (157 of 157 held volumes to the last byte). `vol_hash.members_raw()` gives each member's bytes (shared reader).
 - `script_index.py` takes a tool's description up to the first colon: start a docstring's first line without one.
+
+## June 1999 names onto retail (`scripts/june_names_retail.py`, 2026-11-26)
+Proposes names from the June 1999 MSVC 5.0 debug build for retail 1.000's unnamed engine functions by order alignment, per June
+object: the out-of-line functions of an object sit in ONE non-COMDAT `.text` section in source order (measured: 158 objects with
+functions, every one has exactly one such section; header inlines and templates are COMDATs and are left out), retail functions in
+address order (`function_names_retail.csv`, `function_names_recon.csv` over it; stand-ins `vfunc_N`/`func_N`/`sub_X` count as
+unnamed). Same-named functions are anchors (longest increasing chain); between two anchors equal counts are paired in order (tiers
+A/B/C), more June than retail functions only when exactly one choice passes the `ret N` argument check (tier D). Check per pair:
+Borland `__fastcall` stack bytes (`ret N`) against the June signature; a retail stand-in's class must match the June class.
+Gate (two rounds, docstring has the table): anchors hidden 1, 2 and 3 in a row, 99.7-99.8% precision at 84-87% coverage; simulated
+June-only functions, tier D 97-98%. MSVC trap: statics are emitted after their first caller (console.obj), Borland keeps source
+order. Output `tables/msvc1999_names_retail.csv` (proposals only: the lead checks them before `function_names_recon.csv`).
+First run: 17 proposals (Core 9, Dgfx 8); the remaining 642 June-only names are mostly not in retail (glLoader wrappers, Window
+proxies, Terrain2, C forms of the Ml .asm files) or June-only functions in a gap (buildCoverBitmap and 28 others).
+`--show --obj WORD` prints every gap of an object; `--gate` the gate.

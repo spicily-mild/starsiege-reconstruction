@@ -12,7 +12,10 @@ confidence until a string, a script or a patch note confirms it.
 
 ## Loop for one class run
 1. **Pick.** `python3 -I scripts/class_queue.py --top 15`. Prefer runs with many small functions and many strings (console
-   plugins, classes the `.cs` scripts name: names and intent come almost free). Leave the giant switches
+   plugins, classes the `.cs` scripts name: names and intent come almost free). Before a brief (2026-11-26: three of the top 15 cost a
+   brief each and were not classes): `grep -i NAME tables/class_runs.csv` (a row = the file is done; its `left` column says what the
+   rest is); a run that is a known file's tail goes to NOT_RUNS in `class_queue.py` with the evidence. The `Not worked` list of an
+   earlier run's report (`recon/notes/reports/`) often names Tribes files next door: those come first (rule 2a). Leave the giant switches
    (`ESBasePlugin::consoleCallback` 47 KB, `DatPlugin::consoleCallback` 32 KB) for the `functional` tier.
 2. **Brief.** `.venv/bin/python -I scripts/make_brief.py CLASS` writes `work/briefs/<CLASS>.md` (RTTI, vtable, strings and callees
    per function, Tribes headers of the bases, Ghidra decompilation). Read it instead of the project.

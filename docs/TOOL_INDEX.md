@@ -79,6 +79,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `index_verify.py`: Re-read every file of a hash index twice from the disk and compare with the recorded sha256
 - `iscab.py`: Minimal InstallShield cabinet reader (data1.hdr + data1.cab, or a single-file .cab given twice), standard library only.
 - `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system (logical block 512, 1024 or 2048 B, from the PVD; A-010 2026-11-23).
+- `june_names_retail.py`: Names from Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf) proposed for retail 1.000's unnamed engine functions, by aligning each June object's function order with the retail function order.
 - `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
 - `ladder_names.py`: Mine the build ladder (every Starsiege exe we hold) for names retail 1.000 lacks
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).

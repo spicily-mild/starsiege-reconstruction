@@ -1860,3 +1860,20 @@ addr,name,confidence,evidence
 0x4c3d70,SimGui::GuiIRCTextEdit::inspectWrite,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
 0x4c3db0,SimGui::GuiIRCTextEdit::read,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
 0x4c3e08,SimGui::GuiIRCTextEdit::write,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x55b834,BitStream::clear,75,"GUESS from the June 1999 MSVC debug build: bitstream.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x55b970,BitStream::testBit,75,"GUESS from the June 1999 MSVC debug build: bitstream.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x564f5c,Persistent::Base::read,75,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x564f68,Persistent::Base::write,75,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x5654c0,Persistent::Base::readVersion,85,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x5654c8,Persistent::Base::writeVersion,85,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x5654cc,Persistent::Base::version,85,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x5654d0,Persistent::VersionedBase::readVersion,85,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x5654fc,Persistent::VersionedBase::writeVersion,85,"GUESS from the June 1999 MSVC debug build: persist.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x6260ec,GFXGlideDevice::~GFXGlideDevice,85,"GUESS from the June 1999 MSVC debug build: gglidedev.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x626128,GFXGlideDevice::lock,85,"GUESS from the June 1999 MSVC debug build: gglidedev.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x6261e4,GFXGlideDevice::flip,85,"GUESS from the June 1999 MSVC debug build: gglidedev.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x626270,GFXGlideDevice::getSurface,85,"GUESS from the June 1999 MSVC debug build: gglidedev.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x626e70,Glide::Surface::~Surface,85,"GUESS from the June 1999 MSVC debug build: glidesfc.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x627b80,Glide::EmitPoly2pDualTMU,85,"GUESS from the June 1999 MSVC debug build: glidesfc.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x6283c8,Glide::Surface::flip,85,"GUESS from the June 1999 MSVC debug build: glidesfc.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x64936c,SetMonoBits,75,"GUESS from the June 1999 MSVC debug build: g_font.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
