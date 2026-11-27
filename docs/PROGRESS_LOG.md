@@ -5212,3 +5212,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   SimTrigger::write 0x673194, both in the relink); gate `scripts/probes/trigger_gate.py`: 170 of 170 install records round trip,
   check 51 of 51 SAME; coverage 5,154 of 5,557 install objects decoded (was 4,982). MIS_FORMAT SimTrigger section; N-023; exported.
   Name guesses unchanged (sendPriorityMessage 0.3).
+- 74th session 2026-11-26: lab R-033 (a) answered (`from_lab/r033/`, four `.rec`, a player Banshee on a 1.000 server, 1.003r client).
+  parse_recording2 stopped in three: it tried the 20-byte control block first and byte 20 of a Flyer block was 0xFE. Retail
+  `Flyer::readRecordedControls` 0x4427e8 reads 8 x 4 bytes (+0xb40..+0xb54, +0xb70, +0xb74). Fix: the previous block's size is tried
+  first. Gate: 75 distinct .rec, 60 Starsiege, 59 to the end (Daves_Example stops as before). RECORDING_FORMAT, R-033 partly, N-024,
+  AFTER_RECONSTRUCTION row (server 0xC0000005 at JOIN GAME, once in three Flyer runs); exported, read back.

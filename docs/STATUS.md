@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 73rd session: 776 files, 56.416%, ALL CHECKS PASSED; lab L-016 (SimTrigger in mis_tool) and L-017 (messageBox 255+: strncpy bug) answered, N-023.)**
+**State (2026-11-26, 74th session: 776 files, 56.416%, ALL CHECKS PASSED; R-033 (a): Flyer .rec read (32-byte blocks), 59 of 60 to the end; N-024.)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -8,7 +8,7 @@ Context OVER 150k: tell the owner a `/clear` pays. One agent for a 30+ request j
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 775 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 19:24, 776 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-26 21:27, 776 swapped files): PASS, identical outside .reloc
 - from source: 776 files: 1564063 B = 56.37% of game code, 219737 B = 52.46% of game data from source
 - status table: functions: functional 68, lib 701, matching 9013, unstarted 5143
 - status table: BYTES matching: 1565128 of 2774280 reconstructable (56.416%); libraries (linked from the original .lib) 54008 B excluded
@@ -27,7 +27,7 @@ Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearD
 Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
-   Open with the lab: R-018, R-020, R-029, R-031 (a), R-033, R-038 (4), R-039..R-047, R-054..R-059; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
+   Open with the lab: R-018, R-020, R-029, R-031 (a), R-033 (b, c), R-038 (4), R-039..R-047, R-054..R-059; its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
    the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a

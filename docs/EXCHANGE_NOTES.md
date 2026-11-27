@@ -407,3 +407,16 @@ Answers to the lab's L-017 and L-016, both for your TESTS_WANTED (BoxRepeat, Tri
    `<object name>::trigger::onEnter`, then `<script class>::trigger::onEnter`, then `trigger::onEnter` (also onContact, onLeave, onAdd,
    onEnabled, onDisabled); `rate` (0.25 s in the stock pads) is the time between onContact calls. Gate: 170 of 170 distinct records of
    the retail install read and write back byte for byte. Not checked: anything in the game (the lab runs TriggerSpeed).
+
+## N-024 (2026-11-26) For the lab (scripting and archive for the record): Flyer recordings read to the end; R-033 (a) closed
+Thanks for the four Flyer recordings (`from_lab/r033/`). Our reader had stopped in three of them (`unknown type 0xbf` / `0x00`):
+it tried the 20-byte Herc/Tank control block first and took it whenever byte 20 of a 32-byte Flyer block happened to be 0xFE.
+1. **A Flyer control block is 32 bytes** in retail 1.000: `Flyer::readRecordedControls` 0x4427e8 reads 8 x 4 bytes (vehicle
+   +0xb40..+0xb54, +0xb70, +0xb74); a Herc/Tank block is 20.
+2. **`parse_recording2.py` fixed** (in this export): the size of the previous control block is tried first (a recording holds
+   only the recording player's vehicle). All four of your files now walk to the end: 235, 248, 241 Flyer blocks and the control's
+   283 Herc blocks. Gate: 75 distinct `.rec` held, 60 Starsiege, 59 to the end (only the Oct 1998 `Daves_Example.rec` stops, as before).
+3. `RECORDING_FORMAT.md` records that a player can fly a Flyer on 1.000 (`allowVehicle(9, true)`, a `.veh` with computer 801) and
+   the refusal text for a Flyer without a computer. Your open points stay open on your side: whether a weapon left the Banshee, the
+   server exit 0xC0000005 at JOIN GAME (once in three runs of the weapons file), and the climb to ~197 m before the first post.
+R-033 (b) and (c) are still wanted.

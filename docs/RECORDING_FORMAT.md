@@ -60,7 +60,7 @@ The packet bodies (ghost updates, net events) are BitStreams and are not decoded
 | 0x690DB8 | PacketStream::processRecorder (timed) |
 | 0x690FE4 | PacketStream::processRecorderFrame (frame-stepped; also writes the 0xFE marker) |
 | 0x4793E4 | Vehicle::readRecord |
-| Vehicle/Herc/Tank/Flyer slot 76 (0x47B0E8 / 0x4A85C0 / 0x439608 / 0x445038) | Vehicle::readRecordedControls |
+| Vehicle/Herc/Tank/Flyer slot 76 (1.004: 0x47B0E8 / 0x4A85C0 / 0x439608 / 0x445038; retail Flyer 0x4427e8) | Vehicle::readRecordedControls |
 | 0x4797A8 | Vehicle::readWeaponGroups |
 | 0x406CE4 | camera readRecord |
 | 0x55D070 | chat message readRecord |
@@ -153,8 +153,14 @@ Ids 259–261, 263, 266, 268 and 273 belong to classes whose registration isn't 
   current is %s)` and ends playback unless `$playOldRecording` is true (strings at retail file offsets 0x2b619d / 0x2b61ae).
 - **Control blocks** are 5 floats for Herc/Tank and 8 for a Flyer; `parse_recording2.py` now sizes each by what follows it. All 49,508
   in the corpus are 5 floats. Flyers are in the shipped game (datVehicle.cs ids 9, 18, 19, 91-93, 110, 111, 130-132) but are AI vehicles: no shipped
-  script allows one to a player, and a recording stores only the recording player's own vehicle (lab R-033 asks whether a player can fly one).
-- **Gate:** of 71 distinct `.rec` files held, 15 are Tribes recordings (`trorbs.zip`); of the 56 Starsiege ones 55 walk to the end
+  script allows one to a player, and a recording stores only the recording player's own vehicle.
+  **Flyer form tested (2026-11-26, lab R-033 (a)):** a player can fly one on 1.000 (map script `allowVehicle(9, true)`, as MIB Flyer
+  Expansion Pack 2.0 does; a Banshee `.veh` with computer 801). Four lab recordings (`from_lab/r033/`; 1.000 server, 1.003r client): the
+  control blocks are 32 bytes, as retail `Flyer::readRecordedControls` 0x4427e8 reads (8 x 4 bytes: +0xb40..+0xb54, +0xb70, +0xb74).
+  The reader now keeps the previous block's size (one player vehicle per file); trying 20 first had lost three of the four files where
+  byte 20 of a Flyer block was 0xFE. All four walk to the end (235 to 283 control blocks each; one file is a Herc control run).
+- **Gate:** of 75 distinct `.rec` files held (2026-11-26, with the lab's four R-033 files: 60 Starsiege ones, 59 to the end), earlier
+  of 71, 15 are Tribes recordings (`trorbs.zip`); of the 56 Starsiege ones 55 walk to the end
   byte for byte (16 `V 001.000r`, 39 `V 000.147r`-`0.305r`); `Daves_Example.rec` (Oct 1998 pick) has a pre-release layout (its kind 1
   carries 3 floats and no version text). Events: 99 of 67,230 packets fail, for event types without an unpacker yet (0x41d, 0x429,
   0x436, 0x476, 0x47e, 0x41e; Darkstar numbering: 0x400 + the SimEvent type, so 0x421 is RemoteCreateEvent) and RemoteCreateEvent.

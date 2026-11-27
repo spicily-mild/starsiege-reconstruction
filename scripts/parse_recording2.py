@@ -18,12 +18,12 @@ Reconstruction from the binary, not original code.
 no case 8; the writer puts the kind byte only: 73,072 such records in the corpus); a timed layout (u32 ms before each record) is
 refused as not Starsiege: retail 1.000 cannot write it (mode flag 0x714338 = 1 in the file, no code writes it); Tribes recordings use it; a
 control block (kind 4.1) is sized per record (5 floats Herc/Tank, 8 Flyer) by what follows it (vehicle='auto', the default).
-GATE (2026-11-23): 71 distinct .rec held (data/, the archive's picks): 15 are Tribes recordings (trorbs.zip), not Starsiege; of the 56
+GATE (2026-11-26, again after the sticky control size: 75 distinct, 60 Starsiege, 59 to the end, the same one stop). GATE (2026-11-23): 71 distinct .rec held (data/, the archive's picks): 15 are Tribes recordings (trorbs.zip), not Starsiege; of the 56
 Starsiege ones 55 walk to their end byte for byte (V 001.000r 16, V 000.147r-0.305r 39), 1 stops: Daves_Example.rec of the Oct 1998
 pick (a pre-release layout). Events (ssnet.py) of 67,230 packets: 99 fail (0.15%; 89 in the campaign cinematics cin*.rec): event
 types without an unpacker yet (0x41d 19, 0x429 7, 0x47e 4, 0x436 4, 0x476 4, 0x41e 3), RemoteCreateEvent (7), and EOF after them.
-Untested: a Flyer control block (Flyers are in the game but AI-flown; no shipped script gives one to a player, and a recording holds
-only the recording player's vehicle: lab R-033)."""
+Flyer control block (2026-11-26): tested on the lab's four R-033 (a) recordings (retail 1.000 server, 1.003r client, a Banshee):
+all four walk to their end with the size kept from the previous block (one player vehicle per file); before that, three stopped."""
 import struct, sys, collections
 CONTROL = {'herc': 20, 'tank': 20, 'flyer': 32}
 def _client1(d, p, vehicle, stats):
@@ -87,9 +87,14 @@ def _next_ok(d, p):
 
 def _control_size(d, p, stats):
     """a vehicle control block is 5 floats (Herc, Tank) or 8 (Flyer): Vehicle slot 76 of the controlled vehicle"""
-    for n, k in ((20, 'herc'), (32, 'flyer')):
-        if _next_ok(d, p + n): stats[f'control.{k}'] += 1; return n
-    stats['control.unsure'] += 1; return 20
+    # sticky (2026-11-26, lab R-033 (a)): a recording holds only the recording player's vehicle, so the size of the previous block
+    # is tried first; trying 20 first lost three Flyer recordings when byte 20 of a 32-byte block happened to be 0xFE.
+    # Retail sizes: Flyer::readRecordedControls 0x4427e8 reads 8 x 4 bytes (+0xb40..+0xb54, +0xb70, +0xb74).
+    order = ((20, 'herc'), (32, 'flyer'))
+    if _MODE.get('control') == 32: order = order[::-1]
+    for n, k in order:
+        if _next_ok(d, p + n): stats[f'control.{k}'] += 1; _MODE['control'] = n; return n
+    stats['control.unsure'] += 1; return _MODE.get('control', 20)
 
 def walk(d, verbose=False, vehicle='auto', packets=None, timed=None):
     """walk a recording: frame-stepped (0xFE ends a frame, FF FF FF ends the file) or timed (a u32 time in ms before each

@@ -102,3 +102,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-26 (S-026 answer, `SCRIPT_FACTS_FROM_RECON.md` §19): the first-start detail preset (SplashDelegate 0x537ea8, CPU table 0x6c4468)
   has no row above 450 MHz: a faster CPU runs `exec(prefs0);` and gets no preset. Every modern CPU hits it; a fix would cap at prefs333.
   The measurement assumes a fixed clock (a power-saving CPU may measure low). Not tested in the game.
+- 2026-11-26 (lab R-033 (a), `from_lab/r033/README.md`, run `_flyer1000_auto_2`): a retail 1.000 dedicated server exited with
+  0xC0000005 when the client pressed JOIN GAME a second time with a Banshee `.veh` (computer 801, weapons 10, 11); once in three runs of
+  the same file, cause not looked at. A player Flyer is a path no shipped script reaches, so it may hold untested code.
