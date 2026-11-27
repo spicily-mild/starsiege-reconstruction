@@ -26,6 +26,7 @@
 // Not swappable now: processEvent is identical after normalisation but its dynamic_cast<SimGui::HudManager*> and the inline constructor of
 // WeaponArrayMountEvent reference descriptors the delinker finds twice in retail (@$xt$9SimObject, @$bdele$qpv): needs communal pins.
 #include "tank_p.h"
+#include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include <string.h>
 #include "simAction.h"   // SimActionHandler::push/pop 0x58b24c/0x58b2f8
 
@@ -421,12 +422,11 @@ void Tank::soundStart()
    sndStopped = false;
    if (!sndPlaying && !disabled && def->soundId != -1)
    {
-      EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+      Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
       if (fx)
       {
-         Point3F zero(0, 0, 0);
-         int h = fx->create(def->soundId, (TMat3F *)&getTransform(), zero);
-         if (fx->isPlaying(h))
+         int h = (int) fx->playAt(def->soundId, getTransform(), Point3F(0, 0, 0));
+         if (fx->selectHandle((SFX_HANDLE) h))
          {
             sndHandle = h;
             sndPlaying = true;
@@ -444,10 +444,10 @@ void Tank::soundStop()
       sndPlaying = false;
       if (sndHandle)
       {
-         EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+         Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
          if (fx)
          {
-            fx->isPlaying(sndHandle);
+            fx->selectHandle((SFX_HANDLE) sndHandle);
             fx->stop();
             fx->release();
          }
@@ -463,13 +463,13 @@ void Tank::soundUpdate(TMat3F *tm, const Point3F &vel)
       soundStart();
    if (sndPlaying && sndHandle)
    {
-      EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+      Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
       if (fx)
       {
-         if (!fx->isPlaying(sndHandle))
+         if (!fx->selectHandle((SFX_HANDLE) sndHandle))
             soundStop();
          else
-            fx->setTransform(tm, vel);
+            fx->setTransform(*tm, vel);
       }
    }
 }

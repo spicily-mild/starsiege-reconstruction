@@ -191,17 +191,8 @@ public:
    char   sub_4973fc(int mult);          // 0x4973fc (veh4 GUESS 0.2: the ammunition capacity multiplier; true when it changed)
    bool   fire(int i, Vehicle *v, void *p, struct Obj604 *c, int b);   // 0x495354 (Weapon.h; the arguments are GUESSES)
 };
-// The effect manager object (found in the sim manager by id 0x15); a stub, as in Weapon.h (names GUESSES 0.2)
-class EffectManager : public SimObject
-{
-public:
-   int   isPlaying(int handle);          // 0x5aedac
-   void  sub_5af408(int id);             // 0x5af408 (vehicle-p3 GUESS 0.2: plays a sound/effect by tag)
-   void  stop();                         // 0x5af654
-   void  release();                      // 0x5af6fc (GUESS 0.2)
-   void  setTransform(TMat3F *tm, const Point3F &p);   // 0x5af72c
-   int   create(int id, TMat3F *tm, const Point3F &p);   // 0x5aefe8
-};    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
+// (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
+// drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
 
 
 // The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
@@ -300,7 +291,7 @@ public:
    int   f180;                           // +0x180 (veh6 GUESS 0.2: nonzero -> the vehicle replicates part damage/repair to the clients; overlaps the slot array in the old layout)
    short slots2[2];                      // +0x184
    float aimRate;                        // +0x188 (GUESS 0.3: the largest change of an aim angle per second)
-   short slotsTail[6];                   // +0x18c
+   short slotsTail[10];                  // +0x18c (was [6], which put soundId at +0x198: Tank::soundStart 0x42fa44 reads +0x1a0, 74th session)
    int   soundId;                        // +0x1a0 (GUESS 0.3: the id of the vehicle's looping sound; -1: none)
 };
 

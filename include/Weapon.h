@@ -175,18 +175,8 @@ public:
    void  recalcMass();
 };
 
-// The effect manager object (found in the sim manager by id 0x15) that plays a weapon's effect; a stub, member names GUESSES (0.2).
-// It is the sound manager Sfx::Manager of soundFX.h (weaparr N3, 2026-11-26: these externs do not link; new code uses the soundFX.h
-// inlines selectHandle/stop/setTransform/play/PlayAt). Kept for the unswapped drafts that still use it (Weapon_c, tank_p1/p2, vehicle_m5).
-class EffectManager : public SimObject
-{
-public:
-   int   isPlaying(int handle);          // 0x5aedac
-   void  stop();                         // 0x5af654
-   void  setTransform(TMat3F *tm, const Point3F &p);   // 0x5af72c
-   int   start();                        // 0x5af5d0
-   int   create(int id, TMat3F *tm, const Point3F &p);   // 0x5aefe8
-};
+// (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
+// drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
 
 // One weapon (retail RTTI: Weapon 608 B, base SimObject@0, vtable 0x6c793c, 25 slots; the fxRenderImage member at +0x1d0 has the
 // RTTI size 144 and runs to the end). Layout from the constructor 0x498188 and every function that reads a field. Names GUESSES (0.3).

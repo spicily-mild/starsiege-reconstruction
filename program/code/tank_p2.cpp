@@ -1,6 +1,7 @@
 // Reconstruction (Starsiege-only; draft of the middle of the 1999 Tank sources, retail 1.000 0x430918-0x432b00; the exact runs are swapped as
 // partial files tank_p2a.cpp ...). All names are GUESSES, see tank_p.h.
 #include "tank_p.h"
+#include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include <string.h>
 #include <m_mul.h>
 #include "console.h"
@@ -222,18 +223,18 @@ void Tank::setMode(int newMode)
             {
                Point3F p;
                p.set();
-               EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+               Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
                if (fx)
-                  fx->create(0x706d8, &xform, p);
+                  fx->playAt(0x706d8, xform, p);
             }
             break;
          case 4:
             {
                Point3F p;
                p.set();
-               EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+               Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
                if (fx)
-                  fx->create(0x706d7, &xform, p);
+                  fx->playAt(0x706d7, xform, p);
             }
             break;
          }

@@ -2,6 +2,7 @@
 // data lookups and the weapon mount calls. Written function by function; compiled and compared only (see Weapon_p1.cpp for the file
 // bounds and the class evidence). Names GUESSES (see Weapon.h).
 #include "Weapon.h"
+#include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 
 extern void reactorAttach(void *reactor, float *value, int zero, float a, float b);   // 0x54ce24 (GUESS 0.2)
 extern void reactorDetach(void *reactor, float *value);                               // 0x54cea4 (GUESS 0.2)
@@ -200,23 +201,23 @@ bool Weapon::trigger()
    if (data->effectId != -1)
    {
       SimManager *m = manager;
-      EffectManager *fx = (EffectManager *)m->findObject(0x15);
+      Sfx::Manager *fx = Sfx::Manager::find(m);   // was the stand-in EffectManager (soundFX.h inline)
       if (fx)
       {
-         if (fx->isPlaying(effectHandle))
+         if (fx->selectHandle((SFX_HANDLE) effectHandle))
          {
             fx->stop();
-            fx->setTransform(mount->getTransform(), Point3F(0, 0, 0));
-            fx->start();
+            fx->setTransform(*mount->getTransform(), Point3F(0, 0, 0));
+            fx->play();
          }
          else
          {
             SimManager *m2 = manager;
             int id = data->effectId;
             TMat3F *tm = mount->getTransform();
-            EffectManager *f2 = (EffectManager *)m2->findObject(0x15);
+            Sfx::Manager *f2 = Sfx::Manager::find(m2);   // was the stand-in EffectManager (soundFX.h inline)
             if (f2)
-               effectHandle = f2->create(id, tm, Point3F(0, 0, 0));
+               effectHandle = (int) f2->playAt(id, *tm, Point3F(0, 0, 0));
             else
                effectHandle = 0;
          }

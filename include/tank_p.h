@@ -40,16 +40,8 @@ public:
    void   aimAll(float *angles, TMat3F *base, char force);   // 0x496128 (Weapon.h)
    void   sub_4964f4(void *list);        // 0x4964f4 (tank3 GUESS 0.2: sets up the weapons from the definition's list at +0x128)
 };
-// The effect manager object (found in the sim manager by id 0x15); a stub, as in Weapon.h (names GUESSES 0.2)
-class EffectManager : public SimObject
-{
-public:
-   int   isPlaying(int handle);          // 0x5aedac
-   void  stop();                         // 0x5af654
-   void  release();                      // 0x5af6fc (GUESS 0.2)
-   void  setTransform(TMat3F *tm, const Point3F &p);   // 0x5af72c
-   int   create(int id, TMat3F *tm, const Point3F &p);   // 0x5aefe8
-};    // 268 B in retail (Weapon.h); only passed around and sent queries/events here
+// (was the stand-in class EffectManager, the simulation object 0x15: it is Sfx::Manager of soundFX.h; 2026-11-26, 74th session the
+// drafts use soundFX.h: isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play 0x5af408/0x5af5d0)
 
 
 // The object at Vehicle +0x594 is an ESShapeInstance (esShapeInstance.h, the one definition; the stand-in member names of this header
@@ -129,7 +121,7 @@ public:
    unsigned char bytes[0x164 - 0x158];   // +0x158 (copied into a local buffer for the weapon array)
    short slots[18];                      // +0x164 (numSlots shorts, copied to the vehicle at +0x728; the array runs on past +0x188)
    float aimRate;                        // +0x188 (GUESS 0.3: the largest change of an aim angle per second)
-   short slotsTail[6];                   // +0x18c
+   short slotsTail[10];                  // +0x18c (was [6], which put soundId at +0x198: Tank::soundStart 0x42fa44 reads +0x1a0, 74th session)
    int   soundId;                        // +0x1a0 (GUESS 0.3: the id of the vehicle's looping sound; -1: none)
 };
 

@@ -15,6 +15,7 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "vehicle_m5.h"
+#include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include "BayesNet.h"
 #include "PlayerManager.h"
 #include <string.h>
@@ -149,15 +150,15 @@ void Vehicle::setCloaked(bool on)
       {
          if (on && !flags5d4.test(0x20))
          {
-            EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
             if (fx)
-               fx->sub_5af408(0x706da);
+               fx->play((DWORD) 0x706da);
          }
          else if (!on && flags5d4.test(0x20))
          {
-            EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
             if (fx)
-               fx->sub_5af408(0x706da);
+               fx->play((DWORD) 0x706da);
          }
       }
       if (image)
@@ -177,15 +178,15 @@ void Vehicle::setPowered(bool on)
       {
          if (on && !flags5d4.test(0x40))
          {
-            EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
             if (fx)
-               fx->sub_5af408(0x706db);
+               fx->play((DWORD) 0x706db);
          }
          else if (!on && flags5d4.test(0x40))
          {
-            EffectManager *fx = (EffectManager *)manager->findObject(0x15);
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
             if (fx)
-               fx->sub_5af408(0x706dc);
+               fx->play((DWORD) 0x706dc);
          }
       }
    }
@@ -553,10 +554,10 @@ void Vehicle::onRemove()
    if (effectHandle5c0)
    {
       SimManager *m = manager;
-      EffectManager *fx = (EffectManager *)m->findObject(0x15);
+      Sfx::Manager *fx = Sfx::Manager::find(m);   // was the stand-in EffectManager (soundFX.h inline)
       if (fx)
       {
-         fx->isPlaying(effectHandle5c0);
+         fx->selectHandle((SFX_HANDLE) effectHandle5c0);
          fx->stop();
          fx->release();
       }
