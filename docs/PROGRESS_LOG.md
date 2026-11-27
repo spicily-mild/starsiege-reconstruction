@@ -5400,3 +5400,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   at stop rule); GuiButton declared locally in saveLoadDelegate*.cpp: move to saveLoadDelegate_p.h. MainMenuDelegate: two files in the brief
   range (PlayDelegate file 0x53b32c-0x53b974 for a fresh agent); mainMenuDelegate_p.h still holds stand-in names (headers clean-up).
   ProfilePack: twin J11Dbg_4d63d4 is compareEntries (qsort, _stricmp): replace the twin with a part.
+- Lead, after the wave: simGuiProfilePack_p0.cpp (compareEntries 0x4d63d4, 29 B; two locals give retail's load order) replaces twin J11Dbg_4d63d4
+  (placeholder_names.csv row: it was named a debug trace; the callee 0x671af8 is stricmp); p1 calls it by name. ALL CHECKS PASSED, 848 files.
+  GuiScanxEntry head 0x5011fc: not a small item: the ctor stores vtable 0x6db348 (C30), whole file needed (blockers.csv row).
