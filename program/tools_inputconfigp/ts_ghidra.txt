@@ -1,0 +1,251 @@
+// ==== FUN_0040eabc @ 0x40EABC
+
+void FUN_0040eabc(undefined1 *param_1)
+
+{
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  *param_1 = 0;
+  param_1[1] = 1;
+  *(undefined4 *)(param_1 + 8) = 0;
+  *(undefined4 *)(param_1 + 4) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0;
+  return;
+}
+
+// ==== ToggledSystem__setActive @ 0x40EAE0
+// [carried:code-analysis] ToggledSystem::setActive
+
+/* [carried:code-analysis] ToggledSystem::setActive */
+
+void ToggledSystem__setActive(char *param_1,char param_2,int param_3)
+
+{
+  if (param_3 == 0) {
+    *param_1 = param_2;
+  }
+  else if ((*param_1 != param_2) && (*(int *)(param_1 + 0x10) != 0)) {
+    if (*param_1 != '\0') {
+      FUN_0054cea4(param_3,param_1 + 4);
+    }
+    if (param_2 != '\0') {
+      FUN_0054ce24(param_3,param_1 + 4,param_1 + 1,*(undefined4 *)(*(int *)(param_1 + 0x10) + 0xbc),
+                   0x51ba43b7);
+      param_1[1] = '\x01';
+    }
+    *param_1 = param_2;
+  }
+  return;
+}
+
+// ==== FUN_0040eb40 @ 0x40EB40
+// [code target] call x1
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* [code target] call x1 */
+
+void FUN_0040eb40(char *param_1,float *param_2,int *param_3,undefined4 param_4,float param_5)
+
+{
+  float fVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  longdouble in_ST0;
+  longdouble lVar6;
+  longdouble lVar7;
+  longdouble lVar8;
+  longdouble in_ST1;
+  longdouble in_ST2;
+  longdouble in_ST3;
+  longdouble in_ST4;
+  undefined1 local_60 [4];
+  int local_5c;
+  int local_54;
+  undefined4 local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float *local_8;
+  
+  local_8 = param_2;
+  if ((*param_1 == '\0') || (param_1[1] != '\0')) {
+    param_1[4] = '\0';
+    param_1[5] = '\0';
+    param_1[6] = '\0';
+    param_1[7] = '\0';
+    if ((*param_1 != '\0') && ((param_3 != (int *)0x0 && (*(int *)(param_1 + 0x10) != 0)))) {
+      lVar6 = (longdouble)*(float *)(param_1 + 8);
+      iVar2 = FUN_006adc90();
+      *(float *)(param_1 + 8) = param_5 + *(float *)(param_1 + 8);
+      lVar7 = (longdouble)*(float *)(param_1 + 8);
+      iVar3 = FUN_006adc90();
+      if (iVar2 != iVar3) {
+        FUN_0040e9a0(local_60);
+        local_50 = 0xffffffff;
+        local_4c = 0xffffffff;
+        local_48 = 0x20000000;
+        local_c = *(float *)(*(int *)(param_1 + 0x10) + 0xb4);
+        local_40 = *local_8 - local_c;
+        local_3c = local_8[1] - local_c;
+        local_38 = local_8[2] - local_c;
+        local_10 = *(float *)(*(int *)(param_1 + 0x10) + 0xb4);
+        local_34 = local_10 + *local_8;
+        local_30 = local_10 + local_8[1];
+        local_2c = local_10 + local_8[2];
+        (**(code **)(*param_3 + 0x8c))(param_3,&local_50,local_60);
+        for (iVar2 = 0; iVar2 < local_5c; iVar2 = iVar2 + 1) {
+          iVar3 = *(int *)(local_54 + iVar2 * 4);
+          lVar8 = lVar7;
+          if (*(char *)(*(int *)(iVar3 + 0x20c) + 0x10a) != '\0') {
+            if (*(char *)(iVar3 + 0x47d) == '\0') {
+              iVar4 = 0;
+            }
+            else {
+              iVar4 = *(int *)(iVar3 + 0x3f0);
+            }
+            if (iVar4 == *(int *)(param_1 + 0xc)) {
+              local_14 = *(float *)(iVar3 + 0xbc) - *local_8;
+              local_18 = *(float *)(iVar3 + 0xc0) - local_8[1];
+              local_1c = *(float *)(iVar3 + 0xc4) - local_8[2];
+              lVar8 = lVar6;
+              lVar6 = in_ST0;
+              in_ST0 = in_ST1;
+              in_ST1 = in_ST2;
+              in_ST2 = in_ST3;
+              in_ST3 = in_ST4;
+              FUN_0064d4c1();
+              local_20 = *(float *)(*(int *)(param_1 + 0x10) + 0xb8) *
+                         (float)((longdouble)_DAT_0040ed9c -
+                                lVar7 / ((longdouble)*(float *)(*(int *)(param_1 + 0x10) + 0xb4) *
+                                        (longdouble)*(float *)(*(int *)(param_1 + 0x10) + 0xb4)));
+              local_24 = 1.0;
+              in_ST4 = in_ST3;
+              uVar5 = FUN_00645938(&DAT_0071dc38);
+              fVar1 = (float)uVar5 * _DAT_0040eda0 * local_24 + _DAT_0040eda4;
+              local_28 = 1.0;
+              uVar5 = FUN_00645938(&DAT_0071dc38);
+              if (((float)uVar5 * _DAT_0040eda0 * local_28 + _DAT_0040eda4) * fVar1 < local_20) {
+                FUN_0044998c(iVar3,0,2);
+              }
+            }
+          }
+          lVar7 = lVar8;
+        }
+        FUN_0040e9c8(local_60,2);
+      }
+    }
+  }
+  else {
+    ToggledSystem__setActive(param_1,0,param_4);
+  }
+  return;
+}
+
+// ==== FUN_0040eda8 @ 0x40EDA8
+
+void FUN_0040eda8(int param_1,int param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x14) = 0;
+  iVar1 = 0;
+  while( true ) {
+    if (DAT_0071dc28 <= iVar1) {
+      return;
+    }
+    if (param_2 == **(int **)(iVar1 * 4 + DAT_0071dc34)) break;
+    iVar1 = iVar1 + 1;
+  }
+  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)(iVar1 * 4 + DAT_0071dc34);
+  *(undefined4 *)(param_1 + 0x14) = param_3;
+  return;
+}
+
+// ==== FUN_0040edf4 @ 0x40EDF4
+// [code target] call x1
+
+/* [code target] call x1 */
+
+int FUN_0040edf4(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  while( true ) {
+    if (DAT_0071dc28 <= iVar1) {
+      iVar1 = FUN_00448474();
+      if (iVar1 != 0) {
+        *(undefined1 *)(iVar1 + 0x24) = 0;
+        *(undefined1 *)(iVar1 + 0xb0) = 1;
+      }
+      DAT_0071dc28 = DAT_0071dc28 + 1;
+      if (DAT_0071dc2c < DAT_0071dc28) {
+        FUN_004025e8(&DAT_0071dc28,DAT_0071dc28);
+      }
+      *(int *)(DAT_0071dc34 + -4 + DAT_0071dc28 * 4) = iVar1;
+      return iVar1;
+    }
+    if (param_1 == **(int **)(iVar1 * 4 + DAT_0071dc34)) break;
+    iVar1 = iVar1 + 1;
+  }
+  return *(int *)(iVar1 * 4 + DAT_0071dc34);
+}
+
+// ==== FUN_0040ee80 @ 0x40EE80
+// [code target] .data pointer x1
+
+/* [code target] .data pointer x1 */
+
+void FUN_0040ee80(void)
+
+{
+  FUN_00402558(&DAT_0071dc28,5);
+  FUN_00645878(&DAT_0071dc38,0x8377);
+  return;
+}
+
+// ==== FUN_0040eea0 @ 0x40EEA0
+// [code target] .data pointer x1
+
+/* [code target] .data pointer x1 */
+
+void FUN_0040eea0(void)
+
+{
+  FUN_00402528(&DAT_0071dc28,0);
+  return;
+}
+
+// ==== FUN_0040eec8 @ 0x40EEC8
+// [code target] call x1
+
+/* [code target] call x1 */
+
+void FUN_0040eec8(int param_1)
+
+{
+  *(undefined4 *)(param_1 + 8) = 0;
+  *(undefined4 *)(param_1 + 0xc) = 0;
+  *(undefined1 *)(param_1 + 4) = 1;
+  *(undefined4 *)(param_1 + 0x10) = 0;
+  return;
+}
+

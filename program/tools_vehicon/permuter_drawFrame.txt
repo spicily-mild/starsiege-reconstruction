@@ -1,0 +1,13 @@
+start _SimGui_GuiVehIcon_drawFrame_qqrp10GFXSu_0x503094: exact False, same size False, -S 98.3%, raw 93.2%
+round 1: 26 candidates
+  better: swap_decls  exact False same size True -S 97.9 raw 83.2
+  better: hoist_decl  exact False same size True -S 99.2 raw 73.5
+  better: split_init  exact False same size True -S 99.2 raw 95.0
+round 2: 66 candidates
+  better: split_init+hoist_decl  exact False same size True -S 99.6 raw 83.2
+  better: split_init+split_init  exact False same size True -S 99.6 raw 96.2
+  better: split_init+split_init  exact False same size True -S 99.6 raw 98.3
+round 3: 59 candidates
+  better: split_init+split_init+hoist_decl  exact False same size True -S 100.0 raw 86.1
+  better: split_init+split_init+split_init  exact False same size True -S 100.0 raw 99.6
+best: split_init+split_init+split_init -> exact False same size True -S 100.0 raw 99.6 (start -S 98.3 raw 93.2); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiVehIcon_drawFrame_qqrp10GFXSu_0x503094/best.cpp.txt

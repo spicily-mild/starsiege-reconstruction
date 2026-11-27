@@ -1,0 +1,40 @@
+{
+   if (bool(frames))
+   {
+      GFXBitmap *a = frames->getBitmap(active ? (pressed ? 2 : 1) : 0);
+      GFXBitmap *b = frames->getBitmap(active ? (pressed ? 5 : 4) : 3);
+      Point2I pt;
+      pt = offset;
+      sfc->drawBitmap2d(b, &pt, GFX_FLIP_X);
+      pt.y += (extent.y - b->height) - 1;
+      sfc->drawBitmap2d(b, &pt, GFX_FLIP_XY);
+      pt.x += (extent.x - a->width) - 1;
+      sfc->drawBitmap2d(a, &pt, GFX_FLIP_XY);
+      pt.y = offset.y;
+      sfc->drawBitmap2d(a, &pt, GFX_FLIP_X);
+      int col = active ? (pressed ? 0xec : 0xee) : 0xf2;
+      Point2I s;
+      s = offset;
+      s.x += b->width;
+      Point2I e;
+      e = offset;
+      e.x += (extent.x - a->width) - 2;
+      sfc->drawLine2d(&s, &e, col);
+      s.y += extent.y - 2;
+      e.y = s.y;
+      sfc->drawLine2d(&s, &e, col);
+      e.x = s.x = offset.x;
+      s.y = b->height + offset.y;
+      e.y = (offset.y + extent.y - 2) - b->height;
+      sfc->drawLine2d(&s, &e, col);
+      s.x++;
+      e.x++;
+      sfc->drawLine2d(&s, &e, col);
+      e.x = offset.x + extent.x - 2;
+      s.x = e.x;
+      sfc->drawLine2d(&s, &e, col);
+      s.x--;
+      e.x--;
+      sfc->drawLine2d(&s, &e, col);
+   }
+}

@@ -1,0 +1,826 @@
+# Files of recon/ (layout recon/<library>/code/<file>, compiled from recon/<library> as code\<file>, see calibrate.compile_at) that swap into the retail relink (tools/check_state --full). One per line: source  _TEXT  [_DATA]   (retail addresses)
+# _DATA may be omitted when the object's own references locate it. A file with no _DATA of its own may be given the address of a vtable it keeps as _DATA. _BSS, communals (inline functions, vtables, type descriptors) and startup entries are located automatically (scripts/delink_retail.py --swap). Extra KEY=HEX tokens go to the delinker as they are (e.g. _BSS=75d9c0 for a BSS global its own code never references).
+recon/gfx/code/g_pal.cpp         6498a0 70e7e8
+recon/dnet/code/loopnet.cpp      66ab60 713a98
+recon/dnet/code/DNet.cpp         668ab8 713790
+recon/sim/code/WinTools.cpp      5797b4 6ebc84
+recon/console/code/console.cpp   5d387c 6fb548
+recon/console/code/eval.cpp      5d6424 6fba50
+recon/common/code/BayWatch.cpp           6a2cac 71a0f0
+recon/window/code/GWTreeView.cpp         56afec 6ea9d8
+recon/simgui/code/chunkedBitmap.cpp      5cde38 
+recon/gfx/code/g_cds.cpp                 6363e8 703fbc
+recon/sim/code/inspectWindow.cpp         5920c8 6ef000
+recon/simobjects/code/movPlay.cpp        5a54b0 6f4c60
+recon/gfx/code/p_txcach.cpp              643cf0 70e3b8
+recon/sim/code/simGuiConsolePlugin.cpp   5815a8 6ec574
+recon/common/code/simMagnet.cpp          674594 
+recon/common/code/simMarker.cpp          6738f4 714e28
+recon/common/code/simMovingShape.cpp     67633c 715270
+recon/sim/code/simResource.cpp           58a004 
+recon/common/code/simSoundSource.cpp     67429c 
+recon/common/code/simTSShape.cpp         67e968 7155cc
+recon/simgui/code/simGuiBase.cpp         5b91cc 6f62a8
+recon/gfx/code/g_bitmap.cpp              647248
+recon/common/code/simShapeGroupRep.cpp   675afc
+recon/sim/code/netEventManager.cpp       66f2dc
+recon/core/code/filwstrm.cpp        55ede0
+recon/window/code/gwDeviceManager.cpp 569b50
+recon/console/code/tagDictionary.cpp 5ce40c 6f9e70
+recon/core/code/stringTable.cpp     55d7c0
+recon/common/code/simShape.cpp          674798 714ff8
+recon/sim/code/simPreLoadManager.cpp   598844 6efa50
+recon/common/code/simTrigger.cpp        671d9c 714bf8
+recon/sim/code/simVolume.cpp            589b14 6ecdd4
+recon/core/code/resManager.cpp          560620 6e9ea0
+recon/ts3/code/ts_shape.cpp             615434 7007ac
+recon/sim/code/netGhostManager.cpp      66fc5c 7144e4
+recon/console/code/consoleInternal.cpp  5d4d5c 6fb8b8
+recon/simgui/code/simGuiCtrl.cpp        5b92e0 6f62f8
+recon/simgui/code/simGuiSimpleText.cpp  5c0924 6f6e04
+recon/simobjects/code/MissionSelect.cpp 5aa1c4 6f5170
+recon/dnet/code/UDPNet.cpp              6692f8 71386c
+recon/simobjects/code/simPath.cpp       5a7f50 6f4f0c
+recon/sim/code/netPacketStream.cpp      66deec 714338
+recon/sim/code/simCanvas.cpp            5894c8 6eca2c
+recon/terrain/code/grdBlock.cpp         5d8898 6fd638
+recon/terrain/code/grdFile.cpp          5e0754 6fd800
+recon/ts3/code/ts_material.cpp   60aef4 700558
+recon/sim/code/simTreeView.cpp   575570 6eb188
+recon/window/code/gwCanvas.cpp   5689d4 6ea4b4
+recon/common/code/ircClient.cpp  662854 712cb4
+recon/sim/code/simBase.cpp       57eb9c 6ec140
+recon/gfx/code/gOGLDev.cpp       645ab0 70e4dc
+recon/ts3/code/ts_camera.cpp     6044d4
+recon/ts3/code/ts_PointArray.cpp 60e1d4
+recon/interior/code/itrinstance.cpp 5f64f0 6ffff8
+recon/ts3/code/ts_CelAnimMesh.cpp 605ea0 700320
+recon/simobjects/code/MissionPlugin.cpp 6989e0 7178f4
+recon/dnet/code/VCProtocol.cpp   669ea4 7139b0
+recon/core/code/base.cpp         55b1fc 6e91e4
+recon/common/code/esfPlugin.cpp  67376c 714d9c
+recon/gfx/code/gfxRes.cpp        64a930 70e81c
+recon/terrain/code/grdcollision.cpp 5dc8dc 6fd794
+recon/common/code/ircPlugin.cpp  66856c 7135f0
+recon/simobjects/code/movPlayPlugin.cpp 59ab28 6f0590
+recon/gfx/code/p_funcs.cpp       642a18 70e34c
+recon/simobjects/code/redbookPlugin.cpp 59b5c0 6f0910
+recon/sim/code/simConsoleEvent.cpp 5915a0 6eee00
+recon/simgui/code/simGuiBitmapBox.cpp 5c8260 6f94f0
+recon/simgui/code/simGuiBitmapCtrl.cpp 5bffe4 6f6b6c
+recon/simgui/code/simGuiPaletteCtrl.cpp 5c0734 6f6ccc
+recon/sim/code/simNetObject.cpp  58ba20 6ed2dc
+recon/common/code/simShapePlugin.cpp 675984 71511c
+recon/sim/code/simTagDictionary.cpp 591348
+recon/simobjects/code/soundFXBuffer.cpp 5aff20 6f5540
+recon/simgui/code/simGuiArrayCtrl.cpp 5bd100 6f6718
+recon/simgui/code/simGuiActiveCtrl.cpp 5bcb58 6f65a8
+recon/gfx/code/g_ddraw.cpp       637418 704128
+recon/simobjects/code/shellOpenPlugin.cpp 5995c0 6efba8
+recon/simobjects/code/netPlugin.cpp 59afe0 6f078c
+recon/common/code/BWEditNode.cpp 6a44b4 71a854
+recon/common/code/BWNEdit.cpp 6a577c 71a8a8
+recon/common/code/BayesChance.cpp 6a2728 71a0f0
+recon/common/code/BayesNet.cpp 6a1c28 719ecc
+recon/landscape/code/LS_Cmplx.cpp 5ea858 6fe0e8
+recon/landscape/code/LS_Exec.cpp 5ead54 
+recon/landscape/code/LS_Fill.cpp 5eb68c 6fe180
+recon/landscape/code/LS_Fltr.cpp 5eba60 6fe1e8
+recon/landscape/code/LS_Stack.cpp 5ef3c8 6ff1d0
+recon/landscape/code/LS_terrain.cpp 5ea0bc 
+recon/simobjects/code/SSSimObjectPersTags.cpp 6a0840 7199f0
+recon/simgui/code/SimGuiAnimateBMA.cpp 5b26e4 6f5a0c
+recon/simobjects/code/SimPathManager.cpp 5a6750 6f4d9c
+recon/gfx/code/b_draw.cpp 63b214 
+recon/core/code/bitset.cpp 55b5b4 
+recon/core/code/blkstrm.cpp 55ddfc 
+recon/simobjects/code/boxRender.cpp 5a6074 
+recon/common/code/commonPersTags.cpp 668430 71352c
+recon/core/code/crc16.cpp 55c710 6e968c
+recon/common/code/esfObjectPersTags.cpp 6800e4 715704
+recon/core/code/fileName.cpp 55c744 6e988c
+recon/core/code/filrstrm.cpp 55e5cc 
+recon/core/code/filstrm.cpp 55ea08 6e9a4c
+recon/gfx/code/g_barray.cpp 648104 
+recon/gfx/code/g_clear.cpp 63a420 
+recon/gfx/code/g_clip.cpp 639b60 
+recon/gfx/code/g_font.cpp 64882c 70e5fc
+recon/gfx/code/g_fontrend.cpp 63965c 
+recon/gfx/code/g_mem.cpp 635dfc 
+recon/gfx/code/g_point.cpp 639b08 
+recon/gfx/code/gdevice.cpp 625bec 
+recon/gfx/code/glLoader.cpp 633158 7026b4
+recon/terrain/code/grdEdgeTable.cpp 5df4b0 
+recon/terrain/code/grdHRLM.cpp 5e2498 6fd940
+recon/terrain/code/grdHeight.cpp 5e1e44
+recon/window/code/gwEditBox.cpp 56a160 6ea76c
+recon/window/code/gwMain.cpp 56a2dc 6ea774
+recon/window/code/gwMenu.cpp 56a72c 
+recon/window/code/gwMsg.cpp 56a8a8 
+recon/simobjects/code/ia3d.cpp 598e64 
+recon/simobjects/code/interiorPlugin.cpp 697c48 717330
+recon/dnet/code/ipxnet.cpp 66b360 713bb0
+recon/interior/code/itrbit.cpp 6009a4 
+recon/interior/code/itrgeometry.cpp 5f4c84 6fffa8
+recon/interior/code/itrlighting.cpp 5fb174 7000d4
+recon/interior/code/itrmetrics.cpp 600954 _BSS=75d9c0
+recon/interior/code/itrrender.cpp 5fcdb8 700184
+recon/interior/code/itrshape.cpp 600c38 700198
+recon/gfx/code/l_draw.cpp 645530 
+recon/dnet/code/logfile.cpp 66be68 
+recon/landscape/code/ls_block.cpp 5ef994 
+recon/core/code/lzhrstrm.cpp 55f0f0 
+recon/core/code/lzhuff.cpp 55f454 6e9ba8
+recon/core/code/lzhwstrm.cpp 55f9dc 
+recon/ml/code/m_coll.cpp 64ae98 
+recon/ml/code/m_collision.cpp 64d354 
+recon/ml/code/m_euler.cpp 64d52c 
+recon/ml/code/m_mulf.cpp 64dc0c 
+recon/ml/code/m_plane.cpp 64e6e0 
+recon/ml/code/m_quat.cpp 64eb68 
+recon/core/code/memstrm.cpp 56014c 
+recon/interior/code/polyBSPClip.cpp 601658
+recon/gfx/code/r_draw.cpp 63bd10 
+recon/simobjects/code/redbook.cpp 5a48dc 6f4bc0
+recon/core/code/registry.cpp 55cf28 6e98c8
+recon/core/code/resDictionary.cpp 560390 
+recon/core/code/rlerstrm.cpp 561a54 
+recon/core/code/rlewstrm.cpp 561d90 
+recon/sim/code/simCollideable.cpp 680aac 715ea8
+recon/sim/code/simCollision.cpp 58429c 
+recon/sim/code/simConsolePlugin.cpp 591d78 6eef78
+recon/common/code/simDamageEv.cpp 671b34 714bd0
+recon/sim/code/simDictionary.cpp 58138c 
+recon/simobjects/code/simExplosion.cpp 680f88 715ea8
+recon/simobjects/code/simExplosionCloud.cpp 683058 716108
+recon/simobjects/code/simExplosionTable.cpp 682988 71603c
+recon/simobjects/code/simFire.cpp 68d714 716b10
+recon/simgui/code/simGuiPersTags.cpp 5c2720 6f76a4
+recon/simgui/code/simGuiTestCtrl.cpp 5bdec4
+recon/simgui/code/simGuiTestRadial.cpp 5be3a8 6f69e4
+recon/simobjects/code/simInteriorGrouping.cpp 69813c 71769c
+recon/sim/code/simLightGrp.cpp 58405c 6ec834
+recon/simobjects/code/simObjectPersTags.cpp 5b2010 6f57cc
+recon/sim/code/simSetIterator.cpp 5913ac 
+recon/common/code/simShapeGroup.cpp 6759c4 
+recon/simobjects/code/simSoundSequence.cpp 5b14b4 6f5670
+recon/sim/code/simTimerGrp.cpp 58928c 
+recon/sim/code/simToolwin.cpp 576f94 6eb964
+recon/simobjects/code/simTreePlugin.cpp 59e84c 6f21f4
+recon/simobjects/code/simWinConsolePlugin.cpp 598f3c 6efad4
+recon/sim/code/simev.cpp 583b8c 6ec774
+recon/simgui/code/simguitestcheck.cpp 5cda3c 6f9e50
+recon/simobjects/code/skyPlugin.cpp 697914 7172d8
+recon/simobjects/code/soundFXPlugin.cpp 59eefc 6f2520
+recon/simobjects/code/terrainPlugin.cpp 5a43dc 6f4860
+recon/core/code/threadBase.cpp 55dbb0 
+recon/core/code/timer.cpp 55dcb8 
+recon/interior/code/tplane.cpp 602660 7002a4
+recon/ts3/code/ts_BoundingBox.cpp 60331c 7002c0
+recon/ts3/code/ts_RenderContext.cpp 60f414 
+recon/ts3/code/ts_plane.cpp 622eb8 700ab0
+recon/ts3/code/ts_transform.cpp 622d98 
+recon/ts3/code/ts_vertex.cpp 623924 700ac0
+recon/terrain/code/viewcone.cpp 5e93f8 
+recon/gfx/code/writfunc.cpp 63c2c8 
+recon/core/code/RVecAlloc.cpp            55d6dc 
+recon/gfx/code/g_surfac.cpp              6257e4 
+recon/gfx/code/gdmanag.cpp               625a70 
+recon/window/code/gwDialog.cpp           569dbc 
+recon/window/code/gwtool.cpp             56a900 
+recon/sim/code/inspect.cpp               591dd0 
+recon/gfx/code/p_edge.cpp                6415ac 
+recon/ts3/code/ts_light.cpp              60984c 
+# B1 (2026-11-18, sixth session): all functions exact, parked for their _DATA. Addresses: _TEXT, then _DATA where a copy exists.
+recon/simgui/code/SimGuiHelpCtrl.cpp 5bafcc 6f642c
+recon/common/code/simDropPoint.cpp 674204
+recon/simgui/code/simGuiProgressCtrl.cpp 5c5064 6f903c
+recon/simgui/code/simGuiTimerCtrl.cpp 5c7ec8 6f93cc
+recon/simobjects/code/simSmoke.cpp 68cf04 716a54
+recon/common/code/shadowRenderImage.cpp 67fc60
+recon/simgui/code/simGuiSlider.cpp 5ccc74 6f9bb8
+recon/simgui/code/simGuiTextWrap.cpp 5cc1a4 6f9a68
+recon/common/code/BWEditNet.cpp 6a539c 71a8a8
+recon/common/code/BayesNode.cpp 6a1144 719e80
+recon/simobjects/code/simMovingInterior.cpp 6969ec 71721c
+recon/sim/code/simPalette.cpp 57e824 6ec090
+# B2 (2026-11-18, sixth session)
+recon/simgui/code/simGuiDelegate.cpp     5bd0e0 6f670c
+recon/simgui/code/simGuiEditCtrl.cpp     5bb0f0 6f655c
+recon/ts3/code/ts_partInstance.cpp 620a28
+recon/sim/code/simMovement.cpp   585564 6ec89c
+recon/simobjects/code/SimPartDebris.cpp 68bf1c 
+recon/landscape/code/LSEditor.cpp 5f2ab8 6ff4a8
+# parked (functional since 2026-11-22 by the owner's decision: tbarCallback frame 0x104 vs retail 0xc and FlistToolButtons 0x14 vs 0x54 are compiler state, quirk C10, shown with bcc32 5.3; no spelling fixes it): recon/simobjects/code/toolPlugin.cpp 5a0614 6f2bb4
+recon/ts3/code/ts_shapeInst.cpp  61a31c 70093c
+recon/simobjects/code/simdebris.cpp 684e94 7161cc
+recon/simobjects/code/SimPlaceContainer.cpp 5b227c 6f5950
+recon/sim/code/simTerrain.cpp 56bfa4 6eaa00
+recon/core/code/volstrm.cpp      562568 6e9ff8
+recon/simobjects/code/MissionEditor.cpp 699ca0 718d20
+recon/simgui/code/simGuiComboBox.cpp 5cd388 6f9d14
+recon/simobjects/code/simStarField.cpp 68f2f4 716d74
+recon/simgui/code/SimGuiTextFormat.cpp 5b73b4 6f6154
+recon/simgui/code/simGuiTextEdit.cpp 5be7f0 6f6a04
+recon/simgui/code/simGuiTSCtrl.cpp 5c5508 6f918c
+recon/sim/code/simCollisionImages.cpp 5744b4 6eb130
+recon/simgui/code/simGuiPlugin.cpp 5c114c 6f6f74
+recon/simobjects/code/gfxPlugin.cpp 599738 6efcb4
+recon/sim/code/simContainer.cpp 579cdc 6ebee4
+recon/program/code/PlayerManager_p1.cpp 420f90
+recon/program/code/PlayerManager_p2.cpp 421550
+recon/program/code/PlayerManager_p3.cpp 4216c0
+recon/simobjects/code/fxRenderImage.cpp 5a58b4
+recon/sim/code/simTelnetPlugin.cpp 67130c 714abc
+recon/simgui/code/simGuiTextList.cpp 5cb278 6f98f0
+recon/simgui/code/simGuiTestButton.cpp 5bdf58 6f6884
+# parked (functional, not swappable alone: its literals start at 0x6b841e and it uses file statics; joins the whole PlayerManager file, E1b): recon/program/code/PlayerManager_wip.cpp 41c5e4
+recon/window/code/gwBase.cpp 565660 6ea1b0
+recon/landscape/code/LS_Math.cpp 5eeca0 6ff018
+recon/sim/code/simInputDevice.cpp 590144 6eed5c
+recon/program/code/PlayerManager_e1.cpp 421b88
+recon/program/code/PlayerManager_e2.cpp 421ce8
+recon/program/code/PlayerManager_e3.cpp 422014
+recon/program/code/PlayerManager_e4.cpp 4222b0
+recon/program/code/PlayerManager_e5.cpp 4223e4
+recon/program/code/PlayerManager_e6.cpp 4224b8
+recon/program/code/PlayerManager_e7.cpp 42275c
+recon/program/code/PlayerManager_pl.cpp 42286c
+recon/sim/code/simInput.cpp 58f384 6ee310
+recon/simgui/code/simGuiCanvas.cpp 5b2f04 6f5b68
+recon/simobjects/code/simPlanet.cpp 691418 716e2c
+recon/simobjects/code/simSky.cpp 572578 6eafa4
+recon/ts3/code/ts_shadow.cpp 60f558 7005ec
+recon/common/code/baseShadowRenderImage.cpp 661100 712c6c
+recon/sim/code/simGame.cpp 58c97c 6ed608
+recon/sim/code/simWorld.cpp 58bf50 6ed364
+recon/simobjects/code/simInputPlugin.cpp 59c260 6f0f38
+recon/console/code/scan.cpp 5d7e78 6fbae4
+recon/ted/code/tedwindow.cpp 65b130 711dc4
+recon/ted/code/simTed.cpp 64f4b4 70f154
+recon/landscape/code/LSMapper.cpp 5efa18 6ff240
+recon/ted/code/tedPlugin.cpp 6574e0 70f80c
+recon/landscape/code/LS_IO.cpp 5ee73c 6fe748
+recon/landscape/code/LSPlugin.cpp 5f4758 6ffc04
+recon/ts3/code/ts_matRender.cpp 60bd38
+recon/gfx/code/gsdevice.cpp 635594 703f14
+recon/gfx/code/gOGLSfc.cpp 6461e8 70e560
+recon/gfx/code/gOGLFn.cpp 62fae8 7025c8
+recon/simobjects/code/simLight.cpp 5a8a08 6f4fa0
+recon/gfx/code/rn_persp.asm 63d564 7099f4
+recon/gfx/code/rn_nontx.asm 63c2e4
+recon/gfx/code/rn_nptex.asm 63c52c 7099c0
+recon/ml/code/m_trig.asm 64f40c 70e950
+recon/ts3/code/ts_fast.asm 602e18
+recon/terrain/code/grdRender.cpp 5e4034 6fd96c
+recon/terrain/code/mipBlit.asm 5e9380
+recon/ml/code/m_sqrt.asm 64f3b8
+recon/ml/code/m_mdiv.asm 64dbe8
+recon/ml/code/m_quatf.asm 64f34c
+recon/ml/code/m_dot.asm 64d3ec
+recon/ml/code/m_base.asm 64add8
+recon/ml/code/m_fpuCW.asm 64d68c
+recon/gfx/code/g_cleara.asm 63a4e4
+recon/gfx/code/g_bm.asm 64986c
+recon/gfx/code/b_blit.asm 63a530
+recon/gfx/code/rn_fill.asm 63be1c
+recon/gfx/code/p_txrc.asm 6393e0
+recon/gfx/code/l_raster.asm 645680
+# 1999 linker leftovers in its dup (?) arrays masked where the relink writes 0 (tables/linker_leftovers.csv; owner, 2026-11-19, question 4)
+recon/gfx/code/p_rastdc.asm 63fb10
+# 1999 linker leftovers in its dup (?) arrays masked where the relink writes 0 (tables/linker_leftovers.csv; owner, 2026-11-19, question 4)
+recon/gfx/code/p_scane.asm 638404
+# all 72 functions EXACT; template order from a typedef of Vector<ITRInstance::LightThread*> in the private itrinstance.h (BCC32 emits template functions in class-instantiation order; scripts/probes/template_order.py)
+recon/common/code/simInteriorShape.cpp 677470 715390
+# parked (GuiFancyList pilot 2026-11-19, retried 2026-11-20: 43/50 functions exact (onPreRender, onMouseUp fixed: BORLAND_QUIRKS C27), 7 differ by register choice or temporaries (onMouseDown, onMouseUp, findColumnHit, scrollSelectionVisible, onRender, renderColumn, onRenderColumnHeader, GuiFancyScrollList resizeChildren/onPreRender); _DATA whole at 6d9f6c; no partial cut possible: literals end mid-dword at 0x6d9fc6 and the vtables follow the whole file data): recon/simgui/code/simGuiFancyList.cpp 4f7804 6d9f6c
+recon/simgui/code/simGuiHudButton_p1.cpp 50aab4
+recon/twins/int/code/GuiAddrList_4e404c.cpp 4e404c
+recon/twins/int/code/GuiHiddenButton_50050c.cpp 50050c
+recon/twins/int/code/HudButton_50abec.cpp 50abec
+recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp 4f4fa4
+recon/twins/int/code/GuiTextList_4e2c90.cpp 4e2c90
+recon/twins/int/code/GuiTextList_4e3984.cpp 4e3984
+recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
+recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
+# superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
+recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
+recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
+recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
+recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
+recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
+recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
+recon/twins/int/code/PaletteCtrl_4dbf80.cpp 4dbf80
+recon/twins/int/code/PaletteCtrl_501068.cpp 501068
+recon/twins/int/code/GuiScanxEntry_501ca0.cpp 501ca0
+recon/twins/int/code/ComboBox_4dd49c.cpp 4dd49c
+recon/twins/int/code/SimVolumetric_66091c.cpp 66091c
+recon/twins/int/code/AnimateBMA_4f49dc.cpp 4f49dc
+# retired 2026-11-24 (back-port b4): twin IRCClient_5aed14.cpp 5aed14 is a function of soundFX.cpp (WHOLE)
+recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
+# superseded by glidetx_p2: recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
+recon/twins/int/code/TextList_4e3280.cpp 4e3280
+recon/twins/int/code/Turret_443a4c.cpp 443a4c
+recon/twins/int/code/BitmapBox_4c3e08.cpp 4c3e08
+recon/twins/int/code/clampedScale_43b1c4.cpp 43b1c4
+recon/twins/int/code/Turret_446fc4.cpp 446fc4
+recon/twins/int/code/EditControl_479fbc.cpp 479fbc
+recon/twins/int/code/SimExplosionTable_50dc4c.cpp 50dc4c
+recon/twins/int/code/J10F4e0308_4e0308.cpp 4e0308
+# retired 2026-11-24 (class run proj): twin J10I44cc30_44cc30.cpp 44cc30 is now Projectile::processEvent in projectile_p7.cpp, its handlers in projectile_p9.cpp
+recon/twins/int/code/J10J45c808_45c808.cpp 45c808
+# superseded by glidetx_p4: recon/twins/int/code/TextureCache_62aa08.cpp 62aa08
+recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
+# recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
+recon/twins/int/code/J11A419a58_419a58.cpp 419a58
+recon/twins/int/code/DustManager_45c3a8.cpp 45c3a8
+# superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
+recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
+recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0
+recon/twins/int/code/J11B4f2838_4f2838.cpp 4f2838
+recon/program/code/SaveGame_p1.cpp 553718
+recon/program/code/SaveGame_p2.cpp 554bc4
+# retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
+recon/twins/int/code/ESBeam2_493170.cpp 493170
+recon/twins/int/code/ComboBox_g_4dd3b8.cpp 4dd3b8
+recon/twins/int/code/SimVolumetric_g_660584.cpp 660584
+recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
+recon/twins/int/code/SelectionSet_43760c.cpp 43760c
+# recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
+recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
+# recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
+recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
+recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp 4f7ffc
+# retired 2026-11-25 (52nd: ScrollCtrl::onKeyRepeat, now in simGuiScrollCtrl_p2.cpp; placeholder_names.csv): recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp 5c9940
+recon/twins/int/code/J11Dbg_4d63d4.cpp 4d63d4
+recon/sim/code/simCoordDB.cpp 57c468
+recon/program/code/Weapon_p10.cpp 4962f0
+recon/program/code/Weapon_p11.cpp 4965e8
+recon/program/code/Weapon_p13.cpp 496c94
+recon/program/code/Weapon_p14.cpp 496d64
+recon/program/code/Weapon_p15.cpp 496ef8
+recon/program/code/Weapon_p16.cpp 49720c
+recon/program/code/Weapon_p17.cpp 49736c
+recon/program/code/Weapon_p18.cpp 497958
+recon/program/code/Weapon_p19.cpp 497d4c
+recon/program/code/Weapon_p2.cpp 495b28
+recon/program/code/Weapon_p20.cpp 49813c
+recon/program/code/Weapon_p21.cpp 4983d0
+recon/program/code/Weapon_p3.cpp 495328
+recon/program/code/Weapon_p4.cpp 495520
+recon/program/code/Weapon_p5.cpp 495684
+recon/program/code/Weapon_p6.cpp 495f30
+recon/program/code/Weapon_p7.cpp 495fc8
+recon/program/code/Weapon_p9.cpp 496284
+recon/program/code/Weapon_p22.cpp 498494
+recon/program/code/Weapon_p23.cpp 499ff4
+recon/program/code/simGuiHud_p2.cpp 51fd50
+recon/program/code/simGuiHud_p3.cpp 522b1c
+recon/program/code/simGuiHud_p4.cpp 522eac
+recon/program/code/simGuiHud_p8.cpp 523cec
+recon/program/code/simGuiHud_p9.cpp 5241a8
+recon/program/code/simGuiHud2_p1.cpp 52554c
+recon/program/code/simGuiHudChat_p1.cpp 524834
+recon/program/code/simGuiHudChat_p2.cpp 5251dc
+recon/program/code/simGuiHudChat_p3.cpp 524d04
+recon/program/code/simGuiHudCommand_p1.cpp 527748
+recon/program/code/simGuiHudTimerEvent.cpp 5269b0
+recon/program/code/simGuiHudTimer_p1.cpp 525ec8
+recon/program/code/simGuiHudTimer_p2.cpp 526428
+recon/program/code/vehicleOrders_p1.cpp 4abbe0
+recon/program/code/vehicleOrders_p2.cpp 4abe70
+recon/program/code/vehicleOrders_p3.cpp 4ac4f4
+recon/program/code/vehicleOrders_p4.cpp 4ac884
+recon/program/code/vehicleOrders_p6.cpp 4ad648
+recon/program/code/vehicleOrders_p7.cpp 4ac1d4
+recon/program/code/inputConfig.cpp 40c8c0 6b556c
+recon/program/code/herc_p1a.cpp 49aefc
+recon/program/code/herc_p1b.cpp 49b774
+recon/program/code/herc_p1e.cpp 49c148
+recon/program/code/herc_p1c.cpp 49ba00
+recon/program/code/herc_p1d.cpp 49be10
+recon/program/code/herc_p1f.cpp 49c3d0
+recon/program/code/tank_p1a.cpp 42eed4
+recon/program/code/tank_p1h.cpp 42fa44
+recon/program/code/tank_p1b.cpp 42fbb4
+recon/program/code/tank_p1c.cpp 42fe64
+recon/program/code/tank_p1d.cpp 430318
+recon/program/code/tank_p1e.cpp 430674
+recon/program/code/tank_p1f.cpp 4308fc
+recon/program/code/tank_p2a.cpp 430918
+recon/program/code/tank_p2c.cpp 430eac
+recon/program/code/tank_p2d.cpp 431414
+recon/program/code/tank_p2e.cpp 4324f0
+recon/program/code/tank_p2f.cpp 43296c
+recon/program/code/tank_p3a.cpp 43579c
+recon/program/code/tank_p3b.cpp 436804
+recon/program/code/tank_p3e.cpp 436c48 6b9324
+recon/program/code/tank_p3c.cpp 4369e8
+recon/program/code/tank_p3d.cpp 436a84
+recon/program/code/tank_p4a.cpp 433154
+recon/program/code/tank_p4b.cpp 4336e8
+recon/program/code/tank_p4c.cpp 434784
+recon/program/code/herc_p2a.cpp 4a1bfc
+recon/program/code/herc_p2b.cpp 4a2b88
+recon/program/code/herc_p2c.cpp 4a2cf4
+recon/program/code/herc_p2e.cpp 4a3534
+recon/program/code/herc_p2f.cpp 4a464c
+recon/program/code/herc_p2g.cpp 4a47f8
+recon/program/code/herc_p2h.cpp 4a4a58 6c7c78
+recon/program/code/herc_p2d.cpp 4a2e60
+recon/program/code/herc_p2d2.cpp 4a3354
+recon/program/code/tank_p2g.cpp 430df4
+recon/program/code/staticShape_p1a.cpp 450408
+recon/program/code/staticShape_p1h.cpp 4504cc 6ba28f
+recon/program/code/staticShape_p1b.cpp 4507bc
+recon/program/code/staticShape_p1c.cpp 450fbc
+recon/program/code/staticShape_p1d.cpp 4513a8
+recon/program/code/staticShape_p1e.cpp 45152c
+recon/program/code/staticShape_p1f.cpp 4522a4
+recon/program/code/staticShape_p1g.cpp 451768
+recon/program/code/staticShape_p2c.cpp 4527d4 6ba3da
+recon/program/code/staticShape_p2a.cpp 453da4
+recon/program/code/staticShape_p2b.cpp 454240
+recon/program/code/staticShape_p3a.cpp 454b74
+recon/program/code/staticShape_p3e.cpp 457074 6ba47d
+recon/program/code/staticShape_p3c.cpp 4570f0
+recon/program/code/staticShape_p3d.cpp 456aa8
+recon/program/code/vehicle_p3a.cpp 47f204
+recon/program/code/vehicle_p3b.cpp 48194c 6c66d0
+recon/program/code/vehicle_p3c.cpp 481380
+recon/program/code/vehicle_p2a.cpp 47c498 6c6500
+recon/program/code/vehicle_p2c.cpp 47e534
+recon/program/code/vehicle_p2d.cpp 47e744
+recon/program/code/vehicle_p2e.cpp 47efd4
+recon/program/code/vehicle_p2ha.cpp 47b0a8
+recon/program/code/vehicle_p2hb.cpp 47bd10
+recon/program/code/vehicle_p1j.cpp 477cc0
+recon/program/code/vehicle_p1a.cpp 478028
+recon/program/code/vehicle_p1b.cpp 4780c4
+recon/program/code/vehicle_p1c.cpp 47826c
+recon/program/code/vehicle_p1e.cpp 4792fc
+recon/program/code/vehicle_p1g.cpp 479ed4
+recon/program/code/vehicle_p1h.cpp 479ff0
+recon/program/code/vehicle_p1i.cpp 47a090
+recon/program/code/vehicle_p1f.cpp 479640
+recon/program/code/vehicle_p1k.cpp 479898
+recon/program/code/vehicle_p1d.cpp 47868c
+recon/program/code/vehicle_p0a.cpp 47766c
+recon/program/code/vehicle_p0b.cpp 4757d4
+recon/program/code/vehicle_p0c.cpp 475dc0
+recon/program/code/vehicle_p0d.cpp 47621c
+recon/program/code/vehicle_m1a.cpp 473b44 6c6264
+recon/program/code/vehicle_m1b.cpp 474d68
+recon/program/code/vehicle_m2a.cpp 47170c
+recon/program/code/vehicle_m2b.cpp 471ee4
+recon/program/code/vehicle_m2c.cpp 4721e4
+recon/program/code/vehicle_m2d.cpp 471390
+recon/program/code/vehicle_m3a.cpp 46f0ac
+recon/program/code/vehicle_m3b.cpp 46f10c
+recon/program/code/vehicle_m3c.cpp 46fb34
+recon/program/code/vehicle_m3d.cpp 46fe20 6c5e9b
+recon/program/code/vehicle_m4a.cpp 46b474
+recon/program/code/vehicle_m4b.cpp 46c930
+recon/program/code/vehicle_m4c.cpp 46d0c0
+recon/program/code/vehicle_m5a.cpp 467d54 6c5c10
+recon/program/code/vehicle_m5b.cpp 468e78
+recon/program/code/vehicle_m5c.cpp 469530
+recon/program/code/vehicle_m5d.cpp 4690b8
+recon/program/code/tank_p1g.cpp 42f510
+recon/program/code/ssTimerSet.cpp 461748
+recon/program/code/esDamage_p1.cpp 462268 6c4f74
+recon/program/code/esCSDelegate_p3.cpp 460350
+recon/program/code/staticInterior.cpp 457854 6ba62c
+recon/program/code/oneShotScoper_p2.cpp 458a48
+recon/program/code/oneShotScoper_p1.cpp 4588f0
+recon/program/code/simCameraWaypoint.cpp 48d53c 6c7034
+recon/program/code/simCameraWaypoint_p2.cpp 48ef14 6c74a4
+recon/program/code/esNavMarker_p1.cpp 4884c4
+recon/program/code/esNavMarker_p1b.cpp 48861c
+recon/program/code/esNavMarker_p2.cpp 488a80
+recon/program/code/esNavMarker_p2b.cpp 488b60
+recon/program/code/esNavMarker_p3.cpp 488e48 6c6b74
+recon/program/code/esNavMarkerFp_p2.cpp 48aae8
+recon/program/code/playerPacketStream_p1.cpp 419a88
+recon/program/code/playerPacketStream_p2.cpp 419e04
+recon/program/code/playerPacketStream_p3.cpp 41a444
+recon/program/code/playerPacketStream_p4.cpp 41a6b0
+recon/program/code/playerPacketStream_p5.cpp 41ab00 6b7328
+recon/program/code/optionsDelegate_p1.cpp 538474 6e3d50
+recon/program/code/optionsDelegate_p2.cpp 539c88 6e4605
+recon/program/code/optionsDelegate_p3.cpp 53a164
+recon/program/code/optionsDelegate_p4.cpp 53a30c 6e47d8
+recon/program/code/vehCustController_p1.cpp 4eea24
+recon/program/code/vehCustController_p2.cpp 4eebb8
+recon/program/code/vehCustController_p4.cpp 4ef150
+recon/program/code/vehCustController_p5.cpp 4ef5f8
+recon/program/code/vehCustController_p6.cpp 4ef844
+recon/program/code/vehCustController_p7.cpp 4f0900
+recon/program/code/vehCustController_p8.cpp 4f0a6c
+recon/program/code/vehCustController_p8c.cpp 4f1004 6d9098
+recon/program/code/vehCustController_p9.cpp 4f10c0
+recon/program/code/vehCustController_p10.cpp 4f20fc
+recon/program/code/vehCustController_p3.cpp 4ef06c
+recon/program/code/inputConfigDelegate_p1.cpp 547c48 6e68e4
+recon/program/code/waitRoomDelegate_p1.cpp 53bb40
+recon/program/code/waitRoomDelegate_p2.cpp 53c070
+recon/program/code/waitRoomDelegate_p3.cpp 53dbc8
+recon/program/code/waitRoomDelegate_p5.cpp 53e040
+recon/program/code/waitRoomDelegate_p6.cpp 53e3bc
+recon/program/code/hudManager_p1.cpp 508aa0 6dc274
+recon/program/code/hudManager_p2.cpp 508e54 6dc5c8
+recon/program/code/hudManager_p3.cpp 50926c
+recon/program/code/hudManager_p4.cpp 5094d4 6dc6f4
+recon/program/code/hudManager_p5.cpp 509b18
+recon/program/code/hudManager_p6.cpp 509f6c 6dc758
+recon/program/code/optionsDelegate_p5.cpp 53a35c 6e47f4
+recon/program/code/joinDelegate_p1.cpp 535400
+recon/program/code/joinDelegate_p2.cpp 535574
+recon/program/code/joinDelegate_p3.cpp 536da0
+recon/program/code/joinDelegate_p5.cpp 537aa4 6e3938
+recon/program/code/hostDelegate_p1.cpp 534df8 6e317c
+recon/program/code/hostDelegate_p2.cpp 532c30
+recon/program/code/waitRoomDelegate_p4.cpp 53de1c
+recon/program/code/simCameraOrbit_p1.cpp 404968
+recon/program/code/simCameraOrbit_p8.cpp 404cc0 6b507c
+recon/program/code/simCameraOrbit_p2.cpp 405090
+recon/program/code/simCameraOrbit_p3.cpp 4053d4
+recon/program/code/simCameraOrbit_p4.cpp 4055c8
+recon/program/code/simCameraOrbit_p5.cpp 4064c0
+recon/program/code/simCameraOrbit_p6.cpp 406a30
+recon/program/code/simCameraOrbit_p7.cpp 407854
+recon/program/code/shieldState_p1.cpp 465474
+recon/program/code/shieldState_p2.cpp 465630
+recon/program/code/shieldState_p4.cpp 465738
+recon/program/code/shieldState_p5.cpp 465bf0
+recon/program/code/shieldState_p6.cpp 466168
+recon/program/code/shieldState_p9.cpp 466800
+recon/program/code/shieldState_p11.cpp 4669cc
+recon/program/code/shieldState_p3.cpp 4656d4
+recon/program/code/shieldState_p8.cpp 466680
+recon/program/code/shieldState_p10.cpp 466950
+recon/program/code/navigation_p1.cpp 484624
+recon/program/code/navigation_p2.cpp 4852b8
+recon/program/code/navigation_p3.cpp 485db4
+recon/program/code/navigation_p4.cpp 485fe8
+recon/program/code/navigation_p5.cpp 4866d4
+recon/program/code/navigation_p6.cpp 486bb0
+recon/program/code/esShapeInstance_p1.cpp 4bbed8 6ccb04
+recon/program/code/esShapeInstance_p2.cpp 4bc7c4
+recon/program/code/guiActionList_p1.cpp 5042a0 6db87c
+recon/program/code/guiActionList_p2.cpp 505b08
+recon/program/code/guiActionList_p3.cpp 505f30
+recon/program/code/guiActionList_p4.cpp 5064fc
+recon/program/code/guiActiveList_p1.cpp 4f639c
+recon/program/code/guiActiveList_p2.cpp 4f6684
+recon/program/code/guiActiveList_p3.cpp 4f6b3c
+recon/program/code/guiActiveList_p4.cpp 4f6f6c
+recon/program/code/guiActiveList_p5.cpp 4f73dc
+recon/program/code/recordingController.cpp 54c770 6e70b4
+recon/program/code/guiScanXList.cpp 50702c 6dbf84
+recon/program/code/guiServerInfo_p1.cpp 4fa8c4 6da280
+recon/program/code/guiServerInfo_p2.cpp 4fb21c 6da3c8
+recon/program/code/guiServerInfo_p3.cpp 4fada0
+recon/program/code/guiScoreList.cpp 4fe114 6dab80
+recon/program/code/guiIRCView.cpp 4c4034 6ce864
+recon/program/code/actionCoordinator_p1.cpp 45915c 6bac10
+recon/program/code/actionCoordinator_p4.cpp 45990c
+recon/program/code/actionCoordinator_p5.cpp 459b98
+recon/program/code/actionCoordinator_p6.cpp 45a5e8 6bb134
+recon/program/code/actionCoordinator_p7.cpp 45a894
+recon/program/code/fearGuiSmacker.cpp 4e1624 6d75a8
+recon/simobjects/code/simInterior.cpp 694aac 716fc8
+recon/gfx/code/glidein.cpp 62ad0c 701a84
+recon/gfx/code/gglidedev.cpp 625ecc 701860
+recon/core/code/streamio.cpp 56220c
+recon/core/code/persist.cpp 5649a4 6ea14c
+recon/sim/code/netCSDelegate_p1.cpp 66be94 713de0
+recon/sim/code/netCSDelegate_p2.cpp 66cf14 71407f
+recon/gfx/code/glidesfc_p1.cpp 626e3c
+recon/gfx/code/glidesfc_p2.cpp 627ae4
+recon/gfx/code/glidesfc_p3.cpp 627df0
+recon/gfx/code/glidesfc_p4.cpp 6283b8
+recon/gfx/code/glidesfc_p5.cpp 628920
+recon/gfx/code/glidesfc_p6.cpp 62899c
+recon/gfx/code/glidesfc_p7.cpp 629120
+recon/gfx/code/glidesfc_p8.cpp 629698
+recon/gfx/code/glidesfc_p9.cpp 6289d4
+recon/gfx/code/glidesfc_p10.cpp 628b50
+recon/gfx/code/glidesfc_p11.cpp 626734 701924
+recon/gfx/code/glidetx_p1.cpp 62976c
+recon/gfx/code/glidetx_p2.cpp 629d84
+recon/gfx/code/glidetx_p3.cpp 62a404
+recon/gfx/code/glidetx_p4.cpp 62a948
+recon/gfx/code/glidesfc_p12.cpp 6266a0
+recon/gfx/code/glidesfc_p13.cpp 626b80
+recon/gfx/code/glidesfc_p14.cpp 627a3c
+recon/gfx/code/glidesfc_p15.cpp 6285bc
+recon/gfx/code/glidesfc_p16.cpp 62895c
+recon/gfx/code/glidesfc_p17.cpp 628a54
+recon/gfx/code/glidesfc_p18.cpp 628d08
+recon/gfx/code/glidesfc_p19.cpp 6293fc
+recon/program/code/snowfall_p1.cpp 54ad2c
+recon/simgui/code/simGuiScrollCtrl_p1.cpp 5c8b88
+recon/simgui/code/simGuiScrollCtrl_p2.cpp 5c8d18
+recon/simgui/code/simGuiScrollCtrl_p3.cpp 5c9960
+recon/simgui/code/simGuiScrollCtrl_p4.cpp 5c9e5c 6f9624
+recon/console/code/gram.cpp 5ceb04 6f9f4c
+recon/program/code/projectile_p1.cpp 448b18
+recon/program/code/projectile_p2.cpp 448ce8
+recon/program/code/projectile_p3.cpp 449338
+recon/program/code/projectile_p4.cpp 44a4e8
+recon/program/code/projectile_p5.cpp 44a630
+recon/program/code/projectile_p6.cpp 44ba74
+recon/program/code/projectile_p7.cpp 44cbd0
+recon/program/code/projectile_p8.cpp 44cf60
+recon/program/code/projectile_p9.cpp 44d030
+recon/program/code/projectile_p11.cpp 4497ec
+recon/program/code/projectile_p12.cpp 44ed00
+recon/program/code/turret_p9.cpp 446c90
+recon/program/code/turret_p8.cpp 446690
+recon/program/code/turret_p7.cpp 446974
+recon/program/code/turret_p5a.cpp 443458
+recon/program/code/turret_p6.cpp 4435dc
+recon/program/code/turret_p5b.cpp 443a24
+recon/program/code/turret_p4.cpp 4436a8
+recon/program/code/turret_p3a.cpp 442ee8
+recon/program/code/turret_p2a.cpp 444da4
+recon/program/code/turret_p1a.cpp 446414
+recon/program/code/turret_p0.cpp 446edc
+recon/program/code/turret_p5c.cpp 443a2c
+recon/gfx/code/gOGLTx.cpp 62bc50 7024b8
+recon/simobjects/code/soundFX.cpp 5add34 6f52bc
+recon/program/code/FearDynamicDataPlugin_p1.cpp 54f25c 6e74f0
+recon/program/code/FearDynamicDataPlugin_p2.cpp 551174 6e801c
+recon/program/code/dlgIRCChat_p1.cpp 52ab74 6dfde0
+recon/program/code/dlgIRCChat_p2.cpp 52b1a4 6dfef0
+recon/program/code/dlgIRCChat_p3.cpp 52b71c 6dff04
+recon/program/code/dlgIRCChat_p4.cpp 52bdb4 6e0049
+recon/core/code/bitstream.cpp 55b7b8 6e928c
+recon/simgui/code/SimGuiMatrixCtrl.cpp 5cacec 6f97a0
+recon/program/code/MDFmem.cpp 447e04 6b9be4
+recon/program/code/simGuiHudMtr_p1.cpp 5139a0
+recon/program/code/simGuiHudMtr_p2.cpp 513c14
+recon/program/code/simGuiHudMtr_p3.cpp 513e00
+recon/program/code/simGuiHudMtr_p4.cpp 513f30
+recon/program/code/simGuiHudMtr_p6.cpp 514480
+recon/program/code/simGuiHudRadar_p1.cpp 514d70 6de128
+recon/program/code/simGuiHudRadar_p2.cpp 5157ac
+recon/program/code/simGuiHudRadar_p3.cpp 515fec
+recon/program/code/simGuiHudRadar_p4.cpp 516b84
+recon/program/code/simGuiHudRadar_p5.cpp 5176e4
+recon/program/code/simGuiHudRadar_p6.cpp 51826c
+recon/program/code/simGuiHudRadar_p7.cpp 518598
+recon/program/code/simGuiHudShields_p1.cpp 5195d8 6de304
+recon/program/code/simGuiHudShields_p2.cpp 51a0d0
+recon/program/code/simGuiHudShields_p4.cpp 51a98c
+recon/program/code/simGuiHudShields_p5.cpp 51ac84
+recon/program/code/simGuiHudAimRet_p1.cpp 51b068
+recon/program/code/simGuiHudAimRet_p2.cpp 51b818
+recon/program/code/simGuiHudAimRet_p3.cpp 51f0e0
+recon/program/code/simGuiHudAimRet_p5.cpp 51f84c
+recon/program/code/simGuiHudWeapDisp_p1.cpp 51fc10
+recon/program/code/simGuiHudDamage_p1.cpp 520ffc 6de864
+recon/program/code/simGuiHudDamage_p2.cpp 522b68
+recon/program/code/simGuiHudTarget.cpp 523438 6dea20
+recon/program/code/simGuiHudScoreBoard.cpp 528640 6df850
+recon/program/code/flyer_p5a.cpp 43b194
+recon/program/code/flyer_p6a.cpp 43ff3c
+recon/program/code/flyer_p6c.cpp 44006c
+recon/program/code/flyer_p6b.cpp 440008
+recon/program/code/flyer_p3d.cpp 439330
+recon/program/code/flyer_p2c.cpp 4386cc
+recon/program/code/flyer_p2b.cpp 4381b4
+recon/program/code/flyer_p3a.cpp 4391a8
+recon/program/code/flyer_p3c.cpp 4391c8
+recon/program/code/flyer_p4c.cpp 43ab60
+recon/program/code/flyer_p4a.cpp 4420ac
+recon/program/code/weaponArray_p3.cpp 49797c
+recon/program/code/weaponArray_p4.cpp 498360
+recon/program/code/weaponArray_p6.cpp 495c58
+recon/program/code/weaponArray_p9.cpp 498618
+recon/program/code/weaponArray_p10.cpp 498914
+recon/program/code/weaponArray_p11.cpp 498b54
+recon/program/code/simGuiTicker_p2.cpp 4def94
+recon/program/code/simGuiTicker_p3.cpp 4df7f4 6d7068
+recon/program/code/simGuiTicker_p4.cpp 4e0338
+recon/program/code/simGuiTicker_p6.cpp 4df370
+recon/program/code/simGuiTicker_p7.cpp 4dfbc8
+recon/program/code/simCameraEasy_p2.cpp 409430
+recon/program/code/simCameraEasy_p3.cpp 409878
+recon/program/code/simCameraEasy_p5.cpp 40b26c
+recon/program/code/simCameraEasy_p6.cpp 40b4c4
+recon/program/code/simCameraEasy_p4.cpp 409e84
+recon/program/code/simCameraEasy_p1.cpp 40898c
+recon/program/code/simGuiHudIntDamage_p1.cpp 524c48 6ded90
+recon/program/code/simGuiHudIntDamage_p2.cpp 525a68
+recon/program/code/fearGuiIRCConnect.cpp 4c17ec 6cdce8
+recon/program/code/fearGuiIRCActiveFormat.cpp 4c28e0 6ce204
+recon/program/code/fearGuiIRCHelp.cpp 4c1d3c 6cdf68
+recon/program/code/simGuiTicker_p8.cpp 4e01d8
+recon/program/code/fearPlugin_p1.cpp 4aedb4 6c9a74
+recon/program/code/fearPlugin_p2.cpp 4bb840
+recon/program/code/fearPlugin_p3.cpp 4ae774
+recon/program/code/fearPlugin_p4.cpp 4ae184
+recon/program/code/fearPlugin_p5.cpp 4adfbc
+recon/program/code/simCameraFly_p1.cpp 48c300
+recon/program/code/simCameraFly_p2.cpp 48c948
+recon/program/code/simCameraFly_p3.cpp 48cb94
+recon/program/code/simCameraFly_p4.cpp 48cea4
+recon/program/code/simCameraFly_p5.cpp 48d1c0
+recon/program/code/datRegistry_p2.cpp 551f98 6e8394
+recon/program/code/chatScheduler_p1.cpp 5576c0
+recon/program/code/chatScheduler_p2.cpp 557c78
+recon/program/code/chatScheduler_p3.cpp 557d78 6e8e54
+recon/program/code/chatScheduler_p4.cpp 55846c
+recon/program/code/chatScheduler_p5.cpp 558760
+recon/program/code/chatScheduler_p6.cpp 5589cc
+recon/program/code/chatScheduler_p7.cpp 558b08
+recon/program/code/chatScheduler_p8.cpp 559328
+recon/program/code/simGuiChatRecieve_p6.cpp 4f50ec
+recon/program/code/simGuiChatRecieve_p5.cpp 4f51d0
+recon/program/code/simGuiChatRecieve_p7.cpp 4f58cc
+recon/program/code/simGuiChatRecieve_p3.cpp 4f59a0
+recon/program/code/simGuiChatRecieve_p4.cpp 4f5b34
+recon/program/code/simGuiCombo_p1.cpp 4dc020
+recon/program/code/simGuiCombo_p2.cpp 4dc2a0
+recon/program/code/simGuiCombo_p3.cpp 4dc884
+recon/program/code/simGuiCombo_p6.cpp 4dd4ec
+recon/program/code/simGuiCombo_p7.cpp 4dc22c
+recon/program/code/simGuiCombo_p8.cpp 4dca3c
+recon/program/code/simGuiCombo_p4.cpp 4dcae4
+recon/program/code/simGuiHudBase_p1.cpp 50c174
+recon/program/code/simGuiHudBase_p2.cpp 50c484
+recon/program/code/simGuiHudBase_p3.cpp 50c4e8
+recon/program/code/simGuiHudBase_p4.cpp 50c528
+recon/program/code/simGuiHudBase_p5.cpp 50c7dc
+recon/program/code/simGuiHudBase_p6b.cpp 50ca4c
+recon/program/code/simGuiHudBase_p6a.cpp 50c9f8
+recon/program/code/simGuiHudBase_p6c.cpp 50ca78
+recon/program/code/simGuiHudBase_p6d.cpp 50cb48
+recon/program/code/simGuiHudBase_p6e.cpp 50cb70
+recon/program/code/simGuiHudBase_p6f.cpp 50cbe4
+recon/program/code/simGuiHudBase_p6g.cpp 50ccac
+recon/program/code/simGuiHudBase_m1.cpp 50dc80
+recon/program/code/simGuiHudBase_m2.cpp 50e29c
+recon/program/code/simGuiHudBase_m3.cpp 50e410
+recon/program/code/simGuiHudBase_m4.cpp 50fb7c
+recon/program/code/simGuiHudBase_m5.cpp 512190
+recon/program/code/simGuiHudBase_m6.cpp 512714
+recon/program/code/simGuiHudBase_m7.cpp 5129b8
+recon/program/code/netStats_p1.cpp 401218 6b47f4   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p2.cpp 401968   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p3.cpp 401e4c   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p4.cpp 4022d4 6b4945   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/netStats_p6.cpp 4023c0 6b4ad4   # netstats class run 2026-11-26 (wave b); in 2026-11-26 after the g00 keep-ref fix (delink_retail.py)
+recon/program/code/simGuiTextEdit_p0a.cpp 4e270c
+recon/program/code/simGuiTextEdit_p0b.cpp 4e2ae0
+recon/program/code/simGuiTextEdit_p1.cpp 4e2d84
+recon/program/code/simGuiTextEdit_p2.cpp 4e2fb0
+recon/program/code/simGuiTextEdit_p3.cpp 4e32c0
+recon/program/code/simGuiTextEdit_p4.cpp 4e3504
+recon/program/code/simGuiTextEdit_p5.cpp 4e39a8
+recon/program/code/simGuiTextEdit_p6.cpp 4e321c
+recon/program/code/simGuiTextEdit_p7.cpp 4e2e20
+recon/program/code/simGuiHudCommand_p2.cpp 527794
+recon/program/code/simGuiHudCommand_p3.cpp 5279e8
+recon/program/code/simGuiHudCommand_p4.cpp 526f94
+recon/program/code/simGuiHudCommand_p5.cpp 527c48
+recon/program/code/simGuiHudCommand_p6.cpp 527f58
+recon/program/code/weaponArray_p12.cpp 498a70
+recon/program/code/guiSlider_p1.cpp 4dd854 6d6ce8
+recon/program/code/guiSlider_p2.cpp 4de7b4
+recon/program/code/guiCellList_p1.cpp 4e7198
+recon/program/code/guiCellList_p2.cpp 4e76a0
+recon/program/code/guiCellList_p3.cpp 4e77a0
+recon/program/code/guiBmpList.cpp 4e7920 6d8648
+recon/program/code/fearGuiIRCJoinControl.cpp 4c24d4 6ce098
+recon/program/code/FearGuiIRCTextEdit_p1a.cpp 4c3c2c
+recon/program/code/FearGuiIRCTextEdit_p2.cpp 4c3d24
+recon/program/code/fearGuiIRCChannelList.cpp 4bff24 6cd8fc
+recon/program/code/aiManeuver_p1.cpp 425db4
+recon/program/code/aiManeuver_p2.cpp 4260cc
+recon/program/code/aiManeuver_p3.cpp 4262a4
+recon/program/code/aiManeuver_p4.cpp 42659c
+recon/program/code/aiManeuver_p5.cpp 429478
+recon/program/code/aiManeuver_p6.cpp 42a4b4
+recon/program/code/aiManeuver_p7.cpp 42af78
+recon/program/code/aiManeuver_p8.cpp 42b44c
+recon/program/code/aiManeuver_p9.cpp 42d834
+recon/program/code/simGuiButton_p1.cpp 4d7154
+recon/program/code/simGuiButton_p2.cpp 4d72d0
+recon/program/code/simGuiButton_p3.cpp 4d74c8
+recon/program/code/simGuiButton_p4.cpp 4d75b0
+recon/program/code/simGuiButton_p5.cpp 4d87d0
+recon/program/code/simGuiButton_p6.cpp 4d8db0 6d5f9e
+recon/program/code/simGuiShapeView_p1.cpp 4ead94 6d8a60
+recon/program/code/simGuiShapeView_p2.cpp 4eb7b0 6d8a7c
+recon/program/code/simGuiShapeView_p3.cpp 4ed094
+recon/program/code/simGuiShapeView_p4.cpp 4edbb8
+recon/program/code/fearGuiIRCBanControl.cpp 4bf958 6cd764
+recon/program/code/fearGuiIRCChannelPropsCtrl.cpp 4c0c7c 6cdb40
+recon/program/code/missionBrief_p1.cpp 5528b8 6e8448
+recon/program/code/SaveGameRest_p2a.cpp 556c94
+recon/program/code/SaveGameRest_p2b.cpp 556d10 6e8980
+recon/program/code/SaveGameRest_p3.cpp 557230
+recon/program/code/simGuiVehIcon_p1.cpp 502db0 6db643
+recon/program/code/simGuiVehIcon_p2.cpp 50332c 6db66c

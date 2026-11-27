@@ -1001,7 +1001,10 @@ bool SaveGame::saveToFile(const char *fileName)
    HANDLE h = FindFirstFile("savedGames", &fd);
    if (h == INVALID_HANDLE_VALUE || !(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
    {
-      if (mkdir("savedGames") == -1)
+      // retail 1.000: the call at 0x555cf2 goes to 0x6ac3d0 = CW32MT.LIB module MKDIR.C, public __mkdir, the C name _mkdir (BC5 DIR.H line 133).
+      // mkdir (public _mkdir, DIR.H line 140) is a separate 8-byte stub module that retail does not hold: linking it put the library tail
+      // from 0x6ac838 (__unlink) 8 B late (the SaveGameRest_p1 relink failure of 2026-11-27; found by comparing the two x.map files).
+      if (_mkdir("savedGames") == -1)
       {
          setError(0x1ff4d, "savedGames");
          return false;

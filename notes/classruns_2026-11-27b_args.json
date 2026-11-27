@@ -44,7 +44,7 @@
    "brief": "work/briefs/ESBeamRenderImage.md",
    "header": "esBeamRenderImage_p.h",
    "stem": "esBeamRenderImage",
-   "facts": "Swapped twin inside your limits: recon/twins/int/code/ESBeam2_493170.cpp (0x493170-0x493194): copy its code into your part and report the twin line to drop; never edit it. Nearest swapped file before your limits: recon/program/code/simCameraWaypoint_p2.cpp 0x48ef14-0x48f388 (not yours). Nearest swapped file after them: recon/program/code/Weapon_p3.cpp 0x495328-0x495354 (not yours)."
+   "facts": "Swapped twin inside your limits: recon/twins/int/code/ESBeam2_493170.cpp (0x493170-0x493194): copy its code into your part and report the twin line to drop; never edit it. Nearest swapped file before your limits: recon/program/code/simCameraWaypoint_p2.cpp 0x48ef14-0x48f388 (not yours). Nearest swapped file after them: recon/program/code/Weapon_p3.cpp 0x495328-0x495354 (not yours). Tribes relative (the lead's Tribes check, 2026-11-27; a relative, not this file): tribes/program/code/projLaser.cpp has LaserProjectile::BeamRenderImage::render (line 586) and tribes/program/code/projTargetLaser.cpp a like beam; read them before writing the render function (skill step 2a) and say in the report what carried over."
   },
   {
    "name": "vehicon",
