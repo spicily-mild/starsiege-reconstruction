@@ -5217,3 +5217,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `Flyer::readRecordedControls` 0x4427e8 reads 8 x 4 bytes (+0xb40..+0xb54, +0xb70, +0xb74). Fix: the previous block's size is tried
   first. Gate: 75 distinct .rec, 60 Starsiege, 59 to the end (Daves_Example stops as before). RECORDING_FORMAT, R-033 partly, N-024,
   AFTER_RECONSTRUCTION row (server 0xC0000005 at JOIN GAME, once in three Flyer runs); exported, read back.
+- 74th: last TextList_g stand-in structs gone: joinDelegate_p.h and vehCustController_p.h now declare SimGui::GuiTextList (+ typedef, as
+  optionsDelegate_p.h); joinDelegate's setLastEntryTag/getSelectedTag were the combo list subclass's 0x4dc048/0x4dc074
+  (SimGui::GuiComboTextList::setLastEntryData/getSelectedData, guiCombo_p.h; getArrayCtrl returns that type as in retail); getSelected ->
+  getSelectedIndex. joinDelegate.cpp, vehCustController.cpp, _p4b compile; ALL CHECKS PASSED (776 files, 56.416%). placeholder_names rows.
+  Left: vehCustController_p.h `GuiTextListS : SimpleText` (dynamic_cast stand-in for the same class; merging changes the xt name).
