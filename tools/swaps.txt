@@ -309,11 +309,9 @@ recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
 recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
-recon/twins/int/code/PaletteCtrl_4dbf80.cpp 4dbf80
 recon/twins/int/code/PaletteCtrl_501068.cpp 501068
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp 501ca0
 recon/twins/int/code/ComboBox_4dd49c.cpp 4dd49c
-recon/twins/int/code/SimVolumetric_66091c.cpp 66091c
 recon/twins/int/code/AnimateBMA_4f49dc.cpp 4f49dc
 # retired 2026-11-24 (back-port b4): twin IRCClient_5aed14.cpp 5aed14 is a function of soundFX.cpp (WHOLE)
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
@@ -341,7 +339,6 @@ recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
 # retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp 4dd3b8
-recon/twins/int/code/SimVolumetric_g_660584.cpp 660584
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
 recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 # recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
@@ -834,3 +831,18 @@ recon/program/code/esBeamRenderImage_p2.cpp 4929c4
 recon/program/code/esBeamRenderImage_p3.cpp 493170
 recon/program/code/esBeamRenderImage_p4.cpp 493360
 recon/program/code/simGuiVehIcon_p1.cpp 502db0 6db643
+recon/common/code/simVolumetric2_p1.cpp 65e204
+recon/common/code/simVolumetric2_p2.cpp 65f218
+recon/common/code/simVolumetric2_p3.cpp 65f7d8
+recon/common/code/simVolumetric2_p4.cpp 65f858
+recon/common/code/simVolumetric2_p5.cpp 6603d8
+recon/common/code/simVolumetric2_p6.cpp 660b58
+recon/common/code/simVolumetric2_p7.cpp 660e50
+recon/program/code/simGuiHeadAnimate_p1.cpp 501edc 6db490
+recon/program/code/simGuiHeadAnimate_p2.cpp 502624
+recon/program/code/simGuiHeadAnimate_p3.cpp 502a90
+recon/program/code/simGuiYNButton_p1.cpp 4db394
+recon/program/code/simGuiYNButton_p2.cpp 4dbcd4 6d675c
+recon/program/code/vehicleRenderImage_p1b.cpp 482078
+recon/program/code/vehicleRenderImage_p2.cpp 4828c8
+recon/program/code/vehicleRenderImage_p4.cpp 483148

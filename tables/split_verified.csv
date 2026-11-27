@@ -194,6 +194,9 @@ recon/program/code/vehicle_p2e.cpp,vehicle_p2e.obj,0x47efd4,0x47f0c4,,,1
 recon/program/code/vehicle_p3a.cpp,vehicle_p3a.obj,0x47f204,0x47f4b0,,,1
 recon/program/code/vehicle_p3c.cpp,vehicle_p3c.obj,0x481380,0x481388,,,1
 recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x6c67a0,3
+recon/program/code/vehicleRenderImage_p1b.cpp,vehicleRenderImage_p1b.obj,0x482078,0x4820a8,,,1
+recon/program/code/vehicleRenderImage_p2.cpp,vehicleRenderImage_p2.obj,0x4828c8,0x482b68,,,1
+recon/program/code/vehicleRenderImage_p4.cpp,vehicleRenderImage_p4.obj,0x483148,0x4831f0,,,1
 recon/program/code/navigation_p1.cpp,navigation_p1.obj,0x484624,0x48473c,,,1
 recon/program/code/navigation_p2.cpp,navigation_p2.obj,0x4852b8,0x48536c,,,1
 recon/program/code/navigation_p3.cpp,navigation_p3.obj,0x485db4,0x485e14,,,1
@@ -293,7 +296,8 @@ recon/program/code/simGuiButton_p3.cpp,simGuiButton_p3.obj,0x4d74c8,0x4d7540,,,1
 recon/program/code/simGuiButton_p4.cpp,simGuiButton_p4.obj,0x4d75b0,0x4d78d0,,,1
 recon/program/code/simGuiButton_p5.cpp,simGuiButton_p5.obj,0x4d87d0,0x4d8878,,,1
 recon/program/code/simGuiButton_p6.cpp,simGuiButton_p6.obj,0x4d8db0,0x4d9ad8,0x6d5f9c,0x6d5fc0,2
-recon/twins/int/code/PaletteCtrl_4dbf80.cpp,PaletteCtrl_4dbf80.obj,0x4dbf80,0x4dbfd0,,,1
+recon/program/code/simGuiYNButton_p1.cpp,simGuiYNButton_p1.obj,0x4db394,0x4db52c,,,1
+recon/program/code/simGuiYNButton_p2.cpp,simGuiYNButton_p2.obj,0x4dbcd4,0x4dbfd0,0x6d675c,0x6d6768,1
 recon/program/code/simGuiCombo_p1.cpp,simGuiCombo_p1.obj,0x4dc020,0x4dc090,,,1
 recon/program/code/simGuiCombo_p7.cpp,simGuiCombo_p7.obj,0x4dc22c,0x4dc2a0,,,1
 recon/program/code/simGuiCombo_p2.cpp,simGuiCombo_p2.obj,0x4dc2a0,0x4dc488,,,1
@@ -371,6 +375,9 @@ recon/program/code/simGuiScanxEntry_p1.cpp,simGuiScanxEntry_p1.obj,0x5012e4,0x50
 recon/program/code/simGuiScanxEntry_p2.cpp,simGuiScanxEntry_p2.obj,0x5016f0,0x501814,,,1
 recon/program/code/simGuiScanxEntry_p3.cpp,simGuiScanxEntry_p3.obj,0x501aec,0x501ca0,,,1
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1
+recon/program/code/simGuiHeadAnimate_p1.cpp,simGuiHeadAnimate_p1.obj,0x501edc,0x502418,0x6db490,0x6db4cc,2
+recon/program/code/simGuiHeadAnimate_p2.cpp,simGuiHeadAnimate_p2.obj,0x502624,0x5029bc,,,1
+recon/program/code/simGuiHeadAnimate_p3.cpp,simGuiHeadAnimate_p3.obj,0x502a90,0x502c54,,,1
 recon/program/code/simGuiVehIcon_p1.cpp,simGuiVehIcon_p1.obj,0x502db0,0x50367c,0x6db640,0x6db674,1
 recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0x6db87c,0x6dbc34,5
 recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
@@ -756,8 +763,13 @@ recon/ml/code/m_trig.asm,m_trig.obj,0x64f40c,0x64f4b4,0x70e950,0x70f152,2
 recon/ted/code/simTed.cpp,simTed.obj,0x64f4b4,0x6574e0,0x70f154,0x70f80c,5
 recon/ted/code/tedPlugin.cpp,tedPlugin.obj,0x6574e0,0x65b130,0x70f80c,0x711dc4,6
 recon/ted/code/tedwindow.cpp,tedwindow.obj,0x65b130,0x65d5a0,0x711dc4,0x712b34,4
-recon/twins/int/code/SimVolumetric_g_660584.cpp,SimVolumetric_g_660584.obj,0x660584,0x6605a8,,,1
-recon/twins/int/code/SimVolumetric_66091c.cpp,SimVolumetric_66091c.obj,0x66091c,0x660964,,,1
+recon/common/code/simVolumetric2_p1.cpp,simVolumetric2_p1.obj,0x65e204,0x65e618,,,1
+recon/common/code/simVolumetric2_p2.cpp,simVolumetric2_p2.obj,0x65f218,0x65f5d4,,,1
+recon/common/code/simVolumetric2_p3.cpp,simVolumetric2_p3.obj,0x65f7d8,0x65f7fc,,,1
+recon/common/code/simVolumetric2_p4.cpp,simVolumetric2_p4.obj,0x65f858,0x65fce0,,,1
+recon/common/code/simVolumetric2_p5.cpp,simVolumetric2_p5.obj,0x6603d8,0x6609a8,,,1
+recon/common/code/simVolumetric2_p6.cpp,simVolumetric2_p6.obj,0x660b58,0x660cd0,,,1
+recon/common/code/simVolumetric2_p7.cpp,simVolumetric2_p7.obj,0x660e50,0x660fd0,,,1
 recon/common/code/baseShadowRenderImage.cpp,baseShadowRenderImage.obj,0x661100,0x662854,0x712c6c,0x712cb4,3
 recon/common/code/ircClient.cpp,ircClient.obj,0x662854,0x668430,0x712cb4,0x71352c,4
 recon/common/code/commonPersTags.cpp,commonPersTags.obj,0x668430,0x66856c,0x71352c,0x7135f0,2

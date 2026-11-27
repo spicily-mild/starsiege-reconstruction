@@ -4930,7 +4930,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x50355c,24,,,,,,
 0x503574,0,,start:extra,,,,
 0x50358c,240,,,,,,SimGui::GuiVehIcon#0
-0x50367c,260,,start:status,,,,
+0x50367c,16,,start:status,,,,
+0x50368c,244,,start:status,,,,
 0x503780,52,,,,,,
 0x5037b4,24,,,,,,SimGui::GuiSquadController#13
 0x5037cc,8,,,,,,SimGui::GuiSquadController#14

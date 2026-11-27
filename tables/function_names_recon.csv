@@ -2026,3 +2026,98 @@ addr,name,confidence,evidence
 0x5ffd34,ITRCollision::collide,30,exact recon (recon/interior/code/itrcollision.cpp); guess from retail use
 0x5fff40,ITRCollision::collide,30,exact recon (recon/interior/code/itrcollision.cpp); guess from retail use
 0x6003a4,ITRCollision::findSurface,30,exact recon (recon/interior/code/itrcollision.cpp); guess from retail use
+0x482078,VehicleRenderImage::setShadowDetailsA,30,exact recon (recon/program/code/vehicleRenderImage_p1b.cpp); guess from retail use
+0x4828c8,vriDrawBox,30,exact recon (recon/program/code/vehicleRenderImage_p2.cpp); guess from retail use
+0x482b60,VehicleRenderImage::clearSkinned,30,exact recon (recon/program/code/vehicleRenderImage_p2.cpp); guess from retail use
+0x483148,VehicleRenderImage::setSkin,30,exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use
+0x4831bc,VehicleRenderImage::clearSkin,30,exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use
+0x4831d8,VehicleRenderImage::getUnknownPolys,30,exact recon (recon/program/code/vehicleRenderImage_p4.cpp); guess from retail use
+0x483408,ESDestroyEvent::getClass,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x483410,ESDestroyEvent::unpack,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x4834ec,ESDestroyEvent::pack,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x4836b8,ESRegenEvent::getClass,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x4836c0,ESRegenEvent::unpack,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x4836f0,ESRegenEvent::pack,30,exact recon (recon/program/code/vehicleRenderImage_p3.cpp); guess from retail use
+0x4c2db0,SimGui::GuiIRCServerFancyList::GuiIRCServerFancyList,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c2e64,SimGui::GuiIRCServerFancyList::~GuiIRCServerFancyList,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c2fac,SimGui::GuiIRCServerFancyList::onAdd,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c31a8,SimGui::GuiIRCServerFancyList::clearServers,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c3204,SimGui::GuiIRCServerFancyList::onRemove,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c322c,SimGui::GuiIRCServerFancyList::sort,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c32a8,SimGui::GuiIRCServerFancyList::addServer,20,"draft, not exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use"
+0x4c3450,SimGui::GuiIRCServerFancyList::getSelectedIndex,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c3458,SimGui::GuiIRCServerFancyList::selectRow,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c36a8,SimGui::GuiIRCServerFancyList::getCount,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4c377c,SimGui::GuiIRCServerScrollList::onWake,30,exact recon (recon/program/code/fearGuiIRCHelpControl.cpp); guess from retail use
+0x4db344,SimGui::GuiYNButton::GuiYNButton,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db394,SimGui::GuiYNButton::onAction,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db3c4,SimGui::GuiYNButton::onMouseEnter,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db3fc,SimGui::GuiYNButton::onMouseDown,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db464,SimGui::GuiYNButton::onKeyDown,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db4a8,SimGui::GuiYNButton::onRender,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4db52c,SimGui::GuiYNButton::renderYes,20,"draft, not exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use"
+0x4db8ec,SimGui::GuiYNButton::renderNo,20,"draft, not exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use"
+0x4dbcd4,SimGui::GuiYNButton::inspectRead,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4dbd40,SimGui::GuiYNButton::inspectWrite,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4dbdf0,SimGui::GuiYNButton::onAdd,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4dbe30,SimGui::GuiYNButton::loadBitmaps,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4dbf24,SimGui::GuiYNButton::write,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x4dbf80,SimGui::GuiYNButton::read,30,exact recon (recon/program/code/simGuiYNButton.cpp); guess from retail use
+0x501e34,SimGui::GuiHeadAnimate::GuiHeadAnimate,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x501edc,SimGui::GuiHeadAnimate::open,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x501f78,SimGui::GuiHeadAnimate::open,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502040,SimGui::GuiHeadAnimate::onAdd,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x50215c,SimGui::GuiHeadAnimate::onMouseDown,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502190,SimGui::GuiHeadAnimate::onAction,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5021b0,SimGui::GuiHeadAnimate::onMessage,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5021c8,SimGui::GuiHeadAnimate::loadPalette,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502284,SimGui::GuiHeadAnimate::setVisible,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5022d0,SimGui::GuiHeadAnimate::onPreRender,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502418,SimGui::GuiHeadAnimate::onRender,20,"draft, not exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use"
+0x502624,SimGui::GuiHeadAnimate::setForceEnd,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x50262c,SimGui::GuiHeadAnimate::drawFrame,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5028c4,SimGui::GuiHeadAnimate::onMouseEnter,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5028fc,SimGui::GuiHeadAnimate::inspectRead,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x5029bc,SimGui::GuiHeadAnimate::inspectWrite,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502a90,SimGui::GuiHeadAnimate::write,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x502b84,SimGui::GuiHeadAnimate::read,30,exact recon (recon/program/code/simGuiHeadAnimate.cpp); guess from retail use
+0x65d5a0,SimVolumetric::BoxRenderDmlImage::drawSquare,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65e204,SimVolumetric::BoxRenderDmlImage::set_text_coords,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65e394,SimVolumetric::BoxRenderDmlImage::buildTopView,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65e618,SimVolumetric::BoxRenderDmlImage::drawCube,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
+0x65f218,SimVolumetric::BoxRenderDmlImage::render,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f5d4,SimVolumetric::BoxRenderDmlImage::BoxRenderDmlImage,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f690,SimVolumetric::BoxRenderDmlImage::~BoxRenderDmlImage,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f6e4,SimVolumetric::SimVolumetric,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f7d8,SimVolumetric::getAlphaBlend,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f7fc,SimVolumetric::~SimVolumetric,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f858,SimVolumetric::get_display_box,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f954,SimVolumetric::set_bounding_box,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65f9d0,SimVolumetric::initTransform,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fa40,SimVolumetric::syncBoxes,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fa48,SimVolumetric::setFileName,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fac4,SimVolumetric::loadDml,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fbb8,SimVolumetric::enable_editing,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fbd0,SimVolumetric::enable_playing,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fbec,SimVolumetric::fetchTagString,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fbf8,SimVolumetric::string_to_bits,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fc54,SimVolumetric::bits_to_string,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x65fce0,SimVolumetric::inspectWrite,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
+0x6600a0,SimVolumetric::inspectRead,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
+0x6603d8,SimVolumetric::onSimCollisionImageQuery,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6603dc,SimVolumetric::onSimObjectTransformQuery,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6603f4,SimVolumetric::onSimRenderQueryImage,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660484,SimVolumetric::onSimImageTransformQuery,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x66049c,SimVolumetric::onSimObjectTransformEvent,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6604c8,SimVolumetric::onAdd,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660524,SimVolumetric::onSimEditEvent,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660558,SimVolumetric::processQuery,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660584,SimVolumetric::processEvent,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6605a8,SimVolumetric::applyInfluence,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6608d0,SimVolumetric::enterContainer,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x66091c,SimVolumetric::leaveContainer,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660964,SimVolumetric::updateObject,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x6609a8,SimVolumetric::packUpdate,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
+0x660b58,SimVolumetric::unpackUpdate,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x660cd0,SimVolumetric::write,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
+0x660e50,SimVolumetric::read,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use

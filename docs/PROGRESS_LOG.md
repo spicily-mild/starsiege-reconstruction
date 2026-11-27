@@ -5356,3 +5356,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ShieldEffectList; ProbeA/ToggledSystem layout 0x18 B and ctors; Weapon reactorAttach/reactorDetach = ShieldEffectList::add/remove;
   esMain_p.h Database layout); its three files are named inputConfigPlugin_pN.cpp but hold Database, ProbeA and ToggledSystem
   (rename with the next check). AFTER_RECONSTRUCTION: Database::~Database frees one bucket chain of 256.
+- 78th wave: ynbutton (Opus) GuiYNButton class run: 12 of 14 exact, p1 0x4db394 (5 fn) and p2 0x4dbcd4 (6 fn, drops twin PaletteCtrl_4dbf80) pass the
+  gate; both renders at the stop rule (stack slots)
+- volumetric 2026-11-27c: simVolumetric2 p1..p7 (+11 funcs in p4, 11 in p5) exact; extern textCoord in parts; 0x660fd0 static init needs drawSquare
+  statics
