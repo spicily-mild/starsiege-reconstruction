@@ -1,0 +1,19 @@
+@@ old
+void Navigator::sub_42a728(int unusedDx)
+{
+   switch (maneuver)
+@@ a
+void Navigator::sub_42a728(int unusedDx)
+{
+   int m = maneuver;
+   switch (m)
+@@ b
+void Navigator::sub_42a728(int unusedDx)
+{
+   unusedDx = 0;
+   switch (maneuver)
+@@ c
+void Navigator::sub_42a728(int unusedDx)
+{
+   if (unusedDx) return;
+   switch (maneuver)

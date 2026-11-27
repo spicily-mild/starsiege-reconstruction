@@ -1,0 +1,5 @@
+start _SimGui_GuiProfilePack_onRenderCell__0x4d6980: exact False, same size False, -S 98.3%, raw 82.6%
+round 1: 13 candidates
+round 2: 34 candidates
+round 3: 30 candidates
+best: (none) -> exact False same size False -S 98.3 raw 82.6 (start -S 98.3 raw 82.6); body in -

@@ -1,0 +1,54 @@
+@@ old
+      char *buffer = name;
+      edit->getText(buffer);
+      if (name[0] == 0)
+         buffer = 0;
+      return buffer;
+   }
+   else if (page == 1)
+   {
+      GuiTextList *list = dynamic_cast<GuiTextList *>(content->findControlWithTag(0x23355));
+      return list->getSelectedText();
+   }
+   return 0;
+@@ resvar
+      char *buffer = name;
+      edit->getText(buffer);
+      if (name[0] == 0)
+         buffer = 0;
+      return buffer;
+   }
+   else if (page == 1)
+   {
+      GuiTextList *list = dynamic_cast<GuiTextList *>(content->findControlWithTag(0x23355));
+      return list->getSelectedText();
+   }
+   else
+      return 0;
+@@ resvar2
+      char *buffer = name;
+      edit->getText(buffer);
+      if (name[0] != 0)
+         return buffer;
+      else
+         return 0;
+   }
+   else if (page == 1)
+   {
+      GuiTextList *list = dynamic_cast<GuiTextList *>(content->findControlWithTag(0x23355));
+      return list->getSelectedText();
+   }
+   return 0;
+@@ resvar3
+      char *buffer = name;
+      edit->getText(buffer);
+      if (name[0] == 0)
+         buffer = 0;
+      return buffer;
+   }
+   else if (page == 1)
+   {
+      GuiTextList *list = dynamic_cast<GuiTextList *>(content->findControlWithTag(0x23355));
+      return list->getSelectedText();
+   }
+   return (const char *) 0;

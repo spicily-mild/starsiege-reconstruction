@@ -40,7 +40,7 @@ struct ManeuverZone
    Point3F spot[10];                       // +0x20
    float   value[10];                      // +0x98
 };
-class VehicleDef { public: char pad[0x110]; bool unk110; };   // object at Vehicle+0x204 (as vehicleOrders.h)
+class VehicleDef { public: char pad[0x7c]; float f7c; char pad80[0x88 - 0x80]; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; };   // object at Vehicle+0x204 (as vehicleOrders.h)
 
 class Vehicle : public SimMovement
 {
@@ -49,7 +49,7 @@ public:
    VehicleDef *def;          // +0x204
    char pad208[0x20d - 0x208];
    bool flag20d;             // +0x20d
-   char pad20e[0x374 - 0x20e];
+   char pad20e[0x374 - 0x20e];   // (0x374 part374 follows)
    // the embedded object at +0x374 (vehicle_p.h obj374; retail 0x426710 reads it through one pointer: GUESS names, 0.2)
    struct CompA { char pad[0xbc]; float f; };
    struct CompB { char pad[0x1c]; float f; };
@@ -60,7 +60,8 @@ public:
       float  f8;            // +0x37c
       int    ic;
       float  f10;           // +0x384
-      char   pad14[0x24 - 0x14];
+      float  f14;           // +0x388 (read by 0x426ca4)
+      char   pad18[0x24 - 0x18];
       CompB *b;             // +0x398
       float  f28;           // +0x39c
       float calc(float speed)
@@ -72,19 +73,23 @@ public:
          return (b->f * f28 + 1.0f) * w * 0.5f * f10;
       }
    } part374;
-   char pad3a0[0x750 - 0x3a0];
+   char pad3a0[0x504 - 0x3a0];
+   float speed504;           // +0x504 (read by 0x426ca4; GUESS 0.2)
+   char pad508[0x750 - 0x508];
    BitSet32 orderFlags;      // +0x750 (vehicleOrders.h: bit 0x200 = ZigZag order, tested by 0x42d834)
 };
 
 class Navigator
 {
 public:
-   int   unk00;              // +0x00
-   int   unk04;              // +0x04
+   float unk00;              // +0x00 (float: 0x426ca4 writes it)
+   float unk04;              // +0x04 (turn rate -1..1, 0x426ca4)
    bool  unk08;              // +0x08
    char  pad09[0xc - 9];
    Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
-   char  pad10[0x44 - 0x10];
+   char  pad10[0x14 - 0x10];
+   bool  unk14;              // +0x14 (tested by 0x426b60)
+   char  pad15[0x44 - 0x15];
    Point3F pos44;            // +0x44 (the point goal)
    bool  unk50;              // +0x50
    char  pad51[0x54 - 0x51];
@@ -148,7 +153,7 @@ public:
    void  sub_429478();                // 0x429478
    void  sub_42a4b4(SimObject *obj);  // 0x42a4b4 (as vehicle_p.h)
    void  sub_42a4f4(NavCommand *c, int unk);   // 0x42a4f4
-   void  sub_42a728();                // 0x42a728
+   void  sub_42a728();    // 0x42a728 (retail switches on ecx, ours on edx: functional only)
    void  sub_42af78();                // 0x42af78
    void  sub_42af98();                // 0x42af98
    void  sub_42b460();                // 0x42b460
@@ -166,6 +171,12 @@ public:
    void  sub_4267e8();                // 0x4267e8 (GUESS 0.2)
    bool  sub_42d0e0();                // 0x42d0e0 (GUESS 0.2)
    void  sub_42a1e0(SimObject *obj);  // 0x42a1e0 (GUESS 0.2)
+   float sub_42686c(Point2F *fwd, Point2F *toGoal);   // 0x42686c (GUESS 0.2)
+   float sub_426a54(Point2F *a, Point2F *b);   // 0x426a54 (GUESS 0.2)
+   bool  sub_426b60(float *t, float *turn, float v, float lim, float *angle);   // 0x426b60 (GUESS 0.2)
+   float sub_42a77c();                // 0x42a77c (GUESS 0.2)
+   bool  sub_42a30c();                // 0x42a30c (GUESS 0.2)
+   void  sub_426ca4(bool b, int unusedCx, float v);   // 0x426ca4 (GUESS 0.2)
    void  sub_42d800(TMat3F *out, Point3F *res);   // 0x42d800 (GUESS 0.2)
    void  setManeuver(int m);          // 0x425f7c (as vehicleOrders.h)
    void  attack(SimObject *obj, int id, float unk, float range);   // 0x425eb0 (as vehicleOrders.h)

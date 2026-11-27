@@ -25,14 +25,23 @@
 #include <m_mul.h>
 #include <netGhostManager.h>
 #include <bitstream.h>
+#include <shieldState.h>
+#include <simDamageEv.h>
+#include <math.h>
 
 struct BeamData                       // the record 0x4487dc finds by id (GUESS 0.2)
 {
-   char pad0[0x6c];
+   char pad0[0x44];
+   int expId44, expId48, expId4c;     // +0x44/+0x48/+0x4c: explosion ids (0x492f58 compares its expId with them; GUESS 0.3)
+   int snd50, snd54, snd58;           // +0x50/+0x54/+0x58: sound id cached from the explosion record (record +0x10) of expId44/48/4c
+   char pad5c[0x68 - 0x5c];
+   float f68;                         // +0x68 (momentum scale - 1, 0x492cf8)
    float f6c;                         // +0x6c (pack: written when duration < f6c)
    char pad70[0x7b - 0x70];
    bool f7b;                          // +0x7b
-   char pad7c[0xa4 - 0x7c];
+   char pad7c[0x94 - 0x7c];
+   float f94, f98;                    // +0x94/+0x98: damage at age fraction 1 / 0 (0x492cf8)
+   char pad9c[0xa4 - 0x9c];
    bool f_a4;                         // +0xa4
    char pada5[0xfc - 0xa5];
    float duration;                    // +0xfc
@@ -57,6 +66,21 @@ struct PosCode
    void sub_49061c(BitStream *stream);                              // 0x49061c (reads what 0x490564 wrote)
 };
 
+struct BeamSwitch                     // helper object of 0x491394 (GUESS 0.2: int at +4, float at +8; vtable or base at +0)
+{
+   int pad0;
+   int kind;                          // +4
+   float value;                       // +8
+   void update();                     // 0x491394
+};
+
+struct BeamHit                        // what 0x492f58 reads from its second argument (GUESS 0.3)
+{
+   int pad0;
+   Point3F pos;                       // +4
+   Point3F axis;                      // +0x10
+};
+
 struct BeamNode                       // 200 B (stride in 0x4929c4)
 {
    char pad0[0x14];
@@ -76,6 +100,27 @@ class BeamTarget : public SimContainer
 public:
    TMat3F tm;                         // +0x94
    const BitSet32 &typeMask() { return type; }   // +0x48 is SimObject::type (protected); netFlags is at +0x4c
+};
+
+// what 0x492cf8 reads from the object it hit and from the beam's target (GUESS 0.3: a vehicle-like SimMovement; type bits 2, 0x200, 0x800000)
+class BeamVictim : public BeamTarget
+{
+public:
+   char pad_c8[0x360 - 0xc8];
+   unsigned char b360;                // +0x360 (read when type & 0x800000)
+   char pad361[0x428 - 0x361];
+   int i428;                          // +0x428 (read when type & 0x200)
+   char pad42c[0xa04 - 0x42c];
+   ShieldState shield;                // +0xa04 (getLevelFraction, as ShieldState_p2)
+};
+
+// the collision record 0x492cf8 receives (GUESS 0.3, resembles Tribes' SimCollisionInfo: +4 the object hit); a pointer to the hit block of 0x492f58 is at +0x1c
+struct BeamCollision
+{
+   int pad0;
+   BeamVictim *obj;                   // +4
+   char pad8[0x1c - 8];
+   BeamHit *hit;                      // +0x1c (a pointer: 0x492cf8 loads it for 0x492f58; GUESS 0.3, the array of Tribes' surface list)
 };
 
 class ESBeam : public SimContainer
@@ -99,7 +144,7 @@ public:
    int fe4;                           // +0xe4
    float fe8;                         // +0xe8
    float fec;                         // +0xec
-   int ff0;                           // +0xf0
+   float ff0;                         // +0xf0 (a float: 0x492cf8 computes fabs(data->f6c - ff0); resetState only zeroes it)
    int curNode;                       // +0xf4
    int nextNode;                      // +0xf8
    int nodeCount;                     // +0xfc
@@ -121,7 +166,7 @@ public:
    float f524;                        // +0x524
    bool f528;                         // +0x528
    char pad529[7];
-   BeamTarget *target;                // +0x530
+   BeamVictim *target;                // +0x530
    char vec[0x544 - 0x534];           // +0x534 (0x447160 object)
    bool added;                        // +0x544
    bool f545;                         // +0x545
@@ -131,6 +176,8 @@ public:
    void resetState();                 // 0x491504
    void pickMode();                   // 0x491660
    void sub_4916c0();
+   void sub_492cf8(BeamCollision *ev);   // 0x492cf8
+   void sub_492f58(BeamHit *hit, int expId, int arg, bool debris);   // 0x492f58
    void advanceNode();                // 0x49234c
    void step(float dt);               // 0x492364 (1632 B, not written)
    void stepA();                      // 0x4929c4

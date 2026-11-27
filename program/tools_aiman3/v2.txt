@@ -1,0 +1,11 @@
+@@ old
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ a
+      float f = (((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c) * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ b
+      float sp = veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504;
+      float f = (sp / veh->def->f7c * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ c
+      VehicleDef *d1 = veh->def;
+      VehicleDef *d2 = veh->def;
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / d1->f7c * d2->f8c + d2->f88) * veh->part374.f14;

@@ -1,0 +1,14 @@
+@@ old
+         Point2I now = ((CanvasView_g *) canvas)->getCursorPos();
+         if (mouse == now)
+            goto idle;
+@@ direct
+         if (!(mouse != ((CanvasView_g *) canvas)->getCursorPos()))
+            goto idle;
+@@ direct2
+         if (mouse == ((CanvasView_g *) canvas)->getCursorPos())
+            goto idle;
+@@ pt
+         Point2I now(((CanvasView_g *) canvas)->getCursorPos());
+         if (mouse == now)
+            goto idle;

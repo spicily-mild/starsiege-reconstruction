@@ -1,0 +1,19 @@
+@@ old
+   Point3F row = *(Point3F *)((char *)&vehicle->getTransform() + 0x10);
+   *fwd = Point2F(row.x, row.y);
+@@ getrow
+   Point3F row;
+   vehicle->getTransform().getRow(1, &row);
+   *fwd = Point2F(row.x, row.y);
+@@ getrow_call
+   Point3F row;
+   vehicle->getTransform().getRow(1, &row);
+   (*fwd)(Point2F(row.x, row.y));
+@@ getrow_set
+   Point3F row;
+   vehicle->getTransform().getRow(1, &row);
+   fwd->set(row.x, row.y);
+@@ ptr
+   TMat3F *tm = &vehicle->getTransform();
+   Point3F row = *(Point3F *)tm->m[1];
+   *fwd = Point2F(row.x, row.y);

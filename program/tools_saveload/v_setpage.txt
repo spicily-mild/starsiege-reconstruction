@@ -1,0 +1,34 @@
+@@ old
+   Control *ctrl;
+   SimpleText *title;
+   Control *content = canvas->getContentControl();
+   switch (p)
+   {
+      case 0:
+         ctrl = content->findControlWithTag(0x23353);
+         ctrl->becomeFirstResponder();
+         ctrl->setVisible(true);
+@@ respvar
+   Control *ctrl;
+   Responder *resp;
+   SimpleText *title;
+   Control *content = canvas->getContentControl();
+   switch (p)
+   {
+      case 0:
+         ctrl = content->findControlWithTag(0x23353);
+         resp = ctrl;
+         resp->becomeFirstResponder();
+         ctrl->setVisible(true);
+@@ respvar2
+   Control *ctrl;
+   Responder *resp;
+   SimpleText *title;
+   Control *content = canvas->getContentControl();
+   switch (p)
+   {
+      case 0:
+         ctrl = content->findControlWithTag(0x23353);
+         resp = (Responder *) ctrl;
+         resp->becomeFirstResponder();
+         ctrl->setVisible(true);

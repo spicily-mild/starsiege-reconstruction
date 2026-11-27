@@ -1,0 +1,13 @@
+@@ old
+         if (mouse == now)
+            goto idle;
+@@ neq
+         if (!(mouse != now))
+            goto idle;
+@@ bool
+         bool differs = mouse != now;
+         if (!differs)
+            goto idle;
+@@ eqinv
+         if (now == mouse)
+            goto idle;

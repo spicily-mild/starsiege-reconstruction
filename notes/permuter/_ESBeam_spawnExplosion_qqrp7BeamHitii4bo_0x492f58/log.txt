@@ -1,0 +1,3 @@
+start _ESBeam_spawnExplosion_qqrp7BeamHitii4bo_0x492f58: exact False, same size True, -S 98.4%, raw 98.4%
+round 1: 54 candidates
+round 2: 159 candidates

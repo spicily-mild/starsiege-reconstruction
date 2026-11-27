@@ -1,0 +1,15 @@
+@@ old
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ d
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / vehicle->vehicle_def()->f7c * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ e
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c * veh->def->calc88() ) * veh->part374.f14;
+@@ g
+      float f = ((veh->speed504 > 0.0f ? veh->speed504 : -veh->speed504) / veh->def->f7c);
+      f = (f * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@@ recon/include/aiManeuver_p.h
+@@ old
+   char pad20e[0x374 - 0x20e];   // (0x374 part374 follows)
+@@ d
+   char pad20e[0x374 - 0x20e];   // (0x374 part374 follows)
+   VehicleDef *vehicle_def() { return def; }

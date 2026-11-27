@@ -1,0 +1,19 @@
+@@ old
+      if (gSaveGame.loadFromFile(file) && gSaveGame.installCampaign())
+      {
+@@ okvar
+      bool ok = gSaveGame.loadFromFile(file);
+      if (ok)
+         ok = gSaveGame.installCampaign();
+      if (ok)
+      {
+@@ charvar
+      char ok = gSaveGame.loadFromFile(file);
+      if (ok)
+         ok = gSaveGame.installCampaign();
+      if (ok)
+      {
+@@ cond
+      bool ok = gSaveGame.loadFromFile(file) ? gSaveGame.installCampaign() : false;
+      if (ok)
+      {

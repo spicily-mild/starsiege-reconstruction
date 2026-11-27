@@ -1,0 +1,7 @@
+@@ old
+      f = (f * veh->def->f8c + veh->def->f88) * veh->part374.f14;
+@@ h
+      f = (f * ((VehicleDef *)veh->def)->f8c + ((VehicleDef *)veh->def)->f88) * veh->part374.f14;
+@@ i
+      VehicleDef *d = veh->def;
+      f = (f * d->f8c + d->f88) * veh->part374.f14;

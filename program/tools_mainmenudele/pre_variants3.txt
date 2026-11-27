@@ -1,0 +1,14 @@
+@@ old
+   float t = manager->getCurrentTime();
+   float elapsed = t - lastTime;
+   if (elapsed > timeOut)
+@@ a
+   if (manager->getCurrentTime() - lastTime > timeOut)
+@@ b
+   float elapsed = (float) manager->getCurrentTime() - lastTime;
+   if (elapsed > timeOut)
+@@ c
+   SimTime t = manager->getCurrentTime();
+   if (t - lastTime > timeOut)
+@@ d
+   if ((float) manager->getCurrentTime() - lastTime > timeOut)
