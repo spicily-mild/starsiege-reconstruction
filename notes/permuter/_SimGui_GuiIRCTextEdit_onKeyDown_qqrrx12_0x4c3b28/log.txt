@@ -1,0 +1,5 @@
+start _SimGui_GuiIRCTextEdit_onKeyDown_qqrrx12_0x4c3b28: exact False, same size False, -S 93.8%, raw 93.8%
+round 1: 9 candidates
+round 2: 21 candidates
+round 3: 21 candidates
+best: (none) -> exact False same size False -S 93.8 raw 93.8 (start -S 93.8 raw 93.8); body in -
