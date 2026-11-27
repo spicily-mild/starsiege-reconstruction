@@ -5378,3 +5378,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   layout, database_p.h, inputConfigPlugin_p1/p2/p3 -> database.cpp, ecm_p1.cpp, thermalDiffuser_p1.cpp (names GUESS 0.3); D missionBriefInfo_p.h and
   dynDataObject_p.h split out, campaignName -> planet. 17 placeholder_names rows. Result 828 files, 58.501%. Recon 9461abd, ec2c699, 8291df7, 36d9e0a.
   Lead verified: commits, swaps lines, the last check log after job D.
+- squadctrl 2026-11-27d: GuiSquadController whole file 0x503780-0x5042a0 exact (18/18), gate passed
+
+## 2026-11-27 (80th session): wave 2026-11-27d (5 Sonnet class runs, capped)
+- Items (lead's choice from STATUS, Tribes check: none has a Tribes file): beam2 (ESBeamRenderImage pass 2: p5 advanceNode, p6 getClass, p8 packUpdate; unpackUpdate 0x493d28 and getUpdatePriority 0x493fe8 at the stop rule, register order), aiman2 (Navigator: p10, p13, p14 in; p11 needs a pin of Vector<int>::setSize 0x4025e8, p12 findInt grows the relink 20 B: both unproven, not merged), squadctrl (GuiSquadController whole, 18/18, 2,838 B), missionbr2 (missionBrief_p2: Reporter::report/reset; communals 0x5532b0-0x553650 left), encylist (GuiEncyList p1/p2, 12 functions; onRender 0x508104 DIFF at the stop rule).
+- accept_run merged 10 lines, all 100%; lib_extern_check 0 flagged; ONE check_state --full: ALL CHECKS PASSED, 838 files, 58.776% (was 58.501%). Records: record_run for all five (three reports had records keys without the colon: fixed by the lead), W-042 (squadctrl), W-043 (EncyclopediaEntry stand-in, encylist), quirk C89 (missionbr2). Names from the runs are guesses (0.2-0.4) except vtable overrides.
+- Header requests collected for the headers agent in STATUS Next 2 (PosCode, RandomGen, EncyclopediaEntry, ReportCount ctor, second Reporter, SaveGame.h blob +4).
+- Lead check of the queue label for row 0x4c2d18: already fixed in tables/class_runs.csv row 99 (IRC server list), nothing to do.

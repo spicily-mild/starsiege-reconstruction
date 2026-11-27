@@ -2121,3 +2121,42 @@ addr,name,confidence,evidence
 0x660b58,SimVolumetric::unpackUpdate,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
 0x660cd0,SimVolumetric::write,20,"draft, not exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use"
 0x660e50,SimVolumetric::read,30,exact recon (recon/common/code/simVolumetric2.cpp); guess from retail use
+0x42d880,aiIntPush,30,exact recon (recon/program/code/aiManeuver_p11.cpp); guess from retail use
+0x42d8b8,aiIntClear,30,exact recon (recon/program/code/aiManeuver_p11.cpp); guess from retail use
+0x49234c,ESBeam::advanceNode,30,exact recon (recon/program/code/esBeamRenderImage_p5.cpp); guess from retail use
+0x493aa0,ESBeam::packUpdate,30,exact recon (recon/program/code/esBeamRenderImage_p8.cpp); guess from retail use
+0x493d28,ESBeam::unpackUpdate,20,"draft, not exact recon (recon/program/code/esBeamRenderImage_p9.cpp); guess from retail use"
+0x503780,SimGui::GuiSquadController::GuiSquadController,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x5037b4,SimGui::GuiSquadController::onAdd,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x5037cc,SimGui::GuiSquadController::onRemove,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x5037d4,SimGui::GuiSquadController::onWake,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503988,SimGui::GuiSquadController::countVehicles,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503a34,SimGui::GuiSquadController::countPilots,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503b34,SimGui::GuiSquadController::showPilotPanel,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503b88,SimGui::GuiSquadController::showVehiclePanel,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503bc8,SimGui::GuiSquadController::updateButtons,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503d40,SimGui::GuiSquadController::clearSlot,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503d7c,SimGui::GuiSquadController::updatePilots,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503e10,SimGui::GuiSquadController::updateVehicles,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503eb0,SimGui::GuiSquadController::updateLaunch,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x503fb4,SimGui::GuiSquadController::onMessage,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x504244,SimGui::GuiSquadController::setVisible,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x504284,SimGui::GuiSquadController::onPreRender,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x504288,SimGui::GuiSquadController::inspectRead,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x504290,SimGui::GuiSquadController::inspectWrite,30,exact recon (recon/program/code/simGuiSquadController.cpp); guess from retail use
+0x507f20,SimGui::GuiEncyList::GuiEncyList,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x507f60,SimGui::GuiEncyList::onAdd,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x507f84,SimGui::GuiEncyList::loadResources,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x507fe4,SimGui::GuiEncyList::selectedText,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x50800c,SimGui::GuiEncyList::onWake,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x508104,SimGui::GuiEncyList::onRender,20,"draft, not exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use"
+0x5083ec,SimGui::GuiEncyList::drawRowBox,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x5084b8,SimGui::GuiEncyList::drawSelection,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x5086d0,SimGui::GuiEncyList::onMouseDown,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x508780,SimGui::GuiEncyList::onMouseUp,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x5087b4,SimGui::GuiEncyList::onKeyDown,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x508844,SimGui::GuiEncyList::scrollToSelection,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x5088d8,SimGui::GuiEncyList::read,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x508988,SimGui::GuiEncyList::write,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
+0x55302c,Reporter::report,30,exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use
+0x5531f0,Reporter::reset,30,exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use

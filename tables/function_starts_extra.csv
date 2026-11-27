@@ -591,6 +591,7 @@ addr,kind,confidence,evidence
 0x4d3eb8,data_ref,0.9,referenced from .data 0x6d499c
 0x4d529c,data_ref,0.9,referenced from .data 0x6f9a90
 0x4d7530,confirmed,1.0,@SimGui@GuiButton@setKeyTextTag$qqrl
+0x4db344,recon_reported,0.8,"GuiYNButton constructor, only user of vtable 0x6d6774; previous function 0x4db158-0x4db343 (ends add esp,0x418; ret) belongs to another file"
 0x4dd774,data_ref,0.9,referenced from .data 0x6d6be0
 0x4dda4c,data_ref,0.9,referenced from .data 0x6d6e68
 0x4ddc60,data_ref,0.9,referenced from .data 0x6d6ea4
@@ -1507,4 +1508,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x4db344,recon_reported,0.8,"GuiYNButton constructor, only user of vtable 0x6d6774; previous function 0x4db158-0x4db343 (ends add esp,0x418; ret) belongs to another file"

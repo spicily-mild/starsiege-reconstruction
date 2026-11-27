@@ -111,7 +111,6 @@ addr,size,source,file,symbol
 0x500874,19,twin,job05,Canvas::resize
 0x501e34,168,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@$bctr$qqrv
 0x5029bc,210,recon,simGuiHeadAnimate,@SimGui@GuiHeadAnimate@inspectWrite$qqrp7Inspect
-0x503780,51,twin,job10,J10A503780::J10A503780
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
 0x50b36c,29,twin,job08,BitmapCtrl_g::onAdd
 0x50b8a0,52,twin,left2,FileRStream::FileRStream
@@ -124,9 +123,6 @@ addr,size,source,file,symbol
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
 0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
-0x538444,48,recon,optionsDelegate,@SimGui@OptionsDelegate@$bctr$qqrv
-0x53a190,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveFullscreenDevice$qqrv
-0x53a294,117,recon,optionsDelegate,@SimGui@OptionsDelegate@saveWindowedDevice$qqrv
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b440,78,recon,snowfall,@Snowfall@init$qqrv
@@ -151,7 +147,6 @@ addr,size,source,file,symbol
 0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
-0x556cdc,50,recon,SaveGame,@SaveGame@findPilot$qqri
 0x557178,181,recon,SaveGame,@SaveGame@compactSlots$qqrv
 0x5a0614,38,recon,toolPlugin,@ToolPlugin@getMainWindow$qqrv
 0x5a063c,586,recon,toolPlugin,@ToolPlugin@init$qqrv
