@@ -346,7 +346,7 @@ recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
 recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp 4f7ffc
 # retired 2026-11-25 (52nd: ScrollCtrl::onKeyRepeat, now in simGuiScrollCtrl_p2.cpp; placeholder_names.csv): recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp 5c9940
-recon/twins/int/code/J11Dbg_4d63d4.cpp 4d63d4
+recon/program/code/simGuiProfilePack_p0.cpp 4d63d4
 recon/sim/code/simCoordDB.cpp 57c468
 recon/program/code/Weapon_p10.cpp 4962f0
 recon/program/code/Weapon_p11.cpp 4965e8
