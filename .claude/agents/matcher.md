@@ -63,7 +63,8 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   requests (skill `starsiege-only` step 8a); you never write to the exchange.
   **End the report with a fenced `records` block** (the lead's `scripts/record_run.py NAME` writes the table rows from it; docstring has the
   full format): a key alone at column 0, its fields indented one per line (`  field: value`, whole value on the line, no empty values). Keys:
-  `start` (addr, evidence), `blocker` (the blockers.csv headers), `class_run` (the class_runs.csv headers; **exactly one is REQUIRED in every class-run report**: without it the queue keeps listing the class as not worked, as 15 of 16 reports did on 2026-11-26), `workaround` (kind, files, what,
+  `start` (addr, evidence), `blocker` (the blockers.csv headers), `class_run` (fields exactly: file, retail_range, runs, written, exact_swapped, exact_waiting, functional, diff, left, report; NOT `class`
+  or `status`: three of five reports of 2026-11-27c guessed them and record_run refused; **exactly one is REQUIRED in every class-run report**: without it the queue keeps listing the class as not worked, as 15 of 16 reports did on 2026-11-26), `workaround` (kind, files, what,
   what_it_may_mean, evidence, resolution), `quirk` (text, files), `log` (session, text); a key may repeat; unknown key or missing field = error.
   Example: "```records" / "start:" / "  addr: 0x519fc0" / "  evidence: push ebx prologue after a 20 B pool; tickHighlight (guess 0.2)" / "```"
 

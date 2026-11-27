@@ -489,3 +489,15 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
   `itrcollision.cpp` is in the relink (0x5fe430-0x600954), so its behaviour can be read from our copy on request.
 - For the record (needs our relink, so not exported): `scripts/probes/lib_extern_check.py` finds a library function called under a
   name retail does not link (`mkdir` for `_mkdir`).
+
+## N-030 (2026-11-27) For all three: names and facts from the 79th session; the Opus pilot's second pair
+- **Retail 1.000 names (guesses unless RTTI):** 0x4c2d18-0x4c3a18 is the IRC server list `SimGui::GuiIRCServerFancyList` (RTTI; vtable
+  0x6ce580), not Tribes' fearGuiIRCHelpControl. `gSaveGame` (0x74c16c, sizeof SaveGame 0x16f4): +0x16f0 is a "game is loaded" flag
+  (0x74d85c; earlier stand-ins hudExtra, gFlag_74d85c, syncTime); 0x556cdc = SaveGame::findPilot. MissionBriefInfo (0x6e8448): +0x10 is
+  the registered field "planet" (+0x18 "campaign"); our older "campaignName" was wrong. 0x40f14c.. = a Database (0x44c B, 256 buckets;
+  ~Database 0x40f188 frees bucket 0 only); 0x40e5ac and 0x40eabc = constructors of the two 0x18-byte vehicle systems at +0x3e4 / +0x3fc
+  (ECM, thermal diffuser: guesses 0.3).
+- **Opus pilot, second pair:** Opus class run 0.43 B per 1,000 cost units against its Sonnet pair 1.54; with the first pair, Opus does
+  not pay on class runs here. Capped runs (60 tool calls) halve what a run costs; a Tribes back-port gave 6.07 B per 1,000 units.
+- **Tool:** `scripts/port_file.py` no longer crashes on a swaps line with no data address and a trailing `# comment` (our relink tool;
+  not exported).
