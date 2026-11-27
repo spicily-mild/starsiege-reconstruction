@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 79th session: wave 2026-11-27c (4 of 5 runs in) + one headers agent (savegame, inputConfig, missionBrief, ServerList_g renames): 828 files, 58.501%, ALL CHECKS PASSED.)**
+**State (2026-11-27, 79th session: wave 2026-11-27c (4 of 5 runs in) + headers agent renames: 828 files, 58.501%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
