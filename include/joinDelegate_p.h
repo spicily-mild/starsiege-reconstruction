@@ -59,25 +59,41 @@ public:
 
 // ---- placeholders for classes whose retail code is in other files (names GUESSES; the twin-swapped ones keep their real names:
 // TextList_g::findEntry 0x4e3280, ComboBox_g::updateFromArrayCtrl 0x4dd3b8, as in optionsDelegate_p.h)
-struct TextList_g
+// was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList (RTTI 0x4c56fc; guiTextEdit_p.h declares it whole,
+// simGuiTextEdit_p0a..p7 define these members); only the members this file calls, as in optionsDelegate_p.h
+namespace SimGui
 {
+class GuiTextList
+{
+public:
    int findEntry(const char *text);        // 0x4e3280 (swapped twin)
    void clear();                           // 0x4e3260
    int getNumEntries();                    // 0x4e3504
    void addEntry(const char *text);        // 0x4e36b0
-   void setLastEntryTag(int tag);          // 0x4dc048 (GUESS 0.3: sets the third field of the last entry)
    void setSelected(int index);            // 0x4e3838
-   int getSelected();                      // 0x4e3884 (GUESS 0.3)
-   int getSelectedTag();                   // 0x4dc074 (GUESS 0.3)
+   int getSelectedIndex();                 // 0x4e3884 (was getSelected, GUESS; the name of guiTextEdit_p.h)
    const char *getSelectedText();          // 0x4e388c
 };
+}
+typedef SimGui::GuiTextList TextList_g;    // was the stand-in struct TextList_g
+namespace SimGui
+{
+// the combo box's list (RTTI SimGui::GuiComboTextList, guiCombo_p.h): the two members this file calls were TextList_g::setLastEntryTag
+// and getSelectedTag (stand-ins, 2026-11-26); retail has them as the subclass's 0x4dc048 / 0x4dc074 (names GUESSES, guiCombo_p.h)
+class GuiComboTextList : public GuiTextList
+{
+public:
+   void setLastEntryData(void *data);      // 0x4dc048 (was TextList_g::setLastEntryTag)
+   void *getSelectedData();                // 0x4dc074 (was TextList_g::getSelectedTag)
+};
+}
 namespace SimGui
 {
 class GuiComboBox
 {
    // was ComboBox_g (stand-in, 2026-11-26): the real class is SimGui::GuiComboBox (RTTI; guiCombo_p.h)
 public:
-   TextList_g *getArrayCtrl();             // 0x4dd3a8 (returns the popup's array control)
+   GuiComboTextList *getArrayCtrl();       // 0x4dd3a8 (returns the popup's array control; retail type as guiCombo_p.h)
    void updateFromArrayCtrl();             // 0x4dd3b8 (swapped twin)
 };
 }

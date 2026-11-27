@@ -361,17 +361,17 @@ void JoinDelegate::setupConnectionCombo()
    char unused[256];
    Control *content = canvas->getContentControl();
    SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) content->findControlWithTag(0x230f1);
-   TextList_g *list = combo->getArrayCtrl();
+   SimGui::GuiComboTextList *list = combo->getArrayCtrl();
    ESCSDelegate *cDel = (ESCSDelegate *) manager->findObject("cDel");
    if (cDel->findTransport("IP"))
    {
       list->addEntry(SimTagDictionary::getString(manager, 0x1fc64));
-      list->setLastEntryTag(0);
+      list->setLastEntryData((void *) 0);
    }
    if (cDel->findTransport("IPX"))
    {
       list->addEntry(SimTagDictionary::getString(manager, 0x1fc68));
-      list->setLastEntryTag(3);
+      list->setLastEntryData((void *) 3);
    }
    int index = list->findEntry(Console->getVariable("$client::ConnectionType"));
    if (index < 0)
@@ -389,11 +389,11 @@ void JoinDelegate::showList(bool useKind, int newKind)
    if (!useKind)
    {
       SimGui::GuiComboBox *combo = (SimGui::GuiComboBox *) canvas->getContentControl()->findControlWithTag(0x230f1);
-      TextList_g *list = combo->getArrayCtrl();
+      SimGui::GuiComboTextList *list = combo->getArrayCtrl();
       kind = 4;
-      if (list->getSelected() < 0)
+      if (list->getSelectedIndex() < 0)
          return;
-      unsigned tag = list->getSelectedTag();
+      unsigned tag = (unsigned) list->getSelectedData();
       if (tag < 4)
          kind = tag;
    }

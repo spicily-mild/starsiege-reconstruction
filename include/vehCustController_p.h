@@ -125,8 +125,13 @@ struct LabWeapons { char pad[0x60]; Vector<WeaponMount> mounts; Weapon *at(int i
 
 // the list control of the vehicle lab (SimGui::GuiTextList, RTTI 0x4c56fc) seen through the functions this file calls (the findEntry twin is swapped
 // under this name, as in optionsDelegate_p.h; GUESS names, 0.3)
-struct TextList_g
+// was TextList_g (stand-in, 2026-11-26): the real class is SimGui::GuiTextList (RTTI 0x4c56fc; guiTextEdit_p.h declares it whole,
+// simGuiTextEdit_p0a..p7 define these members); only the members this file calls, as in optionsDelegate_p.h
+namespace SimGui
 {
+class GuiTextList
+{
+public:
    int findEntry(const char *text);        // 0x4e3280 (swapped twin)
    void clear();                           // 0x4e3260
    void sort();                            // 0x4e32c0 (GUESS 0.2)
@@ -137,6 +142,8 @@ struct TextList_g
    const char *getSelectedText();          // 0x4e388c
    void removeSelected();                  // 0x4e38e0 (GUESS 0.3)
 };
+}
+typedef SimGui::GuiTextList TextList_g;    // was the stand-in struct TextList_g
 struct LabResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as SaveGame.h)
 
 // ---- placeholders for the other controls of the vehicle lab screen (RTTI class names verified, bases from the retail RTTI; used as
