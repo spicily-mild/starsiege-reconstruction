@@ -5403,3 +5403,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Lead, after the wave: simGuiProfilePack_p0.cpp (compareEntries 0x4d63d4, 29 B; two locals give retail's load order) replaces twin J11Dbg_4d63d4
   (placeholder_names.csv row: it was named a debug trace; the callee 0x671af8 is stricmp); p1 calls it by name. ALL CHECKS PASSED, 848 files.
   GuiScanxEntry head 0x5011fc: not a small item: the ctor stores vtable 0x6db348 (C30), whole file needed (blockers.csv row).
+
+## 2026-11-27 (82nd session): one agent at a time (owner: no swarm)
+- Lead: fearGuiIRCAwayControl.cpp whole (SimGui::GuiIRCAwayControl, code 0x4bf698-0x4bf958, data 0x6cd608 from the ".sae" header literal):
+  ctor, dtor, onWake, onMessage all exact; private header ircAway_p.h; file name GUESS 0.5 (the Ban file's form; Tribes has no away
+  control, dlgIRCChat.cpp IDDLG_IRC_AWAY does the same through the console). onWake needed the two control pointers declared at the top
+  (retail keeps the edit in ebx in both branches). Gate in work/lead: ALL CHECKS PASSED, 849 files.

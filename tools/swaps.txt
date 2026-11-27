@@ -866,3 +866,4 @@ recon/program/code/simGuiProfilePack_p2.cpp 4d6c5c
 recon/program/code/mainMenuDelegate_p1.cpp 53a82c 6e4acc
 recon/program/code/mainMenuDelegate_p2.cpp 53ad88 6e4c1e
 recon/program/code/mainMenuDelegate_p3.cpp 53b13c 6e4dd8
+recon/program/code/fearGuiIRCAwayControl.cpp 4bf698 6cd608
