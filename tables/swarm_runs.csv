@@ -14,3 +14,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-11-27c,wf_e7c2be2d-f06,irchelpcontr,claude-sonnet-5-5,176393,65,51066,7553921,274436,1560,67,24.9,16,1016,0 of 1,0,failed,not in the list: fearGuiIRCHelpControl_p1.cpp
 2026-11-27c,wf_e7c2be2d-f06,vehiclerende,claude-sonnet-5-5,176633,75,51475,9198120,151334,1480,77,20.1,14,884,3 of 4,888,passed,not in the list: vehicleRenderImage_p3.cpp
 2026-11-27c,wf_e7c2be2d-f06,ynbutton,claude-opus-5-5,211489,70,71754,8635001,751342,2725,72,43.4,12,1172,2 of 2,1172,passed,
+2026-11-27d,wf_79d7d601-281,squadctrl,claude-sonnet-5-5,201568,73,62097,10599139,176200,1723,75,30.9,18,2848,1 of 1,2848,passed,
+2026-11-27d,wf_79d7d601-281,beam2,claude-sonnet-5-5,159065,71,43297,7445950,159063,1279,71,19.2,15,680,3 of 3,680,passed,
+2026-11-27d,wf_79d7d601-281,missionbr2,claude-sonnet-5-5,149932,55,40368,5762856,124564,1027,56,9.5,5,823,1 of 1,1508,passed,
+2026-11-27d,wf_79d7d601-281,aiman2,claude-sonnet-5-5,159069,82,49422,8779303,133701,1393,84,24.6,7,408,3 of 5,540,passed,"not in the list: aiManeuver_p11.cpp, aiManeuver_p12.cpp"
+2026-11-27d,wf_79d7d601-281,encylist,claude-sonnet-5-5,175013,54,50708,6626154,296790,1510,55,22.4,13,2064,2 of 2,2064,passed,
