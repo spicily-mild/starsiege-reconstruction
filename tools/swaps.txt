@@ -402,6 +402,7 @@ recon/program/code/herc_p1c.cpp 49ba00
 recon/program/code/herc_p1d.cpp 49be10
 recon/program/code/herc_p1f.cpp 49c3d0
 recon/program/code/tank_p1a.cpp 42eed4
+recon/program/code/tank_p1h.cpp 42fa44
 recon/program/code/tank_p1b.cpp 42fbb4
 recon/program/code/tank_p1c.cpp 42fe64
 recon/program/code/tank_p1d.cpp 430318

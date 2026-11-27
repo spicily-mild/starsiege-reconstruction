@@ -5222,3 +5222,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (SimGui::GuiComboTextList::setLastEntryData/getSelectedData, guiCombo_p.h; getArrayCtrl returns that type as in retail); getSelected ->
   getSelectedIndex. joinDelegate.cpp, vehCustController.cpp, _p4b compile; ALL CHECKS PASSED (776 files, 56.416%). placeholder_names rows.
   Left: vehCustController_p.h `GuiTextListS : SimpleText` (dynamic_cast stand-in for the same class; merging changes the xt name).
+- 74th: EffectManager stand-in gone (Weapon.h, tank_p.h, herc_p.h, vehicle_p.h): the drafts Weapon_c, tank_p1, tank_p2, vehicle_m5 use
+  Sfx::Manager of soundFX.h (find; isPlaying -> selectHandle 0x5aedac, create -> playAt 0x5aefe8, sub_5af408/start -> play). VehicleDef
+  slotsTail[6] -> [10] in the three headers (soundId was at +0x198; retail reads +0x1a0). With that, Tank::soundStart/soundStop/
+  soundUpdate (0x42fa44-0x42fbb3, 368 B; soundStart also needed `Point3F(0, 0, 0)` as a temporary in the call) are exact: new partial
+  file tank_p1h.cpp, before tank_p1b. 777 files, 56.429%, ALL CHECKS PASSED. Tank::setMode 0x432328 (83%), Vehicle::onRemove 0x46a4fc
+  (97.6%), Vehicle::setPowered 0x46881c (93.4%) stay at the known manager-reload blocker (blockers.csv row 16).
