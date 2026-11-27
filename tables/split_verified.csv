@@ -287,6 +287,7 @@ recon/program/code/fearPlugin_p2.cpp,fearPlugin_p2.obj,0x4bb840,0x4bb864,,,1
 recon/program/code/esShapeInstance_p1.cpp,esShapeInstance_p1.obj,0x4bbed8,0x4bc158,0x6ccb04,0x6ccb10,2
 recon/program/code/esShapeInstance_p2.cpp,esShapeInstance_p2.obj,0x4bc7c4,0x4bcae8,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
+recon/program/code/fearGuiIRCAwayControl.cpp,fearGuiIRCAwayControl.obj,0x4bf698,0x4bf958,0x6cd608,0x6cd764,2
 recon/program/code/fearGuiIRCBanControl.cpp,fearGuiIRCBanControl.obj,0x4bf958,0x4bff24,0x6cd764,0x6cd8fc,3
 recon/program/code/fearGuiIRCChannelList.cpp,fearGuiIRCChannelList.obj,0x4bff24,0x4c0c7c,0x6cd8fc,0x6cdb40,3
 recon/program/code/fearGuiIRCChannelPropsCtrl.cpp,fearGuiIRCChannelPropsCtrl.obj,0x4c0c7c,0x4c17ec,0x6cdb40,0x6cdce8,4
@@ -382,7 +383,8 @@ recon/program/code/guiServerInfo_p3.cpp,guiServerInfo_p3.obj,0x4fada0,0x4faf38,,
 recon/program/code/guiServerInfo_p2.cpp,guiServerInfo_p2.obj,0x4fb21c,0x4fc318,0x6da3c8,0x6da678,1
 recon/program/code/guiScoreList.cpp,guiScoreList.obj,0x4fe114,0x4ff88c,0x6dab80,0x6db098,2
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
-recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
+recon/program/code/simGuiEncyEntry_p1.cpp,simGuiEncyEntry_p1.obj,0x500744,0x500bdc,,,1
+recon/program/code/simGuiEncyEntry_p2.cpp,simGuiEncyEntry_p2.obj,0x500eb4,0x5010b8,,,1
 recon/program/code/simGuiScanxEntry_p1.cpp,simGuiScanxEntry_p1.obj,0x5012e4,0x501638,,,1
 recon/program/code/simGuiScanxEntry_p2.cpp,simGuiScanxEntry_p2.obj,0x5016f0,0x501814,,,1
 recon/program/code/simGuiScanxEntry_p3.cpp,simGuiScanxEntry_p3.obj,0x501aec,0x501ca0,,,1

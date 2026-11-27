@@ -309,7 +309,6 @@ recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
 recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
-recon/twins/int/code/PaletteCtrl_501068.cpp 501068
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp 501ca0
 recon/twins/int/code/ComboBox_4dd49c.cpp 4dd49c
 recon/twins/int/code/AnimateBMA_4f49dc.cpp 4f49dc
@@ -867,3 +866,5 @@ recon/program/code/mainMenuDelegate_p1.cpp 53a82c 6e4acc
 recon/program/code/mainMenuDelegate_p2.cpp 53ad88 6e4c1e
 recon/program/code/mainMenuDelegate_p3.cpp 53b13c 6e4dd8
 recon/program/code/fearGuiIRCAwayControl.cpp 4bf698 6cd608
+recon/program/code/simGuiEncyEntry_p1.cpp 500744
+recon/program/code/simGuiEncyEntry_p2.cpp 500eb4

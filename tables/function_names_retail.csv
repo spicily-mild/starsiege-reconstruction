@@ -4830,7 +4830,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x50050c,44,,,,,,SimGui::GuiHiddenButton#11
 0x500538,56,,,,,,SimGui::GuiHiddenButton#12
 0x500570,244,,start:status,,,,
-0x500664,244,,,,,,
+0x500664,224,,,,,,
+0x500744,20,,start:status,,,,
 0x500758,200,,,,,,
 0x500820,20,,,,,,SimGui::GuiEncyEntry#31
 0x500834,64,,,,,,

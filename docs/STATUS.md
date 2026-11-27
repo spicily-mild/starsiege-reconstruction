@@ -1,27 +1,27 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 81st: wave 27e, 5 of 5 in, 11 parts: 848 files, 59.045%, ALL CHECKS PASSED.)**
-Records: `tables/workarounds.csv`, `placeholder_names.csv`. Nothing in progress.
+**State (2026-11-27, 82nd, no swarm: IRCAway whole (lead), GuiEncyEntry p1+p2 (one agent): 850 files, 59.128%, ALL CHECKS PASSED.)**
+Records: `tables/workarounds.csv`, `placeholder_names.csv`. Nothing open.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 847 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 17:24, 848 swapped files): PASS, identical outside .reloc
-- from source: 848 files: 1636906 B = 59.00% of game code, 224797 B = 53.67% of game data from source
-- status table: functions: functional 68, lib 701, matching 9402, unstarted 4762
-- status table: BYTES matching: 1638064 of 2774280 reconstructable (59.045%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 849 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 17:55, 850 swapped files): PASS, identical outside .reloc
+- from source: 850 files: 1639220 B = 59.08% of game code, 225145 B = 53.75% of game data from source
+- status table: functions: functional 68, lib 701, matching 9423, unstarted 4742
+- status table: BYTES matching: 1640380 of 2774280 reconstructable (59.128%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 171 functions, 47966 B; twins (same shape) 32 functions, 1768 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 171 functions, 47966 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 168, same order as retail: 164
 <!-- figures:end -->
-Milestones: M0, M2, M4, M5b met; M5 in progress.
+Milestones: M0, M2, M4, M5b met; M5 on.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (82nd; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap): PlayDelegate file 0x53b32c-0x53b974, Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, GuiEncyEntry, beam/aiman pass 4 only for small targets; HudDlgChat: range first. 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one shared RandomGen (W-042); EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small (81st: compareEntries p0 in; ScanxEntry head C30: blockers.csv): vehicleRenderImage_p3 event header; IRCServer name; vehicle_m4 draft (sub_46963c); button delinker; IRCAway 0x4bf698; volumetric init 0x660fd0.
+**START HERE (83rd; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap): PlayDelegate file 0x53b32c-0x53b974, Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, GuiCanvas, CSDelegate, Persistent, beam/aiman pass 4 only for small targets; HudDlgChat: range first. 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one shared RandomGen (W-042); EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small (EncyEntry's field-wise Point2I frame fix may help ScanxEntry drawFrame 0x501814): vehicleRenderImage_p3 event header; vehicle_m4 draft (sub_46963c); button delinker; volumetric init 0x660fd0.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
@@ -48,9 +48,9 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
 5. **Cheap list §4a** (WORK_PACKAGES): items marked blocker or multiplier as soon as the value work needs them.
 6. **Z1 end state** when the owner says so.
 
-**Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked Tribes copies in recon: dnet NullNet, gfx glidesfc and glidetx, terrain grdRender, simgui simGuiScrollCtrl.
-**Where things are** (all git-ignored): `data/builds`, `data/cd_images` and `data/extract` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`, `data/inbox_*`, `work/bitflip_evidence/`; `ghidra/proj_retail` (retail, use this). `work/` is NOT backed up.
+**Parked:** `python3 -I scripts/swaps.py list` (reasons in `tools/swaps.txt`). Untracked Tribes copies in recon:dnet NullNet, gfx glidesfc and glidetx, terrain grdRender, simgui simGuiScrollCtrl.
+**Where things are** (git-ignored): `data/builds`, `data/cd_images` and `data/extract` (read-only), `data/patches`, `data/archive`, `data/pick`, `data/iso`, `data/inbox_*`, `work/bitflip_evidence/`; `ghidra/proj_retail` (retail, use this). `work/` is NOT backed up.
 The other three projects: `/home/olli/claude/starsiege-scripting/starsiege`, `/home/olli/claude/starsiege-preservation`, `/home/olli/claude/starsiege-lab` (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
-**Exchange:** four members; `session_start.py` prints the open requests both ways (no list is kept here). **Pending owner questions:** 1. run the memory test now (new corruption, N-014)?
+**Exchange:** four members; `session_start.py` prints the open requests both ways. **Pending owner questions:** 1. run the memory test now (new corruption, N-014)?
 **Decisions in force that `CLAUDE.md` does not hold (full words: exchange README rules 12-13, PROGRESS_LOG 2026-11-23):** toolPlugin is `functional`, out of the relink; one writer per run table (the lab); exe questions are answered here from retail 1.000; multi-agent run: opted in 2026-11-24 (START); guard hooks (they protect the three other projects' folders) change only on his word (a read of a protected path: `.replace()` on the next line); Tribes files before the class order (1a); the class order otherwise stays; IDA Free shelved; third-party readers per tool (cicdec allowed).
 **Owner reminders:** remove the old `starsiege-re-workflow` skill (claude.ai) **confirm R-050 to the archive yourself (you said you would)**; Borland `.tds`/`.map`: `github.com/earthsiege2/ghidra-borland-demangler`; a patched Borland C++ 5.02 is the only other compiler that could matter (`TOOLCHAIN.md`);

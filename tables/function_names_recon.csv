@@ -2204,3 +2204,21 @@ addr,name,confidence,evidence
 0x54228c,SimGui::SaveLoadDelegate::onMessage,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
 0x542330,SimGui::SaveLoadDelegate::onDialogPop,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
 0x5423b4,SimGui::SaveLoadDelegate::preRender,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x500664,SimGui::GuiEncyEntry::GuiEncyEntry,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500744,SimGui::GuiEncyEntry::setEntry,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500758,SimGui::GuiEncyEntry::layoutText,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500820,SimGui::GuiEncyEntry::editResized,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500834,SimGui::GuiEncyEntry::setFont,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500874,SimGui::GuiEncyEntry::resize,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500888,SimGui::GuiEncyEntry::onMessage,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x5008b0,SimGui::GuiEncyEntry::onRender,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x5008f0,SimGui::GuiEncyEntry::drawBox,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500a08,SimGui::GuiEncyEntry::drawTitle,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500ab4,SimGui::GuiEncyEntry::drawLines,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500bdc,SimGui::GuiEncyEntry::drawFrame,20,"draft, not exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use"
+0x500eb4,SimGui::GuiEncyEntry::onAdd,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500f04,SimGui::GuiEncyEntry::onAction,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500f24,SimGui::GuiEncyEntry::inspectRead,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x500f94,SimGui::GuiEncyEntry::inspectWrite,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x50100c,SimGui::GuiEncyEntry::write,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x501068,SimGui::GuiEncyEntry::read,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
