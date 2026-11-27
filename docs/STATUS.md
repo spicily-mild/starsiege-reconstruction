@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 74th session: 777 files, 56.429%, ALL CHECKS PASSED; tank_p1h in (Tank sound, 368 B); TextList_g and EffectManager stand-ins gone; R-033 (a) Flyer .rec read; N-024.)**
+**State (2026-11-26, 75th session: 779 files, 56.474%, ALL CHECKS PASSED; ircjoin run: GuiIRCJoinControl whole + GuiIRCTextEdit p2 in (1,264 B); class_queue NOT_RUNS (576 -> 516 runs).)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,13 +7,13 @@ File-loss risks come before tokens.
 Context OVER 150k: tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 776 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 21:51, 777 swapped files): PASS, identical outside .reloc
-- from source: 777 files: 1564429 B = 56.39% of game code, 219737 B = 52.46% of game data from source
-- status table: functions: functional 68, lib 701, matching 9016, unstarted 5140
-- status table: BYTES matching: 1565496 of 2774280 reconstructable (56.429%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 778 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-26 22:21, 779 swapped files): PASS, identical outside .reloc
+- from source: 779 files: 1565691 B = 56.43% of game code, 220101 B = 52.55% of game data from source
+- status table: functions: functional 68, lib 701, matching 9028, unstarted 5128
+- status table: BYTES matching: 1566760 of 2774280 reconstructable (56.474%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 228 functions, 60873 B; twins (same shape) 44 functions, 2221 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 228 functions, 60873 B; twins (same shape) 43 functions, 2198 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 166, same order as retail: 162
 <!-- figures:end -->
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE:** wave b leftovers (LOG 65th): combo p5 blocked (blockers.csv); chatrec p4 IN (69th). 64th run: textedit and ircconn ActiveFormat IN (69th; TextList_g stand-ins gone, 74th), weaparr: Weapon.h request DONE (71st; EffectManager gone, 74th); then item 0, item 1. FearPlugin: 5 parts in; consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-017 wait on files; W-016; W-018; W-021..W-023 (headers). A multi-agent run only on the owner's words in that session.
+**START HERE:** wave b leftovers (LOG 65th): combo p5 blocked (blockers.csv); then item 0, item 1. FearPlugin: 5 parts in; consoleCallback 0x4afd38 (47.7 KB) not worked. IRC: TextEdit addHistory 0x4c3c2c exact in FearGuiIRCTextEdit_p1a.cpp, waits on IRCTextEdit_dc -> SimGui::GuiIRCTextEdit in dlgIRCChat_p.h/p3 (headers; W-017), onKeyDown 93.8% stop rule; ChannelList file 0x4c03b4.. unwritten (W-040 stand-ins). Workarounds: W-010, W-011, W-017 wait on files; W-040, W-041; W-016; W-018; W-021..W-023 (headers). A multi-agent run only on the owner's words in that session.
 Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A leftovers: vehCust p4b, glidesfc 0x626600, simCameraOrbit +456 at 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

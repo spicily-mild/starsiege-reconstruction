@@ -1845,3 +1845,18 @@ addr,name,confidence,evidence
 0x4e7d54,SimGui::GuiBmpList::read,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
 0x4e7da0,SimGui::GuiBmpList::inspectWrite,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
 0x4e7e30,SimGui::GuiBmpList::inspectRead,30,exact recon (recon/program/code/guiBmpList.cpp); guess from retail use
+0x4c24d4,SimGui::GuiIRCJoinControl::GuiIRCJoinControl,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c24f0,SimGui::GuiIRCJoinControl::~GuiIRCJoinControl,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c2524,SimGui::GuiIRCJoinControl::onWake,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c2580,SimGui::GuiIRCJoinControl::getDefaultChannelList,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c260c,SimGui::GuiIRCJoinControl::onMessage,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c2784,SimGui::GuiIRCJoinControl::onSimMessageEvent,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c285c,SimGui::GuiIRCJoinControl::processEvent,30,exact recon (recon/program/code/fearGuiIRCJoinControl.cpp); guess from retail use
+0x4c3a18,SimGui::GuiIRCTextEdit::GuiIRCTextEdit,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3a50,SimGui::GuiIRCTextEdit::~GuiIRCTextEdit,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3b28,SimGui::GuiIRCTextEdit::onKeyDown,20,"draft, not exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use"
+0x4c3c2c,SimGui::GuiIRCTextEdit::addHistory,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3d24,SimGui::GuiIRCTextEdit::inspectRead,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3d70,SimGui::GuiIRCTextEdit::inspectWrite,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3db0,SimGui::GuiIRCTextEdit::read,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use
+0x4c3e08,SimGui::GuiIRCTextEdit::write,30,exact recon (recon/program/code/FearGuiIRCTextEdit.cpp); guess from retail use

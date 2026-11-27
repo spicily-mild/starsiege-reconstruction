@@ -5228,3 +5228,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   soundUpdate (0x42fa44-0x42fbb3, 368 B; soundStart also needed `Point3F(0, 0, 0)` as a temporary in the call) are exact: new partial
   file tank_p1h.cpp, before tank_p1b. 777 files, 56.429%, ALL CHECKS PASSED. Tank::setMode 0x432328 (83%), Vehicle::onRemove 0x46a4fc
   (97.6%), Vehicle::setPowered 0x46881c (93.4%) stay at the known manager-reload blocker (blockers.csv row 16).
+- ircjoin 2026-11-26: ircjoin: GuiIRCJoinControl whole (7 fns exact, swapped); GuiIRCTextEdit 7 of 8 exact, part p2 swapped, onKeyDown 93.8% at stop
+  rule, addHistory waits for IRCTextEdit_dc replacement; gate ALL CHECKS PASSED
