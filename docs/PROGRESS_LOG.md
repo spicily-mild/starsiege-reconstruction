@@ -5256,3 +5256,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (12 of 12 exact, 0x4bff24-0x4c0c7c; retail is not the Tribes form: GuiFancyList base, two columns, Channel {name, topic} nested in the class);
   W-040 partly resolved (GuiIRCChannelList -> typedef; GuiIRCActiveTextEdit, GuiFancyScrollList_g, DefaultChannel remain). Lead check_full:
   781 files, 56.607%, ALL CHECKS PASSED.
+- 76th session handoff: session_review: main 490k units, the one matcher 1363k (63 requests, largest context 175k: over 150k); the matcher's
+  records block lacked the colon after `class_run` (record_run.py refused, fixed by hand): a brief should say "records block per
+  `record_run.py --help`". Owner: next session a 5-agent swarm.

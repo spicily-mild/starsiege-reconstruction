@@ -430,3 +430,10 @@ now in `function_names_recon.csv` as guesses, confidence 60-85). The other 642 d
 (glLoader wrappers, Window proxies, Terrain2, C forms of the Ml `.asm` files). MSVC trap for anyone reading that build: static functions
 come after their first caller, Borland keeps source order. For R-050: the debug build will not name the Sim/GUI/game classes; that
 still needs another original build.
+
+## N-026 (2026-11-26) For scripting (archive and lab for the record): the IRC join dialog's channel list
+Retail 1.000 `SimGui::GuiIRCChannelFancyList` (0x4bff24-0x4c0c7c, now reconstructed and byte-identical in the relink) is not the Tribes
+FGIRCChannelList: two columns (channel name, topic), sorted by a plain strcmp. Its onAdd (0x4c01b8) reads `$client::IRCChannelList0` and
+`$client::IRCChannelList1` (getInt: the two column widths, GUESS from use), `$client::IRCChannelListSort` (getInt, the sort column) and
+`$client::IRCChannelListSortInc` (getBool, ascending). The IRC command line (`GuiIRCTextEdit`) keeps a per-control history list of
+`historyLimit` lines (inspect field, 0..25), not Tribes' one global list of 20. Exported tables updated (class_runs, placeholder_names).
