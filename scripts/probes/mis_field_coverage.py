@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/groups) vs kept as hex.
+"""Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/trigger/groups) vs kept as hex.
 
 usage (repo root): python3 -I scripts/probes/mis_field_coverage.py DIR   (every *.mis under DIR, recursive)
 Written 2026-11-25 for the L-007 answer: data/install1000 -> 51 files, 4,982 decoded, 575 hex in 9 classes.
@@ -9,7 +9,7 @@ Future uses: rerun after a class run adds fields to mis_tool.py, to update MIS_F
 import sys, json, subprocess, collections, glob, os, tempfile
 files = sorted(glob.glob(sys.argv[1] + '/**/*.mis', recursive=True))
 dec = collections.Counter(); raw = collections.Counter()
-KEYS = ('place', 'vehicle', 'file', 'interior')
+KEYS = ('place', 'vehicle', 'file', 'interior', 'trigger')
 def walk(n):
     c = n.get('class', '?')
     if 'children' in n:

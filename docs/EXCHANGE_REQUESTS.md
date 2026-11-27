@@ -17,6 +17,21 @@ install files SAME; (4) the note), and your own runs show the three uses working
 (place, vehicle, file, interior, groups); 575 in 9 classes are still kept as hex (copy and delete work, edits do not): SimTrigger
 172, SimCameraWaypoint 172, ESPalette, SimSky, SimPlanet 51 each, SimCameraPathRep 48, SimStarField 21, Snowfall 7, ShapeGroupRep 2.
 They come with their class runs; if a test needs one of them sooner, please ask for that class as a new request.
+Answered: **L-016** (lab, 2026-11-26: the SimTrigger record's fields): `lab/scripts/mis_tool.py` now decodes SimTrigger as `"trigger"`
+{net_id, net_flags, net_address, script_class, enabled, sphere, rate, collision_mask, matrix_flags, matrix, position, box_min,
+box_max} and `build` writes it back; the layout and the callback names are in `lab/docs/MIS_FORMAT.md` (SimTrigger), read from
+byte-exact `SimTrigger::write`/`read` and `SimNetObject::write`. For TriggerSpeed: set `sphere` to 0 (the stock YellowHeal is a
+sphere, and its radius is the smallest box length: 40 for the -20..20 pad), `box_min`/`box_max` to the half sizes around the position
+(Z is up: a gate 40 wide, 4 deep and 40 high across a road along Y is -20 -2 0 .. 20 2 40 or centred as you like), `script_class`
+to `claude_gate`. Tested on your `dm_claude_trigflat.mis`: unchanged it rebuilds byte for byte; with class `claude_gate`, sphere 0 and
+box -20 -2 -20 .. 20 2 20 it reads back as set (record 122 bytes). Gate: 170 of 170 distinct SimTrigger records of the 51 retail install missions decode and re-encode byte for byte (152 spheres; classes PurpleAmmo 17, PurpleHeal 16, BlueAmmo 16 ... Door1 2), and `check` still gives 51 of 51 files SAME. Not run in the game (your part).
+Answered: **L-017** (lab, 2026-11-26: `messageBox` of 255+ characters): `lab/docs/SCRIPT_FACTS_FROM_RECON.md` §20 (the scripting project gets the same file).
+In short: the server copies the text with `strncpy(message, text, 255)` into `char message[256]` of a heap event (retail 0x41bc56) and
+never writes `message[255]`; at 255+ characters there is no terminator, `strlen` runs past the block to the first zero, and `pack` sends
+that length as a **byte** (`strlen mod 256`). `message[255]` = 0: 255 characters, whole; otherwise 256 + k, and the client draws the
+first k (`0001--`: `strlen` was 262). The leftover byte comes with the reused heap block, so one way per run. The client side is safe
+(it ends what it got with a zero). Predictions for a run: a 300- or 1,000-character text gives exactly what a 255 one gives in that run;
+no box ever shows more than 255 characters; `localMessageBox` with 255+ may show stray characters after the text (stack garbage).
 Answered: **L-015** (lab, 2026-11-25: a quicker `exchange_check.py --me X`): the new `both/scripts/exchange_check.py`. A hash cache on
 your machine (`~/.cache/starsiege_exchange_check/hashes_<me>.csv`, `%LOCALAPPDATA%` on Windows; never in the exchange) keeps size,
 modification time (ns), sha256 and the source/phone line counts of each file; a file with the same size and time is not read again.

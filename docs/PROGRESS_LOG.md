@@ -5205,3 +5205,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   DIFF at stop rule (-S 90.8%, register/frame); report recon/notes/reports/gcell_2026-11-26.md.
   Lead (gcell accept): tools/swaps.txt lost the twin lines ArrayCtrl_g_4e71fc, SimSoundSource_g_4e77a0, GuiCellList_4e7d08 (the parts
   cover them); 776 files, 56.416%, ALL CHECKS PASSED. Name guesses: 0x4bf000 drawFrame (0.3), GuiCellList method names (report).
+- 73rd session 2026-11-26: lab requests answered. **L-017** (messageBox of 255+ characters drawn whole or cut short, one way per run):
+  `ServerPriorityMessageEvent` ctor (inline in 0x41bb3c/0x41bc94) does `strncpy(message, text, 255)` into `char message[256]` and never
+  writes message[255]; pack sends `BYTE len = strlen(message)` (in the relink), so 255+ gives strlen mod 256 from leftover heap bytes.
+  SCRIPT_FACTS §20, AFTER_RECONSTRUCTION row. **L-016**: `mis_tool.py` decodes SimTrigger (`"trigger"`; SimNetObject::write 0x58bdc0 +
+  SimTrigger::write 0x673194, both in the relink); gate `scripts/probes/trigger_gate.py`: 170 of 170 install records round trip,
+  check 51 of 51 SAME; coverage 5,154 of 5,557 install objects decoded (was 4,982). MIS_FORMAT SimTrigger section; N-023; exported.
+  Name guesses unchanged (sendPriorityMessage 0.3).

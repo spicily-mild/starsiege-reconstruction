@@ -29,6 +29,8 @@ SimVolume and SimTerrain get "file" (the volume file, e.g. Mars.Sim.vol; the ter
 StaticInterior gets "interior": {team, class_name, sensorable (version 3), position, rotation (radians), file (the .dis), container,
 states [initial, destroyed, light], lights_per_second, collisions_disabled, light_anims (count, read only)}; build writes it back
 (a longer or shorter file or class name too). 333 of 333 retail nodes decode.
+SimTrigger gets "trigger" (L-016, 2026-11-26): net_id, net_flags, net_address, script_class, enabled, sphere, rate,
+collision_mask, matrix_flags, matrix, position, box_min, box_max (docs/MIS_FORMAT.md); gate: 170 of 170 distinct SimTrigger records of the 51 retail install missions decode and re-encode byte for byte (152 spheres; classes PurpleAmmo 17, PurpleHeal 16, BlueAmmo 16 ... Door1 2), and `check` still gives 51 of 51 files SAME.
 Other classes: no "place" yet (with their class runs).
 
 Gate (2026-11-22): `check` over the 75 .mis files of the retail 1.000 install (data/install1000) gives every file back byte for
@@ -129,6 +131,32 @@ def put_interior(d, v):
     tail[0] = v['container'] & 0xff; struct.pack_into('<3i', tail, 1, *v['states']); struct.pack_into('<i', tail, 13, v['lights_per_second'])
     tail[17] = v['collisions_disabled'] & 0xff
     return head + bytes(mid) + struct.pack('<I', len(fn)) + fn + bytes(tail)
+
+def get_trigger(d):
+    """SimTrigger record (L-016, 2026-11-26), read from byte-exact retail code: SimTrigger::write 0x673194 / read 0x673264
+    (recon/common/code/simTrigger.cpp, in the relink) after SimNetObject::write 0x58bdc0 (recon/sim/code/simNetObject.cpp, in
+    the relink): u32 id (0 for a dynamic id), u32 netFlags (0x200 = Locked), 12 bytes SimAddress (written as a blank one),
+    u8 length + script class text (0 = none), u8 enabled, u8 sphere, f32 rate (s between onContact calls), u32 collision mask,
+    TMat3F (i32 flags, 9 floats rows, Point3F position), Box3F (min xyz, max xyz; object space, around the position)."""
+    if len(d) < 21: return None
+    n = d[20]; b = 21 + n
+    if b + 2 + 8 + 52 + 24 != len(d): return None
+    return {'net_id': struct.unpack_from('<I', d, 0)[0], 'net_flags': struct.unpack_from('<I', d, 4)[0],
+            'net_address': d[8:20].hex(), 'script_class': d[21:b].decode('latin-1'),
+            'enabled': d[b], 'sphere': d[b + 1], 'rate': struct.unpack_from('<f', d, b + 2)[0],
+            'collision_mask': struct.unpack_from('<I', d, b + 6)[0],
+            'matrix_flags': struct.unpack_from('<i', d, b + 10)[0], 'matrix': list(struct.unpack_from('<9f', d, b + 14)),
+            'position': list(struct.unpack_from('<3f', d, b + 50)),
+            'box_min': list(struct.unpack_from('<3f', d, b + 62)), 'box_max': list(struct.unpack_from('<3f', d, b + 74))}
+
+def put_trigger(d, v):
+    if get_trigger(d) is None: raise SystemExit('SimTrigger data not in the known layout; edit "data" instead')
+    cn = v['script_class'].encode('latin-1')
+    if len(cn) > 255: raise SystemExit('script class longer than 255 bytes (StreamIO::writeString cuts it there)')
+    return (struct.pack('<II', v['net_id'], v['net_flags']) + bytes.fromhex(v['net_address']) + bytes([len(cn)]) + cn
+            + bytes([v['enabled'] & 0xff, v['sphere'] & 0xff]) + struct.pack('<fI', v['rate'], v['collision_mask'])
+            + struct.pack('<i9f3f', v['matrix_flags'], *v['matrix'], *v['position'])
+            + struct.pack('<3f3f', *v['box_min'], *v['box_max']))
 
 VEHICLES = ('Herc', 'Tank', 'Flyer')
 
@@ -273,6 +301,9 @@ class Parser:
                 if cls == 'StaticInterior':
                     si = get_interior(body[4:])
                     if si: node['interior'] = si
+                if cls == 'SimTrigger':
+                    tg = get_trigger(body[4:])
+                    if tg: node['trigger'] = tg
                 if cls in VEHICLES:
                     v = vehicle_view(body[4:])
                     if v: node['vehicle'] = v
@@ -333,6 +364,7 @@ def build_obj(n, parent_named=False):
             if 'vehicle' in n: d = vehicle_put(d, n['vehicle'])
             if 'file' in n: d = put_file(n['class'], d, n['file'])
             if 'interior' in n: d = put_interior(d, n['interior'])
+            if 'trigger' in n: d = put_trigger(d, n['trigger'])
             body += d
     else:
         body = bytes.fromhex(n.get('data', ''))

@@ -48,12 +48,28 @@ the string reader beside it) and `check` over the 75 `.mis` files of the retail 
   SimVolume::read, byte-exact) and SimTerrain (version 3, data 0x44: the terrain file, e.g. `DM_City_on_the_Edge.ted.dtf`; SimTerrain::read,
   byte-exact): 154 volumes and 75 terrains; `build` writes an edited name back (any length up to 255; the sizes around it follow).
   A built mission still has to name files the game has (the lab's rule: no `.ted.vol` is changed or copied).
-- **Not decoded yet:** the rest of these classes' data, StaticInterior and SimTrigger (with their class runs), and the other classes. Herc, Tank and Flyer data is an LZH
+- **Not decoded yet:** the rest of these classes' data, StaticInterior and SimTrigger (since decoded, below), and the other classes. Herc, Tank and Flyer data is an LZH
   stream holding the Vehicle record (`lzh_decode.py`; the start of it: `decode_vehicle_config.py`); the stock mission vehicles
   carry one string in it, the skin bitmap name. **Which field is the pilot is not known yet**: the Vehicle record has an optional
   name and two other strings, all empty except the skin in the stock files.
 - What can be done now: take objects out of a group (the name goes with the node), add a copy of an object from any retail
   mission, make N copies, and move or turn the five classes above. Herc, Tank and Flyer can be moved, turned and given another pilot id or skin.
+
+## SimTrigger (2026-11-26, for the lab's L-016; `mis_tool.py` key `"trigger"`)
+Read from byte-exact code (both files are in the relink): `SimTrigger::write` 0x673194 / `read` 0x673264 (`simTrigger.cpp`, the Tribes
+form unchanged) after `SimNetObject::write` 0x58bdc0. The data after the object's version word (0):
+- SimNetObject: u32 **id** (0 when the id is dynamic), u32 **netFlags** (0x200 = Locked; the stock files hold 0x300), 12 bytes of a
+  blank SimAddress (`00000000 ffffffff 00000000`; written as constructed, the reader ignores it);
+- the **script class** (`className`, u8 length + bytes, at most 255; 0 = none), u8 **enabled**, u8 **sphere**, f32 **rate** (seconds
+  between `onContact` calls while an object stays inside; default 0.25; only the editor's inspector clamps it, to 1/30 s), u32
+  **collision mask** (which object types trigger it; 0x280 in the stock heal pads);
+- TMat3F: i32 **matrix flags** (copy it unchanged), 9 floats **matrix** (rows), Point3F **position**;
+- Box3F: **box_min**, **box_max** (object space, around the position; Z is up).
+The volume: with `sphere` 0 the box itself; with `sphere` 1 a sphere whose **radius** is the smallest of the box's three lengths
+(`syncBoxes`: so a stock pad of -20..20 is a sphere of radius 40, not 20). Script callbacks (`fnResolve`, the first that exists):
+`<object name>::trigger::onEnter`, then `<script class>::trigger::onEnter`, then `trigger::onEnter`; likewise `onContact`, `onLeave`,
+`onAdd`, `onEnabled`, `onDisabled`.
+Editable through `"trigger"`: every field above; build writes the record again (a class of any length up to 255). Gate: 170 of 170 distinct SimTrigger records of the 51 retail install missions decode and re-encode byte for byte (152 spheres; classes PurpleAmmo 17, PurpleHeal 16, BlueAmmo 16 ... Door1 2), and `check` still gives 51 of 51 files SAME.
 
 ## StaticInterior (2026-11-22, from its class run; `mis_tool.py` key `"interior"`)
 Read from byte-exact `StaticInterior::read` (0x457e78) and the swapped `SimInteriorShape::read`; all 333 StaticInterior nodes of the

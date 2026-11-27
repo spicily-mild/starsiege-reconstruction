@@ -209,7 +209,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
-- `mis_field_coverage.py`: Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/groups) vs kept as hex.
+- `mis_field_coverage.py`: Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/trigger/groups) vs kept as hex.
 - `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner
 - `msvc1999_gate.py`: msvc1999_gate.py - gates of scripts/msvc1999.py against the Tribes headers (tribes/ is read, never written).
 - `msvc1999_vs_tree.py`: msvc1999_vs_tree.py - the June 1999 MSVC build (tables/msvc1999_symbols.csv) against the Borland objects the project compiles from the Tribes tree (work/cov/all/*.obj, Borland OMF, mangled public names @Class@method$qqr...).
@@ -239,6 +239,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `tribes_program_sweep.py`: Probe (2026-11-23): compile every file of tribes/program/code (the Tribes GAME layer; compile_coverage.py --all walks darkstar/ only, so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 f
 - `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)
 - `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run). [venv]
+- `trigger_gate.py`: Gate of mis_tool.py SimTrigger decode (L-016, 2026-11-26)
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)

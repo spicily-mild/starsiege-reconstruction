@@ -393,3 +393,17 @@ Read against retail 1.000 `DatPlugin::consoleCallback` (0x41092c, our Ghidra exp
      and, for n > 0 and five arguments, FireTime to +0x154 + 16n (16-byte entries). The weapon fires entry n after FireTime seconds
      (retail 0x498a70 posts a message event per entry whose FireTime is not 0).
    - `weaponAmmo` (0x3d) sets the byte +0xd4 = 1, `weaponEnergy` (0x3e) sets it to 0 (ammunition or energy weapon).
+
+## N-023 (2026-11-26) For scripting (lab and archive for the record): `messageBox` past 254 characters, and SimTrigger fields in `.mis`
+Answers to the lab's L-017 and L-016, both for your TESTS_WANTED (BoxRepeat, TriggerSpeed):
+1. **`messageBox(client, text)` is safe to 254 characters only** (`SCRIPT_FACTS_FROM_RECON.md` §20, read in retail 1.000). The server
+   copies the text with `strncpy(..., 255)` into a 256-byte buffer and never writes its last byte; from 255 characters on there is no
+   terminator, and the length sent is `strlen` cut to a byte. What the client draws is the first 255 characters or a short beginning,
+   decided by a leftover heap byte, one way per run. A longer text never shows more than 255. `localMessageBox` builds the same buffer
+   on the stack (a prediction: stray characters after a 255+ text; not run). For scripts: cut box texts to 254.
+2. **SimTrigger in `.mis` is now decoded** by `mis_tool.py` (key `"trigger"`; layout in `MIS_FORMAT.md`): script class, enabled, sphere,
+   contact rate, collision mask, matrix, position, box. Facts a map script may care about: a sphere trigger's radius is the
+   **smallest box length** (a stock -20..20 heal pad is a sphere of radius 40); the callbacks are looked up as
+   `<object name>::trigger::onEnter`, then `<script class>::trigger::onEnter`, then `trigger::onEnter` (also onContact, onLeave, onAdd,
+   onEnabled, onDisabled); `rate` (0.25 s in the stock pads) is the time between onContact calls. Gate: 170 of 170 distinct records of
+   the retail install read and write back byte for byte. Not checked: anything in the game (the lab runs TriggerSpeed).

@@ -518,3 +518,24 @@ Yes. Host and Join (HostDelegate::onMessage, JoinDelegate) call the IRC client's
 `$IRC::OnInSim` is false (default false when unset there; loadChecks' default is true on one path, false on the other).
 **S-027 c, `$IRC::Server%d` / `$IRC::Port%d`:** read by `GuiIRCConnectControl::onWake` (0x4c183c, the Connect dialog's server list) and
 `OptionsDelegate::loadTextFields` (0x53942c); written by `OptionsDelegate::saveTextFields` (0x5396f0, when the Options screen is left).
+
+## 20. `messageBox` texts of 255 characters or more (2026-11-26, for the lab's L-017; read in retail 1.000)
+**Path:** `messageBox(client, text)` (ESBasePlugin console callback 0x4afd38, case 0x47) calls PlayerManager 0x41bb3c (our name
+`sendPriorityMessage`, a guess), which for each target client allocates a `ServerPriorityMessageEvent` (type 0x465, 0x120 bytes on the
+heap: 0x20 of SimEvent and `char message[256]`) and copies the text with `strncpy(message, text, 255)` (retail 0x41bc56: `push 0xff`,
+`call 0x6a6a24`, the RTL `strncpy`). `pack` (in the byte-identical relink, `PlayerManager_p1.cpp`) sends `BYTE len = strlen(message)`,
+then `len` bytes; the client's `unpack` reads `len` bytes and ends them with a zero (safe: at most 255).
+**Why 255 is the first length that fails:** `strncpy` with a count of 255 always writes exactly 255 bytes (a shorter text is padded
+with zeros up to `message[254]`) and **never writes `message[255]`**, the last byte of the heap block. A text of 255 or more fills
+`message[0..254]` with no terminating zero, so the server's `strlen` runs on into `message[255]` and past the block (whatever the heap
+keeps after it: not read, an inference) to the first zero byte, and the result is cut to a **byte**: the length sent is `strlen mod 256`.
+- `message[255]` happens to be 0: length 255, the first 255 characters are sent and drawn (the "whole on five lines" runs);
+- it is not: `strlen` = 256 + k, the client gets the first k characters: `0001--` = 6 means `strlen` was 262 (k = 0 gives an
+  empty box). Never more than the first 255 characters of a longer text reach the client.
+**Why one way per run:** the byte is left over from whatever used that heap memory before; a 0x120-byte event freed after it was sent
+is handed out again for the next one, `message[255]` keeps its value (no box ever writes it), and what lies after it is the same,
+so every long box of that run gets the same length. A different process start lays the heap out differently.
+**`localMessageBox(text)`** (case 0x48, 0x41bc94) builds the same event on the stack and processes it at once, with no `pack`:
+`message[255]` is stack garbage and nothing cuts the length to a byte, so a 255+ text may be drawn with stray characters after it
+(a prediction from the code, not run). `say()` takes another path (not this event). **For scripts:** keep a box at 254 characters or
+fewer. Collected for after the reconstruction (`docs/AFTER_RECONSTRUCTION.md` §3b).
