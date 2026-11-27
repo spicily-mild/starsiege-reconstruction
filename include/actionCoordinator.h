@@ -166,7 +166,7 @@ class SimCameraOrbit : public SimObject { public: char pad[0x424 - 0x4c]; SimCam
 class SimCameraEasy : public SimObject { public: char pad[0x3d8 - 0x4c]; SimCameraEasy(); };         // ctor 0x4089ac
 class SimCameraFly : public SimObject { public: char pad[0x490 - 0x4c]; SimCameraFly(); };           // ctor 0x48b694
 class SimCameraSpline : public SimObject { public: char pad[0xb0 - 0x4c]; SimCameraSpline(); };      // ctor 0x48ef14 (simCameraWaypoint_p2.cpp)
-namespace SimGui { class PlayDelegate : public Delegate { public: void sub_53b518(); }; }          // 0x53b518 (GUESS 0.1, retail RTTI PlayDelegate)
+#include "playDelegate_p.h"          // SimGui::PlayDelegate (onEscape 0x53b518; was the stand-in `class PlayDelegate { void sub_53b518(); }` here)
 
 struct FadeTarget { char pad54[0x54]; float color[3]; float alpha; };   // what the cameras hand to getFade: colour at +0x54, alpha at +0x60 (GUESS 0.2)
 

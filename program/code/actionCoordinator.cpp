@@ -444,7 +444,7 @@ bool ActionCoordinator::onSimActionEvent(const SimActionEvent *event)
             canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
             SimGui::PlayDelegate *d = dynamic_cast<SimGui::PlayDelegate *>(canvas->getDelegate());
             if (d)
-               d->sub_53b518();
+               d->onEscape();
          }
          break;
       case IDACTION_TOGGLE_HUD_CONFIG:

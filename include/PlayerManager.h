@@ -306,7 +306,7 @@ public:
    void onPriorityMessageClosed();       // 0x41fb34
    void onPlayerReady(const PlayerReadyEvent *ev);   // 0x41fbd8
    void selectVehicle();                 // 0x4201bc
-   void refreshSquad();                  // 0x4201e0
+   static void refreshSquad();           // 0x4201e0 (static: its body never reads this, PlayDelegate 0x53b86d calls it with no object)
    void sendSelectVehicle(const void *data, int size);     // 0x4202b0 (name from the project's name table)
    void sendPlayerInfo(const char *name, const char *name2, BYTE value);   // 0x4202f0
    void suicide();                       // 0x420354

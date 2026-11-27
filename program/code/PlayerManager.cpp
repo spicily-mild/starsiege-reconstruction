@@ -62,7 +62,7 @@ extern void flushMapView();              // 0x512b94 (in the HudMapView file; GU
 extern void censorString(char *text);    // 0x5596a4 ($pref::ChatCensor; in the chat file; GUESS 0.3)
 extern void setGuiFlags(bool a, bool b); // 0x509350 (GUESS 0.1)
 extern void fn55ac80();                  // 0x55ac80
-extern void closeDialog53b7ec(bool b);   // 0x53b7ec (GUESS 0.1)
+extern void exitToShell(bool abortCampaign);   // 0x53b7ec (playDelegate_p.h; was the stand-in closeDialog53b7ec)
 
 // 0x74c2cc / 0x74c2dc: the squad of the campaign player, slot 0 the player (GUESS 0.2)
 struct SquadDef
@@ -228,7 +228,7 @@ public:
 class PlayDelegate : public Delegate
 {
 public:
-   void fn53b518();                      // 0x53b518
+   void onEscape();                      // 0x53b518 (playDelegate_p.h; was the stand-in fn53b518)
 };
 };
 
@@ -1253,7 +1253,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             }
             case 0xd:
                if (((msg & ~0xffff) >> 16) == messageCounter)
-                  closeDialog53b7ec(false);
+                  exitToShell(false);
                return true;
             case 0xc:
                Console->evaluate("forceToDebrief(*IDSTR_PLAYER_KILLED);", true);
@@ -1449,7 +1449,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             SimGui::PlayDelegate *del = dynamic_cast<SimGui::PlayDelegate *>(canvas->getDelegate());
             Console->setVariable("Dlg::Exit", msg);
             if (del)
-               del->fn53b518();
+               del->onEscape();
          }
          break;
       }

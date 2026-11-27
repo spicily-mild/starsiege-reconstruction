@@ -1,0 +1,4 @@
+start _SimGui_PlayDelegate_onNewContentControl_0x53b8fc: exact False, same size False, -S 93.8%, raw 81.5%
+round 1: 4 candidates
+round 2: 12 candidates
+best: (none) -> exact False same size False -S 93.8 raw 81.5 (start -S 93.8 raw 81.5); body in -
