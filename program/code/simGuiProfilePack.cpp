@@ -2,7 +2,7 @@
 // faces\*.bmp or squad logos from logos\*.bmp, 2 or 4 columns of 108 or 54 pixel cells). Layout and names: guiProfilePack_p.h (class
 // name verified by RTTI; all other names GUESSES 0.3; sources.py found no relative in Tribes, the forks, Tribes 2 or the June 1999 debug build).
 // Bounds (evidence): the file starts at 0x4d63d4, the qsort compare function of loadProfiles (0x4d6740 pushes 0x4d63d4; it compares the
-// names of two Entry pointers), which a twin file holds in the relink (recon/twins/int/code/J11Dbg_4d63d4.cpp); then the constructor
+// names of two Entry pointers), in the relink the part simGuiProfilePack_p0.cpp (until 2026-11-27 the twin J11Dbg_4d63d4.cpp); then the constructor
 // 0x4d63f4 (calls the ArrayCtrl constructor 0x5bdda4, stores vtable 0x6d5e10 and Responder vtable 0x6d5f2c). It ends with the
 // Vector<Entry*> template triple (0x4d6e7c destructor, 0x4d6eac constructor, 0x4d6ec8 resize) and the eleven 8-byte Responder thunks
 // 0x4d6f60-0x4d6fb0 (the GUI file-end marker); 0x4d6fb8 is the GuiButton constructor (vtable 0x6d5fcc), the first function of
@@ -19,8 +19,8 @@
 namespace SimGui
 {
 
-// 0x4d63d4 (in the relink: the twin file J11Dbg_4d63d4.cpp): qsort compare of two Entry pointers by name (GUESS name;
-// the callee 0x671af8 is a delinked string compare, stricmp GUESS)
+// 0x4d63d4 (in the relink: simGuiProfilePack_p0.cpp, two locals as there): qsort compare of two Entry pointers by name (GUESS name;
+// the callee 0x671af8 is stricmp, Tribes program/code/stdlib.asm)
 static int __cdecl compareEntries(const void *a, const void *b)
 {
    return stricmp((*(GuiProfilePack::Entry **) a)->name, (*(GuiProfilePack::Entry **) b)->name);

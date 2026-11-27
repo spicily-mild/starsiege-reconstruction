@@ -1,8 +1,8 @@
 // Reconstruction (retail 1.000), partial file of simGuiProfilePack.cpp (SimGui::GuiProfilePack; names GUESSES 0.3, see
 // guiProfilePack_p.h): retail 0x4d64a8-0x4d697f, onAdd .. onPreRender (10 functions), _DATA 0x6d5dd4-0x6d5e03 (".sae" of
 // simAction.h and the five literals of loadProfiles). Left out: the constructor and destructor (they emit the vtable, C30) and
-// onRenderCell 0x4d6980 (DIFF). The qsort compare function 0x4d63d4 is the twin file recon/twins/int/code/J11Dbg_4d63d4.cpp in the
-// relink, so this part calls it by the twin's name (in simGuiProfilePack.cpp it is compareEntries, GUESS name).
+// onRenderCell 0x4d6980 (DIFF). The qsort compare function 0x4d63d4 is the part simGuiProfilePack_p0.cpp (compareEntries, GUESS name;
+// until 2026-11-27 the twin file J11Dbg_4d63d4.cpp, called here by the twin's name).
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,10 +10,10 @@
 #include "simAction.h"
 #include "guiProfilePack_p.h"
 
-void __cdecl J11Dbg_4d63d4(int **a, int **b);   // the twin's name for compareEntries (0x4d63d4)
-
 namespace SimGui
 {
+
+int __cdecl compareEntries(const void *a, const void *b);   // 0x4d63d4, in simGuiProfilePack_p0.cpp
 
 // 0x4d64a8 (slot 13)
 bool GuiProfilePack::onAdd()
@@ -87,7 +87,7 @@ void GuiProfilePack::loadProfiles(Int32 type)
       while (FindNextFile(hFind, &findData));
       FindClose(hFind);
    }
-   qsort(entries.address(), entries.size(), sizeof(Entry *), (int (__cdecl *)(const void *, const void *)) J11Dbg_4d63d4);
+   qsort(entries.address(), entries.size(), sizeof(Entry *), compareEntries);
    size.y = entries.size() / size.x;
    if (entries.size() % size.x)
       size.y++;
