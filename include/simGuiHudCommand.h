@@ -48,6 +48,7 @@ struct HudSquadSlot
    char pad11[0x20 - 0x11];
    const char *name;      // +0x20
 };
+// STAND-IN, kept for unswapped drafts only: the object is gSaveGame.current (0x74c2cc), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern HudSquadSlot *gSquadSlots[4];   // retail 0x74c2cc (PlayerManager_wpmt.cpp); slot 0 is the player, 1..3 the squadmates
 
 class HudMtrCommand : public HudMtrCtrl

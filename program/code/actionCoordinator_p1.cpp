@@ -31,12 +31,13 @@
 #include "PlayerManager.h"
 #include "simGuiHudTimerEvent.h"
 #include "actionCoordinator.h"
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in gFlag_74d85c)
 #include <string.h>
 #include <stdio.h>
 #include <windows.h>
 
 // globals of other files (GUESS names, as in esCSDelegate.cpp / PlayerManager.cpp)
-extern bool gFlag_74d85c;                // 0x74d85c (the campaign flag)
+// was `extern bool gFlag_74d85c;` (stand-in for 0x74d85c): it is gSaveGame.flag16f0 (SaveGame 0x74c16c + 0x16f0, sizeof 0x16f4 so gSaveGame2 0x74d860 follows)
 struct CampaignInfo { char pad[0xfe80]; bool flagFE80; };
 extern CampaignInfo *gCampaignInfo;      // 0x74c2fc
 // 0x6c9400..0x6c9414: the DropPod file's parameters (DropPodParamEvent sets them; GUESS 0.2). Retail copies the first three dwords
@@ -203,7 +204,7 @@ void ActionCoordinator::onGameStart()
    fade.mode = 1;
    fade.color = Point3F(0, 0, 0);
    fade.start = manager->getCurrentTime() + 2.0f;
-   if (!gFlag_74d85c)
+   if (!gSaveGame.flag16f0)
       fade.duration = 1.2f;
    else
       fade.duration = 3.0f;

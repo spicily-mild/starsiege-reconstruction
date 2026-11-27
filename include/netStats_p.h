@@ -162,6 +162,7 @@ extern bool gNeverDrawShadows;      // 0x716e52 (simPlanet.cpp, guessed name)
 extern bool backturnReversed;       // 0x6c5b10
 extern float detailLimit;           // 0x715eac
 void setupPrefs();
+// STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool syncTime;         // 0x74d85c (GUESS)
 void freeGridPolyStore();      // simdebris.cpp (0x685108)
 

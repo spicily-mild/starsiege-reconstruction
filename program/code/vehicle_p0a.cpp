@@ -16,6 +16,7 @@
 #include "netGhostManager.h"
 #include "simTerrain.h"
 #include "simDamageEv.h"
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in hudExtra)
 #include <m_dot.h>
 #include <m_mul.h>
 
@@ -199,7 +200,7 @@ void Vehicle::sub_477ac8()
       promoteLeader();
       executeVehicleScript(this, 3, &scr34c, idString, buf);
       setTarget(0);
-      if (hudExtra)
+      if (gSaveGame.flag16f0)
          reporter.report(manager, killer, this);
    }
 }

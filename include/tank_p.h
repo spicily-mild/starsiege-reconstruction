@@ -92,7 +92,10 @@ struct Int3 { int x, y, z; int operator ==(const Int3 &c) const { return (x == c
                           int operator !=(const Int3 &c) const { return (x != c.x) || (y != c.y) || (z != c.z); } };   // like a Point3I (no constructor)
 struct IntPair { int x, y; int operator ==(const IntPair &c) const { return (x == c.x) && (y == c.y); } };
 struct PosCode { char pad[0x28]; void sub_49045c(Point3F *pos, char *moved, char *zoneChanged); void sub_490564(BitStream *stream, bool full); };   // 0x49045c, 0x490564 (tank3 GUESS 0.2)
+#ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (each guards it)
+#define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as in SaveGame.h, GUESS)
+#endif
 class VehicleDef
 {
 public:

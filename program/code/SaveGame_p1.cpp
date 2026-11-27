@@ -98,7 +98,7 @@ void Pilot::updateSkills()
 StringTableEntry Pilot::printRank()
 {
    int score = getScore();
-   bool isCybrid = stricmp(currentRaceName, SimTagDictionary::getString(0x1fe2f)) == 0;
+   bool isCybrid = stricmp(gSaveGame.pilot.race, SimTagDictionary::getString(0x1fe2f)) == 0;
    if (isCybrid)
    {
       if (score < 5) return SimTagDictionary::getString(0x20058);

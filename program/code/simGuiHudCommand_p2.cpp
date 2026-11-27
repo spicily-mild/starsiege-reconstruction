@@ -9,6 +9,7 @@
 #include "simGuiHudCommand.h"
 #include "simTagDictionary.h"
 #include "simResource.h"
+#include "SaveGame.h"                  // gSaveGame.current[4] at 0x74c2cc (was the stand-in gSquadSlots / HudSquadSlot::active = Pilot::flag10)
 
 namespace SimGui
 {
@@ -27,11 +28,11 @@ extern Vector<HudCmdEntry> cmdListSel;
 static inline int liveSquads()
 {
    int n = 0;
-   if (gSquadSlots[1] && gSquadSlots[1]->active)
+   if (gSaveGame.current[1] && gSaveGame.current[1]->flag10)
       n++;
-   if (gSquadSlots[2] && gSquadSlots[2]->active)
+   if (gSaveGame.current[2] && gSaveGame.current[2]->flag10)
       n++;
-   if (gSquadSlots[3] && gSquadSlots[3]->active)
+   if (gSaveGame.current[3] && gSaveGame.current[3]->flag10)
       n++;
    return n;
 }

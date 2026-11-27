@@ -16,6 +16,7 @@
 #include "netGhostManager.h"
 #include "simTerrain.h"
 #include "simDamageEv.h"
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in hudExtra)
 #include <m_dot.h>
 #include <m_mul.h>
 #include <m_mat3.h>
@@ -23,7 +24,7 @@
 // 0x46fe20 (GUESS 0.3): on a machine other than the server's, for the vehicle of the local client without AI pilot (flag +0x9b8 clear): writes the sensor settings to the console variables $hudPref::sensorActive and ::sensorRange, then the weapon groups
 void Vehicle::sub_46fe20()
 {
-   if (SimGame::get()->getManager(SimGame::SERVER) != manager && !hudExtra)
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager && !gSaveGame.flag16f0)
    {
       if (manager->getId() == controlType && !unk9b8)
       {
@@ -67,7 +68,7 @@ void Vehicle::sub_46fe98()
 // 0x46ff84 (GUESS 0.3): the reverse of sub_46fe20: on a machine other than the server's, for the vehicle of the local client without AI pilot, reads the $hudPref:: variables back into the sensor and the weapon groups (the sensor range is clamped to 0.01..1); then a ghost that is flagged (isFlagged) and has exactly two mounts is sent the weapon command 0x7a126 once
 void Vehicle::sub_46ff84()
 {
-   if (SimGame::get()->getManager(SimGame::SERVER) != manager && !hudExtra)
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager && !gSaveGame.flag16f0)
    {
       if (manager->getId() == controlType && !unk9b8)
       {
@@ -101,7 +102,7 @@ void Vehicle::sub_46ff84()
          }
       }
    }
-   if (isGhost() && (hudExtra || !unk6c5b1c) && isFlagged())
+   if (isGhost() && (gSaveGame.flag16f0 || !unk6c5b1c) && isFlagged())
    {
       if (SimGame::get()->getManager(SimGame::SERVER) != manager && weapons && weapons->mounts.size() == 2)
       {

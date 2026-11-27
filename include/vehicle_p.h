@@ -41,8 +41,8 @@ class SimPreLoadManager;
 struct Obj9c4 { char pad[0xc]; int id; char flag10; char pad11[0x20 - 0x11]; char *name; char pad24[0x34 - 0x24]; char *volName; SimVolume *vol; char pad3c[0xf4 - 0x3c]; float f0f4;
                 char padf8[0x104 - 0xf8]; float f104, f108, f10c, f110, f114; };   // veh2: +0x10c is read by the fire spreading
 struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the global Vector at 0x74c0ac (8 B)
-struct PilotTable { char pad[0x140]; int count; char pad144[0x14c - 0x144]; Obj9c4 **list; Obj9c4 *find(int id); };   // 0x74c16c (the find function is 0x556cdc; GUESS 0.2)
-extern PilotTable pilotTable;                               // 0x74c16c
+// was PilotTable / pilotTable (stand-ins, 2026-11-27): the object at 0x74c16c is gSaveGame (class SaveGame, recon/include/SaveGame.h) and find
+// 0x556cdc is SaveGame::findPilot (returns Pilot *; Obj9c4 is the vehicle's view of that Pilot record; savegame report 2026-11-27).
 extern Vector<PilotRef> pilotList;                          // 0x74c0ac (count), array at +0xc
 // the generator at 0x71f464 (getInt = 0x645938, as vehicleOrders.h) and its inline float form
 class RandomGen
@@ -69,6 +69,7 @@ extern bool unk6c5b12;                    // 0x6c5b12 (veh3 GUESS 0.1: voice sou
 int  sub_4194c4(char team);               // 0x4194c4 (veh3 GUESS 0.2: 1, 2, 4, 8 -> 0, 1, 2, 3; else -1)
 extern char hostileMask[];                // 0x71e074 (veh3 GUESS 0.2: per team index the teams that are hostile to it)
 void sub_42d8b8();                        // 0x42d8b8 (veh10 GUESS 0.1: called by onRemove for the local player's vehicle when the global 0x74d85c is set)
+// STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                     // 0x74d85c (veh5; as staticShape_p.h / tank_p1.cpp)
 extern int visibleDistance;               // 0x6c5b18 (veh8 GUESS 0.2: an int that divides the distance in getUpdatePriority)
 extern bool unk6c5b1c;                    // 0x6c5b1c (veh8 GUESS 0.1: set once sub_46ff84 has sent the 2-weapon group command)
@@ -248,7 +249,10 @@ struct Int3 { int x, y, z; int operator ==(const Int3 &c) const { return (x == c
                           int operator !=(const Int3 &c) const { return (x != c.x) || (y != c.y) || (z != c.z); } };   // like a Point3I (no constructor)
 struct IntPair { int x, y; int operator ==(const IntPair &c) const { return (x == c.x) && (y == c.y); } };
 struct PosCode { char pad[0x18]; int unk18; /* +0x5f4 of the vehicle: cleared by onDeleteNotify when the terrain object goes (veh10 GUESS 0.2) */ Point3F lastPos; void sub_49045c(Point3F *pos, char *moved, char *zoneChanged); void sub_490564(BitStream *stream, bool full); };   // 0x49045c, 0x490564 (tank3 GUESS 0.2)
+#ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (SaveGame.h, vehicle_p.h guard it)
+#define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as in SaveGame.h, GUESS)
+#endif
 class VehicleDef
 {
 public:

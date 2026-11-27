@@ -214,7 +214,10 @@ public:
 // Global at retail 0x74c198 (read by 0x5539d8): a string compared case-blind with the tag text of IDSTR_RACE_CYBRID, so it
 // holds the player's race name. Guessed name and type (confidence 0.4).
 // Functions of other files used by SaveGame::loadVehicleFiles (retail 0x4ef150, 0x4f0a6c, 0x4ef76c, 0x4eec60, 0x4eebc4); guessed names.
+#ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (SaveGame.h, vehicle_p.h guard it)
+#define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // the object the manager returns for id 2 (guess): resource manager at +0x60
+#endif
 void vehicleLab_prepare();
 void vehicleLab_getVehicleFileNames(char *name);
 bool vehicleLab_isLoaded(int a, const char *name, SimManager *manager, char b);

@@ -47,6 +47,7 @@ enum NavSimIds { ESNavMarkerSetId = 0x277, PlayerPacketStreamClientId = 0x27c, H
 extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (as herc_p2.cpp: a container of the manager, by id; GUESS 0.2)
 
 // other files (retail 0x419xxx, delinked; names as in staticShape_p.h / vehicle_m5.h, GUESS)
+// STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                                   // 0x74d85c
 extern char hostileMask[];                              // 0x71e074 (named as vehicle_p.h does)
 int  sub_4194c4(char team);                             // 0x4194c4 (named as vehicle_p.h does: 1, 2, 4, 8 -> 0..3, else -1)

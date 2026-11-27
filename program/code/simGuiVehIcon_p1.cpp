@@ -4,8 +4,9 @@
 #include <stdlib.h>
 #include "guiVehIcon_p.h"
 #include "simTagDictionary.h"
+#include "SaveGame.h"                  // gSaveGame.pilot.race (was the stand-in currentRaceName)
 
-extern const char *currentRaceName;      // retail 0x74c198 (SaveGame.h)
+// was `extern const char *currentRaceName;` (stand-in, retail 0x74c198): it is gSaveGame.pilot.race (SaveGame.h)
 extern RandomGen iconRandom;   // retail 0x722690, constructed by the static initialiser 0x50367c (not in a part)
 
 namespace SimGui
@@ -24,7 +25,7 @@ bool GuiVehIcon::onAdd()
    frames = SimResource::loadByTag(manager, 0x2983a, true);
    for (int i = 0; i < frames->getCount(); i++)
       frames->getBitmap(i)->attribute |= 1;
-   if (stricmp(currentRaceName, SimTagDictionary::getString(0x1fe2f)) == 0)
+   if (stricmp(gSaveGame.pilot.race, SimTagDictionary::getString(0x1fe2f)) == 0)
       picture = SimResource::loadByName(manager, "Ghostherc_cybrid.bmp", true);
    else
       picture = SimResource::loadByName(manager, "Ghostherc_human.bmp", true);

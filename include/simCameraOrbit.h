@@ -177,7 +177,10 @@ public:
 };
 
 class SimCameraOrbitEvent;
+#ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (each guards it)
+#define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2 (as vehicle_p.h)
+#endif
 class SimCameraOrbit : public SimCollideable
 {
 public:

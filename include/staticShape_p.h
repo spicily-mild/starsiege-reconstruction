@@ -77,12 +77,16 @@ struct Event420 : SimEvent { int kind; float value; };                          
 struct Query493 : SimQuery { unsigned typeMask; char id; char pad9[3]; float f; int g10; int g14; int g18; };   // query 0x493 (+4 type mask, +8 id byte, +0xc 2.0, +0x18 0)
 struct Query494 : SimQuery { unsigned typeMask; char id; char pad9[3]; int pad0c; int val; char *name; void *shape; int g1c; };   // query 0x494
 struct Query495 : SimQuery { TMat3F xform; Point3F p1; Point3F p2; Point3F offset; };                  // query 0x495: the transform and the node offset
+#ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (each guards it)
+#define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };                                   // what the manager returns for id 2 (as in herc_p.h)
+#endif
 int ssNodeIndex(const TS::Shape *shape, int node);
 // the damage parent's class in retail: the ShapeGroupRep file (twin recon/twins/int/code/ShapeGroupRep_44fb18.cpp) names 0x44fabc resetUpdateRegions (GUESS 0.3)
 class ShapeGroupRep : public SimShapeGroupRep { public: void resetUpdateRegions(); };
 struct Reporter { void report(SimManager *m, int victimId, SimObject *o); };          // 0x55302c (GUESS 0.2: reports a kill to the HUD/score object at 0x74c13c)
 extern Reporter reporter;                                                              // 0x74c13c (GUESS 0.2)
+// STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                                                                  // 0x74d85c (the flag tank_p1.cpp calls hudExtra)
 extern bool ssAimMode;                                                                 // 0x6c7d70 (GUESS 0.2: a byte flag that routes the shape instance through the AimObj helpers)
 extern float ssShadowScale;                                                            // 0x6ba200 (data of this file; GUESS 0.3: the shadow detail scale, 0 = no shadow)

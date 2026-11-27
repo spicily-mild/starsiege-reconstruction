@@ -4,6 +4,7 @@
 #include <grdFile.h>
 #include "simAction.h"
 #include "esNavMarker_p.h"
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (was the stand-in hudExtra)
 #include <string.h>
 #include <m_mul.h>
 #include <m_dot.h>
@@ -34,7 +35,7 @@ SimObject *ESNavMarker::findByName(const char *objName, SimManager *m)
 // 0x488bd0 (GUESS 0.2): true when the marker is NOT the one named after the local vehicle ("<prefix>:<name>" label; the prefix is the tag 0x2003e)
 bool ESNavMarker::sub_488bd0(unsigned char team, SimManager *m)
 {
-   if (hudExtra || team != teamMask || !navAllied(team, team))
+   if (gSaveGame.flag16f0 || team != teamMask || !navAllied(team, team))
       return false;
    PlayerPacketStreamClient *pm = static_cast<PlayerPacketStreamClient *>(m->findObject(PlayerPacketStreamClientId));
    if (!pm)
