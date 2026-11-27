@@ -45,13 +45,8 @@ enum ShieldAction
 };
 struct DamageHit;                        // esDamage.h (the hit record); the fields used here are in ShieldHit below
 
-// the registry at +0x38 (0x54ce24 adds {&level, &flag, resource, value}, 0x54cea4 removes by key; GUESS 0.2)
-class ShieldEffectList
-{
-public:
-   void add(float *key, bool *flag, float value, float resource);   // 0x54ce24
-   void remove(float *key);                                         // 0x54cea4
-};
+// the registry at +0x38: ShieldEffectList, recon/include/shieldEffectList_p.h (one type with vehicle_p.h's Obj9c8, 2026-11-27)
+#include "shieldEffectList_p.h"
 
 // the generator part of the shield (retail: what +0x54 points at; GUESS names)
 struct ShieldPart

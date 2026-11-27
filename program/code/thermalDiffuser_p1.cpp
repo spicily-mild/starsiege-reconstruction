@@ -1,4 +1,5 @@
 // Reconstruction (Starsiege-only; run "inputconfigp" 2026-11-27). The file name is the run's assigned name: this is a PARTIAL file
+// File name thermalDiffuser_p1.cpp: GUESS (0.3), after code_analysis_names "vehicle+0x3FC (thermal diffuser)" (sources.py ToggledSystem); was inputConfigPlugin_p3.cpp (the run's assigned name, 2026-11-27).
 // (a contiguous run of two functions) of the 1999 ToggledSystem file (its name is unknown; GUESS "toggledSystem.cpp", confidence 0.2).
 // Retail 1.000 _TEXT 0x40eabc-0x40eb40 (the constructor 0x40eabc and ToggledSystem::setActive 0x40eae0); no data (the 1e11 limit is
 // an immediate push).
@@ -16,47 +17,18 @@
 // a vehicle's team with +0xc; 0x40eda8 sets +0x10 = the record found by id and +0x14 = its second argument.
 // sources.py ToggledSystem: recon/include/vehicle_p.h declares `struct ToggledSystem` (on +0, q10 +0x10, r14 +0x14, setActive(bool, Obj9c8*),
 // the name and signature the swapped vehicle files call; retail RTTI-less name from code_analysis_names, confidence 45). The struct is
-// re-declared here with the full layout because recon/include may not be edited in this run; the mangled names are the same.
+// declared with the full layout in vehicle_p.h (2026-11-27).
 // Names: ToggledSystem, setActive are the tables' names (confidence 0.45); every field name is a GUESS (0.2).
 // The reactor calls use recon/include/shieldState.h's ShieldEffectList::add/remove (0x54ce24/0x54cea4), the names the swapped
 // shieldState_p5 calls, so each address keeps one name (Weapon_c.cpp's unswapped reactorAttach/reactorDetach are the same functions).
 
-struct Obj9c8;                                   // the vehicle's reactor at Vehicle +0x9c8 (vehicle_p.h name)
-class ShieldEffectList                           // as recon/include/shieldState.h declares it (the swapped shieldState_p5 calls 0x54ce24 /
-{                                                // 0x54cea4 by these names; GUESS 0.2 there). Vehicle +0x9c8 (vehicle_p.h Obj9c8) is
-public:                                          // that registry: the same 0x54cxxx methods; hence the cast below (request: one type)
-   void add(float *key, bool *flag, float value, float resource);   // 0x54ce24
-   void remove(float *key);                                         // 0x54cea4
-};
-
-struct ToggledData                               // GUESS name: a 0xc4-byte record created by 0x40edf4 (+0 id, +0x24 = 0, +0xb0 = 1)
-{
-   int   id;                                     // +0
-   char  pad04[0xb4 - 4];
-   float radius;                                 // +0xb4 (GUESS)
-   float strength;                               // +0xb8 (GUESS)
-   float energyRate;                             // +0xbc (GUESS: what setActive drains from the reactor)
-   char  padc0[0xc4 - 0xc0];
-};
-
-struct ToggledSystem                             // 0x18 B at Vehicle +0x3fc
-{
-   bool         active;                          // +0
-   bool         ready;                           // +1  (GUESS: set by the reactor attach and to 1 after it)
-   float        drain;                           // +4  (GUESS: the reactor's drain handle/value)
-   float        timer;                           // +8  (GUESS: accumulated time, 0x40eb40)
-   int          team;                            // +0xc (GUESS: compared with a vehicle's team in 0x40eb40)
-   ToggledData *data;                            // +0x10
-   int          extra;                           // +0x14 (GUESS)
-   ToggledSystem();
-   void setActive(bool on, Obj9c8 *reactor);
-};
+#include "vehicle_p.h"                           // ProbeA / ToggledSystem / ShieldEffectList (Obj9c8): the layouts are there now (2026-11-27)
 
 ToggledSystem::ToggledSystem()                   // 0x40eabc
 {
-   data = 0;
-   extra = 0;
-   active = false;
+   q10 = 0;
+   r14 = 0;
+   this->on = false;
    ready = true;
    timer = 0;
    drain = 0;
@@ -66,16 +38,16 @@ ToggledSystem::ToggledSystem()                   // 0x40eabc
 void ToggledSystem::setActive(bool on, Obj9c8 *reactor)     // 0x40eae0
 {
    if (!reactor)
-      active = on;
-   else if (active != on && data)
+      this->on = on;
+   else if (this->on != on && q10)
    {
-      if (active)
-         ((ShieldEffectList *)reactor)->remove(&drain);
+      if (this->on)
+         reactor->remove(&drain);
       if (on)
       {
-         ((ShieldEffectList *)reactor)->add(&drain, &ready, 1e11f, data->energyRate);   // register convention: stack arguments go left to right
+         reactor->add(&drain, &ready, 1e11f, q10->energyRate);   // register convention: stack arguments go left to right
          ready = true;
       }
-      active = on;
+      this->on = on;
    }
 }

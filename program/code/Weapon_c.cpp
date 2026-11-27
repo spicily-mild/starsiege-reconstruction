@@ -4,8 +4,7 @@
 #include "Weapon.h"
 #include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 
-extern void reactorAttach(void *reactor, float *value, int zero, float a, float b);   // 0x54ce24 (GUESS 0.2)
-extern void reactorDetach(void *reactor, float *value);                               // 0x54cea4 (GUESS 0.2)
+#include "shieldEffectList_p.h"   // was reactorAttach/reactorDetach (stand-ins, 0x54ce24/0x54cea4): ShieldEffectList::add/remove (2026-11-27)
 
 // 0x497958: the message event (type 0x401) fires a projectile of the weapon's table
 bool Weapon::handleMessage(const SimEvent *ev)
@@ -119,7 +118,7 @@ void Weapon::attachToReactor(void *reactor)
    WeaponData *d = data;
    if (usesReactor() && reactor)
    {
-      reactorAttach(reactor, &charge, 0, d->chargeRate, d->chargeTime);
+      ((ShieldEffectList *)reactor)->add(&charge, 0, d->chargeRate, d->chargeTime);
       attached = true;
    }
 }
@@ -128,7 +127,7 @@ void Weapon::attachToReactor(void *reactor)
 void Weapon::detachFromReactor(void *reactor)
 {
    if (usesReactor() && reactor)
-      reactorDetach(reactor, &charge);
+      ((ShieldEffectList *)reactor)->remove(&charge);
    attached = false;
 }
 

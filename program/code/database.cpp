@@ -1,4 +1,5 @@
 // Reconstruction (Starsiege-only; run "inputconfigp" 2026-11-27). The file name is the run's assigned name: the code here is the
+// File name database.cpp: GUESS (0.3), after its classes Database / DatabasePlugin (sources.py Database: no Tribes/fork file); was inputConfigPlugin_p1.cpp (the run's assigned name, 2026-11-27).
 // Database / DatabasePlugin file of the 1999 source (its name is unknown, GUESS "database.cpp", confidence 0.3).
 // Retail 1.000 _TEXT 0x40f14c-0x40f644, _DATA 0x6b5840-0x6b5944, no BSS.
 // File bounds (evidence from the retail exe):
@@ -28,27 +29,7 @@
 #include "console.h"
 #include "simConsolePlugin.h"
 
-enum { DatabaseObjectId = 0x280 };     // GUESS name: the object id the constructor sets and the plugin looks up (640)
-
-class Database : public SimObject
-{
-   struct Entry                        // 0x10 B (GUESS names)
-   {
-      SimObjectId id;                  // +0  the object the value belongs to (0: none)
-      char *key;                       // +4
-      char *value;                     // +8
-      Entry *next;                     // +0xc
-   };
-   Entry *table[256];                  // +0x4c  hashed by id & 0xff
-public:
-   Database();
-   ~Database();
-   Entry *find(SimObjectId id, const char *key);
-   void store(SimObjectId id, const char *key, const char *value);
-   void release(SimObjectId id, const char *key);
-   void onDeleteNotify(SimObject *object);
-   const char *retrieve(SimObjectId id, const char *key);
-};
+#include "database_p.h"                            // Database (was declared here; the header is new, 2026-11-27)
 
 class DatabasePlugin : public SimConsolePlugin
 {

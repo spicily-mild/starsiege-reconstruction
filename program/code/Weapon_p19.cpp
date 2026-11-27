@@ -3,8 +3,7 @@
 // are GUESSES); neighbours that do not match yet are only there.
 #include "Weapon.h"
 
-extern void reactorAttach(void *reactor, float *value, int zero, float a, float b);   // 0x54ce24 (GUESS 0.2)
-extern void reactorDetach(void *reactor, float *value);                               // 0x54cea4 (GUESS 0.2)
+#include "shieldEffectList_p.h"   // was reactorAttach/reactorDetach (stand-ins, 0x54ce24/0x54cea4): ShieldEffectList::add/remove (2026-11-27)
 
 // 0x497d4c: the mount tells the weapon where it sits (null: it was taken off); the shape is loaded or released
 void Weapon::setMount(WeaponMount *m)

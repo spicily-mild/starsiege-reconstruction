@@ -23,6 +23,7 @@
 #include <m_mat3.h>
 #include <timer.h>
 #include "sensor.h"
+#include "shieldEffectList_p.h"
 class BayesNetInstance;   // (BayesNet.h is included by vehicle_p2.cpp only: it emits the ".bay" literal, which file C does not have)
 
 // A count and up to 12 weapon ids (13 bytes), as in Weapon.h
@@ -385,37 +386,57 @@ struct PairA { int id; TS::ShapeInstance::Thread *p; };   // list5a0 element (8 
 struct SlotDef { int id; int maxSize; float f8; int mask; float getF8() { return f8; } };   // veh4 GUESS 0.3: a 0x10-byte mount slot of the vehicle definition (+4 the largest size, +0xc the type mask)
 struct PairB { union { int a; SlotDef *slot; }; int b; };   // list718 element (8 B; veh4: the slot definition and the component id mounted in it)
 struct CompRec { int id; int typeMask; int size; float f0c; int i10; char pad14[0x18 - 0x14]; float f18; float f1c; char pad20[0x24 - 0x20]; char b24; char pad25[0xac - 0x25]; float f0ac; float getF0ac() { return f0ac; } };   // veh4 GUESS 0.2: a component record (found by id, 0x4192a8; +4 = the initComponentState type)
+// ProbeA / ToggledSystem: full layout from the constructors 0x40e5ac / 0x40eabc and setActive 0x40e5d0 / 0x40eae0 (inputconfigp run 2026-11-27,
+// ecm_p1.cpp / thermalDiffuser_p1.cpp): +0 on, +1 ready (set by the registry add, then 1), +4 drain (the registry key), +8 timer (the tick adds
+// the time step), +0xc team (compared with a vehicle's team), +0x10 the 0xc4-byte record found by id (setData), +0x14 setData's second argument.
+// Code analysis names the objects vehicle+0x3E4 ECM and +0x3FC thermal diffuser (confidence 0.45). Field names are GUESSES (0.2).
+struct ProbeData                                       // GUESS name: the 0xc4-byte record (new 0xc4 in 0x40e8e4 / 0x40edf4: +0 id, +0x24 = 0, +0xb0 = 1)
+{
+   int   id;                                           // +0
+   char  pad04[0xb4 - 4];
+   float radius;                                       // +0xb4 (GUESS)
+   float strength;                                     // +0xb8 (GUESS)
+   float energyRate;                                   // +0xbc (GUESS: what setActive drains from the registry)
+   float f;                                            // +0xc0 (the inline 0x47f168 reads it, 0 when no record)
+};
 struct ProbeA                                          // 0x18 B at Vehicle +0x3e4 (the helper 0x47f140)
 {
-   char   on;                                          // +0
-   char   pad01[0x10 - 1];
-   struct { char pad[0xc0]; float f; } *q10;           // +0x10 (the second helper 0x47f168 reads q10->f, 0 when null)
+   bool   on;                                          // +0 (bool: setActive compares it with its bool argument)
+   bool   ready;                                       // +1
+   float  drain;                                       // +4
+   float  timer;                                       // +8
+   int    team;                                        // +0xc
+   ProbeData *q10;                                     // +0x10 (the second helper 0x47f168 reads q10->f, 0 when null)
    struct { char pad[0x1c]; float f; } *r14;           // +0x14
-   void   sub_40e898(int a, int b);                    // 0x40e898 (veh4 GUESS 0.1)
+   ProbeA();                                           // 0x40e5ac (the Vehicle constructor 0x4670f8 calls it)
+   void   sub_40e898(int a, int b);                    // 0x40e898 (veh4 GUESS 0.1: setData)
    float  sub_466f74();                                // 0x466f74 (veh9 GUESS 0.2: a float of the record at +0x10, 0 when none)
    bool   sub_466f4c();                                // 0x466f4c (veh5 GUESS 0.2: the original of the inline that 0x47f140 copies)
    bool   sub_47f140();                                // 0x47f140 (retail out-of-line copy of an inline: on && r14->f > 0)
-   void   sub_40e5d0(bool on, struct Obj9c8 *o);                  // 0x40e5d0 (GUESS 0.2)
+   void   sub_40e5d0(bool on, Obj9c8 *o);              // 0x40e5d0 (GUESS 0.2; the twin of ToggledSystem::setActive)
 };
-struct ToggledSystem                                   // at Vehicle +0x3fc (retail RTTI/name ToggledSystem, 0x40eae0 setActive; 0x18 B, GUESS layout)
+struct ToggledSystem                                   // at Vehicle +0x3fc (retail name ToggledSystem from code analysis, 0x40eae0 setActive; 0x18 B)
 {
-   char   on;
-   char   pad01[0x10 - 1];
-   void  *q10;
-   struct { char pad[0x1c]; float f; } *r14;
-   void   sub_40eda8(int a, int b);                    // 0x40eda8 (veh4 GUESS 0.1)
+   bool   on;                                          // +0 (bool: setActive compares it with its bool argument)
+   bool   ready;                                       // +1
+   float  drain;                                       // +4
+   float  timer;                                       // +8
+   int    team;                                        // +0xc
+   ProbeData *q10;                                     // +0x10 (a 0xc4-byte record of the same shape)
+   struct { char pad[0x1c]; float f; } *r14;           // +0x14
+   ToggledSystem();                                    // 0x40eabc
+   void   sub_40eda8(int a, int b);                    // 0x40eda8 (veh4 GUESS 0.1: setData)
    float  sub_466fb8();                                // 0x466fb8 (veh9 GUESS 0.2: a float of the record at +0x10, 0 when none)
    bool   sub_466f90();                                // 0x466f90 (veh5 GUESS 0.2: the original of the inline that 0x47f184 copies)
    bool   sub_47f184();                                // 0x47f184 (retail out-of-line copy of an inline)
-   void   setActive(bool on, struct Obj9c8 *o);                   // 0x40eae0 (retail name)
+   void   setActive(bool on, Obj9c8 *o);               // 0x40eae0 (retail name)
 };
-struct Obj9c8 { int ref; char pad04[4]; void sub_54cf3c(Net::GhostManager *gm, DWORD mask, BitStream *stream); void sub_54cf98(Net::GhostManager *gm, BitStream *stream, bool initial); void sub_54d06c(int a, int b); void sub_54cb74(int a); void sub_54cabc(float f); char sub_54cb00(); float sub_54cb44(); /* 0x54cb44 (veh9 GUESS 0.2) */ float sub_54ca58(); /* 0x54ca58 (veh9 GUESS 0.2) */ };   // 0x54cf98 (the reader twin)   // 0x54cf3c (GUESS 0.2: packs the state of the embedded object at +0x9c8)
-struct ToggleB { int pad0; bool v; char pad5[3]; void sub_40dacc(bool b); void sub_40dba0(int a, int b, struct Obj9c8 *o); };   // the object at Vehicle +0xad0 (GUESS 0.2: a flag byte at +4; 0x40dacc sets it)
+struct ToggleB { int pad0; bool v; char pad5[3]; void sub_40dacc(bool b); void sub_40dba0(int a, int b, Obj9c8 *o); };   // the object at Vehicle +0xad0 (GUESS 0.2: a flag byte at +4; 0x40dacc sets it)
 class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; char pad54[0xa4 - 0x54]; Point3F pos; };   // veh4 GUESS 0.2
 void sub_419558(int team, Point3F *out);   // 0x419558 (veh4 GUESS 0.2: the colour of a team)
 struct C374 { char pad[0x14]; void sub_40fc08(int a, int b); void sub_40fae8(VehicleDef *def, float mass); };   // 0x40fae8 (veh10 GUESS 0.3: Vehicle::recalcMass sets the vehicle definition and the mass; writes +0x18.. of the object, i.e. beyond the 0x14 B above)   // 0x40fc08 (veh4 GUESS 0.1)
-struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); void sub_40f910(VehicleDef *def, float mass); char sub_40f734(float t); void sub_40f8d4(float t); void sub_40f814(bool on, struct Obj9c8 *o); };   // veh10: 0x40f734 (GUESS 0.2: starts, false when too soon), 0x40f8d4 (stops), 0x40f814 (updates with the +0x9c8 object); callers of Vehicle::setCloaked   // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for the object at +0x3ac; writes +0x14..0x1c)   // 0x40f924 (veh4 GUESS 0.1)
+struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); void sub_40f910(VehicleDef *def, float mass); char sub_40f734(float t); void sub_40f8d4(float t); void sub_40f814(bool on, Obj9c8 *o); };   // veh10: 0x40f734 (GUESS 0.2: starts, false when too soon), 0x40f8d4 (stops), 0x40f814 (updates with the +0x9c8 object); callers of Vehicle::setCloaked   // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for the object at +0x3ac; writes +0x14..0x1c)   // 0x40f924 (veh4 GUESS 0.1)
 struct Part3a4 { char pad[0x20]; char flag20; };               // the ammo pack component (veh4 GUESS 0.2)
 struct C0ae4 { char pad[0x14]; void sub_40f000(int a, int b, Obj9c8 *o); };   // 0x40f000 (veh4 GUESS 0.1)
 struct TeamRec { char pad00[0x14]; int kind; };   // veh6 GUESS 0.2: what Vehicle +0xafc points to (+0x14: 1 or 2, a side/difficulty selector that shifts the message ids by 200)

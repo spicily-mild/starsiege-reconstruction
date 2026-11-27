@@ -18,6 +18,6 @@
 class DatPlugin : public SimConsolePlugin { char _pad[0x54 - 0xc]; public: DatPlugin(); };
 class ESBasePlugin : public SimConsolePlugin { char _pad[0x48c - 0xc]; public: ESBasePlugin(); };
 class DynamicDataPlugin : public SimConsolePlugin { char _pad[0x28 - 0xc]; public: DynamicDataPlugin(); };
-class Database : public SimObject { char _pad[0x44c - 0x4c]; public: Database(); };
+#include "database_p.h"   // was the stand-in `class Database : public SimObject { char _pad[0x44c - 0x4c]; public: Database(); };` (2026-11-27)
 
 #endif

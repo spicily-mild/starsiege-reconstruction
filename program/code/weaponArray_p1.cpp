@@ -7,15 +7,14 @@
 // retail's sbb/neg; the closest, `(unsigned)useAmmo < 1`, gives setb (88.9% / 91.7%); this natural form 77.8% / 60.9%. Not swapped.
 #include "Weapon.h"
 
-extern void reactorAttach(void *reactor, float *value, int zero, float a, float b);   // 0x54ce24 (GUESS 0.2)
-extern void reactorDetach(void *reactor, float *value);                               // 0x54cea4 (GUESS 0.2)
+#include "shieldEffectList_p.h"   // was reactorAttach/reactorDetach (stand-ins, 0x54ce24/0x54cea4): ShieldEffectList::add/remove (2026-11-27)
 
 // 0x498420
 void Weapon::attachToReactor(void *reactor)
 {
    if (usesReactor() && reactor)
    {
-      reactorAttach(reactor, &charge, 0, data->chargeTime, data->chargeRate);
+      ((ShieldEffectList *)reactor)->add(&charge, 0, data->chargeTime, data->chargeRate);
       attached = true;
    }
 }
@@ -24,6 +23,6 @@ void Weapon::attachToReactor(void *reactor)
 void Weapon::detachFromReactor(void *reactor)
 {
    if (usesReactor() && reactor)
-      reactorDetach(reactor, &charge);
+      ((ShieldEffectList *)reactor)->remove(&charge);
    attached = false;
 }
