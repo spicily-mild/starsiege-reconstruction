@@ -1,5 +1,5 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-26, 76th session: 781 files, 56.607%, ALL CHECKS PASSED; W-017 IRCTextEdit_dc replaced + addHistory in; fearGuiIRCChannelList.cpp whole in (12/12, W-040 partly).)**
+**State (2026-11-27, 77th session: 5-agent swarm + missionBrief_p1: 804 files, 57.304%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in progress.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,13 +7,13 @@ File-loss risks come before tokens.
 Context OVER 150k: tell the owner a `/clear` pays. One agent for a 30+ request job; never end a turn only to wait (§1.7).
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 780 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-26 23:33, 781 swapped files): PASS, identical outside .reloc
-- from source: 781 files: 1569354 B = 56.57% of game code, 220681 B = 52.69% of game data from source
-- status table: functions: functional 68, lib 701, matching 9059, unstarted 5098
-- status table: BYTES matching: 1570424 of 2774280 reconstructable (56.607%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 803 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 00:25, 804 swapped files): PASS, identical outside .reloc
+- from source: 804 files: 1588669 B = 57.26% of game code, 222153 B = 53.04% of game data from source
+- status table: functions: functional 68, lib 701, matching 9146, unstarted 5011
+- status table: BYTES matching: 1589780 of 2774280 reconstructable (57.304%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-26): recon files 228 functions, 60873 B; twins (same shape) 43 functions, 2198 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 213 functions, 58676 B; twins (same shape) 40 functions, 2065 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 166, same order as retail: 162
 <!-- figures:end -->
@@ -22,7 +22,7 @@ Milestones: M0, M2, M4, M5b met; M5 in progress. The headline counts only swappe
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner 2026-11-26: next session a 5-agent swarm, his words; skill parallel-run / starsiege-classruns; class queue top 5, or IRC ChannelProps/BanControl in the wave):** IRC block: W-040 rest: GuiIRCActiveTextEdit (file before 0x4bff24, associateList 0x4bdbe8); ChannelProps, BanControl, ServerList draft. combo p5 blocked. FearPlugin consoleCallback 0x4afd38 (47.7 KB) not worked. Workarounds: W-010, W-011, W-016, W-018, W-021..W-023, W-040, W-041.
+**START HERE (77th, after a /clear):** swarm leftovers: (a) `record_run.py button` REFUSED ("start 0x4d7530 exists"): record its rows by hand; (b) SaveGameRest_p1 (0x555634, 4.6 KB) breaks M4+ (data 8 B late; p2a/p2b/p3 are in): its mid-dword _DATA 0x6e8691; agent's renames request (vehicle_p2ha PilotTable::find = SaveGame::findPilot, _pilotTable = gSaveGame) in recon/notes/reports/savegame_2026-11-27.md; (c) button: delinker lead (setLabelText/setKeyText drop g273 anc_6d5f90); (d) missionBrief file rest 0x552f78-0x553650 and steps 4-6 of recon/notes/missionBrief_p1_pending_2026-11-27.md (placeholder rows say `pending` in the commit column). Then: class queue top 5 again (Herc float blocked; ITRLighting rest is a Tribes itrlighting.cpp tail), IRC ActiveTextEdit/ServerList, GuiIRCAwayControl 0x4bf698-0x4bf958 (own file, ircban report).
 Queue (46th): DatRegistry rest 0x5528b8-0x553650 (26 functions, 2+ files); FearDynamicDataPlugin: 776 B wait on readObject; simVolumetric (~15 KB; front half BLIND).
 Lane A: vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**

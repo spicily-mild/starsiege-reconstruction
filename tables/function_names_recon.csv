@@ -1877,3 +1877,81 @@ addr,name,confidence,evidence
 0x627b80,Glide::EmitPoly2pDualTMU,85,"GUESS from the June 1999 MSVC debug build: glidesfc.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
 0x6283c8,Glide::Surface::flip,85,"GUESS from the June 1999 MSVC debug build: glidesfc.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
 0x64936c,SetMonoBits,75,"GUESS from the June 1999 MSVC debug build: g_font.obj, alignment tier A (scripts/june_names_retail.py, tables/msvc1999_names_retail.csv); lead checked 2026-11-26"
+0x425e7c,Navigator::clear,30,exact recon (recon/program/code/aiManeuver_p1.cpp); guess from retail use
+0x425eb0,Navigator::attack,30,exact recon (recon/program/code/aiManeuver_p1.cpp); guess from retail use
+0x4262a4,Navigator::followObject,30,exact recon (recon/program/code/aiManeuver_p3.cpp); guess from retail use
+0x42659c,Navigator::aimAt,30,exact recon (recon/program/code/aiManeuver_p4.cpp); guess from retail use
+0x426658,Navigator::moveToPoint,30,exact recon (recon/program/code/aiManeuver_p4.cpp); guess from retail use
+0x4266b4,Navigator::goTo,30,exact recon (recon/program/code/aiManeuver_p4.cpp); guess from retail use
+0x4bf958,SimGui::GuiIRCBanControl::GuiIRCBanControl,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4bf974,SimGui::GuiIRCBanControl::~GuiIRCBanControl,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4bf9a8,SimGui::GuiIRCBanControl::onWake,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4bfad0,SimGui::GuiIRCBanControl::onSimMessageEvent,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4bfc44,SimGui::GuiIRCBanControl::processEvent,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4bfc5c,SimGui::GuiIRCBanControl::onMessage,30,exact recon (recon/program/code/fearGuiIRCBanControl.cpp); guess from retail use
+0x4c0c7c,SimGui::GuiIRCChannelPropsControl::GuiIRCChannelPropsControl,30,exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use
+0x4c0cb0,SimGui::GuiIRCChannelPropsControl::~GuiIRCChannelPropsControl,30,exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use
+0x4c0ce4,SimGui::GuiIRCChannelPropsControl::onWake,30,exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use
+0x4c1100,SimGui::GuiIRCChannelPropsControl::onMessage,30,exact recon (recon/program/code/fearGuiIRCChannelPropsCtrl.cpp); guess from retail use
+0x4d7154,SimGui::GuiButton::onAction,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d71a4,SimGui::GuiButton::onMessage,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d71d8,SimGui::GuiButton::setBitmap,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7270,SimGui::GuiButton::setBack,20,"draft, not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use"
+0x4d72d0,SimGui::GuiButton::setBitmapTag,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7370,SimGui::GuiButton::getBitmapName,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d73ac,SimGui::GuiButton::setLabelFont,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d73e0,SimGui::GuiButton::setLabelFontHL,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7414,SimGui::GuiButton::setLabelFontDis,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7448,SimGui::GuiButton::setLabelTextTag,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7458,SimGui::GuiButton::setLabelText,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d74c8,SimGui::GuiButton::setKeyFont,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d74fc,SimGui::GuiButton::setKeyFontDis,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7530,SimGui::GuiButton::setKeyTextTag,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d7540,SimGui::GuiButton::setKeyText,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d75b0,SimGui::GuiButton::onMouseEnter,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d75e8,SimGui::GuiButton::onMouseLeave,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d75f0,SimGui::GuiButton::onPreRender,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d760c,SimGui::GuiButton::onRender,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d76d8,SimGui::GuiButton::renderStyle6,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d78d0,SimGui::GuiButton::renderStyle7,20,"draft, not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use"
+0x4d7e4c,SimGui::GuiButton::renderDefault,20,"draft, not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use"
+0x4d8410,SimGui::GuiButton::renderPlain,20,"draft, not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use"
+0x4d87d0,SimGui::GuiButton::getTextWidth,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d8878,SimGui::GuiButton::setStyle,20,"draft, not exact recon (recon/program/code/simGuiButton.cpp); guess from retail use"
+0x4d8db0,SimGui::GuiButton::renderStyle5,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d8e80,SimGui::GuiButton::renderCheck,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d9068,SimGui::GuiButton::loadFrames,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d914c,SimGui::GuiButton::setPbaTag,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d9178,SimGui::GuiButton::loadPba,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d91a8,SimGui::GuiButton::onAdd,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d9204,SimGui::GuiButton::write,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d92f0,SimGui::GuiButton::read,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d93bc,SimGui::GuiButton::inspectRead,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d96b8,SimGui::GuiButton::inspectWrite,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4d9a5c,SimGui::Gui2ndCDButton::onAction,30,exact recon (recon/program/code/simGuiButton.cpp); guess from retail use
+0x4eac30,SimGui::GuiShapeView::GuiShapeView,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ead94,SimGui::GuiShapeView::onAdd,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4eb4ac,SimGui::GuiShapeView::onRemove,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4eb570,SimGui::GuiShapeView::loadMarkerBitmaps,20,"draft, not exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use"
+0x4eb630,SimGui::GuiShapeView::loadShape,20,"draft, not exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use"
+0x4eb7b0,SimGui::GuiShapeView::setVisible,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4eb7e0,SimGui::GuiShapeView::onPreRender,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ebc54,SimGui::GuiShapeView::setMarker,20,"draft, not exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use"
+0x4ed094,SimGui::GuiShapeView::drawBox,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed344,SimGui::GuiShapeView::onMouseDown,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed38c,SimGui::GuiShapeView::onMouseUp,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed3b4,SimGui::GuiShapeView::onMouseDragged,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed474,SimGui::GuiShapeView::onKeyRepeat,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed494,SimGui::GuiShapeView::onKeyDown,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed540,SimGui::GuiShapeView::setAngles,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed5d8,SimGui::GuiShapeView::inspectRead,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed67c,SimGui::GuiShapeView::inspectWrite,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed76c,SimGui::GuiShapeView::write,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed814,SimGui::GuiShapeView::read,30,exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use
+0x4ed8c4,SimGui::GuiShapeView::becomeFirstResponder,20,"draft, not exact recon (recon/program/code/simGuiShapeView.cpp); guess from retail use"
+0x4edbb8,SimGui::GuiShapeView::becomeFirstResponder,30,exact recon (recon/program/code/simGuiShapeView_p4.cpp); guess from retail use
+0x5528b8,missionBriefSetVolumes,30,exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use
+0x5529fc,missionBriefLoad,30,exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use
+0x552b34,missionBriefFlush,30,exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use
+0x552bc8,missionBriefReload,30,exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use
+0x552c48,missionBriefEcho,30,exact recon (recon/program/code/missionBrief_p1.cpp); guess from retail use

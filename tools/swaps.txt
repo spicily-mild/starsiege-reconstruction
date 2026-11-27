@@ -302,7 +302,6 @@ recon/twins/int/code/GuiTextList_4e2c90.cpp 4e2c90
 recon/twins/int/code/GuiTextList_4e3984.cpp 4e3984
 recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
-recon/twins/int/code/GuiButton_4d73ac.cpp 4d73ac
 # superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
 recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
 recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
@@ -350,7 +349,6 @@ recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
 # recon/twins/int/code/SimCameraWaypoint_g_48f368.cpp 48f368   (2026-11-22: replaced by simCameraWaypoint_p2.cpp, which holds SimCameraSpline::processQuery 0x48f368; the twin name was wrong)
 recon/twins/int/code/TextList_g_4e2f90.cpp 4e2f90
-recon/twins/int/code/GuiShapeView_g_4ed474.cpp 4ed474
 recon/twins/int/code/ArrayCtrlB_g_4f7ffc.cpp 4f7ffc
 # retired 2026-11-25 (52nd: ScrollCtrl::onKeyRepeat, now in simGuiScrollCtrl_p2.cpp; placeholder_names.csv): recon/twins/int/code/ArrayCtrlC_g_5c9940.cpp 5c9940
 recon/twins/int/code/J11Dbg_4d63d4.cpp 4d63d4
@@ -799,3 +797,28 @@ recon/program/code/fearGuiIRCJoinControl.cpp 4c24d4 6ce098
 recon/program/code/FearGuiIRCTextEdit_p1a.cpp 4c3c2c
 recon/program/code/FearGuiIRCTextEdit_p2.cpp 4c3d24
 recon/program/code/fearGuiIRCChannelList.cpp 4bff24 6cd8fc
+recon/program/code/aiManeuver_p1.cpp 425db4
+recon/program/code/aiManeuver_p2.cpp 4260cc
+recon/program/code/aiManeuver_p3.cpp 4262a4
+recon/program/code/aiManeuver_p4.cpp 42659c
+recon/program/code/aiManeuver_p5.cpp 429478
+recon/program/code/aiManeuver_p6.cpp 42a4b4
+recon/program/code/aiManeuver_p7.cpp 42af78
+recon/program/code/aiManeuver_p8.cpp 42b44c
+recon/program/code/aiManeuver_p9.cpp 42d834
+recon/program/code/simGuiButton_p1.cpp 4d7154
+recon/program/code/simGuiButton_p2.cpp 4d72d0
+recon/program/code/simGuiButton_p3.cpp 4d74c8
+recon/program/code/simGuiButton_p4.cpp 4d75b0
+recon/program/code/simGuiButton_p5.cpp 4d87d0
+recon/program/code/simGuiButton_p6.cpp 4d8db0 6d5f9e
+recon/program/code/simGuiShapeView_p1.cpp 4ead94 6d8a60
+recon/program/code/simGuiShapeView_p2.cpp 4eb7b0 6d8a7c
+recon/program/code/simGuiShapeView_p3.cpp 4ed094
+recon/program/code/simGuiShapeView_p4.cpp 4edbb8
+recon/program/code/fearGuiIRCBanControl.cpp 4bf958 6cd764
+recon/program/code/fearGuiIRCChannelPropsCtrl.cpp 4c0c7c 6cdb40
+recon/program/code/missionBrief_p1.cpp 5528b8 6e8448
+recon/program/code/SaveGameRest_p2a.cpp 556c94
+recon/program/code/SaveGameRest_p2b.cpp 556d10 6e8980
+recon/program/code/SaveGameRest_p3.cpp 557230

@@ -5259,3 +5259,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 76th session handoff: session_review: main 490k units, the one matcher 1363k (63 requests, largest context 175k: over 150k); the matcher's
   records block lacked the colon after `class_run` (record_run.py refused, fixed by hand): a brief should say "records block per
   `record_run.py --help`". Owner: next session a 5-agent swarm.
+
+## 2026-11-27 (77th session): 5-agent swarm (owner) + missionBrief_p1
+- Workflow starsiege-classruns, 5 sonnet matchers, 36 min, 1.29 M subagent tokens, 507 tool uses (args: recon/notes/classruns_2026-11-27_args.json; reports recon/notes/reports/*_2026-11-27.md).
+  aiman 9 parts (16 exact, 1,272 B; file 0x425c98-0x42dafc, Navigator), button 6 parts (31 exact, 5,132 B; twin GuiButton_4d73ac dropped), shapeview 4 parts (18 exact, 5,612 B; twin GuiShapeView_g_4ed474 dropped),
+  ircban 2 whole Tribes back-ports (fearGuiIRCBanControl.cpp, fearGuiIRCChannelPropsCtrl.cpp; 10/10, 4,412 B), savegame 3 of 4 parts in (SaveGameRest_p1 fails M4+ by the lead's test: with p1 fails, without p1 passes).
+- Lead: recon/program/code/missionBrief_p1.cpp (0x5528b8-0x552f78, 5/5 exact, data 0x6e8448-0x6e8648): MissionBriefLoad/Flush/Echo, the reload, the sound-volume helper; header recon/include/missionBrief_p.h. Placeholders shutdownB/shutdownC/sub_552bc8 renamed (tables/placeholder_names.csv). Names guesses 0.3.
+- Result: 781 -> 804 files, 56.607% -> 57.304%, ALL CHECKS PASSED. Wrap-up cost: 5 x accept_run --post (~2 min each) + 3 full checks = ~22 min; run --post once next time if possible.
