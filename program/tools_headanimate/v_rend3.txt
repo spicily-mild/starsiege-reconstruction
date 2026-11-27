@@ -1,0 +1,14 @@
+@@ old
+         pt.x = offset.x + 1; pt.y = offset.y;
+         ext.x = extent.x - 2; ext.y = extent.y - 2;
+         sfc->drawBitmap2d(still, &pt, &ext);
+@@ amp
+         sfc->drawBitmap2d(still, &Point2I(offset.x + 1, offset.y), &Point2I(extent.x - 2, extent.y - 2));
+@@ lateinit
+         const GFXBitmap *bm = still;
+         pt.x = offset.x + 1; pt.y = offset.y;
+         ext.x = extent.x - 2; ext.y = extent.y - 2;
+         sfc->drawBitmap2d(bm, &pt, &ext);
+@@ ctor2
+         Point2I p(offset.x + 1, offset.y), e(extent.x - 2, extent.y - 2);
+         sfc->drawBitmap2d(still, &p, &e);

@@ -1,0 +1,44 @@
+@@ old
+   if (row >= -1 && row < servers.size() && (selectedRow = row) >= 0)
+      onAction();
+@@ gt
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (n > row)
+      {
+         selectedRow = row;
+         if (selectedRow >= 0)
+            onAction();
+      }
+   }
+@@ gtnot
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (!(row >= n))
+      {
+         selectedRow = row;
+         if (selectedRow >= 0)
+            onAction();
+      }
+   }
+@@ ge
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (row >= n)
+         return;
+      selectedRow = row;
+      if (selectedRow >= 0)
+         onAction();
+   }
+@@ ge2
+   if (row < -1)
+      return;
+   int n = servers.size();
+   if (row >= n)
+      return;
+   selectedRow = row;
+   if (selectedRow >= 0)
+      onAction();

@@ -1,0 +1,32 @@
+@@ old
+   const char *str = SimTagDictionary::getString(manager, 0x1fc08);
+   Int32 w = hFont->getStrWidth(str);
+   Int32 x = (((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x;
+   Point2I tp(x, (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta);
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp, str);
+@@ charp
+   char *str = (char *)SimTagDictionary::getString(manager, 0x1fc08);
+   Int32 w = hFont->getStrWidth(str);
+   Int32 x = (((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x;
+   Point2I tp(x, (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta);
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp, str);
+@@ twovars
+   const char *str = SimTagDictionary::getString(manager, 0x1fc08);
+   const char *txt = str;
+   Int32 w = hFont->getStrWidth(str);
+   Int32 x = (((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x;
+   Point2I tp(x, (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta);
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp, txt);
+@@ pt_two
+   const char *str = SimTagDictionary::getString(manager, 0x1fc08);
+   Int32 w = hFont->getStrWidth(str);
+   Point2I tp;
+   tp.x = (((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x;
+   tp.y = (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta;
+   Point2I tp2(tp.x, tp.y);
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp2, str);
+@@ struct_tmp
+   const char *str = SimTagDictionary::getString(manager, 0x1fc08);
+   Int32 w = hFont->getStrWidth(str);
+   Int32 x = (((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x;
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &Point2I(x, (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta), str);

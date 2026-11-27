@@ -1,0 +1,9 @@
+@@ old
+         nextClip = headRandom.getInt(4);
+@@ var
+         unsigned n = 4;
+         nextClip = headRandom.getInt(n);
+@@ ctor
+         nextClip = headRandom.getInt(4u);
+@@ ptrcall
+         nextClip = sub_64dbf7(headRandom.getInt(), 4, 0xffffffff);

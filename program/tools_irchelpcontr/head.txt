@@ -1,0 +1,104 @@
+// Reconstruction (retail 1.000), Starsiege-only: the IRC server list, SimGui::GuiIRCServerFancyList (a GuiFancyList of name/port rows, the options
+// screen's IRC server table) and SimGui::GuiIRCServerScrollList::onWake. File name is the queue's, NOT the content's: the brief named Tribes files
+// fearGuiIRCHelpControl.cpp / fearGuiIRCActiveTextFormat.cpp, which are retail 0x4c1d3c.. / 0x4c28e0.. (other agents / swapped); this range has no Tribes file.
+// Built from the draft recon/program/code/fearGuiIRCServerList.cpp (ircconn run, 2026-11-26; not edited) and the shape of the swapped sibling
+// fearGuiIRCChannelList.cpp (sources.py: same GuiFancyList base, same ctor / onAdd / onRenderCell / sort pattern; Starsiege-only classes).
+// BOUNDS (evidence 2026-11-27): code 0x4c2d18-0x4c3a18, data 0x6ce4ac-0x6ce580 (+ the vtables 0x6ce580 and 0x6ce6ac).
+//  * 0x4c2d18 is the qsort callback (reads the statics 0x720d04 / 0x6ce4ac, whose byte is the first of the file's data; ".sae" 0x6ce4ad follows as in the
+//    sibling); 0x4c2cd0-0x4c2d17 are the GuiTextFormat thunks that end the previous file (fearGuiIRCActiveFormat.cpp swapped 0x4c28e0-0x4c2d18).
+//  * 0x4c2db0 ctor, 0x4c2e64 dtor, 0x4c2fac onAdd, 0x4c31a8 clearServers, 0x4c3204 onRemove, 0x4c322c sort (slot 66), 0x4c32a8 addServer, 0x4c33e8
+//    selectServer, 0x4c3430 getSelected, 0x4c3450 / 0x4c36a8 inline getters, 0x4c3458 selectRow, 0x4c347c getServer, 0x4c3498 onRenderCell (slot 72),
+//    0x4c36b0 deleteSelected, 0x4c3764 onKeyDown, 0x4c377c GuiIRCServerScrollList::onWake (builds the list, tag 0x2316a), Vector<ServerEntry *> dtor/ctor/
+//    resize triple 0x4c37e4/0x4c3814/0x4c3830 (48/28/152 B), type descriptors 0x4c38c8.., Responder thunks 0x4c3958-0x4c39a7 (add eax,-0x6c; jmp).
+//  * 0x4c3a18 is GuiIRCTextEdit's constructor (the next file, vtable users list of the brief).
+#include "fearGuiIRCHelpControl_p.h"
+
+namespace SimGui
+{
+
+static bool sortNegate = false;      // 0x6ce4ac (set by sort() from sortIncreasing; the callback negates its result when set)
+static int sortKeyNow;               // 0x720d04 (bss: sortKey when sort() ran: 0 name, else port)
+
+// 0x4c2d18: qsort callback over Vector<ServerEntry *> elements
+static int _USERENTRY compareServers(const void *pa, const void *pb)
+{
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+   if (r == 0)
+   {
+      if (sortNegate)
+         r = 0 - stricmp(a2, b2);
+      else
+         r = stricmp(a2, b2);
+   }
+   else if (sortNegate)
+      r = 0 - r;
+   return r;
+}
+
+
+// 0x4c2db0
+GuiIRCServerFancyList::GuiIRCServerFancyList()
+   : servers(5)
+{
+   numColumns = 2;
+   fontNameTag = 0x251d6;
+   fontNameTagHL = 0x251d6;
+   fontNameTagDisabled = 0x251d6;
+   numRows = 0;
+   cellHeight = 16;
+   sortIncreasing = false;
+   sortKey = 0;
+   varPrefix = "$client::IRCServerList";
+   fixedSize.set(0, 0);
+}
+
+// 0x4c2e64 (slot 7)
+GuiIRCServerFancyList::~GuiIRCServerFancyList()
+{
+}
+
+// 0x4c2fac (slot 13)
+bool GuiIRCServerFancyList::onAdd()
+{
+   if (Parent::onAdd())
+   {
+      strcpy(columns[0].name, SimTagDictionary::getString(manager, 0x2001b));
+      setColumnLimits(0, 200, 500);
+      setColumnWidth(0, Console->getIntVariable("$client::IRCServerList0", 375));
+      columns[0].id = 0;
+      strcpy(columns[1].name, SimTagDictionary::getString(manager, 0x1fc8c));
+      setColumnLimits(1, 30, 300);
+      setColumnWidth(1, Console->getIntVariable("$client::IRCServerList1", 104));
+      columns[1].id = 1;
+      sortKey = Console->getIntVariable("$client::IRCServerListSort", 0);
+      if (sortKey > 1)
+         sortKey = 0;
+      sortIncreasing = Console->getBoolVariable("$client::IRCServerListSortInc", true);
+      sort();
+      markBmp = SimResource::loadByTag(manager, 0x27110, true);
+      fontNormal = SimResource::loadByTag(manager, 0x251d5, true);
+      fontSelected = SimResource::loadByTag(manager, 0x251d4, true);
+      fontInactive = SimResource::loadByTag(manager, 0x251d8, true);
+      return true;
+   }
+   return false;
+}
+
+// 0x4c33e8
+   ServerEntry *getSelected();           // 0x4c3430
+   ServerEntry *getServer(int row);      // 0x4c347c
+   void clearServers();                  // 0x4c31a8 (GUESS name 0.3)
+   void deleteSelected();                // 0x4c36b0
+   void onRemove();                      

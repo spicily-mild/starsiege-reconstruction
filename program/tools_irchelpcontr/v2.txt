@@ -1,0 +1,33 @@
+@@ old
+   if (row >= -1 && row < servers.size() && (selectedRow = row) >= 0)
+      onAction();
+@@ localcopy
+   if (row >= -1 && row < servers.size())
+   {
+      int r = row;
+      selectedRow = r;
+      if (r >= 0)
+         onAction();
+   }
+@@ negfirst
+   if (row < -1 || row >= servers.size())
+      return;
+   int r = row;
+   selectedRow = r;
+   if (r >= 0)
+      onAction();
+@@ cnt
+   int n = servers.size();
+   if (row >= -1 && row < n)
+   {
+      selectedRow = row;
+      if (selectedRow >= 0)
+         onAction();
+   }
+@@ ifchain
+   if (row >= -1 && row < servers.size())
+   {
+      selectedRow = row;
+      if (row >= 0)
+         onAction();
+   }

@@ -1,0 +1,104 @@
+@@ old
+   bm = active ? (yes ? (first ? pba->getBitmap(stateDepressed ? 6 : 5) : pba->getBitmap(4))
+                      : (first ? pba->getBitmap(stateDepressed ? 3 : 2) : pba->getBitmap(1)))
+               : pba->getBitmap(0);
+@@ plain
+   if (active)
+   {
+      if (yes)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);
+@@ eqtrue
+   if (active == true)
+   {
+      if (yes == true)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);
+@@ nefalse
+   if (active != false)
+   {
+      if (yes != false)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);
+@@ bang2
+   if (!!active)
+   {
+      if (!!yes)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);
+@@ eq1
+   if (active == 1)
+   {
+      if (yes == 1)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);

@@ -1,0 +1,88 @@
+@@ old
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+@@ rfirst
+   int r;
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   r = stricmp(a1, b1);
+@@ a2first
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a2, *b2, *a1, *b1;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+@@ nokey
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (sortKeyNow == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+@@ sepdecl
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1;
+   const char *b1;
+   const char *a2;
+   const char *b2;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+@@ rlast
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a2, *b2;
+   const char *a1, *b1;
+   if (key == 0)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);

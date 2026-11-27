@@ -1,0 +1,5 @@
+start _SimGui_GuiHeadAnimate_onRender_qqrp10GF_0x502418: exact False, same size True, -S 98.8%, raw 97.5%
+round 1: 19 candidates
+round 2: 54 candidates
+round 3: 51 candidates
+best: (none) -> exact False same size True -S 98.8 raw 97.5 (start -S 98.8 raw 97.5); body in -

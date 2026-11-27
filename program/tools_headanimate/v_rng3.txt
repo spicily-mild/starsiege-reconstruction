@@ -1,0 +1,21 @@
+@@ old
+         unsigned n = 4;
+         nextClip = headRandom.getInt(n);
+@@ locals
+         unsigned max = 4;
+         unsigned r = headRandom.getInt();
+         nextClip = sub_64dbf7(r, max, 0xffffffff);
+@@ locals2
+         unsigned r = headRandom.getInt();
+         unsigned max = 4;
+         nextClip = sub_64dbf7(r, max, 0xffffffff);
+@@ viaint
+         int max = 4;
+         nextClip = sub_64dbf7(headRandom.getInt(), max, 0xffffffff);
+@@ blk
+         unsigned n = 4;
+         {
+            unsigned max = n;
+            unsigned r = headRandom.getInt();
+            nextClip = sub_64dbf7(r, max, 0xffffffff);
+         }

@@ -1,0 +1,52 @@
+@@ old
+   GFXBitmap *bm = active ? (yes ? (first ? pba->getBitmap(stateDepressed ? 6 : 5) : pba->getBitmap(4))
+                      : (first ? pba->getBitmap(stateDepressed ? 3 : 2) : pba->getBitmap(1)))
+               : pba->getBitmap(0);
+@@ B_outer_if_inner_tern
+   GFXBitmap *bm;
+   if (active)
+   {
+      if (yes)
+         bm = first ? pba->getBitmap(stateDepressed ? 6 : 5) : pba->getBitmap(4);
+      else
+         bm = first ? pba->getBitmap(stateDepressed ? 3 : 2) : pba->getBitmap(1);
+   }
+   else
+      bm = pba->getBitmap(0);
+@@ C_decl_then_tern
+   GFXBitmap *bm;
+   bm = active ? (yes ? (first ? pba->getBitmap(stateDepressed ? 6 : 5) : pba->getBitmap(4))
+                      : (first ? pba->getBitmap(stateDepressed ? 3 : 2) : pba->getBitmap(1)))
+               : pba->getBitmap(0);
+@@ D_if_not_else
+   GFXBitmap *bm;
+   if (!active)
+      bm = pba->getBitmap(0);
+   else if (!yes)
+      bm = first ? pba->getBitmap(stateDepressed ? 3 : 2) : pba->getBitmap(1);
+   else
+      bm = first ? pba->getBitmap(stateDepressed ? 6 : 5) : pba->getBitmap(4);
+@@ E_tern_idx_var
+   GFXBitmap *bm;
+   if (active)
+   {
+      if (yes)
+      {
+         if (first)
+         {
+            int i = stateDepressed ? 6 : 5;
+            bm = pba->getBitmap(i);
+         }
+         else
+            bm = pba->getBitmap(4);
+      }
+      else if (first)
+      {
+         int i = stateDepressed ? 3 : 2;
+         bm = pba->getBitmap(i);
+      }
+      else
+         bm = pba->getBitmap(1);
+   }
+   else
+      bm = pba->getBitmap(0);

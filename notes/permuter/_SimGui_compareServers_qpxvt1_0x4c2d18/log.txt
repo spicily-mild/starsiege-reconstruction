@@ -1,0 +1,6 @@
+start _SimGui_compareServers_qpxvt1_0x4c2d18: exact False, same size False, -S 85.0%, raw 55.1%
+round 1: 27 candidates
+round 2: 70 candidates
+round 3: 72 candidates
+  better: swap_cmp+not_form+name_cond  exact False same size False -S 88.4 raw 65.1
+best: swap_cmp+not_form+name_cond -> exact False same size False -S 88.4 raw 65.1 (start -S 85.0 raw 55.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_compareServers_qpxvt1_0x4c2d18/best.cpp.txt

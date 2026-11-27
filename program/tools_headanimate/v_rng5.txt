@@ -1,0 +1,11 @@
+@@ old
+         unsigned n = 4;
+         nextClip = headRandom.getInt(n);
+@@ cref
+         nextClip = rndA(headRandom, 4);
+@@ cref2
+         nextClip = rndB(headRandom, 4);
+@@ cref3
+         nextClip = rndC(headRandom, 4);
+@@ cref4
+         nextClip = rndD(headRandom, 4);

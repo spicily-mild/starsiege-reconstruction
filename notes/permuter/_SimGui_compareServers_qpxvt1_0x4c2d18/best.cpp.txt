@@ -1,0 +1,26 @@
+{
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (0 == key)
+   {
+      a1 = a->name; b1 = b->name; a2 = a->port; b2 = b->port;
+   }
+   else
+   {
+      a1 = a->port; b1 = b->port; a2 = a->name; b2 = b->name;
+   }
+   int r = stricmp(a1, b1);
+   if (r == 0)
+   {
+      bool _pc3 = sortDescNow != 0;
+      if (_pc3)
+         r = 0 - stricmp(a2, b2);
+      else
+         r = stricmp(a2, b2);
+   }
+   else if (sortDescNow)
+      r = 0 - r;
+   return r;
+}

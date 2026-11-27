@@ -1,0 +1,21 @@
+@@ old
+   if (isVisible())
+   {
+      if (forceEnd && smk && smk->FrameNum != 0x85)
+@@ local
+   bool vis = isVisible();
+   if (vis)
+   {
+      if (forceEnd && smk && smk->FrameNum != 0x85)
+@@ flagsraw
+   if (flags.test(Visible))
+   {
+      if (forceEnd && smk && smk->FrameNum != 0x85)
+@@ neq
+   if (isVisible() != 0)
+   {
+      if (forceEnd && smk && smk->FrameNum != 0x85)
+@@ andand
+   if (isVisible() && true)
+   {
+      if (forceEnd && smk && smk->FrameNum != 0x85)

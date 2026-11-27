@@ -1,0 +1,29 @@
+@@ old
+      for (int i = 0; i < servers.size(); i++)
+      {
+         if (stricmp(servers[i]->name, name) == 0 && stricmp(servers[i]->port, port) == 0)
+            return;
+      }
+      ServerEntry *e = new ServerEntry;
+@@ rev
+      for (int i = 0; i < servers.size(); i++)
+      {
+         if (stricmp(name, servers[i]->name) == 0 && stricmp(port, servers[i]->port) == 0)
+            return;
+      }
+      ServerEntry *e = new ServerEntry;
+@@ notform
+      for (int i = 0; i < servers.size(); i++)
+      {
+         if (!stricmp(servers[i]->name, name) && !stricmp(servers[i]->port, port))
+            return;
+      }
+      ServerEntry *e = new ServerEntry;
+@@ nonulltest
+      for (int i = 0; i < servers.size(); i++)
+      {
+         if (!stricmp(servers[i]->name, name))
+            if (!stricmp(servers[i]->port, port))
+               return;
+      }
+      ServerEntry *e = new ServerEntry;

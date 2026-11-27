@@ -1,0 +1,7 @@
+start _SimGui_GuiYNButton_renderNo__0x4db8ec: exact False, same size False, -S 94.7%, raw 79.1%
+round 1: 37 candidates
+  better: inline_var  exact False same size False -S 95.4 raw 84.5
+  better: inline_var  exact False same size False -S 95.6 raw 79.9
+round 2: 104 candidates
+round 3: 107 candidates
+best: inline_var -> exact False same size False -S 95.6 raw 79.9 (start -S 94.7 raw 79.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiYNButton_renderNo__0x4db8ec/best.cpp.txt

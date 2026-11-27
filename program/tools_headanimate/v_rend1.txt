@@ -1,0 +1,45 @@
+@@ old
+   else if (bool(still))
+   {
+      Point2I pt(offset.x + 1, offset.y);
+      Point2I ext(extent.x - 2, extent.y - 2);
+      sfc->drawBitmap2d(still, &pt, &ext);
+   }
+   else if (bool(picture))
+   {
+      Point2I pt(offset.x + 1, offset.y);
+      Point2I ext(extent.x - 2, extent.y - 2);
+      sfc->drawBitmap2d(picture, &pt, &ext);
+   }
+@@ bmfirst
+   else if (bool(still))
+   {
+      GFXBitmap *bm = still;
+      Point2I pt(offset.x + 1, offset.y);
+      Point2I ext(extent.x - 2, extent.y - 2);
+      sfc->drawBitmap2d(bm, &pt, &ext);
+   }
+   else if (bool(picture))
+   {
+      GFXBitmap *bm = picture;
+      Point2I pt(offset.x + 1, offset.y);
+      Point2I ext(extent.x - 2, extent.y - 2);
+      sfc->drawBitmap2d(bm, &pt, &ext);
+   }
+@@ declfirst
+   else if (bool(still))
+   {
+      Point2I pt;
+      Point2I ext;
+      pt.x = offset.x + 1; pt.y = offset.y;
+      ext.x = extent.x - 2; ext.y = extent.y - 2;
+      sfc->drawBitmap2d(still, &pt, &ext);
+   }
+   else if (bool(picture))
+   {
+      Point2I pt;
+      Point2I ext;
+      pt.x = offset.x + 1; pt.y = offset.y;
+      ext.x = extent.x - 2; ext.y = extent.y - 2;
+      sfc->drawBitmap2d(picture, &pt, &ext);
+   }

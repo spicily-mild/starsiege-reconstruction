@@ -1,0 +1,36 @@
+@@ old
+   if (row >= -1 && row < servers.size() && (selectedRow = row) >= 0)
+      onAction();
+@@ nested
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (row < n)
+      {
+         selectedRow = row;
+         if (selectedRow >= 0)
+            onAction();
+      }
+   }
+@@ nested2
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (row < n)
+      {
+         selectedRow = row;
+         if (row >= 0)
+            onAction();
+      }
+   }
+@@ nested3
+   if (row >= -1)
+   {
+      int n = servers.size();
+      if (row < n && (selectedRow = row) >= 0)
+         onAction();
+   }
+@@ andcnt
+   int n;
+   if (row >= -1 && row < (n = servers.size()) && (selectedRow = row) >= 0)
+      onAction();

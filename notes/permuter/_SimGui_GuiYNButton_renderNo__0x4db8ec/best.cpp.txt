@@ -1,0 +1,57 @@
+{
+   GFXBitmap *bm;
+   bool first = this == root->getFirstResponder();
+   if (active)
+   {
+      if (!yes)
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 6 : 5);
+         else
+            bm = pba->getBitmap(4);
+      }
+      else
+      {
+         if (first)
+            bm = pba->getBitmap(stateDepressed ? 3 : 2);
+         else
+            bm = pba->getBitmap(1);
+      }
+   }
+   else
+      bm = pba->getBitmap(0);
+
+   RectI r((extent.x >> 1) + offset.x + 2, offset.y + 1, (offset.x + extent.x) - bm->width, offset.y + extent.y - 2);
+   sfc->drawRect2d_f(&r, !yes ? 0xef : 0xf0);
+   r.upperL.x--;
+   r.upperL.y--;
+   r.lowerR.x++;
+   r.lowerR.y++;
+   DWORD lcol = active ? (root->getFirstResponder() == this ? 0xec : 0xee) : 0xf1;
+   Point2I st, en;
+   st.x = r.upperL.x;
+   st.y = r.upperL.y;
+   en.x = r.lowerR.x - 2;
+   en.y = r.upperL.y;
+   sfc->drawLine2d(&st, &en, lcol);
+   st.y = r.lowerR.y;
+   en.y = r.lowerR.y;
+   sfc->drawLine2d(&st, &en, lcol);
+   st.x = r.upperL.x;
+   st.y = r.upperL.y;
+   en.x = r.upperL.x;
+   en.y = r.lowerR.y;
+   sfc->drawLine2d(&st, &en, lcol);
+   Point2I at((offset.x + extent.x) - bm->width, offset.y);
+   sfc->drawBitmap2d(bm, &at, GFX_FLIP_X);
+   r.upperL.x += 4;
+   r.upperL.y += 4;
+   r.lowerR.x -= 4;
+   r.lowerR.y -= 4;
+   r.lowerR.x -= 2;
+   const char *str = SimTagDictionary::getString(manager, 0x1fc09);
+   Int32 w = hFont->getStrWidth(str);
+
+   Point2I tp(((((r.lowerR.x - r.upperL.x) - w) >> 1) + r.upperL.x), (((r.lowerR.y - r.upperL.y) - hFont->getHeight()) >> 1) + r.upperL.y + textVPosDelta);
+   sfc->drawText_p(*(yes ? &hFont : &hFontHL), &tp, str);
+}

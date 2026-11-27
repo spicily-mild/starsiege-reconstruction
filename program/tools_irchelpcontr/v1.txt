@@ -1,0 +1,25 @@
+@@ old
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)
+@@ rfirst
+   int r;
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)
+@@ order
+   int key = sortKeyNow;
+   ServerEntry *a = *(ServerEntry **)pa;
+   ServerEntry *b = *(ServerEntry **)pb;
+   const char *a2, *b2, *a1, *b1;
+   if (key == 0)
+@@ swapab
+   int key = sortKeyNow;
+   ServerEntry *b = *(ServerEntry **)pb;
+   ServerEntry *a = *(ServerEntry **)pa;
+   const char *a1, *b1, *a2, *b2;
+   if (key == 0)

@@ -1,0 +1,12 @@
+@@ old
+inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); return sub_64dbf7(r, max, 0xffffffff); }
+@@ int
+inline unsigned RandomGen::getInt(unsigned max) { int r = getInt(); return sub_64dbf7(r, max, 0xffffffff); }
+@@ intmax
+inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); return sub_64dbf7(r, max, -1); }
+@@ regvar
+inline unsigned RandomGen::getInt(unsigned max) { register unsigned r = getInt(); return sub_64dbf7(r, max, 0xffffffff); }
+@@ rcopy
+inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); unsigned a = r; return sub_64dbf7(a, max, 0xffffffff); }
+@@ result
+inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); unsigned v = sub_64dbf7(r, max, 0xffffffff); return v; }

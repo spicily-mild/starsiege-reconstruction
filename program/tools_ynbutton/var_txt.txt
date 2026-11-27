@@ -1,0 +1,16 @@
+@@ old
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp, str);
+@@ voidcast
+   sfc->drawText_p(*(yes ? &hFontHL : &hFont), &tp, (const void *)str);
+@@ fontvar
+   GFXFont *font = *(yes ? &hFontHL : &hFont);
+   sfc->drawText_p(font, &tp, str);
+@@ ifptr
+   Resource<GFXFont> *rf;
+   if (yes)
+      rf = &hFontHL;
+   else
+      rf = &hFont;
+   sfc->drawText_p(*rf, &tp, str);
+@@ tern_res
+   sfc->drawText_p(yes ? hFontHL : hFont, &tp, str);
