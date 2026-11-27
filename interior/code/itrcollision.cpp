@@ -1,9 +1,11 @@
 // reconstruction (retail 1.000), back-port of tribes/darkstar/Interior/code/itrcollision.cpp.
 // Bounds: starts at the ctor 0x5fe430 (preceded by itrrender.cpp, swapped, ends 0x5fe430); this part ends with
 // findSurface at 0x6004f6. Retail has no hitSolidNode (class is 156 B, header comment in itrcollision.h): collide(Box3F)
-// ends with stepVector.set + return size()!=0, and ITRPolyBSPClip::collide does not set it. Not in this part (not written):
-// the static ctor/dtor of ITRCollision::polyBSP (0x6004f8, 0x600510) and the Vector<> template instances
-// (0x600558.. 0x600954, type-descriptor block as end marker): they need the static data and are a separate tail part.
+// ends with stepVector.set + return size()!=0, and ITRPolyBSPClip::collide does not set it.
+// Lead, 2026-11-27 (78th session), correcting the run's note that the tail was "not written": the static ctor/dtor of
+// ITRCollision::polyBSP (0x6004f8, 0x600510) and the Vector<> template instances (0x600558..0x600954) are emitted by the compiler
+// from this file's own definitions, and the relink holds them: the object covers 0x5fe430-0x600954, 22 functions, 9,508 B
+// (tables/split_verified.csv, scripts/range_state.py). The file is whole.
 //----------------------------------------------------------------------------
 
 // Geometry collision.
