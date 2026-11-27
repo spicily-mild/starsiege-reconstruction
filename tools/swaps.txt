@@ -796,4 +796,5 @@ recon/program/code/guiCellList_p2.cpp 4e76a0
 recon/program/code/guiCellList_p3.cpp 4e77a0
 recon/program/code/guiBmpList.cpp 4e7920 6d8648
 recon/program/code/fearGuiIRCJoinControl.cpp 4c24d4 6ce098
+recon/program/code/FearGuiIRCTextEdit_p1a.cpp 4c3c2c
 recon/program/code/FearGuiIRCTextEdit_p2.cpp 4c3d24

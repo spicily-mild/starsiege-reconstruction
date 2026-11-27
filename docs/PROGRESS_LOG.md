@@ -5249,3 +5249,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   open rows only (SimGui::Delegate 0x52c480-0x52cc74, was 0x4240b8-0x5bd0fc).
 - 75th session handoff: check_full ALL CHECKS PASSED (779 files, 56.474%); session_review: 92 requests, largest context 195k, a /clear
   at 150k would have saved about 14%; the first six requests went to queue entries that were not classes (now tables/not_class_runs.csv).
+- 76th session: W-017 stand-in IRCTextEdit_dc replaced by SimGui::GuiIRCTextEdit (dlgIRCChat_p.h now includes ircTextEdit_p.h; casts in
+  dlgIRCChat.cpp/_p1); FearGuiIRCTextEdit_p1a (addHistory 0x4c3c2c, name a GUESS 0.3) swapped: 780 files, 56.483% (+248 B), ALL CHECKS PASSED.
+  Row in tables/placeholder_names.csv. W-041 (duplicate GuiTextEdit declaration) still open.

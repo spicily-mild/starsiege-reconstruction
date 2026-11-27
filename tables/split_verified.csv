@@ -264,6 +264,7 @@ recon/program/code/fearGuiIRCConnect.cpp,fearGuiIRCConnect.obj,0x4c17ec,0x4c1d3c
 recon/program/code/fearGuiIRCHelp.cpp,fearGuiIRCHelp.obj,0x4c1d3c,0x4c24d4,0x6cdf68,0x6ce098,1
 recon/program/code/fearGuiIRCJoinControl.cpp,fearGuiIRCJoinControl.obj,0x4c24d4,0x4c28e0,0x6ce098,0x6ce204,1
 recon/program/code/fearGuiIRCActiveFormat.cpp,fearGuiIRCActiveFormat.obj,0x4c28e0,0x4c2d18,0x6ce204,0x6ce4ac,1
+recon/program/code/FearGuiIRCTextEdit_p1a.cpp,FearGuiIRCTextEdit_p1a.obj,0x4c3c2c,0x4c3d24,,,1
 recon/program/code/FearGuiIRCTextEdit_p2.cpp,FearGuiIRCTextEdit_p2.obj,0x4c3d24,0x4c3e08,,,1
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
 recon/program/code/guiIRCView.cpp,guiIRCView.obj,0x4c4034,0x4c4a30,0x6ce864,0x6cebd0,4
