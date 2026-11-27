@@ -6,6 +6,9 @@ Known blocks that are not a class's code (WORK_PACKAGES §4a "class_queue mislab
 every count and range (0x4c598c-0x4c5d2c: 8-byte stubs, one per GUI class, that made every GUI range start at 0x4c5xxx;
 0x4c5d2c-0x4cac64: Borland RTTI type descriptors, data in _TEXT); runs mostly inside RELABEL are shown under that name (the Herc float file; since 2026-11-26 the AI pilot maneuver file
 that was listed as "Redbook", and the main-program file's communal tail that was listed as "NetStats").
+NOT_RUNS (2026-11-26): three blocks that are no class and no file of their own (after recordingController.cpp, the main-program
+file's inline destructors, the PlayerManager.cpp tail) leave the queue and print in one line each; checked by hand against the files' recon
+headers: 576 runs before, 516 after (60 runs lived only in those blocks).
 Checked: the top rows before/after against blockmap and the RTTI sizes (2026-11-22/23).
 usage: python3 -I scripts/class_queue.py [--small N] [--top N] [--all]   (--all: also rank the runs a recorded class run worked)"""
 import csv, os, re, sys, collections
@@ -46,6 +49,21 @@ for lo, hi, name, *split in RELABEL:
                 runs[name] = inside
                 if rest: runs[cls] = rest
             else: runs[name + ' [' + cls + ']'] = runs.pop(cls)
+# Blocks that are no class's code and no file of their own (2026-11-26, 75th session: three of the top 15 runs were these, and each cost
+# a brief to find out). Their rows leave every run and are counted apart in one line per block; work them with the named file.
+NOT_RUNS = [(0x54c918, 0x54dfc4, 'after recordingController.cpp (was the RecordingController run)',
+             'out-of-line inline/template code called from Vehicle, Turret, ShieldState, Flyer, Herc, Tank, HUD (tables/class_runs.csv row of the file)'),
+            (0x403180, 0x404460, 'main-program file, second part (was the ShellOpenPlugin run)',
+             'inline virtual destructors of the plugins and type descriptors the main-program file emits (recon/program/code/netStats.cpp header)'),
+            (0x422974, 0x425450, 'PlayerManager.cpp tail (was the PreLoadEvent run)',
+             'static initializer, event SimEvent_vfunc_9s, TaggedClass<...Event> instances (recon/program/code/PlayerManager_pl.cpp header); STATUS E1b')]
+notruns = collections.OrderedDict((n, []) for _, _, n, _ in NOT_RUNS)
+for lo, hi, name, _ in NOT_RUNS:
+    for cls in list(runs):
+        keep = [r for r in runs[cls] if not (lo <= int(r['addr'], 16) < hi)]
+        notruns[name] += [r for r in runs[cls] if lo <= int(r['addr'], 16) < hi]
+        if keep: runs[cls] = keep
+        else: del runs[cls]
 # Class runs that are probably the tail of a Tribes file (scripts/gap_owner.py chain, gate 76% on the swapped files, 2026-11-24): the
 # split map ends a file at its last NAMED function and class rows took the rest (Sfx::Manager = Tribes soundFX.cpp, 6 KB). Listed apart:
 # they are back-ports (skill backport), not Starsiege-only runs. Check the Tribes file before taking one.
@@ -95,3 +113,7 @@ if tails:
     for cls, n, b, tu, lo, hi in sorted(tails, key=lambda t: -t[2])[:TOP]:
         print('   %-48s %4d %7d B  %#x-%#x  %s' % (cls[:48], n, b, lo, hi, tu))
 
+print('-- not class runs (NOT_RUNS in this script; left out of every count above): %d blocks' % len(NOT_RUNS))
+for lo, hi, name, why in NOT_RUNS:
+    un = [r for r in notruns[name] if r['status'] == 'unstarted']
+    print('   %#x-%#x %4d unstarted %6d B  %s: %s' % (lo, hi, len(un), sum(int(r['size']) for r in un), name, why))
