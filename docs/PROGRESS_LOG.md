@@ -5409,3 +5409,21 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ctor, dtor, onWake, onMessage all exact; private header ircAway_p.h; file name GUESS 0.5 (the Ban file's form; Tribes has no away
   control, dlgIRCChat.cpp IDDLG_IRC_AWAY does the same through the console). onWake needed the two control pointers declared at the top
   (retail keeps the edit in ebx in both branches). Gate in work/lead: ALL CHECKS PASSED, 849 files.
+
+## 2026-11-27 (83rd session): lead only (owner: "Pick cheapest" = no agents)
+- Lead: playDelegate.cpp (SimGui::PlayDelegate, the play screen's delegate; code 0x53b32c-0x53b974, data 0x6e4e00-0x6e5078; Tribes dlgPlay.cpp
+  is a relative, not a back-port): 11 of 12 functions exact in ~25 requests. Part playDelegate_p1.cpp (0x53b32c-0x53b8fb, data to 0x6e4f98,
+  dword end) in: ALL CHECKS PASSED, 851 files, 59.182% (was 59.128%, +1,488 B). onNewContentControl 0x53b8fc at its stop rule (register
+  choice: retail manager in ebp, newGui in edi; 6 variants + permuter depth 2): blockers.csv row; it is declared first in playDelegate_p.h so
+  it is the key virtual and p1 emits no vtable (the vtable and thunks stay delinked).
+- Forms that decided: onAdd's fade reset is an inline setter with a by-value Point3F argument (keeps the coordinator in eax, temp then copy);
+  onKeyDown's action test is a switch (sub 3 / sub 6 / sub 2 chain); onNewContentControl's PlayerManager lookup an inline with a manager
+  argument (findPM, as actionCoordinator.cpp). A partial file whose class has DECLARE_PERSISTENT in retail must declare it too: without it
+  the relink took Persistent::Base's slot 5 (0x565208) for the class's getClass 0x52ce28 (3 bytes in the vtable; trap for every part that
+  leaves the vtable delinked).
+- Header changes (lead, no wave running): new recon/include/playDelegate_p.h; actionCoordinator.h's stand-in class PlayDelegate replaced by
+  the include; PlayerManager::refreshSquad made static (its body never reads this; 0x53b86d calls it with no object). Stand-ins renamed:
+  sub_53b518/fn53b518 -> onEscape (GUESS 0.3), closeDialog53b7ec -> exitToShell (GUESS 0.4) (placeholder_names.csv); W-044 (ESPalette,
+  HudPalModCtrl local stand-ins). Names: 11 rows in function_names_recon.csv (guesses 0.3-0.5; RTTI class name verified).
+- First full check failed also in p_scane/p_rastdc data (4,623 and 1,578 bytes, files unchanged); the second run did not show them:
+  hardware flakiness again (N-014).

@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 82nd, no swarm: IRCAway whole (lead), GuiEncyEntry p1+p2 (one agent): 850 files, 59.128%, ALL CHECKS PASSED.)**
+**State (2026-11-27, 83rd, lead only: playDelegate_p1 in (11/12 exact): 851 files, 59.182%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`. Nothing open.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 849 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 17:55, 850 swapped files): PASS, identical outside .reloc
-- from source: 850 files: 1639220 B = 59.08% of game code, 225145 B = 53.75% of game data from source
-- status table: functions: functional 68, lib 701, matching 9423, unstarted 4742
-- status table: BYTES matching: 1640380 of 2774280 reconstructable (59.128%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 850 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 18:46, 851 swapped files): PASS, identical outside .reloc
+- from source: 851 files: 1640708 B = 59.14% of game code, 225777 B = 53.91% of game data from source
+- status table: functions: functional 68, lib 701, matching 9434, unstarted 4731
+- status table: BYTES matching: 1641868 of 2774280 reconstructable (59.182%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 171 functions, 47966 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (83rd; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap): PlayDelegate file 0x53b32c-0x53b974, Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, GuiCanvas, CSDelegate, Persistent, beam/aiman pass 4 only for small targets; HudDlgChat: range first. 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one shared RandomGen (W-042); EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small (EncyEntry's field-wise Point2I frame fix may help ScanxEntry drawFrame 0x501814): vehicleRenderImage_p3 event header; vehicle_m4 draft (sub_46963c); button delinker; volumetric init 0x660fd0.
+**START HERE (83rd; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, GuiCanvas, CSDelegate, Persistent, beam/aiman pass 4 only for small targets; HudDlgChat: range first. 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one shared RandomGen (W-042); EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small (EncyEntry's field-wise Point2I frame fix may help ScanxEntry drawFrame 0x501814): vehicleRenderImage_p3 event header; vehicle_m4 draft (sub_46963c); button delinker; volumetric init 0x660fd0.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

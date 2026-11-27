@@ -2222,3 +2222,14 @@ addr,name,confidence,evidence
 0x500f94,SimGui::GuiEncyEntry::inspectWrite,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
 0x50100c,SimGui::GuiEncyEntry::write,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
 0x501068,SimGui::GuiEncyEntry::read,30,exact recon (recon/program/code/simGuiEncyEntry.cpp); guess from retail use
+0x53b32c,SimGui::PlayDelegate::PlayDelegate,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b364,SimGui::PlayDelegate::onMessage,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b370,SimGui::PlayDelegate::onAdd,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b46c,SimGui::PlayDelegate::preRender,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b500,SimGui::PlayDelegate::onRemove,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b510,SimGui::PlayDelegate::processEvent,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b518,SimGui::PlayDelegate::onEscape,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b668,SimGui::PlayDelegate::onKeyDown,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b738,SimGui::PlayDelegate::onDialogPush,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b794,SimGui::PlayDelegate::onDialogPop,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x53b7ec,exitToShell,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use

@@ -495,6 +495,7 @@ recon/program/code/optionsDelegate_p5.cpp,optionsDelegate_p5.obj,0x53a35c,0x53a8
 recon/program/code/mainMenuDelegate_p1.cpp,mainMenuDelegate_p1.obj,0x53a82c,0x53abc8,0x6e4acc,0x6e4bc0,1
 recon/program/code/mainMenuDelegate_p2.cpp,mainMenuDelegate_p2.obj,0x53ad88,0x53afb4,0x6e4c1c,0x6e4d4c,1
 recon/program/code/mainMenuDelegate_p3.cpp,mainMenuDelegate_p3.obj,0x53b13c,0x53b238,0x6e4dd8,0x6e4e00,1
+recon/program/code/playDelegate_p1.cpp,playDelegate_p1.obj,0x53b32c,0x53b8fc,0x6e4e00,0x6e5078,5
 recon/program/code/waitRoomDelegate_p1.cpp,waitRoomDelegate_p1.obj,0x53bb40,0x53bbac,,,1
 recon/program/code/waitRoomDelegate_p2.cpp,waitRoomDelegate_p2.obj,0x53c070,0x53c0c0,,,1
 recon/program/code/waitRoomDelegate_p3.cpp,waitRoomDelegate_p3.obj,0x53dbc8,0x53dcf4,,,1
