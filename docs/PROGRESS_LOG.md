@@ -5247,3 +5247,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `class_queue.categories()` (not_class_runs.csv, then a recorded run's retail_range, then a gap_owner chain, else queue), called by
   work_coverage. Both print queue 484,660 B, worked 603,620 B, tail 5,672 B, not-runs 21,608 B; the queue's range column now shows the
   open rows only (SimGui::Delegate 0x52c480-0x52cc74, was 0x4240b8-0x5bd0fc).
+- 75th session handoff: check_full ALL CHECKS PASSED (779 files, 56.474%); session_review: 92 requests, largest context 195k, a /clear
+  at 150k would have saved about 14%; the first six requests went to queue entries that were not classes (now tables/not_class_runs.csv).

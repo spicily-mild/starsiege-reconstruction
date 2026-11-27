@@ -538,3 +538,10 @@ order. Output `tables/msvc1999_names_retail.csv` (proposals only: the lead check
 First run: 17 proposals (Core 9, Dgfx 8); the remaining 642 June-only names are mostly not in retail (glLoader wrappers, Window
 proxies, Terrain2, C forms of the Ml .asm files) or June-only functions in a gap (buildCoverBitmap and 28 others).
 `--show --obj WORD` prints every gap of an object; `--gate` the gate.
+
+## 75th session (2026-11-26): the queue's row rule, record_run key
+- `class_queue.py`: one row-level rule, `categories()` (tables/not_class_runs.csv -> not_run; inside a recorded run's retail_range ->
+  worked; inside a gap_owner chain -> tail; else queue), called by `work_coverage.py`; both print the same four totals (queue 484,660 B
+  on 2026-11-26). `tables/not_class_runs.csv`: blocks that are a known file's inline/communal tail, not a class (three rows, evidence in `why`).
+  The queue's range column shows the open rows only; a class may appear in the queue and under "worked" at once.
+- `record_run.py`: the class_runs key is run + file (a run that writes two files gives two records; ircjoin was refused before).
