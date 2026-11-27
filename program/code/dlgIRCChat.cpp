@@ -60,7 +60,7 @@ void IRCDelegate::findControls(Control *content)
    btna0 = (ActiveCtrl *) content->findControlWithTag(0x233bd);
    btnJoin = (ActiveCtrl *) content->findControlWithTag(0x233b8);
    btnOptions = (ActiveCtrl *) content->findControlWithTag(0x233b7);
-   commandLine = (IRCTextEdit_dc *) content->findControlWithTag(0x233b6);
+   commandLine = (GuiIRCTextEdit *) content->findControlWithTag(0x233b6);
    status = (StatusText_dc *) content->findControlWithTag(0x233c1);
    view = (GuiIRCView *) content->findControlWithTag(0x233b5);
    scroll = (ScrollCtrl *) content->findControlWithTag(0x233c2);

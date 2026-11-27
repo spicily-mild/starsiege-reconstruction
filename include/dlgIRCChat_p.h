@@ -34,6 +34,7 @@
 #include "simGuiSimpleText.h"
 #include "simGuiActiveCtrl.h"
 #include "simGuiTextEdit.h"
+#include "ircTextEdit_p.h"     // SimGui::GuiIRCTextEdit (the command line, +0xac)
 #include "simGuiTextWrap.h"
 #include "simGuiScrollCtrl.h"
 #include "simTagDictionary.h"
@@ -67,11 +68,8 @@ public:
    void setIconColumns(int n);                                   // 0x4c4b6c (8 B: iconColumns = n)
 };
 
-class IRCTextEdit_dc : public TextEdit                           // RTTI SimGui::GuiIRCTextEdit 1136 B (retail 0x4c3f24..); only the members this file calls
-{
-public:
-   void addHistory(const char *line);                            // 0x4c3c2c (GUESS 0.3: pushes the entered line onto the command history, 248 B)
-};
+// was: class IRCTextEdit_dc : public TextEdit (stand-in W-017, only addHistory 0x4c3c2c); now the real SimGui::GuiIRCTextEdit of ircTextEdit_p.h
+// (RTTI 1136 B, FearGuiIRCTextEdit.cpp; addHistory name a GUESS 0.3)
 
 class StatusText_dc : public SimpleText                          // SimpleText with its font handle made reachable
 {
@@ -109,7 +107,7 @@ public:
    ActiveCtrl *btna0;                   // +0xa0
    ActiveCtrl *btnJoin;                 // +0xa4
    ActiveCtrl *btnOptions;              // +0xa8
-   IRCTextEdit_dc *commandLine;         // +0xac
+   GuiIRCTextEdit *commandLine;         // +0xac
    IRCClient::Message *lastMessage;     // +0xb0
 
    IRCDelegate();                       // 0x52ab74
