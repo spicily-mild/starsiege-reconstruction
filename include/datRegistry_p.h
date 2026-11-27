@@ -23,12 +23,7 @@ struct DatEntry
 
 // The objects the registry creates (list index = dbm type 0-8). Every one starts with the 0xc-byte header
 // {byte 0, int -1, int 0} (SaveGame.h SaveObject). Names guesses (0.3); sizes from the allocation in 0x551b74.
-struct DynDataObject
-{
-   bool owned;                           // +0
-   int type;                             // +4 (-1 until created)
-   void *pluginClass;                    // +8
-};
+#include "dynDataObject_p.h"            // struct DynDataObject (moved there 2026-11-27 so missionBriefInfo_p.h can use it alone)
 class Pilot { public: Pilot(); char body[0x13c]; };                 // 0x553718 (type 4)
 class Campaign { public: Campaign(); char body[0xfe90]; };          // 0x554bc4 (type 5)
 struct Type0Obj { Type0Obj(); char body[0x2c]; };                   // 0x52c4c8 (type 0), another file

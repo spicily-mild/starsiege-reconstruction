@@ -77,8 +77,8 @@ public:
    bool flag16f0;                        // +0x16f0 (a game is loaded)
 };
 extern SaveGame gSaveGame;                // retail 0x74c16c
-struct MissionBriefInfo { char pad[0x10]; const char *campaignName; };   // +0x10 read by 0x4ef150 (GUESS 0.1)
-extern MissionBriefInfo *gMissionBriefInfo;   // 0x6e8448
+#include "missionBriefInfo_p.h"     // MissionBriefInfo / gMissionBriefInfo 0x6e8448 (was a stand-in struct here with +0x10 `campaignName`, GUESS 0.1:
+                                // +0x10 is the registered field "planet", registerData("planet", 0, 0x10, 1); missionBrief_p1 pending note step 4, 2026-11-27)
 
 
 extern Inventory labInventory;                // retail 0x720d64 (file-level, constructed by the static constructor 0x4f26b4; GUESS name)

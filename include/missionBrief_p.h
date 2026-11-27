@@ -9,42 +9,7 @@
 class SimManager;
 class SimObject;
 
-struct MissionBriefObjective : DynDataObject      // block "MissionBriefObjective", registry type 2
-{
-   const char *shortTxt;                 // +0x0c
-   const char *longTxt;                  // +0x10
-   const char *bmpName;                  // +0x14
-   const char *status;                   // +0x18
-   bool isPrimary;                       // +0x1c
-};
-
-struct MissionBriefInfo : DynDataObject           // block "MissionBriefInfo", registry type 3; retail calls it MissionBrief::Info
-{
-   const char *title;                    // +0x0c
-   const char *planet;                   // +0x10
-   const char *location;                 // +0x14
-   const char *campaign;                 // +0x18
-   const char *shortDesc;                // +0x1c
-   const char *longDescRichText;         // +0x20
-   const char *successDescRichText;      // +0x24
-   const char *failDescRichText;         // +0x28
-   const char *successWavFile;           // +0x2c
-   const char *media;                    // +0x30
-   int dateOnMissionEnd;                 // +0x34
-   const char *nextMission;              // +0x38
-   bool scrambleNextMission;             // +0x3c
-   const char *endCinematicRec;          // +0x40
-   const char *endCinematicSmk;          // +0x44
-   const char *soundVol;                 // +0x48
-   bool allowSalvage;                    // +0x4c
-   const char *preDebriefRec;            // +0x50
-};
-
-struct DropPoint : DynDataObject                  // block "DropPoint", registry type 6
-{
-   const char *name;                     // +0x0c
-   const char *desc;                     // +0x10
-};
+#include "missionBriefInfo_p.h"         // the block structs MissionBriefObjective / MissionBriefInfo / DropPoint and gMissionBriefInfo (split out 2026-11-27)
 
 struct ReportCount { int id; int count; };
 struct Reporter                                   // 0x74c13c (vehicle_p.h, staticShape_p.h: Reporter::report 0x55302c)
@@ -55,7 +20,6 @@ struct Reporter                                   // 0x74c13c (vehicle_p.h, stat
    void reset();                         // 0x5531f0
 };
 
-extern MissionBriefInfo *gMissionBriefInfo;             // 0x6e8448
 extern Vector<DropPoint *> dropPoints;                  // 0x74c10c
 extern Vector<MissionBriefObjective *> primaryObjectives;    // 0x74c11c
 extern Vector<MissionBriefObjective *> secondaryObjectives;  // 0x74c12c

@@ -32,7 +32,7 @@ void RecruitDelegate::fillCanRecruit()
    Inventory *inv;
    bool noAuto = Console->getBoolVariable("$Gui::NoAutoCreate", false);
    if (!noAuto)
-      inv = gSaveGame.campaign->getInventory(gMissionInfo_rd->inventoryName);
+      inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
    for (Pilot **p = gSaveGame.pilotsA.begin(); p < gSaveGame.pilotsA.end(); p++)
    {
       int id = (*p)->id;

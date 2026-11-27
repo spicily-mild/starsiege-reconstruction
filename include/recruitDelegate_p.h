@@ -33,8 +33,8 @@
 
 // STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool gFlag_74d85c;                  // 0x74d85c (GUESS 0.1: the campaign flag; PlayerManager.cpp calls it the same)
-struct MissionInfo_rd { char pad[0x10]; const char *inventoryName; };   // +0x10: the name of the campaign inventory of the current mission (GUESS 0.2)
-extern MissionInfo_rd *gMissionInfo_rd;    // 0x6e8448 (GUESS 0.2)
+#include "missionBriefInfo_p.h"         // gMissionBriefInfo 0x6e8448 (was the stand-ins MissionInfo_rd / gMissionInfo_rd, +0x10 `inventoryName` GUESS 0.2 =
+                                    // MissionBriefInfo::planet, the registered field; 2026-11-27)
 
 namespace SimGui
 {
