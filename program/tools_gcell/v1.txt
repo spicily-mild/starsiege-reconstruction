@@ -1,0 +1,68 @@
+@@ old
+      case 2:
+         if (view.upperL.y > cell.upperL.y)
+            position.y += view.upperL.y - cell.upperL.y;
+         break;
+      case 3:
+         if (view.lowerR.y < cell.lowerR.y)
+            position.y += view.lowerR.y - cell.lowerR.y;
+         break;
+      case 0:
+         if (view.upperL.x > cell.upperL.x)
+            position.x += view.upperL.x - cell.upperL.x;
+         break;
+      case 1:
+         if (view.lowerR.x < cell.lowerR.x)
+            position.x += view.lowerR.x - cell.lowerR.x;
+         break;
+@@ cellless
+      case 2:
+         if (cell.upperL.y < view.upperL.y)
+            position.y += view.upperL.y - cell.upperL.y;
+         break;
+      case 3:
+         if (view.lowerR.y < cell.lowerR.y)
+            position.y += view.lowerR.y - cell.lowerR.y;
+         break;
+      case 0:
+         if (cell.upperL.x < view.upperL.x)
+            position.x += view.upperL.x - cell.upperL.x;
+         break;
+      case 1:
+         if (view.lowerR.x < cell.lowerR.x)
+            position.x += view.lowerR.x - cell.lowerR.x;
+         break;
+@@ ge
+      case 2:
+         if (!(cell.upperL.y >= view.upperL.y))
+            position.y += view.upperL.y - cell.upperL.y;
+         break;
+      case 3:
+         if (view.lowerR.y < cell.lowerR.y)
+            position.y += view.lowerR.y - cell.lowerR.y;
+         break;
+      case 0:
+         if (!(cell.upperL.x >= view.upperL.x))
+            position.x += view.upperL.x - cell.upperL.x;
+         break;
+      case 1:
+         if (view.lowerR.x < cell.lowerR.x)
+            position.x += view.lowerR.x - cell.lowerR.x;
+         break;
+@@ gt
+      case 2:
+         if (view.upperL.y > cell.upperL.y)
+            position.y += view.upperL.y - cell.upperL.y;
+         break;
+      case 3:
+         if (cell.lowerR.y > view.lowerR.y)
+            position.y += view.lowerR.y - cell.lowerR.y;
+         break;
+      case 0:
+         if (view.upperL.x > cell.upperL.x)
+            position.x += view.upperL.x - cell.upperL.x;
+         break;
+      case 1:
+         if (cell.lowerR.x > view.lowerR.x)
+            position.x += view.lowerR.x - cell.lowerR.x;
+         break;

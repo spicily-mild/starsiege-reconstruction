@@ -1,0 +1,24 @@
+@@ old
+   void setNumCells(Int32 n)                                          // inline (inspectRead 0x4e7808, GuiBmpList::loadBitmaps 0x4e797c; GUESS 0.3)
+   {
+      numCells = n;
+      if (n < 0)
+         numCells = 0;
+@@ ref
+   void setNumCells(const Int32 &n)                                          // inline (inspectRead 0x4e7808, GuiBmpList::loadBitmaps 0x4e797c; GUESS 0.3)
+   {
+      numCells = n;
+      if (n < 0)
+         numCells = 0;
+@@ ref2
+   void setNumCells(Int32 n)                                          // inline (inspectRead 0x4e7808, GuiBmpList::loadBitmaps 0x4e797c; GUESS 0.3)
+   {
+      numCells = n;
+      if (numCells < 0)
+         numCells = 0;
+@@ ref3
+   void setNumCells(Int32 n)                                          // inline (inspectRead 0x4e7808, GuiBmpList::loadBitmaps 0x4e797c; GUESS 0.3)
+   {
+      if (n < 0)
+         n = 0;
+      numCells = n;

@@ -1,0 +1,25 @@
+@@ old
+      if (horizontal == 0)
+         extent.y = cellSize.y * numCells;
+      else
+         extent.x = cellSize.x * numCells;
+@@ rev
+      if (horizontal == 0)
+         extent.y = numCells * cellSize.y;
+      else
+         extent.x = numCells * cellSize.x;
+@@ revx
+      if (horizontal == 0)
+         extent.y = cellSize.y * numCells;
+      else
+         extent.x = numCells * cellSize.x;
+@@ revy
+      if (horizontal == 0)
+         extent.y = numCells * cellSize.y;
+      else
+         extent.x = cellSize.x * numCells;
+@@ nonzero
+      if (horizontal != 0)
+         extent.x = cellSize.x * numCells;
+      else
+         extent.y = cellSize.y * numCells;

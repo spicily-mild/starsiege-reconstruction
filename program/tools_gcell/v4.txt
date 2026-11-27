@@ -1,0 +1,63 @@
+@@ old
+      if (horizontal == 1)
+      {
+         first = (updateRect.fMin.x - offset.x) / cellSize.x;
+         last = (updateRect.fMax.x - offset.x) / cellSize.x + 1;
+      }
+      else
+      {
+         first = (updateRect.fMin.y - offset.y) / cellSize.y;
+         last = (updateRect.fMax.y - offset.y) / cellSize.y + 1;
+      }
+@@ a
+      if (horizontal == 1)
+      {
+         first = (updateRect.fMin.x - offset.x) / cellSize.x;
+         last = (updateRect.fMax.x - offset.x) / cellSize.x;
+      }
+      else
+      {
+         first = (updateRect.fMin.y - offset.y) / cellSize.y;
+         last = (updateRect.fMax.y - offset.y) / cellSize.y;
+      }
+      last++;
+@@ b
+      if (horizontal == 1)
+      {
+         first = (updateRect.fMin.x - offset.x) / cellSize.x;
+         last = 1 + (updateRect.fMax.x - offset.x) / cellSize.x;
+      }
+      else
+      {
+         first = (updateRect.fMin.y - offset.y) / cellSize.y;
+         last = 1 + (updateRect.fMax.y - offset.y) / cellSize.y;
+      }
+@@ c
+      first = 0;
+      last = 0;
+      if (horizontal == 1)
+      {
+         first = (updateRect.fMin.x - offset.x) / cellSize.x;
+         last = (updateRect.fMax.x - offset.x) / cellSize.x + 1;
+      }
+      else
+      {
+         first = (updateRect.fMin.y - offset.y) / cellSize.y;
+         last = (updateRect.fMax.y - offset.y) / cellSize.y + 1;
+      }
+@@ d
+      int x0, x1;
+      if (horizontal == 1)
+      {
+         x0 = updateRect.fMin.x - offset.x;
+         x1 = updateRect.fMax.x - offset.x;
+         first = x0 / cellSize.x;
+         last = x1 / cellSize.x + 1;
+      }
+      else
+      {
+         x0 = updateRect.fMin.y - offset.y;
+         x1 = updateRect.fMax.y - offset.y;
+         first = x0 / cellSize.y;
+         last = x1 / cellSize.y + 1;
+      }
