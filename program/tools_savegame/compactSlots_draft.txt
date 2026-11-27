@@ -1,0 +1,31 @@
+// 0x557178: moves the used entries of slots 1..3 to the front. Exact with two arrays of four indexed by slot number (p[n], p[i],
+// entry 0 unused): retail's frame 0x38 = this, n, Pilot*[4], Blob[4]; the field-wise copies (size first) are retail's order.
+void SaveGame::compactSlots()
+{
+   int n = 1;
+   int i;
+   Pilot *p[4];
+   Blob b[4];
+   for (i = 1; i < 4; i++)
+      if (current[i])
+      {
+         p[n] = current[i];
+         b[n].size = blobs[i].size;
+         b[n].data = blobs[i].data;
+         n++;
+      }
+   for (i = 1; i < 4; i++)
+      if (i < n)
+      {
+         current[i] = p[i];
+         blobs[i].size = b[i].size;
+         blobs[i].data = b[i].data;
+      }
+      else
+      {
+         current[i] = 0;
+         blobs[i].size = 0;
+         blobs[i].data = 0;
+      }
+}
+

@@ -19,8 +19,8 @@ void ESMain::onIdle()
 void ESMain::onExit()
 {
    shutdownA();
-   shutdownB();
-   shutdownC(SimGame::get()->getManager(SimGame::CLIENT));
+   missionBriefFlush();
+   missionBriefSetVolumes(SimGame::get()->getManager(SimGame::CLIENT));
    shutdownD();
    shutdownE();
    delete game;

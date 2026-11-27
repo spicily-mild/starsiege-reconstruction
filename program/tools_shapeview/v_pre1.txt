@@ -1,0 +1,18 @@
+@@ old
+         RectF wvp(Point2F(-width, height), Point2F(width, -height));
+         camera->setWorldViewport(wvp);
+@@ a
+         RectF wvp;
+         wvp.upperL = Point2F(-width, height);
+         wvp.lowerR = Point2F(width, -height);
+         camera->setWorldViewport(wvp);
+@@ b
+         Point2F ul(-width, height);
+         Point2F lr(width, -height);
+         RectF wvp(ul, lr);
+         camera->setWorldViewport(wvp);
+@@ c
+         RectF wvp = RectF(Point2F(-width, height), Point2F(width, -height));
+         camera->setWorldViewport(wvp);
+@@ d
+         camera->setWorldViewport(RectF(Point2F(-width, height), Point2F(width, -height)));

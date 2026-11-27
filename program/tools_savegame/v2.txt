@@ -1,0 +1,10 @@
+@@ old
+      blobs[slot].size = 0;
+      delete [] blobs[slot].data;
+@@ a
+      delete [] blobs[slot].data;
+      blobs[slot].size = 0;
+@@ b
+      blobs[slot].size = 0;
+      char *old = blobs[slot].data;
+      delete [] old;

@@ -1,0 +1,208 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiShapeView, the shape preview of the vehicle lab. DRAFT work file; layout and names: guiShapeView_p.h.
+#include <string.h>
+#include "simAction.h"          // for their literals only (C38)
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "guiShapeView_p.h"
+#include <dinput.h>
+#include "simTagDictionary.h"
+
+static inline bool nearEq(float a, float b) { float d = a - b; return d * d < 1.0e-12f; }   // 1e-12 constant at 0x4ebd68; the nearZero/nearEq helper of the 1999 sources (simCameraFly.cpp)
+static inline bool nearEq3(const Point3F &a, const Point3F &b) { return nearEq(a.x, b.x) && nearEq(a.y, b.y) && nearEq(a.z, b.z); }   // GUESS (0.2): an inline Point3F compare
+
+namespace SimGui
+{
+
+// 0x4eb570 (GUESS 0.3): the five marker bitmaps (tag 0x29826); bit 1 of every attribute word is set
+void GuiShapeView::loadMarkerBitmaps(Int32 tag)
+{
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+         const char *name = SimTagDictionary::getString(manager, tag);
+         markerBma = rm->load(name, true);
+         for (int i = 0; i < 5; i++)
+            markerBma->getBitmap(i)->attribute |= 1;
+      }
+   }
+}
+
+// 0x4eb7b0 (slot 39)
+void GuiShapeView::setVisible(bool v)
+{
+   Parent::setVisible(v);
+   if (isVisible())
+      onPreRender();
+}
+
+// 0x4ebc54 (GUESS 0.2): marks the position of a weapon mount; 0 = none
+void GuiShapeView::setMarker(Point3F *pos)
+{
+   hasMarker = pos != 0;
+   if (pos)
+   {
+      bool moved = !nearEq3(markerPos, *pos);
+      if (moved)
+      {
+         markerPos.x = pos->x;
+         markerPos.y = pos->y;
+         markerPos.z = pos->z;
+         markerFrame = 0;
+         markerTime = manager->getCurrentTime();
+         markerTicks = 0;
+      }
+   }
+   setUpdate();
+}
+
+// 0x4ed344 (slot 54)
+void GuiShapeView::onMouseDown(const Event &event)
+{
+   if (interactive)
+   {
+      lastPt.x = event.ptMouse.x;
+      lastPt.y = event.ptMouse.y;
+      savePitch = pitch;
+      saveYaw = yaw;
+      autoRun = false;
+      autoWait = false;
+   }
+   Parent::onMouseDown(event);
+}
+
+// 0x4ed38c (slot 55)
+void GuiShapeView::onMouseUp(const Event &event)
+{
+   if (interactive)
+   {
+      autoWait = true;
+      lastTime = manager->getCurrentTime();
+   }
+   Parent::onMouseUp(event);
+}
+
+// 0x4ed3b4 (slot 56)
+void GuiShapeView::onMouseDragged(const Event &event)
+{
+   if (interactive)
+   {
+      Point2F n;
+      Point2F d;
+      d.x = float(event.ptMouse.x - lastPt.x);
+      d.y = float(event.ptMouse.y - lastPt.y);
+      n.x = d.x;
+      n.y = d.y;
+      n.x = n.x / extent.x;
+      n.y = n.y / extent.y;
+      n.x *= 6.2831853f;
+      n.y *= 6.2831853f;
+      setAngles(saveYaw + n.x, savePitch + n.y);
+   }
+   Parent::onMouseDragged(event);
+}
+
+// 0x4ed474 (slot 62; twin recon/twins/int/code/GuiShapeView_g_4ed474.cpp, same shape as Tribes ArrayCtrl::onKeyRepeat)
+void GuiShapeView::onKeyRepeat(const Event &event)
+{
+   if (root->getFirstResponder() == this)
+      onKeyDown(event);
+}
+
+// 0x4ed494 (slot 59)
+void GuiShapeView::onKeyDown(const Event &event)
+{
+   if (wantsFirstResponder)
+   {
+      switch (event.diKeyCode)
+      {
+         case DIK_RIGHT:
+            setAngles(yaw + 0.1f, pitch);
+            return;
+         case DIK_LEFT:
+            setAngles(yaw - 0.1f, pitch);
+            return;
+         case DIK_DOWN:
+            setAngles(yaw, pitch + 0.1f);
+            return;
+         case DIK_UP:
+            setAngles(yaw, pitch + -0.1f);
+            return;
+      }
+   }
+   Parent::onKeyDown(event);
+}
+
+// 0x4ed540
+void GuiShapeView::setAngles(float y, float p)
+{
+   while (y > 6.283185307179586)
+      y -= 6.2831853f;
+   while (y < 0.0f)
+      y += 6.2831853f;
+   if (p > maxPitch)
+      p = maxPitch;
+   if (p < minPitch)
+      p = minPitch;
+   yaw = y;
+   pitch = p;
+   setUpdate();
+}
+
+// 0x4ed5d8 (slot 11)
+void GuiShapeView::inspectRead(Inspect *insp)
+{
+   Parent::inspectRead(insp);
+   insp->read(0x10c8f2, shapeName);
+   insp->read(0x10c8f2, dist);
+   insp->read(0x10c8f2, autoRotate);
+   insp->read(0x10c8f2, yaw);
+   insp->read(0x10c8f2, pitch);
+   loadShape(shapeName);
+}
+
+// 0x4ed67c (slot 12)
+void GuiShapeView::inspectWrite(Inspect *insp)
+{
+   Parent::inspectWrite(insp);
+   insp->write(0x10c8f2, shapeName);
+   insp->write(0x10c8f2, dist);
+   insp->write(0x10c8f2, autoRotate);
+   insp->write(0x10c8f2, yaw);
+   insp->write(0x10c8f2, pitch);
+}
+
+// 0x4ed76c (slot 1)
+Persistent::Base::Error GuiShapeView::write( StreamIO &sio, int version, int user )
+{
+   Int32 zero = 0;
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(zero);
+   sio.write(0x51, shapeName);
+   sio.write(autoRotate);
+   return Parent::write(sio, version, user);
+}
+
+// 0x4ed814 (slot 0)
+Persistent::Base::Error GuiShapeView::read( StreamIO &sio, int version, int user )
+{
+   Int32 dummy;
+   sio.read(&dummy);
+   sio.read(&dummy);
+   sio.read(&dummy);
+   sio.read(&dummy);
+   sio.read(0x51, shapeName);
+   sio.read(&autoRotate);
+   return Parent::read(sio, version, user);
+}
+
+// 0x4edbb8 (slot 61)
+bool GuiShapeView::becomeFirstResponder()
+{
+   return wantsFirstResponder;
+}
+
+};

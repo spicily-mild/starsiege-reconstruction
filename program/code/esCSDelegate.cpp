@@ -758,7 +758,7 @@ void ESCSDelegate::onConnectionError(Net::PacketStream *stream, const char *erro
 // server: the player is removed.
 struct MissionBriefInfo { char pad[0x50]; const char *debriefCinematic; };   // as in PlayerManager.cpp (GUESS 0.1)
 extern MissionBriefInfo *gMissionBriefInfo;   // 0x6e8448
-extern void sub_552bc8();                // 0x552bc8 (GUESS 0.1)
+extern void missionBriefReload();         // 0x552bc8 (was sub_552bc8; missionBrief_p1.cpp, GUESS 0.3)
 struct CampaignInfo { char pad[0xfe80]; bool flagFE80; };
 extern CampaignInfo *gCampaignInfo;      // 0x74c2fc (GUESS 0.1)
 void ESCSDelegate::onConnectionDropped(DNet::VC *vc, BYTE *data, int datalen, bool timeout)
@@ -790,7 +790,7 @@ void ESCSDelegate::onConnectionDropped(DNet::VC *vc, BYTE *data, int datalen, bo
             canvas->onMessage(NULL, IDGUI_TRAINING);
          else
          {
-            sub_552bc8();
+            missionBriefReload();
             bool completed = !stricmp(Console->evaluate("missionObjStatus();", true, 0, 0), "ALL_COMPLETED");
             if (completed && gMissionBriefInfo->debriefCinematic && gMissionBriefInfo->debriefCinematic[0])
                SimMessageEvent::post(playerManager, 0xe);

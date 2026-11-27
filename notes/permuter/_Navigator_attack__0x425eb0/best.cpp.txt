@@ -1,0 +1,22 @@
+{
+   bool removed = obj->isRemoved();
+   if (!removed)
+   {
+      if (target)
+         vehicle->clearNotify(target);
+      target = obj;
+
+      unk9e = ((target->getType()) & 0x200000) != 0;
+      vehicle->deleteNotify(target);
+      unk6c = range;
+      unk70 = vehicle->getManager()->getCurrentTime() + range;
+      vehicle->deleteNotify(target);
+      unk8c = unk;
+      unk54 = 3;
+      unk178 = id;
+      unkAc = 3;
+      sub_425db4();
+      setManeuver(1);
+      unk194 = true;
+   }
+}

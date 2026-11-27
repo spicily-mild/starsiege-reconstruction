@@ -1,0 +1,25 @@
+@@ old
+         p[n] = current[i];
+         b[n].size = blobs[i].size;
+         b[n].data = blobs[i].data;
+         n++;
+@@ bFirst
+         b[n].size = blobs[i].size;
+         b[n].data = blobs[i].data;
+         p[n] = current[i];
+         n++;
+@@ bMid
+         b[n].size = blobs[i].size;
+         p[n] = current[i];
+         b[n].data = blobs[i].data;
+         n++;
+@@ dataFirst
+         b[n].data = blobs[i].data;
+         b[n].size = blobs[i].size;
+         p[n] = current[i];
+         n++;
+@@ sizeLast
+         p[n] = current[i];
+         b[n].data = blobs[i].data;
+         b[n].size = blobs[i].size;
+         n++;

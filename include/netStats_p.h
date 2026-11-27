@@ -153,8 +153,8 @@ extern DetailCtl fxDetailCtl;        // 0x6c48bc
 class FocusObj { public: void focusChanged(); };
 FocusObj *getFocusObj();
 void shutdownA();
-void shutdownB();
-void shutdownC(SimManager *mgr);
+void missionBriefFlush();            // 0x552b34 (was the placeholder shutdownB; missionBrief_p1.cpp)
+void missionBriefSetVolumes(SimManager *mgr);   // 0x5528b8 (was the placeholder shutdownC; missionBrief_p1.cpp)
 void shutdownD();
 void shutdownE();
 // 0x715ea8 is SimExplosion::SoftwareTranslucency (static member, simExplosion.cpp; Tribes simExplosion.h:113)

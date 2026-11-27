@@ -1,0 +1,660 @@
+// 0x4d76d8 (GUESS 0.2): style 6, a bitmap-array button (4 states) with an optional back picture
+void GuiButton::renderStyle6(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (pba)
+   {
+      GFXBitmap *bm;
+      if (!active)
+      {
+         if (pba->getCount() == 4)
+            bm = pba->getBitmap(3);
+         else
+            bm = pba->getBitmap(0);
+      }
+      else if (!stateDepressed)
+      {
+         int i = 2;
+         if (root->getFirstResponder() != this)
+            i = 0;
+         bm = pba->getBitmap(i);
+      }
+      else
+         bm = pba->getBitmap(1);
+      sfc->drawBitmap2d(bm, &offset);
+      if (back)
+      {
+         Point2I stretch;
+         stretch.x = (extent.x - backLeft) - backRight;
+         stretch.y = (extent.y - backTop) - backBottom;
+         Point2I at;
+         at.x = offset.x + backLeft;
+         at.y = offset.y + backTop;
+         sfc->drawBitmap2d(back, &at, &stretch);
+      }
+   }
+}
+
+// 0x4d78d0 (GUESS 0.2): style 7, a picture button (the bitmap, or the wrapped text of the control's tag) in a frame of the bitmap array pba
+void GuiButton::renderStyle7(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (pba)
+   {
+      if (bitmap)
+      {
+         Point2I at;
+         at.x = offset.x + 2;
+         at.y = offset.y + 1;
+         if (bmpSize.x == 0 || bmpSize.y == 0)
+            sfc->drawBitmap2d(bitmap, &at);
+         else
+            sfc->drawBitmap2d(bitmap, &at, &bmpSize);
+      }
+      else if (tag != 0)
+      {
+         if (multiFont)
+         {
+            Vector<Int32> starts(5);
+            Vector<Int32> lens(5);
+            const char *txt = SimTagDictionary::getString(tag);
+            wrapText(multiFont, txt, extent.x - 10, starts, lens);
+            Int32 lineH = multiFont->getHeight();
+            Point2I tp;
+            tp.y = (extent.y - lineH * starts.size()) / 2 + offset.y - 5;
+            for (int i = 0; i < starts.size(); i++)
+            {
+               tp.x = offset.x;
+               char buf[256];
+               strncpy(buf, txt + starts[i], lens[i]);
+               buf[lens[i]] = 0;
+               tp.x += (extent.x - multiFont->getStrWidth(buf)) >> 1;
+               sfc->drawText_p(multiFont, &tp, buf);
+               tp.y += lineH;
+            }
+         }
+      }
+      DWORD col;
+      GFXBitmap *bm;
+      if (root->getFirstResponder() == this)
+      {
+         col = 0xec;
+         bm = pba->getBitmap(2);
+      }
+      else
+      {
+         col = 0xee;
+         bm = pba->getBitmap(1);
+      }
+      RectI r;
+      r.upperL.x = offset.x + 1;
+      r.upperL.y = offset.y;
+      r.lowerR.x = offset.x + extent.x - 3;
+      r.lowerR.y = offset.y + extent.y - 2;
+      sfc->drawRect2d(&r, col);
+      Point2I a, b;
+      a.x = offset.x;
+      a.y = offset.y + 3;
+      b.x = offset.x;
+      b.y = offset.y + extent.y - 4;
+      sfc->drawLine2d(&a, &b, col);
+      a.x = offset.x + extent.x - 2;
+      a.y = offset.y + 4;
+      b.x = offset.x + extent.x - 2;
+      b.y = offset.y + extent.y - 4;
+      sfc->drawLine2d(&a, &b, col);
+      sfc->drawBitmap2d(bm, &offset);
+      Point2I at;
+      at.x = (offset.x + extent.x - 1) - bm->width;
+      at.y = offset.y;
+      sfc->drawBitmap2d(bm, &at, GFX_FLIP_X);
+      at.x = offset.x;
+      at.y = (offset.y + extent.y - 1) - bm->height;
+      sfc->drawBitmap2d(bm, &at, GFX_FLIP_Y);
+      at.x = (offset.x + extent.x - 1) - bm->width;
+      at.y = (offset.y + extent.y - 1) - bm->height;
+      sfc->drawBitmap2d(bm, &at, GFX_FLIP_XY);
+   }
+}
+
+// 0x4d7e4c (GUESS 0.2): the default look (styles 3, 5.. and unknown ones): left and right cap, a line on top and bottom, a mark ("mount_size.pba")
+// for the hotkey letters l / m / x, and the two text lines
+void GuiButton::renderDefault(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   if (!mountBma)
+   {
+      mountBma = SimResource::loadByName(manager, "mount_size.pba", true);
+      for (int i = 0; i < mountBma->getCount(); i++)
+         mountBma->getBitmap(i)->attribute |= 1;
+   }
+   bool focus = root->getFirstResponder() == this;
+   DWORD col;
+   GFXBitmap *bmL, *bmR;
+   if (!active)
+   {
+      col = 0xf2;
+      bmL = frames->getBitmap(12);
+      bmR = frames->getBitmap(15);
+   }
+   else
+   {
+      col = 0xec;
+      if (!focus)
+         col = 0xef;
+      int li = 14;
+      if (!focus)
+         li = 13;
+      bmL = frames->getBitmap(li);
+      int ri = 17;
+      if (!focus)
+         ri = 16;
+      bmR = frames->getBitmap(ri);
+   }
+   sfc->drawBitmap2d(bmL, &offset);
+   Point2I a, b;
+   a.x = bmL->width + offset.x;
+   a.y = offset.y;
+   b.y = offset.y;
+   b.x = ((offset.x + extent.x) - bmR->width) - 1;
+   sfc->drawLine2d(&a, &b, col);
+   a.y = a.y + extent.y - 1;
+   b.y = b.y + extent.y - 1;
+   sfc->drawLine2d(&a, &b, col);
+   b.y = offset.y;
+   sfc->drawBitmap2d(bmR, &b);
+   if (keyText[0] != 0)
+   {
+      int k = 0;
+      char c = keyText[0];
+      if (c < 'm')
+      {
+         if (c == 'l' || c == 'L')
+            k = 2;
+         else if (c == 'M')
+            k = 1;
+         else if (c == 'X')
+            k = 3;
+      }
+      else if (c == 'm')
+         k = 1;
+      else if (c == 'x')
+         k = 3;
+      GFXBitmap *mb = mountBma->getBitmap(k);
+      Point2I at;
+      at.x = bmL->width + offset.x + 2;
+      at.y = ((bmL->height - mb->height) >> 1) + offset.y;
+      sfc->drawBitmap2d(mb, &at);
+      textLeft = 0x13;
+      a.x = offset.x + textLeft - 4;
+      a.y = offset.y + 1;
+      b.x = offset.x + textLeft - 4;
+      b.y = offset.y + extent.y - 2;
+      if (col != 0xf2)
+         col = 0xed;
+      sfc->drawLine2d(&a, &b, col);
+   }
+   Resource<GFXFont> *rf;
+   if (!active)
+      rf = &hFontDisabled;
+   else if (!stateDepressed)
+      rf = &hFont;
+   else
+      rf = &hFontHL;
+   GFXFont *font = *rf;
+   if (font)
+   {
+      if (keyText[0] == 0)
+         textLeft = bmL->width * 2;
+      Point2I tp;
+      tp.x = offset.x + textLeft;
+      tp.y = ((bmL->height - font->getHeight()) >> 1) + offset.y + textVPosDelta;
+      sfc->drawText_p(font, &tp, text);
+   }
+   Resource<GFXFont> *rf2;
+   if (!active)
+      rf2 = &hLabelFontDis;
+   else if (!stateDepressed)
+      rf2 = &hLabelFont;
+   else
+      rf2 = &hLabelFontHL;
+   GFXFont *font2 = *rf2;
+   if (font2 && labelText[0] != 0)
+   {
+      Point2I tp;
+      tp.x = offset.x + textShift + bmL->width * 2 + bmL->width;
+      tp.y = ((bmL->height - font2->getHeight()) >> 1) + offset.y + labelVDelta;
+      sfc->drawText_p(font2, &tp, labelText);
+   }
+}
+
+// 0x4d8410 (GUESS 0.2): styles 0, 1 and 2: a two-cap bitmap button with a frame, the text centred
+void GuiButton::renderPlain(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   GFXBitmap *bm;
+   if (style == 0)
+   {
+      if (!active)
+         bm = frames->getBitmap(4);
+      else
+      {
+         int i;
+         if (root->getFirstResponder() == this)
+         {
+            i = 7;
+            if (!stateDepressed)
+               i = 6;
+         }
+         else
+            i = 5;
+         bm = frames->getBitmap(i);
+      }
+   }
+   else if (style == 2)
+   {
+      if (!active)
+         bm = frames->getBitmap(0);
+      else
+      {
+         int i;
+         if (root->getFirstResponder() == this)
+         {
+            i = 3;
+            if (!stateDepressed)
+               i = 2;
+         }
+         else
+            i = 1;
+         bm = frames->getBitmap(i);
+      }
+   }
+   else
+   {
+      if (!active)
+         bm = frames->getBitmap(8);
+      else
+      {
+         int i;
+         if (root->getFirstResponder() == this)
+         {
+            i = 11;
+            if (!stateDepressed)
+               i = 10;
+         }
+         else
+            i = 9;
+         bm = frames->getBitmap(i);
+      }
+   }
+   RectI r;
+   r.lowerR.y = offset.y + extent.y - 1;
+   r.upperL.x = bm->width + offset.x - 1;
+   r.upperL.y = offset.y;
+   r.lowerR.x = ((offset.x + extent.x) - bm->width) + 1;
+   DWORD col;
+   if (!active)
+      col = 0xf3;
+   else
+   {
+      col = 0xec;
+      if (root->getFirstResponder() != this)
+         col = 0xef;
+   }
+   sfc->drawRect2d(&r, col);
+   r.upperL.x = r.upperL.x + 1;
+   r.upperL.y = r.upperL.y + 1;
+   r.lowerR.x = r.lowerR.x - 1;
+   r.lowerR.y = r.lowerR.y - 1;
+   sfc->drawRect2d_f(&r, 0xf4);
+   sfc->drawBitmap2d(bm, &offset);
+   Point2I at;
+   at.x = (offset.x + extent.x - 1) - bm->width;
+   at.y = offset.y;
+   sfc->drawBitmap2d(bm, &at, GFX_FLIP_X);
+   GFXFont *font;
+   if (!active)
+      font = hFontDisabled;
+   else
+   {
+      Resource<GFXFont> *rf;
+      if (!stateDepressed)
+         rf = &hFont;
+      else
+         rf = &hFontHL;
+      font = *rf;
+   }
+   if (font)
+   {
+      Int32 w = font->getStrWidth(text);
+      at.x = ((extent.x - w) >> 1) + offset.x;
+      at.y = ((extent.y - font->getHeight()) >> 1) + offset.y + textVPosDelta;
+      sfc->drawText_p(font, &at, text);
+   }
+}
+
+// 0x4d87d0 (GUESS 0.3): the width the button wants: the text plus a check box (styles 4 and 8)
+Int32 GuiButton::getTextWidth()
+{
+   if (style == 4 || style == 8)
+   {
+      GFXBitmap *bm = frames->getBitmap(19);
+      if (bm)
+      {
+         if (bitmap && this)
+            return hFont->getStrWidth(text) + bm->width + 15;
+      }
+   }
+   return extent.x;
+}
+
+// 0x4d8878 (GUESS 0.3): the look of the button: size, fonts and (for some) the bitmaps
+void GuiButton::setStyle(Int32 newStyle)
+{
+   style = newStyle;
+   switch (newStyle)
+   {
+      case 0:
+         extent.y = frames->getBitmap(4)->height;
+         textVPosDelta = -3;
+         setFont(0x24e1f);
+         setFontHL(0x24e1e);
+         setFontDisabled(0x24e22);
+         break;
+      default:
+         extent.y = frames->getBitmap(8)->height;
+         textVPosDelta = -3;
+         setFont(0x24e3d);
+         setFontHL(0x24e3c);
+         setFontDisabled(0x24e40);
+         break;
+      case 2:
+         extent.y = frames->getBitmap(0)->height;
+         textVPosDelta = -3;
+         setFont(0x24e01);
+         setFontHL(0x24e00);
+         setFontDisabled(0x24e04);
+         break;
+      case 3:
+         extent.y = frames->getBitmap(12)->height;
+         textVPosDelta = -3;
+         setFont(0x24e15);
+         setFontHL(0x24e14);
+         setFontDisabled(0x24e18);
+         textShift = -5;
+         setLabelFont(0x251df);
+         setLabelFontHL(0x251de);
+         setLabelFontDis(0x251e2);
+         break;
+      case 4:
+         extent.y = frames->getBitmap(20)->height;
+         setFont(0x24e15);
+         setFontHL(0x24e15);
+         setFontDisabled(0x24e18);
+         break;
+      case 5:
+         extent.x = frames->getBitmap(29)->width;
+         extent.y = frames->getBitmap(29)->height;
+         break;
+      case 6:
+         setPbaTag(pbaTag);
+         if (pba)
+         {
+            extent.x = pba->getBitmap(1)->width;
+            extent.y = pba->getBitmap(1)->height;
+         }
+         break;
+      case 7:
+         setBitmapTag(bmpTag, 0, 0);
+         setPbaTag(0x29827);
+         for (int i = 0; i < pba->getCount(); i++)
+            pba->getBitmap(i)->attribute |= 1;
+         if (bitmap)
+         {
+            bmpSize.x = extent.x - 3;
+            bmpSize.y = extent.y - 3;
+         }
+         break;
+      case 8:
+         textVPosDelta = -5;
+         extent.y = frames->getBitmap(20)->height + 2;
+         setFont(0x251df);
+         setFontHL(0x251df);
+         setFontDisabled(0x251e2);
+   }
+}
+
+// 0x4d8db0 (GUESS 0.2): style 5, a plain checked / unchecked picture
+void GuiButton::renderStyle5(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   GFXBitmap *bm;
+   if (!checked)
+   {
+      int i = 27;
+      if (root->getFirstResponder() != this)
+         i = 26;
+      bm = frames->getBitmap(i);
+   }
+   else
+   {
+      int i = 29;
+      if (root->getFirstResponder() != this)
+         i = 28;
+      bm = frames->getBitmap(i);
+   }
+   sfc->drawBitmap2d(bm, &offset);
+}
+
+// 0x4d8e80 (GUESS 0.2): styles 4 and 8, a check box with the text beside it
+void GuiButton::renderCheck(GFXSurface *sfc, Point2I offset, const Box2I &updateRect)
+{
+   GFXBitmap *bm;
+   if (!active)
+   {
+      int i = 19;
+      if (!checked)
+         i = 18;
+      bm = frames->getBitmap(i);
+   }
+   else if (!checked)
+   {
+      int i;
+      if (root->getFirstResponder() == this)
+      {
+         i = 21;
+         if (!stateDepressed)
+            i = 22;
+      }
+      else
+         i = 20;
+      bm = frames->getBitmap(i);
+   }
+   else
+   {
+      int i;
+      if (root->getFirstResponder() == this)
+      {
+         i = 24;
+         if (!stateDepressed)
+            i = 25;
+      }
+      else
+         i = 23;
+      bm = frames->getBitmap(i);
+   }
+   sfc->drawBitmap2d(bm, &offset);
+   GFXFont *font;
+   if (!active)
+      font = hFontDisabled;
+   else
+   {
+      Resource<GFXFont> *rf;
+      if (!stateDepressed)
+         rf = &hFont;
+      else
+         rf = &hFontHL;
+      font = *rf;
+   }
+   if (font)
+   {
+      Point2I tp;
+      tp.x = bm->width + offset.x + 10;
+      tp.y = ((extent.y - font->getHeight()) >> 1) + offset.y + textVPosDelta;
+      sfc->drawText_p(font, &tp, text);
+   }
+}
+
+// 0x4d9068 (GUESS 0.3): the frame bitmaps (tag from the 2D pba pack of the manager's object 2); bit 1 of every attribute word is set
+void GuiButton::loadFrames(Int32 tag)
+{
+   if (manager)
+   {
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+         frames = rm->load(SimTagDictionary::getString(tag), true);
+         if (frames)
+         {
+            for (int i = 0; i < frames->getCount(); i++)
+               frames->getBitmap(i)->attribute |= 1;
+         }
+      }
+   }
+}
+
+// 0x4d914c (GUESS 0.3)
+void GuiButton::setPbaTag(Int32 tag)
+{
+   if (manager)
+   {
+      pbaTag = tag;
+      if (tag)
+         loadPba(SimTagDictionary::getString(tag));
+   }
+}
+
+// 0x4d9178 (GUESS 0.3)
+void GuiButton::loadPba(const char *name)
+{
+   if (manager)
+      pba = SimResource::loadByName(manager, name, true);
+}
+
+// 0x4d91a8 (slot 13)
+bool GuiButton::onAdd()
+{
+   if (!Parent::onAdd())
+      return false;
+   loadFrames(0x29818);
+   setStyle(style);
+   multiFont = SimResource::loadByTag(manager, 0x251ec, true);
+   return true;
+}
+
+// 0x4d9204 (slot 1)
+Persistent::Base::Error GuiButton::write( StreamIO &sio, int version, int user )
+{
+   sio.write(textShift);
+   if (style == 6)
+      sio.write(pbaTag);
+   else if (style == 7)
+      sio.write(bmpTag);
+   else
+      sio.write(labelFont);
+   sio.write(labelFontHL);
+   sio.write(labelVDelta);
+   sio.write(style);
+   return Parent::write(sio, version, user);
+}
+
+// 0x4d92f0 (slot 0)
+Persistent::Base::Error GuiButton::read( StreamIO &sio, int version, int user )
+{
+   sio.read(&textShift);
+   sio.read(&labelFont);
+   sio.read(&labelFontHL);
+   sio.read(&labelVDelta);
+   Int32 s;
+   sio.read(&s);
+   style = s;
+   if (s == 6)
+   {
+      pbaTag = labelFont;
+      labelFont = 0;
+   }
+   else if (style == 7)
+   {
+      bmpTag = labelFont;
+      labelFont = 0;
+   }
+   return Parent::read(sio, version, user);
+}
+
+// 0x4d93bc (slot 11)
+void GuiButton::inspectRead(Inspect *insp)
+{
+   Parent::inspectRead(insp);
+   Int32 s;
+   insp->readSimTagPairList(0x6225a, s);
+   style = s;
+   insp->read(0x10c8f2, NULL, NULL, NULL, labelFont);
+   insp->read(0x10c8f3, NULL, NULL, NULL, labelFontHL);
+   insp->read(0x10c919, NULL, NULL, NULL, labelFontDis);
+   insp->read(0x10c8f4, NULL, NULL, NULL, labelTextTag);
+   insp->read(0x10c8f5, labelText);
+   insp->read(0x10c8f7, labelVDelta);
+   insp->read(0x10c8f2, NULL, NULL, NULL, keyFont);
+   insp->read(0x10c919, NULL, NULL, NULL, keyFontDis);
+   insp->read(0x10c8f5, keyText);
+   insp->read(0x10c8f7, keyVDelta);
+   insp->read(0x10c8f2, textLeft);
+   insp->read(0x10c8f2, textShift);
+   insp->read(0x61a8b, NULL, NULL, NULL, pbaTag);
+   insp->read(0x10c8ee, NULL, NULL, NULL, bmpTag);
+   setLabelText(0);
+   setLabelFont(labelFont);
+   setLabelFontHL(labelFontHL);
+   setLabelFontDis(labelFontDis);
+   setKeyText(0);
+   setKeyFont(keyFont);
+   setKeyFontDis(keyFontDis);
+   setStyle(style);
+}
+
+// 0x4d96b8 (slot 12)
+void GuiButton::inspectWrite(Inspect *insp)
+{
+   Parent::inspectWrite(insp);
+   insp->writeSimTagPairList(0x6225a, style, 8, 0x6225b, 2, 0x6225c, 0, 0x6225d, 1, 0x62260, 3, 0x62261, 4, 0x62262, 5, 0x62263, 6, 0x62264, 7);
+   insp->write(0x10c8f2, true, 150000, 159999, labelFont);
+   insp->write(0x10c8f3, true, 150000, 159999, labelFontHL);
+   insp->write(0x10c919, true, 150000, 159999, labelFontDis);
+   insp->write(0x10c8f4, false, 130000, 139999, labelTextTag);
+   insp->write(0x10c8f5, labelText);
+   insp->write(0x10c8f7, labelVDelta);
+   insp->write(0x10c8f2, true, 150000, 159999, keyFont);
+   insp->write(0x10c919, true, 150000, 159999, keyFontDis);
+   insp->write(0x10c8f5, keyText);
+   insp->write(0x10c8f7, keyVDelta);
+   insp->write(0x10c8f2, textLeft);
+   insp->write(0x10c8f2, textShift);
+   insp->write(0x61a8b, true, 170000, 179999, pbaTag);
+   insp->write(0x10c8ee, true, 160000, 169999, bmpTag);
+}
+
+// 0x4d9a5c: the "2nd CD" button of the CD-check dialog
+void Gui2ndCDButton::onAction()
+{
+   cdInfo.findCD(manager);
+   if (message == 0x1adb1)
+   {
+      if ((cdInfo.f0 & cdInfo.type) == 0)
+         return;
+   }
+   else
+      cdInfo.f0 = 0;
+   Redbook *rb = getRedbookObj();
+   if (rb)
+      rb->open((SimCanvas *)root);
+   cdInfo.flag = false;
+   flushSearchPath(Console->getVariable("$consoleWorld::appendedSearchPath"));
+   onMessage(0, 0x1adb2);
+}
+
+};

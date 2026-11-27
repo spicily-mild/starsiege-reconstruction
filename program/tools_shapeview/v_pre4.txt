@@ -1,0 +1,16 @@
+@@ old
+         RectF wvp(-width, height, width, -height);
+@@ a
+         RectF wvp;
+         wvp.upperL = Point2F(-width, height);
+         wvp.lowerR = Point2F(width, -height);
+@@ b
+         RectF wvp;
+         wvp.upperL.set(-width, height);
+         wvp.lowerR.set(width, -height);
+@@ c
+         RectF wvp;
+         wvp.upperL.x = -width;
+         wvp.upperL.y = height;
+         wvp.lowerR.x = width;
+         wvp.lowerR.y = -height;

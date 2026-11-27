@@ -1,0 +1,22 @@
+@@ old
+   if (slot >= 0 && slot <= 3 && name)
+   {
+      blobs[slot].size = 0;
+@@ early
+   if (slot < 0 || slot > 3 || !name)
+      return;
+   {
+      blobs[slot].size = 0;
+@@ lt4
+   if (slot >= 0 && slot < 4 && name)
+   {
+      blobs[slot].size = 0;
+@@ ref
+   if (slot >= 0 && slot <= 3 && name)
+   {
+      Blob &bl = blobs[slot];
+      bl.size = 0;
+@@ nameFirst
+   if (name && slot >= 0 && slot <= 3)
+   {
+      blobs[slot].size = 0;

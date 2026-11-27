@@ -1,0 +1,33 @@
+@@ old
+   GFXBitmap *bm;
+   if (checked)
+   {
+      GFXBitmapArray *arr = &*frames;
+      int i = 29;
+      if (this != root->getFirstResponder())
+         i = 28;
+      bm = arr->getBitmap(i);
+   }
+   else
+   {
+      GFXBitmapArray *arr = &*frames;
+      int i = 27;
+      if (this != root->getFirstResponder())
+         i = 26;
+      bm = arr->getBitmap(i);
+   }
+   sfc->drawBitmap2d(bm, &offset);
+@@ T1
+   GFXBitmap *bm;
+   if (checked)
+      bm = frames->getBitmap(this == root->getFirstResponder() ? 29 : 28);
+   else
+      bm = frames->getBitmap(this == root->getFirstResponder() ? 27 : 26);
+   sfc->drawBitmap2d(bm, &offset);
+@@ T2
+   GFXBitmap *bm;
+   if (checked)
+      bm = frames->getBitmap(root->getFirstResponder() == this ? 29 : 28);
+   else
+      bm = frames->getBitmap(root->getFirstResponder() == this ? 27 : 26);
+   sfc->drawBitmap2d(bm, &offset);

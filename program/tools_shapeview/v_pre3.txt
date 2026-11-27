@@ -1,0 +1,12 @@
+@@ old
+         RectF wvp(-width, height, width, -height);
+@@ a
+         Point2F ul(-width, height);
+         Point2F lr(width, -height);
+         RectF wvp(&ul, &lr);
+@@ b
+         Point2F ul(-width, height);
+         Point2F lr(width, -height);
+         RectF wvp(ul, lr);
+@@ c
+         RectF wvp(&Point2F(-width, height), &Point2F(width, -height));

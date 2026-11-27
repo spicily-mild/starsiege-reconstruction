@@ -1,0 +1,5 @@
+start _SaveGame_loadSlotFile_qqrp10SimManageri_0x556b4c: exact False, same size True, -S 100.0%, raw 88.6%
+round 1: 9 candidates
+round 2: 24 candidates
+round 3: 22 candidates
+best: (none) -> exact False same size True -S 100.0 raw 88.6 (start -S 100.0 raw 88.6); body in -

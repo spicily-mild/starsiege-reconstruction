@@ -170,8 +170,8 @@ extern DetailCtl fxDetailCtl;        // 0x6c48bc
 class FocusObj { public: void focusChanged(); };
 FocusObj *getFocusObj();
 void shutdownA();
-void shutdownB();
-void shutdownC(SimManager *mgr);
+void missionBriefFlush();            // 0x552b34 (was the placeholder shutdownB; missionBrief_p1.cpp)
+void missionBriefSetVolumes(SimManager *mgr);   // 0x5528b8 (was the placeholder shutdownC; missionBrief_p1.cpp)
 void shutdownD();
 void shutdownE();
 extern bool softwareTranslucency;   // 0x715ea8
@@ -402,8 +402,8 @@ void ESMain::onIdle()
 void ESMain::onExit()
 {
    shutdownA();
-   shutdownB();
-   shutdownC(SimGame::get()->getManager(SimGame::CLIENT));
+   missionBriefFlush();
+   missionBriefSetVolumes(SimGame::get()->getManager(SimGame::CLIENT));
    shutdownD();
    shutdownE();
    delete game;

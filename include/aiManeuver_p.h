@@ -1,0 +1,151 @@
+// Reconstruction (private header of aiManeuver*.cpp = the AI pilot maneuver file of retail 1.000, 0x425c98-0x42dafc; nothing else includes it).
+// Not a 1999 header: where the 1999 source declared this class is unknown. Every name is a GUESS (0.2-0.4) unless said otherwise.
+// What the class is: the object at Vehicle+0x2f4 (vehicleOrders.h and vehicle_p.h call it "Navigator", GUESS 0.3; the brief called the
+// file "Redbook" by mistake). It holds an AI pilot's current goal (a point or an object to follow/attack, +0x54 mode, +0xe4 maneuver 0..7:
+// 0 No Maneuver, 1 StraightIn, 2 Snipe, 3 Ram, 4 Strafe, 5 Flank, 6 Circle, 7 Formation: the strings of 0x42d078) and steers its vehicle.
+// No RTTI of its own and no virtual function: no vtable. The constructor 0x425c98 clears it in ten memset runs (sizes 0x38 @0xc, 0x34 @0x44,
+// 0x28 @0x78, 0x44 @0xa0, 0x70 @0x100, 0x1c @0xe4, 0xc @0x170, 0x18 @0x17c, 4 @0x194, 2 @0x198): the class is 0x19c bytes -- GUESS:
+// nested structs with inline constructors in the original (retail keeps the member addresses in registers); flat members here.
+// Vehicle is a reduced copy (as in vehicleOrders.h): only the members this file reads, at their retail offsets (base SimMovement 0x1fc B).
+// The member names of Navigator's callers (vehicleOrders.h, vehicle_p.h) are kept where they exist (clear, attack, followObject, moveToObject,
+// moveToPoint, goTo, aimAt, sub_42a4b4, sub_42d834, sub_429e54); parameter orders were read from retail (Borland fastcall pushes the stack
+// parameters left to right: attack's last parameter, the range, is the one at [ebp+8]).
+#ifndef _AIMANEUVER_P_H_
+#define _AIMANEUVER_P_H_
+#include "simBase.h"
+#include "simMovement.h"
+#include "simEv.h"
+#include "tVector.h"
+#include <bitset.h>
+#include <m_point.h>
+#include <m_mat3.h>
+#include <string.h>
+
+float tmatHeading(TMat3F *tm);   // 0x4793e0 (as tank_p.h: the heading of a transform; GUESS 0.2)
+class Navigator;
+// GUESS 0.2: the command record sub_42a4f4 reads (kind +0x20: 1 point, 2 follow object, 3 attack, 4 aim)
+struct NavCommand
+{
+   char    pad00[0x20];
+   int     kind;                           // +0x20
+   Point3F pos;                            // +0x24
+   int     v30, v34, v38;                  // +0x30..0x38
+   SimObject *obj;                         // +0x3c
+   int     maneuver;                       // +0x40
+};
+// as vehicleOrders.h: the 0xc0-byte entries of the global zone Vector (name, ten spots, ten values)
+struct ManeuverZone
+{
+   char    name[0x20];
+   Point3F spot[10];                       // +0x20
+   float   value[10];                      // +0x98
+};
+class VehicleDef { public: char pad[0x110]; bool unk110; };   // object at Vehicle+0x204 (as vehicleOrders.h)
+
+class Vehicle : public SimMovement
+{
+public:
+   char pad1fc[0x204 - 0x1fc];
+   VehicleDef *def;          // +0x204
+   char pad208[0x20d - 0x208];
+   bool flag20d;             // +0x20d
+   char pad20e[0x750 - 0x20e];
+   BitSet32 orderFlags;      // +0x750 (vehicleOrders.h: bit 0x200 = ZigZag order, tested by 0x42d834)
+};
+
+class Navigator
+{
+public:
+   int   unk00;              // +0x00
+   int   unk04;              // +0x04
+   bool  unk08;              // +0x08
+   char  pad09[0xc - 9];
+   Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
+   char  pad10[0x44 - 0x10];
+   Point3F pos44;            // +0x44 (the point goal)
+   bool  unk50;              // +0x50
+   char  pad51[0x54 - 0x51];
+   int   unk54;              // +0x54 (mode 1 point, 2 follow a point of an object, 3 attack an object)
+   Point3F pos58;            // +0x58
+   float unk64;              // +0x64
+   float unk68;              // +0x68
+   float unk6c;              // +0x6c
+   float unk70;              // +0x70
+   float unk74;              // +0x74
+   SimObject *target;        // +0x78
+   SimObject *target7c;      // +0x7c
+   Point3F pos80;            // +0x80
+   float unk8c;              // +0x8c
+   float unk90;              // +0x90
+   int   unk94;              // +0x94
+   ManeuverZone *zone98;     // +0x98
+   bool  unk9c;              // +0x9c
+   char  pad9d;
+   bool  unk9e;              // +0x9e
+   bool  unk9f;              // +0x9f
+   int   unkA0;              // +0xa0
+   int   unkA4;              // +0xa4
+   int   unkA8;              // +0xa8
+   int   unkAc;              // +0xac
+   int   unkB0;              // +0xb0
+   bool  unkB4;              // +0xb4
+   char  padb5;
+   bool  unkB6;              // +0xb6
+   char  padb7;
+   int   unkB8;              // +0xb8
+   bool  unkBC;              // +0xbc
+   char  padbd[0xc4 - 0xbd];
+   float unkC4;              // +0xc4
+   char  padc8[0xcc - 0xc8];
+   int   unkCc;              // +0xcc
+   char  padd0[0xd4 - 0xd0];
+   int   unkD4;              // +0xd4
+   struct Int3c { int x, y, z; void clear() { x = 0; y = 0; z = 0; } } unkD8;   // +0xd8
+   int   maneuver;           // +0xe4
+   int   unkE8;              // +0xe8
+   char  padec[0xfc - 0xec];
+   float unkFc;              // +0xfc
+   int   unk100;             // +0x100
+   char  pad104[0x168 - 0x104];
+   float unk168, unk16c;     // +0x168, +0x16c
+   int   f170;               // +0x170
+   char  pad174[0x178 - 0x174];
+   int   unk178;             // +0x178
+   int   f17c;               // +0x17c
+   char  pad180[0x194 - 0x180];
+   bool  unk194, unk195, unk196, unk197;   // +0x194.. (0x197: set by 0x42d834)
+   bool  unk198, unk199;     // +0x198, +0x199
+   char  pad19a[2];
+   Navigator();                       // 0x425c98
+   void  sub_425db4();                // 0x425db4 (GUESS)
+   void  clear();                     // 0x425e7c (as vehicleOrders.h)
+   void  sub_42d834(bool b);          // 0x42d834 (as vehicle_p.h)
+   void  sub_4294b8(int a, bool b);    // 0x4294b8
+   void  sub_429478();                // 0x429478
+   void  sub_42a4b4(SimObject *obj);  // 0x42a4b4 (as vehicle_p.h)
+   void  sub_42a4f4(NavCommand *c, int unk);   // 0x42a4f4
+   void  sub_42a728();                // 0x42a728
+   void  sub_42af78();                // 0x42af78
+   void  sub_42af98();                // 0x42af98
+   void  sub_42b460();                // 0x42b460
+   void  sub_42b700();                // 0x42b700
+   void  sub_42c480();                // 0x42c480
+   void  sub_42cb64();                // 0x42cb64
+   void  sub_42a890(float a, float b);                // 0x42a890
+   void  sub_42b44c();                // 0x42b44c
+   void  sub_429e54(int a, int b);    // 0x429e54 (as vehicle_p.h)
+   void  sub_427d30();                // 0x427d30
+   void  sub_4260cc();                // 0x4260cc
+   bool  sub_4260ec(SimGroup *g, ManeuverZone *zone, int *pa, int *pb, int idx);   // 0x4260ec
+   void  sub_4261d0();                // 0x4261d0
+   void  setManeuver(int m);          // 0x425f7c (as vehicleOrders.h)
+   void  attack(SimObject *obj, int id, float unk, float range);   // 0x425eb0 (as vehicleOrders.h)
+   void  followObject(SimObject *obj, void *zone, int idx);   // 0x4262a4 (vehicleOrders.h: void *spot; really a ManeuverZone *)
+   void  moveToObject(SimObject *obj, Point3F *offset, int id);   // 0x426310 (as vehicleOrders.h)
+   void  aimAt(SimObject *obj, int a, float v);   // 0x42659c (as vehicleOrders.h)
+   void  sub_4265e4(int id, float v);   // 0x4265e4
+   void  sub_426628(int id, Point3F *offset, int x);   // 0x426628
+   void  moveToPoint(Point3F *p, int unk);   // 0x426658 (as vehicleOrders.h)
+   void  goTo(void *spot, int speed, int when);   // 0x4266b4 (vehicleOrders.h: void *spot; really a Point3F *)
+};
+#endif

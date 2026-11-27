@@ -1,0 +1,53 @@
+@@ old
+   if (ownsInstance && instance)
+      delete instance;
+   instance = 0;
+   ownsInstance = false;
+   shapeName[0] = 0;
+   if (name && *name)
+   {
+      strcpy(shapeName, name);
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+         rsShape = rm->load(name, true);
+@@ a
+   if (ownsInstance && instance)
+      delete instance;
+   instance = 0;
+   ownsInstance = false;
+   shapeName[0] = 0;
+   if (name && *name)
+   {
+      strcpy(shapeName, name);
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+         rsShape = rm->load(name, true);
+@@ b
+   if (ownsInstance && instance)
+      delete instance;
+   instance = 0;
+   ownsInstance = false;
+   shapeName[0] = 0;
+   if (name && *name)
+   {
+      strcpy(shapeName, name);
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm != 0)
+      {
+         rsShape = rm->load(name, true);
+@@ c
+   if (ownsInstance && instance)
+      delete instance;
+   instance = 0;
+   ownsInstance = false;
+   shapeName[0] = 0;
+   if (name && *name)
+   {
+      char *dst = shapeName;
+      strcpy(dst, name);
+      ResourceManager *rm = SimResource::get(manager);
+      if (rm)
+      {
+         rsShape = rm->load(name, true);
