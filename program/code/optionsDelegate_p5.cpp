@@ -33,7 +33,7 @@ Int32 OptionsDelegate::onDialogPop(Control *dialogGui, Int32 message)
          if (!isalnum(*p) && *p != '.' && *p != '-' && *p != '_')
             return 0;
       }
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
       if (Console->getBoolVariable("$IRCMsg::Editing", false) == true)
          list->deleteSelected();
       list->addServer(Console->getVariable("$IRCMsg::EditServer"), Console->getVariable("$IRCMsg::EditPort"));

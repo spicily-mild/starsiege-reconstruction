@@ -99,12 +99,19 @@ public:
 };
 };
 
-struct ServerList_g
+// was ServerList_g (stand-in, 2026-11-27c): the real class is SimGui::GuiIRCServerFancyList (recon/include/fearGuiIRCHelpControl_p.h; sources.py
+// GuiIRCServerFancyList). Declared here as a member view under the real mangled names, as GuiTextList above: the real header pulls in simAction.h
+// (its ".sae" literal would shift this light header's _DATA).
+namespace SimGui
 {
-   struct Entry { char *name; char *port; };
+struct ServerEntry { char *name; char *port; };
+class GuiIRCServerFancyList
+{
+public:
    void addServer(const char *name, const char *port);   // 0x4c32a8
    void selectServer(const char *name);    // 0x4c33e8
    void deleteSelected();                  // 0x4c36b0
+};
 };
 struct ActionMapRec_g { int id; char *name; };
 struct ActionMapList_g                      // a Vector<ActionMapRec_g *> of retail's layout (count at +0, array pointer at +0xc), 16 B

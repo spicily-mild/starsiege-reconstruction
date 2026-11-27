@@ -28,6 +28,7 @@
 #include "gwDeviceManager.h"
 #include "gwCanvas.h"
 #include "ircClient.h"
+#include "fearGuiIRCHelpControl_p.h"   // SimGui::GuiIRCServerFancyList (was the stand-in ServerList_g)
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -81,19 +82,9 @@ struct EditCtrl_g                           // text edit control: +0x454 is the 
    char pad[0x454];
    int tagCopy;
 };
-struct ServerList_g                         // SimGui::GuiIRCServerFancyList (RTTI 0x4c38c8): the IRC server list of the options screen
-{
-   struct Entry { char *name; char *port; };
-   void clear();                           // 0x4c31a8
-   void addServer(const char *name, const char *port);   // 0x4c32a8
-   void selectServer(const char *name);    // 0x4c33e8
-   Entry *getSelected();                   // 0x4c3430
-   int getSelectedIndex();                 // 0x4c3450
-   void setSelectedIndex(int i);           // 0x4c3458
-   Entry *getEntry(int i);                 // 0x4c347c
-   int getCount();                         // 0x4c36a8
-   void deleteSelected();                  // 0x4c36b0
-};
+// was ServerList_g (stand-in, 2026-11-27c): the real class is SimGui::GuiIRCServerFancyList (RTTI, vtable 0x6ce580; recon/include/
+// fearGuiIRCHelpControl_p.h, sources.py GuiIRCServerFancyList: declared there only; Entry -> SimGui::ServerEntry, clear -> clearServers,
+// setSelectedIndex -> selectRow, getEntry -> getServer; irchelpcontr report 2026-11-27c Request 1).
 
 class OptionsDelegate : public Delegate
 {

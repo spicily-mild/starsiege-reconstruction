@@ -274,8 +274,8 @@ DWORD OptionsDelegate::onMessage(SimObject *sender, DWORD msg)
       return 1;
    case 0x2316a:      // IRC server list: selection changed
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
-      ServerList_g::Entry *entry = list->getSelected();
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::ServerEntry *entry = list->getSelected();
       if (entry)
       {
          ActiveCtrl *editButton = (ActiveCtrl *) canvas->getContentControl()->findControlWithTag(0x23170);
@@ -297,8 +297,8 @@ DWORD OptionsDelegate::onMessage(SimObject *sender, DWORD msg)
    }
    case 0x23170:      // IRC server list: edit
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
-      ServerList_g::Entry *entry = list->getSelected();
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::ServerEntry *entry = list->getSelected();
       if (entry)
       {
          char cmd[256];
@@ -312,7 +312,7 @@ DWORD OptionsDelegate::onMessage(SimObject *sender, DWORD msg)
    }
    case 0x2316b:      // IRC server list: add
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
       if (list->getCount() < 11)
       {
          char cmd[256];
@@ -331,12 +331,12 @@ DWORD OptionsDelegate::onMessage(SimObject *sender, DWORD msg)
    }
    case 0x23171:      // IRC server list: delete
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
       int entryIndex = list->getSelectedIndex();
       list->deleteSelected();
-      list->setSelectedIndex(entryIndex);
+      list->selectRow(entryIndex);
       if (list->getSelectedIndex() == -1)
-         list->setSelectedIndex(entryIndex - 1);
+         list->selectRow(entryIndex - 1);
       break;
    }
    }
@@ -461,8 +461,8 @@ void OptionsDelegate::loadTextFields()
    edit->tagCopy = 0x23169;
    if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
-      list->clear();
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      list->clearServers();
       list->addServer(SimTagDictionary::getString(manager, 0x20017), SimTagDictionary::getString(manager, 0x20018));
       const char *server;
       const char *port;
@@ -521,8 +521,8 @@ bool OptionsDelegate::saveTextFields()
    IRCClient *irc = (IRCClient *) lookupObject(manager, 0x2e);
    if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
    {
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
-      ServerList_g::Entry *entry;
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::ServerEntry *entry;
       if ((entry = list->getSelected()) != 0)
       {
          if (stricmp(Console->getVariable("$IRC::Server"), entry->name) || Console->getIntVariable("$IRC::ServerPort", 0) != atoi(entry->port))
@@ -533,7 +533,7 @@ bool OptionsDelegate::saveTextFields()
          }
          for (int i = 1; i < 10; i++)
          {
-            if ((entry = list->getEntry(i - 1)) != 0)
+            if ((entry = list->getServer(i - 1)) != 0)
             {
                sprintf(buf, "$IRC::Server%d", i);
                Console->setVariable(buf, entry->name);
@@ -735,7 +735,7 @@ void OptionsDelegate::load3DCards()
    int i;
    Control *combo = canvas->getContentControl()->findControlWithTag(0x1ff52);
    TextList_g *list = ((SimGui::GuiComboBox *) combo)->getArrayCtrl();
-   list->clear();
+   list->clearServers();
    i = 1;
    sprintf(buf, "$Hardware::3D::Type%d", i);
    const char *name = Console->getVariable(buf);
@@ -846,7 +846,7 @@ Int32 OptionsDelegate::onDialogPop(Control *dialogGui, Int32 message)
          if (!isalnum(*p) && *p != '.' && *p != '-' && *p != '_')
             return 0;
       }
-      ServerList_g *list = (ServerList_g *) canvas->getContentControl()->findControlWithTag(0x2316a);
+      SimGui::GuiIRCServerFancyList *list = (SimGui::GuiIRCServerFancyList *) canvas->getContentControl()->findControlWithTag(0x2316a);
       if (Console->getBoolVariable("$IRCMsg::Editing", false) == true)
          list->deleteSelected();
       list->addServer(Console->getVariable("$IRCMsg::EditServer"), Console->getVariable("$IRCMsg::EditPort"));
