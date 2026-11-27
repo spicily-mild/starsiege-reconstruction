@@ -5189,3 +5189,15 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ctor). Method names (applyValue, loadBitmaps, setCurVal, onKeyLine, onMousePage, getThumbPos, setRange, ...) and the called-by-address
   0x55aa48 getRedbookObj / 0x55ad1c updateShellMusicVolume are GUESSES (0.4-0.6; report recon/notes/reports/gslider_2026-11-26.md).
   applyValue casts to SimCanvas and OpenGL::Surface (RTTI descriptors; GWCanvas/GFXCDSSurface passed funcdiff but failed the relink by 5 B).
+- (72nd, queue note) class_queue's "ShellOpenPlugin" run 0x403710-0x404968 is not a ShellOpenPlugin file (that class is Tribes
+  darkstar/SimObjects/Code/shellOpenPlugin.cpp): the range is ~40 inline SimConsolePlugin-derived destructors (40/84/88 B pairs) and
+  type-descriptor blocks (end hints 0x403f0c, 0x404190, 0x404374, 0x404460) of the main-program file(s) before SimCameraOrbit 0x40454c;
+  brief work/briefs/ShellOpenPlugin.md (61 KB, 111 functions). Work it with the ESMain/main.cpp tail (CUT SHORT? flag), not as a class run.
+- (72nd) gcell run started: GuiCellList (~0x4e7134-0x4e7918) and GuiBmpList (0x4e7920-0x4e80bc); 0x4e80bc on is GuiCompList (vehicle lab).
+- (72nd, cheap, multiplier) WORK_PACKAGES 4a "funcdiff hides a wrong dynamic_cast target" done: funcdiff.py checks every fixup to an
+  `@$xt$` descriptor against the retail dword at the paired instruction (RTTI tpid via xt_pins.py, targets via obj_externs.fixups) and
+  prints `XT-MISMATCH` (any mode, also when otherwise identical). Gate scripts/probes/xt_sweep.py: 111 swapped objects, 224 functions,
+  800 references, 0 false alarms; positive: guiSlider applyValue as GWCanvas -> XT-MISMATCH (retail SimCanvas 0x47a948). matcher.md
+  verdict rule says so. Not yet in port_file.py / accept_run.py (a follow-up if a run is bitten again). Seen on the way: funcdiff shows
+  `mov dword ptr [0], 0x3f800000` vs `[0x6f52d0]` as a difference in applyValue (a disp+imm fixup on one instruction, 98.5% for a
+  function accept_run reads 100%): a normalisation gap, not code.

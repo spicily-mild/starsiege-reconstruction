@@ -241,6 +241,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `tribes_sibling_sweep.py`: Probe (2026-11-23): which Tribes source files that are NOT in the relink have relatives in retail 1.000 code that is still unstarted? The other direction of scripts/tribes_relatives.py (that one starts from a class run). [venv]
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
+- `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 
 ## tools/ (toolchain wrappers and checks)
 - `backup_repos.sh`: Back up the committed history of both repos (this one and the private recon/) as git bundles outside the WSL disk image.

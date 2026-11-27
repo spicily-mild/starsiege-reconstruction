@@ -12,7 +12,12 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   --slots  no diff: the table of stack slots, compiled vs retail, taken from the instructions that are equal under -s.
            One row per compiled slot with the retail slot(s) it pairs with: read the order of the 1999 locals from it
            (Borland gives slots in declaration order; a slot that moves by 4 or 12 marks where a local was added or
-           swapped). `!` marks a compiled slot that pairs with more than one retail slot."""
+           swapped). `!` marks a compiled slot that pairs with more than one retail slot.
+  Always (2026-11-26): each fixup to a type descriptor `@$xt$` (dynamic_cast, typeid) is checked against the retail dword:
+  `XT-MISMATCH` = a wrong cast target that normalisation would hide (it reads EXACT and fails the relink).
+  Gate (2026-11-26, round 1, scripts/probes/xt_sweep.py): every swapped file, 224 functions, 800 descriptor references, 0 false
+  alarms (2 references inside a hunk not checked); guiSlider applyValue cast to GWCanvas (the gslider run's first, relink-failing
+  guess): XT-MISMATCH at the same 98.5% similarity, 1 of 1. port_file.py and accept_run.py do not run it yet."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -116,6 +121,40 @@ A, B = dis(cb, 0, mask, raw), dis(ret, addr)
 na, nb = [norm(*t[1:4]) for t in A], [norm(*t[1:4]) for t in B]
 sm = difflib.SequenceMatcher(None, na, nb, autojunk=False)
 print('%s  compiled %d B (%d insns) | retail %x, %d B (%d insns)  similarity %.1f%%' % (nm, len(cb), len(A), addr, len(ret), len(B), 100 * sm.ratio()))
+
+def xt_check():
+    """Type-descriptor targets (WORK_PACKAGES 4a multiplier, 2026-11-23 item; written 2026-11-26): the normalisation above hides
+    which class a dynamic_cast or typeid pushes, so a wrong cast target reads EXACT and fails only the relink. For every fixup of
+    this function to an `@$xt$` descriptor, the class's RTTI tpid must be the dword retail holds at the paired instruction."""
+    try:
+        import obj_externs, xt_pins
+    except Exception as e: return ['xt check: not run (%s)' % e]
+    if sum(1 for v in names.values() if v == '_TEXT') != 1: return ['xt check: not run (more than one _TEXT segment)']
+    sites = [(o - off, n, add) for sg, o, rel, kind, n, add in obj_externs.fixups(obj)
+             if sg == '_TEXT' and off <= o < end and n.startswith('@$xt$')]
+    if not sites: return []
+    pair = {}
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == 'equal':
+            for k in range(i2 - i1): pair[i1 + k] = j1 + k
+    starts = [t[0] for t in A]
+    out, bad = [], 0
+    for s_, n, add in sites:
+        i = max(k for k, a0 in enumerate(starts) if a0 <= s_)
+        cls = xt_pins.demangle(n); want = xt_pins.tp.get(cls) if cls else None
+        if i not in pair: out.append('xt   %-40s at +%#x: instruction not paired with retail (in a hunk)' % (cls or n, s_)); continue
+        rofs = B[pair[i]][0] - addr + (s_ - A[i][0])
+        got = int.from_bytes(ret[rofs:rofs + 4], 'little') - add
+        if want is None:
+            out.append('xt   %-40s at +%#x: UNMAPPED name, retail pushes %#x' % (n, s_, got)); continue
+        if got != want:
+            bad += 1
+            rc = [k for k, v in xt_pins.tp.items() if v == got]
+            out.append('XT-MISMATCH %s at +%#x: compiled %s (tpid %#x), retail %#x = %s' % (n, s_, cls, want, got, rc[0] if rc else '?'))
+    out.append('xt check: %d type-descriptor reference(s), %d differ' % (len(sites), bad))
+    return out
+_xt = xt_check()
+for l_ in _xt: print(l_)
 if slots:
     import collections
     pair = collections.OrderedDict()

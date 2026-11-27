@@ -36,7 +36,8 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
 - **Helper scripts and notes go under `recon/program/tools_<name>/`**, never `/tmp` or `work/` (not backed up).
 - **Verdicts:** EXACT is what `port_file.py` prints. `functional` only when `funcdiff.py OBJ SYM ADDR -S` prints
   `identical after normalisation`; anything else is DIFF with its first difference. funcdiff normalises call targets: check
-  callee names against retail, only the relink catches a wrong callee.
+  callee names against retail, only the relink catches a wrong callee. A dynamic_cast/typeid target is checked: an
+  `XT-MISMATCH` line in funcdiff's output (any mode) is a wrong cast class even when the rest reads EXACT; fix it first.
 - **Parts:** a constructor emits the class vtable and thunks: keep it out of a part unless its whole class matches (C30).
   Template instances (Vector<T> groups) sit at the end of a 1999 file and pull a part's range to them. A part's literals must end
   on a dword. A file that includes `console.h` emits `Vector<const char*>` communals: say so, the lead pins them.
