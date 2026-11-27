@@ -6,15 +6,15 @@ Records: `tables/workarounds.csv`, `tables/placeholder_names.csv`. Nothing in pr
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 803 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 01:44, 804 swapped files): PASS, identical outside .reloc
-- from source: 804 files: 1588669 B = 57.26% of game code, 222153 B = 53.04% of game data from source
-- status table: functions: functional 68, lib 701, matching 9147, unstarted 5011
-- status table: BYTES matching: 1589780 of 2774280 reconstructable (57.304%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 814 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 03:07, 815 swapped files): PASS, identical outside .reloc
+- from source: 815 files: 1605146 B = 57.86% of game code, 222461 B = 53.11% of game data from source
+- status table: functions: functional 68, lib 701, matching 9223, unstarted 4936
+- status table: BYTES matching: 1606268 of 2774280 reconstructable (57.899%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 213 functions, 58676 B; twins (same shape) 40 functions, 2065 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 213 functions, 58676 B; twins (same shape) 36 functions, 1942 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 166, same order as retail: 162
+- reloc pages fully inside recon files 168, same order as retail: 164
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 in progress.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.

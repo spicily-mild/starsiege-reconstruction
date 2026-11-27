@@ -108,3 +108,7 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-26 (lab R-033 (a), `from_lab/r033/README.md`, run `_flyer1000_auto_2`): a retail 1.000 dedicated server exited with
   0xC0000005 when the client pressed JOIN GAME a second time with a Banshee `.veh` (computer 801, weapons 10, 11); once in three runs of
   the same file, cause not looked at. A player Flyer is a path no shipped script reaches, so it may hold untested code.
+- 2026-11-27 (class run inputconfigp, `recon/notes/reports/inputconfigp_2026-11-27.md`; destructor checked in the retail Ghidra export):
+  `Database::~Database` 0x40f188 walks and frees only the chain at +0x4c, the first of the 256 hash buckets (`Entry *table[256]`, object
+  size 0x44c by the run's layout); entries left in the other 255 buckets at destruction are not freed. Whether anything is left there
+  at that time (`Database::release` 0x40f2cc may empty it first) was not looked at.

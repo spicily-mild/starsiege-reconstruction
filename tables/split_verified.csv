@@ -20,6 +20,9 @@ recon/program/code/simCameraEasy_p4.cpp,simCameraEasy_p4.obj,0x409e84,0x40a1cc,,
 recon/program/code/simCameraEasy_p5.cpp,simCameraEasy_p5.obj,0x40b26c,0x40b41c,,,1
 recon/program/code/simCameraEasy_p6.cpp,simCameraEasy_p6.obj,0x40b4c4,0x40b570,,,1
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
+recon/program/code/inputConfigPlugin_p2.cpp,inputConfigPlugin_p2.obj,0x40e5ac,0x40e630,,,1
+recon/program/code/inputConfigPlugin_p3.cpp,inputConfigPlugin_p3.obj,0x40eabc,0x40eb40,,,2
+recon/program/code/inputConfigPlugin_p1.cpp,inputConfigPlugin_p1.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
 recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,0x419cf8,,,1
@@ -210,7 +213,10 @@ recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
 recon/program/code/simCameraFly_p5.cpp,simCameraFly_p5.obj,0x48d1c0,0x48d238,,,1
 recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3
 recon/program/code/simCameraWaypoint_p2.cpp,simCameraWaypoint_p2.obj,0x48ef14,0x48f388,0x6c74a4,0x6c7538,1
-recon/twins/int/code/ESBeam2_493170.cpp,ESBeam2_493170.obj,0x493170,0x493194,,,1
+recon/program/code/esBeamRenderImage_p1.cpp,esBeamRenderImage_p1.obj,0x491504,0x4916c0,,,1
+recon/program/code/esBeamRenderImage_p2.cpp,esBeamRenderImage_p2.obj,0x4929c4,0x492cf8,,,1
+recon/program/code/esBeamRenderImage_p3.cpp,esBeamRenderImage_p3.obj,0x493170,0x49328c,,,1
+recon/program/code/esBeamRenderImage_p4.cpp,esBeamRenderImage_p4.obj,0x493360,0x4933c8,,,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1
 recon/program/code/Weapon_p4.cpp,Weapon_p4.obj,0x495520,0x49557c,,,1
 recon/program/code/Weapon_p5.cpp,Weapon_p5.obj,0x495684,0x495794,,,1
@@ -361,7 +367,11 @@ recon/program/code/guiServerInfo_p2.cpp,guiServerInfo_p2.obj,0x4fb21c,0x4fc318,0
 recon/program/code/guiScoreList.cpp,guiScoreList.obj,0x4fe114,0x4ff88c,0x6dab80,0x6db098,2
 recon/twins/int/code/GuiHiddenButton_50050c.cpp,GuiHiddenButton_50050c.obj,0x50050c,0x500570,,,1
 recon/twins/int/code/PaletteCtrl_501068.cpp,PaletteCtrl_501068.obj,0x501068,0x5010b8,,,1
+recon/program/code/simGuiScanxEntry_p1.cpp,simGuiScanxEntry_p1.obj,0x5012e4,0x501638,,,1
+recon/program/code/simGuiScanxEntry_p2.cpp,simGuiScanxEntry_p2.obj,0x5016f0,0x501814,,,1
+recon/program/code/simGuiScanxEntry_p3.cpp,simGuiScanxEntry_p3.obj,0x501aec,0x501ca0,,,1
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp,GuiScanxEntry_501ca0.obj,0x501ca0,0x501cf0,,,1
+recon/program/code/simGuiVehIcon_p1.cpp,simGuiVehIcon_p1.obj,0x502db0,0x50367c,0x6db640,0x6db674,1
 recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0x6db87c,0x6dbc34,5
 recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
 recon/program/code/guiActionList_p3.cpp,guiActionList_p3.obj,0x505f30,0x506094,,,1
@@ -642,6 +652,7 @@ recon/interior/code/itrgeometry.cpp,itrgeometry.obj,0x5f4c84,0x5f64f0,0x6fffa8,0
 recon/interior/code/itrinstance.cpp,itrinstance.obj,0x5f64f0,0x5fb174,0x6ffff8,0x7000d4,7
 recon/interior/code/itrlighting.cpp,itrlighting.obj,0x5fb174,0x5fcdb8,0x7000d4,0x700184,6
 recon/interior/code/itrrender.cpp,itrrender.obj,0x5fcdb8,0x5fe430,0x700184,0x700188,1
+recon/interior/code/itrcollision.cpp,itrcollision.obj,0x5fe430,0x600954,,,1
 recon/interior/code/itrmetrics.cpp,itrmetrics.obj,0x600954,0x6009a4,,,1
 recon/interior/code/itrbit.cpp,itrbit.obj,0x6009a4,0x600c38,,,1
 recon/interior/code/itrshape.cpp,itrshape.obj,0x600c38,0x601658,0x700198,0x700294,3

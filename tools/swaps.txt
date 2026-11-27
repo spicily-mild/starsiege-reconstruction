@@ -340,7 +340,6 @@ recon/twins/int/code/J11B4f2838_4f2838.cpp 4f2838
 recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
 # retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
-recon/twins/int/code/ESBeam2_493170.cpp 493170
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp 4dd3b8
 recon/twins/int/code/SimVolumetric_g_660584.cpp 660584
 recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
@@ -822,3 +821,15 @@ recon/program/code/missionBrief_p1.cpp 5528b8 6e8448
 recon/program/code/SaveGameRest_p2a.cpp 556c94
 recon/program/code/SaveGameRest_p2b.cpp 556d10 6e8980
 recon/program/code/SaveGameRest_p3.cpp 557230
+recon/interior/code/itrcollision.cpp 5fe430
+recon/program/code/inputConfigPlugin_p1.cpp 40f14c 6b5840
+recon/program/code/inputConfigPlugin_p2.cpp 40e5ac
+recon/program/code/inputConfigPlugin_p3.cpp 40eabc
+recon/program/code/simGuiScanxEntry_p1.cpp 5012e4
+recon/program/code/simGuiScanxEntry_p2.cpp 5016f0
+recon/program/code/simGuiScanxEntry_p3.cpp 501aec
+recon/program/code/esBeamRenderImage_p1.cpp 491504
+recon/program/code/esBeamRenderImage_p2.cpp 4929c4
+recon/program/code/esBeamRenderImage_p3.cpp 493170
+recon/program/code/esBeamRenderImage_p4.cpp 493360
+recon/program/code/simGuiVehIcon_p1.cpp 502db0 6db643

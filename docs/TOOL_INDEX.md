@@ -213,6 +213,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
+- `lib_extern_check.py`: Probe (2026-11-27): externals of swapped objects that reach library code under a name the passing relink does not hold there.
 - `makefile_holes.py`: Probe (2026-11-27): Tribes files that retail holds but no list shows, found by the Tribes makefiles' object order.
 - `mis_field_coverage.py`: Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/trigger/groups) vs kept as hex.
 - `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner

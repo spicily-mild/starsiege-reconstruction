@@ -72,7 +72,6 @@ addr,size,source,file,symbol
 0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
 0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup
-0x4933b0,22,twin,left2,ESBeam::processQuery
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4aed78,58,recon,fearPlugin,@ESBasePlugin@$bctr$qqrv
 0x4be084,45,twin,job10,J10K4be084::J10K4be084
@@ -110,9 +109,6 @@ addr,size,source,file,symbol
 0x500820,19,twin,job05,Canvas::editResized
 0x500834,63,twin,left1,TextWrap::setFont
 0x500874,19,twin,job05,Canvas::resize
-0x501460,19,twin,job04,Canvas::editResized
-0x501474,63,twin,left1,TextWrap::setFont
-0x5014b4,19,twin,job04,Canvas::resize
 0x503780,51,twin,job10,J10A503780::J10A503780
 0x507f20,63,twin,left2,ProgressCtrl::ProgressCtrl
 0x50b36c,29,twin,job08,BitmapCtrl_g::onAdd

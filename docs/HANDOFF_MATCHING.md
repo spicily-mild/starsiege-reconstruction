@@ -163,6 +163,18 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     not ours. Sign: a few bytes outside .reloc in an unswapped block, at `call` operands. Fix: compare the class's retail vtable with its
     base's slot by slot (rtti_classes_retail.csv gives both) and declare every overridden slot (here read, write, inspectRead,
     inspectWrite, onRender, getHeight).
+22. **A library function called under its other name pulls a module retail does not hold** (2026-11-27, SaveGameRest_p1). The part
+    called `mkdir("savedGames")`; retail's call (0x555cf2) goes to 0x6ac3d0, CW32MT.LIB module MKDIR.C, public `__mkdir`, the C name
+    `_mkdir` (BC5 `DIR.H` declares both; `mkdir`, public `_mkdir`, is a separate 8-byte stub module). A call target is a fixup, so every
+    per-function tool said EXACT and the placement check passed; the linker then took the stub from the library and the library tail
+    from 0x6ac838 lay 8 B late. Sign: `relink_triage.py` lists swapped files "differing" by 1-15 bytes that are all call operands, 8 B
+    (or another small constant) off, with targets above 0x6a6684 (RTL code) or 0x6b301c (import thunks); "0 steps" in text, data and
+    bss anchors. It is NOT a data shift, though the operands look like data addresses (they are rel32 displacements: add the site).
+    Find it: compare the publics of `$SS_WORK/relink/x.map` with `work/retail_relink/x.map` above 0x6a6684 (the first shifted name;
+    the public only the failing map holds just before it). Before a relink: `.venv/bin/python -I scripts/probes/lib_extern_check.py
+    --obj OBJ _TEXT=ADDR [_DATA=ADDR]` (or an `all.swaps`): it flags an external that reaches RTL code under a name the passing relink
+    does not hold there. Other pairs of this kind in the Borland headers: `rmdir/_rmdir`, `chdir/_chdir`, `getcwd/_getcwd`,
+    `unlink/_unlink`, `access/_access`, `open/_open`, `strdup/_strdup`, `stricmp/_stricmp` (not measured: each is a candidate only).
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
 `recon/` exists as its own local git repo (no remote).

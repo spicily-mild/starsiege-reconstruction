@@ -136,6 +136,8 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
      call; it merges only parts that read 100% with no UNRESOLVED-AFTER-SWAP, drops a swapped twin line that an added part covers
      and prints it as TWIN COVERED, and does not put back a line the list lost since the agents copied it: NOT RE-ADDED). Read the log.
   2. The lead's own lines, and requests from the reports that need a pin or a header change, one at a time.
+  2a. `.venv/bin/python -I scripts/probes/lib_extern_check.py` (after `recon_build_all.py`, or per run: `work/NAME/all.swaps`): half a
+     second for every object; a FLAG is a library function called under a name retail does not link (trap 22) and fails the relink.
   3. ONE `tools/check_state --full`. On a failure `relink_triage.py`, then `swap_bisect.py` over the new lines; park or drop the offender.
   4. `accept_run.py --post NAME NAME ...` ONCE (three minutes; everything it does is project-wide, so one call serves the wave;
      BEFORE committing recon/: it harvests names only from uncommitted files; after a commit run `names_from_recon.py` on the files).
@@ -146,6 +148,9 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
      (`SS_WORK=work/NAMEtest SS_SWAPS=work/NAMEtest/swaps.txt`), leaving out first the part whose data starts mid-dword.
 - **An agent's "the failure is probably not my parts" is a claim, not a result** (2026-11-27): the savegame agent said so; the lead's
   test showed its part SaveGameRest_p1 was the cause (with it M4+ fails, data of other files 8 B late; without it ALL CHECKS PASSED).
+  The cause, found the session after from the two `x.map` files in ten requests: `mkdir` for `_mkdir` pulled an 8-byte library stub
+  (HANDOFF_MATCHING trap 22); the "data addresses 8 B late" were call displacements into the library tail, and the mid-dword data
+  was innocent. A failed run's folder (`work/NAME`: all.swaps, prep.log, relink/x.map) is evidence: read it before testing again.
   A run reported as unproven "for the lead: delinker" gets ONE relink of its lines in its own `SS_WORK` and a look at the VERDICT
   line and `x.map` before it is queued as a toolchain job (netstats, 2026-11-26: trap 17's segment form, in after a ten-request fix).
 - Older lessons that still hold: a dynamic_cast target copied from a byte-identical twin may be wrong (waitRoomDelegate_p4: GuiTabCtrl,

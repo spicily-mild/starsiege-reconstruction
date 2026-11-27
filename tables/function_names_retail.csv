@@ -358,7 +358,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x40f4b4,20,,,,0x411318,callee of 0x411380 [same-size],
 0x40f4c8,84,DatabasePlugin::init,carried:vtable-sibling,75,0x41132c,vtable DatabasePlugin#3 [same-strings],DatabasePlugin#3
 0x40f51c,208,DatabasePlugin::consoleCallback,carried:vtable-sibling,75,0x411380,vtable DatabasePlugin#0 [same-strings],DatabasePlugin#0
-0x40f5ec,328,,,,,,
+0x40f5ec,84,,,,,,
+0x40f640,244,,start:status,,,,
 0x40f734,48,,,,,,
 0x40f764,176,,,,,,
 0x40f814,56,,start:status,,,,
@@ -4926,7 +4927,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5033c0,136,SimGui::GuiVehIcon::inspectWrite,carried:vtable-override,80,0x507b14,gap [size 136/136],SimGui::GuiVehIcon#12
 0x503448,252,SimGui::GuiVehIcon::write,carried:vtable-override,80,0x507b9c,gap [size 252/252],SimGui::GuiVehIcon#1
 0x503544,24,,,,0x507c98,callee of 0x508564 [same-size],
-0x50355c,48,,,,,,
+0x50355c,24,,,,,,
+0x503574,0,,start:extra,,,,
 0x50358c,240,,,,,,SimGui::GuiVehIcon#0
 0x50367c,260,,start:status,,,,
 0x503780,52,,,,,,
@@ -10713,7 +10715,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5ff9d8,344,,,,,,
 0x5ffb30,516,,,,,,
 0x5ffd34,524,,,,,,
-0x5fff40,1464,,start:status,,,,
+0x5fff40,1124,,start:status,,,,
+0x6003a4,0,,start:extra,,,,
 0x6004f8,24,,,,,,
 0x600510,72,,,,,,
 0x600558,48,,,,0x61fdf4,callee of 0x61dd04 [same-size],
