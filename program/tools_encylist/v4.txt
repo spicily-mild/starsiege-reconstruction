@@ -1,0 +1,31 @@
+@@ old
+         int right = offset.x + extent.x + 1;
+         RectI box(offset.x, offset.y + rowTop - position.y, right, offset.y + rowBottom - position.y + 1);
+         if (numShown - 1 == index)
+            box.lowerR.y--;
+         drawRowBox(sfc, box);
+         Point2I pt(offset.x + 8, offset.y + rowTop - position.y + 4);
+         EncyclopediaEntry *entry = encyclopedia[index];
+         char line[256];
+         pt.y += 2;
+@@ decl
+         Point2I pt;
+         char line[256];
+         RectI box(offset.x, offset.y + rowTop - position.y, offset.x + extent.x + 1, offset.y + rowBottom - position.y + 1);
+         RectI sel;
+         if (numShown - 1 == index)
+            box.lowerR.y--;
+         drawRowBox(sfc, box);
+         pt.set(offset.x + 8, offset.y + rowTop - position.y + 4);
+         EncyclopediaEntry *entry = encyclopedia[index];
+         pt.y += 2;
+@@ decl2
+         Point2I pt(offset.x + 8, offset.y + rowTop - position.y + 4);
+         char line[256];
+         RectI box(offset.x, offset.y + rowTop - position.y, offset.x + extent.x + 1, offset.y + rowBottom - position.y + 1);
+         RectI sel;
+         if (numShown - 1 == index)
+            box.lowerR.y--;
+         drawRowBox(sfc, box);
+         EncyclopediaEntry *entry = encyclopedia[index];
+         pt.y += 2;

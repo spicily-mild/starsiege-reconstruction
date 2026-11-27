@@ -1,0 +1,13 @@
+start _SimGui_GuiEncyList_onRender_qqrp10GFXSu_0x508104: exact False, same size False, -S 85.6%, raw 51.5%
+round 1: 33 candidates
+  better: swap_cmp  exact False same size False -S 86.6 raw 50.6
+round 2: 100 candidates
+  better: swap_cmp+hoist_decl  exact False same size False -S 86.6 raw 53.8
+  better: swap_cmp+hoist_decl  exact False same size False -S 86.6 raw 55.1
+  better: swap_cmp+name_cond  exact False same size False -S 86.7 raw 69.1
+  better: swap_cmp+name_cond  exact False same size False -S 86.7 raw 69.5
+  better: name_cond+name_cond  exact False same size False -S 86.8 raw 71.6
+round 3: 110 candidates
+  better: name_cond+name_cond+swap_cmp  exact False same size False -S 87.2 raw 71.1
+  better: name_cond+name_cond+name_cond  exact False same size True -S 85.8 raw 70.7
+best: name_cond+name_cond+name_cond -> exact False same size True -S 85.8 raw 70.7 (start -S 85.6 raw 51.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiEncyList_onRender_qqrp10GFXSu_0x508104/best.cpp.txt

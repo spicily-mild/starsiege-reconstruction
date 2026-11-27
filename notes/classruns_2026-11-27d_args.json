@@ -1,0 +1,55 @@
+{
+ "date": "2026-11-27d",
+ "items": [
+  {
+   "name": "beam2",
+   "what": "PASS 2 of the classes ESBeamRenderImage, ESBeam and their file (pass 1: beamrenderim 2026-11-27, parts p1-p4 swapped)",
+   "range": "0x4909f8-0x494248",
+   "limits": "0x49045c-0x4943d0",
+   "brief": "work/briefs/ESBeamRenderImage.md",
+   "header": "esBeamRenderImage_p.h",
+   "stem": "esBeamRenderImage",
+   "facts": "Pass 2: read recon/notes/reports/beamrenderim_2026-11-27.md FIRST. Swapped already (never edit; your new parts take the numbers p5 and up): recon/program/code/esBeamRenderImage_p1.cpp 0x491504, _p2 0x4929c4, _p3 0x493170, _p4 0x493360; header recon/include/esBeamRenderImage_p.h exists (include it, request changes; a new private header beside your source is allowed). Left by pass 1: render 0x4909f8 (the largest), ctors/dtor 0x4913a8-0x4914ac, 0x4916c0, 0x491d64, 0x49234c, 0x492364, 0x492cf8, 0x492f58, 0x4933c8, pack/unpackUpdate, tail 0x493fe8-0x494248; onMessageEvent 0x49328c is at its stop rule (register): do not retry it. Tribes relative (not this file): tribes/program/code/projLaser.cpp LaserProjectile::BeamRenderImage::render (line 586), tribes/program/code/projTargetLaser.cpp. Nearest swapped file before your limits: recon/program/code/simCameraWaypoint_p2.cpp 0x48ef14-0x48f388; after them: recon/program/code/Weapon_p3.cpp 0x495328."
+  },
+  {
+   "name": "aiman2",
+   "what": "PASS 2 of the AI pilot maneuver file (65 functions, no RTTI class of its own; pass 1: aiman 2026-11-27, parts p1-p9 swapped)",
+   "range": "0x425a84-0x42d904",
+   "limits": "0x425a84-0x42ed88",
+   "brief": "work/briefs/AI pilot maneuver file (was labelled Redbook).md",
+   "header": "aiManeuver_p.h",
+   "stem": "aiManeuver",
+   "facts": "Pass 2: read recon/notes/reports/aiman_2026-11-27.md FIRST. Swapped already (never edit; new parts take p10 and up): recon/program/code/aiManeuver_p1.cpp..aiManeuver_p9.cpp (0x425db4, 0x4260cc, 0x4262a4, 0x42659c, 0x429478, 0x42a4b4, 0x42af78, 0x42b44c, 0x42d834); header recon/include/aiManeuver_p.h exists (include it; request changes). Left by pass 1 (44 functions): float steering helpers 0x426710-0x42923c, state machines 0x42a890-0x42d16c, event creators 0x42923c/0x429e54, setManeuver 0x425f7c, maneuverName 0x42d078. Aim for proven partial files of contiguous exact runs; the smaller helpers first. 0x422974-0x425450 is the PlayerManager.cpp tail (not yours). Precedent for AI code: the Vehicle file B tail 0x47c498-0x47f128 (tables/class_runs.csv row veh2). sources.py on every guessed name (Tribes AI, the June 1999 debug build: scripts/probes/msvc1999_check.py)."
+  },
+  {
+   "name": "squadctrl",
+   "what": "the class SimGui::GuiSquadController and its file",
+   "range": "0x503780-0x5042a0",
+   "limits": "0x50367c-0x5042a0",
+   "brief": "work/briefs/SimGui_GuiSquadController.md",
+   "header": "guiSquadController_p.h",
+   "stem": "simGuiSquadController",
+   "facts": "The vehicon run (recon/notes/reports/vehicon_2026-11-27.md) left the static initialiser 0x50367c and the whole GuiSquadController file 0x50368c-0x5042a0 (helper set, ctor 0x503780 = twin job10 J10A503780: copy it from recon/twins, check its calls with scripts/twin_calls.py). The brief's 'at least' reaches 0x504784 but recon/program/code/guiActionList_p1.cpp is swapped from 0x5042a0 (not yours): your file ends at or before 0x5042a0. Nearest swapped file before: recon/program/code/simGuiVehIcon_p1.cpp 0x502db0-0x50367c (not yours). Tribes check: no Tribes file or fork class of this name."
+  },
+  {
+   "name": "missionbr2",
+   "what": "the rest of the missionBrief file after missionBrief_p1 (0x552f78-0x553650)",
+   "range": "0x552f78-0x553650",
+   "limits": "0x552f78-0x553650",
+   "brief": "work/briefs/missionBrief.md",
+   "header": "missionBrief_p2.h",
+   "stem": "missionBrief",
+   "facts": "Swapped before you: recon/program/code/missionBrief_p1.cpp 0x5528b8-0x552f78 (the lead's, 5/5 exact; data 0x6e8448-0x6e8648); headers recon/include/missionBrief_p.h and recon/include/missionBriefInfo_p.h exist (read and include them first, never edit; request changes). New parts take p2 and up. Names in p1 are guesses 0.3 (PROGRESS_LOG 2026-11-27). After your limits: recon/program/code/SaveGame_p1.cpp 0x553718 (not yours); 0x553650-0x553718 is not yours. Tribes check: no Tribes file of this name; the earlier label 'DatRegistry' for 0x5528b8-0x553650 (recon/notes/reports/datreg_2026-11-26.md) may hold evidence: read it."
+  },
+  {
+   "name": "encylist",
+   "what": "the class SimGui::GuiEncyList and its file",
+   "range": "0x507f60-0x508b04",
+   "limits": "0x507f60-0x508aa0",
+   "brief": "work/briefs/SimGui_GuiEncyList.md",
+   "header": "guiEncyList_p.h",
+   "stem": "simGuiEncyList",
+   "facts": "Nearest swapped file before your limits: recon/program/code/guiScanXList.cpp 0x50702c-0x507e2c (not yours). Nearest swapped file after them: recon/program/code/hudManager_p1.cpp 0x508aa0-0x508e54 (not yours): your file ends at or before 0x508aa0. Tribes check: no Tribes file or fork class of this name."
+  }
+ ]
+}

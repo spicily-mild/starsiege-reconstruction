@@ -1,0 +1,6 @@
+start _ESBeam_unpackUpdate_qqrp16Net_GhostMana_0x493d28: exact False, same size False, -S 96.9%, raw 88.5%
+round 1: 27 candidates
+round 2: 88 candidates
+  better: not_form+if_switch  exact False same size True -S 95.3 raw 87.0
+round 3: 88 candidates
+best: not_form+if_switch -> exact False same size True -S 95.3 raw 87.0 (start -S 96.9 raw 88.5); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ESBeam_unpackUpdate_qqrp16Net_GhostMana_0x493d28/best.cpp.txt

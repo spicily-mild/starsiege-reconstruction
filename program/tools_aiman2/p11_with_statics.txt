@@ -1,0 +1,32 @@
+// Reconstruction (partial file p11 of aiManeuver.cpp, Starsiege-only AI pilot maneuver file). Retail 1.000 0x42d880-0x42d904: the file's static
+// Vector<int> (retail 0x71e474, block size 5; its static initialiser 0x42d8c0 constructs it after the file's Random at 0x71e078, default seed 0x8377,
+// and the exit function 0x42d8e0 destroys it), the two functions on it (0x42d880 append, 0x42d8b8 clear) and the template instance findInt 0x42d8f0
+// (shape copied from twin job03 findInt_guess). Names are GUESSES 0.2.
+#include <ml.h>
+#include <m_random.h>
+#include <tvector.h>
+
+Random aiRandom;           // retail 0x71e078 (GUESS name)
+Vector<int> aiIntList;   // retail 0x71e474 (GUESS name)
+
+// 0x42d880
+void aiIntPush(int x)
+{
+   aiIntList.push_back(x);
+}
+
+// 0x42d8b8
+void aiIntClear()
+{
+   aiIntList.clear();
+}
+
+// 0x42d8f0 (twin job03 findInt_guess; a template instance, so the compiler places it after the static initialiser/exit functions)
+template<class I, class T> I findInt(I first, I last, const T &value)
+{
+   for (; first != last && value != *first; first++)
+   {
+   }
+   return first;
+}
+template int *findInt<int *, int>(int *, int *, const int &);

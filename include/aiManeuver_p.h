@@ -49,7 +49,30 @@ public:
    VehicleDef *def;          // +0x204
    char pad208[0x20d - 0x208];
    bool flag20d;             // +0x20d
-   char pad20e[0x750 - 0x20e];
+   char pad20e[0x374 - 0x20e];
+   // the embedded object at +0x374 (vehicle_p.h obj374; retail 0x426710 reads it through one pointer: GUESS names, 0.2)
+   struct CompA { char pad[0xbc]; float f; };
+   struct CompB { char pad[0x1c]; float f; };
+   struct Part374
+   {
+      CompA *c;             // +0x374
+      int    i4;
+      float  f8;            // +0x37c
+      int    ic;
+      float  f10;           // +0x384
+      char   pad14[0x24 - 0x14];
+      CompB *b;             // +0x398
+      float  f28;           // +0x39c
+      float calc(float speed)
+      {
+         if (c == 0)
+            return 0.0f;
+         float v = (speed > 0.0f ? speed : -speed) * f8;
+         float w = (1.0f - v) + v * c->f;
+         return (b->f * f28 + 1.0f) * w * 0.5f * f10;
+      }
+   } part374;
+   char pad3a0[0x750 - 0x3a0];
    BitSet32 orderFlags;      // +0x750 (vehicleOrders.h: bit 0x200 = ZigZag order, tested by 0x42d834)
 };
 
@@ -96,11 +119,11 @@ public:
    bool  unkBC;              // +0xbc
    char  padbd[0xc4 - 0xbd];
    float unkC4;              // +0xc4
-   char  padc8[0xcc - 0xc8];
+   float unkC8;              // +0xc8
    int   unkCc;              // +0xcc
    char  padd0[0xd4 - 0xd0];
    int   unkD4;              // +0xd4
-   struct Int3c { int x, y, z; void clear() { x = 0; y = 0; z = 0; } } unkD8;   // +0xd8
+   struct Int3c { int x, y, z; void clear() { x = 0; y = 0; z = 0; } void set(const int *s) { x = s[0]; y = s[1]; z = s[2]; } } unkD8;   // +0xd8
    int   maneuver;           // +0xe4
    int   unkE8;              // +0xe8
    char  padec[0xfc - 0xec];
@@ -112,7 +135,8 @@ public:
    char  pad174[0x178 - 0x174];
    int   unk178;             // +0x178
    int   f17c;               // +0x17c
-   char  pad180[0x194 - 0x180];
+   char  pad180[0x190 - 0x180];
+   float unk190;             // +0x190 (set by 0x42d0e0)
    bool  unk194, unk195, unk196, unk197;   // +0x194.. (0x197: set by 0x42d834)
    bool  unk198, unk199;     // +0x198, +0x199
    char  pad19a[2];
@@ -138,6 +162,11 @@ public:
    void  sub_4260cc();                // 0x4260cc
    bool  sub_4260ec(SimGroup *g, ManeuverZone *zone, int *pa, int *pb, int idx);   // 0x4260ec
    void  sub_4261d0();                // 0x4261d0
+   void  sub_426710(float *len, float *t);   // 0x426710 (GUESS 0.2)
+   void  sub_4267e8();                // 0x4267e8 (GUESS 0.2)
+   bool  sub_42d0e0();                // 0x42d0e0 (GUESS 0.2)
+   void  sub_42a1e0(SimObject *obj);  // 0x42a1e0 (GUESS 0.2)
+   void  sub_42d800(TMat3F *out, Point3F *res);   // 0x42d800 (GUESS 0.2)
    void  setManeuver(int m);          // 0x425f7c (as vehicleOrders.h)
    void  attack(SimObject *obj, int id, float unk, float range);   // 0x425eb0 (as vehicleOrders.h)
    void  followObject(SimObject *obj, void *zone, int idx);   // 0x4262a4 (vehicleOrders.h: void *spot; really a ManeuverZone *)

@@ -1,0 +1,10 @@
+@@ old
+void GuiEncyList::drawSelection(GFXSurface *sfc, int, RectI r)
+{
+@@ named
+void GuiEncyList::drawSelection(GFXSurface *sfc, int unusedA, RectI r)
+{
+@@ ptr
+void GuiEncyList::drawSelection(GFXSurface *sfc, int, RectI r)
+{
+   Point2I extra;

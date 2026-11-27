@@ -1,0 +1,26 @@
+@@ old
+   int y = r.lowerR.y - 1;
+   Point2I g, h;
+   g.set(r.upperL.x, y);
+   h.set(r.lowerR.x, y);
+@@ inl
+   Point2I g, h;
+   g.set(r.upperL.x, r.lowerR.y - 1);
+   h.set(r.lowerR.x, r.lowerR.y - 1);
+@@ ctor
+   Point2I g(r.upperL.x, r.lowerR.y - 1);
+   Point2I h(r.lowerR.x, r.lowerR.y - 1);
+@@ ctory
+   int y = r.lowerR.y - 1;
+   Point2I g(r.upperL.x, y);
+   Point2I h(r.lowerR.x, y);
+@@ chain
+   Point2I g, h;
+   g.x = r.upperL.x;
+   g.y = h.y = r.lowerR.y - 1;
+   h.x = r.lowerR.x;
+@@ chain2
+   Point2I g, h;
+   g.x = r.upperL.x;
+   h.y = g.y = r.lowerR.y - 1;
+   h.x = r.lowerR.x;

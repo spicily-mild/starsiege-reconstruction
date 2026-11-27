@@ -1,0 +1,17 @@
+@@ old
+   if (encyclopedia.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;
+@@ ptr
+   const Box2I *clip = &updateRect;
+   if (encyclopedia.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;
+@@ copy
+   Box2I clip = updateRect;
+   if (encyclopedia.empty() || !parent)
+      return;
+   {
+      int rowTop = position.y;

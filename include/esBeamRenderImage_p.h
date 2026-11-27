@@ -23,14 +23,38 @@
 #include <m_point.h>
 #include <m_mat3.h>
 #include <m_mul.h>
+#include <netGhostManager.h>
+#include <bitstream.h>
 
 struct BeamData                       // the record 0x4487dc finds by id (GUESS 0.2)
 {
-   char pad0[0xa4];
+   char pad0[0x6c];
+   float f6c;                         // +0x6c (pack: written when duration < f6c)
+   char pad70[0x7b - 0x70];
+   bool f7b;                          // +0x7b
+   char pad7c[0xa4 - 0x7c];
    bool f_a4;                         // +0xa4
    char pada5[0xfc - 0xa5];
    float duration;                    // +0xfc
-   char pad100[4];
+   char pad100[0x108 - 0x100];
+   bool f108;                         // +0x108 (a second object id is sent)
+   char pad109[0x110 - 0x109];
+   float f110;                        // +0x110 (> 0: the random seed f100 is sent)
+   char pad114[4];
+};
+
+// the position coder 0x490884 (ctor), 0x49045c, 0x490564, 0x49061c (called by Tank, Herc, Projectile, ShieldState and here); its real class is
+// unnamed (the Tank and Herc headers call it PosCode, GUESS 0.2). Layout from the ctor 0x490884: two Point3F at +0 and +0xc, an int at +0x18; size 0x1c
+// from the stack slots of packUpdate (-0x28..-0xc) and unpackUpdate (-0x30..-0x14).
+struct PosCode
+{
+   Point3F lastSent;                  // +0x00
+   Point3F decoded;                   // +0x0c (unpackUpdate takes the position from here after 0x49061c)
+   SimObject *terrain;                // +0x18 (GUESS 0.4: set from manager->findObject(8) by the callers; the stack slot shows it is a member)
+   PosCode();                         // 0x490884 (not defined here)
+   void sub_49045c(Point3F *pos, char *moved, char *zoneChanged);   // 0x49045c
+   void sub_490564(BitStream *stream, bool full);                   // 0x490564
+   void sub_49061c(BitStream *stream);                              // 0x49061c (reads what 0x490564 wrote)
 };
 
 struct BeamNode                       // 200 B (stride in 0x4929c4)
@@ -58,6 +82,9 @@ class ESBeam : public SimContainer
 {
 public:
    typedef SimContainer Parent;
+   static Persistent::TaggedClass<ESBeam> t;   // retail 0x6c7588 (the TaggedClass static; getClass 0x493a98 returns it)
+   virtual Persistent::AbstractTaggedClass *getClass();   // Persistent::Base slot 5
+   virtual float getUpdatePriority(CameraInfo *camInfo, DWORD updateMask, int updateSkips);   // SimNetObject slot 23, 0x493fe8
    int dataId;                        // +0x94
    BeamData *data;                    // +0x98
    int f9c;                           // +0x9c
@@ -66,7 +93,7 @@ public:
    Point3F pb8;                       // +0xb8
    Point3F second;                    // +0xc4
    Point3F pd0;                       // +0xd0
-   SimObject *notifyObj;              // +0xdc
+   SimNetObject *notifyObj;             // +0xdc
    bool fe0;                          // +0xe0
    char pade1[3];
    int fe4;                           // +0xe4
@@ -104,6 +131,7 @@ public:
    void resetState();                 // 0x491504
    void pickMode();                   // 0x491660
    void sub_4916c0();
+   void advanceNode();                // 0x49234c
    void step(float dt);               // 0x492364 (1632 B, not written)
    void stepA();                      // 0x4929c4
    void stepB();                      // 0x492acc
@@ -112,6 +140,8 @@ public:
    bool onMessageEvent(const SimMessageEvent *ev);   // 0x49328c
    bool onTimeEvent(const SimEvent *ev);             // 0x493360
    bool sub_4933c8(SimQuery *q);      // 0x4933c8 (1744 B, not written)
+   DWORD packUpdate(Net::GhostManager *gm, DWORD updateMask, BitStream *stream);   // 0x493aa0 (slot 25)
+   void unpackUpdate(Net::GhostManager *gm, BitStream *stream);                    // 0x493d28 (slot 26)
    bool onAdd();                      // 0x493194
    void onRemove();                   // 0x4931d0
    void onDeleteNotify(SimObject *obj);   // 0x493200

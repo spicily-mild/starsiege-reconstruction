@@ -1,0 +1,37 @@
+@@ old
+   int x = r.upperL.x + 0x44;
+   Point2I c(x, r.upperL.y);
+   Point2I d(x, r.lowerR.y);
+   sfc->drawLine2d(&c, &d, 0xee);
+   x = r.upperL.x + 0x47;
+   c.x = x; c.y = r.upperL.y;
+   d.x = x; d.y = r.lowerR.y;
+   sfc->drawLine2d(&c, &d, 0xee);
+@@ setf
+   Point2I c, d;
+   c.set(r.upperL.x + 0x44, r.upperL.y);
+   d.set(r.upperL.x + 0x44, r.lowerR.y);
+   sfc->drawLine2d(&c, &d, 0xee);
+   c.set(r.upperL.x + 0x47, r.upperL.y);
+   d.set(r.upperL.x + 0x47, r.lowerR.y);
+   sfc->drawLine2d(&c, &d, 0xee);
+@@ chain
+   Point2I c, d;
+   c.x = d.x = r.upperL.x + 0x44;
+   c.y = r.upperL.y;
+   d.y = r.lowerR.y;
+   sfc->drawLine2d(&c, &d, 0xee);
+   c.x = d.x = r.upperL.x + 0x47;
+   c.y = r.upperL.y;
+   d.y = r.lowerR.y;
+   sfc->drawLine2d(&c, &d, 0xee);
+@@ chain2
+   Point2I c, d;
+   d.x = c.x = r.upperL.x + 0x44;
+   c.y = r.upperL.y;
+   d.y = r.lowerR.y;
+   sfc->drawLine2d(&c, &d, 0xee);
+   d.x = c.x = r.upperL.x + 0x47;
+   c.y = r.upperL.y;
+   d.y = r.lowerR.y;
+   sfc->drawLine2d(&c, &d, 0xee);
