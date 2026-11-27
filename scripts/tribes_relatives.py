@@ -33,8 +33,38 @@ def range_strings(lo, hi):
             if len(s) >= 5 and '\\' not in s and re.search(r'[A-Za-z]{3}', s): out.add(s)
     return sorted(out)
 
+_FILES = None
+def name_core(s):
+    """A class or file name without the GUI prefixes, lower case, Control = Ctrl (GuiIRCBanControl, fearGuiIRCBanControl -> ircbanctrl)."""
+    s = re.sub(r'\.(cpp|c)$', '', s.split('::')[-1].lower())
+    for p in ('feargui', 'simgui', 'fear', 'gui'):
+        if s.startswith(p) and len(s) - len(p) >= 4: s = s[len(p):]; break
+    return s.replace('control', 'ctrl')
+
+def same_name_files(cls):
+    """Tribes .cpp files whose name is the class's name, GUI prefixes aside (2026-11-27: SimGui::GuiShapeView was run as a Starsiege-only
+    class while tribes/program/code/fearGuiShapeView.cpp exists; its Tribes class is FearGui::ShapeView, so the definition search found
+    nothing and the range's three strings are in no Tribes file). A lead: the same name is not the same code.
+    Score (scripts/probes/same_name_gate.py, 2026-11-27, one round; truth = 213 classes with 3+ named functions in a swapped Tribes-named
+    file): the name finds the true file for 88 (41%), another file for 1; nothing for 124 (classes named unlike their file). So a hit is
+    right 88 times of 89, and no hit says nothing."""
+    global _FILES
+    if _FILES is None:
+        _FILES = collections.defaultdict(list)
+        for d, _, fs in os.walk(os.path.join(ROOT, 'tribes')):
+            for f in fs:
+                if f.lower().endswith(('.cpp', '.c')): _FILES[name_core(f)].append(os.path.relpath(os.path.join(d, f), ROOT))
+    parts = cls.split('::')
+    if len(parts) >= 2 and parts[-2] not in ('SimGui', 'FearGui', 'Persistent'):      # a nested class lives in its outer class's file:
+        cs = [name_core(parts[-2]), name_core(''.join(parts[-2:]))]                   # InputConfig::Plugin -> inputconfig, not every *Plugin file
+    else: cs = [name_core(cls)]
+    return sorted({f for c in cs if len(c) >= 4 for f in _FILES.get(c, [])})
+
 def relatives(cls, lo, hi, top=5):
     o = []
+    if cls and cls != '-':
+        sn = same_name_files(cls)
+        o.append('Tribes file of the same name (prefixes Fear/Sim/Gui aside; a lead, read it): %s' % (', '.join(sn) if sn else 'none'))
     if cls and cls != '-':
         short = cls.split('::')[-1]
         # round 2 (2026-11-23): a DEFINITION `Short::` in a .cpp, not any use of the word (SimEvent, Persistent::Base were noise)

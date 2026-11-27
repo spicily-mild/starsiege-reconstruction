@@ -545,3 +545,29 @@ proxies, Terrain2, C forms of the Ml .asm files) or June-only functions in a gap
   on 2026-11-26). `tables/not_class_runs.csv`: blocks that are a known file's inline/communal tail, not a class (three rows, evidence in `why`).
   The queue's range column shows the open rows only; a class may appear in the queue and under "worked" at once.
 - `record_run.py`: the class_runs key is run + file (a run that writes two files gives two records; ircjoin was refused before).
+
+## 77th session (2026-11-27): the wave tools (review of the five-agent wave)
+Usage and each gate's score are in the docstrings; what each is for:
+- `scripts/wave_items.py [N]`: drafts a wave's items (workflow `starsiege-classruns`): whole unported Tribes files first, then the class
+  queue's top rows; skips blocked rows, single-run families and back-port continuations and says so; makes the briefs; `range` from the
+  brief, `limits` cut at the other items, recorded runs and swapped files; twins, existing files and the Tribes check into `facts`; a
+  self-check (no two limits overlap, none holds a swapped file); writes `recon/notes/classruns_<date>_args.json`. 18 s for five items.
+  Gate probe `scripts/probes/wave_items_gate.py` (range equal to the hand-made args for 17 of 28 older items; Tribes check 5 of 5).
+- `scripts/accept_run.py`: `NAME NAME ... --merge` (several runs, one call), `--post NAME ...` (ONE project-wide pass for the whole wave,
+  one line per run first), a covered twin line is dropped on `--merge` (TWIN COVERED), a line the committed list has lost is not put
+  back (NOT RE-ADDED), `--list FILE` / `--base REV` for a replay on a scratch list.
+- `scripts/record_run.py`: a record that is in the tables already is skipped and printed; only a contradiction (same key, other cells)
+  refuses, with both rows. Cause of the old refusal: `--post` writes a `confirmed` start for every swapped function before this runs.
+- `scripts/swarm_cost.py FOLDER`: per agent of a workflow run tokens, requests, cache read, cost units, tool uses, minutes, and what
+  went in (lines and verified bytes); appends `tables/swarm_runs.csv`. The table for comparing models (one item per wave with `model`).
+  `scripts/session_review.py --agents` now lists workflow agents too (they were invisible).
+- `scripts/range_state.py LO HI`: status runs, swapped files, holes and placed Tribes files of a range (`--all`: the gate).
+- `tables/tribes_ranges.csv` (lo, hi, tribes_file, evidence): a Tribes file placed by hand where `split_map.csv` anchors nothing
+  (itrcollision.cpp 0x5fe430-0x600954). Read by `gap_owner.py` (so by `class_queue.py`, `work_coverage.py`, `next_targets.py`).
+- `scripts/next_targets.py`: the section of unswapped Tribes files hides nothing now (every file with unstarted code has a row, the
+  rest are named in one line; the 1,500 B threshold hid fearGuiIRCBanControl.cpp); `session_start.py` prints the whole section.
+- `scripts/probes/makefile_holes.py`: unplaced Tribes files by the makefiles' object order between swapped neighbours (leave-one-out
+  88.2% on 119 objects); `scripts/tribes_relatives.py` prints a Tribes file of the class's name (`same_name_files`: right 88 of 89
+  times when it answers, answers for 41% of 213 classes; probe `same_name_gate.py`); the brief carries the line.
+- Is a check running? `flock -n work/.check_state.flock true || echo busy` (the lock `tools/check_state` holds while it runs or waits).
+  Not `pgrep -f tools/check_state`: the asking shell's own command line holds that text and matches.

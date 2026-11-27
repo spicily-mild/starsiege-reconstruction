@@ -68,37 +68,59 @@ if os.environ.get('SESSION_REVIEW_PROJECT'):
     PROJ = project_dir(os.environ['SESSION_REVIEW_PROJECT'])
 
 
-def agent_stats(path):
-    """One dict per sub-agent file of the session transcript PATH (see Agents above)."""
-    out = []
-    for f in sorted(glob.glob(os.path.join(path[:-6], 'subagents', 'agent-*.jsonl'))):
+def agent_file(f):
+    """One dict for one sub-agent transcript F (agent-*.jsonl beside its .meta.json). Since 2026-11-27 also: tool_uses (distinct tool_use
+    ids), last (the context of the last request = what the workflow harness reports as an agent's tokens), minutes (first to last
+    timestamp) and the model the replies name (the meta file says only `sonnet`)."""
+    try:
+        meta = json.load(open(f[:-6] + '.meta.json'))
+    except (OSError, ValueError):
+        meta = {}
+    seen, t, ctx, recs, model = set(), collections.Counter(), 0, 0, meta.get('model', '?')
+    tools, models, t0, t1, last = set(), collections.Counter(), None, None, 0
+    for line in open(f, encoding='utf-8', errors='replace'):
+        if '"timestamp"' in line:
+            m = re.search(r'"timestamp":\s*"([^"]+)"', line)
+            if m: t0 = t0 or m.group(1); t1 = m.group(1)
+        if '"usage"' not in line:
+            continue
         try:
-            meta = json.load(open(f[:-6] + '.meta.json'))
-        except (OSError, ValueError):
-            meta = {}
-        seen, t, ctx, recs, model = set(), collections.Counter(), 0, 0, meta.get('model', '?')
-        for line in open(f, encoding='utf-8', errors='replace'):
-            if '"usage"' not in line:
-                continue
-            try:
-                o = json.loads(line)
-            except ValueError:
-                continue
-            u = (o.get('message') or {}).get('usage')
-            if o.get('type') != 'assistant' or not u:
-                continue
-            recs += 1
-            rid = o.get('requestId') or o.get('uuid')
-            if rid in seen:
-                continue
-            seen.add(rid)
-            t['n'] += 1; t['out'] += u.get('output_tokens', 0); t['in'] += u.get('input_tokens', 0)
-            t['cw'] += u.get('cache_creation_input_tokens', 0); t['cr'] += u.get('cache_read_input_tokens', 0)
-            ctx = max(ctx, u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) + u.get('cache_read_input_tokens', 0))
-        units = t['cr'] * READ + t['cw'] * WRITE + t['out'] * OUT + t['in']
-        out.append(dict(name=meta.get('name') or os.path.basename(f)[6:-6], desc=meta.get('description', ''), model=model,
-                        requests=t['n'], records=recs, out=t['out'], cw=t['cw'], cr=t['cr'], inp=t['in'], ctx=ctx, units=units))
-    return out
+            o = json.loads(line)
+        except ValueError:
+            continue
+        u = (o.get('message') or {}).get('usage')
+        if o.get('type') != 'assistant' or not u:
+            continue
+        recs += 1
+        for c in (o['message'].get('content') or []):
+            if isinstance(c, dict) and c.get('type') == 'tool_use': tools.add(c.get('id'))
+        rid = o.get('requestId') or o.get('uuid')
+        if rid in seen:
+            continue
+        seen.add(rid); models[o['message'].get('model') or '?'] += 1
+        t['n'] += 1; t['out'] += u.get('output_tokens', 0); t['in'] += u.get('input_tokens', 0)
+        t['cw'] += u.get('cache_creation_input_tokens', 0); t['cr'] += u.get('cache_read_input_tokens', 0)
+        last = u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) + u.get('cache_read_input_tokens', 0)
+        ctx = max(ctx, last)
+    units = t['cr'] * READ + t['cw'] * WRITE + t['out'] * OUT + t['in']
+    mins = 0.0
+    try:
+        import datetime
+        p = lambda x: datetime.datetime.fromisoformat(x.replace('Z', '+00:00'))
+        if t0 and t1: mins = (p(t1) - p(t0)).total_seconds() / 60
+    except ValueError:
+        pass
+    wf = '/workflows/' in f.replace(os.sep, '/')          # a workflow agent has no name of its own: its label is the description
+    return dict(name=meta.get('name') or (meta.get('description') if wf else '') or os.path.basename(f)[6:-6], desc=meta.get('description', ''), model=model,
+                requests=t['n'], records=recs, out=t['out'], cw=t['cw'], cr=t['cr'], inp=t['in'], ctx=ctx, units=units,
+                tool_uses=len(tools), last=last, minutes=mins, model_id=(models.most_common(1) or [('?', 0)])[0][0], start=t0, id=os.path.basename(f)[6:-6])
+
+
+def agent_stats(path):
+    """One dict per sub-agent file of the session transcript PATH (see Agents above). Since 2026-11-27 the agents of workflow runs too
+    (<session>/subagents/workflows/<run>/agent-*.jsonl): until then `--agents` and record_run.py's token suffix did not see them."""
+    d = os.path.join(path[:-6], 'subagents')
+    return [agent_file(f) for f in sorted(glob.glob(os.path.join(d, 'agent-*.jsonl')) + glob.glob(os.path.join(d, 'workflows', '*', 'agent-*.jsonl')))]
 
 
 def agent_line(a):

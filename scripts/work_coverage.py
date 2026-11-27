@@ -77,6 +77,7 @@ def audit():
         if G.base(r['tu']) in sw: continue
         for j in G.chain(rows, i):
             if rows[j]['tu'] == '?gap': credited.append((rows[j]['a'], rows[j]['b'], r['tu']))
+    credited += [(lo, hi, tu) for lo, hi, tu, _ in G.placed()]        # tables/tribes_ranges.csv (2026-11-27): a '?gap' inside a hand-placed Tribes file
     blk = open(ROOT + '/tables/blockers.csv', encoding='utf-8', errors='replace').read().lower()
     ms = list(csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
     import class_queue as CQ                    # the ONE definition of what a class-run row is (2026-11-26; the two scripts' totals differed by 8,076 B)

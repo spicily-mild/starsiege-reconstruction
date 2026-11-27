@@ -19,7 +19,15 @@ usage (repo root): python3 -I scripts/gap_owner.py [--min BYTES] [--gate]
 GATE (2026-11-24, --gate, truth = tables/split_verified.csv of the swapped files, parts merged): 103 anchored ranges of swapped files
 end before their file's verified end; the true end lies inside the chain for 78 (76%), and the chain runs past the true end by a
 median of 52 B (max 24,884 B: one outlier). Round 1 (a class row counted only when the file defines A::x) covered 70 (68%); round 2
-(the file names the class) 78 (76%). Two rounds spent (tool rule): a hint with a lower bound of 76% on the swapped files."""
+(the file names the class) 78 (76%). Two rounds spent (tool rule): a hint with a lower bound of 76% on the swapped files.
+
+Placed by hand (2026-11-27): tables/tribes_ranges.csv (lo, hi, tribes_file, evidence) holds retail ranges that ARE a Tribes file's code
+although split_map.csv anchors no function of the file there (a file that does not compile gets no anchor; its code then sits under the
+class row before it). First row: itrcollision.cpp 0x5fe430-0x600954, queued as the class run "Persistent::TaggedClass<ITRLighting>" until
+the makefile's object order showed the file (scripts/probes/makefile_holes.py finds such holes). placed() returns the rows whose file
+is not swapped; credit() lists them like anchored files, chain_class_ranges() puts them BEFORE the chain hint (a decision beats a hint).
+credit() also gives `open` = the unstarted bytes inside the anchored ranges: 8 of the 11 "not swapped" files of 2026-11-27 had none (their
+code is in the relink through a file of another name: FearGuiIRCView.cpp, f_base.cpp, zedSParse.cpp, gRSfc.cpp, m_matf.asm, ...)."""
 import csv, os, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -75,6 +83,14 @@ def class_in_file(row, tu):
 
 def unstarted(st, a, b): return sum(s for x, t, s in st if a <= x < b and t == 'unstarted')
 
+def placed():
+    """[(lo, hi, tribes_file, evidence)] of tables/tribes_ranges.csv whose file no swaps line names (see the docstring)."""
+    p = ROOT + '/tables/tribes_ranges.csv'
+    if not os.path.exists(p): return []
+    sw = {norm(n) for n in swapped_names()}
+    return [(int(r['lo'], 16), int(r['hi'], 16), r['tribes_file'], r['evidence']) for r in csv.DictReader(open(p, newline='', encoding='utf-8'))
+            if norm(base(r['tribes_file'])) not in sw]
+
 def credit():
     """Not-swapped anchored files -> anchored bytes, plus the unstarted bytes of their chain (gaps and class rows the file names)."""
     rows, st = load()
@@ -84,19 +100,22 @@ def credit():
         if r['tu'] == '?gap' or r['tu'].startswith('class:') or r['kind'] not in ('engine', 'game'): continue
         n = base(r['tu'])
         if n in sw: continue
-        f = files.setdefault(n, dict(anch=0, gap=0, gaps=[], tu=r['tu']))
-        f['anch'] += r['b'] - r['a']
+        f = files.setdefault(n, dict(anch=0, gap=0, gaps=[], tu=r['tu'], open=0, ranges=[], placed=False))
+        f['anch'] += r['b'] - r['a']; f['open'] += unstarted(st, r['a'], r['b']); f['ranges'].append((r['a'], r['b']))
         for j in chain(rows, i):
             c = rows[j]
             if c['tu'] == r['tu']: continue
             u = unstarted(st, c['a'], c['b'])
             if u: f['gap'] += u; f['gaps'].append('%s 0x%x-0x%x %d B' % ('gap' if c['tu'] == '?gap' else c['tu'][:30], c['a'], c['b'], u))
+    for lo, hi, tu, _ in placed():                      # tables/tribes_ranges.csv: a file no split_map row anchors
+        f = files.setdefault(base(tu), dict(anch=0, gap=0, gaps=[], tu=tu, open=0, ranges=[], placed=False))
+        f['anch'] += hi - lo; f['open'] += unstarted(st, lo, hi); f['ranges'].append((lo, hi)); f['placed'] = True
     return files
 
 def chain_class_ranges():
     """[(start, end, tribes_tu)] of the 'class:' rows in the chain of ANY anchored file (swapped or not): class runs that are
     probably a Tribes file's tail (class_queue.py lists them apart). Same gate as the chain (76%)."""
-    rows, _ = load(); out = []
+    rows, _ = load(); out = [(lo, hi, tu) for lo, hi, tu, _ in placed()]
     for i, r in enumerate(rows):
         if r['tu'] == '?gap' or r['tu'].startswith('class:') or r['kind'] not in ('engine', 'game'): continue
         for j in chain(rows, i):
@@ -159,7 +178,11 @@ if __name__ == '__main__':
     if '--gate' in sys.argv: gate(); sys.exit()
     mn = int(sys.argv[sys.argv.index('--min') + 1]) if '--min' in sys.argv else 1000
     out = sorted(credit().items(), key=lambda kv: -(kv[1]['anch'] + kv[1]['gap']))
-    print('%-28s %8s %9s %9s  %s' % ('file (not swapped)', 'anchored', 'gap(prob)', 'total', 'gaps credited'))
+    print('%-28s %8s %9s %9s %9s  %s' % ('file (not swapped)', 'anchored', 'unstarted', 'gap(prob)', 'total', 'ranges; gaps credited'))
+    cut = [(k, v) for k, v in out if v['gap'] + v['anch'] < mn]
     for k, v in out:
         if v['gap'] + v['anch'] < mn: continue
-        print('%-28s %8d %9d %9d  %s' % (k[:28], v['anch'], v['gap'], v['anch'] + v['gap'], '; '.join(v['gaps'])[:120]))
+        print('%-28s %8d %9d %9d %9d  %s%s; %s' % (k[:28], v['anch'], v['open'], v['gap'], v['anch'] + v['gap'], 'PLACED BY HAND ' if v['placed'] else '',
+              ' '.join('0x%x-0x%x' % x for x in v['ranges']), '; '.join(v['gaps'])[:120]))
+    if cut: print('left out (under --min %d B): %d files, %d B anchored, %d B of it unstarted: %s' % (mn, len(cut), sum(v['anch'] for _, v in cut),
+                  sum(v['open'] for _, v in cut), ', '.join('%s %d' % (k, v['anch']) for k, v in cut)))

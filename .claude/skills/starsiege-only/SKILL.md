@@ -103,7 +103,8 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
    hint and leaves the merged lines: revert or park them, never leave it failing; `--dry` shows the steps; `--since REV` re-checks merged
    parts). Then `python3 -I scripts/record_run.py NAME` (`--dry` first): from the report's `records` block the `recon_reported` start rows (with
    retdis lines to look at), blockers.csv, class_runs.csv (with the agent's tokens), workarounds.csv, the quirk row, the PROGRESS_LOG entry,
-   and a suggested STATUS line. By hand after it: STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
+   and a suggested STATUS line (a record that is in the tables already is skipped and printed, e.g. a start that `--post` has written as
+   `confirmed`; only a contradiction refuses, 2026-11-27). By hand after it: STATUS item 1, commit both repos, `sh tools/backup_repos.sh`. A byte-identical twin reads 100% at
    its sibling's address too: for twins only the relink proves the place.
 3a. **Size the run (2026-11-25).** One agent finishes a file of about 7 KB (Shields: 20 functions written, 16 in, 4.5 KB). A 19 KB file
    (AimReticle) came back with 3 functions in (1.7 KB) and 9 first drafts: for a file over about 10 KB, or with functions over 2 KB, plan

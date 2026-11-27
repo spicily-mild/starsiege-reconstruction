@@ -539,3 +539,32 @@ so every long box of that run gets the same length. A different process start la
 `message[255]` is stack garbage and nothing cuts the length to a byte, so a 255+ text may be drawn with stray characters after it
 (a prediction from the code, not run). `say()` takes another path (not this event). **For scripts:** keep a box at 254 characters or
 fewer. Collected for after the reconstruction (`docs/AFTER_RECONSTRUCTION.md` §3b).
+
+## 21. `MissionBriefLoad`, `MissionBriefFlush`, `MissionBriefEcho` (2026-11-27; read in retail 1.000, the code is exact in the relink [E]; function names are our guesses, 0.3)
+The mission brief is three kinds of script blocks: one `MissionBriefInfo`, any number of `MissionBriefObjective` and `DropPoint`.
+- **`MissionBriefLoad()`** (0x5529fc) does nothing but print `MissionBrief::Info is already loaded, call flush first` when an info is
+  loaded or any objective is listed. Otherwise it lists every registered `DropPoint` block, takes the FIRST registered
+  `MissionBriefInfo` block as the info (a second one is ignored), and puts each `MissionBriefObjective` block into the primary list
+  when its `isPrimary` is true, else into the secondary list, in the order the blocks were registered. It also empties two small
+  lists of counts kept beside the brief (their use is not read yet).
+- **`MissionBriefFlush()`** (0x552b34) forgets the info, empties the three lists and DELETES the registered blocks of the three
+  kinds (registry types 2 = objective, 3 = info, 6 = drop point). After it the blocks must be declared again before a load.
+- **A reload without a command** (0x552bc8): when the number of listed objectives (primary + secondary) differs from the number of
+  registered objective blocks, the lists are emptied and the load runs again. Called when the objectives HUD dialog is added and
+  before each of its renders, when the debrief screen is added, and when the client's connection drops. So an objective block
+  declared in mid-mission appears in the objectives dialog by itself; a changed `status` of an existing block needs no reload (the
+  list holds the block, not a copy).
+- **`MissionBriefEcho()`** (0x552c48) prints, when an info is loaded: `MissionBriefInfo title: %s, dateOnMissionEnd: %d`, then one
+  line each ` Planet:`, ` Location:`, ` Campaign:`, ` Short Desc:`, ` Long Desc:`, ` Success:`, ` Failure:`, ` Media:`,
+  ` Success WAV:`, ` NextMission:`, ` CinematicRec:`, ` CinematicSmk:`. The last one prints the RECORDING's name when a Smacker
+  name is set (a bug of 1.000: it tests one field and prints the other), and an empty text when none is set. Then per primary
+  objective `PrimaryObjetive status: %s` (spelled so) with ` Short Txt:`, ` Long  Txt:`, ` Bmp:`; the same with
+  `SecondaryObjetive status:` for the secondary ones; then per drop point `Drop Point N: name` (N from 1) and a line with its
+  description. With nothing loaded it prints nothing (the lab's sweep of 1.000 saw exactly that).
+- **The sound volume of a mission** (0x5528b8; called when the game exits, from the play screen and from the debrief screen): the
+  info's `soundVol` names a volume; if it is not open yet it is added to the resource manager. Every OTHER volume that this code had opened, and every other
+  entry of a second volume list (its owner is a guess: the network side), is closed. So a mission's `soundVol` stays open until another brief names another volume
+  or the brief is gone.
+- The planet decides the inventory: the vehicle lab asks the campaign for the inventory named by the info's `planet` field (0x4ef161,
+  exact code; the recruit screen reads the same field in our draft of it, not exact). Before 2026-11-27 our headers called that
+  field the campaign name: wrong.

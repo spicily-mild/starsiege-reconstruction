@@ -1,0 +1,6 @@
+date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units_k,tool_uses,minutes,exact,bytes_in_parts,lines_in,bytes_in,gate,note
+2026-11-27,wf_0ab91644-a61,button,claude-sonnet-5-5,361195,116,143400,23672885,974990,5035,120,35.6,31,5132,6 of 6,5132,passed,
+2026-11-27,wf_0ab91644-a61,aiman,claude-sonnet-5-5,273401,136,101608,24077040,273399,3463,141,36.0,16,1272,9 of 9,1272,passed,
+2026-11-27,wf_0ab91644-a61,shapeview,claude-sonnet-5-5,346198,148,134018,30661018,320899,4378,150,27.4,18,5612,4 of 4,5612,passed,
+2026-11-27,wf_0ab91644-a61,savegame,claude-sonnet-5-5,149422,58,43653,6038681,124123,1070,59,23.2,24,5280,3 of 4,1388,failed,not in the list: SaveGameRest_p1.cpp
+2026-11-27,wf_0ab91644-a61,ircban,claude-sonnet-5-5,158948,34,30902,3863310,133649,808,37,7.7,10,4412,2 of 2,4412,passed,

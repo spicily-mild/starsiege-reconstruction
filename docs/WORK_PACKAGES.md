@@ -27,9 +27,9 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    their tool output was small, and a `/clear` at each 150k would have saved 26% to 54% of the reading. So: (a) `status_update.py`
    prints the context after each result; over 150k tokens tell the owner that a `/clear` pays now (STATUS is the memory; the
    short handoff is steps 2, 3 and 6 of the skill). (b) A self-contained job of more than about 30 requests (a delinker rule, a
-   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check. (c) The long check (`check_state --full`: about 15 minutes when it was written, 2 min 55 s measured 2026-11-26 with 757 swaps in a new work folder) is started as `tools/check_full` with the Bash tool's
+   tool, a class) goes to ONE agent, which starts with a small context; the lead keeps the brief and the check (measured 2026-11-27 with `scripts/swarm_cost.py`, bytes in per 1,000 cost units: five Sonnet agents 0.37 to 5.46, average 1.21, their contexts 270-360k after 116-148 requests; a file the lead wrote itself in a context of 80-170k: 2.12. The harness's "subagent tokens" counts last contexts only and hides this). (c) The long check (`check_state --full`: about 15 minutes when it was written, 2 min 55 s measured 2026-11-26 with 757 swaps in a new work folder) is started as `tools/check_full` with the Bash tool's
    run_in_background: the harness reports its end with the verdict lines. Never a `pgrep -f tools/check_state` loop (it finds its own
-   command line and never ends: three stuck waiters on 2026-11-25) and no Monitor for a single end; while it runs the guard hook
+   command line and never ends: three stuck waiters on 2026-11-25; a single `pgrep -f` says "running" for the same reason, 2026-11-27: ask the lock, `flock -n work/.check_state.flock true || echo busy`) and no Monitor for a single end; while it runs the guard hook
    refuses writes to `recon/`, so table and doc work comes first. A `git stash`, `checkout` or `reset` in `recon/` through Bash changes what the running check compiles just the same (2026-11-26: a
    stash for a before/after comparison during a gate cost two more runs); the hook blocks the three since that day (the owner's word;
    any path or none, `git -C recon`, after `cd recon`, or from a shell inside recon/; `stash list/show` pass). For the committed form of one file use `git -C recon show HEAD:PATH > work/...`;
@@ -144,8 +144,13 @@ Steps: the loop of `.claude/skills/starsiege-only/SKILL.md` (queue, brief, file 
 check, partial files, records). Choose runs by cheapness as well as size: many small functions, many strings, names the `.cs`
 scripts or the patch notes confirm (`class_queue.py`; top on 2026-11-20: Tank 37,564 B, the Weapon classes 16,440 B, SaveGame
 13,300 B, ESPluginInstance 23,668 B, the HUD dialogs 20,344 B).
+**Before a run or a wave, the Tribes check** (2026-11-27: of five wave items two were Tribes files and went in whole as back-ports, at four
+to fifteen times the bytes per cost unit of the class runs; a third had a Tribes file of its name; one queue row was an unported Tribes
+file, `tables/tribes_ranges.csv`): the brief's line "Tribes file of the same name", and for a wave `scripts/wave_items.py`, which also
+skips blocked rows and says what it skipped.
 State per file worked: `tables/class_runs.csv` (written, swapped, waiting, DIFF, unwritten, report). Vehicle classes are three 1999
-files each (skill). Accepting a run: `scripts/accept_run.py` (check, `--merge`, `--post`). A stuck function: the skill's section
+files each (skill). Accepting a run: `scripts/accept_run.py` (check, `--merge`, `--post`; several names per call, `--post` once per
+wave), then `scripts/record_run.py`. A stuck function: the skill's section
 "When a function is stuck" (`funcdiff -s`, `--slots`, `-S`, then `scripts/cpp_permuter.py`, then the sibling's spelling).
 Tools made for it: `scripts/make_brief.py` (since 2026-11-20 the brief starts at the constructor and prints the file-extent
 evidence), `scripts/file_bounds.py` (a lower-bound hint only: exact for 10 of 184 swapped files, inside the real file for 118,

@@ -126,6 +126,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `persist_tags.py`: Recover Persistent class registrations (class -> tag/id) from static initialisers, then count which tags occur in the game's saved-object files.
 - `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6)
 - `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
+- `range_state.py`: What a retail code range holds now, in one screen
 - `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
 - `rec_people.py`: People and words in Starsiege recordings (.rec)
 - `recon_build.py`: Compile a file of the private reconstruction tree (recon/) with the calibrated BC5.02 flags and the Tribes include paths.
@@ -172,6 +173,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `swap_coverage.py`: Bytes of game code/data that come from source in the last integration relink (work/m4/all.log, written by tools/check_state --full).
 - `swap_shift.py`: After a failed integration relink
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
+- `swarm_cost.py`: What each agent of a workflow run cost and what it brought in
 - `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.
@@ -194,6 +196,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `vol_hash.py`: Index every Darkstar volume (PVOL / ' VOL') under a folder, with sha256 per member and per volume; read-only.
 - `vseg_funcs.py`: Functions of a Borland object for byte searches, whichever compiler wrote it (module; used by the probes compiler_compare.py and source_check.py). [venv]
 - `vtable_check.py`: Check a compiled file's virtual functions against retail's vtables [venv]
+- `wave_items.py`: Draft the items of a wave of class runs (workflow starsiege-classruns, skill parallel-run section 7), 2026-11-27.
 - `wise_scan.py`: Read-only scanner for Wise installers (archive request A-012, 2026-11-25).
 - `work_coverage.py`: Audit of the work lists
 - `xref.py`: Who reads or writes an address or a member offset in retail 1.000. [venv]
@@ -210,6 +213,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)
 - `image_new_files.py`: Which files of CD images are not yet held here (data/holdings_index.csv, data/builds, the exchange picks)? Standard library only.
+- `makefile_holes.py`: Probe (2026-11-27): Tribes files that retail holds but no list shows, found by the Tribes makefiles' object order.
 - `mis_field_coverage.py`: Per-class count of .mis objects whose fields mis_tool.py decodes (place/vehicle/file/interior/trigger/groups) vs kept as hex.
 - `msvc1999_check.py`: Lead's own, independent reader of Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf), written 2026-11-24 to CHECK scripts/msvc1999.py (built by an agent) and to look at the evidence first-hand (owner
 - `msvc1999_gate.py`: msvc1999_gate.py - gates of scripts/msvc1999.py against the Tribes headers (tribes/ is read, never written).
@@ -227,8 +231,9 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
 - `record_run_fixture_shields.md`: Fixture: the records block of the shields run, transcribed from the hand-written rows of 2026-11-25 (gate of scripts/record_run.py).
-- `record_run_gate.py`: Gate of scripts/record_run.py
+- `record_run_gate.py`: Gate of scripts/record_run.py, on scripts/probes/record_run_fixture_shields.md (the shields run's records block, transcribed from the hand-written rows of 2026-11-25).
 - `remap_flags.py`: Probe (2026-11-20): RemapArt.cpp (Dynamix source, data/inbox_picks/dynamix_source) compiled with flag variants; each function is searched in the retail-CD RemapArt.exe (find_in_retail scoring).
+- `same_name_gate.py`: Gate of tribes_relatives.same_name_files (2026-11-27)
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]
@@ -243,6 +248,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `trigger_gate.py`: Gate of mis_tool.py SimTrigger decode (L-016, 2026-11-26)
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
+- `wave_items_gate.py`: Gate (d) of scripts/wave_items.py (2026-11-27)
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 
 ## tools/ (toolchain wrappers and checks)

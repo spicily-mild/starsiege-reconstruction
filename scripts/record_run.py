@@ -9,9 +9,13 @@ instructions before and after each address are printed with scripts/retdis.py so
 tables/class_runs.csv (the `runs` cell gets "(N requests, X M read, Y k out)" from `session_review.py --agents NAME` when that agent is found),
 tables/workarounds.csv (next free W-NNN, status open, found = today), docs/BORLAND_QUIRKS.md (next free CNN, after the last `| CNN |` row),
 docs/PROGRESS_LOG.md (after the last entry of the newest session block). It ends with one suggested STATUS line (never edited) and
-`table_lint.py`. A row whose key exists already (start address; blockers file+blocker_addr; class_runs `runs` without the token suffix plus `file`;
-workaround `what`; first 50 characters of a quirk; first 60 of a log text) makes the whole call refuse with exit 1 and nothing written:
-a second call is harmless.
+`table_lint.py`. Existing rows (2026-11-27; before that ONE existing key refused the whole call, and `button` wrote nothing because its start
+0x4d7530 was a `confirmed` row already: accept_run.py --post runs function_starts.py, which writes the starts of every swapped object, so a start
+that an agent reports and swaps in is always there first): a record whose key exists (start address; blockers file+blocker_addr; class_runs `runs`
+without the token suffix plus `file`; workaround `what`; first 50 characters of a quirk; first 60 of a log text) is SKIPPED and printed when the
+row says the same (a start: any row at the address; the others: every cell the record gives, token suffix, id and dates aside; a workaround that
+is no longer open: its resolution cell aside), and the new records are written. A key that exists with OTHER cells is a contradiction: the call
+refuses with exit 1, prints both rows, and writes nothing at all. A second call is harmless (all skipped).
 
 THE BLOCK (what the agent writes at the end of its report; strict, one line per field, value = rest of the line, nothing is guessed):
 ```records
@@ -106,37 +110,67 @@ def token_suffix(name):
 BASE = re.compile(r' \(\d+ requests,[^)]*\)$')
 
 
+def both(label, mine, theirs):
+    return '%s:\n      the report says: %s\n      the table has:   %s' % (label, ' | '.join(mine)[:500], ' | '.join(theirs)[:500])
+
+
+def nows(s): return re.sub(r'\s+', '', s)
+
+
 def build(recs, name):
-    """-> (rows per table, quirk row text, log text, refusals). Rows are lists of cells; ids are the next free ones."""
-    new = {'starts': [], 'blockers': [], 'runs': [], 'work': []}; quirk = log = None; bad = []
+    """-> (rows per table, quirk row text, log text, contradictions, skipped). Rows are lists of cells; ids are the next free ones.
+    A record whose row exists already with the same cells is skipped; one whose key exists with other cells is a contradiction."""
+    new = {'starts': [], 'blockers': [], 'runs': [], 'work': []}; quirk = log = None; bad = []; skip = []
     old = {k: rows_of(p) for k, p in T.items()}
+    same = lambda a, b: [x.strip() for x in a] == [x.strip() for x in b]
     nextw = max([int(r[0][2:]) for r in old['work'][1:] if re.fullmatch(r'W-\d+', r[0])] + [0]) + 1
     qtxt = open(QUIRKS, encoding='utf-8').read(); qids = [int(x) for x in re.findall(r'^\| C(\d+) \|', qtxt, re.M)]
     nextc = max(qids + [0]) + 1
     for key, d, n in recs:
         if key == 'start':
-            if any(r[0] == d['addr'] for r in old['starts'][1:] + new['starts']): bad.append('start %s exists' % d['addr'])
+            if not re.fullmatch(r'0x[0-9a-fA-F]+', d['addr']): sys.exit('record at line %d: start addr %r is not 0xHEX' % (n, d['addr']))
+            # 2026-11-27 (button): accept_run.py --post runs function_starts.py, which writes a `confirmed` row for every start of a swapped
+            # object, so a start the agent reports AND swaps in is in the table before this tool runs. Any row at the address says the
+            # same thing (it is a start): skipped and shown, never a contradiction.
+            ex = [r for r in old['starts'][1:] + new['starts'] if r and re.fullmatch(r'0x[0-9a-fA-F]+', r[0]) and int(r[0], 16) == int(d['addr'], 16)]
+            if ex: skip.append('start %s is in the table already: %s' % (d['addr'], ' | '.join(ex[0])[:200])); continue
             new['starts'].append([d['addr'], 'recon_reported', '0.8', d['evidence']])
         elif key == 'blocker':
             row = [d[f] for f in FIELDS['blocker']]
-            if any(r[0] == row[0] and r[2] == row[2] for r in old['blockers'][1:] + new['blockers']): bad.append('blocker %s %s exists' % (row[0], row[2]))
-            new['blockers'].append(row)
+            ex = [r for r in old['blockers'][1:] + new['blockers'] if r[0] == row[0] and r[2] == row[2]]
+            if ex and same(ex[0], row): skip.append('blocker %s %s: the same row exists' % (row[0][:60], row[2]))
+            elif ex: bad.append(both('blocker %s %s' % (row[0][:60], row[2]), row, ex[0]))
+            else: new['blockers'].append(row)
         elif key == 'class_run':
             row = [d[f] for f in FIELDS['class_run']]
             # key = run + file (2026-11-26: one run writing two files gives two records with the same `runs`; ircjoin was refused)
-            if any(BASE.sub('', r[2]) == row[2] and r[0] == row[0] for r in old['runs'][1:] + new['runs']): bad.append('class_runs runs=%r file=%r exists' % (row[2], row[0][:40]))
-            row[2] += token_suffix(name); new['runs'].append(row)
+            ex = [r for r in old['runs'][1:] + new['runs'] if BASE.sub('', r[2]) == row[2] and r[0] == row[0]]
+            if ex and same(ex[0][:2] + [BASE.sub('', ex[0][2])] + ex[0][3:], row): skip.append('class_runs runs=%r file=%r: the same row exists' % (row[2], row[0][:40]))
+            elif ex: bad.append(both('class_runs runs=%r file=%r' % (row[2], row[0][:40]), row, ex[0]))
+            else: row[2] += token_suffix(name); new['runs'].append(row)
         elif key == 'workaround':
-            if any(r[4] == d['what'] for r in old['work'][1:] + new['work']): bad.append('workaround %r exists' % d['what'][:40])
-            new['work'].append(['W-%03d' % (nextw + len(new['work'])), 'open', d['kind'], d['files'], d['what'], d['what_it_may_mean'],
-                                d['evidence'], d['resolution'], TODAY, ''])
+            ex = [r for r in old['work'][1:] + new['work'] if r[4] == d['what']]
+            mine = [d[f] for f in FIELDS['workaround']]
+            k = 6 if not ex or ex[0][1] == 'open' else 5       # a row no longer open: its resolution cell was rewritten when it was resolved
+            if ex and same(ex[0][2:2 + k], mine[:k]): skip.append('workaround %s (%s) %r: the same row exists' % (ex[0][0], ex[0][1], d['what'][:40]))
+            elif ex: bad.append(both('workaround %r (key: the `what` cell)' % d['what'][:40], mine, ex[0]))
+            else: new['work'].append(['W-%03d' % (nextw + len(new['work'])), 'open', d['kind'], d['files'], d['what'], d['what_it_may_mean'],
+                                      d['evidence'], d['resolution'], TODAY, ''])
         elif key == 'quirk':
-            if d['text'][:50] in qtxt: bad.append('quirk %r exists' % d['text'][:40])
-            quirk = '| C%d | %s | %s |' % (nextc, d['text'], d['files'])
+            ex = [l for l in qtxt.split('\n') if d['text'][:50] in l]
+            mine = '%s | %s |' % (d['text'], d['files'])
+            if ex and re.sub(r'^\| C\d+ \| ', '', ex[0]).strip() == mine.strip(): skip.append('quirk %s %r: the same row exists' % (ex[0].split('|')[1].strip(), d['text'][:40]))
+            elif ex: bad.append(both('quirk %r (key: its first 50 characters)' % d['text'][:40], ['| C?? | ' + mine], [ex[0]]))
+            elif d['text'][:50] in qtxt: bad.append('quirk %r: its first 50 characters are in %s, but not in one table line' % (d['text'][:40], QUIRKS))
+            else: quirk = '| C%d | %s | %s |' % (nextc, d['text'], d['files'])
         elif key == 'log':
-            if d['text'][:60].replace('  ', ' ') in re.sub(r'\n\s+', ' ', open(LOG, encoding='utf-8').read()): bad.append('log entry exists')
-            log = '- %s: %s' % (d['session'], d['text'])
-    return new, quirk, log, bad
+            mine = '- %s: %s' % (d['session'], d['text'])
+            flat = re.sub(r'\n\s+', ' ', open(LOG, encoding='utf-8').read())
+            if d['text'][:60].replace('  ', ' ') in flat:
+                if nows(mine) in nows(flat): skip.append('log entry %r: the same entry exists' % d['text'][:40])
+                else: bad.append(both('log entry (key: its first 60 characters)', [mine], [l for l in flat.split('\n') if d['text'][:60].replace('  ', ' ') in l][:1] or ['(the 60 characters span two entries)']))
+            else: log = mine
+    return new, quirk, log, bad, skip
 
 
 def show_start(addr):
@@ -173,7 +207,7 @@ def main():
     if not any(r[0] == 'class_run' for r in recs):       # 2026-11-26: 15 of 16 reports of that day had none; the queue kept listing Flyer, HudBase, ... as not worked
         print('NO class_run RECORD in %s: tables/class_runs.csv gets NO row from this call, and class_queue.py keeps listing the class as not worked. '
               'Write the row by hand (%s), the report path in its last cell; work_coverage.py --line counts reports without a row.' % (rep, ' / '.join(FIELDS['class_run'])))
-    new, quirk, log, bad = build(recs, name)
+    new, quirk, log, bad, skip = build(recs, name)
     print('report %s: %s' % (rep, ', '.join('%d %s' % (sum(1 for r in recs if r[0] == k), k) for k in FIELDS if any(r[0] == k for r in recs))))
     for r in new['starts']:
         print('start %s (retdis, 3 before / 3 after):' % r[0]); show_start(r[0])
@@ -182,8 +216,14 @@ def main():
         for r in out[k]: print('%s +' % os.path.basename(T[k]), ' | '.join(r)[:260])
     if quirk: print('%s +' % QUIRKS, quirk[:260])
     if log: print('%s +' % LOG, textwrap.fill(log, 150, subsequent_indent='  ')[:400])
+    for x in skip: print('SKIPPED (in the table already, nothing written for it): ' + x)
     if bad:
-        print('REFUSED%s: %s' % (' (dry)' if dry else '', '; '.join(bad))); sys.exit(1)
+        print('REFUSED%s: %d record(s) contradict an existing row with the same key; nothing written (also not the %d new and %d skipped ones). '
+              'Correct the report\'s block or the table row, then call again:' % (' (dry)' if dry else '', len(bad),
+              sum(len(v) for v in new.values()) + bool(quirk) + bool(log), len(skip)))
+        for x in bad: print('  ' + x)
+        sys.exit(1)
+    if skip and not (any(new.values()) or quirk or log): print('nothing new: all %d records are in the tables already' % len(skip))
     if not dry:       # compute every new content first, then write: no partial writes
         texts = {}
         for k, p in T.items():
@@ -202,8 +242,9 @@ def main():
             with open(p, 'w' if old is None else 'a', newline='', encoding='utf-8') as f: f.write(new_)
         print('written: ' + ', '.join(texts))
     nb = len(out['blockers']); nr = out['runs'][0] if out['runs'] else None
-    print('suggested STATUS line: - %s run recorded (record_run.py): %s%d new starts%s%s%s' % (
+    print('suggested STATUS line: - %s run recorded (record_run.py): %s%d new starts%s%s%s%s' % (
         name, '%s written %s, exact swapped %s; ' % (nr[0], nr[3], nr[4]) if nr else '', len(out['starts']),
+        ' (%d records skipped: in the tables already)' % len(skip) if skip else '',
         ', %d blocker rows' % nb if nb else '', ', %s' % ', '.join(r[0] for r in out['work']) if out['work'] else '',
         ', quirk %s' % quirk.split()[1] if quirk else ''))
     print('table_lint%s: %s' % (' (dry: tables unchanged)' if dry else '', (subprocess.run(['python3', '-I', 'scripts/table_lint.py'], capture_output=True, text=True).stdout.strip().splitlines() or ['(no output)'])[-1]))

@@ -63,6 +63,9 @@ for lo, hi, name, _ in NOT_RUNS:
 # Class runs that are probably the tail of a Tribes file (scripts/gap_owner.py chain, gate 76% on the swapped files, 2026-11-24): the
 # split map ends a file at its last NAMED function and class rows took the rest (Sfx::Manager = Tribes soundFX.cpp, 6 KB). Listed apart:
 # they are back-ports (skill backport), not Starsiege-only runs. Check the Tribes file before taking one.
+# 2026-11-27: gap_owner.chain_class_ranges() also returns the ranges of tables/tribes_ranges.csv (a Tribes file placed by hand where
+# split_map anchors nothing): the 22 open rows of "Persistent::TaggedClass<ITRLighting>" 0x5fe430-0x600954 were second in the queue and
+# are the Tribes file itrcollision.cpp (makefile object order between itrrender and itrmetrics).
 sys.path.insert(0, ROOT + '/scripts'); import gap_owner
 TRIBES_TAIL = gap_owner.chain_class_ranges()
 def tail_tu(a):
@@ -96,9 +99,20 @@ def categories():
             if r['status'] == 'unstarted': out[r['addr']] = ('not_run', name, int(r['size'] or 0))
     return out
 
-if __name__ == '__main__':
-    arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
-    SMALL, TOP, ALL = arg('--small', 1024), arg('--top', 30), '--all' in sys.argv
+def cluster(rows):
+    """The rows of a run that lie together: the group with the most bytes when the rows are cut at every gap of 4 KB or more
+    (make_brief.py's rule; a run's rows can be scattered: a stray constructor, a destructor in another file). -> (lo, hi, rows)"""
+    rr = sorted(rows, key=lambda r: int(r['addr'], 16)); cl = [[rr[0]]]
+    for r in rr[1:]:
+        if int(r['addr'], 16) - int(cl[-1][-1]['addr'], 16) - int(cl[-1][-1]['size']) < 0x1000: cl[-1].append(r)
+        else: cl.append([r])
+    best = max(cl, key=lambda c: sum(int(r['size']) for r in c))
+    return int(best[0]['addr'], 16), int(best[-1]['addr'], 16) + int(best[-1]['size']), best
+
+def ranking(SMALL=1024, ALL=False):
+    """-> (out, tails, wk): the queue rows in ranked order (score, label, open functions, bytes, small bytes, large functions, largest,
+    named, lo, hi, matched elsewhere, rows in a recorded run), the Tribes-file rows, the worked rows. The printed queue and
+    scripts/wave_items.py (2026-11-27) both use it."""
     out = []; tails = []; wk = []
     for cls, rr in runs.items():
         un = [r for r in rr if r['status'] == 'unstarted']
@@ -117,6 +131,16 @@ if __name__ == '__main__':
         out.append((small / (len(q) + 3 * nlarge), cls, len(q), sum(sz), small, nlarge, max(sz), sum(1 for r in q if r['name']), min(a), max(a),
                     len(rr) - len(un), len(w)))
     out.sort(key=lambda x: -x[4])
+    return out, tails, wk
+
+def open_rows(cls):
+    """The unstarted rows of the run CLS that are in the queue (no recorded run covers them, no Tribes file is placed there)."""
+    return [r for r in runs.get(cls, []) if r['status'] == 'unstarted' and row_cat(r) == 'queue']
+
+if __name__ == '__main__':
+    arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
+    SMALL, TOP, ALL = arg('--small', 1024), arg('--top', 30), '--all' in sys.argv
+    out, tails, wk = ranking(SMALL, ALL)
     print('%-52s %5s %8s %8s %5s %7s %5s %s' % ('class run', 'funcs', 'bytes', 'small B', 'large', 'largest', 'named', 'range of the open rows'))
     for sc, cls, n, b, sm, nl, mx, nm, lo, hi, done, nw in out[:TOP]:
         print('%-52s %5d %8d %8d %5d %7d %5d %#x-%#x%s%s' % (cls[:52], n, b, sm, nl, mx, nm, lo, hi, '  (+%d matched elsewhere)' % done if done else '',
@@ -129,7 +153,7 @@ if __name__ == '__main__':
               % (len(wk), sum(x[0] for x in wk)))
         for b, cls, n, done, allf in wk[:min(TOP, 6)]: print('   %-48s %4d left %7d B  (%d of %d functions matched)' % (cls[:48], n, b, done, allf))
     if tails:
-        print('-- probably a Tribes file\'s tail (gap_owner.py chain; back-port with that file, not a Starsiege-only run): %d runs, %d B'
+        print('-- a Tribes file\'s code (placed by hand in tables/tribes_ranges.csv, or probably a file\'s tail by the gap_owner.py chain; back-port with that file, not a Starsiege-only run): %d runs, %d B'
               % (len(tails), sum(x[2] for x in tails)))
         for cls, n, b, tu, lo, hi in sorted(tails, key=lambda x: -x[2])[:TOP]:
             print('   %-48s %4d %7d B  %#x-%#x  %s' % (cls[:48], n, b, lo, hi, tu))

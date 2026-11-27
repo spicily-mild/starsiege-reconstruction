@@ -5,7 +5,10 @@ export const meta = {
   phases: [{ title: 'Class runs', detail: 'one matcher per class, files and work folders disjoint', model: 'sonnet' }],
 }
 // args.items: one object per agent (independent classes only: no two items share a range, a private header or a class family):
-//   {name, what, range, limits, brief, header, stem, lib?, facts?, model?, effort?}
+//   {name, what, range, limits, brief, header, stem, lib?, facts?, tribes?, model?, effort?}
+//   tribes  (2026-11-27) a Tribes file path or a list of them: the item is a BACK-PORT; the prompt says to start from them (skill backport)
+//   cap     (2026-11-27, a trial) about how many tool calls the agent may make before it reports and returns (default 60)
+//   model   reaches the agent call below (default sonnet); scripts/swarm_cost.py prints the model the replies name, per agent
 //   name    short, unique, letters/digits: the agent's work folder work/<name>, its tools folder and its report file
 //   what    the class or classes, in words;  range: the brief's `file, at least`;  limits: the addresses the agent may write inside
 //   brief   work/briefs/<CLASS>.md from scripts/make_brief.py;  header: private header name in recon/include;  stem: source file stem
@@ -37,12 +40,14 @@ BRIEF: ${it.brief} (RTTI, vtables, strings and callees per function, twin code t
 YOUR NAME: ${it.name}. In every shell: cd /home/olli/claude/transfer/linux_kit/starsiege && export SS_WORK=work/${it.name} SS_SWAPS=work/${it.name}/swaps.txt   (first: mkdir -p work/${it.name} && cp tools/swaps.txt work/${it.name}/swaps.txt)
 YOUR FILES: the private header recon/include/${it.header} (new; nothing else includes it), the source recon/${it.lib || 'program'}/code/${it.stem}.cpp and its parts ${it.stem}_pN.cpp, saved variants and helper scripts under recon/program/tools_${it.name}/, the full report recon/notes/reports/${it.name}_${DATE}.md.
 ${it.facts ? 'KNOWN: ' + it.facts : ''}
+${it.tribes ? 'BACK-PORT: this item is a Tribes file, not a file to write from nothing. Start from ' + [].concat(it.tribes).join(', ') + ' with the skill .claude/skills/backport/SKILL.md (copy it into YOUR FILES, then change it to the retail 1.000 form); the brief is the retail evidence.' : ''}
 RULES OF A PARALLEL RUN (they override the standing rules where they differ)
 - tools/check_state is serialised across all agents: a run waits for the others, and while ANY check runs the guard hook refuses writes into recon/include. A refused header edit is not an error: wait 60 seconds and repeat it. Iterate with scripts/port_file.py and scripts/funcdiff.py (your own folder, no lock).
 - Run the gate (tools/check_state --full > work/${it.name}/check_full.log 2>&1, then read its last 5 lines) only when parts are ready to prove, at most three times in the whole run.
 - Never edit an existing header in recon/include, tools/swaps.txt, tools/communal_pins.txt, docs/, tables/ or a recon file that is not yours; never commit; never run git checkout, stash, reset or clean. A needed change outside your files is a line under requests (file, member or line, the retail evidence).
 - If your gate fails only for a reason the lead must fix (a communal pin, a shared header, a swapped caller's name), keep the part, list its line under swaps_lines with the suffix " # unproven: <reason>" and say so under gate.
 - Before reporting a part: .venv/bin/python -I scripts/name_conflicts.py --objs work/${it.name} --list work/${it.name}/swaps.txt
+- CONTEXT IS THE COST: every tool call re-reads your whole conversation (last wave: up to 150 calls and 360k tokens per agent). Count your tool calls. After about ${it.cap || 60}: start no new function; leave your files compiling, prove what is ready (one gate run), write the report with the state of every unfinished function (what was tried, the first difference left) and return. A fresh agent continues from your report.
 ${D ? '- HARD DEADLINE ' + D + ' local time (date +%T, check it every few steps). At the deadline: make sure your files compile, write the report file, return. The run is stopped about a minute later.' : ''}
 RETURN: name; swaps_lines exactly as they must go into tools/swaps.txt; gate (the ALL CHECKS PASSED line of your last check, or why there is none); counts written / exact / functional / diff / unwritten; bytes_in_parts (bytes of the parts in swaps_lines); bounds (the file bounds you decided, one line); blocker (the largest exact run that could not be swapped and why); requests; report (the path of the full report).`
 const items = args.items || []

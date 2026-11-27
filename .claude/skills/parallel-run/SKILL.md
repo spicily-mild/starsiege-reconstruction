@@ -86,29 +86,71 @@ syntax error, fix the file and relaunch; nothing has started at that point.
 - Notes files in free form are fine for people but not for tools: the brief asks for `0xADDR | name | VERDICT`, and the
   re-check does not trust the verdict anyway.
 
-## 7. Class runs in parallel (S1; workflow `starsiege-classruns`, made 2026-11-22, not yet run)
+## 7. Class runs in parallel (S1; workflow `starsiege-classruns`, made 2026-11-22; six waves run by 2026-11-27)
 The 2026-11-18 workflow above predates the class-run method (brief, sonnet `matcher`, `accept_run.py`). For S1 bulk work use
 `.claude/workflows/starsiege-classruns.js`: one sonnet `matcher` per class, each with its own `SS_WORK`/`SS_SWAPS`, the standing
 rules from `.claude/agents/matcher.md`, no verifier agents (the lead's `accept_run.py` and the relink are the check).
-- **Items** (`recon/notes/classruns_<date>_args.json`: wave 1 = 8 runs in the owner's class order, wave 2 = 5 GUI runs): per class
-  `make_brief.py CLASS` (regenerate: `work/briefs` is not kept), `range` = the brief's `file, at least`, `limits` = its `may reach`
-  clipped at the neighbouring items and swapped files (the script refuses overlapping limits), a new private header and file stem
-  per item. Never two items of one class family or one private header (herc_p.h, tank_p.h, vehicle_p.h, staticShape_p.h runs stay
-  single). Check every path named in `facts` with `ls` before the launch (two were wrong in the first draft).
+Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 1.29 M agent tokens.
+- **The cost of a wave is the agents' re-reading** (2026-11-27, `swarm_cost.py`, `tables/swarm_runs.csv`). The harness's "subagent
+  tokens" (1.29 M) adds up each agent's LAST context only. In cost units (input 1, cache read 0.1; a unit is a share of that model's
+  price) the five agents were 14,754k, the lead's whole session to that point 2,057k (launch preparation 321k). Bytes in per 1,000
+  units: ircban (a back-port, 34 requests) 5.46, savegame 1.30, shapeview 1.28, button 1.02, aiman 0.37 (116-148 requests, contexts
+  of 270-360k); the lead's own file (Opus, context 80-170k, 42 requests, 1,728 B) 2.12. A first version of this line said the lead
+  cost ten times an agent per byte: it compared the harness total with the lead's re-reads, two different counts, and was wrong.
+- **Trial from the next wave: a run is capped at about 60 tool calls** (item field `cap`; the prompt tells the agent to leave its
+  files compiling, prove what is ready, report every unfinished function and return). 60 calls were about 150k of context in this
+  wave. An unfinished class comes back as a pass-2 item for a fresh agent. Gate of the trial: capped runs beat 1.2 B per 1,000 units
+  (this wave's average); if two waves do not, drop the cap.
+- **Start a wave right after a `/clear`.** A side task during a wave of more than about 30 requests goes to ONE agent with a fresh
+  context; a single small file the lead may take itself.
+- **Items: `wave_items.py` first** (2026-11-27; choosing five items by hand cost the lead about 25 requests):
+  `.venv/bin/python -I scripts/wave_items.py 5 > work/wave_items.log 2>&1`, read the whole log. It takes whole unported Tribes files
+  first, then the class queue's top rows; skips blocked rows, the single-run families and back-port continuations and says why; makes
+  the briefs (`work/briefs` is not kept); sets `range` (the brief's `file, at least`) and `limits` (its `may reach`, cut at the other
+  items, recorded runs and swapped files); puts twins, existing files and the Tribes check into `facts`; checks itself (no two limits
+  overlap, none holds a swapped file, every path exists) and writes `recon/notes/classruns_<date>_args.json`. The lead then reads
+  each brief's File extent section and edits `what` and `facts`. A line `CHECK THE RANGE` means the brief's range went astray.
+- **Every item gets the Tribes check before the launch** (owner, 2026-11-23; again 2026-11-27): two of that wave's "IRC classes"
+  were Tribes files and went in whole as back-ports (10 of 10 exact, 34 requests: 5.46 B per 1,000 cost units against 0.37-1.30 for
+  the four class runs), and GuiShapeView had `tribes/program/code/fearGuiShapeView.cpp` that nobody named (its Tribes class is
+  `FearGui::ShapeView`). The brief and `wave_items.py` now print "Tribes file of the same name". A back-port item carries
+  `tribes: [paths]`; the prompt then says to start from those files with the skill `backport`.
+- **A queue row can be blocked or no class run at all** (2026-11-27): "Herc float file" is blocked; the row
+  "Persistent::TaggedClass<ITRLighting>" was the unported Tribes file `itrcollision.cpp` (placed by the makefile's object order:
+  `tables/tribes_ranges.csv`, probe `makefile_holes.py`). Never two items of one class family or one private header (herc_p.h,
+  tank_p.h, vehicle_p.h, staticShape_p.h runs stay single).
 - **Before:** both repos clean, the full check passed, `sh tools/backup_repos.sh`, `mkdir -p recon/notes/reports`.
 - **Launch:** `Workflow({ name: "starsiege-classruns", args: { date: "YYYY-MM-DD", items: [...] } })`; `deadline: "HH:MM:SS"` only for
   a time box (then also the stop timer of section 3). No node on this machine: a syntax error shows at the launch, before any agent starts.
 - **What differs from a single run:** `check_state` is serialised by `flock`, and while any check runs the guard hook refuses writes
   to `recon/include`; the prompt tells agents to wait and retry and allows three gate runs each. The lead does NOT edit shared
   headers or run the default check while the run is on (same lock, and a header change invalidates the agents' objects).
-- **Wrap-up (the lead):** for each name `.venv/bin/python -I scripts/accept_run.py NAME --merge > work/accept_NAME.log 2>&1; tail -4`
-  (merges only parts that read 100% and have no UNRESOLVED-AFTER-SWAP); requests from the reports that need a pin or a header
-  change are done one at a time; ONE `tools/check_state --full`; on a failure `relink_triage.py`, then `swap_bisect.py` over the
-  new lines and park or drop the offender (a run reported as unproven "for the lead: delinker" gets ONE relink of its lines in its own
-  `SS_WORK` and a look at the VERDICT line and `x.map` before it is queued as a toolchain job: netstats, 2026-11-26, was trap 17's segment
-  form and went in after a ten-request fix); `accept_run.py --post` (BEFORE committing recon/: it harvests names only from uncommitted
-  files; after a commit run `names_from_recon.py` on the run's file stems by hand, 2026-11-22); several smaller checks (A: proven parts,
-  B: parts that need pins, C: header fixes) find an offender faster than one big one; a dynamic_cast target copied from a
-  byte-identical twin may be wrong (waitRoomDelegate_p4: GuiTabCtrl, not GuiButton): the relink shows the descriptor address; then per run the hand steps of the skill `starsiege-only`
-  (reported starts, quirk rows, `tables/class_runs.csv` and `tables/blockers.csv` rows, log entry), commit both repos, backup.
-- **Cost:** the lead cannot see agent tokens; note the owner's usage page before and after and write the difference in the log.
+- **Is a check running?** `flock -n work/.check_state.flock true || echo busy` (the lock `tools/check_state` holds while it runs or
+  waits; tested both ways 2026-11-27). Not `pgrep -f tools/check_state`: the shell that asks has that text in its own command line
+  and matches itself.
+- **If the lead does write a file during a wave** (2026-11-27): `recon/include` is locked nearly the whole time (five agents, up to
+  three gates each, back to back). A new private header can sit beside the source and be included as `"code/NAME.h"` (the compiler
+  runs in `recon/<lib>`); it moves to `recon/include` at the wrap-up. The pending steps go into a note under `recon/notes/` at once.
+- **Wrap-up (the lead; 22 minutes on 2026-11-27, aim for under 10), in this order:**
+  1. `.venv/bin/python -I scripts/accept_run.py NAME NAME ... --merge > work/accept.log 2>&1` for the runs whose gate passed (one
+     call; it merges only parts that read 100% with no UNRESOLVED-AFTER-SWAP, drops a swapped twin line that an added part covers
+     and prints it as TWIN COVERED, and does not put back a line the list lost since the agents copied it: NOT RE-ADDED). Read the log.
+  2. The lead's own lines, and requests from the reports that need a pin or a header change, one at a time.
+  3. ONE `tools/check_state --full`. On a failure `relink_triage.py`, then `swap_bisect.py` over the new lines; park or drop the offender.
+  4. `accept_run.py --post NAME NAME ...` ONCE (three minutes; everything it does is project-wide, so one call serves the wave;
+     BEFORE committing recon/: it harvests names only from uncommitted files; after a commit run `names_from_recon.py` on the files).
+  5. `python3 -I scripts/record_run.py NAME` per name (records that are in the tables already are skipped and printed; only a
+     contradiction refuses), then the hand steps of the skill `starsiege-only` that the report's records block did not cover.
+  6. Commit both repos, back up. `python3 -I scripts/swarm_cost.py <run folder> --date D --total N` (the cost table).
+  7. Only AFTER that commit: the unproven runs, each tested with its lines on the passing base in its own folder
+     (`SS_WORK=work/NAMEtest SS_SWAPS=work/NAMEtest/swaps.txt`), leaving out first the part whose data starts mid-dword.
+- **An agent's "the failure is probably not my parts" is a claim, not a result** (2026-11-27): the savegame agent said so; the lead's
+  test showed its part SaveGameRest_p1 was the cause (with it M4+ fails, data of other files 8 B late; without it ALL CHECKS PASSED).
+  A run reported as unproven "for the lead: delinker" gets ONE relink of its lines in its own `SS_WORK` and a look at the VERDICT
+  line and `x.map` before it is queued as a toolchain job (netstats, 2026-11-26: trap 17's segment form, in after a ten-request fix).
+- Older lessons that still hold: a dynamic_cast target copied from a byte-identical twin may be wrong (waitRoomDelegate_p4: GuiTabCtrl,
+  not GuiButton; the relink shows the descriptor address); check every path named in `facts` (the tool does it now).
+- **Cost:** `swarm_cost.py` after every wave (`tables/swarm_runs.csv`: per agent tokens, requests, cache read, cost units, bytes in).
+  One item per wave may carry `model` to compare models (the owner's question of 2026-11-27 whether Opus instead of Sonnet saves
+  tokens; proposed by the lead, not decided): compare `B/kunit` of that row with the Sonnet rows of the same kind of item, and
+  weigh the units by the models' prices. The model column is read from the replies, so it shows whether the override took.

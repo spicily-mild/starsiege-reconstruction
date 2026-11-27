@@ -5266,3 +5266,47 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ircban 2 whole Tribes back-ports (fearGuiIRCBanControl.cpp, fearGuiIRCChannelPropsCtrl.cpp; 10/10, 4,412 B), savegame 3 of 4 parts in (SaveGameRest_p1 fails M4+ by the lead's test: with p1 fails, without p1 passes).
 - Lead: recon/program/code/missionBrief_p1.cpp (0x5528b8-0x552f78, 5/5 exact, data 0x6e8448-0x6e8648): MissionBriefLoad/Flush/Echo, the reload, the sound-volume helper; header recon/include/missionBrief_p.h. Placeholders shutdownB/shutdownC/sub_552bc8 renamed (tables/placeholder_names.csv). Names guesses 0.3.
 - Result: 781 -> 804 files, 56.607% -> 57.304%, ALL CHECKS PASSED. Wrap-up cost: 5 x accept_run --post (~2 min each) + 3 full checks = ~22 min; run --post once next time if possible.
+- 77th: button class run (SimGui::GuiButton, retail 0x4d6fb8-0x4d9b84, file bounds decided from the Responder thunk markers; the brief's 0x4d9b7c
+  "function" is the 11th thunk): 37 functions written, 31 exact, 29 swapped in six parts (5132 B, gate ALL CHECKS PASSED, 786 swaps), 2 exact held
+  back by a mid-dword literal end (setLabelText, setKeyText), 6 DIFF (ctor C30, setBack, renderPlain, renderStyle7, renderDefault, setStyle); twin
+  GuiButton_4d73ac.cpp covered by part 2.
+- 77th, review of the wave (owner: "review our plans and this session, and improve any tools, skills, or docs"; done by one agent with
+  a fresh context, re-checked by the lead). Tools, each with its gate:
+  - `accept_run.py`: several names per call, `--post NAME ...` once per wave, a covered twin line dropped on `--merge`, `--list`/`--base`
+    for a replay. Gate, on scratch copies of the swaps list of 8463009 with the five agents' objects: exactly the two twin lines the
+    lead had dropped by hand are dropped (GuiButton_4d73ac, GuiShapeView_g_4ed474), 21 lines added, result = the committed list minus
+    the lead's four own lines; five names in one call = five calls (lists byte-identical); single-name output unchanged but for the two
+    TWIN COVERED lines; `--post` old / new / new with five names wrote the same files in 175 / 175 / 173 s (it is project-wide: the
+    wrap-up ran it five times, 875 s, for the work of one). The replay found a second fault: a later agent's stale copy put a
+    dropped twin line back (now NOT RE-ADDED, by the committed list).
+  - `record_run.py`: `button` was refused because `--post` had written its start 0x4d7530 as `confirmed` first; now an existing
+    record is skipped and printed and only a contradiction refuses, naming both rows. Gate probe: 3 of 3 tests (fixture as it is: 0 new,
+    6 skipped, 0 contradictions; one cell changed: 1 skipped, 5 contradictions with both rows; keys changed: 6 new). button's rows
+    written (blocker, class_run, quirk C88, log entry; the start skipped), table lint 0 bad.
+  - `range_state.py` (new): `--all` = functional 68, lib 701, matching 9146, unstarted 5011 = the STATUS figures line; matching bytes 1,589,780.
+  - `wave_items.py` (new, two rounds): self-check passed for N = 5 and 8; skips "Herc float file" as blocked; offers the old
+    "ITRLighting" row as a BACK-PORT of itrcollision.cpp; range equal to the hand-made args for 17 of 28 older items (start 20, end 23;
+    the 11 others not examined); Tribes check 5 of 5 on this wave's items. 18 s with five briefs. A draft, not a file bound.
+  - `swarm_cost.py` (new) + `tables/swarm_runs.csv` (5 rows, run wf_0ab91644-a61): tool uses 507 = the harness's 507; longest agent
+    35.98 min = 2,158,895 ms; tokens 1,289,164 against the harness's 1,289,268 (104 under, cause not found). 17,816 B in over 24 of 25
+    lines = 13.8 KB per million tokens; per 1,000 cost units: ircban (back-port) 5.46 B, savegame 1.30, shapeview 1.28, button 1.02,
+    aiman 0.37. `session_review.py --agents` now sees workflow agents.
+  - `next_targets.py` / `session_start.py`: the list of unswapped Tribes files had a 1,500 B threshold, a top 12 and a 6-line cut,
+    none printed; fearGuiIRCBanControl.cpp (1,296 B anchored) was never shown and STATUS said "Tribes files: none open". Now every
+    file with unstarted code has a row and the rest are named. Replay on 8463009: 5 files with unstarted code (both IRC files
+    among them) + 8 named without = all 13.
+  - **The queue row "Persistent::TaggedClass<ITRLighting>" (0x5fe430-0x600954, 22 functions, 9,508 B) is the unported Tribes file
+    itrcollision.cpp**, not part of the swapped itrlighting.cpp (that file ends at 0x5fcdb8): it is the hole between the swapped
+    itrrender.cpp and itrmetrics.cpp, where the Tribes makefile's object list has itrcollision. New `tables/tribes_ranges.csv` (read by
+    `gap_owner.py`: queue 414,420 -> 404,912 B, Tribes-file section 5,672 -> 15,180 B) and probe `makefile_holes.py` (leave-one-out
+    88.2% of 119 objects enclosed by their neighbours, 8 of 27 lists used; one hole over 1,000 B, this one).
+  - `tribes_relatives.py`: line "Tribes file of the same name" (probe `same_name_gate.py`: answers for 88 of 213 classes, right 88
+    times of 89). It names `fearGuiShapeView.cpp` for SimGui::GuiShapeView (the shapeview run did not have that line) and, through
+    `wave_items.py`, fearGuiIRCHelpControl.cpp for the queue row at 0x4c2d18-0x4c3a18.
+  - Workflow `starsiege-classruns`: item field `tribes` (a BACK-PORT line in the prompt); `model` reaches the agent call (read, not run).
+  Docs: skill `parallel-run` §7 rewritten (wave lessons, wrap-up order), WORK_PACKAGES §1.7 and S1 (three small additions), HARNESS
+  section, STATUS (57 lines, under 9,000 B), AFTER_RECONSTRUCTION (MissionBriefEcho's CinematicSmk line), SCRIPT_FACTS §21 and
+  EXCHANGE_NOTES N-027 (MissionBrief commands), N-028 (tools), export run (118 files, refused 0, RESULT: OK). Mission-brief records:
+  class_runs row, differences_1999 row (names: guesses 0.3), placeholder rows' commit. Header request, not done: the info block's
+  +0x10 is `planet` (retail 0x4ef161 passes it to Campaign::getInventory), vehCustController_p.h:80 calls it campaignName.
+- Lead's check of the above (same day): gates re-run (range_state --all = STATUS figures; record_run_gate 3 of 3; table lint 118, 0 bad; wave_items self-check PASSED; full check ALL CHECKS PASSED, 804 files). CORRECTION by the lead: the "lead cost ten times an agent per byte" figure was wrong (it compared the harness's last-context total with the lead's re-reads). In cost units: agents 14,754k for 17,816 B (0.37-5.46 B per 1,000 units, average 1.21), the lead's missionBrief_p1 815k for 1,728 B (2.12; Opus units). Skill and WORK_PACKAGES corrected. Added: a 60-tool-call cap per class run as a trial (workflow field `cap`), `wave_items.py --help` no longer runs the tool. Next wave prepared: recon/notes/classruns_2026-11-27_args_draft.json (inputconfigp on Opus, pair scanxentry). ITRLighting row = unported Tribes itrcollision.cpp (the lead's "inside itrlighting.cpp" to the owner was wrong in the file, right in the kind: a back-port).
