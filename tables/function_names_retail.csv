@@ -6153,7 +6153,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x53b13c,24,,,,0x53fd7c,strings,
 0x53b154,52,,,,0x53fd94,strings,
 0x53b188,32,SimGui::MainMenuDelegate::processEvent,carried:vtable-override,80,0x53fdc8,vtable SimGui::MainMenuDelegate#8 [same-size],SimGui::MainMenuDelegate#8
-0x53b1a8,388,,,,,,
+0x53b1a8,144,,,,,,
+0x53b238,244,,start:status,,,,
 0x53b32c,56,,,,,,
 0x53b364,12,,,,,,
 0x53b370,252,,,,,,SimGui::PlayDelegate#13

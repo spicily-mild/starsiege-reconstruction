@@ -339,7 +339,6 @@ recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
 # retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
 recon/twins/int/code/ComboBox_g_4dd3b8.cpp 4dd3b8
-recon/twins/int/code/MainMenuDelegate_g_53b188.cpp 53b188
 recon/twins/int/code/SelectionSet_43760c.cpp 43760c
 # recon/twins/int/code/GFXGlideDevice_g_626220.cpp 626220   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp 4095a8
@@ -856,3 +855,14 @@ recon/program/code/simGuiSquadController.cpp 503780 6db674
 recon/program/code/missionBrief_p2.cpp 552f78
 recon/program/code/simGuiEncyList_p1.cpp 507f60
 recon/program/code/simGuiEncyList_p2.cpp 5083ec
+recon/program/code/esBeamRenderImage_p10.cpp 491394
+recon/program/code/esBeamRenderImage_p12.cpp 492cf8
+recon/program/code/aiManeuver_p16.cpp 42686c
+recon/program/code/saveLoadDelegate_p1.cpp 541988 6e62b8
+recon/program/code/saveLoadDelegate_p2.cpp 541b90 6e62e0
+recon/program/code/saveLoadDelegate_p3.cpp 541cd4 6e6300
+recon/program/code/simGuiProfilePack_p1.cpp 4d64a8 6d5dd4
+recon/program/code/simGuiProfilePack_p2.cpp 4d6c5c
+recon/program/code/mainMenuDelegate_p1.cpp 53a82c 6e4acc
+recon/program/code/mainMenuDelegate_p2.cpp 53ad88 6e4c1e
+recon/program/code/mainMenuDelegate_p3.cpp 53b13c 6e4dd8

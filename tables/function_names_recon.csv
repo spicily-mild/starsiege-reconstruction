@@ -2160,3 +2160,47 @@ addr,name,confidence,evidence
 0x508988,SimGui::GuiEncyList::write,30,exact recon (recon/program/code/simGuiEncyList.cpp); guess from retail use
 0x55302c,Reporter::report,30,exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use
 0x5531f0,Reporter::reset,30,exact recon (recon/program/code/missionBrief_p2.cpp); guess from retail use
+0x491394,BeamSwitch::update,30,exact recon (recon/program/code/esBeamRenderImage_p10.cpp); guess from retail use
+0x4d63f4,SimGui::GuiProfilePack::GuiProfilePack,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6444,SimGui::GuiProfilePack::~GuiProfilePack,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d64a8,SimGui::GuiProfilePack::onAdd,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6550,SimGui::GuiProfilePack::onRemove,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6564,SimGui::GuiProfilePack::clearEntries,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d65b8,SimGui::GuiProfilePack::loadProfiles,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d67cc,SimGui::GuiProfilePack::setAscending,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6860,SimGui::GuiProfilePack::onMouseMove,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6888,SimGui::GuiProfilePack::setSelected,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d68e8,SimGui::GuiProfilePack::getSelected,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6928,SimGui::GuiProfilePack::cellSelected,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6978,SimGui::GuiProfilePack::onPreRender,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6980,SimGui::GuiProfilePack::onRenderCell,20,"draft, not exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use"
+0x4d6c5c,SimGui::GuiProfilePack::inspectWrite,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6c9c,SimGui::GuiProfilePack::inspectRead,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6ce8,SimGui::GuiProfilePack::read,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x4d6da4,SimGui::GuiProfilePack::write,30,exact recon (recon/program/code/simGuiProfilePack.cpp); guess from retail use
+0x53a82c,SimGui::MainMenuDelegate::onMessage,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53aa24,SimGui::MainMenuDelegate::selectTab,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53aac8,SimGui::MainMenuDelegate::onAdd,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53abc8,SimGui::MainMenuDelegate::preRender,20,"draft, not exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use"
+0x53ad88,SimGui::MainMenuDelegate::onNewContentControl,20,"draft, not exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use"
+0x53b13c,SimGui::MainMenuDelegate::onSimMessageEvent,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53b154,SimGui::MainMenuDelegate::onSimTimeEvent,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53b188,SimGui::MainMenuDelegate::processEvent,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x53b1a8,SimGui::MainMenuDelegate::beginLaunch,30,exact recon (recon/program/code/mainMenuDelegate.cpp); guess from retail use
+0x541950,SimGui::SaveLoadDelegate::SaveLoadDelegate,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541988,SimGui::SaveLoadDelegate::onNewContentControl,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541a64,SimGui::SaveLoadDelegate::onAdd,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541aa0,SimGui::SaveLoadDelegate::setPage,20,"draft, not exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use"
+0x541b90,SimGui::SaveLoadDelegate::refreshFileList,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541c34,SimGui::SaveLoadDelegate::getFileName,20,"draft, not exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use"
+0x541cd4,SimGui::SaveLoadDelegate::showInfo,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541e64,SimGui::SaveLoadDelegate::doSave,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x541eb8,SimGui::SaveLoadDelegate::selectionChanged,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x5420bc,SimGui::SaveLoadDelegate::onSave,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x542174,SimGui::SaveLoadDelegate::onLoad,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x5421e4,SimGui::SaveLoadDelegate::onDelete,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x542238,SimGui::SaveLoadDelegate::leave,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x542260,SimGui::SaveLoadDelegate::onCancel,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x54228c,SimGui::SaveLoadDelegate::onMessage,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x542330,SimGui::SaveLoadDelegate::onDialogPop,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use
+0x5423b4,SimGui::SaveLoadDelegate::preRender,30,exact recon (recon/program/code/saveLoadDelegate.cpp); guess from retail use

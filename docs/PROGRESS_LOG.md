@@ -5386,3 +5386,17 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Header requests collected for the headers agent in STATUS Next 2 (PosCode, RandomGen, EncyclopediaEntry, ReportCount ctor, second Reporter, SaveGame.h blob +4).
 - Lead check of the queue label for row 0x4c2d18: already fixed in tables/class_runs.csv row 99 (IRC server list), nothing to do.
 - Session review: lead 729k units (about 45 requests, context up to about 135k), agents 6,932k units; 0 failed calls, 0 repeats. Tool fix: record_run.py takes a record key without its colon (HARNESS 80th). Exchange note N-031.
+- 2026-11-27e profilepack: GuiProfilePack (profile faces/logos grid) 16 of 17 functions exact, parts p1 0x4d64a8 (1240 B, data 0x6d5dd4) and p2
+  0x4d6c5c (544 B) pass the gate; onRenderCell DIFF one frame slot
+
+## 2026-11-27 (81st session): wave 2026-11-27e (4 Sonnet class runs + 1 Opus pilot, capped at 60 calls)
+- Items: beam3 (ESBeam pass 3), aiman3 (Navigator pass 3), saveload (SaveLoadDelegate), profilepack (GuiProfilePack, Opus pilot), mainmenudele
+  (MainMenuDelegate; Tribes dlgMainMenu.cpp is a 60-line relative, not a back-port). 5 of 5 gates passed; accept_run merged 11 lines and dropped
+  the twin MainMenuDelegate_g_53b188 (covered by mainMenuDelegate_p3). One full check: 838 -> 848 files, 58.776% -> 59.045%, ALL CHECKS PASSED.
+- Cost (swarm_cost.py): 899k agent tokens, 8,900k units, 7,480 B in, 0.84 B per 1,000 units; 33 min. Opus pilot profilepack 1.14 against the
+  Sonnet rows 0.45-0.99 (third Opus pair: Opus ahead per unit, but its units cost more; weigh by price).
+- Leads from the reports: beam tail 0x494040-0x494248 and ctors wait on the whole class (C30); 0x492f58 at 98.4% (scheduling). aiman 0x426ca4
+  98.9% (def loaded twice), 0x42a728 functional (switch on ecx). SaveLoad file 0x541950-0x5424e4 (ctor 0x541950 C30; setPage, getFileName DIFF
+  at stop rule); GuiButton declared locally in saveLoadDelegate*.cpp: move to saveLoadDelegate_p.h. MainMenuDelegate: two files in the brief
+  range (PlayDelegate file 0x53b32c-0x53b974 for a fresh agent); mainMenuDelegate_p.h still holds stand-in names (headers clean-up).
+  ProfilePack: twin J11Dbg_4d63d4 is compareEntries (qsort, _stricmp): replace the twin with a part.
