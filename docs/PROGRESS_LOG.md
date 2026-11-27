@@ -5238,3 +5238,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   names placed, lead spot-checked 0x6283c8 Glide::Surface::flip and 0x5654c8 Persistent::Base::writeVersion against Tribes; added to
   function_names_recon.csv as guesses (60-85); the rest are mostly not in 1.000. N-025, exported. (3) `record_run.py`: class_runs key is
   run + file (a run with two files was refused).
+- 75th session, queue totals (owner: "Fix this"): `class_queue.py` and `work_coverage.py` gave different "queue" bytes (8,076 B apart;
+  the 6.8 KB first reported mixed figures from before and after the ircjoin relink). Cause: two copies of the rule, both by run majority,
+  in a different order, and work_coverage counted every `file_runs.csv` row as queue. Row by row (probe in the session scratchpad): the
+  DatRegistry rest 0x5528b8-0x553650 (3,480 B, never worked, STATUS says queued) was hidden as "worked"; SimNetObject's inline destructor
+  0x407a2c and SimDebrisCloud::Database 0x4bbe1c were "Tribes tails" of files 1.5 MB away (they lie in recorded runs' ranges);
+  16,772 B of rows outside every recorded range rode along as worked, 9,412 B inside one as queue. Now ONE row-level definition,
+  `class_queue.categories()` (not_class_runs.csv, then a recorded run's retail_range, then a gap_owner chain, else queue), called by
+  work_coverage. Both print queue 484,660 B, worked 603,620 B, tail 5,672 B, not-runs 21,608 B; the queue's range column now shows the
+  open rows only (SimGui::Delegate 0x52c480-0x52cc74, was 0x4240b8-0x5bd0fc).

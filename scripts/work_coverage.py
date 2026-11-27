@@ -12,6 +12,7 @@ Part 1, buckets (every unstarted function is in exactly one):
   class run, worked, code left  class_queue.py's section under the ranking (a recorded run of tables/class_runs.csv; blockers.csv)
   class run, Tribes tail        class_queue.py's "probably a Tribes file's tail" section (gap_owner chain)
   class row in a SKIP block     not code (stubs, RTTI descriptors: class_queue SKIP)
+  (the four class-run lines come from class_queue.categories(), one row-level rule since 2026-11-26: the totals of the two scripts are equal)
   class row in a NOT_RUNS block a known file's inline/communal tail (tables/not_class_runs.csv, class_queue NOT_RUNS)
   Tribes file, not swapped      its named range; next_targets.py (top table with an object, else its gap_owner section)
   gap credited                  a '?gap' in the chain of a not-swapped Tribes file (gap_owner.py; next_targets.py prints it)
@@ -78,14 +79,10 @@ def audit():
             if rows[j]['tu'] == '?gap': credited.append((rows[j]['a'], rows[j]['b'], r['tu']))
     blk = open(ROOT + '/tables/blockers.csv', encoding='utf-8', errors='replace').read().lower()
     ms = list(csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
-    runs = collections.defaultdict(list)
-    for r in ms:
-        if r['tu'].startswith('class:'): runs[r['tu']].append(r)
-    W = []                                      # as class_queue.py: ranges a recorded class run worked
-    for r in csv.DictReader(open(ROOT + '/tables/class_runs.csv', newline='', encoding='utf-8', errors='replace')):
-        if r['runs'].strip().lower() in ('', 'none', '-'): continue
-        W += [(int(m.group(1), 16), int(m.group(2), 16)) for m in re.finditer(r'0x([0-9a-f]+)-0x([0-9a-f]+)', r['retail_range'].lower())]
-    started = {t for t, rr in runs.items() if 2 * sum(1 for x in rr if any(lo <= int(x['addr'], 16) < hi for lo, hi in W)) > len(rr)}
+    import class_queue as CQ                    # the ONE definition of what a class-run row is (2026-11-26; the two scripts' totals differed by 8,076 B)
+    cat = CQ.categories()
+    KEY = {'queue': 'class run, not worked yet (queue)', 'worked': 'class run, worked before, code left', 'tail': 'class run, Tribes tail',
+           'not_run': 'class row in a NOT_RUNS block (a file\'s tail)'}
     B = collections.OrderedDict((k, [0, 0]) for k in (
         'class run, not worked yet (queue)', 'class run, worked before, code left', 'class run, Tribes tail', 'class row in a SKIP block (not code)', 'class row in a NOT_RUNS block (a file\'s tail)',
         'Tribes file not swapped, recon copy', 'Tribes file not swapped, NO recon copy', 'gap credited to a not-swapped file',
@@ -97,11 +94,8 @@ def audit():
         a = int(r['addr'], 16); s = int(r['size'] or 0); t = r['tu']; tot[0] += 1; tot[1] += s
         if t.startswith('class:'):
             if any(lo <= a < hi for lo, hi in SKIP): k = 'class row in a SKIP block (not code)'
-            elif any(lo <= a < hi for lo, hi in NOT_RUNS): k = 'class row in a NOT_RUNS block (a file\'s tail)'
-            elif any(lo <= a < hi for lo, hi, _ in tails): k = 'class run, Tribes tail'
-            elif t in started: k = 'class run, worked before, code left'
-            else: k = 'class run, not worked yet (queue)'
-        elif t.startswith('?') and any(lo <= a < hi for lo, hi in FR): k = 'class run, not worked yet (queue)'   # tables/file_runs.csv
+            else: k = KEY[cat[r['addr']][0]]
+        elif t.startswith('?') and any(lo <= a < hi for lo, hi in FR): k = KEY[cat[r['addr']][0]] if r['addr'] in cat else 'class run, not worked yet (queue)'   # tables/file_runs.csv
         elif t.startswith('?'):
             own = next((tu for lo, hi, tu in credited if lo <= a < hi), None)
             k = 'gap credited to a not-swapped file' if own else 'BLIND: gap without an owner'
