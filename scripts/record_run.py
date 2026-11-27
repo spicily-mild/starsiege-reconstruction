@@ -68,7 +68,8 @@ def parse(path):
             continue
         if not inside or not l.strip(): continue
         if not l[0].isspace():
-            m = re.fullmatch(r'([a-z_]+):\s*', l)
+            m = re.fullmatch(r'([a-z_]+):?\s*', l)    # a bare key without the colon is taken too (wave 2026-11-27d: 3 of 5 reports)
+            if m and not l.rstrip().endswith(':'): print('%s:%d: note: record key %r without its colon, taken' % (path, n, m.group(1)))
             if not m: sys.exit('%s:%d: a record key must stand alone (`key:`), got: %s' % (path, n, l[:60]))
             if m.group(1) not in FIELDS: sys.exit('%s:%d: unknown key %r (known: %s)' % (path, n, m.group(1), ', '.join(FIELDS)))
             recs.append((m.group(1), {}, n)); continue

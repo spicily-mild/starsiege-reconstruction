@@ -571,3 +571,7 @@ Usage and each gate's score are in the docstrings; what each is for:
   times when it answers, answers for 41% of 213 classes; probe `same_name_gate.py`); the brief carries the line.
 - Is a check running? `flock -n work/.check_state.flock true || echo busy` (the lock `tools/check_state` holds while it runs or waits).
   Not `pgrep -f tools/check_state`: the asking shell's own command line holds that text and matches.
+
+## 80th session (2026-11-27)
+- `scripts/record_run.py`: a records key written without its colon (`class_run` instead of `class_run:`) is now taken with a note
+  instead of refused (three of five reports of wave 2026-11-27d had it). Gate re-run: record_run_gate.py 3 of 3.

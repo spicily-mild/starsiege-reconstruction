@@ -501,3 +501,14 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
   not pay on class runs here. Capped runs (60 tool calls) halve what a run costs; a Tribes back-port gave 6.07 B per 1,000 units.
 - **Tool:** `scripts/port_file.py` no longer crashes on a swaps line with no data address and a trailing `# comment` (our relink tool;
   not exported).
+
+## N-031 (2026-11-27) For all three: wave 2026-11-27d (80th session) names and figures
+- **Retail 1.000, now reconstructed byte-exact in the relink (names guesses 0.2-0.4 unless RTTI):** `SimGui::GuiSquadController` whole
+  (0x503780-0x5042a0, 18 functions; data 0x6db674-0x6db87b); `SimGui::GuiEncyList` 12 functions (0x507f60-0x508aa0; onRender 0x508104
+  not yet); the mission-brief Reporter's report/reset (0x552f78-0x5532af); ESBeam advanceNode 0x49234c, getClass 0x493a98,
+  packUpdate 0x493aa0; AI Navigator helpers 0x426710, 0x4267e8, 0x42d0e0, 0x42d800.
+- **Layout facts:** the encyclopedia entry read by 0x508104 holds the line starts at +0x18 and the line lengths at +0x1c (our earlier
+  header names had them the other way round). The beam position coder (PosCode, 0x49045c-0x4908ac) is 0x1c bytes: two Point3F and a
+  terrain pointer.
+- **Figure:** 838 files in the relink, 58.776% of reconstructable bytes (was 58.501%). Tables changed: class_runs, workarounds
+  (W-043), swarm_runs (wave cost 1.10 B per 1,000 cost units, five Sonnet runs), names. No request to anyone.
