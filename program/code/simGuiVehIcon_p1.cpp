@@ -176,9 +176,9 @@ void GuiVehIcon::setVehicle(Vehicle *v)
 }
 
 // 0x50355c (GUESS 0.2)
-void GuiVehIcon::loadVehicle(const char *a, const char *b)
+void GuiVehIcon::loadVehicle(int size, const char *data)
 {
-   Parent::loadVehicle(a, b);
+   Parent::loadVehicle(size, data);
    yaw = startYaw;
 }
 

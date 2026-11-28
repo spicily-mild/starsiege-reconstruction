@@ -36,7 +36,7 @@ public:
    virtual void onRemove();             // slot 14 0x4edddc
    void setVehicle(Vehicle *v);         // 0x4edecc (GUESS 0.2)
    void showFile(const char *name);     // 0x4ede44 (GUESS 0.2)
-   void loadVehicle(const char *a, const char *b);   // 0x4ede84 (GUESS 0.2: the second route in, a vehicle from memory: 0x467da0 loadVehicleFromMemory)
+   void loadVehicle(int size, const char *data);   // 0x4ede84 (GUESS 0.2: the second route in, a vehicle from memory: passes both to 0x467da0 loadVehicleFromMemory(int size, const void *data), retail name; was (const char *a, const char *b), 2026-11-28)
 };
 
 class GuiVehIcon : public GuiVehicleView
@@ -63,7 +63,7 @@ public:
    virtual void inspectWrite(Inspect *insp);                                   // slot 12, 0x5033c0
    Persistent::Base::Error write( StreamIO &sio, int, int );                   // slot 1, 0x503448
    void setVehicle(Vehicle *v);                                                // 0x503544 (GUESS 0.3)
-   void loadVehicle(const char *a, const char *b);                             // 0x50355c (GUESS 0.2)
+   void loadVehicle(int size, const char *data);                               // 0x50355c (GUESS 0.2; was (const char *a, const char *b): the size is SaveGame blob +4)
    void showFile(const char *name);                                            // 0x503574 (GUESS 0.3)
    Persistent::Base::Error read( StreamIO &sio, int, int );                    // slot 0, 0x50358c
 };

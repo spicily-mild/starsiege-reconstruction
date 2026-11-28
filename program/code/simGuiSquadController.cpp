@@ -246,9 +246,9 @@ void GuiSquadController::updateVehicles()
       GuiVehIcon *icon = dynamic_cast<GuiVehIcon *>(findControlWithTag(iconTags[i]));
       if (icon)
       {
-         if ((const char *)gSaveGame.blobs[i].size != 0)
+         if (gSaveGame.blobs[i].size != 0)
          {
-            icon->loadVehicle((const char *)gSaveGame.blobs[i].size, gSaveGame.blobs[i].data);
+            icon->loadVehicle(gSaveGame.blobs[i].size, gSaveGame.blobs[i].data);   // (size, data): SaveGame blob +4 is the size (loadVehicleFromMemory 0x467da0)
             icon->setHelpTag(0x1fef2);
          }
          else

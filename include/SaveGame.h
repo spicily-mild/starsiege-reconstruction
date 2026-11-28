@@ -129,7 +129,7 @@ public:
    Vector<Pilot *> pilotsA;              // +0x140
    Vector<Pilot *> pilotsB;              // +0x150
    Pilot *current[4];                    // +0x160
-   struct Blob { char *data; int size; } blobs[4];   // +0x170 (a size and a heap copy of a file's bytes)
+   struct Blob { char *data; int size; } blobs[4];   // +0x170 (a size and a heap copy of a file's bytes); +4 stays an int size (2026-11-28: copied with new char[size], filled by Vehicle::saveToMemory(&data, &size) 0x479468, read by loadVehicleFromMemory(size, data) 0x467da0 through GuiVehIcon::loadVehicle; the squad screen cast was the wrong signature)
    Campaign *campaign;                   // +0x190
    bool ownsCampaign;                    // +0x194
    char pad195[3];
