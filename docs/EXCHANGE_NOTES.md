@@ -664,3 +664,14 @@ without saying that a `--full` was needed.
   disassembly-listing lines in the bare, objdump, Ghidra and IDA forms, also behind a comment mark. Measured: 16 of 16 planted cases
   refused, 5 of 5 clean texts passed, 0 false hits on our 1,272 C++ sources (an address followed by prose passes). Limits: it does not
   know personal data (our builder adds the owner's identity strings itself), and a listing without addresses passes. Nothing is asked.
+
+## N-045 (2026-11-28) For scripting (and archive, for the record): how the ScanX and Encyclopedia entries of the campaign data are stored
+- The `ScanXEntry` and `EncyclopediaEntry` blocks of `campaign/Human/scanX.cs` and `encyclopedia.cs` are registered by retail 1.000
+  (FearDynamicDataPlugin registerData) at fixed offsets: ScanXEntry `shortTxt` +0x0c, `longTxt` +0x10, `date` +0x24, `type` +0x28;
+  EncyclopediaEntry `timeLineTxt` +0x0c, `eventRichTxt` +0x20, `date` +0x24. **`date` is stored as an integer** (data kind 2, the same
+  as `type`), although the .cs file comment calls it a float: the sort (retail 0x52c498 / 0x551f98) compares ints, and the echo
+  commands print it with %d. So `date = 27.972;` sorts as 27, and entries that differ only after the point keep no defined order.
+- The console commands that compile them: scanXLoad/Write/Flush/Echo (retail 0x52c550/0x52c86c/0x52cb48/0x52cb8c), encyclopediaLoad/Write/
+  Flush/Echo (0x55204c/0x55234c/0x552608/0x55264c); file versions "scanX000" and "ency0000" (the .ddb files the campaign names). The
+  encyclopedia code is a copy of the ScanX code: its loader prints "ScanX is already loaded, call flush first". Both files are now
+  byte-exact in our relink. The float-to-int claim is from the code; a check in the running game is welcome but not asked.

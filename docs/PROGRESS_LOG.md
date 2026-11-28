@@ -5674,3 +5674,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   wrapText on the long text +0x10. ScanXEntry moved out of guiScanXList.h into `recon/include/scanXEntry_p.h` (pad1 +1 now type4/int8,
   ctor/dtor declared); simGuiScanxEntry, simGuiTicker, omniwebDelegate (not swapped) still compile. Names guesses 0.3/0.5
   (FearDynamicDataPlugin_p.h command names); +0x24/+0x28 are the echo's "date"/"type" (names id/tag kept).
+- 2026-11-28, 96th (lead, owner's hint): ScanXEntry and EncyclopediaEntry fields take the 1999 script names (campaign/Human/scanX.cs,
+  encyclopedia.cs; retail registerData puts them at these offsets): shortTxt/longTxt/date/type, timeLineTxt/eventRichTxt; date is an
+  int in retail although the .cs comment says float (N-045). 6 placeholder rows. ALL CHECKS PASSED, 886 files, 60.752% unchanged.
