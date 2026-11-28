@@ -1,0 +1,6 @@
+start _SimGui_GuiCanvas_onDeviceChange_qqruil_0x4be9cc: exact False, same size False, -S 92.3%, raw 87.2%
+round 1: 44 candidates
+  better: split_and  exact False same size False -S 97.2 raw 85.9
+round 2: 128 candidates
+  better: split_and+split_and  exact False same size True -S 100.0 raw 98.0
+best: split_and+split_and -> exact False same size True -S 100.0 raw 98.0 (start -S 92.3 raw 87.2); body in recon/notes/permuter/guiCanvas_onDeviceChange/best.cpp.txt

@@ -1,0 +1,73 @@
+{
+   if (!Console->getBoolVariable("$IsDedicatedServer", false))
+   {
+      if (event == DBT_DEVICEARRIVAL)
+      {
+         if (!cdInfo.f0 || (cdInfo.f0 & cdInfo.type))
+         {
+            cdInfo.findCD(manager);
+            Redbook *rb = getRedbookObj();
+            if (rb)
+               rb->open(this);
+            flushSearchPath(Console->getVariable("$consoleWorld::appendedSearchPath"));
+         }
+      }
+      else if (event == DBT_DEVICEREMOVECOMPLETE)
+      {
+         if (getDelegate()) if (dynamic_cast<IntroDelegate *>(getDelegate()))
+         {
+            if (isFullScreen())
+               setFullScreen(false);
+            Parent::onDeviceChange(event, data);
+            return;
+         }
+         DEV_BROADCAST_VOLUME *vol = (DEV_BROADCAST_VOLUME *)data;
+         DEV_BROADCAST_HDR *hdr = (DEV_BROADCAST_HDR *)vol;
+         if (hdr->dbch_devicetype == DBT_DEVTYP_VOLUME) if ((vol->dbcv_flags & DBTF_MEDIA) && !cdInfo.flag)
+         {
+            cdInfo.findCD(manager);
+            if (!cdInfo.f0 || (cdInfo.f0 & cdInfo.type))
+               return;
+            cdInfo.flag = true;
+            g_canvasMousePassThrough = true;
+            Redbook *rb = getRedbookObj();
+            if (rb)
+               rb->close();
+            bool wasFullScreen = false;
+            if (isFullScreen())
+            {
+               wasFullScreen = true;
+               setFullScreen(false);
+            }
+            while (!(cdInfo.f0 & cdInfo.type))
+            {
+               const char *msg;
+               switch (cdInfo.f0)
+               {
+               case 1:
+                  msg = SimTagDictionary::getString(manager, 0x200e4);
+                  break;
+               case 2:
+                  msg = SimTagDictionary::getString(manager, 0x200e5);
+                  break;
+               case 3:
+               default:
+                  msg = SimTagDictionary::getString(manager, 0x200e6);
+                  break;
+               }
+               if (MessageBox(hWnd, msg, SimTagDictionary::getString(manager, 0x200e7), MB_OKCANCEL | MB_ICONHAND) != IDOK)
+                  exit(1);
+               cdInfo.findCD(manager);
+            }
+            if (rb)
+               rb->open(this);
+            flushSearchPath(Console->getVariable("$consoleWorld::appendedSearchPath"));
+            cdInfo.flag = false;
+            g_canvasMousePassThrough = false;
+            if (wasFullScreen)
+               setFullScreen(true);
+         }
+      }
+   }
+   Parent::onDeviceChange(event, data);
+}
