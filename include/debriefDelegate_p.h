@@ -31,6 +31,7 @@
 #include "soundFX.h"
 #include "SaveGame.h"
 #include "missionBriefInfo_p.h"
+#include "fearGuiTextFormat_p.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -50,21 +51,8 @@ extern void leaveSaveLoad(SimManager *manager, SimGui::Canvas *canvas);  // 0x53
 
 namespace SimGui
 {
-// the controls of other 1999 files that this screen creates. fearGuiTextFormat_p.h (GuiTextWrap / GuiTextFormat) cannot be included: its GuiTextWrap
-// declares no constructor (retail 0x4ff88c is called out of line), and a second declaration of the class would clash. As guiMisBriefController_p.h:
-class GuiTextWrap : public TextWrap                  // RTTI 0x4c94a8, 540 B (0x21c); its constructor 0x4ff88c is another file's
-{
-public:
-   char pad210[0x21c - 0x210];
-   GuiTextWrap();                                    // 0x4ff88c
-   virtual ~GuiTextWrap();                           // declared only
-};
-class GuiTextFormat : public TextFormat              // RTTI 0x4c2c48, 764 B; the constructor is inline in the 1999 file (TextFormat::TextFormat, then the vptr stores)
-{
-public:
-   virtual ~GuiTextFormat();                         // declared only
-   // no pad: the Tribes TextFormat is already 0x2fc B (the retail GuiTextFormat adds nothing; the retail `new` asks for 0x2fc)
-};
+// the controls of other 1999 files that this screen creates: GuiTextWrap / GuiTextFormat from fearGuiTextFormat_p.h (included above; it declares the
+// out-of-line GuiTextWrap constructor 0x4ff88c since 2026-11-28; before, a local copy of both classes stood here with declared-only virtual dtors).
 // RTTI 0x4be7b4 (740 B = 0x2e4), base SimpleText@0 (0x2e0): one dword more, cleared by the constructor 0x4be558 (out of line, another file). Tribes'
 // simGuiBulletSimpleText.h has three members (0x2ec B): retail 1.000 differs, so the class is declared here (sources.py BulletSimpleText).
 class BulletSimpleText : public SimpleText

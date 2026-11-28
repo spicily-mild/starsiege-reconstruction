@@ -21,7 +21,7 @@
 #include "resManager.h"
 #include "simGuiTextEdit.h"       // the Tribes TextEdit (retail size 1084 B = 0x43c, RTTI SimGui::TextEdit)
 
-namespace Sfx { class Manager : public SimObject { public: void play(DWORD tag); }; }   // 0x5af408 (function_names_retail.csv: Sfx::Manager::play, 85)
+#include "soundFX.h"              // Sfx::Manager::play(DWORD) 0x5af408 (was a stand-in declaration here until 2026-11-28: it clashed with soundFX.h, W-050)
 
 namespace SimGui
 {
@@ -106,6 +106,7 @@ public:
    Int32 loseFocusMessage;                  // +0x454
    BYTE lastKey;                            // +0x458
 
+   GuiTextEdit();                                       // 0x4e269c (out of line; as ircTextEdit_p.h)
    virtual bool onAdd();                                // slot 13, 0x4e2ae0
    virtual void onKeyDown(const Event &event);          // slot 59 (Responder slot 13), 0x4e2798
    virtual bool loseFirstResponder();                   // slot 60 (Responder slot 15), 0x4e270c

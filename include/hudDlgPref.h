@@ -6,17 +6,13 @@
 
 #include "simGuiHud2.h"
 #include "simGuiSimpleText.h"
+#include "guiCombo_p.h"
 
 namespace SimGui
 {
 
-// WORKAROUND W-new (dlgchat 2026-11-28): the real declarations are in guiCombo_p.h / guiTextEdit_p.h (GuiComboBox 0x4dd3a8 getArrayCtrl,
-// GuiTextList::getSelectedText 0x4e388c), but guiTextEdit_p.h declares a stand-in `Sfx::Manager` that clashes with soundFX.h, which
-// actionCoordinator.h (needed for ActionCoordinator::find/mapActions and StreamClientView) pulls in: "Multiple declaration for Sfx::Manager".
-// Only the two members this file calls are declared, with the real class names (so the mangled names are retail's).
-class GuiTextList : public SimpleText { public: const char *getSelectedText(); };
-class GuiComboTextList : public GuiTextList {};
-class GuiComboBox : public SimpleText { public: GuiComboTextList *getArrayCtrl(); };
+// GuiTextList / GuiComboTextList / GuiComboBox: guiCombo_p.h (minimal stand-ins stood here until 2026-11-28: guiTextEdit_p.h's Sfx::Manager stand-in
+// clashed with soundFX.h, W-035).
 
 // One size mode of the pop-up (0x30 B; two at 0x280). The empty inline constructor is retail 0x529628 (a bare `ret`, given to the vector constructor).
 struct HudPrefSet

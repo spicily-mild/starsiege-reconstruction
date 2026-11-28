@@ -36,7 +36,9 @@ private:
 public:
    Resource<GFXBitmap> frame;           // +0x210
    bool ignoreMouse;                    // +0x214 (GUESS 0.3)
-   Int32 pad218;                        // +0x218 (TextWrap is 0x210 = 528 B: waitRoomDelegate_p.h)
+   Int32 value;                         // +0x218 (TextWrap is 0x210 = 528 B: waitRoomDelegate_p.h); never touched here; the briefing (guiMisBriefController_p.h) stores
+                                        //   the row's index in it (objective number, drop point number): name from there, GUESS 0.3; was pad218
+   GuiTextWrap();                                                              // 0x4ff88c (out of line: debriefDelegate, simGuiMisBriefController call it)
 
    virtual bool onAdd();                                                       // slot 13, 0x4ff900
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4ff944
