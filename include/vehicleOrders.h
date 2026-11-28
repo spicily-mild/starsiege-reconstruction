@@ -55,6 +55,7 @@ public:
 };
 
 // Retail: the object at Vehicle+0x2f4 (autopilot / navigator; GUESS 0.3). Only the members the order code uses.
+struct NavCommand;                  // aiManeuver_p.h (kind +0x20)
 class Navigator
 {
 public:
@@ -76,7 +77,8 @@ public:
    void goTo(void *spot, int speed, int when);                // 0x4266b4 (GUESS)
    void moveToObject(SimObject *obj, Point3F *offset, int id);// 0x426310 (GUESS)
    void aimAt(SimObject *obj, int a, float v);                // 0x42659c (GUESS)
-   void cancelPath();                                         // 0x42a4f4 (GUESS)
+   void sub_42a4f4(NavCommand *c);   // 0x42a4f4: apply a navigation command (aiManeuver_p19; was cancelPath(), a GUESS with no argument:
+                                     // retail 0x4abc20 passes the event of onNavigationStopped in edx, 2026-11-28)
    void moveToPoint(Point3F *p, int unk);                     // 0x426658 (GUESS)
 };
 
@@ -255,7 +257,7 @@ public:
 
    // this file
    void onHostArrived();                                   // 0x4abbe0 (GUESS)
-   bool onNavigationStopped();                             // 0x4abc20 (GUESS)
+   bool onNavigationStopped(const SimEvent *ev);           // 0x4abc20 (GUESS; ev from processEvent 0x46a9b3, in edx)
    bool onLocalNavigationArrived(const VehicleNavEvent *ev);   // 0x4abc30
    bool onLocalNavigationTimedOut(const VehicleNavEvent *ev);  // 0x4abc90
    bool onIssueOrderEvent(const IssueOrderEvent *ev);      // 0x4abca8

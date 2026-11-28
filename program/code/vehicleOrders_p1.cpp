@@ -15,9 +15,9 @@ void Vehicle::onHostArrived()
 }
 
 // 0x4abc20 (GUESS 0.2)
-bool Vehicle::onNavigationStopped()
+bool Vehicle::onNavigationStopped(const SimEvent *ev)
 {
-   nav->cancelPath();
+   nav->sub_42a4f4((NavCommand *)ev);
    return true;
 }
 
