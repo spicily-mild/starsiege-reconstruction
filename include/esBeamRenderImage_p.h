@@ -46,7 +46,9 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
    char pad0[0x44];
    int expId44, expId48, expId4c;     // +0x44/+0x48/+0x4c: explosion ids (0x492f58 compares its expId with them; GUESS 0.3)
    int snd50, snd54, snd58;           // +0x50/+0x54/+0x58: sound id cached from the explosion record (record +0x10) of expId44/48/4c
-   char pad5c[0x68 - 0x5c];
+   char pad5c[0x60 - 0x5c];
+   float f60;                         // +0x60 (beam7: step: the simulation rate, dt * f60 advances the beam clock fec; GUESS 0.2)
+   char pad64[0x68 - 0x64];
    float f68;                         // +0x68 (momentum scale - 1, 0x492cf8)
    float f6c;                         // +0x6c (pack: written when duration < f6c)
    char pad70[0x7b - 0x70];
@@ -63,7 +65,9 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
    char pad109[0x10c - 0x109];
    float f10c;                        // +0x10c (beam5: the second point is placed by the object when < 1.0; GUESS 0.2)
    float f110;                        // +0x110 (> 0: the random seed f100 is sent)
-   char pad114[4];
+   char pad114[0x128 - 0x114];
+   bool b128;                         // +0x128 (beam7: step: picks one of the two collision masks at 0x6b9cb0/b4; GUESS 0.2)
+   char pad129[3];
 };
 
 #include "posCode_p.h"               // PosCode (0x1c B), shared with the vehicle headers since 2026-11-28
@@ -94,7 +98,7 @@ class ESBeamRenderImage : public SimRenderImage
 public:
    Point3F pos;                       // +0x14
    Point3F vel;                       // +0x20
-   int i2c;                           // +0x2c (beam5: 0x491d64's third argument)
+   float i2c;                         // +0x2c (a float since beam7: it is fe4's value) (beam5: 0x491d64's third argument)
    bool b30, b31;                     // +0x30/+0x31 (beam5: cleared on the client)
    char pad32[0x34 - 0x32];
    Point3F v34;                       // +0x34 (beam6: render lerps v34 -> v40 by f4c / f50 for the half width of the two ends; GUESS 0.2)
@@ -187,7 +191,7 @@ public:
    SimNetObject *notifyObj;             // +0xdc
    bool fe0;                          // +0xe0
    char pade1[3];
-   int fe4;                           // +0xe4
+   float fe4;                         // +0xe4 (beam7: a float: step adds the duration to it and passes it to sub_491d64; was int)
    float fe8;                         // +0xe8
    float fec;                         // +0xec
    float ff0;                         // +0xf0 (a float: 0x492cf8 computes fabs(data->f6c - ff0); resetState only zeroes it)
@@ -237,11 +241,11 @@ public:
    void resetState();                 // 0x491504
    void pickMode();                   // 0x491660
    void sub_4916c0();                 // 0x4916c0 (1700 B)
-   void sub_491d64(Point3F *a, Point3F *b, int c);   // 0x491d64 (1512 B; this in eax, a in edx, b in ecx, c on the stack; GUESS 0.2)
+   void sub_491d64(Point3F *a, Point3F *b, float c);   // 0x491d64 (1512 B; this in eax, a in edx, b in ecx, c on the stack; GUESS 0.2)
    void sub_492cf8(BeamCollision *ev);   // 0x492cf8
    void sub_492f58(BeamHit *hit, int expId, int arg, bool debris);   // 0x492f58
    void advanceNode();                // 0x49234c
-   void step(float dt);               // 0x492364 (1632 B, not written)
+   void step(float dt);               // 0x492364 (1632 B, beam7 p18)
    void stepA();                      // 0x4929c4
    void stepB();                      // 0x492acc
    void setupNode();                  // 0x492bf4

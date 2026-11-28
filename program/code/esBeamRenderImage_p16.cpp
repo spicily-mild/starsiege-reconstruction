@@ -28,7 +28,7 @@ static inline void beamNormalize(Point3F &d)
 // re-aimed at the second end pd0 (placed through the query 0x495 of notifyObj when the flags allow it), the turn limited by f10c (dot product against
 // b), then up to +-f110 of noise per component from the beam's generator, each time normalised (a zero vector becomes 0,0,1).
 // The literals after the function in retail (1.0, 1e-6-like, 0.0, 2^-32 at 0x49233c..) are the compiler's.
-void ESBeam::sub_491d64(Point3F *a, Point3F *b, int c)
+void ESBeam::sub_491d64(Point3F *a, Point3F *b, float c)
 {
    curNode = (curNode + 1) % nodeCount;
    Point3F d;
