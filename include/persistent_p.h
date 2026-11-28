@@ -35,7 +35,7 @@ public:
    HostDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~HostDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class JoinDelegate : public Delegate
@@ -50,7 +50,7 @@ public:
    JoinDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~JoinDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class SplashDelegate : public Delegate
@@ -58,7 +58,7 @@ class SplashDelegate : public Delegate
 public:
    char body[0x4];   // +0x58: members unknown (size from the `new` of retail's create())
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~SplashDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
@@ -72,7 +72,7 @@ public:
    OptionsDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~OptionsDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class MainMenuDelegate : public Delegate
@@ -80,7 +80,7 @@ class MainMenuDelegate : public Delegate
 public:
    char body[0x1c];   // +0x58: members unknown (size from the `new` of retail's create())
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~MainMenuDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool processEvent(const SimEvent *event);
    virtual bool onAdd();
    virtual void preRender();
@@ -95,7 +95,7 @@ public:
    PlayDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~PlayDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class DedicatedDelegate : public Delegate
@@ -103,7 +103,7 @@ class DedicatedDelegate : public Delegate
 public:
    char body[0x4];   // +0x58: members unknown (size from the `new` of retail's create())
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~DedicatedDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual Int32 onDialogPop(Control *dialogGui, Int32 message);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
@@ -116,7 +116,7 @@ public:
    WaitRoomDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~WaitRoomDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class RecPlayerDelegate : public Delegate
@@ -126,7 +126,7 @@ public:
    RecPlayerDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~RecPlayerDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class SPMainDelegate : public Delegate
@@ -134,11 +134,14 @@ class SPMainDelegate : public Delegate
 public:
    char p58[8];   // +0x58
    Resource<GFXPalette> res;   // +0x60
-   char pad64[0xc];
+   char p64[8];   // +0x64
+   bool flag6c;   // +0x6c
+   char pad6d[0x3];
    SPMainDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~SPMainDelegate() {}   // slot 7
+   virtual void vfunc_32();   // slot 32, a NEW virtual (retail 0x53f828, 788 B; name unknown): Scramble's vtable has 33 slots like SPMain's (vtables.txt), so it is declared whether or not this vtable is emitted here
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class IntroDelegate : public Delegate
@@ -148,7 +151,7 @@ public:
    bool flag;   // +0x5c
    char pad5d[0x3];
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~IntroDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void preRender();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
@@ -161,7 +164,7 @@ class LoadingDelegate : public Delegate
 public:
    char body[0x4];   // +0x58: members unknown (size from the `new` of retail's create())
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~LoadingDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void preRender();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
@@ -175,7 +178,7 @@ public:
    VehLabDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~VehLabDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class VehDepotDelegate : public Delegate
@@ -185,7 +188,7 @@ public:
    VehDepotDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~VehDepotDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class OmniwebDelegate : public Delegate
@@ -195,7 +198,7 @@ public:
    OmniwebDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~OmniwebDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class ProfileDelegate : public Delegate
@@ -215,7 +218,7 @@ public:
    SaveLoadDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~SaveLoadDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class RecruitDelegate : public Delegate
@@ -240,7 +243,7 @@ public:
    DebriefDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~DebriefDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class SmkCinDelegate : public Delegate
@@ -250,7 +253,7 @@ public:
    bool flag;   // +0x5c
    char pad5d[0x3];
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~SmkCinDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void preRender();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
@@ -265,7 +268,7 @@ public:
    MapViewDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~MapViewDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class InputConfigDelegate : public Delegate
@@ -281,7 +284,7 @@ public:
    InputConfigDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~InputConfigDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class TrainingDelegate : public Delegate
@@ -292,7 +295,7 @@ public:
    TrainingDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~TrainingDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class IRCDelegate : public Delegate
@@ -308,20 +311,20 @@ public:
 class ScrambleDelegate : public SPMainDelegate
 {
 public:
-   // 0x6c: a bool set to 1 by the inline constructor (retail 0x52e8b8); size 0x70 = SPMainDelegate
-   bool flag6c;
+   // no members: size 0x70 = SPMainDelegate; the inline constructor (retail 0x52e8b8) sets SPMainDelegate::flag6c = 1
+   ScrambleDelegate() { flag6c = 1; }
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~ScrambleDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
 };
 
 class TheTeamDelegate : public Delegate
 {
 public:
    int p58;   // +0x58
-   Vector<Int32> list;   // +0x5c
+   Vector<const char *> list;   // +0x5c
    char pad6c[0x4];
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~TheTeamDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
@@ -332,7 +335,7 @@ class TutorialDelegate : public Delegate
 public:
    char body[0x8];   // +0x58: members unknown (size from the `new` of retail's create())
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual ~TutorialDelegate() {}   // slot 7
+   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);

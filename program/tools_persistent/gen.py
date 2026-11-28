@@ -12,8 +12,8 @@ members = {
           (0x98, "ESCSDelegate::GameInfo info;")],
  "Debrief": [(0x58, "char head[12];"), (0x64, "SaveGame::Inventory inv0;"), (0x1594, "SaveGame::Inventory inv1;"), (0x2ac4, "SaveGame::Inventory inv2;"), (0x3ff4, "SaveGame::Inventory inv3;"), (0x5524, "SaveGame::Inventory inv4;")],   # five separate members (typeinfo lists five entries; names GUESS)
  "Training": [(0x58, "int p58;"), (0x5c, "Vector<TrainingMission *> missions;"), (0x6c, "")],
- "TheTeam": [(0x58, "int p58;"), (0x5c, "Vector<Int32> list;"), (0x6c, "")],
- "SPMain": [(0x58, "char p58[8];"), (0x60, "Resource<GFXPalette> res;"), (0x64, "")],
+ "TheTeam": [(0x58, "int p58;"), (0x5c, "Vector<const char *> list;"), (0x6c, "")],   # element type: the inline dtor calls 0x4233d0, which the passing relink's map names Vector<const char*>::~Vector (Vector<long> is 0x40d240; 2026-11-27, 88th)
+ "SPMain": [(0x58, "char p58[8];"), (0x60, "Resource<GFXPalette> res;"), (0x64, "char p64[8];"), (0x6c, "bool flag6c;"), (0x6d, "")],   # flag6c: ScrambleDelegate's inline ctor sets it (retail 0x52e8db); Scramble's size is SPMain's 0x70, so it is SPMain's member (name GUESS)
  "Scramble": [],
  "SmkCin": [(0x58, "int p58;"), (0x5c, "bool flag;"), (0x5d, "")],
  "Intro": [(0x58, "int p58;"), (0x5c, "bool flag;"), (0x5d, "")],
@@ -40,8 +40,8 @@ def cls(n):
     base = "SPMainDelegate" if n == "Scramble" else "Delegate"
     L.append("class %sDelegate : public %s\n{\npublic:" % (n, base))
     if n == "Scramble":
-        L.append("   // 0x6c: a bool set to 1 by the inline constructor (retail 0x52e8b8); size 0x70 = SPMainDelegate")
-        L.append("   bool flag6c;")
+        L.append("   // no members: size 0x70 = SPMainDelegate; the inline constructor (retail 0x52e8b8) sets SPMainDelegate::flag6c = 1")
+        L.append("   ScrambleDelegate() { flag6c = 1; }")
     else:
         off = 0x58; ms = members.get(n)
         if ms is None:
@@ -59,8 +59,9 @@ def cls(n):
     if n not in inline_ctor:
         L.append("   virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here")
     L.append("   virtual Persistent::AbstractTaggedClass *getClass();   // slot 5")
+    if n == "SPMain": L.append("   virtual void vfunc_32();   // slot 32, a NEW virtual (retail 0x53f828, 788 B; name unknown): Scramble's vtable has 33 slots like SPMain's (vtables.txt), so it is declared whether or not this vtable is emitted here")
     if n in ext_dtor: L.append("   virtual ~%sDelegate();   // slot 7, defined in its own file" % n)
-    else: L.append("   virtual ~%sDelegate() {}   // slot 7" % n)
+    else: L.append("   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)")
     for v in virt.get(n, []) if n in inline_ctor else []:
         d = decl[v]; L.append("   " + (d if d.startswith("virtual") else "virtual " + d))
     L.append("};")
