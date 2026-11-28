@@ -5642,3 +5642,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0x4e7718, ours). Package `../starsiege_outside`: 203 files, 1,510,300 B, one commit 6b83748 (neutral identity, UTC), not pushed:
   the owner's steps are in docs/OUTSIDE_RUNS.md. Earlier builds (d890fd4, 97f4b03, d166520) were never pushed. No recon change;
   885 files, 60.674% unchanged.
+- 2026-11-28, 96th (lead, W-043): EncyclopediaEntry split out of datRegistry_p.h into `recon/include/encyclopediaEntry_p.h` (with
+  the list `encyclopedia` 0x74c0fc); the same-layout stand-in in guiEncyList_p.h is gone. +0x18/+0x1c were named the wrong way round:
+  now lineStarts/lineLengths (writer 0x55234c writes wrapText's startLineOffset then lineLen, loader 0x55204c reads them into +0x18
+  then +0x1c, onRender 0x508104 agrees; names still guesses 0.4; placeholder_names.csv 2 rows). simGuiEncyList.cpp (whole, not
+  swapped: onRender DIFF) still compiles. ALL CHECKS PASSED, 885 files, 60.674% unchanged (recon 9b9fa1a).
