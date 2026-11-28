@@ -57,7 +57,10 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
    float f94, f98;                    // +0x94/+0x98: damage at age fraction 1 / 0 (0x492cf8)
    float f9c, fa0;                    // +0x9c/+0xa0 (beam5: 0x4916c0 copies f9c into f504 and computes (fa0 - f9c) / f6c; GUESS 0.2)
    bool f_a4;                         // +0xa4
-   char pada5[0xf4 - 0xa5];
+   char map1[0x20];                   // +0xa5 (beam8: query 0x402 copies it into the node material's map file when the colour mode is 0: GUESS 0.3)
+   char map2[0x20];                   // +0xc5 (mode 1)
+   char pade5[3];
+   float fe8, fec, ff0;               // +0xe8/+0xec/+0xf0 (beam8: the three colour components, rounded for GFXPalette::GetNearestColor; GUESS 0.3)
    float ff4, ff8;                    // +0xf4 (copied into every node's +0xc0), +0xf8 (beam5: ceil(ff8 / duration) + 1 nodes; and -ec; GUESS 0.2)
    float duration;                    // +0xfc
    char pad100[0x108 - 0x100];
@@ -72,12 +75,13 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
 
 #include "posCode_p.h"               // PosCode (0x1c B), shared with the vehicle headers since 2026-11-28
 
+namespace TS { class Camera; }
 struct BeamSwitch                     // helper object of 0x491394 (GUESS 0.2: int at +4, float at +8; vtable or base at +0)
 {
    int pad0;
    int kind;                          // +4
    float value;                       // +8
-   void update();                     // 0x491394
+   void update(TS::Camera *cam);      // 0x491394 (beam8: the query 0x402 passes the render context's camera in edx; the function ignores it; GUESS 0.3)
 };
 
 struct BeamHit                        // what 0x492f58 reads from its second argument (GUESS 0.3)
@@ -219,7 +223,8 @@ public:
    int f520;                          // +0x520
    float f524;                        // +0x524
    bool f528;                         // +0x528
-   char pad529[7];
+   char pad529[3];
+   int f52c;                          // +0x52c (beam8: 0 or 1 from f528; stored into every node's +4 (SimRenderImage::itype))
    BeamVictim *target;                // +0x530
 #ifdef ESBEAM_CTOR_PART
    Vector<unsigned int> vec;          // +0x534: ctor(short 5); the ctors call 0x447160, the dtor 0x447130 = the Vector<unsigned int> copies (tools/communal_pins.txt), so the element mangles as unsigned int (UInt32 is unsigned long here: tul); was Vector<int> (2026-11-28 lead)
@@ -252,7 +257,7 @@ public:
    void sub_49324c();                 // 0x49324c
    bool onMessageEvent(const SimMessageEvent *ev);   // 0x49328c
    bool onTimeEvent(const SimEvent *ev);             // 0x493360
-   bool sub_4933c8(SimQuery *q);      // 0x4933c8 (1744 B, not written)
+   bool sub_4933c8(SimRenderQueryImage *q);      // 0x4933c8 (1744 B, not written)
    DWORD packUpdate(Net::GhostManager *gm, DWORD updateMask, BitStream *stream);   // 0x493aa0 (slot 25)
    void unpackUpdate(Net::GhostManager *gm, BitStream *stream);                    // 0x493d28 (slot 26)
    bool onAdd();                      // 0x493194

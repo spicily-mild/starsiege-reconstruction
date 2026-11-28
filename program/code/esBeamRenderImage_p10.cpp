@@ -5,7 +5,7 @@
 #include "simAction.h"
 #include "esBeamRenderImage_p.h"
 
-void BeamSwitch::update()
+void BeamSwitch::update(TS::Camera *)
 {
    switch (kind) {
       default: value = 0.0f; break;

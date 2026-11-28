@@ -13,55 +13,99 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simAction.h"
+#include <g_surfac.h>
+#include <g_pal.h>
+#include <ts.h>
+#include <simResource.h>
+#include <simRenderGrp.h>
+#include <m_dot.h>
+#include <string.h>
 #include "esBeamRenderImage_p.h"
 
-struct BeamImageQuery : public SimQuery     // the query 0x402 (GUESS 0.3: like SimImageQuery, a count at +8 and the image pointers from +0xc)
-{
-   int count;                          // +8
-   ESBeamRenderImage *image[0x3f];     // +0xc..
-   char pad[0x40c - 0x108];
-   void *ctx;                          // +0x40c
-};
 
-bool ESBeam::sub_4933c8(SimQuery *qq)
+bool ESBeam::sub_4933c8(SimRenderQueryImage *q)
 {
-   BeamImageQuery *q = (BeamImageQuery *)qq;
    if (f545)
       return false;
    if (fec < 0.0f)
       setupNode();
-   int cn = nodeCount;
-   q->count = (curNode + cn - nextNode) % cn + 1;
-   ESBeamRenderImage **out = q->image;
-   int prev = -1;
-   for (int i = 0; i < q->count; i++)
+   TSRenderContext *rc = q->renderContext;
+   GFXSurface *srf = rc->getSurface();
+   f528 = (srf->getCaps() & 1) != 0;
+   if (!f546 || nodes[curNode].bc4 != nodes[curNode].bc5)
    {
-      int n = (nextNode + i) % nodeCount;
-      ((BeamSwitch *)&nodes[n])->update();
-      if (!nodes[n].b31)
+      if (f528)
+         f52c = 1;
+      else
+         f52c = 0;
+      if (!f51c)
+      {
+         GFXPalette *pal = srf->getPalette();
+         f518 = pal->GetNearestColor((int)data->fe8, (int)data->fec, (int)data->ff0);
+      }
+      for (int i = 0; i < nodeCount; i++)
+      {
+         if (f51c)
+         {
+            if (f528)
+            {
+               nodes[i].mat.fParams.fFlags = f520 | 0x2000;
+               strcpy(nodes[i].mat.fParams.fMapFile, data->map2);
+            }
+            else
+            {
+               nodes[i].mat.fParams.fFlags = f520 | 0x1000;
+               strcpy(nodes[i].mat.fParams.fMapFile, data->map1);
+            }
+            nodes[i].mat.load(*SimResource::get(manager), true);
+         }
+         nodes[i].bc4 = f528;
+         nodes[i].itype = (SimRenderImage::ImageType)f52c;
+         nodes[i].fill6c = f518;
+      }
+   }
+   int prev = -1;
+   q->count = (curNode + nodeCount - nextNode) % nodeCount + 1;
+   for (int k = 0; k < q->count; k++)
+   {
+      int n = (nextNode + k) % nodeCount;
+      ((BeamSwitch *)&nodes[n])->update(rc->getCamera());
+      if (!nodes[n].b31 || SimGame::isPlayback)
       {
          nodes[n].b31 = true;
-         Point3F c;
-         c = nodes[n].vel;
-         c.normalize();
+         if (data->f7b)
+         {
+            Point3F t = rc->getCamera()->getTCW().p;
+            t -= nodes[n].prev;
+            m_cross(t, nodes[n].vel, &nodes[n].v40);
+         }
+         else
+            m_cross(pac, nodes[n].vel, &nodes[n].v40);
+         nodes[n].v40.normalizef();
          float s = (nodes[n].i2c + data->duration) * f500 + f504;
          nodes[n].v40 *= s;
       }
-      if (!nodes[n].b30)
+      if (!nodes[n].b30 || SimGame::isPlayback)
       {
          nodes[n].b30 = true;
-         if (prev == -1 || !nodes[prev].b31)
+         if (prev != -1 && nodes[prev].b31)
+            nodes[n].v34 = nodes[prev].v40;
+         else
          {
-            Point3F c;
-            c = nodes[n].vel;
-            c.normalize();
+            if (data->f7b)
+            {
+               Point3F t = rc->getCamera()->getTCW().p;
+               t -= nodes[n].prev;
+               m_cross(t, nodes[n].vel, &nodes[n].v34);
+            }
+            else
+               m_cross(pac, nodes[n].vel, &nodes[n].v34);
+            nodes[n].v34.normalizef();
             float s = nodes[n].i2c * f500 + f504;
             nodes[n].v34 *= s;
          }
-         else
-            nodes[n].v34 = nodes[prev].v40;
       }
-      *out++ = &nodes[n];
+      q->image[k] = &nodes[n];
       prev = n;
    }
    f546 = true;

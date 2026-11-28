@@ -22,7 +22,7 @@ bool ESBeam::onTimeEvent(const SimEvent *)
 bool ESBeam::processQuery(SimQuery *q)
 {
    switch (q->type) {
-      case 0x402: return sub_4933c8(q);
+      case 0x402: return sub_4933c8((SimRenderQueryImage *)q);
    }
    return SimObject::processQuery(q);
 }
