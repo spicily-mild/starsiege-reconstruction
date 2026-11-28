@@ -62,7 +62,7 @@ DWORD MainMenuDelegate::onMessage(SimObject *sender, DWORD msg)
       if (simCanvas)
       {
          Console->setBoolVariable("$pref::GWC::SIM_IS_FULLSCREEN", simCanvas->isFullScreen());
-         GFXDevice *dev = ((GWCanvasView_g *) simCanvas)->fullscreenDevice;
+         GFXDevice *dev = simCanvas->getFullScreenDevice();
          if (dev)
             Console->setVariable("$pref::GWC::SIM_FS_DEVICE", simCanvas->getDeviceName(dev->getDeviceId()));
       }
@@ -104,7 +104,7 @@ bool MainMenuDelegate::onAdd()
    loadInputConfig();
    shown = true;
    lastTime = manager->getCurrentTime();
-   mouse = ((CanvasView_g *) canvas)->getCursorPos();
+   mouse = canvas->getCursorPos();
    recordings = 0;
    WIN32_FIND_DATA fd;
    HANDLE h = FindFirstFile("recordings/*.rec", &fd);

@@ -33,34 +33,15 @@ extern void stopShellMusic();           // 0x55ac80
 extern void setMusicList(const char *list);   // 0x460e10 (GUESS 0.3)
 extern void setMenuMode(bool a, bool b);      // 0x509350 (GUESS 0.2)
 
-// the retail code reads GWCanvas' device members directly (+0x13c fullscreen, +0x140 windowed, +0x144 current), see optionsDelegate_p.h
-struct GWCanvasView_g
-{
-   char pad[0x13c];
-   GFXDevice *fullscreenDevice;
-   GFXDevice *windowedDevice;
-   GFXDevice *current;
-};
-
-// the Canvas' cursor position (+0x1fc / +0x200, floats; as waitRoomDelegate_p.h) and a flag byte +0x1a8 (GUESS: the system cursor is shown)
-struct CanvasView_g
-{
-   char pad[0x1a8];
-   bool cursorOn;                           // +0x1a8
-   char pad1[0x1fc - 0x1a9];
-   float cursorX;                           // +0x1fc
-   float cursorY;                           // +0x200
-   Point2I getCursorPos() { return Point2I((int) cursorX, (int) cursorY); }   // GUESS (inline in the 1999 header, as waitRoomDelegate_p.h)
-};
+// GWCanvas' fullscreenDevice (+0x13c) and Canvas' cursorON (+0x1a8) / cursorPt (+0x1fc) are read through their own inline accessors
+// (gwCanvas.h getFullScreenDevice, simGuiCanvas.h isCursorON / getCursorPos; offsets checked with class_layout.py 2026-11-28); the stand-ins
+// GWCanvasView_g and CanvasView_g are gone.
 extern Redbook *getRedbook();           // 0x55aa48 (SimGame::get()->getManager(2): the CD audio object; GUESS name 0.3)
 extern float gCDVolumeBias;             // 0x6f4bc4 (float, value 0 in the exe at load; GUESS 0.1)
 extern void stopRedbook();             // 0x5a4b20 (GUESS 0.2: Redbook::stop of the object getRedbook returns)
 extern bool gConsoleHooked;             // 0x75796c (GUESS 0.1: tested before the console plugin)
 
-// globals of the main menu (retail .bss; names GUESSES 0.2)
-extern BitSet32 gMenuMode;                  // 0x71d394 (which of the three tabs / launch buttons was pressed)
-extern BitSet32 gMenuMask;                  // 0x71d398
-extern bool gMenuBusy;                  // 0x71d3a8
+// (gMenuMode 0x71d394, gMenuMask 0x71d398, gMenuBusy 0x71d3a8 were unused stand-ins: they are cdInfo.f0, .type and .flag, cdInfo_p.h)
 
 namespace SimGui
 {

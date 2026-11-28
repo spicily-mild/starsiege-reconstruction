@@ -68,7 +68,7 @@ DWORD MainMenuDelegate::onMessage(SimObject *sender, DWORD msg)
       if (simCanvas)
       {
          Console->setBoolVariable("$pref::GWC::SIM_IS_FULLSCREEN", simCanvas->isFullScreen());
-         GFXDevice *dev = ((GWCanvasView_g *) simCanvas)->fullscreenDevice;
+         GFXDevice *dev = simCanvas->getFullScreenDevice();
          if (dev)
             Console->setVariable("$pref::GWC::SIM_FS_DEVICE", simCanvas->getDeviceName(dev->getDeviceId()));
       }
@@ -110,7 +110,7 @@ bool MainMenuDelegate::onAdd()
    loadInputConfig();
    shown = true;
    lastTime = manager->getCurrentTime();
-   mouse = ((CanvasView_g *) canvas)->getCursorPos();
+   mouse = canvas->getCursorPos();
    recordings = 0;
    WIN32_FIND_DATA fd;
    HANDLE h = FindFirstFile("recordings/*.rec", &fd);
@@ -133,7 +133,7 @@ void MainMenuDelegate::preRender()
       Console->evaluate("joinServer($CmdLineJoinAddr, $CmdLineJoinPassword);", true);
       return;
    }
-   if (!((CanvasView_g *) canvas)->cursorOn)
+   if (!canvas->isCursorON())
       Console->evaluate("clientCursorOn();", true);
    if (!recordings)
       return;
@@ -141,12 +141,12 @@ void MainMenuDelegate::preRender()
    {
       if (!SimGame::get()->getConsole()->active())
       {
-         if (!(mouse != ((CanvasView_g *) canvas)->getCursorPos()))
+         if (!(mouse != canvas->getCursorPos()))
             goto idle;
       }
    }
    lastTime = manager->getCurrentTime();
-   mouse = ((CanvasView_g *) canvas)->getCursorPos();
+   mouse = canvas->getCursorPos();
 idle:
    float t = manager->getCurrentTime();
    float elapsed = t - lastTime;
