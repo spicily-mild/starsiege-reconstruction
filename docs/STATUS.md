@@ -1,7 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-28, 91st: beam6-9 + toolchain, p13/p14/p17/p18/p19 in, 882 files, 60.623%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
-Exchange (2026-11-28): the others' `110 lines look like C/C++ source` error was our exchange_check.py cache (counts kept across a rule change); fixed by a rule tag per cache row, N-040, exported, `--full` OK.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
@@ -27,7 +26,7 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033 (b, c), R-038 (4), R-039..R-047, R-054..R-059 (R-061/R-062 closed 2026-11-28: `AFTER_RECONSTRUCTION.md` frame-rate section). L-007 comes with
-   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). R-063 done (N-039). Askers to close: A-013 (N-035, N-037), S-028 (answered 2026-11-28, §22), S-009, S-011, L-009..L-012, A-009..A-011.
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). R-063 done (N-039, N-040). Askers to close: A-013 (N-035, N-037), S-028 (answered 2026-11-28, §22), S-009, S-011, L-009..L-012, A-009..A-011.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. 980 names: 17 placed (june_names_retail.py, N-025), rest not in 1.000; to do: types into Ghidra.
