@@ -150,3 +150,4 @@ fn4594b8,ActionCoordinator::stop,method,esCSDelegate.cpp,0x4594b8,esCSDelegate.c
 fn459750,ActionCoordinator::onGameResume,method,"PlayerManager, PlayerManager_wpmp, inputConfigDelegate",0x459750,the four files,its address only,2026-11-27,"recon (86th, W-032)"
 sub_459560,ActionCoordinator::onGameStart,method,vehicle_m.h,0x459560,vehicle_m5.cpp,its address only,2026-11-27,"recon (86th, W-032)"
 SaveObject,DataBlockManager::DataBlockBase,class,"SaveGame.h, vehCustController_p.h","12-byte base of Pilot/Inventory/Campaign (0, -1, 0 at +0/+4/+8)","SaveGame*.cpp, vehCustController*.cpp",a common header of the save-file objects,2026-11-27,W-047
+AddrEntry,SimGui::AddressBook::Entry,struct,joinDelegate_p.h,"12-byte address book entry (name, address, favorite)",joinDelegate*.cpp,"an address book entry (right meaning, wrong name and scope)",2026-11-27,W-048
