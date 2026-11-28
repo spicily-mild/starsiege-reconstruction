@@ -5647,3 +5647,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   now lineStarts/lineLengths (writer 0x55234c writes wrapText's startLineOffset then lineLen, loader 0x55204c reads them into +0x18
   then +0x1c, onRender 0x508104 agrees; names still guesses 0.4; placeholder_names.csv 2 rows). simGuiEncyList.cpp (whole, not
   swapped: onRender DIFF) still compiles. ALL CHECKS PASSED, 885 files, 60.674% unchanged (recon 9b9fa1a).
+- 2026-11-28, 97th (headers agent, W-046): the mirrored stubs are gone. `hudManager_p.h` forward-declares `Vehicle` (was a stub `struct
+  Vehicle : SimObject` with +0x514 computerOn and sub_46f0ac); `vehicle_p.h` forward-declares `SimGui::HudManager` (was a stub of 0x288 B on
+  SimObject; retail RTTI base is TSControl). The files that need the full classes include the real headers: hudManager.cpp, hudManager_p4.cpp
+  and actionCoordinator.cpp include `vehicle_p.h`, vehicle_m1.cpp includes `hudManager_p.h`. `vehicle_p.h` +0x514 `char flag514` is now
+  `bool computerOn` (GUESS 0.2; the HUD copies it as the computer-on state; row in placeholder_names.csv). esCSDelegate.cpp, PlayerManager.cpp,
+  PlayerManager_wpmp.cpp, vehicle_m1.cpp, vehicle_m5.cpp and guiActionList.h include `actionCoordinator.h` instead of partial declarations
+  (the two PlayerManager files also dropped their PlayDelegate stand-in for playDelegate_p.h). Code identical in every object compared;
+  PlayerManager_wpmp's _DATA gains ".dtb .dtf" after ".sae" (not swapped). ALL CHECKS PASSED, 885 files, 1,683,268 B (60.674%) unchanged;
+  recon 1e63112. W-049 (camera stand-ins; simCameraOrbit.h's own Vehicle/HudManager/PlayerManager/PlayerPacketStreamClient) left open.

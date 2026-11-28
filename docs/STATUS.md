@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 884 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 16:41, 885 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-28 17:01, 885 swapped files): PASS, identical outside .reloc
 - from source: 885 files: 1682082 B = 60.63% of game code, 235491 B = 56.22% of game data from source
 - status table: functions: functional 68, lib 701, matching 9752, unstarted 4419
 - status table: BYTES matching: 1683268 of 2774280 reconstructable (60.674%); libraries (linked from the original .lib) 54008 B excluded
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads: beam6-8 class at its stop rules (p16 too); hidden Tribes files rechecked (`probes/darkstar_accounting.py`). **Outside runs (`docs/OUTSIDE_RUNS.md`): package `../starsiege_outside` waits for the owner's push; its five runs (`outside_runs.csv`: grdMipMake, simGuiBulletSimpleText, SaveGame loadSlotFile, GuiHeadAnimate/GuiCellList onRender) are not worked here meanwhile.** 2. Headers left (9 of 10 done; W-043 done): W-046 (one ChatDispatcher done; left: hudManager_p.h's stub Vehicle (35 includers), then actionCoordinator.h in the five files). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads: beam6-8 class at its stop rules (p16 too); hidden Tribes files rechecked (`probes/darkstar_accounting.py`). **Outside runs (`docs/OUTSIDE_RUNS.md`): package `../starsiege_outside` waits for the owner's push; its five runs (`outside_runs.csv`: grdMipMake, simGuiBulletSimpleText, SaveGame loadSlotFile, GuiHeadAnimate/GuiCellList onRender) are not worked here meanwhile.** 2. Headers: W-043, W-046 done 2026-11-28 (wpmp literal note in the W-046 row); left W-049 (simCameraOrbit.h stand-ins; its own Axis vs vehicle_p.h). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
