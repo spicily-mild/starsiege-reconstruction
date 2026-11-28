@@ -5656,3 +5656,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (the two PlayerManager files also dropped their PlayDelegate stand-in for playDelegate_p.h). Code identical in every object compared;
   PlayerManager_wpmp's _DATA gains ".dtb .dtf" after ".sae" (not swapped). ALL CHECKS PASSED, 885 files, 1,683,268 B (60.674%) unchanged;
   recon 1e63112. W-049 (camera stand-ins; simCameraOrbit.h's own Vehicle/HudManager/PlayerManager/PlayerPacketStreamClient) left open.
+- 2026-11-28, 98th (headers agent, W-049): the real camera headers replace `cameraStandins_p.h` (deleted). `simCameraOrbit.h` lost its own
+  stand-ins: the stub Vehicle (forward declaration; simCameraOrbit.cpp includes `vehicle_p.h`; its isDestroyed() was `Vehicle::isPlayable()`,
+  its isGhost() is the new inline `Vehicle::isRemote()`, GUESS 0.2: BitSet32::test gives other code), the global HudManager/hudSub5093b8/
+  hudSetMode (the SimGui ones; `hudSub5093b8` now returns the HUD manager, same code), PlayerPacketStreamClient/PacketConn (forward
+  declaration; isPlayback/isRecording inline in `playerPacketStream_p.h`) and PlayerManager/PlayerRepStub (`PlayerManager.h`). The "Axis
+  clash" its comment named is gone (vehicle_p.h Axis vs CamAxis). PlayerManager.h's stand-ins of SimCameraOrbitEvent/SimCameraEasyEvent made a
+  new clash: the real two now live in `simCameraEvents_p.h`. `actionCoordinator.h` includes the four camera headers; `playerPacketStream_p.h`
+  does not (it would add ".sae .dtb .dtf" to the _DATA of swapped parts), `playerPacketStream.cpp` does. New finding: SceneState/sceneOf/
+  cameraFill = ActionCoordinator/find/getFade (W-052, open: getFade's second argument). Size checks for the cameras and PlayerPacketStreamClient.
+  223 objects compiled before/after: code and data identical; 31 swapped objects gain communal template instances. ALL CHECKS PASSED, 885
+  files, 1,683,268 B (60.674%) unchanged; recon e42aa24.
