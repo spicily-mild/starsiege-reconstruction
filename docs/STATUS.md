@@ -6,11 +6,11 @@ Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 875 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 10:39, 876 swapped files): PASS, identical outside .reloc
-- from source: 876 files: 1672599 B = 60.29% of game code, 235197 B = 56.15% of game data from source
-- status table: functions: functional 68, lib 701, matching 9731, unstarted 4440
-- status table: BYTES matching: 1673780 of 2774280 reconstructable (60.332%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 876 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 11:18, 877 swapped files): PASS, identical outside .reloc
+- from source: 877 files: 1674299 B = 60.35% of game code, 235197 B = 56.15% of game data from source
+- status table: functions: functional 68, lib 701, matching 9732, unstarted 4439
+- status table: BYTES matching: 1675480 of 2774280 reconstructable (60.393%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 153 functions, 41345 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads to work, one at a time: aiman p19 in (cancelPath -> sub_42a4f4(NavCommand*), event passed through); hudDlgPref_p2 in (light declarations, W-050); header requests done (W-051, W-035); beam 0x4916c0 next pass. 2. Headers agent 2026-11-28 did 8 of 10 (recon a278053..10a06b7; new W-049 camera stand-ins). Left (W-041 done 2026-11-28 by the lead): W-046 (one ChatDispatcher done; left: hudManager_p.h's stub Vehicle, then actionCoordinator.h in the five files), W-043 EncyclopediaEntry split+swap. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads to work, one at a time: aiman p19 in (cancelPath -> sub_42a4f4(NavCommand*), event passed through); hudDlgPref_p2 in (light declarations, W-050); header requests done (W-051, W-035); beam5 (2026-11-28): 0x4916c0 in (p15); p13/p14 wait on render 0x4909f8 (the ESBeamRenderImage vtable 0x6c7664 needs it in the same object); 0x491d64 p16 67.7% stop rule; 0x492364, 0x4933c8 unworked; check beam5's lead: RandomGen = Tribes Random (m_random.h)? 2. Headers agent 2026-11-28 did 8 of 10 (recon a278053..10a06b7; new W-049 camera stand-ins). Left (W-041 done 2026-11-28 by the lead): W-046 (one ChatDispatcher done; left: hudManager_p.h's stub Vehicle, then actionCoordinator.h in the five files), W-043 EncyclopediaEntry split+swap. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

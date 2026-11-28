@@ -5566,3 +5566,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Same day (90th, lead): W-041 resolved: guiIRCListBox.h and ircTextEdit_p.h include guiTextEdit_p.h (one GuiTextList, one GuiTextEdit); the
   removed guiIRCListBox.h copy had +0x2f4 as Resource<GFXFont>, retail draws it as a bitmap (tag 0x27110 IDBMP_LIST_ARROW). R-061, R-062 closed.
   ALL CHECKS PASSED, 876 files, 60.332%. beam5 (one sonnet matcher, ESBeam 0x4916c0 first) started.
+- Same day (90th): beam5 (one sonnet matcher, 79 requests): esBeamRenderImage_p15 (0x4916c0, 1696 B) in, gate re-run by the lead: ALL CHECKS PASSED,
+  877 files, 60.393%. p16 (0x491d64) 67.7% at stop rule; p13 still fails (ESBeam vtable 0x6c7678 after p14's data), p14 compiles now
+  (ESBEAM_CTOR_PART), both wait on render 0x4909f8. Report recon/notes/reports/beam5_2026-11-28.md; class_runs row by record_run.py.

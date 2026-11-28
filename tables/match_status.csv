@@ -2207,7 +2207,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4914ac,ESBeam::~ESBeam,class:ESBeamRenderImage+ESBeam,88,unstarted,,0,,,0
 0x491504,,class:ESBeamRenderImage+ESBeam,348,matching,100.0,0,,integration-relink,0
 0x491660,,class:ESBeamRenderImage+ESBeam,96,matching,100.0,0,,integration-relink,0
-0x4916c0,,class:ESBeamRenderImage+ESBeam,1700,unstarted,,0,,,0
+0x4916c0,,class:ESBeamRenderImage+ESBeam,1700,matching,100.0,0,,integration-relink,0
 0x491d64,,class:ESBeamRenderImage+ESBeam,1512,unstarted,,0,,,0
 0x49234c,,class:ESBeamRenderImage+ESBeam,24,matching,100.0,0,,integration-relink,0
 0x492364,,class:ESBeamRenderImage+ESBeam,1632,unstarted,,0,,,0
