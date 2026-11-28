@@ -37,6 +37,7 @@ class Vehicle;
 #include "simGuiCtrl.h"
 #include "simGuiDelegate.h"
 #include "simResource.h"
+#include "chatScheduler_p.h"
 #include "hudManager_p.h"
 #include "simGuiHud2.h"
 
@@ -80,14 +81,7 @@ class Vehicle;
 #define ActionCoordinatorId     0x275
 #define ChatDispatcherId        0x286
 
-// retail 0x70d550 ChatDispatcher (RTTI, persistent id 0x286): only the member this file calls. Name GUESS (0.3: the function lies in the
-// ChatDispatcher run, 0x558490, "chat dispatcher" in the packet stream notes); the arguments are named by what the three callers pass.
-class ChatDispatcher : public SimObject
-{
-public:
-   // Borland __fastcall pushes the stack arguments left to right (Pascal order), so the first stack argument is the text. Parameter names GUESSES.
-   void say(int dest, int tag, const char *text, int wave, int soundTag, float delay, int voiceId, int pos);   // was (sender, target, text, p4, p5, delay, p7, p8); retail types: wave is a const char *, pos a Point3F * (chatsch 2026-11-26), kept int so the callers' mangled name stays   // 0x558490
-};
+// ChatDispatcher (retail 0x70d550, persistent id 0x286): chatScheduler_p.h (included above; a copy with say() only stood here until 2026-11-28, W-046).
 
 // The PlayerPacketStreamClient (object 0x27c; stand-in, only the fields this file reads: playerPacketStream_p.h has the whole class).
 struct StreamClientView : public SimObject
