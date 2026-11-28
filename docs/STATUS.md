@@ -35,7 +35,7 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).
    Model pilot closed (skill parallel-run §7): waves all Sonnet; cap 60 not obeyed by one agent (110 requests).
-   **Wave 27f leftovers (blockers.csv): persistent.cpp 13.8 KB all exact, placement fails (read work/persistent x.map); csDelegate_p9: header fix, one gate.**
+   **Wave 27f leftovers (blockers.csv): persistent.cpp 13.8 KB all exact, placement fails; csDelegate_p9: header fix, one gate.**
    Done per file: `tables/class_runs.csv` (no row = still queued: `work_coverage.py --reports`); waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle 2 passes in (1.9 of 19.4 KB; rest waits on W-022/W-023).
    WeapDisplay: p1 in; render 0x51fea8 waits on onRender slot 30 (simGuiHud.h). HudMtrDamage 4 of 6 in; Target, ScoreBoard whole. Chat+PopUp, Timer whole drafts: 6 register blockers. IntDamage p1/p2 in. Command: 5 parts in, whole file waits on onRender/hudSlot65/onActionEvent (blockers.csv).
