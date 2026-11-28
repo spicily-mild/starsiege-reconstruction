@@ -13,6 +13,12 @@ and the split-map unit. Functions are disassembled one by one from the function 
 import bisect, csv, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import calibrate as c, capstone
 
 argv = sys.argv[1:]

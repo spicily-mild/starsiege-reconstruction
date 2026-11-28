@@ -24,6 +24,10 @@ usage (repo root):
   python3 -I scripts/session_review.py                 # the newest finished session (not the running one)
   python3 -I scripts/session_review.py -n 2            # the one before it
   python3 -I scripts/session_review.py PATH.jsonl [--top 15] [--prompts]
+  python3 -I scripts/session_review.py ~/.claude/projects/<project>/<session>/subagents/agent-ID.jsonl   # ONE agent's own review:
+        what it read and how its context grew (2026-11-28: such a path printed 0 requests, because every record of an agent
+        file is marked isSidechain and was skipped. Gate: agent aa8002d19c of session 117d6258 prints 95 requests and a largest
+        context of 197,783, the figures of that session's agent line)
   python3 -I scripts/session_review.py --agents [NAME]   # ONLY the agent lines (all, or the one named NAME) for the running session
   python3 -I scripts/session_review.py --now           # ONE line: the running session's context, and whether a /clear pays
   python3 -I scripts/session_review.py --last          # ONE line: the last finished session (session_start.py prints it)
@@ -50,6 +54,7 @@ import re
 import sys
 
 PROJ = os.path.expanduser('~/.claude/projects/-home-olli-claude-transfer-linux-kit-starsiege')
+AGENT_FILE = False      # set by main() when PATH is <session>/subagents/agent-*.jsonl (2026-11-28)
 
 
 def project_dir(word):
@@ -182,7 +187,7 @@ def series_of(path):
             o = json.loads(line)
         except ValueError:
             continue
-        if o.get('type') != 'assistant' or o.get('isSidechain'):
+        if o.get('type') != 'assistant' or (o.get('isSidechain') and not AGENT_FILE):
             continue
         rid = o.get('requestId')
         u = (o.get('message') or {}).get('usage') or {}
@@ -261,6 +266,8 @@ def main():
         i += 1
     if path is None:
         path = pick(nth)
+    global AGENT_FILE
+    AGENT_FILE = '/subagents/' in os.path.abspath(path)      # an agent's own transcript: every record is a sidechain record
     if not path or not os.path.exists(path):
         print('no transcript'); return 1
 
@@ -281,7 +288,7 @@ def main():
         except ValueError:
             continue
         t = o.get('type')
-        if o.get('isSidechain'):
+        if o.get('isSidechain') and not AGENT_FILE:
             continue
         ts = o.get('timestamp')
         if ts and t in ('user', 'assistant'):

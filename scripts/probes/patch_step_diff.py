@@ -4,6 +4,12 @@ on analyze_binary + extract_rtti outputs, see work/p1/run.sh). A pair is `same` 
 addresses (>= 0x400000) masked and branch/call targets compared as offsets from the function start.
 usage: .venv/bin/python -I scripts/probes/patch_step_diff.py [--csv OUT]"""
 import csv, re, struct, sys, collections
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import capstone
 def load(p):
     d = open(p, 'rb').read(); pe = struct.unpack_from('<I', d, 0x3c)[0]

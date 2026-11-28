@@ -12,6 +12,12 @@ scripts/ssdiff.py sync_relink, which splits the row at each of them (the byte to
 usage: .venv/bin/python -I scripts/function_starts.py MISSING_STARTS_CSV [--dataref CSV | --no-dataref]   (the --csv output of missing_starts.py; run after check_state --full)"""
 import csv, os, re, sys, bisect
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import calibrate as c, capstone
 out = {}
 if os.path.exists('tables/function_starts_extra.csv'):                    # merge (2026-11-20): rows already split in match_status stay as the record

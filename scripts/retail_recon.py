@@ -92,6 +92,12 @@ print('import thunks: %d in %#x-%#x; named from the IAT: %d; IAT slots with no t
 
 # ---- which targets do game code's rel32 calls and absolute references hit in the library blocks?
 rel_targets = collections.Counter()
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import capstone
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
 starts = sorted(int(x['start'], 16) for x in csv.DictReader(open(ROOT + '/work/out1000/functions.csv')))

@@ -3,6 +3,12 @@ truth of scripts/missing_starts.py (--csv file). Variants: dword-aligned only (b
 usage: .venv/bin/python -I scripts/probes/starts_heuristic_eval.py work/probe/missing_starts.csv"""
 import csv, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 import calibrate as c, capstone
 truth = {int(r['addr']) for r in csv.DictReader(open(sys.argv[1]))}
 rowsin = {int(r['addr'], 16): int(r['size']) for r in csv.DictReader(open('tables/match_status.csv', newline='', encoding='utf-8', errors='replace')) if r['status'] == 'matching' and r['model'] == 'integration-relink'}   # every row inside swapped code

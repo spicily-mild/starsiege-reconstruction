@@ -4,6 +4,12 @@ initializer / destructor stub; the data it touches (static objects) lies in that
 kind, idx, func, split-map unit, size, first data refs (>=0x6b4768), BSS/data classification."""
 import sys, csv, bisect
 sys.path.insert(0, 'scripts'); import delink
+try: import capstone                    # plain python3 has no capstone: run this tool again under .venv (2026-11-28)
+except ImportError:
+    import os as _os, sys as _sys
+    _d = _os.path.dirname(_os.path.abspath(__file__)); _v = [p for p in (_d + '/../.venv/bin/python', _d + '/../../.venv/bin/python') if _os.path.exists(p)]
+    if not _v or _sys.prefix != _sys.base_prefix: raise
+    _os.execv(_v[0], [_v[0]] + (['-I'] if _sys.flags.isolated else []) + _sys.argv)
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 pe = delink.PE('data/builds/Starsiege_1000_retail.exe'); md = Cs(CS_ARCH_X86, CS_MODE_32)
 recs = []; a = 0x6b4000
