@@ -50,6 +50,12 @@ confidence until a string, a script or a patch note confirms it.
 4. **Layout from retail evidence** (`scripts/class_layout.py`, `class_vtable.py`, `xref.py --member`, the RTTI size), written in
    a private header `recon/include/<file>.h` that nothing else includes, with the evidence in a comment. A change to a shared
    header goes through the `headers` owner. No owner answer is needed for a layout or a guessed name.
+   **A class a data `.cs` fills (owner, 2026-11-28):** retail registers such a class's fields by name, type and offset, so the
+   1999 member names are known before the header is written: `python3 -I scripts/script_fields.py CLASS` (nine classes:
+   ScanXEntry, EncyclopediaEntry, MissionBriefObjective, MissionBriefInfo, DropPoint, Pilot, Campaign, TrainingMission,
+   IRCChannel), and `.venv/bin/python -I scripts/script_fields.py --check CLASS` once the header exists (`differs` = rename).
+   `sources.py` prints the rows. For any other struct that scripts fill, read the call that registers its fields (a name string
+   next to an offset) and the data `.cs` that sets them before a stand-in name is written.
 5. **Write the whole file in retail address order.** Search the 1999 scripts for each function's strings first
    (`data/extract/pick_nov13/data1_files/scripts/*.cs`), then `tables/patch_notes.csv` and the scripting project's tables
    (`tables/from_scripting_*.csv`) for names and intent. No inline asm, `__emit__`, byte arrays or absolute addresses.

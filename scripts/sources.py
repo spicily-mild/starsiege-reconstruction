@@ -12,6 +12,10 @@ Sources, in this order (primary first):
            headers (data/tribes2_engine)
   msvc1999 Dynamix's June 1999 MSVC debug build (data/tribes_initial_80988cf): decorated names holding WORD (scripts/probes/msvc1999_check.py names)
   tables   the retail tables (scripts/retail_lookup.py): names, blockers, differences
+  script fields (first, only when WORD is one of the nine script-filled classes or one of their fields; 2026-11-28): the member
+           names retail itself registers by offset (scripts/script_fields.py). A name search cannot find "the member at +0x0c";
+           this can. Read it before naming a member of ScanXEntry, EncyclopediaEntry, MissionBrief*, DropPoint, Pilot, Campaign,
+           TrainingMission or IRCChannel.
 Lines are ranked: declarations and definitions (class/struct WORD, WORD(...) with a body or ';', a member WORD;) before uses.
 Use it BEFORE writing a stand-in class, a cast, a raw offset access, a header change request or a guessed name: two workarounds of
 2026-11-24 (W-007 ThreadView, W-017 ScrollCtrl_dc) copied what recon/include and the Tribes headers already had.
@@ -21,6 +25,7 @@ must be in the lines shown with the default -n 6. Score: --gate prints it; 4 of 
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 SRC = [('recon', ['recon/include', 'recon/program', 'recon/simgui', 'recon/sim', 'recon/darkstar', 'recon/gfx', 'recon/ts', 'recon/terrain', 'recon/dnet']),
        ('tribes', ['tribes/darkstar', 'tribes/program']),
        ('forks', ['data/tribes_forks', 'data/tribes2_engine'])]
@@ -62,6 +67,15 @@ def show(name, hits, n, word, extra):
 def run(words, n=6, pdb=True, tables=True, quiet=False):
     word, extra = words[0], words[1:]
     shown = {}
+    try:        # the by-offset source (2026-11-28): retail registers the script-filled classes' fields by name, type and offset
+        import script_fields
+        sf = script_fields.lookup(words, loose=True)
+    except Exception as e:
+        sf = []; print('== script fields: not read (%s)' % e)
+    if sf:
+        print('== script fields (retail registerData: the 1999 member NAME at this OFFSET; scripts/script_fields.py): %d rows%s'
+              % (len(sf), '' if len(sf) <= 2 * n else ' (%d shown; script_fields.py %s for all, --check compares our header)' % (2 * n, word)))
+        for r in sf[:2 * n]: print('   %-20s +%-6s %-24s %s' % (r['class'], r['offset'], r['field'], r['type']))
     for name, dirs in SRC:
         shown[name] = show(name, grep(word, dirs), n, word, extra)
     if pdb:

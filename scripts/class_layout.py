@@ -20,7 +20,9 @@ sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c
 
 def class_body(text, cls):
-    m = re.search(r'\b(class|struct)\s+%s\b[^;{]*\{' % re.escape(cls), text)
+    # a `// ...` comment between the name and `{` may hold a ';' (2026-11-28: `struct ScanXEntry   // 0x2c B (reader ...); names ...`
+    # was "not found"): a line comment is skipped as a whole
+    m = re.search(r'\b(class|struct)\s+%s\b(?:[^;{/]|/(?!/)|//[^\n]*)*\{' % re.escape(cls), text)
     if not m: sys.exit('class %s not found' % cls)
     i = m.end(); depth = 1; j = i
     while depth and j < len(text):

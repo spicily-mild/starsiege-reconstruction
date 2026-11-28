@@ -153,6 +153,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `safe_copy.py`: Copy a file or a folder so that nothing can be lost
 - `sample_stacks.py`: Map CPU-sample stacks of a running retail 1.000 client to retail functions and source files.
 - `scan_lib.py`: Find Borland library/startup modules inside an exe
+- `script_fields.py`: script_fields.py - the 1999 field names of the script-filled data classes, by offset (retail 1.000).
 - `script_index.py`: Rewrite docs/TOOL_INDEX.md
 - `second_tier.py`: Second tier: functions that are function-exact but NOT in the integration relink (owner, 2026-11-20
 - `session_review.py`: Where a past session spent its tokens
