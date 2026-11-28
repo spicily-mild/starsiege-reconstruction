@@ -24,21 +24,7 @@
 #include "simResource.h"
 #include "tVector.h"
 
-struct ScanXEntry                // 0x2c B (reader 0x52c550); names GUESSES (0.3)
-{
-   char  used;                   // +0x00 (set to 1 by the reader)
-   char  pad1[0xb];              // +0x01 (not touched here)
-   char *text1;                  // +0x0c (first text block)
-   char *text2;                  // +0x10 (second text block: the detail lines are cut out of it)
-   Int32 height;                 // +0x14 (row height in pixels)
-   Int32 lineCount;              // +0x18 (number of detail lines)
-   Int32 *lineStart;             // +0x1c (offset of each line in text2)
-   Int32 *lineLen;               // +0x20 (length of each line)
-   Int32 id;                     // +0x24 (compared with the campaign limits; also the argument of makeFileName)
-   Int32 tag;                    // +0x28 (the entry kind: picks the icon and the description string)
-};
-
-extern Vector<ScanXEntry *> scanXEntries;     // retail 0x72b7a8 (GUESS 0.3)
+#include "scanXEntry_p.h"     // ScanXEntry, scanXEntries (moved there 2026-11-28; pad1 at +1 is now type4/int8 at +4/+8)
 extern void makeFileName(int id, char *out);  // 0x553650 (SaveGame_p1.cpp)
 
 namespace SimGui
