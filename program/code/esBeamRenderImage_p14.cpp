@@ -3,6 +3,7 @@
 // What the static initialiser 0x494040 builds, in order (retail data 0x6c7568-0x6c7588 and the BSS object 0x720098): three zero words, four words of 1.0,
 // one zero word, a RandomGen with seed 0x8377, then the TaggedClass<ESBeam> t (tag 0x107, tag2 0). The types of the first three are GUESSES (0.2):
 // Point3F, Point4F (as in the simGuiTSCtrl code) and an int holder; they only have to make the same stores.
+#define ESBEAM_CTOR_PART
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simAction.h"

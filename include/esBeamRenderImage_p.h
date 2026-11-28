@@ -36,6 +36,7 @@
 #endif
 #ifdef ESBEAM_CTOR_PART
 #include "randomGen_p.h"
+#include <m_random.h>
 #endif
 
 struct BeamData                       // the record 0x4487dc finds by id (GUESS 0.2)
@@ -50,13 +51,15 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
    bool f7b;                          // +0x7b
    char pad7c[0x94 - 0x7c];
    float f94, f98;                    // +0x94/+0x98: damage at age fraction 1 / 0 (0x492cf8)
-   char pad9c[0xa4 - 0x9c];
+   float f9c, fa0;                    // +0x9c/+0xa0 (beam5: 0x4916c0 copies f9c into f504 and computes (fa0 - f9c) / f6c; GUESS 0.2)
    bool f_a4;                         // +0xa4
-   char pada5[0xfc - 0xa5];
+   char pada5[0xf4 - 0xa5];
+   float ff4, ff8;                    // +0xf4 (copied into every node's +0xc0), +0xf8 (beam5: ceil(ff8 / duration) + 1 nodes; and -ec; GUESS 0.2)
    float duration;                    // +0xfc
    char pad100[0x108 - 0x100];
    bool f108;                         // +0x108 (a second object id is sent)
-   char pad109[0x110 - 0x109];
+   char pad109[0x10c - 0x109];
+   float f10c;                        // +0x10c (beam5: the second point is placed by the object when < 1.0; GUESS 0.2)
    float f110;                        // +0x110 (> 0: the random seed f100 is sent)
    char pad114[4];
 };
@@ -89,14 +92,19 @@ class ESBeamRenderImage : public SimRenderImage
 public:
    Point3F pos;                       // +0x14
    Point3F vel;                       // +0x20
-   char pad2c[0x4c - 0x2c];
+   int i2c;                           // +0x2c (beam5: 0x491d64's third argument)
+   bool b30, b31;                     // +0x30/+0x31 (beam5: cleared on the client)
+   char pad32[0x4c - 0x32];
    float f4c;                         // +0x4c
    float f50;                         // +0x50
    Point3F prev;                      // +0x54
    Point3F next;                      // +0x60
-   char pad6c[0x74 - 0x6c];
+   char pad6c[0x70 - 0x6c];
+   bool b70;                          // +0x70 (beam5: set from ESBeam::f51c)
+   char pad71[3];
    TS::Material mat;                  // +0x74 (0x4c B)
-   int padc0[2];                      // +0xc0 (not touched by the constructor)
+   float fc0;                         // +0xc0 (beam5: data->ff4; not touched by the constructor)
+   int padc4;
    virtual void render(TSRenderContext &rc);   // 0x4909f8 (slot 1)
 };
 typedef ESBeamRenderImage BeamNode;
@@ -144,6 +152,17 @@ struct BeamCollision
    BeamHit *hit;                      // +0x1c (a pointer: 0x492cf8 loads it for 0x492f58; GUESS 0.3, the array of Tribes' surface list)
 };
 
+#ifdef ESBEAM_CTOR_PART
+extern RandomGen beamRandom;               // 0x720098 (esBeamRenderImage_p14.cpp)
+// 0x6458ac is Tribes' Random::setSeed (m_random.h; name table: LS_Exec): rng is a RandomGen (randomGen_p.h, same 0x3fc B), so the call casts it.
+struct BeamQuery495 : public SimQuery      // reply of processQuery 0x495 (as AimQuery495 / vehicle_m4.h Query495): the transform at +4, three vectors
+{
+   TMat3F tm;                         // +4
+   Point3F v38, v44;                  // +0x38, +0x44 (not used here; retail frame: 0x50 B between the query and the next local)
+   BeamQuery495() { type = 0x495; }
+};
+#endif
+
 class ESBeam : public SimContainer
 {
 public:
@@ -175,8 +194,8 @@ public:
 #else
    char rng[0x3fc];                   // same bytes for the other parts: naming Vector<int>/RandomGen members instantiates templates and moves the emission of p1-p12 (p6 grew 6 B -> 760 B)
 #endif
-   int f500;                          // +0x500
-   int f504;                          // +0x504
+   float f500;                        // +0x500 (beam5: float, (data->fa0 - data->f9c) / data->f6c)
+   float f504;                          // +0x504
    bool f508;                         // +0x508
    char pad509;
    bool f50a;                         // +0x50a
@@ -211,7 +230,8 @@ public:
 #endif
    void resetState();                 // 0x491504
    void pickMode();                   // 0x491660
-   void sub_4916c0();
+   void sub_4916c0();                 // 0x4916c0 (1700 B)
+   void sub_491d64(Point3F *a, Point3F *b, int c);   // 0x491d64 (1512 B; this in eax, a in edx, b in ecx, c on the stack; GUESS 0.2)
    void sub_492cf8(BeamCollision *ev);   // 0x492cf8
    void sub_492f58(BeamHit *hit, int expId, int arg, bool debris);   // 0x492f58
    void advanceNode();                // 0x49234c
