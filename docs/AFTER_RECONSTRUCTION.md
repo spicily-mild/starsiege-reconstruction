@@ -96,6 +96,11 @@ the heading column is the nearest comment above the site, found by a rule of thu
   `while (numPendingFlips() > 1) Sleep(10);` then `grSstIdle()` (CPU waits until the card is idle) and `grBufferSwap($pref::waitForVSync)`.
   Under a Glide wrapper each pending-flip report costs a full tick, and `grSstIdle` removes CPU/GPU overlap. memstar touches none of
   these sites (grep of `data/github/PlagueDog_memstar`). Not measured in game yet; the OpenGL path has no sleep (vsync only).
+  Owner, same day: slow on every renderer; his PC has 16 threads, so one busy thread is 6.25% and "8%" is the single-threaded game at its
+  ceiling; and the game was made for one 200-400 MHz core, so 50 ms of honest work per frame is not credible on a core 50-100 times
+  faster: the thread waits or spins outside the game's own work. Ruled out by reading: the engine clock (`timer.cpp`, swapped:
+  QueryPerformanceCounter as a double, no CPU-speed delay loop), CD audio (`redbookPlugin.cpp` startFrame/endFrame are empty; MCI is
+  event-driven), no joystick polling import in winmm. Decided by stacks of the busy thread (R-060 to the lab), not by more reading.
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).
