@@ -6,7 +6,8 @@ C++ that compiles with the original toolchain to a **byte-identical** retail exe
 source, to preserve the developers' work. Prefer work that recovers developer intent and names.
 
 Start a session by reading only `docs/STATUS.md` (short: last result, the figures, and the "Next" list, which is the only
-order of work) and running `python3 -I scripts/session_start.py`. Then open `docs/WORK_PACKAGES.md` for the package you are about
+order of work) and doing its "Session start" line: ONE run of `scripts/session_start.py` into a log that is read whole (not a
+second run in another form: the double run was 16% of a session's tool output, 2026-11-28). Then open `docs/WORK_PACKAGES.md` for the package you are about
 to work (§3: its gate and stop rule; §1: how every package is worked; §4a: the cheap list). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
 §0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
 steps) and §5 (cheat sheet). `docs/COLLABORATION.md` (working with the three other projects, scripting, archive and lab: who is asked what, places, protocol, tools, skills; reasons and history in `docs/THREE_PROJECTS.md`). `docs/PRESERVATION_PLAN.md` (the owner's goals for the three projects, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
@@ -18,7 +19,10 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   the five long sessions before this rule ran to 260k-540k tokens of context, reading it again was 61% to 81% of their cost, and a
   `/clear` at each 150k would have saved 26% to 54% of that. `status_update.py` prints
   the context after each result: over 150k, tell the owner that a `/clear` pays now (STATUS is the memory). A self-contained job of
-  more than about 30 requests goes to ONE agent with a fresh context. A two-minute check runs in the foreground unless there is
+  more than about 30 requests goes to ONE agent with a fresh context. An agent's context costs the same way (2026-11-28: one
+  headers agent ran 95 requests to 198k, and the two agents of that session cost 1.9 times the lead): a brief holds ONE
+  deliverable and tells the agent to stop and report at about 50 requests or 120k of context (`session_review.py --agents`
+  prints its line); a job with two separable halves is two briefs, one after the other. A two-minute check runs in the foreground unless there is
   real work meanwhile; never end a turn only to wait (`docs/WORK_PACKAGES.md` §1.7).
 - Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
   with a short `python3 -I` filter, `scripts/func_summary.py` or `scripts/gfn.py <dir> 0xADDR`.

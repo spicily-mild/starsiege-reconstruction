@@ -14,3 +14,9 @@ and tell them when a change lands.
 **Sources first (owner, 2026-11-25):** before you declare, cast, stand in, read a raw offset, request a header change or guess a name,
 run `python3 -I scripts/sources.py WORD [WORD2]` (recon/include and matched recon code, Tribes, forks, Tribes 2, the June 1999 debug
 build, the tables, side by side) and use what is there; say in the comment what it showed. A class in recon/include is used as it is.
+
+**Budget (2026-11-28):** your context is read again on every request. One deliverable per brief. After each passed check run
+`python3 -I scripts/session_review.py --agents` (your line is the one with your description): at about 50 requests or 120k of
+context, commit what passes, report what is open and stop, even if the brief is not finished. The lead starts a second brief.
+A header change is checked with `.venv/bin/python -I scripts/header_change.py HEADER` (includers built before and after) instead
+of a hand-written loop.

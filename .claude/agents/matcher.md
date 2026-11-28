@@ -110,3 +110,9 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   timeout (`timeout 900 ...`), read its result, and go on.
 - **C30 bars constructors only (2026-11-25, weapdisp):** an exact non-constructor function of a class whose ctor waits still goes in as its own
   partial file (the lead swapped weapdisp's onAdd that way). "Nothing swappable without the whole class" is wrong unless every exact function is a ctor.
+
+**Budget (2026-11-28):** your context is read again on every request. One deliverable per brief. After each passed check run
+`python3 -I scripts/session_review.py --agents` (your line is the one with your description): at about 50 requests or 120k of
+context, commit what passes, report what is open and stop, even if the brief is not finished. The lead starts a second brief.
+A header change is checked with `.venv/bin/python -I scripts/header_change.py HEADER` (includers built before and after) instead
+of a hand-written loop.
