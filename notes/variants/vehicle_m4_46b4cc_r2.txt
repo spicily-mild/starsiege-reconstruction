@@ -1,0 +1,24 @@
+@@ old
+      Vehicle *o = ev->other;
+      PairB p;
+      p.a = o->getId();
+      p.b = o->controlType;
+      list31c.push_back(p);
+@@ aggInit
+      PairB p = { ev->other->getId(), ev->other->controlType };
+      list31c.push_back(p);
+@@ aggInitO
+      Vehicle *o = ev->other;
+      PairB p = { o->getId(), o->controlType };
+      list31c.push_back(p);
+@@ incrLastRef
+      list31c.increment();
+      PairB &p = list31c.last();
+      p.a = ev->other->getId();
+      p.b = ev->other->controlType;
+@@ copyTemp
+      PairB p;
+      p.a = ev->other->getId();
+      p.b = ev->other->controlType;
+      PairB q = p;
+      list31c.push_back(q);

@@ -1,0 +1,17 @@
+@@ old
+         Query403 *r = (Query403 *)q;
+         r->count = 1;
+         r->light0 = marker218;
+         r->ambient.set(0.0f, 0.0f, 0.0f);
+@@ tribesQuery
+         SimLightQuery *r = (SimLightQuery *)q;
+         r->count = 1;
+         r->light[0] = (TSLight *)marker218;
+         r->ambientIntensity.set();
+@@ tribesQueryXYZ
+         Query403 *r = (Query403 *)q;
+         r->count = 1;
+         r->light0 = marker218;
+         r->ambient.x = 0.0f;
+         r->ambient.y = 0.0f;
+         r->ambient.z = 0.0f;

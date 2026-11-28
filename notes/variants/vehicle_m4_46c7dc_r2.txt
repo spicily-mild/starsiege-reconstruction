@@ -1,0 +1,41 @@
+@@ old
+         m = marker218;
+         const Point3F &p = getTransform().p;
+         m->pos = p;
+         m->hidden = 0;
+         Query403 *r = (Query403 *)q;
+         r->count = 1;
+         r->light0 = marker218;
+         r->ambient.set(0.0f, 0.0f, 0.0f);
+@@ noM
+         marker218->pos = getTransform().p;
+         marker218->hidden = 0;
+         SimLightQuery *r = (SimLightQuery *)q;
+         r->count = 1;
+         r->light[0] = (TSLight *)marker218;
+         r->ambientIntensity.set();
+@@ mNoRef
+         m = marker218;
+         m->pos = getTransform().p;
+         m->hidden = 0;
+         SimLightQuery *r = (SimLightQuery *)q;
+         r->count = 1;
+         r->light[0] = (TSLight *)marker218;
+         r->ambientIntensity.set();
+@@ qDirect
+         m = marker218;
+         const Point3F &p = getTransform().p;
+         m->pos = p;
+         m->hidden = 0;
+         ((SimLightQuery *)q)->count = 1;
+         ((SimLightQuery *)q)->light[0] = (TSLight *)marker218;
+         ((SimLightQuery *)q)->ambientIntensity.set();
+@@ ambientFirstDecl
+         m = marker218;
+         const Point3F &p = getTransform().p;
+         m->pos = p;
+         m->hidden = 0;
+         SimLightQuery *r = (SimLightQuery *)q;
+         r->count = 1;
+         r->light[0] = (TSLight *)m;
+         r->ambientIntensity.set();

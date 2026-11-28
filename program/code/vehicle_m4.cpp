@@ -22,6 +22,7 @@
 #include "netGhostManager.h"
 #include "simTerrain.h"
 #include "simDamageEv.h"
+#include "simLightGrp.h"
 #include <m_dot.h>
 #include <m_mul.h>
 #include <m_mat3.h>
@@ -130,10 +131,12 @@ bool Vehicle::processQuery(SimQuery *q)
          const Point3F &p = getTransform().p;
          m->pos = p;
          m->hidden = 0;
-         Query403 *r = (Query403 *)q;
+         // the Tribes SimLightQuery (simLightGrp.h; count +4, ambientIntensity +8, light[0] +0x14, as retail reads them) and the Tribes call
+         // ambientIntensity.set(); was the stand-in Query403 { count, ambient, light0 } (same bytes, 2026-11-27)
+         SimLightQuery *r = (SimLightQuery *)q;
          r->count = 1;
-         r->light0 = marker218;
-         r->ambient.set(0.0f, 0.0f, 0.0f);
+         r->light[0] = (TSLight *)marker218;
+         r->ambientIntensity.set();
       }
       break;
    case 0x407:
@@ -209,7 +212,7 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
       list31c.push_back(p);
       setMaskBits(8);
       if (ev->other->controlType != 0x800 || (Point3F(ev->other->getTransform().p) -= getTransform().p).len() < 1500.0f)
-         sub_46963c(ev->other->controlType, 0);
+         ((Obj604 *)this)->sub_46963c(ev->other->controlType, 0);
       char buf[8];
       itoa(ev->other->getId(), buf, 10);
       executeVehicleScript(this, 3, &scr368, idString, buf);
@@ -223,7 +226,7 @@ bool Vehicle::sub_46b4cc(const ContactEvent *ev)
          {
             list31c.erase(it);
             if (ev->other->controlType != 0x800 || (Point3F(ev->other->getTransform().p) -= getTransform().p).len() < 1500.0f)
-               sub_46963c(ev->other->controlType, 1);
+               ((Obj604 *)this)->sub_46963c(ev->other->controlType, 1);
             break;
          }
       }

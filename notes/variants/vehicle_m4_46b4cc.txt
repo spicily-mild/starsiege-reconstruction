@@ -1,0 +1,28 @@
+@@ old
+      Vehicle *o = ev->other;
+      PairB p;
+      p.a = o->getId();
+      p.b = o->controlType;
+      list31c.push_back(p);
+@@ noLocalO
+      PairB p;
+      p.a = ev->other->getId();
+      p.b = ev->other->controlType;
+      list31c.push_back(p);
+@@ refFirst
+      Vector<PairB> &l = list31c;
+      Vehicle *o = ev->other;
+      PairB p;
+      p.a = o->getId();
+      p.b = o->controlType;
+      l.push_back(p);
+@@ pDeclFirst
+      PairB p;
+      Vehicle *o = ev->other;
+      p.a = o->getId();
+      p.b = o->controlType;
+      list31c.push_back(p);
+@@ incrBack
+      list31c.increment();
+      list31c.last().a = ev->other->getId();
+      list31c.last().b = ev->other->controlType;

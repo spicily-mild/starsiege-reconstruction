@@ -14,7 +14,7 @@ struct Query495 { int type; TMat3F tm; Point3F v38; Point3F v44; Point3F v50; };
 // the reply of processQuery case 0x401 (0x46c930; veh9 GUESS 0.2): a transform and the offset of the shape's centre
 struct Query401 { int type; TMat3F tm; Point3F off; };
 // the reply of processQuery case 0x403 (SimLightQuery; 0x46c7dc): a count, the ambient colour and one light (the object at Vehicle +0x218)
-struct Query403 { int type; int count; Point3F ambient; TeamMarker *light0; };
+// was: struct Query403 { int type; int count; Point3F ambient; TeamMarker *light0; } (stand-in; replaced 2026-11-27 by the Tribes SimLightQuery, simLightGrp.h)
 // the reply of processQuery case 0x493 (0x46caf0; veh9 GUESS 0.2): type bits, team, two floats and a set of status flags
 struct Query493 { int type; unsigned bits; char team; char pad9[3]; float f0c; float f10; float f14; BitSet32 flags; };
 // the client object the vehicle's controller id names (0x46d208 reads its ghost manager at +0x9e0; GUESS 0.2)
