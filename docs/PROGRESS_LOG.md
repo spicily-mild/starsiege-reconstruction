@@ -5693,3 +5693,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   9. `session_review.py` reads an agent's transcript (95 requests, 197,783 for agent aa8002d19c). 10. Not done, in STATUS Next:
   the inbox intake (350 files), the tu_report.csv regeneration (work/cov/cov is empty), acceptance of `file_twins.py`.
   No recon change; 886 files, 60.752% unchanged.
+  Added the same session: `scripts/file_twins.py` (sonnet agent, lead re-ran the gate): with the ScanX range treated as unstarted it
+  names datRegistry_p2 (0x52c498-0x52cb8c, 5 of 6 functions, 0.992). The normal sweep found two runs, 1,332 B: 0x4f4a20-0x4f4cfc
+  (twin SimGuiAnimateBMA) and 0x43ae28-0x43b080 (twin tank_p2f). 2930 of the 4408 unstarted rows (844,464 B) have no row in
+  work/bsim/similar.csv, so the sweep is a hint for 79% of the unstarted bytes, not a finder.

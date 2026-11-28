@@ -55,6 +55,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `extract_ted_commands.py`: Extract TedPlugin command registrations made through its helper (0x67A284).
 - `extract_vol.py`: Extract a Darkstar PVOL volume (as used by Starsiege), stdlib only.
 - `file_bounds.py`: Evidence for the extent of the 1999 source file that holds a Starsiege-only class run
+- `file_twins.py`: Whole-file twin leads
 - `find_file.py`: Find a file by name in every place on this machine the four projects hold files (read only), and say where it looked.
 - `find_in_retail.py`: Find where a compiled function (or every function of an object) sits in retail 1.000 code, by its bytes.
 - `find_pins.py`: After a relink where a swapped file GREW (swap_shift.py [venv]
