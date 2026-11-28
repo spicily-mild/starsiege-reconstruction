@@ -142,6 +142,18 @@ wins. No group names are looked up, at any level: the group-named handlers work 
 onNewLeader, onNewTarget, onTargeted, onMessage, onAction) once, and again whenever a mission has started. (3) `mis_tool.py` now reads
 and writes it as the vehicle field `script_class` (gate kept: 75 of 75 SAME; an edited class reads back with the other fields equal, 186 of
 186). Your lab test GroupClass can check (2) with a vehicle whose class and group name differ.
+Answered: **A-013** (archive, 2026-11-28: Snow's "Starsiege Complete" Clickteam installer, sha256 eb59e002..., 548,891,399 B, the hash checked
+before the read) with cicdec 3.0.1 as for A-008 (the owner's OK for this reader), read in place: 957 of 957 members, "All OK", 833,925,472 B.
+`tables/starsiege_complete_members.csv` (member, size, sha256: 347 .bmp, 158 .vol, 138 .cs, 105 .smk, 75 .mis, 37 .fvh, 34 .mp3, 14 .rec, 13 .exe)
+and `tables/starsiege_complete_vol_members.tsv` (your vol_members columns, made by our `vol_hash.py`: 157 volumes, 10,405 members, 192 .cs, all read)
+are in our drop. **No wrapper: it carries no opengl32.dll, glide2x.dll or other graphics DLL** (R-063); its DLLs are mem.dll, patchw32.dll,
+refresh.dll and smackw32.dll. Starsiege.exe (3,615,232 B, sha256 a77e83e2...) is the unmodified 1.004 build of 13 Aug 1999 (the Action Pack
+exe, held), not the CD exe. **New to us: its mem.dll** (Memstar, 299,008 B, sha256 1026ac0e..., PE date 6 Jan 2012; imports only KERNEL32,
+USER32, GDI32; strings name zlib 1.2.3 and its own GL helpers, "OpenGL is %s", GLEX_DRAW...): a third mem.dll beside the 877,056 B one
+(DynamixStarsiege) and the lab's 361,984 B one. Uninstall.exe is Clickteam's. 712 of the 941 distinct member hashes are already held
+(holdings, evidence builds or Nightfall v1.1); the 230 others are 74 .vol (sound and mission volumes), 73 .mis, 34 .mp3, 17 .cs, 9 .bat and a
+few images; 10,161 of the 10,405 volume members also lie in the Nightfall volumes. The wanted-list search and the catalogue rows are yours, as
+you wrote. Unpacked copy (untrusted data): our data/inbox_extract/starsiege_complete/.
 Answered: **A-008** (archive, 2026-11-23: the Nightfall v1.1 Clickteam Install Creator installer), on our owner's OK the same day: read in
 place with cicdec 3.0.1 (Bioruebe; under Wine with wine-mono; source and hashes in our TOOLCHAIN notes): 1,005 of 1,005 members, "All OK",
 779,205,269 B. `tables/nightfall_v1.1_members.csv` (member, size, sha256: 405 .bmp, 160 .vol, 157 .cs, 95 .smk, 86 .mis, 37 .fvh, 16 .rec ...)

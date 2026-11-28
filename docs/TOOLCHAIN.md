@@ -247,4 +247,4 @@ release CPPFLAGS + `dbCPPFLAGS` (`-v -vi- -pc -DDEBUG -x -Od -k`) + `-r-`. blkst
   `data/thirdparty/wineprefix_cicdec` (never the C:\BC5 prefix) with **wine-mono 8.1.0** (https://dl.winehq.org/wine/wine-mono/8.1.0/
   wine-mono-8.1.0-x86.msi, sha256 `0ed3ec533aef79b2f312155931cf7b1080009ac0c5b4c2bcfeb678ac948e0810`). Run:
   `WINEPREFIX=$PWD/data/thirdparty/wineprefix_cicdec WINEDEBUG=-all wine data/thirdparty/cicdec_3.0.1/bin/cicdec.exe [-si] Z:\path\in.exe Z:\path\outdir`
-  (output into a new empty folder under data/inbox_extract/; it is untrusted data). Nightfall v1.1 (602,661,379 B): 1,005 of 1,005, "All OK".
+  (output into a new empty folder under data/inbox_extract/; it is untrusted data). Nightfall v1.1 (602,661,379 B): 1,005 of 1,005, "All OK". Starsiege Complete (A-013, 2026-11-28, 548,891,399 B): 957 of 957, "All OK", about 4 min.
