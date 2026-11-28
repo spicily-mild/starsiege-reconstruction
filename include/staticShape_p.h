@@ -84,8 +84,7 @@ struct ResHolder { char pad[0x60]; ResourceManager *rm; };                      
 int ssNodeIndex(const TS::Shape *shape, int node);
 // the damage parent's class in retail: the ShapeGroupRep file (twin recon/twins/int/code/ShapeGroupRep_44fb18.cpp) names 0x44fabc resetUpdateRegions (GUESS 0.3)
 class ShapeGroupRep : public SimShapeGroupRep { public: void resetUpdateRegions(); };
-struct Reporter { void report(SimManager *m, int victimId, SimObject *o); };          // 0x55302c (GUESS 0.2: reports a kill to the HUD/score object at 0x74c13c)
-extern Reporter reporter;                                                              // 0x74c13c (GUESS 0.2)
+#include "reporter_p.h"              // Reporter reporter 0x74c13c (one declaration since 2026-11-28)
 // STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                                                                  // 0x74d85c (the flag tank_p1.cpp calls hudExtra)
 extern bool ssAimMode;                                                                 // 0x6c7d70 (GUESS 0.2: a byte flag that routes the shape instance through the AimObj helpers)

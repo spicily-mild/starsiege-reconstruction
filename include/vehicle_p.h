@@ -70,8 +70,7 @@ extern int visibleDistance;               // 0x6c5b18 (veh8 GUESS 0.2: an int th
 extern bool unk6c5b1c;                    // 0x6c5b1c (veh8 GUESS 0.1: set once sub_46ff84 has sent the 2-weapon group command)
 struct ShieldRec { char pad[0x18]; float f18; float f1c; };   // veh5 GUESS 0.2: what Vehicle +0xb08 points to (maximum and current value)
 struct ObjHazard { char pad[0x1fc]; unsigned char flags1fc; char pad1fd[0x20c - 0x1fd]; float f20c; bool notBit2() { return !(flags1fc & 2); } };   // veh5 GUESS 0.2: what an object with type bit 0x1000 is read as (+0x1fc bit 2, a float at +0x20c)
-struct Reporter { void report(SimManager *m, int victimId, SimObject *o); };   // 0x55302c (veh5; as staticShape_p.h: reports a kill to the HUD/score object at 0x74c13c)
-extern Reporter reporter;                 // 0x74c13c
+#include "reporter_p.h"              // Reporter reporter 0x74c13c (one declaration since 2026-11-28)
 struct PlayerMgrObj { char pad[0x468]; void sub_420a18(int killerId, int victimId); };   // 0x420a18 (veh5: the manager's object 0x273 is the PlayerManager, onPlayerKilled in PlayerManager.h)
 // the event 0x44b of the collision handlers (retail RTTI VehicleCollisionEvent; veh5: the layout is read off 0x475220 (which builds it) and 0x475b18 (which applies it); names GUESS 0.2)
 struct VehicleCollisionEvent : public SimEvent
