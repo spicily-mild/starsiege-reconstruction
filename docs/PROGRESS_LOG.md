@@ -5500,3 +5500,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   swapped SaveGame_p1 defines unnested. With a temporary unnested stand-in the only bytes left are the Inventory typeinfo (0x52e308-0x52e34e,
   23 B: name and base DataBlockManager::DataBlockBase). New W-047 for the headers agent; blockers row updated. Typeinfo at 0x52dd98 read:
   five separate Inventory members (five entries to 0x52e308), the five-member source stays. Names GUESS: flag6c, vfunc_32 (placeholder kept).
+- **2026-11-27, 88th (headers): W-047 resolved.** SaveGame::Inventory nested in SaveGame (SaveGame.h, vehCustController_p.h), base DataBlockManager::DataBlockBase (new dataBlockManager.h; RTTI 0x52e308 base@0, 0x5300b0 12 B = the old SaveObject: byte, -1, 0); Pilot and Campaign derive from it too (GUESS 0.6, same header, no typeinfo); users qualified; size checks for DataBlockBase, Inventory, Campaign. ALL CHECKS PASSED, 59.773% unchanged.
