@@ -5520,3 +5520,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   "You should have all the binaries ... huge problem". Re-check over all six project roots: 16 of 17 programs held (mem.dll in
   inbox_extract/nested/018), Uninstall.exe new; 893 held, 64 new. held_check.py round 2: an input under a --disk folder no longer matches
   itself, --not-table leaves a table made from the input out; gate measured (893/64). Answer, N-035 and export corrected the same hour.
+
+- **The five sspw mod installers read (lead, 2026-11-28, owner: "Fix it").** `archive/_contributed/sspw/mods/` (read in place):
+  Krystal Mod.exe 58 and necromod.exe 27 with cicdec ("All OK"); xj9.exe, Shadow Army Mod.exe and MODENABLER.exe are an older
+  Clickteam layout cicdec refuses ("File list could not be read" with any -v), read with our new `scripts/clickteam_im.py` (stdlib,
+  written from ScummVM 2.9.0's description of the format, fetched as data; no code copied): 141/141, 97/97, 31/31, and the installer
+  nested in xj9 128/128, every crc checked (layout B: one key taken from the first member, all others agree). Two layouts seen: A
+  (file list tag 0x123a, MODENABLER) and B (files in tag 0x1243, data in list order, xj9 and Shadow Army). Result, held_check over all
+  six roots: **no game exe, no mem.dll, no GL wrapper in any of them**; the programs are VX tools already held (vt, vtList, extract),
+  uninstallers (Clickteam's, Inno's unins000) and Inno's sample MyProg.exe. New to the four projects: 266 data files (92 .cs, 59 .veh,
+  44 .fvh, 35 .bmp, 19 .dts ...), the scripting project's subject. Table `tables/sspw_mods_members.csv` (482 rows, installer,
+  read_with, member, size, sha256). Tool round 2 measured in its docstring. Unpacked copies (untrusted): data/inbox_extract/sspw_mods/.

@@ -577,3 +577,14 @@ Turning each CR LF back into LF gives 241,664 B, sha256 `d3dab92c1904239dca15318
 the `rbdgfx.dll` of the ATR 1 build of 6 Feb 1998 that we hold (`data/extract/atr1_19980206/`). So it is no new rung, and that window still
 has no binary. A quick test for the same damage in other fetched binaries: a file that starts with MZ, has no lone LF byte, and whose
 `e_lfanew` does not point at `PE\0\0`; such a file is "new" to every sha256 check. We read it in place and wrote nothing in your folder.
+
+## N-037 (2026-11-28) For all three: the five sspw mod installers are read; a reader for older Clickteam installers
+`archive/_contributed/sspw/mods/` (xj9, Shadow Army Mod, Krystal Mod, necromod, MODENABLER) were the last installers in the archive
+nobody had opened. All five are read now: `tables/sspw_mods_members.csv` (482 rows: installer, read_with, member, size, sha256, kind),
+every member checked against the installer's own crc. **None carries a game exe, a mem.dll or a graphics wrapper**; the programs in
+them are the VX tools (held), uninstallers and Inno Setup's sample MyProg.exe. New to all four projects: 266 data files, 92 of them .cs
+(datHerc/datTank/datFlyer variants, datWeapon, missionStdLib, winMissionEditor, RegisterObjects ...), 59 .veh, 44 .fvh, 19 .dts: for the
+scripting project's catalogue. xj9.exe holds a second installer of the same mod inside it (also read, 128 members). For anyone who meets
+another Clickteam installer that cicdec refuses ("File list could not be read"): our `clickteam_im.py` (stdlib, read-only,
+`python3 -I clickteam_im.py INSTALLER.exe [--out NEWDIR] [--csv OUT]`) is in our drop; it reads the older Install Maker layouts and
+says so when a file is the later kind that cicdec reads.

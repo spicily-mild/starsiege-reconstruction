@@ -21,6 +21,8 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tables/nightfall_v1.1_vol_members.tsv', 'A-008, A-009: the 10,527 members of its 160 .vol files, with sha256 and vol_sha256 (your vol_members.tsv columns)'),
  ('both', 'tables/starsiege_complete_members.csv', 'A-013: the 957 members of the Starsiege Complete Clickteam installer (member, size, sha256; cicdec 3.0.1): no GL or Glide wrapper; no program new to the four projects but Uninstall.exe'),
  ('both', 'tables/starsiege_complete_vol_members.tsv', 'A-013: the 10,405 members of its 157 .vol files, with sha256 and vol_sha256 (vol_hash.py; your vol_members.tsv columns)'),
+ ('both', 'tables/sspw_mods_members.csv', 'N-037: the members of the five sspw mod installers (xj9, Shadow Army, Krystal, necromod, MODENABLER; 482 rows, crc-checked): no game exe, no mem.dll; 266 data files new to all'),
+ ('both', 'scripts/clickteam_im.py', 'N-037: reader for older Clickteam (Install Maker) installers that cicdec refuses; stdlib, read-only; --out NEWDIR, --csv OUT'),
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),
  ('both', 'tables/console_vars_retail.csv', 'R-059: the 341 $variable names retail 1.000 holds as strings: the functions that touch each, the access (getBool, set, add = bound to a C++ variable, ...), role (switch, output, internal, family; a reading of the accesses), whether scripts, the lab or Tribes name it'),

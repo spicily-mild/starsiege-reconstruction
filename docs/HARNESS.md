@@ -449,7 +449,7 @@ match the failure words too, or a failed run waits for ever.
 | type-descriptor pins from RTTI | `scripts/xt_pins.py` | gate 12/12; pins are right by address, whether they help is the relink's word |
 | canonical vehicle streams | `scripts/mis_tool.py check` | a writer's gate must force the re-encode: the old round trip returned unchanged input and hid a cut stream (lab: Hercs not created); 994 .mis measured |
 | recordings, Starsiege only | `scripts/parse_recording2.py`, `scripts/ssnet.py` | kind 8, per-record control size, timed/Tribes refused, version reported; tables from the 1.000 exe; 55 of 56 Starsiege recordings |
-| Clickteam installers | cicdec 3.0.1 under Wine (docs/TOOLCHAIN.md "Third-party readers") | owner's OK per tool; own Wine prefix |
+| Clickteam installers | cicdec 3.0.1 under Wine (docs/TOOLCHAIN.md "Third-party readers") for Install Creator; `scripts/clickteam_im.py` (ours, stdlib) for the older Install Maker layouts cicdec refuses ("File list could not be read") | cicdec: owner's OK per tool, own Wine prefix; clickteam_im: read-only, `--out` a new empty folder |
 
 ## 2026-11-23 session after the restart (lead): tools made or changed
 - `scripts/omf_communal.py strip_leading_literals` + `_blank_trailing_literals`, hooked in `delink_retail.py` after O3 (quirk O3b):

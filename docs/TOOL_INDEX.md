@@ -28,6 +28,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `class_layout.py`: Member offsets and size of a class as our toolchain lays it out (bcc32 5.2, the project flags), from its header.
 - `class_queue.py`: Work queue for Starsiege-only code (plan §6a)
 - `class_vtable.py`: Retail vtable of a class, slot by slot, beside its first base class (or any other class)
+- `clickteam_im.py`: Read an older Clickteam installer (Install Maker / early Install Creator) that cicdec 3.0.1 cannot read; stdlib, read-only.
 - `comdat_order.py`: Order of the communal (virtual segment) functions of a Borland OMF object
 - `commit_both.py`: One commit command for a finished result (WORK_PACKAGES 4a, P4; written 2026-11-26, 70th session)
 - `compile_coverage.py`: Compile-coverage probe (plan §9 step 3)
