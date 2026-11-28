@@ -2297,3 +2297,32 @@ addr,name,confidence,evidence
 0x52cec0,SimGui::ScrambleDelegate::getClass,30,exact recon (recon/program/code/persistent.cpp); guess from retail use
 0x52cec8,SimGui::TheTeamDelegate::getClass,30,exact recon (recon/program/code/persistent.cpp); guess from retail use
 0x52ced0,SimGui::TutorialDelegate::getClass,30,exact recon (recon/program/code/persistent.cpp); guess from retail use
+0x4913a8,ESBeam::ESBeam,30,exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use
+0x491470,ESBeam::ESBeam,30,exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use
+0x4914ac,ESBeam::~ESBeam,30,exact recon (recon/program/code/esBeamRenderImage_p13.cpp); guess from retail use
+0x5281e0,SimGui::HudDlgChat::HudDlgChat,30,exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use
+0x5282cc,SimGui::HudDlgChat::onAdd,30,exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use
+0x528448,SimGui::HudDlgChat::onWake,30,exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use
+0x5284bc,SimGui::HudDlgChat::onKeyDown,20,"draft, not exact recon (recon/program/code/hudDlgChat.cpp); guess from retail use"
+0x528984,SimGui::HudDlgPrefPopUp::HudDlgPrefPopUp,30,exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use
+0x528acc,SimGui::HudDlgPrefPopUp::onWake,20,"draft, not exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use"
+0x528fd0,SimGui::HudDlgPrefPopUp::onRemove,30,exact recon (recon/program/code/hudDlgPref.cpp); guess from retail use
+0x54155c,SimGui::OmniwebDelegate::OmniwebDelegate,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x541594,SimGui::OmniwebDelegate::onGainDelegation,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x541598,SimGui::OmniwebDelegate::onNewContentControl,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x5415b0,SimGui::OmniwebDelegate::onAdd,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x5415ec,SimGui::OmniwebDelegate::onRemove,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x5415f4,SimGui::OmniwebDelegate::setMode,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x541678,SimGui::OmniwebDelegate::onMessage,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x541710,SimGui::OmniwebDelegate::updateVideo,20,"draft, not exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use"
+0x541798,SimGui::OmniwebDelegate::updateText,30,exact recon (recon/program/code/omniwebDelegate.cpp); guess from retail use
+0x5424e4,SimGui::DebriefDelegate::DebriefDelegate,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x542554,SimGui::DebriefDelegate::preRender,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x5425b8,SimGui::DebriefDelegate::onRemove,20,"draft, not exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use"
+0x542600,SimGui::DebriefDelegate::onMessage,20,"draft, not exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use"
+0x542e3c,SimGui::DebriefDelegate::onAdd,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x5430ac,SimGui::DebriefDelegate::addTextWrap,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x5431d4,SimGui::DebriefDelegate::addSimpleText,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x543288,SimGui::DebriefDelegate::addPanel,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x5432f4,SimGui::DebriefDelegate::addTextFormat,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x5433d0,SimGui::DebriefDelegate::addBulletText,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use

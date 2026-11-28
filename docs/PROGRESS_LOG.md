@@ -5540,3 +5540,17 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   export_for_agents.py now needs `<` or `"` after `#include` (real C++ still caught, 299 of 300 recon files, the other has none); --full
   passes. 42 phone-like lines in our drop: all Sierra's five official numbers in the official readmes (6 in Starsiege Complete's). N-038.
 - 2026-11-28, headers agent (STATUS item 2, 80 requests): one PosCode (posCode_p.h 0x1c; Vehicle::lastPos +0x5f8 split off the old 0x28 copies; vehicle_m5 unk18 -> terrain), one RandomGen (0x3fc, W-042 resolved), one CDInfo (W-045 resolved; camera stand-ins in cameraStandins_p.h, W-049 open), ReportCount/Reporter in reporter_p.h, SaveGame blob +4 is the size (loadVehicle(int size, const char *data)), GuiButton via guiButton_p.h, mainMenuDelegate stand-ins gone. Lead's check_full: ALL CHECKS PASSED, 60.252% unchanged. W-046, W-043 not reached.
+
+## 2026-11-28 (89th): class-run wave of five (dlgchat, omniweb, debrief, beam4, aiman4), 43 minutes, 907k subagent tokens, 431 tool calls
+- In (accept_run --merge, then `check_state --full` ALL CHECKS PASSED, 867 -> 874 files, 60.252% -> 60.325%): hudDlgChat_p1 (3 fns, 496 B),
+  omniwebDelegate_p1+p2 (8 fns, 623 B), aiManeuver_p21..p23 (3 fns, 600 B), debriefDelegate_p2 (onMessage 312 B; the agent's gate had
+  failed on p_scane/p_rastdc of the base list, not on p2: passed here).
+- Bounds: HudDlgChat 0x528130-0x528638, scoreboard file, HudDlgPref 0x528890-0x529684 are three 1999 files; the eleven thunks
+  0x52962c-0x52967c are Pref's Responder vtable, the next class starts at 0x529684. Omniweb code ends 0x54185c; 0x54185c-0x541950 is
+  the helper set at the head of the SaveLoad file. Debrief 0x5424e4-0x546f20, helper set 0x5430ac-0x5433d0 (inline GuiTextFormat) is its own.
+- Waiting (reports in recon/notes/reports/*_2026-11-28.md): hudDlgPref_p2 (data placement: actionCoordinator.h literals first);
+  Chat ctor (onKeyDown 98.5% at stop rule); omniweb updateVideo DIFF at stop rule; debrief p3 (shares a literal dword with 0x543478),
+  preRender (same), onRemove 96.6% stop rule; aiman p19 0x42a4f4 exact but vehicleOrders_p1 names it cancelPath() (rename needed),
+  p20 drafts 50%/63%; beam4 nothing in: p13 ctor/dtor exact but C30 vtable order, p14 tail needs the vtable users (0x4916c0 next).
+- Header requests: missionBriefInfo_p.h `bool debriefed` +0x4d; fearGuiTextFormat_p.h GuiTextWrap() 0x4ff88c; guiTextEdit_p.h
+  Sfx::Manager stand-in clashes with soundFX.h, add GuiTextEdit() 0x4e269c. Finding: ESBeam+0x514 nodes are ESBeamRenderImage[] (200 B).

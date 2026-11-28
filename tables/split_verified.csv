@@ -47,7 +47,10 @@ recon/program/code/aiManeuver_p3.cpp,aiManeuver_p3.obj,0x4262a4,0x426310,,,1
 recon/program/code/aiManeuver_p4.cpp,aiManeuver_p4.obj,0x42659c,0x426710,,,1
 recon/program/code/aiManeuver_p13.cpp,aiManeuver_p13.obj,0x426710,0x42686c,,,1
 recon/program/code/aiManeuver_p16.cpp,aiManeuver_p16.obj,0x42686c,0x426ca4,,,1
+recon/program/code/aiManeuver_p21.cpp,aiManeuver_p21.obj,0x427ca0,0x427d30,,,1
 recon/program/code/aiManeuver_p5.cpp,aiManeuver_p5.obj,0x429478,0x4294e8,,,1
+recon/program/code/aiManeuver_p22.cpp,aiManeuver_p22.obj,0x42a018,0x42a0f4,,,1
+recon/program/code/aiManeuver_p23.cpp,aiManeuver_p23.obj,0x42a0f4,0x42a1e0,,,1
 recon/program/code/aiManeuver_p6.cpp,aiManeuver_p6.obj,0x42a4b4,0x42a4f4,,,1
 recon/program/code/aiManeuver_p7.cpp,aiManeuver_p7.obj,0x42af78,0x42af98,,,1
 recon/program/code/aiManeuver_p8.cpp,aiManeuver_p8.obj,0x42b44c,0x42b460,,,1
@@ -486,6 +489,7 @@ recon/program/code/simGuiHudCommand_p2.cpp,simGuiHudCommand_p2.obj,0x527794,0x52
 recon/program/code/simGuiHudCommand_p3.cpp,simGuiHudCommand_p3.obj,0x5279e8,0x527b28,,,2
 recon/program/code/simGuiHudCommand_p5.cpp,simGuiHudCommand_p5.obj,0x527c48,0x527c7c,,,1
 recon/program/code/simGuiHudCommand_p6.cpp,simGuiHudCommand_p6.obj,0x527f58,0x5280e4,,,1
+recon/program/code/hudDlgChat_p1.cpp,hudDlgChat_p1.obj,0x5282cc,0x5284bc,0x6df6c4,0x6df6ec,1
 recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x528890,0x6df850,0x6df9d0,1
 recon/program/code/dlgIRCChat_p1.cpp,dlgIRCChat_p1.obj,0x52ab74,0x52b1a4,0x6dfde0,0x6dfef0,3
 recon/program/code/dlgIRCChat_p2.cpp,dlgIRCChat_p2.obj,0x52b1a4,0x52b71c,0x6dfef0,0x6dff04,1
@@ -513,9 +517,12 @@ recon/program/code/waitRoomDelegate_p3.cpp,waitRoomDelegate_p3.obj,0x53dbc8,0x53
 recon/program/code/waitRoomDelegate_p4.cpp,waitRoomDelegate_p4.obj,0x53de1c,0x53de84,,,1
 recon/program/code/waitRoomDelegate_p5.cpp,waitRoomDelegate_p5.obj,0x53e040,0x53e1ec,,,1
 recon/program/code/waitRoomDelegate_p6.cpp,waitRoomDelegate_p6.obj,0x53e3bc,0x53e4fc,,,1
+recon/program/code/omniwebDelegate_p1.cpp,omniwebDelegate_p1.obj,0x54155c,0x541710,0x6e61c0,0x6e62b8,4
+recon/program/code/omniwebDelegate_p2.cpp,omniwebDelegate_p2.obj,0x541798,0x541854,,,1
 recon/program/code/saveLoadDelegate_p1.cpp,saveLoadDelegate_p1.obj,0x541988,0x541aa0,0x6e62b8,0x6e62e0,1
 recon/program/code/saveLoadDelegate_p2.cpp,saveLoadDelegate_p2.obj,0x541b90,0x541c34,0x6e62e0,0x6e6300,1
 recon/program/code/saveLoadDelegate_p3.cpp,saveLoadDelegate_p3.obj,0x541cd4,0x5423e8,0x6e6300,0x6e641c,1
+recon/program/code/debriefDelegate_p2.cpp,debriefDelegate_p2.obj,0x542600,0x542738,,,1
 recon/program/code/inputConfigDelegate_p1.cpp,inputConfigDelegate_p1.obj,0x547c48,0x54862c,0x6e68e4,0x6e6a84,2
 recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1

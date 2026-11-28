@@ -886,3 +886,10 @@ recon/program/code/fearGuiTextFormat_p2.cpp 4fff3c
 recon/program/code/fearGuiTextFormat_p3.cpp 4ffbf4
 recon/program/code/fearGuiTextFormat_p4.cpp 50023c
 recon/program/code/persistent.cpp 52ce00 6e04a4   # 27 delegate Persistent definitions, generated (tools_persistent/gen.py), 88th
+recon/program/code/hudDlgChat_p1.cpp 5282cc 6df6c4
+recon/program/code/omniwebDelegate_p1.cpp 54155c 6e61c0
+recon/program/code/omniwebDelegate_p2.cpp 541798
+recon/program/code/aiManeuver_p21.cpp 427ca0
+recon/program/code/aiManeuver_p22.cpp 42a018
+recon/program/code/aiManeuver_p23.cpp 42a0f4
+recon/program/code/debriefDelegate_p2.cpp 542600

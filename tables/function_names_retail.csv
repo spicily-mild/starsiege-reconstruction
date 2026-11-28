@@ -1545,7 +1545,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x460fa8,272,,,,0x463bbc,callee of 0x557f30 [same-strings],
 0x4610b8,204,,,,0x463ccc,gap [size 204/204],
 0x461184,48,,,,,,
-0x4611b4,828,,,,,,
+0x4611b4,820,,,,,,
+0x4614e8,8,,start:status,,,,
 0x4614f0,72,,,,0x4641a0,gap [size 72/72],
 0x461538,16,,,,,,
 0x461548,92,SplineUpdateEvent::SimEvent_vfunc_9,carried:vtable-slot,70,0x464254,gap [size 144/120],
@@ -6018,7 +6019,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5301c0,8,,,,,,
 0x5301c8,8,,,,,,
 0x5301d0,8,,,,,,
-0x5301d8,252,,,,,,
+0x5301d8,8,,,,,,
+0x5301e0,244,,start:status,,,,
 0x5302d4,48,,,,,,
 0x530304,52,SimGui::ProfileDelegate::~ProfileDelegate,carried:vtable-override,80,0x534c48,vtable SimGui::ProfileDelegate#7 [same-size],SimGui::ProfileDelegate#7
 0x530338,60,SimGui::ProfileDelegate::onAdd,carried:vtable-sibling,75,0x534c7c,vtable SimGui::ProfileDelegate#13 [same-strings],SimGui::ProfileDelegate#13
