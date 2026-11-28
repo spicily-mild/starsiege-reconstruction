@@ -101,6 +101,13 @@ the heading column is the nearest comment above the site, found by a rule of thu
   faster: the thread waits or spins outside the game's own work. Ruled out by reading: the engine clock (`timer.cpp`, swapped:
   QueryPerformanceCounter as a double, no CPU-speed delay loop), CD audio (`redbookPlugin.cpp` startFrame/endFrame are empty; MCI is
   event-driven), no joystick polling import in winmm. Decided by stacks of the busy thread (R-060 to the lab), not by more reading.
+  **Measured (lab, R-060, 2026-11-27; medians re-computed here from `from_lab/r060/counters_r060_auto*.csv`):** retail 1.000 client,
+  empty flat map, standing, DxWnd window: 13.47 fps OpenGL vsync on, 13.27 vsync off, 12.58 Glide (nGlide); the process 95.7 / 97.4 /
+  97.5 % of ONE core, split over three threads (70 %, 15-17 %, 11-12 %; the rest 0), 16 cores together 10-17 %. So: not a Sleep wait
+  (it would show low CPU), and the Glide flip loop is not the limit (OpenGL, which has no Sleep, is as slow); the game is one serial
+  core's worth of work or spinning. The two smaller threads are probably the driver's or DxWnd's (their IDs are not mapped yet).
+  Owner: zooming in raises fps "massively": the cost scales with what is drawn (terrain/visibility or the draw path), not a fixed
+  wait. Still open: WHERE the 70 % thread is (stacks, R-061); and one run without DxWnd, the owner's set-up.
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).

@@ -5508,3 +5508,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   in gen.py: SmkCin and Intro inline ctors clear `flag` (+0x5c); SPMain declares its overrides (Scramble's vtable, emitted here, inherits them);
   the slot-32 "vfunc_32" is onMessage (Delegate has slots 0-31) and Splash/Intro/SmkCin "vfunc_33" is onKeyDown (the Responder thunks
   0x530180-0x5301e0 show both); two rows in placeholder_names.csv. Blocker row removed.
+- 2026-11-27, R-060 answer read (lab `from_lab/r060/`): medians re-computed from the counters and they agree (fps 13.47/13.27/12.58; process 95.7/97.4/97.5 % of one core; threads 70/15-17/11 %). CPU-bound on one serial core, not the Glide Sleep loop; recorded in AFTER_RECONSTRUCTION §3b; R-061 to the lab for thread modules, stacks, a run without DxWnd, zoom.
