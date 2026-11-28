@@ -121,7 +121,17 @@ the heading column is the nearest comment above the site, found by a rule of thu
   **Candidates for after the reconstruction (none applied):** (a) the multitexture path on ARB_multitexture (the SGIS calls map one to
   one: `glMultiTexCoord2fvARB`, `glActiveTextureARB`; halves the draws and removes the per-polygon rebind when texture and lightmap sit
   on two units); (b) batching terrain squares by texture / vertex arrays; (c) outside the exe: another OpenGL implementation beside it
-  (a wrapper), the owner's decision. Still open (R-061): whether the Glide run was really nGlide, a run without DxWnd, zoom.
+  (a wrapper), the owner's decision.
+  **R-061 answered (lab, 2026-11-28; `from_lab/r061/README.md`):** the frame time follows the terrain polygons drawn, about 6-7 us a
+  polygon on the lab PC, whatever sets the number: SCENERY DETAIL (`$pref::sceneryDetail`) 0 = 358 polygons, 268-312 fps; 0.4 and 1 =
+  12,016 polygons, 11-13 fps; zoomed 4,302 polygons, 27-33 fps. AMD's driver thread is the busy one at every setting (55-69 % of a
+  core). R-060's "Glide" run was really OpenGL (the pref set by script at the main menu does not switch); a real Glide start (pref in
+  `defaultPrefs.cs`, nGlide) draws a frame every 1.1 s and stops after 9-10. Software renderer 50 fps. No run is possible without DxWnd.
+  `$Console::updateMetrics = true` turns on `$GridMetrics::VisibleSquares`/`RenderedPolys`. Bug met: `getObjectId("MissionGroup\\world\\terrain")`
+  froze the joined 1.000 client twice (lab LN-022). **R-062 answered:** Mesa3D 26.3.1 `opengl32.dll` lacks only `wglGetDefaultProcAddress`
+  for 1.000 (gl_exports_check FAIL); beside the 1.003r client it takes about a third off the frame time (10.4 -> 14-15 fps on D3D12 or
+  zink), not the factor 20 that fewer terrain polygons give. **Reading:** the per-polygon path (two draws a polygon, above) is the cost;
+  (a)/(b) in the exe matter more than any drop-in DLL. MapLag (b), same day: 0-24 fighting AI changed the client's fps by nothing measurable.
   **Drop-in trial (owner, 2026-11-27: "A drop in fix would be ideal, sure."; he has seen the game "much higher on an ancient and quite
   weak for the time pc"):** R-062 to the lab (Mesa3D beside the test client), R-063 to the archive (what the community used). What a
   drop-in DLL needs: `initLoader` (glLoader.cpp, relinked; retail 0x633158-) loads `opengl32.dll`/`glu32.dll` by bare name and returns
