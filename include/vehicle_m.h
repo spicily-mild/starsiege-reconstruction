@@ -9,28 +9,7 @@
 // was: stand-in views here (ChatEvent senderId/senderId2/team/msg/name/extra, ChannelEvent senderId/kind/flag28/flag29; tables/placeholder_names.csv)
 #include "chatScheduler_p.h"
 void sub_46704c(SimManager *m, int client, int tag, const char *text, int msg);   // 0x46704c (veh6 GUESS 0.2: sends a message id with a text to a client)
-// retail RTTI ESRegenEvent (36 B, base SimEvent, vtable 0x6c623c; pack/unpack 0x4836f0/0x4836c0 are in file C): tells a client that a part of the vehicle was regenerated (veh6 GUESS 0.3)
-class ESRegenEvent : public SimEvent
-{
-public:
-   unsigned char part;       // +0x20
-   ESRegenEvent() { type = 0x466; }
-   DECLARE_PERSISTENT(ESRegenEvent);
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-};
-// retail RTTI ESDestroyEvent (60 B, vtable 0x6c6270; pack/unpack 0x4834ec/0x483410 are in file C): a part was destroyed; carries two vectors (veh6 GUESS 0.3)
-class ESDestroyEvent : public SimEvent
-{
-public:
-   unsigned char part;       // +0x20
-   Point3F       v24;        // +0x24
-   Point3F       v30;        // +0x30
-   ESDestroyEvent() { type = 0x453; }
-   DECLARE_PERSISTENT(ESDestroyEvent);
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-};
+#include "esPartEvents_p.h"   // ESRegenEvent, ESDestroyEvent (moved there 2026-11-27 for vehicleRenderImage_p3)
 struct Obj9c8Target { char pad[0xc0]; float f0c0; };   // what Obj9c8::ref points to (veh6 GUESS 0.2: a float at +0xc0, the damage of the destruction blast)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (as staticShape_p.h)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (as staticShape_p.h)

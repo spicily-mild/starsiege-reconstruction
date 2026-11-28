@@ -1,6 +1,6 @@
 // Reconstruction (partial file of the VehicleRenderImage file, Starsiege-only; retail 1.000 0x483408-0x48398c: the two event classes' getClass/unpack/pack and the end block).
 // All names are GUESSES (see vehicle_m.h for the event classes and the layout evidence, vehicleRenderImage.cpp for the bounds).
-#include "vehicle_m.h"
+#include "esPartEvents_p.h"   // was vehicle_m.h: its vehicle_p.h -> simAction.h added a ".sae" literal (C38)
 #include "bitstream.h"
 #include <m_base.h>
 
