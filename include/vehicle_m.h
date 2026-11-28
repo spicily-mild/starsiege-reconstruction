@@ -20,7 +20,7 @@ void sub_40741c(SimManager *m, int controlType, int tgt);   // 0x40741c (veh6 GU
 struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { bool r; if (rec != 0 && rec->f20 == 0) r = false; else r = true; return r; } };
 struct SysStatus24 { char pad00[0x24]; Sub04 *rec; bool ok() { bool r; if (rec != 0 && rec->f20 == 0) r = false; else r = true; return r; } };
 #include <SimPartDebris.h>
-struct Obj275 : public SimObject { void sub_45990c(Vehicle *v); void sub_459560(); /* 0x459560 (veh10 GUESS 0.1) */ };   // 0x45990c (veh6 GUESS 0.1: the object with id 0x275)
+// was the stand-in struct Obj275 (sub_45990c, sub_459560; W-032): the object 0x275 is ActionCoordinator (actionCoordinator.h), 0x459560 its onGameStart
 extern SimDebrisPartInfo vehPartInfoA[];   // 0x6c5b20 (veh6: a table of 0x18-byte SimDebrisPartInfo entries in the data of the Vehicle file A; entry 0: id 0x5dfec, mass 150, radius 5, p 0.1)
 extern float debrisDetail;                 // 0x716464 (veh6 GUESS 0.2: a global float 1.0 that scales the probabilities)
 // the 0x7c-byte SimNetObject at 0x458824 (retail vtable 0x6baa60) that follows a piece of debris: +0x68 the debris, +0x6c a position, +0x78 a mode (2); GUESS 0.2

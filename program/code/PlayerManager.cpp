@@ -172,7 +172,16 @@ public:
    void setScopeObject(Vehicle *obj);    // 0x6708f4 (Tribes name, Net::GhostManager; GUESS 0.4)
 };
 
-class Object275 : public SimObject { public: void fn459750(); };
+// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
+// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
+#ifndef ActionCoordinatorId
+#define ActionCoordinatorId     0x275
+#endif
+class ActionCoordinator : public SimObject
+{
+  public:
+   void onGameResume();         // 0x459750 (GUESS name 0.3; was fn459750)
+};
 class Object27c : public SimObject
 {
 public:
@@ -1503,7 +1512,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
          break;
       }
       case PlayerResumeEventType:
-         ((Object275 *) manager->findObject(0x275))->fn459750();
+         ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->onGameResume();
          break;
       case VehicleCreateRequestEventType:
          if (!missionEnded)

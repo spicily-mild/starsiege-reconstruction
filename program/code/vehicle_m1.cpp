@@ -37,6 +37,16 @@
 #include <m_dot.h>
 #include <m_mul.h>
 #include <m_mat3.h>
+// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
+// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
+#ifndef ActionCoordinatorId
+#define ActionCoordinatorId     0x275
+#endif
+class ActionCoordinator : public SimObject
+{
+  public:
+   void sub_45990c(Vehicle *vehicle);   // 0x45990c (GUESS name 0.2; the vehicle argument is unused)
+};
 
 // inline in retail (GUESS name): the side bits `b` are hostile to the side `a` (neither may be 0)
 inline bool isHostile(char a, char b)
@@ -77,7 +87,7 @@ void Vehicle::sub_4738f4()
       sub_472724(1);
       if (isFlagged())
       {
-         Obj275 *o = (Obj275 *)manager->findObject(0x275);
+         ActionCoordinator *o = (ActionCoordinator *)manager->findObject(ActionCoordinatorId);
          o->sub_45990c(this);
       }
       image->sub_4831bc();

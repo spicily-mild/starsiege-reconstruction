@@ -18,6 +18,16 @@
 #include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include "BayesNet.h"
 #include "PlayerManager.h"
+// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
+// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
+#ifndef ActionCoordinatorId
+#define ActionCoordinatorId     0x275
+#endif
+class ActionCoordinator : public SimObject
+{
+  public:
+   void onGameStart();          // 0x459560 (GUESS name 0.3; was Obj275::sub_459560)
+};
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -582,7 +592,7 @@ void Vehicle::onGroupAdd()
          if (old)
             old->assignName("oldPlayer");
          assignName("player");
-         ((Obj275 *)manager->findObject(0x275))->sub_459560();
+         ((ActionCoordinator *)manager->findObject(ActionCoordinatorId))->onGameStart();
          Console->evaluate("focusCamera(\"player\");", false, 0, 0);
       }
    }

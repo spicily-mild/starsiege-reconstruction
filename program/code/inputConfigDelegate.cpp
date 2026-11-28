@@ -260,7 +260,7 @@ void InputConfigDelegate::saveAndLeave()
       const char *config = Console->getVariable("$Gui::ModifyInputConfig");
       Console->setVariable("$client::InputConfig", config);
       Console->evaluate("exec(strcat(\"keymaps\\\\\", $client::InputConfig));", true);
-      ((Object275 *) manager->findObject(0x275))->fn459750();
+      ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->onGameResume();
    }
    else
       canvas->onMessage(0, 0x186af);

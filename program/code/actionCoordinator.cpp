@@ -242,7 +242,7 @@ void ActionCoordinator::onGameResume()
 }
 
 // 0x45990c (GUESS name 0.2): called by the vehicle (Vehicle::onGroupAdd path) when the local player gets a vehicle
-void ActionCoordinator::sub_45990c()
+void ActionCoordinator::sub_45990c(Vehicle *)
 {
    StreamClientView *client = (StreamClientView *) manager->findObject(0x27c);
    if (!client->isPlayback())

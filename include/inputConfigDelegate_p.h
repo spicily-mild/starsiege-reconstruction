@@ -113,7 +113,8 @@ extern const char *eventDeviceName(const SimInputEvent *ev);   // 0x504a18
 extern const char *eventObjectName(const SimInputEvent *ev);   // 0x504b64
 extern int findMatchingOption(InputConfig::ActionDefault *def, BitSet32 *flags, bool axial, float value);   // 0x5063a4
 extern void flushSearchPath(const char *path);         // 0x460e10
-class Object275 : public SimObject { public: void fn459750(); };
+// was the stand-in Object275 (W-032): the object 0x275 is ActionCoordinator (actionCoordinator.h); fn459750 was its onGameResume
+#include "actionCoordinator.h"
 
 struct ConflictEntry_g { int field0; int tag; char rest[0x3c - 8]; };   // 0x3c B element of the conflict list (GUESS 0.3)
 

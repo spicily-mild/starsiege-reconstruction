@@ -22,6 +22,7 @@
 #define _ACTIONCOORDINATOR_H_
 
 #include "simBase.h"
+class Vehicle;
 #include "m_point.h"
 #include "simEv.h"
 #include "simAction.h"
@@ -227,7 +228,7 @@ public:
    void stop();                                                       // 0x4594b8 (GUESS name 0.3)
    void onGameStart();                                                // 0x459560 (GUESS name 0.3)
    void onGameResume();                                               // 0x459750 (GUESS name 0.3)
-   void sub_45990c();                                                 // 0x45990c (GUESS name 0.2)
+   void sub_45990c(Vehicle *vehicle);                                 // 0x45990c (GUESS name 0.2; unused argument: both retail callers 0x4729e9/0x47396a pass the vehicle in edx)
    bool processEvent(const SimEvent *event);                          // slot 8, 0x459940
    void endPlaybackIfPlaying();                                       // 0x459b98 (GUESS name 0.3)
    bool onSimActionEvent(const SimActionEvent *event);                // 0x459be8 (GUESS name 0.4: Tribes name of the handler of SimActionEventType)

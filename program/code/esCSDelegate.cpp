@@ -116,11 +116,16 @@ extern void unpackHostilities(BitStream *bs);
 extern void setHostilityMode();          // 0x4195d4 / 0x4195f4 (called by onAdd depending on teamPlay; GUESS 0.1)
 extern void setHostilityModeTeams();
 
-class Object275 : public SimObject       // the object 0x275 of the manager (the PlayerManager id; also named so in PlayerManager.cpp, GUESS 0.1)
+// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
+// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
+#ifndef ActionCoordinatorId
+#define ActionCoordinatorId     0x275
+#endif
+class ActionCoordinator : public SimObject
 {
-public:
-   void fn4592fc();                      // 0x4592fc
-   void fn4594b8();                      // 0x4594b8
+  public:
+   void start();                // 0x4592fc (GUESS name 0.3; was fn4592fc)
+   void stop();                 // 0x4594b8 (GUESS name 0.3; was fn4594b8)
 };
 class Object27c : public SimObject       // the object 0x27c of the manager (GUESS 0.1): +0x84 gets the manager's current time
 {
@@ -308,7 +313,7 @@ bool ESCSDelegate::playDemo(const char *fileName)
    playerManager->removeAllClients();
    if (!Parent::playDemo(fileName))
       return false;
-   ((Object275 *) manager->findObject(0x275))->fn4592fc();
+   ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->start();
    return true;
 }
 
@@ -528,7 +533,7 @@ void ESCSDelegate::onConnectionAccepted(DNet::VC *vc, BYTE *data, int datalen)
       Console->evaluate("InitQuickChat();", true);
    }
    Console->setBoolVariable("Gui::AllStaticsGhosted", false);
-   ((Object275 *) manager->findObject(0x275))->fn4592fc();
+   ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->start();
    ((Object27c *) manager->findObject(0x27c))->time = manager->getCurrentTime();
    playerManager->sendScoreInfoRequest(0);
 }
@@ -616,7 +621,7 @@ void ESCSDelegate::simDisconnect()
       Console->evaluate("cdAudioStop();", true);
       Parent::simDisconnect();
       SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
-      ((Object275 *) manager->findObject(0x275))->fn4594b8();
+      ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->stop();
    }
    address[0] = 0;
 }
@@ -732,7 +737,7 @@ void ESCSDelegate::onConnectionRejected(DNet::VC *vc, BYTE *data, int datalen)
    Console->setVariable("Dlg::Error", buf);
    Console->evaluate("clientCursorOn();", true);
    canvas->onMessage(NULL, IDDLG_ERROR);
-   ((Object275 *) manager->findObject(0x275))->fn4594b8();
+   ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->stop();
    Parent::onConnectionRejected(vc, data, datalen);
 }
 
@@ -746,7 +751,7 @@ void ESCSDelegate::onConnectionError(Net::PacketStream *stream, const char *erro
    SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
    Console->evaluate("GoToShellRes();", false);
    Console->evaluate("clientCursorOn();", true);
-   ((Object275 *) manager->findObject(0x275))->fn4594b8();
+   ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->stop();
    if (Console->getBoolVariable("$Gui::ServerCreated", false))
       Console->evaluate("deleteServer();", false);
    Console->setVariable("$Dlg::Error", errorString);
@@ -783,7 +788,7 @@ void ESCSDelegate::onConnectionDropped(DNet::VC *vc, BYTE *data, int datalen, bo
       SimGui::Canvas *canvas = (SimGui::Canvas *) manager->findObject("simCanvas");
       Console->evaluate("GoToShellRes();", false);
       Console->evaluate("clientCursorOn();", true);
-      ((Object275 *) manager->findObject(0x275))->fn4594b8();
+      ((ActionCoordinator *) manager->findObject(ActionCoordinatorId))->stop();
       if (gFlag_74d85c)
       {
          if (gFlag_74d85c && gCampaignInfo->flagFE80)
