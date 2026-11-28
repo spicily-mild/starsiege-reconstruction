@@ -46,13 +46,7 @@ struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the gl
 // 0x556cdc is SaveGame::findPilot (returns Pilot *; Obj9c4 is the vehicle's view of that Pilot record; savegame report 2026-11-27).
 extern Vector<PilotRef> pilotList;                          // 0x74c0ac (count), array at +0xc
 // the generator at 0x71f464 (getInt = 0x645938, as vehicleOrders.h) and its inline float form
-class RandomGen
-{
-public:
-   unsigned getInt();
-   unsigned getInt(unsigned max);        // veh7 (inline in retail; defined in vehicle_m2.h): the number scaled to 0..max-1 through 0x64dbf7
-   float getFloat(float lo, float hi) { float range = hi - lo; return getInt() * 2.3283064e-10f * range + lo; }   // GUESS inline (retail: fild qword of the unsigned, * 2^-32 * (hi - lo) + lo; the difference sits in a stack temporary)
-};
+#include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
 extern RandomGen globalRandom;
 // (the reaction timers at Vehicle +0x878.. are Tribes DeltaTimers (timer.h; set 0x55dd84, reset 0x55dda4, update 0x55ddb0, operator bool = the trip bits): veh3 found them)
 // Order type masks (copied from vehicleOrders.h; GUESS names)

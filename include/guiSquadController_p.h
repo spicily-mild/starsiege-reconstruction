@@ -26,6 +26,7 @@
 #include "simGuiTextWrap.h"
 #include "guiButton_p.h"
 #include "guiHeadAnimate_p.h"
+#include "guiVehIcon_p.h"                 // GuiVehIcon, used as it is (W-042 resolved 2026-11-28: RandomGen now lives once in randomGen_p.h)
 #include "simTagDictionary.h"
 #include "console.h"
 #include "SaveGame.h"
@@ -36,14 +37,8 @@ class Vehicle;
 namespace SimGui
 {
 
-// STAND-INS (the real classes are other 1999 files, not in recon/include; guiVehIcon_p.h cannot be included next to guiHeadAnimate_p.h: both declare
-// RandomGen). Only the retail names and the called members matter here; the RTTI names are the real ones (0x4c9774, 0x4c9850, 0x4c94a8).
-class GuiVehIcon : public Control                    // RTTI 740 B (stand-in: real base GuiVehicleView)
-{
-public:
-   void setVehicle(Vehicle *v);                      // 0x503544 (guiVehIcon_p.h)
-   void loadVehicle(const char *a, const char *b);    // 0x50355c (as guiVehIcon_p.h; called with blob +4 (the int size field, cast) and blob +0)
-};
+// STAND-INS (the real classes are other 1999 files, not in recon/include; GuiVehIcon comes from guiVehIcon_p.h since 2026-11-28, W-042).
+// Only the retail names and the called members matter here; the RTTI names are the real ones (0x4c9850, 0x4c94a8).
 class GuiPilotSummaryCtrl : public Control           // RTTI 432 B, vtable 0x6d614c
 {
 public:

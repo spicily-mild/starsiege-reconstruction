@@ -32,16 +32,7 @@
 #include "simBase.h"
 
 // the generator of this file (a file-level object at retail 0x722294, constructed with seed 0x8377 by the static initialiser 0x502c54; as guiVehIcon_p.h / vehicle_p.h)
-class RandomGen
-{
-public:
-   RandomGen(unsigned seed);   // 0x645878
-   unsigned getInt();         // 0x645938
-   unsigned getInt(unsigned max);   // inline: getInt() scaled through 0x64dbf7
-   float getFloat(float lo, float hi) { float range = hi - lo; return getInt() * 2.3283064e-10f * range + lo; }
-};
-unsigned __cdecl sub_64dbf7(unsigned a, unsigned b, unsigned c);   // 0x64dbf7 (a * b / c on 64 bits)
-inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); return sub_64dbf7(r, max, 0xffffffff); }
+#include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
 
 namespace SimGui
 {

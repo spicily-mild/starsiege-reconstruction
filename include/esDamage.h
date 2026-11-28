@@ -20,17 +20,9 @@
 class SimManager;
 class CMDConsole;
 
-class RandomGen
-{
-public:
-   RandomGen(unsigned seed);   // 0x645878
-   unsigned getInt();
-   unsigned getInt(unsigned max);
-};
+#include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
 struct DamageSource;
 DamageSource *sub_4487dc(int id);   // 0x4487dc (a lookup in a global table of profiles by id; GUESS)
-unsigned __cdecl sub_64dbf7(unsigned a, unsigned b, unsigned c);   // 0x64dbf7 (a * b / c on 64 bits; as in vehicle_m2.h)
-inline unsigned RandomGen::getInt(unsigned max) { unsigned r = getInt(); return sub_64dbf7(r, max, 0xffffffff); }
 
 // the owner object a profile points at: +0x70 is its shape (retail reads it at 0x462b94, 0x462d84)
 struct DamageShapeOwner

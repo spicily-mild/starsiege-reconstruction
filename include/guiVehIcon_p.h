@@ -20,13 +20,7 @@
 class Vehicle;
 
 // the generator of this file (a file-level object at retail 0x722690, constructed with seed 0x8377 by the static initialiser 0x50367c; getInt = 0x645938)
-class RandomGen
-{
-public:
-   RandomGen(unsigned seed);   // 0x645878
-   unsigned getInt();         // 0x645938
-   float getFloat(float lo, float hi) { float range = hi - lo; return getInt() * 2.3283064e-10f * range + lo; }   // as vehicle_p.h (GUESS inline)
-};
+#include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
 
 namespace SimGui
 {
