@@ -87,6 +87,15 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-27 (mission-brief file, retail 0x552c48, the `MissionBriefEcho` command; exact in the relink): the line " CinematicSmk: %s"
   tests the info block's `endCinematicSmk` field (+0x44) and prints `endCinematicRec` (+0x40), so it shows the recording's name, or
   nothing, never the Smacker file's. The same command spells "PrimaryObjetive" and "SecondaryObjetive". Collected only, not fixed.
+- **Frame rate: waits in the frame loop (lead, 2026-11-27; owner: "less than 20 fps on only 8% cpu load").** Every call to a wait import
+  in retail 1.000 (PE import scan): `Sleep` at 0x62850a and 0x58edf3 (`Sleep(0)`, a yield), `MsgWaitForMultipleObjects` at 0x401f75/0x401fd8
+  (the message loop: only with `$CmdLineServer` or when the window is not in the foreground, timeout `[this+8]`) and 0x56a37a,
+  `WaitForSingleObject` 0x55dc6c/0x55dc9a/0x5add49, `SwapBuffers` 0x646cb6 (OpenGL). No `timeBeginPeriod` import: every `Sleep(n)` lasts at
+  least one timer tick (15.6 ms by default; since Windows 10 2004 another program's timer setting no longer shortens it).
+  **Candidate: `Glide::Surface::flip`** (0x628508-0x628517, the same code as Tribes `darkstar/Dgfx/code/glidesfc.cpp` 1598-1607):
+  `while (numPendingFlips() > 1) Sleep(10);` then `grSstIdle()` (CPU waits until the card is idle) and `grBufferSwap($pref::waitForVSync)`.
+  Under a Glide wrapper each pending-flip report costs a full tick, and `grSstIdle` removes CPU/GPU overlap. memstar touches none of
+  these sites (grep of `data/github/PlagueDog_memstar`). Not measured in game yet; the OpenGL path has no sleep (vsync only).
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).
