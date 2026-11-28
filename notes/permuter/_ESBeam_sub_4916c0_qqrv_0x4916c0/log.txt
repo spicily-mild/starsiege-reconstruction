@@ -1,0 +1,10 @@
+start _ESBeam_sub_4916c0_qqrv_0x4916c0: exact False, same size False, -S 90.8%, raw 79.3%
+round 1: 55 candidates
+  better: hoist_decl  exact False same size False -S 90.9 raw 78.0
+  better: hoist_decl  exact False same size False -S 90.9 raw 79.4
+  better: reverse_if  exact False same size True -S 83.5 raw 70.9
+  better: reverse_if  exact False same size True -S 88.0 raw 71.7
+  better: chain_assign  exact False same size True -S 89.8 raw 78.0
+round 2: 161 candidates
+round 3: 160 candidates
+best: chain_assign -> exact False same size True -S 89.8 raw 78.0 (start -S 90.8 raw 79.3); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ESBeam_sub_4916c0_qqrv_0x4916c0/best.cpp.txt

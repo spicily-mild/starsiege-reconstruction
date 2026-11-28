@@ -1,0 +1,12 @@
+start _ESBeam_sub_491d64__0x491d64: exact False, same size False, -S 75.3%, raw 68.0%
+round 1: 41 candidates
+  better: split_and  exact False same size False -S 75.3 raw 68.5
+  better: chain_assign  exact False same size False -S 75.8 raw 69.9
+  better: chain_assign  exact False same size False -S 76.3 raw 70.4
+  better: compound  exact False same size False -S 87.2 raw 52.6
+round 2: 117 candidates
+  better: compound+chain_assign  exact False same size False -S 87.6 raw 54.5
+  better: compound+chain_assign  exact False same size False -S 88.1 raw 55.0
+  better: compound+name_cond  exact False same size True -S 84.1 raw 50.3
+  better: compound+name_cond  exact False same size True -S 84.2 raw 49.9
+best: compound+name_cond -> exact False same size True -S 84.2 raw 49.9 (start -S 75.3 raw 68.0); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ESBeam_sub_491d64__0x491d64/best.cpp.txt

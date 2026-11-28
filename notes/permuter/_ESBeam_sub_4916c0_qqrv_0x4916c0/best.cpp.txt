@@ -1,0 +1,104 @@
+{
+   if (!(data->duration < data->f6c))
+      nodeCount = 1;
+   else
+      nodeCount = (int)(ceil(data->ff8 / data->duration) + 1.0f);
+   nodes = new ESBeamRenderImage[nodeCount];
+   for (int i = 0; i < nodeCount; i++)
+   {
+      nodes[i].prev.set(0, 0, 0);
+      nodes[i].next.set(0, 0, 0);
+      nodes[i].pos.set(0, 0, 0);
+      nodes[i].vel.set(0, 0, 0);
+   }
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      target = (BeamVictim *)manager->findObject(f9c);
+      if (target)
+         deleteNotify(target);
+   }
+   Point3F pt;
+   if (target)
+   {
+      SimObjectTransformQuery q;
+      if (target->processQuery(&q))
+         m_mul(origin, q.tmat, &pt);
+      else
+         pt = origin;
+   }
+   else
+      pt = origin;
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      second = pb8;
+      second *= data->duration;
+      second += pt;
+      SimContainer *root = (SimContainer *)manager->findObject(7);
+      if (root)
+         root->addObject(this);
+   }
+   else
+   {
+      for (int i = 0; i < nodeCount; i++)
+      {
+         nodes[i].b70 = f51c;
+         nodes[i].fc0 = data->ff4;
+      }
+      f504 = data->f9c;
+      f500 = (data->fa0 - data->f9c) / data->f6c;
+      SimContainer *root = (SimContainer *)manager->findObject(7);
+      if (root)
+         root->addObject(this);
+   }
+   if (data->f10c < 1.0f)
+   {
+      if (!data->f108 || !notifyObj)
+      {
+         pd0 = pb8;
+         pd0 *= data->f6c - data->duration;
+         pd0 += second;
+      }
+      else
+      {
+         fe0 = (notifyObj->getType() & 0x200) != 0;
+         if (!fe0)
+         {
+            BeamQuery495 q2;
+            if (notifyObj->processQuery(&q2))
+            {
+               pd0 = q2.tm.p;
+               RMat3F rm = q2.tm;
+               Point3F v;
+               Point3F out;
+               m_mul(v, rm, &out);
+               pd0 += out;
+            }
+            else
+            {
+               pd0 = pb8;
+               pd0 *= data->f6c - data->duration;
+               pd0 += second;
+            }
+         }
+      }
+   }
+   if (data->f110 > 0.0f)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+         f100 = beamRandom.getInt();
+      sub_6458ac(&rng, f100);
+   }
+   fe4 = 0;
+   curNode = -1;
+   nextNode = fe8 = 0;
+   fec = -data->ff8;
+   sub_491d64(&pt, &pb8, 0);
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+      nodes->vel = pb8;
+   else
+   {
+      nodes->vel = second;
+      nodes->vel -= nodes->pos;
+      nodes->vel *= 1.0f / data->duration;
+   }
+}

@@ -1,0 +1,54 @@
+{
+   bool _pc2 = data->f108 && fe0 && notifyObj;
+   curNode = (curNode + 1) % nodeCount;
+   Point3F d;
+   d = *b;
+   if (data->f10c < 1.0f)
+   {
+      if (_pc2)
+      {
+         Point3F v;
+         BeamQuery495 q2;
+         Point3F out;
+         if (notifyObj->processQuery(&q2))
+         {
+            pd0 = q2.tm.p;
+            RMat3F rm = q2.tm;
+            m_mul(v, rm, &out);
+            pd0 += out;
+         }
+      }
+      d = pd0;
+      d = d - *a;
+      beamNormalize(d);
+      float cosv = m_dot(d, *b);
+      if (cosv < data->f10c)
+      {
+         float t = (data->f10c - cosv) / (1.0f - cosv);
+         float u = 1.0f - t;
+         d.x = t * b->x + u * d.x;
+         d.y = t * b->y + u * d.y;
+         d.z = t * b->z + u * d.z;
+         beamNormalize(d);
+      }
+      if (data->f110 > 0.0f)
+      {
+         d.x = rng.getFloat(-data->f110, data->f110) + d.x;
+         d.y = rng.getFloat(-data->f110, data->f110) + d.y;
+         d.z = rng.getFloat(-data->f110, data->f110) + d.z;
+         beamNormalize(d);
+      }
+   }
+   nodes[curNode].vel = d;
+   nodes[curNode].pos = *a;
+   nodes[curNode].prev = *a;
+   nodes[curNode].next = *a;
+   nodes[curNode].i2c = c;
+   if (SimGame::get()->getManager(SimGame::SERVER) != manager)
+   {
+      nodes[curNode].f50 = 0.0f;
+      nodes[curNode].f4c = 0.0f;
+      nodes[curNode].b30 = false;
+      nodes[curNode].b31 = false;
+   }
+}
