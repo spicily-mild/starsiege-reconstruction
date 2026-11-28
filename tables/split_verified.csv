@@ -52,6 +52,7 @@ recon/program/code/aiManeuver_p5.cpp,aiManeuver_p5.obj,0x429478,0x4294e8,,,1
 recon/program/code/aiManeuver_p22.cpp,aiManeuver_p22.obj,0x42a018,0x42a0f4,,,1
 recon/program/code/aiManeuver_p23.cpp,aiManeuver_p23.obj,0x42a0f4,0x42a1e0,,,1
 recon/program/code/aiManeuver_p6.cpp,aiManeuver_p6.obj,0x42a4b4,0x42a4f4,,,1
+recon/program/code/aiManeuver_p19.cpp,aiManeuver_p19.obj,0x42a4f4,0x42a574,,,1
 recon/program/code/aiManeuver_p7.cpp,aiManeuver_p7.obj,0x42af78,0x42af98,,,1
 recon/program/code/aiManeuver_p8.cpp,aiManeuver_p8.obj,0x42b44c,0x42b460,,,1
 recon/program/code/aiManeuver_p14.cpp,aiManeuver_p14.obj,0x42d0e0,0x42d16c,,,1

@@ -5554,3 +5554,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   p20 drafts 50%/63%; beam4 nothing in: p13 ctor/dtor exact but C30 vtable order, p14 tail needs the vtable users (0x4916c0 next).
 - Header requests: missionBriefInfo_p.h `bool debriefed` +0x4d; fearGuiTextFormat_p.h GuiTextWrap() 0x4ff88c; guiTextEdit_p.h
   Sfx::Manager stand-in clashes with soundFX.h, add GuiTextEdit() 0x4e269c. Finding: ESBeam+0x514 nodes are ESBeamRenderImage[] (200 B).
+- Same day, cheap: aiManeuver_p19 (0x42a4f4, 128 B) in. vehicleOrders.h's `Navigator::cancelPath()` (a GUESS with no argument) is p19's
+  `sub_42a4f4(NavCommand*)`: retail 0x4abc20 forwards the event processEvent hands `onNavigationStopped` in edx. 875 files, 60.330%,
+  ALL CHECKS PASSED. Row in placeholder_names.csv.

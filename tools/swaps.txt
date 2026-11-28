@@ -892,4 +892,5 @@ recon/program/code/omniwebDelegate_p2.cpp 541798
 recon/program/code/aiManeuver_p21.cpp 427ca0
 recon/program/code/aiManeuver_p22.cpp 42a018
 recon/program/code/aiManeuver_p23.cpp 42a0f4
+recon/program/code/aiManeuver_p19.cpp 42a4f4
 recon/program/code/debriefDelegate_p2.cpp 542600
