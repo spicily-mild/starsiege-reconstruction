@@ -1,13 +1,13 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 87th: wave 27f, 3 of 5 runs in (8 parts): 866 files, 59.755%; ALL CHECKS PASSED.)**
-Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: two wave leftovers (item 1).
+**State (2026-11-27, 88th: csDelegate_p9 in, 866 files, 59.773%; ALL CHECKS PASSED; persistent.cpp waits on W-047 only.)**
+Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: persistent.cpp (W-047, item 2).
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 865 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 22:42, 866 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-27 22:56, 866 swapped files): PASS, identical outside .reloc
 - from source: 866 files: 1657093 B = 59.73% of game code, 227653 B = 54.35% of game data from source
 - status table: functions: functional 68, lib 701, matching 9535, unstarted 4635
 - status table: BYTES matching: 1658272 of 2774280 reconstructable (59.773%); libraries (linked from the original .lib) 54008 B excluded
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: more parts.
+**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: **W-047 first** (SaveGame.h: SaveGame::Inventory, base DataBlockBase, RTTI 0x52e308; unblocks persistent.cpp 13.8 KB: blockers.csv); PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: more parts.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
@@ -34,8 +34,7 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).
-   Model pilot closed (skill parallel-run §7): waves all Sonnet; cap 60 not obeyed by one agent (110 requests).
-   **Wave 27f leftovers (blockers.csv): persistent.cpp 13.8 KB all exact, placement fails; csDelegate_p9: header fix, one gate.**
+   Waves all Sonnet (pilot closed); one agent ignored cap 60 (110 requests).
    Done per file: `tables/class_runs.csv` (no row = still queued: `work_coverage.py --reports`); waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle 2 passes in (1.9 of 19.4 KB; rest waits on W-022/W-023).
    WeapDisplay: p1 in; render 0x51fea8 waits on onRender slot 30 (simGuiHud.h). HudMtrDamage 4 of 6 in; Target, ScoreBoard whole. Chat+PopUp, Timer whole drafts: 6 register blockers. IntDamage p1/p2 in. Command: 5 parts in, whole file waits on onRender/hudSlot65/onActionEvent (blockers.csv).

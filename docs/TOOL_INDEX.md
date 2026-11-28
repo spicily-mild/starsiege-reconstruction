@@ -220,6 +220,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `msvc1999_gate.py`: msvc1999_gate.py - gates of scripts/msvc1999.py against the Tribes headers (tribes/ is read, never written).
 - `msvc1999_vs_tree.py`: msvc1999_vs_tree.py - the June 1999 MSVC build (tables/msvc1999_symbols.csv) against the Borland objects the project compiles from the Tribes tree (work/cov/all/*.obj, Borland OMF, mangled public names @Class@method$qqr...).
 - `multi_compile.py`: Probe: compile several recon files in ONE bcc32 process, as Dynamix's makefile did, and show the last file's functions.
+- `multi_resolve.py`: Which fixups make a symbol resolve to several retail addresses (probe of 2026-11-27, 88th)? When delink_retail.py stops with "externals resolve to no or several retail addresses", say WHICH fixups give each ambiguous symbol its ad
 - `multi_variants.py`: multi-replacement variants
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
 - `names_census.py`: Census of names (2026-11-24; owner

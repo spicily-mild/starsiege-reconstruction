@@ -5491,3 +5491,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - **2026-11-27, 88th session (lead): csDelegate_p9** (the SplineUpdateEvent file 0x4614e8-0x461748, swaps `4614e8 6c4c48`) replaces the twin part
   SplineUpdateEvent_g_4616dc: p9 keeps pack/unpack inline in csDelegate_p.h (the wave's one gate run failed only because both p9 and the twin
   defined them; the prepared "declaration-only" fix was not needed). ALL CHECKS PASSED, 866 files, 59.755% -> 59.773% (+500 B). Blocker row removed.
+- **2026-11-27, 88th (lead): persistent.cpp placement fixed, not yet in.** Probe `scripts/probes/multi_resolve.py` (new) showed the eight ambiguous
+  symbols came from five inline delegate dtors placed on the wrong retail functions: our declared `virtual ~X() {}` store both vptrs (+13 B),
+  retail's implicit ones do not (quirk C84, already known: the wave agent had not read it). gen.py now leaves the 24 dtors undeclared;
+  SPMainDelegate declares its new virtual slot 32 (vfunc_32, 0x53f828; Scramble's vtable was one slot short) and owns `bool flag6c` (+0x6c,
+  set by Scramble's inline ctor: the line was missing; Scramble had allocated 0x74 instead of 0x70); TheTeam's list is `Vector<const char *>`
+  (its dtor 0x4233d0, by the relink map; Vector<long> is 0x40d240). Placement passes; the link needs `SaveGame::Inventory::~Inventory`, which
+  swapped SaveGame_p1 defines unnested. With a temporary unnested stand-in the only bytes left are the Inventory typeinfo (0x52e308-0x52e34e,
+  23 B: name and base DataBlockManager::DataBlockBase). New W-047 for the headers agent; blockers row updated. Typeinfo at 0x52dd98 read:
+  five separate Inventory members (five entries to 0x52e308), the five-member source stays. Names GUESS: flag6c, vfunc_32 (placeholder kept).
