@@ -122,6 +122,15 @@ the heading column is the nearest comment above the site, found by a rule of thu
   one: `glMultiTexCoord2fvARB`, `glActiveTextureARB`; halves the draws and removes the per-polygon rebind when texture and lightmap sit
   on two units); (b) batching terrain squares by texture / vertex arrays; (c) outside the exe: another OpenGL implementation beside it
   (a wrapper), the owner's decision. Still open (R-061): whether the Glide run was really nGlide, a run without DxWnd, zoom.
+  **Drop-in trial (owner, 2026-11-27: "A drop in fix would be ideal, sure."; he has seen the game "much higher on an ancient and quite
+  weak for the time pc"):** R-062 to the lab (Mesa3D beside the test client), R-063 to the archive (what the community used). What a
+  drop-in DLL needs: `initLoader` (glLoader.cpp, relinked; retail 0x633158-) loads `opengl32.dll`/`glu32.dll` by bare name and returns
+  false at the first of 360 + 2 names that `GetProcAddress` does not find (the AssertISV there is commented out "//BWA": no message,
+  just no OpenGL). `wglGetDefaultProcAddress` is the name custom DLLs lack; memstar renames the string to another 24-character export
+  in 1.003/1.004 (`OpenGLFixes.cpp` 97-99, no 1.000 address). Check a DLL with `scripts/gl_exports_check.py`
+  (`tables/gl_required_exports.csv`). Candidate outside the exe if the trial pays: a forwarding `opengl32.dll` for 1.000 that adds
+  the name (Borland can build it); and one that also lists `GL_SGIS_multitexture` and maps its two calls to the ARB ones would turn
+  the one-pass path on without touching the exe.
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).

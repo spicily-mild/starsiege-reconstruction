@@ -46,6 +46,8 @@ SETS = [  # (for, path or glob, what)
  ('lab', 'scripts/vol_hash.py', 'L-014: Darkstar volume members (ted_tool.py reads volumes with it); also the member sha256 index'),
  ('lab', 'scripts/parse_recording2.py', 'R-033: walks a .rec to its end (55 of 56 distinct Starsiege recordings; kinds, frames, packets)'),
  ('both', 'docs/FRAME_PROFILE_R060.md', 'N-032, R-060 (6): the lab\'s CPU trace of the retail 1.000 client mapped to retail functions: where a frame goes (AMD OpenGL driver threads, two draws per terrain square, why multitexture is off)'),
+ ('both', 'scripts/gl_exports_check.py', 'N-033, R-062/R-063: does an opengl32.dll export every name retail 1.000 asks for (reads the DLL, runs nothing; needs gl_required_exports.csv beside it or under ../tables)'),
+ ('both', 'tables/gl_required_exports.csv', 'N-033: the 360 opengl32 and 2 glu32 export names the retail 1.000 OpenGL loader requires, in slot order'),
  ('lab', 'scripts/ssnet.py', 'R-033: decodes the events of each recorded packet (needs ssbits.py and a 1.004 exe for the text Huffman table)'),
  ('lab', 'scripts/ssbits.py', 'R-033: the bit reader ssnet.py uses'),
  ('scripting', 'scripts/parse_recording2.py', 'the recording walker, current version (yours is older: held_twice 2026-11-23); Starsiege-only, retail 1.000'),

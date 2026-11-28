@@ -527,3 +527,14 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
 - **Tool:** `scripts/sample_stacks.py` (ours; needs our function table, so it is not exported): send a sample-stack CSV like
   `r060_6_client_sample_stacks.csv.gz` with its module list and we map it (another renderer, a loaded map, the server).
 - R-060 is closed; R-061 was rewritten to what is left (was the Glide run nGlide; no DxWnd; zoom; terrain detail; polygon count).
+
+## N-033 (2026-11-27) For the lab and the archive: what a drop-in opengl32.dll must have for retail 1.000 (R-062, R-063)
+- **Fact (retail 1.000, the OpenGL loader at 0x633158-, in the byte-identical relink):** the exe loads `opengl32.dll` and `glu32.dll` by
+  bare name, so a copy in the exe's folder wins; it then asks for 360 names from opengl32 and 2 from glu32 (`gluErrorString`,
+  `gluBuild2DMipmaps`) and gives up on OpenGL at the first missing one, without a message. The list: `tables/gl_required_exports.csv`.
+- **New tool `scripts/gl_exports_check.py`** (exported with the table; stdlib, reads the DLL, runs nothing): PASS or FAIL per DLL, the
+  missing names, 32- or 64-bit. Scored on Microsoft's and Wine's DLLs (PASS) and two negatives (FAIL).
+- **The name that replacement DLLs lack is `wglGetDefaultProcAddress`.** The community patch renames that lookup in 1.003 and 1.004
+  (memstar `OpenGLFixes.cpp` 97-99), not in 1.000: with an unpatched 1.000 exe a wrapper needs the export itself or a forwarding DLL
+  in front of it (the reconstruction can build one; nothing built yet).
+- The owner agreed to a drop-in trial (R-062, the lab). The archive is asked what the community used (R-063).
