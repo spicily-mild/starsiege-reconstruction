@@ -6393,10 +6393,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x54bb24,,program/code/snowfall.cpp,1024,matching,100.0,0,,integration-relink,0
 0x54bf24,,program/code/snowfall.cpp,940,unstarted,,0,,,0
 0x54c2d0,Snowfall::initPersistFields,program/code/snowfall.cpp,8,unstarted,,0,,,0
-0x54c2d8,Snowfall::read,program/code/snowfall.cpp,212,unstarted,,0,,,0
-0x54c3ac,Snowfall::write,program/code/snowfall.cpp,136,unstarted,,0,,,0
-0x54c434,Snowfall::packUpdate,program/code/snowfall.cpp,140,unstarted,,0,,,0
-0x54c4c0,Snowfall::unpackUpdate,program/code/snowfall.cpp,344,unstarted,,0,,,0
+0x54c2d8,Snowfall::read,program/code/snowfall.cpp,212,matching,100.0,0,,integration-relink,0
+0x54c3ac,Snowfall::write,program/code/snowfall.cpp,136,matching,100.0,0,,integration-relink,0
+0x54c434,Snowfall::packUpdate,program/code/snowfall.cpp,140,matching,100.0,0,,integration-relink,0
+0x54c4c0,Snowfall::unpackUpdate,program/code/snowfall.cpp,344,matching,100.0,0,,integration-relink,0
 0x54c618,,?gap,108,unstarted,,0,,,0
 0x54c684,,?gap,20,unstarted,,0,,,0
 0x54c698,,?gap,108,unstarted,,0,,,0

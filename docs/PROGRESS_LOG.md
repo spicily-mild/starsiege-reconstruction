@@ -5467,3 +5467,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - simGuiButton_p3 widened to 0x4d7458-0x4d75b0 (`4d7458 6d5f7f`): setLabelText and setKeyText in (one part owns both "bad tag" literals,
   mid-dword device at both ends), ALL CHECKS PASSED, 59.491% -> 59.499% (+224 B). The recorded g273 drop did not recur; a delinker change
   (chain references to every segment) was tested, its negative control passed too, so it was reverted. Blocker row removed.
+- **2026-11-27, 86th session (lead): snowfall_p3** (Snowfall::read, write, packUpdate, unpackUpdate, 0x54c2d8-0x54c618, code only, swaps
+  `54c2d8`): 858 files, ALL CHECKS PASSED, 59.499% -> 59.529% (+832 B). Found by `second_tier.py --list`. The tag block (getClass 0x54c2d0,
+  static initialiser 0x54c618, Snowfall::t 0x6e6f3c) stays out: retail _DATA 0x6e6fdc holds processArguments' literal between the tag object
+  and the template literal "%8d %s\n", so it needs processArguments (0x54b7c8) in the same file. Blocker row updated.

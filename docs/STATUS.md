@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 85th, lead only: vehicle_m4 draft, simGuiButton_p3 widened: 857 files, 59.499%, ALL CHECKS PASSED.)**
+**State (2026-11-27, 86th, lead only: snowfall_p3 in: 858 files, 59.529%, ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`. Nothing open. 85th: vehicle_m4 draft compiles (2 stop rules); button p3 widened (setLabelText/setKeyText in, +224 B).
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 856 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 20:16, 857 swapped files): PASS, identical outside .reloc
-- from source: 857 files: 1649496 B = 59.45% of game code, 227277 B = 54.26% of game data from source
-- status table: functions: functional 68, lib 701, matching 9485, unstarted 4683
-- status table: BYTES matching: 1650664 of 2774280 reconstructable (59.499%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 857 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 20:31, 858 swapped files): PASS, identical outside .reloc
+- from source: 858 files: 1650327 B = 59.48% of game code, 227277 B = 54.26% of game data from source
+- status table: functions: functional 68, lib 701, matching 9489, unstarted 4679
+- status table: BYTES matching: 1651496 of 2774280 reconstructable (59.529%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 157 functions, 42291 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile

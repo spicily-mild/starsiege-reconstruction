@@ -511,6 +511,7 @@ recon/program/code/inputConfigDelegate_p1.cpp,inputConfigDelegate_p1.obj,0x547c4
 recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1
 recon/program/code/snowfall_p2b.cpp,snowfall_p2b.obj,0x54b8d0,0x54bf24,0x6e6e70,0x6e6ecc,1
+recon/program/code/snowfall_p3.cpp,snowfall_p3.obj,0x54c2d8,0x54c618,,,1
 recon/program/code/recordingController.cpp,recordingController.obj,0x54c770,0x54c918,0x6e70b4,0x6e720c,2
 recon/program/code/FearDynamicDataPlugin_p1.cpp,FearDynamicDataPlugin_p1.obj,0x54f25c,0x550f50,0x6e74f0,0x6e8000,3
 recon/program/code/FearDynamicDataPlugin_p2.cpp,FearDynamicDataPlugin_p2.obj,0x551174,0x55173c,0x6e801c,0x6e82e0,1
