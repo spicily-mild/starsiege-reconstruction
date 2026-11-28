@@ -168,3 +168,7 @@ Last wave (2026-11-27, five agents, 36 minutes): 781 -> 804 files, 17,816 B in, 
   One item per wave may carry `model` to compare models (the owner's question of 2026-11-27 whether Opus instead of Sonnet saves
   tokens; proposed by the lead, not decided): compare `B/kunit` of that row with the Sonnet rows of the same kind of item, and
   weigh the units by the models' prices. The model column is read from the replies, so it shows whether the override took.
+  **Pilot closed (2026-11-27, owner's question "is the wave actually cheaper?"):** Opus 5.5 costs twice Sonnet 5.5 at every rate
+  ($4/$2 input, $0.20/$0.10 cache read). Price-weighted, the three Opus agents made 0.22-0.62 B per 1,000 Sonnet units against
+  0.93-1.54 for their Sonnet pairs; the 22 Sonnet agents together 1.36; the lead (Opus) alone in six sessions 0.81. Items run on Sonnet;
+  `model` stays for a new kind of item only. The cost lies in contexts nobody clears (agents to 360k); the cap is the lever.

@@ -121,10 +121,6 @@ addr,size,source,file,symbol
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc
 0x54c2d0,6,recon,snowfall,@Snowfall@getClass$qqrv
-0x54c2d8,210,recon,snowfall,@Snowfall@read$qqrr8StreamIOii
-0x54c3ac,134,recon,snowfall,@Snowfall@write$qqrr8StreamIOii
-0x54c434,137,recon,snowfall,@Snowfall@packUpdate$qqrp16Net@GhostManagerulp9BitStream
-0x54c4c0,465,recon,snowfall,@Snowfall@unpackUpdate$qqrp16Net@GhostManagerp9BitStream
 0x54ee30,20,twin,left2,SimSoundCockpit::processEvent
 0x553650,197,recon,SaveGame,@makeFileName$qqripc
 0x555574,192,recon,SaveGame,@SaveGame@$bctr$qqrv
