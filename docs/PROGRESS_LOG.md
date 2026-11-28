@@ -5488,3 +5488,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Lead's item choice: dlgchat dropped (CHECK THE RANGE), CSDelegate's Tribes lead checked and refuted before the launch. Model pilot closed: all Sonnet.
   Same session, owner's frame-rate question: every wait import of retail listed, Glide flip Sleep(10) loop found, clock and CD audio ruled out, R-060 to the lab
   (`docs/AFTER_RECONSTRUCTION.md` §3b).
+- **2026-11-27, 88th session (lead): csDelegate_p9** (the SplineUpdateEvent file 0x4614e8-0x461748, swaps `4614e8 6c4c48`) replaces the twin part
+  SplineUpdateEvent_g_4616dc: p9 keeps pack/unpack inline in csDelegate_p.h (the wave's one gate run failed only because both p9 and the twin
+  defined them; the prepared "declaration-only" fix was not needed). ALL CHECKS PASSED, 866 files, 59.755% -> 59.773% (+500 B). Blocker row removed.

@@ -305,7 +305,8 @@ recon/twins/int/code/GuiBitmapCtrl_4be338.cpp 4be338
 # superseded 2026-11-24 by the whole grdRender.cpp (same function, real Tribes names): recon/twins/int/code/GridMorph_5e6d4c.cpp 5e6d4c
 recon/twins/int/code/ScopeOwner_40f84c.cpp 40f84c
 recon/twins/int/code/GuiCompList_4e99d8.cpp 4e99d8
-recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
+# superseded 2026-11-27 by the whole SplineUpdateEvent file csDelegate_p9 (same functions, inline in the class): recon/twins/int/code/SplineUpdateEvent_g_4616dc.cpp 4616dc
+recon/program/code/csDelegate_p9.cpp 4614e8 6c4c48
 recon/twins/int/code/TextEdit_50c8bc.cpp 50c8bc
 recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandler_g_58b0a8 (actev 2026-11-26)
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780

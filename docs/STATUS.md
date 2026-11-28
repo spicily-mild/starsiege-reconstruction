@@ -7,10 +7,10 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 865 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 22:22, 866 swapped files): PASS, identical outside .reloc
-- from source: 866 files: 1656593 B = 59.71% of game code, 227393 B = 54.29% of game data from source
-- status table: functions: functional 68, lib 701, matching 9525, unstarted 4643
-- status table: BYTES matching: 1657772 of 2774280 reconstructable (59.755%); libraries (linked from the original .lib) 54008 B excluded
+- last relink (2026-11-27 22:42, 866 swapped files): PASS, identical outside .reloc
+- from source: 866 files: 1657093 B = 59.73% of game code, 227653 B = 54.35% of game data from source
+- status table: functions: functional 68, lib 701, matching 9535, unstarted 4635
+- status table: BYTES matching: 1658272 of 2774280 reconstructable (59.773%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 180 functions, 43698 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
