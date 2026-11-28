@@ -156,3 +156,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
   `Database::~Database` 0x40f188 walks and frees only the chain at +0x4c, the first of the 256 hash buckets (`Entry *table[256]`, object
   size 0x44c by the run's layout); entries left in the other 255 buckets at destruction are not freed. Whether anything is left there
   at that time (`Database::release` 0x40f2cc may empty it first) was not looked at.
+- 2026-11-28 (a player's report, N-034): the Bayes-net editor `BayWatch` (0x6a2d60) is still reachable in the shipped game through
+  `Turret::onSimMessageEvent` 0x443778 (message 0 to a turret). Nova removes that guard at startup and relies on a script line to put
+  it back; a build after the reconstruction could drop the hook or make it a console command.

@@ -538,3 +538,21 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
   (memstar `OpenGLFixes.cpp` 97-99), not in 1.000: with an unpatched 1.000 exe a wrapper needs the export itself or a forwarding DLL
   in front of it (the reconstruction can build one; nothing built yet).
 - The owner agreed to a drop-in trial (R-062, the lab). The archive is asked what the community used (R-063).
+
+## N-034 (2026-11-28) For the lab and scripting: a player's crash on Cybrid mission CA4 with Nova 0.5 and SSP 26-29 ("Bayesian Network Editor" window)
+A player reported a crash to the desktop whenever a turret of the 5th Cybrid mission (CA4, Mercury; four turrets with `turretFire.ai`)
+got red health. A window titled "Bayesian Network Editor" flashed after the crash. It happens with and without the localization mod.
+Read here (retail 1.000 disassembly; Nova = PlagueDog's memstar source in `data/github/PlagueDog_memstar`, commit 8725ed8):
+- The title is Dynamix's in-game Bayes-net editor (`BayWatch::create`, retail 0x6a2d60). It is still in every build from 0.147
+  (Aug 1998) to 1.004. Its only caller is `Turret::onSimMessageEvent` (retail 0x443778, 1.004 0x445fc8). That function opens it
+  only for message number 0: `mov eax,[edx+0x20]; sub eax,1; jae skip` (1.000 0x44377d, 1.004 0x445fcd).
+- Nova's `NovaCore.cpp` lines 651 and 1453-1455 replace that `jae` with NOPs at startup (`bayesInitPatch`, for its "easy access to the
+  AI editor" button, May 2025). While it is applied, any message event a turret receives opens the editor. Nova's own
+  `Nova_Lib.cs` (in `Nova.vol`) ends with `Nova::unpatchBayesEditor();`, which removes the patch again.
+  `Nova::loadBayesEditor` applies it and removes it 0.2 s later.
+- A turret receives message events when it is destroyed: on the client copy, `StaticShape::startDestruction` (0x452428) schedules
+  messages 0x82/0x83 to the shape itself for its 2nd and 3rd explosions. So if the unpatch line has not run, the turret's death
+  explosion opens the editor, and the game then dies.
+- Not checked: why only CA4; whether SSP 26-29 stops `Nova_Lib.cs` before its last line or changes the load order; and Nova 0.5.0
+  against our copy (our `mem.dll` says "Beta 0.5"). A run would decide: type `Nova::unpatchBayesEditor();` in the console after
+  loading CA4, then kill a turret.
