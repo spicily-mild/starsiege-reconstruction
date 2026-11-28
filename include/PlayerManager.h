@@ -537,21 +537,10 @@ public:
    DECLARE_PERSISTENT(GameInfoEvent);
 };
 
-// the camera events the handlers 0x422578 / 0x422680 copy (RTTI: SimCameraOrbitEvent 48 B, SimCameraEasyEvent 76 B).
-// Their constructors are inline in a 1999 header that is not reconstructed (copies at 0x40726c and 0x40b754).
-class SimCameraOrbitEvent : public SimEvent
-{
-public:
-   int m20, m24, m28, m2c;               // the event is 0x30 B
-   SimCameraOrbitEvent();
-};
-
-class SimCameraEasyEvent : public SimEvent
-{
-public:
-   int m20, m24, m28, m2c, m30, m34, m38, m3c, m40, m44, m48;   // the event is 0x4c B
-   SimCameraEasyEvent();
-};
+// the camera events the handlers 0x422578 / 0x422680 copy (RTTI: SimCameraOrbitEvent 48 B, SimCameraEasyEvent 76 B): simCameraEvents_p.h. Until W-049
+// (2026-11-28) same-size stand-ins stood here (int m20..m2c and m20..m48, "constructors inline in a 1999 header that is not reconstructed"); they
+// clashed with the real classes once a file included this header and a camera header together.
+#include "simCameraEvents_p.h"
 
 class CDAudioCommandEvent : public SimEvent   // 296 B, vtable 0x6b8dd0
 {

@@ -84,4 +84,5 @@ public:
 void clampNear(float *v, float center, float range);   // 0x48c948 (GUESS name 0.3; fastcall pushes left to right)
 extern void sub_48c98c(SimObject *cam, StreamIO *s);   // 0x48c98c (as playerPacketStream_p.h)
 extern void sub_48ca0c(SimObject *cam, StreamIO *s);   // 0x48ca0c
+typedef char SimCameraFly_size_check[sizeof(SimCameraFly) == 0x490 ? 1 : -1];   // retail RTTI 1168 B (W-049: was in cameraStandins_p.h / new)
 #endif

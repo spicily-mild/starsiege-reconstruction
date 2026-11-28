@@ -3,13 +3,14 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraEasy_p.h"
+#include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 #include <string.h>
 
 // 0x409e84 (GUESS name 0.3): when the mode starts and the game is being recorded: the mode, its two objects (net indices) and parameters go into the recording
 void SimCameraEasy::recordStart()
 {
    PlayerPacketStreamClient *p = (PlayerPacketStreamClient *)manager->findObject(0x27c);
-   if (!p->offline && p->conn->mode == 2 && p->flag81)
+   if (!p->isServer && p->getOwner()->getStreamMode() == Net::PacketStream::RecordMode && p->recordingOk)   // was !p->offline && p->conn->mode == 2 && p->flag81 (stand-in fields, W-049; isRecording() materialises a bool here)
    {
       StreamIO *s = sub_41a498((RecordHost *)p, (Vehicle *)this);
       unsigned char a = 1;

@@ -37,6 +37,11 @@
 #include <grdFile.h>
 #include "simCameraOrbit.h"
 #include <string.h>
+// the real classes the camera uses (W-049, 2026-11-28: were stand-ins in simCameraOrbit.h)
+#include "vehicle_p.h"
+#include "hudManager_p.h"
+#include "PlayerManager.h"
+#include "playerPacketStream_p.h"
 
 // inline in the 1999 source (GUESS): clears a vector through a reference (retail: lea + stores through the pointer)
 static inline void zero3(Point3F &p) { p.x = p.y = p.z = 0.0f; }
@@ -136,13 +141,13 @@ bool SimCameraOrbit::processEvent(const SimEvent *event)
          Console->setVariable("Camera", getName());
          if (!hudExtra)
          {
-            hudSub5093b8();
-            hudSetMode(true, true);
+            SimGui::hudSub5093b8();
+            SimGui::hudSetMode(true, true);
          }
          else if (!observer)
          {
-            hudSub5093b8();
-            hudSetMode(true, false);
+            SimGui::hudSub5093b8();
+            SimGui::hudSetMode(true, false);
          }
          return true;
       case 0x415:   // SimCameraUnmountEventType
@@ -151,7 +156,7 @@ bool SimCameraOrbit::processEvent(const SimEvent *event)
             if (bool(sae))
                ((SimActionHandler *)manager->findObject(1))->pop(this, (SimActionMap *)sae)   /* was soundAnimUnregister */;
             active = false;
-            HudManager *hud = hudSub5093b8();
+            SimGui::HudManager *hud = SimGui::hudSub5093b8();
             hud->setStatusVisible(0, false);
             hud->setStatusVisible(1, false);
          }
@@ -224,7 +229,7 @@ bool SimCameraOrbit::onSimActionEvent(const SimActionEvent *event)
          Vehicle *v = dynamic_cast<Vehicle *>(target);
          if (pmgr && v)
          {
-            PlayerRepStub *rep = pmgr->findClient(*(int *)((char *)v + 0x314));
+            PlayerManager::PlayerRep *rep = pmgr->findClient(*(int *)((char *)v + 0x314));
             if (rep)
                Console->printf("%s", rep->name);
             else
@@ -466,7 +471,7 @@ void vehicleAttachCamera(SimObject *cam, Vehicle *v)
          for (; *it; ++it)
          {
             Vehicle *cand = dynamic_cast<Vehicle *>(*it);
-            if (cand && !cand->isRemoved() && cand->isGhost() == true)
+            if (cand && !cand->isRemoved() && cand->isRemote() == true)
             {
                c->deleteNotify(c->target = cand);
                break;
@@ -519,7 +524,7 @@ void SimCameraOrbit::nextTarget(int dir)
    PlayerPacketStreamClient *ppc = (PlayerPacketStreamClient *)manager->findObject(0x27c);
    if (ppc->isPlayback() || !group->size())
       return;
-   Vehicle *own = ppc->vehicle;
+   Vehicle *own = ppc->vehicle();
    if (!target && own)
    {
       vehicleAttachCamera(this, own);
@@ -529,13 +534,13 @@ void SimCameraOrbit::nextTarget(int dir)
    if (!hudExtra)
    {
       PlayerManager *plm = (PlayerManager *)manager->findObject(0x273);
-      PlayerRepStub *rep = plm->findClient(manager->getId());
+      PlayerManager::PlayerRep *rep = plm->findClient(manager->getId());
       if (!rep)
          return;
-      mask = *(unsigned char *)((char *)rep + 0xa4);
+      mask = rep->team;
       if (!observerView)
       {
-         if (own && own->isDestroyed())
+         if (own && own->isPlayable())
          {
             vehicleAttachCamera(this, own);
             return;
@@ -571,7 +576,7 @@ void SimCameraOrbit::nextTarget(int dir)
          } while ((v->getType() & 0x4200) == 0);
          if (!hudExtra)
             break;
-         if (v->flag20d || v->isGhost() == true)
+         if (v->flag20d || v->isRemote() == true)
          {
             vehicleAttachCamera(this, v);
             return;

@@ -53,8 +53,10 @@ extern void sub_409dac(SimObject *cam, StreamIO *s);                       // 0x
 extern void sub_48c98c(SimObject *cam, StreamIO *s);                       // 0x48c98c (SimCameraFly: writes the recorded state; GUESS 0.3)
 
 class PlayerPacketStreamClient;
-// the four camera classes: other files define them (Starsiege-only; retail RTTI sizes 0x424, 0x3d8, 0x490, 0xb0); only the type matters here
-#include "cameraStandins_p.h"        // SimCameraOrbit/Easy/Fly/Spline: one set of same-size stand-ins (W-045, 2026-11-28)
+// the four camera classes (SimCameraOrbit/Easy/Fly/Spline, retail RTTI sizes 0x424, 0x3d8, 0x490, 0xb0): this header only keeps SimObject pointers to them.
+// playerPacketStream.cpp (findCameras: dynamic_cast to each) includes the real headers simCameraOrbit.h, simCameraEasy_p.h, simCameraFly_p.h and
+// simCameraSpline_p.h (W-049, 2026-11-28). Until then this header included cameraStandins_p.h (same-size stand-ins, W-045); including the real
+// headers here would put ".sae .dtb .dtf" (simAction.h, grdBlock.h, grdFile.h) into the _DATA of the swapped parts p1-p5 and chatScheduler_p0-p8.
 
 // retail RTTI RecordingTimeoutEvent (36 B, base SimEvent, vtable 0x6b746c): posted to the stream client when a recording should end (GUESS name 0.3?
 // no: the RTTI name is verified, the member is a guess)
@@ -106,6 +108,9 @@ public:
 
    PlayerPacketStreamClient(bool server);                       // 0x4199e4 (file head, not written)
    Vehicle *vehicle() { return (Vehicle *)controlObject; }
+   // the stream-mode tests the cameras make (inline in retail; were members of a stand-in in simCameraOrbit.h until W-049, 2026-11-28; GUESS names 0.3)
+   bool isPlayback() { return !isServer && owner->getStreamMode() == Net::PacketStream::PlaybackMode; }
+   bool isRecording() { return !isServer && owner->getStreamMode() == Net::PacketStream::RecordMode && recordingOk; }
    void setControlObject(Vehicle *obj);                        // 0x419a58 (file head, not written)
    void packetDropped(DWORD key) {}                            // slot 23, 0x419a80
    void packetReceived(DWORD key) {}                           // slot 24, 0x419a84
@@ -131,4 +136,5 @@ public:
    void cacheTickSeconds();                                    // 0x41ab00 (GUESS name 0.2)
 };
 
+typedef char PlayerPacketStreamClient_size_check[sizeof(PlayerPacketStreamClient) == 0x90 ? 1 : -1];   // retail RTTI 144 B (W-049: was in cameraStandins_p.h / new)
 #endif

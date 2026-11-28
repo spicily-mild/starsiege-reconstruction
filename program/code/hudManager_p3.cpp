@@ -45,11 +45,11 @@ void hudSetMode(bool a, bool b)
       hud->resize(hud->position, hud->extent);
 }
 
-// 0x5093b8 (GUESS name 0.2): looks the manager up and does nothing with it (retail keeps the call)
-void hudSub5093b8()
+// 0x5093b8 (GUESS name 0.2): looks the HUD manager up and returns it (the orbit camera calls setStatusVisible on the result; was void until W-049)
+HudManager *hudSub5093b8()
 {
    SimManager *manager = SimGame::get()->getManager(SimGame::CLIENT);
-   HudManager *hud = dynamic_cast<HudManager *>(manager->findObject(0x28b));
+   return dynamic_cast<HudManager *>(manager->findObject(0x28b));
 }
 
 };

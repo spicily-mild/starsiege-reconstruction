@@ -17,6 +17,7 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraFly_p.h"
+#include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 #include <string.h>
 #include "simAction.h"
 #include <math.h>

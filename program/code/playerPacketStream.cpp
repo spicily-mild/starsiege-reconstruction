@@ -50,6 +50,10 @@ float packetTickSeconds = 0.01f;        // 0x6b7328 (GUESS name 0.2: sub_41ab00 
 #include "simGuiTSCtrl.h"
 #include <string.h>
 #include "simGame.h"
+#include "simCameraOrbit.h"          // the four cameras findCameras casts to (W-049, 2026-11-28: were the stand-ins of cameraStandins_p.h)
+#include "simCameraEasy_p.h"
+#include "simCameraFly_p.h"
+#include "simCameraSpline_p.h"
 
 // globals and helpers of other files (retail addresses; GUESS names 0.1)
 extern bool gPlayingDebrief;                        // 0x74d85c (onRemove picks the message of the shell by it)

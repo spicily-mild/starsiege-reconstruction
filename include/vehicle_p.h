@@ -982,6 +982,7 @@ public:
    bool   isFlag4() const { return flags5d8.test(4); }       // inline in retail (tank3, GUESS name: the packUpdate tests show a bool-returning helper)
    bool   isMode0() { return mode == 0; }                  // inline in retail (GUESS names)
    bool   isPlayable() { return mode == 0 && !disabled; }   // inline in retail (the 0x49afbc test)
+   bool   isRemote() { return (flags5d8 & 1) != 0; }      // GUESS name 0.2 (W-049): inline in retail (the orbit camera 0x406cc0/0x406f38 tests bit 1 as a bool: test byte, setne)
    // ---- veh8 (0x46d6c4-0x4701c4; names GUESSES 0.1-0.3) ----
    void   sub_46f0ac();                              // 0x46f0ac (veh8 GUESS 0.2: the weapons' cooldowns are reset and the locked target becomes the current one)
    bool   sub_46f10c(Point3F *out);                  // 0x46f10c (veh8 GUESS 0.2: the target's position (stored in out when given) lies in front of the eye position)

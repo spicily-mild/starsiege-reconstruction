@@ -3,6 +3,7 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraEasy_p.h"
+#include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 
 static inline float axisOut(CamAxis *a) { return a->get() * a->scale; }   // inline in the 1999 source (GUESS)
 

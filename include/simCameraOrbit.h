@@ -31,6 +31,7 @@
 #include <simContainer.h>
 #include <simCollideable.h>
 #include <simCollision.h>
+#include <ts_shapeInst.h>             // TSShapeInstance for simCollisionImages.h (W-049: the camera files had it from grdBlock.h before this header)
 #include <simCollisionImages.h>
 #include <simEv.h>
 #include <simSetIterator.h>
@@ -47,6 +48,7 @@
 #include <streamio.h>
 #include <m_mat3.h>
 #include "console.h"
+#include "simCameraEvents_p.h"         // SimCameraOrbitEvent (W-049)
 
 #define SimCameraOrbitEventType   SimRangeNum(AppTypeRange, 19)    // 0x445
 #define SimCameraOrbitKilledByEventType  0x474
@@ -80,10 +82,9 @@ struct CamAxis
    float get();                                        // 0x404460 (this file's copy: refreshes the value, returns it)
 };
 extern void axisSet(CamAxis *axis, int device, float value);   // 0x483d68
-class HudManager;
-extern HudManager *hudSub5093b8();                // 0x5093b8 (name as hudManager_p.h, which declares it void: retail returns the HUD manager)
-extern void hudSetMode(bool a, bool b);           // 0x509350 (as hudManager_p.h)
-class HudManager { public: void setStatusVisible(int index, bool visible); };   // 0x50a1e8 (as hudManager_p.h)
+// was here (W-049, 2026-11-28): `class HudManager { setStatusVisible }` (global namespace), `HudManager *hudSub5093b8()` and hudSetMode, stand-ins of
+// SimGui::HudManager and its free functions: hudManager_p.h declares them (sources.py hudSub5093b8: hudManager_p.h + hudManager_p3.cpp, now returning
+// the HUD manager, as the orbit camera uses it); simCameraOrbit.cpp includes hudManager_p.h.
 extern bool hudExtra;                             // 0x74d85c
 extern bool recordOnly;                           // 0x6b7324 (GUESS name 0.2: the recorded-playback mode of the camera stream)
 extern bool observerView;                         // 0x6b76b8 (GUESS name 0.2: a console/option flag; nextTarget tests it)
@@ -91,24 +92,18 @@ extern bool observerView;                         // 0x6b76b8 (GUESS name 0.2: a
 // was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 float tmatHeading(TMat3F *tm);                    // 0x4793e0 (as tank_p.h)
 class Vehicle;
-// the player manager (object 0x27c: retail RTTI PlayerPacketStreamClient, base SimObject, as esNavMarker_p.h) and the object 0x273 (PlayerManager); only what the camera reads
-struct PacketConn { char pad[0x9e8]; int mode; };
-class PlayerPacketStreamClient : public SimObject
-{
-public:
-   PacketConn *conn;                    // +0x4c
-   char   pad50[0x54 - 0x50];
-   bool   offline;                      // +0x54
-   char   pad55[0x68 - 0x55];
-   Vehicle *vehicle;                    // +0x68
-   char   pad6c[0x81 - 0x6c];
-   bool   flag81;                       // +0x81
-   bool   isPlayback() { return !offline && conn->mode == 3; }   // GUESS: inline in retail (the test of onAdd/processEvent)
-   bool   isRecording() { return !offline && conn->mode == 2 && flag81; }
-};
-struct PlayerRepStub { char pad[4]; char name[1]; };   // the record findClient returns: the name at +4
-class PlayerManager : public SimObject { public: PlayerRepStub *findClient(int id); };   // 0x41d760
+// was here (W-049, 2026-11-28): `struct PacketConn { pad[0x9e8]; int mode; }` + `class PlayerPacketStreamClient : public SimObject` (conn +0x4c, offline
+// +0x54, vehicle +0x68, flag81 +0x81, isPlayback/isRecording) and `struct PlayerRepStub` + `class PlayerManager { findClient }`: stand-ins of the real
+// classes. sources.py PlayerPacketStreamClient: playerPacketStream_p.h (retail RTTI 144 B, base Net::PacketStreamClient: owner +0x4c (PacketStream,
+// streamMode +0x9e8), isServer +0x54, controlObject +0x68, recordingOk +0x81; it now holds isPlayback/isRecording); sources.py findClient:
+// PlayerManager.h (PlayerManager::PlayerRep, name +4). The camera files that use them include playerPacketStream_p.h / PlayerManager.h.
+class PlayerPacketStreamClient;
+#ifndef SCENESTATE_DECLARED                // one stand-in, also in simCameraSpline_p.h (each guards it; W-049: the headers are now included together)
+#define SCENESTATE_DECLARED
+// sources.py SceneState: recon only (this, simCameraSpline_p.h, herc_p1/tank_p1.cpp). It is ActionCoordinator (0x45920c = ActionCoordinator::find,
+// +0x88 cameraState, 0x45aabc = getFade, declared there with a second argument the cameras do not pass): not replaced here (W-049 note).
 struct SceneState { char pad[0x88]; int unk88; };
+#endif
 extern SceneState *sceneOf(SimManager *m);                          // 0x45920c (GUESS 0.2, as simCameraSpline_p.h)
 extern void cameraFill(SceneState *scene, float *unk04);            // 0x45aabc (GUESS 0.2)
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
@@ -135,36 +130,13 @@ extern void sub_40741c(SimManager *m, int controlType, int tgt);   // 0x40741c
 
 class SimCameraOrbit;
 
-// stub of the retail Vehicle (2,864 B, base SimMovement): only the members the camera reads, at their retail offsets (vehicle_p.h has the real class; it cannot be
-// included here: it declares its own Axis)
-class Vehicle : public SimMovement
-{
-public:
-   char   pad1fc[0x20d - sizeof(SimMovement)];
-   bool   flag20d;                      // +0x20d
-   char   pad20e[0x210 - 0x20e];
-   int    mode;                         // +0x210 (0: normal)
-   char   pad214[0x428 - 0x214];
-   unsigned int unk428;                 // +0x428 (a team/side mask)
-   char   pad42c[0x430 - 0x42c];
-   char   disabled;                     // +0x430
-   char   pad431[0x5d8 - 0x431];
-   unsigned char flags5d8;              // +0x5d8 (bit 1: remote/ghost-controlled)
-   char   pad5d9[0xb30 - 0x5d9];
-   bool   isGhost() { return (flags5d8 & 1) != 0; }   // GUESS: inline in retail
-   bool   isDestroyed() { return mode == 0 && disabled == 0; }   // GUESS: inline in retail (mode == 0 && !disabled)
-};
+// was here (W-049, 2026-11-28): a stub `class Vehicle : public SimMovement` (flag20d +0x20d, mode +0x210, unk428 +0x428, disabled +0x430, flags5d8
+// +0x5d8; isGhost(), isDestroyed()); its comment said vehicle_p.h could not be included "because it declares its own Axis", but vehicle_p.h's Axis (a
+// 0x44 pad + value/scale view of the same 0x78 B input axis) and this header's CamAxis do not share a name and no longer clash. sources.py Vehicle:
+// vehicle_p.h (2864 B, base SimMovement) has every member under the same name; isDestroyed() was its isPlayable(), isGhost() its flags5d8.test(1).
+// The header uses only Vehicle pointers (class Vehicle; above); simCameraOrbit.cpp includes vehicle_p.h.
 
-class SimCameraOrbitEvent : public SimEvent
-{
-public:
-   SimNetObject *obj;       // +0x20 the vehicle to look at (sent as a ghost index; 0 when the ghost is unknown)
-   Point3F p;               // +0x24, +0x28, +0x2c (GUESS: dist, azimuth, elevation of the camera, as restoreTarget takes them)
-   SimCameraOrbitEvent();   // 0x40726c
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);     // 0x4072b8
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);   // 0x407348
-   DECLARE_PERSISTENT(SimCameraOrbitEvent);
-};
+// SimCameraOrbitEvent (48 B): simCameraEvents_p.h (moved there W-049, 2026-11-28: PlayerManager.h needs it too)
 
 class SimCameraOrbitKilledByEvent : public SimEvent
 {
@@ -248,4 +220,5 @@ public:
    bool onSimCameraOrbitEvent(const SimCameraOrbitEvent *event);   // 0x4070d0 (GUESS name)
 };
 
+typedef char SimCameraOrbit_size_check[sizeof(SimCameraOrbit) == 0x424 ? 1 : -1];   // retail RTTI 1060 B (W-049: was in cameraStandins_p.h / new)
 #endif

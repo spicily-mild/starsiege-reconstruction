@@ -17,6 +17,8 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraEasy_p.h"
+#include "simCameraEvents_p.h"         // SimCameraEasyEvent (W-049)
+#include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 #include "simGuiTSCtrl.h"
 #include <string.h>
 #include "simAction.h"   // SimActionHandler::push/pop 0x58b24c/0x58b2f8
@@ -134,21 +136,7 @@ bool SimCameraEasy::processEvent(const SimEvent *event)
 
 // ---- the event (retail RTTI SimCameraEasyEvent, 76 B, type 0x447; ctor 0x40b754, pack 0x40b7c8, unpack 0x40b8b0) -----------------------------------------
 // GUESS 0.3: posted by the console/mission code to start one of the camera modes; the fields mirror the camera's EasyAim block (mode, two objects, int, float, two points).
-class SimCameraEasyEvent : public SimEvent
-{
-public:
-   int     mode;       // +0x20 (0..6: which starter 0x40b5d0 calls)
-   SimNetObject *obj1; // +0x24 (sent as a ghost index)
-   SimNetObject *obj2; // +0x28
-   int     e4;         // +0x2c (4 bits)
-   float   e8;         // +0x30
-   Point3F pa;         // +0x34
-   Point3F pb;         // +0x40
-   SimCameraEasyEvent();   // 0x40b754
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);     // 0x40b7c8
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);   // 0x40b8b0
-   DECLARE_PERSISTENT(SimCameraEasyEvent);
-};
+// (the class: simCameraEvents_p.h, moved there W-049, 2026-11-28: PlayerManager.h needs it too)
 
 // 0x40b754
 SimCameraEasyEvent::SimCameraEasyEvent()

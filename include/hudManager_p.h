@@ -134,7 +134,7 @@ public:
    void setStatusVisible(int index, bool visible);          // 0x50a1e8 (GUESS 0.3)
 };
 void hudSetMode(bool a, bool b);                            // 0x509350 (GUESS 0.3)
-void hudSub5093b8();                                        // 0x5093b8 (GUESS 0.2)
+HudManager *hudSub5093b8();                                 // 0x5093b8 (GUESS 0.2; returns the manager (object 0x28b): simCameraOrbit.cpp calls setStatusVisible on it; was void, W-049)
 extern bool hudChatShowAlways;                              // 0x6dc6f4 (name as simGuiHudChat.cpp)
 extern bool hudChatShowOverride;                            // 0x6dc6f5
 };

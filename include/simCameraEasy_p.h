@@ -81,4 +81,5 @@ public:
    void setAims(SimObject *a, SimObject *b);   // 0x40b2ac (GUESS name 0.3: both with deleteNotify/clearNotify)
    void clearMode();                       // 0x40a1ac (GUESS name 0.3)
 };
+typedef char SimCameraEasy_size_check[sizeof(SimCameraEasy) == 0x3d8 ? 1 : -1];   // retail RTTI 984 B (W-049: was in cameraStandins_p.h / new)
 #endif

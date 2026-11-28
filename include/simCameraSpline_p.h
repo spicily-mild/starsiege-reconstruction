@@ -51,7 +51,10 @@ public:
 
 // was: extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as in herc_p1.cpp)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 // was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
+#ifndef SCENESTATE_DECLARED                // one stand-in, also in simCameraOrbit.h (each guards it; W-049: it is ActionCoordinator, see there)
+#define SCENESTATE_DECLARED
 struct SceneState { char pad[0x88]; int unk88; };
+#endif
 extern SceneState *sceneOf(SimManager *m);                          // 0x45920c (GUESS 0.2)
 extern void cameraFill(SceneState *scene, float *unk04);            // 0x45aabc (GUESS 0.2)
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
@@ -98,4 +101,5 @@ public:
    void advance();                                                 // 0x4901bc (GUESS name)
 };
 
+typedef char SimCameraSpline_size_check[sizeof(SimCameraSpline) == 0xb0 ? 1 : -1];   // retail RTTI 176 B (W-049: was in cameraStandins_p.h / new)
 #endif
