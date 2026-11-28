@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-27, 88th: csDelegate_p9 and persistent.cpp in, 867 files, 60.252%; ALL CHECKS PASSED.)**
-Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: none from the waves.
+Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
@@ -21,12 +21,12 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: more parts.
+**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033 (b, c), R-038 (4), R-039..R-047, R-054..R-059, R-061, R-062 (drop-in opengl32.dll, owner OK; archive R-063; frame = AMD's GL driver: `FRAME_PROFILE_R060.md`); its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
-   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: A-013 (N-035, N-037), S-028 (answered 2026-11-28, §22), S-009, S-011, L-009..L-012, A-009..A-011.
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). R-063 done (N-039). Askers to close: A-013 (N-035, N-037), S-028 (answered 2026-11-28, §22), S-009, S-011, L-009..L-012, A-009..A-011.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. 980 names: 17 placed (june_names_retail.py, N-025), rest not in 1.000; to do: types into Ghidra.
