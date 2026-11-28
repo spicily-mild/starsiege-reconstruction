@@ -27,7 +27,9 @@ def warn(t):                                           # handoff checks (eightee
     if n > 66: print('WARNING: docs/STATUS.md has %d lines (rule: about 60): move older paragraphs to PROGRESS_LOG.md' % n)
     if len(t.encode()) > 9000: print('WARNING: docs/STATUS.md is %d bytes (rule since 2026-11-23: under 9000; every session reads it whole): '
                                      'move done lists and old decisions to PROGRESS_LOG.md' % len(t.encode()))
-    print('docs/STATUS.md: %d B of 9000 (%d left), %d lines' % (len(t.encode()), 9000 - len(t.encode()), n))   # always (2026-11-25: three commits to get under)
+    b = len(t.encode())        # working target 8000, limit 9000 (2026-11-28: at a 9000 target the file sat 32 B under it and 37 trim commits followed in six days)
+    print('docs/STATUS.md: %d B (target 8000, limit 9000: %d left), %d lines%s' % (b, 9000 - b, n,
+          '' if b <= 8000 else '  OVER THE TARGET: at this handoff move done items out of "Next" (it holds open work only) to PROGRESS_LOG.md'))
     q = re.search(r'\*\*Pending owner questions[^*]*\*\*(.*?)\*\*Owner reminders', t, re.S)
     if q and re.search(r'ANSWERED|DONE', q.group(1)): print('WARNING: answered questions are still in "Pending owner questions": remove them')
 if '--check' in sys.argv:

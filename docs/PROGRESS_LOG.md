@@ -5677,3 +5677,19 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-28, 96th (lead, owner's hint): ScanXEntry and EncyclopediaEntry fields take the 1999 script names (campaign/Human/scanX.cs,
   encyclopedia.cs; retail registerData puts them at these offsets): shortTxt/longTxt/date/type, timeLineTxt/eventRichTxt; date is an
   int in retail although the .cs comment says float (N-045). 6 placeholder rows. ALL CHECKS PASSED, 886 files, 60.752% unchanged.
+- 2026-11-28, 97th (lead; owner: "Review our last session and suggest any improvements", then "Do all"): the review of the 96th
+  session (84 requests, 118k average; its two headers agents cost 1.9 times the lead) and its ten items.
+  1. `scripts/script_fields.py` + `tables/script_fields_retail.csv`: the 130 fields retail registers by name, type and offset for
+  the nine script-filled classes (the ScanX members had been named text1/text2/id/tag while our own relinked code held the names);
+  gate 139 of 139 names in the exe, the six renames of 1dc7721 flagged 6 of 6; `sources.py` prints the rows; `--check`: 25 rename
+  leads (Pilot 12 + the sounds array, Campaign 12), TrainingMission and IRCChannel have no recon class (WORK_PACKAGES 4a, N-046).
+  Found on the way: `sources.py` searched 6 of the 17 recon folders (SimInterior: 0 recon lines, now 59), fixed; `class_layout.py`
+  missed a class with a ';' in the comment after its name, fixed.
+  2. `recon_build.py` prints its first error lines; `scripts/header_change.py` (includers of a header built before and after,
+  objects compared; gate 4 of 4, 30 s). 3. `placeholder_names.csv`: 28 "(this commit)" cells backfilled, five tables LF only,
+  `table_lint.py` flags both. 4. Agent briefs: one deliverable, stop line at 50 requests / 120k (CLAUDE.md, agents headers and
+  matcher). 5. STATUS: "Next" holds open work only, target 8,000 B. 6. CLAUDE.md: one session start. 7. `retdis.py`/`retdata.py`
+  take an END address (42 MB of output from a mixed-up argument). 8. 18 capstone tools re-run themselves under .venv.
+  9. `session_review.py` reads an agent's transcript (95 requests, 197,783 for agent aa8002d19c). 10. Not done, in STATUS Next:
+  the inbox intake (350 files), the tu_report.csv regeneration (work/cov/cov is empty), acceptance of `file_twins.py`.
+  No recon change; 886 files, 60.752% unchanged.
