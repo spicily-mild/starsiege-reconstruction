@@ -5464,3 +5464,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   query zeroes): two variant rounds each, no gain: stop rule, rows in `tables/blockers.csv`, variant files in `recon/notes/variants/`.
 - Case 0x403 now uses the Tribes `SimLightQuery` (simLightGrp.h; same layout, `ambientIntensity.set()`, same bytes); stand-in Query403
   kept as a was-comment and a row in `tables/placeholder_names.csv`.
+- simGuiButton_p3 widened to 0x4d7458-0x4d75b0 (`4d7458 6d5f7f`): setLabelText and setKeyText in (one part owns both "bad tag" literals,
+  mid-dword device at both ends), ALL CHECKS PASSED, 59.491% -> 59.499% (+224 B). The recorded g273 drop did not recur; a delinker change
+  (chain references to every segment) was tested, its negative control passed too, so it was reverted. Blocker row removed.

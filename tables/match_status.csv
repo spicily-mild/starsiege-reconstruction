@@ -3821,11 +3821,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4d73e0,,class:SimGui::GuiButton,52,matching,100.0,0,,integration-relink,0
 0x4d7414,,class:SimGui::GuiButton,52,matching,100.0,0,,integration-relink,0
 0x4d7448,,class:SimGui::GuiButton,16,matching,100.0,0,,integration-relink,0
-0x4d7458,,class:SimGui::GuiButton,112,unstarted,,0,,,0
+0x4d7458,,class:SimGui::GuiButton,112,matching,100.0,0,,integration-relink,0
 0x4d74c8,,class:SimGui::GuiButton,52,matching,100.0,0,,integration-relink,0
 0x4d74fc,,class:SimGui::GuiButton,52,matching,100.0,0,,integration-relink,0
 0x4d7530,,class:SimGui::GuiButton,16,matching,100.0,0,,integration-relink,0
-0x4d7540,,class:SimGui::GuiButton,112,unstarted,,0,,,0
+0x4d7540,,class:SimGui::GuiButton,112,matching,100.0,0,,integration-relink,0
 0x4d75b0,SimGui::GuiButton::vfunc_68,class:SimGui::GuiButton,56,matching,100.0,0,,integration-relink,0
 0x4d75e8,SimGui::GuiButton::onMouseLeave,class:SimGui::GuiButton,8,matching,100.0,0,,integration-relink,0
 0x4d75f0,SimGui::GuiButton::onPreRender,class:SimGui::GuiButton,28,matching,100.0,0,,integration-relink,0
