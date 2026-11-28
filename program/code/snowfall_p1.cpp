@@ -90,7 +90,7 @@ void SetSnowColor(u8 r,u8 g,u8 b)
 
 
 //------------------------------------------------------------------------------
-static void initSnow(snowGlobals *snow)
+void initSnow(snowGlobals *snow)   // static in the 1999 file; public here: Snowfall::init (snowfall_p2a.cpp) calls it
  {
   u32 i;
 
@@ -277,7 +277,7 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
 
 
 //---------------------------------------------------------------------------
-static void snowLogicFrame(snowGlobals *snow,f32 timediff,TSCamera * camera)
+void snowLogicFrame(snowGlobals *snow,f32 timediff,TSCamera * camera)   // static in the 1999 file; public here: Image::render (snowfall_p2b.cpp) calls it
 {
   u32 i;
   

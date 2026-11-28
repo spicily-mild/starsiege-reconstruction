@@ -6,3 +6,7 @@ Swapped: snowfall_p1.cpp (0x54ad2c-0x54b3b4, statics fastRand..snowLogicFrame). 
 vtable (C30), the literal "Snowfall: intensity..." at 0x6e6fdc lies after the end part's data (Snowfall::t 0x6e6f3c), and
 Snow's static initialiser (0x54c618) belongs to the part that defines Snow.
 variants: v1..v8.txt in this folder.
+
+2026-11-27 (lead, 84th): parts snowfall_p2a.cpp (0x54b440-0x54b7c8, init..inspectRead) and snowfall_p2b.cpp (0x54b8d0-0x54bf24, Image::init,
+render, renderRain; data 0x6e6e70) swapped in. initSnow and snowLogicFrame are public in p1 (static in the 1999 file) so the parts can call them.
+Still out: the ctor (C30), processArguments (its literal lies after Snowfall::t), renderSnow (stop rule), the end part (read..unpackUpdate, Snow init).
