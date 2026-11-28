@@ -550,9 +550,12 @@ Read here (retail 1.000 disassembly; Nova = PlagueDog's memstar source in `data/
   AI editor" button, May 2025). While it is applied, any message event a turret receives opens the editor. Nova's own
   `Nova_Lib.cs` (in `Nova.vol`) ends with `Nova::unpatchBayesEditor();`, which removes the patch again.
   `Nova::loadBayesEditor` applies it and removes it 0.2 s later.
-- A turret receives message events when it is destroyed: on the client copy, `StaticShape::startDestruction` (0x452428) schedules
-  messages 0x82/0x83 to the shape itself for its 2nd and 3rd explosions. So if the unpatch line has not run, the turret's death
-  explosion opens the editor, and the game then dies.
+- A turret receives these messages when it catches fire, before it is destroyed. `StaticShape::startDestruction` (0x452428) runs as soon as
+  the remaining health falls below the shape's fire threshold: sustainable damage minus current damage < `damageLimit` (+0x674, the
+  inspector field `IDITG_FIREDAMAGETHRESH`; damage 0x451604, flags 0x450d9c, forwarded damage 0x451a70). It sets shape flag 0x10 (burning). On the
+  server it posts self-destruct damage one second later, again and again, until the shape is gone. On the client copy it schedules messages
+  0x82/0x83 to the turret itself, for its 2nd and 3rd explosions if the shape defines them, after their delays. If the unpatch line has not run,
+  the first of these messages opens the editor and the game dies: at the 'red health' moment the player reports, before the destruction.
 - Not checked: why only CA4; whether SSP 26-29 stops `Nova_Lib.cs` before its last line or changes the load order; and Nova 0.5.0
   against our copy (our `mem.dll` says "Beta 0.5"). A run would decide: type `Nova::unpatchBayesEditor();` in the console after
   loading CA4, then kill a turret.
