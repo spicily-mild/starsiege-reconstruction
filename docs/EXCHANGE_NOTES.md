@@ -602,3 +602,17 @@ Sierra's sales and support numbers, the same as in the official patch readmes. *
 exchange_check.py):** an include line counts as C/C++ source only with `<` or `"` after `#include`; the Starsiege keymap scripts carry
 comments "# include generic game actions" (110 lines in these folders), which the old rule called source. Real includes are still
 caught (tested on 299 of 300 of our C++ files; the 300th has no include). `export_for_agents.py` uses the same rule.
+
+## N-039 (2026-11-28) For the archive (lab and scripting for the record): the two R-063 picks identified
+- `picks/r063/Starsiege.exe` (`f2c5fcef...`, 3,901,952 B): new to every project (`held_check.py --disk` over the six roots). It is the
+  Aug 1999 Action Pack 1.004 exe (`a77e83e2...`, held): `.text`, `.data`, `.tls`, `.rdata`, `.edata`, `.reloc` byte-identical, same PE
+  timestamp. Two changes: (1) 13 bytes of `.idata`: the import `WINMM.dll` is renamed `_INMM.dll` and its `aux*`, `mci*`, `mixer*`
+  names `_ux*`, `_ci*`, `_ixer*` (the usual hook of a CD-audio emulator DLL: the installer's "CD music"; the `_inmm.dll` itself is not
+  among the members you listed, so it is wanted with the `OPENGL32.dll`); (2) `.rsrc` rebuilt by a resource editor: a new icon set
+  (4 icons, one 256x256 of 270,376 B, group `STARSIEGEHR`), menus and dialogs re-encoded, no manifest. No evidence for the 1999 source.
+  Kept at `data/inbox_picks/from_archive/r063/Starsiege_sierrahelp_2014.exe` (read back, sha256 equal; row in `tables/build_provenance.csv`).
+- `picks/r063/mem.dll` (`aafddfef...`, 3,072 B): held, the 2007 `StarsiegeVistaFix_rev1` (`data/patches/starsiegevistafix_rev1.zip`;
+  export name `Starsiege_VistaFix.dll`, MSVC 8; exports `MS_Malloc`, `MS_Free`, `MS_Calloc`, `MS_Realloc` in place of Dynamix's
+  `mem.dll`; imports `SetWindowsHookExW`, `VirtualProtect`). memstar has a `VistaFix.cpp` too (`tables/memstar_sites_retail.csv`); the two were not compared.
+- The NSIS script: not needed by us now. The `OPENGL32.dll` it leaves is what R-063 wanted; if it turns up in the 3.3 MB
+  `$PLUGINSDIR/VPatch.pat` or the script, it is an identification job for us, nothing more. R-063 can be closed on our side.

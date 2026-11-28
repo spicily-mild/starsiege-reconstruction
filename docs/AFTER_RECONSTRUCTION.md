@@ -142,6 +142,13 @@ the heading column is the nearest comment above the site, found by a rule of thu
   PE checksum set (0x380506); nothing else. The two `mem.dll` (MSVC 14.29, CodeView debug directory) are dated the day of memstar
   commits `1c40eaf` (2025-09-28, 780,800 B) and `ed633e7` (2026-01-28, 815,616 B) in `data/github/PlagueDog_memstar`: their source is
   held. `winmm.dll` (2024), `dxwplay.dll` (2021), `glide2x.dll` (2003) are MSVC wrappers, not examined.
+- **sierrahelp.com installer exe (R-063, 2026-11-28, `data/inbox_picks/from_archive/r063/Starsiege_sierrahelp_2014.exe`, `f2c5fcef...`; not run):**
+  the Aug 1999 Action Pack 1.004 exe, `.text`/`.data`/`.reloc` byte-identical; the import `WINMM.dll` renamed `_INMM.dll` with its
+  `aux*`, `mci*` and `mixer*` names as `_ux*`, `_ci*`, `_ixer*` (13 bytes: a CD-audio emulator hook, the "CD music" of the installer),
+  and `.rsrc` rebuilt by a resource editor (new icon set with a 256x256 icon; menus and dialogs re-encoded; no manifest). Its `mem.dll`
+  (3,072 B, `aafddfef...`) is `Starsiege_VistaFix.dll` of 2007 (MSVC 8; exports MS_Malloc/Free/Calloc/Realloc; SetWindowsHookExW,
+  VirtualProtect), the same file as held `data/patches/starsiegevistafix_rev1.zip`. A player's report that this installer leaves an
+  `OPENGL32.dll` (1 fps): the file is not among its 150 members, so an install step makes it; not looked for.
 - Upstream Open-Siege after 2024-06.
 - 2026-11-25 (owner's phone drop, archive `_contributed/user-phone/Download/`): `mem-dll_2021-08-05_Release.zip` (mem.dll 361,984 B, a release
   we had not seen: compare its patch sites with `tables/memstar_sites_retail.csv`), `ss-openglide.zip` (OpenGlide source, a Glide 2 wrapper),
