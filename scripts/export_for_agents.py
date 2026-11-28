@@ -45,6 +45,7 @@ SETS = [  # (for, path or glob, what)
  ('lab', 'scripts/ted_tool.py', 'L-014: dump and check terrain: .ted.vol members, GridFile .dtf, GridBlock .dtb (heights, materials, light map); heights CSV of the whole terrain (157 of 157 held volumes parse to the last byte; needs lzh_decode.py, vol_hash.py)'),
  ('lab', 'scripts/vol_hash.py', 'L-014: Darkstar volume members (ted_tool.py reads volumes with it); also the member sha256 index'),
  ('lab', 'scripts/parse_recording2.py', 'R-033: walks a .rec to its end (55 of 56 distinct Starsiege recordings; kinds, frames, packets)'),
+ ('both', 'docs/FRAME_PROFILE_R060.md', 'N-032, R-060 (6): the lab\'s CPU trace of the retail 1.000 client mapped to retail functions: where a frame goes (AMD OpenGL driver threads, two draws per terrain square, why multitexture is off)'),
  ('lab', 'scripts/ssnet.py', 'R-033: decodes the events of each recorded packet (needs ssbits.py and a 1.004 exe for the text Huffman table)'),
  ('lab', 'scripts/ssbits.py', 'R-033: the bit reader ssnet.py uses'),
  ('scripting', 'scripts/parse_recording2.py', 'the recording walker, current version (yours is older: held_twice 2026-11-23); Starsiege-only, retail 1.000'),

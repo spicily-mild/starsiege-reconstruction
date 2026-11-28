@@ -107,7 +107,21 @@ the heading column is the nearest comment above the site, found by a rule of thu
   (it would show low CPU), and the Glide flip loop is not the limit (OpenGL, which has no Sleep, is as slow); the game is one serial
   core's worth of work or spinning. The two smaller threads are probably the driver's or DxWnd's (their IDs are not mapped yet).
   Owner: zooming in raises fps "massively": the cost scales with what is drawn (terrain/visibility or the draw path), not a fixed
-  wait. Still open: WHERE the 70 % thread is (stacks, R-061); and one run without DxWnd, the owner's set-up.
+  wait.
+  **Stacks (lab, R-060 (6), a wpr trace by the owner's UAC click; mapped here, `docs/FRAME_PROFILE_R060.md`,
+  `scripts/sample_stacks.py`):** the 70 % thread and the 11 % thread are AMD's OpenGL driver's own (`atioglxx.dll`, no exe frame); the
+  game's thread is 21 %, of it a third in the exe. Of a 74 ms frame about 5 ms is the game's own code. The game's calls into the driver:
+  `glBindTexture` from TextureCache::setTexture 0x62c645 and setLightmap 0x62c6db (22 % of the game's thread), `glVertex4fv`, `glBegin`,
+  `glBlendFunc` 0x630891/0x630969, all under `OpenGL::EmitPoly2Pass` 0x630674 (30 % inclusive), called per terrain square by
+  `GridRender::drawSquareOGL` 0x5e7810 (22 %). **Why two passes:** Tribes `gOGLTx.cpp` 114-115 has
+  `sm_pMultiTextureExtStringARB = "GL_ARB_multitextureBOOGY"` and `...SGI = "GL_SGIS_multitexture"`, and retail holds both strings:
+  the ARB path was disabled by the developers and the SGIS extension is not listed by present-day drivers, so
+  `supportsSGIMultiTexture()` is false and `EmitPoly2Pass` (gOGLFn.cpp 569-641) takes its else branch: bind texture, blend ONE/ZERO,
+  fan; bind lightmap, blend ZERO/SRC_COLOR, fan again: two texture changes and two draws per polygon, nothing batched.
+  **Candidates for after the reconstruction (none applied):** (a) the multitexture path on ARB_multitexture (the SGIS calls map one to
+  one: `glMultiTexCoord2fvARB`, `glActiveTextureARB`; halves the draws and removes the per-polygon rebind when texture and lightmap sit
+  on two units); (b) batching terrain squares by texture / vertex arrays; (c) outside the exe: another OpenGL implementation beside it
+  (a wrapper), the owner's decision. Still open (R-061): whether the Glide run was really nGlide, a run without DxWnd, zoom.
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).

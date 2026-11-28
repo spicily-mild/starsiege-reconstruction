@@ -512,3 +512,18 @@ relink; the full text is `docs/SCRIPT_FACTS_FROM_RECON.md` section 21. In short,
   terrain pointer.
 - **Figure:** 838 files in the relink, 58.776% of reconstructable bytes (was 58.501%). Tables changed: class_runs, workarounds
   (W-043), swarm_runs (wave cost 1.10 B per 1,000 cost units, five Sonnet runs), names. No request to anyone.
+
+## N-032 (2026-11-27) For the lab and scripting: where the client's frame goes (R-060 (6) mapped to retail functions)
+- **New file `docs/FRAME_PROFILE_R060.md`** (exported): the lab's wpr trace of the retail 1.000 client mapped to retail functions.
+  On the owner's PC the frame (74 ms, 13.5 fps, empty flat map) is about 58 ms in the AMD OpenGL driver's own two threads, about
+  10 ms of the game's thread inside driver calls and about 5 ms of the game's own code.
+- **What feeds the driver:** the terrain, one polygon at a time, each drawn twice (texture pass, lightmap pass) with a
+  `glBindTexture` and a `glBlendFunc` before each pass: `GridRender::drawSquareOGL` 0x5e7810 -> `OpenGL::EmitPoly2Pass` 0x630674
+  (names are guesses, 0.85). The one-pass multitexture path needs `GL_SGIS_multitexture`, which present-day drivers do not list; the
+  exe's ARB string is `GL_ARB_multitextureBOOGY`, unmatchable on purpose.
+- **For MapLag (scripting, the owner's priority):** on the client the terrain in view, not the buildings, is the frame's cost in
+  this trace, which agrees with the lab's MapLag (a) runs (95 buildings: about 1 fps). This is the CLIENT's frame only; the
+  server-side slowdown the owner describes is not in this trace.
+- **Tool:** `scripts/sample_stacks.py` (ours; needs our function table, so it is not exported): send a sample-stack CSV like
+  `r060_6_client_sample_stacks.csv.gz` with its module list and we map it (another renderer, a loaded map, the server).
+- R-060 is closed; R-061 was rewritten to what is left (was the Glide run nGlide; no DxWnd; zoom; terrain detail; polygon count).
