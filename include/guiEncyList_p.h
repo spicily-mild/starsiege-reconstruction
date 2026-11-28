@@ -20,24 +20,7 @@
 #include "tVector.h"
 #include "SaveGame.h"
 
-// WORKAROUND (W-new, to be recorded by the lead): datRegistry_p.h (EncyclopediaEntry, the global list `encyclopedia` at 0x74c0fc) cannot be
-// included beside SaveGame.h (it re-declares Pilot, Campaign, DatEntry, DatRegistry; see its first comment) and this file needs both the
-// entries and gSaveGame.campaign. Stand-in with the same layout as datRegistry_p.h's EncyclopediaEntry (names kept); it declares no code.
-// Resolution: split EncyclopediaEntry out of datRegistry_p.h (like dynDataObject_p.h) and include that.
-struct EncyclopediaEntry
-{
-   char loaded;                          // +0x00
-   int type;                             // +0x04
-   int int8;                             // +0x08
-   char *timelineText;                   // +0x0c
-   int int10;                            // +0x10 (row height here)
-   int lineCount;                        // +0x14
-   int *lineLengths;                     // +0x18 (retail 0x508104 uses it as the line START offsets: the two names look swapped)
-   int *lineStarts;                      // +0x1c (used as the line LENGTHS)
-   char *eventRichText;                  // +0x20
-   int date;                             // +0x24
-};
-extern Vector<EncyclopediaEntry *> encyclopedia;   // retail 0x74c0fc (datRegistry_p2.cpp)
+#include "encyclopediaEntry_p.h"         // EncyclopediaEntry, encyclopedia (was a same-layout stand-in here until 2026-11-28, W-043)
 
 extern void makeFileName(int id, char *out);  // 0x553650 (SaveGame_p1.cpp)
 

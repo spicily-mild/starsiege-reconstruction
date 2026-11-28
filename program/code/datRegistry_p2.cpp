@@ -43,8 +43,8 @@ EncyclopediaEntry::EncyclopediaEntry()
    timelineText = 0;
    int10 = 0;
    lineCount = 0;
-   lineLengths = 0;
    lineStarts = 0;
+   lineLengths = 0;
    eventRichText = 0;
    date = 0;
 }
@@ -55,8 +55,8 @@ EncyclopediaEntry::~EncyclopediaEntry()
    {
       delete[] timelineText;
       delete[] eventRichText;
-      delete[] lineLengths;
       delete[] lineStarts;
+      delete[] lineLengths;
    }
 }
 
@@ -105,12 +105,12 @@ void encyclopediaLoad(const char *fileName)
          frs.read(&entry->lineCount);
          if(entry->lineCount)
          {
-            entry->lineLengths = new int[entry->lineCount];
             entry->lineStarts = new int[entry->lineCount];
+            entry->lineLengths = new int[entry->lineCount];
             for(int j = 0; j < entry->lineCount; j++)
             {
-               frs.read(&entry->lineLengths[j]);
                frs.read(&entry->lineStarts[j]);
+               frs.read(&entry->lineLengths[j]);
             }
          }
          frs.read(&entry->int10);

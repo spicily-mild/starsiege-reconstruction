@@ -119,8 +119,8 @@ void GuiEncyList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateR
          pt.x += 0x48;
          for (int i = 0; i < entry->lineCount; i++)
          {
-            strncpy(line, entry->timelineText + entry->lineLengths[i], entry->lineStarts[i]);
-            line[entry->lineStarts[i]] = 0;
+            strncpy(line, entry->timelineText + entry->lineStarts[i], entry->lineLengths[i]);
+            line[entry->lineLengths[i]] = 0;
             sfc->drawText_p(font, &pt, line);
             pt.y += font->getHeight();
          }
