@@ -5502,3 +5502,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   five separate Inventory members (five entries to 0x52e308), the five-member source stays. Names GUESS: flag6c, vfunc_32 (placeholder kept).
 - **2026-11-27, 88th (headers): W-047 resolved.** SaveGame::Inventory nested in SaveGame (SaveGame.h, vehCustController_p.h), base DataBlockManager::DataBlockBase (new dataBlockManager.h; RTTI 0x52e308 base@0, 0x5300b0 12 B = the old SaveObject: byte, -1, 0); Pilot and Campaign derive from it too (GUESS 0.6, same header, no typeinfo); users qualified; size checks for DataBlockBase, Inventory, Campaign. ALL CHECKS PASSED, 59.773% unchanged.
 - **2026-11-27, 88th (headers): W-048 resolved.** AddressBook is SimGui::AddressBook (RTTI 0x52e584, 48 B) with nested struct Entry (was AddrEntry; RTTI 0x530050 Vector<SimGui::AddressBook::Entry>, 16 B) in joinDelegate_p.h; joinDelegate_p1/p2 and joinDelegate.cpp qualified; size checks. ALL CHECKS PASSED, 59.773% unchanged.
+- **2026-11-27, 88th (lead): persistent.cpp IN** (whole file 0x52ce00-0x5301e0, 27 delegate Persistent definitions, swaps `52ce00 6e04a4`):
+  867 files, ALL CHECKS PASSED, 59.773% -> 60.252% (+13,280 B). After W-047/W-048 (headers agent: SaveGame::Inventory, SimGui::AddressBook)
+  persistent includes SaveGame.h; AddressBook stays declared locally (joinDelegate_p.h also declares JoinDelegate), names now agree. Last fixes
+  in gen.py: SmkCin and Intro inline ctors clear `flag` (+0x5c); SPMain declares its overrides (Scramble's vtable, emitted here, inherits them);
+  the slot-32 "vfunc_32" is onMessage (Delegate has slots 0-31) and Splash/Intro/SmkCin "vfunc_33" is onKeyDown (the Responder thunks
+  0x530180-0x5301e0 show both); two rows in placeholder_names.csv. Blocker row removed.

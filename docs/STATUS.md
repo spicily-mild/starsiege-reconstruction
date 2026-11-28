@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-27, 88th: csDelegate_p9 in, 866 files, 59.773%; ALL CHECKS PASSED; persistent.cpp waits on W-047 only.)**
-Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: persistent.cpp (W-047, item 2).
+**State (2026-11-27, 88th: csDelegate_p9 and persistent.cpp in, 867 files, 60.252%; ALL CHECKS PASSED.)**
+Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: none from the waves.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 865 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 23:09, 866 swapped files): PASS, identical outside .reloc
-- from source: 866 files: 1657093 B = 59.73% of game code, 227653 B = 54.35% of game data from source
-- status table: functions: functional 68, lib 701, matching 9535, unstarted 4635
-- status table: BYTES matching: 1658272 of 2774280 reconstructable (59.773%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 866 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-27 23:20, 867 swapped files): PASS, identical outside .reloc
+- from source: 867 files: 1670373 B = 60.21% of game code, 234845 B = 56.07% of game data from source
+- status table: functions: functional 68, lib 701, matching 9714, unstarted 4457
+- status table: BYTES matching: 1671552 of 2774280 reconstructable (60.252%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-27): recon files 180 functions, 43698 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: **W-047 first** (SaveGame.h: SaveGame::Inventory, base DataBlockBase, RTTI 0x52e308; unblocks persistent.cpp 13.8 KB: blockers.csv); PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: more parts.
+**START HERE (84th; owner: start with the lead's recommendations: say them, then work).** 1. Wave (`wave_items.py 5`, cap; owner 83rd: "Pick cheapest" = lead only; ask before a wave): Debrief file 0x5424e4-, Omniweb 0x54155c-0x541950, beam/aiman pass 4 only for small targets; HudDlgChat: range first (brief points at the TD block). 2. Headers agent: PosCode stand-ins in tank_p/herc_p/vehicle_p vs esBeamRenderImage_p.h (0x1c); one RandomGen (W-042), one CDInfo (W-045); W-046; EncyclopediaEntry split+swap (W-043); ReportCount inline ctor in missionBrief_p.h; 2nd Reporter in vehicle_p/staticShape_p; SaveGame.h blob +4 const char*; GuiButton into saveLoadDelegate_p.h; stand-ins in mainMenuDelegate_p.h. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: more parts.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

@@ -491,6 +491,7 @@ recon/program/code/dlgIRCChat_p1.cpp,dlgIRCChat_p1.obj,0x52ab74,0x52b1a4,0x6dfde
 recon/program/code/dlgIRCChat_p2.cpp,dlgIRCChat_p2.obj,0x52b1a4,0x52b71c,0x6dfef0,0x6dff04,1
 recon/program/code/dlgIRCChat_p3.cpp,dlgIRCChat_p3.obj,0x52b71c,0x52bdb4,0x6dff04,0x6e0048,1
 recon/program/code/dlgIRCChat_p4.cpp,dlgIRCChat_p4.obj,0x52bdb4,0x52bebc,0x6e0048,0x6e0078,1
+recon/program/code/persistent.cpp,persistent.obj,0x52ce00,0x5301e0,0x6e04a4,0x6e20bc,72
 recon/program/code/hostDelegate_p2.cpp,hostDelegate_p2.obj,0x532c30,0x532d54,,,1
 recon/program/code/hostDelegate_p1.cpp,hostDelegate_p1.obj,0x534df8,0x535314,0x6e317c,0x6e32b8,1
 recon/program/code/joinDelegate_p1.cpp,joinDelegate_p1.obj,0x535400,0x535478,,,2

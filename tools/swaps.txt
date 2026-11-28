@@ -885,3 +885,4 @@ recon/program/code/fearGuiTextFormat_p1.cpp 4ff900
 recon/program/code/fearGuiTextFormat_p2.cpp 4fff3c
 recon/program/code/fearGuiTextFormat_p3.cpp 4ffbf4
 recon/program/code/fearGuiTextFormat_p4.cpp 50023c
+recon/program/code/persistent.cpp 52ce00 6e04a4   # 27 delegate Persistent definitions, generated (tools_persistent/gen.py), 88th
