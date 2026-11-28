@@ -5,12 +5,12 @@
 #include "joinDelegate_p.h"
 
 // 0x535574: adds an address (or, when it is known, renames it and optionally sets its favorite flag) (name GUESS 0.4)
-bool AddressBook::add(const char *name, const char *address, bool favorite, bool setFavorite)
+bool SimGui::AddressBook::add(const char *name, const char *address, bool favorite, bool setFavorite)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)
       return false;
-   AddrEntry *found = find(address);
+   Entry *found = find(address);
    if (found)
    {
       delete [] found->name;
@@ -21,7 +21,7 @@ bool AddressBook::add(const char *name, const char *address, bool favorite, bool
    }
    else
    {
-      AddrEntry e;
+      Entry e;
       e.name = name ? strnew(name) : 0;
       e.address = strnew(address);
       e.favorite = favorite;
@@ -36,7 +36,7 @@ bool AddressBook::add(const char *name, const char *address, bool favorite, bool
 }
 
 // 0x53576c: removes the entry with this address (name GUESS 0.4)
-void AddressBook::remove(const char *address)
+void SimGui::AddressBook::remove(const char *address)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)
@@ -78,7 +78,7 @@ void AddressBook::remove(const char *address)
 }
 
 // 0x535970 (name GUESS 0.4)
-void AddressBook::clearAll()
+void SimGui::AddressBook::clearAll()
 {
    clearList(IP);
    clearList(IPX);
@@ -86,7 +86,7 @@ void AddressBook::clearAll()
 }
 
 // 0x535998 (name GUESS 0.4)
-void AddressBook::clearList(int kind)
+void SimGui::AddressBook::clearList(int kind)
 {
    int i;
    switch (kind)
@@ -119,7 +119,7 @@ void AddressBook::clearList(int kind)
 }
 
 // 0x535a44: the entry with this address, or NULL (name GUESS 0.4)
-AddrEntry *AddressBook::find(const char *address)
+SimGui::AddressBook::Entry *SimGui::AddressBook::find(const char *address)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)

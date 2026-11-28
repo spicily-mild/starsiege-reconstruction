@@ -5,12 +5,12 @@
 #include "joinDelegate_p.h"
 
 // 0x535400
-AddressBook::AddressBook() : ip(5), modem(5), ipx(5)
+SimGui::AddressBook::AddressBook() : ip(5), modem(5), ipx(5)
 {
 }
 
 // 0x53542c
-AddressBook::~AddressBook()
+SimGui::AddressBook::~AddressBook()
 {
    clearAll();
 }

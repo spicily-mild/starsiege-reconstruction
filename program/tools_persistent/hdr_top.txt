@@ -18,9 +18,7 @@
 
 struct GFXPalette;   // SPMainDelegate+0x60: Resource<GFXPalette> (retail typeinfo entry 0x403eb8 = RTTI Resource<GFXPalette>; GUESS: a palette the SP menu loads)
 class TrainingMission;
-// SaveGame::Inventory: the typeinfo name "SaveGame::Inventory" (retail 0x52e338) and the destructor 0x5548f0 are the real ones;
-// recon/include/SaveGame.h declares the class unnested (its files do not instantiate typeinfo), so it is not included here.
-class SaveGame { public: class Inventory { char data[0x1530]; public: ~Inventory(); }; };
+#include "SaveGame.h"   // SaveGame::Inventory (nested, base DataBlockManager::DataBlockBase: retail RTTI 0x52e308, W-047); the local stand-in was removed 2026-11-27 (88th)
 namespace SimGui {
 class AddressBook { public: struct Entry { char *name; char *address; bool favorite; };
    Vector<Entry> ip; Vector<Entry> modem; Vector<Entry> ipx; AddressBook(); ~AddressBook(); };

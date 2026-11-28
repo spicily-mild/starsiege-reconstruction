@@ -1,8 +1,8 @@
 // Private header of joinDelegate.cpp (reconstruction, retail 1.000, Starsiege-only; nothing else includes it).
 // Layout evidence (all from retail 0x535400-0x537ea8, Ghidra export and retdis):
-//  AddressBook (name GUESS 0.5; the 1999 script addrBook.cs and the strings "$addrbook::name%d" give it): 48 bytes, three Vector<AddrEntry>
+//  SimGui::AddressBook (name verified, RTTI 0x52e584; the 1999 script addrBook.cs and the strings "$addrbook::name%d" give it): 48 bytes, three Vector<Entry>
 //  at +0x00 (IP: addresses), +0x10 (MODEM: entries) and +0x20 (IPX: addresses); the constructor 0x535400 builds them with chunk size 5,
-//  the destructor 0x53542c clears all and destroys them in reverse order. AddrEntry (name GUESS 0.4) is 12 bytes: name, address (both
+//  the destructor 0x53542c clears all and destroys them in reverse order. Entry (was AddrEntry; RTTI name) is 12 bytes: name, address (both
 //  strnew copies), favorite flag at +8. The kind of an address comes from its prefix (getKind 0x5354fc): "IP:" 0, "IPX:" 3, "MODEM:" 1,
 //  anything else 4 (no entry for 2).
 //  JoinDelegate (RTTI 336 B, bases SimGui::Delegate at 0 (0x4c bytes of SimObject?) and Responder at +0x4c; vtable 0x6e39ac, Responder
@@ -28,20 +28,25 @@
 #include "esCSDelegate.h"
 #include "ircClient.h"
 
-struct AddrEntry                     // 12 bytes (GUESS 0.4)
+namespace SimGui
 {
-   char *name;
-   char *address;
-   bool favorite;
-};
-
-class AddressBook                    // 48 bytes (GUESS 0.5)
+// SimGui::AddressBook (retail RTTI 0x52e584, 48 B; the namespace and the nested Entry from the RTTI name of its list,
+// 0x530050 "Vector<SimGui::AddressBook::Entry>", 16 B). sources.py AddressBook AddrEntry (2026-11-27): no Tribes, fork, Tribes 2 or
+// June 1999 debug-build name; only our joinDelegate files and persistent_p.h's local copy. Was: struct AddrEntry and class AddressBook
+// at file scope (stand-ins, until 2026-11-27, W-048).
+class AddressBook                    // 48 bytes (RTTI 0x52e584)
 {
 public:
+   struct Entry                      // 12 bytes (name Entry verified by RTTI 0x530050; was AddrEntry, GUESS 0.4)
+   {
+      char *name;
+      char *address;
+      bool favorite;
+   };
    enum Kind { IP = 0, Modem = 1, IPX = 3, Unknown = 4 };
-   Vector<AddrEntry> ip;             // +0x00
-   Vector<AddrEntry> modem;          // +0x10
-   Vector<AddrEntry> ipx;            // +0x20
+   Vector<Entry> ip;                 // +0x00
+   Vector<Entry> modem;              // +0x10
+   Vector<Entry> ipx;                // +0x20
 
    AddressBook();                                   // 0x535400
    ~AddressBook();                                  // 0x53542c
@@ -51,11 +56,15 @@ public:
    void remove(const char *address);                // 0x53576c (GUESS 0.4)
    void clearAll();                                 // 0x535970 (GUESS 0.4)
    void clearList(int kind);                        // 0x535998 (GUESS 0.4)
-   AddrEntry *find(const char *address);            // 0x535a44 (GUESS 0.4)
+   Entry *find(const char *address);                // 0x535a44 (GUESS 0.4)
    void load();                                     // 0x535b58 (GUESS 0.4)
    void saveDefault();                              // 0x535c84 (GUESS 0.3)
    void save(const char *file, bool onlyFavorites); // 0x535c94 (GUESS 0.4)
 };
+}
+typedef char AddressBookEntry_size_check[sizeof(SimGui::AddressBook::Entry) == 12 ? 1 : -1];
+typedef char AddressBook_size_check[sizeof(SimGui::AddressBook) == 48 ? 1 : -1];             // RTTI 0x52e584: 48 B
+typedef char AddressBookVector_size_check[sizeof(Vector<SimGui::AddressBook::Entry>) == 16 ? 1 : -1];   // RTTI 0x530050: 16 B
 
 // ---- placeholders for classes whose retail code is in other files (names GUESSES; the twin-swapped ones keep their real names:
 // TextList_g::findEntry 0x4e3280, ComboBox_g::updateFromArrayCtrl 0x4dd3b8, as in optionsDelegate_p.h)

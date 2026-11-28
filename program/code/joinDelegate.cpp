@@ -34,18 +34,18 @@
 // ---- AddressBook ------------------------------------------------------------------------------------------------------------
 
 // 0x535400
-AddressBook::AddressBook() : ip(5), modem(5), ipx(5)
+SimGui::AddressBook::AddressBook() : ip(5), modem(5), ipx(5)
 {
 }
 
 // 0x53542c
-AddressBook::~AddressBook()
+SimGui::AddressBook::~AddressBook()
 {
    clearAll();
 }
 
 // 0x535478: reads a quoted string out of a stream, one byte at a time (name GUESS 0.3); `this` unused (an old addrbook parser).
-bool AddressBook::readQuoted(StreamIO *stream, char *buf, int size)
+bool SimGui::AddressBook::readQuoted(StreamIO *stream, char *buf, int size)
 {
    char c;
    do
@@ -71,7 +71,7 @@ bool AddressBook::readQuoted(StreamIO *stream, char *buf, int size)
 }
 
 // 0x5354fc: the kind of an address from its prefix ("IP:" 0, "IPX:" 3, "MODEM:" 1, else 4)
-int AddressBook::getKind(const char *address)
+int SimGui::AddressBook::getKind(const char *address)
 {
    int len = strlen(address);
    if (len > 3 && strnicmp(address, "IP:", 3) == 0)
@@ -84,12 +84,12 @@ int AddressBook::getKind(const char *address)
 }
 
 // 0x535574: adds an address (or, when it is known, renames it and optionally sets its favorite flag) (name GUESS 0.4)
-bool AddressBook::add(const char *name, const char *address, bool favorite, bool setFavorite)
+bool SimGui::AddressBook::add(const char *name, const char *address, bool favorite, bool setFavorite)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)
       return false;
-   AddrEntry *found = find(address);
+   Entry *found = find(address);
    if (found)
    {
       delete [] found->name;
@@ -100,7 +100,7 @@ bool AddressBook::add(const char *name, const char *address, bool favorite, bool
    }
    else
    {
-      AddrEntry e;
+      Entry e;
       e.name = name ? strnew(name) : 0;
       e.address = strnew(address);
       e.favorite = favorite;
@@ -115,7 +115,7 @@ bool AddressBook::add(const char *name, const char *address, bool favorite, bool
 }
 
 // 0x53576c: removes the entry with this address (name GUESS 0.4)
-void AddressBook::remove(const char *address)
+void SimGui::AddressBook::remove(const char *address)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)
@@ -157,7 +157,7 @@ void AddressBook::remove(const char *address)
 }
 
 // 0x535970 (name GUESS 0.4)
-void AddressBook::clearAll()
+void SimGui::AddressBook::clearAll()
 {
    clearList(IP);
    clearList(IPX);
@@ -165,7 +165,7 @@ void AddressBook::clearAll()
 }
 
 // 0x535998 (name GUESS 0.4)
-void AddressBook::clearList(int kind)
+void SimGui::AddressBook::clearList(int kind)
 {
    int i;
    switch (kind)
@@ -198,7 +198,7 @@ void AddressBook::clearList(int kind)
 }
 
 // 0x535a44: the entry with this address, or NULL (name GUESS 0.4)
-AddrEntry *AddressBook::find(const char *address)
+SimGui::AddressBook::Entry *SimGui::AddressBook::find(const char *address)
 {
    int kind = getKind(address);
    if (kind == Unknown || kind == 2)
@@ -226,7 +226,7 @@ AddrEntry *AddressBook::find(const char *address)
 }
 
 // 0x535b58: reloads the book from the script addrbook.cs (it sets $addrbook::nameN/addressN/favoriteN) (name GUESS 0.4)
-void AddressBook::load()
+void SimGui::AddressBook::load()
 {
    clearAll();
    Console->evaluate("deleteVariables(\"$addrbook::name*\");", true, 0, 0);
@@ -253,14 +253,14 @@ void AddressBook::load()
 }
 
 // 0x535c84 (name GUESS 0.3)
-void AddressBook::saveDefault()
+void SimGui::AddressBook::saveDefault()
 {
    save("addrBook.cs", true);
 }
 
 // 0x535c94: writes the book as an addrbook.cs script (the variables $addrbook::nameN/addressN/favoriteN, then export) and makes the
 // console search path current again; only the favorites when onlyFavorites is set (name GUESS 0.4)
-void AddressBook::save(const char *file, bool onlyFavorites)
+void SimGui::AddressBook::save(const char *file, bool onlyFavorites)
 {
    Console->evaluate("deleteVariables(\"$addrbook::name*\");", true, 0, 0);
    Console->evaluate("deleteVariables(\"$addrbook::address*\");", true, 0, 0);
