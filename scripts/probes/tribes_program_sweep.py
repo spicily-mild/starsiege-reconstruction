@@ -3,14 +3,19 @@
 so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 for each compiled function by bytes
 (find_in_retail.search: fixups and call distances are wildcards). Question: how much Tribes game code is in retail under other names
 (SimGui::SmackerCtrl = FearGui::SmackerCtrl was found by chance)?
-usage (repo root): .venv/bin/python -I scripts/probes/tribes_program_sweep.py [-j 4] [--min 24] > LOG
+usage (repo root): .venv/bin/python -I scripts/probes/tribes_program_sweep.py [-j 4] [--min 24] [--darkstar] > LOG
+  --darkstar  every darkstar .cpp instead (not Tools/3DMax/obs/Unused; same-named files: the first wins), objects in work/cov/darkstar
   --fork DIR  compile with a third party's reconstructed game headers (scripts/probes/fork_headers_bc5.py: NOT Dynamix files, layouts are
               guesses) in place of tribes/program/inc; the first error of every failed file goes to work/cov/program_errs.txt
 Counts only functions of at least --min compiled bytes with at least 16 fixed (non-wildcard) bytes; "exact" = 100% of the fixed bytes at
 one retail address. A hit in a `matching` retail function is code already in the relink (shared inline or engine code); a hit in an
 `unstarted` function is new evidence. Near = 90% to under 100%, functions of 64 B and more (a sibling with small differences).
 Limits: a file that does not compile says nothing (first errors are listed); a changed class layout moves member offsets, so a true
-sibling can score under 90%. Result 2026-11-23: docs/PROGRESS_LOG.md thirty-fourth session, recon/notes/tribes_program_sweep_2026-11-23.log."""
+sibling can score under 90%. --darkstar (2026-11-28, one round): 369 files, 302 compiled, 3,865 functions searched; gate = the swapped
+files: 3,203 functions exact in `matching` code (m_random.cpp, swapped the same day, among them), none of a swapped file placed elsewhere;
+unstarted hits: toolPlugin and simVolumetric (both known) and one-function inline helpers; no new file. Its blind spot is the 67 files
+that do not compile: there makefile_holes.py --min 100 found ts_color (sqrtf) and m_qsort (__cdecl), both swapped the same day
+(recon/notes/tribes_darkstar_sweep_2026-11-28.log). Result 2026-11-23: docs/PROGRESS_LOG.md thirty-fourth session, recon/notes/tribes_program_sweep_2026-11-23.log."""
 import csv, os, re, sys, glob, collections, bisect
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,19 +32,32 @@ if FORK:      # a third party's reconstructed game headers (fork_headers_bc5.py)
         base = [q for q in _gi() if os.path.abspath(q) != os.path.abspath(c.TRIBES + '/program/inc')]
         return base + [os.path.abspath(FORK), c.TRIBES + '/darkstar/Dgfx/glide']
     c.glob_inc = _fork_inc
-srcs = sorted(glob.glob(c.TRIBES + '/program/code/*.cpp') + glob.glob(c.TRIBES + '/program/code/*.CPP'))
-tus = ['program/code/' + os.path.basename(s) for s in srcs]
-with ThreadPoolExecutor(J) as ex: objs = list(ex.map(lambda tu: c.compile_tu('program', c.SETS['base'], tu), tus))
+DARK = '--darkstar' in sys.argv     # 2026-11-28: the engine layer too (compile_coverage.py only compiled it; m_random.cpp sat unstarted
+                                  # under a class label until a lead found it by hand)
+if DARK:
+    tus, seen = [], set()
+    for dp, dn, fn in sorted(os.walk(c.TRIBES + '/darkstar')):
+        rel = os.path.relpath(dp, c.TRIBES + '/darkstar').split(os.sep)
+        if rel[0] in ('Tools', '3DMax') or 'obs' in rel or 'Unused' in rel or 'unused' in rel: dn[:] = []; continue
+        for f in sorted(fn):
+            if f.lower().endswith('.cpp') and f.lower() not in seen:
+                seen.add(f.lower()); tus.append(os.path.relpath(os.path.join(dp, f), c.TRIBES + '/darkstar'))
+    SETN = 'darkstar'
+else:
+    srcs = sorted(glob.glob(c.TRIBES + '/program/code/*.cpp') + glob.glob(c.TRIBES + '/program/code/*.CPP'))
+    tus = ['program/code/' + os.path.basename(s) for s in srcs]
+    SETN = 'program'
+with ThreadPoolExecutor(J) as ex: objs = list(ex.map(lambda tu: c.compile_tu(SETN, c.SETS['base'], tu), tus))
 errs = collections.Counter(); ok = []; errfile = []
 for tu, obj in zip(tus, objs):
     if obj: ok.append((tu, obj)); continue
-    lp = '%s/program/%s.log' % (c.WORK, os.path.basename(tu)[:-4])
+    lp = '%s/%s/%s.log' % (c.WORK, SETN, os.path.basename(tu)[:-4])
     log = open(lp, errors='replace').read() if os.path.exists(lp) else ''
     e = [l for l in log.splitlines() if l.startswith(('Error', 'Fatal'))]
     first = re.sub(r'^(Error|Fatal) (?:\S*[\\/])?(\S+ \d+: )', r'\2', e[0]) if e else 'no object, no error line'    # header line, then the message
     errs[first[:100]] += 1; errfile.append('%s\t%s' % (os.path.basename(tu), first[:160]))
-open(c.WORK + '/program_errs.txt', 'w').write('\n'.join(errfile) + '\n')
-print('tribes/program/code: %d files, compiled %d, failed %d' % (len(tus), len(ok), len(tus) - len(ok)))
+open(c.WORK + '/%s_errs.txt' % SETN, 'w').write('\n'.join(errfile) + '\n')
+print('tribes/%s: %d files, compiled %d, failed %d' % ('darkstar (one per base name)' if DARK else 'program/code', len(tus), len(ok), len(tus) - len(ok)))
 for k, n in errs.most_common(40 if FORK else 12): print('   %3d  %s' % (n, k))
 ms = sorted((int(r['addr'], 16), int(r['size']), r['status'], r['tu']) for r in csv.DictReader(open('tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
 starts = [m[0] for m in ms]

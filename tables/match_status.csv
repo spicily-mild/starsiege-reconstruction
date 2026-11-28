@@ -6783,7 +6783,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x55cc58,,?gap,220,matching,100.0,0,,integration-relink,0
 0x55cd34,,?gap,188,matching,100.0,0,,integration-relink,0
 0x55cdf0,,?gap,228,matching,100.0,0,,integration-relink,0
-0x55ced4,,?gap,84,unstarted,,0,,,0
+0x55ced4,,?gap,84,matching,100.0,0,,integration-relink,0
 0x55cf28,,?gap,40,matching,100.0,0,,integration-relink,0
 0x55cf50,,?gap,60,matching,100.0,0,,integration-relink,0
 0x55cf8c,,?gap,32,matching,100.0,0,,integration-relink,0
@@ -11332,12 +11332,12 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x623098,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,220,matching,100.0,0,,integration-relink,0
 0x623174,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,276,matching,100.0,0,,integration-relink,0
 0x623288,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,916,matching,100.0,0,,integration-relink,0
-0x62361c,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,52,unstarted,,0,,,0
-0x623650,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,104,unstarted,,0,,,0
-0x6236b8,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,252,unstarted,,0,,,0
-0x6237b4,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,144,unstarted,,0,,,0
-0x623844,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,180,unstarted,,0,,,0
-0x6238f8,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,44,unstarted,,0,,,0
+0x62361c,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,52,matching,100.0,0,,integration-relink,0
+0x623650,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,104,matching,100.0,0,,integration-relink,0
+0x6236b8,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,252,matching,100.0,0,,integration-relink,0
+0x6237b4,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,144,matching,100.0,0,,integration-relink,0
+0x623844,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,180,matching,100.0,0,,integration-relink,0
+0x6238f8,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,44,matching,100.0,0,,integration-relink,0
 0x623924,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,32,matching,100.0,0,,integration-relink,0
 0x623944,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,156,matching,100.0,0,,integration-relink,0
 0x6239e0,,class:TS::PartInstance+TS::PartInstance::BoundsObject::TS,7684,matching,100.0,0,,integration-relink,0

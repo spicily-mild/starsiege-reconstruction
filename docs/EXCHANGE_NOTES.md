@@ -640,3 +640,9 @@ without saying that a `--full` was needed.
   with the default PRIME 33655 (0x8377): globalRandom 0x71f464 (vehicles), 0x71fc9c (vehicle render images), 0x722294 (HUD head animation),
   0x722690 (vehicle icons), 0x720098 (beams), one in the damage file. So these sequences are the same on every start of the exe.
 - Our name `RandomGen` (a guess) is gone; addresses above are retail 1.000. Nothing is asked.
+
+## N-042 (2026-11-28) For all three (for the record): two more engine files placed in retail 1.000
+- ts_color.cpp at 0x62361c (TS::Inten16Xlat colour/intensity tables) and m_qsort.cpp at 0x55ced4 (qsort under a critical section;
+  retail passes its arguments in registers, not __cdecl) are the Tribes files; terrain grdMipMake.cpp sits at 0x5e3df0 with another
+  signature in 1.000. Our byte-search sweep now covers the engine (darkstar) files too: `scripts/probes/tribes_program_sweep.py --darkstar`.
+  Nothing is asked.

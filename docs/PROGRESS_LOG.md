@@ -5595,3 +5595,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   logf(2); differences_1999.csv). RandomGen renamed to Random in the code of 10 files (randomGen_p.h now only includes m_random.h;
   placeholder_names.csv row). First relink failed (the RandomGen externals no longer resolved), after the rename ALL CHECKS PASSED,
   883 files, 60.643% (+568 B). N-041.
+- 2026-11-28 (93rd), lead, on the owner's ask: the cheap check for small Tribes files hidden under class labels. tribes_program_sweep.py
+  got --darkstar (369 engine files, 302 compile, 3,865 functions searched by bytes): no new file among those that compile (toolPlugin,
+  simVolumetric known). The blind spot is the 67 that fail: makefile_holes.py --min 100 gave ts_color 0x62361c (labelled
+  class:TS::PartInstance; sqrtf -> sqrt, all EXACT, in) and m_qsort 0x55ced4 (no __cdecl as recon's m_qsort.h, 1/1 EXACT, in);
+  ts_template has no functions of its own; grdMipMake 0x5e3df0 differs in its signature (row in tribes_ranges.csv, not ported).
+  ALL CHECKS PASSED, 885 files, 60.674%. Log recon/notes/tribes_darkstar_sweep_2026-11-28.log. N-042.

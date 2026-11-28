@@ -560,6 +560,7 @@ recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/bitstream.cpp,bitstream.obj,0x55b7b8,0x55c710,0x6e928c,0x6e968c,3
 recon/core/code/crc16.cpp,crc16.obj,0x55c710,0x55c744,0x6e968c,0x6e988c,1
 recon/core/code/fileName.cpp,fileName.obj,0x55c744,0x55ced4,0x6e988c,0x6e98c4,1
+recon/core/code/m_qsort.cpp,m_qsort.obj,0x55ced4,0x55cf28,0x6e98c4,0x6e98c5,1
 recon/core/code/registry.cpp,registry.obj,0x55cf28,0x55d6dc,0x6e98c8,0x6e9928,3
 recon/core/code/RVecAlloc.cpp,RVecAlloc.obj,0x55d6dc,0x55d7c0,0x6e9928,0x6e992c,1
 recon/core/code/stringTable.cpp,stringTable.obj,0x55d7c0,0x55dbb0,,,2
@@ -733,6 +734,7 @@ recon/ts3/code/ts_shapeInst.cpp,ts_shapeInst.obj,0x61a31c,0x620a28,0x70093c,0x70
 recon/ts3/code/ts_partInstance.cpp,ts_partInstance.obj,0x620a28,0x622cfc,,,1
 recon/ts3/code/ts_transform.cpp,ts_transform.obj,0x622d98,0x622eb8,,,1
 recon/ts3/code/ts_plane.cpp,ts_plane.obj,0x622eb8,0x62361c,0x700ab0,0x700ab8,1
+recon/ts3/code/ts_color.cpp,ts_color.obj,0x62361c,0x623924,0x700ab8,0x700abd,1
 recon/ts3/code/ts_vertex.cpp,ts_vertex.obj,0x623924,0x6257e4,0x700ac0,0x7016c0,1
 recon/gfx/code/g_surfac.cpp,g_surfac.obj,0x6257e4,0x625a70,0x7016c0,0x701764,2
 recon/gfx/code/gdmanag.cpp,gdmanag.obj,0x625a70,0x625bec,0x701764,0x701794,2

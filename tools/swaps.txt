@@ -902,3 +902,5 @@ recon/program/code/esBeamRenderImage_p14.cpp 494040 6c7568 _BSS=720098
 recon/program/code/esBeamRenderImage_p18.cpp 492364
 recon/program/code/esBeamRenderImage_p19.cpp 4933c8
 recon/gfx/code/m_random.cpp 645878
+recon/ts3/code/ts_color.cpp 62361c 700ab8
+recon/core/code/m_qsort.cpp 55ced4 6e98c4
