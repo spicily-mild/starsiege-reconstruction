@@ -118,18 +118,7 @@ GUID gameGuid = { 0x8a20bbe1, 0xe610, 0x11cf, { 0xb2, 0xa9, 0x44, 0x45, 0x53, 0x
 // grants this file the one protected store retail makes (set->id = 0x271): a derived type with an inline static, no virtuals defined
 struct IdSetter : public SimObject { SimObject *setId(SimObjectId v) { id = v; return this; } };
 class RouterObj : public SimSet { public: virtual void slot25(); };   // GUESS: the object of id 3 (class unknown) has a virtual at slot 25
-struct CDInfo
-{
-   int  f0;           // 0x71d394
-   int  type;         // 0x71d398: 0 none, 1 first disc tag, 2 second disc tag
-   const char *path;  // 0x71d39c
-   const char *tag1;  // 0x71d3a0 (SimTagDictionary 0x200e8)
-   const char *tag2;  // 0x71d3a4 (0x200e9)
-   bool flag;         // 0x71d3a8
-   CDInfo() : f0(0), type(0), path(0) { type = 0; flag = false; f0 = 0; tag1 = 0; tag2 = 0; }
-   bool findCD(SimManager *mgr);
-   bool isDrive(unsigned mask);
-};
+#include "cdInfo_p.h"               // CDInfo (one declaration since 2026-11-28, W-045)
 CDInfo cdInfo;
 
 class ESMain : public GWMain

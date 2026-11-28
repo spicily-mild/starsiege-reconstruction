@@ -33,21 +33,7 @@
 extern void flushSearchPath(const char *path);   // 0x460e10 (name from inputConfigDelegate_p.h)
 extern Redbook *getRedbookObj();                 // 0x55aa48 (guiButton_p.h)
 
-// CDInfo: the same declaration as netStats_p.h:95 (and esMain.cpp, netStats.cpp). netStats_p.h cannot be included here: it pulls in
-// actionCoordinator.h, whose camera stand-ins clash with playerPacketStream_p.h's (workarounds.csv W-045: one shared CDInfo header wanted).
-struct CDInfo
-{
-   int  f0;           // 0x71d394: the disc wanted (0 none, 1, 2, 3 either; tags 0x200e4-0x200e6 by this value)
-   int  type;         // 0x71d398: 0 none, 1 first disc tag, 2 second disc tag
-   const char *path;  // 0x71d39c
-   const char *tag1;  // 0x71d3a0 (SimTagDictionary 0x200e8)
-   const char *tag2;  // 0x71d3a4 (0x200e9)
-   bool flag;         // 0x71d3a8 (set while onDeviceChange asks for the disc)
-   CDInfo() : f0(0), type(0), path(0) { type = 0; flag = false; f0 = 0; tag1 = 0; tag2 = 0; }
-   bool findCD(SimManager *mgr);
-   bool isDrive(unsigned mask);
-};
-extern CDInfo cdInfo;
+#include "cdInfo_p.h"               // CDInfo (one declaration since 2026-11-28, W-045)
 
 namespace SimGui
 {
