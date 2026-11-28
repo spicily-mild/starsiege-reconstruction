@@ -1,0 +1,152 @@
+darkstar sources: 428 (.cpp/.c/.asm, obs/Unused included); Tools 254 and 3DMax 10 files left out (separate programs)
+compiled 303, failed 87, asm 38; swapped 296
+
+NOT SWAPPED, by verdict (bytes searched / exact in matching / in unstarted; literals present of total; users of the strings; match_status labels of the file by status, bytes)
+== LEAD: 15 files
+  SimObjects/Code/toolPlugin.cpp               ok   bytes  14873/   587/13764  str 117/123 users {'unstarted': 101, 'outside': 1, 'matching': 4, 'functional': 2, 'rtti': '6/6 ToolPlugin,ToolPlugin::BaseBox,ToolPlugin::BrowseBox,ToolPlu', 'best60': labels {'unstarted': 13904, 'functional': 496}
+      unstarted hits: 0x5a088c 392B exact darkstar/SimObjects/Code/toolPlu 0x5a0a14 50B exact darkstar/SimObjects/Code/toolPlu 0x5a0a48 1231B exact darkstar/SimObjects/Code/toolPlu
+  common/Sim/Code/simVolumetric.cpp            ok   bytes  14497/  8624/  603  str   1/4   users {'outside': 1, 'rtti': '2/2 SimVolumetric,SimVolumetric::BoxRenderDmlImage', 'best60': '100.0% 0x65f5d4 185B ?gap'} labels {'unstarted': 3020, 'matching': 3444}
+      unstarted hits: 0x65f5d4 185B exact ?gap 0x65f690 83B exact darkstar/common/Sim/Code/simVolu 0x65f6e4 244B exact darkstar/common/Sim/Code/simVolu
+  Sim/code/simDynamicLight.cpp                 ok   bytes   2061/    29/   56  str   0/0   users {'best60': '100.0% 0x4add14 56B class:DropPod'} labels -
+      unstarted hits: 0x4add14 56B exact c:DropPod
+  Sim/code/simPing.cpp                         ok   bytes   1410/     0/   56  str   0/1   users {'best60': '100.0% 0x4add14 56B class:DropPod'} labels -
+      unstarted hits: 0x4add14 56B exact c:DropPod
+  Main/Code/MainCSDelegate.cpp                 ok   bytes    951/     0/    0  str   2/9   users {'unstarted': 2}                   labels -
+  Dgfx/code/gbase.cpp                          ok   bytes    830/    32/   35  str   4/6   users {'matching': 4}                    labels -
+      unstarted hits: 0x422fe0 35B exact c:PreLoadEvent
+  Window/Code/gwLog.cpp                        ok   bytes    740/     0/   43  str   1/2   users {}                                 labels -
+      unstarted hits: 0x40193c 43B exact c:ESMain
+  Dgfx/code/gSGLSfc.cpp                        ok   bytes    142/     0/   43  str   2/3   users {'unstarted': 1, 'matching': 3, 'rtti': '1/1 Surface'} labels -
+      unstarted hits: 0x40193c 43B exact c:ESMain
+  DNet/code/session.OLD.cpp                    FAIL bytes      0/     0/    0  str   0/0   users {'rtti': '1/1 Session'}            labels {'matching': 92}
+  DNet/code/tclient.cpp                        FAIL bytes      0/     0/    0  str   1/69  users {'matching': 2, 'unstarted': 1}    labels -
+  Dgfx/obs/code/gD3DSfc.cpp                    FAIL bytes      0/     0/    0  str   3/85  users {'unstarted': 3, 'matching': 4, 'rtti': '1/2 Surface'} labels -
+  Dgfx/obs/code/gD3DSfc2.cpp                   FAIL bytes      0/     0/    0  str   0/19  users {'rtti': '1/1 Surface'}            labels -
+  Dgfx/obs/code/gRSfc.cpp                      FAIL bytes      0/     0/    0  str   2/16  users {'unstarted': 1, 'matching': 3, 'rtti': '1/1 Surface'} labels {'matching': 480}
+  Main/gfxtest/polygonCtrl.cpp                 FAIL bytes      0/     0/    0  str   1/6   users {'unstarted': 6, 'matching': 8}    labels -
+  SimGui/code/simGuiBulletSimpleText.cpp       FAIL bytes      0/     0/    0  str   0/0   users {'rtti': '1/1 BulletSimpleText'}   labels -
+== MATCHED-STRINGS: 11 files
+  Terrain2/code/terrRender.cpp                 ok   bytes  27641/     0/    0  str   1/12  users {'matching': 1}                    labels -
+  Interior/code/itrportal.cpp                  ok   bytes  14356/    73/    0  str   0/21  users {}                                 labels -
+  Interior/code/itr3dmimport.cpp               ok   bytes   8984/     0/    0  str   1/27  users {'matching': 2}                    labels -
+  DNet/code/NullNet.cpp                        ok   bytes   1599/   273/    0  str   0/10  users {}                                 labels -
+  Main/Code/MainPlayerManager.cpp              ok   bytes   1553/    32/    0  str   0/4   users {'rtti': '2/3 PlayerAddEvent,PlayerRemoveEvent', 'best60': '85.7% 0x407488 56B class:SimCameraOrbitKilledBy'} labels -
+  SimObjects/Code/preferencePlugin.cpp         ok   bytes   1485/   188/    0  str   0/18  users {'best60': '100.0% 0x5a063c 188B darkstar/SimObjects/Code/too'} labels -
+  Main/Code/main.cpp                           ok   bytes   1116/     0/    0  str   1/6   users {'matching': 1}                    labels -
+  Dgfx/code/gSGLFn.cpp                         ok   bytes    868/   226/    0  str   0/2   users {}                                 labels -
+  Window/Code/GWComboBox.cpp                   ok   bytes    362/     0/    0  str   1/2   users {'matching': 7}                    labels -
+  SimObjects/Code/cdPlayerPlugin.cpp           ok   bytes    134/    40/    0  str   0/3   users {}                                 labels -
+  Sim/code/simConsole.cpp                      FAIL bytes      0/     0/    0  str   5/38  users {'matching': 8, 'rtti': '3/5 CMDConsole,CMDConsumer,ResourceTypeConsoleScript'} labels -
+== ABSENT?: 68 files
+  Interior/code/itrbasiclighting.cpp           ok   bytes  22905/     0/    0  str   0/27  users {}                                 labels -
+  Terrain2/code/terrData.cpp                   ok   bytes   6811/     0/    0  str   0/0   users {}                                 labels -
+  Sim/code/SimDynamicDataPlugin.cpp            ok   bytes   5869/     0/    0  str   0/40  users {}                                 labels -
+  DNet/code/commcode.cpp                       ok   bytes   5238/     0/    0  str   0/70  users {}                                 labels -
+  Interior/code/itrbsp.cpp                     ok   bytes   4982/     0/    0  str   0/15  users {}                                 labels -
+  Interior/code/itrShapeEdit.cpp               ok   bytes   4660/     0/    0  str   0/1   users {}                                 labels -
+  Sim/code/simPersman.cpp                      ok   bytes   4423/     0/    0  str   0/7   users {}                                 labels -
+  Interior/code/itrlight.cpp                   ok   bytes   4360/     0/    0  str   1/26  users {}                                 labels -
+  Interior/code/itrmatrix.cpp                  ok   bytes   3081/     0/    0  str   0/0   users {}                                 labels -
+  common/Sim/Code/esfTrail.cpp                 ok   bytes   3057/     0/    0  str   0/0   users {}                                 labels {'matching': 88}
+  Ml/Code/quat_test.cpp                        ok   bytes   2639/     0/    0  str   0/17  users {}                                 labels -
+  Sim/code/simPrefs.cpp                        ok   bytes   2313/     0/    0  str   0/0   users {}                                 labels -
+  Interior/code/zedSParse.cpp                  ok   bytes   2190/     0/    0  str   0/14  users {}                                 labels {'matching': 312}
+  SimObjects/Code/simMoveobj.cpp               ok   bytes   1929/     0/    0  str   0/0   users {}                                 labels -
+  Ml/Code/fpu_test.cpp                         ok   bytes   1771/     0/    0  str   0/13  users {}                                 labels -
+  Dgfx/code/gOGLTCache.cpp                     ok   bytes   1703/     0/    0  str   0/5   users {}                                 labels -
+  Interior/code/itrbuild.cpp                   ok   bytes   1624/     0/    0  str   0/12  users {}                                 labels -
+  Interior/code/zedPersLight.cpp               ok   bytes   1457/     0/    0  str   0/0   users {}                                 labels -
+  SimObjects/Code/cdPlayerDlg.cpp              ok   bytes   1241/     0/    0  str   0/3   users {}                                 labels -
+  Dgfx/code/palMap.cpp                         ok   bytes   1093/     0/    0  str   0/0   users {}                                 labels -
+  Landscape/code/LSTerrainStamp.cpp            ok   bytes    994/     0/    0  str   0/0   users {}                                 labels -
+  Terrain2/code/gridToTerr.cpp                 ok   bytes    860/     0/    0  str   0/1   users {}                                 labels -
+  DNet/code/servcmd.cpp                        ok   bytes    633/     0/    0  str   0/12  users {}                                 labels -
+  Terrain/Code/grdMipMake.cpp                  ok   bytes    534/     0/    0  str   0/2   users {}                                 labels -
+  Dgfx/code/c_draw.cpp                         ok   bytes    479/     0/    0  str   0/0   users {}                                 labels -
+  Window/Code/gwButtonProxy.cpp                ok   bytes    476/     0/    0  str   0/6   users {}                                 labels -
+  Dgfx/code/g_sub.cpp                          ok   bytes    401/     0/    0  str   0/12  users {}                                 labels -
+  SimObjects/Code/move.cpp                     ok   bytes    384/     0/    0  str   0/0   users {}                                 labels -
+  console/code/test.cpp                        ok   bytes    332/     0/    0  str   0/1   users {}                                 labels -
+  common/AI/Code/BW.CPP                        ok   bytes    310/     0/    0  str   0/1   users {}                                 labels -
+  Window/Code/gwListBoxProxy.cpp               ok   bytes    286/     0/    0  str   0/0   users {}                                 labels -
+  Ml/Code/m_reduce.cpp                         ok   bytes    124/     0/    0  str   0/0   users {}                                 labels -
+  Window/Code/gwControlProxy.cpp               ok   bytes    122/     0/    0  str   0/4   users {}                                 labels -
+  DNet/code/TAPINet.cpp                        FAIL bytes      0/     0/    0  str   1/17  users {}                                 labels -
+  DNet/code/commthrd.cpp                       FAIL bytes      0/     0/    0  str   0/44  users {}                                 labels -
+  DNet/code/crcmodel.c                         FAIL bytes      0/     0/    0  str   0/2   users {}                                 labels -
+  DNet/code/crctable.c                         FAIL bytes      0/     0/    0  str   0/36  users {}                                 labels -
+  DNet/code/crctest.c                          FAIL bytes      0/     0/    0  str   0/3   users {}                                 labels -
+  DNet/code/tapicode.cpp                       FAIL bytes      0/     0/    0  str   0/154 users {}                                 labels -
+  DNet/code/tserver.cpp                        FAIL bytes      0/     0/    0  str   0/8   users {}                                 labels -
+  Dgfx/code/ddrawerr.cpp                       ok   bytes      0/     0/    0  str   0/89  users {}                                 labels -
+  Dgfx/obs/code/gD3DDev.cpp                    FAIL bytes      0/     0/    0  str   0/4   users {}                                 labels -
+  Dgfx/obs/code/gD3DFn.cpp                     FAIL bytes      0/     0/    0  str   0/22  users {}                                 labels -
+  Dgfx/obs/code/gD3DHCache.cpp                 FAIL bytes      0/     0/    0  str   0/11  users {}                                 labels -
+  Dgfx/obs/code/gD3DPQueue.cpp                 FAIL bytes      0/     0/    0  str   0/10  users {}                                 labels -
+  Dgfx/obs/code/gD3DTxCache.cpp                FAIL bytes      0/     0/    0  str   0/40  users {}                                 labels -
+  Dgfx/obs/code/gD3DTxMng.cpp                  FAIL bytes      0/     0/    0  str   0/15  users {}                                 labels -
+  Dgfx/obs/code/gD3DTxTrans.cpp                FAIL bytes      0/     0/    0  str   0/5   users {}                                 labels -
+  Dgfx/obs/code/gRDevice.cpp                   FAIL bytes      0/     0/    0  str   0/19  users {}                                 labels -
+  Dgfx/obs/code/gRFn.cpp                       FAIL bytes      0/     0/    0  str   0/8   users {}                                 labels -
+  Dgfx/obs/code/gRTxCache.cpp                  FAIL bytes      0/     0/    0  str   0/26  users {}                                 labels -
+  Dgfx/obs/code/grDSpans.cpp                   FAIL bytes      0/     0/    0  str   0/1   users {}                                 labels -
+  Dgfx/obs/code/renditionProxy.cpp             FAIL bytes      0/     0/    0  str   0/98  users {}                                 labels -
+  Interior/code/itrDynamicLight.cpp            FAIL bytes      0/     0/    0  str   0/1   users {}                                 labels -
+  Interior/code/itrcache.cpp                   FAIL bytes      0/     0/    0  str   0/2   users {}                                 labels -
+  Interior/code/itrradiositylighting.cpp       FAIL bytes      0/     0/    0  str   0/15  users {}                                 labels -
+  Interior/code/itrtsimport.cpp                FAIL bytes      0/     0/    0  str   0/7   users {}                                 labels -
+  Landscape/code/LSStampInst.cpp               FAIL bytes      0/     0/    0  str   0/4   users {}                                 labels -
+  Main/Code/MainPlayer.cpp                     FAIL bytes      0/     0/    0  str   0/2   users {}                                 labels -
+  Main/gfxtest/testCtrl.cpp                    FAIL bytes      0/     0/    0  str   0/1   users {}                                 labels -
+  Main/gfxtest/testDLightPlugin.cpp            FAIL bytes      0/     0/    0  str   0/10  users {}                                 labels -
+  Ml/Code/m_muld.cpp                           FAIL bytes      0/     0/    0  str   0/1   users {}                                 labels -
+  Sim/code/genericActions.cpp                  ok   bytes      0/     0/    0  str  16/21  users {'outside': 16}                    labels -
+  Sim/code/simTSViewport.cpp                   FAIL bytes      0/     0/    0  str   0/3   users {}                                 labels -
+  SimObjects/Code/mapViewPlugin.cpp            FAIL bytes      0/     0/    0  str   0/7   users {}                                 labels -
+  SimObjects/Code/simMapCanvas.cpp             FAIL bytes      0/     0/    0  str   0/5   users {}                                 labels -
+  Window/Code/example.cpp                      FAIL bytes      0/     0/    0  str   1/9   users {}                                 labels -
+  Window/Code/whello.cpp                       FAIL bytes      0/     0/    0  str   1/6   users {}                                 labels -
+== NO-EVIDENCE: 24 files
+  Core/code/CORE.CPP                           ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Dgfx/code/fn_table.cpp                       ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Dgfx/code/gSGLDev.cpp                        FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Dgfx/code/g_contxt.asm                       asm  bytes      0/     0/    0  str   0/0   users {'scan': 'not in asm_scan_retail.csv'} labels -
+  Dgfx/code/g_fontedit.cpp                     FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Dgfx/code/g_rect.cpp                         FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Dgfx/obs/code/grSpan.asm                     asm  bytes      0/     0/    0  str   0/0   users {'scan': 'not in asm_scan_retail.csv'} labels -
+  Landscape/code/LS_Test.cpp                   ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Main/Code/StartDelegate.cpp                  FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Main/gfxtest/rerenderCtrl.cpp                FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Main/gfxtest/tickGrab.asm                    asm  bytes      0/     0/    0  str   0/0   users {'scan': 'not in asm_scan_retail.csv'} labels -
+  Ml/Code/m_mat.cpp                            FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Ml/Code/template.cpp                         ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Sim/code/netTemplates.cpp                    ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Sim/code/pch.cpp                             ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Sim/code/simCamera.cpp                       FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Sim/code/simTemplates.cpp                    ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  SimGui/code/simGuiBulletTextWrap.cpp         FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  SimObjects/Code/pch.cpp                      ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  SimObjects/Code/simObjectTemplates.cpp       ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Terrain/Code/grdTemplate.cpp                 ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Ts3/code/ts_template.cpp                     ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Window/Code/gwEditProxy.cpp                  ok   bytes      0/     0/    0  str   0/0   users {}                                 labels -
+  Window/Code/pch.cpp                          FAIL bytes      0/     0/    0  str   0/0   users {}                                 labels -
+== ASM-SCAN: 14 files
+  Core/code/types.asm                          asm  bytes      0/     0/    0  str   0/0   users {'scan': '_DATA 20 B 1 hits '}     labels -
+  Dgfx/code/c_raster.asm                       asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 1796 B 0 hits '}   labels -
+  Dgfx/code/g_timer.asm                        asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 64 B 1 hits '}     labels {'matching': 64}
+  Dgfx/code/p_rastn.asm                        asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 9433 B 0 hits ; _DATA 28 B 0 hits '} labels -
+  Dgfx/code/r_raster.asm                       asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 207 B 0 hits '}    labels -
+  Dgfx/code/rn_filln.asm                       asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 1030 B 0 hits '}   labels -
+  Ml/Code/m_atan.asm                           asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 148 B 0 hits ; _DATA 513 B 0 hits '} labels -
+  Ml/Code/m_atrig.asm                          asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 59 B 0 hits ; _DATA 1922 B 0 hits '} labels -
+  Ml/Code/m_bscan.asm                          asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 38 B 0 hits '}     labels -
+  Ml/Code/m_div.asm                            asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 27 B 0 hits '}     labels -
+  Ml/Code/m_fix.asm                            asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 120 B 0 hits '}    labels -
+  Ml/Code/m_log.asm                            asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 33 B 0 hits '}     labels -
+  Ml/Code/m_map.asm                            asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 59 B 0 hits '}     labels -
+  Ml/Code/m_mul.asm                            asm  bytes      0/     0/    0  str   0/0   users {'scan': '_TEXT 22 B 0 hits '}     labels -
+== VIA-OTHER: 0 files
+   
+
+GATE: 296 swapped files through the same evidence: {'LEAD': 28, 'VIA-OTHER': 206, 'ABSENT?': 3, 'MATCHED-STRINGS': 34, 'ASM-SCAN': 21, 'NO-EVIDENCE': 4}; ABSENT?/NO-EVIDENCE among the compiled-or-failed: 7, of them 1 that compile ['m_qsort.cpp(FAIL)', 'gOGLFn.cpp(FAIL)', 'glidetx.cpp(FAIL)', 'm_random.cpp(FAIL)', 'm_random.cpp(FAIL)', 'ts_color.cpp(FAIL)', 'commonPersTags.cpp(ok)']

@@ -1,0 +1,62 @@
+  63040 B  class:Vehicle+VehicleCollisionImage                        program/code/vehicle.cpp x41 [swapped]
+  28868 B  class:Redbook                                              darkstar/SimObjects/Code/redbook.cpp x23 [swapped]
+  28780 B  class:Tank                                                 program/code/tank.cpp x12 [swapped]
+  23904 B  class:Projectile                                           program/code/projectile.cpp x45 [swapped]
+  19204 B  class:Vehicle                                              program/code/vehicle.cpp x41 [swapped]
+  14288 B  class:Turret+HercPlugin                                    program/code/turret.cpp x53 [swapped]
+  11324 B  class:StaticShape                                          program/code/staticBase.cpp x8
+   6812 B  class:ESNavMarker+Footprints+Footprints::Image             program/code/snowfall.cpp x4 [swapped]
+   6660 B  class:PlayerManager                                        program/code/PlayerManager.cpp x38 [swapped]
+   5988 B  class:Vehicle+Vehicle::OrderFormation+Vehicle::OrderGuard+ program/code/vehicle.cpp x164 [swapped]
+   4696 B  class:ShellOpenPlugin                                      darkstar/SimObjects/Code/shellOpenPlugin.cpp x2 [swapped]
+   4076 B  class:InputConfig::Plugin                                  darkstar/SimGui/code/simGuiPlugin.cpp x4 [swapped]
+   3696 B  class:TS::ResourceTypeTSMaterialList+PointArray            darkstar/Ts3/code/ts_PointArray.cpp x16 [swapped]
+   3012 B  class:Net::CSDelegate                                      darkstar/Sim/code/netCSDelegate.cpp x37 [swapped]
+   2944 B  class:SimGui::HudManager                                   program/code/HudManager.cpp x12 [swapped]
+   2812 B  class:SimGui::Delegate                                     darkstar/SimGui/code/simGuiDelegate.cpp x7 [swapped]
+   1972 B  class:Database+DatabasePlugin                              darkstar/SimObjects/Code/simdebris.cpp x10 [swapped]; program/code/debris.cpp x10; darkstar/SimObjects/Code/simExplosionCloud.cpp x9 [swapped]
+   1848 B  class:Surface+Glide::Surface                               darkstar/Dgfx/obs/code/gRSfc.cpp x70; darkstar/Dgfx/obs/code/gD3DSfc.cpp x50; darkstar/Dgfx/obs/code/gD3DSfc2.cpp x44
+   1736 B  class:SimEvent                                             darkstar/Sim/code/simBase.cpp x3 [swapped]; darkstar/Sim/code/netEventManager.cpp x1 [swapped]
+   1732 B  class:Turret                                               program/code/turret.cpp x53 [swapped]
+   1512 B  class:SimNetObject                                         darkstar/Sim/code/simNetObject.cpp x15 [swapped]
+   1488 B  class:SimTerrain::RenderImage+TS::RenderItem               program/code/shapebase.cpp x3; darkstar/common/Sim/Code/simInteriorShape.cpp x2 [swapped]; darkstar/SimObjects/Code/simInterior.cpp x1 [swapped]
+   1380 B  class:SimGui::OptionsDelegate+SimGui::OptionsDelegate::Sim program/code/dlgOptions.cpp x13
+   1284 B  class:SimDamageEvent                                       darkstar/common/Sim/Code/simDamageEv.cpp x2 [swapped]
+   1100 B  class:SimDropPoint                                         darkstar/common/Sim/Code/simDropPoint.cpp x2 [swapped]
+   1084 B  class:SimGui::MainMenuDelegate                             program/code/dlgMainMenu.cpp x1
+    996 B  class:SimGui::BulletSimpleText                             darkstar/SimGui/code/simGuiBulletSimpleText.cpp x12
+    960 B  class:GWTreeView                                           darkstar/Window/Code/GWTreeView.cpp x42 [swapped]
+    776 B  class:ToolPlugin::ListBox                                  darkstar/SimObjects/Code/toolPlugin.cpp x3
+    768 B  class:Snowfall                                             program/code/snowfall.cpp x19 [swapped]
+    648 B  class:SimObject                                            darkstar/Sim/code/simBase.cpp x29 [swapped]
+    544 B  class:SimExplosionCloud                                    darkstar/SimObjects/Code/simExplosionCloud.cpp x18 [swapped]
+    472 B  class:SimGui::ArrayCtrl                                    darkstar/SimGui/code/simGuiArrayCtrl.cpp x20 [swapped]
+    436 B  class:GWWindow                                             darkstar/Window/Code/gwBase.cpp x157 [swapped]
+    428 B  class:Net::PacketStreamClient                              darkstar/Sim/code/netPacketStream.cpp x3 [swapped]
+    424 B  class:MissionEditor::SelectionSet                          darkstar/SimObjects/Code/MissionSelect.cpp x21 [swapped]; program/code/FearMissionEditor.cpp x7
+    372 B  class:SimGui::ScrollContentCtrl+SimGui::ScrollCtrl         darkstar/SimGui/code/simGuiScrollCtrl.cpp x39 [swapped]
+    336 B  class:SimGui::SmackerCtrl                                  program/code/fearGuiSmacker.cpp x21 [swapped]
+    288 B  class:fxRenderImage                                        darkstar/SimObjects/Code/fxRenderImage.cpp x14 [swapped]
+    288 B  class:SimGui::PaletteCtrl                                  darkstar/SimGui/code/simGuiPaletteCtrl.cpp x7 [swapped]
+    264 B  class:SimMarker                                            darkstar/common/Sim/Code/simMarker.cpp x23 [swapped]
+    256 B  class:SimGui::ScrollCtrl+SimGui::MatrixCtrl                darkstar/SimGui/code/simGuiScrollCtrl.cpp x34 [swapped]; darkstar/SimGui/code/SimGuiMatrixCtrl.cpp x7 [swapped]
+    252 B  class:IRCPlugin                                            darkstar/common/Sim/Code/ircPlugin.cpp x2 [swapped]
+    228 B  class:SimGui::Control                                      darkstar/SimGui/code/simGuiCtrl.cpp x65 [swapped]
+    188 B  class:SimDebrisCloud::Database                             darkstar/SimObjects/Code/simdebris.cpp x10 [swapped]; program/code/debris.cpp x10; darkstar/SimObjects/Code/simExplosionCloud.cpp x9 [swapped]
+    184 B  class:SimGui::SimpleText                                   darkstar/SimGui/code/simGuiSimpleText.cpp x14 [swapped]
+    156 B  class:TS::PartInstance+TS::PartInstance::BoundsObject::TS  darkstar/Ts3/code/ts_partInstance.cpp x21 [swapped]
+    156 B  class:GFXGlideDevice+GFXDevice                             darkstar/Dgfx/code/gglidedev.cpp x15 [swapped]; darkstar/Dgfx/code/gdevice.cpp x7 [swapped]
+    152 B  class:ToolPlugin::Edit2Box                                 darkstar/SimObjects/Code/toolPlugin.cpp x2
+    152 B  class:ToolPlugin::BrowseBox                                darkstar/SimObjects/Code/toolPlugin.cpp x1
+    152 B  class:SimExplosionCloud::Database                          darkstar/SimObjects/Code/simdebris.cpp x10 [swapped]; program/code/debris.cpp x10; darkstar/SimObjects/Code/simExplosionCloud.cpp x9 [swapped]
+    148 B  class:ToolPlugin::BaseBox                                  darkstar/SimObjects/Code/toolPlugin.cpp x3
+    124 B  class:ESFPlugin                                            darkstar/common/Sim/Code/esfPlugin.cpp x2 [swapped]
+    112 B  class:PlayerReadyEvent+PlayerRemoveEvent+PlayerAddEvent+Pl darkstar/Main/Code/MainPlayerManager.cpp x8; program/code/PlayerManager.cpp x8 [swapped]
+     84 B  class:SimGui::BitmapBox                                    darkstar/SimGui/code/simGuiBitmapBox.cpp x8 [swapped]
+     72 B  class:SimGui::ScrollCtrl                                   darkstar/SimGui/code/simGuiScrollCtrl.cpp x34 [swapped]
+     40 B  class:SimCollisionTerrImage                                darkstar/Sim/code/simCollisionImages.cpp x2 [swapped]
+     40 B  class:GWEditBox                                            darkstar/Window/Code/gwEditBox.cpp x4 [swapped]
+     28 B  class:Snowfall::Image                                      program/code/snowfall.cpp x4 [swapped]
+     28 B  class:MissionEditor::RenderImage                           program/code/shapebase.cpp x3; darkstar/common/Sim/Code/simInteriorShape.cpp x2 [swapped]; darkstar/SimObjects/Code/simInterior.cpp x1 [swapped]
+      4 B  class:Glide::Surface                                       darkstar/Dgfx/obs/code/gRSfc.cpp x35; darkstar/Dgfx/obs/code/gD3DSfc.cpp x25; darkstar/Dgfx/obs/code/gD3DSfc2.cpp x22
+labels with unstarted code checked: 663, with a Tribes definer: 61; labels of fully matched code with a Tribes definer (same name, maybe another class): 169
