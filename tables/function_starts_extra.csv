@@ -357,6 +357,7 @@ addr,kind,confidence,evidence
 0x490378,call_target,0.9,call at 0x41b135
 0x490564,call_target,0.9,call at 0x435da3
 0x490884,call_target,0.9,call at 0x44dc8a
+0x4909f8,recon_reported,0.8,"render of vtable 0x6c7664 slot 1; PointArray::reset 0x60e320 and inline addPoint x4, drawPoly 0x60eec8 x2 with index lists 0x6c7538/0x6c7550"
 0x491394,call_target,0.9,call at 0x4936ab
 0x491d64,call_target,0.9,call at 0x491c97
 0x49234c,call_target,0.9,call at 0x4923d9
@@ -1511,4 +1512,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x4909f8,recon_reported,0.8,"render of vtable 0x6c7664 slot 1; PointArray::reset 0x60e320 and inline addPoint x4, drawPoly 0x60eec8 x2 with index lists 0x6c7538/0x6c7550"

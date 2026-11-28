@@ -5574,3 +5574,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Same day (lead after beam6): esBeamRenderImage_p13 in (ESBeam ctors/dtor): retail's ctors call the Vector<unsigned int> copy 0x447160,
   so ESBeam::vec is Vector<unsigned int> (UInt32 mangles as unsigned long); 4 communal pins. ALL CHECKS PASSED, 879 files, 60.495%.
   Finding: a call into a byte-identical communal copy names the template argument (which copy the linker took = which type was used).
+- beam7 2026-11-28: step 0x492364 exact (p18, 880 files gate passes); query 0x4933c8 partial draft p19; fe4/i2c/sub_491d64 arg are floats; p14 not
+  worked

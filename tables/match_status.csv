@@ -2210,7 +2210,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4916c0,,class:ESBeamRenderImage+ESBeam,1700,matching,100.0,0,,integration-relink,0
 0x491d64,,class:ESBeamRenderImage+ESBeam,1512,unstarted,,0,,,0
 0x49234c,,class:ESBeamRenderImage+ESBeam,24,matching,100.0,0,,integration-relink,0
-0x492364,,class:ESBeamRenderImage+ESBeam,1632,unstarted,,0,,,0
+0x492364,,class:ESBeamRenderImage+ESBeam,1632,matching,100.0,0,,integration-relink,0
 0x4929c4,,class:ESBeamRenderImage+ESBeam,264,matching,100.0,0,,integration-relink,0
 0x492acc,,class:ESBeamRenderImage+ESBeam,296,matching,100.0,0,,integration-relink,0
 0x492bf4,,class:ESBeamRenderImage+ESBeam,260,matching,100.0,0,,integration-relink,0
