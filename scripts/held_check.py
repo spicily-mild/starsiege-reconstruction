@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 r"""Held or new? Every file of a zip, a folder or one file against every sha256 this project has recorded.
 
-usage: python3 -I scripts/held_check.py PATH... [--all] [--disk DIR]... [--csv OUT]      (repo root)
+usage: python3 -I scripts/held_check.py PATH... [--all] [--disk DIR]... [--not-table NAME]... [--csv OUT]      (repo root)
   PATH    a .zip (read in place: nothing is unpacked or run), a folder (walked) or one file
   --all   list every NEW file that is not a program too (default: the 15 largest per input, and the count of the rest)
   --disk  also compare with the files under DIR on disk (same size first, then sha256): finds a held file that is in no table
   --csv   one row per file: input, member, size, sha256, kind, held, where
+  --not-table NAME  leave tables/NAME out of the known hashes (the table just written FROM this input would call it all held)
+  A --disk folder never matches files under an input PATH (2026-11-28: --disk data held the input folder itself, so every
+  member was HELD by itself; and the new tables/starsiege_complete_members.csv did the same through the tables). Both are
+  printed as left out.
 
 Why (2026-11-25): two wrong notes in one hour about one zip. "No game exe in it" was read from a listing cut at 12 programs;
 "RemapArt.exe is new" from a look in two of the tables that hold hashes. So this tool
@@ -17,6 +21,9 @@ An absence claim ("no exe", "not held", "new to us") is written down only from t
 
 Gate (known truth: byte compares made by hand on 2026-11-25): SSPDEV26-29.zip has 17 programs; RemapArt.exe, Starsiege.exe,
 Starsiege_4GB.exe and TexTable.exe are held, mem.dll (862,720 B) is new. Score: see the line "Measured" below.
+Round 2 (2026-11-28, A-013, the owner: "You should have all the binaries"): Starsiege Complete (957 files) with --disk over all six
+project roots and --not-table starsiege_complete_members.csv must give the hand count of that day (a walk of every root that skips
+the extract): 893 HELD, 64 NEW, 16 of 17 programs HELD (mem.dll through inbox_extract/nested/018), Uninstall.exe NEW. Measured 2026-11-28: exactly that (893 / 64, 16 of 17, mem.dll HELD on disk, Uninstall.exe NEW).
 Measured 2026-11-25, round 1: 17 of 17 programs listed, 4 of 4 held ones HELD, mem.dll NEW (6 s for 1.7 GB). It also showed three
 programs the two-table look had called new (dinput.dll, dxwrapper.dll, sshashtextures.exe) as HELD through build_provenance.csv.
 """
@@ -27,12 +34,12 @@ PROG_EXT = {'exe', 'dll', 'ovl', 'ocx', 'sys', 'vxd', 'scr', 'dlo', 'dle', 'drv'
 ARCH_EXT = {'zip', '7z', 'rar', 'cab', 'iso', 'bin', 'cue', 'img', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'z', 'lzh', 'arj'}
 
 
-def known_hashes():
+def known_hashes(skip=()):
     """{sha256: (table, path)} from every table with a sha256 column; the list of (table, count) read"""
     known, read = {}, []
     files = sorted(glob.glob(ROOT + '/tables/*.csv')) + [ROOT + '/data/holdings_index.csv']
     for f in files:
-        if not os.path.exists(f):
+        if not os.path.exists(f) or os.path.basename(f) in skip:
             continue
         try:
             rd = csv.DictReader(open(f, newline='', encoding='utf-8', errors='replace'))
@@ -96,22 +103,29 @@ def main(argv):
         print(__doc__)
         return 1
     show_all = '--all' in argv
-    disks, paths, out_csv, i = [], [], None, 0
+    disks, paths, out_csv, i, skip = [], [], None, 0, []
     while i < len(argv):
         a = argv[i]
         if a == '--disk':
             disks.append(argv[i + 1]); i += 1
+        elif a == '--not-table':
+            skip.append(argv[i + 1]); i += 1
         elif a == '--csv':
             out_csv = argv[i + 1]; i += 1
         elif a != '--all':
             paths.append(a)
         i += 1
-    known, read = known_hashes()
+    known, read = known_hashes(skip)
+    if skip:
+        print('tables left out (--not-table): ' + ', '.join(skip))
+    inputs = [os.path.abspath(x) for x in paths]
     print('hashes known: %d from %d tables: %s' % (len(known), len(read), ', '.join('%s %d' % t for t in read)))
     by_size = {}
     for d in disks:
         n = 0
-        for dd, _, fs in os.walk(d):
+        for dd, ds, fs in os.walk(d):
+            if any(os.path.abspath(dd) == x or os.path.abspath(dd).startswith(x + os.sep) for x in inputs):
+                print('disk: %s: left out (an input): %s' % (d, dd)); ds[:] = []; continue
             for f in fs:
                 p = os.path.join(dd, f)
                 if os.path.isfile(p) and not os.path.islink(p):

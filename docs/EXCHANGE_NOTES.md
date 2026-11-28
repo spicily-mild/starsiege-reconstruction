@@ -560,9 +560,11 @@ Read here (retail 1.000 disassembly; Nova = PlagueDog's memstar source in `data/
   against our copy (our `mem.dll` says "Beta 0.5"). A run would decide: type `Nova::unpatchBayesEditor();` in the console after
   loading CA4, then kill a turret.
 
-## N-035 (2026-11-28) For all three: "Starsiege Complete" read (A-013): no GL wrapper, a third mem.dll
+## N-035 (2026-11-28) For all three: "Starsiege Complete" read (A-013): no GL wrapper, no new program
 Snow's pre-patched community install (archive.org item `starsiege-complete`, 548,891,399 B) read with cicdec: 957 of 957 members, tables
 `starsiege_complete_members.csv` and `starsiege_complete_vol_members.tsv` (157 volumes, 10,405 members) in our drop. For R-062/R-063: it ships
-**no opengl32.dll, glide2x.dll or other graphics wrapper**; the game exe is the plain 1.004 build of 13 Aug 1999. Its `mem.dll` (Memstar,
-299,008 B, sha256 1026ac0e0883..., PE date 6 Jan 2012) is held by no project before: a third version beside the 877,056 B and 361,984 B ones,
-with its own GL helper strings (`OpenGL is %s`, GLEX_DRAW, GLEX_SCALED...); `tables/memstar_sites_retail.csv` was not built from it.
+**no opengl32.dll, glide2x.dll or other graphics wrapper**; the game exe is the plain 1.004 build of 13 Aug 1999. Every program in it is
+already held except Clickteam's Uninstall.exe; its `mem.dll` (Memstar, 299,008 B, sha256 1026ac0e0883..., PE date 6 Jan 2012) is the one in
+the inbox's "Newest C&D Menu 2-20-2013" folder (the first version of this note called it new: corrected). 64 of 957 members are held nowhere
+else, mostly the 34 music mp3s, intro.smk, the Compendium PDF and 9 .cs. Tool: `held_check.py` now leaves the input out of a `--disk` walk
+and takes `--not-table` (both had made a self-match possible).

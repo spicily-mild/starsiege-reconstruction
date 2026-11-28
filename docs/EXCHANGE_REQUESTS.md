@@ -147,12 +147,14 @@ before the read) with cicdec 3.0.1 as for A-008 (the owner's OK for this reader)
 `tables/starsiege_complete_members.csv` (member, size, sha256: 347 .bmp, 158 .vol, 138 .cs, 105 .smk, 75 .mis, 37 .fvh, 34 .mp3, 14 .rec, 13 .exe)
 and `tables/starsiege_complete_vol_members.tsv` (your vol_members columns, made by our `vol_hash.py`: 157 volumes, 10,405 members, 192 .cs, all read)
 are in our drop. **No wrapper: it carries no opengl32.dll, glide2x.dll or other graphics DLL** (R-063); its DLLs are mem.dll, patchw32.dll,
-refresh.dll and smackw32.dll. Starsiege.exe (3,615,232 B, sha256 a77e83e2...) is the unmodified 1.004 build of 13 Aug 1999 (the Action Pack
-exe, held), not the CD exe. **New to us: its mem.dll** (Memstar, 299,008 B, sha256 1026ac0e..., PE date 6 Jan 2012; imports only KERNEL32,
-USER32, GDI32; strings name zlib 1.2.3 and its own GL helpers, "OpenGL is %s", GLEX_DRAW...): a third mem.dll beside the 877,056 B one
-(DynamixStarsiege) and the lab's 361,984 B one. Uninstall.exe is Clickteam's. 712 of the 941 distinct member hashes are already held
-(holdings, evidence builds or Nightfall v1.1); the 230 others are 74 .vol (sound and mission volumes), 73 .mis, 34 .mp3, 17 .cs, 9 .bat and a
-few images; 10,161 of the 10,405 volume members also lie in the Nightfall volumes. The wanted-list search and the catalogue rows are yours, as
+refresh.dll and smackw32.dll. **Every program in it is already held by the four projects except Clickteam's own Uninstall.exe** (held_check.py
+over all six project roots, 16 of 17 programs): Starsiege.exe (3,615,232 B, sha256 a77e83e2...) is the unmodified 1.004 build of 13 Aug 1999
+(the Action Pack exe), not the CD exe; mem.dll (Memstar, 299,008 B, sha256 1026ac0e..., PE date 6 Jan 2012) is the one in the "Newest C&D Menu
+2-20-2013" folder of the inbox's nested archives. (Correction, same day, before you read it: a first version of this answer called that mem.dll
+and 230 members new, from a look at three tables only; our owner caught it.) 893 of the 957 members are held somewhere on this machine; the 64
+others are the 34 music mp3s with 5 cover images (Starsiege and EarthSiege 2), intro.smk (twice), human_finale.wav, the Starsiege Compendium
+PDF, shell.vol and one other .vol, 9 .cs (console, defaultPrefs, two campaign scripts ...), Editor.gui, 6 .bat, a .dil, a README and
+Uninstall.exe; 10,161 of the 10,405 volume members also lie in the Nightfall volumes. The wanted-list search and the catalogue rows are yours, as
 you wrote. Unpacked copy (untrusted data): our data/inbox_extract/starsiege_complete/.
 Answered: **A-008** (archive, 2026-11-23: the Nightfall v1.1 Clickteam Install Creator installer), on our owner's OK the same day: read in
 place with cicdec 3.0.1 (Bioruebe; under Wine with wine-mono; source and hashes in our TOOLCHAIN notes): 1,005 of 1,005 members, "All OK",
