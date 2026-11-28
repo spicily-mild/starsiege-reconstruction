@@ -92,7 +92,7 @@ struct Int3 { int x, y, z; int operator ==(const Int3 &c) const { return (x == c
                           int operator !=(const Int3 &c) const { return (x != c.x) || (y != c.y) || (z != c.z); } };   // like a Point3I (no constructor)
 struct IntPair { int x, y; int operator ==(const IntPair &c) const { return (x == c.x) && (y == c.y); }
                            int operator !=(const IntPair &c) const { return (x != c.x) || (y != c.y); } };
-struct PosCode { char pad[0x28]; void sub_49045c(Point3F *pos, char *moved, char *zoneChanged); void sub_490564(BitStream *stream, bool full); };   // 0x49045c, 0x490564 (tank3 GUESS 0.2)
+#include "posCode_p.h"              // PosCode (0x1c B; was a 0x28 B stand-in here that held lastPos +0x5f8 too, 2026-11-28)
 #ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (each guards it)
 #define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as in SaveGame.h, GUESS)
@@ -242,7 +242,8 @@ public:
    BitSet32 flags5d0;                    // +0x5d0
    BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
-   PosCode pos5dc;                       // +0x5dc (0x28 B: three words, the last position code sent; tank3)
+   PosCode pos5dc;                       // +0x5dc (0x1c B: the position coder; the Vehicle ctor 0x4670f8 calls its ctor 0x490884 on +0x5dc)
+   Point3F lastPos;                      // +0x5f8 (was pos5dc.lastPos in the 0x28 B stand-in; GUESS 0.2)
    int    unk604;                        // +0x604
    char   pad608[0x648 - 0x608];
    Point3F v648;                         // +0x648 (GUESS 0.2: a direction the vehicle keeps normalised)

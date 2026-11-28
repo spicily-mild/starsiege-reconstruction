@@ -52,19 +52,7 @@ struct BeamData                       // the record 0x4487dc finds by id (GUESS 
    char pad114[4];
 };
 
-// the position coder 0x490884 (ctor), 0x49045c, 0x490564, 0x49061c (called by Tank, Herc, Projectile, ShieldState and here); its real class is
-// unnamed (the Tank and Herc headers call it PosCode, GUESS 0.2). Layout from the ctor 0x490884: two Point3F at +0 and +0xc, an int at +0x18; size 0x1c
-// from the stack slots of packUpdate (-0x28..-0xc) and unpackUpdate (-0x30..-0x14).
-struct PosCode
-{
-   Point3F lastSent;                  // +0x00
-   Point3F decoded;                   // +0x0c (unpackUpdate takes the position from here after 0x49061c)
-   SimObject *terrain;                // +0x18 (GUESS 0.4: set from manager->findObject(8) by the callers; the stack slot shows it is a member)
-   PosCode();                         // 0x490884 (not defined here)
-   void sub_49045c(Point3F *pos, char *moved, char *zoneChanged);   // 0x49045c
-   void sub_490564(BitStream *stream, bool full);                   // 0x490564
-   void sub_49061c(BitStream *stream);                              // 0x49061c (reads what 0x490564 wrote)
-};
+#include "posCode_p.h"               // PosCode (0x1c B), shared with the vehicle headers since 2026-11-28
 
 struct BeamSwitch                     // helper object of 0x491394 (GUESS 0.2: int at +4, float at +8; vtable or base at +0)
 {

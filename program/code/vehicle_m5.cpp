@@ -624,7 +624,7 @@ void Vehicle::onDeleteNotify(SimObject *obj)
    else if (obj == (SimObject *)terrain)
    {
       terrain = 0;
-      pos5dc.unk18 = 0;
+      pos5dc.terrain = 0;
    }
    else if (obj == (SimObject *)weapons)
       weapons = 0;

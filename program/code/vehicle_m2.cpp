@@ -260,7 +260,7 @@ void Vehicle::initShapeNodes()
       }
    }
    controlled = false;
-   pos5dc.lastPos = obj594->xformAt(nodeIndex).p;
+   lastPos = obj594->xformAt(nodeIndex).p;
 }
 
 // 0x471390 (GUESS 0.3): looks along the eye direction (2000 units, first with the mask 0x12002 and mode 3, then mode 2) and makes the first object of the class bit 0x10000 that the line hits
@@ -467,7 +467,7 @@ void Vehicle::sub_472394(int part, const Point3F &at, const Point3F &vel, char w
 void Vehicle::getMountPosition(int mount, Point3F *out)
 {
    if (def->f180 == 0 || (mount >= 0 && mount != 3 && mount != 4))
-      *out = pos5dc.lastPos;
+      *out = lastPos;
    else
    {
       if (mount == 4)
@@ -518,7 +518,7 @@ void Vehicle::getMountPosition(int mount, Point3F *out)
             m_mul(t2, *obj->fpTransform, out);
          }
          else
-            *out = pos5dc.lastPos;
+            *out = lastPos;
       }
    }
 }

@@ -64,7 +64,7 @@ bool Vehicle::sub_46cd58(SimQuery *q)
    r->tm = getTransform();
    r->v38 = lVelocity;
    r->v44 = aVelocity;
-   r->v50 = pos5dc.lastPos;
+   r->v50 = lastPos;
    return true;
 }
 

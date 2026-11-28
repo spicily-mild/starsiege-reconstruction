@@ -249,7 +249,7 @@ struct Navigator
 struct Int3 { int x, y, z; int operator ==(const Int3 &c) const { return (x == c.x) && (y == c.y) && (z == c.z); }
                           int operator !=(const Int3 &c) const { return (x != c.x) || (y != c.y) || (z != c.z); } };   // like a Point3I (no constructor)
 struct IntPair { int x, y; int operator ==(const IntPair &c) const { return (x == c.x) && (y == c.y); } };
-struct PosCode { char pad[0x18]; int unk18; /* +0x5f4 of the vehicle: cleared by onDeleteNotify when the terrain object goes (veh10 GUESS 0.2) */ Point3F lastPos; void sub_49045c(Point3F *pos, char *moved, char *zoneChanged); void sub_490564(BitStream *stream, bool full); };   // 0x49045c, 0x490564 (tank3 GUESS 0.2)
+#include "posCode_p.h"              // PosCode (0x1c B; was a 0x28 B stand-in here that held lastPos +0x5f8 too, 2026-11-28)
 #ifndef RESHOLDER_DECLARED                 // one stand-in, declared in several private headers (SaveGame.h, vehicle_p.h guard it)
 #define RESHOLDER_DECLARED
 struct ResHolder { char pad[0x60]; ResourceManager *rm; };   // what the manager returns for id 2: the resource manager at +0x60 (as in SaveGame.h, GUESS)
@@ -689,7 +689,8 @@ public:
    BitSet32 flags5d0;                    // +0x5d0
    BitSet32 flags5d4;                    // +0x5d4 (bit 0x40: powered)
    BitSet32 flags5d8;                    // +0x5d8 (bit 1: remote/ghost-controlled?)
-   PosCode pos5dc;                       // +0x5dc (0x28 B: three words, the last position code sent; tank3)
+   PosCode pos5dc;                       // +0x5dc (0x1c B: the position coder; the Vehicle ctor 0x4670f8 calls its ctor 0x490884 on +0x5dc)
+   Point3F lastPos;                      // +0x5f8 (was pos5dc.lastPos in the 0x28 B stand-in; GUESS 0.2)
    struct Obj604 *unk604;                // +0x604 (veh2: an object with the type bits at +0x48, GUESS 0.2: the controlling player/client object)
    struct Obj604 *unk608;               // +0x608 (veh8 GUESS 0.2: the target the weapons were last locked/reset for; see sub_46f0ac, sub_46f1bc)
    char   pad60c[0x610 - 0x60c];
