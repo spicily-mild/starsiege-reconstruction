@@ -5584,3 +5584,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   placeholder for a dropped vtable in an object whose _DATA is empty after the O3 strip; scripts/omf_communal.py now gives vtable placeholders
   size 1 (no bytes in the exe), pin @ESBeam@3 6c766c, p13 line without _DATA. beam9's p14/p17/header applied. ALL CHECKS PASSED, 882 files, 60.623%.
   Report recon/notes/reports/tc_dataorder_2026-11-28.md; L2 note in BORLAND_QUIRKS.
+- Same day (cheap work): N-040, exchange_check.py hash cache keeps a scan-rule tag per row (the others' stale "110 lines look like C/C++
+  source" error; reproduced and fixed on a scratch cache, exported). class_runs row for beam9 in its final form. §4a "GUI runs' stray first
+  rows" done: 0x4cad64-0x4ce4ac (82 functions, 14,152 B) is the inline-destructor tail of one game file that registers the GUI/HUD classes
+  (referenced from the type-descriptor block 0x4c5d4c-0x4cac64, followed by TaggedClass<X> 0x4ce4ac-0x4d51bc); the file is likely a
+  Starsiege-only counterpart of Tribes simGuiPersTags.cpp (name a guess, 0.3). Row in tables/not_class_runs.csv.
