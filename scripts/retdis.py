@@ -1,10 +1,15 @@
 """Disassemble retail code at an address, with known function names as comments.
-usage: .venv/bin/python scripts/retdis.py ADDR [NBYTES=0x80]   (stops after NBYTES; names from tables/function_names_retail.csv)"""
+usage: .venv/bin/python scripts/retdis.py ADDR [NBYTES=0x80 | END] [--big]   (stops after NBYTES; names from tables/function_names_retail.csv)
+A second argument greater than ADDR is read as an END address (the form blockmap.py takes); more than 0x10000 bytes needs --big.
+Checked 2026-11-28: `0x52c498 0x52c550` and `0x52c498 0xb8` print the same 184 bytes."""
 import sys, os, csv, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 import calibrate as c, capstone
+if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'): print(__doc__); sys.exit(0)
 a = int(sys.argv[1], 16); n = int(sys.argv[2], 0) if len(sys.argv) > 2 else 0x80
+if n > a: n -= a                      # an END address (blockmap.py's form): 2026-11-28, `retdis.py 0x52c498 0x52c550` printed 42 MB
+if n > 0x10000 and '--big' not in sys.argv: sys.exit('retdis.py: %#x bytes asked; more than 0x10000 needs --big (give ADDR NBYTES or ADDR END)' % n)
 names = {int(r['addr'], 16): r['best_name'] for r in csv.DictReader(open(ROOT + '/tables/function_names_retail.csv')) if r['best_name']}
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); b = c.retail_bytes(c.load_exe(), a, n); o = 0
 import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)      # `| head` closes the pipe: end quietly (2026-11-25)

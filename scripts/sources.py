@@ -6,7 +6,8 @@ usage (repo root): python3 -I scripts/sources.py WORD [WORD ...] [-n N] [--no-pd
   -n N   lines shown per source (default 6); every source says how many it leaves out
 
 Sources, in this order (primary first):
-  recon/   our own headers (recon/include, the private copies of Tribes headers with retail changes) and recon code (not tools_*/notes)
+  recon/   our own headers (recon/include, the private copies of Tribes headers with retail changes) and recon code: every folder of
+           recon/ (not tools_*/notes; until 2026-11-28 only six of the seventeen were searched)
   tribes/  the TribesRebirth tree (darkstar + program): the main reference for developer intent
   forks    re-created Tribes game headers (data/tribes_forks: AlexHuck, dwayneyuen; "highly informed" names) and the Tribes 2 engine
            headers (data/tribes2_engine)
@@ -26,7 +27,11 @@ import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-SRC = [('recon', ['recon/include', 'recon/program', 'recon/simgui', 'recon/sim', 'recon/darkstar', 'recon/gfx', 'recon/ts', 'recon/terrain', 'recon/dnet']),
+# every folder of recon/ (2026-11-28: the list was written by hand and named two folders that do not exist, darkstar and ts; ten that do
+# were never searched: common, console, core, interior, landscape, ml, simobjects, ted, ts3, window, twins: 267 source files)
+_RECON = ['recon/include'] + sorted('recon/' + d for d in (os.listdir(os.path.join(ROOT, 'recon')) if os.path.isdir(os.path.join(ROOT, 'recon')) else [])
+                                    if d not in ('include', 'notes') and not d.startswith('.') and os.path.isdir(os.path.join(ROOT, 'recon', d)))
+SRC = [('recon', _RECON),
        ('tribes', ['tribes/darkstar', 'tribes/program']),
        ('forks', ['data/tribes_forks', 'data/tribes2_engine'])]
 EXT = ('.h', '.hpp', '.inl', '.cpp', '.c', '.asm')
