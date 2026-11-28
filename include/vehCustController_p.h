@@ -36,38 +36,24 @@
 #include <windows.h>
 
 // ---- light copies of the SaveGame world (SaveGame.h cannot be included next to vehicle_p.h: both define ResHolder). Same layout, same names.
-struct SaveObject
-{
-   char byte0;
-   int  int4;
-   int  int8;
-   SaveObject() { byte0 = 0; int4 = -1; int8 = 0; }
-};
-class Inventory : public SaveObject
-{
-public:
-   StringTableEntry name;                // +0x0c
-   int  a[256];                          // +0x010
-   int  b[1024];                         // +0x410
-   int  c[64];                           // +0x1410
-   char d[32];                           // +0x1510
-   Inventory();
-   ~Inventory();
-   void clear();
-};
-class Campaign
-{
-public:
-   char pad00[0x14];
-   bool flag14;                          // +0x14
-   char pad15[0xfe7c - 0x15];
-   int  intfe7c;                         // +0xfe7c (the tech level of the campaign; SaveGame.h)
-   Inventory *getInventory(const char *name);
-};
+#include "dataBlockManager.h"     // DataBlockManager::DataBlockBase (was struct SaveObject here, a stand-in name, until 2026-11-27, W-047)
+class Campaign;
 struct SaveBlob { char *data; int size; };
 class SaveGame
 {
 public:
+   class Inventory : public DataBlockManager::DataBlockBase   // SaveGame::Inventory, nested (retail RTTI 0x52e308; SaveGame.h)
+   {
+   public:
+      StringTableEntry name;             // +0x0c
+      int  a[256];                       // +0x010
+      int  b[1024];                      // +0x410
+      int  c[64];                        // +0x1410
+      char d[32];                        // +0x1510
+      Inventory();
+      ~Inventory();
+      void clear();
+   };
    char pad000[0x170];
    SaveBlob blobs[4];                    // +0x170
    Campaign *campaign;                   // +0x190
@@ -76,12 +62,21 @@ public:
    char pad16e8[0x16f0 - 0x1b8 - sizeof(Inventory)];
    bool flag16f0;                        // +0x16f0 (a game is loaded)
 };
+class Campaign : public DataBlockManager::DataBlockBase
+{
+public:
+   char pad0c[0x14 - 0xc];
+   bool flag14;                          // +0x14
+   char pad15[0xfe7c - 0x15];
+   int  intfe7c;                         // +0xfe7c (the tech level of the campaign; SaveGame.h)
+   SaveGame::Inventory *getInventory(const char *name);
+};
 extern SaveGame gSaveGame;                // retail 0x74c16c
 #include "missionBriefInfo_p.h"     // MissionBriefInfo / gMissionBriefInfo 0x6e8448 (was a stand-in struct here with +0x10 `campaignName`, GUESS 0.1:
                                 // +0x10 is the registered field "planet", registerData("planet", 0, 0x10, 1); missionBrief_p1 pending note step 4, 2026-11-27)
 
 
-extern Inventory labInventory;                // retail 0x720d64 (file-level, constructed by the static constructor 0x4f26b4; GUESS name)
+extern SaveGame::Inventory labInventory;                // retail 0x720d64 (file-level, constructed by the static constructor 0x4f26b4; GUESS name)
 
 // ---- helper functions of other files (names GUESSES; the vehicleLab_* ones are SaveGame.h's: its callers must find them under these names)
 CompRec *findComponent(int id);               // 0x4192a8 (component record by id; +0x10 = tech level)
@@ -115,7 +110,7 @@ void vehicleLab_unload(SimObject *vehicle);   // 0x4eebc4
 namespace SimGui
 {
 bool isCampaignGame();                                       // 0x4eeae8
-void labAddInventory(Inventory *inv, int level);             // 0x4eeb04
+void labAddInventory(SaveGame::Inventory *inv, int level);             // 0x4eeb04
 void labUnsuitable(SimManager *manager, Vehicle *v, bool silent);   // 0x4eedb4
 };
 // (the Vector element of a vehicle's mount list is looked up with a range test; GUESS name of that inline accessor, as retail shows it)
@@ -156,7 +151,7 @@ class GuiCompList : public GuiCellList                 // RTTI 0x4c8bbc, 808 B
 {
 public:
    char pad2f4[0x320 - 0x2f4];
-   Inventory *labInventory;                            // +0x320 (GUESS: the inventory the list may offer; 0 = all)
+   SaveGame::Inventory *labInventory;                            // +0x320 (GUESS: the inventory the list may offer; 0 = all)
    void buildComponentList(int a, int b, int c, int d);   // 0x4e83ac (vehicleLab__buildComponentList)
    void setVehicle(Vehicle *v);                        // 0x4e816c (GUESS 0.2)
 };

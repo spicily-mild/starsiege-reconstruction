@@ -9,17 +9,12 @@
 #include "tVector.h"
 #include "simBase.h"
 #include "resManager.h"
+#include "dataBlockManager.h"
 
 // The 0xc-byte header that Pilot, Inventory and Campaign start with (their constructors 0x553718, 0x5548cc, 0x554bc4 all begin by
-// storing 0, -1, 0 at +0, +4, +8, before any member is constructed), so it is written as a base class with an inline constructor.
-// Guessed name and member names (0.3); what they mean is unknown.
-struct SaveObject
-{
-   char byte0;                           // +0x00
-   int  int4;                            // +0x04, -1
-   int  int8;                            // +0x08
-   SaveObject() { byte0 = 0; int4 = -1; int8 = 0; }
-};
+// storing 0, -1, 0 at +0, +4, +8, before any member is constructed) is DataBlockManager::DataBlockBase (retail RTTI 0x5300b0, 12 B;
+// the base of SaveGame::Inventory in RTTI 0x52e308): dataBlockManager.h. Pilot and Campaign have no typeinfo in retail; that they
+// derive from it too rests on the same 0, -1, 0 header (guess, 0.6). Was: struct SaveObject (stand-in name, until 2026-11-27, W-047).
 
 // SaveGame::Pilot, 0x13c B (guess: the next member of SaveGame starts at 0x13c; reset 0x55375c clears up to +0x138 as a field,
 // Pilot::operator= 0x554774 copies +0x138 last). Layout from the offsets read/written by reset 0x55375c, write 0x553c70, read 0x554240:
@@ -32,7 +27,7 @@ struct SaveObject
 //   activateDist, deactivateBuff, targetFreq, trackFreq, fireFreq, LOSFreq, orderFreq (confirmed by 0x553808: skill/accuracy rise by
 //   0.02 per score point up to 1.0, trackFreq/fireFreq/LOSFreq fall by 0.05 to 0.2/0.4/0.2, orderFreq by 0.2 to 2.0)
 //   +0x118..+0x134 eight strings    +0x138 int, the score at the last skill update (0x5539ac)
-class Pilot : public SaveObject
+class Pilot : public DataBlockManager::DataBlockBase
 {
 public:
    int id;                               // +0x0c
@@ -84,73 +79,7 @@ public:
    void copyFrom(const Pilot &p);
 };
 
-// SaveGame::Inventory, 0x1530 B (Campaign::getInventory 0x554a98 steps 0x1530 B from Campaign+0x34 and compares the
-// name at Inventory+0xc). Arrays from write 0x5549d8: 0x400, 0x1000, 0x100 and 0x20 bytes at +0x10, +0x410, +0x1410, +0x1510.
-// No virtuals. +0x00..0x0b: constructor 0x5548cc sets a byte, -1, 0 (purpose unknown).
-class Inventory : public SaveObject
-{
-public:
-   StringTableEntry name;                // +0x0c
-   int  a[256];                          // +0x010
-   int  b[1024];                         // +0x410
-   int  c[64];                           // +0x1410
-   char d[32];                           // +0x1510
-
-   Inventory();
-   ~Inventory();
-   void clear();
-   Inventory &operator=(const Inventory &o);
-   bool write(StreamIO *os);
-   bool read(StreamIO *is);
-   void setA(int i, int v);              // i == -1: all entries
-   void addA(int i, int v);              // unless the entry is -1; never below 0
-   void setB(int i, int v);
-   void addB(int i, int v);
-   void setC(int i, int v);
-   void addC(int i, int v);
-   void setD(int i, char v);
-};
-
-// SaveGame::Campaign, 0xfe90 B (SaveGame::Campaign::Campaign 0x554bc4, clear 0x554c18, write 0x554e44, read 0x55519c).
-// Layout from the offsets those functions use; names are guesses (0.3). Strings are written in the order
-// +0xc +0x10 +0x18 +0x1c +0x20, byte +0x30, +0x24 +0x28 +0x2c, byte +0x14, the count 10, the ten inventories, ints
-// +0xfe78 +0xfe74 +0xfe7c, strings +0xfe88 +0xfe8c. The ten inventories are named by the tag ids in the data table at retail 0x6e864c
-// (IDSTR numbers 0x1fe39-0x1fe42, resolved through SimTagDictionary::getString); two more Inventory objects follow them.
-extern int campaignInventoryTags[10];      // retail 0x6e864c (initialised data of the 1999 file, guessed name)
-
-class Campaign : public SaveObject
-{
-public:
-   StringTableEntry str0c;               // +0x0c
-   StringTableEntry str10;               // +0x10
-   bool flag14;                          // +0x14
-   StringTableEntry str18;               // +0x18
-   StringTableEntry str1c;               // +0x1c
-   StringTableEntry str20;               // +0x20
-   StringTableEntry str24;               // +0x24
-   StringTableEntry str28;               // +0x28
-   StringTableEntry str2c;               // +0x2c
-   bool flag30;                          // +0x30
-   Inventory inventory[10];              // +0x34, named by campaignInventoryTags
-   Inventory extraInventory1;            // +0xd414
-   Inventory extraInventory2;            // +0xe944
-   int  intfe74;                         // +0xfe74
-   int  intfe78;                         // +0xfe78
-   int  intfe7c;                         // +0xfe7c, 1 after clear
-   bool flagfe80;                        // +0xfe80
-   int  intfe84;                         // +0xfe84
-   StringTableEntry strfe88;             // +0xfe88
-   StringTableEntry strfe8c;             // +0xfe8c
-
-   Campaign();
-   void clear();
-   Campaign &operator=(const Campaign &o);
-   Inventory *getInventory(const char *name);
-   void setInventoryA(const char *name, int i, int v);   // guessed names: 0x554d9c
-   void setInventoryB(const char *name, int i, int v);   // 0x554df0
-   bool write(StreamIO *os);
-   bool read(StreamIO *is);
-};
+class Campaign;
 
 // SaveGame (the retail strings name "SaveGame::File"), 0x16f4 B. Layout from the constructor 0x555574 and the clear function
 // 0x555908. Everything but the first part is a guess: +4 holds a Pilot, +0x140 and +0x150 two Vector<Pilot *> (the two
@@ -166,6 +95,35 @@ struct VarPair
 class SaveGame
 {
 public:
+   // SaveGame::Inventory, 0x1530 B (Campaign::getInventory 0x554a98 steps 0x1530 B from Campaign+0x34 and compares the
+   // name at Inventory+0xc). Arrays from write 0x5549d8: 0x400, 0x1000, 0x100 and 0x20 bytes at +0x10, +0x410, +0x1410, +0x1510.
+   // No virtuals. +0x00..0x0b: the base DataBlockManager::DataBlockBase (constructor 0x5548cc sets a byte, -1, 0).
+   // Nested in SaveGame and derived from DataBlockBase as retail RTTI 0x52e308 shows (typeinfo name "SaveGame::Inventory" at
+   // 0x52e338, 5424 B, base DataBlockManager::DataBlockBase@0); was a file-scope class Inventory : SaveObject until 2026-11-27 (W-047).
+   class Inventory : public DataBlockManager::DataBlockBase
+   {
+   public:
+      StringTableEntry name;                // +0x0c
+      int  a[256];                          // +0x010
+      int  b[1024];                         // +0x410
+      int  c[64];                           // +0x1410
+      char d[32];                           // +0x1510
+
+      Inventory();
+      ~Inventory();
+      void clear();
+      Inventory &operator=(const Inventory &o);
+      bool write(StreamIO *os);
+      bool read(StreamIO *is);
+      void setA(int i, int v);              // i == -1: all entries
+      void addA(int i, int v);              // unless the entry is -1; never below 0
+      void setB(int i, int v);
+      void addB(int i, int v);
+      void setC(int i, int v);
+      void addC(int i, int v);
+      void setD(int i, char v);
+   };
+
    bool initialized;                     // +0x000, the message "SaveGame::File not yet initialized" tests +0x16f0, see below
    Pilot pilot;                          // +0x004
    Vector<Pilot *> pilotsA;              // +0x140
@@ -210,6 +168,50 @@ public:
    void dump();
    void setError(int tagId, const char *what);
 };
+
+typedef char SaveGameInventory_size_check[sizeof(SaveGame::Inventory) == 0x1530 ? 1 : -1];   // RTTI 0x52e308: 5424 B
+
+// SaveGame::Campaign, 0xfe90 B (SaveGame::Campaign::Campaign 0x554bc4, clear 0x554c18, write 0x554e44, read 0x55519c).
+// Layout from the offsets those functions use; names are guesses (0.3). Strings are written in the order
+// +0xc +0x10 +0x18 +0x1c +0x20, byte +0x30, +0x24 +0x28 +0x2c, byte +0x14, the count 10, the ten inventories, ints
+// +0xfe78 +0xfe74 +0xfe7c, strings +0xfe88 +0xfe8c. The ten inventories are named by the tag ids in the data table at retail 0x6e864c
+// (IDSTR numbers 0x1fe39-0x1fe42, resolved through SimTagDictionary::getString); two more Inventory objects follow them.
+extern int campaignInventoryTags[10];      // retail 0x6e864c (initialised data of the 1999 file, guessed name)
+
+class Campaign : public DataBlockManager::DataBlockBase
+{
+public:
+   StringTableEntry str0c;               // +0x0c
+   StringTableEntry str10;               // +0x10
+   bool flag14;                          // +0x14
+   StringTableEntry str18;               // +0x18
+   StringTableEntry str1c;               // +0x1c
+   StringTableEntry str20;               // +0x20
+   StringTableEntry str24;               // +0x24
+   StringTableEntry str28;               // +0x28
+   StringTableEntry str2c;               // +0x2c
+   bool flag30;                          // +0x30
+   SaveGame::Inventory inventory[10];              // +0x34, named by campaignInventoryTags
+   SaveGame::Inventory extraInventory1;            // +0xd414
+   SaveGame::Inventory extraInventory2;            // +0xe944
+   int  intfe74;                         // +0xfe74
+   int  intfe78;                         // +0xfe78
+   int  intfe7c;                         // +0xfe7c, 1 after clear
+   bool flagfe80;                        // +0xfe80
+   int  intfe84;                         // +0xfe84
+   StringTableEntry strfe88;             // +0xfe88
+   StringTableEntry strfe8c;             // +0xfe8c
+
+   Campaign();
+   void clear();
+   Campaign &operator=(const Campaign &o);
+   SaveGame::Inventory *getInventory(const char *name);
+   void setInventoryA(const char *name, int i, int v);   // guessed names: 0x554d9c
+   void setInventoryB(const char *name, int i, int v);   // 0x554df0
+   bool write(StreamIO *os);
+   bool read(StreamIO *is);
+};
+typedef char Campaign_size_check[sizeof(Campaign) == 0xfe90 ? 1 : -1];   // 0xfe90 B (ctor 0x554bc4, strfe8c the last field)
 
 // Global at retail 0x74c198 (read by 0x5539d8): a string compared case-blind with the tag text of IDSTR_RACE_CYBRID, so it
 // holds the player's race name. Guessed name and type (confidence 0.4).

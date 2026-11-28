@@ -426,20 +426,20 @@ void Pilot::copyFrom(const Pilot &p)
 }
 
 // 0x5548cc
-Inventory::Inventory()
+SaveGame::Inventory::Inventory()
 {
    name = 0;
    clear();
 }
 
 // 0x5548f0: the scalar deleting destructor of the 1999 class (flag 1 = delete); the body clears the name.
-Inventory::~Inventory()
+SaveGame::Inventory::~Inventory()
 {
    name = 0;
 }
 
 // 0x554908
-Inventory &Inventory::operator=(const Inventory &o)
+SaveGame::Inventory &SaveGame::Inventory::operator=(const Inventory &o)
 {
    name = o.name;
    memcpy(a, o.a, sizeof(a));
@@ -450,7 +450,7 @@ Inventory &Inventory::operator=(const Inventory &o)
 }
 
 // 0x55497c
-void Inventory::clear()
+void SaveGame::Inventory::clear()
 {
    name = 0;
    memset(a, 0, sizeof(a));
@@ -460,7 +460,7 @@ void Inventory::clear()
 }
 
 // 0x5549d8
-bool Inventory::write(StreamIO *os)
+bool SaveGame::Inventory::write(StreamIO *os)
 {
    os->write(sizeof(a), a);
    os->write(sizeof(b), b);
@@ -470,7 +470,7 @@ bool Inventory::write(StreamIO *os)
 }
 
 // 0x554a38
-bool Inventory::read(StreamIO *is)
+bool SaveGame::Inventory::read(StreamIO *is)
 {
    is->read(sizeof(a), a);
    is->read(sizeof(b), b);
@@ -480,7 +480,7 @@ bool Inventory::read(StreamIO *is)
 }
 
 // 0x554a98: the inventory with this (string table) name, or 0.
-Inventory *Campaign::getInventory(const char *invName)
+SaveGame::Inventory *Campaign::getInventory(const char *invName)
 {
    StringTableEntry entry = stringTable.insert(invName);
    for (int i = 0; i < 10; i++)
@@ -491,7 +491,7 @@ Inventory *Campaign::getInventory(const char *invName)
 
 // 0x554ad4-0x554ba4: setters and adders of the four arrays (guessed names; -1 as the index means every entry).
 
-void Inventory::setA(int i, int v)
+void SaveGame::Inventory::setA(int i, int v)
 {
    if (i == -1)
    {
@@ -502,7 +502,7 @@ void Inventory::setA(int i, int v)
       a[i] = v;
 }
 
-void Inventory::addA(int i, int v)
+void SaveGame::Inventory::addA(int i, int v)
 {
    if (a[i] != -1)
    {
@@ -512,7 +512,7 @@ void Inventory::addA(int i, int v)
    }
 }
 
-void Inventory::setB(int i, int v)
+void SaveGame::Inventory::setB(int i, int v)
 {
    if (i == -1)
    {
@@ -523,7 +523,7 @@ void Inventory::setB(int i, int v)
       b[i] = v;
 }
 
-void Inventory::addB(int i, int v)
+void SaveGame::Inventory::addB(int i, int v)
 {
    if (b[i] != -1)
    {
@@ -533,7 +533,7 @@ void Inventory::addB(int i, int v)
    }
 }
 
-void Inventory::setC(int i, int v)
+void SaveGame::Inventory::setC(int i, int v)
 {
    if (i == -1)
    {
@@ -544,7 +544,7 @@ void Inventory::setC(int i, int v)
       c[i] = v;
 }
 
-void Inventory::addC(int i, int v)
+void SaveGame::Inventory::addC(int i, int v)
 {
    if (c[i] != -1)
    {
@@ -554,7 +554,7 @@ void Inventory::addC(int i, int v)
    }
 }
 
-void Inventory::setD(int i, char v)
+void SaveGame::Inventory::setD(int i, char v)
 {
    if (i == -1)
    {

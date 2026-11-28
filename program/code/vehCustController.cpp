@@ -22,7 +22,7 @@
 
 static int weaponGroupIds[6] = { 8, 9, 10, 11, 12, 13 };   // retail 0x6d913c (GUESS name: the six weapon mount slot type numbers 8..13)
 #define IDITG_VEHCUST 0x10c8f2                               // the description tag every inspect value of this control carries (GUESS name)
-Inventory labInventory;           // retail 0x720d64 (static constructor 0x4f26b4, destructor 0x4f26c0); counts the vehicle lab has used
+SaveGame::Inventory labInventory;           // retail 0x720d64 (static constructor 0x4f26b4, destructor 0x4f26c0); counts the vehicle lab has used
 
 
 namespace SimGui
@@ -96,7 +96,7 @@ bool isCampaignGame()
 }
 
 // 0x4eeb04 (GUESS name): adds the counts of an inventory to the lab's, for the components and weapons whose level the campaign has reached
-void labAddInventory(Inventory *inv, int level)
+void labAddInventory(SaveGame::Inventory *inv, int level)
 {
    int i;
    for (i = 0; i < 0x400; i++)
@@ -350,8 +350,8 @@ void GuiVehCustController::clearHudPrefs()
 void vehicleLab_prepare()
 {
    labInventory.clear();
-   Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
-   Inventory *own = &gSaveGame.inventory;
+   SaveGame::Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
+   SaveGame::Inventory *own = &gSaveGame.inventory;
    SimGui::labAddInventory(inv, gSaveGame.campaign->intfe7c);
    SimGui::labAddInventory(own, 0x80);
    for (int i = 0; i < 4; i++)

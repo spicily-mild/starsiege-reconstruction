@@ -29,7 +29,7 @@ RecruitDelegate::~RecruitDelegate()
 // list it) or it is already in the squad (GUESS 0.3)
 void RecruitDelegate::fillCanRecruit()
 {
-   Inventory *inv;
+   SaveGame::Inventory *inv;
    bool noAuto = Console->getBoolVariable("$Gui::NoAutoCreate", false);
    if (!noAuto)
       inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);

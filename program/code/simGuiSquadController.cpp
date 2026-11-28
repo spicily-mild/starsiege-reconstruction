@@ -97,7 +97,7 @@ void GuiSquadController::countVehicles()
    if (!Console->getBoolVariable("$Gui::NoAutoCreate", false) && gSaveGame.campaign->flag14)
    {
       freeVehicles = 0;
-      Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
+      SaveGame::Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
       for (int i = 0; i < 0x40; i++)
       {
          if (inv->c[i] > 0)
@@ -119,7 +119,7 @@ void GuiSquadController::countPilots()
 {
    freePilots = 0;
    pilotsOk = 0;
-   Inventory *inv;
+   SaveGame::Inventory *inv;
    Pilot **p;
    bool noAuto = Console->getBoolVariable("$Gui::NoAutoCreate", false);
    if (!noAuto)
