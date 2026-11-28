@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 866 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-27 23:20, 867 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-28 00:04, 867 swapped files): PASS, identical outside .reloc
 - from source: 867 files: 1670373 B = 60.21% of game code, 234845 B = 56.07% of game data from source
 - status table: functions: functional 68, lib 701, matching 9714, unstarted 4457
 - status table: BYTES matching: 1671552 of 2774280 reconstructable (60.252%); libraries (linked from the original .lib) 54008 B excluded
@@ -26,7 +26,7 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    Open with the lab: R-018, R-020, R-029, R-031 (a), R-033 (b, c), R-038 (4), R-039..R-047, R-054..R-059, R-061, R-062 (drop-in opengl32.dll, owner OK; archive R-063; frame = AMD's GL driver: `FRAME_PROFILE_R060.md`); its changed FINDINGS/RUNS/engine_facts are marked seen, NOT read. L-007 comes with
-   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-009, S-011, L-009..L-012, A-009..A-011.
+   the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14). Askers to close: S-028 (answered 2026-11-28, §22), S-009, S-011, L-009..L-012, A-009..A-011.
 1a. **TOP MULTIPLIER (owner: do not underestimate): Dynamix's MSVC debug build of the engine, June 1999** (`data/tribes_initial_80988cf/`).
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). Tables checked. 980 names: 17 placed (june_names_retail.py, N-025), rest not in 1.000; to do: types into Ghidra.

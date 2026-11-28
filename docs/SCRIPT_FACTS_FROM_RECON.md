@@ -568,3 +568,38 @@ The mission brief is three kinds of script blocks: one `MissionBriefInfo`, any n
 - The planet decides the inventory: the vehicle lab asks the campaign for the inventory named by the info's `planet` field (0x4ef161,
   exact code; the recruit screen reads the same field in our draft of it, not exact). Before 2026-11-27 our headers called that
   field the campaign name: wrong.
+
+## 22. The next campaign mission and the save's list of text pairs (2026-11-28, for scripting's S-028; read in retail 1.000)
+[E] = code that is byte-exact in the relink (`SaveGame::write` 0x5561a8, `exportVariables` 0x557030, `importVariables` 0x557100).
+The screen handlers (debrief 0x542600, SP main 0x53fc68, Omniweb 0x541678, the command switch 0x4afd38) are read from retail
+disassembly and Ghidra's output, not exact code yet. Field names come from the names the engine registers for the script blocks;
+function names are our guesses (0.3).
+- **(1) The list of text pairs is every `$mission::` console variable [E].** `exportVariables` empties the list, calls
+  `exportVariables("$mission::*", ...)` and keeps each name and value. `SaveGame::write` writes it after the campaign block
+  (`u32 n; n x (name, value)`). `importVariables` runs `deleteVariables("$mission::*");` and then sets each kept pair again. The
+  two samples hold an empty list because no stock script uses `$mission::` variables. No console command reaches the list
+  directly, but none is needed: a script that sets `$mission::Anything` has it saved and restored.
+  When this happens: the export runs when the debrief's accept button is handled (message 0x233e1, before the slots are compacted and the
+  next screen comes up). The import runs when the SP main screen wakes (gated by `$Gui::NoAutoCreate` false and a loaded game),
+  just before the next mission's script runs. So a value set during a mission, up to the debrief, reaches the next mission and the save.
+  A save made before the debrief carries the values of the previous export.
+- **(2) The next mission is read from the live `MissionBriefInfo` block at the debrief's accept.** On message 0x233e1 the debrief copies
+  from `gMissionBriefInfo` (0x6e8448) into the save's campaign (`gSaveGame`+0x190):
+  `nextMission` (+0x38) to the campaign's `curMission` (+0x20), `scrambleNextMission` (+0x3c) to campaign +0x30,
+  `endCinematicRec`/`endCinematicSmk` (+0x40/+0x44) to the campaign's `cinematicRec`/`cinematicSmk` (+0x24/+0x28), and
+  `dateOnMissionEnd` (+0x34) to `curDate` (+0xfe78, the old date first goes to +0xfe74). It reads the block as it stands at that
+  moment, not a copy made at load. The brief's lists hold the blocks themselves (§21), so a change to the info block before
+  `forceToDebrief()` would count. Whether a script can change a field of the already-built block is not read here: the lab's run decides.
+- **The SP main screen then runs the mission file named by `curMission`:** it sets `$temp` to campaign +0x20, prints
+  `loading mission: %s` and evaluates `exec($temp);` (strings at 0x6e5cf0 ... 0x6e5d0d). `nextMission` is therefore a script file name.
+- **`scrambleNextMission`:** the Omniweb screen's continue message (0x1fe2a) goes to `IDGUI_SCRAMBLE` (0x186c3) when campaign +0x30 is set,
+  otherwise to `IDGUI_SP_MAIN` (0x186b6). That matches the owner's observation (no campaign screen, no vehicle bay, no save). The
+  scramble screen's own path into the mission is not traced here.
+- **`campaignInfo` is the script's `Campaign` block** (the exe makes it with `Campaign campaignInfo { usePlanetInv = true; };` when a campaign file has
+  none). Its registered fields are `name`, `usePlanetInv`, `scanX`, `encyclopedia`, `curMission` (+0x20), `curDate`, `techLevel`,
+  `playerTeam`, `playerRace`, `cinematicRec`, `cinematicSmk` and `campaignEndSmk`. **There is no `nextMission` field on it**, so stock
+  `stdlib.cs`'s `campaignInfo.nextMission = %mission;` names no engine field. The field the engine reads is `curMission`.
+- **The console command `loadSinglePlayMission` does nothing in 1.000:** it is registered as id 99 (`mov ecx,0x6c9fa4` / `mov edx,0x63` at 0x4af59a), and
+  entry 99 of the command switch's jump table (0x4afe7d) is the default, which returns `"true"` (0x4bb71d). The crash on a bare call
+  that `SS function.doc` reports may belong to a later build (our 1.004 table puts that command in another case), or the stock script
+  function of the same name may have run instead of the command; not checked.
