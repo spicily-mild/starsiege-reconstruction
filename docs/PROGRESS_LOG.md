@@ -5559,3 +5559,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ALL CHECKS PASSED. Row in placeholder_names.csv.
 - Same day, cheap: hudDlgPref_p2 (onRemove 0x528fd0, 68 B + 60 B data) in at data 0x6dfaa3 (not dword-aligned; the relink accepts it).
   Its real headers put the C38 literals .sae .dtb .dtf before its strings; light declarations in the part instead (W-050). 876 files, 60.332%.
+- Same day (90th, lead): header requests of the wave. fearGuiTextFormat_p.h declares `GuiTextWrap()` 0x4ff88c and names +0x218 `value` (from the
+  briefing's use; placeholder_names row), debriefDelegate_p.h includes it instead of its copy; guiTextEdit_p.h includes soundFX.h instead of the
+  Sfx::Manager stand-in (W-035 resolved) and declares `GuiTextEdit()` 0x4e269c; hudDlgPref.h includes guiCombo_p.h instead of three stand-ins.
+  W-041 stays open: ircTextEdit_p.h including guiTextEdit_p.h breaks dlgIRCChat_p1 (guiIRCListBox.h has its own GuiTextList). ALL CHECKS PASSED, 876 files, 60.332%.
