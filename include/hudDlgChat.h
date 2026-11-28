@@ -6,7 +6,7 @@
 #define _HUDDLGCHAT_H_
 
 #include "simGuiHud2.h"
-#include "ircTextEdit_p.h"   // GuiTextEdit with its constructor 0x4e269c (guiTextEdit_p.h lacks it)
+#include "ircTextEdit_p.h"   // GuiIRCTextEdit; GuiTextEdit (constructor 0x4e269c) comes through it from guiTextEdit_p.h
 
 namespace SimGui
 {
