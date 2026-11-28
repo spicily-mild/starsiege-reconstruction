@@ -237,6 +237,7 @@ recon/program/code/esBeamRenderImage_p2.cpp,esBeamRenderImage_p2.obj,0x4929c4,0x
 recon/program/code/esBeamRenderImage_p12.cpp,esBeamRenderImage_p12.obj,0x492cf8,0x492f58,,,1
 recon/program/code/esBeamRenderImage_p3.cpp,esBeamRenderImage_p3.obj,0x493170,0x49328c,,,1
 recon/program/code/esBeamRenderImage_p4.cpp,esBeamRenderImage_p4.obj,0x493360,0x4933c8,,,1
+recon/program/code/esBeamRenderImage_p19.cpp,esBeamRenderImage_p19.obj,0x4933c8,0x493a98,,,1
 recon/program/code/esBeamRenderImage_p6.cpp,esBeamRenderImage_p6.obj,0x493a98,0x493aa0,,,1
 recon/program/code/esBeamRenderImage_p8.cpp,esBeamRenderImage_p8.obj,0x493aa0,0x493d28,,,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1

@@ -2224,7 +2224,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49328c,,class:ESBeamRenderImage+ESBeam,212,unstarted,,0,,,0
 0x493360,,class:ESBeamRenderImage+ESBeam,80,matching,100.0,0,,integration-relink,0
 0x4933b0,ESBeam::processQuery,class:ESBeamRenderImage+ESBeam,24,matching,100.0,0,,integration-relink,0
-0x4933c8,,class:ESBeamRenderImage+ESBeam,1744,unstarted,,0,,,0
+0x4933c8,,class:ESBeamRenderImage+ESBeam,1744,matching,100.0,0,,integration-relink,0
 0x493a98,ESBeam::Persistent::Base_vfunc_5,class:ESBeam::Persistent,8,matching,100.0,0,,integration-relink,0
 0x493aa0,ESBeam::packUpdate,class:ESBeam+ESBeamRenderImage,648,matching,100.0,0,,integration-relink,0
 0x493d28,ESBeam::unpackUpdate,class:ESBeam+ESBeamRenderImage,704,unstarted,,0,,,0

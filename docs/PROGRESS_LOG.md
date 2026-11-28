@@ -5576,3 +5576,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Finding: a call into a byte-identical communal copy names the template argument (which copy the linker took = which type was used).
 - beam7 2026-11-28: step 0x492364 exact (p18, 880 files gate passes); query 0x4933c8 partial draft p19; fe4/i2c/sub_491d64 arg are floats; p14 not
   worked
+- beam8 2026-11-28: query 0x402 handler 0x4933c8 exact (p19, 881 files gate passes); 0x6ed60c is SimGame::isPlayback; p14 not worked
