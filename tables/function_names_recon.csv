@@ -2328,3 +2328,10 @@ addr,name,confidence,evidence
 0x5433d0,SimGui::DebriefDelegate::addBulletText,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
 0x4909f8,ESBeamRenderImage::render,30,exact recon (recon/program/code/esBeamRenderImage_p17.cpp); guess from retail use
 0x492364,ESBeam::step,30,exact recon (recon/program/code/esBeamRenderImage_p18.cpp); guess from retail use
+0x52c498,scanXCompare,30,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52c4c8,ScanXEntry::ScanXEntry,30,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52c504,ScanXEntry::~ScanXEntry,30,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52c550,scanXLoad,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52c86c,scanXWrite,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52cb48,scanXFlush,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x52cb8c,scanXEcho,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)

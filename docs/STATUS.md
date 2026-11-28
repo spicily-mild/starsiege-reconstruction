@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-28, 95th: outside-runs package built and rechecked; 885 files, 60.674%; ALL CHECKS PASSED.)**
+**State (2026-11-28, 96th: W-043/046/049 done, ScanX file in; 886 files, 60.752%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 884 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 17:49, 885 swapped files): PASS, identical outside .reloc
-- from source: 885 files: 1682082 B = 60.63% of game code, 235491 B = 56.22% of game data from source
-- status table: functions: functional 68, lib 701, matching 9752, unstarted 4419
-- status table: BYTES matching: 1683268 of 2774280 reconstructable (60.674%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 885 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 18:00, 886 swapped files): PASS, identical outside .reloc
+- from source: 886 files: 1684244 B = 60.71% of game code, 235659 B = 56.26% of game data from source
+- status table: functions: functional 68, lib 701, matching 9764, unstarted 4408
+- status table: BYTES matching: 1685432 of 2774280 reconstructable (60.752%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 153 functions, 41345 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads: beam6-8 class at its stop rules (p16 too); hidden Tribes files rechecked (`probes/darkstar_accounting.py`). **Outside runs (`docs/OUTSIDE_RUNS.md`): package `../starsiege_outside` waits for the owner's push; its five runs (`outside_runs.csv`: grdMipMake, simGuiBulletSimpleText, SaveGame loadSlotFile, GuiHeadAnimate/GuiCellList onRender) are not worked here meanwhile.** 2. Headers: W-043, W-046, W-049 done 2026-11-28 (notes in their rows); new W-052: SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc (row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads: beam6-8 class at its stop rules (p16 too); hidden Tribes files rechecked (`probes/darkstar_accounting.py`). **Outside runs (`docs/OUTSIDE_RUNS.md`): package `../starsiege_outside` waits for the owner's push; its five runs (`outside_runs.csv`: grdMipMake, simGuiBulletSimpleText, SaveGame loadSlotFile, GuiHeadAnimate/GuiCellList onRender) are not worked here meanwhile.** 2. Headers: W-043, W-046, W-049 done 2026-11-28 (notes in their rows); new W-052: SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc (row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: ScanX file whole in 2026-11-28 (twin of datRegistry_p2; queue label was wrong).
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

@@ -5667,3 +5667,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   cameraFill = ActionCoordinator/find/getFade (W-052, open: getFade's second argument). Size checks for the cameras and PlayerPacketStreamClient.
   223 objects compiled before/after: code and data identical; 31 swapped objects gain communal template instances. ALL CHECKS PASSED, 885
   files, 1,683,268 B (60.674%) unchanged; recon e42aa24.
+- 2026-11-28, 96th (lead, continued): **ScanX file whole in** (`recon/program/code/scanXEntry.cpp`, 0x52c498, data 0x6e03fc; 7 of 7
+  functions exact, +2,164 B: 60.674% -> 60.752%, 886 files, ALL CHECKS PASSED). The queue had it as SimGui::Delegate code in the
+  dlgIRCChat.cpp tail (0x52c480-0x52cc74); the strings ("ScanX is already loaded", "scanX000", "ScanX type: %d, date: %d") show the
+  twin of the encyclopedia file datRegistry_p2.cpp, copied from it: one more field (+0x28, read through a local), datRegistry.lists[0],
+  wrapText on the long text +0x10. ScanXEntry moved out of guiScanXList.h into `recon/include/scanXEntry_p.h` (pad1 +1 now type4/int8,
+  ctor/dtor declared); simGuiScanxEntry, simGuiTicker, omniwebDelegate (not swapped) still compile. Names guesses 0.3/0.5
+  (FearDynamicDataPlugin_p.h command names); +0x24/+0x28 are the echo's "date"/"type" (names id/tag kept).
