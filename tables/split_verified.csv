@@ -287,6 +287,7 @@ recon/program/code/fearPlugin_p2.cpp,fearPlugin_p2.obj,0x4bb840,0x4bb864,,,1
 recon/program/code/esShapeInstance_p1.cpp,esShapeInstance_p1.obj,0x4bbed8,0x4bc158,0x6ccb04,0x6ccb10,2
 recon/program/code/esShapeInstance_p2.cpp,esShapeInstance_p2.obj,0x4bc7c4,0x4bcae8,,,1
 recon/twins/int/code/GuiBitmapCtrl_4be338.cpp,GuiBitmapCtrl_4be338.obj,0x4be338,0x4be3f0,,,1
+recon/program/code/guiCanvas.cpp,guiCanvas.obj,0x4be95c,0x4bee64,0x6cd0ec,0x6cd474,2
 recon/program/code/fearGuiIRCAwayControl.cpp,fearGuiIRCAwayControl.obj,0x4bf698,0x4bf958,0x6cd608,0x6cd764,2
 recon/program/code/fearGuiIRCBanControl.cpp,fearGuiIRCBanControl.obj,0x4bf958,0x4bff24,0x6cd764,0x6cd8fc,3
 recon/program/code/fearGuiIRCChannelList.cpp,fearGuiIRCChannelList.obj,0x4bff24,0x4c0c7c,0x6cd8fc,0x6cdb40,3

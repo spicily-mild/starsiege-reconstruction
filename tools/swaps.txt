@@ -869,3 +869,4 @@ recon/program/code/fearGuiIRCAwayControl.cpp 4bf698 6cd608
 recon/program/code/simGuiEncyEntry_p1.cpp 500744
 recon/program/code/simGuiEncyEntry_p2.cpp 500eb4
 recon/program/code/playDelegate_p1.cpp 53b32c 6e4e00
+recon/program/code/guiCanvas.cpp 4be95c 6cd0ec

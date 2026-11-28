@@ -2233,3 +2233,5 @@ addr,name,confidence,evidence
 0x53b738,SimGui::PlayDelegate::onDialogPush,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
 0x53b794,SimGui::PlayDelegate::onDialogPop,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
 0x53b7ec,exitToShell,30,exact recon (recon/program/code/playDelegate_p1.cpp); guess from retail use
+0x4be95c,SimGui::GuiCanvas::GuiCanvas,90,exact recon (recon/program/code/guiCanvas.cpp); RTTI class name; stores vtable 0x6cd160
+0x4bec94,SimGui::GuiCanvas::onActivateApp,80,exact recon (recon/program/code/guiCanvas.cpp); GWWindow slot 51 (Tribes gwBase.h order); calls Canvas::onActivateApp

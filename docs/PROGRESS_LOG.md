@@ -5427,3 +5427,18 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   HudPalModCtrl local stand-ins). Names: 11 rows in function_names_recon.csv (guesses 0.3-0.5; RTTI class name verified).
 - First full check failed also in p_scane/p_rastdc data (4,623 and 1,578 bytes, files unchanged); the second run did not show them:
   hardware flakiness again (N-014).
+
+## 2026-11-27 (84th session): lead only
+- Lead: guiCanvas.cpp whole (SimGui::GuiCanvas, the game's main window canvas; code 0x4be95c-0x4bee64, data 0x6cd0ec-0x6cd474): 6 of 6
+  functions exact, ALL CHECKS PASSED, 852 files, 59.228% (was 59.182%, +1,288 B). File name GUESS 0.3. Bounds: the 252-byte GUI end
+  block of the file before at 0x4be860; after onActivateApp the IntroDelegate type descriptor 0x4bed24 and its implicit destructor 0x4bed84
+  (C84; emitted because onDeviceChange does dynamic_cast<IntroDelegate *>(getDelegate())), GuiCanvas's descriptor 0x4bedac, nine thunks;
+  0x4bee64 starts a drawing-helper file (0x4bef88, 0x4bf000 called by the HUD and GuiBmpList; validateSaveName 0x4bf3a0; GuiEnterTextEdit
+  0x4bf47c-0x4bf698). What retail shows: onDeviceChange re-checks the CD on DBT_DEVICEARRIVAL / DBT_DEVICEREMOVECOMPLETE (CDInfo::findCD,
+  Redbook close/open, MessageBox with tags 0x200e4-0x200e7, exit(1) on cancel, $consoleWorld::appendedSearchPath re-read); onActivateApp
+  sends IDACTION_STOP to the controlled vehicle when the game loses focus. Tribes has no CD check (owner asked; searched: only
+  GWWindow::onDeviceChange, gwBase.cpp:1503).
+- Forms that decided: two `&&` tests as nested ifs (permuter split_and x2, -S 92.3% -> 100%), then both DEV_BROADCAST pointers cast from
+  `data` (C90). render overrides SimCanvas::render() (no argument; simGuiCanvas.h's render(SimCanvas *) is another function: the first
+  relink failed on it, vtable slot 140). Workaround W-045: CDInfo copied into guiCanvas_p.h (netStats_p.h pulls in actionCoordinator.h,
+  whose camera stand-ins clash with playerPacketStream_p.h). Permuter log: recon/notes/permuter/guiCanvas_onDeviceChange/.
