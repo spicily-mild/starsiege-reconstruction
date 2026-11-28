@@ -71,6 +71,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `gfn.py`: Print Ghidra-exported functions by address or name substring
 - `github_org_survey.py`: List every repository of a GitHub organisation with its file tree (no clone)
 - `gl_exports_check.py`: Does an opengl32.dll (or glu32.dll) export every name retail 1.000 asks it for? Reads the file, runs nothing.
+- `header_change.py`: header_change.py - what a change to recon headers does to every file that includes them
 - `held_check.py`: Held or new? Every file of a zip, a folder or one file against every sha256 this project has recorded.
 - `held_twice.py`: Files of this project that another Starsiege project also holds under the same name
 - `hook_test_projects.py`: Test of .claude/hooks/guard_other_projects.sh
