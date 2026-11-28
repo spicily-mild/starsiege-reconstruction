@@ -11,7 +11,10 @@ class SimObject;
 
 #include "missionBriefInfo_p.h"         // the block structs MissionBriefObjective / MissionBriefInfo / DropPoint and gMissionBriefInfo (split out 2026-11-27)
 
-struct ReportCount { int id; int count; };
+// the element of Reporters lists (GUESS names). The inline ctor gives retails element temporary in reporterAddA/B 0x552f78/0x552fd0
+// (mov eax,edx; mov [esp],eax): header request of missionbr2 2026-11-27d, tested identical there (was ReportCountMk in missionBrief_p2.cpp).
+struct ReportCount { int id; int count; ReportCount(int i, int c) { id = i; count = c; } };
+typedef char ReportCount_size_check[sizeof(ReportCount) == 8 ? 1 : -1];
 struct Reporter                                   // 0x74c13c (vehicle_p.h, staticShape_p.h: Reporter::report 0x55302c)
 {
    Vector<ReportCount> listA;            // +0x00 (0x552f78 adds to it)

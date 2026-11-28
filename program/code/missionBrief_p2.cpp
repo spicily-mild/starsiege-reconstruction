@@ -11,9 +11,7 @@ Vector<MissionBriefObjective *> secondaryObjectives;  // 0x74c12c
 Reporter reporter;                               // 0x74c13c
 Vector<StringTableEntry> missionBriefVolumes;    // 0x74c15c
 
-// ReportCount (missionBrief_p.h) has no constructor there; retail builds the element in a temporary through its register (an inline
-// constructor): a derived temporary does the same (HEADER REQUEST: ReportCount(int, int) in missionBrief_p.h would replace this).
-struct ReportCountMk : ReportCount { ReportCountMk(int i, int c) { id = i; count = c; } };
+// ReportCount(int, int): the inline ctor in missionBrief_p.h gives retail's element temporary (was the derived ReportCountMk here, 2026-11-28).
 
 // 0x552f78 / 0x552fd0 (GUESS names 0.2): count one more report for the id in list A / list B.
 static void reporterAddA(Reporter *r, int id)
@@ -25,7 +23,7 @@ static void reporterAddA(Reporter *r, int id)
          r->listA[i].count++;
          return;
       }
-   r->listA.push_back(ReportCountMk(id, 1));
+   r->listA.push_back(ReportCount(id, 1));
 }
 
 static void reporterAddB(Reporter *r, int id)
@@ -37,7 +35,7 @@ static void reporterAddB(Reporter *r, int id)
          r->listB[i].count++;
          return;
       }
-   r->listB.push_back(ReportCountMk(id, 1));
+   r->listB.push_back(ReportCount(id, 1));
 }
 
 static inline bool isHostileTo(char a, unsigned char b)
