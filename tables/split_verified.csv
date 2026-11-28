@@ -226,9 +226,9 @@ recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
 recon/program/code/simCameraFly_p5.cpp,simCameraFly_p5.obj,0x48d1c0,0x48d238,,,1
 recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3
 recon/program/code/simCameraWaypoint_p2.cpp,simCameraWaypoint_p2.obj,0x48ef14,0x48f388,0x6c74a4,0x6c7538,1
-recon/program/code/esBeamRenderImage_p17.cpp,esBeamRenderImage_p17.obj,0x4909f8,0x491394,0x6c7538,0x6c7588,1
+recon/program/code/esBeamRenderImage_p17.cpp,esBeamRenderImage_p17.obj,0x4909f8,0x491394,0x6c7538,0x6c7568,1
 recon/program/code/esBeamRenderImage_p10.cpp,esBeamRenderImage_p10.obj,0x491394,0x4913a8,,,1
-recon/program/code/esBeamRenderImage_p13.cpp,esBeamRenderImage_p13.obj,0x4913a8,0x491504,0x6c766c,0x6c7728,1
+recon/program/code/esBeamRenderImage_p13.cpp,esBeamRenderImage_p13.obj,0x4913a8,0x491504,,,1
 recon/program/code/esBeamRenderImage_p1.cpp,esBeamRenderImage_p1.obj,0x491504,0x4916c0,,,1
 recon/program/code/esBeamRenderImage_p15.cpp,esBeamRenderImage_p15.obj,0x4916c0,0x491d64,,,1
 recon/program/code/esBeamRenderImage_p5.cpp,esBeamRenderImage_p5.obj,0x49234c,0x492364,,,1
@@ -240,6 +240,7 @@ recon/program/code/esBeamRenderImage_p4.cpp,esBeamRenderImage_p4.obj,0x493360,0x
 recon/program/code/esBeamRenderImage_p19.cpp,esBeamRenderImage_p19.obj,0x4933c8,0x493a98,,,1
 recon/program/code/esBeamRenderImage_p6.cpp,esBeamRenderImage_p6.obj,0x493a98,0x493aa0,,,1
 recon/program/code/esBeamRenderImage_p8.cpp,esBeamRenderImage_p8.obj,0x493aa0,0x493d28,,,1
+recon/program/code/esBeamRenderImage_p14.cpp,esBeamRenderImage_p14.obj,0x494040,0x4940f0,0x6c7568,0x6c7658,1
 recon/program/code/Weapon_p3.cpp,Weapon_p3.obj,0x495328,0x495354,,,1
 recon/program/code/Weapon_p4.cpp,Weapon_p4.obj,0x495520,0x49557c,,,1
 recon/program/code/Weapon_p5.cpp,Weapon_p5.obj,0x495684,0x495794,,,1

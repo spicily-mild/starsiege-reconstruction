@@ -57,3 +57,5 @@
 @$xt$6ESBeam 49414c
 @%Vector$tui%@push_back$qqrrxui 4025cc
 @ESBeamRenderImage@$bdtr$qqrv 4940f0
+# ESBeam vtable (2026-11-28 tc_dataorder): retail lays it after p14 data; p13 has no _DATA address, needs the 1-byte vtable placeholder (omf_communal._is_vtable)
+@ESBeam@3 6c766c

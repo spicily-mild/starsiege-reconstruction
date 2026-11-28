@@ -5580,3 +5580,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Same day (lead after beam9): p14 (static init/data) exact: beamRandom is Tribes' `Random` with the default seed (lands in _BSS like
   retail 0x720098; `RandomGen(0x8377)` lands in _DATA, quirk C43), texture words `Point2F beamTex[4] = {...}` (GUESS 0.3) in _DATA 0x6c7568.
   Swappable only with p13 parked (vtable block data order); measured 60.610% vs 60.616%: p13 kept, variant saved in recon/notes/variants/beam9_p14, blockers row.
+- Same day (toolchain agent tc_dataorder + lead): p13 and p14 in together. Cause of the ILINK32 assert (IMPORT.CPP 1565): drop_communals' 0-size
+  placeholder for a dropped vtable in an object whose _DATA is empty after the O3 strip; scripts/omf_communal.py now gives vtable placeholders
+  size 1 (no bytes in the exe), pin @ESBeam@3 6c766c, p13 line without _DATA. beam9's p14/p17/header applied. ALL CHECKS PASSED, 882 files, 60.623%.
+  Report recon/notes/reports/tc_dataorder_2026-11-28.md; L2 note in BORLAND_QUIRKS.
