@@ -12,7 +12,7 @@
 #include "tVector.h"
 #include <resManager.h>
 
-class RandomGen;
+class Random;   // was RandomGen (stand-in until 2026-11-28)
 class VehicleRenderImage : public ShadowRenderImage
 {
 public:

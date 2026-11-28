@@ -102,7 +102,7 @@ void ESBeam::sub_4916c0()
    {
       if (SimGame::get()->getManager(SimGame::SERVER) == manager)
          f100 = ((Random *)&beamRandom)->getInt();   // 0x645938 is Tribes' Random::getInt (name table)
-      ((Random *)&rng)->setSeed(f100);   // 0x6458ac Random::setSeed (rng is a RandomGen, same size; the name table knows the Tribes class)
+      rng.setSeed(f100);                 // 0x6458ac Random::setSeed (rng is a RandomGen, same size; the name table knows the Tribes class)
    }
    fe4 = 0;
    curNode = -1;

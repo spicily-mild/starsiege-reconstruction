@@ -84,7 +84,7 @@ public:
 
 // retail: the generator object at 0x71f464 (getInt = 0x645938). GUESS.
 #include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
-extern RandomGen globalRandom;
+extern Random globalRandom;
 // query the vehicle code sends with type 0x401 (vtable slot 9, processQuery); the answer's position is at +0x2c. GUESS layout.
 struct PositionQuery : public SimQuery
 {

@@ -13,7 +13,7 @@
 
 extern const char *currentRaceName;      // retail 0x74c198 (SaveGame.h: gSaveGame.pilot.race)
 
-RandomGen iconRandom(0x8377);            // retail 0x722690, constructed by the static initialiser 0x50367c
+Random iconRandom(0x8377);               // retail 0x722690, constructed by the static initialiser 0x50367c
 
 namespace SimGui
 {

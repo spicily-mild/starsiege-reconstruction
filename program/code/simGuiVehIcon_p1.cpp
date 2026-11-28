@@ -7,7 +7,7 @@
 #include "SaveGame.h"                  // gSaveGame.pilot.race (was the stand-in currentRaceName)
 
 // was `extern const char *currentRaceName;` (stand-in, retail 0x74c198): it is gSaveGame.pilot.race (SaveGame.h)
-extern RandomGen iconRandom;   // retail 0x722690, constructed by the static initialiser 0x50367c (not in a part)
+extern Random iconRandom;   // retail 0x722690, constructed by the static initialiser 0x50367c (not in a part)
 
 namespace SimGui
 {

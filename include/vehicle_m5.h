@@ -9,7 +9,7 @@ typedef Vector<Vector<int> *> DmgLookup;
 inline bool coordZero(float a) { return a * a < 1e-12f; }
 inline bool vecZero(const Point3F &v) { return coordZero(v.x) && coordZero(v.y) && coordZero(v.z); }
 // the second random generator of file A (retail 0x71f870; the first is globalRandom 0x71f464); veh10 GUESS name
-extern RandomGen shakeRandom;
+extern Random shakeRandom;
 // a navigation marker (the Starsiege class in 0x4882a0-0x4899b0: ESNavMarker?; veh10 GUESS 0.2): only the fields Vehicle reads (0x469174)
 struct NavMarker { char pad00[0x3c]; int f3c; char pad40[8]; float f48; char pad4c[0xbc - 0x4c]; Point3F pos; char pad_c8[0x194 - 0xc8]; char kind194; char pad195[3]; int index198; char pad19c[0x22c - 0x19c]; NavMarker(); /* 0x48840c */ };
 NavMarker *sub_488b1c(int id, SimManager *m);                     // 0x488b1c (veh10 GUESS 0.2: the marker with this id)

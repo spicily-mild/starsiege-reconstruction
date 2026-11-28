@@ -73,7 +73,7 @@ void Damage::destroy(Component *c)
    }
 }
 
-static RandomGen damageRandom(0x8377);
+static Random damageRandom(0x8377);
 static TS::Material damageMaterial[4];
 
 // 0x4625e8 (slot 2)

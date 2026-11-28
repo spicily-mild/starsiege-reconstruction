@@ -15,7 +15,7 @@
 
 extern const char *currentRaceName;      // retail 0x74c198 (SaveGame.h)
 
-RandomGen headRandom(0x8377);            // retail 0x722294, constructed by the static initialiser 0x502c54
+Random headRandom(0x8377);               // retail 0x722294, constructed by the static initialiser 0x502c54
 
 
 namespace SimGui

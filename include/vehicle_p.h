@@ -47,7 +47,7 @@ struct PilotRef { int a; Obj9c4 *pilot; };                  // element of the gl
 extern Vector<PilotRef> pilotList;                          // 0x74c0ac (count), array at +0xc
 // the generator at 0x71f464 (getInt = 0x645938, as vehicleOrders.h) and its inline float form
 #include "randomGen_p.h"            // RandomGen (one declaration since 2026-11-28, W-042)
-extern RandomGen globalRandom;
+extern Random globalRandom;
 // (the reaction timers at Vehicle +0x878.. are Tribes DeltaTimers (timer.h; set 0x55dd84, reset 0x55dda4, update 0x55ddb0, operator bool = the trip bits): veh3 found them)
 // Order type masks (copied from vehicleOrders.h; GUESS names)
 enum VehicleOrderType

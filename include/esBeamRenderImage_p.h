@@ -204,7 +204,7 @@ public:
    int nodeCount;                     // +0xfc
    int f100;                          // +0x100
 #ifdef ESBEAM_CTOR_PART
-   RandomGen rng;                     // +0x104 (0x645878 object, 0x3fc B)
+   Random rng;                        // +0x104 (0x645878 object, 0x3fc B)
 #else
    char rng[0x3fc];                   // same bytes for the other parts: naming Vector<int>/RandomGen members instantiates templates and moves the emission of p1-p12 (p6 grew 6 B -> 760 B)
 #endif
