@@ -8,7 +8,6 @@ namespace SimGui
 {
 
 static inline Sfx::Manager *findSfx(SimManager *m) { return (Sfx::Manager *) m->findObject(0x15); }   // GUESS: an inline helper (as chatScheduler.cpp)
-static inline BriefInfoView *briefView() { return (BriefInfoView *) gMissionBriefInfo; }
 
 // 0x542e3c (slot 13)
 bool DebriefDelegate::onAdd()
@@ -41,13 +40,13 @@ bool DebriefDelegate::onAdd()
       startShellMusic();
       return true;
    }
-   if (!briefView()->allowSalvage)
+   if (!gMissionBriefInfo->allowSalvage)
    {
       gSaveGame.inventory = gSaveGame2.inventory;
       for (i = 0; i < 10; i++)
          gSaveGame.campaign->inventory[i] = gSaveGame2.campaign->inventory[i];
    }
-   if (gMissionBriefInfo->successWavFile != 0 && !briefView()->debriefed)
+   if (gMissionBriefInfo->successWavFile != 0 && !gMissionBriefInfo->debriefed)
    {
       Console->evaluate("cdAudioFadeStop();", false, 0, 0);
       Sfx::Manager *sfx = findSfx(manager);
@@ -56,7 +55,7 @@ bool DebriefDelegate::onAdd()
    else
       startShellMusic();
    buildScreen();
-   if (!briefView()->debriefed)
+   if (!gMissionBriefInfo->debriefed)
    {
       for (i = 0; i < 4; i++)
          if (gSaveGame.current[i] != 0)
@@ -65,7 +64,7 @@ bool DebriefDelegate::onAdd()
             gSaveGame.current[i]->updateSkills();
          }
    }
-   briefView()->debriefed = true;
+   gMissionBriefInfo->debriefed = true;
    return true;
 }
 

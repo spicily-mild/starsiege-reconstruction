@@ -45,9 +45,8 @@ extern Vector<MissionBriefObjective *> secondaryObjectives;  // 0x74c12c
 extern void startShellMusic();                          // 0x55ac00 (GUESS name, as optionsDelegate_p.h)
 extern void leaveSaveLoad(SimManager *manager, SimGui::Canvas *canvas);  // 0x53fb3c (GUESS 0.2, as saveLoadDelegate_p.h)
 
-// the first dword after allowSalvage (+0x4c) of the mission-brief info block is a byte flag the debriefing sets (+0x4d); missionBriefInfo_p.h
-// ends the struct with a pad there (WORKAROUND, request to headers: `bool debriefed;  // +0x4d` after allowSalvage)
-struct BriefInfoView { char pad[0x4c]; bool allowSalvage; bool debriefed; };
+// retail 1.000: the debriefing's flag at +0x4d of the mission-brief info is MissionBriefInfo::debriefed (missionBriefInfo_p.h; was the
+// BriefInfoView stand-in until 2026-11-28, W-051 resolved)
 
 namespace SimGui
 {

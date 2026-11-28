@@ -34,6 +34,7 @@ struct MissionBriefInfo : DynDataObject           // block "MissionBriefInfo", r
    const char *endCinematicSmk;          // +0x44
    const char *soundVol;                 // +0x48
    bool allowSalvage;                    // +0x4c
+   bool debriefed;                       // +0x4d: set once the debrief screen ran (retail 0x542e3c, 0x542600 read/write it; GUESS name 0.3, debrief run 2026-11-28)
    const char *preDebriefRec;            // +0x50
 };
 
