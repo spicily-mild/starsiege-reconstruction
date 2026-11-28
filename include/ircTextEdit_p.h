@@ -4,8 +4,8 @@
 // 0 read, 1 write, 7 dtor, 11 inspectRead, 12 inspectWrite, 59 onKeyDown), Responder vtable 0x6ce820 at +0x6c.
 // Layout (constructor 0x4c3a18, onKeyDown, addHistory): +0x45c char historyLimit (the number of lines kept; inspect field 0x62269, read/write
 // field, 0..25), +0x45d char (plain char = signed on Borland; a signed char made a movsx compare, 2026-11-26) historyPos (-1 = not browsing), +0x460 Vector<HistoryLine *> history (16 B).
-// The GuiTextEdit declaration below is a copy of the one in guiTextEdit_p.h (which this file does not include: it lacks the constructor that retail
-// 0x4e269c defines non-inline); a request for the lead is to add `GuiTextEdit();` there. All GuiIRCTextEdit member names are GUESSES (0.3-0.4).
+// GuiTextEdit comes from guiTextEdit_p.h (until 2026-11-28 a private copy stood here: that header lacked the constructor 0x4e269c, W-041).
+// All GuiIRCTextEdit member names are GUESSES (0.3-0.4).
 #ifndef _IRCTEXTEDIT_P_H_
 #define _IRCTEXTEDIT_P_H_
 
@@ -19,33 +19,13 @@
 #include "tVector.h"
 #include <g_barray.h>
 #include "simGuiTextEdit.h"
+#include "guiTextEdit_p.h"
 #include <string.h>
 
 namespace SimGui
 {
 
-class GuiTextEdit : public TextEdit
-{
-private:
-   typedef TextEdit Parent;
-
-public:
-   Resource<GFXFont> hFontEmpty;            // +0x43c
-   Resource<GFXBitmapArray> frameBma;       // +0x440
-   Int32 colour444, colour448, colour44c, colour450;   // +0x444..+0x450
-   Int32 loseFocusMessage;                  // +0x454
-   BYTE lastKey;                            // +0x458
-
-   GuiTextEdit();                                       // 0x4e269c
-   virtual bool onAdd();                                // slot 13, 0x4e2ae0
-   virtual void onKeyDown(const Event &event);          // slot 59 (Responder slot 13), 0x4e2798
-   virtual bool loseFirstResponder();                   // slot 60 (Responder slot 15), 0x4e270c
-   virtual void onMouseEnter(const Event &event);       // slot 68 (Responder slot 4), 0x4e275c
-   virtual void vfunc_58();                             // slot 58, 0x4e278c (GUESS name)
-   virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4e2800
-   void setColours(Int32 a, Int32 b, Int32 c, Int32 d); // 0x4e2734 (GUESS)
-   void loadBitmaps(Int32 tag);                         // 0x4e2b44 (GUESS)
-};
+// GuiTextEdit: guiTextEdit_p.h (included above; it has the constructor 0x4e269c since 2026-11-28; a private copy stood here before, W-041)
 
 // One remembered line: a heap block holding the string pointer (addHistory 0x4c3c2c: new 4 B, strnew copy; trimming deletes the string then the block).
 struct HistoryLine

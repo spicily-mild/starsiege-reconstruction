@@ -10,7 +10,7 @@
 // GuiTextList layout (from its constructor 0x4e349c, the inlined destructor in GuiIRCListBox 0x4c4a80 and the users in this file):
 //   +0x2e0 Vector<Entry> textList (16 B; chunk 5; the row count is textList.size() = +0x2e0, the array pointer +0x2ec; Entry = 12 B,
 //          the text at +4)   +0x2f0 bool enumerate (0)   +0x2f1 bool noDuplicates (1)   +0x2f4 a Resource handle (unlocked by the
-//          destructor: GUESS Resource<GFXFont>)   +0x2f8 Int32 selectedRow (-1)   +0x2fc Int32 cellHeight (0, the row height; set by
+//          destructor: Resource<GFXBitmap>, IDBMP_LIST_ARROW; was GUESS Resource<GFXFont>)   +0x2f8 Int32 selectedRow (-1)   +0x2fc Int32 cellHeight (0, the row height; set by
 //          onAdd 0x4e2d94, not seen here)   ctor also sets +0x1b4 (ActiveCtrl::active) = 1 and +0x1b0 (onSelectedCursorTag) = 0x224d6.
 //   Its destructor is not a function of its own: ~GuiIRCListBox 0x4c4a80 runs the member destructors of GuiTextList and SimpleText
 //   inline (the three font resources at +0x1cc/+0x1d0/+0x1d4, the Vector at +0x2e0, the handle at +0x2f4) and then Control::~Control.
@@ -35,6 +35,7 @@
 #include "simGuiCanvas.h"
 #include "tVector.h"
 #include "ircClient.h"
+#include "guiTextEdit_p.h"
 
 namespace SimGui
 {
@@ -53,55 +54,9 @@ public:
    void appendMenu(int flags, int id = 0, const char *text = NULL);   // 0x4d5918
 };
 
-// RTTI SimGui::GuiTextList (see the layout above): only what the IRC list boxes use is declared; the virtual slots are the
-// retail ones (class_vtable.py: 13 onAdd, 14 onRemove, 44 onWake, 48 scroll_Line_V, 54 onMouseDown, 59 onKeyDown, 61
-// becomeFirstResponder, 66/67 two virtuals of 16 and 32 bytes at 0x4e2d84 / 0x4e2f90, names GUESSES).
-class GuiTextList : public SimpleText
-{
-private:
-   typedef SimpleText Parent;
-
-public:
-   struct Entry
-   {
-      Int32 stdTag;
-      char *text;
-      void *data;
-   };
-
-   Vector<Entry> textList;       // +0x2e0
-   bool enumerate;               // +0x2f0
-   bool noDuplicates;            // +0x2f1
-   Resource<GFXFont> hFontSelected;   // +0x2f4 (GUESS)
-   Int32 selectedRow;            // +0x2f8
-   Int32 cellHeight;             // +0x2fc
-
-   GuiTextList();                // 0x4e349c
-
-   virtual bool onAdd();                          // slot 13, 0x4e2d94
-   virtual void onRemove();                       // slot 14, 0x4e3488
-   virtual void onWake();                         // slot 44, 0x4e321c
-   virtual Int32 scroll_Line_V();   // slot 48, 0x4e32ec
-   virtual void onMouseDown(const Event &event);  // slot 54, 0x4e2de8
-   virtual void onKeyDown(const Event &event);    // slot 59, 0x4e2fb0
-   virtual bool becomeFirstResponder();           // slot 61, 0x4e3984
-   virtual void vfunc_68(Entry &entry);           // slot 66, 0x4e2d84 (GUESS name: the 1.004 slot number; was vfunc_68() without the argument, retail frees entry.text: textedit run 2026-11-26)
-   virtual void vfunc_69();                       // slot 67, 0x4e2f90 (GUESS name)
-   void inspectRead(Inspect *insp);               // slot 11, 0x4e3440
-   void inspectWrite(Inspect *insp);              // slot 12, 0x4e33e8
-   DECLARE_PERSISTENT(GuiTextList);
-   Persistent::Base::Error write( StreamIO &sio, int, int );   // slot 1, 0x4e32f4
-   Persistent::Base::Error read( StreamIO &sio, int, int );    // slot 0, 0x4e3350
-
-   // non-virtual members, defined by simGuiTextEdit_p0a..p7 (same names as guiTextEdit_p.h; added 2026-11-26 for the callers that used stand-in classes)
-   int findEntry(const char *text);                   // 0x4e3280 (swapped twin)
-   void clear();                                      // 0x4e3260
-   int getNumEntries();                               // 0x4e3504
-   void addEntry(const char *text);                   // 0x4e36b0
-   void setSelected(int index);                       // 0x4e3838
-   int getSelectedIndex();                            // 0x4e3884
-   const char *getSelectedText();                     // 0x4e388c
-};
+// SimGui::GuiTextList: guiTextEdit_p.h (included above). Until 2026-11-28 a partial copy stood here, with +0x2f4 as Resource<GFXFont>
+// hFontSelected; retail loads it by tag 0x27110 IDBMP_LIST_ARROW and draws it with drawBitmap2d, so guiTextEdit_p.h's Resource<GFXBitmap>
+// hBmpSelected is kept (W-041: one declaration, so ircTextEdit_p.h and this header can be included together).
 
 class GuiIRCListBox : public GuiTextList
 {
