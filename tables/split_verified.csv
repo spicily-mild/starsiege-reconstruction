@@ -788,6 +788,7 @@ recon/ml/code/m_trig.asm,m_trig.obj,0x64f40c,0x64f4b4,0x70e950,0x70f152,2
 recon/ted/code/simTed.cpp,simTed.obj,0x64f4b4,0x6574e0,0x70f154,0x70f80c,5
 recon/ted/code/tedPlugin.cpp,tedPlugin.obj,0x6574e0,0x65b130,0x70f80c,0x711dc4,6
 recon/ted/code/tedwindow.cpp,tedwindow.obj,0x65b130,0x65d5a0,0x711dc4,0x712b34,4
+recon/common/code/simVolumetric2_p0.cpp,simVolumetric2_p0.obj,0x65d5a0,0x65e204,0x712b34,0x712b98,1
 recon/common/code/simVolumetric2_p1.cpp,simVolumetric2_p1.obj,0x65e204,0x65e618,,,1
 recon/common/code/simVolumetric2_p2.cpp,simVolumetric2_p2.obj,0x65f218,0x65f5d4,,,1
 recon/common/code/simVolumetric2_p3.cpp,simVolumetric2_p3.obj,0x65f7d8,0x65f7fc,,,1
@@ -795,6 +796,7 @@ recon/common/code/simVolumetric2_p4.cpp,simVolumetric2_p4.obj,0x65f858,0x65fce0,
 recon/common/code/simVolumetric2_p5.cpp,simVolumetric2_p5.obj,0x6603d8,0x6609a8,,,1
 recon/common/code/simVolumetric2_p6.cpp,simVolumetric2_p6.obj,0x660b58,0x660cd0,,,1
 recon/common/code/simVolumetric2_p7.cpp,simVolumetric2_p7.obj,0x660e50,0x660fd0,,,1
+recon/common/code/simVolumetric2_p8.cpp,simVolumetric2_p8.obj,0x660fd0,0x661028,,,1
 recon/common/code/baseShadowRenderImage.cpp,baseShadowRenderImage.obj,0x661100,0x662854,0x712c6c,0x712cb4,3
 recon/common/code/ircClient.cpp,ircClient.obj,0x662854,0x668430,0x712cb4,0x71352c,4
 recon/common/code/commonPersTags.cpp,commonPersTags.obj,0x668430,0x66856c,0x71352c,0x7135f0,2

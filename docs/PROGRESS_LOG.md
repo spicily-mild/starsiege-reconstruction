@@ -5447,3 +5447,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   classes moved to a new header esPartEvents_p.h (name GUESS 0.2; vehicle_m.h includes it); p3 includes only that. 853 files, 59.282%
   (was 59.228%), ALL CHECKS PASSED. ScanxEntry drawFrame 0x501814 left: its twin GuiEncyEntry::drawFrame is at the stop rule in the
   field-wise form (-S 89.3%), so the same form cannot make it exact.
+- Lead: simVolumetric2_p0 (drawSquare 0x65d5a0, 3168 B, exact but in no part) and _p8 (the static initialiser 0x660fd0 of octoPoints[16],
+  clipPoints[16], textCoord[4]) in: 855 files, 59.400% (was 59.282%), ALL CHECKS PASSED. p8 defines the three arrays (textCoord not static
+  there: p1/p2 use it), p0 declares them extern. p0's data must hold what retail has after octpts at 0x712b34: vol_type_filter (pointer at
+  0x712b74, the line 776 that the other parts leave out) and the file's literal pool (".sae" ".dtb" ".dtf" "IDITG_SV_TYPE*"); the first
+  relink without line 776 failed on that (16 B). Parts made by recon/program/tools_volumetric/mkparts.py.

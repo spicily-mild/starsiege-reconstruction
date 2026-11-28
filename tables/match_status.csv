@@ -12743,7 +12743,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x65d3ec,,?gap,44,matching,100.0,0,,integration-relink,0
 0x65d418,,?gap,216,matching,100.0,0,,integration-relink,0
 0x65d4f0,,?gap,176,matching,100.0,0,,integration-relink,0
-0x65d5a0,,?gap,3172,unstarted,,0,,,0
+0x65d5a0,,?gap,3172,matching,100.0,0,,integration-relink,0
 0x65e204,,?gap,400,matching,100.0,0,,integration-relink,0
 0x65e394,,?gap,644,matching,100.0,0,,integration-relink,0
 0x65e618,,?gap,3072,unstarted,,0,,,0
@@ -12783,7 +12783,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x660b58,SimVolumetric::unpackUpdate,darkstar/common/Sim/Code/simVolumetric.cpp,376,matching,100.0,0,,integration-relink,0
 0x660cd0,SimVolumetric::write,darkstar/common/Sim/Code/simVolumetric.cpp,384,unstarted,,0,,,0
 0x660e50,SimVolumetric::read,darkstar/common/Sim/Code/simVolumetric.cpp,384,matching,100.0,0,,integration-relink,0
-0x660fd0,,?gap,92,unstarted,,0,,,0
+0x660fd0,,?gap,88,matching,100.0,0,,integration-relink,0
+0x661028,,?gap,4,unstarted,,0,,,0
 0x66102c,,?gap,104,unstarted,,0,,,0
 0x661094,,?gap,108,unstarted,,0,,,0
 0x661100,,?gap,268,matching,100.0,0,,integration-relink,0

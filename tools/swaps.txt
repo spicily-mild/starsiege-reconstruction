@@ -828,6 +828,7 @@ recon/program/code/esBeamRenderImage_p2.cpp 4929c4
 recon/program/code/esBeamRenderImage_p3.cpp 493170
 recon/program/code/esBeamRenderImage_p4.cpp 493360
 recon/program/code/simGuiVehIcon_p1.cpp 502db0 6db643
+recon/common/code/simVolumetric2_p0.cpp 65d5a0
 recon/common/code/simVolumetric2_p1.cpp 65e204
 recon/common/code/simVolumetric2_p2.cpp 65f218
 recon/common/code/simVolumetric2_p3.cpp 65f7d8
@@ -835,6 +836,7 @@ recon/common/code/simVolumetric2_p4.cpp 65f858
 recon/common/code/simVolumetric2_p5.cpp 6603d8
 recon/common/code/simVolumetric2_p6.cpp 660b58
 recon/common/code/simVolumetric2_p7.cpp 660e50
+recon/common/code/simVolumetric2_p8.cpp 660fd0
 recon/program/code/simGuiHeadAnimate_p1.cpp 501edc 6db490
 recon/program/code/simGuiHeadAnimate_p2.cpp 502624
 recon/program/code/simGuiHeadAnimate_p3.cpp 502a90
