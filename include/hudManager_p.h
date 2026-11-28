@@ -73,14 +73,11 @@ public:
 int hudCanvasLarge(SimManager *manager);             // 0x508aa0 (GUESS 0.3: the canvas is at least 600 x 380)
 
 #ifndef HUDMGR_A_ONLY
-// What +0x270 of the manager points to (the local player's vehicle; the byte at +0x514 is the computer-on state; GUESS 0.2) and the object the
-// manager creates for its two status windows (HudSimpleText-like, 0x278 B, constructor 0x50c968; tags 0x24a46 / 0x24a47 at 0x1f0 / 0x20c).
-struct Vehicle : public SimObject      // a stub under the real name (callers' mangled names: Vehicle::sub_46f0ac, HudManager::setVehicle(Vehicle *))
-{
-   char pad4c[0x514 - 0x4c];
-   bool computerOn;                  // +0x514
-   void sub_46f0ac();                // 0x46f0ac (veh8 GUESS 0.2 in vehicle_p.h)
-};
+// What +0x270 of the manager points to: the local player's Vehicle (only a pointer here; hudManager.cpp and hudManager_p4.cpp, which read
+// its +0x514 computerOn and call sub_46f0ac, include vehicle_p.h). Was a stub `struct Vehicle : SimObject` (pad to +0x514 computerOn,
+// sub_46f0ac) that clashed with the real Vehicle declarations (W-046, headers agent 2026-11-28; sources.py Vehicle / computerOn: the stub
+// and vehicle_p.h's flag514, now computerOn, are the same byte; simGuiHud.h HudVehicle +0x514 computerOn agrees).
+class Vehicle;
 namespace SimGui
 {
 // HudStatusWin (0x278 B, ctor 0x50c968) was SimGui::HudSimpleText (simGuiHud.h); removed 66th, 2026-11-26.

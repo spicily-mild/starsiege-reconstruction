@@ -116,17 +116,7 @@ extern void unpackHostilities(BitStream *bs);
 extern void setHostilityMode();          // 0x4195d4 / 0x4195f4 (called by onAdd depending on teamPlay; GUESS 0.1)
 extern void setHostilityModeTeams();
 
-// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
-// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
-#ifndef ActionCoordinatorId
-#define ActionCoordinatorId     0x275
-#endif
-class ActionCoordinator : public SimObject
-{
-  public:
-   void start();                // 0x4592fc (GUESS name 0.3; was fn4592fc)
-   void stop();                 // 0x4594b8 (GUESS name 0.3; was fn4594b8)
-};
+#include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
 class Object27c : public SimObject       // the object 0x27c of the manager (GUESS 0.1): +0x84 gets the manager's current time
 {
 public:

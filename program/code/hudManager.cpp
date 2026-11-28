@@ -24,6 +24,7 @@
 #include "simAction.h"
 #include "simGuiCanvas.h"
 #include "hudManager_p.h"
+#include "vehicle_p.h"           // Vehicle (+0x514 computerOn, sub_46f0ac); was a stub in hudManager_p.h (W-046)
 #include "simTagDictionary.h"
 #include "simGame.h"
 

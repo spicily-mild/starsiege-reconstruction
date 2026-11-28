@@ -29,6 +29,7 @@
 #include "PlayerManager.h"
 #include "simGuiHudTimerEvent.h"
 #include "actionCoordinator.h"
+#include "vehicle_p.h"           // Vehicle (the dynamic_cast in onSimActionEvent); was the stub of hudManager_p.h (W-046)
 #include <string.h>
 #include <stdio.h>
 #include <windows.h>

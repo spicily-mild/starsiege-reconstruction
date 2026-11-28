@@ -19,6 +19,7 @@
 //  0x474d98  296 B  announce: DIFF 2 B (the manager copy in esi); owns the literal
 //  0x474ec0  864 B  sub_474ec0: functional (this/debris registers swapped)
 #include "vehicle_m.h"
+#include "hudManager_p.h"        // SimGui::HudManager (sub_509ca4); was a stub in vehicle_p.h (W-046)
 #include <string.h>
 #include <stdlib.h>
 #include "console.h"
@@ -37,16 +38,7 @@
 #include <m_dot.h>
 #include <m_mul.h>
 #include <m_mat3.h>
-// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
-// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
-#ifndef ActionCoordinatorId
-#define ActionCoordinatorId     0x275
-#endif
-class ActionCoordinator : public SimObject
-{
-  public:
-   void sub_45990c(Vehicle *vehicle);   // 0x45990c (GUESS name 0.2; the vehicle argument is unused)
-};
+#include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
 
 // inline in retail (GUESS name): the side bits `b` are hostile to the side `a` (neither may be 0)
 inline bool isHostile(char a, char b)

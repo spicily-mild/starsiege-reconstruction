@@ -479,7 +479,9 @@ struct ShieldState                                      // (was Sub0a04; the fir
 };
 typedef ShieldState Sub0a04;                            // the old name, kept for the other users
 
-namespace SimGui { class HudManager : public SimObject { public: char pad4c[0x288 - 0x4c]; void sub_509ca4(int a); }; }   // 0x509ca4 (GUESS 0.1; RTTI size 0x288, as tank_p.h)
+// SimGui::HudManager (RTTI 0x288 B, base SimGui::TSControl): declared in hudManager_p.h, which vehicle_m1.cpp (its one user here, sub_509ca4)
+// includes. Was a stub `class HudManager : public SimObject` (pad to 0x288, sub_509ca4) under the real name (W-046, 2026-11-28).
+namespace SimGui { class HudManager; }
 struct MountAI                           // one record per weapon mount (0x38 B; GUESS names 0.3): the state floats bound to the fire net
 {
    char   pad00[4];
@@ -664,7 +666,8 @@ public:
    float  unk4f0, unk4f4, unk4f8, unk4fc, unk500;   // +0x4f0..+0x500
    float  unk504;                        // +0x504 (tank4: a float, the turn input; was int)
    char   pad508[0x514 - 0x508];
-   char   flag514;                       // +0x514 (veh8 GUESS 0.1: tested by sub_46f244: when clear the lock is dropped)
+   bool   computerOn;                    // +0x514 (GUESS 0.2: the computer-on state, HudManager::setVehicle/onPreRender copy it, as simGuiHud.h HudVehicle;
+                                         // tested by sub_46f244: when clear the lock is dropped; was char flag514, W-046 2026-11-28)
    char   pad515[3];
    Sub518 sub518;                        // +0x518 (an embedded object; 0x46d460 is its member, GUESS 0.2)
    Resource<TS::Shape> hdr590;            // +0x590 (W-008: was Resource<ShapeHdr>/Resource<Shape>; tank3: was ShapeHdr*; retail: a ResourceObject*, +0x14 is the resource) (GUESS 0.2: what the vehicle was made from; +0x14 -> definition, +0xc0 the node count)

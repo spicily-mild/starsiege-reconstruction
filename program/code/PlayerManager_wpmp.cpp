@@ -145,16 +145,7 @@ public:
    void setScopeObject(Vehicle *obj);    // 0x6708f4 (Tribes name, Net::GhostManager; GUESS 0.4)
 };
 
-// ActionCoordinator (actionCoordinator.h), declared here with only the members this file calls: the full header cannot be
-// included yet (its hudManager_p.h stub Vehicle and ChatDispatcher clash with this file's headers; W-032). Was the stand-in Object275/Obj275.
-#ifndef ActionCoordinatorId
-#define ActionCoordinatorId     0x275
-#endif
-class ActionCoordinator : public SimObject
-{
-  public:
-   void onGameResume();         // 0x459750 (GUESS name 0.3; was fn459750)
-};
+#include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
 class Object27c : public SimObject
 {
 public:
@@ -183,11 +174,7 @@ public:
 
 namespace SimGui
 {
-class PlayDelegate : public Delegate
-{
-public:
-   void onEscape();                      // 0x53b518 (playDelegate_p.h; was the stand-in fn53b518)
-};
+// SimGui::PlayDelegate: playDelegate_p.h (through actionCoordinator.h; was a stand-in with only onEscape here, W-046 2026-11-28)
 };
 
 struct ClientRep

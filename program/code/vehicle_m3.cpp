@@ -83,7 +83,7 @@ bool Vehicle::sub_46f244()
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
       return true;
-   if (!flag514)
+   if (!computerOn)
    {
       sub_46f0ac();
       return false;
