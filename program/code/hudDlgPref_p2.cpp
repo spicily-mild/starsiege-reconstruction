@@ -1,13 +1,31 @@
 // Reconstruction (retail 1.000, Starsiege-only; class run `dlgchat` 2026-11-28). Partial file p2 of hudDlgPref.cpp (bounds there): HudDlgPrefPopUp::onRemove 0x528fd0 (68 B).
-#include <g_surfac.h>
-#include "simGuiCanvas.h"
-#include "hudDlgPref.h"
-#include "simTagDictionary.h"
-#include "actionCoordinator.h"
+// Light declarations, not the real headers (2026-11-28, as hostDelegate_t.h): actionCoordinator.h and the simGui headers pull in
+// simAction.h, whose default-argument literals ".sae" ".dtb" ".dtf" (with grdBlock.h/grdFile.h) would open this part's _DATA, but in retail
+// they open the Pref file (bounds in hudDlgPref.cpp) and this part's data is only its own two strings 0x6dfaa3- (BORLAND_QUIRKS O3/C38).
+// Names as in actionCoordinator.h (find 0x45920c, mapActions 0x45a5e8, GUESS 0.3) and simGuiHud.h (HudBaseCtrl::onRemove).
+#include "simBase.h"
 #include "console.h"
 
-extern bool gFlag_74d85c;      // 0x74d85c (the campaign flag)
-extern void execKeyMapActions();   // 0x53a35c (optionsDelegate.cpp)
+class ActionCoordinator : public SimObject
+{
+public:
+   static ActionCoordinator *find(SimManager *manager);   // 0x45920c
+   void mapActions();                                     // 0x45a5e8 (GUESS name 0.3)
+};
+
+namespace SimGui
+{
+class HudBaseCtrl : public SimObject
+{
+public:
+   virtual void onRemove();
+};
+class HudDlgPrefPopUp : public HudBaseCtrl
+{
+public:
+   void onRemove();
+};
+};
 
 namespace SimGui
 {
