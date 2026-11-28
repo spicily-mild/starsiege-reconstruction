@@ -876,3 +876,11 @@ recon/program/code/guiCanvas.cpp 4be95c 6cd0ec
 recon/program/code/snowfall_p2a.cpp 54b440
 recon/program/code/snowfall_p2b.cpp 54b8d0 6e6e70
 recon/program/code/snowfall_p3.cpp 54c2d8
+recon/program/code/simGuiMisBriefController_p1.cpp 4fceb8 6da9ce
+recon/program/code/simGuiMisBriefController_p2.cpp 4fdc0c
+recon/program/code/simGuiMisBriefController_p3.cpp 4fde78 6daa13
+recon/program/code/taggedClassESDestroyEvent.cpp 4839e4 6c6954
+recon/program/code/fearGuiTextFormat_p1.cpp 4ff900
+recon/program/code/fearGuiTextFormat_p2.cpp 4fff3c
+recon/program/code/fearGuiTextFormat_p3.cpp 4ffbf4
+recon/program/code/fearGuiTextFormat_p4.cpp 50023c

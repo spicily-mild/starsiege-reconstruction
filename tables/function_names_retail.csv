@@ -1973,7 +1973,9 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4838b0,112,,,,,,
 0x483920,80,,start:status,,,,
 0x483970,28,Persistent::TaggedClass<ESDestroyEvent>::Persistent::AbstractClass_vfunc_1,carried:vtable-slot,70,0x4871b4,vtable Persistent::TaggedClass<ESDestroyEvent>#1 [same-strings],Persistent::TaggedClass<ESDestroyEvent>#1
-0x48398c,112,,,,,,Persistent::TaggedClass<ESDestroyEvent>#2
+0x48398c,88,,,,,,Persistent::TaggedClass<ESDestroyEvent>#2
+0x4839e4,8,,start:status,,,,
+0x4839ec,0,,start:extra,,,,
 0x4839fc,144,,,,,,
 0x483a8c,120,,,,0x4872d0,callee of 0x43a750 [same-size],
 0x483b04,204,,,,0x487348,callee of 0x43a750 [same-size],
@@ -2722,7 +2724,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4bee3a,10,,,,,,
 0x4bee44,10,,,,,,
 0x4bee4e,10,,,,,,
-0x4bee58,304,,,,,,
+0x4bee58,12,,,,,,
+0x4bee64,292,,start:status,,,,
 0x4bef88,120,,,,,,
 0x4bf000,676,,,,,,
 0x4bf2a4,124,,,,,,
@@ -12781,7 +12784,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x660b58,376,SimVolumetric::unpackUpdate,carried:verified,95,0x682da4,vtable SimVolumetric#26 [same-size],SimVolumetric#26
 0x660cd0,384,SimVolumetric::write,carried:verified,68,0x682f1c,vtable SimVolumetric#1 [same-size],SimVolumetric#1
 0x660e50,384,SimVolumetric::read,carried:verified,95,0x683090,vtable SimVolumetric#0 [same-size],SimVolumetric#0
-0x660fd0,92,,,,,,
+0x660fd0,88,,,,,,
+0x661028,4,,start:status,,,,
 0x66102c,104,,,,,,
 0x661094,108,,,,,,
 0x661100,268,BaseShadowRenderImage::BaseShadowRenderImage,tribes:relinked,85,,,

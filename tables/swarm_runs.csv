@@ -24,3 +24,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-11-27e,wf_92f05a7c-f95,aiman3,claude-sonnet-5-5,156332,71,47658,7788349,130964,1279,72,13.8,3,1080,1 of 1,1080,passed,
 2026-11-27e,wf_92f05a7c-f95,saveload,claude-sonnet-5-5,209728,109,69192,15559114,184360,2271,110,30.9,15,2256,3 of 3,2256,passed,
 2026-11-27e,wf_92f05a7c-f95,profilepack,claude-opus-5-5,162446,62,48584,6842688,320771,1569,63,18.8,16,1784,2 of 2,1784,passed,
+2026-11-27f,wf_bf677994-9e1,persistent,claude-sonnet-5-5,227695,73,75516,10604583,942159,3323,75,44.8,27,13792,0 of 1,0,failed,not in the list: persistent.cpp
+2026-11-27f,wf_bf677994-9e1,csdelegate,claude-sonnet-5-5,178947,78,64912,9534628,327047,1932,78,20.6,5,96,0 of 1,0,failed,not in the list: csDelegate_p9.cpp
+2026-11-27f,wf_bf677994-9e1,textformat,claude-sonnet-5-5,192380,78,59571,10165920,167012,1649,79,23.6,9,1224,4 of 4,1584,passed,
+2026-11-27f,wf_bf677994-9e1,misbriefcont,claude-sonnet-5-5,253724,110,92841,17852543,675750,3601,110,40.9,13,2004,3 of 3,2004,passed,
+2026-11-27f,wf_bf677994-9e1,taggedclasse,claude-sonnet-5-5,167261,56,50226,6441030,141893,1179,56,11.7,15,2692,1 of 1,2688,passed,

@@ -324,6 +324,7 @@ addr,kind,confidence,evidence
 0x4836b8,data_ref,0.9,referenced from .data 0x6c6250
 0x48383c,data_ref,0.9,referenced from .data 0x6c6930
 0x483920,data_ref,0.9,referenced from .data 0x6c6948
+0x4839ec,confirmed,1.0,@CamAxis@get$qqrv
 0x483efc,call_target,0.9,call at 0x483dfb
 0x483fa4,call_target,0.9,call at 0x430149
 0x484010,call_target,0.9,call at 0x404465
@@ -614,6 +615,7 @@ addr,kind,confidence,evidence
 0x4f3334,data_ref,0.9,referenced from .data 0x6d96d4
 0x4f474c,data_ref,0.9,referenced from .data 0x6d97e0
 0x4ff550,data_ref,0.9,referenced from .data 0x6dadcc
+0x500744,recon_reported,0.8,"20 B function after the ctor, fastcall stores id/text then calls layoutText 0x500758; setEntry (guess 0.3)"
 0x503574,confirmed,1.0,@SimGui@GuiVehIcon@showFile$qqrpxc
 0x50367c,data_ref,0.9,referenced from .data 0x6b4158
 0x50368c,recon_reported,0.8,"Axis/Timer-style helper set (Timer::reset 0x503758, getElapsed 0x503764) after the static initialiser 0x50367c; starts the GuiSquadController file whose ctor is 0x503780 (vehicon)"
@@ -1509,4 +1511,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x500744,recon_reported,0.8,"20 B function after the ctor, fastcall stores id/text then calls layoutText 0x500758; setEntry (guess 0.3)"

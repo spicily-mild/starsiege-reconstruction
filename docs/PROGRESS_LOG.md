@@ -5477,3 +5477,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   files (esCSDelegate, PlayerManager, PlayerManager_wpmp, vehicle_m1, vehicle_m5) declare the class partly, because the header's
   hudManager_p.h stub Vehicle and a second ChatDispatcher clash with the vehicle headers: new W-046 for the headers agent. Six rows in
   placeholder_names.csv. check_state --full ALL CHECKS PASSED (858 files, 59.529%, no byte change).
+- 2026-11-27f: persistent block of 27 delegates written as one file (persistent.cpp, generated); relink 3 bytes off (array Debrief) or placement fail
+  (5 members)
+- 2026-11-27 (87th session, wave 2026-11-27f, wf_bf677994-9e1; five Sonnet matchers, cap 60, 45 minutes, 1.02 M agent tokens, 11,684k cost units):
+  858 -> 866 files, 59.529% -> 59.755% (+6,276 B), ALL CHECKS PASSED. In: simGuiMisBriefController_p1-p3 (2,004 B), taggedClassESDestroyEvent.cpp (whole file,
+  2,688 B: really the input-axis file defining CamAxis, the queue label was wrong), fearGuiTextFormat_p1-p4 (1,584 B; the Tribes file has no retail counterpart as
+  one file: GuiTextWrap, GuiTextFormat and GuiHiddenButton are three 1999 files). Not in: persistent.cpp (27 of 27 exact, 13.8 KB, placement fails or 3 typeinfo
+  bytes differ), csDelegate (file name a guess: search-path/volume functions and measureCpuSpeed; p9 = the SplineUpdateEvent file, exact, header fix pending).
+  Cost: 0.54 B per 1,000 units for the wave (taggedclasse 2.28, textformat 0.96, misbriefcont 0.56 in 110 requests despite the cap; persistent and csdelegate 0).
+  Lead's item choice: dlgchat dropped (CHECK THE RANGE), CSDelegate's Tribes lead checked and refuted before the launch. Model pilot closed: all Sonnet.
+  Same session, owner's frame-rate question: every wait import of retail listed, Glide flip Sleep(10) loop found, clock and CD audio ruled out, R-060 to the lab
+  (`docs/AFTER_RECONSTRUCTION.md` §3b).
