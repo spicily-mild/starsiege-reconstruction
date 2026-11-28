@@ -115,6 +115,8 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `omf.py`: Minimal OMF (Intel/Borland) reader and writer for the delinker (docs/DELINK.md, stage 1).
 - `omf_communal.py`: Remove communal definitions (Borland virtual segments, COMDEF 0xB0) from an OMF object, keeping its references to them.
 - `omf_smoketest.py`: Stage 1 of docs/DELINK.md
+- `outside_intake.py`: outside_intake.py - take in a RETURNED outside run (docs/OUTSIDE_RUNS.md)
+- `outside_package.py`: outside_package.py - build the package of outside runs (docs/OUTSIDE_RUNS.md)
 - `parallel_wrap.py`: Wrap-up of a parallel (multi-agent) run, .claude/skills/parallel-run.
 - `parse_ai_bnet.py`: Parse Starsiege .ai files (extras/AI/*.ai)
 - `parse_function_list.py`: Parse the IDA function list exported as OpenOffice XHTML.
@@ -229,6 +231,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `name_strings.py`: Probe (2026-11-20, cheap item "guessed names")
 - `names_census.py`: Census of names (2026-11-24; owner
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
+- `outside_gate.py`: outside_gate.py - the gate of the outside-run checker (outside/tools/check_run.py; docs/OUTSIDE_RUNS.md)
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv

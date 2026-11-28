@@ -1,0 +1,78 @@
+{
+ "range": "0x4be558-0x4be860",
+ "goal": [
+  "0x4be558",
+  "0x4be580",
+  "0x4be62c",
+  "0x4be694",
+  "0x4be784"
+ ],
+ "start": "copy darkstar/SimGui/code/simGuiBulletSimpleText.cpp from your Tribes clone to runs/OR-001/code/ (CARD.md)",
+ "functions": {
+  "0x4be558": {
+   "name": "SimGui::BulletSimpleText::BulletSimpleText",
+   "confidence": "60"
+  },
+  "0x4be580": {
+   "name": "SimGui::BulletSimpleText::~BulletSimpleText",
+   "confidence": "70"
+  },
+  "0x4be62c": {
+   "name": "SimGui::BulletSimpleText::onAdd",
+   "confidence": "70"
+  },
+  "0x4be694": {
+   "name": "SimGui::BulletSimpleText::onRender",
+   "confidence": "70"
+  },
+  "0x4be784": {
+   "name": "SimGui::BulletSimpleText::resize",
+   "confidence": "40"
+  },
+  "0x4be7b4": {
+   "kind": "data",
+   "name": "type descriptor (RTTI) of SimGui::BulletSimpleText",
+   "confidence": "90"
+  },
+  "0x4be820": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be828": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be830": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be838": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be840": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be848": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be850": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  },
+  "0x4be858": {
+   "kind": "thunk",
+   "name": "this-adjusting thunk (add eax,-N; jmp base virtual) of a second base",
+   "confidence": ""
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "range": "0x5e3df0-0x5e4034",
+ "goal": [
+  "0x5e3df0"
+ ],
+ "start": "copy darkstar/Terrain/Code/grdMipMake.cpp from your Tribes clone to runs/OR-002/code/grdMipMake.cpp (CARD.md)",
+ "functions": {
+  "0x5e3df0": {
+   "name": "gridCreateMipMap",
+   "confidence": "80"
+  }
+ }
+}

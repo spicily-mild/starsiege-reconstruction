@@ -1,0 +1,15 @@
+# yours, never committed: the Tribes clone, the tools' output, game files, compiler files, disassembly
+tribes/
+build/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.il?
+*.log
+*.asm
+*.lst
+*.dis
+__pycache__/
+*.pyc

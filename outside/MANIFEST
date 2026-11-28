@@ -1,0 +1,10 @@
+# The template files of the outside-run package (scripts/outside_package.py). One line: SRC (repo-relative; a trailing / copies the
+# folder) and DEST (package-relative). The runs come from tables/outside_runs.csv and outside/runs/<id>/.
+outside/README.md          README.md
+outside/SETUP.md           SETUP.md
+outside/RETURN.md          RETURN.md
+outside/gitignore          .gitignore
+outside/skill/SKILL.md     .claude/skills/outside-run/SKILL.md
+outside/tools/             tools/
+recon/include/             include/
+docs/BORLAND_QUIRKS.md     docs/BORLAND_QUIRKS.md
