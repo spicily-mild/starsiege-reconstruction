@@ -5,6 +5,11 @@ build/
 *.dll
 *.obj
 *.lib
+*.tds
+*.map
+BC5/
+work/
+out/
 *.pdb
 *.il?
 *.log

@@ -23,13 +23,14 @@ to the same bytes as retail at its retail address.
 
 ## How a run works
 1. **Claim** a run: open an issue named after it (`OR-003: claim`), so two people do not work on the same one. The list of runs
-   and their state is the table below; a run's card is `runs/OR-00N/CARD.md`.
+   and their state is the table below; a run's card is `runs/OR-00N/CARD.md`. Work on a branch named `OR-00N-<your handle>`;
+   never push to `main`.
 2. **Work** it: read the card, then `tools/check_run.py` (compile + compare with your exe), `tools/try_variants.py` (try several
    spellings at once) and `tools/sources.py` (where a name is declared in our headers and your Tribes clone). Start with
    `runs/EXAMPLE`: it is solved, and every function must read EXACT with your setup before any other result can be trusted.
 3. **Check** locally: `python tools/check_run.py OR-00N --exe PATH` prints `GOAL MET` when the run's functions are exact.
 4. **Send back** a pull request (or a patch in the issue) as `RETURN.md` describes: the file, any header change as its own diff
-   with the reason, the check output, what you tried.
+   with the reason, the check output, what you tried. Run `python tools/check_clean.py` first: nothing of the game may go out.
 5. **Confirmation:** the project copies the file into its tree, rebuilds and relinks the whole game. Only that full relink confirms
    a result (a function can be exact alone and still break the link, e.g. through its data). We answer in the issue.
 6. **Credit** is by the handle you choose, in the project's records and in this repository's table.
@@ -53,7 +54,7 @@ you tried saves the next person the same work.
     runs/<run>/CARD.md             the task: goal, functions, what is known, what was tried, the stop rule
     runs/<run>/functions.json      the retail functions of the run: address, extent, symbol, guessed name and confidence
     runs/<run>/code/<file>.cpp     the file you work on (a back-port: copy it from your Tribes clone first)
-    tools/                         check_run.py, try_variants.py, sources.py (Python 3, capstone)
+    tools/                         check_run.py, try_variants.py, sources.py, check_clean.py (Python 3, capstone)
     docs/BORLAND_QUIRKS.md         the project's notes on how Borland C++ 5.02 turns source forms into code (script and table
                                    names in it are the project's internal tools; the ones here are in tools/)
     .claude/skills/outside-run/    instructions for working a run with Claude Code

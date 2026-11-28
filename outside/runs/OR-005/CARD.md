@@ -2,6 +2,9 @@
 
 **Kind:** stuck function, stack frame. **File:** `runs/OR-005/code/guiCellList.cpp` (14 functions, retail 0x4e7134-0x4e78d0;
 13 are exact). **Goal:** 0x4e75b4 `GuiCellList::onRender` (236 B with padding) EXACT, every other function still EXACT/CALLS.
+The file has a second open item that is NOT part of this run: `GuiCellList::write`/`read` (0x4e7718, 140 B) are exact but wait on
+a stand-in name on the project's side (a twin class's name must change); the project fixes that itself. So onRender is the one
+code difference, but its exactness alone does not put the whole file into the relink.
 
 ## The function
 | address | size | name (guess) | conf. |

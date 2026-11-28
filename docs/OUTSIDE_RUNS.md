@@ -31,11 +31,62 @@ request is reviewed; no game files and no disassembly are ever published).
 - Contributor tools (`outside/tools/`, our code adapted from port_file/tu_report/funcdiff/calibrate/try_variants/sources):
   `check_run.py` (exe hash check, compile with `calibrate.BASE` and the pipeline's include order and `code\NAME.cpp` path, place
   by functions.json symbol / guessed name / bytes in range / contiguity / order, EXACT/CALLS/DIFF with the first difference
-  disassembled from the contributor's exe; `--diff SYM [-s|-S|--slots]`), `try_variants.py`, `sources.py`, `sslib.py`.
+  disassembled from the contributor's exe; `--diff SYM [-s|-S|--slots]`), `try_variants.py`, `sources.py`, `sslib.py`, and
+  `check_clean.py` (the refusal rules on the contributor's side, before a commit or pull request; RETURN.md asks for its last line).
 - Gate of check_run (2026-11-28; `scripts/probes/outside_gate.py PKG_CLONE`): the score is in check_run.py's docstring.
   Known limits: the type descriptor and the this-adjusting thunks of a class are not compared (communals); a relocation is a
   wildcard, so a wrong callee or cast can read EXACT (`funcdiff.py`'s XT check and the relink catch it here); `order` placement
   is a guess.
+
+## Owner's steps (plain words, exact commands)
+The package folder is `/home/olli/claude/transfer/linux_kit/starsiege_outside` (beside this repo). It is a finished git repository with
+one commit; nothing in its files names you, and its commits are by `Starsiege reconstruction <noreply@invalid>`. Only you push it.
+
+**A. Put it on GitHub (once).**
+1. On github.com: the `+` at the top right, *New repository*. Name it (for example `starsiege-outside`), choose **Private**, and add
+   **nothing** (no README, no .gitignore, no licence: the folder has the first two, and the licence is not decided yet). *Create*.
+2. In a WSL terminal:
+
+       cd /home/olli/claude/transfer/linux_kit/starsiege_outside
+       git log --format='%an <%ae>'            # must show only: Starsiege reconstruction <noreply@invalid>
+       python3 -I tools/check_clean.py         # must end with: check_clean: clean
+       git remote add origin https://github.com/YOUR-ACCOUNT/starsiege-outside.git
+       git push -u origin main
+
+   GitHub asks you to log in (a personal access token, or `gh auth login` if you use the GitHub CLI: your choice; we never run it).
+   GitHub will show your account as the repository's owner and as the one who pushed; the files and commits stay neutral.
+3. *Settings*, *General*, *Features*: keep **Issues** on (claims arrive there).
+
+**B. Invite people.** *Settings*, *Collaborators*, *Add people*, their GitHub handle; they accept the invitation. On a personal
+account every collaborator can also push; the README asks them to work on a branch `OR-00N-<handle>` and open a pull request.
+(Branch protection for a private repository may need a paid plan or an organization on GitHub; not needed for a pilot: nothing on
+GitHub is trusted until we confirm it here.)
+
+**C. A claim arrives** as an issue named like `OR-003: claim`. Answer it (for example "ok, it is yours") and tell us
+"OR-003 claimed by HANDLE": we set the row of `tables/outside_runs.csv` to `claimed`.
+
+**D. Returned work arrives** as a pull request (number N), or as a patch file attached to an issue. Do not merge it yet. Hand it to us:
+- a pull request:
+
+       cd /home/olli/claude/transfer/linux_kit/starsiege_outside
+       git fetch origin pull/N/head:return-N
+       git clone -q --branch return-N . /home/olli/claude/transfer/linux_kit/starsiege/data/outside_returns/OR-003/HANDLE
+
+- a patch file (save it anywhere, e.g. your Downloads folder):
+
+       git clone -q /home/olli/claude/transfer/linux_kit/starsiege_outside /home/olli/claude/transfer/linux_kit/starsiege/data/outside_returns/OR-003/HANDLE
+       git -C /home/olli/claude/transfer/linux_kit/starsiege/data/outside_returns/OR-003/HANDLE apply /path/to/the.patch
+
+Then tell us: "OR-003 is back from HANDLE (pull request N), in data/outside_returns/OR-003/HANDLE". We take it in as untrusted
+data (nothing of theirs is run), check it, put it into recon/, and run the full relink.
+
+**E. Our answer.** We tell you **confirmed** (the full relink passed: you merge the pull request on GitHub, or close it with a
+thank-you, and the contributor is credited by handle) or **not yet** with what failed in plain words (you paste it into the pull
+request; the run stays open).
+
+**F. A next package** is built by us into a new folder; bringing its new runs into the pushed repository as one more commit (neutral
+identity, for you to push) is a small step not built yet (an update mode of `outside_package.py`): ask for it when the time comes.
+Before we add anything to the folder, it must be up to date with GitHub (`git -C /home/olli/claude/transfer/linux_kit/starsiege_outside pull`).
 
 ## When a run comes back
 1. **Take it in as data:** the return (a checkout of the contributor's branch, a folder, or the one .cpp) goes under

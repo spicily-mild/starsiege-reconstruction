@@ -10,22 +10,28 @@ named `code`: the compiler is given `code\grdMipMake.cpp`, as Dynamix's makefile
 ## The retail function
 | address | size | name (guess) | conf. | evidence |
 |---|---|---|---|---|
-| 0x5e3df0 | 580 | `gridCreateMipMap` | 80 | the only function in the gap of the terrain library between `grdhrlm` and `grdrender` (the makefile order); calls `MipBlt` |
+| 0x5e3df0 | 580 | `gridCreateMipMap` | 80 | the only function in the gap of the terrain library between `grdhrlm` and `grdrender` (the makefile order); called by the exact `GridRender::buildTexture`; calls `MipBlt` |
 
-## What differs
-- The Tribes file compiles to 534 B, retail is 576 B (+padding); about 58% similar.
-- **The signature.** Tribes: `DWORD gridCreateMipMap(int _mipLevel, Box2I& _area, Point2I& _matMapSize, GridBlock::Material* _matMap,
-  TSMaterialList* _matList, int stride, BYTE *baseAddr, GFXBitmap* _defTex)`: with Borland's register convention the first three
-  go in eax, edx, ecx and five are pushed. Retail has **one stack parameter fewer** (four), and reads a struct **through** the
-  parameter at [ebp+0xc].
-- **The caller** (retail 0x5e8c28, in `GridRender::buildTexture`, a guessed name; its file is a separate job) pushes four stack
-  arguments: a member at +0x40 of the block, a member at +0xe8, a register value, and 0 (the last, `_defTex`; it is 0 as in the
-  Tribes release branch). Stack arguments of a register-convention function are pushed left to right, so the last one is at
-  [ebp+8]. A guess to test first: `int stride, BYTE *baseAddr` were one `GFXBitmap *` in 1999 (the function reads the stride and
-  the bits through it). The two members of the block may be the material map and the material list in another order.
-- A Dynamix debug build of the engine from June 1999 (later than retail 1.000) already has the Tribes signature (eight parameters)
-  and these locals: `yd, yo, y, paletteIndex, size, xd, x, xo, mapI, src_inc, pSrcBM, dst_adj, src_adj, dst_width, dst_start,
-  src_start, srcWidth` and a static `warned`. So the 1999 retail form is older than that build; the local names are evidence.
+## What is known (the signature is settled; the body is the run)
+- **The 1.000 signature, from an exact caller.** Our `GridRender::buildTexture` (in `grdRender.cpp`, already byte-exact in the
+  project's relink, including the call at 0x5e8c28) declares and calls the retail form:
+
+      extern void gridCreateMipMap(int _mipLevel, Box2I& _area, Point2I& _matMapSize, GridBlock::Material* _matMap,
+                                   TSMaterialList* _matList, GFXBitmap* _bitmap, GFXBitmap* _defTex);
+      gridCreateMipMap(mipLevel, mapArea, mapSize, block->materialMap, block->materialList, bitmap, 0);
+
+  With Borland's register convention the first three go in eax, edx, ecx and four are pushed (left to right, so `_defTex` is at
+  [ebp+8] and `_bitmap` at [ebp+0xc]); retail ends with `ret 0x10` (four stack arguments). The parameter list and its order are
+  KNOWN. Open: the return type (the caller uses no result; `void` there is the caller's guess) and the whole body.
+- **The older form writes into the bitmap itself:** inside the function, `bitmap->paletteIndex` (+0x34), the stride (+0x18) and the
+  bits pointer (+0x28) of the `GFXBitmap` are read or set, where the Tribes form takes `int stride, BYTE *baseAddr` and returns the
+  palette index. The name `_bitmap` (and the last parameter's name) are guesses.
+- **Tribes holds a caller of the same older form:** `tribes/program/code/terr.cpp` (line 631 at our commit) passes a bitmap pointer
+  and 0 as the last two arguments. Read it next to `grdMipMake.cpp`.
+- The Tribes file compiles to 534 B, retail is 576 B (+padding). The only callee by name is `MipBlt`.
+- A Dynamix debug build of the engine from June 1999 (later than retail 1.000) has the Tribes signature (eight parameters) and
+  these locals: `yd, yo, y, paletteIndex, size, xd, x, xo, mapI, src_inc, pSrcBM, dst_adj, src_adj, dst_width, dst_start,
+  src_start, srcWidth` and a static `warned`: the retail form is older, but the local names are evidence of the same body.
 - The asserts (`AssertWarn`, `AssertFatal`) compile to nothing in this build (no DEBUG): their text is not in retail.
 
 ## What was tried here
@@ -37,4 +43,5 @@ Two rounds of variants that do not move the first difference: stop and report wh
 ## Commands
     python tools/check_run.py OR-002 --exe PATH/Starsiege.exe [--bcc PATH/BCC32.EXE]
     python tools/check_run.py OR-002 --exe ... --diff gridCreateMipMap -s
-    python tools/sources.py GridBlock Material
+    python tools/sources.py gridCreateMipMap
+    python tools/sources.py paletteIndex GFXBitmap

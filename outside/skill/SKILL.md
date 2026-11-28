@@ -63,5 +63,6 @@ nothing else can be trusted until it passes.
 - `include/` is shared by every run: a change there can break files elsewhere; the project's relink decides.
 
 ## 5. Sending back
-RETURN.md: the file, the header diff with reasons, the last `check_run.py` output, what was tried, rough cost, and the statement
+First `python tools/check_clean.py` (must print `check_clean: clean`; never commit what it refuses). Then RETURN.md: the file, the
+header diff with reasons, the last `check_run.py` output, what was tried, rough cost, and the statement
 (own legal copy; permission to use the work; licence to be decided by the project owner). Credit is by the handle given there.

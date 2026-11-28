@@ -7,7 +7,8 @@ Send a pull request against this repository (or attach a patch to the run's issu
    guess with a confidence (`// GUESS 0.4`).
 2. **Header changes**, if any, as a separate diff of `include/` with one line of reason per change (which retail evidence: a member
    offset, a class size, a vtable slot). The project reviews header changes on their own, because a header reaches every file.
-3. **The check output**: `python tools/check_run.py OR-00N --exe ...` (the whole table) from your last state.
+3. **The check output**: `python tools/check_run.py OR-00N --exe ...` (the whole table) from your last state, and the last line
+   of `python tools/check_clean.py`.
 4. **What you tried**: the spellings and ideas that did not move the first difference (a variants file is fine), and your best idea
    of why. This is wanted even when the goal is not met.
 5. **Rough cost**: time spent, and tokens if an AI assistant did part of the work.
@@ -17,7 +18,10 @@ Send a pull request against this repository (or attach a patch to the run's issu
    > I understand that the licence of the project is to be decided by the project owner before anything is published.
    > Credit me as: <your handle>.
 
-Never include the exe, bytes or data copied from it, disassembly listings, or any compiler file.
+Never include the exe, bytes or data copied from it, disassembly listings, or any compiler file. **Before you commit or send,
+run `python tools/check_clean.py`** (every file git would commit; or give the files): it must print `check_clean: clean`. It
+applies the rules the project uses when it builds this package (no game or compiler file types, no binary file, no
+disassembly-listing line, no hex dump, nothing under `tribes/` or `build/`). Paste its last line into the pull request.
 
 ## What happens then
 The project copies your file into its tree, rebuilds it with the same compiler and flags, and relinks the whole game. If the relink
