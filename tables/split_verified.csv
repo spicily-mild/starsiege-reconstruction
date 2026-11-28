@@ -201,6 +201,7 @@ recon/program/code/vehicle_p3b.cpp,vehicle_p3b.obj,0x48194c,0x481e40,0x6c66d0,0x
 recon/program/code/vehicleRenderImage_p1b.cpp,vehicleRenderImage_p1b.obj,0x482078,0x4820a8,,,1
 recon/program/code/vehicleRenderImage_p2.cpp,vehicleRenderImage_p2.obj,0x4828c8,0x482b68,,,1
 recon/program/code/vehicleRenderImage_p4.cpp,vehicleRenderImage_p4.obj,0x483148,0x4831f0,,,1
+recon/program/code/vehicleRenderImage_p3.cpp,vehicleRenderImage_p3.obj,0x483408,0x4839e4,0x6c67d4,0x6c6954,7
 recon/program/code/navigation_p1.cpp,navigation_p1.obj,0x484624,0x48473c,,,1
 recon/program/code/navigation_p2.cpp,navigation_p2.obj,0x4852b8,0x48536c,,,1
 recon/program/code/navigation_p3.cpp,navigation_p3.obj,0x485db4,0x485e14,,,1

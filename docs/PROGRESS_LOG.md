@@ -5442,3 +5442,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `data` (C90). render overrides SimCanvas::render() (no argument; simGuiCanvas.h's render(SimCanvas *) is another function: the first
   relink failed on it, vtable slot 140). Workaround W-045: CDInfo copied into guiCanvas_p.h (netStats_p.h pulls in actionCoordinator.h,
   whose camera stand-ins clash with playerPacketStream_p.h). Permuter log: recon/notes/permuter/guiCanvas_onDeviceChange/.
+- Lead: vehicleRenderImage_p3.cpp in (ESDestroyEvent/ESRegenEvent getClass/unpack/pack and the end block, 0x483408-0x48398c, exact since
+  the vehiclerende run): its only fault was a ".sae" literal in _DATA from simAction.h (vehicle_m.h -> vehicle_p.h, C38). The two event
+  classes moved to a new header esPartEvents_p.h (name GUESS 0.2; vehicle_m.h includes it); p3 includes only that. 853 files, 59.282%
+  (was 59.228%), ALL CHECKS PASSED. ScanxEntry drawFrame 0x501814 left: its twin GuiEncyEntry::drawFrame is at the stop rule in the
+  field-wise form (-S 89.3%), so the same form cannot make it exact.

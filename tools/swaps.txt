@@ -843,6 +843,7 @@ recon/program/code/simGuiYNButton_p2.cpp 4dbcd4 6d675c
 recon/program/code/vehicleRenderImage_p1b.cpp 482078
 recon/program/code/vehicleRenderImage_p2.cpp 4828c8
 recon/program/code/vehicleRenderImage_p4.cpp 483148
+recon/program/code/vehicleRenderImage_p3.cpp 483408
 recon/program/code/fearGuiIRCHelpControl_p1.cpp 4c33e8 6ce55e
 recon/program/code/esBeamRenderImage_p5.cpp 49234c
 recon/program/code/esBeamRenderImage_p6.cpp 493a98
