@@ -40,12 +40,12 @@ EncyclopediaEntry::EncyclopediaEntry()
    type = -1;
    int8 = 0;
    loaded = 0;
-   timelineText = 0;
+   timeLineTxt = 0;
    int10 = 0;
    lineCount = 0;
    lineStarts = 0;
    lineLengths = 0;
-   eventRichText = 0;
+   eventRichTxt = 0;
    date = 0;
 }
 
@@ -53,8 +53,8 @@ EncyclopediaEntry::~EncyclopediaEntry()
 {
    if(loaded)
    {
-      delete[] timelineText;
-      delete[] eventRichText;
+      delete[] timeLineTxt;
+      delete[] eventRichTxt;
       delete[] lineStarts;
       delete[] lineLengths;
    }
@@ -93,14 +93,14 @@ void encyclopediaLoad(const char *fileName)
          frs.read(&len);
          if(len)
          {
-            entry->timelineText = new char[len];
-            frs.read(len, entry->timelineText);
+            entry->timeLineTxt = new char[len];
+            frs.read(len, entry->timeLineTxt);
          }
          frs.read(&len);
          if(len)
          {
-            entry->eventRichText = new char[len];
-            frs.read(len, entry->eventRichText);
+            entry->eventRichTxt = new char[len];
+            frs.read(len, entry->eventRichTxt);
          }
          frs.read(&entry->lineCount);
          if(entry->lineCount)
@@ -150,14 +150,14 @@ void encyclopediaWrite(const char *fileName, int fontTag, int width, int extraHe
       {
          starts.clear();
          lens.clear();
-         SimGui::wrapText(font, encyclopedia[i]->timelineText, width, starts, lens);
+         SimGui::wrapText(font, encyclopedia[i]->timeLineTxt, width, starts, lens);
          encyclopedia[i]->int10 = font->getHeight() * (starts.size() + 1) + extraHeight;
-         int len = strlen(encyclopedia[i]->timelineText) + 1;
+         int len = strlen(encyclopedia[i]->timeLineTxt) + 1;
          fws.write(4, &len);
-         fws.write(len, encyclopedia[i]->timelineText);
-         len = strlen(encyclopedia[i]->eventRichText) + 1;
+         fws.write(len, encyclopedia[i]->timeLineTxt);
+         len = strlen(encyclopedia[i]->eventRichTxt) + 1;
          fws.write(4, &len);
-         fws.write(len, encyclopedia[i]->eventRichText);
+         fws.write(len, encyclopedia[i]->eventRichTxt);
          fws.write(starts.size());
          for(int j = 0; j < starts.size(); j++)
          {
@@ -184,7 +184,7 @@ void encyclopediaEcho()
    for(int i = 0; i < encyclopedia.size(); i++)
    {
       Console->printf("Encyclopedia date: %d", encyclopedia[i]->date);
-      Console->printf(" Timeline Txt:     %s", encyclopedia[i]->timelineText);
-      Console->printf(" Event Rich Txt:   %s", encyclopedia[i]->eventRichText);
+      Console->printf(" Timeline Txt:     %s", encyclopedia[i]->timeLineTxt);
+      Console->printf(" Event Rich Txt:   %s", encyclopedia[i]->eventRichTxt);
    }
 }

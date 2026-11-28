@@ -78,16 +78,16 @@ void GuiTickerControl::onWake()
    int high = gSaveGame.campaign->intfe78;
    for (ScanXEntry **p = scanXEntries.begin(); idx < scanXEntries.size(); p++)
    {
-      if ((*p)->id >= low)
+      if ((*p)->date >= low)
          break;
       idx++;
    }
    while (idx < scanXEntries.size())
    {
-      if (scanXEntries[idx]->id > high)
+      if (scanXEntries[idx]->date > high)
          break;
       TickerEntry *e = new TickerEntry;
-      switch (scanXEntries[idx]->tag)
+      switch (scanXEntries[idx]->type)
       {
          case 0x1fe2b: e->icon = 1; break;
          case 0x1fe2c: e->icon = 2; break;
@@ -107,8 +107,8 @@ void GuiTickerControl::onWake()
          case 0x1ff2e: e->icon = 16; break;
          default: e->icon = 0; break;
       }
-      e->id = scanXEntries[idx]->id;
-      e->text = scanXEntries[idx]->text1;
+      e->id = scanXEntries[idx]->date;
+      e->text = scanXEntries[idx]->shortTxt;
       wrapText(font, e->text, extent.x - 0x23, e->starts, e->lens);
       e->height = (font->getHeight() * (e->starts.size() + 1)) + 8;
       if (e->icon != 0 && e->height < icons[e->icon]->getHeight() + 8)

@@ -31,7 +31,7 @@ const char *GuiEncyList::selectedText()
 {
    if (encyclopedia.empty())
       return 0;
-   return encyclopedia[selected]->eventRichText;
+   return encyclopedia[selected]->eventRichTxt;
 }
 
 // 0x50800c (slot 44, Control::onWake)

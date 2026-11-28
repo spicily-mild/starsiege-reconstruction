@@ -26,7 +26,7 @@ int _USERENTRY scanXCompare(ScanXEntry **a, ScanXEntry **b)
 {
    ScanXEntry &ea = **a;
    ScanXEntry &eb = **b;
-   int diff = ea.id - eb.id;
+   int diff = ea.date - eb.date;
    if(diff < 0)
       return -1;
    if(diff > 0)
@@ -40,22 +40,22 @@ ScanXEntry::ScanXEntry()
    type4 = -1;
    int8 = 0;
    used = 0;
-   text1 = 0;
-   text2 = 0;
+   shortTxt = 0;
+   longTxt = 0;
    height = 0;
    lineCount = 0;
    lineStart = 0;
    lineLen = 0;
-   id = 0;
-   tag = 0;
+   date = 0;
+   type = 0;
 }
 
 ScanXEntry::~ScanXEntry()
 {
    if(used)
    {
-      delete[] text1;
-      delete[] text2;
+      delete[] shortTxt;
+      delete[] longTxt;
       delete[] lineStart;
       delete[] lineLen;
    }
@@ -94,14 +94,14 @@ void scanXLoad(const char *fileName)
          frs.read(&len);
          if(len)
          {
-            entry->text1 = new char[len];
-            frs.read(len, entry->text1);
+            entry->shortTxt = new char[len];
+            frs.read(len, entry->shortTxt);
          }
          frs.read(&len);
          if(len)
          {
-            entry->text2 = new char[len];
-            frs.read(len, entry->text2);
+            entry->longTxt = new char[len];
+            frs.read(len, entry->longTxt);
          }
          frs.read(&entry->lineCount);
          if(entry->lineCount)
@@ -115,10 +115,10 @@ void scanXLoad(const char *fileName)
             }
          }
          frs.read(&entry->height);
-         frs.read(&entry->id);
+         frs.read(&entry->date);
          int tag;                         // retail reads +0x28 through a local (0x52c7a7), unlike the fields before it
          frs.read(&tag);
-         entry->tag = tag;
+         entry->type = tag;
          scanXEntries[i] = entry;
          if(frs.getStatus())
          {
@@ -154,14 +154,14 @@ void scanXWrite(const char *fileName, int fontTag, int width, int extraHeight)
       {
          starts.clear();
          lens.clear();
-         SimGui::wrapText(font, scanXEntries[i]->text2, width, starts, lens);
+         SimGui::wrapText(font, scanXEntries[i]->longTxt, width, starts, lens);
          scanXEntries[i]->height = font->getHeight() * (starts.size() + 1) + extraHeight;
-         int len = strlen(scanXEntries[i]->text1) + 1;
+         int len = strlen(scanXEntries[i]->shortTxt) + 1;
          fws.write(4, &len);
-         fws.write(len, scanXEntries[i]->text1);
-         len = strlen(scanXEntries[i]->text2) + 1;
+         fws.write(len, scanXEntries[i]->shortTxt);
+         len = strlen(scanXEntries[i]->longTxt) + 1;
          fws.write(4, &len);
-         fws.write(len, scanXEntries[i]->text2);
+         fws.write(len, scanXEntries[i]->longTxt);
          fws.write(starts.size());
          for(int j = 0; j < starts.size(); j++)
          {
@@ -169,8 +169,8 @@ void scanXWrite(const char *fileName, int fontTag, int width, int extraHeight)
             fws.write(lens[j]);
          }
          fws.write(scanXEntries[i]->height);
-         fws.write(scanXEntries[i]->id);
-         fws.write(scanXEntries[i]->tag);
+         fws.write(scanXEntries[i]->date);
+         fws.write(scanXEntries[i]->type);
       }
       fws.close();
    }
@@ -188,8 +188,8 @@ void scanXEcho()
 {
    for(int i = 0; i < scanXEntries.size(); i++)
    {
-      Console->printf("ScanX type: %d, date: %d", scanXEntries[i]->tag, scanXEntries[i]->id);
-      Console->printf(" Short Txt: %s", scanXEntries[i]->text1);
-      Console->printf(" Long  Txt: %s", scanXEntries[i]->text2);
+      Console->printf("ScanX type: %d, date: %d", scanXEntries[i]->type, scanXEntries[i]->date);
+      Console->printf(" Short Txt: %s", scanXEntries[i]->shortTxt);
+      Console->printf(" Long  Txt: %s", scanXEntries[i]->longTxt);
    }
 }

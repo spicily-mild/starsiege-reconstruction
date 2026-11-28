@@ -46,7 +46,7 @@ const char *GuiEncyList::selectedText()
 {
    if (encyclopedia.empty())
       return 0;
-   return encyclopedia[selected]->eventRichText;
+   return encyclopedia[selected]->eventRichTxt;
 }
 
 // 0x50800c (slot 44, Control::onWake)
@@ -119,7 +119,7 @@ void GuiEncyList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateR
          pt.x += 0x48;
          for (int i = 0; i < entry->lineCount; i++)
          {
-            strncpy(line, entry->timelineText + entry->lineStarts[i], entry->lineLengths[i]);
+            strncpy(line, entry->timeLineTxt + entry->lineStarts[i], entry->lineLengths[i]);
             line[entry->lineLengths[i]] = 0;
             sfc->drawText_p(font, &pt, line);
             pt.y += font->getHeight();

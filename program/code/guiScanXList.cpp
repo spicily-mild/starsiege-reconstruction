@@ -74,7 +74,7 @@ int GuiScanXList::descriptionTag()
 {
    if (scanXEntries.empty())
       return 0;
-   switch (scanXEntries[selected]->tag)
+   switch (scanXEntries[selected]->type)
    {
       case 0x1fe2b: return 0x5ad26;
       case 0x1fe2c: return 0x5ad25;
@@ -107,7 +107,7 @@ void GuiScanXList::onWake()
    int i = 0;
    while (i < scanXEntries.size())
    {
-      if (scanXEntries[i]->id >= low)
+      if (scanXEntries[i]->date >= low)
          break;
       extent.y += scanXEntries[i]->height;
       position.y = -extent.y;
@@ -117,7 +117,7 @@ void GuiScanXList::onWake()
    numShown = i;
    while (numShown < scanXEntries.size())
    {
-      if (scanXEntries[numShown]->id > high)
+      if (scanXEntries[numShown]->date > high)
          break;
       extent.y += scanXEntries[numShown]->height;
       numShown++;
@@ -148,18 +148,18 @@ void GuiScanXList::onRender(GFXSurface *sfc, Point2I offset, const Box2I &update
       {
          Point2I pt(offset.x + 6, offset.y + rowTop - position.y + 8);
          ScanXEntry *entry = scanXEntries[index];
-         GFXBitmap *bmp = iconFor(entry->tag);
+         GFXBitmap *bmp = iconFor(entry->type);
          if (bmp)
             sfc->drawBitmap2d(bmp, &pt, GFX_FLIP_NONE);
          pt.x += 0x34;
          pt.y += -5;
          char line[256];
-         makeFileName(entry->id, line);
+         makeFileName(entry->date, line);
          sfc->drawText_p(font, &pt, line);
          pt.y += font->getHeight();
          for (int i = 0; i < entry->lineCount; i++)
          {
-            strncpy(line, entry->text2 + entry->lineStart[i], entry->lineLen[i]);
+            strncpy(line, entry->longTxt + entry->lineStart[i], entry->lineLen[i]);
             line[entry->lineLen[i]] = 0;
             sfc->drawText_p(font, &pt, line);
             pt.y += font->getHeight();
