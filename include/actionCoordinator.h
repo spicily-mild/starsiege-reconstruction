@@ -163,10 +163,7 @@ struct PlayerView { char pad[0x604]; SimObject *targetObj; char pad608[0x610 - 0
 struct TargetView { char pad[0x314]; int ghostId; };                                                      // +0x314 the target's ghost id (GUESS 0.2)
 
 // the objects of other files this file creates or calls (stand-ins; names GUESSES 0.1, sizes from the retail RTTI)
-class SimCameraOrbit : public SimObject { public: char pad[0x424 - 0x4c]; SimCameraOrbit(); };       // ctor 0x40454c
-class SimCameraEasy : public SimObject { public: char pad[0x3d8 - 0x4c]; SimCameraEasy(); };         // ctor 0x4089ac
-class SimCameraFly : public SimObject { public: char pad[0x490 - 0x4c]; SimCameraFly(); };           // ctor 0x48b694
-class SimCameraSpline : public SimObject { public: char pad[0xb0 - 0x4c]; SimCameraSpline(); };      // ctor 0x48ef14 (simCameraWaypoint_p2.cpp)
+#include "cameraStandins_p.h"        // SimCameraOrbit/Easy/Fly/Spline: one set of same-size stand-ins (W-045, 2026-11-28)
 #include "playDelegate_p.h"          // SimGui::PlayDelegate (onEscape 0x53b518; was the stand-in `class PlayDelegate { void sub_53b518(); }` here)
 
 struct FadeTarget { char pad54[0x54]; float color[3]; float alpha; };   // what the cameras hand to getFade: colour at +0x54, alpha at +0x60 (GUESS 0.2)

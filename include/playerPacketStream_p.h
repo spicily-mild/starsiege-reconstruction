@@ -54,10 +54,7 @@ extern void sub_48c98c(SimObject *cam, StreamIO *s);                       // 0x
 
 class PlayerPacketStreamClient;
 // the four camera classes: other files define them (Starsiege-only; retail RTTI sizes 0x424, 0x3d8, 0x490, 0xb0); only the type matters here
-class SimCameraOrbit : public SimObject { public: char pad[0x424 - 0x4c]; ~SimCameraOrbit(); };
-class SimCameraEasy : public SimObject { public: char pad[0x3d8 - 0x4c]; ~SimCameraEasy(); };
-class SimCameraFly : public SimObject { public: char pad[0x490 - 0x4c]; ~SimCameraFly(); };
-class SimCameraSpline : public SimObject { public: char pad[0xb0 - 0x4c]; ~SimCameraSpline(); };
+#include "cameraStandins_p.h"        // SimCameraOrbit/Easy/Fly/Spline: one set of same-size stand-ins (W-045, 2026-11-28)
 
 // retail RTTI RecordingTimeoutEvent (36 B, base SimEvent, vtable 0x6b746c): posted to the stream client when a recording should end (GUESS name 0.3?
 // no: the RTTI name is verified, the member is a guess)
