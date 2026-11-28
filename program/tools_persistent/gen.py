@@ -1,0 +1,79 @@
+# generator for recon/include/persistent_p.h and recon/program/code/persistent.cpp (run: python3 -I gen.py)
+# spec per class: name, size, kind of dtor (inline|ext), extras
+order = "Host Join Splash Options MainMenu Play Dedicated WaitRoom RecPlayer SPMain Intro Loading VehLab VehDepot Omniweb Profile SaveLoad Recruit Debrief SmkCin MapView InputConfig Training IRC Scramble TheTeam Tutorial".split()
+size = dict(Host=0x5c, Join=336, Splash=0x5c, Options=0x5c, MainMenu=0x74, Play=0x60, Dedicated=0x5c, WaitRoom=0x8c, RecPlayer=0x6c,
+            SPMain=0x70, Intro=0x60, Loading=0x5c, VehLab=0x5c, VehDepot=0x5c, Omniweb=0x5c, Profile=0x5c, SaveLoad=0x94, Recruit=0x7c,
+            Debrief=0x6a54, SmkCin=0x60, MapView=0x6c, InputConfig=0x12c, Training=0x6c, IRC=0xb4, Scramble=0x70, TheTeam=0x70, Tutorial=0x60)
+ext_dtor = {"Profile", "Recruit", "IRC"}           # dtor in its own file
+inline_ctor = {"Splash", "MainMenu", "Dedicated", "Intro", "Loading", "SmkCin", "Scramble", "TheTeam", "Tutorial"}
+# members (offset order), replacing the plain pad
+members = {
+ "Join": [(0x58, "void *canvas;"), (0x5c, "int kind;"), (0x60, "AddressBook book;"), (0x90, "int editMode;"), (0x94, "bool flags[3];"),
+          (0x98, "ESCSDelegate::GameInfo info;")],
+ "Debrief": [(0x58, "char head[12];"), (0x64, "SaveGame::Inventory inv0;"), (0x1594, "SaveGame::Inventory inv1;"), (0x2ac4, "SaveGame::Inventory inv2;"), (0x3ff4, "SaveGame::Inventory inv3;"), (0x5524, "SaveGame::Inventory inv4;")],   # five separate members (typeinfo lists five entries; names GUESS)
+ "Training": [(0x58, "int p58;"), (0x5c, "Vector<TrainingMission *> missions;"), (0x6c, "")],
+ "TheTeam": [(0x58, "int p58;"), (0x5c, "Vector<Int32> list;"), (0x6c, "")],
+ "SPMain": [(0x58, "char p58[8];"), (0x60, "Resource<GFXPalette> res;"), (0x64, "")],
+ "Scramble": [],
+ "SmkCin": [(0x58, "int p58;"), (0x5c, "bool flag;"), (0x5d, "")],
+ "Intro": [(0x58, "int p58;"), (0x5c, "bool flag;"), (0x5d, "")],
+ "InputConfig": [(0x58, "void *canvas;"), (0x5c, "short page;"), (0x60, "SimActionMap::Node node;"), (0xd4, "SimInputEvent saved;"),
+                 (0x104, "void *def;"), (0x108, "Vector<SimInputEvent> pending;"), (0x118, "")],
+}
+# virtual overrides per class (only needed for the classes whose vtable is emitted here, but harmless for the others)
+virt = {
+ "Tutorial": "onAdd onNewContentControl onMessage".split(), "TheTeam": "onAdd onNewContentControl onMessage".split(),
+ "Splash": "onAdd onNewContentControl onMessage vfunc_33".split(), "Dedicated": "onAdd onDialogPop onMessage".split(),
+ "MainMenu": "processEvent onAdd preRender onNewContentControl onMessage".split(),
+ "Loading": "onAdd preRender onNewContentControl onMessage".split(), "Intro": "onAdd preRender onNewContentControl onMessage vfunc_33".split(),
+ "SmkCin": "onAdd preRender onNewContentControl onMessage vfunc_33".split(),
+ "SPMain": "onAdd preRender onLoseDelegation onGainDelegation onDialogPush onDialogPop onNewContentControl onMessage".split(),
+}
+decl = {
+ "onAdd": "bool onAdd();", "onRemove": "void onRemove();", "preRender": "void preRender();", "onLoseDelegation": "void onLoseDelegation();",
+ "onGainDelegation": "void onGainDelegation();", "onDialogPush": "void onDialogPush(Control *oldTopGui, Control *dialogGui, Int32 message);",
+ "onDialogPop": "Int32 onDialogPop(Control *dialogGui, Int32 message);", "onNewContentControl": "void onNewContentControl(Control *oldGui, Control *newGui);",
+ "onMessage": "DWORD onMessage(SimObject *sender, DWORD msg);", "processEvent": "bool processEvent(const SimEvent *event);", "vfunc_33": "virtual void vfunc_33();",
+}
+def cls(n):
+    s = size[n]; L = []
+    base = "SPMainDelegate" if n == "Scramble" else "Delegate"
+    L.append("class %sDelegate : public %s\n{\npublic:" % (n, base))
+    if n == "Scramble":
+        L.append("   // 0x6c: a bool set to 1 by the inline constructor (retail 0x52e8b8); size 0x70 = SPMainDelegate")
+        L.append("   bool flag6c;")
+    else:
+        off = 0x58; ms = members.get(n)
+        if ms is None:
+            if s > off: L.append("   char body[0x%x];   // +0x%x: members unknown (size from the `new` of retail's create())" % (s - off, off))
+        else:
+            for o, t in ms:
+                if t: L.append("   " + t + "   // +0x%x" % o)
+                off = o
+                # advance past the member by hand via next entry
+            # tail pad handled by explicit sentinel entry (t == "") marking the member end
+            if ms[-1][1] == "" and s > ms[-1][0]: L.append("   char pad%x[0x%x];" % (ms[-1][0], s - ms[-1][0]))
+            elif ms[-1][1] != "": pass
+    if n not in ext_dtor or True:
+        L.append("   %sDelegate();" % n if n not in inline_ctor else "")
+    if n not in inline_ctor:
+        L.append("   virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here")
+    L.append("   virtual Persistent::AbstractTaggedClass *getClass();   // slot 5")
+    if n in ext_dtor: L.append("   virtual ~%sDelegate();   // slot 7, defined in its own file" % n)
+    else: L.append("   virtual ~%sDelegate() {}   // slot 7" % n)
+    for v in virt.get(n, []) if n in inline_ctor else []:
+        d = decl[v]; L.append("   " + (d if d.startswith("virtual") else "virtual " + d))
+    L.append("};")
+    return "\n".join(x for x in L if x != "")
+hdr = open("/home/olli/claude/transfer/linux_kit/starsiege/recon/program/tools_persistent/hdr_top.txt").read()
+out = hdr + "\nnamespace SimGui\n{\n" + "\n\n".join(cls(n) for n in order) + "\n};\n\n#endif\n"
+open("/home/olli/claude/transfer/linux_kit/starsiege/recon/include/persistent_p.h", "w").write(out)
+tags = open("/home/olli/claude/transfer/linux_kit/starsiege/recon/program/tools_persistent/tags.txt").read().split()
+src = ["// Reconstruction (retail 1.000), Starsiege-only: the delegates' persistence block (see persistent_p.h for bounds and evidence).",
+       '#include "persistent_p.h"', "", "namespace SimGui", "{"]
+for n in order:
+    tg = tags[order.index(n)]
+    src.append("Persistent::TaggedClass<%sDelegate> t%s(FOURCC('%s','%s','%s','%s'));" % (n, n, tg[0], tg[1], tg[2], tg[3]))
+    src.append("Persistent::AbstractTaggedClass *%sDelegate::getClass() { return &t%s; }" % (n, n))
+src.append("};")
+open("/home/olli/claude/transfer/linux_kit/starsiege/recon/program/code/persistent.cpp", "w").write("\n".join(src) + "\n")

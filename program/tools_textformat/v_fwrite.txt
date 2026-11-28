@@ -1,0 +1,57 @@
+@@ old
+   Int32 z = 0;
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+@@ v1
+   Int32 z = 0;
+   sio.write(z);
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+@@ v2
+   Int32 z = 0;
+   sio.write(Int32(0));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+@@ v3
+   Int32 z = 0;
+   Int32 y = 0;
+   sio.write(y);
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));

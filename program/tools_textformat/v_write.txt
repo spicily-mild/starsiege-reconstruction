@@ -1,0 +1,84 @@
+@@ old
+   Int32 z0 = 0;
+   sio.write(z0);
+   Int32 z1 = 0;
+   sio.write(z1);
+   Int32 z2 = 0;
+   sio.write(z2);
+   Int32 z3 = 0;
+   sio.write(z3);
+   Int32 z4 = 0;
+   sio.write(z4);
+   Int32 z5 = 0;
+   sio.write(z5);
+   Int32 z6 = 0;
+   sio.write(z6);
+   Int32 z7 = 0;
+   sio.write(z7);
+   Int32 z8 = 0;
+   sio.write(z8);
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);
+@@ tmp
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(Int32(0));
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);
+@@ zcopy
+   Int32 z = 0;
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(Int32(z));
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);
+@@ zblock
+   Int32 z = 0;
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   { Int32 t = z; sio.write(t); }
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);
+@@ cast
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write((Int32) 0);
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);
+@@ const
+   const Int32 z = 0;
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(z);
+   sio.write(textVPosDelta);
+   return Parent::write(sio, version, user);

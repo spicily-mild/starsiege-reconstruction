@@ -1,0 +1,58 @@
+{
+ "date": "2026-11-27f",
+ "items": [
+  {
+   "name": "csdelegate",
+   "what": "the file at 0x460b60-0x4616ac (queue label Net::CSDelegate, probably wrong)",
+   "range": "0x460a4c-0x4616ac",
+   "limits": "0x460b60-0x4616dc",
+   "brief": "work/briefs/Net_CSDelegate.md",
+   "header": "csDelegate_p.h",
+   "stem": "csDelegate",
+   "facts": "LEAD'S CHECK (2026-11-27): the queue label Net::CSDelegate is probably wrong. tribes/darkstar/Sim/code/netCSDelegate.cpp is already swapped as recon/sim/code/netCSDelegate_p1.cpp/_p2.cpp at 0x66be94/0x66cf14, not here. This range's strings are $consoleWorld::defaultSearchPath, $consoleWorld::appendedSearchPath, $basePath, '%s;%s', 'C:\\\\' (calls setDefaultSearchPath, addVolume, removeVolume, getFullPath) and it ends with Persistent::TaggedClass<SplineUpdateEvent> (0x4614f0-0x4616ac; see recon/include/simCameraSpline_p.h). No Tribes file holds the search-path strings (grep, 2026-11-27). Name the file from what the code does, as a guess with confidence. Files of the outer class Net exist (recon/program/code/netStats.cpp, recon/program/code/netStats_p1.cpp, recon/program/code/netStats_p2.cpp, recon/program/code/netStats_p3.cpp, recon/program/code/netStats_p4.cpp): your rows may be the rest of that file; read them first. Nearest swapped file before your limits: recon/program/code/esCSDelegate_p3.cpp 0x460350-0x460454 (not yours). Nearest swapped file after them: recon/program/code/ssTimerSet.cpp 0x461748-0x462268 (not yours). A Tribes file of the class's name is swapped already (tribes/darkstar/Sim/code/netCSDelegate.cpp): these rows are its rest or another file, decide first."
+  },
+  {
+   "name": "persistent",
+   "what": "the classes SimGui::HostDelegate::Persistent, SimGui::JoinDelegate::Persistent, SimGui::SplashDelegate::Persistent, SimGui::OptionsDelegate::Persistent, SimGui::MainMenuDelegate::Persistent and 22 more and their file",
+   "range": "0x52ce00-0x52fb7c",
+   "limits": "0x52cc08-0x5302d4",
+   "brief": "work/briefs/SimGui_HostDelegate_Persistent.md",
+   "header": "persistent_p.h",
+   "stem": "persistent",
+   "facts": "Nearest swapped file before your limits: recon/program/code/dlgIRCChat_p4.cpp 0x52bdb4-0x52bebc (not yours). Nearest swapped file after them: recon/program/code/hostDelegate_p2.cpp 0x532c30-0x532d54 (not yours)."
+  },
+  {
+   "name": "misbriefcont",
+   "what": "the class SimGui::GuiMisBriefController and its file",
+   "range": "0x4fce94-0x4fe208",
+   "limits": "0x4fcc24-0x4fe114",
+   "brief": "work/briefs/SimGui_GuiMisBriefController.md",
+   "header": "guiMisBriefController_p.h",
+   "stem": "simGuiMisBriefController",
+   "facts": "Nearest swapped file before your limits: recon/program/code/guiServerInfo_p2.cpp 0x4fb21c-0x4fc318 (not yours). Nearest swapped file after them: recon/program/code/guiScoreList.cpp 0x4fe114-0x4ff88c (not yours)."
+  },
+  {
+   "name": "taggedclasse",
+   "what": "the class Persistent::TaggedClass<ESDestroyEvent> and its file",
+   "range": "0x48398c-0x484464",
+   "limits": "0x4839e4-0x484464",
+   "brief": "work/briefs/Persistent_TaggedClass<ESDestroyEvent>.md",
+   "header": "taggedClassESDestroyEvent_p.h",
+   "stem": "taggedClassESDestroyEvent",
+   "facts": "Nearest swapped file before your limits: recon/program/code/vehicleRenderImage_p3.cpp 0x483408-0x4839e4 (not yours). Nearest swapped file after them: recon/program/code/navigation_p1.cpp 0x484624-0x48473c (not yours)."
+  },
+  {
+   "name": "textformat",
+   "what": "BACK-PORT of the Tribes file tribes/program/code/fearGuiTextFormat.cpp to the retail 1.000 form (queue row SimGui::GuiTextWrap+SimGui::GuiTextFormat)",
+   "range": "0x4ff900-0x500380",
+   "limits": "0x4ff900-0x50050c",
+   "brief": "work/briefs/SimGui_GuiTextWrap.md",
+   "header": "fearGuiTextFormat_p.h",
+   "stem": "fearGuiTextFormat",
+   "tribes": [
+    "tribes/program/code/fearGuiTextFormat.cpp"
+   ],
+   "facts": "Nearest swapped file before your limits: recon/program/code/guiScoreList.cpp 0x4fe114-0x4ff88c (not yours). Nearest swapped file after them: recon/program/code/simGuiEncyEntry_p1.cpp 0x500744-0x500bdc (not yours). A Tribes file of the class's name is swapped already (tribes/darkstar/SimGui/code/simGuiTextWrap.cpp, tribes/darkstar/SimGui/code/SimGuiTextFormat.cpp): these rows are its rest or another file, decide first."
+  }
+ ]
+}

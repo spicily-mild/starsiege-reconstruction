@@ -1,0 +1,71 @@
+@@ old
+   if (mbOpaque)
+   {
+      RectI r(offset, Point2I(offset.x + extent.x, offset.y + extent.y));
+      sfc->drawRect2d_f(&r, fillColor);
+   }
+   if (mbBoarder)
+   {
+      RectI r(offset, Point2I(offset.x + extent.x, offset.y + extent.y));
+      sfc->drawRect2d(&r, boarderColor);
+      r.upperL.x++;
+      r.upperL.y++;
+      r.lowerR.x--;
+      r.lowerR.y--;
+      sfc->drawRect2d(&r, boarderColor);
+   }
+@@ r1
+   if (mbOpaque)
+   {
+      RectI r(offset.x, offset.y, offset.x + extent.x, offset.y + extent.y);
+      sfc->drawRect2d_f(&r, fillColor);
+   }
+   if (mbBoarder)
+   {
+      RectI r(offset.x, offset.y, offset.x + extent.x, offset.y + extent.y);
+      sfc->drawRect2d(&r, boarderColor);
+      r.upperL.x++;
+      r.upperL.y++;
+      r.lowerR.x--;
+      r.lowerR.y--;
+      sfc->drawRect2d(&r, boarderColor);
+   }
+@@ r2
+   if (mbOpaque)
+   {
+      RectI r;
+      r.upperL.x = offset.x;
+      r.upperL.y = offset.y;
+      r.lowerR.x = offset.x + extent.x;
+      r.lowerR.y = offset.y + extent.y;
+      sfc->drawRect2d_f(&r, fillColor);
+   }
+   if (mbBoarder)
+   {
+      RectI r(offset.x, offset.y, offset.x + extent.x, offset.y + extent.y);
+      sfc->drawRect2d(&r, boarderColor);
+      r.upperL.x++;
+      r.upperL.y++;
+      r.lowerR.x--;
+      r.lowerR.y--;
+      sfc->drawRect2d(&r, boarderColor);
+   }
+@@ r3
+   if (mbOpaque)
+   {
+      RectI r;
+      r.lowerR.x = offset.x + extent.x;
+      r.lowerR.y = offset.y + extent.y;
+      r.upperL = offset;
+      sfc->drawRect2d_f(&r, fillColor);
+   }
+   if (mbBoarder)
+   {
+      RectI r(offset.x, offset.y, offset.x + extent.x, offset.y + extent.y);
+      sfc->drawRect2d(&r, boarderColor);
+      r.upperL.x++;
+      r.upperL.y++;
+      r.lowerR.x--;
+      r.lowerR.y--;
+      sfc->drawRect2d(&r, boarderColor);
+   }

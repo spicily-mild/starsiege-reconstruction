@@ -1,0 +1,19 @@
+@@ old
+      Point2I local = globalToLocalCoord(event.ptMouse);
+      if (inHitArea(local))
+         stateDepressed = true;
+@@ v1
+      const Event &e = event;
+      Point2I local = globalToLocalCoord(e.ptMouse);
+      if (inHitArea(local))
+         stateDepressed = true;
+@@ v2
+      Point2I local = globalToLocalCoord(event.ptMouse);
+      if (inHitArea(local))
+         stateDepressed = true;
+      (void) &event;
+@@ v3
+      Point2I local;
+      local = globalToLocalCoord(event.ptMouse);
+      if (inHitArea(local))
+         stateDepressed = true;

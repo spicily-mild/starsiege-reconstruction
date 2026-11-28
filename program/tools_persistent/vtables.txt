@@ -1,0 +1,207 @@
+## SimGui::HostDelegate: 92 B, vtable 0x6e32c4, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce00   SimGui::HostDelegate::Persistent::Base_v     8 B
+    7  0x52e648   ?                                           40 B
+   13  0x533c80   SimGui::HostDelegate::onAdd                 76 B
+   28  0x535138   SimGui::HostDelegate::onDialogPop           68 B
+   29  0x533bd8   SimGui::HostDelegate::onNewContentContro   168 B
+   32  0x5334cc   SimGui::HostDelegate::onMessage           1288 B
+## SimGui::JoinDelegate: 336 B, vtable 0x6e39ac, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce08   SimGui::JoinDelegate::Persistent::Base_v     8 B
+    7  0x52e538   SimGui::JoinDelegate::~JoinDelegate        272 B
+   13  0x536080   SimGui::JoinDelegate::onAdd                132 B
+   14  0x536104   SimGui::JoinDelegate::onRemove              48 B
+   23  0x536870   SimGui::JoinDelegate::preRender            468 B
+   27  0x537844   SimGui::JoinDelegate::onDialogPush         188 B
+   28  0x537d04   SimGui::JoinDelegate::SimGui::Delegate_v   180 B
+   29  0x537194   SimGui::JoinDelegate::SimGui::Delegate_v   400 B
+   32  0x537324   SimGui::JoinDelegate::vfunc_32            1256 B
+## SimGui::SplashDelegate: 92 B, vtable 0x6e1900, 34 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce10   SimGui::SplashDelegate::Persistent::Base     8 B
+    7  0x52e510   SimGui::SplashDelegate::~SplashDelegate     40 B
+   13  0x5383d8   ?                                          108 B
+   29  0x5380cc   SimGui::SplashDelegate::SimGui::Delegate   780 B
+   32  0x537f68   SimGui::SplashDelegate::vfunc_32            76 B
+   33  0x5380ac   SimGui::SplashDelegate::vfunc_33            32 B
+## SimGui::OptionsDelegate: 92 B, vtable 0x6e49fc, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce18   SimGui::OptionsDelegate::Persistent::Bas     8 B
+    7  0x52e4e8   SimGui::OptionsDelegate::~OptionsDelegat    40 B
+   13  0x53a30c   SimGui::OptionsDelegate::onAdd              80 B
+   28  0x53a3cc   SimGui::OptionsDelegate::onDialogPop       224 B
+   29  0x539040   SimGui::OptionsDelegate::onNewContentCon    92 B
+   32  0x5386e4   SimGui::OptionsDelegate::onMessage        2396 B
+## SimGui::MainMenuDelegate: 116 B, vtable 0x6e19e0, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce20   SimGui::MainMenuDelegate::Persistent::Ba     8 B
+    7  0x52e4c0   SimGui::MainMenuDelegate::~MainMenuDeleg    40 B
+    8  0x53b188   SimGui::MainMenuDelegate::processEvent      32 B
+   13  0x53aac8   SimGui::MainMenuDelegate::onAdd            256 B
+   23  0x53abc8   ?                                          448 B
+   29  0x53ad88   ?                                          556 B
+   32  0x53a82c   SimGui::MainMenuDelegate::vfunc_32         504 B
+## SimGui::PlayDelegate: 96 B, vtable 0x6e4fa4, 23 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce28   SimGui::PlayDelegate::Persistent::Base_v     8 B
+    7  0x42404c   ?                                           68 B
+    8  0x53b510   SimGui::PlayDelegate::processEvent           8 B
+   13  0x53b370   ?                                          252 B
+   14  0x53b500   SimGui::PlayDelegate::onRemove              16 B
+## SimGui::DedicatedDelegate: 92 B, vtable 0x6e1abc, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce30   SimGui::DedicatedDelegate::Persistent::B     8 B
+    7  0x52e498   SimGui::DedicatedDelegate::~DedicatedDel    40 B
+   13  0x53b9c8   SimGui::DedicatedDelegate::onAdd            60 B
+   28  0x53ba04   SimGui::DedicatedDelegate::SimGui::Deleg   316 B
+   32  0x53b974   SimGui::DedicatedDelegate::vfunc_32         84 B
+## SimGui::WaitRoomDelegate: 140 B, vtable 0x6e54ac, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce38   SimGui::WaitRoomDelegate::Persistent::Ba     8 B
+    7  0x424090   SimGui::WaitRoomDelegate::~WaitRoomDeleg    40 B
+   13  0x53c834   SimGui::WaitRoomDelegate::onAdd            148 B
+   23  0x53c6f8   SimGui::WaitRoomDelegate::preRender        316 B
+   27  0x53e4fc   SimGui::WaitRoomDelegate::onDialogPush     256 B
+   28  0x53e5fc   SimGui::WaitRoomDelegate::onDialogPop      612 B
+   29  0x53c8c8   SimGui::WaitRoomDelegate::onNewContentCo  1080 B
+   32  0x53bc08   SimGui::WaitRoomDelegate::vfunc_32        1128 B
+## SimGui::RecPlayerDelegate: 108 B, vtable 0x6e5824, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce40   SimGui::RecPlayerDelegate::Persistent::B     8 B
+    7  0x52e470   SimGui::RecPlayerDelegate::~RecPlayerDel    40 B
+   13  0x53ebc0   SimGui::RecPlayerDelegate::onAdd           216 B
+   23  0x53edc4   SimGui::RecPlayerDelegate::preRender       552 B
+   28  0x53f198   SimGui::RecPlayerDelegate::onDialogPop      88 B
+   29  0x53ea88   SimGui::RecPlayerDelegate::onNewContentC   312 B
+   32  0x53ec98   SimGui::RecPlayerDelegate::onMessage       300 B
+## SimGui::SPMainDelegate: 112 B, vtable 0x6e5dd0, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce48   SimGui::SPMainDelegate::Persistent::Base     8 B
+    7  0x52e42c   SimGui::SPMainDelegate::~SPMainDelegate     68 B
+   13  0x53f338   SimGui::SPMainDelegate::onAdd               88 B
+   23  0x53f390   ?                                          208 B
+   24  0x53fde8   SimGui::SPMainDelegate::SimGui::Delegate    12 B
+   25  0x53fc68   SimGui::SPMainDelegate::SimGui::Delegate   384 B
+   27  0x540634   SimGui::SPMainDelegate::SimGui::Delegate   292 B
+   28  0x540758   SimGui::SPMainDelegate::SimGui::Delegate   136 B
+   29  0x5400a0   SimGui::SPMainDelegate::SimGui::Delegate  1428 B
+   32  0x53f828   SimGui::SPMainDelegate::vfunc_32           788 B
+## SimGui::IntroDelegate: 96 B, vtable 0x6e1b98, 34 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce50   SimGui::IntroDelegate::Persistent::Base_     8 B
+    7  0x4bed84   ?                                           40 B
+   13  0x54091c   SimGui::IntroDelegate::onAdd                60 B
+   23  0x5408fc   SimGui::IntroDelegate::SimGui::Delegate_    32 B
+   29  0x540958   ?                                          412 B
+   32  0x540824   SimGui::IntroDelegate::vfunc_32             56 B
+   33  0x5408dc   SimGui::IntroDelegate::vfunc_33             32 B
+## SimGui::LoadingDelegate: 92 B, vtable 0x6e1c78, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce58   SimGui::LoadingDelegate::Persistent::Bas     8 B
+    7  0x52e404   SimGui::LoadingDelegate::~LoadingDelegat    40 B
+   13  0x540b44   SimGui::LoadingDelegate::onAdd              60 B
+   23  0x540b80   SimGui::LoadingDelegate::SimGui::Delegat    12 B
+   29  0x540b8c   SimGui::LoadingDelegate::SimGui::Delegat   476 B
+   32  0x540af4   SimGui::LoadingDelegate::vfunc_32           80 B
+## SimGui::VehLabDelegate: 92 B, vtable 0x6e5fcc, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce60   SimGui::VehLabDelegate::Persistent::Base     8 B
+    7  0x52e3dc   SimGui::VehLabDelegate::~VehLabDelegate     40 B
+   13  0x540eb4   SimGui::VehLabDelegate::onAdd               60 B
+   28  0x540f50   SimGui::VehLabDelegate::SimGui::Delegate   276 B
+   29  0x540ef0   SimGui::VehLabDelegate::SimGui::Delegate    96 B
+   32  0x540d98   SimGui::VehLabDelegate::vfunc_32           148 B
+## SimGui::VehDepotDelegate: 92 B, vtable 0x6e60f0, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce68   SimGui::VehDepotDelegate::Persistent::Ba     8 B
+    7  0x52e3b4   SimGui::VehDepotDelegate::~VehDepotDeleg    40 B
+   13  0x541318   SimGui::VehDepotDelegate::onAdd             60 B
+   23  0x541260   SimGui::VehDepotDelegate::SimGui::Delega   184 B
+   28  0x5413b8   SimGui::VehDepotDelegate::SimGui::Delega   168 B
+   29  0x541354   SimGui::VehDepotDelegate::SimGui::Delega   100 B
+   32  0x541190   SimGui::VehDepotDelegate::vfunc_32         208 B
+## SimGui::OmniwebDelegate: 92 B, vtable 0x6e61e8, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce70   SimGui::OmniwebDelegate::Persistent::Bas     8 B
+    7  0x52e38c   SimGui::OmniwebDelegate::~OmniwebDelegat    40 B
+   13  0x5415b0   SimGui::OmniwebDelegate::onAdd              60 B
+   14  0x5415ec   SimGui::OmniwebDelegate::onRemove            8 B
+   25  0x541594   ?                                            4 B
+   29  0x541598   SimGui::OmniwebDelegate::SimGui::Delegat    24 B
+   32  0x541678   SimGui::OmniwebDelegate::vfunc_32          152 B
+## SimGui::ProfileDelegate: 92 B, vtable 0x6e2124, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce78   SimGui::ProfileDelegate::Persistent::Bas     8 B
+    7  0x530304   SimGui::ProfileDelegate::~ProfileDelegat    52 B
+   13  0x530338   SimGui::ProfileDelegate::onAdd              60 B
+   29  0x530374   SimGui::ProfileDelegate::SimGui::Delegat   472 B
+   32  0x530598   SimGui::ProfileDelegate::vfunc_32         1168 B
+## SimGui::SaveLoadDelegate: 148 B, vtable 0x6e6428, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce80   SimGui::SaveLoadDelegate::Persistent::Ba     8 B
+    7  0x52e364   ?                                           40 B
+   13  0x541a64   SimGui::SaveLoadDelegate::onAdd             60 B
+   23  0x5423b4   SimGui::SaveLoadDelegate::SimGui::Delega    52 B
+   28  0x542330   SimGui::SaveLoadDelegate::SimGui::Delega   132 B
+   29  0x541988   SimGui::SaveLoadDelegate::SimGui::Delega   220 B
+   32  0x54228c   SimGui::SaveLoadDelegate::vfunc_32         164 B
+## SimGui::RecruitDelegate: 124 B, vtable 0x6e2240, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce88   SimGui::RecruitDelegate::Persistent::Bas     8 B
+    7  0x530b54   SimGui::RecruitDelegate::~RecruitDelegat    52 B
+   13  0x530cac   SimGui::RecruitDelegate::onAdd              76 B
+   29  0x530cf8   SimGui::RecruitDelegate::onNewContentCon   200 B
+   32  0x530dc0   SimGui::RecruitDelegate::onMessage         172 B
+## SimGui::DebriefDelegate: 27220 B, vtable 0x6e660c, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce90   SimGui::DebriefDelegate::Persistent::Bas     8 B
+    7  0x52e294   SimGui::DebriefDelegate::~DebriefDelegat   208 B
+   13  0x542e3c   SimGui::DebriefDelegate::onAdd             624 B
+   14  0x5425b8   SimGui::DebriefDelegate::onRemove           72 B
+   23  0x542554   SimGui::DebriefDelegate::SimGui::Delegat   100 B
+   29  0x543478   SimGui::DebriefDelegate::SimGui::Delegat 14764 B
+   32  0x542600   SimGui::DebriefDelegate::vfunc_32          312 B
+## SimGui::SmkCinDelegate: 96 B, vtable 0x6e1d54, 34 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ce98   SimGui::SmkCinDelegate::Persistent::Base     8 B
+    7  0x52e26c   ?                                           40 B
+   13  0x547080   SimGui::SmkCinDelegate::onAdd               60 B
+   23  0x547060   SimGui::SmkCinDelegate::SimGui::Delegate    32 B
+   29  0x5470bc   SimGui::SmkCinDelegate::SimGui::Delegate   288 B
+   32  0x546f20   SimGui::SmkCinDelegate::vfunc_32            56 B
+   33  0x547040   SimGui::SmkCinDelegate::vfunc_33            32 B
+## SimGui::MapViewDelegate: 108 B, vtable 0x6e680c, 35 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52cea0   SimGui::MapViewDelegate::Persistent::Bas     8 B
+    7  0x4bbb80   ?                                           40 B
+   13  0x547324   SimGui::MapViewDelegate::onAdd             108 B
+   23  0x5472d8   SimGui::MapViewDelegate::SimGui::Delegat    76 B
+   24  0x5473a4   SimGui::MapViewDelegate::SimGui::Delegat    16 B
+   25  0x547390   SimGui::MapViewDelegate::SimGui::Delegat    20 B
+   29  0x5473b4   SimGui::MapViewDelegate::SimGui::Delegat   116 B
+   32  0x547228   SimGui::MapViewDelegate::vfunc_32          176 B
+   33  0x547428   SimGui::MapViewDelegate::vfunc_33           16 B
+   34  0x547438   SimGui::MapViewDelegate::vfunc_34          608 B
+## SimGui::InputConfigDelegate: 300 B, vtable 0x6e6b80, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52cea8   SimGui::InputConfigDelegate::Persistent:     8 B
+    7  0x52e160   SimGui::InputConfigDelegate::~InputConfi   268 B
+    8  0x548614   SimGui::InputConfigDelegate::processEven    24 B
+    9  0x5485f8   SimGui::InputConfigDelegate::processQuer    28 B
+   13  0x549f84   SimGui::InputConfigDelegate::onAdd          60 B
+   23  0x548594   SimGui::InputConfigDelegate::preRender     100 B
+   27  0x549ff4   SimGui::InputConfigDelegate::onDialogPus   268 B
+   28  0x54a100   SimGui::InputConfigDelegate::onDialogPop   216 B
+   29  0x549fc0   SimGui::InputConfigDelegate::onNewConten    52 B
+   32  0x547d90   SimGui::InputConfigDelegate::onMessage    1492 B
+## SimGui::TrainingDelegate: 108 B, vtable 0x6e6d60, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ceb0   SimGui::TrainingDelegate::Persistent::Ba     8 B
+    7  0x52e0d4   SimGui::TrainingDelegate::~TrainingDeleg   140 B
+   13  0x54a4b0   SimGui::TrainingDelegate::onAdd             60 B
+   29  0x54a44c   SimGui::TrainingDelegate::SimGui::Delega   100 B
+   32  0x54a744   SimGui::TrainingDelegate::vfunc_32         120 B
+## SimGui::IRCDelegate: 180 B, vtable 0x6e0250, 34 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ceb8   SimGui::IRCDelegate::Persistent::Base_vf     8 B
+    7  0x52abc8   SimGui::IRCDelegate::~IRCDelegate           52 B
+    8  0x52b18c   SimGui::IRCDelegate::processEvent           24 B
+   13  0x52abfc   SimGui::IRCDelegate::onAdd                  96 B
+   23  0x52b1a4   SimGui::IRCDelegate::SimGui::Delegate_vf  1276 B
+   27  0x52bdb4   ?                                          264 B
+   28  0x52bebc   IRCChatDelegate::onDialogPop              1376 B
+   29  0x52adb4   SimGui::IRCDelegate::SimGui::Delegate_vf   304 B
+   32  0x52b6a0   ?                                          124 B
+   33  0x52b71c   IRCChatDelegate::onMessage                1688 B
+## SimGui::ScrambleDelegate: 112 B, vtable 0x6e1e34, 33 slots; compared with SimGui::SPMainDelegate (33 slots)
+    5  0x52cec0   SimGui::ScrambleDelegate::Persistent::Ba     8 B
+    7  0x52e090   SimGui::ScrambleDelegate::~ScrambleDeleg    68 B
+## SimGui::TheTeamDelegate: 112 B, vtable 0x6e1f10, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52cec8   SimGui::TheTeamDelegate::Persistent::Bas     8 B
+    7  0x52e05c   SimGui::TheTeamDelegate::~TheTeamDelegat    52 B
+   13  0x54aaa4   SimGui::TheTeamDelegate::onAdd              64 B
+   29  0x54aae4   SimGui::TheTeamDelegate::SimGui::Delegat   168 B
+   32  0x54aa48   SimGui::TheTeamDelegate::vfunc_32           92 B
+## SimGui::TutorialDelegate: 96 B, vtable 0x6e1fec, 33 slots; compared with SimGui::Delegate (32 slots)
+    5  0x52ced0   SimGui::TutorialDelegate::Persistent::Ba     8 B
+    7  0x52e034   SimGui::TutorialDelegate::~TutorialDeleg    40 B
+   13  0x54acd4   SimGui::TutorialDelegate::onAdd             60 B
+   29  0x54ad10   SimGui::TutorialDelegate::SimGui::Delega    28 B
+   32  0x54abe4   SimGui::TutorialDelegate::vfunc_32         132 B

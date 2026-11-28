@@ -1,0 +1,20 @@
+@@ old
+   Int32 unused;
+   Int32 count;
+   Int32 t0, t1;
+@@ A
+   Int32 t0, t1;
+   Int32 unused;
+   Int32 count;
+@@ B
+   Int32 count;
+   Int32 unused;
+   Int32 t0, t1;
+@@ C
+   Int32 t1, t0;
+   Int32 unused;
+   Int32 count;
+@@ D
+   Int32 unused;
+   Int32 t0, t1;
+   Int32 count;

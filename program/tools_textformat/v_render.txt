@@ -1,0 +1,130 @@
+@@ old
+      RectI left;
+      left.upperL.y = frame->height + r.upperL.y;
+      left.upperL.x = r.upperL.x;
+      left.lowerR.x = r.upperL.x + 1;
+      left.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&left, 0xec);
+      RectI right;
+      right.upperL.x = r.lowerR.x - 1;
+      right.upperL.y = frame->height + r.upperL.y;
+      right.lowerR.x = r.lowerR.x - 2;
+      right.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a;
+      a.x = frame->width + r.upperL.x;
+      a.y = r.upperL.y;
+      Point2I b;
+      b.x = r.lowerR.x - frame->width;
+      b.y = r.upperL.y;
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c;
+      c.x = frame->width + r.upperL.x;
+      c.y = r.lowerR.y - 1;
+      Point2I d = Point2I(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v1
+      RectI left(r.upperL.x, frame->height + r.upperL.y, r.upperL.x + 1, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&left, 0xec);
+      RectI right(r.lowerR.x - 1, frame->height + r.upperL.y, r.lowerR.x - 2, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a(frame->width + r.upperL.x, r.upperL.y);
+      Point2I b(r.lowerR.x - frame->width, r.upperL.y);
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v2
+      RectI left;
+      left.upperL.y = frame->height + r.upperL.y;
+      left.upperL.x = r.upperL.x;
+      left.lowerR.x = r.upperL.x + 1;
+      left.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&left, 0xec);
+      RectI right;
+      right.upperL.x = r.lowerR.x - 1;
+      right.upperL.y = frame->height + r.upperL.y;
+      right.lowerR.x = r.lowerR.x - 2;
+      right.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a(frame->width + r.upperL.x, r.upperL.y);
+      Point2I b(r.lowerR.x - frame->width, r.upperL.y);
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v3
+      RectI left(r.upperL.x, frame->height + r.upperL.y, r.upperL.x + 1, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&left, 0xec);
+      RectI right(r.lowerR.x - 1, frame->height + r.upperL.y, r.lowerR.x - 2, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a(frame->width + r.upperL.x, r.upperL.y);
+      Point2I b(r.lowerR.x - frame->width, r.upperL.y);
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d = Point2I(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v4
+      RectI left;
+      left.upperL.y = frame->height + r.upperL.y;
+      left.upperL.x = r.upperL.x;
+      left.lowerR.x = r.upperL.x + 1;
+      left.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&left, 0xec);
+      RectI right;
+      right.upperL.x = r.lowerR.x - 1;
+      right.upperL.y = frame->height + r.upperL.y;
+      right.lowerR.x = r.lowerR.x - 2;
+      right.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a(frame->width + r.upperL.x, r.upperL.y);
+      Point2I b(r.lowerR.x - frame->width, r.upperL.y);
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d = Point2I(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v5
+      RectI left(r.upperL.x, frame->height + r.upperL.y, r.upperL.x + 1, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&left, 0xec);
+      RectI right(r.lowerR.x - 1, frame->height + r.upperL.y, r.lowerR.x - 2, r.lowerR.y - frame->height);
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a;
+      a.x = frame->width + r.upperL.x;
+      a.y = r.upperL.y;
+      Point2I b;
+      b.x = r.lowerR.x - frame->width;
+      b.y = r.upperL.y;
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
+@@ v6
+      RectI left;
+      left.upperL.y = frame->height + r.upperL.y;
+      left.upperL.x = r.upperL.x;
+      left.lowerR.x = r.upperL.x + 1;
+      left.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&left, 0xec);
+      RectI right;
+      right.upperL.x = r.lowerR.x - 1;
+      right.upperL.y = frame->height + r.upperL.y;
+      right.lowerR.x = r.lowerR.x - 2;
+      right.lowerR.y = r.lowerR.y - frame->height;
+      sfc->drawRect2d(&right, 0xec);
+      Point2I a;
+      a.x = frame->width + r.upperL.x;
+      a.y = r.upperL.y;
+      Point2I b;
+      b.x = r.lowerR.x - frame->width;
+      b.y = r.upperL.y;
+      sfc->drawLine2d(&a, &b, 0xec);
+      Point2I c(frame->width + r.upperL.x, r.lowerR.y - 1);
+      Point2I d(r.lowerR.x - frame->width, r.lowerR.y - 1);
+      sfc->drawLine2d(&c, &d, 0xec);
+   }
