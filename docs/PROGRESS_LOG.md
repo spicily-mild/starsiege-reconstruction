@@ -5457,3 +5457,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   avoid the ctor (C30), processArguments (literal after Snowfall::t) and renderSnow (stop rule). initSnow and snowLogicFrame made public in p1
   (static in the 1999 file) so the parts can call them. Rest of the second tier: PlayerManager 15.9 KB (whole file), toolPlugin 14.5 KB
   (functional by the owner's decision), guiTabCtrl 5.2 KB (C30 + register blocker), HUD ctors (C30).
+
+## 2026-11-27, 85th session (lead only): vehicle_m4 draft compiles again (857 files, 59.491%, unchanged; ALL CHECKS PASSED)
+- `vehicle_m4.cpp:212/226`: the two `sub_46963c` calls go through `((Obj604 *)this)`, as `vehicle_m5.cpp` does; the draft compiles.
+- 0x46b4cc (-S 98.1%; retail frame +4 B, `lea esi` first) and processQuery 0x46c7dc (-S 99.0%, same size; xor scheduling of the light
+  query zeroes): two variant rounds each, no gain: stop rule, rows in `tables/blockers.csv`, variant files in `recon/notes/variants/`.
+- Case 0x403 now uses the Tribes `SimLightQuery` (simLightGrp.h; same layout, `ambientIntensity.set()`, same bytes); stand-in Query403
+  kept as a was-comment and a row in `tables/placeholder_names.csv`.
