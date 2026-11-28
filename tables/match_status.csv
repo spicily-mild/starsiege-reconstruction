@@ -2200,11 +2200,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x49061c,,class:SimCameraWaypoint+SimCameraSpline,616,unstarted,,0,,,0
 0x490884,,class:SimCameraWaypoint+SimCameraSpline,40,unstarted,,0,,,0
 0x4908ac,,class:SimCameraWaypoint+SimCameraSpline,332,unstarted,,0,,,0
-0x4909f8,ESBeamRenderImage::render,class:ESBeamRenderImage+ESBeam,2460,unstarted,,0,,,0
+0x4909f8,ESBeamRenderImage::render,class:ESBeamRenderImage+ESBeam,2460,matching,100.0,0,,integration-relink,0
 0x491394,,class:ESBeamRenderImage+ESBeam,20,matching,100.0,0,,integration-relink,0
-0x4913a8,,class:ESBeamRenderImage+ESBeam,200,unstarted,,0,,,0
-0x491470,,class:ESBeamRenderImage+ESBeam,60,unstarted,,0,,,0
-0x4914ac,ESBeam::~ESBeam,class:ESBeamRenderImage+ESBeam,88,unstarted,,0,,,0
+0x4913a8,,class:ESBeamRenderImage+ESBeam,200,matching,100.0,0,,integration-relink,0
+0x491470,,class:ESBeamRenderImage+ESBeam,60,matching,100.0,0,,integration-relink,0
+0x4914ac,ESBeam::~ESBeam,class:ESBeamRenderImage+ESBeam,88,matching,100.0,0,,integration-relink,0
 0x491504,,class:ESBeamRenderImage+ESBeam,348,matching,100.0,0,,integration-relink,0
 0x491660,,class:ESBeamRenderImage+ESBeam,96,matching,100.0,0,,integration-relink,0
 0x4916c0,,class:ESBeamRenderImage+ESBeam,1700,matching,100.0,0,,integration-relink,0

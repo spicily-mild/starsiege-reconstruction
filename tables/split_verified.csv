@@ -226,7 +226,9 @@ recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
 recon/program/code/simCameraFly_p5.cpp,simCameraFly_p5.obj,0x48d1c0,0x48d238,,,1
 recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3
 recon/program/code/simCameraWaypoint_p2.cpp,simCameraWaypoint_p2.obj,0x48ef14,0x48f388,0x6c74a4,0x6c7538,1
+recon/program/code/esBeamRenderImage_p17.cpp,esBeamRenderImage_p17.obj,0x4909f8,0x491394,0x6c7538,0x6c7588,1
 recon/program/code/esBeamRenderImage_p10.cpp,esBeamRenderImage_p10.obj,0x491394,0x4913a8,,,1
+recon/program/code/esBeamRenderImage_p13.cpp,esBeamRenderImage_p13.obj,0x4913a8,0x491504,0x6c766c,0x6c7728,1
 recon/program/code/esBeamRenderImage_p1.cpp,esBeamRenderImage_p1.obj,0x491504,0x4916c0,,,1
 recon/program/code/esBeamRenderImage_p15.cpp,esBeamRenderImage_p15.obj,0x4916c0,0x491d64,,,1
 recon/program/code/esBeamRenderImage_p5.cpp,esBeamRenderImage_p5.obj,0x49234c,0x492364,,,1

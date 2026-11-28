@@ -895,4 +895,6 @@ recon/program/code/aiManeuver_p23.cpp 42a0f4
 recon/program/code/aiManeuver_p19.cpp 42a4f4
 recon/program/code/hudDlgPref_p2.cpp 528fd0 6dfaa3
 recon/program/code/debriefDelegate_p2.cpp 542600
+recon/program/code/esBeamRenderImage_p13.cpp 4913a8 6c766c
 recon/program/code/esBeamRenderImage_p15.cpp 4916c0
+recon/program/code/esBeamRenderImage_p17.cpp 4909f8 6c7538

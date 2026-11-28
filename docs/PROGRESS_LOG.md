@@ -5569,3 +5569,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Same day (90th): beam5 (one sonnet matcher, 79 requests): esBeamRenderImage_p15 (0x4916c0, 1696 B) in, gate re-run by the lead: ALL CHECKS PASSED,
   877 files, 60.393%. p16 (0x491d64) 67.7% at stop rule; p13 still fails (ESBeam vtable 0x6c7678 after p14's data), p14 compiles now
   (ESBEAM_CTOR_PART), both wait on render 0x4909f8. Report recon/notes/reports/beam5_2026-11-28.md; class_runs row by record_run.py.
+- beam6 2026-11-28: render 0x4909f8 exact (p17, own _DATA 0x6c7538-0x6c7588); ".sae" literal kept out with ESBEAM_RENDER_PART; p13 fails only on +44 B
+  of communals: pins listed in the report
+- Same day (lead after beam6): esBeamRenderImage_p13 in (ESBeam ctors/dtor): retail's ctors call the Vector<unsigned int> copy 0x447160,
+  so ESBeam::vec is Vector<unsigned int> (UInt32 mangles as unsigned long); 4 communal pins. ALL CHECKS PASSED, 879 files, 60.495%.
+  Finding: a call into a byte-identical communal copy names the template argument (which copy the linker took = which type was used).

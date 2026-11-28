@@ -52,3 +52,8 @@
 # the HudMtr file (retail 0x5146a4, 0x5146f0), called by every HUD ctor/dtor (HudMtrTarget whole file)
 @%Vector$t15SimGui@HudSetId%@$bdtr$qqrv 5146a4
 @%Vector$t15SimGui@HudSetId%@resize$qqri 5146f0
+# ESBeam file (2026-11-28 lead after beam6; find_pins.py after p13 grew the relink 44 B)
+@$xt$12%Vector$tui% 407dc4
+@$xt$6ESBeam 49414c
+@%Vector$tui%@push_back$qqrrxui 4025cc
+@ESBeamRenderImage@$bdtr$qqrv 4940f0

@@ -2326,3 +2326,4 @@ addr,name,confidence,evidence
 0x543288,SimGui::DebriefDelegate::addPanel,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
 0x5432f4,SimGui::DebriefDelegate::addTextFormat,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
 0x5433d0,SimGui::DebriefDelegate::addBulletText,30,exact recon (recon/program/code/debriefDelegate.cpp); guess from retail use
+0x4909f8,ESBeamRenderImage::render,30,exact recon (recon/program/code/esBeamRenderImage_p17.cpp); guess from retail use
