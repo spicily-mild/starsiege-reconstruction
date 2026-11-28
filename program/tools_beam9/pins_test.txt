@@ -1,0 +1,59 @@
+# Communals whose retail copy is in a delinked block: delink_retail.py exports them there by name (HANDOFF_MATCHING.md §8 trap 18).
+# NAME  RETAIL_ADDRESS   (find the address by its bytes: scripts/find_pins.py OBJNAME after a relink that grew OBJNAME)
+@$xt$11CMDCallback 404374
+@$xt$15SimMessageEvent 40c84c
+@$xt$15SimConsoleEvent 58f2d0
+# for PlayerManager (setPlayerVehicle 0x420778 dynamic_casts to these; tables/rtti_classes_retail.csv)
+@$xt$17VehicleDefinition 418c84
+@$xt$14HercDefinition 418cf4
+@$xt$14TankDefinition 418d4c
+# for inputConfig.cpp: Vector<const char*> dtor/ctor/resize (console.h instantiates them); retail copies 0x4233d0.., LATER in link order
+# in a delinked block: the later-communal rule of delink_retail.py drops them from inputConfig.obj (2026-11-20)
+@%Vector$tpxc%@$bdtr$qqrv 4233d0
+@%Vector$tpxc%@$bctr$qqrs 423400
+@%Vector$tpxc%@resize$qqri 42341c
+# 2026-11-22 wave 1/2 GUI parts (joindel, recdel, waitdel p4): Vector<AddrEntry> triple by bytes (joindel), type descriptors from the retail RTTI table
+@%Vector$t9AddrEntry%@$bdtr$qqrv 537db8
+@%Vector$t9AddrEntry%@$bctr$qqrs 537de8
+@%Vector$t9AddrEntry%@resize$qqri 537e04
+@$xt$17SimGui@SimpleText 4bdf88
+@$xt$19SimGui@GuiFancyList 4c0aa8
+@$xt$20SimGui@GuiServerList 4c891c
+@$xt$19SimGui@GuiPhoneList 4c8a28
+@$xt$16SimGui@GuiButton 4c834c
+@$xt$17SimGui@GuiTabCtrl 4c917c
+
+## Lines for tools/communal_pins.txt
+# hudManager p1/p2 (Hud::HudLayout file A, report hudmgr_2026-11-22; checked 2026-11-23)
+@$xt$13Hud@HudLayout 508fbc
+# @$xt$8GWCanvas 47aecc   (2026-11-23: not needed; p1 casts to SimGui::Canvas)
+# @$xt$8GWWindow 4470e8   (2026-11-23: moved gwMain by -84 B; left out)
+@$xt$41Persistent@%TaggedClass$t13Hud@HudLayout% 50903c
+@Hud@HudLayout@Entry@$bctr$qqrv 508fb8
+@Hud@HudLayout@$bdtr$qqrv 509014
+@Persistent@%TaggedClass$t13Hud@HudLayout%@create$xqqrv 5090ac
+@Persistent@%TaggedClass$t13Hud@HudLayout%@dump$xqqrv 5090cc
+@Persistent@%TaggedClass$t13Hud@HudLayout%@initFields$xqqrv 5090e8
+@Hud@HudLayout@processEvent$qqrpx8SimEvent 5090f0
+@Hud@HudLayout@processQuery$qqrp8SimQuery 5090f4
+@Persistent@%TaggedClass$t13Hud@HudLayout%@$bdtr$qqrv 5090f8
+# 2026-11-24 gOGLTx swap: Vector<unsigned long> triple (sound/terrain files) is retail's copy 0x4c5548.. in a delinked block; Vector<unsigned int>
+# (gOGLTx's Vector<GLuint>) is 0x447130.., and without these pins the relink put both names there (simTerrain 0x56c257 calls 0x4c5578 in retail)
+@%Vector$tul%@$bdtr$qqrv 4c5548
+@%Vector$tul%@$bctr$qqrs 4c5578
+@%Vector$tul%@resize$qqri 4c5594
+# gOGLTx's TextureNameVector = Vector<unsigned int> (the 1999 GLuint): retail copy 0x447130.. (byte-identical to the 0x4c5548 triple, so pinned)
+@%Vector$tui%@$bdtr$qqrv 447130
+@%Vector$tui%@$bctr$qqrs 447160
+@%Vector$tui%@resize$qqri 44717c
+# FearDynamicDataPlugin_p1 (2026-11-24): the class's vtable block (RTTI header + vtable 0x6e82ec) lies after _p2's literals, in the delinked data
+@DynamicDataPlugin@3 6e82e0
+# HudMtrCtrl::setIds element type (placeholder SimGui::HudSetId, simGuiHud.h; 61st session): its Vector dtor/resize are first laid out in
+# the HudMtr file (retail 0x5146a4, 0x5146f0), called by every HUD ctor/dtor (HudMtrTarget whole file)
+@%Vector$t15SimGui@HudSetId%@$bdtr$qqrv 5146a4
+@%Vector$t15SimGui@HudSetId%@resize$qqri 5146f0
+# ESBeam file (2026-11-28 lead after beam6; find_pins.py after p13 grew the relink 44 B)
+@$xt$12%Vector$tui% 407dc4
+@$xt$6ESBeam 49414c
+@%Vector$tui%@push_back$qqrrxui 4025cc
+@ESBeamRenderImage@$bdtr$qqrv 4940f0
