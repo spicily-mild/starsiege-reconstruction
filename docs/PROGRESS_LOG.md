@@ -5471,3 +5471,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `54c2d8`): 858 files, ALL CHECKS PASSED, 59.499% -> 59.529% (+832 B). Found by `second_tier.py --list`. The tag block (getClass 0x54c2d0,
   static initialiser 0x54c618, Snowfall::t 0x6e6f3c) stays out: retail _DATA 0x6e6fdc holds processArguments' literal between the tag object
   and the template literal "%8d %s\n", so it needs processArguments (0x54b7c8) in the same file. Blocker row updated.
+- **2026-11-27, 86th (lead, cheap list): W-032 resolved.** The stand-ins Object275/Obj275 and fn4592fc/fn4594b8/fn459750/sub_459560 are
+  now ActionCoordinator::start/stop/onGameResume/onGameStart (names GUESS 0.3, from actionCoordinator.h). `sub_45990c` takes `Vehicle *`
+  (unused): both retail callers 0x4729e9/0x47396a load the vehicle into edx first. inputConfigDelegate includes actionCoordinator.h; five
+  files (esCSDelegate, PlayerManager, PlayerManager_wpmp, vehicle_m1, vehicle_m5) declare the class partly, because the header's
+  hudManager_p.h stub Vehicle and a second ChatDispatcher clash with the vehicle headers: new W-046 for the headers agent. Six rows in
+  placeholder_names.csv. check_state --full ALL CHECKS PASSED (858 files, 59.529%, no byte change).
