@@ -28,6 +28,15 @@
 #include <shieldState.h>
 #include <simDamageEv.h>
 #include <math.h>
+#ifdef ESBEAM_CTOR_PART
+#include <tVector.h>
+#endif
+#ifdef ESBEAM_CTOR_PART
+#include <ts_material.h>
+#endif
+#ifdef ESBEAM_CTOR_PART
+#include "randomGen_p.h"
+#endif
 
 struct BeamData                       // the record 0x4487dc finds by id (GUESS 0.2)
 {
@@ -69,7 +78,30 @@ struct BeamHit                        // what 0x492f58 reads from its second arg
    Point3F axis;                      // +0x10
 };
 
-struct BeamNode                       // 200 B (stride in 0x4929c4)
+// ESBeamRenderImage (retail RTTI 200 B, base SimRenderImage 0x14 B, vtable 0x6c7664: slot 0 deleting destructor 0x4940f0, slot 1 render 0x4909f8).
+// beam4 (2026-11-28): ESBeam's destructor 0x4914ac calls __vector_delete_(nodes, 200, 0, 0x1b, 0x4940f0): the nodes array holds ESBeamRenderImage
+// objects (stride 200 = its size, element destructor 0x4940f0 which destroys the TS::Material at +0x74), so the old BeamNode IS this class (typedef
+// below). Ctor 0x49411c: RenderItem/SimRenderImage inline constructors (itype 0x100, sort value -1.0), vptr, Material ctor at +0x74.
+// Members between 0x14 and 0x74 are the ones the update functions touch (GUESS 0.2 names).
+#ifdef ESBEAM_CTOR_PART
+class ESBeamRenderImage : public SimRenderImage
+{
+public:
+   Point3F pos;                       // +0x14
+   Point3F vel;                       // +0x20
+   char pad2c[0x4c - 0x2c];
+   float f4c;                         // +0x4c
+   float f50;                         // +0x50
+   Point3F prev;                      // +0x54
+   Point3F next;                      // +0x60
+   char pad6c[0x74 - 0x6c];
+   TS::Material mat;                  // +0x74 (0x4c B)
+   int padc0[2];                      // +0xc0 (not touched by the constructor)
+   virtual void render(TSRenderContext &rc);   // 0x4909f8 (slot 1)
+};
+typedef ESBeamRenderImage BeamNode;
+#else
+struct BeamNode                       // 200 B (stride in 0x4929c4); the plain form every part but p13 uses (the class below pulls the vtable and Material templates into the object)
 {
    char pad0[0x14];
    Point3F pos;                       // +0x14
@@ -81,6 +113,7 @@ struct BeamNode                       // 200 B (stride in 0x4929c4)
    Point3F next;                      // +0x60
    char pad6c[200 - 0x6c];
 };
+#endif
 
 // the object a beam hangs on (+0x48 flags word as SimNetObject::netFlags, +0x94 a transform): a SimMovement-like class (GUESS 0.2)
 class BeamTarget : public SimContainer
@@ -137,7 +170,11 @@ public:
    int nextNode;                      // +0xf8
    int nodeCount;                     // +0xfc
    int f100;                          // +0x100
-   char rng[0x500 - 0x104];           // +0x104 (0x645878 object)
+#ifdef ESBEAM_CTOR_PART
+   RandomGen rng;                     // +0x104 (0x645878 object, 0x3fc B)
+#else
+   char rng[0x3fc];                   // same bytes for the other parts: naming Vector<int>/RandomGen members instantiates templates and moves the emission of p1-p12 (p6 grew 6 B -> 760 B)
+#endif
    int f500;                          // +0x500
    int f504;                          // +0x504
    bool f508;                         // +0x508
@@ -155,12 +192,23 @@ public:
    bool f528;                         // +0x528
    char pad529[7];
    BeamVictim *target;                // +0x530
-   char vec[0x544 - 0x534];           // +0x534 (0x447160 object)
+#ifdef ESBEAM_CTOR_PART
+   Vector<int> vec;                   // +0x534 (0x447160 object: Vector ctor(short 5); element type unknown, GUESS)
+#else
+   char vec[0x10];                    // +0x534 (see rng)
+#endif
    bool added;                        // +0x544
    bool f545;                         // +0x545
    bool f546;                         // +0x546
    char pad547;
 
+#ifdef ESBEAM_CTOR_PART
+   ESBeam();                          // 0x491470
+   ESBeam(int id, int owner, Point3F *vOrigin, Point3F *vPb8, Point3F *vPac, SimObject *tgt);   // 0x4913a8 (GUESS 0.2 for the roles)
+   // Declared only where the destructor is defined (p13): declaring it makes it the class's first non-inline virtual and moves the vtable/type
+   // descriptor emission into every other part (esBeamRenderImage_p6 grew from 6 B to 760 B of text).
+   ~ESBeam();                         // 0x4914ac
+#endif
    void resetState();                 // 0x491504
    void pickMode();                   // 0x491660
    void sub_4916c0();

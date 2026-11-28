@@ -23,6 +23,8 @@
 
 float tmatHeading(TMat3F *tm);   // 0x4793e0 (as tank_p.h: the heading of a transform; GUESS 0.2)
 class Navigator;
+// GUESS 0.2: the probe/ray record 0x427ca0 fills (+0xc: a Point3F), passed on to 0x428668
+struct NavRay { char pad00[0xc]; Point3F p; };
 // GUESS 0.2: the command record sub_42a4f4 reads (kind +0x20: 1 point, 2 follow object, 3 attack, 4 aim)
 struct NavCommand
 {
@@ -40,13 +42,18 @@ struct ManeuverZone
    Point3F spot[10];                       // +0x20
    float   value[10];                      // +0x98
 };
-class VehicleDef { public: char pad[0x7c]; float f7c; char pad80[0x88 - 0x80]; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; };   // object at Vehicle+0x204 (as vehicleOrders.h)
+// (was VehicleDef; renamed so the dynamic_cast descriptor is the retail @$xt$17VehicleDefinition) object at Vehicle+0x204 (as vehicleOrders.h), now polymorphic as in retail (0x42a0f4 dynamic_casts it; RTTI VehicleDefinition 392 B = 0x188, HercDefinition 424 B,
+// PlayerManager.cpp): the vtable pointer sits at +0, the swapped parts only use the members at their old offsets (aiman4: pad4 + virtual dtor added, offsets unchanged)
+class VehicleDefinition { public: virtual ~VehicleDefinition(); char pad04[0x78 - 4]; float f78; float f7c; char pad80[0x88 - 0x80]; float f88, f8c; char pad90[0x110 - 0x90]; bool unk110; char pad111[0x188 - 0x111]; };
+class HercDefinition : public VehicleDefinition { public: int pad188; float f18c, f190; char pad194[0x1a8 - 0x194]; };   // retail RTTI 424 B; +0x18c/+0x190 read by 0x42a0f4 (GUESS names)
 
+struct Obj3cView { char pad[0x3c]; unsigned char f3c; };   // aiman4 GUESS: the byte at +0x3c of a Vehicle (inherited from the SimMovement/SimContainer/SimNetObject chain; member unknown, bit 1 read by 0x42a018)
 class Vehicle : public SimMovement
 {
 public:
+   int bit3c() { return ((Obj3cView *)this)->f3c & 1; }
    char pad1fc[0x204 - 0x1fc];
-   VehicleDef *def;          // +0x204
+   VehicleDefinition *def;          // +0x204
    char pad208[0x20d - 0x208];
    bool flag20d;             // +0x20d
    char pad20e[0x374 - 0x20e];   // (0x374 part374 follows)
@@ -87,9 +94,10 @@ public:
    bool  unk08;              // +0x08
    char  pad09[0xc - 9];
    Vehicle *vehicle;         // +0x0c (the vehicle this navigator steers)
-   char  pad10[0x14 - 0x10];
+   int   unk10;              // +0x10 (set by 0x42a0f4)
    bool  unk14;              // +0x14 (tested by 0x426b60)
-   char  pad15[0x44 - 0x15];
+   char  pad15[0x18 - 0x15];
+   float f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c, f40;   // +0x18..+0x40 (0x42a0f4: six limits from the Herc definition or defaults, then a speed ratio; GUESS 0.2)
    Point3F pos44;            // +0x44 (the point goal)
    bool  unk50;              // +0x50
    char  pad51[0x54 - 0x51];
@@ -152,7 +160,7 @@ public:
    void  sub_4294b8(int a, bool b);    // 0x4294b8
    void  sub_429478();                // 0x429478
    void  sub_42a4b4(SimObject *obj);  // 0x42a4b4 (as vehicle_p.h)
-   void  sub_42a4f4(NavCommand *c, int unk);   // 0x42a4f4
+   void  sub_42a4f4(NavCommand *c);   // 0x42a4f4
    void  sub_42a728();    // 0x42a728 (retail switches on ecx, ours on edx: functional only)
    void  sub_42af78();                // 0x42af78
    void  sub_42af98();                // 0x42af98
@@ -165,7 +173,11 @@ public:
    void  sub_429e54(int a, int b);    // 0x429e54 (as vehicle_p.h)
    void  sub_427d30();                // 0x427d30
    void  sub_4260cc();                // 0x4260cc
-   bool  sub_4260ec(SimGroup *g, ManeuverZone *zone, int *pa, int *pb, int idx);   // 0x4260ec
+   void  sub_42a0f4(Vehicle *v, bool b, int x);   // 0x42a0f4 (GUESS 0.2: attach to a vehicle, derive the limits from its definition)
+   void  sub_42a018();                // 0x42a018 (GUESS 0.2)
+   bool  sub_428668(NavRay *a, void *b, bool c, void *d);   // 0x428668 (declared only; aiman4 GUESS: collision/probe test, 1740 B, not written)
+   bool  sub_427ca0(NavRay *a, void *b, float v, void *d);   // 0x427ca0 (GUESS 0.2)
+   bool  sub_4260ec(SimGroup *g, ManeuverZone *zone, int idx, int *pi, int *pa);   // 0x4260ec (stack params in retail order: idx [ebp+0x10], pi [ebp+0xc], pa [ebp+8]; aiman4 corrected the draft's order)
    void  sub_4261d0();                // 0x4261d0
    void  sub_426710(float *len, float *t);   // 0x426710 (GUESS 0.2)
    void  sub_4267e8();                // 0x4267e8 (GUESS 0.2)

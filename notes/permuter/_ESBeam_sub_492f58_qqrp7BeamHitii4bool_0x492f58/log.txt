@@ -1,0 +1,5 @@
+start _ESBeam_sub_492f58_qqrp7BeamHitii4bool_0x492f58: exact False, same size True, -S 98.4%, raw 98.4%
+round 1: 54 candidates
+round 2: 159 candidates
+round 3: 162 candidates
+best: (none) -> exact False same size True -S 98.4 raw 98.4 (start -S 98.4 raw 98.4); body in -

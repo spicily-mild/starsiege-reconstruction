@@ -1,0 +1,8 @@
+{
+   Control *content = canvas->getContentControl();
+   GuiScanXList *list = dynamic_cast<GuiScanXList *>(content->findControlWithTag(0x2353d));
+   SmackerCtrl *video = dynamic_cast<SmackerCtrl *>(content->findControlWithTag(0x2353f));
+   int tag = list->descriptionTag();
+   if (tag != 0)
+      video->open(tag);
+}

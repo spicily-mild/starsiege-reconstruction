@@ -1,0 +1,5 @@
+start _SimGui_DebriefDelegate_onRemove_qqrv_0x5425b8: exact False, same size True, -S 96.6%, raw 89.7%
+round 1: 11 candidates
+round 2: 28 candidates
+round 3: 22 candidates
+best: (none) -> exact False same size True -S 96.6 raw 89.7 (start -S 96.6 raw 89.7); body in -

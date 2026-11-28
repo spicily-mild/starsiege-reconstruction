@@ -1,0 +1,36 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::DebriefDelegate, part 1 of debriefDelegate.cpp: retail 0x542554-0x5425b8: preRender; data 0x6e6507-0x6e6519 (mid-dword start).
+// Cut out of the whole-file draft debriefDelegate.cpp (bounds evidence, layout and names there and in debriefDelegate_p.h). The constructor 0x5424e4
+// (it emits the vtable and the thunk 0x546e24, C30), onRemove 0x5425b8 (stop rule: register choice only), the other agent's 0x542738 / 0x543478 and the
+// tail helper set 0x546e2c-0x546f20 stay out.
+#include "simAction.h"          // for their literals only: retail _DATA starts 0x6e64f8 with ".sae" ".dtb" ".dtf" (C38), then this part's literal
+#include "grdBlock.h"
+#include "grdFile.h"
+#include "debriefDelegate_p.h"
+
+namespace SimGui
+{
+
+static inline Sfx::Manager *findSfx(SimManager *m) { return (Sfx::Manager *) m->findObject(0x15); }   // GUESS: an inline helper (as chatScheduler.cpp)
+
+// 0x542554 (slot 23): show the cursor; stop watching the success wav once it is done
+void DebriefDelegate::preRender()
+{
+   if (!canvas->isCursorON())
+      Console->evaluate("clientCursorOn();", true, 0, 0);
+   if (sound != 0)
+   {
+      Sfx::Manager *sfx = findSfx(manager);
+      if (sfx != 0)
+      {
+         sfx->selectHandle(sound);
+         if (sfx->isDone())
+         {
+            sound = 0;
+            startShellMusic();
+         }
+      }
+   }
+}
+
+
+};
