@@ -5563,3 +5563,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   briefing's use; placeholder_names row), debriefDelegate_p.h includes it instead of its copy; guiTextEdit_p.h includes soundFX.h instead of the
   Sfx::Manager stand-in (W-035 resolved) and declares `GuiTextEdit()` 0x4e269c; hudDlgPref.h includes guiCombo_p.h instead of three stand-ins.
   W-041 stays open: ircTextEdit_p.h including guiTextEdit_p.h breaks dlgIRCChat_p1 (guiIRCListBox.h has its own GuiTextList). ALL CHECKS PASSED, 876 files, 60.332%.
+- Same day (90th, lead): W-041 resolved: guiIRCListBox.h and ircTextEdit_p.h include guiTextEdit_p.h (one GuiTextList, one GuiTextEdit); the
+  removed guiIRCListBox.h copy had +0x2f4 as Resource<GFXFont>, retail draws it as a bitmap (tag 0x27110 IDBMP_LIST_ARROW). R-061, R-062 closed.
+  ALL CHECKS PASSED, 876 files, 60.332%. beam5 (one sonnet matcher, ESBeam 0x4916c0 first) started.
