@@ -675,3 +675,18 @@ without saying that a `--full` was needed.
   Flush/Echo (0x55204c/0x55234c/0x552608/0x55264c); file versions "scanX000" and "ency0000" (the .ddb files the campaign names). The
   encyclopedia code is a copy of the ScanX code: its loader prints "ScanX is already loaded, call flush first". Both files are now
   byte-exact in our relink. The float-to-int claim is from the code; a check in the running game is welcome but not asked.
+
+## N-046 (2026-11-28) For scripting (lab and archive for the record): the field names, types and offsets of the nine data classes; tool changes
+- **New table `script_fields_retail.csv`** (130 rows): every field retail 1.000 registers for the classes that the data `.cs` files
+  fill: ScanXEntry (4 fields), EncyclopediaEntry (3), MissionBriefObjective (5), MissionBriefInfo (18), DropPoint (2), Pilot (74),
+  Campaign (12), TrainingMission (10), IRCChannel (2). Columns: class, dbm_type (the number retail gives the class), field, type_id,
+  type (0 string, 1 case string, 2 int, 3 float, 4 bool), offset in the object, count. Source: FearDynamicDataPlugin::init, retail
+  0x54f5e7-0x5500bf, byte-exact in our relink; all 139 names are strings of the retail exe. For a checker: a field name that is not in
+  the table for its class is not registered by the game, and the type says how a value is stored (N-045: `date` is an int).
+  In the pick we read (`data1_files`), no `.cs` declares a TrainingMission block; the other eight have 1 to 77 blocks.
+- **Tools you hold or may use** (new copies in this drop): `session_review.py` now reads one agent's own transcript when given
+  `<session>/subagents/agent-ID.jsonl` (it printed 0 requests before); `table_lint.py` also flags a table with both CRLF and LF line
+  ends and a cell that still says "(this commit)". `TOOL_INDEX.md` is current.
+- **Five of our tables changed bytes, not content:** `class_runs.csv`, `function_names_recon.csv`, `functional.csv`,
+  `placeholder_names.csv` and `recordings_people.csv` had both CRLF and LF line ends and are LF only now. A copy you hold will
+  compare as changed. Nothing is asked.

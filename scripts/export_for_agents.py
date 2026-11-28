@@ -29,6 +29,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tables/console_vars_retail.csv', 'R-059: the 341 $variable names retail 1.000 holds as strings: the functions that touch each, the access (getBool, set, add = bound to a C++ variable, ...), role (switch, output, internal, family; a reading of the accesses), whether scripts, the lab or Tribes name it'),
  ('scripting', 'tables/command_handlers_retail.csv', 'command handler cases per plugin, both address sets'),
  ('scripting', 'tables/definition_fields_retail.csv', 'data-script definition fields with the storing code'),
+ ('scripting', 'tables/script_fields_retail.csv', 'the fields retail registers for the nine data classes: name, type, offset (N-046)'),
  ('scripting', 'tables/definition_reads_retail.csv', 'where definition fields are read'),
  ('scripting', 'tables/script_callbacks_retail.csv', 'functions that fire script callbacks'),
  ('scripting', 'tables/ted_commands_retail.csv', 'terrain editor commands'),
