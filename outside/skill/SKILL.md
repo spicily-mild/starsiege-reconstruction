@@ -57,6 +57,8 @@ nothing else can be trusted until it passes.
 
 ## 4. Rules of the project
 - Do not change retail behaviour, not even an obvious bug: the target is the 1.000 exe as it is.
+- Never force bytes: no `__emit__`, no inline assembler, no `#pragma option` around one function to make it fit. The result must be
+  C++ a Dynamix programmer could have written; a forced match is refused even when `check_run.py` reads EXACT.
 - A guessed name is marked `// GUESS 0.N` (confidence) in a comment. Everything is a reconstruction: never call it recovered source.
 - A header change: change the header in `include/` (never a Tribes header in `tribes/`), comment every retail difference with its
   retail evidence, and check that the run's other functions stay EXACT. Send it as its own diff (RETURN.md).

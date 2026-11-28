@@ -8,3 +8,4 @@ outside/skill/SKILL.md     .claude/skills/outside-run/SKILL.md
 outside/tools/             tools/
 recon/include/             include/
 docs/BORLAND_QUIRKS.md     docs/BORLAND_QUIRKS.md
+outside/github/            .github/

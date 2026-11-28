@@ -25,9 +25,14 @@ request is reviewed; no game files and no disassembly are ever published).
   (made from our compile and `tu_report.py`, or from the retail tables for a back-port) and, for a stuck function or the example,
   `code/<file>.cpp` = the current recon file. A back-port gets no source: the card names the Tribes file to copy.
 - Refusals (printed): sources under `data/`, `work/`, `tribes/` or outside the repo; `.exe .dll .obj .lib .pdb .ilk .res .bin`; a NUL
-  byte; a disassembly-listing line; a hex dump; the owner's git e-mail, git name or home path (read at run time, written nowhere).
-  The finished folder is scanned again, every copy is read back and compared by sha256, and the one commit's identity is checked.
-  `--selftest` plants one file per rule (11 of 11 refused, a clean header accepted).
+  byte; a disassembly-listing line (ONE rule for both directions, `outside/tools/check_clean.py`: the bare form, objdump, Ghidra,
+  IDA, behind a comment mark; an address with prose after it passes); a hex dump; the owner's identity. Identity = the git e-mail and
+  name, the part of an e-mail before the @, the home path, and every value of the LOCAL git config key `outside.forbid` (set
+  2026-11-28 to the account e-mail, which is not the git one; `git config --local --add outside.forbid STRING` for another; it lives
+  in `.git/config`, never committed or packaged). The finished folder is scanned again (symbolic links refused), every copy is read
+  back and compared by sha256, and the commit's identity and UTC time zone are checked. `--selftest`: 16 of 16 refused.
+- The README's table of runs is generated from `tables/outside_runs.csv` and each card's title line: change a state in the table,
+  run `--update`, and the README follows. `outside/github/` holds the claim-issue and pull-request forms (`.github/` in the package).
 - Contributor tools (`outside/tools/`, our code adapted from port_file/tu_report/funcdiff/calibrate/try_variants/sources):
   `check_run.py` (exe hash check, compile with `calibrate.BASE` and the pipeline's include order and `code\NAME.cpp` path, place
   by functions.json symbol / guessed name / bytes in range / contiguity / order, EXACT/CALLS/DIFF with the first difference
@@ -84,9 +89,19 @@ data (nothing of theirs is run), check it, put it into recon/, and run the full 
 thank-you, and the contributor is credited by handle) or **not yet** with what failed in plain words (you paste it into the pull
 request; the run stays open).
 
-**F. A next package** is built by us into a new folder; bringing its new runs into the pushed repository as one more commit (neutral
-identity, for you to push) is a small step not built yet (an update mode of `outside_package.py`): ask for it when the time comes.
-Before we add anything to the folder, it must be up to date with GitHub (`git -C /home/olli/claude/transfer/linux_kit/starsiege_outside pull`).
+**F. A change to the package after you pushed** (a new run, a corrected card, a run's state in the README table) is ONE more commit
+on top, made by us with `python3 -I scripts/outside_package.py --update` (neutral identity, time zone UTC), for you to push:
+
+       git -C /home/olli/claude/transfer/linux_kit/starsiege_outside pull          # first: bring merged returns down from GitHub
+       # tell us "update the package"; we run the builder with --update and tell you what it wrote and what it kept
+       git -C /home/olli/claude/transfer/linux_kit/starsiege_outside push
+
+   A file that a contributor's commit changed (a merged return) is never overwritten by the update: it is listed as KEPT. Never
+   rebuild the folder from nothing after the first push: a fresh build has a new first commit and GitHub would refuse it.
+
+**G. Before every push**, in the package folder: `python3 -I tools/check_clean.py` must end with `check_clean: clean`, and
+`git log --format='%an <%ae> %ad' | sort -u` must show only the neutral identity with `+0000` (and the contributors' own commits
+that you merged).
 
 ## When a run comes back
 1. **Take it in as data:** the return (a checkout of the contributor's branch, a folder, or the one .cpp) goes under
@@ -94,7 +109,9 @@ Before we add anything to the folder, it must be up to date with GitHub (`git -C
    statement is there (RETURN.md: own legal copy, permission, handle) and that nothing of the game came with it.
    `python3 -I scripts/outside_intake.py <id> --from DIR [--handle NAME]` (written 2026-11-28 beside this package; read its
    docstring) compares the return with the package we built, sorts each changed file (the run's file; a header diff for the
-   `headers` owner; notes; what is never taken) and refuses what may not come in.
+   `headers` owner; notes; what is never taken), refuses what may not come in (the package's own rules; symbolic links are never
+   followed) and FLAGs forced bytes in the run file (`__emit__`, inline assembler, a `#pragma option`, an #include outside the
+   include path): a function matched that way is a copy of the exe, not a reconstruction, and is not accepted.
 2. **Copy into recon/** with a read-back check (`outside_intake.py ... --apply`, or by hand with the `verified-copy` skill): a stuck
    function replaces `recon/<lib>/code/<file>.cpp`; a back-port is new at the `recon_file` path of its row. Header changes go to the
    `headers` owner as a change request with the contributor's reasons; never applied unread.
@@ -108,6 +125,7 @@ Before we add anything to the folder, it must be up to date with GitHub (`git -C
 5. **Update the package** for the next contributor: the run's state in the package README table, a new package build for new runs.
 
 ## What we never accept
+- Bytes forced with `__emit__`, inline assembler or a per-function `#pragma` (README rule 5; `check_run.py` names them, intake flags them).
 - A change that alters retail behaviour (a fix, an optimisation, a removed bug): `docs/AFTER_RECONSTRUCTION.md` collects those for later.
 - Any game file, bytes or data copied from the exe, disassembly listings, a compiler or its files, or anything from a build we do not
   target. A result made against another exe (hash) is not looked at.

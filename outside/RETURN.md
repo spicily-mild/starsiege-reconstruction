@@ -18,7 +18,9 @@ Send a pull request against this repository (or attach a patch to the run's issu
    > I understand that the licence of the project is to be decided by the project owner before anything is published.
    > Credit me as: <your handle>.
 
-Never include the exe, bytes or data copied from it, disassembly listings, or any compiler file. **Before you commit or send,
+Never include the exe, bytes or data copied from it, disassembly listings, or any compiler file. Never force bytes with `__emit__`,
+inline assembler or a `#pragma` that changes how one function is compiled: that is a copy of the exe, not a reconstruction, and is
+not accepted even when the function reads EXACT. **Before you commit or send,
 run `python tools/check_clean.py`** (every file git would commit; or give the files): it must print `check_clean: clean`. It
 applies the rules the project uses when it builds this package (no game or compiler file types, no binary file, no
 disassembly-listing line, no hex dump, nothing under `tribes/` or `build/`). Paste its last line into the pull request.

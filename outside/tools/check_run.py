@@ -18,7 +18,8 @@ usage (from the package folder):
 Verdicts: EXACT = same length and bytes; CALLS = equal except call targets inside the file (layout, not code); DIFF = similarity
 %; UNPLACED = compiled function with no retail address (name it in functions.json if you know it); MISSING = a retail function of
 the run that your file does not produce. The run's goal (functions.json "goal") is met when every goal function is EXACT or CALLS.
-Exit code 0 when the goal is met, 1 otherwise, 2 on a setup or compile error.
+REGRESSED = a function that was exact when the run was packaged (functions.json "packaged_verdict") and is not now.
+Exit code 0 when the goal is met and nothing regressed, 1 otherwise, 2 on a setup or compile error.
 
 Gate (2026-11-28, round 1; the project's rule: a tool is scored against known truth before anything relies on it): the package was
 cloned to a scratch folder, its tribes/ pointed at the project's Tribes clone, and check_run was run on every run with the project's
@@ -33,6 +34,8 @@ with its drawCircle2d_f call removed: the project's report placed only two 7-byt
 (0x4eaadc); check_run placed the constructor, destructor and onRender by their guessed names inside it, all DIFF.
 Not compared: a class's type descriptor and this-adjusting thunks (communals). A relocation is a wildcard, so a call to the wrong
 function or a cast to the wrong class can read EXACT: the project's full relink catches it. `order` placement is a guess.
+Checked again by the project's lead on a second clone: the same 98 of 99; a function broken on purpose in the EXAMPLE reads
+REGRESSED with exit code 1, and `__emit__` in the file is named.
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -109,11 +112,16 @@ def main():
     goal = meta.get('goal', [])
     byaddr = {f['addr']: f for f in fs if 'addr' in f}
     miss = [g for g in goal if byaddr.get(int(g, 16), {}).get('verdict') not in ('EXACT', 'CALLS')]
-    others = [f for f in fs if f['verdict'] not in ('EXACT', 'CALLS') and '%#x' % f.get('addr', 0) not in goal]
+    was = {int(e['addr'], 16) for e in entries if e.get('packaged_verdict') in ('EXACT', 'CALLS')}
+    lost = sorted(x for x in was if byaddr.get(x, {}).get('verdict') not in ('EXACT', 'CALLS'))    # exact when the run was packaged, not now
     if goal:
         print('GOAL %s: %s' % ('MET' if not miss else 'NOT MET', ', '.join('%s %s' % (g, byaddr.get(int(g, 16), {}).get('verdict', 'MISSING')) for g in goal)))
-        if not miss and others: print('note: %d other function(s) are not exact (they were exact before? then a header or shared change broke them)' % len(others))
-    return 0 if goal and not miss else 1
+    if lost:
+        print('REGRESSED: %d function(s) that were exact when the run was packaged are not exact now (a header or shared change broke them): %s'
+              % (len(lost), ', '.join('%#x %s' % (x, byaddr.get(x, {}).get('verdict', 'MISSING')) for x in lost[:8])))
+    forced = sorted(set(re.findall(r'__emit__|\b(?:__asm|_asm|asm)\b(?=\s*[{\w])|#\s*pragma\s+(?:option|inline|codeseg)\b', open(src, encoding='latin-1').read())))
+    if forced: print('note: the file uses %s: bytes forced this way are not accepted as a reconstruction (README rule 5)' % ', '.join(forced))
+    return 0 if goal and not miss and not lost else 1
 
 if __name__ == '__main__':
     sys.exit(main())

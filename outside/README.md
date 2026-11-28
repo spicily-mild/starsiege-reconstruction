@@ -15,11 +15,15 @@ to the same bytes as retail at its retail address.
    in this repository and neither may ever be added.
 2. **Nothing of the game is published here:** no exe, no bytes copied from it, no data files, no disassembly listings or dumps,
    no decompiler output. A short instruction quoted in a comment as evidence (`// retail keeps this in ebx`) is fine.
-3. **No Tribes source in this repository.** Clone TribesRebirth yourself at the commit `SETUP.md` names, into `tribes/` (ignored
-   by git); a run names the Tribes file to start from. Our headers in `include/` are the Tribes headers changed to their 1999 form
-   (with a comment at each change) plus the headers of the classes Tribes does not have.
+3. **No Tribes files in this repository except a run's own file.** Clone TribesRebirth yourself at the commit `SETUP.md` names,
+   into `tribes/` (ignored by git); a run names the Tribes file to start from. Our headers in `include/` are Tribes headers changed
+   to what retail 1.000 shows (with a comment at each change) plus the headers of the classes Tribes does not have: they derive from
+   the Tribes source, which is one reason this repository is private.
 4. **Do not change retail behaviour.** The target is the 1.000 exe as it is, bugs included. A fix belongs to a later stage.
-5. This is a private, invite-only repository: do not share its contents outside it.
+5. **A reconstruction, not a copy of bytes.** The aim is the C++ a Dynamix programmer could have written. A function forced to
+   the right bytes with `__emit__`, inline assembler or a `#pragma` that changes how one function is compiled is not accepted,
+   even when it reads EXACT.
+6. This is a private, invite-only repository: do not share its contents outside it.
 
 ## How a run works
 1. **Claim** a run: open an issue named after it (`OR-003: claim`), so two people do not work on the same one. The list of runs
@@ -39,14 +43,8 @@ A run that ends at its stop rule (two rounds of variants that do not move the fi
 you tried saves the next person the same work.
 
 ## The runs of this package
-| run | kind | file | goal | bytes |
-|---|---|---|---|---|
-| EXAMPLE | solved example | `m_random.cpp` | all 5 functions (already exact) | 568 |
-| OR-001 | Tribes back-port | `simGuiBulletSimpleText.cpp` | 5 functions, 0x4be558-0x4be860 | 776 |
-| OR-002 | Tribes back-port | `grdMipMake.cpp` | `gridCreateMipMap` 0x5e3df0 | 580 |
-| OR-003 | stuck function (register allocation) | `SaveGame.cpp` | `SaveGame::loadSlotFile` 0x556b4c | 327 |
-| OR-004 | stuck function (an inline) | `simGuiHeadAnimate.cpp` | `GuiHeadAnimate::onRender` 0x502418 | 524 |
-| OR-005 | stuck function (a stack slot) | `guiCellList.cpp` | `GuiCellList::onRender` 0x4e75b4 | 236 |
+<!-- runs:begin -->
+<!-- runs:end -->
 
 ## Layout
     README.md SETUP.md RETURN.md   this, the setup, what to send back
@@ -58,6 +56,7 @@ you tried saves the next person the same work.
     docs/BORLAND_QUIRKS.md         the project's notes on how Borland C++ 5.02 turns source forms into code (script and table
                                    names in it are the project's internal tools; the ones here are in tools/)
     .claude/skills/outside-run/    instructions for working a run with Claude Code
+    .github/                       the forms GitHub shows for a claim (issue) and for sending work back (pull request)
     tribes/, build/                yours, ignored by git: the Tribes clone and the tools' output
 
 Licence: to be decided by the project owner before anything is published. Until then the contents are shared only with the

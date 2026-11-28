@@ -5610,3 +5610,35 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   .asm (asm_scan 2026-11-19: no anchor, rn_filln 48%, g_timer dropped), Rendition/D3D obs files (strings absent; only gRSfc's 480 B
   known), simCamera (no SimCamera type descriptor), g_rect and m_mat (in no makefile), BulletTextWrap (no type descriptor), Tools hits
   only generic strings. Logs recon/notes/darkstar_accounting_2026-11-28.log, tribes_classes_in_runs_2026-11-28.log. No code change.
+- 2026-11-28 (95th), outside runs (owner: "a package of runs that ... will be going to github for someone else to attempt ... like how
+  fallout3decomp.com does"; decisions: private invite-only repo that he pushes, pilot of five, permission to use, licence later: CLAUDE.md).
+  Agent `outside-pkg` (Opus, one agent, 24 min; c5cd7e4, 7f00b98): `tables/outside_runs.csv` (OR-001 simGuiBulletSimpleText back-port,
+  OR-002 grdMipMake back-port, OR-003 SaveGame::loadSlotFile, OR-004 GuiHeadAnimate::onRender, OR-005 GuiCellList::onRender, EXAMPLE
+  m_random), `scripts/outside_package.py` (templates in `outside/`), the contributor tools (`check_run.py`, `sslib.py`,
+  `try_variants.py`, `sources.py`, `check_clean.py`), cards, README/SETUP/RETURN, a contributor skill, `docs/OUTSIDE_RUNS.md`,
+  gate harness `probes/outside_gate.py` (98 of 99 verdicts as port_file/tu_report; the one is OR-002, by design).
+  **Lead's recheck on the owner's ask (same day; every claim re-run in a separate work folder and on fresh clones):** confirmed: the
+  five picks (port_file: SaveGame 59/60, simGuiHeadAnimate 17/18, guiCellList 13/14, each with the named function the only one to
+  fix; m_random 5/5), the checker (own comparison 97 of 97 address+verdict; the harness 98 of 99 on the final build; a 1.004 exe is
+  refused), hashes, flags, Tribes URL and commit, and no forbidden content by an independent scan. Its range correction is right:
+  0x4be558 (40 B) is BulletSimpleText's constructor (stores vtable 0x6ccf98 after SimpleText::SimpleText), so the file starts there:
+  `tables/tribes_ranges.csv` row corrected (was 0x4be580; 776 B). Found and fixed:
+  (1) the OR-002 card called retail's parameter list a guess: recon grdRender.cpp (in the relink, caller 0x5e8c28 exact) already
+  declares `void gridCreateMipMap(int, Box2I&, Point2I&, GridBlock::Material*, TSMaterialList*, GFXBitmap*, GFXBitmap*)` (`ret 0x10`
+  at 0x5e402e); sources.py had not been run (the agent corrected the card and found Tribes program/code/terr.cpp:631 calling the same
+  older form); (2) the listing refusal knew only `ADDR  mov ...`: objdump, Ghidra, IDA, `0x` and comment-prefixed listings passed.
+  One wider rule now (outside/tools/check_clean.py, used by the builder, the contributor check and intake): 16 of 16 planted refused,
+  0 false hits on recon's 1,272 sources (`and`/`or` dropped as mnemonics: `// 0xA and 0xB` is prose); (3) the identity filter read only
+  the git e-mail and name, and the owner's account e-mail is another: local git config key `outside.forbid` (+ the part before the @);
+  (4) no checked intake of returned work: `scripts/outside_intake.py` (sorts each changed file, refuses by the package's rules and
+  symbolic links, FLAGs `__emit__`/inline assembler/#pragma option/absolute #include, copies with read-back, runs port_file, sets the
+  row; selftest 8 of 8; real path once on the EXAMPLE: WHOLE 5 of 5, restored); (5) the builder could only make a fresh folder (a new
+  first commit: unusable after the owner's push): `--update` writes one commit on top and keeps files a contributor's commit changed
+  (4 of 4 cases on a scratch copy); commits in UTC; (6) check_run returned GOAL MET while another function had stopped being exact:
+  now REGRESSED and exit 1, and forced bytes are named; (7) rule 5 "a reconstruction, not a copy of bytes" in README, RETURN and the
+  skill; (8) SETUP said the exe is "from the CD": it is inside SETUP\DATA1.CAB, so the unpatched install (3,442,688 B, Feb 20 1999);
+  (9) `.gitignore` `tribes/` did not cover a symlinked clone (`tribes` now); (10) claim-issue and pull-request forms (`.github/`);
+  (11) the README's table of runs is generated from the CSV; (12) the OR-005 card names the file's second blocker (write/read
+  0x4e7718, ours). Package `../starsiege_outside`: 203 files, 1,510,300 B, one commit 6b83748 (neutral identity, UTC), not pushed:
+  the owner's steps are in docs/OUTSIDE_RUNS.md. Earlier builds (d890fd4, 97f4b03, d166520) were never pushed. No recon change;
+  885 files, 60.674% unchanged.

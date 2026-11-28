@@ -1,5 +1,5 @@
 # yours, never committed: the Tribes clone, the tools' output, game files, compiler files, disassembly
-tribes/
+tribes
 build/
 *.exe
 *.dll

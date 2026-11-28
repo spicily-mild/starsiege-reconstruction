@@ -42,7 +42,11 @@ failed relink), `starsiege-only` (a class or file with no Tribes source: queue, 
   files on it inside `recon/`, and quote it in local `docs/` and `tables/` where that records evidence (a declaration, a
   makefile option). Tribes source is copyrighted: the source tree lives in `tribes/` (git-ignored), and nothing from `tribes/`
   or `recon/` leaves this machine (never push `recon/` or `tribes/`, never publish docs that quote them) without asking the owner.
-- **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game).
+- **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game). Exception (owner, 2026-11-28): **outside runs**
+  (f3decomp.com's model, `docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only GitHub repository that the owner pushes himself; it may
+  hold `recon/include`, the recon files of each run, our tools and task cards; never the exe, a compiler, disassembly or retail bytes,
+  `data/` or the `tribes/` tree (contributors clone TribesRebirth at our commit). Returned work: permission to use it in this project,
+  licence decided later; confirmed here by `tools/check_state --full`.
 - **Our sources are primary research, read FIRST (owner, 2026-11-25):** "it needs to be part of your decision making process, not only
   checked when you have a guess." `recon/` (our headers, the Tribes header copies with retail changes, the code that already matched),
   the Tribes tree, the fork and Tribes 2 headers and the June 1999 debug build are read like retail and the debug info: before a

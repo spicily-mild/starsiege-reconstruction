@@ -3,7 +3,9 @@
 You need four things, all your own: the game exe, the compiler, Python, and a Tribes clone. Then run the solved example.
 
 ## 1. The exe (Starsiege 1.000, the retail CD)
-`Starsiege.exe` from the original CD (or its install folder: the file is the same), sha256
+`Starsiege.exe` as the retail CD installs it, with no patch applied: 3,442,688 bytes, built Feb 20 1999. On disc 1 it is packed
+inside `SETUP\DATA1.CAB` (an InstallShield cabinet), so install the game from the CD and take the file from the install folder; if
+you ever patched that install (1.003, 1.004, a community patch), install again from the CD. Its sha256:
 
     42569d3408848481f994cf7684135d18a286a33554845d574e326711b8a8a298
 
