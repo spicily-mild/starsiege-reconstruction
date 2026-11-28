@@ -155,7 +155,9 @@ and 230 members new, from a look at three tables only; our owner caught it.) 893
 others are the 34 music mp3s with 5 cover images (Starsiege and EarthSiege 2), intro.smk (twice), human_finale.wav, the Starsiege Compendium
 PDF, shell.vol and one other .vol, 9 .cs (console, defaultPrefs, two campaign scripts ...), Editor.gui, 6 .bat, a .dil, a README and
 Uninstall.exe; 10,161 of the 10,405 volume members also lie in the Nightfall volumes. The wanted-list search and the catalogue rows are yours, as
-you wrote. Unpacked copy (untrusted data): our data/inbox_extract/starsiege_complete/.
+you wrote. **The unpacked files themselves** (our owner, the same day) are in our drop: `archive/unpacked/starsiege_complete/` (957 files,
+member paths kept; each copy read back and its sha256 compared), beside `archive/unpacked/nightfall_v1.1/` (A-008) and `archive/unpacked/sspw_mods/`
+(N-037); every file has its MANIFEST.csv row.
 Answered: **A-008** (archive, 2026-11-23: the Nightfall v1.1 Clickteam Install Creator installer), on our owner's OK the same day: read in
 place with cicdec 3.0.1 (Bioruebe; under Wine with wine-mono; source and hashes in our TOOLCHAIN notes): 1,005 of 1,005 members, "All OK",
 779,205,269 B. `tables/nightfall_v1.1_members.csv` (member, size, sha256: 405 .bmp, 160 .vol, 157 .cs, 95 .smk, 86 .mis, 37 .fvh, 16 .rec ...)

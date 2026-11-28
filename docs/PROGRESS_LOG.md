@@ -5531,3 +5531,11 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   uninstallers (Clickteam's, Inno's unins000) and Inno's sample MyProg.exe. New to the four projects: 266 data files (92 .cs, 59 .veh,
   44 .fvh, 35 .bmp, 19 .dts ...), the scripting project's subject. Table `tables/sspw_mods_members.csv` (482 rows, installer,
   read_with, member, size, sha256). Tool round 2 measured in its docstring. Unpacked copies (untrusted): data/inbox_extract/sspw_mods/.
+
+- **Unpacked contents to the archive (lead, 2026-11-28, owner: "And the archive will need the contents please").** export_for_agents.py
+  gained CONTENTS (folders under data/inbox_extract/ we unpacked from the archive's installers only; copies skipped when size and mtime
+  agree; every new copy read back and sha256 compared): `from_reconstruction/archive/unpacked/` starsiege_complete (957), nightfall_v1.1
+  (1,005, A-008, first time as files), sspw_mods (482): 2,444 files, 1.62 GB, 1 min 52 s, all read back equal. exchange_check --full then
+  failed on 110 "source-like" lines, all Starsiege keymap comments `# include generic ...`: the include rule of exchange_check.py and
+  export_for_agents.py now needs `<` or `"` after `#include` (real C++ still caught, 299 of 300 recon files, the other has none); --full
+  passes. 42 phone-like lines in our drop: all Sierra's five official numbers in the official readmes (6 in Starsiege Complete's). N-038.

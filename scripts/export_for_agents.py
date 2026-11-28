@@ -112,7 +112,35 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'scripts/lzh_decode.py', 'N-016: the LZH decoder mis_tool.py imports (the same file as both/scripts/)'),
  ('both', 'scripts/find_file.py', 'N-016: find a file by name in all four projects, the inbox, the exchange and the backup (read only; prints every root it searched)'),
 ]
-SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
+# Unpacked installer contents for the archive (owner 2026-11-28: "And the archive will need the contents please"). Only folders under
+# data/inbox_extract/ that WE unpacked from the archive's own installers (no recon/, no tribes/, no Dynamix source); copied to
+# <who>/unpacked/<name>/ with the member paths kept. A file whose copy already has the same size and mtime is not copied again; every
+# new copy is read back from disk and its sha256 compared (this PC flips bits, CLAUDE.md), a mismatch stops the export.
+CONTENTS = [  # (for, source folder, published name, what)
+ ('archive', 'data/inbox_extract/starsiege_complete', 'starsiege_complete', 'A-013: Snow\'s Starsiege Complete (archive.org starsiege-complete), all 957 members as cicdec 3.0.1 unpacked them; list: tables/starsiege_complete_members.csv'),
+ ('archive', 'data/inbox_extract/sspw_mods', 'sspw_mods', 'N-037: the five sspw mod installers (one folder each, xj9_inner = the installer inside xj9.exe); list: tables/sspw_mods_members.csv'),
+ ('archive', 'data/inbox_extract/nightfall_v1.1', 'nightfall_v1.1', 'A-008: the Nightfall v1.1 installer, all 1,005 members as cicdec 3.0.1 unpacked them; list: tables/nightfall_v1.1_members.csv'),
+]
+def copy_contents(out, rows, dry):
+    n_new = 0
+    for who, src, name, what in CONTENTS:
+        if not src.startswith('data/inbox_extract/') or not os.path.isdir(src):
+            sys.exit('REFUSED contents %s: not an unpacked folder under data/inbox_extract/' % src)
+        for d, _, fs in os.walk(src):
+            for f in sorted(fs):
+                p = os.path.join(d, f); rel = os.path.relpath(p, src).replace(os.sep, '/')
+                g = 'unpacked/%s/%s' % (name, rel); b = open(p, 'rb').read(); h = hashlib.sha256(b).hexdigest()
+                rows.append((g, who, len(b), h, what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(p)))))
+                if dry or not out: continue
+                q = os.path.join(out, who, g)
+                st = os.stat(p)
+                if os.path.exists(q) and os.path.getsize(q) == st.st_size and int(os.path.getmtime(q)) == int(st.st_mtime): continue
+                os.makedirs(os.path.dirname(q), exist_ok=True); shutil.copy2(p, q); n_new += 1
+                if hashlib.sha256(open(q, 'rb').read()).hexdigest() != h:
+                    sys.exit('COPY DAMAGED: %s reads back with another sha256; nothing published (MANIFEST not rewritten)' % q)
+    if n_new: print('contents: %d files copied and read back, sha256 equal' % n_new)
+
+SRC = re.compile(r'^\s*#\s*include\s*[<"]|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\w+::\w+\s*\([^)]*\)\s*(const\s*)?\{|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 def check(p):
     if p.startswith(('recon/', 'tribes/')) or (p.startswith('data/') and not p.startswith('data/patches/readmes/')): return 'under a private folder'
     if p.endswith(('.py',)) or p.startswith('data/patches/readmes/'): return ''
@@ -139,6 +167,7 @@ def main():
             b = open(f, 'rb').read(); rows.append((g, who, len(b), hashlib.sha256(b).hexdigest(), what, time.strftime('%Y-%m-%d', time.gmtime(os.path.getmtime(f)))))
             if not dry and out:
                 d = os.path.join(out, who, os.path.dirname(g)); os.makedirs(d, exist_ok=True); shutil.copy2(f, d)
+    copy_contents(out, rows, dry)
     low = {}
     for r in rows:
         k = r[0].lower()

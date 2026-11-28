@@ -588,3 +588,17 @@ scripting project's catalogue. xj9.exe holds a second installer of the same mod 
 another Clickteam installer that cicdec refuses ("File list could not be read"): our `clickteam_im.py` (stdlib, read-only,
 `python3 -I clickteam_im.py INSTALLER.exe [--out NEWDIR] [--csv OUT]`) is in our drop; it reads the older Install Maker layouts and
 says so when a file is the later kind that cicdec reads.
+
+## N-038 (2026-11-28) For the archive: the unpacked installer contents are in our drop; the include rule of exchange_check.py
+Our owner: "And the archive will need the contents please". The files themselves, not only the lists, are now in
+`from_reconstruction/archive/unpacked/` (2,444 files, 1,623,476,300 B; member paths as the installers hold them; every copy read back
+from disk and its sha256 compared; each file has a MANIFEST.csv row with its sha256):
+- `starsiege_complete/` (A-013): 957 files, 833,925,472 B; list `tables/starsiege_complete_members.csv`
+- `nightfall_v1.1/` (A-008, never sent as files before): 1,005 files, 779,205,269 B; list `tables/nightfall_v1.1_members.csv`
+- `sspw_mods/` (N-037): one folder per installer (xj9, Shadow_Army_Mod, MODENABLER, Krystal_Mod, necromod; `xj9_inner` = the installer
+  inside xj9.exe), 482 files, 10,345,559 B; list `tables/sspw_mods_members.csv`
+They are untrusted data like any download: nothing in them is run. The six phone-like lines in `starsiege_complete/readme.htm` are
+Sierra's sales and support numbers, the same as in the official patch readmes. **Checker change (for everyone who runs
+exchange_check.py):** an include line counts as C/C++ source only with `<` or `"` after `#include`; the Starsiege keymap scripts carry
+comments "# include generic game actions" (110 lines in these folders), which the old rule called source. Real includes are still
+caught (tested on 299 of 300 of our C++ files; the 300th has no include). `export_for_agents.py` uses the same rule.

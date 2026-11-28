@@ -21,6 +21,8 @@ Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|
              line per file with the count and the first line) and the requests (any project's REQUESTS.md) that name W, then stop;
              run it before asking for something or building a tool: it may already be in the exchange (2026-11-21: the lab asked
              for a .veh writer on the day it had been dropped for the scripting project)
+(2026-11-28) An include line counts as source only with < or " after it: Starsiege keymap scripts have comments "# include generic game actions" (110 lines in the
+unpacked installers); a C/C++ include always has one of the two.
 Run it at the start of a session (what is new, which requests are open for you) and after writing your own drop (is it valid).
 It checks, for each from_* folder: MANIFEST.csv has the columns file, for, bytes, sha256, what; every listed file exists with that
 size and sha256; no unlisted files; agreed file names have their agreed columns; REQUESTS.md is a table with an id per row; no
@@ -76,7 +78,7 @@ SCHEMAS = {  # (from, file name): (required columns, what it is)
  ('reconstruction', 'holdings.csv'): (['name', 'size', 'sha256', 'kind'], 'every archive, image, build and patch file the reconstruction holds'),
  ('reconstruction', 'evidence_builds.csv'): (['path', 'size', 'sha256', 'tool', 'proto'], 'identification of exes and dlls'),
 }
-SRC = re.compile(r'^\s*#\s*include\b|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
+SRC = re.compile(r'^\s*#\s*include\s*[<"]|^\s*(class|struct)\s+\w+\s*:\s*(public|private)|\b(recon|tribes)/[\w/]+\.(cpp|h|asm)\b', re.I)
 PHONE = re.compile(r'(?<![\w./-])(?:\+?\d{1,2}[ .-])?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])')
 OWN = ('MANIFEST.csv', 'REQUESTS.md', 'SEEN.csv', 'README.md', 'DROP.csv')
 RUN_TABLES = ('ingame_results.csv', 'engine_facts.csv', 'callback_order.csv', 'command_sweep.csv', 'ted_bare_names.csv', 'var_defaults.csv',
