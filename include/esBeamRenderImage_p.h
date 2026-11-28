@@ -16,17 +16,19 @@
 #define _ESBEAMRENDERIMAGE_P_H_
 #include <stddef.h>
 #include <simBase.h>
+#include <simRenderGrp.h>
+#ifndef ESBEAM_RENDER_PART             // render's part (p17) must not pull simAction.h's ".sae" literal into its _DATA (C38; beam6)
 #include <simEv.h>
 #include <simGame.h>
 #include <simContainer.h>
-#include <simRenderGrp.h>
-#include <m_point.h>
-#include <m_mat3.h>
-#include <m_mul.h>
 #include <netGhostManager.h>
 #include <bitstream.h>
 #include <shieldState.h>
 #include <simDamageEv.h>
+#endif
+#include <m_point.h>
+#include <m_mat3.h>
+#include <m_mul.h>
 #include <math.h>
 #ifdef ESBEAM_CTOR_PART
 #include <tVector.h>
@@ -94,17 +96,20 @@ public:
    Point3F vel;                       // +0x20
    int i2c;                           // +0x2c (beam5: 0x491d64's third argument)
    bool b30, b31;                     // +0x30/+0x31 (beam5: cleared on the client)
-   char pad32[0x4c - 0x32];
+   char pad32[0x34 - 0x32];
+   Point3F v34;                       // +0x34 (beam6: render lerps v34 -> v40 by f4c / f50 for the half width of the two ends; GUESS 0.2)
+   Point3F v40;                       // +0x40
    float f4c;                         // +0x4c
    float f50;                         // +0x50
    Point3F prev;                      // +0x54
    Point3F next;                      // +0x60
-   char pad6c[0x70 - 0x6c];
+   int fill6c;                        // +0x6c (beam6: the palette index of setFillColor(fill6c, -1) in render's untextured branch; GUESS 0.2)
    bool b70;                          // +0x70 (beam5: set from ESBeam::f51c)
    char pad71[3];
    TS::Material mat;                  // +0x74 (0x4c B)
    float fc0;                         // +0xc0 (beam5: data->ff4; not touched by the constructor)
-   int padc4;
+   bool bc4, bc5;                     // +0xc4/+0xc5 (beam6: render: alpha-blend flag, and last frame's copy)
+   char padc6[2];
    virtual void render(TSRenderContext &rc);   // 0x4909f8 (slot 1)
 };
 typedef ESBeamRenderImage BeamNode;
@@ -123,6 +128,7 @@ struct BeamNode                       // 200 B (stride in 0x4929c4); the plain f
 };
 #endif
 
+#ifndef ESBEAM_RENDER_PART
 // the object a beam hangs on (+0x48 flags word as SimNetObject::netFlags, +0x94 a transform): a SimMovement-like class (GUESS 0.2)
 class BeamTarget : public SimContainer
 {
@@ -212,7 +218,7 @@ public:
    char pad529[7];
    BeamVictim *target;                // +0x530
 #ifdef ESBEAM_CTOR_PART
-   Vector<int> vec;                   // +0x534 (0x447160 object: Vector ctor(short 5); element type unknown, GUESS)
+   Vector<unsigned int> vec;          // +0x534: ctor(short 5); the ctors call 0x447160, the dtor 0x447130 = the Vector<unsigned int> copies (tools/communal_pins.txt), so the element mangles as unsigned int (UInt32 is unsigned long here: tul); was Vector<int> (2026-11-28 lead)
 #else
    char vec[0x10];                    // +0x534 (see rng)
 #endif
@@ -256,4 +262,5 @@ typedef char esbeam_chk2[(offsetof(ESBeam, f500) == 0x500) ? 1 : -1];
 typedef char esbeam_chk3[(offsetof(ESBeam, target) == 0x530) ? 1 : -1];
 typedef char esbeam_chk4[(sizeof(ESBeam) == 0x548) ? 1 : -1];
 typedef char esbeam_chk5[(sizeof(BeamNode) == 200) ? 1 : -1];
+#endif   // ESBEAM_RENDER_PART
 #endif
