@@ -167,7 +167,7 @@ struct BeamCollision
 };
 
 #ifdef ESBEAM_CTOR_PART
-extern RandomGen beamRandom;               // 0x720098 (esBeamRenderImage_p14.cpp)
+extern Random beamRandom;               // 0x720098 (esBeamRenderImage_p14.cpp)
 // 0x6458ac is Tribes' Random::setSeed (m_random.h; name table: LS_Exec): rng is a RandomGen (randomGen_p.h, same 0x3fc B), so the call casts it.
 struct BeamQuery495 : public SimQuery      // reply of processQuery 0x495 (as AimQuery495 / vehicle_m4.h Query495): the transform at +4, three vectors
 {

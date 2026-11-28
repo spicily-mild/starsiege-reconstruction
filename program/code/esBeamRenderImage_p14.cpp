@@ -9,12 +9,8 @@
 #include "simAction.h"
 #include "esBeamRenderImage_p.h"
 
-struct BeamZeroInt { int v; BeamZeroInt() : v(0) {} };    // stand-in (GUESS 0.1) for the word at 0x6c7584 that the initialiser clears
-
-Point3F beamZero(0, 0, 0);               // 0x6c7568 GUESS 0.2
-Point4F beamOne(1.0f, 1.0f, 1.0f, 1.0f); // 0x6c7574 GUESS 0.2
-BeamZeroInt beamWord;                    // 0x6c7584 GUESS 0.1
-RandomGen beamRandom(0x8377);            // 0x720098 (BSS; the file's static initialiser builds it with seed 0x8377)
+Point2F beamTex[4] = { Point2F(0.0f, 0.0f), Point2F(0.0f, 1.0f), Point2F(1.0f, 1.0f), Point2F(1.0f, 0.0f) };   // 0x6c7568 texture coordinates (GUESS 0.3, beam9)
+Random beamRandom;                     // 0x720098 (BSS: Tribes Random, default seed PRIME 0x8377 as C43; RandomGen(0x8377) lands in _DATA)
 Persistent::TaggedClass<ESBeam> ESBeam::t(0x107);   // 0x6c7588
 
 

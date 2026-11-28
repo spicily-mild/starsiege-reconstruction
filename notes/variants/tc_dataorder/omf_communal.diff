@@ -1,0 +1,23 @@
+--- scripts/omf_communal.py	2026-11-24 16:36:22.157446193 -0500
++++ work/tcdata/root/scripts/omf_communal.py	2026-11-28 13:35:48.359592597 -0500
+@@ -30,6 +30,11 @@
+         out.append((nm, b[st:k], ti))
+     return out
+ 
++def _is_vtable(nm):
++    """2026-11-28 (tc_dataorder): a dropped VTABLE communal keeps a 1-byte placeholder size. With size 0, an object whose _DATA is empty (O3
++    strip) crashes ILINK32 (IMPORT.CPP 1565 lsegs [seg]); sizes 1, 4 and the real size link (measured)."""
++    return nm.endswith('@3') and not nm.startswith('@$xt$')
++
+ def drop_communals(data, names):
+     names = set(names)
+     recs = omf.records(data)
+@@ -70,7 +75,7 @@
+             for nm, raw, ti in _comdef_entries(b):
+                 if nm in names:                                          # placeholder: same position, unique name, length 0
+                     n = ext_of[nm]; k = 1 + raw[0]; _, k = _idx(raw, k); dt = raw[k]
+-                    body += omf.name('@$dropped$%d' % n) + omf.index(ti) + bytes([dt]) + (b'\x00\x00' if dt == 0x61 else b'\x00')
++                    body += omf.name('@$dropped$%d' % n) + omf.index(ti) + bytes([dt]) + (b'\x00\x00' if dt == 0x61 else b'\x01' if _is_vtable(nm) else b'\x00')
+                 else: body += raw
+             out.append(omf.encode(0xB0, body))
+             if k_rec == last_ext: out.append(omf.encode(0x8C, b''.join(omf.name(virt[n]) + omf.index(0) for n in sorted(gone))))

@@ -14,11 +14,8 @@
 
 static TS::VertexIndexPair beamTri1[3] = { { 3, 3 }, { 2, 2 }, { 1, 1 } };   // 0x6c7538
 static TS::VertexIndexPair beamTri2[3] = { { 1, 1 }, { 0, 0 }, { 3, 3 } };   // 0x6c7550
-// 0x6c7568: retail's file image holds 32 zero bytes here; the static initialiser 0x494040 (p14) writes the texture coordinates (0,0) (0,1) (1,1) (1,0) (as p14's
-// Point3F beamZero / Point4F beamOne / int beamWord, which are the same 8 words). Defined here as zero-initialised floats so that this object's _DATA is retail's
-// 80 bytes (0x6c7538-0x6c7588) and the reference from render resolves inside the object; p14 refers to the same words. Read through a Point2F cast (GUESS 0.3 for the type).
-struct BeamTexTable { float v[8]; };
-BeamTexTable beamTexTable = { { 0, 0, 0, 0, 0, 0, 0, 0 } };
+// 0x6c7568: the 8 texture words (0,0) (0,1) (1,1) (1,0) belong to p14 (beam9: its static initialiser writes them; was p17's beamTexTable, beam6). Read through a Point2F cast (GUESS 0.3).
+extern Point2F beamTex[4];   // p14, 0x6c7568
 
 void ESBeamRenderImage::render(TSRenderContext &rc)
 {
@@ -60,7 +57,7 @@ void ESBeamRenderImage::render(TSRenderContext &rc)
          srf->setAlphaSource((GFXAlphaSource)3);
       else
          srf->setAlphaSource((GFXAlphaSource)0);
-      pa->useTextures((const Point2F *)&beamTexTable);
+      pa->useTextures(beamTex);
       pa->useTextures(true);
       srf->setTexturePerspective(true);
       srf->setTextureMap(mat.getTextureMap());
