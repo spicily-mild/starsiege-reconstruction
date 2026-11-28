@@ -492,6 +492,7 @@ recon/program/code/simGuiHudCommand_p5.cpp,simGuiHudCommand_p5.obj,0x527c48,0x52
 recon/program/code/simGuiHudCommand_p6.cpp,simGuiHudCommand_p6.obj,0x527f58,0x5280e4,,,1
 recon/program/code/hudDlgChat_p1.cpp,hudDlgChat_p1.obj,0x5282cc,0x5284bc,0x6df6c4,0x6df6ec,1
 recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x528890,0x6df850,0x6df9d0,1
+recon/program/code/hudDlgPref_p2.cpp,hudDlgPref_p2.obj,0x528fd0,0x529014,0x6dfaa0,0x6dfae0,1
 recon/program/code/dlgIRCChat_p1.cpp,dlgIRCChat_p1.obj,0x52ab74,0x52b1a4,0x6dfde0,0x6dfef0,3
 recon/program/code/dlgIRCChat_p2.cpp,dlgIRCChat_p2.obj,0x52b1a4,0x52b71c,0x6dfef0,0x6dff04,1
 recon/program/code/dlgIRCChat_p3.cpp,dlgIRCChat_p3.obj,0x52b71c,0x52bdb4,0x6dff04,0x6e0048,1

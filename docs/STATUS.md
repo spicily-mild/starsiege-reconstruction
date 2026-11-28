@@ -1,16 +1,16 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-28, 89th: class-run wave of five, 8 parts in, 875 files, 60.330%; ALL CHECKS PASSED.)**
+**State (2026-11-28, 89th: class-run wave of five, 9 parts in, 876 files, 60.332%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 874 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 10:11, 875 swapped files): PASS, identical outside .reloc
-- from source: 875 files: 1672532 B = 60.28% of game code, 235133 B = 56.14% of game data from source
-- status table: functions: functional 68, lib 701, matching 9730, unstarted 4441
-- status table: BYTES matching: 1673712 of 2774280 reconstructable (60.330%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 875 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 10:17, 876 swapped files): PASS, identical outside .reloc
+- from source: 876 files: 1672599 B = 60.29% of game code, 235197 B = 56.15% of game data from source
+- status table: functions: functional 68, lib 701, matching 9731, unstarted 4440
+- status table: BYTES matching: 1673780 of 2774280 reconstructable (60.332%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 153 functions, 41345 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads to work, one at a time: aiman p19 in (cancelPath -> sub_42a4f4(NavCommand*), event passed through); hudDlgPref_p2 data placement; header requests (missionBriefInfo debriefed +0x4d, GuiTextWrap ctor, guiTextEdit_p.h Sfx clash); beam 0x4916c0 next pass. 2. Headers agent 2026-11-28 did 8 of 10 (recon a278053..10a06b7; new W-049 camera stand-ins). Left: W-046 (chatScheduler_p.h has the full ChatDispatcher: drop the copy in actionCoordinator.h), W-043 EncyclopediaEntry split+swap. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Wave of 2026-11-28 done** (PROGRESS_LOG 89th): leads to work, one at a time: aiman p19 in (cancelPath -> sub_42a4f4(NavCommand*), event passed through); hudDlgPref_p2 in (light declarations, W-050); header requests (missionBriefInfo debriefed +0x4d, GuiTextWrap ctor, guiTextEdit_p.h Sfx clash); beam 0x4916c0 next pass. 2. Headers agent 2026-11-28 did 8 of 10 (recon a278053..10a06b7; new W-049 camera stand-ins). Left: W-046 (chatScheduler_p.h has the full ChatDispatcher: drop the copy in actionCoordinator.h), W-043 EncyclopediaEntry split+swap. Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. Lead, small: `second_tier.py --list`: nothing cheap left (2026-11-28: ctors C30, stop rules); whole files only.
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

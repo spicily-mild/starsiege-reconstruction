@@ -5773,7 +5773,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x528acc,,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,940,unstarted,,0,,,0
 0x528e78,,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,20,unstarted,,0,,,0
 0x528e8c,SimGui::HudDlgPrefPopUp::vfunc_69,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,324,unstarted,,0,,,0
-0x528fd0,SimGui::HudDlgPrefPopUp::onRemove,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,68,unstarted,,0,,,0
+0x528fd0,SimGui::HudDlgPrefPopUp::onRemove,class:SimGui::HudDlgChat+SimGui::HudDlgScoreBoard+SimGui::HudDlgPrefPopUp,68,matching,100.0,0,,integration-relink,0
 0x529014,SimGui::HudDlgPrefPopUp::SimGui::HudBaseCtrl_vfunc_67,class:SimGui::HudDlgPrefPopUp::SimGui,1400,unstarted,,0,,,0
 0x52958c,,class:SimGui::HudDlgPrefPopUp::SimGui,160,unstarted,,0,,,0
 0x52962c,,class:SimGui::HudDlgPrefPopUp::SimGui,8,unstarted,,0,,,0

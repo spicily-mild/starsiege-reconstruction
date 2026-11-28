@@ -5557,3 +5557,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - Same day, cheap: aiManeuver_p19 (0x42a4f4, 128 B) in. vehicleOrders.h's `Navigator::cancelPath()` (a GUESS with no argument) is p19's
   `sub_42a4f4(NavCommand*)`: retail 0x4abc20 forwards the event processEvent hands `onNavigationStopped` in edx. 875 files, 60.330%,
   ALL CHECKS PASSED. Row in placeholder_names.csv.
+- Same day, cheap: hudDlgPref_p2 (onRemove 0x528fd0, 68 B + 60 B data) in at data 0x6dfaa3 (not dword-aligned; the relink accepts it).
+  Its real headers put the C38 literals .sae .dtb .dtf before its strings; light declarations in the part instead (W-050). 876 files, 60.332%.
