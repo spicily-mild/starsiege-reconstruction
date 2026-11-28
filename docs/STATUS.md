@@ -1,6 +1,6 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-27, 87th: wave 27f, 3 of 5 runs in (8 parts): 866 files, 59.755%; ALL CHECKS PASSED.)**
-Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: the two wave leftovers (item 1).
+Records: `tables/workarounds.csv`, `placeholder_names.csv`. Open: two wave leftovers (item 1).
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
@@ -34,7 +34,7 @@ Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x62660
    **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
    (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).
-   Model pilot closed (skill parallel-run §7 Cost): waves all Sonnet, cap 60 (one agent ran 110 requests: not obeyed).
+   Model pilot closed (skill parallel-run §7): waves all Sonnet; cap 60 not obeyed by one agent (110 requests).
    **Wave 27f leftovers (blockers.csv): persistent.cpp 13.8 KB all exact, placement fails (read work/persistent x.map); csDelegate_p9: header fix, one gate.**
    Done per file: `tables/class_runs.csv` (no row = still queued: `work_coverage.py --reports`); waiting: `tables/blockers.csv`.
    HUD meters: base, Radar, Shields in; AimReticle 2 passes in (1.9 of 19.4 KB; rest waits on W-022/W-023).
