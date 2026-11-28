@@ -1,0 +1,50 @@
+tribes/darkstar (one per base name): 369 files, compiled 302, failed 67
+     1  PERSIST.CPP 12: Type mismatch in redeclaration of 'Persistent::AbstractClass::convertClassName(const
+     1  bitstream.cpp 329: 'BitStream::writeString(const char *,int)' is not a member of 'BitStream'
+     1  m_qsort.cpp 20: Type mismatch in redeclaration of 'm_qsort(void *,unsigned int,unsigned int,int (cde
+     1  streamio.cpp 147: 'StreamIO::writeString(const char *,int)' is not a member of 'StreamIO'
+     1  tapi.h 1356: Expression syntax
+     1  commthrd.cpp 1105: Call to undefined function 'PostCommData' in function HandleReadData(const char *
+     1  session.OLD.cpp 7: 'DNet::Session::Session()' is not a member of 'DNet::Session'
+     1  tapi.h 2019: Expression syntax
+     1  clientsess.h 3: Type name expected
+     1  tserver.cpp 6: 'UDPVC' is not a member of 'DNet'
+     1  gOGLFn.cpp 520: 'supportsEdgeClamp' is not a member of 'OpenGL::Surface::TextureCache' in function O
+     1  gOGLSfc.cpp 304: Undefined symbol 'm_zTest' in function OpenGL::Surface::Surface()
+functions searched (>= 24 B, >= 16 fixed bytes): 3865, 1019351 B
+   exact in matching       3203 functions   738434 B
+   exact in unstarted        74 functions    15537 B
+   near in functional         1 functions      252 B
+   near in matching          31 functions    28162 B
+   no hit                   556 functions   236966 B
+per Tribes file with hits in UNSTARTED retail code (exact fns/B, near fns/B, retail span, labels; `swapped` = a file of that name is in the relink):
+   13722 B  42 exact       0 B   0 near  SimObjects/Code/toolPlugin.cpp           0x5a088c-0x5a3e7c  darkstar/SimObjects/Code/toolPlugin.cpp x41; c:ToolPlugin::ListBox x1
+     603 B   4 exact       0 B   0 near  common/Sim/Code/simVolumetric.cpp        0x65f5d4-0x65f7fc  darkstar/common/Sim/Code/simVolumetric.c x3; ?gap x1
+      66 B   2 exact       0 B   0 near  SimGui/code/SimGuiTextFormat.cpp         0x44fb90-0x44fb90  c:ShapeGroupRep x2  [swapped]
+      56 B   1 exact       0 B   0 near  SimObjects/Code/simPath.cpp              0x4add14-0x4add14  c:DropPod x1  [swapped]
+      56 B   1 exact       0 B   0 near  SimObjects/Code/simFire.cpp              0x4add14-0x4add14  c:DropPod x1  [swapped]
+      56 B   1 exact       0 B   0 near  Sim/code/simVolume.cpp                   0x4add14-0x4add14  c:DropPod x1  [swapped]
+      56 B   1 exact       0 B   0 near  Sim/code/simPreLoadManager.cpp           0x4add14-0x4add14  c:DropPod x1  [swapped]
+      56 B   1 exact       0 B   0 near  Sim/code/simPing.cpp                     0x4add14-0x4add14  c:DropPod x1
+      56 B   1 exact       0 B   0 near  Sim/code/simDynamicLight.cpp             0x4add14-0x4add14  c:DropPod x1
+      56 B   1 exact       0 B   0 near  Sim/code/simContainer.cpp                0x4add14-0x4add14  c:DropPod x1  [swapped]
+      52 B   1 exact       0 B   0 near  Ts3/code/ts_material.cpp                 0x4043d0-0x4043d0  c:ShellOpenPlugin x1  [swapped]
+      43 B   1 exact       0 B   0 near  common/Sim/Code/simShape.cpp             0x40193c-0x40193c  c:ESMain x1  [swapped]
+      43 B   1 exact       0 B   0 near  common/Sim/Code/simMovingShape.cpp       0x40193c-0x40193c  c:ESMain x1  [swapped]
+      43 B   1 exact       0 B   0 near  Window/Code/gwLog.cpp                    0x40193c-0x40193c  c:ESMain x1
+      43 B   1 exact       0 B   0 near  Ted/Code/tedwindow.cpp                   0x40193c-0x40193c  c:ESMain x1  [swapped]
+      43 B   1 exact       0 B   0 near  SimObjects/Code/simMovingInterior.cpp    0x40193c-0x40193c  c:ESMain x1  [swapped]
+      43 B   1 exact       0 B   0 near  Sim/code/simCollideable.cpp              0x40193c-0x40193c  c:ESMain x1  [swapped]
+      43 B   1 exact       0 B   0 near  Dgfx/code/gSGLSfc.cpp                    0x40193c-0x40193c  c:ESMain x1
+      43 B   1 exact       0 B   0 near  Core/code/blkstrm.cpp                    0x40193c-0x40193c  c:ESMain x1  [swapped]
+      38 B   1 exact       0 B   0 near  console/code/consoleInternal.cpp         0x4638dc-0x4638dc  c:SSTimerSet::FullSet+Damage+ESDamage x1  [swapped]
+      38 B   1 exact       0 B   0 near  Core/code/stringTable.cpp                0x4638dc-0x4638dc  c:SSTimerSet::FullSet+Damage+ESDamage x1  [swapped]
+      37 B   1 exact       0 B   0 near  Ts3/code/ts_light.cpp                    0x40325c-0x40325c  c:SimObject x1  [swapped]
+      35 B   1 exact       0 B   0 near  Window/Code/gwMenu.cpp                   0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+      35 B   1 exact       0 B   0 near  SimObjects/Code/simdebris.cpp            0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+      35 B   1 exact       0 B   0 near  Sim/code/WinTools.cpp                    0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+      35 B   1 exact       0 B   0 near  Dgfx/code/gbase.cpp                      0x422fe0-0x422fe0  c:PreLoadEvent x1
+      35 B   1 exact       0 B   0 near  Dgfx/code/g_barray.cpp                   0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+      35 B   1 exact       0 B   0 near  DNet/code/VCProtocol.cpp                 0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+      35 B   1 exact       0 B   0 near  Core/code/base.cpp                       0x422fe0-0x422fe0  c:PreLoadEvent x1  [swapped]
+files with unstarted hits: 29; exact 15537 B in 74 functions, near 0 B in 0 functions
