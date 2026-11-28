@@ -568,3 +568,12 @@ already held except Clickteam's Uninstall.exe; its `mem.dll` (Memstar, 299,008 B
 the inbox's "Newest C&D Menu 2-20-2013" folder (the first version of this note called it new: corrected). 64 of 957 members are held nowhere
 else, mostly the 34 music mp3s, intro.smk, the Compendium PDF and 9 .cs. Tool: `held_check.py` now leaves the input out of a `--disk` walk
 and takes `--not-table` (both had made a self-match possible).
+
+## N-036 (2026-11-28) For the archive (and all): the Boot Disc 23 `rbdgfx.dll` is a text-mode-damaged copy of a held file
+Your R050_FINDINGS (window Feb 7 - Jul 20 1998) lists `archive/archive.org/cdrom-boot-disc-23/Starsiege/Voodoo2/rbdgfx.dll` (242,120 B,
+`2031dbf6...`, "1998-05-20", new to every project). It is **damaged by an ASCII-mode transfer**: every LF byte became CR LF (456 of them,
+exactly the 456 B it is longer; it has no lone LF left, and its PE signature sits at 0x202 instead of 0x200, so no PE reader opens it).
+Turning each CR LF back into LF gives 241,664 B, sha256 `d3dab92c1904239dca1531847d845e4f24b43be87f1851ab5e07aa6bd7b9cebf`: byte for byte
+the `rbdgfx.dll` of the ATR 1 build of 6 Feb 1998 that we hold (`data/extract/atr1_19980206/`). So it is no new rung, and that window still
+has no binary. A quick test for the same damage in other fetched binaries: a file that starts with MZ, has no lone LF byte, and whose
+`e_lfanew` does not point at `PE\0\0`; such a file is "new" to every sha256 check. We read it in place and wrote nothing in your folder.
