@@ -9,7 +9,7 @@
 namespace SimGui
 {
 
-class GuiButton : public SimpleText { };    // RTTI 0x4c834c, 1052 B (the load / delete buttons; only its ActiveCtrl base is used here)
+// GuiButton (the load / delete buttons): guiButton_p.h through saveLoadDelegate_p.h
 
 // 0x541950
 SaveLoadDelegate::SaveLoadDelegate()

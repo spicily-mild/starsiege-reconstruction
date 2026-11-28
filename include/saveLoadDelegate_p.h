@@ -31,6 +31,7 @@
 #include "simTagDictionary.h"
 #include "stringTable.h"
 #include "SaveGame.h"
+#include "guiButton_p.h"              // SimGui::GuiButton (RTTI 0x4c834c, 1052 B), used as it is (was an empty stand-in in saveLoadDelegate.cpp and _p3.cpp, 2026-11-28)
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>

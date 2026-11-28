@@ -6,7 +6,7 @@
 namespace SimGui
 {
 
-class GuiButton : public SimpleText { };    // RTTI 0x4c834c, 1052 B (the load / delete buttons; only its ActiveCtrl base is used here)
+// GuiButton (the load / delete buttons): guiButton_p.h through saveLoadDelegate_p.h
 
 // 0x541cd4: fill the info panel from a save game (head bitmap, pilot name, campaign, last inventory name); 0 clears it
 void SaveLoadDelegate::showInfo(SaveGame *game)
