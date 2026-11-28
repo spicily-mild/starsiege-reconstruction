@@ -873,3 +873,5 @@ recon/program/code/simGuiEncyEntry_p1.cpp 500744
 recon/program/code/simGuiEncyEntry_p2.cpp 500eb4
 recon/program/code/playDelegate_p1.cpp 53b32c 6e4e00
 recon/program/code/guiCanvas.cpp 4be95c 6cd0ec
+recon/program/code/snowfall_p2a.cpp 54b440
+recon/program/code/snowfall_p2b.cpp 54b8d0 6e6e70

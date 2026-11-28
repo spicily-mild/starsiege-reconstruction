@@ -194,7 +194,6 @@ addr,size,source,file,symbol
 0x5a3e18,98,recon,toolPlugin,@ToolPlugin@ListBox@$bctr$qqr4bool
 0x5a3e7c,603,recon,toolPlugin,@ToolPlugin@ListBox@windowProc$qqruiuil
 0x5c8c68,175,recon,simGuiScrollCtrl,@SimGui@ScrollCtrl@$bctr$qqrv
-0x65d5a0,3168,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@drawSquare$qqr7Point3Ft1t1t
 0x65f5d4,185,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@$bctr$qqrv
 0x65f690,83,recon,simVolumetric,@SimVolumetric@BoxRenderDmlImage@$bdtr$qqrv
 0x65f6e4,244,recon,simVolumetric,@SimVolumetric@$bctr$qqrv

@@ -5452,3 +5452,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   there: p1/p2 use it), p0 declares them extern. p0's data must hold what retail has after octpts at 0x712b34: vol_type_filter (pointer at
   0x712b74, the line 776 that the other parts leave out) and the file's literal pool (".sae" ".dtb" ".dtf" "IDITG_SV_TYPE*"); the first
   relink without line 776 failed on that (16 B). Parts made by recon/program/tools_volumetric/mkparts.py.
+- Lead: snowfall_p2a (Snowfall::init..inspectRead, 0x54b440-0x54b7c8) and _p2b (Image::init, render, renderRain, 0x54b8d0-0x54bf24, data
+  0x6e6e70) in: 857 files, ALL CHECKS PASSED. Found through second_tier.py --list (exact functions outside the relink, 44.8 KB): the parts
+  avoid the ctor (C30), processArguments (literal after Snowfall::t) and renderSnow (stop rule). initSnow and snowLogicFrame made public in p1
+  (static in the 1999 file) so the parts can call them. Rest of the second tier: PlayerManager 15.9 KB (whole file), toolPlugin 14.5 KB
+  (functional by the owner's decision), guiTabCtrl 5.2 KB (C30 + register blocker), HUD ctors (C30).
