@@ -12253,11 +12253,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x645828,,darkstar/Dgfx/code/l_raster.asm,16,matching,100.0,0,,integration-relink,0
 0x645838,,darkstar/Dgfx/code/g_timer.asm,31,matching,100.0,0,,tasm32-asm:g_timer.asm,1
 0x645857,,darkstar/Dgfx/code/g_timer.asm,33,matching,100.0,0,,tasm32-asm:g_timer.asm,1
-0x645878,,class:GFXDeviceManager,24,unstarted,,0,,,0
-0x645890,,class:GFXDeviceManager,28,unstarted,,0,,,0
-0x6458ac,,class:GFXDeviceManager,140,unstarted,,0,,,0
-0x645938,,class:GFXDeviceManager,80,unstarted,,0,,,0
-0x645988,,class:GFXDeviceManager,296,unstarted,,0,,,0
+0x645878,,class:GFXDeviceManager,24,matching,100.0,0,,integration-relink,0
+0x645890,,class:GFXDeviceManager,28,matching,100.0,0,,integration-relink,0
+0x6458ac,,class:GFXDeviceManager,140,matching,100.0,0,,integration-relink,0
+0x645938,,class:GFXDeviceManager,80,matching,100.0,0,,integration-relink,0
+0x645988,,class:GFXDeviceManager,296,matching,100.0,0,,integration-relink,0
 0x645ab0,,class:GFXDeviceManager,72,matching,100.0,0,,integration-relink,0
 0x645af8,OGLDevice___OGLDevice,class:OGLDevice,56,matching,100.0,0,,integration-relink,0
 0x645b30,OGLDevice::getDeviceId,darkstar/Dgfx/code/gOGLDev.cpp,8,matching,100.0,0,,integration-relink,0

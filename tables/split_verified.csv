@@ -790,6 +790,7 @@ recon/gfx/code/p_funcs.cpp,p_funcs.obj,0x642a18,0x643cf0,0x70e34c,0x70e3b8,4
 recon/gfx/code/p_txcach.cpp,p_txcach.obj,0x643cf0,0x645530,0x70e3b8,0x70e41c,3
 recon/gfx/code/l_draw.cpp,l_draw.obj,0x645530,0x645680,,,1
 recon/gfx/code/l_raster.asm,l_raster.obj,0x645680,0x645838,0x70e41c,0x70e42c,1
+recon/gfx/code/m_random.cpp,m_random.obj,0x645878,0x645ab0,,,1
 recon/gfx/code/gOGLDev.cpp,gOGLDev.obj,0x645ab0,0x6461e8,0x70e4dc,0x70e560,4
 recon/gfx/code/gOGLSfc.cpp,gOGLSfc.obj,0x6461e8,0x647248,0x70e560,0x70e5f8,6
 recon/gfx/code/g_bitmap.cpp,g_bitmap.obj,0x647248,0x648104,0x70e5f8,0x70e5fc,3

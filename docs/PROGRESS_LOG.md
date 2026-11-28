@@ -5589,3 +5589,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   rows" done: 0x4cad64-0x4ce4ac (82 functions, 14,152 B) is the inline-destructor tail of one game file that registers the GUI/HUD classes
   (referenced from the type-descriptor block 0x4c5d4c-0x4cac64, followed by TaggedClass<X> 0x4ce4ac-0x4d51bc); the file is likely a
   Starsiege-only counterpart of Tribes simGuiPersTags.cpp (name a guess, 0.3). Row in tables/not_class_runs.csv.
+- 2026-11-28 (92nd), lead: beam5's lead "RandomGen = Tribes Random?" confirmed and closed. sizeof(Random) 0x3fc, PRIME 33655 = 0x8377,
+  same five functions as the June 1999 debug build's Dgfx m_random.obj. 0x645878-0x645ab0 (568 B, labelled class:GFXDeviceManager in
+  match_status) is darkstar/Dgfx/code/m_random.cpp: recon/gfx/code/m_random.cpp 5 of 5 EXACT after one change (retail log(2), Tribes
+  logf(2); differences_1999.csv). RandomGen renamed to Random in the code of 10 files (randomGen_p.h now only includes m_random.h;
+  placeholder_names.csv row). First relink failed (the RandomGen externals no longer resolved), after the rename ALL CHECKS PASSED,
+  883 files, 60.643% (+568 B). N-041.

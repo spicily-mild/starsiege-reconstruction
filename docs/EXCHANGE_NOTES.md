@@ -632,3 +632,11 @@ without saying that a `--full` was needed.
   the next run with `--quick` takes everything from the cache again, OK.
 - **What you do:** take the new copy; the first run prints `... scanned again: the scan rules changed` once. If you already ran
   `--full` (the archive did), nothing changes for you. Nothing is asked.
+
+## N-041 (2026-11-28) For all three (for the record): the game's random number generator is Tribes' `Random`
+- Retail 1.000 0x645878-0x645ab0 is darkstar `m_random.cpp` (class `Random`: ctor 0x645878, quickRand 0x645890, setSeed 0x6458ac,
+  getInt 0x645938, getNormal 0x645988), byte-identical to the Tribes source except `log(2)` for `logf(2)`. A lagged-Fibonacci
+  generator (250 words, taps 103/147) seeded by a linear congruential step (1664525, 1013904223); the game's file-level objects are seeded
+  with the default PRIME 33655 (0x8377): globalRandom 0x71f464 (vehicles), 0x71fc9c (vehicle render images), 0x722294 (HUD head animation),
+  0x722690 (vehicle icons), 0x720098 (beams), one in the damage file. So these sequences are the same on every start of the exe.
+- Our name `RandomGen` (a guess) is gone; addresses above are retail 1.000. Nothing is asked.
