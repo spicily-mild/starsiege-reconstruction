@@ -22,6 +22,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tables/starsiege_complete_members.csv', 'A-013: the 957 members of the Starsiege Complete Clickteam installer (member, size, sha256; cicdec 3.0.1): no GL or Glide wrapper; no program new to the four projects but Uninstall.exe'),
  ('both', 'tables/starsiege_complete_vol_members.tsv', 'A-013: the 10,405 members of its 157 .vol files, with sha256 and vol_sha256 (vol_hash.py; your vol_members.tsv columns)'),
  ('both', 'tables/sspw_mods_members.csv', 'N-037: the members of the five sspw mod installers (xj9, Shadow Army, Krystal, necromod, MODENABLER; 482 rows, crc-checked): no game exe, no mem.dll; 266 data files new to all'),
+ ('both', 'outside/tools/check_clean.py', 'N-044: lists what should not leave a machine before something is published: exe/dll/obj types, binary files, hex dumps, symbolic links, disassembly-listing lines (bare, objdump, Ghidra, IDA, behind a comment mark); stdlib; 16 of 16 planted refused, 0 false hits on 1,272 C++ sources'),
  ('both', 'scripts/clickteam_im.py', 'N-037: reader for older Clickteam (Install Maker) installers that cicdec refuses; stdlib, read-only; --out NEWDIR, --csv OUT'),
  ('scripting', 'tables/cs_command_reference_retail.csv', 'your command reference joined to retail 1.000: handler addresses, name_in_1000'),
  ('scripting', 'tables/console_commands_retail.csv', 'command registrations, 1.004 and retail 1.000 addresses'),

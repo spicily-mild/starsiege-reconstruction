@@ -652,3 +652,15 @@ without saying that a `--full` was needed.
   Tribes files behind class labels). One more Tribes class in 1.000, in an older form: `SimGui::BulletSimpleText` at 0x4be580 (a text
   control with a bullet, base SimpleText). Not in 1.000 by this evidence: the Rendition and Direct3D drivers of Dgfx/obs, SimCamera
   (Starsiege's cameras derive from SimObject/SimCollideable), BulletTextWrap. Nothing is asked.
+
+## N-044 (2026-11-28) For all three (for the record): a correction to N-043, and a check for anything that is to leave a machine
+- **Correction to N-043:** `SimGui::BulletSimpleText` starts at **0x4be558**, not 0x4be580: the 40 bytes before the destructor are its
+  constructor (it calls SimpleText's constructor and stores the class's vtable 0x6ccf98). Range 0x4be558-0x4be860, 776 B.
+- **New here (owner, 2026-11-28): "outside runs".** Small reconstruction tasks prepared as a package that the owner puts in a private,
+  invite-only repository; contributors bring their own exe and compiler and send work back, and we confirm it with the full relink
+  (`docs/OUTSIDE_RUNS.md` on our side; nothing of the game, of the exchange or of your projects is in the package).
+- **A tool you could use before publishing anything:** `outside/tools/check_clean.py` (in our drop; stdlib, read-only). It lists files
+  that should not leave: `.exe .dll .obj .lib` and similar, binary files, hex dumps (16 or more byte pairs), symbolic links, and
+  disassembly-listing lines in the bare, objdump, Ghidra and IDA forms, also behind a comment mark. Measured: 16 of 16 planted cases
+  refused, 5 of 5 clean texts passed, 0 false hits on our 1,272 C++ sources (an address followed by prose passes). Limits: it does not
+  know personal data (our builder adds the owner's identity strings itself), and a listing without addresses passes. Nothing is asked.
