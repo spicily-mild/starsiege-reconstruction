@@ -19,6 +19,8 @@
 struct GFXPalette;   // SPMainDelegate+0x60: Resource<GFXPalette> (retail typeinfo entry 0x403eb8 = RTTI Resource<GFXPalette>; GUESS: a palette the SP menu loads)
 class TrainingMission;
 #include "SaveGame.h"   // SaveGame::Inventory (nested, base DataBlockManager::DataBlockBase: retail RTTI 0x52e308, W-047); the local stand-in was removed 2026-11-27 (88th)
+// SimGui::AddressBook (RTTI 0x52e584, Entry: 0x530050) declared again here: joinDelegate_p.h also declares SimGui::JoinDelegate, which this file
+// declares with its own layout; the names agree with joinDelegate_p.h since W-048 (2026-11-27, 88th), so the dtor 0x53542c links to joinDelegate_p1.
 namespace SimGui {
 class AddressBook { public: struct Entry { char *name; char *address; bool favorite; };
    Vector<Entry> ip; Vector<Entry> modem; Vector<Entry> ipx; AddressBook(); ~AddressBook(); };

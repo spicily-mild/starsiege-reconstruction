@@ -19,6 +19,8 @@
 struct GFXPalette;   // SPMainDelegate+0x60: Resource<GFXPalette> (retail typeinfo entry 0x403eb8 = RTTI Resource<GFXPalette>; GUESS: a palette the SP menu loads)
 class TrainingMission;
 #include "SaveGame.h"   // SaveGame::Inventory (nested, base DataBlockManager::DataBlockBase: retail RTTI 0x52e308, W-047); the local stand-in was removed 2026-11-27 (88th)
+// SimGui::AddressBook (RTTI 0x52e584, Entry: 0x530050) declared again here: joinDelegate_p.h also declares SimGui::JoinDelegate, which this file
+// declares with its own layout; the names agree with joinDelegate_p.h since W-048 (2026-11-27, 88th), so the dtor 0x53542c links to joinDelegate_p1.
 namespace SimGui {
 class AddressBook { public: struct Entry { char *name; char *address; bool favorite; };
    Vector<Entry> ip; Vector<Entry> modem; Vector<Entry> ipx; AddressBook(); ~AddressBook(); };
@@ -60,7 +62,7 @@ public:
    virtual bool onAdd();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
-   virtual void vfunc_33();
+   virtual void onKeyDown(const Event &event);
 };
 
 class OptionsDelegate : public Delegate
@@ -138,8 +140,14 @@ public:
    SPMainDelegate();
    virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
-   virtual void vfunc_32();   // slot 32, a NEW virtual (retail 0x53f828, 788 B; name unknown): Scramble's vtable has 33 slots like SPMain's (vtables.txt), so it is declared whether or not this vtable is emitted here
    // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
+   virtual void preRender();
+   virtual void onLoseDelegation();
+   virtual void onGainDelegation();
+   virtual void onDialogPush(Control *oldTopGui, Control *dialogGui, Int32 message);
+   virtual Int32 onDialogPop(Control *dialogGui, Int32 message);
+   virtual void onNewContentControl(Control *oldGui, Control *newGui);
+   virtual DWORD onMessage(SimObject *sender, DWORD msg);
 };
 
 class IntroDelegate : public Delegate
@@ -149,12 +157,13 @@ public:
    bool flag;   // +0x5c
    char pad5d[0x3];
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
+   IntroDelegate() { flag = false; }   // retail's inline constructor in create() 0x52f364 clears +0x5c (2026-11-27, 88th)
    // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void preRender();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
-   virtual void vfunc_33();
+   virtual void onKeyDown(const Event &event);
 };
 
 class LoadingDelegate : public Delegate
@@ -251,12 +260,13 @@ public:
    bool flag;   // +0x5c
    char pad5d[0x3];
    virtual Persistent::AbstractTaggedClass *getClass();   // slot 5
+   SmkCinDelegate() { flag = false; }   // retail's inline constructor in create() 0x52ec7c clears +0x5c (2026-11-27, 88th)
    // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)
    virtual bool onAdd();
    virtual void preRender();
    virtual void onNewContentControl(Control *oldGui, Control *newGui);
    virtual DWORD onMessage(SimObject *sender, DWORD msg);
-   virtual void vfunc_33();
+   virtual void onKeyDown(const Event &event);
 };
 
 class MapViewDelegate : public Delegate

@@ -23,17 +23,17 @@ members = {
 # virtual overrides per class (only needed for the classes whose vtable is emitted here, but harmless for the others)
 virt = {
  "Tutorial": "onAdd onNewContentControl onMessage".split(), "TheTeam": "onAdd onNewContentControl onMessage".split(),
- "Splash": "onAdd onNewContentControl onMessage vfunc_33".split(), "Dedicated": "onAdd onDialogPop onMessage".split(),
+ "Splash": "onAdd onNewContentControl onMessage onKeyDown".split(), "Dedicated": "onAdd onDialogPop onMessage".split(),
  "MainMenu": "processEvent onAdd preRender onNewContentControl onMessage".split(),
- "Loading": "onAdd preRender onNewContentControl onMessage".split(), "Intro": "onAdd preRender onNewContentControl onMessage vfunc_33".split(),
- "SmkCin": "onAdd preRender onNewContentControl onMessage vfunc_33".split(),
+ "Loading": "onAdd preRender onNewContentControl onMessage".split(), "Intro": "onAdd preRender onNewContentControl onMessage onKeyDown".split(),
+ "SmkCin": "onAdd preRender onNewContentControl onMessage onKeyDown".split(),
  "SPMain": "onAdd preRender onLoseDelegation onGainDelegation onDialogPush onDialogPop onNewContentControl onMessage".split(),
 }
 decl = {
  "onAdd": "bool onAdd();", "onRemove": "void onRemove();", "preRender": "void preRender();", "onLoseDelegation": "void onLoseDelegation();",
  "onGainDelegation": "void onGainDelegation();", "onDialogPush": "void onDialogPush(Control *oldTopGui, Control *dialogGui, Int32 message);",
  "onDialogPop": "Int32 onDialogPop(Control *dialogGui, Int32 message);", "onNewContentControl": "void onNewContentControl(Control *oldGui, Control *newGui);",
- "onMessage": "DWORD onMessage(SimObject *sender, DWORD msg);", "processEvent": "bool processEvent(const SimEvent *event);", "vfunc_33": "virtual void vfunc_33();",
+ "onMessage": "DWORD onMessage(SimObject *sender, DWORD msg);", "processEvent": "bool processEvent(const SimEvent *event);", "onKeyDown": "void onKeyDown(const Event &event);",   # was vfunc_33: retail thunks 0x530188/0x5301a8/0x5301c0 sit in the Responder onKeyDown slot (88th)
 }
 def cls(n):
     s = size[n]; L = []
@@ -59,10 +59,12 @@ def cls(n):
     if n not in inline_ctor:
         L.append("   virtual bool onAdd();   // slot 13: the first out-of-line virtual (the key function) is elsewhere, so the vtable is not emitted here")
     L.append("   virtual Persistent::AbstractTaggedClass *getClass();   // slot 5")
-    if n == "SPMain": L.append("   virtual void vfunc_32();   // slot 32, a NEW virtual (retail 0x53f828, 788 B; name unknown): Scramble's vtable has 33 slots like SPMain's (vtables.txt), so it is declared whether or not this vtable is emitted here")
+    if n == "SmkCin": L.append("   SmkCinDelegate() { flag = false; }   // retail's inline constructor in create() 0x52ec7c clears +0x5c (2026-11-27, 88th)")
+    if n == "Intro": L.append("   IntroDelegate() { flag = false; }   // retail's inline constructor in create() 0x52f364 clears +0x5c (2026-11-27, 88th)")
+    # SPMain slot 32 (retail 0x53f828, was "vfunc_32" in vtables.txt) is onMessage: Delegate has slots 0-31 and every delegate declares onMessage new (88th)
     if n in ext_dtor: L.append("   virtual ~%sDelegate();   // slot 7, defined in its own file" % n)
     else: L.append("   // no declared destructor (slot 7 is the implicit one): retail's inline deleting dtors 0x52e034.. do not reset the vptrs, a declared {} does (2026-11-27, 88th)")
-    for v in virt.get(n, []) if n in inline_ctor else []:
+    for v in virt.get(n, []) if n in inline_ctor else [x for x in virt.get(n, []) if x != "onAdd"] if n == "SPMain" else []:   # SPMain: Scramble's vtable (emitted here) inherits these overrides (88th)
         d = decl[v]; L.append("   " + (d if d.startswith("virtual") else "virtual " + d))
     L.append("};")
     return "\n".join(x for x in L if x != "")
