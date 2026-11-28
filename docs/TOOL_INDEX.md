@@ -210,6 +210,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `c10_context.py`: Context test for quirk C10 (phantom stack space before a `char x[] = "..."` local; BORLAND_QUIRKS C10, WORK_PACKAGES 4a).
 - `compiler_census.py`: Probe: could any file of the relink have been compiled by the other compiler? (owner's question, 2026-11-22) usage (repo root)
 - `compiler_compare.py`: Probe: which Borland compiler made which Dynamix build? Compiles recon files with each installed compiler and counts how many of their functions are found whole in each reference binary (tool_compare.py's search
+- `darkstar_accounting.py`: Probe (2026-11-28): account for EVERY Tribes darkstar source (.cpp/.c/.asm, the obs/Unused folders included; Tools and 3DMax are separate programs and only counted) against retail 1.000, and print the files nothing accounts for.
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
@@ -246,6 +247,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 
 - `tool_frames.py`: Probe: frame size of every function of a compiled recon object beside the same file's functions in a Dynamix tool binary.
+- `tribes_classes_in_runs.py`: Probe (2026-11-28): Tribes source files hidden under Starsiege class-run labels.
 - `tribes_demo_equal.py`: Probe (2026-11-20, cheap item "Tribes demo exe")
 - `tribes_program_sweep.py`: Probe (2026-11-23): compile every file of tribes/program/code (the Tribes GAME layer; compile_coverage.py --all walks darkstar/ only, so 204 of its 205 files were never compiled) with the calibrated flags and search retail 1.000 f
 - `tribes_relatives_gate.py`: Gate for scripts/tribes_relatives.py (2026-11-23)

@@ -646,3 +646,9 @@ without saying that a `--full` was needed.
   retail passes its arguments in registers, not __cdecl) are the Tribes files; terrain grdMipMake.cpp sits at 0x5e3df0 with another
   signature in 1.000. Our byte-search sweep now covers the engine (darkstar) files too: `scripts/probes/tribes_program_sweep.py --darkstar`.
   Nothing is asked.
+
+## N-043 (2026-11-28) For all three (for the record): every Tribes engine source accounted for against retail 1.000
+- Two new probes (`scripts/probes/darkstar_accounting.py`: each darkstar file by bytes, strings, type descriptors; `tribes_classes_in_runs.py`:
+  Tribes files behind class labels). One more Tribes class in 1.000, in an older form: `SimGui::BulletSimpleText` at 0x4be580 (a text
+  control with a bullet, base SimpleText). Not in 1.000 by this evidence: the Rendition and Direct3D drivers of Dgfx/obs, SimCamera
+  (Starsiege's cameras derive from SimObject/SimCollideable), BulletTextWrap. Nothing is asked.

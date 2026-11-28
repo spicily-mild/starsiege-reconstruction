@@ -5601,3 +5601,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   class:TS::PartInstance; sqrtf -> sqrt, all EXACT, in) and m_qsort 0x55ced4 (no __cdecl as recon's m_qsort.h, 1/1 EXACT, in);
   ts_template has no functions of its own; grdMipMake 0x5e3df0 differs in its signature (row in tribes_ranges.csv, not ported).
   ALL CHECKS PASSED, 885 files, 60.674%. Log recon/notes/tribes_darkstar_sweep_2026-11-28.log. N-042.
+- 2026-11-28 (94th), lead, on the owner's ask "recheck we didn't miss anything else related to the darkstar engine files": two probes.
+  probes/darkstar_accounting.py: every darkstar source (428: .cpp/.c/.asm, obs/Unused included; Tools/3DMax strings only) by swap line,
+  bytes, string literals and their users, retail RTTI, the TASM scan; gate 2 rounds: 7 of 296 swapped files missed (97.6%; all fail to
+  compile as Tribes has them). probes/tribes_classes_in_runs.py: 663 unstarted class labels against Tribes method definitions, 61 with a
+  definer, all known but one. New: SimGui::BulletSimpleText (0x4be580, 996 B unstarted, simGuiBulletSimpleText.cpp; queued as a
+  Starsiege-only class; retail differs: onAdd, no inspect in range; not ported, tribes_ranges.csv). Accounted otherwise: the 16 unswapped
+  .asm (asm_scan 2026-11-19: no anchor, rn_filln 48%, g_timer dropped), Rendition/D3D obs files (strings absent; only gRSfc's 480 B
+  known), simCamera (no SimCamera type descriptor), g_rect and m_mat (in no makefile), BulletTextWrap (no type descriptor), Tools hits
+  only generic strings. Logs recon/notes/darkstar_accounting_2026-11-28.log, tribes_classes_in_runs_2026-11-28.log. No code change.
