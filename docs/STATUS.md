@@ -1,6 +1,7 @@
 # Status (the file a new session reads first; under 60 lines and under 9,000 bytes; figures only through `python3 -I scripts/status_update.py`)
 **State (2026-11-28, 91st: beam6-9 + toolchain, p13/p14/p17/p18/p19 in, 882 files, 60.623%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
+Exchange (2026-11-28): the others' `110 lines look like C/C++ source` error was our exchange_check.py cache (counts kept across a rule change); fixed by a rule tag per cache row, N-040, exported, `--full` OK.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.

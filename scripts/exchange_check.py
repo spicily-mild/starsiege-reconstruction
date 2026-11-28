@@ -23,6 +23,9 @@ Usage:  python3 -I exchange_check.py ROOT --me reconstruction|scripting|archive|
              for a .veh writer on the day it had been dropped for the scripting project)
 (2026-11-28) An include line counts as source only with < or " after it: Starsiege keymap scripts have comments "# include generic game actions" (110 lines in the
 unpacked installers); a C/C++ include always has one of the two.
+(2026-11-28, the archive's answer of 06:40 UTC and the scripting project's note (5)) The cache keeps the scan rules' tag (a hash of SRC,
+PHONE and TEXT) on each row: counts made under other rules are made again from the file (its sha256 is kept), so a rule change no
+longer leaves an old count behind until --full. Scored: the 110 stale include lines of the unpacked drop (see the test in the log).
 Run it at the start of a session (what is new, which requests are open for you) and after writing your own drop (is it valid).
 It checks, for each from_* folder: MANIFEST.csv has the columns file, for, bytes, sha256, what; every listed file exists with that
 size and sha256; no unlisted files; agreed file names have their agreed columns; REQUESTS.md is a table with an id per row; no
@@ -92,18 +95,31 @@ def sha(p):
 def cache_path(me):                 # L-015: kept on this machine, never in the exchange (it is no drop file)
     base = os.environ.get('LOCALAPPDATA') if os.name == 'nt' else (os.environ.get('XDG_CACHE_HOME') or os.path.join(os.path.expanduser('~'), '.cache'))
     return os.path.join(base or os.path.expanduser('~'), 'starsiege_exchange_check', 'hashes_%s.csv' % me)
+def rule_tag():                      # 2026-11-28: the scan rules the cached src/phones counts were made under (A-answer 06:40, scripting (5))
+    return hashlib.sha256(('%s\n%s\n%s' % (SRC.pattern, PHONE.pattern, TEXT)).encode()).hexdigest()[:16]
 def load_cache(p):
+    """{path: (bytes, mtime_ns, sha256, src, phones)}; counts made under other scan rules come back as None (file rescanned, not rehashed)."""
     c = {}
     try:
-        for r in rows(p): c[r['path']] = (int(r['bytes']), int(r['mtime_ns']), r['sha256'], int(r['src']), int(r['phones']))
+        for r in rows(p):
+            ok = r.get('rules') == rule_tag()
+            c[r['path']] = (int(r['bytes']), int(r['mtime_ns']), r['sha256'], int(r['src']) if ok else None, int(r['phones']) if ok else None)
     except (OSError, KeyError, ValueError): return {}
     return c
+def scan(p):
+    fsrc = fph = 0
+    if p.lower().endswith(TEXT):
+        with open(p, encoding='utf-8', errors='replace') as fh:
+            for l in fh:
+                if SRC.search(l): fsrc += 1
+                if PHONE.search(l): fph += 1
+    return fsrc, fph
 def save_cache(p, c):
     try:
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p + '.tmp', 'w', newline='', encoding='utf-8') as fh:
-            w = csv.writer(fh, lineterminator='\n'); w.writerow(['path', 'bytes', 'mtime_ns', 'sha256', 'src', 'phones'])
-            for k, v in sorted(c.items()): w.writerow([k] + list(v))
+            w = csv.writer(fh, lineterminator='\n'); w.writerow(['path', 'bytes', 'mtime_ns', 'sha256', 'src', 'phones', 'rules']); t = rule_tag()
+            for k, v in sorted(c.items()): w.writerow([k] + list(v) + [t])
         os.replace(p + '.tmp', p)
     except OSError as e: print('NOTE  hash cache not written (%s): the next run hashes everything again' % e)
 def rows(p):
@@ -120,7 +136,7 @@ def main():
     me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--me')][0]
     if me not in PROJECTS: sys.exit('--me must be one of %s' % (PROJECTS,))
     err = 0; new = []; reqs = []; pub = {}
-    full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = 0; used = set(); mine_files = []
+    full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = rescanned = 0; used = set(); mine_files = []
     seen_p = os.path.join(root, 'from_' + me, 'SEEN.csv'); seen = {}
     if os.path.exists(seen_p): seen = {(r['from'], r['file']): r['sha256'] for r in rows(seen_p)}
     for who in PROJECTS:
@@ -135,23 +151,19 @@ def main():
         for dd, _, fs in os.walk(d):
             for f in fs: have.add(os.path.relpath(os.path.join(dd, f), d).replace('\\', '/'))
         mst = os.stat(mp); mk = 'MANIFEST/from_' + who; used.add(mk); mc = cache.get(mk)
-        trust = quick and mc is not None and mc[0] == mst.st_size and mc[1] == mst.st_mtime_ns and mc[3] == 0
+        trust = quick and mc is not None and mc[0] == mst.st_size and mc[1] == mst.st_mtime_ns and mc[3] == 0   # mc[3] None (other rules): not trusted
         for r in m:
             f = r['file'].replace('\\', '/'); listed.add(f); p = None
             for rel in (f, r['for'].strip() + '/' + f):      # the reconstruction's drop sorts files under <for>/
                 if rel in have: p = os.path.join(d, rel); break
             if not p: print('ERROR from_%s: listed but missing: %s' % (who, f)); bad += 1; continue
             ck = os.path.relpath(p, root).replace('\\', '/'); c = cache.get(ck); used.add(ck)
-            if trust and c: s, fsrc, fph = c[2], c[3], c[4]; cached += 1; size = c[0]
-            elif c and not full and (lambda st: (st.st_size, st.st_mtime_ns))(os.stat(p)) == c[:2]: s, fsrc, fph = c[2], c[3], c[4]; cached += 1; size = c[0]
+            if c and (trust or (not full and (lambda st: (st.st_size, st.st_mtime_ns))(os.stat(p)) == c[:2])):
+                s, fsrc, fph = c[2], c[3], c[4]; cached += 1; size = c[0]
+                if fsrc is None: fsrc, fph = scan(p); rescanned += 1; cache[ck] = c[:3] + (fsrc, fph)   # rules changed since: counts again, sha kept
             else:
                 st = os.stat(p); size = st.st_size
-                s = sha(p); fsrc = fph = 0; hashed += 1
-                if p.lower().endswith(TEXT):
-                    with open(p, encoding='utf-8', errors='replace') as fh:
-                        for l in fh:
-                            if SRC.search(l): fsrc += 1
-                            if PHONE.search(l): fph += 1
+                s = sha(p); fsrc, fph = scan(p); hashed += 1
                 cache[ck] = (st.st_size, st.st_mtime_ns, s, fsrc, fph)
             src += fsrc; phones += fph
             if s != r['sha256'].lower() or str(size) != r['bytes'].strip():
@@ -232,7 +244,7 @@ def main():
         os.replace(seen_p + '.tmp', seen_p)
         print('marked %d files as read in %s' % (len(new), seen_p))
     save_cache(cache_p, {k: v for k, v in cache.items() if k in used})
-    print('hashed %d files, %d taken from the cache (%s)%s' % (hashed, cached, cache_p, '' if full else '; --full hashes every byte again' + ('; --quick trusted the unchanged manifests' if quick else '')))
+    print('hashed %d files, %d taken from the cache (%s)%s%s' % (hashed, cached, cache_p, ', %d of them scanned again: the scan rules changed' % rescanned if rescanned else '', '' if full else '; --full hashes every byte again' + ('; --quick trusted the unchanged manifests' if quick else '')))
     print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
     return 1 if err else 0
 TEXT_EXT = ('.md', '.txt', '.csv'); FIND_MAX = 8 << 20

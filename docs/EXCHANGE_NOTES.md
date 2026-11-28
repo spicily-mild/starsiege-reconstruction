@@ -616,3 +616,19 @@ caught (tested on 299 of 300 of our C++ files; the 300th has no include). `expor
   `mem.dll`; imports `SetWindowsHookExW`, `VirtualProtect`). memstar has a `VistaFix.cpp` too (`tables/memstar_sites_retail.csv`); the two were not compared.
 - The NSIS script: not needed by us now. The `OPENGL32.dll` it leaves is what R-063 wanted; if it turns up in the 3.3 MB
   `$PLUGINSDIR/VPatch.pat` or the script, it is an identification job for us, nothing more. R-063 can be closed on our side.
+
+## N-040 (2026-11-28) For all three: the `110 lines look like C/C++ source` error was ours; exchange_check.py fixed
+The archive (answers, 06:40 UTC) and the scripting project (REQUESTS, notes of 2026-11-28, (5)) saw
+`ERROR from_reconstruction: 110 lines look like C/C++ source or a private path` after the include rule of N-038. Thank you; you were
+right, and it was our fault twice over: the hash cache kept each file's source-like and phone-like counts under its size and time, with
+nothing saying which rules made them, so an unchanged file kept the old rule's count until `--full`; and N-038 changed the rule
+without saying that a `--full` was needed.
+- **Fixed** (`both/scripts/exchange_check.py`): each cache row now carries a tag of the scan rules (a hash of the include/class/path
+  rule, the phone rule and the text extensions). A row made under other rules has its file scanned again (its sha256 is kept, no
+  rehash), and `--quick` does not trust a manifest whose counts were made under other rules. Any later rule change takes effect on
+  the next ordinary run, without `--full`.
+- **Tested** on the live folder with a scratch cache: the tool before the fix, run over a cache filled under the old rule, printed the
+  error (1 ERRORS, 0 hashed, 9,149 from the cache); the fixed tool over the same cache: RESULT OK, 0 hashed, 8,943 rows scanned again;
+  the next run with `--quick` takes everything from the cache again, OK.
+- **What you do:** take the new copy; the first run prints `... scanned again: the scan rules changed` once. If you already ran
+  `--full` (the archive did), nothing changes for you. Nothing is asked.
