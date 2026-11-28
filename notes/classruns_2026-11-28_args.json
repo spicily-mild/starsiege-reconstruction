@@ -1,0 +1,60 @@
+{
+ "date": "2026-11-28",
+ "items": [
+  {
+   "name": "dlgchat",
+   "cap": 60,
+   "what": "the classes SimGui::HudDlgChat and SimGui::HudDlgPrefPopUp and their file(s): two free stretches 0x528130-0x528640 (1,296 B) and 0x528890-0x529014 (1,924 B) around the swapped recon/program/code/simGuiHudScoreBoard.cpp 0x528640-0x528890 (HudDlgScoreBoard, not yours, never edit)",
+   "range": "0x528130-0x529014",
+   "limits": "0x528130-0x52962c",
+   "brief": "work/briefs/SimGui_HudDlgChat.md",
+   "header": "simGuiHud2.h",
+   "stem": "hudDlgChat",
+   "facts": "RANGE FIRST: the brief was remade 2026-11-28 for 0x528130-0x529014 (the old one pointed at the TD block 0x4c598c-, wrong). Decide from reference order and data which stretch belongs to which file (Chat vtable user 0x5281e0, PrefPopUp 0x528984; is the scoreboard file between them one file of three classes in retail, or two files?), write that, then cut proven partial files of contiguous exact runs. 0x529014-0x52962c holds rows of another class (HudDlgObjectives starts near 0x52962c): report, do not write. Ten 8-byte functions 0x5285f0-0x528638 (likely thunks/inline virtuals of the file end, C30): only with the ctor's file. Tribes check first (tribes/program/code/*Hud*, fearGuiHudCtrl, dlg*.cpp) with scripts/sources.py. Nearest swapped file after: recon/program/code/dlgIRCChat_p1.cpp 0x52ab74 (not yours). Sources (sources.py 2026-11-28): HudDlgChat (696 B), HudDlgScoreBoard (644 B), HudDlgPrefPopUp (744 B) are declared in the shared recon/include/simGuiHud2.h (line 141 on; include it, never edit, request changes); recon/program/code/simGuiHudCommand.cpp line 5 says the functions at 0x528130.. (SimObject callbacks of a dialog, the id 0x286 call) belong to the HudDlgChat file. No Tribes, fork or June 1999 name. Vslots retail 67 vs 1.004 69 (class_diff_retail_1004.csv)."
+  },
+  {
+   "name": "omniweb",
+   "cap": 60,
+   "what": "the class SimGui::OmniwebDelegate and its file (0x54155c-0x541950, 10 functions, about 1.3 KB)",
+   "range": "0x54155c-0x541950",
+   "limits": "0x541460-0x541950",
+   "brief": "work/briefs/SimGui_OmniwebDelegate.md",
+   "header": "omniwebDelegate_p.h",
+   "stem": "omniwebDelegate",
+   "facts": "The saveload run (recon/notes/reports/saveload_2026-11-27e.md, read its bounds section) put the file end at 0x541950 (SaveLoadDelegate ctor 0x541950 starts the next file, recon/program/code/saveLoadDelegate_p1..p3.cpp from 0x541988: not yours, never edit). 0x541460/0x54155c are labelled VehDepotDelegate: decide whether 0x54155c (56 B) is Omniweb's ctor or the previous file's tail. Copy the delegate pattern of the swapped saveLoadDelegate_p*.cpp and recon/include/saveLoadDelegate_p.h (include it, do not edit; request changes). The ctor emits the vtable (C30): if it cannot match, cut partial files of the other functions. Tribes: no file named Omniweb (checked 2026-11-27); sources.py OmniwebDelegate first."
+  },
+  {
+   "name": "debrief",
+   "cap": 60,
+   "what": "the SMALL functions of the class SimGui::DebriefDelegate and its file (0x5424e4-0x546f20, 19 KB): everything except the 14,764 B function 0x543478 (Delegate_vfunc_29) and the 1,796 B 0x542738",
+   "range": "0x5424e4-0x546f20",
+   "limits": "0x5424e4-0x546f20",
+   "brief": "work/briefs/SimGui_DebriefDelegate.md",
+   "header": "debriefDelegate_p.h",
+   "stem": "debriefDelegate",
+   "facts": "The brief is 93 KB because of the decompilation of 0x543478: read its sections up to 'Ghidra decompilation', then only the functions you write (scripts/gfn.py data/ghidra_export_retail 0xADDR); do NOT read 0x543478 or 0x542738 (not this pass). Bounds: the saveload report (recon/notes/reports/saveload_2026-11-27e.md) found the Debrief ctor 0x5424e4 starts the file and its vtable 0x6e660c lies behind its own literals 0x6e6507-; GuiTextFormat is a vtable user at 0x5432f4 (0x5430ac-0x5433d0 may be inline GuiTextFormat code in this file: decide, sources.py GuiTextFormat; recon/include/fearGuiTextFormat_p.h exists, include it, never edit). Targets, smaller first: 0x5425b8 (72), 0x542554 (100), 0x543288, 0x5424e4 ctor (C30), 0x5431d4, 0x5433d0, 0x5432f4, 0x5430ac, 0x542600 (312), 0x542e3c onAdd (624), 0x546e24 (252). Copy the delegate pattern of saveLoadDelegate_p*.cpp / saveLoadDelegate_p.h (include, never edit). After: SmkCinDelegate 0x546f20 (not yours)."
+  },
+  {
+   "name": "beam4",
+   "cap": 60,
+   "what": "PASS 4 of ESBeamRenderImage/ESBeam: small targets only (parts p1-p6, p8, p10, p12 swapped)",
+   "range": "0x4909f8-0x494248",
+   "limits": "0x4908ac-0x4943d0",
+   "brief": "work/briefs/ESBeamRenderImage.md",
+   "header": "esBeamRenderImage_p.h",
+   "stem": "esBeamRenderImage",
+   "facts": "Pass 4: read recon/notes/reports/beam3_2026-11-27e.md FIRST. Swapped already (never edit; new parts take p13 and up): p1-p6, p8, p10, p12. p7, p9 and onMessageEvent 0x49328c are at their stop rule: do not retry. Targets ONLY these small ones, smaller first: the tail 0x4940e0 (16), 0x49422c (28), 0x49420c (32), 0x493fe8 (88), 0x49414c (88), 0x4940f0 (92), 0x4941a4 (104), 0x494040 (160) (static ctor/dtor, ~Material wrapper, TaggedClass: one part or none), ctors 0x4913a8 (200) / 0x491470 (60) and dtor 0x4914ac (88) (vtable 0x6c7678; the PosCode stand-in in esBeamRenderImage_p.h at 0x1c was worked by the headers agent this session: read the header's current comment), 0x492f58 (536, 98.4%: one round), 0x493d28 (704). NOT this pass: 0x491d64, 0x492364, 0x4916c0, 0x4933c8, render 0x4909f8. 0x49045c-0x4908ac is the PosCode class (not yours)."
+  },
+  {
+   "name": "aiman4",
+   "cap": 60,
+   "what": "PASS 4 of the AI pilot maneuver file (Navigator): small targets only (parts p1-p10, p13, p14, p16 swapped)",
+   "range": "0x425c98-0x42d904",
+   "limits": "0x425a84-0x42d904",
+   "brief": "work/briefs/AI pilot maneuver file (was labelled Redbook).md",
+   "header": "aiManeuver_p.h",
+   "stem": "aiManeuver",
+   "facts": "Pass 4: read recon/notes/reports/aiman3_2026-11-27e.md FIRST. Swapped already (never edit; new parts take p17 and up): p1-p10, p13, p14, p16. p11 (0x42d880/0x42d8b8) and p12 (0x42d8f0) wait on the lead (Vector<int>::setSize pin 0x4025e8; p12 +20 B): do not touch. 0x42a728 is functional, 0x426ca4 (98.9%) and 0x42a77c at a stop rule: do not retry. Targets ONLY functions under about 700 B, smaller first: 0x42d078 (104) + 0x42d698 (360) together in one part (their strings end at 0x6b8fe9, not a dword), 0x42a4f4 (128), 0x427ca0 (144), 0x4261d0 (212), 0x42a018 (220), 0x4260ec (228), 0x42a0f4 (236, dynamic_cast<HercDefinition*>), 0x425c98 (284), 0x42a1e0 (300, p15 draft: one round), 0x425f7c setManeuver (336), 0x42a30c (424), 0x42a574 (436), 0x429e54 (452), 0x42923c (572), 0x426e54 (612), 0x427d30 (648), 0x426310 (652), 0x42b460 (672). Not the state machines. 0x422974-0x425450 is PlayerManager.cpp (not yours). sources.py on every guessed name (Tribes AI, scripts/probes/msvc1999_check.py)."
+  }
+ ]
+}
