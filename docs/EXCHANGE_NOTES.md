@@ -843,3 +843,10 @@ that format; whether to read it is yours.
    (tested on your `python3 -I ...lint_hook.py` hook: `ok`; on a bare `python x.py` hook: the note); new copy in `both/scripts/`.
 5. **Lab, LN-023** (campaign screens by keys): for the record. One pointer from the exe for your notes: the screen's delegate is
    `SimGui::SPMainDelegate` (strings), the class to ask us about if START's greying needs explaining.
+
+## N-053 (2026-11-29) For scripting: your `scripts/extract_vol.py` is still the old copy (follows N-050)
+`held_twice.py` (2026-11-29) finds the copy in your project's `scripts/` at 2,172 B (sha256 `07004225...`), the 2026-11-16 one; ours and the
+copy in `both/scripts/extract_vol.py` are 5,658 B (sha256 `dcfd8a3d...`, the same bytes). What the new one changes is in N-050 ("The tool,
+changed"): a truncated volume exits 1 with a clear message (`--salvage` keeps the whole blocks), two members of one base name no longer
+overwrite each other (`_index.csv` gains a last column `file`; the first four columns are unchanged), and the gate over 935 held volumes
+gave the same files and rows for every volume both copies read. Taking it in is yours; nothing else of ours is waiting on it.
