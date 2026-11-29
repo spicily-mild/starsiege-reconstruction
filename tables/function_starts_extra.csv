@@ -2509,3 +2509,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x419204,recon_reported,0.8,first function of the component-type file after DatPlugin's endFrame 0x419200; table 0x6b7040 opens its _DATA; GUESS componentTypeName (0.4)

@@ -454,7 +454,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x418ff0,40,TankDefinition::VehicleDefinition_vfunc_0,carried:vtable-slot,70,0x41b690,vtable TankDefinition#0 [same-size],TankDefinition#0
 0x419018,484,HercDefinition::VehicleDefinition_vfunc_0,carried:vtable-slot,70,0x41b6b8,vtable HercDefinition#0 [same-size],HercDefinition#0
 0x4191fc,4,,start:status,,,,
-0x419200,44,,,,0x41b8a0,vtable DatPlugin#5 [same-size],DatPlugin#5
+0x419200,4,,,,0x41b8a0,vtable DatPlugin#5 [same-size],DatPlugin#5
+0x419204,40,,start:status,,,,
 0x41922c,76,componentTypeFromName,carried:code-analysis,75,0x41b8cc,strings,
 0x419278,48,,,,0x41b918,callee of 0x479ea0 [same-size],
 0x4192a8,52,,,,0x41b948,callee of 0x47081c [same-size],

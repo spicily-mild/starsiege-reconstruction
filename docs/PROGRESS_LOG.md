@@ -5916,3 +5916,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   already global): check_state --full ALL CHECKS PASSED, the relink unchanged. Blocker rows 77 and 78 (datplugin) removed from blockers.csv.
 - datplugin2 2026-11-29: ~DatPlugin and ~VehicleDefinition exact and swapped; retail TDs name the Vector element types
   (MountPoint/HardPoint/Component/ConfigurationDefinition)
+- comptype 2026-11-29: file 0x419204-0x4193d0 (4 functions exact, 2 functional); list 0x71e064 holds MountableDefinition; the brief range
+  0x41922c-0x419840 is two files (second 0x4193d0-0x419840 not worked)

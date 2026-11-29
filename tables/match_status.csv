@@ -454,10 +454,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x418ff0,TankDefinition::VehicleDefinition_vfunc_0,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,40,unstarted,,0,,,0
 0x419018,HercDefinition::VehicleDefinition_vfunc_0,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,484,unstarted,,0,,,0
 0x4191fc,,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,4,unstarted,,0,,,0
-0x419200,,class:DatPlugin,44,unstarted,,0,,,0
-0x41922c,componentTypeFromName,class:DatPlugin,76,unstarted,,0,,,0
-0x419278,,class:DatPlugin,48,unstarted,,0,,,0
-0x4192a8,,class:DatPlugin,52,unstarted,,0,,,0
+0x419200,,class:DatPlugin,4,unstarted,,0,,,0
+0x419204,,class:DatPlugin,40,matching,100.0,0,,integration-relink,0
+0x41922c,componentTypeFromName,class:DatPlugin,76,matching,100.0,0,,integration-relink,0
+0x419278,,class:DatPlugin,48,matching,100.0,0,,integration-relink,0
+0x4192a8,,class:DatPlugin,52,matching,100.0,0,,integration-relink,0
 0x4192dc,,class:DatPlugin,120,unstarted,,0,,,0
 0x419354,,class:DatPlugin,92,unstarted,,0,,,0
 0x4193b0,,class:DatPlugin,16,unstarted,,0,,,0
