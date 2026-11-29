@@ -13,6 +13,7 @@ recon/program/code/simCameraOrbit_p4.cpp,simCameraOrbit_p4.obj,0x4055c8,0x405610
 recon/program/code/simCameraOrbit_p5.cpp,simCameraOrbit_p5.obj,0x4064c0,0x406504,,,1
 recon/program/code/simCameraOrbit_p6.cpp,simCameraOrbit_p6.obj,0x406a30,0x406a6c,,,1
 recon/program/code/simCameraOrbit_p7.cpp,simCameraOrbit_p7.obj,0x407854,0x4078e0,,,1
+recon/program/code/helperSet_4087f8.cpp,helperSet_4087f8.obj,0x4087f8,0x4088ec,,,2
 recon/program/code/simCameraEasy_p1.cpp,simCameraEasy_p1.obj,0x40898c,0x4089ac,,,1
 recon/program/code/simCameraEasy_p2.cpp,simCameraEasy_p2.obj,0x409430,0x4095a8,,,1
 recon/twins/int/code/SimCameraEasy_g_4095a8.cpp,SimCameraEasy_g_4095a8.obj,0x4095a8,0x4095c8,,,1
@@ -77,6 +78,7 @@ recon/program/code/tank_p1d.cpp,tank_p1d.obj,0x430318,0x430330,,,1
 recon/program/code/tank_p1e.cpp,tank_p1e.obj,0x430674,0x430730,,,1
 recon/program/code/tank_p1f.cpp,tank_p1f.obj,0x4308fc,0x430918,,,1
 recon/program/code/tank_p2a.cpp,tank_p2a.obj,0x430918,0x4309c0,,,1
+recon/program/code/helperSet_430bd0.cpp,helperSet_430bd0.obj,0x430bd0,0x430cc4,,,1
 recon/program/code/tank_p2g.cpp,tank_p2g.obj,0x430df4,0x430eac,,,1
 recon/program/code/tank_p2c.cpp,tank_p2c.obj,0x430eac,0x431064,,,1
 recon/program/code/tank_p2d.cpp,tank_p2d.obj,0x431414,0x431480,,,1
@@ -188,6 +190,7 @@ recon/program/code/shieldState_p8.cpp,shieldState_p8.obj,0x466680,0x466800,,,1
 recon/program/code/shieldState_p9.cpp,shieldState_p9.obj,0x466800,0x466950,,,1
 recon/program/code/shieldState_p10.cpp,shieldState_p10.obj,0x466950,0x4669cc,,,1
 recon/program/code/shieldState_p11.cpp,shieldState_p11.obj,0x4669cc,0x466f1c,,,1
+recon/program/code/helperSet_466f1c.cpp,helperSet_466f1c.obj,0x466f1c,0x467010,,,1
 recon/program/code/chatHelpers_467010.cpp,chatHelpers_467010.obj,0x467010,0x4670c0,,,1
 recon/program/code/vehicle_m5a.cpp,vehicle_m5a.obj,0x467d54,0x468078,0x6c5c10,0x6c5c3c,1
 recon/program/code/vehicle_m5b.cpp,vehicle_m5b.obj,0x468e78,0x4690b8,,,1

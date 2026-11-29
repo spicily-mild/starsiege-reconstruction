@@ -5828,3 +5828,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   helperSet_<addr>.cpp. Pilot 2 sets (898 files, PASS); all: trap 17 dropped helperSet_50368c (both neighbours recon files), and swapped files call
   the copies of 4087f8/430bd0/466f1c by their own names (unresolved externals): 4 parked. check_state --full ALL CHECKS PASSED, 1005 files,
   61.850% (from 60.891%, +26,596 B).
+- 2026-11-28 (104th): **three parked helper sets swapped.** The unresolved names (a `--m4` run with them unparked): tank_p2c calls Axis::clear/get
+  (0x430bd0/0x430bd8), vehicle_m4b and vehicle_p0d call C44::sub_466f1c, Axis::sub_466f3c, ProbeA::sub_466f4c/sub_466f74, ToggledSystem::sub_466f90/
+  sub_466fb8 (the 0x466f1c set), and simCameraEasy_p2's CamAxis::get bound to 0x4839ec instead of its own copy 0x408800 (no error, 24 bytes wrong).
+  Fix: helperSet_430bd0 defines tank_p.h's Axis pair itself (new inl switch HELPERSET_NO_AXIS); helperSet_466f1c hand-written with the vehicle_p.h
+  names (C44 gets `rec` at +0: ctor 0x40d560 zeroes +0, 0x466f1c reads rec->+0x154); simCameraEasy_p2 calls `hs4087f8::HsAxis::get` (W-054 row).
+  Two names for one inline (CamAxis::get at both 0x4839ec and 0x408800; Axis::get in tank_p.h) suggest tank_p.h/vehicle_p.h `Axis` is CamAxis.

@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-28, 103rd: 1005 files, 61.850%: the shared header helper set (10 functions, 244 B, in 114 files; `helper_sets.py`, `helper_set_files.py`, `recon/include/helperSet.inl`, W-054) swapped in 109 files, 4 parked (one dropped by trap 17, three called by name from swapped files); lab answers R-054 to R-059 taken in (R-055/57/59 closed; SCRIPT_FACTS §24 DebugAI); 102nd: chat trio, 896 files; ALL CHECKS PASSED.)**
+**State (2026-11-28, 104th: 1008 files, 61.877%: three parked helper sets swapped (430bd0/466f1c carry their callers' header names, simCameraEasy_p2 calls hs4087f8's axis get; W-054); 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1004 active, 7 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 22:22, 1005 swapped files): PASS, identical outside .reloc
-- from source: 1005 files: 1714712 B = 61.80% of game code, 236023 B = 56.35% of game data from source
-- status table: functions: functional 68, lib 701, matching 9948, unstarted 4321
-- status table: BYTES matching: 1715896 of 2774280 reconstructable (61.850%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1007 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 22:42, 1008 swapped files): PASS, identical outside .reloc
+- from source: 1008 files: 1715444 B = 61.83% of game code, 236023 B = 56.35% of game data from source
+- status table: functions: functional 68, lib 701, matching 9960, unstarted 4311
+- status table: BYTES matching: 1716628 of 2774280 reconstructable (61.877%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 152 functions, 40948 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. Helper sets, the 4 parked (`swaps.py list`): 4087f8/430bd0/466f1c need the names the swapped callers use (CamAxis::get, C44::sub_466f1c, ProbeA::sub_466f4c, ...) defined by the set file (one name per helper; maybe a `#define` per file), 50368c a reference (trap 17); then the "A D E" chains (SimDamageEvent 0x40e550, 0x40ea60) and 9 lone A copies. Why Borland emits unreferenced copies is open (PROGRESS_LOG 2026-11-28). 2. Cheap: TrainingMission (10) and IRCChannel (2) script names (§4a first row; `scripts/member_rename.py` does the uses). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. Helper sets: 50368c (trap 17: put the set at the head of simGuiSquadController.cpp, the file it opens); then the "A D E" chains (SimDamageEvent 0x40e550, 0x40ea60) and 9 lone A copies. Why Borland emits unreferenced copies is open (PROGRESS_LOG 2026-11-28). 2. Cheap: TrainingMission (10) and IRCChannel (2) script names (§4a first row; `scripts/member_rename.py` does the uses). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
