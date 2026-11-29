@@ -38,8 +38,11 @@ recon/program/code/helperSet_40eeb0.cpp,helperSet_40eeb0.obj,0x40eeb0,0x40eec8,,
 recon/program/code/filec40eec8b.cpp,filec40eec8b.obj,0x40f000,0x40f14c,,,1
 recon/program/code/database.cpp,database.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/program/code/helperSet_40f640.cpp,helperSet_40f640.obj,0x40f640,0x40f734,,,1
+recon/program/code/cloak_p1.cpp,cloak_p1.obj,0x40f734,0x40f84c,,,1
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
+recon/program/code/cloak_p2.cpp,cloak_p2.obj,0x40f8d4,0x40fab0,,,1
 recon/program/code/helperSet_40fab0.cpp,helperSet_40fab0.obj,0x40fab0,0x40fac8,,,1
+recon/program/code/engine_p1.cpp,engine_p1.obj,0x40fac8,0x40fd30,,,1
 recon/program/code/helperSet_40fd30.cpp,helperSet_40fd30.obj,0x40fd30,0x40fe24,,,1
 recon/program/code/helperSet_419840.cpp,helperSet_419840.obj,0x419840,0x419934,,,1
 recon/program/code/chatHelpers_419970.cpp,chatHelpers_419970.obj,0x419970,0x4199e4,,,1

@@ -2365,3 +2365,9 @@ addr,name,confidence,evidence
 0x40edf4,findToggledRecord,30,exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use
 0x40eec8,C0ae4Mem::C0ae4Mem,30,exact recon (recon/program/code/filec40eec8.cpp); guess from retail use
 0x40f0a0,findAeRec,30,exact recon (recon/program/code/filec40eec8b.cpp); guess from retail use
+0x40f764,CloakMem::tick,30,exact recon (recon/program/code/cloak_p1.cpp); guess from retail use
+0x40f8f0,CloakMem::CloakMem,30,exact recon (recon/program/code/cloak_p2.cpp); guess from retail use
+0x40fa04,findCloakRec,30,exact recon (recon/program/code/cloak_p2.cpp); guess from retail use
+0x40fac8,EngineMem::EngineMem,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
+0x40fb04,EngineMem::recompute,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
+0x40fc84,findEngineRec,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use

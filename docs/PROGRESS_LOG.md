@@ -5891,3 +5891,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   overlay block removed from vehsys40d5_p.h. 0x40d570 at its stop rule (6 rounds, 90.8% -> 93.9%: retail keeps `best` in a register,
   frame 0x28 vs 0x2c); cpp_permuter: best 95.7% (two compare operand swaps), not exact, not the same size
   (recon/notes/permuter/_ArmorState_sub_40d570_.../best.cpp.txt). Ctor 0x40d560 exact, waits with it (C30).
+- vehsys40f644 2026-11-29: cloak and engine files at 0x40f734-0x40fd30 written, 15 functions exact, 3 partial files swapped; check_state --full ALL
+  CHECKS PASSED

@@ -1043,3 +1043,6 @@ recon/program/code/ecm_p2.cpp 40e630
 recon/program/code/thermalDiffuser_p2.cpp 40eb40
 recon/program/code/filec40eec8b.cpp 40f000
 recon/program/code/vehsys40d560_p2.cpp 40d7ec
+recon/program/code/cloak_p1.cpp 40f734
+recon/program/code/cloak_p2.cpp 40f8d4
+recon/program/code/engine_p1.cpp 40fac8
