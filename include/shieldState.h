@@ -61,16 +61,7 @@ struct ShieldPart
 // new(0xb8) twice, an inline constructor that stores only the bytes +0x24 = 0 and +0xb0 = 1, no vtable store). The names are the
 // 1.004 RTTI names (ShieldDefinition 204 B, ShieldModulatorDefinition 192 B, ShieldAmplifierDefinition 192 B, base
 // MountableDefinition: 1.004 gained a vtable, +8 B each); the retail sizes 0xc4 / 0xb8 / 0xb8 are the 1.004 sizes minus 8.
-struct MountableDefinition
-{
-   int id;                               // +0 (what the lists are searched by)
-   char pad04[0x24 - 4];
-   char f24;                             // +0x24 (the constructor stores 0)
-   char pad25[0xb0 - 0x25];
-   char fb0;                             // +0xb0 (the constructor stores 1)
-   char padb1[0xb4 - 0xb1];
-   MountableDefinition() { f24 = 0; fb0 = 1; }
-};
+#include "mountable_p.h"                 // MountableDefinition (moved there 2026-11-29, one declaration with the other component definitions)
 struct ShieldDefinition : MountableDefinition      // 0xc4
 {
    float f0b4;                           // +0xb4 capacity

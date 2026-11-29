@@ -48,10 +48,10 @@ void ecmTick(ProbeA *self, Point3F *pos, SimContainer *root, float dt, Obj9c8 *r
          for (int i = 0; i < list.size(); i++)
          {
             Projectile *p = (Projectile *)list[i];
-            if (((ProjDef109 *)p->data)->flag)
+            if (p->data->b109)
             {
-               int owner = p->b47d ? (int)p->shooter : 0;
-               if (owner == self->team)
+               SimObject *shooter = p->b47d ? p->shooter : 0;
+               if (shooter == self->owner)
                {
                   Point3F d = p->getTransform().p - *pos;
                   float chance = 1.0f - m_dot(d, d) / (self->q10->radius * self->q10->radius);
@@ -74,7 +74,7 @@ void ProbeA::sub_40e898(int a, int b)           // 0x40e898 (setData)
       if (a == ecmRecords[i]->id)
       {
          q10 = (ProbeData *)ecmRecords[i];
-         *(int *)&r14 = b;   // r14 is a pointer to an unnamed struct (vehicle_p.h)
+         *(int *)&r14 = b;   // r14 is the part (Damage::Component *, vehicle_p.h); b an int as the swapped caller passes it
          return;
       }
 }

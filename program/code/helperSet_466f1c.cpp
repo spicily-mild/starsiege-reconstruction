@@ -9,15 +9,15 @@
 #include "taggedClassESDestroyEvent_p.h"
 #include "vehicle_p.h"
 
-float C44::sub_466f1c() { if (rec) return rec->v; return 0.0f; }                         // 0x466f1c (A)
+float C44::sub_466f1c() { if (rec) return rec->f154; return 0.0f; }                         // 0x466f1c (A)
 namespace hs466f1c {
 struct HsAxis { char pad[0x44]; float value; void clear(); };
 void HsAxis::clear() { value = 0; }                                                       // 0x466f34 (B)
 }
 float Axis::sub_466f3c() { ((CamAxis *) this)->refresh(); return value; }                // 0x466f3c (C)
-bool ProbeA::sub_466f4c() { return on && r14->f > 0.0f; }                                 // 0x466f4c (D)
+bool ProbeA::sub_466f4c() { return on && r14->health > 0.0f; }                                 // 0x466f4c (D)
 float ProbeA::sub_466f74() { if (q10) return q10->f; return 0.0f; }                      // 0x466f74 (E)
-bool ToggledSystem::sub_466f90() { return on && r14->f > 0.0f; }                          // 0x466f90 (D)
+bool ToggledSystem::sub_466f90() { return on && r14->health > 0.0f; }                          // 0x466f90 (D)
 float ToggledSystem::sub_466fb8() { if (q10) return q10->f; return 0.0f; }               // 0x466fb8 (E)
 namespace hs466f1c {
 struct HsRunTimer { Timer t; bool started; HsRunTimer(); void reset(); double getElapsed(); };   // RunTimer (vehicle_p.h)

@@ -14,7 +14,7 @@
 struct EsdAccess : public ESDamage { VectorPtr<Component *> &mainList() { return mainParts; } };
 
 // ---- file 1: armor (GUESS 0.2; component type 0x1; esDamage.h DamageSink and vehicle_p.h C44 are this one class)
-struct ArmorLimit { float a; float b; int id; };           // 12 B entries at rec +0xd8, 10 of them, count at +0x150
+// ArmorLimit (12 B entries at rec +0xd8) is declared in mountable_p.h since 2026-11-29 (with ArmorDefinition = ArmorRec, ArmorState = ArmorMem)
 struct ArmorRec                                            // 0x160 B (new 0x160 in 0x40d9d8)
 {
    int   id;                                               // +0

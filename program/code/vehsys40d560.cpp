@@ -77,7 +77,7 @@ bool ArmorMem::sub_40d570(ESDamage *dm, bool *changed, float dt)
          step = best->primary->limit - bestAmount;
       bestAmount = step + bestAmount;
       if (step > 0.001f)
-         dm->transfer(best, 0, -step);
+         dm->transfer(best, -step);
       did = step > 0.001f;
       if (lowAmount < bestAmount)
       {
@@ -94,8 +94,8 @@ bool ArmorMem::sub_40d570(ESDamage *dm, bool *changed, float dt)
          step = (second->primary->amount - best->primary->amount) * 0.5f;
       if (step > 0.001f)
       {
-         dm->transfer(best, 0, -step);
-         dm->transfer(second, 0, step);
+         dm->transfer(best, -step);
+         dm->transfer(second, step);
          did = true;
       }
    }

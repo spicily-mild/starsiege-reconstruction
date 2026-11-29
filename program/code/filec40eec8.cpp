@@ -18,9 +18,7 @@ C0ae4Mem::C0ae4Mem()                                       // 0x40eec8
    scale = 0.0f;
 }
 
-// TEMPORARY view: retail's slot 2 takes (comp, src, amount, kind, count) (Borland pushes the stack parameters left to right; the callee reads the float at
-// [ebp+8]); esDamage.h declares (count, kind, amount): header change request in the report.
-struct DamageView { virtual void v0(); virtual void v1(); virtual void damage(Component *, DamageSource *, float amount, int kind, int count); };
+// (the TEMPORARY DamageView of slot 2 was removed 2026-11-29: esDamage.h now declares damage(Component *, DamageSource *, float amount, int kind, int count))
 
 // 0x40eedc (GUESS 0.1)
 int C0ae4Mem::sub_40eedc(ESDamage *dm, SimObject *target, float dt, bool *changed)
@@ -39,7 +37,7 @@ int C0ae4Mem::sub_40eedc(ESDamage *dm, SimObject *target, float dt, bool *change
    damageLastRepairRest = 0.0f;
    target->processEvent(&ev);
    float left = amount - damageLastRepairRest;
-   ((DamageView *) dm)->damage((Component *) def, 0, left, 0, 1);
+   dm->damage((Damage::Component *) def, 0, left, 0, 1);
    *changed = dm->computeStates() != before;
    return 0;
 }

@@ -42,10 +42,10 @@ void toggledTick(ToggledSystem *self, Point3F *pos, SimContainer *root, float dt
          for (int i = 0; i < list.size(); i++)
          {
             Projectile *p = (Projectile *)list[i];
-            if (((ProjDef10a *)p->data)->flag)
+            if (p->data->b10a)
             {
-               int owner = p->b47d ? (int)p->shooter : 0;
-               if (owner == self->team)
+               SimObject *shooter = p->b47d ? p->shooter : 0;
+               if (shooter == self->owner)
                {
                   Point3F d = p->getTransform().p - *pos;
                   float chance = 1.0f - m_dot(d, d) / (self->q10->radius * self->q10->radius);
@@ -67,8 +67,8 @@ void ToggledSystem::sub_40eda8(int a, int b)           // 0x40eda8 (setData)
    for (int i = 0; i < toggledRecords.size(); i++)
       if (a == toggledRecords[i]->id)
       {
-         q10 = (ProbeData *)toggledRecords[i];
-         *(int *)&r14 = b;   // r14 is a pointer to an unnamed struct (vehicle_p.h)
+         q10 = (ThermalDiffuserDefinition *)toggledRecords[i];
+         *(int *)&r14 = b;   // r14 is the part (Damage::Component *, vehicle_p.h); b an int as the swapped caller passes it
          return;
       }
 }

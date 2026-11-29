@@ -172,7 +172,7 @@ DWORD Vehicle::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
          sub0a04.sub_4662f8(stream, 4, 7, 5);
       else
          sub0a04.sub_4662f8(stream, 0, 7, 0);
-      stream->writeFlag(toggle0ad0.v);
+      stream->writeFlag(toggle0ad0.on);
       stream->writeFloat(f3a8, 3);
       if (flag2fc)
          sub_47793c();

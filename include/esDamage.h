@@ -37,13 +37,11 @@ struct DamageShapeOwner
    bool materialsDirty;               // +0x194
 };
 
-// the object that takes the absorbed damage (0x40d7ec, 360 B; GUESS)
-class DamageSink
-{
-public:
-   int ready;   // +0 (computeStates tests it)
-   void sub_40d7ec(float *amount, int id, float a, float b, float c, float d, float e, float f);
-};
+// the object that takes the absorbed damage: the armor object at Vehicle +0xaa8, declared once as ArmorState in mountable_p.h (vehicle_p.h C44
+// is the same class; run vehsys40d5, 2026-11-29). Was class DamageSink { int ready; void sub_40d7ec(...); } here: `ready` is ArmorState::rec,
+// sub_40d7ec returns a float.
+#include "mountable_p.h"
+typedef ArmorState DamageSink;   // placeholder name
 
 // the weapon / source profile of a hit: id at +0, armor factors at +0x144.., +0x158, +0x160 (read at 0x4625e8)
 struct DamageSource
@@ -144,11 +142,16 @@ public:
    ~Damage();
    virtual void resolve();                                                   // slot 0, 0x462478
    virtual void onAdd(Component *) = 0;                                      // slot 1 (retail: pure, 0x46516c)
-   virtual void damage(Component *, DamageSource *, int count, int kind, float amount);          // slot 2, 0x4625e8
+   // slot 2, 0x4625e8. Parameter order (filec40eec8, 2026-11-29): __fastcall puts this/c/src in eax/edx/ecx and pushes the rest left to
+   // right; the callee reads the float at [ebp+0x10] (0x462604) and 0x40eedc pushes (amount, 0, 1): amount is the first stack argument
+   virtual void damage(Component *, DamageSource *, float amount, int kind, int count);
    virtual void repair(Component *, float *amount, bool);                    // slot 3, 0x462954
-   virtual void transfer(Component *, DamageSource *, float amount);         // slot 4, 0x462b4c
+   // slot 4, 0x462b4c: two arguments (vehsys40d5: the caller 0x40d570 loads only edx and pushes the float; ecx holds the vtable); was
+   // (Component *, DamageSource *, float): the callee is the same code, it never read ecx
+   virtual void transfer(Component *, float amount);
    virtual void destroy(Component *);                                        // slot 5, 0x4624e0
 
+   VectorPtr<Component *> &mainList() { return mainParts; }   // inline accessor (request vehsys40d5: 0x40d570 reads the main parts; no retail out-of-line copy known)
    Component *getPart(int id);                       // 0x462398
    bool hasPart(int id);                             // 0x462348
    void collectMainIds(Vector<int> *out);            // 0x4622f8

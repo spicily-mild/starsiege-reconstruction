@@ -50,7 +50,7 @@ void Damage::destroy(Component *c)
       Link *l = c->primary;
       if (l && 0.0f < l->amount)
       {
-         damage(l->target, 0, 1, 0, l->amount);
+         damage(l->target, 0, l->amount, 0, 1);
          c->primary->amount = 0;
       }
       for (int i = 0; i < c->links.size(); i++)
@@ -58,7 +58,7 @@ void Damage::destroy(Component *c)
          l = c->links[i];
          if (0.0f < l->amount)
          {
-            damage(l->target, 0, 1, 0, l->amount);
+            damage(l->target, 0, l->amount, 0, 1);
             l->amount = 0;
          }
       }
@@ -77,7 +77,7 @@ static Random damageRandom(0x8377);
 static TS::Material damageMaterial[4];
 
 // 0x4625e8 (slot 2)
-void Damage::damage(Component *c, DamageSource *src, int count, int kind, float amount)
+void Damage::damage(Component *c, DamageSource *src, float amount, int kind, int count)
 {
    if (!c->destroyed)
    {
@@ -129,7 +129,7 @@ void Damage::damage(Component *c, DamageSource *src, int count, int kind, float 
             srcId = src->id;
          sink->sub_40d7ec(&amt, srcId, v1, v2, v3, v4, ratio / (float)count, l->amount);
          l->amount = l->amount - amt;
-         damage(l->target, src, 1, kind, amt);
+         damage(l->target, src, amt, kind, 1);
       }
       if (src && 0.01f < src->f160)
          amt = amt / src->f160;
@@ -153,7 +153,7 @@ void Damage::damage(Component *c, DamageSource *src, int count, int kind, float 
                c->health = 0;
                destroy(c);
                if (0.0f < part && c->linkedIndex != -1)
-                  damage(parts[c->linkedIndex], src, 1, kind, part);
+                  damage(parts[c->linkedIndex], src, part, kind, 1);
             }
             else
                c->health = c->health - part;
@@ -169,14 +169,14 @@ void Damage::damage(Component *c, DamageSource *src, int count, int kind, float 
          if (part < k->amount)
          {
             k->amount = k->amount - part;
-            damage(k->target, src, 1, kind, part);
+            damage(k->target, src, part, kind, 1);
             return;
          }
          if (0.0f < k->amount)
          {
             float v = k->amount;
             k->amount = 0;
-            damage(k->target, src, 1, kind, v);
+            damage(k->target, src, v, kind, 1);
             part = part - v;
          }
       }
@@ -265,7 +265,7 @@ void Damage::repair(Component *c, float *amount, bool flag)
 }
 
 // 0x462b4c (slot 4): moves an amount from a part's armor link into the linked part's health
-void Damage::transfer(Component *c, DamageSource *, float amount)
+void Damage::transfer(Component *c, float amount)
 {
    c->primary->amount -= amount;
    c->primary->target->health -= amount;
@@ -330,7 +330,7 @@ bool Damage::applyHit(DamageHit *hit, int key, float amount)
                int n = hit->target->itemCount;
                if (n == 0)
                   n = 1;
-               damage(c, src, n, hit->kind, amount);
+               damage(c, src, amount, hit->kind, n);
             }
          }
       next:
@@ -397,7 +397,7 @@ bool Damage::adjustAll(bool flag, int unused, float amount)
    {
       float each = fabs(amount) / mainParts.size();
       for (i = 0; i < mainParts.size(); i++)
-         damage(mainParts[i], 0, 1, 0, each);
+         damage(mainParts[i], 0, each, 0, 1);
    }
    return changed;
 }
@@ -987,7 +987,7 @@ unsigned ESDamage::computeStates()
          float h = c->health;
          float m = c->maxHealth;
          Link *l = c->primary;
-         if (l && sink && sink->ready)
+         if (l && sink && sink->rec)
          {
             h = l->amount + h;
             m = l->limit + m;

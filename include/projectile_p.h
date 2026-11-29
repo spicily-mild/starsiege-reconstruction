@@ -32,7 +32,9 @@ public:
    bool  b101;               // +0x101
    char  pad102[0x108 - 0x102];
    bool  b108;               // +0x108
-   char  pad109[0x118 - 0x109];
+   bool  b109;               // +0x109 (ecmthermal 2026-11-29: the ECM tick 0x40e630 jams only projectiles with this byte set; was ProjDef109, ecmthermal_p.h)
+   bool  b10a;               // +0x10a (the thermal diffuser tick 0x40eb40 tests this one instead, retail 0x40ec6b; was ProjDef10a)
+   char  pad10b[0x118 - 0x10b];
    float f118;               // +0x118
    int   i11c;               // +0x11c (2: the projectile detonates when it ends)
    char  pad120[0x129 - 0x120];

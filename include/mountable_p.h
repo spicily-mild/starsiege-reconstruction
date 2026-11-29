@@ -1,0 +1,112 @@
+// Reconstruction (private shared header; not a 1999 header; headers owner, 2026-11-29). The component definition records of the vehicle
+// subsystems (MountableDefinition and its subclasses) and the armor object at Vehicle +0xaa8, which both vehicle_p.h (C44) and esDamage.h
+// (DamageSink) name: one declaration here, included by both (vehicle_p.h and esDamage.h cannot be included together).
+// Evidence for the class names (1.004 RTTI, confidence 0.8 for the 1.000 file; the records gained a vtable in 1.004, +8 B each, so the
+// retail sizes are the 1.004 sizes minus 8; tables/class_diff_retail_1004.csv, tables/ctor_dtor_candidates.csv):
+//   1.004 constructor order Armor 0x40ee0c, Booster 0x40f1f4, Computer 0x40f828, Capacitor 0x40fd48, ECM 0x41034c, ThermalDiffuser 0x4109d8,
+//   RepairMod 0x410e08, Cloak 0x411868, Engine 0x411c9c is the retail file order 0x40d560 (armor, new 0x160), 0x40da9c (new 0xc4), 0x40ded8
+//   (new 0xcc), 0x40e1bc (new 0xc0), 0x40e5ac (ECM, new 0xc4), 0x40eabc (thermal diffuser, new 0xc4), 0x40eec8 (new 0xbc, the repair code
+//   that clears damageLastRepairRest), 0x40f734 (cloak), 0x40fae8 (engine: mass); sizes 360/204/212/200/204/204/196 - 8 = every retail new().
+// Layouts from the overlays of the runs vehsys40d5, ecmthermal, filec40eec8 (2026-11-29): recon/include/vehsys40d5_p.h, ecmthermal_p.h,
+// filec40eec8_p.h. Field names are GUESSES (0.1-0.3) unless noted. Retail inline constructor of every record: +0x24 = 0, +0xb0 = 1 only.
+#ifndef _MOUNTABLE_P_H_
+#define _MOUNTABLE_P_H_
+
+struct MountableDefinition                 // 0xb4 B in retail (188 - 8; 1.004 RTTI name)
+{
+   int id;                               // +0 (what the lists are searched by)
+   char pad04[0x0c - 4];
+   float f0c;                            // +0xc (ArmorDefinition: 0x40d7ec uses it when the id is not in the limits)
+   char pad10[0x14 - 0x10];
+   int kind;                             // +0x14 (was TeamRec::kind, veh6 GUESS 0.2: 1 or 2 for the record at Vehicle +0xafc, shifts the message ids by 200)
+   char pad18[0x24 - 0x18];
+   char f24;                             // +0x24 (the constructor stores 0)
+   char pad25[0xb0 - 0x25];
+   char fb0;                             // +0xb0 (the constructor stores 1)
+   char padb1[0xb4 - 0xb1];
+   MountableDefinition() { f24 = 0; fb0 = 1; }
+};
+typedef char MountableDefinition_size_check[sizeof(MountableDefinition) == 0xb4 ? 1 : -1];
+
+struct ArmorLimit { float a; float b; int id; };   // 12 B entries at ArmorDefinition +0xd8, 10 of them (vehsys40d5)
+struct ArmorDefinition : MountableDefinition     // 0x160 B (new 0x160 in 0x40d9d8; was ArmorRec, vehsys40d5_p.h)
+{
+   float f0b4, f0b8, f0bc, f0c0, f0c4, f0c8, f0cc, f0d0, f0d4;   // +0xb4..+0xd4 (the lookup of 0x40d7ec reads 0xb4 0xb8 0xc0 0xc4 0xcc 0xd0)
+   ArmorLimit limits[10];                // +0xd8
+   int   limitCount;                     // +0x150
+   float f154;                           // +0x154 (the inline 0x466f1c; was C44::rec->v)
+   float shiftRate;                      // +0x158 (0x40d570: the second move)
+   float fillRate;                       // +0x15c (0x40d570: the first move)
+};
+typedef char ArmorDefinition_size_check[sizeof(ArmorDefinition) == 0x160 ? 1 : -1];
+
+struct BoosterDefinition : MountableDefinition   // 0xc4 B (new 0xc4 in 0x40dc44; was ToggleRec; component types 0x10000 / 0x40000)
+{
+   float f0b4;                           // +0xb4 (0x40daf8: the factor while on)
+   float capacity;                       // +0xb8 (the start energy; 0x40db2c divides by it)
+   float drain;                          // +0xbc (per second while on; 0x40dacc: the energy needed to switch on)
+   float resource;                       // +0xc0 (passed to the registry add)
+};
+typedef char BoosterDefinition_size_check[sizeof(BoosterDefinition) == 0xc4 ? 1 : -1];
+
+struct ComputerDefinition : MountableDefinition  // 0xcc B (new 0xcc in 0x40e0f8; was C0Rec / TeamRec; component type 0x20)
+{
+   float f0b4, f0b8, f0bc, f0c0, f0c4, f0c8;   // +0xb4..+0xc8 (the four tests 0x40dee4/df28/df6c/dfb0 read 0xc8 0xbc 0xc0 0xc4)
+};
+typedef char ComputerDefinition_size_check[sizeof(ComputerDefinition) == 0xcc ? 1 : -1];
+
+struct CapacitorDefinition : MountableDefinition // 0xc0 B (new 0xc0 in 0x40e420; was PartRec; component types 0x8000 / 0x100000)
+{
+   float f0b4;                           // +0xb4 (the cap factor; the start energy)
+   float f0b8;                           // +0xb8 (passed to the registry add as the value)
+   float f0bc;                           // +0xbc (the overload chance threshold)
+};
+typedef char CapacitorDefinition_size_check[sizeof(CapacitorDefinition) == 0xc0 ? 1 : -1];
+
+// ECM (Vehicle +0x3e4, ProbeA) and thermal diffuser (+0x3fc, ToggledSystem): two classes of one shape in 1.004 (204 B each)
+struct ECMDefinition : MountableDefinition       // 0xc4 B (new 0xc4 in 0x40e8e4; was ProbeData, vehicle_p.h, and EcmRecord, ecmthermal_p.h)
+{
+   float radius;                         // +0xb4 (the tick: query box half size and the falloff radius)
+   float strength;                       // +0xb8 (scales the kill chance)
+   float energyRate;                     // +0xbc (what setActive drains from the registry)
+   float f;                              // +0xc0 (the inline 0x47f168 reads it, 0 when no record)
+};
+typedef char ECMDefinition_size_check[sizeof(ECMDefinition) == 0xc4 ? 1 : -1];
+struct ThermalDiffuserDefinition : MountableDefinition   // 0xc4 B (new 0xc4 in 0x40edf4)
+{
+   float radius;                         // +0xb4
+   float strength;                       // +0xb8
+   float energyRate;                     // +0xbc
+   float f;                              // +0xc0 (the inline 0x47f1ac)
+};
+typedef char ThermalDiffuserDefinition_size_check[sizeof(ThermalDiffuserDefinition) == 0xc4 ? 1 : -1];
+
+struct RepairModDefinition : MountableDefinition // 0xbc B (new 0xbc in 0x40f0a0; was AeRec, filec40eec8_p.h; component type 0x1000)
+{
+   float f0b4;                           // +0xb4 (0x40eedc multiplies it in)
+   float f0b8;                           // +0xb8 (passed to the registry add)
+};
+typedef char RepairModDefinition_size_check[sizeof(RepairModDefinition) == 0xbc ? 1 : -1];
+
+// The armor object at Vehicle +0xaa8 (8 B): vehicle_p.h C44 and esDamage.h DamageSink are this class (vehsys40d5: the Damage's sink is
+// the object at Vehicle +0xaa8, and DamageSink's `ready` was this record pointer). GUESS name ArmorState (0.3, after shieldState.h
+// ShieldModulatorState for the same kind of object at Vehicle +0xa08); was C44 / DamageSink (tables/placeholder_names.csv).
+class ESDamage;
+struct ArmorState
+{
+   ArmorDefinition *rec;                 // +0 (ESDamage::computeStates tests it; was DamageSink::ready)
+   bool fillOn;                          // +4 (rec->fillRate > 0.0001)
+   bool shiftOn;                         // +5 (rec->shiftRate > 0.0001)
+   char pad6[2];
+   ArmorState();                                             // 0x40d560
+   bool  sub_40d570(ESDamage *dm, bool *changed, float dt);  // 0x40d570 (GUESS 0.2: the armor repair/shift tick of Vehicle 0x469938)
+   // 0x40d7ec: returns the excess over the cap (st0; was declared void as DamageSink's); parameters as compiled: esDamage_p2.cpp passes
+   // (v1, v2, v3, v4, ratio / count, l->amount) for (f, e, d, c, b, a)
+   float sub_40d7ec(float *amount, int id, float f, float e, float d, float c, float b, float a);
+   void  sub_40d954(int id);                                 // 0x40d954 (veh4 GUESS 0.1: setData, initComponentState case 0x1)
+   float sub_466f1c();                                       // 0x466f1c (veh9 GUESS 0.2: rec->f154, 0 when none)
+};
+typedef char ArmorState_size_check[sizeof(ArmorState) == 8 ? 1 : -1];
+ArmorDefinition *findArmorDefinition(int id);                // 0x40d9d8 (GUESS 0.2: lookup, else create and append; was findArmorRec)
+
+#endif

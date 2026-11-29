@@ -44,7 +44,7 @@ ToggledSystem::ToggledSystem()                   // 0x40eabc
    ready = true;
    timer = 0;
    drain = 0;
-   team = 0;
+   owner = 0;
 }
 
 void ToggledSystem::setActive(bool on, Obj9c8 *reactor)     // 0x40eae0

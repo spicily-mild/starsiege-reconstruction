@@ -37,7 +37,7 @@ ProbeA::ProbeA()                                 // 0x40e5ac
    ready = true;
    drain = 0;
    timer = 0;
-   team = 0;
+   owner = 0;
 }
 
 void ProbeA::sub_40e5d0(bool on, Obj9c8 *reactor)     // 0x40e5d0 (vehicle_p.h name; GUESS meaning: setActive, 0.5)
