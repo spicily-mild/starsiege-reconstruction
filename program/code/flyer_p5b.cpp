@@ -5,11 +5,14 @@
 #include "flyer_p.h"
 #include <string.h>
 
+// retail 0x71e4b4 (startup anchor INIT 20, the static of the Flyer file that starts at 0x43b080; GUESS name 0.2, twin of tankDamageLists 0x71e494)
+extern Vector<int> flyerDamageLists;
+
 // 0x43ae28 (vtable slot 59, GUESS 0.3; twin of Tank 0x43296c): build the damage lookup of the vehicle, clear 13 of its entries, and fill the
 // global list once with one entry per slot
 void Flyer::vfunc59()
 {
-   buildDamageLookup(0x32, 0x24, true);
+   buildDamageLookup(0x24, 0x32, true);
    unk67c[0x2a - unk660] = 0;
    unk67c[0x2c - unk660] = 0;
    unk67c[0x2b - unk660] = 0;
@@ -23,13 +26,13 @@ void Flyer::vfunc59()
    unk67c[0x2f - unk660] = 0;
    unk67c[0x31 - unk660] = 0;
    unk67c[0x32 - unk660] = 0;
-   unk668 = &tankDamageLists;
-   if (tankDamageLists.empty())
+   unk668 = &flyerDamageLists;
+   if (flyerDamageLists.empty())
    {
       for (int i = 0; i < unk664; i++)
       {
          int z = 0;
-         tankDamageLists.push_back(z);
+         flyerDamageLists.push_back(z);
       }
    }
 }
