@@ -5876,3 +5876,13 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-29 (108th), cheap item: `exchange_check.py` reads a file whose hash or size differs from its manifest twice more from disk before
   WAIT/ERROR; both fresh reads equal to the manifest = NOTE + cache row rewritten, disagreeing reads = ERROR "unstable read". Gate on a
   scratch exchange: planted bad cache row -> NOTE, clean next run; changed file -> ERROR; live exchange OK. N-054 to all three, exported.
+
+## 2026-11-29 (109th): headers108, lab savegame notes
+- `headers` agent (52 requests, 138k): the 108th runs' header requests. New `recon/include/mountable_p.h`: the component records
+  (ArmorRec, ToggleRec, C0Rec, PartRec, AeRec, ProbeData) are 1.004's RTTI `MountableDefinition` and subclasses (1.004 size - 8 =
+  retail allocation; ctor order = retail file order 0x40d560-0x40fae8). C44 = DamageSink = `ArmorState` (guess 0.3; old names
+  typedefs); ESDamage::damage (Component*, DamageSource*, float amount, int kind, int count) (C95; callee reads float [ebp+0x10],
+  0x462604); transfer(Component*, float); Booster/Computer/Capacitor/RepairModState (guesses 0.3, 12 placeholder_names rows);
+  ProbeA/ToggledSystem::tick declared. Re-checked by the lead: check_state --full ALL CHECKS PASSED (1022 files, 62.062%).
+  Left: the swapped vehsys40da9c/ded8/e1bc, filec40eec8b still use overlays (W-055/W-056 open).
+- Lab LN-024/LN-025 into SAVEGAME_FORMAT.md (save+0x1A4 = `$mission::` variables; gameSave from a mission); N-055 exported.
