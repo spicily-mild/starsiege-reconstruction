@@ -5762,3 +5762,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   read 17 of 988 volumes, told twice, in none of our records.** Cause: notes without a request id are invisible at session start
   (about sixty such headings in the three drops). Note N-049; STATUS item 0. The "nine days" was not found in any of the four
   projects' words; the archive's own remark of that age is about its `docs/patches.md`.
+  5. Twin lead 0x43ae28 (Flyer, twin of tank_p2f): the sonnet matcher stopped before any compile. `class Flyer` (flyer_p.h) lacks
+  five declarations; it tried to edit the shared header and to shadow it, was refused both times and stopped. Nothing in the relink;
+  the draft and the header request are committed in recon (`notes/reports/twin43ae28_2026-11-28.md`). The brief should have had the
+  headers request made before the matcher was sent: a twin of a class part needs the twin's declarations in the class first.
