@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 110th: DatPlugin_p1 swapped after a delinker keep-reference fix, 1027 files, 62.228%; LN-026 tool line fixed (N-057); earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
+**State (2026-11-29, 111th: ProjDef 0x164 B with ctor (projectile_p.h), DatPlugin_p1b 0x4108a0 swapped, 1028 files, 62.234%; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1026 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 15:08, 1027 swapped files): PASS, identical outside .reloc
-- from source: 1027 files: 1725182 B = 62.18% of game code, 237579 B = 56.72% of game data from source
-- status table: functions: functional 68, lib 701, matching 11032, unstarted 4243
-- status table: BYTES matching: 1726392 of 2774280 reconstructable (62.228%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1027 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-29 15:31, 1028 swapped files): PASS, identical outside .reloc
+- from source: 1028 files: 1725320 B = 62.19% of game code, 237579 B = 56.72% of game data from source
+- status table: functions: functional 68, lib 701, matching 11033, unstarted 4242
+- status table: BYTES matching: 1726532 of 2774280 reconstructable (62.234%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 27 functions, 1518 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. DatPlugin file is 0x40fe24-0x41922c (datplugin report): p1 (echo, init) swapped after a delinker fix (HARNESS 2026-11-29: keep references carried). Left: **headers run**: ProjDef 0x164 B + i50/i54/i58 + ctor (then `DatPlugin_p1b.cpp 4108a0` goes in), and the static VectorPtr lists ~DatPlugin needs as externs (blockers.csv); then a fresh matcher for part 2 from 0x4188d4 (dtors, TD blocks, Vector<T> at 0x418dfc-0x418f30, startFrame/endFrame); ctor 0x40fe24 waits (C30). 0x41922c-0x419840 is another file (component-type table, hostility helpers): next range after it. Vehicle subsystem files 0x40d560-0x40fd30 done (headers109); left there: 0x40d560/0x40d570 stop rule, W-055/W-056, tank_p.h/herc_p.h unk388. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. DatPlugin file is 0x40fe24-0x41922c (datplugin report): p1 (echo, init) swapped after a delinker fix (HARNESS 2026-11-29: keep references carried). p1b (0x4108a0) in. Left: the static VectorPtr lists ~DatPlugin needs as externs (blockers.csv); then a fresh matcher for part 2 from 0x4188d4 (dtors, TD blocks, Vector<T> at 0x418dfc-0x418f30, startFrame/endFrame); ctor 0x40fe24 waits (C30). 0x41922c-0x419840 is another file (component-type table, hostility helpers): next range after it. Vehicle subsystem files 0x40d560-0x40fd30 done (headers109); left there: 0x40d560/0x40d570 stop rule, W-055/W-056, tank_p.h/herc_p.h unk388. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

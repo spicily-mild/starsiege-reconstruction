@@ -45,6 +45,7 @@ recon/program/code/helperSet_40fab0.cpp,helperSet_40fab0.obj,0x40fab0,0x40fac8,,
 recon/program/code/engine_p1.cpp,engine_p1.obj,0x40fac8,0x40fd30,,,1
 recon/program/code/helperSet_40fd30.cpp,helperSet_40fd30.obj,0x40fd30,0x40fe24,,,1
 recon/program/code/DatPlugin_p1.cpp,DatPlugin_p1.obj,0x40fe7c,0x4108a0,0x6b5944,0x6b5f24,1
+recon/program/code/DatPlugin_p1b.cpp,DatPlugin_p1b.obj,0x4108a0,0x41092c,,,1
 recon/program/code/helperSet_419840.cpp,helperSet_419840.obj,0x419840,0x419934,,,1
 recon/program/code/chatHelpers_419970.cpp,chatHelpers_419970.obj,0x419970,0x4199e4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1

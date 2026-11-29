@@ -5906,3 +5906,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   the next delinked part when the host has no free 4 bytes; HARNESS.md, 2026-11-29 entry): 1027 files, 62.228%, ALL CHECKS PASSED. The
   agent's reading "a ctor-only fragment" was wrong: the fragment is kept by esMain's call; the lost holds were g38's. Open: ProjDef header
   change (0x4108a0 waits, blockers.csv), static lists for ~DatPlugin, 0x41922c-0x419840 is another file (component types, hostility helpers).
+
+## 2026-11-29 (111th): ProjDef header, DatPlugin_p1b
+- `recon/include/projectile_p.h` ProjDef: constructor `ProjDef() {}`, ints i50/i54/i58 at +0x50/+0x54/+0x58 (GUESS names, as the other
+  fields), size 0x164 (was 0x144), as the datplugin report asked (blocker 2). Made by the lead (no headers run needed: a fully specified change).
+  `DatPlugin_p1b.cpp 4108a0` (findOrNewProjDef, GUESS 0.3, 140 B) swapped: 1028 files, 62.234%, check_state --full ALL CHECKS PASSED.

@@ -1047,3 +1047,4 @@ recon/program/code/cloak_p1.cpp 40f734
 recon/program/code/cloak_p2.cpp 40f8d4
 recon/program/code/engine_p1.cpp 40fac8
 recon/program/code/DatPlugin_p1.cpp 40fe7c 6b5944
+recon/program/code/DatPlugin_p1b.cpp 4108a0
