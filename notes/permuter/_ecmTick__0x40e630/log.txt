@@ -1,0 +1,8 @@
+start _ecmTick__0x40e630: exact False, same size False, -S 96.6%, raw 69.5%
+round 1: 59 candidates
+  better: swap_cmp  exact False same size False -S 96.6 raw 70.0
+  better: inline_var  exact False same size False -S 96.8 raw 72.7
+  better: chain_assign  exact False same size True -S 94.1 raw 66.5
+round 2: 165 candidates
+  better: chain_assign+swap_cmp  exact False same size True -S 94.1 raw 67.0
+round 3: 167 candidates

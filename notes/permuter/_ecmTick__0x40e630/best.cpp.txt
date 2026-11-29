@@ -1,0 +1,50 @@
+{
+   if (self->on && !self->ready)
+   {
+      self->sub_40e5d0(false, reactor);
+      return;
+   }
+   self->drain = 0;
+   if (self->on && root && self->q10)
+   {
+      int before = (int)self->timer;
+      self->timer += dt;
+      int after = (int)self->timer;
+      if (after != before)
+      {
+         SimContainerQuery query;
+         SimContainerList list;
+         query.id = query.type = -1;
+         query.mask = 0x20000000;
+         query.box.fMax = *pos;
+         query.box.fMin = query.box.fMax;
+         float r = self->q10->radius;
+         query.box.fMin.x -= r;
+         query.box.fMin.y -= r;
+         query.box.fMin.z -= r;
+         float r2 = self->q10->radius;
+         query.box.fMax.x += r2;
+         query.box.fMax.y += r2;
+         query.box.fMax.z += r2;
+         root->findIntersections(query, &list);
+         for (int i = 0; i < list.size(); i++)
+         {
+            Projectile *p = (Projectile *)list[i];
+            if (((ProjDef109 *)p->data)->flag)
+            {
+               int owner = p->b47d ? (int)p->shooter : 0;
+               if (owner == self->team)
+               {
+                  Point3F d = p->getTransform().p - *pos;
+                  float chance = 1.0f - m_dot(d, d) / (self->q10->radius * self->q10->radius);
+                  chance = self->q10->strength * chance;
+                  float a = ecmRandom.getFloat(0.0f, 1.0f);
+                  float b = ecmRandom.getFloat(0.0f, 1.0f);
+                  if (b * a < chance)
+                     p->kill(0, 2);
+               }
+            }
+         }
+      }
+   }
+}
