@@ -5811,3 +5811,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   stepGate, onSimTimerEvent, stepIfDue; twin herc_p1a, similarity 1.000) written by the lead as flyer_p1b.cpp: 3/3 exact, members
   stepDelta/lastStep/prevStep at +0xc7c..+0xc84 (names GUESSES, as Herc/Tank). check_state --full ALL CHECKS PASSED, 887 files.
   Left: 0x524550-0x5246b8 (2 functions, 360 B, twin simGuiChatRecieve_p7).
+- Chat helper trio (ChatDispatcher::say posters Delayed/B/C, 60/56/60 B, the same header helpers opening many Starsiege-only files):
+  0x524514 by hand as simGuiHudIntDamage_p0.cpp (888), then `scripts/chat_trio.py --apply` wrote 8 more groups from BSim twins
+  (chatHelpers_<addr>.cpp: DatPlugin, Net::PacketStreamClient, ShieldState, GWWindow, HudDlgChat, ChatPlugin, SaveGame, SSIRCClient; the
+  file names are placeholders). check_state --full ALL CHECKS PASSED, 896 files. Names GUESSES 0.1. The DatPlugin and GWWindow groups start
+  at B: their Delayed copy (e.g. 0x419934) lies inside a larger table row. Each class run now finds its trio already swapped.

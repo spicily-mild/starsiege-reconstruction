@@ -24,12 +24,14 @@ recon/program/code/ecm_p1.cpp,ecm_p1.obj,0x40e5ac,0x40e630,,,1
 recon/program/code/thermalDiffuser_p1.cpp,thermalDiffuser_p1.obj,0x40eabc,0x40eb40,,,2
 recon/program/code/database.cpp,database.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/twins/int/code/ScopeOwner_40f84c.cpp,ScopeOwner_40f84c.obj,0x40f84c,0x40f8d4,,,1
+recon/program/code/chatHelpers_419970.cpp,chatHelpers_419970.obj,0x419970,0x4199e4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
 recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,0x419cf8,,,1
 recon/program/code/playerPacketStream_p2.cpp,playerPacketStream_p2.obj,0x419e04,0x419e0c,,,1
 recon/program/code/playerPacketStream_p3.cpp,playerPacketStream_p3.obj,0x41a444,0x41a498,,,1
 recon/program/code/playerPacketStream_p4.cpp,playerPacketStream_p4.obj,0x41a6b0,0x41a860,,,1
 recon/program/code/playerPacketStream_p5.cpp,playerPacketStream_p5.obj,0x41ab00,0x41ab38,0x6b7328,0x6b732c,1
+recon/program/code/chatHelpers_41b59c.cpp,chatHelpers_41b59c.obj,0x41b59c,0x41b64c,,,1
 recon/program/code/PlayerManager_p1.cpp,PlayerManager_p1.obj,0x420f90,0x4214d8,,,11
 recon/program/code/PlayerManager_p2.cpp,PlayerManager_p2.obj,0x421550,0x421608,,,2
 recon/program/code/PlayerManager_p3.cpp,PlayerManager_p3.obj,0x4216c0,0x421b88,,,5
@@ -162,6 +164,7 @@ recon/program/code/shieldState_p8.cpp,shieldState_p8.obj,0x466680,0x466800,,,1
 recon/program/code/shieldState_p9.cpp,shieldState_p9.obj,0x466800,0x466950,,,1
 recon/program/code/shieldState_p10.cpp,shieldState_p10.obj,0x466950,0x4669cc,,,1
 recon/program/code/shieldState_p11.cpp,shieldState_p11.obj,0x4669cc,0x466f1c,,,1
+recon/program/code/chatHelpers_467010.cpp,chatHelpers_467010.obj,0x467010,0x4670c0,,,1
 recon/program/code/vehicle_m5a.cpp,vehicle_m5a.obj,0x467d54,0x468078,0x6c5c10,0x6c5c3c,1
 recon/program/code/vehicle_m5b.cpp,vehicle_m5b.obj,0x468e78,0x4690b8,,,1
 recon/program/code/vehicle_m5d.cpp,vehicle_m5d.obj,0x4690b8,0x469174,,,1
@@ -287,6 +290,7 @@ recon/program/code/herc_p2e.cpp,herc_p2e.obj,0x4a3534,0x4a3920,,,1
 recon/program/code/herc_p2f.cpp,herc_p2f.obj,0x4a464c,0x4a4730,,,1
 recon/program/code/herc_p2g.cpp,herc_p2g.obj,0x4a47f8,0x4a4a58,,,1
 recon/program/code/herc_p2h.cpp,herc_p2h.obj,0x4a4a58,0x4a4d78,0x6c7c78,0x6c7d70,3
+recon/program/code/chatHelpers_4a9ae4.cpp,chatHelpers_4a9ae4.obj,0x4a9ae4,0x4a9b58,,,1
 recon/program/code/vehicleOrders_p1.cpp,vehicleOrders_p1.obj,0x4abbe0,0x4abe70,,,2
 recon/program/code/vehicleOrders_p2.cpp,vehicleOrders_p2.obj,0x4abe70,0x4abe9c,,,1
 recon/program/code/vehicleOrders_p7.cpp,vehicleOrders_p7.obj,0x4ac1d4,0x4ac1f4,,,1
@@ -498,6 +502,7 @@ recon/program/code/simGuiHudCommand_p2.cpp,simGuiHudCommand_p2.obj,0x527794,0x52
 recon/program/code/simGuiHudCommand_p3.cpp,simGuiHudCommand_p3.obj,0x5279e8,0x527b28,,,2
 recon/program/code/simGuiHudCommand_p5.cpp,simGuiHudCommand_p5.obj,0x527c48,0x527c7c,,,1
 recon/program/code/simGuiHudCommand_p6.cpp,simGuiHudCommand_p6.obj,0x527f58,0x5280e4,,,1
+recon/program/code/chatHelpers_528130.cpp,chatHelpers_528130.obj,0x528130,0x5281e0,,,1
 recon/program/code/hudDlgChat_p1.cpp,hudDlgChat_p1.obj,0x5282cc,0x5284bc,0x6df6c4,0x6df6ec,1
 recon/program/code/simGuiHudScoreBoard.cpp,simGuiHudScoreBoard.obj,0x528640,0x528890,0x6df850,0x6df9d0,1
 recon/program/code/hudDlgPref_p2.cpp,hudDlgPref_p2.obj,0x528fd0,0x529014,0x6dfaa0,0x6dfae0,1
@@ -540,6 +545,7 @@ recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1
 recon/program/code/snowfall_p2b.cpp,snowfall_p2b.obj,0x54b8d0,0x54bf24,0x6e6e70,0x6e6ecc,1
 recon/program/code/snowfall_p3.cpp,snowfall_p3.obj,0x54c2d8,0x54c618,,,1
 recon/program/code/recordingController.cpp,recordingController.obj,0x54c770,0x54c918,0x6e70b4,0x6e720c,2
+recon/program/code/chatHelpers_54dfc4.cpp,chatHelpers_54dfc4.obj,0x54dfc4,0x54e074,,,1
 recon/program/code/FearDynamicDataPlugin_p1.cpp,FearDynamicDataPlugin_p1.obj,0x54f25c,0x550f50,0x6e74f0,0x6e8000,3
 recon/program/code/FearDynamicDataPlugin_p2.cpp,FearDynamicDataPlugin_p2.obj,0x551174,0x55173c,0x6e801c,0x6e82e0,1
 recon/program/code/datRegistry_p2.cpp,datRegistry_p2.obj,0x551f98,0x5527c4,0x6e8394,0x6e8448,1
@@ -550,6 +556,7 @@ recon/program/code/SaveGame_p2.cpp,SaveGame_p2.obj,0x554bc4,0x555574,,,1
 recon/program/code/SaveGameRest_p1.cpp,SaveGameRest_p1.obj,0x555634,0x556b4c,0x6e8690,0x6e8968,1
 recon/program/code/SaveGameRest_p2.cpp,SaveGameRest_p2.obj,0x556c94,0x557178,0x6e8980,0x6e89ac,1
 recon/program/code/SaveGameRest_p3.cpp,SaveGameRest_p3.obj,0x557230,0x5573bc,,,1
+recon/program/code/chatHelpers_557584.cpp,chatHelpers_557584.obj,0x557584,0x557634,,,1
 recon/program/code/chatScheduler_p1.cpp,chatScheduler_p1.obj,0x5576c0,0x557c34,,,3
 recon/program/code/chatScheduler_p2.cpp,chatScheduler_p2.obj,0x557c78,0x557d4c,,,1
 recon/program/code/chatScheduler_p3.cpp,chatScheduler_p3.obj,0x557d78,0x5580bc,0x6e8e54,0x6e8e88,1
@@ -558,6 +565,7 @@ recon/program/code/chatScheduler_p5.cpp,chatScheduler_p5.obj,0x558760,0x55894c,,
 recon/program/code/chatScheduler_p6.cpp,chatScheduler_p6.obj,0x5589cc,0x5589e0,,,1
 recon/program/code/chatScheduler_p7.cpp,chatScheduler_p7.obj,0x558b08,0x558b9c,,,1
 recon/program/code/chatScheduler_p8.cpp,chatScheduler_p8.obj,0x559328,0x5596a4,,,1
+recon/program/code/chatHelpers_559f34.cpp,chatHelpers_559f34.obj,0x559f34,0x559fe4,,,1
 recon/core/code/base.cpp,base.obj,0x55b1fc,0x55b5b4,0x6e91e4,0x6e928c,4
 recon/core/code/bitset.cpp,bitset.obj,0x55b5b4,0x55b7b8,,,1
 recon/core/code/bitstream.cpp,bitstream.obj,0x55b7b8,0x55c710,0x6e928c,0x6e968c,3

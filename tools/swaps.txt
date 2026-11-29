@@ -907,3 +907,11 @@ recon/program/code/SimGuiGuiBmaAnimate.cpp 4f495c 6d98bc
 recon/program/code/flyer_p5b.cpp 43ae28
 recon/program/code/flyer_p1b.cpp 4376bc
 recon/program/code/simGuiHudIntDamage_p0.cpp 524514
+recon/program/code/chatHelpers_419970.cpp 419970
+recon/program/code/chatHelpers_41b59c.cpp 41b59c
+recon/program/code/chatHelpers_467010.cpp 467010
+recon/program/code/chatHelpers_4a9ae4.cpp 4a9ae4
+recon/program/code/chatHelpers_528130.cpp 528130
+recon/program/code/chatHelpers_54dfc4.cpp 54dfc4
+recon/program/code/chatHelpers_557584.cpp 557584
+recon/program/code/chatHelpers_559f34.cpp 559f34

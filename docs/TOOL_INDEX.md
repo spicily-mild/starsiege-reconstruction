@@ -23,6 +23,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `calibrate.py`: Toolchain calibration (M0)
 - `calibrate_asm.py`: Assemble every Tribes .asm with TASM32 (tools/tasm32) and look for its code/data in the retail exe.
 - `carry_names_retail.py`: Carry the 1.004 function names over to retail 1.000 and attach retail-native facts.
+- `chat_trio.py`: Write the chat-dispatcher helper trio as partial files (retail 1.000).
 - `class_diff_retail.py`: Compare RTTI classes of retail 1.000 (work/out1000/classes.csv) with 1.004 (tables/rtti_classes.csv).
 - `class_history.py`: Class size and vtable length of a class in every game build, in date order (RTTI from scripts/extract_rtti.py).
 - `class_layout.py`: Member offsets and size of a class as our toolchain lays it out (bcc32 5.2, the project flags), from its header.
