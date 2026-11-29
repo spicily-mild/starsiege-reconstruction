@@ -489,7 +489,7 @@ recon/program/code/simGuiHeadAnimate_p2.cpp,simGuiHeadAnimate_p2.obj,0x502624,0x
 recon/program/code/simGuiHeadAnimate_p3.cpp,simGuiHeadAnimate_p3.obj,0x502a90,0x502c54,,,1
 recon/program/code/helperSet_502cbc.cpp,helperSet_502cbc.obj,0x502cbc,0x502db0,,,1
 recon/program/code/simGuiVehIcon_p1.cpp,simGuiVehIcon_p1.obj,0x502db0,0x50367c,0x6db640,0x6db674,1
-recon/program/code/simGuiSquadController.cpp,simGuiSquadController.obj,0x503780,0x5042a0,0x6db674,0x6db87c,2
+recon/program/code/simGuiSquadController.cpp,simGuiSquadController.obj,0x50368c,0x5042a0,0x6db674,0x6db87c,2
 recon/program/code/guiActionList_p1.cpp,guiActionList_p1.obj,0x5042a0,0x505960,0x6db87c,0x6dbc34,5
 recon/program/code/guiActionList_p2.cpp,guiActionList_p2.obj,0x505b08,0x505d30,,,1
 recon/program/code/guiActionList_p3.cpp,guiActionList_p3.obj,0x505f30,0x506094,,,1

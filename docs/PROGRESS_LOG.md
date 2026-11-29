@@ -5834,3 +5834,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Fix: helperSet_430bd0 defines tank_p.h's Axis pair itself (new inl switch HELPERSET_NO_AXIS); helperSet_466f1c hand-written with the vehicle_p.h
   names (C44 gets `rec` at +0: ctor 0x40d560 zeroes +0, 0x466f1c reads rec->+0x154); simCameraEasy_p2 calls `hs4087f8::HsAxis::get` (W-054 row).
   Two names for one inline (CamAxis::get at both 0x4839ec and 0x408800; Axis::get in tank_p.h) suggest tank_p.h/vehicle_p.h `Axis` is CamAxis.
+  Same session: helperSet_50368c (trap 17) went into the head of simGuiSquadController.cpp (the file it opens, run squadctrl's bounds; swaps line
+  now starts at 50368c): check_state --full ALL CHECKS PASSED, 61.885%. All 114 full sets are in the relink; left: the "A D E" chains and 9 lone A.
