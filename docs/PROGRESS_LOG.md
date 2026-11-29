@@ -5748,3 +5748,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   1,686,164 B (60.778%), ALL CHECKS PASSED; run row, W-053 (the agent padded ActiveCtrl instead of deriving from SimpleText and kept a
   twin job's class name). The 1999 file is SimGui::GuiBmaAnimate 0x4f495c-0x4f50a4, a copy of SimGuiAnimateBMA.cpp on SimpleText
   (constructor 0x4f495c was labelled GuiLoadDisplay); matcher `guibma` briefed for the one file that replaces the three parts.
+- guibma 2026-11-28: SimGui::GuiBmaAnimate whole file on the real base SimpleText, 11 functions exact in one part (replaces three stand-in parts;
+  W-053 resolved). Differences from AnimateBMA: ctor onSelectedCursorTag=IDCUR_HAND, IDITG_TEXT_TAG for three inspect tags, reversed field order in
+  inspect/write/read.

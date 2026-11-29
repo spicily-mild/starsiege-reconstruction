@@ -2338,3 +2338,11 @@ addr,name,confidence,evidence
 0x4f4a20,AnimateBMA_g::loadBma,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use
 0x4f4b4c,AnimateBMA_g::onPreRender,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use
 0x4f4c2c,AnimateBMA_g::onRender,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use
+0x4f495c,SimGui::GuiBmaAnimate::GuiBmaAnimate,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f49bc,SimGui::GuiBmaAnimate::doNotLoop,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f49cc,SimGui::GuiBmaAnimate::startAnim,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f49dc,SimGui::GuiBmaAnimate::onAdd,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f4cfc,SimGui::GuiBmaAnimate::inspectRead,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f4da0,SimGui::GuiBmaAnimate::inspectWrite,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f4e70,SimGui::GuiBmaAnimate::write,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x4f4fa4,SimGui::GuiBmaAnimate::read,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use

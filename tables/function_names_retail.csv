@@ -4547,7 +4547,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4f494c,8,,,,,,
 0x4f4954,8,,,,,,
 0x4f495c,96,,,,,,
-0x4f49bc,32,,,,,,
+0x4f49bc,16,,,,,,
+0x4f49cc,0,,start:extra,,,,
 0x4f49dc,68,,,,,,SimGui::GuiBmaAnimate#13
 0x4f4a20,300,,,,,,
 0x4f4b4c,224,,,,,,SimGui::GuiBmaAnimate#43

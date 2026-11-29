@@ -615,6 +615,7 @@ addr,kind,confidence,evidence
 0x4f2cb8,data_ref,0.9,referenced from .data 0x6d94b8
 0x4f3334,data_ref,0.9,referenced from .data 0x6d96d4
 0x4f474c,data_ref,0.9,referenced from .data 0x6d97e0
+0x4f49cc,confirmed,1.0,@SimGui@GuiBmaAnimate@startAnim$qqrv
 0x4ff550,data_ref,0.9,referenced from .data 0x6dadcc
 0x500744,recon_reported,0.8,"20 B function after the ctor, fastcall stores id/text then calls layoutText 0x500758; setEntry (guess 0.3)"
 0x503574,confirmed,1.0,@SimGui@GuiVehIcon@showFile$qqrpxc

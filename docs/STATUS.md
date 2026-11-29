@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-28, 99th: twin lead 0x4f4a20 in the relink; the "4 ERRORS" were a lab publish caught half way (checker: `WAIT`, N-048); inbox unchanged since 2026-11-19; 887 files, 60.778%; ALL CHECKS PASSED.)**
+**State (2026-11-28, 99th: SimGui::GuiBmaAnimate whole file in the relink (twin lead 0x4f4a20); the "4 ERRORS" were a lab publish caught half way (checker: `WAIT`, N-048); inbox unchanged since 2026-11-19; 885 files, 60.810%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 886 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 19:41, 887 swapped files): PASS, identical outside .reloc
-- from source: 887 files: 1684975 B = 60.73% of game code, 235659 B = 56.26% of game data from source
-- status table: functions: functional 68, lib 701, matching 9767, unstarted 4405
-- status table: BYTES matching: 1686164 of 2774280 reconstructable (60.778%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 884 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 19:59, 885 swapped files): PASS, identical outside .reloc
+- from source: 885 files: 1685860 B = 60.76% of game code, 236023 B = 56.35% of game data from source
+- status table: functions: functional 68, lib 701, matching 9781, unstarted 4391
+- status table: BYTES matching: 1687044 of 2774280 reconstructable (60.810%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 152 functions, 40948 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Twin leads of `file_twins.py`**: 0x4f4a20 is in (3 functions); its 1999 file is SimGui::GuiBmaAnimate 0x4f495c-0x4f50a4, a copy of SimGuiAnimateBMA.cpp on SimpleText: matcher `guibma` was briefed for ONE file in place of the three parts (W-053; if no `recon/notes/reports/guibma_*.md` exists, brief it again from `twin4f4a20_2026-11-28.md`; accept: `accept_run.py guibma --all`). Then 0x43ae28 (600 B, twin of tank_p2f); the sweep is blind where `work/bsim/similar.csv` has no row (79% of the unstarted bytes). 2. Cheap, value: 24 member renames, Pilot and Campaign (`WORK_PACKAGES.md` §4a first row). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Twin lead of `file_twins.py`**: 0x43ae28 (600 B, twin of tank_p2f): matcher `twin43ae28` briefed 2026-11-28 20:05 (a report `recon/notes/reports/twin43ae28_*.md` = accept with `accept_run.py twin43ae28 --all`, none = brief again: bounds and the real class first; lead 0x4f4a20 was a whole file, GuiBmaAnimate, done); the sweep is blind where `work/bsim/similar.csv` has no row (79% of the unstarted bytes). 2. Cheap, value: 24 member renames, Pilot and Campaign (`WORK_PACKAGES.md` §4a first row). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

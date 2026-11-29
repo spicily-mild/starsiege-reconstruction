@@ -297,7 +297,6 @@ recon/simgui/code/simGuiHudButton_p1.cpp 50aab4
 recon/twins/int/code/GuiAddrList_4e404c.cpp 4e404c
 recon/twins/int/code/GuiHiddenButton_50050c.cpp 50050c
 recon/twins/int/code/HudButton_50abec.cpp 50abec
-recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp 4f4fa4
 recon/twins/int/code/GuiTextList_4e2c90.cpp 4e2c90
 recon/twins/int/code/GuiTextList_4e3984.cpp 4e3984
 recon/twins/int/code/EditControlSel_4453a4.cpp 4453a4
@@ -312,7 +311,6 @@ recon/program/code/simAction.cpp 58a128 6ecfa4   # replaces twin SimActionHandle
 recon/twins/int/code/ActiveCtrl_50c780.cpp 50c780
 recon/twins/int/code/GuiScanxEntry_501ca0.cpp 501ca0
 recon/twins/int/code/ComboBox_4dd49c.cpp 4dd49c
-recon/twins/int/code/AnimateBMA_4f49dc.cpp 4f49dc
 # retired 2026-11-24 (back-port b4): twin IRCClient_5aed14.cpp 5aed14 is a function of soundFX.cpp (WHOLE)
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp 49a170
 # superseded by glidetx_p2: recon/twins/int/code/GlideTMU_629fc8.cpp 629fc8
@@ -905,4 +903,4 @@ recon/gfx/code/m_random.cpp 645878
 recon/ts3/code/ts_color.cpp 62361c 700ab8
 recon/core/code/m_qsort.cpp 55ced4 6e98c4
 recon/program/code/scanXEntry.cpp 52c498 6e03fc
-recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp 4f4a20
+recon/program/code/SimGuiGuiBmaAnimate.cpp 4f495c 6d98bc
