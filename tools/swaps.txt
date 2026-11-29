@@ -817,8 +817,8 @@ recon/program/code/SaveGameRest_p2.cpp 556c94 6e8980
 recon/program/code/SaveGameRest_p3.cpp 557230
 recon/interior/code/itrcollision.cpp 5fe430
 recon/program/code/database.cpp 40f14c 6b5840
-recon/program/code/ecm_p1.cpp 40e5ac
-recon/program/code/thermalDiffuser_p1.cpp 40eabc
+recon/program/code/ecm_p1.cpp 40e550
+recon/program/code/thermalDiffuser_p1.cpp 40ea60
 recon/program/code/simGuiScanxEntry_p1.cpp 5012e4
 recon/program/code/simGuiScanxEntry_p2.cpp 5016f0
 recon/program/code/simGuiScanxEntry_p3.cpp 501aec

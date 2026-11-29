@@ -5836,3 +5836,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Two names for one inline (CamAxis::get at both 0x4839ec and 0x408800; Axis::get in tank_p.h) suggest tank_p.h/vehicle_p.h `Axis` is CamAxis.
   Same session: helperSet_50368c (trap 17) went into the head of simGuiSquadController.cpp (the file it opens, run squadctrl's bounds; swaps line
   now starts at 50368c): check_state --full ALL CHECKS PASSED, 61.885%. All 114 full sets are in the relink; left: the "A D E" chains and 9 lone A.
+  The two "A D E" chains (0x40e550, 0x40ea60; 92 B, the set's A D E, D/E reading ProbeA/ToggledSystem's r14/q10) went in as the heads of
+  ecm_p1.cpp (now from 0x40e550) and thermalDiffuser_p1.cpp (from 0x40ea60), inl switch HELPERSET_ADE; this reads the run's "three inline
+  getters at the ECM file's end" as ToggledSystem's head (both chains sit right before a constructor). check_state --full ALL CHECKS PASSED, 61.892%.

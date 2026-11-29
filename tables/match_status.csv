@@ -327,7 +327,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40e4ac,,class:InputConfig::Plugin,32,unstarted,,0,,,0
 0x40e4cc,,class:InputConfig::Plugin,16,unstarted,,0,,,0
 0x40e4dc,,class:InputConfig::Plugin,88,unstarted,,0,,,0
-0x40e534,,class:SimDamageEvent,120,unstarted,,0,,,0
+0x40e534,,class:SimDamageEvent,28,unstarted,,0,,,0
+0x40e550,,class:SimDamageEvent,92,matching,100.0,0,,integration-relink,0
 0x40e5ac,,class:SimDamageEvent,36,matching,100.0,0,,integration-relink,0
 0x40e5d0,,class:SimDamageEvent,96,matching,100.0,0,,integration-relink,0
 0x40e630,,class:SimDamageEvent,616,unstarted,,0,,,0
@@ -338,7 +339,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40e9a0,,class:SimDamageEvent,40,unstarted,,0,,,0
 0x40e9c8,,class:SimDamageEvent,48,unstarted,,0,,,0
 0x40e9f8,,class:SimDamageEvent,68,unstarted,,0,,,0
-0x40ea3c,,class:SimDamageEvent,128,unstarted,,0,,,0
+0x40ea3c,,class:SimDamageEvent,36,unstarted,,0,,,0
+0x40ea60,,class:SimDamageEvent,92,matching,100.0,0,,integration-relink,0
 0x40eabc,,class:SimDamageEvent,36,matching,100.0,0,,integration-relink,0
 0x40eae0,ToggledSystem::setActive,class:ToggledSystem,96,matching,100.0,0,,integration-relink,0
 0x40eb40,,class:ToggledSystem,616,unstarted,,0,,,0
