@@ -76,6 +76,8 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `header_change.py`: header_change.py - what a change to recon headers does to every file that includes them
 - `held_check.py`: Held or new? Every file of a zip, a folder or one file against every sha256 this project has recorded.
 - `held_twice.py`: Files of this project that another Starsiege project also holds under the same name
+- `helper_set_files.py`: Write the shared header helper sets (10 helpers, 244 B) as partial files (retail 1.000).
+- `helper_sets.py`: Where the shared unreferenced header-helper sets sit in retail 1.000, and which helpers each holds.
 - `hook_test_projects.py`: Test of .claude/hooks/guard_other_projects.sh
 - `inbox_index.py`: Index an unpacked inbox tree (untrusted data)
 - `inbox_nested.py`: List the members of every archive named in an inbox index without unpacking (7z l -slt; nothing is executed).

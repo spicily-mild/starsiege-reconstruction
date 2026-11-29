@@ -915,3 +915,5 @@ recon/program/code/chatHelpers_528130.cpp 528130
 recon/program/code/chatHelpers_54dfc4.cpp 54dfc4
 recon/program/code/chatHelpers_557584.cpp 557584
 recon/program/code/chatHelpers_559f34.cpp 559f34
+recon/program/code/helperSet_404458.cpp 404458
+recon/program/code/helperSet_5245c4.cpp 5245c4

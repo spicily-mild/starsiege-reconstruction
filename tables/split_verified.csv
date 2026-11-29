@@ -4,6 +4,7 @@ recon/program/code/netStats_p2.cpp,netStats_p2.obj,0x401968,0x4019c4,,,1
 recon/program/code/netStats_p3.cpp,netStats_p3.obj,0x401e4c,0x401f48,,,1
 recon/program/code/netStats_p4.cpp,netStats_p4.obj,0x4022d4,0x4023c0,0x6b4944,0x6b49f8,1
 recon/program/code/netStats_p6.cpp,netStats_p6.obj,0x4023c0,0x4023ec,0x6b4ad4,0x6b4ad4,1
+recon/program/code/helperSet_404458.cpp,helperSet_404458.obj,0x404458,0x40454c,,,1
 recon/program/code/simCameraOrbit_p1.cpp,simCameraOrbit_p1.obj,0x404968,0x404988,,,1
 recon/program/code/simCameraOrbit_p8.cpp,simCameraOrbit_p8.obj,0x404cc0,0x404dec,0x6b507c,0x6b5088,1
 recon/program/code/simCameraOrbit_p2.cpp,simCameraOrbit_p2.obj,0x405090,0x405174,,,1
@@ -487,6 +488,7 @@ recon/program/code/simGuiHudTarget.cpp,simGuiHudTarget.obj,0x523438,0x52393c,0x6
 recon/program/code/simGuiHud_p8.cpp,simGuiHud_p8.obj,0x523cec,0x524008,,,1
 recon/program/code/simGuiHud_p9.cpp,simGuiHud_p9.obj,0x5241a8,0x524284,,,1
 recon/program/code/simGuiHudIntDamage_p0.cpp,simGuiHudIntDamage_p0.obj,0x524514,0x5245c4,,,1
+recon/program/code/helperSet_5245c4.cpp,helperSet_5245c4.obj,0x5245c4,0x5246b8,,,1
 recon/program/code/simGuiHudChat_p1.cpp,simGuiHudChat_p1.obj,0x524834,0x524c48,,,1
 recon/program/code/simGuiHudIntDamage_p1.cpp,simGuiHudIntDamage_p1.obj,0x524c48,0x524d04,0x6ded90,0x6ded9c,1
 recon/program/code/simGuiHudChat_p3.cpp,simGuiHudChat_p3.obj,0x524d04,0x524ef8,,,1
