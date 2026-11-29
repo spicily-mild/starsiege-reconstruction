@@ -419,7 +419,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40fac8,,class:Database+DatabasePlugin,32,matching,100.0,0,,integration-relink,0
 0x40fae8,,class:Database+DatabasePlugin,28,matching,100.0,0,,integration-relink,0
 0x40fb04,,class:Database+DatabasePlugin,260,matching,100.0,0,,integration-relink,0
-0x40fc08,,class:Database+DatabasePlugin,264,matching,100.0,0,,integration-relink,0
+0x40fc08,,class:Database+DatabasePlugin,124,matching,100.0,0,,integration-relink,0
+0x40fc84,,class:Database+DatabasePlugin,140,matching,100.0,0,,integration-relink,0
 0x40fd10,,class:Database+DatabasePlugin,16,matching,100.0,0,,integration-relink,0
 0x40fd20,,class:Database+DatabasePlugin,16,matching,100.0,0,,integration-relink,0
 0x40fd30,,class:Database+DatabasePlugin,24,matching,100.0,0,,integration-relink,0

@@ -5893,3 +5893,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (recon/notes/permuter/_ArmorState_sub_40d570_.../best.cpp.txt). Ctor 0x40d560 exact, waits with it (C30).
 - vehsys40f644 2026-11-29: cloak and engine files at 0x40f734-0x40fd30 written, 15 functions exact, 3 partial files swapped; check_state --full ALL
   CHECKS PASSED
+- headers109 (`headers` agent, 56 requests): the overlays of 0x40d560-0x40fd30 retired; the swapped vehsys40da9c/ded8/e1bc, filec40eec8b,
+  cloak_p1/p2, engine_p1 use vehicle_p.h BoosterState/ComputerState/CapacitorState/RepairModState and new CloakState (was C3ac) and
+  EngineState (was C374; 0x30 B, not the requested 0x38: +0x30/+0x34 are Vehicle members); Cloak/Engine/ReactorDefinition in
+  mountable_p.h; W-057 resolved (CloakState::getScope); W-055/W-056 open (filec40eec8.cpp part A keeps C0ae4Mem: esDamage.h vs
+  vehicle_p.h). Names only (header_change.py); lead re-check: check_state --full ALL CHECKS PASSED (1026 files, 62.135%).
+  Open: tank_p.h/herc_p.h still declare unk388 (report recon/notes/reports/headers109_2026-11-29.md).
