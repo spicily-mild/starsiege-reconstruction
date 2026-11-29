@@ -101,3 +101,14 @@ log:
   session: 78
   text: inputconfigp (Opus pilot): the brief's InputConfig::Plugin was already swapped; 0x40d548-0x40f84c is five files. Database/DatabasePlugin 0x40f14c-0x40f644 whole (10 functions, data 0x6b5840) and the ProbeA/ToggledSystem ctor+setActive pairs 0x40e5ac/0x40eabc as parts, all exact, gate passed; names Database::find/store/release/retrieve, getDatabase, field names are GUESSES.
 ```
+
+## Correction (2026-11-28, 105th session): file bounds from the lone helper A copies
+A lone copy of header helper A (24 B, `*this ? (*this)->+0x154 : 0`, scripts/helper_sets.py --min 1) opens a file: five of the eight unstarted
+ones follow directly after the previous file's static exit function (tables/startup_anchors.csv EXIT 0x40da74, 0x40e194, 0x40eea0, 0x40faa0;
+INIT 0x44f9a4), and 0x462268 is the proven head of the Damage file (its _DATA starts there). In this range that means:
+- "file A" 0x40d548-0x40e5ac is at least four files: 0x40d548-0x40da84 (ends INIT 0x40da64 / EXIT 0x40da74), 0x40da84-0x40dec0,
+  0x40dec0-0x40e1a4 (ends INIT 0x40e184 / EXIT 0x40e194), 0x40e1a4-0x40e550 (then the ECM file's A D E head 0x40e550).
+  0x40dec0 follows a plain function end (0x40debd), no startup anchor: the weakest of the four.
+- the ToggledSystem file ends at 0x40eeb0 (after its EXIT 0x40eea0), not 0x40eec8; file C starts at 0x40eeb0 with its A copy.
+- a file starts at 0x40fab0 (after EXIT 0x40faa0).
+All 8 copies swapped as helperSet_<addr>.cpp (HELPERSET_A): check_state --full ALL CHECKS PASSED, 1016 files.
