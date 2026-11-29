@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 106th: W-052 resolved (SceneState/sceneOf/cameraFill/ShakeObj/ClientScene = ActionCoordinator; getFade(SimCameraInfo *) from retail); getFade EXACT as actionCoordinator_p8, parked (p6 SimInputEvent vtable communal order); 105th: N-053 to scripting (old extract_vol.py); cheap row TrainingMission/IRCChannel closed (nothing to rename; make_brief prints script field names); 1016 files, 61.899%: the 8 unstarted lone helper A copies in (HELPERSET_A); each lone A opens a file (5 follow a file-end EXIT anchor: inputconfigp bounds corrected); why: bcc32 never emits an unused inline, but does emit a non-inline file-local definition (probes/inline_emit.py, W-054). 104th: all parked helper sets in; 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
+**State (2026-11-29, 107th: FadeEvent::unpack EXACT (inline getFadeTarget(), guess); p8/tail go in only with the whole ActionCoordinator file (its TaggedClass records sit at the file's data start 0x6baad0); 106th: W-052 resolved (SceneState/sceneOf/cameraFill/ShakeObj/ClientScene = ActionCoordinator; getFade(SimCameraInfo *) from retail); getFade EXACT as actionCoordinator_p8, parked (p6 SimInputEvent vtable communal order); 105th: N-053 to scripting (old extract_vol.py); cheap row TrainingMission/IRCChannel closed (nothing to rename; make_brief prints script field names); 1016 files, 61.899%: the 8 unstarted lone helper A copies in (HELPERSET_A); each lone A opens a file (5 follow a file-end EXIT anchor: inputconfigp bounds corrected); why: bcc32 never emits an unused inline, but does emit a non-inline file-local definition (probes/inline_emit.py, W-054). 104th: all parked helper sets in; 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1015 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 00:33, 1016 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-29 00:47, 1016 swapped files): PASS, identical outside .reloc
 - from source: 1016 files: 1716064 B = 61.85% of game code, 236023 B = 56.35% of game data from source
 - status table: functions: functional 68, lib 701, matching 9971, unstarted 4309
 - status table: BYTES matching: 1717248 of 2774280 reconstructable (61.899%); libraries (linked from the original .lib) 54008 B excluded
@@ -21,8 +21,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. actionCoordinator_p8 (getFade, exact, parked): swap it together with a run that reaches the SimInputEvent vtable (blockers.csv row). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 2. The corrected 0x40d548-0x40eec8 bounds (inputconfigp report, Correction) for its next class run. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
-Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. The corrected 0x40d548-0x40eec8 bounds (inputconfigp report, Correction) for its next class run. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
    L-007 comes with the class runs. Ours: why a shortened Tank record is created and a shortened Herc record is not (§14).
