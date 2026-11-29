@@ -482,6 +482,7 @@ recon/program/code/simGuiHud_p4.cpp,simGuiHud_p4.obj,0x522eac,0x5232dc,,,1
 recon/program/code/simGuiHudTarget.cpp,simGuiHudTarget.obj,0x523438,0x52393c,0x6dea20,0x6debc4,1
 recon/program/code/simGuiHud_p8.cpp,simGuiHud_p8.obj,0x523cec,0x524008,,,1
 recon/program/code/simGuiHud_p9.cpp,simGuiHud_p9.obj,0x5241a8,0x524284,,,1
+recon/program/code/simGuiHudIntDamage_p0.cpp,simGuiHudIntDamage_p0.obj,0x524514,0x5245c4,,,1
 recon/program/code/simGuiHudChat_p1.cpp,simGuiHudChat_p1.obj,0x524834,0x524c48,,,1
 recon/program/code/simGuiHudIntDamage_p1.cpp,simGuiHudIntDamage_p1.obj,0x524c48,0x524d04,0x6ded90,0x6ded9c,1
 recon/program/code/simGuiHudChat_p3.cpp,simGuiHudChat_p3.obj,0x524d04,0x524ef8,,,1
