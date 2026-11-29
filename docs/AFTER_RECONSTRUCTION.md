@@ -141,6 +141,10 @@ the heading column is the nearest comment above the site, found by a rule of thu
   (`tables/gl_required_exports.csv`). Candidate outside the exe if the trial pays: a forwarding `opengl32.dll` for 1.000 that adds
   the name (Borland can build it); and one that also lists `GL_SGIS_multitexture` and maps its two calls to the ARB ones would turn
   the one-pass path on without touching the exe.
+- 2026-11-29 (the lab, LN-027): after `missionEndConditionMet()` on retail 1.000 the sim clock restarted at 0 and ran about 2.5 times
+  faster than the wall clock until the player's next drop (120 sim s in 47-49 wall s, two runs, one map; mission 1 before the first drop ran
+  1:1), so a `schedule()` from `onMissionLoad()` of a later mission fires early in wall time. Cause not looked at (second load, the joined
+  player in the wait room, or the empty world); the code is the sim time step of the server loop.
 
 ## 4. Not looked at yet (for whoever starts this work)
 - The 429 memstar code sites in 1.004 functions without a retail partner (the largest: 0x519080 and 0x51db08, HUD scaling).
