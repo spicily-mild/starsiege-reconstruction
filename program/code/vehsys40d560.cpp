@@ -8,7 +8,6 @@
 // gives the sink the object at +0xaa8): a request for the headers owner. The record (0x160 B) is found by id in the Vector. All names GUESSES.
 // 0x40d9d8 (not in the brief's function list: it follows the literal 0x40d9d4) is the lookup-or-create of the record.
 #include "esDamage.h"
-#include "vehsys40d5_p.h"
 
 static VectorPtr<ArmorDefinition *> armorRecs;                 // BSS 0x71d3e0 (static pair 0x40da64 / 0x40da74)
 

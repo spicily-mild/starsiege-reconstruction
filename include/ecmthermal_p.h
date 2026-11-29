@@ -27,7 +27,5 @@ struct EcmRecord
    float f;                           // +0xc0
 };
 
-// The projectile definition's byte at +0x109 (ProjDef in projectile_p.h declares pad109 only; the tick tests it before jamming): header request.
-struct ProjDef109 { char pad[0x109]; char flag; };
-struct ProjDef10a { char pad[0x10a]; char flag; };   // the thermal diffuser tick tests +0x10a instead (retail 0x40ec6b)
+// ProjDef109 / ProjDef10a removed (headers109, 2026-11-29): projectile_p.h ProjDef b109 / b10a (unused here since headers108).
 #endif

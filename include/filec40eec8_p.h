@@ -4,27 +4,16 @@
 // The overlay C0ae4Mem has the same bytes at their real offsets until the headers owner moves them into C0ae4 (request in the report). GUESS names.
 #ifndef _FILEC40EEC8_P_H_
 #define _FILEC40EEC8_P_H_
-struct AeRec                                               // GUESS (0.1): the record, same shape as ToggleRec (vehsys40d5_p.h); only the read members
-{
-   int   id;                                               // +0
-   char  pad04[0x24 - 4];
-   bool  flag24;                                           // +0x24 (cleared by the creator 0x40f0a0)
-   char  pad25[0xb0 - 0x25];
-   bool  flagb0;                                           // +0xb0 (set by the creator)
-   char  padb1[3];
-   float f0b4;                                             // +0xb4 (0x40eedc multiplies it in)
-   float f0b8;                                             // +0xb8 (passed to the registry add)
-   AeRec() { flag24 = false; flagb0 = true; }              // 0xbc B (new 0xbc in 0x40f0a0)
-};
-AeRec *findAeRec(int id);                                  // 0x40f0a0 (GUESS 0.2: lookup, else create and append)
-struct AeDef { char pad[0x18]; float f18; float f1c; };    // GUESS (0.1): the `extra` of initComponentState (a pointer; int in vehicle_p.h)
+// AeRec / findAeRec / AeDef removed (headers109, 2026-11-29): mountable_p.h RepairModDefinition / findRepairModDefinition and esDamage.h
+// Damage::Component. Kept: the overlay C0ae4Mem, only for the unswapped part A filec40eec8.cpp, which includes esDamage.h and so cannot see
+// vehicle_p.h RepairModState (the two headers cannot be included together; W-056). Same members as RepairModState.
 struct C0ae4Mem
 {
    float key;                                              // +0
    bool  flag;                                             // +4
    char  pad5[3];
-   AeRec *rec;                                             // +8
-   AeDef *def;                                             // +0xc
+   RepairModDefinition *rec;                               // +8
+   Damage::Component *def;                                 // +0xc
    float scale;                                            // +0x10
    C0ae4Mem();                                             // 0x40eec8 (GUESS 0.1)
    int   sub_40eedc(class ESDamage *dm, class SimObject *target, float dt, bool *changed);   // 0x40eedc (GUESS 0.1)

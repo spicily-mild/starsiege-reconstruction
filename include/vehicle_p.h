@@ -268,7 +268,10 @@ public:
    float combat60;                       // +0x60 (veh10 GUESS 0.3: added to the combat value by recalcMass)
    int   tech64;                         // +0x64 (veh10 GUESS 0.3: the tech level, maximum with the components')
    float f68;                            // +0x68 (veh9 GUESS 0.2: added to the float of the object at Vehicle +0xaa8 by processQuery case 0x493)
-   char  pad6c[0x7c - 0x6c];
+   char  pad6c[4];
+   float f70;                            // +0x70 (the engine 0x40fb04: times EngineDefinition +0xb8, capped by it; was EngineVdef, vehsys40f644_p.h)
+   float f74;                            // +0x74 (the same)
+   char  pad78[4];
    float turn7c;                         // +0x7c (tank4 GUESS 0.2: turn rate terms of sub_43372c)
    char  pad80[0x88 - 0x80];
    float turn88, turn8c;                 // +0x88, +0x8c
@@ -444,8 +447,61 @@ typedef BoosterState ToggleB;   // placeholder name
 class Vehicle;
 struct TeamMarker { char pad00[4]; char hidden; char pad05[0x48 - 5]; Point3F color48; char pad54[0xa4 - 0x54]; Point3F pos; };   // veh4 GUESS 0.2
 void sub_419558(int team, Point3F *out);   // 0x419558 (veh4 GUESS 0.2: the colour of a team)
-struct C374 { char pad[0x14]; void sub_40fc08(int a, int b); void sub_40fae8(VehicleDef *def, float mass); };   // 0x40fae8 (veh10 GUESS 0.3: Vehicle::recalcMass sets the vehicle definition and the mass; writes +0x18.. of the object, i.e. beyond the 0x14 B above)   // 0x40fc08 (veh4 GUESS 0.1)
-struct C3ac { char pad[0x38]; void sub_40f924(int a, int b); void sub_40f910(VehicleDef *def, float mass); char sub_40f734(float t); void sub_40f8d4(float t); void sub_40f814(bool on, Obj9c8 *o); };   // veh10: 0x40f734 (GUESS 0.2: starts, false when too soon), 0x40f8d4 (stops), 0x40f814 (updates with the +0x9c8 object); callers of Vehicle::setCloaked   // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for the object at +0x3ac; writes +0x14..0x1c)   // 0x40f924 (veh4 GUESS 0.1)
+// The engine (+0x374) and the cloak (+0x3ac): layouts from the overlays EngineMem / CloakMem of the run vehsys40f644 (vehsys40f644_p.h, removed by
+// headers109 2026-11-29). GUESS names EngineState / CloakState (0.3, as the XxxState objects above; records EngineDefinition / CloakDefinition, 1.004 RTTI).
+struct EngineState                                     // 0x30 B at Vehicle +0x374 (ctor 0x40fac8; was C374, pad[0x14]; component type 4)
+{                                                      // size: the engine code 0x40fac8-0x40fd30 writes up to +0x2c (the ctor clears it); +0x30 / +0x34 are the
+                                                       // Vehicle members ammoPack / f3a8 (veh4, vehicle-p3); the run's 0x38 was the bound to +0x3ac
+   EngineDefinition *rec;                              // +0
+   float  v4, v8, vc, v10;                             // +4..+0x10 (0x40fb04: the turn term, its inverse, the two VehicleDef terms)
+   float  v14;                                         // +0x14 (was Vehicle::unk388, tank4 GUESS 0.2: a factor of the turn rate in sub_43372c; recomputed by 0x40fb04)
+   bool   haveVdef;                                    // +0x18
+   char   pad19[3];
+   float  mass;                                        // +0x1c
+   VehicleDef *vdef;                                   // +0x20 (0x40fae8 stores it)
+   Damage::Component *def;                             // +0x24 (setData; was Vehicle::pad398, veh6: the status reference of the object at +0x374, vehicle_m.h SysStatus24)
+   float  scale;                                       // +0x28 (setData: 1 / def->maxHealth)
+   bool   failAnnounced;                               // +0x2c (was Vehicle::flag3a0, veh6: set when its failure was announced; the ctor clears it; GUESS name 0.3)
+   char   pad2d[3];
+   EngineState();                                      // 0x40fac8 (GUESS 0.1)
+   void   sub_40fae8(VehicleDef *def, float mass);     // 0x40fae8 (veh10 GUESS 0.3: Vehicle::recalcMass sets the vehicle definition and the mass)
+   void   recompute();                                 // 0x40fb04 (GUESS 0.2)
+   void   sub_40fc08(int a, int b);                    // 0x40fc08 (veh4 GUESS 0.1: setData; b is the part, int as vehicle_p1.cpp passes it)
+};
+typedef char EngineState_size_check[sizeof(EngineState) == 0x30 ? 1 : -1];
+typedef EngineState C374;   // placeholder name
+struct CloakState                                      // 0x38 B at Vehicle +0x3ac (ctor 0x40f8f0; was C3ac, pad[0x38]; component type 0x40; callee of Vehicle::setCloaked)
+{
+   CloakDefinition *rec;                               // +0
+   bool   armed;                                       // +4 (0x40f734 sets it when 0.5 s passed since the last stop)
+   char   pad5[3];
+   float  lastStop;                                    // +8 (the time given to 0x40f8d4)
+   float  key;                                         // +0xc (the key of the registry add/remove)
+   bool   flag;                                        // +0x10 (the flag the registry add sets)
+   char   pad11[3];
+   bool   b14;                                         // +0x14 (0x40f910 sets it)
+   char   pad15[3];
+   float  mass;                                        // +0x18 (0x40f910; getScope compares it with rec->f0b4)
+   VehicleDef *vdef;                                   // +0x1c (0x40f910)
+   Damage::Component *def;                             // +0x20 (setData)
+   float  scale;                                       // +0x24 (setData: 1 / def->maxHealth)
+   float  f28;                                         // +0x28 (setData: 100 / rec->f0bc or 1e8)
+   float  f2c;                                         // +0x2c (setData: 100 / rec->f0c4 or 1e8)
+   bool   b30;                                         // +0x30
+   bool   locked;                                      // +0x31 (0x40f8d4 does nothing while set)
+   char   pad32[2];
+   float  f34;                                         // +0x34
+   char   sub_40f734(float t);                         // 0x40f734 (veh10 GUESS 0.2: starts, false when too soon)
+   void   tick(Vehicle *v, float now);                 // 0x40f764 (GUESS 0.2: while cloaked, the power ratio decides when the vehicle is shown again)
+   void   sub_40f814(bool on, Obj9c8 *o);              // 0x40f814 (updates with the +0x9c8 object)
+   float  getScope(Obj9c8 *o);                         // 0x40f84c (was the twin's ScopeOwner::getScope(ScopeObj **), W-057; GUESS name 0.3, the twin's)
+   void   sub_40f8d4(float t);                         // 0x40f8d4 (stops)
+   CloakState();                                       // 0x40f8f0 (GUESS 0.1)
+   void   sub_40f910(VehicleDef *def, float mass);     // 0x40f910 (veh10 GUESS 0.3: as 0x40fae8 for this object)
+   void   sub_40f924(int a, int b);                    // 0x40f924 (veh4 GUESS 0.1: setData)
+};
+typedef char CloakState_size_check[sizeof(CloakState) == 0x38 ? 1 : -1];
+typedef CloakState C3ac;   // placeholder name
 struct Part3a4 { char pad[0x20]; char flag20; };               // the ammo pack component (veh4 GUESS 0.2)
 struct RepairModState                                  // 0x14 B at Vehicle +0xae4 (ctor 0x40eec8; was C0ae4, pad[0x14]; component type 0x1000; filec40eec8_p.h C0ae4Mem)
 {
@@ -686,13 +742,7 @@ public:
    char  *scr344, *scr348, *scr34c, *scr350, *scr354;   // +0x344 onEnabled, 348 onDisabled, 34c onDestroyed, 350 onArrived, 354 onNewLeader
    union { char scriptC[4]; char *scr358; };   // +0x358 (onNewTarget; veh2: the script name passed to executeVehicleScript with the target id, GUESS 0.2)
    char  *scr35c, *scr360, *scr364, *scr368, *scr36c, *scr370;   // +0x35c onScan, 360 onSpot, 364 (unused), 368 onTargeted, 36c onMessage, 370 onAction
-   C374   obj374;                        // +0x374 (veh4: 0x14 B, GUESS 0.1; initComponentState type 4)
-   float  unk388;                        // +0x388 (tank4 GUESS 0.2: a factor of the turn rate in sub_43372c)
-   char   pad38c[0x398 - 0x38c];
-   char   pad398[4];                     // +0x398 (veh6: the status reference of the embedded object at +0x374, see vehicle_m.h SysStatus24; the +0x3a0 flag tells that its failure was announced)
-   char   pad39c[4];
-   char   flag3a0;                       // +0x3a0
-   char   pad3a1[3];
+   C374   obj374;                        // +0x374 (EngineState, 0x30 B; initComponentState type 4; holds the former Vehicle members unk388 +0x388, pad398, flag3a0 +0x3a0)
    Part3a4 *ammoPack;                    // +0x3a4 (veh4 GUESS 0.3: the mounted ammo pack component, +0x20 a flag; 0 when none)
    float  f3a8;                          // +0x3a8 (vehicle-p3: sent with writeFloat(f, 3) by packUpdate; GUESS 0.2)
    C3ac   obj3ac;                        // +0x3ac (veh4: 0x38 B, GUESS 0.1; initComponentState type 0x40)

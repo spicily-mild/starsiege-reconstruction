@@ -34,11 +34,6 @@ template <class T> inline const T &aimMin(const T &a, const T &b) { return b < a
 template <class T> inline const T &aimMax(const T &a, const T &b) { return a < b ? b : a; }
 
 // STAND-INS (GUESS 0.2) for members of retail classes that the recon headers keep as padding or unnamed. Requests in the report.
-struct AimC0af8 : public C0af8
-{
-   bool sub_40df28();                 // 0x40df28 (68 B: a flag of the object at Vehicle +0xaf8 and a compare with the vehicle's +0xbc)
-   bool sub_40df6c();                 // 0x40df6c (68 B: the twin)
-};
 // retail 0x4690b8 returns the vehicle'"'"'s ESNavMarker (esNavMarker_p.h, a private header that clashes with vehicle_p.h): a stand-in with what the reticle reads
 // (GUESS 0.2). ESNavMarker::sub_4885a8 is the real retail name (0x4885a8, esNavMarker.cpp); the class here only declares the call.
 struct AimNavMarker { char pad0[0xbc]; Point3F pos; char padc8[0x1f0 - 0xc8]; const char *name; };
@@ -242,7 +237,7 @@ bool HudMtrAimReticle::drawLead(GFXSurface *sfc, TS::Camera *cam, TS::PointArray
    if (!w)
       return false;
    Point3F aim;
-   if (static_cast<AimWeaponAim *>(w)->noProjectileFlag() && static_cast<AimC0af8 *>(&v->obj0af8)->sub_40df28())
+   if (static_cast<AimWeaponAim *>(w)->noProjectileFlag() && v->obj0af8.sub_40df28())
    {
       float t = 0;
       AimServer *srv = reinterpret_cast<AimServer *>(manager->findObject(0x800));
@@ -421,7 +416,7 @@ void HudMtrAimReticle::drawMarkers(GFXSurface *sfc, TS::Camera *cam, Point3F *wo
 void HudMtrAimReticle::drawContacts(GFXSurface *sfc, TS::Camera *cam)
 {
    Vehicle *v = vehicle();
-   bool on = static_cast<AimC0af8 *>(&v->obj0af8)->sub_40df6c() && static_cast<AimVehicle *>(v)->getFlag9b9();
+   bool on = v->obj0af8.sub_40df6c() && static_cast<AimVehicle *>(v)->getFlag9b9();
    if (!on)
       return;
    Point3F self = cam->getTCW().p;     // (retail: the world position of the camera, +0x98..)

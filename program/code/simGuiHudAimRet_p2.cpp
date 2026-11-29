@@ -27,11 +27,6 @@ extern bool aimReset;
 template <class T> inline const T &aimMin(const T &a, const T &b) { return b < a ? b : a; }
 
 // STAND-INS (GUESS 0.2) for members of retail classes that the recon headers keep as padding or unnamed. Requests in the report.
-struct AimC0af8 : public C0af8
-{
-   bool sub_40df28();                 // 0x40df28 (68 B: a flag of the object at Vehicle +0xaf8 and a compare with the vehicle's +0xbc)
-   bool sub_40df6c();                 // 0x40df6c (68 B: the twin)
-};
 struct AimPing { char pad0[0x10]; int val10; };                   // the object +0x6c of the server manager (id 0x800), +0x10 a time in ms
 struct AimServer { char pad0[0x6c]; AimPing *ping; char pad70[0x9bc - 0x70]; int base9bc; };   // id 0x800 object: +0x6c, +0x9bc
 struct AimWeaponAim : public Weapon

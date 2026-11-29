@@ -291,9 +291,9 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
             sub_46d208(0x15);
          SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
       }
-      else if (flag3a0 == 0 && ((SysStatus24 *)&obj374)->ok())
+      else if (obj374.failAnnounced == 0 && ((SysStatus24 *)&obj374)->ok())
       {
-         flag3a0 = 1;
+         obj374.failAnnounced = 1;
          SimMessageEvent::post(this, manager->getCurrentTime() + 3.0f, 0x15);
       }
    }

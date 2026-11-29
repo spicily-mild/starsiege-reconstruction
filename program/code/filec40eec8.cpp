@@ -3,7 +3,8 @@
 // Vehicle +0xae4 (C0ae4 of vehicle_p.h), a damage routine (0x40eedc: builds a SimDamageEvent of type 6 and applies it through the damage list), setData
 // 0x40f000 (C0ae4::sub_40f000, component-type case 0x1000 of initComponentState) and the static pair 0x40f12c/0x40f13c (the Vector of records at
 // BSS 0x71e034). No _DATA (float constants in code). Same shape as the sibling files vehsys40da9c / vehsys40ded8 / vehsys40e1bc.
-// Layout in filec40eec8_p.h (overlay C0ae4Mem). All names GUESSES.
+// Layout in filec40eec8_p.h (overlay C0ae4Mem: vehicle_p.h RepairModState cannot be included beside esDamage.h); its record is mountable_p.h
+// RepairModDefinition (was AeRec), `def` the Damage::Component of esDamage.h (was AeDef: f1c = health). All names GUESSES.
 #include <esDamage.h>
 #include <simDamageEv.h>
 #include "filec40eec8_p.h"
@@ -27,8 +28,8 @@ int C0ae4Mem::sub_40eedc(ESDamage *dm, SimObject *target, float dt, bool *change
    if (rec == 0 || !flag || def == 0)
       return 0;
    unsigned before = dm->computeStates();
-   float amount = rec->f0b4 * dt * def->f1c * scale;
-   if (amount > def->f1c)
+   float amount = rec->f0b4 * dt * def->health * scale;
+   if (amount > def->health)
       return 0;
    SimDamageEvent ev;
    ev.damageType = 6;
@@ -37,7 +38,7 @@ int C0ae4Mem::sub_40eedc(ESDamage *dm, SimObject *target, float dt, bool *change
    damageLastRepairRest = 0.0f;
    target->processEvent(&ev);
    float left = amount - damageLastRepairRest;
-   dm->damage((Damage::Component *) def, 0, left, 0, 1);
+   dm->damage(def, 0, left, 0, 1);
    *changed = dm->computeStates() != before;
    return 0;
 }

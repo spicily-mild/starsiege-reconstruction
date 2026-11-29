@@ -48,12 +48,14 @@ struct BoosterDefinition : MountableDefinition   // 0xc4 B (new 0xc4 in 0x40dc44
    float resource;                       // +0xc0 (passed to the registry add)
 };
 typedef char BoosterDefinition_size_check[sizeof(BoosterDefinition) == 0xc4 ? 1 : -1];
+BoosterDefinition *findBoosterDefinition(int id);            // 0x40dc44 (GUESS 0.2: lookup, else create and append; was findToggleRec)
 
 struct ComputerDefinition : MountableDefinition  // 0xcc B (new 0xcc in 0x40e0f8; was C0Rec / TeamRec; component type 0x20)
 {
    float f0b4, f0b8, f0bc, f0c0, f0c4, f0c8;   // +0xb4..+0xc8 (the four tests 0x40dee4/df28/df6c/dfb0 read 0xc8 0xbc 0xc0 0xc4)
 };
 typedef char ComputerDefinition_size_check[sizeof(ComputerDefinition) == 0xcc ? 1 : -1];
+ComputerDefinition *findComputerDefinition(int id);          // 0x40e0f8 (GUESS 0.2: lookup, else create and append; was findC0Rec)
 
 struct CapacitorDefinition : MountableDefinition // 0xc0 B (new 0xc0 in 0x40e420; was PartRec; component types 0x8000 / 0x100000)
 {
@@ -62,6 +64,7 @@ struct CapacitorDefinition : MountableDefinition // 0xc0 B (new 0xc0 in 0x40e420
    float f0bc;                           // +0xbc (the overload chance threshold)
 };
 typedef char CapacitorDefinition_size_check[sizeof(CapacitorDefinition) == 0xc0 ? 1 : -1];
+CapacitorDefinition *findCapacitorDefinition(int id);        // 0x40e420 (GUESS 0.2: lookup, else create and append; was findPartRec)
 
 // ECM (Vehicle +0x3e4, ProbeA) and thermal diffuser (+0x3fc, ToggledSystem): two classes of one shape in 1.004 (204 B each)
 struct ECMDefinition : MountableDefinition       // 0xc4 B (new 0xc4 in 0x40e8e4; was ProbeData, vehicle_p.h, and EcmRecord, ecmthermal_p.h)
@@ -87,6 +90,38 @@ struct RepairModDefinition : MountableDefinition // 0xbc B (new 0xbc in 0x40f0a0
    float f0b8;                           // +0xb8 (passed to the registry add)
 };
 typedef char RepairModDefinition_size_check[sizeof(RepairModDefinition) == 0xbc ? 1 : -1];
+RepairModDefinition *findRepairModDefinition(int id);        // 0x40f0a0 (GUESS 0.2: lookup, else create and append; was findAeRec)
+
+// Cloak (Vehicle +0x3ac, CloakState) and engine (+0x374, EngineState): from the overlays CloakRec / EngineRec of the run vehsys40f644
+// (vehsys40f644_p.h, removed by headers109 2026-11-29). sources.py CloakDefinition / EngineDefinition / ReactorDefinition: only the 1.004 RTTI
+// names and the definition ctors (newCloak 0x411868, newEngine 0x411c9c, newReactor 0x551e64 in 1.004); no Tribes, fork or debug-build class.
+struct CloakDefinition : MountableDefinition     // 0xc8 B (new 0xc8 in 0x40fa04; 1.004 208 - 8; was CloakRec; component type 0x40)
+{
+   float f0b4;                           // +0xb4 (0x40f84c: the mass above which the range grows)
+   float f0b8;                           // +0xb8
+   float f0bc;                           // +0xbc (setData: 100 / it, or 1e8, into CloakState +0x28)
+   float f0c0;                           // +0xc0 (tick: the limit the power ratio is tested against)
+   float f0c4;                           // +0xc4 (setData: 100 / it, or 1e8, into CloakState +0x2c)
+};
+typedef char CloakDefinition_size_check[sizeof(CloakDefinition) == 0xc8 ? 1 : -1];
+CloakDefinition *findCloakDefinition(int id);                // 0x40fa04 (GUESS 0.2: lookup, else create and append; was findCloakRec)
+struct EngineDefinition : MountableDefinition    // 0xc0 B (new 0xc0 in 0x40fc84; was EngineRec; component type 4)
+{
+   float f0b4;                           // +0xb4 (0x40fb04: times the VehicleDef's +0x7c)
+   float f0b8;                           // +0xb8 (times +0x70 / +0x74, and the last value)
+   float f0bc;                           // +0xbc
+};
+typedef char EngineDefinition_size_check[sizeof(EngineDefinition) == 0xc0 ? 1 : -1];
+EngineDefinition *findEngineDefinition(int id);              // 0x40fc84 (GUESS 0.2: lookup, else create and append; was findEngineRec)
+// The record of the reactor object at Vehicle +0x9c8 (vehicle_p.h Obj9c8 = ShieldEffectList; its +0 `ref`): 1.004 ReactorDefinition 204 B - 8 = 0xc4
+// (GUESS 0.4 for the class: the only definition of that size whose fields the cloak's 0x40f84c (+0xb4) and vehicle_m.h Obj9c8Target (+0xc0) read)
+struct ReactorDefinition : MountableDefinition   // 0xc4 B
+{
+   float f0b4;                           // +0xb4 (0x40f84c: the base range, times 1.1)
+   float f0b8, f0bc;                     // +0xb8, +0xbc
+   float f0c0;                           // +0xc0 (vehicle_m.h Obj9c8Target::f0c0: the damage of the destruction blast)
+};
+typedef char ReactorDefinition_size_check[sizeof(ReactorDefinition) == 0xc4 ? 1 : -1];
 
 // The armor object at Vehicle +0xaa8 (8 B): vehicle_p.h C44 and esDamage.h DamageSink are this class (vehsys40d5: the Damage's sink is
 // the object at Vehicle +0xaa8, and DamageSink's `ready` was this record pointer). GUESS name ArmorState (0.3, after shieldState.h
