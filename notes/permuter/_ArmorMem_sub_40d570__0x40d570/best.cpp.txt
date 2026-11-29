@@ -1,0 +1,78 @@
+{
+   *changed = false;
+   if (!fillOn && !shiftOn)
+      return false;
+   float secondAmount = -1.0f;
+   EsdAccess *d = (EsdAccess *)dm;
+   float bestAmount = 1e11f;
+   float lowAmount = 1e11f;
+   float maxRoom = -1e11f;
+   Damage::Component *second = 0, *lowPart = 0;
+   Damage::Component *best = 0;
+   int i;
+   for (i = 0; i < d->mainList().size(); i++)
+   {
+      Damage::Component *c = d->mainList()[i];
+      if (c->destroyed)
+         break;
+      if (c->primary == 0)
+         break;
+      if (c->primary->limit - c->primary->amount > maxRoom)
+      {
+         bestAmount = c->primary->amount;
+         maxRoom = c->primary->limit - c->primary->amount;
+         best = c;
+      }
+      else if (c->primary->amount < lowAmount)
+      {
+         if (lowPart && lowAmount > secondAmount)
+         {
+            secondAmount = lowAmount;
+            second = lowPart;
+         }
+         lowAmount = c->primary->amount;
+         lowPart = c;
+      }
+      else if (c->primary->amount > secondAmount)
+      {
+         secondAmount = c->primary->amount;
+         second = c;
+      }
+   }
+   if (best == 0)
+      return false;
+   bool did = false;
+   unsigned before = dm->computeStates();
+   float step;
+   if (fillOn)
+   {
+      step = rec->fillRate * dt;
+      if (best->primary->limit < bestAmount + step)
+         step = best->primary->limit - bestAmount;
+      bestAmount = step + bestAmount;
+      if (step > 0.001f)
+         dm->transfer(best, 0, -step);
+      did = step > 0.001f;
+      if (lowAmount < bestAmount)
+      {
+         bestAmount = lowAmount;
+         best = lowPart;
+      }
+   }
+   if (second != 0 && shiftOn)
+   {
+      step = rec->shiftRate * dt;
+      if (best->primary->limit < bestAmount + step)
+         step = best->primary->limit - bestAmount;
+      if ((second->primary->amount - best->primary->amount) * 0.5f < step)
+         step = (second->primary->amount - best->primary->amount) * 0.5f;
+      if (step > 0.001f)
+      {
+         dm->transfer(best, 0, -step);
+         dm->transfer(second, 0, step);
+         did = true;
+      }
+   }
+   *changed = before != dm->computeStates();
+   return did;
+}

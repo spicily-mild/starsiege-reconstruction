@@ -1,0 +1,9 @@
+start _ArmorMem_sub_40d570__0x40d570: exact False, same size False, -S 89.6%, raw 67.4%
+round 1: 86 candidates
+  better: swap_cmp  exact False same size False -S 90.0 raw 68.7
+  better: swap_cmp  exact False same size False -S 90.8 raw 68.7
+round 2: 252 candidates
+  better: swap_cmp+swap_decls  exact False same size False -S 91.3 raw 68.2
+round 3: 250 candidates
+  better: swap_cmp+swap_decls+swap_cmp  exact False same size False -S 91.7 raw 69.5
+best: swap_cmp+swap_decls+swap_cmp -> exact False same size False -S 91.7 raw 69.5 (start -S 89.6 raw 67.4); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_ArmorMem_sub_40d570__0x40d570/best.cpp.txt
