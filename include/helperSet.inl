@@ -6,7 +6,8 @@
 // Workaround (tables/workarounds.csv W-054): each copy is a partial file that includes this text inside its own namespace, so the 114
 // copies get distinct symbols. Included with no guard, inside a namespace; the includer has <timer.h> and
 // taggedClassESDestroyEvent_p.h (CamAxis, whose refresh 0x484010 the axis get calls).
-// Order: retail has two orders (90 files A..., 24 files with the axis pair first): define HELPERSET_AXIS_FIRST for the second.
+// Order: retail has two orders (90 files A..., 24 files with the axis pair first): define HELPERSET_AXIS_FIRST for the second,
+// and HELPERSET_NO_AXIS as well when the file defines the pair itself under its callers' names.
 // Names: all GUESSES 0.1 (the classes are unknown; only the axis pair (CamAxis clear/get) and RunTimer (vehicle_p.h) have a model).
 // Spellings found by try_func.py (2026-11-28): the two pointer probes need `if (p) return p->v; return 0.0f;` (a local, or ?:, loads
 // the pointer into eax, retail into edx); RunTimer::getElapsed returns 1e31 when never started (double at the end of the copy).
@@ -27,8 +28,10 @@ float HsProbe154::value() { if (p) return p->v; return 0.0f; }
 void HsAxis::clear() { value = 0; }
 float HsAxis::get() { ((CamAxis *) this)->refresh(); return value; }
 #else
+#ifndef HELPERSET_NO_AXIS   // the includer defines the axis pair under the names its callers use (helperSet_430bd0.cpp)
 void HsAxis::clear() { value = 0; }
 float HsAxis::get() { ((CamAxis *) this)->refresh(); return value; }
+#endif
 float HsProbe154::value() { if (p) return p->v; return 0.0f; }
 #endif
 bool HsArmed1::test() { return on && p->v > 0.0f; }

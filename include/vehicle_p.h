@@ -441,7 +441,7 @@ struct Ref424 { Rec424 *p; bool ok() { if (p == 0 || p->f14 == 0) return false; 
 struct Obj1Sink : public SimObject { void sub_58b2f8(class Vehicle *v, int val); };   // veh6: +0xafc is a pointer (still 0xc bytes)   // 0x40e084 (veh4 GUESS 0.1)
 struct C04 { char pad[0xc]; void sub_466c84(int a, int b); };   // 0x466c84 (veh4 GUESS 0.1)
 struct C10 { char pad[0x10]; void sub_466dc8(int a, int b); };   // 0x466dc8 (veh4 GUESS 0.1)
-struct C44 { char pad[8]; void sub_40d954(int id); float sub_466f1c(); /* 0x466f1c (veh9 GUESS 0.2: a float of the record the object refers to, 0 when none) */ };   // 0x40d954 (veh4 GUESS 0.1)
+struct C44 { struct { char pad[0x154]; float v; } *rec; char pad4[4]; /* +0 rec (ctor 0x40d560 zeroes +0, then bytes +4 +5; 0x466f1c reads rec->+0x154) */ void sub_40d954(int id); float sub_466f1c(); /* 0x466f1c (veh9 GUESS 0.2: a float of the record the object refers to, 0 when none) */ };   // 0x40d954 (veh4 GUESS 0.1)
 struct PartBC { char pad[0x10]; void sub_40e37c(int a, int b, Obj9c8 *o); bool sub_40e204(float *f, Vehicle *v, float val, bool server); };   // 0x40e204 (veh3 GUESS 0.2)
 typedef PartBC C4c;   // C4c and PartBC are one class (veh9; TWO-NAMES fix 2026-11-22: retail has one name for 0x40e204)
 // was struct Part60 (0x5c B, with C44 o44 at +0x44 and C4c o4c at +0x4c) = class Sensor (0x44 B, retail RTTI; sensor.h) followed by

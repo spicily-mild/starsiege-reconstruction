@@ -5,7 +5,10 @@
 #include "simCameraEasy_p.h"
 #include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 
-static inline float axisOut(CamAxis *a) { return a->get() * a->scale; }   // inline in the 1999 source (GUESS)
+// The call goes to this file's own copy of the axis get, 0x408800 in the header helper set 0x4087f8 (helperSet_4087f8.cpp): in 1999
+// both it and 0x4839ec were probably CamAxis::get, a header inline; the copies need distinct names here (workaround W-054, 2026-11-28).
+namespace hs4087f8 { struct HsAxis { char pad[0x44]; float value; void clear(); float get(); }; }
+static inline float axisOut(CamAxis *a) { return ((hs4087f8::HsAxis *) a)->get() * a->scale; }   // inline in the 1999 source (GUESS)
 
 // 0x409430 (GUESS name 0.3): the six axis values (times their gains) become the speeds (the orbit's updateAxes does three of these)
 void SimCameraEasy::updateSpeeds()
