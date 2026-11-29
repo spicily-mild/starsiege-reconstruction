@@ -5816,3 +5816,15 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (chatHelpers_<addr>.cpp: DatPlugin, Net::PacketStreamClient, ShieldState, GWWindow, HudDlgChat, ChatPlugin, SaveGame, SSIRCClient; the
   file names are placeholders). check_state --full ALL CHECKS PASSED, 896 files. Names GUESSES 0.1. The DatPlugin and GWWindow groups start
   at B: their Delayed copy (e.g. 0x419934) lies inside a larger table row. Each class run now finds its trio already swapped.
+- 2026-11-28 (103rd): **lab answers** R-054 to R-059 taken in (R-055, R-057, R-059 closed; R-056 (a)(b) recorded, (c) open). R-054 answered from
+  drawContacts 0x51ca50: `$Gui::DebugAI` only lifts the 250 m limit (float 0x51d424) on HUD contact name labels, so the lab's 150 m runs could not
+  differ (SCRIPT_FACTS §24; recon draft simGuiHudAimRet.cpp:420 said the same). **Header helper set:** `scripts/helper_sets.py` finds 114 copies of one
+  10-function set (A `p ? p->+0x154 : 0`, CamAxis clear/get, two pairs D `on && p14->+0x1c > 0` / E `p10 ? p10->+0xc0 : 0`, RunTimer ctor/reset/
+  getElapsed; 244 B, two orders 90/24) at the head of Starsiege-only files, plus 2 "A D E" chains and 9 lone A. Nearly never called (28 calls to the
+  axis get, all from the same file). RunTimer::getElapsed returns 1e31 when never started. Spellings by try_func.py: the pointer probes need
+  `if (p) return p->v; return 0.0f;` (a local or ?: puts the pointer in eax, retail edx). Unexplained: bcc32 5.02 emits no unreferenced inline
+  (tested: inline member, static function, -vi-, -v, a precompiled header -H whose creating file uses them): a 1999 build form we do not know.
+  Workaround W-054: `recon/include/helperSet.inl` included inside a namespace per copy, `scripts/helper_set_files.py --apply` writes
+  helperSet_<addr>.cpp. Pilot 2 sets (898 files, PASS); all: trap 17 dropped helperSet_50368c (both neighbours recon files), and swapped files call
+  the copies of 4087f8/430bd0/466f1c by their own names (unresolved externals): 4 parked. check_state --full ALL CHECKS PASSED, 1005 files,
+  61.850% (from 60.891%, +26,596 B).
