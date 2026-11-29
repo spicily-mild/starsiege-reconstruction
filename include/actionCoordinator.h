@@ -215,6 +215,9 @@ public:
 
    ActionCoordinator();
    static ActionCoordinator *find(SimManager *manager);               // 0x45920c
+   int getFadeTarget() { return fadeTarget; }  // name a guess (0.3): retail FadeEvent::unpack 0x45adb4 copies find()'s result into edi
+                                                // before reading +0x4c, the copy bcc32 makes of an inline function's this (a plain
+                                                // coordinator->fadeTarget leaves it out; work/fev variants 2026-11-29)
    bool onAdd();                                                      // slot 13, 0x4592a0
    void onDeleteNotify(SimObject *object);                            // slot 18, 0x4592e0
    void clearRespawn();                                               // 0x4592f4 (GUESS name 0.2)

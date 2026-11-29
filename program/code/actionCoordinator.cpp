@@ -780,8 +780,7 @@ void FadeEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 // 0x45adb4
 void FadeEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   ActionCoordinator *coordinator = ActionCoordinator::find(manager);
-   target = coordinator->fadeTarget;
+   target = ActionCoordinator::find(manager)->getFadeTarget();   // the inline accessor: retail's mov edi,eax (actionCoordinator.h)
    fade.mode = bs->readInt(2);
    bs->read(&fade.color.x);
    bs->read(&fade.color.y);
