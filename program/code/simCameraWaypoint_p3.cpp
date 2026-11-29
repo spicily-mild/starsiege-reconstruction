@@ -17,6 +17,7 @@
 #include <grdFile.h>
 #include "simCameraSpline_p.h"
 #include "console.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 #include <string.h>
 #include <m_mul.h>
 
@@ -38,7 +39,7 @@ bool SimCameraSpline::onSimCameraQuery(SimCameraQuery *query)
    orientationMatrix(rot, pos, query->cameraInfo.tmat);
    query->cameraInfo.tmat.flags |= RMat3F::Matrix_HasRotation | RMat3F::Matrix_HasTranslation;
    query->cameraInfo.tmat.normalize();
-   cameraFill(sceneOf(manager), (float *)&query->cameraInfo.projectionType);
+   ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
    SimObject *fx = manager->findObject(0x15);
    if (fx)
    {

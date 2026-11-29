@@ -348,17 +348,8 @@ struct TankTreads
 
 // Tank layout from retail: reset (0x42ea8c) zeroes 0xb34 (0x34 B), 0xb68 (0x54 B), 0xbec (0x40 B), 0xc2c (0x10 B), 0xc3c (0x18 B),
 // 0xc54 (0x24 B), 0xcb8 (0x38 B) with memset calls; the members inside are named from the functions that use them (GUESSES 0.2-0.3).
-namespace SimGui
-{
-// Retail RTTI: SimGui::HudManager 0x288 B (type descriptor 0x4309e0, in the Tank file), base SimObject. A stub: only the two members Tank calls.
-class HudManager : public SimObject
-{
-public:
-   char   pad4c[0x288 - 0x4c];
-   void   setVehicle(Vehicle *v);        // 0x509640 (GUESS 0.2)
-   void   show(int panel);               // 0x5098ac (GUESS 0.2: switches one HUD panel on)
-};
-}
+#include "hudManager_p.h"   // SimGui::HudManager (W-052, 2026-11-29: was a stub here, `class HudManager : public SimObject { pad4c[0x288 - 0x4c];
+                            // setVehicle 0x509640; show 0x5098ac; }`, which clashed with the real class once tank_p1.cpp includes actionCoordinator.h)
 // The event that puts a weapon on a mount (type 0x44a; retail RTTI: WeaponArrayMountEvent 40 B, base SimEvent; see Weapon.h). Its inline
 // constructor (the three vtable stores and the SimEvent defaults) is expanded in Tank::processEvent in retail, so the class is declared here.
 // retail 1.000 (vtable 0x6b90e8, 2026-11-22): the class overrides getClass, read, write, pack and unpack (the functions are in the

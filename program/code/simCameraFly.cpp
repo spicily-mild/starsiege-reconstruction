@@ -20,6 +20,7 @@
 #include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 #include <string.h>
 #include "simAction.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 #include <math.h>
 
 // GUESS: an inline of the 1999 source (the retail code compares through a bool temp and copies the argument)
@@ -161,7 +162,7 @@ bool SimCameraFly::onSimCameraQuery(SimCameraQuery *query)
    query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
    query->cameraInfo.tmat = transform;
    query->cameraInfo.tmat.normalize();
-   cameraFill(sceneOf(manager), (float *)&query->cameraInfo.projectionType);
+   ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
    SimManager *m = manager;
    SimObject *fx = m->findObject(0x15);
    if (fx)

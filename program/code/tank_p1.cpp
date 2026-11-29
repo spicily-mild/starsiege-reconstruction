@@ -26,6 +26,7 @@
 // Not swappable now: processEvent is identical after normalisation but its dynamic_cast<SimGui::HudManager*> and the inline constructor of
 // WeaponArrayMountEvent reference descriptors the delinker finds twice in retail (@$xt$9SimObject, @$bdele$qpv): needs communal pins.
 #include "tank_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 #include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include <string.h>
 #include "simAction.h"   // SimActionHandler::push/pop 0x58b24c/0x58b2f8
@@ -700,9 +701,7 @@ bool Tank::processQuery(SimQuery *q)
    return true;
 }
 
-struct SceneState { char pad[0x88]; int unk88; };
-extern SceneState *sceneOf(SimManager *m);                   // 0x45920c (GUESS 0.2)
-extern void cameraFill(SceneState *scene, float *unk04);           // 0x45aabc (GUESS 0.2)
+// W-052 (2026-11-29): ActionCoordinator::find 0x45920c, getFade(SimCameraInfo *) 0x45aabc, cameraState +0x88 (were SceneState/sceneOf/cameraFill)
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
 extern float worldFarPlane;                                  // 0x6eaa10 (GUESS 0.2)
 
@@ -717,7 +716,7 @@ bool Tank::onSimCameraQuery(SimCameraQuery *q)
    q->cameraInfo.nearPlane = controlled ? 0.4f : 1.0f;
    q->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
    q->cameraInfo.tmat = xform2;
-   cameraFill(sceneOf(manager), (float *)&q->cameraInfo.projectionType);
+   ActionCoordinator::find(manager)->getFade(&q->cameraInfo);
    SimObject *fx = manager->findObject(0x15);
    if (fx)
    {
@@ -742,7 +741,7 @@ void Tank::loadSoundAnimEvents()
       ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
-      sceneOf(manager)->unk88 = 0;
+      ActionCoordinator::find(manager)->cameraState = 0;
 }
 
 // 0x4308fc (processQuery case 0x401): bring the vehicle up to date, then the base answers

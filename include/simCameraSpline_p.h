@@ -51,12 +51,8 @@ public:
 
 // was: extern void soundAnimRegister(SimObject *snd, SimObject *owner, SimActionMap *sae);     // 0x58b24c (GUESS 0.2, as in herc_p1.cpp)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 // was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
-#ifndef SCENESTATE_DECLARED                // one stand-in, also in simCameraOrbit.h (each guards it; W-049: it is ActionCoordinator, see there)
-#define SCENESTATE_DECLARED
-struct SceneState { char pad[0x88]; int unk88; };
-#endif
-extern SceneState *sceneOf(SimManager *m);                          // 0x45920c (GUESS 0.2)
-extern void cameraFill(SceneState *scene, float *unk04);            // 0x45aabc (GUESS 0.2)
+// was: struct SceneState { pad[0x88]; int unk88; }, SceneState *sceneOf(SimManager *) 0x45920c, void cameraFill(SceneState *, float *) 0x45aabc:
+// ActionCoordinator::find, cameraState +0x88 and getFade(SimCameraInfo *) (actionCoordinator.h; the camera .cpp files include it). W-052, 2026-11-29.
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
 extern float worldFarPlane;                                         // 0x6eaa10 (GUESS 0.2)
 

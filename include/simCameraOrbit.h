@@ -98,14 +98,8 @@ class Vehicle;
 // streamMode +0x9e8), isServer +0x54, controlObject +0x68, recordingOk +0x81; it now holds isPlayback/isRecording); sources.py findClient:
 // PlayerManager.h (PlayerManager::PlayerRep, name +4). The camera files that use them include playerPacketStream_p.h / PlayerManager.h.
 class PlayerPacketStreamClient;
-#ifndef SCENESTATE_DECLARED                // one stand-in, also in simCameraSpline_p.h (each guards it; W-049: the headers are now included together)
-#define SCENESTATE_DECLARED
-// sources.py SceneState: recon only (this, simCameraSpline_p.h, herc_p1/tank_p1.cpp). It is ActionCoordinator (0x45920c = ActionCoordinator::find,
-// +0x88 cameraState, 0x45aabc = getFade, declared there with a second argument the cameras do not pass): not replaced here (W-049 note).
-struct SceneState { char pad[0x88]; int unk88; };
-#endif
-extern SceneState *sceneOf(SimManager *m);                          // 0x45920c (GUESS 0.2, as simCameraSpline_p.h)
-extern void cameraFill(SceneState *scene, float *unk04);            // 0x45aabc (GUESS 0.2)
+// was: struct SceneState { pad[0x88]; int unk88; }, SceneState *sceneOf(SimManager *) 0x45920c, void cameraFill(SceneState *, float *) 0x45aabc:
+// ActionCoordinator::find, cameraState +0x88 and getFade(SimCameraInfo *) (actionCoordinator.h; the camera .cpp files include it). W-052, 2026-11-29.
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
 extern float worldFarPlane;                                         // 0x6eaa10 (GUESS 0.2)
 // the answer of the object query 0x494 (a shape-instance query: the target hands out its shape): type, a flag byte at +8, two ints, the result at +0x18

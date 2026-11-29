@@ -59,7 +59,8 @@ float packetTickSeconds = 0.01f;        // 0x6b7328 (GUESS name 0.2: sub_41ab00 
 extern bool gPlayingDebrief;                        // 0x74d85c (onRemove picks the message of the shell by it)
 struct ShellState { char pad[0x30]; bool flag30; };
 extern ShellState *gShellState;                     // 0x74c2fc
-struct ClientScene { char pad[0x4c]; int count4c; };   // what 0x45920c returns (vehicle_p.h calls it ShakeObj; its +0x4c counter is incremented by onAdd)
+// was: struct ClientScene { char pad[0x4c]; int count4c; } (what 0x45920c returns): ActionCoordinator::find, +0x4c fadeTarget (W-052, 2026-11-29)
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 
 // 0x41a498 as the Vehicle files call it (their header calls the stream client a RecordHost): the stream of the recording, after the id byte of the object
 // kind (the player's vehicle 4, a camera 5-8), or 0 when the object is none of the five
@@ -224,7 +225,7 @@ bool PlayerPacketStreamClient::onAdd()
    if (!isServer)
    {
       addToSet(0xc);
-      ((ClientScene *)sub_45920c(manager))->count4c++;
+      ActionCoordinator::find(manager)->fadeTarget++;
    }
    if (!getId())
       manager->assignId(this);

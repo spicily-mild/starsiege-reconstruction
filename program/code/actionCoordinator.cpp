@@ -710,7 +710,7 @@ void ActionCoordinator::deleteCameras()
 }
 
 // 0x45aabc (GUESS name 0.2; the six camera classes call it every frame): the fade value for the camera's render target
-void ActionCoordinator::getFade(FadeTarget *target, int unused)
+void ActionCoordinator::getFade(SimCameraInfo *info)
 {
    if (fade.mode)
    {
@@ -726,10 +726,8 @@ void ActionCoordinator::getFade(FadeTarget *target, int unused)
          f = 1.0f - f;
       else
          f = f * f * f;
-      target->alpha = f;
-      target->color[0] = fade.color.x;
-      target->color[1] = fade.color.y;
-      target->color[2] = fade.color.z;
+      info->alphaBlend = f;
+      (Point3F &) info->alphaColor = fade.color;
       if (fade.mode == 1 && fade.start + fade.duration <= manager->getCurrentTime())
          fade.mode = 0;
    }

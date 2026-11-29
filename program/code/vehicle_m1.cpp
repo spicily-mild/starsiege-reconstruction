@@ -272,11 +272,11 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
             SimMessageEvent::post(this, manager->getCurrentTime() + 2.5f, 8);
          else if (isFlagged())
          {
-            ShakeObj *sh = sub_45920c(manager);
-            sh->v54 = Point3F(0.3f, 0.0f, 0.01f);
-            sh->mode50 = 2;
-            sh->f64 = 2.5f;
-            sh->f60 = 0;
+            ActionCoordinator *sh = ActionCoordinator::find(manager);   // W-052: was ShakeObj *sh = sub_45920c(manager) (mode50 v54 f60 f64 = fade)
+            sh->fade.color = Point3F(0.3f, 0.0f, 0.01f);
+            sh->fade.mode = 2;
+            sh->fade.duration = 2.5f;
+            sh->fade.start = 0;
             SimMessageEvent::post(this, manager->getCurrentTime() + 2.5f, 8);
          }
          break;

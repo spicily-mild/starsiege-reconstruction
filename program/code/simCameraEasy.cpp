@@ -17,6 +17,7 @@
 #include <grdBlock.h>
 #include <grdFile.h>
 #include "simCameraEasy_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 #include "simCameraEvents_p.h"         // SimCameraEasyEvent (W-049)
 #include "playerPacketStream_p.h"      // PlayerPacketStreamClient (W-049: was a stand-in in simCameraOrbit.h)
 #include "simGuiTSCtrl.h"
@@ -477,7 +478,7 @@ bool SimCameraEasy::onSimCameraQuery(SimCameraQuery *query)
    query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
    query->cameraInfo.tmat = tmat;
    query->cameraInfo.tmat.flags |= 3;
-   cameraFill(sceneOf(manager), (float *)&query->cameraInfo.projectionType);
+   ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
    SimObject *fx = manager->findObject(0x15);
    if (fx)
       listenerSet(fx, &query->cameraInfo.tmat, &vel);

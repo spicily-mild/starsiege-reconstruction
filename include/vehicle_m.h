@@ -13,8 +13,8 @@ void sub_46704c(SimManager *m, int client, int tag, const char *text, int msg); 
 struct Obj9c8Target { char pad[0xc0]; float f0c0; };   // what Obj9c8::ref points to (veh6 GUESS 0.2: a float at +0xc0, the damage of the destruction blast)
 extern int ssDamageTable;                                                              // 0x6b9cc0 (as staticShape_p.h)
 void ssRadiusDamage(const Point3F *pos, const Point3F &dir, int table, float r2, float r1, SimDamageEvent *ev, int src, SimManager *m);   // 0x44bec8 (as staticShape_p.h)
-struct ShakeObj { char pad00[0x50]; int mode50; Point3F v54; float f60; float f64; };   // what 0x45920c returns (veh6 GUESS 0.1: a camera/effect state object: +0x50 mode, +0x54 a vector, +0x60/+0x64 floats)
-ShakeObj *sub_45920c(SimManager *m);              // 0x45920c (veh6 GUESS 0.1)
+// was: struct ShakeObj { char pad00[0x50]; int mode50; Point3F v54; float f60; float f64; } and ShakeObj *sub_45920c(SimManager *m): 0x45920c is
+// ActionCoordinator::find and the four members its FadeState (mode, color, start, duration; actionCoordinator.h). W-052, 2026-11-29.
 void sub_40741c(SimManager *m, int controlType, int tgt);   // 0x40741c (veh6 GUESS 0.1)
 // typed views of the status references inside the embedded objects at Vehicle +0x9c8 (+0x20) and +0x374 (+0x24): retail calls an inline member on the sub-object (veh6 GUESS 0.2)
 struct SysStatus20 { char pad00[0x20]; Sub04 *rec; bool ok() { bool r; if (rec != 0 && rec->f20 == 0) r = false; else r = true; return r; } };

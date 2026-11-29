@@ -42,6 +42,7 @@
 #include "hudManager_p.h"
 #include "PlayerManager.h"
 #include "playerPacketStream_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 
 // inline in the 1999 source (GUESS): clears a vector through a reference (retail: lea + stores through the pointer)
 static inline void zero3(Point3F &p) { p.x = p.y = p.z = 0.0f; }
@@ -292,7 +293,7 @@ bool SimCameraOrbit::onSimCameraQuery(SimCameraQuery *query)
    query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
    query->cameraInfo.tmat = transform;
    SimManager *m = manager;
-   cameraFill(sceneOf(m), (float *)&query->cameraInfo.projectionType);
+   ActionCoordinator::find(m)->getFade(&query->cameraInfo);
    SimObject *fx = m->findObject(0x15);
    if (fx)
    {
@@ -446,7 +447,7 @@ void SimCameraOrbit::loadSae()
       SimManager *m = manager;
       ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
-   sceneOf(manager)->unk88 = 1;
+   ActionCoordinator::find(manager)->cameraState = 1;
 }
 
 // 0x406cc0 (GUESS name 0.2; the Vehicle/Tank/Herc files call it by this name, as a free function): follow a vehicle; without one (or a removed one) the first

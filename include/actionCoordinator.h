@@ -163,7 +163,7 @@ struct TargetView { char pad[0x314]; int ghostId; };                            
 #include "simCameraSpline_p.h"
 #include "playDelegate_p.h"          // SimGui::PlayDelegate (onEscape 0x53b518; was the stand-in `class PlayDelegate { void sub_53b518(); }` here)
 
-struct FadeTarget { char pad54[0x54]; float color[3]; float alpha; };   // what the cameras hand to getFade: colour at +0x54, alpha at +0x60 (GUESS 0.2)
+// was: struct FadeTarget { pad54[0x54]; float color[3]; float alpha; }: it is SimCameraInfo (simEv.h: alphaColor +0x54, alphaBlend +0x60; W-052)
 
 // six dwords that FadeEvent carries at +0x24 and the coordinator keeps at +0x50 (processEvent copies them as a block)
 struct FadeState
@@ -232,7 +232,7 @@ public:
    void popActionMap();                                               // 0x45a894 (GUESS name 0.3)
    void createCameras();                                              // 0x45a8e8 (GUESS name 0.4)
    void deleteCameras();                                              // 0x45aa5c (GUESS name 0.4)
-   void getFade(FadeTarget *target, int unused);                       // 0x45aabc (GUESS name 0.2; the cameras call it)
+   void getFade(SimCameraInfo *info);                                  // 0x45aabc (GUESS name 0.2; the cameras call it with &query->cameraInfo in edx; ecx unused: W-052)
    bool chatFlooded();                                                // 0x45abe8 (GUESS name 0.4)
    void onRemove();                                                   // slot 14, 0x45b61c
    ~ActionCoordinator();                                              // slot 7, 0x45b5d8

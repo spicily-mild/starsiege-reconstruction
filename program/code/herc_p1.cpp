@@ -23,6 +23,7 @@
 // byte ptr, ours with mov/test; the listener zero vector is built in other registers), the constructors (retail takes the address of an
 // empty-constructor member at +0xb6c; ours drops it), loadSoundAnimEvents 0x49c2e0 (98.8%: ours keeps `manager` in a register in the tail).
 #include "herc_p.h"
+#include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 #include <string.h>
 
 // 0x49aacc: the vehicle definition with this id (the global list, entries compared at +4); 0 when absent
@@ -310,9 +311,7 @@ bool Herc::processQuery(SimQuery *q)
    return false;
 }
 
-struct SceneState { char pad[0x88]; int unk88; };
-extern SceneState *sceneOf(SimManager *m);                   // 0x45920c (GUESS 0.2)
-extern void cameraFill(SceneState *scene, float *unk04);           // 0x45aabc (GUESS 0.2)
+// W-052 (2026-11-29): ActionCoordinator::find 0x45920c, getFade(SimCameraInfo *) 0x45aabc, cameraState +0x88 (were SceneState/sceneOf/cameraFill)
 extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
 extern float worldFarPlane;                                  // 0x6eaa10 (GUESS 0.2)
 
@@ -327,7 +326,7 @@ bool Herc::onSimCameraQuery(SimCameraQuery *q)
    q->cameraInfo.nearPlane = controlled ? 0.4f : 1.0f;
    q->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
    q->cameraInfo.tmat = xform2;
-   cameraFill(sceneOf(manager), (float *)&q->cameraInfo.projectionType);
+   ActionCoordinator::find(manager)->getFade(&q->cameraInfo);
    SimObject *fx = manager->findObject(0x15);
    if (fx)
    {
@@ -352,7 +351,7 @@ void Herc::loadSoundAnimEvents()
       ((SimActionHandler *)m->findObject(1))->push(this, (SimActionMap *)sae)   /* was soundAnimRegister */;
    }
    if (SimGame::get()->getManager(SimGame::SERVER) != manager)
-      sceneOf(manager)->unk88 = 0;
+      ActionCoordinator::find(manager)->cameraState = 0;
 }
 
 // 0x49c3d0 (processQuery case 0x401): bring the vehicle up to date, then the base answers
