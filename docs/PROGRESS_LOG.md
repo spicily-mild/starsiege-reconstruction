@@ -5852,3 +5852,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   The spelling stays open (no anonymous namespace or header static function in the Tribes headers). The 8 unstarted copies swapped as
   helperSet_<addr>.cpp (new inl switch HELPERSET_A, `helper_set_files.py --lone`; W-054 row): check_state --full ALL CHECKS PASSED,
   1016 files, 61.899% (+192 B).
+- 2026-11-29 (105th, cont.): **N-053** to scripting: its `extract_vol.py` is still the 2026-11-16 copy; the new one has been in `both/scripts/`
+  since N-050 (exported, exchange_check RESULT OK). **Cheap row TrainingMission/IRCChannel script names closed:** nothing to rename (no class
+  and no raw-offset use of either in recon/; the IRC dialog's channel->name/topic is the Tribes IRC client's struct). Instead `make_brief.py`
+  prints "Script field names" (retail registerData by offset for the class and its bases; checked: TrainingMission 10, IRCChannel 2, Pilot 74
+  rows, as in tables/script_fields_retail.csv). These script data classes have no vtable, so their brief needs START END.

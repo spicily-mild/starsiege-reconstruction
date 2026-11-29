@@ -16,7 +16,8 @@ Section "Game evidence" (2026-11-22): for the commands the range handles, the la
 1.000 sweep answers that are not usage/ran; measured that day: 24 handler commands have lab rows (120 rows), ESBasePlugin 16, HercPlugin 6.
 Section "Script evidence" (2026-11-20): rows of the scripting project's tables at retail addresses (tables/*_retail.csv from
 retail_tables.py) that fall in the range: console commands with usage text, script argument -> member offset, guessed names.
-Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
+Section "Script field names" (2026-11-29): retail registerData names by offset for the class and its bases (tables/script_fields_retail.csv);
+checked on TrainingMission (10 rows), IRCChannel (2), Pilot (74). Score: a lookup, not a classifier; on InputConfig::Plugin all 5 command cases sit inside the plugin's consoleCallback 0x40ca3c."""
 import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -56,6 +57,12 @@ o = ['# Brief: %s (retail %#x-%#x, %d functions, %d B; %d unstarted)' % (cls, lo
      'Reconstruction rules: CLAUDE.md; method: PROGRESS_LOG tenth session (E1); a partial file needs its data to end dword-aligned.',
      'Names below that are not `verified` are guesses: mark new names as guesses (confidence) in the recon comment.', '', '## RTTI']
 for r in me + subs: o.append('- %s: %s B, bases %s, vtables %s, type descriptor %s' % (r['name'], r['size'], r['bases'], r['vtables'], r['tpid']))
+_sfn = [cls] + [b.split('@')[0] for r in me for b in r['bases'].split(';') if b]
+_sf = [r for r in csv.DictReader(open(ROOT + '/tables/script_fields_retail.csv', newline='')) if r['class'] in _sfn] if os.path.exists(ROOT + '/tables/script_fields_retail.csv') else []
+if _sf:   # 2026-11-29: retail registers these names by offset (1999 field names: use them, not stand-ins; memory data-cs-field-names)
+    o += ['', '## Script field names (retail registerData, tables/script_fields_retail.csv: the 1999 names of these offsets)', '```']
+    o += ['%-16s +%-6s %-24s %s x%s' % (r['class'], r['offset'][2:], r['field'], r['type'], r['count']) for r in sorted(_sf, key=lambda r: (r['class'], int(r['offset'], 16)))]
+    o += ['```']
 o += ['', '## File extent (evidence from scripts/file_bounds.py: a lower-bound hint, not the file; decide the bounds before writing)', '```', fb.rstrip(), '```',
       'Functions between this brief\'s range and `may reach` (not decompiled here; `scripts/gfn.py data/ghidra_export_retail 0xADDR`):', '```']
 o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in margin] + ['```']
