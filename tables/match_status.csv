@@ -972,10 +972,10 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43ab60,,class:Flyer,8,matching,100.0,0,,integration-relink,0
 0x43ab68,,class:Flyer,64,unstarted,,0,,,0
 0x43aba8,,class:Flyer,640,unstarted,,0,,,0
-0x43ae28,,class:Flyer,424,unstarted,,0,,,0
-0x43afd0,Flyer::Vehicle_vfunc_71,class:Flyer,80,unstarted,,0,,,0
-0x43b020,,class:Flyer,8,unstarted,,0,,,0
-0x43b028,Flyer::SimMovement_vfunc_53,class:Flyer,88,unstarted,,0,,,0
+0x43ae28,,class:Flyer,424,matching,100.0,0,,integration-relink,0
+0x43afd0,Flyer::Vehicle_vfunc_71,class:Flyer,80,matching,100.0,0,,integration-relink,0
+0x43b020,,class:Flyer,8,matching,100.0,0,,integration-relink,0
+0x43b028,Flyer::SimMovement_vfunc_53,class:Flyer,88,matching,100.0,0,,integration-relink,0
 0x43b080,,class:Flyer,16,unstarted,,0,,,0
 0x43b090,,class:Flyer,24,unstarted,,0,,,0
 0x43b0a8,,class:Flyer,236,unstarted,,0,,,0

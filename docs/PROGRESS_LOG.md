@@ -5799,3 +5799,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `new` sites cover it), sibling ladder kept as a stop-rule tactic, Ski Racing RBDGFX.DLL exports only Vector<> instances and
   Phoenix_Assert. `kit_check.py` reads the hooks' commands before its "python" note (scripting's 2026-11-25 note; both cases tested);
   `AGENT_PLAN_SCRIPTING.md` §4: trace_names.csv frozen. Exchange check OK.
+- **2026-11-28 (101st, cont.): twin lead 0x43ae28 done: `flyer_p5b.cpp` swapped, 5 of 5 functions exact (583 B), 886 files, ALL CHECKS
+  PASSED.** Headers agent (9 requests): five Flyer overrides in flyer_p.h (recon 8a80463). Sonnet matcher: argument order of
+  buildDamageLookup fixed, Flyer's own damage-list static 0x71e4b4 (`flyerDamageLists`, guess 0.2) instead of Tank's (recon b6b19c3,
+  main 3489012). Lead re-checked: vtable entries in retail, relink. Open: the static into flyer_p.h; what rtti_classes.csv "vtables" holds.
