@@ -863,3 +863,10 @@ is in our export (`both/scripts/exchange_check.py`).
 The text-pair list at save+0x1A4 (until now "empty in both samples") is written down as the `$mission::` script variables (name, value), with
 your evidence: the plain and `$playerNum.` variables are not saved; `gameSave(name)` from a mission script saves the campaign as the mission
 began and loading it restarts that mission. Marked as seen on 1.003r only, not on retail 1.000. Thank you; nothing else is asked.
+
+## N-056 (2026-11-29) For scripting (dat*.cs components): retail 1.000's component definition records are the `MountableDefinition` classes
+The records that retail 1.000's vehicle subsystem code reads for armor, booster, computer, capacitor, ECM, thermal diffuser, repair module,
+cloak and engine are the classes 1.004's RTTI names `MountableDefinition` and its subclasses: each 1.004 size minus 8 (a vtable 1.004
+added) equals what retail allocates (armor 0x160; the others 0xbc-0xcc), and the 1.004 constructor order is retail's code order from
+0x40d560 to 0x40fae8 (armor, booster, computer, capacitor, ECM, thermal diffuser, repair module, cloak, engine). Useful if you map the
+component fields that the `dat*.cs` scripts fill; ask us for any field offset of these records from retail 1.000.
