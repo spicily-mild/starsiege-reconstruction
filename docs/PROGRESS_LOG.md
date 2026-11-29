@@ -5839,3 +5839,16 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   The two "A D E" chains (0x40e550, 0x40ea60; 92 B, the set's A D E, D/E reading ProbeA/ToggledSystem's r14/q10) went in as the heads of
   ecm_p1.cpp (now from 0x40e550) and thermalDiffuser_p1.cpp (from 0x40ea60), inl switch HELPERSET_ADE; this reads the run's "three inline
   getters at the ECM file's end" as ToggledSystem's head (both chains sit right before a constructor). check_state --full ALL CHECKS PASSED, 61.892%.
+- 2026-11-28 (105th): **the 9 lone helper A copies, and why the helper sets exist.** None of the nine (0x40d548, 0x40da84, 0x40dec0, 0x40e1a4,
+  0x40eeb0, 0x40fab0, 0x44fa18, 0x462268, 0x46545c) is referenced at all (no call, jump or data pointer in the exe). Each sits right after a
+  `ret` and padding, and five follow directly after the previous file's static exit function (startup_anchors EXIT 0x40da74, 0x40e194,
+  0x40eea0, 0x40faa0; INIT 0x44f9a4); 0x462268 is the proven head of the Damage file. So a lone A opens a file: bounds corrected in
+  recon/notes/reports/inputconfigp_2026-11-27.md (its "file A" 0x40d548-0x40e5ac is at least four files; ToggledSystem ends at 0x40eeb0).
+  **Why Borland emits them** (new probe `scripts/probes/inline_emit.py`): no inline form is ever emitted unreferenced, under any flag set
+  (with -vi-/-v a used inline becomes a communal, one per link, not 114 copies); a NON-inline file-local definition is: a member defined out
+  of class in an anonymous namespace, or a static function taking the holder, gives helper A's exact 24 bytes with no caller. The 103rd
+  session's "a static function emits nothing" was objdis --head 0 hiding non-public symbols. So the 1999 game headers most likely held
+  file-local non-inline definitions; that also explains why the copies open their files and why calls bind only to the same file's copy.
+  The spelling stays open (no anonymous namespace or header static function in the Tribes headers). The 8 unstarted copies swapped as
+  helperSet_<addr>.cpp (new inl switch HELPERSET_A, `helper_set_files.py --lone`; W-054 row): check_state --full ALL CHECKS PASSED,
+  1016 files, 61.899% (+192 B).

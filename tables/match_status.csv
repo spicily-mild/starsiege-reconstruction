@@ -288,13 +288,14 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40d464,,class:InputConfig::Plugin,48,matching,100.0,0,,integration-relink,0
 0x40d494,,class:InputConfig::Plugin,28,matching,100.0,0,,integration-relink,0
 0x40d4b0,,class:InputConfig::Plugin,152,matching,100.0,0,,integration-relink,0
-0x40d548,,class:InputConfig::Plugin,24,unstarted,,0,,,0
+0x40d548,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40d560,,class:InputConfig::Plugin,16,unstarted,,0,,,0
 0x40d570,,class:InputConfig::Plugin,636,unstarted,,0,,,0
 0x40d7ec,,class:InputConfig::Plugin,360,unstarted,,0,,,0
 0x40d954,,class:InputConfig::Plugin,272,unstarted,,0,,,0
 0x40da64,,class:InputConfig::Plugin,16,unstarted,,0,,,0
-0x40da74,,class:InputConfig::Plugin,40,unstarted,,0,,,0
+0x40da74,,class:InputConfig::Plugin,16,unstarted,,0,,,0
+0x40da84,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40da9c,,class:InputConfig::Plugin,48,unstarted,,0,,,0
 0x40dacc,,class:InputConfig::Plugin,44,unstarted,,0,,,0
 0x40daf8,,class:InputConfig::Plugin,52,unstarted,,0,,,0
@@ -308,7 +309,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40dd3c,,class:InputConfig::Plugin,156,unstarted,,0,,,0
 0x40ddd8,,class:InputConfig::Plugin,48,unstarted,,0,,,0
 0x40de08,,class:InputConfig::Plugin,28,unstarted,,0,,,0
-0x40de24,,class:InputConfig::Plugin,180,unstarted,,0,,,0
+0x40de24,,class:InputConfig::Plugin,156,unstarted,,0,,,0
+0x40dec0,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40ded8,,class:InputConfig::Plugin,12,unstarted,,0,,,0
 0x40dee4,,class:InputConfig::Plugin,68,unstarted,,0,,,0
 0x40df28,,class:InputConfig::Plugin,68,unstarted,,0,,,0
@@ -318,7 +320,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40e028,,class:InputConfig::Plugin,92,unstarted,,0,,,0
 0x40e084,,class:InputConfig::Plugin,256,unstarted,,0,,,0
 0x40e184,,class:InputConfig::Plugin,16,unstarted,,0,,,0
-0x40e194,,class:InputConfig::Plugin,40,unstarted,,0,,,0
+0x40e194,,class:InputConfig::Plugin,16,unstarted,,0,,,0
+0x40e1a4,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40e1bc,,class:InputConfig::Plugin,24,unstarted,,0,,,0
 0x40e1d4,,class:InputConfig::Plugin,48,unstarted,,0,,,0
 0x40e204,,class:InputConfig::Plugin,308,unstarted,,0,,,0
@@ -347,7 +350,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40eda8,,class:ToggledSystem,76,unstarted,,0,,,0
 0x40edf4,,class:ToggledSystem,140,unstarted,,0,,,0
 0x40ee80,,class:ToggledSystem,32,unstarted,,0,,,0
-0x40eea0,,class:ToggledSystem,40,unstarted,,0,,,0
+0x40eea0,,class:ToggledSystem,16,unstarted,,0,,,0
+0x40eeb0,,class:ToggledSystem,24,matching,100.0,0,,integration-relink,0
 0x40eec8,,class:ToggledSystem,20,unstarted,,0,,,0
 0x40eedc,,class:ToggledSystem,292,unstarted,,0,,,0
 0x40f000,,class:ToggledSystem,300,unstarted,,0,,,0
@@ -375,7 +379,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40f924,,class:Database+DatabasePlugin,224,unstarted,,0,,,0
 0x40fa04,,class:Database+DatabasePlugin,140,unstarted,,0,,,0
 0x40fa90,,class:Database+DatabasePlugin,16,unstarted,,0,,,0
-0x40faa0,,class:Database+DatabasePlugin,40,unstarted,,0,,,0
+0x40faa0,,class:Database+DatabasePlugin,16,unstarted,,0,,,0
+0x40fab0,,class:Database+DatabasePlugin,24,matching,100.0,0,,integration-relink,0
 0x40fac8,,class:Database+DatabasePlugin,32,unstarted,,0,,,0
 0x40fae8,,class:Database+DatabasePlugin,28,unstarted,,0,,,0
 0x40fb04,,class:Database+DatabasePlugin,260,unstarted,,0,,,0
@@ -1263,7 +1268,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x44f940,SmokePuff::processEvent,class:SmokePuff,76,unstarted,,0,,,0
 0x44f98c,SmokePuff::processQuery,class:SmokePuff,24,unstarted,,0,,,0
 0x44f9a4,,class:SmokePuff,16,unstarted,,0,,,0
-0x44f9b4,,class:SmokePuff,124,unstarted,,0,,,0
+0x44f9b4,,class:SmokePuff,100,unstarted,,0,,,0
+0x44fa18,,class:SmokePuff,24,matching,100.0,0,,integration-relink,0
 0x44fa30,,class:SmokePuff,28,unstarted,,0,,,0
 0x44fa4c,ShapeGroupRep::onAdd,class:ShapeGroupRep,56,unstarted,,0,,,0
 0x44fa84,ShapeGroupRep::processQuery,class:ShapeGroupRep,56,unstarted,,0,,,0
@@ -1657,7 +1663,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x464bac,,class:SSTimerSet::FullSet+Damage+ESDamage,152,unstarted,,0,,,0
 0x464c44,,class:ESShapeInstance,104,unstarted,,0,,,0
 0x464cac,,class:ESShapeInstance,1216,unstarted,,0,,,0
-0x46516c,,class:ESShapeInstance,776,unstarted,,0,,,0
+0x46516c,,class:ESShapeInstance,752,unstarted,,0,,,0
+0x46545c,,class:ESShapeInstance,24,matching,100.0,0,,integration-relink,0
 0x465474,,class:ShieldState,140,matching,100.0,0,,integration-relink,0
 0x465500,,class:ShieldState,72,matching,100.0,0,,integration-relink,0
 0x465548,,class:ShieldState,24,matching,100.0,0,,integration-relink,0

@@ -1027,3 +1027,11 @@ recon/program/code/helperSet_54f168.cpp 54f168
 recon/program/code/helperSet_551950.cpp 551950
 recon/program/code/helperSet_5527c4.cpp 5527c4
 recon/program/code/helperSet_55355c.cpp 55355c
+recon/program/code/helperSet_40d548.cpp 40d548
+recon/program/code/helperSet_40da84.cpp 40da84
+recon/program/code/helperSet_40dec0.cpp 40dec0
+recon/program/code/helperSet_40e1a4.cpp 40e1a4
+recon/program/code/helperSet_40eeb0.cpp 40eeb0
+recon/program/code/helperSet_40fab0.cpp 40fab0
+recon/program/code/helperSet_44fa18.cpp 44fa18
+recon/program/code/helperSet_46545c.cpp 46545c

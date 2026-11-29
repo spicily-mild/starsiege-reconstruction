@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-28, 104th: 1007 files, 61.892%: all four parked helper sets in (430bd0/466f1c carry their callers' header names, simCameraEasy_p2 calls hs4087f8's axis get, 50368c heads simGuiSquadController.cpp, the two A D E chains head ecm_p1/thermalDiffuser_p1; W-054); 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
+**State (2026-11-28, 105th: 1016 files, 61.899%: the 8 unstarted lone helper A copies in (HELPERSET_A); each lone A opens a file (5 follow a file-end EXIT anchor: inputconfigp bounds corrected); why: bcc32 never emits an unused inline, but does emit a non-inline file-local definition (probes/inline_emit.py, W-054). 104th: all parked helper sets in; 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1007 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 22:49, 1008 swapped files): PASS, identical outside .reloc
-- from source: 1008 files: 1715872 B = 61.85% of game code, 236023 B = 56.35% of game data from source
-- status table: functions: functional 68, lib 701, matching 9963, unstarted 4310
-- status table: BYTES matching: 1717056 of 2774280 reconstructable (61.892%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1015 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-28 23:20, 1016 swapped files): PASS, identical outside .reloc
+- from source: 1016 files: 1716064 B = 61.85% of game code, 236023 B = 56.35% of game data from source
+- status table: functions: functional 68, lib 701, matching 9971, unstarted 4309
+- status table: BYTES matching: 1717248 of 2774280 reconstructable (61.899%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 152 functions, 40948 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. Helper sets: the 9 lone A copies. Why Borland emits unreferenced copies is open (PROGRESS_LOG 2026-11-28). 2. Cheap: TrainingMission (10) and IRCChannel (2) script names (§4a first row; `scripts/member_rename.py` does the uses). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. Cheap: TrainingMission (10) and IRCChannel (2) script names (§4a first row; `scripts/member_rename.py` does the uses). 2. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. 3. The corrected 0x40d548-0x40eec8 bounds (inputconfigp report, Correction) for its next class run. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
