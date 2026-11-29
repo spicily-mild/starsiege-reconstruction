@@ -32,8 +32,18 @@ def main():
     for p in must: line(bool(shutil.which(p)), 'program ' + p, '' if shutil.which(p) else 'named in your instructions; ask the owner to install it')
     for p in nice: line(True if shutil.which(p) else None, 'program ' + p, '' if shutil.which(p) else 'optional; not installed')
     if me == 'scripting':
+        # read the hooks' commands first (scripting's note of 2026-11-25: the old note fired whenever "python" was not on PATH)
+        cmds = []
+        try:
+            for ent in (json.load(open('.claude/settings.json', encoding='utf-8')).get('hooks') or {}).values():
+                for m in ent or []:
+                    cmds += [h.get('command', '') for h in (m.get('hooks') or []) if isinstance(h, dict)]
+        except (OSError, ValueError, AttributeError): pass
+        import re
+        bare = [c for c in cmds if re.search(r'(^|[\s;&|"\'])python(\s|$)', c)]
         py = shutil.which('python')
-        line(True if py else None, 'command "python"', '' if py else 'your lint hook in .claude/settings.json calls "python": change it to "python3" (or to this interpreter: %s)' % sys.executable)
+        if bare: line(True if py else None, 'command "python" in a hook', '' if py else 'a hook in .claude/settings.json calls "python", which is not on PATH: change it to "python3" (or to this interpreter: %s)' % sys.executable)
+        else: line(True, 'hooks in .claude/settings.json', '%d command(s), none calls a bare "python"' % len(cmds))
     for f in files: line(os.path.exists(f), 'project file ' + f, '' if os.path.exists(f) else 'this folder does not look like the %s project: run the check in your project folder' % me)
     here = os.path.realpath('.')
     for other, mark in (('reconstruction', 'tools/check_state'), ('archive', 'scripts/wayback-recover.py'), ('scripting', 'scripts/cs_lint.py')):

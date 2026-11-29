@@ -113,6 +113,7 @@ SETS = [  # (for, path or glob, what)
  ('archive', 'scripts/probes/shape_anim_scan.py', 'N-016: lists the StaticShapes of a community .mis that end retail 1.000 at load (an animation duration of 0.0); needs mis_tool.py beside it'),
  ('archive', 'scripts/mis_tool.py', 'N-016: the .mis reader and builder (dump, build, check; 75 of 75 retail files byte for byte); shape_anim_scan.py reads with it'),
  ('archive', 'tables/persist_classes_retail.csv', 'N-016: persistent classes of retail 1.000 by tag or id (mis_tool.py reads it)'),
+ ('both', 'tables/siege_extender_addresses_check.csv', 'N-052: the Siege Extender config.json (matthew-rindel) held against retail 1.000: 21 of 21 agree; its 1.004 GetGameRoot is a getClass'),
  ('archive', 'scripts/lzh_encode.py', 'N-016: the LZH encoder mis_tool.py imports'),
  ('archive', 'scripts/lzh_decode.py', 'N-016: the LZH decoder mis_tool.py imports (the same file as both/scripts/)'),
  ('both', 'scripts/find_file.py', 'N-016: find a file by name in all four projects, the inbox, the exchange and the backup (read only; prints every root it searched)'),

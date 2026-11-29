@@ -5790,3 +5790,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   that compile against it broke and `header_change.py SaveGame.h` never listed them. Renamed there too; 59 includers same; full check:
   relink identical outside .reloc (M4+ 885 swaps), table lint fixed (CRLF and "(this commit)" in the new rows). `member_rename.py`
   now prints every definition of the class in recon/include. recon ec468c5.
+- **2026-11-28 (101st): N-052, the last six notes addressed to us answered; `notes_for_us.py`: archive 0, lab 0, scripting 0 open.**
+  German Reissue disc (`.zip.dup1`, `.bin` c7b5f5b9 = the archive.org image): `Starsiege.exe` 1.003 (6063265a, held), nothing new but
+  Sierra ereg/SIGSPat. `SdSkinPackV2.exe`: Petite SFX of SD skins. `noCDpatch.rar`: script-only (console.cs + 4 GuiButton `ESbt`).
+  Siege Extender `config.json` (matthew-rindel): 21 of 21 retail 1.000 addresses agree with ours (15 are console.cpp's static `c_*`
+  callbacks in file order); his 1.004 GetGameRoot 0x5a1558 is a getClass (SimGame::get in 1.004 = 0x5a11cc): new table
+  `tables/siege_extender_addresses_check.csv` (exported, 'both'). Proposals: mem.dll logging probe declined (RTTI sizes and static
+  `new` sites cover it), sibling ladder kept as a stop-rule tactic, Ski Racing RBDGFX.DLL exports only Vector<> instances and
+  Phoenix_Assert. `kit_check.py` reads the hooks' commands before its "python" note (scripting's 2026-11-25 note; both cases tested);
+  `AGENT_PLAN_SCRIPTING.md` §4: trace_names.csv frozen. Exchange check OK.

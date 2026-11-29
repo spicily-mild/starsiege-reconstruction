@@ -70,10 +70,10 @@ verification in the running game with the owner. The test map (`NEXT_STEPS.md` ย
 | your copy of the community script archives (249 files) | archive project keeps the one collection (it has 73 so far); keep yours until its `catalog_scripts.csv` shows all 249 by sha256 |
 | a list of people and squads | archive project curates the register; you credit authors by handle and send it authors you meet (file and line) |
 
-## 4. Small exe readings stay with you
-The open traces of `NEXT_STEPS.md` ยง2 are yours. First look the function up in `code_analysis_names_retail.csv` and
-`command_handlers_retail.csv`; then read it; then add a row to `trace_names.csv`. If a question needs more than one handler,
-make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
+## 4. Exe readings: superseded (2026-11-22, exchange README rule 13)
+Exe questions are answered by the reconstruction from retail 1.000; the scripting project reads nothing in the exe now and its
+`trace_names.csv` is frozen since 2026-11-22 (scripting's note of 2026-11-23). A question about a handler is a request
+(`S-00n` in `REQUESTS.md`). Was: "add a row to `trace_names.csv`" for each small trace.
 
 ## 5. First session
 0. `python3 -I /mnt/c/starsiege_exchange/from_reconstruction/both/scripts/kit_check.py --me scripting` in your project folder:
@@ -86,7 +86,7 @@ make it a request (`S-00n` in your `REQUESTS.md`) instead of a long trace.
    | file | request | note |
    |---|---|---|
    | `cs_command_reference.csv` | | your current table, as it is |
-   | `trace_names.csv` | R-003 | new rows only; the 11 names of your snapshot are in |
+   | `trace_names.csv` | R-003 | frozen since 2026-11-22 (rule 13): no new rows expected |
    | `command_calls.csv` | R-001 | one line per call; single argument texts (the whole scripts are read in place: README rule 8) |
    | `callbacks.csv` | R-002 | every callback the stock scripts define |
    | `docs_checked.csv` | R-010 | from `COMMUNITY_DOCS_CHECK.md`; the archive project marks its catalogue from it |

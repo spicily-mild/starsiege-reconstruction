@@ -1,0 +1,22 @@
+extender_name,extender_1000,retail_1000_name,extender_1004,retail_of_1004_pair,agree,note
+GetGameRoot,0x58eff8,SimGame::get,0x5a1558,0x58f384,"1000 yes, 1004 no","extender 1.004 0x5a1558 = retail 0x58f384 SimInputEvent::getClass (mov eax,0x715804; ret); SimGame::get in 1.004 is 0x5a11cc"
+AddGamePlugin,0x58ebe0,SimGame::registerPlugin,0x5a0db4,0x58ebe0,yes,
+ConsoleGetConsole,0x5d4148,CMDConsole::getLocked,0x5e68a8,0x5d4148,yes,
+ConsoleAddCommandFunc,0x5d4620,CMDConsole::addCommand,0x5e6d80,0x5d4620,yes,
+ConsoleAddCommandObject,0x5d4658,CMDConsole::addCommand,0x5e6db8,0x5d4658,yes,
+ConsoleAddConsumer,0x5d44b0,CMDConsole::addConsumer,0x5e6c10,0x5d44b0,yes,
+ConsoleCls,0x5d387c,"c_cls (static in console.cpp, relinked)",0x5e5fdc,,yes,1.004 address has no pair in our table
+ConsoleFloor,0x5d39a4,"c_floor (static in console.cpp, relinked)",0x5e6104,0x5d39a4,yes,
+ConsoleSqrt,0x5d3958,"c_sqrt (static in console.cpp, relinked)",0x5e60b8,0x5d3958,yes,
+ConsoleEcho,0x5d39e4,"c_echo (static in console.cpp, relinked)",0x5e6144,0x5d39e4,yes,
+ConsoleDbEcho,0x5d3a44,"c_dbecho (static in console.cpp, relinked)",0x5e61a4,0x5d3a44,yes,
+ConsoleStrCat,0x5d3ac0,"c_strcat (static in console.cpp, relinked)",0x5e6220,0x5d3ac0,yes,
+ConsoleQuit,0x5d3b04,"c_quit (static in console.cpp, relinked)",0x5e6264,0x5d3b04,yes,
+ConsoleExportVariables,0x5d3d44,"c_export (static in console.cpp, relinked)",0x5e64a4,0x5d3d44,yes,
+ConsoleDeleteVariables,0x5d3dac,"c_deleteVariables (static in console.cpp, relinked)",0x5e650c,0x5d3dac,yes,
+ConsoleExportFunctions,0x5d3dec,"c_exportFunctions (static in console.cpp, relinked)",0x5e654c,0x5d3dec,yes,
+ConsoleDeleteFunctions,0x5d3e54,"c_deleteFunctions (static in console.cpp, relinked)",0x5e65b4,0x5d3e54,yes,
+ConsoleExec,0x5d3b14,"c_exec (static in console.cpp, relinked)",0x5e6274,0x5d3b14,yes,
+ConsoleEval,0x5d3d00,"c_eval (static in console.cpp, relinked)",0x5e6460,0x5d3d00,yes,
+ConsoleDebug,0x5d3f24,"c_debug (static in console.cpp, relinked)",0x5e6684,0x5d3f24,yes,
+ConsoleTrace,0x5d3e94,"c_trace (static in console.cpp, relinked)",0x5e65f4,0x5d3e94,yes,
