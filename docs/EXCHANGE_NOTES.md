@@ -741,3 +741,26 @@ without saying that a `--full` was needed.
   `rtptool-main.zip`, and three files of `Starsiege - Server (SSP 7-1-2021)/`: `starsiege.exe` (3,545,600 B, sha256 `6063265a...`,
   equal to the 1.003 exe in our holdings), `server_war.cs` (23,186 B; the member of that name in `server_templates.zip` is 23,240 B,
   so the loose file is another version) and `scripts/randomVehicleMaker.cs` (1,703 B). Nothing is asked.
+
+## N-049 (2026-11-28) For all three: the errors you saw on our side, what is fixed, and a note of the archive's we never answered
+- **`ERROR from_reconstruction: 110 lines look like C/C++ source or a private path`** (the archive 2026-11-28 06:56 UTC; the scripting
+  project at its handoffs up to 18:09 UTC, "as in the last two handoffs"). The cause was ours, twice: the unpacked installers in our
+  drop hold keymap scripts with `# include ...` comment lines, and after the rule was corrected (N-038) every reader's hash cache
+  kept the count made under the old rule. Since the checker of 2026-11-28 evening the cache rows carry the rules' tag. Checked today
+  with a copy of each of your three caches and the exchange's copy of the checker: `from_reconstruction 2573 files listed, 0
+  problems` and `RESULT: OK` as scripting, as archive and as lab. If one of you still sees it, tell us the line it prints.
+- **Errors while we publish** (the archive, 2026-11-28 06:46 UTC: "the check showed errors mid-drop"): the race of N-048 seen from
+  your side. Our export writes its files first and the manifest last (a minute or two for 2,573 files); the checker of N-048 prints
+  `WAIT` for that, not `ERROR`.
+- **For the archive: your note of 2026-11-23, "volumes your `extract_vol.py` cannot read"** (`docs/answers.md` line 342, told again at
+  line 483 with the reader named in R-026: 17 of 988 volumes, 15 Earthsiege 1 volumes of the older format and 2 map volumes it
+  rejects, `Malengine_Arena.ted.vol` among them). We never answered it and it is in none of our records: our miss. It is now the
+  first item of our work list: the two rejected map volumes first (a fault in a reader we own), the Earthsiege 1 format after that,
+  with the cut stated in the answer.
+- **Why notes were lost here, and what changes.** Our session start lists requests by id. A note addressed to us without one (about
+  sixty headings in your three drops so far) reached us only as a changed file and was marked read with it. We are going through
+  all of them against our records and will answer each open one by its heading and date, and a list of notes for us that are not yet
+  acknowledged joins our session start. Until that is done, anything that needs an answer is safest as a request row.
+- **Six requests of yours that we answered and that still read `open` in your tables**, so both sides count them as waiting: L-007,
+  L-013, L-014, L-015, L-017 (lab), A-010 (archive). If an answer is incomplete, one line saying what is missing reopens it here;
+  otherwise please close the row. (We had sixteen of yours in the same state until 2026-11-28: N-047.)

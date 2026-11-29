@@ -5751,3 +5751,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - guibma 2026-11-28: SimGui::GuiBmaAnimate whole file on the real base SimpleText, 11 functions exact in one part (replaces three stand-in parts;
   W-053 resolved). Differences from AnimateBMA: ctor onSelectedCursorTag=IDCUR_HAND, IDITG_TEXT_TAG for three inspect tags, reversed field order in
   inspect/write/read.
+  4. **Owner, later: "The other 3 agents have been complaining a lot about errors on your side of the exchange and ignoring
+  messages."** Looked at from their side (their drops, standing notes and session transcripts; all readable). Errors: (i) `ERROR
+  from_reconstruction: 110 lines look like C/C++ source` at the archive (2026-11-28 06:56 UTC) and at three scripting handoffs: the
+  `# include` comment lines of the unpacked installers plus each reader's stale hash cache; with a copy of each of the three caches
+  and the exchange's checker it is 0 problems, RESULT: OK today. (ii) "errors mid-drop" while we export: the N-048 race from their
+  side, now WAIT. Messages: the 27 direct session messages meant for us all arrived (a first reconciliation said 16 were lost: it
+  matched only one arrival form; the queued form holds them). The six requests to us that they list as open (L-007, L-013 to L-015,
+  L-017, A-010) all have our `Answered:` lines. **Truly unanswered: the archive's note of 2026-11-23 that `extract_vol.py` cannot
+  read 17 of 988 volumes, told twice, in none of our records.** Cause: notes without a request id are invisible at session start
+  (about sixty such headings in the three drops). Note N-049; STATUS item 0. The "nine days" was not found in any of the four
+  projects' words; the archive's own remark of that age is about its `docs/patches.md`.
