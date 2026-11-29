@@ -2363,3 +2363,5 @@ addr,name,confidence,evidence
 0x40e8e4,findEcmRecord,30,exact recon (recon/program/code/ecm_p2.cpp); guess from retail use
 0x40eb40,toggledTick,30,exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use
 0x40edf4,findToggledRecord,30,exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use
+0x40eec8,C0ae4Mem::C0ae4Mem,30,exact recon (recon/program/code/filec40eec8.cpp); guess from retail use
+0x40f0a0,findAeRec,30,exact recon (recon/program/code/filec40eec8b.cpp); guess from retail use

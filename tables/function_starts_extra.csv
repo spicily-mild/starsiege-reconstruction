@@ -79,6 +79,7 @@ addr,kind,confidence,evidence
 0x40eaa0,confirmed,1.0,@hs40ea60@HsProbeC0a@value$qqrv
 0x40eabc,call_target,0.9,call at 0x46717a
 0x40eda8,call_target,0.9,call at 0x477f1f
+0x40f0a0,confirmed,1.0,@findAeRec$qqri
 0x40f14c,recon_reported,0.8,"mov edx,0x280; findObject via vtable+0x68 after the static pair 0x40f12c/0x40f13c; getDatabase (guess 0.4)"
 0x40f658,confirmed,1.0,@hs40f640@HsAxis@clear$qqrv
 0x40f660,confirmed,1.0,@hs40f640@HsAxis@get$qqrv
