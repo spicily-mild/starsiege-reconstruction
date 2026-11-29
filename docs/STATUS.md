@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 112th: DatPlugin_p2 ~DatPlugin+~VehicleDefinition 0x4188d4 swapped, 1029 files, 62.267%; matcher comptype running on 0x41922c; earlier: PROGRESS_LOG; ALL CHECKS PASSED.), DatPlugin_p1b 0x4108a0 swapped, 1028 files, 62.234%; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
+**State (2026-11-29, 112th: DatPlugin_p2 ~DatPlugin+~VehicleDefinition 0x4188d4 swapped, 1029 files, 62.267%; matcher comptype running on 0x41922c; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
