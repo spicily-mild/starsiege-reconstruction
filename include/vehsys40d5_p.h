@@ -9,42 +9,7 @@
 #ifndef _VEHSYS40D5_P_H_
 #define _VEHSYS40D5_P_H_
 
-#ifdef _ESDAMAGE_H_   // file 1 only (esDamage.h and vehicle_p.h cannot be included together: both forward-declare Damage)
-// ESDamage keeps its lists protected: this view reads them (request: public accessors)
-struct EsdAccess : public ESDamage { VectorPtr<Component *> &mainList() { return mainParts; } };
-
-// ---- file 1: armor (GUESS 0.2; component type 0x1; esDamage.h DamageSink and vehicle_p.h C44 are this one class)
-// ArmorLimit (12 B entries at rec +0xd8) is declared in mountable_p.h since 2026-11-29 (with ArmorDefinition = ArmorRec, ArmorState = ArmorMem)
-struct ArmorRec                                            // 0x160 B (new 0x160 in 0x40d9d8)
-{
-   int   id;                                               // +0
-   char  pad04[8];
-   float f0c;                                              // +0xc (0x40d7ec uses it when the id is not in the limits)
-   char  pad10[0x24 - 0x10];
-   bool  flag24;                                           // +0x24 (cleared by the creator)
-   char  pad25[0xb0 - 0x25];
-   bool  flagb0;                                           // +0xb0 (set by the creator)
-   char  padb1[3];
-   float f0b4, f0b8, f0bc, f0c0, f0c4, f0c8, f0cc, f0d0, f0d4;   // +0xb4..+0xd4 (the lookup of 0x40d7ec reads 0xb4 0xb8 0xc0 0xc4 0xcc 0xd0, and +0xc)
-   ArmorLimit limits[10];                                  // +0xd8
-   int   limitCount;                                       // +0x150
-   ArmorRec() { flag24 = false; flagb0 = true; }
-   float f154;                                             // +0x154 (the inline 0x466f1c)
-   float shiftRate;                                        // +0x158 (0x40d570: the second move)
-   float fillRate;                                         // +0x15c (0x40d570: the first move)
-};
-struct ArmorMem                                            // the object at Vehicle +0xaa8 (8 B; C44 / DamageSink)
-{
-   ArmorRec *rec;                                          // +0
-   bool fillOn;                                            // +4 (rec->fillRate > 0.0001)
-   bool shiftOn;                                           // +5 (rec->shiftRate > 0.0001)
-   ArmorMem();                                             // 0x40d560
-   void sub_40d954(int id);                                // 0x40d954 (vehicle_p.h C44::sub_40d954)
-   float sub_40d7ec(float *amount, int id, float f, float e, float d, float c, float b, float a);   // 0x40d7ec (esDamage.h DamageSink::sub_40d7ec, void there)
-   bool sub_40d570(ESDamage *dm, bool *changed, float dt);   // 0x40d570 (GUESS 0.2: the armor repair/shift tick of Vehicle 0x469938)
-};
-ArmorRec *findArmorRec(int id);                            // 0x40d9d8 (GUESS 0.2: lookup, else create and append)
-#endif   // _ESDAMAGE_H_
+// file 1 (armor): moved to mountable_p.h (ArmorState, ArmorDefinition, findArmorDefinition) on 2026-11-29; esDamage.h has mainList()
 
 #ifdef _VEHICLE_P_H_   // files 2-4 (vehicle_p.h included first)
 // ---- file 2: the toggled system at Vehicle +0xad0 (vehicle_p.h ToggleB; component types 0x10000 / 0x40000; GUESS 0.2: an energy store that is switched on and
