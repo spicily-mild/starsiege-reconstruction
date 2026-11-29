@@ -5840,7 +5840,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x52cc18,16,,,,,,
 0x52cc28,48,,,,,,
 0x52cc58,28,,,,,,
-0x52cc74,396,,,,,,
+0x52cc74,152,,,,,,
+0x52cd0c,244,,start:status,,,,
 0x52ce00,8,SimGui::HostDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531744,vtable SimGui::HostDelegate#5 [same-size],SimGui::HostDelegate#5
 0x52ce08,8,SimGui::JoinDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x53174c,vtable SimGui::JoinDelegate#5 [same-size],SimGui::JoinDelegate#5
 0x52ce10,8,SimGui::SplashDelegate::Persistent::Base_vfunc_5,carried:vtable-slot,70,0x531754,vtable SimGui::SplashDelegate#5 [same-size],SimGui::SplashDelegate#5

@@ -5722,3 +5722,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   no longer says STALE TABLE; its list is 9 Tribes files (toolPlugin functional, simVolumetric 5 to fix, the rest under 2 KB).
   `tu_report.py` now stops on a folder that does not exist (it fell back to the default silently) and takes `work/cov/all` when the
   default is not there.
+- twin4f4a20 2026-11-28: Twin lead 0x4f4a20 of file_twins.py: SimGuiGuiBmaAnimate_p1.cpp, three functions of SimGui::GuiBmaAnimate exact in the relink
+  (loadBma, onPreRender, onRender; bodies of SimGuiAnimateBMA.cpp, offsets from +0x2e0). The 1999 file is 0x4f495c-0x4f50a4, a copy of
+  SimGuiAnimateBMA.cpp on SimpleText; 808 B of it unstarted.

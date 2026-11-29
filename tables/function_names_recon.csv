@@ -2335,3 +2335,6 @@ addr,name,confidence,evidence
 0x52c86c,scanXWrite,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
 0x52cb48,scanXFlush,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
 0x52cb8c,scanXEcho,50,exact recon (recon/program/code/scanXEntry.cpp); guess from retail use (twin of the encyclopedia file)
+0x4f4a20,AnimateBMA_g::loadBma,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use
+0x4f4b4c,AnimateBMA_g::onPreRender,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use
+0x4f4c2c,AnimateBMA_g::onRender,30,exact recon (recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp); guess from retail use

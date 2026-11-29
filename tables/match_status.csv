@@ -4549,9 +4549,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4f495c,,class:SimGui::GuiLoadDisplay,96,unstarted,,0,,,0
 0x4f49bc,,class:SimGui::GuiBmaAnimate,32,unstarted,,0,,,0
 0x4f49dc,,class:SimGui::GuiBmaAnimate,68,matching,100.0,0,,integration-relink,0
-0x4f4a20,,class:SimGui::GuiBmaAnimate,300,unstarted,,0,,,0
-0x4f4b4c,,class:SimGui::GuiBmaAnimate,224,unstarted,,0,,,0
-0x4f4c2c,,class:SimGui::GuiBmaAnimate,208,unstarted,,0,,,0
+0x4f4a20,,class:SimGui::GuiBmaAnimate,300,matching,100.0,0,,integration-relink,0
+0x4f4b4c,,class:SimGui::GuiBmaAnimate,224,matching,100.0,0,,integration-relink,0
+0x4f4c2c,,class:SimGui::GuiBmaAnimate,208,matching,100.0,0,,integration-relink,0
 0x4f4cfc,,class:SimGui::GuiBmaAnimate,164,unstarted,,0,,,0
 0x4f4da0,,class:SimGui::GuiBmaAnimate,208,unstarted,,0,,,0
 0x4f4e70,,class:SimGui::GuiBmaAnimate,308,unstarted,,0,,,0

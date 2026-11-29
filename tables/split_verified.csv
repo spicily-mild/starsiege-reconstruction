@@ -379,6 +379,7 @@ recon/program/code/vehCustController_p9.cpp,vehCustController_p9.obj,0x4f10c0,0x
 recon/program/code/vehCustController_p10.cpp,vehCustController_p10.obj,0x4f20fc,0x4f26b4,,,1
 recon/twins/int/code/J11B4f2838_4f2838.cpp,J11B4f2838_4f2838.obj,0x4f2838,0x4f285c,,,1
 recon/twins/int/code/AnimateBMA_4f49dc.cpp,AnimateBMA_4f49dc.obj,0x4f49dc,0x4f4a20,,,1
+recon/simgui/code/SimGuiGuiBmaAnimate_p1.cpp,SimGuiGuiBmaAnimate_p1.obj,0x4f4a20,0x4f4cfc,,,1
 recon/twins/int/code/GuiBmaAnimate_4f4fa4.cpp,GuiBmaAnimate_4f4fa4.obj,0x4f4fa4,0x4f50a4,,,1
 recon/program/code/simGuiChatRecieve_p6.cpp,simGuiChatRecieve_p6.obj,0x4f50ec,0x4f519c,,,1
 recon/program/code/simGuiChatRecieve_p5.cpp,simGuiChatRecieve_p5.obj,0x4f51d0,0x4f5584,,,1
