@@ -1,0 +1,26 @@
+@@ old
+   CloakMem *m = (CloakMem *) this;
+   if (m->rec && t - m->lastStop >= 0.5f)
+   {
+      m->armed = true;
+      return true;
+   }
+   return false;
+@@ v9
+   if (((CloakMem *) this)->rec == 0 || t - ((CloakMem *) this)->lastStop < 0.5f)
+      return false;
+   ((CloakMem *) this)->armed = true;
+   return true;
+@@ v10
+   if (((CloakMem *) this)->rec && t - ((CloakMem *) this)->lastStop >= 0.5f)
+   {
+      ((CloakMem *) this)->armed = true;
+      return 1;
+   }
+   return 0;
+@@ v11
+   if (((CloakMem *) this)->rec && t - ((CloakMem *) this)->lastStop >= 0.5f)
+      return (((CloakMem *) this)->armed = true);
+   return false;
+@@ v12
+   return (((CloakMem *) this)->rec && t - ((CloakMem *) this)->lastStop >= 0.5f) ? (((CloakMem *) this)->armed = true) : 0;
