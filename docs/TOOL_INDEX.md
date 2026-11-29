@@ -219,6 +219,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `darkstar_accounting.py`: Probe (2026-11-28): account for EVERY Tribes darkstar source (.cpp/.c/.asm, the obs/Unused folders included; Tools and 3DMax are separate programs and only counted) against retail 1.000, and print the files nothing accounts for.
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
+- `exchange_check_race.py`: Gate of exchange_check.py's WAIT case
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)

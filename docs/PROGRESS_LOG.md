@@ -5725,3 +5725,26 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - twin4f4a20 2026-11-28: Twin lead 0x4f4a20 of file_twins.py: SimGuiGuiBmaAnimate_p1.cpp, three functions of SimGui::GuiBmaAnimate exact in the relink
   (loadBma, onPreRender, onRender; bodies of SimGuiAnimateBMA.cpp, offsets from +0x2e0). The 1999 file is 0x4f495c-0x4f50a4, a copy of
   SimGuiAnimateBMA.cpp on SimpleText; 808 B of it unstarted.
+- 2026-11-28, 99th (lead; owner: "Lets finish last session, and confirm that those errors in our exchange are fixed, and also the
+  issue where the box wasn't handled properly for 9 days apparently?").
+  1. **The 4 ERRORS** (the 97th session's check of 23:53:10 UTC, `| tail -1`, the lines lost; OK 48 s later): a lab publish caught
+  half way. Evidence: the lab's HealOnHit run ended 23:52:34 (its result files), its commit 5c64cdb is of 23:53:44, it rewrites four
+  tables per run and writes its manifest last; nothing of ours was written in that minute. An inference from the times; the state
+  replayed in a scratch folder makes the checker of that evening print `RESULT: 4 ERRORS`. `--full` today: 9,240 files, 0 problems.
+  `exchange_check.py` now prints such a file as `WAIT` (differs, newer than its manifest, under 15 minutes old; `RESULT: WAIT`, exit
+  code 2, nothing imported) and appends every ERROR and WAIT line to `~/.cache/starsiege_exchange_check/problems_<me>.log`; damage
+  stays an ERROR. Gate `scripts/probes/exchange_check_race.py`: 9 of 9 on round 2 (round 1, 2 of 9: the scratch folder had two files
+  with the names of tables that have agreed columns). `session_start.py` shows WAIT lines, `exchange_import.py` says "being published".
+  The same race met at once: the lab published between this session's import and its `--mark`, so the import was run a second time
+  (the two lab tables changed again); after an import, check that "new or changed" is 0 before marking.
+  2. **The inbox and the nine days.** `C:\starsiege_inbox` was indexed on 2026-11-19 (`data/inbox2_index.csv`) and holds today the
+  same 4,236 files (25.9 GB) by path and size: nothing was added, so nothing waited. What the 97th session called "the inbox intake
+  (350 files)" were exchange files, the oldest unanswered for four days (the request table, closed in the 98th session; today
+  `request_status.py --check` 63 of 63, 54 done, 9 open, 8 of them with parts answered). 4,224 of the 4,236 inbox files are in the
+  archive's manifest by sha256; the twelve others are five zips of the same collection, the two project snapshots, `patches.md`,
+  `rtptool-main.zip` and three files of the SSP server folder (its `starsiege.exe` is the 1.003 exe we hold). Note N-048.
+  3. **Twin lead 0x4f4a20**: the 98th session's sonnet matcher had finished after the `/clear` (its report went to no one; found in
+  its transcript). Accepted with `accept_run.py twin4f4a20 --all`: `SimGuiGuiBmaAnimate_p1.cpp`, three functions, 887 files,
+  1,686,164 B (60.778%), ALL CHECKS PASSED; run row, W-053 (the agent padded ActiveCtrl instead of deriving from SimpleText and kept a
+  twin job's class name). The 1999 file is SimGui::GuiBmaAnimate 0x4f495c-0x4f50a4, a copy of SimGuiAnimateBMA.cpp on SimpleText
+  (constructor 0x4f495c was labelled GuiLoadDisplay); matcher `guibma` briefed for the one file that replaces the three parts.

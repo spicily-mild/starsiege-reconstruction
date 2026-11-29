@@ -58,7 +58,7 @@ def main():
     root = a[0] if a else '/mnt/c/starsiege_exchange'
     r = subprocess.run([sys.executable, '-I', HERE + '/exchange_check.py', root, '--me', 'reconstruction'], capture_output=True, text=True)
     print(r.stdout.rstrip())
-    if r.returncode: sys.exit('the exchange folder has errors: nothing imported')
+    if r.returncode: sys.exit('a drop is being published (WAIT): nothing imported, run it again in a minute' if r.returncode == 2 else 'the exchange folder has errors: nothing imported')
     S, A = os.path.join(root, 'from_scripting'), os.path.join(root, 'from_archive'); did = []
     L = os.path.join(root, 'from_lab')     # the test lab (owner, 2026-11-21; request L-001)
     g = subprocess.run(['git', 'status', '--porcelain', '--', 'tables'], capture_output=True, text=True).stdout.strip()

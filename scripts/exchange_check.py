@@ -26,6 +26,14 @@ unpacked installers); a C/C++ include always has one of the two.
 (2026-11-28, the archive's answer of 06:40 UTC and the scripting project's note (5)) The cache keeps the scan rules' tag (a hash of SRC,
 PHONE and TEXT) on each row: counts made under other rules are made again from the file (its sha256 is kept), so a rule change no
 longer leaves an old count behind until --full. Scored: the 110 stale include lines of the unpacked drop (see the test in the log).
+(2026-11-28, WAIT) A file that differs from its manifest, is NEWER than that MANIFEST.csv and was written less than 15 minutes ago is a
+publish caught half way (files first, the manifest last: the reader sees the new file beside the old manifest), not damage: it is
+printed as a WAIT line, RESULT says WAIT and the exit code is 2 (nothing is imported; run the check again in a minute). The same file
+older than 15 minutes, or not newer than its manifest (damage, a flipped bit), is an ERROR as before. Every ERROR and WAIT line is also
+appended, with the time, to problems_<me>.log beside the hash cache, so a caller that shows only the last line loses nothing.
+Why: on 2026-11-28 23:53:10 UTC a check printed `RESULT: 4 ERRORS` and the next one, 48 s later, `OK`; only the last line had been
+kept. The lab's run had ended 23:52:34 and its commit is of 23:53:44: its four run tables were rewritten, its manifest not yet.
+Gate (scripts/probes/exchange_check_race.py, a scratch exchange folder): see the score line there.
 Run it at the start of a session (what is new, which requests are open for you) and after writing your own drop (is it valid).
 It checks, for each from_* folder: MANIFEST.csv has the columns file, for, bytes, sha256, what; every listed file exists with that
 size and sha256; no unlisted files; agreed file names have their agreed columns; REQUESTS.md is a table with an id per row; no
@@ -126,7 +134,20 @@ def rows(p):
     with open(p, newline='', encoding='utf-8', errors='replace') as f: return list(csv.DictReader(f))
 def header(p):
     with open(p, newline='', encoding='utf-8', errors='replace') as f: return next(csv.reader(f), [])
+FRESH = 900      # seconds: a differing file newer than its manifest and younger than this is a publish in progress (WAIT), older is an ERROR
+class Keep:      # passes everything through and keeps the ERROR and WAIT lines for problems_<me>.log
+    def __init__(self, out): self.out = out; self.part = ''; self.lines = []
+    def write(self, t):
+        self.out.write(t); self.part += t
+        while '\n' in self.part:
+            l, self.part = self.part.split('\n', 1)
+            if 'ERROR' in l or l.startswith('WAIT'): self.lines.append(l)
+    def flush(self): self.out.flush()
 def main():
+    keep = Keep(sys.stdout); sys.stdout = keep
+    try: return check(keep)
+    finally: sys.stdout = keep.out
+def check(keep):
     a = sys.argv[1:]
     if '--schemas' in a:
         for (who, f), (cols, what) in sorted(SCHEMAS.items()): print('from_%s/**/%s\n    columns: %s\n    %s' % (who, f, ', '.join(cols), what))
@@ -135,7 +156,7 @@ def main():
     if '--me' not in a or len(a) < 3: sys.exit(__doc__)
     me = a[a.index('--me') + 1]; mark = '--mark' in a; root = [x for i, x in enumerate(a) if not x.startswith('--') and (i == 0 or a[i - 1] != '--me')][0]
     if me not in PROJECTS: sys.exit('--me must be one of %s' % (PROJECTS,))
-    err = 0; new = []; reqs = []; pub = {}
+    err = 0; new = []; reqs = []; pub = {}; wait = []; now = time.time()
     full = '--full' in a; quick = '--quick' in a and not full; cache_p = cache_path(me); cache = {} if full else load_cache(cache_p); hashed = cached = rescanned = 0; used = set(); mine_files = []
     seen_p = os.path.join(root, 'from_' + me, 'SEEN.csv'); seen = {}
     if os.path.exists(seen_p): seen = {(r['from'], r['file']): r['sha256'] for r in rows(seen_p)}
@@ -167,7 +188,10 @@ def main():
                 cache[ck] = (st.st_size, st.st_mtime_ns, s, fsrc, fph)
             src += fsrc; phones += fph
             if s != r['sha256'].lower() or str(size) != r['bytes'].strip():
-                print('ERROR from_%s: size or sha256 differs from the manifest: %s' % (who, f)); bad += 1; continue
+                fm = os.stat(p).st_mtime_ns
+                if fm > mst.st_mtime_ns and now - fm / 1e9 < FRESH:      # written after the manifest, minutes ago: the publish is not finished
+                    print('WAIT  from_%s: newer than its MANIFEST.csv, written %d s ago (a publish in progress): %s' % (who, max(0, now - fm / 1e9), f)); wait.append(who); continue
+                print('ERROR from_%s: size or sha256 differs from the manifest: %s%s' % (who, f, ' (newer than the manifest by %d s: changed after the publish)' % ((fm - mst.st_mtime_ns) / 1e9) if fm > mst.st_mtime_ns else '')); bad += 1; continue
             if f.lower().endswith('.csv'): pub.setdefault(os.path.basename(f).lower(), []).append((who, p))
             sc = SCHEMAS.get((who, os.path.basename(f)))
             if sc:
@@ -185,7 +209,7 @@ def main():
         unl = sorted(rel for rel in have if not ('/' not in rel and rel in OWN) and rel not in listed and rel.split('/', 1)[-1] not in listed)
         if src: print('ERROR from_%s: %d lines look like C/C++ source or a private path' % (who, src)); bad += 1
         print('from_%-15s %4d files listed, %d problems, %d unlisted%s, %d phone-like lines' % (who, len(m), bad, len(unl), (' (' + ', '.join(unl[:3]) + ')') if unl else '', phones))
-        err += bad; cache[mk] = (mst.st_size, mst.st_mtime_ns, '', bad + len(unl), 0)
+        err += bad; cache[mk] = (mst.st_size, mst.st_mtime_ns, '', bad + len(unl) + wait.count(who), 0)
         rp = os.path.join(d, 'REQUESTS.md')
         if os.path.exists(rp):
             for l in open(rp, encoding='utf-8', errors='replace'):
@@ -245,8 +269,16 @@ def main():
         print('marked %d files as read in %s' % (len(new), seen_p))
     save_cache(cache_p, {k: v for k, v in cache.items() if k in used})
     print('hashed %d files, %d taken from the cache (%s)%s%s' % (hashed, cached, cache_p, ', %d of them scanned again: the scan rules changed' % rescanned if rescanned else '', '' if full else '; --full hashes every byte again' + ('; --quick trusted the unchanged manifests' if quick else '')))
-    print('RESULT: %s' % ('OK' if not err else '%d ERRORS' % err))
-    return 1 if err else 0
+    log = os.path.join(os.path.dirname(cache_p), 'problems_%s.log' % me)
+    if keep.lines:
+        try:
+            with open(log, 'a', encoding='utf-8') as fh: fh.write('== %s UTC  %s\n%s\n' % (time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(now)), ' '.join(a), '\n'.join(keep.lines)))
+        except OSError as e: log = 'NOT kept: %s' % e
+    kept = ' (the lines: %s)' % log if keep.lines else ''
+    if err: print('RESULT: %d ERRORS%s%s' % (err, ', and %d files of a publish in progress' % len(wait) if wait else '', kept))
+    elif wait: print('RESULT: WAIT: %d files newer than their manifest in %s (a publish in progress; run the check again in a minute, nothing is imported meanwhile)%s' % (len(wait), ', '.join('from_' + w for w in sorted(set(wait))), kept))
+    else: print('RESULT: OK')
+    return 1 if err else 2 if wait else 0
 TEXT_EXT = ('.md', '.txt', '.csv'); FIND_MAX = 8 << 20
 def find(root, word):
     w = word.lower(); n = 0

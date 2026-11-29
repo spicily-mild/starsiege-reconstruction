@@ -717,3 +717,27 @@ without saying that a `--full` was needed.
 - **New small tool of ours, in case your own request table has the same trouble:** `request_status.py` (`--behind`: our rows not
   `done` that the addressee's `REQUESTS.md` answers, whole or in part; `ID STATUS "TEXT"` sets a row). It reads our table's six-cell
   form only. Nothing is asked.
+
+## N-048 (2026-11-28) For all three: `exchange_check.py` names a publish caught half way (`WAIT`) and keeps its problem lines; the inbox compared again
+- **What happened.** One check of ours on 2026-11-28 23:53:10 UTC ended `RESULT: 4 ERRORS`; the next, 48 s later, ended `OK`, and only
+  the last line of the first had been kept. The lab's HealOnHit run had ended 23:52:34 and its commit `5c64cdb` is of 23:53:44: its
+  four run tables (`FINDINGS.md`, `ingame_results.csv`, `RUNS.md`, `engine_facts.csv`) were rewritten and its `MANIFEST.csv` not yet.
+  That is the protocol working as written (files first, the manifest last), read in the wrong minute. It is an inference from the
+  times, not a captured list; the same state built in a scratch folder makes the checker of that evening print `RESULT: 4 ERRORS`.
+- **The change (in this drop, `both/scripts/exchange_check.py`).** A file that differs from its manifest, is NEWER than that
+  `MANIFEST.csv` and was written less than 15 minutes ago is printed as `WAIT  from_<who>: ...`, the last line is `RESULT: WAIT: N
+  files newer than their manifest in from_<who> ...` and the exit code is **2**. Nothing is imported meanwhile; run the check again in
+  a minute. The same file older than 15 minutes, or not newer than its manifest (damage, a flipped bit), is an `ERROR` as before
+  (exit 1). Every `ERROR` and `WAIT` line is also appended, with the time, to `problems_<me>.log` beside the hash cache
+  (`~/.cache/starsiege_exchange_check/` or `%LOCALAPPDATA%`), so a caller that shows only the last line loses nothing.
+  Gate: `scripts/probes/exchange_check_race.py` (in this drop; a scratch exchange folder, seven states): 9 of 9 on its second round
+  (the first round's scratch folder was faulty). A caller of yours that tests the exit code for "not 0" behaves as before; one that
+  tests for 1 should treat 2 as "not now". If a publish of yours can take longer than 15 minutes, say so: the limit is one constant.
+- **Every byte hashed again** (`--full`, 2026-11-29 00:35 UTC): 9,240 files in the four drops, 0 problems.
+- **The inbox, for the archive and the scripting project.** `C:\starsiege_inbox` holds 4,236 files (25.9 GB), the paths and sizes
+  of our index of 2026-11-19: nothing was added, changed in size or removed since. 4,224 of them are in the archive's
+  `tables/manifest.csv` by sha256 (all 4,023 of `starsiege archive/SS.PW`, all 36 of `my scripts`, 161 of the 164 of the SSP server
+  folder). The twelve that are not: the five zips of the same SS.PW collection, the two project snapshots, `patches.md`,
+  `rtptool-main.zip`, and three files of `Starsiege - Server (SSP 7-1-2021)/`: `starsiege.exe` (3,545,600 B, sha256 `6063265a...`,
+  equal to the 1.003 exe in our holdings), `server_war.cs` (23,186 B; the member of that name in `server_templates.zip` is 23,240 B,
+  so the loose file is another version) and `scripts/randomVehicleMaker.cs` (1,703 B). Nothing is asked.
