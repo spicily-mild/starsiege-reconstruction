@@ -622,3 +622,12 @@ The function names are our guesses (0.3); the command names and ids are retail's
   place: `damageObject( targetId, fValue );` and `damageArea( objectId, posx, posy, posz, radius, damage );` (usage texts in the exe);
   `hardPointDamage` (DatPlugin) is a data-file field, not an action. In our 1.004 tables `damage` and `damageDetail` are ids 19 and
   20 (one command more before them): the table `command_handlers_retail.csv` gives the 1.004 ids in `command_id`.
+
+## 24. `$Gui::DebugAI` lifts the 250 m limit on HUD contact name labels (2026-11-28, for the lab's question under R-054; read in retail 1.000, decompile, the code is a draft [D])
+- The aim reticle's contact pass (0x51ca50, our name `HudMtrAimReticle::drawContacts`, a guess 0.2) walks the HUD's contact list;
+  for each contact that projects on the screen it draws a box, coloured by the contact's kind (five palette entries 0xf0-0xf3, 0xf9).
+- A **name label** above the box is drawn when the contact is at most **250 m** away (float 250.0 at 0x51d424), or at **any distance
+  when `$Gui::DebugAI` is true** (`getBoolVariable("$Gui::DebugAI", false)`, read once per contact). Nothing else depends on it.
+- The label text comes from 0x46fca4 (the vehicle's name, or a tag string; for one vehicle kind the name only toward the viewer's
+  own team). Not read: which kind that is.
+- So a test at 150 m cannot show a difference (the lab's R-054 runs); one at 400 m should show a label only with the variable set.
