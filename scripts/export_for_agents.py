@@ -37,7 +37,7 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'docs/RECORDING_FORMAT.md', 'recording file format'), ('scripting', 'docs/SAVEGAME_FORMAT.md', 'savegame format'),
  ('scripting', 'docs/VEHICLE_CONFIG_FORMAT.md', 'vehicle file format'),
  ('scripting', 'scripts/lzh_decode.py', 'S-004: decoder for the Darkstar LZH stream of .veh/.fvh payloads (stdlib; no encoder exists here)'),
- ('scripting', 'scripts/decode_vehicle_config.py', 'S-004: prints the fields of .veh/.fvh files (needs lzh_decode.py beside it)'),
+ ('both', 'scripts/decode_vehicle_config.py', 'S-004: prints the fields of .veh/.fvh files (needs lzh_decode.py beside it)'),
  ('scripting', 'scripts/lzh_encode.py', 'S-004: the LZH encoder (byte-exact on 117 of 117 vehicle files)'),
  ('scripting', 'scripts/build_vehicle_config.py', 'S-004: builds .veh/.fvh from a JSON spec, dumps existing ones to it (needs lzh_encode.py, lzh_decode.py)'), ('scripting', 'docs/AI_BAYES_NETS.md', 'AI networks'),
  ('lab', 'scripts/mis_tool.py', 'L-007: dump, build and check .mis mission files (75 of 75 retail files byte for byte; fields of place, vehicle, interior, SimTrigger (L-016); needs tables/persist_classes_retail.csv)'),

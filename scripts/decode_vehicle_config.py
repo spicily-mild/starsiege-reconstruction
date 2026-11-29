@@ -49,6 +49,8 @@ def objects(d):
         if 12 < size < 4096: yield d[j:j + 4].decode(), d[j + 12:j + 8 + size]
         i = j + 4
 
+if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
+    print(__doc__.strip().splitlines()[2]); sys.exit(0 if len(sys.argv) > 1 else 2)
 for f in sys.argv[1:]:
     d = open(f, 'rb').read()
     for tag, payload in objects(d):

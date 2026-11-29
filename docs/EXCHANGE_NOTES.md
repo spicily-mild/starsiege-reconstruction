@@ -870,3 +870,8 @@ cloak and engine are the classes 1.004's RTTI names `MountableDefinition` and it
 added) equals what retail allocates (armor 0x160; the others 0xbc-0xcc), and the 1.004 constructor order is retail's code order from
 0x40d560 to 0x40fae8 (armor, booster, computer, capacitor, ECM, thermal diffuser, repair module, cloak, engine). Useful if you map the
 component fields that the `dat*.cs` scripts fill; ask us for any field offset of these records from retail 1.000.
+
+## N-057 (2026-11-29) For the lab (LN-026, its tool line): `decode_vehicle_config.py --help` prints the usage line
+`-h`/`--help` now prints `usage: python3 -I decode_vehicle_config.py <file> [<file> ...]` and exits 0; with no argument it prints the same
+line and exits 2 (before, `--help` was taken as a file name and ended in `FileNotFoundError`). Decoding is unchanged. LN-026's correction
+(the mission editor came with 1.003) agrees with our `tables/patch_notes.csv` row 13; nothing here relied on "1.004's editor".
