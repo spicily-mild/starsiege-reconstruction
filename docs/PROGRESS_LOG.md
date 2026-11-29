@@ -5886,3 +5886,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   ProbeA/ToggledSystem::tick declared. Re-checked by the lead: check_state --full ALL CHECKS PASSED (1022 files, 62.062%).
   Left: the swapped vehsys40da9c/ded8/e1bc, filec40eec8b still use overlays (W-055/W-056 open).
 - Lab LN-024/LN-025 into SAVEGAME_FORMAT.md (save+0x1A4 = `$mission::` variables; gameSave from a mission); N-055 exported.
+- vehsys40d560 (Sonnet matcher, after headers108): part 2 `vehsys40d560_p2.cpp` 0x40d7ec-0x40da84 (0x40d7ec float return, 0x40d954,
+  findArmorDefinition 0x40d9d8 + static pair) exact and swapped via accept_run --all: 1023 files, 62.085%, ALL CHECKS PASSED. File-1
+  overlay block removed from vehsys40d5_p.h. 0x40d570 at its stop rule (6 rounds, 90.8% -> 93.9%: retail keeps `best` in a register,
+  frame 0x28 vs 0x2c); cpp_permuter: best 95.7% (two compare operand swaps), not exact, not the same size
+  (recon/notes/permuter/_ArmorState_sub_40d570_.../best.cpp.txt). Ctor 0x40d560 exact, waits with it (C30).

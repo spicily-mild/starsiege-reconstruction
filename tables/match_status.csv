@@ -307,11 +307,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40d548,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40d560,,class:InputConfig::Plugin,16,unstarted,,0,,,0
 0x40d570,,class:InputConfig::Plugin,636,unstarted,,0,,,0
-0x40d7ec,,class:InputConfig::Plugin,360,unstarted,,0,,,0
-0x40d954,,class:InputConfig::Plugin,132,unstarted,,0,,,0
-0x40d9d8,,class:InputConfig::Plugin,140,unstarted,,0,,,0
-0x40da64,,class:InputConfig::Plugin,16,unstarted,,0,,,0
-0x40da74,,class:InputConfig::Plugin,16,unstarted,,0,,,0
+0x40d7ec,,class:InputConfig::Plugin,360,matching,100.0,0,,integration-relink,0
+0x40d954,,class:InputConfig::Plugin,132,matching,100.0,0,,integration-relink,0
+0x40d9d8,,class:InputConfig::Plugin,140,matching,100.0,0,,integration-relink,0
+0x40da64,,class:InputConfig::Plugin,16,matching,100.0,0,,integration-relink,0
+0x40da74,,class:InputConfig::Plugin,16,matching,100.0,0,,integration-relink,0
 0x40da84,,class:InputConfig::Plugin,24,matching,100.0,0,,integration-relink,0
 0x40da9c,,class:InputConfig::Plugin,20,matching,100.0,0,,integration-relink,0
 0x40dab0,,class:InputConfig::Plugin,28,matching,100.0,0,,integration-relink,0

@@ -23,6 +23,7 @@ recon/program/code/simCameraEasy_p5.cpp,simCameraEasy_p5.obj,0x40b26c,0x40b41c,,
 recon/program/code/simCameraEasy_p6.cpp,simCameraEasy_p6.obj,0x40b4c4,0x40b570,,,1
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
 recon/program/code/helperSet_40d548.cpp,helperSet_40d548.obj,0x40d548,0x40d560,,,1
+recon/program/code/vehsys40d560_p2.cpp,vehsys40d560_p2.obj,0x40d7ec,0x40da84,,,1
 recon/program/code/helperSet_40da84.cpp,helperSet_40da84.obj,0x40da84,0x40da9c,,,1
 recon/program/code/vehsys40da9c.cpp,vehsys40da9c.obj,0x40da9c,0x40dcf0,,,1
 recon/program/code/helperSet_40dec0.cpp,helperSet_40dec0.obj,0x40dec0,0x40ded8,,,1

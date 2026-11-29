@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 109th: headers108 agent: mountable_p.h (MountableDefinition + 7 subclasses = the component records; ArmorState = C44 = DamageSink), damage() order, tick members, ALL CHECKS PASSED; lab LN-024/025 into SAVEGAME_FORMAT (N-055); 108th: cheap: exchange_check re-reads a differing file twice (N-054, exported); file C part B 0x40f000 in (1022 files, 62.062%); ecmthermal: ECM + thermal-diffuser files whole (ecm_p2, thermalDiffuser_p2, 6 exact), 1021 files, 62.050%; vehsys40d5 (Sonnet matcher): three of the four Vehicle subsystem files of 0x40d560-0x40e550 swapped (file 2 part, 3 and 4 whole; 23 functions), 1019 files, 61.979%; 107th-103rd: FadeEvent::unpack, W-052 ActionCoordinator, the lone helper A copies and helper sets (PROGRESS_LOG); ALL CHECKS PASSED.)**
+**State (2026-11-29, 109th: vehsys40d560_p2 swapped (1023 files, 62.085%); headers108 agent: mountable_p.h (MountableDefinition + 7 subclasses = the component records; ArmorState = C44 = DamageSink), damage() order, tick members, ALL CHECKS PASSED; lab LN-024/025 into SAVEGAME_FORMAT (N-055); 108th: cheap: exchange_check re-reads a differing file twice (N-054, exported); file C part B 0x40f000 in (1022 files, 62.062%); ecmthermal: ECM + thermal-diffuser files whole (ecm_p2, thermalDiffuser_p2, 6 exact), 1021 files, 62.050%; vehsys40d5 (Sonnet matcher): three of the four Vehicle subsystem files of 0x40d560-0x40e550 swapped (file 2 part, 3 and 4 whole; 23 functions), 1019 files, 61.979%; 107th-103rd: FadeEvent::unpack, W-052 ActionCoordinator, the lone helper A copies and helper sets (PROGRESS_LOG); ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1021 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 11:14, 1022 swapped files): PASS, identical outside .reloc
-- from source: 1022 files: 1720561 B = 62.02% of game code, 236075 B = 56.36% of game data from source
-- status table: functions: functional 68, lib 701, matching 11008, unstarted 4266
-- status table: BYTES matching: 1721760 of 2774280 reconstructable (62.062%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1022 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-29 11:32, 1023 swapped files): PASS, identical outside .reloc
+- from source: 1023 files: 1721222 B = 62.04% of game code, 236075 B = 56.36% of game data from source
+- status table: functions: functional 68, lib 701, matching 11013, unstarted 4261
+- status table: BYTES matching: 1722424 of 2774280 reconstructable (62.085%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 28 functions, 1649 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. One `matcher` (Sonnet) on the code the headers108 changes unblocked (report `recon/notes/reports/headers108_2026-11-29.md`): vehsys40d560.cpp file 1 (0x40d560-0x40da84; 0x40d570 DIFF regalloc, blockers.csv) and filec40eec8 part A; then move the swapped vehsys40da9c/ded8/e1bc and filec40eec8b off the overlays (W-055/W-056 stay open until then). Next range after 0x40f644 (inputconfigp report). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. One `matcher` (Sonnet) on filec40eec8 part A (unblocked by headers108, report `recon/notes/reports/headers108_2026-11-29.md`); vehsys40d560 file 1: part 2 swapped, 0x40d570 at its stop rule (6 rounds, blockers.csv; ctor waits with it); then move the swapped vehsys40da9c/ded8/e1bc and filec40eec8b off the overlays (W-055/W-056 stay open until then). Next range after 0x40f644 (inputconfigp report). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
