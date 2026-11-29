@@ -4,7 +4,7 @@
 // headers109 2026-11-29), its record mountable_p.h RepairModDefinition (was AeRec), `def` the Damage::Component (was AeDef). All names GUESSES.
 #include "vehicle_p.h"
 
-static VectorPtr<RepairModDefinition *> aeRecs;                          // BSS 0x71e034 (static pair 0x40f12c / 0x40f13c)
+VectorPtr<RepairModDefinition *> aeRecs;                          // BSS 0x71e034 (static pair 0x40f12c / 0x40f13c) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 void RepairModState::sub_40f000(int id, int extra, Obj9c8 *o)       // 0x40f000 (vehicle_p.h; GUESS 0.1: setData; `extra` is a Damage::Component pointer, int there)
 {

@@ -10,7 +10,7 @@
 // 0x40d9d8 (not in the brief's function list: it follows the literal 0x40d9d4) is the lookup-or-create of the record.
 #include "esDamage.h"
 
-static VectorPtr<ArmorDefinition *> armorRecs;                 // BSS 0x71d3e0 (static pair 0x40da64 / 0x40da74)
+VectorPtr<ArmorDefinition *> armorRecs;                 // BSS 0x71d3e0 (static pair 0x40da64 / 0x40da74) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 // 0x40d7ec (esDamage.h DamageSink::sub_40d7ec, GUESS 0.2; defined as ArmorState's here because retail returns a float (st0), esDamage.h declares void: request):
 // the armor takes `*amount` of a hit: the weights a..d scale the record's factors (the limit entry with the hit's id adds a * its first factor), e is

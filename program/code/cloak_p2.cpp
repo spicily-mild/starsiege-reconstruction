@@ -4,7 +4,7 @@
 // in code). 0x40fab0 is the next file's helper A copy. All names GUESSES. Layout: vehicle_p.h CloakState (was the overlay CloakMem of vehsys40f644_p.h; headers109 2026-11-29).
 #include "vehicle_p.h"
 
-static VectorPtr<CloakDefinition *> cloakRecs;                  // BSS 0x71e044 (static pair 0x40fa90 / 0x40faa0)
+VectorPtr<CloakDefinition *> cloakRecs;                  // BSS 0x71e044 (static pair 0x40fa90 / 0x40faa0) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 void CloakState::sub_40f8d4(float t)                           // 0x40f8d4 (vehicle_p.h; GUESS 0.2: stops the cloak unless it is locked)
 {

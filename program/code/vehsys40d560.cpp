@@ -9,7 +9,7 @@
 // 0x40d9d8 (not in the brief's function list: it follows the literal 0x40d9d4) is the lookup-or-create of the record.
 #include "esDamage.h"
 
-static VectorPtr<ArmorDefinition *> armorRecs;                 // BSS 0x71d3e0 (static pair 0x40da64 / 0x40da74)
+VectorPtr<ArmorDefinition *> armorRecs;                 // BSS 0x71d3e0 (static pair 0x40da64 / 0x40da74) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 ArmorState::ArmorState()                                    // 0x40d560
 {

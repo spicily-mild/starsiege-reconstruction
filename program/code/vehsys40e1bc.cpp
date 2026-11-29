@@ -8,7 +8,7 @@
 #include "vehicle_p.h"
 #include <simDamageEv.h>
 
-static VectorPtr<CapacitorDefinition *> partRecs;                    // BSS 0x71d410 (static pair 0x40e4ac / 0x40e4cc)
+VectorPtr<CapacitorDefinition *> partRecs;                    // BSS 0x71d410 (static pair 0x40e4ac / 0x40e4cc) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 static Random partRandom;                                // BSS 0x71d420 (seed 0x8377)
 
 CapacitorState::CapacitorState()                                   // 0x40e1bc

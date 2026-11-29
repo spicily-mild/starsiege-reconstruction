@@ -8,7 +8,7 @@
 // mountable_p.h BoosterDefinition (was ToggleRec), `def` the Damage::Component (was ToggleDef: f18 = maxHealth, f1c = health); all names are GUESSES.
 #include "vehicle_p.h"
 
-static VectorPtr<BoosterDefinition *> toggleRecs;                // BSS 0x71d3f0 (static pair 0x40dcd0 / 0x40dce0)
+VectorPtr<BoosterDefinition *> toggleRecs;                // BSS 0x71d3f0 (static pair 0x40dcd0 / 0x40dce0) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 BoosterState::BoosterState()                                 // 0x40da9c
 {

@@ -7,7 +7,7 @@
 // 0x477d44 calls 0x40fc08; the value +0x14 (v14) was Vehicle::unk388 (tank4: a factor of the turn rate). All names GUESSES. Layout: vehicle_p.h EngineState (was the overlay EngineMem of vehsys40f644_p.h; headers109 2026-11-29).
 #include "vehicle_p.h"
 
-static VectorPtr<EngineDefinition *> engineRecs;                // BSS 0x71e054 (static pair 0x40fd10 / 0x40fd20)
+VectorPtr<EngineDefinition *> engineRecs;                // BSS 0x71e054 (static pair 0x40fd10 / 0x40fd20) (external, not static: ~DatPlugin 0x4188d4 clears it, 2026-11-29)
 
 EngineState::EngineState()                                   // 0x40fac8 (GUESS 0.1)
 {
