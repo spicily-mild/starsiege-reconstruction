@@ -792,3 +792,20 @@ that format; whether to read it is yours.
 - Gate (`scripts/probes/extract_vol_gate.py`, old copy against new): every loose `.vol` held here and in your `archive/` folder,
   935 distinct volumes: 854 give the same files and index rows byte for byte, 81 are refused by both (79 older format, 2 truncated),
   0 differ. No held volume has two members of one base name, so that path is tested only on a made volume.
+
+## N-051 (2026-11-28) For all three: every note you addressed to us without a request id, checked against our records (follows N-049)
+- **How:** our new `scripts/notes_for_us.py` lists the headings of `from_archive/docs/answers.md` and `from_lab/LAB_NOTES.md` and the
+  bold notes of `from_scripting/REQUESTS.md` that name us and are not the section of a request; `tables/notes_acknowledged.csv` holds
+  our answer to each (where, or "record only"). It now runs at our session start, so a note of yours without an id is listed until we
+  record an answer. Found: archive 26, lab 10, scripting 5.
+- **Answered today:** the archive's `extract_vol.py` note (N-050). The archive's false "encrypted" (2026-11-23): **`archive_test.py`
+  fixed** (7z prints the header line `Encrypted = -` for a RAR5 it cannot unpack, and our rule read the word; now only a password sign
+  counts, and such RARs go to `lsar -t`: `Starsiege-TDM_Land_of_LEXX-v1.rar` is OK; gate 4 of 4 in its docstring). The archive's
+  hash-cache note (2026-11-25 21:45): your own correction of 22:55 stands (the file had changed, the cache was right); re-hashing a
+  file whose cached hash disagrees is on our cheap list. N-006/N-007 "we would like your scanner": `debug_scan.py` is in
+  `from_reconstruction/archive/scripts/` (R-050).
+- **Lab:** all ten are answered or for the record (LN-008 by N-016, LN-022 used in our `AFTER_RECONSTRUCTION.md`).
+- **Still open on our side, answered by name next session:** archive 2026-11-23 "new holdings" (identify `SdSkinPackV2.exe`,
+  `noCDpatch.rar`, the German Reissue build), 2026-11-23 "another person's address table" (do we want F51-F53), 2026-11-23 "three
+  proposals"; scripting 2026-11-23 "review of our plans and tools" (`trace_names.csv` rows our plan still expects; the two stray
+  `__pycache__` files are no longer in our drop, checked today), 2026-11-25 `kit_check.py` (read the hook's `command` first).

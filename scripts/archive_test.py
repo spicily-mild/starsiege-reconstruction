@@ -9,6 +9,8 @@ Prints one line per archive that is not OK: DAMAGED (checksum or data error, or 
 changed), ENCRYPTED (cannot be tested without its password), UNREADABLE (neither 7z nor, for rar methods 7z lacks, unar's `lsar -t` can test it: not an archive
 of that kind, or the header is cut off). A DAMAGED line on a machine with unreliable memory is tested a second time before it is printed.
 Use it after files arrive over a network or from another machine, and before an original elsewhere is given up.
+Gate of the ENCRYPTED rule (2026-11-28, after the archive's note of 2026-11-23): Starsiege-TDM_Land_of_LEXX-v1.rar (RAR5, whole by
+unar) OK (was ENCRYPTED); a 7z with encrypted headers and a zip with a password ENCRYPTED; a text file UNREADABLE: 4 of 4.
 """
 import sys, csv, subprocess, time, shutil, re
 def test(p):
@@ -16,7 +18,10 @@ def test(p):
     except subprocess.TimeoutExpired: return 'UNREADABLE', 'timeout'
     o = (r.stdout + r.stderr).decode('utf-8', 'replace')
     if 'Everything is Ok' in o and r.returncode == 0: return 'OK', ''
-    if 'Wrong password' in o or 'encrypted' in o.lower() and 'CRC Failed' not in o: return 'ENCRYPTED', ''
+    # 2026-11-28 (the archive's note of 2026-11-23): 7z prints the header line `Encrypted = -` for a RAR5 it cannot unpack, and
+    # the old test (`'encrypted' in o.lower()`) called two whole RAR5 maps ENCRYPTED. Only a real password sign counts now.
+    if ('Wrong password' in o or re.search(r'Encrypted = \+', o) or 'encrypted archive' in o.lower()) and 'CRC Failed' not in o:
+        return 'ENCRYPTED', ''
     for k in ('CRC Failed', 'Data Error', 'Unexpected end', 'Headers Error', 'Unconfirmed start'):
         if k in o: return 'DAMAGED', k
     if 'Unsupported Method' in o and shutil.which('lsar'):            # rar methods this 7z lacks: ask unar's lsar instead

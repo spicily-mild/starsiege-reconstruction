@@ -5779,3 +5779,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   the lab's LAB_NOTES.md, bold notes of scripting's REQUESTS.md; request sections left to exchange_check.py) against
   `tables/notes_acknowledged.csv`; in session_start.py. Gate met: the extract_vol.py note was listed open, and closed once N-050 was
   recorded. 41 notes found (archive 26, lab 10, scripting 5); the sweep (0b) fills the rest.
+  Item 0b, the sweep (two sonnet agents, 12 and 11 tool calls, archive then lab+scripting; claims spot-checked: EXCHANGE_REQUESTS:88,
+  EXCHANGE_NOTES:709/714, archive_test.py:19): 41 notes, 36 answered or for the record, 5 open (STATUS item 0). Report
+  `docs/notes_sweep_2026-11-28.md`. `archive_test.py`: 7z's header line `Encrypted = -` made two whole RAR5 files ENCRYPTED; the rule
+  now takes only a password sign (gate 4 of 4). N-051.
+  §4a Pilot and Campaign script names: 24 members renamed in `SaveGame.h` (was-comments, 24 placeholder_names.csv rows); the uses in
+  20 recon files by the new `scripts/member_rename.py` (scope- and object-aware, for names two classes share: str1c, str2c);
+  `header_change.py SaveGame.h`: 46 includers same, 0 CHANGED; `script_fields.py --check`: Pilot differs 1 (the sounds array), Campaign 0.
+  The first full check FAILED: `vehCustController_p.h` holds a reduced second `class Campaign` (flag14, intfe7c), so the two files
+  that compile against it broke and `header_change.py SaveGame.h` never listed them. Renamed there too; 59 includers same; full check:
+  relink identical outside .reloc (M4+ 885 swaps), table lint fixed (CRLF and "(this commit)" in the new rows). `member_rename.py`
+  now prints every definition of the class in recon/include. recon ec468c5.
