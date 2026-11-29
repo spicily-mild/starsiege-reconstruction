@@ -20,8 +20,14 @@
 class ProjDef
 {
 public:
+   // datplugin 2026-11-29: a constructor (retail 0x4108a0 tests operator new's result before its memset, which Borland emits only for a
+   // class with one) and the size 0x164 (the memset and the allocation of 0x4108a0; was 0x144 here).
+   ProjDef() {}
    int   id;                 // +0x00 (the lookup 0x4487dc compares it)
-   char  pad04[0x5c - 4];
+   char  pad04[0x50 - 4];
+   int   i50;                // +0x50 (-1 in a new definition, 0x4108a0)
+   int   i54;                // +0x54 (-1 likewise)
+   int   i58;                // +0x58 (-1 likewise)
    float f5c;                // +0x5c (compared with a constant in 0x44a4e8)
    char  pad60[0x64 - 0x60];
    float f64;                // +0x64
@@ -50,6 +56,7 @@ public:
    char  pad139[0x13c - 0x139];
    float f13c;               // +0x13c
    float f140;               // +0x140 (damage radius, guess)
+   char  pad144[0x164 - 0x144];
 };
 
 class ProjDef;
