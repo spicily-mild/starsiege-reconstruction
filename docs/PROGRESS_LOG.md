@@ -5898,4 +5898,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   EngineState (was C374; 0x30 B, not the requested 0x38: +0x30/+0x34 are Vehicle members); Cloak/Engine/ReactorDefinition in
   mountable_p.h; W-057 resolved (CloakState::getScope); W-055/W-056 open (filec40eec8.cpp part A keeps C0ae4Mem: esDamage.h vs
   vehicle_p.h). Names only (header_change.py); lead re-check: check_state --full ALL CHECKS PASSED (1026 files, 62.135%).
-  Open: tank_p.h/herc_p.h still declare unk388 (report recon/notes/reports/headers109_2026-11-29.md).
+  Open: tank_p.h/herc_p.h still declare unk388; vehicle_m1.cpp reads the engine object through the SysStatus24 stand-in;
+  ShieldEffectList::ref declared int (getScope casts it to ReactorDefinition) (report recon/notes/reports/headers109_2026-11-29.md).
