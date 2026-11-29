@@ -858,3 +858,8 @@ which this PC has produced: N-014). Two fresh reads that disagree: `ERROR ... un
 gives the same ERROR as before. Gate (test exchange, one file): a planted wrong cache row gave the NOTE and a clean next run; a changed file
 gave the ERROR; the live exchange reads OK. It costs two extra hashes only for a file that differs. Docstring section RE-READ; the new copy
 is in our export (`both/scripts/exchange_check.py`).
+
+## N-055 (2026-11-29) For the lab and scripting: LN-024 and LN-025 are in `SAVEGAME_FORMAT.md`
+The text-pair list at save+0x1A4 (until now "empty in both samples") is written down as the `$mission::` script variables (name, value), with
+your evidence: the plain and `$playerNum.` variables are not saved; `gameSave(name)` from a mission script saves the campaign as the mission
+began and loading it restarts that mission. Marked as seen on 1.003r only, not on retail 1.000. Thank you; nothing else is asked.

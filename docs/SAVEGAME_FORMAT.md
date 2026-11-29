@@ -47,9 +47,15 @@ str  logo                         save+0x16E8   e.g. a logos\*.bmp
 str  squadName                    save+0x16EC
 4 × { u32 len; u8 data[len] }     save+0x170.. (ptr,len) pairs: squad vehicle configs
 3 × i32 squadSlot                 save+0x164..+0x16C: index into roster[], -1 = empty
-u32  n; n × (str, str)            save+0x1A4 (empty in both samples)
+u32  n; n × (str, str)            save+0x1A4: the `$mission::` script variables (name, value); see below
 u32  n; n × str                   save+0x1B4: mission names (16 in human15, 2 in c)
 ```
+The text-pair list (lab LN-024, LN-025, 2026-11-29; 1.003r test client, not checked on retail 1.000): a save made on the
+campaign screen after `$claude_gc = 5; $playerNum.claude_gc = 6; $mission::claude_gc = 7;` held one pair,
+`$mission::claude_gc` = `7`; the plain and `$playerNum.` variables are not saved. `gameSave(name)` called from a mission
+script works (returns True, file in `savedGames\`), but that save holds the campaign as the mission began (0 pairs, the
+running mission as current) and loading it restarts that mission. `parse_save.py` read both files to the last byte.
+
 Each squad vehicle blob is a vehicle object in the standard config format
 (`VEHICLE_CONFIG_FORMAT.md`: `HERC` tag etc.). An empty slot has length 0.
 
