@@ -8,6 +8,57 @@
 #define _DATPLUGIN_P_H_
 
 #include "simConsolePlugin.h"
+#include <tVector.h>
+
+// The global definition lists ~DatPlugin 0x4188d4 clears (part 2, 2026-11-29). All are defined in other files (retail BSS; a variable's
+// mangled name carries no type, so the element types here are stand-ins, GUESS 0.3) except the ones marked "no defining file".
+struct ArmorDefinition; struct BoosterDefinition; struct CapacitorDefinition; struct RepairModDefinition; struct EngineDefinition;
+struct CloakDefinition; struct EcmRecord; struct ShieldDefinition; struct ShieldModulatorDefinition; struct ShieldAmplifierDefinition;
+struct ComponentDefinition { int w[5]; };   // 20 B (the Vector<ComponentDefinition> element)
+struct WeaponDefinition { int id; };   // freed with plain operator delete (retail 0x448508): no destructor (stand-in, GUESS)
+class ProjDef;   // the class is in projectile_p.h (lead 2026-11-29: was a stand-in `struct ProjDef { int id; }` here, which would clash with it; including projectile_p.h made the object 19 KB and the placement failed). ProjDef has no destructor: `delete` of it is plain operator delete either way
+struct HardPointDefinition { int w[3]; };   // 12 B element (retail TD 0x4190a0 "Vector<HardPointDefinition>", Vector<T> dtor 0x418dfc)
+// 0x71e4c4 list entries: three strings (+8, +0xc, +0x24, freed with operator delete[] 0x44854c) and a Vector at +0x30 (GUESS 0.2)
+struct TurretDefinition { int w0, w4; char *name8; char *nameC; char pad10[0x24 - 0x10]; char *name24; int w28, w2c; Vector<HardPointDefinition> v30; };
+// VehicleDefinition 392 B (RTTI), vtable 0x6b7008 (only the destructor 0x418b7c); the members after +0x118 are the four Vectors its
+// destructor clears (retail 0x418b7c) and two heap lists of Vector<int>* at +0x180/+0x184. Names GUESS 0.2 (no strings name them).
+// Element names are the retail type descriptors of the Vector instances (0x419040-0x4191a8): Vector<MountPointDefinition> (16 B, 0x418ee4),
+// Vector<HardPointDefinition> (12 B, 0x418dfc), Vector<ComponentDefinition> (20 B, 0x40dcf0), Vector<ConfigurationDefinition> (12 B, 0x40ddd8);
+// their members are unknown (sizes only): stand-ins; member names of the vehicle GUESS 0.4.
+struct MountPointDefinition { int w[4]; };
+struct ConfigurationDefinition { int w[3]; };
+class VehicleDefinition
+{
+  public:
+   virtual ~VehicleDefinition();
+   char pad04[0x118 - 4];
+   Vector<MountPointDefinition> mounts;    // +0x118 (0x418ee4 dtor)
+   Vector<HardPointDefinition> hardPoints;     // +0x128 (0x418dfc dtor)
+   Vector<ComponentDefinition> components;       // +0x138 (0x40dcf0 dtor)
+   Vector<ConfigurationDefinition> configs;       // +0x148
+   char pad158[0x180 - 0x158];
+   VectorPtr<Vector<int> *> *listA;   // +0x180 (heap list of Vector<int>*; GUESS 0.2)
+   VectorPtr<Vector<int> *> *listB;   // +0x184
+};
+extern VectorPtr<VehicleDefinition *> vehicleDefs;                  // 0x71f860 (esCSDelegate.cpp)
+extern VectorPtr<WeaponDefinition *> weaponDefs;                    // 0x7208c0
+extern VectorPtr<ProjDef *> projDefs;   // 0x71e58c. NOTE: projectile_p.h declares it Vector<ProjDef *>; ~DatPlugin matches retail with VectorPtr (datplugin2): a file that includes both headers must settle which
+extern VectorPtr<TurretDefinition *> turretDefs;                    // 0x71e4c4 (turret_x3.cpp calls count/array turretDefCount/turretDefArray)
+extern VectorPtr<ComponentDefinition *> componentDefs;              // 0x71e064
+extern VectorPtr<ShieldDefinition *> shieldDefinitions;             // 0x71f434
+extern VectorPtr<ShieldModulatorDefinition *> shieldModulatorDefinitions;  // 0x71f444
+extern VectorPtr<ShieldAmplifierDefinition *> shieldAmplifierDefinitions;  // 0x71f454
+extern VectorPtr<CapacitorDefinition *> partRecs;                   // 0x71d410
+extern VectorPtr<RepairModDefinition *> aeRecs;                     // 0x71e034
+extern VectorPtr<BoosterDefinition *> toggleRecs;                   // 0x71d3f0
+extern VectorPtr<void *> list74bc4c;                                // 0x74bc4c (GUESS name; no defining file found)
+extern Vector<void *> list74b830;                                // 0x74b830 (GUESS name; no defining file found)
+extern Vector<void *> list74b840;                                // 0x74b840 (GUESS name; no defining file found)
+extern Vector<void *> engineRecs;                    // 0x71e054
+extern Vector<void *> cloakRecs;                      // 0x71e044
+extern Vector<void *> ecmRecords;                           // 0x71d81c
+extern Vector<void *> toggledRecords;                       // 0x71dc28
+extern Vector<void *> armorRecs;                      // 0x71d3e0
 
 class DatPlugin : public SimConsolePlugin
 {
