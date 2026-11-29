@@ -5,8 +5,7 @@
 #include "flyer_p.h"
 #include <string.h>
 
-// retail 0x71e4b4 (startup anchor INIT 20, the static of the Flyer file that starts at 0x43b080; GUESS name 0.2, twin of tankDamageLists 0x71e494)
-extern Vector<int> flyerDamageLists;
+// flyerDamageLists (retail 0x71e4b4): declared in flyer_p.h
 
 // 0x43ae28 (vtable slot 59, GUESS 0.3; twin of Tank 0x43296c): build the damage lookup of the vehicle, clear 13 of its entries, and fill the
 // global list once with one entry per slot

@@ -93,4 +93,8 @@ public:
    Persistent::Base::Error write(StreamIO &sio, int version, int user);  // slot 1, 0x442148
    DECLARE_PERSISTENT(Flyer);            // slot 5 getClass 0x4420ac, retail static 0x6b966c (TaggedClass<Flyer>, 'FLYR')
 };
+
+// the global Vector<int> of the Flyer file that starts at 0x43b080 (retail 0x71e4b4, startup anchor INIT 20; GUESS name 0.2, twin of
+// tankDamageLists 0x71e494 in tank_p.h); used by flyer_p5b.cpp slot 59
+extern Vector<int> flyerDamageLists;
 #endif
