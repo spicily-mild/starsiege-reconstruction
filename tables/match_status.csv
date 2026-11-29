@@ -928,9 +928,9 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x43750c,,class:Flyer,256,unstarted,,0,,,0
 0x43760c,Flyer::onDeleteNotify,class:Flyer,32,matching,100.0,0,,integration-relink,0
 0x43762c,,class:Flyer,144,unstarted,,0,,,0
-0x4376bc,,class:Flyer,92,unstarted,,0,,,0
-0x437718,,class:Flyer,28,unstarted,,0,,,0
-0x437734,,class:Flyer,72,unstarted,,0,,,0
+0x4376bc,,class:Flyer,92,matching,100.0,0,,integration-relink,0
+0x437718,,class:Flyer,28,matching,100.0,0,,integration-relink,0
+0x437734,,class:Flyer,72,matching,100.0,0,,integration-relink,0
 0x43777c,,class:Flyer,576,unstarted,,0,,,0
 0x4379bc,,class:Flyer,148,unstarted,,0,,,0
 0x437a50,,class:Flyer,284,unstarted,,0,,,0

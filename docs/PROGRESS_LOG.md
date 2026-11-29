@@ -5803,3 +5803,11 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   PASSED.** Headers agent (9 requests): five Flyer overrides in flyer_p.h (recon 8a80463). Sonnet matcher: argument order of
   buildDamageLookup fixed, Flyer's own damage-list static 0x71e4b4 (`flyerDamageLists`, guess 0.2) instead of Tank's (recon b6b19c3,
   main 3489012). Lead re-checked: vtable entries in retail, relink. Open: the static into flyer_p.h; what rtti_classes.csv "vtables" holds.
+
+## 2026-11-28 (102nd): flyer_p1b swapped (887 files); flyerDamageLists into flyer_p.h
+- `flyerDamageLists` (0x71e4b4, guess 0.2) declared in flyer_p.h, the local extern in flyer_p5b.cpp dropped (recon e3410c7). `tables/rtti_classes.csv`
+  "vtables" holds 1.004 addresses (trap 16 of HANDOFF_MATCHING §8); retail Flyer 0x6b9474 is in `rtti_classes_retail.csv`.
+- `file_twins.py` at its defaults: 0 runs left. With `--min-funcs 2 --min-bytes 100 --min-sim 0.8`: two leads. 0x4376bc-0x43777c (Flyer
+  stepGate, onSimTimerEvent, stepIfDue; twin herc_p1a, similarity 1.000) written by the lead as flyer_p1b.cpp: 3/3 exact, members
+  stepDelta/lastStep/prevStep at +0xc7c..+0xc84 (names GUESSES, as Herc/Tank). check_state --full ALL CHECKS PASSED, 887 files.
+  Left: 0x524550-0x5246b8 (2 functions, 360 B, twin simGuiChatRecieve_p7).

@@ -81,6 +81,7 @@ recon/program/code/tank_p3c.cpp,tank_p3c.obj,0x4369e8,0x436a84,,,1
 recon/program/code/tank_p3d.cpp,tank_p3d.obj,0x436a84,0x436c48,,,1
 recon/program/code/tank_p3e.cpp,tank_p3e.obj,0x436c48,0x436f68,0x6b9324,0x6b941c,3
 recon/twins/int/code/SelectionSet_43760c.cpp,SelectionSet_43760c.obj,0x43760c,0x43762c,,,1
+recon/program/code/flyer_p1b.cpp,flyer_p1b.obj,0x4376bc,0x43777c,,,1
 recon/program/code/flyer_p2b.cpp,flyer_p2b.obj,0x4381b4,0x4381cc,,,1
 recon/program/code/flyer_p2c.cpp,flyer_p2c.obj,0x4386cc,0x4386e4,,,1
 recon/program/code/flyer_p3a.cpp,flyer_p3a.obj,0x4391a8,0x4391ac,,,1
