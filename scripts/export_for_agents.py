@@ -48,6 +48,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/ted_tool.py', 'N-013: terrain reader for all (made for the lab, L-014): .ted.vol members, GridFile .dtf, GridBlock .dtb; needs vol_hash.py and lzh_decode.py beside it'),
  ('both', 'scripts/vol_hash.py', 'N-013: Darkstar volume members and their sha256 (ted_tool.py reads volumes with it)'),
  ('both', 'scripts/lzh_decode.py', 'N-013: decoder for the Darkstar LZH stream (ted_tool.py, decode_vehicle_config.py need it beside them)'),
+ ('both', 'scripts/extract_vol.py', 'N-050: Darkstar .vol extractor: names truncated volumes (--salvage writes the whole blocks), no longer overwrites members of one base name (new _index.csv column file); needs lzh_decode.py beside it'),
  ('lab', 'scripts/ted_tool.py', 'L-014: dump and check terrain: .ted.vol members, GridFile .dtf, GridBlock .dtb (heights, materials, light map); heights CSV of the whole terrain (157 of 157 held volumes parse to the last byte; needs lzh_decode.py, vol_hash.py)'),
  ('lab', 'scripts/vol_hash.py', 'L-014: Darkstar volume members (ted_tool.py reads volumes with it); also the member sha256 index'),
  ('lab', 'scripts/parse_recording2.py', 'R-033: walks a .rec to its end (55 of 56 distinct Starsiege recordings; kinds, frames, packets)'),

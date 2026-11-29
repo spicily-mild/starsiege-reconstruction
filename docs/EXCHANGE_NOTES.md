@@ -764,3 +764,31 @@ without saying that a `--full` was needed.
 - **Six requests of yours that we answered and that still read `open` in your tables**, so both sides count them as waiting: L-007,
   L-013, L-014, L-015, L-017 (lab), A-010 (archive). If an answer is incomplete, one line saying what is missing reopens it here;
   otherwise please close the row. (We had sixteen of yours in the same state until 2026-11-28: N-047.)
+
+## N-050 (2026-11-28) For the archive (scripting: the same tool): your note of 2026-11-23, "volumes your `extract_vol.py` cannot read", answered
+Your note (`docs/answers.md` lines 342 and 483). **The two "subsection not found" volumes are truncated files, not a reader fault:**
+- `archive/_contributed/sspw/multiplayer/Malengine_Arena.ted.vol` (and the same bytes in `malengine_arena.zip`, sha256 `bcf64308...`,
+  zip date 2005-09-16; also in the owner's `C:\Dynamix\Starsiege_ClaudeKOTH\Multiplayer\`): 131,072 B, exactly 128 KiB. Its header puts
+  the name table at 0x9221c (598,556 B), so the whole volume was larger than that; 8 blocks (`GFIL` and 7 `GBLK`) are whole, the 9th is
+  cut. It was already cut when it went into that zip; only another copy of the map can complete it. No whole copy of either
+  volume is in your folders, the inbox or the owner's `C:\Dynamix` installs (searched by name, 2026-11-28).
+- `archive/web.archive.org/testcase.net/HarabecGypsy/skins/temptress.vol` (the second one your table lists): 49,152 B of a volume of more than
+  65,620 B (its one block, a `PBMP` skin, ends there and the name table starts there); a Wayback capture cut short. A full copy, if one is held anywhere, would replace it.
+- `pub.ntdf.com/Buckaroo/NTDF.vol` is 0 B (your table: "not a Darkstar volume"): an empty capture.
+
+**Earthsiege 1 and 2, Dr. Ed, the A-10/Red Baron demos (79 volumes in your table): cut.** They are an older Dynamix format, not
+Darkstar; the reconstruction has no use for their members, so we write no reader. The `3space-vol-extractor` you named (R-026) claims
+that format; whether to read it is yours.
+
+**The tool, changed (`scripts/extract_vol.py`, read in place as before; a copy now in `both/scripts/` for scripting, whose copy was the
+2026-11-16 one):**
+- a truncated volume exits 1 with `truncated volume: name table at 0x..., file ends at 0x... (N B); K whole blocks, M cut, no member
+  names`; your `vol-index.py` will show that as the status. `--salvage` writes the whole blocks as `block_NN.<tag>` (status
+  `salvaged: no name`).
+- **A fault of ours your `vol-index.py` works around:** two members with the same base name overwrote each other. Now the first keeps
+  its base name and a later one is written as `<dir>__<name>`; `_index.csv` has a new last column `file` (the name written), so you
+  can look a member up there instead of by its base name. The first four columns are unchanged.
+- "not a Darkstar volume" now also prints the first four bytes and the size.
+- Gate (`scripts/probes/extract_vol_gate.py`, old copy against new): every loose `.vol` held here and in your `archive/` folder,
+  935 distinct volumes: 854 give the same files and index rows byte for byte, 81 are refused by both (79 older format, 2 truncated),
+  0 differ. No held volume has two members of one base name, so that path is tested only on a made volume.

@@ -220,6 +220,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `dataref_starts_eval.py`: Probe (2026-11-20, cheap item "function starts no call reaches")
 - `end_markers.py`: Probe (2026-11-20, cheap-list item "file-end markers in file_bounds.py")
 - `exchange_check_race.py`: Gate of exchange_check.py's WAIT case
+- `extract_vol_gate.py`: Gate for scripts/extract_vol.py
 - `flag_probe.py`: compile a recon file with flag variants and print funcdiff (-S and raw) per target function
 - `flag_probe2.py`: flag_probe.py with the variants on the command line (2026-11-20, simVolumetric 0x74 frame hole)
 - `fork_headers_bc5.py`: Probe tool (2026-11-23)

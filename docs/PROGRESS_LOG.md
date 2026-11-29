@@ -5766,3 +5766,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   five declarations; it tried to edit the shared header and to shadow it, was refused both times and stopped. Nothing in the relink;
   the draft and the header request are committed in recon (`notes/reports/twin43ae28_2026-11-28.md`). The brief should have had the
   headers request made before the matcher was sent: a twin of a class part needs the twin's declarations in the class first.
+
+## 2026-11-28 (100th): STATUS item 0a, the archive's note on `extract_vol.py`, answered (N-050)
+  The two "subsection not found" volumes of the archive's table are truncated files, not a reader fault: `Malengine_Arena.ted.vol`
+  (131,072 B; name table at 598,556 B; the same bytes in the 2005 zip and the owner's KOTH install) and `temptress.vol` (a Wayback
+  capture, 49,152 of more than 65,620 B). Earthsiege 1/2 and the other pre-Darkstar volumes (79): cut, no reader. `extract_vol.py`:
+  names a truncated volume (`--salvage` writes the whole blocks), and no longer lets members of one base name overwrite each other
+  (new `_index.csv` column `file`; the archive's vol-index.py had worked around it). Gate `scripts/probes/extract_vol_gate.py`:
+  935 distinct volumes held here and in the archive, 854 identical, 81 refused by both, 0 different. Exported to `both/scripts/`
+  (scripting held the 2026-11-16 copy); copies read back.
