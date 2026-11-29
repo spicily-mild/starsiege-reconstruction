@@ -1,0 +1,5 @@
+start _componentTypeShortId_qqrpp12ComponentRe_0x419354: exact False, same size False, -S 91.1%, raw 77.2%
+round 1: 25 candidates
+round 2: 69 candidates
+round 3: 68 candidates
+best: (none) -> exact False same size False -S 91.1 raw 77.2 (start -S 91.1 raw 77.2); body in -

@@ -1,0 +1,16 @@
+@@ old
+void setComponentDefinition(int id, ComponentRec *rec, int unused)
+{
+@@ addr
+void setComponentDefinition(int id, ComponentRec *rec, int unused)
+{
+   int *keep = &unused;
+@@ ref
+void setComponentDefinition(int id, ComponentRec *rec, int &unused)
+{
+   int *keep = &unused;
+@@ vol
+void setComponentDefinition(int id, ComponentRec *rec, int unused)
+{
+   int local = unused;
+   int *keep = &local;
