@@ -1,6 +1,6 @@
 """Per-file match report for compiled Tribes TUs (the work queue for back-porting files to the 1999 version, plan §9 step 3-4).
 
-usage: .venv/bin/python scripts/tu_report.py [OBJDIR=work/cov/cov]            ranked summary of every object in OBJDIR
+usage: .venv/bin/python scripts/tu_report.py [OBJDIR=work/cov/cov]            ranked summary of every object in OBJDIR (work/cov/all when cov/cov is not there: the table of 2026-11-20 and of 2026-11-28 were made from it, 1 min 45 s)
        .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME            one file, function by function, with the first difference
        .venv/bin/python scripts/tu_report.py [OBJDIR] --file NAME --disp     ... plus a table of member offsets/immediates that differ (--disp-all: also equal ones)
 Writes tables/tu_report.csv (one row per compiled function).
@@ -25,7 +25,9 @@ import calibrate as c
 
 TEXT0, TEXT1 = 0x401108, 0x6a6684
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-objdir = args[0] if args and os.path.isdir(args[0]) else ROOT + '/work/cov/cov'
+if args and not os.path.isdir(args[0]): sys.exit('tu_report.py: no such object folder: ' + args[0])   # was a silent fall back to the default (2026-11-28)
+objdir = args[0] if args else ROOT + '/work/cov/cov'
+if not args and not os.path.isdir(objdir): objdir = ROOT + '/work/cov/all'   # the sweep's objects of the unchanged Tribes files; cov/cov has not been on disk since 2026-11-20
 one = sys.argv[sys.argv.index('--file') + 1] if '--file' in sys.argv else None
 
 exe = c.load_exe(); d, secs = exe

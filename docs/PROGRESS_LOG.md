@@ -5713,3 +5713,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   open-source ogg-winmm CD-audio emulator (PDB path, strings; read, not run; not kept: no evidence for the 1999 source).
   Note N-047 (closures, the two answers, the lab's older `session_review.py`); tables imported, drop exported (2,572 files), marked,
   RESULT: OK. No recon change.
+  Part 2, `tables/tu_report.csv` regenerated (was of 2026-11-20): `tu_report.py work/cov/all`, the 294 unchanged Tribes objects of the
+  compile sweep (that folder made the table of 2026-11-20 too; `work/cov/cov` has not been on disk since), 1 min 45 s. EXACT 4,026 ->
+  4,055, CALLS 235 -> 254, DIFF 272 -> 341, UNPLACED 765 -> 648: 119 functions newly placed (the retail names added since), 7 DIFF
+  now EXACT or CALLS. Worse: 4 rows. Two EXACT -> DIFF are extent artifacts (SimStarField::setVisibility 0x68fa60, 17 B placed
+  exact in a 160 B extent; NodeInstance::getObjects 0x61b518, 110 in 250: a neighbour is no longer placed, and both files are in the
+  relink); two DIFF -> UNPLACED (ESFTrailImage ctor; SimTerrain::onSimRegisterTextureEvent, file in the relink). `next_targets.py`
+  no longer says STALE TABLE; its list is 9 Tribes files (toolPlugin functional, simVolumetric 5 to fix, the rest under 2 KB).
+  `tu_report.py` now stops on a folder that does not exist (it fell back to the default silently) and takes `work/cov/all` when the
+  default is not there.

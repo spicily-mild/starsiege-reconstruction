@@ -7,11 +7,11 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 885 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-28 18:37, 886 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-28 19:07, 886 swapped files): PASS, identical outside .reloc
 - from source: 886 files: 1684244 B = 60.71% of game code, 235659 B = 56.26% of game data from source
 - status table: functions: functional 68, lib 701, matching 9764, unstarted 4408
 - status table: BYTES matching: 1685432 of 2774280 reconstructable (60.752%); libraries (linked from the original .lib) 54008 B excluded
-- tu_report (table of 2026-11-20): EXACT 4026 (686810 B), CALLS 235 (53388 B), DIFF 272 (149533 B), UNPLACED 765 (217547 B)
+- tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 153 functions, 41345 B; twins (same shape) 29 functions, 1667 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Rest of the review of 2026-11-28:** `file_twins.py` (whole-file twin sweep, gate met) gave two leads: 0x4f4a20 (732 B, twin of SimGuiAnimateBMA), 0x43ae28 (600 B, twin of tank_p2f); it is blind where `work/bsim/similar.csv` has no row (79% of the unstarted bytes); `tu_report.csv` is of 2026-11-20, `work/cov/cov` is empty (which object set made it: PROGRESS_LOG 2026-11-20). 2. Cheap, value: 24 member renames, Pilot and Campaign (`WORK_PACKAGES.md` §4a first row). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. **Twin leads of `file_twins.py`** (whole-file twin sweep, gate met): 0x4f4a20 (732 B, twin of SimGuiAnimateBMA), 0x43ae28 (600 B, twin of tank_p2f); the sweep is blind where `work/bsim/similar.csv` has no row (79% of the unstarted bytes). 2. Cheap, value: 24 member renames, Pilot and Campaign (`WORK_PACKAGES.md` §4a first row). 3. Headers: W-052 (SceneState/sceneOf/cameraFill stand-ins = ActionCoordinator, find 0x45920c, getFade 0x45aabc; row: why not yet). Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
