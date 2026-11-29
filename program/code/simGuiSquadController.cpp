@@ -11,6 +11,15 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "guiSquadController_p.h"
+#include <timer.h>
+#include "taggedClassESDestroyEvent_p.h"
+
+// The header helper set 0x50368c-0x503780 that opens this file (see above), its first code; the shared text helperSet.inl inside a
+// namespace of its own (workaround W-054). It was helperSet_50368c.cpp until 2026-11-28: as a file of its own nothing referenced it
+// and ILINK32 dropped it (trap 17).
+namespace hs50368c {
+#include "helperSet.inl"
+}
 
 // the control tags of the squad screen (retail 0x6db674-0x6db6f7, in this order; GUESS names)
 static int pilotSlotTags[3]    = { 0x23282, 0x23283, 0x23284 };                                  // 0x6db674
