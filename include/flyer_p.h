@@ -80,6 +80,11 @@ public:
    float  sub_43b1a4();                                     // 0x43b1a4 (+0x224)
    float  sub_43b1b4();                                     // 0x43b1b4 (+0x228)
    bool   sub_44006c(const SimEvent *ev);                   // 0x44006c (GUESS 0.2: hands event types 1..4 to the tracker)
+   virtual void vfunc59();                                  // slot 59, 0x43ae28
+   virtual void getMountPosition(int mount, Point3F *out);  // slot 71, 0x43afd0
+   virtual bool addForce(int ftype, const Point3F &vector, bool ignoreMass = false);   // SimMovement slot 53, 0x43b028
+   bool   sub_43aff8(SimImageTransformQuery *q);            // 0x43aff8 (GUESS 0.1, twin of Tank::sub_432a58)
+   bool   sub_43b020(SimQuery *q);                          // 0x43b020 (processQuery case 0x495, twin of Tank::sub_432a80)
    static VehicleDef *findDef(int id);   // 0x43705c
    virtual bool processArguments(int argc, const char **argv);   // 0x442618
    virtual void writeRecordedControls();                    // slot 75, 0x4426d4
