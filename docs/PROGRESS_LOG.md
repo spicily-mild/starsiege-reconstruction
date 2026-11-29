@@ -5697,3 +5697,19 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   names datRegistry_p2 (0x52c498-0x52cb8c, 5 of 6 functions, 0.992). The normal sweep found two runs, 1,332 B: 0x4f4a20-0x4f4cfc
   (twin SimGuiAnimateBMA) and 0x43ae28-0x43b080 (twin tank_p2f). 2930 of the 4408 unstarted rows (844,464 B) have no row in
   work/bsim/similar.csv, so the sweep is a hint for 79% of the unstarted bytes, not a finder.
+- 2026-11-28, 98th (lead; owner: "We need to finish last session"): the open rest of the 97th session, part 1, the exchange intake
+  (skill inbox-intake; the inbox itself is unchanged since 2026-11-19; 356 new or changed exchange files, 0 requests open for us).
+  The files were mostly run folders behind answers already in our docs (R-060 to R-063). What was behind was our own request table:
+  twelve requests the lab had answered in full between 2026-11-24 and 2026-11-28 still read open or partly. New tool
+  `scripts/request_status.py` (`--behind`, `--check`, `ID STATUS "TEXT"`; gate: 63 of 63 rows round-trip with a status cell, and
+  `--behind` named the 12 found by hand; its first form passed a round trip while reading rows with an empty answer cell wrongly:
+  the check now also wants a status cell). Closed: R-018, R-020, R-029, R-031, R-033, R-038 to R-045, R-048 (archive), R-060, and
+  R-046 by our decision (no batch 4: 59 of 60 archive missions load; the two crashes are the lab's FxStatic float). Open requests of
+  ours: 24 -> 9 (R-015 standing, R-050; R-047, R-054 to R-059 with parts answered).
+  Answered on the way (the lab's question under R-058): `damage` and `damageDetail` (ESBasePlugin, retail ids 0x12, 0x13; registered
+  0x4aef17, 0x4aef2c; cases of the switch 0x4afd38) damage nothing: each finds the first vehicle with flag 1 at +0x5d8 and prints its
+  Damage object (+0x234) through `Damage::dump` 0x463648 / `Damage::dumpContains` 0x46375c (names are guesses);
+  `SCRIPT_FACTS_FROM_RECON.md` §23. The archive's pick `picks/r063/Winmm.dll` (171,008 B, not held) is a 2018 build of the
+  open-source ogg-winmm CD-audio emulator (PDB path, strings; read, not run; not kept: no evidence for the 1999 source).
+  Note N-047 (closures, the two answers, the lab's older `session_review.py`); tables imported, drop exported (2,572 files), marked,
+  RESULT: OK. No recon change.

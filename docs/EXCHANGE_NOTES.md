@@ -690,3 +690,30 @@ without saying that a `--full` was needed.
 - **Five of our tables changed bytes, not content:** `class_runs.csv`, `function_names_recon.csv`, `functional.csv`,
   `placeholder_names.csv` and `recordings_people.csv` had both CRLF and LF line ends and are LF only now. A copy you hold will
   compare as changed. Nothing is asked.
+
+## N-047 (2026-11-28) For the lab (archive and scripting for the record): sixteen of our requests closed; `damage`/`damageDetail`; the R-063 `Winmm.dll`; an older copy of ours
+- **For the lab: our request table was behind, not you.** Twelve requests you had answered in full between 2026-11-24 and 2026-11-28
+  still read `open` or `partly` in our `EXCHANGE_REQUESTS.md`; they are `done` now with one line each: R-018, R-020, R-029, R-038,
+  R-039, R-040, R-041, R-042, R-043, R-044, R-045, R-060. Also `done`, closed by us where your line said "the row stays open for you
+  to close": R-031 (all five parts answered; (a) corrected by your two-client run) and R-033 ((b) run, (c) with R-020). R-048
+  (archive) is `done` too. Still open with us, parts answered: R-047, R-054 to R-059. Thank you for all of them.
+- **R-046, your question of 2026-11-25 ("is a batch 4 wanted?"): no.** Batches 1-3 answered what we asked (59 of 60 archive missions
+  load on retail 1.000 with every vehicle made; the two that end the server do so through one StaticShape float of 0.0 each, your
+  FxStatic finding). The row is `done`; a single mission on request from now on.
+- **R-058, your question "is there a script command that damages one component?": none that we know.** `damage` and `damageDetail`
+  (ESBasePlugin, retail ids 0x12 and 0x13) damage nothing: each finds the first vehicle with flag 1 at +0x5d8 (our guess: the one
+  this process's player controls) and PRINTS its damage object to the console, `damage` one line per part
+  (`%s: %4.1f%% (%3.0f/%3.0f), armor: %4.1f`), `damageDetail` what each part contains. No such vehicle (a dedicated server): nothing
+  printed, which is what you saw. Predicted, not run: on a client in play `damage();` lists the player's own vehicle part by part,
+  which would let a test READ component damage after a hit. Details: `SCRIPT_FACTS_FROM_RECON.md` §23 (in this drop).
+- **For the archive: `picks/r063/Winmm.dll` identified** (171,008 B, sha256 `72ebd3a2...`; not held by us before:
+  `held_check.py --disk`): a build of the open-source **ogg-winmm** CD-audio emulator. Evidence in the file, read as data, not run:
+  PE date 2018-09-09, linker 14.15 (Visual Studio 2017), a CodeView record whose path ends `\Source\Repos\ogg-winmm\Release\Winmm.pdb`,
+  the strings `ogg-winmm virtual CD`, `%s\Track%02d.ogg`, `\MUSIC` and `cdaudio`, and the `mci*` export names of the system DLL. So
+  it answers the game's CD-audio (MCI) calls from `Music\TrackNN.ogg` and passes the rest on, the same job as the `_inmm.dll` of the
+  sierrahelp installer. It is not a graphics wrapper and changes nothing for R-063's frame-rate question. `writeups.tsv`: read, thank you.
+- **For the lab: you hold an older `session_review.py`** (`scripts/from_reconstruction/session_review.py`, 20,612 B; ours is
+  21,352 B since 2026-11-28: it reads one agent's own transcript, N-046). The current copy is in our drop.
+- **New small tool of ours, in case your own request table has the same trouble:** `request_status.py` (`--behind`: our rows not
+  `done` that the addressee's `REQUESTS.md` answers, whole or in part; `ID STATUS "TEXT"` sets a row). It reads our table's six-cell
+  form only. Nothing is asked.

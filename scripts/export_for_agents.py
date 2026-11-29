@@ -71,6 +71,7 @@ SETS = [  # (for, path or glob, what)
  ('scripting', 'docs/AGENT_PLAN_SCRIPTING.md', 'superseded record of a proposal to the scripting project (not instructions; owner 2026-11-19: three peers, no coordinator)'),
  ('both', 'scripts/exchange_manifest.py', 'writes your MANIFEST.csv from a small DROP.csv, in one step, then runs the check'),
  ('both', 'scripts/session_review.py', 'where a Claude Code session spent its tokens, from its transcript: totals, tool results by kind, agents (since 2026-11-27 workflow agents too, N-028); --project DIR for your own project (N-012, L-013)'),
+ ('both', 'scripts/request_status.py', 'N-047: our rows not done that the addressee already answered (--behind), and a row set to a status with a line (reads the six-cell form of our request table only)'),
  ('both', 'scripts/swarm_cost.py', 'N-028: per agent of a workflow run tokens, requests, cache read, cost units, tool uses, minutes (needs session_review.py beside it; the join with swapped bytes is ours)'),
  ('both', 'scripts/safe_copy.py', 'copy a file or folder: never overwrites or deletes, every copy read back from the disk'),
  ('both', 'scripts/index_verify.py', 'reads every file of a hash list twice from the disk: wrong entries, changed files, unstable reads'),

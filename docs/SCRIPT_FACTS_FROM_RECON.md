@@ -603,3 +603,22 @@ function names are our guesses (0.3).
   entry 99 of the command switch's jump table (0x4afe7d) is the default, which returns `"true"` (0x4bb71d). The crash on a bare call
   that `SS function.doc` reports may belong to a later build (our 1.004 table puts that command in another case), or the stock script
   function of the same name may have run instead of the command; not checked.
+
+## 23. `damage` and `damageDetail` print a vehicle's damage state; they damage nothing (2026-11-28, for the lab's question under R-058; read in retail 1.000)
+Read from the retail command switch 0x4afd38 (Ghidra's output and disassembly: that function is not exact code yet) and from the two
+functions it calls, of which `Damage::dump` (0x463648) is byte-exact in our files and `Damage::dumpContains` (0x46375c) is a draft.
+The function names are our guesses (0.3); the command names and ids are retail's (registered at 0x4aef17 and 0x4aef2c).
+- **`damage` (ESBasePlugin, id 0x12)** takes no argument (the count is not tested). It walks the objects of the manager the plugin
+  belongs to, takes the FIRST vehicle whose flag 1 of the word at +0x5d8 is set (our guess: the vehicle this process's player
+  controls; the same flag guards client-only code in the vehicle files) and prints one console line per part of its damage object
+  (vehicle +0x234): `%s: %4.1f%% (%3.0f/%3.0f), armor: %4.1f` for a part with armor, `%s: %4.1f%% (%3.0f/%3.0f)` for one without
+  (name, percent, current/full). No vehicle with the flag: nothing is printed.
+- **`damageDetail` (id 0x13)** finds the vehicle the same way and prints, per part, what the part contains (`   contains: armor`,
+  `   contains:` and the component names).
+- **Neither changes a value.** Both return the switch's default. So "printed nothing and returned True" on a dedicated server is what
+  the code does: no object there has the flag. Predicted, not run: on a client in play (or a host), `damage();` prints the player's
+  own vehicle part by part; that would be a way to READ component damage in a test.
+- **A command that damages ONE component:** none is known. The other damage commands of the same plugin take a whole object or a
+  place: `damageObject( targetId, fValue );` and `damageArea( objectId, posx, posy, posz, radius, damage );` (usage texts in the exe);
+  `hardPointDamage` (DatPlugin) is a data-file field, not an action. In our 1.004 tables `damage` and `damageDetail` are ids 19 and
+  20 (one command more before them): the table `command_handlers_retail.csv` gives the 1.004 ids in `command_id`.

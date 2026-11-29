@@ -1,5 +1,6 @@
 local_path,sha256,bytes,what,source_url
 archive/_contributed/owner-inbox/Starsiege - Installer (SSP 7-1-2021).exe,eb7a9af875d51c1aa6d2e51760f84a172392ca89fbf8164146b9b8d926f6654c,582022333,"exe; name has: install, starsiege",owner-inbox:Starsiege - Installer (SSP 7-1-2021).exe
+archive/_contributed/reconstruction-unpacked/starsiege_complete/Uninstall.exe,4ce96294b3239711cd569be10cd9817af3f52978cefc2ac9fbcb30ec5f29ac3e,104400,exe; name has: install,reconstruction-unpacked:starsiege_complete/Uninstall.exe
 archive/_contributed/sspw/installers_and_iso/Beta - Disk 1 (Jan 11 1998).mdf,ad14b6270d91db2e3ca9e32167d067be854b949c105f3957d812c8525a2e3b44,265612896,disc image,sspw:installers_and_iso/Beta - Disk 1 (Jan 11 1998).mdf
 archive/_contributed/sspw/installers_and_iso/Beta - Disk 2 (Jan 11 1998).mdf,f144cc78ff944347b6d0927987b4be718877e8dbfbe8d18cb471659919e3a2ae,756243504,disc image,sspw:installers_and_iso/Beta - Disk 2 (Jan 11 1998).mdf
 archive/_contributed/sspw/installers_and_iso/Players Council (Aug 26 1998).iso,b48f13e81026de5a83b77432fdcb6b937348ef12d828049e8cd1f830956d37cd,32235520,disc image,sspw:installers_and_iso/Players Council (Aug 26 1998).iso

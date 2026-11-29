@@ -144,6 +144,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `reloc_pages.py`: Per-page .reloc order check [venv]
 - `reloc_runs.py`: Boundaries of objects from retail .reloc order. [venv]
 - `reloc_sim.py`: Learn ILINK32's .reloc order rule [venv]
+- `request_status.py`: Set the status of our own requests in docs/EXCHANGE_REQUESTS.md and add a line to the answer cell.
 - `retail_console_vars.py`: Console variables the retail 1.000 exe names itself [venv]
 - `retail_lookup.py`: Look a command, function, class or address up in the reconstruction project's exported tables.
 - `retail_recon.py`: Reconnaissance for the retail delink (docs/DELINK.md stage 3) [venv]
