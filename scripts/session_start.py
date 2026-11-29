@@ -20,6 +20,7 @@ print('== exchange (requests to us, answered ones, our own open ones by addresse
 print('\n'.join('  ' + l[:190] for l in ([l for l in ex[:k] if l.startswith(('ERROR', 'TWICE', 'WAIT'))] + ex[k:])[:40]))
 ht = [l for l in run('python3', '-I', 'scripts/held_twice.py').splitlines() if l.startswith('DIFFERS') and 'ours newer' in l and 'handoff/SKILL.md' not in l]   # each project's own handoff skill shares the name only   # owner 2026-11-25: the others must not fall behind
 print('== the others hold an older copy of ours (held_twice.py; tell them in a note, N-013 form): %d' % len(ht))
+print('== ' + '\n'.join('  ' + l[:170] if i else l for i, l in enumerate(run('python3', '-I', 'scripts/notes_for_us.py', '--brief').splitlines())))   # 2026-11-28 (N-049): notes without a request id were marked read unanswered
 print('\n'.join('  ' + re.sub(r'\s+', ' ', l)[:150] for l in ht[:8]))
 print('== next targets (Tribes back-ports)'); nt = run('python3', '-I', 'scripts/next_targets.py').splitlines(); cut = next((i for i, l in enumerate(nt) if l.startswith('-- Tribes files retail anchors')), len(nt)); print('\n'.join('  ' + l[:200] for l in nt[:6] + ['   (rows 5 on of the table: next_targets.py)'] * (cut > 7) + nt[cut:]))   # 2026-11-27: the whole section (it names what it cuts); 7 lines of it hid fearGuiIRCBanControl.cpp
 print('== work lists audit (scripts/work_coverage.py):'); print('  ' + run('python3', '-I', 'scripts/work_coverage.py', '--line'))

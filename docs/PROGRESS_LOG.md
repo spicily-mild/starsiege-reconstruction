@@ -5775,3 +5775,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (new `_index.csv` column `file`; the archive's vol-index.py had worked around it). Gate `scripts/probes/extract_vol_gate.py`:
   935 distinct volumes held here and in the archive, 854 identical, 81 refused by both, 0 different. Exported to `both/scripts/`
   (scripting held the 2026-11-16 copy); copies read back.
+  Item 0c: `scripts/notes_for_us.py` lists the notes addressed to us without a request id (headings of the archive's answers.md and
+  the lab's LAB_NOTES.md, bold notes of scripting's REQUESTS.md; request sections left to exchange_check.py) against
+  `tables/notes_acknowledged.csv`; in session_start.py. Gate met: the extract_vol.py note was listed open, and closed once N-050 was
+  recorded. 41 notes found (archive 26, lab 10, scripting 5); the sweep (0b) fills the rest.

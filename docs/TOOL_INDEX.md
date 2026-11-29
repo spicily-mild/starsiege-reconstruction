@@ -110,6 +110,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `names_without_retail.py`: Lists function names the project knows only at another build's (1.004) address, with a proposed retail 1.000 address where the tables allow.
 - `near_miss.py`: Disassembly diff of one calibration function
 - `next_targets.py`: Rank the files that are not in the relink yet
+- `notes_for_us.py`: Notes addressed to the reconstruction in the other three drops that carry no request id, and whether we acknowledged them.
 - `obj_data.py`: Print the _DATA of Borland OMF objects and which _DATA offsets their code (and communals) reference. [venv]
 - `obj_externs.py`: Resolve a compiled OMF object's external symbols to retail addresses (for swapping the object into a relink, M4+). [venv]
 - `objdis.py`: Disassemble public functions of an OMF object (objdump cannot read Borland objects). [venv]
