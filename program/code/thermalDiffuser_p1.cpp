@@ -23,6 +23,18 @@
 // shieldState_p5 calls, so each address keeps one name (Weapon_c.cpp's unswapped reactorAttach/reactorDetach are the same functions).
 
 #include "vehicle_p.h"                           // ProbeA / ToggledSystem / ShieldEffectList (Obj9c8): the layouts are there now (2026-11-27)
+#include <timer.h>
+#include "taggedClassESDestroyEvent_p.h"
+
+// 2026-11-28: the file opens with the short header helper chain "A D E" at 0x40ea60-0x40eabc (92 B: the probe of +0 -> +0x154, then the
+// pair on && +0x14->+0x1c > 0 / +0x10 ? +0x10->+0xc0 : 0, the same bytes as the full set's A D E; D and E read exactly this
+// class's fields r14/q10, so they are probably its inline getters). Retail places it directly before the constructor, as the
+// 114 full sets open their files (helperSet.inl, HELPERSET_ADE; workaround W-054). This moves the file's start from 0x40eabc.
+#define HELPERSET_ADE
+namespace hs40ea60 {
+#include "helperSet.inl"
+}
+#undef HELPERSET_ADE
 
 ToggledSystem::ToggledSystem()                   // 0x40eabc
 {
