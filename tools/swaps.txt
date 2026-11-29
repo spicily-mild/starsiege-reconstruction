@@ -1036,3 +1036,6 @@ recon/program/code/helperSet_40eeb0.cpp 40eeb0
 recon/program/code/helperSet_40fab0.cpp 40fab0
 recon/program/code/helperSet_44fa18.cpp 44fa18
 recon/program/code/helperSet_46545c.cpp 46545c
+recon/program/code/vehsys40da9c.cpp 40da9c
+recon/program/code/vehsys40ded8.cpp 40ded8
+recon/program/code/vehsys40e1bc.cpp 40e1bc 6b580c

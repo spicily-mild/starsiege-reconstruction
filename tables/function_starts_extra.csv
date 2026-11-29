@@ -24,6 +24,14 @@ addr,kind,confidence,evidence
 0x403d38,data_ref,0.9,referenced from .data 0x6b4ea0
 0x403db8,data_ref,0.9,referenced from .data 0x6b4ec4
 0x403e34,data_ref,0.9,referenced from .data 0x6b4ee8
+0x404470,confirmed,1.0,@hs404458@HsProbe154@value$qqrv
+0x404488,confirmed,1.0,@hs404458@HsArmed1@test$qqrv
+0x4044b0,confirmed,1.0,@hs404458@HsProbeC0a@value$qqrv
+0x4044cc,confirmed,1.0,@hs404458@HsArmed2@test$qqrv
+0x4044f4,confirmed,1.0,@hs404458@HsProbeC0b@value$qqrv
+0x404510,confirmed,1.0,@hs404458@HsRunTimer@$bctr$qqrv
+0x404524,confirmed,1.0,@hs404458@HsRunTimer@reset$qqrv
+0x404530,confirmed,1.0,@hs404458@HsRunTimer@getElapsed$qqrv
 0x404968,call_target,0.9,call at 0x46a4e9
 0x4054ac,data_ref,0.9,referenced from .data 0x6b5238
 0x4055c8,call_target,0.9,call at 0x4054cd
@@ -36,6 +44,14 @@ addr,kind,confidence,evidence
 0x407ff4,data_ref,0.9,referenced from .data 0x6b5114
 0x4080f8,data_ref,0.9,referenced from .data 0x6b513c
 0x4087a8,data_ref,0.9,referenced from .data 0x6ec880
+0x408810,confirmed,1.0,@hs4087f8@HsProbe154@value$qqrv
+0x408828,confirmed,1.0,@hs4087f8@HsArmed1@test$qqrv
+0x408850,confirmed,1.0,@hs4087f8@HsProbeC0a@value$qqrv
+0x40886c,confirmed,1.0,@hs4087f8@HsArmed2@test$qqrv
+0x408894,confirmed,1.0,@hs4087f8@HsProbeC0b@value$qqrv
+0x4088b0,confirmed,1.0,@hs4087f8@HsRunTimer@$bctr$qqrv
+0x4088c4,confirmed,1.0,@hs4087f8@HsRunTimer@reset$qqrv
+0x4088d0,confirmed,1.0,@hs4087f8@HsRunTimer@getElapsed$qqrv
 0x4090ac,data_ref,0.9,referenced from .data 0x6b54e4
 0x409860,call_target,0.9,call at 0x4095bd
 0x40a514,call_target,0.9,call at 0x4098c1
@@ -45,24 +61,68 @@ addr,kind,confidence,evidence
 0x40bebc,data_ref,0.9,referenced from .data 0x6b547c
 0x40c410,data_ref,0.9,referenced from .data 0x6b944c
 0x40c8a4,data_ref,0.9,referenced from .data 0x6b5568
+0x40dab0,confirmed,1.0,@ToggleBMem@toggle$qqrv
 0x40db2c,call_target,0.9,call at 0x476e08
 0x40dba0,call_target,0.9,call at 0x477f4d
+0x40dc44,confirmed,1.0,@findToggleRec$qqri
 0x40e028,call_target,0.9,call at 0x46c225
 0x40e084,call_target,0.9,call at 0x477fdd
+0x40e0f8,confirmed,1.0,@findC0Rec$qqri
 0x40e338,call_target,0.9,call at 0x520acf
+0x40e420,confirmed,1.0,@findPartRec$qqri
+0x40e568,confirmed,1.0,@hs40e550@HsArmed1@test$qqrv
+0x40e590,confirmed,1.0,@hs40e550@HsProbeC0a@value$qqrv
 0x40e5ac,call_target,0.9,call at 0x46716f
 0x40e898,call_target,0.9,call at 0x477f0a
+0x40ea78,confirmed,1.0,@hs40ea60@HsArmed1@test$qqrv
+0x40eaa0,confirmed,1.0,@hs40ea60@HsProbeC0a@value$qqrv
 0x40eabc,call_target,0.9,call at 0x46717a
 0x40eda8,call_target,0.9,call at 0x477f1f
 0x40f14c,recon_reported,0.8,"mov edx,0x280; findObject via vtable+0x68 after the static pair 0x40f12c/0x40f13c; getDatabase (guess 0.4)"
+0x40f658,confirmed,1.0,@hs40f640@HsAxis@clear$qqrv
+0x40f660,confirmed,1.0,@hs40f640@HsAxis@get$qqrv
+0x40f670,confirmed,1.0,@hs40f640@HsArmed1@test$qqrv
+0x40f698,confirmed,1.0,@hs40f640@HsProbeC0a@value$qqrv
+0x40f6b4,confirmed,1.0,@hs40f640@HsArmed2@test$qqrv
+0x40f6dc,confirmed,1.0,@hs40f640@HsProbeC0b@value$qqrv
+0x40f6f8,confirmed,1.0,@hs40f640@HsRunTimer@$bctr$qqrv
+0x40f70c,confirmed,1.0,@hs40f640@HsRunTimer@reset$qqrv
+0x40f718,confirmed,1.0,@hs40f640@HsRunTimer@getElapsed$qqrv
 0x40f814,call_target,0.9,call at 0x468810
 0x40fc08,call_target,0.9,call at 0x477ee0
+0x40fd48,confirmed,1.0,@hs40fd30@HsAxis@clear$qqrv
+0x40fd50,confirmed,1.0,@hs40fd30@HsAxis@get$qqrv
+0x40fd60,confirmed,1.0,@hs40fd30@HsArmed1@test$qqrv
+0x40fd88,confirmed,1.0,@hs40fd30@HsProbeC0a@value$qqrv
+0x40fda4,confirmed,1.0,@hs40fd30@HsArmed2@test$qqrv
+0x40fdcc,confirmed,1.0,@hs40fd30@HsProbeC0b@value$qqrv
+0x40fde8,confirmed,1.0,@hs40fd30@HsRunTimer@$bctr$qqrv
+0x40fdfc,confirmed,1.0,@hs40fd30@HsRunTimer@reset$qqrv
+0x40fe08,confirmed,1.0,@hs40fd30@HsRunTimer@getElapsed$qqrv
 0x4191fc,data_ref,0.9,referenced from .data 0x6b7038
+0x419858,confirmed,1.0,@hs419840@HsAxis@clear$qqrv
+0x419860,confirmed,1.0,@hs419840@HsAxis@get$qqrv
+0x419870,confirmed,1.0,@hs419840@HsArmed1@test$qqrv
+0x419898,confirmed,1.0,@hs419840@HsProbeC0a@value$qqrv
+0x4198b4,confirmed,1.0,@hs419840@HsArmed2@test$qqrv
+0x4198dc,confirmed,1.0,@hs419840@HsProbeC0b@value$qqrv
+0x4198f8,confirmed,1.0,@hs419840@HsRunTimer@$bctr$qqrv
+0x41990c,confirmed,1.0,@hs419840@HsRunTimer@reset$qqrv
+0x419918,confirmed,1.0,@hs419840@HsRunTimer@getElapsed$qqrv
 0x41b260,data_ref,0.9,referenced from .data 0x6b7490
 0x41b2d8,data_ref,0.9,referenced from .data 0x6b74bc
 0x41b36c,data_ref,0.9,referenced from .data 0x6b7540
 0x41b3ec,data_ref,0.9,referenced from .data 0x6b756c
 0x41b478,data_ref,0.9,referenced from .data 0x6b75f0
+0x41b4b0,confirmed,1.0,@hs41b4a8@HsAxis@get$qqrv
+0x41b4c0,confirmed,1.0,@hs41b4a8@HsProbe154@value$qqrv
+0x41b4d8,confirmed,1.0,@hs41b4a8@HsArmed1@test$qqrv
+0x41b500,confirmed,1.0,@hs41b4a8@HsProbeC0a@value$qqrv
+0x41b51c,confirmed,1.0,@hs41b4a8@HsArmed2@test$qqrv
+0x41b544,confirmed,1.0,@hs41b4a8@HsProbeC0b@value$qqrv
+0x41b560,confirmed,1.0,@hs41b4a8@HsRunTimer@$bctr$qqrv
+0x41b574,confirmed,1.0,@hs41b4a8@HsRunTimer@reset$qqrv
+0x41b580,confirmed,1.0,@hs41b4a8@HsRunTimer@getElapsed$qqrv
 0x41fb34,call_target,0.9,call at 0x5003c9
 0x41fbd8,recon_exact,0.95,PlayerManager @PlayerManager@onPlayerReady$qqrpx16PlayerReadyEvent
 0x422680,confirmed,1.0,@PlayerManager_e6@onSimCameraOrbitEvent$qqrpx19SimCameraOrbi
@@ -89,6 +149,15 @@ addr,kind,confidence,evidence
 0x4252ec,data_ref,0.9,referenced from .data 0x6b8afc
 0x4253dc,data_ref,0.9,referenced from .data 0x6b8b14
 0x4254e0,data_ref,0.9,referenced from .data 0x6b8f60
+0x425bbc,confirmed,1.0,@hs425ba4@HsAxis@clear$qqrv
+0x425bc4,confirmed,1.0,@hs425ba4@HsAxis@get$qqrv
+0x425bd4,confirmed,1.0,@hs425ba4@HsArmed1@test$qqrv
+0x425bfc,confirmed,1.0,@hs425ba4@HsProbeC0a@value$qqrv
+0x425c18,confirmed,1.0,@hs425ba4@HsArmed2@test$qqrv
+0x425c40,confirmed,1.0,@hs425ba4@HsProbeC0b@value$qqrv
+0x425c5c,confirmed,1.0,@hs425ba4@HsRunTimer@$bctr$qqrv
+0x425c70,confirmed,1.0,@hs425ba4@HsRunTimer@reset$qqrv
+0x425c7c,confirmed,1.0,@hs425ba4@HsRunTimer@getElapsed$qqrv
 0x4261d0,call_target,0.9,call at 0x4262f5
 0x42659c,call_target,0.9,call at 0x4aca58
 0x4267e8,call_target,0.9,call at 0x4271b2
@@ -113,9 +182,27 @@ addr,kind,confidence,evidence
 0x42d078,call_target,0.9,call at 0x42d7cd
 0x42d698,call_target,0.9,call at 0x42d79d
 0x42d9ec,data_ref,0.9,referenced from .data 0x6b90b4
+0x42da10,confirmed,1.0,@hs42da08@HsAxis@get$qqrv
+0x42da20,confirmed,1.0,@hs42da08@HsProbe154@value$qqrv
+0x42da38,confirmed,1.0,@hs42da08@HsArmed1@test$qqrv
+0x42da60,confirmed,1.0,@hs42da08@HsProbeC0a@value$qqrv
+0x42da7c,confirmed,1.0,@hs42da08@HsArmed2@test$qqrv
+0x42daa4,confirmed,1.0,@hs42da08@HsProbeC0b@value$qqrv
+0x42dac0,confirmed,1.0,@hs42da08@HsRunTimer@$bctr$qqrv
+0x42dad4,confirmed,1.0,@hs42da08@HsRunTimer@reset$qqrv
+0x42dae0,confirmed,1.0,@hs42da08@HsRunTimer@getElapsed$qqrv
 0x42df20,call_target,0.9,call at 0x42e7d1
 0x42e070,call_target,0.9,call at 0x42dba1
 0x42e890,call_target,0.9,call at 0x42dca3
+0x42e978,confirmed,1.0,@hs42e960@HsAxis@clear$qqrv
+0x42e980,confirmed,1.0,@hs42e960@HsAxis@get$qqrv
+0x42e990,confirmed,1.0,@hs42e960@HsArmed1@test$qqrv
+0x42e9b8,confirmed,1.0,@hs42e960@HsProbeC0a@value$qqrv
+0x42e9d4,confirmed,1.0,@hs42e960@HsArmed2@test$qqrv
+0x42e9fc,confirmed,1.0,@hs42e960@HsProbeC0b@value$qqrv
+0x42ea18,confirmed,1.0,@hs42e960@HsRunTimer@$bctr$qqrv
+0x42ea2c,confirmed,1.0,@hs42e960@HsRunTimer@reset$qqrv
+0x42ea38,confirmed,1.0,@hs42e960@HsRunTimer@getElapsed$qqrv
 0x42ed88,call_target,0.9,call at 0x436f10
 0x42f510,data_ref,0.9,referenced from .data 0x6b913c
 0x42fa44,call_target,0.9,call at 0x42fa30
@@ -124,13 +211,38 @@ addr,kind,confidence,evidence
 0x43080c,data_ref,0.9,referenced from .data 0x6b9224
 0x430b30,data_ref,0.9,referenced from .data 0x6b910c
 0x430ba4,data_ref,0.9,referenced from .data 0x6b9554
+0x430be8,confirmed,1.0,@hs430bd0@HsProbe154@value$qqrv
+0x430c00,confirmed,1.0,@hs430bd0@HsArmed1@test$qqrv
+0x430c28,confirmed,1.0,@hs430bd0@HsProbeC0a@value$qqrv
+0x430c44,confirmed,1.0,@hs430bd0@HsArmed2@test$qqrv
+0x430c6c,confirmed,1.0,@hs430bd0@HsProbeC0b@value$qqrv
+0x430c88,confirmed,1.0,@hs430bd0@HsRunTimer@$bctr$qqrv
+0x430c9c,confirmed,1.0,@hs430bd0@HsRunTimer@reset$qqrv
+0x430ca8,confirmed,1.0,@hs430bd0@HsRunTimer@getElapsed$qqrv
 0x430f70,call_target,0.9,call at 0x42f204
 0x431414,call_target,0.9,call at 0x4303ba
 0x431480,data_ref,0.9,referenced from .data 0x6b920c
+0x4315b8,confirmed,1.0,@hs4315b0@HsAxis@get$qqrv
+0x4315c8,confirmed,1.0,@hs4315b0@HsProbe154@value$qqrv
+0x4315e0,confirmed,1.0,@hs4315b0@HsArmed1@test$qqrv
+0x431608,confirmed,1.0,@hs4315b0@HsProbeC0a@value$qqrv
+0x431624,confirmed,1.0,@hs4315b0@HsArmed2@test$qqrv
+0x43164c,confirmed,1.0,@hs4315b0@HsProbeC0b@value$qqrv
+0x431668,confirmed,1.0,@hs4315b0@HsRunTimer@$bctr$qqrv
+0x43167c,confirmed,1.0,@hs4315b0@HsRunTimer@reset$qqrv
+0x431688,confirmed,1.0,@hs4315b0@HsRunTimer@getElapsed$qqrv
 0x432328,data_ref,0.9,referenced from .data 0x6b91f8
 0x432790,call_target,0.9,call at 0x42f96a
 0x432a58,confirmed,1.0,@Tank@sub_432a58$qqrp22SimImageTransformQuery
 0x432ae0,data_ref,0.9,referenced from .data 0x6b4068
+0x432bfc,confirmed,1.0,@hs432be4@HsProbe154@value$qqrv
+0x432c14,confirmed,1.0,@hs432be4@HsArmed1@test$qqrv
+0x432c3c,confirmed,1.0,@hs432be4@HsProbeC0a@value$qqrv
+0x432c58,confirmed,1.0,@hs432be4@HsArmed2@test$qqrv
+0x432c80,confirmed,1.0,@hs432be4@HsProbeC0b@value$qqrv
+0x432c9c,confirmed,1.0,@hs432be4@HsRunTimer@$bctr$qqrv
+0x432cb0,confirmed,1.0,@hs432be4@HsRunTimer@reset$qqrv
+0x432cbc,confirmed,1.0,@hs432be4@HsRunTimer@getElapsed$qqrv
 0x433154,call_target,0.9,call at 0x42e6bb
 0x43329c,call_target,0.9,call at 0x4336a5
 0x43337c,call_target,0.9,call at 0x432e1c
@@ -152,17 +264,53 @@ addr,kind,confidence,evidence
 0x436804,data_ref,0.9,referenced from .data 0x6b9240
 0x4369e8,data_ref,0.9,referenced from .data 0x6b9130
 0x436efc,data_ref,0.9,referenced from .data 0x6b9410
+0x436f80,confirmed,1.0,@hs436f68@HsAxis@clear$qqrv
+0x436f88,confirmed,1.0,@hs436f68@HsAxis@get$qqrv
+0x436f98,confirmed,1.0,@hs436f68@HsArmed1@test$qqrv
+0x436fc0,confirmed,1.0,@hs436f68@HsProbeC0a@value$qqrv
+0x436fdc,confirmed,1.0,@hs436f68@HsArmed2@test$qqrv
+0x437004,confirmed,1.0,@hs436f68@HsProbeC0b@value$qqrv
+0x437020,confirmed,1.0,@hs436f68@HsRunTimer@$bctr$qqrv
+0x437034,confirmed,1.0,@hs436f68@HsRunTimer@reset$qqrv
+0x437040,confirmed,1.0,@hs436f68@HsRunTimer@getElapsed$qqrv
 0x4372fc,call_target,0.9,call at 0x442970
 0x4376bc,call_target,0.9,call at 0x437722
 0x4381b4,data_ref,0.9,referenced from .data 0x6b94ac
 0x438ea4,data_ref,0.9,referenced from .data 0x6b957c
 0x4390e4,data_ref,0.9,referenced from .data 0x6b9464
 0x4391e8,data_ref,0.9,referenced from .data 0x6b9588
+0x439244,confirmed,1.0,@hs43923c@HsAxis@get$qqrv
+0x439254,confirmed,1.0,@hs43923c@HsProbe154@value$qqrv
+0x43926c,confirmed,1.0,@hs43923c@HsArmed1@test$qqrv
+0x439294,confirmed,1.0,@hs43923c@HsProbeC0a@value$qqrv
+0x4392b0,confirmed,1.0,@hs43923c@HsArmed2@test$qqrv
+0x4392d8,confirmed,1.0,@hs43923c@HsProbeC0b@value$qqrv
+0x4392f4,confirmed,1.0,@hs43923c@HsRunTimer@$bctr$qqrv
+0x439308,confirmed,1.0,@hs43923c@HsRunTimer@reset$qqrv
+0x439314,confirmed,1.0,@hs43923c@HsRunTimer@getElapsed$qqrv
 0x439854,call_target,0.9,call at 0x438760
+0x4398c8,confirmed,1.0,@hs4398c0@HsAxis@get$qqrv
+0x4398d8,confirmed,1.0,@hs4398c0@HsProbe154@value$qqrv
+0x4398f0,confirmed,1.0,@hs4398c0@HsArmed1@test$qqrv
+0x439918,confirmed,1.0,@hs4398c0@HsProbeC0a@value$qqrv
+0x439934,confirmed,1.0,@hs4398c0@HsArmed2@test$qqrv
+0x43995c,confirmed,1.0,@hs4398c0@HsProbeC0b@value$qqrv
+0x439978,confirmed,1.0,@hs4398c0@HsRunTimer@$bctr$qqrv
+0x43998c,confirmed,1.0,@hs4398c0@HsRunTimer@reset$qqrv
+0x439998,confirmed,1.0,@hs4398c0@HsRunTimer@getElapsed$qqrv
 0x43a1a4,call_target,0.9,call at 0x439b38
 0x43a9f0,call_target,0.9,call at 0x43a825
 0x43ae28,data_ref,0.9,referenced from .data 0x6b9560
+0x43aff8,confirmed,1.0,@Flyer@sub_43aff8$qqrp22SimImageTransformQuery
 0x43b080,data_ref,0.9,referenced from .data 0x6b407a
+0x43b0b8,confirmed,1.0,@hs43b0a0@HsProbe154@value$qqrv
+0x43b0d0,confirmed,1.0,@hs43b0a0@HsArmed1@test$qqrv
+0x43b0f8,confirmed,1.0,@hs43b0a0@HsProbeC0a@value$qqrv
+0x43b114,confirmed,1.0,@hs43b0a0@HsArmed2@test$qqrv
+0x43b13c,confirmed,1.0,@hs43b0a0@HsProbeC0b@value$qqrv
+0x43b158,confirmed,1.0,@hs43b0a0@HsRunTimer@$bctr$qqrv
+0x43b16c,confirmed,1.0,@hs43b0a0@HsRunTimer@reset$qqrv
+0x43b178,confirmed,1.0,@hs43b0a0@HsRunTimer@getElapsed$qqrv
 0x43b53c,call_target,0.9,call at 0x43bde6
 0x43bc88,call_target,0.9,call at 0x43be25
 0x43bfec,call_target,0.9,call at 0x43bedc
@@ -175,10 +323,28 @@ addr,kind,confidence,evidence
 0x43f4f4,call_target,0.9,call at 0x43dbb8
 0x43f948,call_target,0.9,call at 0x43dbd8
 0x43f9d0,call_target,0.9,call at 0x43fa97
+0x4403c0,confirmed,1.0,@hs4403b8@HsAxis@get$qqrv
+0x4403d0,confirmed,1.0,@hs4403b8@HsProbe154@value$qqrv
+0x4403e8,confirmed,1.0,@hs4403b8@HsArmed1@test$qqrv
+0x440410,confirmed,1.0,@hs4403b8@HsProbeC0a@value$qqrv
+0x44042c,confirmed,1.0,@hs4403b8@HsArmed2@test$qqrv
+0x440454,confirmed,1.0,@hs4403b8@HsProbeC0b@value$qqrv
+0x440470,confirmed,1.0,@hs4403b8@HsRunTimer@$bctr$qqrv
+0x440484,confirmed,1.0,@hs4403b8@HsRunTimer@reset$qqrv
+0x440490,confirmed,1.0,@hs4403b8@HsRunTimer@getElapsed$qqrv
 0x4409dc,data_ref,0.9,referenced from .data 0x6b94d8
 0x44181c,data_ref,0.9,referenced from .data 0x6b9598
 0x4420ac,data_ref,0.9,referenced from .data 0x6b9488
 0x44295c,data_ref,0.9,referenced from .data 0x6b97a4
+0x4429e0,confirmed,1.0,@hs4429c8@HsAxis@clear$qqrv
+0x4429e8,confirmed,1.0,@hs4429c8@HsAxis@get$qqrv
+0x4429f8,confirmed,1.0,@hs4429c8@HsArmed1@test$qqrv
+0x442a20,confirmed,1.0,@hs4429c8@HsProbeC0a@value$qqrv
+0x442a3c,confirmed,1.0,@hs4429c8@HsArmed2@test$qqrv
+0x442a64,confirmed,1.0,@hs4429c8@HsProbeC0b@value$qqrv
+0x442a80,confirmed,1.0,@hs4429c8@HsRunTimer@$bctr$qqrv
+0x442a94,confirmed,1.0,@hs4429c8@HsRunTimer@reset$qqrv
+0x442aa0,confirmed,1.0,@hs4429c8@HsRunTimer@getElapsed$qqrv
 0x444c78,call_target,0.9,call at 0x443764
 0x4453a4,call_target,0.9,call at 0x4453e2
 0x445c9c,call_target,0.9,call at 0x442f55
@@ -189,6 +355,15 @@ addr,kind,confidence,evidence
 0x4477d0,data_ref,0.9,referenced from .data 0x6eb13c
 0x44798c,data_ref,0.9,referenced from .data 0x6ba500
 0x4484fc,confirmed,1.0,@$bnew$qqruir6Memory
+0x448700,confirmed,1.0,@hs4486e8@HsAxis@clear$qqrv
+0x448708,confirmed,1.0,@hs4486e8@HsAxis@get$qqrv
+0x448718,confirmed,1.0,@hs4486e8@HsArmed1@test$qqrv
+0x448740,confirmed,1.0,@hs4486e8@HsProbeC0a@value$qqrv
+0x44875c,confirmed,1.0,@hs4486e8@HsArmed2@test$qqrv
+0x448784,confirmed,1.0,@hs4486e8@HsProbeC0b@value$qqrv
+0x4487a0,confirmed,1.0,@hs4486e8@HsRunTimer@$bctr$qqrv
+0x4487b4,confirmed,1.0,@hs4486e8@HsRunTimer@reset$qqrv
+0x4487c0,confirmed,1.0,@hs4486e8@HsRunTimer@getElapsed$qqrv
 0x448d3c,call_target,0.9,call at 0x44e6e2
 0x449710,data_ref,0.9,referenced from .data 0x6b9ec0
 0x44a4e8,call_target,0.9,call at 0x44925f
@@ -205,6 +380,15 @@ addr,kind,confidence,evidence
 0x44f2b8,data_ref,0.9,referenced from .data 0x6b9dac
 0x44fc88,data_ref,0.9,referenced from .data 0x6ba0c8
 0x44fd8c,data_ref,0.9,referenced from .data 0x6ba094
+0x44fe98,confirmed,1.0,@hs44fe80@HsAxis@clear$qqrv
+0x44fea0,confirmed,1.0,@hs44fe80@HsAxis@get$qqrv
+0x44feb0,confirmed,1.0,@hs44fe80@HsArmed1@test$qqrv
+0x44fed8,confirmed,1.0,@hs44fe80@HsProbeC0a@value$qqrv
+0x44fef4,confirmed,1.0,@hs44fe80@HsArmed2@test$qqrv
+0x44ff1c,confirmed,1.0,@hs44fe80@HsProbeC0b@value$qqrv
+0x44ff38,confirmed,1.0,@hs44fe80@HsRunTimer@$bctr$qqrv
+0x44ff4c,confirmed,1.0,@hs44fe80@HsRunTimer@reset$qqrv
+0x44ff58,confirmed,1.0,@hs44fe80@HsRunTimer@getElapsed$qqrv
 0x450344,call_target,0.9,call at 0x442e07
 0x450d9c,call_target,0.9,call at 0x442eee
 0x451244,data_ref,0.9,referenced from .data 0x6b9bd4
@@ -216,12 +400,30 @@ addr,kind,confidence,evidence
 0x4563cc,call_target,0.9,call at 0x443ce3
 0x457580,recon_reported,0.8,"after ret 0x45757c and three nops; 16-byte body (xor edx,edx / stores / ret): AnimSlot constructor, GUESS (matcher sshape3 report 2026-11-21; retdis)"
 0x4576e4,data_ref,0.9,referenced from .data 0x6ba4a8
+0x457778,confirmed,1.0,@hs457760@HsAxis@clear$qqrv
+0x457780,confirmed,1.0,@hs457760@HsAxis@get$qqrv
+0x457790,confirmed,1.0,@hs457760@HsArmed1@test$qqrv
+0x4577b8,confirmed,1.0,@hs457760@HsProbeC0a@value$qqrv
+0x4577d4,confirmed,1.0,@hs457760@HsArmed2@test$qqrv
+0x4577fc,confirmed,1.0,@hs457760@HsProbeC0b@value$qqrv
+0x457818,confirmed,1.0,@hs457760@HsRunTimer@$bctr$qqrv
+0x45782c,confirmed,1.0,@hs457760@HsRunTimer@reset$qqrv
+0x457838,confirmed,1.0,@hs457760@HsRunTimer@getElapsed$qqrv
 0x458338,data_ref,0.9,referenced from .data 0x6ba764
 0x4585b4,data_ref,0.9,referenced from .data 0x6eb16c
 0x458644,data_ref,0.9,referenced from .data 0x7154b4
 0x458864,recon_reported,0.8,"retail bytes: ret + nop padding at 0x458861, prologue at 0x458864; second OneShotScoper ctor (SimDebrisCloud overload, oneShotScoper.cpp); 2026-11-25"
 0x4589ec,data_ref,0.9,referenced from .data 0x6baa98
 0x458e00,data_ref,0.9,referenced from .data 0x6ba924
+0x459080,confirmed,1.0,@hs459068@HsAxis@clear$qqrv
+0x459088,confirmed,1.0,@hs459068@HsAxis@get$qqrv
+0x459098,confirmed,1.0,@hs459068@HsArmed1@test$qqrv
+0x4590c0,confirmed,1.0,@hs459068@HsProbeC0a@value$qqrv
+0x4590dc,confirmed,1.0,@hs459068@HsArmed2@test$qqrv
+0x459104,confirmed,1.0,@hs459068@HsProbeC0b@value$qqrv
+0x459120,confirmed,1.0,@hs459068@HsRunTimer@$bctr$qqrv
+0x459134,confirmed,1.0,@hs459068@HsRunTimer@reset$qqrv
+0x459140,confirmed,1.0,@hs459068@HsRunTimer@getElapsed$qqrv
 0x4592f4,confirmed,1.0,@ActionCoordinator@clearRespawn$qqrv
 0x4594b8,call_target,0.9,call at 0x45e49f
 0x459750,call_target,0.9,call at 0x547262
@@ -231,13 +433,40 @@ addr,kind,confidence,evidence
 0x45b550,data_ref,0.9,referenced from .data 0x6bb164
 0x45b5d8,data_ref,0.9,referenced from .data 0x6bb190
 0x45b8f8,data_ref,0.9,referenced from .data 0x6f65e4
+0x45ba40,confirmed,1.0,@hs45ba28@HsAxis@clear$qqrv
+0x45ba48,confirmed,1.0,@hs45ba28@HsAxis@get$qqrv
+0x45ba58,confirmed,1.0,@hs45ba28@HsArmed1@test$qqrv
+0x45ba80,confirmed,1.0,@hs45ba28@HsProbeC0a@value$qqrv
+0x45ba9c,confirmed,1.0,@hs45ba28@HsArmed2@test$qqrv
+0x45bac4,confirmed,1.0,@hs45ba28@HsProbeC0b@value$qqrv
+0x45bae0,confirmed,1.0,@hs45ba28@HsRunTimer@$bctr$qqrv
+0x45baf4,confirmed,1.0,@hs45ba28@HsRunTimer@reset$qqrv
+0x45bb00,confirmed,1.0,@hs45ba28@HsRunTimer@getElapsed$qqrv
 0x45c1dc,call_target,0.9,call at 0x45c2e5
 0x45c6a0,data_ref,0.9,referenced from .data 0x6c3ad4
+0x45c724,confirmed,1.0,@hs45c70c@HsAxis@clear$qqrv
+0x45c72c,confirmed,1.0,@hs45c70c@HsAxis@get$qqrv
+0x45c73c,confirmed,1.0,@hs45c70c@HsArmed1@test$qqrv
+0x45c764,confirmed,1.0,@hs45c70c@HsProbeC0a@value$qqrv
+0x45c780,confirmed,1.0,@hs45c70c@HsArmed2@test$qqrv
+0x45c7a8,confirmed,1.0,@hs45c70c@HsProbeC0b@value$qqrv
+0x45c7c4,confirmed,1.0,@hs45c70c@HsRunTimer@$bctr$qqrv
+0x45c7d8,confirmed,1.0,@hs45c70c@HsRunTimer@reset$qqrv
+0x45c7e4,confirmed,1.0,@hs45c70c@HsRunTimer@getElapsed$qqrv
 0x45dff8,call_target,0.9,call at 0x45e112
 0x46070c,call_target,0.9,call at 0x45fb74
 0x4609f0,data_ref,0.9,referenced from .data 0x6c4318
 0x460ac8,data_ref,0.9,referenced from .data 0x6c4428
 0x460b38,data_ref,0.9,referenced from .data 0x6c443c
+0x460be8,confirmed,1.0,@hs460bd0@HsAxis@clear$qqrv
+0x460bf0,confirmed,1.0,@hs460bd0@HsAxis@get$qqrv
+0x460c00,confirmed,1.0,@hs460bd0@HsArmed1@test$qqrv
+0x460c28,confirmed,1.0,@hs460bd0@HsProbeC0a@value$qqrv
+0x460c44,confirmed,1.0,@hs460bd0@HsArmed2@test$qqrv
+0x460c6c,confirmed,1.0,@hs460bd0@HsProbeC0b@value$qqrv
+0x460c88,confirmed,1.0,@hs460bd0@HsRunTimer@$bctr$qqrv
+0x460c9c,confirmed,1.0,@hs460bd0@HsRunTimer@reset$qqrv
+0x460ca8,confirmed,1.0,@hs460bd0@HsRunTimer@getElapsed$qqrv
 0x4615a4,data_ref,0.9,referenced from .data 0x6c4d48
 0x461634,data_ref,0.9,referenced from .data 0x6c4d0c
 0x461fc8,data_ref,0.9,referenced from .data 0x6c4d7c
@@ -272,8 +501,10 @@ addr,kind,confidence,evidence
 0x466cf8,confirmed,1.0,@findShieldModulatorDefinition$qqri
 0x466dc8,call_target,0.9,call at 0x477f99
 0x466e3c,confirmed,1.0,@findShieldAmplifierDefinition$qqri
+0x466f34,confirmed,1.0,@hs466f1c@HsAxis@clear$qqrv
 0x466f90,call_target,0.9,call at 0x476356
 0x466fd4,call_target,0.9,call at 0x4672b4
+0x466ff4,confirmed,1.0,@hs466f1c@HsRunTimer@getElapsed$qqrv
 0x468690,call_target,0.9,call at 0x40f78f
 0x46b6f8,call_target,0.9,call at 0x4302e8
 0x46d0c0,call_target,0.9,call at 0x46bd66
@@ -301,6 +532,13 @@ addr,kind,confidence,evidence
 0x47ab84,data_ref,0.9,referenced from .data 0x6c6204
 0x47ad84,data_ref,0.9,referenced from .data 0x6c62c8
 0x47af20,data_ref,0.9,referenced from .data 0x6c6448
+0x47afcc,confirmed,1.0,@hs47afb4@HsAxis@clear$qqrv
+0x47afd4,confirmed,1.0,@hs47afb4@HsAxis@get$qqrv
+0x47afe4,confirmed,1.0,@hs47afb4@HsArmed1@test$qqrv
+0x47b00c,confirmed,1.0,@hs47afb4@HsProbeC0a@value$qqrv
+0x47b028,confirmed,1.0,@hs47afb4@HsArmed2@test$qqrv
+0x47b050,confirmed,1.0,@hs47afb4@HsProbeC0b@value$qqrv
+0x47b06c,confirmed,1.0,@hs47afb4@HsRunTimer@$bctr$qqrv
 0x47c498,call_target,0.9,call at 0x47b8b9
 0x47c8fc,call_target,0.9,call at 0x47c876
 0x47d8cc,call_target,0.9,call at 0x47c647
@@ -318,6 +556,15 @@ addr,kind,confidence,evidence
 0x47f1e8,recon_reported,0.7,Timer::getElapsed (helper set) (matcher veh1 report 2026-11-21; retdis shows a plausible first instruction)
 0x481380,data_ref,0.9,referenced from .data 0x6c6300
 0x481dd4,data_ref,0.9,referenced from .data 0x6c6794
+0x481e58,confirmed,1.0,@hs481e40@HsAxis@clear$qqrv
+0x481e60,confirmed,1.0,@hs481e40@HsAxis@get$qqrv
+0x481e70,confirmed,1.0,@hs481e40@HsArmed1@test$qqrv
+0x481e98,confirmed,1.0,@hs481e40@HsProbeC0a@value$qqrv
+0x481eb4,confirmed,1.0,@hs481e40@HsArmed2@test$qqrv
+0x481edc,confirmed,1.0,@hs481e40@HsProbeC0b@value$qqrv
+0x481ef8,confirmed,1.0,@hs481e40@HsRunTimer@$bctr$qqrv
+0x481f0c,confirmed,1.0,@hs481e40@HsRunTimer@reset$qqrv
+0x481f18,confirmed,1.0,@hs481e40@HsRunTimer@getElapsed$qqrv
 0x4820a8,data_ref,0.9,referenced from .data 0x6c67c4
 0x48335c,data_ref,0.9,referenced from .data 0x6c67c0
 0x483408,data_ref,0.9,referenced from .data 0x6c6284
@@ -330,13 +577,39 @@ addr,kind,confidence,evidence
 0x484010,call_target,0.9,call at 0x404465
 0x4845a4,call_target,0.9,call at 0x48461b
 0x4846c0,call_target,0.9,call at 0x485262
+0x487d14,confirmed,1.0,@hs487cfc@HsAxis@clear$qqrv
+0x487d1c,confirmed,1.0,@hs487cfc@HsAxis@get$qqrv
+0x487d2c,confirmed,1.0,@hs487cfc@HsArmed1@test$qqrv
+0x487d54,confirmed,1.0,@hs487cfc@HsProbeC0a@value$qqrv
+0x487d70,confirmed,1.0,@hs487cfc@HsArmed2@test$qqrv
+0x487d98,confirmed,1.0,@hs487cfc@HsProbeC0b@value$qqrv
+0x487db4,confirmed,1.0,@hs487cfc@HsRunTimer@$bctr$qqrv
+0x487dc8,confirmed,1.0,@hs487cfc@HsRunTimer@reset$qqrv
+0x487dd4,confirmed,1.0,@hs487cfc@HsRunTimer@getElapsed$qqrv
 0x488184,data_ref,0.9,referenced from .data 0x6c6b18
 0x4882a0,data_ref,0.9,referenced from .data 0x6c6aec
+0x488330,confirmed,1.0,@hs488318@HsAxis@clear$qqrv
+0x488338,confirmed,1.0,@hs488318@HsAxis@get$qqrv
+0x488348,confirmed,1.0,@hs488318@HsArmed1@test$qqrv
+0x488370,confirmed,1.0,@hs488318@HsProbeC0a@value$qqrv
+0x48838c,confirmed,1.0,@hs488318@HsArmed2@test$qqrv
+0x4883b4,confirmed,1.0,@hs488318@HsProbeC0b@value$qqrv
+0x4883d0,confirmed,1.0,@hs488318@HsRunTimer@$bctr$qqrv
+0x4883e4,confirmed,1.0,@hs488318@HsRunTimer@reset$qqrv
+0x4883f0,confirmed,1.0,@hs488318@HsRunTimer@getElapsed$qqrv
 0x48861c,data_ref,0.9,referenced from .data 0x6c6e30
 0x48988c,data_ref,0.9,referenced from .data 0x6c6cfc
 0x489974,data_ref,0.9,referenced from .data 0x6c6d14
 0x489b08,data_ref,0.9,referenced from .data 0x6c6eb4
 0x48b4b4,data_ref,0.9,referenced from .data 0x6c6e84
+0x48b5b8,confirmed,1.0,@hs48b5a0@HsProbe154@value$qqrv
+0x48b5d0,confirmed,1.0,@hs48b5a0@HsArmed1@test$qqrv
+0x48b5f8,confirmed,1.0,@hs48b5a0@HsProbeC0a@value$qqrv
+0x48b614,confirmed,1.0,@hs48b5a0@HsArmed2@test$qqrv
+0x48b63c,confirmed,1.0,@hs48b5a0@HsProbeC0b@value$qqrv
+0x48b658,confirmed,1.0,@hs48b5a0@HsRunTimer@$bctr$qqrv
+0x48b66c,confirmed,1.0,@hs48b5a0@HsRunTimer@reset$qqrv
+0x48b678,confirmed,1.0,@hs48b5a0@HsRunTimer@getElapsed$qqrv
 0x48c948,call_target,0.9,call at 0x48cb01
 0x48cb94,call_target,0.9,call at 0x48bf75
 0x48d1c0,call_target,0.9,call at 0x48b6c6
@@ -357,6 +630,15 @@ addr,kind,confidence,evidence
 0x490378,call_target,0.9,call at 0x41b135
 0x490564,call_target,0.9,call at 0x435da3
 0x490884,call_target,0.9,call at 0x44dc8a
+0x49091c,confirmed,1.0,@hs490904@HsAxis@clear$qqrv
+0x490924,confirmed,1.0,@hs490904@HsAxis@get$qqrv
+0x490934,confirmed,1.0,@hs490904@HsArmed1@test$qqrv
+0x49095c,confirmed,1.0,@hs490904@HsProbeC0a@value$qqrv
+0x490978,confirmed,1.0,@hs490904@HsArmed2@test$qqrv
+0x4909a0,confirmed,1.0,@hs490904@HsProbeC0b@value$qqrv
+0x4909bc,confirmed,1.0,@hs490904@HsRunTimer@$bctr$qqrv
+0x4909d0,confirmed,1.0,@hs490904@HsRunTimer@reset$qqrv
+0x4909dc,confirmed,1.0,@hs490904@HsRunTimer@getElapsed$qqrv
 0x4909f8,recon_reported,0.8,"render of vtable 0x6c7664 slot 1; PointArray::reset 0x60e320 and inline addPoint x4, drawPoly 0x60eec8 x2 with index lists 0x6c7538/0x6c7550"
 0x491394,call_target,0.9,call at 0x4936ab
 0x491d64,call_target,0.9,call at 0x491c97
@@ -367,6 +649,15 @@ addr,kind,confidence,evidence
 0x493360,call_target,0.9,call at 0x493180
 0x494040,data_ref,0.9,referenced from .data 0x6b4110
 0x49420c,data_ref,0.9,referenced from .data 0x6c764c
+0x4942f4,confirmed,1.0,@hs4942dc@HsAxis@clear$qqrv
+0x4942fc,confirmed,1.0,@hs4942dc@HsAxis@get$qqrv
+0x49430c,confirmed,1.0,@hs4942dc@HsArmed1@test$qqrv
+0x494334,confirmed,1.0,@hs4942dc@HsProbeC0a@value$qqrv
+0x494350,confirmed,1.0,@hs4942dc@HsArmed2@test$qqrv
+0x494378,confirmed,1.0,@hs4942dc@HsProbeC0b@value$qqrv
+0x494394,confirmed,1.0,@hs4942dc@HsRunTimer@$bctr$qqrv
+0x4943a8,confirmed,1.0,@hs4942dc@HsRunTimer@reset$qqrv
+0x4943b4,confirmed,1.0,@hs4942dc@HsRunTimer@getElapsed$qqrv
 0x494dd0,call_target,0.9,call at 0x494e44
 0x495174,call_target,0.9,call at 0x4958a0
 0x495794,call_target,0.9,call at 0x44358a
@@ -374,6 +665,15 @@ addr,kind,confidence,evidence
 0x496d98,confirmed,1.0,@WeaponGroup@toggle$qqri
 0x497310,call_target,0.9,call at 0x47ee83
 0x497728,data_ref,0.9,referenced from .data 0x6c7838
+0x4977c8,confirmed,1.0,@hs4977b0@HsAxis@clear$qqrv
+0x4977d0,confirmed,1.0,@hs4977b0@HsAxis@get$qqrv
+0x4977e0,confirmed,1.0,@hs4977b0@HsArmed1@test$qqrv
+0x497808,confirmed,1.0,@hs4977b0@HsProbeC0a@value$qqrv
+0x497824,confirmed,1.0,@hs4977b0@HsArmed2@test$qqrv
+0x49784c,confirmed,1.0,@hs4977b0@HsProbeC0b@value$qqrv
+0x497868,confirmed,1.0,@hs4977b0@HsRunTimer@$bctr$qqrv
+0x49787c,confirmed,1.0,@hs4977b0@HsRunTimer@reset$qqrv
+0x497888,confirmed,1.0,@hs4977b0@HsRunTimer@getElapsed$qqrv
 0x497d78,confirmed,1.0,@Weapon@setFlag65$qqrv
 0x498618,call_target,0.9,call at 0x4954e2
 0x498768,call_target,0.9,call at 0x49554e
@@ -384,50 +684,157 @@ addr,kind,confidence,evidence
 0x499ff4,call_target,0.9,call at 0x4468a7
 0x49a7b4,data_ref,0.9,referenced from .data 0x6c7924
 0x49a8f4,data_ref,0.9,referenced from .data 0x6c79ac
+0x49a9f0,confirmed,1.0,@hs49a9d8@HsAxis@clear$qqrv
+0x49a9f8,confirmed,1.0,@hs49a9d8@HsAxis@get$qqrv
+0x49aa08,confirmed,1.0,@hs49a9d8@HsArmed1@test$qqrv
+0x49aa30,confirmed,1.0,@hs49a9d8@HsProbeC0a@value$qqrv
+0x49aa4c,confirmed,1.0,@hs49a9d8@HsArmed2@test$qqrv
+0x49aa74,confirmed,1.0,@hs49a9d8@HsProbeC0b@value$qqrv
+0x49aa90,confirmed,1.0,@hs49a9d8@HsRunTimer@$bctr$qqrv
+0x49aaa4,confirmed,1.0,@hs49a9d8@HsRunTimer@reset$qqrv
+0x49aab0,confirmed,1.0,@hs49a9d8@HsRunTimer@getElapsed$qqrv
 0x49ada0,call_target,0.9,call at 0x4a4d20
 0x49b86c,confirmed,1.0,@Herc@onDeleteNotify$qqrp9SimObject
 0x49be10,call_target,0.9,call at 0x49b315
 0x49c2e0,recon_reported,0.8,push ebx / mov ebx eax after a data block 0x49c2d0-0x49c2df inside row 0x49c204: Herc loadSoundAnimEvents GUESS (herc1 matcher report 2026-11-20; retdis)
 0x49c464,data_ref,0.9,referenced from .data 0x6c7bb4
+0x49c4d4,confirmed,1.0,@hs49c4bc@HsProbe154@value$qqrv
+0x49c4ec,confirmed,1.0,@hs49c4bc@HsArmed1@test$qqrv
+0x49c514,confirmed,1.0,@hs49c4bc@HsProbeC0a@value$qqrv
+0x49c530,confirmed,1.0,@hs49c4bc@HsArmed2@test$qqrv
+0x49c558,confirmed,1.0,@hs49c4bc@HsProbeC0b@value$qqrv
+0x49c574,confirmed,1.0,@hs49c4bc@HsRunTimer@$bctr$qqrv
+0x49c588,confirmed,1.0,@hs49c4bc@HsRunTimer@reset$qqrv
+0x49c594,confirmed,1.0,@hs49c4bc@HsRunTimer@getElapsed$qqrv
 0x49c82c,call_target,0.9,call at 0x49c77e
 0x49d1b8,call_target,0.9,call at 0x49be16
 0x49d620,call_target,0.9,call at 0x49c681
 0x49ded4,call_target,0.9,call at 0x49b331
 0x49e22c,call_target,0.9,call at 0x49c801
 0x49e8c0,call_target,0.9,call at 0x49ec51
+0x49efc4,confirmed,1.0,@hs49efbc@HsAxis@get$qqrv
+0x49efd4,confirmed,1.0,@hs49efbc@HsProbe154@value$qqrv
+0x49efec,confirmed,1.0,@hs49efbc@HsArmed1@test$qqrv
+0x49f014,confirmed,1.0,@hs49efbc@HsProbeC0a@value$qqrv
+0x49f030,confirmed,1.0,@hs49efbc@HsArmed2@test$qqrv
+0x49f058,confirmed,1.0,@hs49efbc@HsProbeC0b@value$qqrv
+0x49f074,confirmed,1.0,@hs49efbc@HsRunTimer@$bctr$qqrv
+0x49f088,confirmed,1.0,@hs49efbc@HsRunTimer@reset$qqrv
+0x49f094,confirmed,1.0,@hs49efbc@HsRunTimer@getElapsed$qqrv
 0x49f1b8,call_target,0.9,call at 0x49fa46
 0x49f6c8,data_ref,0.9,referenced from .data 0x6c79fc
 0x49f8b4,call_target,0.9,call at 0x49fa51
 0x49feb0,call_target,0.9,call at 0x4a00a2
+0x4a0a90,confirmed,1.0,@hs4a0a88@HsAxis@get$qqrv
+0x4a0aa0,confirmed,1.0,@hs4a0a88@HsProbe154@value$qqrv
+0x4a0ab8,confirmed,1.0,@hs4a0a88@HsArmed1@test$qqrv
+0x4a0ae0,confirmed,1.0,@hs4a0a88@HsProbeC0a@value$qqrv
+0x4a0afc,confirmed,1.0,@hs4a0a88@HsArmed2@test$qqrv
+0x4a0b24,confirmed,1.0,@hs4a0a88@HsProbeC0b@value$qqrv
+0x4a0b40,confirmed,1.0,@hs4a0a88@HsRunTimer@$bctr$qqrv
+0x4a0b54,confirmed,1.0,@hs4a0a88@HsRunTimer@reset$qqrv
+0x4a0b60,confirmed,1.0,@hs4a0a88@HsRunTimer@getElapsed$qqrv
 0x4a0d84,data_ref,0.9,referenced from .data 0x6c7a08
 0x4a1144,data_ref,0.9,referenced from .data 0x6c79c0
+0x4a1b10,confirmed,1.0,@hs4a1b08@HsAxis@get$qqrv
+0x4a1b20,confirmed,1.0,@hs4a1b08@HsProbe154@value$qqrv
+0x4a1b38,confirmed,1.0,@hs4a1b08@HsArmed1@test$qqrv
+0x4a1b60,confirmed,1.0,@hs4a1b08@HsProbeC0a@value$qqrv
+0x4a1b7c,confirmed,1.0,@hs4a1b08@HsArmed2@test$qqrv
+0x4a1ba4,confirmed,1.0,@hs4a1b08@HsProbeC0b@value$qqrv
+0x4a1bc0,confirmed,1.0,@hs4a1b08@HsRunTimer@$bctr$qqrv
+0x4a1bd4,confirmed,1.0,@hs4a1b08@HsRunTimer@reset$qqrv
+0x4a1be0,confirmed,1.0,@hs4a1b08@HsRunTimer@getElapsed$qqrv
 0x4a27e0,data_ref,0.9,referenced from .data 0x6c7bb0
 0x4a298c,call_target,0.9,call at 0x49b6be
 0x4a2c48,confirmed,1.0,@Herc@sub_4a2c48$qqrp22SimImageTransformQuery
 0x4a2d4c,data_ref,0.9,referenced from .data 0x6b4122
+0x4a2d74,confirmed,1.0,@hs4a2d6c@HsAxis@get$qqrv
+0x4a2d84,confirmed,1.0,@hs4a2d6c@HsProbe154@value$qqrv
+0x4a2d9c,confirmed,1.0,@hs4a2d6c@HsArmed1@test$qqrv
+0x4a2dc4,confirmed,1.0,@hs4a2d6c@HsProbeC0a@value$qqrv
+0x4a2de0,confirmed,1.0,@hs4a2d6c@HsArmed2@test$qqrv
+0x4a2e08,confirmed,1.0,@hs4a2d6c@HsProbeC0b@value$qqrv
+0x4a2e24,confirmed,1.0,@hs4a2d6c@HsRunTimer@$bctr$qqrv
+0x4a2e38,confirmed,1.0,@hs4a2d6c@HsRunTimer@reset$qqrv
+0x4a2e44,confirmed,1.0,@hs4a2d6c@HsRunTimer@getElapsed$qqrv
 0x4a3354,call_target,0.9,call at 0x49bea5
 0x4a33c0,data_ref,0.9,referenced from .data 0x6c7bc4
+0x4a3448,confirmed,1.0,@hs4a3440@HsAxis@get$qqrv
+0x4a3458,confirmed,1.0,@hs4a3440@HsProbe154@value$qqrv
+0x4a3470,confirmed,1.0,@hs4a3440@HsArmed1@test$qqrv
+0x4a3498,confirmed,1.0,@hs4a3440@HsProbeC0a@value$qqrv
+0x4a34b4,confirmed,1.0,@hs4a3440@HsArmed2@test$qqrv
+0x4a34dc,confirmed,1.0,@hs4a3440@HsProbeC0b@value$qqrv
+0x4a34f8,confirmed,1.0,@hs4a3440@HsRunTimer@$bctr$qqrv
+0x4a350c,confirmed,1.0,@hs4a3440@HsRunTimer@reset$qqrv
+0x4a3518,confirmed,1.0,@hs4a3440@HsRunTimer@getElapsed$qqrv
 0x4a3920,data_ref,0.9,referenced from .data 0x6c7b38
 0x4a464c,data_ref,0.9,referenced from .data 0x6c7bf8
 0x4a47f8,data_ref,0.9,referenced from .data 0x6c7ae8
 0x4a4d0c,data_ref,0.9,referenced from .data 0x6c7d64
+0x4a4d90,confirmed,1.0,@hs4a4d78@HsAxis@clear$qqrv
+0x4a4d98,confirmed,1.0,@hs4a4d78@HsAxis@get$qqrv
+0x4a4da8,confirmed,1.0,@hs4a4d78@HsArmed1@test$qqrv
+0x4a4dd0,confirmed,1.0,@hs4a4d78@HsProbeC0a@value$qqrv
+0x4a4dec,confirmed,1.0,@hs4a4d78@HsArmed2@test$qqrv
+0x4a4e14,confirmed,1.0,@hs4a4d78@HsProbeC0b@value$qqrv
+0x4a4e30,confirmed,1.0,@hs4a4d78@HsRunTimer@$bctr$qqrv
+0x4a4e44,confirmed,1.0,@hs4a4d78@HsRunTimer@reset$qqrv
+0x4a4e50,confirmed,1.0,@hs4a4d78@HsRunTimer@getElapsed$qqrv
 0x4a8eb0,call_target,0.9,call at 0x4a79e4
 0x4a9978,data_ref,0.9,referenced from .data 0x6c9028
+0x4a99cc,confirmed,1.0,@hs4a99b4@HsAxis@clear$qqrv
+0x4a99d4,confirmed,1.0,@hs4a99b4@HsAxis@get$qqrv
+0x4a99e4,confirmed,1.0,@hs4a99b4@HsArmed1@test$qqrv
+0x4a9a0c,confirmed,1.0,@hs4a99b4@HsProbeC0a@value$qqrv
+0x4a9a28,confirmed,1.0,@hs4a99b4@HsArmed2@test$qqrv
+0x4a9a50,confirmed,1.0,@hs4a99b4@HsProbeC0b@value$qqrv
+0x4a9a6c,confirmed,1.0,@hs4a99b4@HsRunTimer@$bctr$qqrv
+0x4a9a80,confirmed,1.0,@hs4a99b4@HsRunTimer@reset$qqrv
+0x4a9a8c,confirmed,1.0,@hs4a99b4@HsRunTimer@getElapsed$qqrv
 0x4ac984,confirmed,1.0,@Vehicle@OrderSwing@accept$qqrv
 0x4ac9b4,confirmed,1.0,@Vehicle@OrderSwing@update$qqri
 0x4ad1e0,recon_exact,0.95,vehicleOrders @Vehicle@nextLiveMember$qqrp6SimSeti
 0x4ad611,call_target,0.9,call at 0x4a919c
+0x4ad8a8,confirmed,1.0,@hs4ad8a0@HsAxis@get$qqrv
+0x4ad8b8,confirmed,1.0,@hs4ad8a0@HsProbe154@value$qqrv
+0x4ad8d0,confirmed,1.0,@hs4ad8a0@HsArmed1@test$qqrv
+0x4ad8f8,confirmed,1.0,@hs4ad8a0@HsProbeC0a@value$qqrv
+0x4ad914,confirmed,1.0,@hs4ad8a0@HsArmed2@test$qqrv
+0x4ad93c,confirmed,1.0,@hs4ad8a0@HsProbeC0b@value$qqrv
+0x4ad958,confirmed,1.0,@hs4ad8a0@HsRunTimer@$bctr$qqrv
+0x4ad96c,confirmed,1.0,@hs4ad8a0@HsRunTimer@reset$qqrv
+0x4ad978,confirmed,1.0,@hs4ad8a0@HsRunTimer@getElapsed$qqrv
 0x4adc94,call_target,0.9,call at 0x4aec04
 0x4adf54,data_ref,0.9,referenced from .data 0x6c95ec
 0x4ae184,data_ref,0.9,referenced from .data 0x6c95d8
 0x4aea80,data_ref,0.9,referenced from .data 0x6c9654
 0x4aeb10,data_ref,0.9,referenced from .data 0x6c9584
 0x4aebf0,data_ref,0.9,referenced from .data 0x6c959c
+0x4aec8c,confirmed,1.0,@hs4aec84@HsAxis@get$qqrv
+0x4aec9c,confirmed,1.0,@hs4aec84@HsProbe154@value$qqrv
+0x4aecb4,confirmed,1.0,@hs4aec84@HsArmed1@test$qqrv
+0x4aecdc,confirmed,1.0,@hs4aec84@HsProbeC0a@value$qqrv
+0x4aecf8,confirmed,1.0,@hs4aec84@HsArmed2@test$qqrv
+0x4aed20,confirmed,1.0,@hs4aec84@HsProbeC0b@value$qqrv
+0x4aed3c,confirmed,1.0,@hs4aec84@HsRunTimer@$bctr$qqrv
+0x4aed50,confirmed,1.0,@hs4aec84@HsRunTimer@reset$qqrv
+0x4aed5c,confirmed,1.0,@hs4aec84@HsRunTimer@getElapsed$qqrv
 0x4bbb80,data_ref,0.9,referenced from .data 0x6e6828
 0x4bbc00,data_ref,0.9,referenced from .data 0x6cca40
 0x4bbc74,data_ref,0.9,referenced from .data 0x6cca74
 0x4bbce8,data_ref,0.9,referenced from .data 0x6ccaa8
 0x4bbdd8,data_ref,0.9,referenced from .data 0x6ccaf0
+0x4bcf18,confirmed,1.0,@hs4bcf00@HsAxis@clear$qqrv
+0x4bcf20,confirmed,1.0,@hs4bcf00@HsAxis@get$qqrv
+0x4bcf30,confirmed,1.0,@hs4bcf00@HsArmed1@test$qqrv
+0x4bcf58,confirmed,1.0,@hs4bcf00@HsProbeC0a@value$qqrv
+0x4bcf74,confirmed,1.0,@hs4bcf00@HsArmed2@test$qqrv
+0x4bcf9c,confirmed,1.0,@hs4bcf00@HsProbeC0b@value$qqrv
+0x4bcfb8,confirmed,1.0,@hs4bcf00@HsRunTimer@$bctr$qqrv
+0x4bcfcc,confirmed,1.0,@hs4bcf00@HsRunTimer@reset$qqrv
+0x4bcfd8,confirmed,1.0,@hs4bcf00@HsRunTimer@getElapsed$qqrv
 0x4bd7c8,data_ref,0.9,referenced from .data 0x6ccc78
 0x4bd8b8,data_ref,0.9,referenced from .data 0x6ccc44
 0x4bdcc4,data_ref,0.9,referenced from .data 0x6ccee8
@@ -451,6 +858,15 @@ addr,kind,confidence,evidence
 0x4be850,data_ref,0.9,referenced from .data 0x6cd0b4
 0x4be858,data_ref,0.9,referenced from .data 0x6cd0b0
 0x4be860,data_ref,0.9,referenced from .data 0x6cd0a8
+0x4be880,confirmed,1.0,@hs4be868@HsAxis@clear$qqrv
+0x4be888,confirmed,1.0,@hs4be868@HsAxis@get$qqrv
+0x4be898,confirmed,1.0,@hs4be868@HsArmed1@test$qqrv
+0x4be8c0,confirmed,1.0,@hs4be868@HsProbeC0a@value$qqrv
+0x4be8dc,confirmed,1.0,@hs4be868@HsArmed2@test$qqrv
+0x4be904,confirmed,1.0,@hs4be868@HsProbeC0b@value$qqrv
+0x4be920,confirmed,1.0,@hs4be868@HsRunTimer@$bctr$qqrv
+0x4be934,confirmed,1.0,@hs4be868@HsRunTimer@reset$qqrv
+0x4be940,confirmed,1.0,@hs4be868@HsRunTimer@getElapsed$qqrv
 0x4bed84,data_ref,0.9,referenced from .data 0x6e1bb4
 0x4bf54c,data_ref,0.9,referenced from .data 0x6cd4c4
 0x4bff1c,data_ref,0.9,referenced from .data 0x6cd8f0
@@ -465,6 +881,15 @@ addr,kind,confidence,evidence
 0x4c49f0,data_ref,0.9,referenced from .data 0x6cebc8
 0x4c49f8,data_ref,0.9,referenced from .data 0x6cebc0
 0x4c5768,data_ref,0.9,referenced from .data 0x6d7b04
+0x4c58b0,confirmed,1.0,@hs4c5898@HsAxis@clear$qqrv
+0x4c58b8,confirmed,1.0,@hs4c5898@HsAxis@get$qqrv
+0x4c58c8,confirmed,1.0,@hs4c5898@HsArmed1@test$qqrv
+0x4c58f0,confirmed,1.0,@hs4c5898@HsProbeC0a@value$qqrv
+0x4c590c,confirmed,1.0,@hs4c5898@HsArmed2@test$qqrv
+0x4c5934,confirmed,1.0,@hs4c5898@HsProbeC0b@value$qqrv
+0x4c5950,confirmed,1.0,@hs4c5898@HsRunTimer@$bctr$qqrv
+0x4c5964,confirmed,1.0,@hs4c5898@HsRunTimer@reset$qqrv
+0x4c5970,confirmed,1.0,@hs4c5898@HsRunTimer@getElapsed$qqrv
 0x4caacc,data_ref,0.9,referenced from .data 0x6dfca4
 0x4cabe4,data_ref,0.9,referenced from .data 0x6dfb3c
 0x4cbd94,data_ref,0.9,referenced from .data 0x6d3c40
@@ -594,6 +1019,51 @@ addr,kind,confidence,evidence
 0x4d529c,data_ref,0.9,referenced from .data 0x6f9a90
 0x4d63d4,recon_reported,0.8,"qsort compare of loadProfiles (pushed at 0x4d6740), before the GuiProfilePack ctor 0x4d63f4; held by twin J11Dbg_4d63d4"
 0x4d7530,confirmed,1.0,@SimGui@GuiButton@setKeyTextTag$qqrl
+0x4d9b9c,confirmed,1.0,@hs4d9b84@HsAxis@clear$qqrv
+0x4d9ba4,confirmed,1.0,@hs4d9b84@HsAxis@get$qqrv
+0x4d9bb4,confirmed,1.0,@hs4d9b84@HsArmed1@test$qqrv
+0x4d9bdc,confirmed,1.0,@hs4d9b84@HsProbeC0a@value$qqrv
+0x4d9bf8,confirmed,1.0,@hs4d9b84@HsArmed2@test$qqrv
+0x4d9c20,confirmed,1.0,@hs4d9b84@HsProbeC0b@value$qqrv
+0x4d9c3c,confirmed,1.0,@hs4d9b84@HsRunTimer@$bctr$qqrv
+0x4d9c50,confirmed,1.0,@hs4d9b84@HsRunTimer@reset$qqrv
+0x4d9c5c,confirmed,1.0,@hs4d9b84@HsRunTimer@getElapsed$qqrv
+0x4da5ac,confirmed,1.0,@hs4da594@HsAxis@clear$qqrv
+0x4da5b4,confirmed,1.0,@hs4da594@HsAxis@get$qqrv
+0x4da5c4,confirmed,1.0,@hs4da594@HsArmed1@test$qqrv
+0x4da5ec,confirmed,1.0,@hs4da594@HsProbeC0a@value$qqrv
+0x4da608,confirmed,1.0,@hs4da594@HsArmed2@test$qqrv
+0x4da630,confirmed,1.0,@hs4da594@HsProbeC0b@value$qqrv
+0x4da64c,confirmed,1.0,@hs4da594@HsRunTimer@$bctr$qqrv
+0x4da660,confirmed,1.0,@hs4da594@HsRunTimer@reset$qqrv
+0x4da66c,confirmed,1.0,@hs4da594@HsRunTimer@getElapsed$qqrv
+0x4da820,confirmed,1.0,@hs4da808@HsAxis@clear$qqrv
+0x4da828,confirmed,1.0,@hs4da808@HsAxis@get$qqrv
+0x4da838,confirmed,1.0,@hs4da808@HsArmed1@test$qqrv
+0x4da860,confirmed,1.0,@hs4da808@HsProbeC0a@value$qqrv
+0x4da87c,confirmed,1.0,@hs4da808@HsArmed2@test$qqrv
+0x4da8a4,confirmed,1.0,@hs4da808@HsProbeC0b@value$qqrv
+0x4da8c0,confirmed,1.0,@hs4da808@HsRunTimer@$bctr$qqrv
+0x4da8d4,confirmed,1.0,@hs4da808@HsRunTimer@reset$qqrv
+0x4da8e0,confirmed,1.0,@hs4da808@HsRunTimer@getElapsed$qqrv
+0x4dace0,confirmed,1.0,@hs4dacc8@HsAxis@clear$qqrv
+0x4dace8,confirmed,1.0,@hs4dacc8@HsAxis@get$qqrv
+0x4dacf8,confirmed,1.0,@hs4dacc8@HsArmed1@test$qqrv
+0x4dad20,confirmed,1.0,@hs4dacc8@HsProbeC0a@value$qqrv
+0x4dad3c,confirmed,1.0,@hs4dacc8@HsArmed2@test$qqrv
+0x4dad64,confirmed,1.0,@hs4dacc8@HsProbeC0b@value$qqrv
+0x4dad80,confirmed,1.0,@hs4dacc8@HsRunTimer@$bctr$qqrv
+0x4dad94,confirmed,1.0,@hs4dacc8@HsRunTimer@reset$qqrv
+0x4dada0,confirmed,1.0,@hs4dacc8@HsRunTimer@getElapsed$qqrv
+0x4db02c,confirmed,1.0,@hs4db014@HsAxis@clear$qqrv
+0x4db034,confirmed,1.0,@hs4db014@HsAxis@get$qqrv
+0x4db044,confirmed,1.0,@hs4db014@HsArmed1@test$qqrv
+0x4db06c,confirmed,1.0,@hs4db014@HsProbeC0a@value$qqrv
+0x4db088,confirmed,1.0,@hs4db014@HsArmed2@test$qqrv
+0x4db0b0,confirmed,1.0,@hs4db014@HsProbeC0b@value$qqrv
+0x4db0cc,confirmed,1.0,@hs4db014@HsRunTimer@$bctr$qqrv
+0x4db0e0,confirmed,1.0,@hs4db014@HsRunTimer@reset$qqrv
+0x4db0ec,confirmed,1.0,@hs4db014@HsRunTimer@getElapsed$qqrv
 0x4db344,recon_reported,0.8,"GuiYNButton constructor, only user of vtable 0x6d6774; previous function 0x4db158-0x4db343 (ends add esp,0x418; ret) belongs to another file"
 0x4dd774,data_ref,0.9,referenced from .data 0x6d6be0
 0x4dda4c,data_ref,0.9,referenced from .data 0x6d6e68
@@ -602,31 +1072,238 @@ addr,kind,confidence,evidence
 0x4de00c,data_ref,0.9,referenced from .data 0x6d6e98
 0x4de0c4,call_target,0.9,call at 0x4dddfb
 0x4de27c,call_target,0.9,call at 0x4ddde8
+0x4dedac,confirmed,1.0,@hs4ded94@HsAxis@clear$qqrv
+0x4dedb4,confirmed,1.0,@hs4ded94@HsAxis@get$qqrv
+0x4dedc4,confirmed,1.0,@hs4ded94@HsArmed1@test$qqrv
+0x4dedec,confirmed,1.0,@hs4ded94@HsProbeC0a@value$qqrv
+0x4dee08,confirmed,1.0,@hs4ded94@HsArmed2@test$qqrv
+0x4dee30,confirmed,1.0,@hs4ded94@HsProbeC0b@value$qqrv
+0x4dee4c,confirmed,1.0,@hs4ded94@HsRunTimer@$bctr$qqrv
+0x4dee60,confirmed,1.0,@hs4ded94@HsRunTimer@reset$qqrv
+0x4dee6c,confirmed,1.0,@hs4ded94@HsRunTimer@getElapsed$qqrv
 0x4e1b58,call_target,0.9,call at 0x4e1e29
 0x4e269c,recon_reported,0.8,"GuiTextEdit constructor: calls TextEdit::TextEdit 0x5be7f0, stores vtable 0x6d797c, first function of the GuiTextEdit/GuiTextList file (previous is GuiSPHelpCtrl tail 0x4e2664)"
 0x4e350c,confirmed,1.0,@SimGui@GuiTextList@insertEntry$qqri
 0x4e39c8,confirmed,1.0,@SimGui@GuiTextList@removeEntry$qqri
 0x4e3b9c,recon_reported,0.8,"36 B function (two delete calls on [ebx+4], [ebx+8]) after the last GuiTextList vtable thunk 0x4e3b94, start of the next file"
+0x4e42c8,confirmed,1.0,@hs4e42b0@HsAxis@clear$qqrv
+0x4e42d0,confirmed,1.0,@hs4e42b0@HsAxis@get$qqrv
+0x4e42e0,confirmed,1.0,@hs4e42b0@HsArmed1@test$qqrv
+0x4e4308,confirmed,1.0,@hs4e42b0@HsProbeC0a@value$qqrv
+0x4e4324,confirmed,1.0,@hs4e42b0@HsArmed2@test$qqrv
+0x4e434c,confirmed,1.0,@hs4e42b0@HsProbeC0b@value$qqrv
+0x4e4368,confirmed,1.0,@hs4e42b0@HsRunTimer@$bctr$qqrv
+0x4e437c,confirmed,1.0,@hs4e42b0@HsRunTimer@reset$qqrv
+0x4e4388,confirmed,1.0,@hs4e42b0@HsRunTimer@getElapsed$qqrv
+0x4e7fe0,confirmed,1.0,@hs4e7fc8@HsAxis@clear$qqrv
+0x4e7fe8,confirmed,1.0,@hs4e7fc8@HsAxis@get$qqrv
+0x4e7ff8,confirmed,1.0,@hs4e7fc8@HsArmed1@test$qqrv
+0x4e8020,confirmed,1.0,@hs4e7fc8@HsProbeC0a@value$qqrv
+0x4e803c,confirmed,1.0,@hs4e7fc8@HsArmed2@test$qqrv
+0x4e8064,confirmed,1.0,@hs4e7fc8@HsProbeC0b@value$qqrv
+0x4e8080,confirmed,1.0,@hs4e7fc8@HsRunTimer@$bctr$qqrv
+0x4e8094,confirmed,1.0,@hs4e7fc8@HsRunTimer@reset$qqrv
+0x4e80a0,confirmed,1.0,@hs4e7fc8@HsRunTimer@getElapsed$qqrv
+0x4eab44,confirmed,1.0,@hs4eab3c@HsAxis@get$qqrv
+0x4eab54,confirmed,1.0,@hs4eab3c@HsProbe154@value$qqrv
+0x4eab6c,confirmed,1.0,@hs4eab3c@HsArmed1@test$qqrv
+0x4eab94,confirmed,1.0,@hs4eab3c@HsProbeC0a@value$qqrv
+0x4eabb0,confirmed,1.0,@hs4eab3c@HsArmed2@test$qqrv
+0x4eabd8,confirmed,1.0,@hs4eab3c@HsProbeC0b@value$qqrv
+0x4eabf4,confirmed,1.0,@hs4eab3c@HsRunTimer@$bctr$qqrv
+0x4eac08,confirmed,1.0,@hs4eab3c@HsRunTimer@reset$qqrv
+0x4eac14,confirmed,1.0,@hs4eab3c@HsRunTimer@getElapsed$qqrv
 0x4eb4ac,call_target,0.9,call at 0x4ede1c
 0x4ebc54,call_target,0.9,call at 0x4f1ee2
 0x4ebd6c,call_target,0.9,call at 0x502f63
 0x4ed5d8,call_target,0.9,call at 0x50333a
 0x4eda40,data_ref,0.9,referenced from .data 0x6d8ab4
+0x4edcd4,confirmed,1.0,@hs4edcbc@HsAxis@clear$qqrv
+0x4edcdc,confirmed,1.0,@hs4edcbc@HsAxis@get$qqrv
+0x4edcec,confirmed,1.0,@hs4edcbc@HsArmed1@test$qqrv
+0x4edd14,confirmed,1.0,@hs4edcbc@HsProbeC0a@value$qqrv
+0x4edd30,confirmed,1.0,@hs4edcbc@HsArmed2@test$qqrv
+0x4edd58,confirmed,1.0,@hs4edcbc@HsProbeC0b@value$qqrv
+0x4edd74,confirmed,1.0,@hs4edcbc@HsRunTimer@$bctr$qqrv
+0x4edd88,confirmed,1.0,@hs4edcbc@HsRunTimer@reset$qqrv
+0x4edd94,confirmed,1.0,@hs4edcbc@HsRunTimer@getElapsed$qqrv
+0x4ee0a8,confirmed,1.0,@hs4ee090@HsAxis@clear$qqrv
+0x4ee0b0,confirmed,1.0,@hs4ee090@HsAxis@get$qqrv
+0x4ee0c0,confirmed,1.0,@hs4ee090@HsArmed1@test$qqrv
+0x4ee0e8,confirmed,1.0,@hs4ee090@HsProbeC0a@value$qqrv
+0x4ee104,confirmed,1.0,@hs4ee090@HsArmed2@test$qqrv
+0x4ee12c,confirmed,1.0,@hs4ee090@HsProbeC0b@value$qqrv
+0x4ee148,confirmed,1.0,@hs4ee090@HsRunTimer@$bctr$qqrv
+0x4ee15c,confirmed,1.0,@hs4ee090@HsRunTimer@reset$qqrv
+0x4ee168,confirmed,1.0,@hs4ee090@HsRunTimer@getElapsed$qqrv
+0x4ee8a0,confirmed,1.0,@hs4ee888@HsAxis@clear$qqrv
+0x4ee8a8,confirmed,1.0,@hs4ee888@HsAxis@get$qqrv
+0x4ee8b8,confirmed,1.0,@hs4ee888@HsArmed1@test$qqrv
+0x4ee8e0,confirmed,1.0,@hs4ee888@HsProbeC0a@value$qqrv
+0x4ee8fc,confirmed,1.0,@hs4ee888@HsArmed2@test$qqrv
+0x4ee924,confirmed,1.0,@hs4ee888@HsProbeC0b@value$qqrv
+0x4ee940,confirmed,1.0,@hs4ee888@HsRunTimer@$bctr$qqrv
+0x4ee954,confirmed,1.0,@hs4ee888@HsRunTimer@reset$qqrv
+0x4ee960,confirmed,1.0,@hs4ee888@HsRunTimer@getElapsed$qqrv
+0x4f26f0,confirmed,1.0,@hs4f26d8@HsAxis@clear$qqrv
+0x4f26f8,confirmed,1.0,@hs4f26d8@HsAxis@get$qqrv
+0x4f2708,confirmed,1.0,@hs4f26d8@HsArmed1@test$qqrv
+0x4f2730,confirmed,1.0,@hs4f26d8@HsProbeC0a@value$qqrv
+0x4f274c,confirmed,1.0,@hs4f26d8@HsArmed2@test$qqrv
+0x4f2774,confirmed,1.0,@hs4f26d8@HsProbeC0b@value$qqrv
+0x4f2790,confirmed,1.0,@hs4f26d8@HsRunTimer@$bctr$qqrv
+0x4f27a4,confirmed,1.0,@hs4f26d8@HsRunTimer@reset$qqrv
+0x4f27b0,confirmed,1.0,@hs4f26d8@HsRunTimer@getElapsed$qqrv
 0x4f2cb8,data_ref,0.9,referenced from .data 0x6d94b8
 0x4f3334,data_ref,0.9,referenced from .data 0x6d96d4
 0x4f474c,data_ref,0.9,referenced from .data 0x6d97e0
 0x4f49cc,confirmed,1.0,@SimGui@GuiBmaAnimate@startAnim$qqrv
+0x4f57f0,confirmed,1.0,@hs4f57d8@HsAxis@clear$qqrv
+0x4f57f8,confirmed,1.0,@hs4f57d8@HsAxis@get$qqrv
+0x4f5808,confirmed,1.0,@hs4f57d8@HsArmed1@test$qqrv
+0x4f5830,confirmed,1.0,@hs4f57d8@HsProbeC0a@value$qqrv
+0x4f584c,confirmed,1.0,@hs4f57d8@HsArmed2@test$qqrv
+0x4f5874,confirmed,1.0,@hs4f57d8@HsProbeC0b@value$qqrv
+0x4f5890,confirmed,1.0,@hs4f57d8@HsRunTimer@$bctr$qqrv
+0x4f58a4,confirmed,1.0,@hs4f57d8@HsRunTimer@reset$qqrv
+0x4f58b0,confirmed,1.0,@hs4f57d8@HsRunTimer@getElapsed$qqrv
+0x4faf50,confirmed,1.0,@hs4faf38@HsAxis@clear$qqrv
+0x4faf58,confirmed,1.0,@hs4faf38@HsAxis@get$qqrv
+0x4faf68,confirmed,1.0,@hs4faf38@HsArmed1@test$qqrv
+0x4faf90,confirmed,1.0,@hs4faf38@HsProbeC0a@value$qqrv
+0x4fafac,confirmed,1.0,@hs4faf38@HsArmed2@test$qqrv
+0x4fafd4,confirmed,1.0,@hs4faf38@HsProbeC0b@value$qqrv
+0x4faff0,confirmed,1.0,@hs4faf38@HsRunTimer@$bctr$qqrv
+0x4fb004,confirmed,1.0,@hs4faf38@HsRunTimer@reset$qqrv
+0x4fb010,confirmed,1.0,@hs4faf38@HsRunTimer@getElapsed$qqrv
+0x4fc330,confirmed,1.0,@hs4fc318@HsAxis@clear$qqrv
+0x4fc338,confirmed,1.0,@hs4fc318@HsAxis@get$qqrv
+0x4fc348,confirmed,1.0,@hs4fc318@HsArmed1@test$qqrv
+0x4fc370,confirmed,1.0,@hs4fc318@HsProbeC0a@value$qqrv
+0x4fc38c,confirmed,1.0,@hs4fc318@HsArmed2@test$qqrv
+0x4fc3b4,confirmed,1.0,@hs4fc318@HsProbeC0b@value$qqrv
+0x4fc3d0,confirmed,1.0,@hs4fc318@HsRunTimer@$bctr$qqrv
+0x4fc3e4,confirmed,1.0,@hs4fc318@HsRunTimer@reset$qqrv
+0x4fc3f0,confirmed,1.0,@hs4fc318@HsRunTimer@getElapsed$qqrv
+0x4fcdb8,confirmed,1.0,@hs4fcda0@HsAxis@clear$qqrv
+0x4fcdc0,confirmed,1.0,@hs4fcda0@HsAxis@get$qqrv
+0x4fcdd0,confirmed,1.0,@hs4fcda0@HsArmed1@test$qqrv
+0x4fcdf8,confirmed,1.0,@hs4fcda0@HsProbeC0a@value$qqrv
+0x4fce14,confirmed,1.0,@hs4fcda0@HsArmed2@test$qqrv
+0x4fce3c,confirmed,1.0,@hs4fcda0@HsProbeC0b@value$qqrv
+0x4fce58,confirmed,1.0,@hs4fcda0@HsRunTimer@$bctr$qqrv
+0x4fce6c,confirmed,1.0,@hs4fcda0@HsRunTimer@reset$qqrv
+0x4fce78,confirmed,1.0,@hs4fcda0@HsRunTimer@getElapsed$qqrv
 0x4ff550,data_ref,0.9,referenced from .data 0x6dadcc
+0x500588,confirmed,1.0,@hs500570@HsAxis@clear$qqrv
+0x500590,confirmed,1.0,@hs500570@HsAxis@get$qqrv
+0x5005a0,confirmed,1.0,@hs500570@HsArmed1@test$qqrv
+0x5005c8,confirmed,1.0,@hs500570@HsProbeC0a@value$qqrv
+0x5005e4,confirmed,1.0,@hs500570@HsArmed2@test$qqrv
+0x50060c,confirmed,1.0,@hs500570@HsProbeC0b@value$qqrv
+0x500628,confirmed,1.0,@hs500570@HsRunTimer@$bctr$qqrv
+0x50063c,confirmed,1.0,@hs500570@HsRunTimer@reset$qqrv
+0x500648,confirmed,1.0,@hs500570@HsRunTimer@getElapsed$qqrv
 0x500744,recon_reported,0.8,"20 B function after the ctor, fastcall stores id/text then calls layoutText 0x500758; setEntry (guess 0.3)"
+0x501120,confirmed,1.0,@hs501108@HsAxis@clear$qqrv
+0x501128,confirmed,1.0,@hs501108@HsAxis@get$qqrv
+0x501138,confirmed,1.0,@hs501108@HsArmed1@test$qqrv
+0x501160,confirmed,1.0,@hs501108@HsProbeC0a@value$qqrv
+0x50117c,confirmed,1.0,@hs501108@HsArmed2@test$qqrv
+0x5011a4,confirmed,1.0,@hs501108@HsProbeC0b@value$qqrv
+0x5011c0,confirmed,1.0,@hs501108@HsRunTimer@$bctr$qqrv
+0x5011d4,confirmed,1.0,@hs501108@HsRunTimer@reset$qqrv
+0x5011e0,confirmed,1.0,@hs501108@HsRunTimer@getElapsed$qqrv
+0x501d58,confirmed,1.0,@hs501d40@HsAxis@clear$qqrv
+0x501d60,confirmed,1.0,@hs501d40@HsAxis@get$qqrv
+0x501d70,confirmed,1.0,@hs501d40@HsArmed1@test$qqrv
+0x501d98,confirmed,1.0,@hs501d40@HsProbeC0a@value$qqrv
+0x501db4,confirmed,1.0,@hs501d40@HsArmed2@test$qqrv
+0x501ddc,confirmed,1.0,@hs501d40@HsProbeC0b@value$qqrv
+0x501df8,confirmed,1.0,@hs501d40@HsRunTimer@$bctr$qqrv
+0x501e0c,confirmed,1.0,@hs501d40@HsRunTimer@reset$qqrv
+0x501e18,confirmed,1.0,@hs501d40@HsRunTimer@getElapsed$qqrv
+0x502cd4,confirmed,1.0,@hs502cbc@HsAxis@clear$qqrv
+0x502cdc,confirmed,1.0,@hs502cbc@HsAxis@get$qqrv
+0x502cec,confirmed,1.0,@hs502cbc@HsArmed1@test$qqrv
+0x502d14,confirmed,1.0,@hs502cbc@HsProbeC0a@value$qqrv
+0x502d30,confirmed,1.0,@hs502cbc@HsArmed2@test$qqrv
+0x502d58,confirmed,1.0,@hs502cbc@HsProbeC0b@value$qqrv
+0x502d74,confirmed,1.0,@hs502cbc@HsRunTimer@$bctr$qqrv
+0x502d88,confirmed,1.0,@hs502cbc@HsRunTimer@reset$qqrv
+0x502d94,confirmed,1.0,@hs502cbc@HsRunTimer@getElapsed$qqrv
 0x503574,confirmed,1.0,@SimGui@GuiVehIcon@showFile$qqrpxc
 0x50367c,data_ref,0.9,referenced from .data 0x6b4158
 0x50368c,recon_reported,0.8,"Axis/Timer-style helper set (Timer::reset 0x503758, getElapsed 0x503764) after the static initialiser 0x50367c; starts the GuiSquadController file whose ctor is 0x503780 (vehicon)"
+0x5036a4,confirmed,1.0,@hs50368c@HsAxis@clear$qqrv
+0x5036ac,confirmed,1.0,@hs50368c@HsAxis@get$qqrv
+0x5036bc,confirmed,1.0,@hs50368c@HsArmed1@test$qqrv
+0x5036e4,confirmed,1.0,@hs50368c@HsProbeC0a@value$qqrv
+0x503700,confirmed,1.0,@hs50368c@HsArmed2@test$qqrv
+0x503728,confirmed,1.0,@hs50368c@HsProbeC0b@value$qqrv
+0x503744,confirmed,1.0,@hs50368c@HsRunTimer@$bctr$qqrv
+0x503758,confirmed,1.0,@hs50368c@HsRunTimer@reset$qqrv
+0x503764,confirmed,1.0,@hs50368c@HsRunTimer@getElapsed$qqrv
+0x506d58,confirmed,1.0,@hs506d40@HsAxis@clear$qqrv
+0x506d60,confirmed,1.0,@hs506d40@HsAxis@get$qqrv
+0x506d70,confirmed,1.0,@hs506d40@HsArmed1@test$qqrv
+0x506d98,confirmed,1.0,@hs506d40@HsProbeC0a@value$qqrv
+0x506db4,confirmed,1.0,@hs506d40@HsArmed2@test$qqrv
+0x506ddc,confirmed,1.0,@hs506d40@HsProbeC0b@value$qqrv
+0x506df8,confirmed,1.0,@hs506d40@HsRunTimer@$bctr$qqrv
+0x506e0c,confirmed,1.0,@hs506d40@HsRunTimer@reset$qqrv
+0x506e18,confirmed,1.0,@hs506d40@HsRunTimer@getElapsed$qqrv
+0x506f50,confirmed,1.0,@hs506f38@HsAxis@clear$qqrv
+0x506f58,confirmed,1.0,@hs506f38@HsAxis@get$qqrv
+0x506f68,confirmed,1.0,@hs506f38@HsArmed1@test$qqrv
+0x506f90,confirmed,1.0,@hs506f38@HsProbeC0a@value$qqrv
+0x506fac,confirmed,1.0,@hs506f38@HsArmed2@test$qqrv
+0x506fd4,confirmed,1.0,@hs506f38@HsProbeC0b@value$qqrv
+0x506ff0,confirmed,1.0,@hs506f38@HsRunTimer@$bctr$qqrv
+0x507004,confirmed,1.0,@hs506f38@HsRunTimer@reset$qqrv
+0x507010,confirmed,1.0,@hs506f38@HsRunTimer@getElapsed$qqrv
+0x507e44,confirmed,1.0,@hs507e2c@HsAxis@clear$qqrv
+0x507e4c,confirmed,1.0,@hs507e2c@HsAxis@get$qqrv
+0x507e5c,confirmed,1.0,@hs507e2c@HsArmed1@test$qqrv
+0x507e84,confirmed,1.0,@hs507e2c@HsProbeC0a@value$qqrv
+0x507ea0,confirmed,1.0,@hs507e2c@HsArmed2@test$qqrv
+0x507ec8,confirmed,1.0,@hs507e2c@HsProbeC0b@value$qqrv
+0x507ee4,confirmed,1.0,@hs507e2c@HsRunTimer@$bctr$qqrv
+0x507ef8,confirmed,1.0,@hs507e2c@HsRunTimer@reset$qqrv
+0x507f04,confirmed,1.0,@hs507e2c@HsRunTimer@getElapsed$qqrv
 0x509014,data_ref,0.9,referenced from .data 0x6dc6b4
 0x5090ac,data_ref,0.9,referenced from .data 0x6dc680
+0x509138,confirmed,1.0,@hs509120@HsAxis@clear$qqrv
+0x509140,confirmed,1.0,@hs509120@HsAxis@get$qqrv
+0x509150,confirmed,1.0,@hs509120@HsArmed1@test$qqrv
+0x509178,confirmed,1.0,@hs509120@HsProbeC0a@value$qqrv
+0x509194,confirmed,1.0,@hs509120@HsArmed2@test$qqrv
+0x5091bc,confirmed,1.0,@hs509120@HsProbeC0b@value$qqrv
+0x5091d8,confirmed,1.0,@hs509120@HsRunTimer@$bctr$qqrv
+0x5091ec,confirmed,1.0,@hs509120@HsRunTimer@reset$qqrv
+0x5091f8,confirmed,1.0,@hs509120@HsRunTimer@getElapsed$qqrv
 0x50a190,call_target,0.9,call at 0x404be6
 0x50a388,data_ref,0.9,referenced from .data 0x6dc794
 0x50a400,data_ref,0.9,referenced from .data 0x6dc7c8
+0x50a46c,confirmed,1.0,@hs50a454@HsAxis@clear$qqrv
+0x50a474,confirmed,1.0,@hs50a454@HsAxis@get$qqrv
+0x50a484,confirmed,1.0,@hs50a454@HsArmed1@test$qqrv
+0x50a4ac,confirmed,1.0,@hs50a454@HsProbeC0a@value$qqrv
+0x50a4c8,confirmed,1.0,@hs50a454@HsArmed2@test$qqrv
+0x50a4f0,confirmed,1.0,@hs50a454@HsProbeC0b@value$qqrv
+0x50a50c,confirmed,1.0,@hs50a454@HsRunTimer@$bctr$qqrv
+0x50a520,confirmed,1.0,@hs50a454@HsRunTimer@reset$qqrv
+0x50a52c,confirmed,1.0,@hs50a454@HsRunTimer@getElapsed$qqrv
 0x50c348,call_target,0.9,call at 0x50af2b
+0x50d1dc,confirmed,1.0,@hs50d1c4@HsAxis@clear$qqrv
+0x50d1e4,confirmed,1.0,@hs50d1c4@HsAxis@get$qqrv
+0x50d1f4,confirmed,1.0,@hs50d1c4@HsArmed1@test$qqrv
+0x50d21c,confirmed,1.0,@hs50d1c4@HsProbeC0a@value$qqrv
+0x50d238,confirmed,1.0,@hs50d1c4@HsArmed2@test$qqrv
+0x50d260,confirmed,1.0,@hs50d1c4@HsProbeC0b@value$qqrv
+0x50d27c,confirmed,1.0,@hs50d1c4@HsRunTimer@$bctr$qqrv
+0x50d290,confirmed,1.0,@hs50d1c4@HsRunTimer@reset$qqrv
+0x50d29c,confirmed,1.0,@hs50d1c4@HsRunTimer@getElapsed$qqrv
 0x50d6a4,call_target,0.9,call at 0x50f651
 0x50d9b8,call_target,0.9,call at 0x50d6aa
 0x50e29c,data_ref,0.9,referenced from .data 0x6ddc2c
@@ -641,29 +1318,146 @@ addr,kind,confidence,evidence
 0x51201c,data_ref,0.9,referenced from .data 0x6ddbdc
 0x5132cc,call_target,0.9,call at 0x4cb4e4
 0x513650,data_ref,0.9,referenced from .data 0x6dde60
+0x5136c8,confirmed,1.0,@hs5136b0@HsAxis@clear$qqrv
+0x5136d0,confirmed,1.0,@hs5136b0@HsAxis@get$qqrv
+0x5136e0,confirmed,1.0,@hs5136b0@HsArmed1@test$qqrv
+0x513708,confirmed,1.0,@hs5136b0@HsProbeC0a@value$qqrv
+0x513724,confirmed,1.0,@hs5136b0@HsArmed2@test$qqrv
+0x51374c,confirmed,1.0,@hs5136b0@HsProbeC0b@value$qqrv
+0x513768,confirmed,1.0,@hs5136b0@HsRunTimer@$bctr$qqrv
+0x51377c,confirmed,1.0,@hs5136b0@HsRunTimer@reset$qqrv
+0x513788,confirmed,1.0,@hs5136b0@HsRunTimer@getElapsed$qqrv
 0x513db0,recon_reported,0.9,"after ret+nop at 0x513dae; HudMtrCtrl::playSound (guess 0.2), 29 B (matcher hudmtr 2026-11-25; retdis)"
+0x5147f0,confirmed,1.0,@hs5147d8@HsAxis@clear$qqrv
+0x5147f8,confirmed,1.0,@hs5147d8@HsAxis@get$qqrv
+0x514808,confirmed,1.0,@hs5147d8@HsArmed1@test$qqrv
+0x514830,confirmed,1.0,@hs5147d8@HsProbeC0a@value$qqrv
+0x51484c,confirmed,1.0,@hs5147d8@HsArmed2@test$qqrv
+0x514874,confirmed,1.0,@hs5147d8@HsProbeC0b@value$qqrv
+0x514890,confirmed,1.0,@hs5147d8@HsRunTimer@$bctr$qqrv
+0x5148a4,confirmed,1.0,@hs5147d8@HsRunTimer@reset$qqrv
+0x5148b0,confirmed,1.0,@hs5147d8@HsRunTimer@getElapsed$qqrv
 0x514ebc,call_target,0.9,call at 0x517983
 0x515b84,call_target,0.9,call at 0x51513e
 0x5169a8,call_target,0.9,call at 0x51821a
 0x516b84,call_target,0.9,call at 0x517d61
 0x516e9c,recon_reported,0.8,"push ebp prologue after float constants inside the 0x516d10 row; drawTri (guess 0.2), exact in simGuiHudRadar_p4 (matcher radar report 2026-11-25; retdis)"
+0x519274,confirmed,1.0,@hs51925c@HsAxis@clear$qqrv
+0x51927c,confirmed,1.0,@hs51925c@HsAxis@get$qqrv
+0x51928c,confirmed,1.0,@hs51925c@HsArmed1@test$qqrv
+0x5192b4,confirmed,1.0,@hs51925c@HsProbeC0a@value$qqrv
+0x5192d0,confirmed,1.0,@hs51925c@HsArmed2@test$qqrv
+0x5192f8,confirmed,1.0,@hs51925c@HsProbeC0b@value$qqrv
+0x519314,confirmed,1.0,@hs51925c@HsRunTimer@$bctr$qqrv
+0x519328,confirmed,1.0,@hs51925c@HsRunTimer@reset$qqrv
+0x519334,confirmed,1.0,@hs51925c@HsRunTimer@getElapsed$qqrv
 0x5196b8,data_ref,0.9,referenced from .data 0x6de460
 0x519fc0,recon_reported,0.8,"push ebx/esi/edi prologue after the 20 B constant pool 0x519fac-0x519fbf inside the 0x519cf0 row; tickHighlight (guess 0.2), DIFF draft in simGuiHudShields.cpp (matcher shields report 2026-11-25; retdis)"
 0x51a208,call_target,0.9,call at 0x51a27d
+0x51adfc,confirmed,1.0,@hs51ade4@HsAxis@clear$qqrv
+0x51ae04,confirmed,1.0,@hs51ade4@HsAxis@get$qqrv
+0x51ae14,confirmed,1.0,@hs51ade4@HsArmed1@test$qqrv
+0x51ae3c,confirmed,1.0,@hs51ade4@HsProbeC0a@value$qqrv
+0x51ae58,confirmed,1.0,@hs51ade4@HsArmed2@test$qqrv
+0x51ae80,confirmed,1.0,@hs51ade4@HsProbeC0b@value$qqrv
+0x51ae9c,confirmed,1.0,@hs51ade4@HsRunTimer@$bctr$qqrv
+0x51aeb0,confirmed,1.0,@hs51ade4@HsRunTimer@reset$qqrv
+0x51aebc,confirmed,1.0,@hs51ade4@HsRunTimer@getElapsed$qqrv
 0x51b644,call_target,0.9,call at 0x51b220
 0x51c474,call_target,0.9,call at 0x51b40f
 0x51f0e0,call_target,0.9,call at 0x51b3f8
 0x51f95c,recon_reported,0.8,"after ret 0x10 of 0x51f84c and zero padding; AimMode element ctor (20 B, passed to __vector_new_ by the ctor 0x51aed8; guess 0.2) (matcher aimret report 2026-11-25; retdis)"
+0x51f9d8,confirmed,1.0,@hs51f9c0@HsAxis@clear$qqrv
+0x51f9e0,confirmed,1.0,@hs51f9c0@HsAxis@get$qqrv
+0x51f9f0,confirmed,1.0,@hs51f9c0@HsArmed1@test$qqrv
+0x51fa18,confirmed,1.0,@hs51f9c0@HsProbeC0a@value$qqrv
+0x51fa34,confirmed,1.0,@hs51f9c0@HsArmed2@test$qqrv
+0x51fa5c,confirmed,1.0,@hs51f9c0@HsProbeC0b@value$qqrv
+0x51fa78,confirmed,1.0,@hs51f9c0@HsRunTimer@$bctr$qqrv
+0x51fa8c,confirmed,1.0,@hs51f9c0@HsRunTimer@reset$qqrv
+0x51fa98,confirmed,1.0,@hs51f9c0@HsRunTimer@getElapsed$qqrv
+0x520d54,confirmed,1.0,@hs520d4c@HsAxis@get$qqrv
+0x520d64,confirmed,1.0,@hs520d4c@HsProbe154@value$qqrv
+0x520d7c,confirmed,1.0,@hs520d4c@HsArmed1@test$qqrv
+0x520da4,confirmed,1.0,@hs520d4c@HsProbeC0a@value$qqrv
+0x520dc0,confirmed,1.0,@hs520d4c@HsArmed2@test$qqrv
+0x520de8,confirmed,1.0,@hs520d4c@HsProbeC0b@value$qqrv
+0x520e04,confirmed,1.0,@hs520d4c@HsRunTimer@$bctr$qqrv
+0x520e18,confirmed,1.0,@hs520d4c@HsRunTimer@reset$qqrv
+0x520e24,confirmed,1.0,@hs520d4c@HsRunTimer@getElapsed$qqrv
 0x521678,data_ref,0.9,referenced from .data 0x6dea64
 0x5232f8,recon_reported,0.8,1-byte ret: element ctor pushed at 0x520e69 by the HudMtrDamage ctor 0x520e40 (matcher report 2026-11-20; retdis)
+0x52335c,confirmed,1.0,@hs523344@HsAxis@clear$qqrv
+0x523364,confirmed,1.0,@hs523344@HsAxis@get$qqrv
+0x523374,confirmed,1.0,@hs523344@HsArmed1@test$qqrv
+0x52339c,confirmed,1.0,@hs523344@HsProbeC0a@value$qqrv
+0x5233b8,confirmed,1.0,@hs523344@HsArmed2@test$qqrv
+0x5233e0,confirmed,1.0,@hs523344@HsProbeC0b@value$qqrv
+0x5233fc,confirmed,1.0,@hs523344@HsRunTimer@$bctr$qqrv
+0x523410,confirmed,1.0,@hs523344@HsRunTimer@reset$qqrv
+0x52341c,confirmed,1.0,@hs523344@HsRunTimer@getElapsed$qqrv
 0x523884,recon_reported,0.8,"called with eax=this, edx=&query.tmat from HudMtrTarget::onRender; atan2 of the first matrix row (heading, GUESS 0.2)"
+0x523954,confirmed,1.0,@hs52393c@HsAxis@clear$qqrv
+0x52395c,confirmed,1.0,@hs52393c@HsAxis@get$qqrv
+0x52396c,confirmed,1.0,@hs52393c@HsArmed1@test$qqrv
+0x523994,confirmed,1.0,@hs52393c@HsProbeC0a@value$qqrv
+0x5239b0,confirmed,1.0,@hs52393c@HsArmed2@test$qqrv
+0x5239d8,confirmed,1.0,@hs52393c@HsProbeC0b@value$qqrv
+0x5239f4,confirmed,1.0,@hs52393c@HsRunTimer@$bctr$qqrv
+0x523a08,confirmed,1.0,@hs52393c@HsRunTimer@reset$qqrv
+0x523a14,confirmed,1.0,@hs52393c@HsRunTimer@getElapsed$qqrv
 0x5244c4,recon_reported,0.8,1-byte ret: element ctor pushed at 0x523a54 by the HudMtrIntDamage ctor 0x523a30 (matcher report 2026-11-20; retdis)
+0x5245dc,confirmed,1.0,@hs5245c4@HsAxis@clear$qqrv
+0x5245e4,confirmed,1.0,@hs5245c4@HsAxis@get$qqrv
+0x5245f4,confirmed,1.0,@hs5245c4@HsArmed1@test$qqrv
+0x52461c,confirmed,1.0,@hs5245c4@HsProbeC0a@value$qqrv
+0x524638,confirmed,1.0,@hs5245c4@HsArmed2@test$qqrv
+0x524660,confirmed,1.0,@hs5245c4@HsProbeC0b@value$qqrv
+0x52467c,confirmed,1.0,@hs5245c4@HsRunTimer@$bctr$qqrv
+0x524690,confirmed,1.0,@hs5245c4@HsRunTimer@reset$qqrv
+0x52469c,confirmed,1.0,@hs5245c4@HsRunTimer@getElapsed$qqrv
+0x525ad0,confirmed,1.0,@hs525ab8@HsAxis@clear$qqrv
+0x525ad8,confirmed,1.0,@hs525ab8@HsAxis@get$qqrv
+0x525ae8,confirmed,1.0,@hs525ab8@HsArmed1@test$qqrv
+0x525b10,confirmed,1.0,@hs525ab8@HsProbeC0a@value$qqrv
+0x525b2c,confirmed,1.0,@hs525ab8@HsArmed2@test$qqrv
+0x525b54,confirmed,1.0,@hs525ab8@HsProbeC0b@value$qqrv
+0x525b70,confirmed,1.0,@hs525ab8@HsRunTimer@$bctr$qqrv
+0x525b84,confirmed,1.0,@hs525ab8@HsRunTimer@reset$qqrv
+0x525b90,confirmed,1.0,@hs525ab8@HsRunTimer@getElapsed$qqrv
 0x526310,call_target,0.9,call at 0x525e97
 0x5269a8,data_ref,0.9,referenced from .data 0x6cca30
 0x526a34,confirmed,1.0,@HudTimerEvent@unpack$qqrp10SimManagerp16Net@PacketStreamp9B
 0x526c18,data_ref,0.9,referenced from .data 0x6df1fc
+0x526d24,confirmed,1.0,@hs526d0c@HsAxis@clear$qqrv
+0x526d2c,confirmed,1.0,@hs526d0c@HsAxis@get$qqrv
+0x526d3c,confirmed,1.0,@hs526d0c@HsArmed1@test$qqrv
+0x526d64,confirmed,1.0,@hs526d0c@HsProbeC0a@value$qqrv
+0x526d80,confirmed,1.0,@hs526d0c@HsArmed2@test$qqrv
+0x526da8,confirmed,1.0,@hs526d0c@HsProbeC0b@value$qqrv
+0x526dc4,confirmed,1.0,@hs526d0c@HsRunTimer@$bctr$qqrv
+0x526dd8,confirmed,1.0,@hs526d0c@HsRunTimer@reset$qqrv
+0x526de4,confirmed,1.0,@hs526d0c@HsRunTimer@getElapsed$qqrv
+0x5288a8,confirmed,1.0,@hs528890@HsAxis@clear$qqrv
+0x5288b0,confirmed,1.0,@hs528890@HsAxis@get$qqrv
+0x5288c0,confirmed,1.0,@hs528890@HsArmed1@test$qqrv
+0x5288e8,confirmed,1.0,@hs528890@HsProbeC0a@value$qqrv
+0x528904,confirmed,1.0,@hs528890@HsArmed2@test$qqrv
+0x52892c,confirmed,1.0,@hs528890@HsProbeC0b@value$qqrv
+0x528948,confirmed,1.0,@hs528890@HsRunTimer@$bctr$qqrv
+0x52895c,confirmed,1.0,@hs528890@HsRunTimer@reset$qqrv
+0x528968,confirmed,1.0,@hs528890@HsRunTimer@getElapsed$qqrv
 0x52b6a0,data_ref,0.9,referenced from .data 0x6e02d0
 0x52c478,data_ref,0.9,referenced from .data 0x6e03a8
+0x52cd24,confirmed,1.0,@hs52cd0c@HsAxis@clear$qqrv
+0x52cd2c,confirmed,1.0,@hs52cd0c@HsAxis@get$qqrv
+0x52cd3c,confirmed,1.0,@hs52cd0c@HsArmed1@test$qqrv
+0x52cd64,confirmed,1.0,@hs52cd0c@HsProbeC0a@value$qqrv
+0x52cd80,confirmed,1.0,@hs52cd0c@HsArmed2@test$qqrv
+0x52cda8,confirmed,1.0,@hs52cd0c@HsProbeC0b@value$qqrv
+0x52cdc4,confirmed,1.0,@hs52cd0c@HsRunTimer@$bctr$qqrv
+0x52cdd8,confirmed,1.0,@hs52cd0c@HsRunTimer@reset$qqrv
+0x52cde4,confirmed,1.0,@hs52cd0c@HsRunTimer@getElapsed$qqrv
 0x52e26c,data_ref,0.9,referenced from .data 0x6e1d70
 0x52e364,data_ref,0.9,referenced from .data 0x6e6444
 0x52e648,data_ref,0.9,referenced from .data 0x6e32e0
@@ -694,6 +1488,33 @@ addr,kind,confidence,evidence
 0x52f9ac,data_ref,0.9,referenced from .data 0x6e18b8
 0x52fa88,data_ref,0.9,referenced from .data 0x6e18d0
 0x52fb44,data_ref,0.9,referenced from .data 0x6e18e8
+0x5301f8,confirmed,1.0,@hs5301e0@HsAxis@clear$qqrv
+0x530200,confirmed,1.0,@hs5301e0@HsAxis@get$qqrv
+0x530210,confirmed,1.0,@hs5301e0@HsArmed1@test$qqrv
+0x530238,confirmed,1.0,@hs5301e0@HsProbeC0a@value$qqrv
+0x530254,confirmed,1.0,@hs5301e0@HsArmed2@test$qqrv
+0x53027c,confirmed,1.0,@hs5301e0@HsProbeC0b@value$qqrv
+0x530298,confirmed,1.0,@hs5301e0@HsRunTimer@$bctr$qqrv
+0x5302ac,confirmed,1.0,@hs5301e0@HsRunTimer@reset$qqrv
+0x5302b8,confirmed,1.0,@hs5301e0@HsRunTimer@getElapsed$qqrv
+0x530a48,confirmed,1.0,@hs530a30@HsAxis@clear$qqrv
+0x530a50,confirmed,1.0,@hs530a30@HsAxis@get$qqrv
+0x530a60,confirmed,1.0,@hs530a30@HsArmed1@test$qqrv
+0x530a88,confirmed,1.0,@hs530a30@HsProbeC0a@value$qqrv
+0x530aa4,confirmed,1.0,@hs530a30@HsArmed2@test$qqrv
+0x530acc,confirmed,1.0,@hs530a30@HsProbeC0b@value$qqrv
+0x530ae8,confirmed,1.0,@hs530a30@HsRunTimer@$bctr$qqrv
+0x530afc,confirmed,1.0,@hs530a30@HsRunTimer@reset$qqrv
+0x530b08,confirmed,1.0,@hs530a30@HsRunTimer@getElapsed$qqrv
+0x530e8c,confirmed,1.0,@hs530e74@HsAxis@clear$qqrv
+0x530e94,confirmed,1.0,@hs530e74@HsAxis@get$qqrv
+0x530ea4,confirmed,1.0,@hs530e74@HsArmed1@test$qqrv
+0x530ecc,confirmed,1.0,@hs530e74@HsProbeC0a@value$qqrv
+0x530ee8,confirmed,1.0,@hs530e74@HsArmed2@test$qqrv
+0x530f10,confirmed,1.0,@hs530e74@HsProbeC0b@value$qqrv
+0x530f2c,confirmed,1.0,@hs530e74@HsRunTimer@$bctr$qqrv
+0x530f40,confirmed,1.0,@hs530e74@HsRunTimer@reset$qqrv
+0x530f4c,confirmed,1.0,@hs530e74@HsRunTimer@getElapsed$qqrv
 0x530ffc,recon_exact,0.95,hostDelegate @SimGui@HostDelegate@getVisiblePageTab$qqrv
 0x536a44,call_target,0.9,call at 0x5373bd
 0x5383d8,data_ref,0.9,referenced from .data 0x6e1934
@@ -701,25 +1522,169 @@ addr,kind,confidence,evidence
 0x538690,recon_exact,0.95,optionsDelegate @SimGui@OptionsDelegate@selectDefaultSound$qqrv
 0x53ad88,data_ref,0.9,referenced from .data 0x6e1a54
 0x53afb4,call_target,0.9,call at 0x53ab2e
+0x53b250,confirmed,1.0,@hs53b238@HsAxis@clear$qqrv
+0x53b258,confirmed,1.0,@hs53b238@HsAxis@get$qqrv
+0x53b268,confirmed,1.0,@hs53b238@HsArmed1@test$qqrv
+0x53b290,confirmed,1.0,@hs53b238@HsProbeC0a@value$qqrv
+0x53b2ac,confirmed,1.0,@hs53b238@HsArmed2@test$qqrv
+0x53b2d4,confirmed,1.0,@hs53b238@HsProbeC0b@value$qqrv
+0x53b2f0,confirmed,1.0,@hs53b238@HsRunTimer@$bctr$qqrv
+0x53b304,confirmed,1.0,@hs53b238@HsRunTimer@reset$qqrv
+0x53b310,confirmed,1.0,@hs53b238@HsRunTimer@getElapsed$qqrv
+0x53ba64,confirmed,1.0,@hs53ba4c@HsAxis@clear$qqrv
+0x53ba6c,confirmed,1.0,@hs53ba4c@HsAxis@get$qqrv
+0x53ba7c,confirmed,1.0,@hs53ba4c@HsArmed1@test$qqrv
+0x53baa4,confirmed,1.0,@hs53ba4c@HsProbeC0a@value$qqrv
+0x53bac0,confirmed,1.0,@hs53ba4c@HsArmed2@test$qqrv
+0x53bae8,confirmed,1.0,@hs53ba4c@HsProbeC0b@value$qqrv
+0x53bb04,confirmed,1.0,@hs53ba4c@HsRunTimer@$bctr$qqrv
+0x53bb18,confirmed,1.0,@hs53ba4c@HsRunTimer@reset$qqrv
+0x53bb24,confirmed,1.0,@hs53ba4c@HsRunTimer@getElapsed$qqrv
+0x53f210,confirmed,1.0,@hs53f1f8@HsAxis@clear$qqrv
+0x53f218,confirmed,1.0,@hs53f1f8@HsAxis@get$qqrv
+0x53f228,confirmed,1.0,@hs53f1f8@HsArmed1@test$qqrv
+0x53f250,confirmed,1.0,@hs53f1f8@HsProbeC0a@value$qqrv
+0x53f26c,confirmed,1.0,@hs53f1f8@HsArmed2@test$qqrv
+0x53f294,confirmed,1.0,@hs53f1f8@HsProbeC0b@value$qqrv
+0x53f2b0,confirmed,1.0,@hs53f1f8@HsRunTimer@$bctr$qqrv
+0x53f2c4,confirmed,1.0,@hs53f1f8@HsRunTimer@reset$qqrv
+0x53f2d0,confirmed,1.0,@hs53f1f8@HsRunTimer@getElapsed$qqrv
 0x53f460,call_target,0.9,call at 0x53f421
+0x540a18,confirmed,1.0,@hs540a00@HsAxis@clear$qqrv
+0x540a20,confirmed,1.0,@hs540a00@HsAxis@get$qqrv
+0x540a30,confirmed,1.0,@hs540a00@HsArmed1@test$qqrv
+0x540a58,confirmed,1.0,@hs540a00@HsProbeC0a@value$qqrv
+0x540a74,confirmed,1.0,@hs540a00@HsArmed2@test$qqrv
+0x540a9c,confirmed,1.0,@hs540a00@HsProbeC0b@value$qqrv
+0x540ab8,confirmed,1.0,@hs540a00@HsRunTimer@$bctr$qqrv
+0x540acc,confirmed,1.0,@hs540a00@HsRunTimer@reset$qqrv
+0x540ad8,confirmed,1.0,@hs540a00@HsRunTimer@getElapsed$qqrv
+0x540c8c,confirmed,1.0,@hs540c74@HsAxis@clear$qqrv
+0x540c94,confirmed,1.0,@hs540c74@HsAxis@get$qqrv
+0x540ca4,confirmed,1.0,@hs540c74@HsArmed1@test$qqrv
+0x540ccc,confirmed,1.0,@hs540c74@HsProbeC0a@value$qqrv
+0x540ce8,confirmed,1.0,@hs540c74@HsArmed2@test$qqrv
+0x540d10,confirmed,1.0,@hs540c74@HsProbeC0b@value$qqrv
+0x540d2c,confirmed,1.0,@hs540c74@HsRunTimer@$bctr$qqrv
+0x540d40,confirmed,1.0,@hs540c74@HsRunTimer@reset$qqrv
+0x540d4c,confirmed,1.0,@hs540c74@HsRunTimer@getElapsed$qqrv
+0x541084,confirmed,1.0,@hs54106c@HsAxis@clear$qqrv
+0x54108c,confirmed,1.0,@hs54106c@HsAxis@get$qqrv
+0x54109c,confirmed,1.0,@hs54106c@HsArmed1@test$qqrv
+0x5410c4,confirmed,1.0,@hs54106c@HsProbeC0a@value$qqrv
+0x5410e0,confirmed,1.0,@hs54106c@HsArmed2@test$qqrv
+0x541108,confirmed,1.0,@hs54106c@HsProbeC0b@value$qqrv
+0x541124,confirmed,1.0,@hs54106c@HsRunTimer@$bctr$qqrv
+0x541138,confirmed,1.0,@hs54106c@HsRunTimer@reset$qqrv
+0x541144,confirmed,1.0,@hs54106c@HsRunTimer@getElapsed$qqrv
+0x541480,confirmed,1.0,@hs541468@HsAxis@clear$qqrv
+0x541488,confirmed,1.0,@hs541468@HsAxis@get$qqrv
+0x541498,confirmed,1.0,@hs541468@HsArmed1@test$qqrv
+0x5414c0,confirmed,1.0,@hs541468@HsProbeC0a@value$qqrv
+0x5414dc,confirmed,1.0,@hs541468@HsArmed2@test$qqrv
+0x541504,confirmed,1.0,@hs541468@HsProbeC0b@value$qqrv
+0x541520,confirmed,1.0,@hs541468@HsRunTimer@$bctr$qqrv
+0x541534,confirmed,1.0,@hs541468@HsRunTimer@reset$qqrv
+0x541540,confirmed,1.0,@hs541468@HsRunTimer@getElapsed$qqrv
+0x541874,confirmed,1.0,@hs54185c@HsAxis@clear$qqrv
+0x54187c,confirmed,1.0,@hs54185c@HsAxis@get$qqrv
+0x54188c,confirmed,1.0,@hs54185c@HsArmed1@test$qqrv
+0x5418b4,confirmed,1.0,@hs54185c@HsProbeC0a@value$qqrv
+0x5418d0,confirmed,1.0,@hs54185c@HsArmed2@test$qqrv
+0x5418f8,confirmed,1.0,@hs54185c@HsProbeC0b@value$qqrv
+0x541914,confirmed,1.0,@hs54185c@HsRunTimer@$bctr$qqrv
+0x541928,confirmed,1.0,@hs54185c@HsRunTimer@reset$qqrv
+0x541934,confirmed,1.0,@hs54185c@HsRunTimer@getElapsed$qqrv
+0x542408,confirmed,1.0,@hs5423f0@HsAxis@clear$qqrv
+0x542410,confirmed,1.0,@hs5423f0@HsAxis@get$qqrv
+0x542420,confirmed,1.0,@hs5423f0@HsArmed1@test$qqrv
+0x542448,confirmed,1.0,@hs5423f0@HsProbeC0a@value$qqrv
+0x542464,confirmed,1.0,@hs5423f0@HsArmed2@test$qqrv
+0x54248c,confirmed,1.0,@hs5423f0@HsProbeC0b@value$qqrv
+0x5424a8,confirmed,1.0,@hs5423f0@HsRunTimer@$bctr$qqrv
+0x5424bc,confirmed,1.0,@hs5423f0@HsRunTimer@reset$qqrv
+0x5424c8,confirmed,1.0,@hs5423f0@HsRunTimer@getElapsed$qqrv
+0x546e44,confirmed,1.0,@hs546e2c@HsAxis@clear$qqrv
+0x546e4c,confirmed,1.0,@hs546e2c@HsAxis@get$qqrv
+0x546e5c,confirmed,1.0,@hs546e2c@HsArmed1@test$qqrv
+0x546e84,confirmed,1.0,@hs546e2c@HsProbeC0a@value$qqrv
+0x546ea0,confirmed,1.0,@hs546e2c@HsArmed2@test$qqrv
+0x546ec8,confirmed,1.0,@hs546e2c@HsProbeC0b@value$qqrv
+0x546ee4,confirmed,1.0,@hs546e2c@HsRunTimer@$bctr$qqrv
+0x546ef8,confirmed,1.0,@hs546e2c@HsRunTimer@reset$qqrv
+0x546f04,confirmed,1.0,@hs546e2c@HsRunTimer@getElapsed$qqrv
 0x549d4c,call_target,0.9,call at 0x549a00
+0x54a2e0,confirmed,1.0,@hs54a2c8@HsAxis@clear$qqrv
+0x54a2e8,confirmed,1.0,@hs54a2c8@HsAxis@get$qqrv
+0x54a2f8,confirmed,1.0,@hs54a2c8@HsArmed1@test$qqrv
+0x54a320,confirmed,1.0,@hs54a2c8@HsProbeC0a@value$qqrv
+0x54a33c,confirmed,1.0,@hs54a2c8@HsArmed2@test$qqrv
+0x54a364,confirmed,1.0,@hs54a2c8@HsProbeC0b@value$qqrv
+0x54a380,confirmed,1.0,@hs54a2c8@HsRunTimer@$bctr$qqrv
+0x54a394,confirmed,1.0,@hs54a2c8@HsRunTimer@reset$qqrv
+0x54a3a0,confirmed,1.0,@hs54a2c8@HsRunTimer@getElapsed$qqrv
 0x54b544,recon_exact,0.95,snowfall @Snowfall@setImageType$qqr24SimRenderImage@ImageType
 0x54b54c,recon_exact,0.95,snowfall @Snowfall@resetColor$qqrv
 0x54b7c8,data_ref,0.9,referenced from .data 0x6e706c
 0x54b8d0,call_target,0.9,call at 0x54b40f
 0x54bf24,call_target,0.9,call at 0x54bb0c
 0x54c704,data_ref,0.9,referenced from .data 0x6e7018
+0x54c930,confirmed,1.0,@hs54c918@HsAxis@clear$qqrv
+0x54c938,confirmed,1.0,@hs54c918@HsAxis@get$qqrv
+0x54c948,confirmed,1.0,@hs54c918@HsArmed1@test$qqrv
+0x54c970,confirmed,1.0,@hs54c918@HsProbeC0a@value$qqrv
+0x54c98c,confirmed,1.0,@hs54c918@HsArmed2@test$qqrv
+0x54c9b4,confirmed,1.0,@hs54c918@HsProbeC0b@value$qqrv
+0x54c9d0,confirmed,1.0,@hs54c918@HsRunTimer@$bctr$qqrv
+0x54c9e4,confirmed,1.0,@hs54c918@HsRunTimer@reset$qqrv
+0x54c9f0,confirmed,1.0,@hs54c918@HsRunTimer@getElapsed$qqrv
 0x54cabc,call_target,0.9,call at 0x46838f
 0x54cb44,call_target,0.9,call at 0x46d151
 0x54cbf0,call_target,0.9,call at 0x42f0dc
 0x54ce24,call_target,0.9,call at 0x40dc22
 0x54d06c,call_target,0.9,call at 0x44314f
+0x54d36c,confirmed,1.0,@hs54d354@HsAxis@clear$qqrv
+0x54d374,confirmed,1.0,@hs54d354@HsAxis@get$qqrv
+0x54d384,confirmed,1.0,@hs54d354@HsArmed1@test$qqrv
+0x54d3ac,confirmed,1.0,@hs54d354@HsProbeC0a@value$qqrv
+0x54d3c8,confirmed,1.0,@hs54d354@HsArmed2@test$qqrv
+0x54d3f0,confirmed,1.0,@hs54d354@HsProbeC0b@value$qqrv
+0x54d40c,confirmed,1.0,@hs54d354@HsRunTimer@$bctr$qqrv
+0x54d420,confirmed,1.0,@hs54d354@HsRunTimer@reset$qqrv
+0x54d42c,confirmed,1.0,@hs54d354@HsRunTimer@getElapsed$qqrv
 0x54d688,call_target,0.9,call at 0x516022
 0x54d6d0,call_target,0.9,call at 0x54dc1e
 0x54d884,call_target,0.9,call at 0x54d919
 0x54de90,call_target,0.9,call at 0x54d5c8
+0x54e08c,confirmed,1.0,@hs54e074@HsAxis@clear$qqrv
+0x54e094,confirmed,1.0,@hs54e074@HsAxis@get$qqrv
+0x54e0a4,confirmed,1.0,@hs54e074@HsArmed1@test$qqrv
+0x54e0cc,confirmed,1.0,@hs54e074@HsProbeC0a@value$qqrv
+0x54e0e8,confirmed,1.0,@hs54e074@HsArmed2@test$qqrv
+0x54e110,confirmed,1.0,@hs54e074@HsProbeC0b@value$qqrv
+0x54e12c,confirmed,1.0,@hs54e074@HsRunTimer@$bctr$qqrv
+0x54e140,confirmed,1.0,@hs54e074@HsRunTimer@reset$qqrv
+0x54e14c,confirmed,1.0,@hs54e074@HsRunTimer@getElapsed$qqrv
+0x54ed34,confirmed,1.0,@hs54ed1c@HsAxis@clear$qqrv
+0x54ed3c,confirmed,1.0,@hs54ed1c@HsAxis@get$qqrv
+0x54ed4c,confirmed,1.0,@hs54ed1c@HsArmed1@test$qqrv
+0x54ed74,confirmed,1.0,@hs54ed1c@HsProbeC0a@value$qqrv
+0x54ed90,confirmed,1.0,@hs54ed1c@HsArmed2@test$qqrv
+0x54edb8,confirmed,1.0,@hs54ed1c@HsProbeC0b@value$qqrv
+0x54edd4,confirmed,1.0,@hs54ed1c@HsRunTimer@$bctr$qqrv
+0x54ede8,confirmed,1.0,@hs54ed1c@HsRunTimer@reset$qqrv
+0x54edf4,confirmed,1.0,@hs54ed1c@HsRunTimer@getElapsed$qqrv
 0x54f064,data_ref,0.9,referenced from .data 0x6e74b0
 0x54f100,data_ref,0.9,referenced from .data 0x6e747c
+0x54f180,confirmed,1.0,@hs54f168@HsAxis@clear$qqrv
+0x54f188,confirmed,1.0,@hs54f168@HsAxis@get$qqrv
+0x54f198,confirmed,1.0,@hs54f168@HsArmed1@test$qqrv
+0x54f1c0,confirmed,1.0,@hs54f168@HsProbeC0a@value$qqrv
+0x54f1dc,confirmed,1.0,@hs54f168@HsArmed2@test$qqrv
+0x54f204,confirmed,1.0,@hs54f168@HsProbeC0b@value$qqrv
+0x54f220,confirmed,1.0,@hs54f168@HsRunTimer@$bctr$qqrv
+0x54f234,confirmed,1.0,@hs54f168@HsRunTimer@reset$qqrv
+0x54f240,confirmed,1.0,@hs54f168@HsRunTimer@getElapsed$qqrv
 0x551468,confirmed,1.0,@getDataTypeString$qqrpv
 0x55146c,confirmed,1.0,@setDataTypeString$qqrpvippxc
 0x5514a0,confirmed,1.0,@setDataTypeCaseString$qqrpvippxc
@@ -736,6 +1701,33 @@ addr,kind,confidence,evidence
 0x551894,data_ref,0.9,referenced from .data 0x6e8320
 0x55189c,data_ref,0.9,referenced from .data 0x6e831c
 0x5518a4,data_ref,0.9,referenced from .data 0x6e8318
+0x551968,confirmed,1.0,@hs551950@HsAxis@clear$qqrv
+0x551970,confirmed,1.0,@hs551950@HsAxis@get$qqrv
+0x551980,confirmed,1.0,@hs551950@HsArmed1@test$qqrv
+0x5519a8,confirmed,1.0,@hs551950@HsProbeC0a@value$qqrv
+0x5519c4,confirmed,1.0,@hs551950@HsArmed2@test$qqrv
+0x5519ec,confirmed,1.0,@hs551950@HsProbeC0b@value$qqrv
+0x551a08,confirmed,1.0,@hs551950@HsRunTimer@$bctr$qqrv
+0x551a1c,confirmed,1.0,@hs551950@HsRunTimer@reset$qqrv
+0x551a28,confirmed,1.0,@hs551950@HsRunTimer@getElapsed$qqrv
+0x5527dc,confirmed,1.0,@hs5527c4@HsAxis@clear$qqrv
+0x5527e4,confirmed,1.0,@hs5527c4@HsAxis@get$qqrv
+0x5527f4,confirmed,1.0,@hs5527c4@HsArmed1@test$qqrv
+0x55281c,confirmed,1.0,@hs5527c4@HsProbeC0a@value$qqrv
+0x552838,confirmed,1.0,@hs5527c4@HsArmed2@test$qqrv
+0x552860,confirmed,1.0,@hs5527c4@HsProbeC0b@value$qqrv
+0x55287c,confirmed,1.0,@hs5527c4@HsRunTimer@$bctr$qqrv
+0x552890,confirmed,1.0,@hs5527c4@HsRunTimer@reset$qqrv
+0x55289c,confirmed,1.0,@hs5527c4@HsRunTimer@getElapsed$qqrv
+0x553574,confirmed,1.0,@hs55355c@HsAxis@clear$qqrv
+0x55357c,confirmed,1.0,@hs55355c@HsAxis@get$qqrv
+0x55358c,confirmed,1.0,@hs55355c@HsArmed1@test$qqrv
+0x5535b4,confirmed,1.0,@hs55355c@HsProbeC0a@value$qqrv
+0x5535d0,confirmed,1.0,@hs55355c@HsArmed2@test$qqrv
+0x5535f8,confirmed,1.0,@hs55355c@HsProbeC0b@value$qqrv
+0x553614,confirmed,1.0,@hs55355c@HsRunTimer@$bctr$qqrv
+0x553628,confirmed,1.0,@hs55355c@HsRunTimer@reset$qqrv
+0x553634,confirmed,1.0,@hs55355c@HsRunTimer@getElapsed$qqrv
 0x5539ac,call_target,0.9,call at 0x54308e
 0x553bb0,call_target,0.9,call at 0x4d9edf
 0x553c70,call_target,0.9,call at 0x5561d4
@@ -1513,3 +2505,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x40d9d8,recon_reported,0.8,find-or-create of an id-keyed record (new 0x160) after the literal 0x40d9d4; no caller in the exe by address; matches the ToggleB/C0af8/PartBC lookups (retdis)

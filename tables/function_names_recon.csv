@@ -2346,3 +2346,16 @@ addr,name,confidence,evidence
 0x4f4da0,SimGui::GuiBmaAnimate::inspectWrite,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
 0x4f4e70,SimGui::GuiBmaAnimate::write,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
 0x4f4fa4,SimGui::GuiBmaAnimate::read,30,exact recon (recon/program/code/SimGuiGuiBmaAnimate.cpp); guess from retail use
+0x40d560,ArmorMem::ArmorMem,30,exact recon (recon/program/code/vehsys40d560.cpp); guess from retail use
+0x40d9d8,findArmorRec,30,exact recon (recon/program/code/vehsys40d560.cpp); guess from retail use
+0x40da9c,ToggleBMem::ToggleBMem,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40dab0,ToggleBMem::toggle,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40daf8,ToggleBMem::getFactor,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40db2c,ToggleBMem::getFraction,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40db5c,ToggleBMem::tick,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40dc44,findToggleRec,30,exact recon (recon/program/code/vehsys40da9c.cpp); guess from retail use
+0x40ded8,C0af8Mem::C0af8Mem,30,exact recon (recon/program/code/vehsys40ded8.cpp); guess from retail use
+0x40e0f8,findC0Rec,30,exact recon (recon/program/code/vehsys40ded8.cpp); guess from retail use
+0x40e1bc,PartBCMem::PartBCMem,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use
+0x40e1d4,PartBCMem::limit,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use
+0x40e420,findPartRec,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use

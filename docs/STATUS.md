@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 107th: FadeEvent::unpack EXACT (inline getFadeTarget(), guess); p8/tail go in only with the whole ActionCoordinator file (its TaggedClass records sit at the file's data start 0x6baad0); 106th: W-052 resolved (SceneState/sceneOf/cameraFill/ShakeObj/ClientScene = ActionCoordinator; getFade(SimCameraInfo *) from retail); getFade EXACT as actionCoordinator_p8, parked (p6 SimInputEvent vtable communal order); 105th: N-053 to scripting (old extract_vol.py); cheap row TrainingMission/IRCChannel closed (nothing to rename; make_brief prints script field names); 1016 files, 61.899%: the 8 unstarted lone helper A copies in (HELPERSET_A); each lone A opens a file (5 follow a file-end EXIT anchor: inputconfigp bounds corrected); why: bcc32 never emits an unused inline, but does emit a non-inline file-local definition (probes/inline_emit.py, W-054). 104th: all parked helper sets in; 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
+**State (2026-11-29, 108th: vehsys40d5 (Sonnet matcher): three of the four Vehicle subsystem files of 0x40d560-0x40e550 swapped (file 2 part, 3 and 4 whole; 23 functions), 1019 files, 61.979%; 107th: FadeEvent::unpack EXACT (inline getFadeTarget(), guess); p8/tail go in only with the whole ActionCoordinator file (its TaggedClass records sit at the file's data start 0x6baad0); 106th: W-052 resolved (SceneState/sceneOf/cameraFill/ShakeObj/ClientScene = ActionCoordinator; getFade(SimCameraInfo *) from retail); getFade EXACT as actionCoordinator_p8, parked (p6 SimInputEvent vtable communal order); 105th: N-053 to scripting (old extract_vol.py); cheap row TrainingMission/IRCChannel closed (nothing to rename; make_brief prints script field names); 1016 files, 61.899%: the 8 unstarted lone helper A copies in (HELPERSET_A); each lone A opens a file (5 follow a file-end EXIT anchor: inputconfigp bounds corrected); why: bcc32 never emits an unused inline, but does emit a non-inline file-local definition (probes/inline_emit.py, W-054). 104th: all parked helper sets in; 103rd: header helper set in 109 files, lab answers R-054 to R-059; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1015 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 00:47, 1016 swapped files): PASS, identical outside .reloc
-- from source: 1016 files: 1716064 B = 61.85% of game code, 236023 B = 56.35% of game data from source
-- status table: functions: functional 68, lib 701, matching 9971, unstarted 4309
-- status table: BYTES matching: 1717248 of 2774280 reconstructable (61.899%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1018 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-29 08:34, 1019 swapped files): PASS, identical outside .reloc
+- from source: 1019 files: 1718286 B = 61.93% of game code, 236075 B = 56.36% of game data from source
+- status table: functions: functional 68, lib 701, matching 9998, unstarted 4282
+- status table: BYTES matching: 1719476 of 2774280 reconstructable (61.979%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-28): recon files 152 functions, 40948 B; twins (same shape) 29 functions, 1667 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 28 functions, 1649 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. The corrected 0x40d548-0x40eec8 bounds (inputconfigp report, Correction) for its next class run. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. Next class run: ProbeA/ToggledSystem rest 0x40e630-0x40eeb0, then file C 0x40eeb0-0x40f14c (inputconfigp report). vehsys40d5 file 1 (vehsys40d560.cpp, 0x40d560-0x40da84) waits on headers: esDamage.h DamageSink = vehicle_p.h C44 (one class), 0x40d7ec returns float, Damage::transfer signature, ToggleB/C0af8/PartBC pads (report requests; overlays in vehsys40d5_p.h); 0x40d570 DIFF (regalloc, blockers.csv). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

@@ -70,7 +70,6 @@ addr,size,source,file,symbol
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x45bc90,19,twin,job08,DustManager_g::onRemove
 0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
-0x466fd4,18,twin,job07,HiresLightMap_g::HiresLightMap_g
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4aed78,58,recon,fearPlugin,@ESBasePlugin@$bctr$qqrv
