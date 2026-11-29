@@ -5911,3 +5911,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - `recon/include/projectile_p.h` ProjDef: constructor `ProjDef() {}`, ints i50/i54/i58 at +0x50/+0x54/+0x58 (GUESS names, as the other
   fields), size 0x164 (was 0x144), as the datplugin report asked (blocker 2). Made by the lead (no headers run needed: a fully specified change).
   `DatPlugin_p1b.cpp 4108a0` (findOrNewProjDef, GUESS 0.3, 140 B) swapped: 1028 files, 62.234%, check_state --full ALL CHECKS PASSED.
+- The six `static VectorPtr` lists that ~DatPlugin 0x4188d4 clears are external now (vehsys40d560/_p2 armorRecs, vehsys40da9c toggleRecs,
+  vehsys40e1bc partRecs, filec40eec8b aeRecs, engine_p1 engineRecs, cloak_p2 cloakRecs; the ecm, thermal diffuser and shield lists were
+  already global): check_state --full ALL CHECKS PASSED, the relink unchanged. Blocker rows 77 and 78 (datplugin) removed from blockers.csv.
