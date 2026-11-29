@@ -580,6 +580,7 @@ recon/program/code/actionCoordinator_p4.cpp 45990c
 recon/program/code/actionCoordinator_p5.cpp 459b98
 recon/program/code/actionCoordinator_p6.cpp 45a5e8 6bb134
 recon/program/code/actionCoordinator_p7.cpp 45a894
+# recon/program/code/actionCoordinator_p8.cpp 45aabc 6bb09c   (2026-11-29 W-052: getFade EXACT, not swappable yet: p6 lays out the SimInputEvent vtable communal at 6bb134, after this data; pinning @SimInputEvent@3 broke simInputDevice/simGuiConsolePlugin. Joins the file tail run)
 recon/program/code/fearGuiSmacker.cpp 4e1624 6d75a8
 recon/simobjects/code/simInterior.cpp 694aac 716fc8
 recon/gfx/code/glidein.cpp 62ad0c 701a84

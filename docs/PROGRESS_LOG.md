@@ -5857,3 +5857,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   and no raw-offset use of either in recon/; the IRC dialog's channel->name/topic is the Tribes IRC client's struct). Instead `make_brief.py`
   prints "Script field names" (retail registerData by offset for the class and its bases; checked: TrainingMission 10, IRCChannel 2, Pilot 74
   rows, as in tables/script_fields_retail.csv). These script data classes have no vtable, so their brief needs START END.
+- 2026-11-29 (106th): **W-052 resolved.** Retail decides getFade 0x45aabc: one argument, `SimCameraInfo *` in edx (ecx never read; every
+  caller leaves it 0 after its `rep movsd` of the tmat), so actionCoordinator.h's `int unused` was wrong; FadeTarget is Tribes' SimCameraInfo
+  (alphaColor +0x54, alphaBlend +0x60). SceneState/sceneOf/cameraFill (the six camera drafts, tank_p1, herc_p1), ShakeObj/sub_45920c
+  (vehicle_m1: the damage flash is a fade: mode 2, colour, start, duration) and ClientScene +0x4c (playerPacketStream onAdd: fadeTarget) are
+  now ActionCoordinator::find / getFade / cameraState / fade / fadeTarget; tank_p.h's HudManager stub gave way to hudManager_p.h (it clashed).
+  Every function table unchanged. getFade EXACT with `(Point3F &) info->alphaColor = fade.color` (one struct copy: retail reuses eax) as
+  actionCoordinator_p8.cpp, but parked: p6 needs data address 6bb134 for its SimInputEvent vtable communal (retail keeps it after the file's
+  literals, L2), and pinning `@SimInputEvent@3` re-resolved simInputDevice/simGuiConsolePlugin (relink failed; reverted, stop rule).
+  Placeholder rows 8. 1016 files, 61.899%, check_state --full ALL CHECKS PASSED.
