@@ -2371,3 +2371,5 @@ addr,name,confidence,evidence
 0x40fac8,EngineMem::EngineMem,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
 0x40fb04,EngineMem::recompute,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
 0x40fc84,findEngineRec,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
+0x40fe7c,DatPlugin::echoCall,30,exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use
+0x40ff00,DatPlugin::init,30,exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use

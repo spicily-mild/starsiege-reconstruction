@@ -478,7 +478,7 @@ if swaps:
     for j in range(1, len(swaps)): assert swaps[j]['tlo'] >= swaps[j - 1]['tnext'], 'overlapping swaps'
     cut = tuple(w['tlo'] for w in swaps)
 def clip(lo, hi): return [(max(a, lo), min(b, hi)) for a, b in sweep if a < hi and b > lo]
-warn = []; misses = []; W = os.path.join(ROOT, RRR); os.makedirs(W, exist_ok=True)
+warn = []; misses = []; keep_carry = []; W = os.path.join(ROOT, RRR); os.makedirs(W, exist_ok=True)
 if cut is None:
     segments = [S('_TEXT', 'CODE', 0xA9, TEXT0, TEXT1 - TEXT0, sweep=sweep), S('_DATA', 'DATA', 0xA9, DATA0, DATA1 - DATA0),
                 S('_BSS', 'BSS', 0xA9, BSS0, BSS1 - BSS0, bss=True),
@@ -538,7 +538,10 @@ else:
     if g0 and g0[1][1] > g0[1][0] and not os.environ.get('SS_NO_KEEPREFS') and not os.environ.get('SS_NO_G0REF'):   # SS_NO_G0REF=1 reproduces the drop (tests the guard below)
         nxt = next((p_[0] for p_ in parts[1:] if p_[0] != 'SWAP' and (p_[1][1] > p_[1][0] or p_[2][1] > p_[2][0])), None)
         if nxt: keep_for[nxt].append(('anc_%x' % g0[1][0], g0[1][0]))
-    objs = []
+    objs = []; keep_carry = []
+    # Keep references a part has no room for (no 4 free bytes left: 2026-11-29, DatPlugin_p1 took g38's data down to 4 B and eight of its
+    # nine references, two of them the only hold on helper sets s42/s44, were dropped as a hidden warning: code -268) go to the next
+    # delinked part with bytes; a reference from a later kept part keeps the object as well. Printed, so a loss is never silent again.
     for p_ in parts:
         # short file names: ILINK32 misorders objects once the object FILE NAMES add up past some limit (2026-11-17: with 28 swaps named
         # swap_<name>.obj, swap_netEventManager.obj landed after the next chunk; renaming that one file fixed it). Keep names short.
@@ -557,10 +560,16 @@ else:
         if er: segs.append(S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=er))
         ex = [n for n in exp_names if inr(publics[n])]
         e2 = {a: n for a, n in ext2.items()}
-        objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses, keep=keep_for.get(fname, ()))))
+        kp = keep_carry + list(keep_for.get(fname, ()))
+        objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses, keep=kp)))
+        left = list(getattr(delink.delink_tu, 'keep_left', []))
+        placed = [n for n, a in keep_carry if (n, a) not in left]
+        if placed: print('KEEP %s: holds %d keep reference(s) an earlier part had no room for: %s' % (fname, len(placed), placed[:4]))
+        keep_carry = left
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))
+if keep_carry: print('KEEP WARNING: %d keep reference(s) found no delinked part with room after them (objects may be dropped): %s' % (len(keep_carry), keep_carry[:4]))
 print('warnings:', len(warn))
 for w in warn[:6]: print('  warning:', w)
 print('absolute references with no symbol: %d; by target region: %s' % (len(misses), dict(collections.Counter(

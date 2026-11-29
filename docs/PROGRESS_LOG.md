@@ -5900,3 +5900,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   vehicle_p.h). Names only (header_change.py); lead re-check: check_state --full ALL CHECKS PASSED (1026 files, 62.135%).
   Open: tank_p.h/herc_p.h still declare unk388; vehicle_m1.cpp reads the engine object through the SysStatus24 stand-in;
   ShieldEffectList::ref declared int (getScope casts it to ReactorDefinition) (report recon/notes/reports/headers109_2026-11-29.md).
+- datplugin 2026-11-29: file bounds 0x40fe24-0x41922c (0x41922c-0x419840 is a different file: component-type table, hostility helpers); echo, init,
+  0x4108a0 exact
+- lead 2026-11-29 (110th): DatPlugin_p1 (echoCall 0x40fe7c, init 0x40ff00, 2594 B) swapped after a delinker fix (keep references carried to
+  the next delinked part when the host has no free 4 bytes; HARNESS.md, 2026-11-29 entry): 1027 files, 62.228%, ALL CHECKS PASSED. The
+  agent's reading "a ctor-only fragment" was wrong: the fragment is kept by esMain's call; the lost holds were g38's. Open: ProjDef header
+  change (0x4108a0 waits, blockers.csv), static lists for ~DatPlugin, 0x41922c-0x419840 is another file (component types, hostility helpers).

@@ -2,7 +2,6 @@ addr,size,source,file,symbol
 0x40193c,43,twin,job10,J10Q40193c::~J10Q40193c
 0x408138,23,twin,job11,J11V408138::~J11V408138
 0x40c4f0,23,twin,job11,J11V40c4f0::~J11V40c4f0
-0x40fe7c,131,twin,left1,CSDispatch::echoCall
 0x41b64c,61,recon,PlayerManager,@ScoreRep@alloc$qqri
 0x41b68c,62,recon,PlayerManager,@ScoreRep@free$qqrv
 0x41b6cc,207,recon,PlayerManager,@PlayerManager@$bctr$qqrv

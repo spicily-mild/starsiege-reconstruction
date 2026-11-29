@@ -91,6 +91,7 @@ addr,kind,confidence,evidence
 0x40f70c,confirmed,1.0,@hs40f640@HsRunTimer@reset$qqrv
 0x40f718,confirmed,1.0,@hs40f640@HsRunTimer@getElapsed$qqrv
 0x40f814,call_target,0.9,call at 0x468810
+0x40fa04,recon_reported,0.8,"find-or-create (new 0xc8) after the literals 0x40f9f8-0x40fa00, before the static pair 0x40fa90; same shape as 0x40f0a0"
 0x40fc08,call_target,0.9,call at 0x477ee0
 0x40fc84,confirmed,1.0,@findEngineRec$qqri
 0x40fd48,confirmed,1.0,@hs40fd30@HsAxis@clear$qqrv
@@ -2508,4 +2509,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x40fa04,recon_reported,0.8,"find-or-create (new 0xc8) after the literals 0x40f9f8-0x40fa00, before the static pair 0x40fa90; same shape as 0x40f0a0"

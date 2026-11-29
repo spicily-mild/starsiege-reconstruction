@@ -205,7 +205,8 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), 
     # keep = [(NAME, ADDR)]: for each, one self-relative 32-bit fixup to NAME on 4 bytes of this object that carry no other fixup, with
     # the addend chosen so that the linked bytes are the retail ones (V + site + 4 - ADDR): the bytes do not change and a self-relative
     # fixup makes no .reloc entry, but the reference keeps NAME's object in the link. Needs every segment at its retail address.
-    for nm, ta in keep:
+    delink_tu.keep_left = []                                          # keep references with no free 4 bytes here: the caller passes them to the
+    for nm, ta in keep:                                               # next delinked part with bytes (2026-11-29, DatPlugin_p1: g38 kept 4 B of data)
         for i, s in enumerate(segs):
             if s.bss or s.synthetic: continue
             used = {o_ + k for o_, m, tm, t in fix[i] for k in range(4)}
@@ -214,7 +215,7 @@ def delink_tu(pe, name, segments, ext_syms, publics, warnings=None, exports=(), 
             v = struct.unpack_from('<I', data[i], site)[0]
             struct.pack_into('<I', data[i], site, (v + s.start + site + 4 - ta) & 0xffffffff)
             fix[i].append((site, 0, 2, nm)); break
-        else: warnings.append('%s: no free 4 bytes for the keep reference to %s' % (name, nm))
+        else: delink_tu.keep_left.append((nm, ta))
     # 3. object records
     big = any(s.length >= 0x10000 for s in segs)
     # LNAMES in bcc32's order: first segment name and class, then '' (the overlay name), then each further segment's name and class,

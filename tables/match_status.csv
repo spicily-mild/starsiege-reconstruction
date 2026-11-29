@@ -434,8 +434,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x40fdfc,,class:Database+DatabasePlugin,12,matching,100.0,0,,integration-relink,0
 0x40fe08,,class:Database+DatabasePlugin,28,matching,100.0,0,,integration-relink,0
 0x40fe24,,class:Database+DatabasePlugin,88,unstarted,,0,,,0
-0x40fe7c,,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,132,unstarted,,0,,,0
-0x40ff00,DatPlugin::init,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,2464,unstarted,,0,,,0
+0x40fe7c,,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,132,matching,100.0,0,,integration-relink,0
+0x40ff00,DatPlugin::init,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,2464,matching,100.0,0,,integration-relink,0
 0x4108a0,,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,140,unstarted,,0,,,0
 0x41092c,DatPlugin::consoleCallback,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,32680,unstarted,,0,,,0
 0x4188d4,DatPlugin::SimConsolePlugin_vfunc_1,class:DatPlugin+VehicleDefinition+FlyerDefinition+TankDefinition+HercDefinition,680,unstarted,,0,,,0

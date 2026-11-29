@@ -303,6 +303,12 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
 - `scripts/delink.py` (2026-11-21, delink1): keep references: every delinked part with bytes gets one self-relative fixup per object after
   it, up to the next such part, on 4 free bytes (addend chosen so the bytes stay the same; no .reloc entry), so ILINK32 drops no object
   (quirk L3, trap 17). `SS_NO_KEEPREFS=1` turns it off.
+- `scripts/delink_retail.py` + `delink.py` (2026-11-29, DatPlugin_p1): a keep reference that finds no free 4 bytes in its host part was only
+  a hidden warning (the list prints 6 of ~12,000), and the object it held was dropped. DatPlugin_p1 took 0x6b5944-0x6b5f24 out of g38, whose
+  data shrank to 4 B; eight of its nine keep references were lost, two of them the only hold on helper sets hs40fab0/hs40fd30 (ILINK32 DROPPED,
+  code -268). Unplaced references now go to the next delinked part with bytes (`delink_tu.keep_left`); a line `KEEP gNN.obj: holds N keep
+  reference(s)` names the part that took them, and `KEEP WARNING` is printed if none is left. Gate: the baseline relink stays identical
+  outside .reloc (1026 files) and the failing list passes (1027, ALL CHECKS PASSED); on the full list g45, g184, g194 take carried references.
 - `scripts/delink_retail.py` (2026-11-26, netStats_p1): the chain had no reference INTO g00, and ILINK32 drops a single unreferenced
   segment too (g00 kept for its data, its 272 B `_TEXT` gone, code -272). The next delinked part with bytes now references g00's code
   anchor (`SS_NO_G0REF=1` turns that off), and the dropped-object check looks up each delinked part's anchors per segment in `x.map`
