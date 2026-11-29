@@ -134,3 +134,4 @@ vehsys40d560/vehsys40da9c/vehsys40ded8/vehsys40e1bc (Vehicle subsystem objects +
 filec40eec8,0x40eec8-0x40f14c,"1 (45 requests, 4.4M read, 31k out)",5,3,0,0,1,1,recon/notes/reports/filec40eec8_2026-11-29.md
 cloak_p1/cloak_p2 (object at Vehicle +0x3ac) + engine_p1 (object at Vehicle +0x374),0x40f644-0x40fe24,"vehsys40f644 2026-11-29 (42 requests, 4.3M read, 37k out)",15 + 2 static pairs,15,0,0,0,none; helper sets 0x40f640/0x40fab0/0x40fd30 and twin 0x40f84c were already swapped,recon/notes/reports/vehsys40f644_2026-11-29.md
 DatPlugin,0x40fe24-0x41922c,"1 (62 requests, 6.8M read, 41k out)",3,2,1,0,0,52,recon/notes/reports/datplugin_2026-11-29.md
+DatPlugin,0x4188d4-0x418c7c,2,2,2,0,0,0,14,recon/notes/reports/datplugin2_2026-11-29.md

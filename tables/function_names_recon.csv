@@ -2373,3 +2373,9 @@ addr,name,confidence,evidence
 0x40fc84,findEngineRec,30,exact recon (recon/program/code/engine_p1.cpp); guess from retail use
 0x40fe7c,DatPlugin::echoCall,30,exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use
 0x40ff00,DatPlugin::init,30,exact recon (recon/program/code/DatPlugin_p1.cpp); guess from retail use
+0x4188d4,DatPlugin::~DatPlugin,30,exact recon (recon/program/code/DatPlugin_p2.cpp); guess from retail use
+0x418b7c,VehicleDefinition::~VehicleDefinition,30,exact recon (recon/program/code/DatPlugin_p2.cpp); guess from retail use
+0x419204,componentTypeName,30,exact recon (recon/program/code/compType_p1.cpp); guess from retail use
+0x41922c,componentTypeFromName,30,exact recon (recon/program/code/compType_p1.cpp); guess from retail use
+0x419278,componentTypeLabel,30,exact recon (recon/program/code/compType_p1.cpp); guess from retail use
+0x4192a8,findComponentDefinition,30,exact recon (recon/program/code/compType_p1.cpp); guess from retail use

@@ -439,7 +439,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4108a0,140,,,,0x4129f4,gap [size 140/140],
 0x41092c,32680,DatPlugin::consoleCallback,carried:vtable-sibling,75,0x412a80,vtable DatPlugin#0 [changed?],DatPlugin#0
 0x4188d4,680,DatPlugin::SimConsolePlugin_vfunc_1,carried:vtable-slot,70,0x41af74,vtable DatPlugin#1 [same-size],DatPlugin#1
-0x418b7c,264,VehicleDefinition::vfunc_0,carried:vtable-slot,70,0x41b21c,vtable VehicleDefinition#0 [same-size],VehicleDefinition#0
+0x418b7c,256,VehicleDefinition::vfunc_0,carried:vtable-slot,70,0x41b21c,vtable VehicleDefinition#0 [same-size],VehicleDefinition#0
+0x418c7c,8,,start:status,,,,
 0x418c84,112,,,,,,
 0x418cf4,176,,,,,,
 0x418da4,88,,,,,,
