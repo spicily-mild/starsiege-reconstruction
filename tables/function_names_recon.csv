@@ -2359,3 +2359,7 @@ addr,name,confidence,evidence
 0x40e1bc,PartBCMem::PartBCMem,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use
 0x40e1d4,PartBCMem::limit,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use
 0x40e420,findPartRec,30,exact recon (recon/program/code/vehsys40e1bc.cpp); guess from retail use
+0x40e630,ecmTick,30,exact recon (recon/program/code/ecm_p2.cpp); guess from retail use
+0x40e8e4,findEcmRecord,30,exact recon (recon/program/code/ecm_p2.cpp); guess from retail use
+0x40eb40,toggledTick,30,exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use
+0x40edf4,findToggledRecord,30,exact recon (recon/program/code/thermalDiffuser_p2.cpp); guess from retail use

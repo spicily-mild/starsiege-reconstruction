@@ -30,7 +30,9 @@ recon/program/code/vehsys40ded8.cpp,vehsys40ded8.obj,0x40ded8,0x40e1a4,,,1
 recon/program/code/helperSet_40e1a4.cpp,helperSet_40e1a4.obj,0x40e1a4,0x40e1bc,,,1
 recon/program/code/vehsys40e1bc.cpp,vehsys40e1bc.obj,0x40e1bc,0x40e550,0x6b580c,0x6b5840,2
 recon/program/code/ecm_p1.cpp,ecm_p1.obj,0x40e550,0x40e630,,,1
+recon/program/code/ecm_p2.cpp,ecm_p2.obj,0x40e630,0x40ea60,,,1
 recon/program/code/thermalDiffuser_p1.cpp,thermalDiffuser_p1.obj,0x40ea60,0x40eb40,,,2
+recon/program/code/thermalDiffuser_p2.cpp,thermalDiffuser_p2.obj,0x40eb40,0x40eeb0,,,1
 recon/program/code/helperSet_40eeb0.cpp,helperSet_40eeb0.obj,0x40eeb0,0x40eec8,,,1
 recon/program/code/database.cpp,database.obj,0x40f14c,0x40f640,0x6b5840,0x6b5940,2
 recon/program/code/helperSet_40f640.cpp,helperSet_40f640.obj,0x40f640,0x40f734,,,1

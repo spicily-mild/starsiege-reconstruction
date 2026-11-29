@@ -1039,3 +1039,5 @@ recon/program/code/helperSet_46545c.cpp 46545c
 recon/program/code/vehsys40da9c.cpp 40da9c
 recon/program/code/vehsys40ded8.cpp 40ded8
 recon/program/code/vehsys40e1bc.cpp 40e1bc 6b580c
+recon/program/code/ecm_p2.cpp 40e630
+recon/program/code/thermalDiffuser_p2.cpp 40eb40

@@ -5870,3 +5870,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - 2026-11-29 (108th): vehsys40d5: four Vehicle subsystem files 0x40d560-0x40e550; files 2 (part), 3 and 4 exact and swapped (gate passed, 1019 files); file 1 waits
   for 0x40d570 (register allocation) and headers requests (DamageSink = C44, float return, transfer signature); Vector<PartDef>/<LinkDef> triples not
   reproducible by explicit instantiation
+- ecmthermal 2026-11-29: ecm_p2 + thermalDiffuser_p2 exact and swapped (tick, setData, find-or-create, static pair); twin differs only in ProjDef byte
+  +0x10a

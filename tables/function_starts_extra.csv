@@ -61,6 +61,7 @@ addr,kind,confidence,evidence
 0x40bebc,data_ref,0.9,referenced from .data 0x6b547c
 0x40c410,data_ref,0.9,referenced from .data 0x6b944c
 0x40c8a4,data_ref,0.9,referenced from .data 0x6b5568
+0x40d9d8,recon_reported,0.8,find-or-create of an id-keyed record (new 0x160) after the literal 0x40d9d4; no caller in the exe by address; matches the ToggleB/C0af8/PartBC lookups (retdis)
 0x40dab0,confirmed,1.0,@ToggleBMem@toggle$qqrv
 0x40db2c,call_target,0.9,call at 0x476e08
 0x40dba0,call_target,0.9,call at 0x477f4d
@@ -2505,4 +2506,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x40d9d8,recon_reported,0.8,find-or-create of an id-keyed record (new 0x160) after the literal 0x40d9d4; no caller in the exe by address; matches the ToggleB/C0af8/PartBC lookups (retdis)
