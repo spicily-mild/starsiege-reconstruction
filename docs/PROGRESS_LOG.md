@@ -5873,3 +5873,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - ecmthermal 2026-11-29: ecm_p2 + thermalDiffuser_p2 exact and swapped (tick, setData, find-or-create, static pair); twin differs only in ProjDef byte
   +0x10a
 - filec40eec8 2026-11-29: part B 0x40f000 (setData + findAeRec 0x40f0a0 + static pair) swapped; 0x40eedc 97.5% stop rule; ctor 0x40eec8 waits with it
+- 2026-11-29 (108th), cheap item: `exchange_check.py` reads a file whose hash or size differs from its manifest twice more from disk before
+  WAIT/ERROR; both fresh reads equal to the manifest = NOTE + cache row rewritten, disagreeing reads = ERROR "unstable read". Gate on a
+  scratch exchange: planted bad cache row -> NOTE, clean next run; changed file -> ERROR; live exchange OK. N-054 to all three, exported.

@@ -39,6 +39,10 @@ It checks, for each from_* folder: MANIFEST.csv has the columns file, for, bytes
 size and sha256; no unlisted files; agreed file names have their agreed columns; REQUESTS.md is a table with an id per row; no
 line that looks like C/C++ source (Tribes source and the reconstruction's C++ never go here); how many lines look like a phone
 number (owner's rule: none are published; the publisher's own support numbers in the official readmes are known and fine).
+(2026-11-29, RE-READ; the archive's idea of 2026-11-25, this PC flips bits) A file whose hash or size differs from its manifest is read
+from disk twice more before WAIT or ERROR: both fresh hashes equal to the manifest = a NOTE and the cache row is rewritten; two reads
+that disagree = an ERROR 'unstable read'. Scored on a test exchange (one file): a planted wrong cache row gave the NOTE, no ERROR, and
+a clean next run; a changed file still gave the ERROR. Cost: two extra hashes only for a differing file.
 ERROR lines make the exit code 1. A drop is written files first, MANIFEST.csv last, so a reader never sees half a drop as valid.
 Against doubled work (2026-11-22; never an ERROR, the owner decides): a TWICE line names a .csv that two projects publish under one
 name with at least half of the smaller copy's lines the same (one table, two writers: a reader imports one of them and the copies
@@ -187,6 +191,17 @@ def check(keep):
                 s = sha(p); fsrc, fph = scan(p); hashed += 1
                 cache[ck] = (st.st_size, st.st_mtime_ns, s, fsrc, fph)
             src += fsrc; phones += fph
+            if s != r['sha256'].lower() or str(size) != r['bytes'].strip():
+                # 2026-11-29 (cheap item, the archive's idea of 2026-11-25; this PC flips bits): read the file again from disk, twice,
+                # before any WAIT or ERROR. Both fresh hashes equal to the manifest = the cached or first hash was wrong: rewrite the row.
+                st2 = os.stat(p); s1 = sha(p); s2 = sha(p); hashed += 2
+                if s1 == s2 == r['sha256'].lower() and str(st2.st_size) == r['bytes'].strip():
+                    print('NOTE  from_%s: %s hash (%s) differed from the manifest; two fresh reads agree with it: cache row rewritten (a bad cache row or a read error)' % (who, 'the cached' if c and s == c[2] else 'the first', f))
+                    s, size = s1, st2.st_size; cache[ck] = (st2.st_size, st2.st_mtime_ns, s1, fsrc, fph)
+                elif s1 != s2:
+                    print('ERROR from_%s: two reads of %s gave two hashes (unstable read: a flipped bit? read again)' % (who, f)); bad += 1; continue
+                else:
+                    s, size = s1, st2.st_size; cache[ck] = (st2.st_size, st2.st_mtime_ns, s1, fsrc, fph)
             if s != r['sha256'].lower() or str(size) != r['bytes'].strip():
                 fm = os.stat(p).st_mtime_ns
                 if fm > mst.st_mtime_ns and now - fm / 1e9 < FRESH:      # written after the manifest, minutes ago: the publish is not finished

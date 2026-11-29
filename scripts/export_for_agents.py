@@ -83,7 +83,7 @@ SETS = [  # (for, path or glob, what)
  ('both', 'scripts/kit_check.py', 'does this machine and your project folder have what you need: run it once after the move'),
  ('both', 'tools/agent_kit/skills/starsiege-exchange/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
  ('both', '.claude/skills/verified-copy/SKILL.md', 'skill: copy its folder into your .claude/skills/'),
- ('both', 'scripts/exchange_check.py', 'checks the exchange folder and shows what is new for you; run it at the start of every session (N-048: WAIT = a publish caught half way, exit code 2; problem lines kept in problems_<me>.log)'),
+ ('both', 'scripts/exchange_check.py', 'checks the exchange folder and shows what is new for you; run it at the start of every session (N-048: WAIT = a publish caught half way, exit code 2; problem lines kept in problems_<me>.log; N-054: a differing file is read twice more, a bad cache row is a NOTE)'),
  ('archive', 'tables/recordings_people.csv', 'A-005: handles, squad fields, chat and game text from 23 Starsiege recordings (file, sha256, frame, packet offset; readable=n marks a misdecoded text); made by scripts/rec_people.py'),
  ('archive', 'scripts/rec_people.py', 'A-005: the tool that made recordings_people.csv (needs ssnet.py, ssbits.py, parse_recording2.py of ours and a 1.004 exe; ask for them if you want to run it)'),
  ('archive', 'tables/holdings.csv', 'every archive, image, build and patch file the reconstruction holds: name, size, sha256'),

@@ -850,3 +850,11 @@ copy in `both/scripts/extract_vol.py` are 5,658 B (sha256 `dcfd8a3d...`, the sam
 changed"): a truncated volume exits 1 with a clear message (`--salvage` keeps the whole blocks), two members of one base name no longer
 overwrite each other (`_index.csv` gains a last column `file`; the first four columns are unchanged), and the gate over 935 held volumes
 gave the same files and rows for every volume both copies read. Taking it in is yours; nothing else of ours is waiting on it.
+
+## N-054 (2026-11-29) For all three: `exchange_check.py` reads a differing file twice more before it reports it (the archive's idea of 2026-11-25)
+A file whose size or sha256 differs from its manifest is now hashed twice again from disk before any `WAIT` or `ERROR`. Both fresh hashes
+equal to the manifest: a `NOTE` line ("cache row rewritten"), no ERROR, and the cache row is corrected (a bad cache row or a read error,
+which this PC has produced: N-014). Two fresh reads that disagree: `ERROR ... unstable read`. A file really changed after its publish still
+gives the same ERROR as before. Gate (test exchange, one file): a planted wrong cache row gave the NOTE and a clean next run; a changed file
+gave the ERROR; the live exchange reads OK. It costs two extra hashes only for a file that differs. Docstring section RE-READ; the new copy
+is in our export (`both/scripts/exchange_check.py`).
