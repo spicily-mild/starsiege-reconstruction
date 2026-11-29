@@ -51,7 +51,11 @@ public:
    float  recB70, recB74;                // +0xb70, +0xb74 (readRecordedControls reads them last; GUESS 0.3)
    char   padB78[0xc41 - 0xb78];
    char   flagC41;                       // +0xc41 (set to 1 by readRecordedControls; GUESS 0.2)
-   char   padC42[0xce4 - 0xc42];
+   char   padC42[0xc7c - 0xc42];
+   float  stepDelta;                     // +0xc7c (time since the last step, set by stepGate 0x4376bc; Herc +0xcb4, Tank +0xc2c)
+   float  lastStep;                      // +0xc80
+   float  prevStep;                      // +0xc84
+   char   padC88[0xce4 - 0xc88];
    FlyerTrack notifyCE4;                // +0xce4
    char   padCE8[0xd68 - 0xce4 - sizeof(FlyerTrack)];   // was [0xd68 - 0xce8]: put flagD68 0x30 B too far (flyer run report 2026-11-26)
    char   flagD68;                       // +0xd68 (cleared by setVehicleType; GUESS 0.2)
@@ -86,6 +90,10 @@ public:
    bool   sub_43aff8(SimImageTransformQuery *q);            // 0x43aff8 (GUESS 0.1, twin of Tank::sub_432a58)
    bool   sub_43b020(SimQuery *q);                          // 0x43b020 (processQuery case 0x495, twin of Tank::sub_432a80)
    static VehicleDef *findDef(int id);   // 0x43705c
+   bool   stepGate(float interval);      // 0x4376bc (GUESS names of the four, as Herc/Tank: herc_p.h; twins of Herc 0x49aefc..)
+   void   onSimTimerEvent();             // 0x437718
+   void   stepIfDue();                   // 0x437734
+   void   tick();                        // 0x43777c (not written)
    virtual bool processArguments(int argc, const char **argv);   // 0x442618
    virtual void writeRecordedControls();                    // slot 75, 0x4426d4
    virtual void readRecordedControls(StreamIO *stream);     // slot 76, 0x4427e8
