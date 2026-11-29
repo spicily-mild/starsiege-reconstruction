@@ -34,13 +34,13 @@ public:
    bool flag10;                          // +0x10, reset to true
    int combatDrops;                      // +0x14
    int kills;                            // +0x18
-   StringTableEntry str1c;               // +0x1c
+   StringTableEntry personality;        // +0x1c (was str1c; script name from retail registerData, script_fields.py)
    StringTableEntry name;                // +0x20
    StringTableEntry headMedia;           // +0x24
    StringTableEntry race;                // +0x28
-   StringTableEntry str2c;               // +0x2c
-   bool flag30;                          // +0x30
-   bool flag31;                          // +0x31
+   StringTableEntry bioRichText;        // +0x2c (was str2c; script name from retail registerData, script_fields.py)
+   bool generic;                        // +0x30 (was flag30; script name from retail registerData, script_fields.py)
+   bool isGenericReservoir;             // +0x31 (was flag31; script name from retail registerData, script_fields.py)
    StringTableEntry soundVolName;        // +0x34
    int int38;                            // +0x38
    StringTableEntry sounds[45];          // +0x3c
@@ -54,14 +54,14 @@ public:
    float fireFreq;                       // +0x10c
    float LOSFreq;                        // +0x110
    float orderFreq;                      // +0x114
-   StringTableEntry str118;              // +0x118
-   StringTableEntry str11c;              // +0x11c
-   StringTableEntry str120;              // +0x120
-   StringTableEntry str124;              // +0x124
-   StringTableEntry str128;              // +0x128
-   StringTableEntry str12c;              // +0x12c
-   StringTableEntry str130;              // +0x130
-   StringTableEntry str134;              // +0x134
+   StringTableEntry birthDate;          // +0x118 (was str118; script name from retail registerData, script_fields.py)
+   StringTableEntry age;                // +0x11c (was str11c; script name from retail registerData, script_fields.py)
+   StringTableEntry planetOfBirth;      // +0x120 (was str120; script name from retail registerData, script_fields.py)
+   StringTableEntry assessment;         // +0x124 (was str124; script name from retail registerData, script_fields.py)
+   StringTableEntry occupation;         // +0x128 (was str128; script name from retail registerData, script_fields.py)
+   StringTableEntry affiliation;        // +0x12c (was str12c; script name from retail registerData, script_fields.py)
+   StringTableEntry primaryRedactorConcern;// +0x130 (was str130; script name from retail registerData, script_fields.py)
+   StringTableEntry callsign;           // +0x134 (was str134; script name from retail registerData, script_fields.py)
    int lastScore;                        // +0x138
 
    ~Pilot();
@@ -182,25 +182,25 @@ class Campaign : public DataBlockManager::DataBlockBase
 {
 public:
    StringTableEntry str0c;               // +0x0c
-   StringTableEntry str10;               // +0x10
-   bool flag14;                          // +0x14
-   StringTableEntry str18;               // +0x18
-   StringTableEntry str1c;               // +0x1c
-   StringTableEntry str20;               // +0x20
-   StringTableEntry str24;               // +0x24
-   StringTableEntry str28;               // +0x28
-   StringTableEntry str2c;               // +0x2c
+   StringTableEntry name;               // +0x10 (was str10; script name from retail registerData, script_fields.py)
+   bool usePlanetInv;                   // +0x14 (was flag14; script name from retail registerData, script_fields.py)
+   StringTableEntry scanX;              // +0x18 (was str18; script name from retail registerData, script_fields.py)
+   StringTableEntry encyclopedia;       // +0x1c (was str1c; script name from retail registerData, script_fields.py)
+   StringTableEntry curMission;         // +0x20 (was str20; script name from retail registerData, script_fields.py)
+   StringTableEntry cinematicRec;       // +0x24 (was str24; script name from retail registerData, script_fields.py)
+   StringTableEntry cinematicSmk;       // +0x28 (was str28; script name from retail registerData, script_fields.py)
+   StringTableEntry campaignEndSmk;     // +0x2c (was str2c; script name from retail registerData, script_fields.py)
    bool flag30;                          // +0x30
    SaveGame::Inventory inventory[10];              // +0x34, named by campaignInventoryTags
    SaveGame::Inventory extraInventory1;            // +0xd414
    SaveGame::Inventory extraInventory2;            // +0xe944
    int  intfe74;                         // +0xfe74
-   int  intfe78;                         // +0xfe78
-   int  intfe7c;                         // +0xfe7c, 1 after clear
+   int  curDate;                        // +0xfe78 (was intfe78; script name from retail registerData, script_fields.py)
+   int  techLevel;                      // +0xfe7c, 1 after clear (was intfe7c; script name from retail registerData, script_fields.py)
    bool flagfe80;                        // +0xfe80
    int  intfe84;                         // +0xfe84
-   StringTableEntry strfe88;             // +0xfe88
-   StringTableEntry strfe8c;             // +0xfe8c
+   StringTableEntry playerTeam;         // +0xfe88 (was strfe88; script name from retail registerData, script_fields.py)
+   StringTableEntry playerRace;         // +0xfe8c (was strfe8c; script name from retail registerData, script_fields.py)
 
    Campaign();
    void clear();
@@ -211,7 +211,7 @@ public:
    bool write(StreamIO *os);
    bool read(StreamIO *is);
 };
-typedef char Campaign_size_check[sizeof(Campaign) == 0xfe90 ? 1 : -1];   // 0xfe90 B (ctor 0x554bc4, strfe8c the last field)
+typedef char Campaign_size_check[sizeof(Campaign) == 0xfe90 ? 1 : -1];   // 0xfe90 B (ctor 0x554bc4, playerRace (was strfe8c) the last field)
 
 // Global at retail 0x74c198 (read by 0x5539d8): a string compared case-blind with the tag text of IDSTR_RACE_CYBRID, so it
 // holds the player's race name. Guessed name and type (confidence 0.4).

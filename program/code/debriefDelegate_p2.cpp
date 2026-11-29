@@ -23,12 +23,12 @@ DWORD DebriefDelegate::onMessage(SimObject *sender, DWORD msg)
       {
          gSaveGame.initialized = true;
          Campaign *c = gSaveGame.campaign;
-         c->intfe74 = c->intfe78;
-         c->intfe78 = gMissionBriefInfo->dateOnMissionEnd;
-         c->str20 = gMissionBriefInfo->nextMission;
+         c->intfe74 = c->curDate;
+         c->curDate = gMissionBriefInfo->dateOnMissionEnd;
+         c->curMission = gMissionBriefInfo->nextMission;
          c->flag30 = gMissionBriefInfo->scrambleNextMission;
-         c->str24 = gMissionBriefInfo->endCinematicRec;
-         c->str28 = gMissionBriefInfo->endCinematicSmk;
+         c->cinematicRec = gMissionBriefInfo->endCinematicRec;
+         c->cinematicSmk = gMissionBriefInfo->endCinematicSmk;
          missionBriefFlush();
          missionBriefSetVolumes(manager);
          gSaveGame2.clear();

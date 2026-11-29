@@ -90,7 +90,7 @@ void GuiVehCustController::onWake()
 // 0x4eeae8 (GUESS name): a campaign game is loaded (the lab then limits the components to the campaign's inventory)
 bool isCampaignGame()
 {
-   if (gSaveGame.flag16f0 && gSaveGame.campaign->flag14)
+   if (gSaveGame.flag16f0 && gSaveGame.campaign->usePlanetInv)
       return true;
    return false;
 }
@@ -352,7 +352,7 @@ void vehicleLab_prepare()
    labInventory.clear();
    SaveGame::Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
    SaveGame::Inventory *own = &gSaveGame.inventory;
-   SimGui::labAddInventory(inv, gSaveGame.campaign->intfe7c);
+   SimGui::labAddInventory(inv, gSaveGame.campaign->techLevel);
    SimGui::labAddInventory(own, 0x80);
    for (int i = 0; i < 4; i++)
    {

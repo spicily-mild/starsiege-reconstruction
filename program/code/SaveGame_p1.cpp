@@ -35,20 +35,20 @@ void Pilot::reset()
    flag10 = true;
    combatDrops = 0;
    kills = 0;
-   str1c = 0;
-   str2c = 0;
-   flag30 = false;
-   flag31 = false;
+   personality = 0;
+   bioRichText = 0;
+   generic = false;
+   isGenericReservoir = false;
    soundVolName = 0;
    int38 = 0;
-   str11c = 0;
-   str118 = 0;
-   str120 = 0;
-   str124 = 0;
-   str128 = 0;
-   str12c = 0;
-   str130 = 0;
-   str134 = 0;
+   age = 0;
+   birthDate = 0;
+   planetOfBirth = 0;
+   assessment = 0;
+   occupation = 0;
+   affiliation = 0;
+   primaryRedactorConcern = 0;
+   callsign = 0;
    for (int i = 0; i < NumPilotSounds; i++)
       sounds[i] = 0;
 }
@@ -176,14 +176,14 @@ bool Pilot::write(StreamIO *os)
       os->write(len, race);
    }
    {
-      len = (str1c && *str1c) ? strlen(str1c) + 1 : 0;
+      len = (personality && *personality) ? strlen(personality) + 1 : 0;
       os->write(len);
-      os->write(len, str1c);
+      os->write(len, personality);
    }
    {
-      len = (str2c && *str2c) ? strlen(str2c) + 1 : 0;
+      len = (bioRichText && *bioRichText) ? strlen(bioRichText) + 1 : 0;
       os->write(len);
-      os->write(len, str2c);
+      os->write(len, bioRichText);
    }
    os->write(combatDrops);
    os->write(kills);
@@ -198,47 +198,47 @@ bool Pilot::write(StreamIO *os)
    os->write(fireFreq);
    os->write(LOSFreq);
    os->write(orderFreq);
-   os->write(flag30);
-   os->write(flag31);
+   os->write(generic);
+   os->write(isGenericReservoir);
    {
-      len = (str118 && *str118) ? strlen(str118) + 1 : 0;
+      len = (birthDate && *birthDate) ? strlen(birthDate) + 1 : 0;
       os->write(len);
-      os->write(len, str118);
+      os->write(len, birthDate);
    }
    {
-      len = (str11c && *str11c) ? strlen(str11c) + 1 : 0;
+      len = (age && *age) ? strlen(age) + 1 : 0;
       os->write(len);
-      os->write(len, str11c);
+      os->write(len, age);
    }
    {
-      len = (str120 && *str120) ? strlen(str120) + 1 : 0;
+      len = (planetOfBirth && *planetOfBirth) ? strlen(planetOfBirth) + 1 : 0;
       os->write(len);
-      os->write(len, str120);
+      os->write(len, planetOfBirth);
    }
    {
-      len = (str124 && *str124) ? strlen(str124) + 1 : 0;
+      len = (assessment && *assessment) ? strlen(assessment) + 1 : 0;
       os->write(len);
-      os->write(len, str124);
+      os->write(len, assessment);
    }
    {
-      len = (str128 && *str128) ? strlen(str128) + 1 : 0;
+      len = (occupation && *occupation) ? strlen(occupation) + 1 : 0;
       os->write(len);
-      os->write(len, str128);
+      os->write(len, occupation);
    }
    {
-      len = (str12c && *str12c) ? strlen(str12c) + 1 : 0;
+      len = (affiliation && *affiliation) ? strlen(affiliation) + 1 : 0;
       os->write(len);
-      os->write(len, str12c);
+      os->write(len, affiliation);
    }
    {
-      len = (str130 && *str130) ? strlen(str130) + 1 : 0;
+      len = (primaryRedactorConcern && *primaryRedactorConcern) ? strlen(primaryRedactorConcern) + 1 : 0;
       os->write(len);
-      os->write(len, str130);
+      os->write(len, primaryRedactorConcern);
    }
    {
-      len = (str134 && *str134) ? strlen(str134) + 1 : 0;
+      len = (callsign && *callsign) ? strlen(callsign) + 1 : 0;
       os->write(len);
-      os->write(len, str134);
+      os->write(len, callsign);
    }
    if (soundVolName)
    {
@@ -289,13 +289,13 @@ bool Pilot::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str1c = stringTable.insert(buf);
+      personality = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str2c = stringTable.insert(buf);
+      bioRichText = stringTable.insert(buf);
    }
    is->read(&combatDrops);
    is->read(&kills);
@@ -310,55 +310,55 @@ bool Pilot::read(StreamIO *is)
    is->read(&fireFreq);
    is->read(&LOSFreq);
    is->read(&orderFreq);
-   is->read(&flag30);
-   is->read(&flag31);
+   is->read(&generic);
+   is->read(&isGenericReservoir);
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str118 = stringTable.insert(buf);
+      birthDate = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str11c = stringTable.insert(buf);
+      age = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str120 = stringTable.insert(buf);
+      planetOfBirth = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str124 = stringTable.insert(buf);
+      assessment = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str128 = stringTable.insert(buf);
+      occupation = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str12c = stringTable.insert(buf);
+      affiliation = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str130 = stringTable.insert(buf);
+      primaryRedactorConcern = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str134 = stringTable.insert(buf, true);
+      callsign = stringTable.insert(buf, true);
    }
    bool hasSounds = false;
    is->read(&hasSounds);
@@ -390,13 +390,13 @@ void Pilot::copyFrom(const Pilot &p)
    flag10 = p.flag10;
    combatDrops = p.combatDrops;
    kills = p.kills;
-   str1c = p.str1c;
+   personality = p.personality;
    name = p.name;
    headMedia = p.headMedia;
    race = p.race;
-   str2c = p.str2c;
-   flag30 = p.flag30;
-   flag31 = p.flag31;
+   bioRichText = p.bioRichText;
+   generic = p.generic;
+   isGenericReservoir = p.isGenericReservoir;
    skill = p.skill;
    accuracy = p.accuracy;
    aggressiveness = p.aggressiveness;
@@ -414,14 +414,14 @@ void Pilot::copyFrom(const Pilot &p)
       for (int i = 0; i < NumPilotSounds; i++)
          sounds[i] = p.sounds[i];
    }
-   str118 = p.str118;
-   str11c = p.str11c;
-   str120 = p.str120;
-   str124 = p.str124;
-   str128 = p.str128;
-   str12c = p.str12c;
-   str130 = p.str130;
-   str134 = p.str134;
+   birthDate = p.birthDate;
+   age = p.age;
+   planetOfBirth = p.planetOfBirth;
+   assessment = p.assessment;
+   occupation = p.occupation;
+   affiliation = p.affiliation;
+   primaryRedactorConcern = p.primaryRedactorConcern;
+   callsign = p.callsign;
    lastScore = p.lastScore;
 }
 

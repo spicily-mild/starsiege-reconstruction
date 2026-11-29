@@ -100,7 +100,7 @@ int GuiScanXList::descriptionTag()
 void GuiScanXList::onWake()
 {
    int low = gSaveGame.campaign->intfe74;
-   int high = gSaveGame.campaign->intfe78;
+   int high = gSaveGame.campaign->curDate;
    position.y = 0;
    extent.y = 0;
    extent.x = 0xd5;

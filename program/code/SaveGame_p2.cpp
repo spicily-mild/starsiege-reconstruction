@@ -20,20 +20,20 @@ Campaign::Campaign()
 void Campaign::clear()
 {
    str0c = 0;
-   str10 = 0;
-   flag14 = false;
-   str18 = 0;
-   str1c = 0;
-   str20 = 0;
+   name = 0;
+   usePlanetInv = false;
+   scanX = 0;
+   encyclopedia = 0;
+   curMission = 0;
    flag30 = false;
-   intfe78 = 0;
+   curDate = 0;
    intfe74 = 0;
-   intfe7c = 1;
-   strfe88 = 0;
-   strfe8c = 0;
-   str24 = 0;
-   str28 = 0;
-   str2c = 0;
+   techLevel = 1;
+   playerTeam = 0;
+   playerRace = 0;
+   cinematicRec = 0;
+   cinematicSmk = 0;
+   campaignEndSmk = 0;
    flagfe80 = false;
    for (int i = 0; i < 10; i++)
    {
@@ -49,25 +49,25 @@ void Campaign::clear()
 Campaign &Campaign::operator=(const Campaign &o)
 {
    str0c = o.str0c;
-   str10 = o.str10;
-   flag14 = o.flag14;
-   str18 = o.str18;
-   str1c = o.str1c;
-   str20 = o.str20;
-   str24 = o.str24;
-   str28 = o.str28;
-   str2c = o.str2c;
+   name = o.name;
+   usePlanetInv = o.usePlanetInv;
+   scanX = o.scanX;
+   encyclopedia = o.encyclopedia;
+   curMission = o.curMission;
+   cinematicRec = o.cinematicRec;
+   cinematicSmk = o.cinematicSmk;
+   campaignEndSmk = o.campaignEndSmk;
    flag30 = o.flag30;
    int8 = o.int8;
    for (int i = 0; i < 10; i++)
       inventory[i] = o.inventory[i];
    intfe74 = o.intfe74;
-   intfe78 = o.intfe78;
-   intfe7c = o.intfe7c;
+   curDate = o.curDate;
+   techLevel = o.techLevel;
    flagfe80 = o.flagfe80;
    intfe84 = o.intfe84;
-   strfe88 = o.strfe88;
-   strfe8c = o.strfe8c;
+   playerTeam = o.playerTeam;
+   playerRace = o.playerRace;
    return *this;
 }
 
@@ -102,42 +102,42 @@ bool Campaign::write(StreamIO *os)
    len = (str0c && *str0c) ? strlen(str0c) + 1 : 0;
    os->write(len);
    os->write(len, str0c);
-   len = (str10 && *str10) ? strlen(str10) + 1 : 0;
+   len = (name && *name) ? strlen(name) + 1 : 0;
    os->write(len);
-   os->write(len, str10);
-   len = (str18 && *str18) ? strlen(str18) + 1 : 0;
+   os->write(len, name);
+   len = (scanX && *scanX) ? strlen(scanX) + 1 : 0;
    os->write(len);
-   os->write(len, str18);
-   len = (str1c && *str1c) ? strlen(str1c) + 1 : 0;
+   os->write(len, scanX);
+   len = (encyclopedia && *encyclopedia) ? strlen(encyclopedia) + 1 : 0;
    os->write(len);
-   os->write(len, str1c);
-   len = (str20 && *str20) ? strlen(str20) + 1 : 0;
+   os->write(len, encyclopedia);
+   len = (curMission && *curMission) ? strlen(curMission) + 1 : 0;
    os->write(len);
-   os->write(len, str20);
+   os->write(len, curMission);
    os->write(flag30);
-   len = (str24 && *str24) ? strlen(str24) + 1 : 0;
+   len = (cinematicRec && *cinematicRec) ? strlen(cinematicRec) + 1 : 0;
    os->write(len);
-   os->write(len, str24);
-   len = (str28 && *str28) ? strlen(str28) + 1 : 0;
+   os->write(len, cinematicRec);
+   len = (cinematicSmk && *cinematicSmk) ? strlen(cinematicSmk) + 1 : 0;
    os->write(len);
-   os->write(len, str28);
-   len = (str2c && *str2c) ? strlen(str2c) + 1 : 0;
+   os->write(len, cinematicSmk);
+   len = (campaignEndSmk && *campaignEndSmk) ? strlen(campaignEndSmk) + 1 : 0;
    os->write(len);
-   os->write(len, str2c);
-   os->write(flag14);
+   os->write(len, campaignEndSmk);
+   os->write(usePlanetInv);
    os->write(10);
    for (int i = 0; i < 10; i++)
       if (!inventory[i].write(os))
          return false;
-   os->write(intfe78);
+   os->write(curDate);
    os->write(intfe74);
-   os->write(intfe7c);
-   len = (strfe88 && *strfe88) ? strlen(strfe88) + 1 : 0;
+   os->write(techLevel);
+   len = (playerTeam && *playerTeam) ? strlen(playerTeam) + 1 : 0;
    os->write(len);
-   os->write(len, strfe88);
-   len = (strfe8c && *strfe8c) ? strlen(strfe8c) + 1 : 0;
+   os->write(len, playerTeam);
+   len = (playerRace && *playerRace) ? strlen(playerRace) + 1 : 0;
    os->write(len);
-   os->write(len, strfe8c);
+   os->write(len, playerRace);
    return os->getStatus() == STRM_OK;
 }
 
@@ -161,7 +161,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str10 = stringTable.insert(buf);
+      name = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -169,7 +169,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str18 = stringTable.insert(buf);
+      scanX = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -177,7 +177,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str1c = stringTable.insert(buf);
+      encyclopedia = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -185,7 +185,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str20 = stringTable.insert(buf);
+      curMission = stringTable.insert(buf);
    }
    is->read(&flag30);
    is->read(&len);
@@ -194,7 +194,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str24 = stringTable.insert(buf);
+      cinematicRec = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -202,7 +202,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str28 = stringTable.insert(buf);
+      cinematicSmk = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -210,25 +210,25 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str2c = stringTable.insert(buf);
+      campaignEndSmk = stringTable.insert(buf);
    }
-   is->read(&flag14);
+   is->read(&usePlanetInv);
    is->read(&len);
    if (len != 10)
       return false;
    for (int i = 0; i < 10; i++)
       if (!inventory[i].read(is))
          return false;
-   is->read(&intfe78);
+   is->read(&curDate);
    is->read(&intfe74);
-   is->read(&intfe7c);
+   is->read(&techLevel);
    is->read(&len);
    if (len > 1024)
       return false;
    if (len)
    {
       is->read(len, buf);
-      strfe88 = stringTable.insert(buf);
+      playerTeam = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -236,7 +236,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      strfe8c = stringTable.insert(buf);
+      playerRace = stringTable.insert(buf);
    }
    return is->getStatus() == STRM_OK;
 }

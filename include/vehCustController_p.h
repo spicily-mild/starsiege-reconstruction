@@ -66,9 +66,9 @@ class Campaign : public DataBlockManager::DataBlockBase
 {
 public:
    char pad0c[0x14 - 0xc];
-   bool flag14;                          // +0x14
+   bool usePlanetInv;                    // +0x14 (was flag14; the script name, as SaveGame.h)
    char pad15[0xfe7c - 0x15];
-   int  intfe7c;                         // +0xfe7c (the tech level of the campaign; SaveGame.h)
+   int  techLevel;                       // +0xfe7c (was intfe7c; the script name, as SaveGame.h)
    SaveGame::Inventory *getInventory(const char *name);
 };
 extern SaveGame gSaveGame;                // retail 0x74c16c

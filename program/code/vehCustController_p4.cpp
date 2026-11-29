@@ -9,7 +9,7 @@ void vehicleLab_prepare()
    labInventory.clear();
    SaveGame::Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
    SaveGame::Inventory *own = &gSaveGame.inventory;
-   SimGui::labAddInventory(inv, gSaveGame.campaign->intfe7c);
+   SimGui::labAddInventory(inv, gSaveGame.campaign->techLevel);
    SimGui::labAddInventory(own, 0x80);
    for (int i = 0; i < 4; i++)
    {

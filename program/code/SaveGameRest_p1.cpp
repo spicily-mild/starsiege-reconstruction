@@ -46,7 +46,7 @@ bool SaveGame::loadCampaign(const char *campaignName, const char *playerName, co
    {
       Pilot *p = (Pilot *)pilots[i].object;
       p->lastScore = p->getScore();
-      if (p->flag31)
+      if (p->isGenericReservoir)
          pilotsB.push_back(p);
       else
          pilotsA.push_back(p);
@@ -54,7 +54,7 @@ bool SaveGame::loadCampaign(const char *campaignName, const char *playerName, co
    datRegistry.forgetList(4);
    campaign = (Campaign *)campaigns[0].object;
    campaign->flagfe80 = training;
-   pilot.race = campaign->strfe8c;
+   pilot.race = campaign->playerRace;
    if (training)
       campaign->str0c = stringTable.insert("training");
    else
@@ -116,16 +116,16 @@ void SaveGame::dump()
       return;
    }
    Console->printf("Save Game Image:");
-   Console->printf("  Name:         %s", campaign->str10);
+   Console->printf("  Name:         %s", campaign->name);
    Console->printf("  Dir:          %s", campaign->str0c);
-   Console->printf("  UsePlanetInv: %s", campaign->flag14 ? "true" : "false");
-   Console->printf("  ScanX:        %s", campaign->str18);
-   Console->printf("  Encyclopeida: %s", campaign->str1c);
-   Console->printf("  Next Mission: %s", campaign->str20);
+   Console->printf("  UsePlanetInv: %s", campaign->usePlanetInv ? "true" : "false");
+   Console->printf("  ScanX:        %s", campaign->scanX);
+   Console->printf("  Encyclopeida: %s", campaign->encyclopedia);
+   Console->printf("  Next Mission: %s", campaign->curMission);
    Console->printf("  Squad Name:   %s", str16ec ? str16ec : "");
    Console->printf("  Squad Logo:   %s", str16e8 ? str16e8 : "");
    Console->printf("  Player Name:  %s", pilot.name);
-   Console->printf("  Player Bio:   %s", pilot.str2c ? pilot.str2c : "");
+   Console->printf("  Player Bio:   %s", pilot.bioRichText ? pilot.bioRichText : "");
 }
 
 // 0x555c40: sets the console variable Dlg::Error to the tag text for tagId (formatted with `what`) and the Windows error text
@@ -217,7 +217,7 @@ void SaveGame::loadVehicleFiles(SimManager *manager, int slot)
    const char *pattern = "*.fvh";
    const char *dirPattern = "vehicles\\*.fvh";
    char path[256];
-   bool plain = !campaign->flag14;
+   bool plain = !campaign->usePlanetInv;
    if (!plain)
       vehicleLab_prepare();
    FindMatch fm((char *)pattern, 256);

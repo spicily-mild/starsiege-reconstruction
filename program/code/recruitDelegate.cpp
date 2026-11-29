@@ -37,7 +37,7 @@ void RecruitDelegate::fillCanRecruit()
    {
       int id = (*p)->id;
       bool ok = (*p)->flag10;
-      if (!noAuto && gSaveGame.campaign->flag14 && !inv->d[id])
+      if (!noAuto && gSaveGame.campaign->usePlanetInv && !inv->d[id])
          ok = false;
       for (int i = 0; i < 4; i++)
          if (gSaveGame.current[i] && id == gSaveGame.current[i]->id)

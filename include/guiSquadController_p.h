@@ -4,7 +4,7 @@
 // = 0x1c0, base SimGui::Control@0 (0x1ac, recon/include/simGuiCtrl.h, used as it is), vtable 0x6db760, 52 slots, Responder vtable 0x6db838 at +0x6c).
 // Every member and function name except the vtable overrides is a GUESS (0.2-0.4). Sources read first (scripts/sources.py GuiSquadController, GuiTextWrap,
 // GuiPilotSummaryCtrl): no Tribes relative; recon/include/SaveGame.h (gSaveGame, Pilot, Inventory, Campaign: used as they are; names of the fields
-// used here: current[] 0x74c2cc, blobs[] 0x74c2dc, pilotsA 0x74c2ac/0x74c2b8, campaign 0x74c2fc, flag14 = campaign flag), guiButton_p.h (GuiButton),
+// used here: current[] 0x74c2cc, blobs[] 0x74c2dc, pilotsA 0x74c2ac/0x74c2b8, campaign 0x74c2fc, usePlanetInv (was flag14) = campaign flag), guiButton_p.h (GuiButton),
 // guiHeadAnimate_p.h (GuiHeadAnimate::open(const char *) 0x501f78 is the real member), missionBriefInfo_p.h (gMissionBriefInfo->planet).
 // Layout evidence (constructor 0x503780 clears three ints; the functions of 0x5037d4-0x503fb4 use the others):
 //   +0x1ac int freePilots     pilots that are available and not yet in the squad (0x503a34, shown in the portraits' text)

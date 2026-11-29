@@ -75,7 +75,7 @@ void GuiTickerControl::onWake()
 {
    int idx = 0;
    int low = gSaveGame.campaign->intfe74;
-   int high = gSaveGame.campaign->intfe78;
+   int high = gSaveGame.campaign->curDate;
    for (ScanXEntry **p = scanXEntries.begin(); idx < scanXEntries.size(); p++)
    {
       if ((*p)->date >= low)

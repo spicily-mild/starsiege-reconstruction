@@ -42,7 +42,7 @@ void GuiVehCustController::onWake()
 // 0x4eeae8 (GUESS name): a campaign game is loaded (the lab then limits the components to the campaign's inventory)
 bool isCampaignGame()
 {
-   if (gSaveGame.flag16f0 && gSaveGame.campaign->flag14)
+   if (gSaveGame.flag16f0 && gSaveGame.campaign->usePlanetInv)
       return true;
    return false;
 }

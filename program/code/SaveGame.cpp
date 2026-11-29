@@ -80,20 +80,20 @@ void Pilot::reset()
    flag10 = true;
    combatDrops = 0;
    kills = 0;
-   str1c = 0;
-   str2c = 0;
-   flag30 = false;
-   flag31 = false;
+   personality = 0;
+   bioRichText = 0;
+   generic = false;
+   isGenericReservoir = false;
    soundVolName = 0;
    int38 = 0;
-   str11c = 0;
-   str118 = 0;
-   str120 = 0;
-   str124 = 0;
-   str128 = 0;
-   str12c = 0;
-   str130 = 0;
-   str134 = 0;
+   age = 0;
+   birthDate = 0;
+   planetOfBirth = 0;
+   assessment = 0;
+   occupation = 0;
+   affiliation = 0;
+   primaryRedactorConcern = 0;
+   callsign = 0;
    for (int i = 0; i < NumPilotSounds; i++)
       sounds[i] = 0;
 }
@@ -221,14 +221,14 @@ bool Pilot::write(StreamIO *os)
       os->write(len, race);
    }
    {
-      len = (str1c && *str1c) ? strlen(str1c) + 1 : 0;
+      len = (personality && *personality) ? strlen(personality) + 1 : 0;
       os->write(len);
-      os->write(len, str1c);
+      os->write(len, personality);
    }
    {
-      len = (str2c && *str2c) ? strlen(str2c) + 1 : 0;
+      len = (bioRichText && *bioRichText) ? strlen(bioRichText) + 1 : 0;
       os->write(len);
-      os->write(len, str2c);
+      os->write(len, bioRichText);
    }
    os->write(combatDrops);
    os->write(kills);
@@ -243,47 +243,47 @@ bool Pilot::write(StreamIO *os)
    os->write(fireFreq);
    os->write(LOSFreq);
    os->write(orderFreq);
-   os->write(flag30);
-   os->write(flag31);
+   os->write(generic);
+   os->write(isGenericReservoir);
    {
-      len = (str118 && *str118) ? strlen(str118) + 1 : 0;
+      len = (birthDate && *birthDate) ? strlen(birthDate) + 1 : 0;
       os->write(len);
-      os->write(len, str118);
+      os->write(len, birthDate);
    }
    {
-      len = (str11c && *str11c) ? strlen(str11c) + 1 : 0;
+      len = (age && *age) ? strlen(age) + 1 : 0;
       os->write(len);
-      os->write(len, str11c);
+      os->write(len, age);
    }
    {
-      len = (str120 && *str120) ? strlen(str120) + 1 : 0;
+      len = (planetOfBirth && *planetOfBirth) ? strlen(planetOfBirth) + 1 : 0;
       os->write(len);
-      os->write(len, str120);
+      os->write(len, planetOfBirth);
    }
    {
-      len = (str124 && *str124) ? strlen(str124) + 1 : 0;
+      len = (assessment && *assessment) ? strlen(assessment) + 1 : 0;
       os->write(len);
-      os->write(len, str124);
+      os->write(len, assessment);
    }
    {
-      len = (str128 && *str128) ? strlen(str128) + 1 : 0;
+      len = (occupation && *occupation) ? strlen(occupation) + 1 : 0;
       os->write(len);
-      os->write(len, str128);
+      os->write(len, occupation);
    }
    {
-      len = (str12c && *str12c) ? strlen(str12c) + 1 : 0;
+      len = (affiliation && *affiliation) ? strlen(affiliation) + 1 : 0;
       os->write(len);
-      os->write(len, str12c);
+      os->write(len, affiliation);
    }
    {
-      len = (str130 && *str130) ? strlen(str130) + 1 : 0;
+      len = (primaryRedactorConcern && *primaryRedactorConcern) ? strlen(primaryRedactorConcern) + 1 : 0;
       os->write(len);
-      os->write(len, str130);
+      os->write(len, primaryRedactorConcern);
    }
    {
-      len = (str134 && *str134) ? strlen(str134) + 1 : 0;
+      len = (callsign && *callsign) ? strlen(callsign) + 1 : 0;
       os->write(len);
-      os->write(len, str134);
+      os->write(len, callsign);
    }
    if (soundVolName)
    {
@@ -334,13 +334,13 @@ bool Pilot::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str1c = stringTable.insert(buf);
+      personality = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str2c = stringTable.insert(buf);
+      bioRichText = stringTable.insert(buf);
    }
    is->read(&combatDrops);
    is->read(&kills);
@@ -355,55 +355,55 @@ bool Pilot::read(StreamIO *is)
    is->read(&fireFreq);
    is->read(&LOSFreq);
    is->read(&orderFreq);
-   is->read(&flag30);
-   is->read(&flag31);
+   is->read(&generic);
+   is->read(&isGenericReservoir);
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str118 = stringTable.insert(buf);
+      birthDate = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str11c = stringTable.insert(buf);
+      age = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str120 = stringTable.insert(buf);
+      planetOfBirth = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str124 = stringTable.insert(buf);
+      assessment = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str128 = stringTable.insert(buf);
+      occupation = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str12c = stringTable.insert(buf);
+      affiliation = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str130 = stringTable.insert(buf);
+      primaryRedactorConcern = stringTable.insert(buf);
    }
    is->read(&len);
    if (len)
    {
       is->read(len, buf);
-      str134 = stringTable.insert(buf, true);
+      callsign = stringTable.insert(buf, true);
    }
    bool hasSounds = false;
    is->read(&hasSounds);
@@ -435,13 +435,13 @@ void Pilot::copyFrom(const Pilot &p)
    flag10 = p.flag10;
    combatDrops = p.combatDrops;
    kills = p.kills;
-   str1c = p.str1c;
+   personality = p.personality;
    name = p.name;
    headMedia = p.headMedia;
    race = p.race;
-   str2c = p.str2c;
-   flag30 = p.flag30;
-   flag31 = p.flag31;
+   bioRichText = p.bioRichText;
+   generic = p.generic;
+   isGenericReservoir = p.isGenericReservoir;
    skill = p.skill;
    accuracy = p.accuracy;
    aggressiveness = p.aggressiveness;
@@ -459,14 +459,14 @@ void Pilot::copyFrom(const Pilot &p)
       for (int i = 0; i < NumPilotSounds; i++)
          sounds[i] = p.sounds[i];
    }
-   str118 = p.str118;
-   str11c = p.str11c;
-   str120 = p.str120;
-   str124 = p.str124;
-   str128 = p.str128;
-   str12c = p.str12c;
-   str130 = p.str130;
-   str134 = p.str134;
+   birthDate = p.birthDate;
+   age = p.age;
+   planetOfBirth = p.planetOfBirth;
+   assessment = p.assessment;
+   occupation = p.occupation;
+   affiliation = p.affiliation;
+   primaryRedactorConcern = p.primaryRedactorConcern;
+   callsign = p.callsign;
    lastScore = p.lastScore;
 }
 
@@ -620,20 +620,20 @@ Campaign::Campaign()
 void Campaign::clear()
 {
    str0c = 0;
-   str10 = 0;
-   flag14 = false;
-   str18 = 0;
-   str1c = 0;
-   str20 = 0;
+   name = 0;
+   usePlanetInv = false;
+   scanX = 0;
+   encyclopedia = 0;
+   curMission = 0;
    flag30 = false;
-   intfe78 = 0;
+   curDate = 0;
    intfe74 = 0;
-   intfe7c = 1;
-   strfe88 = 0;
-   strfe8c = 0;
-   str24 = 0;
-   str28 = 0;
-   str2c = 0;
+   techLevel = 1;
+   playerTeam = 0;
+   playerRace = 0;
+   cinematicRec = 0;
+   cinematicSmk = 0;
+   campaignEndSmk = 0;
    flagfe80 = false;
    for (int i = 0; i < 10; i++)
    {
@@ -649,25 +649,25 @@ void Campaign::clear()
 Campaign &Campaign::operator=(const Campaign &o)
 {
    str0c = o.str0c;
-   str10 = o.str10;
-   flag14 = o.flag14;
-   str18 = o.str18;
-   str1c = o.str1c;
-   str20 = o.str20;
-   str24 = o.str24;
-   str28 = o.str28;
-   str2c = o.str2c;
+   name = o.name;
+   usePlanetInv = o.usePlanetInv;
+   scanX = o.scanX;
+   encyclopedia = o.encyclopedia;
+   curMission = o.curMission;
+   cinematicRec = o.cinematicRec;
+   cinematicSmk = o.cinematicSmk;
+   campaignEndSmk = o.campaignEndSmk;
    flag30 = o.flag30;
    int8 = o.int8;
    for (int i = 0; i < 10; i++)
       inventory[i] = o.inventory[i];
    intfe74 = o.intfe74;
-   intfe78 = o.intfe78;
-   intfe7c = o.intfe7c;
+   curDate = o.curDate;
+   techLevel = o.techLevel;
    flagfe80 = o.flagfe80;
    intfe84 = o.intfe84;
-   strfe88 = o.strfe88;
-   strfe8c = o.strfe8c;
+   playerTeam = o.playerTeam;
+   playerRace = o.playerRace;
    return *this;
 }
 
@@ -702,42 +702,42 @@ bool Campaign::write(StreamIO *os)
    len = (str0c && *str0c) ? strlen(str0c) + 1 : 0;
    os->write(len);
    os->write(len, str0c);
-   len = (str10 && *str10) ? strlen(str10) + 1 : 0;
+   len = (name && *name) ? strlen(name) + 1 : 0;
    os->write(len);
-   os->write(len, str10);
-   len = (str18 && *str18) ? strlen(str18) + 1 : 0;
+   os->write(len, name);
+   len = (scanX && *scanX) ? strlen(scanX) + 1 : 0;
    os->write(len);
-   os->write(len, str18);
-   len = (str1c && *str1c) ? strlen(str1c) + 1 : 0;
+   os->write(len, scanX);
+   len = (encyclopedia && *encyclopedia) ? strlen(encyclopedia) + 1 : 0;
    os->write(len);
-   os->write(len, str1c);
-   len = (str20 && *str20) ? strlen(str20) + 1 : 0;
+   os->write(len, encyclopedia);
+   len = (curMission && *curMission) ? strlen(curMission) + 1 : 0;
    os->write(len);
-   os->write(len, str20);
+   os->write(len, curMission);
    os->write(flag30);
-   len = (str24 && *str24) ? strlen(str24) + 1 : 0;
+   len = (cinematicRec && *cinematicRec) ? strlen(cinematicRec) + 1 : 0;
    os->write(len);
-   os->write(len, str24);
-   len = (str28 && *str28) ? strlen(str28) + 1 : 0;
+   os->write(len, cinematicRec);
+   len = (cinematicSmk && *cinematicSmk) ? strlen(cinematicSmk) + 1 : 0;
    os->write(len);
-   os->write(len, str28);
-   len = (str2c && *str2c) ? strlen(str2c) + 1 : 0;
+   os->write(len, cinematicSmk);
+   len = (campaignEndSmk && *campaignEndSmk) ? strlen(campaignEndSmk) + 1 : 0;
    os->write(len);
-   os->write(len, str2c);
-   os->write(flag14);
+   os->write(len, campaignEndSmk);
+   os->write(usePlanetInv);
    os->write(10);
    for (int i = 0; i < 10; i++)
       if (!inventory[i].write(os))
          return false;
-   os->write(intfe78);
+   os->write(curDate);
    os->write(intfe74);
-   os->write(intfe7c);
-   len = (strfe88 && *strfe88) ? strlen(strfe88) + 1 : 0;
+   os->write(techLevel);
+   len = (playerTeam && *playerTeam) ? strlen(playerTeam) + 1 : 0;
    os->write(len);
-   os->write(len, strfe88);
-   len = (strfe8c && *strfe8c) ? strlen(strfe8c) + 1 : 0;
+   os->write(len, playerTeam);
+   len = (playerRace && *playerRace) ? strlen(playerRace) + 1 : 0;
    os->write(len);
-   os->write(len, strfe8c);
+   os->write(len, playerRace);
    return os->getStatus() == STRM_OK;
 }
 
@@ -761,7 +761,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str10 = stringTable.insert(buf);
+      name = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -769,7 +769,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str18 = stringTable.insert(buf);
+      scanX = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -777,7 +777,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str1c = stringTable.insert(buf);
+      encyclopedia = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -785,7 +785,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str20 = stringTable.insert(buf);
+      curMission = stringTable.insert(buf);
    }
    is->read(&flag30);
    is->read(&len);
@@ -794,7 +794,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str24 = stringTable.insert(buf);
+      cinematicRec = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -802,7 +802,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str28 = stringTable.insert(buf);
+      cinematicSmk = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -810,25 +810,25 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      str2c = stringTable.insert(buf);
+      campaignEndSmk = stringTable.insert(buf);
    }
-   is->read(&flag14);
+   is->read(&usePlanetInv);
    is->read(&len);
    if (len != 10)
       return false;
    for (int i = 0; i < 10; i++)
       if (!inventory[i].read(is))
          return false;
-   is->read(&intfe78);
+   is->read(&curDate);
    is->read(&intfe74);
-   is->read(&intfe7c);
+   is->read(&techLevel);
    is->read(&len);
    if (len > 1024)
       return false;
    if (len)
    {
       is->read(len, buf);
-      strfe88 = stringTable.insert(buf);
+      playerTeam = stringTable.insert(buf);
    }
    is->read(&len);
    if (len > 1024)
@@ -836,7 +836,7 @@ bool Campaign::read(StreamIO *is)
    if (len)
    {
       is->read(len, buf);
-      strfe8c = stringTable.insert(buf);
+      playerRace = stringTable.insert(buf);
    }
    return is->getStatus() == STRM_OK;
 }
@@ -898,7 +898,7 @@ bool SaveGame::loadCampaign(const char *campaignName, const char *playerName, co
    {
       Pilot *p = (Pilot *)pilots[i].object;
       p->lastScore = p->getScore();
-      if (p->flag31)
+      if (p->isGenericReservoir)
          pilotsB.push_back(p);
       else
          pilotsA.push_back(p);
@@ -906,7 +906,7 @@ bool SaveGame::loadCampaign(const char *campaignName, const char *playerName, co
    datRegistry.forgetList(4);
    campaign = (Campaign *)campaigns[0].object;
    campaign->flagfe80 = training;
-   pilot.race = campaign->strfe8c;
+   pilot.race = campaign->playerRace;
    if (training)
       campaign->str0c = stringTable.insert("training");
    else
@@ -968,16 +968,16 @@ void SaveGame::dump()
       return;
    }
    Console->printf("Save Game Image:");
-   Console->printf("  Name:         %s", campaign->str10);
+   Console->printf("  Name:         %s", campaign->name);
    Console->printf("  Dir:          %s", campaign->str0c);
-   Console->printf("  UsePlanetInv: %s", campaign->flag14 ? "true" : "false");
-   Console->printf("  ScanX:        %s", campaign->str18);
-   Console->printf("  Encyclopeida: %s", campaign->str1c);
-   Console->printf("  Next Mission: %s", campaign->str20);
+   Console->printf("  UsePlanetInv: %s", campaign->usePlanetInv ? "true" : "false");
+   Console->printf("  ScanX:        %s", campaign->scanX);
+   Console->printf("  Encyclopeida: %s", campaign->encyclopedia);
+   Console->printf("  Next Mission: %s", campaign->curMission);
    Console->printf("  Squad Name:   %s", str16ec ? str16ec : "");
    Console->printf("  Squad Logo:   %s", str16e8 ? str16e8 : "");
    Console->printf("  Player Name:  %s", pilot.name);
-   Console->printf("  Player Bio:   %s", pilot.str2c ? pilot.str2c : "");
+   Console->printf("  Player Bio:   %s", pilot.bioRichText ? pilot.bioRichText : "");
 }
 
 // 0x555c40: sets the console variable Dlg::Error to the tag text for tagId (formatted with `what`) and the Windows error text
@@ -1069,7 +1069,7 @@ void SaveGame::loadVehicleFiles(SimManager *manager, int slot)
    const char *pattern = "*.fvh";
    const char *dirPattern = "vehicles\\*.fvh";
    char path[256];
-   bool plain = !campaign->flag14;
+   bool plain = !campaign->usePlanetInv;
    if (!plain)
       vehicleLab_prepare();
    FindMatch fm((char *)pattern, 256);
@@ -1564,7 +1564,7 @@ void SaveGame::promotePilots()
 {
    for (int i = 0; i < pilotsA.size(); i++)
    {
-      if (pilotsA[i]->flag30 && !pilotsA[i]->flag10)
+      if (pilotsA[i]->generic && !pilotsA[i]->flag10)
       {
          for (int k = 0; k < pilotsB.size(); k++)
             if (pilotsB[k]->flag10)
@@ -1573,8 +1573,8 @@ void SaveGame::promotePilots()
                pilotsA[i]->copyFrom(*pilotsB[k]);
                pilotsB[k]->flag10 = false;
                pilotsA[i]->flag10 = true;
-               pilotsA[i]->flag30 = true;
-               pilotsA[i]->flag31 = false;
+               pilotsA[i]->generic = true;
+               pilotsA[i]->isGenericReservoir = false;
                pilotsA[i]->id = id;
                break;
             }

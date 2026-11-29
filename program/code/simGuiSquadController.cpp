@@ -69,7 +69,7 @@ void GuiSquadController::onWake()
    int limit = (vehiclesLeft > pilotsOk) ? pilotsOk : vehiclesLeft;
    if (limit > 3)
       limit = 3;
-   if (!gSaveGame.campaign->flag14)
+   if (!gSaveGame.campaign->usePlanetInv)
       limit = 3;
    for (int i = 0; i < 3; i++)
    {
@@ -94,7 +94,7 @@ void GuiSquadController::onWake()
 // 0x503988
 void GuiSquadController::countVehicles()
 {
-   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false) && gSaveGame.campaign->flag14)
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false) && gSaveGame.campaign->usePlanetInv)
    {
       freeVehicles = 0;
       SaveGame::Inventory *inv = gSaveGame.campaign->getInventory(gMissionBriefInfo->planet);
@@ -129,7 +129,7 @@ void GuiSquadController::countPilots()
    {
       int id = (*p)->id;
       char ok = (*p)->flag10;
-      if (!noAuto && gSaveGame.campaign->flag14 && inv->d[id] == 0)
+      if (!noAuto && gSaveGame.campaign->usePlanetInv && inv->d[id] == 0)
          ok = 0;
       if (ok)
          pilotsOk++;

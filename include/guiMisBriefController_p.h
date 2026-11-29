@@ -34,7 +34,7 @@
 #include "volstrm.h"
 
 // the campaign record (retail 0x74c2fc = gSaveGame.campaign, SaveGame.h cannot be included next to missionBrief_p.h: both declare DatEntry/Pilot/Campaign);
-// +0xfe78 is the date the briefing shows (SaveGame::Campaign::intfe78, written after the inventories)
+// +0xfe78 is the date the briefing shows (Campaign::curDate, was intfe78, written after the inventories)
 struct BriefCampaign { char pad[0xfe78]; int date; };
 struct BriefSave { char pad[0x190]; BriefCampaign *campaign; };   // the head of SaveGame (SaveGame.h: campaign at +0x190)
 extern BriefSave gSaveGame;                          // 0x74c16c (SaveGame.h's gSaveGame; its .campaign is the pointer at 0x74c2fc)

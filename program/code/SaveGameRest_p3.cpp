@@ -17,7 +17,7 @@ void SaveGame::promotePilots()
 {
    for (int i = 0; i < pilotsA.size(); i++)
    {
-      if (pilotsA[i]->flag30 && !pilotsA[i]->flag10)
+      if (pilotsA[i]->generic && !pilotsA[i]->flag10)
       {
          for (int k = 0; k < pilotsB.size(); k++)
             if (pilotsB[k]->flag10)
@@ -26,8 +26,8 @@ void SaveGame::promotePilots()
                pilotsA[i]->copyFrom(*pilotsB[k]);
                pilotsB[k]->flag10 = false;
                pilotsA[i]->flag10 = true;
-               pilotsA[i]->flag30 = true;
-               pilotsA[i]->flag31 = false;
+               pilotsA[i]->generic = true;
+               pilotsA[i]->isGenericReservoir = false;
                pilotsA[i]->id = id;
                break;
             }
