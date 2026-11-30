@@ -454,6 +454,8 @@ recon/twins/int/code/GuiTextList_4e3984.cpp,GuiTextList_4e3984.obj,0x4e3984,0x4e
 recon/program/code/simGuiTextEdit_p5.cpp,simGuiTextEdit_p5.obj,0x4e39a8,0x4e3a64,,,1
 recon/twins/int/code/GuiAddrList_4e404c.cpp,GuiAddrList_4e404c.obj,0x4e404c,0x4e4070,,,1
 recon/program/code/helperSet_4e42b0.cpp,helperSet_4e42b0.obj,0x4e42b0,0x4e43a4,,,1
+recon/program/code/simGuiServerList_p1.cpp,simGuiServerList_p1.obj,0x4e56f4,0x4e5c68,,,1
+recon/program/code/simGuiServerList_p2.cpp,simGuiServerList_p2.obj,0x4e650c,0x4e6544,,,1
 recon/program/code/guiCellList_p1.cpp,guiCellList_p1.obj,0x4e7198,0x4e75b4,,,1
 recon/program/code/guiCellList_p2.cpp,guiCellList_p2.obj,0x4e76a0,0x4e7718,,,1
 recon/program/code/guiCellList_p3.cpp,guiCellList_p3.obj,0x4e77a0,0x4e78d0,,,1

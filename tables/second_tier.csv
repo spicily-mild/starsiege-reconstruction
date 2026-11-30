@@ -68,7 +68,6 @@ addr,size,source,file,symbol
 0x44f98c,22,twin,job11,J11Q44f98c::processQuery
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x45bc90,19,twin,job08,DustManager_g::onRemove
-0x45c4d8,20,twin,job08,SimIdGenerator_g::reset
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup
 0x4add14,56,twin,left1,DropPod::~DropPod
 0x4aed78,58,recon,fearPlugin,@ESBasePlugin@$bctr$qqrv
@@ -114,7 +113,6 @@ addr,size,source,file,symbol
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
 0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
-0x529684,302,recon,simGuiHudDlgObjectives,@SimGui@HudDlgObjectives@$bctr$qqrv
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc

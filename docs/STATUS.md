@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 120th: S1 HudDlgObjectives closed (whole file, 7/7); DustManager p2 swapped (8 functions, replaces twin 45c3a8), ctor part waits (blockers.csv: onAdd functional, emit and render query one round only); item B rounds closed; 1043 files, 62.701%; ALL CHECKS PASSED.)**
+**State (2026-11-30, 121st: dust2: DustManager emit exact but its part p1c PARKED (relink fails with it: p_scane/p_rastdc data; cause open); render query: stop rule. gsl1: GuiServerList run 1, 2 parts swapped (6 functions); 1045 files, 62.754%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1042 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 11:37, 1043 swapped files): PASS, identical outside .reloc
-- from source: 1043 files: 1738273 B = 62.65% of game code, 238691 B = 56.99% of game data from source
-- status table: functions: functional 71, lib 701, matching 11102, unstarted 4172
-- status table: BYTES matching: 1739508 of 2774280 reconstructable (62.701%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1044 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 11:39, 1045 swapped files): PASS, identical outside .reloc
+- from source: 1045 files: 1739725 B = 62.71% of game code, 238691 B = 56.99% of game data from source
+- status table: functions: functional 71, lib 701, matching 11108, unstarted 4166
+- status table: BYTES matching: 1740960 of 2774280 reconstructable (62.754%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 41250 B; twins (same shape) 27 functions, 1518 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 152 functions, 40948 B; twins (same shape) 26 functions, 1498 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1:** DustManager emit 0x45bd48 + onSimRenderQueryImage 0x45bf88 (one round each so far; fresh agent, brief = dust1 report), then GuiServerList (`class_queue.py`); Vehicle orders 0x4abe9c is the nineteenth session's run: skip.
+B. **Next S1:** GuiServerList run 2 (fresh agent, brief = gsl1 report): onAdd 0x4e4f70, onRenderCell 0x4e5dfc; then removeAddress/clear/sort/compareServers as one part. Then `class_queue.py`. DustManager p1c parked (swaps.txt comment). Skip Vehicle orders 0x4abe9c.
 C. **`scripts/standin_sweep.py`:** 88 non-matching functions (53,396 B) still call a manager by a raw id or a GUESS<=0.2 stand-in (26 with 0x15: `Sfx::Manager::find/Play`, soundFX.h): try the header's inline where a run meets one.
 **Left open in the files of 2026-11-29** (stop-rule rows: blockers.csv; `recon/notes/reports/` datplugin2, comptype, ppsc_head): DatPlugin ctor 0x40fe24 waits (C30), 0x418c7c-0x41922c communals wait on consoleCallback/ctor. Header requests: comptype report; W-055, W-056, W-058; tank_p.h/herc_p.h unk388. PPSC: onTimeEvent 0x41a014, scope fn 61%, generated tail. HudChat addLine 0x524ef8 (functional) goes in only with onPreRender and the data block 0x6ded90 (simGuiHudChat_p1b). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
