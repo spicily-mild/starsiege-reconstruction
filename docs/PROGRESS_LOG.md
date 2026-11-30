@@ -5938,3 +5938,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Stand-ins gPlayingDebrief / gShellState were unresolved in the relink: gSaveGame.flag16f0 and gSaveGame.campaign +0x30 (placeholder_names.csv).
   onTimeEvent 0x41a014: five more spellings, none moved it (stop rule). 1038 files, 62.409%; check_state --full ALL CHECKS PASSED.
 - Lesson for the other "manager in a callee-saved register" DIFFs (vehicle_m5, blockers.csv): try an inline finder with the manager as its parameter.
+
+## 2026-11-30 (115th): blocker row 15 (vehicle_m5 manager reloads) solved
+- Table lint: placeholder_names.csv rows 239/240 "(this commit)" -> recon b23f5b9, CRLF removed; workarounds.csv rewritten LF only.
+- Row 15 was source spelling, not compiler state (quirk C98): setPowered 0x46881c through the Tribes `Sfx::Manager::Play(manager, id)`; setCloaked 0x468690
+  and onGroupAdd 0x46a654 with `manager == SimGame::get()->getManager(SimGame::SERVER)` (manager on the left; setCloaked also a `bool cur` local for the flag
+  compare); onRemove 0x46a4fc with `Sfx::Manager::find(manager)` and no local; sub_4693b8 with the file-static `findPM(manager)` (as actionCoordinator.cpp) and
+  `SimObjectTransformEvent ev; ev.tmat = getTransform();`. vehicle_m5: 16 of 24 exact (was 12). Spellings: recon/notes/variants/vehicle_m5_*.txt.
+- Swapped vehicle_m5e (0x468690-0x4688fc) and vehicle_m5f (0x4693b8-0x469530). m5f first failed: Unresolved external sub_488e48 / sub_489610, which lie in the
+  swapped esNavMarker_p3.cpp as ESNavMarker::setEnabled and ESNavMarkerEvent::post: m5f calls them by those names (`&rep->id` for the int* managerId);
+  esNavMarker_p.h's stand-ins Vehicle/HudManager are skipped by include guard (W-058). 1040 files, 62.445%; check_state --full ALL CHECKS PASSED.
+- Left: onDeleteNotify 0x46a71c (event ctor zeroing registers, double bool test); onRemove + onGroupAdd exact, not yet cut (data 0x6c5c82-0x6c5cb8).

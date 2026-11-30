@@ -1960,8 +1960,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x467dc8,,class:Vehicle+VehicleCollisionImage,304,matching,100.0,0,,integration-relink,0
 0x467ef8,Vehicle::recalcMass,class:Vehicle+VehicleCollisionImage,384,matching,100.0,0,,integration-relink,0
 0x468078,,class:Vehicle+VehicleCollisionImage,1560,unstarted,,0,,,0
-0x468690,,class:Vehicle+VehicleCollisionImage,396,unstarted,,0,,,0
-0x46881c,Vehicle::setPowered,class:Vehicle+VehicleCollisionImage,224,unstarted,,0,,,0
+0x468690,,class:Vehicle+VehicleCollisionImage,396,matching,100.0,0,,integration-relink,0
+0x46881c,Vehicle::setPowered,class:Vehicle+VehicleCollisionImage,224,matching,100.0,0,,integration-relink,0
 0x4688fc,,class:Vehicle+VehicleCollisionImage,84,unstarted,,0,,,0
 0x468950,Vehicle::buildDamageLookup,class:Vehicle+VehicleCollisionImage,1236,unstarted,,0,,,0
 0x468e24,Vehicle::vfunc_58,class:Vehicle+VehicleCollisionImage,84,unstarted,,0,,,0
@@ -1973,7 +1973,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x469174,,class:Vehicle+VehicleCollisionImage,316,unstarted,,0,,,0
 0x4692b0,,class:Vehicle+VehicleCollisionImage,44,unstarted,,0,,,0
 0x4692dc,,class:Vehicle+VehicleCollisionImage,220,unstarted,,0,,,0
-0x4693b8,,class:Vehicle+VehicleCollisionImage,376,unstarted,,0,,,0
+0x4693b8,,class:Vehicle+VehicleCollisionImage,376,matching,100.0,0,,integration-relink,0
 0x469530,,class:Vehicle+VehicleCollisionImage,48,matching,100.0,0,,integration-relink,0
 0x469560,,class:Vehicle+VehicleCollisionImage,80,matching,100.0,0,,integration-relink,0
 0x4695b0,,class:Vehicle+VehicleCollisionImage,140,matching,100.0,0,,integration-relink,0
