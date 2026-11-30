@@ -508,7 +508,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x41a39c,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,168,matching,100.0,0,,integration-relink,0
 0x41a444,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,84,matching,100.0,0,,integration-relink,0
 0x41a498,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,68,unstarted,,0,,,0
-0x41a4dc,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,468,unstarted,,0,,,0
+0x41a4dc,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,468,matching,100.0,0,,integration-relink,0
 0x41a6b0,PlayerPacketStreamClient::Net::PacketStreamClient_vfunc_29,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,128,matching,100.0,0,,integration-relink,0
 0x41a730,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,304,matching,100.0,0,,integration-relink,0
 0x41a860,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,276,matching,100.0,0,,integration-relink,0

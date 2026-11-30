@@ -5963,3 +5963,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   register variable; row now 3 rounds + permuter) and vehicle_m5 onDeleteNotify 0x46a71c (13 spellings in two rounds; the inline SimEvent
   zeroing registers, same as blockers row 14; stop rule). Notes: recon/notes/variants/*_c98.txt. C98 helps where retail RELOADS a member;
   it did not help where retail picks a different register for a temporary.
+- 2026-11-29 (117th): playerPacketStream_p3b swapped (0x41a4dc-0x41a6b0, beginRecording, literals 0x6b73d5 mid-dword): 1042 files,
+  62.481%, check_state --full ALL CHECKS PASSED. The fix, quirk C99: `SimObject *mgr = manager;` (the base type postEvent is called
+  through) keeps the manager in a stack slot as retail does; a `SimManager *` local took ebp (94.2%). The caller esCSDelegate now uses
+  the real class (stand-in PlayerPSC/sub_41a4dc replaced: placeholder_names.csv). sub_41a498: v passed straight through 93.3% -> 96.6%,
+  then 15 spellings did not move the esi copy of v (stop rule, blockers.csv). Variants: recon/notes/variants/*_2026-11-29.txt.

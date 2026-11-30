@@ -61,6 +61,7 @@ recon/program/code/playerPacketStream_p2.cpp,playerPacketStream_p2.obj,0x419e04,
 recon/program/code/playerPacketStream_p2b.cpp,playerPacketStream_p2b.obj,0x419e0c,0x41a014,0x6b7354,0x6b739c,1
 recon/program/code/playerPacketStream_p2c.cpp,playerPacketStream_p2c.obj,0x41a064,0x41a444,0x6b739c,0x6b73d4,1
 recon/program/code/playerPacketStream_p3.cpp,playerPacketStream_p3.obj,0x41a444,0x41a498,,,1
+recon/program/code/playerPacketStream_p3b.cpp,playerPacketStream_p3b.obj,0x41a4dc,0x41a6b0,0x6b73d4,0x6b7414,1
 recon/program/code/playerPacketStream_p4.cpp,playerPacketStream_p4.obj,0x41a6b0,0x41a860,,,1
 recon/program/code/playerPacketStream_p6.cpp,playerPacketStream_p6.obj,0x41a860,0x41ab00,0x6b7414,0x6b7460,1
 recon/program/code/playerPacketStream_p5.cpp,playerPacketStream_p5.obj,0x41ab00,0x41ab38,,,1

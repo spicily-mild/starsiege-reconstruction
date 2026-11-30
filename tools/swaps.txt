@@ -504,6 +504,7 @@ recon/program/code/playerPacketStream_p2.cpp 419e04
 recon/program/code/playerPacketStream_p2b.cpp 419e0c 6b7354
 recon/program/code/playerPacketStream_p2c.cpp 41a064 6b739c
 recon/program/code/playerPacketStream_p3.cpp 41a444
+recon/program/code/playerPacketStream_p3b.cpp 41a4dc 6b73d5
 recon/program/code/playerPacketStream_p4.cpp 41a6b0
 recon/program/code/playerPacketStream_p5.cpp 41ab00
 recon/program/code/playerPacketStream_p6.cpp 41a860 6b7414
