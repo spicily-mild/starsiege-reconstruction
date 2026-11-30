@@ -136,3 +136,4 @@ cloak_p1/cloak_p2 (object at Vehicle +0x3ac) + engine_p1 (object at Vehicle +0x3
 DatPlugin,0x40fe24-0x41922c,"1 (62 requests, 6.8M read, 41k out)",3,2,1,0,0,52,recon/notes/reports/datplugin_2026-11-29.md
 DatPlugin,0x4188d4-0x418c7c,2,2,2,0,0,0,14,recon/notes/reports/datplugin2_2026-11-29.md
 compType (component-type file),0x419204-0x4193d0,"1 (72 requests, 8.8M read, 46k out)",6,4,0,2,0,0,recon/notes/reports/comptype_2026-11-29.md
+teamHost (team/hostility file),0x4193d0-0x419840,"1 (47 requests, 4.7M read, 36k out)",16,14,1,0,1,0,recon/notes/reports/teamhost_2026-11-29.md

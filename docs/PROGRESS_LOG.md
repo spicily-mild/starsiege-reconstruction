@@ -5918,3 +5918,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (MountPoint/HardPoint/Component/ConfigurationDefinition)
 - comptype 2026-11-29: file 0x419204-0x4193d0 (4 functions exact, 2 functional); list 0x71e064 holds MountableDefinition; the brief range
   0x41922c-0x419840 is two files (second 0x4193d0-0x419840 not worked)
+- teamhost 2026-11-29: team/hostility file 0x4193d0-0x419840: 16 functions, 15 exact, part 1 (14 fn) swapped; part 3 exact but breaks the relink (-176
+  B at 0x4199e4); inspectReadTeam 72% (no separate val local)

@@ -2510,3 +2510,4 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x4193d0,recon_reported,0.8,team/hostility file opens after compType's static pair 0x4193c0; flag 0x6b72e0 and 5-pair aggregate 0x6b72e4 open its _DATA; getTeamName (guess 0.4)
