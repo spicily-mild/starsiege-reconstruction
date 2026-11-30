@@ -178,6 +178,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
 - `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour first read in the 1.004 exe, now checked against retail 1.000).
 - `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe [venv]
+- `standin_sweep.py`: Sweep: the not-yet-exact functions of recon/ that still call a manager by a RAW object id or through a low-confidence stand-in.
 - `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
 - `startup_anchors.py`: Startup-table anchors. [venv]
 - `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret). [venv]
@@ -185,6 +186,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `status_update.py`: Rewrite the figures block of docs/STATUS.md from the tools' own output, so no number is retyped.
 - `swap_bisect.py`: Which new swap breaks the relink? Relinks the COMMITTED swap list plus chosen new files, about about 15 s per try (no compile, no stage 1-3).
 - `swap_coverage.py`: Bytes of game code/data that come from source in the last integration relink (work/m4/all.log, written by tools/check_state --full).
+- `swap_preflight.py`: Preflight for ONE new tools/swaps.txt line before the list is edited (strict compare with registers, owner by address, data placement, unresolved externals) in 4 s instead of a failed check_state run; `--at ADDR` says which swappe
 - `swap_shift.py`: After a failed integration relink
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
 - `swarm_cost.py`: What each agent of a workflow run cost and what it brought in
@@ -258,6 +260,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `shape_anim_scan.py`: Scan the StaticShape records of .mis files for their SimTSShape animation slots (lab R-046 / FxStatic, 2026-11-25).
 - `source_check.py`: Probe: is a stuck function's SOURCE right? Compile the recon file with the second compiler (bcc32 5.3, C++Builder 3) and look for each function in the pre-release builds that compiler made.
 - `starts_heuristic_eval.py`: Precision/recall of blockmap's `MORE STARTS?` heuristic (ret + nop padding + dword boundary + no jump across) against the ground truth of scripts/missing_starts.py (--csv file). [venv]
+- `swap_preflight_gate.py`: Gate for scripts/swap_preflight.py (2026-11-30)
 - `t1_partial_rows.py`: T1 check: status rows that lie partly in swapped code (WORK_PACKAGES T1 gate
 - `template_order.py`: Probe: in what order does BCC32 5.02 emit template member-function instances (communals) in a TU? Generates small TUs that use Vector<A>, Vector<B>, Vector<C>, Vector<D*> in different ways (member declaration order, constructor or
 - `tool_flags_sweep.py`: Probe: with which compiler options was a Dynamix tool binary built? Compiles one recon file once per flag set and counts how many of its functions are found whole in each tool binary (tool_compare.py does both steps; the binaries 

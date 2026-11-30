@@ -7,6 +7,9 @@ usage (repo root):
   -m   message for this repo; -r for recon/ (default: the same as -m)
   -t   a trailer line appended to both messages after a blank line (repeat it; the session's attribution lines)
   --dry  run the checks, print what would be committed, commit nothing
+  --check  first run tools/check_full HERE, in the foreground (about 3 minutes: give the Bash call timeout 600000), then go on only if
+         it passed. One command for "check, figures, lint, commit both, back up" (2026-11-30: the session before waited for a
+         background check with a sleep loop, committed by hand and guessed the backup script's folder).
 
 Stops before committing when:
   - work/check_full.log does not end in ALL CHECKS PASSED, or tools/swaps.txt is newer than that log (a swap added after the gate;
@@ -34,7 +37,7 @@ def die(msg):
 
 def main(argv):
     main_msg = recon_msg = None
-    trailers, dry, gate = [], False, True
+    trailers, dry, gate, check = [], False, True, False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -46,6 +49,7 @@ def main(argv):
             i += 2; continue
         if a == '--dry': dry = True
         elif a == '--no-gate-check': gate = False
+        elif a == '--check': check = True
         else: sys.exit(__doc__)
         i += 1
     if not main_msg:
@@ -53,6 +57,13 @@ def main(argv):
     recon_msg = recon_msg or main_msg
     tail = ('\n\n' + '\n'.join(trailers)) if trailers else ''
 
+    if check:
+        print('check        tools/check_full in the foreground ...', flush=True)
+        c = run(['tools/check_full'], timeout=2400)
+        for l in (c.stdout + c.stderr).strip().splitlines()[-5:]:
+            print('check        ' + l[:200])
+        if c.returncode:
+            die('the full check failed (nothing committed): python3 -I scripts/relink_triage.py')
     log = os.path.join(ROOT, 'work/check_full.log')
     if gate:
         if not os.path.exists(log):
@@ -70,7 +81,7 @@ def main(argv):
     if p.returncode:
         die('status_update.py failed:\n' + (p.stdout + p.stderr)[-800:])
 
-    p = run([sys.executable, '-I', 'scripts/table_lint.py'])
+    p = run([sys.executable, '-I', 'scripts/table_lint.py', '--fix'])
     out = (p.stdout + p.stderr).strip().splitlines()
     print('table lint   ' + (out[-1] if out else 'no output'))
     if p.returncode or (out and ' 0 bad' not in out[-1]):

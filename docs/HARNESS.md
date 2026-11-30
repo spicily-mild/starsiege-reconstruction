@@ -586,3 +586,45 @@ Usage and each gate's score are in the docstrings; what each is for:
 ## 80th session (2026-11-27)
 - `scripts/record_run.py`: a records key written without its colon (`class_run` instead of `class_run:`) is now taken with a note
   instead of refused (three of five reports of wave 2026-11-27d had it). Gate re-run: record_run_gate.py 3 of 3.
+
+## Tool changes of 2026-11-30 (review of the 118th session)
+What went wrong on 2026-11-29 (hudChat addLine 0x524ef8) and what each change does about it; gates in the docstrings.
+- **`try_func.py` verdict words.** The strict compare (no flag) decides. With `-s` / `-S` a match prints `SLOTS-ONLY` / `REGISTERS-ONLY`
+  with the strict figure (exit 3: record `functional`, do not swap), never `SAME-SHAPE`; a DIFF line under a flag gives both figures
+  (`DIFF 99.6% under -S (lenient); strict 94.5%`). The twin tools call it without a flag and are unchanged.
+- **`table_lint.py --fix`** rewrites a table with mixed line ends as LF (read back from disk) and reports it as fixed, not bad.
+  `tools/check_state` and `commit_both.py` pass `--fix`. A lint failure that is left (field count, "(this commit)") stops a `--full` or
+  `--m4` run BEFORE the relink with `LINT FAIL:` lines (0.3 s); it used to be reported after the relink and cost a second whole run.
+- **`commit_both.py --check`** runs `tools/check_full` in the foreground first (Bash timeout 600000), then figures, lint, the STATUS
+  size rule, both commits and the backup: one command after a result, no background check to wait for.
+- **`session_start.py --quick`** for a "Continue" within 6 hours of a full form: 23 lines instead of 79 (2,314 B instead of 8,716 B).
+  It names what it leaves out and refuses when no full form is recorded (`work/session_start.stamp`). Both forms print
+  `== full check: NOT needed / NEEDED` (the last check passed and no recon source or swaps line is newer than its log) and name
+  untracked files in recon/ (an agent that outlived a `/clear`).
+- **`standin_sweep.py`** lists the non-matching functions that still call a manager by a raw object id or through a GUESS<=0.2
+  stand-in, ranked by bytes, with the inline finders our headers hold. A hint list: strict `try_func.py` says whether a change helped.
+- **`swap_preflight.py`** (toolchain agent): the checks on a partial file before a line goes into `tools/swaps.txt`; see its section.
+
+## Swap preflight (`scripts/swap_preflight.py`, 2026-11-30, toolchain agent)
+Run it on a (partial) file BEFORE its line goes into `tools/swaps.txt`: `python3 -I scripts/swap_preflight.py SRC TEXT_ADDR [DATA_ADDR]`
+(the fields of the line; 4 s, against about 3 minutes for a `tools/check_state --full` that fails). It compiles SRC into
+`work/preflight/<stem>/` and writes nothing else. First line `PREFLIGHT PASS` or `PREFLIGHT FAIL (n reasons)`, then four blocks:
+- **1 strict**: every public function against the retail bytes at its address, fixup bytes masked (what the relink compares). A function
+  that differs gets funcdiff's similarity and the kind of difference; `REGISTERS ONLY` means: record it as `functional`, the swap cannot
+  work (a `try_func.py -S` verdict does not see this). The object's `_DATA` bytes are compared the same way.
+- **2 owner**: the active swaps lines whose text, data or BSS range overlaps the object's, by ADDRESS (ranges from the last placement
+  check, `work/m4/prep.log`). A part's name does not say whose code it holds: `simGuiHudIntDamage_p1.cpp` holds HudChat's onPreRender.
+  The same question alone: `python3 -I scripts/swap_preflight.py --at 0xADDR[-0xEND]` (instant, no venv).
+- **3 place**: `delink_retail.py --swap OBJ ... --prep-only` on the object alone (1.5 s): quirk O3 / O3b, two-piece and mid-dword `_DATA`.
+  When a line without `_DATA` fails with `not a multiple of 4`, it tries the address the fixups imply (and that address plus the
+  leading header literals, O3b) and prints the line the placement pass accepts.
+- **4 extern**: each external by the retail address of its fixup sites. Inside ANOTHER swapped file the name must be a public of that
+  file's object (else ILINK32: `Unresolved external`; the name the owner has there is printed, demangled); in library code it must be
+  the name of the last relink's map (`probes/lib_extern_check.py`'s rule).
+
+Gate (`scripts/probes/swap_preflight_gate.py`, 2.5 minutes; round 1 of 2): the four failed runs of the hudChat addLine swap of 2026-11-29
+are each named (G1 placement + registers only, G2 owner IntDamage_p1 text and data, G3 unresolved `SimGui::teamIndex`, G4 `--at`);
+25 swapped lines run as if new: 25 PASS, 0 false FAIL. Not checked, so a PASS is a hint and the relink the proof: the bytes of kept
+communals, names OTHER swapped files use for addresses inside the new object, link order and communal ownership over the whole list
+(traps 17-18), externals referenced only from communals, import thunks and library data. Ranges are as old as `prep.log`: lines newer
+than it count with their start address only (the tool says how many).

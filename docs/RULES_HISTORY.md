@@ -1,0 +1,159 @@
+# Rules: the long form and its history
+
+This is `CLAUDE.md` word for word as it stood on 2026-11-30 (17,427 bytes), before it was shortened to its operative rules
+(review of the 118th session: the fixed start of every session was 53.5k tokens, read again on every request). Nothing was
+removed from the rules; this file keeps the reasons, dates, measurements and the owner's full words. When `CLAUDE.md` gains or
+changes a rule, the long form with its date and reason goes here, under the same heading.
+
+---
+
+# Starsiege reconstruction project
+
+Reverse engineering of *Starsiege* (Dynamix, 1999; Borland C++ 5.0x, Win32). The long-term goal is
+C++ that compiles with the original toolchain to a **byte-identical** retail exe
+(`docs/MATCHING_BUILD_PLAN.md`). The owner's wider goal: get as close as possible to the original
+source, to preserve the developers' work. Prefer work that recovers developer intent and names.
+
+Start a session by reading only `docs/STATUS.md` (short: last result, the figures, and the "Next" list, which is the only
+order of work) and doing its "Session start" line: ONE run of `scripts/session_start.py` into a log that is read whole (not a
+second run in another form: the double run was 16% of a session's tool output, 2026-11-28). Then open `docs/WORK_PACKAGES.md` for the package you are about
+to work (§3: its gate and stop rule; §1: how every package is worked; §4a: the cheap list). Open other docs only for the section the task needs: `docs/MATCHING_BUILD_PLAN.md` (the plan,
+§0a first), `docs/HANDOFF_MATCHING.md` §6 (how a file is done) and §8 (traps), `docs/HANDOFF.md` §3 (rebuild
+steps) and §5 (cheat sheet). `docs/COLLABORATION.md` (working with the three other projects, scripting, archive and lab: who is asked what, places, protocol, tools, skills; reasons and history in `docs/THREE_PROJECTS.md`). `docs/PRESERVATION_PLAN.md` (the owner's goals for the three projects, the plan for the token budget). `docs/README_Starsiege_Tribes_matching.md` (64 KB) is a reference: search
+it, don't read it whole. Project skills (`.claude/skills/`): `backport` (port a Tribes file, diagnose a
+failed relink), `starsiege-only` (a class or file with no Tribes source: queue, brief, file bounds, partial swaps, twins), `evidence-intake` (a new build or archive), `handoff` (end of a session), `inbox-intake` (new files in `C:\starsiege_inbox`, the exchange with the three other projects: `docs/COLLABORATION.md`), `verified-copy` (any copy, move or backup that matters; a file reported as changed), `parallel-run` (a time-boxed multi-agent run: workflow `starsiege-timebox`, wrap-up with `scripts/parallel_wrap.py`). The account skills `starsiege-cs-scripting`, `starsiege-data-scripts` and `starsiege-re-workflow` belong to the scripting project (older snapshots, 1.004 addresses): do not use `starsiege-re-workflow` for this repo.
+
+## Keeping token use down
+- **The context is the cost (measured 2026-11-23, `scripts/session_review.py`):** every request reads the whole conversation again;
+  the five long sessions before this rule ran to 260k-540k tokens of context, reading it again was 61% to 81% of their cost, and a
+  `/clear` at each 150k would have saved 26% to 54% of that. `status_update.py` prints
+  the context after each result: over 150k, tell the owner that a `/clear` pays now (STATUS is the memory). A self-contained job of
+  more than about 30 requests goes to ONE agent with a fresh context. An agent's context costs the same way (2026-11-28: one
+  headers agent ran 95 requests to 198k, and the two agents of that session cost 1.9 times the lead): a brief holds ONE
+  deliverable and tells the agent to stop and report at about 50 requests or 120k of context (`session_review.py --agents`
+  prints its line); a job with two separable halves is two briefs, one after the other. A two-minute check runs in the foreground unless there is
+  real work meanwhile; never end a turn only to wait (`docs/WORK_PACKAGES.md` §1.7).
+- Never read big files whole (`tables/*.csv`, `work/*.asm`, `data/ghidra_export`). Query them
+  with a short `python3 -I` filter, `scripts/func_summary.py` or `scripts/gfn.py <dir> 0xADDR`.
+- Long-running or noisy commands write to a log file; show only the summary (`| tail -20`).
+- When a sweep or experiment repeats, write a script that runs all of it and prints one table,
+  instead of many separate tool calls. Every existing tool has one line in `docs/TOOL_INDEX.md` (generated: `grep -i WORD` it before
+  writing a new one; details by named section in `docs/HARNESS.md`). New tools go there, not into this list. The most used: `scripts/next_targets.py` (which file
+  next), `vtable_check.py`, `funcdiff.py -s/--slots`, `xref.py`, `objdis.py`, `status_update.py`, `port_file.py --apply`, `swap_bisect.py`,
+  `relink_triage.py`, `obj_data.py`, `retdis.py`/`retdata.py` (raw retail code/data), `blockmap.py` (strings and callees per function of a range),
+  `variant_sim.py`, `parallel_wrap.py`, `retail_tables.py`, `class_history.py`, `find_in_retail.py` (where a function really is),
+  `absent_check.py` (strings not in the 1.000 exe), `sources.py` (all our sources side by side for a name: the first step of a decision), `class_layout.py`, `offset_pairs.py`; experiment harnesses in `scripts/probes/`.
+- At the end of a task, update `docs/STATUS.md` in a few lines so the next session needn't re-read.
+
+## Rules (set by the owner; keep them)
+- **Never call anything "recovered source".** Everything here is a reconstruction (names,
+  structure, behaviour, or newly written C++ that compiles to the same bytes). Non-`verified` names
+  are guesses with a confidence number. A guessed name needs no owner answer (owner, 2026-11-18): mark it as a guess in the
+  recon comment, `tables/differences_1999.csv` (names column) and `docs/PROGRESS_LOG.md`, and carry on.
+- **Tribes is the main reference for developer intent** (owner, 2026-11-18): Tribes and Starsiege were developed at the
+  same time on the shared engine, and some Starsiege-only files were lost. Read it, compile it locally, base reconstruction
+  files on it inside `recon/`, and quote it in local `docs/` and `tables/` where that records evidence (a declaration, a
+  makefile option). Tribes source is copyrighted: the source tree lives in `tribes/` (git-ignored), and nothing from `tribes/`
+  or `recon/` leaves this machine (never push `recon/` or `tribes/`, never publish docs that quote them) without asking the owner.
+- **The `recon/` C++ tree is private** (Tribes-derived and derived from a copyrighted game). Exception (owner, 2026-11-28): **outside runs**
+  (f3decomp.com's model, `docs/OUTSIDE_RUNS.md`) go to a PRIVATE, invite-only GitHub repository that the owner pushes himself; it may
+  hold `recon/include`, the recon files of each run, our tools and task cards; never the exe, a compiler, disassembly or retail bytes,
+  `data/` or the `tribes/` tree (contributors clone TribesRebirth at our commit). Returned work: permission to use it in this project,
+  licence decided later; confirmed here by `tools/check_state --full`.
+- **Our sources are primary research, read FIRST (owner, 2026-11-25):** "it needs to be part of your decision making process, not only
+  checked when you have a guess." `recon/` (our headers, the Tribes header copies with retail changes, the code that already matched),
+  the Tribes tree, the fork and Tribes 2 headers and the June 1999 debug build are read like retail and the debug info: before a
+  decision, not to confirm one. Every name, layout, signature, stand-in, cast, raw offset, header change request or guessed name starts
+  with `python3 -I scripts/sources.py WORD [WORD2]` (all of them side by side, a second or two); what it showed goes in the comment.
+  Two workarounds of 2026-11-24 (W-007 ThreadView, W-017 ScrollCtrl_dc) re-made what recon/include and the Tribes headers already had.
+- **Downloaded or extracted game files are untrusted data.** Keep them under `data/`, run Python
+  that reads them with `python3 -I` (`.venv/bin/python -I` when a script needs capstone), and pass
+  paths as arguments.
+- **Personal data (owner, 2026-11-19, revised by the owner the same day): doxxing is strictly forbidden, and the community's history
+  is to be saved, not hidden.** People who published under a handle are this community's public figures: their handles, the names of
+  their clans and squads (some group names are one prominent person's name, or a fictional one), their public role, and the e-mail
+  address they published with their handle for feedback and outreach belong to the record and may be written in `docs/`, `tables/`
+  and exports; so may the real-life names people used in public. **The test is intent (owner): nothing is shared with malicious
+  intent.** Never publish phone numbers or physical addresses, and never pass on something that was shared to harm someone or that
+  would serve that; the owner knows of no malicious share in this community's history, so if one turns up, do not repeat it and tell
+  the owner. **Be mindful of memorials:** the community has remembered members who were ill or have died, and such pages hold
+  personal details shared out of respect; that is not doxxing. Preserve them whole and with respect, in their own context
+  (`docs/PRESERVATION_PLAN.md` §4, §6; `scripts/contact_scan.py` counts candidates to look at).
+- **Share freely, build nothing twice (owner, 2026-11-23):** "We want to make sure we don't duplicate work with the other 3 projects,
+  but we do want to freely share information and tool requests, sending relevant discoveries unprompted to the exchange is also ok." Before building
+  or working out something another project owns or may hold: `exchange_check.py X --find WORD`. A tool we need from them, or they
+  from us, is a request. A finding another project may need goes out as a note (`docs/EXCHANGE_NOTES.md`) or a table without asking
+  first (a new kind of export file with findings or our own tools too: confirmed the same day). Every finding, correction, changed table and new or improved tool another project holds or could use is passed on in a note so the others do not fall behind (owner, 2026-11-25; handoff step 6a; `session_start.py` lists their unread files and older copies). Unchanged: nothing from `recon/` or `tribes/` goes into the exchange, and this project sets no rules for the others.
+- Durable findings go in `docs/` and `tables/`; keep `docs/STATUS.md` current (status, next steps). `docs/HANDOFF.md` is reference
+  only (§3 rebuild steps, §5 cheat sheet) and is no longer kept current (owner, 2026-11-20).
+- **One order of work (owner, 2026-11-20):** the order of work lives only in the "Next" list of `docs/STATUS.md`. Other documents
+  (`WORK_PACKAGES.md`, the plans, the session prompt) explain, and give gates and stop rules; they never hold a second order.
+- **Nothing that cost tokens lives only in `work/` (owner, 2026-11-20):** `work/` is git-ignored and in no backup. Job files, results
+  logs and recipes go to `recon/` (private) or to `docs/`/`tables/` before the session ends.
+- **Tools have a gate and a stop rule too (owner, 2026-11-20):** a new analysis tool is scored against the swapped files (or another
+  known truth) before anything relies on it, the score goes in its docstring, and it gets two rounds at most. A tool that misses its
+  gate is kept with its measurement (e.g. `scripts/file_bounds.py`: a hint, not the file).
+- **Cheapest model that works (owner, 2026-11-19; written here 2026-11-20):** repetitive work (twin jobs, per-function matching,
+  table checks) goes to the cheapest agent model that passed a pilot on that kind of work, ONE agent at a time, no swarm; every
+  claim of an agent is re-checked with the tools before it is committed. Multi-agent runs only on the owner's opt-in.
+- **Budget (owner, 2026-11-20; session counter removed by the owner the same day):** tokens, not time, are the limit. There is no
+  session count; the end state (`WORK_PACKAGES.md` Z1) starts when the owner says so.
+- **How to work (owner, 2026-11-18):** small chunks (one result, `tools/check_state --full`, commit both repos, then the
+  next); high-value targets first (`scripts/next_targets.py`); a class layout is decided from retail evidence, with the
+  evidence in a comment, and needs no owner answer. A 1999 difference also gets a row in `tables/differences_1999.csv`.
+- **Cheap work (owner, 2026-11-18):** high-value targets are the default, but when the owner asks for cheap or low-token work,
+  take items from `docs/WORK_PACKAGES.md` §4a (cheap work list) instead, and keep each one small; add new cheap items there.
+  Exception (owner, 2026-11-19): a cheap item marked **blocker** or **multiplier** in §4a (it stops or misleads value work, or
+  makes every package cheaper) is done as soon as the value work needs it, without waiting to be asked; mark new ones when found.
+- **After the reconstruction (owner, 2026-11-22):** "we will want to make improvements to the binary to make it run better, more
+  efficiently, or with less bugs after our reconstruction is complete." Until then such things are only collected: a bug, a community
+  fix, a limit or a slow path met on the way gets a line in `docs/AFTER_RECONSTRUCTION.md` (the community `mem.dll` patch sites by
+  retail function: `tables/memstar_sites_retail.csv`), and the work carries on. No fix goes into `recon/` now: it would make the exe
+  differ from retail 1.000.
+- **Compilers may be run (owner, 2026-11-22):** "You can run whatever compilers you keed as needed, ask for any compiler you dont
+  have if you ever need another". A compiler or build tool (a Borland release, TASM, a linker) may be downloaded and run under Wine
+  without asking again; it is installed beside `C:\BC5`, never over it, and its source and hash go in `docs/TOOLCHAIN.md`. Every
+  other downloaded program stays untrusted data that is never run.
+- Never run the code-only exe (`work/bin/*.codeonly.exe`); it is for analysis only.
+
+## Layout
+```
+docs/       findings and formats (markdown)          tables/  CSV results
+scripts/    Python analysis tools (stdlib only)      scripts/pc_windows/  old Windows batch helpers
+tools/      bcc32/ilink32/tasm32/tlink32 wrappers for Wine, setup   recon/   private C++ reconstruction (own git repo)
+data/       builds, recordings, archives (git-ignored; see docs/LINUX_SETUP.md)
+tribes/     TribesRebirth clone @ 1105fd0890c19c13f816b91e51b9cf0658ffc63c (git-ignored)
+work/       bin/ out/ and listings, regenerated by the pipeline (git-ignored, NOT backed up: keep nothing here that cost tokens)
+ghidra/     Ghidra 12.2, projects proj_retail (1.000, use this) and proj (1.004, reference); exports in data/ghidra_export*, read with scripts/gfn.py
+```
+Scripts expect to run from `work/` with `bin/` and `out/` beside them (see `docs/HANDOFF.md` §3).
+
+## Toolchain
+- Target exe: `data/builds/Starsiege_1000_retail.exe` (unmodified CD build). **Retail 1.000 is the only target**
+  (owner, 2026-11-18). Every other build (1.003, 1.004, the Action Pack exe, demos, pre-releases, tools) is reference only:
+  use it for names and evidence, never as something to match. New tools default to retail addresses.
+- **Terms:** "retail 1.000" is what the target exe shows; that is the evidence for every difference we record. Do not write "1999"
+  for it: 1.003, 1.004 and the Aug 1999 Action Pack build are 1999 too and some already differ. `tables/differences_1999.csv`
+  (name kept) column `retail_1000` is what 1.000 shows, `tribes` the Tribes form, `in_1004` whether the unpatched 1.004 still shows
+  the 1.000 form (`scripts/diff_1004.py`; evidence only, 1.004 work paused until 1.000 is complete), `history` the class size per build (`scripts/class_history.py`; retail is not always
+  between the pre-releases and 1.004: ScrollCtrl and Control lost and regained members around it). "The 1999 file/scripts" means the original Starsiege source or data, which is fine. "Absent in 1.000" = a function or command whose
+  strings are not in the retail 1.000 exe (`scripts/absent_check.py`); it is removed from the recon copy with a `// retail 1.000:` note.
+- Compiler: Borland C++ 5.02 under Wine via `tools/bcc32`; assembler **TASM32 5.2** via `tools/tasm32` (byte-identical for 26
+  Tribes `.asm` segments, `docs/TOOLCHAIN.md`); linker **ILINK32** via `tools/ilink32` (calibrated:
+  `docs/TOOLCHAIN.md`; the plan's TLINK32 assumption was wrong, see there).
+- Disassembly: `objdump -d -M intel`; decompilation: `data/ghidra_export_retail` (retail 1.000 addresses, made by
+  `tools/ghidra_export`, read with `scripts/gfn.py`); `data/ghidra_export` is the older export with 1.004 addresses.
+- Borland `__fastcall`: args in eax, edx, ecx. Cheat sheet: `docs/HANDOFF.md` §5.
+
+## Working with agent teams
+Teammates each own a separate set of files (one TU, one tool, or one doc). Only the `headers`
+owner edits shared headers in `recon/include/`; others send it change requests. A file is done when
+it is in `tools/swaps.txt` and `tools/check_state --full` prints `ALL CHECKS PASSED` (the relinked
+exe is identical outside `.reloc`), not when the code compiles or a per-function diff says EXACT.
+**A Starsiege-only class (no Tribes file) is closed (owner, 2026-11-20)** when every function is exact, `functional` (the rule in
+`docs/WORK_PACKAGES.md` S1, list `tables/functional.csv`) or at its stop rule (two rounds of variants that do not move the first
+difference); do not hold a class open for its last stubborn functions. The headline still counts only what is in the relink; exact
+functions outside it are the second tier (`scripts/second_tier.py`), reported apart.
+Per-function figures come from `scripts/port_file.py` / `scripts/tu_report.py`; the headline figure
+from `tools/ssdiff status` (synced from the relink, `docs/HARNESS.md`); after a failed relink run
+`python3 -I scripts/relink_triage.py`. Report figures exactly.

@@ -14,9 +14,10 @@ tables for mixed endings (placeholder_names 20 CRLF / 161 LF, functional 56 / 13
 class_runs 1) and placeholder_names for 28 stand-in cells; after the repair of the same day it passes all 123."""
 import csv, glob, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = sys.argv[1:] or sorted(glob.glob(ROOT + '/tables/*.csv'))
+fix = '--fix' in sys.argv[1:]      # 2026-11-30: rewrite a table with mixed line ends as LF (read back from disk) instead of failing; check_state and commit_both pass it
+files = [a for a in sys.argv[1:] if a != '--fix'] or sorted(glob.glob(ROOT + '/tables/*.csv'))
 csv.field_size_limit(1 << 30)
-bad = 0
+bad = fixed = 0
 for p in files:
     try:
         with open(p, newline='', encoding='utf-8', errors='replace') as f:
@@ -26,7 +27,11 @@ for p in files:
     except csv.Error as e:
         print('%s: unreadable as CSV (%s)' % (os.path.relpath(p, ROOT), e)); bad += 1; continue
     raw = open(p, 'rb').read(); cr = raw.count(b'\r\n'); lf = raw.count(b'\n') - cr
-    if cr and lf:
+    if cr and lf and fix:
+        new = raw.replace(b'\r\n', b'\n'); open(p + '.lf', 'wb').write(new); os.replace(p + '.lf', p)
+        assert open(p, 'rb').read() == new, p + ': read-back differs'
+        fixed += 1; print('%s: %d CRLF line ends rewritten as LF (--fix)' % (os.path.relpath(p, ROOT), cr)); raw = new
+    elif cr and lf:
         bad += 1; print('%s: mixed line endings (%d CRLF, %d LF): a sed anchored on the line end misses rows; rewrite with LF only' % (os.path.relpath(p, ROOT), cr, lf))
     if b'(this commit)' in raw:
         bad += 1; print('%s: %d cells say "(this commit)": write the row AFTER the commit, with its hash' % (os.path.relpath(p, ROOT), raw.count(b'(this commit)')))
@@ -34,5 +39,5 @@ for p in files:
         bad += 1
         print('%s: %d rows with a field count other than the header\'s %d (lines %s%s)' % (
             os.path.relpath(p, ROOT), len(wrong), len(hdr), ', '.join('%d:%d' % w for w in wrong[:6]), ' ...' if len(wrong) > 6 else ''))
-print('table lint: %d tables, %d bad' % (len(files), bad))
+print('table lint: %d tables, %d bad' % (len(files), bad) + (', %d fixed (CRLF -> LF)' % fixed if fixed else ''))
 sys.exit(1 if bad else 0)

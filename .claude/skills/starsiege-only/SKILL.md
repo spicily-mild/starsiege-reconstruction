@@ -66,6 +66,8 @@ confidence until a string, a script or a patch note confirms it.
    recon comment, go on.** It still counts in the second tier if it is exact, and as `functional` (the rule in WORK_PACKAGES S1,
    `tables/functional.csv`) if only register choice, stack slots or order inside a block differ.
 7. **Integrate what matches.** Whole file exact: `port_file.py NAME --apply`, then `tools/check_state --full`. Otherwise cut
+   (before ANY line goes into `tools/swaps.txt`: `python3 -I scripts/swap_preflight.py SRC ADDR [DATA]`: strict compare of every
+   function, who owns the range already (by address, not by file name), data placement, unresolved externals; seconds, not a relink)
    partial files `<file>_pN.cpp` at function starts (`docs/HARNESS.md`, section "Partial files": a part's literals must end on a
    dword in retail; the part with the key virtual emits the vtable). When no cut is possible (GuiFancyList: literals end
    mid-dword and the vtables follow all literals), park the line with its reason (`python3 -I scripts/swaps.py park NAME "why"`).

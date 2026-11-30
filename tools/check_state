@@ -27,7 +27,13 @@ sh scripts/delink_test/build.sh >/dev/null 2>&1
 step "stage 2: delink a TU, relink, compare"   $PY scripts/delink_test/run_stage2.py
 step "match status (bytes matching)"           tools/ssdiff status
 fi
-step "tables well-formed (table_lint.py)"       python3 -I scripts/table_lint.py     # every mode: a shifted row breaks writers silently
+# every mode: a shifted row breaks writers silently. --fix rewrites CRLF rows a csv.writer appended (LF tables). A lint failure stops a
+# relink run HERE (seconds): on 2026-11-29 it was reported only after the 3-minute relink, and the whole check ran a second time for it.
+lint=$(python3 -I scripts/table_lint.py --fix 2>&1); lr=$?; printf '%-46s' "tables well-formed (table_lint.py)"; echo "$lint" | tail -1 | cut -c1-120
+if [ $lr -ne 0 ]; then rc=1
+  case "$1" in --full|--m4) echo "$lint" | grep -v '^table lint:' | sed 's/^/LINT FAIL: /' | cut -c1-220
+    echo "TABLE LINT FAILED: repair the table(s) and run again; the relink was NOT started"; echo "SOME CHECKS FAILED (see above)"; exit 1;; esac
+fi
 if [ "$1" = "--full" ]; then
   mkdir -p $M4
   $PY scripts/delink_retail.py > $RUNLOG 2>&1

@@ -8,7 +8,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
 
 ## 1. How to work (every package)
 1. **Start:** `tools/check_state --full > work/check_full.log 2>&1` in the background (about 2 min) and
-   `python3 -I scripts/session_start.py`. The check must end with `ALL CHECKS PASSED`, `PREP: 0 of N swaps fail` and
+   `python3 -I scripts/session_start.py`. (A "Continue" within 6 hours of that: `session_start.py --quick`, 23 lines, and the check only
+   when its "full check" line says NEEDED; 2026-11-30.) The check must end with `ALL CHECKS PASSED`, `PREP: 0 of N swaps fail` and
    `N recon files swapped in at once ... , 0 of them outside .reloc` (with the comma), N as in the STATUS figures block. If not:
    run it once more (this PC flips bits), then `python3 -I scripts/relink_triage.py`, report, change nothing else.
 2. **A claim needs its gate.** Paste the gate line in the report. "Compiles", "EXACT" in a per-function diff or "should work" are
@@ -34,7 +35,8 @@ older facts are in `PROGRESS_LOG.md` ("WORK_PACKAGES.md as it stood before the r
    stash for a before/after comparison during a gate cost two more runs); the hook blocks the three since that day (the owner's word;
    any path or none, `git -C recon`, after `cd recon`, or from a shell inside recon/; `stash list/show` pass). For the committed form of one file use `git -C recon show HEAD:PATH > work/...`;
    for a header change compare each touched draft's functions with the verdicts recorded in its head comment (`funcdiff.py`, `-S`). A check of two
-   minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000) unless there is real work to do
+   minutes runs in the foreground (`...; tail -3 work/check_full.log`, Bash timeout 300000; after a result ONE command does the check
+   and all that follows it: `python3 -I scripts/commit_both.py --check -m MSG -t LINE`, timeout 600000) unless there is real work to do
    meanwhile: a background job costs one more request when it reports, two when a wait loop is started beside it. (d) Never end
    a turn only to say that you are waiting. (e) The lead tests its own candidate in the standard folder when no agent is running
    (a failure is undone with `git checkout tools/swaps.txt`); a separate `SS_WORK` folder is for agents and for two candidates

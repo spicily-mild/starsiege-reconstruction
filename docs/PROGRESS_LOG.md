@@ -5975,3 +5975,30 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   part (onPreRender + onRender + addLine owning _DATA 0x6ded90-0x6dedcc) failed the relink on the registers, and first on
   SimGui::teamIndex/teamHostility, which no object defines (the draft now uses ::sub_4194c4 / ::hostileMask as teamHost_p3).
   Trap in HANDOFF_MATCHING §8: try_func -S ignores registers. Variants: recon/notes/variants/hudchat_addLine_c99_2026-11-29.txt.
+
+## 2026-11-30 (119th): review of the 118th session; tools and docs only
+- The owner asked for a review of the last session and accepted all nine suggestions. What the review found (transcript af4684ae,
+  `session_review.py`): 67 requests, largest context 119.6k, no bytes gained. `try_func.py -S` (registers ignored) was read as exact;
+  the swap attempt that followed took about 25 of 70 tool calls and four failed checks (O3 data placement; overlap with
+  simGuiHudIntDamage_p1, which holds HudChat's onPreRender and data block; unresolved `SimGui::teamIndex`; 14 bytes of registers); a
+  fifth check failed only on CRLF rows from `csv.writer` and the whole check ran again. Two variant scripts were written by hand
+  though `variant_sim.py` / `multi_variants.py` exist; the commit was typed by hand, the backup path guessed, a sleep loop waited.
+- Trend (commits and transcripts of 2026-11-29, sessions from 20:49 on): 107, 104, 75, 59, 67 requests for about 1,780, 1,000, 530,
+  470 and 0 bytes: the manager-register rounds (C98, C99) thinned out. Plan change: S1 class runs are START HERE again; esMain::start
+  and playDelegate get one bounded round each.
+- Every one of the eight sessions before this one began at about 53,500 tokens before the first tool call (53,504 to 53,617): by
+  the price shares of `session_review.py` about half of the 118th session's cost. `CLAUDE.md` 17,427 -> 15,022 B (the long form word
+  for word in `docs/RULES_HISTORY.md`; nearly all of the file is operative text, so the saving is small), the memory index 5,198 ->
+  3,652 B (all 29 memories kept). The larger part is the harness (tools, connectors, skills): the owner's settings, `/context` shows it.
+- Tools (gates in the docstrings; `docs/HARNESS.md` "Tool changes of 2026-11-30"): `try_func.py` prints REGISTERS-ONLY / SLOTS-ONLY
+  for a lenient match and both figures on a lenient DIFF; `table_lint.py --fix` (CRLF -> LF) and a lint failure stops check_state
+  before the relink (0.3 s); `commit_both.py --check`; `session_start.py --quick` (23 lines, 2,314 B against 79 lines, 8,716 B) and
+  the "full check: NOT needed / NEEDED" line; `standin_sweep.py`: 88 non-matching functions (53,396 B) still call a manager by a raw
+  id or a GUESS<=0.2 stand-in, 26 of them the sound manager id 0x15 (`Sfx::Manager::find/Play`); 75 matching ones (19,524 B) hold raw
+  ids too (names to recover). `swap_preflight.py` (toolchain agent; gate G1-G5 met in round 1 of 2, G1-G4 run
+  again by the lead): strict compare, owner by address (`--at`), data placement and bytes, unresolved externals, median 3.8 s; 25 of
+  25 swapped lines pass as if new. simGuiHudIntDamage_p1.cpp renamed simGuiHudChat_p1b.cpp (same swaps line; it holds HudChat's
+  onPreRender and the data block 0x6ded90).
+- STATUS: START HERE rewritten as commands (A class runs, B two bounded rounds, C the sweep list). The paragraph it replaced, word for
+  word, so that nothing it held is lost:
+  > **START HERE (owner: start with the lead's recommendations: say them, then work).** 1. DatPlugin file is 0x40fe24-0x41922c (datplugin report): p1 (echo, init) swapped after a delinker fix. p1b (0x4108a0) in; the six static lists ~DatPlugin clears are external now (armorRecs, toggleRecs, partRecs, aeRecs, engineRecs, cloakRecs; gate passes). p2 (~DatPlugin, ~VehicleDefinition 0x4188d4) accepted 2026-11-29 (accept_run 100%); rest of part 2 0x418c7c-0x41922c is communals, blocked until consoleCallback/ctor (blockers.csv). compType file 0x419204-0x4193d0 accepted 2026-11-29 (compType_p1 4 exact swapped; p2 2 functional). teamHost_p1 0x4193d0 (14 exact) swapped 2026-11-29; p3 swapped; p2 inspectReadTeam 0x419748 DIFF (stop rule) (own data 0x6b72e0; analysis in `recon/notes/reports/comptype_2026-11-29.md`); header requests there: MountableDefinition +4 name, vehicle_p.h CompRec vs MountableDefinition, vehicle_p1* `sub_419278` takes only the mask. (dtors, TD blocks, Vector<T> at 0x418dfc-0x418f30, startFrame/endFrame); ctor 0x40fe24 waits (C30). PPSC file 0x419840-0x41b4a8: p0a-p6, p3b in; left onTimeEvent 0x41a014, sub_41a498 (96.6%) at the stop rule, scope fn 61%, generated tail; **C99 on the manager-register blockers: hudChat addLine done (functional, registers only, 2026-11-29); next esMain::start 0x4019c4, playDelegate 0x53b8fc (strict try_func, not -S)**; vehicle_m5: m5e-m5g in (C98; playDelegate 0x53b8fc, onDeleteNotify 0x46a71c: C98 no movement). W-058: esNavMarker_p.h should include the real Vehicle/HudManager headers. Vehicle subsystem files 0x40d560-0x40fd30 done (headers109); left there: 0x40d560/0x40d570 stop rule, W-055/W-056, tank_p.h/herc_p.h unk388. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**

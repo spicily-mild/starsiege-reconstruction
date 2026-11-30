@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Preflight for ONE new tools/swaps.txt line before the list is edited (strict compare with registers, owner by address, data placement, unresolved externals) in 4 s instead of a failed check_state run; `--at ADDR` says which swapped file owns an address.
+
+usage (repo root):
+  python3 -I scripts/swap_preflight.py SRC TEXT_ADDR [DATA_ADDR] [KEY=HEX ...] [--obj OBJ]    the three fields of a swaps.txt line
+  python3 -I scripts/swap_preflight.py --at 0xADDR[-0xEND]                                     who owns this address or range (END exclusive)
+SRC is compiled (calibrate.compile_at, calibrate.BASE: as tools/check_state does) into work/preflight/<stem>/; it must sit in a folder
+named `code` (recon/<library>/code/, or a test copy work/<x>/code/). --obj takes a compiled object instead (an .asm line: the object
+of work/m4). Nothing is written to tools/swaps.txt, recon/ or work/m4. SS_SWAPS / SS_WORK as tools/check_state (another list, another
+work folder with its prep.log and objects).
+First line: `PREFLIGHT PASS` or `PREFLIGHT FAIL (n reasons)`; exit status 0 / 1. Then one block per check:
+  1 strict   every public function of the object against the retail bytes at TEXT_ADDR + its offset: raw bytes, fixup bytes masked
+             (what the relink compares; scripts/accept_run.py's rule). Each function that is not exact: funcdiff.py's similarity, and what
+             funcdiff says the difference is: `registers only` (funcdiff -S identical: record it as `functional`, do not try the swap),
+             `stack slots only` (-s identical), instructions, or XT-MISMATCH. The object's _DATA bytes are compared the same way.
+  2 owner    every active line of the swaps list whose text, data or BSS range overlaps the object's (its own line left out). Ranges come
+             from the last placement check (<SS_WORK>/prep.log, lines `SWAP name.obj: text [..) data [..)`), else tables/split_verified.csv,
+             else the line's start address only (said in the output). Found by ADDRESS: a file's name does not say whose code it holds.
+  3 place    the placement pass itself: `delink_retail.py --swap OBJ ... --prep-only` on the object alone (1.6 s), its `SWAP FAILED` lines
+             (quirk O3 shared string / not dword-aligned, two-piece _DATA, externals that resolve to no or several addresses, no data/BSS
+             cut) and its O3 / O3b / DATAHEAD / MIDDW notes. A `_DATA ... not a multiple of 4` failure of a line WITHOUT _DATA is run again
+             with the address its fixups imply (the mid-dword device, docs/HARNESS.md), and the line that passes is printed.
+  4 extern   every external of the object, by the retail address its fixup sites give (as the delinker resolves it): one that lands inside
+             ANOTHER swapped file must be a public or communal of that file's object under the same name, else ILINK32 says `Unresolved
+             external` (printed demangled, with the name(s) the owning object has at that address); one that lands in library code must be
+             the name the last relink's map holds there (scripts/probes/lib_extern_check.py's rule). In delinked code any name is fine.
+Not checked (the relink remains the proof): the bytes of communals the object keeps (inline functions, vtables after its code); names
+OTHER swapped files use for addresses inside this object (it must define them: seen only by the relink); link order and communal
+ownership between swaps (traps 17-18: check_state's own placement check over the whole list); externals referenced only from communals;
+import thunks and library data; _INIT_/_EXIT_ records; anything that needs the other objects of work/m4 to be current.
+
+tools/swaps_batch_wip.txt is not read (tools/check_state does not use it; SS_SWAPS=tools/swaps_batch_wip.txt checks against it instead).
+
+Gate (2026-11-30, scripts/probes/swap_preflight_gate.py; known truth: the four failed check runs of the hudChat addLine swap of
+2026-11-29, as test parts cut from the draft at recon commit f899042, and the swapped files of the passing relink).
+SCORE, round 1 of 2: G1 addLine alone at 0x524ef8: FAIL, placement `_DATA at 0x6ded9e is not a multiple of 4` and strict `14 bytes
+differ, first at 0x524f0a: REGISTERS ONLY` (94.8%); G2 three functions at 0x524c48 6ded90: FAIL, owner simGuiHudIntDamage_p1.cpp text
+and data (and simGuiHudChat_p2, _p3 text); G3: FAIL, `unresolved external SimGui::teamIndex(unsigned char) __fastcall`, retail 0x4194c4
+inside teamHost_p1; G4 --at 0x524c48: the simGuiHudIntDamage_p1 line; G5 every 40th active line (25 lines, each as if new): 25 of 25
+PASS, 0 false FAIL (166 functions, 25,476 B of _TEXT, 202 externals: 138 inside other swapped files, 21 in library code; one .asm line).
+One run: median 3.8 s, 1.6 s to 4.5 s (compile 2.5 s, placement 1.5 s); a failing run with the two placement retries 7.5 s.
+Gate met. Each failure kind has ONE known case: a PASS is a hint that the swap can work, tools/check_state --full is the proof."""
+import os, re, sys, time
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M4R = os.environ.get('SS_WORK', 'work/m4').rstrip('/'); M4 = os.path.join(ROOT, M4R)
+SWAPS = os.environ.get('SS_SWAPS') or 'tools/swaps.txt'
+SWAPS = SWAPS if os.path.isabs(SWAPS) else os.path.join(ROOT, SWAPS)
+OUT = os.path.join(ROOT, 'work/preflight')
+PY = ROOT + '/.venv/bin/python'
+SWAP_RE = re.compile(r'SWAP (\S+)\.obj: text \[(0x[0-9a-f]+), (0x[0-9a-f]+)\) data (?:none|\[(0x[0-9a-f]+), (0x[0-9a-f]+)\))(?: bss \[(0x[0-9a-f]+), (0x[0-9a-f]+)\))?;')
+rel = lambda p: os.path.relpath(p, ROOT)
+rng = lambda r: '[%#x, %#x)' % r
+
+
+def swaps_lines():
+    """Active lines of the swaps list -> [(line number, line, src, text address, {segment: address})]."""
+    out = []
+    for k, l in enumerate(open(SWAPS, errors='replace'), 1):
+        f = l.split('#')[0].split()
+        if len(f) < 2 or not re.fullmatch(r'[0-9a-fA-F]+', f[1]): continue
+        pl = {}
+        for x in f[2:]:
+            if '=' in x: s, v = x.split('=', 1); pl[s] = int(v, 16)
+            else: pl['_DATA'] = int(x, 16)
+        out.append((k, ' '.join(l.split('#')[0].split()), f[0], int(f[1], 16), pl))
+    return out
+
+
+def prep_ranges(path):
+    """{object stem: (tlo, thi, dlo, dhi, blo, bhi)} from a placement log (None where the object has no such range)."""
+    r = {}
+    if not os.path.exists(path): return r
+    for l in open(path, errors='replace'):
+        if not l.startswith('SWAP '): continue
+        m = SWAP_RE.match(l)
+        if m: r[m.group(1)] = tuple(int(x, 16) if x else None for x in m.groups()[1:])
+    return r
+
+
+def owners():
+    """Every active line with its ranges -> ([dict(no, line, src, stem, text, data, bss, how)], notes). Ranges are (lo, hi) or None."""
+    pr = prep_ranges(M4 + '/prep.log'); sv = {}; notes = []
+    p = ROOT + '/tables/split_verified.csv'
+    if os.path.exists(p):
+        import csv
+        for row in csv.DictReader(open(p)): sv[row['file']] = row
+    h = lambda s: int(s, 16) if s else None
+    out = []; fallback = []
+    for no, line, src, t, pl in swaps_lines():
+        stem = os.path.basename(src).rsplit('.', 1)[0]; g = pr.get(stem); w = sv.get(src)
+        if g and g[0] == t:
+            o = dict(text=(g[0], g[1]), data=(g[2], g[3]) if g[2] else None, bss=(g[4], g[5]) if g[4] else None, how='prep.log')
+        elif w and h(w['text_start']) == t:
+            o = dict(text=(t, h(w['text_end'])), data=(h(w['data_start']), h(w['data_end'])) if w['data_start'] else None, bss=None, how='split_verified.csv')
+        else:
+            d = pl.get('_DATA'); b = pl.get('_BSS')
+            o = dict(text=(t, t + 1), data=(d, d + 1) if d else None, bss=(b, b + 1) if b else None, how='START ONLY'); fallback.append(stem)
+        o.update(no=no, line=line, src=src, stem=stem); out.append(o)
+    g = pr.get('m_matf')                                                # the one object tools/check_state adds itself
+    if g: out.append(dict(no=0, line='recon/ml/m_matf.asm 64d6b0 (built into tools/check_state)', src='recon/ml/m_matf.asm', stem='m_matf',
+                          text=(g[0], g[1]), data=None, bss=None, how='prep.log'))
+    if not pr: notes.append('no %s/prep.log: ranges from tables/split_verified.csv or start addresses only' % M4R)
+    if fallback: notes.append('%d active line(s) newer than %s/prep.log and the verified table: START ADDRESS ONLY, extent unknown: %s' % (
+        len(fallback), M4R, ', '.join(fallback[:6]) + (' ...' if len(fallback) > 6 else '')))
+    return out, notes
+
+
+def overlaps(own, lo, hi, kinds=('text', 'data', 'bss')):
+    """[(owner, kind, range)] of the owners whose text/data/bss range meets [lo, hi)."""
+    return [(o, k, o[k]) for o in own for k in kinds if o[k] and o[k][0] < hi and lo < o[k][1]]
+
+
+def at(arg):
+    m = re.fullmatch(r'(?:0x)?([0-9a-fA-F]+)(?:-(?:0x)?([0-9a-fA-F]+))?', arg)
+    if not m: sys.exit('--at 0xADDR[-0xEND]')
+    lo = int(m.group(1), 16); hi = int(m.group(2), 16) if m.group(2) else lo + 1
+    own, notes = owners(); hits = overlaps(own, lo, hi)
+    for o, k, r in hits:
+        print('%s:%d  %s   %s %s  (%s)' % (rel(SWAPS), o['no'], o['line'], k, rng(r), o['how']))
+    if not hits:
+        tx = sorted((o['text'], o) for o in own)
+        before = [o for r, o in tx if r[1] <= lo][-1:]; after = [o for r, o in tx if r[0] >= hi][:1]
+        print('no active line of %s owns %s: delinked from retail (or data/BSS of a file whose range the log does not give)' % (rel(SWAPS), rng((lo, hi))))
+        for lab, x in (('code before', before), ('code after ', after)):
+            for o in x: print('  %s: %s text %s' % (lab, o['line'], rng(o['text'])))
+    for n in notes: print('note: ' + n)
+    return 0
+
+
+BT = {'v': 'void', 'c': 'char', 's': 'short', 'i': 'int', 'l': 'long', 'f': 'float', 'd': 'double', 'g': 'long double', 'b': 'wchar_t', 'o': 'bool', 'e': '...'}
+OPS = {'ctr': None, 'dtr': None, 'new': 'operator new', 'dele': 'operator delete', 'nwa': 'operator new[]', 'dla': 'operator delete[]', 'asg': 'operator='}
+def demangle(n):
+    """Borland C++ 5 mangled name -> the form ILINK32 prints (display only: templates, function pointers and arrays stay mangled)."""
+    def ty(s, k):
+        c = s[k]
+        if c == 'x': t, k = ty(s, k + 1); return 'const ' + t, k
+        if c == 'w': t, k = ty(s, k + 1); return 'volatile ' + t, k
+        if c == 'u': t, k = ty(s, k + 1); return 'unsigned ' + t, k
+        if s[k:k + 2] == 'zc': return 'signed char', k + 2
+        if c == 'p': t, k = ty(s, k + 1); return t + ' *', k
+        if c == 'r': t, k = ty(s, k + 1); return t + ' &', k
+        if c.isdigit():
+            j = k
+            while s[j].isdigit(): j += 1
+            L = int(s[k:j]); return s[j:j + L].replace('@', '::'), j + L
+        if c == 't': return 'arg%s' % s[k + 1], k + 2
+        return BT[c], k + 1
+    try:
+        if not n.startswith('@') or '%' in n: return n
+        m = re.search(r'\$[xw]*q', n[2:]); head = n[1:2 + m.start()] if m else n[1:]
+        sc = head.split('@'); nm = sc[-1]
+        if nm.startswith('$b'):
+            op = nm[2:]
+            if op not in OPS: return n
+            nm = OPS[op] or ('~' if op == 'dtr' else '') + sc[-2]
+        name = '::'.join(sc[:-1] + [nm])
+        if not m: return name
+        a = n[2 + m.end():]; cc = ''
+        if a[:2] == 'qr': cc, a = ' __fastcall', a[2:]
+        elif a[:2] == 'qs': cc, a = ' __stdcall', a[2:]
+        args = []; k = 0
+        while k < len(a): t, k = ty(a, k); args.append(t)
+        return '%s(%s)%s' % (name, ', '.join(x for x in args if x != 'void' or len(args) > 1), cc)
+    except Exception: return n
+
+
+def main(argv):
+    try: import capstone                # delink.py and funcdiff.py need capstone: run again under .venv (as funcdiff.py does)
+    except ImportError:
+        v = ROOT + '/.venv/bin/python'
+        if not os.path.exists(v) or sys.prefix != sys.base_prefix: raise
+        os.execv(v, [v] + (['-I'] if sys.flags.isolated else []) + [os.path.abspath(__file__)] + argv)
+    import collections, shutil, struct, subprocess
+    sys.path.insert(0, ROOT + '/scripts'); sys.path.insert(0, ROOT + '/scripts/probes')
+    import calibrate as c, obj_externs as oe, delink
+    t0 = time.time(); tm = collections.OrderedDict()
+    objarg = None
+    if '--obj' in argv: k = argv.index('--obj'); objarg = argv[k + 1]; del argv[k:k + 2]
+    if len(argv) < 2 or not re.fullmatch(r'[0-9a-fA-F]+', argv[1]): sys.exit(__doc__.split('\nFirst line')[0])
+    src = os.path.abspath(argv[0]); T = int(argv[1], 16); pl = {}
+    for x in argv[2:]:
+        if '=' in x: s, v = x.split('=', 1); pl[s] = int(v, 16)
+        else: pl['_DATA'] = int(x, 16)
+    stem = os.path.basename(src).rsplit('.', 1)[0]; out = os.path.join(OUT, stem); os.makedirs(out, exist_ok=True)
+    shutil.rmtree(out + '/o3', ignore_errors=True)
+    reasons = []; sec = collections.defaultdict(list); cur = [0]          # output blocks, printed in the order 0 object, 1, 2, 3, 4
+    def say(l): sec[cur[0]].append(l)
+    def finish():
+        tm['total'] = time.time() - t0
+        print('PREFLIGHT %s   %s %x%s' % ('FAIL (%d reason%s)' % (len(reasons), 's' * (len(reasons) != 1)) if reasons else 'PASS', rel(src), T,
+                                         ''.join(' %s=%x' % kv for kv in sorted(pl.items()))))
+        for r in reasons: print('  reason: ' + r)
+        for k in sorted(sec):
+            for l in sec[k]: print(l)
+        print('time: ' + ', '.join('%s %.1f s' % kv for kv in tm.items()))
+        return 1 if reasons else 0
+    # ---- the object ------------------------------------------------------------------------------------------------------
+    obj = out + '/' + stem + '.obj'
+    if objarg or src.lower().endswith('.asm'):
+        o0 = os.path.abspath(objarg) if objarg else M4 + '/' + stem + '.obj'
+        if not os.path.exists(o0): reasons.append('no object %s (an .asm line is not assembled here: run tools/check_state --m4 once, or pass --obj)' % rel(o0)); return finish()
+        shutil.copyfile(o0, obj); say('0 object  %s (not compiled here)' % rel(o0))
+    else:
+        if not os.path.exists(src): sys.exit('no such file: ' + src)
+        if os.path.basename(os.path.dirname(src)).lower() != 'code': sys.exit('SRC must sit in a folder named `code` (calibrate.compile_at: __FILE__ is `code\\<file>`)')
+        if not c.compile_at(src, out, c.BASE):
+            log = [l for l in open(obj[:-4] + '.log', errors='replace').read().splitlines() if l.startswith(('Error', 'Fatal'))]
+            reasons.append('compile failed (%d errors; %s)' % (len(log), rel(obj[:-4] + '.log')))
+            for l in log[:8]: say('    ' + l[:170])
+            return finish()
+    tm['compile'] = time.time() - t0; t1 = time.time()
+    lens, opubs = oe.layout(obj); comm = dict(oe.layout.communals)
+    own, notes = owners()
+    srcrel = rel(src)
+    self_ = [o for o in own if o['src'] == srcrel]
+    for o in own:
+        if o['stem'] == stem and o['src'] != srcrel:
+            reasons.append('object name: %s (line %d) compiles to the same %s/%s.obj' % (o['src'], o['no'], M4R, stem))
+    others = [o for o in own if o['src'] != srcrel]
+    # ---- 1 strict compare ---------------------------------------------------------------------------------------------------
+    cur[0] = 1
+    pubs, segs, fix, segn = c.parse_omf(obj)
+    ti = next(k for k, v in segn.items() if v == '_TEXT'); tb = bytes(segs[ti]); fx = fix.get(ti, set())
+    funs = sorted((off, nm) for nm, (si, off) in pubs.items() if si == ti)
+    if tb and (not funs or funs[0][0] > 0): funs.insert(0, (0, '(code before the first public)'))
+    exe = c.load_exe(); exact = []; nfun = nbad = 0; lines1 = []
+    for k, (off, nm) in enumerate(funs):
+        end = funs[k + 1][0] if k + 1 < len(funs) else len(tb)
+        if end <= off: continue
+        ob = tb[off:end]; rb = c.retail_bytes(exe, T + off, len(ob)) or b''; nfun += 1
+        cmp_ = [i for i in range(len(ob)) if off + i not in fx]
+        bad = [i for i in cmp_ if i >= len(rb) or ob[i] != rb[i]]
+        if not bad: exact.append((off, end)); continue
+        nbad += 1; what = 'no public name: not classified'; sim = None
+        if nm.startswith(('@', '_')):
+            res = {}
+            for fl in ('', '-s', '-S'):
+                p = subprocess.run([PY, '-I', ROOT + '/scripts/funcdiff.py', obj, nm, '%x' % (T + off)] + ([fl] if fl else []), capture_output=True, text=True, cwd=ROOT)
+                o_ = p.stdout; ms = re.search(r'similarity ([\d.]+)%', o_)
+                res[fl] = ('identical after normalisation' in o_, float(ms.group(1)) if ms else None, 'XT-MISMATCH' in o_)
+                if res[fl][0]: break
+            sim = res[''][1]
+            what = ('XT-MISMATCH (a wrong cast target, funcdiff.py)' if res[''][2] else
+                    'identical after normalisation, raw bytes differ (a constant or address no fixup covers)' if res[''][0] else
+                    'stack slots only (funcdiff -s identical)' if res.get('-s', (0,))[0] else
+                    'REGISTERS ONLY (funcdiff -S identical): record it as `functional`, the swap cannot work' if res.get('-S', (0,))[0] else
+                    'instructions differ (funcdiff -S %s%%)' % res['-S'][1])
+        lines1.append('    %#x %-44s %4d B  strict %s  %d bytes differ, first at +%#x (%#x): %s' % (
+            T + off, demangle(nm)[:44], len(ob), '%.1f%%' % sim if sim is not None else '?', len(bad), bad[0], T + off + bad[0], what))
+    say('1 strict  %d of %d functions exact at %#x (%d B of _TEXT, fixup bytes masked)' % (nfun - nbad, nfun, T, len(tb)))
+    sec[1].extend(lines1)
+    if nbad: reasons.append('strict compare: %d of %d functions differ from retail%s' % (nbad, nfun, ' (registers only: functional)' if all('REGISTERS ONLY' in l for l in lines1) else ''))
+    tm['strict'] = time.time() - t1; t1 = time.time()
+    # ---- 3 placement (the delinker's own pass, on this object alone) --------------------------------------------------------
+    cur[0] = 3
+    def prep(pl_):
+        cmd = [PY, ROOT + '/scripts/delink_retail.py', '--swap', obj, '_TEXT=%x' % T] + ['%s=%x' % kv for kv in sorted(pl_.items())] + ['--prep-only']
+        o_ = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT); txt = (o_.stdout + o_.stderr).replace(obj, stem + '.obj').replace(out + '/o3/', '')
+        ls = txt.splitlines()
+        fails = [l for l in ls if l.startswith('SWAP FAILED')]
+        m = next((SWAP_RE.match(l) for l in ls if SWAP_RE.match(l)), None)
+        nt = [l for l in ls if l.startswith(('O3', 'DATAHEAD', 'MIDDW', '_DATA placed', 'communals this object'))]
+        if not fails and not m: fails = ['delink_retail.py --prep-only ended without a SWAP line: ' + ' | '.join(ls[-2:])[:300]]
+        return fails, tuple(int(x, 16) if x else None for x in m.groups()[1:]) if m else None, nt
+    fails, g, nt = prep(pl)
+    say('3 place   %s' % ('placement pass OK: text %s data %s%s' % (rng(g[0:2]), rng(g[2:4]) if g[2] else 'none', ' bss ' + rng(g[4:6]) if g[4] else '') if g and not fails
+                          else 'placement pass FAILS (delink_retail.py --prep-only)'))
+    for l in fails: say('    ' + l[:260]); reasons.append('placement: ' + re.sub(r'^SWAP FAILED \S+ ', '', l)[:150])
+    for l in nt: say('    ' + l[:200])
+    placed = next((int(m.group(1), 16) for l in nt for m in [re.match(r'_DATA placed from its fixups at (0x[0-9a-f]+)', l)] if m), None)
+    alt = None
+    if fails and placed and '_DATA' not in pl and any('not a multiple of 4' in l for l in fails):
+        tries = [placed]
+        while tries:
+            d_ = tries.pop(0); f2, g2, nt2 = prep(dict(pl, _DATA=d_))
+            line2 = '%s %x %x%s' % (srcrel, T, d_, ''.join(' %s=%x' % kv for kv in sorted(pl.items())))
+            say('    again with _DATA=%x given (mid-dword device, docs/HARNESS.md): %s' % (d_, 'the placement pass accepts the line `%s`' % line2 if not f2 else 'fails too: ' + re.sub(r'^SWAP FAILED \S+ ', '', f2[0])[:170]))
+            for l in nt2:
+                if l.startswith(('MIDDW', 'O3', 'DATAHEAD')): say('      ' + l[:200])
+            if not f2 and g2: g = alt = g2; say('    (the owner, data and external checks use that placement; the line as given still fails)')
+            m_ = next((m for l in nt2 for m in [re.match(r'O3b: \S+ header literals \((\d+) B', l)] if m), None)
+            if f2 and m_ and d_ == placed: tries.append(placed + int(m_.group(1)))   # the object opens with header literals retail has not there: its own start that many bytes on (O3b)
+    if not g or (fails and g[2] is None):                              # no SWAP line: ranges from the object's own lengths
+        d0 = pl.get('_DATA') or placed
+        g = (T, T + lens.get('_TEXT', 0), d0, d0 + lens.get('_DATA', 0) if d0 else None, pl.get('_BSS'), pl['_BSS'] + lens.get('_BSS', 0) if pl.get('_BSS') else None)
+    cand = dict(text=(g[0], g[1]), data=(g[2], g[3]) if g[2] else None, bss=(g[4], g[5]) if g[4] else None)
+    tm['place'] = time.time() - t1; t1 = time.time()
+    # the object's _DATA bytes at its place (the copy the placement pass links: O3 / O3b / DATAHEAD / MIDDW applied)
+    o3 = out + '/o3/' + stem + '.obj'; lobj = o3 if os.path.exists(o3) else obj
+    pe = delink.PE(ROOT + '/data/builds/Starsiege_1000_retail.exe')
+    if cand['data'] and (not fails or alt):
+        p2, s2, f2_, n2 = c.parse_omf(lobj); di = next((k for k, v in n2.items() if v == '_DATA'), None)
+        db = bytes(s2[di]) if di is not None else b''
+        if db:
+            rb = pe.read(g[2], len(db)) or b''; mk = f2_.get(di, set())
+            bad = [i for i in range(len(db)) if i not in mk and (i >= len(rb) or db[i] != rb[i])]
+            say('  data    %d B of _DATA at %#x: %s' % (len(db), g[2], 'equal to retail (fixup bytes masked)' if not bad else
+                                                        '%d bytes differ, first at +%#x (%#x): object %r, retail %r' % (len(bad), bad[0], g[2] + bad[0], db[bad[0]:bad[0] + 12], rb[bad[0]:bad[0] + 12])))
+            if bad: reasons.append('data bytes: %d of %d B of _DATA differ from retail at %#x (first at %#x)' % (len(bad), len(db), g[2], g[2] + bad[0]))
+        else: say('  data    no _DATA of its own is linked (quirk O3, or only the communals at the given address): nothing to compare')
+    # ---- 2 owner by address ---------------------------------------------------------------------------------------------------
+    cur[0] = 2; hits = []
+    for k in ('text', 'data', 'bss'):
+        if cand[k]: hits += [(k, o, k2, r) for o, k2, r in overlaps(others, cand[k][0], cand[k][1])]
+    say('2 owner   %s' % ('no other active line of %s overlaps text %s%s%s' % (rel(SWAPS), rng(cand['text']), ' data ' + rng(cand['data']) if cand['data'] else '',
+                                                                               ' bss ' + rng(cand['bss']) if cand['bss'] else '') if not hits else '%d overlap(s) with swapped files:' % len(hits)))
+    for k, o, k2, r in hits:
+        say('    its %s %s overlaps %s %s of line %d: %s  (%s)' % (k, rng(cand[k]), k2, rng(r), o['no'], o['line'], o['how']))
+    for o in sorted({o['no']: o for _, o, _, _ in hits}.values(), key=lambda o: o['no']):
+        reasons.append('owner: %s (line %d) already holds %s' % (o['src'], o['no'], ' and '.join(sorted({'%s %s' % (k2, rng(r)) for _, o2, k2, r in hits if o2 is o}))))
+    for o in self_: say('    own line %d left out: %s' % (o['no'], o['line']))
+    for n in notes: say('    note: ' + n)
+    # ---- 4 externals ------------------------------------------------------------------------------------------------------------
+    cur[0] = 4
+    import lib_extern_check as lec
+    mine = set(oe.layout(lobj)[1]) | set(oe.layout.communals) | set(opubs) | set(comm)
+    place = {'_TEXT': g[0]}
+    if g[2]: place['_DATA'] = g[2]
+    if g[4]: place['_BSS'] = g[4]
+    sites = collections.defaultdict(list); skipped = 0; unplaced = set()
+    for seg, off, selfrel, kind, name, add in oe.fixups(lobj):
+        if kind != 'ext' or name in mine: continue
+        if seg not in place: unplaced.add(name); continue
+        site = place[seg] + off; raw = pe.read(site, 4)
+        if not raw or len(raw) < 4: skipped += 1; continue
+        val = struct.unpack('<I', raw)[0]; tgt = (site + 4 + val - add) & 0xffffffff if selfrel else (val - add) & 0xffffffff
+        sure = seg != '_TEXT' or any(a <= off < b for a, b in exact)
+        if not sure and not (0x401000 <= tgt < 0x845f5c and (not selfrel or pe.read(site - 1, 1)[0] in (0xe8, 0xe9) or pe.read(site - 2, 1)[0] == 0x0f)):
+            skipped += 1; continue                                   # a site of a function that differs and does not line up with retail
+        sites[name].append((tgt, sure))
+    mp = ROOT + '/' + os.environ.get('SS_RELINK', M4R + '/relink' if M4R != 'work/m4' else 'work/retail_relink').rstrip('/') + '/x.map'
+    libat = lec.map_publics(mp) if os.path.exists(mp) else None
+    unres = []; several = []; nlib = nsw = 0; ocache = {}
+    for name, ss in sorted(sites.items()):
+        addrs = {a for a, s in ss if s} or {a for a, s in ss}; unsure = not any(s for a, s in ss)
+        if len(addrs) > 1: several.append(name); continue
+        a = min(addrs)
+        if any(cand[k] and cand[k][0] <= a < cand[k][1] for k in cand): continue
+        ow = overlaps(others, a, a + 1)
+        if ow:
+            nsw += 1; o, k2, r = ow[0]; op = M4 + '/' + o['stem'] + '.obj'
+            if not os.path.exists(op): unres.append((name, a, 'inside %s, whose object %s is missing: not checked' % (o['src'], rel(op)), False)); continue
+            if o['stem'] not in ocache:
+                l_, p_ = oe.layout(op); ocache[o['stem']] = (l_, p_, set(oe.layout.communals))
+                p3 = M4 + '/o3/' + o['stem'] + '.obj'
+                if os.path.exists(p3): l3, q3 = oe.layout(p3); ocache[o['stem']][1].update({n: v for n, v in q3.items() if n not in p_}); ocache[o['stem']][2].update(oe.layout.communals)
+            l_, p_, c_ = ocache[o['stem']]
+            if name in p_ or name in c_: continue
+            there = sorted(n for n, (sn, of) in p_.items() if (sn == '_TEXT' and o['text'][0] + of == a) or (sn == '_BSS' and o['bss'] and o['bss'][0] + of == a)
+                           or (sn == '_DATA' and o['data'] and o['data'][0] + of == a))
+            unres.append((name, a, 'inside the swapped %s (line %d, %s %s), whose object defines there: %s%s' % (
+                o['src'], o['no'], k2, rng(r), ', '.join('`%s` = %s' % (n, demangle(n)) for n in there) or 'no public (a communal or a local of it)',
+                '; address read in a function that is not exact' if unsure else ''), True))
+        elif lec.region(a) and libat is not None:
+            nlib += 1
+            if name in libat.get(a, ()) or lec.base_of_extern(name) in {lec.base_of_public(n) for n in libat.get(a, ())}: continue
+            unres.append((name, a, '%s, where the last relink holds %s (it would pull another library module, or none)' % (
+                lec.region(a), ', '.join('`%s`' % n for n in sorted(libat.get(a, []))) or 'no public'), True))
+    bad4 = [u for u in unres if u[3]]
+    say('4 extern  %d externals with a fixup site in the placed segments (%d inside other swapped files, %d in library code): %d not defined by the relink under that name%s' % (len(sites), nsw, nlib, len(bad4),
+        '' if not several else '; %d give several addresses (see 3, or a function that differs): %s' % (len(several), ', '.join(demangle(n) for n in several[:4]))))
+    for name, a, why, isbad in unres:
+        say('    %s `%s` = %s -> %#x %s' % ('UNRESOLVED' if isbad else 'note', name, demangle(name), a, why))
+        if isbad: reasons.append('unresolved external %s (`%s`, retail %#x)' % (demangle(name), name, a))
+    left = []
+    if skipped: left.append('%d fixup sites in functions that differ (they do not line up with retail)' % skipped)
+    if unplaced: left.append('%d externals referenced only from communals' % len(unplaced - set(sites)))
+    if libat is None: left.append('library names (no map %s)' % rel(mp))
+    if left: say('    not checked: ' + '; '.join(left))
+    tm['owner+extern'] = time.time() - t1
+    return finish()
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a or a[0] in ('-h', '--help'): sys.exit(__doc__)
+    if a[0] == '--at': sys.exit(at(a[1]) if len(a) > 1 else '--at 0xADDR[-0xEND]')
+    sys.exit(main(a))
