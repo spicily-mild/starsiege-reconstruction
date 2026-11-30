@@ -6,13 +6,13 @@ Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1053 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 16:21, 1054 swapped files): PASS, identical outside .reloc
-- from source: 1054 files: 1745475 B = 62.91% of game code, 240439 B = 57.41% of game data from source
-- status table: functions: functional 71, lib 701, matching 11150, unstarted 4126
-- status table: BYTES matching: 1746724 of 2774280 reconstructable (62.961%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1056 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 16:53, 1057 swapped files): PASS, identical outside .reloc
+- from source: 1057 files: 1746336 B = 62.94% of game code, 240439 B = 57.41% of game data from source
+- status table: functions: functional 71, lib 701, matching 11158, unstarted 4118
+- status table: BYTES matching: 1747588 of 2774280 reconstructable (62.992%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 159 functions, 43388 B; twins (same shape) 24 functions, 1359 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 152 functions, 40948 B; twins (same shape) 24 functions, 1359 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->

@@ -112,13 +112,6 @@ addr,size,source,file,symbol
 0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
 0x53e8ac,29,twin,job11,J11P53e8ac::step
-0x53f520,774,recon,spMainDelegate_p2,@SimGui@startSingleGame$qqrv
-0x53f828,785,recon,spMainDelegate_p2,@SimGui@SPMainDelegate@onMessage$qqrp9SimObjectul
-0x53fb3c,298,recon,spMainDelegate_p2,@SimGui@playIntroCinematic$qqrp10SimManagerp13SimGui@Canvas
-0x53fc68,383,recon,spMainDelegate_p2,@SimGui@SPMainDelegate@onGainDelegation$qqrv
-0x53fde8,11,recon,spMainDelegate_p2,@SimGui@SPMainDelegate@onLoseDelegation$qqrv
-0x53fdf4,135,recon,spMainDelegate_p2,@SimGui@SPMainDelegate@registerMissionName$qqrv
-0x53fe7c,54,recon,spMainDelegate_p2,@SimGui@SPMainDelegate@noteMissionPlanet$qqrv
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc
 0x54c2d0,6,recon,snowfall,@Snowfall@getClass$qqrv

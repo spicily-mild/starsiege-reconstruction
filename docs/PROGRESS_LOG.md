@@ -6023,3 +6023,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   order (guess 0.4). Code renames wait on the headers owner (vehicleOrders.h, vehicle_p.h).
 - class_runs.csv: spmain report linked to its row; the GuiFancyList pilot row widened to 0x4fa8c4 (GuiFancyScrollList is inside the parked
   simGuiFancyList.cpp; it was the queue's next class).
+- weapbtail 2026-11-30: Weapon file B tail: p24 (WeaponArrayMountEvent persist, 4 functions), p25 (setEffectList, WeaponEffectList::init), p26
+  (remove, destructor) exact and preflight PASS; update 0x49a310 functional (Weapon_p27.cpp); header request for WeaponEffectList fields (applied to Weapon.h by the lead, 123rd; the temporary
+  Weapon_wb.h).

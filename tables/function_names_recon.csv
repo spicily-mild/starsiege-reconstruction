@@ -2449,3 +2449,11 @@ addr,name,confidence,evidence
 0x540634,SimGui::SPMainDelegate::onDialogPush,20,"draft, not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use"
 0x540758,SimGui::SPMainDelegate::onDialogPop,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
 0x5407e0,SimGui::SPMainDelegate::leave,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x49a00c,WeaponArrayMountEvent::getClass,30,exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use
+0x49a014,WeaponArrayMountEvent::read,30,exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use
+0x49a070,WeaponArrayMountEvent::write,30,exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use
+0x49a0d8,WeaponArrayMountEvent::unpack,30,exact recon (recon/program/code/Weapon_p24.cpp); guess from retail use
+0x49a1b4,Weapon::setEffectList,30,exact recon (recon/program/code/Weapon_p25.cpp); guess from retail use
+0x49a1e4,WeaponEffectList::init,30,exact recon (recon/program/code/Weapon_p25.cpp); guess from retail use
+0x49a618,WeaponEffectList::remove,30,exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use
+0x49a670,WeaponEffectList::~WeaponEffectList,30,exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use

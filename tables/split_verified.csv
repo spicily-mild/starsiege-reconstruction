@@ -343,8 +343,11 @@ recon/program/code/weaponArray_p10.cpp,weaponArray_p10.obj,0x498914,0x498a70,,,1
 recon/program/code/weaponArray_p12.cpp,weaponArray_p12.obj,0x498a70,0x498b54,,,1
 recon/program/code/weaponArray_p11.cpp,weaponArray_p11.obj,0x498b54,0x498c40,,,1
 recon/program/code/Weapon_p23.cpp,Weapon_p23.obj,0x499ff4,0x49a00c,,,2
+recon/program/code/Weapon_p24.cpp,Weapon_p24.obj,0x49a00c,0x49a170,,,2
 recon/twins/int/code/WeaponArrayMountEvent_49a170.cpp,WeaponArrayMountEvent_49a170.obj,0x49a170,0x49a1b4,,,1
+recon/program/code/Weapon_p25.cpp,Weapon_p25.obj,0x49a1b4,0x49a310,,,1
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp,CMDConsole_g_49a5f0.obj,0x49a5f0,0x49a618,,,1
+recon/program/code/Weapon_p26.cpp,Weapon_p26.obj,0x49a618,0x49a6b8,,,1
 recon/program/code/helperSet_49a9d8.cpp,helperSet_49a9d8.obj,0x49a9d8,0x49aacc,,,1
 recon/program/code/herc_p1a.cpp,herc_p1a.obj,0x49aefc,0x49b26c,,,1
 recon/program/code/herc_p1b.cpp,herc_p1b.obj,0x49b774,0x49b884,,,1
