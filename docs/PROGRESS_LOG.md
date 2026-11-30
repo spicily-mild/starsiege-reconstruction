@@ -5959,3 +5959,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   (ingame_results, engine_facts, build_provenance, archive build_candidates, scripting docs_checked). One run passed to us: the retail
   1.000 server ended 0xC0000005 at JOIN GAME with the armed Banshee, no fault record: asked as R-064 (lab). N-058 to scripting: its
   decode_vehicle_config.py is the older copy. Export + check --mark: RESULT OK.
+- C98 spellings on two more "register" DIFFs, no movement: playDelegate onNewContentControl 0x53b8fc (6 spellings; ours never takes ebp as a
+  register variable; row now 3 rounds + permuter) and vehicle_m5 onDeleteNotify 0x46a71c (13 spellings in two rounds; the inline SimEvent
+  zeroing registers, same as blockers row 14; stop rule). Notes: recon/notes/variants/*_c98.txt. C98 helps where retail RELOADS a member;
+  it did not help where retail picks a different register for a temporary.
