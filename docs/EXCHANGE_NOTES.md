@@ -890,3 +890,12 @@ in a fresh session shows what it is made of. Shortening our `CLAUDE.md` gave 14%
 `docs/RULES_HISTORY.md`), so the larger part is the tools, connectors and skills a project never uses: the owner's settings.
 (2) `scripts/table_lint.py --fix` rewrites a CSV table with mixed CRLF/LF line ends as LF (Python's `csv.writer` appends CRLF rows
 unless it is given `lineterminator='\n'`) and reads the file back; without `--fix` it reports as before. Nothing you hold changes.
+
+## N-060 (2026-11-30) For all three: three tool changes of ours, and four new Borland quirks
+(1) `scripts/make_brief.py` cuts a class brief's range at a shared block (a function three or more classes use as vtable user, a
+type-descriptor end hint, a range another file owns in `tables/split_verified.csv`, another class-run row) and says where it cut;
+`--dry`, `--out DIR`, `--no-cut`. Gate on 11 runs: 814 extra functions before, 18 after. (2) `scripts/funcdiff.py` no longer treats
+immediates >= 0xffff0000 (a -1 store) as addresses on one side only (gate `scripts/probes/funcdiff_norm_gate.py`: 109 functions, 0
+lost). `port_file.py` prints the similarity of an UNPLACED function at its `match_status.csv` candidate. Scripts that read swaps lines
+match `.cpp` case-insensitively. (3) `docs/BORLAND_QUIRKS.md` C102-C105 (C105: Borland threads the first `jne` of an inline
+`strcmp` loop straight to the loop step; retail does not). Nothing you hold changes; take the scripts if you use their copies.
