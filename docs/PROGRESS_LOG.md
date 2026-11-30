@@ -6067,3 +6067,34 @@ PASS each). Renames: tables/placeholder_names.csv (3 rows). esshapeinst run: cla
 (the run is esDamage.cpp's tail). Class queue: SimGui::GuiPopUpMenu has a Tribes relative, program/code/fearGuiPopUpMenu.cpp
 (FGPopUpMenu: 12 functions in the same order as retail 0x4d5770-0x4d63d4), so it goes as a back-port (one Sonnet matcher, report
 recon/notes/reports/popupmenu_2026-11-30.md).
+
+## 2026-11-30 (review of the 126th session; tools and docs only, no recon change)
+Read with `session_review.py`: main thread 68 requests, context 52k to 147k, 1128k cost units; agent popupmenu (sonnet) 35 requests,
+largest context 134k, 746k units. What was wasteful or wrong, and what changed:
+1. **The agent's gate cost 9 of its 35 requests** (two full checks, five `sleep` looks at about 130k context each). Its first check, started
+   23:15, failed after 5 min on `simCameraFly_p1.obj`: the lead had moved 0x48c0dc into that swapped part at 23:14:52 and changed its
+   swaps line (48c300 -> 48c0dc) only at 23:18:50, and the agent's swaps copy dated from its start. The lead's `accept_run.py --all` then
+   ran a third check. Changed: `.claude/agents/matcher.md` (the gate is run on a fresh swaps copy as ONE foreground call, timeout
+   600000, no sleeps; a failure on a foreign file: diff, copy, once more); skill `starsiege-only`, ONE agent: step 2 names ONE skill in the
+   prompt (the agent was given two and read 30 KB of skills), new step 2b (beside a running agent the lead touches no swapped file and
+   no header, or changes file and swaps line in one command).
+2. **Guard hook, for the owner (not changed here):** while that check ran (`tools/check_state` writes `work/.check_state.lock` whatever
+   SS_WORK is) the lead's Python heredocs wrote recon/include/simCameraOrbit.h and simCameraSpline_p.h (23:15:22) and tank_p.h, herc_p.h
+   (23:18:23) and were not refused: `cd recon` first, relative paths held in Python variables. STATUS pending question 3.
+3. **Every name fixed in the 126th was in the relink's map already** (`listenerSet`, `worldFarPlane`, Tank's and Herc's own
+   `sub_471734`); each was found alone, two by a failed preflight. New: `scripts/standin_sweep.py --named` (docstring; HARNESS):
+   gate 4 of 4 rows on recon a5b7adf, none on the fixed tree; round 1 had taken a global's public `_name` for another name (175 rows,
+   76 false). Today 99 rows and 18 addresses under two or more extern names, of 701 extern declarations with an address and 365
+   `sub_ADDR` declarations (50 extern lines left out). Top rows by the bytes of open functions: versionString 0x6c3b9c = recordingVersion
+   (12 functions, 8,456 B), Obj604::sub_46fca4 = Vehicle::sub_46fca4 (4, 6,196 B), teamCombatValueLimit 0x6b76b0 / teamMassLimit
+   0x6b76b4 crossed against the map, playHudSound 0x5af408 = Sfx::Manager::play(unsigned long) in simGuiHudIntDamage, stopDemo
+   0x45c3d0 = DustManager::clearPools, sub_4487dc = Projectile::findDef. The 99 are NOT scored: which of two names is right is a
+   `sources.py` decision per row. STATUS item C.
+4. **The queue label:** GuiPopUpMenu was queued Starsiege-only; the lead read 11 KB of its brief to find Tribes' fearGuiPopUpMenu.cpp and
+   the agent read the brief again. `scripts/make_brief.py` now prints the head of its "Tribes relatives" section (checked on
+   SimGui::GuiPopUpMenu: the first line names tribes/program/code/fearGuiPopUpMenu.cpp).
+5. **STATUS** was 8,992 B of 9,000 and one trim call failed on a syntax error: the "left open" paragraph and the pins moved whole to
+   WORK_PACKAGES PK "Waiting notes"; now 8,821 B. Kept here from the old item C: of the six camera queries Easy 0x4095c8 and Waypoint
+   0x48f388 keep older differences (Waypoint: the orientationMatrix copy before the listener call); the raw ids 0x27c, 0x28b, 0x273 have
+   names in our headers (PlayerPacketStreamClientId, HudManagerId, ServerManagerId), their rows are large unstarted functions.
+Not built, listed in WORK_PACKAGES 4a: `record_run.py --not-run`, `part_move.py` (multiplier).

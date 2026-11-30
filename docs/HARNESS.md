@@ -602,6 +602,12 @@ What went wrong on 2026-11-29 (hudChat addLine 0x524ef8) and what each change do
   It names what it leaves out and refuses when no full form is recorded (`work/session_start.stamp`). Both forms print
   `== full check: NOT needed / NEEDED` (the last check passed and no recon source or swaps line is newer than its log) and name
   untracked files in recon/ (an agent that outlived a `/clear`).
+- **`standin_sweep.py --named`** (2026-11-30, review of the 126th session): every `extern ...; // 0xADDR` line and every `sub_ADDR(...)`
+  declaration (with its class) of recon/ whose retail address the last relink's map, or the names table at confidence >= 80, holds
+  under ANOTHER name or in another class: such a stand-in cannot link there and its real name is known. Ranked by the bytes of the
+  not-matching functions that use it; then the addresses declared under two or more extern names. Gate (docstring): the three cases of
+  the 126th session, 4 of 4 rows on the tree before the fix, none after. That day: 99 rows, 18 addresses. `make_brief.py` now prints
+  the head of its "Tribes relatives" section (the lead's back-port decision without reading the brief).
 - **`standin_sweep.py`** lists the non-matching functions that still call a manager by a raw object id or through a GUESS<=0.2
   stand-in, ranked by bytes, with the inline finders our headers hold. A hint list: strict `try_func.py` says whether a change helped.
 - **`swap_preflight.py`** (toolchain agent): the checks on a partial file before a line goes into `tools/swaps.txt`; see its section.

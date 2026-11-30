@@ -104,6 +104,15 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
 2. Agent prompt = target range, what is known about the bounds, the brief path, the private header name, nothing else: the
    standing rules (work folder, no edits outside its files, verdicts, parts, stop rule, gate, report to a file) are in
    `.claude/agents/matcher.md`. One agent per class, a fresh one per class (a second task in the same agent stopped early).
+   Name ONE skill in the prompt (2026-11-30): `backport` when `make_brief.py` prints a Tribes file with the class under "Tribes
+   relatives" (GuiPopUpMenu was queued Starsiege-only and was Tribes' fearGuiPopUpMenu.cpp, 14 of 14 exact in one run), else
+   `starsiege-only`; popupmenu was given both and read 30 KB of skills. The lead reads the lines `make_brief.py` prints (range,
+   relatives), not the brief: the agent reads that.
+2b. **While the agent runs, the lead keeps the relink's inputs still (2026-11-30).** Side work stays out of `recon/include` and out
+   of every file that has a line in `tools/swaps.txt`; if such a file must change, the file and its swaps line change in ONE command,
+   never minutes apart (126th: the lead moved a function into simCameraFly_p1.cpp at 23:14:52 and changed that line at 23:18:50;
+   the agent's full check, started in between, failed on that file after 5 min and ran a second time). Safe meanwhile: tables, docs,
+   drafts that are in no swaps line, `standin_sweep.py [--named]`, reading for the next brief.
 3. Lead accepts (2026-11-25, two commands; `scripts/accept_run.py`, `scripts/record_run.py`, gates in their docstrings):
    `.venv/bin/python -I scripts/accept_run.py NAME --all` (the check: every function of every added part compared with retail at its swaps
    address, raw bytes; it stops before merging on a part not 100%, NO OBJECT, NOT MERGED or WARNING; else merges, runs `tools/check_state --full`

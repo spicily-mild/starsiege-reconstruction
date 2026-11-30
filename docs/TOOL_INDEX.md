@@ -179,7 +179,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `ssdiff.py`: ssdiff: per-function byte diff of a compiled source file against retail 1.000 (plan milestone M3).
 - `ssnet.py`: Starsiege network packet decoder (analysis tool; independent reimplementation of behaviour first read in the 1.004 exe, now checked against retail 1.000).
 - `stack_width_check.py`: Stack-width check of declarations (cheap-list multiplier, 2026-11-22; idea from rea's ReaPrototypeConflictProbe [venv]
-- `standin_sweep.py`: Sweep: the not-yet-exact functions of recon/ that still call a manager by a RAW object id or through a low-confidence stand-in.
+- `standin_sweep.py`: Sweep: the not-yet-exact functions of recon/ that still call a manager by a RAW object id or through a low-confidence stand-in; `--named`
 - `starsiege_only_classes.py`: Summarise RTTI classes that have no counterpart in the Tribes source.
 - `startup_anchors.py`: Startup-table anchors. [venv]
 - `startup_refs.py`: Data/BSS addresses (>= 0x6b4768) touched by the code of the function at f (up to its first ret). [venv]

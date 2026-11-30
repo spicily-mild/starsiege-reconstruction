@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sweep: the not-yet-exact functions of recon/ that still call a manager by a RAW object id or through a low-confidence stand-in.
+"""Sweep: the not-yet-exact functions of recon/ that still call a manager by a RAW object id or through a low-confidence stand-in; `--named`: the stand-ins whose retail address already holds another name in the relink map or the names table.
 
 Why (2026-11-30, review of the C98/C99 sessions): three functions of 2026-11-29 became exact or functional when a raw
 `manager->findObject(0x15)` plus a stand-in `extern` (GUESS 0.2) was replaced by the inline the Tribes header already had
@@ -15,10 +15,27 @@ several files (a draft and its partial files) is one row. Then: the raw ids by c
 usage (repo root): python3 -I scripts/standin_sweep.py [--top N | --all] [--exact] [--file SRC.cpp ...]
   --exact   also count the `matching` functions that still hold a raw id (names to recover; the bytes must stay the same)
   --file    scan these files instead of recon/*/code/*.cpp
+  --named [--all] [--root DIR]   (2026-11-30, review of the 126th session) the declarations whose retail address ALREADY holds another
+            name: every `extern ...; // 0xADDR ...` line and every `sub_ADDR(...)` declaration (with its enclosing class) of
+            recon/include/*.h and recon/*/code/*.cpp against the publics of the last relink's map (work/retail_relink/x.map, or SS_MAP;
+            names of swapped objects only: the delinker's labels `@C12_0`, `anc_`, `$..` and the per-file `hsADDR::` namespaces are no
+            names) and, where the map has only a label, tables/function_names_retail.csv (method tribes* or carried:verified at
+            confidence >= 80). A row = the address is defined by a swapped file under a different name or in a different class, so the
+            stand-in cannot link there as written and its real name is known. Rows are ranked by the bytes of the not-matching
+            functions that use the stand-in. Then: the addresses declared under two or more extern names. --root scans another tree.
+            Why: both stand-ins fixed in the 126th session (`listenerSet`, `worldFarPlane`) and the `sub_471734` that Tank and Herc
+            each declared as their own member were named in the relink already; each was found alone, two of them only by a failed
+            swap_preflight.
 A hint list, not a verdict: a row says where to try the header's inline, the strict `try_func.py` (no flag) says whether it helped.
 Gate (2026-11-30): the draft simGuiHudChat.cpp of recon f899042~1 (before the fix of 2026-11-29) lists addLine 0x524ef8 with raw 0x15 and the
 stand-in playHudSound; the fixed draft lists it with 0x27c only. Whole tree that day: 1170 files, 3892 blocks, 88 not matching
 (53,396 B; 26 of them with 0x15, the sound manager), 75 matching (19,524 B).
+Gate of --named (2026-11-30, two rounds; round 1 took a global's public `_name` for another name: 175 rows, 76 of them false): on the
+recon tree of a5b7adf (before the 126th session's fix) it lists the three known cases, 4 of 4 rows: listenerSet 0x5af93c ->
+Sfx::Manager::setListenerTransform, worldFarPlane 0x6eaa10 -> SimTerrain::CurrentScopeDistance, sub_471734 in class Tank and in class
+Herc -> Vehicle::sub_471734 (103 rows in all); on the fixed tree none of the four (99 rows, 18 addresses under two or more names;
+701 extern declarations with an address, 365 sub_ADDR declarations, 50 extern lines left out). The other 99 rows are NOT scored: a
+row is true by construction only as "the map holds another name there"; which of the two names is right is decided with sources.py.
 """
 import csv, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -32,6 +49,100 @@ st = {}
 with open('tables/match_status.csv', newline='') as f:
     for r in csv.DictReader(f): st[int(r['addr'], 16)] = r
 RAW = re.compile(r'findObject\((0x[0-9a-fA-F]+|\d+)\)'); BLK = re.compile(r'^// (0x[0-9a-fA-F]{6})\b', re.M)
+
+
+def named(root):
+    """--named: declarations of a stand-in whose retail address already holds ANOTHER name (see the docstring)."""
+    mp = os.environ.get('SS_MAP', 'work/retail_relink/x.map')
+    SYN = re.compile(r'@\w+_\d+$|anc_|\$|hs[0-9a-f]{6}::')            # the delinker's own labels and the per-file hsADDR namespaces
+    base = {}; real = {}; on = False
+    for l in open(mp, errors='replace'):
+        if 'Publics by Name' in l: on = True; continue
+        if 'Publics by Value' in l: break
+        m = re.match(r'\s*(\d{4}):([0-9A-Fa-f]{8})\s+(.+?)\s*$', l)
+        if not m: continue
+        if not on:
+            if re.match(r'[0-9A-Fa-f]+H\s+_(TEXT|DATA|BSS)\b', m.group(3)): base[m.group(1)] = int(m.group(2), 16)
+        elif m.group(1) in base and not SYN.match(m.group(3)):
+            real.setdefault(base[m.group(1)] + int(m.group(2), 16), set()).add(m.group(3))
+    table = {}
+    with open('tables/function_names_retail.csv', newline='') as f:
+        for r in csv.DictReader(f):
+            if r['best_name'] and (r['method'].startswith(('tribes', 'carried:verified'))) and (r['confidence'] or '0').isdigit() and int(r['confidence']) >= 80:
+                table[int(r['addr'], 16)] = '%s [names table: %s %s]' % (r['best_name'], r['method'], r['confidence'])
+    def parts(n):
+        q = n.split(' [')[0].split('(')[0].strip().split('::'); return q[-1], (q[-2] if len(q) > 1 else '')
+    def other(name, cls, ad, before):
+        """the name retail's address holds when it is not `name` in scope `cls` ('' = file scope), else None"""
+        cands = sorted(real.get(ad, ())) or ([table[ad]] if ad in table else [])
+        if not cands: return None
+        for n in cands:
+            last, qual = parts(n)
+            if not qual and '(' not in n and last.startswith('_'): last = last[1:]      # a C++ global's public is `_name`
+            if last == name and (qual == cls or (not cls and qual and re.search(r'\bnamespace\s+%s\b' % re.escape(qual), before))): return None
+        return cands[0] + (' [relink map]' if ad in real else '')
+    EXT = re.compile(r'^[ \t]*extern\b([^;\n]*);[ \t]*//[ \t]*([^\n]*)', re.M)
+    SUB = re.compile(r'^(\s*)(?!(?:return|else|delete|case|goto|throw)\b)(?:[\w:<>]+[\s\*&]+)+sub_([0-9a-f]{6})\s*\([^;{]*\)[^;{]*;')
+    CLS = re.compile(r'^(?:class|struct)\s+(\w+)\b(?![^{]*;\s*(?://.*)?$)')
+    hits = {}; byaddr = {}; n_ext = n_noaddr = n_sub = 0
+    srcs = sorted(glob.glob(root + '/include/*.h') + glob.glob(root + '/*/code/*.cpp'))
+    for p in srcs:
+        s = open(p, errors='replace').read(); fn = os.path.basename(p)
+        for m in EXT.finditer(s):
+            d = m.group(1).strip()
+            if d.startswith('"'): continue
+            a = re.match(r'(0x[0-9a-fA-F]{6})\b', m.group(2))
+            if not a: n_noaddr += 1; continue
+            f = re.search(r'\(\s*\*\s*(\w+)\s*\)', d) or (re.search(r'([\w~]+)\s*\(', d) if '(' in d else re.search(r'(\w+)\s*(?:\[[^\]]*\]\s*)*(?:=.*)?$', d))
+            if not f: n_noaddr += 1; continue
+            n_ext += 1; name = f.group(1); ad = int(a.group(1), 16)
+            byaddr.setdefault(ad, {}).setdefault(name, set()).add(fn)
+            o = other(name, '', ad, s[:m.start()])
+            if o: hits.setdefault((name, ad, o, 'file scope'), set()).add(fn)
+        cur = ''
+        for l in s.split('\n'):
+            c = CLS.match(l)
+            if c: cur = c.group(1)
+            elif l.startswith('};'): cur = ''
+            m = SUB.match(l)
+            if not m or l.lstrip().startswith('extern') or (not cur and m.group(1)): continue
+            n_sub += 1; ad = int(m.group(2), 16)
+            o = other('sub_' + m.group(2), cur, ad, s)
+            if o: hits.setdefault(('sub_' + m.group(2), ad, o, 'class ' + cur if cur else 'file scope'), set()).add(fn)
+    blocks = []
+    for p in sorted(glob.glob(root + '/*/code/*.cpp')):
+        s = open(p, errors='replace').read(); cuts = [(m.start(), int(m.group(1), 16)) for m in BLK.finditer(s)]
+        blocks += [(ad, s[pos:cuts[k + 1][0] if k + 1 < len(cuts) else len(s)]) for k, (pos, ad) in enumerate(cuts)]
+    use = {}
+    names = sorted(set(k[0] for k in hits))
+    if names:
+        rx = re.compile(r'\b(%s)\b' % '|'.join(map(re.escape, names)))
+        for ad, body in blocks:
+            for n in set(rx.findall(body)): use.setdefault(n, set()).add(ad)
+    def split(n):
+        ads = use.get(n, ()); o = [a for a in ads if (st.get(a) or {}).get('status') != 'matching']
+        return len(o), sum(int((st.get(a) or {}).get('size') or 0) for a in o), len(ads) - len(o)
+    rows = sorted(hits.items(), key=lambda kv: (-split(kv[0][0])[1], -split(kv[0][0])[0], kv[0][0]))
+    print('standin_sweep --named (%s; map %s, %s): %d sources; %d `extern ...; // 0xADDR` declarations, %d `sub_ADDR` declarations;' % (
+        root, mp, __import__('time').strftime('%Y-%m-%d %H:%M', __import__('time').localtime(os.path.getmtime(mp))), len(srcs), n_ext, n_sub))
+    print('  %d declare a name retail\'s address does NOT hold (the relink map names it otherwise, or the names table does at confidence >= 80):' % len(rows))
+    print('  stand-in                  addr      declared            functions using it: open (B) / matching   what the address holds | declared in')
+    for (name, ad, o, where), fl in rows[:top]:
+        u = split(name)
+        print('  %-24s  0x%06x  %-18s  %3d (%6d B) / %3d   %s | %s' % (name[:24], ad, where[:18], u[0], u[1], u[2], o[:86], ' '.join(sorted(fl)[:3]) + (' +%d' % (len(fl) - 3) if len(fl) > 3 else '')))
+    if len(rows) > top: print('  ... %d more rows: --all' % (len(rows) - top))
+    two = sorted(((ad, d) for ad, d in byaddr.items() if len(d) > 1), key=lambda kv: -sum(len(v) for v in kv[1].values()))
+    print('  one address under two or more extern names: %d addresses (only one name can link once the defining file is swapped):' % len(two))
+    for ad, d in two[:top]:
+        print('    0x%06x  %s%s' % (ad, '; '.join('%s (%d: %s)' % (n, len(v), sorted(v)[0]) for n, v in sorted(d.items(), key=lambda kv: -len(kv[1])))[:150],
+                                  '  -> ' + sorted(real[ad])[0][:60] if ad in real else ''))
+    if len(two) > top: print('    ... %d more: --all' % (len(two) - top))
+    print('  left out: %d extern lines whose comment does not start with a 0xADDR (or that did not parse); addresses the map holds only under a delinker label'
+          ' and the table does not name (still true stand-ins); members that are not named sub_ADDR; uses inside headers (inlines).' % n_noaddr)
+    print('  A row is a fact about the NAME (it cannot link there as written); whether the real spelling moves a function: `sources.py NAME`, then strict try_func.py.')
+
+if '--named' in a:
+    named(a[a.index('--root') + 1] if '--root' in a else 'recon'); sys.exit(0)
 rows = {}; ids = {}; nblk = 0
 for p in files:
     s = open(p, errors='replace').read()

@@ -165,7 +165,8 @@ for b in bases:
 import tribes_relatives as _tr   # 2026-11-23: the class itself in Tribes, under any namespace (SmackerCtrl was FearGui::SmackerCtrl)
 o += ['', '## Tribes relatives (scripts/tribes_relatives.py: the class name and the range\'s strings in tribes/; READ the top files before writing:',
       'a hit on the class name or on several distinct strings means a Tribes file to back-port from, skill `backport`)', '```']
-o += _tr.relatives(cls, lo, hi)[0] + ['```']
+_rel = _tr.relatives(cls, lo, hi)[0]
+o += _rel + ['```']
 # 2026-11-25 (owner: our sources are read before a decision): the class and its bases in ALL our sources, recon/include first (the
 # Tribes header copies with retail changes; the section above reads tribes/ only)
 o += ['', '## Our sources (scripts/sources.py: recon/include and matched recon code, Tribes, forks, Tribes 2, June 1999 debug build; use a',
@@ -181,3 +182,8 @@ os.makedirs(_bd, exist_ok=True)
 path = _bd + '/%s.md' % cls.replace('::', '_')
 open(path, 'w').write('\n'.join(o) + '\n')
 print('%s: %d functions, %d lines, %d KB' % (os.path.relpath(path, ROOT), len(funcs), len(o), os.path.getsize(path) // 1024))
+# 2026-11-30 (review of the 126th session): the lead read 11 KB of the GuiPopUpMenu brief to learn that the queue's "Starsiege-only"
+# class was Tribes' fearGuiPopUpMenu.cpp, and the agent read the brief again. The head of the relatives section is the lead's decision
+# (a Tribes file there = a back-port, skill `backport`, one matcher): print it, so the brief itself is read by the agent only.
+print('Tribes relatives (head of the brief section; a Tribes file with the class = a back-port, not a Starsiege-only run):')
+for _l in [x for x in _rel if x.strip()][:6]: print('  ' + _l[:200])

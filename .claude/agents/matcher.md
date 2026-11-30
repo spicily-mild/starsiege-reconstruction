@@ -45,6 +45,13 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   comment and go on. Read `funcdiff --slots` before rewriting a loop whose frame differs (C28). Do not make a second pass over
   functions already at the stop rule.
 - **Gate:** `tools/check_state --full` with your SS_WORK/SS_SWAPS prints `ALL CHECKS PASSED`; give the swaps lines to the lead.
+  **How it is run (2026-11-30; popupmenu spent 9 of its 35 requests, at its largest context, on two checks):** first make the list new,
+  `cp tools/swaps.txt $SS_SWAPS` and append your lines (the lead's list changes while you work: a copy from your start failed on a
+  file of the lead's after 5 min). Then ONE foreground call with Bash `timeout: 600000`:
+  `timeout 580 tools/check_state --full > work/<name>/check.log 2>&1; tail -3 work/<name>/check.log` (about 6 min). Never in the
+  background and never `sleep` and look: every look reads your whole context again. A failure on a file that is not yours:
+  `diff tools/swaps.txt $SS_SWAPS`, copy again, run ONCE more, and say so in the report. When the brief says "no full check", the gate
+  is `swap_preflight.py` clean for every line; the lead's accept runs the check.
   **At the end `work/<name>/swaps.txt` holds exactly the lines that passed that gate** (2026-11-25: a run left a failing line in it and
   kept the passing list as `swaps_a.txt`; the lead's accept reads only `swaps.txt`). Give the lines in a fenced block of the report.
 - **An address already in `tools/swaps.txt` is done** (2026-11-25: `grep -i ADDR tools/swaps.txt` before cutting a part; twin files
