@@ -1,0 +1,19 @@
+@@ old
+      bool tiny = len * len < 1.0e-12f;
+      float scale = tiny ? 0.0f : 1.0f / len;
+@@ a
+      float scale;
+      if (len * len < 1.0e-12f)
+         scale = 0.0f;
+      else
+         scale = 1.0f / len;
+@@ b
+      float scale = len * len < 1.0e-12f ? 0.0f : 1.0f / len;
+@@ c
+      float scale = tinyLen(len) ? 0.0f : 1.0f / len;
+@@@ recon/program/code/Weapon_p25.cpp
+@@ old
+// 0x49a1b4: moves
+@@ c
+inline bool tinyLen(float v) { return v * v < 1.0e-12f; }
+// 0x49a1b4: moves

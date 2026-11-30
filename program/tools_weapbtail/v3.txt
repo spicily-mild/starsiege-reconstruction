@@ -1,0 +1,21 @@
+@@ old
+   if (pr->playerObj)
+      address.set(pr->playerObj);
+@@ a
+   SimObject *obj = pr->playerObj;
+   if (obj)
+      address.set(obj);
+@@ b
+   if (pr->playerObj)
+   {
+      address.pObject = pr->playerObj;
+      address.objectId = -1;
+      address.managerId = 0;
+   }
+@@ c
+   SimObject *obj;
+   if ((obj = pr->playerObj) != 0)
+      address.set(obj);
+@@ d
+   if (SimObject *obj = pr->playerObj)
+      address.set(obj);

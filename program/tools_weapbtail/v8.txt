@@ -1,0 +1,14 @@
+@@ old
+      float lenSq = drift[1] * drift[1] + drift[2] * drift[2] + drift[3] * drift[3];
+      float root = m_sqrt(lenSq);
+@@ a
+      Point3F &v = *(Point3F *) &drift[1];
+      float root = m_sqrt(v.lenSq());
+@@ b
+      Point3F &v = *(Point3F *) &drift[1];
+      float root = v.len();
+@@ c
+      float root = ((Point3F *) &drift[1])->len();
+@@ d
+      float lenSq = drift[1] * drift[1] + drift[2] * drift[2] + drift[3] * drift[3];
+      float root = m_sqrtf(lenSq);

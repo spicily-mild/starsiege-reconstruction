@@ -1,0 +1,10 @@
+@@ old
+      float len = 1.3333333333333333333L * root;
+@@ a
+      float len = (4.0L / 3.0L) * root;
+@@ b
+      float len = 1.33333333333333333333333L * root;
+@@ c
+      float len = 1.3333333333333333334L * root;
+@@ d
+      float len = 1.33333333333333333337L * root;

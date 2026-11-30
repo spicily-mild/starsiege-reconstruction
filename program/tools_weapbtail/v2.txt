@@ -1,0 +1,14 @@
+@@ old
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(PlayerManagerId));
+   PlayerManager::PlayerRep *pr = pm->findClient(ps->getId());
+   if (pr->playerObj)
+      address.set(pr->playerObj);
+@@ a
+   PlayerManager *pm = findPM(manager);
+   PlayerManager::PlayerRep *pr = pm->findClient(ps->getId());
+   if (pr->playerObj)
+      address.set(pr->playerObj);
+@@ b
+   PlayerManager::PlayerRep *pr = findPM(manager)->findClient(ps->getId());
+   if (pr->playerObj)
+      address.set(pr->playerObj);

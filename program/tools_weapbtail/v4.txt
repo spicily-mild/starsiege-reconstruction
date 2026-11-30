@@ -1,0 +1,10 @@
+@@ old
+   effects = l;
+   if (l)
+@@ a
+   if ((effects = l) != 0)
+@@ b
+   effects = l;
+   if (effects)
+@@ c
+   if (effects = l)

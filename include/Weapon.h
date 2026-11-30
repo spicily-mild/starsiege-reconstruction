@@ -225,7 +225,7 @@ public:
    Point3F *pendingTargetPtr;            // +0x1c0
    int   pendingSpeed;                   // +0x1c4 (int: retail copies the int argument of fire() bitwise; was float; name a GUESS)
    int   pending1c8;                     // +0x1c8
-   void *effects;                        // +0x1cc (WeaponEffectList, owned by the array)
+   WeaponEffectList *effects;            // +0x1cc (WeaponEffectList, owned by the array)
    fxRenderImage image;                  // +0x1d0 (the muzzle flash)
    Weapon(int id);                       // 0x498188
    virtual ~Weapon();                    // 0x4982f4
@@ -308,11 +308,17 @@ class WeaponEffectList
 public:
    SimManager *manager;                  // +0x00 (set by init 0x49a1e4)
    Vector<Weapon *> weapons;             // +0x04
-   char  pad14[0x40 - 0x14];
+   float calm;                           // +0x14 (init's argument; GUESS 0.3)
+   float jitter[4];                      // +0x18 (four random offsets; GUESS 0.3)
+   float drift[4];                       // +0x28 (four velocities; GUESS 0.3)
+   float nextTime;                       // +0x38 (-1.0 in init; GUESS 0.3)
+   float lastTime;                       // +0x3c (-1.0 in init; GUESS 0.3)
    bool  destroying;                     // +0x40
    WeaponEffectList() { destroying = false; }
    ~WeaponEffectList();                  // 0x49a670
    void  init(SimManager *m, float arg);   // 0x49a1e4
+   void  update();                       // 0x49a310 (GUESS name)
+   void  remove(Weapon *w);              // 0x49a618 (GUESS name)
 };
 
 // The 0x50-byte entry the array adds to the HUD list at +0xec (0x495684). GUESS (0.2): fields at their offsets.

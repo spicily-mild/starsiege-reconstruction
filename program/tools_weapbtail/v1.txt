@@ -1,0 +1,27 @@
+@@ old
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(PlayerManagerId));
+   PlayerManager::PlayerRep *pr = pm->findClient(ps->getId());
+   if (pr->playerObj)
+      address.set(pr->playerObj);
+@@ a
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(PlayerManagerId));
+   PlayerManager::PlayerRep *pr = pm->findClient(ps->getId());
+   Vehicle *obj = pr->playerObj;
+   if (obj)
+      address.set(obj);
+@@ b
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(PlayerManagerId));
+   if (pm->findClient(ps->getId())->playerObj)
+      address.set(pm->findClient(ps->getId())->playerObj);
+@@ c
+   int id = ps->getId();
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(manager->findObject(PlayerManagerId));
+   PlayerManager::PlayerRep *pr = pm->findClient(id);
+   if (pr->playerObj)
+      address.set(pr->playerObj);
+@@ d
+   SimObject *o = manager->findObject(PlayerManagerId);
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(o);
+   PlayerManager::PlayerRep *pr = pm->findClient(ps->getId());
+   if (pr->playerObj)
+      address.set(pr->playerObj);
