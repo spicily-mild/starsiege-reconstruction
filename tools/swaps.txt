@@ -1085,3 +1085,8 @@ recon/program/code/simGuiPhoneList_p2.cpp 4e6dbc 6d82d0
 recon/program/code/spMainDelegate_p2.cpp 53f520 6e5935   # spmain2 2026-11-30 (lead): 7 functions 0x53f520-0x53feb4 (startSingleGame..noteMissionPlanet); callees renamed to the swapped files' names (hudSetMode, clearObject3, sub_419414; 0x53fb3c playIntroCinematic in debrief/saveLoad)
 recon/program/code/spMainDelegate_p3.cpp 540758 6e5d58
 recon/program/code/guiStatusDisp.cpp 4f27cc 6d944c
+recon/program/code/hercPlugin_p1.cpp 4a4e6c 6c7d80
+recon/program/code/hercPlugin_p2.cpp 4a8eb0
+recon/program/code/turret_x2.cpp 443b38
+recon/program/code/hudManager_p5b.cpp 509dfc 6dc73d
+recon/program/code/debriefDelegate_p1b.cpp 542554 6e6507

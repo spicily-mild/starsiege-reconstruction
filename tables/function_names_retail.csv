@@ -2908,7 +2908,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4a4e6c,1016,HercPlugin::init,carried:vtable-sibling,75,0x4a8858,vtable HercPlugin#3 [same-strings],HercPlugin#3
 0x4a5264,4,HercPlugin::endFrame,carried:vtable-sibling,75,0x4a8c50,vtable HercPlugin#5 [same-size],HercPlugin#5
 0x4a5268,15432,HercPlugin::consoleCallback,carried:vtable-sibling,75,0x4a8e04,vtable HercPlugin#0 [changed?],HercPlugin#0
-0x4a8eb0,428,,start:status,,,,
+0x4a8eb0,260,,start:status,,,,
+0x4a8fb4,168,,start:status,,,,
 0x4a905c,260,,,,,,
 0x4a9160,664,,,,,,
 0x4a93f8,28,MissionEditor::RenderImage::~RenderImage,carried:vtable-sibling,75,0x4ad014,vtable MissionEditor::RenderImage#0 [same-size],MissionEditor::RenderImage#0

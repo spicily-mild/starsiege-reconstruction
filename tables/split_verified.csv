@@ -152,6 +152,7 @@ recon/program/code/turret_p4.cpp,turret_p4.obj,0x4436a8,0x443778,,,1
 recon/program/code/turret_p5b.cpp,turret_p5b.obj,0x443a24,0x443a2c,,,1
 recon/program/code/turret_p5c.cpp,turret_p5c.obj,0x443a2c,0x443a4c,,,1
 recon/twins/int/code/Turret_443a4c.cpp,Turret_443a4c.obj,0x443a4c,0x443a88,,,1
+recon/program/code/turret_x2.cpp,turret_x2.obj,0x443b38,0x443b78,,,1
 recon/program/code/turret_p2a.cpp,turret_p2a.obj,0x444da4,0x444dd8,,,1
 recon/twins/int/code/EditControlSel_4453a4.cpp,EditControlSel_4453a4.obj,0x4453a4,0x4453d8,,,1
 recon/program/code/turret_p1a.cpp,turret_p1a.obj,0x446414,0x4465e4,,,1
@@ -375,6 +376,8 @@ recon/program/code/herc_p2f.cpp,herc_p2f.obj,0x4a464c,0x4a4730,,,1
 recon/program/code/herc_p2g.cpp,herc_p2g.obj,0x4a47f8,0x4a4a58,,,1
 recon/program/code/herc_p2h.cpp,herc_p2h.obj,0x4a4a58,0x4a4d78,0x6c7c78,0x6c7d70,3
 recon/program/code/helperSet_4a4d78.cpp,helperSet_4a4d78.obj,0x4a4d78,0x4a4e6c,,,1
+recon/program/code/hercPlugin_p1.cpp,hercPlugin_p1.obj,0x4a4e6c,0x4a5268,0x6c7d80,0x6c8050,1
+recon/program/code/hercPlugin_p2.cpp,hercPlugin_p2.obj,0x4a8eb0,0x4a8fb4,,,1
 recon/program/code/helperSet_4a99b4.cpp,helperSet_4a99b4.obj,0x4a99b4,0x4a9aa8,,,1
 recon/program/code/chatHelpers_4a9ae4.cpp,chatHelpers_4a9ae4.obj,0x4a9ae4,0x4a9b58,,,1
 recon/program/code/vehicleOrders_p1.cpp,vehicleOrders_p1.obj,0x4abbe0,0x4abe70,,,2
@@ -559,6 +562,7 @@ recon/program/code/helperSet_509120.cpp,helperSet_509120.obj,0x509120,0x509214,,
 recon/program/code/hudManager_p3.cpp,hudManager_p3.obj,0x50926c,0x5093fc,,,1
 recon/program/code/hudManager_p4.cpp,hudManager_p4.obj,0x5094d4,0x509690,0x6dc6f4,0x6dc718,1
 recon/program/code/hudManager_p5.cpp,hudManager_p5.obj,0x509b18,0x509dfc,,,1
+recon/program/code/hudManager_p5b.cpp,hudManager_p5b.obj,0x509dfc,0x509f6c,0x6dc73c,0x6dc758,1
 recon/program/code/hudManager_p6.cpp,hudManager_p6.obj,0x509f6c,0x50a204,0x6dc758,0x6dc764,1
 recon/program/code/helperSet_50a454.cpp,helperSet_50a454.obj,0x50a454,0x50a548,,,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
@@ -696,6 +700,7 @@ recon/program/code/saveLoadDelegate_p1.cpp,saveLoadDelegate_p1.obj,0x541988,0x54
 recon/program/code/saveLoadDelegate_p2.cpp,saveLoadDelegate_p2.obj,0x541b90,0x541c34,0x6e62e0,0x6e6300,1
 recon/program/code/saveLoadDelegate_p3.cpp,saveLoadDelegate_p3.obj,0x541cd4,0x5423e8,0x6e6300,0x6e641c,1
 recon/program/code/helperSet_5423f0.cpp,helperSet_5423f0.obj,0x5423f0,0x5424e4,,,1
+recon/program/code/debriefDelegate_p1b.cpp,debriefDelegate_p1b.obj,0x542554,0x542600,0x6e6504,0x6e651c,2
 recon/program/code/debriefDelegate_p2.cpp,debriefDelegate_p2.obj,0x542600,0x542738,,,1
 recon/program/code/helperSet_546e2c.cpp,helperSet_546e2c.obj,0x546e2c,0x546f20,,,1
 recon/program/code/inputConfigDelegate_p1.cpp,inputConfigDelegate_p1.obj,0x547c48,0x54862c,0x6e68e4,0x6e6a84,2

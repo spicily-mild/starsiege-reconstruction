@@ -6035,6 +6035,8 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Failed and parked: simCameraOrbit_p9 (0x404fd0-0x4053d4: 456 B of communals before 0x404dec, trap 18); esCSDelegate_p4/_p5 (0x45e444, 0x45e8e0,
   1,829 B exact: with them in, the library objects p_scane/p_rastdc get zeroed data at 0x7049b8/0x70dba0, the symptom of dustManager_p1c; cause open).
   check_state --full: ALL CHECKS PASSED, 1061 files, 63.157%.
+- esshapeinst 2026-11-30: 0x464c44-0x46545c is the end-of-TU communal and typeinfo tail of the Damage/ESDamage file; 1216 B at 0x464cac are type
+  descriptors; only the whole esDamage.cpp can place it
 
 ## 2026-11-30 (125th): three parked lines in; mid-dword device for aligned odd-length runs
 esCSDelegate p4 (0x45e444) and p5 (0x45e8e0) had been parked on "p_scane/p_rastdc data zeroed": a misread; those lines and 11 B of `.text`
@@ -6042,3 +6044,12 @@ at 0x6b3322 are in every relink, passing ones too (masked). With both unparked: 
 0x6bb238) really failed: 3 B at 0x6bb319 were ILINK32's 0x90 fill after the 225-B table, retail 0. `omf_communal.borrow_data_edges` now also
 borrows the tail of an aligned run of odd length unless retail has the 0x90 fill there (first try without that guard broke TASM ts_shadow,
 2 B at 0x7007aa). 1064 lines, ALL CHECKS PASSED. Details: `docs/HARNESS.md` "Mid-dword _DATA"; `tables/blockers.csv` rows updated.
+
+## 2026-11-30 (125th, cont.): wave of two; the soundFX.h inlines
+Wave (workflow starsiege-classruns, 2 Sonnet matchers, 37 tool calls, 162k subagent tokens): hercplugin p1 (init, endFrame) and p2
+(0x4a8eb0) in, 3 functions; consoleCallback 0x4a5268 (15,432 B) not worked. esshapeinst stopped early: 0x464c44-0x46545c is the communal and
+type-descriptor tail of esDamage.cpp, placeable only with that file whole. Stand-in sweep (STATUS C): replacing findObject(0x15) by hand with
+the Sfx::Manager inlines of soundFX.h made SimGui::HudMtrCtrl::playSound 0x513db0 (91.7%), DebriefDelegate::onRemove 0x5425b8 (89.7%),
+Turret::showNotice 0x443b38 (90% -S; also needs `manager != getManager(SERVER)`), HudManager::onRender 0x509dfc (97.4%; also needs
+`computerOn ? 0x706df : 0x706e0`) SAME-SHAPE. New lines: turret_x2 (whole file), hudManager_p5b (onRender), debriefDelegate_p1b (preRender,
+onRemove). Stand-ins ClientObject15::fn5af408 and hudPlaySound recorded in tables/placeholder_names.csv. 1069 files, 63.312%, ALL CHECKS PASSED.

@@ -1258,7 +1258,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x443a4c,Turret::processQuery,class:Turret+HercPlugin,60,matching,100.0,0,,integration-relink,0
 0x443a88,,class:Turret+HercPlugin,56,unstarted,,0,,,0
 0x443ac0,,class:Turret+HercPlugin,120,unstarted,,0,,,0
-0x443b38,,class:Turret+HercPlugin,64,unstarted,,0,,,0
+0x443b38,,class:Turret+HercPlugin,64,matching,100.0,0,,integration-relink,0
 0x443b78,,class:Turret+HercPlugin,60,unstarted,,0,,,0
 0x443bb4,,class:Turret+HercPlugin,132,unstarted,,0,,,0
 0x443c38,,class:Turret+HercPlugin,60,unstarted,,0,,,0
@@ -2905,10 +2905,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4a4e30,,class:Persistent::TaggedClass<Herc>,20,matching,100.0,0,,integration-relink,0
 0x4a4e44,,class:Persistent::TaggedClass<Herc>,12,matching,100.0,0,,integration-relink,0
 0x4a4e50,,class:Persistent::TaggedClass<Herc>,28,matching,100.0,0,,integration-relink,0
-0x4a4e6c,HercPlugin::init,class:HercPlugin,1016,unstarted,,0,,,0
-0x4a5264,HercPlugin::endFrame,class:HercPlugin,4,unstarted,,0,,,0
+0x4a4e6c,HercPlugin::init,class:HercPlugin,1016,matching,100.0,0,,integration-relink,0
+0x4a5264,HercPlugin::endFrame,class:HercPlugin,4,matching,100.0,0,,integration-relink,0
 0x4a5268,HercPlugin::consoleCallback,class:HercPlugin,15432,unstarted,,0,,,0
-0x4a8eb0,,class:HercPlugin,428,unstarted,,0,,,0
+0x4a8eb0,,class:HercPlugin,260,matching,100.0,0,,integration-relink,0
+0x4a8fb4,,class:HercPlugin,168,unstarted,,0,,,0
 0x4a905c,,class:HercPlugin,260,unstarted,,0,,,0
 0x4a9160,,class:HercPlugin,664,unstarted,,0,,,0
 0x4a93f8,MissionEditor::RenderImage::~RenderImage,class:MissionEditor::RenderImage,28,unstarted,,0,,,0
@@ -5855,7 +5856,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x509d90,SimGui::HudManager::processEvent,class:SimGui::HudManager,24,matching,100.0,0,,integration-relink,0
 0x509da8,,class:SimGui::HudManager,72,matching,100.0,0,,integration-relink,0
 0x509df0,SimGui::HudManager::onPreRender,class:SimGui::HudManager,12,matching,100.0,0,,integration-relink,0
-0x509dfc,SimGui::HudManager::onRender,class:SimGui::HudManager,368,unstarted,,0,,,0
+0x509dfc,SimGui::HudManager::onRender,class:SimGui::HudManager,368,matching,100.0,0,,integration-relink,0
 0x509f6c,,class:SimGui::HudManager,548,matching,100.0,0,,integration-relink,0
 0x50a190,,class:SimGui::HudManager,40,matching,100.0,0,,integration-relink,0
 0x50a1b8,,class:SimGui::HudManager,48,matching,100.0,0,,integration-relink,0
@@ -7304,8 +7305,8 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x5424bc,,class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate,12,matching,100.0,0,,integration-relink,0
 0x5424c8,,class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate,28,matching,100.0,0,,integration-relink,0
 0x5424e4,,class:SimGui::SaveLoadDelegate::SimGui+SimGui::SaveLoadDelegate+SaveLoadDelegate,112,unstarted,,0,,,0
-0x542554,SimGui::DebriefDelegate::SimGui::Delegate_vfunc_23,class:SimGui::DebriefDelegate::SimGui,100,unstarted,,0,,,0
-0x5425b8,SimGui::DebriefDelegate::onRemove,class:SimGui::DebriefDelegate,72,unstarted,,0,,,0
+0x542554,SimGui::DebriefDelegate::SimGui::Delegate_vfunc_23,class:SimGui::DebriefDelegate::SimGui,100,matching,100.0,0,,integration-relink,0
+0x5425b8,SimGui::DebriefDelegate::onRemove,class:SimGui::DebriefDelegate,72,matching,100.0,0,,integration-relink,0
 0x542600,SimGui::DebriefDelegate::vfunc_32,class:SimGui::DebriefDelegate,312,matching,100.0,0,,integration-relink,0
 0x542738,,class:SimGui::DebriefDelegate,1796,unstarted,,0,,,0
 0x542e3c,SimGui::DebriefDelegate::onAdd,class:SimGui::DebriefDelegate,624,unstarted,,0,,,0

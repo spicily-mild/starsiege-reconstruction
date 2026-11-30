@@ -112,6 +112,15 @@ addr,size,source,file,symbol
 0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
 0x53e8ac,29,twin,job11,J11P53e8ac::step
+0x5424e4,109,recon,debriefDelegate,@SimGui@DebriefDelegate@$bctr$qqrv
+0x542554,100,recon,debriefDelegate,@SimGui@DebriefDelegate@preRender$qqrv
+0x5425b8,70,recon,debriefDelegate,@SimGui@DebriefDelegate@onRemove$qqrv
+0x542e3c,624,recon,debriefDelegate,@SimGui@DebriefDelegate@onAdd$qqrv
+0x5430ac,294,recon,debriefDelegate,@SimGui@DebriefDelegate@addTextWrap$qqrlpxcp14SimGui@Control
+0x5431d4,176,recon,debriefDelegate,@SimGui@DebriefDelegate@addSimpleText$qqrlpxcp14SimGui@Contr
+0x543288,106,recon,debriefDelegate,@SimGui@DebriefDelegate@addPanel$qqrrx7Point2It1p14SimGui@Co
+0x5432f4,217,recon,debriefDelegate,@SimGui@DebriefDelegate@addTextFormat$qqrlpxcp14SimGui@Contr
+0x5433d0,167,recon,debriefDelegate,@SimGui@DebriefDelegate@addBulletText$qqrlpxcp14SimGui@Contr
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc
 0x54c2d0,6,recon,snowfall,@Snowfall@getClass$qqrv

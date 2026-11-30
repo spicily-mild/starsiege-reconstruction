@@ -2482,3 +2482,7 @@ addr,name,confidence,evidence
 0x4f2d44,SimGui::GuiStatusDisp::inspectWrite,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
 0x4f2ddc,SimGui::GuiStatusDisp::read,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
 0x4f2e6c,SimGui::GuiStatusDisp::write,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x443b38,Turret::showNotice,30,exact recon (recon/program/code/turret_x2.cpp); guess from retail use
+0x4a4e6c,HercPlugin::init,30,exact recon (recon/program/code/hercPlugin_p1.cpp); guess from retail use
+0x4a5264,HercPlugin::endFrame,30,exact recon (recon/program/code/hercPlugin_p1.cpp); guess from retail use
+0x4a8eb0,postCameraEasyEvent,30,exact recon (recon/program/code/hercPlugin_p2.cpp); guess from retail use
