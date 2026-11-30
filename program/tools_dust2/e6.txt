@@ -1,0 +1,20 @@
+@@ old
+   res = shapes[dustShape[hi][lo]];
+@@ base
+   res = shapes[dustShape[hi][lo]];
+@@ idx
+   int si = dustShape[hi][lo];
+   res = shapes[si];
+@@ ptradd
+   res = *(shapes + dustShape[hi][lo]);
+@@ opcall
+   res.operator=(shapes[dustShape[hi][lo]]);
+@@ ucidx
+   unsigned char si = dustShape[hi][lo];
+   Resource<TS::Shape> *sp = &shapes[si];
+   res = *sp;
+@@ constref
+   const Resource<TS::Shape> &cr = shapes[dustShape[hi][lo]];
+   res = cr;
+@@ cast
+   res = (const Resource<TS::Shape> &)shapes[dustShape[hi][lo]];

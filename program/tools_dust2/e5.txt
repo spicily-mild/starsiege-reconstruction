@@ -1,0 +1,44 @@
+@@ old
+      DustPuff *p = pool->freeHead;
+      if (p)
+      {
+         pool->freeHead = p->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+@@ base
+      DustPuff *p = pool->freeHead;
+      if (p)
+      {
+         pool->freeHead = p->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+@@ v1
+      DustPuff *p;
+      if (pool->freeHead)
+      {
+         p = pool->freeHead;
+         pool->freeHead = p->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+@@ v2
+      DustPuff *p;
+      if (p = pool->freeHead)
+      {
+         pool->freeHead = p->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+@@ v3
+      DustPuff *p = pool->freeHead;
+      if (pool->freeHead)
+      {
+         pool->freeHead = p->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+@@ v4
+      DustPuff *p;
+      if (pool->freeHead != 0)
+      {
+         p = pool->freeHead;
+         pool->freeHead = pool->freeHead->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;

@@ -1,0 +1,5 @@
+start _DustManager_emit_qqrrx7Point3Fii_0x45bd48: exact False, same size False, -S 93.3%, raw 84.3%
+round 1: 55 candidates
+  better: swap_decls  exact False same size False -S 95.7 raw 95.7
+round 2: 154 candidates
+round 3: 145 candidates

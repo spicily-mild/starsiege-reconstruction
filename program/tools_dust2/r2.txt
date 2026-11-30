@@ -1,0 +1,48 @@
+@@ old
+   Point3F camPos = rc.getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+@@ base
+   Point3F camPos = rc.getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+@@ cam
+   Point3F camPos;
+   camPos = rc.getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+@@ rng
+   Point3F camPos = rc.getCamera()->getTCW().p;
+   extern float fxDetail;
+   float range = fxDetail;
+   if (range >= 0.3f)
+   {
+      range = 1500.0f * range;
+      range *= range;
+@@ camrng
+   Point3F camPos;
+   camPos = rc.getCamera()->getTCW().p;
+   extern float fxDetail;
+   float range = fxDetail;
+   if (range >= 0.3f)
+   {
+      range = 1500.0f * range;
+      range *= range;
+@@ camrng2
+   Point3F camPos;
+   extern float fxDetail;
+   float range = fxDetail;
+   camPos = rc.getCamera()->getTCW().p;
+   if (range >= 0.3f)
+   {
+      range = 1500.0f * range;
+      range *= range;

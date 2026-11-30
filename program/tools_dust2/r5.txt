@@ -1,0 +1,213 @@
+@@ old
+bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
+{
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   Point3F camPos = rc->getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}
+
+@@ base
+bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
+{
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   Point3F camPos = rc->getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}
+
+@@ rf
+bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
+{
+   float range;
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   Point3F camPos = rc->getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      range = 1500.0f * fxDetail;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}
+
+@@ rf3
+bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
+{
+   float range = fxDetail;
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   Point3F camPos = rc->getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      range = 1500.0f * range;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}
+
+@@ rf4
+bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
+{
+   extern float fxDetail;
+   float range = fxDetail;
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   Point3F camPos = rc->getCamera()->getTCW().p;
+   if (range >= 0.3f)
+   {
+      range = 1500.0f * range;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}
+

@@ -1,0 +1,20 @@
+// 0x4e5c68 (GUESS 0.3)
+void GuiServerList::removeAddress(const char *address)
+{
+   for (int i = 0; i < servers.size(); i++)
+   {
+      const char *a = servers[i]->address;
+      if (!strcmp(address, a))
+      {
+         int next = i + 1;
+         if (next >= servers.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete servers[i];
+         servers.erase(i);
+         sort();
+         break;
+      }
+   }
+}
+

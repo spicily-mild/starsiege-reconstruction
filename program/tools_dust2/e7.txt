@@ -1,0 +1,59 @@
+@@ old
+   int lo = kind & 0xff;
+   int hi = (kind & 0xff00) >> 8;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+      DustPuff *p;
+@@ base
+   int lo = kind & 0xff;
+   int hi = (kind & 0xff00) >> 8;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+      DustPuff *p;
+@@ top
+   int lo = kind & 0xff;
+   int hi = (kind & 0xff00) >> 8;
+   DustPool *pool;
+   DustPuff *p;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      pool = pools[lo];
+@@ top2
+   DustPool *pool;
+   DustPuff *p;
+   int lo = kind & 0xff;
+   int hi = (kind & 0xff00) >> 8;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      pool = pools[lo];
+@@ topucidx
+   int lo = kind & 0xff;
+   int hi = (kind & 0xff00) >> 8;
+   DustPool *pool;
+   DustPuff *p;
+   Resource<TS::Shape> res;
+   unsigned char si = dustShape[hi][lo];
+   res = shapes[si];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      pool = pools[lo];

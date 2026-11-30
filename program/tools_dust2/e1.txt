@@ -1,0 +1,22 @@
+@@ old
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+@@ base
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+@@ refvar
+   Resource<TS::Shape> res;
+   Resource<TS::Shape> &src = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+   res = src;
+@@ ptrvar
+   Resource<TS::Shape> res;
+   Resource<TS::Shape> *src = &shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+   res = *src;
+@@ idxvar
+   int si = dustShape[(kind & 0xff00) >> 8][lo];
+   Resource<TS::Shape> res;
+   res = shapes[si];
+@@ resobj
+   Resource<TS::Shape> res;
+   res = (ResourceObject*)0;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];

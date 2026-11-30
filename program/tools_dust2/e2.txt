@@ -1,0 +1,46 @@
+@@ old
+   int lo = kind & 0xff;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+@@ base
+   int lo = kind & 0xff;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+@@ nolo
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[(kind & 0xff00) >> 8][kind & 0xff]];
+   if ((bool)res)
+   {
+      if (pools[kind & 0xff] == 0)
+         makePool(kind & 0xff);
+      DustPool *pool = pools[kind & 0xff];
+@@ hilo
+   int hi = (kind & 0xff00) >> 8;
+   int lo = kind & 0xff;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+@@ lohi
+   int lo = kind & 0xff;
+   int hi = (kind >> 8) & 0xff;
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];

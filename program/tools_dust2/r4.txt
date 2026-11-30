@@ -1,0 +1,28 @@
+@@ old
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+@@ base
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+@@ rangefirst
+   float range;
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+@@ rangefirst2
+   float range;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+@@ rangefirst3
+   TSRenderContext *rc = q->renderContext;
+   float range;
+   TS::SceneLighting *lights = rc->getLights();
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;

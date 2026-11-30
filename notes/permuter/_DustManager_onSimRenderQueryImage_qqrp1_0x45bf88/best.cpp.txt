@@ -1,0 +1,41 @@
+{
+   Point3F camPos;
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+   {
+      light = (*lights)[0];
+      saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
+   }
+   q->count = 0;
+   camPos = rc->getCamera()->getTCW().p;
+   extern float fxDetail;
+   if (fxDetail >= 0.3f)
+   {
+      float range = 1500.0f * fxDetail;
+      range *= range;
+      for (int i = 0; i < 15 && q->count < 256; i++)
+      {
+         if (pools[i])
+            for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
+            {
+               Point3F d;
+               d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+               {
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
+                  q->image[q->count++] = &p->image;
+               }
+            }
+      }
+   }
+   lights->setAmbientIntensity(saveAmbient);
+   if (light)
+      light->setIntensity(saveDirectional);
+   return true;
+}

@@ -1,0 +1,40 @@
+{
+   int lo = kind & 0xff;
+   Resource<TS::Shape> res;
+   int hi = (kind & 0xff00) >> 8;
+   res = shapes[dustShape[hi][lo]];
+   if ((bool)res)
+   {
+      if (pools[lo] == 0)
+         makePool(lo);
+      DustPool *pool = pools[lo];
+      DustPuff *p;
+      if (pool->freeHead != 0)
+      {
+         p = pool->freeHead;
+         pool->freeHead = pool->freeHead->next;
+         if (pool->freeHead == 0)
+            pool->freeTail = 0;
+         if (p->image.shape == 0)
+         {
+            p->image.transform.identity();
+            p->image.shape = new TS::ShapeInstance(res, *rm);
+            p->image.thread = p->image.shape->CreateThread();
+            p->image.thread->setTimeScale(0.8 * p->image.thread->getSequence().fDuration);
+         }
+         if (pool->activeHead)
+            pool->activeHead->prev = p;
+         p->next = pool->activeHead;
+         p->prev = 0;
+         pool->activeHead = p;
+         if (pool->activeTail == 0)
+            pool->activeTail = p;
+         p->image.transform.p = pos;
+         p->timeLeft = 0.75f + rng.getFloat(0.95f - 0.75f);
+         p->fadeDelay = 0.25f;
+         p->image.thread->SetPosition(0);
+         p->image.shape->setAlphaAlways(true, 1.0f);
+         p->active = true;
+      }
+   }
+}

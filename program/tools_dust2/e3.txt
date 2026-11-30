@@ -1,0 +1,10 @@
+@@ old
+         p->timeLeft = rng.getFloat(0.75f, 0.95f);
+@@ base
+         p->timeLeft = rng.getFloat(0.75f, 0.95f);
+@@ f02
+         p->timeLeft = rng.getFloat(0.2f) + 0.75f;
+@@ f02b
+         p->timeLeft = 0.75f + rng.getFloat(0.2f);
+@@ f02c
+         p->timeLeft = 0.75f + rng.getFloat(0.95f - 0.75f);

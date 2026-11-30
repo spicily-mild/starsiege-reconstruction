@@ -1,0 +1,41 @@
+@@ old
+   TSRenderContext &rc = *q->renderContext;
+   TS::SceneLighting *lights = rc.getLights();
+   manager->findObject(7);
+   ColorF saveAmbient = lights->getAmbientIntensity();
+   TS::Light *light = 0;
+   ColorF saveDirectional;
+   if (lights->size() > 0)
+@@ base
+   TSRenderContext &rc = *q->renderContext;
+   TS::SceneLighting *lights = rc.getLights();
+   manager->findObject(7);
+   ColorF saveAmbient = lights->getAmbientIntensity();
+   TS::Light *light = 0;
+   ColorF saveDirectional;
+   if (lights->size() > 0)
+@@ a
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext &rc = *q->renderContext;
+   TS::SceneLighting *lights = rc.getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)
+@@ b
+   TS::Light *light = 0;
+   TSRenderContext &rc = *q->renderContext;
+   TS::SceneLighting *lights = rc.getLights();
+   manager->findObject(7);
+   ColorF saveAmbient = lights->getAmbientIntensity();
+   ColorF saveDirectional;
+   if (lights->size() > 0)
+@@ c
+   TS::Light *light = 0;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rcp = q->renderContext;
+   TSRenderContext &rc = *rcp;
+   TS::SceneLighting *lights = rc.getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
+   if (lights->size() > 0)

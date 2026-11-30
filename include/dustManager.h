@@ -70,7 +70,8 @@ public:
    bool onAdd();                              // slot 13, 0x45bbc4
    void onRemove();                           // slot 14, 0x45bc90
    void makePool(int kind);                   // 0x45bca4 (GUESS 0.3: 50 puffs on the free list)
-   void emit(const Point3F &pos, int kind);// 0x45bd48 (GUESS 0.3: takes a puff from the pool of kind & 0xff, shape from the table)
+   void emit(const Point3F &pos, int kind, int unused);// 0x45bd48 (GUESS 0.3: takes a puff from the pool of kind & 0xff, shape from the table)
+                                              // retail `ret 4`: a 4th stack argument never read (run dust2; the caller ESPluginInstance 0x4a0846 pushes [[obj+0x598]+0x230])
    bool onSimRenderQueryImage(SimRenderQueryImage *q);   // 0x45bf88 (GUESS 0.4)
    bool updatePuff(DustPuff *p, float dt);    // 0x45c1dc (GUESS 0.3; this unused)
    bool onSimTimerEvent(const SimTimerEvent *ev);        // 0x45c2a0 (GUESS 0.4)

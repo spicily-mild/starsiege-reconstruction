@@ -1,0 +1,16 @@
+@@ old
+   res = shapes[dustShape[hi][lo]];
+@@ base
+   res = shapes[dustShape[hi][lo]];
+@@ row
+   const unsigned char *row = dustShape[hi];
+   res = shapes[row[lo]];
+@@ row2
+   unsigned char *row = (unsigned char *)dustShape[hi];
+   res = shapes[row[lo]];
+@@ flat
+   res = shapes[((const unsigned char *)dustShape)[hi * 15 + lo]];
+@@ rowidx
+   const unsigned char *row = dustShape[hi];
+   unsigned char si = row[lo];
+   res = shapes[si];

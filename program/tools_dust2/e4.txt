@@ -1,0 +1,21 @@
+@@ old
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+@@ base
+   Resource<TS::Shape> res;
+   res = shapes[dustShape[hi][lo]];
+@@ refvar
+   Resource<TS::Shape> res;
+   Resource<TS::Shape> &src = shapes[dustShape[hi][lo]];
+   res = src;
+@@ ptrvar
+   Resource<TS::Shape> res;
+   Resource<TS::Shape> *src = &shapes[dustShape[hi][lo]];
+   res = *src;
+@@ ucvar
+   Resource<TS::Shape> res;
+   unsigned char si = dustShape[hi][lo];
+   res = shapes[si];
+@@ conv
+   Resource<TS::Shape> res;
+   res = Resource<TS::Shape>(shapes[dustShape[hi][lo]]);

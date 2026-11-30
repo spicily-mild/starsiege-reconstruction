@@ -1,0 +1,4 @@
+start _DustManager_onSimRenderQueryImage_qqrp1_0x45bf88: exact False, same size False, -S 92.3%, raw 57.9%
+round 1: 29 candidates
+  better: hoist_decl  exact False same size True -S 93.1 raw 58.9
+  better: hoist_decl  exact False same size True -S 95.1 raw 53.3

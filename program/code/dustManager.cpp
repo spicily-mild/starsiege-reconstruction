@@ -86,20 +86,24 @@ static const unsigned char dustShape[15][15] = {   // 0x6bb238: shape index [kin
    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 },
    {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 } };
 
-void DustManager::emit(const Point3F &pos, int kind)
+// run dust2: retail 0x45bd48 has a 4th, unused stack argument (ret 4; the caller 0x4a0846 pushes [obj+0x230]); needs header request
+// `void emit(const Point3F &pos, int kind, int unused)`. Strict try_func is SAME-SHAPE with that signature (see dustManager_p1b.cpp, macro stand-in).
+void DustManager::emit(const Point3F &pos, int kind, int)
 {
    int lo = kind & 0xff;
    Resource<TS::Shape> res;
-   res = shapes[dustShape[(kind & 0xff00) >> 8][lo]];
+   int hi = (kind & 0xff00) >> 8;
+   res = shapes[dustShape[hi][lo]];
    if ((bool)res)
    {
       if (pools[lo] == 0)
          makePool(lo);
       DustPool *pool = pools[lo];
-      DustPuff *p = pool->freeHead;
-      if (p)
+      DustPuff *p;
+      if (pool->freeHead != 0)
       {
-         pool->freeHead = p->next;
+         p = pool->freeHead;
+         pool->freeHead = pool->freeHead->next;
          if (pool->freeHead == 0)
             pool->freeTail = 0;
          if (p->image.shape == 0)
@@ -107,7 +111,7 @@ void DustManager::emit(const Point3F &pos, int kind)
             p->image.transform.identity();
             p->image.shape = new TS::ShapeInstance(res, *rm);
             p->image.thread = p->image.shape->CreateThread();
-            p->image.thread->setTimeScale(0.8 * p->image.thread->getSequence().fDuration);
+            p->image.thread->setTimeScale(0.8L * p->image.thread->getSequence().fDuration);
          }
          if (pool->activeHead)
             pool->activeHead->prev = p;
@@ -117,7 +121,7 @@ void DustManager::emit(const Point3F &pos, int kind)
          if (pool->activeTail == 0)
             pool->activeTail = p;
          p->image.transform.p = pos;
-         p->timeLeft = rng.getFloat(0.75f, 0.95f);
+         p->timeLeft = 0.75f + rng.getFloat(0.2f);
          p->fadeDelay = 0.25f;
          p->image.thread->SetPosition(0);
          p->image.shape->setAlphaAlways(true, 1.0f);
@@ -128,19 +132,19 @@ void DustManager::emit(const Point3F &pos, int kind)
 
 bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
 {
-   TSRenderContext &rc = *q->renderContext;
-   TS::SceneLighting *lights = rc.getLights();
-   manager->findObject(7);
-   ColorF saveAmbient = lights->getAmbientIntensity();
    TS::Light *light = 0;
-   ColorF saveDirectional;
+   ColorF saveAmbient, saveDirectional;
+   TSRenderContext *rc = q->renderContext;
+   TS::SceneLighting *lights = rc->getLights();
+   manager->findObject(7);
+   saveAmbient = lights->getAmbientIntensity();
    if (lights->size() > 0)
    {
       light = (*lights)[0];
       saveDirectional.set(light->fLight.fRed, light->fLight.fGreen, light->fLight.fBlue);
    }
    q->count = 0;
-   Point3F camPos = rc.getCamera()->getTCW().p;
+   Point3F camPos = rc->getCamera()->getTCW().p;
    extern float fxDetail;
    if (fxDetail >= 0.3f)
    {
@@ -151,11 +155,12 @@ bool DustManager::onSimRenderQueryImage(SimRenderQueryImage *q)
          if (pools[i])
             for (DustPuff *p = pools[i]->activeHead; p && q->count < 256; p = p->next)
             {
-               Point3F d = p->image.transform.p - camPos;
+               Point3F d;
+               d = p->image.transform.p - camPos;
                if (m_dot(d, d) < range)
                {
-                  p->image.faceCamera(rc);
-                  p->image.setSortValue(rc.getCamera());
+                  p->image.faceCamera(*rc);
+                  p->image.setSortValue(rc->getCamera());
                   q->image[q->count++] = &p->image;
                }
             }

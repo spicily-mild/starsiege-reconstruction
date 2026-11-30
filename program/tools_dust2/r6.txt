@@ -1,0 +1,23 @@
+@@ old
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+@@ base
+               Point3F d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+@@ d1
+               Point3F d;
+               d = p->image.transform.p - camPos;
+               if (m_dot(d, d) < range)
+@@ d2
+               Point3F d = p->image.transform.p - camPos;
+               Point3F e = d;
+               if (m_dot(e, e) < range)
+@@ d3
+               if (m_dot(p->image.transform.p - camPos, p->image.transform.p - camPos) < range)
+@@ d4
+               Point3F d(p->image.transform.p - camPos);
+               if (m_dot(d, d) < range)
+@@ d5
+               Point3F t = p->image.transform.p - camPos;
+               Point3F d(t);
+               if (m_dot(d, d) < range)
