@@ -6011,3 +6011,15 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0x45bf88 still DIFF 57.9% (rc ebp, slot layout)
 - 2026-11-30 cheap item: make_brief.py prints a "Ladder" section (class_history.py per-build size/slots, ladder_lineage.tsv renames); check met on SimGui::HudDlgChat (names HudChat, build 0064). tables/ladder_strings_absent.tsv named in the item does not exist: the section says so.
 - 2026-11-30 cheap blocker check: GuiServerList compareServers 0x4e4a64 EXACT (strict try_func 100%, static removed for the test) with case 9 spelt `before = !b->b5e`; gsl2's guess that b5e is a char is wrong (a char header gives the same 99.0%); Borland: `!x` on a bool gives movsx/cmp 1/sbb/neg, `x == 0` gives test/sete. Part with sort/clear still open (static comparator).
+- 2026-11-30 (123rd) cheap item: names from pre-release texts. `scripts/prerelease_names.py` (stdlib, 2 s): 86 texts of the archive's
+  R050_strings_by_build.tsv that retail lacks start with a function name; for each, the use site in the last build holding it, the enclosing
+  function (call-target heuristic) and the retail function holding the same other strings (`tables/prerelease_names.csv`). Gate: 14 of 23
+  console-command texts at the right consoleCallback; misses all have the site >1,300 B past the guessed start (vtable-only functions merged).
+  New names (GUESSES; tables function_names_recon.csv, function_names_retail.csv, placeholder_names.csv; recon comments in vehicleOrders.cpp,
+  chatScheduler.cpp): 0x4ace84 Vehicle::OrderAttack::process (0.6: build 0249 slot 1 of Vehicle::OrderAttack, 0x49af10, prints
+  "Attack::process %s:%i, form %i, slot %i, angle %f"; `objdump --start-address=0x49af10` on Starsiege_0249_19981210.exe shows one function, one
+  ret), 0x4ad060 Vehicle::maneuverEvaluation (0.4: 0249 0x49b0fc called from that slot and placed after it, label "ManeuverEvaluation"),
+  0x558b9c ChatScheduler::updateChannel (0.4: 0230 0x52e78c, same call shape). Base Vehicle::Order slot 1 is then probably `process` for every
+  order (guess 0.4). Code renames wait on the headers owner (vehicleOrders.h, vehicle_p.h).
+- class_runs.csv: spmain report linked to its row; the GuiFancyList pilot row widened to 0x4fa8c4 (GuiFancyScrollList is inside the parked
+  simGuiFancyList.cpp; it was the queue's next class).

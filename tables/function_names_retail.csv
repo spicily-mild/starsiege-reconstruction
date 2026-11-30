@@ -2965,8 +2965,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4aca6c,48,Vehicle::OrderGuard::accept,recon:exact recon (vehicleOrders); guess from retail use,30,0x4b0688,vtable Vehicle::OrderGuard#0 [same-size],Vehicle::OrderGuard#0
 0x4aca9c,768,Vehicle::OrderGuard::update,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b06b8,vtable Vehicle::OrderGuard#1 [same-size],Vehicle::OrderGuard#1
 0x4acd9c,232,Vehicle::OrderAttack::accept,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b09b8,vtable Vehicle::OrderAttack#0 [same-size],Vehicle::OrderAttack#0
-0x4ace84,476,Vehicle::OrderAttack::update,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0aa0,vtable Vehicle::OrderAttack#1 [same-strings],Vehicle::OrderAttack#1
-0x4ad060,104,Vehicle::aiUpdateManeuver,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0c7c,gap [size 104/104],
+0x4ace84,476,Vehicle::OrderAttack::process,"prerelease text: 0249 slot 1 of Vehicle::OrderAttack (0x49af10) prints ""Attack::process %s:%i, form %i, slot %i, angle %f"" (scripts/prerelease_names.py); was Vehicle::OrderAttack::update",60,0x4b0aa0,vtable Vehicle::OrderAttack#1 [same-strings],Vehicle::OrderAttack#1
+0x4ad060,104,Vehicle::maneuverEvaluation,"prerelease text: 0249 0x49b0fc (called from OrderAttack slot 1, placed after it as in retail) prints ""ManeuverEvaluation %s:%i, maneuver %s""; label, not Class::method form; was Vehicle::aiUpdateManeuver",40,0x4b0c7c,gap [size 104/104],
 0x4ad0c8,280,Vehicle::nearestGroupMember,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0ce4,callee of 0x4b06b8 [same-size],
 0x4ad1e0,88,Vehicle::nextLiveMember,recon:exact recon (vehicleOrders); guess from retail use,30,,,
 0x4ad238,180,Vehicle::OrderRetreat::accept,recon:draft; not exact recon (vehicleOrders); guess from retail use,20,0x4b0e54,vtable Vehicle::OrderRetreat#0 [same-size],Vehicle::OrderRetreat#0
@@ -7751,7 +7751,7 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x5589cc,20,ChatScheduler::onRemove,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,0x55e134,vtable ChatScheduler#14 [same-size],ChatScheduler#14
 0x5589e0,296,,,,0x55e148,callee of 0x55e134 [same-size],
 0x558b08,148,ChatScheduler::onGroupAdd,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,ChatScheduler#15
-0x558b9c,912,ChatScheduler::playQueued,recon:draft; not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,20,,,
+0x558b9c,912,ChatScheduler::updateChannel,"prerelease text: 0230 0x52e78c prints ""ChatScheduler::updateChannel: %i/%s""; same call shape as retail (retail larger: censor code; $pref::ChatCensor anchor); was ChatScheduler::playQueued",40,,,
 0x558f2c,1020,,start:status,,,,
 0x559328,404,ChatScheduler::onChannelEvent,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,
 0x5594bc,224,ChatScheduler::onTimer,recon:exact recon (recon/program/code/chatScheduler.cpp); guess from retail use,30,,,

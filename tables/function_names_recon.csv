@@ -264,8 +264,8 @@ addr,name,confidence,evidence
 0x4aca6c,Vehicle::OrderGuard::accept,30,exact recon (vehicleOrders); guess from retail use
 0x4aca9c,Vehicle::OrderGuard::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
 0x4acd9c,Vehicle::OrderAttack::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
-0x4ace84,Vehicle::OrderAttack::update,20,"draft, not exact recon (vehicleOrders); guess from retail use"
-0x4ad060,Vehicle::aiUpdateManeuver,20,"draft, not exact recon (vehicleOrders); guess from retail use"
+0x4ace84,Vehicle::OrderAttack::process,60,"prerelease text (scripts/prerelease_names.py, 2026-11-30): build 0249 slot 1 of Vehicle::OrderAttack (0x49af10) prints 'Attack::process %s:%i, form %i, slot %i, angle %f'; was update (20)"
+0x4ad060,Vehicle::maneuverEvaluation,40,"prerelease text (2026-11-30): build 0249 0x49b0fc, called from OrderAttack slot 1 and placed after it as in retail, prints 'ManeuverEvaluation %s:%i, maneuver %s' (a label, not Class::method); was aiUpdateManeuver (20)"
 0x4ad0c8,Vehicle::nearestGroupMember,20,"draft, not exact recon (vehicleOrders); guess from retail use"
 0x4ad1e0,Vehicle::nextLiveMember,30,exact recon (vehicleOrders); guess from retail use
 0x4ad238,Vehicle::OrderRetreat::accept,20,"draft, not exact recon (vehicleOrders); guess from retail use"
@@ -1773,7 +1773,7 @@ addr,name,confidence,evidence
 0x55898c,ChatScheduler::~ChatScheduler,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x5589cc,ChatScheduler::onRemove,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x558b08,ChatScheduler::onGroupAdd,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
-0x558b9c,ChatScheduler::playQueued,20,"draft, not exact recon (recon/program/code/chatScheduler.cpp); guess from retail use"
+0x558b9c,ChatScheduler::updateChannel,40,"prerelease text (2026-11-30): build 0230 0x52e78c prints 'ChatScheduler::updateChannel: %i/%s', same call shape (retail larger: censor code); was playQueued (20)"
 0x559328,ChatScheduler::onChannelEvent,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x5594bc,ChatScheduler::onTimer,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
 0x55959c,ChatScheduler::onDeleteNotify,30,exact recon (recon/program/code/chatScheduler.cpp); guess from retail use
