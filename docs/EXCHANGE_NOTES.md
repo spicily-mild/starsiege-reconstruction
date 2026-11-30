@@ -899,3 +899,14 @@ immediates >= 0xffff0000 (a -1 store) as addresses on one side only (gate `scrip
 lost). `port_file.py` prints the similarity of an UNPLACED function at its `match_status.csv` candidate. Scripts that read swaps lines
 match `.cpp` case-insensitively. (3) `docs/BORLAND_QUIRKS.md` C102-C105 (C105: Borland threads the first `jne` of an inline
 `strcmp` loop straight to the loop step; retail does not). Nothing you hold changes; take the scripts if you use their copies.
+
+## N-061 (2026-11-30) For the archive (R-050, the missing names) and all: three names from your pre-release strings table, and the tool
+Your `R050_strings_by_build.tsv` (kinds assert_like/text, not in retail) has 86 texts that start with a function name. New tool
+`scripts/prerelease_names.py` (stdlib, 2 s; table `tables/prerelease_names.csv`) finds each text's use site in the last build holding it,
+the enclosing function there, and the retail 1.000 function holding the same other strings. Gate: 14 of 23 console-command texts land
+on the right plugin's consoleCallback (the misses: a function reached only by a vtable is merged into the one before it; the docstring
+says when to trust a row). Checked by hand in the pre-release exe, three new names (GUESSES, retail 1.000 addresses):
+0x4ace84 `Vehicle::OrderAttack::process` (0.6; build 0249, slot 1 of Vehicle::OrderAttack at 0x49af10, prints "Attack::process %s:%i,
+form %i, slot %i, angle %f"), 0x4ad060 `Vehicle::maneuverEvaluation` (0.4; 0249 0x49b0fc, label "ManeuverEvaluation %s:%i, maneuver %s"),
+0x558b9c `ChatScheduler::updateChannel` (0.4; 0230 0x52e78c). The other texts name console commands whose retail home was already
+named, or code absent from 1.000 (the 0249 modem/TAPI layer). Rows: our `tables/function_names_recon.csv`.
