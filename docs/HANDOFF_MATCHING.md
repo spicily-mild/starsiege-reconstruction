@@ -178,6 +178,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
 - **`delete` vs `delete[]` passes the per-function compare (2026-11-29, vehicle_m5g):** `port_file.py` says EXACT (call targets are not compared), but the
   placement step stops with `externals resolve to ... several retail addresses: ['@$bdele$qpv']` (operator delete 0x448508 and delete[] 0x44854c). Run
   `.venv/bin/python -I scripts/probes/multi_resolve.py OBJ _TEXT=ADDR _DATA=ADDR`: the fixup that reads 0x44854c is a `delete []` in the source.
+- **`try_func.py -S` says SAME-SHAPE for a register swap (2026-11-29, hudChat addLine 0x524ef8):** `-S` ignores register names, so a 100% there
+  is "functional", not exact. Judge a spelling round with plain `try_func.py` (no flag); use `-S` only to show that what is left is registers.
+  The relink then failed with 14 bytes inside the function (ebp vs eax); before that it failed on an unresolved `SimGui::teamIndex`.
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
 `recon/` exists as its own local git repo (no remote).

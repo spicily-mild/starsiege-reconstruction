@@ -5968,3 +5968,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   through) keeps the manager in a stack slot as retail does; a `SimManager *` local took ebp (94.2%). The caller esCSDelegate now uses
   the real class (stand-in PlayerPSC/sub_41a4dc replaced: placeholder_names.csv). sub_41a498: v passed straight through 93.3% -> 96.6%,
   then 15 spellings did not move the esi copy of v (stop rule, blockers.csv). Variants: recon/notes/variants/*_2026-11-29.txt.
+- 2026-11-29 (118th): C99 tried on hudChat addLine 0x524ef8 (blockers row simGuiHudChat): findPM(manager), the Tribes inline
+  Sfx::Manager::Play(manager, 0x70ac8) (stand-in playHudSound = Sfx::Manager::play 0x5af408: placeholder_names.csv) and
+  formatControlString(buf, w, false, true) take it from 88.3% to 94.8% (95.0% with the hostile flag unspelled); what is left is
+  registers only (-S 100%): listCtrl in ebp, hostile in ecx. Stop rule after two rounds; row in functional.csv. Not swapped: the trial
+  part (onPreRender + onRender + addLine owning _DATA 0x6ded90-0x6dedcc) failed the relink on the registers, and first on
+  SimGui::teamIndex/teamHostility, which no object defines (the draft now uses ::sub_4194c4 / ::hostileMask as teamHost_p3).
+  Trap in HANDOFF_MATCHING §8: try_func -S ignores registers. Variants: recon/notes/variants/hudchat_addLine_c99_2026-11-29.txt.
