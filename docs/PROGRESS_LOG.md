@@ -5927,3 +5927,14 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0x4199e4 exact but not swappable: it emits 10 communals (2 vtables, 2 dtors, 2 xt, 4 inline virtuals) retail has elsewhere (pins untested). 1034 files, 62.340%.
 - lead 2026-11-30: playerPacketStream_p0b (ctor 0x4199e4) swapped with 8 communal pins (vtable blocks at vtable-0xc, derived xt/dtor, 4 inline virtuals);
   pinning the base Net::PacketStreamClient xt/dtor too shrank netPacketStream by 124 B (it keeps its own copies). 1035 files, 62.345%.
+
+## 2026-11-30 (114th): PlayerPacketStreamClient near-misses
+- Exchange: four notes acknowledged (archive 2: script finds, the A-007 German `sound.vol` bit flip, of which we hold no copy; lab 2: LN-026, LN-027 sim clock,
+  now a line in AFTER_RECONSTRUCTION). Our stale `from_reconstruction/scripting/scripts/decode_vehicle_config.py` (Nov 16) replaced by the current one (sha256 read back).
+- PPSC: onDeleteNotify 0x419cf8 exact through the inline `isPlayback()` (p1b); onRemove through `ChatScheduler::find(manager)` (new inline in chatScheduler_p.h,
+  GUESS 0.5, the Tribes `X::find(SimManager*)` form, simInput.h:178), onAdd through Tribes `SimPreLoadManager::get` and one local for the old and new preload
+  manager, processRecorderStream by declaring `float start, length` before the `recordStart` store (p2b 0x419e0c-0x41a014, p2c 0x41a064-0x41a444 with
+  processEvent, onSimTimerEvent). p2b/p2c data addresses 0x6b7354/0x6b739c: the O3 message's address includes the 15 B of header literals (O3b).
+  Stand-ins gPlayingDebrief / gShellState were unresolved in the relink: gSaveGame.flag16f0 and gSaveGame.campaign +0x30 (placeholder_names.csv).
+  onTimeEvent 0x41a014: five more spellings, none moved it (stop rule). 1038 files, 62.409%; check_state --full ALL CHECKS PASSED.
+- Lesson for the other "manager in a callee-saved register" DIFFs (vehicle_m5, blockers.csv): try an inline finder with the manager as its parameter.

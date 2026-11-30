@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 113th: playerPacketStream p6, p0a, p0b (ctor; pins) swapped, 1035 files, 62.345%; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
+**State (2026-11-30, 114th: PPSC p1b, p2b, p2c swapped (onDeleteNotify, onRemove, onAdd, processEvent, processRecorderStream, onSimTimerEvent; inline finders), 1038 files, 62.409%; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1034 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 20:46, 1035 swapped files): PASS, identical outside .reloc
-- from source: 1035 files: 1728391 B = 62.30% of game code, 238391 B = 56.92% of game data from source
-- status table: functions: functional 70, lib 701, matching 11061, unstarted 4214
-- status table: BYTES matching: 1729616 of 2774280 reconstructable (62.345%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1037 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-29 21:10, 1038 swapped files): PASS, identical outside .reloc
+- from source: 1038 files: 1730166 B = 62.36% of game code, 238559 B = 56.96% of game data from source
+- status table: functions: functional 70, lib 701, matching 11067, unstarted 4208
+- status table: BYTES matching: 1731396 of 2774280 reconstructable (62.409%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 27 functions, 1518 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -21,7 +21,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Hardware (test deferred; new corruption 2026-11-25, N-014: memory test asked of the owner):** this PC flips bits. Copies count only after a read-back from disk; if `check_state` fails without a code change, run it once more. Backup after every commit.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
-**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. DatPlugin file is 0x40fe24-0x41922c (datplugin report): p1 (echo, init) swapped after a delinker fix (HARNESS 2026-11-29: keep references carried). p1b (0x4108a0) in; the six static lists ~DatPlugin clears are external now (armorRecs, toggleRecs, partRecs, aeRecs, engineRecs, cloakRecs; gate passes). p2 (~DatPlugin, ~VehicleDefinition 0x4188d4) accepted 2026-11-29 (accept_run 100%); rest of part 2 0x418c7c-0x41922c is communals, blocked until consoleCallback/ctor (blockers.csv). compType file 0x419204-0x4193d0 accepted 2026-11-29 (compType_p1 4 exact swapped; p2 2 functional). teamHost_p1 0x4193d0 (14 exact) swapped 2026-11-29; p3 printHostilities 0x41977c swapped after a delinker fix (a carried keep reference must not land in its own target, trap 17), p2 inspectReadTeam 0x419748 DIFF (stop rule) (own data 0x6b72e0; analysis in `recon/notes/reports/comptype_2026-11-29.md`); header requests there: MountableDefinition +4 name, vehicle_p.h CompRec vs MountableDefinition, vehicle_p1* `sub_419278` takes only the mask. (dtors, TD blocks, Vector<T> at 0x418dfc-0x418f30, startFrame/endFrame); ctor 0x40fe24 waits (C30). PPSC file 0x419840-0x41b4a8: p0a, p0b (ctor, 8 communal pins), p6 in 2026-11-30; left 7 near-misses (ppsc_2026-11-22), scope fn 61%, generated tail. Vehicle subsystem files 0x40d560-0x40fd30 done (headers109); left there: 0x40d560/0x40d570 stop rule, W-055/W-056, tank_p.h/herc_p.h unk388. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its five runs (`outside_runs.csv`) are not worked here meanwhile.**
+**START HERE (owner: start with the lead's recommendations: say them, then work).** 1. DatPlugin file is 0x40fe24-0x41922c (datplugin report): p1 (echo, init) swapped after a delinker fix. p1b (0x4108a0) in; the six static lists ~DatPlugin clears are external now (armorRecs, toggleRecs, partRecs, aeRecs, engineRecs, cloakRecs; gate passes). p2 (~DatPlugin, ~VehicleDefinition 0x4188d4) accepted 2026-11-29 (accept_run 100%); rest of part 2 0x418c7c-0x41922c is communals, blocked until consoleCallback/ctor (blockers.csv). compType file 0x419204-0x4193d0 accepted 2026-11-29 (compType_p1 4 exact swapped; p2 2 functional). teamHost_p1 0x4193d0 (14 exact) swapped 2026-11-29; p3 printHostilities 0x41977c swapped after a delinker fix (a carried keep reference must not land in its own target, trap 17), p2 inspectReadTeam 0x419748 DIFF (stop rule) (own data 0x6b72e0; analysis in `recon/notes/reports/comptype_2026-11-29.md`); header requests there: MountableDefinition +4 name, vehicle_p.h CompRec vs MountableDefinition, vehicle_p1* `sub_419278` takes only the mask. (dtors, TD blocks, Vector<T> at 0x418dfc-0x418f30, startFrame/endFrame); ctor 0x40fe24 waits (C30). PPSC file 0x419840-0x41b4a8: p0a, p0b, p6, p1b, p2b, p2c in (lesson: a member copied to esi/edi before a call = an inline finder's parameter); left onTimeEvent 0x41a014 (stop rule), sub_41a498, beginRecording, scope fn 61%, generated tail; try the inline lesson on vehicle_m5's same "manager in a register" DIFFs. Vehicle subsystem files 0x40d560-0x40fd30 done (headers109); left there: 0x40d560/0x40d570 stop rule, W-055/W-056, tank_p.h/herc_p.h unk388. **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
@@ -30,8 +30,7 @@ Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: w
    `scripts/probes/msvc1999_check.py`: `locals OBJ WORD` BEFORE work on any engine function, `type PDB CLASS` before any engine header, `sizes`: 205 of 206 classes have a
    retail-size version (older headers: `dmterr.pdb`, the exporter's `vc50.pdb`). To do: its types into Ghidra (980 names: 17 placed, N-025).
    **Tribes files first** (owner, 2026-11-23). Skill `backport`; one `matcher` per file. Tribes files open: `next_targets.py` hides none now (simVolumetric, main.cpp; `port_file.py --init` finds only darkstar files: copy program/ files by hand); unplaced: `probes/makefile_holes.py`. At a stop rule: `blockers.csv`.
-   **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`
-   (19 retail classes of the same name, 209 KB unstarted: Vehicle, Tank, Projectile, Turret, StaticShape; 48 similar); the brief prints the class.
+   **Game headers:** a third party's re-creation (AlexHuck fork; `data/tribes_forks/`). **Use their NAMES (owner: "HIGHLY informed"):** `scripts/fork_names.py --survey`; the brief prints the class.
 1. **S1 Starsiege-only main line** (skill `starsiege-only`, steps incl. 2a "Tribes relatives"; parallel: skill `parallel-run` §7, waves of five allowed; cost: `swarm_cost.py`).
    Waves all Sonnet (pilot closed; mind the cap).
    Done per file: `tables/class_runs.csv` (no row = still queued: `work_coverage.py --reports`); waiting: `tables/blockers.csv`.
