@@ -3,7 +3,7 @@
 //
 // File bounds (evidence). Start: 0x41977c-0x4199e4 is a copy of the Axis/Timer helper set that opens the file (the same set opens the next file at 0x41b4a8;
 // two small accessors 0x419970/0x4199a8, then the constructor 0x4199e4 (first user of the vtable 0x6b7550; it also writes the base vtable 0x6b75d4) and
-// setControlObject 0x419a58). The file's data starts at 0x6b7324: a bool (0x6b7324, `gViewFlag`, read by processRecorderStream and set by setViewFlag)
+// setControlObject 0x419a58). The file's data starts at 0x6b7324: a bool (0x6b7324, `recordOnly`, read by processRecorderStream and set by setViewFlag)
 // and a float (0x6b7328, 0.01f, written by sub_41ab00 and read by the Vehicle code), then the default-argument literals ".dtb .dtf .sae" (0x6b732c: headers
 // grdBlock.h, grdFile.h, simAction.h, in that order, C38), then the literals in function order (0x6b733b "focusCamera(easyCamera);" ... 0x6b744f "exec($tempVar);"),
 // which end on a dword (0x6b7460); then the vtables RecordingTimeoutEvent 0x6b746c, DummyScopeObject 0x6b74a0, SimObjectTransformEvent 0x6b751c, PlayerPacketStreamClient 0x6b7550
@@ -35,7 +35,7 @@
 // communals that retail does not have: p3 and p1 broke the relink that way).
 
 // 0x6b7324 / 0x6b7328: the file's two variables precede the default-argument literals of the headers below
-static bool gViewFlag = false;          // 0x6b7324 (GUESS name 0.3)
+bool recordOnly = false;               // 0x6b7324 (GUESS name 0.2; declared in simCameraOrbit.h, read by the camera files: xref.py 0x6b7324. Was `static bool gViewFlag` (0.3) until 2026-11-30)
 float packetTickSeconds = 0.01f;        // 0x6b7328 (GUESS name 0.2: sub_41ab00 stores the stream's update delay in seconds; read by the Vehicle code)
 #include "grdBlock.h"
 #include "grdFile.h"
@@ -310,7 +310,7 @@ void PlayerPacketStreamClient::processRecorderStream(StreamIO *sio, DWORD time)
             Net::GhostManager *gm = (Net::GhostManager *)manager->findObject(0x25);
             target = gm->resolveGhost(ghost);
          }
-         if (!gViewFlag)
+         if (!recordOnly)
          {
             SimObject *cur = currentCameraObject();
             SimGui::TSControl *ts = (SimGui::TSControl *)manager->findObject(0x28b);
@@ -587,13 +587,13 @@ int PlayerPacketStreamClient::cameraKindOf(SimObject *obj)
 // 0x41aa2c: leaving the fixed view hands the screen control back to the camera in use
 void PlayerPacketStreamClient::setViewFlag(bool flag)
 {
-   if (gViewFlag && !flag)
+   if (recordOnly && !flag)
    {
       SimObject *cur = currentCameraObject();
       SimGui::TSControl *ts = (SimGui::TSControl *)manager->findObject(0x28b);
       ts->setObject(cur, 0);
    }
-   gViewFlag = flag;
+   recordOnly = flag;
 }
 
 // 0x41aa70: a playback runs the script that was saved beside the recording (the file name with the extension replaced by ".cs")
@@ -602,7 +602,7 @@ void PlayerPacketStreamClient::execRecordingScript()
    char path[256];
    strcpy(path, owner->getRecordingFileName());
    int n = strlen(path) - 1;
-   for (char *p = &path[n]; n > 0 && *p != '.'; p--)
+   while (n > 0 && path[n] != '.')   // 2026-11-30: the index form gives retail's `lea eax,[esp+ebx]` (the pointer form `for (char *p = &path[n]; ...)` gave mov/add, 97.4%)
       n--;
    strcpy(path + n, ".cs");
    Console->setVariable("$tempVar", path);
