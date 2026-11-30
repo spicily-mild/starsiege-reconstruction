@@ -5949,3 +5949,9 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   swapped esNavMarker_p3.cpp as ESNavMarker::setEnabled and ESNavMarkerEvent::post: m5f calls them by those names (`&rep->id` for the int* managerId);
   esNavMarker_p.h's stand-ins Vehicle/HudManager are skipped by include guard (W-058). 1040 files, 62.445%; check_state --full ALL CHECKS PASSED.
 - Left: onDeleteNotify 0x46a71c (event ctor zeroing registers, double bool test); onRemove + onGroupAdd exact, not yet cut (data 0x6c5c82-0x6c5cb8).
+
+## 2026-11-29 (116th): vehicle_m5g swapped
+- vehicle_m5g (onRemove 0x46a4fc, onGroupAdd 0x46a654; line `46a4fc 6c5c77`): onGroupAdd owns 0x6c5c77-0x6c5cb8 (xref.py: "GhostGroup" ... focusCamera; onRemove none),
+  a mid-dword start after 0x469fa0's "orbitCamera" (MIDDW widened to 0x6c5c74). Two relink fixes: `delete [] (char *)name59c` (retail calls delete[] 0x44854c at
+  0x46a59a; port_file said EXACT, the placement found @$bdele$qpv twice: HANDOFF_MATCHING §8) and the stand-in hudExtra -> gSaveGame.flag16f0 (SaveGame.h; the
+  old extern is defined nowhere). Draft vehicle_m5.cpp updated the same way. 1041 files, 62.464%; check_state --full ALL CHECKS PASSED.

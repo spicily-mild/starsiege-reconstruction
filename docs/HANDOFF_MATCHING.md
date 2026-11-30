@@ -175,6 +175,9 @@ without `maxLen`; `fxRenderImage` +1 float; `TS::Material` two renderer pointers
     --obj OBJ _TEXT=ADDR [_DATA=ADDR]` (or an `all.swaps`): it flags an external that reaches RTL code under a name the passing relink
     does not hold there. Other pairs of this kind in the Borland headers: `rmdir/_rmdir`, `chdir/_chdir`, `getcwd/_getcwd`,
     `unlink/_unlink`, `access/_access`, `open/_open`, `strdup/_strdup`, `stricmp/_stricmp` (not measured: each is a candidate only).
+- **`delete` vs `delete[]` passes the per-function compare (2026-11-29, vehicle_m5g):** `port_file.py` says EXACT (call targets are not compared), but the
+  placement step stops with `externals resolve to ... several retail addresses: ['@$bdele$qpv']` (operator delete 0x448508 and delete[] 0x44854c). Run
+  `.venv/bin/python -I scripts/probes/multi_resolve.py OBJ _TEXT=ADDR _DATA=ADDR`: the fixup that reads 0x44854c is a `delete []` in the source.
 ## 9. Pending owner decisions
 Commit/push policy (nothing is pushed; `recon/` and `tribes/` must stay private). Settled 2026-11-17: the relinked exe may be run (it was, to the main menu);
 `recon/` exists as its own local git repo (no remote).
