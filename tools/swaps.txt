@@ -328,7 +328,7 @@ recon/twins/int/code/J10J45c808_45c808.cpp 45c808
 recon/twins/int/code/HudMtrAimReticle_51f820.cpp 51f820
 # recon/twins/int/code/GFXGlideDevice_6261bc.cpp 6261bc   (2026-11-23: replaced by gfx/code/gglidedev.cpp, the Tribes file back-ported whole (0x625ecc-0x626600), which holds this function)
 recon/twins/int/code/J11A419a58_419a58.cpp 419a58
-recon/twins/int/code/DustManager_45c3a8.cpp 45c3a8
+recon/program/code/dustManager_p2.cpp 45c1dc
 # superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0

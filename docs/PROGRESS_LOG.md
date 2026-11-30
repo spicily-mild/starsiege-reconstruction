@@ -6006,3 +6006,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0x529eb8
 - objectives2 2026-11-30: HudDlgObjectives slot 65 0x529eb8 exact (first draft to exact in ~50 requests); whole-file line 0x529684 + vtable 0x6dfc88
   passes check_state --full (1043 files)
+- dust1 2026-11-30: DustManager part 2 (0x45c1dc-0x45c4ec, 8 functions exact) replaces twin DustManager_45c3a8; names guesses 0.2-0.4
