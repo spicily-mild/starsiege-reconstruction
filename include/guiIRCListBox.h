@@ -36,23 +36,12 @@
 #include "tVector.h"
 #include "ircClient.h"
 #include "guiTextEdit_p.h"
+#include "simGuiPopUpMenu.h"
 
 namespace SimGui
 {
 
-// Popup menu (RTTI SimGui::GuiPopUpMenu 484 B (0x1e4), base Control; another file: constructor 0x4d5770, setPos 0x4d5ab4,
-// appendMenu 0x4d5918). Declared only as far as the IRC lists use it; names from Tribes FGPopUpMenu. MENU_* values from the
-// flags retail passes (MENU_STRING 1 | CHECKED 2 | DISABLED 4; 8 = a separator).
-enum { MENU_STRING = 1, MENU_CHECKED = 2, MENU_DISABLED = 4, MENU_SEPARATOR = 8 };
-
-class GuiPopUpMenu : public Control
-{
-public:
-   char padPopUp[0x1e4 - 0x1ac];
-   GuiPopUpMenu();                                                // 0x4d5770
-   void setPos(const Point2I &pos);                               // 0x4d5ab4
-   void appendMenu(int flags, int id = 0, const char *text = NULL);   // 0x4d5918
-};
+// Popup menu: simGuiPopUpMenu.h (the full class, retail 0x4d5770; MENU_* enum there).
 
 // SimGui::GuiTextList: guiTextEdit_p.h (included above). Until 2026-11-28 a partial copy stood here, with +0x2f4 as Resource<GFXFont>
 // hFontSelected; retail loads it by tag 0x27110 IDBMP_LIST_ARROW and draws it with drawBitmap2d, so guiTextEdit_p.h's Resource<GFXBitmap>

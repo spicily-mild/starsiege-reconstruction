@@ -35,17 +35,14 @@ bool SimCameraSpline::onSimCameraQuery(SimCameraQuery *query)
    advance();
    query->cameraInfo.fov = fov;
    query->cameraInfo.nearPlane = 0.4f;
-   query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
+   query->cameraInfo.farPlane = SimTerrain::CurrentScopeDistance > 0.0f ? SimTerrain::CurrentScopeDistance : 1e7f;
    orientationMatrix(rot, pos, query->cameraInfo.tmat);
    query->cameraInfo.tmat.flags |= RMat3F::Matrix_HasRotation | RMat3F::Matrix_HasTranslation;
    query->cameraInfo.tmat.normalize();
    ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
-   SimObject *fx = manager->findObject(0x15);
-   if (fx)
-   {
-      Point3F zero(0, 0, 0);
-      listenerSet(fx, &query->cameraInfo.tmat, &zero);
-   }
+   Sfx::Manager *sfx = Sfx::Manager::find(manager);
+   if (sfx)
+      sfx->setListenerTransform(query->cameraInfo.tmat, Point3F(0, 0, 0));
    return true;
 }
 

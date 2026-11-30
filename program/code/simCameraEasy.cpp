@@ -475,12 +475,12 @@ bool SimCameraEasy::onSimCameraQuery(SimCameraQuery *query)
    }
    query->cameraInfo.fov = fov;
    query->cameraInfo.nearPlane = 0.4f;
-   query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
+   query->cameraInfo.farPlane = SimTerrain::CurrentScopeDistance > 0.0f ? SimTerrain::CurrentScopeDistance : 1e7f;
    query->cameraInfo.tmat = tmat;
    query->cameraInfo.tmat.flags |= 3;
    ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
-   SimObject *fx = manager->findObject(0x15);
-   if (fx)
-      listenerSet(fx, &query->cameraInfo.tmat, &vel);
+   Sfx::Manager *sfx = Sfx::Manager::find(manager);
+   if (sfx)
+      sfx->setListenerTransform(query->cameraInfo.tmat, vel);
    return true;
 }

@@ -178,6 +178,7 @@ struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
 {
 public:
+   float  sub_471734();                  // 0x471734 (vehicle_p.h: veh7 GUESS 0.2, steps the smoothed level toward its goal; moved here from the subclass 2026-11-30)
    bool   sub_471854(const SimEvent *ev);           // 0x471854 (moved from Tank 2026-11-22: a Vehicle member in retail, TWO-NAMES fix)
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
@@ -475,7 +476,7 @@ public:
    bool   sub_434434(const SimEvent *ev);
    bool   sub_475b18(const SimEvent *ev);   // a Vehicle member in retail
    bool   sub_432a80(SimQuery *q);
-   float  sub_471734();   // a Vehicle member in retail
+   // sub_471734: moved to class Vehicle above (retail Vehicle::sub_471734 0x471734, vehicle_m2a.cpp; 2026-11-30)
    void   sub_432790();                  // 0x432790 (GUESS 0.3: sets up the bounding box, flags and mass from the definition)
    void   sub_435478();                  // 0x435478 (tank3 GUESS 0.4: starts the tread and flashlight animation sequences)
    void   aimStep();                     // 0x42f278 (GUESS 0.3: eases the turret/aim angles, ends with the virtual at slot 69)

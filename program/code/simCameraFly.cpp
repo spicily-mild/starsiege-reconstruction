@@ -150,25 +150,7 @@ bool SimCameraFly::processQuery(SimQuery *query)
    return false;
 }
 
-// 0x48c0dc (GUESS name): the camera query: steps the flight by the time since the last query, then answers with the transform (re-orthonormalised) and the projection
-bool SimCameraFly::onSimCameraQuery(SimCameraQuery *query)
-{
-   float now = manager->getCurrentTime();
-   float dt = now - lastTime;
-   lastTime = now;
-   update(dt);
-   query->cameraInfo.fov = 0.6f;
-   query->cameraInfo.nearPlane = 0.4f;
-   query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
-   query->cameraInfo.tmat = transform;
-   query->cameraInfo.tmat.normalize();
-   ActionCoordinator::find(manager)->getFade(&query->cameraInfo);
-   SimManager *m = manager;
-   SimObject *fx = m->findObject(0x15);
-   if (fx)
-      listenerSet(fx, &query->cameraInfo.tmat, &lin.vel);
-   return true;
-}
+// 0x48c0dc onSimCameraQuery: exact since 2026-11-30 (Sfx::Manager::setListenerTransform), moved to simCameraFly_p1.cpp
 
 // 0x48c300 (GUESS name)
 bool SimCameraFly::onSimObjectTransformQuery(SimObjectTransformQuery *query)

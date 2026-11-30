@@ -283,25 +283,7 @@ bool SimCameraOrbit::processQuery(SimQuery *query)
    return false;
 }
 
-// 0x405518
-bool SimCameraOrbit::onSimCameraQuery(SimCameraQuery *query)
-{
-   drawHud();
-   update();
-   query->cameraInfo.fov = 0.8f;
-   query->cameraInfo.nearPlane = 0.4f;
-   query->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
-   query->cameraInfo.tmat = transform;
-   SimManager *m = manager;
-   ActionCoordinator::find(m)->getFade(&query->cameraInfo);
-   SimObject *fx = m->findObject(0x15);
-   if (fx)
-   {
-      Point3F zero(0, 0, 0);
-      listenerSet(fx, &query->cameraInfo.tmat, &zero);
-   }
-   return true;
-}
+// 0x405518 onSimCameraQuery: exact since 2026-11-30 (Sfx::Manager::setListenerTransform), moved to simCameraOrbit_p3b.cpp
 
 // 0x405610 (GUESS name 0.3): the three axis values (times their gains) become the speeds
 void SimCameraOrbit::updateAxes()

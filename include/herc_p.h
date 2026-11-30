@@ -179,6 +179,7 @@ struct Part4 { char pad[0x98]; Point3F pos98; };
 class Vehicle : public SimMovement
 {
 public:
+   float  sub_471734();                  // 0x471734 (vehicle_p.h: veh7 GUESS 0.2, steps the smoothed level toward its goal; moved here from the subclass 2026-11-30)
    Vehicle();                            // 0x4670f8
    ~Vehicle();                           // virtual in retail (slot 7); the base destructor
    char   pad1fc[4];
@@ -403,7 +404,7 @@ public:
    void   sub_4a3354(struct ShapeHdr2 *o);   // 0x4a3354 (GUESS 0.2; Tank twin 0x431414)
    void   sub_4a02c4();
    void   sub_4a298c();
-   float  sub_471734();
+   // sub_471734: moved to class Vehicle above (retail Vehicle::sub_471734 0x471734, vehicle_m2a.cpp; 2026-11-30)
    bool   sub_4a2c70(SimQuery *q);
    bool   sub_4a2c48(SimImageTransformQuery *q);   // 0x4a2c48 (GUESS 0.1; nothing calls it)
    void   sub_49d1b8();

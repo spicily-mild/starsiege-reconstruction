@@ -53,8 +53,9 @@ public:
 // was: extern void soundAnimUnregister(SimObject *snd, SimObject *owner, SimActionMap *sae);   // 0x58b2f8 (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 // was: struct SceneState { pad[0x88]; int unk88; }, SceneState *sceneOf(SimManager *) 0x45920c, void cameraFill(SceneState *, float *) 0x45aabc:
 // ActionCoordinator::find, cameraState +0x88 and getFade(SimCameraInfo *) (actionCoordinator.h; the camera .cpp files include it). W-052, 2026-11-29.
-extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
-extern float worldFarPlane;                                         // 0x6eaa10 (GUESS 0.2)
+// was: extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2) -> Sfx::Manager::setListenerTransform (soundFX.h; 2026-11-30)
+// was: extern float worldFarPlane;   // 0x6eaa10 (GUESS 0.2) -> SimTerrain::CurrentScopeDistance (simTerrain.h, defined by the swapped simTerrain.cpp; 2026-11-30)
+#include "simTerrain.h"
 
 class SimCameraSpline : public SimObject
 {

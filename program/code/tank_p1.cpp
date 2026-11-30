@@ -702,29 +702,11 @@ bool Tank::processQuery(SimQuery *q)
 }
 
 // W-052 (2026-11-29): ActionCoordinator::find 0x45920c, getFade(SimCameraInfo *) 0x45aabc, cameraState +0x88 (were SceneState/sceneOf/cameraFill)
-extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
-extern float worldFarPlane;                                  // 0x6eaa10 (GUESS 0.2)
+// was: extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2) -> Sfx::Manager::setListenerTransform (soundFX.h; 2026-11-30)
+// was: extern float worldFarPlane;   // 0x6eaa10 (GUESS 0.2) -> SimTerrain::CurrentScopeDistance (simTerrain.h, defined by the swapped simTerrain.cpp; 2026-11-30)
+#include "simTerrain.h"
 
-// 0x430730 (processQuery case 0x400, SimCameraQuery): the eye of the vehicle while it is the controlled one
-bool Tank::onSimCameraQuery(SimCameraQuery *q)
-{
-   if (!controlled)
-      return false;
-   stepIfDue();
-   sub_431064();
-   q->cameraInfo.fov = sub_471734();
-   q->cameraInfo.nearPlane = controlled ? 0.4f : 1.0f;
-   q->cameraInfo.farPlane = worldFarPlane > 0.0f ? worldFarPlane : 1e7f;
-   q->cameraInfo.tmat = xform2;
-   ActionCoordinator::find(manager)->getFade(&q->cameraInfo);
-   SimObject *fx = manager->findObject(0x15);
-   if (fx)
-   {
-      Point3F zero(0, 0, 0);
-      listenerSet(fx, &q->cameraInfo.tmat, &zero);
-   }
-   return true;
-}
+// 0x430730 onSimCameraQuery: exact since 2026-11-30 (Sfx::Manager::setListenerTransform), moved to tank_p1e.cpp
 
 // was: extern void soundAnimRegister(SimObject *snd, Tank *owner, SimActionMap *sae);   // 0x58b24c (GUESS 0.2)  -> SimActionHandler::push/pop (simAction.h; classruns 2026-11-26 actev)
 

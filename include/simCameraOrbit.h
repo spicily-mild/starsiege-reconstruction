@@ -100,8 +100,9 @@ class Vehicle;
 class PlayerPacketStreamClient;
 // was: struct SceneState { pad[0x88]; int unk88; }, SceneState *sceneOf(SimManager *) 0x45920c, void cameraFill(SceneState *, float *) 0x45aabc:
 // ActionCoordinator::find, cameraState +0x88 and getFade(SimCameraInfo *) (actionCoordinator.h; the camera .cpp files include it). W-052, 2026-11-29.
-extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2)
-extern float worldFarPlane;                                         // 0x6eaa10 (GUESS 0.2)
+// was: extern void listenerSet(SimObject *fx, TMat3F *tm, Point3F *vel);   // 0x5af93c (GUESS 0.2) -> Sfx::Manager::setListenerTransform (soundFX.h; 2026-11-30)
+// was: extern float worldFarPlane;   // 0x6eaa10 (GUESS 0.2) -> SimTerrain::CurrentScopeDistance (simTerrain.h, defined by the swapped simTerrain.cpp; 2026-11-30)
+#include "simTerrain.h"
 // the answer of the object query 0x494 (a shape-instance query: the target hands out its shape): type, a flag byte at +8, two ints, the result at +0x18
 struct ShapeInstQuery : public SimQuery
 {
