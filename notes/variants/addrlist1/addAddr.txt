@@ -1,0 +1,18 @@
+@@ old
+   int index = findEntry(address);
+   if (index < 0 || stricmp(selectName(index), name) != 0)
+   {
+@@ r1
+   int index = findEntry(address);
+   if (index >= 0 && stricmp(selectName(index), name) == 0)
+      return;
+   {
+@@ r2
+   int index = findEntry(address);
+   if (index < 0 || stricmp(name, selectName(index)) != 0)
+   {
+@@ r3
+   int index = findEntry(address);
+   const char *n = name;
+   if (index < 0 || stricmp(selectName(index), n) != 0)
+   {

@@ -1,0 +1,22 @@
+@@ old
+         char *copy = new char[strlen(name) + 1];
+         strcpy(copy, name);
+         textList[getNumEntries() - 1].data = copy;
+@@ w1
+         int len = strlen(name) + 1;
+         char *copy = new char[len];
+         strcpy(copy, name);
+         textList[getNumEntries() - 1].data = copy;
+@@ w2
+         char *copy = new char[strlen(name) + 1];
+         strcpy(copy, name);
+         int last = getNumEntries() - 1;
+         textList[last].data = copy;
+@@ w3
+         char *copy = new char[strlen(name) + 1];
+         textList[getNumEntries() - 1].data = strcpy(copy, name);
+@@ w4
+         char *copy = new char[strlen(name) + 1];
+         strcpy(copy, name);
+         Entry &e = textList[getNumEntries() - 1];
+         e.data = copy;

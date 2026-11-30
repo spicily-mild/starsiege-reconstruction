@@ -1,0 +1,11 @@
+@@ old
+         hBmpRow = rm->load(SimTagDictionary::getString(manager, tag), true);
+@@ t1
+         const char *name = SimTagDictionary::getString(manager, tag);
+         hBmpRow = rm->load(name, true);
+@@ t2
+         GFXBitmap *bmp = rm->load(SimTagDictionary::getString(manager, tag), true);
+         hBmpRow = bmp;
+@@ t3
+         ResourceObject *bmp = rm->load(SimTagDictionary::getString(manager, tag), true);
+         hBmpRow = bmp;

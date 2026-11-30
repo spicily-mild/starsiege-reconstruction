@@ -1,0 +1,4 @@
+start _SimGui_GuiAddrList_onRender_qqrp10GFXSu_0x4e3c58: exact False, same size False, -S 92.3%, raw 76.5%
+round 1: 40 candidates
+round 2: 115 candidates
+round 3: 114 candidates

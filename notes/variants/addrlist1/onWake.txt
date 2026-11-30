@@ -1,0 +1,19 @@
+@@ old
+      cellHeight = (hFont->getHeight() + 4) * 2;
+      cellHeight += 6;
+@@ temp
+      int a = hFont->getHeight() + 4;
+      cellHeight = a + a + 6;
+@@ temp2
+      int a = hFont->getHeight() + 4;
+      cellHeight = a * 2 + 6;
+@@ temp3
+      int a = hFont->getHeight() + 4;
+      a *= 2;
+      cellHeight = a + 6;
+@@ temp4
+      int a = (hFont->getHeight() + 4) * 2;
+      cellHeight = a + 6;
+@@ two
+      cellHeight = hFont->getHeight() + 4;
+      cellHeight = cellHeight * 2 + 6;

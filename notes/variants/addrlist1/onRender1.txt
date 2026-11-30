@@ -1,0 +1,19 @@
+@@ old
+   if (textList.size() != 0 && bool(hBmpRow))
+   {
+@@ v1
+   if (textList.size() != 0)
+   if (bool(hBmpRow))
+   {
+@@ v2
+   if (textList.size() != 0)
+   {
+   bool ok = bool(hBmpRow);
+   if (ok)
+   {
+@@ v3
+   if (textList.size() != 0)
+   {
+   Resource<GFXBitmap> &bmp = hBmpRow;
+   if (bool(bmp))
+   {
