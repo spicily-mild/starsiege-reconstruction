@@ -1,0 +1,65 @@
+{
+   const PlayerInfo *a = (const PlayerInfo *) pa;
+   const PlayerInfo *b = (const PlayerInfo *) pb;
+   bool tie = false;
+   bool less = true;
+   switch (sortKeyNow)
+   {
+      case 0:
+      {
+         int c = stricmp(a->name, b->name);
+         if (c != 0)
+less = c < 0;
+else
+tie = true;
+         break;
+      }
+      case 1:
+         if (a->team == b->team) tie = true; else { less = a->team < b->team; }
+         break;
+      case 2:
+      {
+         SIVehDef *da = findVehicleDefinition(a->vehicle);
+         SIVehDef *db = findVehicleDefinition(b->vehicle);
+         const char *sa = 0;
+         const char *sb = 0;
+         if (da)
+            sa = SimTagDictionary::getString(sortManager, da->nameTag);
+         if (db)
+            sb = SimTagDictionary::getString(sortManager, db->nameTag);
+         if (sa == sb)
+            tie = true;
+         else if (!sa)
+            less = true;
+         else if (!sb)
+            less = false;
+         else
+         {
+            int c = stricmp(sa, sb);
+            if (c == 0)
+               tie = true;
+            else
+               less = c < 0;
+         }
+         break;
+      }
+   }
+   if (tie)
+   {
+      int c = stricmp(a->name, b->name);
+      if (c == 0)
+         return 0;
+      less = c < 0;
+   }
+   if (less)
+   {
+      int r = -1;
+      if (!sortIncNow)
+         r += 2;
+      return r;
+   }
+   int r = 1;
+   if (!sortIncNow)
+      r += -2;
+   return r;
+}

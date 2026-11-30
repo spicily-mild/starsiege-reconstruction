@@ -1,0 +1,5 @@
+start _SimGui_comparePlayers_qpxvt1_0x4e43a4: exact False, same size False, -S 98.8%, raw 98.0%
+round 1: 88 candidates
+  better: swap_cmp  exact False same size False -S 99.6 raw 96.5
+  better: reverse_if  exact False same size True -S 97.7 raw 97.7
+round 2: 259 candidates
