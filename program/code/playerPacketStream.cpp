@@ -22,7 +22,7 @@
 //
 // Status (ppsc, 2026-11-22): EXACT writePacket, readPacket, notifyPlaybackOver, recordChat, notifyRecordOver, setCamera, findCameras, currentCameraObject, cameraKindOf, setViewFlag,
 // cacheTickSeconds (11 functions); functional (funcdiff -S identical after normalisation) processEvent, onSimTimerEvent; DIFF (stop rule: two rounds of variants, one permuter run):
-//   onDeleteNotify 0x419cf8 (-S 97.3%: retail's `bool` flag takes `mov eax,1` where ours takes `mov al,1`; retail compares `cmp edx,[ebx+0x68]` where ours loads the member first),
+//   [onDeleteNotify 0x419cf8 EXACT since 2026-11-30 through the inline isPlayback(); swapped as playerPacketStream_p1b.cpp]
 //   onRemove 0x419e0c (-S 99.4%) and onAdd 0x419f00 (98.1%): retail loads `manager` into a callee-saved register (esi/edi) for the first findObject call and reloads it later
 //   (the same recurring difference as vehicle_m5; getManager(), a local, `register`, a cast did not move it), onTimeEvent 0x41a014 (94.9%: retail keeps `this` in ecx, ours in ebx),
 //   processRecorderStream 0x41a0c8 (98.3%: instruction order of the two read(4,..) set-ups and the ChatScheduler manager copy), sub_41a498 0x41a498 (93.3%: retail copies the
@@ -154,12 +154,9 @@ void PlayerPacketStreamClient::onDeleteNotify(SimObject *obj)
    {
       if (obj == controlObject)
       {
-         bool playback;
-         if (isServer || owner->getStreamMode() != Net::PacketStream::PlaybackMode)
-            playback = false;
-         else
-            playback = true;
-         if (playback && easyCam && !playbackOver)
+         // 2026-11-30: the inline isPlayback() (its && result is an int 0/1, `mov eax,1`, then `test al,al`) makes it exact; the
+         // spelled-out bool local gave `mov al,1` and loaded controlObject before the compare (was -S 97.3%)
+         if (isPlayback() && easyCam && !playbackOver)
          {
             SimObjectTransformEvent event;
             event.tmat = vehicle()->getTransform();
