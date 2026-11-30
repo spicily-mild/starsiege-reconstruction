@@ -2394,3 +2394,14 @@ addr,name,confidence,evidence
 0x529ccc,SimGui::HudDlgObjectives::rebuild,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
 0x529d7c,SimGui::HudDlgObjectives::onRemove,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
 0x529dc4,SimGui::HudDlgObjectives::onPreRender,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x4fc40c,SimGui::GuiFireChainController::GuiFireChainController,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fc454,SimGui::GuiFireChainController::onAdd,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fc5bc,SimGui::GuiFireChainController::onRemove,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fc5e4,SimGui::GuiFireChainController::onDeleteNotify,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fc5fc,SimGui::GuiFireChainController::setVehicle,20,"draft, not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use"
+0x4fc774,SimGui::GuiFireChainController::applyGroups,20,"draft, not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use"
+0x4fc83c,SimGui::GuiFireChainController::onRender,20,"draft, not exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use"
+0x4fcc24,SimGui::GuiFireChainController::write,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fcce4,SimGui::GuiFireChainController::read,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fcd88,SimGui::GuiFireChainController::inspectWrite,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4fcd90,SimGui::GuiFireChainController::inspectRead,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use

@@ -501,6 +501,8 @@ recon/program/code/guiServerInfo_p3.cpp,guiServerInfo_p3.obj,0x4fada0,0x4faf38,,
 recon/program/code/helperSet_4faf38.cpp,helperSet_4faf38.obj,0x4faf38,0x4fb02c,,,1
 recon/program/code/guiServerInfo_p2.cpp,guiServerInfo_p2.obj,0x4fb21c,0x4fc318,0x6da3c8,0x6da678,1
 recon/program/code/helperSet_4fc318.cpp,helperSet_4fc318.obj,0x4fc318,0x4fc40c,,,1
+recon/program/code/simGuiFireChainController_p1.cpp,simGuiFireChainController_p1.obj,0x4fc5bc,0x4fc5fc,,,1
+recon/program/code/simGuiFireChainController_p2.cpp,simGuiFireChainController_p2.obj,0x4fcc24,0x4fcd98,,,1
 recon/program/code/helperSet_4fcda0.cpp,helperSet_4fcda0.obj,0x4fcda0,0x4fce94,,,1
 recon/program/code/simGuiMisBriefController_p1.cpp,simGuiMisBriefController_p1.obj,0x4fceb8,0x4fd294,0x6da9cc,0x6da9f4,1
 recon/program/code/simGuiMisBriefController_p2.cpp,simGuiMisBriefController_p2.obj,0x4fdc0c,0x4fdd70,,,1

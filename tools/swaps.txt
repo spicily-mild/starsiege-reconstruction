@@ -1066,3 +1066,5 @@ recon/program/code/teamHost_p3.cpp 41977c 6b730c
 recon/program/code/simGuiHudDlgObjectives.cpp 529684 6dfc88
 recon/program/code/simGuiServerList_p1.cpp 4e56f4
 recon/program/code/simGuiServerList_p2.cpp 4e650c
+recon/program/code/simGuiFireChainController_p1.cpp 4fc5bc
+recon/program/code/simGuiFireChainController_p2.cpp 4fcc24
