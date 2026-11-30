@@ -9,7 +9,7 @@
 // A part may end its literals only on a dword: 0x6c5c3c (before "squad") is such a place; "squad" ends at 0x6c5c42, "Aux_**" at 0x6c5c49, "%s " at 0x6c5c4d: those functions (0x468078, 0x468950, 0x4692dc) are unswappable
 // as single functions with their literals unless the next literal owner goes in with them (0x4692dc ends at 0x6c5c4d, mid-dword).
 // Written (retail order): see the table in recon/notes/reports/veh10_2026-11-21.md. Swapped parts: vehicle_m5a (0x467d54-0x468078), vehicle_m5c (0x469530-0x469938), vehicle_m5d (0x4690b8-0x469174);
-// vehicle_m5b (0x468e78, the eye shake) is exact but waits for herc_p1.cpp/herc_p1a.cpp to call it sub_468e78 (they call it vehicleGhostStep). Since 2026-11-30 also vehicle_m5e (0x468690-0x4688fc) and vehicle_m5f (0x4693b8-0x469530).
+// vehicle_m5b (0x468e78, the eye shake) is exact but waits for herc_p1.cpp/herc_p1a.cpp to call it sub_468e78 (they call it vehicleGhostStep). Since 2026-11-30 also vehicle_m5e (0x468690-0x4688fc), vehicle_m5f (0x4693b8-0x469530) and vehicle_m5g (0x46a4fc-0x46a71c, data 0x6c5c77 mid-dword).
 // Recurring difference, SOLVED 2026-11-30 (lead; was "not reproduced", blockers.csv row 15): where retail reloads `this->manager` (+0x44) at every use, the source spelling differs, not the compiler state:
 // Sfx::Manager::Play(manager, id) (setPowered), `manager == SimGame::get()->getManager(...)` with the manager on the left (setCloaked, onGroupAdd), Sfx::Manager::find(manager) without a local (onRemove), findPM(manager) and `ev.tmat = getTransform()` (sub_4693b8).
 #include "grdBlock.h"
@@ -18,6 +18,7 @@
 #include "soundFX.h"   // Sfx::Manager (was the stand-in EffectManager of the headers)
 #include "BayesNet.h"
 #include "PlayerManager.h"
+#include "SaveGame.h"                  // gSaveGame.flag16f0 at 0x74d85c (onRemove)
 #include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
 #include <string.h>
 #include <stdlib.h>
@@ -532,7 +533,7 @@ void Vehicle::onRemove()
    if (part69c)
       clearNotify((SimObject *)part69c);
    part69c = 0;
-   delete (char *)name59c;
+   delete [] (char *)name59c;   // retail 0x46a59a calls operator delete[] 0x44854c (multi_resolve.py, 2026-11-29)
    name59c = 0;
    if (flag20b)
       removeFromSet(0xe);
@@ -551,7 +552,7 @@ void Vehicle::onRemove()
       }
       effectHandle5c0 = 0;
    }
-   if (hudExtra && controlType == 0x801)
+   if (gSaveGame.flag16f0 && controlType == 0x801)   // 0x74d85c (was the stand-in hudExtra)
       sub_42d8b8();
    SimContainer::onRemove();
 }
