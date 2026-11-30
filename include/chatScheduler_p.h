@@ -109,9 +109,17 @@ public:
    bool sub_558f2c(ChatEvent *ev);         // 0x558f2c (name used by vehicle_m.h's declaration)
    bool onChannelEvent(const ChannelEvent *ev);   // 0x559328
    bool onTimer(const SimMessageEvent *ev);       // 0x5594bc
+   static ChatScheduler *find(SimManager *manager);   // inline (GUESS 0.5, 2026-11-30): the Tribes form `X::find(SimManager*)` (simInput.h:178);
+                                                      // retail PlayerPacketStreamClient::onRemove 0x419e0c copies the manager into esi first,
+                                                      // as an inline's parameter (the plain findObject call does not)
    DECLARE_PERSISTENT(ChatScheduler);
    friend void sub_5589e0(ChatScheduler *s);
 };
+
+inline ChatScheduler *ChatScheduler::find(SimManager *manager)
+{
+   return static_cast<ChatScheduler *>(manager->findObject(ChatSchedulerId));
+}
 
 // free functions of other files link under these names (swapped callers): see the cpp
 void sub_5589e0(ChatScheduler *s);                 // 0x5589e0

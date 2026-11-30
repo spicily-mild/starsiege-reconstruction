@@ -20,6 +20,10 @@
 // four camera classes are stand-ins here, so the SimCameraFly/SimCameraSpline descriptors, ~SimCameraSpline 0x41b104 and the Vector<SimCameraSpline::SegmentPt>/DataChunker descriptors
 // are not reproduced), and the vtables 0x6b746c-0x6b764c.
 //
+// Update (lead, 2026-11-30): onDeleteNotify (inline isPlayback()), onRemove (inline ChatScheduler::find), onAdd (SimPreLoadManager::get and one
+// local for the old and the new preload manager), processRecorderStream (float start, length declared before the recordStart store) are EXACT
+// and swapped as p1b, p2b, p2c with processEvent and onSimTimerEvent. Still DIFF: onTimeEvent 0x41a014 (five more spellings, none moved it),
+// sub_41a498, beginRecording, buildScopeAndCameraInfo. The lesson: a register copy of a member before a call is an inline's parameter.
 // Status (ppsc, 2026-11-22): EXACT writePacket, readPacket, notifyPlaybackOver, recordChat, notifyRecordOver, setCamera, findCameras, currentCameraObject, cameraKindOf, setViewFlag,
 // cacheTickSeconds (11 functions); functional (funcdiff -S identical after normalisation) processEvent, onSimTimerEvent; DIFF (stop rule: two rounds of variants, one permuter run):
 //   [onDeleteNotify 0x419cf8 EXACT since 2026-11-30 through the inline isPlayback(); swapped as playerPacketStream_p1b.cpp]
@@ -56,9 +60,10 @@ float packetTickSeconds = 0.01f;        // 0x6b7328 (GUESS name 0.2: sub_41ab00 
 #include "simCameraSpline_p.h"
 
 // globals and helpers of other files (retail addresses; GUESS names 0.1)
-extern bool gPlayingDebrief;                        // 0x74d85c (onRemove picks the message of the shell by it)
-struct ShellState { char pad[0x30]; bool flag30; };
-extern ShellState *gShellState;                     // 0x74c2fc
+#include "SaveGame.h"   // gSaveGame 0x74c16c (2026-11-30, as actionCoordinator_p1): flag16f0 at 0x74d85c, campaign at 0x74c2fc (+0x190)
+// was `extern bool gPlayingDebrief;` (0x74d85c) and `struct ShellState { char pad[0x30]; bool flag30; }; extern ShellState *gShellState;` (0x74c2fc):
+// stand-ins that no delinked part defines (the relink found them unresolved); they are gSaveGame.flag16f0 and gSaveGame.campaign
+struct CampaignView { char pad[0x30]; bool flag30; };   // what onRemove reads of the Campaign (+0x30, a bool; Campaign is incomplete in SaveGame.h; GUESS)
 // was: struct ClientScene { char pad[0x4c]; int count4c; } (what 0x45920c returns): ActionCoordinator::find, +0x4c fadeTarget (W-052, 2026-11-29)
 #include "actionCoordinator.h"   // ActionCoordinator::find, getFade, cameraState (W-052; were the stand-ins SceneState/sceneOf/cameraFill)
 
@@ -191,7 +196,7 @@ void PlayerPacketStreamClient::notifyPlaybackOver()
 // 0x419e0c (slot 14): after a playback the shell comes back
 void PlayerPacketStreamClient::onRemove()
 {
-   ChatScheduler *chat = (ChatScheduler *)manager->findObject(0x287);
+   ChatScheduler *chat = ChatScheduler::find(manager);   // 2026-11-30: the inline makes it exact (was -S 99.4%: retail copies manager to esi first)
    if (chat)
       sub_5589e0(chat);
    if (playbackOver)
@@ -199,12 +204,12 @@ void PlayerPacketStreamClient::onRemove()
       Console->evaluate("GoToShellRes();");
       Console->evaluate("cdAudioFadeStop();");
       SimGui::Canvas *canvas = (SimGui::Canvas *)manager->findObject("simCanvas");
-      if (gPlayingDebrief)
+      if (gSaveGame.flag16f0)
       {
          if (Console->getBoolVariable("$Gui::playingPreDebriefCin"))
             canvas->onMessage(0, 0x186bd);
          else
-            canvas->onMessage(0, gShellState->flag30 ? 0x186c3 : 0x186b6);
+            canvas->onMessage(0, ((CampaignView *)gSaveGame.campaign)->flag30 ? 0x186c3 : 0x186b6);
       }
       else
          canvas->onMessage(0, 0x186b5);
@@ -234,14 +239,14 @@ bool PlayerPacketStreamClient::onAdd()
    }
    else
    {
-      SimPreLoadManager *old = dynamic_cast<SimPreLoadManager *>(manager->findObject(0x30));
-      if (old)
+      SimPreLoadManager *plm = SimPreLoadManager::get(manager);   // the Tribes inline (simPreLoadManager.h:69), 2026-11-30
+      if (plm)
       {
-         manager->unregisterObject(old);
-         delete old;
+         manager->unregisterObject(plm);
+         delete plm;
       }
-      SimPreLoadManager *pre = new SimPreLoadManager;
-      manager->addObject(pre);
+      plm = new SimPreLoadManager;   // one local for both (2026-11-30: retail keeps the new object in esi, old's register)
+      manager->addObject(plm);
       scopeObj = 0;
    }
    return true;
@@ -330,8 +335,8 @@ void PlayerPacketStreamClient::processRecorderStream(StreamIO *sio, DWORD time)
          }
          else
          {
+            float start, length;   // declared before the store (2026-11-30: exact; the store after them was 99.0%)
             recordStart = manager->getCurrentTime();
-            float start, length;
             sio->read(4, &start);
             sio->read(4, &length);
             start = recordStart + start;
@@ -373,7 +378,7 @@ void PlayerPacketStreamClient::processRecorderStream(StreamIO *sio, DWORD time)
       {
          ChatEvent *chat = new ChatEvent;
          sub_557958(chat, sio);
-         ((ChatScheduler *)manager->findObject(0x287))->sub_558f2c(chat);
+         ChatScheduler::find(manager)->sub_558f2c(chat);   // inline, 2026-11-30
          break;
       }
    }
