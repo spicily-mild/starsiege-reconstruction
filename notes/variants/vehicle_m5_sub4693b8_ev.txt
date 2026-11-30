@@ -1,0 +1,7 @@
+@@ old
+   SimObjectTransformEvent ev(getTransform());
+@@ member
+   SimObjectTransformEvent ev(transform);
+@@ assign
+   SimObjectTransformEvent ev;
+   ev.tmat = getTransform();

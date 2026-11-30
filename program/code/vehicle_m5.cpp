@@ -9,9 +9,9 @@
 // A part may end its literals only on a dword: 0x6c5c3c (before "squad") is such a place; "squad" ends at 0x6c5c42, "Aux_**" at 0x6c5c49, "%s " at 0x6c5c4d: those functions (0x468078, 0x468950, 0x4692dc) are unswappable
 // as single functions with their literals unless the next literal owner goes in with them (0x4692dc ends at 0x6c5c4d, mid-dword).
 // Written (retail order): see the table in recon/notes/reports/veh10_2026-11-21.md. Swapped parts: vehicle_m5a (0x467d54-0x468078), vehicle_m5c (0x469530-0x469938), vehicle_m5d (0x4690b8-0x469174);
-// vehicle_m5b (0x468e78, the eye shake) is exact but waits for herc_p1.cpp/herc_p1a.cpp to call it sub_468e78 (they call it vehicleGhostStep).
-// Recurring difference (not reproduced): where retail reloads `this->manager` (+0x44) at every use and loads the receiver before the id constant of `manager->findObject(0x15)` (setPowered, setCloaked,
-// sub_4693b8, onRemove, onGroupAdd), our bcc32 keeps the manager in a register (esi) across the uses and loads the constant first. getManager(), local copies, casts to SimGroup, 0x15u and the permuter did not move it.
+// vehicle_m5b (0x468e78, the eye shake) is exact but waits for herc_p1.cpp/herc_p1a.cpp to call it sub_468e78 (they call it vehicleGhostStep). Since 2026-11-30 also vehicle_m5e (0x468690-0x4688fc) and vehicle_m5f (0x4693b8-0x469530).
+// Recurring difference, SOLVED 2026-11-30 (lead; was "not reproduced", blockers.csv row 15): where retail reloads `this->manager` (+0x44) at every use, the source spelling differs, not the compiler state:
+// Sfx::Manager::Play(manager, id) (setPowered), `manager == SimGame::get()->getManager(...)` with the manager on the left (setCloaked, onGroupAdd), Sfx::Manager::find(manager) without a local (onRemove), findPM(manager) and `ev.tmat = getTransform()` (sub_4693b8).
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "vehicle_m5.h"
@@ -133,9 +133,10 @@ void Vehicle::recalcMass()
 // 0x468690 (GUESS 0.2): switches the shield-like system at +0x3ac on or off (client: its sounds; server: its own state and a net update), mirrors the choice in flag 0x20 of flags5d4
 void Vehicle::setCloaked(bool on)
 {
-   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   if (manager == SimGame::get()->getManager(SimGame::SERVER))
    {
-      if (isFlag5d4_20() == on)
+      bool cur = isFlag5d4_20();
+      if (cur == on)
          return;
       if (!on)
          obj3ac.sub_40f8d4(manager->getCurrentTime());
@@ -150,17 +151,9 @@ void Vehicle::setCloaked(bool on)
       if (isFlagged() && manager)
       {
          if (on && !flags5d4.test(0x20))
-         {
-            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
-            if (fx)
-               fx->play((DWORD) 0x706da);
-         }
+            Sfx::Manager::Play(manager, (DWORD) 0x706da);
          else if (!on && flags5d4.test(0x20))
-         {
-            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
-            if (fx)
-               fx->play((DWORD) 0x706da);
-         }
+            Sfx::Manager::Play(manager, (DWORD) 0x706da);
       }
       if (image)
          image->flag238 = on;
@@ -178,17 +171,9 @@ void Vehicle::setPowered(bool on)
       if (m != SimGame::get()->getManager(SimGame::SERVER) && isFlagged() && unk9b8 == 0)
       {
          if (on && !flags5d4.test(0x40))
-         {
-            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
-            if (fx)
-               fx->play((DWORD) 0x706db);
-         }
+            Sfx::Manager::Play(manager, (DWORD) 0x706db);
          else if (!on && flags5d4.test(0x40))
-         {
-            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
-            if (fx)
-               fx->play((DWORD) 0x706dc);
-         }
+            Sfx::Manager::Play(manager, (DWORD) 0x706dc);
       }
    }
    flags5d4.set(0x40, on);
@@ -342,6 +327,8 @@ void Vehicle::sub_4692dc()
 
 // 0x4693b8 (GUESS 0.2): makes the marker object at +0xb1c when there is none (added to the manager), gives it its label and moves it to this vehicle's transform; the position is the given point on the terrain unless `exact`
 // is set; `announce` also sends the marker to this vehicle's client
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }   // as in actionCoordinator.cpp, chatScheduler_p*.cpp (GUESS: an inline helper)
+
 void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
 {
    if (!markerB1c)
@@ -352,7 +339,8 @@ void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
    }
    sub_4692dc();
    sub_488e48(markerB1c, true);
-   SimObjectTransformEvent ev(getTransform());
+   SimObjectTransformEvent ev;
+   ev.tmat = getTransform();
    if (!exact)
    {
       ev.tmat.p.x = where.x;
@@ -366,7 +354,7 @@ void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
    ((SimObject *)markerB1c)->processEvent(&ev);
    if (announce)
    {
-      sub_489610(manager, markerB1c, dynamic_cast<PlayerManager *>(manager->findObject(0x273))->findClient(this), 1);
+      sub_489610(manager, markerB1c, findPM(manager)->findClient(this), 1);
    }
 }
 
@@ -554,8 +542,7 @@ void Vehicle::onRemove()
       manager->deleteObject((SimObject *)markerB1c);
    if (effectHandle5c0)
    {
-      SimManager *m = manager;
-      Sfx::Manager *fx = Sfx::Manager::find(m);   // was the stand-in EffectManager (soundFX.h inline)
+      Sfx::Manager *fx = Sfx::Manager::find(manager);
       if (fx)
       {
          fx->selectHandle((SFX_HANDLE) effectHandle5c0);
@@ -574,7 +561,7 @@ void Vehicle::onGroupAdd()
 {
    if (isFlagged())
    {
-      if (SimGame::get()->getManager(SimGame::SERVER) != manager && isGhost())
+      if (manager != SimGame::get()->getManager(SimGame::SERVER) && isGhost())
       {
          SimGroup *ghosts = (SimGroup *)manager->findObject("GhostGroup");
          SimObject *old = manager->findObject("player");

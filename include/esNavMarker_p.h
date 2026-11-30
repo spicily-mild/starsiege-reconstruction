@@ -55,17 +55,20 @@ extern unsigned char sub_419514(int index);             // 0x419514 (GUESS 0.3: 
 extern char sub_419534(char kind);                      // 0x419534 (side code -> side bit)
 extern unsigned char sub_4194f0(unsigned char team);    // 0x4194f0 (old marker kind -> side code)
 
+#ifndef _VEHICLE_P_H_   // stand-in skipped where the real Vehicle (vehicle_p.h) is in scope (vehicle_m5f.cpp, 2026-11-30; W-058)
 class Vehicle : public SimNetObject                    // only the call 0x46fca4 (PlayerManager.cpp: GUESS 0.2); retail Vehicle is a SimNetObject (0x68 B base)
 {
 public:
    int  sub_46fca4(int viewerTeam);                     // 0x46fca4 (named as vehicle_p.h does; returns a name string, GUESS 0.2)
 };
+#endif
 class PlayerPacketStreamClient : public SimObject      // retail RTTI name (class of the object with id 0x27c); only the pointer at +0x68 is used (GUESS 0.3: the vehicle it controls)
 {
 public:
    char pad[0x68 - sizeof(SimObject)];
    Vehicle *vehicle;
 };
+#ifndef _HUDMANAGER_P_H_   // as above: the real one is hudManager_p.h (W-058)
 namespace SimGui
 {
 class HudManager : public SimObject                    // retail RTTI name (object id 0x28b, 648 B); only the pointer at +0x270 is tested
@@ -75,6 +78,7 @@ public:
    void *f270;
 };
 }
+#endif
 
 class ESNavMarker : public SimMarker
 {

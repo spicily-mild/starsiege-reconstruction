@@ -1,0 +1,4 @@
+@@ old
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+@@ mgr_left
+      if (manager == SimGame::get()->getManager(SimGame::SERVER) && isFlagged())

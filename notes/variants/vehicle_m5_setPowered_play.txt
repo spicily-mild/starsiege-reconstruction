@@ -1,0 +1,23 @@
+@@ old
+         if (on && !flags5d4.test(0x40))
+         {
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
+            if (fx)
+               fx->play((DWORD) 0x706db);
+         }
+         else if (!on && flags5d4.test(0x40))
+         {
+            Sfx::Manager *fx = Sfx::Manager::find(manager);   // was the stand-in EffectManager (soundFX.h inline)
+            if (fx)
+               fx->play((DWORD) 0x706dc);
+         }
+@@ play_manager
+         if (on && !flags5d4.test(0x40))
+            Sfx::Manager::Play(manager, (DWORD) 0x706db);
+         else if (!on && flags5d4.test(0x40))
+            Sfx::Manager::Play(manager, (DWORD) 0x706dc);
+@@ play_m
+         if (on && !flags5d4.test(0x40))
+            Sfx::Manager::Play(m, (DWORD) 0x706db);
+         else if (!on && flags5d4.test(0x40))
+            Sfx::Manager::Play(m, (DWORD) 0x706dc);

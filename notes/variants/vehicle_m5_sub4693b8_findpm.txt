@@ -1,0 +1,83 @@
+@@ old
+void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
+{
+   if (!markerB1c)
+   {
+      markerB1c = new NavMarker;
+      manager->addObject((SimObject *)markerB1c);
+      deleteNotify((SimObject *)markerB1c);
+   }
+   sub_4692dc();
+   sub_488e48(markerB1c, true);
+   SimObjectTransformEvent ev(getTransform());
+   if (!exact)
+   {
+      ev.tmat.p.x = where.x;
+      ev.tmat.p.y = where.y;
+      ev.tmat.p.z = 0;
+      SimTerrain *ter = dynamic_cast<SimTerrain *>(manager->findObject(8));
+      CollisionSurface info;
+      if (ter->getSurfaceInfo(where, &info))
+         ev.tmat.p.z = info.position.z;
+   }
+   ((SimObject *)markerB1c)->processEvent(&ev);
+   if (announce)
+   {
+      sub_489610(manager, markerB1c, dynamic_cast<PlayerManager *>(manager->findObject(0x273))->findClient(this), 1);
+@@ findpm
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }   // as in actionCoordinator.cpp, chatScheduler_p*.cpp (GUESS: an inline helper)
+
+void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
+{
+   if (!markerB1c)
+   {
+      markerB1c = new NavMarker;
+      manager->addObject((SimObject *)markerB1c);
+      deleteNotify((SimObject *)markerB1c);
+   }
+   sub_4692dc();
+   sub_488e48(markerB1c, true);
+   SimObjectTransformEvent ev(getTransform());
+   if (!exact)
+   {
+      ev.tmat.p.x = where.x;
+      ev.tmat.p.y = where.y;
+      ev.tmat.p.z = 0;
+      SimTerrain *ter = dynamic_cast<SimTerrain *>(manager->findObject(8));
+      CollisionSurface info;
+      if (ter->getSurfaceInfo(where, &info))
+         ev.tmat.p.z = info.position.z;
+   }
+   ((SimObject *)markerB1c)->processEvent(&ev);
+   if (announce)
+   {
+      sub_489610(manager, markerB1c, findPM(manager)->findClient(this), 1);
+@@ findpm_local
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }   // as in actionCoordinator.cpp, chatScheduler_p*.cpp (GUESS: an inline helper)
+
+void Vehicle::sub_4693b8(bool announce, bool exact, Point2F where)
+{
+   if (!markerB1c)
+   {
+      markerB1c = new NavMarker;
+      manager->addObject((SimObject *)markerB1c);
+      deleteNotify((SimObject *)markerB1c);
+   }
+   sub_4692dc();
+   sub_488e48(markerB1c, true);
+   SimObjectTransformEvent ev(getTransform());
+   if (!exact)
+   {
+      ev.tmat.p.x = where.x;
+      ev.tmat.p.y = where.y;
+      ev.tmat.p.z = 0;
+      SimTerrain *ter = dynamic_cast<SimTerrain *>(manager->findObject(8));
+      CollisionSurface info;
+      if (ter->getSurfaceInfo(where, &info))
+         ev.tmat.p.z = info.position.z;
+   }
+   ((SimObject *)markerB1c)->processEvent(&ev);
+   if (announce)
+   {
+      PlayerManager::ClientRep *cl = findPM(manager)->findClient(this);
+      sub_489610(manager, markerB1c, cl, 1);

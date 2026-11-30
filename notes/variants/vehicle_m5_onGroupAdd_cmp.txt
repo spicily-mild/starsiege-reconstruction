@@ -1,0 +1,4 @@
+@@ old
+      if (SimGame::get()->getManager(SimGame::SERVER) != manager && isGhost())
+@@ mgr_left
+      if (manager != SimGame::get()->getManager(SimGame::SERVER) && isGhost())

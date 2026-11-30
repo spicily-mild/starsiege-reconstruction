@@ -1,0 +1,10 @@
+@@ old
+      SimManager *m = manager;
+      Sfx::Manager *fx = Sfx::Manager::find(m);   // was the stand-in EffectManager (soundFX.h inline)
+@@ direct_m
+      SimManager *m = manager;
+      Sfx::Manager *fx = static_cast<Sfx::Manager *>(m->findObject(SimSoundFXObjectId));
+@@ direct_nolocal
+      Sfx::Manager *fx = static_cast<Sfx::Manager *>(manager->findObject(SimSoundFXObjectId));
+@@ find_nolocal
+      Sfx::Manager *fx = Sfx::Manager::find(manager);

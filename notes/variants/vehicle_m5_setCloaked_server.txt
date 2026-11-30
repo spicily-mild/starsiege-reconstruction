@@ -1,0 +1,55 @@
+@@ old
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (isFlag5d4_20() == on)
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(manager->getCurrentTime());
+      else if (!obj3ac.sub_40f734(manager->getCurrentTime()))
+         return;
+@@ on_first
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (on == isFlag5d4_20())
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(manager->getCurrentTime());
+      else if (!obj3ac.sub_40f734(manager->getCurrentTime()))
+         return;
+@@ getmgr
+   if (SimGame::get()->getManager(SimGame::SERVER) == getManager())
+   {
+      if (isFlag5d4_20() == on)
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(getManager()->getCurrentTime());
+      else if (!obj3ac.sub_40f734(getManager()->getCurrentTime()))
+         return;
+@@ getmgr_onfirst
+   if (SimGame::get()->getManager(SimGame::SERVER) == getManager())
+   {
+      if (on == isFlag5d4_20())
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(getManager()->getCurrentTime());
+      else if (!obj3ac.sub_40f734(getManager()->getCurrentTime()))
+         return;
+@@ test_direct
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      if (flags5d4.test(0x20) == on)
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(manager->getCurrentTime());
+      else if (!obj3ac.sub_40f734(manager->getCurrentTime()))
+         return;
+@@ bool_local
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+      bool cur = isFlag5d4_20();
+      if (cur == on)
+         return;
+      if (!on)
+         obj3ac.sub_40f8d4(manager->getCurrentTime());
+      else if (!obj3ac.sub_40f734(manager->getCurrentTime()))
+         return;

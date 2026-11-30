@@ -1,0 +1,13 @@
+@@ old
+   if (SimGame::get()->getManager(SimGame::SERVER) == manager)
+   {
+@@ mgr_left
+   if (manager == SimGame::get()->getManager(SimGame::SERVER))
+   {
+@@ server_local
+   SimManager *server = SimGame::get()->getManager(SimGame::SERVER);
+   if (server == manager)
+   {
+@@ isserver_inline
+   if (vehIsServer(this))
+   {
