@@ -1,0 +1,5 @@
+start _SimGui_GuiFireChainController_setVehicl_0x4fc5fc: exact False, same size False, -S 96.7%, raw 75.6%
+round 1: 29 candidates
+round 2: 83 candidates
+round 3: 83 candidates
+best: (none) -> exact False same size False -S 96.7 raw 75.6 (start -S 96.7 raw 75.6); body in -

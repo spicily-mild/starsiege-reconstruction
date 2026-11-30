@@ -1,0 +1,20 @@
+@@ old
+            if (button && button->flags.test(Visible))
+               w->getGroup(i % 3)->setMember(group, button->checked);
+@@ vis
+            if (button)
+            {
+               bool vis = button->flags.test(Visible);
+               if (vis)
+                  w->getGroup(i % 3)->setMember(group, button->checked);
+            }
+@@ not0
+            if (button && button->flags.test(Visible) != 0)
+               w->getGroup(i % 3)->setMember(group, button->checked);
+@@ nested
+            if (button)
+               if (button->flags.test(Visible))
+                  w->getGroup(i % 3)->setMember(group, button->checked);
+@@ amp
+            if (button && (button->flags.test(Visible) && true))
+               w->getGroup(i % 3)->setMember(group, button->checked);

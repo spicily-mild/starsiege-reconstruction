@@ -1,0 +1,81 @@
+{
+   int colW;
+   int count = 0;
+   if (polledSet)
+   {
+      WeaponArray *w = ((FireChainVehicle *) polledSet)->weapons;
+      if (w)
+         count = w->mounts.size();
+   }
+   Point2I a(0, 0x27);
+   Point2I b;
+   b.x = extent.x - 1;
+   b.y = 0x27;
+   a.x += offset.x;
+   a.y += offset.y;
+   b.x += offset.x;
+   b.y += offset.y;
+   sfc->drawLine2d(&a, &b, 0xf6);
+   b.x -= 0x4c;
+   for (int i = 1; i < count; i++)
+   {
+      a.y += 0x15;
+      b.y += 0x15;
+      sfc->drawLine2d(&a, &b, 0xf6);
+   }
+   b.x = extent.x + offset.x - 1;
+   a.y += 0x15;
+   b.y += 0x15;
+   sfc->drawLine2d(&a, &b, 0xf6);
+   a.x = b.x;
+   a.y = offset.y;
+   sfc->drawLine2d(&a, &b, 0xf6);
+   a.y += 0x14;
+   for (int i = 0; i < 2; i++)
+   {
+      a.x -= 0x19;
+      b.x -= 0x19;
+      sfc->drawLine2d(&a, &b, 0xf6);
+   }
+   a.y = offset.y;
+   a.x -= 0x19;
+   b.x -= 0x19;
+   sfc->drawLine2d(&a, &b, 0xf6);
+   if (font.operator bool())
+   {
+      colW = 0x4b;
+      Point2I p;
+      p.x = ((colW - font->getStrWidth(title)) >> 1) + a.x;
+      p.y = ((0x14 - font->getHeight()) >> 1) + textShift + offset.y;
+      sfc->drawText_p(font, &p, title);
+      p.y += 0x14;
+      p.x = extent.x - 1 - colW + offset.x;
+      p.x += (0x19 - font->getStrWidth("3")) >> 1;
+      sfc->drawText_p(font, &p, "1");
+      p.x += 0x19;
+      sfc->drawText_p(font, &p, "2");
+      p.x += 0x19;
+      sfc->drawText_p(font, &p, "3");
+      if (polledSet)
+      {
+         WeaponArray *w = ((FireChainVehicle *) polledSet)->weapons;
+         if (w)
+         {
+            p.x = offset.x + 4;
+            p.y = ((0x15 - font->getHeight()) >> 1) + textShift + offset.y + 0x28;
+            for (int i = 0; i < w->mounts.size(); i++)
+            {
+               Weapon *wp = i < w->mounts.size() ? w->mounts[i].weapon : 0;
+               if (wp)
+               {
+                  WeaponData *d = findWeaponData(wp->typeId);
+                  if (d)
+                     sfc->drawText_p(font, &p, SimTagDictionary::getString(manager, d->tag));
+               }
+               p.y += 0x15;
+            }
+         }
+      }
+   }
+   Control::onRender(sfc, offset, updateRect);
+}

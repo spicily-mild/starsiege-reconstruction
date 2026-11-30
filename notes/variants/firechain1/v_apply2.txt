@@ -1,0 +1,38 @@
+@@ old
+         int tag = 0x22b28;
+         int group = 0;
+         for (int i = 0; i < 0x12; i++)
+         {
+            GuiButton *button = dynamic_cast<GuiButton *>(findControlWithTag(tag));
+            if (button)
+            {
+               bool vis
+@@ grpfirst
+         int group = 0;
+         int tag = 0x22b28;
+         for (int i = 0; i < 0x12; i++)
+         {
+            GuiButton *button = dynamic_cast<GuiButton *>(findControlWithTag(tag));
+            if (button)
+            {
+               bool vis
+@@ localthis
+         int tag = 0x22b28;
+         int group = 0;
+         GuiFireChainController *self = this;
+         for (int i = 0; i < 0x12; i++)
+         {
+            GuiButton *button = dynamic_cast<GuiButton *>(self->findControlWithTag(tag));
+            if (button)
+            {
+               bool vis
+@@ wlocal
+         int tag = 0x22b28;
+         int group = 0;
+         for (int i = 0; i < 0x12; i++)
+         {
+            GuiButton *button = dynamic_cast<GuiButton *>(findControlWithTag(tag));
+            if (button)
+            {
+               WeaponArray *w = ((FireChainVehicle *) polledSet)->weapons;
+               bool vis
