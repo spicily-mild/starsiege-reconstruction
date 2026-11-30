@@ -4735,7 +4735,9 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e3c58,848,,,,,,SimGui::GuiAddrList#30
 0x4e3fa8,164,,,,,,
 0x4e404c,36,,,,,,SimGui::GuiAddrList#13
-0x4e4070,456,,start:status,,,,
+0x4e4070,164,,start:status,,,,
+0x4e4114,272,,start:status,,,,
+0x4e4224,0,,start:extra,,,,
 0x4e4238,40,,,,,,
 0x4e4260,8,,,,,,
 0x4e4268,8,,,,,,

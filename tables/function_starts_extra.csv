@@ -1092,6 +1092,7 @@ addr,kind,confidence,evidence
 0x4e350c,confirmed,1.0,@SimGui@GuiTextList@insertEntry$qqri
 0x4e39c8,confirmed,1.0,@SimGui@GuiTextList@removeEntry$qqri
 0x4e3b9c,recon_reported,0.8,"36 B function (two delete calls on [ebx+4], [ebx+8]) after the last GuiTextList vtable thunk 0x4e3b94, start of the next file"
+0x4e4224,confirmed,1.0,@SimGui@GuiAddrList@selectAddress$qqri
 0x4e42c8,confirmed,1.0,@hs4e42b0@HsAxis@clear$qqrv
 0x4e42d0,confirmed,1.0,@hs4e42b0@HsAxis@get$qqrv
 0x4e42e0,confirmed,1.0,@hs4e42b0@HsArmed1@test$qqrv

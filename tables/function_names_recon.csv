@@ -2405,3 +2405,12 @@ addr,name,confidence,evidence
 0x4fcce4,SimGui::GuiFireChainController::read,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
 0x4fcd88,SimGui::GuiFireChainController::inspectWrite,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
 0x4fcd90,SimGui::GuiFireChainController::inspectRead,30,exact recon (recon/program/code/simGuiFireChainController.cpp); guess from retail use
+0x4e3b9c,SimGui::GuiAddrList::vfunc_68,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e3bc0,SimGui::GuiAddrList::GuiAddrList,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e3c14,SimGui::GuiAddrList::onWake,20,"draft, not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use"
+0x4e3c58,SimGui::GuiAddrList::onRender,20,"draft, not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use"
+0x4e3fa8,SimGui::GuiAddrList::setBitmapArray,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e404c,SimGui::GuiAddrList::addAddress,20,"draft, not exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use"
+0x4e4114,SimGui::GuiAddrList::setSelectedAddress,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e4224,SimGui::GuiAddrList::selectAddress,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e4238,SimGui::GuiAddrList::selectName,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
