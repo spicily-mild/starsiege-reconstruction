@@ -137,3 +137,4 @@ DatPlugin,0x40fe24-0x41922c,"1 (62 requests, 6.8M read, 41k out)",3,2,1,0,0,52,r
 DatPlugin,0x4188d4-0x418c7c,2,2,2,0,0,0,14,recon/notes/reports/datplugin2_2026-11-29.md
 compType (component-type file),0x419204-0x4193d0,"1 (72 requests, 8.8M read, 46k out)",6,4,0,2,0,0,recon/notes/reports/comptype_2026-11-29.md
 teamHost (team/hostility file),0x4193d0-0x419840,"1 (47 requests, 4.7M read, 36k out)",16,14,1,0,1,0,recon/notes/reports/teamhost_2026-11-29.md
+recon/program/code/simGuiHudDlgObjectives.cpp,0x529684-0x52ab74,"1 (67 requests, 8.2M read, 48k out)",6,5,1,0,0,"1 (slot 65 0x529eb8, 2724 B)",recon/notes/reports/objectives1_2026-11-30.md

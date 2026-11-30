@@ -1062,3 +1062,4 @@ recon/program/code/DatPlugin_p2.cpp 4188d4
 recon/program/code/compType_p1.cpp 419204 6b7040
 recon/program/code/teamHost_p1.cpp 4193d0 6b72e0
 recon/program/code/teamHost_p3.cpp 41977c 6b730c
+recon/program/code/simGuiHudDlgObjectives_p1.cpp 5297b4

@@ -2388,3 +2388,9 @@ addr,name,confidence,evidence
 0x419694,packHostilities,30,exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use
 0x4196bc,unpackHostilities,30,exact recon (recon/program/code/teamHost_p1.cpp); guess from retail use
 0x41977c,printHostilities,30,exact recon (recon/program/code/teamHost_p3.cpp); guess from retail use
+0x529684,SimGui::HudDlgObjectives::HudDlgObjectives,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x5297b4,SimGui::HudDlgObjectives::onAdd,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x52993c,SimGui::HudDlgObjectives::fillList,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x529ccc,SimGui::HudDlgObjectives::rebuild,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x529d7c,SimGui::HudDlgObjectives::onRemove,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use
+0x529dc4,SimGui::HudDlgObjectives::onPreRender,30,exact recon (recon/program/code/simGuiHudDlgObjectives.cpp); guess from retail use

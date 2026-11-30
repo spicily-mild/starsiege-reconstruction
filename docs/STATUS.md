@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 119th: review of the 118th, tools and docs only (PROGRESS_LOG); 1042 files, 62.481%; ALL CHECKS PASSED.)**
+**State (2026-11-30, 120th: S1 run objectives1: HudDlgObjectives p1 swapped (5 functions, 1.8 KB), ctor exact waits for slot 65 0x529eb8 (run 2 next); item B rounds closed (esMain::start, playDelegate: stop rule stands); 1043 files, 62.546%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1041 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 00:25, 1042 swapped files): PASS, identical outside .reloc
-- from source: 1042 files: 1732169 B = 62.43% of game code, 238691 B = 56.99% of game data from source
-- status table: functions: functional 71, lib 701, matching 11073, unstarted 4201
-- status table: BYTES matching: 1733404 of 2774280 reconstructable (62.481%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1042 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 09:46, 1043 swapped files): PASS, identical outside .reloc
+- from source: 1043 files: 1733963 B = 62.50% of game code, 238691 B = 56.99% of game data from source
+- status table: functions: functional 71, lib 701, matching 11078, unstarted 4196
+- status table: BYTES matching: 1735200 of 2774280 reconstructable (62.546%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 27 functions, 1518 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 41250 B; twins (same shape) 27 functions, 1518 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **One round each (about 10 requests), then the stop rule stands:** esMain::start 0x4019c4, playDelegate 0x53b8fc (notes: blockers.csv rows); quirk C99 (BORLAND_QUIRKS: a `SimObject *` local for the manager).
+B. **HudDlgObjectives run 2:** slot 65 0x529eb8 (2724 B) with a fresh agent, brief = `recon/notes/reports/objectives1_2026-11-30.md`; then the ctor 0x529684 (exact, emits the vtable) goes in with it.
 C. **`scripts/standin_sweep.py`:** 88 non-matching functions (53,396 B) still call a manager by a raw id or a GUESS<=0.2 stand-in (26 with 0x15: `Sfx::Manager::find/Play`, soundFX.h): try the header's inline where a run meets one.
 **Left open in the files of 2026-11-29** (stop-rule rows: blockers.csv; `recon/notes/reports/` datplugin2, comptype, ppsc_head): DatPlugin ctor 0x40fe24 waits (C30), 0x418c7c-0x41922c communals wait on consoleCallback/ctor. Header requests: comptype report; W-055, W-056, W-058; tank_p.h/herc_p.h unk388. PPSC: onTimeEvent 0x41a014, scope fn 61%, generated tail. HudChat addLine 0x524ef8 (functional) goes in only with onPreRender and the data block 0x6ded90 (simGuiHudChat_p1b). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.

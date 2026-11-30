@@ -114,6 +114,7 @@ addr,size,source,file,symbol
 0x520e40,441,recon,simGuiHudDamage,@SimGui@HudMtrDamage@$bctr$qqrv
 0x523a30,242,recon,simGuiHud,@SimGui@HudMtrIntDamage@$bctr$qqrv
 0x528e78,19,twin,job12,J12C1::paint
+0x529684,302,recon,simGuiHudDlgObjectives,@SimGui@HudDlgObjectives@$bctr$qqrv
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x54b3b4,138,recon,snowfall,@Snowfall@$bctr$qqrv
 0x54b7c8,264,recon,snowfall,@Snowfall@processArguments$qqrippxc
