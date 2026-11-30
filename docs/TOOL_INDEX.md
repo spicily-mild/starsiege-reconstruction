@@ -65,7 +65,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `fix_dtor_names.py`: Find destructors that tables/verified_matches.csv names as constructors, and optionally rename them.
 - `fork_names.py`: Names from a third party's re-created Tribes game headers
 - `func_summary.py`: Summarise one retail 1.000 function
-- `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context). [venv]
+- `funcdiff.py`: Compiled vs retail disassembly of one function, aligned, printing only the hunks that differ (with context). [venv] 2026-11-30: a negative immediate (-1) is compared as a value on both sides.
 - `funcdiff_variants.py`: Like try_variants.py, but scores each variant with funcdiff.py (works for UNPLACED functions, whose port_file row shows nothing).
 - `function_starts.py`: Write tables/function_starts_extra.csv [venv]
 - `gap_owner.py`: Probable owner of the unlabelled code in tables/split_map.csv gaps
@@ -135,7 +135,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `pe_debugdir.py`: Print each PE file's debug directory entries
 - `pe_triage.py`: Evidence triage: one line per Win32 executable (exe/dll) found under the given paths.
 - `persist_tags.py`: Recover Persistent class registrations (class -> tag/id) from static initialisers, then count which tags occur in the game's saved-object files.
-- `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6)
+- `port_file.py`: One command for the back-port inner loop (HANDOFF_MATCHING.md §6); an UNPLACED function shows `UNPLACED (99.8% at 0x...)` from the match_status.csv address (2026-11-30); NAME may be upper case
 - `propose_sub_names.py`: Propose names for unnamed sub_XXXXXX functions from source-order layout.
 - `range_state.py`: What a retail code range holds now, in one screen
 - `read_i64.py`: Minimal reader for IDA 7+ .i64 databases (no IDA needed), stdlib only.
@@ -274,6 +274,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `twin_callers.py`: Probe (52nd session, 2026-11-25)
 - `unported_tribes_gap.py`: Probe (52nd session, 2026-11-25)
 - `wave_items_gate.py`: Gate (d) of scripts/wave_items.py (2026-11-27)
+- `funcdiff_norm_gate.py`: Gate for funcdiff's -1 immediate normalisation (2026-11-30): old vs new funcdiff on DIFF functions of the swapped files
 - `xt_sweep.py`: Gate for funcdiff's type-descriptor check (2026-11-26)
 
 ## tools/ (toolchain wrappers and checks)

@@ -67,9 +67,9 @@ for l in st.splitlines():
     p = l[3:].strip()
     if p.endswith('/'): files += [os.path.relpath(x, 'recon') for x in glob.glob('recon/' + p + '**/*.cpp', recursive=True)]
     elif p.endswith('.cpp'): files.append(p)
-if [a for a in argv if a.endswith('.cpp')]: files = [os.path.relpath(a, 'recon') if a.startswith('recon/') else a for a in argv if a.endswith('.cpp')]   # explicit list (e.g. a re-check after the commit)
+if [a for a in argv if a.lower().endswith('.cpp')]: files = [os.path.relpath(a, 'recon') if a.startswith('recon/') else a for a in argv if a.lower().endswith('.cpp')]   # explicit list (e.g. a re-check after the commit)
 files = sorted(set(files))
-swapped = {m.group(1) for l in open('tools/swaps.txt') if not l.lstrip().startswith('#') for m in [re.search(r'(recon/\S+\.cpp)', l)] if m}
+swapped = {m.group(1) for l in open('tools/swaps.txt') if not l.lstrip().startswith('#') for m in [re.search(r'(recon/\S+\.cpp)', l, re.I)] if m}
 def one(f):
     path = 'recon/' + f
     out = subprocess.run([PY, '-I', 'scripts/port_file.py', path, '--all'], capture_output=True, text=True).stdout

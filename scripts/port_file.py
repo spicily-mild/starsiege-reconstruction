@@ -12,6 +12,10 @@ When _TEXT is whole but _DATA occurs several times, the hit between the neighbou
 the file's own code is chosen (place_data); otherwise the candidates are listed.
 When the code is whole and the data is not (data_help): an object whose _DATA nothing references (quirk O3) gets its own vtable as
 the data address; otherwise the base(s) the code fixups imply and the first difference at each are printed.
+An UNPLACED function (tu_report found no retail address) is looked up under the file's Tribes path in tables/match_status.csv (column `tu`);
+the unplaced-by-others candidate address of similar size with the best compare is run through funcdiff.py and the row reads
+`UNPLACED (99.8% at 0x5ceb04)` (2026-11-30; shown on GRAM.CPP with its row forced to UNPLACED: `UNPLACED (100.0% at 0x5ceb04)`). NAME may be
+upper case (GRAM.CPP). Gate: tu_report.py rows of the 1300 swapped objects before/after: see docs/WORK_PACKAGES.md 4a.
 Next step after that: tools/check_state --m4 while iterating, tools/check_state --full before a commit."""
 import glob, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +25,7 @@ SWAPS = os.environ.get('SS_SWAPS') or 'tools/swaps.txt'                 # the sw
 SWAPS = SWAPS if os.path.isabs(SWAPS) else os.path.join(ROOT, SWAPS)      # neighbour lookups used the real list even under SS_SWAPS (an agent's --apply wrote there)
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if not args: sys.exit(__doc__)
-name = os.path.basename(args[0]).rsplit('.', 1)[0] if args[0].endswith('.cpp') else args[0]
+name = os.path.basename(args[0]).rsplit('.', 1)[0] if args[0].lower().endswith('.cpp') else args[0]
 
 def find(tree):
     """<lib>/code/NAME.cpp under tree, case-insensitive (Tribes uses Code/ and code/); skips Tools/ and Unused/ copies."""
@@ -57,6 +61,34 @@ cmd = [PY, ROOT + '/scripts/tu_report.py', M4, '--file', name] + [a for a in sys
 out = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT).stdout.splitlines()
 rows = [l for l in out[1:] if re.search(r'\s(EXACT|CALLS|DIFF|UNPLACED)\s', l)]
 rest = [l for l in out[1:] if l not in rows]
+
+def unplaced_diff(rows):
+    """UNPLACED rows (2026-11-30): tu_report found no retail address, so the file's Tribes path (match_status.csv column `tu`) lists the
+    retail functions of the file; the candidate (not placed by another row, size within 25%) with the best calibrate.compare is run
+    through funcdiff.py with that address and its similarity printed beside UNPLACED. -> {row text: ' (99.8% at 0x5ceb04)'}"""
+    import csv; sys.path.insert(0, ROOT + '/scripts'); import calibrate as c
+    un = [l for l in rows if re.search(r'\sUNPLACED\s', l)]
+    if not un: return {}
+    placed = {int(l.split()[1], 16) for l in rows if re.fullmatch(r'[0-9a-f]{5,6}', l.split()[1])}
+    cand = [(int(r['addr'], 16), int(r['size'])) for r in csv.DictReader(open(ROOT + '/tables/match_status.csv'))
+            if os.path.basename(r['tu']).lower() == name.lower() + '.cpp' and int(r['addr'], 16) not in placed]
+    if not cand: return {}
+    pubs, segs, fix, names = c.parse_omf(M4 + '/%s.obj' % name); exe = c.load_exe(); res = {}
+    for l in un:
+        pre = l.split()[0]; sym = [n for n in pubs if n.startswith(pre)]
+        if len(sym) != 1: continue
+        si, off = pubs[sym[0]]; lst = sorted(o for n, (s_, o) in pubs.items() if s_ == si)
+        end = next((o for o in lst if o > off), len(segs[si])); raw = bytes(segs[si][off:end])
+        mask = {x - off for x in fix[si] if off <= x < end}; cb = bytes(0 if i in mask else b for i, b in enumerate(raw))
+        best = max(((c.compare(cb, mask, c.retail_bytes(exe, a, sz))[0], a, sz) for a, sz in cand if sz * 4 >= len(cb) * 3 and sz * 3 <= len(cb) * 4), default=None)
+        if not best: continue
+        o = subprocess.run([PY, ROOT + '/scripts/funcdiff.py', M4 + '/%s.obj' % name, sym[0], '%#x' % best[1], str(best[2])],
+                           capture_output=True, text=True, cwd=ROOT).stdout
+        m = re.search(r'similarity ([\d.]+)%', o)
+        res[l] = ' (%s%% at %#x)' % (m.group(1) if m else '%.1f' % best[0], best[1])
+    return res
+_ud = unplaced_diff(rows)
+rows = [l.replace('UNPLACED', 'UNPLACED' + _ud[l], 1) if l in _ud else l for l in rows]
 bad = [l for l in rows if not re.search(r'\s(EXACT|CALLS)\s', l)]
 print('%s: %d functions, %d EXACT/CALLS, %d to fix' % (rel, len(rows), len(rows) - len(bad), len(bad)))
 if out and (bad or '--all' in sys.argv):

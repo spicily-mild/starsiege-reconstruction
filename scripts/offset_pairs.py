@@ -22,7 +22,7 @@ def main():
     if '--max' in a: k = a.index('--max'); hi = int(a[k + 1], 16); del a[k:k + 2]
     name = a[0]
     p = subprocess.run([PY, '-I', 'scripts/port_file.py', name], capture_output=True, text=True, cwd=ROOT).stdout
-    m = re.search(r'^(recon/\S+\.cpp):', p, re.M)
+    m = re.search(r'^(recon/\S+\.cpp):', p, re.M | re.I)
     if not m: sys.exit(p[-2000:])
     obj = os.path.join(os.environ.get('SS_WORK', 'work/m4'), os.path.basename(m.group(1))[:-4] + '.obj')
     rows = [l.split() for l in p.splitlines() if l.startswith('@') and ' DIFF ' in l]

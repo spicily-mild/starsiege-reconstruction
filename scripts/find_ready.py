@@ -12,7 +12,7 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if not args: sys.exit(__doc__)
 listed = set()
 for l in open(ROOT + '/tools/swaps.txt'):
-    m = re.search(r'recon/\S+/([^/\s]+)\.cpp', l)
+    m = re.search(r'recon/\S+/([^/\s]+)\.cpp', l, re.I)
     if m: listed.add(m.group(1).lower())
 ready = []
 for l in open(args[0]):

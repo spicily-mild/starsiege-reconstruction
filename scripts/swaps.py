@@ -4,7 +4,7 @@ if that comment starts with '#' and holds no recon path."""
 import os, re, sys
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/swaps.txt')
 L = open(P).read().split('\n'); a = sys.argv[1:]
-hit = lambda l, n: re.search(r'recon/\S*/%s\.(cpp|asm)\b' % re.escape(n), l)
+hit = lambda l, n: re.search(r'recon/\S*/%s\.(cpp|asm)\b' % re.escape(n), l, re.I)
 if a[:1] == ['list']:
     for l in L:
         m = re.search(r'recon/\S+', l)

@@ -67,7 +67,7 @@ def main():
     for l in open(lst):
         if not l.strip() or l.lstrip().startswith('#'): continue
         src, addr = l.split()[0], int(l.split()[1], 16)
-        if not os.path.exists(src) or not src.endswith('.cpp'): continue
+        if not os.path.exists(src) or not src.lower().endswith('.cpp'): continue
         stem = os.path.basename(src)[:-4]; objs = glob.glob('work/m4/%s.obj' % stem)
         if not objs: n['noobj'] += 1; continue
         files += 1

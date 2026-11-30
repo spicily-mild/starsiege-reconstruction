@@ -17,7 +17,10 @@ usage: .venv/bin/python scripts/funcdiff.py OBJ SYMBOL-SUBSTRING [RETAIL_ADDR [R
   `XT-MISMATCH` = a wrong cast target that normalisation would hide (it reads EXACT and fails the relink).
   Gate (2026-11-26, round 1, scripts/probes/xt_sweep.py): every swapped file, 224 functions, 800 descriptor references, 0 false
   alarms (2 references inside a hunk not checked); guiSlider applyValue cast to GWCanvas (the gslider run's first, relink-failing
-  guess): XT-MISMATCH at the same 98.5% similarity, 1 of 1. port_file.py and accept_run.py do not run it yet."""
+  guess): XT-MISMATCH at the same 98.5% similarity, 1 of 1. port_file.py and accept_run.py do not run it yet.
+  2026-11-30: a negative immediate (>= 0xffff0000: `mov dword ptr [X], 0xffffffff`) is compared as a value on both sides; it was
+  normalised to an address on the retail side only. Gate (scripts/probes/funcdiff_norm_gate.py, old vs new on 109 DIFF functions of the
+  swapped files, similarity >= 90): 108 identical, 1 changed (simGuiHudRadar HudMtrRadar ctor 75.6 -> 78.0, upward only)."""
 import difflib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -121,7 +124,7 @@ def norm(m, ops, fx):
             parts = re.split(r'(\[[^\]]*\])', ops)
             return m + ' ' + ''.join(p_ if p_.startswith('[') else re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', p_) for p_ in parts)
         return m + ' ' + re.sub(r'\b(0x[0-9a-f]+|\d+)\b(?!\s*\*)', 'A', ops)
-    return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if int(x.group(), 16) >= 0x400000 else x.group(), ops)
+    return m + ' ' + re.sub(r'0x[0-9a-f]{6,}', lambda x: 'A' if 0x400000 <= int(x.group(), 16) < 0xffff0000 else x.group(), ops)   # >= 0xffff0000 is a negative immediate (-1, -4096), compared as a value (2026-11-30)
 
 A, B = dis(cb, 0, mask, raw), dis(ret, addr)
 na, nb = [norm(*t[1:4]) for t in A], [norm(*t[1:4]) for t in B]
