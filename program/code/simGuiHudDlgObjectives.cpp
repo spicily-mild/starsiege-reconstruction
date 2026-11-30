@@ -187,4 +187,127 @@ void HudDlgObjectives::onPreRender()
    }
 }
 
+// 0x529eb8 (slot 65; GUESS 0.3): lays out the scroll pane, the header lines, the status labels and the text rows for size mode `mode`
+void HudDlgObjectives::hudSlot65(int mode)
+{
+   int i;
+   sets[mode].size.y = objSets[mode].width;
+   if (scroll)
+   {
+      scroll->position = objSets[mode].pos;
+      scroll->extent.x = sets[mode].size.x - objSets[mode].margin * 2;
+      scroll->extent.y = 0x3c;
+      scroll->pbaTag = objSets[mode].frameTag;
+      scroll->loadBitmapArray();
+      scroll->onWake();
+      if (content)
+      {
+         content->extent.x = scroll->getScrollContentCtrl()->extent.x - 1;
+         content->extent.y = 100;
+         int ri = 0;
+         Point2I lineSize(sets[mode].font->getStrWidth(SimTagDictionary::getString(0x1fe32)), sets[mode].font->getHeight() + 2);
+         int rowW = content->extent.x - objSets[mode].margin * 5 - lineSize.x;
+         if (content->size())
+         {
+            int y = objSets[mode].margin;
+            if (primaryOpen)
+            {
+               labels[0]->position.set(objSets[mode].margin, y);
+               labels[0]->extent.set(content->extent.x - objSets[mode].margin * 2, lineSize.y);
+               labels[0]->setFont(sets[mode].fontTag);
+               labels[0]->setVisible(true);
+               y += objSets[mode].margin + lineSize.y;
+            }
+            else
+               labels[0]->setVisible(false);
+            int li = 1;
+            primaryOpen = 0;
+            for(i = 0; i < primaryObjectives.size(); i++)
+            {
+               labels[li]->position.set(objSets[mode].margin * 3, y + 2);
+               labels[li]->extent = lineSize;
+               labels[li]->setText(primaryObjectives[i]->status);
+               labels[li]->setVisible(false);
+               rows[ri]->setVisible(false);
+               if (SimTagDictionary::getString(0x1fe30) == primaryObjectives[i]->status)
+               {
+                  li++;
+                  ri++;
+                  continue;
+               }
+               {
+                  primaryOpen++;
+                  labels[li]->setVisible(true);
+                  rows[ri]->setVisible(true);
+                  if (SimTagDictionary::getString(0x1fe32) == primaryObjectives[i]->status)
+                     labels[li]->setFont(objSets[mode].fontTag[2]);
+                  else if (SimTagDictionary::getString(0x1fe33) == primaryObjectives[i]->status)
+                     labels[li]->setFont(objSets[mode].fontTag[1]);
+                  else
+                     labels[li]->setFont(objSets[mode].fontTag[0]);
+                  rows[ri]->position.set(objSets[mode].margin * 6 + lineSize.x, y);
+                  rows[ri]->extent.x = rowW;
+                  rows[ri]->setFont(sets[mode].fontTag);
+                  y += rows[ri]->getMinYExtent() + objSets[mode].margin;
+               }
+               li++;
+               ri++;
+            }
+            if (secondaryOpen)
+            {
+               labels[li]->position.set(objSets[mode].margin, y);
+               labels[li]->extent.set(content->extent.x - objSets[mode].margin * 2, lineSize.y);
+               labels[li]->setFont(sets[mode].fontTag);
+               labels[li]->setVisible(true);
+               y += objSets[mode].margin + lineSize.y;
+            }
+            else
+               labels[li]->setVisible(false);
+            li++;
+            secondaryOpen = 0;
+            for(i = 0; i < secondaryObjectives.size(); i++)
+            {
+               labels[li]->position.set(objSets[mode].margin * 3, y + 2);
+               labels[li]->extent = lineSize;
+               labels[li]->setText(secondaryObjectives[i]->status);
+               labels[li]->setVisible(false);
+               rows[ri]->setVisible(false);
+               if (SimTagDictionary::getString(0x1fe30) == secondaryObjectives[i]->status)
+               {
+                  li++;
+                  ri++;
+                  continue;
+               }
+               {
+                  secondaryOpen++;
+                  labels[li]->setVisible(true);
+                  rows[ri]->setVisible(true);
+                  if (SimTagDictionary::getString(0x1fe32) == secondaryObjectives[i]->status)
+                     labels[li]->setFont(objSets[mode].fontTag[2]);
+                  else if (SimTagDictionary::getString(0x1fe33) == secondaryObjectives[i]->status)
+                     labels[li]->setFont(objSets[mode].fontTag[1]);
+                  else
+                     labels[li]->setFont(objSets[mode].fontTag[0]);
+                  rows[ri]->position.set(objSets[mode].margin * 6 + lineSize.x, y);
+                  rows[ri]->extent.x = rowW;
+                  rows[ri]->setFont(sets[mode].fontTag);
+                  y += rows[ri]->getMinYExtent() + objSets[mode].margin;
+               }
+               li++;
+               ri++;
+            }
+            content->extent.y = y;
+            y += titleHeight(mode) + objSets[mode].margin * 2 + 2;
+            if (sets[mode].size.y < y)
+               sets[mode].size.y = y;
+            if (sets[mode].size.y > objSets[mode].height)
+               sets[mode].size.y = objSets[mode].height;
+            scroll->extent.y = sets[mode].size.y - objSets[mode].margin * 2 - titleHeight(mode);
+         }
+      }
+      scroll->onWake();
+   }
+   HudTitleWin::hudSlot65(mode);
+}
+
 };
