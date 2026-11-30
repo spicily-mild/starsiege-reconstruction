@@ -6037,6 +6037,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   check_state --full: ALL CHECKS PASSED, 1061 files, 63.157%.
 - esshapeinst 2026-11-30: 0x464c44-0x46545c is the end-of-TU communal and typeinfo tail of the Damage/ESDamage file; 1216 B at 0x464cac are type
   descriptors; only the whole esDamage.cpp can place it
+- popupmenu 2026-11-30: simGuiPopUpMenu whole file 0x4d5770-0x4d63d4 14/14 exact; header simGuiPopUpMenu.h; guiIRCListBox.h includes it
 
 ## 2026-11-30 (125th): three parked lines in; mid-dword device for aligned odd-length runs
 esCSDelegate p4 (0x45e444) and p5 (0x45e8e0) had been parked on "p_scane/p_rastdc data zeroed": a misread; those lines and 11 B of `.text`
@@ -6053,3 +6054,16 @@ the Sfx::Manager inlines of soundFX.h made SimGui::HudMtrCtrl::playSound 0x513db
 Turret::showNotice 0x443b38 (90% -S; also needs `manager != getManager(SERVER)`), HudManager::onRender 0x509dfc (97.4%; also needs
 `computerOn ? 0x706df : 0x706e0`) SAME-SHAPE. New lines: turret_x2 (whole file), hudManager_p5b (onRender), debriefDelegate_p1b (preRender,
 onRemove). Stand-ins ClientObject15::fn5af408 and hudPlaySound recorded in tables/placeholder_names.csv. 1069 files, 63.312%, ALL CHECKS PASSED.
+
+## 2026-11-30 (126th): the camera queries' listener call; GuiPopUpMenu is a Tribes file
+Stand-in sweep (STATUS C): the stand-in `listenerSet` 0x5af93c is Sfx::Manager::setListenerTransform (tables/function_names_retail.csv,
+Tribes main.cpp: `sfx->setListenerTransform(...)`); retail spells it `Sfx::Manager *sfx = Sfx::Manager::find(manager); if (sfx)
+sfx->setListenerTransform(tmat, Point3F(0, 0, 0))` (Easy passes its +0x90 vel, Fly lin.vel). With it the camera queries of SimCameraOrbit
+0x405518 (65.6% before), SimCameraFly 0x48c0dc, Tank 0x430730 and Herc 0x49c204 are SAME-SHAPE (strict try_func); Easy 0x4095c8 and
+Waypoint 0x48f388 keep their older differences. `worldFarPlane` 0x6eaa10 is SimTerrain::CurrentScopeDistance (simTerrain.h, the swapped
+simTerrain.cpp defines it); Tank/Herc's own `sub_471734` is the Vehicle member (moved into the Vehicle stand-ins of tank_p.h/herc_p.h).
+Parts: simCameraOrbit_p3b (new, 0x405518), simCameraFly_p1 from 0x48c0dc, tank_p1e and herc_p1e extended by the query (swap_preflight
+PASS each). Renames: tables/placeholder_names.csv (3 rows). esshapeinst run: class_runs.csv row and tables/not_class_runs.csv row written
+(the run is esDamage.cpp's tail). Class queue: SimGui::GuiPopUpMenu has a Tribes relative, program/code/fearGuiPopUpMenu.cpp
+(FGPopUpMenu: 12 functions in the same order as retail 0x4d5770-0x4d63d4), so it goes as a back-port (one Sonnet matcher, report
+recon/notes/reports/popupmenu_2026-11-30.md).

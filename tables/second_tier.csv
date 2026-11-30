@@ -113,8 +113,6 @@ addr,size,source,file,symbol
 0x528e78,19,twin,job12,J12C1::paint
 0x53e8ac,29,twin,job11,J11P53e8ac::step
 0x5424e4,109,recon,debriefDelegate,@SimGui@DebriefDelegate@$bctr$qqrv
-0x542554,100,recon,debriefDelegate,@SimGui@DebriefDelegate@preRender$qqrv
-0x5425b8,70,recon,debriefDelegate,@SimGui@DebriefDelegate@onRemove$qqrv
 0x542e3c,624,recon,debriefDelegate,@SimGui@DebriefDelegate@onAdd$qqrv
 0x5430ac,294,recon,debriefDelegate,@SimGui@DebriefDelegate@addTextWrap$qqrlpxcp14SimGui@Control
 0x5431d4,176,recon,debriefDelegate,@SimGui@DebriefDelegate@addSimpleText$qqrlpxcp14SimGui@Contr

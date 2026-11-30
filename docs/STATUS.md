@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 125th: 3 parked lines in (mid-dword fix); wave hercplugin p1/p2 in, esshapeinst = esDamage tail; Sfx inlines: turret_x2, hudManager_p5b, debriefDelegate_p1b in; 1069 files, 63.312%; ALL CHECKS PASSED.)**
+**State (2026-11-30, 126th: GuiPopUpMenu = Tribes FGPopUpMenu back-port, whole file 14/14 in; camera queries Orbit/Fly/Tank/Herc in (listenerSet = Sfx::Manager::setListenerTransform, worldFarPlane = SimTerrain::CurrentScopeDistance); 1071 files, 63.468%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1068 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 18:06, 1069 swapped files): PASS, identical outside .reloc
-- from source: 1069 files: 1755173 B = 63.26% of game code, 242407 B = 57.88% of game data from source
-- status table: functions: functional 71, lib 701, matching 11196, unstarted 4081
-- status table: BYTES matching: 1756440 of 2774280 reconstructable (63.312%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1070 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 18:30, 1071 swapped files): PASS, identical outside .reloc
+- from source: 1071 files: 1759511 B = 63.42% of game code, 242719 B = 57.95% of game data from source
+- status table: functions: functional 71, lib 701, matching 11222, unstarted 4055
+- status table: BYTES matching: 1760776 of 2774280 reconstructable (63.468%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 161 functions, 42811 B; twins (same shape) 24 functions, 1359 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 159 functions, 42641 B; twins (same shape) 24 functions, 1359 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
@@ -23,8 +23,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1:** `class_queue.py` top (GuiStatusDisp done 2026-11-30; GuiServerList at its stop rule, parts p1-p4 in). HercPlugin: consoleCallback 0x4a5268 (15 KB) left, a fresh agent (report hercplugin_2026-11-30); 0x464c44-0x46545c waits on esDamage.cpp whole. Next queue row: GuiPopUpMenu.
-C. **`scripts/standin_sweep.py`:** the soundFX.h inlines (`Sfx::Manager::Play/Stop/find`) matched 5 of 5 tried (125th; with `manager != ...` and a `? :` id where needed). Left: ~20 rows with 0x15, then other ids.
+B. **Next S1:** `class_queue.py` top HercPlugin consoleCallback 0x4a5268 (15 KB): a fresh agent; 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv). GuiPopUpMenu done (back-port). Next queue row: GuiPlayerInfoController (Tribes relatives first).
+C. **`scripts/standin_sweep.py`:** the soundFX.h inlines (`Sfx::Manager::Play/Stop/find`) matched 5 of 5 tried (125th); setListenerTransform 4 of 6 camera queries (126th; Easy 0x4095c8, Waypoint 0x48f388 keep older diffs). Rest: low yield (large drafts; ids 0x27c/0x28b/0x273 named already).
 **Left open in the files of 2026-11-29** (stop-rule rows: blockers.csv; `recon/notes/reports/` datplugin2, comptype, ppsc_head): DatPlugin ctor 0x40fe24 waits (C30), 0x418c7c-0x41922c communals wait on consoleCallback/ctor. Header requests: comptype report; W-055, W-056, W-058; tank_p.h/herc_p.h unk388. PPSC: onTimeEvent 0x41a014, scope fn 61%, generated tail. HudChat addLine 0x524ef8 (functional) goes in only with onPreRender and the data block 0x6ded90 (simGuiHudChat_p1b). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
@@ -53,4 +53,4 @@ Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: w
 The other three projects' folders: `COLLABORATION.md` §1 (never written by this project; guard hook). Old machines: Linux PC 192.168.1.127, Windows PC `\\192.168.1.107\claude` (owner types the password; never store it).
 **Exchange:** four members; `session_start.py` prints the open requests both ways. **Pending owner questions:** 1. run the memory test now (new corruption, N-014)? (later) 2. push the outside package (OUTSIDE_RUNS.md, Owner's steps); its licence.
 **Decisions in force that `CLAUDE.md` does not hold (full words: exchange README rules 12-13, PROGRESS_LOG 2026-11-23):** toolPlugin is `functional`, out of the relink; one writer per run table (the lab); exe questions are answered here from retail 1.000; multi-agent run: opted in 2026-11-24 (START); guard hooks change only on his word; Tribes files before the class order (1a); the class order otherwise stays; IDA Free shelved; third-party readers per tool (cicdec allowed).
-**Owner reminders:** remove the old `starsiege-re-workflow` skill (claude.ai) **confirm R-050 to the archive yourself (you said you would)**; Borland `.tds`/`.map`: `github.com/earthsiege2/ghidra-borland-demangler`; a patched Borland C++ 5.02 is the only other compiler that could matter (`TOOLCHAIN.md`);
+**Owner reminders:** remove the old `starsiege-re-workflow` skill (claude.ai) **confirm R-050 to the archive yourself (you said you would)**; a patched Borland C++ 5.02 is the only other compiler that could matter (`TOOLCHAIN.md`);

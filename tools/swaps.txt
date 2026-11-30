@@ -553,6 +553,7 @@ recon/program/code/simCameraOrbit_p8.cpp 404cc0 6b507c
 recon/program/code/simCameraOrbit_p2.cpp 405090
 # parked (relink FAILED 2026-11-30: its object lays out 456 B of communals before 0x404dec, trap 18; find_pins.py simCameraOrbit_p8 first; replaces p2 when it works): recon/program/code/simCameraOrbit_p9.cpp 404fd0 6b508d
 recon/program/code/simCameraOrbit_p3.cpp 4053d4
+recon/program/code/simCameraOrbit_p3b.cpp 405518
 recon/program/code/simCameraOrbit_p4.cpp 4055c8
 recon/program/code/simCameraOrbit_p5.cpp 4064c0
 recon/program/code/simCameraOrbit_p6.cpp 406a30
@@ -732,7 +733,7 @@ recon/program/code/fearPlugin_p2.cpp 4bb840
 recon/program/code/fearPlugin_p3.cpp 4ae774
 recon/program/code/fearPlugin_p4.cpp 4ae184
 recon/program/code/fearPlugin_p5.cpp 4adfbc
-recon/program/code/simCameraFly_p1.cpp 48c300
+recon/program/code/simCameraFly_p1.cpp 48c0dc
 recon/program/code/simCameraFly_p2.cpp 48c948
 recon/program/code/simCameraFly_p3.cpp 48cb94
 recon/program/code/simCameraFly_p4.cpp 48cea4
@@ -1090,3 +1091,4 @@ recon/program/code/hercPlugin_p2.cpp 4a8eb0
 recon/program/code/turret_x2.cpp 443b38
 recon/program/code/hudManager_p5b.cpp 509dfc 6dc73d
 recon/program/code/debriefDelegate_p1b.cpp 542554 6e6507
+recon/program/code/simGuiPopUpMenu.cpp 4d5770 6d5c9c

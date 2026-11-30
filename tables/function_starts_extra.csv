@@ -484,6 +484,7 @@ addr,kind,confidence,evidence
 0x4622f8,call_target,0.9,call at 0x523c77
 0x462954,data_ref,0.9,referenced from .data 0x6b9ab4
 0x462f20,call_target,0.9,call at 0x436be0
+0x464974,recon_reported,0.8,"type descriptors then communal deleting dtors (ESShapeInstance 0x464c44, Resource<MaterialList> 0x465170, 3x via 0x402528), tail of esDamage.cpp up to 0x46545c"
 0x464b60,call_target,0.9,call at 0x46308f
 0x46516c,data_ref,0.9,referenced from .data 0x6c5af0
 0x465500,call_target,0.9,call at 0x465557
@@ -2514,4 +2515,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x464974,recon_reported,0.8,"type descriptors then communal deleting dtors (ESShapeInstance 0x464c44, Resource<MaterialList> 0x465170, 3x via 0x402528), tail of esDamage.cpp up to 0x46545c"

@@ -9,6 +9,7 @@ recon/program/code/simCameraOrbit_p1.cpp,simCameraOrbit_p1.obj,0x404968,0x404988
 recon/program/code/simCameraOrbit_p8.cpp,simCameraOrbit_p8.obj,0x404cc0,0x404dec,0x6b507c,0x6b5088,1
 recon/program/code/simCameraOrbit_p2.cpp,simCameraOrbit_p2.obj,0x405090,0x405174,,,1
 recon/program/code/simCameraOrbit_p3.cpp,simCameraOrbit_p3.obj,0x4053d4,0x4054ac,,,1
+recon/program/code/simCameraOrbit_p3b.cpp,simCameraOrbit_p3b.obj,0x405518,0x4055c8,,,1
 recon/program/code/simCameraOrbit_p4.cpp,simCameraOrbit_p4.obj,0x4055c8,0x405610,,,1
 recon/program/code/simCameraOrbit_p5.cpp,simCameraOrbit_p5.obj,0x4064c0,0x406504,,,1
 recon/program/code/simCameraOrbit_p6.cpp,simCameraOrbit_p6.obj,0x406a30,0x406a6c,,,1
@@ -104,7 +105,7 @@ recon/program/code/tank_p1h.cpp,tank_p1h.obj,0x42fa44,0x42fbb4,,,1
 recon/program/code/tank_p1b.cpp,tank_p1b.obj,0x42fbb4,0x42fce8,,,1
 recon/program/code/tank_p1c.cpp,tank_p1c.obj,0x42fe64,0x42ff44,,,1
 recon/program/code/tank_p1d.cpp,tank_p1d.obj,0x430318,0x430330,,,1
-recon/program/code/tank_p1e.cpp,tank_p1e.obj,0x430674,0x430730,,,1
+recon/program/code/tank_p1e.cpp,tank_p1e.obj,0x430674,0x43080c,,,1
 recon/program/code/tank_p1f.cpp,tank_p1f.obj,0x4308fc,0x430918,,,1
 recon/program/code/tank_p2a.cpp,tank_p2a.obj,0x430918,0x4309c0,,,1
 recon/program/code/helperSet_430bd0.cpp,helperSet_430bd0.obj,0x430bd0,0x430cc4,,,1
@@ -295,7 +296,7 @@ recon/program/code/esNavMarker_p2b.cpp,esNavMarker_p2b.obj,0x488b60,0x488cb0,,,1
 recon/program/code/esNavMarker_p3.cpp,esNavMarker_p3.obj,0x488e48,0x4899b8,0x6c6b74,0x6c6d54,9
 recon/program/code/esNavMarkerFp_p2.cpp,esNavMarkerFp_p2.obj,0x48aae8,0x48ac3c,,,1
 recon/program/code/helperSet_48b5a0.cpp,helperSet_48b5a0.obj,0x48b5a0,0x48b694,,,2
-recon/program/code/simCameraFly_p1.cpp,simCameraFly_p1.obj,0x48c300,0x48c330,,,1
+recon/program/code/simCameraFly_p1.cpp,simCameraFly_p1.obj,0x48c0dc,0x48c330,,,1
 recon/program/code/simCameraFly_p2.cpp,simCameraFly_p2.obj,0x48c948,0x48ca0c,,,1
 recon/program/code/simCameraFly_p3.cpp,simCameraFly_p3.obj,0x48cb94,0x48cbf8,,,1
 recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
@@ -357,7 +358,7 @@ recon/program/code/herc_p1a.cpp,herc_p1a.obj,0x49aefc,0x49b26c,,,1
 recon/program/code/herc_p1b.cpp,herc_p1b.obj,0x49b774,0x49b884,,,1
 recon/program/code/herc_p1c.cpp,herc_p1c.obj,0x49ba00,0x49bae0,,,1
 recon/program/code/herc_p1d.cpp,herc_p1d.obj,0x49be10,0x49be28,,,1
-recon/program/code/herc_p1e.cpp,herc_p1e.obj,0x49c148,0x49c204,,,1
+recon/program/code/herc_p1e.cpp,herc_p1e.obj,0x49c148,0x49c2e0,,,1
 recon/program/code/herc_p1f.cpp,herc_p1f.obj,0x49c3d0,0x49c3ec,,,1
 recon/program/code/helperSet_49c4bc.cpp,helperSet_49c4bc.obj,0x49c4bc,0x49c5b0,,,2
 recon/program/code/helperSet_49efbc.cpp,helperSet_49efbc.obj,0x49efbc,0x49f0b0,,,1
@@ -413,6 +414,7 @@ recon/program/code/FearGuiIRCTextEdit_p2.cpp,FearGuiIRCTextEdit_p2.obj,0x4c3d24,
 recon/twins/int/code/BitmapBox_4c3e08.cpp,BitmapBox_4c3e08.obj,0x4c3e08,0x4c3e40,,,1
 recon/program/code/guiIRCView.cpp,guiIRCView.obj,0x4c4034,0x4c4a30,0x6ce864,0x6cebd0,4
 recon/program/code/helperSet_4c5898.cpp,helperSet_4c5898.obj,0x4c5898,0x4c598c,,,1
+recon/program/code/simGuiPopUpMenu.cpp,simGuiPopUpMenu.obj,0x4d5770,0x4d63d4,0x6d5c9c,0x6d5dd4,2
 recon/program/code/simGuiProfilePack_p0.cpp,simGuiProfilePack_p0.obj,0x4d63d4,0x4d63f4,,,1
 recon/program/code/simGuiProfilePack_p1.cpp,simGuiProfilePack_p1.obj,0x4d64a8,0x4d6980,0x6d5dd4,0x6d5e04,1
 recon/program/code/simGuiProfilePack_p2.cpp,simGuiProfilePack_p2.obj,0x4d6c5c,0x4d6e7c,,,1
