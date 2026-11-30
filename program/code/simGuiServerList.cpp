@@ -31,8 +31,8 @@ static inline bool flagSet(GameInfo *i, int f)
 }
 
 // the sort of the list (set by sort() just before the qsort; retail 0x6d7ff0 / 0x6d7ff4)
-static int gSortKey = 0;
-static bool gSortInc = true;
+static int gServerSortKey = 0;
+static bool gServerSortInc = true;
 
 // 0x4e4a64 (run 2: 99.0% under funcdiff with the static removed; EXACT since 2026-11-30 (lead: case 9 spelt `before = !b->b5e`, strict try_func 100% with the static removed; a char b5e did NOT help); conditions in parentheses, operands a < b, if/else for the status codes are what moved it from 86%): qsort comparator over GameInfo pointers; column ids as set by onAdd (0 name, 1 ping, 2 version, 3 address, 4 team play, 5 cpu speed,
 // 6 players, 7 mission, 8 status, 9 favorite)
@@ -44,7 +44,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
    bool equal = false;
    bool before = true;
 
-   if (gSortKey > 3 && gSortKey < 8)
+   if (gServerSortKey > 3 && gServerSortKey < 8)
    {
       if (!a->match && !b->match)
       {
@@ -60,7 +60,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
       else if (!b->match)
          return -1;
    }
-   if (!done && (gSortKey != 0 && gSortKey < 8 && gSortKey != 3))
+   if (!done && (gServerSortKey != 0 && gServerSortKey < 8 && gServerSortKey != 3))
    {
       if (!a->valid && !b->valid)
       {
@@ -76,7 +76,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
       else if (!b->valid)
          return -1;
    }
-   if (!done && (gSortKey > 3 && gSortKey < 8 && gSortKey != 6))
+   if (!done && (gServerSortKey > 3 && gServerSortKey < 8 && gServerSortKey != 6))
    {
       if (a->pingOnly && a->pingOnly)      // retail tests a's flag twice (0x4e4b66, 0x4e4b6b)
       {
@@ -94,7 +94,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
    }
    if (!done)
    {
-      switch (gSortKey)
+      switch (gServerSortKey)
       {
          case 0:
          {
@@ -215,8 +215,8 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
       before = c < 0;
    }
    if (before)
-      return gSortInc ? -1 : 1;
-   return gSortInc ? 1 : -1;
+      return gServerSortInc ? -1 : 1;
+   return gServerSortInc ? 1 : -1;
 }
 
 // 0x4e4e9c
@@ -431,8 +431,8 @@ void GuiServerList::clear()
 void GuiServerList::sort()
 {
    numRows = servers.size();
-   gSortKey = sortKey;
-   gSortInc = sortIncreasing;
+   gServerSortKey = sortKey;
+   gServerSortInc = sortIncreasing;
    if (servers.size() > 1)
       m_qsort(servers.address(), servers.size(), 4, compareServers);
    findSelectedAddress();

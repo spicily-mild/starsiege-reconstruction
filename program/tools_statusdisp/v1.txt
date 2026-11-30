@@ -1,0 +1,22 @@
+@@ old
+      over = normal && mode == 2 && values[1] != 0.0f && values[0] > values[1];
+      GFXFont *f2;
+      if (over)
+         f2 = hFontHL;
+      else
+         f2 = font;
+@@ int
+      int ov = normal && mode == 2 && values[1] != 0.0f && values[0] > values[1];
+      GFXFont *f2;
+      if (ov)
+         f2 = hFontHL;
+      else
+         f2 = font;
+@@ tern
+      GFXFont *f2 = (normal && mode == 2 && values[1] != 0.0f && values[0] > values[1]) ? hFontHL : font;
+@@ ifelse2
+      GFXFont *f2;
+      if (normal && mode == 2 && values[1] != 0.0f && values[0] > values[1])
+         f2 = hFontHL;
+      else
+         f2 = font;

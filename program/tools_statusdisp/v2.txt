@@ -1,0 +1,27 @@
+@@ old
+      over = normal && mode == 2 && values[1] != 0.0f && values[0] > values[1];
+      GFXFont *f2;
+      if (over)
+         f2 = hFontHL;
+      else
+         f2 = font;
+@@ noparen
+      GFXFont *f2;
+      over = normal && mode == 2 && values[1] != 0.0f && values[0] > values[1];
+      f2 = over ? (GFXFont *)hFontHL : font;
+@@ chain
+      over = false;
+      if (normal && mode == 2 && values[1] != 0.0f)
+         over = values[0] > values[1];
+      GFXFont *f2;
+      if (over)
+         f2 = hFontHL;
+      else
+         f2 = font;
+@@ swapcmp
+      over = normal && mode == 2 && values[1] != 0.0f && values[1] < values[0];
+      GFXFont *f2;
+      if (over)
+         f2 = hFontHL;
+      else
+         f2 = font;
