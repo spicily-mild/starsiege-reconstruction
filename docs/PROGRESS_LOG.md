@@ -6010,3 +6010,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - dust2 2026-11-30: DustManager emit 0x45bd48 exact (strict SAME-SHAPE) once the header has a 4th unused int argument (retail ret 4); render query
   0x45bf88 still DIFF 57.9% (rc ebp, slot layout)
 - 2026-11-30 cheap item: make_brief.py prints a "Ladder" section (class_history.py per-build size/slots, ladder_lineage.tsv renames); check met on SimGui::HudDlgChat (names HudChat, build 0064). tables/ladder_strings_absent.tsv named in the item does not exist: the section says so.
+- 2026-11-30 cheap blocker check: GuiServerList compareServers 0x4e4a64 EXACT (strict try_func 100%, static removed for the test) with case 9 spelt `before = !b->b5e`; gsl2's guess that b5e is a char is wrong (a char header gives the same 99.0%); Borland: `!x` on a bool gives movsx/cmp 1/sbb/neg, `x == 0` gives test/sete. Part with sort/clear still open (static comparator).
