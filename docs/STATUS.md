@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1053 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 16:13, 1054 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-30 16:21, 1054 swapped files): PASS, identical outside .reloc
 - from source: 1054 files: 1745475 B = 62.91% of game code, 240439 B = 57.41% of game data from source
 - status table: functions: functional 71, lib 701, matching 11150, unstarted 4126
 - status table: BYTES matching: 1746724 of 2774280 reconstructable (62.961%); libraries (linked from the original .lib) 54008 B excluded
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1:** `class_queue.py` next class (GuiServerList: 2 runs, stop rule; compareServers now exact but static: sort+clear part needs it, blockers.csv). DustManager p1c parked: first grep all.log for 'Unresolved external' (spmain2: same symptom, stand-in names) (swaps.txt comment). Skip Vehicle orders 0x4abe9c.
+B. **Next S1:** `class_queue.py` next class (GuiServerList: 2 runs, stop rule; compareServers now exact but static: sort+clear part needs it, blockers.csv). DustManager p1c parked (11 B .text 0x6b3322.. past the code differ: init table?) (swaps.txt comment). Skip Vehicle orders 0x4abe9c.
 C. **`scripts/standin_sweep.py`:** 88 non-matching functions (53,396 B) still call a manager by a raw id or a GUESS<=0.2 stand-in (26 with 0x15: `Sfx::Manager::find/Play`, soundFX.h): try the header's inline where a run meets one.
 **Left open in the files of 2026-11-29** (stop-rule rows: blockers.csv; `recon/notes/reports/` datplugin2, comptype, ppsc_head): DatPlugin ctor 0x40fe24 waits (C30), 0x418c7c-0x41922c communals wait on consoleCallback/ctor. Header requests: comptype report; W-055, W-056, W-058; tank_p.h/herc_p.h unk388. PPSC: onTimeEvent 0x41a014, scope fn 61%, generated tail. HudChat addLine 0x524ef8 (functional) goes in only with onPreRender and the data block 0x6ded90 (simGuiHudChat_p1b). **Outside runs: the package waits for the owner's push (`docs/OUTSIDE_RUNS.md`); its runs are not worked here.**
 Pins: aiManeuver_p11 setSize 0x4025e8; p12 +20 B. ActionCoordinator p8 + tail: whole file only (blockers.csv). Also: FearDynamicDataPlugin (waits on readObject); vehCust p4b, glidesfc 0x626600, simCameraOrbit 0x404dec.
