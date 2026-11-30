@@ -522,7 +522,7 @@ void ChatScheduler::onGroupAdd()
    postTimer(this, manager->getCurrentTime() + 2.0f, (int) this);
 }
 
-// 0x558b9c: plays queued events of one channel while it has free sound slots
+// 0x558b9c (name GUESS 0.4, 2026-11-30: build 0230 0x52e78c prints "ChatScheduler::updateChannel: %i/%s", same call shape; was playQueued): plays queued events of one channel while it has free sound slots
 void ChatScheduler::playQueued(ChatChannel *ch)
 {
    Sfx::Manager *sfx = findSfx(manager);

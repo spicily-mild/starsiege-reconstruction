@@ -472,7 +472,7 @@ bool Vehicle::OrderAttack::accept()
    return true;
 }
 
-// 0x4ace84
+// 0x4ace84 (name GUESS 0.6, 2026-11-30: the 1999 method is "process": build 0249 prints "Attack::process %s:%i, form %i, slot %i, angle %f" in slot 1 of Vehicle::OrderAttack, 0x49af10; scripts/prerelease_names.py. Was update; the rename in vehicleOrders.h is a headers request)
 void Vehicle::OrderAttack::update(int arg)
 {
    SimObject *obj = vehicle->getManager()->findObject(target);
@@ -506,7 +506,7 @@ void Vehicle::OrderAttack::update(int arg)
    vehicle->aiUpdateManeuver();
 }
 
-// 0x4ad060
+// 0x4ad060 (name GUESS 0.4, 2026-11-30: build 0249 0x49b0fc, called from OrderAttack slot 1 and placed after it as here, prints "ManeuverEvaluation %s:%i, maneuver %s"; was aiUpdateManeuver)
 void Vehicle::aiUpdateManeuver()
 {
    if (attackTarget != 0 && attackTarget->getType().test(0x10000))
