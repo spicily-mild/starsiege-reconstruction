@@ -59,3 +59,14 @@
 @ESBeamRenderImage@$bdtr$qqrv 4940f0
 # ESBeam vtable (2026-11-28 tc_dataorder): retail lays it after p14 data; p13 has no _DATA address, needs the 1-byte vtable placeholder (omf_communal._is_vtable)
 @ESBeam@3 6c766c
+# PlayerPacketStreamClient ctor part playerPacketStream_p0b 0x4199e4 (2026-11-30 lead, after ppsc-head): xt by find_pins; vtable blocks (xt ptr, 0, 0, vtable)
+# 0x6b7544/0x6b75c8 = vtables 0x6b7550/0x6b75d4 - 0xc; dtors and inline virtuals by the vtable slots (derived 23/24, base 28/29) and the ppsc report.
+# NOT pinned: @$xt$22Net@PacketStreamClient and ~Net::PacketStreamClient: with those two pins netPacketStream (0x66deec) lost 124 B (it lays out its own copies)
+@$xt$24PlayerPacketStreamClient 41b388
+@PlayerPacketStreamClient@3 6b7544
+@Net@PacketStreamClient@3 6b75c8
+@PlayerPacketStreamClient@$bdtr$qqrv 41b3ec
+@PlayerPacketStreamClient@packetDropped$qqrul 419a80
+@PlayerPacketStreamClient@packetReceived$qqrul 419a84
+@Net@PacketStreamClient@notifyPlaybackOver$qqrv 41b4a0
+@Net@PacketStreamClient@notifyRecordOver$qqrv 41b4a4

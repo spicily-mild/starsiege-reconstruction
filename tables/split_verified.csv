@@ -53,6 +53,7 @@ recon/program/code/teamHost_p3.cpp,teamHost_p3.obj,0x41977c,0x419840,0x6b730c,0x
 recon/program/code/helperSet_419840.cpp,helperSet_419840.obj,0x419840,0x419934,,,1
 recon/program/code/playerPacketStream_p0a.cpp,playerPacketStream_p0a.obj,0x419934,0x419970,,,1
 recon/program/code/chatHelpers_419970.cpp,chatHelpers_419970.obj,0x419970,0x4199e4,,,1
+recon/program/code/playerPacketStream_p0b.cpp,playerPacketStream_p0b.obj,0x4199e4,0x419a58,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
 recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,0x419cf8,,,1
 recon/program/code/playerPacketStream_p2.cpp,playerPacketStream_p2.obj,0x419e04,0x419e0c,,,1

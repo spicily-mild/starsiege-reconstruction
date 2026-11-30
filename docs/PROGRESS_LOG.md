@@ -5925,3 +5925,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   `gViewFlag` in the draft: placeholder_names.csv); p5's float 0x6b7328 is now an extern (data must follow code order). 1033 files, 62.338%.
 - ppsc-head (sonnet matcher) 2026-11-30: playerPacketStream_p0a 0x419934 (chat "Delayed" helper, same as 0x45915c; name GUESS 0.1) swapped; p0b ctor
   0x4199e4 exact but not swappable: it emits 10 communals (2 vtables, 2 dtors, 2 xt, 4 inline virtuals) retail has elsewhere (pins untested). 1034 files, 62.340%.
+- lead 2026-11-30: playerPacketStream_p0b (ctor 0x4199e4) swapped with 8 communal pins (vtable blocks at vtable-0xc, derived xt/dtor, 4 inline virtuals);
+  pinning the base Net::PacketStreamClient xt/dtor too shrank netPacketStream by 124 B (it keeps its own copies). 1035 files, 62.345%.

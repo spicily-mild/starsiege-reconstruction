@@ -492,7 +492,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x419934,,class:DatPlugin,60,matching,100.0,0,,integration-relink,0
 0x419970,,class:DatPlugin,56,matching,100.0,0,,integration-relink,0
 0x4199a8,,class:DatPlugin,60,matching,100.0,0,,integration-relink,0
-0x4199e4,,class:DatPlugin,116,unstarted,,0,,,0
+0x4199e4,,class:DatPlugin,116,matching,100.0,0,,integration-relink,0
 0x419a58,,class:DatPlugin,40,matching,100.0,0,,integration-relink,0
 0x419a80,,class:PlayerPacketStreamClient,4,unstarted,,0,,,0
 0x419a84,,class:PlayerPacketStreamClient,4,unstarted,,0,,,0
