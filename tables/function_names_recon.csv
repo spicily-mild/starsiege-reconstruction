@@ -2421,3 +2421,15 @@ addr,name,confidence,evidence
 0x4e4820,SimGui::GuiPlayerList::onPreRender,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
 0x4e4824,SimGui::GuiPlayerList::onRenderCell,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
 0x4e49c4,SimGui::GuiPlayerScrollList::onWake,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e6678,SimGui::comparePhones,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6734,SimGui::GuiPhoneList::GuiPhoneList,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e67c4,SimGui::GuiPhoneList::onAdd,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6984,SimGui::GuiPhoneList::setSelectedRow,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6a08,SimGui::GuiPhoneList::findSelected,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6a88,SimGui::GuiPhoneList::setSelected,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6af4,SimGui::GuiPhoneList::addEntry,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6cf4,SimGui::GuiPhoneList::removeEntry,20,"draft, not exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use"
+0x4e6dbc,SimGui::GuiPhoneList::clear,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6e18,SimGui::GuiPhoneList::sort,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6e74,SimGui::GuiPhoneList::onRenderCell,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x4e6fc8,SimGui::GuiPhoneScrollList::onWake,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use

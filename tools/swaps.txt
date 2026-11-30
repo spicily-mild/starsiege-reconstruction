@@ -1071,3 +1071,5 @@ recon/program/code/simGuiAddrList_p1.cpp 4e3b9c
 recon/program/code/simGuiAddrList_p2.cpp 4e3fa8
 recon/program/code/simGuiAddrList_p3.cpp 4e4114
 recon/program/code/simGuiPlayerList_p1.cpp 4e4500 6d7dac
+recon/program/code/simGuiPhoneList_p1.cpp 4e6678
+recon/program/code/simGuiPhoneList_p2.cpp 4e6dbc 6d82d0
