@@ -1,0 +1,53 @@
+@@ old
+struct TeamColor { float r, g, b; void set(float x, float y, float z) { r = x; g = y; b = z; } };
+TeamColor *teamColor(int team, TeamColor *out)
+{
+   switch (team)
+   {
+      case 0: out->set(1.0f, 1.0f, 0.0f); return out;
+      case 1: out->set(0.0f, 0.0f, 1.0f); return out;
+      case 2: out->set(1.0f, 0.0f, 0.0f); return out;
+      case 3: out->set(1.0f, 0.0f, 1.0f); return out;
+   }
+   out->set(0.0f, 1.0f, 1.0f); return out;
+}
+@@ ctor
+struct TeamColor { float r, g, b; TeamColor(float x, float y, float z) { r = x; g = y; b = z; } };
+TeamColor *teamColor(int team, TeamColor *out)
+{
+   switch (team)
+   {
+      case 0: *out = TeamColor(1.0f, 1.0f, 0.0f); return out;
+      case 1: *out = TeamColor(0.0f, 0.0f, 1.0f); return out;
+      case 2: *out = TeamColor(1.0f, 0.0f, 0.0f); return out;
+      case 3: *out = TeamColor(1.0f, 0.0f, 1.0f); return out;
+   }
+   *out = TeamColor(0.0f, 1.0f, 1.0f); return out;
+}
+@@ setret
+struct TeamColor { float r, g, b; TeamColor &set(float x, float y, float z) { r = x; g = y; b = z; return *this; } };
+TeamColor *teamColor(int team, TeamColor *out)
+{
+   switch (team)
+   {
+      case 0: return &out->set(1.0f, 1.0f, 0.0f);
+      case 1: return &out->set(0.0f, 0.0f, 1.0f);
+      case 2: return &out->set(1.0f, 0.0f, 0.0f);
+      case 3: return &out->set(1.0f, 0.0f, 1.0f);
+   }
+   return &out->set(0.0f, 1.0f, 1.0f);
+}
+@@ brk
+struct TeamColor { float r, g, b; TeamColor &set(float x, float y, float z) { r = x; g = y; b = z; return *this; } };
+TeamColor *teamColor(int team, TeamColor *out)
+{
+   switch (team)
+   {
+      case 0: out->set(1.0f, 1.0f, 0.0f); break;
+      case 1: out->set(0.0f, 0.0f, 1.0f); break;
+      case 2: out->set(1.0f, 0.0f, 0.0f); break;
+      case 3: out->set(1.0f, 0.0f, 1.0f); break;
+   }
+   out->set(0.0f, 1.0f, 1.0f);
+   return out;
+}

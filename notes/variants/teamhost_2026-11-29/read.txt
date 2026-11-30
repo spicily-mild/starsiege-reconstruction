@@ -1,0 +1,21 @@
+@@ old
+   int val;
+   insp->read(IDITG_TEAM, val, 5, (Inspect::SimTagValPair *)0);
+   return val & 0xf;
+@@ uns
+   unsigned val;
+   insp->read(IDITG_TEAM, (int &)val, 5, (Inspect::SimTagValPair *)0);
+   return val & 0xf;
+@@ init
+   int val = 0;
+   insp->read(IDITG_TEAM, val, 5, (Inspect::SimTagValPair *)0);
+   return val & 0xf;
+@@ tern
+   int val;
+   insp->read(IDITG_TEAM, val, 5, (Inspect::SimTagValPair *)0);
+   return (val & 0xf) ? (val & 0xf) : 0;
+@@ void
+   int val;
+   Inspect::SimTagValPair *none = 0;
+   insp->read(IDITG_TEAM, val, 5, none);
+   return val & 0xf;
