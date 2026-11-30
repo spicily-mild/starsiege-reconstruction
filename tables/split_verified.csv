@@ -456,6 +456,7 @@ recon/program/code/simGuiAddrList_p1.cpp,simGuiAddrList_p1.obj,0x4e3b9c,0x4e3bc0
 recon/program/code/simGuiAddrList_p2.cpp,simGuiAddrList_p2.obj,0x4e3fa8,0x4e4070,,,1
 recon/program/code/simGuiAddrList_p3.cpp,simGuiAddrList_p3.obj,0x4e4114,0x4e4260,,,1
 recon/program/code/helperSet_4e42b0.cpp,helperSet_4e42b0.obj,0x4e42b0,0x4e43a4,,,1
+recon/program/code/simGuiPlayerList_p1.cpp,simGuiPlayerList_p1.obj,0x4e4500,0x4e4a64,0x6d7dac,0x6d7ff0,1
 recon/program/code/simGuiServerList_p1.cpp,simGuiServerList_p1.obj,0x4e56f4,0x4e5c68,,,1
 recon/program/code/simGuiServerList_p2.cpp,simGuiServerList_p2.obj,0x4e650c,0x4e6544,,,1
 recon/program/code/guiCellList_p1.cpp,guiCellList_p1.obj,0x4e7198,0x4e75b4,,,1

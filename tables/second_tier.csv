@@ -75,7 +75,6 @@ addr,size,source,file,symbol
 0x4c4fb0,36,twin,left2,HostilitiesChangedEvent::unpack (really a void helper: base init + 3 zero stores)
 0x4dd7c4,142,recon,guiSlider,@SimGui@GuiSlider@$bctr$qqrv
 0x4e250c,51,twin,left2,BlockStream::BlockStream
-0x4e4500,117,twin,job06,GFXCDSSurface::GFXCDSSurface
 0x4e7718,65,twin,job03,BitmapBox_g::write
 0x4eac30,356,recon,simGuiShapeView,@SimGui@GuiShapeView@$bctr$qqrv
 0x4ee1cc,19,twin,job12,J12C3::paint

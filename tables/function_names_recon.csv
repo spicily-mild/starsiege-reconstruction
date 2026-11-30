@@ -2414,3 +2414,10 @@ addr,name,confidence,evidence
 0x4e4114,SimGui::GuiAddrList::setSelectedAddress,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
 0x4e4224,SimGui::GuiAddrList::selectAddress,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
 0x4e4238,SimGui::GuiAddrList::selectName,30,exact recon (recon/program/code/simGuiAddrList.cpp); guess from retail use
+0x4e4500,SimGui::GuiPlayerList::GuiPlayerList,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e4578,SimGui::GuiPlayerList::onAdd,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e47a4,SimGui::GuiPlayerList::setInfo,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e47d0,SimGui::GuiPlayerList::sort,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e4820,SimGui::GuiPlayerList::onPreRender,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e4824,SimGui::GuiPlayerList::onRenderCell,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
+0x4e49c4,SimGui::GuiPlayerScrollList::onWake,30,exact recon (recon/program/code/simGuiPlayerList.cpp); guess from retail use
