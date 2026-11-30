@@ -1,0 +1,61 @@
+@@ old
+   for (int i = 0; i < servers.size(); i++)
+   {
+      if (!strcmp(address, servers[i]->address))
+      {
+         int next = i + 1;
+         if (next >= servers.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete servers[i];
+         servers.erase(i);
+         sort();
+         break;
+      }
+   }
+@@ swap
+   for (int i = 0; i < servers.size(); i++)
+   {
+      if (!strcmp(servers[i]->address, address))
+      {
+         int next = i + 1;
+         if (next >= servers.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete servers[i];
+         servers.erase(i);
+         sort();
+         break;
+      }
+   }
+@@ dowhile
+   int i = 0;
+   for (; i < servers.size(); i++)
+   {
+      if (!strcmp(address, servers[i]->address))
+      {
+         int next = i + 1;
+         if (next >= servers.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete servers[i];
+         servers.erase(i);
+         sort();
+         break;
+      }
+   }
+@@ elseform
+   for (int i = 0; i < servers.size(); i++)
+   {
+      if (strcmp(address, servers[i]->address) == 0)
+      {
+         int next = i + 1;
+         if (next >= servers.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete servers[i];
+         servers.erase(i);
+         sort();
+         i = servers.size();
+      }
+   }

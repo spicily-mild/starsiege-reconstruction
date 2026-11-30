@@ -1,0 +1,20 @@
+@@ old
+            equal = b->b5e == a->b5e;
+            if (!equal)
+               before = (signed char)b->b5e == 0;
+@@ v1
+            equal = b->b5e == a->b5e;
+            if (!equal)
+               before = (int)(signed char)b->b5e == 0;
+@@ v2
+            equal = b->b5e == a->b5e;
+            if (!equal)
+               before = (b->b5e == (char)0);
+@@ v3
+            equal = b->b5e == a->b5e;
+            if (!equal)
+               before = (int)b->b5e == 0;
+@@ v4
+            equal = b->b5e == a->b5e;
+            if (!equal)
+               before = (char)b->b5e == 0;

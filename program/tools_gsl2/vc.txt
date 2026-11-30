@@ -1,0 +1,19 @@
+@@ old
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon0->attribute |= BMA_TRANSPARENT;
+   icon1 = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1->attribute |= BMA_TRANSPARENT;
+@@ refl
+   Resource<GFXBitmap> &r0 = icon0;
+   r0 = SimResource::loadByTag(manager, 0x27110, true);
+   r0->attribute |= BMA_TRANSPARENT;
+   Resource<GFXBitmap> &r1 = icon1;
+   r1 = SimResource::loadByTag(manager, 0x2711e, true);
+   r1->attribute |= BMA_TRANSPARENT;
+@@ ptr
+   Resource<GFXBitmap> *r = &icon0;
+   *r = SimResource::loadByTag(manager, 0x27110, true);
+   (*r)->attribute |= BMA_TRANSPARENT;
+   r = &icon1;
+   *r = SimResource::loadByTag(manager, 0x2711e, true);
+   (*r)->attribute |= BMA_TRANSPARENT;

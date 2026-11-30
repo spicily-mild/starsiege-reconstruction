@@ -1,0 +1,13 @@
+@@ old
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon0->attribute |= BMA_TRANSPARENT;
+   icon1 = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1->attribute |= BMA_TRANSPARENT;
+@@ comma
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon1 = (icon0->attribute |= BMA_TRANSPARENT, SimResource::loadByTag(manager, 0x2711e, true));
+   icon1->attribute |= BMA_TRANSPARENT;
+@@ comma2
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon0->attribute |= BMA_TRANSPARENT, icon1 = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1->attribute |= BMA_TRANSPARENT;

@@ -34,7 +34,7 @@ static inline bool flagSet(GameInfo *i, int f)
 static int gSortKey = 0;
 static bool gSortInc = true;
 
-// 0x4e4a64: qsort comparator over GameInfo pointers; column ids as set by onAdd (0 name, 1 ping, 2 version, 3 address, 4 team play, 5 cpu speed,
+// 0x4e4a64 (run 2: 99.0% under funcdiff with the static removed; the one left difference is case 9 `before = b->b5e == 0`, retail movsx/cmp 1/sbb/neg, ours test/sete; a header type change char for b5e is the likely cause; conditions in parentheses, operands a < b, if/else for the status codes are what moved it from 86%): qsort comparator over GameInfo pointers; column ids as set by onAdd (0 name, 1 ping, 2 version, 3 address, 4 team play, 5 cpu speed,
 // 6 players, 7 mission, 8 status, 9 favorite)
 static int _USERENTRY compareServers(const void *pa, const void *pb)
 {
@@ -60,7 +60,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
       else if (!b->match)
          return -1;
    }
-   if (!done && gSortKey != 0 && gSortKey < 8 && gSortKey != 3)
+   if (!done && (gSortKey != 0 && gSortKey < 8 && gSortKey != 3))
    {
       if (!a->valid && !b->valid)
       {
@@ -76,7 +76,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
       else if (!b->valid)
          return -1;
    }
-   if (!done && gSortKey > 3 && gSortKey < 8 && gSortKey != 6)
+   if (!done && (gSortKey > 3 && gSortKey < 8 && gSortKey != 6))
    {
       if (a->pingOnly && a->pingOnly)      // retail tests a's flag twice (0x4e4b66, 0x4e4b6b)
       {
@@ -106,10 +106,10 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
             break;
          }
          case 1:
-            if (b->ping == a->ping)
+            if (a->ping == b->ping)
                equal = true;
             else
-               before = b->ping > a->ping;
+               before = a->ping < b->ping;
             break;
          case 2:
          {
@@ -130,22 +130,22 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
             break;
          }
          case 4:
-            if (b->teamPlay == a->teamPlay)
+            if (a->teamPlay == b->teamPlay)
                equal = true;
             else
-               before = b->teamPlay > a->teamPlay;
+               before = a->teamPlay < b->teamPlay;
             break;
          case 5:
-            if (b->cpuSpeed == a->cpuSpeed)
+            if (a->cpuSpeed == b->cpuSpeed)
                equal = true;
             else
-               before = b->cpuSpeed > a->cpuSpeed;
+               before = a->cpuSpeed < b->cpuSpeed;
             break;
          case 6:
-            if (b->numPlayers == a->numPlayers)
+            if (a->numPlayers == b->numPlayers)
                equal = true;
             else
-               before = b->numPlayers > a->numPlayers;
+               before = a->numPlayers < b->numPlayers;
             break;
          case 7:
          {
@@ -160,30 +160,50 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
          {
             int sa, sb;
             if (a->b5f || a->pingOnly)
-               sa = (a->pingOnly && !a->match) ? 1 : 3;
+            {
+               if (a->pingOnly && !a->match)
+                  sa = 1;
+               else
+                  sa = 3;
+            }
             else if (a->b60)
                sa = 4;
             else if (!a->valid)
                sa = 2;
             else
-               sa = flagSet(a, 4) ? 5 : 6;
+            {
+               if (flagSet(a, 4))
+                  sa = 5;
+               else
+                  sa = 6;
+            }
             if (b->b5f || b->pingOnly)
-               sb = (b->pingOnly && !b->match) ? 1 : 3;
+            {
+               if (b->pingOnly && !b->match)
+                  sb = 1;
+               else
+                  sb = 3;
+            }
             else if (b->b60)
                sb = 4;
             else if (!b->valid)
                sb = 2;
             else
-               sb = flagSet(b, 4) ? 5 : 6;
-            equal = sb == sa;
+            {
+               if (flagSet(b, 4))
+                  sb = 5;
+               else
+                  sb = 6;
+            }
+            equal = sa == sb;
             if (!equal)
-               before = sb > sa;
+               before = sa < sb;
             break;
          }
          case 9:
             equal = b->b5e == a->b5e;
             if (!equal)
-               before = b->b5e == 0;
+               before = (signed char)b->b5e == 0;
             break;
       }
    }
@@ -215,7 +235,7 @@ GuiServerList::GuiServerList()
    sortIncreasing = false;
 }
 
-// 0x4e4f70, slot 13: the column headers, widths (console variables $client::GFLServerListN) and ids; the sort column and direction
+// 0x4e4f70 (run 2, stop rule: retail unlocks via obj in edx first (no xchg) and re-reads [esi]; 8 spellings (comma in each argument position, reference/pointer locals, ResourceObject local, explicit unlock) and the permuter (3 rounds) did not move it; -S 77%), slot 13: the column headers, widths (console variables $client::GFLServerListN) and ids; the sort column and direction
 bool GuiServerList::onAdd()
 {
    if (!Parent::onAdd())

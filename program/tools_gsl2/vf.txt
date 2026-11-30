@@ -1,0 +1,19 @@
+@@ old
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon0->attribute |= BMA_TRANSPARENT;
+   icon1 = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1->attribute |= BMA_TRANSPARENT;
+@@ obj
+   ResourceObject *o = SimResource::loadByTag(manager, 0x27110, true);
+   icon0 = o;
+   icon0->attribute |= BMA_TRANSPARENT;
+   o = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1 = o;
+   icon1->attribute |= BMA_TRANSPARENT;
+@@ unl
+   icon0.unlock();
+   icon0 = SimResource::loadByTag(manager, 0x27110, true);
+   icon0->attribute |= BMA_TRANSPARENT;
+   icon1.unlock();
+   icon1 = SimResource::loadByTag(manager, 0x2711e, true);
+   icon1->attribute |= BMA_TRANSPARENT;

@@ -1,0 +1,12 @@
+@@ old
+   if (!done && gSortKey && gSortKey < 8 && gSortKey != 3)
+   {
+@@ lt
+   if (!done && gSortKey != 0 && gSortKey != 3 && gSortKey < 8)
+   {
+@@ cond
+   if (!done && (gSortKey != 0 && gSortKey < 8 && gSortKey != 3))
+   {
+@@ nest
+   if (!done && gSortKey > 0 && gSortKey < 8 && gSortKey != 3)
+   {
