@@ -6,8 +6,8 @@ Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1042 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 10:52, 1043 swapped files): PASS, identical outside .reloc
+- swaps.txt: 1042 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 11:37, 1043 swapped files): PASS, identical outside .reloc
 - from source: 1043 files: 1738273 B = 62.65% of game code, 238691 B = 56.99% of game data from source
 - status table: functions: functional 71, lib 701, matching 11102, unstarted 4172
 - status table: BYTES matching: 1739508 of 2774280 reconstructable (62.701%); libraries (linked from the original .lib) 54008 B excluded
