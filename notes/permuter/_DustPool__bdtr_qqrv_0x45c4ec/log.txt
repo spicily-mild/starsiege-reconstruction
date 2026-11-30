@@ -1,0 +1,5 @@
+start _DustPool__bdtr_qqrv_0x45c4ec: exact False, same size False, -S 93.5%, raw 74.2%
+round 1: 4 candidates
+round 2: 6 candidates
+round 3: 6 candidates
+best: (none) -> exact False same size False -S 93.5 raw 74.2 (start -S 93.5 raw 74.2); body in -
