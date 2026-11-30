@@ -1,0 +1,63 @@
+# playDelegate onNewContentControl 0x53b8fc, C98 round (lead 2026-11-29): funcdiff_variants.py scores; none moves the first difference (+0x3 push ecx | push ebp).
+# old 81.5; newGui != 0 81.5; no ac local 85.4 (110 B); ac declared first 81.5; getManager() 81.5; block scope pm 79.0; setUpdate via Control local 82.5 (104 B).
+# In every variant ours never uses ebp as a register variable (it spills newGui to [esp]); retail: newGui edi, the findPM argument ebp.
+@@ old
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ newGui != 0
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui != 0)
+      newGui->setUpdate();
+@@ no ac local
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   if (ActionCoordinator::find(manager))
+      ActionCoordinator::find(manager)->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ ac declared first
+   ActionCoordinator *ac;
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ getManager()
+   stopShellMusic();
+   findPM(getManager())->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(getManager());
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ block scope pm
+   stopShellMusic();
+   {
+      PlayerManager *pm = findPM(manager);
+      pm->unknown4d8 = false;
+   }
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ setUpdate via Control
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   Control *ctrl = newGui;
+   if (ctrl)
+      ctrl->setUpdate();

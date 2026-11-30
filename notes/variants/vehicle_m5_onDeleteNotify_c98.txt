@@ -1,0 +1,133 @@
+# vehicle_m5 onDeleteNotify 0x46a71c (lead 2026-11-29), two rounds, funcdiff_variants.py; first difference +0x66 (zeroing register of the inline SimEvent members: retail edx/ecx with eax already holding this for the call, ours eax).
+# round 1: old 88.8; manager left 88.8; this->processEvent 88.8; speed before param 88.8; SimEvent* local 87.4; casts on the zeros 88.8; ((SimObject*)this)-> 88.8.
+# round 2 (a local IOE2 : IssueOrderEvent with an argument ctor): ctor args 87.4 (378 B); with type 87.0; with defaults 87.4. Same quirk as blockers row 14 (aiTick 0x47b56c).
+@@ old
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         processEvent(&ev);
+      }
+@@ manager left
+      if (manager == SimGame::get()->getManager(SimGame::SERVER) && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         processEvent(&ev);
+      }
+@@ this->processEvent
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         this->processEvent(&ev);
+      }
+@@ ev param order speed first
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.speed = 0;
+         ev.param = 0;
+         processEvent(&ev);
+      }
+@@ SimEvent* call
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         SimEvent *e = &ev;
+         processEvent(e);
+      }
+@@ param (void*)0 int
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = (int)0;
+         ev.param = (void *)0;
+         ev.speed = 0;
+         processEvent(&ev);
+      }
+@@ asVehicle
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         ((SimObject *)this)->processEvent(&ev);
+      }
+@@ old
+// 0x46a71c (retail name Vehicle::onDeleteNotify, slot 8): clears the references to the deleted object; when it was the controlling object the server sends itself an order event 2 (clear), a client drops the target
+void Vehicle::onDeleteNotify(SimObject *obj)
+{
+   SimContainer::onDeleteNotify(obj);
+   if (obj == (SimObject *)unk604)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IssueOrderEvent ev;
+         ev.playSound = true;
+         ev.order = 2;
+         ev.targetId = 0;
+         ev.param = 0;
+         ev.speed = 0;
+         processEvent(&ev);
+@@ ctor args
+struct IOE2 : IssueOrderEvent { IOE2(bool s, int o, int t, void *p, int sp) { playSound = s; order = o; targetId = t; param = p; speed = sp; } };
+// 0x46a71c (retail name Vehicle::onDeleteNotify, slot 8): clears the references to the deleted object; when it was the controlling object the server sends itself an order event 2 (clear), a client drops the target
+void Vehicle::onDeleteNotify(SimObject *obj)
+{
+   SimContainer::onDeleteNotify(obj);
+   if (obj == (SimObject *)unk604)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IOE2 ev(true, 2, 0, 0, 0);
+         processEvent(&ev);
+@@ ctor args+type
+struct IOE2 : IssueOrderEvent { IOE2(bool s, int o, int t, void *p, int sp) { type = 0x464; playSound = s; order = o; targetId = t; param = p; speed = sp; } };
+// 0x46a71c (retail name Vehicle::onDeleteNotify, slot 8): clears the references to the deleted object; when it was the controlling object the server sends itself an order event 2 (clear), a client drops the target
+void Vehicle::onDeleteNotify(SimObject *obj)
+{
+   SimContainer::onDeleteNotify(obj);
+   if (obj == (SimObject *)unk604)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IOE2 ev(true, 2, 0, 0, 0);
+         processEvent(&ev);
+@@ ctor defaults
+struct IOE2 : IssueOrderEvent { IOE2(bool s, int o, int t = 0, void *p = 0, int sp = 0) { playSound = s; order = o; targetId = t; param = p; speed = sp; } };
+// 0x46a71c (retail name Vehicle::onDeleteNotify, slot 8): clears the references to the deleted object; when it was the controlling object the server sends itself an order event 2 (clear), a client drops the target
+void Vehicle::onDeleteNotify(SimObject *obj)
+{
+   SimContainer::onDeleteNotify(obj);
+   if (obj == (SimObject *)unk604)
+   {
+      if (SimGame::get()->getManager(SimGame::SERVER) == manager && isFlagged())
+      {
+         IOE2 ev(true, 2, 0, 0, 0);
+         processEvent(&ev);
