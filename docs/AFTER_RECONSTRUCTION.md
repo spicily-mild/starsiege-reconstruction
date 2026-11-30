@@ -180,3 +180,6 @@ the heading column is the nearest comment above the site, found by a rule of thu
 - 2026-11-28 (a player's report, N-034): the Bayes-net editor `BayWatch` (0x6a2d60) is still reachable in the shipped game through
   `Turret::onSimMessageEvent` 0x443778 (message 0 to a turret). Nova removes that guard at startup and relies on a script line to put
   it back; a build after the reconstruction could drop the hook or make it a console command.
+- 2026-11-29 (the lab, LN-027): on retail 1.000, after `missionEndConditionMet()` the next mission's sim clock restarts at 0 and runs
+  about 2.5 times faster than the wall clock until a player drops (a `schedule(..., 120)` from `onMissionLoad` ran after 47 s).
+  Cause not looked at here (second load, wait room, or empty world); two runs, one map.
