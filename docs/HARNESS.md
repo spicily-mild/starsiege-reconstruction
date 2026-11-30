@@ -309,6 +309,11 @@ bytes occur several times in retail (address of its first function). `xref.py 0x
   code -268). Unplaced references now go to the next delinked part with bytes (`delink_tu.keep_left`); a line `KEEP gNN.obj: holds N keep
   reference(s)` names the part that took them, and `KEEP WARNING` is printed if none is left. Gate: the baseline relink stays identical
   outside .reloc (1026 files) and the failing list passes (1027, ALL CHECKS PASSED); on the full list g45, g184, g194 take carried references.
+- `scripts/delink_retail.py` (2026-11-29, teamHost_p3): a carried keep reference could land in the object it points into (g52 =
+  0x419934-0x419970, dead code between helperSet_419840 and chatHelpers_419970; the 52 B part before it had no room): a self-reference keeps
+  nothing, ILINK32 dropped g52 and s52 and the code after 0x4199e4 moved -176. A carried reference now skips its own target part
+  (`KEEP g53.obj: ... anc_419934`). Gate: the failing list (1032 files) passes, ALL CHECKS PASSED. The standing `KEEP WARNING: 27` (references
+  after the last part with room) is unchanged by it and does not fail the relink.
 - `scripts/delink_retail.py` (2026-11-26, netStats_p1): the chain had no reference INTO g00, and ILINK32 drops a single unreferenced
   segment too (g00 kept for its data, its 272 B `_TEXT` gone, code -272). The next delinked part with bytes now references g00's code
   anchor (`SS_NO_G0REF=1` turns that off), and the dropped-object check looks up each delinked part's anchors per segment in `x.map`

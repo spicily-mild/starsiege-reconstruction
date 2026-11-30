@@ -560,12 +560,17 @@ else:
         if er: segs.append(S('_EXIT_', 'EXITDATA', 0x49, 0, 0, records=er))
         ex = [n for n in exp_names if inr(publics[n])]
         e2 = {a: n for a, n in ext2.items()}
-        kp = keep_carry + list(keep_for.get(fname, ()))
+        # A carried reference never lands in the object it points into (2026-11-29, teamHost_p3: the reference to g52 = 0x419934-0x419970,
+        # dead code between two swaps, was carried past the 52 B part before it and placed in g52 itself; a self-reference keeps nothing,
+        # ILINK32 dropped g52 and the code after it moved -176). It waits for the next part with room after it.
+        own_carry = [x for x in keep_carry if inr(x[1])]
+        carry_in = [x for x in keep_carry if not inr(x[1])]
+        kp = carry_in + list(keep_for.get(fname, ()))
         objs.append((fname, delink.delink_tu(pe, fname, segs, e2, sorted(pubs.items()), warn, exports=ex, misses=misses, keep=kp)))
         left = list(getattr(delink.delink_tu, 'keep_left', []))
-        placed = [n for n, a in keep_carry if (n, a) not in left]
+        placed = [n for n, a in carry_in if (n, a) not in left]
         if placed: print('KEEP %s: holds %d keep reference(s) an earlier part had no room for: %s' % (fname, len(placed), placed[:4]))
-        keep_carry = left
+        keep_carry = own_carry + left
         print('%s: text %#x-%#x data %#x-%#x bss %#x-%#x init %d exit %d' % (fname, t0, t1, d0_, d1_, b0, b1, len(ir), len(er)))
 for fname, o in objs: open(W + '/' + fname, 'wb').write(o)
 print('wrote %s: %s bytes' % ([f for f, o in objs], [len(o) for f, o in objs]))

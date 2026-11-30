@@ -49,6 +49,7 @@ recon/program/code/DatPlugin_p1b.cpp,DatPlugin_p1b.obj,0x4108a0,0x41092c,,,1
 recon/program/code/DatPlugin_p2.cpp,DatPlugin_p2.obj,0x4188d4,0x418c7c,,,1
 recon/program/code/compType_p1.cpp,compType_p1.obj,0x419204,0x4192dc,0x6b7040,0x6b72e0,1
 recon/program/code/teamHost_p1.cpp,teamHost_p1.obj,0x4193d0,0x419748,0x6b72e0,0x6b730c,1
+recon/program/code/teamHost_p3.cpp,teamHost_p3.obj,0x41977c,0x419840,0x6b730c,0x6b7324,1
 recon/program/code/helperSet_419840.cpp,helperSet_419840.obj,0x419840,0x419934,,,1
 recon/program/code/chatHelpers_419970.cpp,chatHelpers_419970.obj,0x419970,0x4199e4,,,1
 recon/twins/int/code/J11A419a58_419a58.cpp,J11A419a58_419a58.obj,0x419a58,0x419a80,,,1
