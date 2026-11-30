@@ -202,9 +202,12 @@ recon/program/code/actionCoordinator_p5.cpp,actionCoordinator_p5.obj,0x459b98,0x
 recon/program/code/actionCoordinator_p6.cpp,actionCoordinator_p6.obj,0x45a5e8,0x45a7d0,0x6bb134,0x6bb168,1
 recon/program/code/actionCoordinator_p7.cpp,actionCoordinator_p7.obj,0x45a894,0x45a8e8,,,1
 recon/program/code/helperSet_45ba28.cpp,helperSet_45ba28.obj,0x45ba28,0x45bb1c,,,1
+recon/program/code/dustManager_p1c.cpp,dustManager_p1c.obj,0x45bd48,0x45bf88,0x6bb238,0x6bb31c,1
 recon/program/code/dustManager_p2.cpp,dustManager_p2.obj,0x45c1dc,0x45c4ec,,,1
 recon/program/code/helperSet_45c70c.cpp,helperSet_45c70c.obj,0x45c70c,0x45c800,,,1
 recon/twins/int/code/J10J45c808_45c808.cpp,J10J45c808_45c808.obj,0x45c808,0x45c838,,,1
+recon/program/code/esCSDelegate_p4.cpp,esCSDelegate_p4.obj,0x45e444,0x45e57c,0x6c3e64,0x6c3f14,1
+recon/program/code/esCSDelegate_p5.cpp,esCSDelegate_p5.obj,0x45e8e0,0x45eed0,0x6c40b4,0x6c41f0,1
 recon/program/code/esCSDelegate_p3.cpp,esCSDelegate_p3.obj,0x460350,0x460454,,,1
 recon/program/code/helperSet_460bd0.cpp,helperSet_460bd0.obj,0x460bd0,0x460cc4,,,1
 recon/program/code/csDelegate_p9.cpp,csDelegate_p9.obj,0x4614e8,0x461748,0x6c4c48,0x6c4d4c,5

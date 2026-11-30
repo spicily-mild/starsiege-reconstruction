@@ -6035,3 +6035,10 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   Failed and parked: simCameraOrbit_p9 (0x404fd0-0x4053d4: 456 B of communals before 0x404dec, trap 18); esCSDelegate_p4/_p5 (0x45e444, 0x45e8e0,
   1,829 B exact: with them in, the library objects p_scane/p_rastdc get zeroed data at 0x7049b8/0x70dba0, the symptom of dustManager_p1c; cause open).
   check_state --full: ALL CHECKS PASSED, 1061 files, 63.157%.
+
+## 2026-11-30 (125th): three parked lines in; mid-dword device for aligned odd-length runs
+esCSDelegate p4 (0x45e444) and p5 (0x45e8e0) had been parked on "p_scane/p_rastdc data zeroed": a misread; those lines and 11 B of `.text`
+at 0x6b3322 are in every relink, passing ones too (masked). With both unparked: ALL CHECKS PASSED. dustManager_p1c (emit 0x45bd48, table
+0x6bb238) really failed: 3 B at 0x6bb319 were ILINK32's 0x90 fill after the 225-B table, retail 0. `omf_communal.borrow_data_edges` now also
+borrows the tail of an aligned run of odd length unless retail has the 0x90 fill there (first try without that guard broke TASM ts_shadow,
+2 B at 0x7007aa). 1064 lines, ALL CHECKS PASSED. Details: `docs/HARNESS.md` "Mid-dword _DATA"; `tables/blockers.csv` rows updated.

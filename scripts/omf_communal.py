@@ -312,7 +312,8 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     Every _DATA offset moves up by `head`: LEDATA offsets, public offsets, the dword at every fixup site that targets SEG.
     Gate (2026-11-24): fired on none of the 613 swapped files (relink unchanged, ALL CHECKS PASSED); with staticShape_p2c
     (inspectRead/inspectWrite, 5,581 B, run 0x6ba3da-0x6ba46d), staticShape_p1h, vehicle_m3d and simCameraOrbit_p8 (end only) added,
-    4 of 4 matched retail: ALL CHECKS PASSED, 618 lines. First round (SEGDEF byte alignment) failed: ILINK32 still dword-aligns."""
+    4 of 4 matched retail: ALL CHECKS PASSED, 618 lines. First round (SEGDEF byte alignment) failed: ILINK32 still dword-aligns.
+    2026-11-30: also fires on an aligned run of odd length whose retail tail is not 0x90 (dustManager_p1c); 1064 lines ALL CHECKS PASSED."""
     import obj_externs
     lens, pubs = obj_externs.layout(path)
     L = lens.get(seg)
@@ -335,8 +336,11 @@ def borrow_data_edges(path, retail, head, reloc_free, seg='_DATA'):
     N = L
     while L - N < 7 and N >= 2 and img[N - 1] == 0 and img[N - 2] == 0 and retail[head + N - 1] != 0 and not any(r >= N - 1 for r in refs):
         N -= 1
-    if head == 0 and N == L: return None                                 # aligned and no padding on retail bytes: nothing to do
     T = (head + N + 3) & ~3                                              # the segment ends on the next dword after the part's own bytes
+    if head == 0 and N == L and all(c == 0x90 for c in retail[N:T]): return None   # aligned, no padding on retail bytes, and
+    # ILINK32's own 0x90 fill to the next dword is what retail has: nothing to do. (2026-11-30: before, an aligned run whose length is
+    # not a dword was always let through; dustManager_p1c's 225-B table 0x6bb238 then got 0x90 0x90 0x90 where retail has 0 0 0.
+    # Borrowing ILINK's own 0x90 fill instead broke the TASM module ts_shadow (2 B at 0x7007aa), so that case still returns here.)
     if not reloc_free(0, head) or not reloc_free(head + N, T): return None
     hb = bytes(retail[:head]); tb = bytes(retail[head + N:T])
     out = []; segnames = ['']; nseg = 0; si = None; k_fix = 0; pend = None   # pend: [type, prefix, seg index, offset, body]

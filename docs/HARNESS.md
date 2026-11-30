@@ -125,6 +125,7 @@ findGhostPlayer runs meet at 0x6c6156: only one of the two); the data-order rule
 vehicle_m1a's vtables at 0x6c6264 in data but after it in code: blocked, as vehCust p4b/p8c).
 Same day, exported-communal rule: a copy this rule drops no longer counts as an earlier definer (p8 dropped ~SimNetObject, so p7, later,
 must drop it too; it had been laid out, +52 B). On the 613 lines: 11 drops instead of 7, relink unchanged.
+2026-11-30 (125th), aligned start with an odd length: a part whose run starts on a dword but whose `_DATA` length is not a dword (dustManager_p1c: 225-B table 0x6bb238) was let through, and ILINK32 filled the 3 B to the next dword with 0x90 where retail has 0. Now the tail is borrowed too, unless retail itself has the 0x90 fill there (the TASM modules ts_shadow, rn_persp, m_trig, ts_color, m_qsort; borrowing it anyway broke ts_shadow, 2 B at 0x7007aa). Gate: 1064 lines (dustManager_p1c added) ALL CHECKS PASSED; MIDDW fired 34 times. **False lead to skip in triage:** the p_scane/p_rastdc "data zeroed" lines and the 11 B of `.text` from 0x6b3322 (thunk spare bytes) are in EVERY relink, the passing ones too (masked); a failure is only what the verdict counts "outside .reloc": diff `.data` by hand outside `tables/linker_leftovers.csv` (esCSDelegate p4/p5 had been parked on that misread; they pass).
 
 ## Parallel agents (2026-11-18, tenth session)
 Each agent sets `SS_WORK=work/<name>` (exactly one level below `work/`) in its shell. Then `tools/check_state`, `port_file.py`,
