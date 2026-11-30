@@ -104,6 +104,7 @@ addr,kind,confidence,evidence
 0x40fdfc,confirmed,1.0,@hs40fd30@HsRunTimer@reset$qqrv
 0x40fe08,confirmed,1.0,@hs40fd30@HsRunTimer@getElapsed$qqrv
 0x4191fc,data_ref,0.9,referenced from .data 0x6b7038
+0x419204,recon_reported,0.8,first function of the component-type file after DatPlugin's endFrame 0x419200; table 0x6b7040 opens its _DATA; GUESS componentTypeName (0.4)
 0x419858,confirmed,1.0,@hs419840@HsAxis@clear$qqrv
 0x419860,confirmed,1.0,@hs419840@HsAxis@get$qqrv
 0x419870,confirmed,1.0,@hs419840@HsArmed1@test$qqrv
@@ -2509,4 +2510,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x419204,recon_reported,0.8,first function of the component-type file after DatPlugin's endFrame 0x419200; table 0x6b7040 opens its _DATA; GUESS componentTypeName (0.4)
