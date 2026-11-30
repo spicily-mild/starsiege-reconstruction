@@ -1,0 +1,51 @@
+# hudChat addLine 0x524ef8, 2026-11-29 (C99 round). Strict try_func (no flag) / -S:
+base 88.3/98.7; A=Sfx::Manager::Play 99.1(-S); B=findPM inline 99.3(-S); C=formatControlString(buf,w,false,true) 99.1(-S); ABC strict 94.8, -S 100
+round 2 on ABC (strict): Control *l local 94.8 (before or inside the if); front() 94.8; hostile without the bool 95.0; first difference (listCtrl in ebp) never moved: stop rule
+## generators
+import sys,re
+src=open('recon/program/code/simGuiHudChat.cpp').read()
+A=('''      SimObject *o = manager->findObject(0x15);
+      if (o)
+         playHudSound(o, 0x70ac8);''','''      Sfx::Manager::Play(manager, 0x70ac8);''')
+B=('''      SimManager *m = manager;
+      SimObject *po = m->findObject(0x273);
+      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);''','''      PlayerManager *pm = findPM(manager);''')
+C=('t->formatControlString(buf, t->extent.x, true, false);','t->formatControlString(buf, t->extent.x, false, true);')
+H='static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }\n// 0x524ef8\n'
+for name in sys.argv[2:]:
+    s=src
+    for k in name:
+        old,new={'A':A,'B':B,'C':C}[k]
+        assert old in s,k; s=s.replace(old,new)
+        if k=='B': s=s.replace('// 0x524ef8\n',H,1)
+    if 'A' in name and '#include "soundFX.h"' not in s: s=s.replace('#include "simEv.h"','#include "simEv.h"\n#include "soundFX.h"',1)
+    open(sys.argv[1]+'/v_'+name+'.cpp','w').write(s)
+import sys
+src=open('recon/program/code/simGuiHudChat_p3.cpp').read()
+old='''   if (listCtrl->size() >= 25)
+   {
+      SimObject *first = *listCtrl->begin();'''
+V={
+'1':(old,'''   Control *l = listCtrl;
+   if (l->size() >= 25)
+   {
+      SimObject *first = *l->begin();'''),
+'2':(old,'''   if (listCtrl->size() >= 25)
+   {
+      Control *l = listCtrl;
+      SimObject *first = *l->begin();'''),
+'3':('''         bool hostile;
+         if (team == 0 || mask == 0)
+            hostile = false;
+         else
+            hostile = (hostileMask[sub_4194c4(team)] & mask) != 0;
+         if (hostile)''','''         if (team != 0 && mask != 0 && (hostileMask[sub_4194c4(team)] & mask) != 0)'''),
+'4':(old,'''   if (listCtrl->size() >= 25)
+   {
+      SimObject *first = listCtrl->front();'''),
+}
+for name in sys.argv[2:]:
+    s=src
+    for k in name:
+        o,n=V[k]; assert o in s,k; s=s.replace(o,n)
+    open(sys.argv[1]+'/code/w_'+name+'.cpp','w').write(s)

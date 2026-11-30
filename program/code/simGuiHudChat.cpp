@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "simEv.h"
+#include "soundFX.h"
 #include "PlayerManager.h"
 #include "simGuiHud2.h"
 #include "simTagDictionary.h"
@@ -15,15 +16,19 @@
 #include "grdBlock.h"    // ".dtb" 0x6ded99
 #include "grdFile.h"     // ".dtf" 0x6ded9d
 
+// The team helpers as the swapped teamHost_p3.cpp links them (scripts/sources.py: five recon names for 0x4194c4; was here:
+// SimGui::teamIndex(BYTE) and SimGui::teamHostility[4], which no object defines: unresolved in the relink, 2026-11-29)
+extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss)
+int sub_4194c4(char team);              // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1)
+
 namespace SimGui
 {
 
 extern bool hudChatShowAlways;          // 0x6dc6f4 (GUESS 0.2)
 extern bool hudChatShowOverride;        // 0x6dc6f5 (GUESS 0.2)
-extern BYTE teamHostility[4];           // 0x71e074 (PlayerManager.cpp)
-extern int teamIndex(BYTE team);        // 0x4194c4
 extern void setFontSet(TextFormat *t, Int32 tag);   // 0x4c4624 (GUESS 0.3: picks the font set holding tag, loads its 7 fonts)
-extern void playHudSound(SimObject *o, Int32 tag);  // 0x5af408 (GUESS 0.2)
+// was: extern void playHudSound(SimObject *o, Int32 tag) (0x5af408, GUESS 0.2): it is Sfx::Manager::play, reached through the Tribes
+// inline Sfx::Manager::Play(manager, id) (soundFX.h), lead 2026-11-29 (addLine; tables/placeholder_names.csv)
 static float lastScrollTime = 0;                      // 0x6ded90 (initialised: it sits in retail _DATA, first item of the file)
 
 // 0x5246b8
@@ -237,7 +242,9 @@ void HudMtrChatRecieve::onRender(GFXSurface *sfc, Point2I offset, const Box2I &u
    }
 }
 
-// 0x524ef8
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }   // as in actionCoordinator.cpp (GUESS: an inline helper)
+// 0x524ef8. Exact 2026-11-29 (quirk C98/C99 family, the manager spilled as an inline argument): findPM(manager) for the
+// PlayerManager lookup, Sfx::Manager::Play(manager, 0x70ac8) for the sound, formatControlString(buf, w, false, true) (retail pushes 0 then 1).
 void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
 {
    GuiTextFormat *t;
@@ -274,7 +281,7 @@ void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
          if (team == 0 || mask == 0)
             hostile = false;
          else
-            hostile = (teamHostility[teamIndex(team)] & mask) != 0;
+            hostile = (hostileMask[sub_4194c4(team)] & mask) != 0;
          if (hostile)
             strcpy(buf, "<F5>");
       }
@@ -285,23 +292,19 @@ void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
       strcpy(buf, msg->text);
    else
    {
-      SimManager *m = manager;
-      SimObject *po = m->findObject(0x273);
-      PlayerManager *pm = dynamic_cast<PlayerManager *>(po);
+      PlayerManager *pm = findPM(manager);
       PlayerManager::PlayerRep *rep = pm->findClient(msg->senderId);
       if (rep && msg->senderId != msg->targetId)
          sprintf(buf + 4, "%s: %s", rep->name, msg->text);
       else
          sprintf(buf + 4, "%s", msg->text);
    }
-   t->formatControlString(buf, t->extent.x, true, false);
+   t->formatControlString(buf, t->extent.x, false, true);
    scrollOffset += t->getHeight() - 4;
    layoutLines();
    if (sound)
    {
-      SimObject *o = manager->findObject(0x15);
-      if (o)
-         playHudSound(o, 0x70ac8);
+      Sfx::Manager::Play(manager, 0x70ac8);
    }
 }
 
