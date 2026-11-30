@@ -5923,3 +5923,5 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - lead 2026-11-30: playerPacketStream_p6 (0x41a860-0x41ab00: findCameras, currentCameraObject, cameraKindOf, setViewFlag, execRecordingScript; literals
   0x6b7414) swapped: execRecordingScript exact with the index loop (quirk C97); 0x6b7324 is the global `recordOnly` of simCameraOrbit.h (was a file static
   `gViewFlag` in the draft: placeholder_names.csv); p5's float 0x6b7328 is now an extern (data must follow code order). 1033 files, 62.338%.
+- ppsc-head (sonnet matcher) 2026-11-30: playerPacketStream_p0a 0x419934 (chat "Delayed" helper, same as 0x45915c; name GUESS 0.1) swapped; p0b ctor
+  0x4199e4 exact but not swappable: it emits 10 communals (2 vtables, 2 dtors, 2 xt, 4 inline virtuals) retail has elsewhere (pins untested). 1034 files, 62.340%.

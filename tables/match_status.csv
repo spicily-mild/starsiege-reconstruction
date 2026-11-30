@@ -489,7 +489,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x4198f8,,class:DatPlugin,20,matching,100.0,0,,integration-relink,0
 0x41990c,,class:DatPlugin,12,matching,100.0,0,,integration-relink,0
 0x419918,,class:DatPlugin,28,matching,100.0,0,,integration-relink,0
-0x419934,,class:DatPlugin,60,unstarted,,0,,,0
+0x419934,,class:DatPlugin,60,matching,100.0,0,,integration-relink,0
 0x419970,,class:DatPlugin,56,matching,100.0,0,,integration-relink,0
 0x4199a8,,class:DatPlugin,60,matching,100.0,0,,integration-relink,0
 0x4199e4,,class:DatPlugin,116,unstarted,,0,,,0

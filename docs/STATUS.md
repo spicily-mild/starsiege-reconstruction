@@ -6,11 +6,11 @@ Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1032 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-29 20:15, 1033 swapped files): PASS, identical outside .reloc
-- from source: 1033 files: 1728220 B = 62.29% of game code, 238391 B = 56.92% of game data from source
-- status table: functions: functional 70, lib 701, matching 11059, unstarted 4216
-- status table: BYTES matching: 1729440 of 2774280 reconstructable (62.338%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1033 active, 3 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-29 20:41, 1034 swapped files): PASS, identical outside .reloc
+- from source: 1034 files: 1728277 B = 62.29% of game code, 238391 B = 56.92% of game data from source
+- status table: functions: functional 70, lib 701, matching 11060, unstarted 4215
+- status table: BYTES matching: 1729500 of 2774280 reconstructable (62.340%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-28): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-29): recon files 152 functions, 40948 B; twins (same shape) 27 functions, 1518 B
 - compile coverage: 307 of 372 Tribes files compile
