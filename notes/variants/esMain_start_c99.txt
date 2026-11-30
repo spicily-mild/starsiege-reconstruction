@@ -1,0 +1,253 @@
+@@ old
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, world);
+@@ ref
+   SimWorld &world = *new SimWorld;
+   SimManager *mgr = world.getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, &world);
+@@ getmgr_each
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, world);
+   mgr = world->getManager();
+@@ addr_mgr
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = &*world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, world);
+@@ setworld_early_cast
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, (SimWorld *)world);
+@@ ptrptr
+   SimWorld *world = new SimWorld;
+   SimWorld **pw = &world;
+   SimManager *mgr = world->getManager();
+   SimSet *tmp = dynamic_cast<SimSet *>(mgr->findObject(SimTimerSetId));
+   if (tmp)
+   {
+      mgr->unregisterObject(tmp);
+      delete tmp;
+   }
+   SSTimerSet *timers = new SSTimerSet((SimObjectId)SimTimerSetId, 0.03333333f);
+   timers->setFullMasks(0x40480300, 0x22000000);
+   timers->setDoubleMasks(0, 0);
+   mgr->addObject(timers);
+   mgr->addObject(new ActionCoordinator);
+   SimObject *set = new SimSet(false);
+   mgr->addObject(((IdSetter *)set)->setId(0x271));
+   set = new SimSet(false);
+   mgr->addObject(set);
+   mgr->assignName(set, "squad");
+   mgr->addObject(new Database);
+   mgr->addObject(new SimConsoleScheduler);
+   mgr->addObject(new NetStats);
+   set = new SimObject;
+   mgr->addObject(((IdSetter *)set)->setId(0x28c));
+   Box3F box(Point3F(-1e10f, -1e10f, -1e10f), (detailLimit = 2.0f, Point3F(1e10f, 1e10f, 1e10f)));
+   mgr->addObject(new SimPlaceContainer(box, 0x21000000, false));
+   mgr->addObject(new SimPlaceContainer(box, 0x40400100, false));
+   game->setWorld(SimGame::CLIENT, *pw);
+@@ old
+bool ESMain::start()
+{
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   SimWorld *world = new SimWorld;
+   SimManager *mgr = world->getManager();
+@@ top_decl
+bool ESMain::start()
+{
+   SimWorld *world;
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   world = new SimWorld;
+   SimManager *mgr = world->getManager();
+@@ mgr_first
+bool ESMain::start()
+{
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   SimManager *mgr;
+   SimWorld *world = new SimWorld;
+   mgr = world->getManager();
+@@ chained
+bool ESMain::start()
+{
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   SimWorld *world;
+   SimManager *mgr = (world = new SimWorld)->getManager();
+@@ top_both
+bool ESMain::start()
+{
+   SimWorld *world;
+   SimManager *mgr;
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   world = new SimWorld;
+   mgr = world->getManager();
+@@ base_obj
+bool ESMain::start()
+{
+   hSem = CreateSemaphore(0, 0, 100, "STARSIEGE_LOCK");
+   game = new EarthSiegeGame;
+   game->init();
+   game->setGameGuid(gameGuid);
+   game->setDefaultSearchPath("Scripts;.");
+   game->setFloatVariable("TimeScale", 1.0f);
+   if (ResourceManager::sm_pManager)
+      ResourceManager::sm_pManager->setWriteablePath(".;temp;keymaps;vehicles;recordings;multiplayer;savedGames;training;campaign\\human;campaign\\cybrid (advanced)");
+   SimWorld *world = new SimWorld;
+   SimObject *wo = world;
+   SimManager *mgr = world->getManager();

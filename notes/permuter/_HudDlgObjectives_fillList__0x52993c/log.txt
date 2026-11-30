@@ -1,0 +1,4 @@
+start _HudDlgObjectives_fillList__0x52993c: exact False, same size False, -S 90.4%, raw 63.3%
+round 1: 14 candidates
+round 2: 33 candidates
+round 3: 30 candidates

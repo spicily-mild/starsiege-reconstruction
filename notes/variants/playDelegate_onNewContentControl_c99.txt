@@ -1,0 +1,114 @@
+@@ old
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ two_stmt
+static inline PlayerManager *findPM(SimManager *m) { SimObject *o = m->findObject(0x273); return dynamic_cast<PlayerManager *>(o); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ id_param
+static inline PlayerManager *findPM(SimManager *m, SimObjectId id = 0x273) { return dynamic_cast<PlayerManager *>(m->findObject(id)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ template
+template <class T> inline T *findObj(SimManager *m, SimObjectId id) { return dynamic_cast<T *>(m->findObject(id)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   findObj<PlayerManager>(manager, 0x273)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ c99_local
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   SimObject *o = manager->findObject(0x273);
+   dynamic_cast<PlayerManager *>(o)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ mgr_local
+static inline PlayerManager *findPM(SimManager *m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   SimManager *m = manager;
+   dynamic_cast<PlayerManager *>(m->findObject(0x273))->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
+@@ ref_param
+static inline PlayerManager *findPM(SimManager *const &m) { return dynamic_cast<PlayerManager *>(m->findObject(0x273)); }
+
+namespace SimGui
+{
+
+// 0x53b8fc
+void PlayDelegate::onNewContentControl(Control *, Control *newGui)
+{
+   stopShellMusic();
+   findPM(manager)->unknown4d8 = false;
+   ActionCoordinator *ac = ActionCoordinator::find(manager);
+   if (ac)
+      ac->mapActions();
+   if (newGui)
+      newGui->setUpdate();
