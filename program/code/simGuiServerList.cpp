@@ -34,7 +34,7 @@ static inline bool flagSet(GameInfo *i, int f)
 static int gSortKey = 0;
 static bool gSortInc = true;
 
-// 0x4e4a64 (run 2: 99.0% under funcdiff with the static removed; the one left difference is case 9 `before = b->b5e == 0`, retail movsx/cmp 1/sbb/neg, ours test/sete; a header type change char for b5e is the likely cause; conditions in parentheses, operands a < b, if/else for the status codes are what moved it from 86%): qsort comparator over GameInfo pointers; column ids as set by onAdd (0 name, 1 ping, 2 version, 3 address, 4 team play, 5 cpu speed,
+// 0x4e4a64 (run 2: 99.0% under funcdiff with the static removed; EXACT since 2026-11-30 (lead: case 9 spelt `before = !b->b5e`, strict try_func 100% with the static removed; a char b5e did NOT help); conditions in parentheses, operands a < b, if/else for the status codes are what moved it from 86%): qsort comparator over GameInfo pointers; column ids as set by onAdd (0 name, 1 ping, 2 version, 3 address, 4 team play, 5 cpu speed,
 // 6 players, 7 mission, 8 status, 9 favorite)
 static int _USERENTRY compareServers(const void *pa, const void *pb)
 {
@@ -203,7 +203,7 @@ static int _USERENTRY compareServers(const void *pa, const void *pb)
          case 9:
             equal = b->b5e == a->b5e;
             if (!equal)
-               before = (signed char)b->b5e == 0;
+               before = !b->b5e;   // 2026-11-30 lead: `!` gives retail's movsx/cmp 1/sbb/neg (the `== 0` and cast spellings give test/sete); bool kept, no header change
             break;
       }
    }
