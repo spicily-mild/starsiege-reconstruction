@@ -1,0 +1,21 @@
+   int i = 0;
+   while (true)
+   {
+      if (i >= entries.size())
+         return;
+      if (!strcmp(address, entries[i].address))
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         return;
+      }
+      i++;
+   }
+}
+

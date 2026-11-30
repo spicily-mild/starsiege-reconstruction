@@ -1,0 +1,5 @@
+start _SimGui_GuiPhoneList_removeEntry_qqrpxc_0x4e6cf4: exact False, same size False, -S 100.0%, raw 100.0%
+round 1: 6 candidates
+round 2: 11 candidates
+round 3: 8 candidates
+best: (none) -> exact False same size False -S 100.0 raw 100.0 (start -S 100.0 raw 100.0); body in -

@@ -1,0 +1,86 @@
+@@ old
+   int i = 0;
+   while (true)
+   {
+      if (i >= entries.size())
+         return;
+      if (!strcmp(address, entries[i].address))
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         return;
+      }
+      i++;
+   }
+@@ forbreak
+   for (int i = 0; i < entries.size(); i++)
+   {
+      if (!strcmp(address, entries[i].address))
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         break;
+      }
+   }
+@@ forreturn
+   for (int i = 0; i < entries.size(); i++)
+   {
+      if (!strcmp(address, entries[i].address))
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         return;
+      }
+   }
+@@ forreturn_eq
+   for (int i = 0; i < entries.size(); i++)
+   {
+      if (strcmp(address, entries[i].address) == 0)
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         return;
+      }
+   }
+@@ whileidx
+   int i = 0;
+   while (i < entries.size())
+   {
+      if (!strcmp(address, entries[i].address))
+      {
+         int next = i + 1;
+         if (next >= entries.size())
+            next = i - 1;
+         setSelectedRow(next);
+         delete entries[i].name;
+         delete entries[i].address;
+         entries.erase(i);
+         sort();
+         return;
+      }
+      i++;
+   }
