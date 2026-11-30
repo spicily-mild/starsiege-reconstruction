@@ -92,7 +92,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
 - `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
 - `lzh_encode.py`: Encoder for Darkstar LZH streams (LZHWStream), the counterpart of lzh_decode.py
-- `make_brief.py`: Brief for one Starsiege-only class run (plan §6a step 2, file-level as the E1 pilot taught)
+- `make_brief.py`: Brief for one Starsiege-only class run (plan §6a step 2, file-level as the E1 pilot taught); range stops at a shared block or another file's range (--dry, --no-cut, --out)
 - `make_codeonly_exe.py`: Write an analysis-only copy of the exe in which every .text byte outside a listed function is replaced by 0x90 (NOP).
 - `make_ida_apply_script.py`: Generate an IDAPython script that applies this project's results to the user's .i64.
 - `make_ida_idc.py`: Generate an IDC script (IDA Free has no IDAPython) that applies this project's current results to the owner's Starsiege_1004 database.

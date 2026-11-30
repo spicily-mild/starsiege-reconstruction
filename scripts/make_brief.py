@@ -3,7 +3,16 @@ so an attempt starts from the brief instead of from the whole project. Written t
 Sections: RTTI rows (size, bases, subclasses), the vtable beside its base (class_vtable.py), the run's functions with their strings and
 callees (blockmap.py), Tribes headers that declare the base classes (for structure and names), and the Ghidra decompilation of every
 function of the run. The retail bytes are not copied in: compare with scripts/funcdiff.py / port_file.py after each compile.
-usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END]
+usage: .venv/bin/python -I scripts/make_brief.py CLASS [START END] [--out DIR] [--dry] [--no-cut]
+(--dry prints the range, the function count and the cut notes only; --no-cut gives the old range; --out writes the brief to DIR, default work/briefs.)
+Cuts (2026-11-30, only when START END are not given; the "File extent" section says where it cut and why): the range stops at the first of
+a function used as vtable user by >= 3 classes (the shared TaggedClass/type-descriptor block, 0x4c5d4c), a type-descriptor end hint, a swapped
+file of tables/split_verified.csv that is not the class's own, or the start of another class's class run (tables/split_map.csv); it starts after
+such a file ending inside the range, and it is extended over the class's own swapped parts and its other class-run rows (GuiPhoneList).
+Gate (2026-11-30, 11 accepted runs of tables/class_runs.csv with one retail_range, functions of the brief's range against the functions in
+that range): before 46 truth functions missing and 814 extra, after 23 missing and 18 extra (GuiIRCView 770 -> 41 functions against the
+queue's 41, 11 missing because the run's range starts at 0x4c4034, before the core; FireChainController, AddrList exact 12/20; PhoneList 3 -> 26
+of 25; PlayerList 19 of 18; ShapeView 41 of 51 and YNButton/ScanxEntry misses are file starts that file_bounds does not give). Round 1.
 A class that starts no class run (it sits inside a merged run `class:A+B+C`, e.g. the HUD meters) gets its range from
 `file_bounds.py CLASS` (2026-11-25: first vtable user to the GUI file-end marker; gate there), so START END are needed only to overrule.
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
@@ -24,8 +33,11 @@ import csv, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 PY = ROOT + '/.venv/bin/python'
+_flags = [a for a in sys.argv[1:] if a in ('--dry', '--no-cut')]; sys.argv = [a for a in sys.argv if a not in ('--dry', '--no-cut')]
+_od = None
+if '--out' in sys.argv: _i = sys.argv.index('--out'); _od = sys.argv[_i + 1]; del sys.argv[_i:_i + 2]
 if len(sys.argv) < 2 or sys.argv[1].startswith('-'): sys.exit(__doc__)
-cls = sys.argv[1]; given = len(sys.argv) > 3
+cls = sys.argv[1]; given = len(sys.argv) > 3; explicit = given
 def run(*a):
     p = subprocess.run([PY, '-I'] + list(a), cwd=ROOT, capture_output=True, text=True, errors='replace'); return (p.stdout + p.stderr).rstrip()
 ms = list(csv.DictReader(open(ROOT + '/tables/match_status.csv', newline='', encoding='utf-8', errors='replace')))
@@ -50,7 +62,36 @@ ml, mh = lo, hi
 m = re.search(r'file, at least\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb); m2 = re.search(r'file, may reach\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb)
 if m and not given: lo, hi = min(lo, int(m.group(1), 16)), max(hi, int(m.group(2), 16))
 if m2: ml, mh = min(lo, int(m2.group(1), 16)), max(hi, int(m2.group(2), 16))
+cutnotes = []
+if not explicit and '--no-cut' not in _flags:   # 2026-11-30: stop at a shared block or a range another file already owns (never for explicit START END)
+    _cl, _ch = (int(m_.group(1), 16), int(m_.group(2), 16)) if (m_ := re.search(r'core\s+(0x[0-9a-f]+)-(0x[0-9a-f]+)', fb)) else (lo, hi)
+    _short = cls.split('::')[-1].lower()
+    own = []                                   # swapped files (tables/split_verified.csv) that are not this class's own parts
+    for r in csv.DictReader(open(ROOT + '/tables/split_verified.csv', newline='', encoding='utf-8', errors='replace')):
+        if r['text_start'] and _short not in r['file'].lower(): own.append((int(r['text_start'], 16), int(r['text_end'], 16), os.path.basename(r['file'])))
+    users = {}
+    for m_ in re.finditer(r'vtable users\s+(\S+)\s+(.*)', fb):
+        for a in m_.group(2).split(): users.setdefault(int(a, 16), set()).add(m_.group(1))
+    shared = sorted(a for a, c in users.items() if len(c) >= 3)          # one function that many classes use: the TaggedClass block
+    ends = sorted(int(m_.group(1), 16) for m_ in re.finditer(r'end hint\s+(0x[0-9a-f]+)', fb))
+    c = [(a, 'shared block: %d classes use the function at %#x (the type-descriptor/TaggedClass block)' % (len(users[a]), a)) for a in shared if a >= _ch]
+    c += [(x, 'end hint: block of type descriptors ends the file at %#x' % x) for x in ends if x >= _ch]
+    c += [(a, 'range owned by %s (%#x-%#x, tables/split_verified.csv)' % (n, a, b)) for a, b, n in own if _cl < a < hi]
+    c += [(int(r['start'], 16), 'next class run %s starts at %s (tables/split_map.csv)' % (r['tu'][6:][:40], r['start'])) for r in csv.DictReader(open(ROOT + '/tables/split_map.csv', newline='', encoding='utf-8', errors='replace'))
+          if r['tu'].startswith('class:') and r['tu'][6:].split('+')[0] != cls and _ch <= int(r['start'], 16) < hi]
+    if c and min(c)[0] < hi: lo2 = hi; hi = max(_cl + 1, min(c)[0]); cutnotes.append('range end %#x cut to %#x: %s' % (lo2, hi, min(c)[1]))
+    mine = [(int(r['text_start'], 16), int(r['text_end'], 16)) for r in csv.DictReader(open(ROOT + '/tables/split_verified.csv', newline='', encoding='utf-8', errors='replace'))
+            if r['text_start'] and _short in r['file'].lower()]     # this class's own swapped parts that touch the range: the file goes on through them
+    mine += [(int(r['start'], 16), int(r['end'], 16)) for r in csv.DictReader(open(ROOT + '/tables/split_map.csv', newline='', encoding='utf-8', errors='replace'))
+             if re.match(r'class:' + re.escape(cls) + r'(::|\+|$)', r['tu'])]   # its other class-run rows (GuiPhoneList + GuiPhoneList::..+GuiPhoneScrollList)
+    for _ in range(len(mine)):
+        for a, b in mine:
+            if b == lo: lo = a; cutnotes.append('range start extended to %#x over own swapped part ending there' % a)
+            elif a == hi and hi == (min(c)[0] if c else hi): hi = b; cutnotes.append('range end extended to %#x over own swapped part starting there' % b)
+    c = [(b, 'range owned by %s (%#x-%#x, tables/split_verified.csv)' % (n, a, b)) for a, b, n in own if a <= _cl and lo < b < _ch]
+    if c and max(c)[0] > lo: lo2 = lo; lo = max(c)[0]; cutnotes.append('range start %#x raised to %#x: %s' % (lo2, lo, max(c)[1]))
 funcs = [r for r in ms if lo <= int(r['addr'], 16) < hi]
+if '--dry' in _flags: sys.exit('%s %#x-%#x %d functions%s' % (cls, lo, hi, len(funcs), ' | ' + '; '.join(cutnotes) if cutnotes else ''))
 margin = [r for r in ms if ml <= int(r['addr'], 16) < lo or hi <= int(r['addr'], 16) < mh]
 rt = list(csv.DictReader(open(ROOT + '/tables/rtti_classes_retail.csv', newline='', encoding='utf-8', errors='replace')))
 me = [r for r in rt if r['name'] == cls]; subs = [r for r in rt if (cls + '@') in r['bases']]
@@ -72,7 +113,8 @@ if _sf:   # 2026-11-29: retail registers these names by offset (1999 field names
     o += ['', '## Script field names (retail registerData, tables/script_fields_retail.csv: the 1999 names of these offsets)', '```']
     o += ['%-16s +%-6s %-24s %s x%s' % (r['class'], r['offset'][2:], r['field'], r['type'], r['count']) for r in sorted(_sf, key=lambda r: (r['class'], int(r['offset'], 16)))]
     o += ['```']
-o += ['', '## File extent (evidence from scripts/file_bounds.py: a lower-bound hint, not the file; decide the bounds before writing)', '```', fb.rstrip(), '```',
+o += ['', '## File extent (evidence from scripts/file_bounds.py: a lower-bound hint, not the file; decide the bounds before writing)',
+      'This brief\'s range: %#x-%#x. %s' % (lo, hi, ('Cut: ' + '; '.join(cutnotes)) if cutnotes else ('explicit START END, not cut' if explicit else 'no cut (no shared block or foreign file in the way)')), '```', fb.rstrip(), '```',
       'Functions between this brief\'s range and `may reach` (not decompiled here; `scripts/gfn.py data/ghidra_export_retail 0xADDR`):', '```']
 o += ['%s %5s %-10s %s' % (r['addr'], r['size'], r['status'], r['name']) for r in margin] + ['```']
 o += ['', '## Vtable', '```', run('scripts/class_vtable.py', cls), '```', '', '## Functions in the range (strings, callees)', '```',
@@ -134,7 +176,8 @@ o += ['```']
 o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
 for r in funcs:
     o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']
-os.makedirs(ROOT + '/work/briefs', exist_ok=True)
-path = ROOT + '/work/briefs/%s.md' % cls.replace('::', '_')
+_bd = os.path.abspath(_od) if _od else ROOT + '/work/briefs'
+os.makedirs(_bd, exist_ok=True)
+path = _bd + '/%s.md' % cls.replace('::', '_')
 open(path, 'w').write('\n'.join(o) + '\n')
 print('%s: %d functions, %d lines, %d KB' % (os.path.relpath(path, ROOT), len(funcs), len(o), os.path.getsize(path) // 1024))
