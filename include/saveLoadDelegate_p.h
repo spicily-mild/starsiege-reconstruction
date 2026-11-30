@@ -55,7 +55,7 @@ class GuiTextEdit : public TextEdit { };               // RTTI 0x4bdd44, 1116 B
 
 // other files' functions (retail addresses; names GUESSES 0.2-0.4)
 extern bool validateSaveName(const char *name, SimGui::Canvas *canvas);   // 0x4bf3a0
-extern void leaveSaveLoad(SimManager *manager, SimGui::Canvas *canvas);  // 0x53fb3c (GUESS 0.2: closes the screen the player came from)
+namespace SimGui { void playIntroCinematic(SimManager *manager, Canvas *canvas); }   // 0x53fb3c (spMainDelegate_p2.cpp, swapped 2026-11-30: plays the pre-debrief cinematic; was leaveSaveLoad  // 0x53fb3c (GUESS 0.2: closes the screen the player came from))
 
 namespace SimGui
 {

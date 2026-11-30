@@ -278,7 +278,7 @@ void SaveLoadDelegate::leave(bool toMain)
    if (toMain)
       Console->evaluate("guiLoad(\"SPMain.gui\");", true);
    else
-      leaveSaveLoad(manager, canvas);
+      SimGui::playIntroCinematic(manager, canvas);
 }
 
 // 0x542260: the cancel button (message from the page's cancel control)

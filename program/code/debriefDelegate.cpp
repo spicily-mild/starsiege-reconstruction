@@ -88,7 +88,7 @@ DWORD DebriefDelegate::onMessage(SimObject *sender, DWORD msg)
          gSaveGame2.clear();
          gSaveGame.exportVariables();
          gSaveGame.compactSlots();
-         leaveSaveLoad(manager, canvas);
+         SimGui::playIntroCinematic(manager, canvas);
          return 0;
       }
       case 0x233e2:
@@ -98,7 +98,7 @@ DWORD DebriefDelegate::onMessage(SimObject *sender, DWORD msg)
          gSaveGame = gSaveGame2;
          gSaveGame.installCampaign();
          gSaveGame2.clear();
-         leaveSaveLoad(manager, canvas);
+         SimGui::playIntroCinematic(manager, canvas);
          return 0;
    }
    return Responder::onMessage(sender, msg);

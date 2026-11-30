@@ -1,0 +1,88 @@
+// 0x5400a0 (slot 29): a new content screen is shown: music, then the scramble screen (flag6c) gets its palette and buttons for the
+// player's race, or the main screen its help text, tab and the pilot's name / rank / tech level
+void SPMainDelegate::onNewContentControl(Control *oldGui, Control *newGui)
+{
+   startShellMusic();
+   if (!newGui)
+      return;
+   if (isDemoPlaying(manager))
+      stopDemo();
+   if (flag6c)
+   {
+      shellMusicDuck(true);
+      bool cybrid = strcmp(gSaveGame.campaign->playerRace, SimTagDictionary::getString(0x1fe2f)) == 0;
+      if (newGui->getTag() == 0x186c3)
+      {
+         BitmapCtrl *bmp = dynamic_cast<BitmapCtrl *>(newGui);
+         if (bmp)
+            bmp->setBitmap(SimTagDictionary::getString(cybrid ? 0x27191 : 0x27192));
+      }
+      res = SimResource::loadByTag(manager, cybrid ? 0x2bf32 : 0x2bf33, true);
+      setCanvasPalette(canvas, res);
+      GuiButton *button = dynamic_cast<GuiButton *>(newGui->findControlWithTag(0x2308e));
+      if (button)
+         button->setPbaTag(cybrid ? 0x29853 : 0x29851);
+      button = dynamic_cast<GuiButton *>(newGui->findControlWithTag(0x223c4));
+      if (button)
+         button->setPbaTag(cybrid ? 0x29852 : 0x29850);
+      return;
+   }
+   if (!Console->getBoolVariable("$Gui::NoAutoCreate", false))
+   {
+      GuiTextFormat *format = dynamic_cast<GuiTextFormat *>(newGui->findControlWithTag(0x23098));
+      if (format)
+      {
+         GuiSPHelpCtrl *help = new GuiSPHelpCtrl;
+         help->setRect(format);
+         canvas->setHelpCtrl(help);
+      }
+   }
+   selectTab(0x22f61);
+   if (gFlag6e58f4)
+   {
+      gFlag6e58f4 = 0;
+      gFlag6e58f8 = 1;
+   }
+   newGui->findControlWithTag(0x2308e)->setVisible(gFlag6e58f8 == 0);
+   if (gMissionBriefInfo)
+   {
+      GuiTextWrap *wrap = dynamic_cast<GuiTextWrap *>(newGui->findControlWithTag(0x22f09));
+      wrap->setText(gMissionBriefInfo->text);
+      wrap->setHelpTag(0x1fef7);
+   }
+   canvas->rebuildTabList();
+   Control *first = newGui->findControlWithTag(0x2302a);
+   if (first)
+   {
+      canvas->makeFirstResponder(first);
+      onMessage(this, 0x2302a);
+   }
+   BitmapCtrl *face = dynamic_cast<BitmapCtrl *>(newGui->findControlWithTag(0x23029));
+   if (face)
+      face->setBitmap(gSaveGame.pilot.headMedia);
+   GuiButton *back = dynamic_cast<GuiButton *>(newGui->findControlWithTag(0x2302a));
+   if (back)
+      back->setBack(gSaveGame.str16e8, 0, 6, 7, 7, 4);
+   SimpleText *squad = dynamic_cast<SimpleText *>(newGui->findControlWithTag(0x23095));
+   squad->setText(gSaveGame.str16ec);
+   TextWrap *nameWrap = dynamic_cast<TextWrap *>(newGui->findControlWithTag(0x23096));
+   if (nameWrap)
+   {
+      nameWrap->position.y = 0x7a;
+      nameWrap->extent.y = 0x2a;
+      nameWrap->setText(gSaveGame.pilot.name);
+      if (nameWrap->extent.y > nameWrap->getMinYExtent())
+         nameWrap->position.y += (nameWrap->extent.y - nameWrap->getMinYExtent()) >> 1;
+   }
+   Control *rank = newGui->findControlWithTag(0x23097);
+   if (rank)
+      ((SimpleText *) rank)->setText(gSaveGame.pilot.printRank());
+   Control *tech = newGui->findControlWithTag(0x2309a);
+   if (tech)
+   {
+      char buf[128];
+      sprintf(buf, "%d", gSaveGame.campaign->techLevel);
+      ((SimpleText *) tech)->setText(buf);
+   }
+}
+

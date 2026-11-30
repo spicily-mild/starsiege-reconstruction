@@ -1,0 +1,16 @@
+@@ old
+   if (!flag6c && tabAnim)
+   {
+@@ local
+   bool scramble = flag6c;
+   if (!scramble && tabAnim)
+   {
+@@ inl
+   if (!isScramble() && tabAnim)
+   {
+@@@ recon/include/spMainDelegate_p.h
+@@ old
+   char pad6d[3];
+@@ inl
+   char pad6d[3];
+   bool isScramble() { return flag6c; }

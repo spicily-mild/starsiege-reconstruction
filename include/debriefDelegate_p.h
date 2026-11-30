@@ -44,7 +44,7 @@ void missionBriefReload();                              // 0x552bc8
 extern Vector<MissionBriefObjective *> primaryObjectives;    // 0x74c11c
 extern Vector<MissionBriefObjective *> secondaryObjectives;  // 0x74c12c
 extern void startShellMusic();                          // 0x55ac00 (GUESS name, as optionsDelegate_p.h)
-extern void leaveSaveLoad(SimManager *manager, SimGui::Canvas *canvas);  // 0x53fb3c (GUESS 0.2, as saveLoadDelegate_p.h)
+namespace SimGui { void playIntroCinematic(SimManager *manager, Canvas *canvas); }   // 0x53fb3c (spMainDelegate_p2.cpp, swapped 2026-11-30: plays the pre-debrief cinematic; was leaveSaveLoad  // 0x53fb3c (GUESS 0.2, as saveLoadDelegate_p.h))
 
 // retail 1.000: the debriefing's flag at +0x4d of the mission-brief info is MissionBriefInfo::debriefed (missionBriefInfo_p.h; was the
 // BriefInfoView stand-in until 2026-11-28, W-051 resolved)

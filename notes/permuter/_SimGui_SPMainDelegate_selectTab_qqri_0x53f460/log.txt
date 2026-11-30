@@ -1,0 +1,4 @@
+start _SimGui_SPMainDelegate_selectTab_qqri_0x53f460: exact False, same size False, -S 94.3%, raw 92.7%
+round 1: 28 candidates
+round 2: 77 candidates
+round 3: 74 candidates

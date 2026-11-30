@@ -1,0 +1,70 @@
+// 0x5407e0 (a member that does not use this: the callers pass the delegate in eax)
+void SPMainDelegate::leave()
+{
+   scanXFlush();
+   encyclopediaFlush();
+   missionBriefFlush();
+   gFlag6e58f4 = 1;
+   gSaveGame.clear();
+   Console->evaluate("guiLoad(\"MainMenu.gui\");", false);
+}
+
+
+=====
+// 0x540634 (slot 27): a dialog was pushed on the scramble screen: lay out its picture for the player's race
+void SPMainDelegate::onDialogPush(Control *oldTopGui, Control *dialogGui, Int32 message)
+{
+   if (flag6c)
+   {
+      bool cybrid = strcmp(gSaveGame.campaign->playerRace, SimTagDictionary::getString(0x1fe2f)) == 0;
+      BitmapCtrl *bmp;
+      switch (dialogGui->getTag())
+      {
+      case 0x1adbf:
+         bmp = dynamic_cast<BitmapCtrl *>(dialogGui->findControlWithTag(0x223c5));
+         if (bmp)
+         {
+            bmp->position.x = 0xb4;
+            bmp->position.y = 0x97;
+            bmp->extent.y += 10;
+            bmp->setBitmap(SimTagDictionary::getString(cybrid ? 0x27194 : 0x27193));
+         }
+         break;
+      case 0x1adc5:
+         bmp = dynamic_cast<BitmapCtrl *>(dialogGui->findControlWithTag(0x223c5));
+         if (bmp)
+            bmp->setBitmap(SimTagDictionary::getString(cybrid ? 0x271a9 : 0x271a8));
+         break;
+      }
+   }
+}
+
+
+=====
+// 0x540758 (slot 28)
+Int32 SPMainDelegate::onDialogPop(Control *dialogGui, Int32 message)
+{
+   switch (dialogGui->getTag())
+   {
+   case 0x1adc5:
+      if (!Console->getBoolVariable("$Gui::PromptedForRecord", false))
+      {
+         Console->setBoolVariable("$Gui::PromptedForRecord", true);
+         startSingleGame();
+      }
+      break;
+   case 0x1adbf:
+      if (message == 0x1adb1)
+      {
+         if (Console->getBoolVariable("$Gui::ExitDlgSet", false))
+         {
+            Console->setBoolVariable("$Gui::ExitDlgSet", false);
+            shellMusicDuck(false);
+            leave();
+         }
+      }
+      break;
+   }
+   return 0;
+}
+

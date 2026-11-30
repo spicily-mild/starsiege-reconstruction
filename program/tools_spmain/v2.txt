@@ -1,0 +1,29 @@
+@@ old
+         int t = tabTags[i];
+         if (t == tag)
+         {
+            curTab = t;
+            if (t == old)
+@@ v1
+         if (tabTags[i] == tag)
+         {
+            int t = tabTags[i];
+            curTab = t;
+            if (t == old)
+@@ v3
+         int t = tabTags[i];
+         if (t == tag)
+         {
+            curTab = t;
+            if (curTab == old)
+@@ v4
+         if (tabTags[i] == tag)
+         {
+            curTab = tabTags[i];
+            if (curTab == old)
+@@ v5
+         int t = tabTags[i];
+         if (tag == t)
+         {
+            curTab = t;
+            if (t == old)

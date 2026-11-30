@@ -1,0 +1,25 @@
+@@ old
+   Console->setIntVariable("$client::Team", teamBitFromName(gSaveGame.campaign->playerTeam, 0));
+   Console->setVariable("$client::Name", gSaveGame.pilot.name ? gSaveGame.pilot.name : "");
+   Console->setVariable("$client::SquadName", gSaveGame.str16ec ? gSaveGame.str16ec : "");
+@@ temp
+   int team = teamBitFromName(gSaveGame.campaign->playerTeam, 0);
+   Console->setIntVariable("$client::Team", team);
+   Console->setVariable("$client::Name", gSaveGame.pilot.name ? gSaveGame.pilot.name : "");
+   Console->setVariable("$client::SquadName", gSaveGame.str16ec ? gSaveGame.str16ec : "");
+@@ ifs
+   Console->setIntVariable("$client::Team", teamBitFromName(gSaveGame.campaign->playerTeam, 0));
+   const char *name = gSaveGame.pilot.name;
+   if (!name)
+      name = "";
+   Console->setVariable("$client::Name", name);
+   const char *squad = gSaveGame.str16ec;
+   if (!squad)
+      squad = "";
+   Console->setVariable("$client::SquadName", squad);
+@@ ifs2
+   Console->setIntVariable("$client::Team", teamBitFromName(gSaveGame.campaign->playerTeam, 0));
+   const char *name = gSaveGame.pilot.name ? gSaveGame.pilot.name : "";
+   Console->setVariable("$client::Name", name);
+   const char *squad = gSaveGame.str16ec ? gSaveGame.str16ec : "";
+   Console->setVariable("$client::SquadName", squad);

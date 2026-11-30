@@ -1,0 +1,43 @@
+{
+   SaveGame::Inventory *planet = gSaveGame.campaign->getInventory(newPlanet);
+   SaveGame::Inventory tally;
+   SaveGame::Inventory *mine = &gSaveGame.inventory;
+   tally.clear();
+   int i;
+   for (i = 0; i < 4; i++)
+      if (i != 0) if (gSaveGame.current[i])
+         planet->d[gSaveGame.findPilotId(gSaveGame.current[i]->name)] = 1;
+   for (i = 0; i < 4; i++)
+   {
+      if (gSaveGame.blobs[i].size > 0) if (gSaveGame.blobs[i].data)
+      {
+         TallyVehicle *veh = loadVehicleFromMemory(gSaveGame.blobs[i].size, gSaveGame.blobs[i].data);
+         tally.c[veh->vehicleId]++;
+         int n = findVehicleDefinition(0)->slotCount;
+         for (int j = 0; j < n; j++)
+         {
+            TallyComp *comp = findComponent(veh->slots[j]);
+            if (comp)
+               tally.b[comp->id]++;
+         }
+         TallyWeaponList sel = veh->weapons->sel;
+         for (int k = 0; k < sel.count; k++)
+            if (sel.ids[k])
+               tally.a[sel.ids[k]]++;
+         if (veh)
+            delete veh;
+      }
+   }
+   for (i = 0; i < 1024; i++)
+      if (mine->b[i] < tally.b[i])
+         mine->b[i] = tally.b[i];
+   for (i = 0; i < 256; i++)
+      if (tally.a[i] > mine->a[i])
+         mine->a[i] = tally.a[i];
+   for (i = 0; i < 64; i++)
+   {
+      tally.c[i] -= mine->c[i];
+      if (planet->c[i] < tally.c[i])
+         planet->c[i] = tally.c[i];
+   }
+}

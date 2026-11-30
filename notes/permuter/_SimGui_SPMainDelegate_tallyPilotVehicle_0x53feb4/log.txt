@@ -1,0 +1,8 @@
+start _SimGui_SPMainDelegate_tallyPilotVehicle_0x53feb4: exact False, same size False, -S 85.4%, raw 42.4%
+round 1: 69 candidates
+  better: split_and  exact False same size False -S 86.3 raw 41.9
+  better: split_and  exact False same size False -S 86.3 raw 45.1
+round 2: 203 candidates
+  better: split_and+split_and  exact False same size False -S 87.3 raw 44.6
+round 3: 202 candidates
+  better: split_and+split_and+swap_cmp  exact False same size False -S 87.9 raw 44.6
