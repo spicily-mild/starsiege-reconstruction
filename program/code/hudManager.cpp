@@ -368,12 +368,8 @@ void HudManager::onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRe
       }
       if (!Console->getBoolVariable("$muteComputer"))
       {
-         int sound = 0x706df;
-         if (!computerOn)
-            sound++;
-         SimObject *snd = manager->findObject(0x15);
-         if (snd)
-            hudPlaySound(snd, sound);
+         Sfx::Manager::Play(manager, computerOn ? 0x706df : 0x706e0);   // the soundFX.h inline (was: findObject(0x15), hudPlaySound
+                                                                        // stand-in, int sound + sound++: 97.4%); SAME-SHAPE 2026-11-30
       }
       else
          Console->setBoolVariable("$mutComputer", true);

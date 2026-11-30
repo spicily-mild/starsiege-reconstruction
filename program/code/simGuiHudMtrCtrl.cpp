@@ -222,9 +222,7 @@ bool HudMtrCtrl::hudSlot77()
 // 0x513db0 (GUESS 0.2 name)
 void HudMtrCtrl::playSound(int id)
 {
-   Sfx::Manager *sfx = (Sfx::Manager *) manager->findObject(0x15);
-   if (sfx)
-      sfx->play(id);
+   Sfx::Manager::Play(manager, id);   // the soundFX.h inline (was: findObject(0x15) and play by hand, 91.7%)
 }
 
 // 0x513dd0 (slot 65)

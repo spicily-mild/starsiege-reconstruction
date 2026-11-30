@@ -48,13 +48,7 @@ void DebriefDelegate::onRemove()
 {
    if (sound != 0)
    {
-      SFX_HANDLE h = sound;
-      Sfx::Manager *sfx = (Sfx::Manager *) manager->findObject(0x15);
-      if (sfx != 0)
-      {
-         sfx->selectHandle(h);
-         sfx->stop();
-      }
+      Sfx::Manager::Stop(manager, sound);   // the soundFX.h inline (was: findObject(0x15), selectHandle, stop by hand, 89.7%)
       sound = 0;
       startShellMusic();
    }
