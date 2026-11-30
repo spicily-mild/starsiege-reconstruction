@@ -6009,3 +6009,4 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - dust1 2026-11-30: DustManager part 2 (0x45c1dc-0x45c4ec, 8 functions exact) replaces twin DustManager_45c3a8; names guesses 0.2-0.4
 - dust2 2026-11-30: DustManager emit 0x45bd48 exact (strict SAME-SHAPE) once the header has a 4th unused int argument (retail ret 4); render query
   0x45bf88 still DIFF 57.9% (rc ebp, slot layout)
+- 2026-11-30 cheap item: make_brief.py prints a "Ladder" section (class_history.py per-build size/slots, ladder_lineage.tsv renames); check met on SimGui::HudDlgChat (names HudChat, build 0064). tables/ladder_strings_absent.tsv named in the item does not exist: the section says so.

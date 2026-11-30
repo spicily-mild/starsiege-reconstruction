@@ -9,6 +9,8 @@ A class that starts no class run (it sits inside a merged run `class:A+B+C`, e.g
 START/END default (since 2026-11-20): the class run in tables/class_queue.py's sense, widened to scripts/file_bounds.py's `file, at least`
 range (the constructor is often before the run). The brief's section "File extent" prints that tool's evidence and lists the functions
 up to `may reach` without decompiling them: the range is a lower-bound hint, read the neighbours before deciding the file.
+Section "Ladder" (2026-11-30): class_history.py sizes/slots per build and the tables/ladder_lineage.tsv renames of the class
+(gate: the SimGui::HudDlgChat brief names SimGui::HudChat and build 0064: met); ladder_strings_absent.tsv is not built, the section says so.
 Section "Tribes relatives" (2026-11-23): scripts/tribes_relatives.py (class name and strings in tribes/; gate 90% first, 95% top 3).
 Section "Our sources" (2026-11-25): scripts/sources.py for the class and each base (recon/include first; gate in its docstring).
 Section "Twin code" (2026-11-20): twin-job functions of the range (recon/twins/results.csv, SAME-SHAPE) to copy.
@@ -57,6 +59,13 @@ o = ['# Brief: %s (retail %#x-%#x, %d functions, %d B; %d unstarted)' % (cls, lo
      'Reconstruction rules: CLAUDE.md; method: PROGRESS_LOG tenth session (E1); a partial file needs its data to end dword-aligned.',
      'Names below that are not `verified` are guesses: mark new names as guesses (confidence) in the recon comment.', '', '## RTTI']
 for r in me + subs: o.append('- %s: %s B, bases %s, vtables %s, type descriptor %s' % (r['name'], r['size'], r['bases'], r['vtables'], r['tpid']))
+# 2026-11-30 (cheap list "the class brief prints the ladder"): the class's size/slots per build and its renamed ancestors.
+_lad = [l.rstrip('\n').split('\t') for l in open(ROOT + '/tables/ladder_lineage.tsv')][1:] if os.path.exists(ROOT + '/tables/ladder_lineage.tsv') else []
+_lad = [l for l in _lad if len(l) > 2 and cls in (l[1], l[2])]
+o += ['', '## Ladder (scripts/class_history.py; tables/ladder_lineage.tsv: a renamed ancestor in an older build is where to look when the retail form is stuck)', '```',
+      run('scripts/class_history.py', cls).rstrip()]
+o += ['%s: %s (%s) -> %s (%s)' % (l[0], l[1], l[3], l[2], l[4]) for l in _lad] or ['no row in ladder_lineage.tsv (27 renames, 0064 -> 0147 only)']
+o += ['tables/ladder_strings_absent.tsv: not built (strings naming the class in older builds only are not listed here)', '```']
 _sfn = [cls] + [b.split('@')[0] for r in me for b in r['bases'].split(';') if b]
 _sf = [r for r in csv.DictReader(open(ROOT + '/tables/script_fields_retail.csv', newline='')) if r['class'] in _sfn] if os.path.exists(ROOT + '/tables/script_fields_retail.csv') else []
 if _sf:   # 2026-11-29: retail registers these names by offset (1999 field names: use them, not stand-ins; memory data-cs-field-names)
