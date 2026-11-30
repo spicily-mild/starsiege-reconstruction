@@ -511,11 +511,11 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x41a4dc,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,468,unstarted,,0,,,0
 0x41a6b0,PlayerPacketStreamClient::Net::PacketStreamClient_vfunc_29,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,128,matching,100.0,0,,integration-relink,0
 0x41a730,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,304,matching,100.0,0,,integration-relink,0
-0x41a860,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,276,unstarted,,0,,,0
-0x41a974,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,84,unstarted,,0,,,0
-0x41a9c8,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,100,unstarted,,0,,,0
-0x41aa2c,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,68,unstarted,,0,,,0
-0x41aa70,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,144,unstarted,,0,,,0
+0x41a860,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,276,matching,100.0,0,,integration-relink,0
+0x41a974,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,84,matching,100.0,0,,integration-relink,0
+0x41a9c8,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,100,matching,100.0,0,,integration-relink,0
+0x41aa2c,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,68,matching,100.0,0,,integration-relink,0
+0x41aa70,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,144,matching,100.0,0,,integration-relink,0
 0x41ab00,,class:PlayerPacketStreamClient+PlayerPacketStreamClient::Net,56,matching,100.0,0,,integration-relink,0
 0x41ab38,DummyScopeObject::SimNetObject_vfunc_27,class:DummyScopeObject,1176,unstarted,,0,,,0
 0x41afd0,,class:DummyScopeObject,308,unstarted,,0,,,0

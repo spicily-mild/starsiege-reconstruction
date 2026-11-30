@@ -497,7 +497,8 @@ recon/program/code/playerPacketStream_p1.cpp 419a88
 recon/program/code/playerPacketStream_p2.cpp 419e04
 recon/program/code/playerPacketStream_p3.cpp 41a444
 recon/program/code/playerPacketStream_p4.cpp 41a6b0
-recon/program/code/playerPacketStream_p5.cpp 41ab00 6b7328
+recon/program/code/playerPacketStream_p5.cpp 41ab00
+recon/program/code/playerPacketStream_p6.cpp 41a860 6b7414
 recon/program/code/optionsDelegate_p1.cpp 538474 6e3d50
 recon/program/code/optionsDelegate_p2.cpp 539c88 6e4605
 recon/program/code/optionsDelegate_p3.cpp 53a164

@@ -5920,3 +5920,6 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   0x41922c-0x419840 is two files (second 0x4193d0-0x419840 not worked)
 - teamhost 2026-11-29: team/hostility file 0x4193d0-0x419840: 16 functions, 15 exact, part 1 (14 fn) swapped; part 3 exact but breaks the relink (-176
   B at 0x4199e4); inspectReadTeam 72% (no separate val local)
+- lead 2026-11-30: playerPacketStream_p6 (0x41a860-0x41ab00: findCameras, currentCameraObject, cameraKindOf, setViewFlag, execRecordingScript; literals
+  0x6b7414) swapped: execRecordingScript exact with the index loop (quirk C97); 0x6b7324 is the global `recordOnly` of simCameraOrbit.h (was a file static
+  `gViewFlag` in the draft: placeholder_names.csv); p5's float 0x6b7328 is now an extern (data must follow code order). 1033 files, 62.338%.

@@ -57,7 +57,8 @@ recon/program/code/playerPacketStream_p1.cpp,playerPacketStream_p1.obj,0x419a88,
 recon/program/code/playerPacketStream_p2.cpp,playerPacketStream_p2.obj,0x419e04,0x419e0c,,,1
 recon/program/code/playerPacketStream_p3.cpp,playerPacketStream_p3.obj,0x41a444,0x41a498,,,1
 recon/program/code/playerPacketStream_p4.cpp,playerPacketStream_p4.obj,0x41a6b0,0x41a860,,,1
-recon/program/code/playerPacketStream_p5.cpp,playerPacketStream_p5.obj,0x41ab00,0x41ab38,0x6b7328,0x6b732c,1
+recon/program/code/playerPacketStream_p6.cpp,playerPacketStream_p6.obj,0x41a860,0x41ab00,0x6b7414,0x6b7460,1
+recon/program/code/playerPacketStream_p5.cpp,playerPacketStream_p5.obj,0x41ab00,0x41ab38,,,1
 recon/program/code/helperSet_41b4a8.cpp,helperSet_41b4a8.obj,0x41b4a8,0x41b59c,,,1
 recon/program/code/chatHelpers_41b59c.cpp,chatHelpers_41b59c.obj,0x41b59c,0x41b64c,,,1
 recon/program/code/PlayerManager_p1.cpp,PlayerManager_p1.obj,0x420f90,0x4214d8,,,11
