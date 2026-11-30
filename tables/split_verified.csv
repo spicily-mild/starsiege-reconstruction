@@ -673,6 +673,8 @@ recon/program/code/waitRoomDelegate_p4.cpp,waitRoomDelegate_p4.obj,0x53de1c,0x53
 recon/program/code/waitRoomDelegate_p5.cpp,waitRoomDelegate_p5.obj,0x53e040,0x53e1ec,,,1
 recon/program/code/waitRoomDelegate_p6.cpp,waitRoomDelegate_p6.obj,0x53e3bc,0x53e4fc,,,1
 recon/program/code/helperSet_53f1f8.cpp,helperSet_53f1f8.obj,0x53f1f8,0x53f2ec,,,1
+recon/program/code/spMainDelegate_p2.cpp,spMainDelegate_p2.obj,0x53f520,0x53feb4,0x6e5934,0x6e5d44,2
+recon/program/code/spMainDelegate_p3.cpp,spMainDelegate_p3.obj,0x540758,0x54081c,0x6e5d58,0x6e5dc4,1
 recon/program/code/helperSet_540a00.cpp,helperSet_540a00.obj,0x540a00,0x540af4,,,1
 recon/program/code/helperSet_540c74.cpp,helperSet_540c74.obj,0x540c74,0x540d68,,,1
 recon/program/code/helperSet_54106c.cpp,helperSet_54106c.obj,0x54106c,0x541160,,,1

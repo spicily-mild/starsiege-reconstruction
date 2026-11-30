@@ -2433,3 +2433,19 @@ addr,name,confidence,evidence
 0x4e6e18,SimGui::GuiPhoneList::sort,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
 0x4e6e74,SimGui::GuiPhoneList::onRenderCell,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
 0x4e6fc8,SimGui::GuiPhoneScrollList::onWake,30,exact recon (recon/program/code/simGuiPhoneList.cpp); guess from retail use
+0x53f2ec,SimGui::SPMainDelegate::SPMainDelegate,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53f338,SimGui::SPMainDelegate::onAdd,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53f390,SimGui::SPMainDelegate::preRender,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53f460,SimGui::SPMainDelegate::selectTab,20,"draft, not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use"
+0x53f520,SimGui::startSingleGame,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53f828,SimGui::SPMainDelegate::onMessage,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53fb3c,SimGui::playIntroCinematic,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53fc68,SimGui::SPMainDelegate::onGainDelegation,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53fde8,SimGui::SPMainDelegate::onLoseDelegation,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53fdf4,SimGui::SPMainDelegate::registerMissionName,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53fe7c,SimGui::SPMainDelegate::noteMissionPlanet,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x53feb4,SimGui::SPMainDelegate::tallyPilotVehicles,20,"draft, not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use"
+0x5400a0,SimGui::SPMainDelegate::onNewContentControl,20,"draft, not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use"
+0x540634,SimGui::SPMainDelegate::onDialogPush,20,"draft, not exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use"
+0x540758,SimGui::SPMainDelegate::onDialogPop,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
+0x5407e0,SimGui::SPMainDelegate::leave,30,exact recon (recon/program/code/spMainDelegate.cpp); guess from retail use
