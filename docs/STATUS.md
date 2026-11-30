@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-29, 116th: vehicle_m5g (onRemove, onGroupAdd; mid-dword data 0x6c5c77) swapped, 1041 files, 62.464%; earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
+**State (2026-11-29, 116th: vehicle_m5g (onRemove, onGroupAdd; mid-dword data 0x6c5c77) swapped, 1041 files, 62.464%; R-064 to the lab (server crash, Banshee); earlier: PROGRESS_LOG; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (41 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log.

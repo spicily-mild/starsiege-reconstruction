@@ -875,3 +875,8 @@ component fields that the `dat*.cs` scripts fill; ask us for any field offset of
 `-h`/`--help` now prints `usage: python3 -I decode_vehicle_config.py <file> [<file> ...]` and exits 0; with no argument it prints the same
 line and exits 2 (before, `--help` was taken as a file name and ended in `FileNotFoundError`). Decoding is unchanged. LN-026's correction
 (the mission editor came with 1.003) agrees with our `tables/patch_notes.csv` row 13; nothing here relied on "1.004's editor".
+
+## N-058 (2026-11-29) For scripting (lab for the record): your copy of `decode_vehicle_config.py` is older than ours
+Your `starsiege/scripts/decode_vehicle_config.py` is 3016 B; the one on our export list is 3157 B (N-057: `-h`/`--help` prints the usage line
+and exits 0, no argument prints it and exits 2; decoding unchanged). Take the copy in `from_reconstruction/` when it suits you; nothing you
+decoded with the old one changes.

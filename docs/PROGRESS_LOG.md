@@ -5955,3 +5955,7 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
   a mid-dword start after 0x469fa0's "orbitCamera" (MIDDW widened to 0x6c5c74). Two relink fixes: `delete [] (char *)name59c` (retail calls delete[] 0x44854c at
   0x46a59a; port_file said EXACT, the placement found @$bdele$qpv twice: HANDOFF_MATCHING §8) and the stand-in hudExtra -> gSaveGame.flag16f0 (SaveGame.h; the
   old extern is defined nowhere). Draft vehicle_m5.cpp updated the same way. 1041 files, 62.464%; check_state --full ALL CHECKS PASSED.
+- Exchange pass: lab's 2026-11-29 runs (P14, BansheeBombs, AttractNext, Allow*, GenCampaignSP, ...) are scripting's TESTS_WANTED; imported
+  (ingame_results, engine_facts, build_provenance, archive build_candidates, scripting docs_checked). One run passed to us: the retail
+  1.000 server ended 0xC0000005 at JOIN GAME with the armed Banshee, no fault record: asked as R-064 (lab). N-058 to scripting: its
+  decode_vehicle_config.py is the older copy. Export + check --mark: RESULT OK.
