@@ -2457,3 +2457,28 @@ addr,name,confidence,evidence
 0x49a1e4,WeaponEffectList::init,30,exact recon (recon/program/code/Weapon_p25.cpp); guess from retail use
 0x49a618,WeaponEffectList::remove,30,exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use
 0x49a670,WeaponEffectList::~WeaponEffectList,30,exact recon (recon/program/code/Weapon_p26.cpp); guess from retail use
+0x405174,SimCameraOrbit::onSimActionEvent,30,exact recon (recon/program/code/simCameraOrbit_p9.cpp); guess from retail use
+0x4e4a64,SimGui::compareServers,30,exact recon (recon/program/code/simGuiServerList_p3.cpp); guess from retail use
+0x4e4e9c,SimGui::GuiServerList::GuiServerList,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e4f70,SimGui::GuiServerList::onAdd,20,"draft, not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use"
+0x4e56f4,SimGui::GuiServerList::onCellSelect,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e5734,SimGui::GuiServerList::setSelectedRow,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e57b8,SimGui::GuiServerList::findSelectedAddress,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e583c,SimGui::GuiServerList::addAddress,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e5974,SimGui::GuiServerList::addServer,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e5c68,SimGui::GuiServerList::removeAddress,20,"draft, not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use"
+0x4e5d3c,SimGui::GuiServerList::clear,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e5da0,SimGui::GuiServerList::sort,30,exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use
+0x4e5dfc,SimGui::GuiServerList::onRenderCell,20,"draft, not exact recon (recon/program/code/simGuiServerList.cpp); guess from retail use"
+0x4f27cc,SimGui::GuiStatusDisp::GuiStatusDisp,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2838,SimGui::GuiStatusDisp::onAdd,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f285c,SimGui::GuiStatusDisp::onRemove,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2878,SimGui::GuiStatusDisp::setIntValue,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f289c,SimGui::GuiStatusDisp::setValue,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2920,SimGui::GuiStatusDisp::setLabel,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2994,SimGui::GuiStatusDisp::formatTenths,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f29e0,SimGui::GuiStatusDisp::onRender,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2cb8,SimGui::GuiStatusDisp::inspectRead,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2d44,SimGui::GuiStatusDisp::inspectWrite,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2ddc,SimGui::GuiStatusDisp::read,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use
+0x4f2e6c,SimGui::GuiStatusDisp::write,30,exact recon (recon/program/code/guiStatusDisp.cpp); guess from retail use

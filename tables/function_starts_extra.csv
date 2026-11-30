@@ -2512,3 +2512,5 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
+0x4f2ddc,recon_reported,0.8,"GuiStatusDisp::read (slot 0), between inspectWrite 0x4f2d44 and write 0x4f2e6c; port_file table lacked the start"
+0x4f2e6c,recon_reported,0.8,"GuiStatusDisp::write (slot 1), 164 B, calls SimpleText::write 0x5c0f1c"

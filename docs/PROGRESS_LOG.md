@@ -6026,3 +6026,12 @@ Not changed: the guard hook (it rightly refused a header edit while the check ra
 - weapbtail 2026-11-30: Weapon file B tail: p24 (WeaponArrayMountEvent persist, 4 functions), p25 (setEffectList, WeaponEffectList::init), p26
   (remove, destructor) exact and preflight PASS; update 0x49a310 functional (Weapon_p27.cpp); header request for WeaponEffectList fields (applied to Weapon.h by the lead, 123rd; the temporary
   Weapon_wb.h).
+- statusdisp 2026-11-30: GuiStatusDisp whole file 0x4f27cc-0x4f2f58 exact (12 functions + thunks) and swapped; twin J11B4f2838 (onAdd) superseded;
+  read must precede write in the file
+- lead cuts 2026-11-30 (blockers.csv rows that waited only on a cut; each `swap_preflight.py` PASS first): simGuiServerList_p3 (compareServers public, 1,078 B)
+  + _p4 (clear, sort, 189 B): the sort globals were `gSortKey`/`gSortInc` in both ServerList and PhoneList (0x6d82d0); an extern of that name bound to
+  PhoneList's public, so the ServerList parts name them gServerSortKey/gServerSortInc (names GUESS 0.3; retail 0x6d7ff0/0x6d7ff4).
+  simGuiFireChainController_p3 (onAdd 360 B) and herc_p2i (0x4a2f4c, 1,032 B) went in through the mid-dword _DATA device (rows predated it).
+  Failed and parked: simCameraOrbit_p9 (0x404fd0-0x4053d4: 456 B of communals before 0x404dec, trap 18); esCSDelegate_p4/_p5 (0x45e444, 0x45e8e0,
+  1,829 B exact: with them in, the library objects p_scane/p_rastdc get zeroed data at 0x7049b8/0x70dba0, the symptom of dustManager_p1c; cause open).
+  check_state --full: ALL CHECKS PASSED, 1061 files, 63.157%.

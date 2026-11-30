@@ -332,7 +332,6 @@ recon/program/code/dustManager_p2.cpp 45c1dc
 # superseded by glidesfc_p1: recon/twins/int/code/Surface_g_626e3c.cpp 626e3c
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp 44fb18
 recon/twins/int/code/CMDConsole_g_49a5f0.cpp 49a5f0
-recon/twins/int/code/J11B4f2838_4f2838.cpp 4f2838
 recon/program/code/SaveGame_p1.cpp 553718
 recon/program/code/SaveGame_p2.cpp 554bc4
 # retired 2026-11-24 (back-port b2): twin nextPow2_62bc50.cpp 62bc50 is getNextPow2 of gOGLTx.cpp (WHOLE)
@@ -424,6 +423,7 @@ recon/program/code/herc_p2g.cpp 4a47f8
 recon/program/code/herc_p2h.cpp 4a4a58 6c7c78
 recon/program/code/herc_p2d.cpp 4a2e60
 recon/program/code/herc_p2d2.cpp 4a3354
+recon/program/code/herc_p2i.cpp 4a2f4c 6c7c32
 recon/program/code/tank_p2g.cpp 430df4
 recon/program/code/staticShape_p1a.cpp 450408
 recon/program/code/staticShape_p1h.cpp 4504cc 6ba28f
@@ -488,6 +488,8 @@ recon/program/code/tank_p1g.cpp 42f510
 recon/program/code/ssTimerSet.cpp 461748
 recon/program/code/esDamage_p1.cpp 462268 6c4f74
 recon/program/code/esCSDelegate_p3.cpp 460350
+# parked (preflight PASS, but with p4+p5 in the relink p_scane/p_rastdc library data 0x7049b8/0x70dba0 is zeroed (same symptom as dustManager_p1c); cause open, 2026-11-30): recon/program/code/esCSDelegate_p4.cpp 45e444 6c3e66
+# parked (with p4: see p4 (p_scane/p_rastdc data zeroed; not tested alone), 2026-11-30): recon/program/code/esCSDelegate_p5.cpp 45e8e0 6c40b5
 recon/program/code/staticInterior.cpp 457854 6ba62c
 recon/program/code/oneShotScoper_p2.cpp 458a48
 recon/program/code/oneShotScoper_p1.cpp 4588f0
@@ -549,6 +551,7 @@ recon/program/code/waitRoomDelegate_p4.cpp 53de1c
 recon/program/code/simCameraOrbit_p1.cpp 404968
 recon/program/code/simCameraOrbit_p8.cpp 404cc0 6b507c
 recon/program/code/simCameraOrbit_p2.cpp 405090
+# parked (relink FAILED 2026-11-30: its object lays out 456 B of communals before 0x404dec, trap 18; find_pins.py simCameraOrbit_p8 first; replaces p2 when it works): recon/program/code/simCameraOrbit_p9.cpp 404fd0 6b508d
 recon/program/code/simCameraOrbit_p3.cpp 4053d4
 recon/program/code/simCameraOrbit_p4.cpp 4055c8
 recon/program/code/simCameraOrbit_p5.cpp 4064c0
@@ -1068,8 +1071,11 @@ recon/program/code/teamHost_p3.cpp 41977c 6b730c
 recon/program/code/simGuiHudDlgObjectives.cpp 529684 6dfc88
 recon/program/code/simGuiServerList_p1.cpp 4e56f4
 recon/program/code/simGuiServerList_p2.cpp 4e650c
+recon/program/code/simGuiServerList_p3.cpp 4e4a64
+recon/program/code/simGuiServerList_p4.cpp 4e5d3c
 recon/program/code/simGuiFireChainController_p1.cpp 4fc5bc
 recon/program/code/simGuiFireChainController_p2.cpp 4fcc24
+recon/program/code/simGuiFireChainController_p3.cpp 4fc454 6da687
 recon/program/code/simGuiAddrList_p1.cpp 4e3b9c
 recon/program/code/simGuiAddrList_p2.cpp 4e3fa8
 recon/program/code/simGuiAddrList_p3.cpp 4e4114
@@ -1078,3 +1084,4 @@ recon/program/code/simGuiPhoneList_p1.cpp 4e6678
 recon/program/code/simGuiPhoneList_p2.cpp 4e6dbc 6d82d0
 recon/program/code/spMainDelegate_p2.cpp 53f520 6e5935   # spmain2 2026-11-30 (lead): 7 functions 0x53f520-0x53feb4 (startSingleGame..noteMissionPlanet); callees renamed to the swapped files' names (hudSetMode, clearObject3, sub_419414; 0x53fb3c playIntroCinematic in debrief/saveLoad)
 recon/program/code/spMainDelegate_p3.cpp 540758 6e5d58
+recon/program/code/guiStatusDisp.cpp 4f27cc 6d944c
