@@ -1,0 +1,60 @@
+@@ old
+            timeoutSeq++;
+            SimManager *mgr = manager;
+            int seq = timeoutSeq;
+            float when = 60.0f * timeout + mgr->getCurrentTime();
+            RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when);
+            mgr->postEvent(ev, false);
+@@ one_expr
+            timeoutSeq++;
+            manager->postEvent(new RecordingTimeoutEvent(timeoutSeq, 60.0f * timeout + manager->getCurrentTime()), false);
+@@ one_expr_preinc
+            manager->postEvent(new RecordingTimeoutEvent(++timeoutSeq, 60.0f * timeout + manager->getCurrentTime()), false);
+@@ one_expr_int
+            timeoutSeq++;
+            manager->postEvent(new RecordingTimeoutEvent(int(timeoutSeq), 60.0f * timeout + manager->getCurrentTime()), false);
+@@ mgr_local_expr
+            timeoutSeq++;
+            SimManager *mgr = manager;
+            mgr->postEvent(new RecordingTimeoutEvent(timeoutSeq, 60.0f * timeout + mgr->getCurrentTime()), false);
+@@ locals_new_inline
+            timeoutSeq++;
+            SimManager *mgr = manager;
+            int seq = timeoutSeq;
+            float when = 60.0f * timeout + mgr->getCurrentTime();
+            mgr->postEvent(new RecordingTimeoutEvent(seq, when), false);
+@@ old
+            timeoutSeq++;
+            SimManager *mgr = manager;
+            int seq = timeoutSeq;
+            float when = 60.0f * timeout + mgr->getCurrentTime();
+            RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when);
+            mgr->postEvent(ev, false);
+@@ inline_post
+            timeoutSeq++;
+            postTimeout(manager, timeoutSeq, 60.0f * timeout + manager->getCurrentTime());
+@@ inline_post_mgrfirst
+            timeoutSeq++;
+            postTimeout2(manager, timeoutSeq, timeout);
+@@ volatile_like_addr
+            timeoutSeq++;
+            SimManager *mgr = manager;
+            int seq = timeoutSeq;
+            SimTime when = 60.0f * timeout + mgr->getCurrentTime();
+            RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when);
+            mgr->postEvent(ev, false);
+@@ simobj_mgr
+            timeoutSeq++;
+            SimObject *mgr = manager;
+            int seq = timeoutSeq;
+            float when = 60.0f * timeout + manager->getCurrentTime();
+            RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when);
+            mgr->postEvent(ev, false);
+@@ old
+// 0x41a4dc (ESCSDelegate::addStreamClients calls it as sub_41a4dc): writes the header of a recording and posts the timeout event
+@@ inline_post
+static inline void postTimeout(SimManager *mgr, int seq, float when) { mgr->postEvent(new RecordingTimeoutEvent(seq, when), false); }
+// 0x41a4dc (ESCSDelegate::addStreamClients calls it as sub_41a4dc): writes the header of a recording and posts the timeout event
+@@ inline_post_mgrfirst
+static inline void postTimeout2(SimManager *mgr, int seq, float timeout) { float when = 60.0f * timeout + mgr->getCurrentTime(); RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when); mgr->postEvent(ev, false); }
+// 0x41a4dc (ESCSDelegate::addStreamClients calls it as sub_41a4dc): writes the header of a recording and posts the timeout event

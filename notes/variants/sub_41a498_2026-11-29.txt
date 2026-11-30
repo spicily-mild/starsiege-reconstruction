@@ -1,0 +1,242 @@
+@@ old
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ inline_helper
+static inline int kindOfVeh(PlayerPacketStreamClient *c, Vehicle *v) { return c->cameraKindOf(v); }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = kindOfVeh(client, v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ direct_v
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ inline_obj_param
+static inline int kindOfObj(PlayerPacketStreamClient *c, SimObject *o) { return c->cameraKindOf(o); }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = kindOfObj(client, v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ write_char_param
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = (unsigned char)kind;
+   s->write(1, &k);
+   return s;
+}
+@@ old
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ local_veh
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   Vehicle *veh = v;
+   int kind = client->cameraKindOf(veh);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ register_v
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   register Vehicle *veh = v;
+   int kind = client->cameraKindOf(veh);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ cast_simobj
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf((SimObject *)v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ kind_first
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   int kind = ((PlayerPacketStreamClient *)host)->cameraKindOf(v);
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ nested_if
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (kind)
+   {
+      StreamIO *s = client->getOwner()->getRecorderStream(client);
+      unsigned char k = kind;
+      s->write(1, &k);
+      return s;
+   }
+   return 0;
+}
+@@ uchar_kind
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   unsigned char kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   s->write(1, &kind);
+   return s;
+}
+@@ k_from_call
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind;
+   if ((kind = client->cameraKindOf(v)) == 0)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ old
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   SimObject *obj = v;
+   int kind = client->cameraKindOf(obj);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ asobj_inline
+static inline SimObject *asObj(Vehicle *v) { return v; }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(asObj(v));
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ host_inline
+static inline PlayerPacketStreamClient *psc(RecordHost *h) { return (PlayerPacketStreamClient *)h; }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = psc(host);
+   int kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ kind_inline_ref
+static inline int kindOf(PlayerPacketStreamClient &c, Vehicle *v) { return c.cameraKindOf(v); }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = kindOf(*client, v);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ kind_inline_v_first
+static inline int kindOf(Vehicle *v, PlayerPacketStreamClient *c) { return c->cameraKindOf(v); }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = kindOf(v, client);
+   if (!kind)
+      return 0;
+   StreamIO *s = client->getOwner()->getRecorderStream(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}
+@@ getstream_inline
+static inline StreamIO *streamOf(PlayerPacketStreamClient *c) { return c->getOwner()->getRecorderStream(c); }
+StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
+{
+   PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
+   int kind = client->cameraKindOf(v);
+   if (!kind)
+      return 0;
+   StreamIO *s = streamOf(client);
+   unsigned char k = kind;
+   s->write(1, &k);
+   return s;
+}

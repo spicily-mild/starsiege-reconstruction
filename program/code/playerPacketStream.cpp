@@ -23,14 +23,14 @@
 // Update (lead, 2026-11-30): onDeleteNotify (inline isPlayback()), onRemove (inline ChatScheduler::find), onAdd (SimPreLoadManager::get and one
 // local for the old and the new preload manager), processRecorderStream (float start, length declared before the recordStart store) are EXACT
 // and swapped as p1b, p2b, p2c with processEvent and onSimTimerEvent. Still DIFF: onTimeEvent 0x41a014 (five more spellings, none moved it),
-// sub_41a498, beginRecording, buildScopeAndCameraInfo. The lesson: a register copy of a member before a call is an inline's parameter.
+// sub_41a498, buildScopeAndCameraInfo (beginRecording swapped as p3b, 2026-11-29). The lesson: a register copy of a member before a call is an inline's parameter.
 // Status (ppsc, 2026-11-22): EXACT writePacket, readPacket, notifyPlaybackOver, recordChat, notifyRecordOver, setCamera, findCameras, currentCameraObject, cameraKindOf, setViewFlag,
 // cacheTickSeconds (11 functions); functional (funcdiff -S identical after normalisation) processEvent, onSimTimerEvent; DIFF (stop rule: two rounds of variants, one permuter run):
 //   [onDeleteNotify 0x419cf8 EXACT since 2026-11-30 through the inline isPlayback(); swapped as playerPacketStream_p1b.cpp]
 //   onRemove 0x419e0c (-S 99.4%) and onAdd 0x419f00 (98.1%): retail loads `manager` into a callee-saved register (esi/edi) for the first findObject call and reloads it later
 //   (the same recurring difference as vehicle_m5; getManager(), a local, `register`, a cast did not move it), onTimeEvent 0x41a014 (94.9%: retail keeps `this` in ecx, ours in ebx),
-//   processRecorderStream 0x41a0c8 (98.3%: instruction order of the two read(4,..) set-ups and the ChatScheduler manager copy), sub_41a498 0x41a498 (93.3%: retail copies the
-//   object parameter to esi at entry), beginRecording 0x41a4dc (94.2%: the event posting keeps the manager in a stack slot where ours uses a register), execRecordingScript 0x41aa70
+//   processRecorderStream 0x41a0c8 (98.3%: instruction order of the two read(4,..) set-ups and the ChatScheduler manager copy), sub_41a498 0x41a498 (96.6% since 2026-11-29: retail copies the
+//   object parameter to esi at entry), [beginRecording 0x41a4dc identical since 2026-11-29: the manager as a `SimObject *` local; swapped as playerPacketStream_p3b.cpp], execRecordingScript 0x41aa70
 //   (97.4%: one instruction: retail `lea eax,[esp+ebx]` for &path[n], ours `mov eax,esp / add eax,ebx`; blocks the part 0x41a860-0x41ab38, whose literals end mid-dword without it),
 //   buildScopeAndCameraInfo 0x41ab38 (61%: retail's body keeps `this` and `camInfo` in stack slots, no common subexpressions; ours optimises; the retail code is -O2 output of source
 //   that makes the optimiser give up (many inline temporaries); not found).
@@ -426,11 +426,14 @@ void PlayerPacketStreamClient::recordChat(ChatEvent *event)
 }
 
 // 0x41a498 (the Vehicle/Tank/Herc recorded-controls writers call it): see the declaration above
+// 2026-11-29 (round 2): v passed straight through (was a `SimObject *obj = v` local: 93.3%) gives 62 B, -S 96.6%; the one
+// difference left: retail copies v to esi at entry (`mov esi,edx` / `mov edx,esi`) and reuses esi for kind. Not moved by a
+// Vehicle/register local, a cast, a static inline taking v, client or both (v first or second, by pointer or reference), nested if,
+// an unsigned char kind, assignment in the test (stop rule; tables/blockers.csv).
 StreamIO *sub_41a498(RecordHost *host, Vehicle *v)
 {
    PlayerPacketStreamClient *client = (PlayerPacketStreamClient *)host;
-   SimObject *obj = v;
-   int kind = client->cameraKindOf(obj);
+   int kind = client->cameraKindOf(v);
    if (!kind)
       return 0;
    StreamIO *s = client->getOwner()->getRecorderStream(client);
@@ -467,9 +470,11 @@ void PlayerPacketStreamClient::beginRecording()
          if (timeout != 0.0f)
          {
             timeoutSeq++;
-            SimManager *mgr = manager;
+            // 2026-11-29: the manager as a SimObject * local (postEvent is SimObject's virtual) keeps it in a stack slot as retail does and
+            // makes the function identical after normalisation (a SimManager * local took ebp: 94.2%); the time is read through manager
+            SimObject *mgr = manager;
             int seq = timeoutSeq;
-            float when = 60.0f * timeout + mgr->getCurrentTime();
+            float when = 60.0f * timeout + manager->getCurrentTime();
             RecordingTimeoutEvent *ev = new RecordingTimeoutEvent(seq, when);
             mgr->postEvent(ev, false);
          }

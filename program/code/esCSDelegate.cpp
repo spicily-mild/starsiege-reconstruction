@@ -123,13 +123,8 @@ public:
    char pad[0x84 - 0x4c];
    float time;
 };
-class PlayerPSC : public SimObject       // the player's packet stream client (RTTI PlayerPacketStreamClient 144 B)
-{
-public:
-   char pad[0x90 - 0x4c];                // RTTI PlayerPacketStreamClient: 144 B
-   PlayerPSC(bool isLocal);              // 0x4199e4
-   void sub_41a4dc();                    // 0x41a4dc
-};
+#include "playerPacketStream_p.h"   // PlayerPacketStreamClient (2026-11-29: was the stand-in `class PlayerPSC` with PlayerPSC(bool) 0x4199e4 and sub_41a4dc 0x41a4dc;
+                                    // beginRecording 0x41a4dc is swapped as playerPacketStream_p3b; tables/placeholder_names.csv)
 extern void sub_4022d4();                // 0x4022d4 (called after the loading screen is set; GUESS 0.1)
 
 // ---- the banned-address list (retail 0x71eee8, a global Vector of {address, expiry time}; its static constructor is 0x460630)
@@ -278,11 +273,11 @@ void ESCSDelegate::onConnectionRequested(DNet::VC *vc, BYTE *data, int datalen)
 void ESCSDelegate::addStreamClients(Net::PacketStream *ps)
 {
    Parent::addStreamClients(ps);
-   PlayerPSC *psc = new PlayerPSC(SimGame::get()->getManager(SimGame::SERVER) == manager);
+   PlayerPacketStreamClient *psc = new PlayerPacketStreamClient(SimGame::get()->getManager(SimGame::SERVER) == manager);
    manager->registerObject(psc);
    ps->addObject(psc);
    ps->assignName(psc, "PlayerPSC");
-   psc->sub_41a4dc();
+   psc->beginRecording();
    Net::GhostManager *gm = new Net::GhostManager(true);
    manager->addObject(gm);
    ps->addObject(gm);
