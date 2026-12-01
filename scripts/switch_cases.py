@@ -9,6 +9,7 @@ usage (repo root): .venv/bin/python -I scripts/switch_cases.py OBJ SYMBOL-SUBSTR
   --frame  mask [ebp +- N] too: the shape of each case with the frame layout aside (a big switch's locals line up only when every case
            exists; without --frame one frame difference makes every case DIFF)
   --regs   mask the general registers too (ebp/esp kept): with --frame, a case that reads EXACT differs in register choice and frame only
+  --case V  print the differing hunks of the case with value V (normalised; retail left, ours right; first 12 hunks; 2026-11-30)
   --names PLUGIN  case value -> console command name from tables/command_handlers_retail.csv (plugin column, e.g. HercPlugin)
 Each table, its `cmp reg, N` and a bias (`sub/add/dec/lea` just before) give case value -> address; a case's body runs from its address to the
 next distinct case address of the same function (the last one: to the table or the function end). Both bodies are disassembled and
@@ -111,7 +112,9 @@ def main(a):
     if show_all: a.remove('--all')
     if '--frame' in a: a.remove('--frame'); FRAME = True
     if '--regs' in a: a.remove('--regs'); REGS = True
-    plugin = None
+    plugin = None; one = None
+    if '--case' in a:
+        k = a.index('--case'); one = int(a[k + 1], 0); del a[k:k + 2]
     if '--names' in a:
         k = a.index('--names'); plugin = a[k + 1]; del a[k:k + 2]
     if len(a) != 3: sys.exit(__doc__)
@@ -169,6 +172,18 @@ def main(a):
         rs, cs = rfin - rbeg, cfin - cbeg
         verdict = 'EXACT' if rn == cn and rs == cs else ('SIZE=' if rs == cs else 'DIFF')
         rows.append((vals, rs, cs, verdict, share))
+        if one in vals:                                                  # --case V: the differing hunks, retail left, ours right
+            print('case %s: retail %#x-%#x, ours +%#x-+%#x' % (vals, rbeg, rfin, cbeg, cfin))
+            ri_, ci_ = [i for i in ri if i.address < rfin], [i for i in ci if i.address < cfin]
+            shown = 0
+            for tag, i1, i2, j1, j2 in sm.get_opcodes():
+                if tag == 'equal': continue
+                print('-- %s retail %#x / ours +%#x' % (tag, ri_[i1].address if i1 < len(ri_) else rfin, ci_[j1].address if j1 < len(ci_) else cfin))
+                for k in range(max(i2 - i1, j2 - j1)):
+                    l = rn[i1 + k] if i1 + k < i2 else ''; r = cn[j1 + k] if j1 + k < j2 else ''
+                    print('   %-38s | %s' % (str(l)[:38], str(r)[:38]))
+                shown += 1
+                if shown >= 12: print('   (first 12 hunks)'); break
         tot[0] += rs; tot[1] += rs if verdict == 'EXACT' else 0; tot[2] += 1 if verdict == 'EXACT' else 0; tot[3] += 1
     print('%-14s %-22s %6s %6s  %-7s %s' % ('values', 'command', 'retail', 'ours', 'verdict', 'equal instr'))
     for vals, rs, cs, v, sh in rows:
