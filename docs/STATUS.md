@@ -7,14 +7,14 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1074 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 21:46, 1075 swapped files): PASS, identical outside .reloc
-- from source: 1075 files: 1762575 B = 63.53% of game code, 243099 B = 58.04% of game data from source
+- last relink (2026-11-30 22:03, 1075 swapped files): FAIL: VERDICT: file sizes equal; 51605 bytes differ outside the documented uninitialised set (mask 541 bytes), 4 of them outside .reloc; relocation entries:
+- from source: 1075 files: 1762651 B = 63.53% of game code, 243099 B = 58.04% of game data from source
 - status table: functions: functional 69, lib 701, matching 11237, unstarted 4042
 - status table: BYTES matching: 1763848 of 2774280 reconstructable (63.579%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 39667 B; twins (same shape) 23 functions, 1340 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 169, same order as retail: 24
+- reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 on.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.

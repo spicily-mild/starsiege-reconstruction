@@ -953,3 +953,7 @@ it now prints how each function was found and which were not.
   raw-address names like `m4faec8`); runs over our private tree, so its output stays here; the method is yours to copy.
 - `commit_both.py`: checks the STATUS size first and prints the bytes to trim. `record_run.py`: warns when a report's `exact_swapped`
   has no new swaps line in its range.
+- Addendum the same day: `switch_cases.py` round 2: a negative bias (`add edx, -8`, HercPlugin) was read as 0, so values and names were off
+  by 8 in the first output (if you used it: rerun); jumps out of a case read `OUT`; new `--regs`. `commit_both.py --main-only` (ours).
+  HercPlugin's 47 ids in `command_handlers_retail.csv` equal the retail init's addCommand calls; the switch has bodies for ids 8-59, and
+  id 53 (838 B) has no registered command in 1.000.

@@ -8,6 +8,7 @@ usage (repo root): .venv/bin/python -I scripts/switch_cases.py OBJ SYMBOL-SUBSTR
   --all    print every case (default: the cases that differ, then a summary)
   --frame  mask [ebp +- N] too: the shape of each case with the frame layout aside (a big switch's locals line up only when every case
            exists; without --frame one frame difference makes every case DIFF)
+  --regs   mask the general registers too (ebp/esp kept): with --frame, a case that reads EXACT differs in register choice and frame only
   --names PLUGIN  case value -> console command name from tables/command_handlers_retail.csv (plugin column, e.g. HercPlugin)
 Each table, its `cmp reg, N` and a bias (`sub/add/dec/lea` just before) give case value -> address; a case's body runs from its address to the
 next distinct case address of the same function (the last one: to the table or the function end). Both bodies are disassembled and
@@ -15,6 +16,8 @@ compared instruction by instruction with every address masked (compiled: fixup s
 branch targets: relative to the case start, so a case that is equal but sits elsewhere reads equal). Per case: retail size, our size,
 EXACT / SIZE= (same size, other instructions) / DIFF, and the share of equal instructions (difflib, of retail's count).
 Why: HercPlugin consoleCallback 0x4a5268 had two runs at 24.2% (port_file.py) with no per-case view; DatPlugin and ESBasePlugin wait with it.
+Jumps that leave the case body read `OUT` (2026-11-30, round 2 of the HercPlugin use: the jump to the shared exit had a different offset
+in every case of a function of another size, so no case could read EXACT there).
 Limits: one-level tables only (a byte index table before the dword table, or a compare tree, is reported and stops the tool); a case shared by
 several values is one body (values listed together); fall-through between cases counts in the earlier case.
 
@@ -22,8 +25,15 @@ GATE (2026-11-30, 130th; known truth: GFXPlugin::consoleCallback 0x599a14, swapp
 disassembled from the function start ran through the inline table: desynced); round 2 disassembles each case from its own start: 20 of 20
 EXACT, 3848 of 3848 B; the object with one immediate of case 9 changed in memory: case 9 the only non-EXACT row (SIZE=, 97.7%). Gate met.
 First use: HercPlugin 0x4a5268 (work/hercplugin3/hercPlugin_p3.obj): 52-entry tables pair, 44 distinct bodies, 0 EXACT; --frame: 0 EXACT
-still, same size 6 (13, 32, 33/34 at 89-90%), cases 15/16 retail 1780/1437 B against ours 761/761. --names reads the plugin's ids from
-tables/command_handlers_retail.csv as they are (not checked against the HercPlugin registration order).
+still, same size 6 (21, 40, 41/42 at 89-90%), cases 23 setTurretOwner / 24 setHercOwner retail 1780/1437 B against ours 761/761 (values
+after the bias fix below). --names reads the plugin's ids from
+tables/command_handlers_retail.csv as they are; checked for HercPlugin (2026-11-30): its 47 ids equal the swapped init's 47 addCommand calls
+(hercPlugin_p1.cpp). Retail has bodies for values 0, 1, 2, 6, 11, 12, 13, 47 that init registers under no name (commands not registered
+in 1.000, or reached another way); ids 52-59 (6 commands) lie outside the 52-entry table: handled before the jmp.
+WRONG, corrected the same day: retail biases the id (`add edx, -8`) and round 1 read no negative bias, so every HercPlugin value and name
+above was off by 8. --regs (2026-11-30, round 2 of the tool, its last): GFXPlugin 20 of 20 EXACT with --frame --regs (no false difference);
+HercPlugin with OUT + --frame --regs: EXACT 3 of 44 (21 setShapeVisibility, 40 combatCamera, 41/42 targetPrimaryCamera; 911 B: register
+choice and frame only), the other 41 differ in code (case 17 orderSquadMate lacks retail's argc check + usage printf). With the fix: values 8-59, every registered id has its case; GFXPlugin (bias 0) unchanged, 20 of 20 EXACT.
 """
 import bisect, csv, difflib, os, re, struct, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +46,7 @@ except ImportError:
 import calibrate as c
 
 MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+REGS = False       # --regs: register names masked too (register choice aside)
 FRAME = False      # --frame: [ebp +- N] masked too (frame layout aside: the case's shape only)
 JT = re.compile(r'dword ptr \[(e\w\w)\*4 \+ (0x[0-9a-f]+|\d+)\]')
 
@@ -55,9 +66,11 @@ def find_switch(ins, rd32):
                 n = int(p.op_str.split(',')[1], 0) + 1
             elif n is not None and p.op_str.startswith(reg + ','):
                 v = p.op_str.split(',')[1].strip()
-                if p.mnemonic == 'sub' and re.match(r'^(0x[0-9a-f]+|\d+)$', v): bias = int(v, 0)
-                elif p.mnemonic == 'add' and re.match(r'^(0x[0-9a-f]+|\d+)$', v): bias = (-int(v, 0)) & 0xffffffff
-                if bias > 0x7fffffff: bias -= 1 << 32
+                if re.match(r'^-?(0x[0-9a-f]+|\d+)$', v):       # capstone prints `add edx, -8` (HercPlugin): the sign was missed in round 1
+                    k = int(v, 0) & 0xffffffff
+                    if k > 0x7fffffff: k -= 1 << 32
+                    if p.mnemonic == 'sub': bias = k
+                    elif p.mnemonic == 'add': bias = -k
                 break
             elif n is not None and p.mnemonic == 'dec' and p.op_str == reg: bias = 1; break
             elif n is not None and p.mnemonic == 'movzx' and 'byte ptr' in p.op_str:
@@ -67,7 +80,7 @@ def find_switch(ins, rd32):
     sys.exit('no `jmp dword ptr [reg*4 + table]` in the function')
 
 
-def norm(ins, base, masked):
+def norm(ins, base, masked, fin=None):
     """-> list of normalized instruction strings for a case body starting at base."""
     out = []
     for i in ins:
@@ -75,9 +88,11 @@ def norm(ins, base, masked):
         if i.mnemonic.startswith('j') or i.mnemonic in ('call', 'loop'):
             if re.match(r'^0x[0-9a-f]+$', op):
                 t = int(op, 16); br = True
-                op = ('L%+d' % (t - base)) if i.mnemonic != 'call' else 'CALL'
+                op = 'CALL' if i.mnemonic == 'call' else ('OUT' if fin is not None and not base <= t < fin else 'L%+d' % (t - base))
+                # OUT: a jump out of the case body (the shared exit, another case): its offset depends on the whole function's size
         if masked(i) and not br:
             op = re.sub(r'(?<![*\w])(0x[0-9a-f]+|\d+)\b', 'A', op)     # every number of a relocated instruction (an extern's is 0 in the object)
+        if REGS: op = re.sub(r'\b(e[abcd]x|e[sd]i|[abcd][lhx]|[sd]il?)\b', 'R', op)
         if FRAME: op = re.sub(r'\[ebp ([-+]) (0x[0-9a-f]+|\d+)\]', r'[ebp \1 F]', op)
         out.append(i.mnemonic + ' ' + op)
     return out
@@ -91,10 +106,11 @@ def bodies(cases, tab, start, end):
 
 
 def main(a):
-    global FRAME
+    global FRAME, REGS
     show_all = '--all' in a
     if show_all: a.remove('--all')
     if '--frame' in a: a.remove('--frame'); FRAME = True
+    if '--regs' in a: a.remove('--regs'); REGS = True
     plugin = None
     if '--names' in a:
         k = a.index('--names'); plugin = a[k + 1]; del a[k:k + 2]
@@ -146,7 +162,7 @@ def main(a):
             rows.append((vals, rfin - rbeg, 0, 'MISSING', 0.0)); tot[0] += rfin - rbeg; continue
         cbeg, cfin = cbod[ca]
         ci = list(MD.disasm(seg[cbeg:cfin], cbeg))
-        rn, cn = norm(ri, rbeg, rmask), norm(ci, cbeg, cmask)
+        rn, cn = norm(ri, rbeg, rmask, rfin), norm(ci, cbeg, cmask, cfin)
         sm = difflib.SequenceMatcher(None, rn, cn, autojunk=False)
         eq = sum(b.size for b in sm.get_matching_blocks())
         share = eq / len(rn) if rn else 1.0
