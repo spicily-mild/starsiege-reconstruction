@@ -1,0 +1,5 @@
+start _SimGui_TrainingDelegate_fillList_qqrv_0x54a7bc: exact False, same size True, -S 98.6%, raw 92.8%
+round 1: 26 candidates
+round 2: 70 candidates
+round 3: 63 candidates
+best: (none) -> exact False same size True -S 98.6 raw 92.8 (start -S 98.6 raw 92.8); body in -

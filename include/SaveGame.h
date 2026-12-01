@@ -246,6 +246,7 @@ struct DatRegistry
    Vector<DatEntry> lists[6];
    void deleteList(int i);               // 0x551aac
    void forgetList(int i);               // 0x551b0c
+   void deleteAll();                     // 0x551b5c (datRegistry_p.h, datRegistry.cpp:52; called by TrainingDelegate::fillList 0x54a7bc)
 };
 extern DatRegistry datRegistry;           // retail 0x74c064
 
