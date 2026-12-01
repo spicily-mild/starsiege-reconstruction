@@ -19,7 +19,7 @@ void ESMain::onIdle()
 
 void ESMain::onExit()
 {
-   shutdownA();
+   stopShellMusic();
    missionBriefFlush();
    missionBriefSetVolumes(SimGame::get()->getManager(SimGame::CLIENT));
    shutdownD();

@@ -9,7 +9,7 @@
 // reached: applyOrderAttack/Guard/Formation/Retreat/Rotation (retail copies `this` lazily: the 1999 push helpers are inlined with their
 // own parameter registers; only register numbers differ in Retreat), applyOrderMakeLeader (retail keeps group and iterator in stack
 // slots: an iterator object passed by reference), removeOrder, OrderGuard::update, OrderAttack::accept/update, aiUpdateManeuver (retail
-// loads nav into edx / unk78 into ecx), nearestGroupMember (retail `fst`+`fstp st(0)` per component), OrderRetreat::accept/update.
+// loads nav into edx / unk78 into ecx), nearestGroupMember (functional since 2026-12-01: C54 form, frame slot only), OrderRetreat::accept/update.
 #include "vehicleOrders.h"
 #include "simGame.h"
 #include <stdlib.h>
@@ -537,9 +537,12 @@ int Vehicle::nearestGroupMember(SimSet *set)
       q.type = 0x401;
       if ((*it)->processQuery(&q))
       {
+         // 2026-12-01 lead: the used compound assignment (BORLAND_QUIRKS C54) gives retail's fst + fstp st(0) per component
+         // and its size (278 B). Left (functional, stop rule; six spellings): retail's frame is 0xc larger (one unused Point3F
+         // slot above d) and it loads len into edx before best = i. Tried: Point3F(q.pos) temp, d; d = q.pos, Point3F(p) copy
+         // (frame right, +28 B), d(q.pos), (q.pos - p).len(), d = q.pos - p.
          Point3F d = q.pos;
-         d -= getTransform().p;
-         float len = d.len();
+         float len = (d -= getTransform().p).len();
          if (bestDist > len)
          {
             best = i;

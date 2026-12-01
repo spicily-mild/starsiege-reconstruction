@@ -158,7 +158,7 @@ extern DetailCtl fxDetailCtl;        // 0x6c48bc
 // 0x55aacc runs when the window gains or loses the foreground; 0x55ac80, 0x552b34, 0x5528b8, 0x512a88, 0x521764 are shutdown helpers
 class FocusObj { public: void focusChanged(); };
 FocusObj *getFocusObj();
-void shutdownA();
+void stopShellMusic();   // 0x55ac80, cdAudio.cpp (was the stand-in shutdownA, 2026-12-01)
 void missionBriefFlush();            // 0x552b34 (was the placeholder shutdownB; missionBrief_p1.cpp)
 void missionBriefSetVolumes(SimManager *mgr);   // 0x5528b8 (was the placeholder shutdownC; missionBrief_p1.cpp)
 void shutdownD();
@@ -390,7 +390,7 @@ void ESMain::onIdle()
 
 void ESMain::onExit()
 {
-   shutdownA();
+   stopShellMusic();
    missionBriefFlush();
    missionBriefSetVolumes(SimGame::get()->getManager(SimGame::CLIENT));
    shutdownD();
