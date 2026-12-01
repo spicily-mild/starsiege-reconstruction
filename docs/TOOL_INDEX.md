@@ -264,6 +264,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv
 - `probe_all_cases.py`: full processEvent + one filler variable with U uses; prints the register choice at five anchors.
 - `queue_tribes_relatives.py`: Probe (2026-11-23): tribes_relatives.py over the whole S1 class queue (each class
+- `queue_tribes_scan.py`: Which rows of the Starsiege-only class queue are really Tribes files? (W-062 follow-up, 144th, 2026-12-01) Why
 - `ra_tests`: compile $1.cpp and disassemble function f
 - `rank_fillers.py`: rank probe: rebuild processEvent with only the chosen cases + filler cases (PlayerRep *v = findClient(K); u uses), compile, print which fillers and which probe variables got registers.
 - `record_run_fixture_hreq_comptype.md`: Gate fixture of record_run.py `header_request` (P7, 2026-11-30)
