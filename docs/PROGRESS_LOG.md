@@ -6167,3 +6167,9 @@ two header writes of the 126th session (verbatim), now refused; no other command
 - hercplugin3: consoleCallback all 47 cases written (31 new), compiles 13,400 of 15,432 B, 56% funcdiff, not matched; report hercplugin3_2026-11-30.md
 - playerinfoctrl 2026-11-30: GuiPlayerInfoController 17 of 18 functions drafted, 13 exact in two parts; Ghidra's inspectRead/inspectWrite labels are
   swapped against the callee names (0x4ee64c calls Control::inspectRead)
+- 2026-11-30 (129th, lead, cheap fixes): TWO-NAMES 0x4ee74c fixed: waitRoomDelegate_p.h's stand-in `PlayerInfo_g` is now a view of
+  `SimGui::GuiPlayerInfoController` (typedef kept; the real header cannot be included there: its own Control/Canvas views clash, measured
+  with `probes/header_clash.py`), methods renamed to the class file's names (m4ee74c -> selectPlayer, m4ee5a4 -> applyPending, checkValid
+  -> checkName, setEnabled -> setEditable), record PlayerInfoRec_g -> ::PlayerInfoRecord (squad, team); waitRoomDelegate_p5 preflight PASS,
+  ALL CHECKS PASSED, 6 placeholder_names rows. Not cheap, put on WORK_PACKAGES 4a: W-060 header merge (multiplier), Vehicle::clearAmmo
+  signature, Control::setUpdate parameter, loadFields permuter run. The wait room reads +0x1ad (`b1ad`), which the class file calls unused.
