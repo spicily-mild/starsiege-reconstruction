@@ -32,6 +32,6 @@ struct ReportObj                                                    // an object
 class StaticShape { public: char pad[0x360]; unsigned char team360; /* +0x360 (type bit 0x20 objects; staticShape_p.h queryId) */ int sub_4573b8(); };                    // 0x4573b8 (staticShape_p3c.cpp, swapped; GUESS 0.3: the tag id of the shape's first name)
 char sub_419414(const char *teamName, SimManager *manager);         // 0x419414 (another file; GUESS 0.2: team bit of a team name)
 int  sub_4194c4(char team);                                         // 0x4194c4 (as vehicle_p.h: 1, 2, 4, 8 -> 0..3)
-extern char hostileMask[];                                          // 0x71e074 (as vehicle_p.h)
+extern unsigned char hostileMask[];                                          // 0x71e074 (as vehicle_p.h)
 
 #endif

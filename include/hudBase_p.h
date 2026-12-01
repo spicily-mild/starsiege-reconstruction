@@ -78,7 +78,7 @@ namespace SimGui
 // Icon (0x60 B): +0 id, +4 flags, +8/+0xc float position, +0x18/+0x1c screen position, +0x20 visible, +0x24/+0x28 ints, +0x2c/+0x30 label position, +0x34/+0x38 label size,
 // +0x44 kind byte, +0x48 bool, +0x4c int, +0x50 int, +0x54/+0x58 two bitmap pointers.
 int mapKindIndex(unsigned char kind);               // 0x4194c4 (GUESS 0.2)
-extern unsigned char mapKindMask[];                // 0x71e074 (GUESS 0.2)
+extern unsigned char hostileMask[];                // 0x71e074 (per team the hostile mask, PROGRESS_LOG 136th; was mapKindMask, GUESS 0.5)
 
 struct HudMapIcon
 {

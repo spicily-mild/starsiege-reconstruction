@@ -50,7 +50,7 @@ void expandEscape(char *dest, const char *src);    // console/code/consoleIntern
 // ---- other files' functions and globals (names GUESSES; retail addresses)
 extern bool gFlag_74d85c;                // 0x74d85c: when set, no motd.cs / GameInfoEvent, no team choice (GUESS 0.1)
 extern bool gHostilitiesChanged;         // 0x6b72e0 (GUESS 0.2)
-extern BYTE teamHostility[4];            // 0x71e074 (the table HostilitiesChangedEvent sends; GUESS 0.3)
+extern BYTE hostileMask[4];            // 0x71e074 (the table HostilitiesChangedEvent sends, per team the hostile mask, PROGRESS_LOG 136th; was teamHostility, GUESS 0.5)
 extern int sub_4194c4(char team);        // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1; the name teamHost_p1.cpp defines; was teamIndex, GUESS 0.4)
 const char *getTeamName(BYTE team, SimManager *manager);   // 0x4193d0 (GUESS 0.4)
 extern void chat41b59cSendDelayed(SimManager *manager, int sender, int target, const char *text, int x2, float delay);   // 0x41b59c (chatHelpers_41b59c.cpp; was broadcastMessage, GUESS 0.2)
@@ -230,7 +230,7 @@ inline bool isFriendly(BYTE team1, BYTE team2)
 {
    if (!team1 || !team2)
       return false;
-   return !(teamHostility[sub_4194c4(team1)] & team2);
+   return !(hostileMask[sub_4194c4(team1)] & team2);
 }
 
 #endif

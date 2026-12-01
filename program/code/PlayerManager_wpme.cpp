@@ -21,7 +21,7 @@ public:
 };
 
 extern int teamIndex(BYTE team);         // 0x4194c4 (as in PlayerManager_wpmc.cpp)
-extern BYTE teamHostility[4];            // 0x71e074 (the table HostilitiesChangedEvent sends, PlayerManager_e5.h; name GUESS 0.3)
+extern BYTE hostileMask[4];            // 0x71e074 (the table HostilitiesChangedEvent sends, per team the hostile mask, PROGRESS_LOG 136th; was teamHostility, GUESS 0.5)
 extern void broadcastMessage(SimManager *manager, int channel, int a, const char *msg, int b, int c);   // 0x41b59c (GUESS 0.2)
 
 // two players of these teams are on the same side (Vehicle::getName 0x46fca4 has the same test). Name and form GUESS (0.3).
@@ -29,7 +29,7 @@ inline bool isFriendly(BYTE team1, BYTE team2)
 {
    if (!team1 || !team2)
       return false;
-   return !(teamHostility[teamIndex(team1)] & team2);
+   return !(hostileMask[teamIndex(team1)] & team2);
 }
 
 class PlayerManager : public SimObject

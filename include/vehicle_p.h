@@ -60,7 +60,7 @@ extern bool unk6b76ba;                    // 0x6b76ba (veh4 GUESS 0.1: a global 
 extern bool unk6c5b04;                    // 0x6c5b04 (as tank_p.h)
 extern bool unk6c5b12;                    // 0x6c5b12 (veh3 GUESS 0.1: voice sounds enabled)
 int  sub_4194c4(char team);               // 0x4194c4 (veh3 GUESS 0.2: 1, 2, 4, 8 -> 0, 1, 2, 3; else -1)
-extern char hostileMask[];                // 0x71e074 (veh3 GUESS 0.2: per team index the teams that are hostile to it)
+extern unsigned char hostileMask[];                // 0x71e074 (veh3 GUESS 0.2: per team index the teams that are hostile to it)
 void sub_42d8b8();                        // 0x42d8b8 (veh10 GUESS 0.1: called by onRemove for the local player's vehicle when the global 0x74d85c is set)
 // STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                     // 0x74d85c (veh5; as staticShape_p.h / tank_p1.cpp)

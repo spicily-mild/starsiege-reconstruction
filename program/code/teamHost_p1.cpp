@@ -6,7 +6,7 @@
 // grdFile.h, simAction.h) and the literals "%s: " (0x6b7317), " " (0x6b731b), the last one at 0x6b7320 padded to 0x6b7324. The next file (playerPacketStream,
 // 0x419840) starts with the Axis/Timer helper set and its own header run. No static pair, no class: all functions are free functions.
 // Team model (retail): a team is a one-bit mask 1, 2, 4, 8 (teams 0..3); names are the string ids 0x1fc46 (1), 0x1fc48 (2), 0x1fc47 (4),
-// 0x1fc49 (8), 0x1fd63 (none/neutral). hostileMask (0x71e074, another file's .bss) holds per team index the mask of teams it is allied with / sees.
+// 0x1fc49 (8), 0x1fd63 (none/neutral). hostileMask (0x71e074, another file's .bss) holds per team index the mask of teams hostile to it (PROGRESS_LOG 136th).
 // Sources: Tribes has no relative (sources.py: only the console command getTeamName in FearPlugin.cpp); callers in recon declare these
 // under several names (getTeamName/sub_4194c4; sub_4194c4, sub_419414, ...). Names are GUESSES (0.3-0.4), the callers' names are kept where one
 // Placeholder names (kept as was-names): sub_4194c4 was teamIndex, sub_419414 teamFromName, sub_4194f0 teamSideCode, sub_419514 teamChoiceSideCode, sub_419534 sideCodeTeam, sub_4196e4 inspectWriteTeam: the swapped callers (esNavMarker, missionBrief_p2, vehicle_m3c, staticShape_p2c, staticInterior) use the sub_ names, one name per address.
@@ -22,7 +22,7 @@
 typedef unsigned char BYTE;
 class SimManager;
 class BitStream;
-extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss; teamMask in staticShape_p.h)
+extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss; one name since 137th)
 
 #define IDITG_TEAM 400057      // 0x61ab9 (staticShape_p.h)
 

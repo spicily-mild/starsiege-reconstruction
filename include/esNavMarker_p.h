@@ -51,7 +51,7 @@ extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *); 
 // other files (retail 0x419xxx, delinked; names as in staticShape_p.h / vehicle_m5.h, GUESS)
 // STAND-IN, kept for unswapped drafts only: the object is gSaveGame.flag16f0 (0x74c16c+0x16f0), SaveGame.h; swapped files use that (2026-11-27, job B).
 extern bool hudExtra;                                   // 0x74d85c
-extern char hostileMask[];                              // 0x71e074 (named as vehicle_p.h does)
+extern unsigned char hostileMask[];                              // 0x71e074 (named as vehicle_p.h does)
 int  sub_4194c4(char team);                             // 0x4194c4 (named as vehicle_p.h does: 1, 2, 4, 8 -> 0..3, else -1)
 extern unsigned char sub_419514(int index);             // 0x419514 (GUESS 0.3: inspector choice -> side code)
 extern char sub_419534(char kind);                      // 0x419534 (side code -> side bit)

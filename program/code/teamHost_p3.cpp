@@ -13,7 +13,7 @@
 typedef unsigned char BYTE;
 class SimManager;
 class BitStream;
-extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss; teamMask in staticShape_p.h)
+extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss; one name since 137th)
 
 #define IDITG_TEAM 400057      // 0x61ab9 (staticShape_p.h)
 

@@ -12,6 +12,7 @@
 #include "simAction.h"
 #include "esBeamRenderImage_p.h"
 #include <m_box.h>
+#include <m_dist.h>
 
 extern int projectileMasks[2];                                  // 0x6b9cb0 (Projectile's data; GUESS 0.3)
 extern SimContainer *findObject(SimManager *m, SimObjectId id, SimContainer *);   // 0x407854 (as staticShape_p.h)
@@ -26,12 +27,8 @@ static inline void postBeamTimer(ESBeam *b, float when)
    b->postEvent(ev, false);
 }
 
-// the retail inlines a helper taking the two points (GUESS 0.2 for its existence: pointer arguments held in esi/edi)
-static inline float beamDist(const Point3F *a, const Point3F *b)
-{
-   Point3F d = *a;
-   return (d -= *b).lenf();
-}
+// Tribes m_distf (Ml/Inc/m_dist.h) inlined here: same statements as the stand-in helper beamDist(const Point3F *, const Point3F *)
+// that stood here until 137th (scripts/inline_helpers.py, score 1.00; placeholder_names.csv)
 
 void ESBeam::step(float dt)
 {
@@ -74,7 +71,7 @@ void ESBeam::step(float dt)
             f508 = true;
             info.surfaces[0].transform(info.surfaces.tWorld);
             info.surfaces.tWorld.identity();
-            fe8 = beamDist(&info.surfaces[0].position, &nodes[curNode].pos);
+            fe8 = m_distf(info.surfaces[0].position, nodes[curNode].pos);
             fe8 = bmMin(fe8, data->duration);
             ff0 = fe8 + fe4;
             stepA();

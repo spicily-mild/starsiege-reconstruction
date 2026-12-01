@@ -17,7 +17,7 @@
 #include "grdFile.h"     // ".dtf" 0x6ded9d
 
 // The team helpers as the swapped teamHost_p3.cpp links them (scripts/sources.py: five recon names for 0x4194c4; was here:
-// SimGui::teamIndex(BYTE) and SimGui::teamHostility[4], which no object defines: unresolved in the relink, 2026-11-29)
+// SimGui::teamIndex(BYTE) and SimGui::teamHostility[4] (named hostileMask since 137th), which no object defines: unresolved in the relink, 2026-11-29)
 extern unsigned char hostileMask[];     // 0x71e074 (another file's .bss)
 int sub_4194c4(char team);              // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1)
 

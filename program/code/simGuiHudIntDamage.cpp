@@ -28,7 +28,7 @@ namespace SimGui
 
 extern bool hudChatShowAlways;          // 0x6dc6f4 (GUESS 0.2)
 extern bool hudChatShowOverride;        // 0x6dc6f5 (GUESS 0.2)
-extern BYTE teamHostility[4];           // 0x71e074 (PlayerManager.cpp)
+extern BYTE hostileMask[4];           // 0x71e074 (PlayerManager.cpp)
 extern int teamIndex(BYTE team);        // 0x4194c4
 extern void setFontSet(TextFormat *t, Int32 tag);   // 0x4c4624 (GUESS 0.3: picks the font set holding tag, loads its 7 fonts)
 extern void playHudSound(SimObject *o, Int32 tag);  // 0x5af408 (GUESS 0.2)
@@ -282,7 +282,7 @@ void HudMtrChatRecieve::addLine(HudChatMsg *msg, bool sound)
          if (team == 0 || mask == 0)
             hostile = false;
          else
-            hostile = (teamHostility[teamIndex(team)] & mask) != 0;
+            hostile = (hostileMask[teamIndex(team)] & mask) != 0;
          if (hostile)
             strcpy(buf, "<F5>");
       }
