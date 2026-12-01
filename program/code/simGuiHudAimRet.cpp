@@ -467,7 +467,7 @@ void HudMtrAimReticle::drawContacts(GFXSurface *sfc, TS::Camera *cam)
       }
       if (named)
       {
-         nm = reinterpret_cast<const char *>(reinterpret_cast<Obj604 *>(o)->sub_46fca4(v->unk428));
+         nm = reinterpret_cast<const char *>(reinterpret_cast<Vehicle *>(o)->sub_46fca4(v->unk428));
          tx = tx - (font->getStrWidth(nm) >> 1) - (lineH >> 1);
       }
       int col;

@@ -460,7 +460,7 @@ void Vehicle::sub_4792fc()
    BitSet32 a = unk604->getType();
    if (a & 0x200)
    {
-      Obj604 *o = unk604;
+      Vehicle *o = (Vehicle *)unk604;   // type bit 0x200: a Vehicle (as vehicle_p1e.cpp, the swapped copy: retail calls Vehicle::sub_46fca4)
       o->flag20c = 1;
       unk610 = o->sub_46fca4(unk428);
    }

@@ -360,7 +360,7 @@ char Vehicle::sub_4740c8(SimDamageEvent *ev)
                if (t & 0x4200)
                {
                   ((Vehicle *)ko)->playOrderSound(0x20, 2, 1.0f, 0, 0);
-                  tgt = ko->sub_46fca4(-1);
+                  tgt = ((Vehicle *)ko)->sub_46fca4(-1);   // retail calls Vehicle::sub_46fca4 (129th; was Obj604::)
                }
                else
                {

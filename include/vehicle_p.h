@@ -642,7 +642,7 @@ struct Obj604 : public SimMovement          // the object at Vehicle +0x604 (veh
    }
    BitSet32 getType() { return type; }   // GUESS (inline in retail: the value is copied to a temporary)
    void    sub_46963c(int controlType, int a);   // 0x46963c (GUESS 0.1)
-   int     sub_46fca4(int team);          // 0x46fca4 (veh4 GUESS 0.1: a Vehicle member, called for type bit 0x200; veh8: returns a name string, as an int here because the older callers store it in unk610)
+   // was: int sub_46fca4(int team) here, 0x46fca4 (veh4 GUESS 0.1): the relink names it Vehicle::sub_46fca4; the three callers cast to Vehicle (129th session)
    int     sub_454a78(int team);          // 0x454a78 (veh4 GUESS 0.1: a StaticShape member, called for type bit 0x20)
 };
 // retail RTTI IssueOrderEvent (52 B, base SimEvent; a copy of vehicleOrders.h, which cannot be included here because it declares its own Vehicle)
