@@ -112,7 +112,9 @@ call names from `scripts/twin_calls.py`, results appended to `recon/twins/integr
    of every file that has a line in `tools/swaps.txt`; if such a file must change, the file and its swaps line change in ONE command,
    never minutes apart (126th: the lead moved a function into simCameraFly_p1.cpp at 23:14:52 and changed that line at 23:18:50;
    the agent's full check, started in between, failed on that file after 5 min and ran a second time). Safe meanwhile: tables, docs,
-   drafts that are in no swaps line, `standin_sweep.py [--named]`, reading for the next brief.
+   drafts that are in no swaps line, `standin_sweep.py [--named]`, reading for the next brief. An exact function goes from a draft into a
+   part with `scripts/part_move.py DRAFT 0xADDR PART` (2026-11-30: part, draft and swaps line in one call, only on a preflight PASS; it
+   refuses while a check runs).
 3. Lead accepts (2026-11-25, two commands; `scripts/accept_run.py`, `scripts/record_run.py`, gates in their docstrings):
    `.venv/bin/python -I scripts/accept_run.py NAME --all` (the check: every function of every added part compared with retail at its swaps
    address, raw bytes; it stops before merging on a part not 100%, NO OBJECT, NOT MERGED or WARNING; else merges, runs `tools/check_state --full`

@@ -132,6 +132,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `parse_recording2.py`: Walk a Starsiege .rec file (frame-stepped format; Starsiege files only, Tribes is reference), first read in the 1.004 code, checked against retail 1.000 (the 1.004 exe's recording tools are known to be broken, owner 2026-11-23; fi
 - `parse_save.py`: Parse a Starsiege campaign save (savedGames/<name>), per the 1.004 save writer 0x55B838.
 - `parse_src_classes.py`: Parse class declarations from a C++ tree
+- `part_move.py`: Move ONE exact function from a draft into a partial file, and change the file and its tools/swaps.txt line in the same call, only when `swap_preflight.py` passes (WORK_PACKAGES 4a, STATUS T1; skill starsiege-only step 2b).
 - `pe_debugdir.py`: Print each PE file's debug directory entries
 - `pe_triage.py`: Evidence triage: one line per Win32 executable (exe/dll) found under the given paths.
 - `persist_tags.py`: Recover Persistent class registrations (class -> tag/id) from static initialisers, then count which tags occur in the game's saved-object files.
@@ -248,6 +249,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `names_census.py`: Census of names (2026-11-24; owner
 - `o3b_test.py`: Quirk O3b probe: what omf_communal.strip_leading_literals (leading/padding form, or the trailing form) does to ONE object before a relink
 - `outside_gate.py`: outside_gate.py - the gate of the outside-run checker (outside/tools/check_run.py; docs/OUTSIDE_RUNS.md)
+- `part_move_gate.py`: Gate of scripts/part_move.py
 - `patch_step_diff.py`: Probe (2026-11-20, cheap item P1 step 3) [venv]
 - `patch_step_pairs.sh`: Pair the functions of retail 1.000 and the 1.002 patch exe (objdump, analyze_binary.py, extract_rtti.py, crossbuild_match.py) into work/p1/pairs_1000_1002.csv; input of patch_step_diff.py.
 - `placeholder_scan.py`: Find placeholder names (sub_XXXXXX, ObjNNN, unk_NN, field_NN, padNNN, X_g, mNNN, vfnNN, slotNN) that recon's history removed and that no longer stand anywhere in the recon tree nor in tables/placeholder_names.csv

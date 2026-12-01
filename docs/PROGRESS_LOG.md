@@ -6112,3 +6112,18 @@ them the two commands of 23:15:22 and 23:18:23 in their path handling; 4 to pass
 Replay of the 392 Bash commands of the last six sessions through the old and the new decision code: the verdict changed for 2, the
 two header writes of the 126th session (verbatim), now refused; no other command changed.
 **Next session (owner): tools first** (STATUS T1 to T3; rows in WORK_PACKAGES 4a).
+
+## 2026-11-30 (127th): tools first (STATUS T1 to T3); no recon change
+- `scripts/part_move.py` (T1, multiplier): one exact function from a draft into a partial file, with the part, the draft and the swaps
+  line written in one call and only after `swap_preflight.py` passed on a test copy. Gate `scripts/probes/part_move_gate.py` on the four
+  hand moves of the 126th session (Orbit into a new part, Fly before a part's first function, Tank and Herc appended), two rounds: the
+  moved block, the whole draft, the whole swaps list and the head range byte-identical in 4 of 4, the whole part in 2 of 4 (round 1: 0;
+  Fly: two head lines of free text and the place of one #include; Orbit: the new part's head and its include set). Fail and refuse
+  paths tested on the Herc test tree, no file changed. 5 to 6 s a move.
+- `scripts/record_run.py --not-run 0xLO-0xHI NAME WHY` (T2) and the `not_run` record of the report block: the row of
+  `tables/not_class_runs.csv`. Gate: the esshapeinst row, byte-identical on a scratch copy, one round; the older gate still 3 of 3.
+- `scripts/standin_sweep.py --named`: column `2nd tier`, option `--second` (T3). Round 1 read 0 rows and was wrong: 119 of the 159
+  second-tier functions are in files without `// 0xADDR` comments; round 2 finds them by symbol (158 of 159) and equals a hand count
+  in 3 of 3 rows. Result: 4 second-tier functions (3,169 B), all in PlayerManager.cpp, use a named stand-in: onPlayerReady 0x41fbd8
+  (teamCombatValueLimit and teamMassLimit, crossed), onPlayerKilled 0x420a18 (teamIndex, broadcastMessage), setPlayerVehicle 0x420778
+  (configureVehicle), chooseTeam 0x41ccc0 (teamIndex). The other 94 rows hold no second-tier function.

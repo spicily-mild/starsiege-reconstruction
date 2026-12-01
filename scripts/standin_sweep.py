@@ -26,6 +26,11 @@ usage (repo root): python3 -I scripts/standin_sweep.py [--top N | --all] [--exac
             Why: both stand-ins fixed in the 126th session (`listenerSet`, `worldFarPlane`) and the `sub_471734` that Tank and Herc
             each declared as their own member were named in the relink already; each was found alone, two of them only by a failed
             swap_preflight.
+            Column `2nd tier` (2026-11-30, STATUS T3): of the functions that use the stand-in, those tables/second_tier.csv lists as
+            function-exact outside the relink (source `recon`; counted only in the file whose copy second_tier.py found exact). Such
+            a function is kept out of the relink by the name alone, so the rows are ranked by this column first (its bytes), then
+            as before. `--second`: only the rows where it is not 0, each with its functions. The table is as old as the last
+            `second_tier.py` run (its date is printed).
 A hint list, not a verdict: a row says where to try the header's inline, the strict `try_func.py` (no flag) says whether it helped.
 Gate (2026-11-30): the draft simGuiHudChat.cpp of recon f899042~1 (before the fix of 2026-11-29) lists addLine 0x524ef8 with raw 0x15 and the
 stand-in playHudSound; the fixed draft lists it with 0x27c only. Whole tree that day: 1170 files, 3892 blocks, 88 not matching
@@ -36,6 +41,15 @@ Sfx::Manager::setListenerTransform, worldFarPlane 0x6eaa10 -> SimTerrain::Curren
 Herc -> Vehicle::sub_471734 (103 rows in all); on the fixed tree none of the four (99 rows, 18 addresses under two or more names;
 701 extern declarations with an address, 365 sub_ADDR declarations, 50 extern lines left out). The other 99 rows are NOT scored: a
 row is true by construction only as "the map holds another name there"; which of the two names is right is decided with sources.py.
+Gate of the `2nd tier` column (2026-11-30, two rounds, the stop; known truth: three rows checked by hand in PlayerManager.cpp, grep line
+-> enclosing definition -> its symbol in tables/second_tier.csv). Round 1 (functions found by their `// 0xADDR` block only): 0 rows,
+WRONG: 119 of the 159 second-tier functions sit in files without address comments (PlayerManager 60, toolPlugin 51, simVolumetric 4,
+snowfall 3, simGuiScrollCtrl 1). Round 2 (found by the symbol too: 40 by block, 118 by symbol, 1 not found: Snowfall::getClass, a macro):
+3 of 3 rows equal the hand count: broadcastMessage 1 (onPlayerKilled 0x420a18; processEvent uses it too and is not second tier),
+teamCombatValueLimit 1 (onPlayerReady 0x41fbd8), teamMask 0 (the one second-tier function with the word, sendPriorityMessage 0x41bb3c,
+has a PARAMETER of that name: left out and printed). Gate met. Whole tree that day: 4 second-tier functions (3,169 B), all in
+PlayerManager.cpp, use a stand-in of the list, in 5 rows (teamCombatValueLimit, teamMassLimit, teamIndex, broadcastMessage,
+configureVehicle); the other 94 rows have none. Not scored: locals of the same name (a word match), uses through a header inline.
 """
 import csv, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
@@ -112,24 +126,72 @@ def named(root):
     blocks = []
     for p in sorted(glob.glob(root + '/*/code/*.cpp')):
         s = open(p, errors='replace').read(); cuts = [(m.start(), int(m.group(1), 16)) for m in BLK.finditer(s)]
-        blocks += [(ad, s[pos:cuts[k + 1][0] if k + 1 < len(cuts) else len(s)]) for k, (pos, ad) in enumerate(cuts)]
-    use = {}
+        blocks += [(ad, s[pos:cuts[k + 1][0] if k + 1 < len(cuts) else len(s)], os.path.basename(p).rsplit('.', 1)[0]) for k, (pos, ad) in enumerate(cuts)]
+    # the second tier (2026-11-30, STATUS T3): functions that are function-exact in a recon file outside the relink (tables/second_tier.csv,
+    # source `recon`). One that uses a stand-in of this list is kept out of the relink by the NAME alone: the cheapest rows to work.
+    tier = {}; t2 = 'tables/second_tier.csv'
+    if os.path.exists(t2):
+        with open(t2, newline='') as f:
+            for r in csv.DictReader(f):
+                if r['source'] == 'recon': tier[int(r['addr'], 16)] = (int(r['size'] or 0), r['file'], r['symbol'])
+    # A second-tier function is found in its file by its `// 0xADDR` block, else by its symbol (round 2: PlayerManager.cpp, toolPlugin.cpp,
+    # snowfall.cpp, simVolumetric.cpp are Tribes-style files without address comments: 120 of the 159 functions had no block and the
+    # column read 0): the mangled name gives Class::name, the body runs from that column-0 definition to the first column-0 `}`.
+    have = set((ad, stem) for ad, _, stem in blocks); tblocks = []; how = {'block': 0, 'symbol': 0, 'overloads': 0}; lost = []; srcof = {}
+    for p in glob.glob(root + '/*/code/*.cpp'): srcof.setdefault(os.path.basename(p).rsplit('.', 1)[0], p)
+    for ad, (size, stem, sym) in sorted(tier.items()):
+        if (ad, stem) in have: how['block'] += 1; continue
+        q = sym.lstrip('@').split('$q')[0].split('@'); nm = q[-1]; cl = q[-2] if len(q) > 1 else ''
+        nm = {'$bctr': cl, '$bdtr': '~' + cl}.get(nm, nm)
+        s = open(srcof[stem], errors='replace').read() if stem in srcof and not nm.startswith('$') else ''
+        ds = list(re.finditer(r'^(?![ \t/#}])[^;{}()\n]*?\b%s\s*\(' % re.escape((cl + '::' if cl else '') + nm), s, re.M))
+        if not ds: lost.append('%s 0x%06x %s' % (stem, ad, (cl + '::' if cl else '') + nm)); continue
+        how['symbol'] += 1; how['overloads'] += len(ds) > 1
+        for m in ds:
+            e = re.search(r'^\}', s[m.start():], re.M)
+            tblocks.append((ad, s[m.start():m.start() + e.end()] if e else s[m.start():m.start() + 4000], stem))
+    use = {}; use2 = {}; shadow = set()
     names = sorted(set(k[0] for k in hits))
     if names:
         rx = re.compile(r'\b(%s)\b' % '|'.join(map(re.escape, names)))
-        for ad, body in blocks:
-            for n in set(rx.findall(body)): use.setdefault(n, set()).add(ad)
+        for ad, body, stem in blocks:
+            for n in set(rx.findall(body)):
+                use.setdefault(n, set()).add(ad)
+                if ad in tier and tier[ad][1] == stem:                                          # counted in the file whose copy is the exact one
+                    sig = body.split('{', 1)[0]
+                    if re.search(r'\b%s\b' % re.escape(n), sig[sig.find('('):] if '(' in sig else ''): shadow.add((n, ad)); continue
+                    use2.setdefault(n, set()).add(ad)
+        for ad, body, stem in tblocks:
+            sig = body.split('{', 1)[0]                     # a parameter of the same name is not the stand-in (teamMask in sendPriorityMessage)
+            for n in set(rx.findall(body)):
+                if re.search(r'\b%s\b' % re.escape(n), sig[sig.find('('):]): shadow.add((n, ad)); continue
+                use2.setdefault(n, set()).add(ad)
     def split(n):
         ads = use.get(n, ()); o = [a for a in ads if (st.get(a) or {}).get('status') != 'matching']
         return len(o), sum(int((st.get(a) or {}).get('size') or 0) for a in o), len(ads) - len(o)
-    rows = sorted(hits.items(), key=lambda kv: (-split(kv[0][0])[1], -split(kv[0][0])[0], kv[0][0]))
+    def second(n):
+        ads = use2.get(n, ()); return len(ads), sum(tier[a][0] for a in ads), sorted(set(tier[a][1] for a in ads))
+    rows = sorted(hits.items(), key=lambda kv: (-second(kv[0][0])[1], -second(kv[0][0])[0], -split(kv[0][0])[1], -split(kv[0][0])[0], kv[0][0]))
+    if '--second' in sys.argv: rows = [kv for kv in rows if second(kv[0][0])[0]]
     print('standin_sweep --named (%s; map %s, %s): %d sources; %d `extern ...; // 0xADDR` declarations, %d `sub_ADDR` declarations;' % (
         root, mp, __import__('time').strftime('%Y-%m-%d %H:%M', __import__('time').localtime(os.path.getmtime(mp))), len(srcs), n_ext, n_sub))
-    print('  %d declare a name retail\'s address does NOT hold (the relink map names it otherwise, or the names table does at confidence >= 80):' % len(rows))
-    print('  stand-in                  addr      declared            functions using it: open (B) / matching   what the address holds | declared in')
+    print('  %d declare a name retail\'s address does NOT hold (the relink map names it otherwise, or the names table does at confidence >= 80)%s:' % (
+        len(hits), '; --second: the %d rows a second-tier function uses' % len(rows) if '--second' in sys.argv else ''))
+    n2 = set(); [n2.update(use2.get(k[0], ())) for k, _ in rows]
+    print('  second tier (%s of %s, %d function-exact functions outside the relink): %d of them (%d B) use a stand-in of this list, in %d rows; ranked by that column first' % (
+        t2, __import__('time').strftime('%Y-%m-%d %H:%M', __import__('time').localtime(os.path.getmtime(t2))) if os.path.exists(t2) else 'MISSING', len(tier),
+        len(n2), sum(tier[x][0] for x in n2), sum(1 for k, _ in rows if use2.get(k[0]))))
+    print('    found in their file: %d by the `// 0xADDR` block, %d by the symbol (Class::name at column 0; %d of them with overloads: every body is read); NOT found, so not counted: %d%s' % (
+        how['block'], how['symbol'], how['overloads'], len(lost), ' (' + '; '.join(lost[:6]) + (' ...' if len(lost) > 6 else '') + ')' if lost else ''))
+    print('    a use is a WORD match in the body; left out: %d where the function has a parameter of that name%s. A local of the same name still counts: read the function.' % (
+        len(shadow), ' (' + ', '.join('%s in 0x%06x' % x for x in sorted(shadow)[:5]) + ')' if shadow else ''))
+    print('  stand-in                  addr      declared            2nd tier (B)   functions using it: open (B) / matching   what the address holds | declared in | 2nd-tier files')
     for (name, ad, o, where), fl in rows[:top]:
-        u = split(name)
-        print('  %-24s  0x%06x  %-18s  %3d (%6d B) / %3d   %s | %s' % (name[:24], ad, where[:18], u[0], u[1], u[2], o[:86], ' '.join(sorted(fl)[:3]) + (' +%d' % (len(fl) - 3) if len(fl) > 3 else '')))
+        u = split(name); v = second(name)
+        print('  %-24s  0x%06x  %-18s  %2d (%5d B)   %3d (%6d B) / %3d   %s | %s%s' % (name[:24], ad, where[:18], v[0], v[1], u[0], u[1], u[2], o[:86], ' '.join(sorted(fl)[:3]) + (' +%d' % (len(fl) - 3) if len(fl) > 3 else ''),
+              ' | ' + ' '.join(v[2][:3]) if v[2] else ''))
+        if '--second' in sys.argv:
+            for x in sorted(use2[name]): print('      0x%06x %5d B  %s' % (x, tier[x][0], tier[x][1]))
     if len(rows) > top: print('  ... %d more rows: --all' % (len(rows) - top))
     two = sorted(((ad, d) for ad, d in byaddr.items() if len(d) > 1), key=lambda kv: -sum(len(v) for v in kv[1].values()))
     print('  one address under two or more extern names: %d addresses (only one name can link once the defining file is swapped):' % len(two))

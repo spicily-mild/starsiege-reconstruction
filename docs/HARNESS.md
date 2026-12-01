@@ -635,3 +635,21 @@ are each named (G1 placement + registers only, G2 owner IntDamage_p1 text and da
 communals, names OTHER swapped files use for addresses inside the new object, link order and communal ownership over the whole list
 (traps 17-18), externals referenced only from communals, import thunks and library data. Ranges are as old as `prep.log`: lines newer
 than it count with their start address only (the tool says how many).
+
+## Part move (`scripts/part_move.py`, 2026-11-30, 127th session)
+`python3 -I scripts/part_move.py DRAFT 0xADDR PART [--note TEXT] [--include LINE]... [--data HEX] [-n]` moves ONE exact function from a
+draft into a partial file (existing, or a new one it makes) and changes the part, the draft and the part's `tools/swaps.txt` line in the
+same call, only when `swap_preflight.py` passes on a test copy (`work/part_move/<stem>/code/`); on FAIL nothing is written. Why: by hand
+a move cost about 8 requests, and file and swaps line were 4 minutes apart (a running check failed on it; skill `starsiege-only` 2b).
+- Before it: the body edit that makes the function exact (strict `try_func.py`), and a `// 0xADDR` comment line above the function (a
+  Tribes-style draft such as PlayerManager.cpp has none: add the line first).
+- It writes: the block in address order into the part; `--include` lines after the part's last #include; the head's `retail 1.000
+  0xA-0xB` as the placed text range (and `, NAME since DATE` when the head lists names as `0xA-0xB: name)`); in the draft ONE line
+  `// 0xADDR NAME: exact since DATE (NOTE), moved to PART`; the swaps line's start address when the function now comes first, a new line
+  after the family's last line below the address for a new part.
+- After it: read the part's head (free text is not rewritten: it says so), then `commit_both.py --check` (the relink is the proof).
+- Refused: a running check (lock), a swapped file as DRAFT, a parked PART, a block already in PART, no block at the address.
+Gate and score: the docstring (`scripts/probes/part_move_gate.py`: the four hand moves of the 126th session).
+`record_run.py --not-run 0xLO-0xHI NAME WHY` (same session): the `tables/not_class_runs.csv` row of a run that was no class and no file of
+its own; agents write a `not_run` record instead. `standin_sweep.py --named`: column `2nd tier` and `--second` (function-exact functions
+outside the relink that use a named stand-in: the rows where the name alone keeps code out).

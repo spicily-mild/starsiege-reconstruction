@@ -2,7 +2,7 @@
 """Writes the table rows and log entry a class run leaves for the lead, from the ```records block at the end of the agent's report (P2, 2026-11-25).
 
 usage (repo root):
-  python3 -I scripts/record_run.py NAME [--dry] [--report PATH]
+  python3 -I scripts/record_run.py NAME [--dry] [--report PATH] [--not-run 0xLO-0xHI NAME_OF_THE_BLOCK WHY]
 NAME = the agent's name; the report is the newest recon/notes/reports/NAME_*.md (or PATH). --dry prints every row and the log text and
 changes nothing. Real run: tables/function_starts_extra.csv (kind recon_reported, confidence 0.8, one row per `start`; three retail
 instructions before and after each address are printed with scripts/retdis.py so the lead can see it is a real start), tables/blockers.csv,
@@ -29,7 +29,13 @@ class_run:                  fields = the class_runs.csv headers
 workaround:                 fields: kind / files / what / what_it_may_mean / evidence / resolution
 quirk:                      fields: text (the whole cell, starting with **Title.**) / files
 log:                        fields: session (e.g. 53rd) / text (one line; wrapped here)
+not_run:                    fields: range (0xLO-0xHI) / name / why     <- the run was no class and no file of its own
 ```
+NOT A RUN (2026-11-30, WORK_PACKAGES 4a; esshapeinst = the tail of esDamage.cpp cost 3 requests by hand): a `not_run` record, or the option
+`--not-run 0xLO-0xHI NAME WHY` when the report has none (the lead's decision after reading it; a report without any ```records block is
+then taken too), writes one row lo,hi,name,why of tables/not_class_runs.csv (read by class_queue.py and work_coverage.py: the block leaves
+the queue). `why` gets " (REPORT PATH). DATE" unless it names the report already. Key: lo and hi; an existing row with the same name and why
+(its date aside) is skipped, with other cells it is a contradiction. With such a record the "NO class_run RECORD" warning is not printed.
 A key may repeat (several starts). Unknown key, unknown or missing or repeated field, empty value, text outside a record, a field line before
 any key: an error naming the line number, nothing written. Blank lines are ignored.
 
@@ -38,14 +44,19 @@ GATE (2026-11-25, one round): scripts/probes/record_run_fixture_shields.md holds
 found date and token suffix aside), and 6 of 6 refusals on the existing rows (again 2026-11-26 with the run+file key, on ircjoin's real rows: 2 class_runs, 2 workarounds, quirk, log); `record_run.py --dry --report FIXTURE shields` and the non-dry call
 both exit 1 (REFUSED), git status of tables/docs unchanged. The write path was tested on a scratch copy of the tables and docs with a changed
 copy of the fixture (new address/names): one row per table appended (CRLF kept in function_starts_extra, LF elsewhere), C80 inserted after C79,
-the log entry after the last entry of the newest session, table_lint 0 bad, a second call refused. Not proven: the write on the real files
+the log entry after the last entry of the newest session, table_lint 0 bad, a second call refused.
+GATE of --not-run (2026-11-30, one round; known truth: the esshapeinst row of tables/not_class_runs.csv as written by hand): with the
+row's range, name and why (without its report path and date) on the real table: `the same row exists`, skipped (4 of 4 cells, date aside);
+on a scratch copy of the tool, tables and report with that row taken out: the row written, the table BYTE-IDENTICAL to the real one (cmp);
+a second call skipped; another name for the range, and a range inside it (0x464d00-0x465000): REFUSED, nothing written. Gate met.
+Not proven: a `not_run` record written by an agent in its block (same code path from the parser on). Not proven: the write on the real files
 (first new run) and `show_start` on a start after a `ret` (the shields start follows a constant pool, so only its after-lines show)."""
 import csv, glob, os, re, subprocess, sys, textwrap, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT); sys.path.insert(0, ROOT + '/scripts')
 TODAY = datetime.date.today().isoformat()
 T = {'starts': 'tables/function_starts_extra.csv', 'blockers': 'tables/blockers.csv', 'runs': 'tables/class_runs.csv',
-     'work': 'tables/workarounds.csv'}
+     'work': 'tables/workarounds.csv', 'notruns': 'tables/not_class_runs.csv'}
 QUIRKS, LOG = 'docs/BORLAND_QUIRKS.md', 'docs/PROGRESS_LOG.md'
 FIELDS = {
     'start': ['addr', 'evidence'],
@@ -54,10 +65,11 @@ FIELDS = {
     'workaround': ['kind', 'files', 'what', 'what_it_may_mean', 'evidence', 'resolution'],
     'quirk': ['text', 'files'],
     'log': ['session', 'text'],
+    'not_run': ['range', 'name', 'why'],
 }
 
 
-def parse(path):
+def parse(path, need_block=True):
     """-> list of (key, {field: value}, line number of the key). SystemExit with the line number on any fault."""
     recs, inside, blocks = [], False, 0
     for n, line in enumerate(open(path, encoding='utf-8'), 1):
@@ -80,7 +92,7 @@ def parse(path):
         if m.group(1) not in FIELDS[key]: sys.exit('%s:%d: %r has no field %r (fields: %s)' % (path, n, key, m.group(1), ', '.join(FIELDS[key])))
         if m.group(1) in d: sys.exit('%s:%d: field %r given twice' % (path, n, m.group(1)))
         d[m.group(1)] = m.group(2)
-    if not blocks: sys.exit('%s: no ```records block' % path)
+    if not blocks and need_block: sys.exit('%s: no ```records block' % path)
     for key, d, n in recs:
         miss = [f for f in FIELDS[key] if f not in d]
         if miss: sys.exit('%s:%d: record %r lacks field(s): %s' % (path, n, key, ', '.join(miss)))
@@ -118,10 +130,13 @@ def both(label, mine, theirs):
 def nows(s): return re.sub(r'\s+', '', s)
 
 
-def build(recs, name):
+DATE_END = re.compile(r'\.? \d{4}-\d\d-\d\d$')
+
+
+def build(recs, name, rep=''):
     """-> (rows per table, quirk row text, log text, contradictions, skipped). Rows are lists of cells; ids are the next free ones.
     A record whose row exists already with the same cells is skipped; one whose key exists with other cells is a contradiction."""
-    new = {'starts': [], 'blockers': [], 'runs': [], 'work': []}; quirk = log = None; bad = []; skip = []
+    new = {'starts': [], 'blockers': [], 'runs': [], 'work': [], 'notruns': []}; quirk = log = None; bad = []; skip = []
     old = {k: rows_of(p) for k, p in T.items()}
     same = lambda a, b: [x.strip() for x in a] == [x.strip() for x in b]
     nextw = max([int(r[0][2:]) for r in old['work'][1:] if re.fullmatch(r'W-\d+', r[0])] + [0]) + 1
@@ -164,6 +179,19 @@ def build(recs, name):
             elif ex: bad.append(both('quirk %r (key: its first 50 characters)' % d['text'][:40], ['| C?? | ' + mine], [ex[0]]))
             elif d['text'][:50] in qtxt: bad.append('quirk %r: its first 50 characters are in %s, but not in one table line' % (d['text'][:40], QUIRKS))
             else: quirk = '| C%d | %s | %s |' % (nextc, d['text'], d['files'])
+        elif key == 'not_run':
+            m = re.fullmatch(r'(0x[0-9a-fA-F]+)-(0x[0-9a-fA-F]+)', d['range'])
+            if not m or int(m.group(1), 16) >= int(m.group(2), 16): sys.exit('record at line %d: not_run range %r is not 0xLO-0xHI' % (n, d['range']))
+            why = d['why'] if rep and rep in d['why'] else '%s (%s)' % (d['why'].rstrip('. '), rep) if rep else d['why']
+            row = [m.group(1).lower(), m.group(2).lower(), d['name'], why if DATE_END.search(why) else '%s. %s' % (why, TODAY)]
+            ex = [r for r in old['notruns'][1:] + new['notruns'] if len(r) >= 4 and int(r[0], 16) == int(row[0], 16) and int(r[1], 16) == int(row[1], 16)]
+            if ex and ex[0][2].strip() == row[2].strip() and DATE_END.sub('', ex[0][3].strip()) == DATE_END.sub('', row[3].strip()):
+                skip.append('not_run %s-%s %r: the same row exists' % (row[0], row[1], row[2][:50]))
+            elif ex: bad.append(both('not_run %s-%s' % (row[0], row[1]), row, ex[0]))
+            else:
+                over = [r for r in old['notruns'][1:] + new['notruns'] if len(r) >= 4 and int(r[0], 16) < int(row[1], 16) and int(row[0], 16) < int(r[1], 16)]
+                if over: bad.append(both('not_run %s-%s overlaps another block of the table' % (row[0], row[1]), row, over[0]))
+                else: new['notruns'].append(row)
         elif key == 'log':
             mine = '- %s: %s' % (d['session'], d['text'])
             flat = re.sub(r'\n\s+', ' ', open(LOG, encoding='utf-8').read())
@@ -197,6 +225,10 @@ def main():
     args = sys.argv[1:]
     dry = '--dry' in args
     rep = args.pop(args.index('--report') + 1) if '--report' in args else None
+    notrun = None
+    if '--not-run' in args:
+        k = args.index('--not-run'); notrun = args[k + 1:k + 4]; del args[k + 1:k + 4]
+        if len(notrun) != 3 or any(x.startswith('--') for x in notrun): sys.exit('--not-run takes three values: 0xLO-0xHI NAME WHY')
     a = [x for x in args if not x.startswith('--')]
     if len(a) != 1: sys.exit(__doc__)
     name = a[0]
@@ -204,11 +236,12 @@ def main():
         reps = sorted(glob.glob('recon/notes/reports/%s_*.md' % name), key=os.path.getmtime)
         if not reps: sys.exit('no report recon/notes/reports/%s_*.md' % name)
         rep = reps[-1]
-    recs = parse(rep)
-    if not any(r[0] == 'class_run' for r in recs):       # 2026-11-26: 15 of 16 reports of that day had none; the queue kept listing Flyer, HudBase, ... as not worked
+    recs = parse(rep, need_block=not notrun)
+    if notrun: recs.append(('not_run', dict(zip(FIELDS['not_run'], notrun)), 0))
+    if not any(r[0] in ('class_run', 'not_run') for r in recs):       # 2026-11-26: 15 of 16 reports of that day had none; the queue kept listing Flyer, HudBase, ... as not worked
         print('NO class_run RECORD in %s: tables/class_runs.csv gets NO row from this call, and class_queue.py keeps listing the class as not worked. '
               'Write the row by hand (%s), the report path in its last cell; work_coverage.py --line counts reports without a row.' % (rep, ' / '.join(FIELDS['class_run'])))
-    new, quirk, log, bad, skip = build(recs, name)
+    new, quirk, log, bad, skip = build(recs, name, rep)
     print('report %s: %s' % (rep, ', '.join('%d %s' % (sum(1 for r in recs if r[0] == k), k) for k in FIELDS if any(r[0] == k for r in recs))))
     for r in new['starts']:
         print('start %s (retdis, 3 before / 3 after):' % r[0]); show_start(r[0])
@@ -243,10 +276,11 @@ def main():
             with open(p, 'w' if old is None else 'a', newline='', encoding='utf-8') as f: f.write(new_)
         print('written: ' + ', '.join(texts))
     nb = len(out['blockers']); nr = out['runs'][0] if out['runs'] else None
-    print('suggested STATUS line: - %s run recorded (record_run.py): %s%d new starts%s%s%s%s' % (
+    print('suggested STATUS line: - %s run recorded (record_run.py): %s%d new starts%s%s%s%s%s' % (
         name, '%s written %s, exact swapped %s; ' % (nr[0], nr[3], nr[4]) if nr else '', len(out['starts']),
         ' (%d records skipped: in the tables already)' % len(skip) if skip else '',
         ', %d blocker rows' % nb if nb else '', ', %s' % ', '.join(r[0] for r in out['work']) if out['work'] else '',
+        ''.join(', %s-%s is no run (%s)' % (r[0], r[1], r[2][:60]) for r in out['notruns']),
         ', quirk %s' % quirk.split()[1] if quirk else ''))
     print('table_lint%s: %s' % (' (dry: tables unchanged)' if dry else '', (subprocess.run(['python3', '-I', 'scripts/table_lint.py'], capture_output=True, text=True).stdout.strip().splitlines() or ['(no output)'])[-1]))
 

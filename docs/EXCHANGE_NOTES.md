@@ -910,3 +910,14 @@ says when to trust a row). Checked by hand in the pre-release exe, three new nam
 form %i, slot %i, angle %f"), 0x4ad060 `Vehicle::maneuverEvaluation` (0.4; 0249 0x49b0fc, label "ManeuverEvaluation %s:%i, maneuver %s"),
 0x558b9c `ChatScheduler::updateChannel` (0.4; 0230 0x52e78c). The other texts name console commands whose retail home was already
 named, or code absent from 1.000 (the 0249 modem/TAPI layer). Rows: our `tables/function_names_recon.csv`.
+
+## N-062 (2026-11-30) For all three: three tool changes of ours (no table of yours changes)
+`scripts/part_move.py` (new): moves one function block (`// 0xADDR` line to the closing brace) from a draft into a partial file and
+changes the file and its list line in one call, only after `swap_preflight.py` passed on a test copy; works on our private tree only,
+listed so you know it exists (TOOL_INDEX). `scripts/record_run.py`: new record `not_run` (range, name, why) and option `--not-run`,
+for a run that was no class and no file of its own; it writes `tables/not_class_runs.csv` (lo, hi, name, why: blocks of retail 1.000
+that are another file's inline or communal tail, five rows today; scripting and lab may read it to see which address ranges hold no
+class of their own). `scripts/standin_sweep.py --named`: column `2nd tier` (function-exact functions outside the relink that use a
+stand-in name the relink already names otherwise). A lesson for any tool of yours that finds functions by an address comment: 119 of
+our 159 such functions sit in files without address comments, and the first version read 0 without saying what it had not found;
+it now prints how each function was found and which were not.
