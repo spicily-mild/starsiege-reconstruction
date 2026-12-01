@@ -145,7 +145,11 @@ public:		//called by the ComboPopUp class
 protected:
    Bool stateDepressed;
    Region curHitRegion;
+public:
+   // reconstruction (retail 1.000): public (H-011). Tribes has it protected; retail MapViewDelegate::onKeyDown 0x547438 calls
+   // 0x5c9bfc on a GuiScrollCtrl (sources.py scrollByRegion: Tribes and Tribes 2 protected, no other outside caller).
    void scrollByRegion(Region reg);
+protected:
 
    virtual bool calcChildExtents(Point2I *pos, Point2I *ext);
 	virtual void calcScrollRects(void);

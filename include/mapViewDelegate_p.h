@@ -41,9 +41,7 @@ namespace SimGui
 // stand-ins for classes of other files (retail RTTI names; only the members called here)
 class GuiScrollCtrl : public ScrollCtrl
 {
-public:
-   // ScrollCtrl::scrollByRegion is protected in the Tribes header (HEADER REQUEST: public in retail, the delegate calls it); inline forwarder meanwhile
-   void scrollByRegion(Region r) { ScrollCtrl::scrollByRegion(r); }
+   // (was: an inline scrollByRegion forwarder while ScrollCtrl::scrollByRegion was protected; public since H-011)
 };     // RTTI 612 B, ctor 0x4deb00 (guiChatRecieve_p.h declares the same)
 class GuiSPHelpCtrl : public HelpCtrl            // 0x1cc B (spMainDelegate_p.h declares the same stand-in)
 {
