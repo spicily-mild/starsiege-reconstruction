@@ -1,0 +1,13 @@
+@@ old
+GWTreeView::~GWTreeView()
+{
+}
+@@ inlinehdr
+GWTreeView::~GWTreeView()
+{
+   treeList.~GWTreeList();
+}
+@@ bitsetfirst
+inline GWTreeView::~GWTreeView()
+{
+}

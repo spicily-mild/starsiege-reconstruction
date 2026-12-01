@@ -1,0 +1,27 @@
+{
+   SquadVehicleBlob blob = squadVehicleBlobs[slot];
+   float f;
+   char out[256];
+   char buf[256];
+   icon->loadVehicle(blob.size, blob.data);
+   Vehicle *v = icon->vehicle;
+   strcpy(buf, v->getDisplayName());
+   int len = strlen(buf);
+   if (len > 4)
+   {
+      if (stricmp(buf + len - 4, ".veh") == 0)
+         buf[len - 4] = 0;
+      else if (stricmp(buf + len - 4, ".fvh") == 0)
+         buf[len - 4] = 0;
+   }
+   name->setText(buf);
+
+   f = (int)(((((EngineTerm &)v->obj374).term() > v->def->turn7c ? v->def->turn7c : ((EngineTerm &)v->obj374).term()) * 3.6f + 0.05f) * 10.0f) * 0.1L;
+   sprintf(out, "%.2f", f);
+   out[strlen(out) - 1] = 0;
+   speed->setText(out);
+   f = (int)((v->mass414 + 0.05f) * 10.0f) * 0.1L;
+   sprintf(out, "%.2f", f);
+   out[strlen(out) - 1] = 0;
+   mass->setText(out);
+}

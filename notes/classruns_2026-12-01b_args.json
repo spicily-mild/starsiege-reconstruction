@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-01",
+ "items": [
+  {
+   "name": "gwtreeview",
+   "what": "the rows 0x4a95e4-0x4a99a4 next to GWTreeView/GWTreeList type descriptors (program code, NOT the window lib file)",
+   "range": "0x4a95e4-0x4a99a4",
+   "limits": "0x4a95e4-0x4a99b4",
+   "brief": "work/briefs/GWTreeView.md",
+   "header": "gwTreeView_p.h",
+   "stem": "gwTreeView",
+   "facts": "Nearest swapped file before your limits: recon/program/code/hercPlugin_p2.cpp 0x4a8eb0-0x4a8fb4 (not yours). Nearest swapped file after them: recon/program/code/helperSet_4a99b4.cpp 0x4a99b4-0x4a9aa8 (not yours). A Tribes file of the class's name is swapped already (tribes/darkstar/Window/Code/GWTreeView.cpp): these rows are its rest or another file, decide first. Lead: tribes GWTreeView.cpp is swapped whole at 0x56afec (window lib); these program-code rows sit among mission-editor type descriptors (SimTreeView, MissionEditor::SelectionSet, GWEditBox, RenderImage), so they are most likely out-of-line inline copies (dtors, vtable-emitted members of GWTreeView/GWTreeList from GWTreeView.h) emitted in a Starsiege mission-editor TU; check each function against recon/window/code/GWTreeView.cpp and the header inlines first, and say which file owns them before writing.",
+   "cap": 60
+  },
+  {
+   "name": "vehiclesumma",
+   "what": "the class SimGui::GuiVehicleSummaryCtrl and its file",
+   "range": "0x4da8fc-0x4db014",
+   "limits": "0x4da8fc-0x4dacc8",
+   "brief": "work/briefs/SimGui_GuiVehicleSummaryCtrl.md",
+   "header": "guiVehicleSummaryCtrl_p.h",
+   "stem": "simGuiVehicleSummaryCtrl",
+   "facts": "Nearest swapped file before your limits: recon/program/code/helperSet_4da808.cpp 0x4da808-0x4da8fc (not yours). Nearest swapped file after them: recon/program/code/helperSet_4dacc8.cpp 0x4dacc8-0x4dadbc (not yours).",
+   "cap": 60
+  },
+  {
+   "name": "mapviewdeleg",
+   "what": "the class SimGui::MapViewDelegate and its file",
+   "range": "0x5471dc-0x54a1d8",
+   "limits": "0x5470bc-0x547b64",
+   "brief": "work/briefs/SimGui_MapViewDelegate.md",
+   "header": "mapViewDelegate_p.h",
+   "stem": "mapViewDelegate",
+   "facts": "Nearest swapped file before your limits: recon/program/code/helperSet_546e2c.cpp 0x546e2c-0x546f20 (not yours). Nearest swapped file after them: recon/program/code/inputConfigDelegate_p1.cpp 0x547c48-0x54862c (not yours).",
+   "cap": 60
+  },
+  {
+   "name": "loaddisplay",
+   "what": "the class SimGui::GuiLoadDisplay and its file",
+   "range": "0x4f45c8-0x4f49bc",
+   "limits": "0x4f45c8-0x4f495c",
+   "brief": "work/briefs/SimGui_GuiLoadDisplay.md",
+   "header": "guiLoadDisplay_p.h",
+   "stem": "simGuiLoadDisplay",
+   "facts": "Nearest swapped file before your limits: recon/program/code/guiStatusDisp.cpp 0x4f27cc-0x4f2f58 (not yours). Nearest swapped file after them: recon/program/code/SimGuiGuiBmaAnimate.cpp 0x4f495c-0x4f50ec (not yours).",
+   "cap": 60
+  },
+  {
+   "name": "previewwin",
+   "what": "the class SimGui::GuiPreviewWin and its file",
+   "range": "0x4e081c-0x4e12e4",
+   "limits": "0x4e081c-0x4e1334",
+   "brief": "work/briefs/SimGui_GuiPreviewWin.md",
+   "header": "guiPreviewWin_p.h",
+   "stem": "simGuiPreviewWin",
+   "facts": "Nearest swapped file before your limits: recon/program/code/simGuiTicker_p4.cpp 0x4e0338-0x4e07d4 (not yours). Nearest swapped file after them: recon/program/code/fearGuiSmacker.cpp 0x4e1624-0x4e250c (not yours).",
+   "cap": 60
+  }
+ ]
+}

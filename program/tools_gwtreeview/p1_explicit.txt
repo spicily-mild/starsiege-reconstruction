@@ -1,0 +1,9 @@
+// Reconstruction (retail 1.000 0x4a96dc-0x4a99b4), Starsiege-only copy of the dtors of GWTreeView/GWTreeList.
+#include "gwTreeView_p.h"
+#include <g_bitmap.h>
+
+GWTreeView::~GWTreeView()
+{
+}
+
+GWTreeList *gwTreeListAnchor() { return new GWTreeList; }

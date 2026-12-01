@@ -1,0 +1,68 @@
+{
+   if ((bool)hFont)
+   {
+      GFXBitmap *a = frame->getBitmap(0);
+      sfc->drawBitmap2d(a, &offset, GFX_FLIP_NONE);
+      Point2I p(offset.x + extent.x - 1 - a->getWidth(), offset.y);
+      sfc->drawBitmap2d(a, &p, GFX_FLIP_X);
+      a = frame->getBitmap(1);
+      Int32 yb = offset.y + extent.y - 1 - a->getHeight();
+      p.x = offset.x;
+      p.y = yb;
+      sfc->drawBitmap2d(a, &p, GFX_FLIP_NONE);
+      p.x = offset.x + extent.x - 1 - a->getWidth();
+      sfc->drawBitmap2d(a, &p, GFX_FLIP_X);
+      RectI r(offset.x, frame->getBitmap(0)->getHeight() + offset.y, offset.x + 1,
+              offset.y + extent.y - 2 - frame->getBitmap(1)->getHeight());
+      sfc->drawRect2d_f(&r, 0xf4);
+      r.upperL.x = offset.x + extent.x - 3;
+      r.lowerR.x = offset.x + extent.x - 2;
+      sfc->drawRect2d_f(&r, 0xf4);
+      GFXBitmap *c = frame->getBitmap(0);
+      r.upperL.x = offset.x + c->getWidth();
+      r.upperL.y = offset.y;
+      r.lowerR.x = offset.x + extent.x - c->getWidth() - 2;
+      r.lowerR.y = offset.y + 15;
+      sfc->drawRect2d_f(&r, 0xf0);
+      Int32 tw = hFont->getStrWidth(text);
+      Point2I tp((r.lowerR.x - r.upperL.x - tw) / 2 + r.upperL.x,
+                 (r.lowerR.y - r.upperL.y - hFont->getHeight()) / 2 + r.upperL.y + textVPosDelta);
+      sfc->drawText_p(hFont, &tp, text);
+      GFXBitmap *d = frame->getBitmap(1);
+      r.upperL.x = offset.x + d->getWidth();
+      r.upperL.y = extent.y + offset.y - 3;
+      r.lowerR.x = offset.x + extent.x - d->getWidth() - 2;
+      r.lowerR.y = extent.y + offset.y - 2;
+      sfc->drawRect2d_f(&r, 0xf4);
+      Int32 top = frame->getBitmap(0)->getHeight() + 2;
+      Point2I ext;
+      ext.x = extent.x - 11;
+      ext.y = extent.y - top - 6;
+      Point2I pos;
+      pos.x = offset.x + 5;
+      pos.y = top + offset.y;
+      if ((bool)preview)
+      {
+         sfc->drawBitmap2d(preview, &pos, &ext, GFX_FLIP_NONE);
+      }
+      else if ((bool)hFontHL)
+      {
+         const char *s1 = SimTagDictionary::getString(manager, 0x1fc21);
+         Point2I q;
+         q.x = 0;
+         q.y = (ext.y >> 1) + pos.y - hFontHL->getHeight();
+         if (s1)
+         {
+            q.x = (ext.x - hFontHL->getStrWidth(s1) >> 1) + pos.x;
+            sfc->drawText_p(hFontHL, &q, s1);
+         }
+         const char *s2 = SimTagDictionary::getString(manager, 0x1fc22);
+         q.y += hFontHL->getHeight();
+         if (s2)
+         {
+            q.x = (ext.x - hFontHL->getStrWidth(s2) >> 1) + pos.x;
+            sfc->drawText_p(hFontHL, &q, s2);
+         }
+      }
+   }
+}

@@ -1,0 +1,12 @@
+start _SimGui_GuiPreviewWin_onRender_qqrp10GFX_0x4e0824: exact False, same size False, -S 89.0%, raw 60.9%
+round 1: 26 candidates
+  better: ctor_fields  exact False same size False -S 89.2 raw 65.6
+  better: ctor_fields  exact False same size False -S 89.4 raw 64.3
+  better: ctor_fields  exact False same size False -S 89.4 raw 66.0
+round 2: 77 candidates
+  better: ctor_fields+ctor_fields  exact False same size False -S 89.5 raw 67.0
+  better: ctor_fields+ctor_fields  exact False same size False -S 89.7 raw 65.7
+round 3: 80 candidates
+  better: ctor_fields+ctor_fields+swap_decls  exact False same size False -S 89.7 raw 66.2
+  better: ctor_fields+ctor_fields+ctor_fields  exact False same size False -S 89.8 raw 67.6
+best: ctor_fields+ctor_fields+ctor_fields -> exact False same size False -S 89.8 raw 67.6 (start -S 89.0 raw 60.9); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiPreviewWin_onRender_qqrp10GFX_0x4e0824/best.cpp.txt

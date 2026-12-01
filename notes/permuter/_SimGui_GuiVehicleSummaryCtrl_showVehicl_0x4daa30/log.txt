@@ -1,0 +1,7 @@
+start _SimGui_GuiVehicleSummaryCtrl_showVehicl_0x4daa30: exact False, same size False, -S 88.7%, raw 59.6%
+round 1: 16 candidates
+  better: swap_decls  exact False same size False -S 88.9 raw 55.8
+  better: inline_var  exact False same size False -S 92.9 raw 79.8
+round 2: 40 candidates
+round 3: 41 candidates
+best: inline_var -> exact False same size False -S 92.9 raw 79.8 (start -S 88.7 raw 59.6); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiVehicleSummaryCtrl_showVehicl_0x4daa30/best.cpp.txt

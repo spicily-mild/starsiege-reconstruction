@@ -1,0 +1,5 @@
+start _GWTreeView__bdtr_qqrv_0x4a96dc: exact False, same size False, -S 92.0%, raw 80.0%
+round 1: 0 candidates
+round 2: 0 candidates
+round 3: 0 candidates
+best: (none) -> exact False same size False -S 92.0 raw 80.0 (start -S 92.0 raw 80.0); body in -
