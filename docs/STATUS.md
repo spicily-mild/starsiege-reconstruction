@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 127th: tools T1 to T3 done (part_move.py, record_run --not-run, standin_sweep --second), no recon change; 126th: GuiPopUpMenu whole file in, camera queries Orbit/Fly/Tank/Herc in; 1071 files, 63.468%; ALL CHECKS PASSED.)**
+**State (2026-11-30, 128th: item C, two PlayerManager functions in as parts p0b/p0c, team-limit names fixed in guiServerInfo; 127th: tools T1 to T3 done (part_move.py, record_run --not-run, standin_sweep --second), no recon change; 126th: GuiPopUpMenu whole file in, camera queries Orbit/Fly/Tank/Herc in; 1071 files, 63.468%; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1070 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 18:30, 1071 swapped files): PASS, identical outside .reloc
-- from source: 1071 files: 1759511 B = 63.42% of game code, 242719 B = 57.95% of game data from source
-- status table: functions: functional 71, lib 701, matching 11222, unstarted 4055
-- status table: BYTES matching: 1760776 of 2774280 reconstructable (63.468%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1072 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-11-30 19:34, 1073 swapped files): PASS, identical outside .reloc
+- from source: 1073 files: 1761636 B = 63.50% of game code, 242719 B = 57.95% of game data from source
+- status table: functions: functional 69, lib 701, matching 11224, unstarted 4055
+- status table: BYTES matching: 1762904 of 2774280 reconstructable (63.545%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 159 functions, 42641 B; twins (same shape) 24 functions, 1359 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -25,7 +25,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 T. **Tools of 2026-11-30 (127th), done:** `part_move.py DRAFT 0xADDR PART` (one exact function into a part; part, draft and swaps line in one call, only on a preflight PASS; HARNESS "Part move"), `record_run.py --not-run`, `standin_sweep.py --named --second`.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
 B. **Next S1:** `class_queue.py` top HercPlugin consoleCallback 0x4a5268 (15 KB): a fresh agent; 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv). Next queue row: GuiPlayerInfoController (`make_brief.py` prints its Tribes relatives: back-port or class run).
-C. **`standin_sweep.py --named` (99 rows; `--second`: 5 rows, 4 second-tier functions, 3,169 B, all PlayerManager.cpp):** onPlayerReady 0x41fbd8 (teamCombatValueLimit/teamMassLimit crossed), onPlayerKilled 0x420a18 (teamIndex, broadcastMessage), setPlayerVehicle 0x420778 (configureVehicle), chooseTeam 0x41ccc0 (teamIndex): rename, add the `// 0xADDR` line, `part_move.py` into a PlayerManager_wpm part. Then by open bytes: versionString 0x6c3b9c = recordingVersion (12 functions), playHudSound = Sfx::Manager::play, stopDemo = DustManager::clearPools. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
+C. **Stand-in sweep (128th: onPlayerReady 0x41fbd8 and setPlayerVehicle 0x420778 in, as parts PlayerManager_p0b/p0c; the draft's head is now `PlayerManager_p.h`; onPlayerKilled and chooseTeam wait for E1b: their array templates sit at the data head).** Next by open bytes: versionString 0x6c3b9c = recordingVersion (12 functions), playHudSound = Sfx::Manager::play, stopDemo = DustManager::clearPools. A `--named` row: two names disagree; retail decides which is right. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.

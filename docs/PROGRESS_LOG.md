@@ -6127,3 +6127,22 @@ two header writes of the 126th session (verbatim), now refused; no other command
   in 3 of 3 rows. Result: 4 second-tier functions (3,169 B), all in PlayerManager.cpp, use a named stand-in: onPlayerReady 0x41fbd8
   (teamCombatValueLimit and teamMassLimit, crossed), onPlayerKilled 0x420a18 (teamIndex, broadcastMessage), setPlayerVehicle 0x420778
   (configureVehicle), chooseTeam 0x41ccc0 (teamIndex). The other 94 rows hold no second-tier function.
+
+## 2026-11-30 (128th): STATUS item C, the four second-tier PlayerManager functions
+- **The "crossed" team limits were crossed in guiServerInfo, not in PlayerManager.cpp.** Retail ESCSDelegate::onAdd reads
+  `$server::TeamCombatValueLimit` (string 0x6c3fb7) into 0x6b76b0 (fstp at 0x45e731) and `$server::TeamMassLimit` (0x6c3fd5) into
+  0x6b76b4 (0x45e772). GuiServerInfoController (0x4fa8f0, swapped guiServerInfo_p1.cpp) shows 0x6b76b4 at tag 0x2298c =
+  IDSIC_MAX_MASS_PER_TEAM and 0x6b76b0 at 0x2298a = IDSIC_MAX_COMBAT_VALUE_PER_TEAM (tables/tag_refs_retail.csv), but the source had
+  the two names the other way round. The relink map takes a data label from the names that swapped code uses (no recon file defines
+  the globals), so it showed the same crossing and standin_sweep reported PlayerManager.cpp (right) as the crossed one. Fixed in
+  guiServerInfo_p1.cpp and the draft guiServerInfo.cpp. Lesson: a `--named` row says that two names DISAGREE; retail decides which
+  one is right.
+- PlayerManager.cpp: stand-ins renamed to the relink's names (teamIndex -> sub_4194c4, broadcastMessage -> chat41b59cSendDelayed,
+  configureVehicle -> SimGui::labUnsuitable, unknown47b0a8 -> Vehicle::setPilotId; placeholder_names.csv). The draft's head (about
+  250 lines of declarations) moved into the private header `recon/include/PlayerManager_p.h` (globals extern there, defined in the
+  draft), so that single functions can go into parts. All four functions stay SAME-SHAPE (strict try_func).
+- `part_move.py`: onPlayerReady 0x41fbd8 (1,504 B) -> new part PlayerManager_p0b.cpp, setPlayerVehicle 0x420778 (616 B) ->
+  PlayerManager_p0c.cpp. NOT movable alone: onPlayerKilled 0x420a18 and chooseTeam 0x41ccc0. Their local arrays are initialized from
+  templates at the file's data head (0x6b7710 `{1,1,1,1}`, 0x6b76e0 `{0}`; E1B_PLAYERMANAGER_MAP.md), while their literals lie at
+  0x6b8847 and later. A part's _DATA must be one run, so they come in only with the whole file (E1b). chooseTeam also uses
+  gFlag_74d85c, a name no swapped file defines.
