@@ -2654,3 +2654,14 @@ addr,name,confidence,evidence
 0x54a628,SimGui::TrainingDelegate::startMission,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
 0x54a744,SimGui::TrainingDelegate::onMessage,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
 0x54a7bc,SimGui::TrainingDelegate::fillList,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x4bee64,drawRoundRect,30,exact recon (guiEnterTextEdit_p1.cpp); guess from what it draws (outline with cut corners); no caller in retail
+0x4bef88,drawRoundRect_f,30,"exact recon (guiEnterTextEdit_p1.cpp); guess from what it draws (filled, corner pixels left out); HUD callers"
+0x4bf000,drawFrame,30,"draft recon (guiEnterTextEdit.cpp, stop rule 94.2%); name of guiCellList_p.h; outline with 3-pixel corner arcs"
+0x4bf208,drawDottedRect,30,exact recon (guiEnterTextEdit_p2.cpp); guess; no caller in retail
+0x4bf2a4,drawDottedLineH,30,exact recon (guiEnterTextEdit_p2.cpp); guess: every third pixel along x
+0x4bf320,drawDottedLineV,30,exact recon (guiEnterTextEdit_p2.cpp); guess: every third pixel along y
+0x4bf3a0,validateSaveName,55,exact recon (guiEnterTextEdit_p2.cpp); scripting project name (code_analysis_names)
+0x4bf47c,SimGui::GuiEnterTextEdit::GuiEnterTextEdit,90,"exact recon (guiEnterTextEdit_p2.cpp); RTTI class, stores its vtable"
+0x4bf498,SimGui::GuiEnterTextEdit::onAdd,80,exact recon (guiEnterTextEdit_p2.cpp); vtable slot 13 = onAdd
+0x4bf4b8,SimGui::GuiEnterTextEdit::onKeyDown,80,exact recon (guiEnterTextEdit_p2.cpp); vtable slot 59 = onKeyDown
+0x4e278c,SimGui::GuiTextEdit::onKeyUp,70,exact recon (simGuiTextEdit_p0a.cpp); slot 58 = TextEdit::onKeyUp (was vfunc_58)

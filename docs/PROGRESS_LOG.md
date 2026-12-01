@@ -6212,3 +6212,17 @@ two header writes of the 126th session (verbatim), now refused; no other command
   the names met): no byte moved. The inline `teamMask()` (allowed teams) is another thing and keeps its name. placeholder_names.csv 3 rows.
 - **beamDist -> Tribes `m_distf`** (esBeamRenderImage_p18.cpp, first use of inline_helpers.py): still exact (swap_preflight 1 of 1), the helper is gone.
   Both: check_state --full ALL CHECKS PASSED, 1089 files, 63.996%.
+
+## 2026-12-01 (138th session)
+- **guiEnterTextEdit.cpp** (lead, no agent; file name GUESS 0.2): the queue's "SimGui::GuiCanvas" rows 0x4bee64-0x4bf47c were not GuiCanvas but the
+  next 1999 file, code 0x4bee64-0x4bf698 (guiCanvas.cpp before, fearGuiIRCAwayControl.cpp after), data 0x6cd474-0x6cd608 one block (".sae" header
+  literal, Dlg::Error twice, the reserved characters, the GuiEnterTextEdit vtable). Contents: six GFXSurface drawing helpers (0x4bf000's 676 B status row
+  is two functions: drawFrame and drawDottedRect 0x4bf208), validateSaveName (scripting name) and SimGui::GuiEnterTextEdit (ctor, onAdd: maxStrLen 20,
+  onKeyDown: Return sends the control's tag; implicit dtor, type descriptor, 11 thunks generated). 9 of 10 exact; swapped as _p1 0x4bee64 (2 fns)
+  and _p2 0x4bf208 6cd474 (7 fns + generated). drawFrame at the stop rule (blockers.csv; scripts/probes/drawframe_variants.py, 3 rounds).
+  Helper names GUESSES 0.3 (function_names_recon.csv). Forms: `Point2I a(x, y), b(x, y)` (not member stores) for drawRoundRect_f; the dotted-line
+  helpers `(b->x > a->x) ? *a : *b` and `(pt == *a) ? *b : *a` (Point2I::operator== returns int); `isspace` gives retail's `_ctype` test.
+- **guiTextEdit_p.h fix (multiplier):** `virtual void vfunc_58()` was a NEW virtual; retail slot 58 (0x4e278c) overrides TextEdit::onKeyUp. Every
+  vtable built on GuiTextEdit had a 70th slot (vtable_check: retail 69); GuiEnterTextEdit's vtable could not place. Renamed to
+  `onKeyUp(const Event &)` (placeholder_names.csv); simGuiTextEdit_p0a.cpp still exact. The literal "\\/:*?\"<>|" ends with two zero bytes in
+  retail: an explicit `\0` in the string reproduces it (GUESS).

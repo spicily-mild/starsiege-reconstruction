@@ -161,3 +161,4 @@ smokePuff.cpp,0x44f340-0x44fa18,"smokepuff 2026-12-01 (58 requests, 6.7M read, 4
 cdAudio.cpp (CDAudio + ShellMusic),0x55a65c-0x55b1fc,"shellmusic 2026-12-01 (74 requests, 9.8M read, 60k out)",22,"22 (whole file, gate waits on the netStats_p3 caller name shutdownA)",0,0,0,none,recon/notes/reports/shellmusic_2026-12-01.md
 simGuiHudTitleWin.cpp,0x50ad94-0x50b31c,"1 (48 requests, 5.4M read, 31k out)",12,12,0,0,0,none (thunks 0x50b2cc-0x50b314 compiler generated),recon/notes/reports/hudtitlewin_2026-12-01.md
 recon/program/code/trainingDelegate.cpp,0x54a408-0x54aa48,1,8,8,0,0,0,0,recon/notes/reports/trainingdelegate_2026-12-01.md
+guiEnterTextEdit.cpp (p1 + p2),0x4bee64-0x4bf698,"lead 2026-12-01 (138th, no agent)",10,9,0,0,1,"drawFrame 0x4bf000 (stop rule, blockers.csv)",docs/PROGRESS_LOG.md 2026-12-01 138th
