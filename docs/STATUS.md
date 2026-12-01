@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1074 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 21:33, 1075 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-30 21:46, 1075 swapped files): PASS, identical outside .reloc
 - from source: 1075 files: 1762575 B = 63.53% of game code, 243099 B = 58.04% of game data from source
 - status table: functions: functional 69, lib 701, matching 11237, unstarted 4042
 - status table: BYTES matching: 1763848 of 2774280 reconstructable (63.579%); libraries (linked from the original .lib) 54008 B excluded
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1 (129th):** HercPlugin consoleCallback 0x4a5268: runs hercplugin2+3 wrote all 47 cases in `hercPlugin_p3.cpp` (not in swaps; 13,400 of 15,432 B, 24.2% port_file; frame -0x6c4 vs -0x85c; W-060, W-061 stand-ins). One more round later (cases 0x18/0x17 from `recon/program/tools_hercplugin3/full.dis`, the frame), then the stop rule. W-060 fix FIRST (multiplier; plan: `recon/notes/w060_header_clash_2026-11-30.md`). GuiPlayerInfoController: 13 in (ctor waits C30; selectPlayer TWO-NAMES, waitRoomDelegate_p5). Next: SSIRCClient. 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv).
+B. **Order now (owner 2026-11-30, "All"; rows: WORK_PACKAGES 4a):** (1) W-060 header merge FIRST (plan: `recon/notes/w060_header_clash_2026-11-30.md`); (2) tool fixes (commit_both, record_run, matcher report); (3) `make_brief.py` "Known elsewhere", then S1 run SSIRCClient; (4) `switch_cases.py`, then round 3 of HercPlugin consoleCallback 0x4a5268 (`hercPlugin_p3.cpp`: 47 cases, 13,400 of 15,432 B, 24.2%; reports hercplugin2/3), then its stop rule. Each session starts with the ONE multiplier its work hits (4a). GuiPlayerInfoController: 13 in (ctor waits C30). 0x464c44-0x46545c waits on esDamage.cpp whole.
 C. **Stand-in sweep, now low value (129th: 0x6c3b9c one name `versionString`; Obj604::sub_46fca4 -> Vehicle::; `standin_sweep.py` block rule fixed; `--second` 0 rows: no function-exact code is held back by a name, so a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
