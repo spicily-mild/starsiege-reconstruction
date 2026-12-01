@@ -6163,3 +6163,4 @@ two header writes of the 126th session (verbatim), now refused; no other command
   (6 before, all false). So no function-exact code is held back by a stand-in name: item C gives correctness, not bytes.
 - Obj604::sub_46fca4 -> Vehicle::sub_46fca4 (the relink's name): three draft callers cast to Vehicle as the swapped vehicle_p1e.cpp
   does; 0x4740c8 stays DIFF 80.4% (not a name problem), 0x4792fc SAME-SHAPE. vehicle_p.h was-comment, placeholder_names row.
+- hercplugin2: consoleCallback draft 16 of 47 cases, compiles, not matched; case order and console variants found; report hercplugin2_2026-11-30.md

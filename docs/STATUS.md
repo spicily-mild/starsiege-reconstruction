@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1072 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 20:21, 1073 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-30 20:46, 1073 swapped files): PASS, identical outside .reloc
 - from source: 1073 files: 1761636 B = 63.50% of game code, 242719 B = 57.95% of game data from source
 - status table: functions: functional 69, lib 701, matching 11224, unstarted 4055
 - status table: BYTES matching: 1762904 of 2774280 reconstructable (63.545%); libraries (linked from the original .lib) 54008 B excluded
@@ -22,9 +22,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
-T. **Tools of 2026-11-30 (127th), done:** `part_move.py DRAFT 0xADDR PART` (one exact function into a part; part, draft and swaps line in one call, only on a preflight PASS; HARNESS "Part move"), `record_run.py --not-run`, `standin_sweep.py --named --second`.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Next S1 (129th: do this FIRST):** `class_queue.py` top HercPlugin consoleCallback 0x4a5268 (15 KB): a fresh agent; 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv). Next queue row: GuiPlayerInfoController (`make_brief.py` prints its Tribes relatives: back-port or class run).
+B. **Next S1 (129th: do this FIRST):** HercPlugin consoleCallback 0x4a5268 (15 KB): hercplugin2 (stopped at budget): 16 of 47 cases in `hercPlugin_p3.cpp` (not in swaps, 24.6%); next fresh agent writes the 31 cases left in the order of `recon/notes/reports/hercplugin2_2026-11-30.md`, then `funcdiff --slots`; W-060 (vehicle_p.h + Weapon.h clash: headers). Then GuiPlayerInfoController (brief made; no Tribes file: S1 run); 0x464c44-0x46545c waits on esDamage.cpp whole (not_class_runs.csv). Next queue row: GuiPlayerInfoController (`make_brief.py` prints its Tribes relatives: back-port or class run).
 C. **Stand-in sweep, now low value (129th: 0x6c3b9c one name `versionString`; Obj604::sub_46fca4 -> Vehicle::; `standin_sweep.py` block rule fixed; `--second` 0 rows: no function-exact code is held back by a name, so a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
