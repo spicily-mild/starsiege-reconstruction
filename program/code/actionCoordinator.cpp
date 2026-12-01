@@ -284,7 +284,7 @@ bool ActionCoordinator::processEvent(const SimEvent *event)
                if (delegate)
                {
                   float secs = 0.001L * (long double) (GetTickCount() - delegate->getLastReceivedTick());
-                  SimGui::HudHintWin *hint = (SimGui::HudHintWin *) manager->findObject(0x276);
+                  SimGui::HudBitmapCtrl *hint = (SimGui::HudBitmapCtrl *) manager->findObject(0x276);
                   if (hint)
                      hint->setLagging(secs > 0.75f);
                   SimMessageEvent::post(this, manager->getCurrentTime() + 0.375f, 1);

@@ -78,22 +78,15 @@ int hudCanvasLarge(SimManager *manager);             // 0x508aa0 (GUESS 0.3: the
 // sub_46f0ac) that clashed with the real Vehicle declarations (W-046, headers agent 2026-11-28; sources.py Vehicle / computerOn: the stub
 // and vehicle_p.h's flag514, now computerOn, are the same byte; simGuiHud.h HudVehicle +0x514 computerOn agrees).
 class Vehicle;
+#include "hudBitmapCtrl_p.h"     // SimGui::HudBitmapCtrl, the manager's object 0x276 (was the stand-in HudHintWin)
 namespace SimGui
 {
 // HudStatusWin (0x278 B, ctor 0x50c968) was SimGui::HudSimpleText (simGuiHud.h); removed 66th, 2026-11-26.
 void hudMeterShow(HudMtrCtrl *m, bool state);      // 0x513afc (GUESS 0.2)
 void hudPlaySound(SimObject *snd, int id);         // 0x5af408 (GUESS 0.2)
-// 0x50b31c: a HUD text window (0x1fc B; the one the manager gives id 0x276; byte +0x1f8 cleared by onAdd; addEntry 0x50b38c). GUESS 0.2
-class HudHintWin : public HudBaseCtrl
-{
-public:
-   char padH[0x1f8 - 0x1e8];
-   bool flag1f8;                     // 0x1f8
-   void setLagging(bool on) { flag1f8 = on; }   // GUESS 0.3 (lead, 2026-11-23): an inline setter; ActionCoordinator::processEvent 0x459a5c computes the bool in al (a direct member store gives cl)
-   char padH2[0x1fc - 0x1f9];
-   HudHintWin();                     // 0x50b31c
-   void addEntry(Int32 tag, Int32 arg);   // 0x50b38c
-};
+// 0x50b31c HudHintWin (a stand-in: "a HUD text window", GUESS 0.2) is SimGui::HudBitmapCtrl (RTTI 508 B, vtable 0x6dcd68; hudBitmapCtrl_p.h,
+// included at the top of this block). Was: HudHintWin::flag1f8 = shown, addEntry 0x50b38c = setBitmapTag, setLagging stays an inline setter
+// on HudBitmapCtrl (placeholder_names.csv, 140th).
 
 class HudManager : public TSControl
 {

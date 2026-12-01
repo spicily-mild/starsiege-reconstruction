@@ -116,14 +116,14 @@ bool HudManager::onAdd()
    manager->addObject(popup);
    addObject(popup);
    show(9);
-   HudHintWin *hint = new HudHintWin;
+   HudBitmapCtrl *hint = new HudBitmapCtrl;   // was HudHintWin
    manager->addObject(hint);
    manager->assignId(hint, 0x276);
    addObject(hint);
    hint->hudSlot63(Point2F(0.65f, 0.0f));
-   hint->addEntry(0x2712d, 0);
-   hint->addEntry(0x2712e, 1);
-   hint->flag1f8 = false;
+   hint->setBitmapTag(0x2712d, 0);
+   hint->setBitmapTag(0x2712e, 1);
+   hint->shown = false;
    resize(position, extent);
    return true;
 }
