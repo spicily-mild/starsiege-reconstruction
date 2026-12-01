@@ -98,8 +98,10 @@ public:
    Persistent::Base::Error read(StreamIO &sio, int, int);    // slot 0, 0x4fe04c
 };
 
-extern void shellMusicDuck(bool on);                 // 0x55ad70 (ShellMusic file; GUESS name 0.2: called with 1 when the briefing starts, 0 when it stops)
 };
+
+// global, not SimGui:: (129th: the spMainDelegate parts call it at file scope; name_conflicts TWO-NAMES 0x55ad70)
+extern void shellMusicDuck(bool on);                 // 0x55ad70 (ShellMusic file; GUESS name 0.2: called with 1 when the briefing starts, 0 when it stops)
 
 extern void makeFileName(int id, char *out);         // 0x553650 (SaveGame_p1.cpp, global): here the campaign date text
 
