@@ -30,10 +30,10 @@ void WeaponArray::addToHud(int i, Weapon *w)
    item->slot = i + 0x38;
    item->id = m->info->id;
    item->unk10 = -1;
-   item->weaponType = w->data->typeId;
+   item->weaponType = w->data->longNameTag;
    if (m->info->value > 0.0f)
       item->valueA = item->valueB = m->info->value;
    else
-      item->valueA = item->valueB = w->data->pad_cc;
+      item->valueA = item->valueB = w->data->damage;
    hudAdd(hud, item);
 }

@@ -14,7 +14,7 @@ int weaponIdOfTag(int tag)
 {
    for (int i = 0; i < weaponDefs.size(); i++)
    {
-      if (tag == weaponDefs[i]->tag)
+      if (tag == weaponDefs[i]->shortNameTag)
          return weaponDefs[i]->id;
    }
    return 0;

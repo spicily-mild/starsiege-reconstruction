@@ -180,7 +180,7 @@ WeaponMount::WeaponMount()
 // is higher than the hard point's is refused.
 bool WeaponMount::setWeapon(Weapon *w, Weapon **old)
 {
-   if (w != 0 && w->data->minLevel > info->level)
+   if (w != 0 && w->data->size > info->level)
       return false;
    if (weapon)
    {
@@ -381,11 +381,11 @@ void WeaponArray::addToHud(int i, Weapon *w)
    item->slot = i + 0x38;
    item->id = m->info->id;
    item->unk10 = -1;
-   item->weaponType = w->data->typeId;
+   item->weaponType = w->data->longNameTag;
    if (m->info->value > 0.0f)
       item->valueA = item->valueB = m->info->value;
    else
-      item->valueA = item->valueB = w->data->pad_cc;
+      item->valueA = item->valueB = w->data->damage;
    hudAdd(hud, item);
 }
 
@@ -454,7 +454,7 @@ void WeaponArray::applyList(WeaponList *list)
             {
                neww->detachFromReactor(reactor);
                neww->setOwner(0);
-               Console->printf("Can't mount %s on this hard point of %s", SimTagDictionary::getString(neww->data->typeId), obj->getName());
+               Console->printf("Can't mount %s on this hard point of %s", SimTagDictionary::getString(neww->data->longNameTag), obj->getName());
                manager->deleteObject(neww);
             }
          }
@@ -1083,7 +1083,7 @@ void WeaponArray::inspectRead(Inspect *inspector)
       *p = 0;
       for (int j = 0; j < weaponDataCount; j++)
       {
-         if (val == weaponDataList[j]->tag || val == weaponDataList[j]->typeId)
+         if (val == weaponDataList[j]->shortNameTag || val == weaponDataList[j]->longNameTag)
          {
             *p = weaponDataList[j]->id;
             break;
@@ -1106,7 +1106,7 @@ void WeaponArray::inspectWrite(Inspect *inspector)
       if (w == 0)
          cur = -1;
       else
-         cur = w->data->typeId;
+         cur = w->data->longNameTag;
       bool found = false;
       Inspect::SimTagValPair *pairs = new Inspect::SimTagValPair[weaponDataCount + 5];
       pairs[0].tag = 0x1fc21;
@@ -1116,9 +1116,9 @@ void WeaponArray::inspectWrite(Inspect *inspector)
       for (int j = 0; j < weaponDataCount; j++)
       {
          WeaponData *d = weaponDataList[j];
-         if ((mounts[i].info->type == 4 || d->loadName[0] != 0) && d->minLevel <= mounts[i].info->level)
+         if ((mounts[i].info->type == 4 || d->loadName[0] != 0) && d->size <= mounts[i].info->level)
          {
-            int tag = d->typeId;
+            int tag = d->longNameTag;
             if (tag == cur)
                found = true;
             q->tag = tag;

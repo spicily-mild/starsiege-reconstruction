@@ -80,7 +80,7 @@ int findWeaponIdByTag(int tag)
 {
    for (int i = 0; i < weaponDataCount; i++)
    {
-      if (tag == weaponDataList[i]->tag)
+      if (tag == weaponDataList[i]->shortNameTag)
          return weaponDataList[i]->id;
    }
    return 0;
@@ -197,7 +197,7 @@ bool Weapon::trigger()
    if (!canTrigger())
       return false;
    lastTime = manager->getCurrentTime();
-   if (data->effectId != -1)
+   if (data->soundTag != -1)
    {
       SimManager *m = manager;
       Sfx::Manager *fx = Sfx::Manager::find(m);   // was the stand-in EffectManager (soundFX.h inline)
@@ -212,7 +212,7 @@ bool Weapon::trigger()
          else
          {
             SimManager *m2 = manager;
-            int id = data->effectId;
+            int id = data->soundTag;
             TMat3F *tm = mount->getTransform();
             Sfx::Manager *f2 = Sfx::Manager::find(m2);   // was the stand-in EffectManager (soundFX.h inline)
             if (f2)

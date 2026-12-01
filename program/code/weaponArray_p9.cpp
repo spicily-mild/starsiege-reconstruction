@@ -11,7 +11,7 @@ bool Weapon::trigger()
    if (!canTrigger())
       return false;
    lastTime = manager->getCurrentTime();
-   int eid = data->effectId;
+   int eid = data->soundTag;
    if (eid != -1)
    {
       Sfx::Manager *fx = effectMgr(manager);
@@ -24,7 +24,7 @@ bool Weapon::trigger()
             fx->play();
          }
          else
-            effectHandle = (int)Sfx::Manager::PlayAt(manager, data->effectId, *mount->getTransform(), Point3F(0, 0, 0));
+            effectHandle = (int)Sfx::Manager::PlayAt(manager, data->soundTag, *mount->getTransform(), Point3F(0, 0, 0));
       }
    }
    if (thread)
@@ -59,7 +59,7 @@ bool Weapon::forceTrigger()
       return false;
    nextFireTime = now + data->reloadTime;
    lastTime = now;
-   int eid = data->effectId;
+   int eid = data->soundTag;
    if (eid != -1)
    {
       Sfx::Manager *fx = effectMgr(manager);
@@ -72,7 +72,7 @@ bool Weapon::forceTrigger()
             fx->play();
          }
          else
-            effectHandle = (int)Sfx::Manager::PlayAt(manager, data->effectId, *mount->getTransform(), Point3F(0, 0, 0));
+            effectHandle = (int)Sfx::Manager::PlayAt(manager, data->soundTag, *mount->getTransform(), Point3F(0, 0, 0));
       }
    }
    if (thread)

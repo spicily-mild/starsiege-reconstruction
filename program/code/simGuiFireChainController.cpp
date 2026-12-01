@@ -215,7 +215,7 @@ void GuiFireChainController::onRender(GFXSurface *sfc, Point2I offset, const Box
                {
                   WeaponData *d = findWeaponData(wp->typeId);
                   if (d)
-                     sfc->drawText_p(font, &p, SimTagDictionary::getString(manager, d->tag));
+                     sfc->drawText_p(font, &p, SimTagDictionary::getString(manager, d->shortNameTag));
                }
                p.y += 0x15;
             }

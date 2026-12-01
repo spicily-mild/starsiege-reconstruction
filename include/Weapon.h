@@ -36,7 +36,7 @@ struct Obj604;                           // vehicle_p.h (the object at Vehicle +
 class WeaponEffectList;
 
 // The hard point definition a WeaponMount points to (+0x24 of the mount). Offsets from WeaponMount::aim, getBaseRotation,
-// getLocalTransform and setWeapon: +4 level (compared with WeaponData::minLevel), +8 type (0 and 4 = free turret, 1..3 = fixed
+// getLocalTransform and setWeapon: +4 level (compared with WeaponData::size), +8 type (0 and 4 = free turret, 1..3 = fixed
 // facing, see getBaseRotation), +0xc int, +0x10 float, +0x14 name (copied to the mount, 32 bytes), +0x34 position, +0x40..+0x54
 // the two angle ranges (GUESS: a min/max pair per axis, the middle pair unused).
 class MountInfo
@@ -86,14 +86,16 @@ public:
    char  lgDisabledBmp[0x20];            // +0x70
    int   descriptionTag;                 // +0x90 (GUESS 0.4; was f90 of WeaponRecView)
    unsigned techBase;                    // +0x94 (mask: 7 default/A, 1 C, 2 H, 4 X; 0x4139b2..0x413a20; GUESS 0.4; was flags94 of WeaponRecView)
-   int   effectId;                       // +0x98 (-1: none)
-   int   tag;                            // +0x9c
-   int   typeId;                         // +0xa0
-   int   minLevel;                       // +0xa4
+   int   soundTag;                       // +0x98 (-1: none; newWeapon column "Sound_Tag", 0x413988; was effectId: passed to
+                                         //  Sfx::Manager::PlayAt; name from the datWeapon.cs column, 0.6)
+   int   shortNameTag;                   // +0x9c (weaponInfo1 column "ShortName_tag", argv[1], 0x413ab9; was tag; 0.6)
+   int   longNameTag;                    // +0xa0 (weaponInfo1 column "Longname_tag", argv[2], 0x413ad8; was typeId; 0.6)
+   int   size;                           // +0xa4 (newWeapon column "Size": S/M/L -> 1/2/3, a digit as given, 0x413900..0x413962;
+                                         //  compared with the hard point's MountInfo::level; was minLevel; 0.6)
    int   projectileId;                   // +0xa8 (was effectId in vehicle_p.h's copy, veh4 GUESS 0.3: Vehicle::onPreLoad passes it to 0x4487dc;
                                          //  the weaponAmmo script column names it, DatPlugin cases 0x3d/0x3e; W-060 merge 2026-11-30)
    char  loadName[0x20];                 // +0xac (veh6: the shape name of the weapon, used for its debris)
-   float pad_cc;                         // +0xcc
+   float damage;                         // +0xcc (newWeapon column "Damage", argv[5] as a float, 0x41399e; was pad_cc; 0.6)
    float reloadTime;                     // +0xd0 (GUESS)
    char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
    bool  hasCooldown;                    // +0xd5
@@ -338,7 +340,7 @@ public:
    int   unk08;                          // +0x08
    int   id;                             // +0x0c (MountInfo::id)
    int   unk10;                          // +0x10
-   int   weaponType;                     // +0x14 (WeaponData::typeId)
+   int   weaponType;                     // +0x14 (WeaponData::longNameTag)
    float valueA;                         // +0x18
    float valueB;                         // +0x1c
    bool  flag20;                         // +0x20
