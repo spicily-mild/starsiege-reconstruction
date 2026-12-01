@@ -15,6 +15,11 @@
 #include "simGuiDelegate.h"
 #include "simGuiActiveCtrl.h"
 #include "guiCombo_p.h"
+#include "guiProfilePack_p.h"
+#include "guiButton_p.h"
+#include "SaveGame.h"
+#include "simGuiTextEdit.h"
+namespace SimGui { void playIntroCinematic(SimManager *manager, Canvas *canvas); }   // 0x53fb3c (spMainDelegate_p2.cpp)
 
 namespace SimGui
 {

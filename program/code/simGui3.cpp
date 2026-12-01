@@ -10,11 +10,7 @@
 #include "grdBlock.h"
 #include "grdFile.h"
 #include "simGui3_p.h"
-#include "guiProfilePack_p.h"
-#include "guiButton_p.h"
-#include "SaveGame.h"
-#include "simGuiTextEdit.h"
-namespace SimGui { void playIntroCinematic(SimManager *manager, Canvas *canvas); }   // 0x53fb3c (spMainDelegate_p2.cpp)
+// guiProfilePack_p.h, guiButton_p.h, SaveGame.h, simGuiTextEdit.h and the playIntroCinematic declaration moved to simGui3_p.h (H-019)
 
 namespace SimGui
 {
