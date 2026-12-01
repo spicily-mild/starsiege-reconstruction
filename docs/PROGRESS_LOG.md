@@ -6262,3 +6262,21 @@ two header writes of the 126th session (verbatim), now refused; no other command
   (weaponInfo1 ShortName_tag; was tag), +0xa0 longNameTag (Longname_tag; was typeId), +0xa4 size (Size S/M/L -> 1/2/3; was minLevel),
   +0xcc damage (Damage, float; was pad_cc). The uses agree: the fire-chain HUD draws the short name, "Can't mount %s" prints the long
   name. header_change.py Weapon.h: 211 same, 0 changed. Rows in tables/placeholder_names.csv.
+
+## 2026-12-01 (144th): wave 2026-12-01c, five Sonnet runs (capped), 4 in, 1119 -> 1124 files
+- Run wf_40826c3a-ee2, 24.5 min, 517k agent tokens, 2,879k cost units, 1,940 B in (0.67 B per 1,000 units; swarm_runs.csv).
+  Gate ALL CHECKS PASSED at 1124 files (BYTES matching 1,796,088 = 64.741%).
+- palettectrl (back-port FearGuiPaletteCtrl.cpp, file 0x4e12e4-0x4e1454): p1 onWake 0x4e12e4 and p2 setShellColors 0x4e1404 swapped;
+  setCanvasPalette 0x4e1334 (93%) and fixBlack 0x4e13ac (89%) differ in the Resource guard (retail branches on obj and obj->resource).
+  0x4e1454 is the GuiListLabel ctor, the next file.
+- simgui2: HudMtrIntDamage::update 0x524284 (576 B) swapped as simGui2.cpp; empty virtuals 0x5244c4/c8 and nine thunks wait on the ctor
+  0x523a30 (C30). TWO-NAMES 0x474d98 HudVehicle::announce (simGui2) vs Vehicle::announce: stand-in to fold. Request: simGuiHud.h
+  findSystemEntry/HudSystemEntry are stand-ins for Damage::getPart(int) 0x462398 / Damage::Component.
+- simgui3: ProfileDelegate file 0x5302d4-0x530a30; simGui3_p1 0x530304 (4 functions, 658 B) swapped; ctor exact but holds the
+  vtables; onMessage 0x530598 98% (frame 0x424 vs 0x41c, `face` in ebp). Request: move the extra includes of simGui3.cpp into simGui3_p.h.
+- forcescopeha: forceScopeHandler.cpp 0x40c6a0-0x40c84c whole (3 functions, 425 B). Request: rename Object289 -> ForceScopeHandler in
+  PlayerManager_p.h, hercPlugin_p2/_p3, PlayerManager_wpmp.cpp, then drop the Object289 shim in forceScopeHandler_p.h; esMain.cpp and
+  netStats.cpp could include forceScopeHandler_p.h.
+- damagechange: no file; 0x4474e8-0x447e04 is the Turret file's communal tail (DamageChangedEvent type descriptor 0x447564, implicit
+  dtor 0x4475c0). It follows from Turret::setTarget 0x445480 (builds event 0x451 inline; SimEvent + int at +0x20, 36 B). Unused
+  damageChangedEvent_p.h deleted by the lead.

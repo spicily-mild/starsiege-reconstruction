@@ -1140,3 +1140,8 @@ recon/program/code/simGuiVehicleView_p1.cpp 4edddc
 recon/program/code/FearGuiScrollCtrl.cpp 4deb00
 recon/program/code/simGuiSquadSummaryCtrl2.cpp 4db108 6d6620
 recon/program/code/fearGuiIRCActiveTextEdit.cpp 4bdadc 6cccd0
+recon/program/code/FearGuiPaletteCtrl_p1.cpp 4e12e4
+recon/program/code/FearGuiPaletteCtrl_p2.cpp 4e1404 6d737c
+recon/program/code/simGui2.cpp 524284 6debe5
+recon/program/code/simGui3_p1.cpp 530304 6e20bc
+recon/program/code/forceScopeHandler.cpp 40c6a0

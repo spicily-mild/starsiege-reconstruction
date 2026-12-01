@@ -44,3 +44,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-01,wf_89cc8316-59d,squadsummary2,claude-sonnet-5-5,117035,51,23699,4490244,166156,900,52,28.9,3,572,1 of 1,572,passed,
 2026-12-01,wf_89cc8316-59d,palette,claude-sonnet-5-5,124297,66,29004,5845004,220652,1171,68,33.1,12,1101,1 of 1,776,passed,
 2026-12-01,wf_89cc8316-59d,scrollctrl2,claude-sonnet-5-5,98500,17,14587,1207869,144225,482,19,9.6,3,568,0 of 1,0,passed,not in the list: FearGuiScrollCtrl_p1.cpp
+2026-12-01,wf_40826c3a-ee2,palettectrl,claude-sonnet-5-5,119357,48,29671,4179957,119355,805,48,18.7,2,133,2 of 2,160,passed,
+2026-12-01,wf_40826c3a-ee2,simgui2,claude-sonnet-5-5,81916,24,11749,1536359,102111,417,26,11.6,1,576,1 of 1,576,passed,
+2026-12-01,wf_40826c3a-ee2,forcescopeha,claude-sonnet-5-5,78870,14,8667,914547,52711,240,16,5.4,3,425,1 of 1,544,passed,
+2026-12-01,wf_40826c3a-ee2,simgui3,claude-sonnet-5-5,143862,54,35423,5586594,117703,971,56,24.5,5,660,1 of 1,660,passed,
+2026-12-01,wf_40826c3a-ee2,damagechange,claude-sonnet-5-5,93434,30,18292,2195515,67275,446,30,4.6,0,0,0 of 0,0,failed,

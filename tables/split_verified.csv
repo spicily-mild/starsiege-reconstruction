@@ -22,6 +22,7 @@ recon/program/code/simCameraEasy_p3.cpp,simCameraEasy_p3.obj,0x409878,0x4098cc,,
 recon/program/code/simCameraEasy_p4.cpp,simCameraEasy_p4.obj,0x409e84,0x40a1cc,,,1
 recon/program/code/simCameraEasy_p5.cpp,simCameraEasy_p5.obj,0x40b26c,0x40b41c,,,1
 recon/program/code/simCameraEasy_p6.cpp,simCameraEasy_p6.obj,0x40b4c4,0x40b570,,,1
+recon/program/code/forceScopeHandler.cpp,forceScopeHandler.obj,0x40c6a0,0x40c8c0,,,1
 recon/program/code/inputConfig.cpp,inputConfig.obj,0x40c8c0,0x40d548,0x6b556c,0x6b580c,2
 recon/program/code/helperSet_40d548.cpp,helperSet_40d548.obj,0x40d548,0x40d560,,,1
 recon/program/code/vehsys40d560_p2.cpp,vehsys40d560_p2.obj,0x40d7ec,0x40da84,,,1
@@ -474,6 +475,8 @@ recon/program/code/simGuiTicker_p8.cpp,simGuiTicker_p8.obj,0x4e01d8,0x4e0248,,,1
 recon/twins/int/code/J10F4e0308_4e0308.cpp,J10F4e0308_4e0308.obj,0x4e0308,0x4e0338,,,1
 recon/program/code/simGuiTicker_p4.cpp,simGuiTicker_p4.obj,0x4e0338,0x4e07d4,,,1
 recon/program/code/simGuiPreviewWin_p2.cpp,simGuiPreviewWin_p2.obj,0x4e101c,0x4e12e4,0x6d736c,0x6d737c,1
+recon/program/code/FearGuiPaletteCtrl_p1.cpp,FearGuiPaletteCtrl_p1.obj,0x4e12e4,0x4e1334,,,1
+recon/program/code/FearGuiPaletteCtrl_p2.cpp,FearGuiPaletteCtrl_p2.obj,0x4e1404,0x4e1454,0x6d737c,0x6d7434,1
 recon/program/code/fearGuiSmacker.cpp,fearGuiSmacker.obj,0x4e1624,0x4e250c,0x6d75a8,0x6d7840,4
 recon/program/code/simGuiTextEdit_p0a.cpp,simGuiTextEdit_p0a.obj,0x4e270c,0x4e2800,,,1
 recon/program/code/simGuiTextEdit_p0b.cpp,simGuiTextEdit_p0b.obj,0x4e2ae0,0x4e2c38,,,1
@@ -671,6 +674,7 @@ recon/program/code/simGuiHudTarget.cpp,simGuiHudTarget.obj,0x523438,0x52393c,0x6
 recon/program/code/helperSet_52393c.cpp,helperSet_52393c.obj,0x52393c,0x523a30,,,1
 recon/program/code/simGuiHud_p8.cpp,simGuiHud_p8.obj,0x523cec,0x524008,,,1
 recon/program/code/simGuiHud_p9.cpp,simGuiHud_p9.obj,0x5241a8,0x524284,,,1
+recon/program/code/simGui2.cpp,simGui2.obj,0x524284,0x5244c4,0x6debe4,0x6debf0,1
 recon/program/code/simGuiHudIntDamage_p0.cpp,simGuiHudIntDamage_p0.obj,0x524514,0x5245c4,,,1
 recon/program/code/helperSet_5245c4.cpp,helperSet_5245c4.obj,0x5245c4,0x5246b8,,,1
 recon/program/code/simGuiHudChat_p1.cpp,simGuiHudChat_p1.obj,0x524834,0x524c48,,,1
@@ -704,6 +708,7 @@ recon/program/code/scanXEntry.cpp,scanXEntry.obj,0x52c498,0x52cd0c,0x6e03fc,0x6e
 recon/program/code/helperSet_52cd0c.cpp,helperSet_52cd0c.obj,0x52cd0c,0x52ce00,,,1
 recon/program/code/persistent.cpp,persistent.obj,0x52ce00,0x5301e0,0x6e04a4,0x6e20bc,72
 recon/program/code/helperSet_5301e0.cpp,helperSet_5301e0.obj,0x5301e0,0x5302d4,,,1
+recon/program/code/simGui3_p1.cpp,simGui3_p1.obj,0x530304,0x530598,0x6e20bc,0x6e20fc,2
 recon/program/code/helperSet_530a30.cpp,helperSet_530a30.obj,0x530a30,0x530b24,,,1
 recon/program/code/helperSet_530e74.cpp,helperSet_530e74.obj,0x530e74,0x530f68,,,1
 recon/program/code/hostDelegate_p2.cpp,hostDelegate_p2.obj,0x532c30,0x532d54,,,1

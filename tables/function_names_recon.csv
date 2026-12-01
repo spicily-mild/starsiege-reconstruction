@@ -2784,3 +2784,17 @@ addr,name,confidence,evidence
 0x4ede44,SimGui::GuiVehicleView::showFile,30,exact recon (recon/program/code/simGuiVehicleView.cpp); guess from retail use
 0x4ede84,SimGui::GuiVehicleView::loadVehicle,30,exact recon (recon/program/code/simGuiVehicleView.cpp); guess from retail use
 0x4edecc,SimGui::GuiVehicleView::setVehicle,30,exact recon (recon/program/code/simGuiVehicleView.cpp); guess from retail use
+0x40c6a0,ForceScopeHandler::processEvent,30,exact recon (recon/program/code/forceScopeHandler.cpp); guess from retail use
+0x40c720,ForceScopeHandler::onDeleteNotify,30,exact recon (recon/program/code/forceScopeHandler.cpp); guess from retail use
+0x40c798,Object289::addSquadMember,30,exact recon (recon/program/code/forceScopeHandler.cpp); guess from retail use
+0x4e12e4,SimGui::GuiPaletteCtrl::onWake,30,exact recon (recon/program/code/FearGuiPaletteCtrl.cpp); guess from retail use
+0x4e1334,setCanvasPalette,20,"draft, not exact recon (recon/program/code/FearGuiPaletteCtrl.cpp); guess from retail use"
+0x4e13ac,fixBlack,20,"draft, not exact recon (recon/program/code/FearGuiPaletteCtrl.cpp); guess from retail use"
+0x4e1404,setShellColors,30,exact recon (recon/program/code/FearGuiPaletteCtrl.cpp); guess from retail use
+0x524284,SimGui::HudMtrIntDamage::updateLines,30,exact recon (recon/program/code/simGui2.cpp); guess from retail use
+0x5302d4,SimGui::ProfileDelegate::ProfileDelegate,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
+0x530304,SimGui::ProfileDelegate::~ProfileDelegate,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
+0x530338,SimGui::ProfileDelegate::onAdd,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
+0x530374,SimGui::ProfileDelegate::onNewContentControl,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
+0x53054c,SimGui::ProfileDelegate::showPage,30,exact recon (recon/program/code/simGui3.cpp); guess from retail use
+0x530598,SimGui::ProfileDelegate::onMessage,20,"draft, not exact recon (recon/program/code/simGui3.cpp); guess from retail use"
