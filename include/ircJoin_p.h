@@ -30,11 +30,15 @@ namespace SimGui
 // the stand-in name stays as a typedef (tables/placeholder_names.csv).
 typedef GuiIRCChannelFancyList GuiIRCChannelList;
 
-class GuiIRCActiveTextEdit : public TextEdit   // GUESS: stand-in (Tribes FGIRCActiveTextEdit); +0x45c = list
+// Stand-in, renamed (144th, run activetextedit): the real class is SimGui::GuiActiveTextEdit (retail RTTI; fearGuiIRCActiveTextEdit.h, base
+// GuiTextEdit). That header cannot be included here: it pulls simGuiTextEdit.h / guiTextEdit_p.h, which clash with ircConnect_p.h's stand-ins
+// TextEdit and GuiTextList (workarounds.csv). The class keeps the real NAME so the call links to associateList 0x4bdbe8; was GuiIRCActiveTextEdit.
+class GuiActiveTextEdit : public TextEdit
 {
 public:
    void associateList(GuiIRCChannelList *list);                        // 0x4bdbe8 (stores list at +0x45c)
 };
+typedef GuiActiveTextEdit GuiIRCActiveTextEdit;
 
 class GuiFancyScrollList_g : public Control    // GUESS: stand-in for GuiFancyScrollList
 {
