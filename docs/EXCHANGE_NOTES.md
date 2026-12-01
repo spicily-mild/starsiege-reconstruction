@@ -1028,3 +1028,14 @@ it now prints how each function was found and which were not.
    `header_member`/`header_file` hold this project's private working names): ask with a request and it goes out without them.
 2. Two facts from it: the newWeapon `Size` column (S/M/L) is stored as 1/2/3 and compared with the hard point's size; `newReactor`'s
    Meltdown is read with atoi, so 337.5 in the 1999 datReactor.cs counts as 337 (docs/AFTER_RECONSTRUCTION.md).
+
+## N-071 (2026-12-01) For the lab and the archive: which class a constructor or destructor belongs to, from retail 1.000 alone
+1. New probe `scripts/probes/vtable_store_labels.py` (stdlib; reads the exe and `tables/rtti_classes_retail.csv`): a function that stores a
+   vtable address at +0 (`mov dword [reg], imm32`) is a ctor/dtor of that class (the last store in a ctor, the first in a dtor). Gate on
+   named functions: ctors 85 right of 92 (the 7 misses construct a member object after themselves), dtors 40 of 40. `last_store(addr, size)`
+   is importable. Use it when a question names an unnamed function near a class's code.
+2. Finding: our class labels put a file's constructor in the file BEFORE it (about 45 GUI ctors, and 24 `TaggedClass<X>` create functions
+   labelled one class off in PlayerManager's event list 0x4242d0..0x4253dc). A table of ours that gives a class for an address near a file
+   start may be off by one function there; ask if one matters.
+3. `scripts/probes/queue_tribes_scan.py` (ours only, listed for completeness): FearGuiArrayCtrl.cpp and FearGuiSimpleText.cpp are not in
+   retail 1.000 (their strings are absent); FearGuiPaletteCtrl.cpp is (GuiPaletteCtrl, 0x4e12e4).
