@@ -722,6 +722,7 @@ recon/program/code/debriefDelegate_p2.cpp,debriefDelegate_p2.obj,0x542600,0x5427
 recon/program/code/helperSet_546e2c.cpp,helperSet_546e2c.obj,0x546e2c,0x546f20,,,1
 recon/program/code/inputConfigDelegate_p1.cpp,inputConfigDelegate_p1.obj,0x547c48,0x54862c,0x6e68e4,0x6e6a84,2
 recon/program/code/helperSet_54a2c8.cpp,helperSet_54a2c8.obj,0x54a2c8,0x54a3bc,,,1
+recon/program/code/trainingDelegate.cpp,trainingDelegate.obj,0x54a408,0x54aa48,0x6e6c50,0x6e6e30,2
 recon/program/code/snowfall_p1.cpp,snowfall_p1.obj,0x54ad2c,0x54b3b4,0x6e6e68,0x6e6e70,1
 recon/program/code/snowfall_p2a.cpp,snowfall_p2a.obj,0x54b440,0x54b7c8,,,1
 recon/program/code/snowfall_p2b.cpp,snowfall_p2b.obj,0x54b8d0,0x54bf24,0x6e6e70,0x6e6ecc,1

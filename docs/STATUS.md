@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 136th: HudTitleWin whole file exact and swapped (12 functions); blocker simCameraWaypoint_p3 resolved: 3 functions exact by Tribes inlines (C108), p4/p5 swapped, buildSegments functional; next in queue: TrainingDelegate (brief made, 0x54a408-0x54aa48); ALL CHECKS PASSED.)**
+**State (2026-12-01, 137th: TrainingDelegate whole file exact and swapped (8 fns, 1363 B; H-007 half); C108 tool done; next: `class_queue.py --top 5`; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1087 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 08:28, 1088 swapped files): PASS, identical outside .reloc
-- from source: 1088 files: 1772552 B = 63.89% of game code, 244323 B = 58.33% of game data from source
-- status table: functions: functional 70, lib 701, matching 11334, unstarted 3944
-- status table: BYTES matching: 1773840 of 2774280 reconstructable (63.939%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1088 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-01 09:49, 1089 swapped files): PASS, identical outside .reloc
+- from source: 1089 files: 1774152 B = 63.95% of game code, 244803 B = 58.45% of game data from source
+- status table: functions: functional 70, lib 701, matching 11346, unstarted 3932
+- status table: BYTES matching: 1775440 of 2774280 reconstructable (63.996%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 22 functions, 1318 B
 - compile coverage: 307 of 372 Tribes files compile

@@ -6197,3 +6197,13 @@ two header writes of the 126th session (verbatim), now refused; no other command
   (m_mat3.h) and Point3F::interpolate (m_point.h): onSimCameraQuery 90.0% -> exact, onSimObjectTransformQuery 95.2% -> exact, advance 85.6% -> exact (strict try_func.py).
   Swapped as simCameraWaypoint_p4.cpp 48f388 (615 B) and _p5.cpp 4901bc (444 B + two Vector communals). buildSegments: `float len;` first in its block fixed three slots
   (strict 98.3% -> 99.8%); the zero-load order stays after a second round: functional. Quirk C108; 4a multiplier row; 0x71e074 read from retail = hostile mask per team.
+
+## 2026-12-01 (137th session)
+- **TrainingDelegate class run** (one sonnet matcher, 61 tool uses, about 164k tokens): `recon/program/code/trainingDelegate.cpp` (file name GUESS 0.6),
+  retail 0x54a408-0x54aa48 whole file exact and swapped (8 functions, 1363 B; the Vector triple and the Responder thunk 0x54aa40 are generated);
+  private header `trainingDelegate_p.h` (persistent_p.h keeps an older short declaration in another TU: unify later). Names beyond onAdd/onMessage/
+  onNewContentControl/ctor GUESS 0.4-0.5. Compiler forms (report): fillList needs `bool completed = A && B && stricmp(..)==0;` and a loop-local
+  `TrainingMission *mission` (spilled as retail); onMessage is a switch with case bodies 0x1fbe0, 0x223bc, 0x186ad; startMission assigns
+  `int selected` before indexing. Lead added `DatRegistry::deleteAll()` to SaveGame.h (H-007, half: lists[9] open). check_state --full: ALL CHECKS
+  PASSED, 1089 files, 63.996%.
+- **C108 multiplier DONE:** `scripts/inline_helpers.py` (gate 2 of 2). Whole tree: 8 helpers with non-exact callers; beamDist = Tribes m_distf (name only).

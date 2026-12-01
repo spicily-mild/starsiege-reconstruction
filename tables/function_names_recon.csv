@@ -2646,3 +2646,11 @@ addr,name,confidence,evidence
 0x50b298,SimGui::HudTitleWin::read,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
 0x50b2bc,SimGui::HudTitleWin::inspectRead,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
 0x50b2c4,SimGui::HudTitleWin::inspectWrite,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x54a408,SimGui::TrainingDelegate::TrainingDelegate,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a44c,SimGui::TrainingDelegate::onNewContentControl,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a4b0,SimGui::TrainingDelegate::onAdd,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a4ec,SimGui::TrainingDelegate::updatePlayButton,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a58c,SimGui::TrainingDelegate::showPicture,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a628,SimGui::TrainingDelegate::startMission,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a744,SimGui::TrainingDelegate::onMessage,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
+0x54a7bc,SimGui::TrainingDelegate::fillList,30,exact recon (recon/program/code/trainingDelegate.cpp); guess from retail use
