@@ -3,15 +3,25 @@
 // GuiTabCtrl file before it ends with its ten Responder thunks 0x4f451c-0x4f4564, see guiTabCtrl.cpp). It ends with the nine
 // 8-byte Responder thunks 0x4f4914-0x4f4954 (this-0x6c jumps to ActiveCtrl's responder slots, "add eax,-0x6c"; the GUI file-end marker);
 // 0x4f495c is the GuiBmaAnimate file. Data: vtable 0x6d9768 and the Responder vtable 0x6d9878. No literals.
-// Run limits (brief): only 0x4f45c8-0x4f495c is written here. The constructor 0x4f456c (92 B, outside the limit) emits the vtable and the
-// nine thunks (C30), so this file holds only the four functions 0x4f45c8, 0x4f462c, 0x4f4684, 0x4f474c; the constructor, the persist
-// slots (TaggedClass 0x4d66ec etc.) and the thunks are left to whoever writes the constructor (request in the report).
+// Run limits (brief): the run wrote 0x4f45c8-0x4f495c; the lead added the constructor 0x4f456c the same day (142nd), which emits the
+// vtables and the nine thunks (C30): the file is now whole except the persist slots in the TaggedClass block (another file).
 // Sources (scripts/sources.py GuiLoadDisplay, 2026-12-01): no Tribes/fork class of the name; the Starsiege-only class is used by
 // waitRoomDelegate.cpp (tag 0x1fccd, a cast target) and its _p header stand-in; layout from the constructor and the functions below.
 #include "guiLoadDisplay_p.h"
 
 namespace SimGui
 {
+
+// 0x4f456c (lead, 2026-12-01): +0x1bc = SimpleText::fontNameTag, +0x1c8 = textTag (tribes simGuiSimpleText.h order: three font tags,
+// then textTag), +0x1a4/+0x1a8 = extent; bar zeroed first by its Resource constructor.
+GuiLoadDisplay::GuiLoadDisplay()
+{
+   fontNameTag = 0x24e02;
+   textTag = 0x1fccd;
+   extent.set(100, 30);
+   blinkOn = true;
+   phase = 0;
+}
 
 // 0x4f45c8 (slot 13)
 bool GuiLoadDisplay::onAdd()

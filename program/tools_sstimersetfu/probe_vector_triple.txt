@@ -1,0 +1,17 @@
+// Reconstruction (retail 1.000), Starsiege-only, PART 1 of the brief range 0x464974-0x464c44 (a probe, NOT swappable on its own).
+// Bounds (evidence): 0x464974-0x464b60 is a block of type descriptors (TS::Shape::Mesh, Vector<Damage::CollisionImageProfile>... data in
+// the code segment, no function); 0x464b60/0x464b90/0x464bac (48/28/152 B) is the Vector<Damage::CollisionImageProfile> dtor/ctor/
+// resize triple (8-byte elements: resize does shl 3), the template tail of the Damage/ESDamage file (esDamage_p2.cpp, 0x4624e0-0x464974,
+// whose draft says the same); 0x464c44 is ~ESShapeInstance-side code (calls ~MaterialList, ~ShapeInstance), the next file.
+// There is no SSTimerSet code in this range (SSTimerSet::FullSet functions are 0x4619d8-0x4620e0 and sit in ssTimerSet.cpp).
+// The triple is a COMDAT: it comes out of any TU that uses the instance; this probe only proves the template bytes.
+#include <sim.h>
+#include <esDamage.h>
+
+void probeCollisionImageProfileVector(Vector<Damage::CollisionImageProfile> *v, int n)
+{
+   v->push_back(Damage::CollisionImageProfile(n, 0));
+   Vector<Damage::CollisionImageProfile> w;
+   w.push_back(Damage::CollisionImageProfile(n, 0));
+   w.setSize(n);
+}

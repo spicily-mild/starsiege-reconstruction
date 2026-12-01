@@ -1,0 +1,5 @@
+start _ShapeGroupRep_bestMember_qqrv_0x44fb40: exact False, same size True, -S 100.0%, raw 64.3%
+round 1: 15 candidates
+round 2: 38 candidates
+round 3: 39 candidates
+best: (none) -> exact False same size True -S 100.0 raw 64.3 (start -S 100.0 raw 64.3); body in -

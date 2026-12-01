@@ -1,0 +1,31 @@
+{
+   PalEntry * e;
+   if (mode >= 8)
+      mode = 0;
+   palMode = mode;
+   Resource<GFXPalette> pal = SimGame::get()->getWorld(SimGame::CLIENT)->getPalette();
+   if ((bool) pal)
+   {
+      for (int i = 0; i < 8; i++)
+      {
+         PalEntry *e = &basePal[i];
+         int n = e->index;
+         pal->palette[0].color[n].peRed = e->r;
+         pal->palette[0].color[n].peGreen = e->g;
+         pal->palette[0].color[n].peBlue = e->b;
+      }
+      for (int j = 0; j < 6; j++)
+      {
+         e = &modePal[palMode][j];
+         int n = e->index;
+         pal->palette[0].color[n].peRed = e->r;
+         pal->palette[0].color[n].peGreen = e->g;
+         pal->palette[0].color[n].peBlue = e->b;
+      }
+      SimGame::get()->getWorld(SimGame::CLIENT)->setPalette(pal, -1);
+      pal->notePaletteChanged();
+   }
+   Hud::HudLayout *layout = (Hud::HudLayout *) manager->findObject(0x27b);
+   if (layout)
+      layout->layoutFlags = palMode;
+}
