@@ -307,6 +307,8 @@ recon/program/code/simCameraFly_p4.cpp,simCameraFly_p4.obj,0x48cea4,0x48cf60,,,1
 recon/program/code/simCameraFly_p5.cpp,simCameraFly_p5.obj,0x48d1c0,0x48d238,,,1
 recon/program/code/simCameraWaypoint.cpp,simCameraWaypoint.obj,0x48d53c,0x48eb88,0x6c7034,0x6c74a4,3
 recon/program/code/simCameraWaypoint_p2.cpp,simCameraWaypoint_p2.obj,0x48ef14,0x48f388,0x6c74a4,0x6c7538,1
+recon/program/code/simCameraWaypoint_p4.cpp,simCameraWaypoint_p4.obj,0x48f388,0x48f5f0,,,1
+recon/program/code/simCameraWaypoint_p5.cpp,simCameraWaypoint_p5.obj,0x4901bc,0x490378,,,1
 recon/program/code/helperSet_490904.cpp,helperSet_490904.obj,0x490904,0x4909f8,,,1
 recon/program/code/esBeamRenderImage_p17.cpp,esBeamRenderImage_p17.obj,0x4909f8,0x491394,0x6c7538,0x6c7568,1
 recon/program/code/esBeamRenderImage_p10.cpp,esBeamRenderImage_p10.obj,0x491394,0x4913a8,,,1
@@ -581,6 +583,7 @@ recon/program/code/hudManager_p6.cpp,hudManager_p6.obj,0x509f6c,0x50a204,0x6dc75
 recon/program/code/helperSet_50a454.cpp,helperSet_50a454.obj,0x50a454,0x50a548,,,1
 recon/simgui/code/simGuiHudButton_p1.cpp,simGuiHudButton_p1.obj,0x50aab4,0x50abbc,,,1
 recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4,,,1
+recon/simgui/code/simGuiHudTitleWin.cpp,simGuiHudTitleWin.obj,0x50ad94,0x50b31c,0x6dcbd8,0x6dcd3c,2
 recon/program/code/simGuiHudBase_p1.cpp,simGuiHudBase_p1.obj,0x50c174,0x50c378,,,1
 recon/program/code/simGuiHudBase_p2.cpp,simGuiHudBase_p2.obj,0x50c484,0x50c4e8,,,1
 recon/program/code/simGuiHudBase_p3.cpp,simGuiHudBase_p3.obj,0x50c4e8,0x50c528,,,1

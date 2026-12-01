@@ -2632,3 +2632,17 @@ addr,name,confidence,evidence
 0x55ad1c,updateShellMusicVolume,30,exact recon (recon/program/code/cdAudio.cpp); guess from retail use
 0x55ad70,shellMusicDuck,30,exact recon (recon/program/code/cdAudio.cpp); guess from retail use
 0x55ae28,ShellMusic::processEvent,30,exact recon (recon/program/code/cdAudio.cpp); guess from retail use
+0x48f388,SimCameraSpline::onSimCameraQuery,30,exact recon (recon/program/code/simCameraWaypoint_p3.cpp); guess from retail use
+0x48f5bc,SimCameraSpline::onSimObjectTransformQuery,30,exact recon (recon/program/code/simCameraWaypoint_p3.cpp); guess from retail use
+0x48f5f0,SimCameraSpline::buildSegments,20,"draft, not exact recon (recon/program/code/simCameraWaypoint_p3.cpp); guess from retail use"
+0x4901bc,SimCameraSpline::advance,30,exact recon (recon/program/code/simCameraWaypoint_p3.cpp); guess from retail use
+0x50ad94,SimGui::HudTitleWin::HudTitleWin,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50adcc,SimGui::HudTitleWin::onWake,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50af64,SimGui::HudTitleWin::onRender,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b154,SimGui::HudTitleWin::hasDescendant,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b1c4,SimGui::HudTitleWin::getMouseCursorTag,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b230,SimGui::HudTitleWin::titleHeight,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b274,SimGui::HudTitleWin::write,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b298,SimGui::HudTitleWin::read,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b2bc,SimGui::HudTitleWin::inspectRead,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use
+0x50b2c4,SimGui::HudTitleWin::inspectWrite,30,exact recon (recon/simgui/code/simGuiHudTitleWin.cpp); guess from retail use

@@ -495,6 +495,8 @@ recon/program/code/oneShotScoper_p2.cpp 458a48
 recon/program/code/oneShotScoper_p1.cpp 4588f0
 recon/program/code/simCameraWaypoint.cpp 48d53c 6c7034
 recon/program/code/simCameraWaypoint_p2.cpp 48ef14 6c74a4
+recon/program/code/simCameraWaypoint_p4.cpp 48f388
+recon/program/code/simCameraWaypoint_p5.cpp 4901bc
 recon/program/code/esNavMarker_p1.cpp 4884c4
 recon/program/code/esNavMarker_p1b.cpp 48861c
 recon/program/code/esNavMarker_p2.cpp 488a80
@@ -1106,3 +1108,4 @@ recon/program/code/guiCompList_p6.cpp 4e9a48
 recon/program/code/smokePuff.cpp 44f340 6b9ed0
 recon/program/code/turret_x4.cpp 445c2c   # Turret::distanceTo, lead 2026-12-01 (C54 inline helper; preflight PASS)
 recon/program/code/cdAudio.cpp 55a65c 6e9008   # shellmusic class run 2026-12-01 (CDAudio + ShellMusic; caller netStats_p3 renamed shutdownA -> stopShellMusic)
+recon/simgui/code/simGuiHudTitleWin.cpp 50ad94 6dcbd8

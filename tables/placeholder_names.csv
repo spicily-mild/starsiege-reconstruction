@@ -284,3 +284,5 @@ MountableDefinition::f0c,MountableDefinition::damage,member,mountable_p.h,+0xc,v
 sub_419278,componentTypeLabel,function,vehicle_p1*.cpp,0x419278,vehicle_p1*.cpp,raw address (compType_p1.cpp already defines the name),2026-11-30,uncommitted (headers H-003)
 sub_488e48 / sub_489610,ESNavMarker::setEnabled / ESNavMarkerEvent::post,function,"vehicle_m5.h, vehicle_m5*.cpp",0x488e48 / 0x489610,"vehicle_m5.cpp, vehicle_m5a-f.cpp",free stand-ins,2026-11-30,uncommitted (headers H-004)
 shutdownA,stopShellMusic,function,"netStats_p.h, netStats.cpp, netStats_p3.cpp, esMain.cpp",0x55ac80,ESMain::onExit,the first of the shutdown calls in ESMain::onExit (its job was not known),2026-12-01,135th session
+orientationMatrix,"TMat3F::set(QuatF const &, Point3F const &)",inline helper,simCameraWaypoint_p3/p4.cpp,0x48f388 0x48f5bc,recon/program/code/simCameraWaypoint_p4.cpp,matrix of a quaternion plus a position (stand-in; still in the swapped p2 timer event),2026-12-01,138th
+lerpPoint,"Point3F::interpolate(p1, p2, t)",inline helper,simCameraWaypoint_p3/p5.cpp,0x4901bc,recon/program/code/simCameraWaypoint_p5.cpp,linear interpolation of a point (stand-in),2026-12-01,138th

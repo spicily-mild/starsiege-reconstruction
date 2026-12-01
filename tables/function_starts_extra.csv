@@ -1754,6 +1754,7 @@ addr,kind,confidence,evidence
 0x559e00,data_ref,0.9,referenced from .data 0x6e8d3c
 0x55a198,data_ref,0.9,referenced from .data 0x6e8f9c
 0x55a2c8,data_ref,0.9,referenced from .data 0x6e8f68
+0x55a65c,recon_reported,0.8,"CDAudio::Redbook ctor, first user of vtable 0x6e9170, after ssircClient type descriptors; CDAudio::CDAudio"
 0x55a8d0,call_target,0.9,call at 0x55a988
 0x55aa48,call_target,0.9,call at 0x401fb1
 0x55ae28,data_ref,0.9,referenced from .data 0x6e9128
@@ -2515,4 +2516,3 @@ addr,kind,confidence,evidence
 0x6a3198,confirmed,1.0,@BayWatch@render$qqrp5HDC__
 0x6a4a9c,confirmed,1.0,@EditNode@displayNode$qqrp10NodeEditor
 0x6a5540,confirmed,1.0,@EditNet@clear$qqrv
-0x55a65c,recon_reported,0.8,"CDAudio::Redbook ctor, first user of vtable 0x6e9170, after ssircClient type descriptors; CDAudio::CDAudio"

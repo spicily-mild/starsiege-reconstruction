@@ -1,16 +1,16 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 135th: SmokePuff (10 functions) and cdAudio.cpp (CDAudio + ShellMusic, 22) whole files exact and swapped; Turret::distanceTo exact by C54 inline helper; nearestGroupMember functional; vehicleOrders class_runs row; next in queue: HudTitleWin (brief made); ALL CHECKS PASSED.)**
+**State (2026-12-01, 136th: HudTitleWin whole file exact and swapped (12 functions); blocker simCameraWaypoint_p3 resolved: 3 functions exact by Tribes inlines (C108), p4/p5 swapped, buildSegments functional; next in queue: TrainingDelegate (brief made, 0x54a408-0x54aa48); ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1084 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 08:05, 1085 swapped files): PASS, identical outside .reloc
-- from source: 1085 files: 1770077 B = 63.80% of game code, 243967 B = 58.25% of game data from source
-- status table: functions: functional 70, lib 701, matching 11309, unstarted 3969
-- status table: BYTES matching: 1771364 of 2774280 reconstructable (63.850%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1087 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-01 08:28, 1088 swapped files): PASS, identical outside .reloc
+- from source: 1088 files: 1772552 B = 63.89% of game code, 244323 B = 58.33% of game data from source
+- status table: functions: functional 70, lib 701, matching 11334, unstarted 3944
+- status table: BYTES matching: 1773840 of 2774280 reconstructable (63.939%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 22 functions, 1318 B
 - compile coverage: 307 of 372 Tribes files compile
@@ -23,8 +23,8 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061 CLOSED 134th (hercPlugin_p3 uses turret_p.h/PlayerManager.h; 23.6% unchanged). H-001..H-004 DONE (CompRec = MountableDefinition, componentTypeLabel, NavMarker stand-ins gone, W-058 resolved; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 has four names (teamHostility/hostileMask/teamMask/mapKindMask): one name after a retail check.
-C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
+B. **Multipliers (rows: WORK_PACKAGES 4a):** W-060/W-061, H-001..H-004 DONE 134th (PROGRESS_LOG; sub_4885a8 waits on 0x4885a8 swapped). H-005 open (Weapon.h WeaponData members, guicomplist). P9 closed. work_coverage CUT SHORT 7 -> 1 (mislabelled `tu`, N-069). Open: DatPlugin/ESBasePlugin `switch_cases.py --frame --regs` when that file is next; 0x71e074 has four names (teamHostility/hostileMask/teamMask/mapKindMask): one name after a retail check.
+C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, sub_479fbc. 0x71e074 = per-team HOSTILE mask (retail 0x4195d4/0x4195f4, PROGRESS_LOG 136th): rename teamHostility/teamMask/mapKindMask to `hostileMask`, fix the "allied" comments. 4a: helpers vs Tribes inlines (C108). Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
    V12 tree: `fork_names.py --dir data/tribes2_engine/engine`.
