@@ -6153,3 +6153,13 @@ two header writes of the 126th session (verbatim), now refused; no other command
   prints 6 rows for 2 functions (1,049 B). chooseTeam's body (lines 568-592) uses none of teamMask, broadcastSound, fn55ac80,
   gHostilitiesChanged, setGuiFlags (grep), and the sub_4194c4 row is a word match on another file's StaticShape member declaration.
   Both functions wait on data (above), not on a name. Before the session the tool found these functions by symbol. WORK_PACKAGES 4a row.
+
+## 2026-11-30, 129th session (STATUS C: names, one tool fix; no bytes)
+- 0x6c3b9c "V 001.000r": one name, `versionString` (was `recordingVersion` in playerPacketStream_p.h and its three swapped files; the
+  string is also the net handshake version and the console variable Version; both names are GUESSES, Tribes keeps it as `FearVersion`
+  in version.cpp; the retail string sits at the head of ESCSDelegate's data). placeholder_names row. check_state ALL CHECKS PASSED.
+- `standin_sweep.py --named` (4a blocker, two rounds): a block ends at the first column-0 `}`; a class written on one line no longer
+  makes the following file-scope declarations its members (18 false class rows, checked by hand). 96 -> 85 rows; `--second` 0 rows
+  (6 before, all false). So no function-exact code is held back by a stand-in name: item C gives correctness, not bytes.
+- Obj604::sub_46fca4 -> Vehicle::sub_46fca4 (the relink's name): three draft callers cast to Vehicle as the swapped vehicle_p1e.cpp
+  does; 0x4740c8 stays DIFF 80.4% (not a name problem), 0x4792fc SAME-SHAPE. vehicle_p.h was-comment, placeholder_names row.
