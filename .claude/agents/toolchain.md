@@ -10,3 +10,8 @@ data and linker layout track (plan §0a, M5a). Each rule in `docs/BORLAND_QUIRKS
 pass (`delink_retail.py --prep-only`) so it fails in seconds; open: quirk L3. When a teammate's relink fails, run
 `python3 -I scripts/relink_triage.py` and answer with the cause. Any delinker change must leave `tools/check_state --full` at
 `ALL CHECKS PASSED` with the committed `tools/swaps.txt`. Never copy Tribes code outside `recon/` or `work/`.
+
+**Waiting (2026-12-01: nine stuck loops of two headers agents, `docs/WORK_PACKAGES.md` §1.7):** never wait with a loop on
+`pgrep -f "check_state"` / `"commit_both.py"` / any PATTERN: `pgrep -f` matches the waiting shell's own command line, so the loop
+never ends. Run `tools/check_state --full` and `commit_both.py` in the foreground with a timeout (600000), or with
+run_in_background and let the harness report the end; is a check running? `flock -n work/.check_state.flock true || echo busy`.

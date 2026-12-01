@@ -20,3 +20,8 @@ build, the tables, side by side) and use what is there; say in the comment what 
 context, commit what passes, report what is open and stop, even if the brief is not finished. The lead starts a second brief.
 A header change is checked with `.venv/bin/python -I scripts/header_change.py HEADER` (includers built before and after) instead
 of a hand-written loop.
+
+**Waiting (2026-12-01: nine stuck loops of two headers agents, `docs/WORK_PACKAGES.md` §1.7):** never wait with a loop on
+`pgrep -f "check_state"` / `"commit_both.py"` / any PATTERN: `pgrep -f` matches the waiting shell's own command line, so the loop
+never ends. Run `tools/check_state --full` and `commit_both.py` in the foreground with a timeout (600000), or with
+run_in_background and let the harness report the end; is a check running? `flock -n work/.check_state.flock true || echo busy`.

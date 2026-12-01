@@ -20,3 +20,8 @@ Loop per target, in the job's order:
 
 Rules: never edit recon/, tools/, docs/, tables/ or .claude/; no inline asm, __emit__ or byte arrays; do not run tools/check_state;
 never run any exe. Keep tool output short (`| head -40`). Final reply: counts (SAME-SHAPE, DIFF, ERROR) and total tries, in 5 lines or fewer.
+
+**Waiting (2026-12-01: nine stuck loops of two headers agents, `docs/WORK_PACKAGES.md` §1.7):** never wait with a loop on
+`pgrep -f "check_state"` / `"commit_both.py"` / any PATTERN: `pgrep -f` matches the waiting shell's own command line, so the loop
+never ends. Run `tools/check_state --full` and `commit_both.py` in the foreground with a timeout (600000), or with
+run_in_background and let the harness report the end; is a check running? `flock -n work/.check_state.flock true || echo busy`.

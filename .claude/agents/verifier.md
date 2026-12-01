@@ -25,3 +25,8 @@ function proves nothing (use funcdiff at the claimed address).
 - "Nothing reads X" needs a whole-exe byte search for the address (all sections), not one code range.
 - A string elsewhere in a section says nothing about one file's data: check the file's own data range.
 - Write the report file you are asked for (`recon/notes/reports/`): reports are allowed, table and doc edits are not.
+
+**Waiting (2026-12-01: nine stuck loops of two headers agents, `docs/WORK_PACKAGES.md` §1.7):** never wait with a loop on
+`pgrep -f "check_state"` / `"commit_both.py"` / any PATTERN: `pgrep -f` matches the waiting shell's own command line, so the loop
+never ends. Run `tools/check_state --full` and `commit_both.py` in the foreground with a timeout (600000), or with
+run_in_background and let the harness report the end; is a check running? `flock -n work/.check_state.flock true || echo busy`.
