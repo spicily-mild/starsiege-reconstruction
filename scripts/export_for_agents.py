@@ -116,6 +116,8 @@ SETS = [  # (for, path or glob, what)
  ('both', 'tables/siege_extender_addresses_check.csv', 'N-052: the Siege Extender config.json (matthew-rindel) held against retail 1.000: 21 of 21 agree; its 1.004 GetGameRoot is a getClass'),
  ('archive', 'scripts/lzh_encode.py', 'N-016: the LZH encoder mis_tool.py imports'),
  ('archive', 'scripts/lzh_decode.py', 'N-016: the LZH decoder mis_tool.py imports (the same file as both/scripts/)'),
+ ('archive', 'scripts/msvc1999_ghidra_types.py', 'N-069: June 1999 PDB classes of retail size as Ghidra types (needs probes/msvc1999_check.py)'),
+ ('archive', 'scripts/SSApplyTypes.java', 'N-069: Ghidra headless script that applies those types and types this on named functions'),
  ('both', 'scripts/find_file.py', 'N-016: find a file by name in all four projects, the inbox, the exchange and the backup (read only; prints every root it searched)'),
 ]
 # Unpacked installer contents for the archive (owner 2026-11-28: "And the archive will need the contents please"). Only folders under
