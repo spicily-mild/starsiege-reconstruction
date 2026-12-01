@@ -1124,3 +1124,8 @@ recon/program/code/hercPlugin2_p1.cpp 4a9b58 6c924c
 recon/program/code/FearGuiBitmapCtrl_p1.cpp 4be0e8
 recon/program/code/FearGuiBitmapCtrl_p2.cpp 4be3f0
 recon/program/code/simGuiAdminPlayerList_p1.cpp 506920 6dbc77
+recon/program/code/gwTreeView_p1.cpp 4a9978
+recon/program/code/simGuiVehicleSummaryCtrl.cpp 4da8fc 6d63a0
+recon/program/code/mapViewDelegate.cpp 5471dc 6e6708
+recon/program/code/simGuiLoadDisplay.cpp 4f45c8
+recon/program/code/simGuiPreviewWin_p2.cpp 4e101c 6d736d

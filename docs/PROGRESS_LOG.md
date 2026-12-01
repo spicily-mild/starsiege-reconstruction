@@ -6240,3 +6240,10 @@ two header writes of the 126th session (verbatim), now refused; no other command
   block). Header recon/include/simGuiBulletSimpleText.h (retail form); debriefDelegate_p.h now includes it (its `Int32 bulletSize` GUESS replaced).
   Forms: `Point2I at(offset.x, offset.y)` (not `= offset`) and `hFont->fi.fontHeight` (unscaled, not getHeight()).
 - **grdMipMake.cpp (Tribes file, lead):** 1 of 1 exact at 0x5e3df0 with the older signature recon grdRender.cpp declares (dest GFXBitmap*, void).
+- gwtreeview 2026-12-01: 0x4a95e4 and 0x4a9724 are type-descriptor blocks, not code; ~GWTreeList 0x4a9978 exact and swapped as gwTreeView_p1;
+  ~GWTreeView 0x4a96dc 80% (no vptr store in retail); GWWindow::update 0x4a99a4 (16 B) is a header inline not reproducible
+- **142nd, wave of five (2026-12-01, Sonnet, capped 60):** +5,028 B (1103 -> 1108 files, 64.226% -> 64.407%). mapViewDelegate.cpp whole (10/10,
+  workaround W-064 dead reference); simGuiVehicleSummaryCtrl.cpp whole (4/4); simGuiLoadDisplay.cpp 4 of 14 (ctor 0x4f456c outside the limits
+  emits the vtable and 9 thunks: next pass); simGuiPreviewWin_p2 (onAdd, setBitmap; onRender 0x4e0824 and loadFrame 0x4e0f5c at ~89%, stop rule).
+  Guessed names: MapViewDelegate::layout 0x547698 (GUESS 0.4), HudMapView::zoom(bool) 0x50e154 (GUESS 0.3). Open name question: 0x50bdd0 is
+  HudPalModCtrl::HudPalModCtrl in mapViewDelegate/playDelegate_p1 but HudPopList's ctor in simGuiHud.h (one is wrong).

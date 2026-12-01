@@ -170,3 +170,8 @@ simGuiAdminPlayerList,0x506888-0x506d40,"1 (56 requests, 5.7M read, 38k out)",16
 FearGuiBitmapCtrl.cpp (SimGui::GuiBitmapCtrl),0x4be084-0x4be44c,"bitmapctrl2 2026-12-01 (31 requests, 2.6M read, 24k out)",8,4,2,0,0,1,recon/notes/reports/bitmapctrl2_2026-12-01.md
 simGuiSquadSummaryCtrl.cpp,0x4dadbc-0x4db014,"1 (2026-12-01 wave) (42 requests, 3.6M read, 24k out)",3,0,2,1,0,GuiSquadMissionHistoryCtrl 0x4db108-0x4db344 not worked (outside limits),recon/notes/reports/squadsummary_2026-12-01.md
 hudMtrCtrl_p1.cpp,0x523a30-0x523cec,"1 (15 requests, 0.8M read, 8k out)",1,0,0,0,1,ctor 0x523a30 (C30),recon/notes/reports/mtrctrl_2026-12-01.md
+gwTreeView,0x4a96dc-0x4a99b4,"1 (36 requests, 2.9M read, 30k out)",2,1,0,0,1,1,recon/notes/reports/gwtreeview_2026-12-01.md
+simGuiVehicleSummaryCtrl.cpp,0x4da8fc-0x4dacc8,"1 (67 requests, 7.0M read, 41k out)",4,4,0,0,0,0,recon/notes/reports/vehiclesumma_2026-12-01.md
+recon/program/code/mapViewDelegate.cpp,0x5471dc-0x547b64,"1 (75 requests, 9.2M read, 58k out)",10,10,0,0,0,none,recon/notes/reports/mapviewdeleg_2026-12-01.md
+"GuiLoadDisplay file (4 of 5 pieces: onAdd, setWaiting, onPreRender, onRender)",0x4f456c-0x4f4954,"loaddisplay 2026-12-01 (41 requests, 3.6M read, 30k out)",4 of 14,4,0,0,0,constructor 0x4f456c (emits vtable 0x6d9768/0x6d9878 and the nine Responder thunks 0x4f4914-0x4f4954),recon/notes/reports/loaddisplay_2026-12-01.md
+simGuiPreviewWin.cpp,0x4e081c-0x4e12e4,"1 (49 requests, 5.0M read, 37k out)",5,2,0,0,2,"onPreRender thunk (identical, waits for onRender), onRender 89% -S, loadFrame 89% -S",recon/notes/reports/previewwin_2026-12-01.md

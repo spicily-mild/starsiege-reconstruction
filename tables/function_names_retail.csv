@@ -4610,7 +4610,8 @@ addr,size,best_name,method,confidence,addr_1004,pair_method,retail_vtable
 0x4e081c,8,,,,,,SimGui::GuiPreviewWin#43
 0x4e0824,1848,,,,,,SimGui::GuiPreviewWin#30
 0x4e0f5c,192,,,,,,
-0x4e101c,712,,,,0x4e555c,strings,SimGui::GuiPreviewWin#13
+0x4e101c,36,,,,0x4e555c,strings,SimGui::GuiPreviewWin#13
+0x4e1040,0,,start:extra,,,,
 0x4e12e4,80,SimGui::GuiPaletteCtrl::onWake,carried:vtable-override,80,0x4e5800,gap [size 80/80],SimGui::GuiPaletteCtrl#44
 0x4e1334,120,,,,0x4e5850,strings,
 0x4e13ac,88,,,,0x4e58c8,callee of 0x4e5850 [same-size],

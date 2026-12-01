@@ -1089,6 +1089,7 @@ addr,kind,confidence,evidence
 0x4dee4c,confirmed,1.0,@hs4ded94@HsRunTimer@$bctr$qqrv
 0x4dee60,confirmed,1.0,@hs4ded94@HsRunTimer@reset$qqrv
 0x4dee6c,confirmed,1.0,@hs4ded94@HsRunTimer@getElapsed$qqrv
+0x4e1040,confirmed,1.0,@SimGui@GuiPreviewWin@setBitmap$qqrpxc
 0x4e1b58,call_target,0.9,call at 0x4e1e29
 0x4e269c,recon_reported,0.8,"GuiTextEdit constructor: calls TextEdit::TextEdit 0x5be7f0, stores vtable 0x6d797c, first function of the GuiTextEdit/GuiTextList file (previous is GuiSPHelpCtrl tail 0x4e2664)"
 0x4e350c,confirmed,1.0,@SimGui@GuiTextList@insertEntry$qqri
