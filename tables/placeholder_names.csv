@@ -306,3 +306,4 @@ fn55ac80,stopShellMusic,function,PlayerManager_p.h,0x55ac80,PlayerManager.cpp (P
 CDAudio::play,CDAudio::playTracks,method,PlayerManager_p.h stand-in CDAudio,0x55a69c,PlayerManager.cpp,plays the track list of a CDAudioCommandEvent (command 0),2026-12-01,
 CDAudio::fn55a7d4,CDAudio::stopFaded,method,PlayerManager_p.h stand-in CDAudio,0x55a7d4,PlayerManager.cpp,retail address only (command 2),2026-12-01,
 CDAudio::fn55a7bc,CDAudio::clearPlaylist,method,PlayerManager_p.h stand-in CDAudio,0x55a7bc,PlayerManager.cpp,retail address only (command 3),2026-12-01,
+PageC_g,SimGui::GuiAdminController,class (typedef),waitRoomDelegate_p.h,tag 0x229e9,"waitRoomDelegate.cpp, waitRoomDelegate_p5.cpp",the third page of the wait room,2026-12-01,
