@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 137th: TrainingDelegate whole file exact and swapped (8 fns, 1363 B; H-007 half); C108 tool done; next: `class_queue.py --top 5`; ALL CHECKS PASSED.)**
+**State (2026-12-01, 138th: guiEnterTextEdit.cpp p1+p2 swapped (9 of 10 fns; queue row "GuiCanvas" was this file); guiTextEdit_p.h vfunc_58 -> onKeyUp (fixed a bogus 70th vtable slot for every GuiTextEdit subclass); next: SimTerrain::RenderImage 0x40c0d0 (`class_queue.py --top 5`); ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
