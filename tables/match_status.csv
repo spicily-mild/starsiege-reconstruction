@@ -5945,7 +5945,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x50b314,,class:SimGui::HudTitleWin,8,matching,100.0,0,,integration-relink,0
 0x50b31c,,class:SimGui::HudTitleWin,80,unstarted,,0,,,0
 0x50b36c,,class:SimGui::HudBitmapCtrl,32,matching,100.0,0,,integration-relink,0
-0x50b38c,,class:SimGui::HudBitmapCtrl,16,unstarted,,0,,,0
+0x50b38c,,class:SimGui::HudBitmapCtrl,16,matching,100.0,0,,integration-relink,0
 0x50b39c,,class:SimGui::HudBitmapCtrl,296,unstarted,,0,,,0
 0x50b4c4,,class:SimGui::HudBitmapCtrl,96,matching,100.0,0,,integration-relink,0
 0x50b524,,class:SimGui::HudBitmapCtrl,180,matching,100.0,0,,integration-relink,0
