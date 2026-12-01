@@ -21,7 +21,7 @@ void WaitRoomDelegate::setTabA(int v)
    ((VehicleLab_g *) content->findControlWithTag(0x2259c))->refresh();
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
-      c->m506ccc(v);
+      c->playerChanged(v);
 }
 
 void WaitRoomDelegate::setTabB(int v)
@@ -38,7 +38,7 @@ void WaitRoomDelegate::setTabB(int v)
       b->onClientAdded(v);
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
-      c->m506c94(v);
+      c->playerAdded(v);
 }
 
 void WaitRoomDelegate::setTabC(int v)
@@ -52,7 +52,7 @@ void WaitRoomDelegate::setTabC(int v)
       b->onClientRemoved(v);
    PageC_g *c = (PageC_g *) content->findControlWithTag(0x229e9);
    if (c)
-      c->m506cb0(v);
+      c->playerRemoved(v);
 }
 
 void WaitRoomDelegate::setTabD(int v)

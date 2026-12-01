@@ -1,0 +1,6 @@
+start _SimGui_GuiSquadSummaryCtrl_onWake_qqrv_0x4dae0c: exact False, same size False, -S 99.4%, raw 95.1%
+round 1: 21 candidates
+  better: swap_cmp  exact False same size True -S 100.0 raw 95.7
+round 2: 63 candidates
+round 3: 63 candidates
+best: swap_cmp -> exact False same size True -S 100.0 raw 95.7 (start -S 99.4 raw 95.1); body in /home/olli/claude/transfer/linux_kit/starsiege/recon/notes/permuter/_SimGui_GuiSquadSummaryCtrl_onWake_qqrv_0x4dae0c/best.cpp.txt

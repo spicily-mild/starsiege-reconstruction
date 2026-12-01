@@ -169,12 +169,13 @@ public:
    void onClientChanged(int v); void onClientAdded(int v); void onClientRemoved(int v); void onVehicleChanged(int v); void showMissionName();   // 0x4faec8 0x4fada0 0x4fae34 0x4faedc 0x4faef0 (GUESSES 0.3)
 };
 typedef GuiServerInfoController PageB_g;
-class PageC_g : public Control
+class GuiAdminController : public Control         // was PageC_g (adminplayerl 2026-12-01: retail 0x506c94/0x506cb0/0x506ccc are GuiAdminController members, list at +0x1ac; full class guiAdminPlayerList_p.h, not includable here: light views)
 {
 public:
-   virtual ~PageC_g();                                    // declared only (the destructor is out of line in retail)
-   void m506ccc(int v); void m506c94(int v); void m506cb0(int v);
+   virtual ~GuiAdminController();                         // declared only (the destructor is out of line in retail)
+   void playerChanged(int v); void playerAdded(int v); void playerRemoved(int v);   // 0x506ccc 0x506c94 0x506cb0 (was m506ccc m506c94 m506cb0; GUESS names 0.3)
 };
+typedef GuiAdminController PageC_g;
 class GuiLoadDisplay : public SimpleText            // RTTI 756 B (the loading-progress display; GUESS use here: shows the ghosting state)
 {
 public:

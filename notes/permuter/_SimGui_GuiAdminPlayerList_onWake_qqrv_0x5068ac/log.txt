@@ -1,0 +1,5 @@
+start _SimGui_GuiAdminPlayerList_onWake_qqrv_0x5068ac: exact False, same size True, -S 100.0%, raw 93.8%
+round 1: 13 candidates
+round 2: 36 candidates
+round 3: 31 candidates
+best: (none) -> exact False same size True -S 100.0 raw 93.8 (start -S 100.0 raw 93.8); body in -

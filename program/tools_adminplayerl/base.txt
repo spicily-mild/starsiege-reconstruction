@@ -1,0 +1,215 @@
+// Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiAdminPlayerList and SimGui::GuiAdminController (run `adminplayerl`, 2026-12-01).
+// File name a GUESS. BOUNDS (evidence): starts at the constructor 0x506888 (the function before, 0x506858, is GuiShutDownNotifyController::processEvent
+// [vtable slot 8 of another class, no private data]); ends with the ten Responder thunks of the controller 0x506ce8-0x506d38; 0x506d40 is the
+// helper set (helperSet_506d40.cpp). Data 0x6dbc77 (the three console variable names) up to the vtables 0x6dbcc0 / 0x6dbde8 (the class
+// vtable users are 0x506ae0 and 0x506888). Layout and names: guiAdminPlayerList_p.h.
+#include <string.h>
+#include "simAction.h"   // ".sae" (C38)
+#include "grdBlock.h"    // ".dtb"
+#include "grdFile.h"     // ".dtf"
+#include "guiAdminPlayerList_p.h"
+#include "PlayerManager.h"
+#include "simGuiCanvas.h"
+#include "console.h"
+#include "simGuiActiveCtrl.h"
+
+namespace SimGui
+{
+
+// 0x506888 (the vtables come with it)
+GuiAdminPlayerList::GuiAdminPlayerList()
+{
+   noDuplicates = false;
+}
+
+// 0x5068ac, slot 44: every player but the local one
+void GuiAdminPlayerList::onWake()
+{
+   Parent::onWake();
+   SimManager *m = manager;
+   PlayerManager *pm = dynamic_cast<PlayerManager *>(m->findObject(0x273));
+   if (pm)
+   {
+      Vector<PlayerManager::PlayerRep *> &clients = pm->clients;
+      for (int i = 0; i < clients.size(); i++)
+      {
+         if (clients[i]->id != manager->getId())
+            addPlayer(clients[i]->id);
+      }
+   }
+}
+
+// 0x506920
+void GuiAdminPlayerList::addPlayer(int id)
+{
+   if (!findPlayer(id))
+   {
+      SimManager *m = manager;
+      PlayerManager::PlayerRep *r = dynamic_cast<PlayerManager *>(m->findObject(0x273))->findClient(id);
+      insertEntry(r->name);
+      textList[0].data = (void *) id;
+      int sel;
+      char had = getSelectedPlayer(sel);
+      sort();
+      if (had)
+         selectPlayer(sel);
+   }
+}
+
+// 0x5069b0
+bool GuiAdminPlayerList::getSelectedPlayer(int &id)
+{
+   if (selectedRow == -1)
+      return false;
+   id = (int) textList[selectedRow].data;
+   return true;
+}
+
+// 0x5069d0
+void GuiAdminPlayerList::selectPlayer(int id)
+{
+   for (int i = 0; i < textList.size(); i++)
+   {
+      if (id == (int) textList[i].data)
+      {
+         setSelected(i);
+         return;
+      }
+   }
+   setSelected(-1);
+}
+
+// 0x506a08: swaps the row to the front and drops it
+void GuiAdminPlayerList::removePlayer(int id)
+{
+   if (textList.size() != 0)
+   {
+      Entry *e = findPlayer(id);
+      if (e)
+      {
+         Entry tmp = *e;
+         *e = textList[0];
+         textList[0] = tmp;
+         removeFirst();
+      }
+   }
+}
+
+// 0x506a74
+void GuiAdminPlayerList::refreshPlayer(int id)
+{
+   int sel;
+   bool had = getSelectedPlayer(sel);
+   removePlayer(id);
+   addPlayer(id);
+   if (had)
+      selectPlayer(sel);
+}
+
+// 0x506aac
+GuiTextList::Entry *GuiAdminPlayerList::findPlayer(int id)
+{
+   for (int i = 0; i < textList.size(); i++)
+      if (id == (int) textList[i].data)
+         return &textList[i];
+   return 0;
+}
+
+// 0x506ae0 (the vtables come with it)
+GuiAdminController::GuiAdminController()
+{
+   list = 0;
+}
+
+// 0x506b04: the kick and ban buttons (tags 0x1fe98, 0x1fe99) are active while a player is selected
+void GuiAdminController::updateButtons()
+{
+   bool on = list && list->getSelectedIndex() >= 0;
+   ActiveCtrl *kick = dynamic_cast<ActiveCtrl *>(findControlWithTag(0x1fe98));
+   if (on != kick->active)
+   {
+      kick->active = on;
+      kick->setUpdate();
+   }
+   ActiveCtrl *ban = dynamic_cast<ActiveCtrl *>(findControlWithTag(0x1fe99));
+   if (on != ban->active)
+   {
+      ban->active = on;
+      ban->setUpdate();
+   }
+}
+
+// 0x506bb4, slot 43
+void GuiAdminController::onPreRender()
+{
+   updateButtons();
+}
+
+// 0x506bbc, slot 44
+void GuiAdminController::onWake()
+{
+   list = dynamic_cast<GuiAdminPlayerList *>(findControlWithTag(0x229ea));
+}
+
+// 0x506bf8, Responder slot 51
+DWORD GuiAdminController::onMessage(SimObject *sender, DWORD msg)
+{
+   DWORD r;
+   switch (msg)
+   {
+      case 0x1fe98:
+      case 0x1fe99:
+      {
+         int id;
+         if (list->getSelectedPlayer(id))
+         {
+            Console->setIntVariable("$Gui::PlayerIdToKickBan", id);
+            Console->setVariable("$Gui::PlayerNameToKickBan", list->getSelectedText());
+            Console->setBoolVariable("$Gui::Kick", msg == 0x1fe98);
+            root->onMessage(0, 0x1adc9);
+            r = 0;
+         }
+         else
+            r = 0;
+         break;
+      }
+      default:
+         r = Responder::onMessage(sender, msg);
+   }
+   return r;
+}
+
+// 0x506c94
+void GuiAdminController::playerAdded(int id)
+{
+   if (manager->getId() != id)
+   {
+      GuiAdminPlayerList *l = list;
+      if (l)
+         l->addPlayer(id);
+   }
+}
+
+// 0x506cb0
+void GuiAdminController::playerRemoved(int id)
+{
+   if (manager->getId() != id)
+   {
+      GuiAdminPlayerList *l = list;
+      if (l)
+         l->removePlayer(id);
+   }
+}
+
+// 0x506ccc
+void GuiAdminController::playerChanged(int id)
+{
+   if (manager->getId() != id)
+   {
+      GuiAdminPlayerList *l = list;
+      if (l)
+         l->refreshPlayer(id);
+   }
+}
+
+};

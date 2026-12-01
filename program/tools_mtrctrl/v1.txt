@@ -1,0 +1,36 @@
+@@ old
+   copyStatusIds(&target->statusList, &sysIds);
+   idsDirty = true;
+   for (int i = 0; i < sysIds.size(); i++)
+   {
+      int id = sysIds[i];
+      if (id == 0x43 || id == 0x40)
+@@ A
+   Vector<Int32> *d = &sysIds;
+   copyStatusIds(&target->statusList, d);
+   idsDirty = true;
+   for (int i = 0; i < sysIds.size(); i++)
+   {
+      int id = sysIds[i];
+      if (id == 0x43 || id == 0x40)
+@@ B
+   HudStatusList *s = &target->statusList;
+   copyStatusIds(s, &sysIds);
+   idsDirty = true;
+   for (int i = 0; i < sysIds.size(); i++)
+   {
+      int id = sysIds[i];
+      if (id == 0x43 || id == 0x40)
+@@ C
+   copyStatusIds(&target->statusList, &sysIds);
+   idsDirty = true;
+   for (int i = 0; i < sysIds.size(); i++)
+   {
+      if (sysIds[i] == 0x43 || sysIds[i] == 0x40)
+@@ D
+   copyStatusIds(&target->statusList, &sysIds);
+   idsDirty = true;
+   for (int i = 0; i < sysIds.size(); i++)
+   {
+      int id = sysIds[i];
+      if (id == 0x43 || sysIds[i] == 0x40)
