@@ -177,6 +177,7 @@ recon/program/code/projectile_p7.cpp,projectile_p7.obj,0x44cbd0,0x44cc60,,,1
 recon/program/code/projectile_p8.cpp,projectile_p8.obj,0x44cf60,0x44cfa8,,,1
 recon/program/code/projectile_p9.cpp,projectile_p9.obj,0x44d030,0x44d050,,,1
 recon/program/code/projectile_p12.cpp,projectile_p12.obj,0x44ed00,0x44ee04,,,1
+recon/program/code/smokePuff.cpp,smokePuff.obj,0x44f340,0x44fa18,0x6b9ed0,0x6b9ed8,2
 recon/program/code/helperSet_44fa18.cpp,helperSet_44fa18.obj,0x44fa18,0x44fa30,,,1
 recon/twins/int/code/ShapeGroupRep_44fb18.cpp,ShapeGroupRep_44fb18.obj,0x44fb18,0x44fb40,,,1
 recon/program/code/helperSet_44fe80.cpp,helperSet_44fe80.obj,0x44fe80,0x44ff74,,,1

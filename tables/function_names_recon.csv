@@ -2600,3 +2600,13 @@ addr,name,confidence,evidence
 0x4e9350,SimGui::GuiCompList::getSelectedId,20,"draft, not exact recon (recon/program/code/guiCompList.cpp); guess from retail use"
 0x4e9a48,SimGui::GuiCompList::inspectWrite,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
 0x4e9aac,SimGui::GuiCompList::inspectRead,30,exact recon (recon/program/code/guiCompList.cpp); guess from retail use
+0x44f340,SmokePuff::SmokePuff,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f41c,SmokePuff::~SmokePuff,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f498,SmokePuff::tick,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f530,SmokePuff::buildContainerBox,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f5c8,SmokePuff::getShape,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f6a0,SmokePuff::onAdd,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f7fc,SmokePuff::onRenderQuery,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f910,SmokePuff::preLoad,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f940,SmokePuff::processEvent,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use
+0x44f98c,SmokePuff::processQuery,30,exact recon (recon/program/code/smokePuff.cpp); guess from retail use

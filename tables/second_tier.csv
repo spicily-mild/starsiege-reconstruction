@@ -61,7 +61,6 @@ addr,size,source,file,symbol
 0x423234,29,twin,job11,J11P423234::step
 0x42d8f0,18,twin,job03,findInt_guess
 0x4391ac,28,twin,job04,Vehicle::vfunc_63
-0x44f98c,22,twin,job11,J11Q44f98c::processQuery
 0x454200,61,recon,staticShape_p2,@SSRenderImage@$bctr$qqrv
 0x45bc90,19,twin,job08,DustManager_g::onRemove
 0x4782a4,513,twin,job01,StaticShapeB::fnLookup

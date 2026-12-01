@@ -1,18 +1,18 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 134th: four parallel jobs: header batch H-001..H-004 done, GuiCompList 13 in, June 1999 types in Ghidra (typed export), lab intake (R-064 answered, N-068); W-060 closed; ALL CHECKS PASSED.)**
+**State (2026-12-01, 135th: SmokePuff class run whole file exact and swapped (smokePuff.cpp 10/10, 1,652 B; Starsiege-only, a SimMovement subclass; Tribes smokePuff.cpp is another design); vehicleOrders got its missing class_runs row (stop rule since 2026-11-20); next in queue: ShellMusic, HudTitleWin (briefs made); ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
 File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
-- swaps.txt: 1081 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 23:44, 1082 swapped files): PASS, identical outside .reloc
-- from source: 1082 files: 1765240 B = 63.63% of game code, 243483 B = 58.13% of game data from source
-- status table: functions: functional 69, lib 701, matching 11266, unstarted 4013
-- status table: BYTES matching: 1766524 of 2774280 reconstructable (63.675%); libraries (linked from the original .lib) 54008 B excluded
+- swaps.txt: 1082 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
+- last relink (2026-12-01 07:42, 1083 swapped files): PASS, identical outside .reloc
+- from source: 1083 files: 1766992 B = 63.69% of game code, 243491 B = 58.13% of game data from source
+- status table: functions: functional 69, lib 701, matching 11278, unstarted 4001
+- status table: BYTES matching: 1768276 of 2774280 reconstructable (63.738%); libraries (linked from the original .lib) 54008 B excluded
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
-- second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 39667 B; twins (same shape) 23 functions, 1340 B
+- second tier, function-exact but NOT in the relink (second_tier.py, 2026-12-01): recon files 153 functions, 39667 B; twins (same shape) 22 functions, 1318 B
 - compile coverage: 307 of 372 Tribes files compile
 - reloc pages fully inside recon files 169, same order as retail: 165
 <!-- figures:end -->

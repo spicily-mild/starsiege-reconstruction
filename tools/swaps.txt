@@ -1103,3 +1103,4 @@ recon/program/code/guiCompList_p3.cpp 4e85b8
 recon/program/code/guiCompList_p4.cpp 4e8698
 recon/program/code/guiCompList_p5.cpp 4e9350
 recon/program/code/guiCompList_p6.cpp 4e9a48
+recon/program/code/smokePuff.cpp 44f340 6b9ed0
