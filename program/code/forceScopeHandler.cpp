@@ -36,7 +36,7 @@ void ForceScopeHandler::onDeleteNotify(SimObject *object)
 }
 
 // 0x40c798 (GUESS)
-void Object289::addSquadMember(Vehicle *v, float range)
+void ForceScopeHandler::addSquadMember(Vehicle *v, float range)
 {
    list.push_back((SimObject *) v);
    deleteNotify((SimObject *) v);

@@ -1325,7 +1325,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                            mate->assignName(names[i]);
                            mate->flag20d = true;
                            squadmates.push_back(mate);
-                           Object289::find(manager)->addSquadMember(mate);
+                           ForceScopeHandler::find(manager)->addSquadMember(mate);
                         }
                      }
                      Console->evaluate("order(\"PlayerSquad\\\\Player\", MakeLeader, true);", false);

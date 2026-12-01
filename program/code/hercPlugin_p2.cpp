@@ -8,17 +8,12 @@
 #include <simBase.h>
 
 class Vehicle;
-class Object289 : public SimObject
-{
-public:
-   static Object289 *find(SimManager *manager) { return (Object289 *) manager->findObject(0x289); }
-   void addSquadMember(Vehicle *v, float range = 1.0e31f);   // 0x40c798 (PlayerManager.cpp's twin)
-};
+#include "forceScopeHandler_p.h"     // ForceScopeHandler (was the stand-in Object289 declared here; H-018)
 
 // 0x4a8eb0 (GUESS name 0.3)
 void postCameraEasyEvent(SimManager *manager, const SimCameraEasyEvent &src)
 {
-   Object289 *squad = Object289::find(manager);
+   ForceScopeHandler *squad = ForceScopeHandler::find(manager);
    if (src.obj1)
       squad->addSquadMember((Vehicle *) src.obj1, 30.0f);
    if (src.obj2)

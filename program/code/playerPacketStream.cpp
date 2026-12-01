@@ -627,7 +627,7 @@ extern int gScopeSequence;
 
 // what the scope pass reaches in the objects it scopes: SimObject flags (+0x48, bit 0x200: the object keeps a stamp) and the stamp at +0x214 (a Vehicle member; GUESS 0.2)
 struct ScopeStamped { char pad[0x48]; BitSet32 flags; char pad4c[0x214 - 0x4c]; int stamp; };
-// the object with id 0x289 holds the squad's vehicles at +0x4c (see PlayerManager.cpp Object289; GUESS 0.2)
+// the object with id 0x289 holds the squad's vehicles at +0x4c (see forceScopeHandler_p.h ForceScopeHandler (was Object289); GUESS 0.2)
 struct SquadObject : public SimObject { Vector<ScopeStamped *> members; };
 
 // 0x41ab38 (slot 27): the server scopes, for the client, the control object, the squad, everything of interest near the client's position and the one-shot effects within 500 m

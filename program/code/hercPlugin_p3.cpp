@@ -53,12 +53,7 @@ public:
 // view stands in, so the mangled name is wrong until then.
 struct DamageDump { void dump(CMDConsole *, SimManager *); };
 // Object 0x289 (find by id) of the squad/scope code: PlayerManager.cpp's twin (hercPlugin_p2.cpp declares it the same way).
-class Object289 : public SimObject
-{
-public:
-   static Object289 *find(SimManager *manager) { return (Object289 *) manager->findObject(0x289); }
-   void addSquadMember(Vehicle *v, float range = 1.0e31f);   // 0x40c798
-};
+#include "forceScopeHandler_p.h"     // ForceScopeHandler (was the stand-in Object289 declared here; H-018)
 void postCameraEasyEvent(SimManager *manager, const SimCameraEasyEvent &src);   // 0x4a8eb0 (hercPlugin_p2.cpp)
 Vehicle *findGhostPlayer(SimGroup *root);        // 0x478cc4 (vehicle_p1.cpp)
 void sub_42d880(SimObject *obj);        // 0x42d880 (56 B, localNavIgnoreObject's callee; GUESS name, 0.1)
@@ -696,9 +691,9 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
             if (!veh)
                Console->printf("forceScope: can't find \"%s\"", argv[1]);
             else if (argc < 3)
-               Object289::find(manager)->addSquadMember((Vehicle *) veh);
+               ForceScopeHandler::find(manager)->addSquadMember((Vehicle *) veh);
             else
-               Object289::find(manager)->addSquadMember((Vehicle *) veh, (float) atof(argv[2]));
+               ForceScopeHandler::find(manager)->addSquadMember((Vehicle *) veh, (float) atof(argv[2]));
          }
          break;
       case 0x20:
@@ -902,7 +897,7 @@ const char *HercPlugin::consoleCallback(CMDConsole *con, int id, int argc, const
                      ev->p.z = 0.349066f;
                   else
                      ev->p.z = atof(argv[4]) * 0.017453292519943295;
-                  Object289::find(manager)->addSquadMember((Vehicle *) ev->obj);
+                  ForceScopeHandler::find(manager)->addSquadMember((Vehicle *) ev->obj);
                   ev->time = manager->getCurrentTime() + 0.25f;
                   ev->address.set(0x273);
                   manager->postEvent(ev);

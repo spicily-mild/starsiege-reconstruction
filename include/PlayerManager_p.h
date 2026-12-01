@@ -144,12 +144,7 @@ public:
    bool unknown54;                       // +0x54
    bool isBusy() { return !unknown54 && info->state == 3; }
 };
-class Object289 : public SimObject
-{
-public:
-   static Object289 *find(SimManager *manager) { return (Object289 *) manager->findObject(0x289); }
-   void addSquadMember(Vehicle *v, float range = 1.0e31f);   // 0x40c798
-};
+#include "forceScopeHandler_p.h"     // ForceScopeHandler (was the stand-in Object289 declared here; H-018)
 class Object28e : public SimObject       // object 0x28e of the manager (placeholder names, GUESS 0.1)
 {
 public:

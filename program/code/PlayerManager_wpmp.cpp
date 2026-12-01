@@ -156,12 +156,7 @@ public:
    bool unknown54;                       // +0x54
    bool isBusy() { return !unknown54 && info->state == 3; }
 };
-class Object289 : public SimObject
-{
-public:
-   static Object289 *find(SimManager *manager) { return (Object289 *) manager->findObject(0x289); }
-   void addSquadMember(Vehicle *v, float range = 1.0e31f);   // 0x40c798
-};
+#include "forceScopeHandler_p.h"     // ForceScopeHandler (was the stand-in Object289 declared here; H-018)
 
 class CDAudio : public SimObject         // retail RTTI: CDAudio 136 B
 {
@@ -683,7 +678,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                            mate->assignName(names[i]);
                            mate->unknown20d = true;
                            squadmates.push_back(mate);
-                           Object289::find(manager)->addSquadMember(mate);
+                           ForceScopeHandler::find(manager)->addSquadMember(mate);
                         }
                      }
                      Console->evaluate("order(\"PlayerSquad\\\\Player\", MakeLeader, true);", false);
