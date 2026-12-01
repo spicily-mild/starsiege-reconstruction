@@ -64,10 +64,10 @@ struct ShieldPart
 #include "mountable_p.h"                 // MountableDefinition (moved there 2026-11-29, one declaration with the other component definitions)
 struct ShieldDefinition : MountableDefinition      // 0xc4
 {
-   float f0b4;                           // +0xb4 capacity
-   float f0b8;                           // +0xb8 (handed to the effect list add, 0x54ce24, as its last argument)
-   float f0bc;                           // +0xbc recharge divisor
-   float f0c0;                           // +0xc0 strength
+   float chargeLimit;                    // +0xb4 capacity (was f0b4, GUESS 0.6 from datShield.cs, H-017)
+   float chargeRate;                     // +0xb8 (was f0b8; handed to the effect list add, 0x54ce24, as its last argument; GUESS 0.6, H-017)
+   float decayTime;                      // +0xbc recharge divisor (was f0bc; GUESS 0.6, H-017)
+   float constant;                       // +0xc0 strength (was f0c0; GUESS 0.6, H-017)
 };
 struct ShieldModulatorDefinition : MountableDefinition { float f0b4; };   // 0xb8
 struct ShieldAmplifierDefinition : MountableDefinition { float f0b4; };   // 0xb8

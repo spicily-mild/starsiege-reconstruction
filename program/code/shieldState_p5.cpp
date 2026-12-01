@@ -22,7 +22,7 @@ float ShieldState::absorb(ShieldHit *h, float factor)
    amount = items * amount;
    float rest = 0;
    float avail = focusScale * level * factor;
-   float strength = amp.factor() * def->f0c0;
+   float strength = amp.factor() * def->constant;
    if (mod.def)
    {
       float k = (focusScale - 1.0f) * mod.def->f0b4;
@@ -86,7 +86,7 @@ void ShieldState::setActive(bool on)
       {
          if (active)
          {
-            effect->add(&level, &justSwitched, getCapacity(), def->f0b8);
+            effect->add(&level, &justSwitched, getCapacity(), def->chargeRate);
             full = false;
             return;
          }

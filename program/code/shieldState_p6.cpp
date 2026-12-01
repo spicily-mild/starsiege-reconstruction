@@ -111,7 +111,7 @@ void ShieldState::pack(BitStream *s, int focusBits, int levelBits, int rotationB
    if (levelBits)
    {
       if (s->writeFlag(dirtyLevel && def))
-         s->writeInt((int)(level / def->f0b4 * ((1 << levelBits) - 1)), levelBits);
+         s->writeInt((int)(level / def->chargeLimit * ((1 << levelBits) - 1)), levelBits);
    }
    dirtyLevel = false;
    dirtyFocus = false;
@@ -150,6 +150,6 @@ void ShieldState::unpack(BitStream *s, int focusBits, int levelBits, int rotatio
       {
          float v = (float)s->readInt(levelBits) / (float)((1 << levelBits) - 1);
          if (def)
-            setLevel(def->f0b4 * v);
+            setLevel(def->chargeLimit * v);
       }
 }

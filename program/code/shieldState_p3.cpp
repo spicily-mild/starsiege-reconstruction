@@ -14,7 +14,7 @@ float ShieldState::getCapacity()
       return 0.0f;
    if (!part)
       return 1.0f;
-   return part->current * partScale * def->f0b4;
+   return part->current * partScale * def->chargeLimit;
 }
 
 // 0x465704

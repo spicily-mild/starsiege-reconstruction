@@ -22,6 +22,6 @@ float ShieldState::getLevelFraction()
    if (level == 0.0f)
       return 0.0f;
    float one = 1.0f;
-   float v = (level + 0.4f) / def->f0b4;
+   float v = (level + 0.4f) / def->chargeLimit;
    return min(one, v);
 }

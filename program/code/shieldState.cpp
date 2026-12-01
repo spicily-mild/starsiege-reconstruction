@@ -111,7 +111,7 @@ float ShieldState::getLevelFraction()
    if (level == 0.0f)
       return 0.0f;
    float one = 1.0f;
-   float v = (level + 0.4f) / def->f0b4;
+   float v = (level + 0.4f) / def->chargeLimit;
    return min(one, v);
 }
 
@@ -122,7 +122,7 @@ float ShieldState::getCapacity()
       return 0.0f;
    if (!part)
       return 1.0f;
-   return part->current * partScale * def->f0b4;
+   return part->current * partScale * def->chargeLimit;
 }
 
 // 0x465704
@@ -238,7 +238,7 @@ float ShieldState::absorb(ShieldHit *h, float factor)
    amount = items * amount;
    float rest = 0;
    float avail = focusScale * level * factor;
-   float strength = amp.factor() * def->f0c0;
+   float strength = amp.factor() * def->constant;
    if (mod.def)
    {
       float k = (focusScale - 1.0f) * mod.def->f0b4;
@@ -302,7 +302,7 @@ void ShieldState::setActive(bool on)
       {
          if (active)
          {
-            effect->add(&level, &justSwitched, getCapacity(), def->f0b8);
+            effect->add(&level, &justSwitched, getCapacity(), def->chargeRate);
             full = false;
             return;
          }
@@ -339,11 +339,11 @@ void ShieldState::tick(TMat3F *xf, float dt)
    }
    if (!active && level > 0.0f && dt > 0.00001f)
    {
-      level = level - (def->f0b4 * dt) / def->f0bc;
+      level = level - (def->chargeLimit * dt) / def->decayTime;
       if (level < 0.0f)
          level = 0;
    }
-   if (0.15f * def->f0b4 < level)
+   if (0.15f * def->chargeLimit < level)
       full = true;
    if (active && !justSwitched)
       setActive(false);
@@ -453,7 +453,7 @@ void ShieldState::pack(BitStream *s, int focusBits, int levelBits, int rotationB
    if (levelBits)
    {
       if (s->writeFlag(dirtyLevel && def))
-         s->writeInt((int)(level / def->f0b4 * ((1 << levelBits) - 1)), levelBits);
+         s->writeInt((int)(level / def->chargeLimit * ((1 << levelBits) - 1)), levelBits);
    }
    dirtyLevel = false;
    dirtyFocus = false;
@@ -492,7 +492,7 @@ void ShieldState::unpack(BitStream *s, int focusBits, int levelBits, int rotatio
       {
          float v = (float)s->readInt(levelBits) / (float)((1 << levelBits) - 1);
          if (def)
-            setLevel(def->f0b4 * v);
+            setLevel(def->chargeLimit * v);
       }
 }
 

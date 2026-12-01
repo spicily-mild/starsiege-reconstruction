@@ -18,7 +18,7 @@ float Axis::sub_466f3c() { ((CamAxis *) this)->refresh(); return value; }       
 bool ProbeA::sub_466f4c() { return on && r14->health > 0.0f; }                                 // 0x466f4c (D)
 float ProbeA::sub_466f74() { if (q10) return q10->f; return 0.0f; }                      // 0x466f74 (E)
 bool ToggledSystem::sub_466f90() { return on && r14->health > 0.0f; }                          // 0x466f90 (D)
-float ToggledSystem::sub_466fb8() { if (q10) return q10->f; return 0.0f; }               // 0x466fb8 (E)
+float ToggledSystem::sub_466fb8() { if (q10) return q10->rating; return 0.0f; }               // 0x466fb8 (E)
 namespace hs466f1c {
 struct HsRunTimer { Timer t; bool started; HsRunTimer(); void reset(); double getElapsed(); };   // RunTimer (vehicle_p.h)
 HsRunTimer::HsRunTimer() { started = false; }                                            // 0x466fd4

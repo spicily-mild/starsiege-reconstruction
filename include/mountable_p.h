@@ -102,7 +102,7 @@ struct ThermalDiffuserDefinition : MountableDefinition   // 0xc4 B (new 0xc4 in 
    float radius;                         // +0xb4
    float strength;                       // +0xb8
    float energyRate;                     // +0xbc
-   float f;                              // +0xc0 (the inline 0x47f1ac)
+   float rating;                       // +0xc0 (was f; newThermal "Rating", GUESS 0.6, H-016; the inline 0x47f1ac)
 };
 typedef char ThermalDiffuserDefinition_size_check[sizeof(ThermalDiffuserDefinition) == 0xc4 ? 1 : -1];
 
@@ -139,9 +139,10 @@ EngineDefinition *findEngineDefinition(int id);              // 0x40fc84 (GUESS 
 // (GUESS 0.4 for the class: the only definition of that size whose fields the cloak's 0x40f84c (+0xb4) and vehicle_m.h Obj9c8Target (+0xc0) read)
 struct ReactorDefinition : MountableDefinition   // 0xc4 B
 {
-   float f0b4;                           // +0xb4 (0x40f84c: the base range, times 1.1)
-   float f0b8, f0bc;                     // +0xb8, +0xbc
-   float f0c0;                           // +0xc0 (vehicle_m.h Obj9c8Target::f0c0: the damage of the destruction blast)
+   float output;                       // +0xb4 (was f0b4; newReactor "Output", GUESS 0.6, H-016; 0x40f84c: the base range, times 1.1)
+   float battery;                      // +0xb8 (was f0b8; newReactor "Battery", GUESS 0.6, H-016)
+   float f0bc;                           // +0xbc
+   float meltdown;                     // +0xc0 (was f0c0; newReactor "Meltdown", argv[4] atoi then fild, GUESS 0.6, H-016; vehicle_m.h Obj9c8Target::f0c0: the damage of the destruction blast)
 };
 typedef char ReactorDefinition_size_check[sizeof(ReactorDefinition) == 0xc4 ? 1 : -1];
 

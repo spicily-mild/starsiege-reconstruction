@@ -99,7 +99,7 @@ public:
    float reloadTime;                     // +0xd0 (GUESS)
    char  useAmmo;                        // +0xd4 (ammo count in the weapon at +0x1a0); was bool: retail 0x498420/0x498464/0x498768 read it with movsx, signed char (weaparr report 2026-11-26)
    bool  hasCooldown;                    // +0xd5
-   bool  flagD6;                         // +0xd6 (weaponGeneral third column "Converge", T/F)
+   bool  converge;                      // +0xd6 (weaponGeneral third column "Converge", T/F; was flagD6, GUESS 0.6 from the 1999 data file comments, H-015)
    bool  flagD7;                         // +0xd7 (weaponGeneral optional fourth argument: false only for 'F')
    bool  hasFlash;                       // +0xd8 (set by weaponMuzzle, case 0x3a)
    // weaponMuzzle(MuzzleShape, Trans MuzzleShape, FaceCamera, FlashColor R, G, B, FlashRange) (case 0x3a; column names, GUESSES 0.4)
@@ -138,7 +138,7 @@ public:
    float range;                          // +0x6c (WeaponArray::getMaxRange)
    char  pad70[0x79 - 0x70];
    bool  flag79;                         // +0x79
-   bool  flag7a;                         // +0x7a
+   bool  burnFuelWhileUnarmed;        // +0x7a (newMissile argv[30] "Burn Fuel While Unarmed", letter switch; was flag7a, GUESS 0.6, H-015)
    char  pad7b[0x90 - 0x7b];
    bool  flag90;                         // +0x90 (set: the projectile is created through 0x498c40, else through 0x498f78)
    char  pad91[0x137 - 0x91];

@@ -10,7 +10,7 @@
 float CloakState::getScope(Obj9c8 *o)
 {
    float k = 1.1f;
-   float t = o->ref ? ((ReactorDefinition *) o->ref)->f0b4 : 0.0f;
+   float t = o->ref ? ((ReactorDefinition *) o->ref)->output /* was f0b4, H-016 */ : 0.0f;
    float dist = k * t;
    if (mass > rec->f0b4) {
       float x = (mass / rec->f0b4 - 1.0f) * 2.0f;
