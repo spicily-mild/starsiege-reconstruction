@@ -4,7 +4,7 @@
 // Vehicle/Projectile/ESBeam. The three ints at +0/+4/+8 are read through an int cast of the Point3F lastSent (posCode_p.h declares floats;
 // HEADER REQUEST: lastSent as int zoneX, zoneY, z).
 // STATE 2026-12-01 (camerawaypoi), funcdiff.py similarity: ctor 51.4%, terrainHeight 49.1%, sub_49045c 57.1%, sub_490564 100.0% (exact bytes, 182 B),
-// sub_49061c 73.8%. Nothing swapped: the run is not contiguous-exact (ctor first). See recon/notes/reports/camerawaypoi_2026-12-01.md. Constants 24576.0f, 64.0f, 1/64, 24576.0f at 0x49055c/0x490560/0x49087c/0x490880.
+// sub_49061c 73.8%. sub_490564 swapped 140th as simCameraWaypoint2_p1.cpp (cut from here). See recon/notes/reports/camerawaypoi_2026-12-01.md. Constants 24576.0f, 64.0f, 1/64, 24576.0f at 0x49055c/0x490560/0x49087c/0x490880.
 #include "simCameraWaypoint2_p.h"
 
 // the three ints at PosCode +0..+8 (retail 0x49045c copies a local triple into them member by member and compares with an inline ==):
