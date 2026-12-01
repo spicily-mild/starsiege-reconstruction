@@ -5982,7 +5982,7 @@ addr,name,tu,size,status,byte_match,calls_only,last_fail_class,model,attempts
 0x50ba1c,,class:SimGui::HudCloseBox,8,unstarted,,0,,,0
 0x50ba24,,class:SimGui::HudCloseBox,8,unstarted,,0,,,0
 0x50ba2c,,class:SimGui::HudCloseBox,104,unstarted,,0,,,0
-0x50ba94,,class:SimGui::HudCloseBox,32,unstarted,,0,,,0
+0x50ba94,,class:SimGui::HudCloseBox,32,matching,100.0,0,,integration-relink,0
 0x50bab4,,class:SimGui::HudMeterCheckBox,208,unstarted,,0,,,0
 0x50bb84,,class:SimGui::HudMeterCheckBox,496,unstarted,,0,,,0
 0x50bd74,,class:SimGui::HudMeterCheckBox,4,unstarted,,0,,,0

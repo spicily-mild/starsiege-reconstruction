@@ -1134,3 +1134,4 @@ recon/program/code/simGui.cpp 5380ac 6e3b76
 recon/program/code/shapeGroupRep_p1.cpp 44fa84
 recon/program/code/shapeGroupRep_p2.cpp 44fb88 6b9fd0
 recon/program/code/simSoundCockpit.cpp 54ee10 6e73b8
+recon/program/code/hudMeterCheckBox_p1.cpp 50ba94

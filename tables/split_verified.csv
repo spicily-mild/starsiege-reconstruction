@@ -602,6 +602,7 @@ recon/twins/int/code/HudButton_50abec.cpp,HudButton_50abec.obj,0x50abec,0x50acf4
 recon/simgui/code/simGuiHudTitleWin.cpp,simGuiHudTitleWin.obj,0x50ad94,0x50b31c,0x6dcbd8,0x6dcd3c,2
 recon/program/code/hudBitmapCtrl_p1.cpp,hudBitmapCtrl_p1.obj,0x50b36c,0x50b39c,,,1
 recon/program/code/hudBitmapCtrl_p2.cpp,hudBitmapCtrl_p2.obj,0x50b4c4,0x50b858,0x6dcd3c,0x6dcd5c,1
+recon/program/code/hudMeterCheckBox_p1.cpp,hudMeterCheckBox_p1.obj,0x50ba94,0x50bab4,,,1
 recon/program/code/hudPalModCtrl_p1.cpp,hudPalModCtrl_p1.obj,0x50be2c,0x50be7c,,,1
 recon/program/code/hudPalModCtrl_p2.cpp,hudPalModCtrl_p2.obj,0x50bf9c,0x50c0bc,,,1
 recon/program/code/simGuiHudBase_p1.cpp,simGuiHudBase_p1.obj,0x50c174,0x50c378,,,1

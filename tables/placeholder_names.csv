@@ -299,3 +299,6 @@ PageC_g,SimGui::GuiAdminController,class,waitRoomDelegate_p.h,tag 0x229e9 contro
 m506c94,playerAdded,method,SimGui::GuiAdminController,0x506c94,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
 m506cb0,playerRemoved,method,SimGui::GuiAdminController,0x506cb0,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
 m506ccc,playerChanged,method,SimGui::GuiAdminController,0x506ccc,"waitRoomDelegate_p5.cpp, waitRoomDelegate.cpp",retail address only,2026-12-01,
+HudPopItem,SimGui::HudMeterCheckBox,class,simGuiHud.h,ctor 0x50ba2c,"simGuiHud2.cpp, simGuiHud2_p1.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp",an item widget of the HUD meter pop-up list,2026-12-01,
+HudPopList,SimGui::HudPalModCtrl,class,simGuiHud.h,ctor 0x50bdd0,"simGuiHud2.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp (HudMtrSelectPopUp::listCtrl)",the list widget of the HUD meter pop-up,2026-12-01,
+setItemTag,setMeterType,method,SimGui::HudMeterCheckBox,0x50ba94,"simGuiHud2_p1.cpp, simGuiHud2.cpp, simGuiHudChat.cpp, simGuiHudIntDamage.cpp",sets the item's text tag (the setter also stores the meter type),2026-12-01,
