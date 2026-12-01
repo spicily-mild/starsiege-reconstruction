@@ -77,13 +77,13 @@ void GuiServerInfoController::onWake()
       if (disp)
       {
          disp->setVisible(teamPlay);
-         disp->setValue(0, teamCombatValueLimit);
+         disp->setValue(0, teamMassLimit);   // tag 0x2298c IDSIC_MAX_MASS_PER_TEAM; retail reads 0x6b76b4, which ESCSDelegate::onAdd 0x45e772 fills from $server::TeamMassLimit; was teamCombatValueLimit
       }
       disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298a));
       if (disp)
       {
          disp->setVisible(teamPlay);
-         disp->setValue(0, teamMassLimit);
+         disp->setValue(0, teamCombatValueLimit);   // tag 0x2298a IDSIC_MAX_COMBAT_VALUE_PER_TEAM (tables/tag_refs_retail.csv); was teamMassLimit (names crossed, 2026-11-30)
       }
       disp = dynamic_cast<GuiStatusDisp *>(findControlWithTag(0x2298d));
       if (disp)

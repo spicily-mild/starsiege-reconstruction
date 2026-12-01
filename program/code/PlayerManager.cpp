@@ -9,224 +9,7 @@
 #include "simBase.h"
 #include "grdFile.h"                       // for its literals only: retail _DATA has ".dtb", ".dtf", ".sae" first (header inlines; the 1999 file
                                            // probably got them through a vehicle or terrain header, GUESS)
-#include "simEv.h"
-#include "simGame.h"
-#include "console.h"
-#include "tVector.h"
-#include "tString.h"
-#include "m_point.h"
-#include "simTagDictionary.h"
-#include "simResource.h"
-#include "simPreLoadManager.h"
-#include "simGuiCanvas.h"
-#include "simGuiDelegate.h"
-#include "simGuiCtrl.h"
-#include "simNetObject.h"
-#include "simSetIterator.h"
-#include "netCSDelegate.h"
-#include "netGhostManager.h"
-#include "PlayerManager.h"
-
-// string and object tags (tables/tag_refs_retail.csv)
-#define IDSTR_UNKNOWN                   0x1fc77
-#define IDSTR_TAB_SCOREBOARD            0x1fcd7
-#define IDSTR_SPAWN_LIMIT_REACHED       0x1fd4a
-#define IDSTR_FRAG_LIMIT_REACHED        0x1fd4b
-#define IDSTR_CONSOLE_KILL              0x2006d
-#define IDSTR_CONSOLE_JOIN              0x2006e
-#define IDSTR_CONSOLE_DROP              0x2006f
-#define IDSTR_CONSOLE_TEAMKILL          0x2007b
-#define IDSTR_SERVER_RESET              0x2008a
-#define IDSTR_PM_JOINED                 0x5314d
-#define IDSTR_PM_LEFT                   0x5314e
-#define IDSTR_PM_END_WARN               0x5314f
-#define IDGUI_WAIT_ROOM                 0x186b3
-#define IDDLG_PRIORITY_MESSAGE          0x1adbc
-#define IDDLG_PRIORITY_MESSAGE_HUD      0x1adbd
-#define IDCV_60SEC_WARN                 0x72bf7
-#define IDCV_30SEC_WARN                 0x72bf8
-#define CSDelegateId                    35                               // 0x23; Tribes' SimCSDelegateId is SimIdRange+34: name GUESS (0.4)
-
-int __cdecl stricmp(const char *, const char *);   // retail 0x671af8 (program/code/stdlib.asm in Tribes)
-void expandEscape(char *dest, const char *src);    // console/code/consoleInternal.cpp, retail 0x5d4d5c
-
-// ---- other files' functions and globals (names GUESSES; retail addresses)
-extern bool gFlag_74d85c;                // 0x74d85c: when set, no motd.cs / GameInfoEvent, no team choice (GUESS 0.1)
-extern bool gHostilitiesChanged;         // 0x6b72e0 (GUESS 0.2)
-extern BYTE teamHostility[4];            // 0x71e074 (the table HostilitiesChangedEvent sends; GUESS 0.3)
-extern int teamIndex(BYTE team);         // 0x4194c4 (1, 2, 4, 8 -> 0..3, else -1; GUESS 0.4)
-const char *getTeamName(BYTE team, SimManager *manager);   // 0x4193d0 (GUESS 0.4)
-extern void broadcastMessage(SimManager *manager, int channel, int a, const char *msg, int b, int c);   // 0x41b59c (GUESS 0.2)
-extern void broadcastSound(SimManager *manager, int channel, int a, const char *msg, int sound);       // 0x41b5d8 (GUESS 0.2)
-extern void flushMapView();              // 0x512b94 (in the HudMapView file; GUESS 0.2)
-extern void censorString(char *text);    // 0x5596a4 ($pref::ChatCensor; in the chat file; GUESS 0.3)
-extern void setGuiFlags(bool a, bool b); // 0x509350 (GUESS 0.1)
-extern void fn55ac80();                  // 0x55ac80
-extern void exitToShell(bool abortCampaign);   // 0x53b7ec (playDelegate_p.h; was the stand-in closeDialog53b7ec)
-
-// 0x74c2cc / 0x74c2dc: the squad of the campaign player, slot 0 the player (GUESS 0.2)
-struct SquadDef
-{
-   char pad[0xc];
-   int aiData;                           // +0xc
-   bool active;                          // +0x10
-};
-struct SquadVehicle { char *data; int size; };
-extern SquadDef *squadDefs[4];
-extern SquadVehicle squadVehicles[4];
-
-// 0x6e8448: a global object whose +0x50 is the pre-debrief cinematic's file name (GUESS 0.1)
-struct MissionBriefInfo
-{
-   char pad[0x50];
-   const char *debriefCinematic;         // +0x50
-};
-extern MissionBriefInfo *gMissionBriefInfo;
-
-// ---- stubs of other files' classes: only what this file touches (offsets from retail)
-class VehicleDefinition                  // retail RTTI: VehicleDefinition 392 B
-{
-public:
-   int id;                               // +4
-   char pad008[0x17c - 0x8];
-   bool allowed;                         // +0x17c (a definition a player may use; GUESS 0.3)
-   virtual ~VehicleDefinition();
-};
-class HercDefinition : public VehicleDefinition {};   // retail RTTI: 424 B
-class TankDefinition : public VehicleDefinition {};   // retail RTTI: 424 B
-extern VehicleDefinition *findVehicleDefinition(int id);   // 0x4670c0 (GUESS 0.4)
-
-class VehicleAI { public: char pad[0xa4]; int unknownA4; };
-
-class Vehicle : public SimNetObject      // retail RTTI: Vehicle (stub; dynamic_cast target, descriptor 0x40764c)
-{
-public:
-   char pad[0x200 - sizeof(SimNetObject)];
-   int definitionId;                     // +0x200
-   char pad204[0x20d - 0x204];
-   bool unknown20d;                      // +0x20d
-   char pad20e[0x210 - 0x20e];
-   int unknown210;                       // +0x210
-   char pad214[0x2f4 - 0x214];
-   VehicleAI *ai;                        // +0x2f4
-   char pad2f8[0x314 - 0x2f8];
-   int ownerManagerId;                   // +0x314
-   char pad318[0x414 - 0x318];
-   float mass;                           // +0x414 (summed against $server::TeamMassLimit; GUESS 0.5)
-   float combatValue;                    // +0x418 (summed against $server::TeamCombatValueLimit; GUESS 0.5)
-   char pad41c[0x428 - 0x41c];
-   int team;                             // +0x428 (written as a dword, read as a byte)
-   int unknown42c;                       // +0x42c
-   bool missionEnded;                    // +0x430
-   char pad431[0x9b8 - 0x431];
-   bool unknown9b8;                      // +0x9b8
-
-   void setOwner(int id) { ownerManagerId = id; }
-   void setTeam(BYTE t) { team = t; setMaskBits(2); }
-   void setUnknown42c(int v) { unknown42c = v; }
-   void clearAIUnknown() { ai->unknownA4 = 0; }
-   // retail inlines this test twice in 0x41fbd8 (the value is built in a register, 0 or 1). Name and form GUESS (0.3).
-   bool canResume() { return !unknown210 && !missionEnded; }
-   void unlink();                        // 0x477ac8
-   void update4692dc();                  // 0x4692dc
-   void unknown47b0a8(int value);        // 0x47b0a8
-   void fn4793c4();                      // 0x4793c4
-   void squad_47826c();                  // 0x47826c
-   const char *getName(int viewerTeam);  // 0x46fca4 (GUESS 0.2)
-   void saveToMemory(char **data, int *size);   // 0x479468 (retail name)
-   bool withinLimits(float techLevel, float massLimit, float combatLimit);                               // 0x4786fc
-   bool withinTeamLimits(float teamMassLimit, float teamMass, float teamCombatLimit, float teamCombat);  // 0x4788c4
-};
-class Herc : public Vehicle              // retail RTTI: Herc 3360 B (stub)
-{
-public:
-   char padHerc[3360 - 0x9bc];
-   Herc(int definitionId, int unknown);  // 0x49adf4
-};
-class Tank : public Vehicle              // retail RTTI: Tank 3312 B (stub)
-{
-public:
-   char padTank[3312 - 0x9bc];
-   Tank(int definitionId, int unknown);  // 0x42edd4
-};
-extern Vehicle *loadVehicleFromMemory(int size, const void *data);           // 0x467da0 (retail name)
-extern void configureVehicle(SimManager *manager, Vehicle *vehicle, bool flag);   // 0x4eedb4 (GuiVehCustController file; GUESS 0.2)
-
-class SquadTable                         // object at 0x74c16c
-{
-public:
-   void clear(int index);                // 0x556fd4
-   void set(int index, Vehicle *vehicle);    // 0x557000
-};
-extern SquadTable gSquadTable;
-
-class PlayerPSC : public SimObject
-{
-public:
-   void setControlObject(Vehicle *obj);  // 0x419a58 (GUESS 0.3)
-};
-
-class GhostManagerStub : public SimObject
-{
-public:
-   void setScopeObject(Vehicle *obj);    // 0x6708f4 (Tribes name, Net::GhostManager; GUESS 0.4)
-};
-
-#include "actionCoordinator.h"   // ActionCoordinator (was a partial declaration here with only the members this file calls, W-046 2026-11-28)
-class Object27c : public SimObject
-{
-public:
-   struct Info { char pad[0x9e8]; int state; };
-   char pad[0x4c - sizeof(SimObject)];
-   Info *info;                           // +0x4c
-   char pad50[0x54 - 0x50];
-   bool unknown54;                       // +0x54
-   bool isBusy() { return !unknown54 && info->state == 3; }
-};
-class Object289 : public SimObject
-{
-public:
-   static Object289 *find(SimManager *manager) { return (Object289 *) manager->findObject(0x289); }
-   void addSquadMember(Vehicle *v, float range = 1.0e31f);   // 0x40c798
-};
-class Object28e : public SimObject       // object 0x28e of the manager (placeholder names, GUESS 0.1)
-{
-public:
-   static Object28e *find(SimManager *manager);   // 0x45bbb8: manager->findObject(0x28e)
-   void fn45c3d0();                               // 0x45c3d0
-};
-// object 0x15 of a client-side manager (placeholder names, GUESS 0.1)
-class ClientObject15 : public SimObject
-{
-public:
-   void fn5af408(int arg);               // 0x5af408
-};
-
-class CDAudio : public SimObject         // retail RTTI: CDAudio 136 B
-{
-public:
-   void play(int count, const int *tracks);   // 0x55a69c
-   virtual void stop();                  // vtable +0x64
-   void fn55a7d4();                      // 0x55a7d4
-   void fn55a7bc();                      // 0x55a7bc
-};
-
-namespace SimGui
-{
-class WaitRoomDelegate : public Delegate     // retail RTTI name; member-function names GUESSES (0.1-0.3)
-{
-public:
-   void wr_53de1c(int tag);              // 0x53de1c (selects a tab by its tag)
-   void wr_53def4(int id, int state);    // 0x53def4
-   void wr_53e040(int id);               // 0x53e040
-   void wr_53e0c0(int id);               // 0x53e0c0
-   void wr_53e130(int id);               // 0x53e130
-   void wr_53e188(int id);               // 0x53e188
-   void wr_53e1d0();                     // 0x53e1d0
-   void wr_53e1ec(void *data);           // 0x53e1ec
-};
-// SimGui::PlayDelegate: playDelegate_p.h (through actionCoordinator.h; was a stand-in with only onEscape here, W-046 2026-11-28)
-};
+#include "PlayerManager_p.h"     // the declarations (moved there 2026-11-30, so single functions can go into parts)
 
 // ---- the file's globals, in retail _DATA order (0x6b764c-0x6b76df). Other files read most of them, so they are not static.
 // Names from the $server:: variables ESCSDelegate::onAdd reads into them are GUESSES (0.6); the others GUESSES (0.2-0.5).
@@ -249,33 +32,10 @@ BYTE allowedTeams = 0;                   // 0x6b76bb: mask of the teams a player
 bool factoryVehOnly = false;             // 0x6b76bc: $server::FactoryVehOnly
 // 0x6b76c0: retail's data image holds (-4096.0f, 4096.0f) and no startup code writes it, so it is a float pair without a
 // constructor (Point2F has one). Read by HudBaseCtrl, written by ESCSDelegate. Type and name GUESSES (0.3).
-struct MapViewOffset { float x, y; };
 MapViewOffset mapViewOffset = { -4096.0f, 4096.0f };
 const char *versionFormat = "V %d.%d";   // 0x6b76c8 (read by ESCSDelegate::gotMasterServer; GUESS 0.3)
 static float lastScoreTime = 0;          // 0x6b76cc (updateScores only)
 static int teamIds[4] = { 1, 2, 4, 8 };  // 0x6b76d0: Starsiege's four teams as bits (updateScores only)
-
-// retail 0x41b9e8 copies the offset to a temporary before each store, then stores x and y: an inline function with a by-value
-// Point2F that assigns the fields. Name and form GUESS (0.2).
-static inline void setOffset(Point2F offset) { mapViewOffset.x = offset.x; mapViewOffset.y = offset.y; }
-
-// retail copies the pointer before pushing strncpy's count, as an inlined function's parameter does (GUESS 0.4)
-inline void setCurMission(const char *mission)
-{
-   strncpy(curMission, mission ? mission : "", 63);
-   curMission[63] = 0;
-}
-
-// the teams a player may join (BYTE; retail loads 0xf or the mask into a byte register, then widens it). Form GUESS (0.3).
-inline BYTE teamMask() { return !teamPlay ? 0xf : allowedTeams; }
-
-// two players of these teams are on the same side (Vehicle::getName 0x46fca4 has the same test). Name and form GUESS (0.3).
-inline bool isFriendly(BYTE team1, BYTE team2)
-{
-   if (!team1 || !team2)
-      return false;
-   return !(teamHostility[teamIndex(team1)] & team2);
-}
 
 // ======== PlayerManager members (retail 0x41b64c-0x420f90)
 
@@ -805,6 +565,7 @@ void PlayerManager::missionStart(int id)
 
 // reconstruction (retail 1.000, 0x41ccc0, 200 B): the team with the fewest players among the allowed ones; with team play off,
 // team 4 (bit 2); with the global 0x74d85c set, the asked-for team. The {0} array is copied from a template at 0x6b76e0.
+// 0x41ccc0
 BYTE PlayerManager::chooseTeam(BYTE team)
 {
    if (gFlag_74d85c)
@@ -814,7 +575,7 @@ BYTE PlayerManager::chooseTeam(BYTE team)
    int count[4] = { 0, 0, 0, 0 };
    int i;
    for (i = 0; i < clients.size(); i++)
-      count[teamIndex(clients[i]->team)]++;
+      count[sub_4194c4(clients[i]->team)]++;
    BYTE mask = !teamPlay ? 0xf : allowedTeams;
    for (i = 0; i < 4; i++)
       if (!((1 << i) & mask))
@@ -1360,7 +1121,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
             char buf[256];
             const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_JOINED);
             sprintf(buf, fmt, rep->name);
-            broadcastMessage(manager, manager->getId(), 0, buf, 0, 0);
+            chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0);
          }
          wait_42055c(rep->id);
          break;
@@ -1374,7 +1135,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                char buf[256];
                const char *fmt = SimTagDictionary::getString(manager, IDSTR_PM_LEFT);
                sprintf(buf, fmt, (*i)->name);
-               broadcastMessage(manager, manager->getId(), 0, buf, 0, 0);
+               chat41b59cSendDelayed(manager, manager->getId(), 0, buf, 0, 0);
                delete *i;
                clients.erase(i);
                break;
@@ -1534,7 +1295,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                   manager->addObject(vehicle);
                   rep->psc->setControlObject(vehicle);
                   deleteNotify(vehicle);
-                  vehicle->unknown47b0a8(-1);
+                  vehicle->setPilotId(-1);
                   if (gFlag_74d85c)
                   {
                      SimGroup *squad = dynamic_cast<SimGroup *>(manager->findObject("PlayerSquad"));
@@ -1560,7 +1321,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
                            mate->setTeam(rep->team);
                            mate->update4692dc();
                            mate->setUnknown42c(0);
-                           mate->unknown47b0a8(squadDefs[i]->aiData);
+                           mate->setPilotId(squadDefs[i]->aiData);
                            mate->assignName(names[i]);
                            mate->unknown20d = true;
                            squadmates.push_back(mate);
@@ -1724,125 +1485,7 @@ void PlayerManager::onPriorityMessageClosed()
 // keeps the flag, resumes or starts the player (with drop-in-progress at once, otherwise when everyone is ready), starts the
 // time limit, and tells every client. Name GUESS (0.5). Matching needed: the vehicle-data test of the team loop as its own if,
 // a named local for both PlayerResumeEvent posts, and `if (clients[i]->ready)` (not `ready`) in the drop-in branch.
-void PlayerManager::onPlayerReady(const PlayerReadyEvent *ev)
-{
-   PlayerRep *rep = findClient(ev->playerId);
-   int reason = 0;
-   if (!rep)
-      return;
-   bool ready = ev->ready;
-   if (ready && spawnLimit && rep->spawns >= spawnLimit)
-   {
-      reason = 3;
-      ready = false;
-   }
-   if (ready && (!rep->vehicleDataSize || !rep->vehicleData))
-   {
-      reason = 2;
-      ready = false;
-   }
-   if (ready)
-   {
-      Vehicle *vehicle = loadVehicleFromMemory(rep->vehicleDataSize, rep->vehicleData);
-      if (!vehicle)
-      {
-         reason = 2;
-         ready = false;
-      }
-      else
-      {
-         if (!vehicle->withinLimits(techLevelLimit, massLimit, combatValueLimit))
-         {
-            reason = 2;
-            ready = false;
-         }
-         else
-         {
-            VehicleDefinition *def = findVehicleDefinition(vehicle->definitionId);
-            if (!def || !def->allowed)
-            {
-               reason = 4;
-               ready = false;
-            }
-         }
-         if (ready && teamPlay && (teamCombatValueLimit != 0.0f || teamMassLimit != 0.0f))
-         {
-            float teamCombat = 0, teamMass = 0;
-            for (int i = 0; i < clients.size(); i++)
-               if (clients[i]->id != rep->id && clients[i]->team == rep->team)
-                  if (clients[i]->vehicleDataSize && clients[i]->vehicleData)
-                  {
-                     Vehicle *other = loadVehicleFromMemory(clients[i]->vehicleDataSize, clients[i]->vehicleData);
-                     if (other)
-                     {
-                        teamCombat += other->combatValue;
-                        teamMass += other->mass;
-                        delete other;
-                     }
-                  }
-            if (!vehicle->withinTeamLimits(teamMassLimit, teamMass, teamCombatValueLimit, teamCombat))
-            {
-               reason = 1;
-               ready = false;
-            }
-         }
-      }
-      delete vehicle;
-   }
-   bool allReady = true;
-   bool startNow = false;
-   for (int i = 0; i < clients.size(); i++)
-   {
-      if (clients[i]->id == ev->playerId)
-      {
-         clients[i]->ready = ready;
-         if (dropInProgress)
-         {
-            if (clients[i]->ready)   // retail reuses the value just stored (and keeps a dead reload of `clients`)
-            {
-               startNow = !missionStartRun;
-               if (clients[i]->playerObj && clients[i]->playerObj->canResume())
-               {
-                  PlayerResumeEvent *resume = new PlayerResumeEvent(clients[i]->id);
-                  manager->postCurrentEvent(resume);
-               }
-               else
-                  missionStart(clients[i]->id);
-            }
-         }
-         else if (clients[i]->ready && missionStartRun)
-         {
-            if (clients[i]->playerObj && clients[i]->playerObj->canResume())
-            {
-               PlayerResumeEvent *resume = new PlayerResumeEvent(clients[i]->id);
-               manager->postCurrentEvent(resume);
-            }
-            else
-               missionStart(clients[i]->id);
-         }
-      }
-      if (!clients[i]->ready)
-         allReady = false;
-   }
-   bool start = false;
-   if (dropInProgress)
-      start = startNow;
-   else if (allReady && !missionStartRun)
-   {
-      start = true;
-      for (int i = 0; i < clients.size(); i++)
-         missionStart(clients[i]->id);
-   }
-   if (start)
-      startTimeLimit();
-   for (int i = 0; i < clients.size(); i++)
-   {
-      PlayerRep *dest = clients[i];
-      PlayerReadyEvent *reply = new PlayerReadyEvent(dest->id, ev->playerId, ready);
-      reply->value = reason;
-      manager->postCurrentEvent(reply);
-   }
-}
+// 0x41fbd8 onPlayerReady: exact since 2026-11-30 (stand-in names fixed 2026-11-30), moved to PlayerManager_p0b.cpp
 
 // reconstruction (retail 1.000, 0x4201bc): name GUESS 0.3
 void PlayerManager::selectVehicle()
@@ -1994,65 +1637,7 @@ void PlayerManager::wait_420710()
 // reconstruction (retail 1.000, 0x420778, 620 B; retail name). Keeps a player's saved vehicle: on the server with
 // $server::FactoryVehOnly set it builds the vehicle (Herc or Tank by its definition) and saves it again, else it copies the data; then the
 // server sends it to every client.
-void PlayerManager::setPlayerVehicle(const void *data, int size, int playerId)
-{
-   PlayerRep *pr = findClient(playerId);
-   if (!pr)
-      return;
-   pr->vehicleDataSize = 0;
-   delete [] pr->vehicleData;
-   pr->vehicleData = NULL;
-   if (size)
-   {
-      Vehicle *vehicle = loadVehicleFromMemory(size, data);
-      if (vehicle)
-      {
-         pr->vehicleDefinition = vehicle->definitionId;
-         delete vehicle;
-         vehicle = NULL;
-         if (manager->isServer() && factoryVehOnly)
-         {
-            VehicleDefinition *def = findVehicleDefinition(pr->vehicleDefinition);
-            HercDefinition *herc = dynamic_cast<HercDefinition *>(def);
-            TankDefinition *tank = dynamic_cast<TankDefinition *>(def);
-            if (herc)
-               vehicle = new Herc(herc->id, 0);
-            else if (tank)
-               vehicle = new Tank(tank->id, 0);
-            if (vehicle)
-            {
-               int newSize;
-               vehicle->missionEnded = true;
-               vehicle->unknown9b8 = true;
-               vehicle->unknown47b0a8(-1);
-               vehicle->setOwner(manager->getId());
-               manager->addObject(vehicle);
-               configureVehicle(manager, vehicle, true);
-               vehicle->saveToMemory(&pr->vehicleData, &newSize);
-               pr->vehicleDataSize = newSize;
-               manager->deleteObject(vehicle);
-            }
-         }
-         else
-         {
-            pr->vehicleDataSize = size;
-            pr->vehicleData = new char[size];
-            memcpy(pr->vehicleData, data, size);
-         }
-      }
-   }
-   if (manager->isServer())
-   {
-      for (int i = 0; i < clients.size(); i++)
-      {
-         PlayerRep *dest = clients[i];
-         PlayerSelectVehicleEvent *ev = new PlayerSelectVehicleEvent(dest->id, pr->id, pr->vehicleData, pr->vehicleDataSize);
-         manager->postCurrentEvent(ev);
-      }
-   }
-   else
-      wait_420640(pr->id);
-}
+// 0x420778 setPlayerVehicle: exact since 2026-11-30 (stand-in names fixed 2026-11-30), moved to PlayerManager_p0c.cpp
 
 // reconstruction (retail 1.000, 0x4209e4, 52 B; retail name): forgets a deleted player object (no Parent call in retail).
 void PlayerManager::onDeleteNotify(SimObject *obj)
@@ -2069,6 +1654,7 @@ void PlayerManager::onDeleteNotify(SimObject *obj)
 // for it, and ends the mission when the frag limit or the spawn limit is reached. Name GUESS (0.4). Matching needed the
 // declaration order victimTeam, victimManager, and (whole file, 2026-11-19) one index `i` declared in the team-play block for
 // both of its loops, with teamsIn declared between them: byte-equal (funcdiff raw 100%; PlayerManager_wpme.cpp had 97.8%).
+// 0x420a18
 void PlayerManager::onPlayerKilled(int killerId, int victimId)
 {
    BYTE victimTeam = 0;
@@ -2114,7 +1700,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
       if (!killerName)
          killerName = SimTagDictionary::getString(IDSTR_UNKNOWN);
       sprintf(buf, SimTagDictionary::getString(manager, IDSTR_FRAG_LIMIT_REACHED), killerName, killer->kills);
-      broadcastMessage(manager, 0xf, 0, buf, 0, 0);
+      chat41b59cSendDelayed(manager, 0xf, 0, buf, 0, 0);
       missionEnd();
    }
    if (spawnLimit && clients.size())
@@ -2128,7 +1714,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
          for (i = 0; i < clients.size(); i++)
             if (clients[i]->spawns < spawnLimit)
             {
-               int t = teamIndex(clients[i]->team);
+               int t = sub_4194c4(clients[i]->team);
                if (t >= 0 && t <= 3)
                   teamOut[t] = 0;
             }
@@ -2151,7 +1737,7 @@ void PlayerManager::onPlayerKilled(int killerId, int victimId)
       }
       if (limitReached)
       {
-         broadcastMessage(manager, 0xf, 0, SimTagDictionary::getString(manager, IDSTR_SPAWN_LIMIT_REACHED), 0, 0);
+         chat41b59cSendDelayed(manager, 0xf, 0, SimTagDictionary::getString(manager, IDSTR_SPAWN_LIMIT_REACHED), 0, 0);
          missionEnd();
       }
    }
