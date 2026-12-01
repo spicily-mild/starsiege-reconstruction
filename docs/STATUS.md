@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-12-01, 142nd): two waves of five (Sonnet) + lead: +8,244 B, 1103 -> 1113 files, 64.226% -> 64.523%. Whole files: mapViewDelegate, simGuiVehicleSummaryCtrl, simSoundCockpit, simGuiLoadDisplay (lead added ctor 0x4f456c, C30). Parts: simGuiPreviewWin_p2, gwTreeView_p1, hudPalModCtrl_p1/p2, simGui (SplashDelegate), shapeGroupRep_p1/p2. Header batch next: H-005..H-014 (tables/header_requests.csv; H-014 frees hudMeterCheckBox_p1). Next: headers batch, then next wave (item 1).**
+**State (2026-12-01, 143rd): headers batch 1 (one agent): H-014 (hudMeterCheckBox_p1 swapped, +32 B), H-012, H-006, H-009 done; H-013 open (light views of waitRoomDelegate_p.h clash; own package). Batch 2 next: H-011, H-007, H-008, H-005, H-010; then next wave (item 1).**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1113 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-12-01 14:32, 1114 swapped files): PASS, identical outside .reloc
+- last relink (2026-12-01 14:36, 1114 swapped files): PASS, identical outside .reloc
 - from source: 1114 files: 1788752 B = 64.47% of game code, 248031 B = 59.22% of game data from source
 - status table: functions: functional 70, lib 701, matching 11490, unstarted 3793
 - status table: BYTES matching: 1790080 of 2774280 reconstructable (64.524%); libraries (linked from the original .lib) 54008 B excluded
