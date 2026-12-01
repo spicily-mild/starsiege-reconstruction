@@ -6173,3 +6173,14 @@ two header writes of the 126th session (verbatim), now refused; no other command
   -> checkName, setEnabled -> setEditable), record PlayerInfoRec_g -> ::PlayerInfoRecord (squad, team); waitRoomDelegate_p5 preflight PASS,
   ALL CHECKS PASSED, 6 placeholder_names rows. Not cheap, put on WORK_PACKAGES 4a: W-060 header merge (multiplier), Vehicle::clearAmmo
   signature, Control::setUpdate parameter, loadFields permuter run. The wait room reads +0x1ad (`b1ad`), which the class file calls unused.
+
+## 2026-11-30, 133rd session (owner's 132nd asks 1 and 2; tables and tools, no bytes)
+- NEW `scripts/command_ids_retail.py` (venv): column `command_id_retail` in command_handlers_retail.csv (565 of 621) and
+  console_commands_retail.csv (595 of 652; 57 empty = strings not in 1.000). Read from retail's addCommand calls, paired by name; gate
+  191 of 191 swapped-init ids agree. Found: call_site_retail is one call off in HercPlugin's init. retail_tables.py reruns it;
+  switch_cases.py --names and make_brief.py read the new column.
+- `names_from_recon.py`: a not-exact function takes the `// 0xADDR` comment above its one definition (no overloads, no two-address
+  comment); `--audit` (391 draft rows: 167 agree, 204 no comment, 20 disagree) and `--settle` (moves the recon rows, resets the old
+  address in function_names_retail). 13 moved, 3 dropped; ActionCoordinator::onRemove set by hand to 0x45b61c (slot 14; the comment's
+  first address 0x45b5d8 is the destructor). Effect: port_file pairs Tank::getEyePosition at 0x430cc4, 90.0% (was 0.7% at 0x4309c0).
+  All names stay guesses (confidence 20). N-067.

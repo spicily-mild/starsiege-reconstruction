@@ -46,3 +46,9 @@ for name, cols in TABLES.items():
     with open('%s/tables/%s_retail.csv' % (ROOT, name), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows)
     print('%-22s ' % name + ', '.join('%s %d/%d' % (k, a, b) for k, (a, b) in got.items()))
+# 133rd (2026-11-30): command_id is the 1.004 id; the 1.000 id column is read from retail's addCommand calls (needs capstone)
+import subprocess
+_py = ROOT + '/.venv/bin/python'
+if os.path.exists(_py):
+    subprocess.run([_py, '-I', ROOT + '/scripts/command_ids_retail.py', '--write'])
+else: print('NOTE: run .venv/bin/python -I scripts/command_ids_retail.py --write (column command_id_retail)')

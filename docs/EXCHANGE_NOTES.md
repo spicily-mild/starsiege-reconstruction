@@ -971,3 +971,22 @@ it now prints how each function was found and which were not.
   command switch). `collectObjects` (guess 0.3) is the helper at 0x4bb76c. Cause: our name harvester placed a non-exact function by its
   position in our object; 16 more such rows disagree with our address comments and are being checked (not changed yet).
 - `record_run.py`: a `header_request` record -> new table `tables/header_requests.csv` (ours; H-001..H-004). Not exported.
+
+## N-067 (2026-11-30) For all three: the 1.000 command ids are in the tables; 17 function names moved to their right address
+- **NEW column `command_id_retail`** in `tables/command_handlers_retail.csv` and `tables/console_commands_retail.csv` (closes the proposal
+  of N-066): the 1.000 id read from retail's own `addCommand` calls (the `mov edx, N` before each call, the name checked against the
+  string `ecx` points to; new tool `scripts/command_ids_retail.py`, needs capstone; rerun by `retail_tables.py`). `command_id` / `id`
+  stay the 1.004 ids. 595 of 652 registrations read (156 differ from the 1.004 id); the 57 left empty are commands whose strings are not
+  in the 1.000 exe (ME::*, LS::*, unFocusCamera, ignorePlayer, convertSpaces, regEqual, isEqualIP, resetUpdateRegion, reCalcCRC,
+  defineKey, loadSky, ...). Gate: 191 of 191 ids in our swapped inits agree, 0 disagree; dropPod = 20. Handlers table: 565 of 621 rows.
+  Also: the old `call_site_retail` column is one call off inside HercPlugin's init from `unFocusCamera` on (1.004 inserted commands):
+  pair by name, not by call site. `switch_cases.py --names` and `make_brief.py` now read the 1.000 column.
+- **NAMES MOVED** in `function_names_retail.csv` (the cause named in N-066): our harvester `names_from_recon.py` placed a draft function
+  by name, from rows an earlier harvest had written. It now takes the `// 0xADDR` comment above the definition (not for overloads or a
+  comment holding two addresses). Moved: Tank::getEyePosition 0x4309c0 -> 0x430cc4 (slot 72), Tank::packUpdate 0x435e5c -> 0x435b7c,
+  Herc::packUpdate 0x4a3c1c -> 0x4a3920, Herc::onSimMessageEvent 0x49bae0 -> 0x49be10, StaticShape::shapeFlagsChanged 0x451aa8 ->
+  0x450d9c, Vehicle::aiArtilleryFired 0x479954 -> 0x4798f4, Vehicle::aiArtilleryFire 0x4799f8 -> 0x479954, Vehicle::getUpdatePriority
+  0x4701c4 -> 0x46eed0 (slot 23), SimCameraOrbit::restoreTarget 0x4049e0 -> 0x404cc0, compareServerRows 0x4faf38 -> 0x4fb02c,
+  ActionCoordinator::onRemove 0x45aebc -> 0x45b61c (slot 14), SimCameraEasyEvent ctor 0x409430 -> 0x40b754, SimCameraFly ctor 0x48b688
+  -> 0x48b694; three duplicates of exact names dropped (findWeaponIdByTag, StaticShape::unloadingResources,
+  SimCameraOrbit::onSimActionEvent). The old addresses are now unnamed. All are guesses (confidence 20) as before.

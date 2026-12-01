@@ -130,7 +130,7 @@ flds = [r for r in _rows('definition_fields_retail') if _in(r['case_addr_retail'
 cans = [r for r in _rows('code_analysis_names_retail') if _in(r['addr_retail'])]
 if cmds or flds or cans:   # scripting project's tables at retail addresses (retail_tables.py); added 2026-11-20
     o += ['## Script evidence (scripting project tables at retail addresses: command_handlers / cs_command_reference / definition_fields / code_analysis_names)', '```']
-    o += ['cmd %s id %s dispatcher %s case %s  %s' % (r['plugin'], r['command_id'], r['dispatcher_retail'], r['case_addr_retail'] or '?',
+    o += ['cmd %s id %s (1.004 id %s) dispatcher %s case %s  %s' % (r['plugin'], r.get('command_id_retail') or 'not in 1.000', r['command_id'], r['dispatcher_retail'], r['case_addr_retail'] or '?',
           (usage.get(r['command'], {}).get('usage_text_in_exe') or r['command'])[:150]) for r in cmds]
     o += ['field %s argv %s -> %s+%s %s %s' % (r['command'], r['argv_index'], r['base'], r['offset'], r['store_type'], r['column_name']) for r in flds]
     o += ['name %s %s (%s): %s' % (r['addr_retail'], r['name'], r['confidence'], r['evidence'][:120]) for r in cans] + ['```', '']

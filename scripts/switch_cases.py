@@ -14,8 +14,8 @@ usage (repo root): .venv/bin/python -I scripts/switch_cases.py OBJ SYMBOL-SUBSTR
   --regs   mask the general registers too (ebp/esp kept): with --frame, a case that reads EXACT differs in register choice and frame only
   --case V  print the differing hunks of the case with value V (normalised; retail left, ours right; first 12 hunks; 2026-11-30)
   --names PLUGIN  case value -> console command name from tables/command_handlers_retail.csv (plugin column, e.g. HercPlugin).
-           CAUTION (132nd): that table's command_id is the 1.004 id (SCRIPT_FACTS_FROM_RECON.md); right for HercPlugin, one too high for
-           154 of ESBasePlugin's 165 commands. Use --ids where the plugin's init is reconstructed.
+           Reads column command_id_retail (1.000 ids read from retail's addCommand calls, command_ids_retail.py, 133rd); the old
+           command_id is the 1.004 id (one too high for 154 of ESBasePlugin's 165 commands).
   --ids SRC  case value -> name from the `addCommand(N, "name"` calls of a recon source (the swapped init: 1.000's own ids); wins over --names
 Each table, its `cmp reg, N` and a bias (`sub/add/dec/lea` just before) give case value -> address; a case's body runs from its address to the
 next distinct case address of the same function (the last one: to the table or the function end). Both bodies are disassembled and
@@ -128,9 +128,9 @@ def load_cmd(plugin, ids_src):
     elif plugin:
         for r in csv.DictReader(open(ROOT + '/tables/command_handlers_retail.csv')):
             if r['plugin'] == plugin:
-                try: cmd[int(r['command_id'])] = r['command']
-                except ValueError: pass
-        print('names: tables/command_handlers_retail.csv %s (1.004 ids: check against the strings, or use --ids)' % plugin)
+                try: cmd[int(r['command_id_retail'])] = r['command']
+                except ValueError: pass                     # empty: the command is not in 1.000
+        print('names: tables/command_handlers_retail.csv %s (column command_id_retail = 1.000 ids)' % plugin)
     return cmd
 
 

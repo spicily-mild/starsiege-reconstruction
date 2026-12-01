@@ -31,6 +31,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `class_vtable.py`: Retail vtable of a class, slot by slot, beside its first base class (or any other class)
 - `clickteam_im.py`: Read an older Clickteam installer (Install Maker / early Install Creator) that cicdec 3.0.1 cannot read; stdlib, read-only.
 - `comdat_order.py`: Order of the communal (virtual segment) functions of a Borland OMF object
+- `command_ids_retail.py`: Read the retail 1.000 console-command id at every addCommand call site and add it as a column. [venv]
 - `commit_both.py`: One commit command for a finished result (WORK_PACKAGES 4a, P4; written 2026-11-26, 70th session)
 - `compile_coverage.py`: Compile-coverage probe (plan §9 step 3)
 - `contact_scan.py`: Count lines that look like a phone number or a street address in text files, without printing the text itself.

@@ -224,7 +224,6 @@ addr,name,confidence,evidence
 0x497d80,Weapon::noProjectileFlag,20,"draft, not exact recon (Weapon_c); guess from retail use"
 0x49813c,Weapon::onAdd,30,exact recon (Weapon_c); guess from retail use
 0x49815c,Weapon::onRemove,30,exact recon (Weapon_c); guess from retail use
-0x498188,findWeaponIdByTag,20,"draft, not exact recon (Weapon_c); guess from retail use"
 0x4983d0,Weapon::getChargeFraction,30,exact recon (Weapon_c); guess from retail use
 0x49841c,Weapon::setOwner,30,exact recon (Weapon_c); guess from retail use
 0x498420,Weapon::attachToReactor,20,"draft, not exact recon (Weapon_c); guess from retail use"
@@ -327,7 +326,7 @@ addr,name,confidence,evidence
 0x49b86c,Herc::onDeleteNotify,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
 0x49b884,Herc::inspectRead,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
 0x49ba00,Herc::inspectWrite,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
-0x49bae0,Herc::onSimMessageEvent,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
+0x49be10,Herc::onSimMessageEvent,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x49bae0 by name)"
 0x49c148,Herc::processQuery,30,exact recon (recon/program/code/herc_p1.cpp); guess from retail use
 0x49c204,Herc::onSimCameraQuery,20,"draft, not exact recon (recon/program/code/herc_p1.cpp); guess from retail use"
 0x42ee70,Tank::~Tank,30,exact recon (recon/program/code/tank_p1.cpp); guess from retail use
@@ -347,12 +346,12 @@ addr,name,confidence,evidence
 0x42ff44,Tank::onSimActionEvent,20,"draft, not exact recon (recon/program/code/tank_p1.cpp); guess from retail use"
 0x430918,Tank::updateAimVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x430940,Tank::setAimFromVector,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
-0x4309c0,Tank::getEyePosition,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use"
+0x430cc4,Tank::getEyePosition,20,"draft, not exact recon (recon/program/code/tank_p2.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4309c0 by name)"
 0x4324f0,Tank::vfunc58,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x43296c,Tank::vfunc59,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x432a30,Tank::getMountPosition,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
 0x432a88,Tank::addForce,30,exact recon (recon/program/code/tank_p2.cpp); guess from retail use
-0x435e5c,Tank::packUpdate,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
+0x435b7c,Tank::packUpdate,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x435e5c by name)"
 0x436804,Tank::writePacketControlled,30,exact recon (recon/program/code/tank_p3.cpp); guess from retail use
 0x436914,Tank::readPacketControlled,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
 0x4369f0,Tank::read,20,"draft, not exact recon (recon/program/code/tank_p3.cpp); guess from retail use"
@@ -366,7 +365,7 @@ addr,name,confidence,evidence
 0x4a2cf4,Herc::addForce,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
 0x4a2e60,Herc::getEyeTransform,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
 0x4a33c0,Herc::initShapeNodes,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
-0x4a3c1c,Herc::packUpdate,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
+0x4a3920,Herc::packUpdate,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4a3c1c by name)"
 0x4a464c,Herc::writePacketControlled,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
 0x4a4730,Herc::readPacketControlled,20,"draft, not exact recon (recon/program/code/herc_p2.cpp); guess from retail use"
 0x4a47f8,Herc::getClass,30,exact recon (recon/program/code/herc_p2.cpp); guess from retail use
@@ -389,7 +388,6 @@ addr,name,confidence,evidence
 0x450fbc,StaticShape::unloadingResources,30,exact recon (recon/program/code/staticShape_p1c.cpp); guess from retail use
 0x45104c,StaticShape::loadedResources,30,exact recon (recon/program/code/staticShape_p1c.cpp); guess from retail use
 0x4513a8,StaticShape::updateFaces,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
-0x4513ec,StaticShape::unloadingResources,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
 0x451448,StaticShape::onTargeteurChangedEvent,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
 0x45152c,StaticShape::onSimMessageEvent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x4515b8,StaticShape::onScanEvent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
@@ -404,7 +402,7 @@ addr,name,confidence,evidence
 0x451a34,StaticShape::setDamageParent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x451a5c,StaticShape::clearDamageParent,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x451a70,StaticShape::acceptForwardedDamage,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
-0x451aa8,StaticShape::shapeFlagsChanged,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use"
+0x450d9c,StaticShape::shapeFlagsChanged,20,"draft, not exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x451aa8 by name)"
 0x4522a4,StaticShape::playExplosion,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x452428,StaticShape::startDestruction,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
 0x4525ec,StaticShape::postSelfDestruct,30,exact recon (recon/program/code/staticShape_p1.cpp); guess from retail use
@@ -468,8 +466,8 @@ addr,name,confidence,evidence
 0x4797c4,Vehicle::getWeaponCount,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
 0x479850,Vehicle::countLiveComponents,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
 0x479898,Vehicle::liveComponent,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
-0x479954,Vehicle::aiArtilleryFired,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
-0x4799f8,Vehicle::aiArtilleryFire,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
+0x4798f4,Vehicle::aiArtilleryFired,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x479954 by name)"
+0x479954,Vehicle::aiArtilleryFire,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4799f8 by name)"
 0x479da4,Vehicle::onPreLoad,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
 0x479ed4,Vehicle::getUnk1fc,30,exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use
 0x479edc,Vehicle::addIgnoredId,20,"draft, not exact recon (recon/program/code/vehicle_p1.cpp); guess from retail use"
@@ -486,7 +484,7 @@ addr,name,confidence,evidence
 0x477b68,Vehicle::sumComponentMass,20,"draft, not exact recon (recon/program/code/vehicle_p0.cpp); guess from retail use"
 0x474d98,Vehicle::announce,20,"draft, not exact recon (recon/program/code/vehicle_m1.cpp); guess from retail use"
 0x46f0c8,Vehicle::getEyePosition,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
-0x4701c4,Vehicle::getUpdatePriority,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use"
+0x46eed0,Vehicle::getUpdatePriority,20,"draft, not exact recon (recon/program/code/vehicle_m3.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4701c4 by name)"
 0x46cd58,Vehicle::sub_46cd58q,30,exact recon (recon/program/code/vehicle_m4.cpp); guess from retail use
 0x467da0,loadVehicleFromMemory,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
 0x467dc8,findFvhObject,30,exact recon (recon/program/code/vehicle_m5.cpp); guess from retail use
@@ -934,10 +932,9 @@ addr,name,confidence,evidence
 0x54a100,SimGui::InputConfigDelegate::onDialogPop,30,exact recon (inputConfigDelegate); guess from retail use
 0x404968,SimCameraOrbit::resetView,30,exact recon (recon/program/code/simCameraOrbit_p1.cpp); guess from retail use
 0x404988,SimCameraOrbit::~SimCameraOrbit,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
-0x4049e0,SimCameraOrbit::restoreTarget,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
+0x404cc0,SimCameraOrbit::restoreTarget,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4049e0 by name)"
 0x404dec,SimCameraOrbit::processEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
 0x404fd0,SimCameraOrbit::onAdd,30,exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use
-0x405090,SimCameraOrbit::onSimActionEvent,20,"draft, not exact recon (recon/program/code/simCameraOrbit.cpp); guess from retail use"
 0x4050c4,SimCameraOrbit::onDeleteNotify,30,exact recon (recon/program/code/simCameraOrbit_p2.cpp); guess from retail use
 0x405418,SimCameraOrbit::initAxes,30,exact recon (recon/program/code/simCameraOrbit_p3.cpp); guess from retail use
 0x4055c8,SimCameraOrbit::onSimObjectTransformQuery,30,exact recon (recon/program/code/simCameraOrbit_p4.cpp); guess from retail use
@@ -1122,7 +1119,7 @@ addr,name,confidence,evidence
 0x4faec8,SimGui::GuiServerInfoController::onClientChanged,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
 0x4faedc,SimGui::GuiServerInfoController::onVehicleChanged,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
 0x4faef0,SimGui::GuiServerInfoController::showMissionName,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
-0x4faf38,compareServerRows,20,"draft, not exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use"
+0x4fb02c,compareServerRows,20,"draft, not exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x4faf38 by name)"
 0x4fb21c,SimGui::GuiServerInfoList::GuiServerInfoList,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
 0x4fb28c,SimGui::GuiServerInfoList::onAdd,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
 0x4fb724,SimGui::GuiServerInfoList::sort,30,exact recon (recon/program/code/guiServerInfo.cpp); guess from retail use
@@ -1201,7 +1198,7 @@ addr,name,confidence,evidence
 0x45ae44,CameraLockFocusEvent::getClass,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x45ae4c,CameraLockFocusEvent::pack,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x45ae60,CameraLockFocusEvent::unpack,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
-0x45aebc,ActionCoordinator::onRemove,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use"
+0x45b61c,ActionCoordinator::onRemove,20,"draft, not exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use; address from the draft comment: 0x45b61c = vtable slot 14 (0x45b5d8 is the destructor, slot 7); port_file had paired it to 0x45aebc by name (133rd)"
 0x4594b8,ActionCoordinator::stop,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x459560,ActionCoordinator::onGameStart,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
 0x459750,ActionCoordinator::onGameResume,30,exact recon (recon/program/code/actionCoordinator.cpp); guess from retail use
@@ -1465,7 +1462,7 @@ addr,name,confidence,evidence
 0x40898c,SimCameraEasy::isLive,30,exact recon (recon/program/code/simCameraEasy_p1.cpp); guess from retail use
 0x4091cc,SimCameraEasy::unloadSae,30,exact recon (recon/program/code/simCameraEasy.cpp); guess from retail use
 0x409220,SimCameraEasy::processEvent,30,exact recon (recon/program/code/simCameraEasy.cpp); guess from retail use
-0x409430,SimCameraEasyEvent::SimCameraEasyEvent,20,"draft, not exact recon (recon/program/code/simCameraEasy.cpp); guess from retail use"
+0x40b754,SimCameraEasyEvent::SimCameraEasyEvent,20,"draft, not exact recon (recon/program/code/simCameraEasy.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x409430 by name)"
 0x4094d4,SimCameraEasy::onAdd,30,exact recon (recon/program/code/simCameraEasy_p2.cpp); guess from retail use
 0x409554,SimCameraEasy::setTarget,30,exact recon (recon/program/code/simCameraEasy_p2.cpp); guess from retail use
 0x409878,SimCameraEasy::tick,30,exact recon (recon/program/code/simCameraEasy_p3.cpp); guess from retail use
@@ -1617,7 +1614,7 @@ addr,name,confidence,evidence
 0x58b24c,SimActionHandler::push,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
 0x58b2f8,SimActionHandler::pop,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
 0x58b3a8,SimActionHandler::_pop,30,exact recon (recon/program/code/simAction.cpp); guess from retail use
-0x48b688,SimCameraFly::SimCameraFly,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use"
+0x48b694,SimCameraFly::SimCameraFly,20,"draft, not exact recon (recon/program/code/simCameraFly.cpp); guess from retail use; address from the draft's // 0x comment (133rd; port_file had paired it to 0x48b688 by name)"
 0x48be4c,SimCameraFly::~SimCameraFly,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
 0x48bea4,SimCameraFly::processEvent,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use
 0x48c000,SimCameraFly::onAdd,30,exact recon (recon/program/code/simCameraFly.cpp); guess from retail use

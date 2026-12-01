@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 132nd: multipliers P7 done, 5.3 check closed, W-060 step 4 by agent; 131st: W-060 steps 1-3; W-060 header merge by agent; 129th: GuiPlayerInfoController 13 in; ALL CHECKS PASSED.)**
+**State (2026-11-30, 133rd: asks 1-2 done, N-067; 132nd: multipliers P7 done, 5.3 check closed, W-060 step 4 by agent; 131st: W-060 steps 1-3; W-060 header merge by agent; 129th: GuiPlayerInfoController 13 in; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
@@ -7,7 +7,7 @@ File-loss risks come before tokens.
 <!-- figures:begin -->
 Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - swaps.txt: 1075 active, 4 parked | swaps_batch_wip.txt: 222 active, 3 parked
-- last relink (2026-11-30 22:47, 1076 swapped files): PASS, identical outside .reloc
+- last relink (2026-11-30 23:07, 1076 swapped files): PASS, identical outside .reloc
 - from source: 1076 files: 1764228 B = 63.59% of game code, 243483 B = 58.13% of game data from source
 - status table: functions: functional 69, lib 701, matching 11253, unstarted 4026
 - status table: BYTES matching: 1765504 of 2774280 reconstructable (63.638%); libraries (linked from the original .lib) 54008 B excluded
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Multipliers (owner 2026-11-30, "good"; rows: WORK_PACKAGES 4a):** (1) W-060 step 4 DONE 132nd (w060s4: PlayerManager_p.h includes vehicle_p.h, all pairs OK); next: hercPlugin_p3 drops StaticShapeCast/Turret/VehicleCreateRequestEvent stand-ins; (2) P7 DONE (`header_request` record, `tables/header_requests.csv` H-001..H-004: one `headers` batch); (3) 5.3 check CLOSED (no second oracle for Herc/Vehicle); (4) case maps DONE (`switch_cases.py --retail-only --ids`, recon/notes/switch_maps_2026-11-30). **Owner asked (132nd), numbered:** 1 a 1.000 id column in command_handlers_retail.csv (make_brief prints 1.004 ids); 2 names_from_recon.py takes a draft's `// 0x` comment, 16 rows to settle (`work/draftname_audit.txt` -> redo); 3 N-066 sent. SSIRCClient 17 of 17 in (132nd). Waiting: GuiPlayerInfoController ctor (C30), esDamage whole
+B. **Multipliers (owner 2026-11-30, "good"; rows: WORK_PACKAGES 4a):** (1) W-060 step 4 DONE 132nd (w060s4: PlayerManager_p.h includes vehicle_p.h, all pairs OK); next: hercPlugin_p3 drops StaticShapeCast/Turret/VehicleCreateRequestEvent stand-ins; (2) P7 DONE (`header_request` record, `tables/header_requests.csv` H-001..H-004: one `headers` batch); (3) 5.3 check CLOSED (no second oracle for Herc/Vehicle); (4) case maps DONE (`switch_cases.py --retail-only --ids`, recon/notes/switch_maps_2026-11-30). **Owner's 132nd asks DONE (133rd, N-067):** 1 column `command_id_retail` (`command_ids_retail.py`, 595 of 652, gate 191/191; switch_cases/make_brief read it); 2 `names_from_recon.py` takes the draft's `// 0x` comment (`--audit --settle`): 13 names moved, 3 duplicates dropped. SSIRCClient 17 of 17 in (132nd). Waiting: GuiPlayerInfoController ctor (C30), esDamage whole
 C. **Stand-in sweep, now low value (`--second` 0 rows: a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
