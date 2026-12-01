@@ -29,3 +29,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-11-27f,wf_bf677994-9e1,textformat,claude-sonnet-5-5,192380,78,59571,10165920,167012,1649,79,23.6,9,1224,4 of 4,1584,passed,
 2026-11-27f,wf_bf677994-9e1,misbriefcont,claude-sonnet-5-5,253724,110,92841,17852543,675750,3601,110,40.9,13,2004,3 of 3,2004,passed,
 2026-11-27f,wf_bf677994-9e1,taggedclasse,claude-sonnet-5-5,167261,56,50226,6441030,141893,1179,56,11.7,15,2692,1 of 1,2688,passed,
+2026-12-01,wf_fa969228-5d9,camerawaypoi,claude-sonnet-5-5,127364,36,28986,3191577,101205,667,37,5.1,1,0,0 of 0,0,failed,
+2026-12-01,wf_fa969228-5d9,renderimage,claude-sonnet-5-5,99582,32,22926,2423813,73423,504,32,3.7,0,0,0 of 0,0,failed,
+2026-12-01,wf_fa969228-5d9,shapeinstanc,claude-sonnet-5-5,178108,72,64121,8546895,325024,1825,72,18.9,4,512,3 of 3,512,failed,
+2026-12-01,wf_fa969228-5d9,hercplugin4,claude-sonnet-5-5,211070,85,72377,11291318,367011,2225,85,23.8,2,211,1 of 1,212,failed,
+2026-12-01,wf_fa969228-5d9,bitmapctrl,claude-sonnet-5-5,144775,53,32947,5652570,118616,967,55,24.4,9,948,2 of 2,948,failed,
