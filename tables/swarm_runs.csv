@@ -39,3 +39,8 @@ date,run_id,name,model,tokens,requests,out_tokens,cache_read,cache_written,units
 2026-12-01,wf_816927a2-0bc,adminplayerl,claude-sonnet-5-5,145113,56,38306,5724759,145111,1054,57,9.3,15,976,1 of 1,976,failed,
 2026-12-01,wf_816927a2-0bc,hercplugin5,claude-sonnet-5-5,58671,7,3582,334082,32512,116,8,0.8,0,0,0 of 0,0,failed,
 2026-12-01,wf_816927a2-0bc,mtrctrl,claude-sonnet-5-5,71749,15,7959,823775,88130,298,15,12.9,0,0,0 of 0,0,failed,
+2026-12-01,wf_89cc8316-59d,activetextedit,claude-sonnet-5-5,93739,13,10621,942105,67580,283,17,6.1,6,1448,1 of 1,1448,failed,
+2026-12-01,wf_89cc8316-59d,vehicleview,claude-sonnet-5-5,129350,39,25621,3803811,198149,905,41,19.8,5,612,1 of 1,612,passed,
+2026-12-01,wf_89cc8316-59d,squadsummary2,claude-sonnet-5-5,117035,51,23699,4490244,166156,900,52,28.9,3,572,1 of 1,572,passed,
+2026-12-01,wf_89cc8316-59d,palette,claude-sonnet-5-5,124297,66,29004,5845004,220652,1171,68,33.1,12,1101,1 of 1,776,passed,
+2026-12-01,wf_89cc8316-59d,scrollctrl2,claude-sonnet-5-5,98500,17,14587,1207869,144225,482,19,9.6,3,568,0 of 1,0,passed,not in the list: FearGuiScrollCtrl_p1.cpp
