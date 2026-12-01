@@ -2,59 +2,58 @@
  "date": "2026-12-01",
  "items": [
   {
-   "name": "metercheckbo",
-   "what": "the class SimGui::HudMeterCheckBox and its file",
-   "range": "0x50bab4-0x50c040",
-   "limits": "0x50ba94-0x50c118",
-   "brief": "work/briefs/SimGui_HudMeterCheckBox.md",
-   "header": "hudMeterCheckBox_p.h",
-   "stem": "hudMeterCheckBox",
-   "facts": "Nearest swapped file before your limits: recon/program/code/hudBitmapCtrl_p2.cpp 0x50b4c4-0x50b858 (not yours). Nearest swapped file after them: recon/program/code/simGuiHudBase_p1.cpp 0x50c174-0x50c378 (not yours). Also inside your limits: the queue row \"SimGui::HudPalModCtrl\" (0x50be2c-0x50c118, 748 B open): by your brief's range probably the same file; decide from evidence and report. Lead: 0x50bdd0 is named HudPalModCtrl::HudPalModCtrl in mapViewDelegate.cpp and playDelegate_p1.cpp but HudPopList's ctor in recon/include/simGuiHud.h; HudPalModCtrl (0x50be2c-0x50c118) lies inside your limits: settle the name from retail (vtable, RTTI) and say which file is wrong.",
-   "cap": 60
+   "name": "palettectrl",
+   "what": "the Tribes file FearGuiPaletteCtrl.cpp (class FearGui::FGPaletteCtrl : SimGui::PaletteCtrl; queue label SimGui::GuiPaletteCtrl) in its retail 1.000 form, and whatever of 0x4e1454-0x4e1624 belongs to it",
+   "range": "0x4e12e4-0x4e1454",
+   "limits": "0x4e12e4-0x4e1624",
+   "brief": "work/briefs/SimGui_GuiPaletteCtrl.md",
+   "header": "FearGuiPaletteCtrl_p.h",
+   "stem": "FearGuiPaletteCtrl",
+   "lib": "program",
+   "tribes": [
+    "tribes/program/code/FearGuiPaletteCtrl.cpp"
+   ],
+   "facts": "BACK-PORT. Tribes has only loadPalette (body commented out) and IMPLEMENT_PERSISTENT_TAG FGpa; retail differs: 0x4e12e4 onWake (loadByTag, unlock), 0x4e1334 reads the console bool 'GUI::NoPalTrans' then SimGame get/getWorld/setPalette, 0x4e13ac and 0x4e1404 small (probably persistent-tag/ctor/dtor glue), 0x4e1454 calls SimpleText (probably not this file: decide from the evidence). Base class SimGui::PaletteCtrl: tribes/darkstar/SimGui/inc/simGuiPaletteCtrl.h and recon/simgui/code/simGuiPaletteCtrl.cpp (swapped). No Tribes header FearGuiPaletteCtrl.h: the fork's re-created header (data/tribes_forks) gives names only. Neighbours: recon/program/code/simGuiPreviewWin_p2.cpp ends at 0x4e12e4, recon/program/code/fearGuiSmacker.cpp starts at 0x4e1624 (neither yours). Code of 2026-11-30 in recon/program/code/esPalette.cpp may show the console-variable pattern."
   },
   {
-   "name": "simgui",
-   "what": "the queue row \"SimGui::SplashDelegate::SimGui\" 0x5380cc-0x538444 (the label is a demangling artefact: decide the real class, probably SimGui::SplashDelegate, and its file)",
-   "range": "0x5380cc-0x538444",
-   "limits": "0x5380ac-0x538444",
-   "brief": "work/briefs/SimGui_SplashDelegate_SimGui.md",
-   "header": "simGui_p.h",
-   "stem": "simGui",
-   "facts": "Headers in recon/include with a like name (scripts/sources.py first; include, never edit): simGuiBulletSimpleText.h, simGuiCanvas.h, simGuiCtrl.h, simGuiFancyList.h. Nearest swapped file before your limits: recon/program/code/joinDelegate_p5.cpp 0x537aa4-0x537db8 (not yours). Nearest swapped file after them: recon/program/code/optionsDelegate_p1.cpp 0x538474-0x5399a4 (not yours). Lead: the brief's 'file, at least' 0x5380cc-0x539c88 runs past your limits; you own only 0x5380cc-0x538444 inside 0x5380ac-0x538444. Lead: name the header and source after the class you find (e.g. splashDelegate_p.h / splashDelegate.cpp) if nothing of that name exists; check sources.py SplashDelegate first.",
-   "cap": 60
+   "name": "simgui2",
+   "what": "the class SimGui::HudMtrIntDamage::SimGui and its file",
+   "range": "0x5241a8-0x5244c8",
+   "limits": "0x524284-0x524514",
+   "brief": "work/briefs/SimGui_HudMtrIntDamage_SimGui.md",
+   "header": "simGui2_p.h",
+   "stem": "simGui2",
+   "facts": "Existing files of this stem (read first, never edit; request changes): recon/program/code/simGui.cpp. Headers in recon/include with a like name (scripts/sources.py first; include, never edit): simGuiBulletSimpleText.h, simGuiCanvas.h, simGuiCtrl.h, simGuiFancyList.h. Nearest swapped file before your limits: recon/program/code/simGuiHud_p9.cpp 0x5241a8-0x524284 (not yours). Nearest swapped file after them: recon/program/code/simGuiHudIntDamage_p0.cpp 0x524514-0x5245c4 (not yours)."
   },
   {
-   "name": "shapegroupre",
-   "what": "the class ShapeGroupRep and its file",
-   "range": "0x44fa30-0x44fdc8",
-   "limits": "0x44fa30-0x44fe80",
-   "brief": "work/briefs/ShapeGroupRep.md",
-   "header": "shapeGroupRep_p.h",
-   "stem": "shapeGroupRep",
-   "facts": "Swapped twin inside your limits: recon/twins/int/code/ShapeGroupRep_44fb18.cpp (0x44fb18-0x44fb40): copy its code into your part and report the twin line to drop; never edit it. Nearest swapped file before your limits: recon/program/code/helperSet_44fa18.cpp 0x44fa18-0x44fa30 (not yours). Nearest swapped file after them: recon/program/code/helperSet_44fe80.cpp 0x44fe80-0x44ff74 (not yours).",
-   "cap": 60
+   "name": "damagechange",
+   "what": "the class DamageChangedEvent and its file",
+   "range": "0x4475c0-0x4477f8",
+   "limits": "0x4474e8-0x4477f8",
+   "brief": "work/briefs/DamageChangedEvent.md",
+   "header": "damageChangedEvent_p.h",
+   "stem": "damageChangedEvent",
+   "facts": "Nearest swapped file before your limits: recon/program/code/turret_p0.cpp 0x446edc-0x446ee4 (not yours). Nearest swapped file after them: recon/program/code/MDFmem.cpp 0x447e04-0x4486e8 (not yours)."
   },
   {
-   "name": "soundcockpit",
-   "what": "the class SimSoundCockpit and its file",
-   "range": "0x54ee10-0x54f138",
-   "limits": "0x54ee10-0x54f168",
-   "brief": "work/briefs/SimSoundCockpit.md",
-   "header": "simSoundCockpit_p.h",
-   "stem": "simSoundCockpit",
-   "facts": "Nearest swapped file before your limits: recon/program/code/helperSet_54ed1c.cpp 0x54ed1c-0x54ee10 (not yours). Nearest swapped file after them: recon/program/code/helperSet_54f168.cpp 0x54f168-0x54f25c (not yours).",
-   "cap": 60
+   "name": "simgui3",
+   "what": "the class SimGui::ProfileDelegate::SimGui and its file",
+   "range": "0x5302d4-0x530a28",
+   "limits": "0x5302d4-0x530a30",
+   "brief": "work/briefs/SimGui_ProfileDelegate_SimGui.md",
+   "header": "simGui3_p.h",
+   "stem": "simGui3",
+   "facts": "Existing files of this stem (read first, never edit; request changes): recon/program/code/simGui.cpp. Headers in recon/include with a like name (scripts/sources.py first; include, never edit): simGuiBulletSimpleText.h, simGuiCanvas.h, simGuiCtrl.h, simGuiFancyList.h. Nearest swapped file before your limits: recon/program/code/helperSet_5301e0.cpp 0x5301e0-0x5302d4 (not yours). Nearest swapped file after them: recon/program/code/helperSet_530a30.cpp 0x530a30-0x530b24 (not yours)."
   },
   {
-   "name": "sstimersetfu",
-   "what": "the classes SSTimerSet::FullSet, Damage, ESDamage and their file",
-   "range": "0x464974-0x464c44",
-   "limits": "0x464974-0x464c44",
-   "brief": "work/briefs/SSTimerSet_FullSet.md",
-   "header": "ssTimerSetFullSet_p.h",
-   "stem": "ssTimerSetFullSet",
-   "facts": "Files of the outer class SSTimerSet exist (recon/program/code/ssTimerSet.cpp): your rows may be the rest of that file; read them first. Nearest swapped file before your limits: recon/program/code/esDamage_p1.cpp 0x462268-0x4624e0 (not yours). Nearest swapped file after them: recon/program/code/helperSet_46545c.cpp 0x46545c-0x465474 (not yours). Lead: the brief's 'file, at least' 0x4619d8-0x464c44 runs past your limits; you own only 0x464974-0x464c44 inside 0x464974-0x464c44.",
-   "cap": 60
+   "name": "forcescopeha",
+   "what": "the class ForceScopeHandler and its file",
+   "range": "0x40c6a0-0x40c8dc",
+   "limits": "0x40c6a0-0x40c8c0",
+   "brief": "work/briefs/ForceScopeHandler.md",
+   "header": "forceScopeHandler_p.h",
+   "stem": "forceScopeHandler",
+   "facts": "Nearest swapped file before your limits: recon/program/code/simCameraEasy_p6.cpp 0x40b4c4-0x40b570 (not yours). Nearest swapped file after them: recon/program/code/inputConfig.cpp 0x40c8c0-0x40d548 (not yours)."
   }
  ]
 }

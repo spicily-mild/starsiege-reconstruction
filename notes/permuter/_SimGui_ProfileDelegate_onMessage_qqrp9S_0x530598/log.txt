@@ -1,0 +1,5 @@
+start _SimGui_ProfileDelegate_onMessage_qqrp9S_0x530598: exact False, same size False, -S 98.0%, raw 87.8%
+round 1: 101 candidates
+  better: hoist_decl  exact False same size False -S 98.0 raw 88.4
+round 2: 309 candidates
+round 3: 318 candidates

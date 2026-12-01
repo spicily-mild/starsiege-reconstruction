@@ -1,0 +1,4 @@
+// probe (2026-12-01): a file with only `class DamageChangedEvent : public SimEvent { int damage; DamageChangedEvent(); }; DamageChangedEvent::DamageChangedEvent(){type=0x451;}`
+// emits COMDATs '__tpdsc__[DamageChangedEvent]' (_TEXT, 0x5c B = retail 0x447564-0x4475c0) and the implicit deleting dtor (_TEXT, 0x1c B = retail 0x4475c0-0x4475dc, no vptr store,
+// no base dtor call), plus the vtable (_DATA). The ctor itself (52 B) is extra code: retail inlines it in Turret::setTarget 0x445480 and Vehicle::setTarget 0x46f30c.
+// An explicit `~DamageChangedEvent(){}` gives 23 B, wrong (C84): leave it implicit.

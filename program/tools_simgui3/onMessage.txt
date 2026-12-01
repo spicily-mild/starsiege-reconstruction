@@ -1,0 +1,131 @@
+// 0x530598 (slot 32; thunk 0x530a28 for the Responder). Tags (GUESSES 0.2): 0x232e6 face button, 0x232e7 logo button, 0x232e8 campaign combo,
+// 0x232e9 player name edit, 0x232ea squad name edit, 0x232eb OK, 0x232ed / 0x232ee the face / logo pickers (GuiProfilePack), 0x232ef / 0x232f0 the
+// two picker pages
+DWORD ProfileDelegate::onMessage(SimObject *sender, DWORD msg)
+{
+   Control *content = canvas->getContentControl();
+   switch (msg)
+   {
+      case 0x232e6:
+      {
+         showPage(0x232ef);
+         GuiProfilePack *pack = (GuiProfilePack *) content->findControlWithTag(0x232ed);
+         GuiButton *button = (GuiButton *) content->findControlWithTag(0x232e6);
+         if (button->getBitmapName())
+            pack->setSelected(button->getBitmapName());
+         else if (pack->getSelected())
+            button->setBitmap(pack->getSelected(), 0, 0);
+         return msg;
+      }
+      case 0x232e7:
+      {
+         showPage(0x232f0);
+         GuiProfilePack *pack = (GuiProfilePack *) content->findControlWithTag(0x232ee);
+         GuiButton *button = (GuiButton *) content->findControlWithTag(0x232e7);
+         if (button->getBitmapName())
+            pack->setSelected(button->getBitmapName());
+         else if (pack->getSelected())
+            button->setBitmap(pack->getSelected(), 0x4a, 0x4a);
+         return msg;
+      }
+      case 0x232e8:
+      {
+         GuiComboBox *combo = (GuiComboBox *) content->findControlWithTag(0x232e8);
+         const char *sel = ((GuiTextList *) combo->getArrayCtrl())->getSelectedText();
+         if (!sel)
+            return msg;
+         const char *training = SimTagDictionary::getString(0x1fddc);
+         bool notTraining = strncmp(sel, training, strlen(training)) != 0;
+         ((GuiProfilePack *) content->findControlWithTag(0x232ed))->setAscending(notTraining);
+         ((GuiProfilePack *) content->findControlWithTag(0x232ee))->setAscending(notTraining);
+         return msg;
+      }
+      case 0x232eb:
+      {
+         GuiButton *faceButton = (GuiButton *) content->findControlWithTag(0x232e6);
+         GuiButton *logoButton = (GuiButton *) content->findControlWithTag(0x232e7);
+         TextEdit *nameEdit = (TextEdit *) content->findControlWithTag(0x232e9);
+         TextEdit *squadEdit = (TextEdit *) content->findControlWithTag(0x232ea);
+         GuiComboBox *combo = (GuiComboBox *) content->findControlWithTag(0x232e8);
+         const char *face = faceButton->getBitmapName();
+         const char *logo = logoButton->getBitmapName();
+         const char *campaign = ((GuiTextList *) combo->getArrayCtrl())->getSelectedText();
+         char name[256];
+         char squad[256];
+         char facePath[256];
+         char logoPath[256];
+         nameEdit->getText(name);
+         squadEdit->getText(squad);
+         int error = 0;
+         if (!campaign)
+            error = 0x1fe47;
+         if (!logo)
+            error = 0x1fe46;
+         if (!face)
+            error = 0x1fe45;
+         bool any = false;
+         for (const char *p = squad; *p; p++)
+            if (*p != ' ')
+            {
+               any = true;
+               break;
+            }
+         if (!any)
+            error = 0x1fe44;
+         any = false;
+         for (const char *p = name; *p; p++)
+            if (*p != ' ')
+            {
+               any = true;
+               break;
+            }
+         if (!any)
+            error = 0x1fe43;
+         if (!error)
+         {
+            sprintf(facePath, "faces\\%s", face);
+            sprintf(logoPath, "logos\\%s", logo);
+            if (gSaveGame.loadCampaign(campaign, name, facePath, squad, logoPath, false))
+            {
+               gSaveGame.installCampaign();
+               playIntroCinematic(manager, canvas);
+            }
+            else
+               error = 0x1fe48;
+         }
+         if (error)
+         {
+            Console->setVariable("$Dlg::Error", SimTagDictionary::getString(manager, error));
+            canvas->onMessage(0, 0x1adb4);
+         }
+         return msg;
+      }
+      case 0x232ed:
+      {
+         Control *pageA = content->findControlWithTag(0x232ef);
+         Control *pageB = content->findControlWithTag(0x232f0);
+         if (pageA->isVisible() || pageB->isVisible())
+         {
+            GuiProfilePack *pack = (GuiProfilePack *) content->findControlWithTag(0x232ed);
+            GuiButton *button = (GuiButton *) content->findControlWithTag(0x232e6);
+            if (pack->getSelected())
+               button->setBitmap(pack->getSelected(), 0, 0);
+         }
+         return msg;
+      }
+      case 0x232ee:
+      {
+         Control *pageA = content->findControlWithTag(0x232ef);
+         Control *pageB = content->findControlWithTag(0x232f0);
+         if (pageA->isVisible() || pageB->isVisible())
+         {
+            GuiProfilePack *pack = (GuiProfilePack *) content->findControlWithTag(0x232ee);
+            GuiButton *button = (GuiButton *) content->findControlWithTag(0x232e7);
+            if (pack->getSelected())
+               button->setBitmap(pack->getSelected(), 0x4a, 0x4a);
+         }
+         return msg;
+      }
+   }
+   return Parent::onMessage(sender, msg);
+}

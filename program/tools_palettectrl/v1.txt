@@ -1,0 +1,20 @@
+@@ old
+void fixBlack(Resource<GFXPalette> &pal)
+{
+   if (pal)
+@@ ptr
+void fixBlack(Resource<GFXPalette> &pal)
+{
+   if (pal.operator const GFXPalette *())
+@@ boolcall
+void fixBlack(Resource<GFXPalette> &pal)
+{
+   if (pal.operator bool())
+@@ star
+void fixBlack(Resource<GFXPalette> &pal)
+{
+   if (&*pal)
+@@ arrow
+void fixBlack(Resource<GFXPalette> &pal)
+{
+   if (pal.operator->())
