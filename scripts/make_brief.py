@@ -174,6 +174,11 @@ o += ['', '## Our sources (scripts/sources.py: recon/include and matched recon c
 for w in [cls.split('::')[-1]] + [b_.split('::')[-1] for b_ in dict.fromkeys(bases)]:
     o += [run('scripts/sources.py', w, '-n', '4', '--no-tables'), '']
 o += ['```']
+# 2026-11-30 (owner; WORK_PACKAGES 4a): what OTHER recon files already declare in this range (stand-in classes, raw-address methods, members)
+import known_elsewhere as _ke
+o += ['', '## Known elsewhere (scripts/known_elsewhere.py: other recon headers and code that already name an address of this range. A stand-in',
+      'class or `mADDR` method here is THIS class under a guessed name: reuse its findings and rename it (placeholder_names.csv), never declare it twice)', '```']
+o += _ke.report(lo, hi, own=cls.split('::')[-1], mx=40) + ['```']
 o += ['', '## Ghidra decompilation (retail 1.000, data/ghidra_export_retail)']
 for r in funcs:
     o += ['', '### %s %s (%s B)' % (r['addr'], r['name'] or '?', r['size']), '```c', run('scripts/gfn.py', 'data/ghidra_export_retail', r['addr']), '```']

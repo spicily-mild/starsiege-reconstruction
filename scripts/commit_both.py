@@ -7,6 +7,9 @@ usage (repo root):
   -m   message for this repo; -r for recon/ (default: the same as -m)
   -t   a trailer line appended to both messages after a blank line (repeat it; the session's attribution lines)
   --dry  run the checks, print what would be committed, commit nothing
+  --main-only  commit this repo only (scripts, docs, tables) while an agent has recon/ half edited: no check, no recon commit; stops when
+         tools/swaps.txt or swaps_batch_wip.txt has a change (gate 2026-11-30: --dry with this session's tool work listed this repo's paths only;
+         a swaps change, simulated in memory, made it stop)
   --check  first run tools/check_full HERE, in the foreground (about 3 minutes: give the Bash call timeout 600000), then go on only if
          it passed. One command for "check, figures, lint, commit both, back up" (2026-11-30: the session before waited for a
          background check with a sleep loop, committed by hand and guessed the backup script's folder).
@@ -20,6 +23,8 @@ A repo with nothing to commit is skipped and said so. Prints one line per step a
 
 Gate (2026-11-26): run with --dry on the 70th session's committed state (both repos clean: "nothing to commit" twice, checks pass) and
 after a docs edit (STATUS over 9,000 B: stopped; trimmed: commits listed). Then used for its own commit.
+2026-11-30 (129th fix, WORK_PACKAGES 4a): the STATUS size is checked FIRST, before --check, and the excess is printed ("trim N bytes");
+replayed on a scratch STATUS of 9,040 B: STOP at once with "trim 41 bytes", no check run.
 """
 import os, subprocess, sys
 
@@ -37,7 +42,7 @@ def die(msg):
 
 def main(argv):
     main_msg = recon_msg = None
-    trailers, dry, gate, check = [], False, True, False
+    trailers, dry, gate, check, main_only = [], False, True, False, False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -50,6 +55,7 @@ def main(argv):
         if a == '--dry': dry = True
         elif a == '--no-gate-check': gate = False
         elif a == '--check': check = True
+        elif a == '--main-only': main_only = True
         else: sys.exit(__doc__)
         i += 1
     if not main_msg:
@@ -57,6 +63,20 @@ def main(argv):
     recon_msg = recon_msg or main_msg
     tail = ('\n\n' + '\n'.join(trailers)) if trailers else ''
 
+    # STATUS size FIRST (2026-11-30, 129th: six commits stopped on it only after the 3-minute check and the figures run)
+    n0 = os.path.getsize(os.path.join(ROOT, 'docs/STATUS.md'))
+    if n0 >= 9000:
+        die('docs/STATUS.md is %d bytes: trim %d bytes (rule: under 9,000; checked before anything else, nothing run)'
+            % (n0, n0 - 8999))
+    if n0 > 8900:
+        print('STATUS       %d bytes, %d under the limit: the figures rewrite may push it over; trim now to be safe' % (n0, 8999 - n0))
+
+    if main_only:     # 2026-11-30 (130th): tool and doc work waited uncommitted while an agent had recon/ half edited
+        if check: die('--main-only and --check exclude each other: the check would build the half-edited recon/')
+        sw = run(['git', 'status', '--porcelain', '--', 'tools/swaps.txt', 'tools/swaps_batch_wip.txt']).stdout.strip()
+        if sw: die('--main-only: a swaps list changed (%s); that needs the full check and both commits' % sw.replace('\n', '; '))
+        gate = False
+        print('main-only    recon/ is not committed and not checked; no swaps list changed')
     if check:
         print('check        tools/check_full in the foreground ...', flush=True)
         c = run(['tools/check_full'], timeout=2400)
@@ -89,11 +109,11 @@ def main(argv):
 
     n = os.path.getsize(os.path.join(ROOT, 'docs/STATUS.md'))
     if n >= 9000:
-        die('docs/STATUS.md is %d bytes (rule: under 9,000)' % n)
+        die('docs/STATUS.md is %d bytes after the figures rewrite (was %d): trim %d bytes (rule: under 9,000)' % (n, n0, n - 8999))
     print('STATUS       %d bytes' % n)
 
     done = []
-    for repo, msg in (('recon', recon_msg), ('.', main_msg)):
+    for repo, msg in ((() if main_only else (('recon', recon_msg),)) + (('.', main_msg),)):
         st = run(['git', '-C', repo, 'status', '--porcelain']).stdout.splitlines()
         if not st:
             print('commit %-6s nothing to commit' % repo); continue

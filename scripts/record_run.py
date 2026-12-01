@@ -49,6 +49,9 @@ GATE of --not-run (2026-11-30, one round; known truth: the esshapeinst row of ta
 row's range, name and why (without its report path and date) on the real table: `the same row exists`, skipped (4 of 4 cells, date aside);
 on a scratch copy of the tool, tables and report with that row taken out: the row written, the table BYTE-IDENTICAL to the real one (cmp);
 a second call skipped; another name for the range, and a range inside it (0x464d00-0x465000): REFUSED, nothing written. Gate met.
+SWAP COUNT CHECK (2026-11-30, 129th): every class_run's exact_swapped is set against the active swaps.txt lines in its retail_range added since
+HEAD; a claim with no new line (or new lines with a claim of 0) prints a WARNING. Gate, one round: the hercplugin2 report (claim 3, nothing
+added) with --dry warns; the hercplugin run's case (two parts added, claim 3) replayed on an uncommitted swaps line: no warning.
 Not proven: a `not_run` record written by an agent in its block (same code path from the parser on). Not proven: the write on the real files
 (first new run) and `show_start` on a start after a `ret` (the shields start follows a constant pool, so only its after-lines show)."""
 import csv, glob, os, re, subprocess, sys, textwrap, datetime
@@ -221,6 +224,45 @@ def show_start(addr):
     for l in o[i + 1:i + 3]: print('    ' + l[:100])
 
 
+def swaps_in_range(lo, hi):
+    """-> (lines in tools/swaps.txt with _TEXT in [lo, hi), the ones of them added since HEAD). Active lines only."""
+    def act(text):
+        out = []
+        for l in text.splitlines():
+            l = l.strip(); t = l.split()
+            if not l or l.startswith('#') or len(t) < 2: continue
+            try: a = int(t[1], 16)
+            except ValueError: continue
+            if lo <= a < hi: out.append(l)
+        return out
+    now = act(open('tools/swaps.txt', encoding='utf-8', errors='replace').read())
+    head = subprocess.run(['git', 'show', 'HEAD:tools/swaps.txt'], capture_output=True, text=True, errors='replace').stdout
+    old = set(act(head))
+    return now, [l for l in now if l not in old]
+
+
+def swap_count_check(recs):
+    """2026-11-30 (129th fix, WORK_PACKAGES 4a): a class_run's exact_swapped against the swaps.txt lines really added in its range since the last
+    commit (the hercplugin2 row copied the earlier run's 3/3: no line had been added). Line granularity: a part file holds several functions, so
+    only the two impossible cases warn (claimed > 0 with no new line; new lines with a claim of 0); the counts are printed always."""
+    for k, d, n in recs:
+        if k != 'class_run': continue
+        m = re.match(r'\s*0x([0-9a-fA-F]+)\s*-\s*0x([0-9a-fA-F]+)', d.get('retail_range', ''))
+        if not m: print('swap check: retail_range %r not 0xLO-0xHI, not checked' % d.get('retail_range')); continue
+        lo, hi = int(m.group(1), 16), int(m.group(2), 16)
+        now, added = swaps_in_range(lo, hi)
+        try: claim = int(d.get('exact_swapped', '0'))
+        except ValueError: claim = -1
+        print('swap check %s %s: report exact_swapped %s; swaps.txt lines in range %d, added since HEAD %d%s' % (
+            d.get('file'), d.get('retail_range'), d.get('exact_swapped'), len(now), len(added),
+            ''.join('\n  + ' + l for l in added)))
+        if claim > 0 and not added:
+            print('WARNING: the report claims %d functions swapped, but no swaps.txt line in %s was added since the last commit '
+                  '(%d older line(s) there: copied from an earlier run?). Correct exact_swapped in the report before writing.' % (claim, d.get('retail_range'), len(now)))
+        if claim == 0 and added:
+            print('WARNING: %d swaps.txt line(s) added in the range, but the report says exact_swapped 0.' % len(added))
+
+
 def main():
     args = sys.argv[1:]
     dry = '--dry' in args
@@ -241,6 +283,7 @@ def main():
     if not any(r[0] in ('class_run', 'not_run') for r in recs):       # 2026-11-26: 15 of 16 reports of that day had none; the queue kept listing Flyer, HudBase, ... as not worked
         print('NO class_run RECORD in %s: tables/class_runs.csv gets NO row from this call, and class_queue.py keeps listing the class as not worked. '
               'Write the row by hand (%s), the report path in its last cell; work_coverage.py --line counts reports without a row.' % (rep, ' / '.join(FIELDS['class_run'])))
+    swap_count_check(recs)
     new, quirk, log, bad, skip = build(recs, name, rep)
     print('report %s: %s' % (rep, ', '.join('%d %s' % (sum(1 for r in recs if r[0] == k), k) for k in FIELDS if any(r[0] == k for r in recs))))
     for r in new['starts']:

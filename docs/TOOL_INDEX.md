@@ -88,6 +88,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `iso_bin.py`: Read files from a raw CD image (.bin, MODE1/2352 or MODE2/2352, or a cooked 2048-byte .iso) that holds an ISO 9660 file system (logical block 512, 1024 or 2048 B, from the PVD; A-010 2026-11-23).
 - `june_names_retail.py`: Names from Dynamix's June 1999 MSVC 5.0 debug build (data/tribes_initial_80988cf) proposed for retail 1.000's unnamed engine functions, by aligning each June object's function order with the retail function order.
 - `kit_check.py`: Does this machine and this project folder have what the project needs? Standard library only; Windows and Linux.
+- `known_elsewhere.py`: What recon/ already declares inside a retail address range (WORK_PACKAGES 4a, owner 2026-11-30; make_brief.py section "Known elsewhere").
 - `ladder_names.py`: Mine the build ladder (every Starsiege exe we hold) for names retail 1.000 lacks
 - `libsyms.py`: Symbols of the BC5 libraries as they appear in a linked exe (for the retail delink, docs/DELINK.md stage 3).
 - `lzh_decode.py`: Decoder for Darkstar LZH streams (LZHRStream), written from the algorithm description.
@@ -192,6 +193,7 @@ not `python3 -I` (which ends in `ModuleNotFoundError: No module named 'capstone'
 - `swap_shift.py`: After a failed integration relink
 - `swaps.py`: Park or unpark a line of tools/swaps.txt without hand edits.
 - `swarm_cost.py`: What each agent of a workflow run cost and what it brought in
+- `switch_cases.py`: Per-case view of a big switch [venv]
 - `szdd.py`: Expand Microsoft "compress" SZDD files (.DL_, .EX_, ...
 - `table_lint.py`: Lint the CSV tables: every row must have exactly as many fields as its header (a hand-appended row with an unquoted comma shifts columns silently, and the next csv.DictWriter over the table fails or writes rubbish).
 - `tag_refs.py`: Build the SimTag table from *.strings.cs scripts and find tag ids used in the binary.

@@ -64,6 +64,9 @@ Model: sonnet passed the pilot (SaveGame part 1, 26 functions exact in one run);
   guessed name and confidence, verdict, first difference; compiler notes; new function starts found; files written) and return
   at most 25 lines: the swaps lines, the gate line, counts (written / exact / functional / DIFF / not written), the blocker of the
   largest exact run that could not be swapped, and the path of the full report. Longer replies are cut off.
+  **Every percentage names its tool** (2026-11-30: hercplugin3 reported "56%" from `funcdiff.py`, while `port_file.py` said 24.2%):
+  write `24.2% (port_file.py)`, `56% (funcdiff.py)`, `100% (try_func.py -S, registers ignored)`. The figure the lead records is
+  port_file.py's (bytes exact of the function); give it first, any other tool's figure after it with its name.
   **The full report has a section `Lab proposals`** (at most three, or `none`; 2026-11-25): behaviour of the running game that the
   code could not settle for you (what a value or state means, which branch the player meets). For each: the retail address and the
   string or branch, what you predict a game run shows, and what the answer would decide. The lead checks them and writes the

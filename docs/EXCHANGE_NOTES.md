@@ -942,3 +942,14 @@ it now prints how each function was found and which were not.
   version.cpp). If you copied the old label from our map, change it.
 - Vehicle::sub_46fca4 0x46fca4 (returns a vehicle's name string for a team) was also declared on a stand-in class in our headers;
   only our private headers change.
+
+## N-065 (2026-11-30) For all three: two new tools and two tool changes of ours (no table of yours changes)
+- NEW `scripts/switch_cases.py OBJ SYMBOL 0xRETAIL [--all] [--frame] [--names PLUGIN]`: pairs a compiled big switch with retail's through
+  the two jump tables and prints, per case value, retail size, compiled size, EXACT / SIZE= / DIFF and the share of equal instructions
+  (addresses masked; `--frame` masks `[ebp +- N]` too). Gate: GFXPlugin::consoleCallback 0x599a14 reads 20 of 20 EXACT; one altered case
+  is the only other row. Retail side alone is useful to you: case value -> case address and size of any plugin's consoleCallback.
+  Limit: one-level tables only. `--names` reads `command_handlers_retail.csv` as it is.
+- NEW `scripts/known_elsewhere.py 0xLO 0xHI [--own CLASS]`: which of our files already name an address of a range (`0x` comments and
+  raw-address names like `m4faec8`); runs over our private tree, so its output stays here; the method is yours to copy.
+- `commit_both.py`: checks the STATUS size first and prints the bytes to trim. `record_run.py`: warns when a report's `exact_swapped`
+  has no new swaps line in its range.

@@ -1,5 +1,5 @@
 # Status (read first; about 60 lines; target 8,000 bytes, limit 9,000; "Next" holds OPEN work only; figures only through `python3 -I scripts/status_update.py`)
-**State (2026-11-30, 128th: item C, two PlayerManager functions in as parts p0b/p0c, team-limit names fixed in guiServerInfo; 127th: tools T1 to T3 done (part_move.py, record_run --not-run, standin_sweep --second), no recon change; 126th: GuiPopUpMenu whole file in, camera queries Orbit/Fly/Tank/Herc in; 1071 files, 63.468%; ALL CHECKS PASSED.)**
+**State (2026-11-30, 130th: item B tools done: commit_both STATUS-first, record_run swap check, matcher % rule, known_elsewhere.py (brief section "Known elsewhere"), switch_cases.py; W-060 header merge by agent; 129th: GuiPlayerInfoController 13 in; ALL CHECKS PASSED.)**
 Records: `tables/workarounds.csv`, `placeholder_names.csv`.
 **Session start:** first session of a day: `tools/check_full` with Bash run_in_background (no waiting loop; the hook refuses recon/ writes while it runs), then ONE command
 (59 s; timeout 300000): `python3 -I scripts/session_start.py > work/session_start.log 2>&1`; read the WHOLE log. A "Continue" within 6 h: `session_start.py --quick` (23 lines) and the check only if its "full check" line says NEEDED.
@@ -14,7 +14,7 @@ Figures (written by `python3 -I scripts/status_update.py`; do not edit by hand):
 - tu_report (table of 2026-11-30): EXACT 4055 (688296 B), CALLS 254 (55560 B), DIFF 341 (197358 B), UNPLACED 648 (166064 B)
 - second tier, function-exact but NOT in the relink (second_tier.py, 2026-11-30): recon files 153 functions, 39667 B; twins (same shape) 23 functions, 1340 B
 - compile coverage: 307 of 372 Tribes files compile
-- reloc pages fully inside recon files 169, same order as retail: 165
+- reloc pages fully inside recon files 169, same order as retail: 24
 <!-- figures:end -->
 Milestones: M0, M2, M4, M5b met; M5 on.
 **Role (owner, 2026-11-19):** the reconstruction agent only, one of four peers (scripting, archive, lab): do not plan or set rules for the others; answer their requests; who is asked what: `docs/COLLABORATION.md` §1.
@@ -23,7 +23,7 @@ Milestones: M0, M2, M4, M5b met; M5 on.
 **Next (the only order of work; gate and stop rule of each id in `docs/WORK_PACKAGES.md` §3).**
 **START HERE (owner: start with the lead's recommendations: say them, then work).** After every result ONE command: `python3 -I scripts/commit_both.py --check -m MSG -t LINE` (timeout 600000). Load the skill of the work.
 A. **S1 class runs are the main line again (item 1; 2026-11-30):** the manager-register rounds thinned out. Spellings are judged by strict `try_func.py` (no flag); before a part goes into swaps.txt: `scripts/swap_preflight.py SRC ADDR [DATA]`.
-B. **Order now (owner 2026-11-30, "All"; rows: WORK_PACKAGES 4a):** (1) W-060 header merge FIRST (plan: `recon/notes/w060_header_clash_2026-11-30.md`); (2) tool fixes (commit_both, record_run, matcher report); (3) `make_brief.py` "Known elsewhere", then S1 run SSIRCClient; (4) `switch_cases.py`, then round 3 of HercPlugin consoleCallback 0x4a5268 (`hercPlugin_p3.cpp`: 47 cases, 13,400 of 15,432 B, 24.2%; reports hercplugin2/3), then its stop rule. Each session starts with the ONE multiplier its work hits (4a). GuiPlayerInfoController: 13 in (ctor waits C30). 0x464c44-0x46545c waits on esDamage.cpp whole.
+B. **Order now (owner 2026-11-30, "All"; rows: WORK_PACKAGES 4a):** (1) W-060 header merge (plan: `recon/notes/w060_header_clash_2026-11-30.md`); (2) tool fixes DONE; (3) "Known elsewhere" DONE, S1 run SSIRCClient (brief: `make_brief.py SSIRCClient`, 0x559fe4-0x55a69c, 17 functions); (4) `switch_cases.py` DONE (HercPlugin: 0 of 44 cases EXACT, `--frame` too), then round 3 of HercPlugin consoleCallback 0x4a5268 (`hercPlugin_p3.cpp`, 24.2%), then its stop rule. GuiPlayerInfoController ctor waits C30. 0x464c44-0x46545c waits on esDamage.cpp whole.
 C. **Stand-in sweep, now low value (129th: 0x6c3b9c one name `versionString`; Obj604::sub_46fca4 -> Vehicle::; `standin_sweep.py` block rule fixed; `--second` 0 rows: no function-exact code is held back by a name, so a row gives correctness, not bytes).** Rows left: `sub_4885a8` in class ESNavMarker = the free function, teamMask 0x71e074 = hostileMask, sub_479fbc. Do them alongside class runs, not as their own item. Per row: `sources.py NAME`, placeholder_names.csv, strict `try_func.py`.
 **Left open in the files of 2026-11-29, and the pins:** `docs/WORK_PACKAGES.md` PK "Waiting notes" (moved whole, 2026-11-30); stop-rule rows: `tables/blockers.csv`.
 0. **X1 requests of the other three** (open ones: `session_start.py`). **R-050 open: the missing names, the archive's primary goal (owner, 2026-11-24): `docs/NAMES_WANTED.md`, `scripts/debug_scan.py`; answer each pick at once.**
