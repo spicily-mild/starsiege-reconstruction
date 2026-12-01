@@ -9,7 +9,7 @@
 //  trio 0x4e3a64-0x4e3ab0+, 10 thunks 0x4e3b4c-0x4e3b94 at the end). The constructors GuiActiveTextEdit / GuiEnterTextEdit / GuiIRCTextEdit are in
 //  other files (their type descriptors lie at 0x4bdc60, 0x4bf4e8, 0x4c3f24). Parts of this file: p0a, p0b, p1-p7 (simGuiTextEdit_*.cpp).
 // Reconstruction (retail 1.000), Starsiege-only: SimGui::GuiTextEdit, part p0a of simGuiTextEdit.cpp: retail 0x4e270c-0x4e27ff (loseFirstResponder,
-// setColours, onMouseEnter, vfunc_58, onKeyDown). The retail decompilation labels some of these "GuiActiveTextEdit slot N": the functions sit in the
+// setColours, onMouseEnter, onKeyUp, onKeyDown). The retail decompilation labels some of these "GuiActiveTextEdit slot N": the functions sit in the
 // vtables of all four subclasses (GuiTextEdit slot 58..60, 68); they are GuiTextEdit's. Names GUESSES (0.3) unless guiTextEdit_p.h says.
 // 0x4e2800 (onRender, 736 B) follows in simGuiTextEdit_x3.cpp if reached.
 #include <string.h>
@@ -44,8 +44,8 @@ void GuiTextEdit::onMouseEnter(const Event &event)
    Responder::onMouseEnter(event);
 }
 
-// 0x4e278c (slot 58)
-void GuiTextEdit::vfunc_58()
+// 0x4e278c (slot 58; was vfunc_58 until 2026-12-01): on key up the text goes to the control's console variable
+void GuiTextEdit::onKeyUp(const Event &)
 {
    setVariable(text);
 }

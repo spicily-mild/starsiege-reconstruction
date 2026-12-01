@@ -111,7 +111,8 @@ public:
    virtual void onKeyDown(const Event &event);          // slot 59 (Responder slot 13), 0x4e2798
    virtual bool loseFirstResponder();                   // slot 60 (Responder slot 15), 0x4e270c
    virtual void onMouseEnter(const Event &event);       // slot 68 (Responder slot 4), 0x4e275c
-   virtual void vfunc_58();                             // slot 58, 0x4e278c (GUESS name)
+   virtual void onKeyUp(const Event &event);            // slot 58, 0x4e278c: overrides TextEdit::onKeyUp (Tribes simGuiTextEdit.h); was vfunc_58(),
+                                                        // a NEW virtual that gave every vtable built on this header a 70th slot (2026-12-01, vtable_check)
    virtual void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);   // slot 30, 0x4e2800
    void setColours(Int32 a, Int32 b, Int32 c, Int32 d); // 0x4e2734 (GUESS)
    void loadBitmaps(Int32 tag);                         // 0x4e2b44 (GUESS)
